@@ -1,30 +1,39 @@
 # Data Provenance
 
-Document every dataset your tool uses. The code license does **not** relicense data—each dataset carries its own terms, and you are responsible for them. Do not commit raw or large data to the repository; describe how to obtain it here and keep only small samples in `data/sample/`.
+Every dataset the tool uses. The code license does **not** relicense data — each dataset carries its own terms. No raw or large data is committed; `make data` downloads each source from its publisher, and only small Pennsylvania extracts for offline tests live in `data/sample/`.
+
+> **Status:** Week 1 — five federal sources (pipeline v0). The machine-readable registry is [`pipeline/sources.yaml`](../pipeline/sources.yaml); every run also writes `data/processed/provenance.json` with the URL, byte size, SHA-256 checksum and fetch time of every file. The Rules Gate (R6/R7) fails if any source lacks these fields or needs a manual step.
 
 # Dataset Inventory
 
-Complete one row per dataset.
-
 | Dataset | Source | Version / vintage | Access date | License / terms | Category |
 | ------- | ------ | ----------------- | ----------- | --------------- | -------- |
-| [name]  | [org + URL] | [year/release] | [YYYY-MM-DD] | [e.g., public domain, CC BY 4.0] | [public / state-provided / third-party / team-created] |
-
-Categories:
-
-- **Public** — nationally available public datasets (e.g., Census/ACS, BLS).
-- **State-provided** — datasets supplied by participating states for the challenge.
-- **Third-party** — commercial, nonprofit, academic, or online sources.
-- **Team-created** — datasets you built or materially modified.
+| Building Permits Survey, county annual | U.S. Census Bureau — https://www2.census.gov/econ/bps/County/ | Survey years 2000–2025 | 2026-10-14 | Public domain (U.S. Government work) | Public |
+| American Community Survey 5-year: B25001, B25024, B25077, B25064 | U.S. Census Bureau — ACS table-based Summary File | 2020–2024 5-year | 2026-10-14 | Public domain (U.S. Government work) | Public |
+| House Price Index, county annual (developmental) | Federal Housing Finance Agency — https://www.fhfa.gov/data/hpi | Updated 2026-03-31, through 2025 | 2026-10-14 | Public domain (U.S. Government work) | Public |
+| H.15 Treasury constant-maturity yields (daily → annual) | Federal Reserve Board — Data Download Program | Daily from 1962, refreshed each business day | 2026-10-14 | Public domain; reuse with attribution | Public |
+| NTD Annual Data — Service (by Agency) | Federal Transit Administration — data.transportation.gov `6y83-7vuw` | Report years 2022–2025 | 2026-10-14 | Public domain (U.S. Government work) | Public |
 
 # Cleaning and Preparation
 
-[For each dataset, describe the cleaning, joining, filtering, or transformation steps you applied, and any assumptions those steps embed.]
+| Dataset | Steps | Assumptions embedded |
+| ------- | ----- | -------------------- |
+| Building permits | Parse each year's file; keep the Census imputed totals (not "reported only"); 5-digit county GEOID; `units_total` = units in 1-, 2-, 3–4- and 5+-unit structures | Imputed totals are the best estimate for places that did not report |
+| ACS | Keep state and county rows; readable column names; negative Census annotation codes → missing | Five-year pooled estimates describe the period, not 2024 alone |
+| FHFA HPI | Read the table below FHFA's notes; "." → missing; 5-digit GEOID | — |
+| H.15 | Drop metadata rows; "ND" → missing; annual mean of daily yields; trading days recorded so partial years are visible | The current year is a partial-year average until December |
+| NTD | Select identity, location, urbanized area, service and ridership columns; numbers cast from text | — |
+
+All cleaning code is in `adapters/national/`, one module per source, each with a header stating its inputs and outputs and tests in `tests/python/test_adapters.py` that check parsed values against the published files.
 
 # Known Limitations
 
-[Coverage gaps, staleness, geographic mismatches, or quality issues a user should know about.]
+- **Permits are not completions.** Some permitted units are never built and completion lags vary; the tool reports permits as its outcome and says so wherever a number appears.
+- **One-off surges.** Philadelphia's permit total jumped in 2021 ahead of a change to its property-tax abatement (Pennsylvania total 47,894 vs about 25,000 in nearby years). The v0 baseline treats that year as one of the historical shocks it resamples, which widens Philadelphia's range; handling of policy-driven surges is reviewed in v1.
+- **Partial current year** in the Treasury series (shown with its trading-day count).
+- **County definitions change** (e.g. Connecticut's 2022 planning regions); cross-year comparisons follow each year's geography.
+- **Transit:** agency totals only; stop locations for the TOD scenario arrive with GTFS feeds in Week 3.
 
 # Restricted, Sensitive, or Personal Data
 
-[State whether any dataset involves individuals, households, addresses, facilities, or restricted records. If you used de-identified or aggregated data, describe the method and any re-identification or small-cell risk. Do not use sensitive, confidential, or restricted-use data unless the [Challenge Handbook](https://housingchallenge.turnout.rocks/handbook.html) and the [Official Rules](https://housingchallenge.turnout.rocks/rules.html) expressly permit it and you can document that permission.]
+None. All five datasets are aggregate public statistics (county, state or agency level); none describes individuals, households or addresses. The pipeline nevertheless drops any owner-name or mailing-address column from every table (`pipeline/pii.py`, tested), because later parcel sources (e.g. Connecticut CAMA) publish them, and the Rules Gate (R5) scans committed fixtures for personal data.

@@ -1,0 +1,84 @@
+"""Cut the small offline test extracts in data/sample/ from a live `make data` run.
+
+What:   Keeps only Pennsylvania rows (plus the header/notes rows each parser
+        needs) from every raw file, in the source's original format, so the
+        fixture run exercises exactly the same parsing code as a live run.
+Why:    CI and tests must run offline and fast (Rules Gate R9, R17), and
+        committed samples must be tiny (R4: ≤ 1 MB each). All sources are U.S.
+        Government works, so these extracts may be redistributed.
+Usage:  make data  &&  uv run python -m pipeline.make_fixtures
+"""
+
+from __future__ import annotations
+
+import csv
+import io
+from pathlib import Path
+
+import openpyxl
+
+ROOT = Path(__file__).resolve().parent.parent
+RAW = ROOT / "data/raw"
+OUT = ROOT / "data/sample"
+STATE_FIPS, STATE_ABBR = "42", "PA"
+H15_FROM = "2000-01-01"
+
+
+def write(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    print(f"{path.relative_to(ROOT)}  {path.stat().st_size:,} bytes")
+
+
+def bps() -> None:
+    for f in sorted((RAW / "census_bps_county").glob("co*a.txt")):
+        lines = f.read_text(encoding="latin-1").splitlines(keepends=True)
+        keep = lines[:3] + [ln for ln in lines[3:] if ln.split(",")[1:2] == [STATE_FIPS]]
+        write(OUT / "census_bps_county" / f.name, "".join(keep))
+
+
+def acs() -> None:
+    prefixes = (f"0400000US{STATE_FIPS}|", f"0500000US{STATE_FIPS}")
+    for f in sorted((RAW / "census_acs5_county").glob("*.dat")):
+        with f.open(encoding="utf-8") as src:
+            keep = [src.readline()] + [ln for ln in src if ln.startswith(prefixes)]
+        write(OUT / "census_acs5_county" / f.name, "".join(keep))
+
+
+def fhfa() -> None:
+    src = openpyxl.load_workbook(RAW / "fhfa_hpi_county/hpi_at_county.xlsx", read_only=True)
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.title = src.worksheets[0].title
+    in_table = False
+    for rec in src.worksheets[0].iter_rows(values_only=True):
+        if in_table and rec[0] != STATE_ABBR:
+            continue
+        ws.append(list(rec))
+        in_table = in_table or rec[0] == "State"
+    path = OUT / "fhfa_hpi_county/hpi_at_county.xlsx"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    wb.save(path)
+    print(f"{path.relative_to(ROOT)}  {path.stat().st_size:,} bytes")
+
+
+def h15() -> None:
+    lines = (RAW / "fed_h15_treasury/h15_treasury_daily.csv").read_text(encoding="utf-8").splitlines(keepends=True)
+    start = next(i for i, ln in enumerate(lines) if ln.startswith('"Time Period"'))
+    keep = lines[: start + 1] + [ln for ln in lines[start + 1:] if ln[:10] >= H15_FROM]
+    write(OUT / "fed_h15_treasury/h15_treasury_daily.csv", "".join(keep))
+
+
+def ntd() -> None:
+    text = (RAW / "dot_ntd_agency_service/ntd_agency_service.csv").read_text(encoding="utf-8")
+    rows = list(csv.DictReader(io.StringIO(text)))
+    buf = io.StringIO()
+    w = csv.DictWriter(buf, fieldnames=list(rows[0].keys()), lineterminator="\n")
+    w.writeheader()
+    w.writerows(r for r in rows if r["max_state"] == STATE_ABBR)
+    write(OUT / "dot_ntd_agency_service/ntd_agency_service.csv", buf.getvalue())
+
+
+if __name__ == "__main__":
+    for step in (bps, acs, fhfa, h15, ntd):
+        step()

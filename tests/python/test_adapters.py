@@ -1,0 +1,76 @@
+"""Pipeline adapters parse the committed fixtures (data/sample/) correctly.
+
+Expected values are checked against the published source files.
+"""
+
+from pathlib import Path
+
+import polars as pl
+import pytest
+
+from adapters.national import census_acs, census_bps, fed_h15, fhfa_hpi, ntd
+from pipeline.run import load_sources
+
+SAMPLE = Path("data/sample")
+SOURCES = {s["id"]: s for s in load_sources()}
+
+
+def test_bps_pennsylvania_counts():
+    df = census_bps.clean(SAMPLE / "census_bps_county", SOURCES["census_bps_county"])
+    assert df["geoid"].str.starts_with("42").all()
+    assert df.group_by("year").len()["len"].unique().to_list() == [67]  # 67 PA counties every year
+    alleg = df.filter(pl.col("geoid") == "42003", pl.col("year") == 2024).row(0, named=True)
+    # Census BPS co2024a.txt, Allegheny County: 1,356 + 18 + 22 + 1,603 units.
+    assert (alleg["units_1"], alleg["units_2"], alleg["units_34"], alleg["units_5p"]) == (1356, 18, 22, 1603)
+    assert alleg["units_total"] == 2999
+
+
+def test_bps_totals_are_sum_of_structure_sizes():
+    df = census_bps.clean(SAMPLE / "census_bps_county", SOURCES["census_bps_county"])
+    total = df["units_1"] + df["units_2"] + df["units_34"] + df["units_5p"]
+    assert (df["units_total"] == total).all()
+    assert (df["units_total"] >= 0).all()
+
+
+def test_acs_state_and_counties():
+    df = census_acs.clean(SAMPLE / "census_acs5_county", SOURCES["census_acs5_county"])
+    assert df.filter(pl.col("summary_level") == "050").height == 67
+    pa = df.filter(pl.col("geoid") == "42").row(0, named=True)
+    assert pa["housing_units"] == 5_806_452
+    counties = df.filter(pl.col("summary_level") == "050")
+    # County housing units sum to the state total (ACS is internally consistent).
+    assert counties["housing_units"].sum() == pa["housing_units"]
+    # Units-in-structure categories sum to the table total.
+    parts = [c for c in df.columns if c.startswith("units_") and not c.endswith("_moe") and c != "units_in_structure_total"]
+    assert (counties.select(pl.sum_horizontal(parts)).to_series() == counties["units_in_structure_total"]).all()
+
+
+def test_acs_annotation_codes_become_null(tmp_path):
+    (tmp_path / "acsdt5y2024-b25077.dat").write_text(
+        "GEO_ID|B25077_E001|B25077_M001\n0500000US42999|-666666666|-222222222\n")
+    df = census_acs.read_table(tmp_path / "acsdt5y2024-b25077.dat", "b25077")
+    assert df["median_value_usd"].to_list() == [None]
+
+
+def test_fhfa_reads_below_notes_block():
+    df = fhfa_hpi.clean(SAMPLE / "fhfa_hpi_county", SOURCES["fhfa_hpi_county"])
+    row = df.filter(pl.col("geoid") == "42003", pl.col("year") == 2024).row(0, named=True)
+    assert row["hpi"] == pytest.approx(777.57)
+    assert row["annual_change_pct"] == pytest.approx(5.25)
+    assert df["geoid"].str.len_chars().unique().to_list() == [5]
+
+
+def test_h15_annual_means():
+    df = fed_h15.clean(SAMPLE / "fed_h15_treasury", SOURCES["fed_h15_treasury"])
+    y2024 = df.filter(pl.col("year") == 2024).row(0, named=True)
+    assert y2024["ust_10y_pct"] == pytest.approx(4.208, abs=0.001)
+    assert y2024["trading_days"] == 250
+    # 30-year bond was not issued 2002–2006: those years are null or partial, never zero.
+    assert (df["ust_30y_pct"].drop_nulls() > 0).all()
+
+
+def test_ntd_pennsylvania_agencies():
+    df = ntd.clean(SAMPLE / "dot_ntd_agency_service", SOURCES["dot_ntd_agency_service"])
+    assert set(df["state_abbr"].unique()) == {"PA"}
+    top = df.filter(pl.col("report_year") == 2025).sort("unlinked_passenger_trips", descending=True).row(0, named=True)
+    assert "Southeastern Pennsylvania" in top["agency"]

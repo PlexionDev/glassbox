@@ -1,0 +1,108 @@
+"""`make data` — acquire every source, clean it, write Parquet + provenance.
+
+What:   For each entry in pipeline/sources.yaml: get the raw files, run the
+        source's adapter `clean()`, drop any personal-data columns, write
+        data/processed/<table>.parquet, and record where every byte came from.
+Why:    Reproducible, automated acquisition (Rules Gate R7) with a provenance
+        record a third party can check (R6, Data Provenance deliverable).
+Modes:  live (default) downloads from the authoritative URL into data/raw/;
+        --fixtures copies the small extracts committed in data/sample/<id>/
+        instead, so CI and tests run offline through the same cleaning code.
+Output: data/processed/*.parquet and data/processed/provenance.json.
+"""
+
+from __future__ import annotations
+
+import argparse
+import importlib
+import json
+import shutil
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+import yaml
+
+from pipeline.http import download, sha256_of
+from pipeline.pii import drop_pii_columns
+
+ROOT = Path(__file__).resolve().parent.parent
+SOURCES = ROOT / "pipeline/sources.yaml"
+SAMPLE_DIR = ROOT / "data/sample"
+
+
+def load_sources(path: Path = SOURCES) -> list[dict]:
+    return yaml.safe_load(path.read_text())["sources"]
+
+
+def acquire(source: dict, adapter, raw_dir: Path, fixtures: bool) -> list[dict]:
+    """Put the source's raw files in raw_dir; return one record per file."""
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    records = []
+    for url, name in adapter.files(source):
+        dest = raw_dir / name
+        if fixtures:
+            sample = SAMPLE_DIR / source["id"] / name
+            if not sample.exists():
+                continue  # fixtures cover a subset of files (e.g. fewer years)
+            shutil.copyfile(sample, dest)
+            records.append({"url": url, "fixture": str(sample.relative_to(ROOT)),
+                            "bytes": dest.stat().st_size, "sha256": sha256_of(dest)})
+        else:
+            print(f"  fetching {url}", flush=True)
+            records.append(download(url, dest))
+    if not records:
+        raise FileNotFoundError(f"{source['id']}: no raw files acquired")
+    return records
+
+
+def run(data_dir: Path, fixtures: bool, only: set[str] | None = None) -> dict:
+    raw_root, out_dir = data_dir / "raw", data_dir / "processed"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    provenance = {
+        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "mode": "fixtures" if fixtures else "live",
+        "sources": [],
+    }
+    for source in load_sources():
+        if only and source["id"] not in only:
+            continue
+        print(f"[{source['id']}] {source['name']}", flush=True)
+        adapter = importlib.import_module(source["adapter"])
+        raw_dir = raw_root / source["id"]
+        files = acquire(source, adapter, raw_dir, fixtures)
+        table = drop_pii_columns(adapter.clean(raw_dir, source))
+        out = out_dir / f"{adapter.TABLE}.parquet"
+        # Snappy keeps the files readable by every Parquet reader we ship (hyparquet, DuckDB-WASM).
+        table.write_parquet(out, compression="snappy")
+        print(f"  -> {out.relative_to(data_dir.parent) if data_dir.parent in out.parents else out}"
+              f" ({table.height:,} rows)", flush=True)
+        provenance["sources"].append({
+            "id": source["id"],
+            "name": source["name"],
+            "publisher": source["publisher"],
+            "license": source["license"],
+            "version": source["version"],
+            "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "files": files,
+            "table": adapter.TABLE,
+            "rows": table.height,
+            "columns": table.columns,
+            "output_sha256": sha256_of(out),
+        })
+    (out_dir / "provenance.json").write_text(json.dumps(provenance, indent=2) + "\n")
+    return provenance
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--fixtures", action="store_true", help="use data/sample/ extracts instead of downloading")
+    ap.add_argument("--data-dir", type=Path, default=ROOT / "data", help="where raw/ and processed/ go")
+    ap.add_argument("--only", nargs="*", help="source ids to run (default: all)")
+    args = ap.parse_args()
+    run(args.data_dir, args.fixtures, set(args.only) if args.only else None)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
