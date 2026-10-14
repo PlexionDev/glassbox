@@ -4,7 +4,7 @@ AI-assisted development is welcome. This document exists so reviewers can
 confirm that the tool's code, models, services, and dependencies are compatible
 with the challenge's open-source and downstream-use requirements.
 
-> **Status:** Week 1 stub — kept current as the build proceeds; finalized before submission.
+> **Status:** Foundation-phase stub — kept current as the build proceeds; finalized before submission.
 
 # AI-Assisted Code Generation
 

@@ -20,7 +20,7 @@ Estimate what state housing legislation will likely produce over five years — 
 8. The repo goes public only on Paul's explicit instruction (planned Dec 8–10). Before that, run the **pre-publication checklist** (§17).
 
 ## 1. NON-NEGOTIABLES (Official Rules + Handbook)
-### 1a. Gates — must stay green from Week 1 (fail = disqualified)
+### 1a. Gates — must stay green from the Foundation phase on (fail = disqualified)
 | # | Gate | How we satisfy it |
 |---|---|---|
 | G1 | Reproducible setup, no undocumented manual steps | `make setup && make data && make test && make app` (or `make all`); CI runs it on a clean runner |
@@ -96,7 +96,7 @@ Tie-break: Transparency. Avoid: parcel precision as the point, opaque models, pa
 /docs          templates: Model & Assumptions Overview, Policy Scenario Comparison, Data Provenance, Disclosures; DECISIONS.md; AI-USE-LOG.md
 /tests         unit · golden · economic invariants · sensitivity · retrocast regression · pipeline smoke (offline fixtures)
 ```
-CI: license checks fail on copyleft/unknown (`license-checker`, `pip-licenses`); lockfiles pinned; Dependabot weekly; gitleaks.
+CI: license checks fail on copyleft/unknown (`pip-licenses`; npm licenses read from `package-lock.json`, docs/DECISIONS.md D-006); lockfiles pinned; Dependabot weekly; gitleaks.
 
 ---
 
@@ -158,7 +158,7 @@ Goal reference: Shapiro housing plan — **450,000 new units by 2035**; ~**185,0
 - **Calibration card:** "our 80% ranges contained the actual outcome X% of the time."
 - **Sibling-blend counterfactuals** (synthetic-control style) with pre-trend checks and placebo tests.
 - **Live flagship:** **Pittsburgh's 2025 minimum lot-size reform** — tracked with real permit data since passage vs similar cities ("working / too early / underperforming"), shown honestly.
-- Mentor review of the method in Weeks 3–4.
+- Mentor review of the method during the Evidence phase.
 
 ---
 
@@ -181,20 +181,21 @@ Usability musts: WCAG AA, keyboard/screen reader, mobile-friendly, fast, shareab
 ---
 
 
-## 8. PLAN — nine weeks, with acceptance criteria
-**Priority if time runs short:** core model (4.1–4.6) → investor logic + demand → validation (retrocasts + calibration) → chamber view + district reports for HB 2186/SB 1346 → gap finder → co-sponsor export → remaining bills → time-lapse → Pittsburgh live tracker → polish.
+## 8. PLAN — phases, gated by "done when"
+No calendar weeks. Work moves to the next phase as soon as **both** hold: (1) every "done when" criterion of the current phase is met, with evidence (tests, CI, outputs), and (2) Paul has reviewed a plain-English summary of the phase and said go. Phases are sequential; within a phase, work follows the priority order below.
+**Fixed dates (external only):** repo goes public ~Dec 8–10 (Paul's call) · submission **Dec 15** (deadline Dec 16, 11:59 PM ET). If time runs short, later phases shrink — never the gates, never Documents or Release.
+**Priority when trimming:** core model (4.1–4.6) → investor logic + demand → validation (retrocasts + calibration) → chamber view + district reports for HB 2186/SB 1346 → gap finder → co-sponsor export → remaining bills → time-lapse → Pittsburgh live tracker → polish.
 
-| Week | Build | Done when |
-|---|---|---|
-| **1** (Oct 14–20) | Repo from official template; gates on; Apache-2.0; skeleton; `make` targets; CI green; pipeline v0 (BPS, ACS, FHFA, NTD, footprints, FRED); baseline v0; assumptions YAML v0; book mentor office hours | Clean-checkout CI runs end to end on fixtures; PA baseline with ranges |
-| **2** (Oct 21–27) | Prototype library + pro formas; investor-logic P_pencil; eligibility tiers; ADU + fee scenarios; Monte Carlo + paired draws; invariants | ADU and fee scenarios give statewide P10/P50/P90; invariants pass |
-| **3** (Oct 28–Nov 3) | Missing middle, parking, TOD; PA-reality fees; sensitivity; sibling engine v1; demand/jobs layer v1; mentor review #1 | All 5 scenarios + sensitivity; siblings with receipts |
-| **4** (Nov 4–10) | Retrocast harness + calibration card; district boundaries + crosswalks; HB 2186 + SB 1346 encoded; data ledger | Retrocast chart; district totals sum to state; House vs Senate numbers |
-| **5** (Nov 11–17) | UI core: landing, guided answer, comparison, show-the-math, assumptions; chamber view v1; district report v1 | A non-technical person gets an answer in three clicks; chamber view live |
-| **6** (Nov 18–24) | Gap finder; co-sponsor export; HB 2185 + parking bill; Rhode Island run; CT comparison; Pittsburgh live tracker | Gap finder changes the map; RI works on national data |
-| **7** (Nov 25–Dec 1) | Time-lapse; accessibility + performance; legislator data (official sources) | WCAG pass; stable on mobile |
-| **8** (Dec 2–8) | Docs: Overview, Policy Comparison, Data Provenance, Disclosures, README; **repo public Dec 8–10**; SBOM; security triage | All gates green on the public repo |
-| **9** (Dec 9–15) | Deck (≤30, incl. roadmap), video (≤5 min), checklist, **submit Dec 15** | Submitted; confirmation saved |
+| # | Phase | Build | Done when |
+|---|---|---|---|
+| **1** | **Foundation** | Repo from official template; gates on (Rules Gate, CI, CodeQL, Dependabot); Apache-2.0; skeleton; `make` targets; pipeline v0 (BPS, ACS, FHFA HPI, NTD, Fed H.15); baseline v0; assumptions YAML v0; DECISIONS + AI-USE-LOG | Clean-checkout CI green end to end on fixtures, with an empty environment; Rules Gate green; PA baseline with P10/P50/P90; independent review findings resolved |
+| **2** | **Core model** | Baseline v1 (rate/cost conditioning, mean reversion, fit-window sensitivity); prototype library + pro formas; investor-logic P_pencil; eligibility tiers (T1–T4); all five benchmark scenarios + PA-reality fees; Monte Carlo with paired draws; sensitivity (tornado, variance shares); demand/jobs layer v1; Rhode Island run on national data | All five scenarios give statewide P10/P50/P90 relative to baseline for PA and RI; economic invariants (§4.6) and napkin checks pass; sensitivity names the top drivers per scenario |
+| **3** | **Evidence** | Retrocast harness (pre-reform data only); sibling engine with receipts; multiple counterfactuals + placebo tests; calibration card; mentor review of the method | Retrocasts on ≥ 3 real reforms with placebo tests; calibration card states how often the 80% ranges contained the actual outcome; method review feedback logged in DECISIONS |
+| **4** | **Legislative layer** | PA House (203) + Senate (50) boundaries and population-weighted crosswalks; bill reader; HB 2186 + SB 1346 encoded clause → parameter with receipts (then HB 2185, parking bill); legislator data from official sources; State Data Availability Ledger | District totals sum to the state in every draw; House vs Senate ADU numbers side by side; every bill parameter cites the official text; ledger covers all 50 states + DC |
+| **5** | **Experience** | App: landing, guided answer, scenario comparison, show-the-math, assumptions + prototype library; chamber view; district reports; gap finder; co-sponsor export; accessibility + performance | A first-time user gets an answer in three clicks with no training; chamber view and all 253 district reports live; gap finder changes the map; WCAG AA pass; stable on mobile; every on-screen number reaches its source in one click |
+| **6** | **Extensions** | In priority order, as time allows: remaining PA bills; scenario stacking + economic events; Connecticut rich-data comparison (county→region crosswalk); 3D time-lapse; Pittsburgh live tracker | Each shipped extension has tests and receipts; anything unfinished is cut cleanly and listed as roadmap |
+| **7** | **Documents** | Model & Assumptions Overview (≤ 25 pp); Policy Scenario Comparison (≤ 4 pp); Data Provenance; Disclosures; README; brief generator + number validator (R14); external replication of one result | All deliverable docs complete and within limits (R16); number validator green; every figure tied to one run ID; organizers' templates used |
+| **8** | **Release** | Pre-publication checklist (§17); repo public on Paul's go-ahead; security gates verified on the public repo; SBOM export; deck (≤ 30 slides, incl. roadmap); demo video (≤ 5 min, no login); SUBMISSION_CHECKLIST walk-through; submit | All gates green on the public repo; every checklist item ✅ with evidence; submitted by Dec 15 with confirmation saved |
 
 ---
 

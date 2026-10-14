@@ -85,7 +85,7 @@ Every change must pass **all applicable checks** before commit/merge. Implement 
 
 ---
 
-## 6. Week 1 (unchanged scope, now gated)
+## 6. Phase 1 — Foundation (scope unchanged, now gated; phases in CLAUDE.md §8)
 1. Read the starter's files; reconcile with CLAUDE.md; note conflicts in `docs/DECISIONS.md`.
 2. Implement `make rules-check` (R1–R18 where applicable now) + pre-commit hook + CI job **first**, before any feature code.
 3. Folder skeleton (CLAUDE.md §3), `make setup / data / test / app / all`, fixture mode.

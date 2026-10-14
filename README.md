@@ -2,7 +2,7 @@
 
 An independent, open-source model of state housing legislation. PERMIT estimates how many homes a reform is likely to add over five years — as a range with odds, never a single number — explains why, states what it cannot tell you, and checks its method against reforms that already happened. Pennsylvania is the showcase state; the method runs for any state on national data.
 
-> **Status: Week 1 of the build.** The data pipeline (five federal sources) and a first Pennsylvania baseline forecast with ranges are in place. Policy scenarios, the validation harness and the interactive app follow — see the plan in [CLAUDE.md](CLAUDE.md) §8.
+> **Status: Phase 1 (Foundation) of 8.** The data pipeline (five federal sources) and a first Pennsylvania baseline forecast with ranges are in place. Policy scenarios, the validation harness and the interactive app follow — see the phased plan in [CLAUDE.md](CLAUDE.md) §8.
 
 ## What this tool does
 
@@ -18,7 +18,7 @@ Every command works from a clean checkout. No API keys or accounts are needed.
 | ----- | ------- | ----- |
 | Setup | `make setup` | Installs pinned Python (via `uv`) and Node (`npm ci`) dependencies; installs the git hooks |
 | Data  | `make data` | Downloads every dataset from its authoritative source into `data/` (not committed). `make data FIXTURES=1` uses the small offline extracts in `data/sample/` instead |
-| Run   | `make app` | Runs the tool. Week 1: prints the Pennsylvania baseline and writes `outputs/baseline_pa.json`. The web app arrives in Week 5 |
+| Run   | `make app` | Runs the tool. For now: prints the Pennsylvania baseline and writes `outputs/baseline_42.json` (`node cli/baseline.ts --state 44` for another state). The web app arrives in the Experience phase |
 | Test  | `make test` | Python and TypeScript suites, with network access disabled |
 | All   | `make all` | `setup` + `data` + `test` + `app` (`make all FIXTURES=1` for a fully offline run) |
 | Rules | `make rules-check` | The Rules Gate: secrets, licenses, data, PII, provenance (see [RULES-GATE.md](RULES-GATE.md)) |
@@ -38,7 +38,7 @@ No data is committed except tiny test extracts in `data/sample/`. `make data` fe
 | `pipeline/` | `make data` runner, source registry, provenance |
 | `model/` | Pure TypeScript model functions (no I/O), shared by the CLI and the app |
 | `cli/` | Command-line entry points that read data and call the model |
-| `districts/`, `bills/`, `app/` | Legislative districts, bill encodings, web app (later weeks) |
+| `districts/`, `bills/`, `app/` | Legislative districts, bill encodings, web app (later phases) |
 | `tests/` | Python and TypeScript tests; fixtures in `data/sample/` |
 | `tools/` | The Rules Gate |
 | `docs/` | Required deliverables, decisions log, AI-use log |

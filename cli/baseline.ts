@@ -1,11 +1,11 @@
 /**
- * `make app` (Week 1) — run the baseline forecast for one state and report it.
+ * `make app` (until the web app exists) — run the baseline forecast for one state and report it.
  *
  * What:   Reads the permits table written by `make data`, runs the baseline
  *         model for one state, prints a plain-language summary and writes the
  *         full result to outputs/baseline_<state>.json.
- * Why:    The command contract must run the tool end to end from Week 1; the
- *         web app (Week 5) calls the same model functions.
+ * Why:    The command contract must run the tool end to end from the Foundation
+ *         phase; the web app (Experience phase) calls the same model functions.
  * Inputs: data/processed/permits_county_annual.parquet, assumptions/baseline.yaml.
  * Output: outputs/baseline_<fips>.json with a run ID: a hash of the model
  *         version, assumptions and input data, so every number traces to one run.

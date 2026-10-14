@@ -1,7 +1,7 @@
 # The five benchmark scenario definitions, as fixed by the challenge rules
 # (docs/CHALLENGE_SPEC.md). These are definitions, not estimates: Rules Gate
 # manual check M6 requires they stay unchanged. Model parameters that vary
-# (uptake, costs, ...) are added in their own files from Week 2.
+# (uptake, costs, ...) are added in their own files in the Core model phase.
 version: benchmarks-v0
 parameters:
   - id: adu_min_size_sqft
@@ -64,7 +64,7 @@ parameters:
     rationale: >-
       Half a mile is roughly a 10-minute walk and the most common radius in
       state TOD laws; results will also be shown at 0.25 and 0.75 miles.
-      The definition of a "major stop" (rail, BRT, frequent bus) is set in Week 3.
+      The definition of a "major stop" (rail, BRT, frequent bus) is set in the Core model phase.
     last_reviewed: 2026-10-14
 
   - id: fee_baseline_per_unit_usd

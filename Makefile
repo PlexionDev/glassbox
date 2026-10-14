@@ -3,7 +3,7 @@
 #   make data         download every dataset from its authoritative source -> data/processed/
 #   make data FIXTURES=1   same pipeline, reading the small offline extracts in data/sample/
 #   make test         Python + TypeScript test suites (network disabled)
-#   make app          run the tool (Week 1: PA baseline CLI; the web app lands in Week 5)
+#   make app          run the tool (now: PA baseline CLI; the web app arrives in the Experience phase)
 #   make all          setup + data + test + app
 #   make rules-check  the Rules Gate (RULES-GATE.md §4a)
 # No API keys are needed for any target.

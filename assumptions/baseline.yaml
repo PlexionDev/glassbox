@@ -1,6 +1,6 @@
 # Baseline forecast — housing units permitted under current law (CLAUDE.md §4.2).
 # v0: county trend + bootstrapped historical shocks. Conditioning on interest
-# rates and construction costs is added in v1 (Week 2).
+# rates and construction costs is added in v1 (Core model phase).
 version: baseline-v0
 parameters:
   - id: horizon_years

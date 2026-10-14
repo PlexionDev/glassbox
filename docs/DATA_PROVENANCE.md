@@ -2,7 +2,7 @@
 
 Every dataset the tool uses. The code license does **not** relicense data — each dataset carries its own terms. No raw or large data is committed; `make data` downloads each source from its publisher, and only small Pennsylvania extracts for offline tests live in `data/sample/`.
 
-> **Status:** Week 1 — five federal sources (pipeline v0). The machine-readable registry is [`pipeline/sources.yaml`](../pipeline/sources.yaml); every run also writes `data/processed/provenance.json` with the URL, byte size, SHA-256 checksum and fetch time of every file. The Rules Gate (R6/R7) fails if any source lacks these fields or needs a manual step.
+> **Status:** Foundation phase — five federal sources (pipeline v0). The machine-readable registry is [`pipeline/sources.yaml`](../pipeline/sources.yaml); every run also writes `data/processed/provenance.json` with the URL, byte size, SHA-256 checksum and fetch time of every file. The Rules Gate (R6/R7) fails if any source lacks these fields or needs a manual step.
 
 # Dataset Inventory
 
@@ -32,7 +32,7 @@ All cleaning code is in `adapters/national/`, one module per source, each with a
 - **One-off surges.** Philadelphia's permit total jumped in 2021 ahead of a change to its property-tax abatement (Pennsylvania total 47,894 vs about 25,000 in nearby years). The v0 baseline treats that year as one of the historical shocks it resamples, which widens Philadelphia's range; handling of policy-driven surges is reviewed in v1.
 - **Partial current year** in the Treasury series (shown with its trading-day count).
 - **County definitions change** (e.g. Connecticut's 2022 planning regions); cross-year comparisons follow each year's geography.
-- **Transit:** agency totals only; stop locations for the TOD scenario arrive with GTFS feeds in Week 3.
+- **Transit:** agency totals only; stop locations for the TOD scenario arrive with GTFS feeds in the Core model phase.
 
 # Restricted, Sensitive, or Personal Data
 
