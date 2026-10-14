@@ -27,7 +27,7 @@ test:
 	npm test --silent
 
 app:
-	node cli/baseline.ts $(if $(filter 1,$(FIXTURES)),--fixtures,)
+	node cli/baseline.ts
 
 all: setup data test app
 

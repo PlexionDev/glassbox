@@ -1,0 +1,74 @@
+# Baseline forecast — housing units permitted under current law (CLAUDE.md §4.2).
+# v0: county trend + bootstrapped historical shocks. Conditioning on interest
+# rates and construction costs is added in v1 (Week 2).
+version: baseline-v0
+parameters:
+  - id: horizon_years
+    label: Forecast horizon
+    value: 5
+    distribution: { type: fixed }
+    units: years
+    source: Challenge specification (shared modeling assumptions)
+    citation: docs/CHALLENGE_SPEC.md — "assume a 5-year horizon"
+    rationale: Required by the challenge so results are comparable across submissions.
+    last_reviewed: 2026-10-14
+
+  - id: fit_window_years
+    label: Years of permit history used to fit each county's trend
+    value: 15
+    distribution: { type: fixed }
+    units: years
+    source: Modeling choice
+    citation: CLAUDE.md §4.2 (10–20 years of BPS)
+    rationale: >-
+      Long enough to include a full housing cycle (the 2008–2011 bust and the
+      recovery), short enough that the trend reflects today's market rather
+      than the 2000s boom. Sensitivity at 10 and 20 years is planned.
+    last_reviewed: 2026-10-14
+
+  - id: start_level_years
+    label: Years averaged to set the starting level
+    value: 3
+    distribution: { type: fixed }
+    units: years
+    source: Modeling choice
+    citation: —
+    rationale: >-
+      A single year is noisy in small counties (one apartment building can
+      double a year's total); averaging the last three years steadies the
+      starting point without hiding recent change.
+    last_reviewed: 2026-10-14
+
+  - id: trend_damping
+    label: Share of the historical county trend expected to continue
+    value: 0.5
+    distribution: { type: uniform, min: 0.0, max: 1.0 }
+    units: share (0 = no trend, 1 = full trend continues)
+    source: Forecasting practice (damped-trend models)
+    citation: Gardner & McKenzie (1985), "Forecasting Trends in Time Series", Management Science 31(10)
+    rationale: >-
+      Extrapolating a county's past growth rate in full tends to overshoot;
+      assuming no trend ignores real momentum. We do not know which is right,
+      so every draw picks a value anywhere between the two and the range shows
+      the uncertainty.
+    last_reviewed: 2026-10-14
+
+  - id: draws
+    label: Number of simulated futures
+    value: 5000
+    distribution: { type: fixed }
+    units: draws
+    source: Modeling choice
+    citation: CLAUDE.md §4.5
+    rationale: Enough that the 10th and 90th percentiles move by well under 1% between seeds.
+    last_reviewed: 2026-10-14
+
+  - id: seed
+    label: Random seed
+    value: 20261014
+    distribution: { type: fixed }
+    units: integer
+    source: Modeling choice
+    citation: —
+    rationale: Fixed so the same inputs always give the same results (economic invariant "same seed ⇒ identical results").
+    last_reviewed: 2026-10-14
