@@ -1,0 +1,247 @@
+# CLAUDE.md — PERMIT
+**PERMIT — Policy Evaluation and Residential Market Impact Tool.** An independent, open-source model of housing legislation. Developed by Plexion.
+Read this file at the start of every session. **This file will become public when the repository is published — it contains technical guidance only.** Strategy, outreach and business notes live in a private folder outside the repo (`~/Projects/permit-private/`) and must never be copied into this repository.
+
+Challenge: Housing Data and Technology Innovation Challenge (sponsor Arnold Ventures; administrator The Turnout). Team "Plexion" (solo; Paul Martinez, Team Leader).
+Coding period: **Oct 14, 2026 9:01 AM ET → Dec 16, 2026 11:59 PM ET.** Target submit: **Dec 15.**
+
+## 0. Mission
+Estimate what state housing legislation will likely produce over five years — as **ranges and odds, never a lone number** — explain why, state the limits, **prove the method on reforms that already happened**, and show **what a bill does for every legislative district**, including where it falls short and which provisions would broaden its effect. Showcase **Pennsylvania** on real pending bills; run for **any state**.
+**Principle above all:** trustworthy numbers first, legislative experience on top. Finished and honest beats ambitious and half-built. **Neutral:** describe effects and tradeoffs; never advocate for or against a bill.
+
+## 00. PRIVACY RULES (until Paul says the project is public)
+1. GitHub repo **private** (PlexionDev). Do not change visibility. Do not create public forks, gists, or public issues.
+2. **No public deployments.** Run locally. If a hosted preview is needed, only a Vercel deployment with **Deployment Protection** covering every URL, in a **separate project** from EaseScore; never attach a domain; never create an unprotected production URL. Ask Paul before any deploy.
+3. **No external posting:** no package publishing, no public datasets, no blog/social posts, no README badges that link publicly.
+4. **No telemetry or analytics** in the app until launch.
+5. **Never touch EaseScore** (its repo, Vercel project, Supabase, domains). Never copy EaseScore or Plexion proprietary code.
+6. **No secrets in the repo**; gitleaks pre-commit; `.env` git-ignored; no API keys required by design.
+7. **No strategy documents in the repo** (competitors, outreach, funding, business plans). If asked to write one, save it to `~/Projects/permit-private/`.
+8. The repo goes public only on Paul's explicit instruction (planned Dec 8–10). Before that, run the **pre-publication checklist** (§17).
+
+## 1. NON-NEGOTIABLES (Official Rules + Handbook)
+### 1a. Gates — must stay green from Week 1 (fail = disqualified)
+| # | Gate | How we satisfy it |
+|---|---|---|
+| G1 | Reproducible setup, no undocumented manual steps | `make setup && make data && make test && make app` (or `make all`); CI runs it on a clean runner |
+| G2 | Automated tests of core logic, pass on clean checkout, documented command | `make test`: unit, golden, invariant, sensitivity, retrocast regression |
+| G3 | No committed secrets; secret scanning on; zero unresolved alerts | No keys needed by design; gitleaks pre-commit + CI; push protection when public |
+| G4 | Dependabot + CodeQL; no unaddressed critical/high (or justified) | Template workflows; Dependabot weekly |
+| G5 | License: **Apache-2.0** (MIT/BSD-3/BSD-2 also allowed) | `LICENSE` + README rationale |
+| G6 | Public GitHub repo at submission | Build private → **go public Dec 8–10** (confirm with organizers) |
+| G7 | SBOM | GitHub export (SPDX) + CI CycloneDX |
+
+### 1b. Deliverables (all required; use the official templates)
+Interactive tool (functional) · slide deck ≤30 slides PDF · demo video ≤5 min, no-login link · **Model & Assumptions Overview** ≤25 pp (purpose/scope, assumptions+rationale, data+cleaning, methods/equations/scenarios, limitations, sensitivity, intended users) · source code runnable by a third party · **Policy Scenario Comparison** ≤4 pp non-technical · SBOM · template **Data Provenance** and **Disclosures**.
+
+### 1c. Scope
+Baseline + **all 5** benchmark scenarios, state level, five-year horizon, outcome measure chosen and justified; per scenario: change vs baseline, drivers, sensitivity, what the model can't tell policymakers.
+1. **ADU:** one per single-family parcel; detached/semi-detached; **≥600 sq ft**; no added parking.
+2. **Missing middle:** 2–6 units on SF-restricted parcels; ≤3 stories; setbacks/coverage non-binding.
+3. **TOD:** higher height/FAR near major stops; **we define stops + distance and justify**; parking may drop.
+4. **Parking:** reduce/eliminate minimums; **state what developers build anyway**.
+5. **Fees:** cut 50% assuming **$50,000/unit**.
+State-specific scenarios encouraged → **real PA bills** (§5).
+
+### 1d. Licensing, data, disclosure
+- Code Apache-2.0. **Banned:** GPL, AGPL, **LGPL**, MPL, EUPL, CC0, Unlicense. **Every dependency** permissive and compatible with **closed-source downstream** use; SBOM is the source of truth.
+- Traps: GEOS (LGPL) via Shapely/GeoPandas/DuckDB-spatial in shipped runtime; Mapbox GL ≥v2 (use **MapLibre**); Google tiles/imagery; PolicyEngine (AGPL); Llama/Gemma licenses.
+- Data: terms must not impair downstream users (non-commercial may be inappropriate); paid/proprietary only with free continued end-user access; **no large data in repo** — automated acquisition from authoritative source; **no PII**; document source, version, access date, license, cleaning, limitations.
+- **Transparency explicitly scores** "what data was available in that state, what data was used" → **State Data Availability Ledger**.
+- Disclose AI tools (Claude Code; GitHub Copilot if used), models/weights, APIs/services, third-party code/data.
+- **Original work only.** No EaseScore or Plexion proprietary code. Only Paul builds; Paul must be able to explain every module.
+
+### 1e. Conduct
+- **Never speak to media about or on behalf of Arnold Ventures / The Turnout**; no use of their names/logos without permission (survives the contest).
+- Professional conduct toward all participants. 
+- Demo round Jan 20, 2027 (15 min showing the tool + 5 min Q&A). Finalists may be asked to sign a non-exclusive, non-commercial Sponsor License.
+
+### 1f. Scoring — design against this
+| Criterion | Weight | Wins it |
+|---|---|---|
+| Transparency & Explainability | **30%** | Visible, sourced assumptions; data available vs used; sensitivity; plain language + technical companion; annotated code |
+| Replicability & Scalability | **25%** | Apache-2.0; modular; **swappable data adapters**; assumptions separate from mechanics; tests; one-command setup; pinned deps |
+| Usability | **20%** | Clear UI; easy comparison; plain language; stable |
+| Methodological Soundness | **15%** | Sound economic/land-use logic; valid parameters; ranges; consistency; tests prove the method |
+| Policy Insight | **10%** | What drives differences; which assumptions matter; limits; **thin-data states** |
+Tie-break: Transparency. Avoid: parcel precision as the point, opaque models, paywalls, point forecasts, unverified AI code.
+
+---
+
+
+## 2. LOCKED DECISIONS
+- **Demo states:** **Pennsylvania** (county patchwork, T3) + **Rhode Island** (national-only, T4; backup **New Hampshire**); **Connecticut** (CC0, ~1.32M parcels with zoning) as a one-slide rich-data comparison. **Tennessee out** (no automated downloads; largest counties missing). Tool runs for **all 50**.
+- **One interface:** plain language front and center; full industry detail layered underneath (hover definitions, "Details" drawers, glossary). No modes, no seats.
+- **Probability everywhere:** P10/P50/P90, odds of hitting a goal, confidence labels with reasons.
+- **Receipts:** simple on screen, bottomless in the printable report; every number traces to an assumption + dataset + version in one click.
+- **AI never computes.** Bill reading is rule-based; optional AI assist off by default, permissive model (Phi-4 MIT / IBM Granite / Mistral Apache-2.0), in-browser or local, human-confirmed, number-validated.
+- **Prototype pro formas** by county/market tier, not parcel-by-parcel.
+- **National Zoning Atlas = restricted** (terms require written permission; Mercatus files have no stated license). Not in core. Optional adapter only with broad written permission (reuse, redistribution of derived results, downstream commercial use). Look for **government-run** zoning atlases instead (e.g., Washington State).
+- **"Bring your own data" adapters** are a formal, documented part of the design (any licensed dataset, including a state's own data).
+- **Legislator data:** official public sources only (PA General Assembly site, Open States). Members, districts, committees, sponsorships, **official office contacts**. Staff only where officially published, via official channels. No scraped personal data, no profiles. **Benefit to the district, never predicted votes or party targeting.**
+- **Neutral:** any legislator can load any bill, including ones they oppose. Reports show costs and risks next to benefits.
+
+---
+
+
+## 3. ARCHITECTURE
+```
+/assumptions   YAML: value, distribution, units, source, citation, rationale, last_reviewed
+/adapters      per-state + per-provider: fetch() → raw, clean() → canonical tables (PA, RI, CT, any-state national)
+/pipeline      Python: make data → authoritative downloads, checksums, provenance.json, Parquet
+/model         TypeScript: pure, typed, tested functions; shared by browser app + Node CLI; no I/O
+/districts     PA House (203) + Senate (50) boundaries; tract/county→district population-weighted crosswalks
+/bills         rule-based bill reader + bill definitions (HB 2186, SB 1346, HB 2185, parking bill, MPC update)
+/app           Next.js static export + MapLibre + deck.gl; DuckDB-WASM reads Parquet; no server, no DB
+/docs          templates: Model & Assumptions Overview, Policy Scenario Comparison, Data Provenance, Disclosures; DECISIONS.md; AI-USE-LOG.md
+/tests         unit · golden · economic invariants · sensitivity · retrocast regression · pipeline smoke (offline fixtures)
+```
+CI: license checks fail on copyleft/unknown (`license-checker`, `pip-licenses`); lockfiles pinned; Dependabot weekly; gitleaks.
+
+---
+
+
+## 4. THE MODEL
+### 4.1 Outcome measure
+**Units authorized by building permits (Census BPS)**, county → district → state, annual, five years. Justify: consistent nationally, monthly, long history (retrocast + siblings), closest observable signal to policy. Optional completions via documented lag.
+
+### 4.2 Baseline
+Per county: trend fitted to 10–20 years of BPS, conditioned on rates/costs; uncertainty from residual bootstrap + macro draws.
+
+### 4.3 Scenario increment
+```
+ΔU(c,s,t) = Σ_k  Eligible(c,k,s) × P_pencil(c,k,s,t) × Uptake(k,s,t) × UnitsPerProject(k)
+            × DemandAbsorption(c,t) × CapacityLimiter(c,t) − Substitution(c,s,t)
+```
+- **k = prototype** from the user-facing **prototype library**: detached ADU 600 sq ft, duplex, triplex, fourplex/6-plex ≤3 stories, TOD mid-rise, parking-light infill. Editable, sourced.
+- **Eligible:** tiered — T1 parcels+zoning where licensed (e.g., CT) → T2 parcels/land use → T3 county patchwork (PA via PASDA/county portals) → T4 national (footprints + NLCD + ACS structure counts + sibling imputation). Tier shown on every output.
+- **P_pencil (investor logic — our edge):** probability that **yield on cost ≥ required return**, where **required return = 10-yr Treasury + risk premium** (premium estimated from history of starts vs spreads) and financing cost follows the rate path, scaled by **lending conditions** (Fed Senior Loan Officer Survey). Value from FHFA HPI / ACS values / HUD FMR rents (cap-rate); cost = hard cost (BLS PPI-indexed) × size + soft + **fees** + **parking** + financing + land. Two investor types: **small local builders** (bank-credit sensitive; ADUs, missing middle) and **institutional** (yield/capital-flow sensitive; larger multifamily).
+- **Uptake:** distribution from **sibling evidence** of real reforms (CA ADUs, Portland RIP, Houston, Austin HOME, Minneapolis, Spokane…), with ramp.
+- **DemandAbsorption (jobs layer):** jobs and wages (QCEW), job creation/destruction and establishment births/deaths (Census BDS, QWI), commuting sheds (LODES), migration (IRS), income (BEA), household formation (ACS). Announced plant openings/closures (state announcements, WARN notices) as optional shocks.
+- **CapacityLimiter:** builder capacity (County Business Patterns); infrastructure flags (PA DEP Act 537 sewer limits).
+- **Substitution:** units that would have been built anyway.
+
+### 4.4 Scenario mechanics
+| Scenario | Change in the equation |
+|---|---|
+| ADU | Eligible = SF lots with room; ADU prototype; parking cost 0; owner-uptake ramp from siblings |
+| Missing middle | SF-restricted lots; 2–6 units ≤3 stories |
+| TOD | Major stops = rail/BRT + high-frequency bus (define headway); radius 0.5 mi (sensitivity 0.25/0.75); FAR/height uplift; parking reduced |
+| Parking | Parking cost removed; developer-provided parking from density/transit access (cited) |
+| Fees | $50K → $25K/unit benchmark **plus "PA reality" companion** (sampled real PA fees; no school impact fees; Act 209 limited) |
+| PA bills | §5 |
+
+### 4.5 Uncertainty and sensitivity
+Seeded Monte Carlo (~5,000 draws) over all YAML distributions + macro paths; **paired draws** for baseline vs scenario; P10/P50/P90, odds of meeting a goal (e.g., PA's **450,000 homes by 2035** target), confidence labels; tornado + variance shares ("which assumptions matter most").
+
+### 4.6 Economic invariants (tests)
+Fee cut never reduces output · removing parking cost never lowers P_pencil · higher Treasury yield never raises P_pencil (all else equal) · units built ≤ units allowed · ΔU = 0 with no new eligible lots · Σ counties = state · Σ districts = state · same seed ⇒ identical results · P10 ≤ P50 ≤ P90.
+
+---
+
+
+## 5. REAL PENNSYLVANIA BILLS (state-specific scenarios)
+| Bill | What | Status (as researched) | Model |
+|---|---|---|---|
+| **HB 2186** (Rep. John Inglis, D-Allegheny) | One ADU per residential lot **by right**, statewide; municipalities may set reasonable standards | Passed House 139–62; in Senate | ADU scenario, all municipalities |
+| **SB 1346** (Senate ADU bill; verify sponsor — Sen. Rothman circulated an ADU memo) | Senate ADU version; **currently excludes Philadelphia and Pittsburgh** | Senate Urban Affairs & Housing Committee 10–1; then Appropriations | ADU scenario with exclusions; **House vs Senate comparison** |
+| **HB 2185** (Inglis) | Duplex/triplex/quadplex in single-family zones | In committee | Missing middle |
+| **Parking-minimums bill** (House, referred Jan 26, 2026) | Prohibits municipal minimum parking | In committee | Parking scenario |
+| **MPC modernization** (Sen. Schwank) | Updates Municipalities Planning Code | Passed Senate June 2026 | Optional state-specific scenario |
+Goal reference: Shapiro housing plan — **450,000 new units by 2035**; ~**185,000 short** at current build rate. Verify every bill's text/status from the official legislature site before modeling; encode each bill in `/bills` with clause-to-parameter mappings and receipts.
+
+---
+
+
+## 6. VALIDATION — "Observatory-lite"
+- **Retrocasts** on several real reforms using **pre-reform data only**: CA ADU laws (HCD APR; ~1,336 permits 2016 → ~26,924 in 2023), Houston lot size, Portland RIP, Austin HOME, Minneapolis 2040 (construction effect contested), Spokane; Auckland as a contested case.
+- **Calibration card:** "our 80% ranges contained the actual outcome X% of the time."
+- **Sibling-blend counterfactuals** (synthetic-control style) with pre-trend checks and placebo tests.
+- **Live flagship:** **Pittsburgh's 2025 minimum lot-size reform** — tracked with real permit data since passage vs similar cities ("working / too early / underperforming"), shown honestly.
+- Mentor review of the method in Weeks 3–4.
+
+---
+
+
+## 7. THE PRODUCT (one interface, plain language first)
+1. **Landing:** two-sentence purpose, 60-second explainer, "Start".
+2. **Guided answer (three clicks, no training):** state → bill or reform → economic conditions → one sentence with range, odds, confidence, and a "why" line.
+3. **Chamber view (signature):** hemicycle of all **203 House / 50 Senate** seats colored by benefit (strong / moderate / minimal), majority line (102 / 26), toggles for **House vs Senate version** and **gap-finder amendments**; tap a seat → district report. **Benefit, not votes; no party coloring.**
+4. **District report (×253):** likely homes with range and where; who benefits; local tax revenue by taxing body; jobs/workforce context; concerns (sewer, parking, schools) addressed honestly; peer evidence; legislator, committees, co-sponsorships, **official office contact**; print/export.
+5. **Gap finder:** for low-benefit districts, the binding constraint + simulated fixes (e.g., septic/rural rehab provisions, infrastructure funding, LERTA abatement) and the effect on the benefit map.
+6. **Co-sponsor builder:** export co-sponsorship memo draft + all district appendices.
+7. **Scenario comparison:** all five benchmarks + PA bills side by side (fan charts), "what drives the difference"; scenario versioning with side-by-side compare.
+8. **3D statewide time-lapse** (deck.gl): 2026–2031, uncertainty as glow.
+9. **Show the math:** any county/district → full equation chain with receipts.
+10. **Assumptions + prototype library:** every parameter sourced, ranged, challengeable.
+11. **Proof:** retrocasts, calibration card, Pittsburgh live tracker.
+12. **Data ledger** (state availability vs used) + Disclosures.
+Usability musts: WCAG AA, keyboard/screen reader, mobile-friendly, fast, shareable links.
+
+---
+
+
+## 8. PLAN — nine weeks, with acceptance criteria
+**Priority if time runs short:** core model (4.1–4.6) → investor logic + demand → validation (retrocasts + calibration) → chamber view + district reports for HB 2186/SB 1346 → gap finder → co-sponsor export → remaining bills → time-lapse → Pittsburgh live tracker → polish.
+
+| Week | Build | Done when |
+|---|---|---|
+| **1** (Oct 14–20) | Repo from official template; gates on; Apache-2.0; skeleton; `make` targets; CI green; pipeline v0 (BPS, ACS, FHFA, NTD, footprints, FRED); baseline v0; assumptions YAML v0; book mentor office hours | Clean-checkout CI runs end to end on fixtures; PA baseline with ranges |
+| **2** (Oct 21–27) | Prototype library + pro formas; investor-logic P_pencil; eligibility tiers; ADU + fee scenarios; Monte Carlo + paired draws; invariants | ADU and fee scenarios give statewide P10/P50/P90; invariants pass |
+| **3** (Oct 28–Nov 3) | Missing middle, parking, TOD; PA-reality fees; sensitivity; sibling engine v1; demand/jobs layer v1; mentor review #1 | All 5 scenarios + sensitivity; siblings with receipts |
+| **4** (Nov 4–10) | Retrocast harness + calibration card; district boundaries + crosswalks; HB 2186 + SB 1346 encoded; data ledger | Retrocast chart; district totals sum to state; House vs Senate numbers |
+| **5** (Nov 11–17) | UI core: landing, guided answer, comparison, show-the-math, assumptions; chamber view v1; district report v1 | A non-technical person gets an answer in three clicks; chamber view live |
+| **6** (Nov 18–24) | Gap finder; co-sponsor export; HB 2185 + parking bill; Rhode Island run; CT comparison; Pittsburgh live tracker | Gap finder changes the map; RI works on national data |
+| **7** (Nov 25–Dec 1) | Time-lapse; accessibility + performance; legislator data (official sources) | WCAG pass; stable on mobile |
+| **8** (Dec 2–8) | Docs: Overview, Policy Comparison, Data Provenance, Disclosures, README; **repo public Dec 8–10**; SBOM; security triage | All gates green on the public repo |
+| **9** (Dec 9–15) | Deck (≤30, incl. roadmap), video (≤5 min), checklist, **submit Dec 15** | Submitted; confirmation saved |
+
+---
+
+
+## 10. WORKING AGREEMENTS
+- Every module has a header comment (what, why, inputs, outputs, method source); Paul can explain it in two sentences.
+- `AI-USE-LOG.md` (tool, what it generated, how verified) → Disclosures. `DECISIONS.md` (choice, rationale, alternatives) → Model Overview.
+- Parameters only in YAML. No network calls from `/model` or tests. Small commits; CI green before merge. No data, keys, or `.env` committed. License check before every new dependency.
+- Receipts rule: any number on screen reaches its source in one click.
+- No EaseScore code.
+
+---
+
+
+## 13. OPEN ITEMS TO VERIFY
+Bill texts, sponsors, and status (official site) · PA county data coverage (67 counties) · PA municipal fee sample · uptake rates from siblings · reform-tracker licenses · Open States + PA General Assembly data terms · sentiment/index data terms · TOD frequency threshold for PRT/SEPTA · completion lags · Rhode Island national-data run viability.
+
+## 14. ADDITIONS FROM PLANNING
+### 14a. Scenario stacking
+Users can combine **multiple bills** and **economic events** in one run. Bills are simulated jointly (not summed) so interactions are captured (e.g., parking repeal makes more ADUs pencil); output includes a decomposition: each bill, each event, and the interaction term. **Economic events** (user-entered or from public announcements/WARN notices): location, jobs, wages, timing → local multiplier (industry-specific ranges, cited) → commuting-shed demand (LODES) → share that becomes new homes vs higher rents, conditional on each place's ability to build. Extension of the jobs layer; build after core scenarios and the chamber view are solid.
+
+### 14b. Product refinements
+- **Prototype library** (user-facing, editable, sourced).
+- **Scenario versioning** with side-by-side compare (each saved scenario records its exact assumptions + model version).
+- **Secondary indicators panel:** fiscal, affordability, transit access — homes stay the headline.
+- **Usability acceptance test:** a first-time user gets an answer in three clicks with no training.
+
+### 14c. Brief standard (see private reference BRIEF-STYLE-GUIDE.md)
+Documents generated by the tool follow a fixed anatomy (Housing Impact Note in fiscal-note style; Policy Scenario Comparison; Model & Assumptions Overview; one-page District Report), institutional neutral voice, ranges first with the baseline in the same sentence, consistent rounding and units, chart titles that state the takeaway, specific caveats near the number, a "what skeptics argue" section, and a **banned-words check**. Text is assembled from templates + reviewed sentence patterns; **every number comes from one model run ID**; optional AI polish may rephrase but never change a number.
+
+## 15. SAFEGUARDS (lessons from criticized analyses)
+- **Number validator:** any number in generated text that doesn't match the run fails the build.
+- **Napkin check (CI):** every headline compared with simple arithmetic bounds and the range observed after past reforms; out-of-range results fail until reviewed.
+- **Invariance tests:** results must not change with units, aggregation order, or seed.
+- **Decisive-assumption panel** in every brief (results across that assumption's plausible range).
+- **Version-locked definitions** + public changelog; any change shows old vs new.
+- **Multiple counterfactuals + placebo tests** for every retrocast.
+- **Feasibility is never presented as production**; headline sentences always carry the range and "relative to current law."
+- **External replication** of one result before submission.
+
+## 16. DATA AND LICENSE STATUS
+Use the private reference SOURCES-AND-LICENSES.md and DATA-RECON-MISSION.md. Summary: federal data ✅ (public domain); Connecticut CAMA+parcels ✅ CC0 (drop owner fields); Open States ✅ (public domain/CC0); ODbL sources (Microsoft footprints, OSM, Overture) ⚠️ runtime download, aggregate outputs, attribution; state/county portals, GTFS feeds, palegis.us, sentiment and mortgage-rate series ⚠️ read terms; ❌ S&P 500 via FRED, Moody's/ICE spreads, NAHB HMI, National Zoning Atlas and Mercatus atlas files (no permission/license), Tennessee parcels for core, Mapbox, Google tiles, PolicyEngine. GEOS-based tools only in the pipeline, never shipped. CI license checks fail on copyleft/unknown.
+
+## 17. PRE-PUBLICATION CHECKLIST (before the repo goes public)
+- [ ] No strategy/business/outreach documents anywhere in history (`git log -p` search for: competitor, funding, outreach, Arnold strategy, pricing)
+- [ ] No secrets in history (gitleaks full-history scan)
+- [ ] No data files or samples that violate a license; no PII
+- [ ] README, LICENSE (Apache-2.0), Disclosures, Data Provenance complete
+- [ ] All gates pass on a clean clone
+- [ ] Paul's explicit go-ahead
