@@ -19,8 +19,14 @@ PII_COLUMNS = {c.lower() for c in yaml.safe_load(_CONFIG.read_text())["pii_colum
 
 
 def is_pii_column(name: str) -> bool:
+    """Exact names from the shared list, with spaces/underscores/hyphens treated alike.
+
+    Deliberately not a prefix match: statistical columns such as
+    `owner_occupied_units` are aggregates, not personal data, and must survive.
+    """
     n = name.strip().lower()
-    return n in PII_COLUMNS or n.replace(" ", "_") in PII_COLUMNS or n.startswith("owner")
+    variants = {n, n.replace(" ", "_"), n.replace("_", " "), n.replace("-", ""), n.replace(" ", "_").replace("-", "_")}
+    return bool(variants & PII_COLUMNS)
 
 
 def drop_pii_columns(df: pl.DataFrame) -> pl.DataFrame:

@@ -41,3 +41,39 @@ def test_or_needs_one_allowed_option():
 def test_and_needs_every_part_allowed():
     assert ok("MIT AND ISC")
     assert not ok("MIT AND CC-BY-3.0")
+
+
+def test_parentheses_and_precedence():
+    # Review finding: "(MIT OR GPL) AND GPL" must fail — GPL is required either way.
+    assert not ok("(MIT OR GPL-3.0-only) AND GPL-2.0-only")
+    assert ok("(MIT OR GPL-3.0-only) AND Apache-2.0")
+    assert ok("MIT AND ISC OR GPL-3.0")  # AND binds tighter: (MIT AND ISC) OR GPL
+    assert not ok("MIT AND (ISC OR GPL-3.0) AND LGPL-2.1")
+
+
+def test_semicolon_lists_are_and():
+    # pip-licenses joins classifiers with "; ": a GPL classifier must not hide behind MIT.
+    assert not ok("MIT License; GNU General Public License v3 (GPLv3)")
+    assert ok("MIT License; Apache Software License")
+
+
+def test_malformed_and_with_exceptions_fail():
+    assert not ok("(MIT")
+    assert not ok("MIT OR")
+    assert not ok("Apache-2.0 WITH LLVM-exception")
+
+
+def test_ai_detection_covers_coauthor_and_variants():
+    assert rules_check.r11_message("x\n\nAI-Assisted: Yes (Claude)\n", [], "c")
+    assert rules_check.r11_message("x\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n", [], "c")
+    assert not rules_check.r11_message("x\n\nAI-Assisted: yes\n", ["docs/AI-USE-LOG.md"], "c")
+    assert not rules_check.r11_message("plain human commit\n", [], "c")
+
+
+def test_email_allowlist_is_exact():
+    allow = ["noreply@anthropic.com", "@example.com"]
+    assert rules_check.email_allowed("noreply@anthropic.com", allow)
+    assert rules_check.email_allowed("a@example.com", allow)
+    at = "@"  # built at runtime so this file holds no literal address for R5 to flag
+    assert not rules_check.email_allowed(f"x{at}example.com.evil.io", allow)
+    assert not rules_check.email_allowed(f"someone{at}gmail.com", allow)

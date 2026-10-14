@@ -33,7 +33,9 @@ ROOT = Path(__file__).resolve().parent.parent
 CONFIG = yaml.safe_load((ROOT / "tools/rules/config.yaml").read_text())
 EXCEPTIONS = yaml.safe_load((ROOT / "tools/rules/license-exceptions.yaml").read_text())["exceptions"] or []
 
-AI_TRAILER = re.compile(r"^AI-Assisted:\s*yes\s*$", re.IGNORECASE | re.MULTILINE)
+AI_TRAILER = re.compile(r"^AI-Assisted:\s*yes\b", re.IGNORECASE | re.MULTILINE)
+# A Claude co-author line also marks a commit as AI-assisted.
+AI_COAUTHOR = re.compile(r"^Co-Authored-By:.*\b(Claude|Copilot|anthropic\.com)\b", re.IGNORECASE | re.MULTILINE)
 AI_LOG = "docs/AI-USE-LOG.md"
 
 
@@ -56,21 +58,43 @@ def git(*args: str) -> str:
     return subprocess.run(["git", *args], cwd=ROOT, check=True, capture_output=True, text=True).stdout
 
 
+# In --staged mode every check reads the STAGED blob (what will be committed),
+# not the working-tree file, which may differ.
+STAGED = False
+
+
 def repo_files(staged: bool) -> list[str]:
-    """Files that are (or are about to be) part of the repository."""
+    """Files that are (or are about to be) part of the repository.
+
+    Tracked/staged files are always checked, wherever they live; skip_dirs only
+    hides untracked, git-ignored-style output folders in full mode.
+    """
     if staged:
-        out = git("diff", "--cached", "--name-only", "--diff-filter=ACMR")
-    else:
-        out = git("ls-files", "--cached", "--others", "--exclude-standard")
+        return sorted(f for f in git("diff", "--cached", "--name-only", "--diff-filter=ACMR").splitlines() if f)
+    tracked = {f for f in git("ls-files", "--cached").splitlines() if f and (ROOT / f).is_file()}
     skip = tuple(d.rstrip("/") + "/" for d in CONFIG["skip_dirs"])
-    return sorted({f for f in out.splitlines() if f and not f.startswith(skip) and (ROOT / f).is_file()})
+    untracked = {f for f in git("ls-files", "--others", "--exclude-standard").splitlines()
+                 if f and not f.startswith(skip) and (ROOT / f).is_file()}
+    return sorted(tracked | untracked)
+
+
+def file_bytes(path: str) -> bytes:
+    if STAGED:
+        return subprocess.run(["git", "show", f":{path}"], cwd=ROOT, check=True, capture_output=True).stdout
+    return (ROOT / path).read_bytes()
+
+
+def file_size(path: str) -> int:
+    if STAGED:
+        return int(git("cat-file", "-s", f":{path}").strip())
+    return (ROOT / path).stat().st_size
 
 
 def read_text(path: str) -> str | None:
     try:
-        return (ROOT / path).read_text(encoding="utf-8")
-    except (UnicodeDecodeError, OSError):
-        return None  # binary
+        return file_bytes(path).decode("utf-8")
+    except (UnicodeDecodeError, OSError, subprocess.CalledProcessError):
+        return None  # binary or missing
 
 
 def suffix(path: str) -> str:
@@ -92,7 +116,7 @@ def r1_secrets(staged: bool) -> Result:
     if proc.returncode != 0:
         r.fail((proc.stdout + proc.stderr).strip()[-2000:])
     else:
-        r.details.append("working tree + staged" if staged else "full git history scanned")
+        r.details.append("staged changes" if staged else "every commit in the git history (uncommitted edits are covered by the pre-commit hook)")
     return r
 
 
@@ -103,22 +127,67 @@ ALIASES = {k.lower(): v for k, v in CONFIG["license_aliases"].items()}
 
 
 def license_ok(expr: str) -> bool:
-    """True when an SPDX-style expression is satisfiable with allowed licenses.
+    """True when a license expression is satisfiable with allowed licenses.
 
-    "A OR B" needs one allowed side; "A AND B" needs every part allowed.
+    Parses SPDX expressions with precedence (AND binds tighter than OR) and
+    parentheses: "A OR B" needs one allowed side, "A AND B" needs both.
+    pip-licenses joins several classifiers with ";" — treated as AND (every
+    listed license applies) unless an exception entry says otherwise.
+    Anything unparseable is not ok.
     """
     expr = expr.strip()
     if not expr:
         return False
-    alias = ALIASES.get(expr.lower())
-    if alias:
-        return alias in ALLOWED
-    flat = expr.replace("(", " ").replace(")", " ")
-    for option in re.split(r"\s+OR\s+|;\s*", flat, flags=re.IGNORECASE):
-        parts = [p.strip() for p in re.split(r"\s+AND\s+", option, flags=re.IGNORECASE) if p.strip()]
-        if parts and all(ALIASES.get(p.lower(), p) in ALLOWED for p in parts):
-            return True
-    return False
+    if expr.lower() in ALIASES:
+        return ALIASES[expr.lower()] in ALLOWED
+    parts = [p.strip() for p in expr.split(";")]
+    if len(parts) > 1:
+        return all(license_ok(p) for p in parts)
+    tokens = re.findall(r"\(|\)|[^\s()]+", expr)
+    pos = 0
+
+    def peek() -> str | None:
+        return tokens[pos] if pos < len(tokens) else None
+
+    def take() -> str:
+        nonlocal pos
+        pos += 1
+        return tokens[pos - 1]
+
+    def atom() -> bool:
+        tok = take()
+        if tok == "(":
+            val = or_expr()
+            if take() != ")":
+                raise ValueError("unbalanced parentheses")
+            return val
+        if tok.upper() in ("AND", "OR", "WITH", ")"):
+            raise ValueError(f"unexpected {tok}")
+        ok = ALIASES.get(tok.lower(), tok) in ALLOWED
+        if (peek() or "").upper() == "WITH":  # license exceptions (e.g. LLVM-exception) are not on our list
+            take(), take()
+            ok = False
+        return ok
+
+    def and_expr() -> bool:
+        val = atom()
+        while (peek() or "").upper() == "AND":
+            take()
+            val = atom() and val
+        return val
+
+    def or_expr() -> bool:
+        val = and_expr()
+        while (peek() or "").upper() == "OR":
+            take()
+            val = and_expr() or val
+        return val
+
+    try:
+        result = or_expr()
+    except (ValueError, IndexError):
+        return False
+    return result and pos == len(tokens)
 
 
 def excepted(ecosystem: str, name: str, version: str) -> bool:
@@ -188,8 +257,11 @@ def r4_data(files: list[str]) -> Result:
     r = Result("R4", "No large or raw data in repo")
     fixture_dir = CONFIG["fixture_dir"].rstrip("/") + "/"
     data_ext = set(CONFIG["data_extensions"])
+    generated = tuple(d.rstrip("/") + "/" for d in CONFIG["skip_dirs"] if d.startswith(("data/", "outputs")))
     for f in files:
-        size = (ROOT / f).stat().st_size
+        if f.startswith(generated):
+            r.fail(f"{f}: generated output must not be committed")
+        size = file_size(f)
         if size > CONFIG["max_file_bytes"]:
             r.fail(f"{f}: {size:,} bytes > {CONFIG['max_file_bytes']:,}")
         if f.startswith(fixture_dir):
@@ -206,25 +278,50 @@ EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 PHONE = re.compile(r"(?<![\d.])\(?\b[2-9]\d{2}\)?[-. ][2-9]\d{2}[-. ]\d{4}\b(?![\d.])")
 
 
+def email_allowed(email: str, allow: list[str]) -> bool:
+    e = email.lower()
+    return any(e.endswith(a) if a.startswith("@") else e == a for a in allow)
+
+
+def xlsx_text(path: str) -> str:
+    """All cell text of a workbook, one row per line, cells joined by '|' (for R5)."""
+    import io
+
+    import openpyxl
+    wb = openpyxl.load_workbook(io.BytesIO(file_bytes(path)), read_only=True, data_only=True)
+    lines = []
+    for ws in wb.worksheets:
+        for row in ws.iter_rows(values_only=True):
+            lines.append("|".join("" if v is None else str(v) for v in row))
+    return "\n".join(lines)
+
+
 def r5_pii(files: list[str]) -> Result:
     r = Result("R5", "No personal data")
     allow = [a.lower() for a in CONFIG["pii_email_allow"]]
     pii_cols = set(CONFIG["pii_column_names"])
     fixture_dir = CONFIG["fixture_dir"].rstrip("/") + "/"
     for f in files:
+        if f.endswith(("package-lock.json", "uv.lock")):
+            continue
         text = read_text(f)
-        if text is None or f.endswith(("package-lock.json", "uv.lock")):
+        if text is None and f.startswith(fixture_dir) and suffix(f) == ".xlsx":
+            text = xlsx_text(f)
+        if text is None:
+            if f.startswith(fixture_dir):
+                r.fail(f"{f}: binary fixture R5 cannot inspect — use a text format or teach R5 to read it")
             continue
         for m in EMAIL.finditer(text):
-            if not any(a in m.group(0).lower() for a in allow):
+            if not email_allowed(m.group(0), allow):
                 r.fail(f"{f}: email address '{m.group(0)}'")
         if f.startswith(fixture_dir):
             for m in PHONE.finditer(text):
                 r.fail(f"{f}: phone-number pattern '{m.group(0)}'")
-            header = re.split(r"[,|\t]", text.splitlines()[0].lower()) if text else []
-            hits = pii_cols & {h.strip().strip('"') for h in header}
-            if hits:
-                r.fail(f"{f}: PII column(s) {sorted(hits)}")
+            for line in text.splitlines()[:10]:  # header rows sit near the top
+                cells = {h.strip().strip('"').lower() for h in re.split(r"[,|\t]", line)}
+                hits = pii_cols & cells
+                if hits:
+                    r.fail(f"{f}: PII column(s) {sorted(hits)}")
     return r
 
 
@@ -288,8 +385,8 @@ def r10_languages(files: list[str]) -> Result:
 
 
 def r11_message(message: str, changed: list[str], label: str) -> list[str]:
-    if AI_TRAILER.search(message) and AI_LOG not in changed:
-        return [f"{label}: has 'AI-Assisted: yes' but does not update {AI_LOG}"]
+    if (AI_TRAILER.search(message) or AI_COAUTHOR.search(message)) and AI_LOG not in changed:
+        return [f"{label}: AI-assisted (trailer or AI co-author) but does not update {AI_LOG}"]
     return []
 
 
@@ -303,7 +400,8 @@ def r11_commit_msg(msg_file: str) -> Result:
 
 def r11_range(rev_range: str) -> Result:
     r = Result("R11", "AI-use log updated")
-    shas = git("rev-list", rev_range).split()
+    # Merge commits author nothing themselves; their parents are checked individually.
+    shas = git("rev-list", "--no-merges", rev_range).split()
     for sha in shas:
         msg = git("log", "-1", "--format=%B", sha)
         changed = git("show", "--name-only", "--format=", sha).splitlines()
@@ -321,7 +419,7 @@ def r12_restricted(files: list[str]) -> Result:
     exts = set(CONFIG["restricted_scan_extensions"])
     pats = [(re.compile(p["pattern"], re.IGNORECASE), p["why"]) for p in CONFIG["restricted_patterns"]]
     for f in files:
-        if suffix(f) not in exts or f.startswith("tools/rules/"):
+        if (suffix(f) not in exts and Path(f).name not in ("Makefile", "Dockerfile")) or f.startswith("tools/rules/"):
             continue
         text = read_text(f) or ""
         for rx, why in pats:
@@ -380,7 +478,8 @@ def r17_no_network() -> Result:
         r.fail("node --test is not configured with --import tests/model/no-network.ts")
     for f in (ROOT / "model").rglob("*.ts"):
         text = f.read_text()
-        if re.search(r"\bfetch\(|from ['\"](node:)?(http|https|net|fs)['\"]", text):
+        if re.search(r"\bfetch\(|\brequire\(|\bimport\(|XMLHttpRequest|WebSocket|"
+                     r"from ['\"](node:)?(https?|http2|net|tls|dgram|dns|fs|fs/promises|child_process|undici)['\"]", text):
             r.fail(f"{f.relative_to(ROOT)}: I/O or network import inside /model")
     return r
 
@@ -421,6 +520,8 @@ def main() -> int:
     if args.commit_msg:
         return report([r11_commit_msg(args.commit_msg)])
 
+    global STAGED
+    STAGED = args.staged
     files = repo_files(args.staged)
     results = [r1_secrets(args.staged)]
     if not (args.staged or args.skip_licenses):

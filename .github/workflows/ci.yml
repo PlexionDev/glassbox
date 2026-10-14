@@ -41,8 +41,13 @@ jobs:
         with:
           node-version-file: .nvmrc
 
+      # Only PATH/HOME and setup-uv's own cache/install locations pass through:
+      # no tokens or secrets reach the run (R18).
       - name: make all (fixture mode, empty environment)
-        run: env -i PATH="$PATH" HOME="$HOME" make all FIXTURES=1
+        run: >-
+          env -i PATH="$PATH" HOME="$HOME"
+          UV_CACHE_DIR="$UV_CACHE_DIR" UV_PYTHON_INSTALL_DIR="$UV_PYTHON_INSTALL_DIR"
+          make all FIXTURES=1
 
   rules:
     runs-on: ubuntu-latest
@@ -57,24 +62,31 @@ jobs:
 
       - name: Install gitleaks (pinned, checksum-verified)
         run: |
+          # Downloaded outside the checkout so the archive is never scanned as repo content (R4).
+          cd "$RUNNER_TEMP"
           v=8.30.1
           f=gitleaks_${v}_linux_x64.tar.gz
           curl -sSfL -o "$f" "https://github.com/gitleaks/gitleaks/releases/download/v${v}/${f}"
           echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $f" | sha256sum -c -
-          tar -xzf "$f" gitleaks && sudo mv gitleaks /usr/local/bin/
+          tar -xzf "$f" gitleaks && sudo mv gitleaks /usr/local/bin/ && rm "$f"
 
       - run: make setup
 
       - name: Rules Gate (+ R11 over this change's commits)
         run: |
+          # R11 range: the commits this event brings. Falls back to the whole
+          # history when there is no usable base (new branch, first push).
+          before="${{ github.event.before }}"
           if [ "${{ github.event_name }}" = "pull_request" ]; then
             range="${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}"
-          elif [ "${{ github.ref_name }}" != "main" ]; then
+          elif [ "${{ github.ref_name }}" != "main" ] && git rev-parse -q --verify origin/main >/dev/null; then
             range="origin/main..HEAD"
+          elif [ -n "$before" ] && ! echo "$before" | grep -q '^0*$' && git cat-file -e "$before^{commit}" 2>/dev/null; then
+            range="$before..HEAD"
           else
-            range="${{ github.event.before }}..${{ github.sha }}"
-            case "$range" in 0000000*) range="HEAD~1..HEAD" ;; esac
+            range="HEAD"
           fi
+          echo "R11 range: $range"
           uv run --frozen python tools/rules_check.py --commits "$range"
 
   sbom:

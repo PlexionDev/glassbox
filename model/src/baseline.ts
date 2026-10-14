@@ -12,18 +12,22 @@
  * Method: Work in log(units + 1), which keeps counts positive and treats a
  *         change from 100 to 120 like one from 1,000 to 1,200.
  *           start level = log of the average of the last few years
- *           trend       = median yearly change over the fit window × damping,
- *                         damping drawn per simulation (0 = flat, 1 = full trend)
+ *           trend       = median yearly change over the fit window, damped:
+ *                         year h of the forecast adds trend × φ^h (Gardner &
+ *                         McKenzie 1985), φ drawn per simulation (0 = flat,
+ *                         1 = the trend continues undamped)
  *           shocks      = each simulated year re-uses the deviation one real
  *                         historical year had from its county's average change;
  *                         the SAME historical year is used for every county in
  *                         a draw, so statewide booms and busts move together
  *                         (a residual bootstrap; Efron & Tibshirani 1993).
- *                         Shocks are centred so they average out in homes, not
- *                         just in logs: the expected path equals the trend path.
+ *                         Shocks are capped at ± shockCapLog (one-off surges
+ *                         such as Philadelphia's 2021 permit rush would
+ *                         otherwise dominate), then centred so they average
+ *                         out in homes, not just in logs.
  *         v0 does not yet condition on interest rates or construction costs
- *         (added in v1); a one-off surge in the fit window (e.g. Philadelphia
- *         2021) is resampled like any other shock and widens that county's range.
+ *         (added in v1). Counties without permits for every year of the fit
+ *         window are excluded and reported (see alignCounties), never zero-filled.
  */
 
 import { makeRng, randInt, sample, type Distribution } from "./rng.ts";
@@ -48,7 +52,10 @@ export interface BaselineSettings {
   horizonYears: number;
   fitWindowYears: number;
   startLevelYears: number;
+  /** φ: share of the trend that carries into each further year. */
   trendDamping: { value: number; distribution: Distribution };
+  /** Largest yearly shock (in log units) resampled from history. */
+  shockCapLog: number;
   draws: number;
   seed: number;
 }
@@ -76,6 +83,52 @@ export interface BaselineResult {
   countyTotalDraws?: Float64Array[];
 }
 
+export interface PermitRecord {
+  geoid: string;
+  name: string;
+  year: number;
+  /** null/undefined/NaN = no record for that county-year (not zero permits). */
+  units: number | null | undefined;
+}
+
+export interface ExcludedCounty {
+  geoid: string;
+  name: string;
+  missingYears: number[];
+}
+
+/**
+ * Turn long-format permit records into aligned county series for the fit window.
+ *
+ * A county missing any year of the window (e.g. Connecticut's 2022 switch from
+ * counties to planning regions) is EXCLUDED and listed — never zero-filled, which
+ * would fabricate a collapse in permits.
+ */
+export function alignCounties(
+  records: PermitRecord[],
+  fitWindowYears: number,
+): { input: BaselineInput; excluded: ExcludedCounty[] } {
+  const allYears = [...new Set(records.map((r) => r.year))].sort((a, b) => a - b);
+  const years = allYears.slice(-fitWindowYears);
+  for (let i = 1; i < years.length; i++) {
+    if (years[i] !== years[i - 1]! + 1) throw new Error(`permit history has a gap before ${years[i]}`);
+  }
+  const byCounty = new Map<string, { name: string; units: Map<number, number> }>();
+  for (const r of records) {
+    const c = byCounty.get(r.geoid) ?? { name: r.name, units: new Map() };
+    if (r.units != null && Number.isFinite(r.units)) c.units.set(r.year, r.units);
+    byCounty.set(r.geoid, c);
+  }
+  const counties: CountySeries[] = [];
+  const excluded: ExcludedCounty[] = [];
+  for (const [geoid, c] of [...byCounty].sort(([a], [b]) => a.localeCompare(b))) {
+    const missingYears = years.filter((y) => !c.units.has(y));
+    if (missingYears.length) excluded.push({ geoid, name: c.name, missingYears });
+    else counties.push({ geoid, name: c.name, units: years.map((y) => c.units.get(y)!) });
+  }
+  return { input: { years, counties }, excluded };
+}
+
 export function validateInput(input: BaselineInput, s: BaselineSettings): void {
   const { years, counties } = input;
   for (let i = 1; i < years.length; i++) {
@@ -86,6 +139,7 @@ export function validateInput(input: BaselineInput, s: BaselineSettings): void {
   }
   if (s.startLevelYears < 1 || s.startLevelYears > s.fitWindowYears) throw new Error("bad startLevelYears");
   if (!(s.horizonYears >= 1 && s.draws >= 1)) throw new Error("horizonYears and draws must be ≥ 1");
+  if (!(s.shockCapLog > 0)) throw new Error("shockCapLog must be > 0");
   for (const c of counties) {
     if (c.units.length !== years.length) throw new Error(`${c.geoid}: ${c.units.length} values for ${years.length} years`);
     if (c.units.some((u) => !(u >= 0 && Number.isFinite(u)))) throw new Error(`${c.geoid}: units must be finite and ≥ 0`);
@@ -128,7 +182,8 @@ export function runBaseline(
     // Centre the shocks so that, measured in homes (not logs), they average
     // out: E[exp(shock)] = 1. Without this, compounding skewed shocks pushes
     // the expected number of homes up every year even with no trend.
-    const centred = diffs.map((x) => x - avgDiff);
+    const cap = s.shockCapLog;
+    const centred = diffs.map((x) => Math.max(-cap, Math.min(cap, x - avgDiff)));
     const meanNeutral = Math.log(mean(centred.map(Math.exp)));
     const resid = centred.map((x) => x - meanNeutral);
     const recentAnnualMean = mean(window.slice(-s.startLevelYears));
@@ -139,8 +194,10 @@ export function runBaseline(
     const total = new Float64Array(D);
     for (let d = 0; d < D; d++) {
       let level = start;
+      let phiPow = 1;
       for (let h = 0; h < H; h++) {
-        level += damping[d]! * trendLog + resid[shockIdx[d * H + h]!]!;
+        phiPow *= damping[d]!; // φ^(h+1)
+        level += phiPow * trendLog + resid[shockIdx[d * H + h]!]!;
         const units = Math.max(0, Math.expm1(level));
         yearDraws[h]![d] = units;
         stateYear[h]![d]! += units;
@@ -175,4 +232,16 @@ export function napkinCheck(result: BaselineResult, low = 0.5, high = 1.5): { ok
   const perYear = result.state.total.p50 / result.years.length;
   const ratio = result.state.recentAnnualMean > 0 ? perYear / result.state.recentAnnualMean : 1;
   return { ok: ratio >= low && ratio <= high, ratio };
+}
+
+/**
+ * County-level napkin check: counties whose median pace is far from their own
+ * recent pace (outside low–high ×) are listed for review. Small counties swing
+ * more, so the band is wider than the statewide one.
+ */
+export function countyFlags(result: BaselineResult, low = 1 / 3, high = 3): { geoid: string; name: string; ratio: number }[] {
+  return result.counties
+    .filter((c) => c.recentAnnualMean >= 1)
+    .map((c) => ({ geoid: c.geoid, name: c.name, ratio: c.total.p50 / result.years.length / c.recentAnnualMean }))
+    .filter((f) => f.ratio < low || f.ratio > high);
 }

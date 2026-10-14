@@ -69,7 +69,7 @@ restricted_patterns:
     why: "Google Maps / tiles are proprietary"
   - pattern: 'policyengine'
     why: "PolicyEngine is AGPL"
-restricted_scan_extensions: [".py", ".ts", ".tsx", ".js", ".mjs", ".cjs", ".json", ".yaml", ".yml", ".toml", ".lock"]
+restricted_scan_extensions: [".sh", ".py", ".ts", ".tsx", ".js", ".mjs", ".cjs", ".json", ".yaml", ".yml", ".toml", ".lock"]
 
 # R13 — strategy content that must stay in ~/Projects/permit-private/.
 strategy_patterns:

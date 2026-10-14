@@ -4,7 +4,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { napkinCheck, runBaseline, type BaselineInput, type BaselineSettings } from "../../model/index.ts";
+import { alignCounties, countyFlags, napkinCheck, runBaseline, type BaselineInput, type BaselineSettings } from "../../model/index.ts";
 
 const years = Array.from({ length: 16 }, (_, i) => 2010 + i);
 const wobble = (base: number, growth: number) =>
@@ -25,6 +25,7 @@ const settings: BaselineSettings = {
   fitWindowYears: 15,
   startLevelYears: 3,
   trendDamping: { value: 0.5, distribution: { type: "uniform", min: 0, max: 1 } },
+  shockCapLog: 0.8,
   draws: 2000,
   seed: 7,
 };
@@ -104,4 +105,52 @@ test("bad inputs are rejected", () => {
   assert.throws(() => runBaseline({ years, counties: [{ geoid: "x", name: "x", units: [1] }] }, settings), /values/);
   assert.throws(() => runBaseline({ years, counties: [{ geoid: "x", name: "x", units: years.map(() => -1) }] }, settings), /≥ 0/);
   assert.throws(() => runBaseline(input, { ...settings, fitWindowYears: 40 }), /fitWindowYears/);
+});
+
+test("a county missing a year is excluded and reported, never zero-filled", () => {
+  // Review finding: Connecticut's 2022 county → planning-region switch left
+  // county-years with no record; zero-filling collapsed the forecast to ~160 homes.
+  const recs = [
+    ...years.map((year) => ({ geoid: "1", name: "Whole", year, units: 100 })),
+    ...years.filter((y) => y < 2022).map((year) => ({ geoid: "2", name: "Old county", year, units: 5000 })),
+    ...years.filter((y) => y >= 2022).map((year) => ({ geoid: "3", name: "New region", year, units: 5000 })),
+    { geoid: "4", name: "Null year", year: 2020, units: null },
+    ...years.filter((y) => y !== 2020).map((year) => ({ geoid: "4", name: "Null year", year, units: 50 })),
+  ];
+  const { input: aligned, excluded } = alignCounties(recs, 15);
+  assert.deepEqual(aligned.counties.map((c) => c.geoid), ["1"]);
+  assert.deepEqual(excluded.map((e) => e.geoid), ["2", "3", "4"]);
+  assert.deepEqual(excluded.find((e) => e.geoid === "4")!.missingYears, [2020]);
+  assert.equal(aligned.years.length, 15);
+  // Years before the fit window may be missing without excluding the county.
+  const late = alignCounties(recs.filter((r) => !(r.geoid === "1" && r.year === 2010)), 15);
+  assert.ok(late.input.counties.some((c) => c.geoid === "1"));
+});
+
+test("one huge surge does not set a county's whole range (shock cap)", () => {
+  const base = years.map((_, i) => 3000 + 300 * Math.sin(i));
+  const surge = base.map((u, i) => (years[i] === 2021 ? 25000 : u));
+  const run = (units: number[], cap: number) =>
+    runBaseline({ years, counties: [{ geoid: "p", name: "P", units }] }, { ...settings, shockCapLog: cap }).state.total;
+  const capped = run(surge, 0.8);
+  const uncapped = run(surge, 50);
+  assert.ok(capped.p90 - capped.p10 < uncapped.p90 - uncapped.p10);
+  assert.throws(() => run(base, 0), /shockCapLog/);
+});
+
+test("damping fades the trend over the horizon (φ^h)", () => {
+  const grow = { years, counties: [{ geoid: "g", name: "G", units: years.map((_, i) => Math.round(100 * 1.1 ** i)) }] };
+  const at = (phi: number) => runBaseline(grow, { ...settings, trendDamping: { value: phi, distribution: { type: "fixed" } } }).state.byYear.map((r) => r.p50);
+  const half = at(0.5);
+  const full = at(1);
+  // With φ = 0.5 the yearly increase shrinks; with φ = 1 it holds steady (~10%).
+  assert.ok(half[4]! / half[3]! < half[1]! / half[0]!);
+  assert.ok(Math.abs(full[4]! / full[3]! - 1.1) < 0.02);
+});
+
+test("county review flags catch a county far from its recent pace", () => {
+  const r = runBaseline(input, settings);
+  assert.deepEqual(countyFlags(r), []);
+  const odd = { ...r, counties: r.counties.map((c, i) => (i === 0 ? { ...c, recentAnnualMean: c.recentAnnualMean * 10 } : c)) };
+  assert.deepEqual(countyFlags(odd).map((f) => f.geoid), ["99001"]);
 });

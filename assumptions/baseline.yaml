@@ -40,17 +40,36 @@ parameters:
     last_reviewed: 2026-10-14
 
   - id: trend_damping
-    label: Share of the historical county trend expected to continue
+    label: How much of each county's past trend carries into each further year (φ)
     value: 0.5
     distribution: { type: uniform, min: 0.0, max: 1.0 }
-    units: share (0 = no trend, 1 = full trend continues)
+    units: share per year (0 = no trend, 1 = trend continues undamped)
     source: Forecasting practice (damped-trend models)
     citation: Gardner & McKenzie (1985), "Forecasting Trends in Time Series", Management Science 31(10)
     rationale: >-
-      Extrapolating a county's past growth rate in full tends to overshoot;
-      assuming no trend ignores real momentum. We do not know which is right,
-      so every draw picks a value anywhere between the two and the range shows
-      the uncertainty.
+      Year h of the forecast adds the county's historical trend times φ^h, so
+      the trend fades over the horizon unless φ is near 1. Extrapolating past
+      growth in full tends to overshoot; assuming no trend ignores real
+      momentum. We do not know which is right, so each simulated future draws
+      φ anywhere between 0 and 1 and the range carries that uncertainty. The
+      2011–2025 window starts at the post-2008 trough, which tilts trends up;
+      damping limits how far that carries.
+    last_reviewed: 2026-10-14
+
+  - id: shock_cap_log
+    label: Largest one-year swing resampled from history
+    value: 0.8
+    distribution: { type: fixed }
+    units: change in log(units + 1) (0.8 ≈ a 2.2× rise or fall in one year)
+    source: Census BPS, Pennsylvania counties 2011–2025 (95th percentile of absolute year-to-year deviations)
+    citation: data/processed/permits_county_annual.parquet; docs/DECISIONS.md D-014
+    rationale: >-
+      Rare one-off surges — Philadelphia permitted 25,257 units in 2021 against
+      3,000–5,700 in surrounding years, ahead of a change to its tax abatement —
+      are policy events, not the ordinary ups and downs a baseline should
+      resample. Capping at the 95th percentile keeps 19 in 20 historical shocks
+      unchanged and stops one event from setting a county's whole range.
+      Sensitivity at 0.6 and uncapped is planned.
     last_reviewed: 2026-10-14
 
   - id: draws

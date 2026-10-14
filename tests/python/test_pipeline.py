@@ -33,6 +33,12 @@ def test_pii_columns_are_dropped():
     assert drop_pii_columns(df).columns == ["Link", "Zone"]
 
 
+def test_aggregate_owner_statistics_are_kept():
+    # Review finding: a prefix match would have dropped census aggregates.
+    df = pl.DataFrame({"owner_occupied_units": [10], "Owner": ["X"]})
+    assert drop_pii_columns(df).columns == ["owner_occupied_units"]
+
+
 def test_every_source_has_an_adapter_with_the_interface():
     import importlib
     for s in load_sources():

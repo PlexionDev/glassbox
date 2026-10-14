@@ -65,6 +65,8 @@ def test_h15_annual_means():
     y2024 = df.filter(pl.col("year") == 2024).row(0, named=True)
     assert y2024["ust_10y_pct"] == pytest.approx(4.208, abs=0.001)
     assert y2024["trading_days"] == 250
+    assert y2024["partial_year"] is False
+    assert df.filter(pl.col("year") == 2026).row(0, named=True)["partial_year"] is True  # extract runs to Oct 2026
     # 30-year bond was not issued 2002–2006: those years are null or partial, never zero.
     assert (df["ust_30y_pct"].drop_nulls() > 0).all()
 
