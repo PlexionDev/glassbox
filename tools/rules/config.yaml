@@ -1,0 +1,96 @@
+# Configuration for tools/rules_check.py (the Rules Gate, RULES-GATE.md §4a).
+# Changing anything in this file changes what the gate enforces; record the
+# reason in docs/DECISIONS.md.
+
+# R2 — licenses we accept for dependencies (SPDX ids). Anything else fails
+# until Paul approves it in license-exceptions.yaml.
+license_allowlist:
+  - MIT
+  - MIT-0
+  - Apache-2.0
+  - BSD-2-Clause
+  - BSD-3-Clause
+  - ISC
+  - 0BSD
+  - Python-2.0
+  - Zlib
+
+# Classifier / free-text spellings mapped to SPDX ids. Only unambiguous ones:
+# a bare "BSD License" is NOT mapped (could be 4-clause), so it must be
+# resolved from the package's license file or an exception entry.
+license_aliases:
+  "MIT License": MIT
+  "The MIT License": MIT
+  "MIT license": MIT
+  "Apache Software License": Apache-2.0
+  "Apache License 2.0": Apache-2.0
+  "Apache License, Version 2.0": Apache-2.0
+  "Apache 2.0": Apache-2.0
+  "Apache-2": Apache-2.0
+  "BSD 3-Clause": BSD-3-Clause
+  "BSD-3": BSD-3-Clause
+  "3-Clause BSD License": BSD-3-Clause
+  "BSD 2-Clause": BSD-2-Clause
+  "ISC License (ISCL)": ISC
+  "ISC License": ISC
+  "Python Software Foundation License": Python-2.0
+  "PSF-2.0": Python-2.0
+
+# R4 — data files.
+max_file_bytes: 5000000
+fixture_dir: data/sample
+max_fixture_bytes: 1000000
+data_extensions: [".parquet", ".csv", ".geojson", ".shp", ".gpkg", ".tif", ".tiff", ".zip", ".xlsx", ".dat", ".feather", ".arrow"]
+
+# R5 — personal data. Column names that must never appear in fixtures.
+pii_column_names: ["owner", "owner1", "owner2", "co-owner", "coowner", "owner_name", "ownername", "mailing address", "mailing_address", "mail_addr", "taxpayer"]
+# Emails that are fine to appear in committed text.
+pii_email_allow: ["noreply@anthropic.com", "@example.org", "@example.com", "noreply@github.com", "@users.noreply.github.com"]
+
+# R10 — languages that are not memory-safe (we author none).
+forbidden_source_extensions: [".c", ".cc", ".cpp", ".cxx", ".h", ".hh", ".hpp", ".m", ".mm", ".asm", ".s"]
+
+# R12 — restricted sources / libraries (regex, case-insensitive). Applies to
+# code and config, not prose: docs may say we do NOT use something.
+restricted_patterns:
+  - pattern: 'zoningatlas\.org|national[ _-]?zoning[ _-]?atlas|land ?use ?atlas'
+    why: "National Zoning Atlas / Mercatus atlas files: no license for reuse"
+  - pattern: '\bSP500\b'
+    why: "S&P 500 via FRED is copyrighted"
+  - pattern: '\bBAML[A-Z0-9]+|\bMoody'
+    why: "ICE BofA / Moody's spread series are third-party copyrighted"
+  - pattern: '\bNAHB\b'
+    why: "NAHB/Wells Fargo HMI is proprietary"
+  - pattern: 'comptroller\.tn\.gov'
+    why: "Tennessee parcels: automated downloads not permitted"
+  - pattern: '"mapbox-gl"|@mapbox/mapbox-gl'
+    why: "Mapbox GL JS v2+ is proprietary (use MapLibre)"
+  - pattern: 'maps\.googleapis|tile\.googleapis|@googlemaps/|google-maps'
+    why: "Google Maps / tiles are proprietary"
+  - pattern: 'policyengine'
+    why: "PolicyEngine is AGPL"
+restricted_scan_extensions: [".py", ".ts", ".tsx", ".js", ".mjs", ".cjs", ".json", ".yaml", ".yml", ".toml", ".lock"]
+
+# R13 — strategy content that must stay in ~/Projects/permit-private/.
+strategy_patterns:
+  - '\bcompetitors?\b'
+  - '\bcompetitive (landscape|picture|positioning)\b'
+  - '\boutreach\b'
+  - '\bfundrais\w*'
+  - '\bfunding (ask|strategy|plan)\b'
+  - '\bgrant proposal\b'
+  - '\bbusiness (plan|model)\b'
+  - '\bgo-to-market\b'
+  - '\bpricing (tier|plan|model)\b'
+  - '\bopen-core\b'
+  - '\brevenue model\b'
+  - '\bletters? of (intent|support)\b'
+  - '\beasescore\b'
+  - '\burbanfootprint\b'
+  - '\bgridics\b'
+  - '\bmapcraft\b'
+# Files allowed to name these topics because they state the rule itself.
+strategy_exempt: ["CLAUDE.md", "RULES-GATE.md", "tools/rules/config.yaml"]
+
+# Paths never scanned (generated / vendored).
+skip_dirs: [".git", "node_modules", ".venv", "data/raw", "data/processed", "outputs", ".pytest_cache", "dist", "build", "out"]

@@ -1,0 +1,27 @@
+[project]
+name = "permit"
+version = "0.1.0"
+description = "PERMIT — Policy Evaluation and Residential Market Impact Tool (data pipeline)"
+license = "Apache-2.0"
+requires-python = ">=3.13"
+dependencies = [
+    "polars>=1.30",
+    "pyyaml>=6.0",
+    "openpyxl>=3.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4",
+    "pytest-socket>=0.7",
+    "pip-licenses>=5.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests/python"]
+pythonpath = ["."]
+# R17: tests never touch the network.
+addopts = "--disable-socket -q"

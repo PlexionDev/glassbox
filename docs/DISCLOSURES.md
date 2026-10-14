@@ -1,44 +1,55 @@
 # Disclosures
 
 AI-assisted development is welcome. This document exists so reviewers can
-confirm that your tool's code, models, services, and dependencies are compatible
-with the challenge's open-source and downstream-use requirements. Disclose
-material use; incidental use of a general coding assistant is lower risk but
-should still be noted if its terms affect your submission.
+confirm that the tool's code, models, services, and dependencies are compatible
+with the challenge's open-source and downstream-use requirements.
+
+> **Status:** Week 1 stub — kept current as the build proceeds; finalized before submission.
 
 # AI-Assisted Code Generation
 
-[List any AI coding tools you used in a material way (e.g., for generating core
-logic). Confirm that the tool's terms permit submitting and openly licensing the
-generated output. You remain responsible for understanding, testing, and
-securing all code you submit.]
+| Tool | Model | How it was used | Verification |
+| ---- | ----- | --------------- | ------------ |
+| Claude Code (Anthropic) | Claude Opus 5.5 (`claude-opus-5-5`) | Drafts code, tests and documentation under Paul Martinez's direction; every change is logged in [AI-USE-LOG.md](AI-USE-LOG.md) | Automated tests, the Rules Gate (`make rules-check`), and Paul's review; Paul can explain every module |
+
+Anthropic's commercial terms assign rights in generated output to the user, which permits releasing it under Apache-2.0. *(To confirm against the current terms before submission.)*
+
+Commits containing AI-generated code carry the trailer `AI-Assisted: yes`; the Rules Gate (R11) rejects such a commit unless it also updates the AI-use log.
 
 # Pretrained Models, Weights, and Embeddings
 
-[List any pretrained models, model weights, embeddings, or model libraries your
-tool incorporates or requires. For each, give the name, source, and the license
-or terms that govern it. Flag any noncommercial, field-of-use, or
-acceptable-use restrictions.]
+None. The tool does not use any pretrained model. (An optional, off-by-default assistant for reading bill text may be added later; if so it will use a permissively licensed model and be listed here.)
 
 | Model / asset | Source | License / terms | Restrictions |
 | ------------- | ------ | --------------- | ------------ |
-| [name] | [URL] | [license] | [none / noncommercial / etc.] |
+| none | — | — | — |
 
 # External APIs and Hosted Services
 
-[List any API or hosted service your tool needs to function. Note whether there
-is a free tier, whether access could lapse, and any terms limiting commercial,
-government, or downstream use. Reviewers prioritize tools whose data and services
-remain freely available to end users.]
+The tool needs no API key and no hosted service to run. `make data` downloads public files from the publishers listed in [DATA_PROVENANCE.md](DATA_PROVENANCE.md) (U.S. Census Bureau, FHFA, Federal Reserve Board, U.S. DOT). The model and the app run entirely on the user's machine.
 
 # Dependency Licenses
 
-[Confirm that your runtime dependencies are permissively licensed and compatible with closed-source downstream integration. Copyleft (GPL, AGPL, LGPL, MPL, EUPL), source-available-but-not-open-source, noncommercial, or unknown-license dependencies must be flagged here and resolved. Your SBOM (exported from GitHub's dependency graph) is the source of truth; summarize any exceptions.]
+All dependencies are checked automatically by `make rules-check` (R2) against an allowlist of permissive licenses (MIT, Apache-2.0, BSD-2/3-Clause, ISC, 0BSD, Python-2.0, Zlib). The SBOM is the source of truth; CI produces CycloneDX SBOMs on every push.
 
 | Dependency | License | Runtime or dev-only | Notes |
 | ---------- | ------- | ------------------- | ----- |
-| [name] | [license] | [runtime / dev] | [ok / flagged] |
+| polars | MIT | runtime (pipeline) | dataframes, Parquet |
+| PyYAML | MIT | runtime (pipeline) | YAML |
+| openpyxl, et_xmlfile | MIT | runtime (pipeline) | reads FHFA's Excel file |
+| hyparquet | MIT | runtime (model CLI/app) | reads Parquet in JavaScript |
+| yaml | ISC | runtime (model CLI/app) | reads assumption files |
+| pytest, pluggy, iniconfig, pytest-socket | MIT | dev | tests |
+| packaging | Apache-2.0 OR BSD-2-Clause | dev | via pytest |
+| Pygments | BSD-2-Clause | dev | via pytest |
+| pip-licenses, wcwidth | MIT | dev | license check |
+| prettytable | BSD-3-Clause | dev | via pip-licenses |
+| typescript (+ platform binaries) | Apache-2.0 | dev | type checking |
+| @types/node, undici-types | MIT | dev | type definitions |
+
+Considered and **not** used because a transitive dependency failed the allowlist: vitest (pulls in `lightningcss`, MPL-2.0) and license-checker (pulls in CC0-1.0 and BlueOak-1.0.0 packages). See [DECISIONS.md](DECISIONS.md) D-006.
 
 # Generated or Copied Code
 
-[Note any code copied or adapted from external sources, and the license it came under. Ensure attribution requirements (e.g., an entry in NOTICE) are met.]
+- **Challenge starter template** (`theturnout/housing-challenge-starter-template`, Apache-2.0): this repository was created from it. Retained: `.github/` workflows and templates, `docs/` deliverable templates, `examples/command-contract/`, `.env.example`, `.gitignore`, `LICENSE`, `SECURITY.md`, `SUBMISSION_CHECKLIST.md`, `data/README.md`, `data/DATA_SOURCES.md`. Our modifications are visible in git history after the organizers' commits.
+- No other code has been copied or adapted.

@@ -1,0 +1,38 @@
+# PERMIT command contract.
+#   make setup        install pinned Python (uv) and Node (npm ci) dependencies; install git hooks
+#   make data         download every dataset from its authoritative source -> data/processed/
+#   make data FIXTURES=1   same pipeline, reading the small offline extracts in data/sample/
+#   make test         Python + TypeScript test suites (network disabled)
+#   make app          run the tool (Week 1: PA baseline CLI; the web app lands in Week 5)
+#   make all          setup + data + test + app
+#   make rules-check  the Rules Gate (RULES-GATE.md §4a)
+# No API keys are needed for any target.
+
+.PHONY: setup data test app all rules-check clean
+
+FIXTURES ?= 0
+PIPELINE_FLAGS := $(if $(filter 1,$(FIXTURES)),--fixtures,)
+
+setup:
+	uv sync --frozen
+	npm ci --no-audit --no-fund
+	@if [ -d .git ]; then git config core.hooksPath .githooks && echo "git hooks installed (.githooks)"; fi
+
+data:
+	uv run --frozen python -m pipeline.run $(PIPELINE_FLAGS)
+
+test:
+	uv run --frozen pytest
+	npx --no-install tsc --noEmit
+	npm test --silent
+
+app:
+	node cli/baseline.ts $(if $(filter 1,$(FIXTURES)),--fixtures,)
+
+all: setup data test app
+
+rules-check:
+	uv run --frozen python tools/rules_check.py
+
+clean:
+	rm -rf data/raw data/processed outputs

@@ -1,0 +1,11 @@
+# Dependencies whose license string the automated check (R2) cannot resolve on
+# its own, each approved by Paul after reading the actual license text.
+# Format:
+#   - ecosystem: npm | python
+#     package: name
+#     version: exact version (re-approve on upgrade)
+#     resolved_license: SPDX id(s) that apply
+#     reason: what was checked
+#     approved_by: Paul
+#     date: YYYY-MM-DD
+exceptions: []
