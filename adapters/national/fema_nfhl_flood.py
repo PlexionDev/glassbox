@@ -30,6 +30,8 @@ Source: FEMA NFHL MapServer, https://hazards.fema.gov/arcgis/rest/services/publi
 from __future__ import annotations
 
 import json
+import math
+import zipfile
 from collections import defaultdict
 from pathlib import Path
 from urllib.parse import urlencode
@@ -90,7 +92,24 @@ def community_counties(path: Path) -> dict[str, str]:
     return {k: v[1] for k, v in best.items()}
 
 
+SQDEG_TO_SQMI = 69.17 * 69.17  # × cos(latitude): one square degree in square miles
+
+
+def _county_land(raw_dir: Path, vintage: int = 2024) -> dict[str, tuple[float, float, float]]:
+    """County land and water area (sq mi) and latitude from the Census Gazetteer cached by census_gazetteer_counties."""
+    zip_path = raw_dir.parent / "census_gazetteer_counties" / f"{vintage}_Gaz_counties_national.zip"
+    if not zip_path.exists():
+        return {}
+    with zipfile.ZipFile(zip_path) as z:
+        text = z.read(next(n for n in z.namelist() if n.endswith(".txt"))).decode("utf-8-sig")
+    lines = [ln.rstrip().split("\t") for ln in text.splitlines() if ln.strip()]
+    head = [h.strip() for h in lines[0]]
+    i_g, i_l, i_w, i_lat = head.index("GEOID"), head.index("ALAND_SQMI"), head.index("AWATER_SQMI"), head.index("INTPTLAT")
+    return {r[i_g]: (float(r[i_l]), float(r[i_lat]), float(r[i_w])) for r in lines[1:]}
+
+
 def clean(raw_dir: Path, source: dict) -> pl.DataFrame:
+    land_of = _county_land(raw_dir, int(source.get("fetch", {}).get("gazetteer_vintage", 2024)))
     mapping_path = raw_dir / MAPPING_FILE
     community = community_counties(mapping_path) if mapping_path.exists() else {}
     zone_area: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
@@ -118,16 +137,39 @@ def clean(raw_dir: Path, source: dict) -> pl.DataFrame:
         land = sum(v for z, v in zones.items() if z not in NOT_LAND)
         if land <= 0:
             continue
-        sfha = sum(v for z, v in zones.items() if z in SFHA_ZONES)
+        v_area = sum(v for z, v in zones.items() if z in V_ZONES)
+        a_area = sum(v for z, v in zones.items() if z in A_ZONES)
+        clipped = False
+        if geoid in land_of:
+            # Clip to land (D-055): zones drawn over bays, rivers and ocean count mapped area beyond the county's
+            # land. The excess (capped at the county's water area) is water inside flood zones, removed from V and A
+            # zones in proportion to their areas; shares are over county land area. An approximation — a
+            # polygon-level clip against Census water areas is the exact fix.
+            land_sqmi, lat, water_sqmi = land_of[geoid]
+            to_sqmi = SQDEG_TO_SQMI * math.cos(math.radians(lat))
+            v_sqmi, a_sqmi, mapped_sqmi = v_area * to_sqmi, a_area * to_sqmi, land * to_sqmi
+            # never remove more than the county's actual water area (guards against area-conversion error)
+            water = min(max(0.0, mapped_sqmi - land_sqmi), water_sqmi)
+            clipped = water > 0
+            flood_sqmi = v_sqmi + a_sqmi
+            if flood_sqmi > 0:
+                keep = max(0.0, flood_sqmi - water) / flood_sqmi
+                v_sqmi, a_sqmi = v_sqmi * keep, a_sqmi * keep
+            denom = min(mapped_sqmi, land_sqmi) if land_sqmi > 0 else mapped_sqmi
+            v_share, a_share = v_sqmi / denom, a_sqmi / denom
+        else:
+            v_share, a_share = v_area / land, a_area / land
         rows.append({
             "geoid": geoid,
             "mapped_area": total,
-            "sfha_share": sfha / land,
-            "vzone_share": sum(v for z, v in zones.items() if z in V_ZONES) / land,
-            "a_share": sum(v for z, v in zones.items() if z in A_ZONES) / land,
+            "sfha_share_unclipped": min(1.0, (v_area + a_area) / land),
+            "vzone_share_unclipped": min(1.0, v_area / land),
+            "sfha_share": min(1.0, v_share + a_share),
+            "vzone_share": min(1.0, v_share),
+            "a_share": min(1.0, a_share),
             "n_dfirm": len(ids[geoid]),
-            "basis": "community rollup" if geoid in rollup else "countywide",
+            "basis": ("community rollup" if geoid in rollup else "countywide") + ("; clipped to land" if clipped else ""),
         })
-    schema = {"geoid": pl.Utf8, "mapped_area": pl.Float64, "sfha_share": pl.Float64, "vzone_share": pl.Float64,
+    schema = {"geoid": pl.Utf8, "mapped_area": pl.Float64, "sfha_share_unclipped": pl.Float64, "vzone_share_unclipped": pl.Float64, "sfha_share": pl.Float64, "vzone_share": pl.Float64,
               "a_share": pl.Float64, "n_dfirm": pl.Int64, "basis": pl.Utf8}
     return pl.DataFrame(rows, schema=schema).sort("geoid")

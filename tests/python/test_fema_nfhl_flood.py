@@ -36,8 +36,9 @@ def test_county_coverage(df):
 def test_allegheny_matches_published_query(df):
     # FEMA layer 28 query for DFIRM_ID 42003C: T = 0.01042, F = 0.19429 square degrees -> 5.1 percent.
     a = df.filter(pl.col("geoid") == "42003").row(0, named=True)
-    assert a["sfha_share"] == pytest.approx(0.0509, abs=0.0005)
-    assert a["vzone_share"] == 0.0 and a["basis"] == "countywide" and a["n_dfirm"] == 1
+    assert a["sfha_share_unclipped"] == pytest.approx(0.0509, abs=0.0005)  # matches the 5.1% hand check
+    assert a["sfha_share"] == pytest.approx(0.0324, abs=0.0005)  # clipped to land: river channels removed (D-055)
+    assert a["vzone_share"] == 0.0 and a["basis"].startswith("countywide") and a["n_dfirm"] == 1
 
 
 def test_coastal_high_hazard_zones(df):
@@ -51,13 +52,16 @@ def test_share_invariants(df):
     assert df["sfha_share"].is_between(0, 1).all() and df["vzone_share"].is_between(0, 1).all()
     assert ((df["a_share"] + df["vzone_share"] - df["sfha_share"]).abs() < 1e-9).all()
     assert (df["mapped_area"] > 0).all()
-    assert set(df["basis"].unique()) <= {"countywide", "community rollup"}
+    assert {b.split(";")[0] for b in df["basis"].unique()} <= {"countywide", "community rollup"}
+    assert df["sfha_share_unclipped"].is_between(0, 1).all()
 
 
 def test_philadelphia_is_community_based(df):
     # Philadelphia's DFIRM_ID is the community-based 420757; layer 22 places it in county 101.
     p = df.filter(pl.col("geoid") == "42101").row(0, named=True)
-    assert p["basis"] == "community rollup" and p["n_dfirm"] == 1
+    assert p["basis"].startswith("community rollup") and p["n_dfirm"] == 1
+    # River channels mapped as flood zones are water: the land share is below the mapped share.
+    assert p["sfha_share"] < p["sfha_share_unclipped"]
 
 
 def _write(path: Path, rows: list[dict]) -> None:
