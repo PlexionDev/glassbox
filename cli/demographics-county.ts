@@ -164,3 +164,46 @@ export async function bedroomMismatch(dir: string, stateFips: string): Promise<M
   };
   return [...out.values()].map((m) => (round(m.owners), round(m.renters), { ...m, older_owners_room_to_spare: Math.round(m.older_owners_room_to_spare), young_renters_crowded: Math.round(m.young_renters_crowded) }));
 }
+
+
+const PYRAMID_BANDS: { band: string; labels: string[] }[] = [
+  ["0–4", ["under_5"]], ["5–9", ["5_9"]], ["10–14", ["10_14"]], ["15–19", ["15_17", "18_19"]], ["20–24", ["20", "21", "22_24"]],
+  ["25–29", ["25_29"]], ["30–34", ["30_34"]], ["35–39", ["35_39"]], ["40–44", ["40_44"]], ["45–49", ["45_49"]], ["50–54", ["50_54"]],
+  ["55–59", ["55_59"]], ["60–64", ["60_61", "62_64"]], ["65–69", ["65_66", "67_69"]], ["70–74", ["70_74"]], ["75–79", ["75_79"]],
+  ["80–84", ["80_84"]], ["85+", ["85_plus"]],
+].map(([band, labels]) => ({ band: band as string, labels: labels as string[] }));
+
+/**
+ * District pyramids (D-062): each state legislative district's ACS 2020–2024 population by age band and sex
+ * (B01001, summed over the district's county parts), carried forward by its counties' projected change in
+ * that band (central path, 2025 → year). Upper chamber = ACS summary level 610/612, lower = 620/622.
+ */
+export async function districtPyramids(dir: string, stateFips: string, counties: CountyDemographics[]): Promise<Record<string, { district: string; pyramid: Record<number, { band: string; male: number; female: number }[]> }[]>> {
+  const rows = (await read<{ geoid: string; sumlev: string; table: string; label: string; estimate: number | null }>(dir, "acs5_households_age", ["geoid", "sumlev", "table", "label", "estimate"]))
+    .filter((r) => r.table === "b01001" && (r.sumlev === "612" || r.sumlev === "622") && r.geoid.slice(9, 11) === stateFips);
+  const byCounty = new Map(counties.map((c) => [c.geoid, c.pyramid]));
+  const out: Record<string, { district: string; pyramid: Record<number, { band: string; male: number; female: number }[]> }[]> = {};
+  for (const [chamber, sumlev] of [["upper", "612"], ["lower", "622"]] as const) {
+    const parts = Map.groupBy(rows.filter((r) => r.sumlev === sumlev), (r) => r.geoid);
+    const districts = new Map<string, Record<number, { band: string; male: number; female: number }[]>>();
+    for (const [geoid, lines] of parts) {
+      const district = geoid.slice(11, 14), county = stateFips + geoid.slice(14, 17);
+      if (district === "ZZZ") continue; // Census code for area not in any district (water, unassigned)
+      const val = (sex: string, labels: string[]) => labels.reduce((s, l) => s + (lines.find((r) => r.label === `${sex}_${l}`)?.estimate ?? 0), 0);
+      const cp = byCounty.get(county);
+      const acc = districts.get(district) ?? districts.set(district, Object.fromEntries([2025, 2030, 2035, 2040].map((y) => [y, PYRAMID_BANDS.map((b) => ({ band: b.band, male: 0, female: 0 }))]))).get(district)!;
+      for (const y of [2025, 2030, 2035, 2040]) {
+        PYRAMID_BANDS.forEach((b, j) => {
+          const base = cp?.[2025]?.[j], now = cp?.[y]?.[j];
+          const fm = base && base.male > 0 && now ? now.male / base.male : 1, ff = base && base.female > 0 && now ? now.female / base.female : 1;
+          acc[y]![j]!.male += val("male", b.labels) * fm;
+          acc[y]![j]!.female += val("female", b.labels) * ff;
+        });
+      }
+    }
+    out[chamber] = [...districts.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([district, pyr]) => ({
+      district, pyramid: Object.fromEntries(Object.entries(pyr).map(([y, bands]) => [y, bands.map((x) => ({ band: x.band, male: Math.round(x.male), female: Math.round(x.female) }))])),
+    }));
+  }
+  return out;
+}

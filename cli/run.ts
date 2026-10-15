@@ -21,7 +21,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { parseArgs } from "node:util";
 import { asyncBufferFromFile, parquetReadObjects } from "hyparquet";
 import { parse as parseYaml } from "yaml";
-import { BASE_YEAR as DEMO_BASE_YEAR, DEMO_DRAWS, bedroomMismatch, countyDemographics } from "./demographics-county.ts";
+import { BASE_YEAR as DEMO_BASE_YEAR, DEMO_DRAWS, bedroomMismatch, countyDemographics, districtPyramids } from "./demographics-county.ts";
 import { HAZARD_TABLES, loadHazardProfiles, missingHazardTables, unknownProfile, type ProfileMap } from "./hazard-profiles.ts";
 import {
   alignCounties,
@@ -602,6 +602,7 @@ async function main(): Promise<void> {
   });
   // Bedroom mismatch (D-062); PUMS is fetched for the demo states by default, so other states may have none.
   const mismatch = existsSync(`${DATA}/pums_bedrooms_household_size.parquet`) ? await bedroomMismatch(DATA, stateFips) : [];
+  const districts = await districtPyramids(DATA, stateFips, demo.counties);
   const statePyramid = Object.fromEntries([2025, 2030, 2035, 2040].map((y) => [y, demo.counties[0]!.pyramid[y]!.map((b, j) => ({
     band: b.band, male: demo.counties.reduce((s, c) => s + c.pyramid[y]![j]!.male, 0), female: demo.counties.reduce((s, c) => s + c.pyramid[y]![j]!.female, 0) }))]));
   // Net homes = net additions to homes in use: new homes + net vacant returns. Releases are turnover of existing homes,
@@ -753,6 +754,10 @@ async function main(): Promise<void> {
       method: "Cohort-component projection by single year of age and sex from Census Vintage 2025 county estimates: survival from NCHS state life tables 2022 with annual mortality improvement, births from the Census 2023 national fertility schedule scaled to each county's children-per-woman ratio, net migration by age and sex from each county's 2020–2025 residual (scaled by a factor). Households = population × ACS 2020–24 headship by householder age (constant). Releases = owner households 65–74 / 75–84 / 85+ × annual release rates × share reaching the market. Balance = new homes permitted + releases − households formed, 2027–2031 (D-062).",
       projection_draws: DEMO_DRAWS, missing_counties: demo.missing,
       state_pyramid: statePyramid,
+      district_pyramids: {
+        method: "ACS 2020–2024 population by age band and sex for each state legislative district (B01001, summed over the district's county parts; summary levels 612 upper / 622 lower), carried forward by each county's projected change in that band (central path, 2025 → year)",
+        upper: districts.upper, lower: districts.lower,
+      },
       bedroom_mismatch: {
         method: "ACS PUMS 2020–2024 households by tenure × householder age × bedrooms × household size, allocated to counties by tract households; room to spare = bedrooms − people ≥ 2; crowded = people > bedrooms + 1 (studios count as one bedroom; 5+ top-coded, so both are lower bounds)",
         counties: mismatch.map((m) => ({ ...m, name: contexts.find((c) => c.geoid === m.geoid)?.name })),
