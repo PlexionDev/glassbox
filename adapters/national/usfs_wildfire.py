@@ -275,7 +275,8 @@ def zonal_stats(tifs: dict[str, Path], counties: dict[str, dict], log: Callable[
     with rasterio.open(tifs["hu"]) as hu_ds, rasterio.open(tifs["bp"]) as bp_ds, \
             rasterio.open(tifs["rps"]) as rps_ds, rasterio.open(tifs["exp"]) as exp_ds:
         for ds in (bp_ds, rps_ds, exp_ds):
-            if (ds.transform, ds.shape) != (hu_ds.transform, hu_ds.shape):
+            # Same grid within a hundredth of a cell (some state files differ only in float rounding of the origin).
+            if ds.shape != hu_ds.shape or not ds.transform.almost_equals(hu_ds.transform, precision=0.01 * abs(hu_ds.transform.a)):
                 raise ValueError(f"{ds.name}: grid differs from {hu_ds.name}")
         crs = hu_ds.crs
         geoms = {g: transform_geom("EPSG:4269", crs, _densify_geom(counties[g])) for g in ids}
