@@ -168,3 +168,11 @@ test("TOD market factor (D-053): 1 at the anchor, lower where rents are weaker o
   assert.ok(run(county({ medianGrossRent: 2000, costScaler: 1.3 })).state.total.p50 < at.state.total.p50);
   assert.ok(run(county({ medianGrossRent: 4000, costScaler: 1 })).marketFactor[0]!.p90 <= 1);
 });
+
+test("Fee companion (D-054): per-county fees equal to the single figure give the same result; smaller fees, smaller effect", () => {
+  const c = [county()];
+  const base = [years.map(() => new Float64Array(D).fill(1000))];
+  const run = (fee: number | Float64Array[]) => runFeeBenchmark({ counties: c, baselineCountyYear: base, years, draws: D, params, feeBeforePerUnit: fee, cutShare: 0.5 });
+  assert.equal(run([new Float64Array(D).fill(50000)]).state.total.p50, run(50000).state.total.p50);
+  assert.ok(run([new Float64Array(D).fill(6000)]).state.total.p50 < run(50000).state.total.p50 / 4);
+});

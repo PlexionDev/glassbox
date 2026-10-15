@@ -399,6 +399,9 @@ async function main(): Promise<void> {
     parking: () => runParkingBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p }),
     tod: (homes = todHomes, market = true) => runTodBenchmark({ counties: contexts, stationAreaHomes: homes, years, draws: D, params: p, anchor: market ? todAnchor : undefined }),
     fees: () => runFeeBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p, feeBeforePerUnit: feeBefore, cutShare: cut }),
+    // Companion (D-054): the same cut applied to documented local fees, by county type. Pennsylvania only.
+    feesLocal: () => runFeeBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p, cutShare: cut, scenario: "fee_companion_documented_fees",
+      feeBeforePerUnit: eligibility.map((e) => get(p, `fees_now_pa_${e.density_class}`)) }),
   });
   const main = scenarios(params, draws, baseline.countyYearDraws!);
   const adu = main.adu();
@@ -406,6 +409,8 @@ async function main(): Promise<void> {
   const parking = main.parking();
   const tod = main.tod();
   const fees = main.fees();
+  const feesLocal = stateFips === "42" ? main.feesLocal() : undefined;
+  const feeSaving = (cls: string) => roundRange(range(get(params, `fees_now_pa_${cls}`).map((x) => x * cut)));
 
   // Implied supply response to the fee cut at central values, statewide average costs (diagnostic).
   const sv = (id: string) => param(scen, id).value;
@@ -521,7 +526,14 @@ async function main(): Promise<void> {
           { variant: "no market-strength factor", five_year_total_p50: Math.round(main.tod(todHomes, false).state.total.p50) },
         ],
       },
-      { ...scenarioJson(fees), implied_output_response_per_1pct_cost_cut_central: Number(impliedResponse.toFixed(2)) },
+      { ...scenarioJson(fees), implied_output_response_per_1pct_cost_cut_central: Number(impliedResponse.toFixed(2)), saving_per_home: Math.round(feeBefore * cut) },
+      ...(feesLocal ? [{
+        ...scenarioJson(feesLocal),
+        companion_to: "fee_benchmark",
+        basis: "The same 50% cut applied to fees Pennsylvania municipalities actually charge (validation/pa_fee_sample.json, 16 municipalities), by county type, instead of the benchmark's $50,000",
+        saving_per_home_by_county_type: { urban: feeSaving("urban"), suburban: feeSaving("suburban"), rural: feeSaving("rural") },
+        benchmark_saving_per_home: Math.round(feeBefore * cut),
+      }] : []),
     ],
     sensitivity,
   };
@@ -550,6 +562,10 @@ async function main(): Promise<void> {
   console.log(`Fee benchmark (fees cut from $${fmt(feeBefore)} to $${fmt(feeBefore * (1 - cut))} per home):`);
   console.log(`  about ${fmtRange(fees.state.total)} additional homes (${pct(fees.state.total)} of baseline);`);
   console.log(`  at central values this is ${impliedResponse.toFixed(1)}% more homes per 1% cut in development cost.`);
+  if (feesLocal) {
+    console.log(`Fee companion (same 50% cut, on fees Pennsylvania towns actually charge):`);
+    console.log(`  about ${fmtRange(feesLocal.state.total)} additional homes; saves about $${fmt(feeSaving("urban").p50)} (urban), $${fmt(feeSaving("suburban").p50)} (suburban), $${fmt(feeSaving("rural").p50)} (rural) per home vs $${fmt(feeBefore * cut)} in the benchmark.`);
+  }
   for (const n of [...adu.notes, ...middle.notes, ...parking.notes, ...fees.notes]) console.log(`  note: ${n}`);
   console.log("\nWhat matters most (largest swing in the statewide median, 10th→90th percentile of one assumption):");
   for (const [name, res] of Object.entries(sensitivity.scenarios)) {

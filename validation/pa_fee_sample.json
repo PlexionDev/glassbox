@@ -1,0 +1,387 @@
+{
+ "description": "Development, connection and permit fees for one new single-family home in a sample of 16 Pennsylvania municipalities, from official fee schedules, ordinances and authority tariffs (D-054). Partial totals are lower bounds. Collected 2026-10-15.",
+ "rows": [
+  {
+   "municipality": "Philadelphia",
+   "county": "Philadelphia",
+   "county_fips": "42101",
+   "type": "urban",
+   "sewer": 0,
+   "water": 410,
+   "transport_impact": 0,
+   "park_in_lieu": 0,
+   "permit_ucc": 1521.5,
+   "other": 0,
+   "total": 1931.5,
+   "total_is_partial": false,
+   "components_missing": [],
+   "sources": [
+    "https://www.phila.gov/media/20260729134349/PG_012_INF_Summary-of-construction-permit-fees-Eff-1.1.2025-Rev-7.2026.pdf",
+    "https://www.phila.gov/media/20260720085858/PZ_008_INF_Summary-of-zoning-permit-fees-Rev-7.2026.pdf",
+    "https://www.phila.gov/media/20230815151553/Filed-Rates-and-Charges-effective-09-01-23-and-09-01-24.pdf"
+   ],
+   "year": "2025-2026 (L&I/zoning); 2023-24 (PWD)",
+   "notes": "Water = 5/8in meter set $225 (PWD reg 6.2) + 3/4in ferrule tap $185 (6.7(b)); owner excavates/installs lateral privately. PWD schedule has no tapping/capacity charge for water or sewer; L&I sewer-connection permit not quantified. Transport 0: Philadelphia is a first-class city outside the MPC, so no Act 209 impact fee and no MPC 503(11) fee-in-lieu. Permit = L&I new construction $1,328 (flat, 1-2 family) + zoning $189 + $4.50 state fee; electrical/plumbing permits excluded. Complete except trade permits."
+  },
+  {
+   "municipality": "Pittsburgh",
+   "county": "Allegheny",
+   "county_fips": "42003",
+   "type": "urban",
+   "sewer": 0,
+   "water": 40,
+   "transport_impact": 0,
+   "park_in_lieu": 0,
+   "permit_ucc": 2038.58,
+   "other": 0,
+   "total": 2078.58,
+   "total_is_partial": false,
+   "components_missing": [],
+   "sources": [
+    "https://www.pittsburghpa.gov/files/assets/city/v/1/pli/documents/fees/2026-fee-schedule-final-2.pdf",
+    "https://www.pgh2o.com/news-events/news/newsletter/2022-01-28-development-report-pwsas-new-permitting-fees-support",
+    "https://www.puc.pa.gov/pcdocs/1906053.pdf",
+    "https://www.pittsburghpa.gov/files/assets/city/v/1/finance/documents/finance-fee-schedule/2024-fee-schedule-amended-by-resolution-485-of-2024.pdf"
+   ],
+   "year": "2026 (PLI); 2022+ (PWSA tariff)",
+   "notes": "PWSA eliminated EDU tapping fees 12 Jan 2022 (sewer and water tap = 0); $40 residential water-tap permit per PUC tariff; PWSA sewer application fee not quantified. Transport 0: no Act 209 ordinance identified. Permit = $6.00 per $1,000 construction value (min $130, max $8,000) x $338,180 + $4.50 SETF + $5 records fee; tiered tech fee ($2-$25) and zoning fee excluded. Park 0: the City's consolidated fee schedule lists funds-in-lieu only for the Street Tree, Stormwater and Parking trust funds, with no parkland fee-in-lieu; the zoning/SALDO text itself (Municode) could not be retrieved, so this 0 rests on the fee schedule."
+  },
+  {
+   "municipality": "Allentown",
+   "county": "Lehigh",
+   "county_fips": "42077",
+   "type": "urban",
+   "sewer": 1571.19,
+   "water": 2966.24,
+   "transport_impact": null,
+   "park_in_lieu": null,
+   "permit_ucc": null,
+   "other": 0,
+   "total": 4537.43,
+   "total_is_partial": true,
+   "components_missing": [
+    "transport_impact",
+    "park_in_lieu",
+    "permit_ucc"
+   ],
+   "sources": [
+    "https://www.lehighcountyauthority.org/wp-content/uploads/2025/11/2026-Water-Sewer-Rates.pdf",
+    "https://www.allentownpa.gov/en-us/Government/Departments/Community-Economic-Development/Building-Standards-and-Safety/Building-Construction/Construction-Permitting",
+    "https://allentownpa.gov/Portals/0/adam/Content/VjA6korCaUuXj_qXHZXG1A/Description/SALDO%20Public%20Hearing%20Draft-1.pdf"
+   ],
+   "year": "2026 (LCA, tapping parts eff. 2026; CFF/connection eff. 1/1/2025)",
+   "notes": "LCA City of Allentown division per-gallon tapping fees: water $8.75 pre-concession + $0.00851 capacity + $0.02551 distribution per gpd; sewer $6.67 + $0.01538 + $0.00052 per gpd. Multiplied by 235 gpd = LCA's stated EDU value (at the 180 gpd residential billing assumption: water $1,581+$902, sewer $1,204). Water also includes 3/4in customer facilities (meter) $463 + connection $439. Permit: the City says building fees are in the Codified Ordinance (eCode360, which blocks access); only the $50 residential application fee is posted, and third-party plan review is required for 500+ sq ft (private cost), so permit = null. Park: the SALDO update Public Hearing Draft (27 Jul 2025) §350-12.F sets $1,800 per dwelling unit fee-in-lieu, but adoption was not confirmed, so null. Transport: no Act 209 ordinance found, though absence was not confirmed in the code (null). PARTIAL."
+  },
+  {
+   "municipality": "Cranberry Township",
+   "county": "Butler",
+   "county_fips": "42019",
+   "type": "suburban",
+   "sewer": 2686,
+   "water": 2606,
+   "transport_impact": 2275,
+   "park_in_lieu": 1022,
+   "permit_ucc": 2450.5,
+   "other": 0,
+   "total": 11039.5,
+   "total_is_partial": false,
+   "components_missing": [],
+   "sources": [
+    "https://cranberrytownship.org/DocumentCenter/View/478/Current-Fee-Resolution",
+    "https://www.northportfl.gov/files/assets/main/v/1/building-amp-planning/permit-forms/icc-building-valuation-data-february-2025.pdf"
+   ],
+   "year": "2026 (Fee Resolution 2025-79, Dec 2025)",
+   "notes": "Sewer = customer facilities $182 + capacity $2,478 + collection $26 per EDU. Water = 3/4in connection $443 + meter $607 + capacity $1,197 + distribution $359 (collection/distribution parts are waived when the main was developer-built). Transport = $2,275 per PM peak-hour trip (Res. 2025-79, Ch. 12; applies to approvals after 6/5/2025) x 1.0 trip. Park = Recreation fee-in-lieu $1,022 per new residential dwelling (Ch. 22). Permit = $50 first $1,000 + $7 per $1,000 thereafter on $338,180 + $20 certificate of compliance + $10 residential zoning approval + $4.50; electrical (Sec. H) excluded. Text read by OCR of the scanned resolution. COMPLETE."
+  },
+  {
+   "municipality": "Lower Macungie Township",
+   "county": "Lehigh",
+   "county_fips": "42077",
+   "type": "suburban",
+   "sewer": 3096.6,
+   "water": 1603.87,
+   "transport_impact": 2512,
+   "park_in_lieu": 3800,
+   "permit_ucc": 1404.5,
+   "other": 0,
+   "total": 12416.97,
+   "total_is_partial": false,
+   "components_missing": [],
+   "sources": [
+    "https://www.lehighcountyauthority.org/wp-content/uploads/2025/11/2026-Water-Sewer-Rates.pdf",
+    "https://www.lowermac.com/DocumentCenter/View/305/Fee-Schedule-PDF"
+   ],
+   "year": "2026 (Twp Res. 2025-60 as amended by Res. 2026-12, eff. 4/3/2026); LCA 2025-2026",
+   "notes": "Water (LCA Central Lehigh division, tapping fees eff. 8/1/2025) = distribution $260.89 + capacity $793.98 + Customer Facilities Fee for a 3/4in meter with DC backflow $549 (eff. 1/1/2025). The connection fee is 'actual cost' in this division and is excluded. CORRECTION: the first pass used the City of Allentown division's $463 meter and $439 connection fees here. Sewer = LCA Western Lehigh treatment $1,747.39 + interceptor $1,349.21 per EDU. The Little Lehigh Relief Interceptor ($484.04/EDU) may also apply. No township sewer tapping fee is in the 2026 township fee schedule, but the Ch. 18 ordinance was not checked, so sewer is a lower bound. Transport = $2,512 per trip (East Act 209 study area; West $2,560), listed in the 2026 fee schedule Sec. 26.I, x 1.0. Park = Recreation Fee $3,800 per dwelling unit (Sec. 26.I). Permit = $0.70 per sq ft GFA x 2,000 (covers plan review, building, electrical, mechanical, plumbing and sanitary sewer; up to 12 inspections) + $4.50. COMPLETE (sewer lower bound)."
+  },
+  {
+   "municipality": "Peters Township",
+   "county": "Washington",
+   "county_fips": "42125",
+   "type": "suburban",
+   "sewer": 3200,
+   "water": null,
+   "transport_impact": 1750,
+   "park_in_lieu": null,
+   "permit_ucc": 889.5,
+   "other": 0,
+   "total": 5839.5,
+   "total_is_partial": true,
+   "components_missing": [
+    "water",
+    "park_in_lieu"
+   ],
+   "sources": [
+    "https://www.ptsaonline.org/PTSA_sewer_connection.htm",
+    "https://www.ptsaonline.org/BOD/Resolution041223RevisedRateSchedule.pdf",
+    "https://ecode360.com/PE3557/document/753144586.pdf",
+    "https://www.peterstownship.com/DocumentCenter/View/7393/Ordinance-920---Adopted-December-22-2025---Chapter-195-Fees"
+   ],
+   "year": "2023 (PTSA); 2022 impact-fee rate; Ord. 920 (Ch. 195 Fees, 22 Dec 2025)",
+   "notes": "Sewer = PTSA residential wye connection $3,200 ($3,460 if the Authority installs tap-and-saddle). Transport = $1,750 per trip (set 2022) x 1 trip; in Feb 2025 the Planning Commission was told $1,900/trip was recommended, adoption not confirmed. Permit = $0.40 per sq ft for new residential construction (Ch. 195-1, Ord. 920) x 2,000 + $30 residential occupancy permit + $55 zoning permit + $4.50. Water = Pennsylvania American Water: the PAWC tariff (amwater.com) blocks automated access, and PUC supplement filings contain only the TOC (null). Park: Ch. 195 has no recreation fee-in-lieu, the SALDO is on eCode360 (blocked), so null. PARTIAL."
+  },
+  {
+   "municipality": "Lower Paxton Township",
+   "county": "Dauphin",
+   "county_fips": "42043",
+   "type": "suburban",
+   "sewer": 2585,
+   "water": null,
+   "transport_impact": 0,
+   "park_in_lieu": 2590,
+   "permit_ucc": 3348.12,
+   "other": 50,
+   "total": 8573.12,
+   "total_is_partial": true,
+   "components_missing": [
+    "water"
+   ],
+   "sources": [
+    "https://www.lowerpaxton-pa.gov/AgendaCenter/ViewFile/Item/11712?fileID=9400",
+    "https://www.lowerpaxton-pa.gov/AgendaCenter/ViewFile/Item/7850?fileID=5999",
+    "https://www.lowerpaxton-pa.gov/AgendaCenter/ViewFile/Item/7579?fileID=5840",
+    "https://www.lowerpaxton-pa.gov/172/Building-Permit-Fees"
+   ],
+   "year": "2025 (Twp Res. 2024-29); 2026 (LPTA Res. 26-02)",
+   "notes": "Sewer = LPTA capacity part, Paxton Creek basin $2,585/EDU (range $1,620 Asylum Run to $3,043 Beaver Creek; +$565 collection part only if connecting to an Authority-built line). Park fee-in-lieu $2,590 (Res. 2024-29). Permit = $9 per $1,000 construction cost ($338,180) + $300 application fee (<=3,000 sq ft, Res. 2024-25; sources conflict) + $4.50. Transport 0: the township's comprehensive fee resolution lists no Act 209 transportation impact fee (only road-occupancy permits), and no Act 209 ordinance was found. This is an absence finding. Other = zoning permit $50 (2025 fee resolution). Water = SUEZ/Veolia Water PA (investor-owned): tariff connection charge not found (null). PARTIAL."
+  },
+  {
+   "municipality": "Weatherly Borough",
+   "county": "Carbon",
+   "county_fips": "42025",
+   "type": "rural/small town",
+   "sewer": null,
+   "water": null,
+   "transport_impact": 0,
+   "park_in_lieu": null,
+   "permit_ucc": 1614.5,
+   "other": 0,
+   "total": 1614.5,
+   "total_is_partial": true,
+   "components_missing": [
+    "sewer",
+    "water",
+    "park_in_lieu"
+   ],
+   "sources": [
+    "https://weatherlypa.gov/wp-content/uploads/2025/01/2025-Residential-UCC_Fee-Schedule-Sq-Foot.pdf"
+   ],
+   "year": "2025",
+   "notes": "Permit = $1,200 flat SFD up to 3,500 gross sq ft (MEP included, 8 inspections) + $200 plan review, + 15% administration fee + $4.50 state fee. No Act 209 ordinance found (small borough; 0 assumed, unverified). Borough water/sewer: weatherlypa.gov posts no tapping/connection fee schedule (checked Permits/Apps and documents pages; site blocks scripted access) and the borough code is not online in fetchable form, so null. PARTIAL."
+  },
+  {
+   "municipality": "Lower Makefield Township",
+   "county": "Bucks",
+   "county_fips": "42017",
+   "type": "suburban",
+   "sewer": null,
+   "water": null,
+   "transport_impact": 2657,
+   "park_in_lieu": 2965,
+   "permit_ucc": 2704.5,
+   "other": 0,
+   "total": 8326.5,
+   "total_is_partial": true,
+   "components_missing": [
+    "sewer",
+    "water"
+   ],
+   "sources": [
+    "https://www.lmt.org/media/6217/2026-fee-schedule-adopted.pdf"
+   ],
+   "year": "2026 (Schedule of Fees dated 5 Jan 2026)",
+   "notes": "Transport = Ch. 121 impact fee per afternoon peak-hour trip, Service Area 1 $2,657 (SA2 $3,646, SA3 $1,311) x 1.0. Park = SALDO §178-92 fee in lieu, Core Recreation Land $2,965 per dwelling unit (Passive Recreation Land $2,732 is listed separately; whether both apply was not confirmed, so only Core is counted). Permit = building $950 + $0.75 x 2,000 sq ft GFA + zoning permit (new dwelling) $150 + U&O $100 + $4.50 UCC fee; plumbing permits, including the $125 new sewer service and $125 new water service inspections, are excluded. Sewer: the township system was sold to Aqua PA (investor-owned); the Aqua wastewater tariff tapping fee was not retrieved (null). Water: investor-owned (PAWC/other) tariff not retrieved (null). PARTIAL."
+  },
+  {
+   "municipality": "Upper Macungie Township",
+   "county": "Lehigh",
+   "county_fips": "42077",
+   "type": "suburban",
+   "sewer": 3096.6,
+   "water": 1603.87,
+   "transport_impact": null,
+   "park_in_lieu": null,
+   "permit_ucc": null,
+   "other": null,
+   "total": 4700.47,
+   "total_is_partial": true,
+   "components_missing": [
+    "transport_impact",
+    "park_in_lieu",
+    "permit_ucc",
+    "other"
+   ],
+   "sources": [
+    "https://www.lehighcountyauthority.org/wp-content/uploads/2025/11/2026-Water-Sewer-Rates.pdf"
+   ],
+   "year": "2025-2026 (LCA)",
+   "notes": "Sewer = LCA Western Lehigh treatment $1,747.39 + interceptor $1,349.21 per EDU (eff. 8/1/2025). Applying these to Upper Macungie is an inference: LCA names the township only as a direct collection-system customer. Water = LCA Central Lehigh distribution $260.89 + capacity $793.98 + 3/4in meter with DC backflow $549; the connection fee is actual cost (excluded). uppermac.org (fee schedule) and eCode360 return 403, so transport, park, permit and other = null. PARTIAL."
+  },
+  {
+   "municipality": "Manheim Township",
+   "county": "Lancaster",
+   "county_fips": "42071",
+   "type": "suburban",
+   "sewer": null,
+   "water": 0,
+   "transport_impact": null,
+   "park_in_lieu": null,
+   "permit_ucc": 1404.5,
+   "other": 120,
+   "total": 1524.5,
+   "total_is_partial": true,
+   "components_missing": [
+    "sewer",
+    "transport_impact",
+    "park_in_lieu"
+   ],
+   "sources": [
+    "https://manheimtownship.org/DocumentCenter/View/9091/Final-MT-Fee-Schedule-Master-2026",
+    "https://water.cityoflancasterpa.gov/wp-content/uploads/CityOfLancaster-WaterTariff-Supp51.pdf",
+    "https://www.manheimtownship.org/DocumentCenter/View/2995/SLDO-ARTICLE-VIII"
+   ],
+   "year": "2026 (Res. 2025-72); Lancaster water tariff Supp. 51 (eff. 6/29/2026)",
+   "notes": "Water 0: the City of Lancaster tariff tapping fee applies only to West Lampeter Twp, and Rule 4.2 says the Bureau installs the street service at its own expense. Permit = $0.70 per sq ft (building + plumbing + mechanical + electrical) x 2,000 + $4.50. Other = zoning review incl. U&O $120. Transport: fee = PM peak trips x the Transportation Service Area rate (Ord. 1999-8), but current rates are not in the fee schedule (null). Park: SALDO 809.8.A fee = fair market value per acre x required land, which is site-specific, so null. Sewer: no tapping fee in the 2026 master schedule and no tapping-fee resolution found (null). PARTIAL."
+  },
+  {
+   "municipality": "East Stroudsburg Borough",
+   "county": "Monroe",
+   "county_fips": "42089",
+   "type": "rural/small town",
+   "sewer": 7595,
+   "water": 5998,
+   "transport_impact": null,
+   "park_in_lieu": null,
+   "permit_ucc": 1226.4,
+   "other": 600,
+   "total": 15419.4,
+   "total_is_partial": true,
+   "components_missing": [
+    "transport_impact",
+    "park_in_lieu"
+   ],
+   "sources": [
+    "https://eaststroudsburgboro.org/wp-content/uploads/2026/01/1422-Ordinance-Sewer-Chapter-126-EDU-w.entire-Ordinace.pdf",
+    "https://eaststroudsburgboro.org/wp-content/uploads/2026/01/1423-Ordinance-Water-Chapter-154-EDU-w.entire-ordinance.pdf",
+    "https://eaststroudsburgboro.org/wp-content/uploads/2026/01/2-2026-Fee-Schedule-SIGNED-1.5.26-1.pdf"
+   ],
+   "year": "2026 (Ord. 1422/1423 enacted 1/20/2026; Res. 2-2026)",
+   "notes": "Sewer = tapping $6,945/EDU (capacity $2,875 + collection $4,070) + minimum connection incl. customer facilities $300 + service-line survey $350 (a $500 application fee may also apply; excluded). Water = tapping $3,945/EDU (capacity $2,047 + distribution $1,898) + minimum 5/8in connection $2,053. Permit = (new SFD <=2,500 sf $694.25 + plan review minimum $154 + electrical $170) x 1.20 admin fee + $4.50; per-fixture plumbing/HVAC excluded. Other = zoning permit $75 + ($0.25 x 2,000 + $25) = $600. Transport and park: not in the 2026 fee schedule; SALDO/zoning on eCode360 not verifiable (null). PARTIAL."
+  },
+  {
+   "municipality": "Brighton Township",
+   "county": "Beaver",
+   "county_fips": "42007",
+   "type": "rural/small town",
+   "sewer": 3350,
+   "water": 3250,
+   "transport_impact": 0,
+   "park_in_lieu": 1000,
+   "permit_ucc": 970.5,
+   "other": 0,
+   "total": 8570.5,
+   "total_is_partial": false,
+   "components_missing": [],
+   "sources": [
+    "https://brightontwp.org/wp-content/uploads/2023/10/Connection-and-Tapping-Fees-Plus-EDUs-10.18.2023.pdf",
+    "https://brightontwp.org/wp-content/uploads/2024/08/Fee-in-lieu-of-dedication-2024-17.pdf",
+    "https://brightontwp.org/wp-content/uploads/2025/04/Res-2023-07-Sch-of-fees-for-zoning-matters-bldg-permits-stormwater-1.pdf"
+   ],
+   "year": "2016 (BTSA sewer); 2022 (BTMA water); 2024 (Res. 2024-17 park); 2023 (Res. 2023-07 permits, amended 2025)",
+   "notes": "Sewer (Brighton Twp Sewage Authority) = connection $450 + tapping $2,900 (typical SFD total stated as $3,350). Water (Brighton Twp Municipal Authority, 5/8in meter on CIP/DI main) = connection $1,501 + customer facility $249 + tapping $1,500 = $3,250 ($3,750 on HDPE, $3,400 on PVC). Park = $1,000 per dwelling unit (Res. 2024-17, reducing the SALDO 64.1.D default of $1,427.27). Permit (Res. 2023-07 third-party schedule; scanned, OCR'd) = building SFD <=3,500 sf $324 + electrical $192 + plumbing $102 + mechanical $120 + plan review $132 + energy $96 + $4.50. Transport 0: the township's comprehensive fee resolutions contain no Act 209 fee (its 'impact fee' report is the Act 13 gas impact fee); this is an absence finding. COMPLETE."
+  },
+  {
+   "municipality": "College Township",
+   "county": "Centre",
+   "county_fips": "42027",
+   "type": "suburban",
+   "sewer": 6910,
+   "water": 7433,
+   "transport_impact": null,
+   "park_in_lieu": null,
+   "permit_ucc": 2406.76,
+   "other": 338.18,
+   "total": 17087.94,
+   "total_is_partial": true,
+   "components_missing": [
+    "transport_impact",
+    "park_in_lieu"
+   ],
+   "sources": [
+    "https://uaja.com/wp-content/uploads/2026/01/2026-permit-fees.pdf",
+    "https://uaja.com/wp-content/uploads/2026/01/rate-resolution-2025-12-11-revision.pdf",
+    "https://web.archive.org/web/20251017093730/https://www.scbwa.org/water-rates",
+    "https://www.collegetownship.org/DocumentCenter/View/2333",
+    "https://www.collegetownship.org/DocumentCenter/View/2605",
+    "https://www.collegetownship.org/DocumentCenter/View/2604"
+   ],
+   "year": "2026 (UAJA); 2025 (SCBWA, archived copy); 2023-2024 (twp resolutions R-23-02, R-24-08)",
+   "notes": "Sewer (UAJA general service area, eff. 1/1/2026) = residential permit $150 + capacity $6,760/EDU (some subdivisions are higher, $9,634-$16,112). Water (State College Borough Water Authority, rates eff. 1/1/2025 from an archived copy of the official page because the live site returns 403) = tapping $4,158 + connection $2,750 + meter $450 + inspection $75. Permit (Centre Region Code Admin formula, R-23-02) = 0.0070 x $338,180 + $35 application + $4.50; initial plan review is included. Other = zoning permit $35 + 0.001 x ($338,180 - $35,000) (R-24-08). The 2026 resolution R-26-02 and the SALDO are on eCode360 (blocked), so transport and park are null. PARTIAL."
+  },
+  {
+   "municipality": "Bellefonte Borough",
+   "county": "Centre",
+   "county_fips": "42027",
+   "type": "rural/small town",
+   "sewer": 578.09,
+   "water": 607.2,
+   "transport_impact": 0,
+   "park_in_lieu": 0,
+   "permit_ucc": 2406.76,
+   "other": 50,
+   "total": 3642.05,
+   "total_is_partial": false,
+   "components_missing": [],
+   "sources": [
+    "https://bellefonte.net/wp-content/uploads/2026/01/NEW-BUSINESS-2026-Fee-Schedule-with-details.pdf"
+   ],
+   "year": "2026 (Comprehensive Fee Schedule approved 1/5/2026)",
+   "notes": "Sewer connection fee (incl. inspection) $2.96/gal x 195.3 gpd EDU. Water connection fee $2.53/gal x 240 gpd ($763.75/EDU on the Corning line). Meter/MXU charges (probably 3/4in meter $235 + MXU $215) are excluded because the OCR pairing was ambiguous, so water is a lower bound. Permit = CRCA formula 0.0070 x $338,180 + $35 + $4.50. Other = zoning permit $50. Transport 0 and park 0: neither appears in the borough's comprehensive fee schedule. These are absence findings; the SALDO and any Act 209 ordinance were not separately checked. COMPLETE (water lower bound)."
+  },
+  {
+   "municipality": "Mansfield Borough",
+   "county": "Tioga",
+   "county_fips": "42117",
+   "type": "rural/small town",
+   "sewer": 1000,
+   "water": 1000,
+   "transport_impact": null,
+   "park_in_lieu": null,
+   "permit_ucc": null,
+   "other": null,
+   "total": 2000,
+   "total_is_partial": true,
+   "components_missing": [
+    "transport_impact",
+    "park_in_lieu",
+    "permit_ucc",
+    "other"
+   ],
+   "sources": [
+    "https://mansfieldborough.org/"
+   ],
+   "year": "2026 (Mansfield Municipal Authority rates eff. 1/1/2026)",
+   "notes": "Borough site: one-time tapping fee $1,000/EDU each for water and sewer; meter/MXU hook-on fees are not itemized (excluded). Permit, zoning, park and Act 209 fees were not found on the official site (null). PARTIAL."
+  }
+ ]
+}

@@ -602,3 +602,42 @@ parameters:
       cutoff are shown as sensitivity runs.
     evidence: judgment
     last_reviewed: 2026-10-15
+
+  - id: fees_now_pa_urban
+    label: "Pennsylvania fees per new home today, urban counties (fee companion)"
+    value: 2100
+    distribution: { type: triangular, min: 1900, mode: 2100, max: 6500 }
+    units: USD per single-family home (sewer and water tapping/connection, transportation impact, park fee-in-lieu, building and zoning permits)
+    source: Official fee schedules, ordinances and tariffs of sampled municipalities (validation/pa_fee_sample.json)
+    citation: >-
+      Complete: Philadelphia $1,932; Pittsburgh $2,079. Partial (lower bound): Allentown ≥ $4,537 (permit, park and transportation fees not found).
+    rationale: >-
+      The two largest cities charge no tapping or impact fees; permits dominate. Allentown, with water and sewer tapping fees, sets the upper end.
+    evidence: derived
+    last_reviewed: 2026-10-15
+
+  - id: fees_now_pa_suburban
+    label: "Pennsylvania fees per new home today, suburban counties (fee companion)"
+    value: 11700
+    distribution: { type: triangular, min: 8000, mode: 11700, max: 20000 }
+    units: USD per single-family home (sewer and water tapping/connection, transportation impact, park fee-in-lieu, building and zoning permits)
+    source: Official fee schedules, ordinances and tariffs of sampled municipalities (validation/pa_fee_sample.json)
+    citation: >-
+      Complete: Cranberry Twp $11,040; Lower Macungie Twp $12,417. Partial (lower bounds): College Twp ≥ $17,088, Lower Paxton ≥ $8,573, Lower Makefield ≥ $8,327, Peters ≥ $5,840, Upper Macungie ≥ $4,700, Manheim Twp ≥ $1,525.
+    rationale: >-
+      Growing townships charge sewer and water tapping fees plus transportation impact and park fees; partial rows are lower bounds, so the range starts above most of them and reaches College Township's partial total.
+    evidence: derived
+    last_reviewed: 2026-10-15
+
+  - id: fees_now_pa_rural
+    label: "Pennsylvania fees per new home today, rural counties (fee companion)"
+    value: 6000
+    distribution: { type: triangular, min: 2000, mode: 6000, max: 16000 }
+    units: USD per single-family home (sewer and water tapping/connection, transportation impact, park fee-in-lieu, building and zoning permits)
+    source: Official fee schedules, ordinances and tariffs of sampled municipalities (validation/pa_fee_sample.json)
+    citation: >-
+      Complete: Brighton Twp $8,571; Bellefonte Boro $3,642 (lower bound on water). Partial (lower bounds): East Stroudsburg ≥ $15,419, Mansfield ≥ $2,000, Weatherly ≥ $1,615.
+    rationale: >-
+      Small towns vary most: where a municipal authority charges full tapping fees totals reach $15,000; elsewhere a few thousand. Few complete rows, so the range is wide.
+    evidence: derived
+    last_reviewed: 2026-10-15

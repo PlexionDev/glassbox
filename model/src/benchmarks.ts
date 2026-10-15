@@ -263,8 +263,10 @@ export function runFeeBenchmark(args: {
   years: number[];
   draws: number;
   params: Draws;
-  feeBeforePerUnit: number;
+  /** Fees per home before the cut: one figure (the benchmark's $50,000), or per county per draw (documented local fees, D-054). */
+  feeBeforePerUnit: number | Float64Array[];
   cutShare: number;
+  scenario?: string;
 }): ScenarioResult {
   const { counties, baselineCountyYear, years, draws: D, params } = args;
   const soft = get(params, "soft_cost_share");
@@ -277,8 +279,9 @@ export function runFeeBenchmark(args: {
     const yd = years.map(() => new Float64Array(D));
     for (let d = 0; d < D; d++) {
       // Total development cost per home: structure × (1 + soft) + fees, grossed up for land.
-      const before = (c.valuationPerUnit * (1 + soft[d]!) + args.feeBeforePerUnit) / (1 - land[d]!);
-      const after = before - args.feeBeforePerUnit * args.cutShare;
+      const fee = typeof args.feeBeforePerUnit === "number" ? args.feeBeforePerUnit : args.feeBeforePerUnit[i]![d]!;
+      const before = (c.valuationPerUnit * (1 + soft[d]!) + fee) / (1 - land[d]!);
+      const after = before - fee * args.cutShare;
       const pAfter = pencilAfterCostRatio(pBefore[d]!, before / after, sigma[d]!);
       const uplift = pAfter / pBefore[d]! - 1;
       for (let h = 0; h < years.length; h++) {
@@ -287,7 +290,7 @@ export function runFeeBenchmark(args: {
     }
     return yd;
   });
-  return summarize("fee_benchmark", years, counties, countyYear, D);
+  return summarize(args.scenario ?? "fee_benchmark", years, counties, countyYear, D);
 }
 
 export function runMissingMiddleBenchmark(args: {
