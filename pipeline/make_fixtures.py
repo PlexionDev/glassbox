@@ -141,6 +141,31 @@ def rail_stops() -> None:
         write(OUT / "bts_ntm_rail_stops" / f.name, json.dumps(d, separators=(",", ":")))
 
 
+def pnnl_climate_zones() -> None:
+    # Report pages (a PDF subset, same parser as live) holding the rows of the states the tests use.
+    from pypdf import PdfReader, PdfWriter
+    keep_states = {"PA", "NH", "FL", "CA", "MN", "AK", "OR", "MD"}
+    src = RAW / "pnnl_climate_zones_county/pnnl33270_county_climate_zones.pdf"
+    out = PdfWriter()
+    for page in PdfReader(str(src)).pages:
+        cells = []
+        page.extract_text(visitor_text=lambda t, cm, tm, fd, fs: cells.append((tm[4], t.strip())))
+        # State column of the left table is at x~61, of the right table at x~313.
+        if any((x < 70 or 305 < x < 320) and t in keep_states for x, t in cells):
+            out.add_page(page)
+    dest = OUT / "pnnl_climate_zones_county/pnnl33270_county_climate_zones.pdf"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with dest.open("wb") as f:
+        out.write(f)
+    print(f"{dest.relative_to(ROOT)}  {dest.stat().st_size:,} bytes")
+
+
+def hud_zones() -> None:
+    # One regulation section (76 KB), national and tiny: copied as fetched.
+    f = RAW / "hud_mh_zones_county/ecfr_24cfr3280_305.html"
+    write(OUT / "hud_mh_zones_county" / f.name, f.read_text(encoding="utf-8"))
+
+
 def tracts() -> None:
     import zipfile
     src = RAW / "census_tract_housing"
@@ -161,5 +186,5 @@ def tracts() -> None:
 
 
 if __name__ == "__main__":
-    for step in (bps, acs, fhfa, h15, ntd, bls, gazetteer, qcew, rail_stops, tracts, hcd):
+    for step in (bps, acs, fhfa, h15, ntd, bls, gazetteer, qcew, rail_stops, tracts, hcd, pnnl_climate_zones, hud_zones):
         step()

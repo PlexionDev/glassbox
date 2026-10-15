@@ -165,6 +165,82 @@ sources:
       Land area includes uninhabitable land (forest, farmland), so county
       housing density is a coarse urban/suburban/rural signal.
 
+  - id: pnnl_climate_zones_county
+    name: PNNL-33270 — IECC 2021 climate zone by county
+    publisher: Pacific Northwest National Laboratory (U.S. Department of Energy)
+    adapter: adapters.national.pnnl_climate_zones
+    url: https://www.osti.gov/servlets/purl/1893981
+    files: "PNNL-33270 report PDF (county table in the appendix)"
+    fetch:
+      url: https://www.pnnl.gov/main/publications/external/technical_reports/PNNL-33270.pdf
+      gazetteer_vintage: 2024
+    license: >-
+      Federal-funded report (DOE contract DE-AC05-76RL01830); carries only the standard DOE/Battelle
+      disclaimer, no copyright notice. County-to-zone assignments are facts.
+    license_status: ok
+    terms_url: https://www.osti.gov/servlets/purl/1893981
+    version: "PNNL-33270, September 2022 (IECC 2021 zones; Building America zones)"
+    access_date: 2026-10-15
+    access_method: http_download
+    cleaning: >-
+      PDF text read with pypdf and placed by position into State | County | Building America zone | IECC
+      zone | moisture. Cells that show a change ("7→6", "NONE→A") keep the 2021 value after the arrow.
+      State headings set the state of the rows below them. Joined to the Census Gazetteer on state plus
+      normalised name (County/Parish/Borough/Census Area/city suffixes dropped; independent cities kept
+      apart from same-named counties). Alaska areas the report lists under pre-2015 names are mapped to
+      today's areas (Wade Hampton -> Kusilvak; Valdez-Cordova -> Chugach and Copper River; Prince of
+      Wales-Outer Ketchikan -> Prince of Wales-Hyder and Ketchikan Gateway; Skagway-Hoonah-Angoon;
+      Wrangell-Petersburg). All Connecticut planning regions take 5A (the report lists the old counties,
+      all 5A). Shannon County SD is read as Oglala Lakota. Puerto Rico is dropped (not in the report).
+    limitations: >-
+      The report has defects, handled as follows. Two rows are placed by pairing the one unplaced report
+      row with the one unplaced Census county in the state (Sussex DE is printed as a second "Kent";
+      Hendry FL is printed "HenB"); Fairfax city VA is absent and inherits Fairfax County; these are
+      flagged row_repaired. Seven counties are absent from the report and stay null (AR Lawrence 05075,
+      AR Lee 05077, CO Yuma 08125, ID Ada 16001, IL Montgomery 17135, MS Newton 28101, NY Yates 36123);
+      the IECC 2021 Table C301.1 gives their zones. In 11 rows the moisture cell holds the county name
+      instead of A/B (MO Boone, Buchanan, Butler; NM Sandoval, Santa Fe, Sierra, Socorro, Taos, Torrance,
+      Union, Valencia); moisture is null there. Zones 7 and 8 carry no moisture letter. The 2024 IECC
+      keeps the 2021 zone assignments (not re-verified here). The OSTI host intermittently resets
+      connections; a mirror of the same PDF is
+      https://www.pnnl.gov/main/publications/external/technical_reports/PNNL-33270.pdf (parses identically).
+
+  - id: hud_mh_zones_county
+    name: HUD manufactured-home wind and roof-load zones, 24 CFR 3280.305(c)
+    publisher: U.S. Department of Housing and Urban Development (eCFR, Office of the Federal Register)
+    adapter: adapters.national.hud_hazard_zones
+    url: https://www.ecfr.gov/current/title-24/subtitle-B/chapter-XX/part-3280/subpart-D/section-3280.305
+    files: "api/renderer/v1/content/enhanced/{date}/title-24?part=3280&section=3280.305"
+    fetch:
+      date: "2026-09-28"
+      gazetteer_vintage: 2024
+    license: Public domain (federal regulation; U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.ecfr.gov/reader-aids/ecfr-developer-resources
+    version: "24 CFR 3280.305 as in force on 2026-09-28 (eCFR); wind zones on the ANSI/ASCE 7-88 basis"
+    access_date: 2026-10-15
+    access_method: http_download
+    cleaning: >-
+      One eCFR request. The county lists are read from the regulation text: Wind Zone II and III local-government
+      lists in (c)(2)(ii)-(iii), whole-state rules in (c)(2)(iii)(A) (Hawaii, Puerto Rico), the North and Middle
+      Roof Load Zone lists in (c)(3)(i)(A)-(B) (the Middle list is a table). Florida counties not in Zone III
+      are Zone II ("All counties except ..."). Names are joined to the Census Gazetteer on state plus normalised
+      name; "Cities of ..." selects Virginia independent cities. Spelling fixes (documented in the module):
+      Dade -> Miami-Dade, Princess Anne -> Virginia Beach city, Vermillion -> Vermilion, Terrabonne ->
+      Terrebonne, Chisapo -> Chisago, Cheyboygan -> Cheboygan (spacing/case variants La Fourche, LaFayette
+      need no entry). Any listed name that matches no Census area stops the build. Everything not listed is
+      Wind Zone 1 and South Roof Zone. hvhz is true for Broward (12011) and Miami-Dade (12086), the Florida
+      High-Velocity Hurricane Zone (Florida Building Code, Building, 8th ed. 2023, section 202; wind loads in
+      section 1620); this two-county constant is the only county list typed into the module.
+    limitations: >-
+      Wind zones use the 1988 ASCE 7 fastest-mile basis and omit some hurricane-prone coast (NJ, Long Island,
+      Delmarva), so combine with other wind data. Alaska's Zone III is defined by a 90 mph isotach on a map,
+      not a county list: Alaska wind zone is null with a note (human assignment needed). The roof zones put all
+      of CA, OR, WA, NV, AZ and NM in South, which understates Sierra and Cascade snow. Puerto Rico is Zone III
+      (all U.S. Territories) and South roof. HVHZ rests on the FBC definition, which could not be fetched
+      verbatim (ICC site blocks automated access); confirm at
+      https://codes.iccsafe.org/content/FLBC2023P1/chapter-2-definitions.
+
   - id: bls_qcew_county
     name: Quarterly Census of Employment and Wages — county annual averages, all industries
     publisher: U.S. Bureau of Labor Statistics

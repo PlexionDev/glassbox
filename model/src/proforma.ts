@@ -54,6 +54,8 @@ export interface CostTerms {
   costPerParkingSpace: number;
   /** Vacancy and operating expenses as a share of gross rent. */
   opexAndVacancyShare: number;
+  /** Insurance per home per year beyond what the operating share covers (local hazards, flood; D-055). */
+  extraInsurancePerUnit?: number;
 }
 
 export interface FinanceTerms {
@@ -93,7 +95,7 @@ export function proForma(p: Prototype, m: CountyMarket, c: CostTerms, f: Finance
   // Interest on a loan drawn evenly over construction: average balance ≈ half the cost.
   const financing = 0.5 * (hardCost + parkingCost + softCost + fees) * f.constructionRate * (f.constructionMonths / 12);
   const totalCost = hardCost + parkingCost + softCost + fees + land + financing;
-  const noi = m.rentPerUnitMonthly * 12 * p.unitsPerProject * (1 - c.opexAndVacancyShare);
+  const noi = (m.rentPerUnitMonthly * 12 * (1 - c.opexAndVacancyShare) - (c.extraInsurancePerUnit ?? 0)) * p.unitsPerProject;
   const yieldOnCost = totalCost > 0 ? noi / totalCost : 0;
   const requiredReturn = f.treasury10y + f.riskPremium;
   const pPencil = pencilProbability(yieldOnCost, requiredReturn, f.yieldDispersion);

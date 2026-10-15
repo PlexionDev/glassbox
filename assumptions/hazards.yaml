@@ -1,0 +1,613 @@
+version: hazards-v1
+# Hazard-driven construction costs and insurance (D-055). Add-ons are % of hard construction cost
+# relative to a code-minimum building with no hazard overlay. Every entry: range, source, rationale.
+parameters:
+  - id: hz_wind_debris_adu
+    label: "High wind: wind-borne debris region (impact-rated or protected openings, continuous load path, roof-deck nailing) — ADU"
+    value: 0.03
+    distribution: { type: triangular, min: 0.015, mode: 0.03, max: 0.05 }
+    units: share of hard construction cost
+    source: "NIBS, Natural Hazard Mitigation Saves: 2019 Report (Dec 2019); derived"
+    citation: >-
+      NIBS 2019 Tables 4-25 to 4-28 (pp. 271–274), 2,000 sq ft house: load path 1.5% of construction cost; opening protection $3,000–4,000; ring-shank nailing $100–175 → ≈ 3% of hard cost. Mid-rise: judgment (smaller window and roof share per home)
+    rationale: >-
+      Counties in HUD manufactured-home Wind Zones II–III (24 CFR 3280.305) stand in for the wind-borne debris region, whose ASCE 7 map has no open source; the HUD list misses some coastline (NJ, Long Island).
+    evidence: derived
+    last_reviewed: 2026-10-15
+
+  - id: hz_wind_debris_middle
+    label: "High wind: wind-borne debris region (impact-rated or protected openings, continuous load path, roof-deck nailing) — missing middle"
+    value: 0.03
+    distribution: { type: triangular, min: 0.015, mode: 0.03, max: 0.045 }
+    units: share of hard construction cost
+    source: "NIBS, Natural Hazard Mitigation Saves: 2019 Report (Dec 2019); derived"
+    citation: >-
+      NIBS 2019 Tables 4-25 to 4-28 (pp. 271–274), 2,000 sq ft house: load path 1.5% of construction cost; opening protection $3,000–4,000; ring-shank nailing $100–175 → ≈ 3% of hard cost. Mid-rise: judgment (smaller window and roof share per home)
+    rationale: >-
+      Counties in HUD manufactured-home Wind Zones II–III (24 CFR 3280.305) stand in for the wind-borne debris region, whose ASCE 7 map has no open source; the HUD list misses some coastline (NJ, Long Island).
+    evidence: derived
+    last_reviewed: 2026-10-15
+
+  - id: hz_wind_debris_midrise
+    label: "High wind: wind-borne debris region (impact-rated or protected openings, continuous load path, roof-deck nailing) — mid-rise"
+    value: 0.02
+    distribution: { type: triangular, min: 0.01, mode: 0.02, max: 0.04 }
+    units: share of hard construction cost
+    source: "NIBS, Natural Hazard Mitigation Saves: 2019 Report (Dec 2019); derived"
+    citation: >-
+      NIBS 2019 Tables 4-25 to 4-28 (pp. 271–274), 2,000 sq ft house: load path 1.5% of construction cost; opening protection $3,000–4,000; ring-shank nailing $100–175 → ≈ 3% of hard cost. Mid-rise: judgment (smaller window and roof share per home)
+    rationale: >-
+      Counties in HUD manufactured-home Wind Zones II–III (24 CFR 3280.305) stand in for the wind-borne debris region, whose ASCE 7 map has no open source; the HUD list misses some coastline (NJ, Long Island).
+    evidence: derived
+    last_reviewed: 2026-10-15
+
+  - id: hz_wind_hvhz_adu
+    label: "High wind: Florida High-Velocity Hurricane Zone (Broward, Miami-Dade) — ADU"
+    value: 0.06
+    distribution: { type: triangular, min: 0.04, mode: 0.06, max: 0.09 }
+    units: share of hard construction cost
+    source: "Modeling judgment anchored on NIBS 2019 and Florida Building Commission comments"
+    citation: >-
+      No systematic public study of the HVHZ premium found. Anchors: NIBS 2019 wind items; Florida Building Commission 2023 Structural TAC comment (impact windows ≈ $12,400 → $24,900 per house, one builder); vendor guides on Miami-Dade-approved products
+    rationale: >-
+      Impact resistance across the whole envelope, Miami-Dade-approved products, roof testing and stricter inspection; replaces (not adds to) the debris-region tier.
+    evidence: judgment
+    last_reviewed: 2026-10-15
+
+  - id: hz_wind_hvhz_middle
+    label: "High wind: Florida High-Velocity Hurricane Zone (Broward, Miami-Dade) — missing middle"
+    value: 0.06
+    distribution: { type: triangular, min: 0.04, mode: 0.06, max: 0.08 }
+    units: share of hard construction cost
+    source: "Modeling judgment anchored on NIBS 2019 and Florida Building Commission comments"
+    citation: >-
+      No systematic public study of the HVHZ premium found. Anchors: NIBS 2019 wind items; Florida Building Commission 2023 Structural TAC comment (impact windows ≈ $12,400 → $24,900 per house, one builder); vendor guides on Miami-Dade-approved products
+    rationale: >-
+      Impact resistance across the whole envelope, Miami-Dade-approved products, roof testing and stricter inspection; replaces (not adds to) the debris-region tier.
+    evidence: judgment
+    last_reviewed: 2026-10-15
+
+  - id: hz_wind_hvhz_midrise
+    label: "High wind: Florida High-Velocity Hurricane Zone (Broward, Miami-Dade) — mid-rise"
+    value: 0.045
+    distribution: { type: triangular, min: 0.03, mode: 0.045, max: 0.07 }
+    units: share of hard construction cost
+    source: "Modeling judgment anchored on NIBS 2019 and Florida Building Commission comments"
+    citation: >-
+      No systematic public study of the HVHZ premium found. Anchors: NIBS 2019 wind items; Florida Building Commission 2023 Structural TAC comment (impact windows ≈ $12,400 → $24,900 per house, one builder); vendor guides on Miami-Dade-approved products
+    rationale: >-
+      Impact resistance across the whole envelope, Miami-Dade-approved products, roof testing and stricter inspection; replaces (not adds to) the debris-region tier.
+    evidence: judgment
+    last_reviewed: 2026-10-15
+
+  - id: hz_flood_a_adu
+    label: "Flood: building in a Special Flood Hazard Area (A zones) — elevation about 3 ft above grade incl. 1 ft freeboard, flood vents, flood-resistant materials — ADU"
+    value: 0.045
+    distribution: { type: triangular, min: 0.025, mode: 0.045, max: 0.07 }
+    units: share of hard construction cost
+    source: "NIBS, Natural Hazard Mitigation Saves: 2019 Report (Dec 2019) (pp. 69–70); ASFPM update of a FEMA-commissioned 2006 elevation-cost study"
+    citation: >-
+      1 ft of freeboard ≈ 1.4% (one-story) / 1.2% (two-story) of construction cost (NIBS 2019 pp. 69–70); elevation per ft $890 (piers) to $2,345 (stem wall) for a 2,000 sq ft house, 2017 $. Mid-rise: elevated podium or floodproofed ground floor spread over many homes (judgment)
+    rationale: >-
+      Applied to the share of new buildings expected in A zones (the county's mapped A-zone land share × the flood-avoidance factor).
+    evidence: derived
+    last_reviewed: 2026-10-15
+
+  - id: hz_flood_a_middle
+    label: "Flood: building in a Special Flood Hazard Area (A zones) — elevation about 3 ft above grade incl. 1 ft freeboard, flood vents, flood-resistant materials — missing middle"
+    value: 0.035
+    distribution: { type: triangular, min: 0.02, mode: 0.035, max: 0.055 }
+    units: share of hard construction cost
+    source: "NIBS, Natural Hazard Mitigation Saves: 2019 Report (Dec 2019) (pp. 69–70); ASFPM update of a FEMA-commissioned 2006 elevation-cost study"
+    citation: >-
+      1 ft of freeboard ≈ 1.4% (one-story) / 1.2% (two-story) of construction cost (NIBS 2019 pp. 69–70); elevation per ft $890 (piers) to $2,345 (stem wall) for a 2,000 sq ft house, 2017 $. Mid-rise: elevated podium or floodproofed ground floor spread over many homes (judgment)
+    rationale: >-
+      Applied to the share of new buildings expected in A zones (the county's mapped A-zone land share × the flood-avoidance factor).
+    evidence: derived
+    last_reviewed: 2026-10-15
+
+  - id: hz_flood_a_midrise
+    label: "Flood: building in a Special Flood Hazard Area (A zones) — elevation about 3 ft above grade incl. 1 ft freeboard, flood vents, flood-resistant materials — mid-rise"
+    value: 0.012
+    distribution: { type: triangular, min: 0.005, mode: 0.012, max: 0.025 }
+    units: share of hard construction cost
+    source: "NIBS, Natural Hazard Mitigation Saves: 2019 Report (Dec 2019) (pp. 69–70); ASFPM update of a FEMA-commissioned 2006 elevation-cost study"
+    citation: >-
+      1 ft of freeboard ≈ 1.4% (one-story) / 1.2% (two-story) of construction cost (NIBS 2019 pp. 69–70); elevation per ft $890 (piers) to $2,345 (stem wall) for a 2,000 sq ft house, 2017 $. Mid-rise: elevated podium or floodproofed ground floor spread over many homes (judgment)
+    rationale: >-
+      Applied to the share of new buildings expected in A zones (the county's mapped A-zone land share × the flood-avoidance factor).
+    evidence: derived
+    last_reviewed: 2026-10-15
+
+  - id: hz_flood_v_adu
+    label: "Flood: coastal high-hazard V zones — open pile foundation, breakaway walls — ADU"
+    value: 0.12
+    distribution: { type: triangular, min: 0.06, mode: 0.12, max: 0.2 }
+    units: share of hard construction cost
+    source: "Modeling judgment anchored on NIBS 2019 §5.6"
+    citation: >-
+      Raising a coastal V-zone house on piles ≈ $1,550 per ft (2017 $, NIBS 2019 p. 362); no total-premium study found
+    rationale: >-
+      Applied to the share of new buildings expected in V zones; mid-rise in V zones is often infeasible.
+    evidence: judgment
+    last_reviewed: 2026-10-15
+
+  - id: hz_flood_v_middle
+    label: "Flood: coastal high-hazard V zones — open pile foundation, breakaway walls — missing middle"
+    value: 0.1
+    distribution: { type: triangular, min: 0.05, mode: 0.1, max: 0.16 }
+    units: share of hard construction cost
+    source: "Modeling judgment anchored on NIBS 2019 §5.6"
+    citation: >-
+      Raising a coastal V-zone house on piles ≈ $1,550 per ft (2017 $, NIBS 2019 p. 362); no total-premium study found
+    rationale: >-
+      Applied to the share of new buildings expected in V zones; mid-rise in V zones is often infeasible.
+    evidence: judgment
+    last_reviewed: 2026-10-15
+
+  - id: hz_flood_v_midrise
+    label: "Flood: coastal high-hazard V zones — open pile foundation, breakaway walls — mid-rise"
+    value: 0.06
+    distribution: { type: triangular, min: 0.03, mode: 0.06, max: 0.1 }
+    units: share of hard construction cost
+    source: "Modeling judgment anchored on NIBS 2019 §5.6"
+    citation: >-
+      Raising a coastal V-zone house on piles ≈ $1,550 per ft (2017 $, NIBS 2019 p. 362); no total-premium study found
+    rationale: >-
+      Applied to the share of new buildings expected in V zones; mid-rise in V zones is often infeasible.
+    evidence: judgment
+    last_reviewed: 2026-10-15
+
+  - id: hz_seismic_d_adu
+    label: "Seismic: Seismic Design Category D0–D2 (shear walls, hold-downs) — ADU"
+    value: 0.01
+    distribution: { type: triangular, min: 0.005, mode: 0.01, max: 0.02 }
+    units: share of hard construction cost
+    source: "NIST GCR 14-917-26 (2013); NIBS 2019 pp. 368–370"
+    citation: >-
+      NIST: 3-story, 50-unit wood apartment in SDC D costs 1.2% more than a wind-only design (Table ES-1, p. vii); a 1985 study of 52 buildings found 0.9–2.1%; NIBS assumes ≈ 1% for 50% more strength
+    rationale: >-
+      Category from USGS ASCE 7-22 design values at the county's population center, IRC thresholds on S_DS. Structural premium = the larger of wind and seismic, not both.
+    evidence: sourced
+    last_reviewed: 2026-10-15
+
+  - id: hz_seismic_d_middle
+    label: "Seismic: Seismic Design Category D0–D2 (shear walls, hold-downs) — missing middle"
+    value: 0.012
+    distribution: { type: triangular, min: 0.005, mode: 0.012, max: 0.025 }
+    units: share of hard construction cost
+    source: "NIST GCR 14-917-26 (2013); NIBS 2019 pp. 368–370"
+    citation: >-
+      NIST: 3-story, 50-unit wood apartment in SDC D costs 1.2% more than a wind-only design (Table ES-1, p. vii); a 1985 study of 52 buildings found 0.9–2.1%; NIBS assumes ≈ 1% for 50% more strength
+    rationale: >-
+      Category from USGS ASCE 7-22 design values at the county's population center, IRC thresholds on S_DS. Structural premium = the larger of wind and seismic, not both.
+    evidence: sourced
+    last_reviewed: 2026-10-15
+
+  - id: hz_seismic_d_midrise
+    label: "Seismic: Seismic Design Category D0–D2 (shear walls, hold-downs) — mid-rise"
+    value: 0.02
+    distribution: { type: triangular, min: 0.01, mode: 0.02, max: 0.035 }
+    units: share of hard construction cost
+    source: "NIST GCR 14-917-26 (2013); NIBS 2019 pp. 368–370"
+    citation: >-
+      NIST: 3-story, 50-unit wood apartment in SDC D costs 1.2% more than a wind-only design (Table ES-1, p. vii); a 1985 study of 52 buildings found 0.9–2.1%; NIBS assumes ≈ 1% for 50% more strength
+    rationale: >-
+      Category from USGS ASCE 7-22 design values at the county's population center, IRC thresholds on S_DS. Structural premium = the larger of wind and seismic, not both.
+    evidence: sourced
+    last_reviewed: 2026-10-15
+
+  - id: hz_seismic_e_adu
+    label: "Seismic: Seismic Design Category E — ADU"
+    value: 0.025
+    distribution: { type: triangular, min: 0.015, mode: 0.025, max: 0.04 }
+    units: share of hard construction cost
+    source: "NIST GCR 14-917-26 (2013) scaled by importance factor; judgment"
+    citation: >-
+      Scaled from the SDC D evidence; few residential buildings are in SDC E
+    rationale: >-
+      Rare (parts of coastal California, Alaska).
+    evidence: judgment
+    last_reviewed: 2026-10-15
+
+  - id: hz_seismic_e_middle
+    label: "Seismic: Seismic Design Category E — missing middle"
+    value: 0.03
+    distribution: { type: triangular, min: 0.02, mode: 0.03, max: 0.05 }
+    units: share of hard construction cost
+    source: "NIST GCR 14-917-26 (2013) scaled by importance factor; judgment"
+    citation: >-
+      Scaled from the SDC D evidence; few residential buildings are in SDC E
+    rationale: >-
+      Rare (parts of coastal California, Alaska).
+    evidence: judgment
+    last_reviewed: 2026-10-15
+
+  - id: hz_seismic_e_midrise
+    label: "Seismic: Seismic Design Category E — mid-rise"
+    value: 0.04
+    distribution: { type: triangular, min: 0.025, mode: 0.04, max: 0.06 }
+    units: share of hard construction cost
+    source: "NIST GCR 14-917-26 (2013) scaled by importance factor; judgment"
+    citation: >-
+      Scaled from the SDC D evidence; few residential buildings are in SDC E
+    rationale: >-
+      Rare (parts of coastal California, Alaska).
+    evidence: judgment
+    last_reviewed: 2026-10-15
+
+  - id: hz_snow_moderate_adu
+    label: "Snow: moderate roof snow loads (HUD Middle roof-load zone, ≈ 30 psf design) — ADU"
+    value: 0.005
+    distribution: { type: triangular, min: 0.002, mode: 0.005, max: 0.01 }
+    units: share of hard construction cost
+    source: "Modeling judgment"
+    citation: >-
+      —
+    rationale: >-
+      Heavier rafters/trusses and connections. HUD manufactured-home roof-load zones (24 CFR 3280.305) stand in for ASCE 7 ground snow loads, which have no open source; western mountains (Sierra, Cascades) are missed.
+    evidence: judgment
+    last_reviewed: 2026-10-15
+
+  - id: hz_snow_moderate_middle
+    label: "Snow: moderate roof snow loads (HUD Middle roof-load zone, ≈ 30 psf design) — missing middle"
+    value: 0.005
+    distribution: { type: triangular, min: 0.002, mode: 0.005, max: 0.01 }
+    units: share of hard construction cost
+    source: "Modeling judgment"
+    citation: >-
+      —
+    rationale: >-
+      Heavier rafters/trusses and connections. HUD manufactured-home roof-load zones (24 CFR 3280.305) stand in for ASCE 7 ground snow loads, which have no open source; western mountains (Sierra, Cascades) are missed.
+    evidence: judgment
+    last_reviewed: 2026-10-15
+
+  - id: hz_snow_moderate_midrise
+    label: "Snow: moderate roof snow loads (HUD Middle roof-load zone, ≈ 30 psf design) — mid-rise"
+    value: 0.002
+    distribution: { type: triangular, min: 0.001, mode: 0.002, max: 0.004 }
+    units: share of hard construction cost
+    source: "Modeling judgment"
+    citation: >-
+      —
+    rationale: >-
+      Heavier rafters/trusses and connections. HUD manufactured-home roof-load zones (24 CFR 3280.305) stand in for ASCE 7 ground snow loads, which have no open source; western mountains (Sierra, Cascades) are missed.
+    evidence: judgment
+    last_reviewed: 2026-10-15
+
+  - id: hz_snow_heavy_adu
+    label: "Snow: heavy roof snow loads (HUD North roof-load zone, ≈ 40 psf design) — ADU"
+    value: 0.015
+    distribution: { type: triangular, min: 0.008, mode: 0.015, max: 0.025 }
+    units: share of hard construction cost
+    source: "Modeling judgment"
+    citation: >-
+      —
+    rationale: >-
+      Northern Maine and Alaska.
+    evidence: judgment
+    last_reviewed: 2026-10-15
+
+  - id: hz_snow_heavy_middle
+    label: "Snow: heavy roof snow loads (HUD North roof-load zone, ≈ 40 psf design) — missing middle"
+    value: 0.013000000000000001
+    distribution: { type: triangular, min: 0.006999999999999999, mode: 0.013000000000000001, max: 0.022000000000000002 }
+    units: share of hard construction cost
+    source: "Modeling judgment"
+    citation: >-
+      —
+    rationale: >-
+      Northern Maine and Alaska.
+    evidence: judgment
+    last_reviewed: 2026-10-15
+
+  - id: hz_snow_heavy_midrise
+    label: "Snow: heavy roof snow loads (HUD North roof-load zone, ≈ 40 psf design) — mid-rise"
+    value: 0.004
+    distribution: { type: triangular, min: 0.002, mode: 0.004, max: 0.008 }
+    units: share of hard construction cost
+    source: "Modeling judgment"
+    citation: >-
+      —
+    rationale: >-
+      Northern Maine and Alaska.
+    evidence: judgment
+    last_reviewed: 2026-10-15
+
+  - id: hz_cold_cz5_adu
+    label: "Cold climate: IECC climate zone 5 (insulation vs zones 3–4) — ADU"
+    value: 0.006
+    distribution: { type: triangular, min: 0.003, mode: 0.006, max: 0.01 }
+    units: share of hard construction cost
+    source: "PNNL residential cost-effectiveness analyses (2021 IECC); derived"
+    citation: >-
+      PNNL unit costs (Table 10): continuous wall insulation $0.98/sq ft of wall, attic R-60 $0.51/sq ft, slab-edge insulation $3.69/linear ft; priced on the code's insulation requirements by zone
+    rationale: >-
+      Climate zone from PNNL-33270 (county list).
+    evidence: derived
+    last_reviewed: 2026-10-15
+
+  - id: hz_cold_cz5_middle
+    label: "Cold climate: IECC climate zone 5 (insulation vs zones 3–4) — missing middle"
+    value: 0.004
+    distribution: { type: triangular, min: 0.002, mode: 0.004, max: 0.008 }
+    units: share of hard construction cost
+    source: "PNNL residential cost-effectiveness analyses (2021 IECC); derived"
+    citation: >-
+      PNNL unit costs (Table 10): continuous wall insulation $0.98/sq ft of wall, attic R-60 $0.51/sq ft, slab-edge insulation $3.69/linear ft; priced on the code's insulation requirements by zone
+    rationale: >-
+      Climate zone from PNNL-33270 (county list).
+    evidence: derived
+    last_reviewed: 2026-10-15
+
+  - id: hz_cold_cz5_midrise
+    label: "Cold climate: IECC climate zone 5 (insulation vs zones 3–4) — mid-rise"
+    value: 0.002
+    distribution: { type: triangular, min: 0.001, mode: 0.002, max: 0.004 }
+    units: share of hard construction cost
+    source: "PNNL residential cost-effectiveness analyses (2021 IECC); derived"
+    citation: >-
+      PNNL unit costs (Table 10): continuous wall insulation $0.98/sq ft of wall, attic R-60 $0.51/sq ft, slab-edge insulation $3.69/linear ft; priced on the code's insulation requirements by zone
+    rationale: >-
+      Climate zone from PNNL-33270 (county list).
+    evidence: derived
+    last_reviewed: 2026-10-15
+
+  - id: hz_cold_cz6_adu
+    label: "Cold climate: IECC climate zone 6 (insulation + deeper frost foundations) — ADU"
+    value: 0.02
+    distribution: { type: triangular, min: 0.008, mode: 0.02, max: 0.045 }
+    units: share of hard construction cost
+    source: "PNNL 2021 IECC cost-effectiveness (Table 11); judgment for frost depth"
+    citation: >-
+      2021 over 2018 IECC: CZ6 +$1,477 per single-family home, +$1,102 per apartment (2021 $); frost-depth foundation cost is judgment
+    rationale: >-
+      See label.
+    evidence: derived
+    last_reviewed: 2026-10-15
+
+  - id: hz_cold_cz6_middle
+    label: "Cold climate: IECC climate zone 6 (insulation + deeper frost foundations) — missing middle"
+    value: 0.012
+    distribution: { type: triangular, min: 0.005, mode: 0.012, max: 0.025 }
+    units: share of hard construction cost
+    source: "PNNL 2021 IECC cost-effectiveness (Table 11); judgment for frost depth"
+    citation: >-
+      2021 over 2018 IECC: CZ6 +$1,477 per single-family home, +$1,102 per apartment (2021 $); frost-depth foundation cost is judgment
+    rationale: >-
+      See label.
+    evidence: derived
+    last_reviewed: 2026-10-15
+
+  - id: hz_cold_cz6_midrise
+    label: "Cold climate: IECC climate zone 6 (insulation + deeper frost foundations) — mid-rise"
+    value: 0.003
+    distribution: { type: triangular, min: 0.001, mode: 0.003, max: 0.006 }
+    units: share of hard construction cost
+    source: "PNNL 2021 IECC cost-effectiveness (Table 11); judgment for frost depth"
+    citation: >-
+      2021 over 2018 IECC: CZ6 +$1,477 per single-family home, +$1,102 per apartment (2021 $); frost-depth foundation cost is judgment
+    rationale: >-
+      See label.
+    evidence: derived
+    last_reviewed: 2026-10-15
+
+  - id: hz_cold_cz78_adu
+    label: "Cold climate: IECC climate zones 7–8 (insulation, heat-recovery ventilation, frost depth) — ADU"
+    value: 0.03
+    distribution: { type: triangular, min: 0.015, mode: 0.03, max: 0.06 }
+    units: share of hard construction cost
+    source: "PNNL 2021 IECC cost-effectiveness (Tables 10–11); judgment for frost depth"
+    citation: >-
+      CZ7–8: +$2,980 per single-family home, +$2,603 per apartment over 2018 IECC; heat-recovery ventilator ≈ $1,500 per home
+    rationale: >-
+      See label.
+    evidence: derived
+    last_reviewed: 2026-10-15
+
+  - id: hz_cold_cz78_middle
+    label: "Cold climate: IECC climate zones 7–8 (insulation, heat-recovery ventilation, frost depth) — missing middle"
+    value: 0.02
+    distribution: { type: triangular, min: 0.01, mode: 0.02, max: 0.035 }
+    units: share of hard construction cost
+    source: "PNNL 2021 IECC cost-effectiveness (Tables 10–11); judgment for frost depth"
+    citation: >-
+      CZ7–8: +$2,980 per single-family home, +$2,603 per apartment over 2018 IECC; heat-recovery ventilator ≈ $1,500 per home
+    rationale: >-
+      See label.
+    evidence: derived
+    last_reviewed: 2026-10-15
+
+  - id: hz_cold_cz78_midrise
+    label: "Cold climate: IECC climate zones 7–8 (insulation, heat-recovery ventilation, frost depth) — mid-rise"
+    value: 0.008
+    distribution: { type: triangular, min: 0.004, mode: 0.008, max: 0.013000000000000001 }
+    units: share of hard construction cost
+    source: "PNNL 2021 IECC cost-effectiveness (Tables 10–11); judgment for frost depth"
+    citation: >-
+      CZ7–8: +$2,980 per single-family home, +$2,603 per apartment over 2018 IECC; heat-recovery ventilator ≈ $1,500 per home
+    rationale: >-
+      See label.
+    evidence: derived
+    last_reviewed: 2026-10-15
+
+  - id: hz_cost_in_valuation_share
+    label: "Share of local hazard construction costs already reflected in county permit valuations"
+    value: 0.5
+    distribution: { type: uniform, min: 0.25, max: 0.75 }
+    units: share
+    source: "Modeling judgment"
+    citation: >-
+      Hazard cost studies price add-ons against a code-minimum building with no location factor (NIBS 2019 p. 48; PNNL national prices)
+    rationale: >-
+      County costs come from permit valuations, which already include part of what local codes require; only the rest is added: multiplier = ((1 + add-on here) ÷ (1 + add-on at the reference place))^(1 − share). Shown on the sensitivity panel.
+    evidence: judgment
+    last_reviewed: 2026-10-15
+
+  - id: hz_flood_new_building_share
+    label: "New buildings in mapped flood zones relative to the zone's share of mapped land"
+    value: 0.6
+    distribution: { type: uniform, min: 0.3, max: 1.0 }
+    units: ratio
+    source: "Modeling judgment"
+    citation: >-
+      —
+    rationale: >-
+      Builders and local floodplain rules steer new homes away from flood zones, so new construction lands in them less often than their share of land.
+    evidence: judgment
+    last_reviewed: 2026-10-15
+
+  - id: ins_per_unit_1unit
+    label: "Property insurance per home per year, single-unit rentals (national median)"
+    value: 1200
+    distribution: { type: triangular, min: 800, mode: 1200, max: 2200 }
+    units: USD per home per year (2023)
+    source: "Census/HUD Rental Housing Finance Survey 2024 public-use file (OPINSUR)"
+    citation: >-
+      RHFS 2024: 1-unit properties median $1,200 (25th–75th percentile $800–2,200), 5.2% of rent collected
+    rationale: >-
+      National median for the ADU's incremental policy (scaled by ins_adu_incremental_share); the county gradient comes from Treasury FIO homeowners premiums.
+    evidence: sourced
+    last_reviewed: 2026-10-15
+
+  - id: ins_per_unit_2_4
+    label: "Property insurance per home per year, 2–4 unit rentals (national median)"
+    value: 750
+    distribution: { type: triangular, min: 450, mode: 750, max: 1250 }
+    units: USD per home per year (2023)
+    source: "Census/HUD Rental Housing Finance Survey 2024 public-use file"
+    citation: >-
+      RHFS 2024: 2–4 unit properties median $750 per unit (25th–75th $450–1,250), 4.8% of rent
+    rationale: >-
+      Used for missing-middle buildings.
+    evidence: sourced
+    last_reviewed: 2026-10-15
+
+  - id: ins_per_unit_50plus
+    label: "Property insurance per home per year, 50+ unit rentals (national median)"
+    value: 530
+    distribution: { type: triangular, min: 321, mode: 530, max: 776 }
+    units: USD per home per year (2023)
+    source: "Census/HUD Rental Housing Finance Survey 2024 public-use file"
+    citation: >-
+      RHFS 2024: 50+ unit properties median $530 per unit (25th–75th $321–776), 2.9% of rent
+    rationale: >-
+      Used for mid-rise buildings.
+    evidence: sourced
+    last_reviewed: 2026-10-15
+
+  - id: ins_adu_incremental_share
+    label: "Added insurance for an ADU as a share of a single-unit policy"
+    value: 0.45
+    distribution: { type: triangular, min: 0.35, mode: 0.45, max: 0.6 }
+    units: share
+    source: "Modeling judgment (research memo)"
+    citation: >-
+      —
+    rationale: >-
+      An ADU usually extends the main house's policy rather than needing its own.
+    evidence: judgment
+    last_reviewed: 2026-10-15
+
+  - id: ins_midrise_gradient_share
+    label: "Share of the local homeowners premium gradient that applies to mid-rise buildings"
+    value: 0.5
+    distribution: { type: uniform, min: 0.3, max: 0.7 }
+    units: share
+    source: "Modeling judgment"
+    citation: >-
+      —
+    rationale: >-
+      Concrete-podium buildings with commercial policies vary less with local hazard than houses do.
+    evidence: judgment
+    last_reviewed: 2026-10-15
+
+  - id: ins_premium_growth_since_2022
+    label: "Growth in property insurance premiums from 2022 to the forecast years"
+    value: 1.35
+    distribution: { type: triangular, min: 1.15, mode: 1.35, max: 1.6 }
+    units: ratio
+    source: "Modeling judgment informed by ACS 2024 owner insurance (INSP) vs Treasury FIO 2022"
+    citation: >-
+      Treasury FIO 2022 national median $1,551 per policy; ACS 2024 PUMS owner insurance medians (e.g., PA single-family $1,100, FL $2,900)
+    rationale: >-
+      Treasury's ZIP data end in 2022 and premiums have risen since; applied to the local difference from the national median, not to the level (the opex share already covers average insurance).
+    evidence: judgment
+    last_reviewed: 2026-10-15
+
+  - id: ins_flood_premium_sf_a
+    label: "Flood insurance per single-family policy in A zones when local data are thin (fallback)"
+    value: 1800
+    distribution: { type: triangular, min: 1200, mode: 1800, max: 3000 }
+    units: USD per policy per year
+    source: "FEMA OpenFEMA v3 NFIP policies (Allegheny PA median $1,608; Lee FL $2,050, 2025–26)"
+    citation: >-
+      —
+    rationale: >-
+      Used only where a county and its state have fewer than 10 policies in the cell.
+    evidence: derived
+    last_reviewed: 2026-10-15
+
+  - id: ins_flood_adu_incremental_share
+    label: "Added flood insurance for an ADU as a share of a single-family policy"
+    value: 0.8
+    distribution: { type: triangular, min: 0.6, mode: 0.8, max: 1.0 }
+    units: share
+    source: "Modeling judgment (research memo)"
+    citation: >-
+      —
+    rationale: >-
+      Flood policies cover each building separately; a small building costs less.
+    evidence: judgment
+    last_reviewed: 2026-10-15
+
+  - id: midrise_units_per_building
+    label: "Homes per mid-rise building (for per-home flood insurance)"
+    value: 80
+    distribution: { type: triangular, min: 40, mode: 80, max: 150 }
+    units: homes
+    source: "Modeling judgment"
+    citation: >-
+      —
+    rationale: >-
+      Spreads one building's flood policy over its homes; NFIP building cover stops at $500,000, so excess flood cover is not modeled.
+    evidence: judgment
+    last_reviewed: 2026-10-15
+  - id: ins_flood_v_to_a_ratio
+    label: "Flood insurance in V zones relative to A zones (fallback when local V data are thin)"
+    value: 2.2
+    distribution: { type: triangular, min: 1.8, mode: 2.2, max: 3.0 }
+    units: ratio
+    source: "FEMA OpenFEMA v3 NFIP policies, Lee County FL 2025–26 (single family: V $4,486 vs A $2,050 median)"
+    citation: >-
+      This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA (v3 NfipPolicies)
+    rationale: >-
+      Used only where a county and its state lack V-zone policies.
+    evidence: derived
+    last_reviewed: 2026-10-15
+
+  - id: ins_flood_2_4_to_sf_ratio
+    label: "Flood policy for a 2–4 home building relative to a single-family policy (fallback)"
+    value: 1.3
+    distribution: { type: triangular, min: 1.2, mode: 1.3, max: 1.4 }
+    units: ratio
+    source: "FEMA OpenFEMA v3 NFIP policies, A zones 2025–26: Allegheny PA $2,061 vs $1,608; Lee FL $2,812 vs $2,050"
+    citation: >-
+      This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA (v3 NfipPolicies)
+    rationale: >-
+      Used only where local 2–4 family data are thin.
+    evidence: derived
+    last_reviewed: 2026-10-15
+
+  - id: ins_flood_5plus_to_sf_ratio
+    label: "Flood policy for a 5+ home building relative to a single-family policy (fallback)"
+    value: 3.0
+    distribution: { type: triangular, min: 2.5, mode: 3.0, max: 3.5 }
+    units: ratio
+    source: "FEMA OpenFEMA v3 NFIP policies, A zones 2025–26: Allegheny PA $5,268 vs $1,608; Lee FL $5,262 vs $2,050"
+    citation: >-
+      This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA (v3 NfipPolicies)
+    rationale: >-
+      Used only where local 5+ unit data are thin.
+    evidence: derived
+    last_reviewed: 2026-10-15
