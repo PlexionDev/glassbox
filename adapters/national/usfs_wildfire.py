@@ -208,7 +208,7 @@ def fetch_state_layers(fips: str, dest: Path, links: dict[str, dict[str, str]]) 
         key, (pub, layer) = item
         url = links[PUBS[pub]][f"{PUBS[pub]}_{name}.zip"]
         with zipfile.ZipFile(io.BufferedReader(RangeFile(url), buffer_size=8 << 20)) as z:
-            member = next(m for m in z.namelist() if re.fullmatch(rf"[^/]*/?{layer}_[A-Za-z]+\.tif", m))
+            member = next(m for m in z.namelist() if re.fullmatch(rf"(?:.*/)?{layer}_[A-Za-z]+\.tif", m))
             out = dest / f"{layer}_{name}.tif"
             if not out.exists():  # kept from an earlier run (--keep-rasters)
                 with z.open(member) as src, out.with_suffix(".part").open("wb") as dst:
