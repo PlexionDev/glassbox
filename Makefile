@@ -1,22 +1,26 @@
 # PERMIT command contract.
 #   make setup        install pinned Python (uv) and Node (npm ci) dependencies; install git hooks
-#   make data         download every dataset from its authoritative source -> data/processed/
-#   make data FIXTURES=1   same pipeline, reading the small offline extracts in data/sample/
+#   make data         the pipeline on the small offline extracts in data/sample/ (default; minutes, no network)
+#   make data-live    download every dataset from its authoritative source -> data/processed/ (demo states for NFIP)
 #   make test         Python + TypeScript test suites (network disabled)
 #   make app          run the tool for the demo states, Pennsylvania and New Hampshire (CLI until the web app)
 #   make all          setup + data + test + app
 #   make validate     cross-validation on the tuning sets: hide-one-county / hide-one-state errors, maps of misses (D-057)
 #   make final-accuracy   score the locked ~20% test set once and publish the accuracy figure (D-057)
 #   make rules-check  the Rules Gate (RULES-GATE.md §4a)
+#   make data-flood-national   optional: NFIP flood-insurance aggregates for all 50 states + DC (~550 API pages, ~70 min);
+#                              by default only the demo states (PA, NH) are fetched
+#   make purge-fema   delete every cached FEMA file and every table built from one (D-055)
 # No API keys are needed for any target.
 
-.PHONY: setup data test app all rules-check validate final-accuracy clean
+.PHONY: setup data data-live test app all rules-check validate final-accuracy clean data-flood-national purge-fema
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
 export PERMIT_CONTACT_EMAIL
 
-FIXTURES ?= 0
+# Fixture mode by default: setup and tests reproduce in minutes; `make data-live` for live data.
+FIXTURES ?= 1
 PIPELINE_FLAGS := $(if $(filter 1,$(FIXTURES)),--fixtures,)
 
 setup:
@@ -26,6 +30,9 @@ setup:
 
 data:
 	uv run --frozen python -m pipeline.run $(PIPELINE_FLAGS)
+
+data-live:
+	$(MAKE) data FIXTURES=0
 
 test:
 	uv run --frozen pytest
@@ -53,6 +60,15 @@ final-accuracy:
 
 rules-check:
 	uv run --frozen python tools/rules_check.py
+
+data-flood-national:
+	PERMIT_NFIP_NATIONAL=1 uv run --frozen python -m pipeline.run --only openfema_nfip_policies
+
+# FEMA asks that its data be deleted on request: this removes all of it at once.
+purge-fema:
+	rm -rf data/raw/openfema_nfip_policies data/raw/fema_nri_county data/raw/fema_nfhl_county
+	rm -f data/processed/flood_insurance_county.parquet data/processed/nri_county.parquet data/processed/hazard_flood_county.parquet
+	@echo "FEMA data purged (raw files and derived tables). Committed fixtures hold county aggregates only."
 
 clean:
 	rm -rf data/raw data/processed outputs

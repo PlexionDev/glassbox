@@ -137,3 +137,11 @@ def test_r5_reads_zip_fixtures(tmp_path, monkeypatch):
         z.writestr("data.txt", f"GEOID\tNAME\n42101\tcontact x{at}gmail.com\n")
     monkeypatch.setattr(rules_check, "file_bytes", lambda p: buf.getvalue())
     assert "gmail.com" in rules_check.zip_text("data/sample/x/y.zip")
+
+
+def test_r5_reads_pdf_fixtures(monkeypatch):
+    from pathlib import Path
+    pdf = Path(rules_check.__file__).resolve().parent.parent / "data/sample/pnnl_climate_zones_county/pnnl33270_county_climate_zones.pdf"
+    monkeypatch.setattr(rules_check, "file_bytes", lambda p: pdf.read_bytes())
+    text = rules_check.pdf_text("data/sample/x/y.pdf")
+    assert "Philadelphia" in text and "@" not in text

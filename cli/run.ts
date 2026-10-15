@@ -21,6 +21,7 @@ import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { asyncBufferFromFile, parquetReadObjects } from "hyparquet";
 import { parse as parseYaml } from "yaml";
+import { HAZARD_TABLES, loadHazardProfiles, unknownProfile, type ProfileMap } from "./hazard-profiles.ts";
 import {
   alignCounties,
   BASELINE_METHOD,
@@ -53,6 +54,12 @@ import {
   type AssumptionFile,
   type AduCurrentLaw,
   type CountyContext,
+  type HazardProfile,
+  type HazardPrototype,
+  type ReferenceContext,
+  extraInsurancePerHome,
+  hazardAddOns,
+  hazardCostMultiplier,
   type PermitRecord,
   type Range,
   type ScenarioResult,
@@ -70,7 +77,8 @@ const DATA = "data/processed";
 const ADU_CURRENT_LAW: Record<string, { label: string; ownerOccupancyShare: string; parkingShare: string }> = {
   "33": { label: "New Hampshire RSA 674:71–73 (2016 law as amended by HB 577, 2025)", ownerOccupancyShare: "nh_adu_owner_occupancy_share", parkingShare: "nh_adu_parking_required_share" },
 };
-const TABLES = ["permits_county_annual", "acs5_housing", "treasury_yields_annual", "county_land_area", "qcew_county_annual", "tract_housing", "rail_stops"];
+const TABLES = ["permits_county_annual", "acs5_housing", "treasury_yields_annual", "county_land_area", "qcew_county_annual", "tract_housing", "rail_stops",
+  ...HAZARD_TABLES];
 const JOBS_FROM = 2019, JOBS_TO = 2024; // job growth window for the demand layer
 
 async function read<T>(table: string, columns: string[]): Promise<T[]> {
@@ -134,6 +142,7 @@ function shareMulti(rows: PermitRow[], lastYear: number): number {
 const fmt = (x: number) => Math.round(x).toLocaleString("en-US");
 const fmtRange = (r: Range) => `${fmt(r.p50)} (80% range ${fmt(r.p10)}–${fmt(r.p90)})`;
 const roundRange = (r: Range) => ({ p10: Math.round(r.p10), p50: Math.round(r.p50), p90: Math.round(r.p90) });
+const roundTo3 = (r: Range) => ({ p10: Number(r.p10.toFixed(3)), p50: Number(r.p50.toFixed(3)), p90: Number(r.p90.toFixed(3)) });
 const roundTo2 = (r: Range) => ({ p10: Number(r.p10.toFixed(2)), p50: Number(r.p50.toFixed(2)), p90: Number(r.p90.toFixed(2)) });
 const scenarioJson = (s: ScenarioResult & { currentLawAlone?: Range }) => ({
   scenario: s.scenario,
@@ -180,7 +189,8 @@ async function main(): Promise<void> {
 
   // Scenario/condition parameters are drawn once and shared (paired draws).
   const scen = file("scenarios");
-  const ids = scen.parameters.map((p) => p.id);
+  const hz = file("hazards");
+  const ids = [...scen.parameters, ...hz.parameters].map((p) => p.id);
   const params = drawParameters(files, ids, draws, seed);
 
   // Economic conditions, relative to the years that set the starting level.
@@ -384,16 +394,51 @@ async function main(): Promise<void> {
   // --- scenarios (paired with baseline draws)
   const feeBefore = v(bench, "fee_baseline_per_unit_usd");
   const cut = v(bench, "fee_cut_share");
-  const aduRef = { name: "California", medianGrossRent: refAcs.median_gross_rent_usd, roomShare: aduRefRoom };
-  const mmRef = { name: "Portland (Multnomah County, OR)", medianGrossRent: mmRefAcs.median_gross_rent_usd, medianValue: mmRefAcs.median_value_usd, costScaler: mmRefValuation1 / refValuation1, roomShare: mmRefRoom };
+  const aduRef: ReferenceContext = { name: "California", medianGrossRent: refAcs.median_gross_rent_usd, roomShare: aduRefRoom };
+  const mmRef: ReferenceContext = { name: "Portland (Multnomah County, OR)", medianGrossRent: mmRefAcs.median_gross_rent_usd, medianValue: mmRefAcs.median_value_usd, costScaler: mmRefValuation1 / refValuation1, roomShare: mmRefRoom };
+  // Hazard profiles for every county with data; California's reference is weighted by recent single-family permits.
+  const hzv = (id: string) => param(hz, id).value;
+  const hazardProfiles: ProfileMap = await loadHazardProfiles(DATA, { windUpgradePercentile: hzv("hz_nri_wind_upgrade_percentile"), snowBumpPercentile: hzv("hz_nri_snow_bump_percentile") });
+  const caWeights = [...Map.groupBy(ref.filter((r) => Number(r.year) >= lastYear - COST_YEARS + 1), (r) => r.geoid)]
+    .map(([g, rows]) => ({ h: hazardProfiles.get(g), w: rows.reduce((a, r) => a + Number(r.units_1 ?? 0), 0) }))
+    .filter((x) => x.h && x.w > 0) as { h: HazardProfile; w: number }[];
+  const caW = caWeights.reduce((a, x) => a + x.w, 0);
+  const caWeighted = (f: (h: HazardProfile) => number) => (caW > 0 ? caWeights.reduce((a, x) => a + f(x.h) * x.w, 0) / caW : 0);
   const years = baseline.years;
-  const todAnchor = { medianGrossRent: todAnchorAcs.median_gross_rent_usd, costScaler: todAnchorValuation1 / refValuation1 };
+  const todAnchor: { medianGrossRent: number; costScaler: number; insurancePerHome?: Float64Array } = { medianGrossRent: todAnchorAcs.median_gross_rent_usd, costScaler: todAnchorValuation1 / refValuation1 };
   // State ADU laws already in force (D-052): the ADU scenario then reports only the benchmark's increment.
   const aduLaw = (p: Draws): AduCurrentLaw | undefined => {
     const law = ADU_CURRENT_LAW[stateFips];
     return law && { label: law.label, ownerOccupancyShare: get(p, law.ownerOccupancyShare), ownerRuleBlocks: get(p, "adu_owner_rule_blocks_share"), parkingShare: get(p, law.parkingShare), parkingSpaceCost: get(p, "adu_surface_parking_cost") };
   };
-  const scenarios = (p: Draws, D: number, baseCY: Float64Array[][]) => ({
+  // Hazard construction costs and insurance (D-055), recomputed for each set of draws so the sensitivity panel sees them.
+  const applyHazards = (p: Draws, D: number) => {
+    const per = (proto: HazardPrototype, f: (h: HazardProfile, d: number) => number, h: HazardProfile) => Float64Array.from({ length: D }, (_, d) => f(h, d));
+    const refAddOn = (h: HazardProfile | undefined, proto: HazardPrototype, d: number) => (h ? hazardAddOns(h, proto, p, d).total : 0);
+    const refIns = (h: HazardProfile | undefined, proto: HazardPrototype, units = 1) => Float64Array.from({ length: D }, (_, d) => (h ? extraInsurancePerHome(h, proto, p, d, units).total : 0));
+    const units = get(p, "mm_units_per_project");
+    for (const c of contexts) {
+      const h = hazardProfiles.get(c.geoid) ?? unknownProfile(c.geoid);
+      c.hazard = {
+        costMultiplier: {
+          adu: per("adu", (x, d) => hazardCostMultiplier(hazardAddOns(x, "adu", p, d).total, caAddOn("adu", d), p, d), h),
+          middle: per("middle", (x, d) => hazardCostMultiplier(hazardAddOns(x, "middle", p, d).total, refAddOn(hazardProfiles.get(MM_REFERENCE_GEOID), "middle", d), p, d), h),
+          midrise: per("midrise", (x, d) => hazardCostMultiplier(hazardAddOns(x, "midrise", p, d).total, refAddOn(hazardProfiles.get(TOD_ANCHOR_GEOID), "midrise", d), p, d), h),
+          own: per("middle", (x, d) => hazardCostMultiplier(hazardAddOns(x, "middle", p, d).total, 0, p, d), h),
+        },
+        insurancePerHome: {
+          adu: per("adu", (x, d) => extraInsurancePerHome(x, "adu", p, d).total, h),
+          middle: per("middle", (x, d) => extraInsurancePerHome(x, "middle", p, d, Math.round(units[d]!)).total, h),
+          midrise: per("midrise", (x, d) => extraInsurancePerHome(x, "midrise", p, d).total, h),
+        },
+      };
+    }
+    aduRef.insurancePerHome = Float64Array.from({ length: D }, (_, d) => caWeighted((h) => extraInsurancePerHome(h, "adu", p, d).total));
+    mmRef.insurancePerHome = refIns(hazardProfiles.get(MM_REFERENCE_GEOID), "middle", 4);
+    todAnchor.insurancePerHome = refIns(hazardProfiles.get(TOD_ANCHOR_GEOID), "midrise");
+    function caAddOn(proto: HazardPrototype, d: number) { return caWeighted((h) => hazardAddOns(h, proto, p, d).total); }
+  };
+  const scenarios = (p: Draws, D: number, baseCY: Float64Array[][]) => (applyHazards(p, D), {
     adu: () => runAduBenchmark({ counties: contexts, reference: aduRef, treasury10y, years, draws: D, params: p, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(p) }),
     middle: () => runMissingMiddleBenchmark({ counties: contexts, reference: mmRef, treasury10y, years, draws: D, params: p, minUnits: v(bench, "middle_min_units"), maxUnits: v(bench, "middle_max_units") }),
     parking: () => runParkingBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p }),
@@ -410,6 +455,30 @@ async function main(): Promise<void> {
   const tod = main.tod();
   const fees = main.fees();
   const feesLocal = stateFips === "42" ? main.feesLocal() : undefined;
+  // Show the math for hazards (D-055): central-value lines per county, plus the ranges the main draws used.
+  applyHazards(params, draws);
+  const central: Draws = new Map(ids.map((id) => [id, Float64Array.of(param(files.find((f) => f.parameters.some((q) => q.id === id))!, id).value)]));
+  const hazardMath = contexts.map((c) => {
+    const h = hazardProfiles.get(c.geoid) ?? unknownProfile(c.geoid);
+    const unknown = (["wind", "aShare", "seismic", "snow", "climateZone", "wildfire", "premiumIndex"] as const).filter((k) => h[k] == null);
+    const proto = (k: HazardPrototype, units = 1) => {
+      const a = hazardAddOns(h, k, central, 0);
+      const ins = extraInsurancePerHome(h, k, central, 0, units);
+      return {
+        lines: a.lines.map((l) => `${l.hazard} (${l.tier}): +${(100 * l.addOn).toFixed(1)}% of hard cost`),
+        add_on_central: Number(a.total.toFixed(4)),
+        cost_multiplier: roundTo3(range(c.hazard!.costMultiplier[k])),
+        extra_insurance_per_home_year: { central: Math.round(ins.total), base_premium_difference: Math.round(ins.base), flood: Math.round(ins.flood), range: roundRange(range(c.hazard!.insurancePerHome[k])) },
+      };
+    };
+    return {
+      geoid: c.geoid, name: c.name,
+      hazards: { wind: h.wind, flood_a_share_of_mapped_land: h.aShare, flood_v_share: h.vShare, seismic: h.seismic, snow: h.snow, iecc_climate_zone: h.climateZone, wildfire: h.wildfire, wildfire_exposed_share: h.wildfireExposedShare, homeowners_premium_index: h.premiumIndex == null ? null : Number(h.premiumIndex.toFixed(3)) },
+      unknown,
+      notes: h.notes,
+      adu: proto("adu"), middle: proto("middle", 4), midrise: proto("midrise"),
+    };
+  });
   const feeSaving = (cls: string) => roundRange(range(get(params, `fees_now_pa_${cls}`).map((x) => x * cut)));
 
   // Implied supply response to the fee cut at central values, statewide average costs (diagnostic).
@@ -422,7 +491,7 @@ async function main(): Promise<void> {
   // --- sensitivity panel
   const sParams = drawParameters(files, ids, SENSITIVITY_DRAWS, seed);
   const sBase = runBase(input, SENSITIVITY_DRAWS, sParams);
-  const meta = new Map(scen.parameters.map((p) => [p.id, p]));
+  const meta = new Map([...scen.parameters, ...hz.parameters].map((p) => [p.id, p]));
   const bars = (name: keyof ReturnType<typeof scenarios>) =>
     tornado((p) => (scenarios(p, SENSITIVITY_DRAWS, sBase.countyYearDraws!)[name] as () => ScenarioResult)().state.total.p50, sParams, ids)
       .filter((b) => b.swing > 0)
@@ -535,6 +604,11 @@ async function main(): Promise<void> {
         benchmark_saving_per_home: Math.round(feeBefore * cut),
       }] : []),
     ],
+    hazards: {
+      method: "Hazard construction add-ons (% of hard cost, assumptions/hazards.yaml) by tier: wind (HUD wind zones II–III; Florida HVHZ), flood (FEMA NFHL A/V share of mapped land × new-building share), seismic (USGS ASCE 7-22 S_DS → IRC category), snow (HUD roof-load zones), cold (PNNL IECC climate zone). Structural = max(wind, seismic); others add. Multiplier = ((1 + add-on) / (1 + add-on at the cost source))^(1 − share already in permit valuations). Insurance: national median per home × (county homeowners premium ÷ national − 1) × growth since 2022 (Treasury FIO 2022; RHFS 2024), plus expected flood insurance in A/V zones (OpenFEMA v3). Wildfire and NRI-based tiers wait for a terms check (D-055).",
+      attribution: "This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA.",
+      counties: hazardMath,
+    },
     sensitivity,
   };
   mkdirSync("outputs", { recursive: true });

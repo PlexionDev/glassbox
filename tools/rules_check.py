@@ -310,6 +310,14 @@ def zip_text(path: str) -> str | None:
     return "\n".join(parts)
 
 
+def pdf_text(path: str) -> str:
+    """Extracted text of every page of a PDF fixture (for R5)."""
+    import io
+
+    from pypdf import PdfReader
+    return "\n".join(page.extract_text() or "" for page in PdfReader(io.BytesIO(file_bytes(path))).pages)
+
+
 def r5_pii(files: list[str]) -> Result:
     r = Result("R5", "No personal data")
     allow = [a.lower() for a in CONFIG["pii_email_allow"]]
@@ -323,6 +331,8 @@ def r5_pii(files: list[str]) -> Result:
             text = xlsx_text(f)
         if text is None and f.startswith(fixture_dir) and suffix(f) == ".zip":
             text = zip_text(f)
+        if text is None and f.startswith(fixture_dir) and suffix(f) == ".pdf":
+            text = pdf_text(f)
         if text is None:
             if f.startswith(fixture_dir):
                 r.fail(f"{f}: binary fixture R5 cannot inspect — use a text format or teach R5 to read it")

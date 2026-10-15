@@ -150,6 +150,87 @@ def county_shapes() -> None:
     src = next(s for s in load_sources() if s["id"] == "census_cb_counties")
     df = m.clean(RAW / "census_cb_counties", src).filter(pl.col("state_fips").is_in(list(DEMO_STATES)))
     write(OUT / "census_cb_counties" / m.EXTRACT, json.dumps({"rows": df.to_dicts()}, separators=(",", ":")))
+def pnnl_climate_zones() -> None:
+    # Report pages (a PDF subset, same parser as live) holding the rows of the states the tests use.
+    from pypdf import PdfReader, PdfWriter
+    keep_states = {"PA", "NH", "FL", "CA", "MN", "AK", "OR", "MD"}
+    src = RAW / "pnnl_climate_zones_county/pnnl33270_county_climate_zones.pdf"
+    out = PdfWriter()
+    for page in PdfReader(str(src)).pages:
+        cells = []
+        page.extract_text(visitor_text=lambda t, cm, tm, fd, fs: cells.append((tm[4], t.strip())))
+        # State column of the left table is at x~61, of the right table at x~313.
+        if any((x < 70 or 305 < x < 320) and t in keep_states for x, t in cells):
+            out.add_page(page)
+    dest = OUT / "pnnl_climate_zones_county/pnnl33270_county_climate_zones.pdf"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with dest.open("wb") as f:
+        out.write(f)
+    print(f"{dest.relative_to(ROOT)}  {dest.stat().st_size:,} bytes")
+
+
+def hud_zones() -> None:
+    # One regulation section (76 KB), national and tiny: copied as fetched.
+    f = RAW / "hud_mh_zones_county/ecfr_24cfr3280_305.html"
+    write(OUT / "hud_mh_zones_county" / f.name, f.read_text(encoding="utf-8"))
+
+
+def nri() -> None:
+    # Only the columns the adapter reads, for the demo/reference states and counties (FEMA bulk table is 24 MB).
+    import zipfile
+    from adapters.national.fema_nri import COLUMNS
+    with zipfile.ZipFile(next((RAW / "fema_nri_county").glob("*.zip"))) as z:
+        text = z.read("NRI_Table_Counties.csv").decode("utf-8-sig")
+    keep_states = ("42", "33", "12", "06")  # PA, NH, FL, CA; plus OR 41051 and MD 24031 below
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow(COLUMNS)
+    for r in csv.DictReader(io.StringIO(text)):
+        g = r["STCOFIPS"].zfill(5)
+        if g[:2] in keep_states or g in REF_COUNTY_GEOIDS:
+            w.writerow([r[c] for c in COLUMNS])
+    write(OUT / "fema_nri_county" / "nri_county_extract.csv", buf.getvalue())
+
+
+def nfip() -> None:
+    """Policy-level pages are never committed: store the county aggregates (n >= 10) for PA, NH, FL inside nfip_dataset.json."""
+    import json
+    import polars as pl
+    from adapters.national import openfema_nfip as m
+    from pipeline.run import load_sources
+    src = next(s for s in load_sources() if s["id"] == "openfema_nfip_policies")
+    df = m.clean(RAW / "openfema_nfip_policies", src)
+    keep = df.filter(pl.col("geoid").str.slice(0, 2).is_in(["42", "33", "12"]))
+    meta = {k: keep[k][0] for k in ("data_as_of", "window_start", "window_end")}
+    doc = {**meta, "rows": keep.drop(*meta).to_dicts()}
+    ds = json.loads((RAW / "openfema_nfip_policies" / m.DATASET_FILE).read_text())
+    ds["DataSets"] = [{k: ds["DataSets"][0][k] for k in ("name", "version", "recordCount", "lastDataSetRefresh")}]
+    write(OUT / "openfema_nfip_policies" / m.DATASET_FILE, json.dumps({**ds, "aggregated": doc}, separators=(",", ":")))
+
+
+def fio_homeowners() -> None:
+    """Fixture: workbook cut to 2022 rows of ZIPs that touch PA, NH, FL or CA counties (same sheet/headers) + their relationship rows."""
+    import openpyxl
+    import polars as pl
+    from adapters.national import treasury_fio_homeowners as m
+    src = RAW / "treasury_fio_homeowners_zip"
+    states = ("42", "33", "12", "06", "41", "24")
+    rel = [r for r in csv.DictReader((src / m.REL_FILE).open(encoding="utf-8-sig"), delimiter="|") if r["GEOID_ZCTA5_20"] and r["GEOID_COUNTY_20"]]
+    zips = {r["GEOID_ZCTA5_20"] for r in rel if r["GEOID_COUNTY_20"][:2] in states}
+    lines = ["GEOID_ZCTA5_20|GEOID_COUNTY_20|AREALAND_PART"] + [f'{r["GEOID_ZCTA5_20"]}|{r["GEOID_COUNTY_20"]}|{r["AREALAND_PART"]}' for r in rel if r["GEOID_ZCTA5_20"] in zips]
+    write(OUT / "treasury_fio_homeowners_zip" / m.REL_FILE, "\n".join(lines) + "\n")
+    fio = m._read_fio(src, 2022).filter(pl.col("zip").is_in(sorted(zips)))
+    wb = openpyxl.Workbook(write_only=True)
+    ws = wb.create_sheet(m.SHEET)
+    ws.append(list(m.FIO_COLUMNS))
+    for r in fio.select(m.FIO_COLUMNS.values()).iter_rows():
+        ws.append([int(r[0]), int(r[1]), *r[2:]])
+    acs = (src / m.ACS_FILE).read_text(encoding="utf-8-sig").splitlines()
+    write(OUT / "treasury_fio_homeowners_zip" / m.ACS_FILE,
+          "\n".join([acs[0]] + [ln for ln in acs[1:] if ln.startswith("860Z200US") and ln[9:14] in zips]) + "\n")
+    dest = OUT / "treasury_fio_homeowners_zip" / m.FIO_FILE
+    wb.save(dest)
+    print(f"{dest.relative_to(ROOT)}  {dest.stat().st_size:,} bytes")
 
 
 def tracts() -> None:
@@ -172,5 +253,5 @@ def tracts() -> None:
 
 
 if __name__ == "__main__":
-    for step in (bps, acs, fhfa, h15, ntd, bls, gazetteer, qcew, rail_stops, tracts, hcd, county_shapes):
+    for step in (bps, acs, fhfa, h15, ntd, bls, gazetteer, qcew, rail_stops, tracts, hcd, county_shapes, pnnl_climate_zones, hud_zones, nri, nfip, fio_homeowners):
         step()

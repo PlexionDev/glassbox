@@ -186,6 +186,264 @@ sources:
     limitations: >-
       Generalized outlines for small static maps only (validation maps of
       misses); Alaska, Hawaii and territories are not drawn yet.
+  - id: pnnl_climate_zones_county
+    name: PNNL-33270 — IECC 2021 climate zone by county
+    publisher: Pacific Northwest National Laboratory (U.S. Department of Energy)
+    adapter: adapters.national.pnnl_climate_zones
+    url: https://www.osti.gov/servlets/purl/1893981
+    files: "PNNL-33270 report PDF (county table in the appendix)"
+    fetch:
+      url: https://www.pnnl.gov/main/publications/external/technical_reports/PNNL-33270.pdf
+      gazetteer_vintage: 2024
+    license: >-
+      Federal-funded report (DOE contract DE-AC05-76RL01830); carries only the standard DOE/Battelle
+      disclaimer, no copyright notice. County-to-zone assignments are facts.
+    license_status: ok
+    terms_url: https://www.osti.gov/servlets/purl/1893981
+    version: "PNNL-33270, September 2022 (IECC 2021 zones; Building America zones)"
+    access_date: 2026-10-15
+    access_method: http_download
+    cleaning: >-
+      PDF text read with pypdf and placed by position into State | County | Building America zone | IECC
+      zone | moisture. Cells that show a change ("7→6", "NONE→A") keep the 2021 value after the arrow.
+      State headings set the state of the rows below them. Joined to the Census Gazetteer on state plus
+      normalised name (County/Parish/Borough/Census Area/city suffixes dropped; independent cities kept
+      apart from same-named counties). Alaska areas the report lists under pre-2015 names are mapped to
+      today's areas (Wade Hampton -> Kusilvak; Valdez-Cordova -> Chugach and Copper River; Prince of
+      Wales-Outer Ketchikan -> Prince of Wales-Hyder and Ketchikan Gateway; Skagway-Hoonah-Angoon;
+      Wrangell-Petersburg). All Connecticut planning regions take 5A (the report lists the old counties,
+      all 5A). Shannon County SD is read as Oglala Lakota. Puerto Rico is dropped (not in the report).
+    limitations: >-
+      The report has defects, handled as follows. Two rows are placed by pairing the one unplaced report
+      row with the one unplaced Census county in the state (Sussex DE is printed as a second "Kent";
+      Hendry FL is printed "HenB"); Fairfax city VA is absent and inherits Fairfax County; these are
+      flagged row_repaired. Seven counties are absent from the report and stay null (AR Lawrence 05075,
+      AR Lee 05077, CO Yuma 08125, ID Ada 16001, IL Montgomery 17135, MS Newton 28101, NY Yates 36123);
+      the IECC 2021 Table C301.1 gives their zones. In 11 rows the moisture cell holds the county name
+      instead of A/B (MO Boone, Buchanan, Butler; NM Sandoval, Santa Fe, Sierra, Socorro, Taos, Torrance,
+      Union, Valencia); moisture is null there. Zones 7 and 8 carry no moisture letter. The 2024 IECC
+      keeps the 2021 zone assignments (not re-verified here). The OSTI host intermittently resets
+      connections; a mirror of the same PDF is
+      https://www.pnnl.gov/main/publications/external/technical_reports/PNNL-33270.pdf (parses identically).
+
+  - id: hud_mh_zones_county
+    name: HUD manufactured-home wind and roof-load zones, 24 CFR 3280.305(c)
+    publisher: U.S. Department of Housing and Urban Development (eCFR, Office of the Federal Register)
+    adapter: adapters.national.hud_hazard_zones
+    url: https://www.ecfr.gov/current/title-24/subtitle-B/chapter-XX/part-3280/subpart-D/section-3280.305
+    files: "api/renderer/v1/content/enhanced/{date}/title-24?part=3280&section=3280.305"
+    fetch:
+      date: "2026-09-28"
+      gazetteer_vintage: 2024
+    license: Public domain (federal regulation; U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.ecfr.gov/reader-aids/ecfr-developer-resources
+    version: "24 CFR 3280.305 as in force on 2026-09-28 (eCFR); wind zones on the ANSI/ASCE 7-88 basis"
+    access_date: 2026-10-15
+    access_method: http_download
+    cleaning: >-
+      One eCFR request. The county lists are read from the regulation text: Wind Zone II and III local-government
+      lists in (c)(2)(ii)-(iii), whole-state rules in (c)(2)(iii)(A) (Hawaii, Puerto Rico), the North and Middle
+      Roof Load Zone lists in (c)(3)(i)(A)-(B) (the Middle list is a table). Florida counties not in Zone III
+      are Zone II ("All counties except ..."). Names are joined to the Census Gazetteer on state plus normalised
+      name; "Cities of ..." selects Virginia independent cities. Spelling fixes (documented in the module):
+      Dade -> Miami-Dade, Princess Anne -> Virginia Beach city, Vermillion -> Vermilion, Terrabonne ->
+      Terrebonne, Chisapo -> Chisago, Cheyboygan -> Cheboygan (spacing/case variants La Fourche, LaFayette
+      need no entry). Any listed name that matches no Census area stops the build. Everything not listed is
+      Wind Zone 1 and South Roof Zone. hvhz is true for Broward (12011) and Miami-Dade (12086), the Florida
+      High-Velocity Hurricane Zone (Florida Building Code, Building, 8th ed. 2023, section 202; wind loads in
+      section 1620); this two-county constant is the only county list typed into the module.
+    limitations: >-
+      Wind zones use the 1988 ASCE 7 fastest-mile basis and omit some hurricane-prone coast (NJ, Long Island,
+      Delmarva), so combine with other wind data. Alaska's Zone III is defined by a 90 mph isotach on a map,
+      not a county list: Alaska wind zone is null with a note (human assignment needed). The roof zones put all
+      of CA, OR, WA, NV, AZ and NM in South, which understates Sierra and Cascade snow. Puerto Rico is Zone III
+      (all U.S. Territories) and South roof. HVHZ rests on the FBC definition, which could not be fetched
+      verbatim (ICC site blocks automated access); confirm at
+      https://codes.iccsafe.org/content/FLBC2023P1/chapter-2-definitions.
+
+  - id: fema_nri_county
+    name: FEMA National Risk Index — county building expected annual loss by hazard
+    publisher: Federal Emergency Management Agency
+    adapter: adapters.national.fema_nri
+    url: https://www.fema.gov/about/openfema/data-sets/national-risk-index-data
+    files: "{version}/NRI_Table_Counties.zip"
+    fetch:
+      version: v120
+    license: U.S. Government Works (data.gov)
+    license_status: conditional-documented
+    conditions: >-
+      Attribution (required, verbatim): "This product uses the Federal Emergency Management Agency's National
+      Risk Index dataset API or downloadable datasets but is not endorsed by FEMA. The Federal Government or FEMA
+      cannot vouch for the data or analyses derived from these data after the data have been retrieved from the
+      Agency's website(s)." Also cite the dataset version (National Risk Index v1.20, December 2025) and the
+      access date (2026-10-15). Users agree "not to reverse engineer, decompile, or attempt to access or derive
+      the underlying datasets": only published county values are used. "FEMA may rescind your use of the data
+      if FEMA believes that it does not serve the public interest" and users must "cease using the data and
+      destroy any copy" if FEMA asks: remove this source and its fixture on request. No FEMA/DHS logos; do not
+      present modified data as FEMA's. Terms text: licenseInfo of the ArcGIS item below.
+    terms_url: https://fema.maps.arcgis.com/home/item.html?id=9da4eeb936544335a6db0cd7a8448a51
+    version: "National Risk Index v1.20 (December 2025); county table last modified 2025-12-18"
+    access_date: 2026-10-15
+    access_method: http_download
+    cleaning: >-
+      FEMA bulk county table (one zip, 24,966,535 bytes). Keeps STCOFIPS (5-digit geoid), BUILDVALUE, and per
+      hazard HRCN, SWND, TRND, CFLD, IFLD (named RFLD before v1.20), ERQK, WFIR, WNTW: EALB (building expected
+      annual loss, USD/yr) and the published RISKR rating. Loss ratio = EALB / BUILDVALUE (null when BUILDVALUE
+      is 0 or EALB is empty). Ratings "Not Applicable", "Insufficient Data" and "No Rating" become null with
+      the text in `<h>_note`. The published _EALR column is a rating, not a ratio, and is not used. The build
+      stops if an expected column is missing.
+    limitations: >-
+      FEMA modelled averages per county, not parcel-level risk; the ratio mixes frequency and severity.
+      RISKR includes social vulnerability and community resilience (not construction-cost relevant): prefer the
+      ratio. Hurricane has no usable rating in 1,002 counties and coastal flooding in 2,796 (mostly inland,
+      Not Applicable); 88 counties have Insufficient Data. Rating text is relative to the nation, so tiers
+      change between NRI versions. FEMA may rescind use (see conditions).
+
+  - id: openfema_nfip_policies
+    name: FEMA NFIP flood-insurance policies — county aggregates by occupancy and flood-zone group
+    publisher: FEMA OpenFEMA (National Flood Insurance Program)
+    adapter: adapters.national.openfema_nfip
+    url: https://www.fema.gov/api/open/v3/NfipPolicies
+    files: "nfip_<ST>_NNN.json — $top=10000 pages per state (never committed; policy-level rows stay in data/raw); nfip_dataset.json — OpenFEMA data-set record (data-as-of date)"
+    fetch:
+      window_start: "2025-09-01"   # policies with policyEffectiveDate in [start, end): latest complete 12 months at data refresh 2026-09-09
+      window_end: "2026-09-01"
+      pages:                       # default: demo states only (fast setup); clean() raises if a state's last page is full
+        NH: 2
+        PA: 6
+      pages_national:              # `make data-flood-national` (PERMIT_NFIP_NATIONAL=1): all states, policy counts in the window × 1.15, +1
+        AL: 5
+        AK: 2
+        AZ: 4
+        AR: 3
+        CA: 20
+        CO: 3
+        CT: 4
+        DE: 4
+        DC: 2
+        FL: 128
+        GA: 9
+        HI: 3
+        ID: 2
+        IL: 4
+        IN: 3
+        IA: 2
+        KS: 2
+        KY: 3
+        LA: 46
+        ME: 2
+        MD: 6
+        MA: 6
+        MI: 4
+        MN: 2
+        MS: 7
+        MO: 3
+        MT: 2
+        NE: 2
+        NV: 3
+        NH: 2
+        NJ: 17
+        NM: 3
+        NY: 16
+        NC: 15
+        ND: 2
+        OH: 4
+        OK: 2
+        OR: 4
+        PA: 6
+        RI: 3
+        SC: 16
+        SD: 2
+        TN: 4
+        TX: 64
+        UT: 2
+        VT: 2
+        VA: 10
+        WA: 5
+        WV: 2
+        WI: 3
+        WY: 2
+      # counties:                  # optional: {FL: ["12011", "12086", "12071"]} fetches those counties only (adds startswith(censusGeoid,...))
+    license: Public domain (U.S. Government work, 17 U.S.C. 105); OpenFEMA terms of use apply
+    license_status: conditional-documented
+    conditions: >-
+      Display "This product uses the Federal Emergency Management Agency's
+      OpenFEMA API, but is not endorsed by FEMA." and cite the endpoint with its
+      version, https://www.fema.gov/api/open/v3/NfipPolicies (v3), in the app,
+      Disclosures and NOTICE. Do not modify or misrepresent FEMA content. Do not
+      attempt to re-identify policyholders and do not publish facts that could
+      identify individuals: only county aggregates are kept, cells with fewer
+      than 10 policies are dropped, and raw policy pages are never committed.
+    terms_url: https://www.fema.gov/about/openfema/terms-conditions
+    version: "OpenFEMA NfipPolicies v3 (v2 retired 2026-10-15); data set refreshed 2026-09-09 (monthly); policy terms effective 2025-09-01 to 2026-08-31"
+    access_date: 2026-10-15
+    access_method: api_no_key
+    cleaning: >-
+      Per state, $select of six fields. Keeps occupancy 11 (single family), 12 (2-4
+      units), 13 (5+ units, non-condo) and flood zones V*, A*, B/C/X/D (V, A, X
+      groups); drops policyCost <= 0. County = first 5 characters of the block-group
+      censusGeoid. Per county x occupancy x zone group: policy count, median
+      policyCost (what the owner pays), mean fullRiskPremium (Risk Rating 2.0
+      actuarial premium) and sum(policyCost)/sum(building coverage) x 1,000. State
+      rows (geoid SS000) are aggregated from all rows fetched for the state. Cells
+      with n < 10 are dropped.
+    limitations: >-
+      Rows are policy transactions, so an endorsement or rewrite inside the window
+      can count one policy twice. Policies carry no unit count: 5+ unit rates are
+      per $1,000 of building coverage, and NFIP building coverage is capped at
+      $250k (1-4 family) and $500k (other residential), so mid-rise buildings need
+      private excess flood cover that has no open source. Condo-association (15),
+      single-unit (16), mobile-home (14) and non-residential policies are excluded.
+      State rows built from a county-only fetch (fetch.counties) cover only those
+      counties. Thin cells (county n < 30) should fall back to the state row.
+
+  - id: treasury_fio_homeowners_zip
+    name: Treasury FIO homeowners insurance metrics by ZIP code 2018-2022 (rolled up to counties) with Census ZCTA-county relationship file
+    publisher: U.S. Department of the Treasury, Federal Insurance Office (with NAIC/state regulators' data call); U.S. Census Bureau
+    adapter: adapters.national.treasury_fio_homeowners
+    url: https://home.treasury.gov/news/press-releases/jy2791
+    files: "fio_homeowners_2018_2022.xlsx — Supporting_Underlying_Metrics_and_Disclaimer_for_Analyses_of_US_Homeowners_Insurance_Markets_2018-2022.xlsx (14.9 MB); tab20_zcta520_county20_natl.txt — Census 2020 ZCTA-to-county relationship file"
+    fetch:
+      year: 2022
+    license: Public domain (U.S. Government works, 17 U.S.C. 105); the workbook states a disclaimer only
+    license_status: ok
+    conditions: >-
+      Attribute "U.S. Department of the Treasury, Federal Insurance Office,
+      Supporting Underlying Metrics for Analyses of U.S. Homeowners Insurance
+      Markets, 2018-2022" and carry its disclaimer in Disclosures: "The U.S.
+      government (including Treasury) makes no warranty, express or implied ...
+      for the quality, accuracy, correctness, completeness, or usefulness of any
+      of the Supporting Underlying Metrics". Treasury notes it "did not validate
+      the data in each ZIP Code presented". County figures are PERMIT's
+      allocation of ZIP data, not Treasury figures.
+    terms_url: https://home.treasury.gov/news/press-releases/jy2791
+    version: "FIO Analyses of U.S. Homeowners Insurance Markets 2018-2022 (released 2025-01-16); 2022 rows; Census 2020 relationship file"
+    access_date: 2026-10-15
+    access_method: http_download
+    cleaning: >-
+      Weights: owner-occupied homes per ZCTA (ACS 2020-2024 5-year B25003_E002, Census table-based
+      summary file, public domain), split across counties by the ZCTA's land-area share; Treasury's
+      Policy Decile Group gives a decile-weighted check column (premium_per_policy_2022_decile).
+      Reads the 2022 rows of sheet "Supporting Underlying Metrics" (openpyxl, already
+      a dependency). Each ZIP is allocated to counties by the land area of its ZCTA
+      inside each county (AREALAND_PART / ZCTA total) from the Census 2020
+      relationship file. County premium_per_policy_2022 = mean of ZIP premiums per
+      policy weighted by allocation share x Policy Decile Group; loss_ratio is the
+      same weights times premium (losses / premiums); nonrenewal_rate uses the
+      share x decile weights. median_zip_premium and n_zips use ZIPs whose largest
+      land share is in the county. Geoid '00000' is the nationwide decile-weighted mean.
+    limitations: >-
+      The workbook has no policy counts: Policy Decile Group (1-10, equal numbers of
+      ZIPs per decile, ranked by policies) is an ordinal stand-in for policy weight,
+      not a count. Covers owner-occupied HO-3/HO-5 policies of reporting insurers
+      (about 80% of premium); excludes residual plans such as Citizens (FL), E&S
+      carriers and flood, so high-risk areas are understated. ZIPs with fewer than
+      10 insurers or 50 policies are suppressed (22% of ZIPs), so some rural counties
+      have no row or no majority ZIP (n_zips = 0, median blank). Data end in 2022 and
+      must be trended forward; 2022 paid loss ratios include Hurricane Ian (Lee
+      County 3.4). ZIPs without a ZCTA (PO boxes) are dropped. Allocation by land
+      area is not by housing units.
 
   - id: bls_qcew_county
     name: Quarterly Census of Employment and Wages — county annual averages, all industries

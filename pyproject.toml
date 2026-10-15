@@ -9,6 +9,7 @@ dependencies = [
     "pyyaml>=6.0",
     "openpyxl>=3.1",
     "pyshp>=2.3",
+    "pypdf>=6.0",
 ]
 
 [dependency-groups]

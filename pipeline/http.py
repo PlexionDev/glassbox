@@ -16,6 +16,7 @@ import hashlib
 import json
 import os
 import time
+import http.client
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -51,7 +52,7 @@ def download(url: str, dest: Path, retries: int = 4, timeout_s: int = 120, post_
         if wait > 0:
             time.sleep(wait)
         _last_request[host] = time.monotonic()
-        headers = {"User-Agent": user_agent()}
+        headers = {"User-Agent": user_agent(), "Accept": "*/*"}  # some servers (fema.gov) refuse requests with no Accept header
         body = None
         if post_json is not None:
             headers["Content-Type"] = "application/json"
@@ -67,7 +68,7 @@ def download(url: str, dest: Path, retries: int = 4, timeout_s: int = 120, post_
                 time.sleep(2 ** attempt * 2)
                 continue
             raise RuntimeError(f"{url}: HTTP {exc.code}") from exc
-        except (urllib.error.URLError, TimeoutError) as exc:
+        except (urllib.error.URLError, TimeoutError, http.client.IncompleteRead, ConnectionResetError) as exc:
             if attempt < retries:
                 time.sleep(2 ** attempt * 2)
                 continue

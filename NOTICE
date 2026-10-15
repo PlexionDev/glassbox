@@ -17,3 +17,25 @@ Transit stop locations: U.S. Department of Transportation, Bureau of Transportat
 Statistics, National Transportation Atlas Database — National Transit Map
 (CC-BY 3.0 US). Agency GTFS submitted to the National Transit Database is
 public domain (FTA). Agency names are used as data labels only.
+
+Flood insurance data: This product uses the Federal Emergency Management
+Agency's OpenFEMA API, but is not endorsed by FEMA. Source: OpenFEMA
+NfipPolicies, version 3 (https://www.fema.gov/api/open/v3/NfipPolicies).
+Published as county aggregates only; cells with fewer than 10 policies are
+suppressed.
+
+Flood zones: FEMA National Flood Hazard Layer (public domain). Seismic design
+values: U.S. Geological Survey Seismic Design Web Services, ASCE 7-22 (public
+domain). Climate zones by county: Pacific Northwest National Laboratory,
+PNNL-33270 (2022), U.S. Department of Energy. Wind and roof-load zones: 24 CFR
+3280.305 (federal regulation). Homeowners insurance metrics: U.S. Department of
+the Treasury, Federal Insurance Office (2018–2022 data). Rental property
+insurance: U.S. Census Bureau / HUD Rental Housing Finance Survey 2024.
+
+Natural hazard risk: This product uses the Federal Emergency Management
+Agency's National Risk Index dataset API or downloadable datasets but is not
+endorsed by FEMA. The Federal Government or FEMA cannot vouch for the data or
+analyses derived from these data after the data have been retrieved from the
+Agency's website(s). Dataset: National Risk Index v1.20 (December 2025), county
+table, https://www.fema.gov/about/reports-and-data/openfema/nri/v120/NRI_Table_Counties.zip,
+accessed 2026-10-15. Only published county values are used.
