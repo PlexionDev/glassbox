@@ -1,0 +1,152 @@
+/**
+ * ADU uptake transfer test — do California's per-type uptake levels hold outside California? (D-051, D-057)
+ *
+ * What:   Fits the ADU uptake level per county type (rural / suburban / urban) on the California
+ *         tuning counties exactly as the scenario does (σ from the single-level fit), then estimates
+ *         ADU permits for Oregon cities (DLCD HB 4006 reports) and New Hampshire towns (town annual
+ *         reports) from each place's county rent, county cost scaler and single-family stock, and
+ *         compares with what was permitted.
+ * Rule:   fixed before looking at results — a county type "transfers" if observed ÷ estimated lies
+ *         between 0.5 and 2.0 (pooled over places and years in the comparison window).
+ * Window: years 4–6 after each state's ADU law, to match California's 2022–2023 maturity
+ *         (Oregon SB 1051 → 2021–2023; New Hampshire SB 146 (2017) → 2020–2022).
+ * Inputs: data/processed tables (permits, ACS, land area, CA ADU), plus the place CSVs collected for
+ *         this test (path in GLASSBOX_ADU_TRANSFER_DIR; terms under review, so not committed).
+ * Output: validation/adu_transfer.json (aggregates by county type only).
+ */
+
+import { readFileSync, writeFileSync } from "node:fs";
+import { asyncBufferFromFile, parquetReadObjects } from "hyparquet";
+import { parse as parseYaml } from "yaml";
+import { aduPrototype, param, proForma, type AssumptionFile } from "../model/index.ts";
+
+const DATA = "data/processed";
+const DIR = process.env.GLASSBOX_ADU_TRANSFER_DIR ?? "";
+const BAND: [number, number] = [0.5, 2.0];
+type Cls = "rural" | "suburban" | "urban";
+
+async function read<T>(table: string, columns: string[]): Promise<T[]> {
+  return (await parquetReadObjects({ file: await asyncBufferFromFile(`${DATA}/${table}.parquet`), columns })) as unknown as T[];
+}
+const num = (x: unknown) => (x == null || x === "" ? 0 : Number(x));
+function csv(path: string): Record<string, string>[] {
+  const lines = readFileSync(path, "utf8").trim().split(/\r?\n/);
+  const split = (l: string) => {
+    const out: string[] = [];
+    let cur = "", q = false;
+    for (const ch of l) {
+      if (ch === '"') q = !q;
+      else if (ch === "," && !q) { out.push(cur); cur = ""; }
+      else cur += ch;
+    }
+    return [...out, cur];
+  };
+  const head = split(lines[0]!);
+  return lines.slice(1).map((l) => Object.fromEntries(split(l).map((v, i) => [head[i]!, v])));
+}
+
+async function main(): Promise<void> {
+  if (!DIR) throw new Error("set GLASSBOX_ADU_TRANSFER_DIR to the folder with the Oregon and New Hampshire place CSVs");
+  const scen = parseYaml(readFileSync("assumptions/scenarios.yaml", "utf8")) as AssumptionFile;
+  const bench = parseYaml(readFileSync("assumptions/benchmarks.yaml", "utf8")) as AssumptionFile;
+  const c = (id: string) => param(scen, id).value;
+  const sigmaCal = JSON.parse(readFileSync("validation/sigma_calibration.json", "utf8")) as { sigma: number; split: { tuning_counties: string[] } };
+  const sigma = sigmaCal.sigma;
+
+  const permits = await read<{ state_fips: string; geoid: string; county_name: string; year: number; units_1: unknown; value_1: unknown }>(
+    "permits_county_annual", ["state_fips", "geoid", "county_name", "year", "units_1", "value_1"]);
+  const acs = new Map((await read<{ geoid: string; units_1_detached: number | null; housing_units: number | null; median_gross_rent_usd: number | null }>(
+    "acs5_housing", ["geoid", "units_1_detached", "housing_units", "median_gross_rent_usd"])).map((r) => [r.geoid, r]));
+  const land = new Map((await read<{ geoid: string; land_sqmi: number }>("county_land_area", ["geoid", "land_sqmi"])).map((r) => [r.geoid, r.land_sqmi]));
+  const rates = await read<{ year: number; ust_10y_pct: number | null; partial_year: boolean }>("treasury_yields_annual", ["year", "ust_10y_pct", "partial_year"]);
+  const treasury = (y: number) => (rates.find((r) => Number(r.year) === y && !r.partial_year)?.ust_10y_pct ?? 4) / 100;
+  const cls = (g: string): Cls => {
+    const a = acs.get(g), l = land.get(g) ?? 0;
+    const d = a?.housing_units && l > 0 ? a.housing_units / l : 0;
+    return d >= 750 ? "urban" : d >= 75 ? "suburban" : "rural";
+  };
+
+  // County cost scaler relative to California (recent 1-unit permit valuation per home).
+  const recent = permits.filter((r) => Number(r.year) >= 2021);
+  const val = (rows: typeof recent) => rows.reduce((s, r) => s + num(r.value_1), 0) / Math.max(1, rows.reduce((s, r) => s + num(r.units_1), 0));
+  const caVal = val(recent.filter((r) => r.state_fips === "06"));
+  const county = new Map<string, { geoid: string; scaler: number; name: string; state: string }>();
+  for (const [g, rows] of Map.groupBy(recent, (r) => r.geoid)) {
+    const v = val(rows);
+    county.set(g, { geoid: g, scaler: Number.isFinite(v) && v > 0 ? v / caVal : 1, name: rows[0]!.county_name, state: rows[0]!.state_fips });
+  }
+  const byName = (state: string, name: string) => [...county.values()].find((k) => k.state === state && k.name.replace(/ County$/, "") === name.replace(/ County$/, ""));
+
+  const proto = aduPrototype(param(bench, "adu_min_size_sqft").value);
+  const pencil = (rent: number, scaler: number, y: number) => proForma(
+    proto,
+    { rentPerUnitMonthly: rent * c("adu_rent_to_median_ratio"), hardCostPerSqft: c("adu_all_in_cost_per_sqft_ca") * scaler, landCostPerProject: 0 },
+    { softCostShare: 0, feesPerUnit: 0, costPerParkingSpace: 0, opexAndVacancyShare: c("opex_vacancy_share") },
+    { treasury10y: treasury(y), riskPremium: c("risk_premium_small_builder"), constructionRate: treasury(y) + c("construction_rate_spread"), constructionMonths: c("adu_construction_months"), yieldDispersion: sigma },
+  ).pPencil;
+
+  // California per-type levels (tuning counties, 2022–2023), as in the scenario.
+  const ca = (await read<{ county_name: string; year: number; adu_permits: unknown }>("ca_adu_county_year", ["county_name", "year", "adu_permits"]))
+    .filter((r) => [2022, 2023].includes(Number(r.year)) && sigmaCal.split.tuning_counties.includes(r.county_name));
+  const numr: Record<string, number> = {}, den: Record<string, number> = {};
+  for (const r of ca) {
+    const k = byName("06", r.county_name), a = k ? acs.get(k.geoid) : undefined;
+    if (!k || !a?.units_1_detached || !a.median_gross_rent_usd) continue;
+    const t = cls(k.geoid);
+    numr[t] = (numr[t] ?? 0) + num(r.adu_permits);
+    den[t] = (den[t] ?? 0) + pencil(a.median_gross_rent_usd, k.scaler, Number(r.year)) * a.units_1_detached;
+  }
+  const level = (t: Cls) => (den[t] ? numr[t]! / den[t]! : 0);
+
+  const classes = csv(`${DIR}/density_classes_nh_ma_or_2020.csv`);
+  const placeHU = new Map(classes.map((r) => [`${r.state}|${r.name}`, num(r.housing_units_2020)]));
+  type Row = { state: string; place: string; countyGeoid: string; year: number; observed: number };
+  const rows: Row[] = [];
+  const orLookup = new Map(csv(`${DIR}/oregon_city_class_lookup.csv`).map((r) => [r.city, r]));
+  for (const r of csv(`${DIR}/oregon_hb4006_adu_by_city_2018_2023.csv`)) {
+    const y = Number(r.year), lk = orLookup.get(r.city!);
+    if (r.reported !== "yes" || y < 2021 || y > 2023 || !lk) continue;
+    const k = byName("41", lk.county!);
+    if (k) rows.push({ state: "OR", place: r.city!, countyGeoid: k.geoid, year: y, observed: num(r.adu_permitted) });
+  }
+  const orHU = new Map(csv(`${DIR}/oregon_city_class_lookup.csv`).map((r) => [r.city, num(r.hu2020)]));
+  for (const f of ["nh_towns_se.csv", "nh_towns_nw.csv"]) {
+    for (const r of csv(`${DIR}/${f}`)) {
+      const y = Number(r.year);
+      if (r.measure !== "permits_issued" || y < 2020 || y > 2022) continue;
+      const k = byName("33", r.county!);
+      if (k) rows.push({ state: "NH", place: r.town!, countyGeoid: k.geoid, year: y, observed: num(r.adu_count) });
+    }
+  }
+
+  const est = rows.map((r) => {
+    const a = acs.get(r.countyGeoid)!, k = county.get(r.countyGeoid)!;
+    const hu = r.state === "OR" ? orHU.get(r.place) ?? 0 : placeHU.get(`NH|${r.place} town`) ?? placeHU.get(`NH|${r.place}`) ?? 0;
+    const sfd = hu * (a.units_1_detached ?? 0) / Math.max(1, a.housing_units ?? 1);
+    const t = cls(r.countyGeoid);
+    return { ...r, type: t, estimated: level(t) * pencil(a.median_gross_rent_usd ?? 0, k.scaler, r.year) * sfd, hu };
+  }).filter((r) => r.hu > 0);
+
+  const summarize = (xs: typeof est) => {
+    const o = xs.reduce((s, r) => s + r.observed, 0), e = xs.reduce((s, r) => s + r.estimated, 0);
+    const ratio = e > 0 ? o / e : NaN;
+    // Poisson 90% interval on the observed total (normal approximation with a floor).
+    const lo = Math.max(0, o - 1.645 * Math.sqrt(Math.max(o, 1))) / e, hi = (o + 1.645 * Math.sqrt(Math.max(o, 1))) / e;
+    return { place_years: xs.length, observed: o, estimated: Math.round(e), ratio_observed_over_estimated: Number(ratio.toFixed(2)), ratio_90pct: [Number(lo.toFixed(2)), Number(hi.toFixed(2))], transfers: ratio >= BAND[0] && ratio <= BAND[1] };
+  };
+  const result = {
+    method: "California per-type ADU uptake levels (tuning counties 2022–2023, σ from the single-level fit) applied to places outside California with their county's rent, cost scaler and single-family share; county type of the place's county (D-057)",
+    band_fixed_in_advance: BAND,
+    levels_per_1000_penciling_lots: Object.fromEntries((["rural", "suburban", "urban"] as Cls[]).map((t) => [t, Number((1000 * level(t)).toFixed(2))])),
+    oregon_2021_2023: Object.fromEntries((["rural", "suburban", "urban"] as Cls[]).map((t) => [t, summarize(est.filter((r) => r.state === "OR" && r.type === t))])),
+    new_hampshire_2020_2022: Object.fromEntries((["rural", "suburban", "urban"] as Cls[]).map((t) => [t, summarize(est.filter((r) => r.state === "NH" && r.type === t))])),
+    sources: "Oregon DLCD HB 4006 permitted-and-produced reports (cities of 10,000+); New Hampshire town annual reports (permits issued). Place-level rows are not committed while their terms are confirmed.",
+  };
+  writeFileSync("validation/adu_transfer.json", JSON.stringify(result, null, 1) + "\n");
+  console.log(JSON.stringify({ levels: result.levels_per_1000_penciling_lots, oregon: result.oregon_2021_2023, nh: result.new_hampshire_2020_2022 }, null, 1));
+}
+
+main().catch((e: unknown) => {
+  console.error(e instanceof Error ? e.message : e);
+  process.exit(1);
+});

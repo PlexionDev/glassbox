@@ -55,3 +55,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-15 | Claude Code / Claude Opus 5.5 | Phase plan: market-signals layer and panel (CLAUDE.md §8) | Text only |
 | 2026-10-15 | Claude Code / Claude Opus 5.5 | README rewritten as an AEA/SSDE replication-package README with glassbox.org; D-059 (domain), D-060 (economist conventions), D-051/D-057 updates; adopted-method hide-one uptake test; plan entries | Rules Gate; numbers checked against validation files |
 | 2026-10-15 | Claude Code / Claude Opus 5.5 | glassbox.org added to package metadata (D-059) | Lockfiles regenerated |
+| 2026-10-15 | Claude Code / Claude Opus 5.5 | ADU uptake transfer test (cli/adu-transfer.ts) on Oregon DLCD city reports and NH town reports (research agents); results as class aggregates; D-051 update | Band fixed before results; place rows kept out of the repo pending terms |
