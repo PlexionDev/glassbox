@@ -40,7 +40,7 @@ sources:
     files: "{vintage}/table-based-SF/data/5YRData/acsdt5y{vintage}-{table}.dat"
     fetch:
       vintage: 2024
-      tables: [b25001, b25002, b25004, b25024, b25032, b25034, b25077, b25064]
+      tables: [b25001, b25002, b25003, b25004, b25024, b25032, b25034, b25077, b25064, b19013, b25103]
     license: Public domain (U.S. Government work, 17 U.S.C. 105)
     license_status: ok
     terms_url: https://www.census.gov/about/policies/open-gov/open-data.html

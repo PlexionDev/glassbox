@@ -65,7 +65,11 @@ COLUMNS = {
         "004": "vacant_for_sale",
         "005": "vacant_sold_not_occupied",
         "006": "vacant_seasonal",
+        "008": "vacant_other",  # "other vacant": long-term vacant homes, the rehab lens's base (D-061)
     },
+    "b25003": {"001": "tenure_total", "002": "owner_occupied", "003": "renter_occupied"},
+    "b19013": {"001": "median_household_income_usd"},
+    "b25103": {"001": "median_real_estate_taxes_usd"},  # owner homes; effective tax rate = taxes ÷ median value
     "b25077": {"001": "median_value_usd"},
     "b25064": {"001": "median_gross_rent_usd"},
 }
