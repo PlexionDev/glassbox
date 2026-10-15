@@ -39,7 +39,9 @@ def acquire(source: dict, adapter, raw_dir: Path, fixtures: bool) -> list[dict]:
     """Put the source's raw files in raw_dir; return one record per file."""
     raw_dir.mkdir(parents=True, exist_ok=True)
     records = []
-    for url, name in adapter.files(source):
+    requests = getattr(adapter, "requests", None)
+    planned = requests(source) if requests else [(url, name, None) for url, name in adapter.files(source)]
+    for url, name, body in planned:
         dest = raw_dir / name
         if fixtures:
             sample = SAMPLE_DIR / source["id"] / name
@@ -50,7 +52,7 @@ def acquire(source: dict, adapter, raw_dir: Path, fixtures: bool) -> list[dict]:
                             "bytes": dest.stat().st_size, "sha256": sha256_of(dest)})
         else:
             print(f"  fetching {url}", flush=True)
-            records.append(download(url, dest))
+            records.append(download(url, dest, post_json=body) | ({"request": body} if body else {}))
     if not records:
         raise FileNotFoundError(f"{source['id']}: no raw files acquired")
     return records

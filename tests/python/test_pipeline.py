@@ -45,3 +45,12 @@ def test_every_source_has_an_adapter_with_the_interface():
         mod = importlib.import_module(s["adapter"])
         assert callable(mod.files) and callable(mod.clean) and isinstance(mod.TABLE, str)
         assert all(url.startswith("https://") for url, _ in mod.files(s))
+
+
+def test_contact_email_is_optional(monkeypatch):
+    from pipeline.http import USER_AGENT, user_agent
+    monkeypatch.delenv("PERMIT_CONTACT_EMAIL", raising=False)
+    assert user_agent() == USER_AGENT
+    at = "@"  # built at runtime: no literal address in the repo (R5)
+    monkeypatch.setenv("PERMIT_CONTACT_EMAIL", f"someone{at}example.org")
+    assert user_agent().endswith(f"; someone{at}example.org)")

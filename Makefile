@@ -10,6 +10,10 @@
 
 .PHONY: setup data test app all rules-check clean
 
+# Optional local settings (never committed); nothing in them is required.
+-include .env
+export PERMIT_CONTACT_EMAIL
+
 FIXTURES ?= 0
 PIPELINE_FLAGS := $(if $(filter 1,$(FIXTURES)),--fixtures,)
 

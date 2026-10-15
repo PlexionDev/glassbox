@@ -89,6 +89,12 @@ def ntd() -> None:
     write(OUT / "dot_ntd_agency_service/ntd_agency_service.csv", buf.getvalue())
 
 
+def bls() -> None:
+    # National series, already tiny: copy the API responses as they are.
+    for f in sorted((RAW / "bls_ppi_residential_inputs").glob("*.json")):
+        write(OUT / "bls_ppi_residential_inputs" / f.name, f.read_text(encoding="utf-8"))
+
+
 if __name__ == "__main__":
-    for step in (bps, acs, fhfa, h15, ntd):
+    for step in (bps, acs, fhfa, h15, ntd, bls):
         step()

@@ -8,7 +8,7 @@ from pathlib import Path
 import polars as pl
 import pytest
 
-from adapters.national import census_acs, census_bps, fed_h15, fhfa_hpi, ntd
+from adapters.national import bls_ppi, census_acs, census_bps, fed_h15, fhfa_hpi, ntd
 from pipeline.run import load_sources
 
 SAMPLE = Path("data/sample")
@@ -85,3 +85,20 @@ def test_ntd_pennsylvania_agencies():
     assert set(df["state_abbr"].unique()) == {"PA", "RI"}
     top = df.filter(pl.col("report_year") == 2025).sort("unlinked_passenger_trips", descending=True).row(0, named=True)
     assert "Southeastern Pennsylvania" in top["agency"]
+
+
+def test_bls_ppi_annual_averages():
+    df = bls_ppi.clean(SAMPLE / "bls_ppi_residential_inputs", SOURCES["bls_ppi_residential_inputs"])
+    assert df["year"].min() == 2015
+    y2025 = df.filter(pl.col("year") == 2025).row(0, named=True)
+    assert y2025["months"] == 12 and y2025["partial_year"] is False
+    # Single-family inputs, Dec 2014 = 100; 2025 average from the BLS API.
+    assert 140 < y2025["ppi_res_inputs_single_family"] < 165
+    assert df.filter(pl.col("partial_year"))["year"].to_list() in ([], [2026])
+
+
+def test_bls_requests_respect_the_ten_year_window():
+    reqs = bls_ppi.requests(SOURCES["bls_ppi_residential_inputs"])
+    for _, _, body in reqs:
+        assert int(body["endyear"]) - int(body["startyear"]) <= 9
+        assert set(body["seriesid"]) == set(bls_ppi.SERIES)

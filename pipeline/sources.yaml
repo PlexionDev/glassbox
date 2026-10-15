@@ -118,3 +118,28 @@ sources:
       Agency totals, not stop locations: identifying "major transit stops"
       for the TOD scenario needs stop-level GTFS feeds (added in the Core model phase).
       Rural and reduced reporters report less detail.
+
+  - id: bls_ppi_residential_inputs
+    name: Producer Price Index — net inputs to new residential construction (all, single-family, multifamily)
+    publisher: U.S. Bureau of Labor Statistics
+    adapter: adapters.national.bls_ppi
+    url: https://api.bls.gov/publicAPI/v1/timeseries/data/
+    files: "bls_ppi_{start}_{end}.json per 10-year window (series WPUIP231100, WPUIP231110, WPUIP231120)"
+    fetch:
+      years: [2015, 2026]
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.bls.gov/bls/linksite.htm
+    version: "Monthly from December 2014 (= 100); averaged to years; partial years flagged"
+    access_date: 2026-10-15
+    access_method: api_no_key
+    cleaning: >-
+      Monthly values averaged to calendar years per series; years with fewer
+      than 12 months flagged `partial_year`. The keyless API v1 (≤ 10 years per
+      request, 25 requests a day) is used because bls.gov's flat files reject
+      generic automated clients; an optional contact email can be added to the
+      User-Agent via PERMIT_CONTACT_EMAIL.
+    limitations: >-
+      Input prices only (materials, energy, services) — excludes labor and
+      builder margins; use for changes over time, not cost levels. Series
+      begin in December 2014.

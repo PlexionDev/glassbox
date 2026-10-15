@@ -2,7 +2,7 @@
 
 Every dataset the tool uses. The code license does **not** relicense data — each dataset carries its own terms. No raw or large data is committed; `make data` downloads each source from its publisher, and only small Pennsylvania extracts for offline tests live in `data/sample/`.
 
-> **Status:** Foundation phase — five federal sources (pipeline v0). The machine-readable registry is [`pipeline/sources.yaml`](../pipeline/sources.yaml); every run also writes `data/processed/provenance.json` with the URL, byte size, SHA-256 checksum and fetch time of every file. The Rules Gate (R6/R7) fails if any source lacks these fields or needs a manual step.
+> **Status:** Foundation phase — six federal sources. The machine-readable registry is [`pipeline/sources.yaml`](../pipeline/sources.yaml); every run also writes `data/processed/provenance.json` with the URL, byte size, SHA-256 checksum and fetch time of every file. The Rules Gate (R6/R7) fails if any source lacks these fields or needs a manual step.
 
 # Dataset Inventory
 
@@ -12,6 +12,7 @@ Every dataset the tool uses. The code license does **not** relicense data — ea
 | American Community Survey 5-year: B25001, B25024, B25077, B25064 | U.S. Census Bureau — ACS table-based Summary File | 2020–2024 5-year | 2026-10-14 | Public domain (U.S. Government work) | Public |
 | House Price Index, county annual (developmental) | Federal Housing Finance Agency — https://www.fhfa.gov/data/hpi | Updated 2026-03-31, through 2025 | 2026-10-14 | Public domain (U.S. Government work) | Public |
 | H.15 Treasury constant-maturity yields (daily → annual) | Federal Reserve Board — Data Download Program | Daily from 1962, refreshed each business day | 2026-10-14 | Public domain; reuse with attribution | Public |
+| BLS PPI — net inputs to new residential construction (all, single-family, multifamily) | U.S. Bureau of Labor Statistics — keyless Public Data API v1 | Monthly from Dec 2014 (= 100), averaged to years | 2026-10-15 | Public domain (U.S. Government work) | Public |
 | NTD Annual Data — Service (by Agency) | Federal Transit Administration — data.transportation.gov `6y83-7vuw` | Report years 2022–2025 | 2026-10-14 | Public domain (U.S. Government work) | Public |
 
 # Cleaning and Preparation
@@ -22,6 +23,7 @@ Every dataset the tool uses. The code license does **not** relicense data — ea
 | ACS | Keep state and county rows; readable column names; negative Census annotation codes → missing | Five-year pooled estimates describe the period, not 2024 alone |
 | FHFA HPI | Read the table below FHFA's notes; "." → missing; 5-digit GEOID | — |
 | H.15 | Drop metadata rows; "ND" → missing; annual mean of daily yields; trading days recorded so partial years are visible | The current year is a partial-year average until December |
+| BLS PPI | Monthly values averaged to years; partial years flagged | Input prices exclude labor: used for changes over time, not cost levels |
 | NTD | Select identity, location, urbanized area, service and ridership columns; numbers cast from text | — |
 
 All cleaning code is in `adapters/national/`, one module per source, each with a header stating its inputs and outputs and tests in `tests/python/test_adapters.py` that check parsed values against the published files.
