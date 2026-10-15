@@ -1,6 +1,6 @@
 """Cut the small offline test extracts in data/sample/ from a live `make data` run.
 
-What:   Keeps Pennsylvania rows (and the California reference rows the ADU scenario needs) (plus the header/notes rows each parser
+What:   Keeps Pennsylvania rows (and the reference rows the scenarios need: California, Multnomah County OR) (plus the header/notes rows each parser
         needs) from every raw file, in the source's original format, so the
         fixture run exercises exactly the same parsing code as a live run.
 Why:    CI and tests must run offline and fast (Rules Gate R9, R17), and
@@ -21,9 +21,11 @@ ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data/raw"
 OUT = ROOT / "data/sample"
 STATE_FIPS, STATE_ABBR = "42", "PA"
-# California is the reference ("sibling") for the ADU scenario: its recent
-# permit valuations and its statewide ACS row are needed offline too.
-REF_FIPS, REF_FROM_YEAR = "06", 2021
+# Reference ("sibling") places for scenarios, needed offline too:
+# California (state) for ADUs; Multnomah County, Oregon (Portland) for missing middle.
+REF_STATE_FIPS = ("06", "41")
+REF_COUNTY_GEOIDS = ("41051",)
+REF_FROM_YEAR = 2021
 H15_FROM = "2000-01-01"
 
 
@@ -38,12 +40,14 @@ def bps() -> None:
         lines = f.read_text(encoding="latin-1").splitlines(keepends=True)
         year = int(f.name[2:6])
         keep = lines[:3] + [ln for ln in lines[3:] if ln.split(",")[1:2] == [STATE_FIPS]
-                            or (year >= REF_FROM_YEAR and ln.split(",")[1:2] == [REF_FIPS])]
+                            or (year >= REF_FROM_YEAR and ln.split(",")[1:2] == ["06"])
+                            or (year >= REF_FROM_YEAR and "".join(x.strip() for x in ln.split(",")[1:3]) in REF_COUNTY_GEOIDS)]
         write(OUT / "census_bps_county" / f.name, "".join(keep))
 
 
 def acs() -> None:
-    prefixes = (f"0400000US{STATE_FIPS}|", f"0500000US{STATE_FIPS}", f"0400000US{REF_FIPS}|")
+    prefixes = (f"0400000US{STATE_FIPS}|", f"0500000US{STATE_FIPS}",
+                *(f"0400000US{s}|" for s in REF_STATE_FIPS), *(f"0500000US{g}|" for g in REF_COUNTY_GEOIDS))
     for f in sorted((RAW / "census_acs5_county").glob("*.dat")):
         with f.open(encoding="utf-8") as src:
             keep = [src.readline()] + [ln for ln in src if ln.startswith(prefixes)]

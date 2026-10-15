@@ -39,6 +39,8 @@ export interface CountyMarket {
   rentPerUnitMonthly: number;
   /** Hard construction cost per square foot (USD). */
   hardCostPerSqft: number;
+  /** Hard construction cost per home (USD); when given, used instead of cost per sq ft (studies that report per unit). */
+  hardCostPerUnit?: number;
   /** Land cost per project when land must be bought (USD). */
   landCostPerProject: number;
 }
@@ -83,7 +85,7 @@ export interface ProForma {
 
 export function proForma(p: Prototype, m: CountyMarket, c: CostTerms, f: FinanceTerms): ProForma {
   if (!(f.yieldDispersion > 0)) throw new Error("yieldDispersion must be > 0");
-  const hardCost = m.hardCostPerSqft * p.sqftPerUnit * p.unitsPerProject;
+  const hardCost = (m.hardCostPerUnit ?? m.hardCostPerSqft * p.sqftPerUnit) * p.unitsPerProject;
   const parkingCost = c.costPerParkingSpace * p.parkingSpaces;
   const softCost = c.softCostShare * (hardCost + parkingCost);
   const fees = c.feesPerUnit * p.unitsPerProject;

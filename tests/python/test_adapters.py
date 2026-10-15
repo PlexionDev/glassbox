@@ -17,8 +17,10 @@ SOURCES = {s["id"]: s for s in load_sources()}
 
 def test_bps_pennsylvania_counts():
     df = census_bps.clean(SAMPLE / "census_bps_county", SOURCES["census_bps_county"])
-    # Fixtures hold Pennsylvania plus California 2021+ (the ADU scenario's reference).
-    assert set(df["state_fips"].unique()) == {"42", "06"}
+    # Fixtures hold Pennsylvania plus 2021+ reference rows: California (ADU) and
+    # Multnomah County, OR (missing middle).
+    assert set(df["state_fips"].unique()) == {"42", "06", "41"}
+    assert df.filter(pl.col("state_fips") == "41")["geoid"].unique().to_list() == ["41051"]
     pa = df.filter(pl.col("state_fips") == "42")
     assert pa.group_by("year").len()["len"].unique().to_list() == [67]  # 67 PA counties every year
     alleg = df.filter(pl.col("geoid") == "42003", pl.col("year") == 2024).row(0, named=True)
@@ -36,11 +38,12 @@ def test_bps_totals_are_sum_of_structure_sizes():
 
 def test_acs_state_and_counties():
     df = census_acs.clean(SAMPLE / "census_acs5_county", SOURCES["census_acs5_county"])
-    assert df.filter(pl.col("summary_level") == "050").height == 67
-    assert df.filter(pl.col("geoid") == "06").height == 1  # California reference row
+    pa_counties = df.filter(pl.col("summary_level") == "050", pl.col("state_fips") == "42")
+    assert pa_counties.height == 67
+    assert df.filter(pl.col("geoid").is_in(["06", "41051"])).height == 2  # reference rows
     pa = df.filter(pl.col("geoid") == "42").row(0, named=True)
     assert pa["housing_units"] == 5_806_452
-    counties = df.filter(pl.col("summary_level") == "050")
+    counties = pa_counties
     # County housing units sum to the state total (ACS is internally consistent).
     assert counties["housing_units"].sum() == pa["housing_units"]
     # Units-in-structure categories sum to the table total.

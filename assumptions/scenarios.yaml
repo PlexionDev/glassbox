@@ -210,3 +210,207 @@ parameters:
     rationale: Projects already in design or permitting take a year or two to reflect lower fees.
     evidence: judgment
     last_reviewed: 2026-10-14
+
+  # ---------------------------------------------------------------- missing middle
+  - id: mm_portland_rate_per_1000
+    label: Middle-housing homes permitted per 1,000 single-dwelling lots per year (Portland after its 2021 reform)
+    value: 2
+    distribution: { type: triangular, min: 1, mode: 2, max: 4 }
+    units: homes per 1,000 eligible lots per year
+    source: City of Portland, Bureau of Planning and Sustainability
+    citation: >-
+      Middle Housing in the Single Dwelling Zones: Progress Report 2018–2024
+      (January 2025): about 2 per 1,000 lots a year in R5 (74,000 lots), just
+      over 4 in R2.5 (26,000 lots); >1,400 ADU + middle homes Aug 2021–Jun 2024
+    rationale: >-
+      The best-documented uptake of a "2–6 homes on single-family lots" reform.
+      Most single-dwelling lots are R5-like, so 2 is central; 4 is the densest
+      zone; 1 allows for the lower rates in outer zones.
+    evidence: sourced
+    last_reviewed: 2026-10-14
+
+  - id: mm_share_penciling_portland
+    label: Share of Portland single-dwelling lots where middle housing pays off (anchor)
+    value: 0.05
+    distribution: { type: uniform, min: 0.02, max: 0.10 }
+    units: share of eligible lots
+    source: Modeling judgment
+    citation: City of Portland BPS progress report (Jan 2025) for the observed building rate it must reproduce
+    rationale: >-
+      Anchors the missing-middle scenario at the reference place. Portland
+      built ~2 middle-housing homes per 1,000 lots a year; with ~4 homes per
+      project, that is reproduced if 5% of lots pencil and about 1% of those
+      build each year. Pennsylvania counties move up or down from this anchor
+      by how their returns compare with Portland's. On the sensitivity panel.
+    evidence: judgment
+    last_reviewed: 2026-10-14
+
+  - id: mm_units_per_project
+    label: Homes per missing-middle project
+    value: 4
+    distribution: { type: triangular, min: 2, mode: 4, max: 6 }
+    units: homes per project (rounded)
+    source: Challenge specification (2–6 homes) and Portland's experience
+    citation: "docs/CHALLENGE_SPEC.md; Sightline (2025): fourplexes produced 823 homes in Portland mid-2021 to mid-2024"
+    rationale: >-
+      The benchmark allows 2–6 homes; fourplexes were the most productive type
+      in Portland. Each project replaces one existing home, so it adds homes − 1.
+    evidence: judgment
+    last_reviewed: 2026-10-14
+
+  - id: mm_ramp_years
+    label: Years for missing-middle building to reach its mature pace
+    value: 3
+    distribution: { type: uniform, min: 2, max: 5 }
+    units: years
+    source: Modeling judgment informed by Spokane and Oregon
+    citation: >-
+      Spokane middle-housing share of permits 3–4% (2020–22) → 8% (2023) → 10%
+      (2024) → 17% (2025) after July 2022 interim rules (Spokane Journal of Business)
+    rationale: Uptake was still climbing three years after Spokane's reform; Portland's figures cover the first three years.
+    evidence: judgment
+    last_reviewed: 2026-10-14
+
+  - id: mm_substitution_share
+    label: Share of these homes that would have been built under current law anyway
+    value: 0.05
+    distribution: { type: uniform, min: 0.0, max: 0.10 }
+    units: share
+    source: Modeling judgment
+    citation: —
+    rationale: A few Pennsylvania municipalities already allow duplexes or conversions on single-family lots; no statewide count was found.
+    evidence: judgment
+    last_reviewed: 2026-10-14
+
+  - id: mm_hard_cost_per_unit_portland
+    label: Construction cost per home for small multi-home buildings (Portland reference)
+    value: 231000
+    distribution: { type: uniform, min: 185250, max: 277500 }
+    units: USD per home (hard cost)
+    source: BAE Urban Economics for the Portland Housing Bureau (2024)
+    citation: "Residential Development Cost Study (Jan 30, 2024): hard cost $185,250/unit (40-unit surface-parked apartments) to $277,500/unit (townhomes)"
+    rationale: >-
+      Middle housing sits between townhomes and small apartments. Pennsylvania
+      counties are scaled from Portland by the ratio of single-family permit
+      valuations per home (Census BPS).
+    evidence: sourced
+    last_reviewed: 2026-10-14
+
+  - id: mm_rent_to_median_ratio
+    label: A new middle-housing home's rent relative to the county median gross rent
+    value: 1.15
+    distribution: { type: uniform, min: 1.0, max: 1.3 }
+    units: ratio
+    source: Modeling judgment
+    citation: ACS B25064
+    rationale: New homes rent above the all-unit median (which includes older stock); applied to Portland too, so it largely cancels in the comparison.
+    evidence: judgment
+    last_reviewed: 2026-10-14
+
+  - id: mm_land_to_median_value
+    label: Price of a teardown lot relative to the county median home value
+    value: 0.8
+    distribution: { type: uniform, min: 0.6, max: 1.0 }
+    units: ratio
+    source: Modeling judgment
+    citation: ACS B25077
+    rationale: Redevelopment favors older, cheaper houses; no Pennsylvania teardown-price data was found.
+    evidence: judgment
+    last_reviewed: 2026-10-14
+
+  - id: mm_construction_months
+    label: Months to build a small multi-home building
+    value: 15
+    distribution: { type: uniform, min: 12, max: 18 }
+    units: months
+    source: Modeling judgment
+    citation: —
+    rationale: Sets interest during construction only.
+    evidence: judgment
+    last_reviewed: 2026-10-14
+
+  - id: fees_per_unit_pa_now
+    label: Development and connection fees per home in Pennsylvania today
+    value: 10000
+    distribution: { type: uniform, min: 5000, max: 15000 }
+    units: USD per home
+    source: Modeling judgment informed by statute and municipal fee schedules
+    citation: >-
+      MPC Art. V-A (53 P.S. §10503-A): impact fees only for offsite
+      transportation; tapping fees e.g. Palmer Twp up to $4,576/EDU (2023),
+      Hanover Twp (Northampton) $1,256/EDU, Biglerville water $2,495
+    rationale: >-
+      Pennsylvania limits impact fees, so typical totals (tap-in, permits,
+      transportation fees where adopted) are far below the challenge's $50,000
+      benchmark. No statewide survey exists; a sampled "PA reality" fee study is planned.
+    evidence: judgment
+    last_reviewed: 2026-10-14
+
+  - id: fees_per_unit_portland
+    label: System development charges per home in Portland (reference)
+    value: 24000
+    distribution: { type: uniform, min: 15000, max: 33000 }
+    units: USD per home
+    source: BAE Urban Economics for the Portland Housing Bureau (2024)
+    citation: "Residential Development Cost Study (Jan 30, 2024): SDCs $15k–$33k per unit"
+    rationale: Fees in the Portland reference pro forma.
+    evidence: sourced
+    last_reviewed: 2026-10-14
+
+  # ---------------------------------------------------------------- parking
+  - id: parking_spaces_required_per_unit
+    label: Parking spaces Pennsylvania zoning typically requires per home
+    value: 1.5
+    distribution: { type: uniform, min: 1.0, max: 2.0 }
+    units: spaces per home
+    source: Modeling judgment
+    citation: —
+    rationale: Typical municipal minimums for multi-home buildings range from 1 to 2 spaces per home; no statewide compilation was found.
+    evidence: judgment
+    last_reviewed: 2026-10-14
+
+  - id: parking_cost_per_space
+    label: Cost to build one parking space (mix of surface and structured)
+    value: 10000
+    distribution: { type: triangular, min: 5000, mode: 10000, max: 30000 }
+    units: USD per space
+    source: BAE Urban Economics for the Portland Housing Bureau (2024); Seattle study assumption
+    citation: >-
+      BAE 2024: surface ≈ $5,000/space ($100,000 for 20 spaces), podium and
+      high-rise ≈ $60,000/space; Gabbe, Pierce & Clowers (2020) assume $30,000
+      for structured parking
+    rationale: >-
+      Most new Pennsylvania multi-home buildings outside Philadelphia and
+      Pittsburgh use surface or tuck-under parking, so the central value sits
+      near surface cost; the top of the range allows for structured parking.
+      Land taken by surface lots is not counted (conservative).
+    evidence: derived
+    last_reviewed: 2026-10-14
+
+  - id: parking_share_dropped
+    label: Share of required spaces developers stop building when minimums are removed
+    value: 0.3
+    distribution: { type: uniform, min: 0.21, max: 0.40 }
+    units: share of previously required spaces
+    source: Hess & Rehler (2021); Gabbe, Pierce & Clowers (2020)
+    citation: >-
+      Hess & Rehler, JAPA 87(3), 2021: Buffalo projects after the 2017 repeal
+      planned 21% fewer spaces than old minimums; Gabbe, Pierce & Clowers,
+      Transfers (2020): Seattle projects built 40% less parking than required
+    rationale: >-
+      Developers keep most parking because lenders and tenants want it; the
+      spaces built anyway (required × (1 − this share)) are reported with
+      every run, as the challenge asks.
+    evidence: sourced
+    last_reviewed: 2026-10-14
+
+  - id: parking_response_ramp_years
+    label: Years for builders to respond fully to lower parking costs
+    value: 2
+    distribution: { type: uniform, min: 1, max: 3 }
+    units: years
+    source: Modeling judgment
+    citation: —
+    rationale: Same reasoning as the fee response.
+    evidence: judgment
+    last_reviewed: 2026-10-14
