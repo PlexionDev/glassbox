@@ -7,7 +7,9 @@
  *         reference (CLAUDE.md §4.2).
  * Inputs: annual permits per county (Census BPS) on a common run of years;
  *         settings from assumptions/baseline.yaml.
- * Output: per-county and statewide ranges per year and for the five-year total,
+ * Output: per-county and statewide ranges per reported year (default 2027–2031:
+ *         data end in 2025 and no pending bill can take effect before 2027, so
+ *         2026 is simulated as an unreported bridge year) and for the five-year total,
  *         plus the statewide draws (for odds of reaching a goal).
  * Method: Work in log(units + 1), which keeps counts positive and treats a
  *         change from 100 to 120 like one from 1,000 to 1,200.
@@ -50,6 +52,12 @@ export interface BaselineInput {
 
 export interface BaselineSettings {
   horizonYears: number;
+  /**
+   * First reported forecast year. Years between the last year of data and this
+   * one are simulated as unreported "bridge" years so the reported window
+   * starts when a policy could first take effect. Default: last data year + 1.
+   */
+  firstReportYear?: number;
   fitWindowYears: number;
   startLevelYears: number;
   /** φ: share of the trend that carries into each further year. */
@@ -73,7 +81,10 @@ export interface CountyBaseline {
 
 export interface BaselineResult {
   method: string;
+  /** Reported forecast years. */
   years: number[];
+  /** Simulated but unreported years between the data and the reported window. */
+  bridgeYears: number[];
   fitYears: [number, number];
   counties: CountyBaseline[];
   state: { recentAnnualMean: number; byYear: Range[]; total: Range };
@@ -140,6 +151,10 @@ export function validateInput(input: BaselineInput, s: BaselineSettings): void {
   if (s.startLevelYears < 1 || s.startLevelYears > s.fitWindowYears) throw new Error("bad startLevelYears");
   if (!(s.horizonYears >= 1 && s.draws >= 1)) throw new Error("horizonYears and draws must be ≥ 1");
   if (!(s.shockCapLog > 0)) throw new Error("shockCapLog must be > 0");
+  const lastYear = years[years.length - 1]!;
+  if (s.firstReportYear !== undefined && !(s.firstReportYear > lastYear && s.firstReportYear <= lastYear + 3)) {
+    throw new Error(`firstReportYear ${s.firstReportYear} must be 1–3 years after the last data year ${lastYear}`);
+  }
   for (const c of counties) {
     if (c.units.length !== years.length) throw new Error(`${c.geoid}: ${c.units.length} values for ${years.length} years`);
     if (c.units.some((u) => !(u >= 0 && Number.isFinite(u)))) throw new Error(`${c.geoid}: units must be finite and ≥ 0`);
@@ -153,6 +168,10 @@ export function runBaseline(
 ): BaselineResult {
   validateInput(input, s);
   const H = s.horizonYears;
+  const lastYear = input.years[input.years.length - 1]!;
+  const firstReportYear = s.firstReportYear ?? lastYear + 1;
+  const B = firstReportYear - lastYear - 1; // unreported bridge years
+  const S = B + H; // simulated years
   const D = s.draws;
   const W = s.fitWindowYears;
   const fitYears = input.years.slice(-W);
@@ -162,10 +181,10 @@ export function runBaseline(
   // scenario) sees the same futures: paired draws.
   const rng = makeRng(s.seed);
   const damping = new Float64Array(D);
-  const shockIdx = new Uint16Array(D * H);
+  const shockIdx = new Uint16Array(D * S);
   for (let d = 0; d < D; d++) {
     damping[d] = sample(s.trendDamping.distribution, s.trendDamping.value, rng);
-    for (let h = 0; h < H; h++) shockIdx[d * H + h] = randInt(rng, nShocks);
+    for (let t = 0; t < S; t++) shockIdx[d * S + t] = randInt(rng, nShocks);
   }
 
   const stateYear = Array.from({ length: H }, () => new Float64Array(D));
@@ -195,9 +214,11 @@ export function runBaseline(
     for (let d = 0; d < D; d++) {
       let level = start;
       let phiPow = 1;
-      for (let h = 0; h < H; h++) {
-        phiPow *= damping[d]!; // φ^(h+1)
-        level += phiPow * trendLog + resid[shockIdx[d * H + h]!]!;
+      for (let t = 0; t < S; t++) {
+        phiPow *= damping[d]!; // φ^(t+1), counted from the first simulated year
+        level += phiPow * trendLog + resid[shockIdx[d * S + t]!]!;
+        const h = t - B;
+        if (h < 0) continue; // bridge year: simulated, not reported
         const units = Math.max(0, Math.expm1(level));
         yearDraws[h]![d] = units;
         stateYear[h]![d]! += units;
@@ -210,11 +231,11 @@ export function runBaseline(
 
   const stateTotalDraws = new Float64Array(D);
   for (let h = 0; h < H; h++) for (let d = 0; d < D; d++) stateTotalDraws[d]! += stateYear[h]![d]!;
-  const lastYear = input.years[input.years.length - 1]!;
 
   return {
     method: BASELINE_METHOD,
-    years: Array.from({ length: H }, (_, h) => lastYear + 1 + h),
+    years: Array.from({ length: H }, (_, h) => firstReportYear + h),
+    bridgeYears: Array.from({ length: B }, (_, b) => lastYear + 1 + b),
     fitYears: [fitYears[0]!, fitYears[fitYears.length - 1]!],
     counties,
     state: { recentAnnualMean: stateRecent, byYear: stateYear.map(range), total: range(stateTotalDraws) },

@@ -80,6 +80,7 @@ async function main(): Promise<void> {
   }
   const result = runBaseline(input, {
     horizonYears: v("horizon_years"),
+    firstReportYear: v("horizon_start_year"),
     fitWindowYears: v("fit_window_years"),
     startLevelYears: v("start_level_years"),
     trendDamping: { value: damping.value, distribution: damping.distribution },
@@ -103,6 +104,7 @@ async function main(): Promise<void> {
     history_years: [input.years[0], input.years[input.years.length - 1]],
     fit_years: result.fitYears,
     forecast_years: result.years,
+    bridge_years_simulated_not_reported: result.bridgeYears,
     napkin_check: {
       ok: napkin.ok,
       ratio_to_recent_pace: Number(napkin.ratio.toFixed(3)),

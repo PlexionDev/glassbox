@@ -90,8 +90,23 @@ test("more trend damping never raises the median for a growing county", () => {
   assert.ok(full.state.total.p50 > none.state.total.p50);
 });
 
-test("forecast years follow the last year of history", () => {
-  assert.deepEqual(runBaseline(input, settings).years, [2026, 2027, 2028, 2029, 2030]);
+test("forecast years follow the last year of history by default", () => {
+  const r = runBaseline(input, settings);
+  assert.deepEqual(r.years, [2026, 2027, 2028, 2029, 2030]);
+  assert.deepEqual(r.bridgeYears, []);
+});
+
+test("a later start simulates bridge years without reporting them (D-019)", () => {
+  const r = runBaseline(input, { ...settings, firstReportYear: 2027 });
+  assert.deepEqual(r.years, [2027, 2028, 2029, 2030, 2031]);
+  assert.deepEqual(r.bridgeYears, [2026]);
+  assert.equal(r.state.byYear.length, 5);
+  // Flat history, no trend: the bridge year changes nothing on average.
+  const flat = { years, counties: [{ geoid: "1", name: "Flat", units: years.map(() => 500) }] };
+  const f = runBaseline(flat, { ...settings, firstReportYear: 2027, trendDamping: { value: 0, distribution: { type: "fixed" } } });
+  for (const y of f.state.byYear) assert.equal(Math.round(y.p50), 500);
+  assert.throws(() => runBaseline(input, { ...settings, firstReportYear: 2025 }), /firstReportYear/);
+  assert.throws(() => runBaseline(input, { ...settings, firstReportYear: 2030 }), /firstReportYear/);
 });
 
 test("napkin check flags a forecast far from the recent pace", () => {

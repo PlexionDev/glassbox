@@ -13,6 +13,21 @@ parameters:
     rationale: Required by the challenge so results are comparable across submissions.
     last_reviewed: 2026-10-14
 
+  - id: horizon_start_year
+    label: First year of the five-year window
+    value: 2027
+    distribution: { type: fixed }
+    units: calendar year
+    source: Modeling choice; Census BPS release schedule; status of pending PA bills
+    citation: docs/DECISIONS.md D-019
+    rationale: >-
+      The latest full year of permit data is 2025, and 2026 is mostly over:
+      no pending Pennsylvania bill can take effect before 2027. Reporting
+      2027–2031 means every scenario's five years are years the policy could
+      actually affect, and the baseline covers the same years. 2026 is still
+      simulated (not reported) to carry the forecast from the data to 2027.
+    last_reviewed: 2026-10-14
+
   - id: fit_window_years
     label: Years of permit history used to fit each county's trend
     value: 15
