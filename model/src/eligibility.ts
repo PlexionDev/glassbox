@@ -120,7 +120,7 @@ export interface ZoningRow {
 
 export interface ZoningShare {
   draws: Float64Array;
-  basis: "own zoning layer" | "borrowed from sibling counties";
+  basis: "own zoning layer" | "borrowed from sibling places";
 }
 
 /**
@@ -140,5 +140,5 @@ export function zoningShare(geoid: string, siblings: ZoningRow[], draws: number,
     const s = own ?? siblings[randInt(rng, siblings.length)]!;
     out[d] = s.low + (s.high - s.low) * rng();
   }
-  return { draws: out, basis: own ? "own zoning layer" : "borrowed from sibling counties" };
+  return { draws: out, basis: own ? "own zoning layer" : "borrowed from sibling places" };
 }

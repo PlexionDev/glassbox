@@ -1,7 +1,7 @@
 {
  "description": "Share of residential zoned LAND that allows only one home per lot (single-family-only), by county, from open zoning layers — grouped area statistics only, no geometry downloaded (2026-10-15). Used to borrow zoning restrictiveness for the missing-middle scenario (D-045).",
  "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded, with low/high bounds if they were all one way or the other. Agricultural/forest zones are non-residential; rural-residential districts count as SF-only.",
- "caveat": "Shares are by land area, not lot count; single-family-only districts usually have larger lots, so the share of lots is likely somewhat lower than the share of land. Pennsylvania county layers stitch together municipal ordinances; most are classified from district names (low confidence) — York (housing-type flags) and Philadelphia are the reliable anchors.",
+ "caveat": "Shares are by land area, not lot count; single-family-only districts usually have larger lots, so the share of lots is likely somewhat lower than the share of land. Pennsylvania county layers stitch together municipal ordinances; most are classified from district names (low confidence) — York (housing-type flags) and Philadelphia are the reliable anchors. New Hampshire siblings are towns (Keene, Peterborough and Somersworth reliable; others classified from district names with wide bounds); rural and residential-agricultural districts there are left ambiguous because some allow duplexes by right.",
  "rows": [
   {
    "geoid": "42133",
@@ -24,7 +24,8 @@
    "mean_min_lot_sf_sfonly_excl_rural": null,
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": false,
-   "sibling_note": "PASDA use constraint says the layer was developed solely for internal use by York County; treated as restricted until the terms are confirmed in writing (D-047)"
+   "sibling_note": "PASDA use constraint says the layer was developed solely for internal use by York County; treated as restricted until the terms are confirmed in writing (D-047)",
+   "unit": "county"
   },
   {
    "geoid": "42017",
@@ -47,7 +48,8 @@
    "mean_min_lot_sf_sfonly_excl_rural": null,
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": true,
-   "sibling_note": "Pennsylvania has not reformed single-family zoning: a valid sibling for other PA counties"
+   "sibling_note": "Pennsylvania has not reformed single-family zoning: a valid sibling for other PA counties",
+   "unit": "county"
   },
   {
    "geoid": "42091",
@@ -70,7 +72,8 @@
    "mean_min_lot_sf_sfonly_excl_rural": null,
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": true,
-   "sibling_note": "Pennsylvania has not reformed single-family zoning: a valid sibling for other PA counties"
+   "sibling_note": "Pennsylvania has not reformed single-family zoning: a valid sibling for other PA counties",
+   "unit": "county"
   },
   {
    "geoid": "42045",
@@ -93,7 +96,8 @@
    "mean_min_lot_sf_sfonly_excl_rural": null,
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": true,
-   "sibling_note": "Pennsylvania has not reformed single-family zoning: a valid sibling for other PA counties"
+   "sibling_note": "Pennsylvania has not reformed single-family zoning: a valid sibling for other PA counties",
+   "unit": "county"
   },
   {
    "geoid": "42027",
@@ -116,7 +120,8 @@
    "mean_min_lot_sf_sfonly_excl_rural": null,
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": true,
-   "sibling_note": "Pennsylvania has not reformed single-family zoning: a valid sibling for other PA counties"
+   "sibling_note": "Pennsylvania has not reformed single-family zoning: a valid sibling for other PA counties",
+   "unit": "county"
   },
   {
    "geoid": "42001",
@@ -139,7 +144,8 @@
    "mean_min_lot_sf_sfonly_excl_rural": null,
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": true,
-   "sibling_note": "Pennsylvania has not reformed single-family zoning: a valid sibling for other PA counties"
+   "sibling_note": "Pennsylvania has not reformed single-family zoning: a valid sibling for other PA counties",
+   "unit": "county"
   },
   {
    "geoid": "42025",
@@ -162,7 +168,8 @@
    "mean_min_lot_sf_sfonly_excl_rural": null,
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": true,
-   "sibling_note": "Pennsylvania has not reformed single-family zoning: a valid sibling for other PA counties"
+   "sibling_note": "Pennsylvania has not reformed single-family zoning: a valid sibling for other PA counties",
+   "unit": "county"
   },
   {
    "geoid": "42109",
@@ -185,7 +192,8 @@
    "mean_min_lot_sf_sfonly_excl_rural": null,
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": true,
-   "sibling_note": "Pennsylvania has not reformed single-family zoning: a valid sibling for other PA counties"
+   "sibling_note": "Pennsylvania has not reformed single-family zoning: a valid sibling for other PA counties",
+   "unit": "county"
   },
   {
    "geoid": "42119",
@@ -208,7 +216,8 @@
    "mean_min_lot_sf_sfonly_excl_rural": null,
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": true,
-   "sibling_note": "Pennsylvania has not reformed single-family zoning: a valid sibling for other PA counties"
+   "sibling_note": "Pennsylvania has not reformed single-family zoning: a valid sibling for other PA counties",
+   "unit": "county"
   },
   {
    "geoid": "42101",
@@ -231,7 +240,8 @@
    "mean_min_lot_sf_sfonly_excl_rural": null,
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": true,
-   "sibling_note": "Pennsylvania has not reformed single-family zoning: a valid sibling for other PA counties"
+   "sibling_note": "Pennsylvania has not reformed single-family zoning: a valid sibling for other PA counties",
+   "unit": "county"
   },
   {
    "geoid": "53001",
@@ -254,7 +264,8 @@
    "notes": "Residential = WAZA LIR/MR/MXU/RUR with UseResidential=P. RUR rural-residential counted SF-only; see excl_rural. Areas from Web Mercator Shape__Area scaled by cos^2(47.4 deg) (+/-7%).",
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": false,
-   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places"
+   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places",
+   "unit": "county"
   },
   {
    "geoid": "53003",
@@ -277,7 +288,8 @@
    "notes": "Residential = WAZA LIR/MR/MXU/RUR with UseResidential=P. RUR rural-residential counted SF-only; see excl_rural. Areas from Web Mercator Shape__Area scaled by cos^2(47.4 deg) (+/-7%).",
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": false,
-   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places"
+   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places",
+   "unit": "county"
   },
   {
    "geoid": "53005",
@@ -300,7 +312,8 @@
    "notes": "Residential = WAZA LIR/MR/MXU/RUR with UseResidential=P. RUR rural-residential counted SF-only; see excl_rural. Areas from Web Mercator Shape__Area scaled by cos^2(47.4 deg) (+/-7%).",
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": false,
-   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places"
+   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places",
+   "unit": "county"
   },
   {
    "geoid": "53007",
@@ -323,7 +336,8 @@
    "notes": "Residential = WAZA LIR/MR/MXU/RUR with UseResidential=P. RUR rural-residential counted SF-only; see excl_rural. Areas from Web Mercator Shape__Area scaled by cos^2(47.4 deg) (+/-7%).",
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": false,
-   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places"
+   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places",
+   "unit": "county"
   },
   {
    "geoid": "53009",
@@ -346,7 +360,8 @@
    "notes": "Residential = WAZA LIR/MR/MXU/RUR with UseResidential=P. RUR rural-residential counted SF-only; see excl_rural. Areas from Web Mercator Shape__Area scaled by cos^2(47.4 deg) (+/-7%).",
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": false,
-   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places"
+   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places",
+   "unit": "county"
   },
   {
    "geoid": "53011",
@@ -369,7 +384,8 @@
    "notes": "Residential = WAZA LIR/MR/MXU/RUR with UseResidential=P. RUR rural-residential counted SF-only; see excl_rural. Areas from Web Mercator Shape__Area scaled by cos^2(47.4 deg) (+/-7%).",
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": false,
-   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places"
+   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places",
+   "unit": "county"
   },
   {
    "geoid": "53013",
@@ -392,7 +408,8 @@
    "notes": "Residential = WAZA LIR/MR/MXU/RUR with UseResidential=P. RUR rural-residential counted SF-only; see excl_rural. Areas from Web Mercator Shape__Area scaled by cos^2(47.4 deg) (+/-7%).",
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": false,
-   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places"
+   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places",
+   "unit": "county"
   },
   {
    "geoid": "53015",
@@ -415,7 +432,8 @@
    "notes": "Residential = WAZA LIR/MR/MXU/RUR with UseResidential=P. RUR rural-residential counted SF-only; see excl_rural. Areas from Web Mercator Shape__Area scaled by cos^2(47.4 deg) (+/-7%).",
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": false,
-   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places"
+   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places",
+   "unit": "county"
   },
   {
    "geoid": "53017",
@@ -438,7 +456,8 @@
    "notes": "Residential = WAZA LIR/MR/MXU/RUR with UseResidential=P. RUR rural-residential counted SF-only; see excl_rural. Areas from Web Mercator Shape__Area scaled by cos^2(47.4 deg) (+/-7%).",
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": false,
-   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places"
+   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places",
+   "unit": "county"
   },
   {
    "geoid": "53021",
@@ -461,7 +480,8 @@
    "notes": "Residential = WAZA LIR/MR/MXU/RUR with UseResidential=P. RUR rural-residential counted SF-only; see excl_rural. Areas from Web Mercator Shape__Area scaled by cos^2(47.4 deg) (+/-7%).",
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": false,
-   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places"
+   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places",
+   "unit": "county"
   },
   {
    "geoid": "53023",
@@ -484,7 +504,8 @@
    "notes": "Residential = WAZA LIR/MR/MXU/RUR with UseResidential=P. RUR rural-residential counted SF-only; see excl_rural. Areas from Web Mercator Shape__Area scaled by cos^2(47.4 deg) (+/-7%).",
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": false,
-   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places"
+   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places",
+   "unit": "county"
   },
   {
    "geoid": "53025",
@@ -507,7 +528,8 @@
    "notes": "Residential = WAZA LIR/MR/MXU/RUR with UseResidential=P. RUR rural-residential counted SF-only; see excl_rural. Areas from Web Mercator Shape__Area scaled by cos^2(47.4 deg) (+/-7%).",
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": false,
-   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places"
+   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places",
+   "unit": "county"
   },
   {
    "geoid": "53027",
@@ -530,7 +552,8 @@
    "notes": "Residential = WAZA LIR/MR/MXU/RUR with UseResidential=P. RUR rural-residential counted SF-only; see excl_rural. Areas from Web Mercator Shape__Area scaled by cos^2(47.4 deg) (+/-7%).",
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": false,
-   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places"
+   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places",
+   "unit": "county"
   },
   {
    "geoid": "53029",
@@ -553,7 +576,8 @@
    "notes": "Residential = WAZA LIR/MR/MXU/RUR with UseResidential=P. RUR rural-residential counted SF-only; see excl_rural. Areas from Web Mercator Shape__Area scaled by cos^2(47.4 deg) (+/-7%).",
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": false,
-   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places"
+   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places",
+   "unit": "county"
   },
   {
    "geoid": "53031",
@@ -576,7 +600,8 @@
    "notes": "Residential = WAZA LIR/MR/MXU/RUR with UseResidential=P. RUR rural-residential counted SF-only; see excl_rural. Areas from Web Mercator Shape__Area scaled by cos^2(47.4 deg) (+/-7%).",
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": false,
-   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places"
+   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places",
+   "unit": "county"
   },
   {
    "geoid": "53033",
@@ -599,7 +624,8 @@
    "notes": "Residential = WAZA LIR/MR/MXU/RUR with UseResidential=P. RUR rural-residential counted SF-only; see excl_rural. Areas from Web Mercator Shape__Area scaled by cos^2(47.4 deg) (+/-7%).",
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": false,
-   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places"
+   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places",
+   "unit": "county"
   },
   {
    "geoid": "53035",
@@ -622,7 +648,8 @@
    "notes": "Residential = WAZA LIR/MR/MXU/RUR with UseResidential=P. RUR rural-residential counted SF-only; see excl_rural. Areas from Web Mercator Shape__Area scaled by cos^2(47.4 deg) (+/-7%).",
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": false,
-   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places"
+   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places",
+   "unit": "county"
   },
   {
    "geoid": "53037",
@@ -645,7 +672,8 @@
    "notes": "Residential = WAZA LIR/MR/MXU/RUR with UseResidential=P. RUR rural-residential counted SF-only; see excl_rural. Areas from Web Mercator Shape__Area scaled by cos^2(47.4 deg) (+/-7%).",
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": false,
-   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places"
+   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places",
+   "unit": "county"
   },
   {
    "geoid": "53039",
@@ -668,7 +696,8 @@
    "notes": "Residential = WAZA LIR/MR/MXU/RUR with UseResidential=P. RUR rural-residential counted SF-only; see excl_rural. Areas from Web Mercator Shape__Area scaled by cos^2(47.4 deg) (+/-7%).",
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": false,
-   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places"
+   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places",
+   "unit": "county"
   },
   {
    "geoid": "53041",
@@ -691,7 +720,8 @@
    "notes": "Residential = WAZA LIR/MR/MXU/RUR with UseResidential=P. RUR rural-residential counted SF-only; see excl_rural. Areas from Web Mercator Shape__Area scaled by cos^2(47.4 deg) (+/-7%).",
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": false,
-   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places"
+   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places",
+   "unit": "county"
   },
   {
    "geoid": "53043",
@@ -714,7 +744,8 @@
    "notes": "Residential = WAZA LIR/MR/MXU/RUR with UseResidential=P. RUR rural-residential counted SF-only; see excl_rural. Areas from Web Mercator Shape__Area scaled by cos^2(47.4 deg) (+/-7%). Residential area tiny (<600 ac); share unstable.",
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": false,
-   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places"
+   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places",
+   "unit": "county"
   },
   {
    "geoid": "53045",
@@ -737,7 +768,8 @@
    "notes": "Residential = WAZA LIR/MR/MXU/RUR with UseResidential=P. RUR rural-residential counted SF-only; see excl_rural. Areas from Web Mercator Shape__Area scaled by cos^2(47.4 deg) (+/-7%).",
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": false,
-   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places"
+   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places",
+   "unit": "county"
   },
   {
    "geoid": "53047",
@@ -760,7 +792,8 @@
    "notes": "Residential = WAZA LIR/MR/MXU/RUR with UseResidential=P. RUR rural-residential counted SF-only; see excl_rural. Areas from Web Mercator Shape__Area scaled by cos^2(47.4 deg) (+/-7%).",
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": false,
-   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places"
+   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places",
+   "unit": "county"
   },
   {
    "geoid": "53049",
@@ -783,7 +816,8 @@
    "notes": "Residential = WAZA LIR/MR/MXU/RUR with UseResidential=P. RUR rural-residential counted SF-only; see excl_rural. Areas from Web Mercator Shape__Area scaled by cos^2(47.4 deg) (+/-7%).",
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": false,
-   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places"
+   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places",
+   "unit": "county"
   },
   {
    "geoid": "53051",
@@ -806,7 +840,8 @@
    "notes": "Residential = WAZA LIR/MR/MXU/RUR with UseResidential=P. RUR rural-residential counted SF-only; see excl_rural. Areas from Web Mercator Shape__Area scaled by cos^2(47.4 deg) (+/-7%).",
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": false,
-   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places"
+   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places",
+   "unit": "county"
   },
   {
    "geoid": "53053",
@@ -829,7 +864,8 @@
    "notes": "Residential = WAZA LIR/MR/MXU/RUR with UseResidential=P. RUR rural-residential counted SF-only; see excl_rural. Areas from Web Mercator Shape__Area scaled by cos^2(47.4 deg) (+/-7%).",
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": false,
-   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places"
+   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places",
+   "unit": "county"
   },
   {
    "geoid": "53055",
@@ -852,7 +888,8 @@
    "notes": "Residential = WAZA LIR/MR/MXU/RUR with UseResidential=P. RUR rural-residential counted SF-only; see excl_rural. Areas from Web Mercator Shape__Area scaled by cos^2(47.4 deg) (+/-7%).",
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": false,
-   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places"
+   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places",
+   "unit": "county"
   },
   {
    "geoid": "53057",
@@ -875,7 +912,8 @@
    "notes": "Residential = WAZA LIR/MR/MXU/RUR with UseResidential=P. RUR rural-residential counted SF-only; see excl_rural. Areas from Web Mercator Shape__Area scaled by cos^2(47.4 deg) (+/-7%).",
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": false,
-   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places"
+   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places",
+   "unit": "county"
   },
   {
    "geoid": "53059",
@@ -898,7 +936,8 @@
    "notes": "Residential = WAZA LIR/MR/MXU/RUR with UseResidential=P. RUR rural-residential counted SF-only; see excl_rural. Areas from Web Mercator Shape__Area scaled by cos^2(47.4 deg) (+/-7%).",
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": false,
-   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places"
+   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places",
+   "unit": "county"
   },
   {
    "geoid": "53061",
@@ -921,7 +960,8 @@
    "notes": "Residential = WAZA LIR/MR/MXU/RUR with UseResidential=P. RUR rural-residential counted SF-only; see excl_rural. Areas from Web Mercator Shape__Area scaled by cos^2(47.4 deg) (+/-7%).",
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": false,
-   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places"
+   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places",
+   "unit": "county"
   },
   {
    "geoid": "53063",
@@ -944,7 +984,8 @@
    "notes": "Residential = WAZA LIR/MR/MXU/RUR with UseResidential=P. RUR rural-residential counted SF-only; see excl_rural. Areas from Web Mercator Shape__Area scaled by cos^2(47.4 deg) (+/-7%).",
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": false,
-   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places"
+   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places",
+   "unit": "county"
   },
   {
    "geoid": "53065",
@@ -967,7 +1008,8 @@
    "notes": "Residential = WAZA LIR/MR/MXU/RUR with UseResidential=P. RUR rural-residential counted SF-only; see excl_rural. Areas from Web Mercator Shape__Area scaled by cos^2(47.4 deg) (+/-7%).",
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": false,
-   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places"
+   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places",
+   "unit": "county"
   },
   {
    "geoid": "53067",
@@ -990,7 +1032,8 @@
    "notes": "Residential = WAZA LIR/MR/MXU/RUR with UseResidential=P. RUR rural-residential counted SF-only; see excl_rural. Areas from Web Mercator Shape__Area scaled by cos^2(47.4 deg) (+/-7%).",
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": false,
-   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places"
+   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places",
+   "unit": "county"
   },
   {
    "geoid": "53069",
@@ -1013,7 +1056,8 @@
    "notes": "Residential = WAZA LIR/MR/MXU/RUR with UseResidential=P. RUR rural-residential counted SF-only; see excl_rural. Areas from Web Mercator Shape__Area scaled by cos^2(47.4 deg) (+/-7%). PARTIAL COVERAGE: zoned area far below county area (city zoning only) - do not use as sibling.",
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": false,
-   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places"
+   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places",
+   "unit": "county"
   },
   {
    "geoid": "53071",
@@ -1036,7 +1080,8 @@
    "notes": "Residential = WAZA LIR/MR/MXU/RUR with UseResidential=P. RUR rural-residential counted SF-only; see excl_rural. Areas from Web Mercator Shape__Area scaled by cos^2(47.4 deg) (+/-7%).",
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": false,
-   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places"
+   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places",
+   "unit": "county"
   },
   {
    "geoid": "53073",
@@ -1059,7 +1104,8 @@
    "notes": "Residential = WAZA LIR/MR/MXU/RUR with UseResidential=P. RUR rural-residential counted SF-only; see excl_rural. Areas from Web Mercator Shape__Area scaled by cos^2(47.4 deg) (+/-7%).",
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": false,
-   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places"
+   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places",
+   "unit": "county"
   },
   {
    "geoid": "53075",
@@ -1082,7 +1128,8 @@
    "notes": "Residential = WAZA LIR/MR/MXU/RUR with UseResidential=P. RUR rural-residential counted SF-only; see excl_rural. Areas from Web Mercator Shape__Area scaled by cos^2(47.4 deg) (+/-7%). PARTIAL COVERAGE: zoned area far below county area (city zoning only) - do not use as sibling.",
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": false,
-   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places"
+   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places",
+   "unit": "county"
   },
   {
    "geoid": "53077",
@@ -1105,7 +1152,8 @@
    "notes": "Residential = WAZA LIR/MR/MXU/RUR with UseResidential=P. RUR rural-residential counted SF-only; see excl_rural. Areas from Web Mercator Shape__Area scaled by cos^2(47.4 deg) (+/-7%).",
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": false,
-   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places"
+   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places",
+   "unit": "county"
   },
   {
    "geoid": "44001",
@@ -1128,7 +1176,8 @@
    "notes": "RES districts only (AGR/COMM/DESIGN/OP-CON non-res; WATER excluded). Generic districts at LOW..MEDIUM HIGH density = SF-only; HIGH/VERY HIGH generic = ambiguous. Min lot = MIN_LOT_SF (some rural districts carry 20,000 sf despite 2-5 acre names, e.g. Coventry).",
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": false,
-   "sibling_note": "districts rarely name housing types; generic classification — kept for reference, not used as a sibling"
+   "sibling_note": "districts rarely name housing types; generic classification — kept for reference, not used as a sibling",
+   "unit": "county"
   },
   {
    "geoid": "44003",
@@ -1151,7 +1200,8 @@
    "notes": "RES districts only (AGR/COMM/DESIGN/OP-CON non-res; WATER excluded). Generic districts at LOW..MEDIUM HIGH density = SF-only; HIGH/VERY HIGH generic = ambiguous. Min lot = MIN_LOT_SF (some rural districts carry 20,000 sf despite 2-5 acre names, e.g. Coventry).",
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": false,
-   "sibling_note": "districts rarely name housing types; generic classification — kept for reference, not used as a sibling"
+   "sibling_note": "districts rarely name housing types; generic classification — kept for reference, not used as a sibling",
+   "unit": "county"
   },
   {
    "geoid": "44005",
@@ -1174,7 +1224,8 @@
    "notes": "RES districts only (AGR/COMM/DESIGN/OP-CON non-res; WATER excluded). Generic districts at LOW..MEDIUM HIGH density = SF-only; HIGH/VERY HIGH generic = ambiguous. Min lot = MIN_LOT_SF (some rural districts carry 20,000 sf despite 2-5 acre names, e.g. Coventry).",
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": false,
-   "sibling_note": "districts rarely name housing types; generic classification — kept for reference, not used as a sibling"
+   "sibling_note": "districts rarely name housing types; generic classification — kept for reference, not used as a sibling",
+   "unit": "county"
   },
   {
    "geoid": "44007",
@@ -1197,7 +1248,8 @@
    "notes": "RES districts only (AGR/COMM/DESIGN/OP-CON non-res; WATER excluded). Generic districts at LOW..MEDIUM HIGH density = SF-only; HIGH/VERY HIGH generic = ambiguous. Min lot = MIN_LOT_SF (some rural districts carry 20,000 sf despite 2-5 acre names, e.g. Coventry).",
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": false,
-   "sibling_note": "districts rarely name housing types; generic classification — kept for reference, not used as a sibling"
+   "sibling_note": "districts rarely name housing types; generic classification — kept for reference, not used as a sibling",
+   "unit": "county"
   },
   {
    "geoid": "44009",
@@ -1220,7 +1272,8 @@
    "notes": "RES districts only (AGR/COMM/DESIGN/OP-CON non-res; WATER excluded). Generic districts at LOW..MEDIUM HIGH density = SF-only; HIGH/VERY HIGH generic = ambiguous. Min lot = MIN_LOT_SF (some rural districts carry 20,000 sf despite 2-5 acre names, e.g. Coventry).",
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": false,
-   "sibling_note": "districts rarely name housing types; generic classification — kept for reference, not used as a sibling"
+   "sibling_note": "districts rarely name housing types; generic classification — kept for reference, not used as a sibling",
+   "unit": "county"
   },
   {
    "geoid": "41",
@@ -1243,7 +1296,558 @@
    "notes": "No county field; statewide only. 'Res.' (HB 2001 middle-housing class: Metro + cities >25k) and MDR+ = 2+. LDR/MLDR/VLDR = 2+ in cities 10k-25k (HB 2001 duplex rule), SF-only elsewhere (low conf). RR rural residential = SF-only. 'NP' (not public) excluded from total.",
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
    "use_as_sibling": false,
-   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places"
+   "sibling_note": "measures zoning after a statewide middle-housing reform (HB 1110 / HB 2001): not a sibling for unreformed places",
+   "unit": "state"
+  },
+  {
+   "town": "Brookfield",
+   "geoid": "33003",
+   "jurisdiction": "Brookfield",
+   "state": "NH",
+   "source_id": "NH-zoning-SRPC-2021 (services1.arcgis.com/NWUiNpFLGIf9gkGi Zoning_Regional_gdb/0, Strafford RPC)",
+   "terms_status": "usable: SRPC public AGOL item; \"planning purposes only\" disclaimer, no license restriction",
+   "sf_only_acres": 0,
+   "res_2plus_acres": 6497,
+   "ambiguous_res_acres": 7632,
+   "total_zoned_acres": 15040,
+   "share_sf_only": 0.0,
+   "share_sf_only_low": 0.0,
+   "share_sf_only_high": 0.54,
+   "residential_share_of_zoned": 0.939,
+   "share_sf_only_excl_rural": 0.0,
+   "mean_min_lot_sf_sfonly": null,
+   "classification_confidence": "low (district names/SRPC category only)",
+   "notes": "Names: single-family / low-density tiers = SF-only where the town also has a medium/high/multi tier; rural & residential-agricultural districts ambiguous; Mixed Use and Commercial/Residential categories = 2+.",
+   "mean_min_lot_sf_sfonly_excl_rural": null,
+   "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
+   "use_as_sibling": false,
+   "sibling_note": "all residential districts ambiguous (rural / residential-agricultural); not used",
+   "unit": "town"
+  },
+  {
+   "town": "Wakefield",
+   "geoid": "33003",
+   "jurisdiction": "Wakefield",
+   "state": "NH",
+   "source_id": "NH-zoning-SRPC-2021 (services1.arcgis.com/NWUiNpFLGIf9gkGi Zoning_Regional_gdb/0, Strafford RPC)",
+   "terms_status": "usable: SRPC public AGOL item; \"planning purposes only\" disclaimer, no license restriction",
+   "sf_only_acres": 0,
+   "res_2plus_acres": 40,
+   "ambiguous_res_acres": 24708,
+   "total_zoned_acres": 29056,
+   "share_sf_only": 0.0,
+   "share_sf_only_low": 0.0,
+   "share_sf_only_high": 0.998,
+   "residential_share_of_zoned": 0.852,
+   "share_sf_only_excl_rural": 0.0,
+   "mean_min_lot_sf_sfonly": null,
+   "classification_confidence": "low (district names/SRPC category only)",
+   "notes": "Names: single-family / low-density tiers = SF-only where the town also has a medium/high/multi tier; rural & residential-agricultural districts ambiguous; Mixed Use and Commercial/Residential categories = 2+.",
+   "mean_min_lot_sf_sfonly_excl_rural": null,
+   "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
+   "use_as_sibling": false,
+   "sibling_note": "all residential districts ambiguous (rural / residential-agricultural); not used",
+   "unit": "town"
+  },
+  {
+   "town": "Keene",
+   "geoid": "33005",
+   "jurisdiction": "Keene",
+   "state": "NH",
+   "source_id": "NH-zoning-keene-2021 (services2.arcgis.com/QKs1u1Zs6RQO4G4r Zoning2021/0, City of Keene) + SWRPC Family1/Family2 flags",
+   "terms_status": "usable: City of Keene public AGOL item, no license stated (sister item: \"Planning Purposes Only. Copyright City of Keene\")",
+   "sf_only_acres": 17095,
+   "res_2plus_acres": 957,
+   "ambiguous_res_acres": 8,
+   "total_zoned_acres": 23955,
+   "share_sf_only": 0.947,
+   "share_sf_only_low": 0.947,
+   "share_sf_only_high": 0.947,
+   "residential_share_of_zoned": 0.754,
+   "share_sf_only_excl_rural": 0.947,
+   "mean_min_lot_sf_sfonly": null,
+   "classification_confidence": "high (SWRPC per-district 1-/2-family permission flags)",
+   "notes": "LD, LD-1, R, RP = SF-only (Family2 Not Permitted); MD, HD, HD-1, DT-T/E/C/G = 2+; DT-L ambiguous; Agriculture (2-family by special exception only) and Conservation treated non-residential per PA rule.",
+   "mean_min_lot_sf_sfonly_excl_rural": null,
+   "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
+   "use_as_sibling": true,
+   "sibling_note": "New Hampshire town layer; borrowed by NH counties (towns, not counties)",
+   "unit": "town"
+  },
+  {
+   "town": "Nashua",
+   "geoid": "33011",
+   "jurisdiction": "Nashua",
+   "state": "NH",
+   "source_id": "NH-zoning-nashua (newgis.nashuanh.gov HTML_Viewer/NashuaNH_OpLayers_11_15_18/MapServer/4, City of Nashua)",
+   "terms_status": "usable: \"provided free of charge\", liability disclaimer only",
+   "sf_only_acres": 5989,
+   "res_2plus_acres": 2894,
+   "ambiguous_res_acres": 6996,
+   "total_zoned_acres": 20317,
+   "share_sf_only": 0.674,
+   "share_sf_only_low": 0.377,
+   "share_sf_only_high": 0.818,
+   "residential_share_of_zoned": 0.782,
+   "share_sf_only_excl_rural": 0.674,
+   "mean_min_lot_sf_sfonly": null,
+   "classification_confidence": "low (district codes only)",
+   "notes": "Layer vintage 2018. R-40/R-30/R-18 SF-only; R-9 and R-A ambiguous; R-B, R-C and */MU overlays-as-districts 2+. STArea sums ~15% above city land area (possible overlap).",
+   "mean_min_lot_sf_sfonly_excl_rural": null,
+   "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
+   "use_as_sibling": false,
+   "sibling_note": "all residential districts ambiguous (rural / residential-agricultural); not used",
+   "unit": "town"
+  },
+  {
+   "town": "Peterborough",
+   "geoid": "33011",
+   "jurisdiction": "Peterborough",
+   "state": "NH",
+   "source_id": "NH-zoning-peterborough-2026 (services1.arcgis.com/TBWWZRJoZeMDaqgb Zoning/6, Town of Peterborough) + SWRPC flags",
+   "terms_status": "usable: Town public AGOL item, no license stated",
+   "sf_only_acres": 0,
+   "res_2plus_acres": 23216,
+   "ambiguous_res_acres": 88,
+   "total_zoned_acres": 24523,
+   "share_sf_only": 0.0,
+   "share_sf_only_low": 0.0,
+   "share_sf_only_high": 0.004,
+   "residential_share_of_zoned": 0.95,
+   "share_sf_only_excl_rural": 0.0,
+   "mean_min_lot_sf_sfonly": null,
+   "classification_confidence": "high (SWRPC flags + layer Lot_Size_Min \"one/two family\")",
+   "notes": "Rural (3 ac), Family and General Residence districts all permit 2-family by right, so no SF-only land. Retirement Community ambiguous.",
+   "mean_min_lot_sf_sfonly_excl_rural": null,
+   "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
+   "use_as_sibling": true,
+   "sibling_note": "New Hampshire town layer; borrowed by NH counties (towns, not counties)",
+   "unit": "town"
+  },
+  {
+   "town": "Concord",
+   "geoid": "33013",
+   "jurisdiction": "Concord",
+   "state": "NH",
+   "source_id": "NH-zoning-concord (gis.concordnh.gov PubWebGIS2020/MapServer/58, City of Concord)",
+   "terms_status": "usable: public city GIS service, no license or terms stated",
+   "sf_only_acres": 2843,
+   "res_2plus_acres": 5494,
+   "ambiguous_res_acres": 29640,
+   "total_zoned_acres": 43107,
+   "share_sf_only": 0.341,
+   "share_sf_only_low": 0.075,
+   "share_sf_only_high": 0.855,
+   "residential_share_of_zoned": 0.881,
+   "share_sf_only_excl_rural": 0.341,
+   "mean_min_lot_sf_sfonly": null,
+   "classification_confidence": "low (district codes only)",
+   "notes": "RS SF-only; RN, RM, RH, RD, CBP 2+; RO (Open Space Residential, 69% of zoned land) ambiguous, so bounds are very wide.",
+   "mean_min_lot_sf_sfonly_excl_rural": null,
+   "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
+   "use_as_sibling": false,
+   "sibling_note": "all residential districts ambiguous (rural / residential-agricultural); not used",
+   "unit": "town"
+  },
+  {
+   "town": "Newmarket",
+   "geoid": "33015",
+   "jurisdiction": "Newmarket",
+   "state": "NH",
+   "source_id": "NH-zoning-SRPC-2021 (services1.arcgis.com/NWUiNpFLGIf9gkGi Zoning_Regional_gdb/0, Strafford RPC)",
+   "terms_status": "usable: SRPC public AGOL item; \"planning purposes only\" disclaimer, no license restriction",
+   "sf_only_acres": 956,
+   "res_2plus_acres": 162,
+   "ambiguous_res_acres": 5850,
+   "total_zoned_acres": 9030,
+   "share_sf_only": 0.855,
+   "share_sf_only_low": 0.137,
+   "share_sf_only_high": 0.977,
+   "residential_share_of_zoned": 0.772,
+   "share_sf_only_excl_rural": 0.855,
+   "mean_min_lot_sf_sfonly": null,
+   "classification_confidence": "low (district names/SRPC category only)",
+   "notes": "Names: single-family / low-density tiers = SF-only where the town also has a medium/high/multi tier; rural & residential-agricultural districts ambiguous; Mixed Use and Commercial/Residential categories = 2+.",
+   "mean_min_lot_sf_sfonly_excl_rural": null,
+   "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
+   "use_as_sibling": false,
+   "sibling_note": "all residential districts ambiguous (rural / residential-agricultural); not used",
+   "unit": "town"
+  },
+  {
+   "town": "Northwood",
+   "geoid": "33015",
+   "jurisdiction": "Northwood",
+   "state": "NH",
+   "source_id": "NH-zoning-SRPC-2021 (services1.arcgis.com/NWUiNpFLGIf9gkGi Zoning_Regional_gdb/0, Strafford RPC)",
+   "terms_status": "usable: SRPC public AGOL item; \"planning purposes only\" disclaimer, no license restriction",
+   "sf_only_acres": 0,
+   "res_2plus_acres": 0,
+   "ambiguous_res_acres": 19343,
+   "total_zoned_acres": 19343,
+   "share_sf_only": null,
+   "share_sf_only_low": 0.0,
+   "share_sf_only_high": 1.0,
+   "residential_share_of_zoned": 1.0,
+   "share_sf_only_excl_rural": null,
+   "mean_min_lot_sf_sfonly": null,
+   "classification_confidence": "low (district names/SRPC category only)",
+   "notes": "Only one generic rural/residential-agricultural district; NH rural towns often permit duplexes by right, so classed ambiguous.",
+   "mean_min_lot_sf_sfonly_excl_rural": null,
+   "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
+   "use_as_sibling": false,
+   "sibling_note": "all residential districts ambiguous (rural / residential-agricultural); not used",
+   "unit": "town"
+  },
+  {
+   "town": "Nottingham",
+   "geoid": "33015",
+   "jurisdiction": "Nottingham",
+   "state": "NH",
+   "source_id": "NH-zoning-SRPC-2021 (services1.arcgis.com/NWUiNpFLGIf9gkGi Zoning_Regional_gdb/0, Strafford RPC)",
+   "terms_status": "usable: SRPC public AGOL item; \"planning purposes only\" disclaimer, no license restriction",
+   "sf_only_acres": 0,
+   "res_2plus_acres": 0,
+   "ambiguous_res_acres": 28510,
+   "total_zoned_acres": 30884,
+   "share_sf_only": null,
+   "share_sf_only_low": 0.0,
+   "share_sf_only_high": 1.0,
+   "residential_share_of_zoned": 0.923,
+   "share_sf_only_excl_rural": null,
+   "mean_min_lot_sf_sfonly": null,
+   "classification_confidence": "low (district names/SRPC category only)",
+   "notes": "Only one generic rural/residential-agricultural district; NH rural towns often permit duplexes by right, so classed ambiguous.",
+   "mean_min_lot_sf_sfonly_excl_rural": null,
+   "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
+   "use_as_sibling": false,
+   "sibling_note": "all residential districts ambiguous (rural / residential-agricultural); not used",
+   "unit": "town"
+  },
+  {
+   "town": "Barrington",
+   "geoid": "33017",
+   "jurisdiction": "Barrington",
+   "state": "NH",
+   "source_id": "NH-zoning-SRPC-2021 (services1.arcgis.com/NWUiNpFLGIf9gkGi Zoning_Regional_gdb/0, Strafford RPC)",
+   "terms_status": "usable: SRPC public AGOL item; \"planning purposes only\" disclaimer, no license restriction",
+   "sf_only_acres": 0,
+   "res_2plus_acres": 0,
+   "ambiguous_res_acres": 26143,
+   "total_zoned_acres": 31094,
+   "share_sf_only": null,
+   "share_sf_only_low": 0.0,
+   "share_sf_only_high": 1.0,
+   "residential_share_of_zoned": 0.841,
+   "share_sf_only_excl_rural": null,
+   "mean_min_lot_sf_sfonly": null,
+   "classification_confidence": "low (district names/SRPC category only)",
+   "notes": "Only one generic rural/residential-agricultural district; NH rural towns often permit duplexes by right, so classed ambiguous.",
+   "mean_min_lot_sf_sfonly_excl_rural": null,
+   "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
+   "use_as_sibling": false,
+   "sibling_note": "all residential districts ambiguous (rural / residential-agricultural); not used",
+   "unit": "town"
+  },
+  {
+   "town": "Dover",
+   "geoid": "33017",
+   "jurisdiction": "Dover",
+   "state": "NH",
+   "source_id": "NH-zoning-SRPC-2021 (services1.arcgis.com/NWUiNpFLGIf9gkGi Zoning_Regional_gdb/0, Strafford RPC)",
+   "terms_status": "usable: SRPC public AGOL item; \"planning purposes only\" disclaimer, no license restriction",
+   "sf_only_acres": 2129,
+   "res_2plus_acres": 4256,
+   "ambiguous_res_acres": 9448,
+   "total_zoned_acres": 18631,
+   "share_sf_only": 0.333,
+   "share_sf_only_low": 0.134,
+   "share_sf_only_high": 0.731,
+   "residential_share_of_zoned": 0.85,
+   "share_sf_only_excl_rural": 0.333,
+   "mean_min_lot_sf_sfonly": null,
+   "classification_confidence": "low (district names/SRPC category only)",
+   "notes": "Names: single-family / low-density tiers = SF-only where the town also has a medium/high/multi tier; rural & residential-agricultural districts ambiguous; Mixed Use and Commercial/Residential categories = 2+.",
+   "mean_min_lot_sf_sfonly_excl_rural": null,
+   "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
+   "use_as_sibling": false,
+   "sibling_note": "all residential districts ambiguous (rural / residential-agricultural); not used",
+   "unit": "town"
+  },
+  {
+   "town": "Durham",
+   "geoid": "33017",
+   "jurisdiction": "Durham",
+   "state": "NH",
+   "source_id": "NH-zoning-SRPC-2021 (services1.arcgis.com/NWUiNpFLGIf9gkGi Zoning_Regional_gdb/0, Strafford RPC)",
+   "terms_status": "usable: SRPC public AGOL item; \"planning purposes only\" disclaimer, no license restriction",
+   "sf_only_acres": 895,
+   "res_2plus_acres": 2183,
+   "ambiguous_res_acres": 9478,
+   "total_zoned_acres": 13523,
+   "share_sf_only": 0.291,
+   "share_sf_only_low": 0.071,
+   "share_sf_only_high": 0.826,
+   "residential_share_of_zoned": 0.928,
+   "share_sf_only_excl_rural": 0.291,
+   "mean_min_lot_sf_sfonly": null,
+   "classification_confidence": "low (district names/SRPC category only)",
+   "notes": "Names: single-family / low-density tiers = SF-only where the town also has a medium/high/multi tier; rural & residential-agricultural districts ambiguous; Mixed Use and Commercial/Residential categories = 2+.",
+   "mean_min_lot_sf_sfonly_excl_rural": null,
+   "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
+   "use_as_sibling": false,
+   "sibling_note": "all residential districts ambiguous (rural / residential-agricultural); not used",
+   "unit": "town"
+  },
+  {
+   "town": "Farmington",
+   "geoid": "33017",
+   "jurisdiction": "Farmington",
+   "state": "NH",
+   "source_id": "NH-zoning-SRPC-2021 (services1.arcgis.com/NWUiNpFLGIf9gkGi Zoning_Regional_gdb/0, Strafford RPC)",
+   "terms_status": "usable: SRPC public AGOL item; \"planning purposes only\" disclaimer, no license restriction",
+   "sf_only_acres": 6333,
+   "res_2plus_acres": 401,
+   "ambiguous_res_acres": 15080,
+   "total_zoned_acres": 23739,
+   "share_sf_only": 0.941,
+   "share_sf_only_low": 0.29,
+   "share_sf_only_high": 0.982,
+   "residential_share_of_zoned": 0.919,
+   "share_sf_only_excl_rural": 0.941,
+   "mean_min_lot_sf_sfonly": null,
+   "classification_confidence": "low (district names/SRPC category only)",
+   "notes": "Names: single-family / low-density tiers = SF-only where the town also has a medium/high/multi tier; rural & residential-agricultural districts ambiguous; Mixed Use and Commercial/Residential categories = 2+.",
+   "mean_min_lot_sf_sfonly_excl_rural": null,
+   "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
+   "use_as_sibling": false,
+   "sibling_note": "all residential districts ambiguous (rural / residential-agricultural); not used",
+   "unit": "town"
+  },
+  {
+   "town": "Lee",
+   "geoid": "33017",
+   "jurisdiction": "Lee",
+   "state": "NH",
+   "source_id": "NH-zoning-SRPC-2021 (services1.arcgis.com/NWUiNpFLGIf9gkGi Zoning_Regional_gdb/0, Strafford RPC)",
+   "terms_status": "usable: SRPC public AGOL item; \"planning purposes only\" disclaimer, no license restriction",
+   "sf_only_acres": 0,
+   "res_2plus_acres": 0,
+   "ambiguous_res_acres": 12203,
+   "total_zoned_acres": 12878,
+   "share_sf_only": null,
+   "share_sf_only_low": 0.0,
+   "share_sf_only_high": 1.0,
+   "residential_share_of_zoned": 0.948,
+   "share_sf_only_excl_rural": null,
+   "mean_min_lot_sf_sfonly": null,
+   "classification_confidence": "low (district names/SRPC category only)",
+   "notes": "Only one generic rural/residential-agricultural district; NH rural towns often permit duplexes by right, so classed ambiguous.",
+   "mean_min_lot_sf_sfonly_excl_rural": null,
+   "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
+   "use_as_sibling": false,
+   "sibling_note": "all residential districts ambiguous (rural / residential-agricultural); not used",
+   "unit": "town"
+  },
+  {
+   "town": "Madbury",
+   "geoid": "33017",
+   "jurisdiction": "Madbury",
+   "state": "NH",
+   "source_id": "NH-zoning-SRPC-2021 (services1.arcgis.com/NWUiNpFLGIf9gkGi Zoning_Regional_gdb/0, Strafford RPC)",
+   "terms_status": "usable: SRPC public AGOL item; \"planning purposes only\" disclaimer, no license restriction",
+   "sf_only_acres": 0,
+   "res_2plus_acres": 0,
+   "ambiguous_res_acres": 7014,
+   "total_zoned_acres": 7783,
+   "share_sf_only": null,
+   "share_sf_only_low": 0.0,
+   "share_sf_only_high": 1.0,
+   "residential_share_of_zoned": 0.901,
+   "share_sf_only_excl_rural": null,
+   "mean_min_lot_sf_sfonly": null,
+   "classification_confidence": "low (district names/SRPC category only)",
+   "notes": "Only one generic rural/residential-agricultural district; NH rural towns often permit duplexes by right, so classed ambiguous.",
+   "mean_min_lot_sf_sfonly_excl_rural": null,
+   "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
+   "use_as_sibling": false,
+   "sibling_note": "all residential districts ambiguous (rural / residential-agricultural); not used",
+   "unit": "town"
+  },
+  {
+   "town": "Middleton",
+   "geoid": "33017",
+   "jurisdiction": "Middleton",
+   "state": "NH",
+   "source_id": "NH-zoning-SRPC-2021 (services1.arcgis.com/NWUiNpFLGIf9gkGi Zoning_Regional_gdb/0, Strafford RPC)",
+   "terms_status": "usable: SRPC public AGOL item; \"planning purposes only\" disclaimer, no license restriction",
+   "sf_only_acres": 0,
+   "res_2plus_acres": 371,
+   "ambiguous_res_acres": 11301,
+   "total_zoned_acres": 11939,
+   "share_sf_only": 0.0,
+   "share_sf_only_low": 0.0,
+   "share_sf_only_high": 0.968,
+   "residential_share_of_zoned": 0.978,
+   "share_sf_only_excl_rural": 0.0,
+   "mean_min_lot_sf_sfonly": null,
+   "classification_confidence": "low (district names/SRPC category only)",
+   "notes": "Names: single-family / low-density tiers = SF-only where the town also has a medium/high/multi tier; rural & residential-agricultural districts ambiguous; Mixed Use and Commercial/Residential categories = 2+.",
+   "mean_min_lot_sf_sfonly_excl_rural": null,
+   "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
+   "use_as_sibling": false,
+   "sibling_note": "all residential districts ambiguous (rural / residential-agricultural); not used",
+   "unit": "town"
+  },
+  {
+   "town": "Milton",
+   "geoid": "33017",
+   "jurisdiction": "Milton",
+   "state": "NH",
+   "source_id": "NH-zoning-SRPC-2021 (services1.arcgis.com/NWUiNpFLGIf9gkGi Zoning_Regional_gdb/0, Strafford RPC)",
+   "terms_status": "usable: SRPC public AGOL item; \"planning purposes only\" disclaimer, no license restriction",
+   "sf_only_acres": 19018,
+   "res_2plus_acres": 1133,
+   "ambiguous_res_acres": 0,
+   "total_zoned_acres": 22090,
+   "share_sf_only": 0.944,
+   "share_sf_only_low": 0.944,
+   "share_sf_only_high": 0.944,
+   "residential_share_of_zoned": 0.912,
+   "share_sf_only_excl_rural": 0.944,
+   "mean_min_lot_sf_sfonly": null,
+   "classification_confidence": "low (district names/SRPC category only)",
+   "notes": "Names: single-family / low-density tiers = SF-only where the town also has a medium/high/multi tier; rural & residential-agricultural districts ambiguous; Mixed Use and Commercial/Residential categories = 2+. LDRZ (86% of town) called SF-only from its name alone; unverified against the ordinance.",
+   "mean_min_lot_sf_sfonly_excl_rural": null,
+   "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
+   "use_as_sibling": false,
+   "sibling_note": "all residential districts ambiguous (rural / residential-agricultural); not used",
+   "unit": "town"
+  },
+  {
+   "town": "New Durham",
+   "geoid": "33017",
+   "jurisdiction": "New Durham",
+   "state": "NH",
+   "source_id": "NH-zoning-SRPC-2021 (services1.arcgis.com/NWUiNpFLGIf9gkGi Zoning_Regional_gdb/0, Strafford RPC)",
+   "terms_status": "usable: SRPC public AGOL item; \"planning purposes only\" disclaimer, no license restriction",
+   "sf_only_acres": 0,
+   "res_2plus_acres": 0,
+   "ambiguous_res_acres": 26045,
+   "total_zoned_acres": 28263,
+   "share_sf_only": null,
+   "share_sf_only_low": 0.0,
+   "share_sf_only_high": 1.0,
+   "residential_share_of_zoned": 0.922,
+   "share_sf_only_excl_rural": null,
+   "mean_min_lot_sf_sfonly": null,
+   "classification_confidence": "low (district names/SRPC category only)",
+   "notes": "Only one generic rural/residential-agricultural district; NH rural towns often permit duplexes by right, so classed ambiguous.",
+   "mean_min_lot_sf_sfonly_excl_rural": null,
+   "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
+   "use_as_sibling": false,
+   "sibling_note": "all residential districts ambiguous (rural / residential-agricultural); not used",
+   "unit": "town"
+  },
+  {
+   "town": "Rochester",
+   "geoid": "33017",
+   "jurisdiction": "Rochester",
+   "state": "NH",
+   "source_id": "NH-zoning-SRPC-2021 (services1.arcgis.com/NWUiNpFLGIf9gkGi Zoning_Regional_gdb/0, Strafford RPC)",
+   "terms_status": "usable: SRPC public AGOL item; \"planning purposes only\" disclaimer, no license restriction",
+   "sf_only_acres": 3696,
+   "res_2plus_acres": 2249,
+   "ambiguous_res_acres": 17272,
+   "total_zoned_acres": 27455,
+   "share_sf_only": 0.622,
+   "share_sf_only_low": 0.159,
+   "share_sf_only_high": 0.903,
+   "residential_share_of_zoned": 0.846,
+   "share_sf_only_excl_rural": 0.622,
+   "mean_min_lot_sf_sfonly": null,
+   "classification_confidence": "low (district names/SRPC category only)",
+   "notes": "Names: single-family / low-density tiers = SF-only where the town also has a medium/high/multi tier; rural & residential-agricultural districts ambiguous; Mixed Use and Commercial/Residential categories = 2+.",
+   "mean_min_lot_sf_sfonly_excl_rural": null,
+   "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
+   "use_as_sibling": false,
+   "sibling_note": "all residential districts ambiguous (rural / residential-agricultural); not used",
+   "unit": "town"
+  },
+  {
+   "town": "Rollinsford",
+   "geoid": "33017",
+   "jurisdiction": "Rollinsford",
+   "state": "NH",
+   "source_id": "NH-zoning-SRPC-2021 (services1.arcgis.com/NWUiNpFLGIf9gkGi Zoning_Regional_gdb/0, Strafford RPC)",
+   "terms_status": "usable: SRPC public AGOL item; \"planning purposes only\" disclaimer, no license restriction",
+   "sf_only_acres": 708,
+   "res_2plus_acres": 547,
+   "ambiguous_res_acres": 2599,
+   "total_zoned_acres": 4840,
+   "share_sf_only": 0.564,
+   "share_sf_only_low": 0.184,
+   "share_sf_only_high": 0.858,
+   "residential_share_of_zoned": 0.796,
+   "share_sf_only_excl_rural": 0.564,
+   "mean_min_lot_sf_sfonly": null,
+   "classification_confidence": "low (district names/SRPC category only)",
+   "notes": "Names: single-family / low-density tiers = SF-only where the town also has a medium/high/multi tier; rural & residential-agricultural districts ambiguous; Mixed Use and Commercial/Residential categories = 2+.",
+   "mean_min_lot_sf_sfonly_excl_rural": null,
+   "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
+   "use_as_sibling": false,
+   "sibling_note": "all residential districts ambiguous (rural / residential-agricultural); not used",
+   "unit": "town"
+  },
+  {
+   "town": "Somersworth",
+   "geoid": "33017",
+   "jurisdiction": "Somersworth",
+   "state": "NH",
+   "source_id": "NH-zoning-SRPC-2021 (services1.arcgis.com/NWUiNpFLGIf9gkGi Zoning_Regional_gdb/0, Strafford RPC)",
+   "terms_status": "usable: SRPC public AGOL item; \"planning purposes only\" disclaimer, no license restriction",
+   "sf_only_acres": 2239,
+   "res_2plus_acres": 581,
+   "ambiguous_res_acres": 192,
+   "total_zoned_acres": 5894,
+   "share_sf_only": 0.794,
+   "share_sf_only_low": 0.743,
+   "share_sf_only_high": 0.807,
+   "residential_share_of_zoned": 0.511,
+   "share_sf_only_excl_rural": 0.794,
+   "mean_min_lot_sf_sfonly": null,
+   "classification_confidence": "medium (district names explicit: Residential Single Family / Duplex / Multi-Family)",
+   "notes": "Names: single-family / low-density tiers = SF-only where the town also has a medium/high/multi tier; rural & residential-agricultural districts ambiguous; Mixed Use and Commercial/Residential categories = 2+.",
+   "mean_min_lot_sf_sfonly_excl_rural": null,
+   "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
+   "use_as_sibling": true,
+   "sibling_note": "New Hampshire town layer; borrowed by NH counties (towns, not counties)",
+   "unit": "town"
+  },
+  {
+   "town": "Strafford",
+   "geoid": "33017",
+   "jurisdiction": "Strafford",
+   "state": "NH",
+   "source_id": "NH-zoning-SRPC-2021 (services1.arcgis.com/NWUiNpFLGIf9gkGi Zoning_Regional_gdb/0, Strafford RPC)",
+   "terms_status": "usable: SRPC public AGOL item; \"planning purposes only\" disclaimer, no license restriction",
+   "sf_only_acres": 0,
+   "res_2plus_acres": 0,
+   "ambiguous_res_acres": 31394,
+   "total_zoned_acres": 32826,
+   "share_sf_only": null,
+   "share_sf_only_low": 0.0,
+   "share_sf_only_high": 1.0,
+   "residential_share_of_zoned": 0.956,
+   "share_sf_only_excl_rural": null,
+   "mean_min_lot_sf_sfonly": null,
+   "classification_confidence": "low (district names/SRPC category only)",
+   "notes": "Only one generic rural/residential-agricultural district; NH rural towns often permit duplexes by right, so classed ambiguous.",
+   "mean_min_lot_sf_sfonly_excl_rural": null,
+   "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
+   "use_as_sibling": false,
+   "sibling_note": "all residential districts ambiguous (rural / residential-agricultural); not used",
+   "unit": "town"
   }
  ]
 }

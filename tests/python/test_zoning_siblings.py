@@ -11,7 +11,8 @@ def test_validation_reproduces():
 
 def test_only_unreformed_same_state_rows_are_siblings():
     rows = json.loads(SIBLINGS.read_text())["rows"]
-    assert all(r["state"] == "PA" for r in rows if r["use_as_sibling"])
+    assert all(r["state"] in ("PA", "NH") for r in rows if r["use_as_sibling"])
+    assert all(r["unit"] == "town" for r in rows if r["state"] == "NH")
     assert not any(r["use_as_sibling"] for r in rows if r["state"] in ("WA", "OR"))
     for r in rows:
         lo, hi = r["share_sf_only_low"], r["share_sf_only_high"]

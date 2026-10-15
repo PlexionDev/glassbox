@@ -335,9 +335,10 @@ async function main(): Promise<void> {
 
   // Zoning restrictiveness for missing middle (D-045): own layer, else borrowed from same-state siblings.
   const siblingRows = (JSON.parse(readFileSync("validation/zoning_siblings.json", "utf8")) as {
-    rows: { geoid: string; state: string; use_as_sibling: boolean; share_sf_only: number; share_sf_only_low: number | null; share_sf_only_high: number | null }[];
+    rows: { geoid: string; state: string; unit: string; town?: string; use_as_sibling: boolean; share_sf_only: number; share_sf_only_low: number | null; share_sf_only_high: number | null }[];
   }).rows.filter((r) => r.use_as_sibling && r.geoid.startsWith(stateFips))
-    .map((r) => ({ geoid: r.geoid, share: r.share_sf_only, low: r.share_sf_only_low ?? r.share_sf_only, high: r.share_sf_only_high ?? r.share_sf_only }));
+    // Town-level siblings (New Hampshire) are borrowed but never treated as a county's own layer.
+    .map((r) => ({ geoid: r.unit === "county" ? r.geoid : `${r.geoid}:${r.town ?? "town"}`, share: r.share_sf_only, low: r.share_sf_only_low ?? r.share_sf_only, high: r.share_sf_only_high ?? r.share_sf_only }));
   const zoning = contexts.map((c, i) => {
     if (siblingRows.length === 0) return { geoid: c.geoid, basis: "no sibling zoning data for this state — all single-family lots treated as restricted", share: null };
     const z = zoningShare(c.geoid, siblingRows, draws, (seed + 104729 * (i + 1)) >>> 0);
