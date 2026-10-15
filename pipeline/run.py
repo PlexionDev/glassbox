@@ -41,6 +41,9 @@ def acquire(source: dict, adapter, raw_dir: Path, fixtures: bool) -> list[dict]:
     records = []
     requests = getattr(adapter, "requests", None)
     planned = requests(source) if requests else [(url, name, None) for url, name in adapter.files(source)]
+    if fixtures:
+        # Extracts that stand in for a large raw download (e.g. a column subset); named by the adapter.
+        planned += [(f"fixture:{name}", name, None) for name in getattr(adapter, "FIXTURE_FILES", [])]
     for url, name, body in planned:
         dest = raw_dir / name
         if fixtures:

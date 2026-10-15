@@ -8,7 +8,7 @@ import { drawParameters, extraInsurancePerHome, hazardAddOns, hazardCostMultipli
 const file = parse(readFileSync("assumptions/hazards.yaml", "utf8")) as AssumptionFile;
 const D = 200;
 const p = drawParameters([file], file.parameters.map((x) => x.id), D, 3);
-const none: HazardProfile = { geoid: "x", wind: "none", aShare: 0, vShare: 0, seismic: "none", snow: "none", climateZone: 4, premiumIndex: 1, flood: {} };
+const none: HazardProfile = { geoid: "x", wind: "none", aShare: 0, vShare: 0, seismic: "none", snow: "none", climateZone: 4, wildfire: "none", wildfireExposedShare: 0, premiumIndex: 1, flood: {}, notes: [] };
 
 test("hazards.yaml is valid and every value sits in its range", () => {
   assert.deepEqual(validateAssumptions(file, "hazards.yaml"), []);
@@ -53,4 +53,13 @@ test("only the part of local hazard cost not already in valuations is added", ()
 test("a cheaper-than-average insurance market lowers operating cost", () => {
   assert.ok(extraInsurancePerHome({ ...none, premiumIndex: 0.7 }, "adu", p, 0).total < 0);
   assert.ok(extraInsurancePerHome({ ...none, premiumIndex: 2 }, "midrise", p, 0).total < extraInsurancePerHome({ ...none, premiumIndex: 2 }, "middle", p, 0).total);
+});
+
+test("wildfire add-on scales with the share of homes directly exposed; high ≥ moderate", () => {
+  for (let d = 0; d < D; d++) {
+    const half = hazardAddOns({ ...none, wildfire: "high", wildfireExposedShare: 0.5 }, "adu", p, d).total;
+    const full = hazardAddOns({ ...none, wildfire: "high", wildfireExposedShare: 1 }, "adu", p, d).total;
+    assert.ok(Math.abs(full - 2 * half) < 1e-12);
+    assert.ok(full >= hazardAddOns({ ...none, wildfire: "moderate", wildfireExposedShare: 1 }, "adu", p, d).total - 0.025);
+  }
 });

@@ -22,6 +22,8 @@ export const HAZARD_TABLES = [
   "hud_zones_county",
   "flood_insurance_county",
   "homeowners_insurance_county",
+  "nri_county",
+  "wildfire_county",
 ];
 
 export type ProfileMap = Map<string, HazardProfile>;
@@ -34,10 +36,22 @@ async function read<T>(dir: string, table: string): Promise<T[]> {
 }
 
 export function unknownProfile(geoid: string): HazardProfile {
-  return { geoid, wind: null, aShare: null, vShare: null, seismic: null, snow: null, climateZone: null, premiumIndex: null, flood: {} };
+  return { geoid, wind: null, aShare: null, vShare: null, seismic: null, snow: null, climateZone: null, wildfire: null, wildfireExposedShare: null, premiumIndex: null, flood: {}, notes: [] };
 }
 
-export async function loadHazardProfiles(dir: string): Promise<ProfileMap> {
+export interface ProfileSettings {
+  /** NRI hurricane building-loss ratio percentile above which a county counts as debris region (hz_nri_wind_upgrade_percentile). */
+  windUpgradePercentile: number;
+  /** NRI winter-weather building-loss ratio percentile that raises the snow tier (hz_nri_snow_bump_percentile). */
+  snowBumpPercentile: number;
+}
+
+const quantile = (xs: number[], q: number) => {
+  const s = [...xs].sort((a, b) => a - b);
+  return s.length ? s[Math.min(s.length - 1, Math.max(0, Math.round(q * (s.length - 1))))]! : Infinity;
+};
+
+export async function loadHazardProfiles(dir: string, settings: ProfileSettings): Promise<ProfileMap> {
   const out: ProfileMap = new Map();
   const get = (g: string) => out.get(g) ?? out.set(g, unknownProfile(g)).get(g)!;
 
@@ -57,6 +71,23 @@ export async function loadHazardProfiles(dir: string): Promise<ProfileMap> {
     get(r.geoid).seismic = sdc.startsWith("E") ? "E" : sdc.startsWith("D") ? "D" : sdc ? "none" : null;
   }
   for (const r of await read<{ geoid: string; iecc_zone: unknown }>(dir, "climate_zone_county")) get(r.geoid).climateZone = num(r.iecc_zone);
+
+  // FEMA NRI (published county values only): fill the HUD wind list's coastal gaps and the West's snow gap.
+  const nri = await read<{ geoid: string; hrcn_ealr_b: unknown; wntw_ealr_b: unknown }>(dir, "nri_county");
+  const hrcnCut = quantile(nri.map((r) => num(r.hrcn_ealr_b)).filter((x): x is number => x != null), settings.windUpgradePercentile);
+  const wntwCut = quantile(nri.map((r) => num(r.wntw_ealr_b)).filter((x): x is number => x != null), settings.snowBumpPercentile);
+  for (const r of nri) {
+    const h = get(r.geoid);
+    if ((h.wind === "none" || h.wind === null) && (num(r.hrcn_ealr_b) ?? -1) > hrcnCut) { h.wind = "debris"; h.notes.push("wind: debris region from NRI hurricane loss (not in HUD list)"); }
+    if ((num(r.wntw_ealr_b) ?? -1) > wntwCut && h.snow !== "heavy") { h.snow = h.snow === "moderate" ? "heavy" : "moderate"; h.notes.push("snow: raised one step from NRI winter-weather loss"); }
+  }
+
+  // USFS Wildfire Risk to Communities (county figures computed from the Forest Service rasters).
+  for (const r of await read<{ geoid: string; wildfire_tier: string | null; exposed_share: unknown }>(dir, "wildfire_county")) {
+    const h = get(r.geoid);
+    h.wildfire = (r.wildfire_tier as HazardProfile["wildfire"]) ?? null;
+    h.wildfireExposedShare = num(r.exposed_share);
+  }
 
   const ho = await read<{ geoid: string; premium_per_policy_2022: unknown }>(dir, "homeowners_insurance_county");
   const national = num(ho.find((r) => r.geoid === "00000")?.premium_per_policy_2022);

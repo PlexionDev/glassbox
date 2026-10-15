@@ -611,3 +611,107 @@ parameters:
       Used only where local 5+ unit data are thin.
     evidence: derived
     last_reviewed: 2026-10-15
+
+  - id: hz_wildfire_moderate_adu
+    label: "Wildfire: moderate exposure (ignition-resistant roof, vents, glazing, siding — California Chapter 7A / IWUIC class IR2–3 equivalent) — ADU"
+    value: 0.008
+    distribution: { type: triangular, min: 0.0, mode: 0.008, max: 0.025 }
+    units: share of hard construction cost
+    source: "Headwaters Economics & IBHS (2018; 2022 California edition); CA State Fire Marshal (2004)"
+    citation: >-
+      2018 Montana study (Table 5.1): wildfire-resistant home cost $1,910 (2%) LESS than typical; CA Fire Marshal 2004: Chapter 7A ≈ $2,000 per 1,750 sq ft home (≈ $1.9/sq ft in 2024 $). Multifamily: judgment (less envelope and roof per sq ft)
+    rationale: >-
+      Applied to the share of homes directly exposed to wildfire in the county (USDA Forest Service Wildfire Risk to Communities rasters).
+    evidence: derived
+    last_reviewed: 2026-10-15
+
+  - id: hz_wildfire_moderate_middle
+    label: "Wildfire: moderate exposure (ignition-resistant roof, vents, glazing, siding — California Chapter 7A / IWUIC class IR2–3 equivalent) — missing middle"
+    value: 0.006
+    distribution: { type: triangular, min: 0.0, mode: 0.006, max: 0.02 }
+    units: share of hard construction cost
+    source: "Headwaters Economics & IBHS (2018; 2022 California edition); CA State Fire Marshal (2004)"
+    citation: >-
+      2018 Montana study (Table 5.1): wildfire-resistant home cost $1,910 (2%) LESS than typical; CA Fire Marshal 2004: Chapter 7A ≈ $2,000 per 1,750 sq ft home (≈ $1.9/sq ft in 2024 $). Multifamily: judgment (less envelope and roof per sq ft)
+    rationale: >-
+      Applied to the share of homes directly exposed to wildfire in the county (USDA Forest Service Wildfire Risk to Communities rasters).
+    evidence: derived
+    last_reviewed: 2026-10-15
+
+  - id: hz_wildfire_moderate_midrise
+    label: "Wildfire: moderate exposure (ignition-resistant roof, vents, glazing, siding — California Chapter 7A / IWUIC class IR2–3 equivalent) — mid-rise"
+    value: 0.003
+    distribution: { type: triangular, min: 0.0, mode: 0.003, max: 0.01 }
+    units: share of hard construction cost
+    source: "Headwaters Economics & IBHS (2018; 2022 California edition); CA State Fire Marshal (2004)"
+    citation: >-
+      2018 Montana study (Table 5.1): wildfire-resistant home cost $1,910 (2%) LESS than typical; CA Fire Marshal 2004: Chapter 7A ≈ $2,000 per 1,750 sq ft home (≈ $1.9/sq ft in 2024 $). Multifamily: judgment (less envelope and roof per sq ft)
+    rationale: >-
+      Applied to the share of homes directly exposed to wildfire in the county (USDA Forest Service Wildfire Risk to Communities rasters).
+    evidence: derived
+    last_reviewed: 2026-10-15
+
+  - id: hz_wildfire_high_adu
+    label: "Wildfire: high exposure (moderate-tier items plus under-deck enclosure, noncombustible 0–5 ft zone; IWUIC IR1) — ADU"
+    value: 0.02
+    distribution: { type: triangular, min: 0.005, mode: 0.02, max: 0.05 }
+    units: share of hard construction cost
+    source: "Headwaters Economics & IBHS (2022), Construction Costs for a Wildfire-Resistant Home: California Edition"
+    citation: >-
+      Table 5.1: 'Enhanced' over a Chapter 7A baseline +$2,770–2,780 for a 1,765 sq ft home (+11% of the wildfire assemblies); 'Optimum' +$18,180–27,080 (beyond code, not modeled). Multifamily: judgment
+    rationale: >-
+      Applied to the share of homes directly exposed in counties in the high wildfire tier; replaces the moderate tier there.
+    evidence: derived
+    last_reviewed: 2026-10-15
+
+  - id: hz_wildfire_high_middle
+    label: "Wildfire: high exposure (moderate-tier items plus under-deck enclosure, noncombustible 0–5 ft zone; IWUIC IR1) — missing middle"
+    value: 0.015
+    distribution: { type: triangular, min: 0.005, mode: 0.015, max: 0.04 }
+    units: share of hard construction cost
+    source: "Headwaters Economics & IBHS (2022), Construction Costs for a Wildfire-Resistant Home: California Edition"
+    citation: >-
+      Table 5.1: 'Enhanced' over a Chapter 7A baseline +$2,770–2,780 for a 1,765 sq ft home (+11% of the wildfire assemblies); 'Optimum' +$18,180–27,080 (beyond code, not modeled). Multifamily: judgment
+    rationale: >-
+      Applied to the share of homes directly exposed in counties in the high wildfire tier; replaces the moderate tier there.
+    evidence: derived
+    last_reviewed: 2026-10-15
+
+  - id: hz_wildfire_high_midrise
+    label: "Wildfire: high exposure (moderate-tier items plus under-deck enclosure, noncombustible 0–5 ft zone; IWUIC IR1) — mid-rise"
+    value: 0.006999999999999999
+    distribution: { type: triangular, min: 0.002, mode: 0.006999999999999999, max: 0.015 }
+    units: share of hard construction cost
+    source: "Headwaters Economics & IBHS (2022), Construction Costs for a Wildfire-Resistant Home: California Edition"
+    citation: >-
+      Table 5.1: 'Enhanced' over a Chapter 7A baseline +$2,770–2,780 for a 1,765 sq ft home (+11% of the wildfire assemblies); 'Optimum' +$18,180–27,080 (beyond code, not modeled). Multifamily: judgment
+    rationale: >-
+      Applied to the share of homes directly exposed in counties in the high wildfire tier; replaces the moderate tier there.
+    evidence: derived
+    last_reviewed: 2026-10-15
+
+  - id: hz_nri_wind_upgrade_percentile
+    label: "Counties outside the HUD wind zones count as wind-borne debris region when their NRI hurricane building-loss ratio is above this national percentile"
+    value: 0.95
+    distribution: { type: fixed }
+    units: percentile of counties
+    source: "Modeling judgment on FEMA National Risk Index v1.20 (hurricane expected annual building loss ÷ building value)"
+    citation: >-
+      This product uses the Federal Emergency Management Agency's National Risk Index dataset API or downloadable datasets but is not endorsed by FEMA.
+    rationale: >-
+      The HUD wind zones (1988 basis) omit hurricane-prone coast such as New Jersey, Long Island and Delmarva; counties in the top 5% of hurricane loss relative to building value are treated as debris-region counties. Uses published county values only.
+    evidence: judgment
+    last_reviewed: 2026-10-15
+
+  - id: hz_nri_snow_bump_percentile
+    label: "Snow tier is raised one step when the county's NRI winter-weather building-loss ratio is above this national percentile"
+    value: 0.90
+    distribution: { type: fixed }
+    units: percentile of counties
+    source: "Modeling judgment on FEMA National Risk Index v1.20 (winter weather expected annual building loss ÷ building value)"
+    citation: >-
+      This product uses the Federal Emergency Management Agency's National Risk Index dataset API or downloadable datasets but is not endorsed by FEMA.
+    rationale: >-
+      HUD roof-load zones put all of California, Oregon, Washington, Nevada, Arizona and New Mexico in the lowest zone; the NRI winter-weather loss ratio flags heavy-snow counties there. A proxy, not ASCE 7 ground snow loads.
+    evidence: judgment
+    last_reviewed: 2026-10-15

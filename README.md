@@ -17,17 +17,17 @@ Every command works from a clean checkout. No API keys or accounts are needed.
 | Step  | Command | Notes |
 | ----- | ------- | ----- |
 | Setup | `make setup` | Installs pinned Python (via `uv`) and Node (`npm ci`) dependencies; installs the git hooks |
-| Data  | `make data` | Downloads every dataset from its authoritative source into `data/` (not committed). `make data FIXTURES=1` uses the small offline extracts in `data/sample/` instead |
+| Data  | `make data` | Runs the pipeline on the small offline extracts in `data/sample/` (default; minutes, no network). `make data-live` downloads every dataset from its authoritative source into `data/` (not committed); flood insurance covers the demo states unless you run the optional `make data-flood-national` (~70 min) |
 | Run   | `make app` | Runs the tool. For now: prints the Pennsylvania baseline plus the ADU and fee benchmarks and writes `outputs/run_42.json` (`node cli/run.ts --state 33` for New Hampshire, or any state's FIPS code). The web app arrives in the Experience phase |
 | Test  | `make test` | Python and TypeScript suites, with network access disabled |
-| All   | `make all` | `setup` + `data` + `test` + `app` (`make all FIXTURES=1` for a fully offline run) |
+| All   | `make all` | `setup` + `data` + `test` + `app`, fully offline by default (`make all FIXTURES=0` for live data) |
 | Rules | `make rules-check` | The Rules Gate: secrets, licenses, data, PII, provenance (see [RULES-GATE.md](RULES-GATE.md)) |
 
 **Environment assumptions:** macOS or Linux with `make`, [`uv`](https://docs.astral.sh/uv/) ≥ 0.9 (installs Python 3.14 itself), Node.js ≥ 24, and `git`. `make rules-check` also needs [`gitleaks`](https://github.com/gitleaks/gitleaks). `scripts/setup.sh`, `scripts/run.sh` and `scripts/test.sh` are thin wrappers around the same make targets.
 
 ## Data
 
-No data is committed except tiny test extracts in `data/sample/`. `make data` fetches each source listed in [`pipeline/sources.yaml`](pipeline/sources.yaml), records a checksum and access time for every file in `data/processed/provenance.json`, and writes clean tables as Parquet. Full provenance: [docs/DATA_PROVENANCE.md](docs/DATA_PROVENANCE.md).
+No data is committed except tiny test extracts in `data/sample/`. `make data-live` fetches each source listed in [`pipeline/sources.yaml`](pipeline/sources.yaml), records a checksum and access time for every file in `data/processed/provenance.json`, and writes clean tables as Parquet. Full provenance: [docs/DATA_PROVENANCE.md](docs/DATA_PROVENANCE.md).
 
 ## Repository layout
 

@@ -4,7 +4,7 @@
  * What:   Per county, prototype and draw: (1) a multiplier on hard
  *         construction cost for building to local hazard requirements (high
  *         wind, flood zones, seismic design category, snow loads, cold
- *         climate), and (2) extra property and flood insurance per home per
+ *         climate, wildfire), and (2) extra property and flood insurance per home per
  *         year, an operating cost.
  * Why:    The same building costs more to build and insure on the Gulf coast,
  *         in a floodplain or a seismic zone; that changes whether it pencils.
@@ -43,10 +43,15 @@ export interface HazardProfile {
   snow: "none" | "moderate" | "heavy" | null;
   /** IECC climate zone number (PNNL-33270). */
   climateZone: number | null;
+  /** Wildfire tier and share of homes directly exposed (USFS Wildfire Risk to Communities rasters). */
+  wildfire: "none" | "moderate" | "high" | null;
+  wildfireExposedShare: number | null;
   /** County homeowners premium per policy ÷ national (Treasury FIO 2022); null = unknown. */
   premiumIndex: number | null;
   /** Median flood policy cost, A and V zones, by occupancy (OpenFEMA v3; county, else state). */
   flood: { sfA?: number; sfV?: number; twoToFourA?: number; twoToFourV?: number; fivePlusA?: number; fivePlusV?: number };
+  /** How a tier was set where it differs from the primary source (shown in the math). */
+  notes: string[];
 }
 
 export interface HazardLine {
@@ -73,7 +78,10 @@ export function hazardAddOns(h: HazardProfile, proto: HazardPrototype, p: Draws,
   const cz = h.climateZone ?? 0;
   const cold = cz >= 7 ? v("cold_cz78") : cz === 6 ? v("cold_cz6") : cz === 5 ? v("cold_cz5") : 0;
   if (cold) lines.push({ hazard: "cold climate", tier: `IECC zone ${cz}`, addOn: cold });
-  return { total: structural + flood + snow + cold, lines };
+  const exposed = h.wildfireExposedShare ?? 0;
+  const fire = exposed * (h.wildfire === "high" ? v("wildfire_high") : h.wildfire === "moderate" ? v("wildfire_moderate") : 0);
+  if (fire) lines.push({ hazard: "wildfire", tier: `${h.wildfire}, ${pct(exposed)} of homes directly exposed`, addOn: fire });
+  return { total: structural + flood + snow + cold + fire, lines };
 }
 
 /** Hard-cost multiplier relative to the place the base cost comes from (see header). */

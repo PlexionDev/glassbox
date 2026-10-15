@@ -397,7 +397,8 @@ async function main(): Promise<void> {
   const aduRef: ReferenceContext = { name: "California", medianGrossRent: refAcs.median_gross_rent_usd, roomShare: aduRefRoom };
   const mmRef: ReferenceContext = { name: "Portland (Multnomah County, OR)", medianGrossRent: mmRefAcs.median_gross_rent_usd, medianValue: mmRefAcs.median_value_usd, costScaler: mmRefValuation1 / refValuation1, roomShare: mmRefRoom };
   // Hazard profiles for every county with data; California's reference is weighted by recent single-family permits.
-  const hazardProfiles: ProfileMap = await loadHazardProfiles(DATA);
+  const hzv = (id: string) => param(hz, id).value;
+  const hazardProfiles: ProfileMap = await loadHazardProfiles(DATA, { windUpgradePercentile: hzv("hz_nri_wind_upgrade_percentile"), snowBumpPercentile: hzv("hz_nri_snow_bump_percentile") });
   const caWeights = [...Map.groupBy(ref.filter((r) => Number(r.year) >= lastYear - COST_YEARS + 1), (r) => r.geoid)]
     .map(([g, rows]) => ({ h: hazardProfiles.get(g), w: rows.reduce((a, r) => a + Number(r.units_1 ?? 0), 0) }))
     .filter((x) => x.h && x.w > 0) as { h: HazardProfile; w: number }[];
@@ -459,7 +460,7 @@ async function main(): Promise<void> {
   const central: Draws = new Map(ids.map((id) => [id, Float64Array.of(param(files.find((f) => f.parameters.some((q) => q.id === id))!, id).value)]));
   const hazardMath = contexts.map((c) => {
     const h = hazardProfiles.get(c.geoid) ?? unknownProfile(c.geoid);
-    const unknown = (["wind", "aShare", "seismic", "snow", "climateZone", "premiumIndex"] as const).filter((k) => h[k] == null);
+    const unknown = (["wind", "aShare", "seismic", "snow", "climateZone", "wildfire", "premiumIndex"] as const).filter((k) => h[k] == null);
     const proto = (k: HazardPrototype, units = 1) => {
       const a = hazardAddOns(h, k, central, 0);
       const ins = extraInsurancePerHome(h, k, central, 0, units);
@@ -472,8 +473,9 @@ async function main(): Promise<void> {
     };
     return {
       geoid: c.geoid, name: c.name,
-      hazards: { wind: h.wind, flood_a_share_of_mapped_land: h.aShare, flood_v_share: h.vShare, seismic: h.seismic, snow: h.snow, iecc_climate_zone: h.climateZone, homeowners_premium_index: h.premiumIndex == null ? null : Number(h.premiumIndex.toFixed(3)) },
+      hazards: { wind: h.wind, flood_a_share_of_mapped_land: h.aShare, flood_v_share: h.vShare, seismic: h.seismic, snow: h.snow, iecc_climate_zone: h.climateZone, wildfire: h.wildfire, wildfire_exposed_share: h.wildfireExposedShare, homeowners_premium_index: h.premiumIndex == null ? null : Number(h.premiumIndex.toFixed(3)) },
       unknown,
+      notes: h.notes,
       adu: proto("adu"), middle: proto("middle", 4), midrise: proto("midrise"),
     };
   });

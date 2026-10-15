@@ -28,6 +28,14 @@ None. The tool does not use any pretrained model. (An optional, off-by-default a
 
 The tool needs no API key and no hosted service to run. `make data` downloads public files from the publishers listed in [DATA_PROVENANCE.md](DATA_PROVENANCE.md) (U.S. Census Bureau, FHFA, Federal Reserve Board, U.S. DOT). The model and the app run entirely on the user's machine.
 
+# FEMA Data Terms (OpenFEMA and National Risk Index)
+
+This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA (NFIP policies, https://www.fema.gov/api/open/v3/NfipPolicies, v3). This product uses the Federal Emergency Management Agency's National Risk Index dataset API or downloadable datasets but is not endorsed by FEMA (NRI v1.20, county table, bulk download). FEMA's NRI terms say users "agree not to reverse engineer, decompile, or attempt to access or derive the underlying datasets, structures, or information from these datasets" and "will cease using the data and destroy any copy you may have if requested by FEMA"; OpenFEMA's terms ask users not to re-identify individuals or publish facts that could identify them (https://www.fema.gov/about/openfema/terms-conditions). How PERMIT complies (D-055):
+
+- **Fetched at run time, never committed:** raw FEMA files and API pages live only in `data/raw/` (git-ignored). Committed test fixtures hold only county-level aggregates or published county values.
+- **County aggregates only:** NFIP results are published by county × occupancy × flood-zone group, with cells under 10 policies suppressed. Only published NRI county values are used; nothing is backed out.
+- **One-command purge:** `make purge-fema` deletes every cached FEMA file and every table built from one, so a deletion request can be honored at once.
+
 # Dependency Licenses
 
 All dependencies are checked automatically by `make rules-check` (R2) against an allowlist of permissive licenses (MIT, Apache-2.0, BSD-2/3-Clause, ISC, 0BSD, Python-2.0, Zlib). The SBOM is the source of truth; CI produces CycloneDX SBOMs on every push.
@@ -36,7 +44,8 @@ All dependencies are checked automatically by `make rules-check` (R2) against an
 | ---------- | ------- | ------------------- | ----- |
 | polars | MIT | runtime (pipeline) | dataframes, Parquet |
 | PyYAML | MIT | runtime (pipeline) | YAML |
-| openpyxl, et_xmlfile | MIT | runtime (pipeline) | reads FHFA's Excel file |
+| openpyxl, et_xmlfile | MIT | runtime (pipeline) | reads FHFA's and Treasury's Excel files |
+| pypdf | BSD-3-Clause | runtime (pipeline, Rules Gate) | reads PNNL's county climate-zone table; R5 reads PDF fixtures |
 | hyparquet | MIT | runtime (model CLI/app) | reads Parquet in JavaScript |
 | yaml | ISC | runtime (model CLI/app) | reads assumption files |
 | pytest, pluggy, iniconfig, pytest-socket | MIT | dev | tests |
