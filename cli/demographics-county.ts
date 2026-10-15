@@ -1,0 +1,129 @@
+/**
+ * County demographics for a state run (D-062).
+ *
+ * What:   For each county: population by age and sex from 2025 to 2040 (cohort-component), households
+ *         by householder age, homes released by older owners per year, and the balance of households
+ *         formed vs homes released vs new homes permitted; plus pyramid data (5-year bands) for the
+ *         state and each county.
+ * Inputs: data/processed/{population_county_age_sex, life_tables_state, projection_inputs_national,
+ *         acs5_households_age}.parquet; assumptions/demographics.yaml (via the run's draws).
+ * Draws:  the projection runs on DEMO_DRAWS draws (it is the costly part); result arrays are reused
+ *         cyclically across the main run's draws (draw d uses demographic draw d mod DEMO_DRAWS).
+ */
+
+import { asyncBufferFromFile, parquetReadObjects } from "hyparquet";
+import { AGES, households as householdsOf, project, releases, residualMigration, type AgeBand, type CohortInputs, type Draws, type Population } from "../model/index.ts";
+import { get } from "../model/index.ts";
+
+export const DEMO_DRAWS = 500;
+export const BASE_YEAR = 2025;
+export const END_YEAR = 2040;
+
+async function read<T>(dir: string, table: string, columns: string[]): Promise<T[]> {
+  return (await parquetReadObjects({ file: await asyncBufferFromFile(`${dir}/${table}.parquet`), columns })) as unknown as T[];
+}
+
+// Householder age bands of ACS B25007 (owner and renter), matched to single years of age.
+const BANDS: Record<string, AgeBand> = {
+  "15_24": { from: 15, to: 24 }, "25_34": { from: 25, to: 34 }, "35_44": { from: 35, to: 44 }, "45_54": { from: 45, to: 54 },
+  "55_59": { from: 55, to: 59 }, "60_64": { from: 60, to: 64 }, "65_74": { from: 65, to: 74 }, "75_84": { from: 75, to: 84 }, "85_plus": { from: 85, to: 85 },
+};
+
+const sum = (p: Population, b: AgeBand) => { let t = 0; for (let a = b.from; a <= Math.min(b.to, AGES - 1); a++) t += p.male[a]! + p.female[a]!; return t; };
+const total = (p: Population) => sum(p, { from: 0, to: AGES - 1 });
+
+export interface CountyDemographics {
+  geoid: string;
+  /** Households per year 2025..2040, per demographic draw: [year][draw] */
+  households: Float64Array[];
+  /** Homes released by older owners reaching the market, per year, per demographic draw. */
+  releases: Float64Array[];
+  population: Float64Array[];
+  /** Central-path population by 5-year age band and sex for pyramid years. */
+  pyramid: Record<number, { band: string; male: number; female: number }[]>;
+}
+
+export async function countyDemographics(dir: string, stateFips: string, geoids: string[], p: Draws): Promise<{ counties: CountyDemographics[]; missing: string[] }> {
+  const missing: string[] = [];
+  const pop = (await read<{ geoid: string; year: number; age: number; sex: string; population: unknown }>(dir, "population_county_age_sex", ["geoid", "year", "age", "sex", "population"]))
+    .filter((r) => r.geoid.startsWith(stateFips) && (Number(r.year) === 2020 || Number(r.year) === BASE_YEAR));
+  const life = (await read<{ state_fips: string; sex: string; age: number; qx: number }>(dir, "life_tables_state", ["state_fips", "sex", "age", "qx"]))
+    .filter((r) => r.state_fips === stateFips || r.state_fips === "00");
+  const proj = (await read<{ series: string; scenario: string; year: number; age: number; sex: string; value: number }>(dir, "projection_inputs_national", ["series", "scenario", "year", "age", "sex", "value"]))
+    .filter((r) => r.series === "fertility_rate" && Number(r.year) === BASE_YEAR);
+  const hh = (await read<{ geoid: string; sumlev: string; label: string; estimate: number | null }>(dir, "acs5_households_age", ["geoid", "sumlev", "label", "estimate"]))
+    .filter((r) => r.sumlev === "050" && r.geoid.slice(-5).startsWith(stateFips));
+
+  const qx = (sex: "M" | "F") => {
+    const rows = life.filter((r) => r.sex === sex && r.state_fips === stateFips);
+    const use = rows.length ? rows : life.filter((r) => r.sex === sex && r.state_fips === "00");
+    const out = new Float64Array(AGES);
+    for (let a = 0; a < AGES; a++) {
+      if (a < AGES - 1) out[a] = use.find((r) => Number(r.age) === a)?.qx ?? 0;
+      else { // 85+: average of single-year death rates 85–100 weighted roughly by survivors
+        const tail = use.filter((r) => Number(r.age) >= 85).sort((x, y) => Number(x.age) - Number(y.age));
+        out[a] = tail.length ? tail.slice(0, 8).reduce((s, r) => s + r.qx, 0) / Math.min(8, tail.length) : 0.15;
+      }
+    }
+    return out;
+  };
+  const qxM = qx("M"), qxF = qx("F");
+  const fert = new Float64Array(AGES);
+  for (const r of proj) if (Number(r.age) < AGES) fert[Number(r.age)] = r.value;
+
+  const vec = (g: string, y: number, sex: string) => {
+    const v = new Float64Array(AGES);
+    for (const r of pop) if (r.geoid === g && Number(r.year) === y && r.sex === sex) v[Number(r.age)] = Number(r.population ?? 0);
+    return v;
+  };
+  const mig = get(p, "dg_migration_factor"), fer = get(p, "dg_fertility_factor"), mort = get(p, "dg_mortality_improvement");
+  const rel = { "65_74": get(p, "dg_release_rate_65_74"), "75_84": get(p, "dg_release_rate_75_84"), "85_plus": get(p, "dg_release_rate_85_plus") };
+  const toMarket = get(p, "dg_share_released_to_market");
+  const years = END_YEAR - BASE_YEAR;
+
+  const counties: CountyDemographics[] = [];
+  for (const g of geoids) {
+    const base: Population = { male: vec(g, BASE_YEAR, "M"), female: vec(g, BASE_YEAR, "F") };
+    const start: Population = { male: vec(g, 2020, "M"), female: vec(g, 2020, "F") };
+    if (total(base) === 0) { missing.push(g); continue; }
+    // Headship by householder age band (owner + renter) and owner headship for the release bands.
+    const lab = (l: string) => hh.find((r) => r.geoid.endsWith(g) && r.label === l)?.estimate ?? 0;
+    const headship = Object.entries(BANDS).map(([k, band]) => ({ band, rate: sum(base, band) > 0 ? (lab(`owner_${k}`) + lab(`renter_${k}`)) / sum(base, band) : 0 }));
+    const ownerHead = Object.fromEntries(["65_74", "75_84", "85_plus"].map((k) => [k, sum(base, BANDS[k]!) > 0 ? lab(`owner_${k}`) / sum(base, BANDS[k]!) : 0]));
+    // County fertility: children 0–4 per woman 15–49 relative to what the national schedule implies.
+    const kids = sum(base, { from: 0, to: 4 });
+    let expected = 0; for (let a = 15; a <= 49; a++) expected += base.female[a]! * fert[a]! * 5;
+    const inputs: CohortInputs = {
+      base, qxMale: qxM, qxFemale: qxF, fertility: fert, fertilityScale: expected > 0 ? Math.min(2, Math.max(0.4, kids / expected)) : 1,
+      migrationMale: residualMigration(start.male, base.male, qxM, BASE_YEAR - 2020),
+      migrationFemale: residualMigration(start.female, base.female, qxF, BASE_YEAR - 2020),
+    };
+    const out: CountyDemographics = {
+      geoid: g, households: Array.from({ length: years + 1 }, () => new Float64Array(DEMO_DRAWS)),
+      releases: Array.from({ length: years + 1 }, () => new Float64Array(DEMO_DRAWS)),
+      population: Array.from({ length: years + 1 }, () => new Float64Array(DEMO_DRAWS)), pyramid: {},
+    };
+    for (let d = 0; d < DEMO_DRAWS; d++) {
+      const path = project(inputs, { migrationFactor: mig[d]!, fertilityFactor: fer[d]!, mortalityImprovement: mort[d]! }, years);
+      const rates = { "65_74": rel["65_74"][d]!, "75_84": rel["75_84"][d]!, "85_plus": rel["85_plus"][d]! };
+      path.forEach((pp, y) => {
+        out.population[y]![d] = total(pp);
+        out.households[y]![d] = householdsOf(pp, headship);
+        out.releases[y]![d] = releases(pp, ownerHead, rates, toMarket[d]!);
+      });
+    }
+    // Central path for pyramids (all factors at their central values).
+    const median = (a: Float64Array) => Float64Array.from(a).sort()[Math.floor(a.length / 2)]!;
+    const central = project(inputs, { migrationFactor: median(mig), fertilityFactor: median(fer), mortalityImprovement: median(mort) }, years);
+    for (const y of [2025, 2030, 2035, 2040]) {
+      const pp = central[y - BASE_YEAR]!;
+      out.pyramid[y] = Array.from({ length: 18 }, (_, i) => {
+        const b = { from: i * 5, to: i === 17 ? 85 : i * 5 + 4 };
+        let m = 0, f = 0; for (let a = b.from; a <= Math.min(b.to, AGES - 1); a++) { m += pp.male[a]!; f += pp.female[a]!; }
+        return { band: i === 17 ? "85+" : `${b.from}–${b.to}`, male: Math.round(m), female: Math.round(f) };
+      });
+    }
+    counties.push(out);
+  }
+  return { counties, missing };
+}

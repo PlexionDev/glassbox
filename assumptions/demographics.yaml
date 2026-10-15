@@ -1,0 +1,93 @@
+version: demographics-v1
+# Demographics: population to 2040, households, releases by older owners, county balance (D-062).
+parameters:
+  - id: dg_release_rate_65_74
+    label: "Homes released per year by owners aged 65–74 (death, move to care, move to renting or another region), as a share of those owners"
+    value: 0.025
+    distribution: { type: triangular, min: 0.02, mode: 0.025, max: 0.035 }
+    units: share per year
+    source: "Glassbox estimate from ACS 2020–2024 mobility by age (B07001), CDC/NCHS life tables (U.S. 2024 qx 1.3–2.8% at 65–75), and Engelhardt for MBA (2022) release counts"
+    citation: >-
+      Movers in the past year: 5.8% at 65–69, 5.3% at 70–74 (ACS B07001, all tenures); 2.9% of householders 65+ moved (CPS 2023). Engelhardt (2022): owners 50+ released ≈1.1M homes through deaths, 1.5M through sales into another owned home and 2.26M through moves to renting in 2019.
+    rationale: >-
+      Applied to owner households 65–74; the national total (≈1.2M homes a year across the bands) is consistent with published estimates.
+    evidence: derived
+    last_reviewed: 2026-10-15
+
+  - id: dg_release_rate_75_84
+    label: "Homes released per year by owners aged 75–84, as a share of those owners"
+    value: 0.05
+    distribution: { type: triangular, min: 0.04, mode: 0.05, max: 0.065 }
+    units: share per year
+    source: "Glassbox estimate from ACS B07001, CDC/NCHS life tables (qx 2.8–7.8% at 75–85) and Fannie Mae owner-retention research (Myers)"
+    citation: >-
+      Two-thirds to three-quarters of owners kept owning from 65–74 to 75–84 over a decade (Fannie Mae/Myers, summary).
+    rationale: >-
+      Applied to owner households 75–84.
+    evidence: derived
+    last_reviewed: 2026-10-15
+
+  - id: dg_release_rate_85_plus
+    label: "Homes released per year by owners aged 85 and over, as a share of those owners"
+    value: 0.12
+    distribution: { type: triangular, min: 0.1, mode: 0.12, max: 0.15 }
+    units: share per year
+    source: "Glassbox estimate from CDC/NCHS life tables (U.S. 2024 qx 7.8% at 85, 13.8% at 90) and Fannie Mae/Myers retention"
+    citation: >-
+      About 30% of owners 75+ were still owners 10 years later at 85+ (Fannie Mae/Myers, summary); death rates alone release 8–14% a year at 85–90.
+    rationale: >-
+      Applied to owner households 85+.
+    evidence: derived
+    last_reviewed: 2026-10-15
+
+  - id: dg_share_released_to_market
+    label: "Share of released homes that reach the market (sold or rented to a new household)"
+    value: 0.7
+    distribution: { type: triangular, min: 0.55, mode: 0.7, max: 0.85 }
+    units: share
+    source: "Engelhardt for MBA (2022); Glassbox judgment for the range"
+    citation: >-
+      About 60% of homes released through deaths are sold and 40% are bequeathed (some heirs move in or keep them vacant); sales into another owned home and moves to renting put most other releases on the market.
+    rationale: >-
+      Released homes that heirs keep, leave vacant or demolish do not house a new household.
+    evidence: derived
+    last_reviewed: 2026-10-15
+
+  - id: dg_migration_factor
+    label: "Future net migration relative to each county's 2020–2025 pace"
+    value: 1.0
+    distribution: { type: triangular, min: 0.5, mode: 1.0, max: 1.3 }
+    units: multiplier
+    source: "Modeling judgment; Census 2023 national projections (low / main / high immigration scenarios)"
+    citation: >-
+      Census's own projections run low- and high-immigration scenarios around the main series; county migration in 2020–2025 included pandemic-era moves that may not continue.
+    rationale: >-
+      Scales each county's observed age-specific net migration rates.
+    evidence: judgment
+    last_reviewed: 2026-10-15
+
+  - id: dg_fertility_factor
+    label: "Future fertility relative to the county's recent level"
+    value: 1.0
+    distribution: { type: triangular, min: 0.9, mode: 1.0, max: 1.05 }
+    units: multiplier
+    source: "Census 2023 national projections (fertility schedule np2023_a1); modeling judgment"
+    citation: >-
+      U.S. total fertility has declined steadily; the projections assume a slow change.
+    rationale: >-
+      Scales the county-calibrated fertility schedule.
+    evidence: judgment
+    last_reviewed: 2026-10-15
+
+  - id: dg_mortality_improvement
+    label: "Annual decline in death rates at every age"
+    value: 0.008
+    distribution: { type: triangular, min: 0.004, mode: 0.008, max: 0.012 }
+    units: share per year
+    source: "Census 2023 national projections (death rates np2023_a2, 2023–2045); Glassbox calculation"
+    citation: >-
+      The national projections' death rates decline by roughly 0.5–1% a year at older ages over 2025–2045 (to be recomputed from the table at each refresh).
+    rationale: >-
+      Applied to the state life table's death rates by years from the base year.
+    evidence: derived
+    last_reviewed: 2026-10-15
