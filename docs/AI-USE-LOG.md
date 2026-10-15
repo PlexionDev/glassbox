@@ -54,3 +54,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-15 | Claude Code / Claude Opus 5.5 | Rename to Glassbox (D-058): repo-wide sweep with deliberate exclusions, package names, env vars, User-Agent, tagline; R19 former-name check (case-sensitive) with test | Full Python/TS suites and Rules Gate pass |
 | 2026-10-15 | Claude Code / Claude Opus 5.5 | Phase plan: market-signals layer and panel (CLAUDE.md §8) | Text only |
 | 2026-10-15 | Claude Code / Claude Opus 5.5 | README rewritten as an AEA/SSDE replication-package README with glassbox.org; D-059 (domain), D-060 (economist conventions), D-051/D-057 updates; adopted-method hide-one uptake test; plan entries | Rules Gate; numbers checked against validation files |
+| 2026-10-15 | Claude Code / Claude Opus 5.5 | glassbox.org added to package metadata (D-059) | Lockfiles regenerated |

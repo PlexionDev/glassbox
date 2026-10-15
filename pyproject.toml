@@ -12,6 +12,9 @@ dependencies = [
     "pypdf>=6.0",
 ]
 
+[project.urls]
+Homepage = "https://glassbox.org"
+
 [dependency-groups]
 dev = [
     "pytest>=8.4",
