@@ -65,3 +65,6 @@
 - CZONE_CODE is the harmonized class; DENSITY + MIN_LOT_SF give capacity.
 - Municipal parcels follow RI Digital Parcel Standard names (MuniUseCode, StateUse, NumUnits).
 _Checked: 2026-10-15 by northeast (metadata only)_
+
+## Outcome data caveat
+Census BPS undercounts Rhode Island permits by roughly a third to a half (2023–2025), unevenly by town; see `../ledger.md` (outcome-data quality notes) and docs/DECISIONS.md D-037. New Hampshire is the flagged fallback demo state.
