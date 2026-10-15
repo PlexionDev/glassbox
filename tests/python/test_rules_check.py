@@ -153,3 +153,10 @@ def test_r19_flags_former_product_name_but_not_building_permits():
     assert v19("README.md", f"{old} estimates homes")
     assert v19("README.md", "Policy Evaluation and Residential " + "Market Impact Tool")
     assert v19("README.md", "Census building permits; field PERMIT_ID; Building Permits Survey") == []
+
+
+def test_r5_reads_gzip_fixtures(monkeypatch):
+    import gzip
+    at = "@"
+    monkeypatch.setattr(rules_check, "file_bytes", lambda p: gzip.compress(f"a,b\nx{at}gmail.com,1\n".encode()))
+    assert "gmail.com" in rules_check.gzip_text("data/sample/x/y.csv.gz")

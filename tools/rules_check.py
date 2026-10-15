@@ -310,6 +310,15 @@ def zip_text(path: str) -> str | None:
     return "\n".join(parts)
 
 
+def gzip_text(path: str) -> str | None:
+    """Text of a gzipped fixture (for R5); None if it is not text."""
+    import gzip
+    try:
+        return gzip.decompress(file_bytes(path)).decode("utf-8-sig")
+    except (UnicodeDecodeError, OSError):
+        return None
+
+
 def pdf_text(path: str) -> str:
     """Extracted text of every page of a PDF fixture (for R5)."""
     import io
@@ -333,6 +342,8 @@ def r5_pii(files: list[str]) -> Result:
             text = zip_text(f)
         if text is None and f.startswith(fixture_dir) and suffix(f) == ".pdf":
             text = pdf_text(f)
+        if text is None and f.startswith(fixture_dir) and suffix(f) == ".gz":
+            text = gzip_text(f)
         if text is None:
             if f.startswith(fixture_dir):
                 r.fail(f"{f}: binary fixture R5 cannot inspect — use a text format or teach R5 to read it")

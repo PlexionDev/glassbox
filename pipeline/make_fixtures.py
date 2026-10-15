@@ -279,6 +279,68 @@ def usfs_wildfire() -> None:
     print(f"{out.relative_to(ROOT)}  {out.stat().st_size:,} bytes ({len(rows)} rows)")
 
 
+def acs_households() -> None:
+    # PA and NH rows (state, counties, legislative districts and county parts) from the four tables, original format.
+    prefixes = ("0500000US", "0400000US", "610U900US", "620L900US", "612U900US", "622L900US")
+    for f in sorted((RAW / "census_acs5_households").glob("acsdt5y*.dat")):
+        with f.open(encoding="utf-8") as src:
+            keep = [src.readline()] + [ln for ln in src if ln.startswith(prefixes) and ln[9:11] in ("42", "33")]
+        write(OUT / "census_acs5_households" / f.name, "".join(keep))
+
+
+def pums_crosstab() -> None:
+    # The aggregated county cross-tab only (PA and NH); no PUMS records are committed.
+    import polars as pl
+    from adapters.national import census_pums_mismatch as pums
+    src = {"fetch": {"vintage": 2024, "states": ["pa", "nh"]}}
+    df = pums.aggregate(RAW / "census_pums_bedrooms", src).sort("geoid", "tenure", "age_band", "bedrooms", "persons")
+    dest = OUT / "census_pums_bedrooms" / pums.CROSSTAB
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    df.write_csv(dest)
+    print(f"{dest.relative_to(ROOT)}  {dest.stat().st_size:,} bytes")
+
+
+def popest_county() -> None:
+    # PA, NH, CA county rows for July 1 2020 and July 1 2025 (YEAR codes 2 and 7), gzipped (the plain CSV is ~1.4 MB).
+    import gzip
+    src = RAW / "census_popest_county/cc-est2025-syasex.csv"
+    dest = OUT / "census_popest_county/cc-est2025-syasex-extract.csv.gz"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with src.open(encoding="utf-8-sig", newline="") as f, gzip.open(dest, "wt", encoding="utf-8", newline="") as out:
+        r, w = csv.reader(f), csv.writer(out, lineterminator="\n")
+        w.writerow(next(r))
+        w.writerows(row for row in r if row and row[1] in ("42", "33", "06") and row[5] in ("2", "7"))
+    print(f"{dest.relative_to(ROOT)}  {dest.stat().st_size:,} bytes")
+
+
+def popproj_national() -> None:
+    # Same raw files, all-groups rows for 2025-2030 only (population in 3 scenarios; fertility, death and survival components).
+    for f in sorted((RAW / "census_popproj_national").glob("np2023_*.csv")):
+        rows = list(csv.reader(f.open(encoding="utf-8")))
+        h = rows[0]
+        col = {c: i for i, c in enumerate(h)}
+        def keep(r):
+            if not 2025 <= int(r[col["YEAR"]]) <= 2030:
+                return False
+            if "ORIGIN" in col:
+                return r[col["ORIGIN"]] == "0" and r[col["RACE"]] == "0"
+            return r[col["GROUP"]] == "0" and r[col.get("NATIVITY", col["GROUP"])] == "0"
+        buf = io.StringIO()
+        w = csv.writer(buf, lineterminator="\n")
+        w.writerow(h)
+        w.writerows(r for r in rows[1:] if keep(r))
+        write(OUT / "census_popproj_national" / f.name, buf.getvalue())
+
+
+def nchs_life_tables() -> None:
+    # Pennsylvania, New Hampshire and the U.S. workbooks, copied as published (~20 KB each).
+    for name in [f"{st}{i}.xlsx" for st in ("PA", "NH") for i in (1, 2, 3)] + [f"Table0{i}.xlsx" for i in (1, 2, 3)]:
+        dest = OUT / "nchs_state_life_tables" / name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes((RAW / "nchs_state_life_tables" / name).read_bytes())
+        print(f"{dest.relative_to(ROOT)}  {dest.stat().st_size:,} bytes")
+
+
 def tracts() -> None:
     import zipfile
     src = RAW / "census_tract_housing"
@@ -299,5 +361,5 @@ def tracts() -> None:
 
 
 if __name__ == "__main__":
-    for step in (bps, acs, fhfa, h15, ntd, bls, gazetteer, qcew, rail_stops, tracts, hcd, county_shapes, pnnl_climate_zones, hud_zones, nri, nfip, fio_homeowners, fema_flood, usgs_seismic, usfs_wildfire):
+    for step in (bps, acs, fhfa, h15, ntd, bls, gazetteer, qcew, rail_stops, tracts, hcd, county_shapes, pnnl_climate_zones, hud_zones, nri, nfip, fio_homeowners, fema_flood, usgs_seismic, usfs_wildfire, acs_households, pums_crosstab, popest_county, popproj_national, nchs_life_tables):
         step()

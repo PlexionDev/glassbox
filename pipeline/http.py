@@ -15,6 +15,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import ssl
 import time
 import http.client
 import urllib.error
@@ -42,6 +43,21 @@ def sha256_of(path: Path) -> str:
     return h.hexdigest()
 
 
+# Certificate bundles tried, in order, when the default store cannot verify a server (e.g. macOS lacking a
+# newer root for ftp.cdc.gov). Verification always stays on; only the set of trusted roots differs.
+_CA_BUNDLES = ("/opt/homebrew/etc/openssl@3/cert.pem", "/usr/local/etc/openssl@3/cert.pem", "/etc/ssl/certs/ca-certificates.crt", "/etc/pki/tls/certs/ca-bundle.crt")
+
+
+_ssl_failed: dict[str, bool] = {}
+
+
+def _ssl_context() -> ssl.SSLContext | None:
+    for path in _CA_BUNDLES:
+        if os.path.exists(path):
+            return ssl.create_default_context(cafile=path)
+    return None
+
+
 def download(url: str, dest: Path, retries: int = 4, timeout_s: int = 120, post_json: dict | None = None) -> dict:
     """Download `url` to `dest` (POSTing `post_json` if given). Returns {"url", "bytes", "sha256"}."""
     host = urlparse(url).netloc
@@ -58,8 +74,9 @@ def download(url: str, dest: Path, retries: int = 4, timeout_s: int = 120, post_
             headers["Content-Type"] = "application/json"
             body = json.dumps(post_json).encode()
         req = urllib.request.Request(url, data=body, headers=headers)
+        context = _ssl_context() if attempt > 0 and _ssl_failed.get(host) else None
         try:
-            with urllib.request.urlopen(req, timeout=timeout_s) as resp, tmp.open("wb") as out:
+            with urllib.request.urlopen(req, timeout=timeout_s, context=context) as resp, tmp.open("wb") as out:
                 while chunk := resp.read(1 << 20):
                     out.write(chunk)
             break
@@ -69,6 +86,8 @@ def download(url: str, dest: Path, retries: int = 4, timeout_s: int = 120, post_
                 continue
             raise RuntimeError(f"{url}: HTTP {exc.code}") from exc
         except (urllib.error.URLError, TimeoutError, http.client.IncompleteRead, ConnectionResetError) as exc:
+            if isinstance(getattr(exc, "reason", None), ssl.SSLCertVerificationError):
+                _ssl_failed[host] = True  # retry with another trusted CA bundle (verification stays on)
             if attempt < retries:
                 time.sleep(2 ** attempt * 2)
                 continue

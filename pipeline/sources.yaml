@@ -593,6 +593,139 @@ sources:
       Housing units whose cell centre falls outside every TIGER county polygon would be dropped; none were in
       PA, NH or RI (county totals equal the raster totals to 0.1 housing unit).
 
+  - id: census_acs5_households
+    name: American Community Survey 5-year — age of householder by tenure, household size, bedrooms; population by age (counties, states, state legislative districts)
+    publisher: U.S. Census Bureau
+    adapter: adapters.national.census_acs_households
+    url: https://www2.census.gov/programs-surveys/acs/summary_file/
+    files: "{vintage}/table-based-SF/data/5YRData/acsdt5y{vintage}-{table}.dat"
+    fetch:
+      vintage: 2024
+      tables: [b01001, b25007, b25116, b25042]
+      # states: ["42", "33"]   # optional: state FIPS to keep; default is every state
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "ACS 2020–2024 5-year estimates, table-based Summary File"
+    access_date: 2026-10-15
+    access_method: http_download
+    cleaning: >-
+      Keeps county (050), state (040), state senate and house districts (610, 620)
+      and their county parts (612, 622); reshapes each table to one row per
+      geography and line with a readable label; negative Census annotation
+      codes become null.
+    limitations: >-
+      Survey estimates with sampling error (margins of error kept); five-year
+      pooled data describe 2020–2024. Legislative district boundaries are the
+      2024 districts. Nebraska has no house districts. Estimates for small
+      districts and county parts carry wide margins.
+
+  - id: census_pums_bedrooms
+    name: ACS PUMS 5-year — households by tenure, householder age, bedrooms and household size, allocated to counties
+    publisher: U.S. Census Bureau
+    adapter: adapters.national.census_pums_mismatch
+    url: https://www2.census.gov/programs-surveys/acs/data/pums/
+    files: "{vintage}/5-Year/csv_h{state}.zip + 2020 tract-to-PUMA relationship file + ACS B25003 tract counts"
+    fetch:
+      vintage: 2024
+      states: [pa, nh]      # USPS lowercase; add more to widen coverage (one ~40 MB zip per large state)
+      timeout_s: 600
+      retries: 4
+    table: pums_bedrooms_household_size
+    license: Public domain (U.S. Government work, 17 U.S.C. 105); PUMS protects confidentiality by design, only aggregates are published here
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "ACS 2020–2024 5-year PUMS (housing records); Census 2020 tract-to-PUMA relationship file; ACS 2020–2024 B25003"
+    access_date: 2026-10-15
+    access_method: http_download
+    cleaning: >-
+      Occupied housing units (TYPEHUGQ 1, TEN 1-4, WGTP > 0) are summed by
+      WGTP over PUMA x tenure x householder-age band x bedrooms (0-5+) x
+      household size (1-5+). Each PUMA is divided among its counties by
+      tract-level owner and renter households (B25003). Individual records are
+      never stored.
+    limitations: >-
+      Estimates. A PUMA spanning several counties is divided in proportion to
+      tract households, so differences between those counties inside the PUMA
+      are not captured; PUMS cells are sampled and thin for small groups, and
+      no replicate-weight standard errors are produced. Connecticut is not
+      supported (planning regions versus the relationship file's counties).
+
+  - id: census_popest_county
+    name: Census Population Estimates, Vintage 2025 - county population by single year of age and sex
+    publisher: U.S. Census Bureau, Population Estimates Program
+    adapter: adapters.national.census_popest_county
+    url: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/asrh/
+    files: "cc-est2025-syasex.csv"
+    fetch:
+      timeout_s: 600
+      retries: 4
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "Vintage 2025 (released 2026); July 1 2020 to July 1 2025"
+    access_date: 2026-10-15
+    access_method: http_download
+    cleaning: >-
+      One CSV (about 105 MB). Columns STATE+COUNTY joined to a 5-digit geoid; YEAR
+      codes 2-7 become 2020-2025 (July 1 estimate dates); code 1 (April 1 2020
+      base) dropped; TOT_MALE and TOT_FEMALE unpivoted to a sex column (M/F).
+      Age is 0-84 single years plus 85 meaning 85 and over.
+    limitations: >-
+      Top age is 85+ (no 85-89/90-94/95+ split). Connecticut appears as its 9
+      planning regions (09110-09190), not the 8 legacy counties. Estimates, not
+      counts: small counties carry sampling-free but model-based error.
+    credit: "Source: U.S. Census Bureau, Population Estimates Program, Vintage 2025."
+
+  - id: census_popproj_national
+    name: Census 2023 National Population Projections - population and cohort-component inputs
+    publisher: U.S. Census Bureau, Population Division
+    adapter: adapters.national.census_popproj_national
+    url: https://www2.census.gov/programs-surveys/popproj/datasets/2023/2023-popproj/
+    files: "np2023_d1_mid.csv, np2023_d1_low.csv, np2023_d1_hi.csv, np2023_a1.csv, np2023_a2.csv, np2023_a4.csv"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "2023 National Population Projections (release November 2023), 2023-2045 kept"
+    access_date: 2026-10-15
+    access_method: http_download
+    cleaning: >-
+      Population files (main, low and high immigration) filtered to ORIGIN 0 and
+      RACE 0 (all origins, all races); fertility file to GROUP 0; death-rate and
+      survival files to NATIVITY 0 and GROUP 0. Wide age columns unpivoted to a
+      long table; sex codes 0/1/2 become T/M/F; years 2023-2045 kept.
+    limitations: >-
+      National only: the Census Bureau publishes no state or county projections
+      after 2005. Population YEAR is July 1; rate YEARs are the period ending June
+      30. Rates exist for the main series only. Used for trends (ratio of a future
+      year to the base year), not as local rates.
+    credit: "Source: U.S. Census Bureau, 2023 National Population Projections."
+
+  - id: nchs_state_life_tables
+    name: NCHS U.S. State Life Tables 2022 and U.S. Life Tables 2024
+    publisher: National Center for Health Statistics (CDC)
+    adapter: adapters.national.nchs_life_tables
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/
+    files: "74-12/{ST}{1,2,3}.xlsx (states, 2022); 75-05/Table01-03.xlsx (U.S., 2024)"
+    fetch:
+      timeout_s: 120
+      retries: 4
+    license: Public domain (U.S. Government work; CDC asks for NCHS attribution)
+    license_status: ok
+    terms_url: https://www.cdc.gov/other/agencymaterials.html
+    version: "NVSR 74-12 (state, 2022) and NVSR 75-05 (U.S., 2024)"
+    access_date: 2026-10-15
+    access_method: http_download
+    cleaning: >-
+      156 small workbooks (51 areas x total/male/female, plus 3 U.S. tables); age
+      labels such as 65-66 become age 65, "100 and over" becomes age 100; columns
+      qx, lx and ex kept; state postal code mapped to FIPS ('00' = United States).
+    limitations: >-
+      State tables are 2022 and U.S. tables 2024 (the state set has not been
+      updated to 2024). Single-year qx for small states is noisy at the oldest
+      ages. Age 100 is an open interval (qx = 1 by construction).
+    credit: "Source: National Center for Health Statistics, National Vital Statistics System."
+
   - id: bls_qcew_county
     name: Quarterly Census of Employment and Wages — county annual averages, all industries
     publisher: U.S. Bureau of Labor Statistics
