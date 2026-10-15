@@ -1,0 +1,141 @@
+{
+ "description": "Back-test of homes released by older owners: 2010 \u2192 2020 census (D-062).",
+ "role": "validation states, not used to set any rate",
+ "cohorts": {
+  "55_64_to_65_74": {
+   "counties": 257,
+   "model_share_still_owning": {
+    "central": 0.817,
+    "range": [
+     0.776,
+     0.838
+    ]
+   },
+   "observed_share_median": 0.93,
+   "observed_p10_p90": [
+    0.873,
+    1.236
+   ],
+   "share_of_counties_within_model_range": 0.012,
+   "median_log_error_observed_vs_model": 0.129,
+   "statewide": {
+    "04": 1.168,
+    "12": 1.18,
+    "27": 0.887,
+    "39": 0.905
+   },
+   "by_state": {
+    "04": {
+     "counties": 15,
+     "median_log_error": 0.296,
+     "share_within_range": 0.0
+    },
+    "12": {
+     "counties": 67,
+     "median_log_error": 0.293,
+     "share_within_range": 0.0
+    },
+    "27": {
+     "counties": 87,
+     "median_log_error": 0.114,
+     "share_within_range": 0.023
+    },
+    "39": {
+     "counties": 88,
+     "median_log_error": 0.111,
+     "share_within_range": 0.011
+    }
+   }
+  },
+  "65_74_to_75_84": {
+   "counties": 257,
+   "model_share_still_owning": {
+    "central": 0.682,
+    "range": [
+     0.598,
+     0.737
+    ]
+   },
+   "observed_share_median": 0.733,
+   "observed_p10_p90": [
+    0.665,
+    0.823
+   ],
+   "share_of_counties_within_model_range": 0.514,
+   "median_log_error_observed_vs_model": 0.072,
+   "statewide": {
+    "04": 0.822,
+    "12": 0.831,
+    "27": 0.732,
+    "39": 0.725
+   },
+   "by_state": {
+    "04": {
+     "counties": 15,
+     "median_log_error": 0.108,
+     "share_within_range": 0.4
+    },
+    "12": {
+     "counties": 67,
+     "median_log_error": 0.114,
+     "share_within_range": 0.284
+    },
+    "27": {
+     "counties": 87,
+     "median_log_error": 0.068,
+     "share_within_range": 0.54
+    },
+    "39": {
+     "counties": 88,
+     "median_log_error": 0.051,
+     "share_within_range": 0.682
+    }
+   }
+  },
+  "75_plus_to_85_plus": {
+   "counties": 257,
+   "model_share_still_owning": {
+    "central": 0.297,
+    "range": [
+     0.203,
+     0.393
+    ]
+   },
+   "observed_share_median": 0.292,
+   "observed_p10_p90": [
+    0.254,
+    0.323
+   ],
+   "share_of_counties_within_model_range": 0.996,
+   "median_log_error_observed_vs_model": -0.009,
+   "statewide": {
+    "04": 0.295,
+    "12": 0.302,
+    "27": 0.287,
+    "39": 0.296
+   },
+   "by_state": {
+    "04": {
+     "counties": 15,
+     "median_log_error": -0.002,
+     "share_within_range": 0.933
+    },
+    "12": {
+     "counties": 67,
+     "median_log_error": 0.003,
+     "share_within_range": 1.0
+    },
+    "27": {
+     "counties": 87,
+     "median_log_error": -0.05,
+     "share_within_range": 1.0
+    },
+    "39": {
+     "counties": 88,
+     "median_log_error": 0.007,
+     "share_within_range": 1.0
+    }
+   }
+  }
+ }
+}

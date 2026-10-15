@@ -100,7 +100,7 @@ def _county_rows(z: zipfile.ZipFile, st: str, year: int) -> dict[str, str]:
     else:
         with z.open(f"{st}geo2020.dhc") as f:
             for raw in f:
-                p = raw.decode("utf-8").split("|")
+                p = raw.decode("latin-1").split("|")
                 if p[2] == "050" and p[4] == "00":
                     out[p[7]] = p[8][-5:]  # GEOID "0500000US42003" -> "42003"
     return out

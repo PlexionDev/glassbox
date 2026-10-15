@@ -7,9 +7,13 @@
      "n": 3,
      "median": 2.35
     },
+    "seasonal / second-home market": {
+     "n": 9,
+     "median": 3.91
+    },
     "value gap": {
-     "n": 51,
-     "median": 2.47
+     "n": 42,
+     "median": 2.44
     },
     "zoning": {
      "n": 13,
@@ -21,12 +25,16 @@
   },
   "33": {
    "median_permits_per_1000_households_by_label": {
-    "value gap": {
+    "seasonal / second-home market": {
      "n": 5,
-     "median": 6.37
+     "median": 7.96
+    },
+    "value gap": {
+     "n": 1,
+     "median": 4.81
     },
     "zoning": {
-     "n": 5,
+     "n": 4,
      "median": 5.38
     }
    },
