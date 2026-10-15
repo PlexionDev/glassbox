@@ -58,6 +58,8 @@ export interface CountyContext {
   eligibleLotsDraws?: Float64Array;
   /** Share of those lots zoned single-family-only, per draw (eligibility.ts zoningShare); default 1. */
   sfOnlyShareDraws?: Float64Array;
+  /** Share of those lots of at least ~5,000 sq ft, per draw (eligibility.ts); used relative to the reference place. */
+  roomShareDraws?: Float64Array;
   /** Median gross rent, USD/month (ACS B25064). */
   medianGrossRent: number;
   /** County 1-unit permit valuation per home ÷ the reference (California) value (Census BPS). */
@@ -79,6 +81,19 @@ export interface ReferenceContext {
   costScaler?: number;
   /** Median home value, USD (needed when the prototype buys land). */
   medianValue?: number;
+  /**
+   * Share of the reference place's single-family lots with room (~5,000 sq ft+),
+   * from the same validated model. A county's eligible lots scale by its room
+   * share relative to this, so the borrowed rate stays like-for-like.
+   */
+  roomShare?: number;
+}
+
+/** Eligible lots for draw d: lots × (room share ÷ reference room share), when both are known. */
+function lotsWithRoom(c: CountyContext, ref: ReferenceContext, d: number): number {
+  const lots = c.eligibleLotsDraws?.[d] ?? c.sfDetached;
+  const room = c.roomShareDraws?.[d];
+  return room !== undefined && ref.roomShare ? lots * (room / ref.roomShare) : lots;
 }
 
 export interface ScenarioResult {
@@ -169,7 +184,7 @@ export function runAduBenchmark(args: {
       }
       const inc = adoptionIncrement(
         {
-          eligibleLots: c.eligibleLotsDraws?.[d] ?? c.sfDetached,
+          eligibleLots: lotsWithRoom(c, reference, d),
           pPencil: pencil(d, c.medianGrossRent, c.costScaler),
           matureAnnualUptake: uptake,
           rampYears: rampY[d]!,
@@ -291,7 +306,7 @@ export function runMissingMiddleBenchmark(args: {
       const inc = adoptionIncrement({
         // Missing middle targets lots now restricted to one home: Portland's rate
         // is per single-dwelling-zoned lot, so the base is lots in single-family-only zones.
-        eligibleLots: (c.eligibleLotsDraws?.[d] ?? c.sfDetached) * (c.sfOnlyShareDraws?.[d] ?? 1), pPencil: pCounty, matureAnnualUptake: uptake, rampYears: rampY[d]!,
+        eligibleLots: lotsWithRoom(c, reference, d) * (c.sfOnlyShareDraws?.[d] ?? 1), pPencil: pCounty, matureAnnualUptake: uptake, rampYears: rampY[d]!,
         demandAbsorption: 1, capacityLimiter: 1, substitutionShare: subst[d]!, netNewUnits: u - 1,
       }, years.length);
       for (let h = 0; h < years.length; h++) yd[h]![d] = inc[h]!;

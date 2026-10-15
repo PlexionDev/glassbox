@@ -1,28 +1,41 @@
 /**
- * Eligible lots — single-family detached lots per county, with a confidence label.
+ * Eligible lots — single-family detached lots per county, how many have room
+ * to build, and a confidence label.
  *
- * What:   Per county and draw, the number of single-family detached lots,
- *         expressed on the same basis as ACS single-family detached homes (so
- *         rates borrowed from sibling places, measured per ACS home, apply).
- * Why:    Most counties lack usable parcels; the national method must carry
- *         its tested error (validation/eligible_lots_validation.json, D-042).
- * Method: high   — the county's own parcel count (validation/eligible_lots_truth.json),
- *                  converted to the ACS basis by the validated ratio k.
- *         medium — ACS detached homes × exp(e), e drawn from the leave-one-out
- *                  errors of the validation (the method's real track record).
- *         low    — where attached homes are ≥ 50% of single-unit homes, ACS
- *                  over-reports "detached" (Philadelphia: parcels = 0.43 × ACS),
- *                  so the factor is drawn across that whole range.
+ * What:   Per county and draw: (1) single-family detached lots on the ACS
+ *         basis (so rates borrowed from sibling places, measured per ACS home,
+ *         apply), and (2) the share of those lots of at least ~5,000 sq ft —
+ *         room for a detached ADU or a small 2–6-home building.
+ * Why:    Most counties lack usable parcels; the national estimates must carry
+ *         their tested error (validation/eligible_lots_validation.json, D-042, D-046).
+ * Method: high   — the county's own parcel count, converted to the ACS basis
+ *                  by the validated ratio k.
+ *         medium — rural and suburban counties: ACS detached homes × exp(e), e
+ *                  drawn from that density class's validation errors
+ *                  (leave-one-out on training counties + the held-out test set).
+ *         low    — urban counties (few validation counties, New York City
+ *                  boroughs missed by 30–40%), rowhouse-dominant counties
+ *                  (attached ≥ 50% of single-unit homes) and dense cores
+ *                  (detached < 10% of homes): wide ranges.
+ *         Lot room: logistic model on housing density and the share of homes
+ *         built before 1940, with that class's validation errors added.
  */
 
 import { makeRng, randInt } from "./rng.ts";
 
 export type Confidence = "high" | "medium" | "low";
+export type DensityClass = "rural" | "suburban" | "urban";
 
 export interface EligibilityInput {
   acsDetached: number;
+  /** All homes (ACS B25001). */
+  housingUnits: number;
   /** Attached share of single-unit homes (ACS). */
   attachedShare: number;
+  /** Homes per square mile of land. */
+  density: number;
+  /** Share of homes built before 1940 (ACS B25034). */
+  pre1940: number;
   /** Single-family detached parcels counted from the county's own parcel data, if usable. */
   parcelCount?: number;
 }
@@ -30,34 +43,65 @@ export interface EligibilityInput {
 export interface EligibilitySettings {
   /** Validated ratio of parcels to ACS detached homes in ordinary counties. */
   k: number;
-  /** Leave-one-out log errors from the validation (actual ÷ estimate). */
-  looLogErrors: number[];
+  /** Density-class boundaries, homes per sq mi: rural < suburban < urban. */
+  suburbanFrom: number;
+  urbanFrom: number;
+  /** Validation errors (log of actual ÷ estimate) by density class. */
+  lotErrorsByClass: Record<DensityClass, number[]>;
   attachedDominantThreshold: number;
-  /** Factor range (relative to ordinary counties) for attached-dominant counties. */
-  attachedDominantFactor: { min: number; max: number };
+  denseCoreSfdShare: number;
+  /** Factor range (relative to ordinary counties) for rowhouse-dominant and dense-core counties. */
+  specialCaseFactor: { min: number; max: number };
+  /** Lot-room model: logit(share ≥ ~5,000 sq ft) = b0 + b1·ln(density) + b2·pre1940. */
+  roomCoefficients: [number, number, number];
+  /** Validation errors in share points, by density class. */
+  roomErrorsByClass: Record<DensityClass, number[]>;
 }
 
 export interface EligibleLots {
   draws: Float64Array;
+  /** Share of lots with room (~5,000 sq ft or more), per draw. */
+  roomShare: Float64Array;
   confidence: Confidence;
-  basis: "parcel count" | "national estimate" | "national estimate (rowhouse-dominant)";
+  densityClass: DensityClass;
+  basis: string;
+}
+
+export function densityClass(density: number, s: Pick<EligibilitySettings, "suburbanFrom" | "urbanFrom">): DensityClass {
+  return density >= s.urbanFrom ? "urban" : density >= s.suburbanFrom ? "suburban" : "rural";
+}
+
+/** Central lot-room share from the validated model (no error). */
+export function roomShareCentral(density: number, pre1940: number, b: [number, number, number]): number {
+  const z = b[0] + b[1] * Math.log(Math.max(density, 1e-6)) + b[2] * pre1940;
+  return 1 / (1 + Math.exp(-z));
 }
 
 export function eligibleLots(inp: EligibilityInput, s: EligibilitySettings, draws: number, seed: number): EligibleLots {
-  const out = new Float64Array(draws);
-  if (inp.parcelCount !== undefined && inp.parcelCount >= 0) {
-    out.fill(inp.parcelCount / s.k);
-    return { draws: out, confidence: "high", basis: "parcel count" };
-  }
+  const cls = densityClass(inp.density, s);
   const rng = makeRng(seed);
-  if (inp.attachedShare >= s.attachedDominantThreshold) {
-    const { min, max } = s.attachedDominantFactor;
-    for (let d = 0; d < draws; d++) out[d] = inp.acsDetached * (min + (max - min) * rng());
-    return { draws: out, confidence: "low", basis: "national estimate (rowhouse-dominant)" };
+  const lots = new Float64Array(draws);
+  const room = new Float64Array(draws);
+  const roomCentral = roomShareCentral(inp.density, inp.pre1940, s.roomCoefficients);
+  const roomErrs = s.roomErrorsByClass[cls];
+  for (let d = 0; d < draws; d++) {
+    const e = roomErrs.length ? roomErrs[randInt(rng, roomErrs.length)]! : 0;
+    room[d] = Math.min(1, Math.max(0, roomCentral + e));
   }
-  if (s.looLogErrors.length === 0) throw new Error("eligibility settings need validation errors");
-  for (let d = 0; d < draws; d++) out[d] = inp.acsDetached * Math.exp(s.looLogErrors[randInt(rng, s.looLogErrors.length)]!);
-  return { draws: out, confidence: "medium", basis: "national estimate" };
+  const special = inp.attachedShare >= s.attachedDominantThreshold || inp.acsDetached / Math.max(inp.housingUnits, 1) < s.denseCoreSfdShare;
+  if (inp.parcelCount !== undefined && inp.parcelCount >= 0) {
+    lots.fill(inp.parcelCount / s.k);
+    return { draws: lots, roomShare: room, confidence: special || cls === "urban" ? "medium" : "high", densityClass: cls, basis: "parcel count" };
+  }
+  if (special) {
+    const { min, max } = s.specialCaseFactor;
+    for (let d = 0; d < draws; d++) lots[d] = inp.acsDetached * (min + (max - min) * rng());
+    return { draws: lots, roomShare: room, confidence: "low", densityClass: cls, basis: "national estimate (rowhouse-dominant or dense core)" };
+  }
+  const errs = s.lotErrorsByClass[cls];
+  if (!errs.length) throw new Error(`no validation errors for ${cls} counties`);
+  for (let d = 0; d < draws; d++) lots[d] = inp.acsDetached * Math.exp(errs[randInt(rng, errs.length)]!);
+  return { draws: lots, roomShare: room, confidence: cls === "urban" ? "low" : "medium", densityClass: cls, basis: "national estimate" };
 }
 
 export interface ZoningRow {

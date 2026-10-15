@@ -27,6 +27,7 @@ DEMO_STATES = {"42": "PA", "44": "RI"}
 REF_STATE_FIPS = ("06", "41")
 REF_COUNTY_GEOIDS = ("41051",)
 REF_FROM_YEAR = 2021
+VALIDATION_STATES = ("09", "24", "39", "36", "11", "49")
 H15_FROM = "2000-01-01"
 
 
@@ -48,7 +49,8 @@ def bps() -> None:
 
 def acs() -> None:
     # Connecticut's county-equivalents (planning regions) are validation counties for eligible lots.
-    prefixes = (*(f"0400000US{s}|" for s in DEMO_STATES), *(f"0500000US{s}" for s in (*DEMO_STATES, "09")),
+    # Counties in the eligible-lots truth set (CT, MD, OH, NY, DC, UT) are validation counties.
+    prefixes = (*(f"0400000US{s}|" for s in DEMO_STATES), *(f"0500000US{s}" for s in (*DEMO_STATES, *VALIDATION_STATES)),
                 *(f"0400000US{s}|" for s in REF_STATE_FIPS), *(f"0500000US{g}|" for g in REF_COUNTY_GEOIDS))
     for f in sorted((RAW / "census_acs5_county").glob("*.dat")):
         with f.open(encoding="utf-8") as src:

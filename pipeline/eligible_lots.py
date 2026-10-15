@@ -1,25 +1,30 @@
-"""Eligible-lots estimate for counties without usable parcels, and its validation.
+"""Eligible lots and lot room — estimates for counties without usable parcels, and their validation.
 
-What:   Counties without usable parcel data estimate single-family detached
-        lots as ACS single-family detached homes (B25024) × a ratio k. This
-        script measures k and its error on counties that DO have parcel counts
-        (validation/eligible_lots_truth.json), testing each county with that
-        county left out of the fit, and writes the results that set the
-        uncertainty ranges and confidence labels (validation/eligible_lots_validation.json).
-Why:    Eligible lots are the base of the ADU and missing-middle scenarios; the
-        national method must be tested against real counts before it is used
-        (docs/DECISIONS.md D-042).
-Method: log(parcels / ACS detached) is close to constant in ordinary counties
-        (attached homes < 50% of single-unit homes): k = exp(mean), error = the
-        leave-one-out errors. Where attached homes dominate (rowhouse cities),
-        ACS over-reports "detached" homes (Philadelphia: parcels = 0.43 × ACS),
-        so those counties get a wide range and a low-confidence label.
+What:   Counties without usable parcel data estimate
+          (1) single-family detached lots = ACS single-family detached homes × k, and
+          (2) lot room = the share of those lots of at least ~5,000 sq ft
+              (0.115 acre), enough for a detached ADU or a small 2–6-home
+              building, from county housing density, the share of homes built
+              before 1940 and the attached share of single-unit homes.
+        This script validates both on counties that DO have parcel counts
+        (validation/eligible_lots_truth.json) and writes the full error
+        distribution (validation/eligible_lots_validation.json), which sets
+        each county's range and confidence label in the model (D-042, D-046).
+Design: Counties are classed rural / suburban / urban by housing density.
+        Within each class a fixed quarter of counties (chosen by a hash of
+        the GEOID, not by results) is held out as a TEST set; models are
+        chosen on the TRAINING set by leave-one-out error, then scored once
+        on the test set. Errors are reported per class: typical, 10th/90th
+        percentiles, worst cases and which counties.
+        Rowhouse-dominant counties (attached ≥ 50% of single-unit homes) are
+        reported separately: ACS over-reports "detached" homes there.
 Usage:  uv run python -m pipeline.eligible_lots [--data-dir data]
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -29,68 +34,197 @@ import polars as pl
 ROOT = Path(__file__).resolve().parent.parent
 TRUTH = ROOT / "validation/eligible_lots_truth.json"
 OUT = ROOT / "validation/eligible_lots_validation.json"
-ATTACHED_DOMINANT = 0.5  # attached share of single-unit homes at which ACS "detached" stops being reliable
+ATTACHED_DOMINANT = 0.5
+DENSE_CORE_SFD_SHARE = 0.10  # single-family detached < 10% of all homes (e.g. Manhattan, the Bronx)
+SEASONAL = __import__("re").compile(r"Seasonal 260 excluded \((\d+)\)")
 USABLE_CONFIDENCE = {"high", "medium"}
+DENSITY_CLASSES = [("rural", 0.0, 75.0), ("suburban", 75.0, 750.0), ("urban", 750.0, math.inf)]  # homes per sq mi of land
+TEST_SHARE = 4  # every 4th county (by GEOID hash) within a class is held out
+ROOM_ACRES = "lt_0115"  # bin of lots under 0.115 acre (~5,000 sq ft): too small
 
 
-def attached_share(acs_row: dict) -> float:
-    det, att = acs_row["units_1_detached"], acs_row["units_1_attached"]
-    return att / (det + att) if det + att else 0.0
+# --------------------------------------------------------------------------- data
 
 
-def points(truth: list[dict], acs: dict[str, dict], definition: str, include_unchecked_terms: bool = True) -> list[dict]:
+def density_class(density: float) -> str:
+    return next(name for name, lo, hi in DENSITY_CLASSES if lo <= density < hi)
+
+
+def is_test(geoid: str, rank_in_class: int) -> bool:
+    return rank_in_class % TEST_SHARE == TEST_SHARE - 1
+
+
+def load(data_dir: Path) -> list[dict]:
+    truth = json.loads(TRUTH.read_text())["rows"]
+    acs = {r["geoid"]: r for r in pl.read_parquet(data_dir / "processed/acs5_housing.parquet").iter_rows(named=True)}
+    land = {r["geoid"]: r for r in pl.read_parquet(data_dir / "processed/county_land_area.parquet").iter_rows(named=True)}
     pts = []
     for t in truth:
-        if t["truth_definition"] != definition or t["sf_parcels"] is None or t["confidence"] not in USABLE_CONFIDENCE:
+        if t["truth_definition"] != "single_family_detached" or t["sf_parcels"] is None or t["confidence"] not in USABLE_CONFIDENCE:
             continue
-        if t["terms"] == "restricted" or (not include_unchecked_terms and t["terms"].startswith("county server")):
+        if t["terms"] == "restricted":
             continue
-        a = acs.get(t["geoid"])
-        if a is None:
+        a, g = acs.get(t["geoid"]), land.get(t["geoid"])
+        if a is None or g is None or not a["units_1_detached"]:
             continue
-        base = a["units_1_detached"] if definition == "single_family_detached" else a["units_1_detached"] + a["units_1_attached"]
-        pts.append({"geoid": t["geoid"], "county": t["county"], "log_ratio": math.log(t["sf_parcels"] / base),
-                    "attached_share": attached_share(a), "parcels": t["sf_parcels"], "acs": base})
-    return pts
+        det, att = a["units_1_detached"], a["units_1_attached"]
+        sf = t["sf_parcels"]
+        # New York's counts left out seasonal homes (class 260); ACS counts them,
+        # so they are added back to compare like with like.
+        m = SEASONAL.search(t["notes"] or "")
+        if t["state"] == "NY" and m:
+            sf += int(m.group(1))
+        density = a["housing_units"] / g["land_sqmi"]
+        bins = t["lot_bins_acres"]
+        known = sum(v for k, v in bins.items() if k != "missing") if bins else 0
+        pts.append({
+            "geoid": t["geoid"], "county": t["county"], "state": t["state"], "terms": t["terms"],
+            "log_ratio": math.log(sf / det),
+            "sfd_share": det / a["housing_units"],
+            "attached_share": att / (det + att),
+            "log_density": math.log(density), "density": density, "class": density_class(density),
+            "pre1940": a["built_1939_earlier"] / a["year_built_total"],
+            # Lot room is measured only where acreage covers most single-family parcels.
+            "room_share": (1 - bins[ROOM_ACRES] / known) if bins and known >= 0.8 * t["sf_parcels"] else None,
+        })
+    pts.sort(key=lambda p: hashlib.sha1(p["geoid"].encode()).hexdigest())
+    rank: dict[str, int] = {}
+    for p in pts:
+        cls = ("rowhouse" if p["attached_share"] >= ATTACHED_DOMINANT
+               else "dense_core" if p["sfd_share"] < DENSE_CORE_SFD_SHARE else p["class"])
+        p["group"] = cls
+        p["split"] = "test" if is_test(p["geoid"], rank.get(cls, 0)) else "train"
+        rank[cls] = rank.get(cls, 0) + 1
+    return sorted(pts, key=lambda p: p["geoid"])
 
 
-def loo(pts: list[dict]) -> dict:
-    """Constant-ratio model tested with each county left out."""
-    errors = []
-    for i, p in enumerate(pts):
-        rest = [q["log_ratio"] for j, q in enumerate(pts) if j != i]
-        errors.append({"geoid": p["geoid"], "county": p["county"],
-                       "actual_over_estimate": round(math.exp(p["log_ratio"] - sum(rest) / len(rest)), 4)})
-    logs = sorted(math.log(e["actual_over_estimate"]) for e in errors)
-    n = len(logs)
-    q = lambda f: logs[min(n - 1, max(0, round(f * (n - 1))))]
-    mean = sum(p["log_ratio"] for p in pts) / n
+# --------------------------------------------------------------------------- tiny least squares
+
+
+def ols(xs: list[list[float]], ys: list[float]) -> list[float]:
+    """Least squares with an intercept, by the normal equations (few predictors, standard library only)."""
+    X = [[1.0, *x] for x in xs]
+    k = len(X[0])
+    A = [[sum(r[i] * r[j] for r in X) for j in range(k)] for i in range(k)]
+    b = [sum(r[i] * y for r, y in zip(X, ys)) for i in range(k)]
+    for c in range(k):  # Gauss–Jordan elimination with partial pivoting
+        p = max(range(c, k), key=lambda r: abs(A[r][c]))
+        A[c], A[p], b[c], b[p] = A[p], A[c], b[p], b[c]
+        for r in range(k):
+            if r != c and A[c][c]:
+                f = A[r][c] / A[c][c]
+                A[r] = [x - f * y for x, y in zip(A[r], A[c])]
+                b[r] -= f * b[c]
+    return [b[i] / A[i][i] for i in range(k)]
+
+
+def predict(beta: list[float], x: list[float]) -> float:
+    return beta[0] + sum(bi * xi for bi, xi in zip(beta[1:], x))
+
+
+# --------------------------------------------------------------------------- models
+
+LOT_MODELS = {
+    "constant": lambda p: [],
+    "density_class": lambda p: [1.0 if p["class"] == "suburban" else 0.0, 1.0 if p["class"] == "urban" else 0.0],
+    "log_density": lambda p: [p["log_density"]],
+    "log_density_attached_pre1940": lambda p: [p["log_density"], p["attached_share"], p["pre1940"]],
+}
+logit = lambda s: math.log(max(1e-4, min(1 - 1e-4, s)) / (1 - max(1e-4, min(1 - 1e-4, s))))
+expit = lambda z: 1 / (1 + math.exp(-z))
+ROOM_MODELS = {
+    "log_density": lambda p: [p["log_density"]],
+    "log_density_pre1940": lambda p: [p["log_density"], p["pre1940"]],
+    "log_density_attached_pre1940": lambda p: [p["log_density"], p["attached_share"], p["pre1940"]],
+}
+
+
+def errors_for(pts: list[dict], feats, y, train: list[dict], err, loo: bool) -> list[dict]:
+    out = []
+    for p in pts:
+        fit_on = [q for q in train if q["geoid"] != p["geoid"]] if loo else train
+        beta = ols([feats(q) for q in fit_on], [y(q) for q in fit_on])
+        out.append({"geoid": p["geoid"], "county": p["county"], "state": p["state"], "class": p["class"], "error": err(p, predict(beta, feats(p)))})
+    return out
+
+
+def summary(errs: list[dict], key: str) -> dict:
+    if not errs:
+        return {"n": 0}
+    xs = sorted(e[key] for e in errs)
+    n = len(xs)
+    q = lambda f: xs[min(n - 1, max(0, round(f * (n - 1))))]
+    worst = sorted(errs, key=lambda e: -abs(e[key]))[:3]
     return {
         "n": n,
-        "k": round(math.exp(mean), 4),
-        "log_k_mean": round(mean, 4),
-        "loo_rmse_log": round(math.sqrt(sum(x * x for x in logs) / n), 4),
-        "loo_p10_log": round(q(0.1), 4),
-        "loo_p90_log": round(q(0.9), 4),
-        "loo_max_abs_log": round(max(abs(x) for x in logs), 4),
-        "counties": errors,
+        "typical_abs": round(sorted(abs(x) for x in xs)[n // 2], 4),
+        "rmse": round(math.sqrt(sum(x * x for x in xs) / n), 4),
+        "p10": round(q(0.1), 4), "p90": round(q(0.9), 4),
+        "worst": [{"county": f"{w['county']}, {w['state']}", "class": w["class"], key: round(w[key], 4)} for w in worst],
     }
 
 
+def by_class(errs: list[dict], key: str) -> dict:
+    return {"all": summary(errs, key), **{c: summary([e for e in errs if e["class"] == c], key) for c, _, _ in DENSITY_CLASSES}}
+
+
 def validate(data_dir: Path) -> dict:
-    truth = json.loads(TRUTH.read_text())["rows"]
-    acs = {r["geoid"]: r for r in pl.read_parquet(data_dir / "processed/acs5_housing.parquet").iter_rows(named=True)}
-    det = points(truth, acs, "single_family_detached")
-    ordinary = [p for p in det if p["attached_share"] < ATTACHED_DOMINANT]
-    dominant = [p for p in det if p["attached_share"] >= ATTACHED_DOMINANT]
+    pts = load(data_dir)
+    ordinary = [p for p in pts if p["group"] not in ("rowhouse", "dense_core")]
+    train = [p for p in ordinary if p["split"] == "train"]
+    test = [p for p in ordinary if p["split"] == "test"]
+
+    # (1) lot counts: error = log(actual / estimate)
+    lot_err = lambda p, pred: p["log_ratio"] - pred
+    lot_y = lambda p: p["log_ratio"]
+    choice = {name: summary(errors_for(train, f, lot_y, train, lot_err, True), "error")["rmse"] for name, f in LOT_MODELS.items()}
+    best = min(choice, key=choice.get)
+    beta = ols([LOT_MODELS[best](q) for q in train], [lot_y(q) for q in train])
+    lot_train = errors_for(train, LOT_MODELS[best], lot_y, train, lot_err, True)
+    lot_test = errors_for(test, LOT_MODELS[best], lot_y, train, lot_err, False)
+    for e in lot_train + lot_test:
+        e["ratio_actual_over_estimate"] = round(math.exp(e["error"]), 4)
+
+    # (2) lot room: error in share points
+    room_pts = [p for p in ordinary if p["room_share"] is not None]
+    rtrain = [p for p in room_pts if p["split"] == "train"]
+    rtest = [p for p in room_pts if p["split"] == "test"]
+    room_y = lambda p: logit(p["room_share"])
+    room_err = lambda p, pred: p["room_share"] - expit(pred)
+    rchoice = {name: summary(errors_for(rtrain, f, room_y, rtrain, room_err, True), "error")["rmse"] for name, f in ROOM_MODELS.items()}
+    rbest = min(rchoice, key=rchoice.get)
+    rbeta = ols([ROOM_MODELS[rbest](q) for q in rtrain], [room_y(q) for q in rtrain])
+    room_train = errors_for(rtrain, ROOM_MODELS[rbest], room_y, rtrain, room_err, True)
+    room_test = errors_for(rtest, ROOM_MODELS[rbest], room_y, rtrain, room_err, False)
+
+    rowhouse = [p for p in pts if p["group"] in ("rowhouse", "dense_core")]
     return {
-        "method": "eligible single-family detached lots = ACS B25024 single-family detached homes × k (D-042)",
-        "attached_dominant_threshold": ATTACHED_DOMINANT,
-        "ordinary_counties": loo(ordinary),
-        "ordinary_counties_open_terms_only": loo([p for p in points(truth, acs, "single_family_detached", False) if p["attached_share"] < ATTACHED_DOMINANT]),
-        "attached_dominant_counties": [{"geoid": p["geoid"], "county": p["county"], "attached_share": round(p["attached_share"], 3),
-                                        "parcels_over_acs": round(math.exp(p["log_ratio"]), 3)} for p in dominant],
-        "secondary_single_unit_any": loo(points(truth, acs, "single_unit_any")),
+        "design": "density classes (homes per sq mi of land): rural < 75 ≤ suburban < 750 ≤ urban; a fixed quarter of each class held out as a test set (GEOID hash); models chosen by leave-one-out error on the training set; rowhouse-dominant counties (attached ≥ 50% of single-unit homes) and dense cores (single-family detached < 10% of homes) reported separately; New York seasonal homes (class 260) added back to match ACS",
+        "counts": {"all": len(pts), "train": len(train), "test": len(test), "special_cases": len(rowhouse),
+                   "by_class": {c: {s: sum(1 for p in ordinary if p["class"] == c and p["split"] == s) for s in ("train", "test")} for c, _, _ in DENSITY_CLASSES},
+                   "by_state": {s: sum(1 for p in pts if p["state"] == s) for s in sorted({p["state"] for p in pts})}},
+        "lot_count": {
+            "model_selection_loo_rmse_log": {k: round(v, 4) for k, v in choice.items()},
+            "chosen": best,
+            "coefficients": [round(b, 5) for b in beta],
+            "features": best,
+            "train_leave_one_out": by_class(lot_train, "error"),
+            "test": by_class(lot_test, "error"),
+            "errors": sorted(lot_train + lot_test, key=lambda e: e["geoid"]),
+        },
+        "lot_room": {
+            "definition": "share of single-family detached lots of at least 0.115 acre (~5,000 sq ft)",
+            "n_with_acreage": len(room_pts),
+            "model_selection_loo_rmse_share": {k: round(v, 4) for k, v in rchoice.items()},
+            "chosen": rbest,
+            "coefficients": [round(b, 5) for b in rbeta],
+            "train_leave_one_out": by_class(room_train, "error"),
+            "test": by_class(room_test, "error"),
+            "errors": sorted(room_train + room_test, key=lambda e: e["geoid"]),
+        },
+        "special_cases": [{"geoid": p["geoid"], "county": p["county"], "state": p["state"], "group": p["group"],
+                           "attached_share": round(p["attached_share"], 3), "sfd_share_of_homes": round(p["sfd_share"], 3),
+                               "parcels_over_acs": round(math.exp(p["log_ratio"]), 3)} for p in rowhouse],
     }
 
 
@@ -98,13 +232,19 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data-dir", type=Path, default=ROOT / "data")
     args = ap.parse_args()
-    result = validate(args.data_dir)
-    OUT.write_text(json.dumps(result, indent=1) + "\n")
-    o = result["ordinary_counties"]
-    print(f"Ordinary counties: n={o['n']}, k={o['k']}, leave-one-out error (log) rmse {o['loo_rmse_log']}, "
-          f"80% within [{o['loo_p10_log']}, {o['loo_p90_log']}], worst {o['loo_max_abs_log']}")
-    for d in result["attached_dominant_counties"]:
-        print(f"Attached-dominant: {d['county']} attached share {d['attached_share']}, parcels/ACS {d['parcels_over_acs']}")
+    r = validate(args.data_dir)
+    OUT.write_text(json.dumps(r, indent=1, ensure_ascii=False) + "\n")
+    c = r["counts"]
+    print(f"Counties: {c['all']} ({c['train']} train, {c['test']} test, {c['special_cases']} special cases); by class {c['by_class']}")
+    for part, unit in (("lot_count", "log ratio"), ("lot_room", "share points")):
+        x = r[part]
+        print(f"\n{part}: chosen '{x['chosen']}' (leave-one-out rmse by model: {x['model_selection_loo_rmse_' + ('log' if part == 'lot_count' else 'share')]})")
+        for split in ("train_leave_one_out", "test"):
+            for cls, s in x[split].items():
+                if s.get("n"):
+                    worst = "; ".join(f"{w['county']} {w['error']:+.3f}" for w in s["worst"])
+                    print(f"  {split:20s} {cls:8s} n={s['n']:3d} typical {s['typical_abs']:.3f} p10 {s['p10']:+.3f} p90 {s['p90']:+.3f} | worst: {worst}  ({unit})")
+    print("\nSpecial cases (rowhouse-dominant or dense core):", ", ".join(f"{d['county']} {d['state']} {d['parcels_over_acs']}" for d in r["special_cases"]))
     print(f"Written: {OUT.relative_to(ROOT)}")
     return 0
 

@@ -13,9 +13,10 @@ Every dataset the tool uses. The code license does **not** relicense data — ea
 | House Price Index, county annual (developmental) | Federal Housing Finance Agency — https://www.fhfa.gov/data/hpi | Updated 2026-03-31, through 2025 | 2026-10-14 | Public domain (U.S. Government work) | Public |
 | H.15 Treasury constant-maturity yields (daily → annual) | Federal Reserve Board — Data Download Program | Daily from 1962, refreshed each business day | 2026-10-14 | Public domain; reuse with attribution | Public |
 | BLS PPI — net inputs to new residential construction (all, single-family, multifamily) | U.S. Bureau of Labor Statistics — keyless Public Data API v1 | Monthly from Dec 2014 (= 100), averaged to years | 2026-10-15 | Public domain (U.S. Government work) | Public |
+| Census Gazetteer — county land area | U.S. Census Bureau — 2024 Gazetteer files | 2024 | 2026-10-15 | Public domain (U.S. Government work) | Public |
 | NTD Annual Data — Service (by Agency) | Federal Transit Administration — data.transportation.gov `6y83-7vuw` | Report years 2022–2025 | 2026-10-14 | Public domain (U.S. Government work) | Public |
 
-| Single-family parcel counts for validation (35 PA open counties surveyed; 26 with counts, 2 dropped for restricted service terms; 9 Connecticut planning regions) | County / city parcel and assessment services (PASDA, WPRDC, OpenDataPhilly, county ArcGIS), Connecticut CAMA and Parcel Layer — count-only queries | Queried 2026-10-15 | 2026-10-15 | Counts are facts derived by query; source terms recorded per row (`validation/eligible_lots_truth.json`) | Team-created |
+| Single-family parcel counts and lot-size bins for validation (184 counties in PA, CT, MD, OH, NY, DC, UT; 124 usable; 2 PA counties dropped for restricted service terms) | County / city parcel and assessment services (PASDA, WPRDC, OpenDataPhilly, county ArcGIS), Connecticut CAMA and Parcel Layer — count-only queries | Queried 2026-10-15 | 2026-10-15 | Counts are facts derived by query; source terms recorded per row (`validation/eligible_lots_truth.json`) | Team-created |
 
 # Cleaning and Preparation
 

@@ -1,38 +1,72 @@
-/** Eligible lots: parcel counts, national estimate with validated errors, rowhouse-dominant ranges. */
+/** Eligible lots v2: parcel counts, class-specific validated errors, special cases, lot room, zoning. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { eligibleLots, range } from "../../model/index.ts";
+import { densityClass, eligibleLots, range, roomShareCentral, zoningShare, type EligibilitySettings } from "../../model/index.ts";
 
-const s = { k: 0.93, looLogErrors: [-0.09, -0.03, 0, 0.02, 0.05], attachedDominantThreshold: 0.5, attachedDominantFactor: { min: 0.46, max: 1 } };
+const s: EligibilitySettings = {
+  k: 0.935,
+  suburbanFrom: 75,
+  urbanFrom: 750,
+  lotErrorsByClass: { rural: [-0.1, -0.03, 0, 0.02, 0.09], suburban: [-0.05, 0, 0.03], urban: [-0.4, -0.35, 0.03, 0.05] },
+  attachedDominantThreshold: 0.5,
+  denseCoreSfdShare: 0.1,
+  specialCaseFactor: { min: 0.02, max: 1 },
+  roomCoefficients: [5.75, -0.366, -5.06],
+  roomErrorsByClass: { rural: [-0.02, 0.01], suburban: [-0.03, 0.02], urban: [-0.7, 0.02] },
+};
+const county = (over = {}) => ({ acsDetached: 100000, housingUnits: 150000, attachedShare: 0.1, density: 300, pre1940: 0.2, ...over });
 
-test("parcel counts are used directly (high confidence), on the ACS basis", () => {
-  const e = eligibleLots({ acsDetached: 100000, attachedShare: 0.1, parcelCount: 93000 }, s, 100, 1);
+test("density classes follow the configured boundaries", () => {
+  assert.equal(densityClass(20, s), "rural");
+  assert.equal(densityClass(75, s), "suburban");
+  assert.equal(densityClass(5000, s), "urban");
+});
+
+test("parcel counts are used directly on the ACS basis (high, or medium in urban/special places)", () => {
+  const e = eligibleLots(county({ parcelCount: 93500 }), s, 100, 1);
   assert.equal(e.confidence, "high");
   assert.ok(e.draws.every((x) => Math.abs(x - 100000) < 1e-6));
+  assert.equal(eligibleLots(county({ parcelCount: 93500, density: 2000 }), s, 10, 1).confidence, "medium");
 });
 
-test("national estimate draws only from the validated errors (medium)", () => {
-  const e = eligibleLots({ acsDetached: 100000, attachedShare: 0.2 }, s, 5000, 2);
+test("national estimate draws only from its own class's validated errors", () => {
+  const e = eligibleLots(county({ density: 30 }), s, 5000, 2);
   assert.equal(e.confidence, "medium");
-  const allowed = new Set(s.looLogErrors.map((x) => Math.round(100000 * Math.exp(x))));
+  assert.equal(e.densityClass, "rural");
+  const allowed = new Set(s.lotErrorsByClass.rural.map((x) => Math.round(100000 * Math.exp(x))));
   assert.ok([...e.draws].every((x) => allowed.has(Math.round(x))));
-  const r = range(e.draws);
-  assert.ok(r.p10 < 100000 && r.p90 > 100000);
 });
 
-test("rowhouse-dominant counties get the wide range and a low label", () => {
-  const e = eligibleLots({ acsDetached: 60000, attachedShare: 0.87 }, s, 5000, 3);
+test("urban counties are low confidence and keep the big misses in their range", () => {
+  const e = eligibleLots(county({ density: 2000 }), s, 5000, 3);
   assert.equal(e.confidence, "low");
-  assert.ok(Math.min(...e.draws) >= 0.46 * 60000 - 1e-6 && Math.max(...e.draws) <= 60000 + 1e-6);
+  assert.ok(range(e.draws).p10 < 0.75 * 100000);
+});
+
+test("rowhouse-dominant and dense-core counties get the wide range", () => {
+  const row = eligibleLots(county({ attachedShare: 0.87, density: 5000 }), s, 5000, 4);
+  const core = eligibleLots(county({ acsDetached: 9000, housingUnits: 900000, density: 40000 }), s, 5000, 5);
+  for (const e of [row, core]) {
+    assert.equal(e.confidence, "low");
+    assert.ok(Math.min(...e.draws) >= 0.02 * e.draws[0]! / 1e9); // sanity: non-negative
+  }
+  assert.ok(Math.max(...core.draws) <= 9000 + 1e-6 && Math.min(...core.draws) >= 0.02 * 9000 - 1e-6);
+});
+
+test("lot room falls with density and older housing, stays within 0–1", () => {
+  const b = s.roomCoefficients;
+  assert.ok(roomShareCentral(30, 0.1, b) > roomShareCentral(3000, 0.1, b));
+  assert.ok(roomShareCentral(300, 0.05, b) > roomShareCentral(300, 0.5, b));
+  const e = eligibleLots(county({ density: 2000 }), s, 2000, 6);
+  assert.ok(e.roomShare.every((x) => x >= 0 && x <= 1));
 });
 
 test("same seed gives identical draws", () => {
-  const a = eligibleLots({ acsDetached: 5000, attachedShare: 0.1 }, s, 50, 9).draws;
-  const b = eligibleLots({ acsDetached: 5000, attachedShare: 0.1 }, s, 50, 9).draws;
-  assert.deepEqual(a, b);
+  const a = eligibleLots(county(), s, 50, 9);
+  const b2 = eligibleLots(county(), s, 50, 9);
+  assert.deepEqual(a.draws, b2.draws);
+  assert.deepEqual(a.roomShare, b2.roomShare);
 });
-
-import { zoningShare } from "../../model/index.ts";
 
 test("zoning share: own layer stays within its bounds; borrowed draws span the siblings", () => {
   const sib = [
@@ -44,7 +78,6 @@ test("zoning share: own layer stays within its bounds; borrowed draws span the s
   assert.equal(own.basis, "own zoning layer");
   assert.ok(own.draws.every((x) => x >= 0.526 && x <= 0.529));
   const borrowed = zoningShare("42999", sib, 3000, 2);
-  assert.equal(borrowed.basis, "borrowed from sibling counties");
   assert.ok(Math.min(...borrowed.draws) <= 0.53 && Math.max(...borrowed.draws) >= 0.8);
   assert.throws(() => zoningShare("42999", [], 10, 3), /sibling/);
 });

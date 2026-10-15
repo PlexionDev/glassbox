@@ -1,215 +1,2265 @@
 {
- "method": "eligible single-family detached lots = ACS B25024 single-family detached homes \u00d7 k (D-042)",
- "attached_dominant_threshold": 0.5,
- "ordinary_counties": {
-  "n": 14,
-  "k": 0.9302,
-  "log_k_mean": -0.0723,
-  "loo_rmse_log": 0.0543,
-  "loo_p10_log": -0.0916,
-  "loo_p90_log": 0.0559,
-  "loo_max_abs_log": 0.1174,
-  "counties": [
+ "design": "density classes (homes per sq mi of land): rural < 75 ≤ suburban < 750 ≤ urban; a fixed quarter of each class held out as a test set (GEOID hash); models chosen by leave-one-out error on the training set; rowhouse-dominant counties (attached ≥ 50% of single-unit homes) and dense cores (single-family detached < 10% of homes) reported separately; New York seasonal homes (class 260) added back to match ACS",
+ "counts": {
+  "all": 124,
+  "train": 89,
+  "test": 29,
+  "special_cases": 6,
+  "by_class": {
+   "rural": {
+    "train": 41,
+    "test": 13
+   },
+   "suburban": {
+    "train": 42,
+    "test": 14
+   },
+   "urban": {
+    "train": 6,
+    "test": 2
+   }
+  },
+  "by_state": {
+   "CT": 7,
+   "DC": 1,
+   "MD": 24,
+   "NY": 36,
+   "OH": 42,
+   "PA": 8,
+   "UT": 6
+  }
+ },
+ "lot_count": {
+  "model_selection_loo_rmse_log": {
+   "constant": 0.0861,
+   "density_class": 0.088,
+   "log_density": 0.0903,
+   "log_density_attached_pre1940": 0.087
+  },
+  "chosen": "constant",
+  "coefficients": [
+   -0.06726
+  ],
+  "features": "constant",
+  "train_leave_one_out": {
+   "all": {
+    "n": 89,
+    "typical_abs": 0.0423,
+    "rmse": 0.0861,
+    "p10": -0.0888,
+    "p90": 0.0737,
+    "worst": [
+     {
+      "county": "Queens, NY",
+      "class": "urban",
+      "error": -0.3983
+     },
+     {
+      "county": "Portage, OH",
+      "class": "suburban",
+      "error": 0.2596
+     },
+     {
+      "county": "Wood, OH",
+      "class": "suburban",
+      "error": 0.2374
+     }
+    ]
+   },
+   "rural": {
+    "n": 41,
+    "typical_abs": 0.0461,
+    "rmse": 0.0778,
+    "p10": -0.1064,
+    "p90": 0.0912,
+    "worst": [
+     {
+      "county": "Ashtabula, OH",
+      "class": "rural",
+      "error": -0.206
+     },
+     {
+      "county": "Seneca, OH",
+      "class": "rural",
+      "error": 0.1784
+     },
+     {
+      "county": "Knox, OH",
+      "class": "rural",
+      "error": -0.1631
+     }
+    ]
+   },
+   "suburban": {
+    "n": 42,
+    "typical_abs": 0.0391,
+    "rmse": 0.0762,
+    "p10": -0.0451,
+    "p90": 0.0737,
+    "worst": [
+     {
+      "county": "Portage, OH",
+      "class": "suburban",
+      "error": 0.2596
+     },
+     {
+      "county": "Wood, OH",
+      "class": "suburban",
+      "error": 0.2374
+     },
+     {
+      "county": "Tompkins, NY",
+      "class": "suburban",
+      "error": -0.1773
+     }
+    ]
+   },
+   "urban": {
+    "n": 6,
+    "typical_abs": 0.0497,
+    "rmse": 0.167,
+    "p10": -0.3983,
+    "p90": 0.0497,
+    "worst": [
+     {
+      "county": "Queens, NY",
+      "class": "urban",
+      "error": -0.3983
+     },
+     {
+      "county": "Prince George's, MD",
+      "class": "urban",
+      "error": 0.0607
+     },
+     {
+      "county": "Montgomery, MD",
+      "class": "urban",
+      "error": 0.0497
+     }
+    ]
+   }
+  },
+  "test": {
+   "all": {
+    "n": 29,
+    "typical_abs": 0.0334,
+    "rmse": 0.0862,
+    "p10": -0.0491,
+    "p90": 0.0602,
+    "worst": [
+     {
+      "county": "Richmond (Staten Island), NY",
+      "class": "urban",
+      "error": -0.3546
+     },
+     {
+      "county": "Utah, UT",
+      "class": "suburban",
+      "error": 0.1541
+     },
+     {
+      "county": "Licking, OH",
+      "class": "suburban",
+      "error": 0.1483
+     }
+    ]
+   },
+   "rural": {
+    "n": 13,
+    "typical_abs": 0.0305,
+    "rmse": 0.0447,
+    "p10": -0.0491,
+    "p90": 0.0491,
+    "worst": [
+     {
+      "county": "Caroline, MD",
+      "class": "rural",
+      "error": 0.0955
+     },
+     {
+      "county": "Huron, OH",
+      "class": "rural",
+      "error": -0.0792
+     },
+     {
+      "county": "Talbot, MD",
+      "class": "rural",
+      "error": 0.0491
+     }
+    ]
+   },
+   "suburban": {
+    "n": 14,
+    "typical_abs": 0.0433,
+    "rmse": 0.0669,
+    "p10": -0.0418,
+    "p90": 0.1483,
+    "worst": [
+     {
+      "county": "Utah, UT",
+      "class": "suburban",
+      "error": 0.1541
+     },
+     {
+      "county": "Licking, OH",
+      "class": "suburban",
+      "error": 0.1483
+     },
+     {
+      "county": "Geauga, OH",
+      "class": "suburban",
+      "error": -0.0674
+     }
+    ]
+   },
+   "urban": {
+    "n": 2,
+    "typical_abs": 0.3546,
+    "rmse": 0.2518,
+    "p10": -0.3546,
+    "p90": 0.0334,
+    "worst": [
+     {
+      "county": "Richmond (Staten Island), NY",
+      "class": "urban",
+      "error": -0.3546
+     },
+     {
+      "county": "Cuyahoga, OH",
+      "class": "urban",
+      "error": 0.0334
+     }
+    ]
+   }
+  },
+  "errors": [
+   {
+    "geoid": "09110",
+    "county": "Capitol Planning Region",
+    "state": "CT",
+    "class": "suburban",
+    "error": 0.03684899297304353,
+    "ratio_actual_over_estimate": 1.0375
+   },
+   {
+    "geoid": "09120",
+    "county": "Greater Bridgeport Planning Region",
+    "state": "CT",
+    "class": "urban",
+    "error": -0.0023128730795420327,
+    "ratio_actual_over_estimate": 0.9977
+   },
+   {
+    "geoid": "09130",
+    "county": "Lower Connecticut River Valley Planning Region",
+    "state": "CT",
+    "class": "suburban",
+    "error": -0.0027447998272687874,
+    "ratio_actual_over_estimate": 0.9973
+   },
+   {
+    "geoid": "09150",
+    "county": "Northeastern Connecticut Planning Region",
+    "state": "CT",
+    "class": "suburban",
+    "error": 0.01200619592260313,
+    "ratio_actual_over_estimate": 1.0121
+   },
+   {
+    "geoid": "09170",
+    "county": "South Central Connecticut Planning Region",
+    "state": "CT",
+    "class": "suburban",
+    "error": 3.93692304479637e-05,
+    "ratio_actual_over_estimate": 1.0
+   },
+   {
+    "geoid": "09180",
+    "county": "Southeastern Connecticut Planning Region",
+    "state": "CT",
+    "class": "suburban",
+    "error": -0.0016304968366211703,
+    "ratio_actual_over_estimate": 0.9984
+   },
+   {
+    "geoid": "09190",
+    "county": "Western Connecticut Planning Region",
+    "state": "CT",
+    "class": "suburban",
+    "error": -0.04182833847564807,
+    "ratio_actual_over_estimate": 0.959
+   },
+   {
+    "geoid": "24001",
+    "county": "Allegany",
+    "state": "MD",
+    "class": "suburban",
+    "error": 0.038676699994875885,
+    "ratio_actual_over_estimate": 1.0394
+   },
+   {
+    "geoid": "24003",
+    "county": "Anne Arundel",
+    "state": "MD",
+    "class": "suburban",
+    "error": 0.04355433033219146,
+    "ratio_actual_over_estimate": 1.0445
+   },
+   {
+    "geoid": "24005",
+    "county": "Baltimore County",
+    "state": "MD",
+    "class": "suburban",
+    "error": 0.03472647713058118,
+    "ratio_actual_over_estimate": 1.0353
+   },
+   {
+    "geoid": "24009",
+    "county": "Calvert",
+    "state": "MD",
+    "class": "suburban",
+    "error": 0.053677175197956235,
+    "ratio_actual_over_estimate": 1.0551
+   },
+   {
+    "geoid": "24011",
+    "county": "Caroline",
+    "state": "MD",
+    "class": "rural",
+    "error": 0.09548354536232903,
+    "ratio_actual_over_estimate": 1.1002
+   },
+   {
+    "geoid": "24013",
+    "county": "Carroll",
+    "state": "MD",
+    "class": "suburban",
+    "error": 0.05150150539881286,
+    "ratio_actual_over_estimate": 1.0529
+   },
+   {
+    "geoid": "24015",
+    "county": "Cecil",
+    "state": "MD",
+    "class": "suburban",
+    "error": 0.023066856897613154,
+    "ratio_actual_over_estimate": 1.0233
+   },
+   {
+    "geoid": "24017",
+    "county": "Charles",
+    "state": "MD",
+    "class": "suburban",
+    "error": 0.07486984917882993,
+    "ratio_actual_over_estimate": 1.0777
+   },
+   {
+    "geoid": "24019",
+    "county": "Dorchester",
+    "state": "MD",
+    "class": "rural",
+    "error": 0.11545645678255084,
+    "ratio_actual_over_estimate": 1.1224
+   },
+   {
+    "geoid": "24021",
+    "county": "Frederick",
+    "state": "MD",
+    "class": "suburban",
+    "error": 0.055416615731961286,
+    "ratio_actual_over_estimate": 1.057
+   },
+   {
+    "geoid": "24023",
+    "county": "Garrett",
+    "state": "MD",
+    "class": "rural",
+    "error": 0.05080107064553514,
+    "ratio_actual_over_estimate": 1.0521
+   },
+   {
+    "geoid": "24025",
+    "county": "Harford",
+    "state": "MD",
+    "class": "suburban",
+    "error": 0.03607306925473607,
+    "ratio_actual_over_estimate": 1.0367
+   },
+   {
+    "geoid": "24027",
+    "county": "Howard",
+    "state": "MD",
+    "class": "suburban",
+    "error": 0.060179780410285724,
+    "ratio_actual_over_estimate": 1.062
+   },
+   {
+    "geoid": "24029",
+    "county": "Kent",
+    "state": "MD",
+    "class": "rural",
+    "error": 0.04178769878397789,
+    "ratio_actual_over_estimate": 1.0427
+   },
+   {
+    "geoid": "24031",
+    "county": "Montgomery",
+    "state": "MD",
+    "class": "urban",
+    "error": 0.04971364051460638,
+    "ratio_actual_over_estimate": 1.051
+   },
+   {
+    "geoid": "24033",
+    "county": "Prince George's",
+    "state": "MD",
+    "class": "urban",
+    "error": 0.06074354739209974,
+    "ratio_actual_over_estimate": 1.0626
+   },
+   {
+    "geoid": "24035",
+    "county": "Queen Anne's",
+    "state": "MD",
+    "class": "rural",
+    "error": 0.11864951345637822,
+    "ratio_actual_over_estimate": 1.126
+   },
+   {
+    "geoid": "24037",
+    "county": "St. Mary's",
+    "state": "MD",
+    "class": "suburban",
+    "error": 0.0583545377847977,
+    "ratio_actual_over_estimate": 1.0601
+   },
+   {
+    "geoid": "24039",
+    "county": "Somerset",
+    "state": "MD",
+    "class": "rural",
+    "error": -0.0266542965467427,
+    "ratio_actual_over_estimate": 0.9737
+   },
+   {
+    "geoid": "24041",
+    "county": "Talbot",
+    "state": "MD",
+    "class": "rural",
+    "error": 0.04908297822778437,
+    "ratio_actual_over_estimate": 1.0503
+   },
+   {
+    "geoid": "24043",
+    "county": "Washington",
+    "state": "MD",
+    "class": "suburban",
+    "error": 0.04394694471007411,
+    "ratio_actual_over_estimate": 1.0449
+   },
+   {
+    "geoid": "24045",
+    "county": "Wicomico",
+    "state": "MD",
+    "class": "suburban",
+    "error": 0.04130238431899019,
+    "ratio_actual_over_estimate": 1.0422
+   },
+   {
+    "geoid": "24047",
+    "county": "Worcester",
+    "state": "MD",
+    "class": "suburban",
+    "error": 0.02321691330325696,
+    "ratio_actual_over_estimate": 1.0235
+   },
+   {
+    "geoid": "36001",
+    "county": "Albany",
+    "state": "NY",
+    "class": "suburban",
+    "error": 0.012936884538022643,
+    "ratio_actual_over_estimate": 1.013
+   },
+   {
+    "geoid": "36007",
+    "county": "Broome",
+    "state": "NY",
+    "class": "suburban",
+    "error": -0.011310161451476217,
+    "ratio_actual_over_estimate": 0.9888
+   },
+   {
+    "geoid": "36011",
+    "county": "Cayuga",
+    "state": "NY",
+    "class": "rural",
+    "error": 0.013592322950333385,
+    "ratio_actual_over_estimate": 1.0137
+   },
+   {
+    "geoid": "36013",
+    "county": "Chautauqua",
+    "state": "NY",
+    "class": "rural",
+    "error": 0.018556878941168184,
+    "ratio_actual_over_estimate": 1.0187
+   },
+   {
+    "geoid": "36023",
+    "county": "Cortland",
+    "state": "NY",
+    "class": "rural",
+    "error": 0.00436065413569503,
+    "ratio_actual_over_estimate": 1.0044
+   },
+   {
+    "geoid": "36029",
+    "county": "Erie",
+    "state": "NY",
+    "class": "suburban",
+    "error": -0.010551573529439306,
+    "ratio_actual_over_estimate": 0.9895
+   },
+   {
+    "geoid": "36037",
+    "county": "Genesee",
+    "state": "NY",
+    "class": "rural",
+    "error": -0.02006589255781474,
+    "ratio_actual_over_estimate": 0.9801
+   },
+   {
+    "geoid": "36039",
+    "county": "Greene",
+    "state": "NY",
+    "class": "rural",
+    "error": -0.05893263455590157,
+    "ratio_actual_over_estimate": 0.9428
+   },
+   {
+    "geoid": "36041",
+    "county": "Hamilton",
+    "state": "NY",
+    "class": "rural",
+    "error": -0.0051788367724791146,
+    "ratio_actual_over_estimate": 0.9948
+   },
+   {
+    "geoid": "36049",
+    "county": "Lewis",
+    "state": "NY",
+    "class": "rural",
+    "error": -0.01227518110462919,
+    "ratio_actual_over_estimate": 0.9878
+   },
+   {
+    "geoid": "36051",
+    "county": "Livingston",
+    "state": "NY",
+    "class": "rural",
+    "error": -0.017264998247506463,
+    "ratio_actual_over_estimate": 0.9829
+   },
+   {
+    "geoid": "36057",
+    "county": "Montgomery",
+    "state": "NY",
+    "class": "rural",
+    "error": -0.024747004673700668,
+    "ratio_actual_over_estimate": 0.9756
+   },
+   {
+    "geoid": "36065",
+    "county": "Oneida",
+    "state": "NY",
+    "class": "suburban",
+    "error": -0.009166109743244069,
+    "ratio_actual_over_estimate": 0.9909
+   },
+   {
+    "geoid": "36067",
+    "county": "Onondaga",
+    "state": "NY",
+    "class": "suburban",
+    "error": 0.0202069555623347,
+    "ratio_actual_over_estimate": 1.0204
+   },
+   {
+    "geoid": "36069",
+    "county": "Ontario",
+    "state": "NY",
+    "class": "suburban",
+    "error": -0.017266202995418395,
+    "ratio_actual_over_estimate": 0.9829
+   },
+   {
+    "geoid": "36071",
+    "county": "Orange",
+    "state": "NY",
+    "class": "suburban",
+    "error": 0.11597453646016984,
+    "ratio_actual_over_estimate": 1.123
+   },
+   {
+    "geoid": "36075",
+    "county": "Oswego",
+    "state": "NY",
+    "class": "rural",
+    "error": 0.030253301548256305,
+    "ratio_actual_over_estimate": 1.0307
+   },
+   {
+    "geoid": "36077",
+    "county": "Otsego",
+    "state": "NY",
+    "class": "rural",
+    "error": 0.0008268820081772793,
+    "ratio_actual_over_estimate": 1.0008
+   },
+   {
+    "geoid": "36079",
+    "county": "Putnam",
+    "state": "NY",
+    "class": "suburban",
+    "error": 0.03907527843647299,
+    "ratio_actual_over_estimate": 1.0398
+   },
+   {
+    "geoid": "36081",
+    "county": "Queens",
+    "state": "NY",
+    "class": "urban",
+    "error": -0.3982722903627034,
+    "ratio_actual_over_estimate": 0.6715
+   },
+   {
+    "geoid": "36083",
+    "county": "Rensselaer",
+    "state": "NY",
+    "class": "suburban",
+    "error": 0.01164476684923673,
+    "ratio_actual_over_estimate": 1.0117
+   },
+   {
+    "geoid": "36085",
+    "county": "Richmond (Staten Island)",
+    "state": "NY",
+    "class": "urban",
+    "error": -0.35456453623244677,
+    "ratio_actual_over_estimate": 0.7015
+   },
+   {
+    "geoid": "36087",
+    "county": "Rockland",
+    "state": "NY",
+    "class": "suburban",
+    "error": 0.047279432589656334,
+    "ratio_actual_over_estimate": 1.0484
+   },
+   {
+    "geoid": "36089",
+    "county": "St. Lawrence",
+    "state": "NY",
+    "class": "rural",
+    "error": 0.018306588619229888,
+    "ratio_actual_over_estimate": 1.0185
+   },
+   {
+    "geoid": "36097",
+    "county": "Schuyler",
+    "state": "NY",
+    "class": "rural",
+    "error": 0.09119937460790215,
+    "ratio_actual_over_estimate": 1.0955
+   },
+   {
+    "geoid": "36101",
+    "county": "Steuben",
+    "state": "NY",
+    "class": "rural",
+    "error": 0.038008559454061154,
+    "ratio_actual_over_estimate": 1.0387
+   },
+   {
+    "geoid": "36105",
+    "county": "Sullivan",
+    "state": "NY",
+    "class": "rural",
+    "error": -0.027921571291950775,
+    "ratio_actual_over_estimate": 0.9725
+   },
+   {
+    "geoid": "36107",
+    "county": "Tioga",
+    "state": "NY",
+    "class": "rural",
+    "error": 0.012998999511642496,
+    "ratio_actual_over_estimate": 1.0131
+   },
+   {
+    "geoid": "36109",
+    "county": "Tompkins",
+    "state": "NY",
+    "class": "suburban",
+    "error": -0.17726902656949564,
+    "ratio_actual_over_estimate": 0.8376
+   },
+   {
+    "geoid": "36111",
+    "county": "Ulster",
+    "state": "NY",
+    "class": "suburban",
+    "error": -0.006564822317535357,
+    "ratio_actual_over_estimate": 0.9935
+   },
+   {
+    "geoid": "36113",
+    "county": "Warren",
+    "state": "NY",
+    "class": "rural",
+    "error": -0.030457860648987756,
+    "ratio_actual_over_estimate": 0.97
+   },
+   {
+    "geoid": "36117",
+    "county": "Wayne",
+    "state": "NY",
+    "class": "rural",
+    "error": -0.006540068386290565,
+    "ratio_actual_over_estimate": 0.9935
+   },
+   {
+    "geoid": "36121",
+    "county": "Wyoming",
+    "state": "NY",
+    "class": "rural",
+    "error": -0.001828833438989902,
+    "ratio_actual_over_estimate": 0.9982
+   },
+   {
+    "geoid": "39003",
+    "county": "Allen",
+    "state": "OH",
+    "class": "suburban",
+    "error": -0.018350952981336113,
+    "ratio_actual_over_estimate": 0.9818
+   },
+   {
+    "geoid": "39007",
+    "county": "Ashtabula",
+    "state": "OH",
+    "class": "rural",
+    "error": -0.2059960365144283,
+    "ratio_actual_over_estimate": 0.8138
+   },
+   {
+    "geoid": "39011",
+    "county": "Auglaize",
+    "state": "OH",
+    "class": "rural",
+    "error": -0.0548769976476008,
+    "ratio_actual_over_estimate": 0.9466
+   },
+   {
+    "geoid": "39021",
+    "county": "Champaign",
+    "state": "OH",
+    "class": "rural",
+    "error": -0.10856028658097444,
+    "ratio_actual_over_estimate": 0.8971
+   },
+   {
+    "geoid": "39027",
+    "county": "Clinton",
+    "state": "OH",
+    "class": "rural",
+    "error": -0.10642537630535788,
+    "ratio_actual_over_estimate": 0.899
+   },
+   {
+    "geoid": "39029",
+    "county": "Columbiana",
+    "state": "OH",
+    "class": "suburban",
+    "error": -0.014188468828546394,
+    "ratio_actual_over_estimate": 0.9859
+   },
+   {
+    "geoid": "39033",
+    "county": "Crawford",
+    "state": "OH",
+    "class": "rural",
+    "error": -0.06895230626797845,
+    "ratio_actual_over_estimate": 0.9334
+   },
+   {
+    "geoid": "39035",
+    "county": "Cuyahoga",
+    "state": "OH",
+    "class": "urban",
+    "error": 0.0333865332180857,
+    "ratio_actual_over_estimate": 1.034
+   },
+   {
+    "geoid": "39037",
+    "county": "Darke",
+    "state": "OH",
+    "class": "rural",
+    "error": -0.04260145774681365,
+    "ratio_actual_over_estimate": 0.9583
+   },
+   {
+    "geoid": "39041",
+    "county": "Delaware",
+    "state": "OH",
+    "class": "suburban",
+    "error": 0.05054077638245812,
+    "ratio_actual_over_estimate": 1.0518
+   },
+   {
+    "geoid": "39043",
+    "county": "Erie",
+    "state": "OH",
+    "class": "suburban",
+    "error": -0.027548933847997406,
+    "ratio_actual_over_estimate": 0.9728
+   },
+   {
+    "geoid": "39051",
+    "county": "Fulton",
+    "state": "OH",
+    "class": "rural",
+    "error": -0.04031817940331682,
+    "ratio_actual_over_estimate": 0.9605
+   },
+   {
+    "geoid": "39055",
+    "county": "Geauga",
+    "state": "OH",
+    "class": "suburban",
+    "error": -0.06744441062484212,
+    "ratio_actual_over_estimate": 0.9348
+   },
+   {
+    "geoid": "39057",
+    "county": "Greene",
+    "state": "OH",
+    "class": "suburban",
+    "error": 0.018934290161087497,
+    "ratio_actual_over_estimate": 1.0191
+   },
+   {
+    "geoid": "39061",
+    "county": "Hamilton",
+    "state": "OH",
+    "class": "urban",
+    "error": 0.027229954869093353,
+    "ratio_actual_over_estimate": 1.0276
+   },
+   {
+    "geoid": "39063",
+    "county": "Hancock",
+    "state": "OH",
+    "class": "rural",
+    "error": -0.03177350126706463,
+    "ratio_actual_over_estimate": 0.9687
+   },
+   {
+    "geoid": "39069",
+    "county": "Henry",
+    "state": "OH",
+    "class": "rural",
+    "error": -0.033204674659958425,
+    "ratio_actual_over_estimate": 0.9673
+   },
+   {
+    "geoid": "39077",
+    "county": "Huron",
+    "state": "OH",
+    "class": "rural",
+    "error": -0.0791778438628299,
+    "ratio_actual_over_estimate": 0.9239
+   },
+   {
+    "geoid": "39083",
+    "county": "Knox",
+    "state": "OH",
+    "class": "rural",
+    "error": -0.16305231441000795,
+    "ratio_actual_over_estimate": 0.8495
+   },
+   {
+    "geoid": "39089",
+    "county": "Licking",
+    "state": "OH",
+    "class": "suburban",
+    "error": 0.14831901738008674,
+    "ratio_actual_over_estimate": 1.1599
+   },
+   {
+    "geoid": "39091",
+    "county": "Logan",
+    "state": "OH",
+    "class": "rural",
+    "error": -0.07462225799886106,
+    "ratio_actual_over_estimate": 0.9281
+   },
+   {
+    "geoid": "39093",
+    "county": "Lorain",
+    "state": "OH",
+    "class": "suburban",
+    "error": 0.043296405832949116,
+    "ratio_actual_over_estimate": 1.0442
+   },
+   {
+    "geoid": "39097",
+    "county": "Madison",
+    "state": "OH",
+    "class": "rural",
+    "error": -0.022751652149076956,
+    "ratio_actual_over_estimate": 0.9775
+   },
+   {
+    "geoid": "39099",
+    "county": "Mahoning",
+    "state": "OH",
+    "class": "suburban",
+    "error": 0.006801350311991403,
+    "ratio_actual_over_estimate": 1.0068
+   },
+   {
+    "geoid": "39107",
+    "county": "Mercer",
+    "state": "OH",
+    "class": "rural",
+    "error": -0.04907534426628432,
+    "ratio_actual_over_estimate": 0.9521
+   },
+   {
+    "geoid": "39109",
+    "county": "Miami",
+    "state": "OH",
+    "class": "suburban",
+    "error": 0.05128256498855481,
+    "ratio_actual_over_estimate": 1.0526
+   },
+   {
+    "geoid": "39125",
+    "county": "Paulding",
+    "state": "OH",
+    "class": "rural",
+    "error": -0.026304399442980825,
+    "ratio_actual_over_estimate": 0.974
+   },
+   {
+    "geoid": "39133",
+    "county": "Portage",
+    "state": "OH",
+    "class": "suburban",
+    "error": 0.25964017563030056,
+    "ratio_actual_over_estimate": 1.2965
+   },
+   {
+    "geoid": "39139",
+    "county": "Richland",
+    "state": "OH",
+    "class": "suburban",
+    "error": 0.04744778843457445,
+    "ratio_actual_over_estimate": 1.0486
+   },
+   {
+    "geoid": "39141",
+    "county": "Ross",
+    "state": "OH",
+    "class": "rural",
+    "error": -0.0888239318973217,
+    "ratio_actual_over_estimate": 0.915
+   },
+   {
+    "geoid": "39143",
+    "county": "Sandusky",
+    "state": "OH",
+    "class": "rural",
+    "error": -0.01540725904328892,
+    "ratio_actual_over_estimate": 0.9847
+   },
+   {
+    "geoid": "39145",
+    "county": "Scioto",
+    "state": "OH",
+    "class": "rural",
+    "error": -0.06381224373051424,
+    "ratio_actual_over_estimate": 0.9382
+   },
+   {
+    "geoid": "39147",
+    "county": "Seneca",
+    "state": "OH",
+    "class": "rural",
+    "error": 0.1784169898109645,
+    "ratio_actual_over_estimate": 1.1953
+   },
+   {
+    "geoid": "39149",
+    "county": "Shelby",
+    "state": "OH",
+    "class": "rural",
+    "error": -0.05197977306173081,
+    "ratio_actual_over_estimate": 0.9493
+   },
+   {
+    "geoid": "39151",
+    "county": "Stark",
+    "state": "OH",
+    "class": "suburban",
+    "error": 0.01260359452765409,
+    "ratio_actual_over_estimate": 1.0127
+   },
+   {
+    "geoid": "39155",
+    "county": "Trumbull",
+    "state": "OH",
+    "class": "suburban",
+    "error": -0.049883590947969375,
+    "ratio_actual_over_estimate": 0.9513
+   },
+   {
+    "geoid": "39157",
+    "county": "Tuscarawas",
+    "state": "OH",
+    "class": "rural",
+    "error": -0.030667659001526598,
+    "ratio_actual_over_estimate": 0.9698
+   },
+   {
+    "geoid": "39159",
+    "county": "Union",
+    "state": "OH",
+    "class": "rural",
+    "error": -0.056296229773526094,
+    "ratio_actual_over_estimate": 0.9453
+   },
+   {
+    "geoid": "39161",
+    "county": "Van Wert",
+    "state": "OH",
+    "class": "rural",
+    "error": -0.04090441345624271,
+    "ratio_actual_over_estimate": 0.9599
+   },
+   {
+    "geoid": "39169",
+    "county": "Wayne",
+    "state": "OH",
+    "class": "suburban",
+    "error": -0.11871063298811486,
+    "ratio_actual_over_estimate": 0.8881
+   },
+   {
+    "geoid": "39171",
+    "county": "Williams",
+    "state": "OH",
+    "class": "rural",
+    "error": 0.0007971903895731963,
+    "ratio_actual_over_estimate": 1.0008
+   },
+   {
+    "geoid": "39173",
+    "county": "Wood",
+    "state": "OH",
+    "class": "suburban",
+    "error": 0.237440153218833,
+    "ratio_actual_over_estimate": 1.268
+   },
    {
     "geoid": "42003",
     "county": "Allegheny",
-    "actual_over_estimate": 1.0518
+    "state": "PA",
+    "class": "urban",
+    "error": 0.04229978144279401,
+    "ratio_actual_over_estimate": 1.0432
    },
    {
     "geoid": "42009",
     "county": "Bedford",
-    "actual_over_estimate": 0.8892
-   },
-   {
-    "geoid": "42063",
-    "county": "Indiana",
-    "actual_over_estimate": 1.0575
-   },
-   {
-    "geoid": "42091",
-    "county": "Montgomery",
-    "actual_over_estimate": 1.0237
-   },
-   {
-    "geoid": "42133",
-    "county": "York",
-    "actual_over_estimate": 0.9583
+    "state": "PA",
+    "class": "rural",
+    "error": -0.11544150467301381,
+    "ratio_actual_over_estimate": 0.891
    },
    {
     "geoid": "42041",
     "county": "Cumberland",
-    "actual_over_estimate": 1.0875
+    "state": "PA",
+    "class": "suburban",
+    "error": 0.0737085339317486,
+    "ratio_actual_over_estimate": 1.0765
    },
    {
     "geoid": "42049",
     "county": "Erie",
-    "actual_over_estimate": 0.9125
-   },
-   {
-    "geoid": "09110",
-    "county": "Capitol Planning Region",
-    "actual_over_estimate": 1.0457
-   },
-   {
-    "geoid": "09120",
-    "county": "Greater Bridgeport Planning Region",
-    "actual_over_estimate": 1.003
-   },
-   {
-    "geoid": "09130",
-    "county": "Lower Connecticut River Valley Planning Region",
-    "actual_over_estimate": 1.0025
-   },
-   {
-    "geoid": "09150",
-    "county": "Northeastern Connecticut Planning Region",
-    "actual_over_estimate": 1.0184
-   },
-   {
-    "geoid": "09170",
-    "county": "South Central Connecticut Planning Region",
-    "actual_over_estimate": 1.0055
-   },
-   {
-    "geoid": "09180",
-    "county": "Southeastern Connecticut Planning Region",
-    "actual_over_estimate": 1.0037
-   },
-   {
-    "geoid": "09190",
-    "county": "Western Connecticut Planning Region",
-    "actual_over_estimate": 0.9612
-   }
-  ]
- },
- "ordinary_counties_open_terms_only": {
-  "n": 12,
-  "k": 0.9308,
-  "log_k_mean": -0.0717,
-  "loo_rmse_log": 0.047,
-  "loo_p10_log": -0.0437,
-  "loo_p90_log": 0.0505,
-  "loo_max_abs_log": 0.1197,
-  "counties": [
-   {
-    "geoid": "42003",
-    "county": "Allegheny",
-    "actual_over_estimate": 1.0518
-   },
-   {
-    "geoid": "42009",
-    "county": "Bedford",
-    "actual_over_estimate": 0.8872
+    "state": "PA",
+    "class": "suburban",
+    "error": -0.0910931094478445,
+    "ratio_actual_over_estimate": 0.9129
    },
    {
     "geoid": "42063",
     "county": "Indiana",
-    "actual_over_estimate": 1.0575
+    "state": "PA",
+    "class": "rural",
+    "error": 0.047357634047583426,
+    "ratio_actual_over_estimate": 1.0485
    },
    {
     "geoid": "42091",
     "county": "Montgomery",
-    "actual_over_estimate": 1.0233
+    "state": "PA",
+    "class": "suburban",
+    "error": 0.016861523586736094,
+    "ratio_actual_over_estimate": 1.017
    },
    {
     "geoid": "42133",
     "county": "York",
-    "actual_over_estimate": 0.9572
+    "state": "PA",
+    "class": "suburban",
+    "error": -0.04507901852507566,
+    "ratio_actual_over_estimate": 0.9559
    },
+   {
+    "geoid": "49011",
+    "county": "Davis",
+    "state": "UT",
+    "class": "suburban",
+    "error": 0.04505019468564263,
+    "ratio_actual_over_estimate": 1.0461
+   },
+   {
+    "geoid": "49035",
+    "county": "Salt Lake",
+    "state": "UT",
+    "class": "suburban",
+    "error": -0.031203147027866168,
+    "ratio_actual_over_estimate": 0.9693
+   },
+   {
+    "geoid": "49045",
+    "county": "Tooele",
+    "state": "UT",
+    "class": "rural",
+    "error": 0.1444050165780652,
+    "ratio_actual_over_estimate": 1.1554
+   },
+   {
+    "geoid": "49049",
+    "county": "Utah",
+    "state": "UT",
+    "class": "suburban",
+    "error": 0.15411510925864325,
+    "ratio_actual_over_estimate": 1.1666
+   },
+   {
+    "geoid": "49053",
+    "county": "Washington",
+    "state": "UT",
+    "class": "rural",
+    "error": -0.046064640395334464,
+    "ratio_actual_over_estimate": 0.955
+   },
+   {
+    "geoid": "49057",
+    "county": "Weber",
+    "state": "UT",
+    "class": "suburban",
+    "error": 0.01503191696915325,
+    "ratio_actual_over_estimate": 1.0151
+   }
+  ]
+ },
+ "lot_room": {
+  "definition": "share of single-family detached lots of at least 0.115 acre (~5,000 sq ft)",
+  "n_with_acreage": 117,
+  "model_selection_loo_rmse_share": {
+   "log_density": 0.0999,
+   "log_density_pre1940": 0.09,
+   "log_density_attached_pre1940": 0.0948
+  },
+  "chosen": "log_density_pre1940",
+  "coefficients": [
+   5.74852,
+   -0.36569,
+   -5.05722
+  ],
+  "train_leave_one_out": {
+   "all": {
+    "n": 88,
+    "typical_abs": 0.0201,
+    "rmse": 0.09,
+    "p10": -0.0841,
+    "p90": 0.0294,
+    "worst": [
+     {
+      "county": "Queens, NY",
+      "class": "urban",
+      "error": -0.709
+     },
+     {
+      "county": "Seneca, OH",
+      "class": "rural",
+      "error": -0.1954
+     },
+     {
+      "county": "Scioto, OH",
+      "class": "rural",
+      "error": -0.174
+     }
+    ]
+   },
+   "rural": {
+    "n": 41,
+    "typical_abs": 0.0216,
+    "rmse": 0.0548,
+    "p10": -0.0655,
+    "p90": 0.0344,
+    "worst": [
+     {
+      "county": "Seneca, OH",
+      "class": "rural",
+      "error": -0.1954
+     },
+     {
+      "county": "Scioto, OH",
+      "class": "rural",
+      "error": -0.174
+     },
+     {
+      "county": "Logan, OH",
+      "class": "rural",
+      "error": -0.1151
+     }
+    ]
+   },
+   "suburban": {
+    "n": 42,
+    "typical_abs": 0.0193,
+    "rmse": 0.0452,
+    "p10": -0.0841,
+    "p90": 0.0239,
+    "worst": [
+     {
+      "county": "Wood, OH",
+      "class": "suburban",
+      "error": -0.128
+     },
+     {
+      "county": "Erie, OH",
+      "class": "suburban",
+      "error": -0.1187
+     },
+     {
+      "county": "Columbiana, OH",
+      "class": "suburban",
+      "error": -0.0985
+     }
+    ]
+   },
+   "urban": {
+    "n": 5,
+    "typical_abs": 0.0215,
+    "rmse": 0.3175,
+    "p10": -0.709,
+    "p90": 0.0224,
+    "worst": [
+     {
+      "county": "Queens, NY",
+      "class": "urban",
+      "error": -0.709
+     },
+     {
+      "county": "Prince George's, MD",
+      "class": "urban",
+      "error": 0.0224
+     },
+     {
+      "county": "Montgomery, MD",
+      "class": "urban",
+      "error": 0.0215
+     }
+    ]
+   }
+  },
+  "test": {
+   "all": {
+    "n": 29,
+    "typical_abs": 0.0149,
+    "rmse": 0.1008,
+    "p10": -0.052,
+    "p90": 0.0174,
+    "worst": [
+     {
+      "county": "Richmond (Staten Island), NY",
+      "class": "urban",
+      "error": -0.5132
+     },
+     {
+      "county": "Licking, OH",
+      "class": "suburban",
+      "error": -0.0963
+     },
+     {
+      "county": "Utah, UT",
+      "class": "suburban",
+      "error": -0.0597
+     }
+    ]
+   },
+   "rural": {
+    "n": 13,
+    "typical_abs": 0.0142,
+    "rmse": 0.0278,
+    "p10": -0.0463,
+    "p90": 0.0303,
+    "worst": [
+     {
+      "county": "Sullivan, NY",
+      "class": "rural",
+      "error": -0.0519
+     },
+     {
+      "county": "Tuscarawas, OH",
+      "class": "rural",
+      "error": -0.0463
+     },
+     {
+      "county": "Chautauqua, NY",
+      "class": "rural",
+      "error": -0.0412
+     }
+    ]
+   },
+   "suburban": {
+    "n": 14,
+    "typical_abs": 0.0149,
+    "rmse": 0.0361,
+    "p10": -0.0597,
+    "p90": 0.0174,
+    "worst": [
+     {
+      "county": "Licking, OH",
+      "class": "suburban",
+      "error": -0.0963
+     },
+     {
+      "county": "Utah, UT",
+      "class": "suburban",
+      "error": -0.0597
+     },
+     {
+      "county": "Western Connecticut Planning Region, CT",
+      "class": "suburban",
+      "error": 0.0412
+     }
+    ]
+   },
+   "urban": {
+    "n": 2,
+    "typical_abs": 0.5132,
+    "rmse": 0.3647,
+    "p10": -0.5132,
+    "p90": -0.052,
+    "worst": [
+     {
+      "county": "Richmond (Staten Island), NY",
+      "class": "urban",
+      "error": -0.5132
+     },
+     {
+      "county": "Cuyahoga, OH",
+      "class": "urban",
+      "error": -0.052
+     }
+    ]
+   }
+  },
+  "errors": [
    {
     "geoid": "09110",
     "county": "Capitol Planning Region",
-    "actual_over_estimate": 1.0456
+    "state": "CT",
+    "class": "suburban",
+    "error": 0.0187468685310489
    },
    {
     "geoid": "09120",
     "county": "Greater Bridgeport Planning Region",
-    "actual_over_estimate": 1.0024
+    "state": "CT",
+    "class": "urban",
+    "error": 0.019791928816754623
    },
    {
     "geoid": "09130",
     "county": "Lower Connecticut River Valley Planning Region",
-    "actual_over_estimate": 1.0019
+    "state": "CT",
+    "class": "suburban",
+    "error": 0.01282086029243712
    },
    {
     "geoid": "09150",
     "county": "Northeastern Connecticut Planning Region",
-    "actual_over_estimate": 1.018
+    "state": "CT",
+    "class": "suburban",
+    "error": 0.03391505249001858
    },
    {
     "geoid": "09170",
     "county": "South Central Connecticut Planning Region",
-    "actual_over_estimate": 1.0049
+    "state": "CT",
+    "class": "suburban",
+    "error": 0.01864205161726029
    },
    {
     "geoid": "09180",
     "county": "Southeastern Connecticut Planning Region",
-    "actual_over_estimate": 1.0031
+    "state": "CT",
+    "class": "suburban",
+    "error": 0.03290267081360232
    },
    {
     "geoid": "09190",
     "county": "Western Connecticut Planning Region",
-    "actual_over_estimate": 0.9601
+    "state": "CT",
+    "class": "suburban",
+    "error": 0.04119581768114977
+   },
+   {
+    "geoid": "24001",
+    "county": "Allegany",
+    "state": "MD",
+    "class": "suburban",
+    "error": -0.08322111782339203
+   },
+   {
+    "geoid": "24003",
+    "county": "Anne Arundel",
+    "state": "MD",
+    "class": "suburban",
+    "error": 0.0025469794381742794
+   },
+   {
+    "geoid": "24005",
+    "county": "Baltimore County",
+    "state": "MD",
+    "class": "suburban",
+    "error": 0.018219658933795735
+   },
+   {
+    "geoid": "24009",
+    "county": "Calvert",
+    "state": "MD",
+    "class": "suburban",
+    "error": -0.00029122679553561515
+   },
+   {
+    "geoid": "24011",
+    "county": "Caroline",
+    "state": "MD",
+    "class": "rural",
+    "error": 0.014150584111229825
+   },
+   {
+    "geoid": "24013",
+    "county": "Carroll",
+    "state": "MD",
+    "class": "suburban",
+    "error": 0.029194425455227768
+   },
+   {
+    "geoid": "24015",
+    "county": "Cecil",
+    "state": "MD",
+    "class": "suburban",
+    "error": 0.007045901952054234
+   },
+   {
+    "geoid": "24017",
+    "county": "Charles",
+    "state": "MD",
+    "class": "suburban",
+    "error": 0.015422915265149828
+   },
+   {
+    "geoid": "24019",
+    "county": "Dorchester",
+    "state": "MD",
+    "class": "rural",
+    "error": -0.065548742373011
+   },
+   {
+    "geoid": "24021",
+    "county": "Frederick",
+    "state": "MD",
+    "class": "suburban",
+    "error": 0.008073750887633069
+   },
+   {
+    "geoid": "24023",
+    "county": "Garrett",
+    "state": "MD",
+    "class": "rural",
+    "error": 0.011622839004387986
+   },
+   {
+    "geoid": "24025",
+    "county": "Harford",
+    "state": "MD",
+    "class": "suburban",
+    "error": 0.02178097941370527
+   },
+   {
+    "geoid": "24027",
+    "county": "Howard",
+    "state": "MD",
+    "class": "suburban",
+    "error": 0.014944212663461687
+   },
+   {
+    "geoid": "24029",
+    "county": "Kent",
+    "state": "MD",
+    "class": "rural",
+    "error": 0.0031310974956246795
+   },
+   {
+    "geoid": "24031",
+    "county": "Montgomery",
+    "state": "MD",
+    "class": "urban",
+    "error": 0.02149536098067195
+   },
+   {
+    "geoid": "24033",
+    "county": "Prince George's",
+    "state": "MD",
+    "class": "urban",
+    "error": 0.02238110512402991
+   },
+   {
+    "geoid": "24035",
+    "county": "Queen Anne's",
+    "state": "MD",
+    "class": "rural",
+    "error": 0.014768701060978051
+   },
+   {
+    "geoid": "24037",
+    "county": "St. Mary's",
+    "state": "MD",
+    "class": "suburban",
+    "error": 0.01984361278876967
+   },
+   {
+    "geoid": "24039",
+    "county": "Somerset",
+    "state": "MD",
+    "class": "rural",
+    "error": 0.0030797791005260367
+   },
+   {
+    "geoid": "24041",
+    "county": "Talbot",
+    "state": "MD",
+    "class": "rural",
+    "error": -0.0005952980240317984
+   },
+   {
+    "geoid": "24043",
+    "county": "Washington",
+    "state": "MD",
+    "class": "suburban",
+    "error": 0.010906614130222425
+   },
+   {
+    "geoid": "24045",
+    "county": "Wicomico",
+    "state": "MD",
+    "class": "suburban",
+    "error": -0.0062989740753366386
+   },
+   {
+    "geoid": "24047",
+    "county": "Worcester",
+    "state": "MD",
+    "class": "suburban",
+    "error": -0.06287829796751077
+   },
+   {
+    "geoid": "36001",
+    "county": "Albany",
+    "state": "NY",
+    "class": "suburban",
+    "error": -0.00799039257869727
+   },
+   {
+    "geoid": "36007",
+    "county": "Broome",
+    "state": "NY",
+    "class": "suburban",
+    "error": -0.0051471710380374125
+   },
+   {
+    "geoid": "36011",
+    "county": "Cayuga",
+    "state": "NY",
+    "class": "rural",
+    "error": 0.03178118986587153
+   },
+   {
+    "geoid": "36013",
+    "county": "Chautauqua",
+    "state": "NY",
+    "class": "rural",
+    "error": -0.04123202400615977
+   },
+   {
+    "geoid": "36023",
+    "county": "Cortland",
+    "state": "NY",
+    "class": "rural",
+    "error": 0.0293804249787194
+   },
+   {
+    "geoid": "36029",
+    "county": "Erie",
+    "state": "NY",
+    "class": "suburban",
+    "error": -0.049483432505020075
+   },
+   {
+    "geoid": "36037",
+    "county": "Genesee",
+    "state": "NY",
+    "class": "rural",
+    "error": 0.033368704703287344
+   },
+   {
+    "geoid": "36039",
+    "county": "Greene",
+    "state": "NY",
+    "class": "rural",
+    "error": 0.021599541539298883
+   },
+   {
+    "geoid": "36041",
+    "county": "Hamilton",
+    "state": "NY",
+    "class": "rural",
+    "error": 0.005218741116225001
+   },
+   {
+    "geoid": "36049",
+    "county": "Lewis",
+    "state": "NY",
+    "class": "rural",
+    "error": 0.03032824210254914
+   },
+   {
+    "geoid": "36051",
+    "county": "Livingston",
+    "state": "NY",
+    "class": "rural",
+    "error": 0.03436541426503825
+   },
+   {
+    "geoid": "36057",
+    "county": "Montgomery",
+    "state": "NY",
+    "class": "rural",
+    "error": 0.07572784261124899
+   },
+   {
+    "geoid": "36065",
+    "county": "Oneida",
+    "state": "NY",
+    "class": "suburban",
+    "error": -0.006758579553926336
+   },
+   {
+    "geoid": "36067",
+    "county": "Onondaga",
+    "state": "NY",
+    "class": "suburban",
+    "error": -0.007347030051699899
+   },
+   {
+    "geoid": "36069",
+    "county": "Ontario",
+    "state": "NY",
+    "class": "suburban",
+    "error": 0.011586652460665814
+   },
+   {
+    "geoid": "36071",
+    "county": "Orange",
+    "state": "NY",
+    "class": "suburban",
+    "error": -0.06069184080793699
+   },
+   {
+    "geoid": "36075",
+    "county": "Oswego",
+    "state": "NY",
+    "class": "rural",
+    "error": -0.03369920765083889
+   },
+   {
+    "geoid": "36077",
+    "county": "Otsego",
+    "state": "NY",
+    "class": "rural",
+    "error": 0.048026523864256654
+   },
+   {
+    "geoid": "36079",
+    "county": "Putnam",
+    "state": "NY",
+    "class": "suburban",
+    "error": -0.001822980021268128
+   },
+   {
+    "geoid": "36081",
+    "county": "Queens",
+    "state": "NY",
+    "class": "urban",
+    "error": -0.7090060930597128
+   },
+   {
+    "geoid": "36083",
+    "county": "Rensselaer",
+    "state": "NY",
+    "class": "suburban",
+    "error": 0.021553509710470542
+   },
+   {
+    "geoid": "36085",
+    "county": "Richmond (Staten Island)",
+    "state": "NY",
+    "class": "urban",
+    "error": -0.5131906042242363
+   },
+   {
+    "geoid": "36087",
+    "county": "Rockland",
+    "state": "NY",
+    "class": "suburban",
+    "error": -0.03578253050707747
+   },
+   {
+    "geoid": "36089",
+    "county": "St. Lawrence",
+    "state": "NY",
+    "class": "rural",
+    "error": -0.0029595620700653136
+   },
+   {
+    "geoid": "36097",
+    "county": "Schuyler",
+    "state": "NY",
+    "class": "rural",
+    "error": 0.025905568231546994
+   },
+   {
+    "geoid": "36101",
+    "county": "Steuben",
+    "state": "NY",
+    "class": "rural",
+    "error": -0.0012135493121885332
+   },
+   {
+    "geoid": "36105",
+    "county": "Sullivan",
+    "state": "NY",
+    "class": "rural",
+    "error": -0.051906052519363644
+   },
+   {
+    "geoid": "36107",
+    "county": "Tioga",
+    "state": "NY",
+    "class": "rural",
+    "error": 0.02806730451832451
+   },
+   {
+    "geoid": "36109",
+    "county": "Tompkins",
+    "state": "NY",
+    "class": "suburban",
+    "error": 0.0009356353772320691
+   },
+   {
+    "geoid": "36111",
+    "county": "Ulster",
+    "state": "NY",
+    "class": "suburban",
+    "error": 0.017406009766654407
+   },
+   {
+    "geoid": "36113",
+    "county": "Warren",
+    "state": "NY",
+    "class": "rural",
+    "error": -0.004259092630320205
+   },
+   {
+    "geoid": "36117",
+    "county": "Wayne",
+    "state": "NY",
+    "class": "rural",
+    "error": 0.047457845071259386
+   },
+   {
+    "geoid": "36121",
+    "county": "Wyoming",
+    "state": "NY",
+    "class": "rural",
+    "error": 0.05009737178554752
+   },
+   {
+    "geoid": "39003",
+    "county": "Allen",
+    "state": "OH",
+    "class": "suburban",
+    "error": -0.0020556991993121443
+   },
+   {
+    "geoid": "39007",
+    "county": "Ashtabula",
+    "state": "OH",
+    "class": "rural",
+    "error": -0.013675233289710431
+   },
+   {
+    "geoid": "39011",
+    "county": "Auglaize",
+    "state": "OH",
+    "class": "rural",
+    "error": 0.005854686046922852
+   },
+   {
+    "geoid": "39021",
+    "county": "Champaign",
+    "state": "OH",
+    "class": "rural",
+    "error": 0.011551938798538774
+   },
+   {
+    "geoid": "39027",
+    "county": "Clinton",
+    "state": "OH",
+    "class": "rural",
+    "error": -0.040146955817306096
+   },
+   {
+    "geoid": "39029",
+    "county": "Columbiana",
+    "state": "OH",
+    "class": "suburban",
+    "error": -0.09848353841065949
+   },
+   {
+    "geoid": "39033",
+    "county": "Crawford",
+    "state": "OH",
+    "class": "rural",
+    "error": -0.031919606430709235
+   },
+   {
+    "geoid": "39035",
+    "county": "Cuyahoga",
+    "state": "OH",
+    "class": "urban",
+    "error": -0.051969517367243756
+   },
+   {
+    "geoid": "39037",
+    "county": "Darke",
+    "state": "OH",
+    "class": "rural",
+    "error": 0.01737178429324837
+   },
+   {
+    "geoid": "39041",
+    "county": "Delaware",
+    "state": "OH",
+    "class": "suburban",
+    "error": 0.011358906013849368
+   },
+   {
+    "geoid": "39043",
+    "county": "Erie",
+    "state": "OH",
+    "class": "suburban",
+    "error": -0.11874817986944897
+   },
+   {
+    "geoid": "39051",
+    "county": "Fulton",
+    "state": "OH",
+    "class": "rural",
+    "error": 0.027981075445686066
+   },
+   {
+    "geoid": "39055",
+    "county": "Geauga",
+    "state": "OH",
+    "class": "suburban",
+    "error": 0.01344153895412259
+   },
+   {
+    "geoid": "39057",
+    "county": "Greene",
+    "state": "OH",
+    "class": "suburban",
+    "error": 0.004078196719249583
+   },
+   {
+    "geoid": "39061",
+    "county": "Hamilton",
+    "state": "OH",
+    "class": "urban",
+    "error": 0.010983793580091605
+   },
+   {
+    "geoid": "39063",
+    "county": "Hancock",
+    "state": "OH",
+    "class": "rural",
+    "error": 0.017687113188216808
+   },
+   {
+    "geoid": "39069",
+    "county": "Henry",
+    "state": "OH",
+    "class": "rural",
+    "error": 0.02163316081933997
+   },
+   {
+    "geoid": "39077",
+    "county": "Huron",
+    "state": "OH",
+    "class": "rural",
+    "error": 0.006752414274786567
+   },
+   {
+    "geoid": "39083",
+    "county": "Knox",
+    "state": "OH",
+    "class": "rural",
+    "error": -0.005910330243223738
+   },
+   {
+    "geoid": "39089",
+    "county": "Licking",
+    "state": "OH",
+    "class": "suburban",
+    "error": -0.09631909506328185
+   },
+   {
+    "geoid": "39091",
+    "county": "Logan",
+    "state": "OH",
+    "class": "rural",
+    "error": -0.11508868020627616
+   },
+   {
+    "geoid": "39093",
+    "county": "Lorain",
+    "state": "OH",
+    "class": "suburban",
+    "error": -0.037271607792717654
+   },
+   {
+    "geoid": "39097",
+    "county": "Madison",
+    "state": "OH",
+    "class": "rural",
+    "error": -0.05786921368725195
+   },
+   {
+    "geoid": "39099",
+    "county": "Mahoning",
+    "state": "OH",
+    "class": "suburban",
+    "error": -0.00046112112389606885
+   },
+   {
+    "geoid": "39107",
+    "county": "Mercer",
+    "state": "OH",
+    "class": "rural",
+    "error": -0.012815737326829502
+   },
+   {
+    "geoid": "39109",
+    "county": "Miami",
+    "state": "OH",
+    "class": "suburban",
+    "error": -0.007007425879488438
+   },
+   {
+    "geoid": "39125",
+    "county": "Paulding",
+    "state": "OH",
+    "class": "rural",
+    "error": -0.003540844218602679
+   },
+   {
+    "geoid": "39133",
+    "county": "Portage",
+    "state": "OH",
+    "class": "suburban",
+    "error": -0.09756206573720749
+   },
+   {
+    "geoid": "39139",
+    "county": "Richland",
+    "state": "OH",
+    "class": "suburban",
+    "error": -0.019310428219021403
+   },
+   {
+    "geoid": "39141",
+    "county": "Ross",
+    "state": "OH",
+    "class": "rural",
+    "error": -0.08916595771811664
+   },
+   {
+    "geoid": "39143",
+    "county": "Sandusky",
+    "state": "OH",
+    "class": "rural",
+    "error": 0.008354991893924857
+   },
+   {
+    "geoid": "39145",
+    "county": "Scioto",
+    "state": "OH",
+    "class": "rural",
+    "error": -0.1739813169790212
+   },
+   {
+    "geoid": "39147",
+    "county": "Seneca",
+    "state": "OH",
+    "class": "rural",
+    "error": -0.1953983792982129
+   },
+   {
+    "geoid": "39149",
+    "county": "Shelby",
+    "state": "OH",
+    "class": "rural",
+    "error": -0.011862296455317334
+   },
+   {
+    "geoid": "39151",
+    "county": "Stark",
+    "state": "OH",
+    "class": "suburban",
+    "error": -0.04086310399363635
+   },
+   {
+    "geoid": "39155",
+    "county": "Trumbull",
+    "state": "OH",
+    "class": "suburban",
+    "error": 0.004191320146827215
+   },
+   {
+    "geoid": "39157",
+    "county": "Tuscarawas",
+    "state": "OH",
+    "class": "rural",
+    "error": -0.0463214355070265
+   },
+   {
+    "geoid": "39159",
+    "county": "Union",
+    "state": "OH",
+    "class": "rural",
+    "error": 0.008260312065411557
+   },
+   {
+    "geoid": "39161",
+    "county": "Van Wert",
+    "state": "OH",
+    "class": "rural",
+    "error": 0.014942133931551305
+   },
+   {
+    "geoid": "39169",
+    "county": "Wayne",
+    "state": "OH",
+    "class": "suburban",
+    "error": -0.0005734075508303516
+   },
+   {
+    "geoid": "39171",
+    "county": "Williams",
+    "state": "OH",
+    "class": "rural",
+    "error": -0.009022399441080742
+   },
+   {
+    "geoid": "39173",
+    "county": "Wood",
+    "state": "OH",
+    "class": "suburban",
+    "error": -0.12800103784196015
+   },
+   {
+    "geoid": "42009",
+    "county": "Bedford",
+    "state": "PA",
+    "class": "rural",
+    "error": 0.009058732789447022
+   },
+   {
+    "geoid": "42041",
+    "county": "Cumberland",
+    "state": "PA",
+    "class": "suburban",
+    "error": 0.020112490780207826
+   },
+   {
+    "geoid": "42049",
+    "county": "Erie",
+    "state": "PA",
+    "class": "suburban",
+    "error": -0.08408917854445386
+   },
+   {
+    "geoid": "42063",
+    "county": "Indiana",
+    "state": "PA",
+    "class": "rural",
+    "error": -0.021450657689295105
+   },
+   {
+    "geoid": "42091",
+    "county": "Montgomery",
+    "state": "PA",
+    "class": "suburban",
+    "error": 0.04750512350641167
+   },
+   {
+    "geoid": "42133",
+    "county": "York",
+    "state": "PA",
+    "class": "suburban",
+    "error": 0.023886854219122955
+   },
+   {
+    "geoid": "49011",
+    "county": "Davis",
+    "state": "UT",
+    "class": "suburban",
+    "error": 0.0054176952848442594
+   },
+   {
+    "geoid": "49035",
+    "county": "Salt Lake",
+    "state": "UT",
+    "class": "suburban",
+    "error": -0.021388087146200774
+   },
+   {
+    "geoid": "49045",
+    "county": "Tooele",
+    "state": "UT",
+    "class": "rural",
+    "error": -0.03940544280997915
+   },
+   {
+    "geoid": "49049",
+    "county": "Utah",
+    "state": "UT",
+    "class": "suburban",
+    "error": -0.05966133538176899
+   },
+   {
+    "geoid": "49053",
+    "county": "Washington",
+    "state": "UT",
+    "class": "rural",
+    "error": -0.012845523454007579
+   },
+   {
+    "geoid": "49057",
+    "county": "Weber",
+    "state": "UT",
+    "class": "suburban",
+    "error": -0.0052976415100561836
    }
   ]
  },
- "attached_dominant_counties": [
+ "special_cases": [
+  {
+   "geoid": "11001",
+   "county": "District of Columbia",
+   "state": "DC",
+   "group": "rowhouse",
+   "attached_share": 0.663,
+   "sfd_share_of_homes": 0.11,
+   "parcels_over_acs": 0.799
+  },
+  {
+   "geoid": "24510",
+   "county": "Baltimore city",
+   "state": "MD",
+   "group": "rowhouse",
+   "attached_share": 0.774,
+   "sfd_share_of_homes": 0.147,
+   "parcels_over_acs": 0.947
+  },
+  {
+   "geoid": "36005",
+   "county": "Bronx",
+   "state": "NY",
+   "group": "dense_core",
+   "attached_share": 0.458,
+   "sfd_share_of_homes": 0.065,
+   "parcels_over_acs": 0.322
+  },
+  {
+   "geoid": "36047",
+   "county": "Kings (Brooklyn)",
+   "state": "NY",
+   "group": "rowhouse",
+   "attached_share": 0.639,
+   "sfd_share_of_homes": 0.048,
+   "parcels_over_acs": 0.42
+  },
+  {
+   "geoid": "36061",
+   "county": "New York (Manhattan)",
+   "state": "NY",
+   "group": "dense_core",
+   "attached_share": 0.407,
+   "sfd_share_of_homes": 0.011,
+   "parcels_over_acs": 0.023
+  },
   {
    "geoid": "42101",
    "county": "Philadelphia",
+   "state": "PA",
+   "group": "rowhouse",
    "attached_share": 0.868,
+   "sfd_share_of_homes": 0.085,
    "parcels_over_acs": 0.429
   }
- ],
- "secondary_single_unit_any": {
-  "n": 8,
-  "k": 0.9803,
-  "log_k_mean": -0.0199,
-  "loo_rmse_log": 0.0963,
-  "loo_p10_log": -0.1433,
-  "loo_p90_log": 0.0967,
-  "loo_max_abs_log": 0.1526,
-  "counties": [
-   {
-    "geoid": "42001",
-    "county": "Adams",
-    "actual_over_estimate": 1.0052
-   },
-   {
-    "geoid": "42043",
-    "county": "Dauphin",
-    "actual_over_estimate": 0.8665
-   },
-   {
-    "geoid": "42071",
-    "county": "Lancaster",
-    "actual_over_estimate": 0.8585
-   },
-   {
-    "geoid": "42121",
-    "county": "Venango",
-    "actual_over_estimate": 1.0405
-   },
-   {
-    "geoid": "42087",
-    "county": "Mifflin",
-    "actual_over_estimate": 1.0212
-   },
-   {
-    "geoid": "42119",
-    "county": "Union",
-    "actual_over_estimate": 1.1476
-   },
-   {
-    "geoid": "42013",
-    "county": "Blair",
-    "actual_over_estimate": 0.9956
-   },
-   {
-    "geoid": "42027",
-    "county": "Centre",
-    "actual_over_estimate": 1.1015
-   }
-  ]
- }
+ ]
 }
