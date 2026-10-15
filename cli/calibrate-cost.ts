@@ -35,6 +35,7 @@ const num = (x: unknown) => (x == null ? 0 : Number(x));
 
 async function main(): Promise<void> {
   const final = process.argv.includes("--final");
+  const validate = process.argv.includes("--validate");
   const files = ["scenarios", "value_gap", "hazards"].map((f) => parseYaml(readFileSync(`assumptions/${f}.yaml`, "utf8")) as AssumptionFile);
   const central: Draws = new Map(files.flatMap((f) => f.parameters.map((p) => [p.id, Float64Array.of(p.value)] as const)));
   const elig = parseYaml(readFileSync("assumptions/eligibility.yaml", "utf8")) as AssumptionFile;
@@ -45,15 +46,15 @@ async function main(): Promise<void> {
 
   const permits = await read<{ geoid: string; year: number; units_1: unknown; value_1: unknown }>("permits_county_annual", ["geoid", "year", "units_1", "value_1"]);
   type Acs = { geoid: string; units_1_detached: number | null; housing_units: number | null; median_value_usd: number | null; median_value_built_2020_later_usd: number | null;
-    median_household_income_usd: number | null; household_income_p60_usd: number | null; household_income_p80_usd: number | null; median_real_estate_taxes_usd: number | null };
+    median_household_income_usd: number | null; household_income_p60_usd: number | null; household_income_p80_usd: number | null; median_real_estate_taxes_usd: number | null; occupied: number | null };
   const acs = new Map((await read<Acs>("acs5_housing", ["geoid", "units_1_detached", "housing_units", "median_value_usd", "median_value_built_2020_later_usd",
-    "median_household_income_usd", "household_income_p60_usd", "household_income_p80_usd", "median_real_estate_taxes_usd"])).map((r) => [r.geoid, r]));
+    "median_household_income_usd", "household_income_p60_usd", "household_income_p80_usd", "median_real_estate_taxes_usd", "occupied"])).map((r) => [r.geoid, r]));
   const land = new Map((await read<{ geoid: string; land_sqmi: number }>("county_land_area", ["geoid", "land_sqmi"])).map((r) => [r.geoid, r.land_sqmi]));
   const ho = new Map((await read<{ geoid: string; premium_per_policy_2022: number | null }>("homeowners_insurance_county", ["geoid", "premium_per_policy_2022"])).map((r) => [r.geoid, r.premium_per_policy_2022]));
   const natPremium = ho.get("00000") ?? 1900;
 
   // Counties that build steadily: single-family permits every year 2020–2024, none below 60% of their mean, mean ≥ 30.
-  type Obs = { geoid: string; observed: number; lots: number; county: ValueGapCounty };
+  type Obs = { geoid: string; observed: number; lots: number; households: number; county: ValueGapCounty };
   const obs: Obs[] = [];
   for (const [g, rows] of Map.groupBy(permits.filter((r) => YEARS.includes(Number(r.year))), (r) => r.geoid)) {
     const units = YEARS.map((y) => num(rows.find((r) => Number(r.year) === y)?.units_1));
@@ -64,7 +65,7 @@ async function main(): Promise<void> {
     const density = (a.housing_units ?? 0) / l;
     const cls = density >= 750 ? "urban" : density >= 75 ? "suburban" : "rural";
     obs.push({
-      geoid: g, observed: mean, lots: a.units_1_detached,
+      geoid: g, observed: mean, lots: a.units_1_detached, households: a.occupied ?? 0,
       county: {
         hardCostPerHome: val, feesPerHome: Float64Array.of(central.get("fees_per_unit_pa_now")![0]!),
         medianValue: a.median_value_usd, newHomeValue: a.median_value_built_2020_later_usd, medianHouseholdIncome: a.median_household_income_usd ?? 0,
@@ -94,6 +95,32 @@ async function main(): Promise<void> {
   const err = (o: Obs, os: Obs[], m: number) => Math.log((o.observed + 0.5) / (level(os, m) * P(o, m) * o.lots + 0.5));
   const mae = (xs: number[]) => xs.reduce((s, x) => s + Math.abs(x), 0) / xs.length;
 
+  if (validate) {
+    // Validation of the descriptive value gap (D-061): locked counties, multiplier fixed at 1, scored once.
+    const VALIDATION_FILE = "validation/final_value_gap_validation.json";
+    if (existsSync(VALIDATION_FILE)) throw new Error(`${VALIDATION_FILE} exists: the locked counties have been scored once`);
+    const rows = locked.map((o) => {
+      const r = valueGap(o.county, central, treasury, 1);
+      return { geoid: o.geoid, gapShare: r.gap[0]! / r.valueCeiling[0]!, rate: (1000 * o.observed) / Math.max(1, o.households) };
+    });
+    const rank = (xs: number[]) => { const idx = xs.map((x, i) => [x, i] as const).sort((a, b) => a[0] - b[0]); const r = new Array<number>(xs.length); idx.forEach(([, i], k) => (r[i] = k)); return r; };
+    const spearman = (x: number[], y: number[]) => { const rx = rank(x), ry = rank(y), n = x.length; return 1 - (6 * rx.reduce((s, v, i) => s + (v - ry[i]!) ** 2, 0)) / (n * (n * n - 1)); };
+    const median = (xs: number[]) => { const s = [...xs].sort((a, b) => a - b); return s.length ? s[Math.floor(s.length / 2)]! : NaN; };
+    const withGap = rows.filter((x) => x.gapShare > 0), noGap = rows.filter((x) => x.gapShare <= 0);
+    const quart = [0.25, 0.5, 0.75].map((q) => [...rows].sort((a, b) => a.gapShare - b.gapShare)[Math.floor(q * (rows.length - 1))]!.gapShare);
+    const byQuartile = [0, 1, 2, 3].map((k) => median(rows.filter((x) => (k === 0 || x.gapShare > quart[k - 1]!) && (k === 3 || x.gapShare <= quart[k]!)).map((x) => x.rate)));
+    const out = {
+      description: "Descriptive value gap vs observed single-family building, locked counties never used in any fit, scored once (D-061)",
+      counties: rows.length,
+      spearman_gap_share_vs_permits_per_1000_households: Number(spearman(rows.map((x) => x.gapShare), rows.map((x) => x.rate)).toFixed(3)),
+      median_permits_per_1000_households: { value_gap: Number(median(withGap.map((x) => x.rate)).toFixed(2)), no_value_gap: Number(median(noGap.map((x) => x.rate)).toFixed(2)), n_value_gap: withGap.length, n_no_value_gap: noGap.length },
+      median_permits_by_gap_quartile_low_to_high: byQuartile.map((x) => Number(x.toFixed(2))),
+      gap_share_quartile_cuts: quart.map((x) => Number(x.toFixed(3))),
+    };
+    writeFileSync(VALIDATION_FILE, JSON.stringify(out, null, 1) + "\n");
+    console.log(JSON.stringify(out, null, 1));
+    return;
+  }
   const mHat = fit(tune);
   // Diagnostics: lots only (the gap ignored) and lots × growth in housing stock as exposure.
   const lotsOnly = tune.map((o) => { const rest = tune.filter((q) => q !== o); const A = rest.reduce((s, q) => s + q.observed, 0) / rest.reduce((s, q) => s + q.lots, 0); return Math.log((o.observed + 0.5) / (A * o.lots + 0.5)); });

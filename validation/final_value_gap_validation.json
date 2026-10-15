@@ -1,0 +1,22 @@
+{
+ "description": "Descriptive value gap vs observed single-family building, locked counties never used in any fit, scored once (D-061)",
+ "counties": 257,
+ "spearman_gap_share_vs_permits_per_1000_households": -0.16,
+ "median_permits_per_1000_households": {
+  "value_gap": 5.65,
+  "no_value_gap": 7.27,
+  "n_value_gap": 120,
+  "n_no_value_gap": 137
+ },
+ "median_permits_by_gap_quartile_low_to_high": [
+  8.13,
+  7.37,
+  5.31,
+  6.27
+ ],
+ "gap_share_quartile_cuts": [
+  -0.212,
+  -0.027,
+  0.177
+ ]
+}

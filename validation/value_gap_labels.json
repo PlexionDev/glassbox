@@ -1,0 +1,37 @@
+{
+ "description": "Binding-constraint labels and value gap vs single-family permits per 1,000 households, 2020\u20132024 (no parameter fitted to these counties; D-061)",
+ "states": {
+  "42": {
+   "median_permits_per_1000_households_by_label": {
+    "demand": {
+     "n": 3,
+     "median": 2.35
+    },
+    "value gap": {
+     "n": 51,
+     "median": 2.47
+    },
+    "zoning": {
+     "n": 13,
+     "median": 3.83
+    }
+   },
+   "spearman_gap_share_vs_permit_rate": -0.301,
+   "map": "validation/maps/value_gap_42.svg"
+  },
+  "33": {
+   "median_permits_per_1000_households_by_label": {
+    "value gap": {
+     "n": 5,
+     "median": 6.37
+    },
+    "zoning": {
+     "n": 5,
+     "median": 5.38
+    }
+   },
+   "spearman_gap_share_vs_permit_rate": 0.091,
+   "map": "validation/maps/value_gap_33.svg"
+  }
+ }
+}
