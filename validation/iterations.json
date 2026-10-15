@@ -130,6 +130,21 @@
     "lot_room_loo_mae": 0.0403
    },
    "decision": "D-057 iteration 8 (Paul's decision): robust error metric for all model choices from now on"
+  },
+  {
+   "family": "value_gap_calibration",
+   "change": "Fit the land-and-profit multiplier so A × P_pencil × single-family lots matches observed permits in 1,108 steadily building tuning counties (257 locked)",
+   "tuning_error_before": {
+    "multiplier": 1.0,
+    "hide_one_mae_log": 0.739,
+    "lots_only_mae": 0.687
+   },
+   "tuning_error_after": {
+    "multiplier": "0.0 (grid boundary — not identified)",
+    "hide_one_mae_log": 0.683,
+    "spearman_pencil_share_vs_permits_per_lot": 0.198
+   },
+   "decision": "D-061: not adopted — with lots as the only scale, the value-to-cost ratio adds no out-of-sample accuracy over lots alone, and the fit runs to a corner (no land, no profit); locked counties not scored; next: model building per lot with demand (job growth, vacancy) alongside the pencil share"
   }
  ]
 }

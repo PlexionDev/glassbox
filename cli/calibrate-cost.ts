@@ -1,0 +1,124 @@
+/**
+ * Calibrate the cost floor to observed building (D-061).
+ *
+ * What:   Fits the multiplier on land cost and builder profit (vg_land_profit_multiplier) so that
+ *         estimated single-family building — the share of projects that pencil (log-normal spread σ
+ *         around the county's value-to-cost ratio) × single-family lots × an uptake level — matches
+ *         observed single-family permits in counties that build steadily. Not a zero-gap target:
+ *         places can carry a gap and still build some homes; the fit asks how much.
+ * Split:  candidate counties are locked by the cross-validation rule (family value_gap_calibration,
+ *         ~20%, salted hash of the GEOID, D-057); the multiplier and level are fitted on the rest,
+ *         with hide-one-county errors; `--final` scores the locked counties once (before and after).
+ * Usage:  node cli/calibrate-cost.ts            (tuning; writes validation/value_gap_calibration.json)
+ *         node cli/calibrate-cost.ts --final    (scores the locked set once)
+ */
+
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { asyncBufferFromFile, parquetReadObjects } from "hyparquet";
+import { parse as parseYaml } from "yaml";
+import { normalCdf, valueGap, type AssumptionFile, type Draws, type ValueGapCounty } from "../model/index.ts";
+
+const DATA = "data/processed";
+const FINAL_FILE = "validation/final_value_gap_calibration.json";
+const SALT = "permit-locked-test-2026-10-15"; // the D-057 lock salt (unchanged by the rename, on purpose)
+const FAMILY = "value_gap_calibration";
+const GRID = Array.from({ length: 101 }, (_, i) => i * 0.02); // multiplier 0.00–2.00
+const YEARS = [2020, 2021, 2022, 2023, 2024];
+
+const lockedByRule = (unit: string) => parseInt(createHash("sha256").update(`${SALT}|${FAMILY}|${unit}`).digest("hex").slice(0, 12), 16) / 16 ** 12 < 0.2;
+
+async function read<T>(table: string, columns: string[]): Promise<T[]> {
+  return (await parquetReadObjects({ file: await asyncBufferFromFile(`${DATA}/${table}.parquet`), columns })) as unknown as T[];
+}
+const num = (x: unknown) => (x == null ? 0 : Number(x));
+
+async function main(): Promise<void> {
+  const final = process.argv.includes("--final");
+  const files = ["scenarios", "value_gap", "hazards"].map((f) => parseYaml(readFileSync(`assumptions/${f}.yaml`, "utf8")) as AssumptionFile);
+  const central: Draws = new Map(files.flatMap((f) => f.parameters.map((p) => [p.id, Float64Array.of(p.value)] as const)));
+  const elig = parseYaml(readFileSync("assumptions/eligibility.yaml", "utf8")) as AssumptionFile;
+  const kOf = (cls: string) => elig.parameters.find((p) => p.id === `eligible_k_${cls}`)!.value;
+  const sigma = central.get("yield_dispersion")![0]!;
+  const rates = await read<{ year: number; ust_10y_pct: number | null; partial_year: boolean }>("treasury_yields_annual", ["year", "ust_10y_pct", "partial_year"]);
+  const treasury = (rates.filter((r) => !r.partial_year && r.ust_10y_pct != null).sort((a, b) => Number(b.year) - Number(a.year))[0]!.ust_10y_pct ?? 4) / 100;
+
+  const permits = await read<{ geoid: string; year: number; units_1: unknown; value_1: unknown }>("permits_county_annual", ["geoid", "year", "units_1", "value_1"]);
+  type Acs = { geoid: string; units_1_detached: number | null; housing_units: number | null; median_value_usd: number | null; median_value_built_2020_later_usd: number | null;
+    median_household_income_usd: number | null; household_income_p60_usd: number | null; household_income_p80_usd: number | null; median_real_estate_taxes_usd: number | null };
+  const acs = new Map((await read<Acs>("acs5_housing", ["geoid", "units_1_detached", "housing_units", "median_value_usd", "median_value_built_2020_later_usd",
+    "median_household_income_usd", "household_income_p60_usd", "household_income_p80_usd", "median_real_estate_taxes_usd"])).map((r) => [r.geoid, r]));
+  const land = new Map((await read<{ geoid: string; land_sqmi: number }>("county_land_area", ["geoid", "land_sqmi"])).map((r) => [r.geoid, r.land_sqmi]));
+  const ho = new Map((await read<{ geoid: string; premium_per_policy_2022: number | null }>("homeowners_insurance_county", ["geoid", "premium_per_policy_2022"])).map((r) => [r.geoid, r.premium_per_policy_2022]));
+  const natPremium = ho.get("00000") ?? 1900;
+
+  // Counties that build steadily: single-family permits every year 2020–2024, none below 60% of their mean, mean ≥ 30.
+  type Obs = { geoid: string; observed: number; lots: number; county: ValueGapCounty };
+  const obs: Obs[] = [];
+  for (const [g, rows] of Map.groupBy(permits.filter((r) => YEARS.includes(Number(r.year))), (r) => r.geoid)) {
+    const units = YEARS.map((y) => num(rows.find((r) => Number(r.year) === y)?.units_1));
+    const mean = units.reduce((a, b) => a + b, 0) / units.length;
+    const a = acs.get(g), l = land.get(g) ?? 0;
+    if (mean < 30 || Math.min(...units) < 0.6 * mean || !a?.units_1_detached || !a.median_value_built_2020_later_usd || !a.median_value_usd || !(l > 0)) continue;
+    const val = rows.reduce((s, r) => s + num(r.value_1), 0) / Math.max(1, rows.reduce((s, r) => s + num(r.units_1), 0));
+    const density = (a.housing_units ?? 0) / l;
+    const cls = density >= 750 ? "urban" : density >= 75 ? "suburban" : "rural";
+    obs.push({
+      geoid: g, observed: mean, lots: a.units_1_detached,
+      county: {
+        hardCostPerHome: val, feesPerHome: Float64Array.of(central.get("fees_per_unit_pa_now")![0]!),
+        medianValue: a.median_value_usd, newHomeValue: a.median_value_built_2020_later_usd, medianHouseholdIncome: a.median_household_income_usd ?? 0,
+        incomeP60: a.household_income_p60_usd ?? 0, incomeP80: a.household_income_p80_usd ?? 0,
+        propertyTaxRate: a.median_real_estate_taxes_usd ? a.median_real_estate_taxes_usd / a.median_value_usd : 0.012,
+        homeownersInsurance: Float64Array.of((ho.get(g) ?? natPremium) * central.get("ins_premium_growth_since_2022")![0]!),
+        vacantOther: 0, pre1940: 0,
+      },
+    });
+    void kOf(cls);
+  }
+  // Lock (append-only, same rule as pipeline/crossval.py); record the candidate units for the lock file.
+  writeFileSync("validation/value_gap_calibration_units.json", JSON.stringify({ family: FAMILY, units: obs.map((o) => o.geoid).sort() }) + "\n");
+  const tune = obs.filter((o) => !lockedByRule(o.geoid)), locked = obs.filter((o) => lockedByRule(o.geoid));
+
+  // Share that pencils at multiplier m: value-to-cost log-normal around the county ratio (σ, D-051).
+  const pencil = (o: Obs, m: number) => {
+    const p = new Map(central); p.set("vg_land_profit_multiplier", Float64Array.of(m));
+    const r = valueGap(o.county, p, treasury, 1);
+    return normalCdf(Math.log(r.valueCeiling[0]! / r.costFloor[0]!) / sigma);
+  };
+  const cache = new Map<string, number>();
+  const P = (o: Obs, m: number) => { const k = `${o.geoid}|${m}`; if (!cache.has(k)) cache.set(k, pencil(o, m)); return cache.get(k)!; };
+  const level = (os: Obs[], m: number) => os.reduce((s, o) => s + o.observed, 0) / os.reduce((s, o) => s + P(o, m) * o.lots, 0);
+  const nll = (os: Obs[], m: number) => { const A = level(os, m); return os.reduce((s, o) => { const mu = A * P(o, m) * o.lots; return s + mu - (mu > 0 ? o.observed * Math.log(mu) : 0); }, 0); };
+  const fit = (os: Obs[]) => GRID.reduce((b, m) => { const v = nll(os, m); return v < b.v ? { m, v } : b; }, { m: NaN, v: Infinity }).m;
+  const err = (o: Obs, os: Obs[], m: number) => Math.log((o.observed + 0.5) / (level(os, m) * P(o, m) * o.lots + 0.5));
+  const mae = (xs: number[]) => xs.reduce((s, x) => s + Math.abs(x), 0) / xs.length;
+
+  const mHat = fit(tune);
+  // Diagnostics: lots only (the gap ignored) and lots × growth in housing stock as exposure.
+  const lotsOnly = tune.map((o) => { const rest = tune.filter((q) => q !== o); const A = rest.reduce((s, q) => s + q.observed, 0) / rest.reduce((s, q) => s + q.lots, 0); return Math.log((o.observed + 0.5) / (A * o.lots + 0.5)); });
+  const rank = (xs: number[]) => { const idx = xs.map((x, i) => [x, i] as const).sort((a, b) => a[0] - b[0]); const r = new Array<number>(xs.length); idx.forEach(([, i], k) => (r[i] = k)); return r; };
+  const spearman = (x: number[], y: number[]) => { const rx = rank(x), ry = rank(y), n = x.length; const d2 = rx.reduce((s, v, i) => s + (v - ry[i]!) ** 2, 0); return 1 - (6 * d2) / (n * (n * n - 1)); };
+  const ratio = tune.map((o) => Math.log((P(o, 1) + 1e-9)));
+  const perLot = tune.map((o) => Math.log(o.observed / o.lots));
+  const diagnostics = { lots_only_hide_one_mae: Number(mae(lotsOnly).toFixed(3)), spearman_pencil_share_vs_permits_per_lot: Number(spearman(ratio, perLot).toFixed(3)) };
+  const hideOne = (fixed?: number) => tune.map((o) => { const rest = tune.filter((q) => q !== o); return err(o, rest, fixed ?? fit(rest)); });
+  const before = hideOne(1), after = hideOne();
+  const result = {
+    method: "Poisson fit of mean single-family permits 2020–2024 in steadily building counties to A × P_pencil(value ceiling ÷ cost floor; σ) × single-family lots, over the land-and-profit multiplier m (grid 0–2) with A profiled out; hide-one-county errors log((actual + 0.5) / (estimate + 0.5)) (D-061)",
+    counties: { candidates: obs.length, tuning: tune.length, locked: locked.length },
+    multiplier: Number(mHat.toFixed(2)),
+    tuning_hide_one_mae: { before_multiplier_1: Number(mae(before).toFixed(3)), after: Number(mae(after).toFixed(3)) },
+    diagnostics,
+    locked: "scored once with --final",
+  };
+  if (final) {
+    if (existsSync(FINAL_FILE)) throw new Error(`${FINAL_FILE} exists: the locked counties have been scored once`);
+    const score = (m: number) => Number(mae(locked.map((o) => err(o, tune, m))).toFixed(3));
+    writeFileSync(FINAL_FILE, JSON.stringify({ description: "Locked value-gap calibration counties, scored once (D-061)", locked_counties: locked.length, mae_before_multiplier_1: score(1), mae_after: score(mHat), multiplier: mHat }, null, 1) + "\n");
+  }
+  writeFileSync("validation/value_gap_calibration.json", JSON.stringify(result, null, 1) + "\n");
+  console.log(JSON.stringify(result, null, 1));
+}
+
+main().catch((e: unknown) => { console.error(e instanceof Error ? e.message : e); process.exit(1); });

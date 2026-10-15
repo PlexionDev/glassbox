@@ -95,6 +95,8 @@ export function valueGap(c: ValueGapCounty, p: Draws, treasury10y: number, draws
   const rehab = v("vg_rehab_cost_per_home"), acq = v("vg_vacant_acquisition_share_of_value"), rehabValue = v("vg_rehabbed_value_share");
   const returnRate = v("vg_vacant_return_rate_if_pencils"), rehabSigma = v("yield_dispersion");
   const predev = v("vg_predevelopment_share_of_direct"), unrecoverable = v("vg_vacant_unrecoverable_share");
+  // Calibrated to observed building (D-061): scales land and builder profit, the least-measured parts of cost.
+  const landProfit = v("vg_land_profit_multiplier");
   const out: ValueGapResult = {
     costFloor: new Float64Array(draws), marketValue: new Float64Array(draws), affordablePrice: new Float64Array(draws), affordableAtMedian: new Float64Array(draws),
     valueCeiling: new Float64Array(draws), gap: new Float64Array(draws), rehabReturnsPerYear: new Float64Array(draws), rehabGap: new Float64Array(draws),
@@ -105,9 +107,9 @@ export function valueGap(c: ValueGapCounty, p: Draws, treasury10y: number, draws
     const direct = hard * (1 + soft[d]!) + c.feesPerHome[d]!;
     const construction = 0.5 * direct * rate * (months[d]! / 12);
     // Land from its share of total cost; land and predevelopment carry interest through approval.
-    const landCost = (direct * land[d]!) / (1 - land[d]!);
+    const landCost = ((direct * land[d]!) / (1 - land[d]!)) * landProfit[d]!;
     const approvalCarry = (landCost + predev[d]! * direct) * rate * (approval[d]! / 12);
-    const floor = (direct + construction + approvalCarry + landCost) * (1 + margin[d]!);
+    const floor = (direct + construction + approvalCarry + landCost) * (1 + margin[d]! * landProfit[d]!);
     // What new homes sell for here (ACS: homes built 2020+), else the county median × the national new-home premium.
     const market = c.newHomeValue > 0 ? c.newHomeValue : c.medianValue * premium[d]!;
     const mortgage = treasury10y + mSpread[d]! / 100; // spread is in percentage points

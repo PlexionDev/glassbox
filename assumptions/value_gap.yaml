@@ -222,3 +222,16 @@ parameters:
     evidence: judgment
     last_reviewed: 2026-10-15
 
+  - id: vg_land_profit_multiplier
+    label: "Calibration multiplier on land cost and builder profit in the cost floor"
+    value: 1.0
+    distribution: { type: fixed }
+    units: multiplier
+    source: "Placeholder until calibrated to observed building (cli/calibrate-cost.ts, D-061)"
+    citation: >-
+      Fitted so the share of projects that pencil × eligible lots matches observed single-family permits in counties that build steadily (tuning counties; locked counties scored once).
+    rationale: >-
+      Land and profit are the least-measured parts of cost; the first Pennsylvania run showed counties that build steadily with gaps, so these are scaled to fit observed building rather than to a zero gap.
+    evidence: judgment
+    last_reviewed: 2026-10-15
+

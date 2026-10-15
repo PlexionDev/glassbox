@@ -1,0 +1,18 @@
+{
+ "method": "Poisson fit of mean single-family permits 2020–2024 in steadily building counties to A × P_pencil(value ceiling ÷ cost floor; σ) × single-family lots, over the land-and-profit multiplier m (grid 0–2) with A profiled out; hide-one-county errors log((actual + 0.5) / (estimate + 0.5)) (D-061)",
+ "counties": {
+  "candidates": 1365,
+  "tuning": 1108,
+  "locked": 257
+ },
+ "multiplier": 0,
+ "tuning_hide_one_mae": {
+  "before_multiplier_1": 0.739,
+  "after": 0.683
+ },
+ "diagnostics": {
+  "lots_only_hide_one_mae": 0.687,
+  "spearman_pencil_share_vs_permits_per_lot": 0.198
+ },
+ "locked": "scored once with --final"
+}

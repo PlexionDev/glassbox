@@ -38,7 +38,7 @@ ITERATIONS = ROOT / "validation/iterations.json"
 FINAL = ROOT / "validation/final_accuracy.json"
 SALT = "permit-locked-test-2026-10-15"  # fixed before any cross-validation result was seen
 LOCK_SHARE = 0.20
-FAMILIES = ("eligible_lots", "lot_room", "sibling_zoning", "fees", "adu_uptake", "demand")
+FAMILIES = ("eligible_lots", "lot_room", "sibling_zoning", "fees", "adu_uptake", "demand", "value_gap_calibration")
 
 
 def _u(family: str, unit: str) -> float:
