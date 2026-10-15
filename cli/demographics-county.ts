@@ -127,3 +127,40 @@ export async function countyDemographics(dir: string, stateFips: string, geoids:
   }
   return { counties, missing };
 }
+
+
+export interface Mismatch {
+  geoid: string;
+  /** Owner households by householder age band: total, with ≥ 2 more bedrooms than people ("room to spare"), with more people than bedrooms + 1 ("crowded"). */
+  owners: Record<string, { households: number; room_to_spare: number; crowded: number }>;
+  renters: Record<string, { households: number; room_to_spare: number; crowded: number }>;
+  /** Owner households 65+ with room to spare, and young renter households (under 35) that are crowded. */
+  older_owners_room_to_spare: number;
+  young_renters_crowded: number;
+}
+
+/**
+ * Bedroom mismatch (D-062): from the ACS PUMS crosstab of bedrooms × household size × householder age
+ * (allocated to counties). "Room to spare" = bedrooms − people ≥ 2; "crowded" = people > bedrooms + 1
+ * (studios count as one bedroom). 5+ bedrooms and 5+ people are top-coded, so both are lower bounds.
+ */
+export async function bedroomMismatch(dir: string, stateFips: string): Promise<Mismatch[]> {
+  const rows = (await read<{ geoid: string; tenure: string; age_band: string; bedrooms: number; persons: number; households: number }>(
+    dir, "pums_bedrooms_household_size", ["geoid", "tenure", "age_band", "bedrooms", "persons", "households"])).filter((r) => r.geoid.startsWith(stateFips));
+  const out = new Map<string, Mismatch>();
+  for (const r of rows) {
+    const m = out.get(r.geoid) ?? out.set(r.geoid, { geoid: r.geoid, owners: {}, renters: {}, older_owners_room_to_spare: 0, young_renters_crowded: 0 }).get(r.geoid)!;
+    const side = r.tenure === "owner_occupied" ? m.owners : m.renters;
+    const cell = side[r.age_band] ?? (side[r.age_band] = { households: 0, room_to_spare: 0, crowded: 0 });
+    const beds = Math.max(1, Number(r.bedrooms)), people = Number(r.persons), hh = Number(r.households);
+    cell.households += hh;
+    if (beds - people >= 2) cell.room_to_spare += hh;
+    if (people > beds + 1) cell.crowded += hh;
+    if (r.tenure === "owner_occupied" && ["65_74", "75_84", "85_plus"].includes(r.age_band) && beds - people >= 2) m.older_owners_room_to_spare += hh;
+    if (r.tenure === "renter_occupied" && r.age_band === "under_35" && people > beds + 1) m.young_renters_crowded += hh;
+  }
+  const round = (o: Record<string, { households: number; room_to_spare: number; crowded: number }>) => {
+    for (const k of Object.keys(o)) for (const f of ["households", "room_to_spare", "crowded"] as const) o[k]![f] = Math.round(o[k]![f]);
+  };
+  return [...out.values()].map((m) => (round(m.owners), round(m.renters), { ...m, older_owners_room_to_spare: Math.round(m.older_owners_room_to_spare), young_renters_crowded: Math.round(m.young_renters_crowded) }));
+}
