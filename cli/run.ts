@@ -28,6 +28,7 @@ import {
   drawParameters,
   napkinCheck,
   param,
+  absorptionDraws,
   applyConditions,
   conditionMultipliers,
   eligibleLots,
@@ -61,7 +62,8 @@ const MM_REFERENCE_GEOID = "41051"; // Multnomah County, OR (Portland): sibling 
 const SENSITIVITY_DRAWS = 1000; // tornado re-runs use fewer draws; same seed
 const COST_YEARS = 5; // recent years of permit valuations used for cost scalers
 const DATA = "data/processed";
-const TABLES = ["permits_county_annual", "acs5_housing", "treasury_yields_annual", "county_land_area"];
+const TABLES = ["permits_county_annual", "acs5_housing", "treasury_yields_annual", "county_land_area", "qcew_county_annual"];
+const JOBS_FROM = 2019, JOBS_TO = 2024; // job growth window for the demand layer
 
 async function read<T>(table: string, columns: string[]): Promise<T[]> {
   return (await parquetReadObjects({ file: await asyncBufferFromFile(`${DATA}/${table}.parquet`), columns })) as unknown as T[];
@@ -76,7 +78,9 @@ interface PermitRow {
 interface AcsRow {
   geoid: string; units_1_detached: number | null; units_1_attached: number | null; housing_units: number | null;
   built_1939_earlier: number | null; year_built_total: number | null; median_gross_rent_usd: number | null; median_value_usd: number | null;
+  occupied: number | null; vacant_for_rent: number | null; vacant_for_sale: number | null;
 }
+interface JobsRow { geoid: string; year: number; employment: number | null }
 interface LandRow { geoid: string; land_sqmi: number }
 interface TruthRow { geoid: string; truth_definition: string; sf_parcels: number | null; confidence: string; terms: string }
 interface RateRow { year: number; ust_10y_pct: number | null; partial_year: boolean }
@@ -141,7 +145,7 @@ async function main(): Promise<void> {
   const mine = permits.filter((r) => r.state_fips === stateFips);
   if (mine.length === 0) throw new Error(`no permit data for state FIPS ${stateFips} — run \`make data\``);
   const records: PermitRecord[] = mine.map((r) => ({ geoid: r.geoid, name: r.county_name, year: Number(r.year), units: num(r.units_total) }));
-  const acs = new Map((await read<AcsRow>("acs5_housing", ["geoid", "units_1_detached", "units_1_attached", "housing_units", "built_1939_earlier", "year_built_total", "median_gross_rent_usd", "median_value_usd"])).map((r) => [r.geoid, r]));
+  const acs = new Map((await read<AcsRow>("acs5_housing", ["geoid", "units_1_detached", "units_1_attached", "housing_units", "built_1939_earlier", "year_built_total", "median_gross_rent_usd", "median_value_usd", "occupied", "vacant_for_rent", "vacant_for_sale"])).map((r) => [r.geoid, r]));
   const rates = (await read<RateRow>("treasury_yields_annual", ["year", "ust_10y_pct", "partial_year"]))
     .filter((r) => !r.partial_year && r.ust_10y_pct != null).sort((a, b) => Number(a.year) - Number(b.year));
   const rateRow = rates[rates.length - 1]!;
@@ -299,6 +303,25 @@ async function main(): Promise<void> {
     return { geoid: c.geoid, name: c.name, confidence: e.confidence, density_class: e.densityClass, basis: e.basis, acs_detached: pr.acsDetached,
              eligible_lots: roundRange(range(e.draws)), lot_room_share: { p10: Number(rr.p10.toFixed(3)), p50: Number(rr.p50.toFixed(3)), p90: Number(rr.p90.toFixed(3)) } };
   });
+  // Demand layer v1 (D-048): share of added supply absorbed within five years.
+  const jobs = await read<JobsRow>("qcew_county_annual", ["geoid", "year", "employment"]);
+  const emp = (g: string, y: number) => jobs.find((r) => r.geoid === g && Number(r.year) === y)?.employment ?? null;
+  const demandDrawsP = {
+    healthyVacancy: get(params, "demand_healthy_vacancy"), vacancyResponse: get(params, "demand_vacancy_response"),
+    jobDeclineResponse: get(params, "demand_job_decline_response"), floor: get(params, "demand_absorption_floor"),
+  };
+  const demand = contexts.map((c) => {
+    const a = acs.get(c.geoid);
+    const avail = (a?.vacant_for_rent ?? 0) + (a?.vacant_for_sale ?? 0);
+    const vacancy = a?.occupied ? avail / (a.occupied + avail) : 0;
+    const e0 = emp(c.geoid, JOBS_FROM), e1 = emp(c.geoid, JOBS_TO);
+    const growth = e0 && e1 ? (e1 / e0) ** (1 / (JOBS_TO - JOBS_FROM)) - 1 : 0;
+    c.absorptionDraws = absorptionDraws({ availableVacancy: vacancy, jobGrowth: growth }, demandDrawsP);
+    const r = range(c.absorptionDraws);
+    return { geoid: c.geoid, name: c.name, available_vacancy: Number(vacancy.toFixed(4)), job_growth_per_year: Number(growth.toFixed(4)),
+             absorption: { p10: Number(r.p10.toFixed(3)), p50: Number(r.p50.toFixed(3)), p90: Number(r.p90.toFixed(3)) } };
+  });
+
   // Zoning restrictiveness for missing middle (D-045): own layer, else borrowed from same-state siblings.
   const siblingRows = (JSON.parse(readFileSync("validation/zoning_siblings.json", "utf8")) as {
     rows: { geoid: string; state: string; use_as_sibling: boolean; share_sf_only: number; share_sf_only_low: number | null; share_sf_only_high: number | null }[];
@@ -410,6 +433,7 @@ async function main(): Promise<void> {
       counties_flagged_for_review: flags.map((f) => ({ ...f, ratio: Number(f.ratio.toFixed(2)) })),
     },
     excluded_counties: excluded,
+    demand_absorption: { method: `1 − λ·excess available vacancy − μ·job decline (BLS QCEW ${JOBS_FROM}–${JOBS_TO}), floored — D-048`, counties: demand },
     zoning_single_family_only_share: { method: "own open zoning layer where available, else drawn from same-state sibling counties (D-045); share by land area", counties: zoning },
     eligible_lots: {
       method: "parcel counts where usable (high); rural/suburban: ACS detached × validated ratio with that class's validation errors (medium); urban, rowhouse-dominant and dense-core counties: wide ranges (low). Lot room = share of lots ≥ ~5,000 sq ft from density and housing age, used relative to the reference place — D-042, D-046",

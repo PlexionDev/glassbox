@@ -40,7 +40,7 @@ sources:
     files: "{vintage}/table-based-SF/data/5YRData/acsdt5y{vintage}-{table}.dat"
     fetch:
       vintage: 2024
-      tables: [b25001, b25024, b25032, b25034, b25077, b25064]
+      tables: [b25001, b25002, b25004, b25024, b25032, b25034, b25077, b25064]
     license: Public domain (U.S. Government work, 17 U.S.C. 105)
     license_status: ok
     terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
@@ -164,3 +164,25 @@ sources:
     limitations: >-
       Land area includes uninhabitable land (forest, farmland), so county
       housing density is a coarse urban/suburban/rural signal.
+
+  - id: bls_qcew_county
+    name: Quarterly Census of Employment and Wages — county annual averages, all industries
+    publisher: U.S. Bureau of Labor Statistics
+    adapter: adapters.national.bls_qcew
+    url: https://data.bls.gov/cew/data/api/
+    files: "{year}/a/industry/10.csv for each year in fetch.years"
+    fetch:
+      years: [2014, 2024]
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.bls.gov/cew/additional-resources/open-data/
+    version: "Annual averages 2014–2024 (2024 = latest full year)"
+    access_date: 2026-10-15
+    access_method: http_download
+    cleaning: >-
+      County rows (aggregation level 70), all ownerships (code 0); annual
+      average employment and average annual pay.
+    limitations: >-
+      Covers jobs covered by unemployment insurance (most wage jobs; excludes
+      most self-employed). Counted where people work, not where they live;
+      commuting counties are not adjusted in v1.

@@ -99,6 +99,15 @@ def bls() -> None:
         write(OUT / "bls_ppi_residential_inputs" / f.name, f.read_text(encoding="utf-8"))
 
 
+def qcew() -> None:
+    # County rows for the demo and validation states only (header kept).
+    keep_states = (*DEMO_STATES, *VALIDATION_STATES)
+    for f in sorted((RAW / "bls_qcew_county").glob("qcew_*_total.csv")):
+        lines = f.read_text(encoding="utf-8").splitlines(keepends=True)
+        rows = [ln for ln in lines[1:] if ln[1:3] in keep_states and ',"70",' in ln and ',"0","10",' in ln]
+        write(OUT / "bls_qcew_county" / f.name, lines[0] + "".join(rows))
+
+
 def gazetteer() -> None:
     # National and tiny (~140 KB zipped): copied as published.
     for f in sorted((RAW / "census_gazetteer_counties").glob("*.zip")):
@@ -109,5 +118,5 @@ def gazetteer() -> None:
 
 
 if __name__ == "__main__":
-    for step in (bps, acs, fhfa, h15, ntd, bls, gazetteer):
+    for step in (bps, acs, fhfa, h15, ntd, bls, gazetteer, qcew):
         step()

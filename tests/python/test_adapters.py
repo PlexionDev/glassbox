@@ -117,3 +117,11 @@ def test_new_hampshire_demo_state_in_fixtures():
     df = census_bps.clean(SAMPLE / "census_bps_county", SOURCES["census_bps_county"])
     nh = df.filter(pl.col("state_fips") == "33")
     assert nh.group_by("year").len()["len"].unique().to_list() == [10]  # NH's 10 counties every year
+
+
+def test_qcew_county_jobs():
+    from adapters.national import bls_qcew
+    df = bls_qcew.clean(SAMPLE / "bls_qcew_county", SOURCES["bls_qcew_county"])
+    alle = df.filter(pl.col("geoid") == "42003", pl.col("year") == 2024).row(0, named=True)
+    assert 600_000 < alle["employment"] < 750_000  # Allegheny ≈ 671k jobs (2024)
+    assert set(df["year"].unique()) >= {2019, 2024}

@@ -1,7 +1,8 @@
 """American Community Survey 5-year — housing tables (table-based Summary File).
 
 What:   Housing stock (B25001), units in structure (B25024), tenure by units
-        in structure (B25032), year built (B25034), median home value (B25077)
+        in structure (B25032), year built (B25034), occupancy and vacancy status
+        (B25002, B25004), median home value (B25077)
         and median gross rent (B25064) for every county and state.
 Why:    Size of the single-family stock (ADU / missing-middle eligibility),
         values and rents (pro formas). Keyless bulk files: the Census API now
@@ -56,6 +57,14 @@ COLUMNS = {
         "009": "built_1950_1959",
         "010": "built_1940_1949",
         "011": "built_1939_earlier",
+    },
+    "b25002": {"001": "occupancy_total", "002": "occupied", "003": "vacant"},
+    "b25004": {  # vacancy status
+        "002": "vacant_for_rent",
+        "003": "vacant_rented_not_occupied",
+        "004": "vacant_for_sale",
+        "005": "vacant_sold_not_occupied",
+        "006": "vacant_seasonal",
     },
     "b25077": {"001": "median_value_usd"},
     "b25064": {"001": "median_gross_rent_usd"},

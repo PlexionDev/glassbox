@@ -60,6 +60,8 @@ export interface CountyContext {
   sfOnlyShareDraws?: Float64Array;
   /** Share of those lots of at least ~5,000 sq ft, per draw (eligibility.ts); used relative to the reference place. */
   roomShareDraws?: Float64Array;
+  /** Share of added supply the local market absorbs within five years, per draw (demand.ts); default 1. */
+  absorptionDraws?: Float64Array;
   /** Median gross rent, USD/month (ACS B25064). */
   medianGrossRent: number;
   /** County 1-unit permit valuation per home ÷ the reference (California) value (Census BPS). */
@@ -188,7 +190,7 @@ export function runAduBenchmark(args: {
           pPencil: pencil(d, c.medianGrossRent, c.costScaler),
           matureAnnualUptake: uptake,
           rampYears: rampY[d]!,
-          demandAbsorption: 1,
+          demandAbsorption: c.absorptionDraws?.[d] ?? 1,
           capacityLimiter: 1,
           substitutionShare: subst[d]!,
           netNewUnits: proto.netNewUnits,
@@ -242,7 +244,7 @@ export function runFeeBenchmark(args: {
       const pAfter = pencilAfterCostRatio(pBefore[d]!, before / after, sigma[d]!);
       const uplift = pAfter / pBefore[d]! - 1;
       for (let h = 0; h < years.length; h++) {
-        yd[h]![d] = baselineCountyYear[i]![h]![d]! * uplift * ramp(h + 1, rampY[d]!);
+        yd[h]![d] = baselineCountyYear[i]![h]![d]! * uplift * ramp(h + 1, rampY[d]!) * (c.absorptionDraws?.[d] ?? 1);
       }
     }
     return yd;
@@ -307,7 +309,7 @@ export function runMissingMiddleBenchmark(args: {
         // Missing middle targets lots now restricted to one home: Portland's rate
         // is per single-dwelling-zoned lot, so the base is lots in single-family-only zones.
         eligibleLots: lotsWithRoom(c, reference, d) * (c.sfOnlyShareDraws?.[d] ?? 1), pPencil: pCounty, matureAnnualUptake: uptake, rampYears: rampY[d]!,
-        demandAbsorption: 1, capacityLimiter: 1, substitutionShare: subst[d]!, netNewUnits: u - 1,
+        demandAbsorption: c.absorptionDraws?.[d] ?? 1, capacityLimiter: 1, substitutionShare: subst[d]!, netNewUnits: u - 1,
       }, years.length);
       for (let h = 0; h < years.length; h++) yd[h]![d] = inc[h]!;
     }
@@ -345,7 +347,7 @@ export function runParkingBenchmark(args: {
       const pAfter = pencilAfterCostRatio(pBefore[d]!, before / (before - saving), sigma[d]!);
       const uplift = pAfter / pBefore[d]! - 1;
       for (let h = 0; h < years.length; h++) {
-        yd[h]![d] = baselineCountyYear[i]![h]![d]! * c.shareMultiUnit * uplift * ramp(h + 1, rampY[d]!);
+        yd[h]![d] = baselineCountyYear[i]![h]![d]! * c.shareMultiUnit * uplift * ramp(h + 1, rampY[d]!) * (c.absorptionDraws?.[d] ?? 1);
       }
     }
     return yd;

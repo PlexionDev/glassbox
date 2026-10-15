@@ -433,3 +433,51 @@ parameters:
     rationale: Same reasoning as the fee response.
     evidence: judgment
     last_reviewed: 2026-10-14
+
+  # ---------------------------------------------------------------- demand layer v1 (D-048)
+  - id: demand_healthy_vacancy
+    label: Share of homes for rent or for sale that signals a balanced market
+    value: 0.04
+    distribution: { type: uniform, min: 0.03, max: 0.05 }
+    units: share of occupied + available homes
+    source: Modeling judgment
+    citation: ACS B25002 / B25004 (available vacancy)
+    rationale: >-
+      Above this, homes already sit empty and new supply is absorbed more
+      slowly. Combined rental and for-sale availability of a few percent is a
+      common rule of thumb for a balanced market; no single published standard was found.
+    evidence: judgment
+    last_reviewed: 2026-10-15
+
+  - id: demand_vacancy_response
+    label: Absorption lost per point of excess vacancy
+    value: 5
+    distribution: { type: uniform, min: 2, max: 8 }
+    units: share of absorption per share of excess vacancy (5 = each point of excess vacancy cuts absorption by 5 points)
+    source: Modeling judgment
+    citation: —
+    rationale: No published estimate found; a wide range sits on the sensitivity panel.
+    evidence: judgment
+    last_reviewed: 2026-10-15
+
+  - id: demand_job_decline_response
+    label: Absorption lost per point of annual job decline
+    value: 10
+    distribution: { type: uniform, min: 5, max: 15 }
+    units: share of absorption per share of annual job decline (10 = −1%/yr jobs cuts absorption by 10 points)
+    source: Modeling judgment
+    citation: BLS QCEW (job growth 2019–2024)
+    rationale: Shrinking job bases absorb new homes slowly; no published elasticity found for this use.
+    evidence: judgment
+    last_reviewed: 2026-10-15
+
+  - id: demand_absorption_floor
+    label: Smallest share of added supply absorbed within five years, even in weak markets
+    value: 0.5
+    distribution: { type: uniform, min: 0.4, max: 0.6 }
+    units: share
+    source: Modeling judgment
+    citation: —
+    rationale: Even weak markets absorb some new homes (replacement of obsolete stock, local moves).
+    evidence: judgment
+    last_reviewed: 2026-10-15
