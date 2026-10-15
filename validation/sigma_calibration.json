@@ -174,5 +174,306 @@
    "neg_log_likelihood": -291181.6
   }
  ],
+ "hide_one_county": {
+  "method": "refit σ and A without the county, estimate its 2022–2023 ADU permits; error = log((actual + 0.5) / (estimated + 0.5)) (D-057)",
+  "level_by_county_type": false,
+  "typical_abs_log_error": 1.092,
+  "by_class": {
+   "urban": {
+    "n": 3,
+    "median_log_error": 0.949,
+    "typical_abs": 0.949
+   },
+   "rural": {
+    "n": 22,
+    "median_log_error": -1.245,
+    "typical_abs": 1.375
+   },
+   "suburban": {
+    "n": 9,
+    "median_log_error": -0.96,
+    "typical_abs": 1.021
+   }
+  },
+  "p90_abs_log_error": 2.172,
+  "sigma_range_without_one": [
+   0.41,
+   1.2
+  ],
+  "counties": [
+   {
+    "county": "Alameda",
+    "class": "urban",
+    "sigma_without": 0.55,
+    "actual": 1858,
+    "estimated": 3005,
+    "log_error": -0.481
+   },
+   {
+    "county": "Amador",
+    "class": "rural",
+    "sigma_without": 0.57,
+    "actual": 17,
+    "estimated": 92,
+    "log_error": -1.661
+   },
+   {
+    "county": "Butte",
+    "class": "rural",
+    "sigma_without": 0.57,
+    "actual": 139,
+    "estimated": 435,
+    "log_error": -1.138
+   },
+   {
+    "county": "Calaveras",
+    "class": "rural",
+    "sigma_without": 0.58,
+    "actual": 22,
+    "estimated": 94,
+    "log_error": -1.436
+   },
+   {
+    "county": "Colusa",
+    "class": "rural",
+    "sigma_without": 0.57,
+    "actual": 4,
+    "estimated": 18,
+    "log_error": -1.396
+   },
+   {
+    "county": "Contra Costa",
+    "class": "suburban",
+    "sigma_without": 0.52,
+    "actual": 1039,
+    "estimated": 2886,
+    "log_error": -1.021
+   },
+   {
+    "county": "Del Norte",
+    "class": "rural",
+    "sigma_without": 0.57,
+    "actual": 27,
+    "estimated": 21,
+    "log_error": 0.249
+   },
+   {
+    "county": "El Dorado",
+    "class": "rural",
+    "sigma_without": 0.58,
+    "actual": 163,
+    "estimated": 224,
+    "log_error": -0.317
+   },
+   {
+    "county": "Humboldt",
+    "class": "rural",
+    "sigma_without": 0.57,
+    "actual": 147,
+    "estimated": 337,
+    "log_error": -0.829
+   },
+   {
+    "county": "Kings",
+    "class": "rural",
+    "sigma_without": 0.59,
+    "actual": 14,
+    "estimated": 127,
+    "log_error": -2.172
+   },
+   {
+    "county": "Lassen",
+    "class": "rural",
+    "sigma_without": 0.57,
+    "actual": 3,
+    "estimated": 10,
+    "log_error": -1.139
+   },
+   {
+    "county": "Los Angeles",
+    "class": "urban",
+    "sigma_without": 1.2,
+    "actual": 24182,
+    "estimated": 8799,
+    "log_error": 1.011
+   },
+   {
+    "county": "Mariposa",
+    "class": "rural",
+    "sigma_without": 0.57,
+    "actual": 13,
+    "estimated": 69,
+    "log_error": -1.636
+   },
+   {
+    "county": "Mono",
+    "class": "rural",
+    "sigma_without": 0.57,
+    "actual": 8,
+    "estimated": 35,
+    "log_error": -1.427
+   },
+   {
+    "county": "Napa",
+    "class": "rural",
+    "sigma_without": 0.57,
+    "actual": 188,
+    "estimated": 182,
+    "log_error": 0.033
+   },
+   {
+    "county": "Nevada",
+    "class": "rural",
+    "sigma_without": 0.57,
+    "actual": 93,
+    "estimated": 122,
+    "log_error": -0.267
+   },
+   {
+    "county": "Placer",
+    "class": "suburban",
+    "sigma_without": 0.58,
+    "actual": 330,
+    "estimated": 985,
+    "log_error": -1.092
+   },
+   {
+    "county": "Plumas",
+    "class": "rural",
+    "sigma_without": 0.57,
+    "actual": 6,
+    "estimated": 106,
+    "log_error": -2.793
+   },
+   {
+    "county": "Riverside",
+    "class": "suburban",
+    "sigma_without": 0.56,
+    "actual": 1589,
+    "estimated": 4971,
+    "log_error": -1.14
+   },
+   {
+    "county": "Sacramento",
+    "class": "suburban",
+    "sigma_without": 0.61,
+    "actual": 931,
+    "estimated": 2714,
+    "log_error": -1.07
+   },
+   {
+    "county": "San Benito",
+    "class": "rural",
+    "sigma_without": 0.57,
+    "actual": 80,
+    "estimated": 121,
+    "log_error": -0.415
+   },
+   {
+    "county": "San Diego",
+    "class": "suburban",
+    "sigma_without": 0.54,
+    "actual": 5412,
+    "estimated": 5862,
+    "log_error": -0.08
+   },
+   {
+    "county": "San Francisco",
+    "class": "urban",
+    "sigma_without": 0.51,
+    "actual": 632,
+    "estimated": 244,
+    "log_error": 0.949
+   },
+   {
+    "county": "San Joaquin",
+    "class": "suburban",
+    "sigma_without": 0.63,
+    "actual": 408,
+    "estimated": 913,
+    "log_error": -0.805
+   },
+   {
+    "county": "San Mateo",
+    "class": "suburban",
+    "sigma_without": 0.41,
+    "actual": 1402,
+    "estimated": 347,
+    "log_error": 1.396
+   },
+   {
+    "county": "Santa Barbara",
+    "class": "rural",
+    "sigma_without": 0.54,
+    "actual": 1561,
+    "estimated": 574,
+    "log_error": 1
+   },
+   {
+    "county": "Shasta",
+    "class": "rural",
+    "sigma_without": 0.59,
+    "actual": 75,
+    "estimated": 190,
+    "log_error": -0.926
+   },
+   {
+    "county": "Sonoma",
+    "class": "suburban",
+    "sigma_without": 0.56,
+    "actual": 650,
+    "estimated": 1258,
+    "log_error": -0.66
+   },
+   {
+    "county": "Sutter",
+    "class": "rural",
+    "sigma_without": 0.58,
+    "actual": 18,
+    "estimated": 64,
+    "log_error": -1.245
+   },
+   {
+    "county": "Tehama",
+    "class": "rural",
+    "sigma_without": 0.57,
+    "actual": 12,
+    "estimated": 137,
+    "log_error": -2.395
+   },
+   {
+    "county": "Trinity",
+    "class": "rural",
+    "sigma_without": 0.57,
+    "actual": 7,
+    "estimated": 29,
+    "log_error": -1.375
+   },
+   {
+    "county": "Tulare",
+    "class": "rural",
+    "sigma_without": 0.61,
+    "actual": 135,
+    "estimated": 586,
+    "log_error": -1.465
+   },
+   {
+    "county": "Tuolumne",
+    "class": "rural",
+    "sigma_without": 0.58,
+    "actual": 5,
+    "estimated": 124,
+    "log_error": -3.118
+   },
+   {
+    "county": "Yolo",
+    "class": "suburban",
+    "sigma_without": 0.57,
+    "actual": 115,
+    "estimated": 301,
+    "log_error": -0.96
+   }
+  ]
+ },
  "note": "Held-out counties and years were not used for fitting or scoring here; Phase 3 scores the method on them."
 }

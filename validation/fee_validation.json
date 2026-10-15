@@ -1,0 +1,130 @@
+{
+ "method": "D-057: hide-one-municipality; estimate = median of the other complete tuning rows of the same county type; partial totals are lower bounds",
+ "complete_rows": {
+  "summary": {
+   "all": {
+    "n": 4,
+    "typical_abs": 1377,
+    "rmse": 979.2186,
+    "p10": -1377,
+    "p90": 1377
+   },
+   "suburban": {
+    "n": 2,
+    "typical_abs": 1377,
+    "rmse": 1377.0,
+    "p10": -1377,
+    "p90": 1377
+   },
+   "urban": {
+    "n": 2,
+    "typical_abs": 147,
+    "rmse": 147.0,
+    "p10": -147,
+    "p90": 147
+   }
+  },
+  "errors": [
+   {
+    "municipality": "Philadelphia",
+    "class": "urban",
+    "actual": 1931.5,
+    "estimate": 2079,
+    "error_usd": -147
+   },
+   {
+    "municipality": "Pittsburgh",
+    "class": "urban",
+    "actual": 2078.58,
+    "estimate": 1932,
+    "error_usd": 147
+   },
+   {
+    "municipality": "Cranberry Township",
+    "class": "suburban",
+    "actual": 11039.5,
+    "estimate": 12417,
+    "error_usd": -1377
+   },
+   {
+    "municipality": "Lower Macungie Township",
+    "class": "suburban",
+    "actual": 12416.97,
+    "estimate": 11040,
+    "error_usd": 1377
+   }
+  ]
+ },
+ "partial_rows": {
+  "n": 8,
+  "estimate_below_known_lower_bound": 2,
+  "rows": [
+   {
+    "municipality": "Peters Township",
+    "class": "suburban",
+    "actual": 5839.5,
+    "estimate": 11728,
+    "error_usd": -5889,
+    "estimate_below_known_lower_bound": false
+   },
+   {
+    "municipality": "Lower Paxton Township",
+    "class": "suburban",
+    "actual": 8573.12,
+    "estimate": 11728,
+    "error_usd": -3155,
+    "estimate_below_known_lower_bound": false
+   },
+   {
+    "municipality": "Lower Makefield Township",
+    "class": "suburban",
+    "actual": 8326.5,
+    "estimate": 11728,
+    "error_usd": -3402,
+    "estimate_below_known_lower_bound": false
+   },
+   {
+    "municipality": "Upper Macungie Township",
+    "class": "suburban",
+    "actual": 4700.47,
+    "estimate": 11728,
+    "error_usd": -7028,
+    "estimate_below_known_lower_bound": false
+   },
+   {
+    "municipality": "Manheim Township",
+    "class": "suburban",
+    "actual": 1524.5,
+    "estimate": 11728,
+    "error_usd": -10204,
+    "estimate_below_known_lower_bound": false
+   },
+   {
+    "municipality": "East Stroudsburg Borough",
+    "class": "rural",
+    "actual": 15419.4,
+    "estimate": 8570,
+    "error_usd": 6849,
+    "estimate_below_known_lower_bound": true
+   },
+   {
+    "municipality": "College Township",
+    "class": "suburban",
+    "actual": 17087.94,
+    "estimate": 11728,
+    "error_usd": 5360,
+    "estimate_below_known_lower_bound": true
+   },
+   {
+    "municipality": "Mansfield Borough",
+    "class": "rural",
+    "actual": 2000,
+    "estimate": 8570,
+    "error_usd": -6570,
+    "estimate_below_known_lower_bound": false
+   }
+  ]
+ },
+ "locked": "scored once with --final (D-057)",
+ "note": "Only 6 complete rows (2 per type): errors are indicative, not a distribution"
+}

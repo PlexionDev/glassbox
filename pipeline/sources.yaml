@@ -165,6 +165,28 @@ sources:
       Land area includes uninhabitable land (forest, farmland), so county
       housing density is a coarse urban/suburban/rural signal.
 
+  - id: census_cb_counties
+    name: Census cartographic boundary file — counties (1:20,000,000)
+    publisher: U.S. Census Bureau
+    adapter: adapters.national.census_cb_counties
+    url: https://www2.census.gov/geo/tiger/GENZ2024/shp/
+    files: "cb_{vintage}_us_county_20m.zip"
+    fetch:
+      vintage: 2024
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "2024 cartographic boundary file, 1:20,000,000"
+    access_date: 2026-10-15
+    access_method: http_download
+    cleaning: >-
+      Shapefile read with pyshp; lower 48 + DC projected to Albers equal-area
+      (km, standard parallels 29.5/45.5); coordinates rounded to 0.1 km with
+      repeated points dropped; one SVG path per county.
+    limitations: >-
+      Generalized outlines for small static maps only (validation maps of
+      misses); Alaska, Hawaii and territories are not drawn yet.
+
   - id: bls_qcew_county
     name: Quarterly Census of Employment and Wages — county annual averages, all industries
     publisher: U.S. Bureau of Labor Statistics

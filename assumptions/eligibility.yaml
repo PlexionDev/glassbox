@@ -7,18 +7,19 @@ version: eligibility-v2
 parameters:
   - id: eligible_k
     label: Single-family detached parcels per ACS single-family detached home
-    value: 0.935
+    value: 0.937
     distribution: { type: fixed }
     units: parcels per ACS home
-    source: PERMIT validation on 118 counties in 7 states (PA, CT, MD, OH, NY, DC, UT) with parcel counts
+    source: PERMIT cross-validation (D-057) on 101 tuning counties in 8 states (PA, CT, MD, OH, NY, DC, UT, MA) with parcel counts; ~20% locked for the final test
     citation: validation/eligible_lots_validation.json (lot_count.coefficients → exp(b0))
     rationale: >-
-      A constant ratio beat models using density, attached share and housing
-      age when each was tested on counties left out of the fit. On the 29
-      held-out test counties the typical error is 3.3% (rural 3.0%, suburban
-      4.3%); each county's range is drawn from its density class's actual
-      errors, so the worst cases (e.g. Portage, Ohio +26%; Queens, New York
-      −33%) stay in the range.
+      A constant ratio, chosen by the one-standard-error rule over models using
+      density, attached share and housing age (their edge was within noise).
+      Hide-one-county typical error 3.9% (rural 4.7%, suburban 3.5%, urban
+      4.9%); hiding a whole state 4.3%. Each county's range is drawn from its
+      density class's observed errors, so the worst cases (Staten Island −30%,
+      Portage OH +29%) stay in the range. The locked test counties are scored
+      once at the end (validation/final_accuracy.json).
     evidence: derived
     last_reviewed: 2026-10-15
 

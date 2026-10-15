@@ -11,11 +11,12 @@ What:   Counties without usable parcel data estimate
         distribution (validation/eligible_lots_validation.json), which sets
         each county's range and confidence label in the model (D-042, D-046).
 Design: Counties are classed rural / suburban / urban by housing density.
-        Within each class a fixed quarter of counties (chosen by a hash of
-        the GEOID, not by results) is held out as a TEST set; models are
-        chosen on the TRAINING set by leave-one-out error, then scored once
-        on the test set. Errors are reported per class: typical, 10th/90th
-        percentiles, worst cases and which counties.
+        Cross-validation standard (D-057, pipeline/crossval.py): ~20% of truth
+        counties are LOCKED by a salted hash of the GEOID and never used while
+        tuning; models are chosen on the rest by hide-one-county error, also
+        reported hide-one-state (the whole state left out of the fit), and the
+        locked set is scored once with `--final`. Errors are reported per
+        class: typical, 10th/90th percentiles, worst cases and which counties.
         Rowhouse-dominant counties (attached ≥ 50% of single-unit homes) are
         reported separately: ACS over-reports "detached" homes there.
 Usage:  uv run python -m pipeline.eligible_lots [--data-dir data]
@@ -24,12 +25,13 @@ Usage:  uv run python -m pipeline.eligible_lots [--data-dir data]
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import math
 from pathlib import Path
 
 import polars as pl
+
+from pipeline import crossval
 
 ROOT = Path(__file__).resolve().parent.parent
 TRUTH = ROOT / "validation/eligible_lots_truth.json"
@@ -39,7 +41,6 @@ DENSE_CORE_SFD_SHARE = 0.10  # single-family detached < 10% of all homes (e.g. M
 SEASONAL = __import__("re").compile(r"Seasonal 260 excluded \((\d+)\)")
 USABLE_CONFIDENCE = {"high", "medium"}
 DENSITY_CLASSES = [("rural", 0.0, 75.0), ("suburban", 75.0, 750.0), ("urban", 750.0, math.inf)]  # homes per sq mi of land
-TEST_SHARE = 4  # every 4th county (by GEOID hash) within a class is held out
 ROOM_ACRES = "lt_0115"  # bin of lots under 0.115 acre (~5,000 sq ft): too small
 
 
@@ -48,10 +49,6 @@ ROOM_ACRES = "lt_0115"  # bin of lots under 0.115 acre (~5,000 sq ft): too small
 
 def density_class(density: float) -> str:
     return next(name for name, lo, hi in DENSITY_CLASSES if lo <= density < hi)
-
-
-def is_test(geoid: str, rank_in_class: int) -> bool:
-    return rank_in_class % TEST_SHARE == TEST_SHARE - 1
 
 
 def load(data_dir: Path) -> list[dict]:
@@ -87,14 +84,12 @@ def load(data_dir: Path) -> list[dict]:
             # Lot room is measured only where acreage covers most single-family parcels.
             "room_share": (1 - bins[ROOM_ACRES] / known) if bins and known >= 0.8 * t["sf_parcels"] else None,
         })
-    pts.sort(key=lambda p: hashlib.sha1(p["geoid"].encode()).hexdigest())
-    rank: dict[str, int] = {}
+    locked_lots, locked_room = crossval.locked("eligible_lots"), crossval.locked("lot_room")
     for p in pts:
-        cls = ("rowhouse" if p["attached_share"] >= ATTACHED_DOMINANT
-               else "dense_core" if p["sfd_share"] < DENSE_CORE_SFD_SHARE else p["class"])
-        p["group"] = cls
-        p["split"] = "test" if is_test(p["geoid"], rank.get(cls, 0)) else "train"
-        rank[cls] = rank.get(cls, 0) + 1
+        p["group"] = ("rowhouse" if p["attached_share"] >= ATTACHED_DOMINANT
+                      else "dense_core" if p["sfd_share"] < DENSE_CORE_SFD_SHARE else p["class"])
+        p["split"] = "test" if p["geoid"] in locked_lots else "train"
+        p["room_split"] = "test" if p["geoid"] in locked_room else "train"
     return sorted(pts, key=lambda p: p["geoid"])
 
 
@@ -139,10 +134,13 @@ ROOM_MODELS = {
 }
 
 
-def errors_for(pts: list[dict], feats, y, train: list[dict], err, loo: bool) -> list[dict]:
+def errors_for(pts: list[dict], feats, y, train: list[dict], err, loo: bool, hide_state: bool = False) -> list[dict]:
+    """Errors when each county is predicted from a fit without it (loo), without its whole state (hide_state), or from `train`."""
     out = []
     for p in pts:
-        fit_on = [q for q in train if q["geoid"] != p["geoid"]] if loo else train
+        fit_on = ([q for q in train if q["state"] != p["state"]] if hide_state
+                  else [q for q in train if q["geoid"] != p["geoid"]] if loo else train)
+        crossval.assert_untouched([q["geoid"] for q in fit_on], "eligible_lots" if y is LOT_Y else "lot_room")
         beta = ols([feats(q) for q in fit_on], [y(q) for q in fit_on])
         out.append({"geoid": p["geoid"], "county": p["county"], "state": p["state"], "class": p["class"], "error": err(p, predict(beta, feats(p)))})
     return out
@@ -168,7 +166,21 @@ def by_class(errs: list[dict], key: str) -> dict:
     return {"all": summary(errs, key), **{c: summary([e for e in errs if e["class"] == c], key) for c, _, _ in DENSITY_CLASSES}}
 
 
-def validate(data_dir: Path) -> dict:
+LOT_Y = lambda p: p["log_ratio"]
+
+
+def one_se_choice(loo_errors: dict[str, list[float]]) -> str:
+    """One-standard-error rule (D-057, iteration 1): the simplest model (models are listed simplest
+    first) whose hide-one-county mean squared error is within one standard error of the best's."""
+    mse = {k: sum(x * x for x in es) / len(es) for k, es in loo_errors.items()}
+    best = min(mse, key=mse.get)
+    sq = [x * x for x in loo_errors[best]]
+    n = len(sq)
+    se = math.sqrt(sum((v - mse[best]) ** 2 for v in sq) / (n - 1) / n)
+    return next(k for k in loo_errors if mse[k] <= mse[best] + se)
+
+
+def validate(data_dir: Path, final: bool = False) -> dict:
     pts = load(data_dir)
     ordinary = [p for p in pts if p["group"] not in ("rowhouse", "dense_core")]
     train = [p for p in ordinary if p["split"] == "train"]
@@ -176,30 +188,34 @@ def validate(data_dir: Path) -> dict:
 
     # (1) lot counts: error = log(actual / estimate)
     lot_err = lambda p, pred: p["log_ratio"] - pred
-    lot_y = lambda p: p["log_ratio"]
-    choice = {name: summary(errors_for(train, f, lot_y, train, lot_err, True), "error")["rmse"] for name, f in LOT_MODELS.items()}
-    best = min(choice, key=choice.get)
+    lot_y = LOT_Y
+    lot_loo = {name: [e["error"] for e in errors_for(train, f, lot_y, train, lot_err, True)] for name, f in LOT_MODELS.items()}
+    choice = {name: math.sqrt(sum(x * x for x in es) / len(es)) for name, es in lot_loo.items()}
+    best = one_se_choice(lot_loo)
     beta = ols([LOT_MODELS[best](q) for q in train], [lot_y(q) for q in train])
     lot_train = errors_for(train, LOT_MODELS[best], lot_y, train, lot_err, True)
-    lot_test = errors_for(test, LOT_MODELS[best], lot_y, train, lot_err, False)
+    lot_state = errors_for(train, LOT_MODELS[best], lot_y, train, lot_err, True, hide_state=True)
+    lot_test = errors_for(test, LOT_MODELS[best], lot_y, train, lot_err, False) if final else []
     for e in lot_train + lot_test:
         e["ratio_actual_over_estimate"] = round(math.exp(e["error"]), 4)
 
     # (2) lot room: error in share points
     room_pts = [p for p in ordinary if p["room_share"] is not None]
-    rtrain = [p for p in room_pts if p["split"] == "train"]
-    rtest = [p for p in room_pts if p["split"] == "test"]
+    rtrain = [p for p in room_pts if p["room_split"] == "train"]
+    rtest = [p for p in room_pts if p["room_split"] == "test"]
     room_y = lambda p: logit(p["room_share"])
     room_err = lambda p, pred: p["room_share"] - expit(pred)
-    rchoice = {name: summary(errors_for(rtrain, f, room_y, rtrain, room_err, True), "error")["rmse"] for name, f in ROOM_MODELS.items()}
-    rbest = min(rchoice, key=rchoice.get)
+    room_loo = {name: [e["error"] for e in errors_for(rtrain, f, room_y, rtrain, room_err, True)] for name, f in ROOM_MODELS.items()}
+    rchoice = {name: math.sqrt(sum(x * x for x in es) / len(es)) for name, es in room_loo.items()}
+    rbest = one_se_choice(room_loo)
     rbeta = ols([ROOM_MODELS[rbest](q) for q in rtrain], [room_y(q) for q in rtrain])
     room_train = errors_for(rtrain, ROOM_MODELS[rbest], room_y, rtrain, room_err, True)
-    room_test = errors_for(rtest, ROOM_MODELS[rbest], room_y, rtrain, room_err, False)
+    room_state = errors_for(rtrain, ROOM_MODELS[rbest], room_y, rtrain, room_err, True, hide_state=True)
+    room_test = errors_for(rtest, ROOM_MODELS[rbest], room_y, rtrain, room_err, False) if final else []
 
     rowhouse = [p for p in pts if p["group"] in ("rowhouse", "dense_core")]
     return {
-        "design": "density classes (homes per sq mi of land): rural < 75 ≤ suburban < 750 ≤ urban; a fixed quarter of each class held out as a test set (GEOID hash); models chosen by leave-one-out error on the training set; rowhouse-dominant counties (attached ≥ 50% of single-unit homes) and dense cores (single-family detached < 10% of homes) reported separately; New York seasonal homes (class 260) added back to match ACS",
+        "design": "density classes (homes per sq mi of land): rural < 75 ≤ suburban < 750 ≤ urban; ~20% of truth counties locked by a salted GEOID hash (validation/locked_test_set.json, D-057) and scored only with --final; models chosen by hide-one-county error on the rest, also reported hide-one-state; rowhouse-dominant counties (attached ≥ 50% of single-unit homes) and dense cores (single-family detached < 10% of homes) reported separately; New York seasonal homes (class 260) added back to match ACS",
         "counts": {"all": len(pts), "train": len(train), "test": len(test), "special_cases": len(rowhouse),
                    "by_class": {c: {s: sum(1 for p in ordinary if p["class"] == c and p["split"] == s) for s in ("train", "test")} for c, _, _ in DENSITY_CLASSES},
                    "by_state": {s: sum(1 for p in pts if p["state"] == s) for s in sorted({p["state"] for p in pts})}},
@@ -209,8 +225,10 @@ def validate(data_dir: Path) -> dict:
             "coefficients": [round(b, 5) for b in beta],
             "features": best,
             "train_leave_one_out": by_class(lot_train, "error"),
-            "test": by_class(lot_test, "error"),
+            "train_hide_one_state": by_class(lot_state, "error"),
+            "test": by_class(lot_test, "error") if final else "locked — scored once with --final (D-057)",
             "errors": sorted(lot_train + lot_test, key=lambda e: e["geoid"]),
+            "errors_hide_one_state": sorted(lot_state, key=lambda e: e["geoid"]),
         },
         "lot_room": {
             "definition": "share of single-family detached lots of at least 0.115 acre (~5,000 sq ft)",
@@ -219,7 +237,8 @@ def validate(data_dir: Path) -> dict:
             "chosen": rbest,
             "coefficients": [round(b, 5) for b in rbeta],
             "train_leave_one_out": by_class(room_train, "error"),
-            "test": by_class(room_test, "error"),
+            "train_hide_one_state": by_class(room_state, "error"),
+            "test": by_class(room_test, "error") if final else "locked — scored once with --final (D-057)",
             "errors": sorted(room_train + room_test, key=lambda e: e["geoid"]),
         },
         "special_cases": [{"geoid": p["geoid"], "county": p["county"], "state": p["state"], "group": p["group"],
@@ -231,15 +250,18 @@ def validate(data_dir: Path) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data-dir", type=Path, default=ROOT / "data")
+    ap.add_argument("--final", action="store_true", help="score the locked test set (once; D-057)")
     args = ap.parse_args()
-    r = validate(args.data_dir)
+    r = validate(args.data_dir, final=args.final)
     OUT.write_text(json.dumps(r, indent=1, ensure_ascii=False) + "\n")
     c = r["counts"]
     print(f"Counties: {c['all']} ({c['train']} train, {c['test']} test, {c['special_cases']} special cases); by class {c['by_class']}")
     for part, unit in (("lot_count", "log ratio"), ("lot_room", "share points")):
         x = r[part]
         print(f"\n{part}: chosen '{x['chosen']}' (leave-one-out rmse by model: {x['model_selection_loo_rmse_' + ('log' if part == 'lot_count' else 'share')]})")
-        for split in ("train_leave_one_out", "test"):
+        for split in ("train_leave_one_out", "train_hide_one_state", "test"):
+            if not isinstance(x[split], dict):
+                continue
             for cls, s in x[split].items():
                 if s.get("n"):
                     worst = "; ".join(f"{w['county']} {w['error']:+.3f}" for w in s["worst"])

@@ -26,7 +26,8 @@ def test_design_spans_classes_and_holds_out_a_test_set():
 def test_full_error_distribution_is_reported():
     v = json.loads(OUT.read_text())
     for part in ("lot_count", "lot_room"):
-        for split in ("train_leave_one_out", "test"):
+        assert "locked" in v[part]["test"]  # the locked set is scored once, with --final (D-057)
+        for split in ("train_leave_one_out", "train_hide_one_state"):
             s = v[part][split]["all"]
             assert {"typical_abs", "p10", "p90", "worst"} <= set(s)
             assert all("county" in w for w in s["worst"])

@@ -1,121 +1,781 @@
 {
- "method": "leave-one-out within each state: each sibling's single-family-only share predicted by the median of the other siblings in the same state",
+ "method": "D-057: locked ~20% of places held out; hide-one-place = median of the other tuning siblings in the same state; hide-one-state = median of the other states' tuning siblings (no data in the state)",
  "by_state": {
   "NH": {
-   "n": 3,
-   "sibling_median": 0.794,
+   "n": 2,
+   "sibling_median": 0.473,
    "sibling_min": 0.0,
    "sibling_max": 0.947,
-   "typical_abs_error": 0.55,
-   "worst_abs_error": 0.871,
+   "typical_abs_error": 0.947,
+   "worst_abs_error": 0.947,
    "counties": [
     {
      "geoid": "33005",
      "county": "Keene",
      "actual": 0.947,
-     "predicted_from_others": 0.397,
-     "error": 0.55,
+     "predicted_from_others": 0.0,
+     "error": 0.947,
      "confidence": "high"
     },
     {
      "geoid": "33011",
      "county": "Peterborough",
      "actual": 0.0,
-     "predicted_from_others": 0.871,
-     "error": -0.871,
+     "predicted_from_others": 0.947,
+     "error": -0.947,
      "confidence": "high"
-    },
-    {
-     "geoid": "33017",
-     "county": "Somersworth",
-     "actual": 0.794,
-     "predicted_from_others": 0.473,
-     "error": 0.321,
-     "confidence": "medium"
     }
    ]
   },
   "PA": {
-   "n": 9,
-   "sibling_median": 0.739,
+   "n": 6,
+   "sibling_median": 0.748,
    "sibling_min": 0.537,
    "sibling_max": 0.838,
-   "typical_abs_error": 0.036,
-   "worst_abs_error": 0.211,
+   "typical_abs_error": 0.045,
+   "worst_abs_error": 0.221,
    "counties": [
     {
      "geoid": "42017",
      "county": "Bucks County",
      "actual": 0.838,
-     "predicted_from_others": 0.734,
-     "error": 0.104,
+     "predicted_from_others": 0.739,
+     "error": 0.099,
      "confidence": "low"
     },
     {
      "geoid": "42091",
      "county": "Montgomery County",
      "actual": 0.785,
-     "predicted_from_others": 0.734,
-     "error": 0.051,
-     "confidence": "low"
-    },
-    {
-     "geoid": "42045",
-     "county": "Delaware County",
-     "actual": 0.73,
-     "predicted_from_others": 0.748,
-     "error": -0.018,
+     "predicted_from_others": 0.739,
+     "error": 0.046,
      "confidence": "low"
     },
     {
      "geoid": "42027",
      "county": "Centre County",
      "actual": 0.758,
-     "predicted_from_others": 0.734,
-     "error": 0.024,
+     "predicted_from_others": 0.739,
+     "error": 0.019,
      "confidence": "medium-low"
-    },
-    {
-     "geoid": "42001",
-     "county": "Adams County",
-     "actual": 0.712,
-     "predicted_from_others": 0.748,
-     "error": -0.036,
-     "confidence": "medium-low"
-    },
-    {
-     "geoid": "42025",
-     "county": "Carbon County",
-     "actual": 0.828,
-     "predicted_from_others": 0.734,
-     "error": 0.094,
-     "confidence": "low"
     },
     {
      "geoid": "42109",
      "county": "Snyder County",
      "actual": 0.537,
-     "predicted_from_others": 0.748,
-     "error": -0.211,
+     "predicted_from_others": 0.758,
+     "error": -0.221,
      "confidence": "low"
     },
     {
      "geoid": "42119",
      "county": "Union County",
      "actual": 0.739,
-     "predicted_from_others": 0.744,
-     "error": -0.005,
+     "predicted_from_others": 0.758,
+     "error": -0.019,
      "confidence": "low"
     },
     {
      "geoid": "42101",
      "county": "Philadelphia County",
      "actual": 0.713,
-     "predicted_from_others": 0.748,
-     "error": -0.035,
+     "predicted_from_others": 0.758,
+     "error": -0.045,
+     "confidence": "high"
+    }
+   ]
+  },
+  "WA": {
+   "n": 32,
+   "sibling_median": 0.643,
+   "sibling_min": 0.005,
+   "sibling_max": 0.997,
+   "typical_abs_error": 0.357,
+   "worst_abs_error": 0.679,
+   "counties": [
+    {
+     "geoid": "53001",
+     "county": "Adams County",
+     "actual": 0.022,
+     "predicted_from_others": 0.684,
+     "error": -0.662,
+     "confidence": "high"
+    },
+    {
+     "geoid": "53003",
+     "county": "Asotin County",
+     "actual": 0.005,
+     "predicted_from_others": 0.684,
+     "error": -0.679,
+     "confidence": "high"
+    },
+    {
+     "geoid": "53005",
+     "county": "Benton County",
+     "actual": 0.234,
+     "predicted_from_others": 0.684,
+     "error": -0.45,
+     "confidence": "high"
+    },
+    {
+     "geoid": "53007",
+     "county": "Chelan County",
+     "actual": 0.949,
+     "predicted_from_others": 0.603,
+     "error": 0.346,
+     "confidence": "high"
+    },
+    {
+     "geoid": "53009",
+     "county": "Clallam County",
+     "actual": 0.535,
+     "predicted_from_others": 0.684,
+     "error": -0.149,
+     "confidence": "high"
+    },
+    {
+     "geoid": "53011",
+     "county": "Clark County",
+     "actual": 0.684,
+     "predicted_from_others": 0.603,
+     "error": 0.081,
+     "confidence": "high"
+    },
+    {
+     "geoid": "53013",
+     "county": "Columbia County",
+     "actual": 0.047,
+     "predicted_from_others": 0.684,
+     "error": -0.637,
+     "confidence": "high"
+    },
+    {
+     "geoid": "53015",
+     "county": "Cowlitz County",
+     "actual": 0.703,
+     "predicted_from_others": 0.603,
+     "error": 0.1,
+     "confidence": "high"
+    },
+    {
+     "geoid": "53017",
+     "county": "Douglas County",
+     "actual": 0.014,
+     "predicted_from_others": 0.684,
+     "error": -0.67,
+     "confidence": "high"
+    },
+    {
+     "geoid": "53021",
+     "county": "Franklin County",
+     "actual": 0.911,
+     "predicted_from_others": 0.603,
+     "error": 0.308,
+     "confidence": "high"
+    },
+    {
+     "geoid": "53027",
+     "county": "Grays Harbor County",
+     "actual": 0.911,
+     "predicted_from_others": 0.603,
+     "error": 0.308,
+     "confidence": "high"
+    },
+    {
+     "geoid": "53029",
+     "county": "Island County",
+     "actual": 0.875,
+     "predicted_from_others": 0.603,
+     "error": 0.272,
+     "confidence": "high"
+    },
+    {
+     "geoid": "53031",
+     "county": "Jefferson County",
+     "actual": 0.015,
+     "predicted_from_others": 0.684,
+     "error": -0.669,
+     "confidence": "high"
+    },
+    {
+     "geoid": "53033",
+     "county": "King County",
+     "actual": 0.773,
+     "predicted_from_others": 0.603,
+     "error": 0.17,
+     "confidence": "high"
+    },
+    {
+     "geoid": "53035",
+     "county": "Kitsap County",
+     "actual": 0.114,
+     "predicted_from_others": 0.684,
+     "error": -0.57,
+     "confidence": "high"
+    },
+    {
+     "geoid": "53037",
+     "county": "Kittitas County",
+     "actual": 0.796,
+     "predicted_from_others": 0.603,
+     "error": 0.193,
+     "confidence": "high"
+    },
+    {
+     "geoid": "53039",
+     "county": "Klickitat County",
+     "actual": 0.996,
+     "predicted_from_others": 0.603,
+     "error": 0.393,
+     "confidence": "high"
+    },
+    {
+     "geoid": "53045",
+     "county": "Mason County",
+     "actual": 0.972,
+     "predicted_from_others": 0.603,
+     "error": 0.369,
+     "confidence": "high"
+    },
+    {
+     "geoid": "53047",
+     "county": "Okanogan County",
+     "actual": 0.997,
+     "predicted_from_others": 0.603,
+     "error": 0.394,
+     "confidence": "high"
+    },
+    {
+     "geoid": "53049",
+     "county": "Pacific County",
+     "actual": 0.145,
+     "predicted_from_others": 0.684,
+     "error": -0.539,
+     "confidence": "high"
+    },
+    {
+     "geoid": "53051",
+     "county": "Pend Oreille County",
+     "actual": 0.99,
+     "predicted_from_others": 0.603,
+     "error": 0.387,
+     "confidence": "high"
+    },
+    {
+     "geoid": "53053",
+     "county": "Pierce County",
+     "actual": 0.173,
+     "predicted_from_others": 0.684,
+     "error": -0.511,
+     "confidence": "high"
+    },
+    {
+     "geoid": "53057",
+     "county": "Skagit County",
+     "actual": 0.894,
+     "predicted_from_others": 0.603,
+     "error": 0.291,
+     "confidence": "high"
+    },
+    {
+     "geoid": "53059",
+     "county": "Skamania County",
+     "actual": 0.603,
+     "predicted_from_others": 0.684,
+     "error": -0.081,
+     "confidence": "high"
+    },
+    {
+     "geoid": "53063",
+     "county": "Spokane County",
+     "actual": 0.022,
+     "predicted_from_others": 0.684,
+     "error": -0.662,
+     "confidence": "high"
+    },
+    {
+     "geoid": "53065",
+     "county": "Stevens County",
+     "actual": 0.996,
+     "predicted_from_others": 0.603,
+     "error": 0.393,
+     "confidence": "high"
+    },
+    {
+     "geoid": "53067",
+     "county": "Thurston County",
+     "actual": 0.29,
+     "predicted_from_others": 0.684,
+     "error": -0.394,
+     "confidence": "high"
+    },
+    {
+     "geoid": "53069",
+     "county": "Wahkiakum County",
+     "actual": 0.482,
+     "predicted_from_others": 0.684,
+     "error": -0.202,
+     "confidence": "high"
+    },
+    {
+     "geoid": "53071",
+     "county": "Walla Walla County",
+     "actual": 0.497,
+     "predicted_from_others": 0.684,
+     "error": -0.187,
+     "confidence": "high"
+    },
+    {
+     "geoid": "53073",
+     "county": "Whatcom County",
+     "actual": 0.924,
+     "predicted_from_others": 0.603,
+     "error": 0.321,
+     "confidence": "high"
+    },
+    {
+     "geoid": "53075",
+     "county": "Whitman County",
+     "actual": 0.402,
+     "predicted_from_others": 0.684,
+     "error": -0.282,
+     "confidence": "high"
+    },
+    {
+     "geoid": "53077",
+     "county": "Yakima County",
+     "actual": 0.91,
+     "predicted_from_others": 0.603,
+     "error": 0.307,
      "confidence": "high"
     }
    ]
   }
- }
+ },
+ "hide_one_state": {
+  "all": {
+   "n": 40,
+   "typical_abs": 0.239,
+   "rmse": 0.394,
+   "p10": -0.726,
+   "p90": 0.239
+  },
+  "county": {
+   "n": 38,
+   "typical_abs": 0.224,
+   "rmse": 0.3856,
+   "p10": -0.726,
+   "p90": 0.224
+  },
+  "town": {
+   "n": 2,
+   "typical_abs": 0.708,
+   "rmse": 0.5284,
+   "p10": -0.708,
+   "p90": 0.239
+  }
+ },
+ "hide_one_state_errors": [
+  {
+   "key": "42017",
+   "place": "Bucks County",
+   "state": "PA",
+   "unit": "county",
+   "actual": 0.838,
+   "predicted": 0.643,
+   "error": 0.195,
+   "test": "hide-one-state"
+  },
+  {
+   "key": "42091",
+   "place": "Montgomery County",
+   "state": "PA",
+   "unit": "county",
+   "actual": 0.785,
+   "predicted": 0.643,
+   "error": 0.142,
+   "test": "hide-one-state"
+  },
+  {
+   "key": "42027",
+   "place": "Centre County",
+   "state": "PA",
+   "unit": "county",
+   "actual": 0.758,
+   "predicted": 0.643,
+   "error": 0.115,
+   "test": "hide-one-state"
+  },
+  {
+   "key": "42109",
+   "place": "Snyder County",
+   "state": "PA",
+   "unit": "county",
+   "actual": 0.537,
+   "predicted": 0.643,
+   "error": -0.106,
+   "test": "hide-one-state"
+  },
+  {
+   "key": "42119",
+   "place": "Union County",
+   "state": "PA",
+   "unit": "county",
+   "actual": 0.739,
+   "predicted": 0.643,
+   "error": 0.096,
+   "test": "hide-one-state"
+  },
+  {
+   "key": "42101",
+   "place": "Philadelphia County",
+   "state": "PA",
+   "unit": "county",
+   "actual": 0.713,
+   "predicted": 0.643,
+   "error": 0.07,
+   "test": "hide-one-state"
+  },
+  {
+   "key": "53001",
+   "place": "Adams County",
+   "state": "WA",
+   "unit": "county",
+   "actual": 0.022,
+   "predicted": 0.748,
+   "error": -0.726,
+   "test": "hide-one-state"
+  },
+  {
+   "key": "53003",
+   "place": "Asotin County",
+   "state": "WA",
+   "unit": "county",
+   "actual": 0.005,
+   "predicted": 0.748,
+   "error": -0.743,
+   "test": "hide-one-state"
+  },
+  {
+   "key": "53005",
+   "place": "Benton County",
+   "state": "WA",
+   "unit": "county",
+   "actual": 0.234,
+   "predicted": 0.748,
+   "error": -0.514,
+   "test": "hide-one-state"
+  },
+  {
+   "key": "53007",
+   "place": "Chelan County",
+   "state": "WA",
+   "unit": "county",
+   "actual": 0.949,
+   "predicted": 0.748,
+   "error": 0.201,
+   "test": "hide-one-state"
+  },
+  {
+   "key": "53009",
+   "place": "Clallam County",
+   "state": "WA",
+   "unit": "county",
+   "actual": 0.535,
+   "predicted": 0.748,
+   "error": -0.213,
+   "test": "hide-one-state"
+  },
+  {
+   "key": "53011",
+   "place": "Clark County",
+   "state": "WA",
+   "unit": "county",
+   "actual": 0.684,
+   "predicted": 0.748,
+   "error": -0.064,
+   "test": "hide-one-state"
+  },
+  {
+   "key": "53013",
+   "place": "Columbia County",
+   "state": "WA",
+   "unit": "county",
+   "actual": 0.047,
+   "predicted": 0.748,
+   "error": -0.701,
+   "test": "hide-one-state"
+  },
+  {
+   "key": "53015",
+   "place": "Cowlitz County",
+   "state": "WA",
+   "unit": "county",
+   "actual": 0.703,
+   "predicted": 0.748,
+   "error": -0.045,
+   "test": "hide-one-state"
+  },
+  {
+   "key": "53017",
+   "place": "Douglas County",
+   "state": "WA",
+   "unit": "county",
+   "actual": 0.014,
+   "predicted": 0.748,
+   "error": -0.734,
+   "test": "hide-one-state"
+  },
+  {
+   "key": "53021",
+   "place": "Franklin County",
+   "state": "WA",
+   "unit": "county",
+   "actual": 0.911,
+   "predicted": 0.748,
+   "error": 0.163,
+   "test": "hide-one-state"
+  },
+  {
+   "key": "53027",
+   "place": "Grays Harbor County",
+   "state": "WA",
+   "unit": "county",
+   "actual": 0.911,
+   "predicted": 0.748,
+   "error": 0.163,
+   "test": "hide-one-state"
+  },
+  {
+   "key": "53029",
+   "place": "Island County",
+   "state": "WA",
+   "unit": "county",
+   "actual": 0.875,
+   "predicted": 0.748,
+   "error": 0.127,
+   "test": "hide-one-state"
+  },
+  {
+   "key": "53031",
+   "place": "Jefferson County",
+   "state": "WA",
+   "unit": "county",
+   "actual": 0.015,
+   "predicted": 0.748,
+   "error": -0.733,
+   "test": "hide-one-state"
+  },
+  {
+   "key": "53033",
+   "place": "King County",
+   "state": "WA",
+   "unit": "county",
+   "actual": 0.773,
+   "predicted": 0.748,
+   "error": 0.025,
+   "test": "hide-one-state"
+  },
+  {
+   "key": "53035",
+   "place": "Kitsap County",
+   "state": "WA",
+   "unit": "county",
+   "actual": 0.114,
+   "predicted": 0.748,
+   "error": -0.634,
+   "test": "hide-one-state"
+  },
+  {
+   "key": "53037",
+   "place": "Kittitas County",
+   "state": "WA",
+   "unit": "county",
+   "actual": 0.796,
+   "predicted": 0.748,
+   "error": 0.048,
+   "test": "hide-one-state"
+  },
+  {
+   "key": "53039",
+   "place": "Klickitat County",
+   "state": "WA",
+   "unit": "county",
+   "actual": 0.996,
+   "predicted": 0.748,
+   "error": 0.248,
+   "test": "hide-one-state"
+  },
+  {
+   "key": "53045",
+   "place": "Mason County",
+   "state": "WA",
+   "unit": "county",
+   "actual": 0.972,
+   "predicted": 0.748,
+   "error": 0.224,
+   "test": "hide-one-state"
+  },
+  {
+   "key": "53047",
+   "place": "Okanogan County",
+   "state": "WA",
+   "unit": "county",
+   "actual": 0.997,
+   "predicted": 0.748,
+   "error": 0.249,
+   "test": "hide-one-state"
+  },
+  {
+   "key": "53049",
+   "place": "Pacific County",
+   "state": "WA",
+   "unit": "county",
+   "actual": 0.145,
+   "predicted": 0.748,
+   "error": -0.603,
+   "test": "hide-one-state"
+  },
+  {
+   "key": "53051",
+   "place": "Pend Oreille County",
+   "state": "WA",
+   "unit": "county",
+   "actual": 0.99,
+   "predicted": 0.748,
+   "error": 0.242,
+   "test": "hide-one-state"
+  },
+  {
+   "key": "53053",
+   "place": "Pierce County",
+   "state": "WA",
+   "unit": "county",
+   "actual": 0.173,
+   "predicted": 0.748,
+   "error": -0.575,
+   "test": "hide-one-state"
+  },
+  {
+   "key": "53057",
+   "place": "Skagit County",
+   "state": "WA",
+   "unit": "county",
+   "actual": 0.894,
+   "predicted": 0.748,
+   "error": 0.146,
+   "test": "hide-one-state"
+  },
+  {
+   "key": "53059",
+   "place": "Skamania County",
+   "state": "WA",
+   "unit": "county",
+   "actual": 0.603,
+   "predicted": 0.748,
+   "error": -0.145,
+   "test": "hide-one-state"
+  },
+  {
+   "key": "53063",
+   "place": "Spokane County",
+   "state": "WA",
+   "unit": "county",
+   "actual": 0.022,
+   "predicted": 0.748,
+   "error": -0.726,
+   "test": "hide-one-state"
+  },
+  {
+   "key": "53065",
+   "place": "Stevens County",
+   "state": "WA",
+   "unit": "county",
+   "actual": 0.996,
+   "predicted": 0.748,
+   "error": 0.248,
+   "test": "hide-one-state"
+  },
+  {
+   "key": "53067",
+   "place": "Thurston County",
+   "state": "WA",
+   "unit": "county",
+   "actual": 0.29,
+   "predicted": 0.748,
+   "error": -0.458,
+   "test": "hide-one-state"
+  },
+  {
+   "key": "53069",
+   "place": "Wahkiakum County",
+   "state": "WA",
+   "unit": "county",
+   "actual": 0.482,
+   "predicted": 0.748,
+   "error": -0.266,
+   "test": "hide-one-state"
+  },
+  {
+   "key": "53071",
+   "place": "Walla Walla County",
+   "state": "WA",
+   "unit": "county",
+   "actual": 0.497,
+   "predicted": 0.748,
+   "error": -0.251,
+   "test": "hide-one-state"
+  },
+  {
+   "key": "53073",
+   "place": "Whatcom County",
+   "state": "WA",
+   "unit": "county",
+   "actual": 0.924,
+   "predicted": 0.748,
+   "error": 0.176,
+   "test": "hide-one-state"
+  },
+  {
+   "key": "53075",
+   "place": "Whitman County",
+   "state": "WA",
+   "unit": "county",
+   "actual": 0.402,
+   "predicted": 0.748,
+   "error": -0.346,
+   "test": "hide-one-state"
+  },
+  {
+   "key": "53077",
+   "place": "Yakima County",
+   "state": "WA",
+   "unit": "county",
+   "actual": 0.91,
+   "predicted": 0.748,
+   "error": 0.162,
+   "test": "hide-one-state"
+  },
+  {
+   "key": "33005:Keene",
+   "place": "Keene",
+   "state": "NH",
+   "unit": "town",
+   "actual": 0.947,
+   "predicted": 0.708,
+   "error": 0.239,
+   "test": "hide-one-state"
+  },
+  {
+   "key": "33011:Peterborough",
+   "place": "Peterborough",
+   "state": "NH",
+   "unit": "town",
+   "actual": 0.0,
+   "predicted": 0.708,
+   "error": -0.708,
+   "test": "hide-one-state"
+  }
+ ],
+ "locked": "scored once with --final (D-057)"
 }

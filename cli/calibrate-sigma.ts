@@ -25,7 +25,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { asyncBufferFromFile, parquetReadObjects } from "hyparquet";
 import { parse as parseYaml } from "yaml";
-import { aduPrototype, makeRng, param, proForma, type AssumptionFile } from "../model/index.ts";
+import { aduPrototype, makeRng, param, proForma, roomShareCentral, type AssumptionFile } from "../model/index.ts";
 
 const DATA = "data/processed";
 const TUNING_YEARS = [2022, 2023];
@@ -45,8 +45,18 @@ async function main(): Promise<void> {
 
   const permits = (await read<{ state_fips: string; geoid: string; county_name: string; year: number; units_1: unknown; value_1: unknown }>(
     "permits_county_annual", ["state_fips", "geoid", "county_name", "year", "units_1", "value_1"])).filter((r) => r.state_fips === "06");
-  const acs = new Map((await read<{ geoid: string; units_1_detached: number | null; median_gross_rent_usd: number | null }>(
-    "acs5_housing", ["geoid", "units_1_detached", "median_gross_rent_usd"])).map((r) => [r.geoid, r]));
+  const acs = new Map((await read<{ geoid: string; units_1_detached: number | null; median_gross_rent_usd: number | null; housing_units: number | null; built_1939_earlier: number | null; year_built_total: number | null }>(
+    "acs5_housing", ["geoid", "units_1_detached", "median_gross_rent_usd", "housing_units", "built_1939_earlier", "year_built_total"])).map((r) => [r.geoid, r]));
+  const land = new Map((await read<{ geoid: string; land_sqmi: number }>("county_land_area", ["geoid", "land_sqmi"])).map((r) => [r.geoid, r.land_sqmi]));
+  // Lot room (D-046, validated model): ADUs need a lot with room, as in the scenario itself.
+  const roomCoef = (JSON.parse(readFileSync("validation/eligible_lots_validation.json", "utf8")) as { lot_room: { coefficients: number[] } }).lot_room.coefficients as [number, number, number];
+  const USE_ROOM = process.env.PERMIT_SIGMA_EXPOSURE === "room"; // tested and rejected (D-057 uptake iteration 1)
+  const BY_CLASS = process.env.PERMIT_SIGMA_LEVEL === "class"; // uptake level per county type: tested (D-057 uptake iteration 2), not adopted pending review
+  const densityClass = (geoid: string) => {
+    const a = acs.get(geoid)!, l = land.get(geoid) ?? 0;
+    const d = a.housing_units && l > 0 ? a.housing_units / l : 0;
+    return d >= 750 ? "urban" : d >= 75 ? "suburban" : "rural";
+  };
   const adu = await read<{ county_name: string; year: number; adu_permits: unknown }>("ca_adu_county_year", ["county_name", "year", "adu_permits"]);
   const rates = (await read<{ year: number; ust_10y_pct: number | null; partial_year: boolean }>("treasury_yields_annual", ["year", "ust_10y_pct", "partial_year"]))
     .filter((r) => !r.partial_year && r.ust_10y_pct != null);
@@ -63,13 +73,17 @@ async function main(): Promise<void> {
     byName.set(name, { geoid, scaler: Number.isFinite(v) && v > 0 ? v / caVal : 1 });
   }
 
-  type Obs = { county: string; year: number; permits: number; sfd: number; rent: number; scaler: number };
+  type Obs = { county: string; year: number; permits: number; sfd: number; rent: number; scaler: number; cls: string };
+  const roomOf = (geoid: string) => {
+    const a = acs.get(geoid)!, l = land.get(geoid) ?? 0;
+    return a.housing_units && l > 0 && a.year_built_total ? roomShareCentral(a.housing_units / l, (a.built_1939_earlier ?? 0) / a.year_built_total, roomCoef) : 1;
+  };
   const all: Obs[] = [];
   for (const r of adu) {
     const k = byName.get(r.county_name);
     const a = k ? acs.get(k.geoid) : undefined;
     if (!k || !a?.units_1_detached || !a.median_gross_rent_usd) continue;
-    all.push({ county: r.county_name, year: Number(r.year), permits: num(r.adu_permits), sfd: a.units_1_detached, rent: a.median_gross_rent_usd, scaler: k.scaler });
+    all.push({ county: r.county_name, year: Number(r.year), permits: num(r.adu_permits), sfd: a.units_1_detached * (USE_ROOM ? roomOf(k.geoid) : 1), rent: a.median_gross_rent_usd, scaler: k.scaler, cls: densityClass(k.geoid) });
   }
   const tuning = all.filter((o) => isTuningCounty(o.county) && TUNING_YEARS.includes(o.year));
   const proto = aduPrototype(param(bench, "adu_min_size_sqft").value);
@@ -83,10 +97,20 @@ async function main(): Promise<void> {
   ).pPencil;
 
   // Poisson negative log-likelihood with the level A profiled out (closed form).
+  // Uptake level A, profiled out in closed form — one per county type when BY_CLASS.
+  const levels = (obs: Obs[], sigma: number) => {
+    const key = (o: Obs) => (BY_CLASS ? o.cls : "all");
+    const num = new Map<string, number>(), den = new Map<string, number>();
+    for (const o of obs) {
+      num.set(key(o), (num.get(key(o)) ?? 0) + o.permits);
+      den.set(key(o), (den.get(key(o)) ?? 0) + pencil(o, sigma) * o.sfd);
+    }
+    const all = [...num.values()].reduce((a, b) => a + b, 0) / [...den.values()].reduce((a, b) => a + b, 0);
+    return (o: Obs) => { const d = den.get(key(o)); return d ? num.get(key(o))! / d : all; };
+  };
   const nll = (obs: Obs[], sigma: number) => {
-    const exposure = obs.map((o) => pencil(o, sigma) * o.sfd);
-    const A = obs.reduce((s, o) => s + o.permits, 0) / exposure.reduce((s, e) => s + e, 0);
-    return obs.reduce((s, o, i) => { const mu = A * exposure[i]!; return s + mu - (mu > 0 ? o.permits * Math.log(mu) : 0); }, 0);
+    const A = levels(obs, sigma);
+    return obs.reduce((s, o) => { const mu = A(o) * pencil(o, sigma) * o.sfd; return s + mu - (mu > 0 ? o.permits * Math.log(mu) : 0); }, 0);
   };
   const best = (obs: Obs[]) => SIGMA_GRID.reduce((b, s) => { const v = nll(obs, s); return v < b.v ? { s, v } : b; }, { s: NaN, v: Infinity }).s;
 
@@ -103,6 +127,17 @@ async function main(): Promise<void> {
   const q = (f: number) => boot[Math.round(f * (boot.length - 1))]!;
   const profile = SIGMA_GRID.filter((_, i) => i % 5 === 0).map((s) => ({ sigma: Number(s.toFixed(2)), neg_log_likelihood: Number(nll(tuning, s).toFixed(1)) }));
 
+  // Hide-one-county test (D-057): refit σ and the level A without each tuning county, then estimate its permits.
+  const hideOne = counties.map((cn) => {
+    const rest = tuning.filter((o) => o.county !== cn);
+    const sig = best(rest);
+    const A = levels(rest, sig);
+    const own = tuning.filter((o) => o.county === cn);
+    const actual = own.reduce((s, o) => s + o.permits, 0);
+    const estimated = own.reduce((s, o) => s + A(o) * pencil(o, sig) * o.sfd, 0);
+    return { county: cn, class: own[0]!.cls, sigma_without: Number(sig.toFixed(2)), actual, estimated: Math.round(estimated), log_error: Number(Math.log((actual + 0.5) / (estimated + 0.5)).toFixed(3)) };
+  });
+  const absErr = hideOne.map((h) => Math.abs(h.log_error)).sort((a, b) => a - b);
   const heldCounties = [...new Set(all.map((o) => o.county))].filter((cn) => !isTuningCounty(cn)).sort();
   const result = {
     method: "Poisson fit of California county ADU permits to A × P_pencil(σ) × single-family detached homes; σ grid 0.10–1.20; county bootstrap (D-051)",
@@ -121,6 +156,18 @@ async function main(): Promise<void> {
     bootstrap_share_at_grid_top: Number(atEdge.toFixed(3)),
     sigma_bootstrap_p75: Number(q(0.75).toFixed(2)),
     profile,
+    hide_one_county: {
+      method: "refit σ and A without the county, estimate its 2022–2023 ADU permits; error = log((actual + 0.5) / (estimated + 0.5)) (D-057)",
+      level_by_county_type: BY_CLASS,
+      typical_abs_log_error: absErr[Math.floor(absErr.length / 2)],
+      by_class: Object.fromEntries([...Map.groupBy(hideOne, (h) => h.class)].map(([k, hs]) => {
+        const a = hs.map((h) => h.log_error).sort((x, y) => x - y);
+        return [k, { n: a.length, median_log_error: a[Math.floor(a.length / 2)], typical_abs: [...a].map(Math.abs).sort((x, y) => x - y)[Math.floor(a.length / 2)] }];
+      })),
+      p90_abs_log_error: absErr[Math.round(0.9 * (absErr.length - 1))],
+      sigma_range_without_one: [Math.min(...hideOne.map((h) => h.sigma_without)), Math.max(...hideOne.map((h) => h.sigma_without))],
+      counties: hideOne,
+    },
     note: "Held-out counties and years were not used for fitting or scoring here; Phase 3 scores the method on them.",
   };
   writeFileSync("validation/sigma_calibration.json", JSON.stringify(result, null, 1) + "\n");

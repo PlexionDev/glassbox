@@ -1,0 +1,85 @@
+{
+ "iterations": [
+  {
+   "family": "eligible_lots",
+   "change": "Model choice by the one-standard-error rule (simplest model whose hide-one-county MSE is within one SE of the best) instead of the minimum",
+   "tuning_error_before": {
+    "chosen": "log_density_attached_pre1940",
+    "loo_rmse_log": 0.0805,
+    "loo_typical_abs": 0.04,
+    "hide_state_typical_abs": 0.05
+   },
+   "tuning_error_after": {
+    "chosen": "constant (k)",
+    "loo_rmse_log": 0.0811,
+    "loo_typical_abs": 0.039,
+    "hide_state_typical_abs": 0.043
+   },
+   "decision": "D-057 iteration 1: the 3-variable model's edge (0.0805 vs 0.0811) is within noise; the constant ratio is simpler, explainable and transfers better across states (hide-one-state 0.043 vs 0.050)"
+  },
+  {
+   "family": "sibling_zoning",
+   "change": "Test pool widened from the model's siblings (PA 6 + NH 2 tuning places) to also include Washington's 32 tuning counties (measured after its statewide reform: not siblings, but a fair test of within-state borrowing)",
+   "tuning_error_before": {
+    "n": 8,
+    "same_state_typical_abs": {
+     "PA": 0.045,
+     "NH": 0.947
+    }
+   },
+   "tuning_error_after": {
+    "n": 40,
+    "same_state_typical_abs": {
+     "PA": 0.045,
+     "WA": 0.357,
+     "NH": 0.947
+    },
+    "hide_one_state_county_typical_abs": 0.224
+   },
+   "decision": "D-057 zoning iteration 1: kept — Pennsylvania's six counties understated how far a county can sit from its state's median"
+  },
+  {
+   "family": "sibling_zoning",
+   "change": "Borrow only from same-state siblings in the same density class (rural / suburban / urban)",
+   "tuning_error_before": {
+    "rmse": 0.3846,
+    "typical_abs": 0.308
+   },
+   "tuning_error_after": {
+    "rmse": 0.4002,
+    "typical_abs": 0.314
+   },
+   "decision": "D-057 zoning iteration 2: rejected — no improvement; borrowed shares instead take their range from the observed hide-one errors by county type"
+  },
+  {
+   "family": "adu_uptake",
+   "change": "Exposure = single-family homes × validated lot-room share (as in the scenario) instead of all single-family homes",
+   "tuning_error_before": {
+    "hide_one_typical_abs_log": 1.092,
+    "p90": 2.172
+   },
+   "tuning_error_after": {
+    "hide_one_typical_abs_log": 1.187,
+    "p90": 2.225
+   },
+   "decision": "D-057 uptake iteration 1: rejected — rural counties have the most room but the fewest ADUs"
+  },
+  {
+   "family": "adu_uptake",
+   "change": "Uptake level fitted per county type (rural / suburban / urban) instead of one level",
+   "tuning_error_before": {
+    "hide_one_typical_abs_log": 1.092,
+    "p90": 2.172,
+    "sigma": 0.57,
+    "rural_median_log_error": -1.245
+   },
+   "tuning_error_after": {
+    "hide_one_typical_abs_log": 0.823,
+    "p90": 2.084,
+    "sigma": "1.2 (top of search range: not identified)",
+    "rural_median_log_error": -1.044
+   },
+   "decision": "D-057 uptake iteration 2: better county predictions but σ becomes unidentified (rent-to-cost explains little within a county type); not adopted — flagged to Paul: σ = 0.57 may partly reflect urban/rural differences"
+  }
+ ]
+}

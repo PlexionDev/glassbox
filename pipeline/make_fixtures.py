@@ -28,7 +28,7 @@ DEMO_STATES = {"42": "PA", "33": "NH", "44": "RI"}
 REF_STATE_FIPS = ("06", "41")
 REF_COUNTY_GEOIDS = ("41051", "24031")  # Portland (missing middle), Montgomery County MD (TOD market anchor, D-053)
 REF_FROM_YEAR = 2021
-VALIDATION_STATES = ("09", "24", "39", "36", "11", "49")
+VALIDATION_STATES = ("09", "24", "39", "36", "11", "49", "25")  # + MA (D-057)
 CALIBRATION_STATES = ("06",)  # California counties: σ calibration (D-051)
 H15_FROM = "2000-01-01"
 
@@ -141,6 +141,17 @@ def rail_stops() -> None:
         write(OUT / "bts_ntm_rail_stops" / f.name, json.dumps(d, separators=(",", ":")))
 
 
+def county_shapes() -> None:
+    # Projected outlines for the demo states only (the national file is for maps of misses).
+    import json
+    import polars as pl
+    from adapters.national import census_cb_counties as m
+    from pipeline.run import load_sources
+    src = next(s for s in load_sources() if s["id"] == "census_cb_counties")
+    df = m.clean(RAW / "census_cb_counties", src).filter(pl.col("state_fips").is_in(list(DEMO_STATES)))
+    write(OUT / "census_cb_counties" / m.EXTRACT, json.dumps({"rows": df.to_dicts()}, separators=(",", ":")))
+
+
 def tracts() -> None:
     import zipfile
     src = RAW / "census_tract_housing"
@@ -161,5 +172,5 @@ def tracts() -> None:
 
 
 if __name__ == "__main__":
-    for step in (bps, acs, fhfa, h15, ntd, bls, gazetteer, qcew, rail_stops, tracts, hcd):
+    for step in (bps, acs, fhfa, h15, ntd, bls, gazetteer, qcew, rail_stops, tracts, hcd, county_shapes):
         step()
