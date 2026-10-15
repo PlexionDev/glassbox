@@ -27,6 +27,8 @@ USER_AGENT = "PERMIT-pipeline/0.1 (open-source housing policy model; +https://gi
 def user_agent() -> str:
     contact = os.environ.get("PERMIT_CONTACT_EMAIL", "").strip()
     return f"{USER_AGENT[:-1]}; {contact})" if contact else USER_AGENT
+
+
 MIN_INTERVAL_S = 1.0
 _last_request: dict[str, float] = {}
 

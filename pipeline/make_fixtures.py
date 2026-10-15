@@ -96,6 +96,15 @@ def bls() -> None:
         write(OUT / "bls_ppi_residential_inputs" / f.name, f.read_text(encoding="utf-8"))
 
 
+def gazetteer() -> None:
+    # National and tiny (~140 KB zipped): copied as published.
+    for f in sorted((RAW / "census_gazetteer_counties").glob("*.zip")):
+        dest = OUT / "census_gazetteer_counties" / f.name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(f.read_bytes())
+        print(f"{dest.relative_to(ROOT)}  {dest.stat().st_size:,} bytes")
+
+
 if __name__ == "__main__":
-    for step in (bps, acs, fhfa, h15, ntd, bls):
+    for step in (bps, acs, fhfa, h15, ntd, bls, gazetteer):
         step()

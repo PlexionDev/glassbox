@@ -143,3 +143,24 @@ sources:
       Input prices only (materials, energy, services) — excludes labor and
       builder margins; use for changes over time, not cost levels. Series
       begin in December 2014.
+
+  - id: census_gazetteer_counties
+    name: Census Gazetteer — county land and water area
+    publisher: U.S. Census Bureau
+    adapter: adapters.national.census_gazetteer
+    url: https://www2.census.gov/geo/docs/maps-data/data/gazetteer/
+    files: "{vintage}_Gazetteer/{vintage}_Gaz_counties_national.zip"
+    fetch:
+      vintage: 2024
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "2024 Gazetteer (county-equivalents incl. Connecticut planning regions), matching ACS 2024"
+    access_date: 2026-10-15
+    access_method: http_download
+    cleaning: >-
+      Tab-separated file inside the zip; trailing spaces trimmed; land and water
+      area in square miles; 5-digit GEOID.
+    limitations: >-
+      Land area includes uninhabitable land (forest, farmland), so county
+      housing density is a coarse urban/suburban/rural signal.

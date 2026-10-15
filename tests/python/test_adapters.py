@@ -102,3 +102,12 @@ def test_bls_requests_respect_the_ten_year_window():
     for _, _, body in reqs:
         assert int(body["endyear"]) - int(body["startyear"]) <= 9
         assert set(body["seriesid"]) == set(bls_ppi.SERIES)
+
+
+def test_gazetteer_land_area():
+    from adapters.national import census_gazetteer
+    df = census_gazetteer.clean(SAMPLE / "census_gazetteer_counties", SOURCES["census_gazetteer_counties"])
+    assert df.height > 3000 and df["geoid"].str.len_chars().unique().to_list() == [5]
+    phila = df.filter(pl.col("geoid") == "42101").row(0, named=True)
+    assert 130 < phila["land_sqmi"] < 140  # Philadelphia ≈ 134 sq mi of land
+    assert df.filter(pl.col("geoid").str.starts_with("091")).height == 9  # CT planning regions

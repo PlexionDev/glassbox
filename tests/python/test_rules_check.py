@@ -126,3 +126,14 @@ def test_r19_scope_exemptions_and_verbatim_names():
     assert not is_copy("CLAUDE.md") and not is_copy("SUBMISSION_CHECKLIST.md") and not is_copy("package.json")
     assert v19("data-catalog/catalog.md", "dataset 'Predicted statewide zoning' (NC State)") == []
     assert v19("data-catalog/catalog.md", "this model predicts zoning")
+
+
+def test_r5_reads_zip_fixtures(tmp_path, monkeypatch):
+    import io
+    import zipfile
+    buf = io.BytesIO()
+    at = "@"
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("data.txt", f"GEOID\tNAME\n42101\tcontact x{at}gmail.com\n")
+    monkeypatch.setattr(rules_check, "file_bytes", lambda p: buf.getvalue())
+    assert "gmail.com" in rules_check.zip_text("data/sample/x/y.zip")

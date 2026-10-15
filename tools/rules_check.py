@@ -296,6 +296,20 @@ def xlsx_text(path: str) -> str:
     return "\n".join(lines)
 
 
+def zip_text(path: str) -> str | None:
+    """Text of every member of a zip fixture (for R5); None if any member is binary."""
+    import io
+    import zipfile
+    parts = []
+    with zipfile.ZipFile(io.BytesIO(file_bytes(path))) as z:
+        for name in z.namelist():
+            try:
+                parts.append(z.read(name).decode("utf-8-sig"))
+            except UnicodeDecodeError:
+                return None
+    return "\n".join(parts)
+
+
 def r5_pii(files: list[str]) -> Result:
     r = Result("R5", "No personal data")
     allow = [a.lower() for a in CONFIG["pii_email_allow"]]
@@ -307,6 +321,8 @@ def r5_pii(files: list[str]) -> Result:
         text = read_text(f)
         if text is None and f.startswith(fixture_dir) and suffix(f) == ".xlsx":
             text = xlsx_text(f)
+        if text is None and f.startswith(fixture_dir) and suffix(f) == ".zip":
+            text = zip_text(f)
         if text is None:
             if f.startswith(fixture_dir):
                 r.fail(f"{f}: binary fixture R5 cannot inspect — use a text format or teach R5 to read it")
