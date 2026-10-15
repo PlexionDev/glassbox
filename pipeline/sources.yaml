@@ -186,3 +186,48 @@ sources:
       Covers jobs covered by unemployment insurance (most wage jobs; excludes
       most self-employed). Counted where people work, not where they live;
       commuting counties are not adjusted in v1.
+
+  - id: bts_ntm_rail_stops
+    name: National Transit Map — rail stops (light rail/trolley, subway, commuter rail)
+    publisher: U.S. DOT Bureau of Transportation Statistics (NTAD), from GTFS submitted by NTD reporters
+    adapter: adapters.national.bts_ntm_stops
+    url: https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/NTAD_National_Transit_Map_Stops/FeatureServer/0
+    files: "ntm_rail_stops_NN.json — REST query pages of 2,000"
+    fetch:
+      pages: 8
+    license: Creative Commons Attribution 3.0 United States (CC-BY-3.0 US); agency GTFS submitted to the NTD enters the public domain (FTA)
+    license_status: conditional-documented
+    conditions: >-
+      Attribute "U.S. DOT Bureau of Transportation Statistics, National Transit
+      Map" in the app, Disclosures and NOTICE. Agency names are used as data
+      labels only, never as brand marks.
+    terms_url: https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/NTAD_National_Transit_Map_Agencies/FeatureServer/0
+    version: "Compiled 2026-03-09 (quarterly maintenance); stop download_date recorded per row"
+    access_date: 2026-10-15
+    access_method: api_no_key
+    cleaning: >-
+      Keeps stops whose GTFS route types include 0, 1 or 2 (trolleybus 11 and
+      funicular 7 excluded); one stop per agency per ~50 m to merge platforms.
+    limitations: >-
+      Locations and modes only — no service frequency, so frequent-bus "major
+      stops" (and Pittsburgh's busways) are not yet included; agencies that do
+      not report to the NTD are missing.
+
+  - id: census_tract_housing
+    name: Census tracts — land area and internal point (Gazetteer) with housing units (ACS 5-year B25001)
+    publisher: U.S. Census Bureau
+    adapter: adapters.national.census_tracts
+    url: https://www2.census.gov/
+    files: "{vintage}_Gaz_tracts_national.zip; acsdt5y{vintage}-b25001.dat"
+    fetch:
+      vintage: 2024
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "2024 Gazetteer tracts; ACS 2020–2024 5-year"
+    access_date: 2026-10-15
+    access_method: http_download
+    cleaning: Tract rows (summary level 140) of B25001 joined to Gazetteer land area and internal point by GEOID.
+    limitations: >-
+      Uses tract internal points, not shapes: a tract's homes near a station
+      are approximated from its area and distance (D-050).

@@ -63,8 +63,13 @@ parameters:
     citation: docs/CHALLENGE_SPEC.md; CLAUDE.md §4.4
     rationale: >-
       Half a mile is roughly a 10-minute walk and the most common radius in
-      state TOD laws; results will also be shown at 0.25 and 0.75 miles.
-      The definition of a "major stop" (rail, BRT, frequent bus) is set in the Core model phase.
+      state TOD laws (Massachusetts MBTA Communities, California PRC 21155,
+      Colorado and Washington rail station areas); results are also shown at
+      0.25 and 0.75 miles. "Major transit stop" = a rail stop (light rail /
+      trolley, subway, commuter rail) in the U.S. DOT National Transit Map —
+      a major stop under every state law reviewed. Frequent bus (≤ 15-minute
+      peak headways) is planned once headways can be computed from
+      public-domain GTFS (D-050).
     last_reviewed: 2026-10-14
 
   - id: fee_baseline_per_unit_usd

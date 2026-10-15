@@ -43,6 +43,8 @@ import {
   runFeeBenchmark,
   runMissingMiddleBenchmark,
   runParkingBenchmark,
+  runTodBenchmark,
+  stationAreas,
   tornado,
   varianceShares,
   type BaselineInput,
@@ -62,7 +64,7 @@ const MM_REFERENCE_GEOID = "41051"; // Multnomah County, OR (Portland): sibling 
 const SENSITIVITY_DRAWS = 1000; // tornado re-runs use fewer draws; same seed
 const COST_YEARS = 5; // recent years of permit valuations used for cost scalers
 const DATA = "data/processed";
-const TABLES = ["permits_county_annual", "acs5_housing", "treasury_yields_annual", "county_land_area", "qcew_county_annual"];
+const TABLES = ["permits_county_annual", "acs5_housing", "treasury_yields_annual", "county_land_area", "qcew_county_annual", "tract_housing", "rail_stops"];
 const JOBS_FROM = 2019, JOBS_TO = 2024; // job growth window for the demand layer
 
 async function read<T>(table: string, columns: string[]): Promise<T[]> {
@@ -333,6 +335,19 @@ async function main(): Promise<void> {
              absorption: { p10: Number(r.p10.toFixed(3)), p50: Number(r.p50.toFixed(3)), p90: Number(r.p90.toFixed(3)) } };
   });
 
+  // TOD (D-050): homes within the radius of rail stops, from census tracts.
+  type TractRow = { tract: string; geoid: string; state_fips: string; lat: number; lon: number; land_sqmi: number; housing_units: number | null };
+  const tractRows = (await read<TractRow>("tract_housing", ["tract", "geoid", "state_fips", "lat", "lon", "land_sqmi", "housing_units"]))
+    .filter((t) => t.state_fips === stateFips)
+    .map((t) => ({ tract: t.tract, geoid: t.geoid, lat: t.lat, lon: t.lon, landSqmi: t.land_sqmi, housingUnits: t.housing_units ?? 0 }));
+  const railStops = (await read<{ lat: number; lon: number }>("rail_stops", ["lat", "lon"]));
+  const stationHomes = (radius: number) => {
+    const m = stationAreas(tractRows, railStops, radius);
+    return contexts.map((c) => m.get(c.geoid)?.housingUnits ?? 0);
+  };
+  const todRadius = v(bench, "tod_radius_miles");
+  const todHomes = stationHomes(todRadius);
+
   // Zoning restrictiveness for missing middle (D-045): own layer, else borrowed from same-state siblings.
   const siblingRows = (JSON.parse(readFileSync("validation/zoning_siblings.json", "utf8")) as {
     rows: { geoid: string; state: string; unit: string; town?: string; use_as_sibling: boolean; share_sf_only: number; share_sf_only_low: number | null; share_sf_only_high: number | null }[];
@@ -358,12 +373,14 @@ async function main(): Promise<void> {
     adu: () => runAduBenchmark({ counties: contexts, reference: aduRef, treasury10y, years, draws: D, params: p, minSqft: v(bench, "adu_min_size_sqft") }),
     middle: () => runMissingMiddleBenchmark({ counties: contexts, reference: mmRef, treasury10y, years, draws: D, params: p, minUnits: v(bench, "middle_min_units"), maxUnits: v(bench, "middle_max_units") }),
     parking: () => runParkingBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p }),
+    tod: (homes = todHomes) => runTodBenchmark({ counties: contexts, stationAreaHomes: homes, years, draws: D, params: p }),
     fees: () => runFeeBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p, feeBeforePerUnit: feeBefore, cutShare: cut }),
   });
   const main = scenarios(params, draws, baseline.countyYearDraws!);
   const adu = main.adu();
   const middle = main.middle();
   const parking = main.parking();
+  const tod = main.tod();
   const fees = main.fees();
 
   // Implied supply response to the fee cut at central values, statewide average costs (diagnostic).
@@ -378,7 +395,7 @@ async function main(): Promise<void> {
   const sBase = runBase(input, SENSITIVITY_DRAWS, sParams);
   const meta = new Map(scen.parameters.map((p) => [p.id, p]));
   const bars = (name: keyof ReturnType<typeof scenarios>) =>
-    tornado((p) => scenarios(p, SENSITIVITY_DRAWS, sBase.countyYearDraws!)[name]().state.total.p50, sParams, ids)
+    tornado((p) => (scenarios(p, SENSITIVITY_DRAWS, sBase.countyYearDraws!)[name] as () => ScenarioResult)().state.total.p50, sParams, ids)
       .filter((b) => b.swing > 0)
       .map((b) => ({ ...b, label: meta.get(b.id)!.label, evidence: meta.get(b.id)!.evidence ?? "unlabeled" }));
   const sensitivity = {
@@ -393,8 +410,8 @@ async function main(): Promise<void> {
       { assumption: "as configured", p50: Math.round(sBase.state.total.p50) },
     ],
     scenarios: Object.fromEntries(
-      (["adu", "middle", "parking", "fees"] as const).map((name) => {
-        const res = { adu, middle, parking, fees }[name];
+      (["adu", "middle", "parking", "tod", "fees"] as const).map((name) => {
+        const res = { adu, middle, parking, tod, fees }[name];
         return [name, { tornado: bars(name).map((b) => ({ id: b.id, label: b.label, evidence: b.evidence, low_value: b.lowValue, high_value: b.highValue, result_at_low: Math.round(b.resultAtLow), result_at_high: Math.round(b.resultAtHigh), swing: Math.round(b.swing) })), variance: varianceShares(params, res.stateTotalDraws, ids) }];
       }),
     ),
@@ -464,6 +481,13 @@ async function main(): Promise<void> {
       scenarioJson(adu),
       scenarioJson(middle),
       { ...scenarioJson(parking), spaces_required_per_home: roundTo2(parking.spacesRequiredPerUnit), spaces_built_anyway_per_home: roundTo2(parking.spacesBuiltAnywayPerUnit) },
+      {
+        ...scenarioJson(tod),
+        major_transit_stop: "rail stop (light rail/trolley, subway, commuter rail), U.S. DOT/BTS National Transit Map (CC-BY 3.0 US)",
+        radius_miles: todRadius,
+        station_area_homes: Math.round(todHomes.reduce((a, b) => a + b, 0)),
+        radius_sensitivity: [0.25, 0.75].map((r) => ({ radius_miles: r, five_year_total_p50: Math.round(main.tod(stationHomes(r)).state.total.p50) })),
+      },
       { ...scenarioJson(fees), implied_output_response_per_1pct_cost_cut_central: Number(impliedResponse.toFixed(2)) },
     ],
     sensitivity,
@@ -488,6 +512,8 @@ async function main(): Promise<void> {
   console.log(`Parking benchmark (minimums removed for 2+ home buildings):`);
   console.log(`  about ${fmtRange(parking.state.total)} additional homes (${pct(parking.state.total)} of baseline);`);
   console.log(`  developers still build about ${parking.spacesBuiltAnywayPerUnit.p50.toFixed(1)} of ${parking.spacesRequiredPerUnit.p50.toFixed(1)} required spaces per home.`);
+  console.log(`TOD benchmark (higher density within ${todRadius} mi of rail stops; ${fmt(todHomes.reduce((a, b) => a + b, 0))} homes there today):`);
+  console.log(`  about ${fmtRange(tod.state.total)} additional homes (${pct(tod.state.total)} of baseline).`);
   console.log(`Fee benchmark (fees cut from $${fmt(feeBefore)} to $${fmt(feeBefore * (1 - cut))} per home):`);
   console.log(`  about ${fmtRange(fees.state.total)} additional homes (${pct(fees.state.total)} of baseline);`);
   console.log(`  at central values this is ${impliedResponse.toFixed(1)}% more homes per 1% cut in development cost.`);

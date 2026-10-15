@@ -359,3 +359,37 @@ export function runParkingBenchmark(args: {
     spacesRequiredPerUnit: range(req),
   };
 }
+
+/**
+ * TOD benchmark (scenario 3): higher allowed height/density within a radius of
+ * major transit stops (rail, D-050). The best causal evidence is Auckland's
+ * 2016 upzoning (+5.1% of the dwelling stock over six years, ~3.3% in five,
+ * near zero in year 1), while Los Angeles's TOC incentives raised proposed
+ * but not permitted units — so the five-year rate runs from 0 to 5% of the
+ * station-area stock, phased in on Auckland's ramp, times local demand
+ * absorption. Not yet adjusted for local market strength (stated limitation).
+ */
+export function runTodBenchmark(args: {
+  counties: CountyContext[];
+  /** Housing units within the radius of a rail stop, per county (same order as counties). */
+  stationAreaHomes: number[];
+  years: number[];
+  draws: number;
+  params: Draws;
+}): ScenarioResult {
+  const { counties, stationAreaHomes, years, draws: D, params } = args;
+  const rate = get(params, "tod_five_year_share_of_stock");
+  // Auckland's yearly effects (per local area): −25, 49, 132, 174, 215 in years 1–5;
+  // the negative first year is read as zero, and the shares are normalized.
+  const raw = [0, 49, 132, 174, 215];
+  const ramp = raw.map((x) => x / raw.reduce((a, b) => a + b, 0));
+  const countyYear = counties.map((c, i) => {
+    const yd = years.map(() => new Float64Array(D));
+    for (let d = 0; d < D; d++) {
+      const total = stationAreaHomes[i]! * rate[d]! * (c.absorptionDraws?.[d] ?? 1);
+      for (let h = 0; h < years.length; h++) yd[h]![d] = total * (ramp[h] ?? ramp[ramp.length - 1]!);
+    }
+    return yd;
+  });
+  return summarize("tod_benchmark", years, counties, countyYear, D);
+}

@@ -481,3 +481,27 @@ parameters:
     rationale: Even weak markets absorb some new homes (replacement of obsolete stock, local moves).
     evidence: judgment
     last_reviewed: 2026-10-15
+
+  # ---------------------------------------------------------------- transit-oriented density (D-050)
+  - id: tod_five_year_share_of_stock
+    label: Added homes over five years from station-area upzoning, as a share of the homes already there
+    value: 0.033
+    distribution: { type: triangular, min: 0.0, mode: 0.033, max: 0.05 }
+    units: share of station-area housing stock (five years)
+    source: Greenaway-McGrevy & Phillips (2023); Kestelman (2025)
+    citation: >-
+      Greenaway-McGrevy & Phillips, "The impact of upzoning on housing
+      construction in Auckland", Journal of Urban Economics 136 (2023):
+      ~26,903 additional dwellings 2016–2021 = 5.07% of the 2016 stock; yearly
+      effects −25, 49, 132, 174, 215, 296 per area (five-year share ≈ 3.3%).
+      Kestelman, "Effects of Transit-Oriented Incentive Programs: Evidence
+      from Los Angeles" (JCHS seminar, Nov 2025, working paper): TOC raised
+      proposed but not permitted multifamily units
+    rationale: >-
+      No source gives a causal per-station rate. Auckland is the strongest
+      peer-reviewed upzoning effect (not transit-specific); Los Angeles's
+      transit incentives showed no permitted-unit effect. The range spans
+      both: 0 (Los Angeles) to 5% (Auckland's six-year effect), centered on
+      Auckland's five-year 3.3%.
+    evidence: derived
+    last_reviewed: 2026-10-15
