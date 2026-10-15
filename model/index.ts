@@ -10,3 +10,4 @@ export * from "./src/params.ts";
 export * from "./src/benchmarks.ts";
 export * from "./src/sensitivity.ts";
 export * from "./src/conditions.ts";
+export * from "./src/eligibility.ts";

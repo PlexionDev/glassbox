@@ -30,9 +30,11 @@ import {
   param,
   applyConditions,
   conditionMultipliers,
+  eligibleLots,
   estimatePersistence,
   get,
   pencilAfterCostRatio,
+  range,
   runAduBenchmark,
   runBaseline,
   runFeeBenchmark,
@@ -69,7 +71,8 @@ interface PermitRow {
   units_total: unknown; units_1: unknown; value_1: unknown; value_total: unknown;
   units_2: unknown; units_34: unknown; units_5p: unknown; value_2: unknown; value_34: unknown; value_5p: unknown;
 }
-interface AcsRow { geoid: string; units_1_detached: number | null; median_gross_rent_usd: number | null; median_value_usd: number | null }
+interface AcsRow { geoid: string; units_1_detached: number | null; units_1_attached: number | null; median_gross_rent_usd: number | null; median_value_usd: number | null }
+interface TruthRow { geoid: string; truth_definition: string; sf_parcels: number | null; confidence: string; terms: string }
 interface RateRow { year: number; ust_10y_pct: number | null; partial_year: boolean }
 
 function loadAssumptions(): { files: AssumptionFile[]; texts: string } {
@@ -132,7 +135,7 @@ async function main(): Promise<void> {
   const mine = permits.filter((r) => r.state_fips === stateFips);
   if (mine.length === 0) throw new Error(`no permit data for state FIPS ${stateFips} — run \`make data\``);
   const records: PermitRecord[] = mine.map((r) => ({ geoid: r.geoid, name: r.county_name, year: Number(r.year), units: num(r.units_total) }));
-  const acs = new Map((await read<AcsRow>("acs5_housing", ["geoid", "units_1_detached", "median_gross_rent_usd", "median_value_usd"])).map((r) => [r.geoid, r]));
+  const acs = new Map((await read<AcsRow>("acs5_housing", ["geoid", "units_1_detached", "units_1_attached", "median_gross_rent_usd", "median_value_usd"])).map((r) => [r.geoid, r]));
   const rates = (await read<RateRow>("treasury_yields_annual", ["year", "ust_10y_pct", "partial_year"]))
     .filter((r) => !r.partial_year && r.ust_10y_pct != null).sort((a, b) => Number(a.year) - Number(b.year));
   const rateRow = rates[rates.length - 1]!;
@@ -237,6 +240,32 @@ async function main(): Promise<void> {
     };
   });
 
+  // --- eligible lots (D-042): parcel counts where usable, else the validated national estimate
+  const elig = file("eligibility");
+  const validation = JSON.parse(readFileSync("validation/eligible_lots_validation.json", "utf8")) as {
+    ordinary_counties: { k: number; counties: { actual_over_estimate: number }[] };
+  };
+  const truthRows = (JSON.parse(readFileSync("validation/eligible_lots_truth.json", "utf8")) as { rows: TruthRow[] }).rows;
+  const usableTruth = new Map(truthRows
+    .filter((t) => t.truth_definition === "single_family_detached" && t.sf_parcels != null && t.terms !== "restricted" && ["high", "medium"].includes(t.confidence))
+    .map((t) => [t.geoid, t.sf_parcels!]));
+  const factor = param(elig, "eligible_attached_dominant_factor").distribution as { type: "uniform"; min: number; max: number };
+  const eligSettings = {
+    k: v(elig, "eligible_k"),
+    looLogErrors: validation.ordinary_counties.counties.map((c) => Math.log(c.actual_over_estimate)),
+    attachedDominantThreshold: v(elig, "eligible_attached_dominant_threshold"),
+    attachedDominantFactor: { min: factor.min, max: factor.max },
+  };
+  if (Math.abs(eligSettings.k - validation.ordinary_counties.k) > 1e-4) throw new Error("assumptions/eligibility.yaml eligible_k is out of step with the validation — run `make validate`");
+  const eligibility = contexts.map((c, i) => {
+    const a = acs.get(c.geoid);
+    const det = a?.units_1_detached ?? 0, att = a?.units_1_attached ?? 0;
+    const e = eligibleLots({ acsDetached: det, attachedShare: det + att > 0 ? att / (det + att) : 0, parcelCount: usableTruth.get(c.geoid) }, eligSettings, draws, (seed + 7919 * (i + 1)) >>> 0);
+    c.eligibleLotsDraws = e.draws;
+    return { geoid: c.geoid, name: c.name, confidence: e.confidence, basis: e.basis, acs_detached: det, eligible_lots: roundRange(range(e.draws)) };
+  });
+  const byConfidence = (["high", "medium", "low"] as const).map((k) => `${eligibility.filter((e) => e.confidence === k).length} ${k}`).join(", ");
+
   // --- scenarios (paired with baseline draws)
   const feeBefore = v(bench, "fee_baseline_per_unit_usd");
   const cut = v(bench, "fee_cut_share");
@@ -334,6 +363,7 @@ async function main(): Promise<void> {
       counties_flagged_for_review: flags.map((f) => ({ ...f, ratio: Number(f.ratio.toFixed(2)) })),
     },
     excluded_counties: excluded,
+    eligible_lots: { method: "parcel counts where usable (high); ACS detached × validated ratio with leave-one-out errors (medium); rowhouse-dominant counties wide range (low) — D-042", counties: eligibility },
     counties_missing_acs: missingAcs,
     note: "County medians do not add up to the state median: each is the middle of its own range. State figures are summed draw by draw.",
     baseline: {
@@ -360,6 +390,7 @@ async function main(): Promise<void> {
   console.log(`Baseline ${BASELINE_METHOD} fitted to permits ${baseline.fitYears[0]}–${baseline.fitYears[1]}; ${baseline.counties.length} counties; ${draws.toLocaleString()} paired simulated futures.`);
   console.log(`Shocks fade with persistence ρ ≈ ${persistence.rho.toFixed(2)} (estimated from ${persistence.counties} counties); rates held at ${(treasury10y * 100).toFixed(2)}% (start-period average ${(treasuryStart * 100).toFixed(2)}%), costs vs values ${drift0}%/yr.`);
   if (excluded.length) console.log(`Excluded ${excluded.length} geographies without a full permit record (listed in the JSON).`);
+  console.log(`Eligible single-family lots by confidence: ${byConfidence} (high = county parcel counts; medium = national estimate tested within about ±9%; low = rowhouse-dominant).`);
   console.log(`\nUnder current law, about ${fmtRange(baseline.state.total)} homes are likely to be permitted ${y0}–${y1},`);
   console.log(`compared with ${fmt(baseline.state.recentAnnualMean)} a year recently.\n`);
   console.log(`ADU benchmark (one ≥${v(bench, "adu_min_size_sqft")} sq ft detached ADU per single-family lot, no parking):`);

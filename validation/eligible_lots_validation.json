@@ -1,0 +1,215 @@
+{
+ "method": "eligible single-family detached lots = ACS B25024 single-family detached homes \u00d7 k (D-042)",
+ "attached_dominant_threshold": 0.5,
+ "ordinary_counties": {
+  "n": 14,
+  "k": 0.9302,
+  "log_k_mean": -0.0723,
+  "loo_rmse_log": 0.0543,
+  "loo_p10_log": -0.0916,
+  "loo_p90_log": 0.0559,
+  "loo_max_abs_log": 0.1174,
+  "counties": [
+   {
+    "geoid": "42003",
+    "county": "Allegheny",
+    "actual_over_estimate": 1.0518
+   },
+   {
+    "geoid": "42009",
+    "county": "Bedford",
+    "actual_over_estimate": 0.8892
+   },
+   {
+    "geoid": "42063",
+    "county": "Indiana",
+    "actual_over_estimate": 1.0575
+   },
+   {
+    "geoid": "42091",
+    "county": "Montgomery",
+    "actual_over_estimate": 1.0237
+   },
+   {
+    "geoid": "42133",
+    "county": "York",
+    "actual_over_estimate": 0.9583
+   },
+   {
+    "geoid": "42041",
+    "county": "Cumberland",
+    "actual_over_estimate": 1.0875
+   },
+   {
+    "geoid": "42049",
+    "county": "Erie",
+    "actual_over_estimate": 0.9125
+   },
+   {
+    "geoid": "09110",
+    "county": "Capitol Planning Region",
+    "actual_over_estimate": 1.0457
+   },
+   {
+    "geoid": "09120",
+    "county": "Greater Bridgeport Planning Region",
+    "actual_over_estimate": 1.003
+   },
+   {
+    "geoid": "09130",
+    "county": "Lower Connecticut River Valley Planning Region",
+    "actual_over_estimate": 1.0025
+   },
+   {
+    "geoid": "09150",
+    "county": "Northeastern Connecticut Planning Region",
+    "actual_over_estimate": 1.0184
+   },
+   {
+    "geoid": "09170",
+    "county": "South Central Connecticut Planning Region",
+    "actual_over_estimate": 1.0055
+   },
+   {
+    "geoid": "09180",
+    "county": "Southeastern Connecticut Planning Region",
+    "actual_over_estimate": 1.0037
+   },
+   {
+    "geoid": "09190",
+    "county": "Western Connecticut Planning Region",
+    "actual_over_estimate": 0.9612
+   }
+  ]
+ },
+ "ordinary_counties_open_terms_only": {
+  "n": 12,
+  "k": 0.9308,
+  "log_k_mean": -0.0717,
+  "loo_rmse_log": 0.047,
+  "loo_p10_log": -0.0437,
+  "loo_p90_log": 0.0505,
+  "loo_max_abs_log": 0.1197,
+  "counties": [
+   {
+    "geoid": "42003",
+    "county": "Allegheny",
+    "actual_over_estimate": 1.0518
+   },
+   {
+    "geoid": "42009",
+    "county": "Bedford",
+    "actual_over_estimate": 0.8872
+   },
+   {
+    "geoid": "42063",
+    "county": "Indiana",
+    "actual_over_estimate": 1.0575
+   },
+   {
+    "geoid": "42091",
+    "county": "Montgomery",
+    "actual_over_estimate": 1.0233
+   },
+   {
+    "geoid": "42133",
+    "county": "York",
+    "actual_over_estimate": 0.9572
+   },
+   {
+    "geoid": "09110",
+    "county": "Capitol Planning Region",
+    "actual_over_estimate": 1.0456
+   },
+   {
+    "geoid": "09120",
+    "county": "Greater Bridgeport Planning Region",
+    "actual_over_estimate": 1.0024
+   },
+   {
+    "geoid": "09130",
+    "county": "Lower Connecticut River Valley Planning Region",
+    "actual_over_estimate": 1.0019
+   },
+   {
+    "geoid": "09150",
+    "county": "Northeastern Connecticut Planning Region",
+    "actual_over_estimate": 1.018
+   },
+   {
+    "geoid": "09170",
+    "county": "South Central Connecticut Planning Region",
+    "actual_over_estimate": 1.0049
+   },
+   {
+    "geoid": "09180",
+    "county": "Southeastern Connecticut Planning Region",
+    "actual_over_estimate": 1.0031
+   },
+   {
+    "geoid": "09190",
+    "county": "Western Connecticut Planning Region",
+    "actual_over_estimate": 0.9601
+   }
+  ]
+ },
+ "attached_dominant_counties": [
+  {
+   "geoid": "42101",
+   "county": "Philadelphia",
+   "attached_share": 0.868,
+   "parcels_over_acs": 0.429
+  }
+ ],
+ "secondary_single_unit_any": {
+  "n": 8,
+  "k": 0.9803,
+  "log_k_mean": -0.0199,
+  "loo_rmse_log": 0.0963,
+  "loo_p10_log": -0.1433,
+  "loo_p90_log": 0.0967,
+  "loo_max_abs_log": 0.1526,
+  "counties": [
+   {
+    "geoid": "42001",
+    "county": "Adams",
+    "actual_over_estimate": 1.0052
+   },
+   {
+    "geoid": "42043",
+    "county": "Dauphin",
+    "actual_over_estimate": 0.8665
+   },
+   {
+    "geoid": "42071",
+    "county": "Lancaster",
+    "actual_over_estimate": 0.8585
+   },
+   {
+    "geoid": "42121",
+    "county": "Venango",
+    "actual_over_estimate": 1.0405
+   },
+   {
+    "geoid": "42087",
+    "county": "Mifflin",
+    "actual_over_estimate": 1.0212
+   },
+   {
+    "geoid": "42119",
+    "county": "Union",
+    "actual_over_estimate": 1.1476
+   },
+   {
+    "geoid": "42013",
+    "county": "Blair",
+    "actual_over_estimate": 0.9956
+   },
+   {
+    "geoid": "42027",
+    "county": "Centre",
+    "actual_over_estimate": 1.1015
+   }
+  ]
+ }
+}
