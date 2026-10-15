@@ -77,3 +77,33 @@ def test_email_allowlist_is_exact():
     at = "@"  # built at runtime so this file holds no literal address for R5 to flag
     assert not rules_check.email_allowed(f"x{at}example.com.evil.io", allow)
     assert not rules_check.email_allowed(f"someone{at}gmail.com", allow)
+
+
+# --- R12: restricted sources -------------------------------------------------
+# Restricted names are assembled at runtime so this file itself stays clean for R12.
+NZA = "National " + "Zoning Atlas"
+TN = "comptroller" + ".tn.gov"
+v12 = rules_check.r12_violations
+
+
+def test_r12_forbidden_in_places_that_use_data():
+    for path in ["pipeline/sources.yaml", "adapters/national/zoning.py", "model/src/x.ts", "app/page.tsx", "adapters/README.md"]:
+        assert v12(path, f"url: https://{TN}/parcels"), path
+    assert v12("model/notes.md", f"we use the {NZA}")  # any file type inside these folders
+
+
+def test_r12_catalog_rows_only_when_restricted_not_used():
+    import json
+    ok_row = {"id": "US-zoning-x", "notes": NZA, "status": "restricted_not_used"}
+    bad_row = {"id": "WA-zoning-y", "notes": f"not the {NZA}", "status": "usable"}
+    clean_row = {"id": "WA-zoning-z", "notes": "government-run", "status": "usable"}
+    assert v12("data-catalog/catalog.json", json.dumps([ok_row, clean_row])) == []
+    errs = v12("data-catalog/catalog.json", json.dumps([ok_row, bad_row]))
+    assert len(errs) == 1 and "WA-zoning-y" in errs[0]
+    assert v12("data-catalog/catalog.json", "{not json")
+
+
+def test_r12_other_code_and_prose():
+    assert v12("cli/run.ts", f"fetch('https://{TN}')")  # other code: still forbidden
+    assert v12("docs/DECISIONS.md", f"we do not use the {NZA}") == []  # prose outside forbidden places
+    assert v12("tools/rules/config.yaml", NZA) == []  # the rule's own denylist
