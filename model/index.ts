@@ -3,3 +3,6 @@ export * from "./src/rng.ts";
 export * from "./src/stats.ts";
 export * from "./src/assumptions.ts";
 export * from "./src/baseline.ts";
+export * from "./src/normal.ts";
+export * from "./src/proforma.ts";
+export * from "./src/scenario.ts";
