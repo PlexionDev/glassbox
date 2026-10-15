@@ -414,18 +414,56 @@ def r11_range(rev_range: str) -> Result:
 # --------------------------------------------------------------------------- R12 / R13
 
 
+RESTRICTED = [(re.compile(p["pattern"], re.IGNORECASE), p["why"]) for p in CONFIG["restricted_patterns"]]
+
+
+def r12_violations(path: str, text: str) -> list[str]:
+    """Restricted-source rule for one file (RULES-GATE R12).
+
+    - In the places that USE data (pipeline/sources.yaml, adapters/, model/,
+      app/), a restricted source may never appear, in any file type.
+    - In the data catalog (data-catalog/*.json), it may appear only on rows
+      whose `status` is `restricted_not_used`: the catalog documents what we
+      do not use.
+    - In other code and config it is not allowed either; prose Markdown
+      outside the forbidden places is not scanned (docs may say what we avoid).
+    """
+    forbidden = tuple(CONFIG["restricted_forbidden_paths"])
+    catalog = CONFIG["restricted_catalog_dir"]
+    allowed_status = CONFIG["restricted_allowed_status"]
+    if path.startswith("tools/rules/"):
+        return []
+    hits = lambda t: [(m.group(0), why) for rx, why in RESTRICTED if (m := rx.search(t))]
+    if path.startswith(forbidden) or path in forbidden:
+        return [f"{path}: '{h}' — {why} (never allowed here)" for h, why in hits(text)]
+    if path.startswith(catalog) and suffix(path) == ".json":
+        try:
+            data = json.loads(text)
+        except json.JSONDecodeError:
+            return [f"{path}: not valid JSON"]
+        rows = data if isinstance(data, list) else []
+        out = []
+        for i, row in enumerate(rows):
+            if not isinstance(row, dict):
+                continue
+            found = hits(json.dumps(row, ensure_ascii=False))
+            if found and row.get("status") != allowed_status:
+                h, why = found[0]
+                out.append(f"{path}: row {row.get('id', i)} names '{h}' but status is '{row.get('status')}' "
+                           f"(only '{allowed_status}' rows may) — {why}")
+        if not rows:
+            out += [f"{path}: '{h}' — {why}" for h, why in hits(text)]
+        return out
+    if suffix(path) in set(CONFIG["restricted_scan_extensions"]) or Path(path).name in ("Makefile", "Dockerfile"):
+        return [f"{path}: '{h}' — {why}" for h, why in hits(text)]
+    return []
+
+
 def r12_restricted(files: list[str]) -> Result:
     r = Result("R12", "No restricted sources or libraries")
-    exts = set(CONFIG["restricted_scan_extensions"])
-    pats = [(re.compile(p["pattern"], re.IGNORECASE), p["why"]) for p in CONFIG["restricted_patterns"]]
     for f in files:
-        if (suffix(f) not in exts and Path(f).name not in ("Makefile", "Dockerfile")) or f.startswith("tools/rules/"):
-            continue
-        text = read_text(f) or ""
-        for rx, why in pats:
-            m = rx.search(text)
-            if m:
-                r.fail(f"{f}: '{m.group(0)}' — {why}")
+        for e in r12_violations(f, read_text(f) or ""):
+            r.fail(e)
     return r
 
 

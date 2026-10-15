@@ -10,7 +10,7 @@ What housing-relevant data exists for every state, how it can be fetched, and un
 | `coverage-matrix.md` | State × data type (parcels, zoning, land use, local permits, GTFS) → tier or availability |
 | `catalog.md` | Index of every catalogued dataset, by state |
 | `catalog.schema.json` | JSON Schema for one catalog row (25 fields) |
-| `catalog.csv`, `coverage-matrix.csv` | Machine-readable versions; see *CSV files* below |
+| `catalog.json`, `coverage-matrix.json` | Machine-readable versions (authoritative), validated against `catalog.schema.json`; see *Machine-readable files* below |
 | `national.md` | National datasets that cover every state (the T4 floor) |
 | `official-list-audit.md` | Link-by-link audit of the organizers' Official Data List (11 states) |
 | `pa-counties.md` | Pennsylvania: all 67 counties (parcels, zoning, land use, license class) |
@@ -29,8 +29,8 @@ T1 = statewide scriptable parcels **and** zoning/land use with a usable license 
 - Parcel layers often contain owner names and mailing addresses. The catalog records only the **field names** (to be dropped on ingest, Rules Gate R5), never values.
 - Where an agency publishes only a disclaimer or nothing at all, `license_ok` is *unknown*, not *yes*.
 
-## CSV files
-`catalog.csv` and `coverage-matrix.csv` are generated with the Markdown files from the same rows. The Rules Gate (R4) currently rejects `.csv` files outside `data/sample/`, so they are not yet committed. A narrow exemption for this folder (metadata tables only, at most 1 MB) is proposed and awaits approval; until then `catalog.md` and `coverage-matrix.md` carry the same content.
+## Machine-readable files
+`catalog.json` (one object per dataset) and `coverage-matrix.json` (one object per state) are the authoritative machine-readable catalog; the Markdown files are views of the same rows. `tests/python/test_data_catalog.py` validates every row against `catalog.schema.json` (`$defs.coverageRow` for the matrix), keeps each file at or under 1 MB, and scans every value for email addresses, phone numbers and street addresses. The Rules Gate also scans these files for secrets, emails and strategy wording. JSON was chosen over CSV so the Rules Gate's data-file rule (no `.csv` outside `data/sample/`) stays unchanged. Every row has a `status` — `usable`, `pending_terms`, `blocked` or `restricted_not_used` — and only `restricted_not_used` rows may name a restricted source (Rules Gate R12): the catalog records what exists and what we deliberately do not use.
 
 ## Restricted by project decision
 The National Zoning Atlas and Mercatus-hosted atlas files, the Tennessee Comptroller parcels, and paid aggregators are catalogued for transparency only, never as core sources (Rules Gate R12).

@@ -5,7 +5,7 @@ For every state: what data exists, what the tool can use today, and what it fall
 - **Data tier** = best tier the state's data supports (T1 statewide parcels + zoning/land use · T2 statewide parcels/land use · T3 county patchwork · T4 national only · R restricted).
 - **Tool runs at** = tier after license screening: R runs as T4; a tier whose driving sources have no published terms is shown as *pending terms* until those terms are read.
 - **Uses (open)** = scriptable state/local datasets with a usable license. **Pending terms** = scriptable, no license found. Every state also uses the national T4 stack (see `national.md`).
-- Ids refer to `catalog.csv` / `catalog.md`. Metadata-only check, 2026-10-14/15.
+- Ids refer to `catalog.json` / `catalog.md`. Metadata-only check, 2026-10-14/15.
 
 | State | Official list | Data tier (parcels · zoning · land use) | Tool runs at | Uses (open) | Pending terms | Restricted / blocked |
 |---|---|---|---|---|---|---|

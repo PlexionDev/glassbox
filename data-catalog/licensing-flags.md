@@ -1,6 +1,6 @@
 # Licensing flags
 
-Every catalogued dataset whose `license_ok` is not *yes*, grouped by status. Generated from `catalog.csv`; reasons are the checker's notes (shortened). Datasets marked *no* are also listed in `not-usable.md`.
+Every catalogued dataset whose `license_ok` is not *yes*, grouped by status. Generated from `catalog.json`; reasons are the checker's notes (shortened). Datasets marked *no* are also listed in `not-usable.md`.
 
 ## Restricted (share-alike, no redistribution, automation banned, registration, revocable or unusual conditions) — 43
 

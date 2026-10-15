@@ -1,6 +1,6 @@
 # Recommendations: tiers, gaps, fallbacks, demo states
 
-Metadata-only reconnaissance, 2026-10-14/15. Detail: `ledger.md` (per state), `coverage-matrix.md`, `catalog.md` / `catalog.csv` (per dataset), `states/XX.md`.
+Metadata-only reconnaissance, 2026-10-14/15. Detail: `ledger.md` (per state), `coverage-matrix.md`, `catalog.md` / `catalog.json` (per dataset), `states/XX.md`.
 
 ## 1. Tier counts (50 states + DC)
 | Overall data tier | States | Count |

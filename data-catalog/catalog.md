@@ -1,6 +1,6 @@
 # Data catalog — index
 
-Human-readable index of `catalog.csv` (same rows; the CSV has all 25 schema fields, see `catalog.schema.json`).
+Human-readable index of `catalog.json` (same rows; the JSON has all 25 schema fields, see `catalog.schema.json`).
 Metadata only: no dataset was downloaded and no record values were stored. `license_ok`: yes / restricted / unknown / no. `tier`: the tier the dataset supports (T1–T4, R = restricted).
 
 **393 datasets** · checked 2026-10-14/15 UTC.
