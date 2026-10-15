@@ -3,7 +3,7 @@
 #   make data         download every dataset from its authoritative source -> data/processed/
 #   make data FIXTURES=1   same pipeline, reading the small offline extracts in data/sample/
 #   make test         Python + TypeScript test suites (network disabled)
-#   make app          run the tool for the demo states, Pennsylvania and Rhode Island (CLI until the web app)
+#   make app          run the tool for the demo states, Pennsylvania and New Hampshire (CLI until the web app)
 #   make all          setup + data + test + app
 #   make validate     re-measure the eligible-lots method against parcel counts
 #   make rules-check  the Rules Gate (RULES-GATE.md §4a)
@@ -33,7 +33,7 @@ test:
 
 app:
 	node cli/run.ts --state 42
-	node cli/run.ts --state 44
+	node cli/run.ts --state 33
 
 all: setup data test app
 

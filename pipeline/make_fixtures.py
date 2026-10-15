@@ -1,6 +1,6 @@
 """Cut the small offline test extracts in data/sample/ from a live `make data` run.
 
-What:   Keeps Pennsylvania and Rhode Island rows (and the reference rows the scenarios need: California, Multnomah County OR) (plus the header/notes rows each parser
+What:   Keeps Pennsylvania, New Hampshire and Rhode Island rows (and the reference rows the scenarios need: California, Multnomah County OR) (plus the header/notes rows each parser
         needs) from every raw file, in the source's original format, so the
         fixture run exercises exactly the same parsing code as a live run.
 Why:    CI and tests must run offline and fast (Rules Gate R9, R17), and
@@ -20,8 +20,9 @@ import openpyxl
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data/raw"
 OUT = ROOT / "data/sample"
-# Demo states: Pennsylvania (county patchwork) and Rhode Island (thin data).
-DEMO_STATES = {"42": "PA", "44": "RI"}
+# Demo states: Pennsylvania (county patchwork) and New Hampshire (D-047);
+# Rhode Island stays runnable as a data-quality caution example (D-037).
+DEMO_STATES = {"42": "PA", "33": "NH", "44": "RI"}
 # Reference ("sibling") places for scenarios, needed offline too:
 # California (state) for ADUs; Multnomah County, Oregon (Portland) for missing middle.
 REF_STATE_FIPS = ("06", "41")

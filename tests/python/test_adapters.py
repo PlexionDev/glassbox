@@ -19,7 +19,7 @@ def test_bps_pennsylvania_counts():
     df = census_bps.clean(SAMPLE / "census_bps_county", SOURCES["census_bps_county"])
     # Fixtures hold Pennsylvania plus 2021+ reference rows: California (ADU) and
     # Multnomah County, OR (missing middle).
-    assert set(df["state_fips"].unique()) == {"42", "44", "06", "41"}
+    assert set(df["state_fips"].unique()) == {"42", "33", "44", "06", "41"}
     ri = df.filter(pl.col("state_fips") == "44")
     assert ri.group_by("year").len()["len"].unique().to_list() == [5]  # Rhode Island's 5 counties every year
     assert df.filter(pl.col("state_fips") == "41")["geoid"].unique().to_list() == ["41051"]
@@ -82,7 +82,7 @@ def test_h15_annual_means():
 
 def test_ntd_pennsylvania_agencies():
     df = ntd.clean(SAMPLE / "dot_ntd_agency_service", SOURCES["dot_ntd_agency_service"])
-    assert set(df["state_abbr"].unique()) == {"PA", "RI"}
+    assert set(df["state_abbr"].unique()) == {"PA", "NH", "RI"}
     top = df.filter(pl.col("report_year") == 2025).sort("unlinked_passenger_trips", descending=True).row(0, named=True)
     assert "Southeastern Pennsylvania" in top["agency"]
 
@@ -111,3 +111,9 @@ def test_gazetteer_land_area():
     phila = df.filter(pl.col("geoid") == "42101").row(0, named=True)
     assert 130 < phila["land_sqmi"] < 140  # Philadelphia ≈ 134 sq mi of land
     assert df.filter(pl.col("geoid").str.starts_with("091")).height == 9  # CT planning regions
+
+
+def test_new_hampshire_demo_state_in_fixtures():
+    df = census_bps.clean(SAMPLE / "census_bps_county", SOURCES["census_bps_county"])
+    nh = df.filter(pl.col("state_fips") == "33")
+    assert nh.group_by("year").len()["len"].unique().to_list() == [10]  # NH's 10 counties every year

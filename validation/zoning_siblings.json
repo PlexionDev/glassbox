@@ -8,7 +8,7 @@
    "jurisdiction": "York County",
    "state": "PA",
    "source_id": "PA-zoning-york (PASDA 2022 copy, layer 36)",
-   "terms_status": "usable",
+   "terms_status": "restricted until a human terms check",
    "sf_only_acres": 73657,
    "res_2plus_acres": 66018,
    "ambiguous_res_acres": 474,
@@ -23,8 +23,8 @@
    "notes": "Flags from 2022 PASDA vintage; live YCPC layer lacks flags. Residential = generalized LDR/MDR/HDR/MU + Rural-residential; RP/Cv-OS/ag districts treated non-residential even where SFD allowed.",
    "mean_min_lot_sf_sfonly_excl_rural": null,
    "share_definition": "SF-only area / (SF-only + 2+ residential area); ambiguous districts excluded (bounds in _low/_high)",
-   "use_as_sibling": true,
-   "sibling_note": "Pennsylvania has not reformed single-family zoning: a valid sibling for other PA counties"
+   "use_as_sibling": false,
+   "sibling_note": "PASDA use constraint says the layer was developed solely for internal use by York County; treated as restricted until the terms are confirmed in writing (D-047)"
   },
   {
    "geoid": "42017",
