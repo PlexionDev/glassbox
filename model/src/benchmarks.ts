@@ -56,6 +56,8 @@ export interface CountyContext {
   sfDetached: number;
   /** Eligible single-family lots per draw (eligibility.ts); falls back to sfDetached. */
   eligibleLotsDraws?: Float64Array;
+  /** Share of those lots zoned single-family-only, per draw (eligibility.ts zoningShare); default 1. */
+  sfOnlyShareDraws?: Float64Array;
   /** Median gross rent, USD/month (ACS B25064). */
   medianGrossRent: number;
   /** County 1-unit permit valuation per home ÷ the reference (California) value (Census BPS). */
@@ -287,7 +289,9 @@ export function runMissingMiddleBenchmark(args: {
       const yC = c.medianValue > 0 ? yieldOf(d, c.medianGrossRent, c.costScaler / refScaler, c.medianValue, reqSpaces[d]!, feesPa[d]!) : 0;
       const pCounty = yC > 0 && yRef[d]! > 0 ? pencilAfterCostRatio(anchor[d]!, yC / yRef[d]!, sigma[d]!) : 0;
       const inc = adoptionIncrement({
-        eligibleLots: c.eligibleLotsDraws?.[d] ?? c.sfDetached, pPencil: pCounty, matureAnnualUptake: uptake, rampYears: rampY[d]!,
+        // Missing middle targets lots now restricted to one home: Portland's rate
+        // is per single-dwelling-zoned lot, so the base is lots in single-family-only zones.
+        eligibleLots: (c.eligibleLotsDraws?.[d] ?? c.sfDetached) * (c.sfOnlyShareDraws?.[d] ?? 1), pPencil: pCounty, matureAnnualUptake: uptake, rampYears: rampY[d]!,
         demandAbsorption: 1, capacityLimiter: 1, substitutionShare: subst[d]!, netNewUnits: u - 1,
       }, years.length);
       for (let h = 0; h < years.length; h++) yd[h]![d] = inc[h]!;

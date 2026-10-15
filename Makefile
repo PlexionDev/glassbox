@@ -40,6 +40,7 @@ all: setup data test app
 # Re-measure the eligible-lots ratio and its error against parcel counts (D-042).
 validate:
 	uv run --frozen python -m pipeline.eligible_lots
+	uv run --frozen python -m pipeline.zoning_siblings
 
 rules-check:
 	uv run --frozen python tools/rules_check.py

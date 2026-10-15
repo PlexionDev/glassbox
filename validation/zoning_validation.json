@@ -1,0 +1,91 @@
+{
+ "method": "leave-one-out: each Pennsylvania sibling county's single-family-only share predicted by the median of the others",
+ "n": 10,
+ "sibling_median": 0.734,
+ "sibling_min": 0.527,
+ "sibling_max": 0.838,
+ "typical_abs_error": 0.042,
+ "worst_abs_error": 0.212,
+ "counties": [
+  {
+   "geoid": "42133",
+   "county": "York County",
+   "actual": 0.527,
+   "predicted_from_others": 0.739,
+   "error": -0.212,
+   "confidence": "high"
+  },
+  {
+   "geoid": "42017",
+   "county": "Bucks County",
+   "actual": 0.838,
+   "predicted_from_others": 0.73,
+   "error": 0.108,
+   "confidence": "low"
+  },
+  {
+   "geoid": "42091",
+   "county": "Montgomery County",
+   "actual": 0.785,
+   "predicted_from_others": 0.73,
+   "error": 0.055,
+   "confidence": "low"
+  },
+  {
+   "geoid": "42045",
+   "county": "Delaware County",
+   "actual": 0.73,
+   "predicted_from_others": 0.739,
+   "error": -0.009,
+   "confidence": "low"
+  },
+  {
+   "geoid": "42027",
+   "county": "Centre County",
+   "actual": 0.758,
+   "predicted_from_others": 0.73,
+   "error": 0.028,
+   "confidence": "medium-low"
+  },
+  {
+   "geoid": "42001",
+   "county": "Adams County",
+   "actual": 0.712,
+   "predicted_from_others": 0.739,
+   "error": -0.027,
+   "confidence": "medium-low"
+  },
+  {
+   "geoid": "42025",
+   "county": "Carbon County",
+   "actual": 0.828,
+   "predicted_from_others": 0.73,
+   "error": 0.098,
+   "confidence": "low"
+  },
+  {
+   "geoid": "42109",
+   "county": "Snyder County",
+   "actual": 0.537,
+   "predicted_from_others": 0.739,
+   "error": -0.202,
+   "confidence": "low"
+  },
+  {
+   "geoid": "42119",
+   "county": "Union County",
+   "actual": 0.739,
+   "predicted_from_others": 0.73,
+   "error": 0.009,
+   "confidence": "low"
+  },
+  {
+   "geoid": "42101",
+   "county": "Philadelphia County",
+   "actual": 0.713,
+   "predicted_from_others": 0.739,
+   "error": -0.026,
+   "confidence": "high"
+  }
+ ]
+}

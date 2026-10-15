@@ -31,6 +31,7 @@ import {
   applyConditions,
   conditionMultipliers,
   eligibleLots,
+  zoningShare,
   estimatePersistence,
   get,
   pencilAfterCostRatio,
@@ -264,6 +265,18 @@ async function main(): Promise<void> {
     c.eligibleLotsDraws = e.draws;
     return { geoid: c.geoid, name: c.name, confidence: e.confidence, basis: e.basis, acs_detached: det, eligible_lots: roundRange(range(e.draws)) };
   });
+  // Zoning restrictiveness for missing middle (D-045): own layer, else borrowed from same-state siblings.
+  const siblingRows = (JSON.parse(readFileSync("validation/zoning_siblings.json", "utf8")) as {
+    rows: { geoid: string; state: string; use_as_sibling: boolean; share_sf_only: number; share_sf_only_low: number | null; share_sf_only_high: number | null }[];
+  }).rows.filter((r) => r.use_as_sibling && r.geoid.startsWith(stateFips))
+    .map((r) => ({ geoid: r.geoid, share: r.share_sf_only, low: r.share_sf_only_low ?? r.share_sf_only, high: r.share_sf_only_high ?? r.share_sf_only }));
+  const zoning = contexts.map((c, i) => {
+    if (siblingRows.length === 0) return { geoid: c.geoid, basis: "no sibling zoning data for this state — all single-family lots treated as restricted", share: null };
+    const z = zoningShare(c.geoid, siblingRows, draws, (seed + 104729 * (i + 1)) >>> 0);
+    c.sfOnlyShareDraws = z.draws;
+    const r = range(z.draws);
+    return { geoid: c.geoid, basis: z.basis, share: { p10: Number(r.p10.toFixed(3)), p50: Number(r.p50.toFixed(3)), p90: Number(r.p90.toFixed(3)) } };
+  });
   const byConfidence = (["high", "medium", "low"] as const).map((k) => `${eligibility.filter((e) => e.confidence === k).length} ${k}`).join(", ");
 
   // --- scenarios (paired with baseline draws)
@@ -363,6 +376,7 @@ async function main(): Promise<void> {
       counties_flagged_for_review: flags.map((f) => ({ ...f, ratio: Number(f.ratio.toFixed(2)) })),
     },
     excluded_counties: excluded,
+    zoning_single_family_only_share: { method: "own open zoning layer where available, else drawn from same-state sibling counties (D-045); share by land area", counties: zoning },
     eligible_lots: { method: "parcel counts where usable (high); ACS detached × validated ratio with leave-one-out errors (medium); rowhouse-dominant counties wide range (low) — D-042", counties: eligibility },
     counties_missing_acs: missingAcs,
     note: "County medians do not add up to the state median: each is the middle of its own range. State figures are summed draw by draw.",

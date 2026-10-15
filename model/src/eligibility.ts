@@ -59,3 +59,35 @@ export function eligibleLots(inp: EligibilityInput, s: EligibilitySettings, draw
   for (let d = 0; d < draws; d++) out[d] = inp.acsDetached * Math.exp(s.looLogErrors[randInt(rng, s.looLogErrors.length)]!);
   return { draws: out, confidence: "medium", basis: "national estimate" };
 }
+
+export interface ZoningRow {
+  geoid: string;
+  share: number;
+  low: number;
+  high: number;
+}
+
+export interface ZoningShare {
+  draws: Float64Array;
+  basis: "own zoning layer" | "borrowed from sibling counties";
+}
+
+/**
+ * Share of single-family lots in zones that allow only one home per lot
+ * (missing-middle scenario, D-045). A county with its own open zoning layer
+ * draws within its classification bounds; any other county draws a random
+ * sibling county's value (within that sibling's bounds), so the borrowed
+ * range carries the siblings' real spread — the leave-one-out test missed
+ * the least restrictive counties by up to 0.21.
+ */
+export function zoningShare(geoid: string, siblings: ZoningRow[], draws: number, seed: number): ZoningShare {
+  if (siblings.length === 0) throw new Error("zoningShare needs at least one sibling county");
+  const rng = makeRng(seed);
+  const out = new Float64Array(draws);
+  const own = siblings.find((s) => s.geoid === geoid);
+  for (let d = 0; d < draws; d++) {
+    const s = own ?? siblings[randInt(rng, siblings.length)]!;
+    out[d] = s.low + (s.high - s.low) * rng();
+  }
+  return { draws: out, basis: own ? "own zoning layer" : "borrowed from sibling counties" };
+}
