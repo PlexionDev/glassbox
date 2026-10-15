@@ -1,0 +1,178 @@
+/** ADU and fee benchmarks: invariants and hand-checkable cases. */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import {
+  adoptionIncrement,
+  drawParameters,
+  median,
+  pinned,
+  runMissingMiddleBenchmark,
+  runParkingBenchmark,
+  tornado,
+  varianceShares,
+  pencilAfterCostRatio,
+  runAduBenchmark,
+  runFeeBenchmark,
+  runTodBenchmark,
+  type AssumptionFile,
+  type CountyContext,
+} from "../../model/index.ts";
+import { readFileSync } from "node:fs";
+import { parse } from "yaml";
+
+const scen = parse(readFileSync("assumptions/scenarios.yaml", "utf8")) as AssumptionFile;
+const D = 1000;
+const years = [2027, 2028, 2029, 2030, 2031];
+const params = drawParameters([scen], scen.parameters.map((p) => p.id), D, 11);
+const ref = { name: "Reference", medianGrossRent: 2000 };
+const county = (over: Partial<CountyContext> = {}): CountyContext => ({
+  geoid: "1", name: "C", sfDetached: 100000, medianGrossRent: 1500, costScaler: 1, valuationPerUnit: 300000,
+  medianValue: 250000, valuationMultiPerUnit: 200000, shareMultiUnit: 0.3, ...over,
+});
+const adu = (counties: CountyContext[]) => runAduBenchmark({ counties, reference: ref, treasury10y: 0.043, years, draws: D, params, minSqft: 600 });
+
+test("ADU: a county identical to the reference builds at the reference rate (after ramp and substitution)", () => {
+  const r = adu([county({ medianGrossRent: 2000 })]);
+  const rate = params.get("adu_ca_mature_rate_per_1000")!;
+  const ramp = params.get("adu_ramp_years")!;
+  const sub = params.get("adu_substitution_share")!;
+  // Same pencil odds as the reference ⇒ uptake × P = the reference rate r; run it
+  // through adoptionIncrement so lot depletion is accounted for identically.
+  const d = 0;
+  const expected = adoptionIncrement({
+    eligibleLots: 100000, pPencil: 1, matureAnnualUptake: rate[d]! / 1000, rampYears: ramp[d]!,
+    demandAbsorption: 1, capacityLimiter: 1, substitutionShare: sub[d]!, netNewUnits: 1,
+  }, 5)[4]!;
+  const runD = runAduBenchmark({ counties: [county({ medianGrossRent: 2000 })], reference: ref, treasury10y: 0.043, years, draws: D, params, minSqft: 600 });
+  assert.ok(runD.state.total.p50 > 0);
+  // Check one draw precisely through a single-draw run.
+  const one = new Map([...params].map(([k, v]) => [k, v.slice(0, 1)]));
+  const single = runAduBenchmark({ counties: [county({ medianGrossRent: 2000 })], reference: ref, treasury10y: 0.043, years, draws: 1, params: one, minSqft: 600 });
+  assert.ok(Math.abs(single.state.byYear[4]!.p50 / expected - 1) < 1e-6, `${single.state.byYear[4]!.p50} vs ${expected}`);
+  assert.ok(r.state.total.p10 <= r.state.total.p50 && r.state.total.p50 <= r.state.total.p90);
+});
+
+test("ADU invariants: no single-family lots ⇒ none; lower rent never adds; higher cost never adds", () => {
+  assert.equal(adu([county({ sfDetached: 0 })]).state.total.p90, 0);
+  const base = adu([county()]).state.total.p50;
+  assert.ok(adu([county({ medianGrossRent: 1000 })]).state.total.p50 <= base);
+  assert.ok(adu([county({ costScaler: 1.5 })]).state.total.p50 <= base);
+});
+
+test("ADU: counties sum to the state draw by draw (via totals of two identical counties)", () => {
+  const one = adu([county()]);
+  const two = adu([county({ geoid: "1" }), county({ geoid: "2" })]);
+  for (let d = 0; d < D; d++) assert.ok(Math.abs(two.stateTotalDraws[d]! - 2 * one.stateTotalDraws[d]!) < 1e-6);
+});
+
+test("fee: P after a cost cut — no cut changes nothing; any cut raises P", () => {
+  assert.ok(Math.abs(pencilAfterCostRatio(0.4, 1, 0.3) - 0.4) < 1e-6);
+  assert.ok(pencilAfterCostRatio(0.4, 1.05, 0.3) > 0.4);
+  assert.equal(pencilAfterCostRatio(0, 1.5, 0.3), 0);
+});
+
+test("fee invariants: zero cut adds nothing; bigger cut never adds less; output ≥ 0", () => {
+  const baseline = [[years.map(() => Float64Array.from({ length: D }, () => 1000))].flat()];
+  const run = (cutShare: number) => runFeeBenchmark({ counties: [county()], baselineCountyYear: baseline, years, draws: D, params, feeBeforePerUnit: 50000, cutShare });
+  assert.equal(run(0).state.total.p90, 0);
+  const half = run(0.5), full = run(1);
+  assert.ok(half.state.total.p10 >= 0);
+  for (let d = 0; d < D; d++) assert.ok(full.stateTotalDraws[d]! >= half.stateTotalDraws[d]! - 1e-9);
+});
+
+test("fee: no baseline homes ⇒ no increment", () => {
+  const zero = [years.map(() => new Float64Array(D))];
+  const r = runFeeBenchmark({ counties: [county()], baselineCountyYear: zero, years, draws: D, params, feeBeforePerUnit: 50000, cutShare: 0.5 });
+  assert.equal(r.state.total.p90, 0);
+});
+
+const portland = { name: "Ref", medianGrossRent: 1500, medianValue: 400000, costScaler: 1 };
+const middle = (counties: CountyContext[], p = params) =>
+  runMissingMiddleBenchmark({ counties, reference: portland, treasury10y: 0.043, years, draws: D, params: p, minUnits: 2, maxUnits: 6 });
+
+test("missing middle: a county like the reference without the parking requirement builds at the reference rate", () => {
+  const noParking = pinned(params, "parking_spaces_required_per_unit", 0);
+  const sameFees = pinned(pinned(noParking, "fees_per_unit_pa_now", 24000), "fees_per_unit_portland", 24000);
+  const r = middle([county({ medianGrossRent: 1500, medianValue: 400000 })], sameFees);
+  // Anchor P × uptake = Portland's homes per lot; net homes = (u−1)/u of gross.
+  const one = new Map([...sameFees].map(([k, v]) => [k, v.slice(0, 1)]));
+  const single = runMissingMiddleBenchmark({ counties: [county({ medianGrossRent: 1500, medianValue: 400000 })], reference: portland, treasury10y: 0.043, years, draws: 1, params: one, minUnits: 2, maxUnits: 6 });
+  const u = Math.round(one.get("mm_units_per_project")![0]!);
+  const expected = adoptionIncrement({
+    eligibleLots: 100000, pPencil: one.get("mm_share_penciling_portland")![0]!,
+    matureAnnualUptake: one.get("mm_portland_rate_per_1000")![0]! / 1000 / u / one.get("mm_share_penciling_portland")![0]!,
+    rampYears: one.get("mm_ramp_years")![0]!, demandAbsorption: 1, capacityLimiter: 1,
+    substitutionShare: one.get("mm_substitution_share")![0]!, netNewUnits: u - 1,
+  }, 5)[4]!;
+  assert.ok(Math.abs(single.state.byYear[4]!.p50 / expected - 1) < 1e-6, `${single.state.byYear[4]!.p50} vs ${expected}`);
+  assert.ok(r.state.total.p50 > 0);
+});
+
+test("missing middle invariants: parking requirements and land prices never add homes; no lots ⇒ none", () => {
+  const base = middle([county()]).state.total.p50;
+  assert.equal(middle([county({ sfDetached: 0 })]).state.total.p90, 0);
+  assert.ok(middle([county({ medianValue: 600000 })]).state.total.p50 <= base);
+  assert.ok(middle([county()], pinned(params, "parking_spaces_required_per_unit", 0)).state.total.p50 >= base);
+});
+
+test("parking invariants: more spaces dropped or costlier spaces never add less; no multi-home share ⇒ none", () => {
+  const baseline = [years.map(() => Float64Array.from({ length: D }, () => 1000))];
+  const run = (p: typeof params, over: Partial<CountyContext> = {}) =>
+    runParkingBenchmark({ counties: [county(over)], baselineCountyYear: baseline, years, draws: D, params: p });
+  const r = run(params);
+  assert.ok(r.state.total.p10 >= 0);
+  assert.equal(run(params, { shareMultiUnit: 0 }).state.total.p90, 0);
+  assert.equal(run(pinned(params, "parking_share_dropped", 0)).state.total.p90, 0);
+  const lo = run(pinned(params, "parking_share_dropped", 0.21));
+  const hi = run(pinned(params, "parking_share_dropped", 0.4));
+  for (let d = 0; d < D; d++) assert.ok(hi.stateTotalDraws[d]! >= lo.stateTotalDraws[d]! - 1e-9);
+  // Spaces built anyway = required × (1 − dropped), reported for the challenge.
+  assert.ok(r.spacesBuiltAnywayPerUnit.p50 < r.spacesRequiredPerUnit.p50);
+});
+
+test("sensitivity: tornado finds the parameter that drives a toy result; fixed parameters are skipped", () => {
+  const toy = new Map([["a", Float64Array.from({ length: 500 }, (_, i) => i)], ["b", new Float64Array(500).fill(3)], ["c", Float64Array.from({ length: 500 }, (_, i) => (i * 7) % 500)]]);
+  const bars = tornado((p) => median(p.get("a")!) * 10 + median(p.get("c")!), toy, ["a", "b", "c"]);
+  assert.deepEqual(bars.map((b) => b.id), ["a", "c"]);
+  assert.ok(bars[0]!.swing > bars[1]!.swing);
+  const out = Float64Array.from({ length: 500 }, (_, i) => 2 * i + 1);
+  const v = varianceShares(toy, out, ["a", "b", "c"]);
+  assert.ok(Math.abs(v.shares[0]!.share - 1) < 1e-9 && v.shares[0]!.id === "a");
+});
+
+test("ADU current law (D-052): increment + current law alone = the full benchmark; stricter local rules leave more for the benchmark", () => {
+  const c = [county({ renterShareDetached: 0.2 })];
+  const full = adu(c).stateTotalDraws;
+  const law = (owner: number, parking: number) => ({
+    label: "test law", ownerOccupancyShare: new Float64Array(D).fill(owner), ownerRuleBlocks: params.get("adu_owner_rule_blocks_share")!,
+    parkingShare: new Float64Array(D).fill(parking), parkingSpaceCost: params.get("adu_surface_parking_cost")!,
+  });
+  const run = (owner: number, parking: number) =>
+    runAduBenchmark({ counties: c, reference: ref, treasury10y: 0.043, years, draws: D, params, minSqft: 600, currentLaw: law(owner, parking) });
+  const none = run(0, 0);
+  assert.equal(none.state.total.p90, 0); // a law with no remaining rules leaves nothing to add
+  const some = run(0.8, 0.8);
+  let alone = 0, inc = 0, all = 0;
+  for (let d = 0; d < D; d++) { inc += some.stateTotalDraws[d]!; all += full[d]!; }
+  alone = all - inc;
+  assert.ok(inc > 0 && alone > inc, "current law alone carries most of the benchmark output");
+  assert.ok(run(1, 1).state.total.p50 > some.state.total.p50);
+});
+
+test("TOD market factor (D-053): 1 at the anchor, lower where rents are weaker or costs higher, never above 1", () => {
+  const run = (c: CountyContext) => runTodBenchmark({ counties: [c], stationAreaHomes: [10000], years, draws: D, params, anchor: { medianGrossRent: 2000, costScaler: 1 } });
+  const at = run(county({ medianGrossRent: 2000, costScaler: 1 }));
+  assert.ok(at.marketFactor[0]!.p10 > 0.999 && at.marketFactor[0]!.p90 <= 1);
+  const weak = run(county({ medianGrossRent: 1200, costScaler: 1 }));
+  assert.ok(weak.marketFactor[0]!.p50 < 1 && weak.state.total.p50 < at.state.total.p50);
+  assert.ok(run(county({ medianGrossRent: 2000, costScaler: 1.3 })).state.total.p50 < at.state.total.p50);
+  assert.ok(run(county({ medianGrossRent: 4000, costScaler: 1 })).marketFactor[0]!.p90 <= 1);
+});
+
+test("Fee companion (D-054): per-county fees equal to the single figure give the same result; smaller fees, smaller effect", () => {
+  const c = [county()];
+  const base = [years.map(() => new Float64Array(D).fill(1000))];
+  const run = (fee: number | Float64Array[]) => runFeeBenchmark({ counties: c, baselineCountyYear: base, years, draws: D, params, feeBeforePerUnit: fee, cutShare: 0.5 });
+  assert.equal(run([new Float64Array(D).fill(50000)]).state.total.p50, run(50000).state.total.p50);
+  assert.ok(run([new Float64Array(D).fill(6000)]).state.total.p50 < run(50000).state.total.p50 / 4);
+});

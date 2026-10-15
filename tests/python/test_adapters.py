@@ -8,7 +8,7 @@ from pathlib import Path
 import polars as pl
 import pytest
 
-from adapters.national import census_acs, census_bps, fed_h15, fhfa_hpi, ntd
+from adapters.national import bls_ppi, census_acs, census_bps, fed_h15, fhfa_hpi, ntd
 from pipeline.run import load_sources
 
 SAMPLE = Path("data/sample")
@@ -17,8 +17,14 @@ SOURCES = {s["id"]: s for s in load_sources()}
 
 def test_bps_pennsylvania_counts():
     df = census_bps.clean(SAMPLE / "census_bps_county", SOURCES["census_bps_county"])
-    assert df["geoid"].str.starts_with("42").all()
-    assert df.group_by("year").len()["len"].unique().to_list() == [67]  # 67 PA counties every year
+    # Fixtures hold Pennsylvania plus 2021+ reference rows: California (ADU) and
+    # Multnomah County, OR (missing middle) and Montgomery County, MD (TOD anchor).
+    assert set(df["state_fips"].unique()) == {"42", "33", "44", "06", "41", "24"}
+    ri = df.filter(pl.col("state_fips") == "44")
+    assert ri.group_by("year").len()["len"].unique().to_list() == [5]  # Rhode Island's 5 counties every year
+    assert df.filter(pl.col("state_fips") == "41")["geoid"].unique().to_list() == ["41051"]
+    pa = df.filter(pl.col("state_fips") == "42")
+    assert pa.group_by("year").len()["len"].unique().to_list() == [67]  # 67 PA counties every year
     alleg = df.filter(pl.col("geoid") == "42003", pl.col("year") == 2024).row(0, named=True)
     # Census BPS co2024a.txt, Allegheny County: 1,356 + 18 + 22 + 1,603 units.
     assert (alleg["units_1"], alleg["units_2"], alleg["units_34"], alleg["units_5p"]) == (1356, 18, 22, 1603)
@@ -34,10 +40,13 @@ def test_bps_totals_are_sum_of_structure_sizes():
 
 def test_acs_state_and_counties():
     df = census_acs.clean(SAMPLE / "census_acs5_county", SOURCES["census_acs5_county"])
-    assert df.filter(pl.col("summary_level") == "050").height == 67
+    pa_counties = df.filter(pl.col("summary_level") == "050", pl.col("state_fips") == "42")
+    assert pa_counties.height == 67
+    assert df.filter(pl.col("geoid").is_in(["06", "41051"])).height == 2  # reference rows
+    assert df.filter(pl.col("summary_level") == "050", pl.col("state_fips") == "44").height == 5  # Rhode Island
     pa = df.filter(pl.col("geoid") == "42").row(0, named=True)
     assert pa["housing_units"] == 5_806_452
-    counties = df.filter(pl.col("summary_level") == "050")
+    counties = pa_counties
     # County housing units sum to the state total (ACS is internally consistent).
     assert counties["housing_units"].sum() == pa["housing_units"]
     # Units-in-structure categories sum to the table total.
@@ -73,6 +82,56 @@ def test_h15_annual_means():
 
 def test_ntd_pennsylvania_agencies():
     df = ntd.clean(SAMPLE / "dot_ntd_agency_service", SOURCES["dot_ntd_agency_service"])
-    assert set(df["state_abbr"].unique()) == {"PA"}
+    assert set(df["state_abbr"].unique()) == {"PA", "NH", "RI"}
     top = df.filter(pl.col("report_year") == 2025).sort("unlinked_passenger_trips", descending=True).row(0, named=True)
     assert "Southeastern Pennsylvania" in top["agency"]
+
+
+def test_bls_ppi_annual_averages():
+    df = bls_ppi.clean(SAMPLE / "bls_ppi_residential_inputs", SOURCES["bls_ppi_residential_inputs"])
+    assert df["year"].min() == 2015
+    y2025 = df.filter(pl.col("year") == 2025).row(0, named=True)
+    assert y2025["months"] == 12 and y2025["partial_year"] is False
+    # Single-family inputs, Dec 2014 = 100; 2025 average from the BLS API.
+    assert 140 < y2025["ppi_res_inputs_single_family"] < 165
+    assert df.filter(pl.col("partial_year"))["year"].to_list() in ([], [2026])
+
+
+def test_bls_requests_respect_the_ten_year_window():
+    reqs = bls_ppi.requests(SOURCES["bls_ppi_residential_inputs"])
+    for _, _, body in reqs:
+        assert int(body["endyear"]) - int(body["startyear"]) <= 9
+        assert set(body["seriesid"]) == set(bls_ppi.SERIES)
+
+
+def test_gazetteer_land_area():
+    from adapters.national import census_gazetteer
+    df = census_gazetteer.clean(SAMPLE / "census_gazetteer_counties", SOURCES["census_gazetteer_counties"])
+    assert df.height > 3000 and df["geoid"].str.len_chars().unique().to_list() == [5]
+    phila = df.filter(pl.col("geoid") == "42101").row(0, named=True)
+    assert 130 < phila["land_sqmi"] < 140  # Philadelphia ≈ 134 sq mi of land
+    assert df.filter(pl.col("geoid").str.starts_with("091")).height == 9  # CT planning regions
+
+
+def test_new_hampshire_demo_state_in_fixtures():
+    df = census_bps.clean(SAMPLE / "census_bps_county", SOURCES["census_bps_county"])
+    nh = df.filter(pl.col("state_fips") == "33")
+    assert nh.group_by("year").len()["len"].unique().to_list() == [10]  # NH's 10 counties every year
+
+
+def test_qcew_county_jobs():
+    from adapters.national import bls_qcew
+    df = bls_qcew.clean(SAMPLE / "bls_qcew_county", SOURCES["bls_qcew_county"])
+    alle = df.filter(pl.col("geoid") == "42003", pl.col("year") == 2024).row(0, named=True)
+    assert 600_000 < alle["employment"] < 750_000  # Allegheny ≈ 671k jobs (2024)
+    assert set(df["year"].unique()) >= {2019, 2024}
+
+
+def test_hcd_adu_aggregates_only():
+    from adapters.national import hcd_apr_adu
+    df = hcd_apr_adu.clean(SAMPLE / "hcd_apr_adu_county", SOURCES["hcd_apr_adu_county"])
+    assert df.columns == ["county_name", "year", "adu_permits"]  # no record-level fields
+    assert df["county_name"].n_unique() == 58
+    ca_2023 = df.filter(pl.col("year") == 2023)["adu_permits"].sum()
+    assert 20_000 < ca_2023 < 40_000
+    assert "GROUP BY" in hcd_apr_adu.SQL and "APN" not in hcd_apr_adu.SQL.upper()

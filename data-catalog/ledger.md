@@ -68,3 +68,16 @@ For every state: what data exists, what the tool can use today, and what it fall
 PERMIT's outcome measure is the Census Building Permits Survey (BPS). Where a state's own records show BPS is unreliable, the ledger says so here.
 
 - **Rhode Island — BPS undercounts substantially (verified 2026-10-15; D-037).** Statewide BPS units were 0.48 (2023), 0.66 (2024) and 0.46 (2025) of local counts (HousingWorks RI Fact Books; RI Executive Office of Housing municipal survey: 2,655 in 2024 excluding ADUs, 3,778 in 2025). The gap is uneven by town and year: Pawtucket ≈ 0.01, Providence 0.005–0.42, Warwick 0.97 (2024) then 0.29 (2025). The largest gaps are in towns that report to Census every month, so the cause is mainly under-reporting of new units (especially 5+ unit buildings), not Census imputation. The state's own reporting uses its municipal survey from 2018 onward. No single correction factor fits, and the state survey covers too few years to fit a baseline. Consequence: Rhode Island results are shown for illustration with this caveat, not used for calibration; **New Hampshire is flagged as the fallback second demo state**, subject to the same check.
+
+## Eligible lots and lot room — what each county uses (D-042, D-046)
+
+| Basis | Where | Confidence | Tested error (held-out test set; training leave-one-out) |
+|---|---|---|---|
+| County parcel counts (single-family detached, count-only queries) | Pennsylvania open-terms counties with usable land-use codes (e.g. Allegheny, Bedford, Cumberland, Erie, Indiana, Montgomery, Philadelphia, York); validation counties in CT, MD, OH, NY, DC, UT | high (medium if urban or rowhouse/dense core) | — (the counts are the measurement) |
+| National estimate, rural (< 75 homes/sq mi): ACS detached × 0.935 | most U.S. counties | medium | typical 3.0% (test); worst Ashtabula OH −21%, Seneca OH +18% (training) |
+| National estimate, suburban (75–750) | | medium | typical 4.3% (test); worst Utah UT +15%, Portage OH +26% |
+| National estimate, urban (≥ 750) | | low | only 8 validation counties; Queens −40%, Staten Island −35% |
+| Rowhouse-dominant (attached ≥ 50% of single-unit homes) or dense core (detached < 10% of homes) | e.g. Philadelphia, Brooklyn, the Bronx, Manhattan without parcel counts | low | parcels ÷ ACS from 0.02 (Manhattan) to 0.95 (Baltimore city) |
+| Lot room (share of lots ≥ ~5,000 sq ft): density + pre-1940 share | every county without parcel lot areas | medium (rural/suburban), low (urban) | typical 1.4–1.5 points (test); worst Licking OH −9.6 points; urban NYC boroughs −51 to −71 points |
+
+Truth set: `validation/eligible_lots_truth.json` (184 rows; 124 usable). Results and the full error list by county: `validation/eligible_lots_validation.json`. Not yet used: NLCD and building footprints (planned for urban counties).

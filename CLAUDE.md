@@ -1,5 +1,5 @@
 # CLAUDE.md — PERMIT
-**PERMIT — Policy Evaluation and Residential Market Impact Tool.** An independent, open-source model of housing legislation. Developed by Plexion.
+**PERMIT — Policy Evaluation and Residential Market Impact Tool.** A glass-box model of housing legislation: independent and open source. Developed by Plexion.
 Read this file at the start of every session. **This file will become public when the repository is published — it contains technical guidance only.** Strategy, outreach and business notes live in a private folder outside the repo (`~/Projects/permit-private/`) and must never be copied into this repository.
 
 Challenge: Housing Data and Technology Innovation Challenge (sponsor Arnold Ventures; administrator The Turnout). Team "Plexion" (solo; Paul Martinez, Team Leader).
@@ -70,7 +70,7 @@ Tie-break: Transparency. Avoid: parcel precision as the point, opaque models, pa
 
 
 ## 2. LOCKED DECISIONS
-- **Demo states:** **Pennsylvania** (county patchwork, T3) + **Rhode Island** (T2 without parcels: open statewide zoning with density/minimum lot size, statewide land use, unit-bearing address points). Rhode Island is shown twice — **state layers on vs. national-only (T4)** — so the same method shows how confidence changes with data. Condition checked (D-037): the Census permit survey undercounts RI by roughly a third to a half, unevenly by town, and cannot be resolved cleanly — **New Hampshire is flagged as the fallback** (pending the same check and Paul's choice); RI results carry this caveat and are not used for calibration. **Connecticut** (CC0, ~1.32M parcels with zoning) is a one-slide rich-data comparison. **Tennessee out** (no automated downloads; largest counties missing). Tool runs for **all 50**.
+- **Demo states:** **Pennsylvania** (county patchwork, T3) + **New Hampshire** (D-047): Census permit counts match the state's own municipal survey within about 5% statewide (0.86–1.03, 2020–2024; usable at state/county level with a stated ±15% outcome band, not town level). **Rhode Island** was replaced because Census permits undercount it by a third to a half, unevenly by town (D-037); it stays runnable as a data-quality caution example. **Connecticut** (CC0, ~1.32M parcels with zoning) is a one-slide rich-data comparison. **Tennessee out** (no automated downloads; largest counties missing). Tool runs for **all 50**.
 - **One interface:** plain language front and center; full industry detail layered underneath (hover definitions, "Details" drawers, glossary). No modes, no seats.
 - **Probability everywhere:** P10/P50/P90, odds of hitting a goal, confidence labels with reasons.
 - **Receipts:** simple on screen, bottomless in the printable report; every number traces to an assumption + dataset + version in one click.
@@ -154,7 +154,7 @@ Goal reference: Shapiro housing plan — **450,000 new units by 2035**; ~**185,0
 
 
 ## 6. VALIDATION — "Observatory-lite"
-- **Retrocasts** on several real reforms using **pre-reform data only**: CA ADU laws (HCD APR; ~1,336 permits 2016 → ~26,924 in 2023), Houston lot size, Portland RIP, Austin HOME, Minneapolis 2040 (construction effect contested), Spokane; Auckland as a contested case.
+- **Retrocasts** on several real reforms using **pre-reform data only**: CA ADU laws (HCD APR; ~1,336 permits 2016 → ~26,924 in 2023), Houston lot size, Portland RIP, Austin HOME, Minneapolis 2040 (construction effect contested), Spokane; New Hampshire's 2017 ADU requirement (and HB 577, 2025; outcome data thin — no statewide ADU counts, town surveys only); Auckland as a contested case.
 - **Calibration card:** "our 80% ranges contained the actual outcome X% of the time."
 - **Sibling-blend counterfactuals** (synthetic-control style) with pre-trend checks and placebo tests.
 - **Live flagship:** **Pittsburgh's 2025 minimum lot-size reform** — tracked with real permit data since passage vs similar cities ("working / too early / underperforming"), shown honestly.
@@ -172,7 +172,7 @@ Goal reference: Shapiro housing plan — **450,000 new units by 2035**; ~**185,0
 6. **Co-sponsor builder:** export co-sponsorship memo draft + all district appendices.
 7. **Scenario comparison:** all five benchmarks + PA bills side by side (fan charts), "what drives the difference"; scenario versioning with side-by-side compare.
 8. **3D statewide time-lapse** (deck.gl): 2026–2031, uncertainty as glow.
-9. **Show the math:** any county/district → full equation chain with receipts.
+9. **Show the math:** any county/district → full equation chain with receipts. **Every result** (headline, chart, district report, export) carries three controls: one-click **Show the math**, **editable assumptions**, and **Reproduce** (run ID, model version, data versions with checksums, and the exact command to rerun it). See §18.
 10. **Assumptions + prototype library:** every parameter sourced, ranged, challengeable.
 11. **Proof:** retrocasts, calibration card, Pittsburgh live tracker.
 12. **Data ledger** (state availability vs used) + Disclosures.
@@ -189,8 +189,8 @@ No calendar weeks. Work moves to the next phase as soon as **both** hold: (1) ev
 | # | Phase | Build | Done when |
 |---|---|---|---|
 | **1** | **Foundation** | Repo from official template; gates on (Rules Gate, CI, CodeQL, Dependabot); Apache-2.0; skeleton; `make` targets; pipeline v0 (BPS, ACS, FHFA HPI, NTD, Fed H.15); baseline v0; assumptions YAML v0; DECISIONS + AI-USE-LOG | Clean-checkout CI green end to end on fixtures, with an empty environment; Rules Gate green; PA baseline with P10/P50/P90; independent review findings resolved |
-| **2** | **Core model** | Baseline v1 (rate/cost conditioning, mean reversion, fit-window sensitivity); prototype library + pro formas; investor-logic P_pencil; eligibility tiers (T1–T4); all five benchmark scenarios + PA-reality fees; Monte Carlo with paired draws; sensitivity (tornado, variance shares); demand/jobs layer v1; Rhode Island run (state layers on vs national-only) | All five scenarios give statewide P10/P50/P90 relative to baseline for PA and RI (RI with state layers on and national-only); economic invariants (§4.6) and napkin checks pass; sensitivity names the top drivers per scenario |
-| **3** | **Evidence** | Retrocast harness (pre-reform data only); sibling engine with receipts; multiple counterfactuals + placebo tests; calibration card; mentor review of the method | Retrocasts on ≥ 3 real reforms with placebo tests; calibration card states how often the 80% ranges contained the actual outcome; method review feedback logged in DECISIONS |
+| **2** | **Core model** | Baseline v1 (rate/cost conditioning, mean reversion, fit-window sensitivity); prototype library + pro formas; investor-logic P_pencil; eligibility tiers (T1–T4); all five benchmark scenarios + PA-reality fees; Monte Carlo with paired draws; sensitivity (tornado, variance shares); demand/jobs layer v1; New Hampshire run | All five scenarios give statewide P10/P50/P90 relative to baseline for PA and NH; economic invariants (§4.6) and napkin checks pass; sensitivity names the top drivers per scenario |
+| **3** | **Evidence** | Retrocast harness (pre-reform data only); sibling-evidence method with receipts; multiple counterfactuals + placebo tests; calibration card; mentor review of the method | Retrocasts on ≥ 3 real reforms with placebo tests; calibration card states how often the 80% ranges contained the actual outcome; method review feedback logged in DECISIONS |
 | **4** | **Legislative layer** | PA House (203) + Senate (50) boundaries and population-weighted crosswalks; bill reader; HB 2186 + SB 1346 encoded clause → parameter with receipts (then HB 2185, parking bill); legislator data from official sources; State Data Availability Ledger | District totals sum to the state in every draw; House vs Senate ADU numbers side by side; every bill parameter cites the official text; ledger covers all 50 states + DC |
 | **5** | **Experience** | App: landing, guided answer, scenario comparison, show-the-math, assumptions + prototype library; chamber view; district reports; gap finder; co-sponsor export; accessibility + performance | A first-time user gets an answer in three clicks with no training; chamber view and all 253 district reports live; gap finder changes the map; WCAG AA pass; stable on mobile; every on-screen number reaches its source in one click |
 | **6** | **Extensions** | In priority order, as time allows: remaining PA bills; scenario stacking + economic events; Connecticut rich-data comparison (county→region crosswalk); 3D time-lapse; Pittsburgh live tracker | Each shipped extension has tests and receipts; anything unfinished is cut cleanly and listed as roadmap |
@@ -211,7 +211,7 @@ No calendar weeks. Work moves to the next phase as soon as **both** hold: (1) ev
 
 
 ## 13. OPEN ITEMS TO VERIFY
-Bill texts, sponsors, and status (official site) · PA county data coverage (67 counties) · PA municipal fee sample · uptake rates from siblings · reform-tracker licenses · Open States + PA General Assembly data terms · sentiment/index data terms · TOD frequency threshold for PRT/SEPTA · completion lags · Rhode Island Census permit undercount (verify before calibrating).
+Bill texts, sponsors, and status (official site) · PA county data coverage (67 counties) · PA municipal fee sample · uptake rates from siblings · reform-tracker licenses · Open States + PA General Assembly data terms · sentiment/index data terms · TOD frequency threshold for PRT/SEPTA · completion lags · New Hampshire ADU current law (RSA 674:71–73) vs the ADU benchmark — set the substitution share from NH evidence.
 
 ## 14. ADDITIONS FROM PLANNING
 ### 14a. Scenario stacking
@@ -247,3 +247,13 @@ Use the private reference SOURCES-AND-LICENSES.md and DATA-RECON-MISSION.md. Sum
 - [ ] README, LICENSE (Apache-2.0), Disclosures, Data Provenance complete
 - [ ] All gates pass on a clean clone
 - [ ] Paul's explicit go-ahead
+
+## 18. COPY AND MESSAGING GUIDE (applies to UI text, docs, briefs, CLI output, slides, video)
+**Positioning:** PERMIT is *a glass-box model of housing legislation.* Every number can be opened, checked, changed and rerun.
+**Use:** estimate · range · calculation · assumptions you can see and change · sources · traceable · reproducible · tested against real reforms.
+**Never use** in user-facing copy (Rules Gate R19 fails the build): "AI-powered", "algorithm", "engine", "black box", "proprietary", "predicts", "guarantees", "magic", "smart" (all word forms). Say *estimate* or *calculation*, not *predict*; *method*, not *algorithm/engine*; *commercial, closed-license*, not *proprietary* (when describing others' data). Third-party names quoted verbatim (a dataset's own title, an agency's name) are listed in `tools/rules/config.yaml` (`copy_allow_phrases`).
+**Every result ships with:**
+1. **Show the math** — one click from the number to the full calculation chain: equation, each input's value, its source and vintage.
+2. **Editable assumptions** — every parameter shown with its range and evidence label (sourced / derived / judgment / rule / setting); changing one reruns the estimate.
+3. **Reproduce** — run ID, model version (code hash), assumption versions, data versions (source vintages + SHA-256 checksums from provenance), and the exact command, e.g. `make setup && make data && node cli/run.ts --state 42`.
+**Tone:** neutral, plain language first, ranges before medians, the baseline in the same sentence ("relative to current law"), limits stated next to the number. Never "will build"; say "likely to be permitted, 80% range …".

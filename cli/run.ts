@@ -1,0 +1,586 @@
+/**
+ * `make app` (until the web app exists) — run the baseline and the benchmark
+ * scenarios for one state and report them.
+ *
+ * What:   Reads the tables written by `make data`, runs the baseline forecast,
+ *         then the ADU, missing-middle, parking and development-fee
+ *         benchmarks on the same simulated futures (paired draws), plus the
+ *         sensitivity panel; prints a plain-language summary and writes
+ *         outputs/run_<state>.json.
+ * Why:    The command contract must run the tool end to end; the web app
+ *         (Experience phase) calls the same model functions.
+ * Inputs: data/processed/{permits_county_annual, acs5_housing,
+ *         treasury_yields_annual}.parquet; assumptions/*.yaml.
+ * Output: outputs/run_<fips>.json. The run ID hashes the model code, every
+ *         assumption file and every input table, so each number traces to one run.
+ * Usage:  node cli/run.ts [--state 42]
+ */
+
+import { createHash } from "node:crypto";
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { parseArgs } from "node:util";
+import { asyncBufferFromFile, parquetReadObjects } from "hyparquet";
+import { parse as parseYaml } from "yaml";
+import {
+  alignCounties,
+  BASELINE_METHOD,
+  countyFlags,
+  drawParameters,
+  napkinCheck,
+  param,
+  absorptionDraws,
+  applyConditions,
+  conditionMultipliers,
+  eligibleLots,
+  roomShareCentral,
+  zoningShare,
+  estimatePersistence,
+  get,
+  pencilAfterCostRatio,
+  range,
+  runAduBenchmark,
+  runBaseline,
+  runFeeBenchmark,
+  runMissingMiddleBenchmark,
+  runParkingBenchmark,
+  runTodBenchmark,
+  stationAreas,
+  tornado,
+  varianceShares,
+  type BaselineInput,
+  type Draws,
+  validateAssumptions,
+  type AssumptionFile,
+  type AduCurrentLaw,
+  type CountyContext,
+  type PermitRecord,
+  type Range,
+  type ScenarioResult,
+} from "../model/index.ts";
+
+const { values } = parseArgs({ options: { state: { type: "string", default: "42" } } });
+const stateFips = values.state!.padStart(2, "0");
+const REFERENCE_FIPS = "06"; // California: sibling evidence for the ADU scenario
+const MM_REFERENCE_GEOID = "41051"; // Multnomah County, OR (Portland): sibling for missing middle
+const TOD_ANCHOR_GEOID = "24031"; // Montgomery County, MD: strong-market anchor for the TOD market factor (D-053)
+const SENSITIVITY_DRAWS = 1000; // tornado re-runs use fewer draws; same seed
+const COST_YEARS = 5; // recent years of permit valuations used for cost scalers
+const DATA = "data/processed";
+/** State ADU laws already in force, by state FIPS → their parameters in scenarios.yaml (D-052). */
+const ADU_CURRENT_LAW: Record<string, { label: string; ownerOccupancyShare: string; parkingShare: string }> = {
+  "33": { label: "New Hampshire RSA 674:71–73 (2016 law as amended by HB 577, 2025)", ownerOccupancyShare: "nh_adu_owner_occupancy_share", parkingShare: "nh_adu_parking_required_share" },
+};
+const TABLES = ["permits_county_annual", "acs5_housing", "treasury_yields_annual", "county_land_area", "qcew_county_annual", "tract_housing", "rail_stops"];
+const JOBS_FROM = 2019, JOBS_TO = 2024; // job growth window for the demand layer
+
+async function read<T>(table: string, columns: string[]): Promise<T[]> {
+  return (await parquetReadObjects({ file: await asyncBufferFromFile(`${DATA}/${table}.parquet`), columns })) as unknown as T[];
+}
+const num = (x: unknown) => (x == null ? null : Number(x)); // BigInt → number; null stays null
+
+interface PermitRow {
+  geoid: string; state_fips: string; county_name: string; year: number;
+  units_total: unknown; units_1: unknown; value_1: unknown; value_total: unknown;
+  units_2: unknown; units_34: unknown; units_5p: unknown; value_2: unknown; value_34: unknown; value_5p: unknown;
+}
+interface AcsRow {
+  geoid: string; units_1_detached: number | null; units_1_attached: number | null; housing_units: number | null;
+  built_1939_earlier: number | null; year_built_total: number | null; median_gross_rent_usd: number | null; median_value_usd: number | null;
+  occupied: number | null; vacant_for_rent: number | null; vacant_for_sale: number | null;
+  owner_1_detached: number | null; renter_1_detached: number | null;
+}
+interface JobsRow { geoid: string; year: number; employment: number | null }
+interface LandRow { geoid: string; land_sqmi: number }
+interface TruthRow {
+  geoid: string; truth_definition: string; sf_parcels: number | null; confidence: string; terms: string;
+  lot_bins_acres: { lt_0115: number; b0115_025: number; b025_1: number; b1_10: number; ge_10: number; missing: number | null } | null;
+}
+interface RateRow { year: number; ust_10y_pct: number | null; partial_year: boolean }
+
+function loadAssumptions(): { files: AssumptionFile[]; texts: string } {
+  const names = readdirSync("assumptions").filter((f) => f.endsWith(".yaml")).sort();
+  let texts = "";
+  const files = names.map((n) => {
+    const text = readFileSync(`assumptions/${n}`, "utf8");
+    texts += text;
+    const file = parseYaml(text) as AssumptionFile;
+    const errors = validateAssumptions(file, n);
+    if (errors.length) throw new Error(errors.join("\n"));
+    return file;
+  });
+  return { files, texts };
+}
+
+type Kind = "1" | "total" | "multi";
+const unitsOf = (r: PermitRow, k: Kind) =>
+  k === "1" ? num(r.units_1) ?? 0 : k === "total" ? num(r.units_total) ?? 0 : (num(r.units_2) ?? 0) + (num(r.units_34) ?? 0) + (num(r.units_5p) ?? 0);
+const valueOf = (r: PermitRow, k: Kind) =>
+  k === "1" ? num(r.value_1) ?? 0 : k === "total" ? num(r.value_total) ?? 0 : (num(r.value_2) ?? 0) + (num(r.value_34) ?? 0) + (num(r.value_5p) ?? 0);
+const recent = (rows: PermitRow[], lastYear: number) => rows.filter((r) => Number(r.year) > lastYear - COST_YEARS);
+
+/** Valuation per home over the last COST_YEARS years of permits. */
+function valuation(rows: PermitRow[], lastYear: number, k: Kind): number {
+  let u = 0, v = 0;
+  for (const r of recent(rows, lastYear)) { u += unitsOf(r, k); v += valueOf(r, k); }
+  return u > 0 ? v / u : NaN;
+}
+
+function shareMulti(rows: PermitRow[], lastYear: number): number {
+  let m = 0, t = 0;
+  for (const r of recent(rows, lastYear)) { m += unitsOf(r, "multi"); t += unitsOf(r, "total"); }
+  return t > 0 ? m / t : NaN;
+}
+
+const fmt = (x: number) => Math.round(x).toLocaleString("en-US");
+const fmtRange = (r: Range) => `${fmt(r.p50)} (80% range ${fmt(r.p10)}–${fmt(r.p90)})`;
+const roundRange = (r: Range) => ({ p10: Math.round(r.p10), p50: Math.round(r.p50), p90: Math.round(r.p90) });
+const roundTo2 = (r: Range) => ({ p10: Number(r.p10.toFixed(2)), p50: Number(r.p50.toFixed(2)), p90: Number(r.p90.toFixed(2)) });
+const scenarioJson = (s: ScenarioResult & { currentLawAlone?: Range }) => ({
+  scenario: s.scenario,
+  increment_vs_baseline: { by_year: s.state.byYear.map(roundRange), five_year_total: roundRange(s.state.total) },
+  ...(s.currentLawAlone ? { current_law_alone_five_year: roundRange(s.currentLawAlone) } : {}),
+  counties: s.counties.map((c) => ({ geoid: c.geoid, name: c.name, five_year_total: roundRange(c.total) })),
+  notes: s.notes,
+});
+
+async function main(): Promise<void> {
+  const { files, texts } = loadAssumptions();
+  const file = (version: string) => files.find((f) => f.version.startsWith(version))!;
+  const base = file("baseline");
+  const bench = file("benchmarks");
+  const v = (f: AssumptionFile, id: string) => param(f, id).value;
+  const damping = param(base, "trend_damping");
+  const draws = v(base, "draws");
+  const seed = v(base, "seed");
+
+  // --- data
+  const permits = await read<PermitRow>("permits_county_annual", ["geoid", "state_fips", "county_name", "year", "units_total", "units_1", "value_1", "value_total", "units_2", "units_34", "units_5p", "value_2", "value_34", "value_5p"]);
+  const mine = permits.filter((r) => r.state_fips === stateFips);
+  if (mine.length === 0) throw new Error(`no permit data for state FIPS ${stateFips} — run \`make data\``);
+  const records: PermitRecord[] = mine.map((r) => ({ geoid: r.geoid, name: r.county_name, year: Number(r.year), units: num(r.units_total) }));
+  const acs = new Map((await read<AcsRow>("acs5_housing", ["geoid", "units_1_detached", "units_1_attached", "housing_units", "built_1939_earlier", "year_built_total", "median_gross_rent_usd", "median_value_usd", "occupied", "vacant_for_rent", "vacant_for_sale", "owner_1_detached", "renter_1_detached"])).map((r) => [r.geoid, r]));
+  const rates = (await read<RateRow>("treasury_yields_annual", ["year", "ust_10y_pct", "partial_year"]))
+    .filter((r) => !r.partial_year && r.ust_10y_pct != null).sort((a, b) => Number(a.year) - Number(b.year));
+  const rateRow = rates[rates.length - 1]!;
+  const lastDataYear = Math.max(...mine.map((r) => Number(r.year)));
+  const treasury10y = rateRow.ust_10y_pct! / 100;
+
+  // --- baseline
+  const { input, excluded } = alignCounties(records, v(base, "fit_window_years"));
+  if (input.counties.length === 0) {
+    throw new Error(`no county has permits for every year ${input.years[0]}–${input.years[input.years.length - 1]}; geography changed (e.g. Connecticut's 2022 planning regions) — a county crosswalk is needed (planned)`);
+  }
+  // Persistence of shocks, estimated from this state's counties (mean reversion).
+  const fit0 = v(base, "fit_window_years");
+  const persistence = estimatePersistence(input, fit0);
+  const hw = v(base, "mean_reversion_halfwidth");
+  const rhoDist = (rho: number) => hw > 0
+    ? { value: rho, distribution: { type: "uniform" as const, min: Math.max(0, rho - hw), max: Math.min(1, rho + hw) } }
+    : { value: rho, distribution: { type: "fixed" as const } };
+
+  // Scenario/condition parameters are drawn once and shared (paired draws).
+  const scen = file("scenarios");
+  const ids = scen.parameters.map((p) => p.id);
+  const params = drawParameters(files, ids, draws, seed);
+
+  // Economic conditions, relative to the years that set the starting level.
+  const startYears = v(base, "start_level_years");
+  const startRates = rates.filter((r) => Number(r.year) > lastDataYear - startYears && Number(r.year) <= lastDataYear);
+  const treasuryStart = startRates.reduce((a, r) => a + r.ust_10y_pct!, 0) / startRates.length / 100;
+  const conditionsFor = (shiftPp: number, driftPct: number) => ({
+    treasuryStart,
+    treasuryPath: Array.from({ length: v(base, "horizon_years") }, () => treasury10y + shiftPp / 100),
+    costToValueDrift: driftPct / 100,
+    yearsToFirstReport: v(base, "horizon_start_year") - (lastDataYear - (startYears - 1) / 2),
+  });
+  const shift0 = v(base, "treasury_10y_shift_pp");
+  const drift0 = v(base, "cost_to_value_drift_pct");
+
+  type Over = Partial<{ fit: number; cap: number; damping: number; shift: number; drift: number }>;
+  const runBase = (inp: BaselineInput, D: number, p: Draws, over: Over = {}) => {
+    const fit = over.fit ?? fit0;
+    const raw = runBaseline(inp, {
+      horizonYears: v(base, "horizon_years"),
+      firstReportYear: v(base, "horizon_start_year"),
+      fitWindowYears: fit,
+      startLevelYears: startYears,
+      trendDamping: over.damping === undefined
+        ? { value: damping.value, distribution: damping.distribution }
+        : { value: over.damping, distribution: { type: "fixed" as const } },
+      shockCapLog: over.cap ?? v(base, "shock_cap_log"),
+      persistence: rhoDist(fit === fit0 ? persistence.rho : estimatePersistence(inp, fit).rho),
+      draws: D,
+      seed,
+    }, { keepCountyYearDraws: true });
+    const mult = conditionMultipliers(conditionsFor(over.shift ?? shift0, over.drift ?? drift0), {
+      shareNow: get(p, "share_penciling_now"), sigma: get(p, "yield_dispersion"), premium: get(p, "risk_premium_small_builder"),
+      passThrough: get(p, "rate_passthrough"),
+    });
+    return applyConditions(raw, mult);
+  };
+  const baseline = runBase(input, draws, params);
+  const napkin = napkinCheck(baseline);
+  const flags = countyFlags(baseline);
+
+  // --- county contexts for scenarios (same county order as the baseline)
+  const lastYear = input.years[input.years.length - 1]!;
+  const ref = permits.filter((r) => r.state_fips === REFERENCE_FIPS);
+  const refValuation1 = valuation(ref, lastYear, "1");
+  const refAcs = acs.get(REFERENCE_FIPS);
+  if (!refAcs?.median_gross_rent_usd || !Number.isFinite(refValuation1)) throw new Error("California reference data missing — run `make data`");
+  const stateValuation1 = valuation(mine, lastYear, "1");
+  const stateValuationAll = valuation(mine, lastYear, "total");
+  const stateValuationMulti = valuation(mine, lastYear, "multi");
+  const stateShareMulti = shareMulti(mine, lastYear);
+  const todAnchorAcs = acs.get(TOD_ANCHOR_GEOID);
+  const todAnchorValuation1 = valuation(permits.filter((r) => r.geoid === TOD_ANCHOR_GEOID), lastYear, "1");
+  if (!todAnchorAcs?.median_gross_rent_usd || !Number.isFinite(todAnchorValuation1)) throw new Error("Montgomery County, MD (TOD anchor) data missing — run `make data`");
+  const mmRefRows = permits.filter((r) => r.geoid === MM_REFERENCE_GEOID);
+  const mmRefAcs = acs.get(MM_REFERENCE_GEOID);
+  const mmRefValuation1 = valuation(mmRefRows, lastYear, "1");
+  if (!mmRefAcs?.median_gross_rent_usd || !mmRefAcs.median_value_usd || !Number.isFinite(mmRefValuation1)) {
+    throw new Error("Portland (Multnomah County) reference data missing — run `make data`");
+  }
+  const byCounty = Map.groupBy(mine, (r) => r.geoid);
+  const missingAcs: string[] = [];
+  const contexts: CountyContext[] = input.counties.map((c) => {
+    const rows = byCounty.get(c.geoid) ?? [];
+    const a = acs.get(c.geoid);
+    if (!a?.units_1_detached || !a.median_gross_rent_usd) missingAcs.push(c.name);
+    const v1 = valuation(rows, lastYear, "1");
+    const vAll = valuation(rows, lastYear, "total");
+    const vMulti = valuation(rows, lastYear, "multi");
+    const sMulti = shareMulti(rows, lastYear);
+    return {
+      geoid: c.geoid,
+      name: c.name,
+      sfDetached: a?.units_1_detached ?? 0,
+      medianGrossRent: a?.median_gross_rent_usd ?? 0,
+      // Counties with no recent single-family permits use the state average.
+      costScaler: (Number.isFinite(v1) ? v1 : stateValuation1) / refValuation1,
+      valuationPerUnit: Number.isFinite(vAll) ? vAll : stateValuationAll,
+      medianValue: a?.median_value_usd ?? 0,
+      // Counties with no recent multi-home permits use state averages.
+      valuationMultiPerUnit: Number.isFinite(vMulti) ? vMulti : stateValuationMulti,
+      shareMultiUnit: Number.isFinite(sMulti) ? sMulti : stateShareMulti,
+      renterShareDetached: a?.renter_1_detached != null && a.owner_1_detached != null && a.owner_1_detached + a.renter_1_detached > 0
+        ? a.renter_1_detached / (a.owner_1_detached + a.renter_1_detached) : 0,
+    };
+  });
+
+  // --- eligible lots and lot room (D-042, D-046): parcel counts where usable, else validated national estimates
+  const elig = file("eligibility");
+  type ErrRow = { class: "rural" | "suburban" | "urban"; error: number };
+  const validation = JSON.parse(readFileSync("validation/eligible_lots_validation.json", "utf8")) as {
+    lot_count: { coefficients: number[]; errors: ErrRow[] };
+    lot_room: { coefficients: number[]; errors: ErrRow[] };
+  };
+  const byClass = (errs: ErrRow[]) => ({
+    rural: errs.filter((e) => e.class === "rural").map((e) => e.error),
+    suburban: errs.filter((e) => e.class === "suburban").map((e) => e.error),
+    urban: errs.filter((e) => e.class === "urban").map((e) => e.error),
+  });
+  const truthRows = (JSON.parse(readFileSync("validation/eligible_lots_truth.json", "utf8")) as { rows: TruthRow[] }).rows;
+  const usableTruth = new Map(truthRows
+    .filter((t) => t.truth_definition === "single_family_detached" && t.sf_parcels != null && t.terms !== "restricted" && ["high", "medium"].includes(t.confidence))
+    .map((t) => [t.geoid, t.sf_parcels!]));
+  // Lot room from the county's own lot areas, where they cover most single-family parcels.
+  const usableRoom = new Map(truthRows
+    .filter((t) => usableTruth.has(t.geoid) && t.lot_bins_acres)
+    .flatMap((t) => {
+      const b = t.lot_bins_acres!;
+      const known = b.lt_0115 + b.b0115_025 + b.b025_1 + b.b1_10 + b.ge_10;
+      return known >= 0.8 * t.sf_parcels! ? [[t.geoid, 1 - b.lt_0115 / known] as [string, number]] : [];
+    }));
+  const special = param(elig, "eligible_special_case_factor").distribution as { type: "uniform"; min: number; max: number };
+  const rc = validation.lot_room.coefficients;
+  const eligSettings = {
+    k: v(elig, "eligible_k"),
+    suburbanFrom: v(elig, "density_suburban_from"),
+    urbanFrom: v(elig, "density_urban_from"),
+    lotErrorsByClass: byClass(validation.lot_count.errors),
+    attachedDominantThreshold: v(elig, "eligible_attached_dominant_threshold"),
+    denseCoreSfdShare: v(elig, "eligible_dense_core_sfd_share"),
+    specialCaseFactor: { min: special.min, max: special.max },
+    roomCoefficients: [rc[0]!, rc[1]!, rc[2]!] as [number, number, number],
+    roomErrorsByClass: byClass(validation.lot_room.errors),
+  };
+  if (Math.abs(eligSettings.k - Math.exp(validation.lot_count.coefficients[0]!)) > 5e-4) {
+    throw new Error("assumptions/eligibility.yaml eligible_k is out of step with the validation — run `make validate`");
+  }
+  const land = new Map((await read<LandRow>("county_land_area", ["geoid", "land_sqmi"])).map((r) => [r.geoid, r.land_sqmi]));
+  const profile = (geoid: string, landSqmi: number) => {
+    const a = acs.get(geoid);
+    const det = a?.units_1_detached ?? 0, att = a?.units_1_attached ?? 0, hu = a?.housing_units ?? 0;
+    return { acsDetached: det, housingUnits: hu, attachedShare: det + att > 0 ? att / (det + att) : 0,
+             density: landSqmi > 0 ? hu / landSqmi : 0, pre1940: a?.year_built_total ? (a.built_1939_earlier ?? 0) / a.year_built_total : 0 };
+  };
+  const stateLand = (fips: string) => [...land].filter(([g]) => g.startsWith(fips)).reduce((t, [, x]) => t + x, 0);
+  // Reference places get the same lot-room model, so borrowed rates stay like-for-like.
+  const refRoom = (geoid: string, landSqmi: number) => { const pr = profile(geoid, landSqmi); return roomShareCentral(pr.density, pr.pre1940, eligSettings.roomCoefficients); };
+  const aduRefRoom = refRoom(REFERENCE_FIPS, stateLand(REFERENCE_FIPS));
+  const mmRefRoom = refRoom(MM_REFERENCE_GEOID, land.get(MM_REFERENCE_GEOID) ?? 0);
+  const eligibility = contexts.map((c, i) => {
+    const pr = profile(c.geoid, land.get(c.geoid) ?? 0);
+    const e = eligibleLots({ ...pr, parcelCount: usableTruth.get(c.geoid), parcelRoomShare: usableRoom.get(c.geoid) }, eligSettings, draws, (seed + 7919 * (i + 1)) >>> 0);
+    c.eligibleLotsDraws = e.draws;
+    c.roomShareDraws = e.roomShare;
+    const rr = range(e.roomShare);
+    return { geoid: c.geoid, name: c.name, confidence: e.confidence, density_class: e.densityClass, basis: e.basis, acs_detached: pr.acsDetached,
+             eligible_lots: roundRange(range(e.draws)), lot_room_basis: usableRoom.has(c.geoid) ? "county parcel lot areas" : "model (density, housing age)", lot_room_share: { p10: Number(rr.p10.toFixed(3)), p50: Number(rr.p50.toFixed(3)), p90: Number(rr.p90.toFixed(3)) } };
+  });
+  // Demand layer v1 (D-048): share of added supply absorbed within five years.
+  const jobs = await read<JobsRow>("qcew_county_annual", ["geoid", "year", "employment"]);
+  const emp = (g: string, y: number) => jobs.find((r) => r.geoid === g && Number(r.year) === y)?.employment ?? null;
+  const demandDrawsP = {
+    healthyVacancy: get(params, "demand_healthy_vacancy"), vacancyResponse: get(params, "demand_vacancy_response"),
+    jobDeclineResponse: get(params, "demand_job_decline_response"), floor: get(params, "demand_absorption_floor"),
+  };
+  const demand = contexts.map((c) => {
+    const a = acs.get(c.geoid);
+    const avail = (a?.vacant_for_rent ?? 0) + (a?.vacant_for_sale ?? 0);
+    const vacancy = a?.occupied ? avail / (a.occupied + avail) : 0;
+    const e0 = emp(c.geoid, JOBS_FROM), e1 = emp(c.geoid, JOBS_TO);
+    const growth = e0 && e1 ? (e1 / e0) ** (1 / (JOBS_TO - JOBS_FROM)) - 1 : 0;
+    c.absorptionDraws = absorptionDraws({ availableVacancy: vacancy, jobGrowth: growth }, demandDrawsP);
+    const r = range(c.absorptionDraws);
+    return { geoid: c.geoid, name: c.name, available_vacancy: Number(vacancy.toFixed(4)), job_growth_per_year: Number(growth.toFixed(4)),
+             absorption: { p10: Number(r.p10.toFixed(3)), p50: Number(r.p50.toFixed(3)), p90: Number(r.p90.toFixed(3)) } };
+  });
+
+  // TOD (D-050): homes within the radius of rail stops, from census tracts.
+  type TractRow = { tract: string; geoid: string; state_fips: string; lat: number; lon: number; land_sqmi: number; housing_units: number | null };
+  const tractRows = (await read<TractRow>("tract_housing", ["tract", "geoid", "state_fips", "lat", "lon", "land_sqmi", "housing_units"]))
+    .filter((t) => t.state_fips === stateFips)
+    .map((t) => ({ tract: t.tract, geoid: t.geoid, lat: t.lat, lon: t.lon, landSqmi: t.land_sqmi, housingUnits: t.housing_units ?? 0 }));
+  // Major transit stops (D-053, California PRC 21064.3 style): rail and light-rail stations count;
+  // street-running trolley stops count only under the frequent-bus test, which needs schedule
+  // data not yet cleared — so they are left out of the central case and shown as a variant.
+  const allRailStops = await read<{ lat: number; lon: number; street_running: boolean }>("rail_stops", ["lat", "lon", "street_running"]);
+  const majorStops = allRailStops.filter((s) => !s.street_running);
+  const todMaxDensity = param(scen, "tod_exclude_tract_density_from").value;
+  const stationHomes = (radius: number, stops = majorStops, maxDensity = todMaxDensity) => {
+    const m = stationAreas(tractRows, stops, radius, maxDensity);
+    return contexts.map((c) => m.get(c.geoid)?.housingUnits ?? 0);
+  };
+  const todRadius = v(bench, "tod_radius_miles");
+  const todHomes = stationHomes(todRadius);
+
+  // Zoning restrictiveness for missing middle (D-045): own layer, else borrowed from same-state siblings.
+  const siblingRows = (JSON.parse(readFileSync("validation/zoning_siblings.json", "utf8")) as {
+    rows: { geoid: string; state: string; unit: string; town?: string; use_as_sibling: boolean; share_sf_only: number; share_sf_only_low: number | null; share_sf_only_high: number | null }[];
+  }).rows.filter((r) => r.use_as_sibling && r.geoid.startsWith(stateFips))
+    // Town-level siblings (New Hampshire) are borrowed but never treated as a county's own layer.
+    .map((r) => ({ geoid: r.unit === "county" ? r.geoid : `${r.geoid}:${r.town ?? "town"}`, share: r.share_sf_only, low: r.share_sf_only_low ?? r.share_sf_only, high: r.share_sf_only_high ?? r.share_sf_only }));
+  const zoning = contexts.map((c, i) => {
+    if (siblingRows.length === 0) return { geoid: c.geoid, basis: "no sibling zoning data for this state — all single-family lots treated as restricted", share: null };
+    const z = zoningShare(c.geoid, siblingRows, draws, (seed + 104729 * (i + 1)) >>> 0);
+    c.sfOnlyShareDraws = z.draws;
+    const r = range(z.draws);
+    return { geoid: c.geoid, basis: z.basis, share: { p10: Number(r.p10.toFixed(3)), p50: Number(r.p50.toFixed(3)), p90: Number(r.p90.toFixed(3)) } };
+  });
+  const byConfidence = (["high", "medium", "low"] as const).map((k) => `${eligibility.filter((e) => e.confidence === k).length} ${k}`).join(", ");
+
+  // --- scenarios (paired with baseline draws)
+  const feeBefore = v(bench, "fee_baseline_per_unit_usd");
+  const cut = v(bench, "fee_cut_share");
+  const aduRef = { name: "California", medianGrossRent: refAcs.median_gross_rent_usd, roomShare: aduRefRoom };
+  const mmRef = { name: "Portland (Multnomah County, OR)", medianGrossRent: mmRefAcs.median_gross_rent_usd, medianValue: mmRefAcs.median_value_usd, costScaler: mmRefValuation1 / refValuation1, roomShare: mmRefRoom };
+  const years = baseline.years;
+  const todAnchor = { medianGrossRent: todAnchorAcs.median_gross_rent_usd, costScaler: todAnchorValuation1 / refValuation1 };
+  // State ADU laws already in force (D-052): the ADU scenario then reports only the benchmark's increment.
+  const aduLaw = (p: Draws): AduCurrentLaw | undefined => {
+    const law = ADU_CURRENT_LAW[stateFips];
+    return law && { label: law.label, ownerOccupancyShare: get(p, law.ownerOccupancyShare), ownerRuleBlocks: get(p, "adu_owner_rule_blocks_share"), parkingShare: get(p, law.parkingShare), parkingSpaceCost: get(p, "adu_surface_parking_cost") };
+  };
+  const scenarios = (p: Draws, D: number, baseCY: Float64Array[][]) => ({
+    adu: () => runAduBenchmark({ counties: contexts, reference: aduRef, treasury10y, years, draws: D, params: p, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(p) }),
+    middle: () => runMissingMiddleBenchmark({ counties: contexts, reference: mmRef, treasury10y, years, draws: D, params: p, minUnits: v(bench, "middle_min_units"), maxUnits: v(bench, "middle_max_units") }),
+    parking: () => runParkingBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p }),
+    tod: (homes = todHomes, market = true) => runTodBenchmark({ counties: contexts, stationAreaHomes: homes, years, draws: D, params: p, anchor: market ? todAnchor : undefined }),
+    fees: () => runFeeBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p, feeBeforePerUnit: feeBefore, cutShare: cut }),
+    // Companion (D-054): the same cut applied to documented local fees, by county type. Pennsylvania only.
+    feesLocal: () => runFeeBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p, cutShare: cut, scenario: "fee_companion_documented_fees",
+      feeBeforePerUnit: eligibility.map((e) => get(p, `fees_now_pa_${e.density_class}`)) }),
+  });
+  const main = scenarios(params, draws, baseline.countyYearDraws!);
+  const adu = main.adu();
+  const middle = main.middle();
+  const parking = main.parking();
+  const tod = main.tod();
+  const fees = main.fees();
+  const feesLocal = stateFips === "42" ? main.feesLocal() : undefined;
+  const feeSaving = (cls: string) => roundRange(range(get(params, `fees_now_pa_${cls}`).map((x) => x * cut)));
+
+  // Implied supply response to the fee cut at central values, statewide average costs (diagnostic).
+  const sv = (id: string) => param(scen, id).value;
+  const costBefore = (stateValuationAll * (1 + sv("soft_cost_share")) + feeBefore) / (1 - sv("land_share_of_cost"));
+  const pctCostCut = (feeBefore * cut) / costBefore;
+  const pctMore = pencilAfterCostRatio(sv("share_penciling_now"), costBefore / (costBefore - feeBefore * cut), sv("yield_dispersion")) / sv("share_penciling_now") - 1;
+  const impliedResponse = pctMore / pctCostCut;
+
+  // --- sensitivity panel
+  const sParams = drawParameters(files, ids, SENSITIVITY_DRAWS, seed);
+  const sBase = runBase(input, SENSITIVITY_DRAWS, sParams);
+  const meta = new Map(scen.parameters.map((p) => [p.id, p]));
+  const bars = (name: keyof ReturnType<typeof scenarios>) =>
+    tornado((p) => (scenarios(p, SENSITIVITY_DRAWS, sBase.countyYearDraws!)[name] as () => ScenarioResult)().state.total.p50, sParams, ids)
+      .filter((b) => b.swing > 0)
+      .map((b) => ({ ...b, label: meta.get(b.id)!.label, evidence: meta.get(b.id)!.evidence ?? "unlabeled" }));
+  const sensitivity = {
+    method: `Tornado: statewide five-year median with one parameter pinned at its 10th vs 90th percentile, others varying (${SENSITIVITY_DRAWS.toLocaleString()} draws). Shares: squared correlation with the statewide result across the main run's draws (approximate; the rest is simulated futures and interactions).`,
+    baseline: [
+      // A different fit window needs the county history re-aligned to that many years.
+      ...[10, 20].map((fit) => ({ assumption: `fit window ${fit} years`, p50: Math.round(runBase(alignCounties(records, fit).input, SENSITIVITY_DRAWS, sParams, { fit }).state.total.p50) })),
+      ...[0.6, 50].map((cap) => ({ assumption: cap > 10 ? "no shock cap" : `shock cap ${cap}`, p50: Math.round(runBase(input, SENSITIVITY_DRAWS, sParams, { cap }).state.total.p50) })),
+      ...[0, 1].map((d) => ({ assumption: `trend persistence φ = ${d}`, p50: Math.round(runBase(input, SENSITIVITY_DRAWS, sParams, { damping: d }).state.total.p50) })),
+      ...[-1, 1].map((x) => ({ assumption: `10-year Treasury ${x > 0 ? "+" : "−"}1 point`, p50: Math.round(runBase(input, SENSITIVITY_DRAWS, sParams, { shift: x }).state.total.p50) })),
+      ...[-2, 2].map((x) => ({ assumption: `costs vs home values ${x > 0 ? "+" : "−"}2%/yr`, p50: Math.round(runBase(input, SENSITIVITY_DRAWS, sParams, { drift: x }).state.total.p50) })),
+      { assumption: "as configured", p50: Math.round(sBase.state.total.p50) },
+    ],
+    scenarios: Object.fromEntries(
+      (["adu", "middle", "parking", "tod", "fees"] as const).map((name) => {
+        const res = { adu, middle, parking, tod, fees }[name];
+        return [name, { tornado: bars(name).map((b) => ({ id: b.id, label: b.label, evidence: b.evidence, low_value: b.lowValue, high_value: b.highValue, result_at_low: Math.round(b.resultAtLow), result_at_high: Math.round(b.resultAtHigh), swing: Math.round(b.swing) })), variance: varianceShares(params, res.stateTotalDraws, ids) }];
+      }),
+    ),
+  };
+
+  // The run ID covers the model code too, so a code change always yields a new ID.
+  const runId = createHash("sha256").update(BASELINE_METHOD).update(stateFips).update(texts);
+  const codeHash = createHash("sha256");
+  for (const f of readdirSync("model/src").filter((n) => n.endsWith(".ts")).sort()) {
+    const src = readFileSync(`model/src/${f}`);
+    runId.update(src);
+    codeHash.update(src);
+  }
+  // Reproduce: everything needed to rerun this exact result (CLAUDE.md §18).
+  const provenance = JSON.parse(readFileSync(`${DATA}/provenance.json`, "utf8")) as {
+    mode: string;
+    sources: { id: string; version: string; fetched_at: string; output_sha256: string }[];
+  };
+  const command = provenance.mode === "fixtures"
+    ? `make setup && make data FIXTURES=1 && node cli/run.ts --state ${stateFips}`
+    : `make setup && make data && node cli/run.ts --state ${stateFips}`;
+  for (const t of TABLES) runId.update(readFileSync(`${DATA}/${t}.parquet`));
+  const id = runId.digest("hex").slice(0, 12);
+
+  const out = {
+    run_id: id,
+    reproduce: {
+      command,
+      model_code_sha256: codeHash.digest("hex").slice(0, 16),
+      assumptions_versions: files.map((f) => f.version),
+      data_mode: provenance.mode,
+      data_versions: provenance.sources.map((s) => ({ source: s.id, version: s.version, fetched_at: s.fetched_at, table_sha256: s.output_sha256 })),
+      note: "Live downloads can change when publishers revise data; the table checksums show whether yours match.",
+    },
+    method: { baseline: baseline.method, scenarios: scen.version },
+    assumptions_versions: files.map((f) => f.version),
+    state_fips: stateFips,
+    outcome: "housing units authorized by building permits (Census BPS); scenarios are relative to current law",
+    history_years: [input.years[0], lastYear],
+    forecast_years: baseline.years,
+    bridge_years_simulated_not_reported: baseline.bridgeYears,
+    treasury_10y_used: { year: Number(rateRow.year), pct: Number(rateRow.ust_10y_pct!.toFixed(3)) },
+    persistence: { rho_estimate: Number(persistence.rho.toFixed(3)), rho_before_bias_correction: Number(persistence.raw.toFixed(3)), counties_used: persistence.counties, drawn_within: [Math.max(0, persistence.rho - hw), Math.min(1, persistence.rho + hw)].map((x) => Number(x.toFixed(3))) },
+    conditions: { treasury_10y_start_pct: Number((treasuryStart * 100).toFixed(3)), treasury_10y_path_pct: conditionsFor(shift0, drift0).treasuryPath.map((x) => Number((x * 100).toFixed(3))), cost_to_value_drift_pct: drift0 },
+    napkin_check: {
+      ok: napkin.ok,
+      ratio_to_recent_pace: Number(napkin.ratio.toFixed(3)),
+      counties_flagged_for_review: flags.map((f) => ({ ...f, ratio: Number(f.ratio.toFixed(2)) })),
+    },
+    excluded_counties: excluded,
+    demand_absorption: { method: `1 − λ·excess available vacancy − μ·job decline (BLS QCEW ${JOBS_FROM}–${JOBS_TO}), floored — D-048`, counties: demand },
+    zoning_single_family_only_share: { method: "own open zoning layer where available, else drawn from same-state sibling counties (D-045); share by land area", counties: zoning },
+    eligible_lots: {
+      method: "parcel counts where usable (high); rural/suburban: ACS detached × validated ratio with that class's validation errors (medium); urban, rowhouse-dominant and dense-core counties: wide ranges (low). Lot room = share of lots ≥ ~5,000 sq ft from density and housing age, used relative to the reference place — D-042, D-046",
+      reference_lot_room: { adu_reference_california: Number(aduRefRoom.toFixed(3)), missing_middle_reference_portland: Number(mmRefRoom.toFixed(3)) },
+      counties: eligibility,
+    },
+    counties_missing_acs: missingAcs,
+    note: "County medians do not add up to the state median: each is the middle of its own range. State figures are summed draw by draw.",
+    baseline: {
+      recent_annual_mean: Math.round(baseline.state.recentAnnualMean),
+      by_year: baseline.state.byYear.map(roundRange),
+      five_year_total: roundRange(baseline.state.total),
+      counties: baseline.counties.map((c) => ({ geoid: c.geoid, name: c.name, recent_annual_mean: Math.round(c.recentAnnualMean), five_year_total: roundRange(c.total), by_year: c.byYear.map(roundRange) })),
+    },
+    scenarios: [
+      scenarioJson(adu),
+      scenarioJson(middle),
+      { ...scenarioJson(parking), spaces_required_per_home: roundTo2(parking.spacesRequiredPerUnit), spaces_built_anyway_per_home: roundTo2(parking.spacesBuiltAnywayPerUnit) },
+      {
+        ...scenarioJson(tod),
+        major_transit_stop: "California PRC 21064.3 style: rail (subway, commuter rail) and light-rail stations; street-running trolley stops and intersections of 15-minute bus routes qualify only by the frequency test, which awaits schedule data (excluded here). Stops: U.S. DOT/BTS National Transit Map (CC-BY 3.0 US)",
+        street_running_station_area_homes_excluded: Math.round(stationHomes(todRadius, allRailStops).reduce((a, b) => a + b, 0) - todHomes.reduce((a, b) => a + b, 0)),
+        radius_miles: todRadius,
+        excluded_tracts_at_or_above_homes_per_sqmi: todMaxDensity,
+        station_area_homes: Math.round(todHomes.reduce((a, b) => a + b, 0)),
+        market_factor_anchor: "Montgomery County, MD (mid-rise share penciling there = tod_anchor_pencil_share)",
+        market_factor_by_county: contexts.map((c, i) => ({ geoid: c.geoid, name: c.name, factor: roundTo2(tod.marketFactor[i]!) })).filter((x, i) => todHomes[i]! > 0),
+        sensitivity: [
+          ...[0.25, 0.75].map((r) => ({ variant: `radius ${r} mi`, five_year_total_p50: Math.round(main.tod(stationHomes(r)).state.total.p50) })),
+          { variant: "street-running trolley stops counted as major stops (v1 definition)", five_year_total_p50: Math.round(main.tod(stationHomes(todRadius, allRailStops)).state.total.p50) },
+          ...[12000, 20000, Infinity].map((x) => ({ variant: Number.isFinite(x) ? `exclude tracts ≥ ${fmt(x)} homes/sq mi` : "no dense-tract exclusion", five_year_total_p50: Math.round(main.tod(stationHomes(todRadius, majorStops, x)).state.total.p50) })),
+          { variant: "no market-strength factor", five_year_total_p50: Math.round(main.tod(todHomes, false).state.total.p50) },
+        ],
+      },
+      { ...scenarioJson(fees), implied_output_response_per_1pct_cost_cut_central: Number(impliedResponse.toFixed(2)), saving_per_home: Math.round(feeBefore * cut) },
+      ...(feesLocal ? [{
+        ...scenarioJson(feesLocal),
+        companion_to: "fee_benchmark",
+        basis: "The same 50% cut applied to fees Pennsylvania municipalities actually charge (validation/pa_fee_sample.json, 16 municipalities), by county type, instead of the benchmark's $50,000",
+        saving_per_home_by_county_type: { urban: feeSaving("urban"), suburban: feeSaving("suburban"), rural: feeSaving("rural") },
+        benchmark_saving_per_home: Math.round(feeBefore * cut),
+      }] : []),
+    ],
+    sensitivity,
+  };
+  mkdirSync("outputs", { recursive: true });
+  const path = `outputs/run_${stateFips}.json`;
+  writeFileSync(path, JSON.stringify(out, null, 2) + "\n");
+
+  const [y0, y1] = [baseline.years[0], baseline.years[baseline.years.length - 1]];
+  const pct = (r: Range) => `${((r.p50 / baseline.state.total.p50) * 100).toFixed(1)}%`;
+  console.log(`\nPERMIT run ${id} — state FIPS ${stateFips}, ${y0}–${y1}`);
+  console.log(`Baseline ${BASELINE_METHOD} fitted to permits ${baseline.fitYears[0]}–${baseline.fitYears[1]}; ${baseline.counties.length} counties; ${draws.toLocaleString()} paired simulated futures.`);
+  console.log(`Shocks fade with persistence ρ ≈ ${persistence.rho.toFixed(2)} (estimated from ${persistence.counties} counties); rates held at ${(treasury10y * 100).toFixed(2)}% (start-period average ${(treasuryStart * 100).toFixed(2)}%), costs vs values ${drift0}%/yr.`);
+  if (excluded.length) console.log(`Excluded ${excluded.length} geographies without a full permit record (listed in the JSON).`);
+  console.log(`Eligible single-family lots by confidence: ${byConfidence} (high = county parcel counts; medium = rural/suburban national estimate, typical held-out error 3–4%; low = urban, rowhouse or dense core).`);
+  console.log(`\nUnder current law, about ${fmtRange(baseline.state.total)} homes are likely to be permitted ${y0}–${y1},`);
+  console.log(`compared with ${fmt(baseline.state.recentAnnualMean)} a year recently.\n`);
+  console.log(`ADU benchmark (one ≥${v(bench, "adu_min_size_sqft")} sq ft detached ADU per single-family lot, no parking):`);
+  console.log(`  about ${fmtRange(adu.state.total)} additional homes over ${y0}–${y1} (${pct(adu.state.total)} of baseline).`);
+  console.log(`Missing-middle benchmark (${v(bench, "middle_min_units")}–${v(bench, "middle_max_units")} homes on single-family lots, ≤${v(bench, "middle_max_stories")} stories; current parking rules):`);
+  console.log(`  about ${fmtRange(middle.state.total)} additional homes (${pct(middle.state.total)} of baseline).`);
+  console.log(`Parking benchmark (minimums removed for 2+ home buildings):`);
+  console.log(`  about ${fmtRange(parking.state.total)} additional homes (${pct(parking.state.total)} of baseline);`);
+  console.log(`  developers still build about ${parking.spacesBuiltAnywayPerUnit.p50.toFixed(1)} of ${parking.spacesRequiredPerUnit.p50.toFixed(1)} required spaces per home.`);
+  console.log(`TOD benchmark (higher density within ${todRadius} mi of major transit stops; ${fmt(todHomes.reduce((a, b) => a + b, 0))} homes there today outside already-dense tracts):`);
+  console.log(`  about ${fmtRange(tod.state.total)} additional homes (${pct(tod.state.total)} of baseline).`);
+  console.log(`Fee benchmark (fees cut from $${fmt(feeBefore)} to $${fmt(feeBefore * (1 - cut))} per home):`);
+  console.log(`  about ${fmtRange(fees.state.total)} additional homes (${pct(fees.state.total)} of baseline);`);
+  console.log(`  at central values this is ${impliedResponse.toFixed(1)}% more homes per 1% cut in development cost.`);
+  if (feesLocal) {
+    console.log(`Fee companion (same 50% cut, on fees Pennsylvania towns actually charge):`);
+    console.log(`  about ${fmtRange(feesLocal.state.total)} additional homes; saves about $${fmt(feeSaving("urban").p50)} (urban), $${fmt(feeSaving("suburban").p50)} (suburban), $${fmt(feeSaving("rural").p50)} (rural) per home vs $${fmt(feeBefore * cut)} in the benchmark.`);
+  }
+  for (const n of [...adu.notes, ...middle.notes, ...parking.notes, ...fees.notes]) console.log(`  note: ${n}`);
+  console.log("\nWhat matters most (largest swing in the statewide median, 10th→90th percentile of one assumption):");
+  for (const [name, res] of Object.entries(sensitivity.scenarios)) {
+    const top = res.tornado.slice(0, 3).map((b) => `${b.label} [${b.evidence}] ${fmt(b.result_at_low)}→${fmt(b.result_at_high)}`);
+    console.log(`  ${name}: ${top.join("; ")}`);
+  }
+  console.log(`  baseline: ${sensitivity.baseline.map((b) => `${b.assumption} ${fmt(b.p50)}`).join("; ")}`);
+  console.log(`\nNapkin check: baseline median pace is ${napkin.ratio.toFixed(2)}× the recent pace — ${napkin.ok ? "within" : "OUTSIDE"} the 0.5–1.5× review band.`);
+  if (flags.length) console.log(`Counties flagged for review: ${flags.map((f) => `${f.name} ${f.ratio.toFixed(2)}×`).join(", ")}`);
+  console.log(`Treasury 10-year used: ${rateRow.ust_10y_pct!.toFixed(2)}% (${rateRow.year} average). Full result, assumptions and calculation inputs: ${path}`);
+  console.log(`Reproduce run ${id}: ${command}   (data: ${provenance.mode}; checksums in the JSON)\n`);
+  if (!napkin.ok) process.exitCode = 2;
+}
+
+main().catch((e: unknown) => {
+  console.error(e instanceof Error ? e.message : e);
+  process.exit(1);
+});

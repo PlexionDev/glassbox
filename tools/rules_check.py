@@ -296,6 +296,20 @@ def xlsx_text(path: str) -> str:
     return "\n".join(lines)
 
 
+def zip_text(path: str) -> str | None:
+    """Text of every member of a zip fixture (for R5); None if any member is binary."""
+    import io
+    import zipfile
+    parts = []
+    with zipfile.ZipFile(io.BytesIO(file_bytes(path))) as z:
+        for name in z.namelist():
+            try:
+                parts.append(z.read(name).decode("utf-8-sig"))
+            except UnicodeDecodeError:
+                return None
+    return "\n".join(parts)
+
+
 def r5_pii(files: list[str]) -> Result:
     r = Result("R5", "No personal data")
     allow = [a.lower() for a in CONFIG["pii_email_allow"]]
@@ -307,6 +321,8 @@ def r5_pii(files: list[str]) -> Result:
         text = read_text(f)
         if text is None and f.startswith(fixture_dir) and suffix(f) == ".xlsx":
             text = xlsx_text(f)
+        if text is None and f.startswith(fixture_dir) and suffix(f) == ".zip":
+            text = zip_text(f)
         if text is None:
             if f.startswith(fixture_dir):
                 r.fail(f"{f}: binary fixture R5 cannot inspect — use a text format or teach R5 to read it")
@@ -484,6 +500,41 @@ def r13_strategy(files: list[str]) -> Result:
     return r
 
 
+# --------------------------------------------------------------------------- R19
+
+BANNED_COPY = [re.compile(p, re.IGNORECASE) for p in CONFIG["banned_copy_patterns"]]
+
+
+def is_copy_file(path: str) -> bool:
+    from fnmatch import fnmatch
+    if path in CONFIG["copy_exempt"]:
+        return False
+    # "**/" means zero or more folders, so "cli/**/*.ts" also matches "cli/run.ts".
+    globs = [g for pat in CONFIG["copy_scan_globs"] for g in (pat, pat.replace("**/", ""))]
+    return any(fnmatch(path, g) for g in globs if not (g.startswith("*.") and "/" in path))
+
+
+def r19_copy_violations(path: str, text: str) -> list[str]:
+    """Banned words in user-facing copy (CLAUDE.md §18). Allowed third-party names are removed first."""
+    for phrase in CONFIG["copy_allow_phrases"]:
+        text = text.replace(phrase, "")
+    out = []
+    for rx in BANNED_COPY:
+        for m in rx.finditer(text):
+            line = text.count("\n", 0, m.start()) + 1
+            out.append(f"{path}:{line}: '{m.group(0)}' — use estimate / range / calculation / sources / traceable instead")
+    return out
+
+
+def r19_copy(files: list[str]) -> Result:
+    r = Result("R19", "Copy guide: no banned words")
+    for f in files:
+        if is_copy_file(f):
+            for e in r19_copy_violations(f, read_text(f) or ""):
+                r.fail(e)
+    return r
+
+
 # --------------------------------------------------------------------------- R14 / R16 (not yet applicable)
 
 
@@ -572,7 +623,7 @@ def main() -> int:
         results.append(r11_range(args.commits))
     results += [r12_restricted(files), r13_strategy(files), r14_numbers(),
                 Result("R15", "Economic invariants", "INFO", ["run by `make test`"]),
-                r16_limits(), r17_no_network(), r18_no_keys(files)]
+                r16_limits(), r17_no_network(), r18_no_keys(files), r19_copy(files)]
     return report(results)
 
 

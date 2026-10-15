@@ -1,7 +1,9 @@
 """American Community Survey 5-year — housing tables (table-based Summary File).
 
-What:   Housing stock (B25001), units in structure (B25024), median home
-        value (B25077) and median gross rent (B25064) for every county and state.
+What:   Housing stock (B25001), units in structure (B25024), tenure by units
+        in structure (B25032), year built (B25034), occupancy and vacancy status
+        (B25002, B25004), median home value (B25077)
+        and median gross rent (B25064) for every county and state.
 Why:    Size of the single-family stock (ADU / missing-middle eligibility),
         values and rents (pro formas). Keyless bulk files: the Census API now
         requires a key (docs/DECISIONS.md D-007).
@@ -22,6 +24,7 @@ BASE_URL = "https://www2.census.gov/programs-surveys/acs/summary_file/"
 KEEP_PREFIXES = ("0500000US", "0400000US")  # counties, states
 
 # Census line numbers -> readable names (estimate E and margin of error M).
+# Line labels checked against the Census table shells (ACS20245YR_Table_Shells.txt).
 COLUMNS = {
     "b25001": {"001": "housing_units"},
     "b25024": {
@@ -36,6 +39,32 @@ COLUMNS = {
         "009": "units_50_plus",
         "010": "units_mobile_home",
         "011": "units_boat_rv_van",
+    },
+    "b25032": {  # tenure by units in structure (occupied homes)
+        "001": "occupied_units_total",
+        "003": "owner_1_detached",
+        "014": "renter_1_detached",
+    },
+    "b25034": {  # year structure built
+        "001": "year_built_total",
+        "002": "built_2020_later",
+        "003": "built_2010_2019",
+        "004": "built_2000_2009",
+        "005": "built_1990_1999",
+        "006": "built_1980_1989",
+        "007": "built_1970_1979",
+        "008": "built_1960_1969",
+        "009": "built_1950_1959",
+        "010": "built_1940_1949",
+        "011": "built_1939_earlier",
+    },
+    "b25002": {"001": "occupancy_total", "002": "occupied", "003": "vacant"},
+    "b25004": {  # vacancy status
+        "002": "vacant_for_rent",
+        "003": "vacant_rented_not_occupied",
+        "004": "vacant_for_sale",
+        "005": "vacant_sold_not_occupied",
+        "006": "vacant_seasonal",
     },
     "b25077": {"001": "median_value_usd"},
     "b25064": {"001": "median_gross_rent_usd"},

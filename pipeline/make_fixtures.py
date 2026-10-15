@@ -1,6 +1,6 @@
 """Cut the small offline test extracts in data/sample/ from a live `make data` run.
 
-What:   Keeps only Pennsylvania rows (plus the header/notes rows each parser
+What:   Keeps Pennsylvania, New Hampshire and Rhode Island rows (and the reference rows the scenarios need: California, Multnomah County OR) (plus the header/notes rows each parser
         needs) from every raw file, in the source's original format, so the
         fixture run exercises exactly the same parsing code as a live run.
 Why:    CI and tests must run offline and fast (Rules Gate R9, R17), and
@@ -20,7 +20,16 @@ import openpyxl
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data/raw"
 OUT = ROOT / "data/sample"
-STATE_FIPS, STATE_ABBR = "42", "PA"
+# Demo states: Pennsylvania (county patchwork) and New Hampshire (D-047);
+# Rhode Island stays runnable as a data-quality caution example (D-037).
+DEMO_STATES = {"42": "PA", "33": "NH", "44": "RI"}
+# Reference ("sibling") places for scenarios, needed offline too:
+# California (state) for ADUs; Multnomah County, Oregon (Portland) for missing middle.
+REF_STATE_FIPS = ("06", "41")
+REF_COUNTY_GEOIDS = ("41051", "24031")  # Portland (missing middle), Montgomery County MD (TOD market anchor, D-053)
+REF_FROM_YEAR = 2021
+VALIDATION_STATES = ("09", "24", "39", "36", "11", "49")
+CALIBRATION_STATES = ("06",)  # California counties: σ calibration (D-051)
 H15_FROM = "2000-01-01"
 
 
@@ -33,12 +42,18 @@ def write(path: Path, text: str) -> None:
 def bps() -> None:
     for f in sorted((RAW / "census_bps_county").glob("co*a.txt")):
         lines = f.read_text(encoding="latin-1").splitlines(keepends=True)
-        keep = lines[:3] + [ln for ln in lines[3:] if ln.split(",")[1:2] == [STATE_FIPS]]
+        year = int(f.name[2:6])
+        keep = lines[:3] + [ln for ln in lines[3:] if (ln.split(",")[1:2] or [""])[0] in DEMO_STATES
+                            or (year >= REF_FROM_YEAR and ln.split(",")[1:2] == ["06"])
+                            or (year >= REF_FROM_YEAR and "".join(x.strip() for x in ln.split(",")[1:3]) in REF_COUNTY_GEOIDS)]
         write(OUT / "census_bps_county" / f.name, "".join(keep))
 
 
 def acs() -> None:
-    prefixes = (f"0400000US{STATE_FIPS}|", f"0500000US{STATE_FIPS}")
+    # Connecticut's county-equivalents (planning regions) are validation counties for eligible lots.
+    # Counties in the eligible-lots truth set (CT, MD, OH, NY, DC, UT) are validation counties.
+    prefixes = (*(f"0400000US{s}|" for s in DEMO_STATES), *(f"0500000US{s}" for s in (*DEMO_STATES, *VALIDATION_STATES, *CALIBRATION_STATES)),
+                *(f"0400000US{s}|" for s in REF_STATE_FIPS), *(f"0500000US{g}|" for g in REF_COUNTY_GEOIDS))
     for f in sorted((RAW / "census_acs5_county").glob("*.dat")):
         with f.open(encoding="utf-8") as src:
             keep = [src.readline()] + [ln for ln in src if ln.startswith(prefixes)]
@@ -52,7 +67,7 @@ def fhfa() -> None:
     ws.title = src.worksheets[0].title
     in_table = False
     for rec in src.worksheets[0].iter_rows(values_only=True):
-        if in_table and rec[0] != STATE_ABBR:
+        if in_table and rec[0] not in DEMO_STATES.values():
             continue
         ws.append(list(rec))
         in_table = in_table or rec[0] == "State"
@@ -75,10 +90,76 @@ def ntd() -> None:
     buf = io.StringIO()
     w = csv.DictWriter(buf, fieldnames=list(rows[0].keys()), lineterminator="\n")
     w.writeheader()
-    w.writerows(r for r in rows if r["max_state"] == STATE_ABBR)
+    w.writerows(r for r in rows if r["max_state"] in DEMO_STATES.values())
     write(OUT / "dot_ntd_agency_service/ntd_agency_service.csv", buf.getvalue())
 
 
+def bls() -> None:
+    # National series, already tiny: copy the API responses as they are.
+    for f in sorted((RAW / "bls_ppi_residential_inputs").glob("*.json")):
+        write(OUT / "bls_ppi_residential_inputs" / f.name, f.read_text(encoding="utf-8"))
+
+
+def qcew() -> None:
+    # County rows for the demo and validation states only (header kept).
+    keep_states = (*DEMO_STATES, *VALIDATION_STATES)
+    for f in sorted((RAW / "bls_qcew_county").glob("qcew_*_total.csv")):
+        lines = f.read_text(encoding="utf-8").splitlines(keepends=True)
+        rows = [ln for ln in lines[1:] if ln[1:3] in keep_states and ',"70",' in ln and ',"0","10",' in ln]
+        write(OUT / "bls_qcew_county" / f.name, lines[0] + "".join(rows))
+
+
+def hcd() -> None:
+    # Already an aggregate (county × year): copied as returned.
+    for f in sorted((RAW / "hcd_apr_adu_county").glob("*.json")):
+        write(OUT / "hcd_apr_adu_county" / f.name, f.read_text(encoding="utf-8"))
+
+
+def gazetteer() -> None:
+    # National and tiny (~140 KB zipped): copied as published.
+    for f in sorted((RAW / "census_gazetteer_counties").glob("*.zip")):
+        dest = OUT / "census_gazetteer_counties" / f.name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(f.read_bytes())
+        print(f"{dest.relative_to(ROOT)}  {dest.stat().st_size:,} bytes")
+
+
+# Rough bounding boxes (lat/lon) of the demo states, for national point layers.
+DEMO_BOXES = {"42": (39.7, 42.3, -80.6, -74.6), "33": (42.6, 45.4, -72.6, -70.6), "44": (41.1, 42.1, -71.95, -71.1)}
+
+
+def rail_stops() -> None:
+    import json
+    inside = lambda a: any(lo_lat <= (a.get("stop_lat") or 0) <= hi_lat and lo_lon <= (a.get("stop_lon") or 0) <= hi_lon
+                           for lo_lat, hi_lat, lo_lon, hi_lon in DEMO_BOXES.values())
+    for f in sorted((RAW / "bts_ntm_rail_stops").glob("*.json")):
+        d = json.loads(f.read_text())
+        if f.name == "ntm_light_rail_routes.json":  # keep route lines of agencies with stops in the demo boxes
+            d["features"] = [x for x in d.get("features", []) if x["attributes"]["ntd_id"] in {"30019", "30022"}]
+        else:
+            d["features"] = [x for x in d.get("features", []) if inside(x["attributes"])]
+        write(OUT / "bts_ntm_rail_stops" / f.name, json.dumps(d, separators=(",", ":")))
+
+
+def tracts() -> None:
+    import zipfile
+    src = RAW / "census_tract_housing"
+    for z in sorted(src.glob("*_Gaz_tracts_national.zip")):
+        with zipfile.ZipFile(z) as zin:
+            name = next(n for n in zin.namelist() if n.endswith(".txt"))
+            lines = zin.read(name).decode("utf-8-sig").splitlines(keepends=True)
+        keep = lines[:1] + [ln for ln in lines[1:] if ln.split("\t")[1][:2] in DEMO_STATES]
+        dest = OUT / "census_tract_housing" / z.name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        with zipfile.ZipFile(dest, "w", zipfile.ZIP_DEFLATED) as zout:
+            zout.writestr(name, "".join(keep))
+        print(f"{dest.relative_to(ROOT)}  {dest.stat().st_size:,} bytes")
+    for f in sorted(src.glob("acsdt5y*-b25001.dat")):
+        with f.open(encoding="utf-8") as fh:
+            keep = [fh.readline()] + [ln for ln in fh if ln.startswith(tuple(f"1400000US{s}" for s in DEMO_STATES))]
+        write(OUT / "census_tract_housing" / f.name, "".join(keep))
+
+
 if __name__ == "__main__":
-    for step in (bps, acs, fhfa, h15, ntd):
+    for step in (bps, acs, fhfa, h15, ntd, bls, gazetteer, qcew, rail_stops, tracts, hcd):
         step()

@@ -39,7 +39,9 @@ def acquire(source: dict, adapter, raw_dir: Path, fixtures: bool) -> list[dict]:
     """Put the source's raw files in raw_dir; return one record per file."""
     raw_dir.mkdir(parents=True, exist_ok=True)
     records = []
-    for url, name in adapter.files(source):
+    requests = getattr(adapter, "requests", None)
+    planned = requests(source) if requests else [(url, name, None) for url, name in adapter.files(source)]
+    for url, name, body in planned:
         dest = raw_dir / name
         if fixtures:
             sample = SAMPLE_DIR / source["id"] / name
@@ -50,7 +52,7 @@ def acquire(source: dict, adapter, raw_dir: Path, fixtures: bool) -> list[dict]:
                             "bytes": dest.stat().st_size, "sha256": sha256_of(dest)})
         else:
             print(f"  fetching {url}", flush=True)
-            records.append(download(url, dest))
+            records.append(download(url, dest, post_json=body) | ({"request": body} if body else {}))
     if not records:
         raise FileNotFoundError(f"{source['id']}: no raw files acquired")
     return records
@@ -90,7 +92,16 @@ def run(data_dir: Path, fixtures: bool, only: set[str] | None = None) -> dict:
             "columns": table.columns,
             "output_sha256": sha256_of(out),
         })
-    (out_dir / "provenance.json").write_text(json.dumps(provenance, indent=2) + "\n")
+    prov_path = out_dir / "provenance.json"
+    if only and prov_path.exists():
+        # A partial run (--only) updates its own sources and keeps the others'
+        # records, so provenance always describes every table on disk.
+        previous = json.loads(prov_path.read_text())
+        kept = [x for x in previous.get("sources", []) if x["id"] not in only]
+        provenance["sources"] = sorted(kept + provenance["sources"], key=lambda x: x["id"])
+        if previous.get("mode") != provenance["mode"]:
+            provenance["mode"] = "mixed"
+    prov_path.write_text(json.dumps(provenance, indent=2) + "\n")
     return provenance
 
 

@@ -1,0 +1,450 @@
+/**
+ * Benchmark scenarios — ADU (scenario 1) and development-fee cut (scenario 5).
+ *
+ * What:   Homes each benchmark adds relative to current law, per county and
+ *         reported year, summed to the state draw by draw (paired with the
+ *         baseline: draw d uses baseline future d and parameter set d).
+ * Why:    CLAUDE.md §1c / §4.4. Definitions come from assumptions/benchmarks.yaml.
+ *
+ * ADU method (sibling scaling, CLAUDE.md §4.3 "Uptake from sibling evidence"):
+ *   California legalized ADUs statewide in 2017; once mature it permitted
+ *   r_CA ADUs per single-family detached home per year. A county's mature
+ *   rate is r_CA × P_county / P_CA, where P is the share of would-be ADUs
+ *   that pencil (proforma.ts) at that place's rents and costs. Eligible lots
+ *   are single-family detached homes (ACS B25024), the same base California's
+ *   rate is measured on. Uptake ramps up over `adu_ramp_years`; a share of
+ *   these ADUs would have been built anyway (`adu_substitution_share`).
+ *   Benchmark rules: one detached ADU of ≥ 600 sq ft, no parking required.
+ *
+ * Missing-middle method: sibling scaling from Portland's Residential
+ *   Infill Project (2–6 homes allowed on single-dwelling lots since 2021),
+ *   ANCHORED rather than absolute: Portland is assumed to sit at a share
+ *   `mm_share_penciling_portland` of lots where middle housing pays, and a
+ *   county's share is shifted from that anchor by how its prototype yield
+ *   compares with Portland's: P_c = 1 − Φ(Φ⁻¹(1 − P_anchor) − ln(YoC_c / YoC_Portland) / σ).
+ *   Rent and cost levels that are wrong in both places cancel; only the
+ *   comparison matters. (An absolute version put Portland so deep in the tail
+ *   that its observed building implied >100% uptake — see D-025.) The
+ *   prototype buys an existing house (ACS median value), replaces it with
+ *   `units` homes (net units − 1), and — under the benchmark — still provides
+ *   the parking current Pennsylvania rules require (Portland's needed none).
+ *
+ * Parking method: a cost change on baseline homes in 2+ unit buildings.
+ *   Repealing minimums saves the spaces developers would no longer build
+ *   (`parking_share_dropped`, from Buffalo and Seattle); the spaces they
+ *   build anyway — required × (1 − share dropped) — are reported.
+ *
+ * Fee method: baseline production scales with the share of projects that
+ *   pencil. Cutting fees lowers total development cost by a known ratio, which
+ *   shifts every project's yield up by the same factor; with log-normal yield
+ *   dispersion σ this moves P from P_before to
+ *   P_after = 1 − Φ(Φ⁻¹(1 − P_before) − ln(cost_before / cost_after) / σ).
+ *   Increment = baseline × (P_after / P_before − 1), phased in.
+ */
+
+import type { Draws } from "./params.ts";
+import { get } from "./params.ts";
+import { normalCdf, normalInv } from "./normal.ts";
+import { proForma, type Prototype } from "./proforma.ts";
+import { adoptionIncrement, ramp } from "./scenario.ts";
+import { range, type Range } from "./stats.ts";
+
+export interface CountyContext {
+  geoid: string;
+  name: string;
+  /** Single-family detached homes (ACS B25024_002). */
+  sfDetached: number;
+  /** Eligible single-family lots per draw (eligibility.ts); falls back to sfDetached. */
+  eligibleLotsDraws?: Float64Array;
+  /** Share of those lots zoned single-family-only, per draw (eligibility.ts zoningShare); default 1. */
+  sfOnlyShareDraws?: Float64Array;
+  /** Share of those lots of at least ~5,000 sq ft, per draw (eligibility.ts); used relative to the reference place. */
+  roomShareDraws?: Float64Array;
+  /** Share of added supply the local market absorbs within five years, per draw (demand.ts); default 1. */
+  absorptionDraws?: Float64Array;
+  /** Median gross rent, USD/month (ACS B25064). */
+  medianGrossRent: number;
+  /** County 1-unit permit valuation per home ÷ the reference (California) value (Census BPS). */
+  costScaler: number;
+  /** Permit valuation per home, all structure types (Census BPS), USD. */
+  valuationPerUnit: number;
+  /** Median home value (ACS B25077), USD. */
+  medianValue: number;
+  /** Permit valuation per home in 2+ unit buildings (Census BPS), USD. */
+  valuationMultiPerUnit: number;
+  /** Share of recent permitted homes in 2+ unit buildings (Census BPS). */
+  shareMultiUnit: number;
+  /** Renter-occupied share of occupied single-family detached homes (ACS B25032); used by state ADU laws that allow owner-occupancy rules. */
+  renterShareDetached?: number;
+}
+
+/**
+ * A state's ADU law already in force (D-052). Where a state already allows a
+ * detached ADU by right, the benchmark adds only what that law still lets
+ * towns require; the scenario reports that increment, and what the current
+ * law produces on its own as context. Per-draw values.
+ */
+export interface AduCurrentLaw {
+  label: string;
+  /** Share of lots in towns that require the owner to live on site. */
+  ownerOccupancyShare: Float64Array;
+  /** Share of renter-occupied lots, in those towns, where the rule stops an ADU being built. */
+  ownerRuleBlocks: Float64Array;
+  /** Share of lots in towns that require one parking space for the ADU. */
+  parkingShare: Float64Array;
+  /** Cost of one surface parking space for an ADU, USD. */
+  parkingSpaceCost: Float64Array;
+}
+
+export interface ReferenceContext {
+  name: string;
+  medianGrossRent: number;
+  /** Cost scaler on the same basis as CountyContext.costScaler (default 1). */
+  costScaler?: number;
+  /** Median home value, USD (needed when the prototype buys land). */
+  medianValue?: number;
+  /**
+   * Share of the reference place's single-family lots with room (~5,000 sq ft+),
+   * from the same validated model. A county's eligible lots scale by its room
+   * share relative to this, so the borrowed rate stays like-for-like.
+   */
+  roomShare?: number;
+}
+
+/** Eligible lots for draw d: lots × (room share ÷ reference room share), when both are known. */
+function lotsWithRoom(c: CountyContext, ref: ReferenceContext, d: number): number {
+  const lots = c.eligibleLotsDraws?.[d] ?? c.sfDetached;
+  const room = c.roomShareDraws?.[d];
+  return room !== undefined && ref.roomShare ? lots * (room / ref.roomShare) : lots;
+}
+
+export interface ScenarioResult {
+  scenario: string;
+  years: number[];
+  counties: { geoid: string; name: string; byYear: Range[]; total: Range }[];
+  state: { byYear: Range[]; total: Range };
+  stateTotalDraws: Float64Array;
+  /** Diagnostics: e.g. how often a bound was hit. */
+  notes: string[];
+}
+
+export function summarize(
+  scenario: string,
+  years: number[],
+  counties: { geoid: string; name: string }[],
+  countyYear: Float64Array[][],
+  draws: number,
+  notes: string[] = [],
+): ScenarioResult {
+  const H = years.length;
+  const stateYear = Array.from({ length: H }, () => new Float64Array(draws));
+  const out = counties.map((c, i) => {
+    const total = new Float64Array(draws);
+    for (let h = 0; h < H; h++) {
+      const yd = countyYear[i]![h]!;
+      for (let d = 0; d < draws; d++) {
+        total[d]! += yd[d]!;
+        stateYear[h]![d]! += yd[d]!;
+      }
+    }
+    return { geoid: c.geoid, name: c.name, byYear: countyYear[i]!.map(range), total: range(total) };
+  });
+  const stateTotalDraws = new Float64Array(draws);
+  for (let h = 0; h < H; h++) for (let d = 0; d < draws; d++) stateTotalDraws[d]! += stateYear[h]![d]!;
+  return { scenario, years, counties: out, state: { byYear: stateYear.map(range), total: range(stateTotalDraws) }, stateTotalDraws, notes };
+}
+
+/** ADU prototype per the benchmark: one detached unit, no parking, owner's lot. */
+export function aduPrototype(minSqft: number): Prototype {
+  return { id: "adu_detached", unitsPerProject: 1, netNewUnits: 1, sqftPerUnit: minSqft, parkingSpaces: 0, needsLand: false, investor: "small_local" };
+}
+
+export function runAduBenchmark(args: {
+  counties: CountyContext[];
+  reference: ReferenceContext;
+  treasury10y: number;
+  years: number[];
+  draws: number;
+  params: Draws;
+  minSqft: number;
+  currentLaw?: AduCurrentLaw;
+}): ScenarioResult & { currentLawAlone?: Range } {
+  const { counties, reference, treasury10y, years, draws: D, params, currentLaw: law } = args;
+  const proto = aduPrototype(args.minSqft);
+  const rate = get(params, "adu_ca_mature_rate_per_1000");
+  const rampY = get(params, "adu_ramp_years");
+  const subst = get(params, "adu_substitution_share");
+  const costRef = get(params, "adu_all_in_cost_per_sqft_ca");
+  const rentRatio = get(params, "adu_rent_to_median_ratio");
+  const opex = get(params, "opex_vacancy_share");
+  const premium = get(params, "risk_premium_small_builder");
+  const cSpread = get(params, "construction_rate_spread");
+  const months = get(params, "adu_construction_months");
+  const sigma = get(params, "yield_dispersion");
+
+  const pencil = (d: number, rent: number, scaler: number, parkingCost = 0) =>
+    proForma(
+      parkingCost > 0 ? { ...proto, parkingSpaces: 1 } : proto,
+      { rentPerUnitMonthly: rent * rentRatio[d]!, hardCostPerSqft: costRef[d]! * scaler, landCostPerProject: 0 },
+      // Survey costs are all-in (design, permits, construction), so no separate soft costs or fees.
+      { softCostShare: 0, feesPerUnit: 0, costPerParkingSpace: parkingCost, opexAndVacancyShare: opex[d]! },
+      { treasury10y, riskPremium: premium[d]!, constructionRate: treasury10y + cSpread[d]!, constructionMonths: months[d]!, yieldDispersion: sigma[d]! },
+    ).pPencil;
+
+  const pRef = new Float64Array(D);
+  for (let d = 0; d < D; d++) pRef[d] = pencil(d, reference.medianGrossRent, 1);
+
+  let capped = 0;
+  const lawAlone = new Float64Array(D);
+  const countyYear = counties.map((c) => {
+    const yd = years.map(() => new Float64Array(D));
+    for (let d = 0; d < D; d++) {
+      // Share of benchmark output the current law already produces: owner-occupancy
+      // rules block some renter-occupied lots; a parking space raises the cost.
+      let lawShare = 0;
+      if (law) {
+        const p0 = pencil(d, c.medianGrossRent, c.costScaler);
+        const pPark = pencil(d, c.medianGrossRent, c.costScaler, law.parkingSpaceCost[d]!);
+        const parking = p0 > 0 ? 1 - law.parkingShare[d]! * (1 - pPark / p0) : 1;
+        const owner = 1 - law.ownerOccupancyShare[d]! * (c.renterShareDetached ?? 0) * law.ownerRuleBlocks[d]!;
+        lawShare = parking * owner;
+      }
+      const r = rate[d]! / 1000;
+      // Uptake among penciling lots implied by California's observed rate.
+      let uptake = pRef[d]! > 0 ? r / pRef[d]! : 0;
+      if (uptake > 1) {
+        uptake = 1;
+        capped++;
+      }
+      const inc = adoptionIncrement(
+        {
+          eligibleLots: lotsWithRoom(c, reference, d),
+          pPencil: pencil(d, c.medianGrossRent, c.costScaler),
+          matureAnnualUptake: uptake,
+          rampYears: rampY[d]!,
+          demandAbsorption: c.absorptionDraws?.[d] ?? 1,
+          capacityLimiter: 1,
+          substitutionShare: subst[d]!,
+          netNewUnits: proto.netNewUnits,
+        },
+        years.length,
+      );
+      for (let h = 0; h < years.length; h++) {
+        lawAlone[d]! += inc[h]! * lawShare;
+        yd[h]![d] = inc[h]! * (1 - lawShare);
+      }
+    }
+    return yd;
+  });
+  const notes = capped ? [`uptake capped at 100% in ${capped} county-draws`] : [];
+  if (!law) return summarize("adu_benchmark", years, counties, countyYear, D, notes);
+  const alone = range(lawAlone);
+  notes.push(`${law.label}: increment over current law only; current law alone ≈ ${Math.round(alone.p50).toLocaleString("en-US")} ADUs over five years (not added to the baseline)`);
+  return { ...summarize("adu_benchmark", years, counties, countyYear, D, notes), currentLawAlone: alone };
+}
+
+/**
+ * Shift a share-that-pencils by a proportional change in yield: a cost ratio
+ * before/after, or a yield ratio place/reference (the same thing for yields),
+ * keeping the log-normal spread of project yields (see header).
+ */
+export function pencilAfterCostRatio(pBefore: number, costBeforeOverAfter: number, sigma: number): number {
+  if (pBefore <= 0) return 0;
+  if (pBefore >= 1) return 1;
+  // Exact when nothing changes (avoids round-trip error of the Φ / Φ⁻¹ approximations).
+  if (costBeforeOverAfter === 1) return pBefore;
+  return 1 - normalCdf(normalInv(1 - pBefore) - Math.log(costBeforeOverAfter) / sigma);
+}
+
+export function runFeeBenchmark(args: {
+  counties: CountyContext[];
+  /** Baseline draws [county][year][draw], same county order. */
+  baselineCountyYear: Float64Array[][];
+  years: number[];
+  draws: number;
+  params: Draws;
+  /** Fees per home before the cut: one figure (the benchmark's $50,000), or per county per draw (documented local fees, D-054). */
+  feeBeforePerUnit: number | Float64Array[];
+  cutShare: number;
+  scenario?: string;
+}): ScenarioResult {
+  const { counties, baselineCountyYear, years, draws: D, params } = args;
+  const soft = get(params, "soft_cost_share");
+  const land = get(params, "land_share_of_cost");
+  const pBefore = get(params, "share_penciling_now");
+  const rampY = get(params, "fee_response_ramp_years");
+  const sigma = get(params, "yield_dispersion");
+
+  const countyYear = counties.map((c, i) => {
+    const yd = years.map(() => new Float64Array(D));
+    for (let d = 0; d < D; d++) {
+      // Total development cost per home: structure × (1 + soft) + fees, grossed up for land.
+      const fee = typeof args.feeBeforePerUnit === "number" ? args.feeBeforePerUnit : args.feeBeforePerUnit[i]![d]!;
+      const before = (c.valuationPerUnit * (1 + soft[d]!) + fee) / (1 - land[d]!);
+      const after = before - fee * args.cutShare;
+      const pAfter = pencilAfterCostRatio(pBefore[d]!, before / after, sigma[d]!);
+      const uplift = pAfter / pBefore[d]! - 1;
+      for (let h = 0; h < years.length; h++) {
+        yd[h]![d] = baselineCountyYear[i]![h]![d]! * uplift * ramp(h + 1, rampY[d]!) * (c.absorptionDraws?.[d] ?? 1);
+      }
+    }
+    return yd;
+  });
+  return summarize(args.scenario ?? "fee_benchmark", years, counties, countyYear, D);
+}
+
+export function runMissingMiddleBenchmark(args: {
+  counties: CountyContext[];
+  reference: ReferenceContext;
+  treasury10y: number;
+  years: number[];
+  draws: number;
+  params: Draws;
+  minUnits: number;
+  maxUnits: number;
+}): ScenarioResult {
+  const { counties, reference, treasury10y, years, draws: D, params } = args;
+  const rate = get(params, "mm_portland_rate_per_1000");
+  const units = get(params, "mm_units_per_project");
+  const rampY = get(params, "mm_ramp_years");
+  const subst = get(params, "mm_substitution_share");
+  const hard = get(params, "mm_hard_cost_per_unit_portland");
+  const rentRatio = get(params, "mm_rent_to_median_ratio");
+  const landFactor = get(params, "mm_land_to_median_value");
+  const reqSpaces = get(params, "parking_spaces_required_per_unit");
+  const spaceCost = get(params, "parking_cost_per_space");
+  const feesPa = get(params, "fees_per_unit_pa_now");
+  const feesRef = get(params, "fees_per_unit_portland");
+  const months = get(params, "mm_construction_months");
+  const soft = get(params, "soft_cost_share");
+  const opex = get(params, "opex_vacancy_share");
+  const premium = get(params, "risk_premium_small_builder");
+  const cSpread = get(params, "construction_rate_spread");
+  const sigma = get(params, "yield_dispersion");
+  const refScaler = reference.costScaler ?? 1;
+  if (!(reference.medianValue! > 0)) throw new Error("missing-middle reference needs a median home value");
+
+  const anchor = get(params, "mm_share_penciling_portland");
+  const yieldOf = (d: number, rent: number, scaler: number, value: number, parkingPerUnit: number, fees: number) => {
+    const u = Math.min(args.maxUnits, Math.max(args.minUnits, Math.round(units[d]!)));
+    return proForma(
+      { id: "middle", unitsPerProject: u, netNewUnits: u - 1, sqftPerUnit: 0, parkingSpaces: Math.round(parkingPerUnit * u), needsLand: true, investor: "small_local" },
+      { rentPerUnitMonthly: rent * rentRatio[d]!, hardCostPerSqft: 0, hardCostPerUnit: hard[d]! * scaler, landCostPerProject: value * landFactor[d]! },
+      { softCostShare: soft[d]!, feesPerUnit: fees, costPerParkingSpace: spaceCost[d]!, opexAndVacancyShare: opex[d]! },
+      { treasury10y, riskPremium: premium[d]!, constructionRate: treasury10y + cSpread[d]!, constructionMonths: months[d]!, yieldDispersion: sigma[d]! },
+    ).yieldOnCost;
+  };
+
+  const yRef = new Float64Array(D);
+  for (let d = 0; d < D; d++) yRef[d] = yieldOf(d, reference.medianGrossRent, 1, reference.medianValue!, 0, feesRef[d]!);
+
+  const countyYear = counties.map((c) => {
+    const yd = years.map(() => new Float64Array(D));
+    for (let d = 0; d < D; d++) {
+      const u = Math.min(args.maxUnits, Math.max(args.minUnits, Math.round(units[d]!)));
+      // Portland's rate counts homes; projects per lot = homes per lot ÷ homes per project.
+      const uptake = Math.min(1, rate[d]! / 1000 / u / anchor[d]!);
+      const yC = c.medianValue > 0 ? yieldOf(d, c.medianGrossRent, c.costScaler / refScaler, c.medianValue, reqSpaces[d]!, feesPa[d]!) : 0;
+      const pCounty = yC > 0 && yRef[d]! > 0 ? pencilAfterCostRatio(anchor[d]!, yC / yRef[d]!, sigma[d]!) : 0;
+      const inc = adoptionIncrement({
+        // Missing middle targets lots now restricted to one home: Portland's rate
+        // is per single-dwelling-zoned lot, so the base is lots in single-family-only zones.
+        eligibleLots: lotsWithRoom(c, reference, d) * (c.sfOnlyShareDraws?.[d] ?? 1), pPencil: pCounty, matureAnnualUptake: uptake, rampYears: rampY[d]!,
+        demandAbsorption: c.absorptionDraws?.[d] ?? 1, capacityLimiter: 1, substitutionShare: subst[d]!, netNewUnits: u - 1,
+      }, years.length);
+      for (let h = 0; h < years.length; h++) yd[h]![d] = inc[h]!;
+    }
+    return yd;
+  });
+  return summarize("missing_middle_benchmark", years, counties, countyYear, D);
+}
+
+export function runParkingBenchmark(args: {
+  counties: CountyContext[];
+  baselineCountyYear: Float64Array[][];
+  years: number[];
+  draws: number;
+  params: Draws;
+}): ScenarioResult & { spacesBuiltAnywayPerUnit: Range; spacesRequiredPerUnit: Range } {
+  const { counties, baselineCountyYear, years, draws: D, params } = args;
+  const soft = get(params, "soft_cost_share");
+  const land = get(params, "land_share_of_cost");
+  const pBefore = get(params, "share_penciling_now");
+  const rampY = get(params, "parking_response_ramp_years");
+  const sigma = get(params, "yield_dispersion");
+  const req = get(params, "parking_spaces_required_per_unit");
+  const spaceCost = get(params, "parking_cost_per_space");
+  const dropped = get(params, "parking_share_dropped");
+  const fees = get(params, "fees_per_unit_pa_now");
+
+  const countyYear = counties.map((c, i) => {
+    const yd = years.map(() => new Float64Array(D));
+    for (let d = 0; d < D; d++) {
+      // Permit valuation already includes the parking built with the structure;
+      // the parking part is capped at half the valuation as a sanity bound.
+      const parkingCost = Math.min(req[d]! * spaceCost[d]!, 0.5 * c.valuationMultiPerUnit);
+      const before = (c.valuationMultiPerUnit * (1 + soft[d]!) + fees[d]!) / (1 - land[d]!);
+      const saving = parkingCost * dropped[d]! * (1 + soft[d]!);
+      const pAfter = pencilAfterCostRatio(pBefore[d]!, before / (before - saving), sigma[d]!);
+      const uplift = pAfter / pBefore[d]! - 1;
+      for (let h = 0; h < years.length; h++) {
+        yd[h]![d] = baselineCountyYear[i]![h]![d]! * c.shareMultiUnit * uplift * ramp(h + 1, rampY[d]!) * (c.absorptionDraws?.[d] ?? 1);
+      }
+    }
+    return yd;
+  });
+  const built = new Float64Array(D).map((_, d) => req[d]! * (1 - dropped[d]!));
+  return {
+    ...summarize("parking_benchmark", years, counties, countyYear, D),
+    spacesBuiltAnywayPerUnit: range(built),
+    spacesRequiredPerUnit: range(req),
+  };
+}
+
+/**
+ * TOD benchmark (scenario 3): higher allowed height/density within a radius of
+ * major transit stops (rail, D-050). The best causal evidence is Auckland's
+ * 2016 upzoning (+5.1% of the dwelling stock over six years, ~3.3% in five,
+ * near zero in year 1), while Los Angeles's TOC incentives raised proposed
+ * but not permitted units — so the five-year rate runs from 0 to 5% of the
+ * station-area stock, phased in on Auckland's ramp, times local demand
+ * absorption, times a market-strength factor (D-053): the evidence comes from
+ * strong markets, so a county keeps the full rate only where mid-rise yields
+ * match a strong-market anchor; weaker markets get the share of anchor
+ * projects that would still pencil there (yield ratio = rent ratio ÷ cost
+ * ratio, shifted through the spread of project returns σ), capped at 1.
+ */
+export function runTodBenchmark(args: {
+  counties: CountyContext[];
+  /** Housing units within the radius of a rail stop, per county (same order as counties). */
+  stationAreaHomes: number[];
+  years: number[];
+  draws: number;
+  params: Draws;
+  /** Strong-market anchor for the market-strength factor; omitted = no adjustment. */
+  anchor?: { medianGrossRent: number; costScaler: number };
+}): ScenarioResult & { marketFactor: Range[] } {
+  const { counties, stationAreaHomes, years, draws: D, params, anchor } = args;
+  const rate = get(params, "tod_five_year_share_of_stock");
+  const pAnchor = anchor ? get(params, "tod_anchor_pencil_share") : undefined;
+  const sigma = get(params, "yield_dispersion");
+  // Auckland's yearly effects (per local area): −25, 49, 132, 174, 215 in years 1–5;
+  // the negative first year is read as zero, and the shares are normalized.
+  const raw = [0, 49, 132, 174, 215];
+  const ramp = raw.map((x) => x / raw.reduce((a, b) => a + b, 0));
+  const factors = counties.map(() => new Float64Array(D).fill(1));
+  const countyYear = counties.map((c, i) => {
+    const yd = years.map(() => new Float64Array(D));
+    for (let d = 0; d < D; d++) {
+      if (anchor && pAnchor && c.medianGrossRent > 0) {
+        const yieldRatio = (c.medianGrossRent / anchor.medianGrossRent) / (c.costScaler / anchor.costScaler);
+        const pa = pAnchor[d]!;
+        factors[i]![d] = Math.min(1, pencilAfterCostRatio(pa, yieldRatio, sigma[d]!) / pa);
+      }
+      const total = stationAreaHomes[i]! * rate[d]! * (c.absorptionDraws?.[d] ?? 1) * factors[i]![d]!;
+      for (let h = 0; h < years.length; h++) yd[h]![d] = total * (ramp[h] ?? ramp[ramp.length - 1]!);
+    }
+    return yd;
+  });
+  return { ...summarize("tod_benchmark", years, counties, countyYear, D), marketFactor: factors.map(range) };
+}

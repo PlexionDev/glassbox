@@ -1,0 +1,121 @@
+{
+ "method": "leave-one-out within each state: each sibling's single-family-only share predicted by the median of the other siblings in the same state",
+ "by_state": {
+  "NH": {
+   "n": 3,
+   "sibling_median": 0.794,
+   "sibling_min": 0.0,
+   "sibling_max": 0.947,
+   "typical_abs_error": 0.55,
+   "worst_abs_error": 0.871,
+   "counties": [
+    {
+     "geoid": "33005",
+     "county": "Keene",
+     "actual": 0.947,
+     "predicted_from_others": 0.397,
+     "error": 0.55,
+     "confidence": "high"
+    },
+    {
+     "geoid": "33011",
+     "county": "Peterborough",
+     "actual": 0.0,
+     "predicted_from_others": 0.871,
+     "error": -0.871,
+     "confidence": "high"
+    },
+    {
+     "geoid": "33017",
+     "county": "Somersworth",
+     "actual": 0.794,
+     "predicted_from_others": 0.473,
+     "error": 0.321,
+     "confidence": "medium"
+    }
+   ]
+  },
+  "PA": {
+   "n": 9,
+   "sibling_median": 0.739,
+   "sibling_min": 0.537,
+   "sibling_max": 0.838,
+   "typical_abs_error": 0.036,
+   "worst_abs_error": 0.211,
+   "counties": [
+    {
+     "geoid": "42017",
+     "county": "Bucks County",
+     "actual": 0.838,
+     "predicted_from_others": 0.734,
+     "error": 0.104,
+     "confidence": "low"
+    },
+    {
+     "geoid": "42091",
+     "county": "Montgomery County",
+     "actual": 0.785,
+     "predicted_from_others": 0.734,
+     "error": 0.051,
+     "confidence": "low"
+    },
+    {
+     "geoid": "42045",
+     "county": "Delaware County",
+     "actual": 0.73,
+     "predicted_from_others": 0.748,
+     "error": -0.018,
+     "confidence": "low"
+    },
+    {
+     "geoid": "42027",
+     "county": "Centre County",
+     "actual": 0.758,
+     "predicted_from_others": 0.734,
+     "error": 0.024,
+     "confidence": "medium-low"
+    },
+    {
+     "geoid": "42001",
+     "county": "Adams County",
+     "actual": 0.712,
+     "predicted_from_others": 0.748,
+     "error": -0.036,
+     "confidence": "medium-low"
+    },
+    {
+     "geoid": "42025",
+     "county": "Carbon County",
+     "actual": 0.828,
+     "predicted_from_others": 0.734,
+     "error": 0.094,
+     "confidence": "low"
+    },
+    {
+     "geoid": "42109",
+     "county": "Snyder County",
+     "actual": 0.537,
+     "predicted_from_others": 0.748,
+     "error": -0.211,
+     "confidence": "low"
+    },
+    {
+     "geoid": "42119",
+     "county": "Union County",
+     "actual": 0.739,
+     "predicted_from_others": 0.744,
+     "error": -0.005,
+     "confidence": "low"
+    },
+    {
+     "geoid": "42101",
+     "county": "Philadelphia County",
+     "actual": 0.713,
+     "predicted_from_others": 0.748,
+     "error": -0.035,
+     "confidence": "high"
+    }
+   ]
+  }
+ }
+}

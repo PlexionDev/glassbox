@@ -1,8 +1,8 @@
 # PERMIT — Policy Evaluation and Residential Market Impact Tool
 
-An independent, open-source model of state housing legislation. PERMIT estimates how many homes a reform is likely to add over five years — as a range with odds, never a single number — explains why, states what it cannot tell you, and checks its method against reforms that already happened. Pennsylvania is the showcase state; the method runs for any state on national data.
+**A glass-box model of housing legislation.** PERMIT estimates how many homes a reform is likely to add over five years — as a range with odds, never a single number — shows the calculation behind every number, lets you see and change every assumption, and is being tested against reforms that already happened. Independent and open source; every result is traceable to its sources and reproducible with one command. Pennsylvania is the showcase state; the method runs for any state on national data.
 
-> **Status: Phase 1 (Foundation) of 8.** The data pipeline (five federal sources) and a first Pennsylvania baseline forecast with ranges are in place. Policy scenarios, the validation harness and the interactive app follow — see the phased plan in [CLAUDE.md](CLAUDE.md) §8.
+> **Status: Phase 2 (Core model) of 8.** The data pipeline (five federal sources), a Pennsylvania baseline forecast with ranges, four benchmark scenarios (ADUs, missing middle, parking, development fees) with a sensitivity panel are in place for Pennsylvania and New Hampshire; the baseline includes mean reversion and interest-rate and cost conditions. The remaining scenarios, the validation harness and the interactive app follow — see the phased plan in [CLAUDE.md](CLAUDE.md) §8.
 
 ## What this tool does
 
@@ -18,7 +18,7 @@ Every command works from a clean checkout. No API keys or accounts are needed.
 | ----- | ------- | ----- |
 | Setup | `make setup` | Installs pinned Python (via `uv`) and Node (`npm ci`) dependencies; installs the git hooks |
 | Data  | `make data` | Downloads every dataset from its authoritative source into `data/` (not committed). `make data FIXTURES=1` uses the small offline extracts in `data/sample/` instead |
-| Run   | `make app` | Runs the tool. For now: prints the Pennsylvania baseline and writes `outputs/baseline_42.json` (`node cli/baseline.ts --state 44` for another state). The web app arrives in the Experience phase |
+| Run   | `make app` | Runs the tool. For now: prints the Pennsylvania baseline plus the ADU and fee benchmarks and writes `outputs/run_42.json` (`node cli/run.ts --state 33` for New Hampshire, or any state's FIPS code). The web app arrives in the Experience phase |
 | Test  | `make test` | Python and TypeScript suites, with network access disabled |
 | All   | `make all` | `setup` + `data` + `test` + `app` (`make all FIXTURES=1` for a fully offline run) |
 | Rules | `make rules-check` | The Rules Gate: secrets, licenses, data, PII, provenance (see [RULES-GATE.md](RULES-GATE.md)) |

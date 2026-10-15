@@ -5,11 +5,16 @@ Why:    Every source is fetched from its authoritative URL (Rules Gate R7);
         checksums let anyone confirm they got the same bytes (provenance).
 Method: identifies itself, waits >= 1 s between requests to the same host,
         retries 429/5xx with back-off. Standard library only; no API keys.
+        If PERMIT_CONTACT_EMAIL is set (e.g. in a local .env), it is added to
+        the User-Agent, as some publishers ask; it is optional and never
+        hard-coded. POST with a JSON body is supported for keyless APIs.
 """
 
 from __future__ import annotations
 
 import hashlib
+import json
+import os
 import time
 import urllib.error
 import urllib.request
@@ -17,6 +22,13 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 USER_AGENT = "PERMIT-pipeline/0.1 (open-source housing policy model; +https://github.com/PlexionDev/permit)"
+
+
+def user_agent() -> str:
+    contact = os.environ.get("PERMIT_CONTACT_EMAIL", "").strip()
+    return f"{USER_AGENT[:-1]}; {contact})" if contact else USER_AGENT
+
+
 MIN_INTERVAL_S = 1.0
 _last_request: dict[str, float] = {}
 
@@ -29,8 +41,8 @@ def sha256_of(path: Path) -> str:
     return h.hexdigest()
 
 
-def download(url: str, dest: Path, retries: int = 4, timeout_s: int = 120) -> dict:
-    """Download `url` to `dest`. Returns {"url", "bytes", "sha256"}."""
+def download(url: str, dest: Path, retries: int = 4, timeout_s: int = 120, post_json: dict | None = None) -> dict:
+    """Download `url` to `dest` (POSTing `post_json` if given). Returns {"url", "bytes", "sha256"}."""
     host = urlparse(url).netloc
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_suffix(dest.suffix + ".part")
@@ -39,7 +51,12 @@ def download(url: str, dest: Path, retries: int = 4, timeout_s: int = 120) -> di
         if wait > 0:
             time.sleep(wait)
         _last_request[host] = time.monotonic()
-        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+        headers = {"User-Agent": user_agent()}
+        body = None
+        if post_json is not None:
+            headers["Content-Type"] = "application/json"
+            body = json.dumps(post_json).encode()
+        req = urllib.request.Request(url, data=body, headers=headers)
         try:
             with urllib.request.urlopen(req, timeout=timeout_s) as resp, tmp.open("wb") as out:
                 while chunk := resp.read(1 << 20):
