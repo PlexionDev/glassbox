@@ -49,7 +49,8 @@ async function main(): Promise<void> {
     "acs5_housing", ["geoid", "units_1_detached", "median_gross_rent_usd", "housing_units", "built_1939_earlier", "year_built_total"])).map((r) => [r.geoid, r]));
   const land = new Map((await read<{ geoid: string; land_sqmi: number }>("county_land_area", ["geoid", "land_sqmi"])).map((r) => [r.geoid, r.land_sqmi]));
   // Lot room (D-046, validated model): ADUs need a lot with room, as in the scenario itself.
-  const roomCoef = (JSON.parse(readFileSync("validation/eligible_lots_validation.json", "utf8")) as { lot_room: { coefficients: number[] } }).lot_room.coefficients as [number, number, number];
+  const roomCoef = (JSON.parse(readFileSync("validation/eligible_lots_validation.json", "utf8")) as { lot_room: { coefficients: number[] } }).lot_room.coefficients;
+  const roomCoef3 = [...roomCoef, 0, 0].slice(0, 3) as [number, number, number];
   const USE_ROOM = process.env.GLASSBOX_SIGMA_EXPOSURE === "room"; // tested and rejected (D-057 uptake iteration 1)
   const BY_CLASS = process.env.GLASSBOX_SIGMA_LEVEL === "class"; // uptake level per county type: tested (D-057 uptake iteration 2), not adopted pending review
   const densityClass = (geoid: string) => {
@@ -76,7 +77,7 @@ async function main(): Promise<void> {
   type Obs = { county: string; year: number; permits: number; sfd: number; rent: number; scaler: number; cls: string };
   const roomOf = (geoid: string) => {
     const a = acs.get(geoid)!, l = land.get(geoid) ?? 0;
-    return a.housing_units && l > 0 && a.year_built_total ? roomShareCentral(a.housing_units / l, (a.built_1939_earlier ?? 0) / a.year_built_total, roomCoef) : 1;
+    return a.housing_units && l > 0 && a.year_built_total ? roomShareCentral(a.housing_units / l, (a.built_1939_earlier ?? 0) / a.year_built_total, roomCoef3) : 1;
   };
   const all: Obs[] = [];
   for (const r of adu) {
@@ -98,8 +99,8 @@ async function main(): Promise<void> {
 
   // Poisson negative log-likelihood with the level A profiled out (closed form).
   // Uptake level A, profiled out in closed form — one per county type when BY_CLASS.
-  const levels = (obs: Obs[], sigma: number) => {
-    const key = (o: Obs) => (BY_CLASS ? o.cls : "all");
+  const levels = (obs: Obs[], sigma: number, byClass = BY_CLASS) => {
+    const key = (o: Obs) => (byClass ? o.cls : "all");
     const num = new Map<string, number>(), den = new Map<string, number>();
     for (const o of obs) {
       num.set(key(o), (num.get(key(o)) ?? 0) + o.permits);
@@ -130,8 +131,9 @@ async function main(): Promise<void> {
   // Hide-one-county test (D-057): refit σ and the level A without each tuning county, then estimate its permits.
   const hideOne = counties.map((cn) => {
     const rest = tuning.filter((o) => o.county !== cn);
+    // The adopted method (D-051, D-057): σ from the single-level fit, uptake level per county type.
     const sig = best(rest);
-    const A = levels(rest, sig);
+    const A = levels(rest, sig, true);
     const own = tuning.filter((o) => o.county === cn);
     const actual = own.reduce((s, o) => s + o.permits, 0);
     const estimated = own.reduce((s, o) => s + A(o) * pencil(o, sig) * o.sfd, 0);
@@ -157,8 +159,8 @@ async function main(): Promise<void> {
     sigma_bootstrap_p75: Number(q(0.75).toFixed(2)),
     profile,
     hide_one_county: {
-      method: "refit σ and A without the county, estimate its 2022–2023 ADU permits; error = log((actual + 0.5) / (estimated + 0.5)) (D-057)",
-      level_by_county_type: BY_CLASS,
+      method: "refit σ and the per-type levels without the county, estimate its 2022–2023 ADU permits; error = log((actual + 0.5) / (estimated + 0.5)) (D-057)",
+      method_tested: "σ from the single-level fit without the county; uptake level per county type (rural / suburban / urban) without the county — the method the ADU scenario uses",
       typical_abs_log_error: absErr[Math.floor(absErr.length / 2)],
       by_class: Object.fromEntries([...Map.groupBy(hideOne, (h) => h.class)].map(([k, hs]) => {
         const a = hs.map((h) => h.log_error).sort((x, y) => x - y);

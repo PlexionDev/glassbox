@@ -175,27 +175,27 @@
   }
  ],
  "hide_one_county": {
-  "method": "refit σ and A without the county, estimate its 2022–2023 ADU permits; error = log((actual + 0.5) / (estimated + 0.5)) (D-057)",
-  "level_by_county_type": false,
-  "typical_abs_log_error": 1.092,
+  "method": "refit σ and the per-type levels without the county, estimate its 2022–2023 ADU permits; error = log((actual + 0.5) / (estimated + 0.5)) (D-057)",
+  "method_tested": "σ from the single-level fit without the county; uptake level per county type (rural / suburban / urban) without the county — the method the ADU scenario uses",
+  "typical_abs_log_error": 0.864,
   "by_class": {
    "urban": {
     "n": 3,
-    "median_log_error": 0.949,
-    "typical_abs": 0.949
+    "median_log_error": 0.573,
+    "typical_abs": 0.767
    },
    "rural": {
     "n": 22,
-    "median_log_error": -1.245,
-    "typical_abs": 1.375
+    "median_log_error": -0.959,
+    "typical_abs": 1.117
    },
    "suburban": {
     "n": 9,
-    "median_log_error": -0.96,
-    "typical_abs": 1.021
+    "median_log_error": -0.464,
+    "typical_abs": 0.591
    }
   },
-  "p90_abs_log_error": 2.172,
+  "p90_abs_log_error": 1.971,
   "sigma_range_without_one": [
    0.41,
    1.2
@@ -206,272 +206,272 @@
     "class": "urban",
     "sigma_without": 0.55,
     "actual": 1858,
-    "estimated": 3005,
-    "log_error": -0.481
+    "estimated": 4766,
+    "log_error": -0.942
    },
    {
     "county": "Amador",
     "class": "rural",
     "sigma_without": 0.57,
     "actual": 17,
-    "estimated": 92,
-    "log_error": -1.661
+    "estimated": 70,
+    "log_error": -1.389
    },
    {
     "county": "Butte",
     "class": "rural",
     "sigma_without": 0.57,
     "actual": 139,
-    "estimated": 435,
-    "log_error": -1.138
+    "estimated": 347,
+    "log_error": -0.913
    },
    {
     "county": "Calaveras",
     "class": "rural",
     "sigma_without": 0.58,
     "actual": 22,
-    "estimated": 94,
-    "log_error": -1.436
+    "estimated": 71,
+    "log_error": -1.155
    },
    {
     "county": "Colusa",
     "class": "rural",
     "sigma_without": 0.57,
     "actual": 4,
-    "estimated": 18,
-    "log_error": -1.396
+    "estimated": 13,
+    "log_error": -1.117
    },
    {
     "county": "Contra Costa",
     "class": "suburban",
     "sigma_without": 0.52,
     "actual": 1039,
-    "estimated": 2886,
-    "log_error": -1.021
+    "estimated": 1786,
+    "log_error": -0.542
    },
    {
     "county": "Del Norte",
     "class": "rural",
     "sigma_without": 0.57,
     "actual": 27,
-    "estimated": 21,
-    "log_error": 0.249
+    "estimated": 16,
+    "log_error": 0.536
    },
    {
     "county": "El Dorado",
     "class": "rural",
     "sigma_without": 0.58,
     "actual": 163,
-    "estimated": 224,
-    "log_error": -0.317
+    "estimated": 166,
+    "log_error": -0.019
    },
    {
     "county": "Humboldt",
     "class": "rural",
     "sigma_without": 0.57,
     "actual": 147,
-    "estimated": 337,
-    "log_error": -0.829
+    "estimated": 261,
+    "log_error": -0.574
    },
    {
     "county": "Kings",
     "class": "rural",
     "sigma_without": 0.59,
     "actual": 14,
-    "estimated": 127,
-    "log_error": -2.172
+    "estimated": 96,
+    "log_error": -1.895
    },
    {
     "county": "Lassen",
     "class": "rural",
     "sigma_without": 0.57,
     "actual": 3,
-    "estimated": 10,
-    "log_error": -1.139
+    "estimated": 8,
+    "log_error": -0.864
    },
    {
     "county": "Los Angeles",
     "class": "urban",
     "sigma_without": 1.2,
     "actual": 24182,
-    "estimated": 8799,
-    "log_error": 1.011
+    "estimated": 11234,
+    "log_error": 0.767
    },
    {
     "county": "Mariposa",
     "class": "rural",
     "sigma_without": 0.57,
     "actual": 13,
-    "estimated": 69,
-    "log_error": -1.636
+    "estimated": 52,
+    "log_error": -1.36
    },
    {
     "county": "Mono",
     "class": "rural",
     "sigma_without": 0.57,
     "actual": 8,
-    "estimated": 35,
-    "log_error": -1.427
+    "estimated": 26,
+    "log_error": -1.146
    },
    {
     "county": "Napa",
     "class": "rural",
     "sigma_without": 0.57,
     "actual": 188,
-    "estimated": 182,
-    "log_error": 0.033
+    "estimated": 133,
+    "log_error": 0.344
    },
    {
     "county": "Nevada",
     "class": "rural",
     "sigma_without": 0.57,
     "actual": 93,
-    "estimated": 122,
-    "log_error": -0.267
+    "estimated": 91,
+    "log_error": 0.024
    },
    {
     "county": "Placer",
     "class": "suburban",
     "sigma_without": 0.58,
     "actual": 330,
-    "estimated": 985,
-    "log_error": -1.092
+    "estimated": 603,
+    "log_error": -0.602
    },
    {
     "county": "Plumas",
     "class": "rural",
     "sigma_without": 0.57,
     "actual": 6,
-    "estimated": 106,
-    "log_error": -2.793
+    "estimated": 81,
+    "log_error": -2.528
    },
    {
     "county": "Riverside",
     "class": "suburban",
     "sigma_without": 0.56,
     "actual": 1589,
-    "estimated": 4971,
-    "log_error": -1.14
+    "estimated": 3164,
+    "log_error": -0.688
    },
    {
     "county": "Sacramento",
     "class": "suburban",
     "sigma_without": 0.61,
     "actual": 931,
-    "estimated": 2714,
-    "log_error": -1.07
+    "estimated": 1681,
+    "log_error": -0.591
    },
    {
     "county": "San Benito",
     "class": "rural",
     "sigma_without": 0.57,
     "actual": 80,
-    "estimated": 121,
-    "log_error": -0.415
+    "estimated": 91,
+    "log_error": -0.128
    },
    {
     "county": "San Diego",
     "class": "suburban",
     "sigma_without": 0.54,
     "actual": 5412,
-    "estimated": 5862,
-    "log_error": -0.08
+    "estimated": 2730,
+    "log_error": 0.684
    },
    {
     "county": "San Francisco",
     "class": "urban",
     "sigma_without": 0.51,
     "actual": 632,
-    "estimated": 244,
-    "log_error": 0.949
+    "estimated": 356,
+    "log_error": 0.573
    },
    {
     "county": "San Joaquin",
     "class": "suburban",
     "sigma_without": 0.63,
     "actual": 408,
-    "estimated": 913,
-    "log_error": -0.805
+    "estimated": 555,
+    "log_error": -0.307
    },
    {
     "county": "San Mateo",
     "class": "suburban",
     "sigma_without": 0.41,
     "actual": 1402,
-    "estimated": 347,
-    "log_error": 1.396
+    "estimated": 195,
+    "log_error": 1.971
    },
    {
     "county": "Santa Barbara",
     "class": "rural",
     "sigma_without": 0.54,
     "actual": 1561,
-    "estimated": 574,
-    "log_error": 1
+    "estimated": 231,
+    "log_error": 1.908
    },
    {
     "county": "Shasta",
     "class": "rural",
     "sigma_without": 0.59,
     "actual": 75,
-    "estimated": 190,
-    "log_error": -0.926
+    "estimated": 143,
+    "log_error": -0.644
    },
    {
     "county": "Sonoma",
     "class": "suburban",
     "sigma_without": 0.56,
     "actual": 650,
-    "estimated": 1258,
-    "log_error": -0.66
+    "estimated": 761,
+    "log_error": -0.157
    },
    {
     "county": "Sutter",
     "class": "rural",
     "sigma_without": 0.58,
     "actual": 18,
-    "estimated": 64,
-    "log_error": -1.245
+    "estimated": 48,
+    "log_error": -0.959
    },
    {
     "county": "Tehama",
     "class": "rural",
     "sigma_without": 0.57,
     "actual": 12,
-    "estimated": 137,
-    "log_error": -2.395
+    "estimated": 105,
+    "log_error": -2.135
    },
    {
     "county": "Trinity",
     "class": "rural",
     "sigma_without": 0.57,
     "actual": 7,
-    "estimated": 29,
-    "log_error": -1.375
+    "estimated": 22,
+    "log_error": -1.094
    },
    {
     "county": "Tulare",
     "class": "rural",
     "sigma_without": 0.61,
     "actual": 135,
-    "estimated": 586,
-    "log_error": -1.465
+    "estimated": 474,
+    "log_error": -1.253
    },
    {
     "county": "Tuolumne",
     "class": "rural",
     "sigma_without": 0.58,
     "actual": 5,
-    "estimated": 124,
-    "log_error": -3.118
+    "estimated": 95,
+    "log_error": -2.85
    },
    {
     "county": "Yolo",
     "class": "suburban",
     "sigma_without": 0.57,
     "actual": 115,
-    "estimated": 301,
-    "log_error": -0.96
+    "estimated": 183,
+    "log_error": -0.464
    }
   ]
  },

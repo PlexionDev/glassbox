@@ -51,6 +51,27 @@ def density_class(density: float) -> str:
     return next(name for name, lo, hi in DENSITY_CLASSES if lo <= density < hi)
 
 
+def load_single_unit(data_dir: Path) -> list[dict]:
+    """Counties whose parcel codes do not separate detached from attached homes (D-057): checked against
+    ACS single-unit homes (detached + attached) — a second truth definition, so these counties still count."""
+    truth = json.loads(TRUTH.read_text())["rows"]
+    acs = {r["geoid"]: r for r in pl.read_parquet(data_dir / "processed/acs5_housing.parquet").iter_rows(named=True)}
+    land = {r["geoid"]: r for r in pl.read_parquet(data_dir / "processed/county_land_area.parquet").iter_rows(named=True)}
+    locked = crossval.locked("eligible_lots")
+    pts = []
+    for t in truth:
+        if t["truth_definition"] != "single_unit_any" or not t["sf_parcels"] or t["confidence"] not in USABLE_CONFIDENCE | {"low"}:
+            continue
+        a, g = acs.get(t["geoid"]), land.get(t["geoid"])
+        if a is None or g is None or not (a["units_1_detached"] or 0) + (a["units_1_attached"] or 0):
+            continue
+        density = a["housing_units"] / g["land_sqmi"]
+        pts.append({"geoid": t["geoid"], "county": t["county"], "state": t["state"], "confidence": t["confidence"],
+                    "log_ratio": math.log(t["sf_parcels"] / (a["units_1_detached"] + a["units_1_attached"])),
+                    "class": density_class(density), "split": "test" if t["geoid"] in locked else "train"})
+    return sorted(pts, key=lambda p: p["geoid"])
+
+
 def load(data_dir: Path) -> list[dict]:
     truth = json.loads(TRUTH.read_text())["rows"]
     acs = {r["geoid"]: r for r in pl.read_parquet(data_dir / "processed/acs5_housing.parquet").iter_rows(named=True)}
@@ -214,6 +235,17 @@ def validate(data_dir: Path, final: bool = False) -> dict:
     room_test = errors_for(rtest, ROOM_MODELS[rbest], room_y, rtrain, room_err, False) if final else []
 
     rowhouse = [p for p in pts if p["group"] in ("rowhouse", "dense_core")]
+
+    # (3) single-unit lots (detached + attached) where codes do not separate them: constant ratio, same lock.
+    su = load_single_unit(data_dir)
+    su_train = [p for p in su if p["split"] == "train" and p["confidence"] != "low"]
+    su_all_train = [p for p in su if p["split"] == "train"]
+    const = lambda p: []
+    su_err = errors_for(su_train, const, LOT_Y, su_train, lot_err, True) if su_train else []
+    su_state = errors_for(su_train, const, LOT_Y, su_train, lot_err, True, hide_state=True) if su_train else []
+    su_with_low = errors_for(su_all_train, const, LOT_Y, su_all_train, lot_err, True) if su_all_train else []
+    su_beta = ols([[] for _ in su_train], [p["log_ratio"] for p in su_train]) if su_train else [0.0]
+    su_test = errors_for([p for p in su if p["split"] == "test" and p["confidence"] != "low"], const, LOT_Y, su_train, lot_err, False) if final and su_train else []
     return {
         "design": "density classes (homes per sq mi of land): rural < 75 ≤ suburban < 750 ≤ urban; ~20% of truth counties locked by a salted GEOID hash (validation/locked_test_set.json, D-057) and scored only with --final; models chosen by hide-one-county error on the rest, also reported hide-one-state; rowhouse-dominant counties (attached ≥ 50% of single-unit homes) and dense cores (single-family detached < 10% of homes) reported separately; New York seasonal homes (class 260) added back to match ACS",
         "counts": {"all": len(pts), "train": len(train), "test": len(test), "special_cases": len(rowhouse),
@@ -240,6 +272,16 @@ def validate(data_dir: Path, final: bool = False) -> dict:
             "train_hide_one_state": by_class(room_state, "error"),
             "test": by_class(room_test, "error") if final else "locked — scored once with --final (D-057)",
             "errors": sorted(room_train + room_test, key=lambda e: e["geoid"]),
+        },
+        "single_unit_lots": {
+            "definition": "parcels holding a one-unit home (codes that do not separate detached from attached) vs ACS detached + attached homes",
+            "n_train": len(su_train), "n_train_incl_low_confidence": len(su_all_train),
+            "by_state": {s: sum(1 for p in su if p["state"] == s) for s in sorted({p["state"] for p in su})},
+            "ratio_parcels_per_acs_single_unit": round(math.exp(su_beta[0]), 4),
+            "train_leave_one_out": by_class(su_err, "error"),
+            "train_hide_one_state": by_class(su_state, "error"),
+            "train_leave_one_out_incl_low_confidence": by_class(su_with_low, "error"),
+            "test": by_class(su_test, "error") if final else "locked — scored once with --final (D-057)",
         },
         "special_cases": [{"geoid": p["geoid"], "county": p["county"], "state": p["state"], "group": p["group"],
                            "attached_share": round(p["attached_share"], 3), "sfd_share_of_homes": round(p["sfd_share"], 3),

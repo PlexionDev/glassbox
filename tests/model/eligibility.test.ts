@@ -81,3 +81,14 @@ test("zoning share: own layer stays within its bounds; borrowed draws span the s
   assert.ok(Math.min(...borrowed.draws) <= 0.53 && Math.max(...borrowed.draws) >= 0.8);
   assert.throws(() => zoningShare("42999", [], 10, 3), /sibling/);
 });
+
+test("borrowed zoning (D-057): sibling median plus observed errors, low confidence; own layer stays high", () => {
+  const sib = [{ geoid: "A", share: 0.6, low: 0.6, high: 0.6 }, { geoid: "B", share: 0.8, low: 0.8, high: 0.8 }];
+  const own = zoningShare("A", sib, 200, 1, [0.3, -0.3]);
+  assert.equal(own.confidence, "high");
+  assert.ok(own.draws.every((x) => x === 0.6));
+  const borrowed = zoningShare("Z", sib, 2000, 1, [0.3, -0.3]);
+  assert.equal(borrowed.confidence, "low");
+  const vals = new Set(Array.from(borrowed.draws, (x) => Math.round(x * 100) / 100));
+  assert.deepEqual([...vals].sort(), [0.4, 1]); // median 0.7 ± 0.3, clipped to [0, 1]
+});

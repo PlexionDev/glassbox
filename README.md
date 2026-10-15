@@ -1,63 +1,128 @@
 # Glassbox Housing
 
-**An open, glass-box model of housing legislation. Every number traceable.**
+**An open, glass-box model of housing legislation. Every number traceable.** — [glassbox.org](https://glassbox.org)
 
-Glassbox estimates how many homes a reform is likely to add over five years — as a range with odds, never a single number — shows the calculation behind every number, lets you see and change every assumption, and is being tested against reforms that already happened. Independent and open source; every result is traceable to its sources and reproducible with one command. Pennsylvania is the showcase state; the method runs for any state on national data.
+Glassbox estimates how many homes a housing reform is likely to add over five years — as a range with odds, never a single number — shows the calculation behind every number, lets you see and change every assumption, and is tested against places where the answer is known. Pennsylvania is the showcase state; the method runs for any state on national data.
 
-> **Status: Phase 2 (Core model) of 8.** The data pipeline (five federal sources), a Pennsylvania baseline forecast with ranges, four benchmark scenarios (ADUs, missing middle, parking, development fees) with a sensitivity panel are in place for Pennsylvania and New Hampshire; the baseline includes mean reversion and interest-rate and cost conditions. The remaining scenarios, the validation harness and the interactive app follow — see the phased plan in [CLAUDE.md](CLAUDE.md) §8.
+> **Status:** Phase 2 (Core model) is complete; Phase 3 (Evidence: cross-validation, retrocasts) and the hazard-cost layer are in progress. Phased plan: [CLAUDE.md](CLAUDE.md) §8. The web app arrives in the Experience phase.
 
-## What this tool does
+This README follows the structure of the [Social Science Data Editors' template README](https://social-science-data-editors.github.io/template_README/) for replication packages (D-060).
 
-- **Outcome measure:** housing units authorized by building permits (Census Building Permits Survey), by county, summed to the state, annually for five years.
+## Overview
+
+The code in this repository builds every input table from public sources (`pipeline/`, `adapters/`), runs the model (`model/`, called by `cli/`) for a state, and writes one result file per run (`outputs/run_<state FIPS>.json`) with ranges, the math behind them, a sensitivity panel and a Reproduce block (run ID, model version, data checksums, command). A fully offline run on the committed extracts takes minutes; a full live rebuild takes hours (mostly federal hazard services).
+
+- **Outcome measure:** housing units authorized by building permits (Census Building Permits Survey), by county, summed to the state, annually for five years (2027–2031).
 - **Baseline:** what is likely to be permitted under current law, with an 80% range (P10–P90).
-- **Benchmark scenarios (in progress):** all five — ADUs, missing middle, transit-oriented density, parking-requirement reduction, and development-fee reduction — plus Pennsylvania bills as state-specific scenarios.
+- **Scenarios:** the five challenge benchmarks — ADUs, missing middle, transit-oriented density, parking-requirement reduction, development-fee reduction — plus a Pennsylvania fee companion; Pennsylvania bills follow in Phase 4.
 
-## Command contract
+## Data availability and provenance statements
 
-Every command works from a clean checkout. No API keys or accounts are needed.
+### Statement about rights
 
-| Step  | Command | Notes |
-| ----- | ------- | ----- |
-| Setup | `make setup` | Installs pinned Python (via `uv`) and Node (`npm ci`) dependencies; installs the git hooks |
-| Data  | `make data` | Runs the pipeline on the small offline extracts in `data/sample/` (default; minutes, no network). `make data-live` downloads every dataset from its authoritative source into `data/` (not committed); flood insurance covers the demo states unless you run the optional `make data-flood-national` (~70 min) |
-| Run   | `make app` | Runs the tool. For now: prints the Pennsylvania baseline plus the ADU and fee benchmarks and writes `outputs/run_42.json` (`node cli/run.ts --state 33` for New Hampshire, or any state's FIPS code). The web app arrives in the Experience phase |
-| Test  | `make test` | Python and TypeScript suites, with network access disabled |
-| All   | `make all` | `setup` + `data` + `test` + `app`, fully offline by default (`make all FIXTURES=0` for live data) |
-| Rules | `make rules-check` | The Rules Gate: secrets, licenses, data, PII, provenance (see [RULES-GATE.md](RULES-GATE.md)) |
+- [x] The authors have legitimate access to and permission to use the data used in this package.
+- [x] The authors have documented permission to redistribute the data contained in this package. Only small extracts are committed (`data/sample/`, each file ≤ 1 MB); everything else is downloaded from its publisher at run time.
 
-**Environment assumptions:** macOS or Linux with `make`, [`uv`](https://docs.astral.sh/uv/) ≥ 0.9 (installs Python 3.14 itself), Node.js ≥ 24, and `git`. `make rules-check` also needs [`gitleaks`](https://github.com/gitleaks/gitleaks). `scripts/setup.sh`, `scripts/run.sh` and `scripts/test.sh` are thin wrappers around the same make targets.
+### Summary of availability
 
-## Data
+- [x] All data **are** publicly available (no keys, accounts or fees).
+- [ ] Some data **cannot be made** publicly available.
+- [ ] **No data can be made** publicly available.
 
-No data is committed except tiny test extracts in `data/sample/`. `make data-live` fetches each source listed in [`pipeline/sources.yaml`](pipeline/sources.yaml), records a checksum and access time for every file in `data/processed/provenance.json`, and writes clean tables as Parquet. Full provenance: [docs/DATA_PROVENANCE.md](docs/DATA_PROVENANCE.md).
+### Details on each data source
 
-## Repository layout
+Every source — publisher, URL, version, access date, license or terms, and cleaning steps — is listed in [docs/DATA_PROVENANCE.md](docs/DATA_PROVENANCE.md) and machine-readably in [`pipeline/sources.yaml`](pipeline/sources.yaml); each run records a checksum and access time for every file in `data/processed/provenance.json`. Most sources are U.S. Government works (public domain). Sources with conditions:
+
+| Source | Terms | How Glassbox complies |
+| ------ | ----- | --------------------- |
+| U.S. DOT/BTS National Transit Map | CC-BY 3.0 US | Attribution in [NOTICE](NOTICE) and the app |
+| FEMA OpenFEMA (NFIP policies), FEMA National Risk Index | U.S. Government works with FEMA terms: "not endorsed by FEMA" notice, no re-identification, no reverse engineering of underlying data, deletion on request | County aggregates only; raw records never committed; `make purge-fema` ([docs/DISCLOSURES.md](docs/DISCLOSURES.md)) |
+| USDA Forest Service Research Data Archive (wildfire) | CC-BY | Citation in NOTICE |
+| California HCD Annual Progress Reports (data.ca.gov) | "No restrictions on public use"; written confirmation requested | County × year sums only |
+| State parcel services (validation counts) | Disclaimer-only or attribution requested | Count queries only; no records, geometry, owner or address fields |
+
+Restricted sources are never used (list in [CLAUDE.md](CLAUDE.md) §1, enforced by `make rules-check`, R12).
+
+## Computational requirements
+
+### Software requirements
+
+- macOS or Linux with `make` and `git`
+- [`uv`](https://docs.astral.sh/uv/) ≥ 0.9 — installs Python ≥ 3.13 and the pinned packages in `uv.lock` (polars, PyYAML, openpyxl, pypdf, pyshp; pytest for tests)
+- Node.js ≥ 24 — packages pinned in `package-lock.json` (hyparquet, yaml; TypeScript for type checks)
+- `gitleaks` (only for `make rules-check`)
+- Optional, for the wildfire raster step only: `rasterio` (installed on demand with `uv run --with rasterio`)
+
+All dependencies are permissively licensed (checked by `make rules-check`, R2). No API keys are needed.
+
+### Controlled randomness
+
+- [x] Random seeds are set in code: every Monte Carlo run uses a fixed seed (recorded in each run's Reproduce block); the cross-validation lock uses a fixed salt (`pipeline/crossval.py`).
+
+### Memory, runtime and storage requirements
+
+| Step | Approximate time (laptop, 2026) | Storage |
+| ---- | ------------------------------- | ------- |
+| `make setup` | 1–2 min | < 1 GB |
+| `make data` (offline extracts, default) | 1–2 min | < 100 MB |
+| `make test` | 2–3 min | — |
+| `make app` (Pennsylvania and New Hampshire, 5,000 draws, full sensitivity panel) | 10–15 min | < 50 MB |
+| `make data-live` (all national sources; FEMA flood zones and USGS seismic values dominate) | 2–3 h | ~3 GB |
+| `make data-flood-national` (optional) | ~70 min | ~1 GB |
+| Wildfire county figures from Forest Service rasters (optional, national) | 3–4 h | ~4 GB peak |
+
+Peak memory is under 4 GB except the optional wildfire raster step (~4 GB).
+
+## Description of programs and code
 
 | Folder | What lives there |
 | ------ | ---------------- |
-| `assumptions/` | Every model parameter as YAML: value, distribution, units, source, rationale |
-| `adapters/` | One module per data provider: `fetch()` raw files, `clean()` into canonical tables |
-| `pipeline/` | `make data` runner, source registry, provenance |
+| `pipeline/` | `make data` runner, source registry (`sources.yaml`), provenance, fixtures, cross-validation (`crossval.py` and the validations) |
+| `adapters/` | One module per data provider: `files()` lists raw files, `clean()` turns them into canonical tables |
+| `assumptions/` | Every model parameter as YAML: value, distribution, units, source, rationale, evidence label |
 | `model/` | Pure TypeScript model functions (no I/O), shared by the CLI and the app |
-| `cli/` | Command-line entry points that read data and call the model |
-| `districts/`, `bills/`, `app/` | Legislative districts, bill encodings, web app (later phases) |
+| `cli/` | Command-line entry points: `run.ts` (a state's run), `calibrate-sigma.ts` (σ and ADU uptake calibration) |
+| `validation/` | Truth sets, validation results, locked test set, iteration log, maps of misses |
 | `tests/` | Python and TypeScript tests; fixtures in `data/sample/` |
 | `tools/` | The Rules Gate |
-| `docs/` | Required deliverables, decisions log, AI-use log |
+| `docs/` | Model & assumptions, provenance, disclosures, decisions log, AI-use log |
+| `districts/`, `bills/`, `app/` | Legislative districts, bill encodings, web app (later phases) |
+
+### License for code
+
+Apache License 2.0 ([LICENSE](LICENSE)); third-party data attributions in [NOTICE](NOTICE). Every dependency must also be permissively licensed; `make rules-check` enforces this.
+
+## Instructions to replicators
+
+1. `make setup` — install pinned dependencies and git hooks.
+2. `make data` — build every input table from the committed extracts (offline). For live data instead: `make data-live` (and optionally `make data-flood-national`).
+3. `make test` — Python and TypeScript suites, network disabled.
+4. `make app` — run Pennsylvania and New Hampshire; results in `outputs/run_42.json` and `outputs/run_33.json`. Any state: `node cli/run.ts --state <FIPS>`.
+5. `make validate` — cross-validation on the tuning sets: hide-one-county and hide-one-state errors, maps of misses.
+6. `make rules-check` — the Rules Gate: secrets, licenses, data, personal data, provenance, copy guide ([RULES-GATE.md](RULES-GATE.md)).
+
+`make all` runs steps 1–4 offline. `scripts/setup.sh`, `scripts/run.sh` and `scripts/test.sh` are thin wrappers around the same targets.
+
+## List of results and programs
+
+| Result | Program | Output |
+| ------ | ------- | ------ |
+| Baseline and scenario ranges, sensitivity panel, hazard math, Reproduce block | `cli/run.ts` | `outputs/run_<FIPS>.json` |
+| σ and ADU uptake calibration, hide-one-county test | `cli/calibrate-sigma.ts` | `validation/sigma_calibration.json` |
+| Eligible lots, lot room, single-unit lots validation | `pipeline/eligible_lots.py` | `validation/eligible_lots_validation.json` |
+| Sibling zoning validation | `pipeline/zoning_siblings.py` | `validation/zoning_validation.json` |
+| Fee validation | `pipeline/fee_validation.py` | `validation/fee_validation.json` |
+| Maps of misses | `pipeline/miss_maps.py` | `validation/maps/*.svg` |
+| Locked test set accuracy (run once) | `pipeline/final_accuracy.py` | `validation/final_accuracy.json` |
+
+## How certain are the results?
+
+Each estimate carries its tested error (D-057). **ADU uptake is the least certain estimate in the model:** hiding one California county and estimating it from the others misses its ADU permits by a factor of about 2.4 in a typical county (about 7 at the 90th percentile), even with separate uptake levels for rural, suburban and urban counties; rural counties are estimated too high most often. County ADU results therefore carry wide ranges; statewide totals are steadier because county misses partly cancel. Other tested errors: eligible lots about 6% typical; borrowed zoning shares about ±0.3 (on a 0–1 share), so borrowed places are labeled low confidence.
 
 ## Documentation
 
-- [Model & Assumptions Overview](docs/MODEL_AND_ASSUMPTIONS.md) — how the tool works and what it assumes
-- [Policy Scenario Comparison](docs/POLICY_SCENARIO_COMPARISON.md) — scenario ranking and drivers
-- [Data Provenance](docs/DATA_PROVENANCE.md) — sources, licenses, and cleaning steps
-- [Disclosures](docs/DISCLOSURES.md) — AI tools, pretrained models, and external services
-- [Decisions](docs/DECISIONS.md) and [AI-use log](docs/AI-USE-LOG.md)
-- [Presentation Guide](docs/PRESENTATION_GUIDE.md) — slide deck and demo video guidance
-
-## License
-
-This project is licensed under the **Apache License 2.0** (see [LICENSE](LICENSE)), the challenge's recommended default: its express patent grant is the safest choice for a tool that agencies or others may later adopt or build on. Every dependency must also be permissively licensed; `make rules-check` enforces this.
+[Model & Assumptions Overview](docs/MODEL_AND_ASSUMPTIONS.md) · [Policy Scenario Comparison](docs/POLICY_SCENARIO_COMPARISON.md) · [Data Provenance](docs/DATA_PROVENANCE.md) · [Disclosures](docs/DISCLOSURES.md) · [Decisions](docs/DECISIONS.md) · [AI-use log](docs/AI-USE-LOG.md) · [Presentation Guide](docs/PRESENTATION_GUIDE.md)
 
 ## Team
 
-Plexion — Paul Martinez (Team Leader). All contributors agree to the license and the challenge's [Official Rules](https://housingchallenge.turnout.rocks/rules.html).
+Glassbox is developed by Plexion — Paul Martinez (Team Leader). All contributors agree to the license and the challenge's [Official Rules](https://housingchallenge.turnout.rocks/rules.html). Official site: [glassbox.org](https://glassbox.org).

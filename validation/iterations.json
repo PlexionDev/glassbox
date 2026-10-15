@@ -80,6 +80,39 @@
     "rural_median_log_error": -1.044
    },
    "decision": "D-057 uptake iteration 2: better county predictions but σ becomes unidentified (rent-to-cost explains little within a county type); not adopted — flagged to Paul: σ = 0.57 may partly reflect urban/rural differences"
+  },
+  {
+   "family": "eligible_lots",
+   "change": "Truth set widened with WA (39) and IN (92) county counts (count-only queries)",
+   "tuning_error_before": {
+    "n_tuning": 101,
+    "states": 8,
+    "loo_typical_abs": 0.039,
+    "hide_state_typical_abs": 0.043,
+    "k": 0.937
+   },
+   "tuning_error_after": {
+    "n_tuning": 193,
+    "states": 10,
+    "loo_typical_abs": 0.056,
+    "hide_state_typical_abs": 0.06,
+    "k": 0.924
+   },
+   "decision": "D-057 iteration 6: kept — wider evidence raises the honest error (new rural outliers such as Pacific WA, Switzerland IN); the one-SE rule keeps the constant ratio; for lot room it now picks the density-only model because NYC outliers widen the standard error (rmse 0.0788 → 0.0877) — flagged for review"
+  },
+  {
+   "family": "eligible_lots",
+   "change": "Second truth definition: single-unit lots (codes that do not separate detached from attached) vs ACS detached + attached, so 11 PA counties plus NJ, VT, WI count",
+   "tuning_error_before": {
+    "pa_counties_usable": 8
+   },
+   "tuning_error_after": {
+    "pa_counties_usable": 19,
+    "single_unit_n_tuning": 37,
+    "single_unit_loo_typical_abs": 0.054,
+    "ratio": 0.874
+   },
+   "decision": "D-057 iteration 7: kept as a separate check; the model still estimates detached lots"
   }
  ]
 }

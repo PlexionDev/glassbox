@@ -28,7 +28,7 @@ DEMO_STATES = {"42": "PA", "33": "NH", "44": "RI"}
 REF_STATE_FIPS = ("06", "41")
 REF_COUNTY_GEOIDS = ("41051", "24031")  # Portland (missing middle), Montgomery County MD (TOD market anchor, D-053)
 REF_FROM_YEAR = 2021
-VALIDATION_STATES = ("09", "24", "39", "36", "11", "49", "25")  # + MA (D-057)
+VALIDATION_STATES = ("09", "24", "39", "36", "11", "49", "25", "53", "55", "18", "34", "50")  # + MA, WA, WI, IN, NJ, VT (D-057)
 CALIBRATION_STATES = ("06",)  # California counties: σ calibration (D-051)
 H15_FROM = "2000-01-01"
 

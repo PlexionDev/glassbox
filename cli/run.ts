@@ -305,7 +305,8 @@ async function main(): Promise<void> {
       return known >= 0.8 * t.sf_parcels! ? [[t.geoid, 1 - b.lt_0115 / known] as [string, number]] : [];
     }));
   const special = param(elig, "eligible_special_case_factor").distribution as { type: "uniform"; min: number; max: number };
-  const rc = validation.lot_room.coefficients;
+  // Lot-room model: intercept, ln(density) and, when the chosen model has it, the pre-1940 share (else 0).
+  const rc = [...validation.lot_room.coefficients, 0, 0].slice(0, 3);
   const eligSettings = {
     k: v(elig, "eligible_k"),
     suburbanFrom: v(elig, "density_suburban_from"),
@@ -385,12 +386,16 @@ async function main(): Promise<void> {
   }).rows.filter((r) => r.use_as_sibling && r.geoid.startsWith(stateFips))
     // Town-level siblings (New Hampshire) are borrowed but never treated as a county's own layer.
     .map((r) => ({ geoid: r.unit === "county" ? r.geoid : `${r.geoid}:${r.town ?? "town"}`, share: r.share_sf_only, low: r.share_sf_only_low ?? r.share_sf_only, high: r.share_sf_only_high ?? r.share_sf_only }));
+  // Observed errors when a county's zoning is borrowed from same-state siblings (validation/zoning_validation.json,
+  // tuning places only, county units; D-057) — they set the borrowed range.
+  const zoningVal = JSON.parse(readFileSync("validation/zoning_validation.json", "utf8")) as { by_state: Record<string, { counties: { error: number }[] }> };
+  const zoningBorrowErrors = Object.values(zoningVal.by_state).flatMap((st) => st.counties.map((e) => e.error)).filter((e) => Number.isFinite(e));
   const zoning = contexts.map((c, i) => {
     if (siblingRows.length === 0) return { geoid: c.geoid, basis: "no sibling zoning data for this state — all single-family lots treated as restricted", share: null };
-    const z = zoningShare(c.geoid, siblingRows, draws, (seed + 104729 * (i + 1)) >>> 0);
+    const z = zoningShare(c.geoid, siblingRows, draws, (seed + 104729 * (i + 1)) >>> 0, zoningBorrowErrors);
     c.sfOnlyShareDraws = z.draws;
     const r = range(z.draws);
-    return { geoid: c.geoid, basis: z.basis, share: { p10: Number(r.p10.toFixed(3)), p50: Number(r.p50.toFixed(3)), p90: Number(r.p90.toFixed(3)) } };
+    return { geoid: c.geoid, basis: z.basis, confidence: z.confidence, share: { p10: Number(r.p10.toFixed(3)), p50: Number(r.p50.toFixed(3)), p90: Number(r.p90.toFixed(3)) } };
   });
   // ADU uptake levels by county type (D-051, D-057): California counties and years used for tuning only.
   const lockedUptake = new Set((JSON.parse(readFileSync("validation/locked_test_set.json", "utf8")) as { locked: Record<string, string[]> }).locked.adu_uptake ?? []);

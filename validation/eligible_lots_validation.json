@@ -1,239 +1,241 @@
 {
  "design": "density classes (homes per sq mi of land): rural < 75 ≤ suburban < 750 ≤ urban; ~20% of truth counties locked by a salted GEOID hash (validation/locked_test_set.json, D-057) and scored only with --final; models chosen by hide-one-county error on the rest, also reported hide-one-state; rowhouse-dominant counties (attached ≥ 50% of single-unit homes) and dense cores (single-family detached < 10% of homes) reported separately; New York seasonal homes (class 260) added back to match ACS",
  "counts": {
-  "all": 138,
-  "train": 101,
-  "test": 31,
+  "all": 248,
+  "train": 193,
+  "test": 49,
   "special_cases": 6,
   "by_class": {
    "rural": {
-    "train": 42,
-    "test": 13
+    "train": 112,
+    "test": 25
    },
    "suburban": {
-    "train": 52,
-    "test": 15
+    "train": 73,
+    "test": 21
    },
    "urban": {
-    "train": 7,
+    "train": 8,
     "test": 3
    }
   },
   "by_state": {
    "CT": 7,
    "DC": 1,
+   "IN": 85,
    "MA": 14,
    "MD": 24,
    "NY": 36,
    "OH": 42,
    "PA": 8,
-   "UT": 6
+   "UT": 6,
+   "WA": 25
   }
  },
  "lot_count": {
   "model_selection_loo_rmse_log": {
-   "constant": 0.0811,
-   "density_class": 0.0821,
-   "log_density": 0.0824,
-   "log_density_attached_pre1940": 0.0805
+   "constant": 0.1187,
+   "density_class": 0.1165,
+   "log_density": 0.1191,
+   "log_density_attached_pre1940": 0.1181
   },
   "chosen": "constant",
   "coefficients": [
-   -0.06516
+   -0.07897
   ],
   "features": "constant",
   "train_leave_one_out": {
    "all": {
-    "n": 101,
-    "typical_abs": 0.0391,
-    "rmse": 0.0811,
-    "p10": -0.0766,
-    "p90": 0.0587,
+    "n": 193,
+    "typical_abs": 0.0555,
+    "rmse": 0.1187,
+    "p10": -0.1371,
+    "p90": 0.1215,
     "worst": [
      {
-      "county": "Richmond (Staten Island), NY",
-      "class": "urban",
-      "error": -0.3602
+      "county": "Pacific, WA",
+      "class": "rural",
+      "error": 0.6113
      },
      {
-      "county": "Portage, OH",
-      "class": "suburban",
-      "error": 0.2572
+      "county": "Switzerland, IN",
+      "class": "rural",
+      "error": -0.5051
      },
      {
-      "county": "Wood, OH",
-      "class": "suburban",
-      "error": 0.235
+      "county": "Ohio, IN",
+      "class": "rural",
+      "error": -0.3611
      }
     ]
    },
    "rural": {
-    "n": 42,
-    "typical_abs": 0.043,
-    "rmse": 0.0689,
-    "p10": -0.0821,
-    "p90": 0.089,
+    "n": 112,
+    "typical_abs": 0.0627,
+    "rmse": 0.134,
+    "p10": -0.1503,
+    "p90": 0.1237,
     "worst": [
      {
-      "county": "Seneca, OH",
+      "county": "Pacific, WA",
       "class": "rural",
-      "error": 0.1761
+      "error": 0.6113
      },
      {
-      "county": "Knox, OH",
+      "county": "Switzerland, IN",
       "class": "rural",
-      "error": -0.165
+      "error": -0.5051
      },
      {
-      "county": "Tooele, UT",
+      "county": "Ohio, IN",
       "class": "rural",
-      "error": 0.1421
+      "error": -0.3611
      }
     ]
    },
    "suburban": {
-    "n": 52,
-    "typical_abs": 0.0347,
-    "rmse": 0.0771,
-    "p10": -0.0471,
-    "p90": 0.0587,
+    "n": 73,
+    "typical_abs": 0.0479,
+    "rmse": 0.0873,
+    "p10": -0.034,
+    "p90": 0.1215,
     "worst": [
      {
       "county": "Portage, OH",
       "class": "suburban",
-      "error": 0.2572
+      "error": 0.2698
      },
      {
       "county": "Wood, OH",
       "class": "suburban",
-      "error": 0.235
+      "error": 0.2478
      },
      {
-      "county": "Dukes, MA",
+      "county": "Clark, WA",
       "class": "suburban",
-      "error": -0.2109
+      "error": 0.2014
      }
     ]
    },
    "urban": {
-    "n": 7,
-    "typical_abs": 0.0401,
-    "rmse": 0.1496,
-    "p10": -0.1459,
-    "p90": 0.0401,
+    "n": 8,
+    "typical_abs": 0.0721,
+    "rmse": 0.1385,
+    "p10": -0.1313,
+    "p90": 0.0721,
     "worst": [
      {
       "county": "Richmond (Staten Island), NY",
       "class": "urban",
-      "error": -0.3602
+      "error": -0.3446
      },
      {
       "county": "Suffolk, MA",
       "class": "urban",
-      "error": -0.1459
+      "error": -0.1313
      },
      {
-      "county": "Prince George's, MD",
+      "county": "Marion, IN",
       "class": "urban",
-      "error": 0.0585
+      "error": 0.0872
      }
     ]
    }
   },
   "train_hide_one_state": {
    "all": {
-    "n": 101,
-    "typical_abs": 0.0431,
-    "rmse": 0.0826,
-    "p10": -0.0782,
-    "p90": 0.0691,
+    "n": 193,
+    "typical_abs": 0.0605,
+    "rmse": 0.1273,
+    "p10": -0.1582,
+    "p90": 0.1357,
     "worst": [
      {
-      "county": "Richmond (Staten Island), NY",
-      "class": "urban",
-      "error": -0.3636
+      "county": "Pacific, WA",
+      "class": "rural",
+      "error": 0.6233
      },
      {
-      "county": "Portage, OH",
-      "class": "suburban",
-      "error": 0.2523
+      "county": "Switzerland, IN",
+      "class": "rural",
+      "error": -0.5349
      },
      {
-      "county": "Wood, OH",
-      "class": "suburban",
-      "error": 0.2303
+      "county": "Ohio, IN",
+      "class": "rural",
+      "error": -0.3917
      }
     ]
    },
    "rural": {
-    "n": 42,
-    "typical_abs": 0.0449,
-    "rmse": 0.0705,
-    "p10": -0.0836,
-    "p90": 0.0812,
+    "n": 112,
+    "typical_abs": 0.0747,
+    "rmse": 0.147,
+    "p10": -0.1736,
+    "p90": 0.1357,
     "worst": [
      {
-      "county": "Seneca, OH",
+      "county": "Pacific, WA",
       "class": "rural",
-      "error": 0.172
+      "error": 0.6233
      },
      {
-      "county": "Knox, OH",
+      "county": "Switzerland, IN",
       "class": "rural",
-      "error": -0.1657
+      "error": -0.5349
      },
      {
-      "county": "Tooele, UT",
+      "county": "Ohio, IN",
       "class": "rural",
-      "error": 0.1438
+      "error": -0.3917
      }
     ]
    },
    "suburban": {
-    "n": 52,
-    "typical_abs": 0.0425,
-    "rmse": 0.0784,
-    "p10": -0.0483,
-    "p90": 0.0691,
+    "n": 73,
+    "typical_abs": 0.0528,
+    "rmse": 0.0876,
+    "p10": -0.0496,
+    "p90": 0.136,
     "worst": [
      {
       "county": "Portage, OH",
       "class": "suburban",
-      "error": 0.2523
+      "error": 0.2703
      },
      {
       "county": "Wood, OH",
       "class": "suburban",
-      "error": 0.2303
+      "error": 0.2483
      },
      {
-      "county": "Dukes, MA",
+      "county": "Clark, WA",
       "class": "suburban",
-      "error": -0.2126
+      "error": 0.2156
      }
     ]
    },
    "urban": {
-    "n": 7,
-    "typical_abs": 0.0381,
-    "rmse": 0.1516,
-    "p10": -0.1482,
-    "p90": 0.0381,
+    "n": 8,
+    "typical_abs": 0.0543,
+    "rmse": 0.1367,
+    "p10": -0.1317,
+    "p90": 0.0543,
     "worst": [
      {
       "county": "Richmond (Staten Island), NY",
       "class": "urban",
-      "error": -0.3636
+      "error": -0.3442
      },
      {
       "county": "Suffolk, MA",
       "class": "urban",
-      "error": -0.1482
+      "error": -0.1317
      },
      {
       "county": "Prince George's, MD",
       "class": "urban",
-      "error": 0.069
+      "error": 0.0785
      }
     ]
    }
@@ -245,808 +247,1544 @@
     "county": "Capitol Planning Region",
     "state": "CT",
     "class": "suburban",
-    "error": 0.0346747891804888,
-    "ratio_actual_over_estimate": 1.0353
+    "error": 0.04839053551322754,
+    "ratio_actual_over_estimate": 1.0496
    },
    {
     "geoid": "09120",
     "county": "Greater Bridgeport Planning Region",
     "state": "CT",
     "class": "urban",
-    "error": -0.0044342743560708,
-    "ratio_actual_over_estimate": 0.9956
+    "error": 0.009467014151036929,
+    "ratio_actual_over_estimate": 1.0095
    },
    {
     "geoid": "09130",
     "county": "Lower Connecticut River Valley Planning Region",
     "state": "CT",
     "class": "suburban",
-    "error": -0.004896767582626929,
-    "ratio_actual_over_estimate": 0.9951
+    "error": 0.00900671509614144,
+    "ratio_actual_over_estimate": 1.009
    },
    {
     "geoid": "09150",
     "county": "Northeastern Connecticut Planning Region",
     "state": "CT",
     "class": "suburban",
-    "error": 0.009865488036183825,
-    "ratio_actual_over_estimate": 1.0099
+    "error": 0.023698935261315113,
+    "ratio_actual_over_estimate": 1.024
    },
    {
     "geoid": "09170",
     "county": "South Central Connecticut Planning Region",
     "state": "CT",
     "class": "suburban",
-    "error": -0.002085203608745964,
-    "ratio_actual_over_estimate": 0.9979
+    "error": 0.011804940379552264,
+    "ratio_actual_over_estimate": 1.0119
    },
    {
     "geoid": "09190",
     "county": "Western Connecticut Planning Region",
     "state": "CT",
     "class": "suburban",
-    "error": -0.044371141617490006,
-    "ratio_actual_over_estimate": 0.9566
+    "error": -0.03028038364936482,
+    "ratio_actual_over_estimate": 0.9702
+   },
+   {
+    "geoid": "18001",
+    "county": "Adams",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.16639001275465942,
+    "ratio_actual_over_estimate": 0.8467
+   },
+   {
+    "geoid": "18005",
+    "county": "Bartholomew",
+    "state": "IN",
+    "class": "suburban",
+    "error": -0.01725478932602484,
+    "ratio_actual_over_estimate": 0.9829
+   },
+   {
+    "geoid": "18007",
+    "county": "Benton",
+    "state": "IN",
+    "class": "rural",
+    "error": 0.013302700432862469,
+    "ratio_actual_over_estimate": 1.0134
+   },
+   {
+    "geoid": "18011",
+    "county": "Boone",
+    "state": "IN",
+    "class": "rural",
+    "error": 0.19066617023034393,
+    "ratio_actual_over_estimate": 1.2101
+   },
+   {
+    "geoid": "18015",
+    "county": "Carroll",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.055079630494358614,
+    "ratio_actual_over_estimate": 0.9464
+   },
+   {
+    "geoid": "18019",
+    "county": "Clark",
+    "state": "IN",
+    "class": "suburban",
+    "error": 0.010359502583235022,
+    "ratio_actual_over_estimate": 1.0104
+   },
+   {
+    "geoid": "18027",
+    "county": "Daviess",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.1076733220320387,
+    "ratio_actual_over_estimate": 0.8979
+   },
+   {
+    "geoid": "18029",
+    "county": "Dearborn",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.1406140686363178,
+    "ratio_actual_over_estimate": 0.8688
+   },
+   {
+    "geoid": "18031",
+    "county": "Decatur",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.12644470712941333,
+    "ratio_actual_over_estimate": 0.8812
+   },
+   {
+    "geoid": "18035",
+    "county": "Delaware",
+    "state": "IN",
+    "class": "suburban",
+    "error": 0.00019075603271616337,
+    "ratio_actual_over_estimate": 1.0002
+   },
+   {
+    "geoid": "18037",
+    "county": "Dubois",
+    "state": "IN",
+    "class": "rural",
+    "error": 0.012213432919190512,
+    "ratio_actual_over_estimate": 1.0123
+   },
+   {
+    "geoid": "18039",
+    "county": "Elkhart",
+    "state": "IN",
+    "class": "suburban",
+    "error": 0.0362137767016852,
+    "ratio_actual_over_estimate": 1.0369
+   },
+   {
+    "geoid": "18041",
+    "county": "Fayette",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.042479614474529415,
+    "ratio_actual_over_estimate": 0.9584
+   },
+   {
+    "geoid": "18043",
+    "county": "Floyd",
+    "state": "IN",
+    "class": "suburban",
+    "error": 0.1721821790399889,
+    "ratio_actual_over_estimate": 1.1879
+   },
+   {
+    "geoid": "18045",
+    "county": "Fountain",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.017529333709823,
+    "ratio_actual_over_estimate": 0.9826
+   },
+   {
+    "geoid": "18047",
+    "county": "Franklin",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.2945473865146019,
+    "ratio_actual_over_estimate": 0.7449
+   },
+   {
+    "geoid": "18051",
+    "county": "Gibson",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.00794632170107104,
+    "ratio_actual_over_estimate": 0.9921
+   },
+   {
+    "geoid": "18053",
+    "county": "Grant",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.07204963161874513,
+    "ratio_actual_over_estimate": 0.9305
+   },
+   {
+    "geoid": "18055",
+    "county": "Greene",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.03181079538738567,
+    "ratio_actual_over_estimate": 0.9687
+   },
+   {
+    "geoid": "18057",
+    "county": "Hamilton",
+    "state": "IN",
+    "class": "suburban",
+    "error": 0.10577820195311984,
+    "ratio_actual_over_estimate": 1.1116
+   },
+   {
+    "geoid": "18059",
+    "county": "Hancock",
+    "state": "IN",
+    "class": "suburban",
+    "error": 0.1166385331422708,
+    "ratio_actual_over_estimate": 1.1237
+   },
+   {
+    "geoid": "18061",
+    "county": "Harrison",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.14184631119728813,
+    "ratio_actual_over_estimate": 0.8678
+   },
+   {
+    "geoid": "18065",
+    "county": "Henry",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.09470904531447265,
+    "ratio_actual_over_estimate": 0.9096
+   },
+   {
+    "geoid": "18067",
+    "county": "Howard",
+    "state": "IN",
+    "class": "suburban",
+    "error": 0.03587674318449403,
+    "ratio_actual_over_estimate": 1.0365
+   },
+   {
+    "geoid": "18069",
+    "county": "Huntington",
+    "state": "IN",
+    "class": "rural",
+    "error": 0.03037879504400271,
+    "ratio_actual_over_estimate": 1.0308
+   },
+   {
+    "geoid": "18071",
+    "county": "Jackson",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.10255628171995483,
+    "ratio_actual_over_estimate": 0.9025
+   },
+   {
+    "geoid": "18073",
+    "county": "Jasper",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.0381300899589591,
+    "ratio_actual_over_estimate": 0.9626
+   },
+   {
+    "geoid": "18077",
+    "county": "Jefferson",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.0648069075697372,
+    "ratio_actual_over_estimate": 0.9372
+   },
+   {
+    "geoid": "18079",
+    "county": "Jennings",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.1994999331926824,
+    "ratio_actual_over_estimate": 0.8191
+   },
+   {
+    "geoid": "18085",
+    "county": "Kosciusko",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.06302396189264375,
+    "ratio_actual_over_estimate": 0.9389
+   },
+   {
+    "geoid": "18087",
+    "county": "LaGrange",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.2720638672360616,
+    "ratio_actual_over_estimate": 0.7618
+   },
+   {
+    "geoid": "18091",
+    "county": "LaPorte",
+    "state": "IN",
+    "class": "suburban",
+    "error": -0.03399376128241734,
+    "ratio_actual_over_estimate": 0.9666
+   },
+   {
+    "geoid": "18093",
+    "county": "Lawrence",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.09474939109457589,
+    "ratio_actual_over_estimate": 0.9096
+   },
+   {
+    "geoid": "18097",
+    "county": "Marion",
+    "state": "IN",
+    "class": "urban",
+    "error": 0.08718443479705544,
+    "ratio_actual_over_estimate": 1.0911
+   },
+   {
+    "geoid": "18099",
+    "county": "Marshall",
+    "state": "IN",
+    "class": "rural",
+    "error": 0.0692241255442384,
+    "ratio_actual_over_estimate": 1.0717
+   },
+   {
+    "geoid": "18101",
+    "county": "Martin",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.0656950861261851,
+    "ratio_actual_over_estimate": 0.9364
+   },
+   {
+    "geoid": "18103",
+    "county": "Miami",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.00032024998129324966,
+    "ratio_actual_over_estimate": 0.9997
+   },
+   {
+    "geoid": "18105",
+    "county": "Monroe",
+    "state": "IN",
+    "class": "suburban",
+    "error": -0.08074903990037904,
+    "ratio_actual_over_estimate": 0.9224
+   },
+   {
+    "geoid": "18107",
+    "county": "Montgomery",
+    "state": "IN",
+    "class": "rural",
+    "error": 0.015616361627638686,
+    "ratio_actual_over_estimate": 1.0157
+   },
+   {
+    "geoid": "18109",
+    "county": "Morgan",
+    "state": "IN",
+    "class": "rural",
+    "error": 0.006127534084425457,
+    "ratio_actual_over_estimate": 1.0061
+   },
+   {
+    "geoid": "18111",
+    "county": "Newton",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.06094134823272966,
+    "ratio_actual_over_estimate": 0.9409
+   },
+   {
+    "geoid": "18113",
+    "county": "Noble",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.11031577723151068,
+    "ratio_actual_over_estimate": 0.8956
+   },
+   {
+    "geoid": "18115",
+    "county": "Ohio",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.3611140846369247,
+    "ratio_actual_over_estimate": 0.6969
+   },
+   {
+    "geoid": "18117",
+    "county": "Orange",
+    "state": "IN",
+    "class": "rural",
+    "error": 0.06267430626080256,
+    "ratio_actual_over_estimate": 1.0647
+   },
+   {
+    "geoid": "18119",
+    "county": "Owen",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.3236829777327186,
+    "ratio_actual_over_estimate": 0.7235
+   },
+   {
+    "geoid": "18121",
+    "county": "Parke",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.17317353846620637,
+    "ratio_actual_over_estimate": 0.841
+   },
+   {
+    "geoid": "18125",
+    "county": "Pike",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.08800524298585406,
+    "ratio_actual_over_estimate": 0.9158
+   },
+   {
+    "geoid": "18127",
+    "county": "Porter",
+    "state": "IN",
+    "class": "suburban",
+    "error": 0.06981824987674441,
+    "ratio_actual_over_estimate": 1.0723
+   },
+   {
+    "geoid": "18129",
+    "county": "Posey",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.062139876818357906,
+    "ratio_actual_over_estimate": 0.9398
+   },
+   {
+    "geoid": "18133",
+    "county": "Putnam",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.2091367069403126,
+    "ratio_actual_over_estimate": 0.8113
+   },
+   {
+    "geoid": "18135",
+    "county": "Randolph",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.10354113529224178,
+    "ratio_actual_over_estimate": 0.9016
+   },
+   {
+    "geoid": "18137",
+    "county": "Ripley",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.21275090054295812,
+    "ratio_actual_over_estimate": 0.8084
+   },
+   {
+    "geoid": "18139",
+    "county": "Rush",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.007737210315953022,
+    "ratio_actual_over_estimate": 0.9923
+   },
+   {
+    "geoid": "18141",
+    "county": "St. Joseph",
+    "state": "IN",
+    "class": "suburban",
+    "error": 0.04787107236695755,
+    "ratio_actual_over_estimate": 1.049
+   },
+   {
+    "geoid": "18145",
+    "county": "Shelby",
+    "state": "IN",
+    "class": "rural",
+    "error": 0.009599908162832183,
+    "ratio_actual_over_estimate": 1.0096
+   },
+   {
+    "geoid": "18147",
+    "county": "Spencer",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.14072572974347036,
+    "ratio_actual_over_estimate": 0.8687
+   },
+   {
+    "geoid": "18149",
+    "county": "Starke",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.07443042492214529,
+    "ratio_actual_over_estimate": 0.9283
+   },
+   {
+    "geoid": "18151",
+    "county": "Steuben",
+    "state": "IN",
+    "class": "rural",
+    "error": 0.02614476876140967,
+    "ratio_actual_over_estimate": 1.0265
+   },
+   {
+    "geoid": "18153",
+    "county": "Sullivan",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.132296947859385,
+    "ratio_actual_over_estimate": 0.8761
+   },
+   {
+    "geoid": "18155",
+    "county": "Switzerland",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.5051055686945752,
+    "ratio_actual_over_estimate": 0.6034
+   },
+   {
+    "geoid": "18157",
+    "county": "Tippecanoe",
+    "state": "IN",
+    "class": "suburban",
+    "error": 0.11094424137247577,
+    "ratio_actual_over_estimate": 1.1173
+   },
+   {
+    "geoid": "18159",
+    "county": "Tipton",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.13707940946846375,
+    "ratio_actual_over_estimate": 0.8719
+   },
+   {
+    "geoid": "18163",
+    "county": "Vanderburgh",
+    "state": "IN",
+    "class": "suburban",
+    "error": 0.028043371007436334,
+    "ratio_actual_over_estimate": 1.0284
+   },
+   {
+    "geoid": "18165",
+    "county": "Vermillion",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.03716764995508055,
+    "ratio_actual_over_estimate": 0.9635
+   },
+   {
+    "geoid": "18169",
+    "county": "Wabash",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.08756625375348684,
+    "ratio_actual_over_estimate": 0.9162
+   },
+   {
+    "geoid": "18171",
+    "county": "Warren",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.277013157013381,
+    "ratio_actual_over_estimate": 0.758
+   },
+   {
+    "geoid": "18173",
+    "county": "Warrick",
+    "state": "IN",
+    "class": "rural",
+    "error": 0.030885507730927228,
+    "ratio_actual_over_estimate": 1.0314
+   },
+   {
+    "geoid": "18179",
+    "county": "Wells",
+    "state": "IN",
+    "class": "rural",
+    "error": 0.04791751445554958,
+    "ratio_actual_over_estimate": 1.0491
+   },
+   {
+    "geoid": "18181",
+    "county": "White",
+    "state": "IN",
+    "class": "rural",
+    "error": 0.18599529346083732,
+    "ratio_actual_over_estimate": 1.2044
+   },
+   {
+    "geoid": "18183",
+    "county": "Whitley",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.09737014109891222,
+    "ratio_actual_over_estimate": 0.9072
    },
    {
     "geoid": "24001",
     "county": "Allegany",
     "state": "MD",
     "class": "suburban",
-    "error": 0.03650003187824678,
-    "ratio_actual_over_estimate": 1.0372
+    "error": 0.050207118850001925,
+    "ratio_actual_over_estimate": 1.0515
    },
    {
     "geoid": "24003",
     "county": "Anne Arundel",
     "state": "MD",
     "class": "suburban",
-    "error": 0.04186535387842792,
-    "ratio_actual_over_estimate": 1.0428
+    "error": 0.055546986558515546,
+    "ratio_actual_over_estimate": 1.0571
    },
    {
     "geoid": "24005",
     "county": "Baltimore County",
     "state": "MD",
     "class": "suburban",
-    "error": 0.03255513515713989,
-    "ratio_actual_over_estimate": 1.0331
+    "error": 0.04628093760426332,
+    "ratio_actual_over_estimate": 1.0474
    },
    {
     "geoid": "24009",
     "county": "Calvert",
     "state": "MD",
     "class": "suburban",
-    "error": 0.051480281721502756,
-    "ratio_actual_over_estimate": 1.0528
+    "error": 0.06511629902609724,
+    "ratio_actual_over_estimate": 1.0673
    },
    {
     "geoid": "24011",
     "county": "Caroline",
     "state": "MD",
     "class": "rural",
-    "error": 0.09431386105886685,
-    "ratio_actual_over_estimate": 1.0989
+    "error": 0.10774666625026841,
+    "ratio_actual_over_estimate": 1.1138
    },
    {
     "geoid": "24017",
     "county": "Charles",
     "state": "MD",
     "class": "suburban",
-    "error": 0.07264438131049211,
-    "ratio_actual_over_estimate": 1.0753
+    "error": 0.08617999137693752,
+    "ratio_actual_over_estimate": 1.09
    },
    {
     "geoid": "24021",
     "county": "Frederick",
     "state": "MD",
     "class": "suburban",
-    "error": 0.05321737694242826,
-    "ratio_actual_over_estimate": 1.0547
+    "error": 0.06684515307745152,
+    "ratio_actual_over_estimate": 1.0691
    },
    {
     "geoid": "24023",
     "county": "Garrett",
     "state": "MD",
     "class": "rural",
-    "error": 0.0486080550628602,
-    "ratio_actual_over_estimate": 1.0498
+    "error": 0.062257698855315416,
+    "ratio_actual_over_estimate": 1.0642
    },
    {
     "geoid": "24025",
     "county": "Harford",
     "state": "MD",
     "class": "suburban",
-    "error": 0.033899911651464464,
-    "ratio_actual_over_estimate": 1.0345
+    "error": 0.0476193341771008,
+    "ratio_actual_over_estimate": 1.0488
    },
    {
     "geoid": "24027",
     "county": "Howard",
     "state": "MD",
     "class": "suburban",
-    "error": 0.058657058457303124,
-    "ratio_actual_over_estimate": 1.0604
+    "error": 0.07225902752243321,
+    "ratio_actual_over_estimate": 1.0749
    },
    {
     "geoid": "24029",
     "county": "Kent",
     "state": "MD",
     "class": "rural",
-    "error": 0.03960683606223989,
-    "ratio_actual_over_estimate": 1.0404
+    "error": 0.05329918365770959,
+    "ratio_actual_over_estimate": 1.0547
    },
    {
     "geoid": "24033",
     "county": "Prince George's",
     "state": "MD",
     "class": "urban",
-    "error": 0.058537126222800225,
-    "ratio_actual_over_estimate": 1.0603
+    "error": 0.0721396642733663,
+    "ratio_actual_over_estimate": 1.0748
    },
    {
     "geoid": "24035",
     "county": "Queen Anne's",
     "state": "MD",
     "class": "rural",
-    "error": 0.11636501682721676,
-    "ratio_actual_over_estimate": 1.1234
+    "error": 0.129693206386879,
+    "ratio_actual_over_estimate": 1.1385
    },
    {
     "geoid": "24037",
     "county": "St. Mary's",
     "state": "MD",
     "class": "suburban",
-    "error": 0.056151337752047364,
-    "ratio_actual_over_estimate": 1.0578
+    "error": 0.06976519451854314,
+    "ratio_actual_over_estimate": 1.0723
    },
    {
     "geoid": "24039",
     "county": "Somerset",
     "state": "MD",
     "class": "rural",
-    "error": -0.028742877926461755,
-    "ratio_actual_over_estimate": 0.9717
+    "error": -0.014726263948619908,
+    "ratio_actual_over_estimate": 0.9854
    },
    {
     "geoid": "24041",
     "county": "Talbot",
     "state": "MD",
     "class": "rural",
-    "error": 0.047449288252976764,
-    "ratio_actual_over_estimate": 1.0486
+    "error": 0.06110442949523134,
+    "ratio_actual_over_estimate": 1.063
    },
    {
     "geoid": "24043",
     "county": "Washington",
     "state": "MD",
     "class": "suburban",
-    "error": 0.041763170645514394,
-    "ratio_actual_over_estimate": 1.0426
+    "error": 0.05544528810579118,
+    "ratio_actual_over_estimate": 1.057
    },
    {
     "geoid": "24045",
     "county": "Wicomico",
     "state": "MD",
     "class": "suburban",
-    "error": 0.03912217595383419,
-    "ratio_actual_over_estimate": 1.0399
+    "error": 0.05281682288562678,
+    "ratio_actual_over_estimate": 1.0542
    },
    {
     "geoid": "24047",
     "county": "Worcester",
     "state": "MD",
     "class": "suburban",
-    "error": 0.02106108984284128,
-    "ratio_actual_over_estimate": 1.0213
+    "error": 0.03484142262045747,
+    "ratio_actual_over_estimate": 1.0355
    },
    {
     "geoid": "25001",
     "county": "Barnstable",
     "state": "MA",
     "class": "suburban",
-    "error": -0.028988517845015105,
-    "ratio_actual_over_estimate": 0.9714
+    "error": -0.014970738496272534,
+    "ratio_actual_over_estimate": 0.9851
    },
    {
     "geoid": "25005",
     "county": "Bristol",
     "state": "MA",
     "class": "suburban",
-    "error": 0.03006930700944374,
-    "ratio_actual_over_estimate": 1.0305
+    "error": 0.04380690278317548,
+    "ratio_actual_over_estimate": 1.0448
    },
    {
     "geoid": "25007",
     "county": "Dukes",
     "state": "MA",
     "class": "suburban",
-    "error": -0.21093021249842991,
-    "ratio_actual_over_estimate": 0.8098
+    "error": -0.19604926091845207,
+    "ratio_actual_over_estimate": 0.822
    },
    {
     "geoid": "25011",
     "county": "Franklin",
     "state": "MA",
     "class": "rural",
-    "error": -0.031064710728284026,
-    "ratio_actual_over_estimate": 0.9694
+    "error": -0.017037081454558956,
+    "ratio_actual_over_estimate": 0.9831
    },
    {
     "geoid": "25013",
     "county": "Hampden",
     "state": "MA",
     "class": "suburban",
-    "error": 0.017197126045848228,
-    "ratio_actual_over_estimate": 1.0173
+    "error": 0.030995790334877545,
+    "ratio_actual_over_estimate": 1.0315
    },
    {
     "geoid": "25015",
     "county": "Hampshire",
     "state": "MA",
     "class": "suburban",
-    "error": 0.013315092515963238,
-    "ratio_actual_over_estimate": 1.0134
+    "error": 0.027132174043273775,
+    "ratio_actual_over_estimate": 1.0275
    },
    {
     "geoid": "25017",
     "county": "Middlesex",
     "state": "MA",
     "class": "urban",
-    "error": -0.005047963337914518,
-    "ratio_actual_over_estimate": 0.995
+    "error": 0.008856236647448654,
+    "ratio_actual_over_estimate": 1.0089
    },
    {
     "geoid": "25021",
     "county": "Norfolk",
     "state": "MA",
     "class": "suburban",
-    "error": 0.0008644868050235038,
-    "ratio_actual_over_estimate": 1.0009
+    "error": 0.014740636800022078,
+    "ratio_actual_over_estimate": 1.0148
    },
    {
     "geoid": "25025",
     "county": "Suffolk",
     "state": "MA",
     "class": "urban",
-    "error": -0.1458608497020818,
-    "ratio_actual_over_estimate": 0.8643
+    "error": -0.13128860178223517,
+    "ratio_actual_over_estimate": 0.877
    },
    {
     "geoid": "25027",
     "county": "Worcester",
     "state": "MA",
     "class": "suburban",
-    "error": 0.01387270056511667,
-    "ratio_actual_over_estimate": 1.014
+    "error": 0.02768713667470226,
+    "ratio_actual_over_estimate": 1.0281
    },
    {
     "geoid": "36001",
     "county": "Albany",
     "state": "NY",
     "class": "suburban",
-    "error": 0.01079492179054884,
-    "ratio_actual_over_estimate": 1.0109
+    "error": 0.024623959573363614,
+    "ratio_actual_over_estimate": 1.0249
    },
    {
     "geoid": "36007",
     "county": "Broome",
     "state": "NY",
     "class": "suburban",
-    "error": -0.013419431552672029,
-    "ratio_actual_over_estimate": 0.9867
+    "error": 0.0005244845566472894,
+    "ratio_actual_over_estimate": 1.0005
    },
    {
     "geoid": "36011",
     "county": "Cayuga",
     "state": "NY",
     "class": "rural",
-    "error": 0.01160372642275126,
-    "ratio_actual_over_estimate": 1.0117
+    "error": 0.025428927054876954,
+    "ratio_actual_over_estimate": 1.0258
    },
    {
     "geoid": "36013",
     "county": "Chautauqua",
     "state": "NY",
     "class": "rural",
-    "error": 0.016617927973494415,
-    "ratio_actual_over_estimate": 1.0168
+    "error": 0.030419340108164022,
+    "ratio_actual_over_estimate": 1.0309
    },
    {
     "geoid": "36023",
     "county": "Cortland",
     "state": "NY",
     "class": "rural",
-    "error": 0.0022302548449434634,
-    "ratio_actual_over_estimate": 1.0022
+    "error": 0.01609992532985166,
+    "ratio_actual_over_estimate": 1.0162
    },
    {
     "geoid": "36029",
     "county": "Erie",
     "state": "NY",
     "class": "suburban",
-    "error": -0.012661866445810896,
-    "ratio_actual_over_estimate": 0.9874
+    "error": 0.0012784556046268603,
+    "ratio_actual_over_estimate": 1.0013
    },
    {
     "geoid": "36039",
     "county": "Greene",
     "state": "NY",
     "class": "rural",
-    "error": -0.06097769458100155,
-    "ratio_actual_over_estimate": 0.9408
+    "error": -0.04680815139873429,
+    "ratio_actual_over_estimate": 0.9543
    },
    {
     "geoid": "36049",
     "county": "Lewis",
     "state": "NY",
     "class": "rural",
-    "error": -0.014522452672760935,
-    "ratio_actual_over_estimate": 0.9856
+    "error": -0.0005733035837052203,
+    "ratio_actual_over_estimate": 0.9994
    },
    {
     "geoid": "36051",
     "county": "Livingston",
     "state": "NY",
     "class": "rural",
-    "error": -0.019366239355269446,
-    "ratio_actual_over_estimate": 0.9808
+    "error": -0.00539411025513746,
+    "ratio_actual_over_estimate": 0.9946
    },
    {
     "geoid": "36065",
     "county": "Oneida",
     "state": "NY",
     "class": "suburban",
-    "error": -0.011278270700675719,
-    "ratio_actual_over_estimate": 0.9888
+    "error": 0.00265548726103719,
+    "ratio_actual_over_estimate": 1.0027
    },
    {
     "geoid": "36067",
     "county": "Onondaga",
     "state": "NY",
     "class": "suburban",
-    "error": 0.018055190471906783,
-    "ratio_actual_over_estimate": 1.0182
+    "error": 0.03184978391072996,
+    "ratio_actual_over_estimate": 1.0324
    },
    {
     "geoid": "36069",
     "county": "Ontario",
     "state": "NY",
     "class": "suburban",
-    "error": -0.019563384782458032,
-    "ratio_actual_over_estimate": 0.9806
+    "error": -0.005590320380175609,
+    "ratio_actual_over_estimate": 0.9944
    },
    {
     "geoid": "36075",
     "county": "Oswego",
     "state": "NY",
     "class": "rural",
-    "error": 0.028431314806653417,
-    "ratio_actual_over_estimate": 1.0288
+    "error": 0.04217668158299739,
+    "ratio_actual_over_estimate": 1.0431
    },
    {
     "geoid": "36077",
     "county": "Otsego",
     "state": "NY",
     "class": "rural",
-    "error": -0.0012987526459978527,
-    "ratio_actual_over_estimate": 0.9987
+    "error": 0.01258766024243585,
+    "ratio_actual_over_estimate": 1.0127
    },
    {
     "geoid": "36085",
     "county": "Richmond (Staten Island)",
     "state": "NY",
     "class": "urban",
-    "error": -0.3602347013518567,
-    "ratio_actual_over_estimate": 0.6975
+    "error": -0.3446454157694802,
+    "ratio_actual_over_estimate": 0.7085
    },
    {
     "geoid": "36097",
     "county": "Schuyler",
     "state": "NY",
     "class": "rural",
-    "error": 0.08895188940190717,
-    "ratio_actual_over_estimate": 1.093
+    "error": 0.1024101329901961,
+    "ratio_actual_over_estimate": 1.1078
    },
    {
     "geoid": "36101",
     "county": "Steuben",
     "state": "NY",
     "class": "rural",
-    "error": 0.03626412529151631,
-    "ratio_actual_over_estimate": 1.0369
+    "error": 0.04997233145706164,
+    "ratio_actual_over_estimate": 1.0512
    },
    {
     "geoid": "36105",
     "county": "Sullivan",
     "state": "NY",
     "class": "rural",
-    "error": -0.03032530676195573,
-    "ratio_actual_over_estimate": 0.9701
+    "error": -0.01630118538658576,
+    "ratio_actual_over_estimate": 0.9838
    },
    {
     "geoid": "36107",
     "county": "Tioga",
     "state": "NY",
     "class": "rural",
-    "error": 0.010856953013642472,
-    "ratio_actual_over_estimate": 1.0109
+    "error": 0.02468569650641369,
+    "ratio_actual_over_estimate": 1.025
    },
    {
     "geoid": "36109",
     "county": "Tompkins",
     "state": "NY",
     "class": "suburban",
-    "error": -0.17915453190873457,
-    "ratio_actual_over_estimate": 0.836
+    "error": -0.16442433128865008,
+    "ratio_actual_over_estimate": 0.8484
    },
    {
     "geoid": "36111",
     "county": "Ulster",
     "state": "NY",
     "class": "suburban",
-    "error": -0.008754990297796167,
-    "ratio_actual_over_estimate": 0.9913
+    "error": 0.005166796655404732,
+    "ratio_actual_over_estimate": 1.0052
    },
    {
     "geoid": "36113",
     "county": "Warren",
     "state": "NY",
     "class": "rural",
-    "error": -0.03288695901256308,
-    "ratio_actual_over_estimate": 0.9676
+    "error": -0.018850684584023975,
+    "ratio_actual_over_estimate": 0.9813
    },
    {
     "geoid": "36121",
     "county": "Wyoming",
     "state": "NY",
     "class": "rural",
-    "error": -0.00395088735323626,
-    "ratio_actual_over_estimate": 0.9961
+    "error": 0.009948107857447125,
+    "ratio_actual_over_estimate": 1.01
    },
    {
     "geoid": "39003",
     "county": "Allen",
     "state": "OH",
     "class": "suburban",
-    "error": -0.020658982268234927,
-    "ratio_actual_over_estimate": 0.9796
+    "error": -0.006680720105603319,
+    "ratio_actual_over_estimate": 0.9933
    },
    {
     "geoid": "39011",
     "county": "Auglaize",
     "state": "OH",
     "class": "rural",
-    "error": -0.05692752594718388,
-    "ratio_actual_over_estimate": 0.9447
+    "error": -0.04277719767386419,
+    "ratio_actual_over_estimate": 0.9581
    },
    {
     "geoid": "39021",
     "county": "Champaign",
     "state": "OH",
     "class": "rural",
-    "error": -0.11053843291795071,
-    "ratio_actual_over_estimate": 0.8954
+    "error": -0.09613376247047102,
+    "ratio_actual_over_estimate": 0.9083
    },
    {
     "geoid": "39029",
     "county": "Columbiana",
     "state": "OH",
     "class": "suburban",
-    "error": -0.016293858065863018,
-    "ratio_actual_over_estimate": 0.9838
+    "error": -0.0023363050320792944,
+    "ratio_actual_over_estimate": 0.9977
    },
    {
     "geoid": "39033",
     "county": "Crawford",
     "state": "OH",
     "class": "rural",
-    "error": -0.07098385662335426,
-    "ratio_actual_over_estimate": 0.9315
+    "error": -0.05676684196275075,
+    "ratio_actual_over_estimate": 0.9448
    },
    {
     "geoid": "39041",
     "county": "Delaware",
     "state": "OH",
     "class": "suburban",
-    "error": 0.04834811175834015,
-    "ratio_actual_over_estimate": 1.0495
+    "error": 0.06199898878016911,
+    "ratio_actual_over_estimate": 1.064
    },
    {
     "geoid": "39043",
     "county": "Erie",
     "state": "OH",
     "class": "suburban",
-    "error": -0.02963630897517544,
-    "ratio_actual_over_estimate": 0.9708
+    "error": -0.015615456359932514,
+    "ratio_actual_over_estimate": 0.9845
    },
    {
     "geoid": "39051",
     "county": "Fulton",
     "state": "OH",
     "class": "rural",
-    "error": -0.04238833757019554,
-    "ratio_actual_over_estimate": 0.9585
+    "error": -0.028306986469456438,
+    "ratio_actual_over_estimate": 0.9721
    },
    {
     "geoid": "39055",
     "county": "Geauga",
     "state": "OH",
     "class": "suburban",
-    "error": -0.070243374488176,
-    "ratio_actual_over_estimate": 0.9322
+    "error": -0.05602987284100258,
+    "ratio_actual_over_estimate": 0.9455
    },
    {
     "geoid": "39057",
     "county": "Greene",
     "state": "OH",
     "class": "suburban",
-    "error": 0.016784241024009564,
-    "ratio_actual_over_estimate": 1.0169
+    "error": 0.03058486413224315,
+    "ratio_actual_over_estimate": 1.0311
    },
    {
     "geoid": "39061",
     "county": "Hamilton",
     "state": "OH",
     "class": "urban",
-    "error": 0.02506872056611699,
-    "ratio_actual_over_estimate": 1.0254
+    "error": 0.03883004024417969,
+    "ratio_actual_over_estimate": 1.0396
    },
    {
     "geoid": "39063",
     "county": "Hancock",
     "state": "OH",
     "class": "rural",
-    "error": -0.03385518034828437,
-    "ratio_actual_over_estimate": 0.9667
+    "error": -0.019814312460438008,
+    "ratio_actual_over_estimate": 0.9804
    },
    {
     "geoid": "39077",
     "county": "Huron",
     "state": "OH",
     "class": "rural",
-    "error": -0.08209414205854365,
-    "ratio_actual_over_estimate": 0.9212
+    "error": -0.06782441771043822,
+    "ratio_actual_over_estimate": 0.9344
    },
    {
     "geoid": "39083",
     "county": "Knox",
     "state": "OH",
     "class": "rural",
-    "error": -0.16495698834991135,
-    "ratio_actual_over_estimate": 0.8479
+    "error": -0.15029414406271735,
+    "ratio_actual_over_estimate": 0.8605
    },
    {
     "geoid": "39089",
     "county": "Licking",
     "state": "OH",
     "class": "suburban",
-    "error": 0.14767768779680218,
-    "ratio_actual_over_estimate": 1.1591
+    "error": 0.16085732301811861,
+    "ratio_actual_over_estimate": 1.1745
    },
    {
     "geoid": "39091",
     "county": "Logan",
     "state": "OH",
     "class": "rural",
-    "error": -0.0766461634754986,
-    "ratio_actual_over_estimate": 0.9262
+    "error": -0.062402285560439794,
+    "ratio_actual_over_estimate": 0.9395
    },
    {
     "geoid": "39093",
     "county": "Lorain",
     "state": "OH",
     "class": "suburban",
-    "error": 0.04160485013419315,
-    "ratio_actual_over_estimate": 1.0425
+    "error": 0.05528771870250631,
+    "ratio_actual_over_estimate": 1.0568
    },
    {
     "geoid": "39097",
     "county": "Madison",
     "state": "OH",
     "class": "rural",
-    "error": -0.02484549552124231,
-    "ratio_actual_over_estimate": 0.9755
+    "error": -0.010847371600190905,
+    "ratio_actual_over_estimate": 0.9892
    },
    {
     "geoid": "39107",
     "county": "Mercer",
     "state": "OH",
     "class": "rural",
-    "error": -0.05169061746603261,
-    "ratio_actual_over_estimate": 0.9496
+    "error": -0.037565134261827296,
+    "ratio_actual_over_estimate": 0.9631
    },
    {
     "geoid": "39109",
     "county": "Miami",
     "state": "OH",
     "class": "suburban",
-    "error": 0.04908890020002413,
-    "ratio_actual_over_estimate": 1.0503
+    "error": 0.0627362627552362,
+    "ratio_actual_over_estimate": 1.0647
    },
    {
     "geoid": "39125",
     "county": "Paulding",
     "state": "OH",
     "class": "rural",
-    "error": -0.028393452594075733,
-    "ratio_actual_over_estimate": 0.972
+    "error": -0.014378496368429625,
+    "ratio_actual_over_estimate": 0.9857
    },
    {
     "geoid": "39133",
     "county": "Portage",
     "state": "OH",
     "class": "suburban",
-    "error": 0.25716557923191585,
-    "ratio_actual_over_estimate": 1.2933
+    "error": 0.2698257793247241,
+    "ratio_actual_over_estimate": 1.3097
    },
    {
     "geoid": "39139",
     "county": "Richland",
     "state": "OH",
     "class": "suburban",
-    "error": 0.0452592941312851,
-    "ratio_actual_over_estimate": 1.0463
+    "error": 0.05892482519713679,
+    "ratio_actual_over_estimate": 1.0607
    },
    {
     "geoid": "39141",
     "county": "Ross",
     "state": "OH",
     "class": "rural",
-    "error": -0.09082868904960177,
-    "ratio_actual_over_estimate": 0.9132
+    "error": -0.07651752605034239,
+    "ratio_actual_over_estimate": 0.9263
    },
    {
     "geoid": "39147",
     "county": "Seneca",
     "state": "OH",
     "class": "rural",
-    "error": 0.176051907820426,
-    "ratio_actual_over_estimate": 1.1925
+    "error": 0.18909692937413866,
+    "ratio_actual_over_estimate": 1.2082
    },
    {
     "geoid": "39149",
     "county": "Shelby",
     "state": "OH",
     "class": "rural",
-    "error": -0.05403420773154202,
-    "ratio_actual_over_estimate": 0.9474
+    "error": -0.03989760600916287,
+    "ratio_actual_over_estimate": 0.9609
    },
    {
     "geoid": "39151",
     "county": "Stark",
     "state": "OH",
     "class": "suburban",
-    "error": 0.010462081159969557,
-    "ratio_actual_over_estimate": 1.0105
+    "error": 0.024292698013432708,
+    "ratio_actual_over_estimate": 1.0246
    },
    {
     "geoid": "39155",
     "county": "Trumbull",
     "state": "OH",
     "class": "suburban",
-    "error": -0.05194085193074295,
-    "ratio_actual_over_estimate": 0.9494
+    "error": -0.03781418155807882,
+    "ratio_actual_over_estimate": 0.9629
    },
    {
     "geoid": "39157",
     "county": "Tuscarawas",
     "state": "OH",
     "class": "rural",
-    "error": -0.03309885534862732,
-    "ratio_actual_over_estimate": 0.9674
+    "error": -0.019061575636315636,
+    "ratio_actual_over_estimate": 0.9811
    },
    {
     "geoid": "39159",
     "county": "Union",
     "state": "OH",
     "class": "rural",
-    "error": -0.05834484450170341,
-    "ratio_actual_over_estimate": 0.9433
+    "error": -0.04418779215108298,
+    "ratio_actual_over_estimate": 0.9568
    },
    {
     "geoid": "39161",
     "county": "Van Wert",
     "state": "OH",
     "class": "rural",
-    "error": -0.04297378119518491,
-    "ratio_actual_over_estimate": 0.9579
+    "error": -0.028889652618502182,
+    "ratio_actual_over_estimate": 0.9715
    },
    {
     "geoid": "39171",
     "county": "Williams",
     "state": "OH",
     "class": "rural",
-    "error": -0.0013284042309588684,
-    "ratio_actual_over_estimate": 0.9987
+    "error": 0.012558149331248367,
+    "ratio_actual_over_estimate": 1.0126
    },
    {
     "geoid": "39173",
     "county": "Wood",
     "state": "OH",
     "class": "suburban",
-    "error": 0.23499548943493564,
-    "ratio_actual_over_estimate": 1.2649
+    "error": 0.2477608694092065,
+    "ratio_actual_over_estimate": 1.2812
    },
    {
     "geoid": "42003",
     "county": "Allegheny",
     "state": "PA",
     "class": "urban",
-    "error": 0.040118228272527263,
-    "ratio_actual_over_estimate": 1.0409
+    "error": 0.053808149708583476,
+    "ratio_actual_over_estimate": 1.0553
    },
    {
     "geoid": "42009",
     "county": "Bedford",
     "state": "PA",
     "class": "rural",
-    "error": -0.11741037296312441,
-    "ratio_actual_over_estimate": 0.8892
+    "error": -0.10297310048985285,
+    "ratio_actual_over_estimate": 0.9022
    },
    {
     "geoid": "42049",
     "county": "Erie",
     "state": "PA",
     "class": "suburban",
-    "error": -0.09309480703488793,
-    "ratio_actual_over_estimate": 0.9111
+    "error": -0.07877289306333861,
+    "ratio_actual_over_estimate": 0.9242
    },
    {
     "geoid": "42063",
     "county": "Indiana",
     "state": "PA",
     "class": "rural",
-    "error": 0.0451692613007709,
-    "ratio_actual_over_estimate": 1.0462
+    "error": 0.058835219502575954,
+    "ratio_actual_over_estimate": 1.0606
    },
    {
     "geoid": "42091",
     "county": "Montgomery",
     "state": "PA",
     "class": "suburban",
-    "error": 0.014714269191106744,
-    "ratio_actual_over_estimate": 1.0148
+    "error": 0.028524712710263744,
+    "ratio_actual_over_estimate": 1.0289
    },
    {
     "geoid": "42133",
     "county": "York",
     "state": "PA",
     "class": "suburban",
-    "error": -0.047142757583026176,
-    "ratio_actual_over_estimate": 0.954
+    "error": -0.03303885044674766,
+    "ratio_actual_over_estimate": 0.9675
    },
    {
     "geoid": "49011",
     "county": "Davis",
     "state": "UT",
     "class": "suburban",
-    "error": 0.04286493309302597,
-    "ratio_actual_over_estimate": 1.0438
+    "error": 0.05654182354499153,
+    "ratio_actual_over_estimate": 1.0582
    },
    {
     "geoid": "49035",
     "county": "Salt Lake",
     "state": "UT",
     "class": "suburban",
-    "error": -0.033285595126037626,
-    "ratio_actual_over_estimate": 0.9673
+    "error": -0.019247429478313316,
+    "ratio_actual_over_estimate": 0.9809
    },
    {
     "geoid": "49045",
     "county": "Tooele",
     "state": "UT",
     "class": "rural",
-    "error": 0.1420857934278408,
-    "ratio_actual_over_estimate": 1.1527
+    "error": 0.1552919578509902,
+    "ratio_actual_over_estimate": 1.168
    },
    {
     "geoid": "49049",
     "county": "Utah",
     "state": "UT",
     "class": "suburban",
-    "error": 0.15353174059414423,
-    "ratio_actual_over_estimate": 1.1659
+    "error": 0.16668360287520928,
+    "ratio_actual_over_estimate": 1.1814
+   },
+   {
+    "geoid": "53003",
+    "county": "Asotin",
+    "state": "WA",
+    "class": "rural",
+    "error": 0.2025576698008904,
+    "ratio_actual_over_estimate": 1.2245
+   },
+   {
+    "geoid": "53011",
+    "county": "Clark",
+    "state": "WA",
+    "class": "suburban",
+    "error": 0.20142856307407775,
+    "ratio_actual_over_estimate": 1.2231
+   },
+   {
+    "geoid": "53013",
+    "county": "Columbia",
+    "state": "WA",
+    "class": "rural",
+    "error": 0.1236774407890805,
+    "ratio_actual_over_estimate": 1.1317
+   },
+   {
+    "geoid": "53015",
+    "county": "Cowlitz",
+    "state": "WA",
+    "class": "rural",
+    "error": 0.23123337225656398,
+    "ratio_actual_over_estimate": 1.2602
+   },
+   {
+    "geoid": "53017",
+    "county": "Douglas",
+    "state": "WA",
+    "class": "rural",
+    "error": 0.14300517751771202,
+    "ratio_actual_over_estimate": 1.1537
+   },
+   {
+    "geoid": "53021",
+    "county": "Franklin",
+    "state": "WA",
+    "class": "rural",
+    "error": 0.03822356141039006,
+    "ratio_actual_over_estimate": 1.039
+   },
+   {
+    "geoid": "53027",
+    "county": "Grays Harbor",
+    "state": "WA",
+    "class": "rural",
+    "error": 0.13797643266709347,
+    "ratio_actual_over_estimate": 1.1479
+   },
+   {
+    "geoid": "53029",
+    "county": "Island",
+    "state": "WA",
+    "class": "suburban",
+    "error": 0.19609403748221982,
+    "ratio_actual_over_estimate": 1.2166
+   },
+   {
+    "geoid": "53031",
+    "county": "Jefferson",
+    "state": "WA",
+    "class": "rural",
+    "error": 0.08524049022364555,
+    "ratio_actual_over_estimate": 1.089
+   },
+   {
+    "geoid": "53033",
+    "county": "King",
+    "state": "WA",
+    "class": "suburban",
+    "error": 0.05622252046358798,
+    "ratio_actual_over_estimate": 1.0578
+   },
+   {
+    "geoid": "53037",
+    "county": "Kittitas",
+    "state": "WA",
+    "class": "rural",
+    "error": 0.0553109979312737,
+    "ratio_actual_over_estimate": 1.0569
+   },
+   {
+    "geoid": "53049",
+    "county": "Pacific",
+    "state": "WA",
+    "class": "rural",
+    "error": 0.6113324494505711,
+    "ratio_actual_over_estimate": 1.8429
+   },
+   {
+    "geoid": "53053",
+    "county": "Pierce",
+    "state": "WA",
+    "class": "suburban",
+    "error": 0.10125963775193335,
+    "ratio_actual_over_estimate": 1.1066
+   },
+   {
+    "geoid": "53055",
+    "county": "San Juan",
+    "state": "WA",
+    "class": "suburban",
+    "error": -0.14542033916450342,
+    "ratio_actual_over_estimate": 0.8647
+   },
+   {
+    "geoid": "53059",
+    "county": "Skamania",
+    "state": "WA",
+    "class": "rural",
+    "error": 0.08652066365242982,
+    "ratio_actual_over_estimate": 1.0904
+   },
+   {
+    "geoid": "53061",
+    "county": "Snohomish",
+    "state": "WA",
+    "class": "suburban",
+    "error": 0.12146012192811204,
+    "ratio_actual_over_estimate": 1.1291
+   },
+   {
+    "geoid": "53063",
+    "county": "Spokane",
+    "state": "WA",
+    "class": "suburban",
+    "error": 0.050482325640346354,
+    "ratio_actual_over_estimate": 1.0518
+   },
+   {
+    "geoid": "53065",
+    "county": "Stevens",
+    "state": "WA",
+    "class": "rural",
+    "error": -0.02343765571187076,
+    "ratio_actual_over_estimate": 0.9768
+   },
+   {
+    "geoid": "53069",
+    "county": "Wahkiakum",
+    "state": "WA",
+    "class": "rural",
+    "error": 0.020146871283282602,
+    "ratio_actual_over_estimate": 1.0204
+   },
+   {
+    "geoid": "53071",
+    "county": "Walla Walla",
+    "state": "WA",
+    "class": "rural",
+    "error": 0.07710598021121237,
+    "ratio_actual_over_estimate": 1.0802
+   },
+   {
+    "geoid": "53073",
+    "county": "Whatcom",
+    "state": "WA",
+    "class": "rural",
+    "error": 0.1349287881325088,
+    "ratio_actual_over_estimate": 1.1445
+   },
+   {
+    "geoid": "53077",
+    "county": "Yakima",
+    "state": "WA",
+    "class": "rural",
+    "error": 0.10415565163089262,
+    "ratio_actual_over_estimate": 1.1098
    }
   ],
   "errors_hide_one_state": [
@@ -1055,916 +1793,1559 @@
     "county": "Capitol Planning Region",
     "state": "CT",
     "class": "suburban",
-    "error": 0.03421425598955889
+    "error": 0.048523305986625145
    },
    {
     "geoid": "09120",
     "county": "Greater Bridgeport Planning Region",
     "state": "CT",
     "class": "urban",
-    "error": -0.0045075890961436965
+    "error": 0.009801460900922557
    },
    {
     "geoid": "09130",
     "county": "Lower Connecticut River Valley Planning Region",
     "state": "CT",
     "class": "suburban",
-    "error": -0.004965503181842829
+    "error": 0.009343546815223425
    },
    {
     "geoid": "09150",
     "county": "Northeastern Connecticut Planning Region",
     "state": "CT",
     "class": "suburban",
-    "error": 0.009650591490247037
+    "error": 0.02395964148731329
    },
    {
     "geoid": "09170",
     "county": "South Central Connecticut Planning Region",
     "state": "CT",
     "class": "suburban",
-    "error": -0.002181776475029984
+    "error": 0.01212727352203627
    },
    {
     "geoid": "09190",
     "county": "Western Connecticut Planning Region",
     "state": "CT",
     "class": "suburban",
-    "error": -0.04404904183022211
+    "error": -0.029739991833155857
+   },
+   {
+    "geoid": "18001",
+    "county": "Adams",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.19797199917098574
+   },
+   {
+    "geoid": "18005",
+    "county": "Bartholomew",
+    "state": "IN",
+    "class": "suburban",
+    "error": -0.049609497107266344
+   },
+   {
+    "geoid": "18007",
+    "county": "Benton",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.01921033631086031
+   },
+   {
+    "geoid": "18011",
+    "county": "Boone",
+    "state": "IN",
+    "class": "rural",
+    "error": 0.1572341517778259
+   },
+   {
+    "geoid": "18015",
+    "county": "Carroll",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.08723835464260357
+   },
+   {
+    "geoid": "18019",
+    "county": "Clark",
+    "state": "IN",
+    "class": "suburban",
+    "error": -0.02213828443069695
+   },
+   {
+    "geoid": "18027",
+    "county": "Daviess",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.1395595400065133
+   },
+   {
+    "geoid": "18029",
+    "county": "Dearborn",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.1723296091672469
+   },
+   {
+    "geoid": "18031",
+    "county": "Decatur",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.15823366404120723
+   },
+   {
+    "geoid": "18035",
+    "county": "Delaware",
+    "state": "IN",
+    "class": "suburban",
+    "error": -0.03225434317525457
+   },
+   {
+    "geoid": "18037",
+    "county": "Dubois",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.020293959951404435
+   },
+   {
+    "geoid": "18039",
+    "county": "Elkhart",
+    "state": "IN",
+    "class": "suburban",
+    "error": 0.003582029718227582
+   },
+   {
+    "geoid": "18041",
+    "county": "Fayette",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.07470362367987193
+   },
+   {
+    "geoid": "18043",
+    "county": "Floyd",
+    "state": "IN",
+    "class": "suburban",
+    "error": 0.13884593256255043
+   },
+   {
+    "geoid": "18045",
+    "county": "Fountain",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.04988261898130388
+   },
+   {
+    "geoid": "18047",
+    "county": "Franklin",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.3254653450876124
+   },
+   {
+    "geoid": "18051",
+    "county": "Gibson",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.04034925988451437
+   },
+   {
+    "geoid": "18053",
+    "county": "Grant",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.10412042830002435
+   },
+   {
+    "geoid": "18055",
+    "county": "Greene",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.06409008344810199
+   },
+   {
+    "geoid": "18057",
+    "county": "Hamilton",
+    "state": "IN",
+    "class": "suburban",
+    "error": 0.0727860175331263
+   },
+   {
+    "geoid": "18059",
+    "county": "Hancock",
+    "state": "IN",
+    "class": "suburban",
+    "error": 0.08359007757621947
+   },
+   {
+    "geoid": "18061",
+    "county": "Harrison",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.17355546705173552
+   },
+   {
+    "geoid": "18065",
+    "county": "Henry",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.12666243570717298
+   },
+   {
+    "geoid": "18067",
+    "county": "Howard",
+    "state": "IN",
+    "class": "suburban",
+    "error": 0.003246742488690252
+   },
+   {
+    "geoid": "18069",
+    "county": "Huntington",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.0022227188738710574
+   },
+   {
+    "geoid": "18071",
+    "county": "Jackson",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.1344690128566682
+   },
+   {
+    "geoid": "18073",
+    "county": "Jasper",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.07037663556075535
+   },
+   {
+    "geoid": "18077",
+    "county": "Jefferson",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.09691523131862786
+   },
+   {
+    "geoid": "18079",
+    "county": "Jennings",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.23091036561710185
+   },
+   {
+    "geoid": "18085",
+    "county": "Kosciusko",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.09514152370203749
+   },
+   {
+    "geoid": "18087",
+    "county": "LaGrange",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.3030983207276137
+   },
+   {
+    "geoid": "18091",
+    "county": "LaPorte",
+    "state": "IN",
+    "class": "suburban",
+    "error": -0.06626173863901433
+   },
+   {
+    "geoid": "18093",
+    "county": "Lawrence",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.12670257244178346
+   },
+   {
+    "geoid": "18097",
+    "county": "Marion",
+    "state": "IN",
+    "class": "urban",
+    "error": 0.05428859113952856
+   },
+   {
+    "geoid": "18099",
+    "county": "Marshall",
+    "state": "IN",
+    "class": "rural",
+    "error": 0.03642134048387637
+   },
+   {
+    "geoid": "18101",
+    "county": "Martin",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.0977988079136434
+   },
+   {
+    "geoid": "18103",
+    "county": "Miami",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.03276270148970952
+   },
+   {
+    "geoid": "18105",
+    "county": "Monroe",
+    "state": "IN",
+    "class": "suburban",
+    "error": -0.11277476192734928
+   },
+   {
+    "geoid": "18107",
+    "county": "Montgomery",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.016908662997922312
+   },
+   {
+    "geoid": "18109",
+    "county": "Morgan",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.026348325631585214
+   },
+   {
+    "geoid": "18111",
+    "county": "Newton",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.09306970078647528
+   },
+   {
+    "geoid": "18113",
+    "county": "Noble",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.1421883037282678
+   },
+   {
+    "geoid": "18115",
+    "county": "Ohio",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.39168713803831695
+   },
+   {
+    "geoid": "18117",
+    "county": "Orange",
+    "state": "IN",
+    "class": "rural",
+    "error": 0.029905458087919466
+   },
+   {
+    "geoid": "18119",
+    "county": "Owen",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.3544499746932
+   },
+   {
+    "geoid": "18121",
+    "county": "Parke",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.20472037708091842
+   },
+   {
+    "geoid": "18125",
+    "county": "Pike",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.11999336810564568
+   },
+   {
+    "geoid": "18127",
+    "county": "Porter",
+    "state": "IN",
+    "class": "suburban",
+    "error": 0.03701238645196524
+   },
+   {
+    "geoid": "18129",
+    "county": "Posey",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.09426201937943188
+   },
+   {
+    "geoid": "18133",
+    "county": "Putnam",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.24049720789453707
+   },
+   {
+    "geoid": "18135",
+    "county": "Randolph",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.13544876356070495
+   },
+   {
+    "geoid": "18137",
+    "county": "Ripley",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.24409267510545904
+   },
+   {
+    "geoid": "18139",
+    "county": "Rush",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.040141231978075724
+   },
+   {
+    "geoid": "18141",
+    "county": "St. Joseph",
+    "state": "IN",
+    "class": "suburban",
+    "error": 0.015178924887824942
+   },
+   {
+    "geoid": "18145",
+    "county": "Shelby",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.02289394312871427
+   },
+   {
+    "geoid": "18147",
+    "county": "Spencer",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.17244069171944013
+   },
+   {
+    "geoid": "18149",
+    "county": "Starke",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.10648888588682659
+   },
+   {
+    "geoid": "18151",
+    "county": "Steuben",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.006434807196450655
+   },
+   {
+    "geoid": "18153",
+    "county": "Sullivan",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.16405558228035003
+   },
+   {
+    "geoid": "18155",
+    "county": "Switzerland",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.5349325522303838
+   },
+   {
+    "geoid": "18157",
+    "county": "Tippecanoe",
+    "state": "IN",
+    "class": "suburban",
+    "error": 0.07792528990885862
+   },
+   {
+    "geoid": "18159",
+    "county": "Tipton",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.16881326429559937
+   },
+   {
+    "geoid": "18163",
+    "county": "Vanderburgh",
+    "state": "IN",
+    "class": "suburban",
+    "error": -0.004546042267760925
+   },
+   {
+    "geoid": "18165",
+    "county": "Vermillion",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.06941918229264818
+   },
+   {
+    "geoid": "18169",
+    "county": "Wabash",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.11955665342888658
+   },
+   {
+    "geoid": "18171",
+    "county": "Warren",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.30802196651644964
+   },
+   {
+    "geoid": "18173",
+    "county": "Warrick",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.0017186316412829347
+   },
+   {
+    "geoid": "18179",
+    "county": "Wells",
+    "state": "IN",
+    "class": "rural",
+    "error": 0.015225126343833599
+   },
+   {
+    "geoid": "18181",
+    "county": "White",
+    "state": "IN",
+    "class": "rural",
+    "error": 0.15258747644235818
+   },
+   {
+    "geoid": "18183",
+    "county": "Whitley",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.12930974343055326
    },
    {
     "geoid": "24001",
     "county": "Allegany",
     "state": "MD",
     "class": "suburban",
-    "error": 0.04718736083999006
+    "error": 0.05666165069111999
    },
    {
     "geoid": "24003",
     "county": "Anne Arundel",
     "state": "MD",
     "class": "suburban",
-    "error": 0.05249956084016941
+    "error": 0.061973850691299334
    },
    {
     "geoid": "24005",
     "county": "Baltimore County",
     "state": "MD",
     "class": "suburban",
-    "error": 0.043281522502260465
+    "error": 0.05275581235339039
    },
    {
     "geoid": "24009",
     "county": "Calvert",
     "state": "MD",
     "class": "suburban",
-    "error": 0.06201929137786726
+    "error": 0.0714935812289972
    },
    {
     "geoid": "24011",
     "county": "Caroline",
     "state": "MD",
     "class": "rural",
-    "error": 0.10442877587030697
+    "error": 0.11390306572143691
    },
    {
     "geoid": "24017",
     "county": "Charles",
     "state": "MD",
     "class": "suburban",
-    "error": 0.08297384542637158
+    "error": 0.09244813527750151
    },
    {
     "geoid": "24021",
     "county": "Frederick",
     "state": "MD",
     "class": "suburban",
-    "error": 0.06373918763620934
+    "error": 0.07321347748733927
    },
    {
     "geoid": "24023",
     "county": "Garrett",
     "state": "MD",
     "class": "rural",
-    "error": 0.05917550260693405
+    "error": 0.06864979245806398
    },
    {
     "geoid": "24025",
     "county": "Harford",
     "state": "MD",
     "class": "suburban",
-    "error": 0.04461298437782935
+    "error": 0.05408727422895928
    },
    {
     "geoid": "24027",
     "county": "Howard",
     "state": "MD",
     "class": "suburban",
-    "error": 0.06912501091826367
+    "error": 0.0785993007693936
    },
    {
     "geoid": "24029",
     "county": "Kent",
     "state": "MD",
     "class": "rural",
-    "error": 0.050263404586517894
+    "error": 0.05973769443764782
    },
    {
     "geoid": "24033",
     "county": "Prince George's",
     "state": "MD",
     "class": "urban",
-    "error": 0.06900626613162715
+    "error": 0.07848055598275708
    },
    {
     "geoid": "24035",
     "county": "Queen Anne's",
     "state": "MD",
     "class": "rural",
-    "error": 0.12626160336372272
+    "error": 0.13573589321485263
    },
    {
     "geoid": "24037",
     "county": "St. Mary's",
     "state": "MD",
     "class": "suburban",
-    "error": 0.06664409932890153
+    "error": 0.07611838918003146
    },
    {
     "geoid": "24039",
     "county": "Somerset",
     "state": "MD",
     "class": "rural",
-    "error": -0.017409579560711458
+    "error": -0.00793528970958153
    },
    {
     "geoid": "24041",
     "county": "Talbot",
     "state": "MD",
     "class": "rural",
-    "error": 0.05802820873576232
+    "error": 0.06750249858689225
    },
    {
     "geoid": "24043",
     "county": "Washington",
     "state": "MD",
     "class": "suburban",
-    "error": 0.05239838932243325
+    "error": 0.06187267917356318
    },
    {
     "geoid": "24045",
     "county": "Wicomico",
     "state": "MD",
     "class": "suburban",
-    "error": 0.0497835430930469
+    "error": 0.05925783294417683
    },
    {
     "geoid": "24047",
     "county": "Worcester",
     "state": "MD",
     "class": "suburban",
-    "error": 0.031901279616816304
+    "error": 0.04137556946794623
    },
    {
     "geoid": "25001",
     "county": "Barnstable",
     "state": "MA",
     "class": "suburban",
-    "error": -0.03247229534399635
+    "error": -0.016013709743641996
    },
    {
     "geoid": "25005",
     "county": "Bristol",
     "state": "MA",
     "class": "suburban",
-    "error": 0.026000798571309443
+    "error": 0.0424593841716638
    },
    {
     "geoid": "25007",
     "county": "Dukes",
     "state": "MA",
     "class": "suburban",
-    "error": -0.2126125870800506
+    "error": -0.19615400147969625
    },
    {
     "geoid": "25011",
     "county": "Franklin",
     "state": "MA",
     "class": "rural",
-    "error": -0.034527931862084395
+    "error": -0.01806934626173004
    },
    {
     "geoid": "25013",
     "county": "Hampden",
     "state": "MA",
     "class": "suburban",
-    "error": 0.01325606494398715
+    "error": 0.029714650544341505
    },
    {
     "geoid": "25015",
     "county": "Hampshire",
     "state": "MA",
     "class": "suburban",
-    "error": 0.009412467389645574
+    "error": 0.025871052989999928
    },
    {
     "geoid": "25017",
     "county": "Middlesex",
     "state": "MA",
     "class": "urban",
-    "error": -0.008768776030035376
+    "error": 0.007689809570318978
    },
    {
     "geoid": "25021",
     "county": "Norfolk",
     "state": "MA",
     "class": "suburban",
-    "error": -0.0029148649974234733
+    "error": 0.013543720602930881
    },
    {
     "geoid": "25025",
     "county": "Suffolk",
     "state": "MA",
     "class": "urban",
-    "error": -0.14818747540049804
+    "error": -0.1317288898001437
    },
    {
     "geoid": "25027",
     "county": "Worcester",
     "state": "MA",
     "class": "suburban",
-    "error": 0.009964554567025205
+    "error": 0.02642314016737956
    },
    {
     "geoid": "36001",
     "county": "Albany",
     "state": "NY",
     "class": "suburban",
-    "error": 0.003775256845105171
+    "error": 0.023192812311465492
    },
    {
     "geoid": "36007",
     "county": "Broome",
     "state": "NY",
     "class": "suburban",
-    "error": -0.020199350425410552
+    "error": -0.0007817949590502304
    },
    {
     "geoid": "36011",
     "county": "Cayuga",
     "state": "NY",
     "class": "rural",
-    "error": 0.004576053510652121
+    "error": 0.023993608977012443
    },
    {
     "geoid": "36013",
     "county": "Chautauqua",
     "state": "NY",
     "class": "rural",
-    "error": 0.00954060950148692
+    "error": 0.02895816496784724
    },
    {
     "geoid": "36023",
     "county": "Cortland",
     "state": "NY",
     "class": "rural",
-    "error": -0.004704611417870451
+    "error": 0.01471294404848987
    },
    {
     "geoid": "36029",
     "county": "Erie",
     "state": "NY",
     "class": "suburban",
-    "error": -0.01944928596317181
+    "error": -3.173049681148843e-05
    },
    {
     "geoid": "36039",
     "county": "Greene",
     "state": "NY",
     "class": "rural",
-    "error": -0.06728673956237047
+    "error": -0.04786918409601014
    },
    {
     "geoid": "36049",
     "county": "Lewis",
     "state": "NY",
     "class": "rural",
-    "error": -0.021291450544310454
+    "error": -0.0018738950779501329
    },
    {
     "geoid": "36051",
     "county": "Livingston",
     "state": "NY",
     "class": "rural",
-    "error": -0.026087278942833726
+    "error": -0.006669723476473405
    },
    {
     "geoid": "36065",
     "county": "Oneida",
     "state": "NY",
     "class": "suburban",
-    "error": -0.018079389185810237
+    "error": 0.001338166280550085
    },
    {
     "geoid": "36067",
     "county": "Onondaga",
     "state": "NY",
     "class": "suburban",
-    "error": 0.010963641678132824
+    "error": 0.030381197144493145
    },
    {
     "geoid": "36069",
     "county": "Ontario",
     "state": "NY",
     "class": "suburban",
-    "error": -0.02628247243509966
+    "error": -0.006864916968739337
    },
    {
     "geoid": "36075",
     "county": "Oswego",
     "state": "NY",
     "class": "rural",
-    "error": 0.02123703210857504
+    "error": 0.04065458757493536
    },
    {
     "geoid": "36077",
     "county": "Otsego",
     "state": "NY",
     "class": "rural",
-    "error": -0.00819867824058463
+    "error": 0.011218877225775692
    },
    {
     "geoid": "36085",
     "county": "Richmond (Staten Island)",
     "state": "NY",
     "class": "urban",
-    "error": -0.363580805672128
+    "error": -0.3441632502057677
    },
    {
     "geoid": "36097",
     "county": "Schuyler",
     "state": "NY",
     "class": "rural",
-    "error": 0.0811583930939748
+    "error": 0.10057594856033511
    },
    {
     "geoid": "36101",
     "county": "Steuben",
     "state": "NY",
     "class": "rural",
-    "error": 0.02899229001437989
+    "error": 0.04840984548074021
    },
    {
     "geoid": "36105",
     "county": "Sullivan",
     "state": "NY",
     "class": "rural",
-    "error": -0.03693784073163204
+    "error": -0.017520285265271718
    },
    {
     "geoid": "36107",
     "county": "Tioga",
     "state": "NY",
     "class": "rural",
-    "error": 0.003836673897673115
+    "error": 0.023254229364033437
    },
    {
     "geoid": "36109",
     "county": "Tompkins",
     "state": "NY",
     "class": "suburban",
-    "error": -0.1842935091937893
+    "error": -0.16487595372742897
    },
    {
     "geoid": "36111",
     "county": "Ulster",
     "state": "NY",
     "class": "suburban",
-    "error": -0.015581091757216621
+    "error": 0.0038364637091437004
    },
    {
     "geoid": "36113",
     "county": "Warren",
     "state": "NY",
     "class": "rural",
-    "error": -0.03947413008866902
+    "error": -0.020056574622308698
    },
    {
     "geoid": "36121",
     "county": "Wyoming",
     "state": "NY",
     "class": "rural",
-    "error": -0.01082455418834543
+    "error": 0.008593001278014892
    },
    {
     "geoid": "39003",
     "county": "Allen",
     "state": "OH",
     "class": "suburban",
-    "error": -0.02278692896971521
+    "error": -0.0047894450212061235
    },
    {
     "geoid": "39011",
     "county": "Auglaize",
     "state": "OH",
     "class": "rural",
-    "error": -0.05869637815679338
+    "error": -0.04069889420828429
    },
    {
     "geoid": "39021",
     "county": "Champaign",
     "state": "OH",
     "class": "rural",
-    "error": -0.1117764840684437
+    "error": -0.09377900011993462
    },
    {
     "geoid": "39029",
     "county": "Columbiana",
     "state": "OH",
     "class": "suburban",
-    "error": -0.018465023818851928
+    "error": -0.0004675398703428424
    },
    {
     "geoid": "39033",
     "county": "Crawford",
     "state": "OH",
     "class": "rural",
-    "error": -0.07261353724211059
+    "error": -0.0546160532936015
    },
    {
     "geoid": "39041",
     "county": "Delaware",
     "state": "OH",
     "class": "suburban",
-    "error": 0.0455369265021413
+    "error": 0.06353441045065039
    },
    {
     "geoid": "39043",
     "county": "Erie",
     "state": "OH",
     "class": "suburban",
-    "error": -0.03167537125381473
+    "error": -0.013677887305305642
    },
    {
     "geoid": "39051",
     "county": "Fulton",
     "state": "OH",
     "class": "rural",
-    "error": -0.04430114213997324
+    "error": -0.026303658191464158
    },
    {
     "geoid": "39055",
     "county": "Geauga",
     "state": "OH",
     "class": "suburban",
-    "error": -0.07188038661322121
+    "error": -0.05388290266471213
    },
    {
     "geoid": "39057",
     "county": "Greene",
     "state": "OH",
     "class": "suburban",
-    "error": 0.014285569339437754
+    "error": 0.03228305328794684
    },
    {
     "geoid": "39061",
     "county": "Hamilton",
     "state": "OH",
     "class": "urban",
-    "error": 0.02248802433162332
+    "error": 0.04048550828013241
    },
    {
     "geoid": "39063",
     "county": "Hancock",
     "state": "OH",
     "class": "rural",
-    "error": -0.03585247162322951
+    "error": -0.01785498767472042
    },
    {
     "geoid": "39077",
     "county": "Huron",
     "state": "OH",
     "class": "rural",
-    "error": -0.083613819851209
+    "error": -0.06561633590269991
    },
    {
     "geoid": "39083",
     "county": "Knox",
     "state": "OH",
     "class": "rural",
-    "error": -0.1656562419218701
+    "error": -0.147658757973361
    },
    {
     "geoid": "39089",
     "county": "Licking",
     "state": "OH",
     "class": "suburban",
-    "error": 0.14388304139170766
+    "error": 0.16188052534021674
    },
    {
     "geoid": "39091",
     "county": "Logan",
     "state": "OH",
     "class": "rural",
-    "error": -0.07821978165017429
+    "error": -0.060222297701665206
    },
    {
     "geoid": "39093",
     "county": "Lorain",
     "state": "OH",
     "class": "suburban",
-    "error": 0.03886042984457002
+    "error": 0.056857913793079105
    },
    {
     "geoid": "39097",
     "county": "Madison",
     "state": "OH",
     "class": "rural",
-    "error": -0.026931991596455193
+    "error": -0.008934507647946108
    },
    {
     "geoid": "39107",
     "county": "Mercer",
     "state": "OH",
     "class": "rural",
-    "error": -0.053511320254663416
+    "error": -0.03551383630615433
    },
    {
     "geoid": "39109",
     "county": "Miami",
     "state": "OH",
     "class": "suburban",
-    "error": 0.04627038040479871
+    "error": 0.0642678643533078
    },
    {
     "geoid": "39125",
     "county": "Paulding",
     "state": "OH",
     "class": "rural",
-    "error": -0.03044482038143878
+    "error": -0.012447336432929695
    },
    {
     "geoid": "39133",
     "county": "Portage",
     "state": "OH",
     "class": "suburban",
-    "error": 0.2522868942977608
+    "error": 0.2702843782462699
    },
    {
     "geoid": "39139",
     "county": "Richland",
     "state": "OH",
     "class": "suburban",
-    "error": 0.042478691227829365
+    "error": 0.06047617517633845
    },
    {
     "geoid": "39141",
     "county": "Ross",
     "state": "OH",
     "class": "rural",
-    "error": -0.09226188617898931
+    "error": -0.07426440223048023
    },
    {
     "geoid": "39147",
     "county": "Seneca",
     "state": "OH",
     "class": "rural",
-    "error": 0.1719763285438105
+    "error": 0.1899738124923196
    },
    {
     "geoid": "39149",
     "county": "Shelby",
     "state": "OH",
     "class": "rural",
-    "error": -0.05583170665615787
+    "error": -0.03783422270764879
    },
    {
     "geoid": "39151",
     "county": "Stark",
     "state": "OH",
     "class": "suburban",
-    "error": 0.008026005117615968
+    "error": 0.026023489066125054
    },
    {
     "geoid": "39155",
     "county": "Trumbull",
     "state": "OH",
     "class": "suburban",
-    "error": -0.053759077150416223
+    "error": -0.03576159320190714
    },
    {
     "geoid": "39157",
     "county": "Tuscarawas",
     "state": "OH",
     "class": "rural",
-    "error": -0.035103634989905694
+    "error": -0.01710615104139661
    },
    {
     "geoid": "39159",
     "county": "Union",
     "state": "OH",
     "class": "rural",
-    "error": -0.06009966385433747
+    "error": -0.04210217990582839
    },
    {
     "geoid": "39161",
     "county": "Van Wert",
     "state": "OH",
     "class": "rural",
-    "error": -0.044880789293428064
+    "error": -0.02688330534491898
    },
    {
     "geoid": "39171",
     "county": "Williams",
     "state": "OH",
     "class": "rural",
-    "error": -0.0036477427941943585
+    "error": 0.014349741154314727
    },
    {
     "geoid": "39173",
     "county": "Wood",
     "state": "OH",
     "class": "suburban",
-    "error": 0.23033631034035465
+    "error": 0.24833379428886374
    },
    {
     "geoid": "42003",
     "county": "Allegheny",
     "state": "PA",
     "class": "urban",
-    "error": 0.038078014664653013
+    "error": 0.05313771823495902
    },
    {
     "geoid": "42009",
     "county": "Bedford",
     "state": "PA",
     "class": "rural",
-    "error": -0.1178908974498536
+    "error": -0.10283119387954759
    },
    {
     "geoid": "42049",
     "county": "Erie",
     "state": "PA",
     "class": "suburban",
-    "error": -0.0938160796991244
+    "error": -0.07875637612881839
    },
    {
     "geoid": "42063",
     "county": "Indiana",
     "state": "PA",
     "class": "rural",
-    "error": 0.04307903746489424
+    "error": 0.058138741035200246
    },
    {
     "geoid": "42091",
     "county": "Montgomery",
     "state": "PA",
     "class": "suburban",
-    "error": 0.012925579930573292
+    "error": 0.027985283500879296
    },
    {
     "geoid": "42133",
     "county": "York",
     "state": "PA",
     "class": "suburban",
-    "error": -0.048319001033914746
+    "error": -0.03325929746360874
    },
    {
     "geoid": "49011",
     "county": "Davis",
     "state": "UT",
     "class": "suburban",
-    "error": 0.04555573524561082
+    "error": 0.05813991074158745
    },
    {
     "geoid": "49035",
     "county": "Salt Lake",
     "state": "UT",
     "class": "suburban",
-    "error": -0.029840827347521456
+    "error": -0.017256651851544832
    },
    {
     "geoid": "49045",
     "county": "Tooele",
     "state": "UT",
     "class": "rural",
-    "error": 0.14379421082463542
+    "error": 0.15637838632061205
    },
    {
     "geoid": "49049",
     "county": "Utah",
     "state": "UT",
     "class": "suburban",
-    "error": 0.1551268317813715
+    "error": 0.1677110072773481
+   },
+   {
+    "geoid": "53003",
+    "county": "Asotin",
+    "state": "WA",
+    "class": "rural",
+    "error": 0.21668934122715366
+   },
+   {
+    "geoid": "53011",
+    "county": "Clark",
+    "state": "WA",
+    "class": "suburban",
+    "error": 0.2155660847942623
+   },
+   {
+    "geoid": "53013",
+    "county": "Columbia",
+    "state": "WA",
+    "class": "rural",
+    "error": 0.13821781806514588
+   },
+   {
+    "geoid": "53015",
+    "county": "Cowlitz",
+    "state": "WA",
+    "class": "rural",
+    "error": 0.24521646491362686
+   },
+   {
+    "geoid": "53017",
+    "county": "Douglas",
+    "state": "WA",
+    "class": "rural",
+    "error": 0.15744541108015753
+   },
+   {
+    "geoid": "53021",
+    "county": "Franklin",
+    "state": "WA",
+    "class": "rural",
+    "error": 0.0532067049008528
+   },
+   {
+    "geoid": "53027",
+    "county": "Grays Harbor",
+    "state": "WA",
+    "class": "rural",
+    "error": 0.15244272190234012
+   },
+   {
+    "geoid": "53029",
+    "county": "Island",
+    "state": "WA",
+    "class": "suburban",
+    "error": 0.21025919923137776
+   },
+   {
+    "geoid": "53031",
+    "county": "Jefferson",
+    "state": "WA",
+    "class": "rural",
+    "error": 0.09998002268398778
+   },
+   {
+    "geoid": "53033",
+    "county": "King",
+    "state": "WA",
+    "class": "suburban",
+    "error": 0.0711124050988528
+   },
+   {
+    "geoid": "53037",
+    "county": "Kittitas",
+    "state": "WA",
+    "class": "rural",
+    "error": 0.07020560548121373
+   },
+   {
+    "geoid": "53049",
+    "county": "Pacific",
+    "state": "WA",
+    "class": "rural",
+    "error": 0.6233461168371986
+   },
+   {
+    "geoid": "53053",
+    "county": "Pierce",
+    "state": "WA",
+    "class": "suburban",
+    "error": 0.11591616944788032
+   },
+   {
+    "geoid": "53055",
+    "county": "San Juan",
+    "state": "WA",
+    "class": "suburban",
+    "error": -0.1294856728731345
+   },
+   {
+    "geoid": "53059",
+    "county": "Skamania",
+    "state": "WA",
+    "class": "rural",
+    "error": 0.10125356308982499
+   },
+   {
+    "geoid": "53061",
+    "county": "Snohomish",
+    "state": "WA",
+    "class": "suburban",
+    "error": 0.13601198790293892
+   },
+   {
+    "geoid": "53063",
+    "county": "Spokane",
+    "state": "WA",
+    "class": "suburban",
+    "error": 0.06540195221770051
+   },
+   {
+    "geoid": "53065",
+    "county": "Stevens",
+    "state": "WA",
+    "class": "rural",
+    "error": -0.00813502404979008
+   },
+   {
+    "geoid": "53069",
+    "county": "Wahkiakum",
+    "state": "WA",
+    "class": "rural",
+    "error": 0.035223676380621544
+   },
+   {
+    "geoid": "53071",
+    "county": "Walla Walla",
+    "state": "WA",
+    "class": "rural",
+    "error": 0.09188766039182629
+   },
+   {
+    "geoid": "53073",
+    "county": "Whatcom",
+    "state": "WA",
+    "class": "rural",
+    "error": 0.14941086827207975
+   },
+   {
+    "geoid": "53077",
+    "county": "Yakima",
+    "state": "WA",
+    "class": "rural",
+    "error": 0.11879717807358074
    }
   ]
  },
  "lot_room": {
   "definition": "share of single-family detached lots of at least 0.115 acre (~5,000 sq ft)",
-  "n_with_acreage": 132,
+  "n_with_acreage": 242,
   "model_selection_loo_rmse_share": {
-   "log_density": 0.1037,
-   "log_density_pre1940": 0.0844,
-   "log_density_attached_pre1940": 0.087
+   "log_density": 0.0877,
+   "log_density_pre1940": 0.0788,
+   "log_density_attached_pre1940": 0.0804
   },
-  "chosen": "log_density_pre1940",
+  "chosen": "log_density",
   "coefficients": [
-   6.34414,
-   -0.4979,
-   -4.90351
+   4.24694,
+   -0.29952
   ],
   "train_leave_one_out": {
    "all": {
-    "n": 110,
-    "typical_abs": 0.0215,
-    "rmse": 0.0844,
-    "p10": -0.0875,
-    "p90": 0.0393,
+    "n": 199,
+    "typical_abs": 0.023,
+    "rmse": 0.0877,
+    "p10": -0.0819,
+    "p90": 0.0361,
     "worst": [
      {
       "county": "Queens, NY",
       "class": "urban",
-      "error": -0.5375
+      "error": -0.7175
      },
      {
       "county": "Richmond (Staten Island), NY",
       "class": "urban",
-      "error": -0.4795
+      "error": -0.5186
      },
      {
-      "county": "Seneca, OH",
-      "class": "rural",
-      "error": -0.2037
+      "county": "Suffolk, MA",
+      "class": "urban",
+      "error": -0.4039
      }
     ]
    },
    "rural": {
-    "n": 47,
-    "typical_abs": 0.0164,
-    "rmse": 0.0509,
-    "p10": -0.0558,
-    "p90": 0.0238,
+    "n": 113,
+    "typical_abs": 0.0182,
+    "rmse": 0.055,
+    "p10": -0.0679,
+    "p90": 0.024,
     "worst": [
+     {
+      "county": "Pacific, WA",
+      "class": "rural",
+      "error": -0.3461
+     },
      {
       "county": "Seneca, OH",
       "class": "rural",
-      "error": -0.2037
+      "error": -0.2198
      },
      {
       "county": "Scioto, OH",
       "class": "rural",
-      "error": -0.1773
-     },
-     {
-      "county": "Logan, OH",
-      "class": "rural",
-      "error": -0.1192
+      "error": -0.1659
      }
     ]
    },
    "suburban": {
-    "n": 55,
-    "typical_abs": 0.0246,
-    "rmse": 0.0482,
-    "p10": -0.0875,
-    "p90": 0.0454,
+    "n": 77,
+    "typical_abs": 0.0353,
+    "rmse": 0.0498,
+    "p10": -0.0815,
+    "p90": 0.0511,
     "worst": [
      {
       "county": "Wood, OH",
       "class": "suburban",
-      "error": -0.1287
+      "error": -0.1121
      },
      {
       "county": "Erie, OH",
       "class": "suburban",
-      "error": -0.1165
+      "error": -0.1105
      },
      {
-      "county": "Columbiana, OH",
+      "county": "Allegany, MD",
       "class": "suburban",
-      "error": -0.1008
+      "error": -0.1056
      }
     ]
    },
    "urban": {
-    "n": 8,
-    "typical_abs": 0.0441,
-    "rmse": 0.2583,
-    "p10": -0.4795,
-    "p90": 0.0359,
+    "n": 9,
+    "typical_abs": 0.0978,
+    "rmse": 0.3327,
+    "p10": -0.5186,
+    "p90": 0.0745,
     "worst": [
      {
       "county": "Queens, NY",
       "class": "urban",
-      "error": -0.5375
+      "error": -0.7175
      },
      {
       "county": "Richmond (Staten Island), NY",
       "class": "urban",
-      "error": -0.4795
+      "error": -0.5186
      },
      {
-      "county": "Allegheny, PA",
+      "county": "Suffolk, MA",
       "class": "urban",
-      "error": -0.1011
+      "error": -0.4039
      }
     ]
    }
   },
   "train_hide_one_state": {
    "all": {
-    "n": 110,
-    "typical_abs": 0.0341,
-    "rmse": 0.0968,
-    "p10": -0.092,
-    "p90": 0.0556,
+    "n": 199,
+    "typical_abs": 0.0248,
+    "rmse": 0.091,
+    "p10": -0.0832,
+    "p90": 0.0369,
     "worst": [
      {
       "county": "Queens, NY",
       "class": "urban",
-      "error": -0.6343
+      "error": -0.7537
      },
      {
       "county": "Richmond (Staten Island), NY",
       "class": "urban",
-      "error": -0.542
+      "error": -0.5538
      },
      {
-      "county": "Seneca, OH",
-      "class": "rural",
-      "error": -0.2156
+      "county": "Suffolk, MA",
+      "class": "urban",
+      "error": -0.3965
      }
     ]
    },
    "rural": {
-    "n": 47,
-    "typical_abs": 0.0253,
-    "rmse": 0.0566,
-    "p10": -0.0507,
-    "p90": 0.0447,
+    "n": 113,
+    "typical_abs": 0.0175,
+    "rmse": 0.0557,
+    "p10": -0.0672,
+    "p90": 0.0248,
     "worst": [
+     {
+      "county": "Pacific, WA",
+      "class": "rural",
+      "error": -0.3496
+     },
      {
       "county": "Seneca, OH",
       "class": "rural",
-      "error": -0.2156
+      "error": -0.2218
      },
      {
       "county": "Scioto, OH",
       "class": "rural",
-      "error": -0.1848
-     },
-     {
-      "county": "Logan, OH",
-      "class": "rural",
-      "error": -0.1279
+      "error": -0.1682
      }
     ]
    },
    "suburban": {
-    "n": 55,
-    "typical_abs": 0.0353,
-    "rmse": 0.0533,
-    "p10": -0.092,
-    "p90": 0.058,
+    "n": 77,
+    "typical_abs": 0.0359,
+    "rmse": 0.052,
+    "p10": -0.0815,
+    "p90": 0.0546,
     "worst": [
      {
       "county": "Wood, OH",
       "class": "suburban",
-      "error": -0.1356
+      "error": -0.1148
      },
      {
       "county": "Erie, OH",
       "class": "suburban",
-      "error": -0.1249
+      "error": -0.1135
      },
      {
       "county": "Columbiana, OH",
       "class": "suburban",
-      "error": -0.1114
+      "error": -0.1078
      }
     ]
    },
    "urban": {
-    "n": 8,
-    "typical_abs": 0.0891,
-    "rmse": 0.3008,
-    "p10": -0.542,
-    "p90": 0.0661,
+    "n": 9,
+    "typical_abs": 0.1011,
+    "rmse": 0.3477,
+    "p10": -0.5538,
+    "p90": 0.0947,
     "worst": [
      {
       "county": "Queens, NY",
       "class": "urban",
-      "error": -0.6343
+      "error": -0.7537
      },
      {
       "county": "Richmond (Staten Island), NY",
       "class": "urban",
-      "error": -0.542
+      "error": -0.5538
      },
      {
-      "county": "Allegheny, PA",
+      "county": "Suffolk, MA",
       "class": "urban",
-      "error": -0.0969
+      "error": -0.3965
      }
     ]
    }
@@ -1976,772 +3357,1702 @@
     "county": "Capitol Planning Region",
     "state": "CT",
     "class": "suburban",
-    "error": 0.030295782781090352
+    "error": 0.03112658894657272
    },
    {
     "geoid": "09130",
     "county": "Lower Connecticut River Valley Planning Region",
     "state": "CT",
     "class": "suburban",
-    "error": 0.01690893871332555
+    "error": 0.023207935610972563
    },
    {
     "geoid": "09150",
     "county": "Northeastern Connecticut Planning Region",
     "state": "CT",
     "class": "suburban",
-    "error": 0.031155263546689738
+    "error": 0.03612650287671826
    },
    {
     "geoid": "09170",
     "county": "South Central Connecticut Planning Region",
     "state": "CT",
     "class": "suburban",
-    "error": 0.04185525194505946
+    "error": 0.009409165881043235
    },
    {
     "geoid": "09180",
     "county": "Southeastern Connecticut Planning Region",
     "state": "CT",
     "class": "suburban",
-    "error": 0.03775329877447198
+    "error": 0.029591632250625666
    },
    {
     "geoid": "09190",
     "county": "Western Connecticut Planning Region",
     "state": "CT",
     "class": "suburban",
-    "error": 0.05594156277662854
+    "error": 0.06118869561391482
+   },
+   {
+    "geoid": "18001",
+    "county": "Adams",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.00036325629613565
+   },
+   {
+    "geoid": "18003",
+    "county": "Allen",
+    "state": "IN",
+    "class": "suburban",
+    "error": -0.002913931299343031
+   },
+   {
+    "geoid": "18009",
+    "county": "Blackford",
+    "state": "IN",
+    "class": "rural",
+    "error": 0.00354722161772425
+   },
+   {
+    "geoid": "18011",
+    "county": "Boone",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.02842173963918493
+   },
+   {
+    "geoid": "18015",
+    "county": "Carroll",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.06625940450820533
+   },
+   {
+    "geoid": "18017",
+    "county": "Cass",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.06867765424089833
+   },
+   {
+    "geoid": "18019",
+    "county": "Clark",
+    "state": "IN",
+    "class": "suburban",
+    "error": 0.008767754028426444
+   },
+   {
+    "geoid": "18021",
+    "county": "Clay",
+    "state": "IN",
+    "class": "rural",
+    "error": 0.02297634406762905
+   },
+   {
+    "geoid": "18027",
+    "county": "Daviess",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.007968968341375393
+   },
+   {
+    "geoid": "18031",
+    "county": "Decatur",
+    "state": "IN",
+    "class": "rural",
+    "error": 0.002624505140868094
+   },
+   {
+    "geoid": "18037",
+    "county": "Dubois",
+    "state": "IN",
+    "class": "rural",
+    "error": 0.010843919847924766
+   },
+   {
+    "geoid": "18039",
+    "county": "Elkhart",
+    "state": "IN",
+    "class": "suburban",
+    "error": 0.010175088102433949
+   },
+   {
+    "geoid": "18047",
+    "county": "Franklin",
+    "state": "IN",
+    "class": "rural",
+    "error": 0.005520346826807576
+   },
+   {
+    "geoid": "18049",
+    "county": "Fulton",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.018831480628968666
+   },
+   {
+    "geoid": "18051",
+    "county": "Gibson",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.0014637246822476468
+   },
+   {
+    "geoid": "18053",
+    "county": "Grant",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.007126851827340408
+   },
+   {
+    "geoid": "18055",
+    "county": "Greene",
+    "state": "IN",
+    "class": "rural",
+    "error": 0.021252322371014154
+   },
+   {
+    "geoid": "18057",
+    "county": "Hamilton",
+    "state": "IN",
+    "class": "suburban",
+    "error": 0.04951992381300041
+   },
+   {
+    "geoid": "18059",
+    "county": "Hancock",
+    "state": "IN",
+    "class": "suburban",
+    "error": 0.04517760232571588
+   },
+   {
+    "geoid": "18061",
+    "county": "Harrison",
+    "state": "IN",
+    "class": "rural",
+    "error": 0.03311986819820312
+   },
+   {
+    "geoid": "18065",
+    "county": "Henry",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.016174224959077388
+   },
+   {
+    "geoid": "18067",
+    "county": "Howard",
+    "state": "IN",
+    "class": "suburban",
+    "error": 0.019978702468365972
+   },
+   {
+    "geoid": "18071",
+    "county": "Jackson",
+    "state": "IN",
+    "class": "rural",
+    "error": 0.007892337690002194
+   },
+   {
+    "geoid": "18073",
+    "county": "Jasper",
+    "state": "IN",
+    "class": "rural",
+    "error": 0.024013863330648255
+   },
+   {
+    "geoid": "18075",
+    "county": "Jay",
+    "state": "IN",
+    "class": "rural",
+    "error": 0.0013595695161066068
+   },
+   {
+    "geoid": "18077",
+    "county": "Jefferson",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.07050865398709916
+   },
+   {
+    "geoid": "18079",
+    "county": "Jennings",
+    "state": "IN",
+    "class": "rural",
+    "error": 0.03014860527371621
+   },
+   {
+    "geoid": "18081",
+    "county": "Johnson",
+    "state": "IN",
+    "class": "suburban",
+    "error": 0.03530464561312385
+   },
+   {
+    "geoid": "18085",
+    "county": "Kosciusko",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.017812863692048375
+   },
+   {
+    "geoid": "18087",
+    "county": "LaGrange",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.020575563563477006
+   },
+   {
+    "geoid": "18089",
+    "county": "Lake",
+    "state": "IN",
+    "class": "suburban",
+    "error": -0.07793404897464751
+   },
+   {
+    "geoid": "18091",
+    "county": "LaPorte",
+    "state": "IN",
+    "class": "suburban",
+    "error": -0.033970758280864155
+   },
+   {
+    "geoid": "18093",
+    "county": "Lawrence",
+    "state": "IN",
+    "class": "rural",
+    "error": 0.0013866995687413786
+   },
+   {
+    "geoid": "18095",
+    "county": "Madison",
+    "state": "IN",
+    "class": "suburban",
+    "error": -0.013005047659870872
+   },
+   {
+    "geoid": "18097",
+    "county": "Marion",
+    "state": "IN",
+    "class": "urban",
+    "error": 0.0020359798844350463
+   },
+   {
+    "geoid": "18099",
+    "county": "Marshall",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.10677617878138312
+   },
+   {
+    "geoid": "18103",
+    "county": "Miami",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.06792943330683932
+   },
+   {
+    "geoid": "18107",
+    "county": "Montgomery",
+    "state": "IN",
+    "class": "rural",
+    "error": 0.0014688912415495858
+   },
+   {
+    "geoid": "18109",
+    "county": "Morgan",
+    "state": "IN",
+    "class": "rural",
+    "error": 0.023979057846092333
+   },
+   {
+    "geoid": "18111",
+    "county": "Newton",
+    "state": "IN",
+    "class": "rural",
+    "error": 0.021629946907894104
+   },
+   {
+    "geoid": "18113",
+    "county": "Noble",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.002712548114398694
+   },
+   {
+    "geoid": "18117",
+    "county": "Orange",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.14056183292651914
+   },
+   {
+    "geoid": "18119",
+    "county": "Owen",
+    "state": "IN",
+    "class": "rural",
+    "error": 0.004435881570101108
+   },
+   {
+    "geoid": "18121",
+    "county": "Parke",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.004433775801626183
+   },
+   {
+    "geoid": "18125",
+    "county": "Pike",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.019419078460931605
+   },
+   {
+    "geoid": "18127",
+    "county": "Porter",
+    "state": "IN",
+    "class": "suburban",
+    "error": 0.044055655578212116
+   },
+   {
+    "geoid": "18129",
+    "county": "Posey",
+    "state": "IN",
+    "class": "rural",
+    "error": 0.00372770370850084
+   },
+   {
+    "geoid": "18131",
+    "county": "Pulaski",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.01733633635149856
+   },
+   {
+    "geoid": "18133",
+    "county": "Putnam",
+    "state": "IN",
+    "class": "rural",
+    "error": 0.01642148342194627
+   },
+   {
+    "geoid": "18135",
+    "county": "Randolph",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.005619976219192968
+   },
+   {
+    "geoid": "18137",
+    "county": "Ripley",
+    "state": "IN",
+    "class": "rural",
+    "error": 0.012316306182457049
+   },
+   {
+    "geoid": "18141",
+    "county": "St. Joseph",
+    "state": "IN",
+    "class": "suburban",
+    "error": -0.04495616529048019
+   },
+   {
+    "geoid": "18143",
+    "county": "Scott",
+    "state": "IN",
+    "class": "rural",
+    "error": 0.028756187058428972
+   },
+   {
+    "geoid": "18145",
+    "county": "Shelby",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.05549870100266874
+   },
+   {
+    "geoid": "18147",
+    "county": "Spencer",
+    "state": "IN",
+    "class": "rural",
+    "error": 0.007183163738139209
+   },
+   {
+    "geoid": "18149",
+    "county": "Starke",
+    "state": "IN",
+    "class": "rural",
+    "error": 0.0027117066994812866
+   },
+   {
+    "geoid": "18151",
+    "county": "Steuben",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.06790531563469238
+   },
+   {
+    "geoid": "18153",
+    "county": "Sullivan",
+    "state": "IN",
+    "class": "rural",
+    "error": 0.018894077882327442
+   },
+   {
+    "geoid": "18155",
+    "county": "Switzerland",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.0026195778195964303
+   },
+   {
+    "geoid": "18159",
+    "county": "Tipton",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.006051827405699206
+   },
+   {
+    "geoid": "18161",
+    "county": "Union",
+    "state": "IN",
+    "class": "rural",
+    "error": 0.020458313625958513
+   },
+   {
+    "geoid": "18163",
+    "county": "Vanderburgh",
+    "state": "IN",
+    "class": "suburban",
+    "error": -0.058100907288028525
+   },
+   {
+    "geoid": "18165",
+    "county": "Vermillion",
+    "state": "IN",
+    "class": "rural",
+    "error": 0.0005763743753446349
+   },
+   {
+    "geoid": "18169",
+    "county": "Wabash",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.0028505864378625123
+   },
+   {
+    "geoid": "18171",
+    "county": "Warren",
+    "state": "IN",
+    "class": "rural",
+    "error": 0.009398507869885608
+   },
+   {
+    "geoid": "18173",
+    "county": "Warrick",
+    "state": "IN",
+    "class": "rural",
+    "error": 0.027501128711321043
+   },
+   {
+    "geoid": "18177",
+    "county": "Wayne",
+    "state": "IN",
+    "class": "suburban",
+    "error": -0.034970032169094445
+   },
+   {
+    "geoid": "18181",
+    "county": "White",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.02690583181852657
+   },
+   {
+    "geoid": "18183",
+    "county": "Whitley",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.004371690976980092
    },
    {
     "geoid": "24001",
     "county": "Allegany",
     "state": "MD",
     "class": "suburban",
-    "error": -0.0874805045925332
+    "error": -0.10563391123614496
    },
    {
     "geoid": "24003",
     "county": "Anne Arundel",
     "state": "MD",
     "class": "suburban",
-    "error": 0.013303617432327108
+    "error": 0.05110552613385877
    },
    {
     "geoid": "24005",
     "county": "Baltimore County",
     "state": "MD",
     "class": "suburban",
-    "error": 0.02999620297715122
+    "error": 0.06150873986805039
    },
    {
     "geoid": "24009",
     "county": "Calvert",
     "state": "MD",
     "class": "suburban",
-    "error": 0.001681601021582213
+    "error": 0.038581561079269244
    },
    {
     "geoid": "24011",
     "county": "Caroline",
     "state": "MD",
     "class": "rural",
-    "error": 0.01114312494480596
+    "error": 0.027996166646600318
    },
    {
     "geoid": "24013",
     "county": "Carroll",
     "state": "MD",
     "class": "suburban",
-    "error": 0.03073041235640317
+    "error": 0.054717710905873296
    },
    {
     "geoid": "24015",
     "county": "Cecil",
     "state": "MD",
     "class": "suburban",
-    "error": 0.007957051716464991
+    "error": 0.03512045452968937
    },
    {
     "geoid": "24019",
     "county": "Dorchester",
     "state": "MD",
     "class": "rural",
-    "error": -0.06967308774472891
+    "error": -0.05414277340660767
    },
    {
     "geoid": "24023",
     "county": "Garrett",
     "state": "MD",
     "class": "rural",
-    "error": 0.008276532309236972
+    "error": 0.029195531615661907
    },
    {
     "geoid": "24027",
     "county": "Howard",
     "state": "MD",
     "class": "suburban",
-    "error": 0.024561293411553664
+    "error": 0.06844169136669065
    },
    {
     "geoid": "24029",
     "county": "Kent",
     "state": "MD",
     "class": "rural",
-    "error": -0.0011188758977318525
+    "error": 0.012481268636491127
    },
    {
     "geoid": "24031",
     "county": "Montgomery",
     "state": "MD",
     "class": "urban",
-    "error": 0.035930357041901506
+    "error": 0.07531474586734621
    },
    {
     "geoid": "24033",
     "county": "Prince George's",
     "state": "MD",
     "class": "urban",
-    "error": 0.03590352785728179
+    "error": 0.07446154236768876
    },
    {
     "geoid": "24035",
     "county": "Queen Anne's",
     "state": "MD",
     "class": "rural",
-    "error": 0.013312959150907577
+    "error": 0.04115925780673746
    },
    {
     "geoid": "24037",
     "county": "St. Mary's",
     "state": "MD",
     "class": "suburban",
-    "error": 0.02060386802490921
+    "error": 0.054791261094832455
    },
    {
     "geoid": "24039",
     "county": "Somerset",
     "state": "MD",
     "class": "rural",
-    "error": -0.0004105938563053746
+    "error": 0.01824557158506157
    },
    {
     "geoid": "24041",
     "county": "Talbot",
     "state": "MD",
     "class": "rural",
-    "error": -0.0020312295325680685
+    "error": 0.018644660958656467
    },
    {
     "geoid": "24043",
     "county": "Washington",
     "state": "MD",
     "class": "suburban",
-    "error": 0.012217993483718104
+    "error": 0.02125718608187588
    },
    {
     "geoid": "24045",
     "county": "Wicomico",
     "state": "MD",
     "class": "suburban",
-    "error": -0.005691933083393219
+    "error": 0.02223791881164172
    },
    {
     "geoid": "24047",
     "county": "Worcester",
     "state": "MD",
     "class": "suburban",
-    "error": -0.061995939651172116
+    "error": -0.027077606080234018
    },
    {
     "geoid": "25001",
     "county": "Barnstable",
     "state": "MA",
     "class": "suburban",
-    "error": 0.03933877541414721
+    "error": 0.06112777702918826
    },
    {
     "geoid": "25003",
     "county": "Berkshire",
     "state": "MA",
     "class": "suburban",
-    "error": 0.050681127718298136
+    "error": 0.019067035093298546
    },
    {
     "geoid": "25005",
     "county": "Bristol",
     "state": "MA",
     "class": "suburban",
-    "error": 0.08198221489933133
+    "error": 0.011714454300231325
    },
    {
     "geoid": "25007",
     "county": "Dukes",
     "state": "MA",
     "class": "suburban",
-    "error": -0.009461374200839257
+    "error": -0.0018794280212610648
    },
    {
     "geoid": "25011",
     "county": "Franklin",
     "state": "MA",
     "class": "rural",
-    "error": 0.049440648743363846
+    "error": 0.02729066059931673
    },
    {
     "geoid": "25013",
     "county": "Hampden",
     "state": "MA",
     "class": "suburban",
-    "error": 0.04542645119258004
+    "error": 0.010188158164867511
    },
    {
     "geoid": "25015",
     "county": "Hampshire",
     "state": "MA",
     "class": "suburban",
-    "error": 0.054492878204421835
+    "error": 0.04225134121226137
    },
    {
     "geoid": "25019",
     "county": "Nantucket",
     "state": "MA",
     "class": "suburban",
-    "error": -0.07474850346290973
+    "error": -0.0779479384040932
    },
    {
     "geoid": "25023",
     "county": "Plymouth",
     "state": "MA",
     "class": "suburban",
-    "error": 0.02839007744959765
+    "error": 0.02138361100781172
    },
    {
     "geoid": "25025",
     "county": "Suffolk",
     "state": "MA",
     "class": "urban",
-    "error": 0.011066988045257908
+    "error": -0.4039332842026381
    },
    {
     "geoid": "36001",
     "county": "Albany",
     "state": "NY",
     "class": "suburban",
-    "error": 0.0014452426737817659
+    "error": -0.023775896950374964
    },
    {
     "geoid": "36007",
     "county": "Broome",
     "state": "NY",
     "class": "suburban",
-    "error": -0.004661967110577425
+    "error": -0.020426980895291935
    },
    {
     "geoid": "36011",
     "county": "Cayuga",
     "state": "NY",
     "class": "rural",
-    "error": 0.02384464007458753
+    "error": -0.0030477298568478695
    },
    {
     "geoid": "36013",
     "county": "Chautauqua",
     "state": "NY",
     "class": "rural",
-    "error": -0.051941650379647375
+    "error": -0.0909178140566701
    },
    {
     "geoid": "36023",
     "county": "Cortland",
     "state": "NY",
     "class": "rural",
-    "error": 0.020372403477342704
+    "error": 0.0073355564267845175
    },
    {
     "geoid": "36029",
     "county": "Erie",
     "state": "NY",
     "class": "suburban",
-    "error": -0.03125525088514969
+    "error": -0.08187326831399688
    },
    {
     "geoid": "36037",
     "county": "Genesee",
     "state": "NY",
     "class": "rural",
-    "error": 0.02222657268600181
+    "error": -0.013579125834543015
    },
    {
     "geoid": "36039",
     "county": "Greene",
     "state": "NY",
     "class": "rural",
-    "error": 0.016434391605443577
+    "error": 0.021716469816967288
    },
    {
     "geoid": "36049",
     "county": "Lewis",
     "state": "NY",
     "class": "rural",
-    "error": 0.02152030607035227
+    "error": 0.020543762221468365
    },
    {
     "geoid": "36051",
     "county": "Livingston",
     "state": "NY",
     "class": "rural",
-    "error": 0.025453791054597885
+    "error": 0.011924621468735075
    },
    {
     "geoid": "36057",
     "county": "Montgomery",
     "state": "NY",
     "class": "rural",
-    "error": 0.05740166405168834
+    "error": -0.017447137792876766
    },
    {
     "geoid": "36065",
     "county": "Oneida",
     "state": "NY",
     "class": "suburban",
-    "error": -0.010594224038068534
+    "error": -0.032131467313876394
    },
    {
     "geoid": "36067",
     "county": "Onondaga",
     "state": "NY",
     "class": "suburban",
-    "error": 0.0005962773405419064
+    "error": -0.007991647063470775
    },
    {
     "geoid": "36069",
     "county": "Ontario",
     "state": "NY",
     "class": "suburban",
-    "error": 0.009080557571393033
+    "error": 0.007159367960634655
    },
    {
     "geoid": "36071",
     "county": "Orange",
     "state": "NY",
     "class": "suburban",
-    "error": -0.05705285046616271
+    "error": -0.05237169284804022
    },
    {
     "geoid": "36075",
     "county": "Oswego",
     "state": "NY",
     "class": "rural",
-    "error": -0.039004418137819075
+    "error": -0.04102158827158098
    },
    {
     "geoid": "36079",
     "county": "Putnam",
     "state": "NY",
     "class": "suburban",
-    "error": 0.0007312169656679135
+    "error": 0.01285077204119256
    },
    {
     "geoid": "36081",
     "county": "Queens",
     "state": "NY",
     "class": "urban",
-    "error": -0.5374584046712605
+    "error": -0.7175416689808193
    },
    {
     "geoid": "36083",
     "county": "Rensselaer",
     "state": "NY",
     "class": "suburban",
-    "error": 0.01966084774493071
+    "error": -0.011647623520189332
    },
    {
     "geoid": "36085",
     "county": "Richmond (Staten Island)",
     "state": "NY",
     "class": "urban",
-    "error": -0.4794521576643995
+    "error": -0.5186288792269295
    },
    {
     "geoid": "36087",
     "county": "Rockland",
     "state": "NY",
     "class": "suburban",
-    "error": -0.02267626351306684
+    "error": -0.0006132477748783671
    },
    {
     "geoid": "36089",
     "county": "St. Lawrence",
     "state": "NY",
     "class": "rural",
-    "error": -0.01200378646588951
+    "error": -0.010619114312480638
    },
    {
     "geoid": "36097",
     "county": "Schuyler",
     "state": "NY",
     "class": "rural",
-    "error": 0.017545148191671744
+    "error": 0.01630244514199386
    },
    {
     "geoid": "36101",
     "county": "Steuben",
     "state": "NY",
     "class": "rural",
-    "error": -0.01038477730416787
+    "error": -0.019049688204885062
    },
    {
     "geoid": "36105",
     "county": "Sullivan",
     "state": "NY",
     "class": "rural",
-    "error": -0.05584107247659165
+    "error": -0.04338774003696333
    },
    {
     "geoid": "36107",
     "county": "Tioga",
     "state": "NY",
     "class": "rural",
-    "error": 0.021888007661208575
+    "error": 0.022980215224720713
    },
    {
     "geoid": "36111",
     "county": "Ulster",
     "state": "NY",
     "class": "suburban",
-    "error": 0.014381510342485582
+    "error": 0.011013833722516964
    },
    {
     "geoid": "36113",
     "county": "Warren",
     "state": "NY",
     "class": "rural",
-    "error": -0.008644537675489894
+    "error": 0.0005197944183525927
    },
    {
     "geoid": "36117",
     "county": "Wayne",
     "state": "NY",
     "class": "rural",
-    "error": 0.042281041598623115
+    "error": 0.03016397020930739
    },
    {
     "geoid": "36121",
     "county": "Wyoming",
     "state": "NY",
     "class": "rural",
-    "error": 0.03539790242858443
+    "error": 0.010142296548978025
    },
    {
     "geoid": "39003",
     "county": "Allen",
     "state": "OH",
     "class": "suburban",
-    "error": -0.002365344566333527
+    "error": 0.0026209147574670633
    },
    {
     "geoid": "39007",
     "county": "Ashtabula",
     "state": "OH",
     "class": "rural",
-    "error": -0.01863626574627164
+    "error": -0.028591749513485865
    },
    {
     "geoid": "39021",
     "county": "Champaign",
     "state": "OH",
     "class": "rural",
-    "error": 0.003872903469695377
+    "error": -0.001410280287038046
    },
    {
     "geoid": "39027",
     "county": "Clinton",
     "state": "OH",
     "class": "rural",
-    "error": -0.04333043130948533
+    "error": -0.026218213437674387
    },
    {
     "geoid": "39029",
     "county": "Columbiana",
     "state": "OH",
     "class": "suburban",
-    "error": -0.10079052066399918
+    "error": -0.10510332082688156
    },
    {
     "geoid": "39033",
     "county": "Crawford",
     "state": "OH",
     "class": "rural",
-    "error": -0.03864855660107658
+    "error": -0.04720282796039843
    },
    {
     "geoid": "39035",
     "county": "Cuyahoga",
     "state": "OH",
     "class": "urban",
-    "error": -0.006941102961401491
+    "error": -0.09783665658464391
    },
    {
     "geoid": "39037",
     "county": "Darke",
     "state": "OH",
     "class": "rural",
-    "error": 0.009223262167452173
+    "error": 0.0029974047833063455
    },
    {
     "geoid": "39041",
     "county": "Delaware",
     "state": "OH",
     "class": "suburban",
-    "error": 0.014161732144095218
+    "error": 0.046385259366082066
    },
    {
     "geoid": "39043",
     "county": "Erie",
     "state": "OH",
     "class": "suburban",
-    "error": -0.11654768697426954
+    "error": -0.1105279154715938
    },
    {
     "geoid": "39055",
     "county": "Geauga",
     "state": "OH",
     "class": "suburban",
-    "error": 0.013262010249662226
+    "error": 0.034754632022467424
    },
    {
     "geoid": "39057",
     "county": "Greene",
     "state": "OH",
     "class": "suburban",
-    "error": 0.006477882063067875
+    "error": 0.035450785060583745
    },
    {
     "geoid": "39061",
     "county": "Hamilton",
     "state": "OH",
     "class": "urban",
-    "error": 0.044119405953636726
+    "error": -0.010423266357027061
    },
    {
     "geoid": "39063",
     "county": "Hancock",
     "state": "OH",
     "class": "rural",
-    "error": 0.014160762445809105
+    "error": 0.019431480331550954
    },
    {
     "geoid": "39069",
     "county": "Henry",
     "state": "OH",
     "class": "rural",
-    "error": 0.01260739581637138
+    "error": 0.008905095916715067
    },
    {
     "geoid": "39077",
     "county": "Huron",
     "state": "OH",
     "class": "rural",
-    "error": 0.0018764567114236685
+    "error": 0.003530093484031438
    },
    {
     "geoid": "39083",
     "county": "Knox",
     "state": "OH",
     "class": "rural",
-    "error": -0.010961911387334156
+    "error": -0.008369785837955113
    },
    {
     "geoid": "39089",
     "county": "Licking",
     "state": "OH",
     "class": "suburban",
-    "error": -0.09700220595707298
+    "error": -0.07871498334554228
    },
    {
     "geoid": "39091",
     "county": "Logan",
     "state": "OH",
     "class": "rural",
-    "error": -0.11924978617871607
+    "error": -0.11288185420958452
    },
    {
     "geoid": "39097",
     "county": "Madison",
     "state": "OH",
     "class": "rural",
-    "error": -0.06194357402109396
+    "error": -0.047394541688663305
    },
    {
     "geoid": "39107",
     "county": "Mercer",
     "state": "OH",
     "class": "rural",
-    "error": -0.01673591793344753
+    "error": -0.0007753031598889404
    },
    {
     "geoid": "39109",
     "county": "Miami",
     "state": "OH",
     "class": "suburban",
-    "error": -0.006991462353977962
+    "error": -0.0018983650020453213
    },
    {
     "geoid": "39125",
     "county": "Paulding",
     "state": "OH",
     "class": "rural",
-    "error": -0.008966510409831763
+    "error": 0.00413383408757384
    },
    {
     "geoid": "39133",
     "county": "Portage",
     "state": "OH",
     "class": "suburban",
-    "error": -0.09586617459382951
+    "error": -0.07297993365209454
    },
    {
     "geoid": "39139",
     "county": "Richland",
     "state": "OH",
     "class": "suburban",
-    "error": -0.019378183603660837
+    "error": -0.007538491261048663
    },
    {
     "geoid": "39143",
     "county": "Sandusky",
     "state": "OH",
     "class": "rural",
-    "error": 0.003051593279604692
+    "error": -0.0077480480297715815
    },
    {
     "geoid": "39145",
     "county": "Scioto",
     "state": "OH",
     "class": "rural",
-    "error": -0.1773055028935243
+    "error": -0.16593226361974334
    },
    {
     "geoid": "39147",
     "county": "Seneca",
     "state": "OH",
     "class": "rural",
-    "error": -0.2037038098408358
+    "error": -0.21983908056280654
    },
    {
     "geoid": "39149",
     "county": "Shelby",
     "state": "OH",
     "class": "rural",
-    "error": -0.01568371634986898
+    "error": -0.004735178642770288
    },
    {
     "geoid": "39151",
     "county": "Stark",
     "state": "OH",
     "class": "suburban",
-    "error": -0.0322781110816327
+    "error": -0.03611594242856386
    },
    {
     "geoid": "39159",
     "county": "Union",
     "state": "OH",
     "class": "rural",
-    "error": 0.005995899489061429
+    "error": 0.02537912237137574
    },
    {
     "geoid": "39161",
     "county": "Van Wert",
     "state": "OH",
     "class": "rural",
-    "error": 0.005736746197425258
+    "error": -9.970353747501548e-05
    },
    {
     "geoid": "39171",
     "county": "Williams",
     "state": "OH",
     "class": "rural",
-    "error": -0.015249656584182758
+    "error": -0.013390165474955196
    },
    {
     "geoid": "39173",
     "county": "Wood",
     "state": "OH",
     "class": "suburban",
-    "error": -0.1286691078731954
+    "error": -0.11207172471517168
    },
    {
     "geoid": "42003",
     "county": "Allegheny",
     "state": "PA",
     "class": "urban",
-    "error": -0.10107246482983967
+    "error": -0.1688093864390261
    },
    {
     "geoid": "42009",
     "county": "Bedford",
     "state": "PA",
     "class": "rural",
-    "error": 0.0019984318475504415
+    "error": 0.008646492067245881
    },
    {
     "geoid": "42041",
     "county": "Cumberland",
     "state": "PA",
     "class": "suburban",
-    "error": 0.023935392262002808
+    "error": 0.03938831351057548
    },
    {
     "geoid": "42049",
     "county": "Erie",
     "state": "PA",
     "class": "suburban",
-    "error": -0.08200465508339905
+    "error": -0.08714406239655292
    },
    {
     "geoid": "42091",
     "county": "Montgomery",
     "state": "PA",
     "class": "suburban",
-    "error": 0.06648351018050902
+    "error": 0.06617845613925233
    },
    {
     "geoid": "49011",
     "county": "Davis",
     "state": "UT",
     "class": "suburban",
-    "error": 0.011536343587721043
+    "error": 0.05396508094001862
    },
    {
     "geoid": "49035",
     "county": "Salt Lake",
     "state": "UT",
     "class": "suburban",
-    "error": -0.00928898185593574
+    "error": 0.02311510613884238
    },
    {
     "geoid": "49049",
     "county": "Utah",
     "state": "UT",
     "class": "suburban",
-    "error": -0.060559071769447415
+    "error": -0.025618174802359284
    },
    {
     "geoid": "49053",
     "county": "Washington",
     "state": "UT",
     "class": "rural",
-    "error": -0.014229421592310554
+    "error": 0.015387466285874618
    },
    {
     "geoid": "49057",
     "county": "Weber",
     "state": "UT",
     "class": "suburban",
-    "error": -0.003333194374627202
+    "error": 0.025699486816982087
+   },
+   {
+    "geoid": "53001",
+    "county": "Adams",
+    "state": "WA",
+    "class": "rural",
+    "error": -0.018401361677615635
+   },
+   {
+    "geoid": "53003",
+    "county": "Asotin",
+    "state": "WA",
+    "class": "rural",
+    "error": 0.005774617645020963
+   },
+   {
+    "geoid": "53007",
+    "county": "Chelan",
+    "state": "WA",
+    "class": "rural",
+    "error": -0.030067243004075483
+   },
+   {
+    "geoid": "53011",
+    "county": "Clark",
+    "state": "WA",
+    "class": "suburban",
+    "error": -0.08264776717937938
+   },
+   {
+    "geoid": "53013",
+    "county": "Columbia",
+    "state": "WA",
+    "class": "rural",
+    "error": -0.05298866977231709
+   },
+   {
+    "geoid": "53015",
+    "county": "Cowlitz",
+    "state": "WA",
+    "class": "rural",
+    "error": -0.07922923373230395
+   },
+   {
+    "geoid": "53021",
+    "county": "Franklin",
+    "state": "WA",
+    "class": "rural",
+    "error": -0.0046217851271991295
+   },
+   {
+    "geoid": "53027",
+    "county": "Grays Harbor",
+    "state": "WA",
+    "class": "rural",
+    "error": -0.06571033485191835
+   },
+   {
+    "geoid": "53029",
+    "county": "Island",
+    "state": "WA",
+    "class": "suburban",
+    "error": 0.03718410232887326
+   },
+   {
+    "geoid": "53033",
+    "county": "King",
+    "state": "WA",
+    "class": "suburban",
+    "error": -0.08145174414609746
+   },
+   {
+    "geoid": "53037",
+    "county": "Kittitas",
+    "state": "WA",
+    "class": "rural",
+    "error": -0.009608486267575822
+   },
+   {
+    "geoid": "53049",
+    "county": "Pacific",
+    "state": "WA",
+    "class": "rural",
+    "error": -0.34605458850100956
+   },
+   {
+    "geoid": "53053",
+    "county": "Pierce",
+    "state": "WA",
+    "class": "suburban",
+    "error": -0.05307813211284751
+   },
+   {
+    "geoid": "53055",
+    "county": "San Juan",
+    "state": "WA",
+    "class": "suburban",
+    "error": 0.026414858965235655
+   },
+   {
+    "geoid": "53061",
+    "county": "Snohomish",
+    "state": "WA",
+    "class": "suburban",
+    "error": -0.0754028844146386
+   },
+   {
+    "geoid": "53063",
+    "county": "Spokane",
+    "state": "WA",
+    "class": "suburban",
+    "error": 0.01573391154609971
+   },
+   {
+    "geoid": "53067",
+    "county": "Thurston",
+    "state": "WA",
+    "class": "suburban",
+    "error": -0.08966389133142028
+   },
+   {
+    "geoid": "53071",
+    "county": "Walla Walla",
+    "state": "WA",
+    "class": "rural",
+    "error": -0.01920604746239818
+   },
+   {
+    "geoid": "53073",
+    "county": "Whatcom",
+    "state": "WA",
+    "class": "rural",
+    "error": -0.13208581575651457
+   },
+   {
+    "geoid": "53077",
+    "county": "Yakima",
+    "state": "WA",
+    "class": "rural",
+    "error": -0.02151726905940421
    }
   ]
+ },
+ "single_unit_lots": {
+  "definition": "parcels holding a one-unit home (codes that do not separate detached from attached) vs ACS detached + attached homes",
+  "n_train": 37,
+  "n_train_incl_low_confidence": 91,
+  "by_state": {
+   "NJ": 21,
+   "PA": 11,
+   "VT": 14,
+   "WI": 72
+  },
+  "ratio_parcels_per_acs_single_unit": 0.8738,
+  "train_leave_one_out": {
+   "all": {
+    "n": 37,
+    "typical_abs": 0.0543,
+    "rmse": 0.1149,
+    "p10": -0.0813,
+    "p90": 0.1142,
+    "worst": [
+     {
+      "county": "Grand Isle, VT",
+      "class": "rural",
+      "error": -0.3884
+     },
+     {
+      "county": "Essex, VT",
+      "class": "rural",
+      "error": -0.2505
+     },
+     {
+      "county": "Union, PA",
+      "class": "rural",
+      "error": 0.242
+     }
+    ]
+   },
+   "rural": {
+    "n": 16,
+    "typical_abs": 0.0628,
+    "rmse": 0.1516,
+    "p10": -0.1124,
+    "p90": 0.2052,
+    "worst": [
+     {
+      "county": "Grand Isle, VT",
+      "class": "rural",
+      "error": -0.3884
+     },
+     {
+      "county": "Essex, VT",
+      "class": "rural",
+      "error": -0.2505
+     },
+     {
+      "county": "Union, PA",
+      "class": "rural",
+      "error": 0.242
+     }
+    ]
+   },
+   "suburban": {
+    "n": 16,
+    "typical_abs": 0.0543,
+    "rmse": 0.0627,
+    "p10": -0.0543,
+    "p90": 0.1142,
+    "worst": [
+     {
+      "county": "Adams, PA",
+      "class": "suburban",
+      "error": 0.1229
+     },
+     {
+      "county": "Blair, PA",
+      "class": "suburban",
+      "error": 0.1142
+     },
+     {
+      "county": "Warren, NJ",
+      "class": "suburban",
+      "error": -0.0813
+     }
+    ]
+   },
+   "urban": {
+    "n": 5,
+    "typical_abs": 0.0747,
+    "rmse": 0.1078,
+    "p10": -0.2138,
+    "p90": 0.0747,
+    "worst": [
+     {
+      "county": "Essex, NJ",
+      "class": "urban",
+      "error": -0.2138
+     },
+     {
+      "county": "Middlesex, NJ",
+      "class": "urban",
+      "error": -0.0794
+     },
+     {
+      "county": "Camden, NJ",
+      "class": "urban",
+      "error": 0.0747
+     }
+    ]
+   }
+  },
+  "train_hide_one_state": {
+   "all": {
+    "n": 37,
+    "typical_abs": 0.0464,
+    "rmse": 0.1217,
+    "p10": -0.0924,
+    "p90": 0.1374,
+    "worst": [
+     {
+      "county": "Grand Isle, VT",
+      "class": "rural",
+      "error": -0.4
+     },
+     {
+      "county": "Essex, VT",
+      "class": "rural",
+      "error": -0.2659
+     },
+     {
+      "county": "Union, PA",
+      "class": "rural",
+      "error": 0.2617
+     }
+    ]
+   },
+   "rural": {
+    "n": 16,
+    "typical_abs": 0.0464,
+    "rmse": 0.1605,
+    "p10": -0.1315,
+    "p90": 0.2258,
+    "worst": [
+     {
+      "county": "Grand Isle, VT",
+      "class": "rural",
+      "error": -0.4
+     },
+     {
+      "county": "Essex, VT",
+      "class": "rural",
+      "error": -0.2659
+     },
+     {
+      "county": "Union, PA",
+      "class": "rural",
+      "error": 0.2617
+     }
+    ]
+   },
+   "suburban": {
+    "n": 16,
+    "typical_abs": 0.0511,
+    "rmse": 0.0682,
+    "p10": -0.0661,
+    "p90": 0.1374,
+    "worst": [
+     {
+      "county": "Adams, PA",
+      "class": "suburban",
+      "error": 0.1458
+     },
+     {
+      "county": "Blair, PA",
+      "class": "suburban",
+      "error": 0.1374
+     },
+     {
+      "county": "Warren, NJ",
+      "class": "suburban",
+      "error": -0.0924
+     }
+    ]
+   },
+   "urban": {
+    "n": 5,
+    "typical_abs": 0.0594,
+    "rmse": 0.1107,
+    "p10": -0.2213,
+    "p90": 0.0594,
+    "worst": [
+     {
+      "county": "Essex, NJ",
+      "class": "urban",
+      "error": -0.2213
+     },
+     {
+      "county": "Middlesex, NJ",
+      "class": "urban",
+      "error": -0.0905
+     },
+     {
+      "county": "Camden, NJ",
+      "class": "urban",
+      "error": 0.0594
+     }
+    ]
+   }
+  },
+  "train_leave_one_out_incl_low_confidence": {
+   "all": {
+    "n": 91,
+    "typical_abs": 0.0739,
+    "rmse": 0.1299,
+    "p10": -0.1516,
+    "p90": 0.1478,
+    "worst": [
+     {
+      "county": "Grand Isle, VT",
+      "class": "rural",
+      "error": -0.4041
+     },
+     {
+      "county": "Richland, WI",
+      "class": "rural",
+      "error": -0.357
+     },
+     {
+      "county": "Vernon, WI",
+      "class": "rural",
+      "error": -0.3541
+     }
+    ]
+   },
+   "rural": {
+    "n": 58,
+    "typical_abs": 0.0682,
+    "rmse": 0.1405,
+    "p10": -0.2112,
+    "p90": 0.1294,
+    "worst": [
+     {
+      "county": "Grand Isle, VT",
+      "class": "rural",
+      "error": -0.4041
+     },
+     {
+      "county": "Richland, WI",
+      "class": "rural",
+      "error": -0.357
+     },
+     {
+      "county": "Vernon, WI",
+      "class": "rural",
+      "error": -0.3541
+     }
+    ]
+   },
+   "suburban": {
+    "n": 27,
+    "typical_abs": 0.0834,
+    "rmse": 0.0958,
+    "p10": -0.0602,
+    "p90": 0.1478,
+    "worst": [
+     {
+      "county": "Dane, WI",
+      "class": "suburban",
+      "error": 0.1832
+     },
+     {
+      "county": "Waukesha, WI",
+      "class": "suburban",
+      "error": 0.1567
+     },
+     {
+      "county": "Ozaukee, WI",
+      "class": "suburban",
+      "error": 0.1541
+     }
+    ]
+   },
+   "urban": {
+    "n": 6,
+    "typical_abs": 0.1001,
+    "rmse": 0.1549,
+    "p10": -0.2323,
+    "p90": 0.0515,
+    "worst": [
+     {
+      "county": "Milwaukee, WI",
+      "class": "urban",
+      "error": 0.2761
+     },
+     {
+      "county": "Essex, NJ",
+      "class": "urban",
+      "error": -0.2323
+     },
+     {
+      "county": "Middlesex, NJ",
+      "class": "urban",
+      "error": -0.1001
+     }
+    ]
+   }
+  },
+  "test": "locked — scored once with --final (D-057)"
  },
  "special_cases": [
   {

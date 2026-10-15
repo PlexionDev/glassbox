@@ -121,6 +121,8 @@ export interface ZoningRow {
 export interface ZoningShare {
   draws: Float64Array;
   basis: "own zoning layer" | "borrowed from sibling places";
+  /** high: own layer; low: borrowed (tested hide-one errors are large, D-057). */
+  confidence: "high" | "low";
 }
 
 /**
@@ -131,14 +133,22 @@ export interface ZoningShare {
  * range carries the siblings' real spread — the leave-one-out test missed
  * the least restrictive counties by up to 0.21.
  */
-export function zoningShare(geoid: string, siblings: ZoningRow[], draws: number, seed: number): ZoningShare {
+export function zoningShare(geoid: string, siblings: ZoningRow[], draws: number, seed: number, borrowErrors: number[] = []): ZoningShare {
   if (siblings.length === 0) throw new Error("zoningShare needs at least one sibling county");
   const rng = makeRng(seed);
   const out = new Float64Array(draws);
   const own = siblings.find((s) => s.geoid === geoid);
-  for (let d = 0; d < draws; d++) {
-    const s = own ?? siblings[randInt(rng, siblings.length)]!;
-    out[d] = s.low + (s.high - s.low) * rng();
+  if (own) {
+    for (let d = 0; d < draws; d++) out[d] = own.low + (own.high - own.low) * rng();
+    return { draws: out, basis: "own zoning layer", confidence: "high" };
   }
-  return { draws: out, basis: own ? "own zoning layer" : "borrowed from sibling places" };
+  // Borrowed (D-057): the siblings' median plus an observed hide-one error (actual − borrowed estimate),
+  // so the range is as wide as borrowing has actually missed; without errors, a random sibling as before.
+  const shares = siblings.map((s) => s.share).sort((a, b) => a - b);
+  const median = shares.length % 2 ? shares[(shares.length - 1) / 2]! : (shares[shares.length / 2 - 1]! + shares[shares.length / 2]!) / 2;
+  for (let d = 0; d < draws; d++) {
+    if (borrowErrors.length) out[d] = Math.min(1, Math.max(0, median + borrowErrors[randInt(rng, borrowErrors.length)]!));
+    else { const s = siblings[randInt(rng, siblings.length)]!; out[d] = s.low + (s.high - s.low) * rng(); }
+  }
+  return { draws: out, basis: "borrowed from sibling places", confidence: "low" };
 }
