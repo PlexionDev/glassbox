@@ -1,7 +1,8 @@
 # Baseline forecast — housing units permitted under current law (CLAUDE.md §4.2).
-# v0: county trend + bootstrapped historical shocks. Conditioning on interest
-# rates and construction costs is added in v1 (Core model phase).
-version: baseline-v0
+# v1: damped county trend + bootstrapped historical shocks that fade (AR(1),
+# persistence estimated from the state's counties), then explicit economic
+# conditions (interest rates, construction costs relative to home values).
+version: baseline-v1
 parameters:
   - id: horizon_years
     label: Forecast horizon
@@ -85,6 +86,49 @@ parameters:
       resample. Capping at the 95th percentile keeps 19 in 20 historical shocks
       unchanged and stops one event from setting a county's whole range.
       Sensitivity at 0.6 and uncapped is planned.
+    last_reviewed: 2026-10-14
+
+  - id: mean_reversion_halfwidth
+    label: Uncertainty around the estimated persistence of shocks (ρ ± this)
+    value: 0.2
+    distribution: { type: fixed }
+    units: persistence ρ (0 = a shock lasts one year, 1 = it lasts forever)
+    source: Modeling judgment; ρ itself is estimated from the state's county permit history
+    citation: "Nickell (1981), Econometrica 49(6): short-panel bias correction used in the estimate"
+    rationale: >-
+      Each run estimates ρ by pooling the state's counties (about 0.55–0.66
+      for most states after the bias correction) and draws ρ uniformly within
+      ± this half-width, so the range carries estimation uncertainty. States
+      with few counties (Rhode Island has five) get a noisier estimate; the
+      run reports the number of counties behind it.
+    evidence: judgment
+    last_reviewed: 2026-10-14
+
+  - id: treasury_10y_shift_pp
+    label: Interest rates in 2027–2031 compared with the latest full year (percentage points)
+    value: 0
+    distribution: { type: fixed }
+    units: percentage points added to the latest full-year 10-year Treasury yield
+    source: Economic-conditions setting (user choice); Federal Reserve H.15 for the current level
+    citation: data/processed/treasury_yields_annual.parquet
+    rationale: >-
+      0 holds today's rates. Production responds through the share of projects
+      that pencil (same logic as the scenarios). The sensitivity panel shows −1
+      and +1 point.
+    evidence: setting
+    last_reviewed: 2026-10-14
+
+  - id: cost_to_value_drift_pct
+    label: Construction costs growing faster than home values (percent per year)
+    value: 0
+    distribution: { type: fixed }
+    units: percent per year (positive = costs outpace values)
+    source: Economic-conditions setting (user choice)
+    citation: —
+    rationale: >-
+      0 holds today's cost-to-value balance. A positive value squeezes returns
+      every year and lowers production. The sensitivity panel shows −2 and +2.
+    evidence: setting
     last_reviewed: 2026-10-14
 
   - id: draws

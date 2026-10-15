@@ -118,6 +118,25 @@ parameters:
     evidence: judgment
     last_reviewed: 2026-10-14
 
+  - id: rate_passthrough
+    label: Share of a change in Treasury yields that reaches builders' required returns
+    value: 0.5
+    distribution: { type: uniform, min: 0.3, max: 0.7 }
+    units: share
+    source: Modeling judgment informed by market reports (context only)
+    citation: >-
+      Apartment cap-rate spreads over the 10-year Treasury narrowed from about
+      335 bps (2019–21) to about 150 bps (early 2026) as Treasury yields rose
+      (CRE Daily; proprietary — context only)
+    rationale: >-
+      When Treasury yields rise, required property returns rise by less: the
+      spread over Treasuries compresses. Passing rate changes through one for
+      one would have a 1-point rate rise cut Pennsylvania's baseline by about
+      30%, more than the market evidence suggests. Applies to the economic
+      conditions only; on the sensitivity panel.
+    evidence: judgment
+    last_reviewed: 2026-10-14
+
   - id: construction_rate_spread
     label: Construction-loan rate above the 10-year Treasury
     value: 0.03

@@ -19,7 +19,9 @@ def test_bps_pennsylvania_counts():
     df = census_bps.clean(SAMPLE / "census_bps_county", SOURCES["census_bps_county"])
     # Fixtures hold Pennsylvania plus 2021+ reference rows: California (ADU) and
     # Multnomah County, OR (missing middle).
-    assert set(df["state_fips"].unique()) == {"42", "06", "41"}
+    assert set(df["state_fips"].unique()) == {"42", "44", "06", "41"}
+    ri = df.filter(pl.col("state_fips") == "44")
+    assert ri.group_by("year").len()["len"].unique().to_list() == [5]  # Rhode Island's 5 counties every year
     assert df.filter(pl.col("state_fips") == "41")["geoid"].unique().to_list() == ["41051"]
     pa = df.filter(pl.col("state_fips") == "42")
     assert pa.group_by("year").len()["len"].unique().to_list() == [67]  # 67 PA counties every year
@@ -41,6 +43,7 @@ def test_acs_state_and_counties():
     pa_counties = df.filter(pl.col("summary_level") == "050", pl.col("state_fips") == "42")
     assert pa_counties.height == 67
     assert df.filter(pl.col("geoid").is_in(["06", "41051"])).height == 2  # reference rows
+    assert df.filter(pl.col("summary_level") == "050", pl.col("state_fips") == "44").height == 5  # Rhode Island
     pa = df.filter(pl.col("geoid") == "42").row(0, named=True)
     assert pa["housing_units"] == 5_806_452
     counties = pa_counties
@@ -79,6 +82,6 @@ def test_h15_annual_means():
 
 def test_ntd_pennsylvania_agencies():
     df = ntd.clean(SAMPLE / "dot_ntd_agency_service", SOURCES["dot_ntd_agency_service"])
-    assert set(df["state_abbr"].unique()) == {"PA"}
+    assert set(df["state_abbr"].unique()) == {"PA", "RI"}
     top = df.filter(pl.col("report_year") == 2025).sort("unlinked_passenger_trips", descending=True).row(0, named=True)
     assert "Southeastern Pennsylvania" in top["agency"]

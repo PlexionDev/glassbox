@@ -27,15 +27,21 @@
  *                         such as Philadelphia's 2021 permit rush would
  *                         otherwise dominate), then centred so they average
  *                         out in homes, not just in logs.
- *         v0 does not yet condition on interest rates or construction costs
- *         (added in v1). Counties without permits for every year of the fit
- *         window are excluded and reported (see alignCounties), never zero-filled.
+ *           mean reversion (v1) = shocks are deviations from the county's
+ *                         trend line, and each year a share ρ of the current
+ *                         deviation carries over (AR(1)): a bad year fades
+ *                         instead of lasting forever. ρ is estimated from the
+ *                         state's county panel (estimatePersistence); ρ = 1
+ *                         is the v0 random walk.
+ *         Interest-rate and cost conditions are applied on top (conditions.ts).
+ *         Counties without permits for every year of the fit window are
+ *         excluded and reported (see alignCounties), never zero-filled.
  */
 
 import { makeRng, randInt, sample, type Distribution } from "./rng.ts";
 import { mean, median, range, type Range } from "./stats.ts";
 
-export const BASELINE_METHOD = "baseline-v0";
+export const BASELINE_METHOD = "baseline-v1";
 
 export interface CountySeries {
   geoid: string;
@@ -64,6 +70,8 @@ export interface BaselineSettings {
   trendDamping: { value: number; distribution: Distribution };
   /** Largest yearly shock (in log units) resampled from history. */
   shockCapLog: number;
+  /** ρ: share of a year's deviation from trend that carries into the next (default 1 = random walk). */
+  persistence?: { value: number; distribution: Distribution };
   draws: number;
   seed: number;
 }
@@ -163,6 +171,89 @@ export function validateInput(input: BaselineInput, s: BaselineSettings): void {
   }
 }
 
+/**
+ * A county's log history: the trend used for projection (median yearly
+ * change, robust to one-off surges, as in v0) and deviations from a
+ * least-squares trend line (used for persistence and shocks).
+ */
+export function detrend(logs: number[]): { trendLog: number; dev: number[] } {
+  const diffs = logs.slice(1).map((y, i) => y - logs[i]!);
+  return { trendLog: median(diffs), dev: olsDetrend(logs) };
+}
+
+function olsDetrend(y: ArrayLike<number>): number[] {
+  const n = y.length;
+  const tm = (n - 1) / 2;
+  let ym = 0;
+  for (let t = 0; t < n; t++) ym += y[t]!;
+  ym /= n;
+  let sxy = 0, sxx = 0;
+  for (let t = 0; t < n; t++) { sxy += (t - tm) * (y[t]! - ym); sxx += (t - tm) ** 2; }
+  const b = sxy / sxx;
+  return Array.from({ length: n }, (_, t) => y[t]! - ym - b * (t - tm));
+}
+
+function pooledLag1(series: ArrayLike<number>[]): number {
+  let num = 0, den = 0;
+  for (const x of series) for (let t = 1; t < x.length; t++) { num += x[t]! * x[t - 1]!; den += x[t - 1]! ** 2; }
+  return den > 0 ? num / den : 0;
+}
+
+const biasCurveCache = new Map<number, Float64Array>();
+
+/**
+ * Expected pooled raw estimate for true ρ = 0, 0.02, …, 1 on detrended
+ * series of length T, by seeded simulation (400 series per ρ). Short,
+ * detrended histories make the raw estimate fall well below the truth
+ * (e.g. ρ = 0.6 reads as ~0.31 at T = 15), and no textbook formula fits
+ * that well, so the curve is simulated and inverted.
+ */
+function biasCurve(T: number): Float64Array {
+  const hit = biasCurveCache.get(T);
+  if (hit) return hit;
+  const grid = new Float64Array(51);
+  for (let g = 0; g <= 50; g++) {
+    const rho = g / 50;
+    const rng = makeRng(0xb1a5 + g);
+    const normal = () => Math.sqrt(-2 * Math.log(1 - rng())) * Math.cos(2 * Math.PI * rng());
+    const series = Array.from({ length: 400 }, () => {
+      // Start from the stationary distribution (or a long burn-in when ρ = 1).
+      let x = rho < 1 ? normal() / Math.sqrt(1 - rho * rho) : 0;
+      return olsDetrend(Array.from({ length: T }, () => (x = rho * x + normal())));
+    });
+    grid[g] = pooledLag1(series);
+  }
+  biasCurveCache.set(T, grid);
+  return grid;
+}
+
+/**
+ * Persistence ρ of deviations from trend, pooled across a state's counties.
+ * Raw estimate ρ̂ = Σ x_t·x_(t−1) / Σ x_(t−1)² on least-squares-detrended
+ * log permits, then bias-corrected by inverting the simulated curve of
+ * expected ρ̂ against true ρ (indirect inference; Gouriéroux, Monfort &
+ * Renault 1993). Result in [0, 1].
+ */
+export function estimatePersistence(input: BaselineInput, fitWindowYears: number): { rho: number; raw: number; counties: number } {
+  const series: number[][] = [];
+  for (const c of input.counties) {
+    const logs = c.units.slice(-fitWindowYears).map(Math.log1p);
+    if (logs.every((v) => v === logs[0])) continue; // no variation (e.g. no permits)
+    series.push(olsDetrend(logs));
+  }
+  const raw = pooledLag1(series);
+  const curve = biasCurve(fitWindowYears);
+  let rho: number;
+  if (raw <= curve[0]!) rho = 0;
+  else if (raw >= curve[50]!) rho = 1;
+  else {
+    let g = 0;
+    while (curve[g + 1]! < raw) g++;
+    rho = (g + (raw - curve[g]!) / (curve[g + 1]! - curve[g]!)) / 50;
+  }
+  return { rho, raw, counties: series.length };
+}
+
 export function runBaseline(
   input: BaselineInput,
   s: BaselineSettings,
@@ -183,10 +274,16 @@ export function runBaseline(
   // scenario) sees the same futures: paired draws.
   const rng = makeRng(s.seed);
   const damping = new Float64Array(D);
+  const rho = new Float64Array(D);
   const shockIdx = new Uint16Array(D * S);
   for (let d = 0; d < D; d++) {
     damping[d] = sample(s.trendDamping.distribution, s.trendDamping.value, rng);
     for (let t = 0; t < S; t++) shockIdx[d * S + t] = randInt(rng, nShocks);
+  }
+  // ρ gets its own stream so adding it leaves the other draws unchanged.
+  const rhoRng = makeRng((s.seed ^ 0x5eed) >>> 0);
+  for (let d = 0; d < D; d++) {
+    rho[d] = s.persistence ? Math.min(1, Math.max(0, sample(s.persistence.distribution, s.persistence.value, rhoRng))) : 1;
   }
 
   const stateYear = Array.from({ length: H }, () => new Float64Array(D));
@@ -198,28 +295,46 @@ export function runBaseline(
   for (const c of input.counties) {
     const window = c.units.slice(-W);
     const logs = window.map(Math.log1p);
-    const diffs = logs.slice(1).map((y, i) => y - logs[i]!);
-    const trendLog = median(diffs);
-    const avgDiff = mean(diffs);
-    // Centre the shocks so that, measured in homes (not logs), they average
-    // out: E[exp(shock)] = 1. Without this, compounding skewed shocks pushes
-    // the expected number of homes up every year even with no trend.
+    const { trendLog, dev } = detrend(logs);
     const cap = s.shockCapLog;
-    const centred = diffs.map((x) => Math.max(-cap, Math.min(cap, x - avgDiff)));
-    const meanNeutral = Math.log(mean(centred.map(Math.exp)));
-    const resid = centred.map((x) => x - meanNeutral);
     const recentAnnualMean = mean(window.slice(-s.startLevelYears));
     const start = Math.log1p(recentAnnualMean);
     stateRecent += recentAnnualMean;
 
     const yearDraws = Array.from({ length: H }, () => new Float64Array(D));
     const total = new Float64Array(D);
+    const innov = new Float64Array(nShocks);
+    const logMeanExp = new Float64Array(S);
+    let lastRho = NaN;
     for (let d = 0; d < D; d++) {
-      let level = start;
+      const r = rho[d]!;
+      if (r !== lastRho) {
+        // Innovations e_t = x_t − ρ·x_(t−1) of the detrended history, centred
+        // and capped. Then make the simulated path average out in homes, not
+        // just in logs: a shock j years old enters as ρ^j·e, so subtract
+        // log E[exp(ρ^j·e)] for each one (shocks are drawn independently).
+        for (let i = 0; i < nShocks; i++) innov[i] = dev[i + 1]! - r * dev[i]!;
+        const m = mean(innov);
+        for (let i = 0; i < nShocks; i++) innov[i] = Math.max(-cap, Math.min(cap, innov[i]! - m));
+        let rk = 1;
+        for (let k = 0; k < S; k++) {
+          let acc = 0;
+          for (let i = 0; i < nShocks; i++) acc += Math.exp(rk * innov[i]!);
+          logMeanExp[k] = Math.log(acc / nShocks);
+          rk *= r;
+        }
+        lastRho = r;
+      }
+      let trendPath = start;
       let phiPow = 1;
+      let x = 0;
+      let correction = 0;
       for (let t = 0; t < S; t++) {
         phiPow *= damping[d]!; // φ^(t+1), counted from the first simulated year
-        level += phiPow * trendLog + resid[shockIdx[d * S + t]!]!;
+        trendPath += phiPow * trendLog;
+        x = r * x + innov[shockIdx[d * S + t]!]!;
+        correction += logMeanExp[t]!; // shocks now aged 0..t
+        const level = trendPath + x - correction;
         const h = t - B;
         if (h < 0) continue; // bridge year: simulated, not reported
         const units = Math.max(0, Math.expm1(level));

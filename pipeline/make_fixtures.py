@@ -1,6 +1,6 @@
 """Cut the small offline test extracts in data/sample/ from a live `make data` run.
 
-What:   Keeps Pennsylvania rows (and the reference rows the scenarios need: California, Multnomah County OR) (plus the header/notes rows each parser
+What:   Keeps Pennsylvania and Rhode Island rows (and the reference rows the scenarios need: California, Multnomah County OR) (plus the header/notes rows each parser
         needs) from every raw file, in the source's original format, so the
         fixture run exercises exactly the same parsing code as a live run.
 Why:    CI and tests must run offline and fast (Rules Gate R9, R17), and
@@ -20,7 +20,8 @@ import openpyxl
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data/raw"
 OUT = ROOT / "data/sample"
-STATE_FIPS, STATE_ABBR = "42", "PA"
+# Demo states: Pennsylvania (county patchwork) and Rhode Island (thin data).
+DEMO_STATES = {"42": "PA", "44": "RI"}
 # Reference ("sibling") places for scenarios, needed offline too:
 # California (state) for ADUs; Multnomah County, Oregon (Portland) for missing middle.
 REF_STATE_FIPS = ("06", "41")
@@ -39,14 +40,14 @@ def bps() -> None:
     for f in sorted((RAW / "census_bps_county").glob("co*a.txt")):
         lines = f.read_text(encoding="latin-1").splitlines(keepends=True)
         year = int(f.name[2:6])
-        keep = lines[:3] + [ln for ln in lines[3:] if ln.split(",")[1:2] == [STATE_FIPS]
+        keep = lines[:3] + [ln for ln in lines[3:] if (ln.split(",")[1:2] or [""])[0] in DEMO_STATES
                             or (year >= REF_FROM_YEAR and ln.split(",")[1:2] == ["06"])
                             or (year >= REF_FROM_YEAR and "".join(x.strip() for x in ln.split(",")[1:3]) in REF_COUNTY_GEOIDS)]
         write(OUT / "census_bps_county" / f.name, "".join(keep))
 
 
 def acs() -> None:
-    prefixes = (f"0400000US{STATE_FIPS}|", f"0500000US{STATE_FIPS}",
+    prefixes = (*(f"0400000US{s}|" for s in DEMO_STATES), *(f"0500000US{s}" for s in DEMO_STATES),
                 *(f"0400000US{s}|" for s in REF_STATE_FIPS), *(f"0500000US{g}|" for g in REF_COUNTY_GEOIDS))
     for f in sorted((RAW / "census_acs5_county").glob("*.dat")):
         with f.open(encoding="utf-8") as src:
@@ -61,7 +62,7 @@ def fhfa() -> None:
     ws.title = src.worksheets[0].title
     in_table = False
     for rec in src.worksheets[0].iter_rows(values_only=True):
-        if in_table and rec[0] != STATE_ABBR:
+        if in_table and rec[0] not in DEMO_STATES.values():
             continue
         ws.append(list(rec))
         in_table = in_table or rec[0] == "State"
@@ -84,7 +85,7 @@ def ntd() -> None:
     buf = io.StringIO()
     w = csv.DictWriter(buf, fieldnames=list(rows[0].keys()), lineterminator="\n")
     w.writeheader()
-    w.writerows(r for r in rows if r["max_state"] == STATE_ABBR)
+    w.writerows(r for r in rows if r["max_state"] in DEMO_STATES.values())
     write(OUT / "dot_ntd_agency_service/ntd_agency_service.csv", buf.getvalue())
 
 

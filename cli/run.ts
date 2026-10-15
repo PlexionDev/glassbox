@@ -11,7 +11,7 @@
  *         (Experience phase) calls the same model functions.
  * Inputs: data/processed/{permits_county_annual, acs5_housing,
  *         treasury_yields_annual}.parquet; assumptions/*.yaml.
- * Output: outputs/run_<fips>.json. The run ID hashes the model version, every
+ * Output: outputs/run_<fips>.json. The run ID hashes the model code, every
  *         assumption file and every input table, so each number traces to one run.
  * Usage:  node cli/run.ts [--state 42]
  */
@@ -28,6 +28,10 @@ import {
   drawParameters,
   napkinCheck,
   param,
+  applyConditions,
+  conditionMultipliers,
+  estimatePersistence,
+  get,
   pencilAfterCostRatio,
   runAduBenchmark,
   runBaseline,
@@ -132,6 +136,7 @@ async function main(): Promise<void> {
   const rates = (await read<RateRow>("treasury_yields_annual", ["year", "ust_10y_pct", "partial_year"]))
     .filter((r) => !r.partial_year && r.ust_10y_pct != null).sort((a, b) => Number(a.year) - Number(b.year));
   const rateRow = rates[rates.length - 1]!;
+  const lastDataYear = Math.max(...mine.map((r) => Number(r.year)));
   const treasury10y = rateRow.ust_10y_pct! / 100;
 
   // --- baseline
@@ -139,20 +144,55 @@ async function main(): Promise<void> {
   if (input.counties.length === 0) {
     throw new Error(`no county has permits for every year ${input.years[0]}–${input.years[input.years.length - 1]}; geography changed (e.g. Connecticut's 2022 planning regions) — a county crosswalk is needed (planned)`);
   }
-  const baselineSettings = (D: number, over: Partial<{ fit: number; cap: number; damping: number }> = {}) => ({
-    horizonYears: v(base, "horizon_years"),
-    firstReportYear: v(base, "horizon_start_year"),
-    fitWindowYears: over.fit ?? v(base, "fit_window_years"),
-    startLevelYears: v(base, "start_level_years"),
-    trendDamping: over.damping === undefined
-      ? { value: damping.value, distribution: damping.distribution }
-      : { value: over.damping, distribution: { type: "fixed" as const } },
-    shockCapLog: over.cap ?? v(base, "shock_cap_log"),
-    draws: D,
-    seed,
+  // Persistence of shocks, estimated from this state's counties (mean reversion).
+  const fit0 = v(base, "fit_window_years");
+  const persistence = estimatePersistence(input, fit0);
+  const hw = v(base, "mean_reversion_halfwidth");
+  const rhoDist = (rho: number) => hw > 0
+    ? { value: rho, distribution: { type: "uniform" as const, min: Math.max(0, rho - hw), max: Math.min(1, rho + hw) } }
+    : { value: rho, distribution: { type: "fixed" as const } };
+
+  // Scenario/condition parameters are drawn once and shared (paired draws).
+  const scen = file("scenarios");
+  const ids = scen.parameters.map((p) => p.id);
+  const params = drawParameters(files, ids, draws, seed);
+
+  // Economic conditions, relative to the years that set the starting level.
+  const startYears = v(base, "start_level_years");
+  const startRates = rates.filter((r) => Number(r.year) > lastDataYear - startYears && Number(r.year) <= lastDataYear);
+  const treasuryStart = startRates.reduce((a, r) => a + r.ust_10y_pct!, 0) / startRates.length / 100;
+  const conditionsFor = (shiftPp: number, driftPct: number) => ({
+    treasuryStart,
+    treasuryPath: Array.from({ length: v(base, "horizon_years") }, () => treasury10y + shiftPp / 100),
+    costToValueDrift: driftPct / 100,
+    yearsToFirstReport: v(base, "horizon_start_year") - (lastDataYear - (startYears - 1) / 2),
   });
-  const runBase = (inp: BaselineInput, D: number, over = {}) => runBaseline(inp, baselineSettings(D, over), { keepCountyYearDraws: true });
-  const baseline = runBase(input, draws);
+  const shift0 = v(base, "treasury_10y_shift_pp");
+  const drift0 = v(base, "cost_to_value_drift_pct");
+
+  type Over = Partial<{ fit: number; cap: number; damping: number; shift: number; drift: number }>;
+  const runBase = (inp: BaselineInput, D: number, p: Draws, over: Over = {}) => {
+    const fit = over.fit ?? fit0;
+    const raw = runBaseline(inp, {
+      horizonYears: v(base, "horizon_years"),
+      firstReportYear: v(base, "horizon_start_year"),
+      fitWindowYears: fit,
+      startLevelYears: startYears,
+      trendDamping: over.damping === undefined
+        ? { value: damping.value, distribution: damping.distribution }
+        : { value: over.damping, distribution: { type: "fixed" as const } },
+      shockCapLog: over.cap ?? v(base, "shock_cap_log"),
+      persistence: rhoDist(fit === fit0 ? persistence.rho : estimatePersistence(inp, fit).rho),
+      draws: D,
+      seed,
+    }, { keepCountyYearDraws: true });
+    const mult = conditionMultipliers(conditionsFor(over.shift ?? shift0, over.drift ?? drift0), {
+      shareNow: get(p, "share_penciling_now"), sigma: get(p, "yield_dispersion"), premium: get(p, "risk_premium_small_builder"),
+      passThrough: get(p, "rate_passthrough"),
+    });
+    return applyConditions(raw, mult);
+  };
+  const baseline = runBase(input, draws, params);
   const napkin = napkinCheck(baseline);
   const flags = countyFlags(baseline);
 
@@ -198,9 +238,6 @@ async function main(): Promise<void> {
   });
 
   // --- scenarios (paired with baseline draws)
-  const scen = file("scenarios");
-  const ids = scen.parameters.map((p) => p.id);
-  const params = drawParameters(files, ids, draws, seed);
   const feeBefore = v(bench, "fee_baseline_per_unit_usd");
   const cut = v(bench, "fee_cut_share");
   const aduRef = { name: "California", medianGrossRent: refAcs.median_gross_rent_usd };
@@ -227,7 +264,7 @@ async function main(): Promise<void> {
 
   // --- sensitivity panel
   const sParams = drawParameters(files, ids, SENSITIVITY_DRAWS, seed);
-  const sBase = runBase(input, SENSITIVITY_DRAWS);
+  const sBase = runBase(input, SENSITIVITY_DRAWS, sParams);
   const meta = new Map(scen.parameters.map((p) => [p.id, p]));
   const bars = (name: keyof ReturnType<typeof scenarios>) =>
     tornado((p) => scenarios(p, SENSITIVITY_DRAWS, sBase.countyYearDraws!)[name]().state.total.p50, sParams, ids)
@@ -237,9 +274,11 @@ async function main(): Promise<void> {
     method: `Tornado: statewide five-year median with one parameter pinned at its 10th vs 90th percentile, others varying (${SENSITIVITY_DRAWS.toLocaleString()} draws). Shares: squared correlation with the statewide result across the main run's draws (approximate; the rest is simulated futures and interactions).`,
     baseline: [
       // A different fit window needs the county history re-aligned to that many years.
-      ...[10, 20].map((fit) => ({ assumption: `fit window ${fit} years`, p50: Math.round(runBase(alignCounties(records, fit).input, SENSITIVITY_DRAWS, { fit }).state.total.p50) })),
-      ...[0.6, 50].map((cap) => ({ assumption: cap > 10 ? "no shock cap" : `shock cap ${cap}`, p50: Math.round(runBase(input, SENSITIVITY_DRAWS, { cap }).state.total.p50) })),
-      ...[0, 1].map((d) => ({ assumption: `trend persistence φ = ${d}`, p50: Math.round(runBase(input, SENSITIVITY_DRAWS, { damping: d }).state.total.p50) })),
+      ...[10, 20].map((fit) => ({ assumption: `fit window ${fit} years`, p50: Math.round(runBase(alignCounties(records, fit).input, SENSITIVITY_DRAWS, sParams, { fit }).state.total.p50) })),
+      ...[0.6, 50].map((cap) => ({ assumption: cap > 10 ? "no shock cap" : `shock cap ${cap}`, p50: Math.round(runBase(input, SENSITIVITY_DRAWS, sParams, { cap }).state.total.p50) })),
+      ...[0, 1].map((d) => ({ assumption: `trend persistence φ = ${d}`, p50: Math.round(runBase(input, SENSITIVITY_DRAWS, sParams, { damping: d }).state.total.p50) })),
+      ...[-1, 1].map((x) => ({ assumption: `10-year Treasury ${x > 0 ? "+" : "−"}1 point`, p50: Math.round(runBase(input, SENSITIVITY_DRAWS, sParams, { shift: x }).state.total.p50) })),
+      ...[-2, 2].map((x) => ({ assumption: `costs vs home values ${x > 0 ? "+" : "−"}2%/yr`, p50: Math.round(runBase(input, SENSITIVITY_DRAWS, sParams, { drift: x }).state.total.p50) })),
       { assumption: "as configured", p50: Math.round(sBase.state.total.p50) },
     ],
     scenarios: Object.fromEntries(
@@ -250,7 +289,9 @@ async function main(): Promise<void> {
     ),
   };
 
+  // The run ID covers the model code too, so a code change always yields a new ID.
   const runId = createHash("sha256").update(BASELINE_METHOD).update(stateFips).update(texts);
+  for (const f of readdirSync("model/src").filter((n) => n.endsWith(".ts")).sort()) runId.update(readFileSync(`model/src/${f}`));
   for (const t of TABLES) runId.update(readFileSync(`${DATA}/${t}.parquet`));
   const id = runId.digest("hex").slice(0, 12);
 
@@ -264,6 +305,8 @@ async function main(): Promise<void> {
     forecast_years: baseline.years,
     bridge_years_simulated_not_reported: baseline.bridgeYears,
     treasury_10y_used: { year: Number(rateRow.year), pct: Number(rateRow.ust_10y_pct!.toFixed(3)) },
+    persistence: { rho_estimate: Number(persistence.rho.toFixed(3)), rho_before_bias_correction: Number(persistence.raw.toFixed(3)), counties_used: persistence.counties, drawn_within: [Math.max(0, persistence.rho - hw), Math.min(1, persistence.rho + hw)].map((x) => Number(x.toFixed(3))) },
+    conditions: { treasury_10y_start_pct: Number((treasuryStart * 100).toFixed(3)), treasury_10y_path_pct: conditionsFor(shift0, drift0).treasuryPath.map((x) => Number((x * 100).toFixed(3))), cost_to_value_drift_pct: drift0 },
     napkin_check: {
       ok: napkin.ok,
       ratio_to_recent_pace: Number(napkin.ratio.toFixed(3)),
@@ -294,6 +337,7 @@ async function main(): Promise<void> {
   const pct = (r: Range) => `${((r.p50 / baseline.state.total.p50) * 100).toFixed(1)}%`;
   console.log(`\nPERMIT run ${id} — state FIPS ${stateFips}, ${y0}–${y1}`);
   console.log(`Baseline ${BASELINE_METHOD} fitted to permits ${baseline.fitYears[0]}–${baseline.fitYears[1]}; ${baseline.counties.length} counties; ${draws.toLocaleString()} paired simulated futures.`);
+  console.log(`Shocks fade with persistence ρ ≈ ${persistence.rho.toFixed(2)} (estimated from ${persistence.counties} counties); rates held at ${(treasury10y * 100).toFixed(2)}% (start-period average ${(treasuryStart * 100).toFixed(2)}%), costs vs values ${drift0}%/yr.`);
   if (excluded.length) console.log(`Excluded ${excluded.length} geographies without a full permit record (listed in the JSON).`);
   console.log(`\nUnder current law, about ${fmtRange(baseline.state.total)} homes are likely to be permitted ${y0}–${y1},`);
   console.log(`compared with ${fmt(baseline.state.recentAnnualMean)} a year recently.\n`);

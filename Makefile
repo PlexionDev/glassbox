@@ -3,7 +3,7 @@
 #   make data         download every dataset from its authoritative source -> data/processed/
 #   make data FIXTURES=1   same pipeline, reading the small offline extracts in data/sample/
 #   make test         Python + TypeScript test suites (network disabled)
-#   make app          run the tool (now: PA baseline CLI; the web app arrives in the Experience phase)
+#   make app          run the tool for the demo states, Pennsylvania and Rhode Island (CLI until the web app)
 #   make all          setup + data + test + app
 #   make rules-check  the Rules Gate (RULES-GATE.md §4a)
 # No API keys are needed for any target.
@@ -27,7 +27,8 @@ test:
 	npm test --silent
 
 app:
-	node cli/run.ts
+	node cli/run.ts --state 42
+	node cli/run.ts --state 44
 
 all: setup data test app
 
