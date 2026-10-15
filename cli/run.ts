@@ -51,6 +51,7 @@ import {
   type Draws,
   validateAssumptions,
   type AssumptionFile,
+  type AduCurrentLaw,
   type CountyContext,
   type PermitRecord,
   type Range,
@@ -64,6 +65,10 @@ const MM_REFERENCE_GEOID = "41051"; // Multnomah County, OR (Portland): sibling 
 const SENSITIVITY_DRAWS = 1000; // tornado re-runs use fewer draws; same seed
 const COST_YEARS = 5; // recent years of permit valuations used for cost scalers
 const DATA = "data/processed";
+/** State ADU laws already in force, by state FIPS → their parameters in scenarios.yaml (D-052). */
+const ADU_CURRENT_LAW: Record<string, { label: string; ownerOccupancyShare: string; parkingShare: string }> = {
+  "33": { label: "New Hampshire RSA 674:71–73 (2016 law as amended by HB 577, 2025)", ownerOccupancyShare: "nh_adu_owner_occupancy_share", parkingShare: "nh_adu_parking_required_share" },
+};
 const TABLES = ["permits_county_annual", "acs5_housing", "treasury_yields_annual", "county_land_area", "qcew_county_annual", "tract_housing", "rail_stops"];
 const JOBS_FROM = 2019, JOBS_TO = 2024; // job growth window for the demand layer
 
@@ -81,6 +86,7 @@ interface AcsRow {
   geoid: string; units_1_detached: number | null; units_1_attached: number | null; housing_units: number | null;
   built_1939_earlier: number | null; year_built_total: number | null; median_gross_rent_usd: number | null; median_value_usd: number | null;
   occupied: number | null; vacant_for_rent: number | null; vacant_for_sale: number | null;
+  owner_1_detached: number | null; renter_1_detached: number | null;
 }
 interface JobsRow { geoid: string; year: number; employment: number | null }
 interface LandRow { geoid: string; land_sqmi: number }
@@ -128,9 +134,10 @@ const fmt = (x: number) => Math.round(x).toLocaleString("en-US");
 const fmtRange = (r: Range) => `${fmt(r.p50)} (80% range ${fmt(r.p10)}–${fmt(r.p90)})`;
 const roundRange = (r: Range) => ({ p10: Math.round(r.p10), p50: Math.round(r.p50), p90: Math.round(r.p90) });
 const roundTo2 = (r: Range) => ({ p10: Number(r.p10.toFixed(2)), p50: Number(r.p50.toFixed(2)), p90: Number(r.p90.toFixed(2)) });
-const scenarioJson = (s: ScenarioResult) => ({
+const scenarioJson = (s: ScenarioResult & { currentLawAlone?: Range }) => ({
   scenario: s.scenario,
   increment_vs_baseline: { by_year: s.state.byYear.map(roundRange), five_year_total: roundRange(s.state.total) },
+  ...(s.currentLawAlone ? { current_law_alone_five_year: roundRange(s.currentLawAlone) } : {}),
   counties: s.counties.map((c) => ({ geoid: c.geoid, name: c.name, five_year_total: roundRange(c.total) })),
   notes: s.notes,
 });
@@ -150,7 +157,7 @@ async function main(): Promise<void> {
   const mine = permits.filter((r) => r.state_fips === stateFips);
   if (mine.length === 0) throw new Error(`no permit data for state FIPS ${stateFips} — run \`make data\``);
   const records: PermitRecord[] = mine.map((r) => ({ geoid: r.geoid, name: r.county_name, year: Number(r.year), units: num(r.units_total) }));
-  const acs = new Map((await read<AcsRow>("acs5_housing", ["geoid", "units_1_detached", "units_1_attached", "housing_units", "built_1939_earlier", "year_built_total", "median_gross_rent_usd", "median_value_usd", "occupied", "vacant_for_rent", "vacant_for_sale"])).map((r) => [r.geoid, r]));
+  const acs = new Map((await read<AcsRow>("acs5_housing", ["geoid", "units_1_detached", "units_1_attached", "housing_units", "built_1939_earlier", "year_built_total", "median_gross_rent_usd", "median_value_usd", "occupied", "vacant_for_rent", "vacant_for_sale", "owner_1_detached", "renter_1_detached"])).map((r) => [r.geoid, r]));
   const rates = (await read<RateRow>("treasury_yields_annual", ["year", "ust_10y_pct", "partial_year"]))
     .filter((r) => !r.partial_year && r.ust_10y_pct != null).sort((a, b) => Number(a.year) - Number(b.year));
   const rateRow = rates[rates.length - 1]!;
@@ -252,6 +259,8 @@ async function main(): Promise<void> {
       // Counties with no recent multi-home permits use state averages.
       valuationMultiPerUnit: Number.isFinite(vMulti) ? vMulti : stateValuationMulti,
       shareMultiUnit: Number.isFinite(sMulti) ? sMulti : stateShareMulti,
+      renterShareDetached: a?.renter_1_detached != null && a.owner_1_detached != null && a.owner_1_detached + a.renter_1_detached > 0
+        ? a.renter_1_detached / (a.owner_1_detached + a.renter_1_detached) : 0,
     };
   });
 
@@ -369,8 +378,13 @@ async function main(): Promise<void> {
   const aduRef = { name: "California", medianGrossRent: refAcs.median_gross_rent_usd, roomShare: aduRefRoom };
   const mmRef = { name: "Portland (Multnomah County, OR)", medianGrossRent: mmRefAcs.median_gross_rent_usd, medianValue: mmRefAcs.median_value_usd, costScaler: mmRefValuation1 / refValuation1, roomShare: mmRefRoom };
   const years = baseline.years;
+  // State ADU laws already in force (D-052): the ADU scenario then reports only the benchmark's increment.
+  const aduLaw = (p: Draws): AduCurrentLaw | undefined => {
+    const law = ADU_CURRENT_LAW[stateFips];
+    return law && { label: law.label, ownerOccupancyShare: get(p, law.ownerOccupancyShare), ownerRuleBlocks: get(p, "adu_owner_rule_blocks_share"), parkingShare: get(p, law.parkingShare), parkingSpaceCost: get(p, "adu_surface_parking_cost") };
+  };
   const scenarios = (p: Draws, D: number, baseCY: Float64Array[][]) => ({
-    adu: () => runAduBenchmark({ counties: contexts, reference: aduRef, treasury10y, years, draws: D, params: p, minSqft: v(bench, "adu_min_size_sqft") }),
+    adu: () => runAduBenchmark({ counties: contexts, reference: aduRef, treasury10y, years, draws: D, params: p, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(p) }),
     middle: () => runMissingMiddleBenchmark({ counties: contexts, reference: mmRef, treasury10y, years, draws: D, params: p, minUnits: v(bench, "middle_min_units"), maxUnits: v(bench, "middle_max_units") }),
     parking: () => runParkingBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p }),
     tod: (homes = todHomes) => runTodBenchmark({ counties: contexts, stationAreaHomes: homes, years, draws: D, params: p }),

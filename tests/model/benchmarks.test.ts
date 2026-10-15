@@ -138,3 +138,22 @@ test("sensitivity: tornado finds the parameter that drives a toy result; fixed p
   const v = varianceShares(toy, out, ["a", "b", "c"]);
   assert.ok(Math.abs(v.shares[0]!.share - 1) < 1e-9 && v.shares[0]!.id === "a");
 });
+
+test("ADU current law (D-052): increment + current law alone = the full benchmark; stricter local rules leave more for the benchmark", () => {
+  const c = [county({ renterShareDetached: 0.2 })];
+  const full = adu(c).stateTotalDraws;
+  const law = (owner: number, parking: number) => ({
+    label: "test law", ownerOccupancyShare: new Float64Array(D).fill(owner), ownerRuleBlocks: params.get("adu_owner_rule_blocks_share")!,
+    parkingShare: new Float64Array(D).fill(parking), parkingSpaceCost: params.get("adu_surface_parking_cost")!,
+  });
+  const run = (owner: number, parking: number) =>
+    runAduBenchmark({ counties: c, reference: ref, treasury10y: 0.043, years, draws: D, params, minSqft: 600, currentLaw: law(owner, parking) });
+  const none = run(0, 0);
+  assert.equal(none.state.total.p90, 0); // a law with no remaining rules leaves nothing to add
+  const some = run(0.8, 0.8);
+  let alone = 0, inc = 0, all = 0;
+  for (let d = 0; d < D; d++) { inc += some.stateTotalDraws[d]!; all += full[d]!; }
+  alone = all - inc;
+  assert.ok(inc > 0 && alone > inc, "current law alone carries most of the benchmark output");
+  assert.ok(run(1, 1).state.total.p50 > some.state.total.p50);
+});

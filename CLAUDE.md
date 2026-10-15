@@ -154,7 +154,7 @@ Goal reference: Shapiro housing plan — **450,000 new units by 2035**; ~**185,0
 
 
 ## 6. VALIDATION — "Observatory-lite"
-- **Retrocasts** on several real reforms using **pre-reform data only**: CA ADU laws (HCD APR; ~1,336 permits 2016 → ~26,924 in 2023), Houston lot size, Portland RIP, Austin HOME, Minneapolis 2040 (construction effect contested), Spokane; Auckland as a contested case.
+- **Retrocasts** on several real reforms using **pre-reform data only**: CA ADU laws (HCD APR; ~1,336 permits 2016 → ~26,924 in 2023), Houston lot size, Portland RIP, Austin HOME, Minneapolis 2040 (construction effect contested), Spokane; New Hampshire's 2017 ADU requirement (and HB 577, 2025; outcome data thin — no statewide ADU counts, town surveys only); Auckland as a contested case.
 - **Calibration card:** "our 80% ranges contained the actual outcome X% of the time."
 - **Sibling-blend counterfactuals** (synthetic-control style) with pre-trend checks and placebo tests.
 - **Live flagship:** **Pittsburgh's 2025 minimum lot-size reform** — tracked with real permit data since passage vs similar cities ("working / too early / underperforming"), shown honestly.

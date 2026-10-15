@@ -74,6 +74,26 @@ export interface CountyContext {
   valuationMultiPerUnit: number;
   /** Share of recent permitted homes in 2+ unit buildings (Census BPS). */
   shareMultiUnit: number;
+  /** Renter-occupied share of occupied single-family detached homes (ACS B25032); used by state ADU laws that allow owner-occupancy rules. */
+  renterShareDetached?: number;
+}
+
+/**
+ * A state's ADU law already in force (D-052). Where a state already allows a
+ * detached ADU by right, the benchmark adds only what that law still lets
+ * towns require; the scenario reports that increment, and what the current
+ * law produces on its own as context. Per-draw values.
+ */
+export interface AduCurrentLaw {
+  label: string;
+  /** Share of lots in towns that require the owner to live on site. */
+  ownerOccupancyShare: Float64Array;
+  /** Share of renter-occupied lots, in those towns, where the rule stops an ADU being built. */
+  ownerRuleBlocks: Float64Array;
+  /** Share of lots in towns that require one parking space for the ADU. */
+  parkingShare: Float64Array;
+  /** Cost of one surface parking space for an ADU, USD. */
+  parkingSpaceCost: Float64Array;
 }
 
 export interface ReferenceContext {
@@ -147,8 +167,9 @@ export function runAduBenchmark(args: {
   draws: number;
   params: Draws;
   minSqft: number;
-}): ScenarioResult {
-  const { counties, reference, treasury10y, years, draws: D, params } = args;
+  currentLaw?: AduCurrentLaw;
+}): ScenarioResult & { currentLawAlone?: Range } {
+  const { counties, reference, treasury10y, years, draws: D, params, currentLaw: law } = args;
   const proto = aduPrototype(args.minSqft);
   const rate = get(params, "adu_ca_mature_rate_per_1000");
   const rampY = get(params, "adu_ramp_years");
@@ -161,12 +182,12 @@ export function runAduBenchmark(args: {
   const months = get(params, "adu_construction_months");
   const sigma = get(params, "yield_dispersion");
 
-  const pencil = (d: number, rent: number, scaler: number) =>
+  const pencil = (d: number, rent: number, scaler: number, parkingCost = 0) =>
     proForma(
-      proto,
+      parkingCost > 0 ? { ...proto, parkingSpaces: 1 } : proto,
       { rentPerUnitMonthly: rent * rentRatio[d]!, hardCostPerSqft: costRef[d]! * scaler, landCostPerProject: 0 },
       // Survey costs are all-in (design, permits, construction), so no separate soft costs or fees.
-      { softCostShare: 0, feesPerUnit: 0, costPerParkingSpace: 0, opexAndVacancyShare: opex[d]! },
+      { softCostShare: 0, feesPerUnit: 0, costPerParkingSpace: parkingCost, opexAndVacancyShare: opex[d]! },
       { treasury10y, riskPremium: premium[d]!, constructionRate: treasury10y + cSpread[d]!, constructionMonths: months[d]!, yieldDispersion: sigma[d]! },
     ).pPencil;
 
@@ -174,9 +195,20 @@ export function runAduBenchmark(args: {
   for (let d = 0; d < D; d++) pRef[d] = pencil(d, reference.medianGrossRent, 1);
 
   let capped = 0;
+  const lawAlone = new Float64Array(D);
   const countyYear = counties.map((c) => {
     const yd = years.map(() => new Float64Array(D));
     for (let d = 0; d < D; d++) {
+      // Share of benchmark output the current law already produces: owner-occupancy
+      // rules block some renter-occupied lots; a parking space raises the cost.
+      let lawShare = 0;
+      if (law) {
+        const p0 = pencil(d, c.medianGrossRent, c.costScaler);
+        const pPark = pencil(d, c.medianGrossRent, c.costScaler, law.parkingSpaceCost[d]!);
+        const parking = p0 > 0 ? 1 - law.parkingShare[d]! * (1 - pPark / p0) : 1;
+        const owner = 1 - law.ownerOccupancyShare[d]! * (c.renterShareDetached ?? 0) * law.ownerRuleBlocks[d]!;
+        lawShare = parking * owner;
+      }
       const r = rate[d]! / 1000;
       // Uptake among penciling lots implied by California's observed rate.
       let uptake = pRef[d]! > 0 ? r / pRef[d]! : 0;
@@ -197,12 +229,18 @@ export function runAduBenchmark(args: {
         },
         years.length,
       );
-      for (let h = 0; h < years.length; h++) yd[h]![d] = inc[h]!;
+      for (let h = 0; h < years.length; h++) {
+        lawAlone[d]! += inc[h]! * lawShare;
+        yd[h]![d] = inc[h]! * (1 - lawShare);
+      }
     }
     return yd;
   });
   const notes = capped ? [`uptake capped at 100% in ${capped} county-draws`] : [];
-  return summarize("adu_benchmark", years, counties, countyYear, D, notes);
+  if (!law) return summarize("adu_benchmark", years, counties, countyYear, D, notes);
+  const alone = range(lawAlone);
+  notes.push(`${law.label}: increment over current law only; current law alone ≈ ${Math.round(alone.p50).toLocaleString("en-US")} ADUs over five years (not added to the baseline)`);
+  return { ...summarize("adu_benchmark", years, counties, countyYear, D, notes), currentLawAlone: alone };
 }
 
 /**

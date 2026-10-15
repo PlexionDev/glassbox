@@ -179,6 +179,63 @@ parameters:
     evidence: derived
     last_reviewed: 2026-10-15
 
+  - id: nh_adu_owner_occupancy_share
+    label: "New Hampshire: share of towns requiring the owner to live on site (ADU)"
+    value: 0.79
+    distribution: { type: uniform, min: 0.6, max: 0.85 }
+    units: share of single-family lots (proxied by share of zoning jurisdictions)
+    source: NH Office of Planning and Development, State of Local Land Use Regulations in NH, 2024 update (Aug 2025)
+    citation: "179 of 227 zoning jurisdictions required owner occupancy in 2024; RSA 674:72 VI (as amended by HB 577, 2025) still lets towns require it"
+    rationale: >-
+      Current New Hampshire law allows one attached or detached ADU by right
+      on every single-family lot, but towns may still require the owner to
+      live in one of the two units — which the benchmark removes. The survey
+      predates HB 577, counts towns rather than lots, and some towns may drop
+      the rule, so the range reaches down to 0.6.
+    evidence: derived
+    last_reviewed: 2026-10-15
+
+  - id: nh_adu_parking_required_share
+    label: "New Hampshire: share of towns requiring a parking space for an ADU"
+    value: 0.8
+    distribution: { type: uniform, min: 0.5, max: 1.0 }
+    units: share of single-family lots
+    source: Modeling judgment on RSA 674:72 IV (as amended by HB 577, 2025)
+    citation: https://gc.nh.gov/rsa/html/LXIV/674/674-72.htm
+    rationale: >-
+      Towns may require at most one space per ADU, and only where they already
+      require parking for the house — which nearly all suburban and rural
+      zoning does. No count of towns that use the option after 2025 was found.
+    evidence: judgment
+    last_reviewed: 2026-10-15
+
+  - id: adu_owner_rule_blocks_share
+    label: Share of renter-occupied lots where an owner-occupancy rule stops an ADU
+    value: 0.75
+    distribution: { type: uniform, min: 0.5, max: 1.0 }
+    units: share
+    source: Modeling judgment
+    citation: —
+    rationale: >-
+      Where the owner must live on site, a landlord-owned house can add an ADU
+      only if the owner moves in, so most such lots are blocked. Applied to the
+      renter-occupied share of detached homes (ACS B25032).
+    evidence: judgment
+    last_reviewed: 2026-10-15
+
+  - id: adu_surface_parking_cost
+    label: Cost of one surface parking space for an ADU
+    value: 5000
+    distribution: { type: triangular, min: 2500, mode: 5000, max: 10000 }
+    units: USD per space
+    source: BAE Urban Economics for the Portland Housing Bureau (2024)
+    citation: "BAE 2024: surface ≈ $5,000/space"
+    rationale: >-
+      An extra driveway or pad on the owner's lot; no land cost. The space
+      also takes yard area, which this cost does not count.
+    evidence: derived
+    last_reviewed: 2026-10-15
+
   - id: soft_cost_share
     label: Soft costs (design, permits, insurance, overhead) as a share of construction cost
     value: 0.215
