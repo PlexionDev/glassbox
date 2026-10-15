@@ -47,7 +47,8 @@ def bps() -> None:
 
 
 def acs() -> None:
-    prefixes = (*(f"0400000US{s}|" for s in DEMO_STATES), *(f"0500000US{s}" for s in DEMO_STATES),
+    # Connecticut's county-equivalents (planning regions) are validation counties for eligible lots.
+    prefixes = (*(f"0400000US{s}|" for s in DEMO_STATES), *(f"0500000US{s}" for s in (*DEMO_STATES, "09")),
                 *(f"0400000US{s}|" for s in REF_STATE_FIPS), *(f"0500000US{g}|" for g in REF_COUNTY_GEOIDS))
     for f in sorted((RAW / "census_acs5_county").glob("*.dat")):
         with f.open(encoding="utf-8") as src:

@@ -33,14 +33,14 @@ sources:
       Connecticut planning regions replace counties).
 
   - id: census_acs5_county
-    name: American Community Survey 5-year — housing tables, counties and states
+    name: American Community Survey 5-year — housing tables (stock, structure type, tenure, year built, value, rent), counties and states
     publisher: U.S. Census Bureau
     adapter: adapters.national.census_acs
     url: https://www2.census.gov/programs-surveys/acs/summary_file/
     files: "{vintage}/table-based-SF/data/5YRData/acsdt5y{vintage}-{table}.dat"
     fetch:
       vintage: 2024
-      tables: [b25001, b25024, b25077, b25064]
+      tables: [b25001, b25024, b25032, b25034, b25077, b25064]
     license: Public domain (U.S. Government work, 17 U.S.C. 105)
     license_status: ok
     terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
