@@ -117,6 +117,39 @@ def gazetteer() -> None:
         print(f"{dest.relative_to(ROOT)}  {dest.stat().st_size:,} bytes")
 
 
+# Rough bounding boxes (lat/lon) of the demo states, for national point layers.
+DEMO_BOXES = {"42": (39.7, 42.3, -80.6, -74.6), "33": (42.6, 45.4, -72.6, -70.6), "44": (41.1, 42.1, -71.95, -71.1)}
+
+
+def rail_stops() -> None:
+    import json
+    inside = lambda a: any(lo_lat <= (a.get("stop_lat") or 0) <= hi_lat and lo_lon <= (a.get("stop_lon") or 0) <= hi_lon
+                           for lo_lat, hi_lat, lo_lon, hi_lon in DEMO_BOXES.values())
+    for f in sorted((RAW / "bts_ntm_rail_stops").glob("*.json")):
+        d = json.loads(f.read_text())
+        d["features"] = [x for x in d.get("features", []) if inside(x["attributes"])]
+        write(OUT / "bts_ntm_rail_stops" / f.name, json.dumps(d, separators=(",", ":")))
+
+
+def tracts() -> None:
+    import zipfile
+    src = RAW / "census_tract_housing"
+    for z in sorted(src.glob("*_Gaz_tracts_national.zip")):
+        with zipfile.ZipFile(z) as zin:
+            name = next(n for n in zin.namelist() if n.endswith(".txt"))
+            lines = zin.read(name).decode("utf-8-sig").splitlines(keepends=True)
+        keep = lines[:1] + [ln for ln in lines[1:] if ln.split("\t")[1][:2] in DEMO_STATES]
+        dest = OUT / "census_tract_housing" / z.name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        with zipfile.ZipFile(dest, "w", zipfile.ZIP_DEFLATED) as zout:
+            zout.writestr(name, "".join(keep))
+        print(f"{dest.relative_to(ROOT)}  {dest.stat().st_size:,} bytes")
+    for f in sorted(src.glob("acsdt5y*-b25001.dat")):
+        with f.open(encoding="utf-8") as fh:
+            keep = [fh.readline()] + [ln for ln in fh if ln.startswith(tuple(f"1400000US{s}" for s in DEMO_STATES))]
+        write(OUT / "census_tract_housing" / f.name, "".join(keep))
+
+
 if __name__ == "__main__":
-    for step in (bps, acs, fhfa, h15, ntd, bls, gazetteer, qcew):
+    for step in (bps, acs, fhfa, h15, ntd, bls, gazetteer, qcew, rail_stops, tracts):
         step()
