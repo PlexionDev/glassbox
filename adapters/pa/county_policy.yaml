@@ -1,0 +1,75 @@
+# Pennsylvania parcel-data policy by county (all 67).
+# Source: data-catalog/pa-counties.md (metadata-only survey, 2026-10-14/15); docs/DECISIONS.md D-035.
+# Only `use_local_parcels` counties may be fetched by the default pipeline; every other
+# county uses the national-data method (T4) for eligible lots. A county moves to
+# use_local_parcels only after its terms are confirmed in writing — record the date and
+# document in `permission`.
+version: pa-county-policy-v1
+counties:
+  - { fips: "42001", county: "Adams", policy: use_local_parcels, parcels: "yes", license_class: "open/disclaimer", permission: null }
+  - { fips: "42003", county: "Allegheny", policy: use_local_parcels, parcels: "yes", license_class: "open/disclaimer", permission: null }
+  - { fips: "42005", county: "Armstrong", policy: national_fallback_blocked, parcels: "blocked", license_class: "restricted", permission: null }
+  - { fips: "42007", county: "Beaver", policy: national_fallback_blocked, parcels: "blocked", license_class: "restricted", permission: null }
+  - { fips: "42009", county: "Bedford", policy: use_local_parcels, parcels: "yes", license_class: "open/disclaimer", permission: null }
+  - { fips: "42011", county: "Berks", policy: national_fallback_restricted_terms, parcels: "yes", license_class: "restricted", permission: null }
+  - { fips: "42013", county: "Blair", policy: use_local_parcels, parcels: "yes", license_class: "open/disclaimer", permission: null }
+  - { fips: "42015", county: "Bradford", policy: use_local_parcels, parcels: "yes", license_class: "open/disclaimer", permission: null }
+  - { fips: "42017", county: "Bucks", policy: use_local_parcels, parcels: "yes", license_class: "open/disclaimer", permission: null }
+  - { fips: "42019", county: "Butler", policy: use_local_parcels, parcels: "yes", license_class: "open/disclaimer", permission: null }
+  - { fips: "42021", county: "Cambria", policy: use_local_parcels, parcels: "yes", license_class: "open/disclaimer", permission: null }
+  - { fips: "42023", county: "Cameron", policy: national_fallback_no_terms, parcels: "yes", license_class: "unknown", permission: null }
+  - { fips: "42025", county: "Carbon", policy: use_local_parcels, parcels: "yes", license_class: "open/disclaimer", permission: null }
+  - { fips: "42027", county: "Centre", policy: use_local_parcels, parcels: "yes", license_class: "open/disclaimer", permission: null }
+  - { fips: "42029", county: "Chester", policy: national_fallback_restricted_terms, parcels: "yes", license_class: "restricted", permission: null }
+  - { fips: "42031", county: "Clarion", policy: national_fallback_not_found, parcels: "unknown", license_class: "unknown", permission: null }
+  - { fips: "42033", county: "Clearfield", policy: national_fallback_not_found, parcels: "unknown", license_class: "unknown", permission: null }
+  - { fips: "42035", county: "Clinton", policy: national_fallback_no_terms, parcels: "yes", license_class: "unknown", permission: null }
+  - { fips: "42037", county: "Columbia", policy: use_local_parcels, parcels: "yes", license_class: "open/disclaimer", permission: null }
+  - { fips: "42039", county: "Crawford", policy: use_local_parcels, parcels: "yes", license_class: "open/disclaimer", permission: null }
+  - { fips: "42041", county: "Cumberland", policy: use_local_parcels, parcels: "yes", license_class: "open/disclaimer", permission: null }
+  - { fips: "42043", county: "Dauphin", policy: use_local_parcels, parcels: "yes", license_class: "open/disclaimer", permission: null }
+  - { fips: "42045", county: "Delaware", policy: national_fallback_not_found, parcels: "unknown", license_class: "unknown", permission: null }
+  - { fips: "42047", county: "Elk", policy: national_fallback_not_found, parcels: "no", license_class: "unknown", permission: null }
+  - { fips: "42049", county: "Erie", policy: use_local_parcels, parcels: "yes", license_class: "open/disclaimer", permission: null }
+  - { fips: "42051", county: "Fayette", policy: use_local_parcels, parcels: "yes", license_class: "open/disclaimer", permission: null }
+  - { fips: "42053", county: "Forest", policy: use_local_parcels, parcels: "yes", license_class: "open/disclaimer", permission: null }
+  - { fips: "42055", county: "Franklin", policy: use_local_parcels, parcels: "yes", license_class: "open/disclaimer", permission: null }
+  - { fips: "42057", county: "Fulton", policy: use_local_parcels, parcels: "yes", license_class: "open/disclaimer", permission: null }
+  - { fips: "42059", county: "Greene", policy: national_fallback_restricted_terms, parcels: "yes", license_class: "restricted", permission: null }
+  - { fips: "42061", county: "Huntingdon", policy: national_fallback_no_terms, parcels: "yes", license_class: "unknown", permission: null }
+  - { fips: "42063", county: "Indiana", policy: use_local_parcels, parcels: "yes", license_class: "open/disclaimer", permission: null }
+  - { fips: "42065", county: "Jefferson", policy: national_fallback_not_found, parcels: "no", license_class: "unknown", permission: null }
+  - { fips: "42067", county: "Juniata", policy: national_fallback_restricted_terms, parcels: "yes", license_class: "restricted", permission: null }
+  - { fips: "42069", county: "Lackawanna", policy: national_fallback_no_terms, parcels: "yes", license_class: "unknown", permission: null }
+  - { fips: "42071", county: "Lancaster", policy: use_local_parcels, parcels: "yes", license_class: "open/disclaimer", permission: null }
+  - { fips: "42073", county: "Lawrence", policy: national_fallback_no_terms, parcels: "yes", license_class: "unknown", permission: null }
+  - { fips: "42075", county: "Lebanon", policy: national_fallback_blocked, parcels: "blocked", license_class: "open/disclaimer", permission: null }
+  - { fips: "42077", county: "Lehigh", policy: national_fallback_restricted_terms, parcels: "yes", license_class: "restricted", permission: null }
+  - { fips: "42079", county: "Luzerne", policy: national_fallback_blocked, parcels: "blocked", license_class: "open/disclaimer", permission: null }
+  - { fips: "42081", county: "Lycoming", policy: use_local_parcels, parcels: "yes", license_class: "open/disclaimer", permission: null }
+  - { fips: "42083", county: "McKean", policy: national_fallback_not_found, parcels: "unknown", license_class: "unknown", permission: null }
+  - { fips: "42085", county: "Mercer", policy: use_local_parcels, parcels: "yes", license_class: "open/disclaimer", permission: null }
+  - { fips: "42087", county: "Mifflin", policy: use_local_parcels, parcels: "yes", license_class: "open/disclaimer", permission: null }
+  - { fips: "42089", county: "Monroe", policy: use_local_parcels, parcels: "yes", license_class: "open/disclaimer", permission: null }
+  - { fips: "42091", county: "Montgomery", policy: use_local_parcels, parcels: "yes", license_class: "open/disclaimer", permission: null }
+  - { fips: "42093", county: "Montour", policy: use_local_parcels, parcels: "yes", license_class: "open/disclaimer", permission: null }
+  - { fips: "42095", county: "Northampton", policy: national_fallback_no_terms, parcels: "yes", license_class: "unknown", permission: null }
+  - { fips: "42097", county: "Northumberland", policy: national_fallback_not_found, parcels: "unknown", license_class: "unknown", permission: null }
+  - { fips: "42099", county: "Perry", policy: use_local_parcels, parcels: "yes", license_class: "open/disclaimer", permission: null }
+  - { fips: "42101", county: "Philadelphia", policy: use_local_parcels, parcels: "yes", license_class: "open/disclaimer", permission: null }
+  - { fips: "42103", county: "Pike", policy: national_fallback_no_terms, parcels: "yes", license_class: "unknown", permission: null }
+  - { fips: "42105", county: "Potter", policy: national_fallback_blocked, parcels: "blocked", license_class: "open/disclaimer", permission: null }
+  - { fips: "42107", county: "Schuylkill", policy: national_fallback_blocked, parcels: "blocked", license_class: "unknown", permission: null }
+  - { fips: "42109", county: "Snyder", policy: use_local_parcels, parcels: "yes", license_class: "open/disclaimer", permission: null }
+  - { fips: "42111", county: "Somerset", policy: national_fallback_not_found, parcels: "unknown", license_class: "unknown", permission: null }
+  - { fips: "42113", county: "Sullivan", policy: national_fallback_no_terms, parcels: "yes", license_class: "unknown", permission: null }
+  - { fips: "42115", county: "Susquehanna", policy: national_fallback_no_terms, parcels: "yes", license_class: "unknown", permission: null }
+  - { fips: "42117", county: "Tioga", policy: national_fallback_blocked, parcels: "blocked", license_class: "open/disclaimer", permission: null }
+  - { fips: "42119", county: "Union", policy: use_local_parcels, parcels: "yes", license_class: "open/disclaimer", permission: null }
+  - { fips: "42121", county: "Venango", policy: use_local_parcels, parcels: "yes", license_class: "open/disclaimer", permission: null }
+  - { fips: "42123", county: "Warren", policy: use_local_parcels, parcels: "yes", license_class: "open/disclaimer", permission: null }
+  - { fips: "42125", county: "Washington", policy: use_local_parcels, parcels: "yes", license_class: "open/disclaimer", permission: null }
+  - { fips: "42127", county: "Wayne", policy: national_fallback_blocked, parcels: "blocked", license_class: "open/disclaimer", permission: null }
+  - { fips: "42129", county: "Westmoreland", policy: national_fallback_blocked, parcels: "blocked", license_class: "open/disclaimer", permission: null }
+  - { fips: "42131", county: "Wyoming", policy: national_fallback_restricted_terms, parcels: "yes", license_class: "restricted", permission: null }
+  - { fips: "42133", county: "York", policy: use_local_parcels, parcels: "yes", license_class: "open/disclaimer", permission: null }
