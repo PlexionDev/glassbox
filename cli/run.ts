@@ -21,7 +21,7 @@ import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { asyncBufferFromFile, parquetReadObjects } from "hyparquet";
 import { parse as parseYaml } from "yaml";
-import { HAZARD_TABLES, loadHazardProfiles, unknownProfile, type ProfileMap } from "./hazard-profiles.ts";
+import { HAZARD_TABLES, loadHazardProfiles, missingHazardTables, unknownProfile, type ProfileMap } from "./hazard-profiles.ts";
 import {
   alignCounties,
   BASELINE_METHOD,
@@ -56,6 +56,8 @@ import {
   type CountyContext,
   type HazardProfile,
   type HazardPrototype,
+  type AduCalibration,
+  densityClass,
   type ReferenceContext,
   extraInsurancePerHome,
   hazardAddOns,
@@ -335,6 +337,7 @@ async function main(): Promise<void> {
     const e = eligibleLots({ ...pr, parcelCount: usableTruth.get(c.geoid), parcelRoomShare: usableRoom.get(c.geoid) }, eligSettings, draws, (seed + 7919 * (i + 1)) >>> 0);
     c.eligibleLotsDraws = e.draws;
     c.roomShareDraws = e.roomShare;
+    c.densityClass = e.densityClass;
     const rr = range(e.roomShare);
     return { geoid: c.geoid, name: c.name, confidence: e.confidence, density_class: e.densityClass, basis: e.basis, acs_detached: pr.acsDetached,
              eligible_lots: roundRange(range(e.draws)), lot_room_basis: usableRoom.has(c.geoid) ? "county parcel lot areas" : "model (density, housing age)", lot_room_share: { p10: Number(rr.p10.toFixed(3)), p50: Number(rr.p50.toFixed(3)), p90: Number(rr.p90.toFixed(3)) } };
@@ -389,6 +392,22 @@ async function main(): Promise<void> {
     const r = range(z.draws);
     return { geoid: c.geoid, basis: z.basis, share: { p10: Number(r.p10.toFixed(3)), p50: Number(r.p50.toFixed(3)), p90: Number(r.p90.toFixed(3)) } };
   });
+  // ADU uptake levels by county type (D-051, D-057): California counties and years used for tuning only.
+  const lockedUptake = new Set((JSON.parse(readFileSync("validation/locked_test_set.json", "utf8")) as { locked: Record<string, string[]> }).locked.adu_uptake ?? []);
+  const caByName = new Map([...Map.groupBy(ref.filter((r) => Number(r.year) >= lastYear - COST_YEARS + 1), (r) => r.geoid)].map(([g, rows]) => {
+    const v1 = valuation(rows, lastYear, "1");
+    return [rows[0]!.county_name.replace(/ County$/, ""), { geoid: g, scaler: Number.isFinite(v1) && v1 > 0 ? v1 / refValuation1 : 1 }];
+  }));
+  const rateFor = (y: number) => (rates.find((r) => Number(r.year) === y)?.ust_10y_pct ?? rateRow.ust_10y_pct!) / 100;
+  const aduCalibration: AduCalibration[] = (await read<{ county_name: string; year: number; adu_permits: unknown }>("ca_adu_county_year", ["county_name", "year", "adu_permits"]))
+    .filter((r) => [2022, 2023].includes(Number(r.year)) && !lockedUptake.has(r.county_name))
+    .flatMap((r) => {
+      const k = caByName.get(r.county_name), a = k ? acs.get(k.geoid) : undefined;
+      if (!k || !a?.units_1_detached || !a.median_gross_rent_usd) return [];
+      const pr = profile(k.geoid, land.get(k.geoid) ?? 0);
+      return [{ densityClass: densityClass(pr.density, eligSettings), permits: Number(r.adu_permits ?? 0), sfDetached: a.units_1_detached, medianGrossRent: a.median_gross_rent_usd, costScaler: k.scaler, treasury10y: rateFor(Number(r.year)) }];
+    });
+  if (aduCalibration.length === 0) throw new Error("no California ADU calibration rows — run `make data`");
   const byConfidence = (["high", "medium", "low"] as const).map((k) => `${eligibility.filter((e) => e.confidence === k).length} ${k}`).join(", ");
 
   // --- scenarios (paired with baseline draws)
@@ -412,7 +431,13 @@ async function main(): Promise<void> {
     return law && { label: law.label, ownerOccupancyShare: get(p, law.ownerOccupancyShare), ownerRuleBlocks: get(p, "adu_owner_rule_blocks_share"), parkingShare: get(p, law.parkingShare), parkingSpaceCost: get(p, "adu_surface_parking_cost") };
   };
   // Hazard construction costs and insurance (D-055), recomputed for each set of draws so the sensitivity panel sees them.
+  // Hazard arrays depend only on hazard and insurance parameters: reuse them when a rerun pins something else.
+  const hazardIds = ids.filter((id) => id.startsWith("hz_") || id.startsWith("ins_") || id === "midrise_units_per_building" || id === "mm_units_per_project");
+  let lastHazardKey: Float64Array[] = [];
   const applyHazards = (p: Draws, D: number) => {
+    const key = hazardIds.map((id) => p.get(id)!);
+    if (key.length === lastHazardKey.length && key.every((a, i) => a === lastHazardKey[i]) && contexts[0]?.hazard?.costMultiplier.adu.length === D) return;
+    lastHazardKey = key;
     const per = (proto: HazardPrototype, f: (h: HazardProfile, d: number) => number, h: HazardProfile) => Float64Array.from({ length: D }, (_, d) => f(h, d));
     const refAddOn = (h: HazardProfile | undefined, proto: HazardPrototype, d: number) => (h ? hazardAddOns(h, proto, p, d).total : 0);
     const refIns = (h: HazardProfile | undefined, proto: HazardPrototype, units = 1) => Float64Array.from({ length: D }, (_, d) => (h ? extraInsurancePerHome(h, proto, p, d, units).total : 0));
@@ -439,7 +464,7 @@ async function main(): Promise<void> {
     function caAddOn(proto: HazardPrototype, d: number) { return caWeighted((h) => hazardAddOns(h, proto, p, d).total); }
   };
   const scenarios = (p: Draws, D: number, baseCY: Float64Array[][]) => (applyHazards(p, D), {
-    adu: () => runAduBenchmark({ counties: contexts, reference: aduRef, treasury10y, years, draws: D, params: p, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(p) }),
+    adu: () => runAduBenchmark({ counties: contexts, reference: aduRef, treasury10y, years, draws: D, params: p, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(p), calibration: aduCalibration }),
     middle: () => runMissingMiddleBenchmark({ counties: contexts, reference: mmRef, treasury10y, years, draws: D, params: p, minUnits: v(bench, "middle_min_units"), maxUnits: v(bench, "middle_max_units") }),
     parking: () => runParkingBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p }),
     tod: (homes = todHomes, market = true) => runTodBenchmark({ counties: contexts, stationAreaHomes: homes, years, draws: D, params: p, anchor: market ? todAnchor : undefined }),
@@ -455,6 +480,16 @@ async function main(): Promise<void> {
   const tod = main.tod();
   const fees = main.fees();
   const feesLocal = stateFips === "42" ? main.feesLocal() : undefined;
+  // σ is the decisive assumption for cost-change scenarios (D-051, D-057): rerun with it pinned.
+  const pinned = (id: string, value: number): Draws => new Map([...params].map(([k, a]) => [k, k === id ? new Float64Array(a.length).fill(value) : a]));
+  const sigmaPins = [0.35, 0.57, 1.2];
+  const sigmaSensitivity = (name: "fees" | "parking") => ({
+    assumption: "yield_dispersion (σ): how much project returns vary within a county",
+    why_decisive: "fee and parking cuts work only through cost; σ sets how many more projects pencil per 1% of cost removed",
+    five_year_total_p50_at: Object.fromEntries(sigmaPins.map((v) => [`sigma_${v}`, Math.round(scenarios(pinned("yield_dispersion", v), draws, baseline.countyYearDraws!)[name]().state.total.p50)])),
+  });
+  const feeSigma = sigmaSensitivity("fees");
+  const parkingSigma = sigmaSensitivity("parking");
   // Show the math for hazards (D-055): central-value lines per county, plus the ranges the main draws used.
   applyHazards(params, draws);
   const central: Draws = new Map(ids.map((id) => [id, Float64Array.of(param(files.find((f) => f.parameters.some((q) => q.id === id))!, id).value)]));
@@ -462,7 +497,7 @@ async function main(): Promise<void> {
     const h = hazardProfiles.get(c.geoid) ?? unknownProfile(c.geoid);
     const unknown = (["wind", "aShare", "seismic", "snow", "climateZone", "wildfire", "premiumIndex"] as const).filter((k) => h[k] == null);
     const proto = (k: HazardPrototype, units = 1) => {
-      const a = hazardAddOns(h, k, central, 0);
+      const a = hazardAddOns(h, k, central, 0, true);
       const ins = extraInsurancePerHome(h, k, central, 0, units);
       return {
         lines: a.lines.map((l) => `${l.hazard} (${l.tier}): +${(100 * l.addOn).toFixed(1)}% of hard cost`),
@@ -531,7 +566,7 @@ async function main(): Promise<void> {
   const command = provenance.mode === "fixtures"
     ? `make setup && make data FIXTURES=1 && node cli/run.ts --state ${stateFips}`
     : `make setup && make data && node cli/run.ts --state ${stateFips}`;
-  for (const t of TABLES) runId.update(readFileSync(`${DATA}/${t}.parquet`));
+  for (const t of TABLES) if (!missingHazardTables.includes(t)) runId.update(readFileSync(`${DATA}/${t}.parquet`));
   const id = runId.digest("hex").slice(0, 12);
 
   const out = {
@@ -578,7 +613,7 @@ async function main(): Promise<void> {
     scenarios: [
       scenarioJson(adu),
       scenarioJson(middle),
-      { ...scenarioJson(parking), spaces_required_per_home: roundTo2(parking.spacesRequiredPerUnit), spaces_built_anyway_per_home: roundTo2(parking.spacesBuiltAnywayPerUnit) },
+      { ...scenarioJson(parking), decisive_assumption: parkingSigma, spaces_required_per_home: roundTo2(parking.spacesRequiredPerUnit), spaces_built_anyway_per_home: roundTo2(parking.spacesBuiltAnywayPerUnit) },
       {
         ...scenarioJson(tod),
         major_transit_stop: "California PRC 21064.3 style: rail (subway, commuter rail) and light-rail stations; street-running trolley stops and intersections of 15-minute bus routes qualify only by the frequency test, which awaits schedule data (excluded here). Stops: U.S. DOT/BTS National Transit Map (CC-BY 3.0 US)",
@@ -595,7 +630,7 @@ async function main(): Promise<void> {
           { variant: "no market-strength factor", five_year_total_p50: Math.round(main.tod(todHomes, false).state.total.p50) },
         ],
       },
-      { ...scenarioJson(fees), implied_output_response_per_1pct_cost_cut_central: Number(impliedResponse.toFixed(2)), saving_per_home: Math.round(feeBefore * cut) },
+      { ...scenarioJson(fees), decisive_assumption: feeSigma, implied_output_response_per_1pct_cost_cut_central: Number(impliedResponse.toFixed(2)), saving_per_home: Math.round(feeBefore * cut) },
       ...(feesLocal ? [{
         ...scenarioJson(feesLocal),
         companion_to: "fee_benchmark",
@@ -607,6 +642,7 @@ async function main(): Promise<void> {
     hazards: {
       method: "Hazard construction add-ons (% of hard cost, assumptions/hazards.yaml) by tier: wind (HUD wind zones II–III; Florida HVHZ), flood (FEMA NFHL A/V share of mapped land × new-building share), seismic (USGS ASCE 7-22 S_DS → IRC category), snow (HUD roof-load zones), cold (PNNL IECC climate zone). Structural = max(wind, seismic); others add. Multiplier = ((1 + add-on) / (1 + add-on at the cost source))^(1 − share already in permit valuations). Insurance: national median per home × (county homeowners premium ÷ national − 1) × growth since 2022 (Treasury FIO 2022; RHFS 2024), plus expected flood insurance in A/V zones (OpenFEMA v3). Wildfire and NRI-based tiers wait for a terms check (D-055).",
       attribution: "This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA.",
+      missing_tables: missingHazardTables,
       counties: hazardMath,
     },
     sensitivity,
@@ -630,12 +666,14 @@ async function main(): Promise<void> {
   console.log(`  about ${fmtRange(middle.state.total)} additional homes (${pct(middle.state.total)} of baseline).`);
   console.log(`Parking benchmark (minimums removed for 2+ home buildings):`);
   console.log(`  about ${fmtRange(parking.state.total)} additional homes (${pct(parking.state.total)} of baseline);`);
+  console.log(`  decisive assumption σ: ${sigmaPins.map((v) => `σ ${v} → ${fmt(parkingSigma.five_year_total_p50_at[`sigma_${v}`]!)}`).join(", ")}`);
   console.log(`  developers still build about ${parking.spacesBuiltAnywayPerUnit.p50.toFixed(1)} of ${parking.spacesRequiredPerUnit.p50.toFixed(1)} required spaces per home.`);
   console.log(`TOD benchmark (higher density within ${todRadius} mi of major transit stops; ${fmt(todHomes.reduce((a, b) => a + b, 0))} homes there today outside already-dense tracts):`);
   console.log(`  about ${fmtRange(tod.state.total)} additional homes (${pct(tod.state.total)} of baseline).`);
   console.log(`Fee benchmark (fees cut from $${fmt(feeBefore)} to $${fmt(feeBefore * (1 - cut))} per home):`);
   console.log(`  about ${fmtRange(fees.state.total)} additional homes (${pct(fees.state.total)} of baseline);`);
   console.log(`  at central values this is ${impliedResponse.toFixed(1)}% more homes per 1% cut in development cost.`);
+  console.log(`  decisive assumption σ (spread of project returns): ${sigmaPins.map((v) => `σ ${v} → ${fmt(feeSigma.five_year_total_p50_at[`sigma_${v}`]!)}`).join(", ")}`);
   if (feesLocal) {
     console.log(`Fee companion (same 50% cut, on fees Pennsylvania towns actually charge):`);
     console.log(`  about ${fmtRange(feesLocal.state.total)} additional homes; saves about $${fmt(feeSaving("urban").p50)} (urban), $${fmt(feeSaving("suburban").p50)} (suburban), $${fmt(feeSaving("rural").p50)} (rural) per home vs $${fmt(feeBefore * cut)} in the benchmark.`);

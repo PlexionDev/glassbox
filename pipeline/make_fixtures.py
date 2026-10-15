@@ -233,6 +233,51 @@ def fio_homeowners() -> None:
     print(f"{dest.relative_to(ROOT)}  {dest.stat().st_size:,} bytes")
 
 
+def fema_flood() -> None:
+    import json
+    src = RAW / "fema_nfhl_county"
+    keep = ("42", "33", "12")  # Pennsylvania, New Hampshire, and Florida (every county: hurricane + flood test)
+    for fips in keep:
+        d = json.loads((src / f"nfhl_zone_area_{fips}.json").read_text())
+        write(OUT / "fema_nfhl_county" / f"nfhl_zone_area_{fips}.json", json.dumps(d, separators=(",", ":")))
+    d = json.loads((src / "nfhl_community_to_county.json").read_text())
+    d["features"] = [x for x in d["features"] if x["attributes"]["ST_FIPS"] in keep]
+    write(OUT / "fema_nfhl_county" / "nfhl_community_to_county.json", json.dumps(d, separators=(",", ":")))
+
+
+def usgs_seismic() -> None:
+    import json
+    src = RAW / "usgs_seismic_county"
+    keep = ("42", "33", "06", "53", "49")  # PA, NH, California, Washington, Utah: a spread of seismic tiers
+    lines = (src / "CenPop2020_Mean_CO.txt").read_text(encoding="utf-8").splitlines(keepends=True)
+    rows = [ln for ln in lines[1:] if ln[:2] in keep]
+    write(OUT / "usgs_seismic_county" / "CenPop2020_Mean_CO.txt", "".join(lines[:1] + rows))
+    for ln in rows:
+        name = f"asce7_22_{ln[:2]}{ln.split(',')[1]}.json"
+        d = json.loads((src / name).read_text())
+        # Drop the long spectrum tables; sds/sd1/sdc and the request echo are all the adapter reads.
+        d["response"]["data"] = {k: v for k, v in d["response"]["data"].items() if not isinstance(v, dict)}
+        write(OUT / "usgs_seismic_county" / name, json.dumps({"request": d["request"], "response": d["response"]}, separators=(",", ":")))
+
+
+def usfs_wildfire() -> None:
+    import csv
+    from adapters.national import usfs_wildfire as U
+    raw = RAW / "usfs_wildfire_county"
+    for name in ("catalog_RDS-2020-0016-2.html", "catalog_RDS-2020-0060-2.html"):
+        write(OUT / "usfs_wildfire_county" / name, (raw / name).read_text(encoding="utf-8", errors="ignore"))
+    keep = {*DEMO_STATES, "06", "12", "24", "41"}
+    with (raw / U.CSV_NAME).open(newline="") as f:
+        rdr = csv.DictReader(f)
+        rows = [r for r in rdr if r["state_fips"] in keep]
+        cols = rdr.fieldnames
+    out = OUT / "usfs_wildfire_county" / U.CSV_NAME
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with out.open("w", newline="") as f:
+        w = csv.DictWriter(f, cols); w.writeheader(); w.writerows(rows)
+    print(f"{out.relative_to(ROOT)}  {out.stat().st_size:,} bytes ({len(rows)} rows)")
+
+
 def tracts() -> None:
     import zipfile
     src = RAW / "census_tract_housing"
@@ -253,5 +298,5 @@ def tracts() -> None:
 
 
 if __name__ == "__main__":
-    for step in (bps, acs, fhfa, h15, ntd, bls, gazetteer, qcew, rail_stops, tracts, hcd, county_shapes, pnnl_climate_zones, hud_zones, nri, nfip, fio_homeowners):
+    for step in (bps, acs, fhfa, h15, ntd, bls, gazetteer, qcew, rail_stops, tracts, hcd, county_shapes, pnnl_climate_zones, hud_zones, nri, nfip, fio_homeowners, fema_flood, usgs_seismic, usfs_wildfire):
         step()

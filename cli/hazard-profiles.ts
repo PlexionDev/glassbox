@@ -12,6 +12,7 @@
  *         homeowners_insurance_county}.parquet.
  */
 
+import { existsSync } from "node:fs";
 import { asyncBufferFromFile, parquetReadObjects } from "hyparquet";
 import type { HazardProfile } from "../model/index.ts";
 
@@ -31,7 +32,14 @@ export type ProfileMap = Map<string, HazardProfile>;
 const num = (x: unknown) => (x == null ? null : Number(x));
 const MIN_POLICIES = 10; // smaller cells are suppressed upstream; state rows fill in
 
+/** Hazard tables not built yet (or not in a fixture run) are listed and treated as no data. */
+export const missingHazardTables: string[] = [];
+
 async function read<T>(dir: string, table: string): Promise<T[]> {
+  if (!existsSync(`${dir}/${table}.parquet`)) {
+    if (!missingHazardTables.includes(table)) missingHazardTables.push(table);
+    return [];
+  }
   return (await parquetReadObjects({ file: await asyncBufferFromFile(`${dir}/${table}.parquet`) })) as unknown as T[];
 }
 
@@ -83,10 +91,13 @@ export async function loadHazardProfiles(dir: string, settings: ProfileSettings)
   }
 
   // USFS Wildfire Risk to Communities (county figures computed from the Forest Service rasters).
-  for (const r of await read<{ geoid: string; wildfire_tier: string | null; exposed_share: unknown }>(dir, "wildfire_county")) {
-    const h = get(r.geoid);
-    h.wildfire = (r.wildfire_tier as HazardProfile["wildfire"]) ?? null;
-    h.wildfireExposedShare = num(r.exposed_share);
+  // Tier from the housing-weighted Risk to Potential Structures (0 none, 1 moderate, 2 high; adapter cut points);
+  // the add-on applies to the share of homes directly or highly indirectly exposed.
+  const TIERS = ["none", "moderate", "high"] as const;
+  for (const r of await read<{ geoid: string; wildfire_tier: unknown; hu_share_direct_or_high: unknown }>(dir, "wildfire_county")) {
+    const h = get(r.geoid), t = num(r.wildfire_tier);
+    h.wildfire = t == null ? null : TIERS[t] ?? null;
+    h.wildfireExposedShare = num(r.hu_share_direct_or_high);
   }
 
   const ho = await read<{ geoid: string; premium_per_policy_2022: unknown }>(dir, "homeowners_insurance_county");

@@ -29,25 +29,27 @@ const county = (over: Partial<CountyContext> = {}): CountyContext => ({
   geoid: "1", name: "C", sfDetached: 100000, medianGrossRent: 1500, costScaler: 1, valuationPerUnit: 300000,
   medianValue: 250000, valuationMultiPerUnit: 200000, shareMultiUnit: 0.3, ...over,
 });
-const adu = (counties: CountyContext[]) => runAduBenchmark({ counties, reference: ref, treasury10y: 0.043, years, draws: D, params, minSqft: 600 });
+// California calibration rows (D-057): 3 ADUs per 1,000 single-family homes a year, in a place like the test county.
+const RATE = 3 / 1000;
+const calibration = (["rural", "suburban", "urban"] as const).map((t) => ({ densityClass: t, permits: RATE * 100000, sfDetached: 100000, medianGrossRent: 2000, costScaler: 1, treasury10y: 0.043 }));
+const adu = (counties: CountyContext[]) => runAduBenchmark({ counties, reference: ref, treasury10y: 0.043, years, draws: D, params, minSqft: 600, calibration });
 
-test("ADU: a county identical to the reference builds at the reference rate (after ramp and substitution)", () => {
-  const r = adu([county({ medianGrossRent: 2000 })]);
-  const rate = params.get("adu_ca_mature_rate_per_1000")!;
+test("ADU: a county identical to its California calibration places builds at their rate (after ramp and substitution)", () => {
+  const like = county({ medianGrossRent: 2000, densityClass: "suburban" });
+  const r = adu([like]);
   const ramp = params.get("adu_ramp_years")!;
   const sub = params.get("adu_substitution_share")!;
-  // Same pencil odds as the reference ⇒ uptake × P = the reference rate r; run it
+  // Same pencil odds as the calibration places ⇒ uptake × P = their observed rate; run it
   // through adoptionIncrement so lot depletion is accounted for identically.
   const d = 0;
   const expected = adoptionIncrement({
-    eligibleLots: 100000, pPencil: 1, matureAnnualUptake: rate[d]! / 1000, rampYears: ramp[d]!,
+    eligibleLots: 100000, pPencil: 1, matureAnnualUptake: RATE, rampYears: ramp[d]!,
     demandAbsorption: 1, capacityLimiter: 1, substitutionShare: sub[d]!, netNewUnits: 1,
   }, 5)[4]!;
-  const runD = runAduBenchmark({ counties: [county({ medianGrossRent: 2000 })], reference: ref, treasury10y: 0.043, years, draws: D, params, minSqft: 600 });
-  assert.ok(runD.state.total.p50 > 0);
+  assert.ok(r.state.total.p50 > 0);
   // Check one draw precisely through a single-draw run.
   const one = new Map([...params].map(([k, v]) => [k, v.slice(0, 1)]));
-  const single = runAduBenchmark({ counties: [county({ medianGrossRent: 2000 })], reference: ref, treasury10y: 0.043, years, draws: 1, params: one, minSqft: 600 });
+  const single = runAduBenchmark({ counties: [like], reference: ref, treasury10y: 0.043, years, draws: 1, params: one, minSqft: 600, calibration });
   assert.ok(Math.abs(single.state.byYear[4]!.p50 / expected - 1) < 1e-6, `${single.state.byYear[4]!.p50} vs ${expected}`);
   assert.ok(r.state.total.p10 <= r.state.total.p50 && r.state.total.p50 <= r.state.total.p90);
 });
@@ -148,7 +150,7 @@ test("ADU current law (D-052): increment + current law alone = the full benchmar
     parkingShare: new Float64Array(D).fill(parking), parkingSpaceCost: params.get("adu_surface_parking_cost")!,
   });
   const run = (owner: number, parking: number) =>
-    runAduBenchmark({ counties: c, reference: ref, treasury10y: 0.043, years, draws: D, params, minSqft: 600, currentLaw: law(owner, parking) });
+    runAduBenchmark({ counties: c, reference: ref, treasury10y: 0.043, years, draws: D, params, minSqft: 600, currentLaw: law(owner, parking), calibration });
   const none = run(0, 0);
   assert.equal(none.state.total.p90, 0); // a law with no remaining rules leaves nothing to add
   const some = run(0.8, 0.8);
@@ -175,4 +177,14 @@ test("Fee companion (D-054): per-county fees equal to the single figure give the
   const run = (fee: number | Float64Array[]) => runFeeBenchmark({ counties: c, baselineCountyYear: base, years, draws: D, params, feeBeforePerUnit: fee, cutShare: 0.5 });
   assert.equal(run([new Float64Array(D).fill(50000)]).state.total.p50, run(50000).state.total.p50);
   assert.ok(run([new Float64Array(D).fill(6000)]).state.total.p50 < run(50000).state.total.p50 / 4);
+});
+
+test("ADU uptake by county type (D-057): each type uses its own California level", () => {
+  const cal = [
+    { densityClass: "rural" as const, permits: 50, sfDetached: 100000, medianGrossRent: 2000, costScaler: 1, treasury10y: 0.043 },
+    { densityClass: "urban" as const, permits: 500, sfDetached: 100000, medianGrossRent: 2000, costScaler: 1, treasury10y: 0.043 },
+  ];
+  const run = (t: "rural" | "urban") => runAduBenchmark({ counties: [county({ medianGrossRent: 2000, densityClass: t })], reference: ref, treasury10y: 0.043, years, draws: D, params, minSqft: 600, calibration: cal });
+  assert.ok(run("urban").state.total.p50 > 5 * run("rural").state.total.p50);
+  assert.ok(run("rural").uptakeLevels.rural!.p50 < run("rural").uptakeLevels.urban!.p50);
 });

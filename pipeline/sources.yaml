@@ -445,6 +445,128 @@ sources:
       County 3.4). ZIPs without a ZCTA (PO boxes) are dropped. Allocation by land
       area is not by housing units.
 
+  - id: fema_nfhl_county
+    name: FEMA National Flood Hazard Layer — flood-zone area share by county
+    publisher: Federal Emergency Management Agency (FEMA), National Flood Hazard Layer
+    adapter: adapters.national.fema_nfhl_flood
+    url: https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28
+    files: "nfhl_zone_area_SS.json — one statistics response per state (52 incl. DC, PR); nfhl_community_to_county.json — layer 22 community id to county FIPS"
+    fetch:
+      timeout_s: 900   # each state query runs 5-185 s on the server; the downloader's 120 s default is too short (see note)
+    license: Public domain (U.S. Government work, 17 U.S.C. 105); the service publishes no separate terms
+    license_status: ok
+    terms_url: https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28
+    version: "NFHL live service (continuously updated), queried 2026-10-15"
+    access_date: 2026-10-15
+    access_method: api_no_key
+    cleaning: >-
+      Server-side statistics only, no geometry downloaded: sum of polygon area
+      grouped by DFIRM_ID and flood zone (layer 28), one query per state.
+      Countywide ids ("42003C") give the county from their first five
+      characters; community-based ids (a six-digit community id such as
+      "420757", Philadelphia) are placed in the county that holds most of the
+      jurisdiction's area in layer 22 and added to that county's totals.
+      Special Flood Hazard Area = zones A, AE, AH, AO, AR, A99, V, VE; V zones
+      = V, VE. Shares divide by mapped area excluding OPEN WATER polygons.
+    limitations: >-
+      Share of mapped land area, not of housing: a county that is mostly empty
+      floodplain scores high even if few homes stand there. Areas are in
+      geographic square degrees (a ratio within one county is meaningful, an
+      absolute area is not). Counties with no digital flood map are absent and
+      must be treated as unknown, not as zero: for example Belknap County, NH
+      has no countywide digital map in the layer. Coastal counties count flood
+      zones drawn over tidal water (Monroe County, FL is 99.8 percent), which
+      overstates exposure of dry land. Community-based ids spanning several
+      counties go entirely to the county with most of the area. The maps are
+      the current effective digital maps; counties still on paper maps are
+      missing. The host is not always reachable and resets
+      connections often (retry).
+
+  - id: usgs_seismic_county
+    name: USGS Seismic Design Maps (ASCE 7-22) — design ground motion at county population centers
+    publisher: U.S. Geological Survey (Seismic Design Web Services); query points from U.S. Census Bureau
+    adapter: adapters.national.usgs_seismic
+    url: https://earthquake.usgs.gov/ws/designmaps/asce7-22.json
+    files: "CenPop2020_Mean_CO.txt — Census 2020 county mean centers of population; asce7_22_<geoid>.json — one web-service response per county"
+    license: Public domain (USGS-authored data; credit requested); Census centers of population are public domain
+    license_status: ok
+    conditions: >-
+      USGS asks for credit: "When using information from USGS information
+      products, publications, or websites, we ask that proper credit be given."
+      Credit "U.S. Geological Survey, Seismic Design Web Services (ASCE 7-22)"
+      in Disclosures. The service page labels the software provisional and
+      subject to revision.
+    terms_url: https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits
+    version: "ASCE7-22 web service (erp-design-ws 1.2.2, model v5.0.x), queried 2026-10-15; Census 2020 centers of population"
+    access_date: 2026-10-15
+    access_method: api_no_key
+    cleaning: >-
+      One request per county at its 2020 population-weighted center, with
+      riskCategory=II and siteClass=Default, each response kept as its own raw
+      file (the redirect to /ws/building-codes/ is followed). Keeps sds, sd1
+      and the ASCE 7 Seismic Design Category. irc_sdc is derived from SDS with
+      the IRC residential thresholds: A at or below 0.17, B to 0.33, C to
+      0.50, D0 to 0.67, D1 to 0.83, D2 to 1.25, E above. HUMAN CHECK: these
+      thresholds (IRC Table R301.2.2.1.1 in 2018 and later editions) and the
+      site class they assume must be confirmed against the IRC edition each
+      state has adopted. The IRC map itself is ICC copyright and is not used.
+    limitations: >-
+      One point per county (the population center), so counties with steep
+      gradients (California, Washington, Utah) can have much higher or lower
+      values in parts of the county. Site class Default, not a site-specific
+      soil class. ASCE 7-22 ground motion is not the same as the map in the
+      adopted IRC edition (older editions use older hazard maps). Counties
+      whose request returned no value are absent. About 3,220 requests at one
+      per second, roughly an hour.
+
+  - id: usfs_wildfire_county
+    name: USDA Forest Service Wildfire Risk to Communities (2nd ed.), county housing-weighted wildfire hazard
+    publisher: USDA Forest Service, Rocky Mountain Research Station (Research Data Archive)
+    adapter: adapters.national.usfs_wildfire
+    url: https://www.fs.usda.gov/rds/archive/catalog/RDS-2020-0016-2
+    files: "catalog pages RDS-2020-0016-2 and RDS-2020-0060-2 (terms, citation, file links) plus the precomputed county CSV"
+    fetch: {}
+    license: >-
+      Open with citation. Archive terms (both catalog pages, verbatim): "These data were collected using funding from
+      the U.S. Government and can be used without additional permissions or fees." Archive Conditions of Use: published
+      datasets "are released under the Creative Commons CC-BY license structure". data.gov lists the Forest Service
+      Wildfire Risk to Communities image services of the same layers under CC BY 4.0.
+    license_status: ok
+    terms_url: https://www.fs.usda.gov/rds/archive/dataUseInfo
+    version: >-
+      Scott et al. 2024, doi:10.2737/RDS-2020-0016-2 (BP, RPS, Exposure Type; burn probability as of end-2020, fire
+      intensity as of end-2022) and Jaffe et al. 2024, doi:10.2737/RDS-2020-0060-2 (HUCount; 2020 Census housing
+      units placed on 2022 building footprints); county boundaries Census TIGER/Line 2024
+    access_date: 2026-10-15
+    access_method: http_download
+    cleaning: >-
+      The catalog pages are downloaded by the pipeline; the county CSV is produced by
+      `uv run --group wildfire python -m adapters.national.usfs_wildfire` (writes data/cache/usfs_wildfire_county/wildfire_county.csv,
+      which the pipeline then copies into data/raw). That command reads, for each state, BP, RPS and Exposure from
+      the RDS-2020-0016-2 state zip and HUCount from the RDS-2020-0060-2 state zip by HTTP range requests (only those
+      four members, about 35 percent of the zips), assigns every 30 m cell with HUCount > 0 to the TIGER county polygon
+      containing its centre, and sums housing-unit weights per county: housing_units = sum(HUCount);
+      hu_weighted_rps = sum(HU x RPS) / sum(HU); hu_weighted_bp likewise with BP; hu_share_direct = HU in cells with
+      Exposure Type = 1 / HU; hu_share_direct_or_high = HU in cells with Exposure > 0.66 (the archive's 5-class legend:
+      Indirectly Exposed High or Directly Exposed); hu_share_indirect (0 < value < 1) and hu_share_nonexposed (0).
+      Cells with no data in a layer are left out of that statistic's weights; hu_share_unscored reports the share of
+      housing units with no RPS or Exposure value (zero in every state run). clean() validates the CSV and adds
+      wildfire_tier: 2 high/very high if hu_weighted_rps >= 0.030, 1 moderate if >= 0.006, else 0 (cut points are the
+      25th and 50th percentiles of the Forest Service's own CONUS RPS landscape percentile table, rounded).
+    limitations: >-
+      RPS is a relative index (annual burn probability x a generic consequence score 0-100), not a dollar loss, and
+      assumes every home is equally susceptible. A county mean hides sub-county variation (Los Angeles County averages
+      0.0078 although parts of it are Very High FHSZ), so the tier says how much of the county's housing sits in
+      hazardous cells on average, not whether a given parcel is in a mapped hazard zone. hu_share_direct counts only
+      cells where the land cover itself is burnable (a house on a cleared pad inside forest is "indirect" in this
+      raster), so it understates the web application's building-based "directly exposed" fraction (New Hampshire
+      counties 0.14-0.41 here vs 0.46-0.85 on wildfirerisk.org); hu_share_direct_or_high tracks that figure much more
+      closely (Spearman 0.98 across PA and NH counties). Housing units are 2020 Census counts, burn probability
+      reflects 2020 fuels and fire intensity 2022 fuels. Counties follow TIGER 2024 (Connecticut planning regions
+      need a crosswalk to the old counties the rasters were built on). Puerto Rico and the territories are not covered.
+      Housing units whose cell centre falls outside every TIGER county polygon would be dropped; none were in
+      PA, NH or RI (county totals equal the raster totals to 0.1 housing unit).
+
   - id: bls_qcew_county
     name: Quarterly Census of Employment and Wages — county annual averages, all industries
     publisher: U.S. Bureau of Labor Statistics

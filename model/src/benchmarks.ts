@@ -76,6 +76,8 @@ export interface CountyContext {
   shareMultiUnit: number;
   /** Renter-occupied share of occupied single-family detached homes (ACS B25032); used by state ADU laws that allow owner-occupancy rules. */
   renterShareDetached?: number;
+  /** Rural / suburban / urban by homes per square mile (eligibility.ts); selects the ADU uptake level (D-057). */
+  densityClass?: "rural" | "suburban" | "urban";
   /** Local hazard costs per draw (hazards.ts, D-055): hard-cost multipliers relative to each prototype's cost source, and extra insurance per home per year. */
   hazard?: {
     costMultiplier: { adu: Float64Array; middle: Float64Array; midrise: Float64Array; own: Float64Array };
@@ -162,6 +164,16 @@ export function summarize(
 }
 
 /** ADU prototype per the benchmark: one detached unit, no parking, owner's lot. */
+/** One California county-year of ADU permits used to fit uptake levels (D-051, D-057). */
+export interface AduCalibration {
+  densityClass: "rural" | "suburban" | "urban";
+  permits: number;
+  sfDetached: number;
+  medianGrossRent: number;
+  costScaler: number;
+  treasury10y: number;
+}
+
 export function aduPrototype(minSqft: number): Prototype {
   return { id: "adu_detached", unitsPerProject: 1, netNewUnits: 1, sqftPerUnit: minSqft, parkingSpaces: 0, needsLand: false, investor: "small_local" };
 }
@@ -175,10 +187,15 @@ export function runAduBenchmark(args: {
   params: Draws;
   minSqft: number;
   currentLaw?: AduCurrentLaw;
-}): ScenarioResult & { currentLawAlone?: Range } {
+  /**
+   * California county ADU permits (tuning counties and years only, D-051/D-057). Annual uptake among
+   * lots where an ADU pencils is fitted per county type, draw by draw with that draw's σ and costs:
+   * A_type = Σ permits / Σ (P_pencil × single-family homes) over that type's California counties.
+   */
+  calibration: AduCalibration[];
+}): ScenarioResult & { currentLawAlone?: Range; uptakeLevels: Record<string, Range> } {
   const { counties, reference, treasury10y, years, draws: D, params, currentLaw: law } = args;
   const proto = aduPrototype(args.minSqft);
-  const rate = get(params, "adu_ca_mature_rate_per_1000");
   const rampY = get(params, "adu_ramp_years");
   const subst = get(params, "adu_substitution_share");
   const costRef = get(params, "adu_all_in_cost_per_sqft_ca");
@@ -189,17 +206,29 @@ export function runAduBenchmark(args: {
   const months = get(params, "adu_construction_months");
   const sigma = get(params, "yield_dispersion");
 
-  const pencil = (d: number, rent: number, scaler: number, parkingCost = 0, insurance = 0) =>
+  const pencil = (d: number, rent: number, scaler: number, parkingCost = 0, insurance = 0, rate10y = treasury10y) =>
     proForma(
       parkingCost > 0 ? { ...proto, parkingSpaces: 1 } : proto,
       { rentPerUnitMonthly: rent * rentRatio[d]!, hardCostPerSqft: costRef[d]! * scaler, landCostPerProject: 0 },
       // Survey costs are all-in (design, permits, construction), so no separate soft costs or fees.
       { softCostShare: 0, feesPerUnit: 0, costPerParkingSpace: parkingCost, opexAndVacancyShare: opex[d]!, extraInsurancePerUnit: insurance },
-      { treasury10y, riskPremium: premium[d]!, constructionRate: treasury10y + cSpread[d]!, constructionMonths: months[d]!, yieldDispersion: sigma[d]! },
+      { treasury10y: rate10y, riskPremium: premium[d]!, constructionRate: rate10y + cSpread[d]!, constructionMonths: months[d]!, yieldDispersion: sigma[d]! },
     ).pPencil;
 
-  const pRef = new Float64Array(D);
-  for (let d = 0; d < D; d++) pRef[d] = pencil(d, reference.medianGrossRent, 1, 0, reference.insurancePerHome?.[d] ?? 0);
+  // Uptake level per county type, per draw (D-057): California's observed permits over its penciling lots.
+  const TYPES = ["rural", "suburban", "urban"] as const;
+  const levels = Object.fromEntries(TYPES.map((t) => [t, new Float64Array(D)])) as Record<(typeof TYPES)[number], Float64Array>;
+  const pooled = new Float64Array(D);
+  for (let d = 0; d < D; d++) {
+    const num: Record<string, number> = {}, den: Record<string, number> = {};
+    for (const o of args.calibration) {
+      num[o.densityClass] = (num[o.densityClass] ?? 0) + o.permits;
+      den[o.densityClass] = (den[o.densityClass] ?? 0) + pencil(d, o.medianGrossRent, o.costScaler, 0, 0, o.treasury10y) * o.sfDetached;
+    }
+    const allNum = Object.values(num).reduce((a, b) => a + b, 0), allDen = Object.values(den).reduce((a, b) => a + b, 0);
+    pooled[d] = allDen > 0 ? allNum / allDen : 0;
+    for (const t of TYPES) levels[t][d] = den[t] ? num[t]! / den[t]! : pooled[d]!;
+  }
   // County scaler × hazard multiplier (relative to California), plus local extra insurance.
   const scalerOf = (c: CountyContext, d: number) => c.costScaler * (c.hazard?.costMultiplier.adu[d] ?? 1);
   const insOf = (c: CountyContext, d: number) => c.hazard?.insurancePerHome.adu[d] ?? 0;
@@ -219,9 +248,8 @@ export function runAduBenchmark(args: {
         const owner = 1 - law.ownerOccupancyShare[d]! * (c.renterShareDetached ?? 0) * law.ownerRuleBlocks[d]!;
         lawShare = parking * owner;
       }
-      const r = rate[d]! / 1000;
-      // Uptake among penciling lots implied by California's observed rate.
-      let uptake = pRef[d]! > 0 ? r / pRef[d]! : 0;
+      // Uptake among penciling lots: California's level for this county type (D-057).
+      let uptake = (c.densityClass ? levels[c.densityClass] : pooled)[d]!;
       if (uptake > 1) {
         uptake = 1;
         capped++;
@@ -247,10 +275,11 @@ export function runAduBenchmark(args: {
     return yd;
   });
   const notes = capped ? [`uptake capped at 100% in ${capped} county-draws`] : [];
-  if (!law) return summarize("adu_benchmark", years, counties, countyYear, D, notes);
+  const uptakeLevels = Object.fromEntries(TYPES.map((t) => [t, range(levels[t])]));
+  if (!law) return { ...summarize("adu_benchmark", years, counties, countyYear, D, notes), uptakeLevels };
   const alone = range(lawAlone);
   notes.push(`${law.label}: increment over current law only; current law alone ≈ ${Math.round(alone.p50).toLocaleString("en-US")} ADUs over five years (not added to the baseline)`);
-  return { ...summarize("adu_benchmark", years, counties, countyYear, D, notes), currentLawAlone: alone };
+  return { ...summarize("adu_benchmark", years, counties, countyYear, D, notes), currentLawAlone: alone, uptakeLevels };
 }
 
 /**

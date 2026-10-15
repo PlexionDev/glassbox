@@ -61,26 +61,26 @@ export interface HazardLine {
 }
 
 /** Add-on shares for one county, prototype and draw, with the lines behind them. */
-export function hazardAddOns(h: HazardProfile, proto: HazardPrototype, p: Draws, d: number): { total: number; lines: HazardLine[] } {
+export function hazardAddOns(h: HazardProfile, proto: HazardPrototype, p: Draws, d: number, withLines = false): { total: number; lines: HazardLine[] } {
   const v = (key: string) => get(p, `hz_${key}_${proto}`)[d]!;
   const lines: HazardLine[] = [];
   const wind = h.wind === "hvhz" ? v("wind_hvhz") : h.wind === "debris" ? v("wind_debris") : 0;
   const seismic = h.seismic === "E" ? v("seismic_e") : h.seismic === "D" ? v("seismic_d") : 0;
-  if (wind) lines.push({ hazard: "wind", tier: h.wind!, addOn: wind });
-  if (seismic) lines.push({ hazard: "seismic", tier: `SDC ${h.seismic}`, addOn: seismic });
+  if (withLines && (wind)) lines.push({ hazard: "wind", tier: h.wind!, addOn: wind });
+  if (withLines && (seismic)) lines.push({ hazard: "seismic", tier: `SDC ${h.seismic}`, addOn: seismic });
   const structural = Math.max(wind, seismic);
-  if (wind && seismic) lines.push({ hazard: "wind/seismic overlap", tier: "larger of the two applies", addOn: structural - wind - seismic });
+  if (withLines && (wind && seismic)) lines.push({ hazard: "wind/seismic overlap", tier: "larger of the two applies", addOn: structural - wind - seismic });
   const avoid = get(p, "hz_flood_new_building_share")[d]!;
   const flood = Math.min(1, (h.aShare ?? 0) * avoid) * v("flood_a") + Math.min(1, (h.vShare ?? 0) * avoid) * v("flood_v");
-  if (flood) lines.push({ hazard: "flood", tier: `A ${pct(h.aShare)}, V ${pct(h.vShare)} of mapped land`, addOn: flood });
+  if (withLines && (flood)) lines.push({ hazard: "flood", tier: `A ${pct(h.aShare)}, V ${pct(h.vShare)} of mapped land`, addOn: flood });
   const snow = h.snow === "heavy" ? v("snow_heavy") : h.snow === "moderate" ? v("snow_moderate") : 0;
-  if (snow) lines.push({ hazard: "snow", tier: h.snow!, addOn: snow });
+  if (withLines && (snow)) lines.push({ hazard: "snow", tier: h.snow!, addOn: snow });
   const cz = h.climateZone ?? 0;
   const cold = cz >= 7 ? v("cold_cz78") : cz === 6 ? v("cold_cz6") : cz === 5 ? v("cold_cz5") : 0;
-  if (cold) lines.push({ hazard: "cold climate", tier: `IECC zone ${cz}`, addOn: cold });
+  if (withLines && (cold)) lines.push({ hazard: "cold climate", tier: `IECC zone ${cz}`, addOn: cold });
   const exposed = h.wildfireExposedShare ?? 0;
   const fire = exposed * (h.wildfire === "high" ? v("wildfire_high") : h.wildfire === "moderate" ? v("wildfire_moderate") : 0);
-  if (fire) lines.push({ hazard: "wildfire", tier: `${h.wildfire}, ${pct(exposed)} of homes directly exposed`, addOn: fire });
+  if (withLines && (fire)) lines.push({ hazard: "wildfire", tier: `${h.wildfire}, ${pct(exposed)} of homes directly exposed`, addOn: fire });
   return { total: structural + flood + snow + cold + fire, lines };
 }
 

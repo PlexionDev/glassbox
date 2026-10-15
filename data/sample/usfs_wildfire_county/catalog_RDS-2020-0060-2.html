@@ -1,0 +1,570 @@
+﻿<!DOCTYPE html>
+<html lang="en" xmlns="https://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="utf-8">
+    <meta name="google-site-verification" content="PNJ7F-eIgfnP-NtJOpsWTiL-zB3G3Yb28bw6KsK86H0" /> <!--google search  console verification for Laurie-->		
+	<!--<base href="" />-->
+    <title>Forest Service Research Data Archive</title>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+    <meta name="description" content="This archive contains research data collected and/or funded by Forest Service Research and Development (FS R&amp;D), U.S. Department of Agriculture. It is a resource for accessing both short and long-term FS R&amp;D research data, which includes Experimental Forest and Range data. It is a way to both preserve and share the quality science of our researchers."/>
+    <meta name="keywords" content="Forest Service data, Forest Service research data, Forest Service research data archive, Research data, Data archive, Datalyst, Research data archive, doi:10.2737/RDS"/>
+   
+   
+   
+	<!-- Global site tag (gtag.js) - Google Analytics -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-T9D41PS4SW"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+
+	  gtag('config', "G-T9D41PS4SW");
+	</script>
+	
+<!-- Script for Google Analytics -->
+  <script>
+   (function(i,s,o,g,r,a,m){i["GoogleAnalyticsObject"]=r;i[r]=i[r]||function(){(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)})(window,document,"script","https://www.google-analytics.com/analytics.js","ga");
+
+   ga('create', "UA-38274714-1", 'auto');
+   ga('send', 'pageview');
+
+    // R&D site specific Universal Analytics (UA) code directive
+    ga('create', 'UA-25293892-10', 'auto', {'name': 'RDtracker'});
+    ga('RDtracker.send', 'pageview');
+  
+
+    // RDS site specific Universal Analytics (UA) code directive
+    //ga('create', 'UA-38274714-1', 'auto');
+    //ga('send', 'pageview');
+
+    // R&D site specific Universal Analytics (UA) code directive
+    //ga('create', ‘UA-25293892-10’, 'auto', 'RDtracker');
+    //ga('RDtracker.send', 'pageview');
+  
+    // Forest Service enterprise Universal Analytics (UA) code directive
+    ga('create', 'UA-47791907-1', 'auto', {'name': 'FStracker'});
+    ga('FStracker.send', 'pageview');
+
+    // USDA reporting of FS activity Universal Analytics (UA) code directive
+    ga('create', 'UA-27627304-16', 'auto', {'name': 'USDAtrackFS'});
+    ga('USDAtrackFS.send', 'pageview');
+
+    // USDA-wide Universal Analytics (UA) code directive
+    ga('create', 'UA-27627304-1', 'auto', {'name': 'USDAtracker'});
+    ga('USDAtracker.send', 'pageview');
+
+
+  </script>
+
+	<!--  Script for Federated Analytics system -->
+	<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+	
+	<script id="_fed_an_ua_tag" type="text/javascript" src="https://dap.digitalgov.gov/Universal-Federated-Analytics-Min.js?agency=USDA&subagency=FS"></script>
+	
+    <script type="text/javascript">
+        jQuery(document).ready(function () {
+            jQuery(".facetlistcontent").hide();
+            jQuery(".facetsideheading").click(function () {
+                jQuery(this).next(".facetlistcontent").slideToggle(500);
+            }).toggle(function () {
+                $(this).children("span").text("[-]");
+            }, function () {
+                $(this).children("span").text("[+]");
+            });
+        });
+    </script>
+	
+	
+   	 <!-- Bootstrap Required meta tags -->
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<!-- Bootstrap CSS -->
+	<!--<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">-->
+  
+   <!--US Design System recommended fonts -->
+   <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.5.0/css/all.css" integrity="sha384-B4dIYHKNBt8Bc12p+WXckhzcICo0wtJAoU8YZTY5qE0Id1GSseTk6S+L3BlXeVIU" crossorigin="anonymous">
+   
+    <link rel="stylesheet" href="/rds/_shared/Content/css/bootstrapcarousel.css" type="text/css" />
+	<link rel="stylesheet" href="/rds/_shared/Content/css/structure.css" type="text/css" />
+    <!--<link rel="stylesheet" href="/rds/_shared/Content/css/format.css" type="text/css" />-->
+
+    <link rel="stylesheet" href="/rds/_shared/Content/css/simplePagination.css" type="text/css" />
+	<link rel="stylesheet" href="/rds/_shared/Content/uswds/css/uswds.min.css" type="text/css" >
+    <link rel="stylesheet" href="/rds/_shared/Content/css/style.css" type="text/css" />
+	<link rel="stylesheet" href="/rds/_shared/Content/chosen/chosen.css" type="text/css" />
+  
+     <!--Script for toggle on facet fields -->
+  
+    <!--<script src="Scripts/jquery-1.8.3.min.js" type="text/javascript"></script>-->
+
+	<!-- bootstrap javascript code, must stay above dialog jquery references-->
+	<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.3/umd/popper.min.js" integrity="sha384-vFJXuSJphROIrBnz7yo7oB41mKfc8JzQZiCq4NCceLEaO4IHwicKwpJf9c9IpFgh" crossorigin="anonymous"></script>
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta.2/js/bootstrap.min.js" integrity="sha384-alpBpkh1PFOepccYVYDB4do5UnbKysX5WZXm3XxPqe5iKTfUKjNkCk9SaVuEZflJ" crossorigin="anonymous"></script>
+    
+	<!--Script for dialog for "More" feature on facet fields -->
+
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css" />
+    <script src="https://code.jquery.com/jquery-1.12.4.min.js" integrity="sha256-ZosEbRLbNQzLpnKIkEdrPv7lOy9C27hHQ+Xp8a4MxAQ=" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js" type="text/javascript"></script>
+
+    <script src="/rds/_shared/Scripts/dialog.js" type="text/javascript"></script>
+    <script src="/rds/_shared/Scripts/jquery.simplePagination.js" type="text/javascript"></script>
+
+    <!-- Script (SlideJS) for rotating products under "Spotlight" -->
+   
+   <!--<link rel="stylesheet" href="Content/homepage_slideshow.css" type="text/css"/> 
+   <script src="Scripts/jquery.slides.min.js" type="text/javascript" delay></script> 
+   <script type="text/javascript" delay>
+      $(function () {
+          $('#slides').slidesjs({
+              width: 720,
+              height: 130,
+              play: {
+                  active: true,
+                  auto: true,
+                  interval: 4000,
+                  swap: true
+              }
+          });
+      });
+  </script>-->
+  
+  <!-- Script for highlighting current location -->
+  
+  <script type="text/javascript">
+	$(function(){
+		var current = location.pathname.toLowerCase();
+		$('#nav li a').each(function(){
+			var $this = $(this);
+			// if the current path is like this link, make it active
+			if(current.indexOf($this.attr('id')) !== -1){
+				$this.addClass('usa-current');
+			}
+		})
+		$('#nav li button').each(function(){
+			var $this = $(this);
+			// if the current path is like this link, make it active
+			if(current.indexOf($this.attr('id')) !== -1){
+				$this.addClass('usa-current');
+			}
+		})
+	})
+  </script>
+
+	<!--  Script for ForeSee tracking -->
+	<script type="text/javascript">
+
+      // Instructions: please embed this snippet directly into every page in your website template.
+      // Each Forest, Grassland and Research site specifies their individual SubSiteCode here, 
+      // by declaring the Javascript variable subsiteCode and assigning the appropriate value:
+      // Examples:
+      // National Office of Communications site (www.fs.fed.us), specify a value of 11
+      // For the Boise National Forest site (http://www.fs.usda.gov/boise) specify a value of 1110402.
+      // Research site: FPL site (http://www.fpl.fs.fed.us), specify a value of 1132.
+
+      var subsiteCode = "115501";
+
+    // Answers Cloud Services Embed Script v1.02
+    // DO NOT MODIFY BELOW THIS LINE *****************************************
+    ;(function (g) {
+        var d = document, i, am = d.createElement('script'), h = d.head || d.getElementsByTagName("head")[0],
+                aex = {
+                    "src": "//gateway.answerscloud.com/fs-fed-us/production/gateway.min.js",
+                    "type": "text/javascript",
+                    "async": "true",
+                    "data-vendor": "acs",
+                    "data-role": "gateway"
+                };
+        for (var attr in aex) { am.setAttribute(attr,aex[attr]); }
+        h.appendChild(am);
+        g['acsReady'] = function () {var aT = '__acsReady__', args = Array.prototype.slice.call(arguments, 0),k = setInterval(function () {if (typeof g[aT] === 'function') {clearInterval(k);for (i = 0; i < args.length; i++) {g[aT].call(g, function(fn) { return function() { setTimeout(fn, 1) };}(args[i]));}}}, 50);};
+    })(window);
+    // DO NOT MODIFY ABOVE THIS LINE *****************************************
+
+</script> 
+   
+	
+<!--[if gte IE 5]>
+<style>
+#navlist a  {
+margin: -6px  0 0 0;
+padding: 5px 10px 0 10px;
+position: relative;
+height: 19px;
+zoom: 100%;
+}
+</style>
+<![endif]-->
+
+</head>
+
+<body>
+	<noscript><div>You need javascript enabled to fully use this site.</div></noscript>
+	   <script src="/rds/_shared/Content/uswds/js/uswds.min.js"></script>
+	<a class="usa-skipnav" href="#main-content">Skip to main content</a>
+
+<section class="usa-banner">
+  <div class="usa-accordion">
+    <header class="usa-banner-header">
+      <div class="usa-grid usa-banner-inner">
+      <img src="/rds/_shared/Content/uswds/img/favicons/favicon-57.png" alt="U.S. flag">
+      <p>An official website of the United States government</p>
+      <button class="usa-accordion-button usa-banner-button"
+        aria-expanded="false" aria-controls="gov-banner">
+        <span class="usa-banner-button-text">Here's how you know</span>
+      </button>
+      </div>
+    </header>
+    <div class="usa-banner-content usa-grid usa-accordion-content" id="gov-banner">
+      <div class="usa-banner-guidance-gov usa-width-one-half">
+        <img class="usa-banner-icon usa-media_block-img" src="/rds/_shared/Content/uswds/img/icon-dot-gov.svg" alt="Dot gov">
+        <div class="usa-media_block-body">
+          <p>
+            <strong>The .gov means it’s official.</strong>
+            <br>
+            Federal government websites often end in .gov or .mil. Before sharing sensitive information, make sure you’re on a federal government site.
+          </p>
+        </div>
+      </div>
+      <div class="usa-banner-guidance-ssl usa-width-one-half">
+        <img class="usa-banner-icon usa-media_block-img" src="/rds/_shared/Content/uswds/img/icon-https.svg" alt="Https">
+        <div class="usa-media_block-body">
+          <p>
+            <strong>The site is secure.</strong>
+            <br>
+            The <strong>https://</strong> ensures that you are connecting to the official website and that any information you provide is encrypted and transmitted securely.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="usda-banner">
+<div class="usa-grid usa-banner-inner usda-logo-text">
+	<a href="https://www.usda.gov/" aria-label="The U.S. Department of Agriculture" target="_blank" rel=noopener><img src="/rds/_shared/Content/images/logousda.gif" alt="USDA Logo" class="usda-logo-img" title="U.S. Department of Agriculture">
+	U.S. Department of Agriculture</a>
+</div>
+</section>
+<header class="rda-header usa-header usa-header-extended" role="banner">
+
+  <div class="usa-navbar">
+
+  <div class="usa-logo" id="extended-logo">
+
+	<em class="usa-logo-text">
+	<a href="https://www.fs.usda.gov/rds/archive/" aria-label="Research Data Archive" >Research Data Archive</a>
+
+	</em>
+	<div class="rda-tagline usa-logo-text"><span>Roots of our Research</span></div>
+  </div>
+  <button class="usa-menu-btn">Menu</button>
+</div>
+
+  <nav role="navigation" class="rda-nav usa-nav">
+  <div class="usa-nav-inner">
+    <button class="usa-nav-close">
+	  <img src="/rds/_shared/Content/uswds/img/close.svg" alt="close">
+	</button>
+	<ul id=nav class="usa-nav-primary usa-accordion">
+		<li class="usa-nav-primary-item">
+          <button id="catalog"
+            class="usa-accordion-button usa-nav-link"
+            aria-expanded="false"
+            aria-controls="basic-nav-section-one"
+          >
+            <span>Catalog</span>
+          </button>
+		<ul id="basic-nav-section-one" class="usa-nav-submenu">
+            <li class="usa-nav-submenu-item">
+              <a id="catalog pubs" class="usa-nav-link" href="https://www.fs.usda.gov/rds/archive/catalog">Publications</a>
+            </li>
+            <li class="usa-nav-submenu-item">
+              <a id="catalog metrics" class="usa-nav-link" href="https://www.fs.usda.gov/rds/archive/catalog/metrics">Metrics</a>
+            </li>
+          </ul>
+		</li>
+		<li><a id="usingformats" class="usa-nav-link" href="https://www.fs.usda.gov/rds/archive/usingFormats">
+			<span>Our Formats</span>
+		</a></li>
+		<li><a id="metadata" class="usa-nav-link" href="https://www.fs.usda.gov/rds/archive/metadata">
+		  <span>Metadata & Tools</span>
+		</a></li>
+		<li><a id="submittingdata" class="usa-nav-link " href="https://www.fs.usda.gov/rds/archive/submittingData">
+		  <span>Submitting Data</span>
+		</a></li>
+		<li><a id="digitizing" class="usa-nav-link " href="https://www.fs.usda.gov/rds/archive/digitizing">
+		  <span>Digitizing</span>
+		</a></li>
+		<li><a id="datauseinfo" class="usa-nav-link" href="https://www.fs.usda.gov/rds/archive/dataUseInfo">
+		  <span>Conditions of Use</span>
+		</a></li>
+		<li>
+			<a id="aboutus" class="usa-nav-link" href="https://www.fs.usda.gov/rds/archive/aboutus"><span>About Us</span></a>
+		</li>
+	</ul>
+      <div class="usa-nav-secondary">
+  
+    <form class="rda-header-search usa-search usa-search-small js-search-form" action="https://www.fs.usda.gov/rds/archive/catalog" method="get" hidden>
+  <div role="search">
+    <label class="usa-sr-only" for="extended-search-field-small">Search data catalog</label>
+    <input id="extended-search-field-small" type="search" name="freesearch" placeholder="Search catalog">
+    <button type="submit">
+      <span class="usa-sr-only">Search catalog</span>
+    </button>
+  </div>
+</form>
+
+  
+  <ul class="usa-unstyled-list usa-nav-secondary-links">
+    
+    <li class="js-search-button-container">
+      <button class="rda-header-search-button usa-header-search-button js-search-button">Search catalog</button>
+    </li>
+    
+    
+    <li>
+      <a href="https://www.fs.usda.gov/" aria-label="The USDA Forest Service" target="_blank" rel=noopener>
+		<img src="/rds/_shared/Content/images/logofs.gif" alt="FS Logo" class="usda-logo-img" title="Forest Service">
+      </a>
+    </li>
+    
+  </ul>
+</div>
+
+    </div>
+  </nav>
+</header>	<div class="usa-overlay"></div>
+	<div class="usa-grid usa-section usa-layout-docs" id="main-content" style="overflow:auto">
+	<meta name="citation_title" content="Wildfire Risk to Communities: Spatial datasets of wildfire risk for populated areas in the United States (2nd Edition) " />
+<meta name="DC.title" content="Wildfire Risk to Communities: Spatial datasets of wildfire risk for populated areas in the United States (2nd Edition) " />	<text><meta name="citation_author" content="Jaffe, Melissa R." /></text>	<text><meta name="citation_author" content="Scott, Joe H." /></text>	<text><meta name="citation_author" content="Callahan, Michael N." /></text>	<text><meta name="citation_author" content="Dillon, Gregory K." /></text>	<text><meta name="citation_author" content="Karau, Eva C." /></text>	<text><meta name="citation_author" content="Lazarz, Mitchell T." /></text><meta name="DC.issued" content="2024" /> <!-- 'Year' -->
+<meta name="citation_publisher" content="Forest Service Research Data Archive" /><meta name="citation_doi" content="https://doi.org/10.2737/RDS-2020-0060-2" />
+<h3>Publication Details</h3>
+
+    <div class="document" style="border: none;">
+        <dl class="defList">
+            <dt>Title:</dt>
+            <dd>Wildfire Risk to Communities: Spatial datasets of wildfire risk for populated areas in the United States (2nd Edition) 				<img src="https://www.fs.usda.gov/rds/archive/Content/images/GIS.jpg" alt="Data publication contains GIS data" title="Data publication contains GIS data"/> </dd>
+            <dt>Author(s):</dt>
+			<dd>					<text>
+					<a href="/rds/archive/Catalog?authorid=RDS1655">Jaffe, Melissa R.</a>; 					</text>					<text>
+					<a href="/rds/archive/Catalog?authorid=RDS581">Scott, Joe H.</a>; 					</text>					<text>
+					<a href="/rds/archive/Catalog?authorid=RDS1763">Callahan, Michael N.</a>; 					</text>					<text>
+					<a href="/rds/archive/Catalog?authorid=1740">Dillon, Gregory K.</a>; 					</text>					<text>
+					<a href="/rds/archive/Catalog?authorid=2074">Karau, Eva C.</a>; 					</text>					<text>
+					<a href="/rds/archive/Catalog?authorid=RDS1760">Lazarz, Mitchell T.</a>					</text>			 </dd>
+            <dt>Publication Year:</dt>
+            <dd>2024</dd>
+            <dt>How to Cite:</dt>
+            <dd>
+				These data were collected using funding from the U.S. Government and can be used without additional permissions or fees. If you use these data in a publication, presentation, or other research product please use the following citation:<blockquote>Jaffe, Melissa R.; Scott, Joe H.; Callahan, Michael N.; Dillon, Gregory K.; Karau, Eva C.; Lazarz, Mitchell T. 2024. Wildfire Risk to Communities: Spatial datasets of wildfire risk for populated areas in the United States. 2nd Edition. Updated 10 September 2024. Fort Collins, CO: Forest Service Research Data Archive. https://doi.org/10.2737/RDS-2020-0060-2<br />
+<br />
+The datasets presented here are the product of modeling, and as such carry an inherent degree of error and uncertainty. Users are strongly encouraged to read and fully comprehend the metadata and other available documentation prior to data use. No warranty is made by the Originator as to the accuracy, reliability, or completeness of these data for individual use or aggregate use with other data, or for purposes not intended by the Originator. These datasets are intended to provide nationally-consistent information for the purpose of comparing relative wildfire risk among communities nationally or within a state or county. Data included here are not intended to replace locally-calibrated state, regional, or local risk assessments where they exist. It is the responsibility of the user to be familiar with the value, assumptions, and limitations of these national data publications. Managers and planners must evaluate these data according to the scale and requirements specific to their needs. Spatial information may not meet National Map Accuracy Standards. This information may be updated without notification.</blockquote>			</dd>
+
+            <dt>Abstract:</dt>
+            <dd>The data included in this publication depict components of wildfire risk specifically for populated areas in the United States. These datasets represent where people live in the United States and the in situ risk from wildfire, i.e., the risk at the location where the adverse effects take place. <br />
+<br />
+National wildfire hazard datasets of annual burn probability and fire intensity, generated by the USDA Forest Service, Rocky Mountain Research Station and Pyrologix LLC, form the foundation of the Wildfire Risk to Communities data. Vegetation and wildland fuels data from LANDFIRE 2020 (version 2.2.0) were used as input to two different but related geospatial fire simulation systems. Annual burn probability was produced with the USFS geospatial fire simulator (FSim) at a relatively coarse cell size of 270 meters (m). To bring the burn probability raster data down to a finer resolution more useful for assessing hazard and risk to communities, we upsampled them to the native 30 m resolution of the LANDFIRE fuel and vegetation data. In this upsampling process, we also spread values of modeled burn probability into developed areas represented in LANDFIRE fuels data as non-burnable. Burn probability rasters represent landscape conditions as of the end of 2020. Fire intensity characteristics were modeled at 30 m resolution using a process that performs a comprehensive set of FlamMap runs spanning the full range of weather-related characteristics that occur during a fire season and then integrates those runs into a variety of results based on the likelihood of those weather types occurring. Before the fire intensity modeling, the LANDFIRE 2020 data were updated to reflect fuels disturbances occurring in 2021 and 2022. As such, the fire intensity datasets represent landscape conditions as of the end of 2022. The data products in this publication that represent where people live, reflect 2020 estimates of housing units and 2021 estimates of population counts from the U.S. Census Bureau, combined with building footprint data from Onegeo and USA Structures, both reflecting 2022 conditions.<br />
+ <br />
+The specific raster datasets included in this publication include:<br />
+<br />
+Building Count: Building Count is a 30-m raster representing the count of buildings in the building footprint dataset located within each 30-m pixel. <br />
+<br />
+Building Density: Building Density is a 30-m raster representing the density of buildings in the building footprint dataset (buildings per square kilometer [km²]).<br />
+<br />
+Building Coverage: Building Coverage is a 30-m raster depicting the percentage of habitable land area covered by building footprints.<br />
+<br />
+Population Count (PopCount): PopCount is a 30-m raster with pixel values representing residential population count (persons) in each pixel.<br />
+<br />
+Population Density (PopDen): PopDen is a 30-m raster of residential population density (people/km²).<br />
+<br />
+Housing Unit Count (HUCount): HUCount is a 30-m raster representing the number of housing units in each pixel.<br />
+<br />
+Housing Unit Density (HUDen): HUDen is a 30-m raster of housing-unit density (housing units/km²).<br />
+<br />
+Housing Unit Exposure (HUExposure): HUExposure is a 30-m raster that represents the expected number of housing units within a pixel potentially exposed to wildfire in a year. This is a long-term annual average and not intended to represent the actual number of housing units exposed in any specific year. <br />
+<br />
+Housing Unit Impact (HUImpact): HUImpact is a 30-m raster that represents the relative potential impact of fire to housing units at any pixel, if a fire were to occur. It is an index that incorporates the general consequences of fire on a home as a function of fire intensity and uses flame length probabilities from wildfire modeling to capture likely intensity of fire.<br />
+<br />
+Housing Unit Risk (HURisk): HURisk is a 30-m raster that integrates all four primary elements of wildfire risk - likelihood, intensity, susceptibility, and exposure - on pixels where housing unit density is greater than zero.<p></p></dd> <!-- 'Description' -->
+            <dt>Keywords:</dt>
+            <dd>environment; geoscientificInformation; society; structure; Ecology, Ecosystems, & Environment; Fire; Fire detection; Fire ecology; Fire effects on environment; Fire suppression, pre-suppression; Prescribed fire; Environment and People; Forest management; Landscape management; burn probability; hazard; fuels management; fire likelihood; fire planning; risk assessment; wildfire hazard potential; United States; conterminous United States; CONUS; Alaska; Hawaii			</dd>
+			<dt>Related publications:</dt>
+				<dd><ul><li style="line-height:unset">Scott, Joe H.; Brough, April M.; Gilbertson-Day, Julie W.; Dillon, Gregory K.; Moran, Christopher. 2020. Wildfire Risk to Communities: Spatial datasets of wildfire risk for populated areas in the United States. 1st Edition. Fort Collins, CO: Forest Service Research Data Archive. <a href='https://doi.org/10.2737/RDS-2020-0060' target='_blank' rel='noopener'>https://doi.org/10.2737/RDS-2020-0060</a></li><li style="line-height:unset">Scott, Joe H.; Dillon, Gregory K.; Jaffe, Melissa R.; Vogler, Kevin C.; Olszewski, Julia H.; Callahan, Michael N.; Karau, Eva C.; Lazarz, Mitchell T.; Short, Karen C.; Riley, Karin L.; Finney, Mark A.; Grenfell, Isaac C. 2024. Wildfire Risk to Communities: Spatial datasets of landscape-wide wildfire risk components for the United States. 2nd Edition. Fort Collins, CO: Forest Service Research Data Archive. <a href='https://doi.org/10.2737/RDS-2020-0016-2' target='_blank' rel='noopener'>https://doi.org/10.2737/RDS-2020-0016-2</a></li><li style="line-height:unset">Dillon, Gregory K.; Lazarz, Mitchell T.; Karau, Eva C.; Story, Scott J.; Pohl, Kelly A. 2024. Wildfire Risk to Communities: Community Wildfire Risk Reduction Zones for the United States. Fort Collins, CO: Forest Service Research Data Archive. <a href='https://doi.org/10.2737/RDS-2024-0030' target='_blank' rel='noopener'>https://doi.org/10.2737/RDS-2024-0030</a></li><li style="line-height:unset"><a href="/rds/archive/catalog/RDS-2020-0060-2/related">More (5 total)</a></li></ul></dd>			<dt>Metrics:</dt>
+            <dd>Visit count : <span id='visitCount'>5570</span>				<br/>Access count: <span id="accessCount">22</span>				<br/>Download count: <span id="downloadCount">1898</span>			<br/><a href="/rds/archive/catalog/metrics/RDS-2020-0060-2">More details</a>
+			</dd>
+            <dt>Data Access:</dt>
+            <dd class="product">			<ul><li style="line-height:unset">View <a href="/rds/archive/products/RDS-2020-0060-2/_metadata_RDS-2020-0060-2.html" target="_blank">metadata</a> (HTML)</li><li style="line-height:unset">View <a href="/rds/archive/products/RDS-2020-0060-2/_fileindex_RDS-2020-0060-2.html" target="_blank">file index</a> (HTML), which lists all files in this data publication and short description of their contents</li><li style='line-height:unset'>Download all files below for the complete publication:<ul><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_Metadata_Fileindex.zip" target="_blank">RDS-2020-0060-2_Metadata_Fileindex.zip</a> <em>(36.82 KB; <div hidden id='checksum_RDS-2020-0060-2_Metadata_Fileindex.zip'>sha256: 1a70c85cbe4ad471668fde288b7409eed6dfc906f93aa1f52dadf6ad1220acaa</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_Metadata_Fileindex.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_Supplements.zip" target="_blank">RDS-2020-0060-2_Supplements.zip</a> <em>(565.71 KB; <div hidden id='checksum_RDS-2020-0060-2_Supplements.zip'>sha256: 706c4994f8281d1d1d0c1ef018b796d5832d8ae2fc01c016b8b3c69be0c8e89a</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_Supplements.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2__CONUS_BuildingCount.zip" target="_blank">RDS-2020-0060-2__CONUS_BuildingCount.zip</a> <em>(226.67 MB; <div hidden id='checksum_RDS-2020-0060-2__CONUS_BuildingCount.zip'>sha256: 249c6c78cf04647e267adf0d8fd4206786b69f6d2a1a7c987ae4a3ba5ab3ab3d</div><a href='#' onclick='showChecksum("RDS-2020-0060-2__CONUS_BuildingCount.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2__CONUS_BuildingCover.zip" target="_blank">RDS-2020-0060-2__CONUS_BuildingCover.zip</a> <em>(766.21 MB; <div hidden id='checksum_RDS-2020-0060-2__CONUS_BuildingCover.zip'>sha256: c778a46d34be07395b3ba5ff5a914a3b843b3adf48cdf41472b8b4e1af80a727</div><a href='#' onclick='showChecksum("RDS-2020-0060-2__CONUS_BuildingCover.zip");return false;'>Checksum</a>)</em></li><li><a href="https://usfs-public.box.com/shared/static/slkg4dyrfdg83q2rvvhonf9r7ymtn7y3.zip" target="_blank">RDS-2020-0060-2__CONUS_BuildingDensity.zip</a> <em>(1.63 GB; <div hidden id='checksum_RDS-2020-0060-2__CONUS_BuildingDensity.zip'>SHA256: 582cd740abfe89d6199802696b9dba632aa8d985d9660388e3b90cee34cd2bbb</div><a href='#' onclick='showChecksum("RDS-2020-0060-2__CONUS_BuildingDensity.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2__CONUS_HUCount.zip" target="_blank">RDS-2020-0060-2__CONUS_HUCount.zip</a> <em>(465.49 MB; <div hidden id='checksum_RDS-2020-0060-2__CONUS_HUCount.zip'>sha256: 2b7e15dbd6aa069b5c909b2e2f0a625a6d1d38b50cfbeefd470fa669cad6bc87</div><a href='#' onclick='showChecksum("RDS-2020-0060-2__CONUS_HUCount.zip");return false;'>Checksum</a>)</em></li><li><a href="https://usfs-public.box.com/shared/static/g9v52r7m228jw3ue741hf9qa539vf738.zip" target="_blank">RDS-2020-0060-2__CONUS_HUDen.zip</a> <em>(2.41 GB; <div hidden id='checksum_RDS-2020-0060-2__CONUS_HUDen.zip'>SHA256: b2744874d940216ac149781cd3a5e112ed837e371bbc7d099a7abe91c69f6129</div><a href='#' onclick='showChecksum("RDS-2020-0060-2__CONUS_HUDen.zip");return false;'>Checksum</a>)</em></li><li><a href="https://usfs-public.box.com/shared/static/9daudw45srposnbypere2k99ti2pisky.zip" target="_blank">RDS-2020-0060-2__CONUS_HUExposure.zip</a> <em>(7.51 GB; <div hidden id='checksum_RDS-2020-0060-2__CONUS_HUExposure.zip'>SHA256: e0fc6f3b117dadd9a151d1e2f24ac92b110cc682597d3bb3e39796155dcfb7ca</div><a href='#' onclick='showChecksum("RDS-2020-0060-2__CONUS_HUExposure.zip");return false;'>Checksum</a>)</em></li><li><a href="https://usfs-public.box.com/shared/static/qzp8w75ofug7k143fzuort1dkmk2izrv.zip" target="_blank">RDS-2020-0060-2__CONUS_HUImpact.zip</a> <em>(5.72 GB; <div hidden id='checksum_RDS-2020-0060-2__CONUS_HUImpact.zip'>SHA256: 814e1587bb32af605ba0ad3acb9213d81583cb46f23e14db547d0370b445b309</div><a href='#' onclick='showChecksum("RDS-2020-0060-2__CONUS_HUImpact.zip");return false;'>Checksum</a>)</em></li><li><a href="https://usfs-public.box.com/shared/static/ojr4i72a7gyzpfqvwbzf2pvmit6h7q9z.zip" target="_blank">RDS-2020-0060-2__CONUS_HURisk.zip</a> <em>(3.62 GB; <div hidden id='checksum_RDS-2020-0060-2__CONUS_HURisk.zip'>SHA256: e22d6c65738ccf7dcbfcf7e8a9002eeb6fccc71aa798360c0a4c199ae0c1a3f9</div><a href='#' onclick='showChecksum("RDS-2020-0060-2__CONUS_HURisk.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2__CONUS_PopCount.zip" target="_blank">RDS-2020-0060-2__CONUS_PopCount.zip</a> <em>(502.65 MB; <div hidden id='checksum_RDS-2020-0060-2__CONUS_PopCount.zip'>sha256: 166c86a0ce968c21d9f100c6f46717c52ca1b4d4d26e71a56dea9f8e8370851f</div><a href='#' onclick='showChecksum("RDS-2020-0060-2__CONUS_PopCount.zip");return false;'>Checksum</a>)</em></li><li><a href="https://usfs-public.box.com/shared/static/3xwr6uozu3iflob9r0qtyl792lydb1fi.zip" target="_blank">RDS-2020-0060-2__CONUS_PopDen.zip</a> <em>(2.7 GB; <div hidden id='checksum_RDS-2020-0060-2__CONUS_PopDen.zip'>SHA256: 82e6258524f5122b717803331352e4965098456ce6a85274ac8150a438483e5d</div><a href='#' onclick='showChecksum("RDS-2020-0060-2__CONUS_PopDen.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_Alabama.zip" target="_blank">RDS-2020-0060-2_Alabama.zip</a> <em>(811.65 MB; <div hidden id='checksum_RDS-2020-0060-2_Alabama.zip'>sha256: 08f19eba7b9f1806966ffd9deefa4333c5d39d391a5dcc1326fb4e88213a0be4</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_Alabama.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_Alaska.zip" target="_blank">RDS-2020-0060-2_Alaska.zip</a> <em>(178.91 MB; <div hidden id='checksum_RDS-2020-0060-2_Alaska.zip'>sha256: 759b495425a696a7182581718dcfd8032574dbe36f83200e6d52340018721084</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_Alaska.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_Arizona.zip" target="_blank">RDS-2020-0060-2_Arizona.zip</a> <em>(328.6 MB; <div hidden id='checksum_RDS-2020-0060-2_Arizona.zip'>sha256: 8d40e44029811f106128adcd5f31eda9580323468820dc0a0504a1887df123db</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_Arizona.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_Arkansas.zip" target="_blank">RDS-2020-0060-2_Arkansas.zip</a> <em>(592.68 MB; <div hidden id='checksum_RDS-2020-0060-2_Arkansas.zip'>sha256: b8acb4f0d1713db5bd60f975af42a4069556a424ee6178fd6f460827b76cf2d1</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_Arkansas.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_California.zip" target="_blank">RDS-2020-0060-2_California.zip</a> <em>(1.02 GB; <div hidden id='checksum_RDS-2020-0060-2_California.zip'>sha256: 27d5c652d6bb0b062e5b9d7cb7bea9492cbcd02f34043ba060b78745a3a44c2f</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_California.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_Colorado.zip" target="_blank">RDS-2020-0060-2_Colorado.zip</a> <em>(450.45 MB; <div hidden id='checksum_RDS-2020-0060-2_Colorado.zip'>sha256: 614a348c5c1aeaa4d31bef50804ede4bb3bf0553de857d073e8b913b38f8f25d</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_Colorado.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_Connecticut.zip" target="_blank">RDS-2020-0060-2_Connecticut.zip</a> <em>(174.55 MB; <div hidden id='checksum_RDS-2020-0060-2_Connecticut.zip'>sha256: 2602d5519cf86b66459ffdb7cc5a2f89ec895531cc6417ce78f5c5f687ea5c8d</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_Connecticut.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_Delaware.zip" target="_blank">RDS-2020-0060-2_Delaware.zip</a> <em>(52.1 MB; <div hidden id='checksum_RDS-2020-0060-2_Delaware.zip'>sha256: 6fde972b352065c7ef2fac2ccfecace552e4a397458325f252959b5855d423a4</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_Delaware.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_DistrictOfColumbia.zip" target="_blank">RDS-2020-0060-2_DistrictOfColumbia.zip</a> <em>(2.75 MB; <div hidden id='checksum_RDS-2020-0060-2_DistrictOfColumbia.zip'>sha256: 506e9c4495216b749c916ac921e294159c8c860f17d545c16782781d55ac4971</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_DistrictOfColumbia.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_Florida.zip" target="_blank">RDS-2020-0060-2_Florida.zip</a> <em>(858.77 MB; <div hidden id='checksum_RDS-2020-0060-2_Florida.zip'>sha256: ccb561742b453d2af191f3192797b787adc4400d396c9b0446a52ec3d929e6a1</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_Florida.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_Georgia.zip" target="_blank">RDS-2020-0060-2_Georgia.zip</a> <em>(1.02 GB; <div hidden id='checksum_RDS-2020-0060-2_Georgia.zip'>sha256: f2117a9ea06031db9a0ce8404ae5e407e6806699f2188d7293c7859b0be1693f</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_Georgia.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_Hawaii.zip" target="_blank">RDS-2020-0060-2_Hawaii.zip</a> <em>(56.53 MB; <div hidden id='checksum_RDS-2020-0060-2_Hawaii.zip'>sha256: 06ff7ab981d7ce3c20b98c3ea5bc08891b462204fc5510141a76aa4b28ed9ce7</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_Hawaii.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_Idaho.zip" target="_blank">RDS-2020-0060-2_Idaho.zip</a> <em>(244.2 MB; <div hidden id='checksum_RDS-2020-0060-2_Idaho.zip'>sha256: 7e3ae02534f4a67868be4a5500bdf02ee73a14e0956bc82f36eb468833c24646</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_Idaho.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_Illinois.zip" target="_blank">RDS-2020-0060-2_Illinois.zip</a> <em>(583.79 MB; <div hidden id='checksum_RDS-2020-0060-2_Illinois.zip'>sha256: e13d9ef25a092b69083d1a3e0a529feadb09523dbe2a9bb7a2d07f6cabd0e944</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_Illinois.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_Indiana.zip" target="_blank">RDS-2020-0060-2_Indiana.zip</a> <em>(541.82 MB; <div hidden id='checksum_RDS-2020-0060-2_Indiana.zip'>sha256: b085ac5bfe75b3b236298782bc9044c07b8e13546c53e27e32fcbca5a34a8ebf</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_Indiana.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_Iowa.zip" target="_blank">RDS-2020-0060-2_Iowa.zip</a> <em>(441.61 MB; <div hidden id='checksum_RDS-2020-0060-2_Iowa.zip'>sha256: f47908b95a078f2d0da78924441d9b91d86d1050bf9d0eb02a60f18c09f27add</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_Iowa.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_Kansas.zip" target="_blank">RDS-2020-0060-2_Kansas.zip</a> <em>(428.87 MB; <div hidden id='checksum_RDS-2020-0060-2_Kansas.zip'>sha256: ad1994825ed98a011a50ab3e1f6badc39a491245c842a48d49251268addb2dd0</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_Kansas.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_Kentucky.zip" target="_blank">RDS-2020-0060-2_Kentucky.zip</a> <em>(747.71 MB; <div hidden id='checksum_RDS-2020-0060-2_Kentucky.zip'>sha256: 3b84b30c3c662cb63b4e2fefb4a124a28f739b43f87411587027fa9c743a7ef6</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_Kentucky.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_Louisiana.zip" target="_blank">RDS-2020-0060-2_Louisiana.zip</a> <em>(476.53 MB; <div hidden id='checksum_RDS-2020-0060-2_Louisiana.zip'>sha256: 476856b9dfcacef0ad0f5e307d75d8b267cfe25e998be79a25269c11ce703783</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_Louisiana.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_Maine.zip" target="_blank">RDS-2020-0060-2_Maine.zip</a> <em>(264.86 MB; <div hidden id='checksum_RDS-2020-0060-2_Maine.zip'>sha256: 5fc72686cb157fcb192cf3eb18921834da96b8c1d9586390a605f54863bda746</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_Maine.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_Maryland.zip" target="_blank">RDS-2020-0060-2_Maryland.zip</a> <em>(281.1 MB; <div hidden id='checksum_RDS-2020-0060-2_Maryland.zip'>sha256: 5962c4c57a9dbedd7bd60008174ace36996d12394fbf2d2844ba8393c6f4cddf</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_Maryland.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_Massachusetts.zip" target="_blank">RDS-2020-0060-2_Massachusetts.zip</a> <em>(253.6 MB; <div hidden id='checksum_RDS-2020-0060-2_Massachusetts.zip'>sha256: a81ecd27a4292e5a8f8950e8f26a65454081e18dee62cfcf32266da2bb68e29b</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_Massachusetts.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_Michigan.zip" target="_blank">RDS-2020-0060-2_Michigan.zip</a> <em>(889.24 MB; <div hidden id='checksum_RDS-2020-0060-2_Michigan.zip'>sha256: c78ebeb5ddcb4cd471b56cbe8c6bfcf9d913704aeaa479f08caa4606143f45f4</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_Michigan.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_Minnesota.zip" target="_blank">RDS-2020-0060-2_Minnesota.zip</a> <em>(691.34 MB; <div hidden id='checksum_RDS-2020-0060-2_Minnesota.zip'>sha256: c4777605b6c2b1ebd31bb19ec83c915b19132a15d6f8d4f42501af1d0753f8c1</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_Minnesota.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_Mississippi.zip" target="_blank">RDS-2020-0060-2_Mississippi.zip</a> <em>(645.28 MB; <div hidden id='checksum_RDS-2020-0060-2_Mississippi.zip'>sha256: 97f35ea09354ef4a0d4982315fd12656dd95fd1e19654702e837568fa2456cb5</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_Mississippi.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_Missouri.zip" target="_blank">RDS-2020-0060-2_Missouri.zip</a> <em>(959.36 MB; <div hidden id='checksum_RDS-2020-0060-2_Missouri.zip'>sha256: a9c42eb99844182c79873c68d71e675648bd73540f51ed0fd8a16e08dfbcfe00</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_Missouri.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_Montana.zip" target="_blank">RDS-2020-0060-2_Montana.zip</a> <em>(334.27 MB; <div hidden id='checksum_RDS-2020-0060-2_Montana.zip'>sha256: 5be09a04ed8d7bdf314e874dc1de5addaa6779daad649c1d74eec420cb0048ed</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_Montana.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_Nebraska.zip" target="_blank">RDS-2020-0060-2_Nebraska.zip</a> <em>(305.51 MB; <div hidden id='checksum_RDS-2020-0060-2_Nebraska.zip'>sha256: f9180eba4b91d8e462c59d5e7b5c80921897a09dfc6e60b51ff6f64994df6e26</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_Nebraska.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_Nevada.zip" target="_blank">RDS-2020-0060-2_Nevada.zip</a> <em>(100.16 MB; <div hidden id='checksum_RDS-2020-0060-2_Nevada.zip'>sha256: 9adc706c8d066f65fa886a293350488be5b05b1742e872d28c3560c8bdf5e02a</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_Nevada.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_NewHampshire.zip" target="_blank">RDS-2020-0060-2_NewHampshire.zip</a> <em>(161.69 MB; <div hidden id='checksum_RDS-2020-0060-2_NewHampshire.zip'>sha256: ec7911dd7817f5b23f45490f17001d374f16485b1e6a29af2a2e54c0446e88a9</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_NewHampshire.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_NewJersey.zip" target="_blank">RDS-2020-0060-2_NewJersey.zip</a> <em>(236.08 MB; <div hidden id='checksum_RDS-2020-0060-2_NewJersey.zip'>sha256: 540facc1e931379586114fc4776189314e61b7421f0c482e487fbeaab5e9df19</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_NewJersey.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_NewMexico.zip" target="_blank">RDS-2020-0060-2_NewMexico.zip</a> <em>(260.74 MB; <div hidden id='checksum_RDS-2020-0060-2_NewMexico.zip'>sha256: ac5729405eabd40caf76e69b69ee51a6ea1a23cbeb13be754dbbfad3303e938a</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_NewMexico.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_NewYork.zip" target="_blank">RDS-2020-0060-2_NewYork.zip</a> <em>(872.97 MB; <div hidden id='checksum_RDS-2020-0060-2_NewYork.zip'>sha256: 6a0bb0a3f1b42d9ecf6938fc7e8470ceec19a7a9caeb961ee4b1159406f358e8</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_NewYork.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_NorthCarolina.zip" target="_blank">RDS-2020-0060-2_NorthCarolina.zip</a> <em>(1.12 GB; <div hidden id='checksum_RDS-2020-0060-2_NorthCarolina.zip'>sha256: f6376fc3525a730e1a3a2415b8af11fa78d626e056ff5197c74a204110335055</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_NorthCarolina.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_NorthDakota.zip" target="_blank">RDS-2020-0060-2_NorthDakota.zip</a> <em>(229.42 MB; <div hidden id='checksum_RDS-2020-0060-2_NorthDakota.zip'>sha256: 65d4cc12323ab4fb72140be058f125e2ec05db3588857fc2186a3c317b3a1917</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_NorthDakota.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_Ohio.zip" target="_blank">RDS-2020-0060-2_Ohio.zip</a> <em>(847.57 MB; <div hidden id='checksum_RDS-2020-0060-2_Ohio.zip'>sha256: 05b72e3f77441ce44017b399e0d8f3e0ad5be756fd2d70640d427aa02ab5a747</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_Ohio.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_Oklahoma.zip" target="_blank">RDS-2020-0060-2_Oklahoma.zip</a> <em>(704.64 MB; <div hidden id='checksum_RDS-2020-0060-2_Oklahoma.zip'>sha256: cdeab57af4e82781a57d40f0ef5de0c40759aab1df2cf8336f6c8f56ed1e9425</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_Oklahoma.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_Oregon.zip" target="_blank">RDS-2020-0060-2_Oregon.zip</a> <em>(361.7 MB; <div hidden id='checksum_RDS-2020-0060-2_Oregon.zip'>sha256: 854692f1ba17e2b6d0ceb6c1d978ae446e276750fb7ec26c41c6a0630d48f700</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_Oregon.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_Pennsylvania.zip" target="_blank">RDS-2020-0060-2_Pennsylvania.zip</a> <em>(1014.14 MB; <div hidden id='checksum_RDS-2020-0060-2_Pennsylvania.zip'>sha256: 9f42774f58fb1a39fc79e45000f274afd6ca0e212caffd67966160a0c19d0d51</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_Pennsylvania.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_RhodeIsland.zip" target="_blank">RDS-2020-0060-2_RhodeIsland.zip</a> <em>(37.3 MB; <div hidden id='checksum_RDS-2020-0060-2_RhodeIsland.zip'>sha256: fedd5eb1a9348088946d7eda8733a5cda6154e9960ecd1ae15eacf078949f5c9</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_RhodeIsland.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_SouthCarolina.zip" target="_blank">RDS-2020-0060-2_SouthCarolina.zip</a> <em>(605.23 MB; <div hidden id='checksum_RDS-2020-0060-2_SouthCarolina.zip'>sha256: 6546f43a3438e63a6076b041c0e55131ad942c0c066bc23a7f18809f9b51651c</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_SouthCarolina.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_SouthDakota.zip" target="_blank">RDS-2020-0060-2_SouthDakota.zip</a> <em>(250.1 MB; <div hidden id='checksum_RDS-2020-0060-2_SouthDakota.zip'>sha256: 7d19e91a4f409f77e1b46f514a6875d4c70ed6c95317b73fb22dfb45694171fc</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_SouthDakota.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_Tennessee.zip" target="_blank">RDS-2020-0060-2_Tennessee.zip</a> <em>(850.78 MB; <div hidden id='checksum_RDS-2020-0060-2_Tennessee.zip'>sha256: 5c19e0b9e8c7c9b1c821a2329dc26184a11d4dc17853cdef4c0594246af611e9</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_Tennessee.zip");return false;'>Checksum</a>)</em></li><li><a href="https://usfs-public.box.com/shared/static/4rb5ar8ym19n2mkyr49b9ms92h85t5yf.zip" target="_blank">RDS-2020-0060-2_Texas.zip</a> <em>(2.12 GB; <div hidden id='checksum_RDS-2020-0060-2_Texas.zip'>SHA256: 3e5bc27ff8bfca5e38dfc4b0efb42ddd87cfcb7449a2f55efcfb3d6044bd5a7b</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_Texas.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_Utah.zip" target="_blank">RDS-2020-0060-2_Utah.zip</a> <em>(158.79 MB; <div hidden id='checksum_RDS-2020-0060-2_Utah.zip'>sha256: 1af1d23ed111ee2e9f7745cf8fadeae5199786fc32304f2fcc93a04e24a20df7</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_Utah.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_Vermont.zip" target="_blank">RDS-2020-0060-2_Vermont.zip</a> <em>(149.33 MB; <div hidden id='checksum_RDS-2020-0060-2_Vermont.zip'>sha256: 3b6949d1b08e9248b3a323807a90ae15db6a268d8ea86bbc52bc6cbf252961e9</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_Vermont.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_Virginia.zip" target="_blank">RDS-2020-0060-2_Virginia.zip</a> <em>(838.18 MB; <div hidden id='checksum_RDS-2020-0060-2_Virginia.zip'>sha256: b7cae5be7e9b25b12568051d6ab4c1912e5fdc965004dfd3fdf344a0a16b4cfe</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_Virginia.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_Washington.zip" target="_blank">RDS-2020-0060-2_Washington.zip</a> <em>(486.39 MB; <div hidden id='checksum_RDS-2020-0060-2_Washington.zip'>sha256: aeebd0bbdb16d2ffe7912cc5a5ebb2cbb578e19787c3a8a7b9271201f81c95ed</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_Washington.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_WestVirginia.zip" target="_blank">RDS-2020-0060-2_WestVirginia.zip</a> <em>(373.38 MB; <div hidden id='checksum_RDS-2020-0060-2_WestVirginia.zip'>sha256: 592ea6ae4cf8126680774c2289ccb378d620cfa9033147210258f444f15f1eaf</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_WestVirginia.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_Wisconsin.zip" target="_blank">RDS-2020-0060-2_Wisconsin.zip</a> <em>(739.37 MB; <div hidden id='checksum_RDS-2020-0060-2_Wisconsin.zip'>sha256: 5473daa9a5c7906a4c93f9cdc7a95aa3053588c23174791e25642acd502173ae</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_Wisconsin.zip");return false;'>Checksum</a>)</em></li><li><a href="/rds/archive/products/RDS-2020-0060-2/RDS-2020-0060-2_Wyoming.zip" target="_blank">RDS-2020-0060-2_Wyoming.zip</a> <em>(142.38 MB; <div hidden id='checksum_RDS-2020-0060-2_Wyoming.zip'>sha256: 1035b48d4946d0c429ab2bb78a9cd385d609423923bdff4b60d2652fc4fd2dad</div><a href='#' onclick='showChecksum("RDS-2020-0060-2_Wyoming.zip");return false;'>Checksum</a>)</em></li></ul></li>			</ul>
+            </dd>
+        </dl>
+        <p>Need information about <a href="https://www.fs.usda.gov/rds/archive/UsingFormats">Using our Formats</a>?</p>
+    </div>
+<!--}-->
+<script type="text/javascript">
+		jQuery(document).ready(function () {
+		var rdsid = 'RDS-2020-0060-2';
+		$.post("/rds/archive/catalog/downloadevent",
+		  {
+			rdsid: rdsid,
+			type: 'page_visits',
+		  });
+		//var test=document.getElementById("visitCount").innerHTML;
+		//document.getElementById("visitCount").innerHTML=parseInt(test)+1;
+		$('dd.product a').click(function(event) {
+			//event.preventDefault();
+			var href = $(this).prop('href');
+			var type = 'External Product';
+			if (href.search('/products/')!==-1) {
+				type = 'Product';
+				if (/metadata/i.test(href))
+					type = 'Metadata';
+				else if (/fileindex/i.test(href))
+					type = 'FileIndex';
+				else if (/_Supplements/i.test(href))
+					type = 'Supplements';
+			}
+			else if (/https:\/\/s3-us-west-2\.amazonaws\.com\/fs\.usda\.rds\//i.test(href)) {
+				type = 'LargeProduct';
+			}else if (/https:\/\/usfs-public\.box\.com/i.test(href)) {
+				type = 'LargeProduct';
+				href=$(this).html(); //send the filename, since the pinyon link is random
+			}else if (/https:\/\/www\.fs\.usda\.gov\/rds\/efrdata\//i.test(href)) {
+				type = 'EFR';
+			}else if (/https:\/\/www\.fs\.usda\.gov\/rds\/waterQualityDB\//i.test(href)) {
+				type = 'DB';
+			}else if (/https:\/\/www\.fs\.usda\.gov\/rds\/imagedb\//i.test(href)) {
+				type = 'ImageDB';
+			}else if (/https:\/\/www\.fs\.usda\.gov\/rds\/archive\/catalog\/RDS-2020-0060-2/i.test(href)) {
+				type = 'checksum link';
+			}else if (/https:\/\/www\.fs\.usda\.gov\/rds\//i.test(href)) {
+				type = 'other local download';
+			}
+			$.post("/rds/archive/catalog/downloadevent",
+			  {
+				rdsid: rdsid,
+				type: type,
+				href: href
+			  });
+			/*$.post("/rds/archive/catalog/downloadevent",
+			  {
+				rdsid: rdsid,
+				type: type,
+				href: href
+			  },
+			  function(data, status){
+				alert("Data: " + data + "\nStatus: " + status);
+			  });*/
+			  //update download count in realtime
+			  if (type == 'EFR' || type == 'DB' || type == 'ImageDB' || type == 'External Product'){
+				  var test=document.getElementById("accessCount").innerHTML;
+				  document.getElementById("accessCount").innerHTML=parseInt(test)+1;
+			  }else if (type=='Product' || type=='LargeProduct'){
+				  var test=document.getElementById("downloadCount").innerHTML;
+				  document.getElementById("downloadCount").innerHTML=parseInt(test)+1;
+			  }
+			ga('send','event','Download',type, href);
+		});
+	});
+		
+	function showChecksum(id){
+		var content = document.getElementById("checksum_"+id).innerHTML;
+		
+		var $dialog = $('<div></div>')
+					   .html(content)
+					   .dialog({
+						   autoOpen: false,
+						   modal: true,
+						   width: 700,
+						   title: "Checksum for "+id
+					   });
+		$dialog.dialog('open');
+	}
+</script>
+	</div>
+	<footer class="usa-footer usa-footer-slim" role="contentinfo">
+  <div class="usa-grid usa-footer-return-to-top" >
+    <a href="#">Return to top</a>
+  </div>
+  <div class="rda-footer1 usa-footer-primary-section">
+    <div class="usa-grid">
+      <nav class="usa-footer-nav">
+        <ul class="usa-unstyled-list">				<li class="usa-width-one-third usa-footer-primary-content">					<a class="usa-footer-primary-link" href="https://www.fs.usda.gov/rds/archive/contactus"><span>Contact Us</span></a></li>				<li class="usa-width-one-third usa-footer-primary-content">					<a class="usa-footer-primary-link" href="https://www.fs.usda.gov/rds/archive/links"><span>Other Data Resources</span></a></li>				<li class="usa-width-one-third usa-footer-primary-content">					<a class="usa-footer-primary-link" href="https://www.fs.usda.gov/rds/archive/sitemap"><span>Sitemap</span></a></li>        </ul>
+      </nav>
+
+    </div>
+  </div>
+
+<div class="rda-footer2 usa-footer-secondary_section">
+    <div class="usa-grid">
+		<div class="usa-logo">
+			<a href="https://www.usda.gov" target="_blank" rel=noopener><img class="usda-logo-img" src="/rds/_shared/Content/images/logousda.gif" alt="USDA Logo" title="U.S. Department of Agriculture"></a>
+			<a href="https://www.fs.usda.gov" target="_blank" rel=noopener><img class="usda-logo-img" src="/rds/_shared/Content/images/logofs.gif" alt="FS Logo" title="Forest Service"></a>
+			<h3 class="usa-footer-slim-logo-heading">
+				<a href="https://www.fs.usda.gov/rds/archive/" aria-label="Research Data Archive" target="_blank" rel=noopener>Research Data Archive</a>
+			</h3>
+		</div>
+	</div>
+	<div class="usa-grid">
+		<ul class="usa-unstyled-list usa-nav-secondary-links rda-nav-footer-links">
+		<li><a href="https://research.fs.usda.gov" target="_blank" rel=noopener>National R&amp;D</a></li>
+		<li><a href="https://research.fs.usda.gov/programs/fia" target="_blank" rel=noopener>Forest Inventory &amp; Analysis</a></li>
+		<li><a href="https://research.fs.usda.gov/about/people/" target="_blank" rel=noopener>People Search</a></li>
+		<li><a href="https://research.fs.usda.gov/stations/" target="_blank" rel=noopener>Stations</a></li>
+		<li><a href="https://research.fs.usda.gov/treesearch/" target="_blank" rel=noopener>Treesearch Publications</a></li>
+		</ul>
+	</div>
+	<div class="usa-grid">
+		<div class="usa-nav-secondary-links"><span>We are proud to be affiliated with:</span>
+		<ul class="usa-unstyled-list rda-nav-footer-links" style="display:inline-block">
+		<li><a href="https://www.re3data.org/" target="_blank" rel=noopener><img class="usda-logo-img" src="/rds/_shared/Content/images/re3datalogo.png" alt="R3 logo" title="Registry of Research Data Repositories"></a></li>
+		<li><a href="https://fairsharing.org/" target="_blank" rel=noopener><img class="usda-logo-img" src="/rds/_shared/Content/images/FAIRsharing_logo.png" alt="Fair sharing logo" title="FAIR Sharing"></a></li>
+		<li><a href="https://www.nature.com/sdata/" target="_blank" rel=noopener><img class="usda-logo-img" height="33px" style="background-color:#164880; padding-left:5px" src="/rds/_shared/Content/images/scientificdata_logo.png" alt="Scientific data logo" title="Scientific Data"></a></li>
+		</ul></div><br/>
+	</div>
+</div>
+
+<div class="rda-last-footer usa-footer-secondary_section">
+		<div class="usa-grid">
+			<ul class="usa-unstyled-list usa-nav-secondary-links rda-nav-footer-links">
+				<li>
+					<a href="https://www.usda.gov/policies-and-links" target="_blank" rel=noopener>Policies and Links</a>
+				</li>
+				<li>
+					<a href="https://www.usda.gov/our-agency/about-usda/performance" target="_blank" rel=noopener>Our Performance</a>
+				</li>
+				<li>
+					<a href="https://usdaoig.oversight.gov/resources/hotline-information" target="_blank" rel=noopener>Report Fraud on USDA Contracts</a>
+				</li>
+				<li>
+					<a href="https://usdaoig.oversight.gov/" target="_blank" rel=noopener>Visit OIG</a>
+				</li>
+				<li>
+					<a href="https://www.foia.gov/" target="_blank" rel=noopener>FOIA</a>
+				</li>
+				<li>
+					<a href="https://www.usda.gov/accessibility-statement" target="_blank" rel=noopener>Accessibility Statement</a>
+				</li>
+				<li>
+					<a href="https://www.usda.gov/privacy-policy" target="_blank" rel=noopener>Privacy Policy</a>
+				</li>
+				<li>
+					<a href="https://www.usda.gov/non-discrimination-statement" target="_blank" rel=noopener>Non-Discrimination Statement</a>
+				</li>
+				<li>
+					<a href="https://www.usda.gov/oascr/civil-rights-statements" target="_blank" rel=noopener>Anti-Harassment Policy</a>
+				</li>
+				<li>
+					<a href="https://www.usda.gov/ocio/guidelines-and-compliance-resources/information-quality-activities" target="_blank" rel=noopener>Information Quality</a>
+				</li>
+				<li>
+					<a href="https://www.usa.gov/" target="_blank" rel=noopener>USA.gov</a>
+				</li>
+				<li>
+					<a href="https://www.whitehouse.gov/" target="_blank" rel=noopener>White House</a>
+				</li>
+			</ul>
+		</div>
+</div>
+</footer>	 <div id="moreDialog" align="left" style="display:none;"></div>
+</body>
+</html>

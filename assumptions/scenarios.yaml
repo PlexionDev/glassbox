@@ -6,24 +6,6 @@
 # Research notes behind these values are summarized in docs/DECISIONS.md D-020.
 version: scenarios-v1
 parameters:
-  - id: adu_ca_mature_rate_per_1000
-    label: ADUs permitted per 1,000 single-family homes per year once California's reform matured
-    value: 3.2
-    distribution: { type: triangular, min: 3.0, mode: 3.2, max: 3.8 }
-    units: ADUs per 1,000 single-family detached homes per year
-    source: California HCD Annual Progress Report data (Table A2) and ADU Handbook (2026); ACS 2024 B25024
-    citation: >-
-      HCD, ADU Handbook update (March 2026), 30,354 ADUs permitted in 2024;
-      HCD APR Table A2 on data.ca.gov (2022–2025: 25,481–32,361 issued-in-year);
-      ACS 2024 1-year B25024, California 1-unit detached = 8,444,064
-    rationale: >-
-      Years 6–9 after California's 2017 statewide ADU laws: 3.0 (2022) to 3.8
-      (2025) per 1,000 single-family detached homes, 3.2 in 2023. This is the
-      sibling evidence the ADU scenario scales from. California's rate was
-      still rising, so the top of the range allows for further growth.
-    evidence: derived
-    last_reviewed: 2026-10-14
-
   - id: adu_ramp_years
     label: Years for ADU building to reach its mature pace
     value: 4
@@ -162,9 +144,9 @@ parameters:
   - id: yield_dispersion
     label: How much project returns vary within a county (σ of log yield)
     value: 0.57
-    distribution: { type: triangular, min: 0.35, mode: 0.57, max: 1.0 }
+    distribution: { type: triangular, min: 0.35, mode: 0.57, max: 1.2 }
     units: standard deviation of log(yield on cost)
-    source: Fitted to California county ADU permits, tuning split (validation/sigma_calibration.json)
+    source: Fitted to California county ADU permits, tuning split (validation/sigma_calibration.json); range widened by D-057
     citation: California HCD Annual Progress Reports via data.ca.gov; D-051
     rationale: >-
       Lots, owners and designs differ, so some projects pay and others do not
@@ -173,9 +155,12 @@ parameters:
       21 counties and 2024–2025 are held out for the Phase 3 test. Best fit
       0.57; resampling counties puts the low end near 0.36, while the high end
       is weakly pinned down (a fifth of resamples run to the top of the search
-      range), so the upper bound of 1.0 is judgment. Larger σ means output
-      responds less to cost changes (fees, parking) — shown on the
-      sensitivity panel.
+      range, 1.2). Cross-validation (D-057) adds a reason for caution: with a
+      separate uptake level per county type, the fit no longer pins σ at all,
+      so part of 0.57 may reflect urban/rural differences rather than
+      project-to-project spread. The range therefore runs to 1.2. Larger σ
+      means output responds less to cost changes — σ is named as the decisive
+      assumption in the fee and parking results.
     evidence: derived
     last_reviewed: 2026-10-15
 
