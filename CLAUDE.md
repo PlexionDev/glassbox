@@ -242,6 +242,7 @@ Use the private reference SOURCES-AND-LICENSES.md and DATA-RECON-MISSION.md. Sum
 ## 17. PRE-PUBLICATION CHECKLIST (before the repo goes public)
 - [ ] No strategy/business/outreach documents anywhere in history (`git log -p` search for: competitor, funding, outreach, Arnold strategy, pricing)
 - [ ] No secrets in history (gitleaks full-history scan)
+- [ ] Commit emails: `git log --all --format='%ae%n%ce' | sort -u` shows only the project author address (repo-local `user.email`) plus organizer/bot addresses; ask GitHub Support to purge unreferenced commits left by the Oct 14 email rewrite of PR #1 (old SHAs stay reachable by URL and in the PR timeline)
 - [ ] No data files or samples that violate a license; no PII
 - [ ] README, LICENSE (Apache-2.0), Disclosures, Data Provenance complete
 - [ ] All gates pass on a clean clone
