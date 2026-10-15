@@ -37,3 +37,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-15 | Claude Code / Claude Opus 5.5 | Lot room from county parcel lot areas where usable (Philadelphia 0.78 and six other counties), model elsewhere | Typecheck + tests; PA run reviewed |
 | 2026-10-15 | Claude Code / Claude Opus 5.5 | NH town zoning siblings (research agent; area statistics only, atlas layers skipped), per-state sibling validation, town/county unit handling in the CLI, D-049 | Per-state leave-one-out; NH run reviewed |
 | 2026-10-15 | Claude Code / Claude Opus 5.5 | Zoning sibling test fix (rows with no share) | 53 Python tests |
+| 2026-10-15 | Claude Code / Claude Opus 5.5 | Allegheny (Pittsburgh) single-family lot-size bins via CKAN range-filter counts (research agent; CC0 assessments), Philadelphia bins re-checked, validation rerun | Bins sum exactly to the single-family total; validation regenerates from fixtures (test) |

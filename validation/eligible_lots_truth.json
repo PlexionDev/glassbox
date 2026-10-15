@@ -13,13 +13,20 @@
    "truth_definition": "single_family_detached",
    "sf_parcels": 364344,
    "total_parcels": 585005,
-   "lot_bins_acres": null,
-   "acreage_field": null,
+   "lot_bins_acres": {
+    "lt_0115": 95829,
+    "b0115_025": 133689,
+    "b025_1": 111904,
+    "b1_10": 21847,
+    "ge_10": 967,
+    "missing": 108
+   },
+   "acreage_field": "LOTAREA (assessment, sq ft); 108 parcels with LOTAREA = 0 counted as missing",
    "confidence": "high",
    "terms": "open or disclaimer-only",
    "terms_text": "CC0",
    "query_url": "https://data.wprdc.org/api/3/action/datastore_search?resource_id=65855e14-549e-4992-b5be-d629afc676fa&limit=0&filters=%7B%22USEDESC%22%3A%20%22SINGLE%20FAMILY%22%7D  (minus same with STYLEDESC in SEMI DETACHED, TOWNHOUSE, ROW END, ROW INTERIOR, MULTI-FAMILY, CONDO, CONDO END, CONDO PAT/CARG, CONDO INT)",
-   "notes": "WPRDC CKAN datastore (CC0); SQL endpoint returns 403 so counts use datastore_search limit=0 'total' per filter. SINGLE FAMILY=375,479 incl. 10,535 semi-detached. residential = SF+2-4 fam+row+townhouse+condo+mobile. | Lot bins: none - WPRDC datastore_search supports equality filters only and SQL endpoint is 403, so LOTAREA cannot be binned with count-only calls."
+   "notes": "WPRDC CKAN datastore (CC0); SQL endpoint returns 403 so counts use datastore_search limit=0 'total' per filter. SINGLE FAMILY=375,479 incl. 10,535 semi-detached. residential = SF+2-4 fam+row+townhouse+condo+mobile. | Lot bins: none - WPRDC datastore_search supports equality filters only and SQL endpoint is 403, so LOTAREA cannot be binned with count-only calls. Lot bins via CKAN datastore_search range filters (limit=0, include_total) on WPRDC assessments (CC0), 2026-10-15."
   },
   {
    "geoid": "42101",
@@ -44,7 +51,7 @@
    "terms": "open or disclaimer-only",
    "terms_text": "City of Philadelphia License (OpenDataPhilly): as-is, hold-harmless, City reserves rights; Usage: Public Use; Free",
    "query_url": "https://services.arcgis.com/fLeGjb7u4uXqeF9q/arcgis/rest/services/OPA_PROPERTIES_PUBLIC/FeatureServer/0/query?where=category_code%3D%271%27+AND+building_code_description+LIKE+%27DET%25%27&returnCountOnly=true&f=json",
-   "notes": "OPA accounts (condo units are separate accounts); DOR active parcels=571,395. category 1 = 463,008 incl. rows/twins; cross-check via building_code_description_new detached styles = 27,038. residential = category 1,2,14."
+   "notes": "OPA accounts (condo units are separate accounts); DOR active parcels=571,395. category 1 = 463,008 incl. rows/twins; cross-check via building_code_description_new detached styles = 27,038. residential = category 1,2,14. Lot bins re-checked 2026-10-15 via Carto SQL count: 5 null + 6 zero total_area counted as missing."
   },
   {
    "geoid": "42001",
