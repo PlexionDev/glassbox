@@ -80,7 +80,8 @@ def run(data_dir: Path, fixtures: bool, only: set[str] | None = None) -> dict:
         raw_dir = raw_root / source["id"]
         files = acquire(source, adapter, raw_dir, fixtures)
         table = drop_pii_columns(adapter.clean(raw_dir, source))
-        out = out_dir / f"{adapter.TABLE}.parquet"
+        table_name = source.get("table", adapter.TABLE)  # one adapter can serve several vintages
+        out = out_dir / f"{table_name}.parquet"
         # Snappy keeps the files readable by every Parquet reader we ship (hyparquet, DuckDB-WASM).
         table.write_parquet(out, compression="snappy")
         print(f"  -> {out.relative_to(data_dir.parent) if data_dir.parent in out.parents else out}"
@@ -93,7 +94,7 @@ def run(data_dir: Path, fixtures: bool, only: set[str] | None = None) -> dict:
             "version": source["version"],
             "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "files": files,
-            "table": adapter.TABLE,
+            "table": table_name,
             "rows": table.height,
             "columns": table.columns,
             "output_sha256": sha256_of(out),

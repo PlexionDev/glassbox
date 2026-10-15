@@ -56,6 +56,31 @@ sources:
       pooled data describe 2020–2024, not a single year. Medians cannot be
       summed or averaged across counties.
 
+  - id: census_acs5_county_2021
+    name: American Community Survey 5-year 2017–2021 — vacancy status (earlier vintage for the change in long-term vacant homes, D-061)
+    publisher: U.S. Census Bureau
+    adapter: adapters.national.census_acs
+    table: acs5_housing_2021
+    url: https://www2.census.gov/programs-surveys/acs/summary_file/
+    files: "{vintage}/table-based-SF/data/5YRData/acsdt5y{vintage}-{table}.dat"
+    fetch:
+      vintage: 2021
+      tables: [b25002, b25004]
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "ACS 2020–2024 5-year estimates, table-based Summary File"
+    access_date: 2026-10-14
+    access_method: http_download
+    cleaning: >-
+      Keeps county (summary level 050) and state (040) rows only; renames
+      estimate and margin-of-error columns to readable names; casts to numbers
+      (negative Census annotation codes such as -666666666 become null).
+    limitations: >-
+      Survey estimates with sampling error (margins of error kept). Five-year
+      pooled data describe 2020–2024, not a single year. Medians cannot be
+      summed or averaged across counties.
+
   - id: fhfa_hpi_county
     name: FHFA House Price Index — counties, annual (all-transactions, developmental)
     publisher: Federal Housing Finance Agency

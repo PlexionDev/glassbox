@@ -536,6 +536,7 @@ async function main(): Promise<void> {
     };
   });
   // Value gap, binding constraint and rehab lens (D-061), on the main draws (hazards applied above).
+  const acs2021 = new Map((await read<{ geoid: string; vacant_other: number | null }>("acs5_housing_2021", ["geoid", "vacant_other"])).map((r) => [r.geoid, r.vacant_other ?? 0]));
   const homeowners = new Map((await read<{ geoid: string; premium_per_policy_2022: number | null }>("homeowners_insurance_county", ["geoid", "premium_per_policy_2022"]))
     .map((r) => [r.geoid, r.premium_per_policy_2022]));
   const nationalPremium = homeowners.get("00000") ?? 1900;
@@ -556,6 +557,8 @@ async function main(): Promise<void> {
       propertyTaxRate: a?.median_real_estate_taxes_usd && a.median_value_usd ? a.median_real_estate_taxes_usd / a.median_value_usd : 0.012,
       homeownersInsurance: Float64Array.from(insGrowth, (g) => premium * g),
       vacantOther: a?.vacant_other ?? 0,
+      vacantOtherEarlier: acs2021.get(c.geoid) ?? a?.vacant_other ?? 0,
+      yearsBetweenVintages: 3, // 2017–2021 vs 2020–2024 ACS (midpoints 2019 → 2022)
       pre1940: a?.built_1939_earlier && a.year_built_total ? a.built_1939_earlier / a.year_built_total : 0,
       absorption: c.absorptionDraws,
       sfOnlyShare: c.sfOnlyShareDraws,
@@ -563,8 +566,9 @@ async function main(): Promise<void> {
     const r = valueGap(county, params, treasury10y, draws);
     return { c, r, constraint: bindingConstraint(r, county, params) };
   });
+  // Net homes (D-061): new homes permitted + long-term vacant homes returned to use − homes newly going long-term vacant.
   const rehabStateDraws = new Float64Array(draws);
-  for (const { r } of valueGaps) for (let d = 0; d < draws; d++) rehabStateDraws[d]! += r.rehabReturnsPerYear[d]! * years.length;
+  for (const { r } of valueGaps) for (let d = 0; d < draws; d++) rehabStateDraws[d]! += r.netVacantReturnsPerYear[d]! * years.length;
   const netHomesDraws = Float64Array.from(baseline.stateTotalDraws ?? new Float64Array(draws), (b, d) => b + rehabStateDraws[d]!);
 
   const feeSaving = (cls: string) => roundRange(range(get(params, `fees_now_pa_${cls}`).map((x) => x * cut)));
@@ -695,14 +699,15 @@ async function main(): Promise<void> {
     value_gap: {
       method: "Per county, new single-family home: cost floor (permit-valuation hard cost × hazard multiplier, soft costs, fees, construction financing, interest on land and predevelopment during approval, land from its cost share, builder net profit) vs value ceiling (the lower of the county median value × the new-home premium and the price a median-income household can afford at the 10-year Treasury + mortgage spread, with local property tax and homeowners insurance). Binding constraint: value gap if the median gap is positive, else demand if absorption is weak, else zoning if most single-family lots allow one home, else none dominant; infrastructure not yet assessed. Rehab lens: recoverable long-term vacant homes returned to use per year where buying and rehabbing costs less than a rehabbed home is worth (D-061).",
       constraint_counts: Object.fromEntries(["value gap", "demand", "zoning", "none dominant"].map((k) => [k, valueGaps.filter((x) => x.constraint === k).length])),
-      net_homes_five_year: { definition: "baseline new homes permitted + long-term vacant homes returned to use through rehab (current conditions)", total: roundRange(range(netHomesDraws)), new_permitted: roundRange(baseline.state.total), vacant_returned: roundRange(range(rehabStateDraws)) },
+      net_homes_five_year: { definition: "new homes permitted + long-term vacant homes returned to use, net of homes newly going vacant and of demolitions — from each county's observed change in long-term vacant homes (ACS 2017–21 → 2020–24) continued at its recent pace", total: roundRange(range(netHomesDraws)), new_permitted: roundRange(baseline.state.total), vacant_returned_net: roundRange(range(rehabStateDraws)) },
       counties: valueGaps.map(({ c, r, constraint }) => ({
         geoid: c.geoid, name: c.name, binding_constraint: constraint,
         cost_floor_per_home: roundRange(range(r.costFloor)), market_value_new_home: roundRange(range(r.marketValue)),
         affordable_price_new_home_buyer: roundRange(range(r.affordablePrice)), affordable_price_median_income: roundRange(range(r.affordableAtMedian)),
         value_ceiling: roundRange(range(r.valueCeiling)),
         gap_per_home: roundRange(range(r.gap)), rehab_gap_per_home: roundRange(range(r.rehabGap)),
-        vacant_returned_per_year: roundRange(range(r.rehabReturnsPerYear)),
+        long_term_vacant_change_per_year: Math.round(r.vacantChangePerYear), vacant_returned_per_year_net: roundRange(range(r.netVacantReturnsPerYear)),
+        share_where_rehab_pays: roundTo2(range(r.rehabPaysShare)),
       })),
     },
     hazards: {
@@ -754,7 +759,7 @@ async function main(): Promise<void> {
   console.log(`  baseline: ${sensitivity.baseline.map((b) => `${b.assumption} ${fmt(b.p50)}`).join("; ")}`);
   const vgCounts = ["value gap", "demand", "zoning", "none dominant"].map((k) => `${k} ${valueGaps.filter((x) => x.constraint === k).length}`).join(", ");
   console.log(`\nValue gap (new single-family home; D-061): binding constraint by county — ${vgCounts}.`);
-  console.log(`  Net homes 2027–2031 = new permitted ${fmtRange(baseline.state.total)} + vacant returned to use ${fmtRange(range(rehabStateDraws))} = ${fmtRange(range(netHomesDraws))}.`);
+  console.log(`  Net homes 2027–2031 = new permitted ${fmtRange(baseline.state.total)} + long-term vacant homes returned to use, net (observed ACS trend) ${fmtRange(range(rehabStateDraws))} = ${fmtRange(range(netHomesDraws))}.`);
   console.log(`\nNapkin check: baseline median pace is ${napkin.ratio.toFixed(2)}× the recent pace — ${napkin.ok ? "within" : "OUTSIDE"} the 0.5–1.5× review band.`);
   if (flags.length) console.log(`Counties flagged for review: ${flags.map((f) => `${f.name} ${f.ratio.toFixed(2)}×`).join(", ")}`);
   console.log(`Treasury 10-year used: ${rateRow.ust_10y_pct!.toFixed(2)}% (${rateRow.year} average). Full result, assumptions and calculation inputs: ${path}`);

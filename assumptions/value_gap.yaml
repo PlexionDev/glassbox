@@ -14,19 +14,6 @@ parameters:
     evidence: derived
     last_reviewed: 2026-10-15
 
-  - id: vg_construction_months_sf
-    label: "Months from start to completion for a single-family home"
-    value: 8
-    distribution: { type: triangular, min: 6, mode: 8, max: 11 }
-    units: months
-    source: "U.S. Census Bureau, Survey of Construction (length of time from start to completion)"
-    citation: >-
-      Census Survey of Construction reports average start-to-completion times for single-family homes of roughly 7–9 months in recent years (value to be re-pulled from the current release).
-    rationale: >-
-      Construction loan interest accrues on about half the direct cost over this period.
-    evidence: judgment
-    last_reviewed: 2026-10-15
-
   - id: vg_predevelopment_share_of_direct
     label: "Predevelopment spending (design, surveys, site studies) carried during approval, as a share of direct cost"
     value: 0.1
@@ -38,19 +25,6 @@ parameters:
     rationale: >-
       Together with land, the part of cost that carries interest during approval.
     evidence: judgment
-    last_reviewed: 2026-10-15
-
-  - id: vg_developer_margin_sf
-    label: "Builder net profit on a new single-family home, as a share of cost"
-    value: 0.1
-    distribution: { type: triangular, min: 0.08, mode: 0.1, max: 0.12 }
-    units: share of cost
-    source: "Glaeser & Gyourko (2018), Journal of Economic Perspectives; builder annual reports"
-    citation: >-
-      Glaeser & Gyourko use a 17% gross margin (9–11% annual returns); public builders report about 21% gross and 14% pre-tax margins. Soft costs (20–23%) are counted separately, so only net profit (8–12%) is added here to avoid double-counting overhead.
-    rationale: >-
-      The cost floor includes a normal profit: a builder does not build at cost.
-    evidence: derived
     last_reviewed: 2026-10-15
 
   - id: vg_mortgage_spread_over_10y
@@ -157,32 +131,6 @@ parameters:
     evidence: judgment
     last_reviewed: 2026-10-15
 
-  - id: vg_vacant_unrecoverable_share
-    label: "Share of long-term vacant homes too far gone to return to use"
-    value: 0.15
-    distribution: { type: triangular, min: 0.05, mode: 0.15, max: 0.5 }
-    units: share of other-vacant homes
-    source: "Census Housing Vacancy Survey (2012 reasons for vacancy); Molloy (2016), Regional Science and Urban Economics"
-    citation: >-
-      6.6% of other-vacant homes possibly abandoned or to be demolished, 13.8% need repairs (2012); 27% of other-vacant homes are vacant 5+ years (Molloy 2016); in 2013 52% of Cleveland's vacant homes were condemnation candidates (upper end).
-    rationale: >-
-      Removed before any return to use.
-    evidence: derived
-    last_reviewed: 2026-10-15
-
-  - id: vg_vacant_return_rate_if_pencils
-    label: "Share of recoverable long-term vacant homes returned to use per year where rehab pays"
-    value: 0.1
-    distribution: { type: triangular, min: 0.05, mode: 0.1, max: 0.2 }
-    units: share per year
-    source: "Glassbox inference from Molloy (2016) vacancy durations"
-    citation: >-
-      30.5% of other-vacant homes are vacant under 6 months and 27% for 5+ years (Molloy 2016) — a turnover of roughly 5–20% a year; the American Housing Survey longitudinal file can firm this up.
-    rationale: >-
-      Annual return to use under current conditions, applied to the share of homes where rehab pays.
-    evidence: judgment
-    last_reviewed: 2026-10-15
-
   - id: vg_weak_demand_absorption
     label: "Absorption below which demand is the binding constraint"
     value: 0.85
@@ -233,5 +181,44 @@ parameters:
     rationale: >-
       Land and profit are the least-measured parts of cost; the first Pennsylvania run showed counties that build steadily with gaps, so these are scaled to fit observed building rather than to a zero gap.
     evidence: judgment
+    last_reviewed: 2026-10-15
+
+  - id: vg_bps_share_of_structure_price
+    label: "Census permit valuation as a share of a builder's price for the home excluding the lot"
+    value: 0.88
+    distribution: { type: triangular, min: 0.80, mode: 0.88, max: 0.92 }
+    units: ratio
+    source: "U.S. Census Bureau, Characteristics of New Housing 2015 (C25 annual, archived on www2.census.gov) and Building Permits Survey; Glassbox calculation"
+    citation: >-
+      2015, the one year with every Census table: permit valuation per sq ft was 88% of the sale price per sq ft excluding the improved lot (0.88–0.90 in the Midwest, South and West; 0.63 in the Northeast, whose new-home sales are a thin high-end sample); 74% of the contract price for contractor-built homes on the owner's lot.
+    rationale: >-
+      The builder's price already covers soft costs, financing, overhead and profit, so the floor grosses the valuation up by this share instead of stacking separate soft-cost and profit lines (which counted them twice and put steadily building counties ~15–20% too high).
+    evidence: derived
+    last_reviewed: 2026-10-15
+
+  - id: vg_lot_share_of_price
+    label: "Improved lot as a share of a new home's full price"
+    value: 0.20
+    distribution: { type: triangular, min: 0.15, mode: 0.20, max: 0.25 }
+    units: share of price
+    source: "U.S. Census Bureau, Characteristics of New Housing 2015; FHFA land-price data (Working Paper 19-01, 2024 release); Glaeser & Gyourko (2018)"
+    citation: >-
+      Improved lot ≈ 23% of the sale price (Census 2015); FHFA 2022 land share of property value: York County 22.0%, Allegheny 21.9%, Pennsylvania 24.3% (mostly existing homes, so a new home's lot share is lower); Glaeser & Gyourko: land at most 20% of land plus construction.
+    rationale: >-
+      The lot is added to the builder's structure price from its share of the full price.
+    evidence: derived
+    last_reviewed: 2026-10-15
+
+  - id: vg_loss_share_of_vacant_exits
+    label: "Share of long-term ('other') vacant homes leaving that status that are lost (demolished, condemned) rather than returned to use"
+    value: 0.23
+    distribution: { type: triangular, min: 0.15, mode: 0.23, max: 0.35 }
+    units: share of exits
+    source: "HUD Components of Inventory Change (CINCH) 2015–2017 joined to American Housing Survey 2015/2017 public-use files; Glassbox calculation"
+    citation: >-
+      Other-vacant homes 2015→2017 (CINCH weights): 39.4% occupied, 12.2% for rent or sale, 10.2% lost after two years (US); NJ/NY/PA 46.0% occupied, 17.7% for rent/sale, 7.9% lost; pre-1940 and long-vacant homes lose more (11.9–14.1%). Annual rates ≈ 15% returned to occupancy and 4.5% lost, so losses are about 23% of exits. CINCH 2015–2017 National report (Eggers & Moumen, June 2020).
+    rationale: >-
+      Where a county's long-term vacant stock fell between ACS vintages, this share of the decline is treated as demolitions or losses, the rest as homes returned to use. HUD's rates are used as shares, not counts: the American Housing Survey counts about half as many long-term vacant homes as the ACS.
+    evidence: derived
     last_reviewed: 2026-10-15
 

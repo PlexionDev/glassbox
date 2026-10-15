@@ -16,8 +16,11 @@
  *                          buyer's income and at the median income — front-end debt-to-income,
  *                          down payment, local property tax and homeowners insurance;
  *           gap          = cost floor − value ceiling, per home (positive = building does not pay).
- *         Rehab lens (places with a gap): long-term vacant homes ("other vacant") returned to use
- *         when acquisition + rehab costs less than the value of a rehabbed home.
+ *         Rehab lens: the observed change in long-term vacant ("other vacant") homes between ACS
+ *         vintages; where the stock shrank, the decline less the share lost to demolition (HUD CINCH)
+ *         counts as homes returned to use; where it grew, homes left occupancy. The share where
+ *         buying and rehabbing costs less than a rehabbed home is worth shows where rehab
+ *         investment would pay.
  *         Binding constraint: value gap if the median gap is positive; else demand if local
  *         absorption is weak; else zoning if most single-family lots allow one home only; else
  *         none dominant. Infrastructure is not assessed yet (no national sewer/water capacity data).
@@ -52,6 +55,9 @@ export interface ValueGapCounty {
   homeownersInsurance: Float64Array;
   /** Long-term vacant homes ("other vacant", ACS B25004). */
   vacantOther: number;
+  /** Long-term vacant homes in the earlier ACS vintage and the years between the two vintages' midpoints. */
+  vacantOtherEarlier: number;
+  yearsBetweenVintages: number;
   /** Share of homes built before 1940. */
   pre1940: number;
   /** Share of added supply the local market absorbs (demand layer), per draw. */
@@ -69,8 +75,12 @@ export interface ValueGapResult {
   affordableAtMedian: Float64Array;
   valueCeiling: Float64Array;
   gap: Float64Array;
-  /** Long-term vacant homes returned to use per year through rehab, per draw. */
-  rehabReturnsPerYear: Float64Array;
+  /** Observed change in long-term vacant homes per year between ACS vintages (negative = the stock shrank). */
+  vacantChangePerYear: number;
+  /** Long-term vacant homes returned to use per year, net of homes newly going vacant and of losses, per draw (can be negative). */
+  netVacantReturnsPerYear: Float64Array;
+  /** Share of long-term vacant homes where buying and rehabbing costs less than a rehabbed home is worth, per draw. */
+  rehabPaysShare: Float64Array;
   rehabGap: Float64Array;
 }
 
@@ -88,28 +98,32 @@ export function affordablePrice(income: number, mortgageRate: number, dti: numbe
 
 export function valueGap(c: ValueGapCounty, p: Draws, treasury10y: number, draws: number): ValueGapResult {
   const v = (id: string) => get(p, id);
-  const soft = v("soft_cost_share"), land = v("land_share_of_cost"), margin = v("vg_developer_margin_sf");
-  const cSpread = v("construction_rate_spread"), months = v("vg_construction_months_sf"), approval = v("vg_approval_months_sf");
+  const bpsShare = v("vg_bps_share_of_structure_price"), lotShare = v("vg_lot_share_of_price");
+  const cSpread = v("construction_rate_spread"), approval = v("vg_approval_months_sf");
   const mSpread = v("vg_mortgage_spread_over_10y"), dti = v("vg_front_end_dti"), down = v("vg_down_payment_share"), pmi = v("vg_pmi_rate");
   const premium = v("vg_new_home_premium"), buyerPos = v("vg_buyer_income_position");
   const rehab = v("vg_rehab_cost_per_home"), acq = v("vg_vacant_acquisition_share_of_value"), rehabValue = v("vg_rehabbed_value_share");
-  const returnRate = v("vg_vacant_return_rate_if_pencils"), rehabSigma = v("yield_dispersion");
-  const predev = v("vg_predevelopment_share_of_direct"), unrecoverable = v("vg_vacant_unrecoverable_share");
-  // Calibrated to observed building (D-061): scales land and builder profit, the least-measured parts of cost.
+  const lossShare = v("vg_loss_share_of_vacant_exits"), rehabSigma = v("yield_dispersion");
+  const change = c.yearsBetweenVintages > 0 ? (c.vacantOther - c.vacantOtherEarlier) / c.yearsBetweenVintages : 0;
+  const predev = v("vg_predevelopment_share_of_direct");
+  // Calibration multiplier on the lot (D-061): the least-measured part of the floor.
   const landProfit = v("vg_land_profit_multiplier");
   const out: ValueGapResult = {
     costFloor: new Float64Array(draws), marketValue: new Float64Array(draws), affordablePrice: new Float64Array(draws), affordableAtMedian: new Float64Array(draws),
-    valueCeiling: new Float64Array(draws), gap: new Float64Array(draws), rehabReturnsPerYear: new Float64Array(draws), rehabGap: new Float64Array(draws),
+    valueCeiling: new Float64Array(draws), gap: new Float64Array(draws), rehabGap: new Float64Array(draws),
+    vacantChangePerYear: 0, netVacantReturnsPerYear: new Float64Array(draws), rehabPaysShare: new Float64Array(draws),
   };
   for (let d = 0; d < draws; d++) {
-    const hard = c.hardCostPerHome * (c.hazardMultiplier?.[d] ?? 1);
+    // Census permit valuation is about 88% of a builder's price excluding the lot, and that price already
+    // covers soft costs, construction financing, overhead and profit (Census 2015 SOC; D-061) — so it is
+    // grossed up, not stacked with separate soft-cost and profit lines.
+    const structure = (c.hardCostPerHome * (c.hazardMultiplier?.[d] ?? 1)) / bpsShare[d]!;
     const rate = treasury10y + cSpread[d]!;
-    const direct = hard * (1 + soft[d]!) + c.feesPerHome[d]!;
-    const construction = 0.5 * direct * rate * (months[d]! / 12);
-    // Land from its share of total cost; land and predevelopment carry interest through approval.
-    const landCost = ((direct * land[d]!) / (1 - land[d]!)) * landProfit[d]!;
+    const direct = structure + c.feesPerHome[d]!;
+    // The lot, from its share of the full price; lot and predevelopment carry interest through approval.
+    const landCost = ((direct * lotShare[d]!) / (1 - lotShare[d]!)) * landProfit[d]!;
     const approvalCarry = (landCost + predev[d]! * direct) * rate * (approval[d]! / 12);
-    const floor = (direct + construction + approvalCarry + landCost) * (1 + margin[d]! * landProfit[d]!);
+    const floor = direct + approvalCarry + landCost;
     // What new homes sell for here (ACS: homes built 2020+), else the county median × the national new-home premium.
     const market = c.newHomeValue > 0 ? c.newHomeValue : c.medianValue * premium[d]!;
     const mortgage = treasury10y + mSpread[d]! / 100; // spread is in percentage points
@@ -124,10 +138,14 @@ export function valueGap(c: ValueGapCounty, p: Draws, treasury10y: number, draws
     const rehabCost = c.medianValue * acq[d]! + rehab[d]!;
     const rehabWorth = Math.min(c.medianValue * rehabValue[d]!, out.affordableAtMedian[d]!);
     out.rehabGap[d] = rehabCost - rehabWorth;
-    // Share of vacant homes where rehab pays: log-normal spread of project values around the county typical.
+    // Share of vacant homes where rehab pays (log-normal spread of values around the county typical): descriptive,
+    // it shows where rehab investment would pay. Flows use HUD CINCH observed rates.
     const z = rehabWorth > 0 && rehabCost > 0 ? Math.log(rehabWorth / rehabCost) / rehabSigma[d]! : -Infinity;
-    out.rehabReturnsPerYear[d] = c.vacantOther * (1 - unrecoverable[d]!) * returnRate[d]! * (Number.isFinite(z) ? normalCdf(z) : 0);
+    out.rehabPaysShare[d] = Number.isFinite(z) ? normalCdf(z) : 0;
+    // Observed: a shrinking long-term vacant stock returned homes to use (less the share lost); a growing one took them out.
+    out.netVacantReturnsPerYear[d] = change < 0 ? -change * (1 - lossShare[d]!) : -change;
   }
+  out.vacantChangePerYear = change;
   return out;
 }
 

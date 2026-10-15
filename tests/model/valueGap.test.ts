@@ -10,7 +10,7 @@ const D = 500;
 const p = drawParameters(files, files.flatMap((f) => f.parameters.map((x) => x.id)), D, 5);
 const county = (over: Partial<ValueGapCounty> = {}): ValueGapCounty => ({
   hardCostPerHome: 250000, feesPerHome: new Float64Array(D).fill(8000), medianValue: 250000, newHomeValue: 0, medianHouseholdIncome: 80000, incomeP60: 0, incomeP80: 0,
-  propertyTaxRate: 0.015, homeownersInsurance: new Float64Array(D).fill(1500), vacantOther: 1000, pre1940: 0.2, ...over,
+  propertyTaxRate: 0.015, homeownersInsurance: new Float64Array(D).fill(1500), vacantOther: 1000, vacantOtherEarlier: 1300, yearsBetweenVintages: 3, pre1940: 0.2, ...over,
 });
 
 test("value_gap.yaml is valid", () => assert.deepEqual(validateAssumptions(files[1], "value_gap.yaml"), []));
@@ -33,10 +33,14 @@ test("gap rises with construction cost and falls with local values; ceiling is t
   assert.ok(observed.valueCeiling.every((x) => x === 450000));
 });
 
-test("rehab lens: no vacant homes ⇒ none returned; returns never exceed recoverable vacant homes", () => {
-  assert.equal(valueGap(county({ vacantOther: 0 }), p, 0.043, D).rehabReturnsPerYear.reduce((s, x) => s + x, 0), 0);
-  const r = valueGap(county({ vacantOther: 1000 }), p, 0.043, D);
-  assert.ok(r.rehabReturnsPerYear.every((x) => x >= 0 && x <= 1000));
+test("rehab lens: a shrinking long-term vacant stock returns homes (less losses); a growing one removes them", () => {
+  const loss = p.get("vg_loss_share_of_vacant_exits")!;
+  const shrink = valueGap(county({ vacantOther: 1000, vacantOtherEarlier: 1300 }), p, 0.043, D);
+  assert.equal(shrink.vacantChangePerYear, -100);
+  for (let d = 0; d < D; d++) assert.ok(Math.abs(shrink.netVacantReturnsPerYear[d]! - 100 * (1 - loss[d]!)) < 1e-9);
+  const grow = valueGap(county({ vacantOther: 1300, vacantOtherEarlier: 1000 }), p, 0.043, D);
+  assert.ok(grow.netVacantReturnsPerYear.every((x) => x === -100));
+  assert.ok(shrink.rehabPaysShare.every((x) => x >= 0 && x <= 1));
 });
 
 test("binding constraint: value gap first, then demand, then zoning", () => {

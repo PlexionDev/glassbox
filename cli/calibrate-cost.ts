@@ -71,7 +71,7 @@ async function main(): Promise<void> {
         incomeP60: a.household_income_p60_usd ?? 0, incomeP80: a.household_income_p80_usd ?? 0,
         propertyTaxRate: a.median_real_estate_taxes_usd ? a.median_real_estate_taxes_usd / a.median_value_usd : 0.012,
         homeownersInsurance: Float64Array.of((ho.get(g) ?? natPremium) * central.get("ins_premium_growth_since_2022")![0]!),
-        vacantOther: 0, pre1940: 0,
+        vacantOther: 0, vacantOtherEarlier: 0, yearsBetweenVintages: 0, pre1940: 0,
       },
     });
     void kOf(cls);
