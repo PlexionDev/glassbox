@@ -26,7 +26,7 @@ DEMO_STATES = {"42": "PA", "33": "NH", "44": "RI"}
 # Reference ("sibling") places for scenarios, needed offline too:
 # California (state) for ADUs; Multnomah County, Oregon (Portland) for missing middle.
 REF_STATE_FIPS = ("06", "41")
-REF_COUNTY_GEOIDS = ("41051",)
+REF_COUNTY_GEOIDS = ("41051", "24031")  # Portland (missing middle), Montgomery County MD (TOD market anchor, D-053)
 REF_FROM_YEAR = 2021
 VALIDATION_STATES = ("09", "24", "39", "36", "11", "49")
 CALIBRATION_STATES = ("06",)  # California counties: σ calibration (D-051)
@@ -134,7 +134,10 @@ def rail_stops() -> None:
                            for lo_lat, hi_lat, lo_lon, hi_lon in DEMO_BOXES.values())
     for f in sorted((RAW / "bts_ntm_rail_stops").glob("*.json")):
         d = json.loads(f.read_text())
-        d["features"] = [x for x in d.get("features", []) if inside(x["attributes"])]
+        if f.name == "ntm_light_rail_routes.json":  # keep route lines of agencies with stops in the demo boxes
+            d["features"] = [x for x in d.get("features", []) if x["attributes"]["ntd_id"] in {"30019", "30022"}]
+        else:
+            d["features"] = [x for x in d.get("features", []) if inside(x["attributes"])]
         write(OUT / "bts_ntm_rail_stops" / f.name, json.dumps(d, separators=(",", ":")))
 
 

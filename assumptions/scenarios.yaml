@@ -566,3 +566,39 @@ parameters:
       Auckland's five-year 3.3%.
     evidence: derived
     last_reviewed: 2026-10-15
+
+  - id: tod_anchor_pencil_share
+    label: Share of mid-rise projects that pencil in the strong-market anchor (Montgomery County, MD)
+    value: 0.5
+    distribution: { type: uniform, min: 0.35, max: 0.65 }
+    units: share of projects
+    source: Modeling judgment, informed by Montgomery Planning (2023)
+    citation: >-
+      Montgomery County Planning Department, Analysis of the Economic
+      Feasibility of Housing Development (2023): mid-rise rental needs about a
+      6.2% yield on cost and is near break-even at current rents and costs
+    rationale: >-
+      The upzoning evidence (Auckland) comes from a strong market where
+      mid-rise building is close to the margin. A county whose rents relative
+      to costs match the anchor keeps the full rate; weaker markets keep the
+      share of those projects that would still pencil there (D-053). Half
+      penciling is what "near the margin" means.
+    evidence: judgment
+    last_reviewed: 2026-10-15
+
+  - id: tod_exclude_tract_density_from
+    label: Station-area census tracts at or above this density are treated as already zoned for mid-rise
+    value: 16000
+    distribution: { type: fixed }
+    units: homes per square mile (tract average)
+    source: Modeling judgment
+    citation: —
+    rationale: >-
+      A five-story building covers its lot at roughly 60–120 homes per acre;
+      a tract averaging 16,000 homes per sq mile (25 per acre, streets and
+      parks included) is mostly rowhouses and apartments already, where zoning
+      generally allows comparable density, so an upzoning adds little. No
+      zoning layer for station areas exists nationally; 12,000, 20,000 and no
+      cutoff are shown as sensitivity runs.
+    evidence: judgment
+    last_reviewed: 2026-10-15

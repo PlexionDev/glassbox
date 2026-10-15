@@ -13,6 +13,7 @@ import {
   pencilAfterCostRatio,
   runAduBenchmark,
   runFeeBenchmark,
+  runTodBenchmark,
   type AssumptionFile,
   type CountyContext,
 } from "../../model/index.ts";
@@ -156,4 +157,14 @@ test("ADU current law (D-052): increment + current law alone = the full benchmar
   alone = all - inc;
   assert.ok(inc > 0 && alone > inc, "current law alone carries most of the benchmark output");
   assert.ok(run(1, 1).state.total.p50 > some.state.total.p50);
+});
+
+test("TOD market factor (D-053): 1 at the anchor, lower where rents are weaker or costs higher, never above 1", () => {
+  const run = (c: CountyContext) => runTodBenchmark({ counties: [c], stationAreaHomes: [10000], years, draws: D, params, anchor: { medianGrossRent: 2000, costScaler: 1 } });
+  const at = run(county({ medianGrossRent: 2000, costScaler: 1 }));
+  assert.ok(at.marketFactor[0]!.p10 > 0.999 && at.marketFactor[0]!.p90 <= 1);
+  const weak = run(county({ medianGrossRent: 1200, costScaler: 1 }));
+  assert.ok(weak.marketFactor[0]!.p50 < 1 && weak.state.total.p50 < at.state.total.p50);
+  assert.ok(run(county({ medianGrossRent: 2000, costScaler: 1.3 })).state.total.p50 < at.state.total.p50);
+  assert.ok(run(county({ medianGrossRent: 4000, costScaler: 1 })).marketFactor[0]!.p90 <= 1);
 });

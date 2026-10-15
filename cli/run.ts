@@ -62,6 +62,7 @@ const { values } = parseArgs({ options: { state: { type: "string", default: "42"
 const stateFips = values.state!.padStart(2, "0");
 const REFERENCE_FIPS = "06"; // California: sibling evidence for the ADU scenario
 const MM_REFERENCE_GEOID = "41051"; // Multnomah County, OR (Portland): sibling for missing middle
+const TOD_ANCHOR_GEOID = "24031"; // Montgomery County, MD: strong-market anchor for the TOD market factor (D-053)
 const SENSITIVITY_DRAWS = 1000; // tornado re-runs use fewer draws; same seed
 const COST_YEARS = 5; // recent years of permit valuations used for cost scalers
 const DATA = "data/processed";
@@ -231,6 +232,9 @@ async function main(): Promise<void> {
   const stateValuationAll = valuation(mine, lastYear, "total");
   const stateValuationMulti = valuation(mine, lastYear, "multi");
   const stateShareMulti = shareMulti(mine, lastYear);
+  const todAnchorAcs = acs.get(TOD_ANCHOR_GEOID);
+  const todAnchorValuation1 = valuation(permits.filter((r) => r.geoid === TOD_ANCHOR_GEOID), lastYear, "1");
+  if (!todAnchorAcs?.median_gross_rent_usd || !Number.isFinite(todAnchorValuation1)) throw new Error("Montgomery County, MD (TOD anchor) data missing — run `make data`");
   const mmRefRows = permits.filter((r) => r.geoid === MM_REFERENCE_GEOID);
   const mmRefAcs = acs.get(MM_REFERENCE_GEOID);
   const mmRefValuation1 = valuation(mmRefRows, lastYear, "1");
@@ -349,9 +353,14 @@ async function main(): Promise<void> {
   const tractRows = (await read<TractRow>("tract_housing", ["tract", "geoid", "state_fips", "lat", "lon", "land_sqmi", "housing_units"]))
     .filter((t) => t.state_fips === stateFips)
     .map((t) => ({ tract: t.tract, geoid: t.geoid, lat: t.lat, lon: t.lon, landSqmi: t.land_sqmi, housingUnits: t.housing_units ?? 0 }));
-  const railStops = (await read<{ lat: number; lon: number }>("rail_stops", ["lat", "lon"]));
-  const stationHomes = (radius: number) => {
-    const m = stationAreas(tractRows, railStops, radius);
+  // Major transit stops (D-053, California PRC 21064.3 style): rail and light-rail stations count;
+  // street-running trolley stops count only under the frequent-bus test, which needs schedule
+  // data not yet cleared — so they are left out of the central case and shown as a variant.
+  const allRailStops = await read<{ lat: number; lon: number; street_running: boolean }>("rail_stops", ["lat", "lon", "street_running"]);
+  const majorStops = allRailStops.filter((s) => !s.street_running);
+  const todMaxDensity = param(scen, "tod_exclude_tract_density_from").value;
+  const stationHomes = (radius: number, stops = majorStops, maxDensity = todMaxDensity) => {
+    const m = stationAreas(tractRows, stops, radius, maxDensity);
     return contexts.map((c) => m.get(c.geoid)?.housingUnits ?? 0);
   };
   const todRadius = v(bench, "tod_radius_miles");
@@ -378,6 +387,7 @@ async function main(): Promise<void> {
   const aduRef = { name: "California", medianGrossRent: refAcs.median_gross_rent_usd, roomShare: aduRefRoom };
   const mmRef = { name: "Portland (Multnomah County, OR)", medianGrossRent: mmRefAcs.median_gross_rent_usd, medianValue: mmRefAcs.median_value_usd, costScaler: mmRefValuation1 / refValuation1, roomShare: mmRefRoom };
   const years = baseline.years;
+  const todAnchor = { medianGrossRent: todAnchorAcs.median_gross_rent_usd, costScaler: todAnchorValuation1 / refValuation1 };
   // State ADU laws already in force (D-052): the ADU scenario then reports only the benchmark's increment.
   const aduLaw = (p: Draws): AduCurrentLaw | undefined => {
     const law = ADU_CURRENT_LAW[stateFips];
@@ -387,7 +397,7 @@ async function main(): Promise<void> {
     adu: () => runAduBenchmark({ counties: contexts, reference: aduRef, treasury10y, years, draws: D, params: p, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(p) }),
     middle: () => runMissingMiddleBenchmark({ counties: contexts, reference: mmRef, treasury10y, years, draws: D, params: p, minUnits: v(bench, "middle_min_units"), maxUnits: v(bench, "middle_max_units") }),
     parking: () => runParkingBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p }),
-    tod: (homes = todHomes) => runTodBenchmark({ counties: contexts, stationAreaHomes: homes, years, draws: D, params: p }),
+    tod: (homes = todHomes, market = true) => runTodBenchmark({ counties: contexts, stationAreaHomes: homes, years, draws: D, params: p, anchor: market ? todAnchor : undefined }),
     fees: () => runFeeBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p, feeBeforePerUnit: feeBefore, cutShare: cut }),
   });
   const main = scenarios(params, draws, baseline.countyYearDraws!);
@@ -497,10 +507,19 @@ async function main(): Promise<void> {
       { ...scenarioJson(parking), spaces_required_per_home: roundTo2(parking.spacesRequiredPerUnit), spaces_built_anyway_per_home: roundTo2(parking.spacesBuiltAnywayPerUnit) },
       {
         ...scenarioJson(tod),
-        major_transit_stop: "rail stop (light rail/trolley, subway, commuter rail), U.S. DOT/BTS National Transit Map (CC-BY 3.0 US)",
+        major_transit_stop: "California PRC 21064.3 style: rail (subway, commuter rail) and light-rail stations; street-running trolley stops and intersections of 15-minute bus routes qualify only by the frequency test, which awaits schedule data (excluded here). Stops: U.S. DOT/BTS National Transit Map (CC-BY 3.0 US)",
+        street_running_station_area_homes_excluded: Math.round(stationHomes(todRadius, allRailStops).reduce((a, b) => a + b, 0) - todHomes.reduce((a, b) => a + b, 0)),
         radius_miles: todRadius,
+        excluded_tracts_at_or_above_homes_per_sqmi: todMaxDensity,
         station_area_homes: Math.round(todHomes.reduce((a, b) => a + b, 0)),
-        radius_sensitivity: [0.25, 0.75].map((r) => ({ radius_miles: r, five_year_total_p50: Math.round(main.tod(stationHomes(r)).state.total.p50) })),
+        market_factor_anchor: "Montgomery County, MD (mid-rise share penciling there = tod_anchor_pencil_share)",
+        market_factor_by_county: contexts.map((c, i) => ({ geoid: c.geoid, name: c.name, factor: roundTo2(tod.marketFactor[i]!) })).filter((x, i) => todHomes[i]! > 0),
+        sensitivity: [
+          ...[0.25, 0.75].map((r) => ({ variant: `radius ${r} mi`, five_year_total_p50: Math.round(main.tod(stationHomes(r)).state.total.p50) })),
+          { variant: "street-running trolley stops counted as major stops (v1 definition)", five_year_total_p50: Math.round(main.tod(stationHomes(todRadius, allRailStops)).state.total.p50) },
+          ...[12000, 20000, Infinity].map((x) => ({ variant: Number.isFinite(x) ? `exclude tracts ≥ ${fmt(x)} homes/sq mi` : "no dense-tract exclusion", five_year_total_p50: Math.round(main.tod(stationHomes(todRadius, majorStops, x)).state.total.p50) })),
+          { variant: "no market-strength factor", five_year_total_p50: Math.round(main.tod(todHomes, false).state.total.p50) },
+        ],
       },
       { ...scenarioJson(fees), implied_output_response_per_1pct_cost_cut_central: Number(impliedResponse.toFixed(2)) },
     ],
@@ -526,7 +545,7 @@ async function main(): Promise<void> {
   console.log(`Parking benchmark (minimums removed for 2+ home buildings):`);
   console.log(`  about ${fmtRange(parking.state.total)} additional homes (${pct(parking.state.total)} of baseline);`);
   console.log(`  developers still build about ${parking.spacesBuiltAnywayPerUnit.p50.toFixed(1)} of ${parking.spacesRequiredPerUnit.p50.toFixed(1)} required spaces per home.`);
-  console.log(`TOD benchmark (higher density within ${todRadius} mi of rail stops; ${fmt(todHomes.reduce((a, b) => a + b, 0))} homes there today):`);
+  console.log(`TOD benchmark (higher density within ${todRadius} mi of major transit stops; ${fmt(todHomes.reduce((a, b) => a + b, 0))} homes there today outside already-dense tracts):`);
   console.log(`  about ${fmtRange(tod.state.total)} additional homes (${pct(tod.state.total)} of baseline).`);
   console.log(`Fee benchmark (fees cut from $${fmt(feeBefore)} to $${fmt(feeBefore * (1 - cut))} per home):`);
   console.log(`  about ${fmtRange(fees.state.total)} additional homes (${pct(fees.state.total)} of baseline);`);

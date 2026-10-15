@@ -192,9 +192,15 @@ sources:
     publisher: U.S. DOT Bureau of Transportation Statistics (NTAD), from GTFS submitted by NTD reporters
     adapter: adapters.national.bts_ntm_stops
     url: https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/NTAD_National_Transit_Map_Stops/FeatureServer/0
-    files: "ntm_rail_stops_NN.json — REST query pages of 2,000"
+    files: "ntm_rail_stops_NN.json — REST query pages of 2,000; ntm_light_rail_routes.json — route type 0 lines (NTM Routes layer, same terms)"
     fetch:
       pages: 8
+    # Light-rail/trolley routes that run in mixed street traffic with curbside stops (D-053):
+    # their stops count as major transit stops only under the frequent-bus test.
+    # SEPTA: city trolleys T1–T5 (subway-surface) and G1 (Girard); D1/D2 (Media/Sharon Hill) run
+    # largely on reserved track and stay stations. Pittsburgh's light rail (Red/Blue/Silver) stays stations.
+    street_running_routes:
+      "30019": [T1, T2, T3, T4, T5, G1]
     license: Creative Commons Attribution 3.0 United States (CC-BY-3.0 US); agency GTFS submitted to the NTD enters the public domain (FTA)
     license_status: conditional-documented
     conditions: >-
@@ -210,8 +216,10 @@ sources:
       funicular 7 excluded); one stop per agency per ~50 m to merge platforms.
     limitations: >-
       Locations and modes only — no service frequency, so frequent-bus "major
-      stops" (and Pittsburgh's busways) are not yet included; agencies that do
-      not report to the NTD are missing.
+      stops", street-running trolley stops that would pass the frequency test,
+      and Pittsburgh's busways are not yet included (D-053); street-running
+      routes are listed for the demo states only; agencies that do not report
+      to the NTD are missing.
 
   - id: census_tract_housing
     name: Census tracts — land area and internal point (Gazetteer) with housing units (ACS 5-year B25001)

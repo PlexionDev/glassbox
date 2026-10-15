@@ -11,6 +11,9 @@
  *         circles' area (π·radius² per nearby stop) over the tract's area,
  *         capped at 1. Dense small tracts near a station count fully; large
  *         suburban tracts count partly. An approximation, stated as such.
+ *         Tracts already at or above `maxDensity` homes per sq mi are left
+ *         out: their land is mostly zoned and built at mid-rise density
+ *         already, so an upzoning adds little there (D-053).
  */
 
 export interface Tract {
@@ -44,7 +47,7 @@ export function milesBetween(a: Stop, b: Stop): number {
   return 2 * EARTH_MI * Math.asin(Math.min(1, Math.sqrt(h)));
 }
 
-export function stationAreas(tracts: Tract[], stops: Stop[], radius: number): Map<string, StationArea> {
+export function stationAreas(tracts: Tract[], stops: Stop[], radius: number, maxDensity = Infinity): Map<string, StationArea> {
   const out = new Map<string, StationArea>();
   const circle = Math.PI * radius * radius;
   // Coarse grid on latitude/longitude (~0.05° cells) so each tract checks only nearby stops.
@@ -55,7 +58,7 @@ export function stationAreas(tracts: Tract[], stops: Stop[], radius: number): Ma
     (grid.get(k) ?? grid.set(k, []).get(k)!).push(s);
   }
   for (const t of tracts) {
-    if (!(t.landSqmi > 0)) continue;
+    if (!(t.landSqmi > 0) || t.housingUnits / t.landSqmi >= maxDensity) continue;
     const reach = radius + Math.sqrt(t.landSqmi / Math.PI);
     const span = Math.ceil(reach / (cell * 69 * Math.cos((t.lat * Math.PI) / 180)) + 1);
     const ci = Math.floor(t.lat / cell), cj = Math.floor(t.lon / cell);

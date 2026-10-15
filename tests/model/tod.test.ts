@@ -31,3 +31,12 @@ test("invariants: no stops ⇒ nothing; a bigger radius never covers less; never
   const big = stationAreas(tracts, stops, 0.75).get("C")!.housingUnits;
   assert.ok(big >= small && big <= 50 * 500);
 });
+
+test("D-053: tracts already at mid-rise density are left out", () => {
+  const tracts = [
+    { tract: "1", geoid: "C", lat: 40, lon: -75, landSqmi: 0.2, housingUnits: 4000 }, // 20,000 / sq mi
+    { tract: "2", geoid: "C", lat: 40.001, lon: -75, landSqmi: 0.2, housingUnits: 1000 }, // 5,000 / sq mi
+  ];
+  assert.equal(stationAreas(tracts, [{ lat: 40, lon: -75 }], 0.5, 16000).get("C")!.housingUnits, 1000);
+  assert.equal(stationAreas(tracts, [{ lat: 40, lon: -75 }], 0.5).get("C")!.housingUnits, 5000);
+});
