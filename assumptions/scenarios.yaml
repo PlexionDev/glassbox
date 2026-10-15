@@ -1,0 +1,212 @@
+# Parameters for the ADU and development-fee benchmark scenarios (Core model v1).
+# `evidence` says how each value is supported:
+#   sourced  — stated by the cited source
+#   derived  — our arithmetic on sourced figures (shown in the rationale)
+#   judgment — no public source found; always on the sensitivity panel
+# Research notes behind these values are summarized in docs/DECISIONS.md D-020.
+version: scenarios-v1
+parameters:
+  - id: adu_ca_mature_rate_per_1000
+    label: ADUs permitted per 1,000 single-family homes per year once California's reform matured
+    value: 3.2
+    distribution: { type: triangular, min: 3.0, mode: 3.2, max: 3.8 }
+    units: ADUs per 1,000 single-family detached homes per year
+    source: California HCD Annual Progress Report data (Table A2) and ADU Handbook (2026); ACS 2024 B25024
+    citation: >-
+      HCD, ADU Handbook update (March 2026), 30,354 ADUs permitted in 2024;
+      HCD APR Table A2 on data.ca.gov (2022–2025: 25,481–32,361 issued-in-year);
+      ACS 2024 1-year B25024, California 1-unit detached = 8,444,064
+    rationale: >-
+      Years 6–9 after California's 2017 statewide ADU laws: 3.0 (2022) to 3.8
+      (2025) per 1,000 single-family detached homes, 3.2 in 2023. This is the
+      sibling evidence the ADU scenario scales from. California's rate was
+      still rising, so the top of the range allows for further growth.
+    evidence: derived
+    last_reviewed: 2026-10-14
+
+  - id: adu_ramp_years
+    label: Years for ADU building to reach its mature pace
+    value: 4
+    distribution: { type: uniform, min: 2, max: 6 }
+    units: years
+    source: California HCD APR data; Seattle OPCD 2024 ADU Annual Report
+    citation: HCD APR Table A2 (data.ca.gov); City of Seattle OPCD, 2024 ADU Annual Report (Oct 2025), Exhibit 2
+    rationale: >-
+      California reached ~42% of its 2024 pace by year 3 and ~83% by year 6
+      (a linear ramp of about 6 years); Seattle roughly tripled within 2–3
+      years of its 2019 reform. The range spans both.
+    evidence: derived
+    last_reviewed: 2026-10-14
+
+  - id: adu_substitution_share
+    label: Share of these ADUs that would have been built under current law anyway
+    value: 0.05
+    distribution: { type: uniform, min: 0.04, max: 0.11 }
+    units: share
+    source: HCD (California 2016); Mercatus New Hampshire brief (pre-reform Los Angeles)
+    citation: >-
+      HCD ADU Handbook (2016: 1,336 ADUs ≈ 0.16 per 1,000 SF homes);
+      Hamilton & Houseal, Mercatus (2023): pre-2017 Los Angeles ≈ 0.34 per 1,000
+    rationale: >-
+      Before reform, ADUs were already permitted at 0.12–0.34 per 1,000
+      single-family homes a year (some towns allow them today) — 4–11% of the
+      mature 3.2. Those are already in the baseline, so they are subtracted.
+    evidence: derived
+    last_reviewed: 2026-10-14
+
+  - id: adu_all_in_cost_per_sqft_ca
+    label: All-in cost to build a detached ADU, per square foot (California reference)
+    value: 305
+    distribution: { type: triangular, min: 250, mode: 305, max: 330 }
+    units: USD per square foot (design, permits, labor, materials)
+    source: UC Berkeley CCI/Terner Center ADU survey (2021); City of Seattle OPCD 2022 ADU report; Portland owner data
+    citation: >-
+      CCI/Terner, Implementing the Backyard Revolution (Apr 2021): CA median
+      $250/sqft, Bay Area $329; Seattle OPCD 2022: median $230,000 for ~735 sqft
+      (~$313/sqft, derived); Portland detached 2016–19 ~$305/sqft (n=30)
+    rationale: >-
+      Owner-reported all-in costs from West Coast markets. Pennsylvania counties
+      are scaled from this by the ratio of their single-family permit valuation
+      per home to California's (Census BPS), a rough structure-cost proxy.
+      No Pennsylvania or Northeast ADU cost survey was found.
+    evidence: sourced
+    last_reviewed: 2026-10-14
+
+  - id: adu_rent_to_median_ratio
+    label: An ADU's rent relative to the county's median gross rent
+    value: 0.85
+    distribution: { type: uniform, min: 0.75, max: 1.0 }
+    units: ratio
+    source: Modeling judgment
+    citation: ACS B25064 (median gross rent covers all unit sizes)
+    rationale: >-
+      A 600 sq ft ADU is about a one-bedroom; the ACS median covers all sizes,
+      so an ADU likely rents somewhat below it. No ADU rent survey for
+      Pennsylvania was found. The same ratio applies to the California
+      reference, so it mostly cancels.
+    evidence: judgment
+    last_reviewed: 2026-10-14
+
+  - id: opex_vacancy_share
+    label: Vacancy and operating costs as a share of rent
+    value: 0.32
+    distribution: { type: uniform, min: 0.25, max: 0.40 }
+    units: share of gross rent
+    source: Modeling judgment
+    citation: —
+    rationale: >-
+      Property tax, insurance, maintenance and vacancy for a small rental.
+      Applied equally to the California reference, so it mostly cancels in
+      the ADU scenario.
+    evidence: judgment
+    last_reviewed: 2026-10-14
+
+  - id: risk_premium_small_builder
+    label: Return a small builder or homeowner needs above the 10-year Treasury
+    value: 0.035
+    distribution: { type: uniform, min: 0.03, max: 0.04 }
+    units: decimal per year (0.035 = 3.5 percentage points)
+    source: Modeling judgment informed by market reports (context only)
+    citation: >-
+      Small-multifamily cap rates ~158 bps over the 10-year Treasury (Q2 2026,
+      proprietary — context only) plus a customary 150–250 bps development
+      spread over cap rates (industry practice)
+    rationale: >-
+      No federal or peer-reviewed infill hurdle rate exists. Treasury + 3–4
+      points matches the market evidence. The 10-year Treasury itself comes from
+      the Fed's H.15 data (pipeline).
+    evidence: judgment
+    last_reviewed: 2026-10-14
+
+  - id: construction_rate_spread
+    label: Construction-loan rate above the 10-year Treasury
+    value: 0.03
+    distribution: { type: uniform, min: 0.02, max: 0.04 }
+    units: decimal per year
+    source: Modeling judgment
+    citation: No public federal construction-loan rate series exists (Fed E.2 discontinued 2017)
+    rationale: Interest during construction is a small share of ADU cost; the range is wide on purpose.
+    evidence: judgment
+    last_reviewed: 2026-10-14
+
+  - id: adu_construction_months
+    label: Months to build a detached ADU
+    value: 9
+    distribution: { type: uniform, min: 6, max: 12 }
+    units: months
+    source: Modeling judgment
+    citation: —
+    rationale: Sets interest during construction only; a minor cost.
+    evidence: judgment
+    last_reviewed: 2026-10-14
+
+  - id: yield_dispersion
+    label: How much project returns vary within a county (σ of log yield)
+    value: 0.35
+    distribution: { type: uniform, min: 0.25, max: 0.45 }
+    units: standard deviation of log(yield on cost)
+    source: Modeling judgment
+    citation: —
+    rationale: >-
+      Lots, owners and designs differ, so some projects pay and others do not
+      even in the same county. σ = 0.35 means the middle two-thirds of projects
+      have yields within about ±35% of the typical one. This sets how strongly
+      output responds to cost changes (the fee scenario) — a decisive
+      assumption shown on the sensitivity panel.
+    evidence: judgment
+    last_reviewed: 2026-10-14
+
+  - id: soft_cost_share
+    label: Soft costs (design, permits, insurance, overhead) as a share of construction cost
+    value: 0.215
+    distribution: { type: uniform, min: 0.20, max: 0.23 }
+    units: share of hard cost
+    source: BAE Urban Economics for the Portland Housing Bureau (2024)
+    citation: >-
+      Residential Development Cost Study (Jan 30, 2024): townhome soft $55,500 /
+      hard $277,500; 40-unit apartments $41,305 / $185,250; 64-unit $42,204 /
+      $184,336 → 20–23%
+    rationale: The only recent public prototype-level cost study found.
+    evidence: derived
+    last_reviewed: 2026-10-14
+
+  - id: land_share_of_cost
+    label: Land as a share of total development cost
+    value: 0.2
+    distribution: { type: uniform, min: 0.10, max: 0.30 }
+    units: share of total cost
+    source: Modeling judgment
+    citation: —
+    rationale: >-
+      Used only to size the fee cut relative to total cost (a larger land share
+      makes the $25,000 cut a smaller share of cost). Varies widely by county;
+      a county land-value source is planned.
+    evidence: judgment
+    last_reviewed: 2026-10-14
+
+  - id: share_penciling_now
+    label: Share of potential projects that pencil under current costs
+    value: 0.45
+    distribution: { type: uniform, min: 0.30, max: 0.60 }
+    units: share
+    source: Modeling judgment
+    citation: —
+    rationale: >-
+      Sets where today's market sits on the curve of project returns. Together
+      with σ it determines how much a cost cut raises production. The output
+      response this implies (percent more homes per percent cost cut) is
+      reported with every run so it can be compared with published estimates;
+      it is on the sensitivity panel.
+    evidence: judgment
+    last_reviewed: 2026-10-14
+
+  - id: fee_response_ramp_years
+    label: Years for builders to respond fully to a fee cut
+    value: 2
+    distribution: { type: uniform, min: 1, max: 3 }
+    units: years
+    source: Modeling judgment
+    citation: —
+    rationale: Projects already in design or permitting take a year or two to reflect lower fees.
+    evidence: judgment
+    last_reviewed: 2026-10-14

@@ -92,6 +92,8 @@ export interface BaselineResult {
   stateTotalDraws: Float64Array;
   /** Per-county five-year totals by draw; only when `keepCountyDraws` is set (tests, audits). */
   countyTotalDraws?: Float64Array[];
+  /** Per-county, per-reported-year draws ([county][year][draw]); for scenarios that scale the baseline. */
+  countyYearDraws?: Float64Array[][];
 }
 
 export interface PermitRecord {
@@ -164,7 +166,7 @@ export function validateInput(input: BaselineInput, s: BaselineSettings): void {
 export function runBaseline(
   input: BaselineInput,
   s: BaselineSettings,
-  opts: { keepCountyDraws?: boolean } = {},
+  opts: { keepCountyDraws?: boolean; keepCountyYearDraws?: boolean } = {},
 ): BaselineResult {
   validateInput(input, s);
   const H = s.horizonYears;
@@ -189,6 +191,7 @@ export function runBaseline(
 
   const stateYear = Array.from({ length: H }, () => new Float64Array(D));
   const countyTotalDraws: Float64Array[] = [];
+  const countyYearDraws: Float64Array[][] = [];
   const counties: CountyBaseline[] = [];
   let stateRecent = 0;
 
@@ -227,6 +230,7 @@ export function runBaseline(
     }
     counties.push({ geoid: c.geoid, name: c.name, recentAnnualMean, trendLog, byYear: yearDraws.map(range), total: range(total) });
     if (opts.keepCountyDraws) countyTotalDraws.push(total);
+    if (opts.keepCountyYearDraws) countyYearDraws.push(yearDraws);
   }
 
   const stateTotalDraws = new Float64Array(D);
@@ -241,6 +245,7 @@ export function runBaseline(
     state: { recentAnnualMean: stateRecent, byYear: stateYear.map(range), total: range(stateTotalDraws) },
     stateTotalDraws,
     ...(opts.keepCountyDraws ? { countyTotalDraws } : {}),
+    ...(opts.keepCountyYearDraws ? { countyYearDraws } : {}),
   };
 }
 

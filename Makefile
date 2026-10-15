@@ -27,7 +27,7 @@ test:
 	npm test --silent
 
 app:
-	node cli/baseline.ts
+	node cli/run.ts
 
 all: setup data test app
 

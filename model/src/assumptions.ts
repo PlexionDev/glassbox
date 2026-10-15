@@ -20,6 +20,13 @@ export interface Parameter {
   citation: string;
   rationale: string;
   last_reviewed: string;
+  /**
+   * How the value is supported: "sourced" (stated by the cited source),
+   * "derived" (our arithmetic on sourced figures), "judgment" (no public
+   * source found — always on the sensitivity panel), or "rule" (fixed by the
+   * challenge or a statute).
+   */
+  evidence?: "sourced" | "derived" | "judgment" | "rule";
 }
 
 export interface AssumptionFile {
@@ -47,6 +54,9 @@ export function validateAssumptions(file: unknown, name = "assumptions"): string
     if (p.id) {
       if (seen.has(p.id)) errors.push(`${where}: duplicate id`);
       seen.add(p.id);
+    }
+    if (p.evidence !== undefined && !["sourced", "derived", "judgment", "rule"].includes(p.evidence)) {
+      errors.push(`${where}: evidence must be sourced, derived, judgment or rule`);
     }
     errors.push(...validateDistribution(p.distribution, p.value, where));
   }
