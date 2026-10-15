@@ -55,16 +55,17 @@ def parse_centers(text: str) -> list[dict]:
 
 
 def _centers_text(source: dict) -> str:
-    """The query points, from a previous run's raw file or the committed sample; otherwise downloaded once."""
-    for base in (ROOT / "data/raw", ROOT / "data/sample"):
-        path = base / source["id"] / CENTERS_FILE
-        if path.exists():
-            return path.read_text(encoding="utf-8")
-    from pipeline.http import download  # the same polite downloader the pipeline uses
+    """The query points: the full national file, cached outside data/raw (offline fixture runs overwrite
+    data/raw with a trimmed copy). Offline (tests), the committed sample stands in."""
+    cache = ROOT / "data/cache" / source["id"] / CENTERS_FILE
+    if not cache.exists():
+        from pipeline.http import download  # the same polite downloader the pipeline uses
 
-    path = ROOT / "data/raw" / source["id"] / CENTERS_FILE
-    download(CENTERS_URL, path)
-    return path.read_text(encoding="utf-8")
+        try:
+            download(CENTERS_URL, cache)
+        except Exception:  # no network (tests, offline fixture runs): fixture counties only
+            return (ROOT / "data/sample" / source["id"] / CENTERS_FILE).read_text(encoding="utf-8")
+    return cache.read_text(encoding="utf-8")
 
 
 def _name(geoid: str) -> str:
@@ -75,7 +76,7 @@ def files(source: dict) -> list[tuple[str, str]]:
     out = [(CENTERS_URL, CENTERS_FILE)]
     for c in parse_centers(_centers_text(source)):
         q = urlencode({"latitude": f"{c['lat']:.6f}", "longitude": f"{c['lon']:.6f}", "riskCategory": "II",
-                       "siteClass": "Default", "title": "permit"})
+                       "siteClass": "Default", "title": "glassbox"})
         out.append((f"{SERVICE}?{q}", _name(c["geoid"])))
     return out
 
