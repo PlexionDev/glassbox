@@ -113,6 +113,23 @@
     "ratio": 0.874
    },
    "decision": "D-057 iteration 7: kept as a separate check; the model still estimates detached lots"
+  },
+  {
+   "family": "eligible_lots",
+   "change": "Model selection by the lowest hide-one-county MEAN ABSOLUTE error (replaces the one-standard-error rule on squared error; adopted on principle — a few extreme counties must not decide the model)",
+   "tuning_error_before": {
+    "lot_count_chosen": "constant",
+    "lot_count_loo_mae": 0.0814,
+    "lot_room_chosen": "log_density",
+    "lot_room_loo_mae": 0.0432
+   },
+   "tuning_error_after": {
+    "lot_count_chosen": "density_class (k rural 0.903 / suburban 0.959 / urban 0.901)",
+    "lot_count_loo_mae": 0.0783,
+    "lot_room_chosen": "log_density_pre1940",
+    "lot_room_loo_mae": 0.0403
+   },
+   "decision": "D-057 iteration 8 (Paul's decision): robust error metric for all model choices from now on"
   }
  ]
 }

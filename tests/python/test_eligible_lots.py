@@ -37,7 +37,10 @@ def test_full_error_distribution_is_reported():
 def test_assumption_file_matches_validation():
     v = json.loads(OUT.read_text())
     params = {p["id"]: p for p in yaml.safe_load(Path("assumptions/eligibility.yaml").read_text())["parameters"]}
-    assert abs(params["eligible_k"]["value"] - math.exp(v["lot_count"]["coefficients"][0])) < 5e-4
+    b, per_class = v["lot_count"]["coefficients"], v["lot_count"]["chosen"] == "density_class"
+    expected = {"rural": b[0], "suburban": b[0] + (b[1] if per_class else 0), "urban": b[0] + (b[2] if per_class else 0)}
+    for cls, logk in expected.items():
+        assert abs(params[f"eligible_k_{cls}"]["value"] - math.exp(logk)) < 5e-4
 
 
 def test_restricted_counts_are_not_stored():

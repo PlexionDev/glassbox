@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { densityClass, eligibleLots, range, roomShareCentral, zoningShare, type EligibilitySettings } from "../../model/index.ts";
 
 const s: EligibilitySettings = {
-  k: 0.935,
+  kByClass: { rural: 0.935, suburban: 0.935, urban: 0.935 },
   suburbanFrom: 75,
   urbanFrom: 750,
   lotErrorsByClass: { rural: [-0.1, -0.03, 0, 0.02, 0.09], suburban: [-0.05, 0, 0.03], urban: [-0.4, -0.35, 0.03, 0.05] },

@@ -284,7 +284,7 @@ async function main(): Promise<void> {
   const elig = file("eligibility");
   type ErrRow = { class: "rural" | "suburban" | "urban"; error: number };
   const validation = JSON.parse(readFileSync("validation/eligible_lots_validation.json", "utf8")) as {
-    lot_count: { coefficients: number[]; errors: ErrRow[] };
+    lot_count: { coefficients: number[]; errors: ErrRow[]; chosen: string };
     lot_room: { coefficients: number[]; errors: ErrRow[] };
   };
   const byClass = (errs: ErrRow[]) => ({
@@ -308,7 +308,7 @@ async function main(): Promise<void> {
   // Lot-room model: intercept, ln(density) and, when the chosen model has it, the pre-1940 share (else 0).
   const rc = [...validation.lot_room.coefficients, 0, 0].slice(0, 3);
   const eligSettings = {
-    k: v(elig, "eligible_k"),
+    kByClass: { rural: v(elig, "eligible_k_rural"), suburban: v(elig, "eligible_k_suburban"), urban: v(elig, "eligible_k_urban") },
     suburbanFrom: v(elig, "density_suburban_from"),
     urbanFrom: v(elig, "density_urban_from"),
     lotErrorsByClass: byClass(validation.lot_count.errors),
@@ -318,8 +318,11 @@ async function main(): Promise<void> {
     roomCoefficients: [rc[0]!, rc[1]!, rc[2]!] as [number, number, number],
     roomErrorsByClass: byClass(validation.lot_room.errors),
   };
-  if (Math.abs(eligSettings.k - Math.exp(validation.lot_count.coefficients[0]!)) > 5e-4) {
-    throw new Error("assumptions/eligibility.yaml eligible_k is out of step with the validation — run `make validate`");
+  // The validated lot-count model: one ratio ("constant") or one per density class ("density_class": b0, +suburban, +urban).
+  const b = validation.lot_count.coefficients, perClass = validation.lot_count.chosen === "density_class";
+  const kValidated = { rural: Math.exp(b[0]!), suburban: Math.exp(b[0]! + (perClass ? b[1]! : 0)), urban: Math.exp(b[0]! + (perClass ? b[2]! : 0)) };
+  if ((["rural", "suburban", "urban"] as const).some((c) => Math.abs(eligSettings.kByClass[c] - kValidated[c]) > 5e-4)) {
+    throw new Error("assumptions/eligibility.yaml eligible_k_* are out of step with the validation — run `make validate`");
   }
   const land = new Map((await read<LandRow>("county_land_area", ["geoid", "land_sqmi"])).map((r) => [r.geoid, r.land_sqmi]));
   const profile = (geoid: string, landSqmi: number) => {
@@ -469,7 +472,7 @@ async function main(): Promise<void> {
     function caAddOn(proto: HazardPrototype, d: number) { return caWeighted((h) => hazardAddOns(h, proto, p, d).total); }
   };
   const scenarios = (p: Draws, D: number, baseCY: Float64Array[][]) => (applyHazards(p, D), {
-    adu: () => runAduBenchmark({ counties: contexts, reference: aduRef, treasury10y, years, draws: D, params: p, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(p), calibration: aduCalibration }),
+    adu: () => runAduBenchmark({ counties: contexts, reference: aduRef, treasury10y, years, draws: D, params: p, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(p), calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS }),
     middle: () => runMissingMiddleBenchmark({ counties: contexts, reference: mmRef, treasury10y, years, draws: D, params: p, minUnits: v(bench, "middle_min_units"), maxUnits: v(bench, "middle_max_units") }),
     parking: () => runParkingBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p }),
     tod: (homes = todHomes, market = true) => runTodBenchmark({ counties: contexts, stationAreaHomes: homes, years, draws: D, params: p, anchor: market ? todAnchor : undefined }),
@@ -494,6 +497,13 @@ async function main(): Promise<void> {
     five_year_total_p50_at: Object.fromEntries(sigmaPins.map((v) => [`sigma_${v}`, Math.round(scenarios(pinned("yield_dispersion", v), draws, baseline.countyYearDraws!)[name]().state.total.p50)])),
   });
   const feeSigma = sigmaSensitivity("fees");
+  // Outside California the ADU result hinges on the transfer factor (D-051): rerun with it pinned.
+  const transferPins = [0.3, 0.65, 1.0];
+  const aduTransfer = stateFips === REFERENCE_FIPS ? undefined : {
+    assumption: "adu_transfer_factor_outside_ca: ADU uptake here relative to California's per-type levels",
+    why_decisive: "California's uptake reflects its strong ADU laws and market; tested elsewhere it ran 0.26–0.81 of California's (Oregon, New Hampshire)",
+    five_year_total_p50_at: Object.fromEntries(transferPins.map((v) => [`factor_${v}`, Math.round(scenarios(pinned("adu_transfer_factor_outside_ca", v), draws, baseline.countyYearDraws!).adu().state.total.p50)])),
+  };
   const parkingSigma = sigmaSensitivity("parking");
   // Show the math for hazards (D-055): central-value lines per county, plus the ranges the main draws used.
   applyHazards(params, draws);
@@ -616,7 +626,7 @@ async function main(): Promise<void> {
       counties: baseline.counties.map((c) => ({ geoid: c.geoid, name: c.name, recent_annual_mean: Math.round(c.recentAnnualMean), five_year_total: roundRange(c.total), by_year: c.byYear.map(roundRange) })),
     },
     scenarios: [
-      scenarioJson(adu),
+      { ...scenarioJson(adu), ...(aduTransfer ? { decisive_assumption: aduTransfer } : {}) },
       scenarioJson(middle),
       { ...scenarioJson(parking), decisive_assumption: parkingSigma, spaces_required_per_home: roundTo2(parking.spacesRequiredPerUnit), spaces_built_anyway_per_home: roundTo2(parking.spacesBuiltAnywayPerUnit) },
       {
@@ -667,6 +677,7 @@ async function main(): Promise<void> {
   console.log(`compared with ${fmt(baseline.state.recentAnnualMean)} a year recently.\n`);
   console.log(`ADU benchmark (one ≥${v(bench, "adu_min_size_sqft")} sq ft detached ADU per single-family lot, no parking):`);
   console.log(`  about ${fmtRange(adu.state.total)} additional homes over ${y0}–${y1} (${pct(adu.state.total)} of baseline).`);
+  if (aduTransfer) console.log(`  decisive assumption — transfer from California: ${transferPins.map((v) => `factor ${v} → ${fmt(aduTransfer.five_year_total_p50_at[`factor_${v}`]!)}`).join(", ")}`);
   console.log(`Missing-middle benchmark (${v(bench, "middle_min_units")}–${v(bench, "middle_max_units")} homes on single-family lots, ≤${v(bench, "middle_max_stories")} stories; current parking rules):`);
   console.log(`  about ${fmtRange(middle.state.total)} additional homes (${pct(middle.state.total)} of baseline).`);
   console.log(`Parking benchmark (minimums removed for 2+ home buildings):`);

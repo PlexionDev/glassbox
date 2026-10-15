@@ -309,6 +309,7 @@ sources:
     fetch:
       window_start: "2025-09-01"   # policies with policyEffectiveDate in [start, end): latest complete 12 months at data refresh 2026-09-09
       window_end: "2026-09-01"
+      retries: 10                  # OpenFEMA returns 503 under load; back off and retry
       pages:                       # default: demo states only (fast setup); clean() raises if a state's last page is full
         NH: 2
         PA: 6

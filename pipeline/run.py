@@ -55,8 +55,10 @@ def acquire(source: dict, adapter, raw_dir: Path, fixtures: bool) -> list[dict]:
                             "bytes": dest.stat().st_size, "sha256": sha256_of(dest)})
         else:
             print(f"  fetching {url}", flush=True)
-            timeout = int(source.get("fetch", {}).get("timeout_s", 120))  # slow server-side statistics (FEMA NFHL)
-            records.append(download(url, dest, post_json=body, timeout_s=timeout) | ({"request": body} if body else {}))
+            fetch = source.get("fetch", {})
+            timeout = int(fetch.get("timeout_s", 120))  # slow server-side statistics (FEMA NFHL)
+            retries = int(fetch.get("retries", 4))  # busy federal APIs (OpenFEMA 503s)
+            records.append(download(url, dest, post_json=body, timeout_s=timeout, retries=retries) | ({"request": body} if body else {}))
     if not records:
         raise FileNotFoundError(f"{source['id']}: no raw files acquired")
     return records

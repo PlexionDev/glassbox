@@ -193,6 +193,8 @@ export function runAduBenchmark(args: {
    * A_type = Σ permits / Σ (P_pencil × single-family homes) over that type's California counties.
    */
   calibration: AduCalibration[];
+  /** True outside California: uptake × the cross-state transfer factor (D-051). */
+  outsideCalibrationState?: boolean;
 }): ScenarioResult & { currentLawAlone?: Range; uptakeLevels: Record<string, Range> } {
   const { counties, reference, treasury10y, years, draws: D, params, currentLaw: law } = args;
   const proto = aduPrototype(args.minSqft);
@@ -215,6 +217,7 @@ export function runAduBenchmark(args: {
       { treasury10y: rate10y, riskPremium: premium[d]!, constructionRate: rate10y + cSpread[d]!, constructionMonths: months[d]!, yieldDispersion: sigma[d]! },
     ).pPencil;
 
+  const transfer = args.outsideCalibrationState ? get(params, "adu_transfer_factor_outside_ca") : undefined;
   // Uptake level per county type, per draw (D-057): California's observed permits over its penciling lots.
   const TYPES = ["rural", "suburban", "urban"] as const;
   const levels = Object.fromEntries(TYPES.map((t) => [t, new Float64Array(D)])) as Record<(typeof TYPES)[number], Float64Array>;
@@ -249,7 +252,7 @@ export function runAduBenchmark(args: {
         lawShare = parking * owner;
       }
       // Uptake among penciling lots: California's level for this county type (D-057).
-      let uptake = (c.densityClass ? levels[c.densityClass] : pooled)[d]!;
+      let uptake = (c.densityClass ? levels[c.densityClass] : pooled)[d]! * (transfer ? transfer[d]! : 1);
       if (uptake > 1) {
         uptake = 1;
         capped++;

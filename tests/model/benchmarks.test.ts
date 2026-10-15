@@ -188,3 +188,10 @@ test("ADU uptake by county type (D-057): each type uses its own California level
   assert.ok(run("urban").state.total.p50 > 5 * run("rural").state.total.p50);
   assert.ok(run("rural").uptakeLevels.rural!.p50 < run("rural").uptakeLevels.urban!.p50);
 });
+
+test("ADU transfer factor (D-051): applies only outside California and lowers uptake", () => {
+  const c = [county({ medianGrossRent: 2000, densityClass: "suburban" })];
+  const run = (outside: boolean) => runAduBenchmark({ counties: c, reference: ref, treasury10y: 0.043, years, draws: D, params, minSqft: 600, calibration, outsideCalibrationState: outside });
+  const inCa = run(false).state.total.p50, outside = run(true).state.total.p50;
+  assert.ok(outside < inCa && outside > 0.25 * inCa, `${outside} vs ${inCa}`);
+});

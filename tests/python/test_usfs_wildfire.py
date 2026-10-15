@@ -63,11 +63,12 @@ def test_wildfire_tiers():
 
 
 def test_clean_rejects_missing_or_bad_csv(tmp_path):
+    no_cache = {**SOURCE, "id": "usfs_wildfire_county_test_no_cache"}  # a local cache must not hide the error
     with pytest.raises(FileNotFoundError, match="adapters.national.usfs_wildfire"):
-        usfs_wildfire.clean(tmp_path, SOURCE)
+        usfs_wildfire.clean(tmp_path, no_cache)
     (tmp_path / "wildfire_county.csv").write_text("geoid,x\n42003,1\n")
     with pytest.raises(ValueError, match="columns"):
-        usfs_wildfire.clean(tmp_path, SOURCE)
+        usfs_wildfire.clean(tmp_path, no_cache)
 
 
 def test_zonal_statistics_reproduce_the_csv_row():

@@ -44,8 +44,8 @@ export interface EligibilityInput {
 }
 
 export interface EligibilitySettings {
-  /** Validated ratio of parcels to ACS detached homes in ordinary counties. */
-  k: number;
+  /** Validated ratio of parcels to ACS detached homes in ordinary counties, by density class (D-057). */
+  kByClass: Record<DensityClass, number>;
   /** Density-class boundaries, homes per sq mi: rural < suburban < urban. */
   suburbanFrom: number;
   urbanFrom: number;
@@ -97,7 +97,7 @@ export function eligibleLots(inp: EligibilityInput, s: EligibilitySettings, draw
   }
   const special = inp.attachedShare >= s.attachedDominantThreshold || inp.acsDetached / Math.max(inp.housingUnits, 1) < s.denseCoreSfdShare;
   if (inp.parcelCount !== undefined && inp.parcelCount >= 0) {
-    lots.fill(inp.parcelCount / s.k);
+    lots.fill(inp.parcelCount / s.kByClass[cls]);
     return { draws: lots, roomShare: room, confidence: special || cls === "urban" ? "medium" : "high", densityClass: cls, basis: "parcel count" };
   }
   if (special) {

@@ -190,15 +190,13 @@ def by_class(errs: list[dict], key: str) -> dict:
 LOT_Y = lambda p: p["log_ratio"]
 
 
-def one_se_choice(loo_errors: dict[str, list[float]]) -> str:
-    """One-standard-error rule (D-057, iteration 1): the simplest model (models are listed simplest
-    first) whose hide-one-county mean squared error is within one standard error of the best's."""
-    mse = {k: sum(x * x for x in es) / len(es) for k, es in loo_errors.items()}
-    best = min(mse, key=mse.get)
-    sq = [x * x for x in loo_errors[best]]
-    n = len(sq)
-    se = math.sqrt(sum((v - mse[best]) ** 2 for v in sq) / (n - 1) / n)
-    return next(k for k in loo_errors if mse[k] <= mse[best] + se)
+def robust_choice(loo_errors: dict[str, list[float]]) -> str:
+    """Model choice by the lowest hide-one-county MEAN ABSOLUTE error (D-057, adopted on principle):
+    a few extreme counties (e.g. New York City boroughs) cannot dominate the choice the way they do a
+    squared-error rule. Ties go to the simpler model (models are listed simplest first)."""
+    mae = {k: sum(abs(x) for x in es) / len(es) for k, es in loo_errors.items()}
+    best = min(mae.values())
+    return next(k for k in loo_errors if mae[k] <= best + 1e-12)
 
 
 def validate(data_dir: Path, final: bool = False) -> dict:
@@ -211,8 +209,8 @@ def validate(data_dir: Path, final: bool = False) -> dict:
     lot_err = lambda p, pred: p["log_ratio"] - pred
     lot_y = LOT_Y
     lot_loo = {name: [e["error"] for e in errors_for(train, f, lot_y, train, lot_err, True)] for name, f in LOT_MODELS.items()}
-    choice = {name: math.sqrt(sum(x * x for x in es) / len(es)) for name, es in lot_loo.items()}
-    best = one_se_choice(lot_loo)
+    choice = {name: sum(abs(x) for x in es) / len(es) for name, es in lot_loo.items()}
+    best = robust_choice(lot_loo)
     beta = ols([LOT_MODELS[best](q) for q in train], [lot_y(q) for q in train])
     lot_train = errors_for(train, LOT_MODELS[best], lot_y, train, lot_err, True)
     lot_state = errors_for(train, LOT_MODELS[best], lot_y, train, lot_err, True, hide_state=True)
@@ -227,8 +225,8 @@ def validate(data_dir: Path, final: bool = False) -> dict:
     room_y = lambda p: logit(p["room_share"])
     room_err = lambda p, pred: p["room_share"] - expit(pred)
     room_loo = {name: [e["error"] for e in errors_for(rtrain, f, room_y, rtrain, room_err, True)] for name, f in ROOM_MODELS.items()}
-    rchoice = {name: math.sqrt(sum(x * x for x in es) / len(es)) for name, es in room_loo.items()}
-    rbest = one_se_choice(room_loo)
+    rchoice = {name: sum(abs(x) for x in es) / len(es) for name, es in room_loo.items()}
+    rbest = robust_choice(room_loo)
     rbeta = ols([ROOM_MODELS[rbest](q) for q in rtrain], [room_y(q) for q in rtrain])
     room_train = errors_for(rtrain, ROOM_MODELS[rbest], room_y, rtrain, room_err, True)
     room_state = errors_for(rtrain, ROOM_MODELS[rbest], room_y, rtrain, room_err, True, hide_state=True)
@@ -252,7 +250,7 @@ def validate(data_dir: Path, final: bool = False) -> dict:
                    "by_class": {c: {s: sum(1 for p in ordinary if p["class"] == c and p["split"] == s) for s in ("train", "test")} for c, _, _ in DENSITY_CLASSES},
                    "by_state": {s: sum(1 for p in pts if p["state"] == s) for s in sorted({p["state"] for p in pts})}},
         "lot_count": {
-            "model_selection_loo_rmse_log": {k: round(v, 4) for k, v in choice.items()},
+            "model_selection_loo_mae_log": {k: round(v, 4) for k, v in choice.items()},
             "chosen": best,
             "coefficients": [round(b, 5) for b in beta],
             "features": best,
@@ -265,7 +263,7 @@ def validate(data_dir: Path, final: bool = False) -> dict:
         "lot_room": {
             "definition": "share of single-family detached lots of at least 0.115 acre (~5,000 sq ft)",
             "n_with_acreage": len(room_pts),
-            "model_selection_loo_rmse_share": {k: round(v, 4) for k, v in rchoice.items()},
+            "model_selection_loo_mae_share": {k: round(v, 4) for k, v in rchoice.items()},
             "chosen": rbest,
             "coefficients": [round(b, 5) for b in rbeta],
             "train_leave_one_out": by_class(room_train, "error"),
@@ -300,7 +298,7 @@ def main() -> int:
     print(f"Counties: {c['all']} ({c['train']} train, {c['test']} test, {c['special_cases']} special cases); by class {c['by_class']}")
     for part, unit in (("lot_count", "log ratio"), ("lot_room", "share points")):
         x = r[part]
-        print(f"\n{part}: chosen '{x['chosen']}' (leave-one-out rmse by model: {x['model_selection_loo_rmse_' + ('log' if part == 'lot_count' else 'share')]})")
+        print(f"\n{part}: chosen '{x['chosen']}' (hide-one-county mean absolute error by model: {x['model_selection_loo_mae_' + ('log' if part == 'lot_count' else 'share')]})")
         for split in ("train_leave_one_out", "train_hide_one_state", "test"):
             if not isinstance(x[split], dict):
                 continue
