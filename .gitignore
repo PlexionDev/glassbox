@@ -54,7 +54,7 @@ sbom.spdx.json
 # Language-specific — paste rules for your stack here
 # (Python, Node, Go, R, Rust, etc.)
 # ==============================================================================
-# --- PERMIT -------------------------------------------------------------------
+# --- Glassbox -------------------------------------------------------------------
 # Small test fixtures live in data/sample/ (RULES-GATE R4: each ≤ 1 MB).
 !data/sample/**
 # Python

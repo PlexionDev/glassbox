@@ -1,5 +1,5 @@
-# CLAUDE.md — PERMIT
-**PERMIT — Policy Evaluation and Residential Market Impact Tool.** A glass-box model of housing legislation: independent and open source. Developed by Plexion.
+# CLAUDE.md — Glassbox
+**Glassbox** (fuller form: Glassbox Housing). Tagline: *An open, glass-box model of housing legislation. Every number traceable.* Independent and open source. Developed by Plexion. (Renamed from its earlier working name on 2026-10-15, D-058; the old name must not reappear in copy — R19.)
 Read this file at the start of every session. **This file will become public when the repository is published — it contains technical guidance only.** Strategy, outreach and business notes live in a private folder outside the repo (`~/Projects/permit-private/`) and must never be copied into this repository.
 
 Challenge: Housing Data and Technology Innovation Challenge (sponsor Arnold Ventures; administrator The Turnout). Team "Plexion" (solo; Paul Martinez, Team Leader).
@@ -250,7 +250,7 @@ Use the private reference SOURCES-AND-LICENSES.md and DATA-RECON-MISSION.md. Sum
 - [ ] Paul's explicit go-ahead
 
 ## 18. COPY AND MESSAGING GUIDE (applies to UI text, docs, briefs, CLI output, slides, video)
-**Positioning:** PERMIT is *a glass-box model of housing legislation.* Every number can be opened, checked, changed and rerun.
+**Name and positioning:** Glassbox (Glassbox Housing where helpful) — *An open, glass-box model of housing legislation. Every number traceable.* Every number can be opened, checked, changed and rerun.
 **Use:** estimate · range · calculation · assumptions you can see and change · sources · traceable · reproducible · tested against real reforms.
 **Never use** in user-facing copy (Rules Gate R19 fails the build): "AI-powered", "algorithm", "engine", "black box", "proprietary", "predicts", "guarantees", "magic", "smart" (all word forms). Say *estimate* or *calculation*, not *predict*; *method*, not *algorithm/engine*; *commercial, closed-license*, not *proprietary* (when describing others' data). Third-party names quoted verbatim (a dataset's own title, an agency's name) are listed in `tools/rules/config.yaml` (`copy_allow_phrases`).
 **Every result ships with:**

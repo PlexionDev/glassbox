@@ -50,8 +50,8 @@ async function main(): Promise<void> {
   const land = new Map((await read<{ geoid: string; land_sqmi: number }>("county_land_area", ["geoid", "land_sqmi"])).map((r) => [r.geoid, r.land_sqmi]));
   // Lot room (D-046, validated model): ADUs need a lot with room, as in the scenario itself.
   const roomCoef = (JSON.parse(readFileSync("validation/eligible_lots_validation.json", "utf8")) as { lot_room: { coefficients: number[] } }).lot_room.coefficients as [number, number, number];
-  const USE_ROOM = process.env.PERMIT_SIGMA_EXPOSURE === "room"; // tested and rejected (D-057 uptake iteration 1)
-  const BY_CLASS = process.env.PERMIT_SIGMA_LEVEL === "class"; // uptake level per county type: tested (D-057 uptake iteration 2), not adopted pending review
+  const USE_ROOM = process.env.GLASSBOX_SIGMA_EXPOSURE === "room"; // tested and rejected (D-057 uptake iteration 1)
+  const BY_CLASS = process.env.GLASSBOX_SIGMA_LEVEL === "class"; // uptake level per county type: tested (D-057 uptake iteration 2), not adopted pending review
   const densityClass = (geoid: string) => {
     const a = acs.get(geoid)!, l = land.get(geoid) ?? 0;
     const d = a.housing_units && l > 0 ? a.housing_units / l : 0;

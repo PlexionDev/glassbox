@@ -10,7 +10,7 @@ parameters:
     value: 0.937
     distribution: { type: fixed }
     units: parcels per ACS home
-    source: PERMIT cross-validation (D-057) on 101 tuning counties in 8 states (PA, CT, MD, OH, NY, DC, UT, MA) with parcel counts; ~20% locked for the final test
+    source: Glassbox cross-validation (D-057) on 101 tuning counties in 8 states (PA, CT, MD, OH, NY, DC, UT, MA) with parcel counts; ~20% locked for the final test
     citation: validation/eligible_lots_validation.json (lot_count.coefficients → exp(b0))
     rationale: >-
       A constant ratio, chosen by the one-standard-error rule over models using
@@ -72,7 +72,7 @@ parameters:
     value: 0.5
     distribution: { type: uniform, min: 0.02, max: 1.0 }
     units: factor on ACS detached homes (relative to the ordinary ratio)
-    source: PERMIT validation (special cases)
+    source: Glassbox validation (special cases)
     citation: "validation/eligible_lots_validation.json: parcels ÷ ACS from 0.023 (Manhattan) to 0.947 (Baltimore city), ÷ k"
     rationale: Six special-case counties range from almost none to nearly the ordinary ratio, so the whole range is used and the result is labeled low confidence.
     evidence: derived

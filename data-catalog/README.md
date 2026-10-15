@@ -23,7 +23,7 @@ T1 = statewide scriptable parcels **and** zoning/land use with a usable license 
 
 ## Method (metadata only)
 - Checked 2026-10-14/15. **No dataset was downloaded and no record values were stored.** The only requests made were HEAD requests, ArcGIS layer metadata (`?f=json`), record counts (`returnCountOnly=true`), ArcGIS item / Socrata view / CKAN package metadata, license and terms pages, and robots.txt.
-- All requests went through one fetch helper. It identifies itself as `PERMIT-DataRecon/1.0 (housing challenge research)`, waits at least 1.1 s between requests to the same host, backs off on HTTP 429/5xx, and refuses row queries and file downloads. Total: about 2,100 requests.
+- All requests went through one fetch helper. It identified itself with the project's data-recon user agent (under the project's earlier name), waits at least 1.1 s between requests to the same host, backs off on HTTP 429/5xx, and refuses row queries and file downloads. Total: about 2,100 requests.
 - No logins, forms, tokens or CAPTCHAs were used. Sources behind them are recorded as blockers.
 - **robots.txt disclosure:** a few metadata requests were sent before the host's robots.txt had been read. The hosts were vginmaps.vdem.virginia.gov `/arcgis/` (3), data.ca.gov `/api/` (3), gisservice.mt.gov `/arcgis/` (~5), and the WPRDC and DVRPC CKAN `/api/` (~6). rigis.org also got one request less than its 60 s crawl-delay after its robots.txt. Probing of each host stopped once its robots.txt was read, and the pipeline must use the allowed paths (dataset pages, item downloads, or mirrors).
 - Parcel layers often contain owner names and mailing addresses. The catalog records only the **field names** (to be dropped on ingest, Rules Gate R5), never values.

@@ -1,5 +1,5 @@
 {
- "description": "Single-family parcel counts (and lot-size bins) used to validate PERMIT's eligible-lots and lot-room estimates (D-042, D-046). Counts only — count/statistics queries, no parcel records, geometry, owner or address fields. Queried 2026-10-15 (MA, NJ, VT added the same day; D-057).",
+ "description": "Single-family parcel counts (and lot-size bins) used to validate Glassbox's eligible-lots and lot-room estimates (D-042, D-046). Counts only — count/statistics queries, no parcel records, geometry, owner or address fields. Queried 2026-10-15 (MA, NJ, VT added the same day; D-057).",
  "lot_bins": "acres: lt_0115 < 0.115 (~5,000 sq ft) · b0115_025 · b025_1 · b1_10 · ge_10; `missing` = no usable acreage. Field per row in acreage_field (deeded, assessed or calculated).",
  "definitions": "single_family_detached: parcels holding a detached single-family home (state/local codes listed per row); single_unit_any: codes that do not separate detached from attached single-unit homes.",
  "rows": [

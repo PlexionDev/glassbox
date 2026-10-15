@@ -51,7 +51,7 @@ def _units(source: dict) -> list[tuple[str, str | None, int]]:
     """(state, county geoid or None, pages) for every request series."""
     f = source["fetch"]
     # Demo states by default; every state only when asked (`make data-flood-national`).
-    pages = f["pages_national"] if os.environ.get("PERMIT_NFIP_NATIONAL") == "1" and f.get("pages_national") else f["pages"]
+    pages = f["pages_national"] if os.environ.get("GLASSBOX_NFIP_NATIONAL") == "1" and f.get("pages_national") else f["pages"]
     out: list[tuple[str, str | None, int]] = []
     for st, n_pages in pages.items():
         counties = (f.get("counties") or {}).get(st)

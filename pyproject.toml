@@ -1,7 +1,7 @@
 [project]
-name = "permit"
+name = "glassbox"
 version = "0.1.0"
-description = "PERMIT — Policy Evaluation and Residential Market Impact Tool (data pipeline)"
+description = "Glassbox Housing (data pipeline)"
 license = "Apache-2.0"
 requires-python = ">=3.13"
 dependencies = [

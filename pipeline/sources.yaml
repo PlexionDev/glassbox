@@ -138,7 +138,7 @@ sources:
       than 12 months flagged `partial_year`. The keyless API v1 (≤ 10 years per
       request, 25 requests a day) is used because bls.gov's flat files reject
       generic automated clients; an optional contact email can be added to the
-      User-Agent via PERMIT_CONTACT_EMAIL.
+      User-Agent via GLASSBOX_CONTACT_EMAIL.
     limitations: >-
       Input prices only (materials, energy, services) — excludes labor and
       builder margins; use for changes over time, not cost levels. Series
@@ -312,7 +312,7 @@ sources:
       pages:                       # default: demo states only (fast setup); clean() raises if a state's last page is full
         NH: 2
         PA: 6
-      pages_national:              # `make data-flood-national` (PERMIT_NFIP_NATIONAL=1): all states, policy counts in the window × 1.15, +1
+      pages_national:              # `make data-flood-national` (GLASSBOX_NFIP_NATIONAL=1): all states, policy counts in the window × 1.15, +1
         AL: 5
         AK: 2
         AZ: 4
@@ -415,7 +415,7 @@ sources:
       government (including Treasury) makes no warranty, express or implied ...
       for the quality, accuracy, correctness, completeness, or usefulness of any
       of the Supporting Underlying Metrics". Treasury notes it "did not validate
-      the data in each ZIP Code presented". County figures are PERMIT's
+      the data in each ZIP Code presented". County figures are Glassbox's
       allocation of ZIP data, not Treasury figures.
     terms_url: https://home.treasury.gov/news/press-releases/jy2791
     version: "FIO Analyses of U.S. Homeowners Insurance Markets 2018-2022 (released 2025-01-16); 2022 rows; Census 2020 relationship file"

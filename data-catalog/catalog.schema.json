@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "permit/data-catalog/catalog.schema.json",
-  "title": "PERMIT data catalog row",
+  "title": "Glassbox data catalog row",
   "description": "One dataset found during the metadata-only data reconnaissance. Every value is a string; unknown values are empty strings. catalog.json is an array of these rows; coverage-matrix.json is an array of $defs.coverageRow.",
   "type": "object",
   "additionalProperties": false,
@@ -191,7 +191,7 @@
   },
   "$defs": {
     "coverageRow": {
-      "title": "PERMIT coverage-matrix row",
+      "title": "Glassbox coverage-matrix row",
       "description": "Best data tier per state and data type (T1 best … T4 national-only; R = restricted).",
       "type": "object",
       "additionalProperties": false,

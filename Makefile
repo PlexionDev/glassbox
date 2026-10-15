@@ -1,4 +1,4 @@
-# PERMIT command contract.
+# Glassbox command contract.
 #   make setup        install pinned Python (uv) and Node (npm ci) dependencies; install git hooks
 #   make data         the pipeline on the small offline extracts in data/sample/ (default; minutes, no network)
 #   make data-live    download every dataset from its authoritative source -> data/processed/ (demo states for NFIP)
@@ -17,7 +17,7 @@
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
-export PERMIT_CONTACT_EMAIL
+export GLASSBOX_CONTACT_EMAIL
 
 # Fixture mode by default: setup and tests reproduce in minutes; `make data-live` for live data.
 FIXTURES ?= 1
@@ -62,7 +62,7 @@ rules-check:
 	uv run --frozen python tools/rules_check.py
 
 data-flood-national:
-	PERMIT_NFIP_NATIONAL=1 uv run --frozen python -m pipeline.run --only openfema_nfip_policies
+	GLASSBOX_NFIP_NATIONAL=1 uv run --frozen python -m pipeline.run --only openfema_nfip_policies
 
 # FEMA asks that its data be deleted on request: this removes all of it at once.
 purge-fema:

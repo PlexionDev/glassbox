@@ -115,7 +115,7 @@ is_copy = rules_check.is_copy_file
 
 
 def test_r19_flags_banned_words_in_copy():
-    assert v19("README.md", "PERMIT predicts how many homes")
+    assert v19("README.md", "Glassbox predicts how many homes")
     assert v19("docs/MODEL_AND_ASSUMPTIONS.md", "our AI-powered engine")
     assert len(v19("README.md", "a black box algorithm with magic and smart guarantees")) >= 5
     assert v19("README.md", "an estimate with a range, from a traceable calculation") == []
@@ -145,3 +145,11 @@ def test_r5_reads_pdf_fixtures(monkeypatch):
     monkeypatch.setattr(rules_check, "file_bytes", lambda p: pdf.read_bytes())
     text = rules_check.pdf_text("data/sample/x/y.pdf")
     assert "Philadelphia" in text and "@" not in text
+
+
+def test_r19_flags_former_product_name_but_not_building_permits():
+    v19 = rules_check.r19_copy_violations
+    old = "PER" + "MIT"
+    assert v19("README.md", f"{old} estimates homes")
+    assert v19("README.md", "Policy Evaluation and Residential " + "Market Impact Tool")
+    assert v19("README.md", "Census building permits; field PERMIT_ID; Building Permits Survey") == []

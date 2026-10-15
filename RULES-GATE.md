@@ -1,4 +1,4 @@
-# RULES-GATE.md — PERMIT
+# RULES-GATE.md — Glassbox
 **Start here. Read with `CLAUDE.md` at the beginning of every session.** Public-safe (technical only). Supersedes the setup steps in KICKOFF.md.
 **Prime directive: nothing gets committed, merged, run against outside services, or published unless it passes the Rules Gate below. Any doubt = stop and ask Paul.**
 
@@ -49,7 +49,7 @@ Every change must pass **all applicable checks** before commit/merge. Implement 
 | R16 | **Document limits**: Model & Assumptions Overview ≤ 25 single-spaced pages; Policy Scenario Comparison ≤ 4 pages; slide deck ≤ 30 slides (PDF) | Deliverable limits | page/slide count on exported PDFs |
 | R17 | **No network calls** from `/model` or tests | Reproducibility | test runner with network disabled |
 | R18 | **No secrets needed**: app and pipeline run without any API key (keys optional, from env, never required) | Secrets gate | CI runs with empty env |
-| R19 | **Copy guide**: no banned words ("AI-powered", "algorithm", "engine", "black box", "proprietary", "predicts", "guarantees", "magic", "smart") in user-facing copy — docs, assumptions, data catalog, CLI output, model headers, app | Transparency & positioning (CLAUDE.md §18) | word-form regex over copy files; verbatim third-party names allow-listed |
+| R19 | **Copy guide**: no banned words ("AI-powered", "algorithm", "engine", "black box", "proprietary", "predicts", "guarantees", "magic", "smart") in user-facing copy — docs, assumptions, data catalog, CLI output, model headers, app; and not the former product name (its acronym and long form, case-sensitive patterns in tools/rules/config.yaml; D-058) | Transparency & positioning (CLAUDE.md §18) | word-form regex over copy files; verbatim third-party names allow-listed |
 
 ### 4b. Manual checks (state them in every PR description)
 | ID | Check | Rule |

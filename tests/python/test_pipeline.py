@@ -49,10 +49,10 @@ def test_every_source_has_an_adapter_with_the_interface():
 
 def test_contact_email_is_optional(monkeypatch):
     from pipeline.http import USER_AGENT, user_agent
-    monkeypatch.delenv("PERMIT_CONTACT_EMAIL", raising=False)
+    monkeypatch.delenv("GLASSBOX_CONTACT_EMAIL", raising=False)
     assert user_agent() == USER_AGENT
     at = "@"  # built at runtime: no literal address in the repo (R5)
-    monkeypatch.setenv("PERMIT_CONTACT_EMAIL", f"someone{at}example.org")
+    monkeypatch.setenv("GLASSBOX_CONTACT_EMAIL", f"someone{at}example.org")
     assert user_agent().endswith(f"; someone{at}example.org)")
 
 

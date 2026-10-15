@@ -8,7 +8,7 @@
 # Use this "advanced" workflow only if you need to customize the scan. Set the
 # `language` matrix to your language(s).
 #
-# PERMIT: the repository stays private until publication, and code scanning
+# Glassbox: the repository stays private until publication, and code scanning
 # results cannot be uploaded to a private repo on the free plan. The analysis
 # still runs on every push; the upload is skipped while the repo is private and
 # switches on automatically once it is public (docs/DECISIONS.md D-004).

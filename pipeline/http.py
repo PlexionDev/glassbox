@@ -5,7 +5,7 @@ Why:    Every source is fetched from its authoritative URL (Rules Gate R7);
         checksums let anyone confirm they got the same bytes (provenance).
 Method: identifies itself, waits >= 1 s between requests to the same host,
         retries 429/5xx with back-off. Standard library only; no API keys.
-        If PERMIT_CONTACT_EMAIL is set (e.g. in a local .env), it is added to
+        If GLASSBOX_CONTACT_EMAIL is set (e.g. in a local .env), it is added to
         the User-Agent, as some publishers ask; it is optional and never
         hard-coded. POST with a JSON body is supported for keyless APIs.
 """
@@ -22,11 +22,11 @@ import urllib.request
 from pathlib import Path
 from urllib.parse import urlparse
 
-USER_AGENT = "PERMIT-pipeline/0.1 (open-source housing policy model; +https://github.com/PlexionDev/permit)"
+USER_AGENT = "Glassbox-pipeline/0.1 (open-source housing policy model; +https://github.com/PlexionDev/glassbox)"
 
 
 def user_agent() -> str:
-    contact = os.environ.get("PERMIT_CONTACT_EMAIL", "").strip()
+    contact = os.environ.get("GLASSBOX_CONTACT_EMAIL", "").strip()
     return f"{USER_AGENT[:-1]}; {contact})" if contact else USER_AGENT
 
 

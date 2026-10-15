@@ -513,6 +513,7 @@ def r13_strategy(files: list[str]) -> Result:
 # --------------------------------------------------------------------------- R19
 
 BANNED_COPY = [re.compile(p, re.IGNORECASE) for p in CONFIG["banned_copy_patterns"]]
+FORMER_NAME = [re.compile(p) for p in CONFIG.get("banned_copy_case_sensitive", [])]
 
 
 def is_copy_file(path: str) -> bool:
@@ -533,6 +534,10 @@ def r19_copy_violations(path: str, text: str) -> list[str]:
         for m in rx.finditer(text):
             line = text.count("\n", 0, m.start()) + 1
             out.append(f"{path}:{line}: '{m.group(0)}' — use estimate / range / calculation / sources / traceable instead")
+    for rx in FORMER_NAME:
+        for m in rx.finditer(text):
+            line = text.count("\n", 0, m.start()) + 1
+            out.append(f"{path}:{line}: '{m.group(0)}' — former product name; use Glassbox (D-058)")
     return out
 
 

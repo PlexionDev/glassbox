@@ -1,7 +1,7 @@
 """Census Building Permits Survey (BPS) — county annual files.
 
 What:   Housing units authorized by building permits, by county and year.
-Why:    PERMIT's outcome measure (CLAUDE.md §4.1) and the history the
+Why:    Glassbox's outcome measure (CLAUDE.md §4.1) and the history the
         baseline forecast is fitted to.
 Input:  co{YYYY}a.txt — comma-separated, two header rows then a blank row;
         per county: buildings / units / value for 1, 2, 3–4 and 5+ unit
