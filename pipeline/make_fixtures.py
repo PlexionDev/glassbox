@@ -54,10 +54,11 @@ def acs() -> None:
     # Counties in the eligible-lots truth set (CT, MD, OH, NY, DC, UT) are validation counties.
     prefixes = (*(f"0400000US{s}|" for s in DEMO_STATES), *(f"0500000US{s}" for s in (*DEMO_STATES, *VALIDATION_STATES, *CALIBRATION_STATES)),
                 *(f"0400000US{s}|" for s in REF_STATE_FIPS), *(f"0500000US{g}|" for g in REF_COUNTY_GEOIDS))
-    for f in sorted((RAW / "census_acs5_county").glob("*.dat")):
-        with f.open(encoding="utf-8") as src:
-            keep = [src.readline()] + [ln for ln in src if ln.startswith(prefixes)]
-        write(OUT / "census_acs5_county" / f.name, "".join(keep))
+    for source_id in ("census_acs5_county", "census_acs5_county_2021"):  # 2021: earlier vintage for vacancy change (D-061)
+        for f in sorted((RAW / source_id).glob("*.dat")):
+            with f.open(encoding="utf-8") as src:
+                keep = [src.readline()] + [ln for ln in src if ln.startswith(prefixes)]
+            write(OUT / source_id / f.name, "".join(keep))
 
 
 def fhfa() -> None:
