@@ -54,3 +54,11 @@ def test_contact_email_is_optional(monkeypatch):
     at = "@"  # built at runtime: no literal address in the repo (R5)
     monkeypatch.setenv("PERMIT_CONTACT_EMAIL", f"someone{at}example.org")
     assert user_agent().endswith(f"; someone{at}example.org)")
+
+
+def test_partial_run_keeps_other_sources_in_provenance(tmp_path):
+    run(tmp_path, fixtures=True)
+    prov = run(tmp_path, fixtures=True, only={"fed_h15_treasury"})
+    saved = json.loads((tmp_path / "processed/provenance.json").read_text())
+    assert {s["id"] for s in saved["sources"]} == {s["id"] for s in load_sources()}
+    assert prov["sources"] == saved["sources"]  # the returned record is the merged one

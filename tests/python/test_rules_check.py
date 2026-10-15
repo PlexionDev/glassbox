@@ -107,3 +107,22 @@ def test_r12_other_code_and_prose():
     assert v12("cli/run.ts", f"fetch('https://{TN}')")  # other code: still forbidden
     assert v12("docs/DECISIONS.md", f"we do not use the {NZA}") == []  # prose outside forbidden places
     assert v12("tools/rules/config.yaml", NZA) == []  # the rule's own denylist
+
+
+# --- R19: copy guide -----------------------------------------------------------
+v19 = rules_check.r19_copy_violations
+is_copy = rules_check.is_copy_file
+
+
+def test_r19_flags_banned_words_in_copy():
+    assert v19("README.md", "PERMIT predicts how many homes")
+    assert v19("docs/MODEL_AND_ASSUMPTIONS.md", "our AI-powered engine")
+    assert len(v19("README.md", "a black box algorithm with magic and smart guarantees")) >= 5
+    assert v19("README.md", "an estimate with a range, from a traceable calculation") == []
+
+
+def test_r19_scope_exemptions_and_verbatim_names():
+    assert is_copy("README.md") and is_copy("assumptions/scenarios.yaml") and is_copy("cli/run.ts") and is_copy("app/page.tsx")
+    assert not is_copy("CLAUDE.md") and not is_copy("SUBMISSION_CHECKLIST.md") and not is_copy("package.json")
+    assert v19("data-catalog/catalog.md", "dataset 'Predicted statewide zoning' (NC State)") == []
+    assert v19("data-catalog/catalog.md", "this model predicts zoning")

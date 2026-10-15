@@ -1,6 +1,6 @@
 # PERMIT — Policy Evaluation and Residential Market Impact Tool
 
-An independent, open-source model of state housing legislation. PERMIT estimates how many homes a reform is likely to add over five years — as a range with odds, never a single number — explains why, states what it cannot tell you, and checks its method against reforms that already happened. Pennsylvania is the showcase state; the method runs for any state on national data.
+**A glass-box model of housing legislation.** PERMIT estimates how many homes a reform is likely to add over five years — as a range with odds, never a single number — shows the calculation behind every number, lets you see and change every assumption, and is being tested against reforms that already happened. Independent and open source; every result is traceable to its sources and reproducible with one command. Pennsylvania is the showcase state; the method runs for any state on national data.
 
 > **Status: Phase 2 (Core model) of 8.** The data pipeline (five federal sources), a Pennsylvania baseline forecast with ranges, four benchmark scenarios (ADUs, missing middle, parking, development fees) with a sensitivity panel are in place for Pennsylvania and Rhode Island; the baseline includes mean reversion and interest-rate and cost conditions. The remaining scenarios, the validation harness and the interactive app follow — see the phased plan in [CLAUDE.md](CLAUDE.md) §8.
 

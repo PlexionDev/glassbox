@@ -92,7 +92,16 @@ def run(data_dir: Path, fixtures: bool, only: set[str] | None = None) -> dict:
             "columns": table.columns,
             "output_sha256": sha256_of(out),
         })
-    (out_dir / "provenance.json").write_text(json.dumps(provenance, indent=2) + "\n")
+    prov_path = out_dir / "provenance.json"
+    if only and prov_path.exists():
+        # A partial run (--only) updates its own sources and keeps the others'
+        # records, so provenance always describes every table on disk.
+        previous = json.loads(prov_path.read_text())
+        kept = [x for x in previous.get("sources", []) if x["id"] not in only]
+        provenance["sources"] = sorted(kept + provenance["sources"], key=lambda x: x["id"])
+        if previous.get("mode") != provenance["mode"]:
+            provenance["mode"] = "mixed"
+    prov_path.write_text(json.dumps(provenance, indent=2) + "\n")
     return provenance
 
 

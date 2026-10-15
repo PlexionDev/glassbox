@@ -5,7 +5,7 @@
  *         the distribution types allowed in assumptions/*.yaml.
  * Why:    Same seed ⇒ identical results (economic invariant, CLAUDE.md §4.6),
  *         in the browser and in Node, with no dependency.
- * Method: mulberry32 (Tommy Ettinger, public domain algorithm); inverse-CDF
+ * Method: mulberry32 (Tommy Ettinger, public-domain method); inverse-CDF
  *         sampling for triangular; Box–Muller for normal.
  */
 

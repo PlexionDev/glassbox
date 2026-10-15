@@ -97,5 +97,25 @@ strategy_patterns:
 # Files allowed to name these topics because they state the rule itself.
 strategy_exempt: ["CLAUDE.md", "RULES-GATE.md", "tools/rules/config.yaml"]
 
+# R19 — copy and messaging guide (CLAUDE.md §18). Words never used in
+# user-facing copy (case-insensitive; all word forms of the listed stems).
+banned_copy_patterns:
+  - '\bAI[- ]powered\b'
+  - '\balgorithm\w*'
+  - '\bengine\w*'
+  - '\bblack[- ]box\w*'
+  - '\bproprietary\b'
+  - '\bpredict\w*'
+  - '\bguarantee\w*'
+  - '\bmagic\w*'
+  - '\bsmart\w*'
+# Where user-facing copy lives: docs, assumptions (shown in the app), the data
+# catalog, CLI output, model module headers (shown in "Show the math"), the app.
+copy_scan_globs: ["*.md", "docs/**/*.md", "data-catalog/**/*.md", "data-catalog/*.json", "assumptions/*.yaml", "cli/**/*.ts", "model/**/*.ts", "app/**/*"]
+# Files that state the rule, and organizer template text we keep verbatim.
+copy_exempt: ["CLAUDE.md", "RULES-GATE.md", "SUBMISSION_CHECKLIST.md", "SECURITY.md", "docs/CHALLENGE_SPEC.md", "docs/REPO_SETUP_GUIDE.md", "docs/PRESENTATION_GUIDE.md", "data/DATA_SOURCES.md", "data/README.md", "tools/rules/config.yaml"]
+# Exact third-party names we must quote as published (dataset titles, agency names).
+copy_allow_phrases: ["Predicted statewide zoning", "DDOT/SMART", "SMART URL"]
+
 # Paths never scanned (generated / vendored).
 skip_dirs: [".git", "node_modules", ".venv", "data/raw", "data/processed", "outputs", ".pytest_cache", "dist", "build", "out"]

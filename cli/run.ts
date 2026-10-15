@@ -291,12 +291,33 @@ async function main(): Promise<void> {
 
   // The run ID covers the model code too, so a code change always yields a new ID.
   const runId = createHash("sha256").update(BASELINE_METHOD).update(stateFips).update(texts);
-  for (const f of readdirSync("model/src").filter((n) => n.endsWith(".ts")).sort()) runId.update(readFileSync(`model/src/${f}`));
+  const codeHash = createHash("sha256");
+  for (const f of readdirSync("model/src").filter((n) => n.endsWith(".ts")).sort()) {
+    const src = readFileSync(`model/src/${f}`);
+    runId.update(src);
+    codeHash.update(src);
+  }
+  // Reproduce: everything needed to rerun this exact result (CLAUDE.md §18).
+  const provenance = JSON.parse(readFileSync(`${DATA}/provenance.json`, "utf8")) as {
+    mode: string;
+    sources: { id: string; version: string; fetched_at: string; output_sha256: string }[];
+  };
+  const command = provenance.mode === "fixtures"
+    ? `make setup && make data FIXTURES=1 && node cli/run.ts --state ${stateFips}`
+    : `make setup && make data && node cli/run.ts --state ${stateFips}`;
   for (const t of TABLES) runId.update(readFileSync(`${DATA}/${t}.parquet`));
   const id = runId.digest("hex").slice(0, 12);
 
   const out = {
     run_id: id,
+    reproduce: {
+      command,
+      model_code_sha256: codeHash.digest("hex").slice(0, 16),
+      assumptions_versions: files.map((f) => f.version),
+      data_mode: provenance.mode,
+      data_versions: provenance.sources.map((s) => ({ source: s.id, version: s.version, fetched_at: s.fetched_at, table_sha256: s.output_sha256 })),
+      note: "Live downloads can change when publishers revise data; the table checksums show whether yours match.",
+    },
     method: { baseline: baseline.method, scenarios: scen.version },
     assumptions_versions: files.map((f) => f.version),
     state_fips: stateFips,
@@ -360,7 +381,8 @@ async function main(): Promise<void> {
   console.log(`  baseline: ${sensitivity.baseline.map((b) => `${b.assumption} ${fmt(b.p50)}`).join("; ")}`);
   console.log(`\nNapkin check: baseline median pace is ${napkin.ratio.toFixed(2)}× the recent pace — ${napkin.ok ? "within" : "OUTSIDE"} the 0.5–1.5× review band.`);
   if (flags.length) console.log(`Counties flagged for review: ${flags.map((f) => `${f.name} ${f.ratio.toFixed(2)}×`).join(", ")}`);
-  console.log(`Treasury 10-year used: ${rateRow.ust_10y_pct!.toFixed(2)}% (${rateRow.year} average). Full result: ${path}\n`);
+  console.log(`Treasury 10-year used: ${rateRow.ust_10y_pct!.toFixed(2)}% (${rateRow.year} average). Full result, assumptions and calculation inputs: ${path}`);
+  console.log(`Reproduce run ${id}: ${command}   (data: ${provenance.mode}; checksums in the JSON)\n`);
   if (!napkin.ok) process.exitCode = 2;
 }
 
