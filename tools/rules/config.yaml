@@ -69,6 +69,11 @@ restricted_patterns:
     why: "Google Maps / tiles are proprietary"
   - pattern: 'policyengine'
     why: "PolicyEngine is AGPL"
+# Where restricted sources may NEVER appear (any file type): the places that use data.
+restricted_forbidden_paths: ["pipeline/sources.yaml", "adapters/", "model/", "app/"]
+# The data catalog may name them only on rows marked as documented-but-unused.
+restricted_catalog_dir: "data-catalog/"
+restricted_allowed_status: "restricted_not_used"
 restricted_scan_extensions: [".sh", ".py", ".ts", ".tsx", ".js", ".mjs", ".cjs", ".json", ".yaml", ".yml", ".toml", ".lock"]
 
 # R13 — strategy content that must stay in ~/Projects/permit-private/.

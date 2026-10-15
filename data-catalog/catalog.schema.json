@@ -1,0 +1,284 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "permit/data-catalog/catalog.schema.json",
+  "title": "PERMIT data catalog row",
+  "description": "One dataset found during the metadata-only data reconnaissance. Every value is a string; unknown values are empty strings. catalog.json is an array of these rows; coverage-matrix.json is an array of $defs.coverageRow.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "state",
+    "geography_level",
+    "coverage",
+    "data_type",
+    "title",
+    "publisher",
+    "landing_url",
+    "access_url",
+    "access_method",
+    "format",
+    "crs",
+    "record_count",
+    "size_estimate",
+    "update_frequency",
+    "key_fields",
+    "has_pii",
+    "license",
+    "license_ok",
+    "status",
+    "scriptable",
+    "useful_for",
+    "tier_contribution",
+    "notes",
+    "checked_at",
+    "agent"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(US|[A-Z]{2})-[a-z_]+-[a-z0-9-]+$"
+    },
+    "state": {
+      "type": "string",
+      "pattern": "^(US|[A-Z]{2})$"
+    },
+    "geography_level": {
+      "enum": [
+        "national",
+        "statewide",
+        "region",
+        "county",
+        "municipal",
+        "metro",
+        "tract",
+        "point"
+      ]
+    },
+    "coverage": {
+      "type": "string",
+      "pattern": "^(full|partial|county-patchwork|none)(;.*)?$"
+    },
+    "data_type": {
+      "enum": [
+        "parcels",
+        "zoning",
+        "land_use",
+        "land_cover",
+        "building_footprints",
+        "permits",
+        "assessment",
+        "transit",
+        "housing_inventory",
+        "other"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "publisher": {
+      "type": "string",
+      "minLength": 1
+    },
+    "landing_url": {
+      "type": "string"
+    },
+    "access_url": {
+      "type": "string"
+    },
+    "access_method": {
+      "enum": [
+        "arcgis_rest",
+        "arcgis_hub",
+        "socrata",
+        "ckan",
+        "direct_download",
+        "ftp",
+        "wms_wfs",
+        "api",
+        "request_form",
+        "login_required",
+        "none"
+      ]
+    },
+    "format": {
+      "enum": [
+        "shapefile",
+        "file_gdb",
+        "geojson",
+        "geoparquet",
+        "csv",
+        "feature_service",
+        "tif",
+        "json",
+        "other",
+        ""
+      ]
+    },
+    "crs": {
+      "type": "string"
+    },
+    "record_count": {
+      "type": "string",
+      "pattern": "^([0-9]+)?$"
+    },
+    "size_estimate": {
+      "type": "string"
+    },
+    "update_frequency": {
+      "type": "string"
+    },
+    "key_fields": {
+      "type": "string"
+    },
+    "has_pii": {
+      "enum": [
+        "yes",
+        "no",
+        "unknown"
+      ]
+    },
+    "license": {
+      "type": "string"
+    },
+    "license_ok": {
+      "enum": [
+        "yes",
+        "restricted",
+        "unknown",
+        "no"
+      ]
+    },
+    "status": {
+      "enum": [
+        "usable",
+        "pending_terms",
+        "blocked",
+        "restricted_not_used"
+      ],
+      "description": "usable = open terms, scriptable; pending_terms = terms not yet read; blocked = login, purchase or request form; restricted_not_used = terms forbid our use — documented here so the ledger shows it, never used by the pipeline. Only restricted_not_used rows may name restricted sources (Rules Gate R12)."
+    },
+    "scriptable": {
+      "enum": [
+        "yes",
+        "no"
+      ]
+    },
+    "useful_for": {
+      "type": "string"
+    },
+    "tier_contribution": {
+      "enum": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "R",
+        "none"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    },
+    "checked_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}(T[0-9:.]+Z?)?$"
+    },
+    "agent": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "$defs": {
+    "coverageRow": {
+      "title": "PERMIT coverage-matrix row",
+      "description": "Best data tier per state and data type (T1 best … T4 national-only; R = restricted).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "name",
+        "official_list",
+        "parcels_tier",
+        "zoning_tier",
+        "land_use_tier",
+        "permits_local",
+        "transit_gtfs",
+        "overall_tier",
+        "tool_runs_at"
+      ],
+      "properties": {
+        "state": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "official_list": {
+          "enum": [
+            "yes",
+            "no"
+          ]
+        },
+        "parcels_tier": {
+          "enum": [
+            "T1",
+            "T2",
+            "T3",
+            "T4",
+            "R",
+            "none"
+          ]
+        },
+        "zoning_tier": {
+          "enum": [
+            "T1",
+            "T2",
+            "T3",
+            "T4",
+            "R",
+            "none"
+          ]
+        },
+        "land_use_tier": {
+          "enum": [
+            "T1",
+            "T2",
+            "T3",
+            "T4",
+            "R",
+            "none"
+          ]
+        },
+        "permits_local": {
+          "type": "string"
+        },
+        "transit_gtfs": {
+          "type": "string"
+        },
+        "overall_tier": {
+          "enum": [
+            "T1",
+            "T2",
+            "T3",
+            "T4",
+            "R",
+            "none"
+          ]
+        },
+        "tool_runs_at": {
+          "enum": [
+            "T1",
+            "T2",
+            "T3",
+            "T4",
+            "R",
+            "none"
+          ]
+        }
+      }
+    }
+  }
+}
