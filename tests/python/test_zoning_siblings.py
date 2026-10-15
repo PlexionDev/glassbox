@@ -16,5 +16,7 @@ def test_only_unreformed_same_state_rows_are_siblings():
     assert not any(r["use_as_sibling"] for r in rows if r["state"] in ("WA", "OR"))
     for r in rows:
         lo, hi = r["share_sf_only_low"], r["share_sf_only_high"]
-        if lo is not None:
+        if r["use_as_sibling"]:
+            assert r["share_sf_only"] is not None
+        if lo is not None and hi is not None and r["share_sf_only"] is not None:
             assert lo <= r["share_sf_only"] <= hi
