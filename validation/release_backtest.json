@@ -1,0 +1,68 @@
+{
+ "description": "Back-test of homes released by older owners: 2010 \u2192 2020 census (D-062).",
+ "cohorts": {
+  "55_64_to_65_74": {
+   "counties": 77,
+   "model_share_still_owning": {
+    "central": 0.817,
+    "range": [
+     0.776,
+     0.838
+    ]
+   },
+   "observed_share_median": 0.918,
+   "observed_p10_p90": [
+    0.875,
+    0.97
+   ],
+   "share_of_counties_within_model_range": 0.0,
+   "median_log_error_observed_vs_model": 0.117,
+   "statewide": {
+    "33": 0.93,
+    "42": 0.907
+   }
+  },
+  "65_74_to_75_84": {
+   "counties": 77,
+   "model_share_still_owning": {
+    "central": 0.682,
+    "range": [
+     0.598,
+     0.737
+    ]
+   },
+   "observed_share_median": 0.721,
+   "observed_p10_p90": [
+    0.667,
+    0.757
+   ],
+   "share_of_counties_within_model_range": 0.727,
+   "median_log_error_observed_vs_model": 0.056,
+   "statewide": {
+    "33": 0.74,
+    "42": 0.718
+   }
+  },
+  "75_plus_to_85_plus": {
+   "counties": 77,
+   "model_share_still_owning": {
+    "central": 0.376,
+    "range": [
+     0.287,
+     0.448
+    ]
+   },
+   "observed_share_median": 0.292,
+   "observed_p10_p90": [
+    0.262,
+    0.317
+   ],
+   "share_of_counties_within_model_range": 0.597,
+   "median_log_error_observed_vs_model": -0.252,
+   "statewide": {
+    "33": 0.307,
+    "42": 0.292
+   }
+  }
+ }
+}

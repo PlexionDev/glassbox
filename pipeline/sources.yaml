@@ -726,6 +726,40 @@ sources:
       ages. Age 100 is an open interval (qx = 1 by construction).
     credit: "Source: National Center for Health Statistics, National Vital Statistics System."
 
+  - id: census_decennial_tenure_age
+    name: Census decennial 2010 and 2020 — occupied housing units by tenure and age of householder (counties)
+    publisher: U.S. Census Bureau
+    adapter: adapters.national.census_decennial_tenure_age
+    table: decennial_tenure_by_age
+    url: https://www2.census.gov/census_2010/04-Summary_File_1/
+    files: "census_2010/04-Summary_File_1/{State}/{st}2010.sf1.zip; programs-surveys/decennial/2020/data/demographic-and-housing-characteristics-file/{State}/{st}2020.dhc.zip"
+    fetch:
+      states: [PA, NH]          # USPS abbreviations; any of the 50 states and DC
+      timeout_s: 600            # state zips are 45-500 MB
+      retries: 4
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "2010 Census Summary File 1 table H17; 2020 Census DHC table H13 (same table, renumbered)"
+    access_date: 2026-10-15
+    access_method: http_download
+    cleaning: >-
+      Reads the geographic header to find county records (summary level 050,
+      whole-county component), then cells 120-140 of 2010 segment 44 and
+      cells 103-123 of 2020 segment 2; checks total = owner + renter for every
+      county; reshapes to one row per county, year, tenure and age band.
+    limitations: >-
+      2020 DHC counts have differential-privacy noise added by the Census
+      Bureau, so small counties and small age bands are noisy; the
+      table is not held invariant. Age bands are the
+      Census bands, 15-24 through 85 and over. Connecticut: both files use
+      the eight legacy counties (planning regions replaced them in 2022
+      data), so they will not join to post-2022 Connecticut geographies
+      without a crosswalk. Alaska boroughs and census areas changed between
+      2010 and 2020 (e.g. Wade Hampton to Kusilvak, Valdez-Cordova split),
+      and Virginia's Bedford city rejoined Bedford County in 2013 (so 2010
+      has an extra independent city); crosswalk before comparing.
+
   - id: bls_qcew_county
     name: Quarterly Census of Employment and Wages — county annual averages, all industries
     publisher: U.S. Bureau of Labor Statistics

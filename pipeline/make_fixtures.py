@@ -341,6 +341,18 @@ def nchs_life_tables() -> None:
         print(f"{dest.relative_to(ROOT)}  {dest.stat().st_size:,} bytes")
 
 
+def census_decennial_tenure_age() -> None:
+    # Tidy county extract for PA and NH built by the adapter from the live zips (never commit the zips).
+    import importlib
+    import polars as pl
+    m = importlib.import_module("adapters.national.census_decennial_tenure_age")
+    raw = RAW / "census_decennial_tenure_age"
+    df = m.clean(raw, {"fetch": {"states": ["PA", "NH"]}})
+    out = OUT / "census_decennial_tenure_age" / m.EXTRACT
+    out.parent.mkdir(parents=True, exist_ok=True)
+    df.write_csv(out)
+
+
 def tracts() -> None:
     import zipfile
     src = RAW / "census_tract_housing"
@@ -361,5 +373,5 @@ def tracts() -> None:
 
 
 if __name__ == "__main__":
-    for step in (bps, acs, fhfa, h15, ntd, bls, gazetteer, qcew, rail_stops, tracts, hcd, county_shapes, pnnl_climate_zones, hud_zones, nri, nfip, fio_homeowners, fema_flood, usgs_seismic, usfs_wildfire, acs_households, pums_crosstab, popest_county, popproj_national, nchs_life_tables):
+    for step in (bps, acs, fhfa, h15, ntd, bls, gazetteer, qcew, rail_stops, tracts, hcd, county_shapes, pnnl_climate_zones, hud_zones, nri, nfip, fio_homeowners, fema_flood, usgs_seismic, usfs_wildfire, acs_households, pums_crosstab, popest_county, popproj_national, nchs_life_tables, census_decennial_tenure_age):
         step()

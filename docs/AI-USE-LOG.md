@@ -72,3 +72,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-15 | Claude Code / Claude Opus 5.5 | Value-gap validation: locked counties scored once (gap vs building), PA/NH binding-constraint labels vs permit rates, value-gap maps; D-061 | Maps rendered and checked |
 | 2026-10-15 | Claude Code / Claude Opus 5.5 | Bedroom-mismatch view (PUMS crosstab: room to spare, crowded, by tenure and householder age) in demographics output | NH reviewed |
 | 2026-10-15 | Claude Code / Claude Opus 5.5 | District pyramids (ACS B01001 by legislative district county parts, carried forward by county projected change; ZZZ placeholder excluded) | NH: 24 upper, 164 lower districts |
+| 2026-10-15 | Claude Code / Claude Opus 5.5 | 2010/2020 decennial tenure-by-age adapter (executor agent) integrated; release back-test (cohort retention vs model release rates); D-062 update | Back-test reviewed; layout checks pass |
