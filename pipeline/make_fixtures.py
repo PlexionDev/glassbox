@@ -29,6 +29,7 @@ REF_STATE_FIPS = ("06", "41")
 REF_COUNTY_GEOIDS = ("41051",)
 REF_FROM_YEAR = 2021
 VALIDATION_STATES = ("09", "24", "39", "36", "11", "49")
+CALIBRATION_STATES = ("06",)  # California counties: σ calibration (D-051)
 H15_FROM = "2000-01-01"
 
 
@@ -51,7 +52,7 @@ def bps() -> None:
 def acs() -> None:
     # Connecticut's county-equivalents (planning regions) are validation counties for eligible lots.
     # Counties in the eligible-lots truth set (CT, MD, OH, NY, DC, UT) are validation counties.
-    prefixes = (*(f"0400000US{s}|" for s in DEMO_STATES), *(f"0500000US{s}" for s in (*DEMO_STATES, *VALIDATION_STATES)),
+    prefixes = (*(f"0400000US{s}|" for s in DEMO_STATES), *(f"0500000US{s}" for s in (*DEMO_STATES, *VALIDATION_STATES, *CALIBRATION_STATES)),
                 *(f"0400000US{s}|" for s in REF_STATE_FIPS), *(f"0500000US{g}|" for g in REF_COUNTY_GEOIDS))
     for f in sorted((RAW / "census_acs5_county").glob("*.dat")):
         with f.open(encoding="utf-8") as src:
@@ -108,6 +109,12 @@ def qcew() -> None:
         write(OUT / "bls_qcew_county" / f.name, lines[0] + "".join(rows))
 
 
+def hcd() -> None:
+    # Already an aggregate (county × year): copied as returned.
+    for f in sorted((RAW / "hcd_apr_adu_county").glob("*.json")):
+        write(OUT / "hcd_apr_adu_county" / f.name, f.read_text(encoding="utf-8"))
+
+
 def gazetteer() -> None:
     # National and tiny (~140 KB zipped): copied as published.
     for f in sorted((RAW / "census_gazetteer_counties").glob("*.zip")):
@@ -151,5 +158,5 @@ def tracts() -> None:
 
 
 if __name__ == "__main__":
-    for step in (bps, acs, fhfa, h15, ntd, bls, gazetteer, qcew, rail_stops, tracts):
+    for step in (bps, acs, fhfa, h15, ntd, bls, gazetteer, qcew, rail_stops, tracts, hcd):
         step()

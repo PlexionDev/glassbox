@@ -1,0 +1,178 @@
+{
+ "method": "Poisson fit of California county ADU permits to A × P_pencil(σ) × single-family detached homes; σ grid 0.10–1.20; county bootstrap (D-051)",
+ "data_terms": "HCD APR (data.ca.gov): no restrictions on public use; written confirmation requested",
+ "split": {
+  "tuning_counties": [
+   "Alameda",
+   "Amador",
+   "Butte",
+   "Calaveras",
+   "Colusa",
+   "Contra Costa",
+   "Del Norte",
+   "El Dorado",
+   "Humboldt",
+   "Kings",
+   "Lassen",
+   "Los Angeles",
+   "Mariposa",
+   "Mono",
+   "Napa",
+   "Nevada",
+   "Placer",
+   "Plumas",
+   "Riverside",
+   "Sacramento",
+   "San Benito",
+   "San Diego",
+   "San Francisco",
+   "San Joaquin",
+   "San Mateo",
+   "Santa Barbara",
+   "Shasta",
+   "Sonoma",
+   "Sutter",
+   "Tehama",
+   "Trinity",
+   "Tulare",
+   "Tuolumne",
+   "Yolo"
+  ],
+  "tuning_years": [
+   2022,
+   2023
+  ],
+  "held_out_for_phase3": {
+   "counties_all_years": [
+    "Fresno",
+    "Glenn",
+    "Imperial",
+    "Inyo",
+    "Kern",
+    "Lake",
+    "Madera",
+    "Marin",
+    "Mendocino",
+    "Merced",
+    "Monterey",
+    "Orange",
+    "San Bernardino",
+    "San Luis Obispo",
+    "Santa Clara",
+    "Santa Cruz",
+    "Siskiyou",
+    "Solano",
+    "Stanislaus",
+    "Ventura",
+    "Yuba"
+   ],
+   "all_counties_years": [
+    2024,
+    2025
+   ]
+  },
+  "rule": "county in tuning set iff sha1(county name) mod 3 ≠ 0 — fixed in advance, not chosen by results"
+ },
+ "tuning_observations": 66,
+ "sigma": 0.57,
+ "sigma_bootstrap_p10": 0.36,
+ "sigma_bootstrap_p50": 0.61,
+ "sigma_bootstrap_p90": 1.2,
+ "bootstrap_share_at_grid_top": 0.214,
+ "sigma_bootstrap_p75": 1.04,
+ "profile": [
+  {
+   "sigma": 0.1,
+   "neg_log_likelihood": -266059.3
+  },
+  {
+   "sigma": 0.15,
+   "neg_log_likelihood": -281336.7
+  },
+  {
+   "sigma": 0.2,
+   "neg_log_likelihood": -286741.9
+  },
+  {
+   "sigma": 0.25,
+   "neg_log_likelihood": -289167.8
+  },
+  {
+   "sigma": 0.3,
+   "neg_log_likelihood": -290380.1
+  },
+  {
+   "sigma": 0.35,
+   "neg_log_likelihood": -291017.2
+  },
+  {
+   "sigma": 0.4,
+   "neg_log_likelihood": -291356.8
+  },
+  {
+   "sigma": 0.45,
+   "neg_log_likelihood": -291533.4
+  },
+  {
+   "sigma": 0.5,
+   "neg_log_likelihood": -291617.3
+  },
+  {
+   "sigma": 0.55,
+   "neg_log_likelihood": -291646.9
+  },
+  {
+   "sigma": 0.6,
+   "neg_log_likelihood": -291644.3
+  },
+  {
+   "sigma": 0.65,
+   "neg_log_likelihood": -291622.6
+  },
+  {
+   "sigma": 0.7,
+   "neg_log_likelihood": -291589.7
+  },
+  {
+   "sigma": 0.75,
+   "neg_log_likelihood": -291550.4
+  },
+  {
+   "sigma": 0.8,
+   "neg_log_likelihood": -291507.9
+  },
+  {
+   "sigma": 0.85,
+   "neg_log_likelihood": -291464.1
+  },
+  {
+   "sigma": 0.9,
+   "neg_log_likelihood": -291420.1
+  },
+  {
+   "sigma": 0.95,
+   "neg_log_likelihood": -291376.9
+  },
+  {
+   "sigma": 1,
+   "neg_log_likelihood": -291334.7
+  },
+  {
+   "sigma": 1.05,
+   "neg_log_likelihood": -291294
+  },
+  {
+   "sigma": 1.1,
+   "neg_log_likelihood": -291254.9
+  },
+  {
+   "sigma": 1.15,
+   "neg_log_likelihood": -291217.4
+  },
+  {
+   "sigma": 1.2,
+   "neg_log_likelihood": -291181.6
+  }
+ ],
+ "note": "Held-out counties and years were not used for fitting or scoring here; Phase 3 scores the method on them."
+}

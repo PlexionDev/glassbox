@@ -231,3 +231,28 @@ sources:
     limitations: >-
       Uses tract internal points, not shapes: a tract's homes near a station
       are approximated from its area and distance (D-050).
+
+  - id: hcd_apr_adu_county
+    name: California HCD Housing Element Annual Progress Reports — ADU permits by county and year (aggregates)
+    publisher: California Department of Housing and Community Development
+    adapter: adapters.national.hcd_apr_adu
+    url: https://data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year
+    files: "hcd_apr_adu_county_year.json — CKAN datastore_search_sql aggregate (Table A2)"
+    license: "No restrictions on public use (data.ca.gov); written confirmation requested"
+    license_status: conditional-documented
+    conditions: >-
+      data.ca.gov lists the dataset's license as "not specified" and its rights
+      as "No restrictions on public use"; used on that basis for aggregate
+      county-year counts only, with written confirmation requested from HCD
+      (D-051). No record-level data is requested or stored.
+    terms_url: https://data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year
+    version: "Report years 2018–2025 (resource last modified 2026-10-13)"
+    access_date: 2026-10-15
+    access_method: api_no_key
+    cleaning: >-
+      Sum of NO_BUILDING_PERMITS for UNIT_CAT = 'ADU' where the permit was
+      issued in the report year (avoids double counting carried-over
+      projects), grouped by county and year.
+    limitations: >-
+      Jurisdictions self-report and revise; 2016–2017 are on an older form and
+      not in this table.

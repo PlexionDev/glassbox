@@ -125,3 +125,13 @@ def test_qcew_county_jobs():
     alle = df.filter(pl.col("geoid") == "42003", pl.col("year") == 2024).row(0, named=True)
     assert 600_000 < alle["employment"] < 750_000  # Allegheny ≈ 671k jobs (2024)
     assert set(df["year"].unique()) >= {2019, 2024}
+
+
+def test_hcd_adu_aggregates_only():
+    from adapters.national import hcd_apr_adu
+    df = hcd_apr_adu.clean(SAMPLE / "hcd_apr_adu_county", SOURCES["hcd_apr_adu_county"])
+    assert df.columns == ["county_name", "year", "adu_permits"]  # no record-level fields
+    assert df["county_name"].n_unique() == 58
+    ca_2023 = df.filter(pl.col("year") == 2023)["adu_permits"].sum()
+    assert 20_000 < ca_2023 < 40_000
+    assert "GROUP BY" in hcd_apr_adu.SQL and "APN" not in hcd_apr_adu.SQL.upper()

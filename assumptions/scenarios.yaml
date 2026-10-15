@@ -161,19 +161,23 @@ parameters:
 
   - id: yield_dispersion
     label: How much project returns vary within a county (σ of log yield)
-    value: 0.35
-    distribution: { type: uniform, min: 0.25, max: 0.45 }
+    value: 0.57
+    distribution: { type: triangular, min: 0.35, mode: 0.57, max: 1.0 }
     units: standard deviation of log(yield on cost)
-    source: Modeling judgment
-    citation: —
+    source: Fitted to California county ADU permits, tuning split (validation/sigma_calibration.json)
+    citation: California HCD Annual Progress Reports via data.ca.gov; D-051
     rationale: >-
       Lots, owners and designs differ, so some projects pay and others do not
-      even in the same county. σ = 0.35 means the middle two-thirds of projects
-      have yields within about ±35% of the typical one. This sets how strongly
-      output responds to cost changes (the fee scenario) — a decisive
-      assumption shown on the sensitivity panel.
-    evidence: judgment
-    last_reviewed: 2026-10-14
+      even in the same county. Fitted to how ADU permit rates rise with the
+      share of ADUs that pencil across 34 California counties (2022–2023);
+      21 counties and 2024–2025 are held out for the Phase 3 test. Best fit
+      0.57; resampling counties puts the low end near 0.36, while the high end
+      is weakly pinned down (a fifth of resamples run to the top of the search
+      range), so the upper bound of 1.0 is judgment. Larger σ means output
+      responds less to cost changes (fees, parking) — shown on the
+      sensitivity panel.
+    evidence: derived
+    last_reviewed: 2026-10-15
 
   - id: soft_cost_share
     label: Soft costs (design, permits, insurance, overhead) as a share of construction cost
