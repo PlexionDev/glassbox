@@ -7,11 +7,14 @@
  *                          + carrying cost of land and predevelopment during approval
  *                          + land, grossed up from its share of total cost
  *                          + developer margin;
- *           value ceiling = the lower of (a) what a new home sells for locally — median home
- *                          value × the new-construction premium — and (b) what a household at
- *                          the county's median income can pay at current mortgage rates
- *                          (front-end debt-to-income, down payment, local property tax and
- *                          homeowners insurance);
+ *           value ceiling = what a new home sells for locally — the ACS median value of homes
+ *                          built 2020 or later, which already reflects what buyers pay with income
+ *                          and equity; where no recent homes exist, the county median × the national
+ *                          new-home premium, capped by what a typical new-home buyer (60th–80th
+ *                          household-income percentile) can pay at current mortgage rates.
+ *           affordability lenses (reported, not in the gap): prices affordable at the new-home
+ *                          buyer's income and at the median income — front-end debt-to-income,
+ *                          down payment, local property tax and homeowners insurance;
  *           gap          = cost floor − value ceiling, per home (positive = building does not pay).
  *         Rehab lens (places with a gap): long-term vacant homes ("other vacant") returned to use
  *         when acquisition + rehab costs less than the value of a rehabbed home.
@@ -37,7 +40,12 @@ export interface ValueGapCounty {
   /** Fees per new home, USD, per draw (documented local fees where available). */
   feesPerHome: Float64Array;
   medianValue: number;
+  /** Median value of homes built 2020 or later (ACS B25107) — the local value of new homes; 0 if unavailable. */
+  newHomeValue: number;
   medianHouseholdIncome: number;
+  /** Household income at the 60th and 80th percentiles (ACS B19080 quintile limits): where new-home buyers sit. */
+  incomeP60: number;
+  incomeP80: number;
   /** Owner effective property tax rate (ACS median real estate taxes ÷ median value). */
   propertyTaxRate: number;
   /** Homeowners insurance per year for a typical home, USD, per draw. */
@@ -55,7 +63,10 @@ export interface ValueGapCounty {
 export interface ValueGapResult {
   costFloor: Float64Array;
   marketValue: Float64Array;
+  /** Price affordable to a typical new-home buyer (between the 60th and 80th income percentiles). */
   affordablePrice: Float64Array;
+  /** Price affordable at the county's median household income — the affordability lens, reported separately. */
+  affordableAtMedian: Float64Array;
   valueCeiling: Float64Array;
   gap: Float64Array;
   /** Long-term vacant homes returned to use per year through rehab, per draw. */
@@ -80,12 +91,12 @@ export function valueGap(c: ValueGapCounty, p: Draws, treasury10y: number, draws
   const soft = v("soft_cost_share"), land = v("land_share_of_cost"), margin = v("vg_developer_margin_sf");
   const cSpread = v("construction_rate_spread"), months = v("vg_construction_months_sf"), approval = v("vg_approval_months_sf");
   const mSpread = v("vg_mortgage_spread_over_10y"), dti = v("vg_front_end_dti"), down = v("vg_down_payment_share"), pmi = v("vg_pmi_rate");
-  const premium = v("vg_new_home_premium");
+  const premium = v("vg_new_home_premium"), buyerPos = v("vg_buyer_income_position");
   const rehab = v("vg_rehab_cost_per_home"), acq = v("vg_vacant_acquisition_share_of_value"), rehabValue = v("vg_rehabbed_value_share");
   const returnRate = v("vg_vacant_return_rate_if_pencils"), rehabSigma = v("yield_dispersion");
-  const predev = v("vg_predevelopment_share_of_direct");
+  const predev = v("vg_predevelopment_share_of_direct"), unrecoverable = v("vg_vacant_unrecoverable_share");
   const out: ValueGapResult = {
-    costFloor: new Float64Array(draws), marketValue: new Float64Array(draws), affordablePrice: new Float64Array(draws),
+    costFloor: new Float64Array(draws), marketValue: new Float64Array(draws), affordablePrice: new Float64Array(draws), affordableAtMedian: new Float64Array(draws),
     valueCeiling: new Float64Array(draws), gap: new Float64Array(draws), rehabReturnsPerYear: new Float64Array(draws), rehabGap: new Float64Array(draws),
   };
   for (let d = 0; d < draws; d++) {
@@ -97,17 +108,23 @@ export function valueGap(c: ValueGapCounty, p: Draws, treasury10y: number, draws
     const landCost = (direct * land[d]!) / (1 - land[d]!);
     const approvalCarry = (landCost + predev[d]! * direct) * rate * (approval[d]! / 12);
     const floor = (direct + construction + approvalCarry + landCost) * (1 + margin[d]!);
-    const market = c.medianValue * premium[d]!;
-    const afford = affordablePrice(c.medianHouseholdIncome, treasury10y + mSpread[d]!, dti[d]!, down[d]!, c.propertyTaxRate, c.homeownersInsurance[d]!, pmi[d]!);
-    const ceiling = Math.min(market, afford);
+    // What new homes sell for here (ACS: homes built 2020+), else the county median × the national new-home premium.
+    const market = c.newHomeValue > 0 ? c.newHomeValue : c.medianValue * premium[d]!;
+    const mortgage = treasury10y + mSpread[d]! / 100; // spread is in percentage points
+    const buyerIncome = c.incomeP60 > 0 && c.incomeP80 > 0 ? c.incomeP60 + buyerPos[d]! * (c.incomeP80 - c.incomeP60) : c.medianHouseholdIncome;
+    const afford = affordablePrice(buyerIncome, mortgage, dti[d]!, down[d]!, c.propertyTaxRate, c.homeownersInsurance[d]!, pmi[d]!);
+    // Where new homes sell, their observed value already reflects what buyers (with income and equity) pay;
+    // where none sold recently, the national premium is capped by what a typical new-home buyer can afford.
+    const ceiling = c.newHomeValue > 0 ? market : Math.min(market, afford);
     out.costFloor[d] = floor; out.marketValue[d] = market; out.affordablePrice[d] = afford; out.valueCeiling[d] = ceiling; out.gap[d] = floor - ceiling;
+    out.affordableAtMedian[d] = affordablePrice(c.medianHouseholdIncome, mortgage, dti[d]!, down[d]!, c.propertyTaxRate, c.homeownersInsurance[d]!, pmi[d]!);
     // Rehab lens: buy a long-term vacant home and rehab it; it pays if a rehabbed home is worth more than that.
     const rehabCost = c.medianValue * acq[d]! + rehab[d]!;
-    const rehabWorth = Math.min(c.medianValue * rehabValue[d]!, afford);
+    const rehabWorth = Math.min(c.medianValue * rehabValue[d]!, out.affordableAtMedian[d]!);
     out.rehabGap[d] = rehabCost - rehabWorth;
     // Share of vacant homes where rehab pays: log-normal spread of project values around the county typical.
     const z = rehabWorth > 0 && rehabCost > 0 ? Math.log(rehabWorth / rehabCost) / rehabSigma[d]! : -Infinity;
-    out.rehabReturnsPerYear[d] = c.vacantOther * returnRate[d]! * (Number.isFinite(z) ? normalCdf(z) : 0);
+    out.rehabReturnsPerYear[d] = c.vacantOther * (1 - unrecoverable[d]!) * returnRate[d]! * (Number.isFinite(z) ? normalCdf(z) : 0);
   }
   return out;
 }

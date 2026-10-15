@@ -9,7 +9,7 @@ Every dataset the tool uses. The code license does **not** relicense data — ea
 | Dataset | Source | Version / vintage | Access date | License / terms | Category |
 | ------- | ------ | ----------------- | ----------- | --------------- | -------- |
 | Building Permits Survey, county annual | U.S. Census Bureau — https://www2.census.gov/econ/bps/County/ | Survey years 2000–2025 | 2026-10-14 | Public domain (U.S. Government work) | Public |
-| American Community Survey 5-year: B25001, B25024, B25077, B25064 | U.S. Census Bureau — ACS table-based Summary File | 2020–2024 5-year | 2026-10-14 | Public domain (U.S. Government work) | Public |
+| American Community Survey 5-year: B25001, B25024, B25077, B25064 (plus B25002–B25004, B25032, B25034, B19013, B19080, B25103, B25107 for vacancy, tenure, year built, income, taxes and new-home values, D-061) | U.S. Census Bureau — ACS table-based Summary File | 2020–2024 5-year | 2026-10-14 | Public domain (U.S. Government work) | Public |
 | House Price Index, county annual (developmental) | Federal Housing Finance Agency — https://www.fhfa.gov/data/hpi | Updated 2026-03-31, through 2025 | 2026-10-14 | Public domain (U.S. Government work) | Public |
 | H.15 Treasury constant-maturity yields (daily → annual) | Federal Reserve Board — Data Download Program | Daily from 1962, refreshed each business day | 2026-10-14 | Public domain; reuse with attribution | Public |
 | BLS PPI — net inputs to new residential construction (all, single-family, multifamily) | U.S. Bureau of Labor Statistics — keyless Public Data API v1 | Monthly from Dec 2014 (= 100), averaged to years | 2026-10-15 | Public domain (U.S. Government work) | Public |

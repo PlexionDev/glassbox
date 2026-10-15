@@ -69,7 +69,9 @@ COLUMNS = {
     },
     "b25003": {"001": "tenure_total", "002": "owner_occupied", "003": "renter_occupied"},
     "b19013": {"001": "median_household_income_usd"},
-    "b25103": {"001": "median_real_estate_taxes_usd"},  # owner homes; effective tax rate = taxes ÷ median value
+    "b25103": {"001": "median_real_estate_taxes_usd"},
+    "b25107": {"002": "median_value_built_2020_later_usd"},  # the local value of new homes (D-061)
+    "b19080": {"003": "household_income_p60_usd", "004": "household_income_p80_usd"},  # quintile upper limits  # owner homes; effective tax rate = taxes ÷ median value
     "b25077": {"001": "median_value_usd"},
     "b25064": {"001": "median_gross_rent_usd"},
 }

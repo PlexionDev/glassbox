@@ -59,6 +59,9 @@ import {
   type AduCalibration,
   densityClass,
   type ReferenceContext,
+  type ValueGapCounty,
+  valueGap,
+  bindingConstraint,
   extraInsurancePerHome,
   hazardAddOns,
   hazardCostMultiplier,
@@ -98,6 +101,8 @@ interface AcsRow {
   built_1939_earlier: number | null; year_built_total: number | null; median_gross_rent_usd: number | null; median_value_usd: number | null;
   occupied: number | null; vacant_for_rent: number | null; vacant_for_sale: number | null;
   owner_1_detached: number | null; renter_1_detached: number | null;
+  median_household_income_usd: number | null; median_real_estate_taxes_usd: number | null; vacant_other: number | null;
+  median_value_built_2020_later_usd: number | null; household_income_p60_usd: number | null; household_income_p80_usd: number | null;
 }
 interface JobsRow { geoid: string; year: number; employment: number | null }
 interface LandRow { geoid: string; land_sqmi: number }
@@ -169,7 +174,7 @@ async function main(): Promise<void> {
   const mine = permits.filter((r) => r.state_fips === stateFips);
   if (mine.length === 0) throw new Error(`no permit data for state FIPS ${stateFips} — run \`make data\``);
   const records: PermitRecord[] = mine.map((r) => ({ geoid: r.geoid, name: r.county_name, year: Number(r.year), units: num(r.units_total) }));
-  const acs = new Map((await read<AcsRow>("acs5_housing", ["geoid", "units_1_detached", "units_1_attached", "housing_units", "built_1939_earlier", "year_built_total", "median_gross_rent_usd", "median_value_usd", "occupied", "vacant_for_rent", "vacant_for_sale", "owner_1_detached", "renter_1_detached"])).map((r) => [r.geoid, r]));
+  const acs = new Map((await read<AcsRow>("acs5_housing", ["geoid", "units_1_detached", "units_1_attached", "housing_units", "built_1939_earlier", "year_built_total", "median_gross_rent_usd", "median_value_usd", "occupied", "vacant_for_rent", "vacant_for_sale", "owner_1_detached", "renter_1_detached", "median_household_income_usd", "median_real_estate_taxes_usd", "vacant_other", "median_value_built_2020_later_usd", "household_income_p60_usd", "household_income_p80_usd"])).map((r) => [r.geoid, r]));
   const rates = (await read<RateRow>("treasury_yields_annual", ["year", "ust_10y_pct", "partial_year"]))
     .filter((r) => !r.partial_year && r.ust_10y_pct != null).sort((a, b) => Number(a.year) - Number(b.year));
   const rateRow = rates[rates.length - 1]!;
@@ -192,7 +197,8 @@ async function main(): Promise<void> {
   // Scenario/condition parameters are drawn once and shared (paired draws).
   const scen = file("scenarios");
   const hz = file("hazards");
-  const ids = [...scen.parameters, ...hz.parameters].map((p) => p.id);
+  const vg = file("value-gap");
+  const ids = [...scen.parameters, ...hz.parameters, ...vg.parameters].map((p) => p.id);
   const params = drawParameters(files, ids, draws, seed);
 
   // Economic conditions, relative to the years that set the starting level.
@@ -529,6 +535,38 @@ async function main(): Promise<void> {
       adu: proto("adu"), middle: proto("middle", 4), midrise: proto("midrise"),
     };
   });
+  // Value gap, binding constraint and rehab lens (D-061), on the main draws (hazards applied above).
+  const homeowners = new Map((await read<{ geoid: string; premium_per_policy_2022: number | null }>("homeowners_insurance_county", ["geoid", "premium_per_policy_2022"]))
+    .map((r) => [r.geoid, r.premium_per_policy_2022]));
+  const nationalPremium = homeowners.get("00000") ?? 1900;
+  const insGrowth = get(params, "ins_premium_growth_since_2022");
+  const valueGaps = contexts.map((c, i) => {
+    const a = acs.get(c.geoid);
+    const v1 = valuation(byCounty.get(c.geoid) ?? [], lastYear, "1");
+    const premium = homeowners.get(c.geoid) ?? nationalPremium;
+    const county: ValueGapCounty = {
+      hardCostPerHome: Number.isFinite(v1) && v1 > 0 ? v1 : stateValuation1,
+      hazardMultiplier: c.hazard?.costMultiplier.own,
+      feesPerHome: stateFips === "42" ? get(params, `fees_now_pa_${eligibility[i]!.density_class}`) : get(params, "fees_per_unit_pa_now"),
+      medianValue: a?.median_value_usd ?? 0,
+      newHomeValue: a?.median_value_built_2020_later_usd ?? 0,
+      medianHouseholdIncome: a?.median_household_income_usd ?? 0,
+      incomeP60: a?.household_income_p60_usd ?? 0,
+      incomeP80: a?.household_income_p80_usd ?? 0,
+      propertyTaxRate: a?.median_real_estate_taxes_usd && a.median_value_usd ? a.median_real_estate_taxes_usd / a.median_value_usd : 0.012,
+      homeownersInsurance: Float64Array.from(insGrowth, (g) => premium * g),
+      vacantOther: a?.vacant_other ?? 0,
+      pre1940: a?.built_1939_earlier && a.year_built_total ? a.built_1939_earlier / a.year_built_total : 0,
+      absorption: c.absorptionDraws,
+      sfOnlyShare: c.sfOnlyShareDraws,
+    };
+    const r = valueGap(county, params, treasury10y, draws);
+    return { c, r, constraint: bindingConstraint(r, county, params) };
+  });
+  const rehabStateDraws = new Float64Array(draws);
+  for (const { r } of valueGaps) for (let d = 0; d < draws; d++) rehabStateDraws[d]! += r.rehabReturnsPerYear[d]! * years.length;
+  const netHomesDraws = Float64Array.from(baseline.stateTotalDraws ?? new Float64Array(draws), (b, d) => b + rehabStateDraws[d]!);
+
   const feeSaving = (cls: string) => roundRange(range(get(params, `fees_now_pa_${cls}`).map((x) => x * cut)));
 
   // Implied supply response to the fee cut at central values, statewide average costs (diagnostic).
@@ -541,7 +579,7 @@ async function main(): Promise<void> {
   // --- sensitivity panel
   const sParams = drawParameters(files, ids, SENSITIVITY_DRAWS, seed);
   const sBase = runBase(input, SENSITIVITY_DRAWS, sParams);
-  const meta = new Map([...scen.parameters, ...hz.parameters].map((p) => [p.id, p]));
+  const meta = new Map([...scen.parameters, ...hz.parameters, ...vg.parameters].map((p) => [p.id, p]));
   const bars = (name: keyof ReturnType<typeof scenarios>) =>
     tornado((p) => (scenarios(p, SENSITIVITY_DRAWS, sBase.countyYearDraws!)[name] as () => ScenarioResult)().state.total.p50, sParams, ids)
       .filter((b) => b.swing > 0)
@@ -654,6 +692,19 @@ async function main(): Promise<void> {
         benchmark_saving_per_home: Math.round(feeBefore * cut),
       }] : []),
     ],
+    value_gap: {
+      method: "Per county, new single-family home: cost floor (permit-valuation hard cost × hazard multiplier, soft costs, fees, construction financing, interest on land and predevelopment during approval, land from its cost share, builder net profit) vs value ceiling (the lower of the county median value × the new-home premium and the price a median-income household can afford at the 10-year Treasury + mortgage spread, with local property tax and homeowners insurance). Binding constraint: value gap if the median gap is positive, else demand if absorption is weak, else zoning if most single-family lots allow one home, else none dominant; infrastructure not yet assessed. Rehab lens: recoverable long-term vacant homes returned to use per year where buying and rehabbing costs less than a rehabbed home is worth (D-061).",
+      constraint_counts: Object.fromEntries(["value gap", "demand", "zoning", "none dominant"].map((k) => [k, valueGaps.filter((x) => x.constraint === k).length])),
+      net_homes_five_year: { definition: "baseline new homes permitted + long-term vacant homes returned to use through rehab (current conditions)", total: roundRange(range(netHomesDraws)), new_permitted: roundRange(baseline.state.total), vacant_returned: roundRange(range(rehabStateDraws)) },
+      counties: valueGaps.map(({ c, r, constraint }) => ({
+        geoid: c.geoid, name: c.name, binding_constraint: constraint,
+        cost_floor_per_home: roundRange(range(r.costFloor)), market_value_new_home: roundRange(range(r.marketValue)),
+        affordable_price_new_home_buyer: roundRange(range(r.affordablePrice)), affordable_price_median_income: roundRange(range(r.affordableAtMedian)),
+        value_ceiling: roundRange(range(r.valueCeiling)),
+        gap_per_home: roundRange(range(r.gap)), rehab_gap_per_home: roundRange(range(r.rehabGap)),
+        vacant_returned_per_year: roundRange(range(r.rehabReturnsPerYear)),
+      })),
+    },
     hazards: {
       method: "Hazard construction add-ons (% of hard cost, assumptions/hazards.yaml) by tier: wind (HUD wind zones II–III; Florida HVHZ), flood (FEMA NFHL A/V share of mapped land × new-building share), seismic (USGS ASCE 7-22 S_DS → IRC category), snow (HUD roof-load zones), cold (PNNL IECC climate zone). Structural = max(wind, seismic); others add. Multiplier = ((1 + add-on) / (1 + add-on at the cost source))^(1 − share already in permit valuations). Insurance: national median per home × (county homeowners premium ÷ national − 1) × growth since 2022 (Treasury FIO 2022; RHFS 2024), plus expected flood insurance in A/V zones (OpenFEMA v3). Wildfire and NRI-based tiers wait for a terms check (D-055).",
       attribution: "This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA.",
@@ -701,6 +752,9 @@ async function main(): Promise<void> {
     console.log(`  ${name}: ${top.join("; ")}`);
   }
   console.log(`  baseline: ${sensitivity.baseline.map((b) => `${b.assumption} ${fmt(b.p50)}`).join("; ")}`);
+  const vgCounts = ["value gap", "demand", "zoning", "none dominant"].map((k) => `${k} ${valueGaps.filter((x) => x.constraint === k).length}`).join(", ");
+  console.log(`\nValue gap (new single-family home; D-061): binding constraint by county — ${vgCounts}.`);
+  console.log(`  Net homes 2027–2031 = new permitted ${fmtRange(baseline.state.total)} + vacant returned to use ${fmtRange(range(rehabStateDraws))} = ${fmtRange(range(netHomesDraws))}.`);
   console.log(`\nNapkin check: baseline median pace is ${napkin.ratio.toFixed(2)}× the recent pace — ${napkin.ok ? "within" : "OUTSIDE"} the 0.5–1.5× review band.`);
   if (flags.length) console.log(`Counties flagged for review: ${flags.map((f) => `${f.name} ${f.ratio.toFixed(2)}×`).join(", ")}`);
   console.log(`Treasury 10-year used: ${rateRow.ust_10y_pct!.toFixed(2)}% (${rateRow.year} average). Full result, assumptions and calculation inputs: ${path}`);

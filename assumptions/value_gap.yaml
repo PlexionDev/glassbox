@@ -1,0 +1,224 @@
+version: value-gap-v1
+# Value gap, binding constraint and rehab lens (D-061). Every entry: range, source, rationale.
+parameters:
+  - id: vg_approval_months_sf
+    label: "Months from application to approval for a single-family home (entitlement)"
+    value: 5
+    distribution: { type: triangular, min: 2, mode: 5, max: 12 }
+    units: months
+    source: "Gyourko, Hartley & Krimmel (2021), Journal of Urban Economics: 2018 Wharton Residential Land Use Regulatory Index survey"
+    citation: >-
+      Average approval time 3.7 / 5.0 / 8.4 months in lightly / average / highly regulated places; the upper tail reaches 18–24 months. Published summary numbers only (data page asks for citation).
+    rationale: >-
+      Land and predevelopment costs carry interest while a project waits for approval. Central at the national average; the high end covers highly regulated places.
+    evidence: derived
+    last_reviewed: 2026-10-15
+
+  - id: vg_construction_months_sf
+    label: "Months from start to completion for a single-family home"
+    value: 8
+    distribution: { type: triangular, min: 6, mode: 8, max: 11 }
+    units: months
+    source: "U.S. Census Bureau, Survey of Construction (length of time from start to completion)"
+    citation: >-
+      Census Survey of Construction reports average start-to-completion times for single-family homes of roughly 7–9 months in recent years (value to be re-pulled from the current release).
+    rationale: >-
+      Construction loan interest accrues on about half the direct cost over this period.
+    evidence: judgment
+    last_reviewed: 2026-10-15
+
+  - id: vg_predevelopment_share_of_direct
+    label: "Predevelopment spending (design, surveys, site studies) carried during approval, as a share of direct cost"
+    value: 0.1
+    distribution: { type: triangular, min: 0.05, mode: 0.1, max: 0.15 }
+    units: share of direct cost
+    source: "Modeling judgment"
+    citation: >-
+      —
+    rationale: >-
+      Together with land, the part of cost that carries interest during approval.
+    evidence: judgment
+    last_reviewed: 2026-10-15
+
+  - id: vg_developer_margin_sf
+    label: "Builder net profit on a new single-family home, as a share of cost"
+    value: 0.1
+    distribution: { type: triangular, min: 0.08, mode: 0.1, max: 0.12 }
+    units: share of cost
+    source: "Glaeser & Gyourko (2018), Journal of Economic Perspectives; builder annual reports"
+    citation: >-
+      Glaeser & Gyourko use a 17% gross margin (9–11% annual returns); public builders report about 21% gross and 14% pre-tax margins. Soft costs (20–23%) are counted separately, so only net profit (8–12%) is added here to avoid double-counting overhead.
+    rationale: >-
+      The cost floor includes a normal profit: a builder does not build at cost.
+    evidence: derived
+    last_reviewed: 2026-10-15
+
+  - id: vg_mortgage_spread_over_10y
+    label: "30-year mortgage rate minus the 10-year Treasury yield"
+    value: 1.8
+    distribution: { type: triangular, min: 1.5, mode: 1.8, max: 2.6 }
+    units: percentage points
+    source: "Freddie Mac Primary Mortgage Market Survey (via FRED, MORTGAGE30US) and Federal Reserve H.15; Glassbox calculation"
+    citation: >-
+      Monthly 2000-01 to 2026-10: mean 1.89, median 1.77, 5th–95th percentile 1.46–2.65 points; 2023 peak 2.84; recent months 1.87–2.10. Freddie Mac data used with attribution; only derived statistics are published (the series is not re-hosted).
+    rationale: >-
+      Mortgage rate = the run's 10-year Treasury + this spread; it sets what a median-income household can afford.
+    evidence: derived
+    last_reviewed: 2026-10-15
+
+  - id: vg_front_end_dti
+    label: "Share of income a household spends on housing payments (front-end debt-to-income)"
+    value: 0.28
+    distribution: { type: uniform, min: 0.28, max: 0.31 }
+    units: share of gross income
+    source: "Conventional underwriting rule of thumb (28%); FHA 31%; HUD affordability standard 30%"
+    citation: >-
+      Conventional 28%, HUD 30% cost burden, FHA 31% front-end.
+    rationale: >-
+      The affordable price is what this share of median household income buys.
+    evidence: sourced
+    last_reviewed: 2026-10-15
+
+  - id: vg_down_payment_share
+    label: "Down payment as a share of price"
+    value: 0.1
+    distribution: { type: triangular, min: 0.035, mode: 0.1, max: 0.2 }
+    units: share of price
+    source: "FHA minimum 3.5%; conventional 5–20%"
+    citation: >-
+      FHA 3.5%; conventional loans commonly 5–20%.
+    rationale: >-
+      Below 20% down, mortgage insurance is added to the monthly cost.
+    evidence: sourced
+    last_reviewed: 2026-10-15
+
+  - id: vg_pmi_rate
+    label: "Private mortgage insurance, annual, as a share of the loan (when down payment is under 20%)"
+    value: 0.006
+    distribution: { type: triangular, min: 0.003, mode: 0.006, max: 0.012 }
+    units: share of loan per year
+    source: "Modeling judgment; FHA annual premium 0.55% (HUD Mortgagee Letter 2023-05) as a check"
+    citation: >-
+      No public-domain source for conventional PMI rates; FHA's 0.55% annual premium is consistent with the central value.
+    rationale: >-
+      Part of the monthly cost in the affordable-price calculation.
+    evidence: judgment
+    last_reviewed: 2026-10-15
+
+  - id: vg_new_home_premium
+    label: "Price of a new home relative to the county median value of all homes"
+    value: 1.25
+    distribution: { type: triangular, min: 1.1, mode: 1.25, max: 1.5 }
+    units: ratio
+    source: "U.S. Census Bureau, New Residential Sales (median new-home price) vs ACS median home value"
+    citation: >-
+      Median new-home sale price $420,300 (2024) vs the national median value of all homes: ratio about 1.17 in 2024 and higher in earlier years. A per-county ratio from ACS B25107 (homes built 2020 or later ÷ all) is the planned refinement.
+    rationale: >-
+      What a new home sells for locally: county median value × this premium.
+    evidence: derived
+    last_reviewed: 2026-10-15
+
+  - id: vg_rehab_cost_per_home
+    label: "Cost to rehab a long-term vacant older home to good condition (moderate rehab), 2025 dollars"
+    value: 100000
+    distribution: { type: triangular, min: 65000, mode: 100000, max: 135000 }
+    units: USD per home
+    source: "Harvard Joint Center for Housing Studies working paper W13-12 (Cleveland, 2013), escalated to 2025 with BLS construction materials and wage indices"
+    citation: >-
+      Spec-based estimates on real vacant houses: moderate rehab $66,000–90,000 (2013 $); gut rehab $102,000–114,000; escalation factor 1.49 (50/50 BLS materials and construction wages).
+    rationale: >-
+      The rehab lens compares buying and rehabbing a vacant home with what it is worth afterwards.
+    evidence: derived
+    last_reviewed: 2026-10-15
+
+  - id: vg_vacant_acquisition_share_of_value
+    label: "Price of a long-term vacant home relative to the county median value"
+    value: 0.2
+    distribution: { type: triangular, min: 0.05, mode: 0.2, max: 0.5 }
+    units: ratio
+    source: "Harvard JCHS W13-12; Cuyahoga County Land Reutilization Corporation reports"
+    citation: >-
+      In weak markets vacant houses trade for $1,000 or less to about $30,000 (JCHS; Cuyahoga Land Bank "as little as $5,000"), a small fraction of county medians.
+    rationale: >-
+      Acquisition cost in the rehab lens.
+    evidence: derived
+    last_reviewed: 2026-10-15
+
+  - id: vg_rehabbed_value_share
+    label: "Value of a rehabbed older home relative to the county median value"
+    value: 0.85
+    distribution: { type: triangular, min: 0.6, mode: 0.85, max: 1.0 }
+    units: ratio
+    source: "Modeling judgment informed by Harvard JCHS W13-12 resale values"
+    citation: >-
+      Cleveland rehab resale values were $21,600–90,000 — often below the cost of rehab; older vacant homes sit in the weaker parts of a county.
+    rationale: >-
+      What a rehabbed home is worth (capped by what a median-income household can afford).
+    evidence: judgment
+    last_reviewed: 2026-10-15
+
+  - id: vg_vacant_unrecoverable_share
+    label: "Share of long-term vacant homes too far gone to return to use"
+    value: 0.15
+    distribution: { type: triangular, min: 0.05, mode: 0.15, max: 0.5 }
+    units: share of other-vacant homes
+    source: "Census Housing Vacancy Survey (2012 reasons for vacancy); Molloy (2016), Regional Science and Urban Economics"
+    citation: >-
+      6.6% of other-vacant homes possibly abandoned or to be demolished, 13.8% need repairs (2012); 27% of other-vacant homes are vacant 5+ years (Molloy 2016); in 2013 52% of Cleveland's vacant homes were condemnation candidates (upper end).
+    rationale: >-
+      Removed before any return to use.
+    evidence: derived
+    last_reviewed: 2026-10-15
+
+  - id: vg_vacant_return_rate_if_pencils
+    label: "Share of recoverable long-term vacant homes returned to use per year where rehab pays"
+    value: 0.1
+    distribution: { type: triangular, min: 0.05, mode: 0.1, max: 0.2 }
+    units: share per year
+    source: "Glassbox inference from Molloy (2016) vacancy durations"
+    citation: >-
+      30.5% of other-vacant homes are vacant under 6 months and 27% for 5+ years (Molloy 2016) — a turnover of roughly 5–20% a year; the American Housing Survey longitudinal file can firm this up.
+    rationale: >-
+      Annual return to use under current conditions, applied to the share of homes where rehab pays.
+    evidence: judgment
+    last_reviewed: 2026-10-15
+
+  - id: vg_weak_demand_absorption
+    label: "Absorption below which demand is the binding constraint"
+    value: 0.85
+    distribution: { type: fixed }
+    units: share of added supply absorbed
+    source: "Modeling judgment"
+    citation: >-
+      —
+    rationale: >-
+      Where the market absorbs less than 85% of added homes within five years, demand rather than zoning limits building.
+    evidence: judgment
+    last_reviewed: 2026-10-15
+
+  - id: vg_restrictive_zoning_share
+    label: "Share of single-family lots zoned for one home at or above which zoning is the binding constraint"
+    value: 0.6
+    distribution: { type: fixed }
+    units: share of single-family lots
+    source: "Modeling judgment"
+    citation: >-
+      —
+    rationale: >-
+      Where most single-family lots allow only one home and building pays, zoning is what limits new homes.
+    evidence: judgment
+    last_reviewed: 2026-10-15
+
+  - id: vg_buyer_income_position
+    label: "Where new-home buyers sit between the county's 60th and 80th household-income percentiles (0 = 60th, 1 = 80th)"
+    value: 0.5
+    distribution: { type: uniform, min: 0.0, max: 1.0 }
+    units: position between percentiles
+    source: "Modeling judgment; incomes from ACS B19080 (household income quintile upper limits)"
+    citation: >-
+      Buyers of newly built homes have higher incomes than the typical household; the 60th–80th percentile band brackets that.
+    rationale: >-
+      The value ceiling asks what local new-home buyers can pay, not the median household; median-income affordability is reported separately.
+    evidence: judgment
+    last_reviewed: 2026-10-15
+
