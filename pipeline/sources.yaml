@@ -1,0 +1,120 @@
+# Source registry — every dataset `make data` acquires.
+# Rules Gate R6/R7 validate this file: each entry needs the provenance fields
+# below, a license status of ok / conditional-documented, and an automated
+# access method (no logins, forms or manual downloads).
+#
+# `access_date` is the date the URL and terms were last verified by hand;
+# the exact fetch time and checksum of every file are recorded at run time in
+# data/processed/provenance.json.
+
+sources:
+  - id: census_bps_county
+    name: Building Permits Survey — county annual totals
+    publisher: U.S. Census Bureau
+    adapter: adapters.national.census_bps
+    url: https://www2.census.gov/econ/bps/County/
+    files: "co{year}a.txt for each year in fetch.years"
+    fetch:
+      years: [2000, 2025]
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "Annual county files, survey years 2000–2025 (2025 = latest annual release)"
+    access_date: 2026-10-14
+    access_method: http_download
+    cleaning: >-
+      Uses the imputed totals (first four structure-size groups), not the
+      "reported only" columns. Builds a 5-digit county GEOID; trims county
+      names; units_total = 1 + 2 + 3–4 + 5+ unit structures.
+    limitations: >-
+      Permits authorize construction; not every permitted unit is started or
+      completed. Counts for non-reporting places are imputed by the Census
+      Bureau. Geography follows each year's county definitions (e.g. the 2022
+      Connecticut planning regions replace counties).
+
+  - id: census_acs5_county
+    name: American Community Survey 5-year — housing tables, counties and states
+    publisher: U.S. Census Bureau
+    adapter: adapters.national.census_acs
+    url: https://www2.census.gov/programs-surveys/acs/summary_file/
+    files: "{vintage}/table-based-SF/data/5YRData/acsdt5y{vintage}-{table}.dat"
+    fetch:
+      vintage: 2024
+      tables: [b25001, b25024, b25077, b25064]
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "ACS 2020–2024 5-year estimates, table-based Summary File"
+    access_date: 2026-10-14
+    access_method: http_download
+    cleaning: >-
+      Keeps county (summary level 050) and state (040) rows only; renames
+      estimate and margin-of-error columns to readable names; casts to numbers
+      (negative Census annotation codes such as -666666666 become null).
+    limitations: >-
+      Survey estimates with sampling error (margins of error kept). Five-year
+      pooled data describe 2020–2024, not a single year. Medians cannot be
+      summed or averaged across counties.
+
+  - id: fhfa_hpi_county
+    name: FHFA House Price Index — counties, annual (all-transactions, developmental)
+    publisher: Federal Housing Finance Agency
+    adapter: adapters.national.fhfa_hpi
+    url: https://www.fhfa.gov/hpi/download/annual/hpi_at_county.xlsx
+    files: hpi_at_county.xlsx
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.fhfa.gov/data/hpi
+    version: "Annual county indexes, last updated 2026-03-31 (through 2025)"
+    access_date: 2026-10-14
+    access_method: http_download
+    cleaning: >-
+      Reads the data table below the notes block; 5-digit GEOID; "." and
+      blanks become null; keeps the index with its first-recorded base, the
+      2000-base index, and the annual percent change.
+    limitations: >-
+      FHFA labels the county indexes developmental. Built from Fannie Mae and
+      Freddie Mac mortgages, so it under-represents cash, jumbo and
+      government-insured sales. Small counties have gaps.
+
+  - id: fed_h15_treasury
+    name: Selected Interest Rates (H.15) — Treasury constant-maturity yields, daily
+    publisher: Board of Governors of the Federal Reserve System
+    adapter: adapters.national.fed_h15
+    url: https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&series=bf17364827e38702b42a58cf8eaa3f78&lastobs=&from=&to=&filetype=csv&label=include&layout=seriescolumn
+    files: h15_treasury_daily.csv
+    license: Public domain (U.S. Government work)
+    license_status: ok
+    terms_url: https://www.federalreserve.gov/disclaimer.htm
+    version: "Daily series from 1962; refreshed each business day"
+    access_date: 2026-10-14
+    access_method: http_download
+    cleaning: >-
+      Skips the five metadata rows; "ND" (no data) becomes null; converts to
+      annual averages of daily yields for the 1-, 5-, 10- and 30-year
+      maturities.
+    limitations: >-
+      Market yields on Treasury securities, not mortgage or construction-loan
+      rates; the model adds a risk premium on top. The 30-year series has a
+      gap (2002–2006).
+
+  - id: dot_ntd_agency_service
+    name: National Transit Database — annual service by agency
+    publisher: Federal Transit Administration (U.S. DOT)
+    adapter: adapters.national.ntd
+    url: https://data.transportation.gov/resource/6y83-7vuw.csv?$limit=50000
+    files: ntd_agency_service.csv
+    license: Public domain (U.S. Government work)
+    license_status: ok
+    terms_url: https://www.usa.gov/government-works
+    version: "NTD Annual Data View — Service (by Agency), report years 2022 onward"
+    access_date: 2026-10-14
+    access_method: api_no_key
+    cleaning: >-
+      Selects agency identity, location, urbanized area, report year,
+      vehicle revenue miles and hours, unlinked passenger trips and service
+      area population; numbers cast from text.
+    limitations: >-
+      Agency totals, not stop locations: identifying "major transit stops"
+      for the TOD scenario needs stop-level GTFS feeds (added in the Core model phase).
+      Rural and reduced reporters report less detail.

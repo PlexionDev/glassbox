@@ -8,6 +8,11 @@
 # Use this "advanced" workflow only if you need to customize the scan. Set the
 # `language` matrix to your language(s).
 #
+# PERMIT: the repository stays private until publication, and code scanning
+# results cannot be uploaded to a private repo on the free plan. The analysis
+# still runs on every push; the upload is skipped while the repo is private and
+# switches on automatically once it is public (docs/DECISIONS.md D-004).
+#
 # CodeQL supports: c-cpp, csharp, go, java-kotlin, javascript-typescript,
 # python, ruby, swift (and others in preview). If your language is NOT
 # supported (e.g., R, Julia), you cannot use CodeQL — rely instead on secret
@@ -30,21 +35,31 @@ jobs:
     permissions:
       security-events: write
       contents: read
+      actions: read # private repos: CodeQL reads workflow-run metadata
     strategy:
       fail-fast: false
       matrix:
         # Replace with your language(s), e.g. python, javascript-typescript, go.
-        language: ["python"]
+        language: ["python", "javascript-typescript"]
     steps:
       - uses: actions/checkout@v7
+
+      # Visibility is looked up at run time: on scheduled runs the event payload
+      # does not reliably carry repository.private.
+      - name: Repository visibility
+        id: vis
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: echo "private=$(gh api "repos/${{ github.repository }}" --jq .private)" >> "$GITHUB_OUTPUT"
 
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v4
         with:
           languages: ${{ matrix.language }}
-
-      - name: Autobuild
-        uses: github/codeql-action/autobuild@v4
+          build-mode: none
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v4
+        with:
+          upload: ${{ steps.vis.outputs.private == 'true' && 'never' || 'always' }}
+          upload-database: ${{ steps.vis.outputs.private != 'true' }}

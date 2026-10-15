@@ -1,0 +1,108 @@
+# Baseline forecast — housing units permitted under current law (CLAUDE.md §4.2).
+# v0: county trend + bootstrapped historical shocks. Conditioning on interest
+# rates and construction costs is added in v1 (Core model phase).
+version: baseline-v0
+parameters:
+  - id: horizon_years
+    label: Forecast horizon
+    value: 5
+    distribution: { type: fixed }
+    units: years
+    source: Challenge specification (shared modeling assumptions)
+    citation: docs/CHALLENGE_SPEC.md — "assume a 5-year horizon"
+    rationale: Required by the challenge so results are comparable across submissions.
+    last_reviewed: 2026-10-14
+
+  - id: horizon_start_year
+    label: First year of the five-year window
+    value: 2027
+    distribution: { type: fixed }
+    units: calendar year
+    source: Modeling choice; Census BPS release schedule; status of pending PA bills
+    citation: docs/DECISIONS.md D-019
+    rationale: >-
+      The latest full year of permit data is 2025, and 2026 is mostly over:
+      no pending Pennsylvania bill can take effect before 2027. Reporting
+      2027–2031 means every scenario's five years are years the policy could
+      actually affect, and the baseline covers the same years. 2026 is still
+      simulated (not reported) to carry the forecast from the data to 2027.
+    last_reviewed: 2026-10-14
+
+  - id: fit_window_years
+    label: Years of permit history used to fit each county's trend
+    value: 15
+    distribution: { type: fixed }
+    units: years
+    source: Modeling choice
+    citation: CLAUDE.md §4.2 (10–20 years of BPS)
+    rationale: >-
+      Long enough to include a full housing cycle (the 2008–2011 bust and the
+      recovery), short enough that the trend reflects today's market rather
+      than the 2000s boom. Sensitivity at 10 and 20 years is planned.
+    last_reviewed: 2026-10-14
+
+  - id: start_level_years
+    label: Years averaged to set the starting level
+    value: 3
+    distribution: { type: fixed }
+    units: years
+    source: Modeling choice
+    citation: —
+    rationale: >-
+      A single year is noisy in small counties (one apartment building can
+      double a year's total); averaging the last three years steadies the
+      starting point without hiding recent change.
+    last_reviewed: 2026-10-14
+
+  - id: trend_damping
+    label: How much of each county's past trend carries into each further year (φ)
+    value: 0.5
+    distribution: { type: uniform, min: 0.0, max: 1.0 }
+    units: share per year (0 = no trend, 1 = trend continues undamped)
+    source: Forecasting practice (damped-trend models)
+    citation: Gardner & McKenzie (1985), "Forecasting Trends in Time Series", Management Science 31(10)
+    rationale: >-
+      Year h of the forecast adds the county's historical trend times φ^h, so
+      the trend fades over the horizon unless φ is near 1. Extrapolating past
+      growth in full tends to overshoot; assuming no trend ignores real
+      momentum. We do not know which is right, so each simulated future draws
+      φ anywhere between 0 and 1 and the range carries that uncertainty. The
+      2011–2025 window starts at the post-2008 trough, which tilts trends up;
+      damping limits how far that carries.
+    last_reviewed: 2026-10-14
+
+  - id: shock_cap_log
+    label: Largest one-year swing resampled from history
+    value: 0.8
+    distribution: { type: fixed }
+    units: change in log(units + 1) (0.8 ≈ a 2.2× rise or fall in one year)
+    source: Census BPS, Pennsylvania counties 2011–2025 (95th percentile of absolute year-to-year deviations)
+    citation: data/processed/permits_county_annual.parquet; docs/DECISIONS.md D-014
+    rationale: >-
+      Rare one-off surges — Philadelphia permitted 25,257 units in 2021 against
+      3,000–5,700 in surrounding years, ahead of a change to its tax abatement —
+      are policy events, not the ordinary ups and downs a baseline should
+      resample. Capping at the 95th percentile keeps 19 in 20 historical shocks
+      unchanged and stops one event from setting a county's whole range.
+      Sensitivity at 0.6 and uncapped is planned.
+    last_reviewed: 2026-10-14
+
+  - id: draws
+    label: Number of simulated futures
+    value: 5000
+    distribution: { type: fixed }
+    units: draws
+    source: Modeling choice
+    citation: CLAUDE.md §4.5
+    rationale: Enough that the 10th and 90th percentiles move by well under 1% between seeds.
+    last_reviewed: 2026-10-14
+
+  - id: seed
+    label: Random seed
+    value: 20261014
+    distribution: { type: fixed }
+    units: integer
+    source: Modeling choice
+    citation: —
+    rationale: Fixed so the same inputs always give the same results (economic invariant "same seed ⇒ identical results").
+    last_reviewed: 2026-10-14

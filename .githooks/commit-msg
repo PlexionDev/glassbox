@@ -1,0 +1,4 @@
+#!/usr/bin/env sh
+# R11: a commit marked "AI-Assisted: yes" must update docs/AI-USE-LOG.md.
+set -eu
+exec uv run --frozen python tools/rules_check.py --commit-msg "$1"

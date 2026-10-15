@@ -1,0 +1,88 @@
+# The five benchmark scenario definitions, as fixed by the challenge rules
+# (docs/CHALLENGE_SPEC.md). These are definitions, not estimates: Rules Gate
+# manual check M6 requires they stay unchanged. Model parameters that vary
+# (uptake, costs, ...) are added in their own files in the Core model phase.
+version: benchmarks-v0
+parameters:
+  - id: adu_min_size_sqft
+    label: Minimum ADU size in the ADU scenario
+    value: 600
+    distribution: { type: fixed }
+    units: square feet
+    source: Challenge specification — Benchmark scenario 1 (ADUs)
+    citation: docs/CHALLENGE_SPEC.md
+    rationale: Detached and semi-detached ADUs of at least 600 sq ft; one per single-family parcel; no added parking.
+    last_reviewed: 2026-10-14
+
+  - id: adu_per_parcel
+    label: ADUs allowed per single-family parcel
+    value: 1
+    distribution: { type: fixed }
+    units: units per parcel
+    source: Challenge specification — Benchmark scenario 1 (ADUs)
+    citation: docs/CHALLENGE_SPEC.md
+    rationale: Set by the challenge.
+    last_reviewed: 2026-10-14
+
+  - id: middle_min_units
+    label: Fewest homes per parcel in the missing-middle scenario
+    value: 2
+    distribution: { type: fixed }
+    units: units per parcel
+    source: Challenge specification — Benchmark scenario 2 (Missing middle)
+    citation: docs/CHALLENGE_SPEC.md
+    rationale: 2–6 units on parcels currently restricted to single-family use.
+    last_reviewed: 2026-10-14
+
+  - id: middle_max_units
+    label: Most homes per parcel in the missing-middle scenario
+    value: 6
+    distribution: { type: fixed }
+    units: units per parcel
+    source: Challenge specification — Benchmark scenario 2 (Missing middle)
+    citation: docs/CHALLENGE_SPEC.md
+    rationale: Set by the challenge.
+    last_reviewed: 2026-10-14
+
+  - id: middle_max_stories
+    label: Height limit in the missing-middle scenario
+    value: 3
+    distribution: { type: fixed }
+    units: stories
+    source: Challenge specification — Benchmark scenario 2 (Missing middle)
+    citation: docs/CHALLENGE_SPEC.md
+    rationale: Set by the challenge; setbacks and lot coverage assumed not to bind.
+    last_reviewed: 2026-10-14
+
+  - id: tod_radius_miles
+    label: Distance from a major transit stop that counts as "near"
+    value: 0.5
+    distribution: { type: fixed }
+    units: miles
+    source: Modeling choice required by the challenge (we define and justify it)
+    citation: docs/CHALLENGE_SPEC.md; CLAUDE.md §4.4
+    rationale: >-
+      Half a mile is roughly a 10-minute walk and the most common radius in
+      state TOD laws; results will also be shown at 0.25 and 0.75 miles.
+      The definition of a "major stop" (rail, BRT, frequent bus) is set in the Core model phase.
+    last_reviewed: 2026-10-14
+
+  - id: fee_baseline_per_unit_usd
+    label: Development fees per home before the fee cut
+    value: 50000
+    distribution: { type: fixed }
+    units: US dollars per unit
+    source: Challenge specification — shared modeling assumptions
+    citation: docs/CHALLENGE_SPEC.md
+    rationale: Required by the challenge for comparability.
+    last_reviewed: 2026-10-14
+
+  - id: fee_cut_share
+    label: Size of the fee cut
+    value: 0.5
+    distribution: { type: fixed }
+    units: share of total fees
+    source: Challenge specification — Benchmark scenario 5 (Fees)
+    citation: docs/CHALLENGE_SPEC.md
+    rationale: Reduce total development fees by 50% across all major fee categories.
+    last_reviewed: 2026-10-14

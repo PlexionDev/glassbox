@@ -1,42 +1,47 @@
-<!--
-==============================================================================
-HOW TO USE THIS TEMPLATE (delete this comment block once you've read it)
+# PERMIT — Policy Evaluation and Residential Market Impact Tool
 
-1. Click "Use this template" on GitHub to create your own PUBLIC repository.
-2. Read docs/REPO_SETUP_GUIDE.md and turn on the repository security settings (secret scanning, push protection, code scanning). These are settings, not files, so the template cannot enable them for you.
-3. Replace every [bracketed placeholder] below with your project's details.
-4. Fill in the "Command contract" so anyone can set up, run, and test your tool with the exact commands you list.
-5. Work through SUBMISSION_CHECKLIST.md before you submit.
+An independent, open-source model of state housing legislation. PERMIT estimates how many homes a reform is likely to add over five years — as a range with odds, never a single number — explains why, states what it cannot tell you, and checks its method against reforms that already happened. Pennsylvania is the showcase state; the method runs for any state on national data.
 
-This template is language-agnostic. Use Python, JavaScript, Go, R, or anything else. The files here are configuration and documentation only; nothing forces a particular language or framework on you.
-==============================================================================
--->
-
-# [Project name]
-
-[One or two sentences: what your tool does and who it is for. Example: "A state-level simulator that estimates how many additional homes a set of pro-housing reforms could unlock in [state], with a county-level breakdown."]
+> **Status: Phase 1 (Foundation) of 8.** The data pipeline (five federal sources) and a first Pennsylvania baseline forecast with ranges are in place. Policy scenarios, the validation harness and the interactive app follow — see the phased plan in [CLAUDE.md](CLAUDE.md) §8.
 
 ## What this tool does
 
-[Short description of the tool, the state(s) it covers, and the benchmark policy scenarios it addresses. List which of the five benchmark scenarios you implemented (at least three are required).]
+- **Outcome measure:** housing units authorized by building permits (Census Building Permits Survey), by county, summed to the state, annually for five years.
+- **Baseline:** what is likely to be permitted under current law, with an 80% range (P10–P90).
+- **Benchmark scenarios (in progress):** all five — ADUs, missing middle, transit-oriented density, parking-requirement reduction, and development-fee reduction — plus Pennsylvania bills as state-specific scenarios.
 
 ## Command contract
 
-Fill in the exact commands a stranger would run. These three commands are what reviewers use to reproduce your tool, so they must work from a clean checkout. Use whatever tooling you like (Make, npm scripts, a justfile, shell scripts, or plain commands) — only the documented commands matter.
+Every command works from a clean checkout. No API keys or accounts are needed.
 
-| Step  | Command                     | Notes |
-| ----- | --------------------------- | ----- |
-| Setup | `[e.g., pip install -r requirements.txt]` | Installs dependencies |
-| Run   | `[e.g., python app.py]`     | Starts the tool |
-| Test  | `[e.g., pytest]`            | Runs the automated tests |
+| Step  | Command | Notes |
+| ----- | ------- | ----- |
+| Setup | `make setup` | Installs pinned Python (via `uv`) and Node (`npm ci`) dependencies; installs the git hooks |
+| Data  | `make data` | Downloads every dataset from its authoritative source into `data/` (not committed). `make data FIXTURES=1` uses the small offline extracts in `data/sample/` instead |
+| Run   | `make app` | Runs the tool. For now: prints the Pennsylvania baseline and writes `outputs/baseline_42.json` (`node cli/baseline.ts --state 44` for another state). The web app arrives in the Experience phase |
+| Test  | `make test` | Python and TypeScript suites, with network access disabled |
+| All   | `make all` | `setup` + `data` + `test` + `app` (`make all FIXTURES=1` for a fully offline run) |
+| Rules | `make rules-check` | The Rules Gate: secrets, licenses, data, PII, provenance (see [RULES-GATE.md](RULES-GATE.md)) |
 
-If there any assumptions on the environment required to run these commands, list them explicitly. Submissions with complicated build processes should provide a Dockerfile as a convenience.
-
-If your tool needs environment variables, copy `.env.example` to `.env` and fill in the values before running.
+**Environment assumptions:** macOS or Linux with `make`, [`uv`](https://docs.astral.sh/uv/) ≥ 0.9 (installs Python 3.14 itself), Node.js ≥ 24, and `git`. `make rules-check` also needs [`gitleaks`](https://github.com/gitleaks/gitleaks). `scripts/setup.sh`, `scripts/run.sh` and `scripts/test.sh` are thin wrappers around the same make targets.
 
 ## Data
 
-[How to obtain the data your tool uses. Do not commit raw or large data — see data/README.md. Point to the datasets and describe any download or preparation steps. Full provenance goes in docs/DATA_PROVENANCE.md.]
+No data is committed except tiny test extracts in `data/sample/`. `make data` fetches each source listed in [`pipeline/sources.yaml`](pipeline/sources.yaml), records a checksum and access time for every file in `data/processed/provenance.json`, and writes clean tables as Parquet. Full provenance: [docs/DATA_PROVENANCE.md](docs/DATA_PROVENANCE.md).
+
+## Repository layout
+
+| Folder | What lives there |
+| ------ | ---------------- |
+| `assumptions/` | Every model parameter as YAML: value, distribution, units, source, rationale |
+| `adapters/` | One module per data provider: `fetch()` raw files, `clean()` into canonical tables |
+| `pipeline/` | `make data` runner, source registry, provenance |
+| `model/` | Pure TypeScript model functions (no I/O), shared by the CLI and the app |
+| `cli/` | Command-line entry points that read data and call the model |
+| `districts/`, `bills/`, `app/` | Legislative districts, bill encodings, web app (later phases) |
+| `tests/` | Python and TypeScript tests; fixtures in `data/sample/` |
+| `tools/` | The Rules Gate |
+| `docs/` | Required deliverables, decisions log, AI-use log |
 
 ## Documentation
 
@@ -44,14 +49,13 @@ If your tool needs environment variables, copy `.env.example` to `.env` and fill
 - [Policy Scenario Comparison](docs/POLICY_SCENARIO_COMPARISON.md) — scenario ranking and drivers
 - [Data Provenance](docs/DATA_PROVENANCE.md) — sources, licenses, and cleaning steps
 - [Disclosures](docs/DISCLOSURES.md) — AI tools, pretrained models, and external services
+- [Decisions](docs/DECISIONS.md) and [AI-use log](docs/AI-USE-LOG.md)
 - [Presentation Guide](docs/PRESENTATION_GUIDE.md) — slide deck and demo video guidance
 
 ## License
 
-This project is licensed under the **Apache License 2.0** (see [LICENSE](LICENSE)), the challenge's recommended default because its express patent grant is the safest choice for tools that may later be adopted or integrated downstream.
-
-The challenge also permits **MIT**, **BSD 3-Clause**, and **BSD 2-Clause**. If you choose one of these instead, replace the LICENSE file with the full text of your chosen license and update this section. Copyleft licenses (GPL, AGPL, LGPL, MPL, EUPL) and public-domain dedications (CC0, the Unlicense) are **not** permitted for submission code. Your dependencies must also be permissively licensed — see docs/DISCLOSURES.md.
+This project is licensed under the **Apache License 2.0** (see [LICENSE](LICENSE)), the challenge's recommended default: its express patent grant is the safest choice for a tool that agencies or others may later adopt or build on. Every dependency must also be permissively licensed; `make rules-check` enforces this.
 
 ## Team
 
-[List team members. All contributors must agree to the license and the challenge's [Official Rules](https://housingchallenge.turnout.rocks/rules.html).]
+Plexion — Paul Martinez (Team Leader). All contributors agree to the license and the challenge's [Official Rules](https://housingchallenge.turnout.rocks/rules.html).

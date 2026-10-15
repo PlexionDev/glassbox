@@ -1,0 +1,4 @@
+#!/usr/bin/env sh
+# Rules Gate on staged files (RULES-GATE.md §4a). Installed by `make setup`.
+set -eu
+exec uv run --frozen python tools/rules_check.py --staged
