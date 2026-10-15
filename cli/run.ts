@@ -82,7 +82,10 @@ interface AcsRow {
 }
 interface JobsRow { geoid: string; year: number; employment: number | null }
 interface LandRow { geoid: string; land_sqmi: number }
-interface TruthRow { geoid: string; truth_definition: string; sf_parcels: number | null; confidence: string; terms: string }
+interface TruthRow {
+  geoid: string; truth_definition: string; sf_parcels: number | null; confidence: string; terms: string;
+  lot_bins_acres: { lt_0115: number; b0115_025: number; b025_1: number; b1_10: number; ge_10: number; missing: number | null } | null;
+}
 interface RateRow { year: number; ust_10y_pct: number | null; partial_year: boolean }
 
 function loadAssumptions(): { files: AssumptionFile[]; texts: string } {
@@ -266,6 +269,14 @@ async function main(): Promise<void> {
   const usableTruth = new Map(truthRows
     .filter((t) => t.truth_definition === "single_family_detached" && t.sf_parcels != null && t.terms !== "restricted" && ["high", "medium"].includes(t.confidence))
     .map((t) => [t.geoid, t.sf_parcels!]));
+  // Lot room from the county's own lot areas, where they cover most single-family parcels.
+  const usableRoom = new Map(truthRows
+    .filter((t) => usableTruth.has(t.geoid) && t.lot_bins_acres)
+    .flatMap((t) => {
+      const b = t.lot_bins_acres!;
+      const known = b.lt_0115 + b.b0115_025 + b.b025_1 + b.b1_10 + b.ge_10;
+      return known >= 0.8 * t.sf_parcels! ? [[t.geoid, 1 - b.lt_0115 / known] as [string, number]] : [];
+    }));
   const special = param(elig, "eligible_special_case_factor").distribution as { type: "uniform"; min: number; max: number };
   const rc = validation.lot_room.coefficients;
   const eligSettings = {
@@ -296,12 +307,12 @@ async function main(): Promise<void> {
   const mmRefRoom = refRoom(MM_REFERENCE_GEOID, land.get(MM_REFERENCE_GEOID) ?? 0);
   const eligibility = contexts.map((c, i) => {
     const pr = profile(c.geoid, land.get(c.geoid) ?? 0);
-    const e = eligibleLots({ ...pr, parcelCount: usableTruth.get(c.geoid) }, eligSettings, draws, (seed + 7919 * (i + 1)) >>> 0);
+    const e = eligibleLots({ ...pr, parcelCount: usableTruth.get(c.geoid), parcelRoomShare: usableRoom.get(c.geoid) }, eligSettings, draws, (seed + 7919 * (i + 1)) >>> 0);
     c.eligibleLotsDraws = e.draws;
     c.roomShareDraws = e.roomShare;
     const rr = range(e.roomShare);
     return { geoid: c.geoid, name: c.name, confidence: e.confidence, density_class: e.densityClass, basis: e.basis, acs_detached: pr.acsDetached,
-             eligible_lots: roundRange(range(e.draws)), lot_room_share: { p10: Number(rr.p10.toFixed(3)), p50: Number(rr.p50.toFixed(3)), p90: Number(rr.p90.toFixed(3)) } };
+             eligible_lots: roundRange(range(e.draws)), lot_room_basis: usableRoom.has(c.geoid) ? "county parcel lot areas" : "model (density, housing age)", lot_room_share: { p10: Number(rr.p10.toFixed(3)), p50: Number(rr.p50.toFixed(3)), p90: Number(rr.p90.toFixed(3)) } };
   });
   // Demand layer v1 (D-048): share of added supply absorbed within five years.
   const jobs = await read<JobsRow>("qcew_county_annual", ["geoid", "year", "employment"]);

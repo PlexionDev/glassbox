@@ -17,8 +17,9 @@
  *                  boroughs missed by 30–40%), rowhouse-dominant counties
  *                  (attached ≥ 50% of single-unit homes) and dense cores
  *                  (detached < 10% of homes): wide ranges.
- *         Lot room: logistic model on housing density and the share of homes
- *         built before 1940, with that class's validation errors added.
+ *         Lot room: the county's own parcel lot areas where usable; otherwise a
+ *         logistic model on housing density and the share of homes built
+ *         before 1940, with that class's validation errors added.
  */
 
 import { makeRng, randInt } from "./rng.ts";
@@ -38,6 +39,8 @@ export interface EligibilityInput {
   pre1940: number;
   /** Single-family detached parcels counted from the county's own parcel data, if usable. */
   parcelCount?: number;
+  /** Share of those parcels with lots ≥ ~5,000 sq ft, from the county's own lot areas, if usable. */
+  parcelRoomShare?: number;
 }
 
 export interface EligibilitySettings {
@@ -85,6 +88,10 @@ export function eligibleLots(inp: EligibilityInput, s: EligibilitySettings, draw
   const roomCentral = roomShareCentral(inp.density, inp.pre1940, s.roomCoefficients);
   const roomErrs = s.roomErrorsByClass[cls];
   for (let d = 0; d < draws; d++) {
+    if (inp.parcelRoomShare !== undefined) {
+      room[d] = inp.parcelRoomShare; // measured from the county's own parcels
+      continue;
+    }
     const e = roomErrs.length ? roomErrs[randInt(rng, roomErrs.length)]! : 0;
     room[d] = Math.min(1, Math.max(0, roomCentral + e));
   }
