@@ -7,12 +7,14 @@ Why:    The release rates come from national studies, not from these counties; t
         shows whether they match what actually happened county by county (out of sample).
 Caveat: the observed share is net — owners moving in, or older householders becoming owners, add to it —
         so it is a lower bound on how many owners stayed; 2020 counts carry privacy noise in small counties.
-Usage:  uv run python -m pipeline.release_backtest
-Output: validation/release_backtest.json
+Usage:  uv run python -m pipeline.release_backtest                      (PA and NH: tuning data for the 85+ rate)
+        uv run python -m pipeline.release_backtest --validation         (FL, OH, MN, AZ: untouched validation states)
+Output: validation/release_backtest.json, validation/release_validation_states.json
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import math
 from pathlib import Path
@@ -39,8 +41,12 @@ def expected(params: dict, ids: list[str | None], which: str) -> float:
 def main() -> int:
     p = {x["id"]: x for x in yaml.safe_load((ROOT / "assumptions/demographics.yaml").read_text())["parameters"]}
     params = {k: {"central": v["value"], "low": v["distribution"]["min"], "high": v["distribution"]["max"]} for k, v in p.items()}
-    d = pl.read_parquet(ROOT / "data/processed/decennial_tenure_by_age.parquet").filter(pl.col("tenure") == "owner_occupied")
-    out = {"description": __doc__.split("\n\n")[0], "cohorts": {}}
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--validation", action="store_true", help="score the untouched validation states (FL, OH, MN, AZ)")
+    val = ap.parse_args().validation
+    table = "decennial_tenure_by_age_validation" if val else "decennial_tenure_by_age"
+    d = pl.read_parquet(ROOT / f"data/processed/{table}.parquet").filter(pl.col("tenure") == "owner_occupied")
+    out = {"description": __doc__.split("\n\n")[0], "role": "validation states, not used to set any rate" if val else "tuning data for the 85+ rate (D-062)", "cohorts": {}}
     for name, (b10, b20, ids) in COHORTS.items():
         a = d.filter(pl.col("year") == 2010, pl.col("age_band").is_in(b10)).group_by("geoid").agg(pl.col("households").sum().alias("h2010"))
         b = d.filter(pl.col("year") == 2020, pl.col("age_band").is_in(b20)).group_by("geoid").agg(pl.col("households").sum().alias("h2020"))
@@ -56,12 +62,14 @@ def main() -> int:
                 old = (1 - params["dg_release_rate_85_plus"][which]) ** 10
                 return [(a * young + b * old) / (a + b) for a, b in zip(j["w7584"].to_list(), j["w85"].to_list())]
             mids, los, his = mix("central"), mix("high"), mix("low")
+            bounds = lambda i: (los[i], his[i])
             mid, lo, hi = sorted(mids)[len(mids) // 2], sorted(los)[len(los) // 2], sorted(his)[len(his) // 2]
             obs = j["observed"].to_list()
             errs = [math.log(o / m) for o, m in zip(obs, mids)]
             within = sum(l <= o <= h for o, l, h in zip(obs, los, his)) / len(obs)
         else:
             lo, mid, hi = expected(params, ids, "high"), expected(params, ids, "central"), expected(params, ids, "low")
+            bounds = lambda i, lo=lo, hi=hi: (lo, hi)
             obs = j["observed"].to_list()
             errs = [math.log(o / mid) for o in obs]
             within = sum(lo <= o <= hi for o in obs) / len(obs)
@@ -74,8 +82,11 @@ def main() -> int:
             "median_log_error_observed_vs_model": round(sorted(errs)[len(errs) // 2], 3),
             "statewide": {st: round(float(j.filter(pl.col("geoid").str.starts_with(st))["h2020"].sum() / j.filter(pl.col("geoid").str.starts_with(st))["h2010"].sum()), 3)
                           for st in sorted({g[:2] for g in j["geoid"]})},
+            "by_state": {st: {"counties": len(idx), "median_log_error": round(sorted(errs[i] for i in idx)[len(idx) // 2], 3),
+                              "share_within_range": round(sum(lo_i <= obs[i] <= hi_i for i, lo_i, hi_i in ((i, *bounds(i)) for i in idx)) / len(idx), 3)}
+                         for st in sorted({g[:2] for g in j["geoid"]}) for idx in [[i for i, g in enumerate(j["geoid"].to_list()) if g.startswith(st)]]},
         }
-    (ROOT / "validation/release_backtest.json").write_text(json.dumps(out, indent=1) + "\n")
+    (ROOT / ("validation/release_validation_states.json" if val else "validation/release_backtest.json")).write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out, indent=1))
     return 0
 

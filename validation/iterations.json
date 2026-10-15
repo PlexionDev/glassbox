@@ -145,6 +145,29 @@
     "spearman_pencil_share_vs_permits_per_lot": 0.198
    },
    "decision": "D-061: not adopted — with lots as the only scale, the value-to-cost ratio adds no out-of-sample accuracy over lots alone, and the fit runs to a corner (no land, no profit); locked counties not scored; next: model building per lot with demand (job growth, vacancy) alongside the pencil share"
+  },
+  {
+   "family": "demographics_releases",
+   "change": "85+ owner release rate fitted to the 2010→2020 census cohorts in PA and NH (tuning data, 77 counties), 75–84 rate held at 5%",
+   "tuning_error_before": {
+    "rate_85_plus": 0.12,
+    "range": [
+     0.1,
+     0.15
+    ],
+    "mean_abs_log_error": 0.253,
+    "median_log_error": -0.252
+   },
+   "tuning_error_after": {
+    "rate_85_plus": 0.155,
+    "range": [
+     0.12,
+     0.2
+    ],
+    "mean_abs_log_error": 0.06,
+    "median_log_error": 0.0
+   },
+   "decision": "D-062 (Paul's decision): PA and NH are tuning data for releases; validation on FL, OH, MN, AZ"
   }
  ]
 }

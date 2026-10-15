@@ -222,3 +222,16 @@ parameters:
     evidence: derived
     last_reviewed: 2026-10-15
 
+  - id: vg_seasonal_market_share
+    label: "Share of homes held for seasonal or recreational use at or above which a county is labeled a seasonal / second-home market"
+    value: 0.15
+    distribution: { type: fixed }
+    units: share of all homes (ACS B25004 seasonal, recreational or occasional use ÷ B25001)
+    source: "Modeling judgment; ACS 2020–2024 5-year county distribution"
+    citation: >-
+      Across U.S. counties the seasonal share has median 2.7%, 75th percentile 7.9%, 90th percentile 16.8%; 370 counties are at or above 15%. New Hampshire: Carroll 42%, Belknap 29%, Coos 24%, Grafton 24%, Sullivan 18%.
+    rationale: >-
+      Where about one home in seven or more is a second home, new building answers to outside buyers rather than local incomes, so the value gap (cost vs what local new homes sell for) does not describe what limits building. Applied before the value-gap test (D-061).
+    evidence: judgment
+    last_reviewed: 2026-10-15
+

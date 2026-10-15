@@ -53,3 +53,10 @@ test("binding constraint: value gap first, then demand, then zoning", () => {
   assert.equal(run(rich({ absorption: strong, sfOnlyShare: tight })), "zoning");
   assert.equal(run(rich({ absorption: strong, sfOnlyShare: loose })), "none dominant");
 });
+
+test("seasonal / second-home market label comes before the value gap", () => {
+  const resort = county({ hardCostPerHome: 600000, medianValue: 120000, newHomeValue: 200000, medianHouseholdIncome: 40000, seasonalShare: 0.3 });
+  assert.equal(bindingConstraint(valueGap(resort, p, 0.043, D), resort, p), "seasonal / second-home market");
+  const local = { ...resort, seasonalShare: 0.05 };
+  assert.equal(bindingConstraint(valueGap(local, p, 0.043, D), local, p), "value gap");
+});

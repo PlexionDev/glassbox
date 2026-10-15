@@ -29,14 +29,14 @@ parameters:
 
   - id: dg_release_rate_85_plus
     label: "Homes released per year by owners aged 85 and over, as a share of those owners"
-    value: 0.12
-    distribution: { type: triangular, min: 0.1, mode: 0.12, max: 0.15 }
+    value: 0.155
+    distribution: { type: triangular, min: 0.12, mode: 0.155, max: 0.20 }
     units: share per year
-    source: "Glassbox estimate from CDC/NCHS life tables (U.S. 2024 qx 7.8% at 85, 13.8% at 90) and Fannie Mae/Myers retention"
+    source: "Fitted to the 2010 → 2020 census in Pennsylvania and New Hampshire (tuning data, D-062); starting value from CDC/NCHS life tables and Fannie Mae/Myers retention"
     citation: >-
-      About 30% of owners 75+ were still owners 10 years later at 85+ (Fannie Mae/Myers, summary); death rates alone release 8–14% a year at 85–90.
+      Owner households 75+ in 2010 vs 85+ in 2020 (2010 SF1 H17, 2020 DHC H13), all 77 PA and NH counties, with the 75–84 rate at 5%: mean absolute log error 0.253 at the earlier 12%, 0.067 at 15%, 0.059 at 16%; median error ≈ 0 at 15.5%. NCHS U.S. 2024 death rates 7.8% at 85 and 13.8% at 90 bound it from below.
     rationale: >-
-      Applied to owner households 85+.
+      The back-test showed the earlier 12% released too few homes at the oldest ages. The range is widened (12–20%): the observed share still owning is net of older owners moving in, so true exits may be higher. Validated on Florida, Ohio, Minnesota and Arizona, which were not used to fit it.
     evidence: derived
     last_reviewed: 2026-10-15
 

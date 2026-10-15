@@ -21,7 +21,8 @@
  *         counts as homes returned to use; where it grew, homes left occupancy. The share where
  *         buying and rehabbing costs less than a rehabbed home is worth shows where rehab
  *         investment would pay.
- *         Binding constraint: value gap if the median gap is positive; else demand if local
+ *         Binding constraint: seasonal / second-home market where at least vg_seasonal_market_share of
+ *         homes are held for seasonal use; else value gap if the median gap is positive; else demand if local
  *         absorption is weak; else zoning if most single-family lots allow one home only; else
  *         none dominant. Infrastructure is not assessed yet (no national sewer/water capacity data).
  * Why:    Reforms that loosen zoning do little where homes cost more to build than they sell for;
@@ -64,6 +65,8 @@ export interface ValueGapCounty {
   absorption?: Float64Array;
   /** Share of single-family lots zoned for one home only, per draw. */
   sfOnlyShare?: Float64Array;
+  /** Share of homes vacant for seasonal, recreational or occasional use (ACS B25004 ÷ B25001). */
+  seasonalShare?: number;
 }
 
 export interface ValueGapResult {
@@ -84,7 +87,7 @@ export interface ValueGapResult {
   rehabGap: Float64Array;
 }
 
-export type BindingConstraint = "value gap" | "demand" | "zoning" | "none dominant";
+export type BindingConstraint = "seasonal / second-home market" | "value gap" | "demand" | "zoning" | "none dominant";
 
 /** Price a household can pay: monthly budget (front-end DTI × income / 12) covers principal and interest, tax, insurance and mortgage insurance. */
 export function affordablePrice(income: number, mortgageRate: number, dti: number, downShare: number, taxRate: number, insurance: number, pmiRate: number, years = 30): number {
@@ -151,6 +154,8 @@ export function valueGap(c: ValueGapCounty, p: Draws, treasury10y: number, draws
 
 export function bindingConstraint(r: ValueGapResult, c: ValueGapCounty, p: Draws): BindingConstraint {
   const med = (a: Float64Array) => { const s = Float64Array.from(a).sort(); return s[Math.floor(s.length / 2)]!; };
+  // Resort and second-home counties: building answers to outside buyers, not local incomes (D-061).
+  if ((c.seasonalShare ?? 0) >= get(p, "vg_seasonal_market_share")[0]!) return "seasonal / second-home market";
   if (med(r.gap) > 0) return "value gap";
   const weak = get(p, "vg_weak_demand_absorption")[0]!;
   if (c.absorption && med(c.absorption) < weak) return "demand";

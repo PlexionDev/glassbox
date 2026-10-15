@@ -103,7 +103,7 @@ interface AcsRow {
   occupied: number | null; vacant_for_rent: number | null; vacant_for_sale: number | null;
   owner_1_detached: number | null; renter_1_detached: number | null;
   median_household_income_usd: number | null; median_real_estate_taxes_usd: number | null; vacant_other: number | null;
-  median_value_built_2020_later_usd: number | null; household_income_p60_usd: number | null; household_income_p80_usd: number | null;
+  median_value_built_2020_later_usd: number | null; household_income_p60_usd: number | null; household_income_p80_usd: number | null; vacant_seasonal: number | null;
 }
 interface JobsRow { geoid: string; year: number; employment: number | null }
 interface LandRow { geoid: string; land_sqmi: number }
@@ -175,7 +175,7 @@ async function main(): Promise<void> {
   const mine = permits.filter((r) => r.state_fips === stateFips);
   if (mine.length === 0) throw new Error(`no permit data for state FIPS ${stateFips} — run \`make data\``);
   const records: PermitRecord[] = mine.map((r) => ({ geoid: r.geoid, name: r.county_name, year: Number(r.year), units: num(r.units_total) }));
-  const acs = new Map((await read<AcsRow>("acs5_housing", ["geoid", "units_1_detached", "units_1_attached", "housing_units", "built_1939_earlier", "year_built_total", "median_gross_rent_usd", "median_value_usd", "occupied", "vacant_for_rent", "vacant_for_sale", "owner_1_detached", "renter_1_detached", "median_household_income_usd", "median_real_estate_taxes_usd", "vacant_other", "median_value_built_2020_later_usd", "household_income_p60_usd", "household_income_p80_usd"])).map((r) => [r.geoid, r]));
+  const acs = new Map((await read<AcsRow>("acs5_housing", ["geoid", "units_1_detached", "units_1_attached", "housing_units", "built_1939_earlier", "year_built_total", "median_gross_rent_usd", "median_value_usd", "occupied", "vacant_for_rent", "vacant_for_sale", "owner_1_detached", "renter_1_detached", "median_household_income_usd", "median_real_estate_taxes_usd", "vacant_other", "median_value_built_2020_later_usd", "household_income_p60_usd", "household_income_p80_usd", "vacant_seasonal"])).map((r) => [r.geoid, r]));
   const rates = (await read<RateRow>("treasury_yields_annual", ["year", "ust_10y_pct", "partial_year"]))
     .filter((r) => !r.partial_year && r.ust_10y_pct != null).sort((a, b) => Number(a.year) - Number(b.year));
   const rateRow = rates[rates.length - 1]!;
@@ -564,6 +564,7 @@ async function main(): Promise<void> {
       pre1940: a?.built_1939_earlier && a.year_built_total ? a.built_1939_earlier / a.year_built_total : 0,
       absorption: c.absorptionDraws,
       sfOnlyShare: c.sfOnlyShareDraws,
+      seasonalShare: a?.vacant_seasonal && a.housing_units ? a.vacant_seasonal / a.housing_units : 0,
     };
     const r = valueGap(county, params, treasury10y, draws);
     return { c, r, constraint: bindingConstraint(r, county, params) };
@@ -736,8 +737,8 @@ async function main(): Promise<void> {
       }] : []),
     ],
     value_gap: {
-      method: "Per county, new single-family home: cost floor (permit-valuation hard cost × hazard multiplier, soft costs, fees, construction financing, interest on land and predevelopment during approval, land from its cost share, builder net profit) vs value ceiling (the lower of the county median value × the new-home premium and the price a median-income household can afford at the 10-year Treasury + mortgage spread, with local property tax and homeowners insurance). Binding constraint: value gap if the median gap is positive, else demand if absorption is weak, else zoning if most single-family lots allow one home, else none dominant; infrastructure not yet assessed. Rehab lens: recoverable long-term vacant homes returned to use per year where buying and rehabbing costs less than a rehabbed home is worth (D-061).",
-      constraint_counts: Object.fromEntries(["value gap", "demand", "zoning", "none dominant"].map((k) => [k, valueGaps.filter((x) => x.constraint === k).length])),
+      method: "Per county, new single-family home: cost floor (permit-valuation hard cost × hazard multiplier, soft costs, fees, construction financing, interest on land and predevelopment during approval, land from its cost share, builder net profit) vs value ceiling (the lower of the county median value × the new-home premium and the price a median-income household can afford at the 10-year Treasury + mortgage spread, with local property tax and homeowners insurance). Binding constraint: seasonal / second-home market where ≥ 15% of homes are held for seasonal use, else value gap if the median gap is positive, else demand if absorption is weak, else zoning if most single-family lots allow one home, else none dominant; infrastructure not yet assessed. Rehab lens: recoverable long-term vacant homes returned to use per year where buying and rehabbing costs less than a rehabbed home is worth (D-061).",
+      constraint_counts: Object.fromEntries(["seasonal / second-home market", "value gap", "demand", "zoning", "none dominant"].map((k) => [k, valueGaps.filter((x) => x.constraint === k).length])),
       net_homes_five_year: { definition: "net additions to homes in use: new homes permitted + long-term vacant homes returned to use, net of homes newly going vacant and of demolitions (observed ACS change 2017–21 → 2020–24, continued at its recent pace)", total: roundRange(range(netHomesDraws)), new_permitted: roundRange(baseline.state.total), vacant_returned_net: roundRange(range(rehabStateDraws)) },
       homes_reaching_market_five_year: { definition: "net homes + homes released by older owners that reach the market (turnover of existing homes, D-062) — compare with gross household formation, not net", total: roundRange(range(toMarketDraws)), released_by_older_owners: roundRange(range(releaseStateDraws)) },
       counties: valueGaps.map(({ c, r, constraint }) => ({
@@ -811,7 +812,7 @@ async function main(): Promise<void> {
     console.log(`  ${name}: ${top.join("; ")}`);
   }
   console.log(`  baseline: ${sensitivity.baseline.map((b) => `${b.assumption} ${fmt(b.p50)}`).join("; ")}`);
-  const vgCounts = ["value gap", "demand", "zoning", "none dominant"].map((k) => `${k} ${valueGaps.filter((x) => x.constraint === k).length}`).join(", ");
+  const vgCounts = ["seasonal / second-home market", "value gap", "demand", "zoning", "none dominant"].map((k) => `${k} ${valueGaps.filter((x) => x.constraint === k).length}`).join(", ");
   console.log(`\nValue gap (new single-family home; D-061): binding constraint by county — ${vgCounts}.`);
   console.log(`  Net homes 2027–2031 = new permitted ${fmtRange(baseline.state.total)} + long-term vacant returned, net ${fmtRange(range(rehabStateDraws))} = ${fmtRange(range(netHomesDraws))}.`);
   console.log(`  Homes reaching the market for new households (adds ${fmtRange(range(releaseStateDraws))} released by older owners — turnover, not net additions) = ${fmtRange(range(toMarketDraws))}.`);
