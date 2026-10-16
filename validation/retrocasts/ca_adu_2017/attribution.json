@@ -1,0 +1,69 @@
+{
+ "note": "After scoring (tuning case). County model figures are the pre-registered statewide median split by each county's share of the modelled five-year ADU increment.",
+ "statewide": {
+  "actual": 21618,
+  "model_p50": 12618,
+  "log_error": 0.538
+ },
+ "los_angeles": {
+  "actual": 11729,
+  "model": 2084,
+  "ratio": 5.63,
+  "actual_per_1000_homes_yr": 3.41,
+  "share_of_statewide_gap": 1.07
+ },
+ "without_los_angeles": {
+  "actual": 9889,
+  "model": 10534,
+  "ratio": 0.94,
+  "log_error": -0.063
+ },
+ "by_uptake_type": {
+  "urban": {
+   "actual": 20444,
+   "model_median_share": 11217,
+   "ratio": 1.82,
+   "actual_per_1000_homes_yr": 1.48,
+   "model_per_1000_homes_yr": 0.81,
+   "counties": 24
+  },
+  "not urban": {
+   "actual": 1174,
+   "model_median_share": 1401,
+   "ratio": 0.84,
+   "actual_per_1000_homes_yr": 0.51,
+   "model_per_1000_homes_yr": 0.61,
+   "counties": 34
+  }
+ },
+ "by_year": {
+  "actual": {
+   "2018": 8912,
+   "2019": 12706
+  },
+  "actual_2019_over_2018": 1.43,
+  "model_2019_over_2018_linear_ramp": 1.5
+ },
+ "home_value": {
+  "spearman_log_ratio_vs_log_value": 0.55,
+  "counties": 52
+ },
+ "absorption_median": 0.985,
+ "coverage": {
+  "counties_without_2018_19_rows": [
+   "Lassen",
+   "Madera",
+   "Modoc",
+   "Sierra",
+   "Trinity",
+   "Tuolumne"
+  ],
+  "counties_with_one_year": [
+   "Colusa",
+   "Kings",
+   "Lake",
+   "Siskiyou",
+   "Sutter"
+  ]
+ }
+}
