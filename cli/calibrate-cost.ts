@@ -95,6 +95,19 @@ async function main(): Promise<void> {
   const err = (o: Obs, os: Obs[], m: number) => Math.log((o.observed + 0.5) / (level(os, m) * P(o, m) * o.lots + 0.5));
   const mae = (xs: number[]) => xs.reduce((s, x) => s + Math.abs(x), 0) / xs.length;
 
+  if (process.argv.includes("--attribution")) {
+    // Stage B1: stage values behind each steady county's hide-one building estimate (multiplier 1, σ central):
+    // estimate = level A (refit without the county) × share that pencils × single-family lots. Locked counties are left out.
+    const rows = tune.map((o) => {
+      const rest = tune.filter((q) => q !== o);
+      const A = level(rest, 1);
+      return { geoid: o.geoid, observed: Number(o.observed.toFixed(1)), lots: o.lots, households: o.households, p_pencil: Number(P(o, 1).toFixed(4)),
+        level: Number(A.toPrecision(4)), estimate: Number((A * P(o, 1) * o.lots).toFixed(1)), log_miss: Number(err(o, rest, 1).toFixed(3)) };
+    });
+    writeFileSync("validation/diagnostics/building_attribution_rows.json", JSON.stringify({ method: "steady counties (tuning only), multiplier 1, σ central; log_miss = log((observed + 0.5) / (estimate + 0.5))", rows }) + "\n");
+    console.log(`${rows.length} counties`);
+    return;
+  }
   if (process.argv.includes("--sigma-check")) {
     // E-037 check: across σ's range, refit the level on tuning counties (multiplier 1) and compare estimated with
     // observed single-family permits in steadily building counties (Allegheny, York), plus hide-one error overall.

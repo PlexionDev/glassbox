@@ -1043,6 +1043,20 @@
    },
    "note": "Rule triggered for urban only. Weak evidence: none of the 12 rows is complete (water and Act 209 traffic fees are rarely published per home); value-based fees assume a ,000 construction value.",
    "closed": "2026-10-16"
+  },
+  {
+   "id": "E-040",
+   "date": "2026-10-16",
+   "stage": "B1 building exposure",
+   "title": "Exposure for new single-family building: lots vs households added",
+   "hypothesis": "The lots-based building estimate is ~3× too high in 64% of urban steady counties (Allegheny at the urban median) because single-family lots overstate where new homes can go in built-out, slow-growing counties; households added track permits better (ρ 0.87 vs 0.78)",
+   "role": "tuning",
+   "change": "estimate = level × share that pencils × X with X ∈ {single-family lots (current); households added per year 2010–20 from the census, floored at 0.1% of households; lots × (1 − pre-1940 share)}; level refit without the county",
+   "decisions": "D-061",
+   "expected": "households-added exposure removes most of the urban bias and lowers hide-one error",
+   "rule": "keep the best X only if (a) hide-one-county mean |log error| beats lots by more than one state-clustered SE, (b) hide-one-STATE error also improves (transfer, D-065), and (c) the urban median miss moves inside ±0.5; this changes the value-gap building diagnostic only — any use in scenarios is a separate experiment",
+   "registered": "2026-10-16",
+   "decision": "pending"
   }
  ]
 }

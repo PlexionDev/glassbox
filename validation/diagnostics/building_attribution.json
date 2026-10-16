@@ -1,0 +1,152 @@
+{
+ "description": "Stage B1: why the lots-based building estimate misses (Allegheny \u2248 3\u00d7 too high) \u2014 error attribution.",
+ "counties": 1108,
+ "pencil_response_within_class": {
+  "slope": 0.275,
+  "se": 0.042,
+  "model_assumes": 1.0
+ },
+ "exposure_rank_correlation_with_permits": {
+  "single-family lots": 0.777,
+  "households added per year 2010-20": 0.868
+ },
+ "screening_rank_correlation_with_miss": {
+  "pre1940": -0.5,
+  "hh_growth_2010_20": 0.433,
+  "lf_growth_2015_24": 0.446,
+  "vacancy": 0.037,
+  "p_pencil": -0.322
+ },
+ "bias_by_class": {
+  "rural": {
+   "n": 673,
+   "median_log_miss": -0.002,
+   "factor": 1.0
+  },
+  "suburban": {
+   "n": 390,
+   "median_log_miss": 0.014,
+   "factor": 1.01
+  },
+  "urban": {
+   "n": 45,
+   "median_log_miss": -1.112,
+   "factor": 0.33
+  }
+ },
+ "allegheny": {
+  "geoid": "42003",
+  "observed": 1316.8,
+  "lots": 373731,
+  "households": 545802,
+  "p_pencil": 0.5221,
+  "level": 0.02052,
+  "estimate": 4003.5,
+  "log_miss": -1.112,
+  "class": "urban",
+  "pre1940": 0.2814113412883738,
+  "hh_growth_2010_20": 0.003148694011176456,
+  "lf_growth_2015_24": -0.0007515276377457747,
+  "vacancy": 0.031161412745381704,
+  "permits_per_lot": 0.003523389817810136
+ },
+ "urban_counties_most_overestimated": [
+  {
+   "geoid": "36119",
+   "observed": 288.4,
+   "estimate": 3013.7,
+   "log_miss": -2.345,
+   "pre1940": 0.2751180399535447,
+   "hh_growth_2010_20": 0.005633299497899147
+  },
+  {
+   "geoid": "36085",
+   "observed": 116.8,
+   "estimate": 1220.8,
+   "log_miss": -2.343,
+   "pre1940": 0.17540258150481255,
+   "hh_growth_2010_20": 0.004549384824223068
+  },
+  {
+   "geoid": "17031",
+   "observed": 1096.2,
+   "estimate": 10549.4,
+   "log_miss": -2.264,
+   "pre1940": 0.2777895649141025,
+   "hh_growth_2010_20": 0.005969425895449909
+  },
+  {
+   "geoid": "34039",
+   "observed": 226.4,
+   "estimate": 2106.3,
+   "log_miss": -2.228,
+   "pre1940": 0.2353461873484474,
+   "hh_growth_2010_20": 0.006330575260784288
+  },
+  {
+   "geoid": "36059",
+   "observed": 630.4,
+   "estimate": 5371.3,
+   "log_miss": -2.142,
+   "pre1940": 0.19204498960429522,
+   "hh_growth_2010_20": 0.0015396930151467814
+  },
+  {
+   "geoid": "26163",
+   "observed": 944.6,
+   "estimate": 7094.3,
+   "log_miss": -2.016,
+   "pre1940": 0.2124161915806477,
+   "hh_growth_2010_20": 0.0009424193518137169
+  },
+  {
+   "geoid": "34031",
+   "observed": 183.8,
+   "estimate": 1241.4,
+   "log_miss": -1.908,
+   "pre1940": 0.2881506436474792,
+   "hh_growth_2010_20": 0.006004737973470675
+  },
+  {
+   "geoid": "34007",
+   "observed": 328.2,
+   "estimate": 2015.5,
+   "log_miss": -1.814,
+   "pre1940": 0.17416056208893504,
+   "hh_growth_2010_20": 0.004310135190364495
+  },
+  {
+   "geoid": "51810",
+   "observed": 315.8,
+   "estimate": 1901.5,
+   "log_miss": -1.794,
+   "pre1940": 0.009503695881731784,
+   "hh_growth_2010_20": 0.007757939080789589
+  },
+  {
+   "geoid": "44001",
+   "observed": 36.8,
+   "estimate": 208.2,
+   "log_miss": -1.722,
+   "pre1940": 0.3248207263474439,
+   "hh_growth_2010_20": 0.003980169519226973
+  },
+  {
+   "geoid": "06001",
+   "observed": 1147.8,
+   "estimate": 6407.2,
+   "log_miss": -1.719,
+   "pre1940": 0.19612624997645994,
+   "hh_growth_2010_20": 0.008218851563194907
+  },
+  {
+   "geoid": "24510",
+   "observed": 133.4,
+   "estimate": 717.7,
+   "log_miss": -1.68,
+   "pre1940": 0.41467366251796417,
+   "hh_growth_2010_20": 0.0006288620985928084
+  }
+ ],
+ "urban_share_overestimated_2x_or_more": 0.644
+}
