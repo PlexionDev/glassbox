@@ -294,4 +294,5 @@ test("Missing middle gross units (Minneapolis case, D-072): increment × u ÷ ((
   const net = r.countyTotalDraws![0]![0]!;
   assert.ok(Math.abs(r.grossCountyTotalDraws[0]![0]! - (net * u) / ((u - 1) * (1 - s))) < 1e-9);
   assert.ok(r.grossCountyTotalDraws[0]![0]! >= net);
+  assert.ok(Math.abs(r.grossNetOfSubstitutionCountyTotalDraws[0]![0]! - (net * u) / (u - 1)) < 1e-9);
 });

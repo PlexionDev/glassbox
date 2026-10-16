@@ -8,7 +8,7 @@
    "geography": "City of Spokane (place within Spokane County, 53063)",
    "tests": "city-level missing middle (fresh city)",
    "as_of": "set at pre-registration from the ordinance's effective date (official text)",
-   "status": "not pre-registered; outcomes unopened"
+   "status": "EXPOSED (found 2026-10-16): production assumption mm_ramp_years (last reviewed 2026-10-14) cites Spokane's middle-housing share of permits 2020–2025, i.e. its post-reform outcome, read before Spokane was chosen as a fresh case; decision pending (relabel as tuning and choose another fresh case, or keep with the exposure disclosed)"
   },
   {
    "id": "raleigh_missing_middle_2021",
@@ -118,7 +118,7 @@
   "treatment_window": "Enforceable from about 2024-09-03, not 2024-01-01. Latest complete annual permit data today: 2025 (BPS, released May 2026) — about 16 months of enforceable law, one full calendar year."
  },
  "montana_scoring_note": "A five-year forecast cannot be scored on one calendar year of enforceable law; a score now would test only the first ramp year. Both Montana cases become scorable on a two-year window (2025–2026) once BPS publishes 2026 annual data (about May 2027), if the freeze date allows; their outcome data stay unopened until then and until pre-registration.",
- "disclosure": "The national county permit table (data/processed, BPS through 2025) holds rows for every county, including Spokane County, Montana's counties and Wake and Durham counties (Raleigh) after their reforms; it is processed in bulk for all-states health checks, and no row for these places after their reform dates has been read, summarised or plotted. As-of builds cut every table at the cutoff, and city permit files are downloaded only up to it.",
+ "disclosure": "The national county permit table (data/processed, BPS through 2025) holds rows for every county, including Spokane County, Montana's counties and Wake and Durham counties (Raleigh) after their reforms; it is processed in bulk for all-states health checks, and no row for these places after their reform dates has been read, summarised or plotted. As-of builds cut every table at the cutoff, and city permit files are downloaded only up to it. Correction (2026-10-16): Spokane's post-reform middle-housing share of permits (2020–2025) was read on 2026-10-14 and cited in the production assumption mm_ramp_years, before Spokane was chosen; its 'outcomes unopened' status was therefore wrong (see its status).",
  "sealed_places": [
   {
    "case_id": "spokane_boca_2022",

@@ -431,7 +431,7 @@ export function runMissingMiddleBenchmark(args: {
   costFactor?: number;
   /** E-047: change in the small-builder risk premium from today entered by a stress (decimal); default 0. */
   premiumShift?: number;
-}): ScenarioResult & { grossCountyTotalDraws: Float64Array[] } {
+}): ScenarioResult & { grossCountyTotalDraws: Float64Array[]; grossNetOfSubstitutionCountyTotalDraws: Float64Array[] } {
   const { counties, reference, treasury10y, years, draws: D, params } = args;
   const rate = get(params, "mm_portland_rate_per_1000");
   const units = get(params, "mm_units_per_project");
@@ -470,6 +470,9 @@ export function runMissingMiddleBenchmark(args: {
   // Gross units in the new buildings (what permit counts record), per county and draw: the increment is net of the
   // home each project replaces and of substitution, so gross = increment × u ÷ ((u − 1)(1 − substitution)) (D-072).
   const grossCountyTotal = counties.map(() => new Float64Array(D));
+  // The same without the projects that would have been built anyway (substitution): those are already in a baseline
+  // fitted on actual permits, so a with-reform total adds projects × u × (1 − substitution) = increment × u ÷ (u − 1).
+  const grossNetSubCountyTotal = counties.map(() => new Float64Array(D));
   const countyYear = counties.map((c, ci) => {
     const yd = years.map(() => new Float64Array(D));
     for (let d = 0; d < D; d++) {
@@ -493,10 +496,11 @@ export function runMissingMiddleBenchmark(args: {
       for (let h = 0; h < years.length; h++) yd[h]![d] = inc[h]!;
       const net = inc.reduce((a, b) => a + b, 0);
       grossCountyTotal[ci]![d] = u > 1 && subst[d]! < 1 ? (net * u) / ((u - 1) * (1 - subst[d]!)) : 0;
+      grossNetSubCountyTotal[ci]![d] = u > 1 ? (net * u) / (u - 1) : 0;
     }
     return yd;
   });
-  return { ...summarize("missing_middle_benchmark", years, counties, countyYear, D), grossCountyTotalDraws: grossCountyTotal };
+  return { ...summarize("missing_middle_benchmark", years, counties, countyYear, D), grossCountyTotalDraws: grossCountyTotal, grossNetOfSubstitutionCountyTotalDraws: grossNetSubCountyTotal };
 }
 
 export function runParkingBenchmark(args: {

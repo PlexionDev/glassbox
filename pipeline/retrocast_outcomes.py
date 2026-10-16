@@ -40,9 +40,14 @@ def place_units_2_4(case: dict) -> dict:
     files), downloaded only now, after the gate."""
     _gate(case)
     from adapters.national import census_bps_place as bp
-    from pipeline.retrocast import _fetch
+    from pipeline.retrocast import _fetch, sealed_places
     y0, y1 = case["outcome"]["years"]
     geoid = case["place"]["geoid"]
+    region = bp._region(geoid[:2])
+    for s in sealed_places():  # region files hold every place: never fetch a sealed place's outcome years
+        st = s.get("state") or s["geoid"][:2]
+        if s["case_id"] != case["id"] and bp._region(st) == region and y1 >= s["first_sealed_year"]:
+            raise SystemExit(f"{case['id']}: {region[0]} region place files for {y0}–{y1} hold sealed outcome years of {s['case_id']}")
     src = {"fetch": {"places": [geoid], "years": [y0, y1]}}
     raw, recs = _fetch(f"bps_place_{case['id']}_outcome", bp.files(src))
     df = bp.clean(raw, src).filter(pl.col("geoid") == geoid)

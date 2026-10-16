@@ -755,7 +755,9 @@ async function main(): Promise<void> {
       const sb = runBase(sin.input, draws, params);
       const countyBase = Float64Array.from({ length: draws }, (_, d) => baseline.countyYearDraws![ci]!.reduce((t, y) => t + y[d]!, 0));
       const share2 = contexts[ci]!.shareMultiUnit;
-      const mmGross = Float64Array.from(middle.grossCountyTotalDraws[ci]!, (x) => x * share);
+      // Units in the new buildings, less the projects that would have happened anyway (already in the fitted baseline).
+      const mmGross = Float64Array.from(middle.grossNetOfSubstitutionCountyTotalDraws[ci]!, (x) => x * share);
+      const mmGrossAll = Float64Array.from(middle.grossCountyTotalDraws[ci]!, (x) => x * share);
       const parkingPlace = Float64Array.from({ length: draws }, (_, d) => {
         const denom = countyBase[d]! * share2;
         return denom > 0 ? sb.stateTotalDraws[d]! * (parking.countyTotalDraws![ci]![d]! / denom) : 0;
@@ -765,7 +767,9 @@ async function main(): Promise<void> {
         structure: "units in 2–4 unit buildings (BPS units_2 + units_34)",
         note: "BPS counts units in new buildings only: units created inside or added onto existing structures are excluded (Census BPS definitions), and the missing-middle benchmark models new buildings too.",
         baseline_five_year_total: roundRange(sb.state.total),
-        missing_middle_gross_units: roundRange(range(mmGross)),
+        missing_middle_gross_units_added: { ...roundRange(range(mmGross)), note: "units in the new buildings, less those built anyway (already in the baseline); this enters the with-reform total" },
+        missing_middle_gross_units_all: roundRange(range(mmGrossAll)),
+        known_limits: "missing middle prices its projects with today's required parking (understates the bundle with the 2021 parking change); fees use the benchmark's Pennsylvania-based figures",
         parking_uplift_units: roundRange(range(parkingPlace)),
         with_reform_five_year_total: roundRange(range(withReform)),
       };
