@@ -1492,6 +1492,20 @@
    },
    "note": "Upper bound widened as Paul decided after E-051; only ADU results moved (state medians -1.4% to +2.2%, ranges slightly wider); baseline, missing middle and the other scenarios unchanged. Golden accepted under E-052.",
    "closed": "2026-10-16"
+  },
+  {
+   "id": "E-053",
+   "date": "2026-10-16",
+   "stage": "D re-tune",
+   "title": "ADU other-types variant: garage conversions, interior conversions and junior ADUs, attached additions (D-076)",
+   "hypothesis": "Real bills and permit counts cover ADU types the detached benchmark leaves out; a variant with each type's own size, cost, rent and eligible-lot share, calibrated on California's all-type ADU permits split by surveyed type shares, gives a comparator for all-type outcomes without touching the benchmark",
+   "role": "tuning",
+   "change": "new optional variant in model/src/benchmarks.ts (runAduBenchmark with type settings) and a separate adu_types_variant block in run outputs (components, other-types total, all-types total paired with the benchmark); new assumptions adu_types_* in assumptions/scenarios.yaml from the UC Berkeley CCI 2021 statewide owner survey (shares, cost per sq ft, implied size, rents), EIA RECS 2020 (garages, basements), Seattle OPCD 2024 and the Portland 2013 survey as cross-checks; unsourced pieces widened and marked judgment",
+   "decisions": "D-076",
+   "expected": "benchmark and every existing scenario unchanged (golden summaries identical; full hashes change only by the new block); in California the variant's 2022–2023 other-types total reproduces about 47% of HCD's ADU permits by construction; outside California it scales with the transfer factor",
+   "rule": "keep if existing results are unchanged and the variant's assumptions are sourced or marked judgment with wide ranges; accept golden under E-053",
+   "registered": "2026-10-16",
+   "decision": "pending"
   }
  ]
 }
