@@ -86,6 +86,8 @@ const { values } = parseArgs({ options: {
   "data-dir": { type: "string", default: "data/processed" },
   // Pin assumptions for a what-if (`--set id=value`, repeatable); part of the run ID and the reproduce command.
   set: { type: "string", multiple: true },
+  // Demand shock for stress tests (E-032): added to every county's annual job and labour-force growth, e.g. "jobs=-0.02,lf=-0.01".
+  "demand-shock": { type: "string" },
 } });
 const stateFips = values.state!.padStart(2, "0");
 const REFERENCE_FIPS = "06"; // California: sibling evidence for the ADU scenario
@@ -93,6 +95,7 @@ const MM_REFERENCE_GEOID = "41051"; // Multnomah County, OR (Portland): sibling 
 const TOD_ANCHOR_GEOID = "24031"; // Montgomery County, MD: strong-market anchor for the TOD market factor (D-053)
 const SENSITIVITY_DRAWS = values["sensitivity-draws"] ? Number(values["sensitivity-draws"]) : 1000; // tornado re-runs use fewer draws; same seed
 const OUT_DIR = values["out-dir"]!;
+const demandShock = Object.fromEntries([["jobs", 0], ["lf", 0], ...(values["demand-shock"] ?? "").split(",").filter(Boolean).map((kv) => { const [k, x] = kv.split("="); if ((k !== "jobs" && k !== "lf") || !Number.isFinite(Number(x))) throw new Error(`--demand-shock ${kv}: use jobs=<rate>,lf=<rate>`); return [k, Number(x)]; })]) as { jobs: number; lf: number };
 const LIVE_DRAWS = 1000; // live recompute; published ranges use the production count (baseline.yaml draws)
 const SENS_MODE = values.live && values.sensitivity === "auto" ? "cache-only" : values.sensitivity!;
 if (!["auto", "compute", "cache-only", "skip"].includes(SENS_MODE)) throw new Error(`--sensitivity ${SENS_MODE}: use auto, compute, cache-only or skip`);
@@ -193,7 +196,9 @@ async function main(): Promise<void> {
   const file = (version: string) => files.find((f) => f.version.startsWith(version))!;
   const base = file("baseline");
   const bench = file("benchmarks");
-  const v = (f: AssumptionFile, id: string) => param(f, id).value;
+  // `--set` also reaches fixed baseline settings (E-032 stress tests): a pinned baseline id overrides its value.
+  const pinsAll = new Map((values.set ?? []).map((s) => { const [id, x] = s.split("="); if (!id || x === undefined || !Number.isFinite(Number(x))) throw new Error(`--set ${s}: use id=number`); return [id, Number(x)] as const; }));
+  const v = (f: AssumptionFile, id: string) => (pinsAll.has(id) && f.parameters.some((q) => q.id === id) ? pinsAll.get(id)! : param(f, id).value);
   const damping = param(base, "trend_damping");
   const productionDraws = v(base, "draws");
   const draws = values.draws ? Number(values.draws) : values.live ? LIVE_DRAWS : productionDraws;
@@ -231,8 +236,10 @@ async function main(): Promise<void> {
   const vg = file("value-gap");
   const dg = file("demographics");
   const ids = [...scen.parameters, ...hz.parameters, ...vg.parameters, ...dg.parameters].map((p) => p.id);
-  const pins = (values.set ?? []).map((s) => { const [id, v] = s.split("="); if (!id || v === undefined || !Number.isFinite(Number(v))) throw new Error(`--set ${s}: use id=number`); return [id, Number(v)] as const; });
-  const applyPins = (p: Draws) => { for (const [id, v] of pins) { if (!p.has(id)) throw new Error(`--set ${id}: unknown assumption`); p.set(id, new Float64Array(p.get(id)!.length).fill(v)); } return p; };
+  const pins = [...pinsAll];
+  const known = (id: string) => files.some((f) => f.parameters.some((q) => q.id === id));
+  for (const [id] of pins) if (!known(id)) throw new Error(`--set ${id}: unknown assumption`);
+  const applyPins = (p: Draws) => { for (const [id, x] of pins) if (p.has(id)) p.set(id, new Float64Array(p.get(id)!.length).fill(x)); return p; };
   const params = applyPins(drawParameters(files, ids, draws, seed));
 
   // Economic conditions, relative to the years that set the starting level.
@@ -246,6 +253,8 @@ async function main(): Promise<void> {
     yearsToFirstReport: v(base, "horizon_start_year") - (lastDataYear - (startYears - 1) / 2),
   });
   const shift0 = v(base, "treasury_10y_shift_pp");
+  // One rate everywhere (E-042): scenario pro formas and the value gap use the same shifted 10-year Treasury as the baseline.
+  const treasuryForProjects = treasury10y + shift0 / 100;
   const drift0 = v(base, "cost_to_value_drift_pct");
 
   type Over = Partial<{ fit: number; cap: number; damping: number; shift: number; drift: number }>;
@@ -419,7 +428,7 @@ async function main(): Promise<void> {
     const growth = e0 && e1 ? (e1 / e0) ** (1 / (JOBS_TO - JOBS_FROM)) - 1 : 0;
     const l0 = laus.get(`${c.geoid}|${JOBS_FROM}`), l1 = laus.get(`${c.geoid}|${JOBS_TO}`);
     const lfGrowth = l0 && l1 ? (l1 / l0) ** (1 / (JOBS_TO - JOBS_FROM)) - 1 : 0;
-    c.absorptionDraws = absorptionDraws({ availableVacancy: vacancy, jobGrowth: growth, laborForceGrowth: lfGrowth }, demandDrawsP);
+    c.absorptionDraws = absorptionDraws({ availableVacancy: vacancy, jobGrowth: growth + demandShock.jobs, laborForceGrowth: lfGrowth + demandShock.lf }, demandDrawsP);
     const r = range(c.absorptionDraws);
     return { geoid: c.geoid, name: c.name, available_vacancy: Number(vacancy.toFixed(4)), job_growth_per_year: Number(growth.toFixed(4)), labour_force_growth_per_year: Number(lfGrowth.toFixed(4)),
              absorption: { p10: Number(r.p10.toFixed(3)), p50: Number(r.p50.toFixed(3)), p90: Number(r.p90.toFixed(3)) } };
@@ -564,8 +573,8 @@ async function main(): Promise<void> {
   };
   const applyHazards = (p: Draws, D: number) => (["adu", "middle", "midrise", "own"] as const).forEach((part) => ensureHazards(p, D, part));
   const scenarios = (p: Draws, D: number, baseCY: Float64Array[][]) => ({
-    adu: () => (ensureHazards(p, D, "adu"), runAduBenchmark({ counties: contexts, reference: aduRef, treasury10y, years, draws: D, params: p, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(p), calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS })),
-    middle: () => (ensureHazards(p, D, "middle"), runMissingMiddleBenchmark({ counties: contexts, reference: mmRef, treasury10y, years, draws: D, params: p, minUnits: v(bench, "middle_min_units"), maxUnits: v(bench, "middle_max_units") })),
+    adu: () => (ensureHazards(p, D, "adu"), runAduBenchmark({ counties: contexts, reference: aduRef, treasury10y: treasuryForProjects, years, draws: D, params: p, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(p), calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS })),
+    middle: () => (ensureHazards(p, D, "middle"), runMissingMiddleBenchmark({ counties: contexts, reference: mmRef, treasury10y: treasuryForProjects, years, draws: D, params: p, minUnits: v(bench, "middle_min_units"), maxUnits: v(bench, "middle_max_units") })),
     parking: () => (ensureHazards(p, D, "own"), runParkingBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p })),
     tod: (homes = todHomes, market = true) => (ensureHazards(p, D, "midrise"), runTodBenchmark({ counties: contexts, stationAreaHomes: homes, years, draws: D, params: p, anchor: market ? todAnchor : undefined })),
     fees: () => (ensureHazards(p, D, "own"), runFeeBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p, feeBeforePerUnit: feeBefore, cutShare: cut })),
@@ -660,7 +669,7 @@ async function main(): Promise<void> {
       sfOnlyShare: c.sfOnlyShareDraws,
       seasonalShare: a?.vacant_seasonal && a.housing_units ? a.vacant_seasonal / a.housing_units : 0,
     };
-    const r = valueGap(county, params, treasury10y, draws);
+    const r = valueGap(county, params, treasuryForProjects, draws);
     return { c, r, constraint: bindingConstraint(r, county, params) };
   });
   // Net homes (D-061): new homes permitted + long-term vacant homes returned to use − homes newly going long-term vacant.
@@ -727,7 +736,7 @@ async function main(): Promise<void> {
     for (const f of readdirSync("model/src").filter((n) => n.endsWith(".ts")).sort()) h.update(readFileSync(`model/src/${f}`));
     for (const tb of TABLES) if (existsSync(`${DATA}/${tb}.parquet`)) h.update(readFileSync(`${DATA}/${tb}.parquet`));
     if (existsSync("validation/baseline_range_errors.json")) h.update(readFileSync("validation/baseline_range_errors.json"));
-    h.update(`${mainDraws}|${SENSITIVITY_DRAWS}|${pins.map(([id, x]) => `${id}=${x}`).join(",")}`);
+    h.update(`${mainDraws}|${SENSITIVITY_DRAWS}|${pins.map(([id, x]) => `${id}=${x}`).join(",")}|${demandShock.jobs},${demandShock.lf}`);
     return h.digest("hex").slice(0, 16);
   };
   const sensPath = `outputs/cache/sensitivity_${stateFips}_${sensKeyFor(values.live && !values.draws ? productionDraws : draws)}.json`;
@@ -791,7 +800,7 @@ async function main(): Promise<void> {
     sources: { id: string; version: string; fetched_at: string; output_sha256: string }[];
   };
   // Non-default draw counts change the numbers, so they are part of the command and the run ID.
-  const drawFlags = (values.draws ? ` --draws ${draws}` : "") + (values["sensitivity-draws"] ? ` --sensitivity-draws ${SENSITIVITY_DRAWS}` : "") + pins.map(([id, v]) => ` --set ${id}=${v}`).join("");
+  const drawFlags = (values.draws ? ` --draws ${draws}` : "") + (values["sensitivity-draws"] ? ` --sensitivity-draws ${SENSITIVITY_DRAWS}` : "") + pins.map(([id, x]) => ` --set ${id}=${x}`).join("") + (values["demand-shock"] ? ` --demand-shock ${values["demand-shock"]}` : "");
   runId.update(drawFlags);
   const command = provenance.mode === "fixtures"
     ? `make setup && make data FIXTURES=1 && node cli/run.ts --state ${stateFips}${drawFlags}`

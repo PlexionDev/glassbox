@@ -876,7 +876,18 @@
    "expected": "baseline and scenario results fall; directions as stated; magnitudes plausible against 2008–2011",
    "rule": "built with Stage B; passes if every output moves in the expected direction and stays inside historical bounds",
    "registered": "2026-10-16",
-   "decision": "pending"
+   "decision": "reject",
+   "before": {},
+   "after": {
+    "passed": "7/12 (PA, NH × 6 stresses)",
+    "rates_2pct_and_10pct": "baseline +17% / -29% (PA); ADU, parking, fees move as expected; missing middle barely moves and TOD not at all (both are yields relative to a reference place, so a rate change cancels)",
+    "lumber_spike": "baseline -20%, pass",
+    "recession_as_specified": "baseline +2% (PA), +1.5% (NH); PA ADU increment rises 9,275 → 9,886 (the 1-point rate cut outweighs the demand shock) — fails the expected ≤",
+    "zero_fees": "pass (fee scenario 0)",
+    "job_boom": "pass (absorption capped at 1)"
+   },
+   "note": "Stress tests found one bug (E-042, fixed) and two limits: (1) missing middle and TOD feasibility are relative to a reference place, so they ignore rate levels — Stage D; (2) the recession spec lacked credit tightening (in 2008–09 builders' borrowing costs rose while Treasuries fell), so falling rates make ADUs look easier — re-specify (E-043) before re-running.",
+   "closed": "2026-10-16"
   },
   {
    "id": "E-033",
@@ -1102,6 +1113,46 @@
     "per_type_level_lots_x_post1940": "county 0.649 (+0.047 ± 0.012), state 0.658 (+0.048 ± 0.012); median miss rural -0.08, suburban -0.16, urban -0.39; Allegheny -0.22 (1.24× too high, was 3.0×)"
    },
    "note": "Rule met by the variant (level per county type, exposure = single-family lots × post-1940 share): old built-out stock and urban land limits explain the urban overestimate together. Adopted for the value-gap building check (diagnostic); the same lots exposure feeds missing-middle redevelopment in urban counties — to test in Stage D (scenario change is a separate experiment).",
+   "closed": "2026-10-16"
+  },
+  {
+   "id": "E-042",
+   "date": "2026-10-16",
+   "stage": "B stress tests",
+   "title": "Bug: the 10-year Treasury setting reached only the baseline",
+   "hypothesis": "Stress test rates at 2% and 10% left ADU, missing-middle and TOD increments and the value gap unchanged: those pro formas read the unshifted Treasury yield",
+   "role": "tuning",
+   "change": "cli/run.ts: scenarios and the value gap use the Treasury yield including treasury_10y_shift_pp (identical at the default shift of 0)",
+   "decisions": "",
+   "before": {},
+   "after": {
+    "golden_at_default": "identical (fixtures 3/3, live 7/7)",
+    "PA_ADU_rates_2pct_10pct": "9,275 → 13,898 / 3,992 (was unchanged)"
+   },
+   "decision": "keep",
+   "note": "Bug fixed: scenario pro formas and the value gap now use the same shifted Treasury as the baseline.",
+   "closed": "2026-10-16"
+  },
+  {
+   "id": "E-043",
+   "date": "2026-10-16",
+   "stage": "B stress tests",
+   "title": "Recession stress re-specified with credit tightening",
+   "hypothesis": "In 2008–2011 Treasury yields fell but small builders' and owners' borrowing costs and lending standards tightened; a recession stress must move the risk premium and construction spread up with unemployment",
+   "role": "tuning",
+   "change": "recession: Treasury −1 point; small-builder risk premium +2 points; construction-loan spread +2 points; costs outpace values 1%/yr; job decline −1%/yr; labour-force decline −0.5%/yr",
+   "decisions": "D-064",
+   "expected": "baseline down; every scenario increment down or flat (TOD and missing middle barely move — known limit)",
+   "rule": "passes if the baseline and ADU, parking and fee increments fall; missing middle and TOD may stay flat (logged limit); every change within plausibility bounds",
+   "registered": "2026-10-16",
+   "decision": "reject",
+   "before": {},
+   "after": {
+    "PA_recession": "baseline +0.5%; ADU, parking, fees fall or flat",
+    "NH_recession": "baseline +0.2%; ADU increment rises",
+    "without_credit_tightening": "PA +2.0%, NH +1.5%"
+   },
+   "note": "Fails: the baseline cannot fall in a recession. Its condition layer responds only to changes in the Treasury yield and to cost-vs-value drift; spreads enter as a constant that cancels, and demand shocks reach scenario increments only (by design, D-048). A downturn driven by credit or demand (2006–2011: permits fell ~70%) has no channel. Stage D: add spread changes and a demand channel to the baseline conditions, then re-run E-043 unchanged.",
    "closed": "2026-10-16"
   }
  ]

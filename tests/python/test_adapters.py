@@ -19,7 +19,7 @@ def test_bps_pennsylvania_counts():
     df = census_bps.clean(SAMPLE / "census_bps_county", SOURCES["census_bps_county"])
     # Fixtures hold Pennsylvania plus 2021+ reference rows: California (ADU) and
     # Multnomah County, OR (missing middle) and Montgomery County, MD (TOD anchor).
-    assert set(df["state_fips"].unique()) == {"42", "33", "44", "06", "41", "24"}
+    assert set(df["state_fips"].unique()) == {"42", "33", "44", "06", "41", "24", "09"}
     ri = df.filter(pl.col("state_fips") == "44")
     assert ri.group_by("year").len()["len"].unique().to_list() == [5]  # Rhode Island's 5 counties every year
     assert df.filter(pl.col("state_fips") == "41")["geoid"].unique().to_list() == ["41051"]
@@ -29,6 +29,43 @@ def test_bps_pennsylvania_counts():
     # Census BPS co2024a.txt, Allegheny County: 1,356 + 18 + 22 + 1,603 units.
     assert (alleg["units_1"], alleg["units_2"], alleg["units_34"], alleg["units_5p"]) == (1356, 18, 22, 1603)
     assert alleg["units_total"] == 2999
+
+
+def test_bps_connecticut_planning_regions_continuous_2000_2025():
+    df = census_bps.clean(SAMPLE / "census_bps_county", SOURCES["census_bps_county"])
+    ct = df.filter(pl.col("state_fips") == "09")
+    regions = [f"09{c}" for c in range(110, 200, 10)]
+    assert sorted(ct["geoid"].unique().to_list()) == regions  # old counties (09001-09015) are gone
+    for g in regions:
+        assert ct.filter(pl.col("geoid") == g)["year"].sort().to_list() == list(range(2000, 2026))
+    capitol = ct.filter(pl.col("geoid") == "09110", pl.col("year") == 2023).row(0, named=True)
+    assert capitol["county_name"] == "Capitol Planning Region"
+    assert capitol["units_total"] == 1843  # BPS co2023a.txt, published region row (kept as published)
+
+
+def test_bps_connecticut_regions_sum_to_old_counties():
+    """Town sums by planning region equal the BPS old-county totals in every pre-2023 year (no gap)."""
+    raw = SAMPLE / "census_bps_county"
+    source = SOURCES["census_bps_county"]
+    df = census_bps.clean(raw, source).filter(pl.col("state_fips") == "09")
+    measures = [f"{m}_{g}" for m in ("bldgs", "units", "value") for g in census_bps.GROUPS]
+    for year in range(2000, 2023):
+        old = pl.DataFrame(census_bps.parse_file(raw / f"co{year}a.txt")).filter(pl.col("state_fips") == "09")
+        assert old["geoid"].max() < "09100"  # published under the 8 old counties
+        assert df.filter(pl.col("year") == year).select(measures).sum().row(0) == old.select(measures).sum().row(0), year
+
+
+def test_bps_connecticut_town_sums_match_published_regions():
+    """The town-to-region rule reproduces the region rows BPS publishes for 2023-2025."""
+    raw = SAMPLE / "census_bps_county"
+    crosswalk = census_bps.parse_crosswalk(raw / census_bps.CROSSWALK)
+    assert len(crosswalk) == 169  # 169 towns nest in 9 planning regions
+    published = census_bps.clean(raw, SOURCES["census_bps_county"]).filter(pl.col("state_fips") == "09")
+    for year in (2023, 2024, 2025):
+        towns = pl.DataFrame(census_bps.ct_regions({year: census_bps.parse_place_file(raw / f"ne{year}a.txt")}, crosswalk))
+        a = towns.sort("geoid").select("geoid", "units_1", "units_2", "units_34", "units_5p", "value_1", "value_5p")
+        b = published.filter(pl.col("year") == year).sort("geoid").select(a.columns)
+        assert a.equals(b), year
 
 
 def test_bps_totals_are_sum_of_structure_sizes():

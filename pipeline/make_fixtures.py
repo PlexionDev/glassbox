@@ -43,10 +43,16 @@ def bps() -> None:
     for f in sorted((RAW / "census_bps_county").glob("co*a.txt")):
         lines = f.read_text(encoding="latin-1").splitlines(keepends=True)
         year = int(f.name[2:6])
-        keep = lines[:3] + [ln for ln in lines[3:] if (ln.split(",")[1:2] or [""])[0] in DEMO_STATES
+        keep = lines[:3] + [ln for ln in lines[3:] if (ln.split(",")[1:2] or [""])[0] in (*DEMO_STATES, "09")  # + CT (town step)
                             or (year >= REF_FROM_YEAR and ln.split(",")[1:2] == ["06"])
                             or (year >= REF_FROM_YEAR and "".join(x.strip() for x in ln.split(",")[1:3]) in REF_COUNTY_GEOIDS)]
         write(OUT / "census_bps_county" / f.name, "".join(keep))
+    # Connecticut town rows (place files) and the town-to-planning-region crosswalk.
+    for f in sorted((RAW / "census_bps_county").glob("ne*a.txt")):
+        lines = f.read_text(encoding="latin-1").splitlines(keepends=True)
+        write(OUT / "census_bps_county" / f.name, "".join(lines[:3] + [ln for ln in lines[3:] if ln.split(",")[1:2] == ["09"]]))
+    write(OUT / "census_bps_county" / "ct_cou_to_cousub_crosswalk.txt",
+          (RAW / "census_bps_county" / "ct_cou_to_cousub_crosswalk.txt").read_text(encoding="utf-8-sig"))
 
 
 def acs() -> None:
