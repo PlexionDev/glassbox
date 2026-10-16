@@ -109,6 +109,9 @@ const { values } = parseArgs({ options: {
   // City runs scored on 2–4 unit buildings (D-072, Minneapolis): the place baseline counts units in 2–4 unit buildings
   // (BPS units_2 + units_34); missing middle adds its gross new-building units, parking its uplift on that baseline.
   "place-structure": { type: "string" },
+  // Which components a city's with-reform 2–4 total includes (default both): a reform without a parking change
+  // (Grand Rapids) leaves parking out.
+  "place-components": { type: "string", default: "missing_middle,parking" },
   // Retrocast scoring years (D-072), e.g. "2018-2019": state totals over those years, summed draw by draw, for the
   // baseline and each scenario (net increments), plus gross ADUs permitted (before substitution).
   "score-years": { type: "string" },
@@ -773,7 +776,9 @@ async function main(): Promise<void> {
         const denom = countyBase[d]! * share2;
         return denom > 0 ? sb.stateTotalDraws[d]! * (parking.countyTotalDraws![ci]![d]! / denom) : 0;
       });
-      const withReform = Float64Array.from({ length: draws }, (_, d) => sb.stateTotalDraws[d]! + mmGross[d]! + parkingPlace[d]!);
+      const comps = new Set(values["place-components"]!.split(","));
+      if ([...comps].some((x) => x !== "missing_middle" && x !== "parking")) throw new Error(`--place-components ${values["place-components"]}: missing_middle and/or parking`);
+      const withReform = Float64Array.from({ length: draws }, (_, d) => sb.stateTotalDraws[d]! + (comps.has("missing_middle") ? mmGross[d]! : 0) + (comps.has("parking") ? parkingPlace[d]! : 0));
       structureOut = {
         structure: "units in 2–4 unit buildings (BPS units_2 + units_34)",
         baseline_range_basis: p24 ? "back-test errors of other cities' 2–4 unit series (refit)" : "county-type errors (no city back-test in this run)",
@@ -783,6 +788,7 @@ async function main(): Promise<void> {
         missing_middle_gross_units_all: roundRange(range(mmGrossAll)),
         known_limits: "missing middle prices its projects with today's required parking (understates the bundle with the 2021 parking change); fees use the benchmark's Pennsylvania-based figures",
         parking_uplift_units: roundRange(range(parkingPlace)),
+        components_in_with_reform: [...comps],
         with_reform_five_year_total: roundRange(range(withReform)),
       };
     }
@@ -1004,7 +1010,7 @@ async function main(): Promise<void> {
   // Non-default draw counts change the numbers, so they are part of the command and the run ID.
   const drawFlags = (values.draws ? ` --draws ${draws}` : "") + (values["sensitivity-draws"] ? ` --sensitivity-draws ${SENSITIVITY_DRAWS}` : "") + pins.map(([id, x]) => ` --set ${id}=${x}`).join("") + (values["demand-shock"] ? ` --demand-shock ${values["demand-shock"]}` : "") + (values["credit-shock"] ? ` --credit-shock ${values["credit-shock"]}` : "")
     + (asOf ? ` --as-of ${asOf.as_of_date} --data-dir ${relative(process.cwd(), resolve(DATA))} --refit ${relative(process.cwd(), resolve(REFIT!))}` : REFIT ? ` --refit ${relative(process.cwd(), resolve(REFIT))}` : "") + (values.place ? ` --place ${values.place} --place-county ${values["place-county"]}` : "")
-    + (values["place-structure"] ? ` --place-structure ${values["place-structure"]}` : "") + (values["score-years"] ? ` --score-years ${values["score-years"]}` : "") + (values.overlay !== "overlay.yaml" ? ` --overlay ${values.overlay}` : "");
+    + (values["place-structure"] ? ` --place-structure ${values["place-structure"]}` : "") + (values["place-components"] !== "missing_middle,parking" ? ` --place-components ${values["place-components"]}` : "") + (values["score-years"] ? ` --score-years ${values["score-years"]}` : "") + (values.overlay !== "overlay.yaml" ? ` --overlay ${values.overlay}` : "");
   runId.update(drawFlags);
   const command = asOf
     ? `make setup && uv run python -m pipeline.retrocast build ${asOf.case_id} && node cli/run.ts --state ${stateFips}${drawFlags}`

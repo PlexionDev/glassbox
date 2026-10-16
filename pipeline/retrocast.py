@@ -452,6 +452,8 @@ def prereg(case_id: str) -> None:
         cmd += ["--place", case["place"]["geoid"], "--place-county", case["place"]["county"]]
         if case["place"].get("structure"):
             cmd += ["--place-structure", case["place"]["structure"]]
+        if case["place"].get("components"):
+            cmd += ["--place-components", ",".join(case["place"]["components"])]
     for k, val in (case.get("pins") or {}).items():  # case-level settings, e.g. the benchmark's unit cap
         cmd += ["--set", f"{k}={val}"]
     if case["forecast"].get("years"):
