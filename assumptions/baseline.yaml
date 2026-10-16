@@ -95,6 +95,23 @@ parameters:
       Sensitivity at 0.6 and uncapped is planned.
     last_reviewed: 2026-10-14
 
+  - id: range_independence
+    label: How independently counties' baseline ranges move (0 = together, 1 = independent)
+    value: 1.0
+    distribution: { type: fixed }
+    units: weight on an independent component (Gaussian copula)
+    source: Glassbox baseline back-test (E-036, validation/baseline_range_errors.json)
+    citation: >-
+      County ranges take their width from back-test errors by county type (centred; width only). With the counties'
+      positions fully independent, statewide 80% ranges covered 80% of outcomes on the tuning origins (2014, 2016)
+      and 88% on the validation origins (2018, 2019); county coverage 73% and 77%. Tied together (0), statewide
+      coverage was 96–98%, too wide.
+    rationale: >-
+      Simulated county ranges were too narrow (54% coverage). Widening each county to its observed errors fixes that;
+      counties' misses partly offset each other in the statewide total, which independence captures here.
+    evidence: derived
+    last_reviewed: 2026-10-16
+
   - id: mean_reversion_halfwidth
     label: Uncertainty around the estimated persistence of shocks (ρ ± this)
     value: 0.2

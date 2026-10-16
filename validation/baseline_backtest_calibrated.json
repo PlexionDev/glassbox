@@ -1,0 +1,149 @@
+{
+ "settings": {
+  "start_level": "yaml",
+  "damping": "yaml",
+  "shock_scale": 1,
+  "calibrate_from": "/private/tmp/claude-501/-Users-paulmartinez-Documents-Permit/d03e7cc6-a13f-4eda-adc7-caf8026001d0/scratchpad/e036/tuning.json",
+  "independence": 1,
+  "origins": [
+   2018,
+   2019
+  ]
+ },
+ "description": "Baseline back-test: five-year county permit totals from origins 2014, 2016, 2018, 2019; model vs last-5-year average and 10-year linear trend (Stage A5)",
+ "draws": 1000,
+ "all": {
+  "counties": 5968,
+  "median_abs_log_error": {
+   "model": 0.377,
+   "avg5": 0.382,
+   "trend10": 0.383
+  },
+  "mean_abs_log_error": {
+   "model": 0.527,
+   "avg5": 0.525,
+   "trend10": 0.685
+  },
+  "model_vs_avg5_mean_abs_improvement": -0.005,
+  "se_state_clustered": 0.0054,
+  "bias_median_signed": {
+   "model": 0.249,
+   "avg5": 0.227
+  },
+  "coverage_80": 0.765
+ },
+ "by_type": {
+  "rural": {
+   "counties": 4734,
+   "median_abs_log_error": {
+    "model": 0.419,
+    "avg5": 0.415,
+    "trend10": 0.442
+   },
+   "mean_abs_log_error": {
+    "model": 0.575,
+    "avg5": 0.571,
+    "trend10": 0.76
+   },
+   "model_vs_avg5_mean_abs_improvement": -0.0144,
+   "se_state_clustered": 0.0063,
+   "bias_median_signed": {
+    "model": 0.271,
+    "avg5": 0.239
+   },
+   "coverage_80": 0.755
+  },
+  "suburban": {
+   "counties": 1076,
+   "median_abs_log_error": {
+    "model": 0.261,
+    "avg5": 0.289,
+    "trend10": 0.233
+   },
+   "mean_abs_log_error": {
+    "model": 0.329,
+    "avg5": 0.346,
+    "trend10": 0.373
+   },
+   "model_vs_avg5_mean_abs_improvement": 0.0239,
+   "se_state_clustered": 0.0062,
+   "bias_median_signed": {
+    "model": 0.205,
+    "avg5": 0.215
+   },
+   "coverage_80": 0.802
+  },
+  "urban": {
+   "counties": 158,
+   "median_abs_log_error": {
+    "model": 0.278,
+    "avg5": 0.267,
+    "trend10": 0.372
+   },
+   "mean_abs_log_error": {
+    "model": 0.431,
+    "avg5": 0.363,
+    "trend10": 0.563
+   },
+   "model_vs_avg5_mean_abs_improvement": -0.0303,
+   "se_state_clustered": 0.0135,
+   "bias_median_signed": {
+    "model": 0.099,
+    "avg5": 0.059
+   },
+   "coverage_80": 0.797
+  }
+ },
+ "by_origin": {
+  "2018": {
+   "counties": 2984,
+   "median_abs_log_error": {
+    "model": 0.377,
+    "avg5": 0.392,
+    "trend10": 0.386
+   },
+   "mean_abs_log_error": {
+    "model": 0.529,
+    "avg5": 0.532,
+    "trend10": 0.679
+   },
+   "model_vs_avg5_mean_abs_improvement": 0,
+   "se_state_clustered": 0.0092,
+   "bias_median_signed": {
+    "model": 0.251,
+    "avg5": 0.23
+   },
+   "coverage_80": 0.762
+  },
+  "2019": {
+   "counties": 2984,
+   "median_abs_log_error": {
+    "model": 0.377,
+    "avg5": 0.377,
+    "trend10": 0.377
+   },
+   "mean_abs_log_error": {
+    "model": 0.524,
+    "avg5": 0.518,
+    "trend10": 0.692
+   },
+   "model_vs_avg5_mean_abs_improvement": -0.01,
+   "se_state_clustered": 0.0055,
+   "bias_median_signed": {
+    "model": 0.246,
+    "avg5": 0.224
+   },
+   "coverage_80": 0.767
+  }
+ },
+ "statewide": {
+  "states": 100,
+  "median_abs_log_error": {
+   "model": 0.104,
+   "avg5": 0.2
+  },
+  "coverage_80": 0.88,
+  "bias_median_signed": 0.051
+ },
+ "note": "E-036 out-of-sample check: range errors from origins 2014 and 2016 (tuning), scored on origins 2018 and 2019 (validation), counties fully independent (w = 1)"
+}

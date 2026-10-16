@@ -966,11 +966,28 @@
    "hypothesis": "Simulated baseline ranges cover only 54% of county outcomes; the back-test's own log errors by county type are the honest spread",
    "role": "tuning",
    "change": "county five-year range = simulated median × exp(quantiles of back-test log errors for its county type), draws mapped so paired scenarios keep their ordering; statewide range from summed calibrated draws",
-   "decisions": "D-064",
+   "decisions": "D-068",
    "expected": "county coverage 70–90% on validation origins; statewide not above 95%",
    "rule": "keep if validation coverage lands in 70–90% (county and statewide); otherwise widen further and say so",
    "registered": "2026-10-16",
-   "decision": "pending"
+   "decision": "keep",
+   "before": {
+    "county_coverage_validation": 0.584,
+    "statewide_coverage_validation": 0.65,
+    "statewide_median_error": 0.177,
+    "statewide_bias": 0.15
+   },
+   "after": {
+    "method": "county range from centred back-test log errors by county type (tuning origins); counties independent (w = 1, fitted so tuning statewide coverage = 80%)",
+    "county_coverage_validation": "0.765 (rural 0.755, suburban 0.802, urban 0.797)",
+    "statewide_coverage_validation": 0.88,
+    "statewide_median_error": 0.104,
+    "statewide_bias": 0.051,
+    "county_medians": "unchanged",
+    "golden_statewide_p50": "PA 125,107 → 136,108; NH 24,145 → 27,053; CA 526,531 → 595,047; TX 1,109,320 → 1,210,780; FL 907,809 → 990,354; OH 153,220 → 172,638; WA 180,358 → 206,246"
+   },
+   "note": "Rule met (county and statewide coverage inside 70–90% on the validation origins). Tied together (w = 0) statewide coverage was 96–98%. Statewide medians rise 9–14% because right-skewed county errors add up when counties move independently; on the validation origins this cut statewide median error from 0.177 to 0.104 and bias from +0.15 to +0.05. Production errors use all four origins (validation/baseline_range_errors.json).",
+   "closed": "2026-10-16"
   },
   {
    "id": "E-037",

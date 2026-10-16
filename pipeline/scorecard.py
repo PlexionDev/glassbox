@@ -105,7 +105,14 @@ def build() -> dict:
             add("Range honesty", f"Releases, {label}: fresh-state counties inside the model range (FL, OH, MN, AZ)",
                 "70–90%", v, status(v, 0.70, 0.90), "validation/release_validation_states.json", co["by_state"])
     bt = _load(V / "baseline_backtest.json")
-    if bt:
+    btc = _load(V / "baseline_backtest_calibrated.json")
+    if btc:
+        c = btc["all"]["coverage_80"]
+        add("Range honesty", "Baseline: actual five-year county permits inside the 80% range (calibrated ranges, validation origins 2018–19)", "70–90%", c,
+            status(c, 0.70, 0.90), "validation/baseline_backtest_calibrated.json",
+            {"by_type": {k: v["coverage_80"] for k, v in btc["by_type"].items()}, "statewide": btc["statewide"]["coverage_80"],
+             "statewide_bias": btc["statewide"]["bias_median_signed"], "statewide_median_error": btc["statewide"]["median_abs_log_error"]})
+    elif bt:
         c = bt["all"]["coverage_80"]
         add("Range honesty", "Baseline: actual five-year county permits inside the 80% range (back-test, 4 origins)", "70–90%", c,
             status(c, 0.70, 0.90), "validation/baseline_backtest.json",

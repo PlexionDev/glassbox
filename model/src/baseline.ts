@@ -40,6 +40,7 @@
 
 import { makeRng, randInt, sample, type Distribution } from "./rng.ts";
 import { mean, median, range, type Range } from "./stats.ts";
+import { normalCdf, normalInv } from "./normal.ts";
 
 export const BASELINE_METHOD = "baseline-v1";
 
@@ -72,6 +73,14 @@ export interface BaselineSettings {
   shockCapLog: number;
   /** Multiplier on resampled yearly shocks (range width; default 1 = history as observed). */
   shockScale?: number;
+  /**
+   * Range calibration (E-036): for a county, the sorted back-test log errors of its county type, centred on their
+   * median. Its five-year draws are mapped by rank so the spread matches those errors around the simulated median
+   * (width only; the median is unchanged). Absent = simulated spread as is.
+   */
+  rangeErrors?: (geoid: string) => Float64Array | undefined;
+  /** How independent counties' range positions are (0 = follow the simulated ranking, 1 = independent); E-036. */
+  rangeIndependence?: number;
   /** ρ: share of a year's deviation from trend that carries into the next (default 1 = random walk). */
   persistence?: { value: number; distribution: Distribution };
   draws: number;
@@ -342,10 +351,12 @@ export function runBaseline(
         if (h < 0) continue; // bridge year: simulated, not reported
         const units = Math.max(0, Math.expm1(level));
         yearDraws[h]![d] = units;
-        stateYear[h]![d]! += units;
         total[d]! += units;
       }
     }
+    const errs = s.rangeErrors?.(c.geoid);
+    if (errs && errs.length > 1) calibrateDraws(total, yearDraws, errs, s.rangeIndependence ?? 0, (s.seed ^ hashGeoid(c.geoid)) >>> 0);
+    for (let h = 0; h < H; h++) for (let d = 0; d < D; d++) stateYear[h]![d]! += yearDraws[h]![d]!;
     counties.push({ geoid: c.geoid, name: c.name, recentAnnualMean, trendLog, byYear: yearDraws.map(range), total: range(total) });
     if (opts.keepCountyDraws) countyTotalDraws.push(total);
     if (opts.keepCountyYearDraws) countyYearDraws.push(yearDraws);
@@ -365,6 +376,48 @@ export function runBaseline(
     ...(opts.keepCountyDraws ? { countyTotalDraws } : {}),
     ...(opts.keepCountyYearDraws ? { countyYearDraws } : {}),
   };
+}
+
+/** FNV-1a of a GEOID, to seed each county's independent stream. */
+function hashGeoid(g: string): number {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < g.length; i++) h = Math.imul(h ^ g.charCodeAt(i), 0x01000193);
+  return h >>> 0;
+}
+
+/**
+ * Map a county's five-year draws onto a target spread by rank (E-036): draw d at rank u gets
+ * median × exp(Q(u)), Q the empirical quantile of `errs` (sorted, centred); every year of that draw is scaled
+ * by the same factor, so the draws stay paired with the scenarios and their year profile is kept.
+ */
+export function calibrateDraws(total: Float64Array, yearDraws: Float64Array[], errs: Float64Array, independence = 0, seed = 1): void {
+  const D = total.length;
+  const order = Array.from({ length: D }, (_, i) => i).sort((a, b) => total[a]! - total[b]!);
+  const med = Float64Array.from(total).sort()[Math.floor(D / 2)]!;
+  const n = errs.length;
+  // Gaussian copula: the simulated rank, mixed with an independent normal so counties' widening is only partly
+  // shared (w = independence); w = 0 keeps the simulated ranking.
+  const rng = makeRng(seed);
+  const w = Math.min(1, Math.max(0, independence));
+  for (let k = 0; k < D; k++) {
+    const d = order[k]!;
+    let u = (k + 0.5) / D;
+    if (w > 0) {
+      const g = Math.sqrt(-2 * Math.log(1 - rng())) * Math.cos(2 * Math.PI * rng());
+      u = normalCdf(Math.sqrt(1 - w) * normalInv(u) + Math.sqrt(w) * g);
+    }
+    const pos = u * (n - 1);
+    const lo = Math.floor(pos), hi = Math.min(n - 1, lo + 1);
+    const q = errs[lo]! + (errs[hi]! - errs[lo]!) * (pos - lo);
+    const target = med * Math.exp(q);
+    if (total[d]! > 0) {
+      const f = target / total[d]!;
+      for (const yd of yearDraws) yd[d]! *= f;
+    } else {
+      for (const yd of yearDraws) yd[d] = target / yearDraws.length;
+    }
+    total[d] = target;
+  }
 }
 
 /**

@@ -29,6 +29,11 @@ const { values } = parseArgs({ options: {
   damping: { type: "string" }, // a fixed φ, e.g. 0 or 0.25
   "shock-scale": { type: "string" },
   out: { type: "string", default: "validation/baseline_backtest.json" },
+  // E-036: a tuning-origin output (with rows) whose log errors by county type set each county's range width.
+  "calibrate-from": { type: "string" },
+  independence: { type: "string", default: "0" },
+  // Writes the centred, sorted log errors by county type from this run (production ranges, E-036).
+  "write-range-errors": { type: "string" },
 } });
 const DRAWS = Number(values.draws);
 const ORIGINS = values.origins!.split(",").map(Number);
@@ -51,6 +56,18 @@ async function main(): Promise<void> {
   const acs = new Map((await read<{ geoid: string; housing_units: number | null }>("acs5_housing", ["geoid", "housing_units"])).map((r) => [r.geoid, r.housing_units ?? 0]));
   const land = new Map((await read<{ geoid: string; land_sqmi: number }>("county_land_area", ["geoid", "land_sqmi"])).map((r) => [r.geoid, r.land_sqmi]));
   const cls = (g: string) => { const d = (acs.get(g) ?? 0) / Math.max(1e-9, land.get(g) ?? 0); return d >= 750 ? "urban" : d >= 75 ? "suburban" : "rural"; };
+  // Range calibration (E-036): centred, sorted log errors by county type from the tuning-origin run.
+  let rangeErrors: ((g: string) => Float64Array | undefined) | undefined;
+  if (values["calibrate-from"]) {
+    const tr = JSON.parse(readFileSync(values["calibrate-from"], "utf8")) as { rows: { a: number; m: number; t: string }[] };
+    const byType = new Map<string, Float64Array>();
+    for (const [t, rs] of Map.groupBy(tr.rows, (r) => r.t)) {
+      const e = rs.map((r) => Math.log((r.a + 1) / (r.m + 1))).sort((a, b) => a - b);
+      const m = e[Math.floor(e.length / 2)]!;
+      byType.set(t, Float64Array.from(e.map((x) => x - m)));
+    }
+    rangeErrors = (g: string) => byType.get(cls(g));
+  }
   const actual = new Map<string, number>();
   for (const r of permits) actual.set(`${r.geoid}|${r.year}`, num(r.units_total) ?? NaN);
 
@@ -66,7 +83,7 @@ async function main(): Promise<void> {
       const res = runBaseline(input, {
         horizonYears: H, firstReportYear: origin + 1, fitWindowYears: v("fit_window_years"), startLevelYears: values["start-level"] ? Number(values["start-level"]) : v("start_level_years"),
         trendDamping: values.damping !== undefined ? { value: Number(values.damping), distribution: { type: "fixed" } } : { value: damping.value, distribution: damping.distribution },
-        shockCapLog: v("shock_cap_log"), shockScale: values["shock-scale"] ? Number(values["shock-scale"]) : 1,
+        shockCapLog: v("shock_cap_log"), shockScale: values["shock-scale"] ? Number(values["shock-scale"]) : 1, rangeErrors, rangeIndependence: Number(values.independence),
         persistence: hw > 0 ? { value: rho, distribution: { type: "uniform", min: Math.max(0, rho - hw), max: Math.min(1, rho + hw) } } : { value: rho, distribution: { type: "fixed" } },
         draws: DRAWS, seed: v("seed"),
       });
@@ -118,7 +135,15 @@ async function main(): Promise<void> {
   };
   // Experiment outputs (any --out other than the default) carry per-county rows for paired comparisons.
   const extra = values.out === "validation/baseline_backtest.json" ? {} : { rows: rows.map((r) => ({ o: r.origin, g: r.geoid, s: r.state, t: r.type, a: r.actual, m: Math.round(r.model), p10: Math.round(r.p10), p90: Math.round(r.p90), avg5: Math.round(r.avg5) })) };
-  writeFileSync(values.out!, JSON.stringify({ settings: { start_level: values["start-level"] ?? "yaml", damping: values.damping ?? "yaml", shock_scale: values["shock-scale"] ?? 1, origins: ORIGINS }, ...out, ...extra }, null, 1) + "\n");
+  if (values["write-range-errors"]) {
+    const byType = Object.fromEntries([...Map.groupBy(rows, (r) => r.type)].map(([t, rs]) => {
+      const e = rs.map((r) => le(r.actual, r.model)).sort((a, b) => a - b);
+      const m = e[Math.floor(e.length / 2)]!;
+      return [t, { n: e.length, median_removed: +m.toFixed(4), errors: e.map((x) => +(x - m).toFixed(4)) }];
+    }));
+    writeFileSync(values["write-range-errors"], JSON.stringify({ description: "Centred log errors of five-year county permit totals by county type, baseline back-test (origins " + ORIGINS.join(", ") + "); used to set baseline range width (E-036). Medians removed: width only.", by_type: byType }) + "\n");
+  }
+  writeFileSync(values.out!, JSON.stringify({ settings: { start_level: values["start-level"] ?? "yaml", damping: values.damping ?? "yaml", shock_scale: values["shock-scale"] ?? 1, calibrate_from: values["calibrate-from"] ?? null, independence: Number(values.independence), origins: ORIGINS }, ...out, ...extra }, null, 1) + "\n");
   console.log(JSON.stringify(out, null, 1));
 }
 

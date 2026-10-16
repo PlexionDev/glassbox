@@ -249,6 +249,16 @@ async function main(): Promise<void> {
   const drift0 = v(base, "cost_to_value_drift_pct");
 
   type Over = Partial<{ fit: number; cap: number; damping: number; shift: number; drift: number }>;
+  // Baseline range width from back-test errors by county type (E-036; validation/baseline_range_errors.json).
+  const landForRange = new Map((await read<LandRow>("county_land_area", ["geoid", "land_sqmi"])).map((r) => [r.geoid, r.land_sqmi]));
+  const rangeFile = existsSync("validation/baseline_range_errors.json")
+    ? (JSON.parse(readFileSync("validation/baseline_range_errors.json", "utf8")) as { by_type: Record<string, { errors: number[] }> }).by_type : undefined;
+  const rangeByType = new Map(Object.entries(rangeFile ?? {}).map(([k, v]) => [k, Float64Array.from(v.errors)]));
+  const rangeErrors = rangeFile ? (g: string) => {
+    const hu = acs.get(g)?.housing_units ?? 0, l = landForRange.get(g) ?? 0;
+    const d = l > 0 ? hu / l : 0;
+    return rangeByType.get(d >= 750 ? "urban" : d >= 75 ? "suburban" : "rural");
+  } : undefined;
   const runBase = (inp: BaselineInput, D: number, p: Draws, over: Over = {}) => {
     const fit = over.fit ?? fit0;
     const raw = runBaseline(inp, {
@@ -263,6 +273,7 @@ async function main(): Promise<void> {
       persistence: rhoDist(fit === fit0 ? persistence.rho : estimatePersistence(inp, fit).rho),
       draws: D,
       seed,
+      rangeErrors, rangeIndependence: v(base, "range_independence"),
     }, { keepCountyYearDraws: true });
     const mult = conditionMultipliers(conditionsFor(over.shift ?? shift0, over.drift ?? drift0), {
       shareNow: get(p, "share_penciling_now"), sigma: get(p, "yield_dispersion"), premium: get(p, "risk_premium_small_builder"),
@@ -715,6 +726,7 @@ async function main(): Promise<void> {
     const h = createHash("sha256").update(BASELINE_METHOD).update(stateFips).update(texts).update(String(seed));
     for (const f of readdirSync("model/src").filter((n) => n.endsWith(".ts")).sort()) h.update(readFileSync(`model/src/${f}`));
     for (const tb of TABLES) if (existsSync(`${DATA}/${tb}.parquet`)) h.update(readFileSync(`${DATA}/${tb}.parquet`));
+    if (existsSync("validation/baseline_range_errors.json")) h.update(readFileSync("validation/baseline_range_errors.json"));
     h.update(`${mainDraws}|${SENSITIVITY_DRAWS}|${pins.map(([id, x]) => `${id}=${x}`).join(",")}`);
     return h.digest("hex").slice(0, 16);
   };
@@ -785,6 +797,7 @@ async function main(): Promise<void> {
     ? `make setup && make data FIXTURES=1 && node cli/run.ts --state ${stateFips}${drawFlags}`
     : `make setup && make data && node cli/run.ts --state ${stateFips}${drawFlags}`;
   for (const t of TABLES) if (!missingHazardTables.includes(t)) runId.update(readFileSync(`${DATA}/${t}.parquet`));
+  if (existsSync("validation/baseline_range_errors.json")) runId.update(readFileSync("validation/baseline_range_errors.json")); // shapes the baseline ranges (E-036)
   const id = runId.digest("hex").slice(0, 12);
 
   const out = {
