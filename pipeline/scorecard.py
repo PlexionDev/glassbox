@@ -104,19 +104,18 @@ def build() -> dict:
             label = {"65_74_to_75_84": "owners 65–74 → 75–84", "75_plus_to_85_plus": "owners 75+ → 85+"}[name]
             add("Range honesty", f"Releases, {label}: fresh-state counties inside the model range (FL, OH, MN, AZ)",
                 "70–90%", v, status(v, 0.70, 0.90), "validation/release_validation_states.json", co["by_state"])
-    bt = _load(V / "baseline_backtest.json")
-    btc = _load(V / "baseline_backtest_calibrated.json")
-    if btc:
-        c = btc["all"]["coverage_80"]
-        add("Range honesty", "Baseline: actual five-year county permits inside the 80% range (calibrated ranges, validation origins 2018–19)", "70–90%", c,
-            status(c, 0.70, 0.90), "validation/baseline_backtest_calibrated.json",
-            {"by_type": {k: v["coverage_80"] for k, v in btc["by_type"].items()}, "statewide": btc["statewide"]["coverage_80"],
-             "statewide_bias": btc["statewide"]["bias_median_signed"], "statewide_median_error": btc["statewide"]["median_abs_log_error"]})
-    elif bt:
-        c = bt["all"]["coverage_80"]
-        add("Range honesty", "Baseline: actual five-year county permits inside the 80% range (back-test, 4 origins)", "70–90%", c,
-            status(c, 0.70, 0.90), "validation/baseline_backtest.json",
-            {"by_type": {k: v["coverage_80"] for k, v in bt["by_type"].items()}, "statewide": bt["statewide"]["coverage_80"]})
+    # Baseline: one benchmark table for the production model (E-058), so every baseline row reads the same file.
+    bb = _load(V / "baseline_benchmarks.json")
+    BB = "validation/baseline_benchmarks.json"
+    if bb:
+        m = bb["all"]["forecasters"]["model"]
+        c = m["coverage_80"]
+        add("Range honesty", f"Baseline: actual five-year county permits inside the 80% range (production ranges fitted without the scored origin "
+            f"or any overlapping one; origins {', '.join(map(str, bb['settings']['origins']))})", "70–90%", c, status(c, 0.70, 0.90), BB,
+            {"se_by_state": m["coverage_80_se_by_state"], "by_origin": {o: s["forecasters"]["model"]["coverage_80"] for o, s in bb["by_origin"].items()},
+             "by_type": {k: v["forecasters"]["model"]["coverage_80"] for k, v in bb["by_type"].items()},
+             "by_size_band": {k: v["forecasters"]["model"]["coverage_80"] for k, v in bb["by_size_band"].items()},
+             "statewide": bb["statewide"]["coverage_80"], "statewide_by_origin": bb["statewide"]["coverage_80_by_origin"]})
     else:
         add("Range honesty", "Baseline: held-out years inside the 80% range (back-test)", "70–90%", None, "not yet measured", "cli/baseline-backtest.ts")
     add("Range honesty", "ADU uptake: held-out counties inside the 80% range", "70–90%", None, "not yet measured",
@@ -134,16 +133,21 @@ def build() -> dict:
         add("Bias", "ADU uptake (California, hide-one-county): median signed log error by county type", "within ±10% every type",
             round(worst, 3), status(worst, None, math.log(1.1)), "validation/sigma_calibration.json",
             {k: {"n": x["n"], "median_signed_log": x["median_log_error"], "factor": round(math.exp(x["median_log_error"]), 2)} for k, x in b.items()})
-    if bt:
-        worst = max(abs(v["bias_median_signed"]["model"]) for v in bt["by_type"].values())
+    if bb:
+        b = {k: v["forecasters"]["model"]["bias_median_signed"] for k, v in bb["by_type"].items()}
+        worst = max(abs(x) for x in b.values())
         add("Bias", "Baseline: median signed log error by county type (back-test; + = model too low)", "within ±10% every type", round(worst, 3),
-            status(worst, None, math.log(1.1)), "validation/baseline_backtest.json",
-            {k: v["bias_median_signed"]["model"] for k, v in bt["by_type"].items()})
-        m, a5 = bt["all"]["mean_abs_log_error"]["model"], bt["all"]["mean_abs_log_error"]["avg5"]
-        add("Component accuracy", "Baseline vs last-5-year average: mean absolute log error, five-year county totals (back-test)", "model must beat it or say so",
-            f"{m} vs {a5}", "meets" if bt["all"]["model_vs_avg5_mean_abs_improvement"] > bt["all"]["se_state_clustered"] else "reported",
-            "validation/baseline_backtest.json", {"improvement": bt["all"]["model_vs_avg5_mean_abs_improvement"], "se": bt["all"]["se_state_clustered"],
-                                                 "statewide_median_error": bt["statewide"]["median_abs_log_error"]})
+            status(worst, None, math.log(1.1)), BB, {"by_type": b, "by_origin": {o: x["model"] for o, x in bb["bias"]["by_origin"].items()},
+                                                    "by_horizon_year": {h: x["median_signed"] for h, x in bb["bias"]["by_horizon_year_annual"].items()}})
+        for metric, label in (("mean_abs_log_error", "mean absolute log error"), ("interval_score_80", "80% interval score")):
+            vs = {k: v[metric] for k, v in bb["all"]["vs_model"].items() if v[metric]}
+            loses = [k for k, x in vs.items() if x["verdict"] == "loses"]
+            add("Component accuracy", f"Baseline vs simple benchmarks: {label}, five-year county totals (back-test, SE clustered by state)",
+                "beats or ties every benchmark (else say so)", ", ".join(f"{x['verdict']} {k}" for k, x in vs.items()),
+                "misses" if loses else "meets", BB,
+                {"model": bb["all"]["forecasters"]["model"][metric], **{k: bb["all"]["forecasters"][k][metric] for k in vs},
+                 "benchmark_minus_model": {k: [x["benchmark_minus_model"], x["se_clustered_by_state"], x["bootstrap_ci95"]] for k, x in vs.items()},
+                 "statewide_median_error": bb["statewide"]["median_abs_log_error"]})
 
     # --- Component accuracy
     if lots:
