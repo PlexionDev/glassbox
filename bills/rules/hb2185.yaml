@@ -1,0 +1,249 @@
+# HB 2185 (duplex, triplex and quadplex homes where single-family homes are allowed) — clause → model rules
+# for bills/reader.py. Quotes: exactly once in bills/sources/HB2185_PN2841.txt, under 15 words.
+bill: HB 2185
+source: HB2185_PN2841
+title: "Amends Title 53 (Municipalities Generally): adds Chapter 6, Special Provisions Relating to Ordinances (duplex, triplex and quadplex housing)"
+chamber: House
+prime_sponsor: "Rep. John Inglis (D, House District 38)"
+status:
+  as_of: "2026-10-16"
+  source_url: https://www.palegis.us/legislation/bills/2025/hb2185
+  last_action: "Referred to House Local Government, Feb. 2, 2026"
+  history:
+    - "PN 2841: referred to Local Government, Feb. 2, 2026"
+scenario: missing_middle_benchmark
+overlay_note: >-
+  HB 2185 runs as the missing-middle benchmark capped at four homes per building (--set middle_max_units=4;
+  the benchmark allows up to six). The bill's population and density thresholds — duplexes from 5,000
+  residents, triplexes from 10,000, quadplexes from 20,000 (or denser zoning districts) — have no model
+  parameter, so the run applies the bill in every municipality and overstates it in small, sparse ones.
+
+clauses:
+  - id: by_right
+    topic: by_right
+    section: "§ 602(a)"
+    quote: "quadplex housing as a permitted use by right on any lot on which"
+    reading: Duplex, triplex or quadplex housing is a permitted use by right.
+    values: {by_right: true}
+    model:
+      kind: structural
+      model_element: {file: assumptions/benchmarks.yaml, contains: "2–6 units on parcels currently restricted to single-family use"}
+      note: The missing-middle benchmark assumes 2–6 home buildings are allowed by right on those lots.
+
+  - id: eligible_lots
+    topic: eligible_lots
+    section: "§ 602(a)"
+    quote: "a single-family residence is permitted by right in the"
+    reading: Every lot where a single-family residence is permitted by right.
+    values: {lot_type: any lot where a single-family residence is permitted by right}
+    model:
+      kind: structural
+      model_element: {file: model/src/benchmarks.ts, contains: "the base is lots in single-family-only zones"}
+      gap: >-
+        The model counts lots in single-family-only zones; lots in mixed zones where a house is also
+        permitted by right are not counted (understates).
+
+  - id: max_units
+    topic: max_units
+    section: "§ 601 \"Quadplex housing\""
+    quote: "\"Quadplex housing.\" A residential building with four"
+    reading: The largest building type allowed is a quadplex (four homes).
+    values: {max_units_per_building: {extract: 'building with (\w+)$', type: word_number}}
+    model: {kind: set, parameter: middle_max_units, value_from: max_units_per_building}
+
+  - id: min_units
+    topic: min_units
+    section: "§ 601 \"Duplex housing\""
+    quote: "\"Duplex housing.\" A residential building with two dwelling"
+    reading: The smallest building type is a duplex (two homes).
+    values: {min_units_per_building: {extract: 'building with (\w+) dwelling', type: word_number}}
+    model: {kind: default, parameter: middle_min_units, value_from: min_units_per_building}
+
+  - id: regulatory_parity
+    topic: regulatory_parity
+    section: "§ 602(a)"
+    quote: "quadplex housing shall be objective and may not be more"
+    reading: Zoning, subdivision and design rules for 2–4 home buildings must be objective and no stricter than for houses.
+    values: {objective_standards: true, no_stricter_than_single_family: true}
+    model:
+      kind: structural
+      model_element: {file: assumptions/benchmarks.yaml, contains: "setbacks and lot coverage assumed not to bind"}
+      note: The benchmark assumes setbacks and lot coverage do not bind; the bill sets no height limit, and the model's 3-story limit (middle_max_stories) is not read by the run.
+
+  - id: infrastructure_review
+    topic: infrastructure_review
+    section: "§ 602(b)"
+    quote: "The agency may require the developer to make reasonable"
+    reading: A county or regional planning agency, on a municipality's petition, may require infrastructure improvements.
+    values: {infrastructure_improvements_may_be_required: true}
+    model:
+      kind: not_modeled
+      reason: No input for project-specific infrastructure costs; the run overstates where improvements are required.
+
+  - id: concurrency
+    topic: concurrency
+    section: "§ 602(c)"
+    quote: "applicant to demonstrate proof of concurrency before issuing a"
+    reading: A municipality may require proof that water, sewer, storm water, roads and emergency services can serve the project.
+    values: {proof_of_concurrency_allowed: true}
+    model:
+      kind: not_modeled
+      reason: Infrastructure capacity enters only as a flag (CapacityLimiter is 1 in the missing-middle run); the run overstates where capacity is short.
+
+  - id: threshold_duplex
+    topic: applicability_thresholds
+    section: "§ 602(d)(1)"
+    quote: "of at least 5,000 residents as of the most recent Federal"
+    reading: Duplexes apply in municipalities of at least 5,000 residents or zoning districts over 300 residents per square mile.
+    values:
+      duplex_min_population: {extract: 'least ([\d,]+) residents', type: int}
+      duplex_min_density_per_sq_mi: {extract: 'exceeds (\d+) residents', type: int, quote: "density that exceeds 300 residents per square mile calculated"}
+    model:
+      kind: not_modeled
+      reason: The model is county-level with no municipal population or density parameter; the run applies the bill everywhere (overstates in small municipalities).
+
+  - id: threshold_triplex
+    topic: applicability_thresholds
+    section: "§ 602(d)(2)"
+    quote: "with a population of at least 10,000 residents as of the most"
+    reading: Triplexes apply from 10,000 residents or zoning districts over 400 residents per square mile.
+    values:
+      triplex_min_population: {extract: 'least ([\d,]+) residents', type: int}
+      triplex_min_density_per_sq_mi: {extract: 'exceeds (\d+) residents', type: int, quote: "density that exceeds 400 residents per square"}
+    model:
+      kind: not_modeled
+      reason: No municipal population or density parameter (see threshold_duplex).
+
+  - id: threshold_quadplex
+    topic: applicability_thresholds
+    section: "§ 602(d)(3)"
+    quote: "in a municipality with a population of at least 20,000"
+    reading: Quadplexes apply from 20,000 residents or zoning districts over 500 residents per square mile.
+    values:
+      quadplex_min_population: {extract: 'least ([\d,]+)', type: int}
+      quadplex_min_density_per_sq_mi: {extract: '^(\d+) residents', type: int, quote: "500 residents per square mile calculated as the total"}
+    model:
+      kind: not_modeled
+      reason: No municipal population or density parameter; the run lets the project size (mm_units_per_project, capped at 4) apply in every municipality.
+
+  - id: min_unit_size
+    topic: min_unit_size
+    section: "§ 603(a)(5)"
+    quote: "unit from containing not less than 500 square feet of floor"
+    reading: Rules may not keep any home from having at least 500 sq ft.
+    values: {min_unit_floor_area_protected_sqft: {extract: 'less than (\d+) square', type: int}}
+    model:
+      kind: not_modeled
+      reason: The missing-middle prototype is priced per home, not per square foot.
+
+  - id: owner_occupancy
+    topic: owner_occupancy
+    section: "§ 603(a)(6)"
+    quote: "requires the property owner to reside at the"
+    reading: No requirement that the owner live on the property.
+    values: {owner_occupancy_allowed: false}
+    model:
+      kind: structural
+      model_element: {file: model/src/benchmarks.ts, contains: "export function runMissingMiddleBenchmark"}
+      note: The missing-middle run applies no owner-occupancy rule.
+
+  - id: parking
+    topic: parking
+    section: "§ 603(a)(7)"
+    quote: "requires a minimum number of parking spaces to be"
+    reading: No minimum parking for 2–4 home buildings.
+    values: {parking_minimum_allowed: false}
+    model:
+      kind: not_modeled
+      reason: >-
+        The missing-middle pro forma prices parking_spaces_required_per_unit as spaces built. Pinning it to 0
+        would assume builders add no parking at all, against the model's own evidence that most spaces are
+        built anyway (parking_share_dropped); no existing flag sets "spaces built anyway" for this scenario.
+        The run therefore understates the bill on parking.
+
+  - id: permitting_parity
+    topic: permitting_parity
+    section: "§ 603(b)"
+    quote: "or enforce permitting or licensing requirements for duplex"
+    reading: Permitting and licensing no stricter than for a similar house.
+    values: {permitting_parity: true}
+    model:
+      kind: not_modeled
+      reason: No permitting-cost input separate from fees.
+
+  - id: reasonable_accommodation
+    topic: reasonable_accommodation
+    section: "§ 603(c)"
+    quote: "(c) Reasonable accommodations.--A municipality shall make"
+    reading: Municipalities must make reasonable accommodations to allow these homes.
+    values: {reasonable_accommodation_required: true}
+    model:
+      kind: not_modeled
+      reason: Procedural; no input.
+
+  - id: administrative_approval
+    topic: approval_process
+    section: "§ 603(d)"
+    quote: "the municipality shall administratively approve"
+    reading: Compliant applications are approved administratively, with no board or governing-body appearance.
+    values: {administrative_approval: true}
+    model:
+      kind: not_modeled
+      reason: No approval-process input in the missing-middle run.
+
+  - id: approval_deadline
+    topic: approval_deadline
+    section: "§ 603(e)"
+    quote: "does not approve or deny a completed application within 60 days,"
+    reading: Decision within 60 days, or the application is deemed approved.
+    values: {deadline_days: {extract: 'within (\d+) days', type: int}, deemed_approved: true}
+    model:
+      kind: not_modeled
+      reason: No approval-time input in the missing-middle run (mm_construction_months covers construction only).
+
+  - id: exactions
+    topic: exactions
+    section: "§ 603(f)"
+    quote: "(2) pay a fee related to park or recreational purposes;"
+    reading: No park land or park fees, no transportation impact study, and limits on other impact fees and studies.
+    values: {park_fees_allowed: false, transportation_impact_analysis_allowed: false}
+    model:
+      kind: not_modeled
+      reason: fees_per_unit_pa_now is an all-in fee level with no park or impact-fee split, so the saving is not counted (understates).
+
+  - id: general_regulations_kept
+    topic: general_regulations_kept
+    section: "§ 603(g)"
+    quote: "regulations that are generally applicable to other projects in"
+    reading: Generally applicable sewer and water, building code, storm water and historic preservation rules still apply.
+    values: {general_rules_still_apply: true}
+    model:
+      kind: structural
+      model_element: {file: model/src/benchmarks.ts, contains: "mm_hard_cost_per_unit_portland"}
+      note: Hard costs come from built projects that met such rules.
+
+  - id: jurisdiction
+    topic: jurisdiction
+    section: "§ 601 \"Municipality\""
+    quote: "\"Municipality.\" A city, borough, incorporated town or"
+    reading: Cities (all classes, so Philadelphia and Pittsburgh), boroughs, incorporated towns and townships. Home rule municipalities are not named separately.
+    values: {cities_of_all_classes: true, municipalities_excluded: none}
+    model:
+      kind: structural
+      model_element: {file: cli/run.ts, contains: "state: { type: \"string\", default: \"42\" }"}
+      note: A state run covers every county.
+
+  - id: effective_date
+    topic: effective_date
+    section: "Section 2"
+    quote: "This act shall take effect in 180 days."
+    reading: Effective 180 days after enactment.
+    values: {effective_days_after_enactment: {extract: 'effect in (\d+) days', type: int}}
+    model:
+      kind: not_modeled
+      reason: Scenarios start at the first horizon year (horizon_start_year); no flag delays a scenario. The run overstates the first year by up to half a year of uptake.
+
+absence_checks:
+  - topic: opt_outs
+    patterns: ["opt out", "opt-out", "opt in", "exempt", "waive", "sunset", "expire"]
+    reading: No municipal opt-out, exemption or sunset clause; the reader searched the full text for these words.
