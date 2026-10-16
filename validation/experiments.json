@@ -1643,6 +1643,19 @@
    },
    "note": "Rejected under the pre-registered rule; the pooled set stays (D-072). Hide-one-city over 32 Midwest cities (Minneapolis refit pool, sealed cities out; tercile cuts 11.3 / 54.0 units a year): the low-volume tercile's coverage falls to 0.47 because its errors are too heavy-tailed to estimate from about 40 rows, and the overall interval score worsens. Only the high-volume tercile improves, a post-hoc subset that does not meet the rule and is not adopted. Finding recorded: even the pooled set under-covers low-volume cities (0.63), so their ranges are too narrow, not too wide. Shared origins (2008–2013) make every coverage figure here somewhat optimistic. Independent review: reject is sound. Minneapolis stays tuning.",
    "closed": "2026-10-16"
+  },
+  {
+   "id": "E-057",
+   "date": "2026-10-16",
+   "stage": "D (integrity)",
+   "title": "ADU hold-out exposure: redefine the final ADU uptake test set as never-read county-years and guard it in code (D-082); published-number consistency checks; fresh-case pass/fail rule and freeze binding (D-083)",
+   "hypothesis": "The California 2017 retrocast work (score, attribution.py, E-050, E-051's β sweep) read 2018–2019 HCD ADU counts for the 21 D-051 hold-out counties; no fit, sweep or attribution read their 2020–2023 rows or any county's 2024–2025 rows. A guard that refuses those county-years in every reader of ca_adu_county_year keeps the redefined test set unread until final scoring",
+   "role": "validation",
+   "change": "validation/locked_test_set.json gains an append-only adu_uptake_final_test entry (21 counties × 2020–2023 + all counties × 2024–2025; 2018–2019 of the 21 counties retired as exposed); pipeline.crossval guard (Python) and cli/adu-lock.ts guard (TypeScript) called by every reader of ca_adu_county_year (run.ts calibration, calibrate-sigma, adu-transfer, the retrocast outcome loader, the California attribution script); a static test that every reader calls a guard. Also: tests tying README / D-057 / D-061 / calibration-card / scorecard prose to their committed files, and the fresh-case rule and freeze check in pipeline/retrocast.py (no model value changes)",
+   "decisions": "D-082, D-083",
+   "expected": "the guard tests fail on synthetic violations (a hold-out county in 2020–2023, any county in 2024–2025, either reaching tuning code) and pass on the current code; make test passes; golden summaries identical in both modes (hashes may change only through the value-gap method text in run outputs)",
+   "rule": "keep if (1) every guard test raises on its synthetic violation, (2) the full test suite passes on the current code with the guards in place, and (3) golden headline summaries are unchanged in both modes (any hash change explained by method text only); otherwise reject and report",
+   "registered": "2026-10-16"
   }
  ]
 }
