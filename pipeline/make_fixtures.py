@@ -84,6 +84,11 @@ def fhfa() -> None:
     print(f"{path.relative_to(ROOT)}  {path.stat().st_size:,} bytes")
 
 
+def fed_sloos() -> None:
+    from adapters.national import fed_sloos as S
+    write(OUT / "fed_sloos_credit" / S.EXTRACT, S.extract(RAW / "fed_sloos_credit"))
+
+
 def treasury() -> None:
     for path in sorted((RAW / "treasury_daily_yields").glob("daily_treasury_yield_curve_*.csv")):
         if int(path.stem.rsplit("_", 1)[1]) >= int(H15_FROM[:4]):
@@ -411,5 +416,5 @@ def tracts() -> None:
 
 
 if __name__ == "__main__":
-    for step in (bps, acs, fhfa, treasury, ntd, bls, gazetteer, qcew, rail_stops, tracts, hcd, county_shapes, pnnl_climate_zones, hud_zones, nri, nfip, fio_homeowners, fema_flood, usgs_seismic, usfs_wildfire, acs_households, pums_crosstab, popest_county, popproj_national, nchs_life_tables, census_decennial_tenure_age, census_pl_occupancy, bls_laus):
+    for step in (bps, acs, fhfa, treasury, fed_sloos, ntd, bls, gazetteer, qcew, rail_stops, tracts, hcd, county_shapes, pnnl_climate_zones, hud_zones, nri, nfip, fio_homeowners, fema_flood, usgs_seismic, usfs_wildfire, acs_households, pums_crosstab, popest_county, popproj_national, nchs_life_tables, census_decennial_tenure_age, census_pl_occupancy, bls_laus):
         step()

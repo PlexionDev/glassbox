@@ -114,6 +114,27 @@ sources:
       Freddie Mac mortgages, so it under-represents cash, jumbo and
       government-insured sales. Small counties have gaps.
 
+  - id: fed_sloos_credit
+    name: Senior Loan Officer Opinion Survey — net percentage of banks tightening standards on construction lending
+    publisher: Board of Governors of the Federal Reserve System
+    adapter: adapters.national.fed_sloos
+    url: https://www.federalreserve.gov/releases/sloos/data/FRB_SLOOS_xml.zip
+    files: "FRB_SLOOS_xml.zip — all SLOOS series as XML (SLOOS_data.xml)"
+    license: Public information (Federal Reserve Board website policies allow copying and distribution)
+    license_status: ok
+    terms_url: https://www.federalreserve.gov/website-linking-policies.htm
+    version: "Quarterly survey, 1990 Q2 onward; downloaded 2026-10-16 (latest quarter 2026 Q3)"
+    access_date: 2026-10-16
+    access_method: http_download
+    cleaning: >-
+      Two series spliced into one: commercial real estate loans (SUBLPDRCS_N.Q, 1990–2013) and, from its first quarter
+      (2013 Q4), commercial real estate loans for construction and land development (SUBLPDRCSC_N.Q). Calendar-year
+      means of the quarterly net percentages; years with fewer than four quarters are flagged partial_year.
+    limitations: >-
+      National only (no county or state detail). The two series cover slightly different loan books (all CRE before
+      2013, construction and land development after), so the splice is approximate. Net percentages measure the
+      direction of change in standards, not their level. Used for the baseline's credit channel (E-044).
+
   - id: treasury_daily_yields
     name: Daily Treasury par yield curve rates — Treasury constant-maturity yields
     publisher: U.S. Department of the Treasury

@@ -1167,7 +1167,16 @@
    "expected": "positive job and labour-force elasticities, negative credit elasticity; held-out year blocks and 2020–2024 improve on county effects alone; recession stress moves the baseline down by a plausible amount (tens of percent, not 0 or −90%)",
    "rule": "keep if (a) signs as expected with |t| ≥ 2 for credit and at least one demand term, (b) held-out error (leave-one-3-year-block-out within 2006–2019 AND final 2020–2024) beats county effects alone by more than one state-clustered SE, (c) default runs unchanged (golden identical), (d) the recession stress (re-specified with lending standards, E-046) moves the baseline down within −10% to −70%",
    "registered": "2026-10-16",
-   "decision": "pending"
+   "decision": "reject",
+   "before": {},
+   "after": {
+    "coefficients_2006_2019": "job growth +1.65 (t 7.8); labour-force growth -0.37 (t -2.7, sign opposite to expected); lending tightening (t-1) -0.27 per 100 points (t -11.1)",
+    "held_out_blocks_2006_2019": "+0.0073 ± 0.0017 (beats no channel)",
+    "final_2020_2024": "-0.026 ± 0.002 (worse than no channel: MAE 0.353 vs 0.326)",
+    "implied_recession_two_years": "-30% (jobs -1%/yr, labour force -0.5%/yr, tightening +60)"
+   },
+   "note": "Fails rule part (b) on the final 2020–2024 test and part (a) for labour force: the pandemic broke the relation (2020: jobs fell and lenders tightened while permits rose on record-low rates). Within 2006–2019 the channel validates, including the 2009–11 bust, and its recession response is plausible (-30% over two years). Default results are unaffected either way (the channel acts only on changes from the start period). Recommendation for Paul: adopt jobs + lending standards (drop labour force) for stress tests and what-ifs only, with ranges wide enough to include a near-zero effect, stating the 2020–24 failure — a documented override like E-021.",
+   "closed": "2026-10-16"
   },
   {
    "id": "E-045",

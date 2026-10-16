@@ -1,0 +1,62 @@
+{
+ "description": "Baseline credit and demand channel (E-044): how county permits respond to jobs, labour force and lending standards.",
+ "train_rows": 28141,
+ "train_counties": 2013,
+ "test_rows_2020_2024": 10060,
+ "coefficients": {
+  "intercept": {
+   "estimate": -0.0153,
+   "se_state_clustered": 0.0057,
+   "t": -2.7
+  },
+  "job_growth": {
+   "estimate": 1.6543,
+   "se_state_clustered": 0.2132,
+   "t": 7.76
+  },
+  "lf_growth": {
+   "estimate": -0.3725,
+   "se_state_clustered": 0.1386,
+   "t": -2.69
+  },
+  "tightening_lag": {
+   "estimate": -0.2685,
+   "se_state_clustered": 0.0242,
+   "t": -11.08
+  }
+ },
+ "held_out_blocks_2006_2019": {
+  "mean_abs_improvement": 0.0073,
+  "se_state_clustered": 0.0017,
+  "by_block": {
+   "2006-2008": {
+    "mae_no_channel": 0.3851,
+    "mae_channel": 0.3924
+   },
+   "2009-2011": {
+    "mae_no_channel": 0.3741,
+    "mae_channel": 0.365
+   },
+   "2012-2014": {
+    "mae_no_channel": 0.3678,
+    "mae_channel": 0.3425
+   },
+   "2015-2017": {
+    "mae_no_channel": 0.3545,
+    "mae_channel": 0.3406
+   },
+   "2018-2019": {
+    "mae_no_channel": 0.3048,
+    "mae_channel": 0.3017
+   }
+  }
+ },
+ "final_2020_2024": {
+  "mean_abs_improvement": -0.0261,
+  "se_state_clustered": 0.0022,
+  "mae_no_channel": 0.3257,
+  "mae_channel": 0.3533
+ },
+ "implied_log_change_two_years_recession": -0.352,
+ "implied_change_pct": -0.296
+}
