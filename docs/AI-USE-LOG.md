@@ -136,3 +136,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-16 | Claude Code / Claude Opus 5.5 | Stage D items E-050 (ADU outcome composition, Los Angeles) and E-051 (home-value response) pre-registered; calibration-card row for California 2017 | Text only |
 | 2026-10-16 | Claude Code / Claude Opus 5.5 | E-050 closed (Los Angeles ADU types from LADBS CC BY data, aggregate queries) and E-051 closed (β out of state, hide-one-state, one-SE; pipeline/adu_beta_test.py; adu-transfer.ts --beta/--details; tests); production β kept | Research agents gathered licensed aggregates; numbers checked against their queries |
 | 2026-10-16 | Claude Code / Claude Opus 5.5 | Calibration-card row for California 2017 updated with E-050 and E-051 | Text only |
+| 2026-10-16 | Claude Code / Claude Opus 5.5 | Pre-registered E-052 (β upper bound 1.9 → 2.5) | Text only |
