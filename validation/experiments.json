@@ -1307,7 +1307,49 @@
    "expected": "conversions and attached units are a large share in the City of LA; on new detached ADUs alone, LA's ratio falls well below 5.6×",
    "rule": "report the share of LA's gap explained by type; no model change in this experiment. A benchmark or outcome-definition change, if any, is a separate experiment, and California stays a tuning case",
    "registered": "2026-10-16",
-   "decision": "pending"
+   "decision": "keep",
+   "before": {
+    "los_angeles_county": {
+     "actual_all_types": 11729,
+     "model": 2084,
+     "ratio": 5.63
+    }
+   },
+   "after": {
+    "hcd_definition": "ADU = attached, detached or within the living area; JADUs count; no type field in Table A2 (HCD APR instructions, rev. 2019-02-11 and current)",
+    "city_of_la_2018_19_ladbs_cc_by": {
+     "keyword_identified_permits": 5942,
+     "of_hcd_8871": 0.67,
+     "new_detached": 1582,
+     "new_detached_600sqft_plus": 1213,
+     "attached_additions": 480,
+     "conversions": 3750,
+     "garage_conversions": 3134,
+     "jadu": 0
+    },
+    "new_detached_share_of_hcd_city": [
+     0.18,
+     0.27
+    ],
+    "la_county_new_detached_est": [
+     2110,
+     3170
+    ],
+    "la_county_ratio_new_detached": [
+     1.0,
+     1.5
+    ],
+    "la_county_ratio_new_detached_600_plus": [
+     0.8,
+     1.1
+    ],
+    "share_of_la_gap_explained": [
+     0.89,
+     1.0
+    ]
+   },
+   "note": "HCD counts every ADU type; in the City of Los Angeles about 53% of 2018-19 ADU permits were garage conversions and only 18-27% new detached ADUs (LADBS 'Building Permits Since 2012', CC BY 4.0, aggregate SoQL by permit type and work-description keywords; 67% of HCD's count identified; the rest likely legalizations). Applying the city's mix to the whole county (assumption), LA's ratio on new detached ADUs is about 1.0-1.5x instead of 5.6x: the type mismatch explains roughly 89-100% of LA's gap. Reading: the miss is mostly an outcome-definition gap concentrated where garage conversions boomed after the 2017 parking exemption, not a wrong detached-ADU uptake level. No model change here; any benchmark or outcome-definition change is a separate experiment, and California stays a tuning case. LADBS credit: City of Los Angeles Department of Building and Safety, CC BY 4.0.",
+   "closed": "2026-10-16"
   },
   {
    "id": "E-051",
@@ -1321,7 +1363,83 @@
    "expected": "the correlation shrinks as β rises; production's 1.2 removes part of it",
    "rule": "keep production β if its correlation is within noise of zero (state-clustered SE) and it does not worsen the out-of-state transfer test (D-065 amendment); otherwise propose a new β range as a separate experiment. California stays a tuning case; Spokane and Raleigh stay sealed",
    "registered": "2026-10-16",
-   "decision": "pending"
+   "decision": "keep",
+   "before": {
+    "beta": "triangular 0.8 / 1.2 / 1.9 (production)",
+    "ca_2018_19_retrocast_value_gradient_spearman": 0.54
+   },
+   "after": {
+    "california_2018_19_sweep_scored_case": {
+     "spearman_by_beta": {
+      "0.8": 0.63,
+      "1.2": 0.54,
+      "1.9": 0.31,
+      "2.5": 0.03
+     },
+     "county_mae": {
+      "1.2": 0.85,
+      "2.5": 0.64
+     }
+    },
+    "out_of_state_hide_one_state_vs_1.2": {
+     "or_nh_only": {
+      "1.9": "-0.006 +/- 0.023",
+      "2.5": "-0.010 +/- 0.041"
+     },
+     "or_nh_wa_pooled": {
+      "1.9": "-0.108 +/- 0.031",
+      "2.5": "-0.177 +/- 0.057"
+     },
+     "or_nh_wa_state_mean": {
+      "1.9": "-0.047 +/- 0.026",
+      "2.5": "-0.080 +/- 0.050"
+     }
+    },
+    "california_2022_23_hide_one_county_vs_1.2": {
+     "1.9": "-0.055 +/- 0.038",
+     "2.5": "-0.015 +/- 0.068"
+    },
+    "out_of_state_value_gradient_spearman_at_1.2": {
+     "OR": -0.6,
+     "NH": -0.6
+    },
+    "pa_adu_p50_by_beta": {
+     "0.8": 8738,
+     "1.2": 9196,
+     "1.9": 10169,
+     "2.5": 11231
+    },
+    "pa_by_value_tier_low_mid_high": {
+     "0.8": [
+      350,
+      1795,
+      6551
+     ],
+     "1.2": [
+      289,
+      1621,
+      7224
+     ],
+     "1.9": [
+      202,
+      1327,
+      8570
+     ],
+     "2.5": [
+      146,
+      1098,
+      9899
+     ]
+    },
+    "nh_adu_p50_by_beta": {
+     "0.8": 51,
+     "1.2": 50,
+     "1.9": 48,
+     "2.5": 45
+    }
+   },
+   "note": "Production beta kept (central 1.2). Not changed on the scored California 2018-19 case alone (Paul). Out of state (hide-one-state; Oregon 58 places, New Hampshire 6, Washington 2 = Seattle and Auburn, the only Washington places with open-licensed ADU data): with Oregon and New Hampshire alone no candidate differs from 1.2 by more than noise; adding Washington, 1.9 and 2.5 beat 1.2 by more than one SE, but almost all of it is Oregon and it depends on how the transfer level is pooled (Seattle's large counts dominate a pooled level; with each state weighted equally the gain is 1.6-1.8 SE). California 2022-23 hide-one-county: 1.9 better by 1.45 SE, 2.5 not distinguishable. Outside California the misses fall with home value at every beta (Spearman about -0.6), the opposite of the California 2018-19 pattern, part of which is Los Angeles's conversions (E-050). Evidence leans upward but does not pin beta: keep the range wide; proposal for Paul (separate experiment): widen the upper bound from 1.9 to 2.5 with the central value unchanged. Effect of beta on Pennsylvania: statewide ADU median 9,196 at 1.2 vs 10,169 at 1.9 and 11,231 at 2.5, high-value counties gaining and low-value counties losing (low tier 289 -> 146); New Hampshire barely moves (increment over its current law). California stays a tuning case; Spokane and Raleigh stay sealed. Washington data credit: City of Seattle (PDDL), City of Auburn (public domain); place rows not committed.",
+   "closed": "2026-10-16"
   }
  ]
 }

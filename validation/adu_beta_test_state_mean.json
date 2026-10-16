@@ -1,0 +1,220 @@
+{
+ "description": "E-051: ADU uptake's response to home values (\u03b2) \u2014 out-of-state transfer and California fit, one-SE rule.",
+ "production_beta": 1.2,
+ "transfer_level": "state_mean",
+ "states": [
+  "NH",
+  "OR",
+  "WA"
+ ],
+ "candidates": {
+  "0.0": {
+   "out_of_state_mae": 1.5908,
+   "california_hide_one_county_mae": 0.8432,
+   "value_gradient_spearman": {
+    "NH": -0.31,
+    "OR": -0.48,
+    "WA": -1.0,
+    "CA": 0.4
+   },
+   "units": {
+    "CA": 34,
+    "NH": 6,
+    "OR": 58,
+    "WA": 2
+   },
+   "vs_production_out_of_state": {
+    "mean_change_in_abs_log_error": 0.119,
+    "se_county_clustered": 0.0457,
+    "units": 66,
+    "clusters": 30
+   },
+   "vs_production_california": {
+    "mean_change_in_abs_log_error": 0.2347,
+    "se_county_clustered": 0.0657,
+    "units": 34,
+    "clusters": 34
+   },
+   "vs_production_out_of_state_by_state": {
+    "NH": {
+     "mean_change_in_abs_log_error": -0.0591,
+     "se_county_clustered": 0.0958,
+     "units": 6,
+     "clusters": 5
+    },
+    "OR": {
+     "mean_change_in_abs_log_error": 0.1415,
+     "se_county_clustered": 0.0509,
+     "units": 58,
+     "clusters": 24
+    },
+    "WA": {
+     "mean_change_in_abs_log_error": 0.0025,
+     "se_county_clustered": 0.0,
+     "units": 2,
+     "clusters": 1
+    }
+   }
+  },
+  "0.8": {
+   "out_of_state_mae": 1.5069,
+   "california_hide_one_county_mae": 0.6825,
+   "value_gradient_spearman": {
+    "NH": -0.6,
+    "OR": -0.55,
+    "WA": -1.0,
+    "CA": 0.22
+   },
+   "units": {
+    "CA": 34,
+    "NH": 6,
+    "OR": 58,
+    "WA": 2
+   },
+   "vs_production_out_of_state": {
+    "mean_change_in_abs_log_error": 0.0351,
+    "se_county_clustered": 0.0154,
+    "units": 66,
+    "clusters": 30
+   },
+   "vs_production_california": {
+    "mean_change_in_abs_log_error": 0.074,
+    "se_county_clustered": 0.0231,
+    "units": 34,
+    "clusters": 34
+   },
+   "vs_production_out_of_state_by_state": {
+    "NH": {
+     "mean_change_in_abs_log_error": -0.0317,
+     "se_county_clustered": 0.0296,
+     "units": 6,
+     "clusters": 5
+    },
+    "OR": {
+     "mean_change_in_abs_log_error": 0.0432,
+     "se_county_clustered": 0.017,
+     "units": 58,
+     "clusters": 24
+    },
+    "WA": {
+     "mean_change_in_abs_log_error": 0.0007,
+     "se_county_clustered": 0.0,
+     "units": 2,
+     "clusters": 1
+    }
+   }
+  },
+  "1.9": {
+   "out_of_state_mae": 1.4254,
+   "california_hide_one_county_mae": 0.5533,
+   "value_gradient_spearman": {
+    "NH": -0.66,
+    "OR": -0.65,
+    "WA": -1.0,
+    "CA": -0.21
+   },
+   "units": {
+    "CA": 34,
+    "NH": 6,
+    "OR": 58,
+    "WA": 2
+   },
+   "vs_production_out_of_state": {
+    "mean_change_in_abs_log_error": -0.0465,
+    "se_county_clustered": 0.0261,
+    "units": 66,
+    "clusters": 30
+   },
+   "vs_production_california": {
+    "mean_change_in_abs_log_error": -0.0553,
+    "se_county_clustered": 0.0382,
+    "units": 34,
+    "clusters": 34
+   },
+   "vs_production_out_of_state_by_state": {
+    "NH": {
+     "mean_change_in_abs_log_error": 0.057,
+     "se_county_clustered": 0.0505,
+     "units": 6,
+     "clusters": 5
+    },
+    "OR": {
+     "mean_change_in_abs_log_error": -0.0587,
+     "se_county_clustered": 0.0286,
+     "units": 58,
+     "clusters": 24
+    },
+    "WA": {
+     "mean_change_in_abs_log_error": -0.0011,
+     "se_county_clustered": 0.0,
+     "units": 2,
+     "clusters": 1
+    }
+   }
+  },
+  "2.5": {
+   "out_of_state_mae": 1.3919,
+   "california_hide_one_county_mae": 0.5939,
+   "value_gradient_spearman": {
+    "NH": -0.66,
+    "OR": -0.69,
+    "WA": -1.0,
+    "CA": -0.47
+   },
+   "units": {
+    "CA": 34,
+    "NH": 6,
+    "OR": 58,
+    "WA": 2
+   },
+   "vs_production_out_of_state": {
+    "mean_change_in_abs_log_error": -0.0799,
+    "se_county_clustered": 0.0501,
+    "units": 66,
+    "clusters": 30
+   },
+   "vs_production_california": {
+    "mean_change_in_abs_log_error": -0.0146,
+    "se_county_clustered": 0.068,
+    "units": 34,
+    "clusters": 34
+   },
+   "vs_production_out_of_state_by_state": {
+    "NH": {
+     "mean_change_in_abs_log_error": 0.1063,
+     "se_county_clustered": 0.0918,
+     "units": 6,
+     "clusters": 5
+    },
+    "OR": {
+     "mean_change_in_abs_log_error": -0.1018,
+     "se_county_clustered": 0.0551,
+     "units": 58,
+     "clusters": 24
+    },
+    "WA": {
+     "mean_change_in_abs_log_error": -0.0018,
+     "se_county_clustered": 0.0,
+     "units": 2,
+     "clusters": 1
+    }
+   }
+  },
+  "1.2": {
+   "out_of_state_mae": 1.4718,
+   "california_hide_one_county_mae": 0.6085,
+   "value_gradient_spearman": {
+    "NH": -0.6,
+    "OR": -0.6,
+    "WA": -1.0,
+    "CA": 0.08
+   },
+   "units": {
+    "CA": 34,
+    "NH": 6,
+    "OR": 58,
+    "WA": 2
+   }
+  }
+ }
+}
