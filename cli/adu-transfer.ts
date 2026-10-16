@@ -18,7 +18,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { asyncBufferFromFile, parquetReadObjects } from "hyparquet";
 import { parse as parseYaml } from "yaml";
-import { aduPrototype, param, proForma, type AssumptionFile } from "../model/index.ts";
+import { aduPrototype, medianHomeDensity, param, proForma, type AssumptionFile } from "../model/index.ts";
 
 const DATA = "data/processed";
 const DIR = process.env.GLASSBOX_ADU_TRANSFER_DIR ?? "";
@@ -62,9 +62,12 @@ async function main(): Promise<void> {
   const land = new Map((await read<{ geoid: string; land_sqmi: number }>("county_land_area", ["geoid", "land_sqmi"])).map((r) => [r.geoid, r.land_sqmi]));
   const rates = await read<{ year: number; ust_10y_pct: number | null; partial_year: boolean }>("treasury_yields_annual", ["year", "ust_10y_pct", "partial_year"]);
   const treasury = (y: number) => (rates.find((r) => Number(r.year) === y && !r.partial_year)?.ust_10y_pct ?? 4) / 100;
+  // Uptake type from the tract holding the county's median home (E-019); county-wide density as fallback.
+  const tracts = Map.groupBy((await read<{ geoid: string; land_sqmi: number; housing_units: number | null }>("tract_housing", ["geoid", "land_sqmi", "housing_units"])), (t) => t.geoid);
   const cls = (g: string): Cls => {
     const a = acs.get(g), l = land.get(g) ?? 0;
-    const d = a?.housing_units && l > 0 ? a.housing_units / l : 0;
+    let d = a?.housing_units && l > 0 ? a.housing_units / l : 0;
+    d = medianHomeDensity((tracts.get(g) ?? []).map((t) => ({ housingUnits: t.housing_units ?? 0, landSqmi: t.land_sqmi }))) ?? d;
     return d >= 750 ? "urban" : d >= 75 ? "suburban" : "rural";
   };
 

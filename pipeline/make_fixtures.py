@@ -359,7 +359,8 @@ def tracts() -> None:
         with zipfile.ZipFile(z) as zin:
             name = next(n for n in zin.namelist() if n.endswith(".txt"))
             lines = zin.read(name).decode("utf-8-sig").splitlines(keepends=True)
-        keep = lines[:1] + [ln for ln in lines[1:] if ln.split("\t")[1][:2] in DEMO_STATES]
+        # California too: the ADU uptake type of its calibration counties comes from tracts (E-019).
+        keep = lines[:1] + [ln for ln in lines[1:] if ln.split("\t")[1][:2] in (*DEMO_STATES, "06")]
         dest = OUT / "census_tract_housing" / z.name
         dest.parent.mkdir(parents=True, exist_ok=True)
         with zipfile.ZipFile(dest, "w", zipfile.ZIP_DEFLATED) as zout:
@@ -367,7 +368,7 @@ def tracts() -> None:
         print(f"{dest.relative_to(ROOT)}  {dest.stat().st_size:,} bytes")
     for f in sorted(src.glob("acsdt5y*-b25001.dat")):
         with f.open(encoding="utf-8") as fh:
-            keep = [fh.readline()] + [ln for ln in fh if ln.startswith(tuple(f"1400000US{s}" for s in DEMO_STATES))]
+            keep = [fh.readline()] + [ln for ln in fh if ln.startswith(tuple(f"1400000US{s}" for s in (*DEMO_STATES, "06")))]
         write(OUT / "census_tract_housing" / f.name, "".join(keep))
 
 

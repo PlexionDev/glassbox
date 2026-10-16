@@ -5,76 +5,76 @@
   2
  ],
  "levels_per_1000_penciling_lots": {
-  "rural": 4.89,
-  "suburban": 4.15,
-  "urban": 10.61
+  "rural": 0.99,
+  "suburban": 3.92,
+  "urban": 6.95
  },
  "oregon_2021_2023": {
   "rural": {
-   "place_years": 89,
-   "observed": 775,
-   "estimated": 1404,
-   "ratio_observed_over_estimated": 0.55,
+   "place_years": 11,
+   "observed": 31,
+   "estimated": 5,
+   "ratio_observed_over_estimated": 6.8,
    "ratio_90pct": [
-    0.52,
-    0.58
-   ],
-   "transfers": true
-  },
-  "suburban": {
-   "place_years": 62,
-   "observed": 306,
-   "estimated": 1059,
-   "ratio_observed_over_estimated": 0.29,
-   "ratio_90pct": [
-    0.26,
-    0.32
+    4.79,
+    8.81
    ],
    "transfers": false
   },
-  "urban": {
-   "place_years": 11,
-   "observed": 774,
-   "estimated": 2952,
-   "ratio_observed_over_estimated": 0.26,
+  "suburban": {
+   "place_years": 69,
+   "observed": 623,
+   "estimated": 866,
+   "ratio_observed_over_estimated": 0.72,
    "ratio_90pct": [
-    0.25,
-    0.28
+    0.67,
+    0.77
+   ],
+   "transfers": true
+  },
+  "urban": {
+   "place_years": 82,
+   "observed": 1201,
+   "estimated": 4347,
+   "ratio_observed_over_estimated": 0.28,
+   "ratio_90pct": [
+    0.26,
+    0.29
    ],
    "transfers": false
   }
  },
  "new_hampshire_2020_2022": {
   "rural": {
-   "place_years": 5,
-   "observed": 18,
-   "estimated": 15,
-   "ratio_observed_over_estimated": 1.2,
+   "place_years": 4,
+   "observed": 13,
+   "estimated": 3,
+   "ratio_observed_over_estimated": 5.16,
    "ratio_90pct": [
-    0.74,
-    1.67
+    2.81,
+    7.52
    ],
-   "transfers": true
+   "transfers": false
   },
   "suburban": {
-   "place_years": 9,
-   "observed": 68,
-   "estimated": 92,
-   "ratio_observed_over_estimated": 0.74,
+   "place_years": 4,
+   "observed": 40,
+   "estimated": 50,
+   "ratio_observed_over_estimated": 0.8,
    "ratio_90pct": [
     0.59,
-    0.88
+    1.01
    ],
    "transfers": true
   },
   "urban": {
-   "place_years": 0,
-   "observed": 0,
-   "estimated": 0,
-   "ratio_observed_over_estimated": null,
+   "place_years": 6,
+   "observed": 33,
+   "estimated": 73,
+   "ratio_observed_over_estimated": 0.45,
    "ratio_90pct": [
-    null,
-    null
+    0.32,
+    0.58
    ],
    "transfers": false
   }

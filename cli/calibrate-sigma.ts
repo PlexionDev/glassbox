@@ -25,7 +25,7 @@ import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { asyncBufferFromFile, parquetReadObjects } from "hyparquet";
 import { parse as parseYaml } from "yaml";
-import { aduPrototype, makeRng, param, proForma, roomShareCentral, type AssumptionFile } from "../model/index.ts";
+import { aduPrototype, makeRng, medianHomeDensity, param, proForma, roomShareCentral, type AssumptionFile } from "../model/index.ts";
 
 const DATA = "data/processed";
 const TUNING_YEARS = [2022, 2023];
@@ -54,9 +54,12 @@ async function main(): Promise<void> {
   const roomCoef3 = [...roomCoef, 0, 0].slice(0, 3) as [number, number, number];
   const USE_ROOM = process.env.GLASSBOX_SIGMA_EXPOSURE === "room"; // tested and rejected (D-057 uptake iteration 1)
   const BY_CLASS = process.env.GLASSBOX_SIGMA_LEVEL === "class"; // uptake level per county type: tested (D-057 uptake iteration 2), not adopted pending review
+  // Uptake type from the tract holding the county's median home (E-019); county-wide density as fallback.
+  const tracts = Map.groupBy((await read<{ geoid: string; land_sqmi: number; housing_units: number | null }>("tract_housing", ["geoid", "land_sqmi", "housing_units"])), (t) => t.geoid);
   const densityClass = (geoid: string) => {
     const a = acs.get(geoid)!, l = land.get(geoid) ?? 0;
-    const d = a.housing_units && l > 0 ? a.housing_units / l : 0;
+    let d = a.housing_units && l > 0 ? a.housing_units / l : 0;
+    d = medianHomeDensity((tracts.get(geoid) ?? []).map((t) => ({ housingUnits: t.housing_units ?? 0, landSqmi: t.land_sqmi }))) ?? d;
     return d >= 750 ? "urban" : d >= 75 ? "suburban" : "rural";
   };
   const adu = await read<{ county_name: string; year: number; adu_permits: unknown }>("ca_adu_county_year", ["county_name", "year", "adu_permits"]);

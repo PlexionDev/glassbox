@@ -59,6 +59,7 @@ import {
   type HazardPrototype,
   type AduCalibration,
   densityClass,
+  medianHomeDensity,
   type ReferenceContext,
   type ValueGapCounty,
   valueGap,
@@ -394,7 +395,15 @@ async function main(): Promise<void> {
 
   // TOD (D-050): homes within the radius of rail stops, from census tracts.
   type TractRow = { tract: string; geoid: string; state_fips: string; lat: number; lon: number; land_sqmi: number; housing_units: number | null };
-  const tractRows = (await read<TractRow>("tract_housing", ["tract", "geoid", "state_fips", "lat", "lon", "land_sqmi", "housing_units"]))
+  const allTracts = await read<TractRow>("tract_housing", ["tract", "geoid", "state_fips", "lat", "lon", "land_sqmi", "housing_units"]);
+  // ADU uptake type (E-019): density of the tract holding the county's median home (county-wide density as fallback).
+  const tractsByCounty = Map.groupBy(allTracts, (t) => t.geoid);
+  const uptakeClassOf = (geoid: string, fallback: "rural" | "suburban" | "urban") => {
+    const d = medianHomeDensity((tractsByCounty.get(geoid) ?? []).map((t) => ({ housingUnits: t.housing_units ?? 0, landSqmi: t.land_sqmi })));
+    return d === undefined ? fallback : densityClass(d, eligSettings);
+  };
+  for (const c of contexts) if (c.densityClass) c.uptakeClass = uptakeClassOf(c.geoid, c.densityClass);
+  const tractRows = allTracts
     .filter((t) => t.state_fips === stateFips)
     .map((t) => ({ tract: t.tract, geoid: t.geoid, lat: t.lat, lon: t.lon, landSqmi: t.land_sqmi, housingUnits: t.housing_units ?? 0 }));
   // Major transit stops (D-053, California PRC 21064.3 style): rail and light-rail stations count;
@@ -440,7 +449,7 @@ async function main(): Promise<void> {
       const k = caByName.get(r.county_name), a = k ? acs.get(k.geoid) : undefined;
       if (!k || !a?.units_1_detached || !a.median_gross_rent_usd) return [];
       const pr = profile(k.geoid, land.get(k.geoid) ?? 0);
-      return [{ densityClass: densityClass(pr.density, eligSettings), permits: Number(r.adu_permits ?? 0), sfDetached: a.units_1_detached, medianGrossRent: a.median_gross_rent_usd, medianValue: a.median_value_usd ?? 0, costScaler: k.scaler, treasury10y: rateFor(Number(r.year)) }];
+      return [{ densityClass: uptakeClassOf(k.geoid, densityClass(pr.density, eligSettings)), permits: Number(r.adu_permits ?? 0), sfDetached: a.units_1_detached, medianGrossRent: a.median_gross_rent_usd, medianValue: a.median_value_usd ?? 0, costScaler: k.scaler, treasury10y: rateFor(Number(r.year)) }];
     });
   if (aduCalibration.length === 0) throw new Error("no California ADU calibration rows — run `make data`");
   const byConfidence = (["high", "medium", "low"] as const).map((k) => `${eligibility.filter((e) => e.confidence === k).length} ${k}`).join(", ");

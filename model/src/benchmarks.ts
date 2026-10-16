@@ -78,6 +78,8 @@ export interface CountyContext {
   renterShareDetached?: number;
   /** Rural / suburban / urban by homes per square mile (eligibility.ts); selects the ADU uptake level (D-057). */
   densityClass?: "rural" | "suburban" | "urban";
+  /** County type for ADU uptake (E-019: from where the median home sits); falls back to densityClass. */
+  uptakeClass?: "rural" | "suburban" | "urban";
   /** Local hazard costs per draw (hazards.ts, D-055): hard-cost multipliers relative to each prototype's cost source, and extra insurance per home per year. */
   hazard?: {
     costMultiplier: { adu: Float64Array; middle: Float64Array; midrise: Float64Array; own: Float64Array };
@@ -237,7 +239,7 @@ export function runAduBenchmark(args: {
     [k, meanLog(args.calibration.filter((o) => o.densityClass === k), (o) => o.sfDetached, (o) => o.medianValue) ?? calAll])) as Record<Cls, number>;
   const stateAll = meanLog(counties, (c) => c.sfDetached, (c) => c.medianValue) ?? calAll;
   const stateRef = Object.fromEntries((["rural", "suburban", "urban"] as Cls[]).map((k) =>
-    [k, meanLog(counties.filter((c) => c.densityClass === k), (c) => c.sfDetached, (c) => c.medianValue) ?? stateAll])) as Record<Cls, number>;
+    [k, meanLog(counties.filter((c) => (c.uptakeClass ?? c.densityClass) === k), (c) => c.sfDetached, (c) => c.medianValue) ?? stateAll])) as Record<Cls, number>;
   const refFor = (cls: Cls | undefined, outside: boolean) => (cls ? (outside ? stateRef : calRef)[cls] : outside ? stateAll : calAll);
   const valueFactor = (value: number, d: number, ref: number) => (value > 0 ? Math.exp(beta[d]! * (Math.log(value) - ref)) : 1);
   // Uptake level per county type, per draw (D-057): California's observed permits over its penciling lots.
@@ -275,7 +277,8 @@ export function runAduBenchmark(args: {
       }
       // Uptake among penciling lots: California's level for this county type (D-057), scaled by home value relative
       // to the same county type (E-018), within its own state outside California (E-017).
-      let uptake = (c.densityClass ? levels[c.densityClass] : pooled)[d]! * valueFactor(c.medianValue, d, refFor(c.densityClass, !!args.outsideCalibrationState)) * (transfer ? transfer[d]! : 1);
+      const ut = c.uptakeClass ?? c.densityClass;
+      let uptake = (ut ? levels[ut] : pooled)[d]! * valueFactor(c.medianValue, d, refFor(ut, !!args.outsideCalibrationState)) * (transfer ? transfer[d]! : 1);
       if (uptake > 1) {
         uptake = 1;
         capped++;

@@ -74,6 +74,19 @@ export function densityClass(density: number, s: Pick<EligibilitySettings, "subu
   return density >= s.urbanFrom ? "urban" : density >= s.suburbanFrom ? "suburban" : "rural";
 }
 
+/**
+ * Housing density where a county's median home sits (E-019): tracts sorted by homes per square mile of land,
+ * the density of the tract at which cumulative homes reach half the county's. Describes what a typical owner
+ * or builder faces, unlike county-wide density, which large counties with empty land pull down.
+ */
+export function medianHomeDensity(tracts: { housingUnits: number; landSqmi: number }[]): number | undefined {
+  const ts = tracts.filter((t) => t.housingUnits > 0 && t.landSqmi > 0).map((t) => ({ hu: t.housingUnits, d: t.housingUnits / t.landSqmi })).sort((a, b) => a.d - b.d);
+  const total = ts.reduce((s, t) => s + t.hu, 0);
+  let cum = 0;
+  for (const t of ts) { cum += t.hu; if (cum >= total / 2) return t.d; }
+  return undefined;
+}
+
 /** Central lot-room share from the validated model (no error). */
 export function roomShareCentral(density: number, pre1940: number, b: [number, number, number]): number {
   const z = b[0] + b[1] * Math.log(Math.max(density, 1e-6)) + b[2] * pre1940;
