@@ -877,6 +877,20 @@
    "rule": "built with Stage B; passes if every output moves in the expected direction and stays inside historical bounds",
    "registered": "2026-10-16",
    "decision": "pending"
+  },
+  {
+   "id": "E-033",
+   "date": "2026-10-16",
+   "stage": "A4 demand",
+   "title": "Absorption test rebuilt on the 2010 and 2020 censuses (non-overlapping, exact counts); unemployment retested",
+   "hypothesis": "E-029's target failed (overlapping ACS windows, nationwide vacancy fall). Decennial counts are exact and do not overlap; comparing each county with its own state removes common trends. Target = Δ occupied homes 2010→2020 ÷ single-family and multifamily units permitted 2010–2019, for counties that permitted ≥ 200 homes",
+   "role": "tuning",
+   "change": "baseline: state effects + 2010 available vacancy + job decline 2005–10 (QCEW); candidates added alone: unemployment rate 2010, its change 2005–10, labour-force growth 2005–10 (BLS LAUS); hide-one-state, state-clustered SE; locked demand counties held out",
+   "decisions": "D-066",
+   "expected": "absorption centred near 1 within states; baseline signs as the model assumes (more vacancy, more job decline → lower absorption); unemployment, if it helps, with a negative sign",
+   "rule": "keep the best candidate only if it beats the baseline by more than one state-clustered SE with the expected sign AND the baseline's own signs match the model (otherwise the target is still not trustworthy and nothing is kept)",
+   "registered": "2026-10-16",
+   "decision": "pending"
   }
  ]
 }
