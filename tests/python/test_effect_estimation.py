@@ -100,4 +100,28 @@ def test_gate_labels_a_poor_fit_case_inconclusive():
     assert g["label"] == E.INCONCLUSIVE
     assert "a_synthetic_prefit" in g["failed_conditions"]["main"]
     assert v["main"]["conditions"]["a_synthetic_prefit"]["value"] > E.GATE["sc_rmspe_pre_max"]
-    assert "zero" not in g["label"] and "consistent" not in g["label"]
+    assert g["label"] == "inconclusive — no attribution"
+
+
+def test_gate_fails_b_on_a_pre_trend_alone():
+    # the treated unit grows 4% a year faster than the donors before the reform: the DiD pre-trend check fails
+    years, donors, tr = _panel(4, lambda y, fy: fy * (1.04 ** (y - 2000)), effect=0.15)
+    g, v = _gate_for(years, donors, tr)
+    assert g["label"] == E.INCONCLUSIVE
+    assert "b_did_pretrend" in g["failed_conditions"]["main"]
+
+
+def test_gate_fails_c_with_too_few_eligible_placebos():
+    years, donors, tr = _panel(1, lambda y, fy: fy, effect=0.5, n_donors=6)
+    g, v = _gate_for(years, donors, tr)
+    assert g["label"] == E.INCONCLUSIVE
+    assert v["main"]["conditions"]["c_placebo_rank"]["synthetic_eligible"] < E.GATE["placebo_min_eligible"]
+    assert "c_placebo_rank" in g["failed_conditions"]["main"]
+
+
+def test_count_ratio_zero_post_counts_rank_as_extreme_not_dropped():
+    years = list(range(2010, 2020))
+    zero_post = {y: (10.0 if y < 2017 else 0.0) for y in years}
+    ctrl = {"c": {y: 50.0 for y in years}}
+    assert E.count_ratio(zero_post, ctrl, [2014, 2015, 2016], [2017, 2018, 2019], [2010])["log_rate_ratio"] == float("-inf")
+    assert E.pctile([float("-inf")], 0.5) == 1.0

@@ -68,6 +68,8 @@ def simplex_fit(y: list[float], X: list[list[float]], iters: int = ITER, tol: fl
     Works on the Gram matrix, so each step costs O(J). Stops when the Frank–Wolfe duality gap — an upper bound on how
     far the objective is above its minimum — falls to `tol`; reports iterations, the final gap and whether it got there."""
     J, T = len(X), len(y)
+    if J == 0:
+        raise ValueError("no donors")
     G = [[sum(X[i][t] * X[j][t] for t in range(T)) for j in range(J)] for i in range(J)]
     b = [sum(X[j][t] * y[t] for t in range(T)) for j in range(J)]
     w = [1.0 / J] * J
@@ -78,7 +80,12 @@ def simplex_fit(y: list[float], X: list[list[float]], iters: int = ITER, tol: fl
         s = min(range(J), key=grad.__getitem__)
         gap = sum(grad[j] * w[j] for j in range(J)) - grad[s]
         if gap <= tol:
-            break
+            Gw = [sum(G[i][j] * w[j] for j in range(J)) for i in range(J)]  # no drift from the incremental updates
+            grad = [2 * (Gw[j] - b[j]) for j in range(J)]
+            s = min(range(J), key=grad.__getitem__)
+            gap = sum(grad[j] * w[j] for j in range(J)) - grad[s]
+            if gap <= tol:
+                break
         a = max((j for j in range(J) if w[j] > 0), key=grad.__getitem__)
         if a == s:
             break
@@ -175,7 +182,7 @@ def count_ratio(treated: dict[int, float], controls: dict[str, dict[int, float]]
     rr = t_post / cf_post
     se = math.sqrt(1 / t_post + 1 / sum(treated[y] for y in base) + 1 / sum(pool[y] for y in post) + 1 / sum(pool[y] for y in base)) if t_post > 0 else None
     pre_ratio = {y: round(treated[y] / (tb * pool[y] / cb), 3) for y in pre if y not in base and pool[y] > 0}
-    return {"rate_ratio": round(rr, 3), "log_rate_ratio": round(math.log(rr), 4) if rr > 0 else None,
+    return {"rate_ratio": round(rr, 3), "log_rate_ratio": round(math.log(rr), 4) if rr > 0 else float("-inf"),
             "poisson_90pct_rate_ratio": [round(rr * math.exp(-1.645 * se), 3), round(rr * math.exp(1.645 * se), 3)] if se else None,
             "counterfactual_units": {y: round(v, 1) for y, v in cf.items()}, "counterfactual_total": round(cf_post, 1),
             "effect_units": round(t_post - cf_post, 1), "pre_period_actual_over_counterfactual": pre_ratio}
@@ -196,9 +203,10 @@ def placebo_space(fn, donors: dict, n_max: int = 60) -> list[float]:
     return out
 
 
-def pctile(xs: list[float], v: float) -> float:
+def pctile(xs: list[float], v: float, digits: int | None = 3) -> float:
     """Share of placebo values at least as large in absolute value, the treated unit counted in (rank-based p-value)."""
-    return round((1 + sum(1 for x in xs if abs(x) >= abs(v))) / (1 + len(xs)), 3)
+    p = (1 + sum(1 for x in xs if abs(x) >= abs(v))) / (1 + len(xs))
+    return round(p, digits) if digits is not None else p
 
 
 def _sign(v: float) -> int:
@@ -242,13 +250,14 @@ def run_variant(*, sc_treated: dict[int, float], sc_donors: dict[str, dict[int, 
     cut = GATE["placebo_prefit_mult"] * core["rmspe_pre"]
     elig = [r for p, r in plac if p <= cut]
     ratio = core["ratio"] if core["ratio"] is not None else float("inf")
-    sc_p = round((1 + sum(1 for r in elig if r >= ratio)) / (1 + len(elig)), 3)
+    sc_p_raw = (1 + sum(1 for r in elig if r >= ratio)) / (1 + len(elig))
+    sc_p = round(sc_p_raw, 3)
     sc_p_all = round((1 + sum(1 for _, r in plac if r >= ratio)) / (1 + len(plac)), 3)
     loo = {}
     for k, wk in sorted(core["w"].items()):
         if wk > W_MIN:
             ck = synth_core(sc_treated, {j: v for j, v in sc_donors.items() if j != k}, sc_pre, sc_post)
-            loo[k] = {"weight": round(wk, 4), "effect_scored_units": round(_effect(sc_treated, ck, scored), 1)}
+            loo[k] = {"weight": round(wk, 4), "effect_scored_units": round(_effect(sc_treated, ck, scored), 1), "converged": ck["fw"]["converged"]}
     loo_eff = [v["effect_scored_units"] for v in loo.values()]
     sc_loo_stable = _sign(sc_eff) != 0 and all(_sign(v) == _sign(sc_eff) for v in loo_eff)
     sc = {"fit_years": [sc_pre[0], sc_pre[-1]], "evaluation_years": sc_post, "rmspe_pre_index": round(core["rmspe_pre"], 4),
@@ -284,7 +293,8 @@ def run_variant(*, sc_treated: dict[int, float], sc_donors: dict[str, dict[int, 
             dfail += 1
     dcut = GATE["placebo_prefit_mult"] * d_rms
     delig = [s for p, s in dplac if p <= dcut]
-    d_p = pctile(delig, d_stat)
+    d_p_raw = pctile(delig, d_stat, None)
+    d_p = round(d_p_raw, 3)
     d_loo_stable = _sign(d["effect_units"]) != 0 and all(_sign(v) == _sign(d["effect_units"]) for v in dloo)
     max_pre = max(abs(v) for v in pre_att.values())
     min_post = min(abs(v) for v in post_att)
@@ -302,8 +312,8 @@ def run_variant(*, sc_treated: dict[int, float], sc_donors: dict[str, dict[int, 
                                "value": round(core["rmspe_pre"], 4), "threshold": GATE["sc_rmspe_pre_max"], "converged": core["fw"]["converged"]},
         "b_did_pretrend": {"pass": same_sign and max_pre <= GATE["did_pre_over_post_max"] * min_post,
                            "value": round(max_pre, 4), "threshold": round(GATE["did_pre_over_post_max"] * min_post, 4), "post_same_sign": same_sign},
-        "c_placebo_rank": {"pass": len(elig) >= GATE["placebo_min_eligible"] and sc_p <= GATE["placebo_p_max"]
-                           and len(delig) >= GATE["placebo_min_eligible"] and d_p <= GATE["placebo_p_max"],
+        "c_placebo_rank": {"pass": len(elig) >= GATE["placebo_min_eligible"] and sc_p_raw <= GATE["placebo_p_max"]
+                           and len(delig) >= GATE["placebo_min_eligible"] and d_p_raw <= GATE["placebo_p_max"],
                            "synthetic_p": sc_p, "synthetic_eligible": len(elig), "did_p": d_p, "did_eligible": len(delig),
                            "threshold": GATE["placebo_p_max"]},
         "d_leave_one_out": {"pass": sc_loo_stable and d_loo_stable, "synthetic_sign_stable": sc_loo_stable, "did_sign_stable": d_loo_stable},
@@ -332,7 +342,7 @@ def _nice_step(span: float) -> float:
 
 
 def svg_event_study(title: str, att: dict[int, float], placebo: dict[int, list[float]], ref: int, path: Path, *,
-                    base: list[int], gap_years: list[int] = (), caption: list[str] = (), footer: list[str] = ()) -> None:
+                    base: list[int], gap_years: list[int] = (), caption: list[str] = (), footer: list[str] = (), y_label: str = "log(1 + permits)") -> None:
     """Event study over the full fitted window: ATT by year with the middle 90% of placebo estimates; y-axis ticks, a
     labelled zero line, the base years and any gap year marked; caption and footer lines below the plot."""
     years_all = sorted(set(att) | set(base) | set(gap_years))
@@ -367,7 +377,7 @@ def svg_event_study(title: str, att: dict[int, float], placebo: dict[int, list[f
             parts.append(f'<line x1="{L}" y1="{yy:.1f}" x2="{W - R}" y2="{yy:.1f}" stroke="#eee"/>')
         parts.append(f'<line x1="{L - 4}" y1="{yy:.1f}" x2="{L}" y2="{yy:.1f}" stroke="#333"/>')
         parts.append(f'<text x="{L - 6}" y="{yy + 4:.1f}" text-anchor="end">{round(v, 6):g}</text>')
-    parts.append(f'<text x="14" y="{TOP + PH / 2:.1f}" transform="rotate(-90 14 {TOP + PH / 2:.1f})" text-anchor="middle">ATT, log(1 + permits)</text>')
+    parts.append(f'<text x="14" y="{TOP + PH / 2:.1f}" transform="rotate(-90 14 {TOP + PH / 2:.1f})" text-anchor="middle">ATT, {y_label}</text>')
     parts.append(f'<line x1="{L}" y1="{Y(0):.1f}" x2="{W - R}" y2="{Y(0):.1f}" stroke="#555"/>')
     parts.append(f'<text x="{X(base[len(base) // 2]):.1f}" y="{Y(0) - 4:.1f}" text-anchor="middle" fill="#333" font-size="10">0 = donors</text>')
     rx = X(ref) - bw / 2
@@ -402,11 +412,11 @@ def _run_stamp() -> str:
     return f"code {sha}{' (uncommitted changes)' if dirty else ''}, run {dt.date.today().isoformat()}"
 
 
-def _caption(v: dict, placebo_att: dict[int, list[float]], g: dict) -> list[str]:
+def _caption(v: dict, placebo_att: dict[int, list[float]], g: dict, unit_label: str = "log(1 + permits)") -> list[str]:
     d = v["did"]
     n_pl = max((len(x) for x in placebo_att.values()), default=0)
     failed = "; ".join(f"{k}: {', '.join(c[:1] for c in f) or 'none'}" for k, f in g["failed_conditions"].items())
-    return [f"Dots: ATT on log(1 + permits), every fitted year shown; solid line at 0 = the same change as the donors; grey bars: middle 90% of {n_pl} placebo (donor) estimates per year.",
+    return [f"Dots: DiD ATT on {unit_label}, every DiD year shown; solid line at 0 = the same change as the donors; grey bars: middle 90% of {n_pl} placebo (donor) estimates per year.",
             f"Pre-period spread (years {d['pre_trend_years'][0]}–{d['pre_trend_years'][1]} outside the base): max |ATT| {d['max_abs_pre_trend']:.2f}, "
             f"SD {d['pre_trend_sd']:.2f}; smallest scored post ATT {d['min_abs_post_att']:.2f}.",
             f"D-084 gate: {g['label']} (failed conditions by variant — {failed})."]
@@ -586,8 +596,8 @@ def mpls_2040_2019() -> dict:
            "fit_window": "synthetic control fitted on 2005–2018 (main) or 2005–2017 and evaluated on 2020–2024; 2019 is a gap year (D-078); difference-in-differences base = mean of 2016–2018 (main) or 2015–2017",
            "model": model, "attribution": attribution}
     svg_event_study("Minneapolis 2040: units in 2–4 unit buildings vs Northeast cities (base 2016–18)", main["_did_raw"]["att_log_by_year"],
-                    placebo_att, 2020, case_dir / "event_study.svg", base=base, gap_years=[2019],
-                    caption=_caption(main, placebo_att, g),
+                    placebo_att, 2020, case_dir / "event_study.svg", base=base, gap_years=[2019], y_label="log(1 + units)",
+                    caption=_caption(main, placebo_att, g, "log(1 + units)"),
                     footer=["log(1 + y) on small counts (Minneapolis 2–4 unit permits are single to double digits a year) bends this scale; see count_scale_did in effect_estimation.json.",
                             f"Source: Census BPS place files; Minneapolis 2000–2018 as-of build, 2020–2024 D-079 score rows, 2019 left out (D-078). n = 1 treated city, {len(donors)} Northeast donor cities.",
                             f"Glassbox pipeline/effect_estimation.py, {_run_stamp()}."])
