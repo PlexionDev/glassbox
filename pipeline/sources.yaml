@@ -768,18 +768,53 @@ sources:
       and Virginia's Bedford city rejoined Bedford County in 2013 (so 2010
       has an extra independent city); crosswalk before comparing.
 
+  - id: census_pl_occupancy
+    name: Census decennial 2010 and 2020 Redistricting Data (PL 94-171) — housing occupancy status (counties)
+    publisher: U.S. Census Bureau
+    adapter: adapters.national.census_pl_occupancy
+    table: decennial_occupancy_county
+    url: https://www2.census.gov/census_2010/01-Redistricting_File--PL_94-171/
+    files: "census_2010/01-Redistricting_File--PL_94-171/{State}/{st}2010.pl.zip; programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/{State}/{st}2020.pl.zip"
+    fetch:
+      states: [AL, AK, AZ, AR, CA, CO, CT, DE, DC, FL, GA, HI, ID, IL, IN, IA, KS, KY, LA, ME, MD, MA, MI, MN, MS, MO, MT, NE, NV, NH, NJ, NM, NY, NC, ND, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VT, VA, WA, WV, WI, WY]   # 50 states and DC; Puerto Rico not fetched
+      timeout_s: 600            # state zips are 2-80 MB
+      retries: 4
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "2010 Census and 2020 Census Redistricting Data (PL 94-171) table H1, Occupancy Status"
+    access_date: 2026-10-16
+    access_method: http_download
+    cleaning: >-
+      Reads the geographic header (latin-1, because of Spanish place names) to find county
+      records (summary level 050, whole-county component), then the last three cells of
+      segment 2 in both years (total housing units, occupied, vacant); checks total =
+      occupied + vacant for every county; one row per county and year.
+    limitations: >-
+      2020 counts have differential-privacy noise added by the Census Bureau: total housing
+      units are held invariant at block level, but the split between occupied and vacant
+      is noised, so small counties are noisy; 2010 counts carry no added noise (swapping
+      only). Counts are as published for each census date and codes are kept as published,
+      with no crosswalk.
+      Connecticut: both files use the eight legacy counties (planning regions replaced
+      them in 2022 data), so they will not join to post-2022 Connecticut geographies.
+      Alaska boroughs and census areas changed between 2010 and 2020 (e.g. Wade Hampton to
+      Kusilvak, Valdez-Cordova split), and Virginia's Bedford city rejoined Bedford County
+      in 2013 (so 2010 has an extra independent city). Puerto Rico is not included.
+      Vacant units include seasonal, recreational and occasional-use homes.
+
   - id: bls_qcew_county
     name: Quarterly Census of Employment and Wages — county annual averages, all industries
     publisher: U.S. Bureau of Labor Statistics
     adapter: adapters.national.bls_qcew
     url: https://data.bls.gov/cew/data/api/
-    files: "{year}/a/industry/10.csv for each year in fetch.years"
+    files: "{year}/a/industry/10.csv for each year 2014 onward in fetch.years; files/{year}/csv/{year}_annual_singlefile.zip (https://data.bls.gov/cew/data/) for earlier years"
     fetch:
-      years: [2014, 2024]
+      years: [2005, 2024]
     license: Public domain (U.S. Government work, 17 U.S.C. 105)
     license_status: ok
     terms_url: https://www.bls.gov/cew/additional-resources/open-data/
-    version: "Annual averages 2014–2024 (2024 = latest full year)"
+    version: "Annual averages 2005–2024 (2024 = latest full year)"
     access_date: 2026-10-15
     access_method: http_download
     cleaning: >-

@@ -373,6 +373,17 @@ def census_decennial_tenure_age() -> None:
     df.write_csv(out)
 
 
+def census_pl_occupancy() -> None:
+    # Tidy county extract for PA, NH and RI built by the adapter from the live zips (never commit the zips).
+    import importlib
+    m = importlib.import_module("adapters.national.census_pl_occupancy")
+    raw = RAW / "census_pl_occupancy"
+    df = m.clean(raw, {"fetch": {"states": ["PA", "NH", "RI"]}})
+    out = OUT / "census_pl_occupancy" / m.EXTRACT
+    out.parent.mkdir(parents=True, exist_ok=True)
+    df.write_csv(out)
+
+
 def tracts() -> None:
     import zipfile
     src = RAW / "census_tract_housing"
@@ -394,5 +405,5 @@ def tracts() -> None:
 
 
 if __name__ == "__main__":
-    for step in (bps, acs, fhfa, treasury, ntd, bls, gazetteer, qcew, rail_stops, tracts, hcd, county_shapes, pnnl_climate_zones, hud_zones, nri, nfip, fio_homeowners, fema_flood, usgs_seismic, usfs_wildfire, acs_households, pums_crosstab, popest_county, popproj_national, nchs_life_tables, census_decennial_tenure_age, bls_laus):
+    for step in (bps, acs, fhfa, treasury, ntd, bls, gazetteer, qcew, rail_stops, tracts, hcd, county_shapes, pnnl_climate_zones, hud_zones, nri, nfip, fio_homeowners, fema_flood, usgs_seismic, usfs_wildfire, acs_households, pums_crosstab, popest_county, popproj_national, nchs_life_tables, census_decennial_tenure_age, census_pl_occupancy, bls_laus):
         step()
