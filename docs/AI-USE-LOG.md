@@ -164,3 +164,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-16 | Claude Code / Claude Opus 5.5 | Model Freeze scope (TUNING-PROGRAM amendment); E-055 city-forecast skew diagnosis; E-056 pre-registered (volume-binned city range) | Diagnosis used the as-of Minneapolis rerun only; no sealed rows read; prereg and score unchanged |
 | 2026-10-16 | Claude Code / Claude Opus 5.5 | TUNING-PROGRAM: freeze schedule replaced by done-when criteria; 2026-12-15 submission is the only fixed date | Paul's instruction |
 | 2026-10-16 | Claude Code / Claude Opus 5.5 | E-056 run and closed (reject): pipeline/e056_city_range_bins.py, validation/e056_city_range_bins.json | Pre-registered rule applied mechanically; independent review agreed; no sealed rows read |
+| 2026-10-16 | Claude Code / Claude Opus 5.5 | CLAUDE.md: SB 1346 sponsor, printer's number and status corrected from the official palegis.us page | Checked against the official bill page |

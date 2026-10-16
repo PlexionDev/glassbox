@@ -145,7 +145,7 @@ Fee cut never reduces output · removing parking cost never lowers P_pencil · h
 | Bill | What | Status (as researched) | Model |
 |---|---|---|---|
 | **HB 2186** (Rep. John Inglis, D-Allegheny) | One ADU per residential lot **by right**, statewide; municipalities may set reasonable standards | Passed House 139–62; in Senate | ADU scenario, all municipalities |
-| **SB 1346** (Senate ADU bill; verify sponsor — Sen. Rothman circulated an ADU memo) | Senate ADU version; **currently excludes Philadelphia and Pittsburgh** | Senate Urban Affairs & Housing Committee 10–1; then Appropriations | ADU scenario with exclusions; **House vs Senate comparison** |
+| **SB 1346** (Sen. Greg Rothman, R-34; PN 1747) | Senate ADU version; amends the MPC (Act 247), which does not reach first- and second-class cities, so **Philadelphia and Pittsburgh are excluded** (neither is named in the bill) | Referred to Senate Urban Affairs & Housing 2026-05-26; reported as committed 10–1 on 2026-07-12; first consideration 2026-07-12; no Appropriations referral shown (palegis.us, checked 2026-10-16) | ADU scenario with exclusions; **House vs Senate comparison** |
 | **HB 2185** (Inglis) | Duplex/triplex/quadplex in single-family zones | In committee | Missing middle |
 | **Parking-minimums bill** (House, referred Jan 26, 2026) | Prohibits municipal minimum parking | In committee | Parking scenario |
 | **MPC modernization** (Sen. Schwank) | Updates Municipalities Planning Code | Passed Senate June 2026 | Optional state-specific scenario |
