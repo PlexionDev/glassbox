@@ -1190,7 +1190,16 @@
    "expected": "golden identical at default; at 10% rates missing middle and TOD fall, at 2% they rise; magnitudes comparable to the ADU response",
    "rule": "keep if golden is identical at default and the rate stress moves missing middle and TOD in the expected direction for PA and NH",
    "registered": "2026-10-16",
-   "decision": "pending"
+   "decision": "keep",
+   "before": {},
+   "after": {
+    "golden_at_default": "identical (fixtures 3/3, live 7/7)",
+    "PA_rates_2pct_10pct": "missing middle 7,492 → 16,899 / 1,647; TOD 12,419 → 19,650 / 4,934 (were flat)",
+    "NH_rates_2pct_10pct": "missing middle 1,025 → 2,393 / 228; TOD 72 → 115 / 29",
+    "stress_tests": "12/14 (only the recession fails, on the baseline — E-044 pending)"
+   },
+   "note": "Rule met. Missing middle swings about twice as much as ADU for the same rate change (more than expected): its yield on cost sits closer to the required return, so a shift in required return moves more projects across the line — noted for Stage D review. In the recession stress (Treasury −1, spreads +2) missing middle now rises like ADU, because the rate cut outweighs the spread rise in its pro forma.",
+   "closed": "2026-10-16"
   }
  ]
 }

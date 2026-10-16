@@ -256,6 +256,8 @@ async function main(): Promise<void> {
   // One rate everywhere (E-042): scenario pro formas and the value gap use the same shifted 10-year Treasury as the baseline.
   const treasuryForProjects = treasury10y + shift0 / 100;
   const drift0 = v(base, "cost_to_value_drift_pct");
+  // E-045: costs vs values at mid-forecast, for the scenarios priced against a reference place (1 at the default drift).
+  const costFactorMid = (1 + drift0 / 100) ** (conditionsFor(shift0, drift0).yearsToFirstReport + (v(base, "horizon_years") - 1) / 2);
 
   type Over = Partial<{ fit: number; cap: number; damping: number; shift: number; drift: number }>;
   // Baseline range width from back-test errors by county type (E-036; validation/baseline_range_errors.json).
@@ -574,9 +576,9 @@ async function main(): Promise<void> {
   const applyHazards = (p: Draws, D: number) => (["adu", "middle", "midrise", "own"] as const).forEach((part) => ensureHazards(p, D, part));
   const scenarios = (p: Draws, D: number, baseCY: Float64Array[][]) => ({
     adu: () => (ensureHazards(p, D, "adu"), runAduBenchmark({ counties: contexts, reference: aduRef, treasury10y: treasuryForProjects, years, draws: D, params: p, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(p), calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS })),
-    middle: () => (ensureHazards(p, D, "middle"), runMissingMiddleBenchmark({ counties: contexts, reference: mmRef, treasury10y: treasuryForProjects, years, draws: D, params: p, minUnits: v(bench, "middle_min_units"), maxUnits: v(bench, "middle_max_units") })),
+    middle: () => (ensureHazards(p, D, "middle"), runMissingMiddleBenchmark({ counties: contexts, reference: mmRef, treasury10y: treasuryForProjects, years, draws: D, params: p, minUnits: v(bench, "middle_min_units"), maxUnits: v(bench, "middle_max_units"), rateShift: shift0 / 100, costFactor: costFactorMid })),
     parking: () => (ensureHazards(p, D, "own"), runParkingBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p })),
-    tod: (homes = todHomes, market = true) => (ensureHazards(p, D, "midrise"), runTodBenchmark({ counties: contexts, stationAreaHomes: homes, years, draws: D, params: p, anchor: market ? todAnchor : undefined })),
+    tod: (homes = todHomes, market = true) => (ensureHazards(p, D, "midrise"), runTodBenchmark({ counties: contexts, stationAreaHomes: homes, years, draws: D, params: p, anchor: market ? todAnchor : undefined, treasury10y, rateShift: shift0 / 100, costFactor: costFactorMid })),
     fees: () => (ensureHazards(p, D, "own"), runFeeBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p, feeBeforePerUnit: feeBefore, cutShare: cut })),
     // Companion (D-054): the same cut applied to documented local fees, by county type. Pennsylvania only.
     feesLocal: () => (ensureHazards(p, D, "own"), runFeeBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p, cutShare: cut, scenario: "fee_companion_documented_fees",

@@ -2,6 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
+  shiftForConditions,
   adoptionIncrement,
   drawParameters,
   median,
@@ -211,4 +212,12 @@ test("Outside California the home-value term is relative to the state (E-017): s
   const a = run(1), b = run(3);
   assert.ok(Math.abs(a.state.total.p50 - b.state.total.p50) < 1e-6 * a.state.total.p50 + 1e-9, `${a.state.total.p50} vs ${b.state.total.p50}`);
   assert.ok(a.counties[1]!.total.p50 > a.counties[0]!.total.p50); // the pricier county still builds more
+});
+
+test("E-045: reference share that pencils moves with absolute rates and costs; unchanged at today's", () => {
+  assert.equal(shiftForConditions(0.4, 0.043, 0, 0.035, 1, 0.6), 0.4);
+  const higherRates = shiftForConditions(0.4, 0.043, 0.057, 0.035, 1, 0.6);
+  const lowerRates = shiftForConditions(0.4, 0.043, -0.023, 0.035, 1, 0.6);
+  const dearer = shiftForConditions(0.4, 0.043, 0, 0.035, 1.2, 0.6);
+  assert.ok(higherRates < 0.4 && lowerRates > 0.4 && dearer < 0.4, `${higherRates} ${lowerRates} ${dearer}`);
 });

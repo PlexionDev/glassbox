@@ -317,6 +317,17 @@ export function runAduBenchmark(args: {
 }
 
 /**
+ * E-045: a reference place's share that pencils after the required return (10-year Treasury + risk premium) moves by
+ * `rateShift` and costs move by `costFactor` relative to values: equivalent to its yields scaled by
+ * (required before ÷ required after) ÷ costFactor. Returns `p` unchanged at rateShift 0 and costFactor 1.
+ */
+export function shiftForConditions(p: number, treasuryBase: number, rateShift: number, premium: number, costFactor: number, sigma: number): number {
+  if (rateShift === 0 && costFactor === 1) return p;
+  const before = treasuryBase + premium, after = before + rateShift;
+  return pencilAfterCostRatio(p, before / after / costFactor, sigma);
+}
+
+/**
  * Shift a share-that-pencils by a proportional change in yield: a cost ratio
  * before/after, or a yield ratio place/reference (the same thing for yields),
  * keeping the log-normal spread of project yields (see header).
@@ -375,6 +386,9 @@ export function runMissingMiddleBenchmark(args: {
   params: Draws;
   minUnits: number;
   maxUnits: number;
+  /** E-045: change in the 10-year Treasury from today (decimal) and the cost-over-value factor at mid-forecast; default 0 and 1 = today. */
+  rateShift?: number;
+  costFactor?: number;
 }): ScenarioResult {
   const { counties, reference, treasury10y, years, draws: D, params } = args;
   const rate = get(params, "mm_portland_rate_per_1000");
@@ -420,7 +434,10 @@ export function runMissingMiddleBenchmark(args: {
       const yC = c.medianValue > 0
         ? yieldOf(d, c.medianGrossRent, (c.costScaler / refScaler) * (c.hazard?.costMultiplier.middle[d] ?? 1), c.medianValue, reqSpaces[d]!, feesPa[d]!, c.hazard?.insurancePerHome.middle[d] ?? 0)
         : 0;
-      const pCounty = yC > 0 && yRef[d]! > 0 ? pencilAfterCostRatio(anchor[d]!, yC / yRef[d]!, sigma[d]!) : 0;
+      // E-045: the reference's own share that pencils moves with the required return and costs (absolute levels), so a
+      // rate or cost change no longer cancels in the place-to-reference ratio; identical at today's rate and costs.
+      const anchorNow = shiftForConditions(anchor[d]!, treasury10y - (args.rateShift ?? 0), args.rateShift ?? 0, premium[d]!, args.costFactor ?? 1, sigma[d]!);
+      const pCounty = yC > 0 && yRef[d]! > 0 ? pencilAfterCostRatio(anchorNow, yC / yRef[d]!, sigma[d]!) : 0;
       const inc = adoptionIncrement({
         // Missing middle targets lots now restricted to one home: Portland's rate
         // is per single-dwelling-zoned lot, so the base is lots in single-family-only zones.
@@ -498,6 +515,10 @@ export function runTodBenchmark(args: {
   params: Draws;
   /** Strong-market anchor for the market-strength factor; omitted = no adjustment. */
   anchor?: { medianGrossRent: number; costScaler: number; insurancePerHome?: Float64Array };
+  /** E-045: today's 10-year Treasury, its change (decimal) and the cost-over-value factor; defaults = today. */
+  treasury10y?: number;
+  rateShift?: number;
+  costFactor?: number;
 }): ScenarioResult & { marketFactor: Range[] } {
   const { counties, stationAreaHomes, years, draws: D, params, anchor } = args;
   const rate = get(params, "tod_five_year_share_of_stock");
@@ -518,7 +539,9 @@ export function runTodBenchmark(args: {
         const yieldRatio = (net(c.medianGrossRent, c.hazard?.insurancePerHome.midrise[d] ?? 0) / net(anchor.medianGrossRent, anchor.insurancePerHome?.[d] ?? 0))
           / ((c.costScaler * (c.hazard?.costMultiplier.midrise[d] ?? 1)) / anchor.costScaler);
         const pa = pAnchor[d]!;
-        factors[i]![d] = Math.min(1, pencilAfterCostRatio(pa, yieldRatio, sigma[d]!) / pa);
+        // E-045: the anchor's share that pencils at the run's rate and costs (identical at today's).
+        const paNow = shiftForConditions(pa, args.treasury10y ?? 0.04, args.rateShift ?? 0, get(params, "risk_premium_small_builder")[d]!, args.costFactor ?? 1, sigma[d]!);
+        factors[i]![d] = Math.min(1, pencilAfterCostRatio(paNow, yieldRatio, sigma[d]!) / pa);
       }
       const total = stationAreaHomes[i]! * rate[d]! * (c.absorptionDraws?.[d] ?? 1) * factors[i]![d]!;
       for (let h = 0; h < years.length; h++) yd[h]![d] = total * (ramp[h] ?? ramp[ramp.length - 1]!);
