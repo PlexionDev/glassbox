@@ -214,3 +214,22 @@ def test_extract_scoring_years_quantities():
         R.extract(run, f | {"measure": "adu_gross", "years": [2017, 2021]})  # run made for other years
     with pytest.raises(SystemExit):
         R.extract({}, {"geography": "state", "measure": "adu_gross", "scenario": "adu_benchmark"})  # gross needs years
+
+
+def test_outcome_loader_refuses_while_sealed(monkeypatch):
+    from pipeline import retrocast_outcomes as O
+    monkeypatch.setattr(O, "may_load_outcomes", lambda c: False)
+    with pytest.raises(SystemExit, match="sealed"):
+        O.ca_adu_permits({"id": "ca_adu_2017", "outcome": {"years": [2018, 2019]}})
+
+
+def test_extract_rejects_unknown_measures_and_scenarios():
+    run = {"score_years": {"years": [2018, 2019], "baseline": {"p50": 1},
+                           "scenarios": {"adu_benchmark": {"increment_net": {"p50": 2}, "adu_permits_gross": {"p50": 3}, "adu_permits_gross_before_absorption": {"p50": 4}},
+                                         "missing_middle_benchmark": {"increment_net": {"p50": 5}}}}}
+    f = {"geography": "state", "years": [2018, 2019]}
+    assert R.extract(run, f | {"measure": "adu_gross_before_absorption", "scenario": "adu_benchmark"})["p50"] == 4
+    for bad in ({"measure": "with_reform", "scenario": "adu_benchmark"}, {"measure": "incremnt", "scenario": "adu_benchmark"},
+                {"measure": "adu_gross", "scenario": "missing_middle_benchmark"}, {"measure": "increment", "scenario": "nope"}):
+        with pytest.raises(SystemExit):
+            R.extract(run, f | bad)

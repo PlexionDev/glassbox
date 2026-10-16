@@ -247,5 +247,8 @@ test("ADU gross permits (D-072): net increment ÷ (1 − substitution) draw by d
     assert.ok(Math.abs(net - r.stateTotalDraws[d]!) < 1e-6);
     assert.ok(Math.abs(gross * (1 - sub[d]!) - net) < 1e-6);
     assert.ok(gross >= net);
+    let before = 0;
+    for (let h = 0; h < years.length; h++) before += r.grossBeforeAbsorptionStateYearDraws[h]![d]!;
+    assert.ok(before >= gross - 1e-9); // absorption ≤ 1
   }
 });

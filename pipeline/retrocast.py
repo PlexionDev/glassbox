@@ -357,7 +357,12 @@ def extract(run: dict, forecast: dict) -> dict:
             raise SystemExit(f"scoring years {forecast['years']}: state geography only, and the run must use --score-years for them")
         if measure == "baseline":
             return sy["baseline"]
-        return sy["scenarios"][scen]["adu_permits_gross" if measure == "adu_gross" else "increment_net"]
+        if measure in ("adu_gross", "adu_gross_before_absorption") and scen != "adu_benchmark":
+            raise SystemExit(f"{measure} is defined for adu_benchmark only")
+        key = {"increment": "increment_net", "adu_gross": "adu_permits_gross", "adu_gross_before_absorption": "adu_permits_gross_before_absorption"}.get(measure)
+        if key is None or scen not in sy["scenarios"]:
+            raise SystemExit(f"scoring years: measure {measure!r} / scenario {scen!r} not available (baseline, increment, adu_gross, adu_gross_before_absorption)")
+        return sy["scenarios"][scen][key]
     if measure == "adu_gross":
         raise SystemExit("adu_gross needs scoring years")
     if geo == "place":
@@ -410,13 +415,21 @@ def prereg(case_id: str) -> None:
         return json.loads((out / f"run_{case['state']}.json").read_text())
 
     run = run_model([], run_dir)
-    also = {f"{f['measure']}" + (f"_{f['scenario']}" if f.get("scenario") else ""): extract(run, f) for f in case.get("report_also", [])}
+    def key(f: dict) -> str:
+        return "_".join(str(x) for x in (f["measure"], f.get("scenario"), f.get("geography"), *(f.get("years") or [])) if x)
+    keys = [key(f) for f in case.get("report_also", [])]
+    if len(set(keys)) != len(keys):
+        raise SystemExit(f"{case_id}: report_also entries must differ ({keys})")
+    also = {k: extract(run, f) for k, f in zip(keys, case.get("report_also", []))}
     diagnostic = None
     if case.get("diagnostic_overlay"):
+        if not (dest / case["diagnostic_overlay"]).exists():
+            raise SystemExit(f"{case_id}: diagnostic overlay {case['diagnostic_overlay']} missing")
         _check_overlay(case_id, case["diagnostic_overlay"])
         drun = run_model(["--overlay", case["diagnostic_overlay"]], run_dir / "diagnostic")
         diagnostic = {"label": "diagnostic, not scored", "what": case.get("diagnostic_note", ""), "overlay": case["diagnostic_overlay"],
-                      "run_id": drun["run_id"], "forecast_80pct": extract(drun, case["forecast"]),
+                      "run_id": drun["run_id"], "command": drun["reproduce"]["command"], "as_of": drun["as_of"],
+                      "forecast_80pct": extract(drun, case["forecast"]),
                       "report_also": {k: extract(drun, f) for k, f in zip(also, case.get("report_also", []))}}
     result = {
         "case_id": case_id, "label": case["label"], "reform": case["reform"], "reform_date": case["reform_date"], "as_of_date": case["as_of_date"],
@@ -454,9 +467,10 @@ def score(case_id: str) -> None:
     if not remotes:
         raise SystemExit(f"{case_id}: push the pre-registration commit {commit[:8]} before scoring (the remote copy is the timestamp)")
     mod, fn = case["outcome"]["loader"].split(":")
-    actual = getattr(importlib.import_module(mod), fn)(case)  # the loader calls may_load_outcomes itself, too
+    loaded = getattr(importlib.import_module(mod), fn)(case)  # the loader calls may_load_outcomes itself, too
+    actual, outcome_notes = (loaded["value"], {k: v for k, v in loaded.items() if k != "value"}) if isinstance(loaded, dict) else (loaded, {})
     f = pre["forecast_80pct"]
-    res = {"case_id": case_id, "label": case["label"], "actual": actual, "forecast_80pct": f, "inside_80pct": f["p10"] <= actual <= f["p90"],
+    res = {"case_id": case_id, "label": case["label"], "actual": actual, "outcome_notes": outcome_notes, "forecast_80pct": f, "inside_80pct": f["p10"] <= actual <= f["p90"],
            "log_error": round(math.log((actual + 1) / (f["p50"] + 1)), 4),
            "prereg_commit": _git("log", "-1", "--format=%H %cI", "--", rel), "prereg_on_remote": remotes.split()[0],
            "scored_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}

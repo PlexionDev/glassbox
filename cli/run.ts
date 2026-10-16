@@ -137,6 +137,7 @@ if (asOf && asOf.as_of_date !== values["as-of"]) throw new Error(`--as-of ${valu
 if (!asOf && existsSync(ASOF_MANIFEST)) throw new Error(`${DATA} is an as-of build (${ASOF_MANIFEST}); pass --as-of`);
 if (asOf && !values.refit) throw new Error("--as-of needs --refit <folder>: production fits (range errors, uptake levels) use data after the cutoff");
 if (!!values.place !== !!values["place-county"]) throw new Error("--place and --place-county go together");
+if (values.overlay !== "overlay.yaml" && (!values.refit || !/^[\w.-]+\.yaml$/.test(values.overlay!) || values.overlay!.includes(".."))) throw new Error(`--overlay ${values.overlay}: a plain .yaml file name inside --refit`);
 const REFIT = values.refit;
 const RANGE_ERRORS_PATH = REFIT ? `${REFIT}/baseline_range_errors.json` : "validation/baseline_range_errors.json";
 if (REFIT && !existsSync(RANGE_ERRORS_PATH)) throw new Error(`--refit ${REFIT}: ${RANGE_ERRORS_PATH} missing (python -m pipeline.retrocast refit <case>)`);
@@ -690,10 +691,10 @@ async function main(): Promise<void> {
     const inc = (r: ScenarioResult) => roundRange(range(sum(r.stateYearDraws!)));
     scoreYearsOut = {
       years: [s0, s1],
-      note: "State totals over the scoring years, summed draw by draw. Scenario figures are increments over the baseline, net of substitution; adu_permits_gross counts every ADU permitted under the benchmark (before substitution), comparable with ADU permit counts.",
+      note: `State totals over the scoring years, summed draw by draw. Scenario figures are increments over the baseline, net of substitution. adu_permits_gross: every ADU the benchmark adds, before substitution and after demand absorption${ADU_CURRENT_LAW[stateFips] ? " (excluding ADUs the state's current law produces alone, so not comparable with total ADU permit counts)" : ", comparable with ADU permit counts"}; adu_permits_gross_before_absorption: the same before demand absorption (report only). The baseline's range is calibrated to five-year errors, not to totals over these years.`,
       baseline: roundRange(range(sum(baseYear))),
       scenarios: {
-        adu_benchmark: { increment_net: inc(adu), adu_permits_gross: roundRange(range(sum(adu.grossStateYearDraws))) },
+        adu_benchmark: { increment_net: inc(adu), adu_permits_gross: roundRange(range(sum(adu.grossStateYearDraws))), adu_permits_gross_before_absorption: roundRange(range(sum(adu.grossBeforeAbsorptionStateYearDraws))) },
         missing_middle_benchmark: { increment_net: inc(middle) }, parking_benchmark: { increment_net: inc(parking) },
         tod_benchmark: { increment_net: inc(tod) }, fee_benchmark: { increment_net: inc(fees) },
       },
