@@ -201,6 +201,9 @@ export function runAduBenchmark(args: {
   calibration: AduCalibration[];
   /** True outside California: uptake × the cross-state transfer factor (D-051). */
   outsideCalibrationState?: boolean;
+  /** E-047: risk premium and construction spread for the California calibration rows when a stress changes today's
+   *  conditions (the historical permits were built under the unstressed values); default = the run's own draws. */
+  calibrationCredit?: { riskPremium: Float64Array; constructionSpread: Float64Array };
 }): ScenarioResult & { currentLawAlone?: Range; uptakeLevels: Record<string, Range> } {
   const { counties, reference, treasury10y, years, draws: D, params, currentLaw: law } = args;
   const proto = aduPrototype(args.minSqft);
@@ -214,13 +217,14 @@ export function runAduBenchmark(args: {
   const months = get(params, "adu_construction_months");
   const sigma = get(params, "yield_dispersion");
 
-  const pencil = (d: number, rent: number, scaler: number, parkingCost = 0, insurance = 0, rate10y = treasury10y) =>
+  const calPremium = args.calibrationCredit?.riskPremium ?? premium, calSpread = args.calibrationCredit?.constructionSpread ?? cSpread;
+  const pencil = (d: number, rent: number, scaler: number, parkingCost = 0, insurance = 0, rate10y = treasury10y, prem = premium, spread = cSpread) =>
     proForma(
       parkingCost > 0 ? { ...proto, parkingSpaces: 1 } : proto,
       { rentPerUnitMonthly: rent * rentRatio[d]!, hardCostPerSqft: costRef[d]! * scaler, landCostPerProject: 0 },
       // Survey costs are all-in (design, permits, construction), so no separate soft costs or fees.
       { softCostShare: 0, feesPerUnit: 0, costPerParkingSpace: parkingCost, opexAndVacancyShare: opex[d]!, extraInsurancePerUnit: insurance },
-      { treasury10y: rate10y, riskPremium: premium[d]!, constructionRate: rate10y + cSpread[d]!, constructionMonths: months[d]!, yieldDispersion: sigma[d]! },
+      { treasury10y: rate10y, riskPremium: prem[d]!, constructionRate: rate10y + spread[d]!, constructionMonths: months[d]!, yieldDispersion: sigma[d]! },
     ).pPencil;
 
   const transfer = args.outsideCalibrationState ? get(params, "adu_transfer_factor_outside_ca") : undefined;
@@ -255,7 +259,7 @@ export function runAduBenchmark(args: {
     for (const o of args.calibration) {
       const k = typeOfCal(o);
       num[k] = (num[k] ?? 0) + o.permits;
-      den[k] = (den[k] ?? 0) + pencil(d, o.medianGrossRent, o.costScaler, 0, 0, o.treasury10y) * o.sfDetached * valueFactor(o.medianValue, d, calRef[k]!);
+      den[k] = (den[k] ?? 0) + pencil(d, o.medianGrossRent, o.costScaler, 0, 0, o.treasury10y, calPremium, calSpread) * o.sfDetached * valueFactor(o.medianValue, d, calRef[k]!);
     }
     const allNum = Object.values(num).reduce((a, b) => a + b, 0), allDen = Object.values(den).reduce((a, b) => a + b, 0);
     pooled[d] = allDen > 0 ? allNum / allDen : 0;
@@ -389,6 +393,8 @@ export function runMissingMiddleBenchmark(args: {
   /** E-045: change in the 10-year Treasury from today (decimal) and the cost-over-value factor at mid-forecast; default 0 and 1 = today. */
   rateShift?: number;
   costFactor?: number;
+  /** E-047: change in the small-builder risk premium from today entered by a stress (decimal); default 0. */
+  premiumShift?: number;
 }): ScenarioResult {
   const { counties, reference, treasury10y, years, draws: D, params } = args;
   const rate = get(params, "mm_portland_rate_per_1000");
@@ -436,7 +442,8 @@ export function runMissingMiddleBenchmark(args: {
         : 0;
       // E-045: the reference's own share that pencils moves with the required return and costs (absolute levels), so a
       // rate or cost change no longer cancels in the place-to-reference ratio; identical at today's rate and costs.
-      const anchorNow = shiftForConditions(anchor[d]!, treasury10y - (args.rateShift ?? 0), args.rateShift ?? 0, premium[d]!, args.costFactor ?? 1, sigma[d]!);
+      const ps = args.premiumShift ?? 0;
+      const anchorNow = shiftForConditions(anchor[d]!, treasury10y - (args.rateShift ?? 0), (args.rateShift ?? 0) + ps, premium[d]! - ps, args.costFactor ?? 1, sigma[d]!);
       const pCounty = yC > 0 && yRef[d]! > 0 ? pencilAfterCostRatio(anchorNow, yC / yRef[d]!, sigma[d]!) : 0;
       const inc = adoptionIncrement({
         // Missing middle targets lots now restricted to one home: Portland's rate
@@ -519,6 +526,8 @@ export function runTodBenchmark(args: {
   treasury10y?: number;
   rateShift?: number;
   costFactor?: number;
+  /** E-047: change in the small-builder risk premium from today (decimal); default 0. */
+  premiumShift?: number;
 }): ScenarioResult & { marketFactor: Range[] } {
   const { counties, stationAreaHomes, years, draws: D, params, anchor } = args;
   const rate = get(params, "tod_five_year_share_of_stock");
@@ -540,7 +549,8 @@ export function runTodBenchmark(args: {
           / ((c.costScaler * (c.hazard?.costMultiplier.midrise[d] ?? 1)) / anchor.costScaler);
         const pa = pAnchor[d]!;
         // E-045: the anchor's share that pencils at the run's rate and costs (identical at today's).
-        const paNow = shiftForConditions(pa, args.treasury10y ?? 0.04, args.rateShift ?? 0, get(params, "risk_premium_small_builder")[d]!, args.costFactor ?? 1, sigma[d]!);
+        const ps = args.premiumShift ?? 0;
+        const paNow = shiftForConditions(pa, args.treasury10y ?? 0.04, (args.rateShift ?? 0) + ps, get(params, "risk_premium_small_builder")[d]! - ps, args.costFactor ?? 1, sigma[d]!);
         factors[i]![d] = Math.min(1, pencilAfterCostRatio(paNow, yieldRatio, sigma[d]!) / pa);
       }
       const total = stationAreaHomes[i]! * rate[d]! * (c.absorptionDraws?.[d] ?? 1) * factors[i]![d]!;

@@ -1,9 +1,9 @@
 {
- "generated": "2026-10-16T10:33:27",
+ "generated": "2026-10-16T11:30:20",
  "run_ids": {
-  "42": "f6c7b10348c7",
+  "42": "2751e69ffcee",
   "42_counties": 67,
-  "33": "2b3227173d4c",
+  "33": "ddf4f5cacd80",
   "33_counties": 10
  },
  "rows": [
@@ -479,34 +479,12 @@
    "area": "Internal consistency",
    "metric": "Stress tests: outputs move the right way and stay plausible (PA, NH)",
    "target": "100% pass",
-   "value": "8/14",
-   "status": "misses",
+   "value": "14/14",
+   "status": "meets",
    "source": "validation/stress_tests.md",
    "detail": {
-    "42": {
-     "rates_2pct": [
-      "tod_benchmark"
-     ],
-     "rates_10pct": [
-      "tod_benchmark"
-     ],
-     "recession": [
-      "baseline"
-     ]
-    },
-    "33": {
-     "rates_2pct": [
-      "missing_middle_benchmark",
-      "tod_benchmark"
-     ],
-     "rates_10pct": [
-      "tod_benchmark"
-     ],
-     "recession": [
-      "baseline",
-      "adu_benchmark"
-     ]
-    }
+    "42": {},
+    "33": {}
    }
   },
   {

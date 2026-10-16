@@ -1,6 +1,6 @@
-# Model scorecard — stage-B
+# Model scorecard — stage-B-final
 
-Generated 2026-10-16T10:33:27 by `make scorecard`. State runs: 42 f6c7b10348c7, 33 2b3227173d4c. Targets are aims, not promises (docs/TUNING-PROGRAM.md §2); every metric is listed, measured or not.
+Generated 2026-10-16T11:30:20 by `make scorecard`. State runs: 42 2751e69ffcee, 33 ddf4f5cacd80. Targets are aims, not promises (docs/TUNING-PROGRAM.md §2); every metric is listed, measured or not.
 
 | Area | Metric | Target | Value | Status | Source |
 |---|---|---|---|---|---|
@@ -29,7 +29,7 @@ Generated 2026-10-16T10:33:27 by `make scorecard`. State runs: 42 f6c7b10348c7, 
 | Speed | Full state build, command line (production draws, sensitivity panel computed) | PA build < 2 min (Paul, D-064 amendment) | 29.7 | meets | outputs/profile/profile_<fips>.json (`make profile`) |
 | Speed | Live state run (1,000 draws, cached sensitivity panel) | ≤ 5 s | 3.9 | meets | outputs/live/profile_<fips>.json (`node cli/run.ts --live`) |
 | Speed | Slider recompute: one scenario after moving one assumption (live draws, caches warm) | ≤ 300 ms (stretch ≤ 100 ms) | 51 | meets | outputs/live/profile_<fips>.json |
-| Internal consistency | Stress tests: outputs move the right way and stay plausible (PA, NH) | 100% pass | 8/14 | misses | validation/stress_tests.md |
+| Internal consistency | Stress tests: outputs move the right way and stay plausible (PA, NH) | 100% pass | 14/14 | meets | validation/stress_tests.md |
 | All-states health | Every scenario × every state runs with no impossible values (live draws) | 51/51 | 51/51 | meets | validation/all_states_health.json (`make all-states`) |
 
-Summary: 13 meets, 5 misses, 5 reported, 4 not yet measured.
+Summary: 14 meets, 4 misses, 5 reported, 4 not yet measured.

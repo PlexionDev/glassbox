@@ -41,12 +41,13 @@ STRESSES = {
     # and labour force. E-032's version without credit tightening is kept as recession_no_credit for comparison.
     "recession": {"args": ["--set", "treasury_10y_shift_pp=-1", "--set", f"risk_premium_small_builder={_central('risk_premium_small_builder') + 0.02:.4f}",
                            "--set", f"construction_rate_spread={_central('construction_rate_spread') + 0.02:.4f}", "--set", "cost_to_value_drift_pct=1",
-                           "--demand-shock", "jobs=-0.01,lf=-0.005"],
+                           "--demand-shock", "jobs=-0.01,lf=-0.005", "--credit-shock", "60,60"],
                   "baseline": "-", "scenarios": "≤"},
     "recession_no_credit": {"args": ["--set", "treasury_10y_shift_pp=-1", "--set", "cost_to_value_drift_pct=1", "--demand-shock", "jobs=-0.01,lf=-0.005"],
                             "baseline": "any", "scenarios": "any"},
     "zero_fees": {"args": ["--set", "fee_baseline_per_unit_usd=0"], "baseline": "0", "scenarios": "fee→0"},
-    "job_boom": {"args": ["--demand-shock", "jobs=0.05"], "baseline": "0", "scenarios": "≥"},
+    # With the E-046 channel a job boom raises the baseline too.
+    "job_boom": {"args": ["--demand-shock", "jobs=0.05"], "baseline": "+", "scenarios": "≥"},
 }
 
 

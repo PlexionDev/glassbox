@@ -554,6 +554,38 @@ parameters:
     evidence: judgment
     last_reviewed: 2026-10-15
 
+  - id: baseline_job_growth_elasticity
+    label: How baseline permits respond to a change in job growth (stress tests and what-ifs only)
+    value: 1.65
+    distribution: { type: triangular, min: 0.0, mode: 1.65, max: 2.08 }
+    units: change in log permits per year per unit of annual job growth (1.65 = jobs −1%/yr lowers permits ~1.6%/yr)
+    source: Glassbox panel estimate E-044 (validation/baseline_channels.json), adopted by Paul's override E-046
+    citation: >-
+      2,013 counties, 2006–2019: Δlog permits on job growth (BLS QCEW) and lagged lending standards; job growth +1.65
+      (state-clustered SE 0.21). Held-out 3-year blocks beat no channel (0.0073 ± 0.0017); 2020–2024 did worse than no
+      channel (the pandemic: jobs fell in 2020 while permits rose on record-low rates).
+    rationale: >-
+      Used only when a stress test or what-if changes job growth; default runs are unaffected. The range runs down to
+      zero because the relation failed out of sample in 2020–2024.
+    evidence: derived
+    last_reviewed: 2026-10-16
+
+  - id: baseline_lending_tightening_elasticity
+    label: How baseline permits respond to banks tightening construction lending (stress tests and what-ifs only)
+    value: -0.27
+    distribution: { type: triangular, min: -0.32, mode: -0.27, max: 0.0 }
+    units: change in log permits per year per 100 points of net tightening, one year later
+    source: Glassbox panel estimate E-044 (validation/baseline_channels.json), adopted by Paul's override E-046
+    citation: >-
+      Same panel: Fed SLOOS net percentage of banks tightening standards on commercial real estate / construction and
+      land development loans, lagged one year: −0.27 per 100 points (state-clustered SE 0.024, t −11). 2008 averaged +82,
+      2009 +56.
+    rationale: >-
+      Credit tightening was the main channel of the 2007–2010 fall in permits. Used only when a stress test or what-if
+      enters a tightening; the range runs to zero for the 2020–2024 failure.
+    evidence: derived
+    last_reviewed: 2026-10-16
+
   - id: demand_labour_force_decline_response
     label: How much a shrinking labour force slows absorption of added homes
     value: 7

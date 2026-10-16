@@ -85,3 +85,27 @@ export function applyConditions(b: BaselineResult, mult: Float64Array[]): Baseli
     countyTotalDraws: undefined,
   };
 }
+
+/**
+ * Credit and demand channel for stress tests and what-ifs (E-044, E-046; Paul's override): baseline permits respond
+ * to a job-growth shock (cumulative, every simulated year) and to a lending-tightening shock (net % of banks
+ * tightening on construction lending, acting with a one-year lag, cumulative). Estimated 2006–2019 (job growth
+ * +1.65, tightening −0.27 per 100 points); it did worse than no channel on 2020–2024, when the pandemic broke the
+ * relation, so it is used only for changes a stress or what-if enters. With no shock every multiplier is exactly 1.
+ * `bridgeYears` simulated years precede the H reported years; `tighteningByYear[s]` is the shock in simulated year s.
+ */
+export function channelMultipliers(H: number, bridgeYears: number, jobsShock: number, tighteningByYear: number[],
+  betaJobs: Float64Array, betaCredit: Float64Array): Float64Array[] {
+  const D = betaJobs.length;
+  const out = Array.from({ length: H }, () => new Float64Array(D).fill(1));
+  if (jobsShock === 0 && tighteningByYear.every((x) => x === 0)) return out;
+  for (let h = 0; h < H; h++) {
+    const s = bridgeYears + h; // simulated year of this reported year
+    const jobYears = s + 1;
+    let tight = 0;
+    for (let k = 0; k < s; k++) tight += (tighteningByYear[k] ?? 0) / 100; // lagged one year
+    for (let d = 0; d < D; d++) out[h]![d] = Math.exp(betaJobs[d]! * jobsShock * jobYears + betaCredit[d]! * tight);
+  }
+  return out;
+}
+

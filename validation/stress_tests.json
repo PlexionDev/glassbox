@@ -1,6 +1,6 @@
 {
  "description": "Stress tests (docs/TUNING-PROGRAM.md Stage B; E-032): extreme inputs move outputs the right way and stay plausible.",
- "passed": 12,
+ "passed": 14,
  "total": 14,
  "states": {
   "42": {
@@ -82,37 +82,37 @@
     },
     "recession": {
      "result": {
-      "baseline": 136853,
-      "adu_benchmark": 9220,
-      "missing_middle_benchmark": 7867,
-      "parking_benchmark": 1346,
-      "tod_benchmark": 12165,
-      "fee_benchmark": 6484,
-      "fee_companion_documented_fees": 1388
+      "baseline": 106044,
+      "adu_benchmark": 7095,
+      "missing_middle_benchmark": 4328,
+      "parking_benchmark": 1034,
+      "tod_benchmark": 8430,
+      "fee_benchmark": 4995,
+      "fee_companion_documented_fees": 1060
      },
-     "baseline_change": 0.005,
+     "baseline_change": -0.221,
      "checks": {
-      "baseline": false,
+      "baseline": true,
       "adu_benchmark": true,
-      "missing_middle_benchmark": false,
+      "missing_middle_benchmark": true,
       "parking_benchmark": true,
       "tod_benchmark": true,
       "fee_benchmark": true,
       "plausible_baseline_change": true
      },
-     "pass": false
+     "pass": true
     },
     "recession_no_credit": {
      "result": {
-      "baseline": 138886,
+      "baseline": 132193,
       "adu_benchmark": 9886,
       "missing_middle_benchmark": 8486,
-      "parking_benchmark": 1361,
+      "parking_benchmark": 1290,
       "tod_benchmark": 12642,
-      "fee_benchmark": 6549,
-      "fee_companion_documented_fees": 1404
+      "fee_benchmark": 6228,
+      "fee_companion_documented_fees": 1330
      },
-     "baseline_change": 0.02,
+     "baseline_change": -0.029,
      "checks": {
       "baseline": true,
       "adu_benchmark": true,
@@ -148,15 +148,15 @@
     },
     "job_boom": {
      "result": {
-      "baseline": 136108,
+      "baseline": 178152,
       "adu_benchmark": 9527,
       "missing_middle_benchmark": 7726,
-      "parking_benchmark": 1567,
+      "parking_benchmark": 2066,
       "tod_benchmark": 12619,
-      "fee_benchmark": 7416,
-      "fee_companion_documented_fees": 1565
+      "fee_benchmark": 9849,
+      "fee_companion_documented_fees": 2085
      },
-     "baseline_change": 0.0,
+     "baseline_change": 0.309,
      "checks": {
       "baseline": true,
       "adu_benchmark": true,
@@ -245,35 +245,35 @@
     },
     "recession": {
      "result": {
-      "baseline": 26802,
-      "adu_benchmark": 51,
-      "missing_middle_benchmark": 1043,
-      "parking_benchmark": 190,
-      "tod_benchmark": 68,
-      "fee_benchmark": 1046
+      "baseline": 20677,
+      "adu_benchmark": 38,
+      "missing_middle_benchmark": 577,
+      "parking_benchmark": 145,
+      "tod_benchmark": 48,
+      "fee_benchmark": 801
      },
-     "baseline_change": 0.002,
+     "baseline_change": -0.227,
      "checks": {
-      "baseline": false,
-      "adu_benchmark": false,
-      "missing_middle_benchmark": false,
+      "baseline": true,
+      "adu_benchmark": true,
+      "missing_middle_benchmark": true,
       "parking_benchmark": true,
       "tod_benchmark": true,
       "fee_benchmark": true,
       "plausible_baseline_change": true
      },
-     "pass": false
+     "pass": true
     },
     "recession_no_credit": {
      "result": {
-      "baseline": 27133,
+      "baseline": 25893,
       "adu_benchmark": 49,
       "missing_middle_benchmark": 1144,
-      "parking_benchmark": 193,
+      "parking_benchmark": 184,
       "tod_benchmark": 71,
-      "fee_benchmark": 1057
+      "fee_benchmark": 1004
      },
-     "baseline_change": 0.015,
+     "baseline_change": -0.032,
      "checks": {
       "baseline": true,
       "adu_benchmark": true,
@@ -308,14 +308,14 @@
     },
     "job_boom": {
      "result": {
-      "baseline": 26741,
+      "baseline": 35021,
       "adu_benchmark": 51,
       "missing_middle_benchmark": 1061,
-      "parking_benchmark": 220,
+      "parking_benchmark": 290,
       "tod_benchmark": 78,
-      "fee_benchmark": 1207
+      "fee_benchmark": 1611
      },
-     "baseline_change": 0.0,
+     "baseline_change": 0.31,
      "checks": {
       "baseline": true,
       "adu_benchmark": true,

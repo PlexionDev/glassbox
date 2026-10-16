@@ -1200,6 +1200,63 @@
    },
    "note": "Rule met. Missing middle swings about twice as much as ADU for the same rate change (more than expected): its yield on cost sits closer to the required return, so a shift in required return moves more projects across the line — noted for Stage D review. In the recession stress (Treasury −1, spreads +2) missing middle now rises like ADU, because the rate cut outweighs the spread rise in its pro forma.",
    "closed": "2026-10-16"
+  },
+  {
+   "id": "E-046",
+   "date": "2026-10-16",
+   "stage": "B/D baseline channel",
+   "title": "Paul's override: adopt E-044 for stress tests and what-ifs (jobs + lagged lending standards)",
+   "hypothesis": "Paul's decision (2026-10-16): E-044 validated within 2006–2019 (held-out 3-year blocks, including the 2009–11 bust) but did worse than no channel on 2020–2024, when the pandemic broke the relation (jobs fell and lenders tightened in 2020 while permits rose on record-low rates). Adopt it only where it is needed — stress tests and what-ifs — with wide ranges",
+   "role": "tuning",
+   "change": "baseline condition multiplier exp(β_jobs × cumulative job-growth shock + β_credit × cumulative lagged lending-tightening shock) applied only to changes entered by a stress or what-if (default 1); β_jobs triangular 0 / 1.65 / 2.08 and β_credit triangular −0.32 / −0.27 / 0 per 100 points (estimate ± 2 SE, widened to reach zero); labour force dropped (wrong sign); recession stress adds lending tightening +60 points for two years (2008–09 averaged +69), then 0",
+   "decisions": "D-071",
+   "expected": "golden identical; recession stress baseline falls, roughly −20% to −45% over five years",
+   "rule": "adopt by Paul's documented override; keep if golden is identical and the recession stress moves the baseline down within −10% to −70%",
+   "registered": "2026-10-16",
+   "decision": "keep",
+   "before": {},
+   "after": {
+    "golden": "headline numbers identical; only the sensitivity variance-share lists gain the two new parameters",
+    "recession_stress": "42 recession baseline -22.1%; 33 recession baseline -22.7% (inside -10% to -70%)",
+    "job_boom": "baseline +31% (channel)"
+   },
+   "note": "Paul's documented override of E-044's rule (2026-10-16). Used only for stress tests and what-ifs; default runs unaffected.",
+   "closed": "2026-10-16"
+  },
+  {
+   "id": "E-047",
+   "date": "2026-10-16",
+   "stage": "B stress tests",
+   "title": "Bug: stressed credit settings leaked into the calibration and the reference shift",
+   "hypothesis": "In the recession stress, ADU and missing-middle increments rose: (1) pinned risk premium and construction spread also entered the California ADU calibration rows, so the fitted uptake level rose and cancelled the credit shock; (2) E-045's reference shift counted the Treasury change but not the risk-premium change",
+   "role": "tuning",
+   "change": "ADU uptake levels are fitted with the unstressed parameter draws (calibration conditions); the reference shift for missing middle and TOD counts the change in risk premium and construction spread as well as the Treasury change; job-boom stress now expects the baseline to rise (E-046 channel)",
+   "decisions": "D-071",
+   "expected": "golden identical (no pins by default); recession: ADU, missing middle, parking, fees and baseline fall in PA and NH",
+   "rule": "keep if golden is identical at default and the recession stress passes for both states",
+   "registered": "2026-10-16",
+   "decision": "keep",
+   "before": {},
+   "after": {
+    "golden": "identical at default",
+    "stress_tests": "14/14 pass (PA and NH); recession: ADU, missing middle, parking, fees and baseline fall"
+   },
+   "note": "Stress-only credit settings no longer leak into the California calibration; the reference shift counts the risk-premium change.",
+   "closed": "2026-10-16"
+  },
+  {
+   "id": "E-048",
+   "date": "2026-10-16",
+   "stage": "D re-tune",
+   "title": "Missing middle's rate sensitivity (~2× ADU's) checked against published evidence",
+   "hypothesis": "After E-045, a rate change moves missing-middle output about twice as much as ADU output (PA at 2% / 10% rates: 7,492 → 16,899 / 1,647 vs ADU 9,275 → 13,898 / 3,992); small-multifamily and infill feasibility may indeed be more rate-sensitive than owner-built ADUs, but the size needs outside evidence",
+   "role": "validation",
+   "change": "compare the model's implied elasticity of missing-middle and ADU output to the 10-year Treasury (and to the required return) with published estimates of interest-rate sensitivity of multifamily / small-multifamily starts and of accessory-unit construction",
+   "decisions": "D-071",
+   "expected": "missing middle more rate-sensitive than ADUs; the 2× ratio within the published range or near its upper end",
+   "rule": "if the model's elasticity is outside the published range, widen or re-anchor the missing-middle feasibility spread (σ use or anchor) as a separate experiment; otherwise record as consistent",
+   "registered": "2026-10-16",
+   "decision": "pending"
   }
  ]
 }

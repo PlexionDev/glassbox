@@ -31,6 +31,7 @@ import {
   napkinCheck,
   param,
   absorptionDraws,
+  channelMultipliers,
   applyConditions,
   conditionMultipliers,
   eligibleLots,
@@ -88,6 +89,8 @@ const { values } = parseArgs({ options: {
   set: { type: "string", multiple: true },
   // Demand shock for stress tests (E-032): added to every county's annual job and labour-force growth, e.g. "jobs=-0.02,lf=-0.01".
   "demand-shock": { type: "string" },
+  // Lending-tightening shock (E-046): net % of banks tightening per simulated year from the first year after the data, e.g. "60,60".
+  "credit-shock": { type: "string" },
 } });
 const stateFips = values.state!.padStart(2, "0");
 const REFERENCE_FIPS = "06"; // California: sibling evidence for the ADU scenario
@@ -95,6 +98,8 @@ const MM_REFERENCE_GEOID = "41051"; // Multnomah County, OR (Portland): sibling 
 const TOD_ANCHOR_GEOID = "24031"; // Montgomery County, MD: strong-market anchor for the TOD market factor (D-053)
 const SENSITIVITY_DRAWS = values["sensitivity-draws"] ? Number(values["sensitivity-draws"]) : 1000; // tornado re-runs use fewer draws; same seed
 const OUT_DIR = values["out-dir"]!;
+const creditShock = (values["credit-shock"] ?? "").split(",").filter(Boolean).map(Number);
+if (creditShock.some((x) => !Number.isFinite(x))) throw new Error("--credit-shock: comma-separated numbers (net % tightening per year)");
 const demandShock = Object.fromEntries([["jobs", 0], ["lf", 0], ...(values["demand-shock"] ?? "").split(",").filter(Boolean).map((kv) => { const [k, x] = kv.split("="); if ((k !== "jobs" && k !== "lf") || !Number.isFinite(Number(x))) throw new Error(`--demand-shock ${kv}: use jobs=<rate>,lf=<rate>`); return [k, Number(x)]; })]) as { jobs: number; lf: number };
 const LIVE_DRAWS = 1000; // live recompute; published ranges use the production count (baseline.yaml draws)
 const SENS_MODE = values.live && values.sensitivity === "auto" ? "cache-only" : values.sensitivity!;
@@ -290,7 +295,10 @@ async function main(): Promise<void> {
       shareNow: get(p, "share_penciling_now"), sigma: get(p, "yield_dispersion"), premium: get(p, "risk_premium_small_builder"),
       passThrough: get(p, "rate_passthrough"),
     });
-    return applyConditions(raw, mult);
+    // Credit and demand channel (E-046): 1 unless a stress or what-if enters a job or lending shock.
+    const ch = channelMultipliers(raw.years.length, raw.bridgeYears.length, demandShock.jobs, creditShock,
+      get(p, "baseline_job_growth_elasticity"), get(p, "baseline_lending_tightening_elasticity"));
+    return applyConditions(raw, mult.map((m, h) => m.map((x, d) => x * ch[h]![d]!)));
   };
   const baseline = runBase(input, draws, params);
   const napkin = napkinCheck(baseline);
@@ -574,11 +582,18 @@ async function main(): Promise<void> {
     partCache.set(part, { D, ids, key: ids.map((id) => p.get(id)!) });
   };
   const applyHazards = (p: Draws, D: number) => (["adu", "middle", "midrise", "own"] as const).forEach((part) => ensureHazards(p, D, part));
+  // E-047: a stress's own pins on credit settings are changes from today: the California calibration keeps the
+  // unstressed draws, and missing middle / TOD count the premium change. Sensitivity pins (uncertainty) are unaffected.
+  const unpinned = drawParameters(files, ["risk_premium_small_builder", "construction_rate_spread"], draws, seed);
+  const stressCredit = pinsAll.has("risk_premium_small_builder") || pinsAll.has("construction_rate_spread");
+  const premiumShift = pinsAll.has("risk_premium_small_builder") ? pinsAll.get("risk_premium_small_builder")! - param(scen, "risk_premium_small_builder").value : 0;
+  const calibrationCreditFor = (D: number) => stressCredit && D === draws
+    ? { riskPremium: get(unpinned, "risk_premium_small_builder"), constructionSpread: get(unpinned, "construction_rate_spread") } : undefined;
   const scenarios = (p: Draws, D: number, baseCY: Float64Array[][]) => ({
-    adu: () => (ensureHazards(p, D, "adu"), runAduBenchmark({ counties: contexts, reference: aduRef, treasury10y: treasuryForProjects, years, draws: D, params: p, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(p), calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS })),
-    middle: () => (ensureHazards(p, D, "middle"), runMissingMiddleBenchmark({ counties: contexts, reference: mmRef, treasury10y: treasuryForProjects, years, draws: D, params: p, minUnits: v(bench, "middle_min_units"), maxUnits: v(bench, "middle_max_units"), rateShift: shift0 / 100, costFactor: costFactorMid })),
+    adu: () => (ensureHazards(p, D, "adu"), runAduBenchmark({ counties: contexts, reference: aduRef, treasury10y: treasuryForProjects, years, draws: D, params: p, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(p), calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS, calibrationCredit: calibrationCreditFor(D) })),
+    middle: () => (ensureHazards(p, D, "middle"), runMissingMiddleBenchmark({ counties: contexts, reference: mmRef, treasury10y: treasuryForProjects, years, draws: D, params: p, minUnits: v(bench, "middle_min_units"), maxUnits: v(bench, "middle_max_units"), rateShift: shift0 / 100, costFactor: costFactorMid, premiumShift })),
     parking: () => (ensureHazards(p, D, "own"), runParkingBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p })),
-    tod: (homes = todHomes, market = true) => (ensureHazards(p, D, "midrise"), runTodBenchmark({ counties: contexts, stationAreaHomes: homes, years, draws: D, params: p, anchor: market ? todAnchor : undefined, treasury10y, rateShift: shift0 / 100, costFactor: costFactorMid })),
+    tod: (homes = todHomes, market = true) => (ensureHazards(p, D, "midrise"), runTodBenchmark({ counties: contexts, stationAreaHomes: homes, years, draws: D, params: p, anchor: market ? todAnchor : undefined, treasury10y, rateShift: shift0 / 100, costFactor: costFactorMid, premiumShift })),
     fees: () => (ensureHazards(p, D, "own"), runFeeBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p, feeBeforePerUnit: feeBefore, cutShare: cut })),
     // Companion (D-054): the same cut applied to documented local fees, by county type. Pennsylvania only.
     feesLocal: () => (ensureHazards(p, D, "own"), runFeeBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p, cutShare: cut, scenario: "fee_companion_documented_fees",
@@ -738,7 +753,7 @@ async function main(): Promise<void> {
     for (const f of readdirSync("model/src").filter((n) => n.endsWith(".ts")).sort()) h.update(readFileSync(`model/src/${f}`));
     for (const tb of TABLES) if (existsSync(`${DATA}/${tb}.parquet`)) h.update(readFileSync(`${DATA}/${tb}.parquet`));
     if (existsSync("validation/baseline_range_errors.json")) h.update(readFileSync("validation/baseline_range_errors.json"));
-    h.update(`${mainDraws}|${SENSITIVITY_DRAWS}|${pins.map(([id, x]) => `${id}=${x}`).join(",")}|${demandShock.jobs},${demandShock.lf}`);
+    h.update(`${mainDraws}|${SENSITIVITY_DRAWS}|${pins.map(([id, x]) => `${id}=${x}`).join(",")}|${demandShock.jobs},${demandShock.lf}|${creditShock.join(",")}`);
     return h.digest("hex").slice(0, 16);
   };
   const sensPath = `outputs/cache/sensitivity_${stateFips}_${sensKeyFor(values.live && !values.draws ? productionDraws : draws)}.json`;
@@ -802,7 +817,7 @@ async function main(): Promise<void> {
     sources: { id: string; version: string; fetched_at: string; output_sha256: string }[];
   };
   // Non-default draw counts change the numbers, so they are part of the command and the run ID.
-  const drawFlags = (values.draws ? ` --draws ${draws}` : "") + (values["sensitivity-draws"] ? ` --sensitivity-draws ${SENSITIVITY_DRAWS}` : "") + pins.map(([id, x]) => ` --set ${id}=${x}`).join("") + (values["demand-shock"] ? ` --demand-shock ${values["demand-shock"]}` : "");
+  const drawFlags = (values.draws ? ` --draws ${draws}` : "") + (values["sensitivity-draws"] ? ` --sensitivity-draws ${SENSITIVITY_DRAWS}` : "") + pins.map(([id, x]) => ` --set ${id}=${x}`).join("") + (values["demand-shock"] ? ` --demand-shock ${values["demand-shock"]}` : "") + (values["credit-shock"] ? ` --credit-shock ${values["credit-shock"]}` : "");
   runId.update(drawFlags);
   const command = provenance.mode === "fixtures"
     ? `make setup && make data FIXTURES=1 && node cli/run.ts --state ${stateFips}${drawFlags}`
