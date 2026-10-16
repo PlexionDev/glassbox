@@ -1,0 +1,35 @@
+{
+ "description": "Calibration card source (docs/TUNING-PROGRAM.md Stage G): the retrocast table, tuning and fresh cases marked. Rows are added as cases are scored; the published card is rendered from this file at freeze.",
+ "retrocasts": [
+  {
+   "case": "ca_adu_2017",
+   "reform": "California ADU laws of 2017 (SB 1069, AB 2299, AB 494)",
+   "label": "tuning",
+   "label_note": "post-reform California data were seen during design; any Stage D change informed by this case keeps it a tuning case",
+   "scored_years": [
+    2018,
+    2019
+   ],
+   "strength": "directional (two scoring years, before the 2020 laws)",
+   "quantity": "gross ADU permits, statewide (HCD Annual Progress Reports)",
+   "forecast_80pct": {
+    "p10": 6848,
+    "p50": 12618,
+    "p90": 22442
+   },
+   "actual": 21618,
+   "inside_80pct": true,
+   "log_error": 0.538,
+   "summary": "The median underpredicted by 1.7× while the outcome fell inside the 80% range, near its top.",
+   "where_the_miss_is": "Los Angeles County alone (5.6×; 107% of the statewide gap); the other 57 counties within 6% (0.94×). Misses rise with home value (Spearman 0.55).",
+   "known_weakness": "ADU uptake in very high-uptake places, and its response to home values (Stage D: E-050, E-051)",
+   "prereg_commit": "d669f5dd87a13ac42212c2f6ae2ce80a749df92d",
+   "pushed": "2026-10-16T16:55:58Z",
+   "decision": "D-075"
+  }
+ ],
+ "fresh_cases_pending": [
+  "spokane_boca_2022",
+  "raleigh_missing_middle_2021"
+ ]
+}

@@ -1294,6 +1294,34 @@
    },
    "note": "Rule (a) as written (no-CT equals committed) did not hold: the committed file also held 16 rural errors from the eight old Connecticut counties (origins 2014 and 2016), typed rural because ACS 2020-24 has no old-county rows. Rebuilding those old-county rows from the raw BPS files reproduces the committed file exactly, so the whole difference is D-070. Regenerated with the E-036 command; golden outputs accepted under E-049 (statewide medians move at most 0.1%).",
    "closed": "2026-10-16"
+  },
+  {
+   "id": "E-050",
+   "date": "2026-10-16",
+   "stage": "D re-tune",
+   "title": "ADU outcome composition: how much of Los Angeles's 2018–19 gap is ADU types the detached benchmark excludes (California 2017 retrocast, tuning case)",
+   "hypothesis": "HCD's single ADU category may include JADUs, garage and other conversions and attached ADUs, which the model's benchmark (a new detached ADU of at least 600 sq ft) leaves out; Los Angeles's 5.6× miss (11,729 vs about 2,084; City of LA 8,871) may be largely conversions",
+   "role": "tuning",
+   "change": "from HCD's APR instructions and official City of Los Angeles sources (permissive or public-domain data, aggregate counts only), split LA's 2018–19 ADU permits into new detached vs other types; recompute LA's ratio on new detached ADUs only",
+   "decisions": "D-075",
+   "expected": "conversions and attached units are a large share in the City of LA; on new detached ADUs alone, LA's ratio falls well below 5.6×",
+   "rule": "report the share of LA's gap explained by type; no model change in this experiment. A benchmark or outcome-definition change, if any, is a separate experiment, and California stays a tuning case",
+   "registered": "2026-10-16",
+   "decision": "pending"
+  },
+  {
+   "id": "E-051",
+   "date": "2026-10-16",
+   "stage": "D re-tune",
+   "title": "ADU uptake's response to home values against the California 2017 retrocast (tuning case)",
+   "hypothesis": "misses rise with home value across 52 California counties (Spearman 0.55) under the widened pre-2017 response (β mode 1); production's β (triangular 0.8 / 1.2 / 1.9, fitted on 2018 on data) may already be closer, or too flat as well",
+   "role": "tuning",
+   "change": "re-run the as-of California run with β pinned at 0.8, 1.2, 1.9 and 2.5 (other values as pre-registered); measure the county-level rank correlation of log(actual ÷ model) with log home value and the county log error, with and without Los Angeles and after E-050's type split",
+   "decisions": "D-075, D-064",
+   "expected": "the correlation shrinks as β rises; production's 1.2 removes part of it",
+   "rule": "keep production β if its correlation is within noise of zero (state-clustered SE) and it does not worsen the out-of-state transfer test (D-065 amendment); otherwise propose a new β range as a separate experiment. California stays a tuning case; Spokane and Raleigh stay sealed",
+   "registered": "2026-10-16",
+   "decision": "pending"
   }
  ]
 }

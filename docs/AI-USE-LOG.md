@@ -133,3 +133,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-16 | Claude Code / Claude Opus 5.5 | California 2017 ADU retrocast pre-registered (validation/retrocasts/ca_adu_2017/prereg.json, run cd5c9b3c7578): 2018–2019 gross ADUs 12,618 (80% range 6,848–22,442) | Forecast committed and pushed before any outcome was loaded |
 | 2026-10-16 | Claude Code / Claude Opus 5.5 | California 2017 ADU retrocast scored once after the pushed pre-registration (score.json; D-075 result) | Outcome table checksum and county coverage recorded |
 | 2026-10-16 | Claude Code / Claude Opus 5.5 | California 2017 retrocast error attribution after scoring (attribution.py / attribution.json; D-075) | Post-scoring analysis of a tuning case |
+| 2026-10-16 | Claude Code / Claude Opus 5.5 | Stage D items E-050 (ADU outcome composition, Los Angeles) and E-051 (home-value response) pre-registered; calibration-card row for California 2017 | Text only |
