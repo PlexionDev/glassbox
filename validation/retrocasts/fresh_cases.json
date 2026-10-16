@@ -9,6 +9,49 @@
    "tests": "city-level missing middle (fresh city)",
    "as_of": "set at pre-registration from the ordinance's effective date (official text)",
    "status": "not pre-registered; outcomes unopened"
+  },
+  {
+   "id": "raleigh_missing_middle_2021",
+   "reform": "Raleigh, NC — TC-5-20 Missing Middle Housing (ordinance 263-TC-451): two-unit homes allowed wherever single-unit homes are except R-1; townhouses in R-6 (R-2/R-4 with open-space options); units-per-acre caps replaced by lot-area standards; one ADU per lot regardless of density",
+   "reform_date": "2021-08-05",
+   "adopted": "2021-07-06",
+   "geography": "City of Raleigh (place 3755000; mostly Wake County 37183, a small part in Durham County 37063)",
+   "tests": "city-level missing middle (fresh city, fresh state)",
+   "chosen": "2026-10-16, by Paul, from the law text only (City of Raleigh adopted-text-changes table, council packet and ordinances); no outcome data read",
+   "overlapping_changes": [
+    {
+     "case": "TC-16-19",
+     "what": "ADUs allowed citywide (overlay district removed)",
+     "effective": "2020-07-22",
+     "note": "before the cutoff; its first year is in the as-of history only partly"
+    },
+    {
+     "case": "TC-17A-20",
+     "what": "Transit overlay districts (height bonus tied to affordable units)",
+     "effective": "2021-10-10"
+    },
+    {
+     "case": "TC-11-21",
+     "what": "Parking minimums removed for residential uses (probable; strike-through not confirmed in the extracted text)",
+     "effective": "2022-05-14"
+    },
+    {
+     "case": "TC-20-21",
+     "what": "Missing Middle 2.0: frequent-transit development option, townhouse and tiny-house changes, two ADUs per lot in frequent-transit areas",
+     "effective": "2022-08-08"
+    },
+    {
+     "case": "TC-2-23",
+     "what": "-TOD revisions (content unverified)",
+     "effective": "2023-11-02"
+    }
+   ],
+   "as_of": "before the 2021-07-06 adoption (e.g. 2021-07-01: BPS through 2020, ACS 2015–2019); scored as the 2021–2022 bundle, not TC-5-20 alone",
+   "open_before_prereg": [
+    "Raleigh lies in two counties: the harness scales one county's increment, so the Durham share of the city's homes (2020 Census place-by-county counts) must be checked and either accepted with a note or handled before pre-registration",
+    "the 2021–2022 bundle (missing middle, parking, frequent-transit option) must be mapped to the model's scenarios in the case file"
+   ],
+   "status": "scored fresh case; not pre-registered; outcomes unopened"
   }
  ],
  "considered_not_chosen": {
@@ -74,8 +117,7 @@
   "treatment_window": "Enforceable from about 2024-09-03, not 2024-01-01. Latest complete annual permit data today: 2025 (BPS, released May 2026) — about 16 months of enforceable law, one full calendar year."
  },
  "montana_scoring_note": "A five-year forecast cannot be scored on one calendar year of enforceable law; a score now would test only the first ramp year. Both Montana cases become scorable on a two-year window (2025–2026) once BPS publishes 2026 annual data (about May 2027), if the freeze date allows; their outcome data stay unopened until then and until pre-registration.",
- "needs_decision": "With both Montana cases in reserve, Stage E has one scored fresh case (Spokane). A second is needed (program §3 E: at least two).",
- "disclosure": "The national county permit table (data/processed, BPS through 2025) holds rows for every county, including Spokane County and Montana's counties after their reforms; it is processed in bulk for all-states health checks, and no row for these places after their reform dates has been read, summarised or plotted. As-of builds cut every table at the cutoff, and city permit files are downloaded only up to it.",
+ "disclosure": "The national county permit table (data/processed, BPS through 2025) holds rows for every county, including Spokane County, Montana's counties and Wake and Durham counties (Raleigh) after their reforms; it is processed in bulk for all-states health checks, and no row for these places after their reform dates has been read, summarised or plotted. As-of builds cut every table at the cutoff, and city permit files are downloaded only up to it.",
  "sealed_places": [
   {
    "case_id": "spokane_boca_2022",
@@ -94,6 +136,12 @@
    "state": "30",
    "first_sealed_year": 2024,
    "why": "as above (SB 528)"
+  },
+  {
+   "case_id": "raleigh_missing_middle_2021",
+   "geoid": "3755000",
+   "first_sealed_year": 2021,
+   "why": "BPS South-region place files from 2021 on hold Raleigh's post-reform permits (TC-5-20 took effect August 2021)"
   }
  ]
 }

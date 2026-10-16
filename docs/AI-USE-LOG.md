@@ -124,3 +124,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-16 | Claude Code / Claude Opus 5.5 | Second review round: one county-type rule shared by production, as-of runs and the refit back-test; as-of county table (as-of ACS + 2010 Census, CT regions from towns); Montana places sealed; prereg re-checks the overlay; equivalence tests | Re-verified by the review agent before merge |
 | 2026-10-16 | Claude Code / Claude Opus 5.5 | Pre-registered E-049 (range-width file regenerated after the Connecticut restatement) | Text only |
 | 2026-10-16 | Claude Code / Claude Opus 5.5 | E-049 closed: range-width file regenerated after the Connecticut restatement; golden outputs accepted | Difference reproduced exactly from raw BPS files before accepting |
+| 2026-10-16 | Claude Code / Claude Opus 5.5 | Raleigh fresh case recorded from primary City sources (fresh_cases.json, D-074, program amendment); outcomes sealed | No outcome data read |
