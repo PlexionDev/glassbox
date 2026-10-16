@@ -11,6 +11,7 @@ from pathlib import Path
 
 import polars as pl
 
+from pipeline.http import sha256_of
 from pipeline.retrocast import may_load_outcomes
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -29,4 +30,6 @@ def ca_adu_permits(case: dict) -> dict:
     if df["year"].n_unique() != y1 - y0 + 1:
         raise SystemExit(f"{case['id']}: HCD ADU counts missing for some of {y0}–{y1}")
     reporting = {int(y): int(n) for y, n in df.filter(pl.col("adu_permits").is_not_null()).group_by("year").len().iter_rows()}
-    return {"value": int(df["adu_permits"].sum()), "counties_reporting_by_year": dict(sorted(reporting.items())), "of_counties": 58}
+    path = ROOT / "data/processed/ca_adu_county_year.parquet"
+    return {"value": int(df["adu_permits"].sum()), "counties_reporting_by_year": dict(sorted(reporting.items())), "of_counties": 58,
+            "table_sha256": sha256_of(path)}

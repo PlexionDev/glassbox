@@ -5,34 +5,40 @@ version: retrocast-refit-ca_adu_2017
 parameters:
   - id: adu_prior_mature_rate_urban
     label: ADU permits per single-family home per year at maturity after by-right reform, urban California counties (pre-2017 evidence)
-    value: 0.001
-    distribution: { type: triangular, min: 0.00025, mode: 0.001, max: 0.0025 }
-    units: ADU permits per single-family detached home per year
+    value: 0.00187
+    distribution: { type: triangular, min: 0.00025, mode: 0.00187, max: 0.0035 }
+    units: ADU permits per single-family detached home per year (mature, i.e. after the ramp)
     source: >-
       Portland after its 2010 fee waiver: 12.8 permits a month in 2012 (Spevak, accessorydwellings.org, 2012-12-05)
-      = 154 a year / 151,254 homes = 1.02 per 1,000 (mode; still rising in year 3, so conservative). Seattle backyard
-      cottages averaged 34 a year 2010–2015 (Seattle OPCD Director's Report, May 2016) = 0.25 per 1,000 (min: stricter
-      rules, detached only). Santa Cruz after its 2002 program: about 8 permits a quarter (Institute for Local
-      Government case story, 2009-04-09) = 2.48 per 1,000 (max).
+      = 154 a year / 151,254 homes = 1.02 per 1,000 in about year 3 of its ramp, still rising. The model ramps
+      linearly (year t gives t / R of the mature rate), so a year-3 reading of 1.02 is a mature rate of
+      1.02 × R / 3; at the ramp's centre (R = 5.5 years) that is 1.87 per 1,000 (mode), and the model then reproduces
+      Portland's own year-3 rate at the centre of the ramp. Max 3.5: Portland's year-3 rate under the slowest ramp
+      (1.02 × 8 / 3 = 2.7) and Santa Cruz about six years after its 2002 program, about 8 permits a quarter (Institute
+      for Local Government case story, 2009-04-09) = 2.48 per 1,000, widened. Min 0.25: Seattle backyard cottages
+      averaged 34 a year over 2010–2015, years 1–6 of its rules (Seattle OPCD Director's Report, May 2016) = 0.25 per
+      1,000, kept as the floor (stricter rules, detached units only).
     citation: >-
       https://accessorydwellings.org/2012/12/05/portland-extends-waiver-of-sdcs-on-accessory-dwelling-units/ ;
       https://www.seattle.gov/documents/Departments/Council/Members/OBrien/2016_05-ADU-DADU-Director%27s-Report.pdf ;
       https://www.ca-ilg.org/case-story/santa-cruz-implements-granny-flat-program ; ACS 2011–2015 B25024 (places)
     rationale: >-
       No California ADU permit counts after a statewide by-right reform existed before 2017; the three places with
-      published pre-2017 production after liberalising reforms set the range. All three are urban places.
+      published pre-2017 production after liberalising reforms set the range. Readings taken during a ramp are
+      converted to mature rates with the model's own ramp, so the ramp is not applied twice. All three are urban places.
     evidence: sourced
     last_reviewed: 2026-10-16
   - id: adu_prior_mature_rate_not_urban
     label: ADU permits per single-family home per year at maturity after by-right reform, not-urban California counties (widened; no pre-2017 source)
-    value: 0.0005
-    distribution: { type: triangular, min: 0.00005, mode: 0.0005, max: 0.0025 }
-    units: ADU permits per single-family detached home per year
+    value: 0.00094
+    distribution: { type: triangular, min: 0.00005, mode: 0.00094, max: 0.0035 }
+    units: ADU permits per single-family detached home per year (mature)
     source: No pre-2017 source separates urban from suburban or rural places (evidence scan, 2026-10-16); widened
-    citation: Pre-reform levels for the floor - Portland about 2.6 permits a month before 2010 (0.21 per 1,000), Santa Cruz under 8 a year (0.62 per 1,000)
+    citation: Floor below the pre-reform rates of Portland (about 2.6 permits a month before 2010, 0.21 per 1,000) and Santa Cruz (under 8 a year, 0.62 per 1,000)
     rationale: >-
-      Unsourced split, so the range is wide: from below the pre-reform rates of the cities above to the urban
-      maximum; the mode is half the urban mode (judgment).
+      Unsourced split, so the range is wide: from below pre-reform rates to the urban maximum. The mode, half the urban
+      mode, is a 2026 judgment by people who had already seen California's post-2017 permits; acceptable only because
+      this is a tuning case, and stated as such.
     evidence: judgment
     last_reviewed: 2026-10-16
   - id: adu_ramp_years
@@ -68,13 +74,17 @@ parameters:
     evidence: derived
     last_reviewed: 2026-10-16
   - id: yield_dispersion
-    label: How much project returns vary within a county (σ of log yield) — pre-calibration judgment, widened
+    label: How much project returns vary within a county (σ of log yield) — mode at the pre-calibration judgment, widened (median about 0.8)
     value: 0.35
     distribution: { type: triangular, min: 0.25, mode: 0.35, max: 2.0 }
     units: standard deviation of log(yield on cost)
     source: No pre-2017 estimate found; the model's original judgment (0.25–0.45, before any calibration on California ADU permits) as the mode, widened to the production upper bound
     citation: assumptions/scenarios.yaml at commit 2ec036e (2026-10-14), before D-051 and E-037
-    rationale: Today's value was fitted to California ADU permits from 2018 on, so it is replaced; unsourced, so widened.
+    rationale: >-
+      Today's value was fitted to California ADU permits from 2018 on, so it is replaced; unsourced, so widened. The
+      mode is the pre-calibration judgment (0.35) but the skewed range puts the median near 0.8, above today's 0.57; the
+      upper bound 2.0 is production's, itself chosen after California data were seen. At state level σ mostly cancels
+      (see the case's scoring rule).
     evidence: judgment
     last_reviewed: 2026-10-16
   - id: adu_uptake_home_value_elasticity
