@@ -5,30 +5,18 @@
   2
  ],
  "levels_per_1000_penciling_lots": {
-  "rural": 0.99,
-  "suburban": 3.92,
+  "not urban": 2.81,
   "urban": 6.95
  },
  "oregon_2021_2023": {
-  "rural": {
-   "place_years": 11,
-   "observed": 31,
-   "estimated": 5,
-   "ratio_observed_over_estimated": 6.8,
+  "not urban": {
+   "place_years": 80,
+   "observed": 654,
+   "estimated": 584,
+   "ratio_observed_over_estimated": 1.12,
    "ratio_90pct": [
-    4.79,
-    8.81
-   ],
-   "transfers": false
-  },
-  "suburban": {
-   "place_years": 69,
-   "observed": 623,
-   "estimated": 866,
-   "ratio_observed_over_estimated": 0.72,
-   "ratio_90pct": [
-    0.67,
-    0.77
+    1.05,
+    1.19
    ],
    "transfers": true
   },
@@ -45,25 +33,14 @@
   }
  },
  "new_hampshire_2020_2022": {
-  "rural": {
-   "place_years": 4,
-   "observed": 13,
-   "estimated": 3,
-   "ratio_observed_over_estimated": 5.16,
+  "not urban": {
+   "place_years": 8,
+   "observed": 53,
+   "estimated": 47,
+   "ratio_observed_over_estimated": 1.14,
    "ratio_90pct": [
-    2.81,
-    7.52
-   ],
-   "transfers": false
-  },
-  "suburban": {
-   "place_years": 4,
-   "observed": 40,
-   "estimated": 50,
-   "ratio_observed_over_estimated": 0.8,
-   "ratio_90pct": [
-    0.59,
-    1.01
+    0.88,
+    1.39
    ],
    "transfers": true
   },

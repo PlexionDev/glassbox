@@ -580,6 +580,56 @@
    },
    "note": "Rejected by its pre-registered rule: the out-of-state condition passed (worst transfer cell 1.75 vs E-019's 10.46) but California was 1.2 paired SE worse, outside the one-SE allowance. Trade-off flagged to Paul: E-019 fits California slightly better while understating rural places elsewhere 8-10x; E-020 is simpler and transfers. The switch code was removed; E-019 stays.",
    "closed": "2026-10-15"
+  },
+  {
+   "id": "E-021",
+   "date": "2026-10-16",
+   "stage": "A1 ADU uptake",
+   "title": "Paul's override: adopt E-020 (two uptake types, urban / not urban)",
+   "hypothesis": "Paul's decision (2026-10-16): out-of-state transfer outweighs a 1.2-SE in-sample California loss; E-019's rural group collapsed to 10 remote mountain counties, a sign of overfitting",
+   "role": "tuning",
+   "change": "uptake type = urban (median-home tract ≥ 750 homes per sq mi) or not urban, in the ADU scenario, σ calibration and transfer test; replaces E-019's three types",
+   "decisions": "D-065",
+   "expected": "as measured in E-020: California hide-one ×1.67 (E-019 ×1.62, paired −0.068 ± 0.055); transfer with the central factor OR not-urban 1.72, urban 0.43; NH not-urban 1.75, urban 0.69 (E-019 worst cell 10.46)",
+   "rule": "adopt by Paul's documented override of E-020's pre-registered rule; both results reported in DECISIONS (D-065)",
+   "registered": "2026-10-16",
+   "decision": "keep",
+   "before": {
+    "ca_typical_miss": 1.62,
+    "transfer_worst_with_factor": 10.46,
+    "uptake_types": "rural / suburban / urban (E-019)"
+   },
+   "after": {
+    "ca_typical_miss": 1.67,
+    "ca_bias": "urban -0.27, not urban -0.19",
+    "transfer_with_factor": "OR not urban 1.72, urban 0.43; NH not urban 1.75, urban 0.69",
+    "golden_adu_p50": "PA 8,363; NH 52; CA 83,851; TX 33,742 (after E-022)"
+   },
+   "note": "Paul's documented override of E-020's pre-registered rule (D-065): out-of-state transfer outweighs a 1.2-SE in-sample California loss; E-019's rural group of 10 remote mountain counties is a sign of overfitting. Both results reported in D-065.",
+   "closed": "2026-10-16"
+  },
+  {
+   "id": "E-022",
+   "date": "2026-10-16",
+   "stage": "A1 ADU uptake",
+   "title": "Wider out-of-state uptake range (transfer factor) for thin evidence",
+   "hypothesis": "Paul's instruction: the non-California uptake range must reflect thin out-of-state evidence (two states, 14–162 place-years per cell); under E-020 the observed ÷ California-modeled ratios before the factor are 0.28–1.14 across cells",
+   "role": "tuning",
+   "change": "adu_transfer_factor_outside_ca triangular 0.3 / 0.65 / 1.0 → 0.25 / 0.65 / 1.2 (covers the lowest and highest cell ratios; centre unchanged, Paul's earlier choice)",
+   "decisions": "D-065",
+   "expected": "outside California the ADU 80% range widens, mostly upward; medians move little",
+   "rule": "adopt by Paul's instruction; report the range change for PA and NH",
+   "registered": "2026-10-16",
+   "decision": "keep",
+   "before": {
+    "transfer_factor": "triangular 0.3 / 0.65 / 1.0"
+   },
+   "after": {
+    "transfer_factor": "triangular 0.25 / 0.65 / 1.2",
+    "golden_adu_p50_change": "PA 8,177 → 8,363 (+2%), NH 48 → 52, TX 31,017 → 33,742, WA 7,053 → 7,347"
+   },
+   "note": "Paul's instruction: range covers every observed cell (0.28–1.14 before the factor); medians move a few percent because the triangle's upper side lengthened; ranges widen",
+   "closed": "2026-10-16"
   }
  ]
 }

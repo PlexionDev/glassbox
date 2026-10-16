@@ -78,8 +78,8 @@ export interface CountyContext {
   renterShareDetached?: number;
   /** Rural / suburban / urban by homes per square mile (eligibility.ts); selects the ADU uptake level (D-057). */
   densityClass?: "rural" | "suburban" | "urban";
-  /** County type for ADU uptake (E-019: from where the median home sits); falls back to densityClass. */
-  uptakeClass?: "rural" | "suburban" | "urban";
+  /** County type for ADU uptake: "urban" / "not urban" by where the median home sits (E-019, E-021); falls back to densityClass. */
+  uptakeClass?: string;
   /** Local hazard costs per draw (hazards.ts, D-055): hard-cost multipliers relative to each prototype's cost source, and extra insurance per home per year. */
   hazard?: {
     costMultiplier: { adu: Float64Array; middle: Float64Array; midrise: Float64Array; own: Float64Array };
@@ -169,6 +169,8 @@ export function summarize(
 /** One California county-year of ADU permits used to fit uptake levels (D-051, D-057). */
 export interface AduCalibration {
   densityClass: "rural" | "suburban" | "urban";
+  /** Uptake type of this calibration county (E-021: "urban" / "not urban"); falls back to densityClass. */
+  uptakeType?: string;
   permits: number;
   sfDetached: number;
   medianGrossRent: number;
@@ -233,28 +235,31 @@ export function runAduBenchmark(args: {
     for (const r of rows) if (v(r) > 0 && w(r) > 0) { sw += w(r); s += w(r) * Math.log(v(r)); }
     return sw > 0 ? s / sw : undefined;
   };
-  type Cls = "rural" | "suburban" | "urban";
+  // Uptake types are whatever the calibration rows use (E-021: "urban" / "not urban").
+  const typeOfCal = (o: AduCalibration) => o.uptakeType ?? o.densityClass;
+  const typeOf = (c: CountyContext) => c.uptakeClass ?? c.densityClass;
+  const TYPES = [...new Set(args.calibration.map(typeOfCal))].sort();
   const calAll = meanLog(args.calibration, (o) => o.sfDetached, (o) => o.medianValue) ?? 0;
-  const calRef = Object.fromEntries((["rural", "suburban", "urban"] as Cls[]).map((k) =>
-    [k, meanLog(args.calibration.filter((o) => o.densityClass === k), (o) => o.sfDetached, (o) => o.medianValue) ?? calAll])) as Record<Cls, number>;
+  const calRef: Record<string, number> = Object.fromEntries(TYPES.map((k) =>
+    [k, meanLog(args.calibration.filter((o) => typeOfCal(o) === k), (o) => o.sfDetached, (o) => o.medianValue) ?? calAll]));
   const stateAll = meanLog(counties, (c) => c.sfDetached, (c) => c.medianValue) ?? calAll;
-  const stateRef = Object.fromEntries((["rural", "suburban", "urban"] as Cls[]).map((k) =>
-    [k, meanLog(counties.filter((c) => (c.uptakeClass ?? c.densityClass) === k), (c) => c.sfDetached, (c) => c.medianValue) ?? stateAll])) as Record<Cls, number>;
-  const refFor = (cls: Cls | undefined, outside: boolean) => (cls ? (outside ? stateRef : calRef)[cls] : outside ? stateAll : calAll);
+  const stateRef: Record<string, number> = Object.fromEntries(TYPES.map((k) =>
+    [k, meanLog(counties.filter((c) => typeOf(c) === k), (c) => c.sfDetached, (c) => c.medianValue) ?? stateAll]));
+  const refFor = (cls: string | undefined, outside: boolean) => (cls && cls in calRef ? (outside ? stateRef : calRef)[cls]! : outside ? stateAll : calAll);
   const valueFactor = (value: number, d: number, ref: number) => (value > 0 ? Math.exp(beta[d]! * (Math.log(value) - ref)) : 1);
   // Uptake level per county type, per draw (D-057): California's observed permits over its penciling lots.
-  const TYPES = ["rural", "suburban", "urban"] as const;
-  const levels = Object.fromEntries(TYPES.map((t) => [t, new Float64Array(D)])) as Record<(typeof TYPES)[number], Float64Array>;
+  const levels: Record<string, Float64Array> = Object.fromEntries(TYPES.map((t) => [t, new Float64Array(D)]));
   const pooled = new Float64Array(D);
   for (let d = 0; d < D; d++) {
     const num: Record<string, number> = {}, den: Record<string, number> = {};
     for (const o of args.calibration) {
-      num[o.densityClass] = (num[o.densityClass] ?? 0) + o.permits;
-      den[o.densityClass] = (den[o.densityClass] ?? 0) + pencil(d, o.medianGrossRent, o.costScaler, 0, 0, o.treasury10y) * o.sfDetached * valueFactor(o.medianValue, d, calRef[o.densityClass]);
+      const k = typeOfCal(o);
+      num[k] = (num[k] ?? 0) + o.permits;
+      den[k] = (den[k] ?? 0) + pencil(d, o.medianGrossRent, o.costScaler, 0, 0, o.treasury10y) * o.sfDetached * valueFactor(o.medianValue, d, calRef[k]!);
     }
     const allNum = Object.values(num).reduce((a, b) => a + b, 0), allDen = Object.values(den).reduce((a, b) => a + b, 0);
     pooled[d] = allDen > 0 ? allNum / allDen : 0;
-    for (const t of TYPES) levels[t][d] = den[t] ? num[t]! / den[t]! : pooled[d]!;
+    for (const t of TYPES) levels[t]![d] = den[t] ? num[t]! / den[t]! : pooled[d]!;
   }
   // County scaler × hazard multiplier (relative to California), plus local extra insurance.
   const scalerOf = (c: CountyContext, d: number) => c.costScaler * (c.hazard?.costMultiplier.adu[d] ?? 1);
@@ -277,8 +282,8 @@ export function runAduBenchmark(args: {
       }
       // Uptake among penciling lots: California's level for this county type (D-057), scaled by home value relative
       // to the same county type (E-018), within its own state outside California (E-017).
-      const ut = c.uptakeClass ?? c.densityClass;
-      let uptake = (ut ? levels[ut] : pooled)[d]! * valueFactor(c.medianValue, d, refFor(ut, !!args.outsideCalibrationState)) * (transfer ? transfer[d]! : 1);
+      const ut = typeOf(c);
+      let uptake = (ut && levels[ut] ? levels[ut] : pooled)[d]! * valueFactor(c.medianValue, d, refFor(ut, !!args.outsideCalibrationState)) * (transfer ? transfer[d]! : 1);
       if (uptake > 1) {
         uptake = 1;
         capped++;
@@ -304,7 +309,7 @@ export function runAduBenchmark(args: {
     return yd;
   });
   const notes = capped ? [`uptake capped at 100% in ${capped} county-draws`] : [];
-  const uptakeLevels = Object.fromEntries(TYPES.map((t) => [t, range(levels[t])]));
+  const uptakeLevels = Object.fromEntries(TYPES.map((t) => [t, range(levels[t]!)]));
   if (!law) return { ...summarize("adu_benchmark", years, counties, countyYear, D, notes), uptakeLevels };
   const alone = range(lawAlone);
   notes.push(`${law.label}: increment over current law only; current law alone ≈ ${Math.round(alone.p50).toLocaleString("en-US")} ADUs over five years (not added to the baseline)`);

@@ -54,13 +54,13 @@ async function main(): Promise<void> {
   const roomCoef3 = [...roomCoef, 0, 0].slice(0, 3) as [number, number, number];
   const USE_ROOM = process.env.GLASSBOX_SIGMA_EXPOSURE === "room"; // tested and rejected (D-057 uptake iteration 1)
   const BY_CLASS = process.env.GLASSBOX_SIGMA_LEVEL === "class"; // uptake level per county type: tested (D-057 uptake iteration 2), not adopted pending review
-  // Uptake type from the tract holding the county's median home (E-019); county-wide density as fallback.
+  // Uptake type: urban / not urban by the tract holding the county's median home (E-019, E-021); county-wide density as fallback.
   const tracts = Map.groupBy((await read<{ geoid: string; land_sqmi: number; housing_units: number | null }>("tract_housing", ["geoid", "land_sqmi", "housing_units"])), (t) => t.geoid);
   const densityClass = (geoid: string) => {
     const a = acs.get(geoid)!, l = land.get(geoid) ?? 0;
     let d = a.housing_units && l > 0 ? a.housing_units / l : 0;
     d = medianHomeDensity((tracts.get(geoid) ?? []).map((t) => ({ housingUnits: t.housing_units ?? 0, landSqmi: t.land_sqmi }))) ?? d;
-    return d >= 750 ? "urban" : d >= 75 ? "suburban" : "rural";
+    return d >= 750 ? "urban" : "not urban"; // two uptake types (E-021)
   };
   const adu = await read<{ county_name: string; year: number; adu_permits: unknown }>("ca_adu_county_year", ["county_name", "year", "adu_permits"]);
   const rates = (await read<{ year: number; ust_10y_pct: number | null; partial_year: boolean }>("treasury_yields_annual", ["year", "ust_10y_pct", "partial_year"]))

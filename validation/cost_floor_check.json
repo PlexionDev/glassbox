@@ -1,0 +1,78 @@
+{
+ "description": "Cost-floor check against builder elicitation and the Census Survey of Construction (D-061, Stage A3).",
+ "elicitation": "validation/expert_elicitation/2026-10-16_allegheny_builder.json (Paul Martinez, local builder/investor; expert input, not a published source)",
+ "builder_construction_per_sqft": {
+  "central": 250,
+  "low": 190,
+  "high": 335
+ },
+ "builder_all_in_1200_sqft_home": {
+  "city_infill": {
+   "p10": 394200.0,
+   "p50": 457900.0,
+   "p90": 529800.0,
+   "p50_per_sqft": 382
+  },
+  "suburban": {
+   "p10": 442800.0,
+   "p50": 510000.0,
+   "p90": 585000.0,
+   "p50_per_sqft": 425
+  }
+ },
+ "soc_northeast": {
+  "2024": {
+   "size_median_sqft": 2265,
+   "size_average_sqft": 2569,
+   "contract_price_per_sqft_median": 187.72,
+   "contract_price_per_sqft_average": 244.7
+  },
+  "2025": {
+   "size_median_sqft": 2459,
+   "size_average_sqft": 2644,
+   "contract_price_per_sqft_median": 179.3,
+   "contract_price_per_sqft_average": 246.26
+  }
+ },
+ "soc_northeast_contract_price_per_sqft_2024_2025": {
+  "median": 183.51,
+  "average": 245.48
+ },
+ "counties": {
+  "Allegheny": {
+   "permit_valuation_per_new_home_2020_2024": 318000,
+   "valuation_per_sqft": {
+    "at_2265_sqft": 140,
+    "at_2569_sqft": 124
+   },
+   "valuation_per_sqft_after_model_grossup_0_88": {
+    "at_2265_sqft": 159,
+    "at_2569_sqft": 141
+   },
+   "valuation_to_soc_contract_ratio": {
+    "at_2265_sqft_vs_median": 0.76,
+    "at_2569_sqft_vs_median": 0.68,
+    "at_2265_sqft_vs_average": 0.57,
+    "at_2569_sqft_vs_average": 0.51
+   }
+  },
+  "York": {
+   "permit_valuation_per_new_home_2020_2024": 253648,
+   "valuation_per_sqft": {
+    "at_2265_sqft": 112,
+    "at_2569_sqft": 99
+   },
+   "valuation_per_sqft_after_model_grossup_0_88": {
+    "at_2265_sqft": 127,
+    "at_2569_sqft": 112
+   },
+   "valuation_to_soc_contract_ratio": {
+    "at_2265_sqft_vs_median": 0.61,
+    "at_2569_sqft_vs_median": 0.54,
+    "at_2265_sqft_vs_average": 0.46,
+    "at_2569_sqft_vs_average": 0.4
+   }
+  }
+ },
+ "soc_source": "U.S. Census Bureau, Characteristics of New Housing (Survey of Construction), annual 2025 release (July 1, 2026): squarefeet_cust.xls, contractpricesqft_cust.xls; public domain"
+}

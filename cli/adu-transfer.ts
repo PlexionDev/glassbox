@@ -23,7 +23,7 @@ import { aduPrototype, medianHomeDensity, param, proForma, type AssumptionFile }
 const DATA = "data/processed";
 const DIR = process.env.GLASSBOX_ADU_TRANSFER_DIR ?? "";
 const BAND: [number, number] = [0.5, 2.0];
-type Cls = "rural" | "suburban" | "urban";
+type Cls = "urban" | "not urban"; // two uptake types (E-021)
 
 async function read<T>(table: string, columns: string[]): Promise<T[]> {
   return (await parquetReadObjects({ file: await asyncBufferFromFile(`${DATA}/${table}.parquet`), columns })) as unknown as T[];
@@ -62,13 +62,13 @@ async function main(): Promise<void> {
   const land = new Map((await read<{ geoid: string; land_sqmi: number }>("county_land_area", ["geoid", "land_sqmi"])).map((r) => [r.geoid, r.land_sqmi]));
   const rates = await read<{ year: number; ust_10y_pct: number | null; partial_year: boolean }>("treasury_yields_annual", ["year", "ust_10y_pct", "partial_year"]);
   const treasury = (y: number) => (rates.find((r) => Number(r.year) === y && !r.partial_year)?.ust_10y_pct ?? 4) / 100;
-  // Uptake type from the tract holding the county's median home (E-019); county-wide density as fallback.
+  // Uptake type: urban / not urban by the tract holding the county's median home (E-019, E-021); county-wide density as fallback.
   const tracts = Map.groupBy((await read<{ geoid: string; land_sqmi: number; housing_units: number | null }>("tract_housing", ["geoid", "land_sqmi", "housing_units"])), (t) => t.geoid);
   const cls = (g: string): Cls => {
     const a = acs.get(g), l = land.get(g) ?? 0;
     let d = a?.housing_units && l > 0 ? a.housing_units / l : 0;
     d = medianHomeDensity((tracts.get(g) ?? []).map((t) => ({ housingUnits: t.housing_units ?? 0, landSqmi: t.land_sqmi }))) ?? d;
-    return d >= 750 ? "urban" : d >= 75 ? "suburban" : "rural";
+    return d >= 750 ? "urban" : "not urban"; // two uptake types (E-021)
   };
 
   // County cost scaler relative to California (recent 1-unit permit valuation per home).
@@ -159,9 +159,9 @@ async function main(): Promise<void> {
   const result = {
     method: "California per-type ADU uptake levels (tuning counties 2022–2023, σ from the single-level fit, home-value term at its central β relative to the same county type in each state, E-015/E-017/E-018) applied to places outside California with their county's rent, cost scaler, home value and single-family share; county type of the place's county (D-057)",
     band_fixed_in_advance: BAND,
-    levels_per_1000_penciling_lots: Object.fromEntries((["rural", "suburban", "urban"] as Cls[]).map((t) => [t, Number((1000 * level(t)).toFixed(2))])),
-    oregon_2021_2023: Object.fromEntries((["rural", "suburban", "urban"] as Cls[]).map((t) => [t, summarize(est.filter((r) => r.state === "OR" && r.type === t))])),
-    new_hampshire_2020_2022: Object.fromEntries((["rural", "suburban", "urban"] as Cls[]).map((t) => [t, summarize(est.filter((r) => r.state === "NH" && r.type === t))])),
+    levels_per_1000_penciling_lots: Object.fromEntries((["not urban", "urban"] as Cls[]).map((t) => [t, Number((1000 * level(t)).toFixed(2))])),
+    oregon_2021_2023: Object.fromEntries((["not urban", "urban"] as Cls[]).map((t) => [t, summarize(est.filter((r) => r.state === "OR" && r.type === t))])),
+    new_hampshire_2020_2022: Object.fromEntries((["not urban", "urban"] as Cls[]).map((t) => [t, summarize(est.filter((r) => r.state === "NH" && r.type === t))])),
     sources: "Oregon DLCD HB 4006 permitted-and-produced reports (cities of 10,000+); New Hampshire town annual reports (permits issued). Place-level rows are not committed while their terms are confirmed.",
   };
   writeFileSync("validation/adu_transfer.json", JSON.stringify(result, null, 1) + "\n");

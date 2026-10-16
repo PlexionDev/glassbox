@@ -25,12 +25,15 @@ parameters:
   - id: adu_transfer_factor_outside_ca
     label: ADU uptake outside California relative to California's per-type levels
     value: 0.65
-    distribution: { type: triangular, min: 0.3, mode: 0.65, max: 1.0 }
+    distribution: { type: triangular, min: 0.25, mode: 0.65, max: 1.2 }
     units: ratio (applied to every state but California)
-    source: Glassbox transfer test (validation/adu_transfer.json, D-051) and Paul's decision
+    source: Glassbox transfer test (validation/adu_transfer.json, D-051, E-022) and Paul's decisions
     citation: >-
-      Observed ÷ California-estimated ADU permits, years 4–6 after each state's law: New Hampshire towns
-      0.81 (rural) and 0.75 (suburban); Oregon cities 0.52 (rural), 0.28 (suburban), 0.26 (urban)
+      Observed ÷ California-estimated ADU permits, years 4–6 after each state's law, with the current uptake
+      method (two types, home value within type; E-021): Oregon cities 1.12 (not urban, 80 place-years) and
+      0.28 (urban, 82); New Hampshire towns 1.14 (not urban, 8) and 0.45 (urban, 6). Earlier method:
+      NH 0.81 / 0.75, Oregon 0.52 / 0.28 / 0.26. Range widened to 0.25–1.2 to cover every cell (Paul, E-022):
+      the out-of-state evidence is two states and few place-years
     rationale: >-
       California's levels come from its strong 2017–2020 ADU laws and its market. Elsewhere uptake has run
       lower — the factor reflects both market differences and how strong each state's law is. Centered at

@@ -1,0 +1,15 @@
+{
+ "type": "expert elicitation (not a published source; not citable as evidence in its own right)",
+ "date": "2026-10-16",
+ "expert": "Paul Martinez, local builder/investor (Glassbox project lead; disclosed as an interested party)",
+ "place": "Allegheny County, PA",
+ "home": "new single-family home, 1,200 sq ft",
+ "use": "ranges to check the value-gap cost floor (D-061); cross-checked against the Census Survey of Construction and Census permit valuations; not fitted to",
+ "construction_only_cost_usd": {"central": 300000, "low": 228000, "high": 402000, "per_sqft": {"low": 190, "high": 335},
+   "note": "somewhat higher inside Pittsburgh city limits"},
+ "land_usd": {"city_infill": {"low": 10000, "high": 40000}, "suburban": {"low": 40000, "high": 100000, "note": "100,000+"}},
+ "soft_costs_share_of_construction": {"low": 0.10, "high": 0.20},
+ "builder_profit_and_overhead_share": {"low": 0.10, "high": 0.20},
+ "permits_and_municipal_fees_usd": {"low": 1000, "high": 3000, "note": "3,000+"},
+ "site_work_and_utilities_usd": {"low": 7000, "high": 26000, "note": "26,000+"}
+}

@@ -137,3 +137,10 @@ Hard stop: Model Freeze must leave enough time for documents, deck, video and th
 - Calibration card (public, plain language + technical table)
 - Known-limitations list feeding the Model & Assumptions Overview
 - Model Freeze tag and frozen run IDs
+
+---
+
+## Amendments (Paul)
+- **2026-10-16 — acceptance rules weigh transfer (D-065).** Every experiment that changes a fitted value or the model's structure pre-registers two criteria, judged together: in-sample fit (California for ADU uptake) and out-of-state transfer (observed ÷ modeled outside the fitting state, with the factors the scenario applies). An in-sample gain does not outweigh a loss of transfer. First applied by overriding E-020's rejection (E-021).
+- **2026-10-16 — speed before the full Stage A pass.** The sensitivity panel is precomputed at build time and live use runs adaptive draw counts; target: a full state run well under a minute offline (§5).
+

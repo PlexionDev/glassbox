@@ -37,6 +37,18 @@ export function drawParameters(files: AssumptionFile[], ids: string[], draws: nu
   return out;
 }
 
+/**
+ * A copy of `draws` that records which parameters are read (speed: the tornado only re-runs a scenario for
+ * parameters it reads; any other parameter would swing it by exactly 0).
+ */
+export function tracing(draws: Draws): { draws: Draws; read: Set<string> } {
+  const read = new Set<string>();
+  class Traced extends Map<string, Float64Array> {
+    override get(id: string) { read.add(id); return super.get(id); }
+  }
+  return { draws: new Traced(draws), read };
+}
+
 export function get(draws: Draws, id: string): Float64Array {
   const a = draws.get(id);
   if (!a) throw new Error(`no draws for '${id}'`);

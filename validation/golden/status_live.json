@@ -4,74 +4,74 @@
  "total": 7,
  "states": {
   "12": {
-   "status": "accepted (E-019)",
+   "status": "accepted (E-022)",
    "changed": {
     "adu_benchmark_five_year_p50": [
-     11508,
-     16381
+     16381,
+     17269
     ]
    },
-   "seconds": 96.3
+   "seconds": 97.1
   },
   "33": {
-   "status": "accepted (E-019)",
+   "status": "accepted (E-022)",
    "changed": {
     "adu_benchmark_five_year_p50": [
-     53,
-     48
+     48,
+     52
     ]
    },
-   "seconds": 18.1
+   "seconds": 18.7
   },
   "39": {
-   "status": "accepted (E-019)",
+   "status": "accepted (E-022)",
    "changed": {
     "adu_benchmark_five_year_p50": [
-     5466,
-     4743
+     4743,
+     4888
     ]
    },
-   "seconds": 116.9
+   "seconds": 121.9
   },
   "42": {
-   "status": "accepted (E-019)",
+   "status": "accepted (E-022)",
    "changed": {
     "adu_benchmark_five_year_p50": [
-     8063,
-     8177
+     8177,
+     8363
     ]
    },
-   "seconds": 90
+   "seconds": 93.2
   },
   "48": {
-   "status": "accepted (E-019)",
+   "status": "accepted (E-022)",
    "changed": {
     "adu_benchmark_five_year_p50": [
-     30372,
-     31017
+     31017,
+     33742
     ]
    },
-   "seconds": 283.6
+   "seconds": 301.1
   },
   "53": {
-   "status": "accepted (E-019)",
+   "status": "accepted (E-022)",
    "changed": {
     "adu_benchmark_five_year_p50": [
-     5295,
-     7053
+     7053,
+     7347
     ]
    },
-   "seconds": 56.8
+   "seconds": 57.4
   },
   "06": {
-   "status": "accepted (E-019)",
+   "status": "accepted (E-022)",
    "changed": {
     "adu_benchmark_five_year_p50": [
-     79587,
-     83924
+     83924,
+     83851
     ]
    },
-   "seconds": 85
+   "seconds": 84.3
   }
  }
 }
