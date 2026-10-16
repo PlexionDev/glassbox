@@ -26,7 +26,205 @@ Replace every [bracketed prompt] with your content. Keep it concise; clarity bea
 
 # Limitations and Known Edge Cases
 
-[What does the tool get wrong or handle poorly? Where should users be cautious? Honesty here is rewarded, not penalized.]
+This section says what Glassbox does not estimate, where its method is simpler than the real world, and how each Pennsylvania bill compares with what the model runs. Each item names the record it rests on: a decision (D-), an experiment (E-), or an assumption (file:id). Items marked "[pending: …]" are being tested now; their results will be added when that work closes.
+
+## What this tool does not estimate
+
+Glassbox estimates how many **homes are permitted** over five years (2027–2031) under current rules and under each reform (D-019; net homes, D-061). It does not estimate:
+
+- **Rents or prices** of the added homes, or of existing homes nearby.
+- **Displacement** of current residents.
+- **Who lives in the added homes**, by income or by whether they own or rent.
+- **Neighborhood effects**, such as traffic, school enrollment or the look of a street.
+- **Local fiscal effects**: fees a municipality forgoes, property-tax revenue, or the cost of water, sewer, road and school capacity. The fee scenario changes what a builder pays; it does not count what a municipality collects (D-021, D-054).
+- **Effects outside the place where homes are built**, such as chains of moves that free up older homes elsewhere, or households moving between places.
+- **Completions.** The outcome is permits. Some permitted homes are built late or never; the tool does not estimate how many or when.
+
+More permits is not the same as more affordable homes. A reform that adds homes may or may not lower rents or prices for a given household, and the tool does not measure that. Supply alone is not an affordability policy: the tool counts homes only, and questions about who can afford them need other tools and other data.
+
+## Known structural limits
+
+Each numbered item below is a simplification in the current model, disclosed as a limit of this version. "Likely bias" says which way the estimate is likely to lean because of it: **over** (too high), **under** (too low), or **unknown**.
+
+**Land and buildings**
+
+1. **Undevelopable land is not removed.** Eligible lots come from parcel counts or from census counts of single-family homes, with a minimum lot size for room (D-042; assumptions/eligibility.yaml:lot_room_min_acres). No step removes lots that are steep, wet or under water. *Likely bias: over*, partly offset because uptake is scaled from reference places that have such land too.
+2. **Land prices are held fixed after upzoning.** Land enters as a fixed share of cost or of home value (assumptions/scenarios.yaml:land_share_of_cost, mm_land_to_median_value). If land prices rise once more homes are allowed on a lot, some projects the model counts would no longer pay off. *Likely bias: over.*
+3. **No cost step for 3–6 home buildings.** The cost per home for middle housing comes from one Portland range running from 40-unit apartment buildings to townhomes (assumptions/scenarios.yaml:mm_hard_cost_per_unit_portland). Extra building-code and construction costs that apply once a building holds three or more homes are not added as a separate step. *Likely bias: unknown*; the Portland range already reflects the building mix there.
+4. **Homes per project do not depend on lot size.** Each middle-housing project adds 2–6 homes (central 4) whatever the lot's size (assumptions/scenarios.yaml:mm_units_per_project). *Likely bias: unknown*: over on small lots, under on large ones.
+5. **No conversion or lot-split prototype.** Middle housing is modeled only as tearing down one house and building a new 2–6 home building (assumptions/scenarios.yaml:mm_units_per_project, mm_land_to_median_value). Converting an existing house into a duplex or splitting a lot, often cheaper paths, are not priced. *Likely bias: under.*
+
+**How builders and markets respond**
+
+6. **No reallocation from places that do not reform.** Added homes are counted where they are built. The model does not move building away from places outside a reform, such as the two cities SB 1346 does not reach, or neighboring states. Only homes that would have been built anyway in the same place are subtracted (assumptions/scenarios.yaml:adu_substitution_share, mm_substitution_share). *Likely bias: over* for the reforming area's net gain; *unknown* for the state total.
+7. **The shape of the response is the same everywhere.** Each place's response depends on how its values compare with its costs, through the share of projects that pay off (D-021, D-025), but one spread of project returns is used for every place (assumptions/scenarios.yaml:yield_dispersion). The tool reports whether zoning, cost or demand is the binding limit in each county (D-061), but that label does not change how a scenario responds, and places are not sorted into high- and low-response classes. *Likely bias: unknown.*
+8. **The demand floor is a judgment value.** In weak markets, added homes are cut by a demand factor that never goes below about one half (assumptions/scenarios.yaml:demand_absorption_floor, range 0.4–0.6; D-048). No published estimate was found for this use. *Likely bias: over* in the weakest markets if real absorption is lower.
+9. **The ADU range may not reach near zero.** ADU ranges are built from California's experience scaled to each place (D-020, E-054). Whether the low end is low enough for places where very few ADUs would be built is being tested. [pending: E-060]
+10. **Parking left out by builders is a flat share.** When parking minimums are removed, builders are assumed to drop 21–40% of the spaces once required (assumptions/scenarios.yaml:parking_share_dropped, from Buffalo and Seattle; D-026). The share does not vary with local car ownership, transit or lender demands. *Likely bias: unknown*: over in car-dependent places, under where transit is strong.
+11. **Required parking is a judgment value.** Today's typical requirement is set at 1–2 spaces per home (assumptions/scenarios.yaml:parking_spaces_required_per_unit); no statewide compilation of Pennsylvania minimums was found. *Likely bias: unknown.*
+12. **Review procedure is not a setting.** Whether a project is approved by right or needs a hearing has no parameter; the bill definitions record approval-process clauses as not modeled (branch phase4/bills, bills/definitions/*.json). Reform scenarios carry the procedures of their reference places inside the observed rates. A bill that keeps hearings and one that removes them run the same. *Likely bias: unknown.*
+13. **Portland's middle-housing rate comes as a package.** The missing-middle rate is anchored on homes permitted per 1,000 lots after Portland's 2021 reform (assumptions/scenarios.yaml:mm_portland_rate_per_1000; D-025). That reform changed several rules at once; the model cannot say which rule produced the rate. A bill that changes fewer rules still borrows the whole package's rate. *Likely bias: over* for narrower bills.
+14. **Transit-oriented density has no back-test.** Its rate comes from one city's upzoning and a judgment-based market factor (D-050, D-053; assumptions/scenarios.yaml:tod_five_year_share_of_stock, tod_anchor_pencil_share). No past reform has been run through the tool to check it. *Likely bias: unknown*; D-053 records the market factor as the decisive assumption.
+
+**Checking and ranges**
+
+15. **No forward test yet.** Every case scored so far is a past reform whose outcome existed when the case was set up (validation/calibration_card.json). Fresh cases have been chosen with their outcomes kept sealed (D-078); none has been scored yet. [pending: Stage E fresh cases]
+16. **Sensitivity method is being upgraded.** The current panel moves one input at a time (D-027). A fuller method is being tested. [pending: E-061]
+17. **Zoning share is not checked against building.** The share of lots zoned for single homes only is checked against other counties' zoning maps (D-045), but not against whether more restrictive places actually build less. The shares are by land area, not lot count (D-045), and the threshold for calling zoning the binding limit is a judgment value (assumptions/value_gap.yaml:vg_restrictive_zoning_share). *Likely bias: over* where the lot share is lower than the area share; otherwise *unknown*.
+
+**Households and existing homes**
+
+18. **No owner/renter split.** Added homes and the county balance are reported as totals, not split by whether households own or rent; homes released by older households count owners only (D-062). The cost-versus-value lens covers new single-family ownership only (D-061). *Likely bias: none in the totals*; the split is simply not available.
+19. **Household formation rates are held constant.** Households are projected as population by age times today's rate of forming a household at each age (D-062). If more homes lead more young adults to live on their own, the tool does not show it. *Likely bias: unknown.*
+20. **Approval time is one national value.** Months from application to approval use one national survey range for all places (assumptions/value_gap.yaml:vg_approval_months_sf, 2–12 months, central 5). *Likely bias: unknown*; local times vary widely.
+21. **Vacant homes returned to use are a trend, not a reform effect.** "Net homes" adds long-term vacant homes returned to use (D-061). That term carries forward the change between two census survey releases (model/src/valueGap.ts; assumptions/value_gap.yaml:vg_loss_share_of_vacant_exits) and is the same with or without a reform. It should not be read as an effect of any bill.
+
+22. **City ranges are too narrow for low-volume cities.** In the city back-test, about 63% of outcomes for low-volume cities fell inside the 80% range, short of 80%; a fix that set ranges by city volume was tested and rejected (E-056). *Likely bias: ranges too narrow* for small cities. The same pooled errors also make a city's combined median exceed the sum of its component medians (E-055).
+
+## Bill provisions and what the model runs
+
+The four tables below list each operative provision of four Pennsylvania bills and how the tool handles it. They are read from the clause-by-clause bill definitions on branch phase4/bills (bills/definitions/*.json, bills/rules/*.yaml, bill text in bills/sources/*.txt) at commit `edc5a09`. Citations give page (p) and line (l) in the printer's number (PN) shown.
+
+**Status** is one of:
+- *set by the bill and modeled*: the run already reflects it;
+- *set by the bill, modeled in part*: the run reflects the main rule but not all of it;
+- *set by the bill, not modeled*: the run does not reflect it;
+- *left to municipalities (current local rules held)*: the bill lets a municipality, or a county or regional agency, decide; the run does not change local rules;
+- *not addressed by the bill*: the bill is silent; local rules stay as they are.
+
+**Direction** is which way the estimate would likely move if the provision were modeled: **raises**, **lowers** or **unknown**. "—" means the run already reflects it in full.
+
+Review procedures and deadlines are marked *unknown* throughout: the reference places' own procedures are already inside their observed rates, so the direction depends on how a Pennsylvania procedure compares with theirs (structural limit 12).
+
+### HB 2186 (accessory dwelling units, PN 3373)
+
+The run is the ADU benchmark for Pennsylvania, unchanged.
+
+| Provision | Status | Direction | Citation |
+| --- | --- | --- | --- |
+| One ADU per lot | set by the bill and modeled | — | § 6302, p2 l29 |
+| ADU is a use by right | set by the bill and modeled | — | § 6302, p2 l30 |
+| Applies to any lot where a residential building is permitted; the model counts only single-family detached lots with room | set by the bill, modeled in part | raises | § 6302, p3 l1 |
+| Reaches every municipality with zoning, Philadelphia and Pittsburgh included | set by the bill and modeled | — | § 6301, p2 l18; § 6302, p3 l1 |
+| Deed restrictions, covenants and community rules still apply | set by the bill, not modeled | lowers | § 6302, p3 l2–3 |
+| Applications and inspections follow the existing Construction Code Act process; no new deadline | set by the bill, not modeled | unknown | § 6303, p3 l7 |
+| Attached, interior and detached ADUs allowed; the model prices detached only | set by the bill, modeled in part | raises | § 6304, p3 l12 |
+| Municipality may not require an ADU larger than 200 sq ft | set by the bill, not modeled | raises | § 6305(1), p3 l22 |
+| Size cap may not be below 50% of the house or 850 sq ft, whichever is less, or a whole basement or attic floor; the model's 600 sq ft ADU fits where the house is at least 1,200 sq ft | set by the bill, modeled in part | lowers where houses are smaller | § 6305(2), p3 l25–26 |
+| Height limit at least 25 ft or the house's height | set by the bill, not modeled | raises | § 6305(3), p3 l30 |
+| Building or impervious cover allowance at least 200 sq ft | set by the bill, not modeled | raises | § 6305(4), p4 l3–4 |
+| Stormwater standards no stricter than for the house | set by the bill, not modeled | raises | § 6305(5), p4 l6 |
+| Side and rear setbacks at most 4 ft; none for conversions | set by the bill, not modeled | raises | § 6305(6), p4 l13 |
+| Design rules no stricter than for the house | set by the bill, not modeled | raises | § 6305(7), p4 l19 |
+| No required passageway beyond building or fire code | set by the bill, not modeled | raises | § 6305(8), p4 l23 |
+| No fix of a nonconforming lot required; no sprinklers unless the house needs them | set by the bill, not modeled | raises | § 6305(9), p4 l27 |
+| No owner-occupancy requirement | set by the bill and modeled | — | § 6305(10), p5 l2 |
+| No family-relationship requirement | set by the bill and modeled | — | § 6305(11), p5 l5 |
+| ADU may be rented separately | set by the bill and modeled | — | § 6305(12), p5 l9 |
+| Municipality may bar separate sale | left to municipalities (current local rules held) | unknown | § 6305(12), p5 l10 |
+| No added parking; lost garage spaces need not be replaced | set by the bill and modeled | — | § 6305(13), p5 l12 |
+| Municipality may bar rentals under 30 days | left to municipalities (current local rules held) | unknown | § 6305(14), p5 l20 |
+| ADU does not count against density limits | set by the bill and modeled | — | § 6306, p5 l26 |
+| Effective 60 days after enactment | set by the bill, not modeled | lowers (under one model year) | Section 2, p5 l30 |
+| Approval deadline, review-fee limits, utility connection fees | not addressed by the bill | unknown | — |
+
+### SB 1346 (accessory dwelling units, PN 1747)
+
+The run is the same ADU benchmark as HB 2186 (see the note on reach below).
+
+| Provision | Status | Direction | Citation |
+| --- | --- | --- | --- |
+| At least one ADU per single-family detached home (more may be allowed) | set by the bill and modeled | — | § 603.2(a), p3 l24 |
+| ADU is a use by right where single-family detached homes are permitted | set by the bill and modeled | — | § 603(m), p3 l15 |
+| Applies to single-family detached lots | set by the bill and modeled | — | § 107(a), p2 l7 |
+| Reaches municipalities under the Planning Code, which excludes Philadelphia and Pittsburgh | set by the bill, not modeled at `edc5a09` [pending: phase4/bills] | lowers | Title of Act 247, p1 l2 |
+| Municipalities without zoning may regulate through subdivision ordinances | set by the bill, not modeled | unknown | § 503(4.2), p2 l30 |
+| Deed restrictions, covenants and community rules still apply | set by the bill, not modeled | lowers | § 603(m), p3 l17 |
+| Ministerial approval, no hearing | set by the bill, not modeled | unknown | § 603.2(b), p3 l27 |
+| Decision within 14 days or deemed approved | set by the bill, not modeled | unknown | § 603.2(b), p4 l12 |
+| Review fees limited to cost; no permit renewals | set by the bill, not modeled | raises | § 603.2(b), p4 l13 |
+| A denial must list defects and how to fix them | set by the bill, not modeled | unknown | § 603.2(c), p4 l18 |
+| Attached, interior and detached ADUs allowed; the model prices detached only | set by the bill, modeled in part | raises | § 603.2(d), p4 l22 |
+| Municipality may not require an ADU larger than 150 sq ft | set by the bill, not modeled | raises | § 603.2(e), p4 l28 |
+| Size cap may not be below 50% of the house or 1,250 sq ft, whichever is less | set by the bill, modeled in part | lowers where houses are under 1,200 sq ft | § 603.2(f), p5 l2 |
+| Height limit at least 25 ft or the house's height | set by the bill, not modeled | raises | § 603.2(g), p5 l5 |
+| Side and rear setbacks at most 4 ft; none for conversions | set by the bill, not modeled | raises | § 603.2(h), p5 l12 |
+| No required passageway beyond building or fire code | set by the bill, not modeled | raises | § 603.2(i), p5 l16 |
+| No fix of a nonconforming lot required; no sprinklers unless the house needs them | set by the bill, not modeled | raises | § 603.2(j), p5 l21 |
+| No new-use utility connection fees or separate connection | set by the bill, not modeled | raises | § 603.2(k), p5 l27 |
+| No owner-occupancy requirement | set by the bill and modeled | — | § 603.2(l), p6 l5 |
+| ADU may be rented separately | set by the bill and modeled | — | § 603.2(m), p6 l8 |
+| ADU may not be sold separately (statewide) | set by the bill, not modeled | unknown | § 603.2(m), p6 l9 |
+| No added parking; lost garage spaces need not be replaced | set by the bill and modeled | — | § 603.2(n), p6 l12 |
+| ADU does not count against density limits | set by the bill and modeled | — | § 603.2(o), p6 l20 |
+| Effective 60 days after enactment | set by the bill, not modeled | lowers (under one model year) | Section 5, p6 l24 |
+| Cover allowance, stormwater and design parity, family-relationship rules, short-term rentals | not addressed by the bill | unknown | — |
+
+### HB 2185 (duplexes to quadplexes, PN 2841)
+
+The run is the missing-middle benchmark capped at four homes per building.
+
+| Provision | Status | Direction | Citation |
+| --- | --- | --- | --- |
+| Duplexes, triplexes and quadplexes are a use by right | set by the bill and modeled | — | § 602(a), p3 l2 |
+| Applies to every lot where a house is permitted by right; the model counts lots in single-family-only zones | set by the bill, modeled in part | raises | § 602(a), p3 l3 |
+| Largest type is a quadplex (four homes) | set by the bill and modeled | — | § 601, p2 l18 |
+| Smallest type is a duplex (two homes) | set by the bill and modeled | — | § 601, p2 l10 |
+| Rules objective and no stricter than for houses | set by the bill and modeled | — | § 602(a), p3 l6 |
+| County or regional planning agency may require infrastructure improvements on a municipality's petition | left to municipalities (current local rules held) | lowers | § 602(b), p3 l16–17 |
+| Municipality may require proof of water, sewer, stormwater, road and emergency capacity | left to municipalities (current local rules held) | lowers | § 602(c), p3 l23 |
+| Duplexes only in places of 5,000+ residents or districts over 300 per sq mi | set by the bill, not modeled | lowers | § 602(d)(1), p3 l29 |
+| Triplexes only from 10,000 residents or 400 per sq mi | set by the bill, not modeled | lowers | § 602(d)(2), p4 l6 |
+| Quadplexes only from 20,000 residents or 500 per sq mi | set by the bill, not modeled | lowers | § 602(d)(3), p4 l13 |
+| Rules may not stop a home from having at least 500 sq ft | set by the bill, not modeled | unknown | § 603(a)(5), p5 l6 |
+| No owner-occupancy requirement | set by the bill and modeled | — | § 603(a)(6), p5 l8 |
+| No minimum parking for 2–4 home buildings | set by the bill, not modeled at `edc5a09` [pending: phase4/bills] | raises | § 603(a)(7), p5 l10 |
+| Permitting no stricter than for a similar house | set by the bill, not modeled | raises | § 603(b), p5 l13 |
+| Reasonable accommodation required | set by the bill, not modeled | unknown | § 603(c), p5 l17 |
+| Administrative approval, no board appearance | set by the bill, not modeled | unknown | § 603(d), p5 l26 |
+| Decision within 60 days or deemed approved | set by the bill, not modeled | unknown | § 603(e), p6 l10 |
+| No park land or park fees, no traffic study, limits on other impact fees | set by the bill, not modeled | raises | § 603(f), p6 l16 |
+| General sewer, water, building, stormwater and historic rules still apply | set by the bill and modeled | — | § 603(g), p6 l30 |
+| Reaches all cities, boroughs, incorporated towns and townships | set by the bill and modeled | — | § 601, p2 l16 |
+| Effective 180 days after enactment | set by the bill, not modeled | lowers (up to half a year of uptake) | Section 2, p7 l3 |
+| Height limit (the bill sets none; the model's 3-story limit is not used by the run) | not addressed by the bill | unknown | — |
+
+### HB 2155 (parking minimums, PN 2789)
+
+The run is the parking benchmark, unchanged.
+
+| Provision | Status | Direction | Citation |
+| --- | --- | --- | --- |
+| No county or municipality may require a minimum number of parking spaces | set by the bill and modeled | — | § 511, p2 l9 |
+| Applies to every development and use; the model counts multi-home buildings only | set by the bill, modeled in part | raises | § 511, p2 l13 |
+| Accessible spaces required by the ADA still apply | set by the bill, not modeled | lowers (slight) | § 511, p2 l5 |
+| Reaches all counties and municipalities | set by the bill and modeled | — | § 511, p2 l6 |
+| Effective one year after enactment | set by the bill, not modeled | lowers (the response is already phased in over 1–3 years) | Section 4, p2 l14 |
+
+None of the four bills has a municipal opt-out, exemption or sunset clause; the bill reader searched each full text for those words.
+
+### SB 1346: which places it reaches
+
+SB 1346 amends the Pennsylvania Municipalities Planning Code. It is presented here as **excluding Philadelphia and Pittsburgh**, following the standard reading that the Planning Code does not govern cities of the first and second class. One caveat: the Planning Code's definition of "municipality" also lists home rule municipalities, and both cities have home rule charters. The reading is being confirmed. This caveat and the Planning Code text it rests on are being added on branch phase4/bills and are not yet in commit `edc5a09`. At commit `edc5a09` the run still counts ADUs in both cities, so it overstates SB 1346; a setting that removes them is being added on branch phase4/bills. [pending: phase4/bills]
+
+### HB 2186 and SB 1346: how they differ
+
+In the bill definitions, the only difference the model can act on is **reach**: SB 1346 leaves out Philadelphia (all of Philadelphia County) and Pittsburgh (part of Allegheny County), and HB 2186 does not (bills/definitions/adu_hb2186_vs_sb1346.json). At commit `edc5a09` even that difference is not yet applied, so the two runs are identical; the setting that removes the two cities is being added. [pending: phase4/bills] The bills also differ in ways the model does not capture:
+
+| Provision | HB 2186 | SB 1346 | Effect on SB 1346 relative to HB 2186, if modeled |
+| --- | --- | --- | --- |
+| Lots covered | any lot where a residential building is permitted | single-family detached lots | lowers |
+| ADUs per lot | one | at least one; more may be allowed | raises (slight) |
+| Approval | existing process, no new deadline | ministerial, 14-day deadline, written denial reasons | unknown |
+| Review fees | not addressed | limited to cost | raises |
+| Utility connection fees | not addressed | no new-use fees or separate connection | raises |
+| Smallest size a municipality may demand | 200 sq ft | 150 sq ft | raises (slight) |
+| Size-cap floor | 50% of house or 850 sq ft | 50% of house or 1,250 sq ft | raises (slight) |
+| Separate sale | municipality may bar | barred statewide | unknown |
+| Cover allowance, stormwater and design parity | set | not addressed | lowers |
+| Family-relationship rule | barred | not addressed | lowers |
+| Short-term rentals | municipality may bar under 30 days | not addressed | unknown |
+| Municipalities without zoning | by-right rule applies only where there is zoning | may regulate by subdivision ordinance | unknown |
 
 # Sensitivity Notes
 
@@ -34,4 +232,20 @@ Replace every [bracketed prompt] with your content. Keep it concise; clarity bea
 
 # Intended Users and Appropriate Use Cases
 
-[Who should use this tool, and for what decisions? Just as important: for what decisions should it NOT be used?]
+Glassbox is built for legislative staff, state housing agencies and analysts who need to compare housing reforms before a vote or a rule change, and who want to see where each number comes from.
+
+**Questions the tool is built to answer**
+
+1. *Roughly how many more homes might be permitted over five years* if a reform passed, compared with current rules, statewide and by county, with a range.
+2. *Which reforms, or which provisions within a bill, move the estimate most*, and which assumptions those differences depend on.
+3. *What a bill changes and what the model run leaves out*, clause by clause, with the bill text each reading rests on (the tables under Limitations).
+
+**Uses the tool must not be put to**
+
+1. **Counting votes or scoring legislators.** District figures are county and place estimates shared out by population (D-081). They say nothing about a member's position or record.
+2. **Single-number fiscal or budget scoring.** The tool does not estimate revenue, fees forgone or infrastructure costs, and its results are ranges, not point values.
+3. **Places, reform types or conditions outside the tested range.** The method has been checked on very few past reforms. Results for a reform type with no back-test (transit-oriented density, structural limit 14), for very small places, or under conditions unlike recent years have less support than their ranges suggest.
+
+**How to read the ranges**
+
+Ranges are 80% ranges: about 1 in 5 real outcomes should fall outside them. Baseline ranges are set from the tool's own errors on past years; on held-out years, 77% of county outcomes fell inside (E-036). The track record for reforms is small: two past reforms have been run end to end, and both were used during tuning, so neither is an independent test (validation/calibration_card.json). In both, the outcome fell inside the 80% range. For the California 2017 ADU laws the middle estimate was about 1.7 times too low; for Minneapolis's three-home and parking rules (2020–2021) it was about 1.4 times too high. Fresh cases, chosen without looking at their outcomes, have not yet been scored (D-078). [pending: Stage E fresh cases]
