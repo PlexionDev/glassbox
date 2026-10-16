@@ -30,7 +30,7 @@ def main() -> int:
         "lot_room": lots["lot_room"]["test"],
         "sibling_zoning": zoning["locked"],
         "fees": fees["locked"],
-        "adu_uptake": "scored by the Phase 3 retrocast on the D-051 hold-out (21 California counties, 2024–2025)",
+        "adu_uptake": "scored once on the D-082 test set (the 21 D-051 hold-out counties in 2020–2023 and every California county in 2024–2025; validation/locked_test_set.json adu_uptake_final_test)",
         "demand": "no observable truth yet (D-057)",
     }
     crossval.final(results)

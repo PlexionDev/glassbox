@@ -1645,6 +1645,36 @@
    "closed": "2026-10-16"
   },
   {
+   "id": "E-057",
+   "date": "2026-10-16",
+   "stage": "D (integrity)",
+   "title": "ADU hold-out exposure: redefine the final ADU uptake test set as never-read county-years and guard it in code (D-082); published-number consistency checks; fresh-case pass/fail rule and freeze binding (D-083)",
+   "hypothesis": "The California 2017 retrocast work (score, attribution.py, E-050, E-051's β sweep) read 2018–2019 HCD ADU counts for the 21 D-051 hold-out counties; no fit, sweep or attribution read their 2020–2023 rows or any county's 2024–2025 rows. A guard that refuses those county-years in every reader of ca_adu_county_year keeps the redefined test set unread until final scoring",
+   "role": "validation",
+   "change": "validation/locked_test_set.json gains an append-only adu_uptake_final_test entry (21 counties × 2020–2023 + all counties × 2024–2025; 2018–2019 of the 21 counties retired as exposed); pipeline.crossval guard (Python) and cli/adu-lock.ts guard (TypeScript) called by every reader of ca_adu_county_year (run.ts calibration, calibrate-sigma, adu-transfer, the retrocast outcome loader, the California attribution script); a static test that every reader calls a guard. Also: tests tying README / D-057 / D-061 / calibration-card / scorecard prose to their committed files, and the fresh-case rule and freeze check in pipeline/retrocast.py (no model value changes)",
+   "decisions": "D-082, D-083",
+   "expected": "the guard tests fail on synthetic violations (a hold-out county in 2020–2023, any county in 2024–2025, either reaching tuning code) and pass on the current code; make test passes; golden summaries identical in both modes (hashes may change only through the value-gap method text in run outputs)",
+   "rule": "keep if (1) every guard test raises on its synthetic violation, (2) the full test suite passes on the current code with the guards in place, and (3) golden headline summaries are unchanged in both modes (any hash change explained by method text only); otherwise reject and report",
+   "registered": "2026-10-16",
+   "before": {
+    "adu_test_set": "21 hold-out counties, all years + all counties 2024-2025 (D-051); 2018-2019 of the 21 already read (score, attribution.py, E-051 sweep)",
+    "guard": "county-name filter in run.ts only; no year-level lock; no test that readers use it",
+    "published_mismatches": "README/D-057 ADU factor 2.4x/7x vs file 1.67x/3.21x; scorecard retrocasts 0/0; card pending list held Spokane, missed Grand Rapids; value-gap method text described a median-income ceiling; D-061 PA counts 42/13/3 vs file 44/12/2",
+    "fresh_rule": "inside the 80% range and log error only; no freeze binding"
+   },
+   "after": {
+    "adu_test_set": "21 hold-out counties x 2020-2023 + all counties x 2024-2025 (locked_test_set.json adu_uptake_final_test); 2018-2019 retired as exposed",
+    "guard_tests": "8 Python (test_adu_lock.py: 4 synthetic violations raise, hold-out county in any year raises, current readers pass, static reader scan, lock keeps entry) + 2 TypeScript (adu-lock.test.ts); all pass on the current code",
+    "make_test": "223 passed, 7 skipped (Python); 110 passed (TypeScript); tsc clean",
+    "golden": "summaries identical in both modes (changed: {} for 3 fixture and 7 live states); hashes moved only through the value-gap method text (verified: with the old text and the guards in place every state matches); accepted under E-057",
+    "sigma_calibration": "regenerated: unchanged (typical 0.513, p90 1.167)",
+    "fresh_rule": "D-083 rule in fresh_cases.json; freeze binding, proper scores and fresh prereg keys in pipeline/retrocast.py with tests (temporary repo)"
+   },
+   "decision": "keep",
+   "closed": "2026-10-16",
+   "note": "All three parts of the rule hold. No model value changed; the ADU final test set was not scored. Exposure of the hold-out counties' 2018-2019 rows is disclosed in D-082; fresh-case exposure tables and the Grand Rapids deviation note (53313ab) are in fresh_cases.json (D-083)."
+  },
+  {
    "id": "E-059",
    "date": "2026-10-16",
    "stage": "D",

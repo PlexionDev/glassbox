@@ -8,11 +8,15 @@ Usage:  uv run python validation/retrocasts/ca_adu_2017/attribution.py   (needs 
 
 import json
 import math
+import sys
 from pathlib import Path
 
 import polars as pl
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
+from pipeline.crossval import assert_adu_final_untouched  # noqa: E402
+
 HERE = Path(__file__).parent
 pre = json.loads((HERE / "prereg.json").read_text())
 run = json.loads((ROOT / "outputs/retrocasts/ca_adu_2017/run_06.json").read_text())
@@ -23,7 +27,8 @@ types = {}
 for (g,), df in t.with_columns(d=pl.col("housing_units") / pl.col("land_sqmi")).sort("d").group_by("geoid", maintain_order=True):
     types[g] = "urban" if df.filter(df["housing_units"].cum_sum() >= df["housing_units"].sum() / 2)["d"][0] >= 750 else "not urban"
 acs = pl.read_parquet(ROOT / "data/asof/ca_adu_2017/acs5_housing.parquet").select("geoid", "units_1_detached", "median_value_usd")
-hcd = pl.read_parquet(ROOT / "data/processed/ca_adu_county_year.parquet")
+hcd = pl.read_parquet(ROOT / "data/processed/ca_adu_county_year.parquet").filter(pl.col("year").is_between(2018, 2019))
+assert_adu_final_untouched(hcd, "California 2017 attribution")  # D-082: only the scored years, never the ADU final test set
 act = hcd.filter(pl.col("year").is_between(2018, 2019)).group_by("county_name").agg(a=pl.col("adu_permits").sum(), years=pl.len())
 p50 = pre["forecast_80pct"]["p50"]
 df = (model.join(act, left_on="name", right_on="county_name", how="left").join(acs, on="geoid")

@@ -18,6 +18,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { asyncBufferFromFile, parquetReadObjects } from "hyparquet";
+import { assertAduTuningRows } from "./adu-lock.ts";
 import { parse as parseYaml } from "yaml";
 import { aduPrototype, medianHomeDensity, param, proForma, type AssumptionFile } from "../model/index.ts";
 
@@ -95,8 +96,8 @@ async function main(): Promise<void> {
   ).pPencil;
 
   // California per-type levels (tuning counties, 2022–2023), as in the scenario.
-  const ca = (await read<{ county_name: string; year: number; adu_permits: unknown }>("ca_adu_county_year", ["county_name", "year", "adu_permits"]))
-    .filter((r) => [2022, 2023].includes(Number(r.year)) && sigmaCal.split.tuning_counties.includes(r.county_name));
+  const ca = assertAduTuningRows((await read<{ county_name: string; year: number; adu_permits: unknown }>("ca_adu_county_year", ["county_name", "year", "adu_permits"]))
+    .filter((r) => [2022, 2023].includes(Number(r.year)) && sigmaCal.split.tuning_counties.includes(r.county_name)), "adu-transfer California levels");
   const caRows = ca.flatMap((r) => { const k = byName("06", r.county_name), a = k ? acs.get(k.geoid) : undefined; return k && a?.units_1_detached && a.median_gross_rent_usd ? [{ r, k, a }] : []; });
   // E-018: value relative to the same county type (California tuning counties for the levels; the place's own state outside).
   const wMeanLog = (xs: { w: number; v: number | null | undefined }[]) => {

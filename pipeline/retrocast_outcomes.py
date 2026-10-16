@@ -27,6 +27,8 @@ def ca_adu_permits(case: dict) -> dict:
     _gate(case)
     y0, y1 = case["outcome"]["years"]
     df = pl.read_parquet(ROOT / "data/processed/ca_adu_county_year.parquet").filter(pl.col("year").is_between(y0, y1))
+    from pipeline.crossval import assert_adu_final_untouched
+    assert_adu_final_untouched(df, f"retrocast outcome {case['id']}")  # D-082: the ADU final test set stays unread
     if df["year"].n_unique() != y1 - y0 + 1:
         raise SystemExit(f"{case['id']}: HCD ADU counts missing for some of {y0}–{y1}")
     reporting = {int(y): int(n) for y, n in df.filter(pl.col("adu_permits").is_not_null()).group_by("year").len().iter_rows()}

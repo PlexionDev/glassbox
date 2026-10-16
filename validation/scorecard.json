@@ -334,10 +334,23 @@
    "area": "Retrocasts",
    "metric": "Actual inside the 80% range (cases)",
    "target": "most cases; direction right in all",
-   "value": "0/0",
+   "value": "2/2",
    "status": "reported",
-   "source": "validation/retrocasts/",
-   "detail": null
+   "source": "validation/calibration_card.json",
+   "detail": [
+    {
+     "case": "ca_adu_2017",
+     "label": "design-informed retrocast (tuning, in-sample)",
+     "inside_80pct": true,
+     "log_error": 0.538
+    },
+    {
+     "case": "mpls_2040_2019",
+     "label": "design-informed retrocast (tuning, in-sample)",
+     "inside_80pct": true,
+     "log_error": -0.35
+    }
+   ]
   },
   {
    "area": "Placebos",
