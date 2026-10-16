@@ -25,13 +25,22 @@
  *         optionally --early-permits (BPS county files 1990–1999, as built by pipeline/retrocast.py early_permits)
  *         so origins 2010–2013 have full 15-year fit windows.
  * Output: validation/baseline_backtest.json (default), or --out.
- * Usage:  node cli/baseline-backtest.ts [--draws 1000] [--origins 2014,2016,2018,2019] [--exclude-sealed]
+ * Usage:  node cli/baseline-backtest.ts --out <file> [--draws 1000] [--origins 2014,2016,2018,2019] [--exclude-sealed]
  *           [--early-permits <parquet>] [--calibrate-from validation/<file>.json [--calibrate-origins a,b] [--loo]]
+ *         E-058 commands (EP = data/asof/ca_adu_2017/permits_county_annual.parquet, O = 2010,2011,2012,2013,2014,2016,2018,2019):
+ *           calibration input  --origins O --early-permits EP --exclude-sealed --rows yes   (writes validation/baseline_backtest.json)
+ *           benchmark table    --origins O --early-permits EP --exclude-sealed --calibrate-from validation/baseline_backtest.json --loo
+ *                              --rows no --out validation/baseline_benchmarks.json
+ *           E-036 re-run       --origins 2018,2019 --early-permits EP --exclude-sealed --calibrate-from validation/baseline_backtest.json
+ *                              --calibrate-origins 2014,2016 --rows no --out validation/baseline_backtest_calibrated.json
+ *         Changed in E-058: --independence defaults to range_independence in assumptions/baseline.yaml (was 0; it only
+ *         matters with --calibrate-from), and --calibrate-from must be a file under validation/.
  */
 
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { resolve, sep } from "node:path";
 import { parseArgs } from "node:util";
 import { asyncBufferFromFile, parquetReadObjects } from "hyparquet";
 import { parse as parseYaml } from "yaml";
@@ -74,6 +83,10 @@ const ORIGINS = values.origins!.split(",").map(Number);
 const H = 5;
 const DATA = values["data-dir"]!;
 const REPS = Number(values.bootstrap);
+// validation/baseline_backtest.json is the committed calibration input (E-058): only the E-058 command may rewrite it.
+if (values.out === "validation/baseline_backtest.json" && !(values["early-permits"] && values["exclude-sealed"] && values.rows === "yes")) {
+  throw new Error("validation/baseline_backtest.json is the committed calibration input; regenerate it only with the E-058 command (see the header) or pass --out");
+}
 
 /**
  * Sealed outcome years (docs/TUNING-PROGRAM.md §3 E; validation/retrocasts/fresh_cases.json): the counties holding
@@ -166,9 +179,11 @@ async function main(): Promise<void> {
   let calibration: Record<string, unknown> | null = null;
   if (values["calibrate-from"]) {
     const f = values["calibrate-from"];
-    if (!f.startsWith("validation/")) throw new Error(`--calibrate-from ${f}: the calibration input must be a committed file under validation/ (E-058)`);
+    if (!resolve(f).startsWith(resolve("validation") + sep)) throw new Error(`--calibrate-from ${f}: the calibration input must be a committed file under validation/ (E-058)`);
     const keep = values["calibrate-origins"] ? new Set(values["calibrate-origins"].split(",").map(Number)) : undefined;
-    calRows = (JSON.parse(readFileSync(f, "utf8")) as { rows: CalRow[] }).rows.filter((r) => !keep || keep.has(r.o));
+    const calFile = JSON.parse(readFileSync(f, "utf8")) as { rows?: CalRow[] };
+    if (!calFile.rows) throw new Error(`--calibrate-from ${f}: no per-county rows; regenerate it with the E-058 command (see the header)`);
+    calRows = calFile.rows.filter((r) => !keep || keep.has(r.o));
     const unchanged = committedUnchanged(f);
     if (!unchanged) console.error(`warning: ${f} is not committed unchanged; commit it so the output's SHA-256 names a reproducible input`);
     calibration = { file: f, sha256: sha256(f), committed_unchanged: unchanged, origins_in_pool: [...new Set(calRows.map((r) => r.o))].sort(), mode: values.loo ? "leave-one-origin-out (outcome windows not overlapping the scored origin)" : "all pool rows for every origin" };

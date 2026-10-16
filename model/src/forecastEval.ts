@@ -51,7 +51,7 @@ export function sortedQuantile(sorted: ArrayLike<number>, u: number): number {
   return sorted[lo]! + (sorted[hi]! - sorted[lo]!) * (pos - lo);
 }
 
-/** Errors sorted and centred on their median (lower median, as the production range file does): width only. */
+/** Errors sorted and centred on their median (element floor(n/2): the upper middle for even n, as production does): width only. */
 export function centredSorted(errors: number[]): Float64Array {
   const e = [...errors].sort((a, b) => a - b);
   const m = e[Math.floor(e.length / 2)]!;
