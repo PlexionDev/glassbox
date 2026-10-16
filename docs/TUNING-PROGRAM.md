@@ -150,10 +150,13 @@ Hard stop: Model Freeze must leave enough time for documents, deck, video and th
 - **2026-10-16 — ADU types (Paul, D-076).** Future ADU cases are scored on detached-only outcomes where the data allow; an all-types ADU variant (conversions, attached, junior ADUs) is added for real-bill scenarios and outcome comparisons. β widened to 0.8 / 1.2 / 2.5 (E-052).
 - **2026-10-16 — Spokane relabelled a tuning case (Paul, D-077).** Its post-reform outcome had already been cited in a production assumption. Exposure audit run before any further pre-registration; a replacement fresh case is chosen from law text only.
 - **2026-10-16 — fresh cases from the frozen model; one sealing exception (Paul, D-078).** Raleigh and Grand Rapids are pre-registered from the frozen model in Stage E. Minneapolis is scored now for Stage D through a reviewed in-memory loader that keeps only its own rows from region files that also hold Grand Rapids's sealed years.
-- **2026-10-16 — proposed Model Freeze: Friday 2026-11-13 (Paul to confirm), with the remaining scope that fits.** Done so far: Stages A–B, the retrocast harness, effect estimation, California 2017 and Minneapolis 2040 retrocasts. Remaining, in order (Phase 3's done-when lists six end-to-end retrocasts, so the gate keeps all six; scope is cut elsewhere):
-  - *Oct 19–23 — Stage D:* city-forecast skew (combined median vs component medians); missing middle's rate sensitivity (E-048); urban redevelopment exposure; county baseline bias; releases 65–74.
-  - *Oct 26–30 — Stage C:* Houston minimum lot size (needs the lot-size scenario, reused for Pittsburgh); Portland RIP (labelled tuning: Multnomah is the missing-middle reference).
-  - *Nov 2–6 — Stage C:* Austin HOME (phases 1–2) and New Hampshire 2017 ADUs (directional); Stage D re-tune on what the cases show; Stage F reduced to one test (County Business Patterns establishment signals, one-SE rule; dropped if no out-of-sample gain).
-  - *Nov 9–13 — Stages E and G:* Raleigh and Grand Rapids pre-registered from the freeze candidate and pushed (scored after the freeze); locked county test set scored once; calibration card; freeze tag and frozen run IDs.
-  - *Cut to after the freeze or roadmap:* speed tuning beyond today's targets, the Pittsburgh live tracker, Montana reserve cases, a fuller market-signals layer.
+- **2026-10-16 — Model Freeze is set by done-when criteria, not calendar dates (Paul).** No week-by-week schedule. Model Freeze happens as soon as all of these hold:
+  1. Stage D's open items are closed: the city-forecast skew (E-055, diagnosed), missing middle's rate sensitivity (E-048), urban redevelopment exposure, county baseline bias, and golden results re-checked since E-054.
+  2. E-056 (city 2–4 unit range errors binned by volume) is decided.
+  3. The remaining tuning cases are scored: Houston minimum lot size, Portland RIP, Austin HOME and New Hampshire 2017 ADUs.
+  4. The one County Business Patterns test (Stage F) is run under the one-SE rule.
+  5. Golden tests are re-run on the freeze candidate.
+  6. Raleigh and Grand Rapids are pre-registered from the freeze candidate and pushed.
+  7. The locked county test set is scored once.
 
+  The only fixed date is the **2026-12-15 submission**. Enough runway must be left before it for the documents, deck, video and release audit, and Paul is warned as soon as that runway is at risk. Done so far: Stages A–B, the retrocast harness, effect estimation, and the California 2017 and Minneapolis 2040 retrocasts. Cut until after the freeze or moved to the roadmap: speed tuning beyond today's targets, the Pittsburgh live tracker, the Montana reserve cases, and a fuller market-signals layer.
