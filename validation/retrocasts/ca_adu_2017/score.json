@@ -1,0 +1,23 @@
+{
+ "case_id": "ca_adu_2017",
+ "label": "tuning",
+ "actual": 21618,
+ "outcome_notes": {
+  "counties_reporting_by_year": {
+   "2018": 51,
+   "2019": 48
+  },
+  "of_counties": 58,
+  "table_sha256": "598486c0ec6ad0eebc3a5c1909c17482d403a0be7e8a1564e9ab7507b6b00874"
+ },
+ "forecast_80pct": {
+  "p10": 6848,
+  "p50": 12618,
+  "p90": 22442
+ },
+ "inside_80pct": true,
+ "log_error": 0.5384,
+ "prereg_commit": "d669f5dd87a13ac42212c2f6ae2ce80a749df92d 2026-10-16T12:55:56-04:00",
+ "prereg_on_remote": "origin/phase3/cross-validation",
+ "scored_at": "2026-10-16T16:56:04+00:00"
+}
