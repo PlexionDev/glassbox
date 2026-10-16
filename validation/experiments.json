@@ -1524,6 +1524,20 @@
    },
    "note": "Variant added beside the benchmark with 14 sourced, ranged assumptions (UC Berkeley CCI 2021 owner survey; EIA RECS 2020; eligible shares are judgment and, after the calibration fix, act only through lot depletion and the uptake cap). Reviewed independently: calibration consistent in California, existing results unchanged, no unlicensed data. The all-types total (benchmark + other types) counts the other types about twice until the detached benchmark is refitted on detached permits only; pre-registering it is blocked in pipeline.retrocast until Paul decides. Hazard multipliers and the out-of-state transfer factor are reused from the benchmark (stated in the method). Golden accepted under E-053.",
    "closed": "2026-10-16"
+  },
+  {
+   "id": "E-054",
+   "date": "2026-10-16",
+   "stage": "D re-tune",
+   "title": "Refit the detached ADU benchmark on detached permits only (Paul, D-076)",
+   "hypothesis": "The benchmark's uptake level is fitted on all-type California ADU permits, so it overstates detached uptake and benchmark + other types counts the other types about twice; fitting it on the detached share removes the double count",
+   "role": "tuning",
+   "change": "new assumption adu_detached_share_ca (UC Berkeley CCI 2021 owner survey, Figure 4: detached new construction 53% of new California ADUs; ranged); the benchmark's calibration numerator becomes California ADU permits × that share; never applied in as-of retrocast runs (post-2017 evidence), where the share stays 1 unless a case's overlay gives a pre-cutoff value",
+   "decisions": "D-076",
+   "expected": "every state's ADU benchmark falls by roughly the share (about 0.5×), slightly less through lot depletion and the uptake cap; the other-types variant is unchanged; benchmark + other types ≈ all-type permits in California; non-ADU results unchanged",
+   "rule": "keep if only ADU results change and the California all-types total lands near HCD's all-type level; report the measured effect per golden state and for PA and NH; accept golden under E-054; then unblock the all-types total",
+   "registered": "2026-10-16",
+   "decision": "pending"
   }
  ]
 }
