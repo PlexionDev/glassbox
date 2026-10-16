@@ -41,6 +41,7 @@ import datetime as dt
 import json
 import math
 import subprocess
+import textwrap
 import sys
 from pathlib import Path
 
@@ -335,7 +336,10 @@ def svg_event_study(title: str, att: dict[int, float], placebo: dict[int, list[f
     """Event study over the full fitted window: ATT by year with the middle 90% of placebo estimates; y-axis ticks, a
     labelled zero line, the base years and any gap year marked; caption and footer lines below the plot."""
     years_all = sorted(set(att) | set(base) | set(gap_years))
-    vals = list(att.values()) + [v for vs in placebo.values() for v in vs]
+    bands = {y: (p[len(p) // 20], p[(19 * len(p)) // 20]) for y, p in ((y, sorted(v)) for y, v in placebo.items()) if len(p) >= 10}
+    vals = list(att.values()) + [v for ab in bands.values() for v in ab]
+    caption = [w for line in caption for w in textwrap.wrap(line, 112)]
+    footer = [w for line in footer for w in textwrap.wrap(line, 122)]
     lo, hi = min(vals + [0.0]), max(vals + [0.0])
     step = _nice_step(hi - lo)
     lo, hi = math.floor(lo / step) * step, math.ceil(hi / step) * step
@@ -365,7 +369,7 @@ def svg_event_study(title: str, att: dict[int, float], placebo: dict[int, list[f
         parts.append(f'<text x="{L - 6}" y="{yy + 4:.1f}" text-anchor="end">{round(v, 6):g}</text>')
     parts.append(f'<text x="14" y="{TOP + PH / 2:.1f}" transform="rotate(-90 14 {TOP + PH / 2:.1f})" text-anchor="middle">ATT, log(1 + permits)</text>')
     parts.append(f'<line x1="{L}" y1="{Y(0):.1f}" x2="{W - R}" y2="{Y(0):.1f}" stroke="#555"/>')
-    parts.append(f'<text x="{W - R - 2}" y="{Y(0) - 4:.1f}" text-anchor="end" fill="#555">0 = same change as donors</text>')
+    parts.append(f'<text x="{X(base[len(base) // 2]):.1f}" y="{Y(0) - 4:.1f}" text-anchor="middle" fill="#333" font-size="10">0 = donors</text>')
     rx = X(ref) - bw / 2
     parts.append(f'<line x1="{rx:.1f}" y1="{TOP}" x2="{rx:.1f}" y2="{TOP + PH}" stroke="#888" stroke-dasharray="4 3"/>')
     parts.append(f'<text x="{rx + 3:.1f}" y="{TOP + PH - 4}" fill="#555">reform</text>')
@@ -373,9 +377,8 @@ def svg_event_study(title: str, att: dict[int, float], placebo: dict[int, list[f
     for y in years_all:
         if (y - x0) % every == 0:
             parts.append(f'<text x="{X(y):.1f}" y="{TOP + PH + 15}" text-anchor="middle">{y}</text>')
-        p = sorted(placebo.get(y, []))
-        if len(p) >= 10:
-            a, b = p[len(p) // 20], p[(19 * len(p)) // 20]
+        if y in bands:
+            a, b = bands[y]
             parts.append(f'<rect x="{X(y) - 4:.1f}" y="{Y(b):.1f}" width="8" height="{max(1, Y(a) - Y(b)):.1f}" fill="#cfcfcf"/>')
         if y in att:
             parts.append(f'<circle cx="{X(y):.1f}" cy="{Y(att[y]):.1f}" r="3.5" fill="#1f4e79"/>')
@@ -403,7 +406,7 @@ def _caption(v: dict, placebo_att: dict[int, list[float]], g: dict) -> list[str]
     d = v["did"]
     n_pl = max((len(x) for x in placebo_att.values()), default=0)
     failed = "; ".join(f"{k}: {', '.join(c[:1] for c in f) or 'none'}" for k, f in g["failed_conditions"].items())
-    return [f"Dots: ATT on log(1 + permits), every fitted year shown; grey bars: middle 90% of {n_pl} placebo (donor) estimates per year.",
+    return [f"Dots: ATT on log(1 + permits), every fitted year shown; solid line at 0 = the same change as the donors; grey bars: middle 90% of {n_pl} placebo (donor) estimates per year.",
             f"Pre-period spread (years {d['pre_trend_years'][0]}–{d['pre_trend_years'][1]} outside the base): max |ATT| {d['max_abs_pre_trend']:.2f}, "
             f"SD {d['pre_trend_sd']:.2f}; smallest scored post ATT {d['min_abs_post_att']:.2f}.",
             f"D-084 gate: {g['label']} (failed conditions by variant — {failed})."]
