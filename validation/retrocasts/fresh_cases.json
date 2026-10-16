@@ -44,6 +44,18 @@
     "the 2021–2022 bundle (missing middle, parking, frequent-transit option) must be mapped to the model's scenarios in the case file"
    ],
    "status": "scored fresh case; not pre-registered; outcomes unopened"
+  },
+  {
+   "id": "grand_rapids_housing_now_2018",
+   "reform": "Grand Rapids, MI — Housing NOW! zoning amendments (ADU changes 2018; small-lot and attached-unit changes December 2018; two-family on corner lots possibly 2019) — pieces, ordinance numbers and effective dates to be verified from the City Clerk's official records before the case is defined",
+   "geography": "City of Grand Rapids (place 2634000; Kent County 26081 only)",
+   "tests": "city-level missing middle and ADUs (fresh city, fresh state)",
+   "chosen": "2026-10-16, by Paul, from law text only, replacing Spokane (D-077)",
+   "disclosures": [
+    "The law-text research agent reported that its web search results showed snippets of Grand Rapids housing-unit charts (and Durham outcome statements); it ignored them and recorded none, and nothing was read here.",
+    "The Midwest BPS place file for 2018 (holding Grand Rapids's 2018 row) was downloaded on 2026-10-16 for the Minneapolis refit, before Grand Rapids was chosen; the row was not read, and Grand Rapids is not in the Minneapolis back-test pool (checked)."
+   ],
+   "status": "scored fresh case; not pre-registered; outcomes sealed"
   }
  ],
  "considered_not_chosen": {
@@ -135,6 +147,12 @@
    "geoid": "3755000",
    "first_sealed_year": 2021,
    "why": "BPS South-region place files from 2021 on hold Raleigh's post-reform permits (TC-5-20 took effect August 2021)"
+  },
+  {
+   "case_id": "grand_rapids_housing_now_2018",
+   "geoid": "2634000",
+   "first_sealed_year": 2018,
+   "why": "BPS Midwest-region place files from 2018 on hold Grand Rapids's permits after its 2018 ADU changes"
   }
  ],
  "relabelled_tuning": [
@@ -146,6 +164,5 @@
    "as_of": "set at pre-registration from the ordinance's effective date (official text)",
    "status": "relabelled a TUNING case by Paul (2026-10-16): its post-reform middle-housing share of permits (2020–2025) was read on 2026-10-14 and cited in production mm_ramp_years before it was chosen; it stays sealed until its own pre-registration, but no longer counts toward the fresh-case score"
   }
- ],
- "needs_decision": "Stage E needs a second scored fresh case to replace Spokane (candidates from law text only: Durham NC Expanding Housing Choices 2019; Grand Rapids MI Housing NOW! 2018–19); exposure audit 2026-10-16 found no prior reference to Raleigh's, Durham's or Grand Rapids's outcomes."
+ ]
 }

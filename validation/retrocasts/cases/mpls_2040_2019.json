@@ -1,6 +1,8 @@
 {
  "id": "mpls_2040_2019",
  "label": "tuning",
+ "disclosure": "GENERAL-KNOWLEDGE DISCLOSURE: the refit's judgment values (uptake-rate mode, penciling anchor, ramp, single-family-only share) were set by people who may know the widely reported Minneapolis 2040 results and Portland's later observed rate. The Minneapolis outcome data themselves have not been looked at. The case is labelled tuning, not fresh.",
+ "headline_score": "log error ln((actual+1)/(median+1)) is the headline score for this case; 'inside the 80% range' is reported but the range is very wide (other cities' back-tests), so it is easy to hit and says little.",
  "label_reason": "Stage C case: its outcomes have not been looked at, but like every Stage C case it feeds Stage D afterwards (Paul, 2026-10-16).",
  "reform": "Minneapolis: up to three homes on lots in the R1, R1A, R2 and R2B districts (Ordinance 2019-048, file 2019-00217, adopted 2019-11-08, effective 2020-01-01), with off-street parking minimums removed citywide (Ordinance 2021-023, file 2020-00704, effective 2021-05-22) — scored together as one bundle",
  "reform_date": "2019-11-08",

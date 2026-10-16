@@ -332,7 +332,9 @@ def place_2_4_refit(case: dict, data: Path, origins: list[int], dest: Path) -> N
     # 1990–1999 files too, so origins have full 15-year fit windows (all before the cutoff).
     early, _ = _fetch(f"bps_place_{case['id']}", [(f"https://www2.census.gov/econ/bps/Place/{region[0]}%20Region/{region[1]}{y}a.txt", f"{region[1]}{y}a.txt") for y in range(1990, 2000)])
     rows = [r for y in range(1990, last + 1) for r in bp._rows(raw / f"{region[1]}{y}a.txt")]
-    own = {r["state_fips"] + r["bps_id"] for r in rows if r["state_fips"] + r["fips_place"] == case["place"]["geoid"]}
+    # The case's own city and every sealed city stay out of the pool (their later years are outcomes).
+    exclude = {case["place"]["geoid"]} | {x["geoid"] for x in sealed_places() if x.get("geoid")}
+    own = {r["state_fips"] + r["bps_id"] for r in rows if r["state_fips"] + r["fips_place"] in exclude}
     df = (pl.DataFrame([{"geoid": r["state_fips"] + r["bps_id"], "state_fips": r["state_fips"], "county_name": r["place_name"], "year": r["year"],
                          "units_total": r["units_2"] + r["units_34"]} for r in rows])
           .group_by("geoid", "state_fips", "year").agg(pl.col("county_name").first(), pl.col("units_total").sum())
@@ -482,6 +484,8 @@ def prereg(case_id: str) -> None:
                       "forecast_80pct": extract(drun, case["forecast"]),
                       "report_also": {k: extract(drun, f) for k, f in zip(also, case.get("report_also", []))}}
     result = {
+        **({"disclosure": case["disclosure"]} if case.get("disclosure") else {}),
+        **({"headline_score": case["headline_score"]} if case.get("headline_score") else {}),
         "case_id": case_id, "label": case["label"], "reform": case["reform"], "reform_date": case["reform_date"], "as_of_date": case["as_of_date"],
         "forecast_quantity": case["forecast"], "forecast_years": run["forecast_years"], "forecast_80pct": extract(run, case["forecast"]),
         "reported_not_scored": also, "scoring_rule": case["scoring_rule"], "run_id": run["run_id"],
