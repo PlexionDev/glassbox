@@ -1643,6 +1643,20 @@
    },
    "note": "Rejected under the pre-registered rule; the pooled set stays (D-072). Hide-one-city over 32 Midwest cities (Minneapolis refit pool, sealed cities out; tercile cuts 11.3 / 54.0 units a year): the low-volume tercile's coverage falls to 0.47 because its errors are too heavy-tailed to estimate from about 40 rows, and the overall interval score worsens. Only the high-volume tercile improves, a post-hoc subset that does not meet the rule and is not adopted. Finding recorded: even the pooled set under-covers low-volume cities (0.63), so their ranges are too narrow, not too wide. Shared origins (2008–2013) make every coverage figure here somewhat optimistic. Independent review: reject is sound. Minneapolis stays tuning.",
    "closed": "2026-10-16"
+  },
+  {
+   "id": "E-059",
+   "date": "2026-10-16",
+   "stage": "D",
+   "title": "Written 'inconclusive' gate for Stage C effect estimation, re-run on both scored cases",
+   "hypothesis": "The D-080 effect estimates claim more than they show (DiD pre-trends fail, the Minneapolis synthetic control fits poorly, the California synthetic control rests on three donors and its in-time placebo is larger than the treated ratio, a failed placebo was scored 0, base years sit inside the anticipation window). Under a written gate with thresholds fixed in D-084 before the re-run, neither scored case qualifies as an 'estimated effect'.",
+   "role": "validation",
+   "change": "pipeline/effect_estimation.py: gate() labelling each case 'estimated effect' or 'inconclusive — no attribution'; leave-one-donor-out for every donor with weight > 0.001 (synthetic control) and every donor state (California DiD) or donor city (Minneapolis DiD); placebo p-values restricted by pre-fit; failed placebos dropped and counted, never scored 0; Frank–Wolfe duality-gap convergence report; base-year sensitivity (California DiD base 2013–15 vs 2014–16 and synthetic-control fit ending 2015 vs 2016; Minneapolis DiD base 2015–17 vs 2016–18 and fit ending 2017 vs 2018); count-scale (ratio-of-pooled-counts, the two-period Poisson DiD) robustness line for Minneapolis; event-study SVGs redrawn.",
+   "decisions": "D-084",
+   "expected": "Both cases labelled 'inconclusive — no attribution'. California fails (b) (max |pre ATT| 0.31 vs 0.5 × min post ATT ≈ 0.05) and (c); Minneapolis fails (a) (pre-RMSPE index ≈ 0.24), (b) and (c). Effects move by a material share across base choices. Disclosed: the thresholds are set after the D-080 numbers were public in the repo; they are chosen on general grounds (below), not to reach a label, and apply unchanged to Raleigh and Grand Rapids.",
+   "rule": "Gate (D-084), evaluated on BOTH the stated base/fit-window variants; 'estimated effect' only if every condition holds in both, else 'inconclusive — no attribution' (never 'zero effect', never 'consistent with the model'). (a) synthetic control converged (Frank–Wolfe duality gap ≤ 1e-6) and pre-RMSPE on the index scale ≤ 0.10; (b) DiD: every post ATT over the scored years has the same sign and max |pre-trend ATT| over all pre-reform years outside the base ≤ 0.5 × min |post ATT| over the scored years; (c) rank p ≤ 0.10 for the synthetic control (post/pre RMSPE ratio; placebos with pre-RMSPE ≤ 2× the treated unit's) AND for the DiD (its placebo statistic; placebos with pre-trend RMS ≤ 2× the treated unit's), each with at least 9 eligible placebos so that p can reach 0.10; (d) the scored-years effect keeps its sign when each positive-weight donor (weight > 0.001) is dropped from the synthetic control and each donor (state for California, city for Minneapolis) from the DiD. The code change is kept if its tests show a synthetic poor-fit case labelled 'inconclusive' and a clean synthetic case passing, and both cases re-run; otherwise reject and report.",
+   "registered": "2026-10-16",
+   "decision": "pending"
   }
  ]
 }
