@@ -1,0 +1,36 @@
+{
+ "id": "grand_rapids_housing_now_2018",
+ "label": "fresh",
+ "disclosure": "FRESH CASE, DISCLOSURES: (1) the law-text research agent reported that its search results showed snippets of Grand Rapids housing-unit charts; it ignored them and recorded none. (2) The Clerk-records agent saw a dollar-and-unit figure on the city's Housing NOW! page while extracting links; it excluded it. (3) The 2018 Midwest BPS place file (holding Grand Rapids's 2018 row) was downloaded for the Minneapolis refit before Grand Rapids was chosen; the row was not read, and Grand Rapids is in neither back-test pool. (4) The national county permit table (data/processed) holds Kent County's later years, processed in bulk and never read for this case. (5) Judgment values (uptake-rate mode, penciling anchor, single-family-only share) were set by people who know Portland's later observed rate and the Minneapolis debate; nothing about Grand Rapids's results is known to them.",
+ "headline_score": "log error ln((actual+1)/(median+1)); 'inside the 80% range' is reported but the city range (other Midwest cities' back-tests) is very wide.",
+ "label_reason": "Stage E fresh case replacing Spokane (D-077): chosen 2026-10-16 from law text only; outcomes sealed until this pre-registration is committed and pushed.",
+ "reform": "Grand Rapids, MI Housing NOW! zoning ordinances, scored as one bundle: 2018-69 (adopted 2018-12-18: minimum dwelling width 14 ft; 20,000 sq ft multi-family lot minimum removed in LDR and MDR; up to four attached single-family units in a row in LDR near certain zones; ADUs on any lot meeting the district minimum, up to 40% of the house), 2019-09 (2019-03-26: corner-lot single-family homes may convert to two-family), 2019-10 (2019-03-26: affordable-housing density bonus), 2019-11 (2019-03-26: ADUs by administrative Qualified Review). Verified from the City Clerk's City Commission minutes; publication and effective dates not found.",
+ "reform_date": "2018-12-18",
+ "as_of_date": "2018-12-17",
+ "state": "26",
+ "place": {
+  "geoid": "2634000",
+  "county": "26081",
+  "name": "Grand Rapids city",
+  "single_county": true,
+  "structure": "2-4"
+ },
+ "horizon_start_year": 2019,
+ "pins": {
+  "middle_max_units": 4
+ },
+ "forecast": {
+  "geography": "place",
+  "measure": "with_reform_2_4"
+ },
+ "outcome": {
+  "loader": "pipeline.retrocast_outcomes:place_units_2_4",
+  "years": [
+   2019,
+   2023
+  ],
+  "source": "Census BPS annual place files (Midwest region), downloaded only after pre-registration"
+ },
+ "scoring_rule": "Scored quantity: units in 2–4 unit buildings permitted in the City of Grand Rapids, 2019–2023 (Census BPS annual place files), against the pre-registered with-reform forecast. Headline: log error; also reported: inside the 80% range. WHAT THE MEASURE CAN SEE: of the bundle's channels, only new 2–4 unit buildings are visible — mainly the removal of the 20,000 sq ft lot minimum and newly built two-family homes. It cannot see ADUs (BPS does not separate them, and no openly licensed city permit data identify them — metadata check, 2026-10-16), corner-lot conversions of existing houses to two-family (BPS excludes units created in existing structures), or attached single-family rows (BPS counts them as 1-unit, mixed with detached houses). The case is therefore low-power for those parts of the reform: a result says nothing about ADUs, conversions or rowhouses. Known before scoring: (1) the first ordinance was adopted 2018-12-18 and the others 2019-03-26; publication and effective dates were not found, and the as-of date precedes all of them; (2) 2020–2021 pandemic disruption is a noise source; (3) the city's 2–4 unit range comes from other Midwest cities' back-tests, so it is wide and the log error is the more informative score; (4) missing middle's pro forma assumes required parking and fees use the benchmark's Pennsylvania-based figures; (5) the single-family-only share is a wide judgment (no pre-cutoff figure); (6) the uptake rate and anchor rest on Portland's 2018 projection (an upper anchor) and judgment.",
+ "scenario_mapping": "Missing-middle benchmark capped at 4 homes per lot plus the parking benchmark's uplift on 2–4 unit buildings (the corner-lot ordinance set two-family parking at 1.5 spaces per home; the model's parking change is a general one). City figures as in the Minneapolis case: the city's own BPS 2–4 unit series as baseline; missing middle's gross new-building units, less those built anyway, × the city's share of Kent County's single-family detached homes; parking's county uplift ratio on the city's 2–4 unit baseline."
+}
