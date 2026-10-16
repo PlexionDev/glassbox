@@ -164,11 +164,15 @@ def build() -> dict:
 
     # --- Transfer
     if transfer:
-        ratios = {f"{place} {cls}": v["ratio_observed_over_estimated"]
+        # The scenario applies the transfer factor outside California, so observed ÷ modeled includes it (central value).
+        import yaml
+        scen = yaml.safe_load((ROOT / "assumptions/scenarios.yaml").read_text())["parameters"]
+        factor = next(x["value"] for x in scen if x["id"] == "adu_transfer_factor_outside_ca")
+        ratios = {f"{place} {cls} ({v['place_years']} place-years)": round(v["ratio_observed_over_estimated"] / factor, 2)
                   for place in ("oregon_2021_2023", "new_hampshire_2020_2022")
                   for cls, v in transfer[place].items() if v.get("ratio_observed_over_estimated") is not None}
         inside = sum(0.5 <= r <= 2.0 for r in ratios.values())
-        add("Transfer", "ADU out-of-state ratio (observed ÷ modeled) within 0.5–2.0", "most cases, exceptions stated",
+        add("Transfer", f"ADU out-of-state ratio (observed ÷ modeled, with the {factor} transfer factor) within 0.5–2.0", "most cases, exceptions stated",
             f"{inside}/{len(ratios)}", "meets" if inside > len(ratios) / 2 else "misses", "validation/adu_transfer.json", ratios)
 
     # --- Internal consistency, napkin checks, speed (from the state runs)

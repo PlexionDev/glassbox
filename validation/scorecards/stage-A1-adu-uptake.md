@@ -1,0 +1,32 @@
+# Model scorecard — stage-A1-adu-uptake
+
+Generated 2026-10-15T23:57:35 by `make scorecard`. State runs: 42 37fce9bd2237, 33 daf7005b91bd. Targets are aims, not promises (docs/TUNING-PROGRAM.md §2); every metric is listed, measured or not.
+
+| Area | Metric | Target | Value | Status | Source |
+|---|---|---|---|---|---|
+| Range honesty | Eligible lots: held-out counties inside their 80% range | 70–90% | 0.777 | meets | validation/eligible_lots_validation.json |
+| Range honesty | Lot room: held-out counties inside their 80% range | 70–90% | 0.774 | meets | validation/eligible_lots_validation.json |
+| Range honesty | Releases, owners 65–74 → 75–84: fresh-state counties inside the model range (FL, OH, MN, AZ) | 70–90% | 0.514 | misses | validation/release_validation_states.json |
+| Range honesty | Releases, owners 75+ → 85+: fresh-state counties inside the model range (FL, OH, MN, AZ) | 70–90% | 0.996 | misses | validation/release_validation_states.json |
+| Range honesty | Baseline: held-out years inside the 80% range (back-test) | 70–90% | — | not yet measured | Stage A item 5 (baseline back-test) |
+| Range honesty | ADU uptake: held-out counties inside the 80% range | 70–90% | — | not yet measured | Stage A item 1 (uptake ranges per county) |
+| Bias | Eligible lots: median signed log error by county type | within ±10% every type | 0.057 | meets | validation/eligible_lots_validation.json |
+| Bias | ADU uptake (California, hide-one-county): median signed log error by county type | within ±10% every type | 0.43 | misses | validation/sigma_calibration.json |
+| Bias | Baseline: median signed error by county type (back-test) | within ±10% every type | — | not yet measured | Stage A item 5 (baseline back-test) |
+| Component accuracy | Eligible lots: typical (median absolute) hide-one-county error | ≤ 6% | 0.049 | meets | validation/eligible_lots_validation.json |
+| Component accuracy | Lot room: typical hide-one-county error (share points) | report with worst cases | 0.023 | reported | validation/eligible_lots_validation.json |
+| Component accuracy | Zoning share (borrowed from siblings): typical hide-one-state error (share points) | report with worst cases | 0.239 | reported | validation/zoning_validation.json |
+| Component accuracy | PA fees: typical hide-one-municipality error (USD per home) | report with worst cases | 1377 | reported | validation/fee_validation.json |
+| ADU uptake | Typical miss factor, hide-one-county (California tuning counties) | ≤ 1.8× (from ~2.4×) | 1.62 | meets | validation/sigma_calibration.json |
+| Retrocasts | Forecast vs actual reform effect, end to end | inside 80% range in most; direction right in all | — | not yet measured | Stage C (harness in progress, D-063) |
+| Placebos | Effect at fake dates / untreated places | near zero, inside noise | — | not yet measured | Stage C |
+| Transfer | ADU out-of-state ratio (observed ÷ modeled, with the 0.65 transfer factor) within 0.5–2.0 | most cases, exceptions stated | 3/6 | misses | validation/adu_transfer.json |
+| Napkin checks | Headlines within arithmetic bounds and past reform ranges | 100% pass | 2/2 states | meets | outputs/run_<fips>.json |
+| Internal consistency | Golden runs reproduce exactly (same seed = same result) | 100% pass | 10/10 | meets | validation/golden/status_<mode>.json |
+| Internal consistency | Invariants and Σ counties = state (draw level) | 100% pass | see `make test` | reported | tests/model (economic invariants, aggregation tests) |
+| Internal consistency | Σ districts = state | 100% pass | — | not yet measured | Phase 4 (district crosswalks) |
+| Speed | Full state run, command line (production draws incl. sensitivity panel) | browser state run ≤ 5 s; slider ≤ 300 ms | 1519.6 | misses | outputs/profile_<fips>.json |
+| Speed | Browser recompute per slider move | ≤ 300 ms (stretch ≤ 100 ms) | — | not yet measured | Phase 5 app (precomputed layers, §5) |
+| All-states health | Every scenario × every state runs with no impossible values | 51/51 | — | not yet measured | make all-states (to build; needs the speed work first) |
+
+Summary: 7 meets, 5 misses, 4 reported, 8 not yet measured.

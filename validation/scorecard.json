@@ -1,5 +1,5 @@
 {
- "generated": "2026-10-15T22:37:40",
+ "generated": "2026-10-15T23:57:35",
  "run_ids": {
   "42": "37fce9bd2237",
   "42_counties": 67,
@@ -163,24 +163,24 @@
    "area": "Bias",
    "metric": "ADU uptake (California, hide-one-county): median signed log error by county type",
    "target": "within ±10% every type",
-   "value": 0.959,
+   "value": 0.43,
    "status": "misses",
    "source": "validation/sigma_calibration.json",
    "detail": {
     "urban": {
-     "n": 3,
-     "median_signed_log": 0.573,
-     "factor": 1.77
+     "n": 17,
+     "median_signed_log": -0.268,
+     "factor": 0.76
     },
     "rural": {
-     "n": 22,
-     "median_signed_log": -0.959,
-     "factor": 0.38
+     "n": 10,
+     "median_signed_log": 0.43,
+     "factor": 1.54
     },
     "suburban": {
-     "n": 9,
-     "median_signed_log": -0.464,
-     "factor": 0.63
+     "n": 7,
+     "median_signed_log": 0.027,
+     "factor": 1.03
     }
    }
   },
@@ -295,12 +295,12 @@
    "area": "ADU uptake",
    "metric": "Typical miss factor, hide-one-county (California tuning counties)",
    "target": "≤ 1.8× (from ~2.4×)",
-   "value": 2.37,
-   "status": "misses",
+   "value": 1.62,
+   "status": "meets",
    "source": "validation/sigma_calibration.json",
    "detail": {
-    "typical_abs_log": 0.864,
-    "p90_factor": 7.18
+    "typical_abs_log": 0.482,
+    "p90_factor": 3.07
    }
   },
   {
@@ -323,17 +323,18 @@
   },
   {
    "area": "Transfer",
-   "metric": "ADU out-of-state ratio (observed ÷ modeled) within 0.5–2.0",
+   "metric": "ADU out-of-state ratio (observed ÷ modeled, with the 0.65 transfer factor) within 0.5–2.0",
    "target": "most cases, exceptions stated",
-   "value": "3/5",
-   "status": "meets",
+   "value": "3/6",
+   "status": "misses",
    "source": "validation/adu_transfer.json",
    "detail": {
-    "oregon_2021_2023 rural": 0.52,
-    "oregon_2021_2023 suburban": 0.28,
-    "oregon_2021_2023 urban": 0.26,
-    "new_hampshire_2020_2022 rural": 0.81,
-    "new_hampshire_2020_2022 suburban": 0.75
+    "oregon_2021_2023 rural (11 place-years)": 10.46,
+    "oregon_2021_2023 suburban (69 place-years)": 1.11,
+    "oregon_2021_2023 urban (82 place-years)": 0.43,
+    "new_hampshire_2020_2022 rural (4 place-years)": 7.94,
+    "new_hampshire_2020_2022 suburban (4 place-years)": 1.23,
+    "new_hampshire_2020_2022 urban (6 place-years)": 0.69
    }
   },
   {
