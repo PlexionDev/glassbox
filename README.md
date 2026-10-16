@@ -70,6 +70,7 @@ All dependencies are permissively licensed (checked by `make rules-check`, R2). 
 | `make data-live` (all national sources; FEMA flood zones and USGS seismic values dominate) | 2–3 h | ~3 GB |
 | `make data-flood-national` (optional) | ~70 min | ~1 GB |
 | Wildfire county figures from Forest Service rasters (optional, national) | 3–4 h | ~4 GB peak |
+| `make districts` (House and Senate districts, 50 states + DC, one state at a time; measured by `make districts-profile`, `validation/compute/districts_profile.json`) | ~75 s once raw files are present (~1.5 GB first download, time depends on the connection); peak memory 2.0 GB; `make districts-check` ~1.3 s, 0.3 GB | ~2.1 GB raw, ~0.4 GB outputs |
 
 Peak memory is under 4 GB except the optional wildfire raster step (~4 GB).
 

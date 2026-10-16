@@ -9,6 +9,8 @@ like other tests that need large local files).
 from __future__ import annotations
 
 import io
+import os
+import shutil
 import struct
 import zipfile
 from pathlib import Path
@@ -287,3 +289,26 @@ def test_full_build_matches_published_county_and_place_totals(target_type, geoid
         rows = x.filter(pl.col("chamber") == ch)
         assert rows["pop"].sum() == pop, (ch, geoid)
         assert rows["share_of_target"].sum() == pytest.approx(1.0, abs=1e-9)
+
+
+def test_state_listed_twice_is_built_once(built, tmp_path):
+    out, manifest = built
+    data = tmp_path / "data"
+    shutil.copytree(out.parent.parent / "raw", data / "raw")
+    again = b.build(data, [ST, ST], seats=SEATS)
+    assert again["states"] == manifest["states"]
+    assert [o["rows"] for o in again["outputs"]] == [o["rows"] for o in manifest["outputs"]]
+
+
+def test_unzipped_cache_follows_the_zip_checksum(tmp_path):
+    def write(code: str) -> None:
+        with zipfile.ZipFile(tmp_path / "sldl26.zip", "w") as z:
+            z.writestr("NationalSLDL26.txt", f"GEOID,STATEFP,SLDLST\n{ST}0010001001000,{ST},{code}\n")
+
+    write("001")
+    first = b.extract_bef(tmp_path / "sldl26.zip")
+    write("002")  # a refreshed download of exactly the same size
+    os.utime(tmp_path / "sldl26.zip", ns=(1, 1))
+    second = b.extract_bef(tmp_path / "sldl26.zip")
+    assert second != first and not first.exists()
+    assert second.read_text().strip().endswith(",002")

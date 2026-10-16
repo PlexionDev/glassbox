@@ -13,10 +13,11 @@
 #   make districts    state legislative districts (50 states + DC): TIGER 2026 boundaries, block assignment, crosswalks
 #                     -> data/processed/districts/ (~1.5 GB download, kept in data/raw/; D-081)
 #   make districts-check  all-states check of that build (counts, seats, population sums, shares)
+#   make districts-profile  peak memory and runtime of the full build and check -> validation/compute/districts_profile.json
 #   make purge-fema   delete every cached FEMA file and every table built from one (D-055)
 # No API keys are needed for any target.
 
-.PHONY: setup data data-live test app all rules-check validate final-accuracy clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity all-states districts districts-check
+.PHONY: setup data data-live test app all rules-check validate final-accuracy clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity all-states districts districts-check districts-profile
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -82,6 +83,9 @@ districts:
 
 districts-check:
 	uv run --frozen python -m districts.check
+
+districts-profile:
+	uv run --frozen python -m districts.profile
 
 all-states:
 	uv run --frozen python -m pipeline.all_states

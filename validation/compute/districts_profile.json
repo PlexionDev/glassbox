@@ -1,0 +1,22 @@
+{
+ "description": "Peak memory and runtime of the full all-states district build and check (README, computational requirements).",
+ "measured_at": "2026-10-16T22:45:41+00:00",
+ "machine": {
+  "system": "Darwin",
+  "release": "25.2.0",
+  "machine": "arm64",
+  "cpus": 10,
+  "python": "3.14.4"
+ },
+ "raw_files_present_check_seconds": 1.2,
+ "build": {
+  "command": "python -m districts.build --data-dir <data-dir>",
+  "wall_seconds": 74.9,
+  "peak_memory_gb": 2.02
+ },
+ "check": {
+  "command": "python -m districts.check --dir <data-dir>/processed/districts",
+  "wall_seconds": 1.3,
+  "peak_memory_gb": 0.31
+ }
+}

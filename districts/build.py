@@ -32,6 +32,7 @@ Source: U.S. Census Bureau (public domain, 17 U.S.C. 105). No API key; bulk file
 from __future__ import annotations
 
 import argparse
+import functools
 import gc
 import io
 import json
@@ -207,11 +208,23 @@ def _bef_select(chamber: str) -> list[pl.Expr]:
             pl.col(f"{chamber.upper()}ST").alias("district")]
 
 
+@functools.lru_cache(maxsize=8)
+def _zip_key(zip_path: Path, mtime_ns: int, size: int) -> str:
+    """Checksum prefix of a zip, hashed once per process per file version (mtime and size are part of the key)."""
+    return sha256_of(zip_path)[:16]
+
+
 def extract_bef(zip_path: Path) -> Path:
     """Unzip the national BEF text file next to the zip (once), so each state can be read with a filtered scan."""
     with zipfile.ZipFile(zip_path) as z:
         info = next(i for i in z.infolist() if i.filename.startswith("National"))
-        dest = zip_path.parent / f"{zip_path.stem}_{info.filename}"
+        # Keyed to the zip's checksum: a refreshed download (even one of the same size) never reuses a stale copy.
+        key = _zip_key(zip_path, zip_path.stat().st_mtime_ns, zip_path.stat().st_size)
+        dest = zip_path.parent / f"{zip_path.stem}_{key}_{info.filename}"
+        # Earlier copies: other checksums, and the unkeyed name used before the key was added.
+        for old in [*zip_path.parent.glob(f"{zip_path.stem}_*_{info.filename}"), zip_path.parent / f"{zip_path.stem}_{info.filename}"]:
+            if old != dest:
+                old.unlink(missing_ok=True)
         if not dest.exists() or dest.stat().st_size != info.file_size:
             tmp = dest.with_suffix(".part")
             with z.open(info) as src, tmp.open("wb") as out:
@@ -468,6 +481,7 @@ def build(data_dir: Path, fips: list[str], fetch_only: bool = False, refresh: bo
           seats: dict | None = None) -> dict:
     """One state at a time: each state's tables go to a part file and are freed before the next state; the
     parts (state order = sort order) are then streamed into the four combined tables."""
+    fips = sorted(set(fips))  # a state listed twice is built once
     sources = load_sources()
     raw_root, out_dir = data_dir / "raw", data_dir / "processed" / "districts"
     files = fetch(raw_root, sources, fips, refresh)
@@ -522,7 +536,7 @@ def main() -> int:
     ap.add_argument("--no-commit-manifest", action="store_true", help="do not update districts/manifest.json")
     args = ap.parse_args()
     by_usps = {v[0]: k for k, v in STATES.items()}
-    fips = sorted(by_usps[s.upper()] for s in args.states) if args.states else sorted(STATES)
+    fips = sorted({by_usps[s.upper()] for s in args.states}) if args.states else sorted(STATES)  # a state listed twice is built once
     manifest = build(args.data_dir, fips, args.fetch_only, args.refresh)
     if not args.fetch_only and not args.no_commit_manifest and len(fips) == len(STATES):
         COMMITTED_MANIFEST.write_text(json.dumps(manifest, indent=1) + "\n")
