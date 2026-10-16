@@ -225,19 +225,23 @@ def build(case_id: str) -> Path:
     record("tract_housing", gaz_status, "2010 Census tract housing units (Gazetteer)" + gaz_note, "census_tracts_2010", "2010 Gazetteer", recs)
     from adapters.national import census_counties_2010 as co
     raw, recs = _fetch("counties_2010", co.files({}))
-    co.clean(raw, {}).write_parquet(out / "county_housing_units.parquet", compression="snappy")
-    record("county_housing_units", gaz_status, "2010 Census county housing units and land area (Gazetteer): county type for range widths" + gaz_note,
-           "census_counties_2010", "2010 Gazetteer", recs)
+    years_by_geoid = dict(pl.read_parquet(out / "permits_county_annual.parquet").group_by("geoid").len().iter_rows())
+    co.cover(county_types_table(co.clean(raw, {}), acs, pl.read_parquet(out / "county_land_area.parquet")), years_by_geoid) \
+        .write_parquet(out / "county_housing_units.parquet", compression="snappy")
+    record("county_housing_units", gaz_status, "homes and land per county for range-width types: counties of the as-of ACS states use exactly the "
+           "as-of ACS homes and the land table a production run reads (same inputs, same types); other counties 2010 Census (Gazetteer)" + gaz_note,
+           "census_counties_2010", "as-of ACS + 2010 Gazetteer", recs)
 
     if case.get("place"):
         from adapters.national import census_bps_place as bp
         y = last_published_year(as_of, 6)
         geoid = case["place"]["geoid"]
         region = bp._region(geoid[:2])
-        for s in sealed_places():
-            if s["case_id"] != case_id and bp._region(s["geoid"][:2]) == region and y >= s["first_sealed_year"]:
+        for s in sealed_places():  # an entry seals one place ("geoid") or every place in a state ("state")
+            st = s.get("state") or s["geoid"][:2]
+            if s["case_id"] != case_id and bp._region(st) == region and y >= s["first_sealed_year"]:
                 raise SystemExit(f"{case_id}: BPS {region[0]} region place files for {s['first_sealed_year']}–{y} hold sealed outcome years "
-                                 f"of {s['case_id']} ({s['geoid']}); pre-register that case first")
+                                 f"of {s['case_id']} ({s.get('geoid') or 'state ' + st}); pre-register that case first")
         src = {"fetch": {"places": [geoid], "years": [2000, y]}}
         raw, recs = _fetch(f"bps_place_{case_id}", bp.files(src))  # per case: no shared cache of region files
         bp.clean(raw, src).write_parquet(out / "permits_place_annual.parquet", compression="snappy")
@@ -250,6 +254,16 @@ def build(case_id: str) -> Path:
     (out / "asof_manifest.json").write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + "\n")
     print(f"as-of build {out.relative_to(ROOT)}: {len(tables)} tables; not real time: " + "; ".join(f"{k} ({t['status']})" for k, t in tables.items() if t["status"] != "real_time"))
     return out
+
+
+def county_types_table(gaz2010: pl.DataFrame, acs: pl.DataFrame, land: pl.DataFrame) -> pl.DataFrame:
+    """Homes and land per county for range-width types. Where the as-of ACS has the county, its homes and the land
+    table a production run reads — so a run on this folder types those counties exactly as production code does on
+    the same inputs; elsewhere the 2010 Census counts (one national table, public in 2012)."""
+    own = (acs.filter(pl.col("summary_level") == "050" if "summary_level" in acs.columns else pl.col("geoid").str.len_chars() == 5)
+           .select("geoid", pl.col("housing_units").fill_null(0.0))
+           .join(land.select("geoid", "land_sqmi"), on="geoid", how="left").with_columns(pl.col("land_sqmi").fill_null(0.0), basis=pl.lit("as-of ACS county")))
+    return pl.concat([own.select(gaz2010.columns), gaz2010.filter(~pl.col("geoid").is_in(own["geoid"].to_list()))]).sort("geoid")
 
 
 def early_permits(current_geoids: set[str]) -> tuple[pl.DataFrame, list[dict], list[str]]:
@@ -276,12 +290,16 @@ def _overlay_ids(case_id: str) -> list[str]:
     return [q["id"] for q in o.get("parameters", [])]
 
 
-def refit(case_id: str) -> None:
-    case = load_case(case_id)
+def _check_overlay(case_id: str) -> None:
     baseline_ids = {q["id"] for q in yaml.safe_load((ROOT / "assumptions/baseline.yaml").read_text())["parameters"]}
     clash = sorted(set(_overlay_ids(case_id)) & baseline_ids)
     if clash:
         raise SystemExit(f"{case_id}: the overlay changes baseline settings {clash}; the refit back-test would not use them")
+
+
+def refit(case_id: str) -> None:
+    case = load_case(case_id)
+    _check_overlay(case_id)
     data = ASOF_ROOT / case_id
     man = json.loads((data / "asof_manifest.json").read_text())
     last = man["last_year"]["permits_county_annual"]
@@ -360,7 +378,7 @@ def prereg(case_id: str) -> None:
     dirty = _git("status", "--porcelain", "--", *PREREG_CLEAN)
     if dirty:
         raise SystemExit("commit code, assumption, validation and case changes before pre-registering:\n" + dirty)
-    _overlay_ids(case_id)  # version check
+    _check_overlay(case_id)  # version and baseline-settings checks, again after any edit since the refit
     data = ASOF_ROOT / case_id
     man = json.loads((data / "asof_manifest.json").read_text())
     run_dir = ROOT / "outputs/retrocasts" / case_id

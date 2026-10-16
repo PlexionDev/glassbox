@@ -179,3 +179,25 @@ def test_score_refuses_a_changed_case_file(tmp_path, monkeypatch):
     monkeypatch.setattr(R, "_git", lambda *a: "")
     with pytest.raises(SystemExit, match="case file changed"):
         R.score(cid)
+
+
+def test_every_permit_geography_gets_a_county_type():
+    import polars as pl
+    from adapters.national import census_counties_2010 as co
+    table = pl.DataFrame({"geoid": ["01001", "09110"], "housing_units": [22135.0, 5000.0], "land_sqmi": [594.4, 100.0], "basis": ["c", "r"]})
+    years = {"01001": 26, "09110": 26, "41000": 26, "02201": 15, "43001": 1}
+    out = co.cover(table, years)
+    assert set(out["geoid"]) == set(years)  # statewide row, renumbered Alaska area and a short territory row all covered
+    with pytest.raises(ValueError, match="no 2010 county type"):
+        co.cover(table, years | {"06999": 26})  # an ordinary county with a full history and no row is an error
+
+
+def test_county_types_table_uses_the_as_of_acs_where_it_exists():
+    import polars as pl
+    gaz = pl.DataFrame({"geoid": ["42003", "01001"], "housing_units": [583646.0, 22135.0], "land_sqmi": [730.1, 594.4], "basis": ["2010", "2010"]})
+    acs = pl.DataFrame({"geoid": ["42003", "42", "4261000"], "summary_level": ["050", "040", "160"], "housing_units": [589681.0, 5.6e6, 154509.0]})
+    land = pl.DataFrame({"geoid": ["42003"], "land_sqmi": [730.08]})
+    t = R.county_types_table(gaz, acs, land)
+    row = t.filter(pl.col("geoid") == "42003").row(0, named=True)
+    assert (row["housing_units"], row["land_sqmi"], row["basis"]) == (589681.0, 730.08, "as-of ACS county")
+    assert set(t["geoid"]) == {"42003", "01001"}  # states and places are not counties

@@ -64,6 +64,7 @@ import {
   type HazardPrototype,
   type AduCalibration,
   densityClass,
+  countyTypeLookup,
   medianHomeDensity,
   type ReferenceContext,
   type ValueGapCounty,
@@ -316,16 +317,14 @@ async function main(): Promise<void> {
   const rangeFile = existsSync(RANGE_ERRORS_PATH)
     ? (JSON.parse(readFileSync(RANGE_ERRORS_PATH, "utf8")) as { by_type: Record<string, { errors: number[] }> }).by_type : undefined;
   const rangeByType = new Map(Object.entries(rangeFile ?? {}).map(([k, v]) => [k, Float64Array.from(v.errors)]));
-  // As of a past date, county type comes from the same national 2010 table the refit back-test used (D-072).
-  const typeTable = asOf ? new Map((await read<{ geoid: string; housing_units: number; land_sqmi: number }>("county_housing_units", ["geoid", "housing_units", "land_sqmi"])).map((r) => [r.geoid, r])) : undefined;
-  const rangeErrors = rangeFile ? (g0: string) => {
-    const g = g0 === values.place ? values["place-county"]! : g0; // a place takes its county's type
-    const t = typeTable?.get(g);
-    if (typeTable && !t) throw new Error(`county ${g}: not in county_housing_units (as-of range type)`);
-    const hu = t ? t.housing_units : acs.get(g)?.housing_units ?? 0, l = t ? t.land_sqmi : landForRange.get(g) ?? 0;
-    const d = l > 0 ? hu / l : 0;
-    return rangeByType.get(d >= 750 ? "urban" : d >= 75 ? "suburban" : "rural");
-  } : undefined;
+  // County type for range widths (one rule, model/src/eligibility.ts countyTypeLookup). As of a past date: the as-of
+  // build's county_housing_units (as-of ACS counties with the same homes and land a production run reads; 2010
+  // Census counties elsewhere), the table the refit back-test used (D-072).
+  const countyType = asOf
+    ? countyTypeLookup((await read<{ geoid: string; housing_units: number; land_sqmi: number }>("county_housing_units", ["geoid", "housing_units", "land_sqmi"]))
+      .map((r) => ({ geoid: r.geoid, housingUnits: r.housing_units, landSqmi: r.land_sqmi })), true)
+    : countyTypeLookup([...new Set([...acs.keys(), ...landForRange.keys()])].map((g) => ({ geoid: g, housingUnits: acs.get(g)?.housing_units ?? 0, landSqmi: landForRange.get(g) ?? 0 })));
+  const rangeErrors = rangeFile ? (g0: string) => rangeByType.get(countyType(g0 === values.place ? values["place-county"]! : g0)) : undefined; // a place takes its county's type
   const runBase = (inp: BaselineInput, D: number, p: Draws, over: Over = {}) => {
     const fit = over.fit ?? fit0;
     const raw = runBaseline(inp, {

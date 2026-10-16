@@ -19,7 +19,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { asyncBufferFromFile, parquetReadObjects } from "hyparquet";
 import { parse as parseYaml } from "yaml";
-import { alignCounties, estimatePersistence, param, runBaseline, type AssumptionFile, type PermitRecord } from "../model/index.ts";
+import { alignCounties, countyTypeLookup, estimatePersistence, param, runBaseline, type AssumptionFile, type PermitRecord } from "../model/index.ts";
 
 const { values } = parseArgs({ options: {
   draws: { type: "string", default: "1000" },
@@ -57,23 +57,15 @@ async function main(): Promise<void> {
     "permits_county_annual", ["geoid", "state_fips", "county_name", "year", "units_total"]);
   const acs = new Map((await read<{ geoid: string; housing_units: number | null }>("acs5_housing", ["geoid", "housing_units"])).map((r) => [r.geoid, r.housing_units ?? 0]));
   const land = new Map((await read<{ geoid: string; land_sqmi: number }>("county_land_area", ["geoid", "land_sqmi"])).map((r) => [r.geoid, r.land_sqmi]));
-  // Retrocast refits (D-072): the as-of ACS covers only a few states, so county type comes from one national table of
-  // 2010 Census homes and land (county_housing_units); a county missing from it is an error, never "rural" by default.
+  // County type (one rule with run.ts: model/src/eligibility.ts countyTypeLookup). Retrocast refits (D-072): the as-of
+  // ACS covers only a few states, so the as-of build's county_housing_units gives every county its homes and land,
+  // and a county without a row is an error, never "rural" by default.
   const national = existsSync(`${DATA}/county_housing_units.parquet`)
-    ? new Map((await read<{ geoid: string; housing_units: number; land_sqmi: number }>("county_housing_units", ["geoid", "housing_units", "land_sqmi"])).map((r) => [r.geoid, r]))
+    ? (await read<{ geoid: string; housing_units: number; land_sqmi: number }>("county_housing_units", ["geoid", "housing_units", "land_sqmi"])).map((r) => ({ geoid: r.geoid, housingUnits: r.housing_units, landSqmi: r.land_sqmi }))
     : undefined;
-  const unclassified = new Set<string>();
-  const cls = (g: string) => {
-    let d: number;
-    if (national) {
-      const r = national.get(g);
-      // Known gaps, rural by construction: BPS statewide "county 000" rows (permits not assigned to a county) and Alaska
-      // census areas renumbered after 2010 (all far below suburban density). Anything else is an error.
-      if (!r) { if (!(g.endsWith("000") || g.startsWith("02"))) unclassified.add(g); return "rural"; }
-      d = r.housing_units / Math.max(1e-9, r.land_sqmi);
-    } else d = (acs.get(g) ?? 0) / Math.max(1e-9, land.get(g) ?? 0);
-    return d >= 750 ? "urban" : d >= 75 ? "suburban" : "rural";
-  };
+  const cls = national ? countyTypeLookup(national, true)
+    : countyTypeLookup([...new Set([...acs.keys(), ...land.keys()])].map((g) => ({ geoid: g, housingUnits: acs.get(g) ?? 0, landSqmi: land.get(g) ?? 0 })));
+
   // Range calibration (E-036): centred, sorted log errors by county type from the tuning-origin run.
   let rangeErrors: ((g: string) => Float64Array | undefined) | undefined;
   if (values["calibrate-from"]) {
@@ -139,7 +131,6 @@ async function main(): Promise<void> {
       coverage_80: +(rs.filter((r) => r.actual >= r.p10 && r.actual <= r.p90).length / rs.length).toFixed(3),
     };
   };
-  if (unclassified.size) throw new Error(`county type unknown (not in county_housing_units) for ${unclassified.size} scored counties: ${[...unclassified].slice(0, 20).join(", ")}`);
   const out = {
     description: "Baseline back-test: five-year county permit totals from origins 2014, 2016, 2018, 2019; model vs last-5-year average and 10-year linear trend (Stage A5)",
     draws: DRAWS,
