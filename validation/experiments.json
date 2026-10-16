@@ -958,6 +958,20 @@
    "rule": "keep if validation coverage lands in 70–90% (county and statewide); otherwise widen further and say so",
    "registered": "2026-10-16",
    "decision": "pending"
+  },
+  {
+   "id": "E-037",
+   "date": "2026-10-16",
+   "stage": "A2 σ",
+   "title": "σ grid extended to 2.0 (21% of bootstrap fits sit at the 1.2 ceiling)",
+   "hypothesis": "σ's stated range (0.35–1.2) stops where the search grid stops; with 21% of county-bootstrap fits at the ceiling the upper tail is censored, so the range understates uncertainty",
+   "role": "tuning",
+   "change": "SIGMA_GRID 0.10–1.20 → 0.10–2.00 in cli/calibrate-sigma.ts; re-derive the bootstrap 10th–90th percentiles",
+   "decisions": "D-051",
+   "expected": "point estimate unchanged (0.57); bootstrap 90th percentile above 1.2",
+   "rule": "widen yield_dispersion's maximum to the new bootstrap 90th percentile if it rises (honesty: never narrow); point estimate and mode unchanged unless the fit moves; re-run every dependent check (golden, transfer, cost check)",
+   "registered": "2026-10-16",
+   "decision": "pending"
   }
  ]
 }

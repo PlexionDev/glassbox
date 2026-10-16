@@ -1,6 +1,6 @@
-# Model scorecard — speed-pass
+# Model scorecard
 
-Generated 2026-10-16T08:53:35 by `make scorecard`. State runs: 42 37fce9bd2237, 33 daf7005b91bd. Targets are aims, not promises (docs/TUNING-PROGRAM.md §2); every metric is listed, measured or not.
+Generated 2026-10-16T09:38:47 by `make scorecard`. State runs: 42 1bae083a2ed2, 33 9ac98e8b4abf. Targets are aims, not promises (docs/TUNING-PROGRAM.md §2); every metric is listed, measured or not.
 
 | Area | Metric | Target | Value | Status | Source |
 |---|---|---|---|---|---|
@@ -8,11 +8,12 @@ Generated 2026-10-16T08:53:35 by `make scorecard`. State runs: 42 37fce9bd2237, 
 | Range honesty | Lot room: held-out counties inside their 80% range | 70–90% | 0.774 | meets | validation/eligible_lots_validation.json |
 | Range honesty | Releases, owners 65–74 → 75–84: fresh-state counties inside the model range (FL, OH, MN, AZ) | 70–90% | 0.514 | misses | validation/release_validation_states.json |
 | Range honesty | Releases, owners 75+ → 85+: fresh-state counties inside the model range (FL, OH, MN, AZ) | 70–90% | 0.996 | misses | validation/release_validation_states.json |
-| Range honesty | Baseline: held-out years inside the 80% range (back-test) | 70–90% | — | not yet measured | Stage A item 5 (baseline back-test) |
+| Range honesty | Baseline: actual five-year county permits inside the 80% range (back-test, 4 origins) | 70–90% | 0.542 | misses | validation/baseline_backtest.json |
 | Range honesty | ADU uptake: held-out counties inside the 80% range | 70–90% | — | not yet measured | Stage A item 1 (uptake ranges per county) |
 | Bias | Eligible lots: median signed log error by county type | within ±10% every type | 0.057 | meets | validation/eligible_lots_validation.json |
 | Bias | ADU uptake (California, hide-one-county): median signed log error by county type | within ±10% every type | 0.268 | misses | validation/sigma_calibration.json |
-| Bias | Baseline: median signed error by county type (back-test) | within ±10% every type | — | not yet measured | Stage A item 5 (baseline back-test) |
+| Bias | Baseline: median signed log error by county type (back-test; + = model too low) | within ±10% every type | 0.259 | misses | validation/baseline_backtest.json |
+| Component accuracy | Baseline vs last-5-year average: mean |log error|, five-year county totals (back-test) | model must beat it or say so | 0.549 vs 0.55 | reported | validation/baseline_backtest.json |
 | Component accuracy | Eligible lots: typical (median absolute) hide-one-county error | ≤ 6% | 0.049 | meets | validation/eligible_lots_validation.json |
 | Component accuracy | Lot room: typical hide-one-county error (share points) | report with worst cases | 0.023 | reported | validation/eligible_lots_validation.json |
 | Component accuracy | Zoning share (borrowed from siblings): typical hide-one-state error (share points) | report with worst cases | 0.239 | reported | validation/zoning_validation.json |
@@ -30,4 +31,4 @@ Generated 2026-10-16T08:53:35 by `make scorecard`. State runs: 42 37fce9bd2237, 
 | Speed | Slider recompute: one scenario after moving one assumption (live draws, caches warm) | ≤ 300 ms (stretch ≤ 100 ms) | 51 | meets | outputs/live/profile_<fips>.json |
 | All-states health | Every scenario × every state runs with no impossible values | 51/51 | — | not yet measured | make all-states (to build; needs the speed work first) |
 
-Summary: 11 meets, 3 misses, 4 reported, 7 not yet measured.
+Summary: 11 meets, 5 misses, 5 reported, 5 not yet measured.

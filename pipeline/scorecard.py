@@ -104,8 +104,14 @@ def build() -> dict:
             label = {"65_74_to_75_84": "owners 65–74 → 75–84", "75_plus_to_85_plus": "owners 75+ → 85+"}[name]
             add("Range honesty", f"Releases, {label}: fresh-state counties inside the model range (FL, OH, MN, AZ)",
                 "70–90%", v, status(v, 0.70, 0.90), "validation/release_validation_states.json", co["by_state"])
-    add("Range honesty", "Baseline: held-out years inside the 80% range (back-test)", "70–90%", None, "not yet measured",
-        "Stage A item 5 (baseline back-test)")
+    bt = _load(V / "baseline_backtest.json")
+    if bt:
+        c = bt["all"]["coverage_80"]
+        add("Range honesty", "Baseline: actual five-year county permits inside the 80% range (back-test, 4 origins)", "70–90%", c,
+            status(c, 0.70, 0.90), "validation/baseline_backtest.json",
+            {"by_type": {k: v["coverage_80"] for k, v in bt["by_type"].items()}, "statewide": bt["statewide"]["coverage_80"]})
+    else:
+        add("Range honesty", "Baseline: held-out years inside the 80% range (back-test)", "70–90%", None, "not yet measured", "cli/baseline-backtest.ts")
     add("Range honesty", "ADU uptake: held-out counties inside the 80% range", "70–90%", None, "not yet measured",
         "Stage A item 1 (uptake ranges per county)")
 
@@ -121,8 +127,16 @@ def build() -> dict:
         add("Bias", "ADU uptake (California, hide-one-county): median signed log error by county type", "within ±10% every type",
             round(worst, 3), status(worst, None, math.log(1.1)), "validation/sigma_calibration.json",
             {k: {"n": x["n"], "median_signed_log": x["median_log_error"], "factor": round(math.exp(x["median_log_error"]), 2)} for k, x in b.items()})
-    add("Bias", "Baseline: median signed error by county type (back-test)", "within ±10% every type", None, "not yet measured",
-        "Stage A item 5 (baseline back-test)")
+    if bt:
+        worst = max(abs(v["bias_median_signed"]["model"]) for v in bt["by_type"].values())
+        add("Bias", "Baseline: median signed log error by county type (back-test; + = model too low)", "within ±10% every type", round(worst, 3),
+            status(worst, None, math.log(1.1)), "validation/baseline_backtest.json",
+            {k: v["bias_median_signed"]["model"] for k, v in bt["by_type"].items()})
+        m, a5 = bt["all"]["mean_abs_log_error"]["model"], bt["all"]["mean_abs_log_error"]["avg5"]
+        add("Component accuracy", "Baseline vs last-5-year average: mean absolute log error, five-year county totals (back-test)", "model must beat it or say so",
+            f"{m} vs {a5}", "meets" if bt["all"]["model_vs_avg5_mean_abs_improvement"] > bt["all"]["se_state_clustered"] else "reported",
+            "validation/baseline_backtest.json", {"improvement": bt["all"]["model_vs_avg5_mean_abs_improvement"], "se": bt["all"]["se_state_clustered"],
+                                                 "statewide_median_error": bt["statewide"]["median_abs_log_error"]})
 
     # --- Component accuracy
     if lots:

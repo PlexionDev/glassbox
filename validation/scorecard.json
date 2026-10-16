@@ -1,9 +1,9 @@
 {
- "generated": "2026-10-16T08:53:35",
+ "generated": "2026-10-16T09:38:47",
  "run_ids": {
-  "42": "37fce9bd2237",
+  "42": "1bae083a2ed2",
   "42_counties": 67,
-  "33": "daf7005b91bd",
+  "33": "9ac98e8b4abf",
   "33_counties": 10
  },
  "rows": [
@@ -121,12 +121,19 @@
   },
   {
    "area": "Range honesty",
-   "metric": "Baseline: held-out years inside the 80% range (back-test)",
+   "metric": "Baseline: actual five-year county permits inside the 80% range (back-test, 4 origins)",
    "target": "70–90%",
-   "value": null,
-   "status": "not yet measured",
-   "source": "Stage A item 5 (baseline back-test)",
-   "detail": null
+   "value": 0.542,
+   "status": "misses",
+   "source": "validation/baseline_backtest.json",
+   "detail": {
+    "by_type": {
+     "rural": 0.521,
+     "suburban": 0.618,
+     "urban": 0.682
+    },
+    "statewide": 0.56
+   }
   },
   {
    "area": "Range honesty",
@@ -181,12 +188,32 @@
   },
   {
    "area": "Bias",
-   "metric": "Baseline: median signed error by county type (back-test)",
+   "metric": "Baseline: median signed log error by county type (back-test; + = model too low)",
    "target": "within ±10% every type",
-   "value": null,
-   "status": "not yet measured",
-   "source": "Stage A item 5 (baseline back-test)",
-   "detail": null
+   "value": 0.259,
+   "status": "misses",
+   "source": "validation/baseline_backtest.json",
+   "detail": {
+    "rural": 0.259,
+    "suburban": 0.247,
+    "urban": 0.178
+   }
+  },
+  {
+   "area": "Component accuracy",
+   "metric": "Baseline vs last-5-year average: mean |log error|, five-year county totals (back-test)",
+   "target": "model must beat it or say so",
+   "value": "0.549 vs 0.55",
+   "status": "reported",
+   "source": "validation/baseline_backtest.json",
+   "detail": {
+    "improvement": 0.0029,
+    "se": 0.0038,
+    "statewide_median_error": {
+     "model": 0.203,
+     "avg5": 0.25
+    }
+   }
   },
   {
    "area": "Component accuracy",
