@@ -1,0 +1,114 @@
+/**
+ * Baseline back-test (docs/TUNING-PROGRAM.md Stage A5): does the baseline beat simple benchmarks out of sample?
+ *
+ * What:   For forecast origins 2014, 2016, 2018 and 2019, fits the baseline to each state's county permit history
+ *         ending at the origin (same settings as a run: fit window, start level, damping, shock cap, persistence
+ *         estimated from the state's counties), forecasts the next five years of permits per county, and compares
+ *         with what was permitted. Benchmarks: (a) the last 5-year average × 5; (b) a 10-year linear trend
+ *         extrapolated (floored at 0). Interest-rate conditions are held neutral (the conditions layer is not
+ *         tested here). Errors are log((actual + 1) ÷ (estimate + 1)) on five-year county totals.
+ * Why:    The baseline must beat naive benchmarks out of sample or we say so (program §3 A5); its 80% ranges
+ *         should contain the actual five-year total 70–90% of the time, and its bias by county type should
+ *         be within ±10%.
+ * Inputs: data/processed/{permits_county_annual, acs5_housing, county_land_area}.parquet; assumptions/baseline.yaml.
+ * Output: validation/baseline_backtest.json
+ * Usage:  node cli/baseline-backtest.ts [--draws 1000]
+ */
+
+import { readFileSync, writeFileSync } from "node:fs";
+import { parseArgs } from "node:util";
+import { asyncBufferFromFile, parquetReadObjects } from "hyparquet";
+import { parse as parseYaml } from "yaml";
+import { alignCounties, estimatePersistence, param, runBaseline, type AssumptionFile, type PermitRecord } from "../model/index.ts";
+
+const { values } = parseArgs({ options: { draws: { type: "string", default: "1000" } } });
+const DRAWS = Number(values.draws);
+const ORIGINS = [2014, 2016, 2018, 2019];
+const H = 5;
+const DATA = "data/processed";
+
+async function read<T>(table: string, columns: string[]): Promise<T[]> {
+  return (await parquetReadObjects({ file: await asyncBufferFromFile(`${DATA}/${table}.parquet`), columns })) as unknown as T[];
+}
+const num = (x: unknown) => (x == null ? null : Number(x));
+const med = (xs: number[]) => { const s = [...xs].sort((a, b) => a - b); return s.length ? s[Math.floor(s.length / 2)]! : NaN; };
+
+async function main(): Promise<void> {
+  const base = parseYaml(readFileSync("assumptions/baseline.yaml", "utf8")) as AssumptionFile;
+  const v = (id: string) => param(base, id).value;
+  const damping = param(base, "trend_damping");
+  const hw = v("mean_reversion_halfwidth");
+  const permits = await read<{ geoid: string; state_fips: string; county_name: string; year: number; units_total: unknown }>(
+    "permits_county_annual", ["geoid", "state_fips", "county_name", "year", "units_total"]);
+  const acs = new Map((await read<{ geoid: string; housing_units: number | null }>("acs5_housing", ["geoid", "housing_units"])).map((r) => [r.geoid, r.housing_units ?? 0]));
+  const land = new Map((await read<{ geoid: string; land_sqmi: number }>("county_land_area", ["geoid", "land_sqmi"])).map((r) => [r.geoid, r.land_sqmi]));
+  const cls = (g: string) => { const d = (acs.get(g) ?? 0) / Math.max(1e-9, land.get(g) ?? 0); return d >= 750 ? "urban" : d >= 75 ? "suburban" : "rural"; };
+  const actual = new Map<string, number>();
+  for (const r of permits) actual.set(`${r.geoid}|${r.year}`, num(r.units_total) ?? NaN);
+
+  type Row = { origin: number; geoid: string; state: string; type: string; actual: number; model: number; p10: number; p90: number; avg5: number; trend10: number };
+  const rows: Row[] = [];
+  const stateRows: { origin: number; state: string; actual: number; model: number; p10: number; p90: number; avg5: number }[] = [];
+  for (const origin of ORIGINS) {
+    for (const [st, recs] of Map.groupBy(permits.filter((r) => Number(r.year) <= origin), (r) => r.state_fips)) {
+      const records: PermitRecord[] = recs.map((r) => ({ geoid: r.geoid, name: r.county_name, year: Number(r.year), units: num(r.units_total) }));
+      const { input } = alignCounties(records, v("fit_window_years"));
+      if (input.counties.length < 2 || input.years.at(-1) !== origin) continue;
+      const rho = estimatePersistence(input, v("fit_window_years")).rho;
+      const res = runBaseline(input, {
+        horizonYears: H, firstReportYear: origin + 1, fitWindowYears: v("fit_window_years"), startLevelYears: v("start_level_years"),
+        trendDamping: { value: damping.value, distribution: damping.distribution }, shockCapLog: v("shock_cap_log"),
+        persistence: hw > 0 ? { value: rho, distribution: { type: "uniform", min: Math.max(0, rho - hw), max: Math.min(1, rho + hw) } } : { value: rho, distribution: { type: "fixed" } },
+        draws: DRAWS, seed: v("seed"),
+      });
+      let sa = 0, sm = 0, s5 = 0;
+      for (const [i, c] of res.counties.entries()) {
+        const fut = Array.from({ length: H }, (_, k) => actual.get(`${c.geoid}|${origin + 1 + k}`) ?? NaN);
+        if (fut.some((x) => !Number.isFinite(x))) continue;
+        const hist = input.counties[i]!.units;
+        const avg5 = (hist.slice(-5).reduce((a, b) => a + b, 0) / 5) * H;
+        const last10 = hist.slice(-10), n = last10.length, xm = (n - 1) / 2, ym = last10.reduce((a, b) => a + b, 0) / n;
+        const slope = last10.reduce((s, y, k) => s + (k - xm) * (y - ym), 0) / last10.reduce((s, _, k) => s + (k - xm) ** 2, 0);
+        const trend10 = Array.from({ length: H }, (_, k) => Math.max(0, ym + slope * (n - 1 - xm + 1 + k))).reduce((a, b) => a + b, 0);
+        const act = fut.reduce((a, b) => a + b, 0);
+        rows.push({ origin, geoid: c.geoid, state: st, type: cls(c.geoid), actual: act, model: c.total.p50, p10: c.total.p10, p90: c.total.p90, avg5, trend10 });
+        sa += act; sm += c.total.p50; s5 += avg5;
+      }
+      stateRows.push({ origin, state: st, actual: sa, model: res.state.total.p50, p10: res.state.total.p10, p90: res.state.total.p90, avg5: s5 });
+    }
+  }
+  const le = (a: number, e: number) => Math.log((a + 1) / (e + 1));
+  const summarize = (rs: Row[]) => {
+    const em = rs.map((r) => le(r.actual, r.model)), e5 = rs.map((r) => le(r.actual, r.avg5)), et = rs.map((r) => le(r.actual, r.trend10));
+    // Paired improvement of the model over the 5-year average, state-clustered SE.
+    const byState = Map.groupBy(rs.map((r, i) => ({ s: `${r.origin}|${r.state}`, d: Math.abs(e5[i]!) - Math.abs(em[i]!) })), (x) => x.s);
+    const sm = [...byState.values()].map((xs) => xs.reduce((a, b) => a + b.d, 0) / xs.length);
+    const mean = sm.reduce((a, b) => a + b, 0) / sm.length;
+    const se = Math.sqrt(sm.reduce((a, b) => a + (b - mean) ** 2, 0) / (sm.length - 1) / sm.length);
+    return {
+      counties: rs.length,
+      median_abs_log_error: { model: +med(em.map(Math.abs)).toFixed(3), avg5: +med(e5.map(Math.abs)).toFixed(3), trend10: +med(et.map(Math.abs)).toFixed(3) },
+      mean_abs_log_error: { model: +(em.reduce((a, b) => a + Math.abs(b), 0) / em.length).toFixed(3), avg5: +(e5.reduce((a, b) => a + Math.abs(b), 0) / e5.length).toFixed(3), trend10: +(et.reduce((a, b) => a + Math.abs(b), 0) / et.length).toFixed(3) },
+      model_vs_avg5_mean_abs_improvement: +mean.toFixed(4), se_state_clustered: +se.toFixed(4),
+      bias_median_signed: { model: +med(em).toFixed(3), avg5: +med(e5).toFixed(3) },
+      coverage_80: +(rs.filter((r) => r.actual >= r.p10 && r.actual <= r.p90).length / rs.length).toFixed(3),
+    };
+  };
+  const out = {
+    description: "Baseline back-test: five-year county permit totals from origins 2014, 2016, 2018, 2019; model vs last-5-year average and 10-year linear trend (Stage A5)",
+    draws: DRAWS,
+    all: summarize(rows),
+    by_type: Object.fromEntries(["rural", "suburban", "urban"].map((t) => [t, summarize(rows.filter((r) => r.type === t))])),
+    by_origin: Object.fromEntries(ORIGINS.map((o) => [o, summarize(rows.filter((r) => r.origin === o))])),
+    statewide: {
+      states: stateRows.length,
+      median_abs_log_error: { model: +med(stateRows.map((r) => Math.abs(le(r.actual, r.model)))).toFixed(3), avg5: +med(stateRows.map((r) => Math.abs(le(r.actual, r.avg5)))).toFixed(3) },
+      coverage_80: +(stateRows.filter((r) => r.actual >= r.p10 && r.actual <= r.p90).length / stateRows.length).toFixed(3),
+      bias_median_signed: +med(stateRows.map((r) => le(r.actual, r.model))).toFixed(3),
+    },
+  };
+  writeFileSync("validation/baseline_backtest.json", JSON.stringify(out, null, 1) + "\n");
+  console.log(JSON.stringify(out, null, 1));
+}
+
+main().catch((e: unknown) => { console.error(e instanceof Error ? e.message : e); process.exit(1); });

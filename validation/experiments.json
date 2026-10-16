@@ -891,6 +891,34 @@
    "rule": "keep the best candidate only if it beats the baseline by more than one state-clustered SE with the expected sign AND the baseline's own signs match the model (otherwise the target is still not trustworthy and nothing is kept)",
    "registered": "2026-10-16",
    "decision": "pending"
+  },
+  {
+   "id": "E-034",
+   "date": "2026-10-16",
+   "stage": "A5 baseline",
+   "title": "Baseline settings chosen by back-test (start level, trend damping)",
+   "hypothesis": "Out of sample the baseline loses to the last-5-year average at county level (median |log error| 0.418 vs 0.405) and runs low (median +0.29); a longer start level and less trend carry-over may fix both",
+   "role": "tuning",
+   "change": "grid: start_level_years ∈ {3, 5}; trend damping φ ∈ {uniform 0–1 (current), fixed 0, fixed 0.25}; scored on origins 2014 and 2016 (tuning), confirmed on 2018 and 2019 (validation); all states",
+   "decisions": "D-064",
+   "expected": "start level 5 and φ near 0 move the model toward the 5-year average; bias shrinks a little",
+   "rule": "pick the simplest setting within one state-clustered SE of the best tuning mean |log error|; adopt only if on the validation origins it is not worse than the current setting by more than one SE; report whether the model then beats the 5-year average",
+   "registered": "2026-10-16",
+   "decision": "pending"
+  },
+  {
+   "id": "E-035",
+   "date": "2026-10-16",
+   "stage": "A5 baseline",
+   "title": "Baseline 80% ranges calibrated to back-test errors",
+   "hypothesis": "Baseline 80% ranges contain the actual five-year county total only 53% of the time (statewide 59%): shock resampling and persistence understate how far counties move",
+   "role": "tuning",
+   "change": "a range-width factor on the simulated log deviations (or shock scale), set on the tuning origins (2014, 2016) so county coverage is 80%",
+   "decisions": "D-064",
+   "expected": "coverage on validation origins (2018, 2019) between 70% and 90%",
+   "rule": "keep if validation coverage lands in 70–90% for counties and statewide is not pushed above 95%; otherwise report the miss and widen honestly",
+   "registered": "2026-10-16",
+   "decision": "pending"
   }
  ]
 }

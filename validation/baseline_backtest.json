@@ -1,0 +1,177 @@
+{
+ "description": "Baseline back-test: five-year county permit totals from origins 2014, 2016, 2018, 2019; model vs last-5-year average and 10-year linear trend (Stage A5)",
+ "draws": 1000,
+ "all": {
+  "counties": 11908,
+  "median_abs_log_error": {
+   "model": 0.418,
+   "avg5": 0.405,
+   "trend10": 0.627
+  },
+  "mean_abs_log_error": {
+   "model": 0.574,
+   "avg5": 0.55,
+   "trend10": 1.277
+  },
+  "model_vs_avg5_mean_abs_improvement": -0.0235,
+  "se_state_clustered": 0.0044,
+  "bias_median_signed": {
+   "model": 0.286,
+   "avg5": 0.234
+  },
+  "coverage_80": 0.528
+ },
+ "by_type": {
+  "rural": {
+   "counties": 9441,
+   "median_abs_log_error": {
+    "model": 0.458,
+    "avg5": 0.425,
+    "trend10": 0.703
+   },
+   "mean_abs_log_error": {
+    "model": 0.621,
+    "avg5": 0.589,
+    "trend10": 1.317
+   },
+   "model_vs_avg5_mean_abs_improvement": -0.0392,
+   "se_state_clustered": 0.0053,
+   "bias_median_signed": {
+    "model": 0.294,
+    "avg5": 0.227
+   },
+   "coverage_80": 0.506
+  },
+  "suburban": {
+   "counties": 2153,
+   "median_abs_log_error": {
+    "model": 0.318,
+    "avg5": 0.329,
+    "trend10": 0.394
+   },
+   "mean_abs_log_error": {
+    "model": 0.389,
+    "avg5": 0.396,
+    "trend10": 1.154
+   },
+   "model_vs_avg5_mean_abs_improvement": 0.0134,
+   "se_state_clustered": 0.0065,
+   "bias_median_signed": {
+    "model": 0.277,
+    "avg5": 0.276
+   },
+   "coverage_80": 0.601
+  },
+  "urban": {
+   "counties": 314,
+   "median_abs_log_error": {
+    "model": 0.317,
+    "avg5": 0.325,
+    "trend10": 0.419
+   },
+   "mean_abs_log_error": {
+    "model": 0.44,
+    "avg5": 0.41,
+    "trend10": 0.917
+   },
+   "model_vs_avg5_mean_abs_improvement": -0.0063,
+   "se_state_clustered": 0.0163,
+   "bias_median_signed": {
+    "model": 0.157,
+    "avg5": 0.158
+   },
+   "coverage_80": 0.678
+  }
+ },
+ "by_origin": {
+  "2014": {
+   "counties": 2971,
+   "median_abs_log_error": {
+    "model": 0.442,
+    "avg5": 0.435,
+    "trend10": 1.854
+   },
+   "mean_abs_log_error": {
+    "model": 0.609,
+    "avg5": 0.577,
+    "trend10": 2.513
+   },
+   "model_vs_avg5_mean_abs_improvement": -0.0269,
+   "se_state_clustered": 0.0066,
+   "bias_median_signed": {
+    "model": 0.288,
+    "avg5": 0.236
+   },
+   "coverage_80": 0.469
+  },
+  "2016": {
+   "counties": 2969,
+   "median_abs_log_error": {
+    "model": 0.434,
+    "avg5": 0.411,
+    "trend10": 0.739
+   },
+   "mean_abs_log_error": {
+    "model": 0.584,
+    "avg5": 0.572,
+    "trend10": 1.231
+   },
+   "model_vs_avg5_mean_abs_improvement": -0.0005,
+   "se_state_clustered": 0.0107,
+   "bias_median_signed": {
+    "model": 0.286,
+    "avg5": 0.247
+   },
+   "coverage_80": 0.507
+  },
+  "2018": {
+   "counties": 2984,
+   "median_abs_log_error": {
+    "model": 0.406,
+    "avg5": 0.392,
+    "trend10": 0.386
+   },
+   "mean_abs_log_error": {
+    "model": 0.555,
+    "avg5": 0.532,
+    "trend10": 0.679
+   },
+   "model_vs_avg5_mean_abs_improvement": -0.0289,
+   "se_state_clustered": 0.0102,
+   "bias_median_signed": {
+    "model": 0.288,
+    "avg5": 0.23
+   },
+   "coverage_80": 0.573
+  },
+  "2019": {
+   "counties": 2984,
+   "median_abs_log_error": {
+    "model": 0.395,
+    "avg5": 0.377,
+    "trend10": 0.377
+   },
+   "mean_abs_log_error": {
+    "model": 0.549,
+    "avg5": 0.518,
+    "trend10": 0.692
+   },
+   "model_vs_avg5_mean_abs_improvement": -0.038,
+   "se_state_clustered": 0.0063,
+   "bias_median_signed": {
+    "model": 0.284,
+    "avg5": 0.224
+   },
+   "coverage_80": 0.562
+  }
+ },
+ "statewide": {
+  "states": 200,
+  "median_abs_log_error": {
+   "model": 0.208,
+   "avg5": 0.25
+  },
+  "coverage_80": 0.59,
+  "bias_median_signed": 0.191
+ }
+}

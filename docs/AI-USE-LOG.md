@@ -97,3 +97,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-16 | Claude Code / Claude Opus 5.5 | E-029–E-031 closed in the experiment log | Text only |
 | 2026-10-16 | Claude Code / Claude Opus 5.5 | Contact email removed from the downloader, .env.example, Makefile and sources notes (D-067); E-023 applied (value_gap.yaml) and closed; golden accepted | Repo and scratch scanned for addresses; BLS API and LAUS downloads verified with the project-only header; PA/NH runs and label check |
 | 2026-10-16 | Claude Code / Claude Opus 5.5 | E-033 pre-registered (decennial absorption target) | Text only |
+| 2026-10-16 | Claude Code / Claude Opus 5.5 | Baseline back-test (cli/baseline-backtest.ts): four origins, all states, vs last-5-year average and 10-year trend; E-034, E-035 pre-registered | 11,908 county forecasts scored; state-clustered SE |
