@@ -141,3 +141,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-16 | Claude Code / Claude Opus 5.5 | D-076 recorded (ADU types scoring rule and all-types variant), program amendment, Montana SB 528 reserve note | Text only |
 | 2026-10-16 | Claude Code / Claude Opus 5.5 | Pre-registered E-053 (ADU other-types variant) | Text only |
 | 2026-10-16 | Claude Code / Claude Opus 5.5 | E-053 ADU other-types variant (model option, run output block, 14 sourced assumptions, all-types comparator for retrocasts; tests) | Independent review before golden acceptance |
+| 2026-10-16 | Claude Code / Claude Opus 5.5 | E-053 review fixes (all-types pre-registration blocked, wording, method notes, E-050 dataset ID) and golden accepted; E-053 closed | Approved conditions from the independent review applied |

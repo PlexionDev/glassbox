@@ -1348,7 +1348,7 @@
      1.0
     ]
    },
-   "note": "HCD counts every ADU type; in the City of Los Angeles about 53% of 2018-19 ADU permits were garage conversions and only 18-27% new detached ADUs (LADBS 'Building Permits Since 2012', CC BY 4.0, aggregate SoQL by permit type and work-description keywords; 67% of HCD's count identified; the rest likely legalizations). Applying the city's mix to the whole county (assumption), LA's ratio on new detached ADUs is about 1.0-1.5x instead of 5.6x: the type mismatch explains roughly 89-100% of LA's gap. Reading: the miss is mostly an outcome-definition gap concentrated where garage conversions boomed after the 2017 parking exemption, not a wrong detached-ADU uptake level. No model change here; any benchmark or outcome-definition change is a separate experiment, and California stays a tuning case. LADBS credit: City of Los Angeles Department of Building and Safety, CC BY 4.0.",
+   "note": "HCD counts every ADU type; in the City of Los Angeles about 53% of 2018-19 ADU permits were garage conversions and only 18-27% new detached ADUs (LADBS 'Building Permits Since 2012', data.lacity.org dataset vdg9-hy7c, CC BY 4.0, aggregate SoQL by permit type and work-description keywords; 67% of HCD's count identified; the rest likely legalizations). Applying the city's mix to the whole county (assumption), LA's ratio on new detached ADUs is about 1.0-1.5x instead of 5.6x: the type mismatch explains roughly 89-100% of LA's gap. Reading: the miss is mostly an outcome-definition gap concentrated where garage conversions boomed after the 2017 parking exemption, not a wrong detached-ADU uptake level. No model change here; any benchmark or outcome-definition change is a separate experiment, and California stays a tuning case. LADBS credit: City of Los Angeles Department of Building and Safety, CC BY 4.0.",
    "closed": "2026-10-16"
   },
   {
@@ -1505,7 +1505,25 @@
    "expected": "benchmark and every existing scenario unchanged (golden summaries identical; full hashes change only by the new block); in California the variant's 2022–2023 other-types total reproduces about 47% of HCD's ADU permits by construction; outside California it scales with the transfer factor",
    "rule": "keep if existing results are unchanged and the variant's assumptions are sourced or marked judgment with wide ranges; accept golden under E-053",
    "registered": "2026-10-16",
-   "decision": "pending"
+   "decision": "keep",
+   "before": {
+    "adu_types": "benchmark only (detached, at least 600 sq ft)"
+   },
+   "after": {
+    "other_types_vs_benchmark_p50": {
+     "CA": "44,485 vs 84,500 (0.53x)",
+     "PA": "5,502 vs 9,609 (0.57x)",
+     "NH": "29 vs 49"
+    },
+    "pa_components_p50": {
+     "garage_conversion": 2925,
+     "interior_conversion_or_junior_adu": 1185,
+     "attached_addition": 1290
+    },
+    "benchmark_and_existing_scenarios": "unchanged (golden summaries identical; hashes changed only by the new block)"
+   },
+   "note": "Variant added beside the benchmark with 14 sourced, ranged assumptions (UC Berkeley CCI 2021 owner survey; EIA RECS 2020; eligible shares are judgment and, after the calibration fix, act only through lot depletion and the uptake cap). Reviewed independently: calibration consistent in California, existing results unchanged, no unlicensed data. The all-types total (benchmark + other types) counts the other types about twice until the detached benchmark is refitted on detached permits only; pre-registering it is blocked in pipeline.retrocast until Paul decides. Hazard multipliers and the out-of-state transfer factor are reused from the benchmark (stated in the method). Golden accepted under E-053.",
+   "closed": "2026-10-16"
   }
  ]
 }

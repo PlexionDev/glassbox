@@ -233,3 +233,9 @@ def test_extract_rejects_unknown_measures_and_scenarios():
                 {"measure": "adu_gross", "scenario": "missing_middle_benchmark"}, {"measure": "increment", "scenario": "nope"}):
         with pytest.raises(SystemExit):
             R.extract(run, f | bad)
+
+
+def test_all_types_cannot_be_preregistered_while_it_double_counts():
+    run = {"score_years": {"years": [2018, 2019], "baseline": {"p50": 1}, "scenarios": {"adu_all_types": {"adu_permits_gross": {"p50": 9}}}}}
+    with pytest.raises(SystemExit, match="twice"):
+        R.extract(run, {"geography": "state", "measure": "adu_gross", "scenario": "adu_all_types", "years": [2018, 2019]})

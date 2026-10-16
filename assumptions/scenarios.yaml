@@ -774,7 +774,7 @@ parameters:
     last_reviewed: 2026-10-16
 
   - id: adu_types_cost_ratio_interior
-    label: Cost per square foot of a interior conversion or junior ADU relative to a detached ADU
+    label: Cost per square foot of an interior conversion or junior ADU relative to a detached ADU
     value: 0.58
     distribution: { type: triangular, min: 0.40, mode: 0.58, max: 0.80 }
     units: ratio to adu_all_in_cost_per_sqft_ca
@@ -788,7 +788,7 @@ parameters:
     last_reviewed: 2026-10-16
 
   - id: adu_types_cost_ratio_attached
-    label: Cost per square foot of a attached addition relative to a detached ADU
+    label: Cost per square foot of an attached addition relative to a detached ADU
     value: 0.83
     distribution: { type: triangular, min: 0.70, mode: 0.83, max: 1.00 }
     units: ratio to adu_all_in_cost_per_sqft_ca
@@ -816,7 +816,7 @@ parameters:
     last_reviewed: 2026-10-16
 
   - id: adu_types_sqft_interior
-    label: Typical size of a interior conversion or junior ADU
+    label: Typical size of an interior conversion or junior ADU
     value: 550
     distribution: { type: triangular, min: 300, mode: 550, max: 700 }
     units: square feet
@@ -830,7 +830,7 @@ parameters:
     last_reviewed: 2026-10-16
 
   - id: adu_types_sqft_attached
-    label: Typical size of a attached addition
+    label: Typical size of an attached addition
     value: 600
     distribution: { type: triangular, min: 450, mode: 600, max: 800 }
     units: square feet
@@ -858,7 +858,7 @@ parameters:
     last_reviewed: 2026-10-16
 
   - id: adu_types_rent_ratio_interior
-    label: Rent of a interior conversion or junior ADU relative to a detached ADU
+    label: Rent of an interior conversion or junior ADU relative to a detached ADU
     value: 1.0
     distribution: { type: triangular, min: 0.85, mode: 1.0, max: 1.05 }
     units: ratio to the detached ADU rent
@@ -872,7 +872,7 @@ parameters:
     last_reviewed: 2026-10-16
 
   - id: adu_types_rent_ratio_attached
-    label: Rent of a attached addition relative to a detached ADU
+    label: Rent of an attached addition relative to a detached ADU
     value: 0.91
     distribution: { type: triangular, min: 0.80, mode: 0.91, max: 1.00 }
     units: ratio to the detached ADU rent
@@ -895,7 +895,8 @@ parameters:
     citation: >-
       U.S. Energy Information Administration, Residential Energy Consumption Survey 2020, Table HC 2.1 (public domain)
     rationale: >-
-      Ceiling from RECS; the convertible share is a judgment with a wide range. National shares are used everywhere (no regional table yet).
+      It barely moves the forecast: the type's level is fitted per eligible lot, so this share cancels between calibration and forecast and acts only through lot depletion and the uptake cap; regional values would not change levels either.
+            Ceiling from RECS; the convertible share is a judgment with a wide range. National shares are used everywhere (no regional table yet).
     evidence: judgment
     last_reviewed: 2026-10-16
 
@@ -909,6 +910,7 @@ parameters:
     citation: >-
       U.S. Energy Information Administration, Residential Energy Consumption Survey 2020, Table HC 2.1 (public domain)
     rationale: >-
-      Wide range; regional basement shares would sharpen it.
+      It barely moves the forecast: the type's level is fitted per eligible lot, so this share cancels between calibration and forecast and acts only through lot depletion and the uptake cap; regional values would not change levels either.
+            Wide range; regional basement shares would sharpen it.
     evidence: judgment
     last_reviewed: 2026-10-16
