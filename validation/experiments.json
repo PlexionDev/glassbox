@@ -1453,7 +1453,45 @@
    "expected": "golden: ADU medians shift a little (skewed tail), ADU ranges widen, mostly in high- and low-value counties; nothing outside the ADU scenario moves except through shared draws; New Hampshire barely moves",
    "rule": "keep if the changes are confined to the ADU scenario and explained by the wider tail; report PA and NH ADU p10/p50/p90 before and after; accept golden under E-052",
    "registered": "2026-10-16",
-   "decision": "pending"
+   "decision": "keep",
+   "before": {
+    "beta": "0.8/1.2/1.9",
+    "pa_adu_production_draws": [
+     5439,
+     9306,
+     14675
+    ],
+    "nh_adu": [
+     28,
+     50,
+     81
+    ]
+   },
+   "after": {
+    "beta": "0.8/1.2/2.5",
+    "pa_adu_production_draws": [
+     5592,
+     9609,
+     15042
+    ],
+    "nh_adu": [
+     28,
+     49,
+     80
+    ],
+    "golden_adu_p50_changes": {
+     "PA": "9,444 -> 9,649",
+     "CA": "84,056 -> 84,653",
+     "TX": "36,600 -> 36,985",
+     "FL": "20,551 -> 20,271",
+     "OH": "6,587 -> 6,603",
+     "WA": "8,256 -> 8,253",
+     "RI_fixture": "1,040 -> 1,023"
+    },
+    "baseline_and_other_scenarios": "unchanged"
+   },
+   "note": "Upper bound widened as Paul decided after E-051; only ADU results moved (state medians -1.4% to +2.2%, ranges slightly wider); baseline, missing middle and the other scenarios unchanged. Golden accepted under E-052.",
+   "closed": "2026-10-16"
   }
  ]
 }
