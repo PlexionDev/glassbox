@@ -79,7 +79,7 @@ Each numbered item below is a simplification in the current model, disclosed as 
 20. **Approval time is one national value.** Months from application to approval use one national survey range for all places (assumptions/value_gap.yaml:vg_approval_months_sf, 2–12 months, central 5). *Likely bias: unknown*; local times vary widely.
 21. **Vacant homes returned to use are a trend, not a reform effect.** "Net homes" adds long-term vacant homes returned to use (D-061). That term carries forward the change between two census survey releases (model/src/valueGap.ts; assumptions/value_gap.yaml:vg_loss_share_of_vacant_exits) and is the same with or without a reform. It should not be read as an effect of any bill.
 
-22. **City ranges are too narrow for low-volume cities.** In the city back-test, about 63% of outcomes for low-volume cities fell inside the 80% range, short of 80%; a fix that set ranges by city volume was tested and rejected (E-056). *Likely bias: ranges too narrow* for small cities; the middle estimate is not affected.
+22. **City ranges are too narrow for low-volume cities.** In the city back-test, about 63% of outcomes for low-volume cities fell inside the 80% range, short of 80%; a fix that set ranges by city volume was tested and rejected (E-056). *Likely bias: ranges too narrow* for small cities. The same pooled errors also skew a city's combined middle estimate upward (E-055).
 
 ## Bill provisions and what the model runs
 
@@ -209,7 +209,7 @@ SB 1346 amends the Pennsylvania Municipalities Planning Code. It is presented he
 
 ### HB 2186 and SB 1346: how they differ
 
-In the model the two ADU bills differ only in **reach**: SB 1346 leaves out Philadelphia (all of Philadelphia County) and Pittsburgh (part of Allegheny County), and HB 2186 does not (bills/definitions/adu_hb2186_vs_sb1346.json). At commit `edc5a09` even that difference is not yet applied, so the two runs are identical; the setting that removes the two cities is being added. [pending: phase4/bills] The bills also differ in ways the model does not capture:
+In the bill definitions, the only difference the model can act on is **reach**: SB 1346 leaves out Philadelphia (all of Philadelphia County) and Pittsburgh (part of Allegheny County), and HB 2186 does not (bills/definitions/adu_hb2186_vs_sb1346.json). At commit `edc5a09` even that difference is not yet applied, so the two runs are identical; the setting that removes the two cities is being added. [pending: phase4/bills] The bills also differ in ways the model does not capture:
 
 | Provision | HB 2186 | SB 1346 | Effect on SB 1346 relative to HB 2186, if modeled |
 | --- | --- | --- | --- |
