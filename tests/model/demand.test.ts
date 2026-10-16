@@ -24,3 +24,12 @@ test("invariants: bounded by the floor and 1; more vacancy or faster job loss ne
     assert.ok(absorption({ availableVacancy: v, jobGrowth: g - rng() * 0.05 }, p) <= a + 1e-12);
   }
 });
+
+test("labour-force decline lowers absorption like job decline (E-038); growth or no data changes nothing", () => {
+  const p = { healthyVacancy: 0.05, vacancyResponse: 5, jobDeclineResponse: 10, laborForceDeclineResponse: 7, floor: 0.3 };
+  const base = absorption({ availableVacancy: 0.05, jobGrowth: 0 }, p);
+  assert.equal(base, 1);
+  assert.equal(absorption({ availableVacancy: 0.05, jobGrowth: 0, laborForceGrowth: 0.02 }, p), 1);
+  assert.ok(Math.abs(absorption({ availableVacancy: 0.05, jobGrowth: 0, laborForceGrowth: -0.01 }, p) - 0.93) < 1e-12);
+  assert.equal(absorption({ availableVacancy: 0.05, jobGrowth: 0, laborForceGrowth: -0.5 }, p), 0.3); // floor
+});

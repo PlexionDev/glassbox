@@ -998,7 +998,15 @@
    "expected": "small effect: only counties with shrinking labour forces absorb less; statewide scenario increments fall a few percent at most",
    "rule": "keep if golden changes are confined to scenario increments (not the baseline) and the direction is as stated; re-run the demand test (E-033) is not needed since the form follows it",
    "registered": "2026-10-16",
-   "decision": "pending"
+   "decision": "keep",
+   "before": {},
+   "after": {
+    "PA_fixture": "ADU 8,448 → 8,379; middle 6,784 → 6,710; parking 1,929 → 1,904; TOD 10,098 → 10,069; fees 8,729 → 8,612",
+    "NH_fixture": "fees 1,370 → 1,358",
+    "baseline": "unchanged"
+   },
+   "note": "Rule met: only scenario increments move (about −1% in PA), baseline unchanged, direction as stated.",
+   "closed": "2026-10-16"
   }
  ]
 }

@@ -553,6 +553,23 @@ parameters:
     evidence: judgment
     last_reviewed: 2026-10-15
 
+  - id: demand_labour_force_decline_response
+    label: How much a shrinking labour force slows absorption of added homes
+    value: 7
+    distribution: { type: uniform, min: 3, max: 11 }
+    units: share of absorption per share of annual labour-force decline (7 = −1%/yr labour force cuts absorption by 7 points)
+    source: Glassbox census back-test E-033 (validation/demand_validation_decennial.json); BLS LAUS labour force 2019–2024
+    citation: >-
+      Within states, counties' occupied-home growth 2010→2020 per home permitted 2010–2019 rose 7.1 points per point
+      of annual labour-force growth 2005–10 (1,506 counties, 48 states; hide-one-state gain 0.0062 ± 0.0034 over
+      vacancy and job decline alone). Range ≈ the estimate ± half.
+    rationale: >-
+      Where the labour force shrinks, fewer households form to fill new homes, beyond what job counts show
+      (retirements, out-migration). Applied to declines only, like job decline. The unemployment rate itself added
+      nothing in the same test (D-066).
+    evidence: derived
+    last_reviewed: 2026-10-16
+
   - id: demand_absorption_floor
     label: Smallest share of added supply absorbed within five years, even in weak markets
     value: 0.5

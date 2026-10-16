@@ -102,7 +102,7 @@ const DATA = values["data-dir"]!;
 const ADU_CURRENT_LAW: Record<string, { label: string; ownerOccupancyShare: string; parkingShare: string }> = {
   "33": { label: "New Hampshire RSA 674:71–73 (2016 law as amended by HB 577, 2025)", ownerOccupancyShare: "nh_adu_owner_occupancy_share", parkingShare: "nh_adu_parking_required_share" },
 };
-const TABLES = ["population_county_age_sex", "life_tables_state", "projection_inputs_national", "acs5_households_age", "permits_county_annual", "acs5_housing", "treasury_yields_annual", "county_land_area", "qcew_county_annual", "tract_housing", "rail_stops",
+const TABLES = ["population_county_age_sex", "life_tables_state", "projection_inputs_national", "acs5_households_age", "permits_county_annual", "acs5_housing", "treasury_yields_annual", "county_land_area", "qcew_county_annual", "laus_county_annual", "tract_housing", "rail_stops",
   ...HAZARD_TABLES];
 const JOBS_FROM = 2019, JOBS_TO = 2024; // job growth window for the demand layer
 
@@ -393,16 +393,24 @@ async function main(): Promise<void> {
   const demandDrawsP = {
     healthyVacancy: get(params, "demand_healthy_vacancy"), vacancyResponse: get(params, "demand_vacancy_response"),
     jobDeclineResponse: get(params, "demand_job_decline_response"), floor: get(params, "demand_absorption_floor"),
+    laborForceDeclineResponse: get(params, "demand_labour_force_decline_response"),
   };
+  // Labour-force growth 2019–2024 (BLS LAUS; E-038). Missing table or county: no labour-force term.
+  const laus = existsSync(`${DATA}/laus_county_annual.parquet`)
+    ? new Map((await read<{ geoid: string; year: number; labor_force: number | null }>("laus_county_annual", ["geoid", "year", "labor_force"]))
+      .filter((r) => r.geoid.startsWith(stateFips) && (Number(r.year) === JOBS_FROM || Number(r.year) === JOBS_TO)).map((r) => [`${r.geoid}|${Number(r.year)}`, num(r.labor_force)]))
+    : new Map<string, number | null>();
   const demand = contexts.map((c) => {
     const a = acs.get(c.geoid);
     const avail = (a?.vacant_for_rent ?? 0) + (a?.vacant_for_sale ?? 0);
     const vacancy = a?.occupied ? avail / (a.occupied + avail) : 0;
     const e0 = emp(c.geoid, JOBS_FROM), e1 = emp(c.geoid, JOBS_TO);
     const growth = e0 && e1 ? (e1 / e0) ** (1 / (JOBS_TO - JOBS_FROM)) - 1 : 0;
-    c.absorptionDraws = absorptionDraws({ availableVacancy: vacancy, jobGrowth: growth }, demandDrawsP);
+    const l0 = laus.get(`${c.geoid}|${JOBS_FROM}`), l1 = laus.get(`${c.geoid}|${JOBS_TO}`);
+    const lfGrowth = l0 && l1 ? (l1 / l0) ** (1 / (JOBS_TO - JOBS_FROM)) - 1 : 0;
+    c.absorptionDraws = absorptionDraws({ availableVacancy: vacancy, jobGrowth: growth, laborForceGrowth: lfGrowth }, demandDrawsP);
     const r = range(c.absorptionDraws);
-    return { geoid: c.geoid, name: c.name, available_vacancy: Number(vacancy.toFixed(4)), job_growth_per_year: Number(growth.toFixed(4)),
+    return { geoid: c.geoid, name: c.name, available_vacancy: Number(vacancy.toFixed(4)), job_growth_per_year: Number(growth.toFixed(4)), labour_force_growth_per_year: Number(lfGrowth.toFixed(4)),
              absorption: { p10: Number(r.p10.toFixed(3)), p50: Number(r.p50.toFixed(3)), p90: Number(r.p90.toFixed(3)) } };
   });
 
