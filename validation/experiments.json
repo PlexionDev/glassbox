@@ -1257,6 +1257,20 @@
    "rule": "if the model's elasticity is outside the published range, widen or re-anchor the missing-middle feasibility spread (σ use or anchor) as a separate experiment; otherwise record as consistent",
    "registered": "2026-10-16",
    "decision": "pending"
+  },
+  {
+   "id": "E-049",
+   "date": "2026-10-16",
+   "stage": "B maintenance",
+   "title": "Regenerate the baseline range-width file after the Connecticut restatement (Paul, 2026-10-16)",
+   "hypothesis": "validation/baseline_range_errors.json (E-036, 10:24) predates D-070 (10:30), which restated Connecticut as planning regions with full 2000–2025 series; today's code and data regenerate different pools (rural/suburban/urban 9,429/2,181/318 vs committed 9,441/2,153/314). The whole difference comes from the nine CT regions entering the back-test",
+   "role": "tuning",
+   "change": "regenerate the file with the E-036 command (origins 2014, 2016, 2018, 2019; same settings) on today's data; accept the golden changes it causes",
+   "decisions": "D-068, D-070",
+   "expected": "(a) excluding Connecticut, the regenerated file equals the committed one exactly; (b) with Connecticut it gives 9,429/2,181/318; (c) golden: county medians unchanged (width only), statewide ranges move slightly",
+   "rule": "keep if (a) holds (the difference is explained by D-070 alone); if (a) fails, stop and report what else changed before regenerating",
+   "registered": "2026-10-16",
+   "decision": "pending"
   }
  ]
 }
