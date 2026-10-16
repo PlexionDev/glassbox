@@ -1656,6 +1656,38 @@
    "expected": "few qualifying units (most low-value places are rural, outside Oregon's 10,000+ city reports); below-P10 share near or somewhat above 10%; zero-permit years present but rare in Oregon cities",
    "rule": "Fixed before running. Primary statistic: share of qualifying units (within-state bottom tercile AND weak demand, pooled over OR, NH, WA, CA) with observed < model P10. If that share > 20% and there are at least 15 qualifying units, ranges are too high at the bottom: propose the smallest change to an EXISTING parameter's lower tail - the transfer factor's minimum (candidates 0.15, 0.10, 0.05, 0.0; mode 0.65 and max 1.2 unchanged; no new mechanism, absorption floor untouched). Adopt a candidate only if (a) hide-one-state: chosen on Oregon's qualifying units it brings New Hampshire's below-P10 share to <= 20%, and chosen on New Hampshire it does so for Oregon, and (b) one-SE rule: its mean 80% interval score (log(x+1) scale, all OR and NH units) is not worse than the current range's by more than one county-clustered SE; then run golden in both modes and explain every change. If the share is <= 20%, or fewer than 15 qualifying units, keep the ranges and disclose the numbers (fewer than 15 = inconclusive). California units cannot be changed through the transfer factor; reported only",
    "registered": "2026-10-16",
+   "decision": "keep",
+   "before": {
+    "adu_transfer_factor_outside_ca": "triangular 0.25 / 0.65 / 1.2 (production)",
+    "ranges": "P10 > 0 everywhere"
+   },
+   "after": {
+    "qualifying_units_low_value_weak_demand": "16 (CA 11 county-years in 6 counties, NH 5 town-years in 3 counties, OR 0, WA 0)",
+    "share_below_model_p10": "0.313 pooled (CA 0.455, NH 0.0); nominal 0.10, rule threshold 0.20",
+    "share_above_model_p90": "0.438 pooled (CA 0.273, NH 0.8)",
+    "share_zero_permits": "0.0",
+    "share_at_most_one_permit": "0.063",
+    "median_model_p10_vs_observed": "2.0 vs 3.5",
+    "context_all_units": "248 units: below P10 0.569, above P90 0.238 (CA 0.545/0.212, OR 0.611/0.216, NH 0.214/0.5)",
+    "context_low_value_any_demand": "89 units: zero 0.146, below P10 0.427, above P90 0.348; Oregon low-value cities zero 0.232 but none weak-demand",
+    "pooled_absolute_tercile": "18 units (CA 7, NH 11): below P10 0.333, zero 0.0",
+    "transfer_min_candidates_0.15_0.10_0.05_0.0": "qualifying below-P10 share unchanged at 0.313 for every candidate (failing units are California, which the transfer factor does not reach); NH stays 0.0; Oregon has no qualifying units, so the hide-one-state condition cannot be met; all-units OR+NH interval score improves (0.15: -0.54 +/- 0.14) through Oregon urban cities, not the bottom"
+   },
+   "note": "Rule trigger met on its face (16 units >= 15, 31% below P10 > 20%) but no existing-parameter change can satisfy the adoption conditions: the below-P10 units are 5 of 11 California county-years (California has no transfer factor; its low-value units under-cover no more than California units overall, 0.455 vs 0.545), while out of state the low-value weak-demand units (5 New Hampshire town-years) sit ABOVE the model's P90 in 4 of 5 and none is below P10. No qualifying unit had zero permits (one had one). Oregon's 10,000+ cities in low-value counties include zero-permit years (23%) but none is in a weak-demand county. Decision: keep the ADU ranges; the evidence does not support ranges reaching near zero in low-value, weak-demand places. Disclosed separately: place- and county-year ranges carry parameter uncertainty only (no place-level noise), so unit-level coverage is poor everywhere (57% below P10, 24% above P90); published ranges are state and county totals. The interval-score gain from a lower transfer minimum comes from Oregon urban cities (observed/estimated 0.28) and is a question about the urban transfer level, not the bottom tail; not adopted (not this experiment's rule). Absorption floor untouched (deferred). No sealed case read.",
+   "closed": "2026-10-16"
+  },
+  {
+   "id": "E-061",
+   "date": "2026-10-16",
+   "stage": "D (Stage D sensitivity)",
+   "title": "Sobol variance decomposition (first-order and total) for the parking and fee scenarios (Paul: fix before freeze)",
+   "hypothesis": "The current panel (one-at-a-time tornado + squared correlation) leaves about 91% (parking) and 89% (fees) of output variance as 'other'; a Sobol decomposition will attribute it to parameters, interactions and structural baseline choices, and may reorder the top drivers",
+   "role": "validation",
+   "change": "report only; no model or assumption change. New model/src/sobol.ts (Saltelli 2010 A/B/A_B design, pseudo-random base samples from the production seed; Jansen 1999 estimators for S1 and ST; bootstrap CIs over base rows) and cli/run.ts --sobol (precomputed, written to validation/sensitivity_sobol.json via cli/sobol.ts; no live computation in the app). Outputs: parking and fee scenario five-year state totals for PA and NH. Inputs: every varying parameter each scenario reads (traced, including hazard parameters) plus the demand-absorption parameters (absorption recomputed per row), and three discrete structural baseline choices: trend persistence phi in {0, 0.5, 1}, fit window in {10, 15, 20} years, shock cap in {0.6, 0.8, none}, each equally likely. Baseline future held fixed: the production baseline draw whose state total is nearest its median, the same draw index under every structural choice. Three configurations: (A) parameters only, structural at production; (B) parameters + structural (main panel); (C) parameters + baseline future (future index uniform over 1,000 production draws) to report how much variance the future adds. N base samples doubled from 1,024 until the 95% bootstrap CI half-width on ST of each of the top 3 inputs is <= 0.03 (cap 16,384); runtime recorded",
+   "decisions": "D-086",
+   "expected": "structural choice phi dominates B for both scenarios (baseline level multiplies the uplift); in A the cost-share and penciling parameters (share_penciling_now, yield_dispersion, land share) lead, with parking_cost_per_space / parking_share_dropped for parking; interactions are material (sum S1 < 0.9) because the output is a product of factors; ranking partly disagrees with squared correlation",
+   "rule": "Report only. Success = (1) the top 3 inputs by ST (configuration B, and A) are the same set across two seeds (production seed and seed + 1) for each of the four outputs; (2) the decomposition accounts for the variance: sum S1 <= 1.05 and sum ST >= 0.95 (what is not first-order is interaction). If either fails at the N cap, report the failure and the unstable ranks; nothing in the model changes either way. Compare the ST ranking with the existing tornado and squared-correlation ranking and list where they disagree",
+   "registered": "2026-10-16",
    "decision": "pending"
   }
  ]

@@ -1,0 +1,568 @@
+{
+ "experiment": "E-060",
+ "method": "Model ADU permits per unit from parameter draws (production assumption files and seed): California all-type uptake level for the unit's type (draw by draw; held-out county excluded in California) × P_pencil × single-family detached homes × home-value factor (β draw, same-type reference in the unit's own state) × transfer factor (outside California) × county demand absorption (model formula, 2019–2024 inputs). No ramp and no count noise, as in the published ranges. Units: Oregon city-years 2021–2023, New Hampshire town-years 2020–2022, Washington place-years, California tuning county-years 2022–2023. Low value = bottom tercile of county median home value among each state's units; weak demand = absorption P50 < 0.9 or labour force fell 2019–2024.",
+ "draws": 2000,
+ "seed": 20261014,
+ "tercile_cut_usd_by_state": {
+  "OR": 416400,
+  "NH": 385433,
+  "WA": 859900,
+  "CA": 433400
+ },
+ "tercile_cut_usd_pooled": 421100,
+ "all_units": {
+  "pooled": {
+   "units": 248,
+   "counties": 64,
+   "share_zero": 0.206,
+   "share_at_most_one": 0.302,
+   "share_below_p10": 0.569,
+   "share_above_p90": 0.238,
+   "median_model_p10": 6.75,
+   "median_model_p50": 10.34,
+   "median_observed": 4
+  },
+  "CA": {
+   "units": 66,
+   "counties": 34,
+   "share_zero": 0,
+   "share_at_most_one": 0,
+   "share_below_p10": 0.545,
+   "share_above_p90": 0.212,
+   "median_model_p10": 47.53,
+   "median_model_p50": 73.97,
+   "median_observed": 58.5
+  },
+  "NH": {
+   "units": 14,
+   "counties": 5,
+   "share_zero": 0,
+   "share_at_most_one": 0.143,
+   "share_below_p10": 0.214,
+   "share_above_p90": 0.5,
+   "median_model_p10": 4.12,
+   "median_model_p50": 6.44,
+   "median_observed": 5
+  },
+  "OR": {
+   "units": 162,
+   "counties": 24,
+   "share_zero": 0.315,
+   "share_at_most_one": 0.451,
+   "share_below_p10": 0.611,
+   "share_above_p90": 0.216,
+   "median_model_p10": 4.08,
+   "median_model_p50": 6.41,
+   "median_observed": 2
+  },
+  "WA": {
+   "units": 6,
+   "counties": 1,
+   "share_zero": 0,
+   "share_at_most_one": 0,
+   "share_below_p10": 0.5,
+   "share_above_p90": 0.5,
+   "median_model_p10": 151.47,
+   "median_model_p50": 265.38,
+   "median_observed": 421.5
+  }
+ },
+ "low_value_weak_demand": {
+  "pooled": {
+   "units": 16,
+   "counties": 9,
+   "share_zero": 0,
+   "share_at_most_one": 0.063,
+   "share_below_p10": 0.313,
+   "share_above_p90": 0.438,
+   "median_model_p10": 2,
+   "median_model_p50": 2.76,
+   "median_observed": 3.5
+  },
+  "CA": {
+   "units": 11,
+   "counties": 6,
+   "share_zero": 0,
+   "share_at_most_one": 0,
+   "share_below_p10": 0.455,
+   "share_above_p90": 0.273,
+   "median_model_p10": 6.66,
+   "median_model_p50": 8.82,
+   "median_observed": 3
+  },
+  "NH": {
+   "units": 5,
+   "counties": 3,
+   "share_zero": 0,
+   "share_at_most_one": 0.2,
+   "share_below_p10": 0,
+   "share_above_p90": 0.8,
+   "median_model_p10": 0.58,
+   "median_model_p50": 0.89,
+   "median_observed": 5
+  },
+  "OR": {
+   "units": 0,
+   "counties": 0,
+   "share_zero": null,
+   "share_at_most_one": null,
+   "share_below_p10": null,
+   "share_above_p90": null,
+   "median_model_p10": null,
+   "median_model_p50": null,
+   "median_observed": null
+  },
+  "WA": {
+   "units": 0,
+   "counties": 0,
+   "share_zero": null,
+   "share_at_most_one": null,
+   "share_below_p10": null,
+   "share_above_p90": null,
+   "median_model_p10": null,
+   "median_model_p50": null,
+   "median_observed": null
+  }
+ },
+ "low_value_weak_demand_pooled_tercile": {
+  "pooled": {
+   "units": 18,
+   "counties": 8,
+   "share_zero": 0,
+   "share_at_most_one": 0.111,
+   "share_below_p10": 0.333,
+   "share_above_p90": 0.444,
+   "median_model_p10": 2.38,
+   "median_model_p50": 3.05,
+   "median_observed": 3.5
+  },
+  "CA": {
+   "units": 7,
+   "counties": 4,
+   "share_zero": 0,
+   "share_at_most_one": 0,
+   "share_below_p10": 0.429,
+   "share_above_p90": 0.429,
+   "median_model_p10": 2.22,
+   "median_model_p50": 2.93,
+   "median_observed": 3
+  },
+  "NH": {
+   "units": 11,
+   "counties": 4,
+   "share_zero": 0,
+   "share_at_most_one": 0.182,
+   "share_below_p10": 0.273,
+   "share_above_p90": 0.455,
+   "median_model_p10": 3.44,
+   "median_model_p50": 5.43,
+   "median_observed": 5
+  },
+  "OR": {
+   "units": 0,
+   "counties": 0,
+   "share_zero": null,
+   "share_at_most_one": null,
+   "share_below_p10": null,
+   "share_above_p90": null,
+   "median_model_p10": null,
+   "median_model_p50": null,
+   "median_observed": null
+  },
+  "WA": {
+   "units": 0,
+   "counties": 0,
+   "share_zero": null,
+   "share_at_most_one": null,
+   "share_below_p10": null,
+   "share_above_p90": null,
+   "median_model_p10": null,
+   "median_model_p50": null,
+   "median_observed": null
+  }
+ },
+ "low_value_any_demand": {
+  "pooled": {
+   "units": 89,
+   "counties": 28,
+   "share_zero": 0.146,
+   "share_at_most_one": 0.292,
+   "share_below_p10": 0.427,
+   "share_above_p90": 0.348,
+   "median_model_p10": 1.69,
+   "median_model_p50": 2.6,
+   "median_observed": 3
+  },
+  "CA": {
+   "units": 22,
+   "counties": 12,
+   "share_zero": 0,
+   "share_at_most_one": 0,
+   "share_below_p10": 0.5,
+   "share_above_p90": 0.273,
+   "median_model_p10": 9.53,
+   "median_model_p50": 12.95,
+   "median_observed": 6.5
+  },
+  "NH": {
+   "units": 5,
+   "counties": 3,
+   "share_zero": 0,
+   "share_at_most_one": 0.2,
+   "share_below_p10": 0,
+   "share_above_p90": 0.8,
+   "median_model_p10": 0.58,
+   "median_model_p50": 0.89,
+   "median_observed": 5
+  },
+  "OR": {
+   "units": 56,
+   "counties": 12,
+   "share_zero": 0.232,
+   "share_at_most_one": 0.446,
+   "share_below_p10": 0.429,
+   "share_above_p90": 0.321,
+   "median_model_p10": 1.04,
+   "median_model_p50": 1.7,
+   "median_observed": 2
+  },
+  "WA": {
+   "units": 6,
+   "counties": 1,
+   "share_zero": 0,
+   "share_at_most_one": 0,
+   "share_below_p10": 0.5,
+   "share_above_p90": 0.5,
+   "median_model_p10": 151.47,
+   "median_model_p50": 265.38,
+   "median_observed": 421.5
+  }
+ },
+ "transfer_min_candidates": {
+  "0": {
+   "low_value_weak_demand": {
+    "pooled": {
+     "units": 16,
+     "counties": 9,
+     "share_zero": 0,
+     "share_at_most_one": 0.063,
+     "share_below_p10": 0.313,
+     "share_above_p90": 0.438,
+     "median_model_p10": 2,
+     "median_model_p50": 2.76,
+     "median_observed": 3.5
+    },
+    "CA": {
+     "units": 11,
+     "counties": 6,
+     "share_zero": 0,
+     "share_at_most_one": 0,
+     "share_below_p10": 0.455,
+     "share_above_p90": 0.273,
+     "median_model_p10": 6.66,
+     "median_model_p50": 8.82,
+     "median_observed": 3
+    },
+    "NH": {
+     "units": 5,
+     "counties": 3,
+     "share_zero": 0,
+     "share_at_most_one": 0.2,
+     "share_below_p10": 0,
+     "share_above_p90": 0.8,
+     "median_model_p10": 0.37,
+     "median_model_p50": 0.8,
+     "median_observed": 5
+    },
+    "OR": {
+     "units": 0,
+     "counties": 0,
+     "share_zero": null,
+     "share_at_most_one": null,
+     "share_below_p10": null,
+     "share_above_p90": null,
+     "median_model_p10": null,
+     "median_model_p50": null,
+     "median_observed": null
+    },
+    "WA": {
+     "units": 0,
+     "counties": 0,
+     "share_zero": null,
+     "share_at_most_one": null,
+     "share_below_p10": null,
+     "share_above_p90": null,
+     "median_model_p10": null,
+     "median_model_p50": null,
+     "median_observed": null
+    }
+   },
+   "mean_interval_score_or_nh": 7.7769,
+   "vs_production": {
+    "mean_change_in_interval_score": -1.4333,
+    "se_county_clustered": 0.413,
+    "units": 176,
+    "clusters": 29
+   }
+  },
+  "0.25": {
+   "low_value_weak_demand": {
+    "pooled": {
+     "units": 16,
+     "counties": 9,
+     "share_zero": 0,
+     "share_at_most_one": 0.063,
+     "share_below_p10": 0.313,
+     "share_above_p90": 0.438,
+     "median_model_p10": 2,
+     "median_model_p50": 2.76,
+     "median_observed": 3.5
+    },
+    "CA": {
+     "units": 11,
+     "counties": 6,
+     "share_zero": 0,
+     "share_at_most_one": 0,
+     "share_below_p10": 0.455,
+     "share_above_p90": 0.273,
+     "median_model_p10": 6.66,
+     "median_model_p50": 8.82,
+     "median_observed": 3
+    },
+    "NH": {
+     "units": 5,
+     "counties": 3,
+     "share_zero": 0,
+     "share_at_most_one": 0.2,
+     "share_below_p10": 0,
+     "share_above_p90": 0.8,
+     "median_model_p10": 0.58,
+     "median_model_p50": 0.89,
+     "median_observed": 5
+    },
+    "OR": {
+     "units": 0,
+     "counties": 0,
+     "share_zero": null,
+     "share_at_most_one": null,
+     "share_below_p10": null,
+     "share_above_p90": null,
+     "median_model_p10": null,
+     "median_model_p50": null,
+     "median_observed": null
+    },
+    "WA": {
+     "units": 0,
+     "counties": 0,
+     "share_zero": null,
+     "share_at_most_one": null,
+     "share_below_p10": null,
+     "share_above_p90": null,
+     "median_model_p10": null,
+     "median_model_p50": null,
+     "median_observed": null
+    }
+   },
+   "mean_interval_score_or_nh": 9.2102
+  },
+  "0.15": {
+   "low_value_weak_demand": {
+    "pooled": {
+     "units": 16,
+     "counties": 9,
+     "share_zero": 0,
+     "share_at_most_one": 0.063,
+     "share_below_p10": 0.313,
+     "share_above_p90": 0.438,
+     "median_model_p10": 2,
+     "median_model_p50": 2.76,
+     "median_observed": 3.5
+    },
+    "CA": {
+     "units": 11,
+     "counties": 6,
+     "share_zero": 0,
+     "share_at_most_one": 0,
+     "share_below_p10": 0.455,
+     "share_above_p90": 0.273,
+     "median_model_p10": 6.66,
+     "median_model_p50": 8.82,
+     "median_observed": 3
+    },
+    "NH": {
+     "units": 5,
+     "counties": 3,
+     "share_zero": 0,
+     "share_at_most_one": 0.2,
+     "share_below_p10": 0,
+     "share_above_p90": 0.8,
+     "median_model_p10": 0.5,
+     "median_model_p50": 0.86,
+     "median_observed": 5
+    },
+    "OR": {
+     "units": 0,
+     "counties": 0,
+     "share_zero": null,
+     "share_at_most_one": null,
+     "share_below_p10": null,
+     "share_above_p90": null,
+     "median_model_p10": null,
+     "median_model_p50": null,
+     "median_observed": null
+    },
+    "WA": {
+     "units": 0,
+     "counties": 0,
+     "share_zero": null,
+     "share_at_most_one": null,
+     "share_below_p10": null,
+     "share_above_p90": null,
+     "median_model_p10": null,
+     "median_model_p50": null,
+     "median_observed": null
+    }
+   },
+   "mean_interval_score_or_nh": 8.675,
+   "vs_production": {
+    "mean_change_in_interval_score": -0.5351,
+    "se_county_clustered": 0.1422,
+    "units": 176,
+    "clusters": 29
+   }
+  },
+  "0.1": {
+   "low_value_weak_demand": {
+    "pooled": {
+     "units": 16,
+     "counties": 9,
+     "share_zero": 0,
+     "share_at_most_one": 0.063,
+     "share_below_p10": 0.313,
+     "share_above_p90": 0.438,
+     "median_model_p10": 2,
+     "median_model_p50": 2.76,
+     "median_observed": 3.5
+    },
+    "CA": {
+     "units": 11,
+     "counties": 6,
+     "share_zero": 0,
+     "share_at_most_one": 0,
+     "share_below_p10": 0.455,
+     "share_above_p90": 0.273,
+     "median_model_p10": 6.66,
+     "median_model_p50": 8.82,
+     "median_observed": 3
+    },
+    "NH": {
+     "units": 5,
+     "counties": 3,
+     "share_zero": 0,
+     "share_at_most_one": 0.2,
+     "share_below_p10": 0,
+     "share_above_p90": 0.8,
+     "median_model_p10": 0.46,
+     "median_model_p50": 0.84,
+     "median_observed": 5
+    },
+    "OR": {
+     "units": 0,
+     "counties": 0,
+     "share_zero": null,
+     "share_at_most_one": null,
+     "share_below_p10": null,
+     "share_above_p90": null,
+     "median_model_p10": null,
+     "median_model_p50": null,
+     "median_observed": null
+    },
+    "WA": {
+     "units": 0,
+     "counties": 0,
+     "share_zero": null,
+     "share_at_most_one": null,
+     "share_below_p10": null,
+     "share_above_p90": null,
+     "median_model_p10": null,
+     "median_model_p50": null,
+     "median_observed": null
+    }
+   },
+   "mean_interval_score_or_nh": 8.39,
+   "vs_production": {
+    "mean_change_in_interval_score": -0.8202,
+    "se_county_clustered": 0.2246,
+    "units": 176,
+    "clusters": 29
+   }
+  },
+  "0.05": {
+   "low_value_weak_demand": {
+    "pooled": {
+     "units": 16,
+     "counties": 9,
+     "share_zero": 0,
+     "share_at_most_one": 0.063,
+     "share_below_p10": 0.313,
+     "share_above_p90": 0.438,
+     "median_model_p10": 2,
+     "median_model_p50": 2.76,
+     "median_observed": 3.5
+    },
+    "CA": {
+     "units": 11,
+     "counties": 6,
+     "share_zero": 0,
+     "share_at_most_one": 0,
+     "share_below_p10": 0.455,
+     "share_above_p90": 0.273,
+     "median_model_p10": 6.66,
+     "median_model_p50": 8.82,
+     "median_observed": 3
+    },
+    "NH": {
+     "units": 5,
+     "counties": 3,
+     "share_zero": 0,
+     "share_at_most_one": 0.2,
+     "share_below_p10": 0,
+     "share_above_p90": 0.8,
+     "median_model_p10": 0.41,
+     "median_model_p50": 0.82,
+     "median_observed": 5
+    },
+    "OR": {
+     "units": 0,
+     "counties": 0,
+     "share_zero": null,
+     "share_at_most_one": null,
+     "share_below_p10": null,
+     "share_above_p90": null,
+     "median_model_p10": null,
+     "median_model_p50": null,
+     "median_observed": null
+    },
+    "WA": {
+     "units": 0,
+     "counties": 0,
+     "share_zero": null,
+     "share_at_most_one": null,
+     "share_below_p10": null,
+     "share_above_p90": null,
+     "median_model_p10": null,
+     "median_model_p50": null,
+     "median_observed": null
+    }
+   },
+   "mean_interval_score_or_nh": 8.0902,
+   "vs_production": {
+    "mean_change_in_interval_score": -1.12,
+    "se_county_clustered": 0.3153,
+    "units": 176,
+    "clusters": 29
+   }
+  }
+ },
+ "note": "Aggregates only; place rows stay outside the repo while their terms are confirmed."
+}
