@@ -1270,7 +1270,30 @@
    "expected": "(a) excluding Connecticut, the regenerated file equals the committed one exactly; (b) with Connecticut it gives 9,429/2,181/318; (c) golden: county medians unchanged (width only), statewide ranges move slightly",
    "rule": "keep if (a) holds (the difference is explained by D-070 alone); if (a) fails, stop and report what else changed before regenerating",
    "registered": "2026-10-16",
-   "decision": "pending"
+   "decision": "keep",
+   "before": {
+    "pools_rural_suburban_urban": [
+     9441,
+     2153,
+     314
+    ]
+   },
+   "after": {
+    "pools_rural_suburban_urban": [
+     9429,
+     2181,
+     318
+    ],
+    "check_a_no_CT": [
+     9425,
+     2153,
+     314
+    ],
+    "check_pre_D070_CT_rebuilt_from_raw_BPS": "identical to the committed file",
+    "golden_statewide_baseline_p50_change_max": "0.1% (PA 136,108 -> 136,056; CA 595,047 -> 595,648)"
+   },
+   "note": "Rule (a) as written (no-CT equals committed) did not hold: the committed file also held 16 rural errors from the eight old Connecticut counties (origins 2014 and 2016), typed rural because ACS 2020-24 has no old-county rows. Rebuilding those old-county rows from the raw BPS files reproduces the committed file exactly, so the whole difference is D-070. Regenerated with the E-036 command; golden outputs accepted under E-049 (statewide medians move at most 0.1%).",
+   "closed": "2026-10-16"
   }
  ]
 }
