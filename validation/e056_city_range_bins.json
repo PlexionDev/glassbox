@@ -1,0 +1,88 @@
+{
+ "description": "E-056: city 2\u20134 unit range errors binned by the city's prior five-year volume \u2014 hide-one-city test.",
+ "case_pool": "mpls_2040_2019",
+ "tercile_cuts_avg5_units_a_year": [
+  11.3,
+  54.0
+ ],
+ "all": {
+  "pooled": {
+   "coverage_80": 0.789,
+   "median_width_log": 3.789,
+   "mean_interval_score": 5.787
+  },
+  "binned": {
+   "coverage_80": 0.688,
+   "median_width_log": 3.011,
+   "mean_interval_score": 6.185
+  },
+  "binned_vs_pooled": {
+   "mean_change_in_interval_score": 0.3986,
+   "se_city_clustered": 0.2567,
+   "rows": 128,
+   "cities": 32
+  }
+ },
+ "by_bin": {
+  "0": {
+   "rows": 43,
+   "cities": 17,
+   "pooled": {
+    "coverage_80": 0.628,
+    "median_width_log": 3.789,
+    "mean_interval_score": 6.869
+   },
+   "binned": {
+    "coverage_80": 0.465,
+    "median_width_log": 4.027,
+    "mean_interval_score": 8.753
+   },
+   "binned_vs_pooled": {
+    "mean_change_in_interval_score": 1.8841,
+    "se_city_clustered": 0.3747,
+    "rows": 43,
+    "cities": 17
+   }
+  },
+  "1": {
+   "rows": 41,
+   "cities": 23,
+   "pooled": {
+    "coverage_80": 0.878,
+    "median_width_log": 3.789,
+    "mean_interval_score": 4.619
+   },
+   "binned": {
+    "coverage_80": 0.756,
+    "median_width_log": 3.011,
+    "mean_interval_score": 4.99
+   },
+   "binned_vs_pooled": {
+    "mean_change_in_interval_score": 0.3707,
+    "se_city_clustered": 0.308,
+    "rows": 41,
+    "cities": 23
+   }
+  },
+  "2": {
+   "rows": 44,
+   "cities": 19,
+   "pooled": {
+    "coverage_80": 0.864,
+    "median_width_log": 3.831,
+    "mean_interval_score": 5.816
+   },
+   "binned": {
+    "coverage_80": 0.841,
+    "median_width_log": 2.76,
+    "mean_interval_score": 4.789
+   },
+   "binned_vs_pooled": {
+    "mean_change_in_interval_score": -1.027,
+    "se_city_clustered": 0.2396,
+    "rows": 44,
+    "cities": 19
+   }
+  }
+ }
+}

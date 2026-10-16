@@ -1627,7 +1627,22 @@
    "expected": "hide-one-city 80% coverage stays 0.70–0.90 in every bin; median 80% width (log) falls versus the pooled set; the Minneapolis as-of baseline P90 falls from 962 toward about 400; no county results change",
    "rule": "keep if hide-one-city coverage in each bin is within 0.70–0.90 and the mean interval score improves over the pooled set by more than one SE (city-clustered); otherwise keep the pooled set. Minneapolis's scored result stands as pre-registered; this case remains tuning",
    "registered": "2026-10-16",
-   "decision": "pending"
+   "decision": "reject",
+   "before": {
+    "pooled_coverage_80": 0.789,
+    "pooled_median_width_log": 3.789,
+    "pooled_mean_interval_score": 5.787,
+    "pooled_coverage_low_volume": 0.628
+   },
+   "after": {
+    "binned_coverage_80": 0.688,
+    "binned_coverage_by_tercile": "0.465 / 0.756 / 0.841",
+    "binned_mean_interval_score": 6.185,
+    "change_vs_pooled": "+0.399 (SE 0.257, worse)",
+    "change_high_volume_tercile": "-1.027 (SE 0.240, better)"
+   },
+   "note": "Rejected under the pre-registered rule; the pooled set stays (D-072). Hide-one-city over 32 Midwest cities (Minneapolis refit pool, sealed cities out; tercile cuts 11.3 / 54.0 units a year): the low-volume tercile's coverage falls to 0.47 because its errors are too heavy-tailed to estimate from about 40 rows, and the overall interval score worsens. Only the high-volume tercile improves, a post-hoc subset that does not meet the rule and is not adopted. Finding recorded: even the pooled set under-covers low-volume cities (0.63), so their ranges are too narrow, not too wide. Shared origins (2008–2013) make every coverage figure here somewhat optimistic. Independent review: reject is sound. Minneapolis stays tuning.",
+   "closed": "2026-10-16"
   }
  ]
 }
