@@ -4,7 +4,10 @@ What:   For every state and DC and each chamber it has, checks that
         - district populations (2020) add up exactly to the state's PL 94-171 total, with no residents in ZZZ
           (unassigned) areas;
         - the number of districts (ZZZ excluded) matches districts/seats.yaml;
-        - seats add up to the chamber total in districts/seats.yaml (New Hampshire: base districts plus floterial seats);
+        - seats add up to the chamber total in districts/seats.yaml (New Hampshire: base districts plus floterial seats),
+          every code in seats_by_district is a TIGER district, floterial seats add up, and base plus floterial
+          districts match total_districts where given (New Hampshire House: 164 + 39 = 203);
+        - no residents in ZZZ (unassigned) areas;
         - every 2020 block is assigned to exactly one district per chamber (none missing, none counted twice);
         - crosswalk shares add up to 1 within 1e-9, per district and per target, for counties, places and tracts,
           and crosswalk populations add up to the state total.
@@ -28,32 +31,34 @@ TOL = 1e-9
 def check(out_dir: Path, seats: dict | None = None) -> tuple[list[str], list[str]]:
     """Returns (summary lines, problems)."""
     seats = seats or load_seats()
-    d = pl.read_parquet(out_dir / "sld_districts.parquet")
-    a = pl.read_parquet(out_dir / "sld_block_assignment.parquet")
-    x = pl.read_parquet(out_dir / "sld_crosswalk.parquet")
+    # Lazy scans, one state at a time, so memory stays near one state's rows (the boundaries are never loaded).
+    d_all = pl.scan_parquet(out_dir / "sld_districts.parquet").drop("geometry_wkb")
+    a_all = pl.scan_parquet(out_dir / "sld_block_assignment.parquet").select(
+        "block", "state_fips", "pop", "sldu_district", "sldl_district")
+    x_all = pl.scan_parquet(out_dir / "sld_crosswalk.parquet").select(
+        "state_fips", "chamber", "target_type", "district", "target_geoid", "pop", "share_of_district", "share_of_target")
     totals = dict(pl.read_parquet(out_dir / "state_totals.parquet").iter_rows())
     lines, problems = [], []
-
-    dup = a.filter(pl.col("block").is_duplicated())
-    if dup.height:
-        problems.append(f"{dup['block'].n_unique()} blocks appear more than once in the block assignment")
-
-    # Share sums, all states at once.
-    by_d = x.group_by("state_fips", "chamber", "target_type", "district").agg(s=pl.col("share_of_district").sum())
-    by_t = x.group_by("state_fips", "chamber", "target_type", "target_geoid").agg(s=pl.col("share_of_target").sum())
-    dev_d = by_d.group_by("state_fips").agg(m=(pl.col("s") - 1).abs().max())
-    dev_t = by_t.group_by("state_fips").agg(m=(pl.col("s") - 1).abs().max())
-    dev = {r[0]: r[1] for r in dev_d.iter_rows()}
-    for st, m in dev_t.iter_rows():
-        dev[st] = max(dev.get(st, 0.0), m)
-    xpop = {(r[0], r[1], r[2]): r[3] for r in x.group_by("state_fips", "chamber", "target_type").agg(pl.col("pop").sum()).iter_rows()}
+    states_in_blocks = set(a_all.select(pl.col("state_fips").unique()).collect()["state_fips"].to_list())
+    if states_in_blocks != set(totals):
+        problems.append(f"states in the block assignment {sorted(states_in_blocks)} != states with totals")
 
     for st in sorted(totals):
         usps = STATES[st][0]
         total = totals[st]
-        sa = a.filter(pl.col("state_fips") == st)
+        sa = a_all.filter(pl.col("state_fips") == st).collect()
+        x = x_all.filter(pl.col("state_fips") == st).collect()
+        d = d_all.filter(pl.col("state_fips") == st).collect()
+        dev_d = x.group_by("chamber", "target_type", "district").agg(s=pl.col("share_of_district").sum())
+        dev_t = x.group_by("chamber", "target_type", "target_geoid").agg(s=pl.col("share_of_target").sum())
+        dev = max(float((dev_d["s"] - 1).abs().max() or 0.0), float((dev_t["s"] - 1).abs().max() or 0.0))
+        xpop = {(r[0], r[1]): r[2] for r in x.group_by("chamber", "target_type").agg(pl.col("pop").sum()).iter_rows()}
         block_pop = int(sa["pop"].sum())
         parts, bad = [], []
+        if sa["block"].is_duplicated().any():
+            bad.append(f"{sa.filter(pl.col('block').is_duplicated())['block'].n_unique()} blocks appear more than once")
+        if not sa["block"].str.starts_with(st).all():
+            bad.append("blocks filed under the wrong state")
         if block_pop != total:
             bad.append(f"block population {block_pop:,} != state total {total:,}")
         for ch in CHAMBERS:
@@ -63,14 +68,28 @@ def check(out_dir: Path, seats: dict | None = None) -> tuple[list[str], list[str
                     bad.append("SLDL: expected no lower chamber")
                 continue
             col = f"{ch}_district"
-            if sa[col].null_count():
-                bad.append(f"{ch.upper()}: {sa[col].null_count()} blocks unassigned")
-            sd = d.filter((pl.col("state_fips") == st) & (pl.col("chamber") == ch))
+            # Every block must carry a district code, and no resident may sit outside every district (ZZZ).
+            lost = sa.filter(pl.col(col).is_null() | ((pl.col(col) == UNASSIGNED) & (pl.col("pop") > 0)))
+            if lost.height:
+                bad.append(f"{ch.upper()}: {lost.height} blocks with residents or no code are not in any district "
+                           f"({int(lost['pop'].sum()):,} people)")
+            sd = d.filter(pl.col("chamber") == ch)
             real = sd.filter(~pl.col("is_unassigned"))
             zzz = sd.filter(pl.col("is_unassigned"))
             n, dist_pop = real.height, int(real["pop_2020"].sum())
             zzz_pop = int(zzz["pop_2020"].sum()) if zzz.height else 0
             seat_sum = int(real["seats"].sum()) + int(ent.get("floterial_seats", 0))
+            if zzz_pop:
+                bad.append(f"{ch.upper()}: {zzz_pop:,} residents in ZZZ (unassigned) areas")
+            unknown = set(ent.get("seats_by_district", {})) - set(real["district"].to_list())
+            if unknown:
+                bad.append(f"{ch.upper()}: seat table lists codes that are not TIGER districts: {sorted(unknown)[:5]}")
+            flo_d = ent.get("floterial_districts", {})
+            if sum(flo_d.values()) != int(ent.get("floterial_seats", 0)):
+                bad.append(f"{ch.upper()}: floterial district seats {sum(flo_d.values())} != floterial_seats "
+                           f"{ent.get('floterial_seats', 0)}")
+            if "total_districts" in ent and n + len(flo_d) != ent["total_districts"]:
+                bad.append(f"{ch.upper()}: {n} base + {len(flo_d)} floterial districts != {ent['total_districts']}")
             if real["district"].is_duplicated().any():
                 bad.append(f"{ch.upper()}: duplicate district codes")
             if n != ent["districts"]:
@@ -87,15 +106,16 @@ def check(out_dir: Path, seats: dict | None = None) -> tuple[list[str], list[str
             if codes != set(real["district"].to_list()):
                 bad.append(f"{ch.upper()}: block codes and TIGER districts differ")
             for t in ("county", "place", "tract"):
-                if xpop.get((st, ch, t)) != total:
-                    bad.append(f"{ch.upper()} x {t}: crosswalk population {xpop.get((st, ch, t))} != {total:,}")
+                if xpop.get((ch, t)) != total:
+                    bad.append(f"{ch.upper()} x {t}: crosswalk population {xpop.get((ch, t))} != {total:,}")
             flo = f" ({ent['floterial_seats']} floterial)" if ent.get("floterial_seats") else ""
             zz = " +ZZZ" if zzz.height else ""
             parts.append(f"{ch.upper()} {n:>3} dist {seat_sum:>3} seats{flo}{zz}")
-        if dev.get(st, 0.0) > TOL:
-            bad.append(f"crosswalk shares deviate from 1 by {dev[st]:.2e}")
+        if dev > TOL:
+            bad.append(f"crosswalk shares deviate from 1 by {dev:.2e}")
+        del sa, x, d
         status = "OK" if not bad else "FAIL"
-        lines.append(f"{usps}  {'  '.join(parts):<52}  pop {total:>11,}  max|share-1| {dev.get(st, 0.0):.0e}  {status}")
+        lines.append(f"{usps}  {'  '.join(parts):<52}  pop {total:>11,}  max|share-1| {dev:.0e}  {status}")
         problems += [f"{usps}: {b}" for b in bad]
     return lines, problems
 

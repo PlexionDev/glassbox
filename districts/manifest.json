@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-10-16T22:18:07+00:00",
+ "generated_at": "2026-10-16T22:27:30+00:00",
  "states": [
   "AL",
   "AK",
@@ -81,7 +81,7 @@
  ],
  "seat_table": {
   "path": "districts/seats.yaml",
-  "sha256": "c03b640d9e46a6377db6c71cfcf92ceba523f673601eaa9e722d873bc4e6c557"
+  "sha256": "378a873b3f0abd94347522b5c8c165af2172296bcfb193fa12542060cdf2a5a7"
  },
  "raw_files": [
   {
@@ -1156,6 +1156,11 @@
    "sha256": "98dd7d035942fea2758e0fcabe71efa0588a7ec7c9c33110bcde493fe8e8b942"
   }
  ],
+ "point_fallback": {
+  "blocks": 0,
+  "in_several_polygons": 0,
+  "by_state": []
+ },
  "outputs": [
   {
    "file": "sld_districts.parquet",
@@ -1165,12 +1170,12 @@
   {
    "file": "sld_block_assignment.parquet",
    "rows": 8132968,
-   "sha256": "385bc50b0186b7d241eed43d90f23eed990b1f8889081ee6ac203ccec0fee571"
+   "sha256": "b5c30ac4bd1dbcc2904a31b09ef01a52f63c2fded412fd082fa776618e3ceae1"
   },
   {
    "file": "sld_crosswalk.parquet",
    "rows": 295008,
-   "sha256": "72c26a8cc34a2238243087c0ca27043f9ae950070b6c148aa06c30728617d65b"
+   "sha256": "5f5c112cdab935cc2c657ade7c4612c8dc098ebbcdcc3ba503f1ecc2c335812b"
   },
   {
    "file": "state_totals.parquet",

@@ -4,7 +4,7 @@ State legislative districts for all 50 states and DC (D-081): House/Assembly (SL
 
 | File | What |
 | --- | --- |
-| `build.py` | `make districts`: fetches the bulk files and writes the tables below (no API key) |
+| `build.py` | `make districts`: fetches the bulk files and writes the tables below (no API key); one state at a time, peak memory under about 3 GB |
 | `check.py` | `make districts-check`: the all-states check, one line per state |
 | `seats.yaml` | Seats per district and chamber totals, with the official source for each state and chamber |
 | `manifest.json` | Source URLs, vintages and SHA-256 of every raw file and output of the last full build (no data) |
@@ -15,7 +15,7 @@ State legislative districts for all 50 states and DC (D-081): House/Assembly (SL
 
 - `sld_districts.parquet` — one row per state, chamber and district: code, name, seats, 2020 population, block count, land/water area, internal point, boundary as WKB (NAD83 lon/lat). `is_unassigned` marks TIGER's "ZZZ" water areas, which have no residents and are left out of district counts and seat totals.
 - `sld_block_assignment.parquet` — one row per 2020 block: population, county, tract, place, SLDU and SLDL district, and how each was assigned (`bef`, or `point` for the internal-point fallback).
-- `sld_crosswalk.parquet` — district × target (`county`, `place`, `tract`): population in both, `share_of_district` (of the district's people, in the target), `share_of_target` (of the target's people, in the district), `weight_method`, `assignment`. Place `<st>99999` is the part of the state outside any place.
+- `sld_crosswalk.parquet` — district × target (`county`, `place`, `tract`): population in both, `share_of_district` (of the district's people, in the target), `share_of_target` (of the target's people, in the district), `weight_method`, `assignment`. Place `<st>99999` is the part of the state outside any place. ZZZ (water) areas appear as crosswalk rows with `is_unassigned = true` so that every target's blocks are accounted for; they hold no residents, so population-weighted use is unaffected, but any split by something other than population (block counts, area) should first filter `is_unassigned == false`.
 - `state_totals.parquet` — each state's 2020 population from the PL 94-171 state record.
 
 **Special cases:** Nebraska is unicameral (49 SLDU, no SLDL); DC's 8 Council wards are coded as SLDU. Multi-member districts are listed in `seats.yaml` (AZ, ID, NJ, WA and most of ND and SD elect two House members per district; WV two Senators; Maryland subdistricts; Vermont; New Hampshire). New Hampshire's 39 floterial House districts (58 seats) overlap the base districts and have no polygons of their own, so their seats are listed separately.

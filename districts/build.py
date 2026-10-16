@@ -19,6 +19,9 @@ Output: data/processed/districts/ (git-ignored; Parquet, snappy):
           sld_crosswalk.parquet        district x target (county | place | tract) with both shares
           manifest.json                source URLs, vintages, SHA-256 of every raw file and output
         and districts/manifest.json (committed copy of the manifest; no data).
+Memory: One state at a time: each state's tables are written to a part file and freed before the next state, the
+        PL files are read line by line, the national BEF is unzipped once and read per state with a filtered scan,
+        and the parts (in state order, which is the sort order) are streamed into the combined tables.
 Method: Shares are sums of 2020 block populations. When a denominator has no residents (a water-only
         tract, a ZZZ area), that side's share is the share of blocks instead and weight_method says so.
 Usage:  uv run python -m districts.build [--states PA NH ...] [--fetch-only] [--data-dir DIR]
@@ -29,8 +32,10 @@ Source: U.S. Census Bureau (public domain, 17 U.S.C. 105). No API key; bulk file
 from __future__ import annotations
 
 import argparse
+import gc
 import io
 import json
+import shutil
 import struct
 import sys
 import time
@@ -116,17 +121,22 @@ def fetch(raw_root: Path, sources: dict[str, dict], fips: list[str], refresh: bo
             rec = {"url": url, "bytes": dest.stat().st_size, "sha256": sha256_of(dest), "cached": True}
         else:
             fetch_cfg = sources[sid].get("fetch", {})
+            # Download beside the cached file and replace it only once the new file is a valid zip, so a rejected
+            # or broken download (including with --refresh) never overwrites a good copy.
+            tmp = dest.with_name(dest.name + ".download")
             for attempt in range(5):
                 print(f"  fetching {url}", flush=True)
                 # www2.census.gov's firewall sometimes answers 200 with an HTML "Request Rejected" page, and for a
                 # few files does so every time for the bare URL; a query string (ignored by the file server) gets
                 # the same bytes. The manifest records the canonical URL and the SHA-256 of what was received.
                 get = url if attempt == 0 else f"{url}?attempt={attempt}"
-                rec = download(get, dest, timeout_s=int(fetch_cfg.get("timeout_s", 300))) | {"url": url}
-                if zipfile.is_zipfile(dest):
+                rec = download(get, tmp, timeout_s=int(fetch_cfg.get("timeout_s", 300))) | {"url": url}
+                if zipfile.is_zipfile(tmp):
+                    tmp.replace(dest)
                     break
                 time.sleep(5 * (attempt + 1))
             else:
+                tmp.unlink(missing_ok=True)
                 raise RuntimeError(f"{url}: not a zip file after 5 attempts (server rejected the request)")
         records.append({"source": sid, "file": name} | rec)
     return records
@@ -136,32 +146,44 @@ def fetch(raw_root: Path, sources: dict[str, dict], fips: list[str], refresh: bo
 
 
 def read_pl_blocks(zip_path: Path, st: str) -> tuple[pl.DataFrame, int]:
-    """2020 blocks for one state: block, county, tract, place, internal point, population; plus the state total."""
+    """2020 blocks for one state: block, county, tract, place, internal point, population; plus the state total.
+
+    Streams the geographic header and segment 1 line by line, keeping only the block columns used here.
+    """
     usps = STATES[st][0].lower()
+    cols: dict[str, list] = {k: [] for k in ("logrecno", "block", "county3", "tract6", "place5", "lat", "lon", "pop100")}
+    state_total = None
     with zipfile.ZipFile(zip_path) as z:
-        geo_text = z.read(f"{usps}geo2020.pl").decode("latin-1")
-        seg_text = z.read(f"{usps}000012020.pl").decode("latin-1")
-    blocks, state_total = [], None
-    for line in geo_text.splitlines():
-        p = line.split("|")
-        if len(p) != GEO_FIELDS:
-            raise ValueError(f"{zip_path.name}: geographic header has {len(p)} fields, expected {GEO_FIELDS}")
-        if p[G_SUMLEV] == "040":
-            state_total = int(p[G_POP100])
-        elif p[G_SUMLEV] == "750":
-            blocks.append((p[G_LOGRECNO], p[G_GEOCODE], p[G_COUNTY], p[G_TRACT], p[G_PLACE],
-                           float(p[G_LAT]), float(p[G_LON]), int(p[G_POP100])))
-    if state_total is None or not blocks:
-        raise ValueError(f"{zip_path.name}: no state or block records")
-    geo = pl.DataFrame(blocks, orient="row", schema={
-        "logrecno": pl.Utf8, "block": pl.Utf8, "county3": pl.Utf8, "tract6": pl.Utf8, "place5": pl.Utf8,
-        "lat": pl.Float64, "lon": pl.Float64, "pop100": pl.Int64})
-    seg = []
-    for line in seg_text.splitlines():
-        p = line.split("|", 6)
-        seg.append((p[4], int(p[5])))
-    seg_df = pl.DataFrame(seg, orient="row", schema={"logrecno": pl.Utf8, "pop": pl.Int64})
+        with io.TextIOWrapper(z.open(f"{usps}geo2020.pl"), encoding="latin-1", newline="") as f:
+            for line in f:
+                p = line.rstrip("\r\n").split("|")
+                if len(p) != GEO_FIELDS:
+                    raise ValueError(f"{zip_path.name}: geographic header has {len(p)} fields, expected {GEO_FIELDS}")
+                if p[G_SUMLEV] == "040":
+                    state_total = int(p[G_POP100])
+                elif p[G_SUMLEV] == "750":
+                    for k, i in (("logrecno", G_LOGRECNO), ("block", G_GEOCODE), ("county3", G_COUNTY),
+                                 ("tract6", G_TRACT), ("place5", G_PLACE)):
+                        cols[k].append(p[i])
+                    cols["lat"].append(float(p[G_LAT]))
+                    cols["lon"].append(float(p[G_LON]))
+                    cols["pop100"].append(int(p[G_POP100]))
+        if state_total is None or not cols["block"]:
+            raise ValueError(f"{zip_path.name}: no state or block records")
+        geo = pl.DataFrame(cols, schema={
+            "logrecno": pl.Utf8, "block": pl.Utf8, "county3": pl.Utf8, "tract6": pl.Utf8, "place5": pl.Utf8,
+            "lat": pl.Float64, "lon": pl.Float64, "pop100": pl.Int64})
+        del cols
+        logrec, pop = [], []
+        with io.TextIOWrapper(z.open(f"{usps}000012020.pl"), encoding="latin-1", newline="") as f:
+            for line in f:
+                p = line.split("|", 6)
+                logrec.append(p[4])
+                pop.append(int(p[5]))
+    seg_df = pl.DataFrame({"logrecno": logrec, "pop": pop}, schema={"logrecno": pl.Utf8, "pop": pl.Int64})
+    del logrec, pop
     df = geo.join(seg_df, on="logrecno", how="left")
+    del geo, seg_df
     if df["pop"].null_count():
         raise ValueError(f"{zip_path.name}: {df['pop'].null_count()} blocks missing from segment 1")
     if (df["pop"] != df["pop100"]).any():
@@ -180,28 +202,40 @@ def read_pl_blocks(zip_path: Path, st: str) -> tuple[pl.DataFrame, int]:
 # --------------------------------------------------------------------------- block equivalency files
 
 
-def read_bef(zip_path: Path, chamber: str, fips: list[str]) -> pl.DataFrame:
-    """National BEF for one chamber, filtered to `fips`: block -> district code. Per-state copies must match."""
-    col = f"{chamber.upper()}ST"
+def _bef_select(chamber: str) -> list[pl.Expr]:
+    return [pl.col("GEOID").alias("block"), pl.col("STATEFP").alias("state_fips"),
+            pl.col(f"{chamber.upper()}ST").alias("district")]
+
+
+def extract_bef(zip_path: Path) -> Path:
+    """Unzip the national BEF text file next to the zip (once), so each state can be read with a filtered scan."""
     with zipfile.ZipFile(zip_path) as z:
-        names = z.namelist()
-        national = next(n for n in names if n.startswith("National"))
-        df = pl.read_csv(z.read(national), infer_schema=False).select(
-            pl.col("GEOID").alias("block"), pl.col("STATEFP").alias("state_fips"), pl.col(col).alias("district"))
-        df = df.filter(pl.col("state_fips").is_in(fips))
-        for n in names:
-            if n == national or not n.endswith(".txt"):
-                continue
-            st = n[:2]
-            if st not in fips:
-                continue
-            part = pl.read_csv(z.read(n), infer_schema=False).select(
-                pl.col("GEOID").alias("block"), pl.col("STATEFP").alias("state_fips"), pl.col(col).alias("district"))
-            nat = df.filter(pl.col("state_fips") == st)
-            if not part.sort("block").equals(nat.sort("block")):
-                raise ValueError(f"{zip_path.name}: {n} differs from the national file; check which is current")
+        info = next(i for i in z.infolist() if i.filename.startswith("National"))
+        dest = zip_path.parent / f"{zip_path.stem}_{info.filename}"
+        if not dest.exists() or dest.stat().st_size != info.file_size:
+            tmp = dest.with_suffix(".part")
+            with z.open(info) as src, tmp.open("wb") as out:
+                while chunk := src.read(1 << 20):
+                    out.write(chunk)
+            tmp.replace(dest)
+    return dest
+
+
+def read_bef(zip_path: Path, chamber: str, st: str) -> pl.DataFrame:
+    """BEF rows for one state and chamber: block -> district code. A per-state copy in the zip must match."""
+    national = extract_bef(zip_path)
+    df = (pl.scan_csv(national, infer_schema=False).filter(pl.col("STATEFP") == st)
+          .select(_bef_select(chamber)).collect(engine="streaming"))
+    with zipfile.ZipFile(zip_path) as z:
+        for n in z.namelist():
+            if n.startswith(f"{st}_") and n.endswith(".txt"):
+                part = pl.read_csv(z.read(n), infer_schema=False).select(_bef_select(chamber))
+                if not part.sort("block").equals(df.sort("block")):
+                    raise ValueError(f"{zip_path.name}: {n} differs from the national file; check which is current")
     if df["block"].is_duplicated().any():
         raise ValueError(f"{zip_path.name}: a block is listed more than once")
+    if not df["block"].str.starts_with(st).all():
+        raise ValueError(f"{zip_path.name}: block GEOIDs that do not start with state code {st}")
     return df
 
 
@@ -282,15 +316,21 @@ def read_tiger(zip_path: Path, chamber: str) -> list[dict]:
     return out
 
 
-def assign_by_point(blocks: pl.DataFrame, polys: list[dict]) -> pl.DataFrame:
-    """District for each block from its internal point (blocks the BEF does not list)."""
-    rows = []
+def assign_by_point(blocks: pl.DataFrame, polys: list[dict]) -> tuple[pl.DataFrame, int]:
+    """District for each block from its internal point (blocks the BEF does not list).
+
+    Returns the assignments and the number of blocks whose point fell inside more than one polygon (overlapping
+    or touching boundaries); those take the lowest code and are counted in the manifest. A point inside no
+    polygon is ZZZ.
+    """
+    rows, multiple = [], 0
     for b, lat, lon in blocks.select("block", "lat", "lon").iter_rows():
         hits = [p["district"] for p in polys
                 if p["bbox"][0] <= lon <= p["bbox"][2] and p["bbox"][1] <= lat <= p["bbox"][3]
                 and point_in_rings(lon, lat, p["rings"])]
-        rows.append((b, hits[0] if len(hits) == 1 else (UNASSIGNED if not hits else sorted(hits)[0])))
-    return pl.DataFrame(rows, orient="row", schema={"block": pl.Utf8, "district": pl.Utf8})
+        multiple += len(set(hits)) > 1
+        rows.append((b, sorted(hits)[0] if hits else UNASSIGNED))
+    return pl.DataFrame(rows, orient="row", schema={"block": pl.Utf8, "district": pl.Utf8}), multiple
 
 
 # --------------------------------------------------------------------------- crosswalks
@@ -320,6 +360,8 @@ def crosswalk(assign: pl.DataFrame, chamber: str, target: str) -> pl.DataFrame:
           .when(pl.col("d_pop") > 0).then(pl.lit("block_pop_2020; target share by block count (target has no residents)"))
           .when(pl.col("t_pop") > 0).then(pl.lit("block_pop_2020; district share by block count (district has no residents)"))
           .otherwise(pl.lit("block count (neither side has residents)")).alias("weight_method"),
+        # ZZZ rows (is_unassigned) have no residents; a split by anything other than population (blocks, area)
+        # should filter them out first.
     )
 
 
@@ -346,8 +388,86 @@ def seats_for(seats: dict, st: str, chamber: str, district: str) -> int:
 # --------------------------------------------------------------------------- build
 
 
+DISTRICT_SCHEMA = {
+    "state_fips": pl.Utf8, "usps": pl.Utf8, "chamber": pl.Utf8, "district": pl.Utf8, "district_geoid": pl.Utf8,
+    "name": pl.Utf8, "lsy": pl.Utf8, "mtfcc": pl.Utf8, "is_unassigned": pl.Boolean, "seats": pl.Int64,
+    "pop_2020": pl.Int64, "blocks": pl.Int64, "aland_m2": pl.Int64, "awater_m2": pl.Int64,
+    "intpt_lat": pl.Float64, "intpt_lon": pl.Float64, "geometry_wkb": pl.Binary,
+}
+OUTPUT_TABLES = ("sld_districts", "sld_block_assignment", "sld_crosswalk", "state_totals")
+
+
+def build_state(raw_root: Path, st: str, seats: dict, vintage) -> tuple[dict[str, pl.DataFrame], list[dict]]:
+    """All four output tables for one state, each sorted the way the combined table is sorted, plus point-fallback
+    counts (one entry per chamber that needed it)."""
+    usps = STATES[st][0]
+    point_stats: list[dict] = []
+    a, state_total = read_pl_blocks(raw_root / "census_pl_blocks" / f"{usps.lower()}2020.pl.zip", st)
+    district_rows = []
+    for ch in CHAMBERS:
+        col = f"{ch}_district"
+        if ch == "sldl" and st in NO_LOWER_CHAMBER:
+            a = a.with_columns(pl.lit(None, dtype=pl.Utf8).alias(col), pl.lit(None, dtype=pl.Utf8).alias(f"{ch}_assignment"))
+            continue
+        polys = read_tiger(raw_root / "census_tiger_sld" / f"tl_{vintage}_{st}_{ch}.zip", ch)
+        b = read_bef(raw_root / "census_sld_bef" / f"{ch}26.zip", ch, st).select("block", pl.col("district").alias(col))
+        extra = b.join(a.select("block"), on="block", how="anti")
+        if extra.height:
+            raise ValueError(f"{usps} {ch}: {extra.height} BEF blocks are not 2020 PL blocks")
+        a = a.join(b, on="block", how="left").with_columns(
+            pl.when(pl.col(col).is_null()).then(pl.lit("point")).otherwise(pl.lit("bef")).alias(f"{ch}_assignment"))
+        del b
+        missing = a.filter(pl.col(col).is_null())
+        if missing.height:
+            pts, multiple = assign_by_point(missing, polys)
+            pts = pts.rename({"district": "pt"})
+            point_stats.append({"state": usps, "chamber": ch, "point_assigned_blocks": missing.height,
+                                "in_several_polygons": multiple})
+            a = a.join(pts, on="block", how="left").with_columns(pl.coalesce(col, "pt").alias(col)).drop("pt")
+        pop = a.group_by(col).agg(pop_2020=pl.col("pop").sum(), blocks=pl.len())
+        tiger_codes = {p["district"] for p in polys}
+        bef_codes = set(a[col].unique().to_list())
+        if bef_codes - tiger_codes - {UNASSIGNED}:
+            raise ValueError(f"{usps} {ch}: block codes not in TIGER: {sorted(bef_codes - tiger_codes)[:5]}")
+        popd = {r[col]: r for r in pop.iter_rows(named=True)}
+        for p in polys:
+            r = popd.get(p["district"], {"pop_2020": 0, "blocks": 0})
+            district_rows.append({
+                "state_fips": st, "usps": usps, "chamber": ch, "district": p["district"],
+                "district_geoid": st + p["district"], "name": p["name"], "lsy": p["lsy"], "mtfcc": p["mtfcc"],
+                "is_unassigned": p["district"] == UNASSIGNED,
+                "seats": seats_for(seats, st, ch, p["district"]),
+                "pop_2020": r["pop_2020"], "blocks": r["blocks"],
+                "aland_m2": p["aland_m2"], "awater_m2": p["awater_m2"],
+                "intpt_lat": p["intpt_lat"], "intpt_lon": p["intpt_lon"], "geometry_wkb": p["geometry_wkb"],
+            })
+        # ZZZ blocks with no TIGER polygon (rare): keep them visible as an unassigned row.
+        if UNASSIGNED in popd and UNASSIGNED not in tiger_codes:
+            r = popd[UNASSIGNED]
+            district_rows.append({
+                "state_fips": st, "usps": usps, "chamber": ch, "district": UNASSIGNED, "district_geoid": st + UNASSIGNED,
+                "name": "Unassigned (no district)", "lsy": str(vintage), "mtfcc": "", "is_unassigned": True, "seats": 0,
+                "pop_2020": r["pop_2020"], "blocks": r["blocks"], "aland_m2": 0, "awater_m2": 0,
+                "intpt_lat": None, "intpt_lon": None, "geometry_wkb": b""})
+        del polys
+    print(f"  {usps}: {a.height:,} blocks, population {int(a['pop'].sum()):,} (state total {state_total:,})", flush=True)
+    tables = {
+        "sld_districts": pl.DataFrame(district_rows, schema=DISTRICT_SCHEMA).sort("state_fips", "chamber", "district"),
+        "sld_block_assignment": a.select(
+            "block", "state_fips", "county", "tract", "place", "pop", "sldu_district", "sldu_assignment",
+            "sldl_district", "sldl_assignment").sort("block"),
+        "sld_crosswalk": pl.concat([crosswalk_with_assignment(a.filter(pl.col(f"{ch}_district").is_not_null()), ch, t)
+                                    for ch in CHAMBERS for t in ("county", "place", "tract")]).sort(
+            "state_fips", "chamber", "target_type", "district", "target_geoid"),
+        "state_totals": pl.DataFrame({"state_fips": [st], "state_pop_2020": [state_total]}),
+    }
+    return tables, point_stats
+
+
 def build(data_dir: Path, fips: list[str], fetch_only: bool = False, refresh: bool = False,
           seats: dict | None = None) -> dict:
+    """One state at a time: each state's tables go to a part file and are freed before the next state; the
+    parts (state order = sort order) are then streamed into the four combined tables."""
     sources = load_sources()
     raw_root, out_dir = data_dir / "raw", data_dir / "processed" / "districts"
     files = fetch(raw_root, sources, fips, refresh)
@@ -356,74 +476,26 @@ def build(data_dir: Path, fips: list[str], fetch_only: bool = False, refresh: bo
     seats = seats or load_seats()
     vintage = sources["census_tiger_sld"]["fetch"]["vintage"]
 
-    bef = {ch: read_bef(raw_root / "census_sld_bef" / f"{ch}26.zip", ch, fips) for ch in CHAMBERS}
-    district_rows, assignments, state_totals = [], [], {}
-    for st in fips:
-        usps = STATES[st][0]
-        blocks, state_totals[st] = read_pl_blocks(raw_root / "census_pl_blocks" / f"{usps.lower()}2020.pl.zip", st)
-        a = blocks
-        for ch in CHAMBERS:
-            col = f"{ch}_district"
-            if ch == "sldl" and st in NO_LOWER_CHAMBER:
-                a = a.with_columns(pl.lit(None, dtype=pl.Utf8).alias(col), pl.lit(None, dtype=pl.Utf8).alias(f"{ch}_assignment"))
-                continue
-            polys = read_tiger(raw_root / "census_tiger_sld" / f"tl_{vintage}_{st}_{ch}.zip", ch)
-            b = bef[ch].filter(pl.col("state_fips") == st).select("block", pl.col("district").alias(col))
-            extra = b.join(a.select("block"), on="block", how="anti")
-            if extra.height:
-                raise ValueError(f"{usps} {ch}: {extra.height} BEF blocks are not 2020 PL blocks")
-            a = a.join(b, on="block", how="left").with_columns(
-                pl.when(pl.col(col).is_null()).then(pl.lit("point")).otherwise(pl.lit("bef")).alias(f"{ch}_assignment"))
-            missing = a.filter(pl.col(col).is_null())
-            if missing.height:
-                pts = assign_by_point(missing, polys).rename({"district": "pt"})
-                a = a.join(pts, on="block", how="left").with_columns(pl.coalesce(col, "pt").alias(col)).drop("pt")
-            pop = a.group_by(col).agg(pop_2020=pl.col("pop").sum(), blocks=pl.len())
-            tiger_codes = {p["district"] for p in polys}
-            bef_codes = set(a[col].unique().to_list())
-            if bef_codes - tiger_codes - {UNASSIGNED}:
-                raise ValueError(f"{usps} {ch}: block codes not in TIGER: {sorted(bef_codes - tiger_codes)[:5]}")
-            popd = {r[col]: r for r in pop.iter_rows(named=True)}
-            for p in polys:
-                r = popd.get(p["district"], {"pop_2020": 0, "blocks": 0})
-                district_rows.append({
-                    "state_fips": st, "usps": usps, "chamber": ch, "district": p["district"],
-                    "district_geoid": st + p["district"], "name": p["name"], "lsy": p["lsy"], "mtfcc": p["mtfcc"],
-                    "is_unassigned": p["district"] == UNASSIGNED,
-                    "seats": seats_for(seats, st, ch, p["district"]),
-                    "pop_2020": r["pop_2020"], "blocks": r["blocks"],
-                    "aland_m2": p["aland_m2"], "awater_m2": p["awater_m2"],
-                    "intpt_lat": p["intpt_lat"], "intpt_lon": p["intpt_lon"], "geometry_wkb": p["geometry_wkb"],
-                })
-            # ZZZ blocks with no TIGER polygon (rare): keep them visible as an unassigned row.
-            if UNASSIGNED in popd and UNASSIGNED not in tiger_codes:
-                r = popd[UNASSIGNED]
-                district_rows.append({
-                    "state_fips": st, "usps": usps, "chamber": ch, "district": UNASSIGNED, "district_geoid": st + UNASSIGNED,
-                    "name": "Unassigned (no district)", "lsy": str(vintage), "mtfcc": "", "is_unassigned": True, "seats": 0,
-                    "pop_2020": r["pop_2020"], "blocks": r["blocks"], "aland_m2": 0, "awater_m2": 0,
-                    "intpt_lat": None, "intpt_lon": None, "geometry_wkb": b""})
-        assignments.append(a)
-        print(f"  {usps}: {a.height:,} blocks, population {int(a['pop'].sum()):,} (state total {state_totals[st]:,})", flush=True)
+    parts_dir = out_dir / "_parts"
+    shutil.rmtree(parts_dir, ignore_errors=True)
+    for t in OUTPUT_TABLES:
+        (parts_dir / t).mkdir(parents=True)
+    point_stats: list[dict] = []
+    for st in sorted(fips):
+        tables, stats = build_state(raw_root, st, seats, vintage)
+        point_stats += stats
+        for t, df in tables.items():
+            df.write_parquet(parts_dir / t / f"{st}.parquet", compression="snappy")
+        del tables
+        gc.collect()
 
-    assign = pl.concat(assignments)
-    districts = pl.DataFrame(district_rows).sort("state_fips", "chamber", "district")
-    xw = pl.concat([crosswalk_with_assignment(assign.filter(pl.col(f"{ch}_district").is_not_null()), ch, t)
-                    for ch in CHAMBERS for t in ("county", "place", "tract")]).sort(
-        "state_fips", "chamber", "target_type", "district", "target_geoid")
-    totals = pl.DataFrame({"state_fips": list(state_totals), "state_pop_2020": list(state_totals.values())})
-
-    out_dir.mkdir(parents=True, exist_ok=True)
-    outputs = {
-        "sld_districts.parquet": districts,
-        "sld_block_assignment.parquet": assign.select(
-            "block", "state_fips", "county", "tract", "place", "pop", "sldu_district", "sldu_assignment",
-            "sldl_district", "sldl_assignment").sort("block"),
-        "sld_crosswalk.parquet": xw,
-        "state_totals.parquet": totals,
-    }
-    for name, df in outputs.items():
-        df.write_parquet(out_dir / name, compression="snappy")
+    outputs = {}
+    for t in OUTPUT_TABLES:
+        out = out_dir / f"{t}.parquet"
+        parts = [parts_dir / t / f"{st}.parquet" for st in sorted(fips)]
+        pl.scan_parquet(parts).sink_parquet(out, compression="snappy", maintain_order=True)
+        outputs[out.name] = pl.scan_parquet(out).select(pl.len()).collect().item()
+    shutil.rmtree(parts_dir)
     manifest = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "states": [STATES[s][0] for s in fips],
@@ -431,7 +503,11 @@ def build(data_dir: Path, fips: list[str], fetch_only: bool = False, refresh: bo
                     for sid in ("census_tiger_sld", "census_sld_bef", "census_pl_blocks")],
         "seat_table": {"path": "districts/seats.yaml", "sha256": sha256_of(SEATS)},
         "raw_files": [{k: f[k] for k in ("source", "file", "url", "bytes", "sha256")} for f in files],
-        "outputs": [{"file": n, "rows": df.height, "sha256": sha256_of(out_dir / n)} for n, df in outputs.items()],
+        # Blocks missing from the equivalency files and placed by their internal point (none in the 2026 files).
+        "point_fallback": {"blocks": sum(x["point_assigned_blocks"] for x in point_stats),
+                           "in_several_polygons": sum(x["in_several_polygons"] for x in point_stats),
+                           "by_state": point_stats},
+        "outputs": [{"file": n, "rows": rows, "sha256": sha256_of(out_dir / n)} for n, rows in outputs.items()],
     }
     (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")
     return manifest

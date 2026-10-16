@@ -45,11 +45,13 @@ POLYS = {"sldu": {"001": _box(0, 1), "002": _box(1, 2), "ZZZ": _box(2, 3)},
 
 
 def _pl_zip(path: Path) -> None:
+    # Field positions written as literals from the 2020 PL 94-171 technical documentation (geographic header,
+    # 97 pipe-delimited fields; 0-based), not from the build's constants, so a wrong constant fails the test.
     def geo(sumlev, logrec, geocode="", county="", tract="", place="", block="", pop=0, lat=0.0, lon=0.0):
-        f = [""] * b.GEO_FIELDS
-        f[0], f[1], f[b.G_SUMLEV], f[b.G_LOGRECNO], f[b.G_GEOCODE], f[b.G_STATE] = "PLST", "PA", sumlev, logrec, geocode, ST
-        f[b.G_COUNTY], f[b.G_TRACT], f[b.G_PLACE], f[b.G_BLOCK] = county, tract, place, block
-        f[b.G_POP100], f[b.G_LAT], f[b.G_LON] = str(pop), f"{lat:+.7f}", f"{lon:+.7f}"
+        f = [""] * 97
+        f[0], f[1], f[2], f[4], f[7], f[9], f[12] = "PLST", "PA", sumlev, "00", logrec, geocode, ST  # SUMLEV, GEOCOMP, LOGRECNO, GEOCODE, STATE
+        f[14], f[29], f[32], f[34] = county, place, tract, block  # COUNTY, PLACE, TRACT, BLOCK
+        f[90], f[92], f[93] = str(pop), f"{lat:+.7f}", f"{lon:+.7f}"  # POP100, INTPTLAT, INTPTLON
         return "|".join(f)
 
     total = sum(v[2] for v in BLOCKS.values())
@@ -158,6 +160,62 @@ def test_check_catches_wrong_seat_table(built):
     assert any("seats" in p for p in problems) and any("districts" in p for p in problems)
 
 
+def test_check_catches_seat_table_codes_and_floterials(built):
+    out, _ = built
+    wrong = yaml.safe_load(yaml.safe_dump(SEATS))
+    wrong["states"][ST]["sldu"]["seats_by_district"] = {"009": 2}  # no such TIGER district
+    wrong["states"][ST]["sldl"].update(floterial_seats=0, floterial_districts={"X|1": 1}, total_districts=3)
+    _, problems = check(out, wrong)
+    assert any("not TIGER districts" in p for p in problems)
+    assert any("floterial district seats 1 != floterial_seats 0" in p for p in problems)
+    assert any("1 base + 1 floterial districts != 3" in p for p in problems)
+
+
+def _corrupt(out: Path, tmp: Path, table: str, change) -> Path:
+    """Copy the synthetic build to tmp with one table changed."""
+    dest = tmp / "corrupt"
+    dest.mkdir()
+    for f in out.glob("*.parquet"):
+        df = pl.read_parquet(f)
+        (change(df) if f.stem == table else df).write_parquet(dest / f.name)
+    return dest
+
+
+@pytest.mark.parametrize("table, change, expected", [
+    ("sld_block_assignment", lambda df: pl.concat([df, df.head(1)]), "appear more than once"),
+    ("sld_districts", lambda df: df.with_columns(pop_2020=pl.when(pl.col("is_unassigned") & (pl.col("chamber") == "sldu"))
+                                                 .then(5).when(pl.col("district_geoid") == "42001").then(5)
+                                                 .otherwise(pl.col("pop_2020"))), "residents in ZZZ"),
+    ("state_totals", lambda df: df.with_columns(state_pop_2020=pl.col("state_pop_2020") + 1), "!= state total"),
+    ("sld_crosswalk", lambda df: df.filter(~((pl.col("chamber") == "sldu") & (pl.col("target_type") == "tract")
+                                             & (pl.col("district") == "001"))), "crosswalk population"),
+])
+def test_check_catches_corrupted_outputs(built, tmp_path, table, change, expected):
+    out, _ = built
+    _, problems = check(_corrupt(out, tmp_path, table, change), SEATS)
+    assert any(expected in p for p in problems), problems
+
+
+def test_refresh_never_replaces_a_good_zip_with_a_rejected_download(tmp_path, monkeypatch):
+    sources = b.load_sources()
+    good = tmp_path / "census_sld_bef" / "sldu26.zip"
+    good.parent.mkdir()
+    with zipfile.ZipFile(good, "w") as z:
+        z.writestr("NationalSLDU26.txt", "GEOID,STATEFP,COUNTYFP,TRACTCE,BLOCKCE,SLDUST\n")
+    before = good.read_bytes()
+
+    def rejected(url, dest, **kw):  # the firewall's HTML page, served with HTTP 200
+        dest.write_text("<html><head><title>Request Rejected</title></head></html>")
+        return {"url": url, "bytes": dest.stat().st_size, "sha256": "x"}
+
+    monkeypatch.setattr(b, "download", rejected)
+    monkeypatch.setattr(b.time, "sleep", lambda s: None)
+    monkeypatch.setattr(b, "planned_files", lambda srcs, fips: [("census_sld_bef", "https://example.org/sldu26.zip", "sldu26.zip")])
+    with pytest.raises(RuntimeError, match="not a zip"):
+        b.fetch(tmp_path, sources, [ST], refresh=True)
+    assert good.read_bytes() == before and not list(good.parent.glob("*.download"))
+
+
 def test_pl_reader_rejects_header_and_segment_mismatch(tmp_path):
     _pl_zip(tmp_path / "pa2020.pl.zip")
     with zipfile.ZipFile(tmp_path / "pa2020.pl.zip") as z:
@@ -209,3 +267,23 @@ def test_all_states_on_full_build():
     assert problems == []
     pa = next(ln for ln in lines if ln.startswith("PA"))
     assert "13,002,700" in pa and " 50 dist" in pa and "203 dist" in pa
+
+
+# Populations from the PL 94-171 county (050) and place (160) summary records, not from the blocks, so a
+# misread county or place column in the block records fails here even though shares still add up to 1.
+ANCHORS = [("county", "42101", 1_603_797),   # Philadelphia County, PA
+           ("place", "4260000", 1_603_797),  # Philadelphia city, PA
+           ("county", "06037", 10_014_009),  # Los Angeles County, CA
+           ("place", "3651000", 8_804_190),  # New York city, NY
+           ("county", "48201", 4_731_145)]   # Harris County, TX
+
+
+@pytest.mark.skipif(not (FULL / "sld_crosswalk.parquet").exists(), reason="run `make districts` first (large download)")
+@pytest.mark.parametrize("target_type, geoid, pop", ANCHORS)
+def test_full_build_matches_published_county_and_place_totals(target_type, geoid, pop):
+    x = (pl.scan_parquet(FULL / "sld_crosswalk.parquet")
+         .filter((pl.col("target_type") == target_type) & (pl.col("target_geoid") == geoid)).collect())
+    for ch in ("sldu", "sldl"):
+        rows = x.filter(pl.col("chamber") == ch)
+        assert rows["pop"].sum() == pop, (ch, geoid)
+        assert rows["share_of_target"].sum() == pytest.approx(1.0, abs=1e-9)
