@@ -1537,7 +1537,37 @@
    "expected": "every state's ADU benchmark falls by roughly the share (about 0.5×), slightly less through lot depletion and the uptake cap; the other-types variant is unchanged; benchmark + other types ≈ all-type permits in California; non-ADU results unchanged",
    "rule": "keep if only ADU results change and the California all-types total lands near HCD's all-type level; report the measured effect per golden state and for PA and NH; accept golden under E-054; then unblock the all-types total",
    "registered": "2026-10-16",
-   "decision": "pending"
+   "decision": "keep",
+   "before": {
+    "adu_benchmark_p50_production_draws": {
+     "PA": 9609,
+     "NH": 49,
+     "CA": 84500,
+     "TX": 37230,
+     "FL": 20306,
+     "OH": 6645,
+     "WA": 8183
+    }
+   },
+   "after": {
+    "adu_benchmark_p50_production_draws": {
+     "PA": 5045,
+     "NH": 26,
+     "CA": 44414,
+     "TX": 19587,
+     "FL": 10681,
+     "OH": 3480,
+     "WA": 4318
+    },
+    "ratio": "0.52-0.53x in every state",
+    "pa_80pct": "5,592-15,042 -> 2,895-8,030",
+    "other_types_variant": "unchanged",
+    "all_types_total_CA": 89150,
+    "non_ADU_results": "unchanged",
+    "as_of_ca_2017_retrocast": "reproduces the pre-registered 6,848 / 12,618 / 22,442 exactly (share not applied as of a past date)"
+   },
+   "note": "Measured, not assumed: fitting the detached benchmark on the detached share (UC Berkeley CCI 2021, 53%, ranged 0.40-0.65) lowers every state's ADU benchmark to about 0.53x; the other-types variant and all non-ADU results are unchanged, and California's all-types total (89,150) is now close to the old all-type level (84,500), so the double count is gone and the all-types total is unblocked for pre-registration. The survey share is post-2017 evidence and is never applied in as-of runs (nor is the variant) unless a case overlay sets pre-cutoff values. Golden accepted under E-054.",
+   "closed": "2026-10-16"
   }
  ]
 }

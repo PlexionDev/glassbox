@@ -25,7 +25,8 @@
    "known_weakness": "ADU outcome counts include types the detached benchmark leaves out (conversions dominate where garages are plentiful); ADU uptake's response to home values is not pinned by out-of-state evidence (E-051: production β kept, range wide)",
    "prereg_commit": "d669f5dd87a13ac42212c2f6ae2ce80a749df92d",
    "pushed": "2026-10-16T16:55:58Z",
-   "decision": "D-075"
+   "decision": "D-075",
+   "benchmark_change_after_scoring": "The ADU benchmark definition was tightened after this case was scored: its level is now fitted on detached permits only (E-054, D-076), and future ADU cases are scored on detached-only outcomes where the data allow. This case stands as pre-registered: gross all-type ADUs on both the forecast and the outcome side."
   }
  ],
  "fresh_cases_pending": [

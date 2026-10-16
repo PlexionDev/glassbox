@@ -235,7 +235,9 @@ def test_extract_rejects_unknown_measures_and_scenarios():
             R.extract(run, f | bad)
 
 
-def test_all_types_cannot_be_preregistered_while_it_double_counts():
+def test_all_types_total_is_scorable_after_e054_and_absent_runs_refuse():
     run = {"score_years": {"years": [2018, 2019], "baseline": {"p50": 1}, "scenarios": {"adu_all_types": {"adu_permits_gross": {"p50": 9}}}}}
-    with pytest.raises(SystemExit, match="twice"):
-        R.extract(run, {"geography": "state", "measure": "adu_gross", "scenario": "adu_all_types", "years": [2018, 2019]})
+    f = {"geography": "state", "measure": "adu_gross", "scenario": "adu_all_types", "years": [2018, 2019]}
+    assert R.extract(run, f)["p50"] == 9
+    with pytest.raises(SystemExit):  # an as-of run without the variant has no all-types entry
+        R.extract({"score_years": {"years": [2018, 2019], "baseline": {"p50": 1}, "scenarios": {}}}, f)

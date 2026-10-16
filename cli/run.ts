@@ -569,6 +569,12 @@ async function main(): Promise<void> {
   const usePrior = !!refitAdded && Object.values(priorIds).every((id) => refitAdded.parameters.some((q) => q.id === id));
   if (usePrior && aduCalibration.length) throw new Error("refit gives ADU prior rates but the as-of data still has California ADU permits; use one or the other");
   if (usePrior) for (const name of caByName.keys()) if (!lockedUptake.has(name)) aduCalibration.push(...calRow(name, 0, lastYear));
+  // E-054 (D-076): the benchmark's level is fitted on the detached share of California's ADU permits. The share is
+  // post-2017 survey evidence, so an as-of run applies it only if the case's overlay sets it (pre-cutoff evidence);
+  // the other-types variant likewise runs as of a past date only when the overlay sets its shares.
+  const overlaySets = (id: string) => overlayIds.includes(id);
+  const detachedShareFor = (p: Draws) => (!asOf || overlaySets("adu_detached_share_ca") ? get(p, "adu_detached_share_ca") : undefined);
+  const typesAllowed = !asOf || ["garage", "interior", "attached"].every((k) => overlaySets(`adu_types_share_${k}`));
   if (aduCalibration.length === 0) throw new Error(asOf ? "no California ADU permits before the cutoff: the refit overlay needs adu_prior_mature_rate_urban and _not_urban" : "no California ADU calibration rows — run `make data`");
   const byConfidence = (["high", "medium", "low"] as const).map((k) => `${eligibility.filter((e) => e.confidence === k).length} ${k}`).join(", ");
 
@@ -654,7 +660,7 @@ async function main(): Promise<void> {
   const calibrationCreditFor = (D: number) => stressCredit && D === draws
     ? { riskPremium: get(unpinned, "risk_premium_small_builder"), constructionSpread: get(unpinned, "construction_rate_spread") } : undefined;
   const scenarios = (p: Draws, D: number, baseCY: Float64Array[][]) => ({
-    adu: () => (ensureHazards(p, D, "adu"), runAduBenchmark({ counties: contexts, reference: aduRef, treasury10y: treasuryForProjects, years, draws: D, params: p, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(p), calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS, calibrationCredit: calibrationCreditFor(D), priorRate: usePrior ? { urban: get(p, priorIds.urban), "not urban": get(p, priorIds["not urban"]) } : undefined })),
+    adu: () => (ensureHazards(p, D, "adu"), runAduBenchmark({ counties: contexts, reference: aduRef, treasury10y: treasuryForProjects, years, draws: D, params: p, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(p), calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS, calibrationCredit: calibrationCreditFor(D), priorRate: usePrior ? { urban: get(p, priorIds.urban), "not urban": get(p, priorIds["not urban"]) } : undefined, calibrationShare: detachedShareFor(p) })),
     middle: () => (ensureHazards(p, D, "middle"), runMissingMiddleBenchmark({ counties: contexts, reference: mmRef, treasury10y: treasuryForProjects, years, draws: D, params: p, minUnits: v(bench, "middle_min_units"), maxUnits: v(bench, "middle_max_units"), rateShift: shift0 / 100, costFactor: costFactorMid, premiumShift })),
     parking: () => (ensureHazards(p, D, "own"), runParkingBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p })),
     tod: (homes = todHomes, market = true) => (ensureHazards(p, D, "midrise"), runTodBenchmark({ counties: contexts, stationAreaHomes: homes, years, draws: D, params: p, anchor: market ? todAnchor : undefined, treasury10y, rateShift: shift0 / 100, costFactor: costFactorMid, premiumShift })),
@@ -671,7 +677,7 @@ async function main(): Promise<void> {
   // ADU other-types variant (D-076, E-053): garage conversions, interior conversions or junior ADUs, attached additions,
   // each with its own size, cost, rent, eligible-lot share and share of California's permits. Never part of the benchmark.
   const TYPE_NAMES = { garage: "garage_conversion", interior: "interior_conversion_or_junior_adu", attached: "attached_addition" } as const;
-  const aduTypes = timed("adu other types", () => (Object.keys(TYPE_NAMES) as (keyof typeof TYPE_NAMES)[]).map((k) => runAduBenchmark({
+  const aduTypes = !typesAllowed ? [] : timed("adu other types", () => (Object.keys(TYPE_NAMES) as (keyof typeof TYPE_NAMES)[]).map((k) => runAduBenchmark({
     counties: contexts, reference: aduRef, treasury10y: treasuryForProjects, years, draws, params, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(params),
     calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS, calibrationCredit: calibrationCreditFor(draws),
     priorRate: usePrior ? { urban: get(params, priorIds.urban), "not urban": get(params, priorIds["not urban"]) } : undefined,
@@ -707,9 +713,10 @@ async function main(): Promise<void> {
       baseline: roundRange(range(sum(baseYear))),
       scenarios: {
         adu_benchmark: { increment_net: inc(adu), adu_permits_gross: roundRange(range(sum(adu.grossStateYearDraws))), adu_permits_gross_before_absorption: roundRange(range(sum(adu.grossBeforeAbsorptionStateYearDraws))) },
-        // All-type comparator (D-076): the detached benchmark plus the other-types variant, gross, summed draw by draw.
-        adu_all_types: { increment_net: roundRange(range(sum(years.map((_, h) => Float64Array.from({ length: draws }, (_, d) => adu.stateYearDraws![h]![d]! + aduTypes.reduce((t, r) => t + r.stateYearDraws![h]![d]!, 0)))))),
-          adu_permits_gross: roundRange(range(sum(years.map((_, h) => Float64Array.from({ length: draws }, (_, d) => adu.grossStateYearDraws[h]![d]! + aduTypes.reduce((t, r) => t + r.grossStateYearDraws[h]![d]!, 0)))))) },
+        // All-type comparator (D-076, E-054): the detached benchmark plus the other-types variant, gross, summed draw by
+        // draw; only when the variant runs (as of a past date, only if the case's overlay sets the type shares).
+        ...(aduTypes.length ? { adu_all_types: { increment_net: roundRange(range(sum(years.map((_, h) => Float64Array.from({ length: draws }, (_, d) => adu.stateYearDraws![h]![d]! + aduTypes.reduce((t, r) => t + r.stateYearDraws![h]![d]!, 0)))))),
+          adu_permits_gross: roundRange(range(sum(years.map((_, h) => Float64Array.from({ length: draws }, (_, d) => adu.grossStateYearDraws[h]![d]! + aduTypes.reduce((t, r) => t + r.grossStateYearDraws[h]![d]!, 0)))))) } } : {}),
         missing_middle_benchmark: { increment_net: inc(middle) }, parking_benchmark: { increment_net: inc(parking) },
         tod_benchmark: { increment_net: inc(tod) }, fee_benchmark: { increment_net: inc(fees) },
       },
@@ -991,12 +998,12 @@ async function main(): Promise<void> {
       ] } } : {}),
     ...(placeOut ? { place: placeOut } : {}),
     ...(scoreYearsOut ? { score_years: scoreYearsOut } : {}),
-    adu_types_variant: {
-      method: "ADU types the benchmark leaves out (D-076): garage conversions, interior conversions or junior ADUs, and attached additions, each with its own size, cost per sq ft and rent relative to the detached benchmark, the share of single-family lots where it is possible (conversions need no yard room), and a level fitted on its share of California's all-type ADU permits (UC Berkeley CCI 2021 owner survey; EIA RECS 2020). Increments over the baseline, net of substitution. Not part of the contest benchmark. Reused from the detached benchmark, unexamined: hazard cost multipliers apply to the full cost (overstated for conversions, which build no new structure), and outside California the benchmark's transfer factor applies to every type. Caution: the detached benchmark is still fitted on all-type permits, so benchmark + other types counts the other types about twice until the benchmark is refitted on detached permits only (decision pending).",
+    ...(aduTypes.length ? { adu_types_variant: {
+      method: "ADU types the benchmark leaves out (D-076): garage conversions, interior conversions or junior ADUs, and attached additions, each with its own size, cost per sq ft and rent relative to the detached benchmark, the share of single-family lots where it is possible (conversions need no yard room), and a level fitted on its share of California's all-type ADU permits (UC Berkeley CCI 2021 owner survey; EIA RECS 2020). Increments over the baseline, net of substitution. Not part of the contest benchmark. Reused from the detached benchmark, unexamined: hazard cost multipliers apply to the full cost (overstated for conversions, which build no new structure), and outside California the benchmark's transfer factor applies to every type. The detached benchmark is fitted on the detached share of permits (E-054), so benchmark + other types covers all ADU types once.",
       components: Object.fromEntries(aduTypes.map((r) => [r.scenario, { five_year_total: roundRange(r.state.total) }])),
       other_types_five_year_total: roundRange(range(otherTypesDraws)),
       all_types_five_year_total: { ...roundRange(range(allTypesDraws)), note: "detached benchmark + other types, summed draw by draw" },
-    },
+    } } : { adu_types_variant: { status: "not run as of a past date: the type shares are post-2017 evidence (set them in the case overlay to run it)" } }),
     outcome: "housing units authorized by building permits (Census BPS); scenarios are relative to current law",
     history_years: [input.years[0], lastYear],
     forecast_years: baseline.years,

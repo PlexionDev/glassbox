@@ -223,6 +223,10 @@ export function runAduBenchmark(args: {
    * places' ADU permits (the level is fitted on that share of the permits). Types that need yard room use the lot-room
    * adjustment; conversions do not.
    */
+  /** E-054 (D-076): the share of the calibration places' ADU permits that are the benchmark's own type (detached), per
+   *  draw; the benchmark's level is fitted on that share. Omitted = all permits (as-of retrocasts, where the share is
+   *  post-cutoff evidence). Ignored when `variant` is set (it has its own share). */
+  calibrationShare?: Float64Array;
   variant?: { name: string; sqft: Float64Array; costRatio: Float64Array; rentRatio: Float64Array; lotShare: Float64Array; permitShare: Float64Array; needsYardRoom: boolean };
 }): ScenarioResult & { currentLawAlone?: Range; uptakeLevels: Record<string, Range>; grossStateYearDraws: Float64Array[]; grossBeforeAbsorptionStateYearDraws: Float64Array[] } {
   const { counties, reference, treasury10y, years, draws: D, params, currentLaw: law } = args;
@@ -282,7 +286,7 @@ export function runAduBenchmark(args: {
     const num: Record<string, number> = {}, den: Record<string, number> = {};
     for (const o of args.calibration) {
       const k = typeOfCal(o);
-      num[k] = (num[k] ?? 0) + (args.priorRate ? args.priorRate[k]![d]! * o.sfDetached : o.permits) * (v ? v.permitShare[d]! : 1);
+      num[k] = (num[k] ?? 0) + (args.priorRate ? args.priorRate[k]![d]! * o.sfDetached : o.permits) * (v ? v.permitShare[d]! : args.calibrationShare ? args.calibrationShare[d]! : 1);
       den[k] = (den[k] ?? 0) + pencil(d, o.medianGrossRent, o.costScaler, 0, 0, o.treasury10y, calPremium, calSpread) * o.sfDetached * valueFactor(o.medianValue, d, calRef[k]!) * (v ? v.lotShare[d]! : 1); // a type's level is per lot where it is possible
     }
     const allNum = Object.values(num).reduce((a, b) => a + b, 0), allDen = Object.values(den).reduce((a, b) => a + b, 0);

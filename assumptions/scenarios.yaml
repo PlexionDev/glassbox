@@ -914,3 +914,22 @@ parameters:
             Wide range; regional basement shares would sharpen it.
     evidence: judgment
     last_reviewed: 2026-10-16
+
+  - id: adu_detached_share_ca
+    label: Share of California ADU permits that are detached new construction (fits the detached benchmark's level)
+    value: 0.53
+    distribution: { type: triangular, min: 0.40, mode: 0.53, max: 0.65 }
+    units: share of all ADU permits
+    source: >-
+      Detached new construction was 53% of new California ADUs statewide (owner survey, Figure 4, n = 724); garage
+      conversions ranged from 11–14% of ADUs in most regions to 39% in Los Angeles County, so the detached share is
+      lower there and higher elsewhere
+    citation: >-
+      Chapple, Ganetsos and Lopez, Implementing the Backyard Revolution: Perspectives of California's ADU Owners,
+      UC Berkeley Center for Community Innovation, April 2021 (Figure 4)
+    rationale: >-
+      HCD's ADU permits count every type (E-050), while the benchmark is one detached ADU, so its level is fitted on
+      the detached share (E-054, D-076). Survey of owner-occupied lots, not a permit census: widened. Post-2017
+      evidence, so never applied in as-of retrocast runs.
+    evidence: derived
+    last_reviewed: 2026-10-16

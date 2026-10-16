@@ -4,16 +4,34 @@
  "total": 3,
  "states": {
   "33": {
-   "status": "match",
+   "status": "accepted (E-054)",
+   "changed": {
+    "adu_benchmark_five_year_p50": [
+     50,
+     26
+    ]
+   },
    "seconds": 1.4
   },
   "42": {
-   "status": "match",
+   "status": "accepted (E-054)",
+   "changed": {
+    "adu_benchmark_five_year_p50": [
+     9713,
+     5035
+    ]
+   },
    "seconds": 3.5
   },
   "44": {
-   "status": "match",
-   "seconds": 1
+   "status": "accepted (E-054)",
+   "changed": {
+    "adu_benchmark_five_year_p50": [
+     1023,
+     536
+    ]
+   },
+   "seconds": 1.1
   }
  }
 }

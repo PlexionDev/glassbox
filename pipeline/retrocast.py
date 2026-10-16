@@ -357,10 +357,8 @@ def extract(run: dict, forecast: dict) -> dict:
             raise SystemExit(f"scoring years {forecast['years']}: state geography only, and the run must use --score-years for them")
         if measure == "baseline":
             return sy["baseline"]
-        if scen == "adu_all_types":
-            raise SystemExit("adu_all_types counts the other ADU types about twice until the detached benchmark is refitted on detached "
-                             "permits only (D-076, decision pending): it may not be pre-registered yet")
-        if measure in ("adu_gross", "adu_gross_before_absorption") and scen != "adu_benchmark":
+        # E-054 removed the double count, so the all-types total (benchmark + other types) may be scored on adu_gross.
+        if (measure == "adu_gross" and scen not in ("adu_benchmark", "adu_all_types")) or (measure == "adu_gross_before_absorption" and scen != "adu_benchmark"):
             raise SystemExit(f"{measure} is not defined for {scen}")
         key = {"increment": "increment_net", "adu_gross": "adu_permits_gross", "adu_gross_before_absorption": "adu_permits_gross_before_absorption"}.get(measure)
         if key is None or scen not in sy["scenarios"]:

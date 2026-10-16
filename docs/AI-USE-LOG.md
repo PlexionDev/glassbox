@@ -143,3 +143,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-16 | Claude Code / Claude Opus 5.5 | E-053 ADU other-types variant (model option, run output block, 14 sourced assumptions, all-types comparator for retrocasts; tests) | Independent review before golden acceptance |
 | 2026-10-16 | Claude Code / Claude Opus 5.5 | E-053 review fixes (all-types pre-registration blocked, wording, method notes, E-050 dataset ID) and golden accepted; E-053 closed | Approved conditions from the independent review applied |
 | 2026-10-16 | Claude Code / Claude Opus 5.5 | Pre-registered E-054 (detached benchmark refitted on detached permits) | Text only |
+| 2026-10-16 | Claude Code / Claude Opus 5.5 | E-054: detached benchmark refitted on the detached share; as-of runs keep the share out; all-types total unblocked; golden accepted; calibration-card note | Effect measured in seven states; as-of California run reproduced exactly |
