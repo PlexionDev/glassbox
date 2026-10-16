@@ -1688,7 +1688,26 @@
    "expected": "structural choice phi dominates B for both scenarios (baseline level multiplies the uplift); in A the cost-share and penciling parameters (share_penciling_now, yield_dispersion, land share) lead, with parking_cost_per_space / parking_share_dropped for parking; interactions are material (sum S1 < 0.9) because the output is a product of factors; ranking partly disagrees with squared correlation",
    "rule": "Report only. Success = (1) the top 3 inputs by ST (configuration B, and A) are the same set across two seeds (production seed and seed + 1) for each of the four outputs; (2) the decomposition accounts for the variance: sum S1 <= 1.05 and sum ST >= 0.95 (what is not first-order is interaction). If either fails at the N cap, report the failure and the unstable ranks; nothing in the model changes either way. Compare the ST ranking with the existing tornado and squared-correlation ranking and list where they disagree",
    "registered": "2026-10-16",
-   "decision": "pending"
+   "decision": "keep",
+   "before": {
+    "panel": "one-at-a-time tornado + squared correlation (D-027)",
+    "PA_other_share": "parking 0.909, fees 0.890",
+    "NH_other_share": "parking 0.407, fees 0.550"
+   },
+   "after": {
+    "PA_parking_A_top3_ST": "yield_dispersion 0.425 [0.399, 0.450]; parking_cost_per_space 0.379 [0.360, 0.399]; parking_spaces_required_per_unit 0.121 [0.115, 0.128] (N 8,192; sum S1 0.825, sum ST 1.161)",
+    "PA_fees_A_top3_ST": "yield_dispersion 0.816 [0.794, 0.839]; share_penciling_now 0.181 [0.174, 0.188]; land_share_of_cost 0.033 [0.032, 0.035] (N 8,192; sum S1 0.796, sum ST 1.055)",
+    "PA_baseline_future_ST_config_C": "parking 0.87 [0.72, 1.05], fees 0.89 [0.81, 0.98]: the old other is mostly the simulated baseline future",
+    "PA_structural_config_B": "parking: fit window ST 0.14 (3rd), phi below top 5; fees: fit window 0.18 (2nd), phi 0.06",
+    "NH": "parking A: yield_dispersion 0.443, parking_cost_per_space 0.383, spaces 0.118; fees A: yield_dispersion 0.809, share_penciling_now 0.182, land 0.033; config B led by fit window (0.42 parking, 0.67 fees) and phi (0.32, 0.43); baseline future ST 0.34 (parking), 0.51 (fees)",
+    "rule_1_top3_set_stable_across_two_seeds": "12 of 12 output x configuration cells (order differs in PA parking B and C, NH parking C)",
+    "rule_2_decomposition_accounts": "11 of 12; fails PA fees B (sum S1 1.239 > 1.05, sum ST 1.119): S1 estimates of discrete structural inputs are noisy",
+    "precision": "top-3 ST 95% CI half-width <= 0.03 in all A and B cells; C cells at the 16,384 cap reach 0.165 (PA parking) and 0.087 (PA fees) on the baseline future, whose output is heavy-tailed",
+    "vs_existing_ranking": "configuration A top 5 identical to the tornado top 5 for parking (PA, NH); fees: same top 4, 5th differs (ST demand_job_decline_response, ST 0.0005, vs tornado soft_cost_share); correlation 5th is dg_release_rate_75_84 (PA) / demand_labour_force_decline_response (NH), spurious correlations with parameters fees do not read",
+    "runtime": "PA 364 s, NH 107 s, total 474 s (one core); 0.10-0.43 M model runs per cell"
+   },
+   "note": "Report only; no model change. Partially successful under the registered rule: ranking stable in all cells, variance accounted for in 11 of 12 (PA fees, configuration B, sum S1 1.24 exceeds 1.05; its ST ranking is stable and the sum of ST is 1.12). Main finding: with the baseline future held fixed, parameters explain the parking and fee variance with modest interactions (sum S1 0.80-0.84 in PA); the 91% / 89% the old panel called other is mostly the simulated baseline future, which multiplies every uplift. The parameter ranking agrees with the tornado. Structural choices fixed in production would add variance (fit window more than phi in PA). Precomputed in validation/sensitivity_sobol.json with evidence labels.",
+   "closed": "2026-10-16"
   }
  ]
 }

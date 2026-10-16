@@ -1,0 +1,4953 @@
+{
+ "experiment": "E-061",
+ "decision": "D-086",
+ "method": "Sobol first-order (S1) and total-order (ST) indices of each scenario's five-year state increment: Saltelli (2010) A/B/A_B design with seeded pseudo-random base samples, Jansen (1999) estimators, percentile-bootstrap 95% intervals (1,000 resamples of base rows). Inputs: every varying parameter the scenario reads (traced, including hazard parameters) plus the demand-absorption parameters (absorption recomputed per run), each through its assumption distribution. Configuration A: structural baseline choices at production (φ 0, fit 15 years, cap 0.8) and the baseline future fixed at the production draw nearest the median. B: A plus trend persistence φ ∈ {0, 0.5, 1}, fit window ∈ {10, 15, 20} years and shock cap ∈ {0.6, 0.8, none}, each equally likely (structural what-ifs outside the published range). C: A plus the baseline future (uniform over the production draws), to show how much variance it adds. N doubled from the start value until the 95% interval half-width on ST of each top-3 input is ≤ 0.03 (or the cap); a second seed checks the top-3 ranking. S1 can be slightly negative and ΣS1 can differ from 1 by sampling error; ST − S1 is an input's interaction share. Precomputed: the app shows these numbers, never computes them.",
+ "reading": "ST = share of the result's variance an input is involved in (alone or with others); S1 = alone. Sum of S1 well below 1 means the result is a product of factors whose effects multiply (interactions).",
+ "states": {
+  "33": {
+   "name": "New Hampshire",
+   "fixed_future": {
+    "index": 579,
+    "baseline_state_total": 26715,
+    "baseline_median": 26716
+   },
+   "structural_baseline_state_totals_at_fixed_future": [
+    {
+     "phi": 0,
+     "fit": 10,
+     "cap": 0.6,
+     "total": 94179
+    },
+    {
+     "phi": 0,
+     "fit": 10,
+     "cap": 0.8,
+     "total": 90366
+    },
+    {
+     "phi": 0,
+     "fit": 10,
+     "cap": "none",
+     "total": 90366
+    },
+    {
+     "phi": 0,
+     "fit": 15,
+     "cap": 0.6,
+     "total": 25464
+    },
+    {
+     "phi": 0,
+     "fit": 15,
+     "cap": 0.8,
+     "total": 26715
+    },
+    {
+     "phi": 0,
+     "fit": 15,
+     "cap": "none",
+     "total": 26715
+    },
+    {
+     "phi": 0,
+     "fit": 20,
+     "cap": 0.6,
+     "total": 47992
+    },
+    {
+     "phi": 0,
+     "fit": 20,
+     "cap": 0.8,
+     "total": 46167
+    },
+    {
+     "phi": 0,
+     "fit": 20,
+     "cap": "none",
+     "total": 46169
+    },
+    {
+     "phi": 0.5,
+     "fit": 10,
+     "cap": 0.6,
+     "total": 27855
+    },
+    {
+     "phi": 0.5,
+     "fit": 10,
+     "cap": 0.8,
+     "total": 27855
+    },
+    {
+     "phi": 0.5,
+     "fit": 10,
+     "cap": "none",
+     "total": 27855
+    },
+    {
+     "phi": 0.5,
+     "fit": 15,
+     "cap": 0.6,
+     "total": 23556
+    },
+    {
+     "phi": 0.5,
+     "fit": 15,
+     "cap": 0.8,
+     "total": 23556
+    },
+    {
+     "phi": 0.5,
+     "fit": 15,
+     "cap": "none",
+     "total": 23556
+    },
+    {
+     "phi": 0.5,
+     "fit": 20,
+     "cap": 0.6,
+     "total": 51793
+    },
+    {
+     "phi": 0.5,
+     "fit": 20,
+     "cap": 0.8,
+     "total": 78430
+    },
+    {
+     "phi": 0.5,
+     "fit": 20,
+     "cap": "none",
+     "total": 78427
+    },
+    {
+     "phi": 1,
+     "fit": 10,
+     "cap": 0.6,
+     "total": 103123
+    },
+    {
+     "phi": 1,
+     "fit": 10,
+     "cap": 0.8,
+     "total": 105352
+    },
+    {
+     "phi": 1,
+     "fit": 10,
+     "cap": "none",
+     "total": 105352
+    },
+    {
+     "phi": 1,
+     "fit": 15,
+     "cap": 0.6,
+     "total": 31500
+    },
+    {
+     "phi": 1,
+     "fit": 15,
+     "cap": 0.8,
+     "total": 31075
+    },
+    {
+     "phi": 1,
+     "fit": 15,
+     "cap": "none",
+     "total": 31075
+    },
+    {
+     "phi": 1,
+     "fit": 20,
+     "cap": 0.6,
+     "total": 22607
+    },
+    {
+     "phi": 1,
+     "fit": 20,
+     "cap": 0.8,
+     "total": 20834
+    },
+    {
+     "phi": 1,
+     "fit": 20,
+     "cap": "none",
+     "total": 20254
+    }
+   ],
+   "seconds": 107.3,
+   "scenarios": {
+    "parking": {
+     "configurations": {
+      "A": {
+       "inputs": 21,
+       "N": 8192,
+       "model_runs": 188416,
+       "seconds_seed_1": 3.5,
+       "seconds_seed_2": 3.5,
+       "output_mean": 263,
+       "output_sd": 178,
+       "sum_S1": 0.726,
+       "sum_ST": 1.1743,
+       "interactions_share": 0.274,
+       "top3_ci_half_width_ST": [
+        0.0236,
+        0.0183,
+        0.0067
+       ],
+       "top3_stable_across_seeds": true,
+       "top3_same_order": true,
+       "decomposition_accounts_for_variance": true,
+       "indices": [
+        {
+         "id": "yield_dispersion",
+         "label": "How much project returns vary within a county (σ of log yield)",
+         "evidence": "derived",
+         "S1": 0.3289,
+         "ST": 0.443,
+         "S1_ci95": [
+          0.2979,
+          0.3592
+         ],
+         "ST_ci95": [
+          0.4194,
+          0.4666
+         ]
+        },
+        {
+         "id": "parking_cost_per_space",
+         "label": "Cost to build one parking space (mix of surface and structured)",
+         "evidence": "derived",
+         "S1": 0.2873,
+         "ST": 0.383,
+         "S1_ci95": [
+          0.259,
+          0.3169
+         ],
+         "ST_ci95": [
+          0.365,
+          0.4017
+         ]
+        },
+        {
+         "id": "parking_spaces_required_per_unit",
+         "label": "Parking spaces Pennsylvania zoning typically requires per home",
+         "evidence": "judgment",
+         "S1": 0.073,
+         "ST": 0.1179,
+         "S1_ci95": [
+          0.0429,
+          0.101
+         ],
+         "ST_ci95": [
+          0.1114,
+          0.1247
+         ]
+        },
+        {
+         "id": "parking_share_dropped",
+         "label": "Share of required spaces developers stop building when minimums are removed",
+         "evidence": "sourced",
+         "S1": 0.0688,
+         "ST": 0.1048,
+         "S1_ci95": [
+          0.0415,
+          0.0966
+         ],
+         "ST_ci95": [
+          0.0992,
+          0.1106
+         ]
+        },
+        {
+         "id": "share_penciling_now",
+         "label": "Share of potential projects that pencil under current costs",
+         "evidence": "judgment",
+         "S1": 0.0488,
+         "ST": 0.0955,
+         "S1_ci95": [
+          0.0174,
+          0.0765
+         ],
+         "ST_ci95": [
+          0.09,
+          0.1011
+         ]
+        },
+        {
+         "id": "land_share_of_cost",
+         "label": "Land as a share of total development cost",
+         "evidence": "judgment",
+         "S1": -0.0047,
+         "ST": 0.017,
+         "S1_ci95": [
+          -0.0285,
+          0.0195
+         ],
+         "ST_ci95": [
+          0.016,
+          0.0181
+         ]
+        },
+        {
+         "id": "parking_response_ramp_years",
+         "label": "Years for builders to respond fully to lower parking costs",
+         "evidence": "judgment",
+         "S1": -0.0006,
+         "ST": 0.0119,
+         "S1_ci95": [
+          -0.0231,
+          0.0225
+         ],
+         "ST_ci95": [
+          0.0113,
+          0.0126
+         ]
+        },
+        {
+         "id": "fees_per_unit_pa_now",
+         "label": "Development and connection fees per home in Pennsylvania today",
+         "evidence": "judgment",
+         "S1": -0.0045,
+         "ST": 0.0006,
+         "S1_ci95": [
+          -0.0265,
+          0.0181
+         ],
+         "ST_ci95": [
+          0.0005,
+          0.0006
+         ]
+        },
+        {
+         "id": "demand_job_decline_response",
+         "label": "Absorption lost per point of annual job decline",
+         "evidence": "judgment",
+         "S1": -0.0046,
+         "ST": 0.0004,
+         "S1_ci95": [
+          -0.0265,
+          0.0176
+         ],
+         "ST_ci95": [
+          0.0004,
+          0.0004
+         ]
+        },
+        {
+         "id": "demand_labour_force_decline_response",
+         "label": "How much a shrinking labour force slows absorption of added homes",
+         "evidence": "derived",
+         "S1": -0.0053,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0268,
+          0.0172
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_cost_in_valuation_share",
+         "label": "Share of local hazard construction costs already reflected in county permit valuations",
+         "evidence": "judgment",
+         "S1": -0.0055,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0271,
+          0.0168
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_snow_moderate_middle",
+         "label": "Snow: moderate roof snow loads (HUD Middle roof-load zone, ≈ 30 psf design) — missing middle",
+         "evidence": "judgment",
+         "S1": -0.0057,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0273,
+          0.0167
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_cold_cz5_middle",
+         "label": "Cold climate: IECC climate zone 5 (insulation vs zones 3–4) — missing middle",
+         "evidence": "derived",
+         "S1": -0.0056,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0273,
+          0.0168
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "soft_cost_share",
+         "label": "Soft costs (design, permits, insurance, overhead) as a share of construction cost",
+         "evidence": "derived",
+         "S1": -0.0055,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0271,
+          0.0169
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_cold_cz6_middle",
+         "label": "Cold climate: IECC climate zone 6 (insulation + deeper frost foundations) — missing middle",
+         "evidence": "derived",
+         "S1": -0.0055,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0272,
+          0.0169
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_flood_new_building_share",
+         "label": "New buildings in mapped flood zones relative to the zone's share of mapped land",
+         "evidence": "judgment",
+         "S1": -0.0056,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0271,
+          0.0169
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_flood_a_middle",
+         "label": "Flood: building in a Special Flood Hazard Area (A zones) — elevation about 3 ft above grade incl. 1 ft freeboard, flood vents, flood-resistant materials — missing middle",
+         "evidence": "derived",
+         "S1": -0.0055,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0272,
+          0.0169
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_flood_v_middle",
+         "label": "Flood: coastal high-hazard V zones — open pile foundation, breakaway walls — missing middle",
+         "evidence": "judgment",
+         "S1": -0.0055,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0272,
+          0.0169
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "demand_absorption_floor",
+         "label": "Smallest share of added supply absorbed within five years, even in weak markets",
+         "evidence": "judgment",
+         "S1": -0.0055,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0272,
+          0.0169
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "demand_healthy_vacancy",
+         "label": "Share of homes for rent or for sale that signals a balanced market",
+         "evidence": "judgment",
+         "S1": -0.0055,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0272,
+          0.0169
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "demand_vacancy_response",
+         "label": "Absorption lost per point of excess vacancy",
+         "evidence": "judgment",
+         "S1": -0.0055,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0272,
+          0.0169
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        }
+       ],
+       "second_seed_top5": [
+        {
+         "id": "yield_dispersion",
+         "S1": 0.3369,
+         "ST": 0.4225
+        },
+        {
+         "id": "parking_cost_per_space",
+         "S1": 0.3083,
+         "ST": 0.3712
+        },
+        {
+         "id": "parking_spaces_required_per_unit",
+         "S1": 0.0791,
+         "ST": 0.1171
+        },
+        {
+         "id": "parking_share_dropped",
+         "S1": 0.0678,
+         "ST": 0.0985
+        },
+        {
+         "id": "share_penciling_now",
+         "S1": 0.0815,
+         "ST": 0.0922
+        }
+       ]
+      },
+      "B": {
+       "inputs": 24,
+       "N": 16384,
+       "model_runs": 425984,
+       "seconds_seed_1": 8.8,
+       "seconds_seed_2": 8.8,
+       "output_mean": 403,
+       "output_sd": 358,
+       "sum_S1": 0.5623,
+       "sum_ST": 1.5643,
+       "interactions_share": 0.4377,
+       "top3_ci_half_width_ST": [
+        0.0202,
+        0.0167,
+        0.0147
+       ],
+       "top3_stable_across_seeds": true,
+       "top3_same_order": true,
+       "decomposition_accounts_for_variance": true,
+       "indices": [
+        {
+         "id": "fit_window_years",
+         "label": "Fit window ∈ {10, 15, 20} years (structural; production 15)",
+         "evidence": "structural choice (fixed in production)",
+         "S1": 0.0596,
+         "ST": 0.4208,
+         "S1_ci95": [
+          0.0307,
+          0.0896
+         ],
+         "ST_ci95": [
+          0.4008,
+          0.4411
+         ]
+        },
+        {
+         "id": "trend_persistence_phi",
+         "label": "Trend persistence φ ∈ {0, 0.5, 1} (structural; production 0)",
+         "evidence": "structural choice (fixed in production)",
+         "S1": -0.0123,
+         "ST": 0.3195,
+         "S1_ci95": [
+          -0.0466,
+          0.0217
+         ],
+         "ST_ci95": [
+          0.3028,
+          0.3361
+         ]
+        },
+        {
+         "id": "yield_dispersion",
+         "label": "How much project returns vary within a county (σ of log yield)",
+         "evidence": "derived",
+         "S1": 0.1881,
+         "ST": 0.2974,
+         "S1_ci95": [
+          0.1612,
+          0.2167
+         ],
+         "ST_ci95": [
+          0.2826,
+          0.312
+         ]
+        },
+        {
+         "id": "parking_cost_per_space",
+         "label": "Cost to build one parking space (mix of surface and structured)",
+         "evidence": "derived",
+         "S1": 0.1494,
+         "ST": 0.2642,
+         "S1_ci95": [
+          0.1212,
+          0.1765
+         ],
+         "ST_ci95": [
+          0.2503,
+          0.2791
+         ]
+        },
+        {
+         "id": "parking_spaces_required_per_unit",
+         "label": "Parking spaces Pennsylvania zoning typically requires per home",
+         "evidence": "judgment",
+         "S1": 0.0341,
+         "ST": 0.0872,
+         "S1_ci95": [
+          0.0092,
+          0.0565
+         ],
+         "ST_ci95": [
+          0.0822,
+          0.0921
+         ]
+        },
+        {
+         "id": "parking_share_dropped",
+         "label": "Share of required spaces developers stop building when minimums are removed",
+         "evidence": "sourced",
+         "S1": 0.0494,
+         "ST": 0.0761,
+         "S1_ci95": [
+          0.0265,
+          0.0711
+         ],
+         "ST_ci95": [
+          0.0721,
+          0.08
+         ]
+        },
+        {
+         "id": "share_penciling_now",
+         "label": "Share of potential projects that pencil under current costs",
+         "evidence": "judgment",
+         "S1": 0.0185,
+         "ST": 0.067,
+         "S1_ci95": [
+          -0.006,
+          0.0422
+         ],
+         "ST_ci95": [
+          0.0627,
+          0.0713
+         ]
+        },
+        {
+         "id": "land_share_of_cost",
+         "label": "Land as a share of total development cost",
+         "evidence": "judgment",
+         "S1": 0.015,
+         "ST": 0.0123,
+         "S1_ci95": [
+          -0.0021,
+          0.0331
+         ],
+         "ST_ci95": [
+          0.0117,
+          0.0131
+         ]
+        },
+        {
+         "id": "shock_cap_log",
+         "label": "Shock cap ∈ {0.6, 0.8, none} (structural; production 0.8)",
+         "evidence": "structural choice (fixed in production)",
+         "S1": 0.0002,
+         "ST": 0.0116,
+         "S1_ci95": [
+          -0.0164,
+          0.0167
+         ],
+         "ST_ci95": [
+          0.0104,
+          0.0129
+         ]
+        },
+        {
+         "id": "parking_response_ramp_years",
+         "label": "Years for builders to respond fully to lower parking costs",
+         "evidence": "judgment",
+         "S1": 0.005,
+         "ST": 0.0074,
+         "S1_ci95": [
+          -0.0117,
+          0.0214
+         ],
+         "ST_ci95": [
+          0.007,
+          0.0078
+         ]
+        },
+        {
+         "id": "fees_per_unit_pa_now",
+         "label": "Development and connection fees per home in Pennsylvania today",
+         "evidence": "judgment",
+         "S1": 0.0034,
+         "ST": 0.0005,
+         "S1_ci95": [
+          -0.0124,
+          0.0193
+         ],
+         "ST_ci95": [
+          0.0004,
+          0.0005
+         ]
+        },
+        {
+         "id": "demand_job_decline_response",
+         "label": "Absorption lost per point of annual job decline",
+         "evidence": "judgment",
+         "S1": 0.0038,
+         "ST": 0.0002,
+         "S1_ci95": [
+          -0.0122,
+          0.0197
+         ],
+         "ST_ci95": [
+          0.0001,
+          0.0002
+         ]
+        },
+        {
+         "id": "demand_labour_force_decline_response",
+         "label": "How much a shrinking labour force slows absorption of added homes",
+         "evidence": "derived",
+         "S1": 0.0044,
+         "ST": 0.0001,
+         "S1_ci95": [
+          -0.0115,
+          0.0206
+         ],
+         "ST_ci95": [
+          0.0001,
+          0.0001
+         ]
+        },
+        {
+         "id": "hz_cost_in_valuation_share",
+         "label": "Share of local hazard construction costs already reflected in county permit valuations",
+         "evidence": "judgment",
+         "S1": 0.0041,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0119,
+          0.02
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_snow_moderate_middle",
+         "label": "Snow: moderate roof snow loads (HUD Middle roof-load zone, ≈ 30 psf design) — missing middle",
+         "evidence": "judgment",
+         "S1": 0.004,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0119,
+          0.02
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_cold_cz6_middle",
+         "label": "Cold climate: IECC climate zone 6 (insulation + deeper frost foundations) — missing middle",
+         "evidence": "derived",
+         "S1": 0.004,
+         "ST": 0,
+         "S1_ci95": [
+          -0.012,
+          0.0201
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_cold_cz5_middle",
+         "label": "Cold climate: IECC climate zone 5 (insulation vs zones 3–4) — missing middle",
+         "evidence": "derived",
+         "S1": 0.004,
+         "ST": 0,
+         "S1_ci95": [
+          -0.012,
+          0.02
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "soft_cost_share",
+         "label": "Soft costs (design, permits, insurance, overhead) as a share of construction cost",
+         "evidence": "derived",
+         "S1": 0.004,
+         "ST": 0,
+         "S1_ci95": [
+          -0.012,
+          0.02
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_flood_new_building_share",
+         "label": "New buildings in mapped flood zones relative to the zone's share of mapped land",
+         "evidence": "judgment",
+         "S1": 0.0039,
+         "ST": 0,
+         "S1_ci95": [
+          -0.012,
+          0.0199
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_flood_a_middle",
+         "label": "Flood: building in a Special Flood Hazard Area (A zones) — elevation about 3 ft above grade incl. 1 ft freeboard, flood vents, flood-resistant materials — missing middle",
+         "evidence": "derived",
+         "S1": 0.004,
+         "ST": 0,
+         "S1_ci95": [
+          -0.012,
+          0.02
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_flood_v_middle",
+         "label": "Flood: coastal high-hazard V zones — open pile foundation, breakaway walls — missing middle",
+         "evidence": "judgment",
+         "S1": 0.0039,
+         "ST": 0,
+         "S1_ci95": [
+          -0.012,
+          0.02
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "demand_absorption_floor",
+         "label": "Smallest share of added supply absorbed within five years, even in weak markets",
+         "evidence": "judgment",
+         "S1": 0.0039,
+         "ST": 0,
+         "S1_ci95": [
+          -0.012,
+          0.02
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "demand_healthy_vacancy",
+         "label": "Share of homes for rent or for sale that signals a balanced market",
+         "evidence": "judgment",
+         "S1": 0.0039,
+         "ST": 0,
+         "S1_ci95": [
+          -0.012,
+          0.02
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "demand_vacancy_response",
+         "label": "Absorption lost per point of excess vacancy",
+         "evidence": "judgment",
+         "S1": 0.0039,
+         "ST": 0,
+         "S1_ci95": [
+          -0.012,
+          0.02
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        }
+       ],
+       "second_seed_top5": [
+        {
+         "id": "fit_window_years",
+         "S1": 0.0974,
+         "ST": 0.421
+        },
+        {
+         "id": "trend_persistence_phi",
+         "S1": -0.0038,
+         "ST": 0.308
+        },
+        {
+         "id": "yield_dispersion",
+         "S1": 0.2099,
+         "ST": 0.2938
+        },
+        {
+         "id": "parking_cost_per_space",
+         "S1": 0.1665,
+         "ST": 0.2687
+        },
+        {
+         "id": "parking_spaces_required_per_unit",
+         "S1": 0.0482,
+         "ST": 0.0872
+        }
+       ]
+      },
+      "C": {
+       "inputs": 22,
+       "N": 16384,
+       "model_runs": 393216,
+       "seconds_seed_1": 7.5,
+       "seconds_seed_2": 7.4,
+       "output_mean": 269,
+       "output_sd": 219,
+       "sum_S1": 0.8879,
+       "sum_ST": 1.2456,
+       "interactions_share": 0.1121,
+       "top3_ci_half_width_ST": [
+        0.0342,
+        0.0207,
+        0.0165
+       ],
+       "top3_stable_across_seeds": true,
+       "top3_same_order": false,
+       "decomposition_accounts_for_variance": true,
+       "indices": [
+        {
+         "id": "baseline_future",
+         "label": "Simulated baseline future (one of 1,000 production draws)",
+         "evidence": "simulated future",
+         "S1": 0.1934,
+         "ST": 0.3363,
+         "S1_ci95": [
+          0.1464,
+          0.2381
+         ],
+         "ST_ci95": [
+          0.3038,
+          0.3722
+         ]
+        },
+        {
+         "id": "yield_dispersion",
+         "label": "How much project returns vary within a county (σ of log yield)",
+         "evidence": "derived",
+         "S1": 0.2346,
+         "ST": 0.3314,
+         "S1_ci95": [
+          0.2033,
+          0.2688
+         ],
+         "ST_ci95": [
+          0.311,
+          0.3525
+         ]
+        },
+        {
+         "id": "parking_cost_per_space",
+         "label": "Cost to build one parking space (mix of surface and structured)",
+         "evidence": "derived",
+         "S1": 0.207,
+         "ST": 0.2992,
+         "S1_ci95": [
+          0.177,
+          0.2368
+         ],
+         "ST_ci95": [
+          0.2835,
+          0.3165
+         ]
+        },
+        {
+         "id": "parking_spaces_required_per_unit",
+         "label": "Parking spaces Pennsylvania zoning typically requires per home",
+         "evidence": "judgment",
+         "S1": 0.0591,
+         "ST": 0.0954,
+         "S1_ci95": [
+          0.0362,
+          0.0824
+         ],
+         "ST_ci95": [
+          0.09,
+          0.101
+         ]
+        },
+        {
+         "id": "parking_share_dropped",
+         "label": "Share of required spaces developers stop building when minimums are removed",
+         "evidence": "sourced",
+         "S1": 0.0623,
+         "ST": 0.0813,
+         "S1_ci95": [
+          0.0391,
+          0.0841
+         ],
+         "ST_ci95": [
+          0.0764,
+          0.086
+         ]
+        },
+        {
+         "id": "share_penciling_now",
+         "label": "Share of potential projects that pencil under current costs",
+         "evidence": "judgment",
+         "S1": 0.0435,
+         "ST": 0.0772,
+         "S1_ci95": [
+          0.0143,
+          0.0688
+         ],
+         "ST_ci95": [
+          0.0725,
+          0.0824
+         ]
+        },
+        {
+         "id": "land_share_of_cost",
+         "label": "Land as a share of total development cost",
+         "evidence": "judgment",
+         "S1": 0.0107,
+         "ST": 0.0139,
+         "S1_ci95": [
+          -0.007,
+          0.0287
+         ],
+         "ST_ci95": [
+          0.0131,
+          0.0147
+         ]
+        },
+        {
+         "id": "parking_response_ramp_years",
+         "label": "Years for builders to respond fully to lower parking costs",
+         "evidence": "judgment",
+         "S1": 0.0107,
+         "ST": 0.01,
+         "S1_ci95": [
+          -0.0064,
+          0.0271
+         ],
+         "ST_ci95": [
+          0.0095,
+          0.0106
+         ]
+        },
+        {
+         "id": "fees_per_unit_pa_now",
+         "label": "Development and connection fees per home in Pennsylvania today",
+         "evidence": "judgment",
+         "S1": 0.0047,
+         "ST": 0.0005,
+         "S1_ci95": [
+          -0.0114,
+          0.0205
+         ],
+         "ST_ci95": [
+          0.0004,
+          0.0005
+         ]
+        },
+        {
+         "id": "demand_job_decline_response",
+         "label": "Absorption lost per point of annual job decline",
+         "evidence": "judgment",
+         "S1": 0.0034,
+         "ST": 0.0003,
+         "S1_ci95": [
+          -0.013,
+          0.019
+         ],
+         "ST_ci95": [
+          0.0003,
+          0.0004
+         ]
+        },
+        {
+         "id": "demand_labour_force_decline_response",
+         "label": "How much a shrinking labour force slows absorption of added homes",
+         "evidence": "derived",
+         "S1": 0.0042,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0123,
+          0.0198
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_cost_in_valuation_share",
+         "label": "Share of local hazard construction costs already reflected in county permit valuations",
+         "evidence": "judgment",
+         "S1": 0.0049,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0117,
+          0.0205
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_snow_moderate_middle",
+         "label": "Snow: moderate roof snow loads (HUD Middle roof-load zone, ≈ 30 psf design) — missing middle",
+         "evidence": "judgment",
+         "S1": 0.0049,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0118,
+          0.0205
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_cold_cz5_middle",
+         "label": "Cold climate: IECC climate zone 5 (insulation vs zones 3–4) — missing middle",
+         "evidence": "derived",
+         "S1": 0.0049,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0119,
+          0.0205
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_cold_cz6_middle",
+         "label": "Cold climate: IECC climate zone 6 (insulation + deeper frost foundations) — missing middle",
+         "evidence": "derived",
+         "S1": 0.0049,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0119,
+          0.0205
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "soft_cost_share",
+         "label": "Soft costs (design, permits, insurance, overhead) as a share of construction cost",
+         "evidence": "derived",
+         "S1": 0.005,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0118,
+          0.0205
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_flood_new_building_share",
+         "label": "New buildings in mapped flood zones relative to the zone's share of mapped land",
+         "evidence": "judgment",
+         "S1": 0.0049,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0118,
+          0.0205
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_flood_a_middle",
+         "label": "Flood: building in a Special Flood Hazard Area (A zones) — elevation about 3 ft above grade incl. 1 ft freeboard, flood vents, flood-resistant materials — missing middle",
+         "evidence": "derived",
+         "S1": 0.005,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0118,
+          0.0205
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_flood_v_middle",
+         "label": "Flood: coastal high-hazard V zones — open pile foundation, breakaway walls — missing middle",
+         "evidence": "judgment",
+         "S1": 0.005,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0118,
+          0.0205
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "demand_absorption_floor",
+         "label": "Smallest share of added supply absorbed within five years, even in weak markets",
+         "evidence": "judgment",
+         "S1": 0.005,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0118,
+          0.0205
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "demand_healthy_vacancy",
+         "label": "Share of homes for rent or for sale that signals a balanced market",
+         "evidence": "judgment",
+         "S1": 0.005,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0118,
+          0.0205
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "demand_vacancy_response",
+         "label": "Absorption lost per point of excess vacancy",
+         "evidence": "judgment",
+         "S1": 0.005,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0118,
+          0.0205
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        }
+       ],
+       "second_seed_top5": [
+        {
+         "id": "yield_dispersion",
+         "S1": 0.1804,
+         "ST": 0.3263
+        },
+        {
+         "id": "baseline_future",
+         "S1": 0.2049,
+         "ST": 0.3184
+        },
+        {
+         "id": "parking_cost_per_space",
+         "S1": 0.2505,
+         "ST": 0.2961
+        },
+        {
+         "id": "parking_spaces_required_per_unit",
+         "S1": 0.0675,
+         "ST": 0.0974
+        },
+        {
+         "id": "parking_share_dropped",
+         "S1": 0.07,
+         "ST": 0.0757
+        }
+       ]
+      }
+     },
+     "existing_panel": {
+      "squared_correlation": {
+       "other": 0.407,
+       "top": [
+        {
+         "id": "parking_cost_per_space",
+         "share": 0.2077
+        },
+        {
+         "id": "yield_dispersion",
+         "share": 0.188
+        },
+        {
+         "id": "parking_spaces_required_per_unit",
+         "share": 0.0624
+        },
+        {
+         "id": "parking_share_dropped",
+         "share": 0.0511
+        },
+        {
+         "id": "share_penciling_now",
+         "share": 0.0406
+        },
+        {
+         "id": "parking_response_ramp_years",
+         "share": 0.0092
+        },
+        {
+         "id": "land_share_of_cost",
+         "share": 0.0073
+        },
+        {
+         "id": "hz_wind_debris_adu",
+         "share": 0.0017
+        }
+       ]
+      },
+      "tornado_top": [
+       {
+        "id": "yield_dispersion",
+        "swing": 230
+       },
+       {
+        "id": "parking_cost_per_space",
+        "swing": 224
+       },
+       {
+        "id": "parking_spaces_required_per_unit",
+        "swing": 120
+       },
+       {
+        "id": "parking_share_dropped",
+        "swing": 112
+       },
+       {
+        "id": "share_penciling_now",
+        "swing": 106
+       },
+       {
+        "id": "land_share_of_cost",
+        "swing": 43
+       },
+       {
+        "id": "parking_response_ramp_years",
+        "swing": 37
+       },
+       {
+        "id": "fees_per_unit_pa_now",
+        "swing": 8
+       }
+      ]
+     },
+     "comparison": {
+      "st_top5_config_A": [
+       "yield_dispersion",
+       "parking_cost_per_space",
+       "parking_spaces_required_per_unit",
+       "parking_share_dropped",
+       "share_penciling_now"
+      ],
+      "tornado_top5": [
+       "yield_dispersion",
+       "parking_cost_per_space",
+       "parking_spaces_required_per_unit",
+       "parking_share_dropped",
+       "share_penciling_now"
+      ],
+      "squared_correlation_top5": [
+       "parking_cost_per_space",
+       "yield_dispersion",
+       "parking_spaces_required_per_unit",
+       "parking_share_dropped",
+       "share_penciling_now"
+      ],
+      "in_st_top5_not_tornado_top5": [],
+      "in_tornado_top5_not_st_top5": [],
+      "in_st_top5_not_correlation_top5": [],
+      "in_correlation_top5_not_st_top5": [],
+      "correlation_other_share": 0.407
+     }
+    },
+    "fees": {
+     "configurations": {
+      "A": {
+       "inputs": 17,
+       "N": 8192,
+       "model_runs": 155648,
+       "seconds_seed_1": 2.9,
+       "seconds_seed_2": 2.9,
+       "output_mean": 1239,
+       "output_sd": 552,
+       "sum_S1": 0.8402,
+       "sum_ST": 1.0458,
+       "interactions_share": 0.1598,
+       "top3_ci_half_width_ST": [
+        0.0232,
+        0.0075,
+        0.0013
+       ],
+       "top3_stable_across_seeds": true,
+       "top3_same_order": true,
+       "decomposition_accounts_for_variance": true,
+       "indices": [
+        {
+         "id": "yield_dispersion",
+         "label": "How much project returns vary within a county (σ of log yield)",
+         "evidence": "derived",
+         "S1": 0.764,
+         "ST": 0.8085,
+         "S1_ci95": [
+          0.7542,
+          0.7737
+         ],
+         "ST_ci95": [
+          0.7866,
+          0.8331
+         ]
+        },
+        {
+         "id": "share_penciling_now",
+         "label": "Share of potential projects that pencil under current costs",
+         "evidence": "judgment",
+         "S1": 0.1483,
+         "ST": 0.1821,
+         "S1_ci95": [
+          0.1255,
+          0.1702
+         ],
+         "ST_ci95": [
+          0.1746,
+          0.1895
+         ]
+        },
+        {
+         "id": "land_share_of_cost",
+         "label": "Land as a share of total development cost",
+         "evidence": "judgment",
+         "S1": 0.0233,
+         "ST": 0.033,
+         "S1_ci95": [
+          0.0008,
+          0.0443
+         ],
+         "ST_ci95": [
+          0.0316,
+          0.0342
+         ]
+        },
+        {
+         "id": "fee_response_ramp_years",
+         "label": "Years for builders to respond fully to a fee cut",
+         "evidence": "judgment",
+         "S1": 0.0087,
+         "ST": 0.0211,
+         "S1_ci95": [
+          -0.0144,
+          0.0281
+         ],
+         "ST_ci95": [
+          0.0202,
+          0.0219
+         ]
+        },
+        {
+         "id": "demand_job_decline_response",
+         "label": "Absorption lost per point of annual job decline",
+         "evidence": "judgment",
+         "S1": -0.0083,
+         "ST": 0.0007,
+         "S1_ci95": [
+          -0.0297,
+          0.0122
+         ],
+         "ST_ci95": [
+          0.0006,
+          0.0007
+         ]
+        },
+        {
+         "id": "soft_cost_share",
+         "label": "Soft costs (design, permits, insurance, overhead) as a share of construction cost",
+         "evidence": "derived",
+         "S1": -0.0078,
+         "ST": 0.0002,
+         "S1_ci95": [
+          -0.0293,
+          0.0124
+         ],
+         "ST_ci95": [
+          0.0002,
+          0.0003
+         ]
+        },
+        {
+         "id": "demand_labour_force_decline_response",
+         "label": "How much a shrinking labour force slows absorption of added homes",
+         "evidence": "derived",
+         "S1": -0.008,
+         "ST": 0.0001,
+         "S1_ci95": [
+          -0.0295,
+          0.0123
+         ],
+         "ST_ci95": [
+          0.0001,
+          0.0001
+         ]
+        },
+        {
+         "id": "hz_cost_in_valuation_share",
+         "label": "Share of local hazard construction costs already reflected in county permit valuations",
+         "evidence": "judgment",
+         "S1": -0.0081,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0295,
+          0.0122
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_snow_moderate_middle",
+         "label": "Snow: moderate roof snow loads (HUD Middle roof-load zone, ≈ 30 psf design) — missing middle",
+         "evidence": "judgment",
+         "S1": -0.008,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0295,
+          0.0123
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_cold_cz5_middle",
+         "label": "Cold climate: IECC climate zone 5 (insulation vs zones 3–4) — missing middle",
+         "evidence": "derived",
+         "S1": -0.008,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0296,
+          0.0123
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_cold_cz6_middle",
+         "label": "Cold climate: IECC climate zone 6 (insulation + deeper frost foundations) — missing middle",
+         "evidence": "derived",
+         "S1": -0.0079,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0296,
+          0.0124
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_flood_new_building_share",
+         "label": "New buildings in mapped flood zones relative to the zone's share of mapped land",
+         "evidence": "judgment",
+         "S1": -0.008,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0295,
+          0.0124
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_flood_a_middle",
+         "label": "Flood: building in a Special Flood Hazard Area (A zones) — elevation about 3 ft above grade incl. 1 ft freeboard, flood vents, flood-resistant materials — missing middle",
+         "evidence": "derived",
+         "S1": -0.008,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0296,
+          0.0124
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_flood_v_middle",
+         "label": "Flood: coastal high-hazard V zones — open pile foundation, breakaway walls — missing middle",
+         "evidence": "judgment",
+         "S1": -0.008,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0296,
+          0.0123
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "demand_absorption_floor",
+         "label": "Smallest share of added supply absorbed within five years, even in weak markets",
+         "evidence": "judgment",
+         "S1": -0.008,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0296,
+          0.0123
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "demand_healthy_vacancy",
+         "label": "Share of homes for rent or for sale that signals a balanced market",
+         "evidence": "judgment",
+         "S1": -0.008,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0296,
+          0.0123
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "demand_vacancy_response",
+         "label": "Absorption lost per point of excess vacancy",
+         "evidence": "judgment",
+         "S1": -0.008,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0296,
+          0.0123
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        }
+       ],
+       "second_seed_top5": [
+        {
+         "id": "yield_dispersion",
+         "S1": 0.7687,
+         "ST": 0.7988
+        },
+        {
+         "id": "share_penciling_now",
+         "S1": 0.1767,
+         "ST": 0.175
+        },
+        {
+         "id": "land_share_of_cost",
+         "S1": 0.0343,
+         "ST": 0.0341
+        },
+        {
+         "id": "fee_response_ramp_years",
+         "S1": 0.0253,
+         "ST": 0.0215
+        },
+        {
+         "id": "demand_job_decline_response",
+         "S1": 0.0127,
+         "ST": 0.0007
+        }
+       ]
+      },
+      "B": {
+       "inputs": 20,
+       "N": 16384,
+       "model_runs": 360448,
+       "seconds_seed_1": 7.5,
+       "seconds_seed_2": 7.5,
+       "output_mean": 2267,
+       "output_sd": 1824,
+       "sum_S1": 0.225,
+       "sum_ST": 1.5484,
+       "interactions_share": 0.775,
+       "top3_ci_half_width_ST": [
+        0.0248,
+        0.0174,
+        0.0122
+       ],
+       "top3_stable_across_seeds": true,
+       "top3_same_order": true,
+       "decomposition_accounts_for_variance": true,
+       "indices": [
+        {
+         "id": "fit_window_years",
+         "label": "Fit window ∈ {10, 15, 20} years (structural; production 15)",
+         "evidence": "structural choice (fixed in production)",
+         "S1": 0.1998,
+         "ST": 0.6681,
+         "S1_ci95": [
+          0.1765,
+          0.2249
+         ],
+         "ST_ci95": [
+          0.6425,
+          0.6922
+         ]
+        },
+        {
+         "id": "trend_persistence_phi",
+         "label": "Trend persistence φ ∈ {0, 0.5, 1} (structural; production 0)",
+         "evidence": "structural choice (fixed in production)",
+         "S1": -0.0001,
+         "ST": 0.4348,
+         "S1_ci95": [
+          -0.0252,
+          0.0255
+         ],
+         "ST_ci95": [
+          0.4173,
+          0.4522
+         ]
+        },
+        {
+         "id": "yield_dispersion",
+         "label": "How much project returns vary within a county (σ of log yield)",
+         "evidence": "derived",
+         "S1": 0.2149,
+         "ST": 0.3285,
+         "S1_ci95": [
+          0.1943,
+          0.2344
+         ],
+         "ST_ci95": [
+          0.3164,
+          0.3408
+         ]
+        },
+        {
+         "id": "share_penciling_now",
+         "label": "Share of potential projects that pencil under current costs",
+         "evidence": "judgment",
+         "S1": 0.0294,
+         "ST": 0.0731,
+         "S1_ci95": [
+          0.0091,
+          0.0482
+         ],
+         "ST_ci95": [
+          0.07,
+          0.0763
+         ]
+        },
+        {
+         "id": "shock_cap_log",
+         "label": "Shock cap ∈ {0.6, 0.8, none} (structural; production 0.8)",
+         "evidence": "structural choice (fixed in production)",
+         "S1": -0.0163,
+         "ST": 0.0211,
+         "S1_ci95": [
+          -0.0328,
+          -0.0006
+         ],
+         "ST_ci95": [
+          0.019,
+          0.0232
+         ]
+        },
+        {
+         "id": "land_share_of_cost",
+         "label": "Land as a share of total development cost",
+         "evidence": "judgment",
+         "S1": -0.0052,
+         "ST": 0.0138,
+         "S1_ci95": [
+          -0.0203,
+          0.0104
+         ],
+         "ST_ci95": [
+          0.0133,
+          0.0144
+         ]
+        },
+        {
+         "id": "fee_response_ramp_years",
+         "label": "Years for builders to respond fully to a fee cut",
+         "evidence": "judgment",
+         "S1": -0.0087,
+         "ST": 0.0085,
+         "S1_ci95": [
+          -0.024,
+          0.0064
+         ],
+         "ST_ci95": [
+          0.0081,
+          0.0089
+         ]
+        },
+        {
+         "id": "demand_job_decline_response",
+         "label": "Absorption lost per point of annual job decline",
+         "evidence": "judgment",
+         "S1": -0.0148,
+         "ST": 0.0002,
+         "S1_ci95": [
+          -0.0294,
+          -0.0002
+         ],
+         "ST_ci95": [
+          0.0002,
+          0.0002
+         ]
+        },
+        {
+         "id": "demand_labour_force_decline_response",
+         "label": "How much a shrinking labour force slows absorption of added homes",
+         "evidence": "derived",
+         "S1": -0.0146,
+         "ST": 0.0001,
+         "S1_ci95": [
+          -0.0294,
+          0.0001
+         ],
+         "ST_ci95": [
+          0.0001,
+          0.0001
+         ]
+        },
+        {
+         "id": "soft_cost_share",
+         "label": "Soft costs (design, permits, insurance, overhead) as a share of construction cost",
+         "evidence": "derived",
+         "S1": -0.0142,
+         "ST": 0.0001,
+         "S1_ci95": [
+          -0.0291,
+          0.0006
+         ],
+         "ST_ci95": [
+          0.0001,
+          0.0001
+         ]
+        },
+        {
+         "id": "hz_cost_in_valuation_share",
+         "label": "Share of local hazard construction costs already reflected in county permit valuations",
+         "evidence": "judgment",
+         "S1": -0.0144,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0291,
+          0.0002
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_cold_cz6_middle",
+         "label": "Cold climate: IECC climate zone 6 (insulation + deeper frost foundations) — missing middle",
+         "evidence": "derived",
+         "S1": -0.0145,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0291,
+          0.0002
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_snow_moderate_middle",
+         "label": "Snow: moderate roof snow loads (HUD Middle roof-load zone, ≈ 30 psf design) — missing middle",
+         "evidence": "judgment",
+         "S1": -0.0145,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0292,
+          0.0002
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_cold_cz5_middle",
+         "label": "Cold climate: IECC climate zone 5 (insulation vs zones 3–4) — missing middle",
+         "evidence": "derived",
+         "S1": -0.0146,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0292,
+          0.0001
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_flood_new_building_share",
+         "label": "New buildings in mapped flood zones relative to the zone's share of mapped land",
+         "evidence": "judgment",
+         "S1": -0.0145,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0292,
+          0.0001
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_flood_a_middle",
+         "label": "Flood: building in a Special Flood Hazard Area (A zones) — elevation about 3 ft above grade incl. 1 ft freeboard, flood vents, flood-resistant materials — missing middle",
+         "evidence": "derived",
+         "S1": -0.0146,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0292,
+          0.0001
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_flood_v_middle",
+         "label": "Flood: coastal high-hazard V zones — open pile foundation, breakaway walls — missing middle",
+         "evidence": "judgment",
+         "S1": -0.0146,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0292,
+          0.0001
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "demand_absorption_floor",
+         "label": "Smallest share of added supply absorbed within five years, even in weak markets",
+         "evidence": "judgment",
+         "S1": -0.0146,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0292,
+          0.0001
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "demand_healthy_vacancy",
+         "label": "Share of homes for rent or for sale that signals a balanced market",
+         "evidence": "judgment",
+         "S1": -0.0146,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0292,
+          0.0001
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "demand_vacancy_response",
+         "label": "Absorption lost per point of excess vacancy",
+         "evidence": "judgment",
+         "S1": -0.0146,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0292,
+          0.0001
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        }
+       ],
+       "second_seed_top5": [
+        {
+         "id": "fit_window_years",
+         "S1": 0.1966,
+         "ST": 0.6772
+        },
+        {
+         "id": "trend_persistence_phi",
+         "S1": 0.0149,
+         "ST": 0.4252
+        },
+        {
+         "id": "yield_dispersion",
+         "S1": 0.2302,
+         "ST": 0.338
+        },
+        {
+         "id": "share_penciling_now",
+         "S1": 0.0454,
+         "ST": 0.0735
+        },
+        {
+         "id": "shock_cap_log",
+         "S1": -0.0126,
+         "ST": 0.0231
+        }
+       ]
+      },
+      "C": {
+       "inputs": 18,
+       "N": 16384,
+       "model_runs": 327680,
+       "seconds_seed_1": 6.1,
+       "seconds_seed_2": 6.2,
+       "output_mean": 1345,
+       "output_sd": 858,
+       "sum_S1": 0.7831,
+       "sum_ST": 1.0953,
+       "interactions_share": 0.2169,
+       "top3_ci_half_width_ST": [
+        0.0306,
+        0.0224,
+        0.006
+       ],
+       "top3_stable_across_seeds": true,
+       "top3_same_order": true,
+       "decomposition_accounts_for_variance": true,
+       "indices": [
+        {
+         "id": "baseline_future",
+         "label": "Simulated baseline future (one of 1,000 production draws)",
+         "evidence": "simulated future",
+         "S1": 0.441,
+         "ST": 0.507,
+         "S1_ci95": [
+          0.413,
+          0.4689
+         ],
+         "ST_ci95": [
+          0.4759,
+          0.537
+         ]
+        },
+        {
+         "id": "yield_dispersion",
+         "label": "How much project returns vary within a county (σ of log yield)",
+         "evidence": "derived",
+         "S1": 0.3956,
+         "ST": 0.452,
+         "S1_ci95": [
+          0.3647,
+          0.4233
+         ],
+         "ST_ci95": [
+          0.4313,
+          0.4761
+         ]
+        },
+        {
+         "id": "share_penciling_now",
+         "label": "Share of potential projects that pencil under current costs",
+         "evidence": "judgment",
+         "S1": 0.0611,
+         "ST": 0.103,
+         "S1_ci95": [
+          0.0382,
+          0.084
+         ],
+         "ST_ci95": [
+          0.0971,
+          0.1091
+         ]
+        },
+        {
+         "id": "land_share_of_cost",
+         "label": "Land as a share of total development cost",
+         "evidence": "judgment",
+         "S1": -0.0023,
+         "ST": 0.0193,
+         "S1_ci95": [
+          -0.0194,
+          0.0148
+         ],
+         "ST_ci95": [
+          0.0183,
+          0.0203
+         ]
+        },
+        {
+         "id": "fee_response_ramp_years",
+         "label": "Years for builders to respond fully to a fee cut",
+         "evidence": "judgment",
+         "S1": 0.0017,
+         "ST": 0.0135,
+         "S1_ci95": [
+          -0.0136,
+          0.0183
+         ],
+         "ST_ci95": [
+          0.0128,
+          0.0143
+         ]
+        },
+        {
+         "id": "demand_job_decline_response",
+         "label": "Absorption lost per point of annual job decline",
+         "evidence": "judgment",
+         "S1": -0.0086,
+         "ST": 0.0003,
+         "S1_ci95": [
+          -0.0224,
+          0.0063
+         ],
+         "ST_ci95": [
+          0.0003,
+          0.0003
+         ]
+        },
+        {
+         "id": "soft_cost_share",
+         "label": "Soft costs (design, permits, insurance, overhead) as a share of construction cost",
+         "evidence": "derived",
+         "S1": -0.0085,
+         "ST": 0.0001,
+         "S1_ci95": [
+          -0.0225,
+          0.0066
+         ],
+         "ST_ci95": [
+          0.0001,
+          0.0002
+         ]
+        },
+        {
+         "id": "demand_labour_force_decline_response",
+         "label": "How much a shrinking labour force slows absorption of added homes",
+         "evidence": "derived",
+         "S1": -0.0087,
+         "ST": 0.0001,
+         "S1_ci95": [
+          -0.0222,
+          0.0065
+         ],
+         "ST_ci95": [
+          0.0001,
+          0.0001
+         ]
+        },
+        {
+         "id": "hz_cost_in_valuation_share",
+         "label": "Share of local hazard construction costs already reflected in county permit valuations",
+         "evidence": "judgment",
+         "S1": -0.0089,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0227,
+          0.0063
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_snow_moderate_middle",
+         "label": "Snow: moderate roof snow loads (HUD Middle roof-load zone, ≈ 30 psf design) — missing middle",
+         "evidence": "judgment",
+         "S1": -0.0089,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0226,
+          0.0061
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_cold_cz6_middle",
+         "label": "Cold climate: IECC climate zone 6 (insulation + deeper frost foundations) — missing middle",
+         "evidence": "derived",
+         "S1": -0.0089,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0226,
+          0.006
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_cold_cz5_middle",
+         "label": "Cold climate: IECC climate zone 5 (insulation vs zones 3–4) — missing middle",
+         "evidence": "derived",
+         "S1": -0.0088,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0226,
+          0.0061
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_flood_new_building_share",
+         "label": "New buildings in mapped flood zones relative to the zone's share of mapped land",
+         "evidence": "judgment",
+         "S1": -0.0088,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0225,
+          0.0062
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_flood_a_middle",
+         "label": "Flood: building in a Special Flood Hazard Area (A zones) — elevation about 3 ft above grade incl. 1 ft freeboard, flood vents, flood-resistant materials — missing middle",
+         "evidence": "derived",
+         "S1": -0.0088,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0225,
+          0.0061
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_flood_v_middle",
+         "label": "Flood: coastal high-hazard V zones — open pile foundation, breakaway walls — missing middle",
+         "evidence": "judgment",
+         "S1": -0.0088,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0225,
+          0.0061
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "demand_absorption_floor",
+         "label": "Smallest share of added supply absorbed within five years, even in weak markets",
+         "evidence": "judgment",
+         "S1": -0.0088,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0225,
+          0.0061
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "demand_healthy_vacancy",
+         "label": "Share of homes for rent or for sale that signals a balanced market",
+         "evidence": "judgment",
+         "S1": -0.0088,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0225,
+          0.0061
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "demand_vacancy_response",
+         "label": "Absorption lost per point of excess vacancy",
+         "evidence": "judgment",
+         "S1": -0.0088,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0225,
+          0.0061
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        }
+       ],
+       "second_seed_top5": [
+        {
+         "id": "baseline_future",
+         "S1": 0.4567,
+         "ST": 0.512
+        },
+        {
+         "id": "yield_dispersion",
+         "S1": 0.3748,
+         "ST": 0.4489
+        },
+        {
+         "id": "share_penciling_now",
+         "S1": 0.0816,
+         "ST": 0.1025
+        },
+        {
+         "id": "land_share_of_cost",
+         "S1": 0.0263,
+         "ST": 0.0182
+        },
+        {
+         "id": "fee_response_ramp_years",
+         "S1": 0.0218,
+         "ST": 0.0136
+        }
+       ]
+      }
+     },
+     "existing_panel": {
+      "squared_correlation": {
+       "other": 0.55,
+       "top": [
+        {
+         "id": "yield_dispersion",
+         "share": 0.3251
+        },
+        {
+         "id": "share_penciling_now",
+         "share": 0.0668
+        },
+        {
+         "id": "land_share_of_cost",
+         "share": 0.0154
+        },
+        {
+         "id": "fee_response_ramp_years",
+         "share": 0.0129
+        },
+        {
+         "id": "demand_labour_force_decline_response",
+         "share": 0.0018
+        },
+        {
+         "id": "hz_wind_debris_adu",
+         "share": 0.0018
+        },
+        {
+         "id": "dg_release_rate_75_84",
+         "share": 0.0015
+        },
+        {
+         "id": "hz_wind_special_middle",
+         "share": 0.0011
+        }
+       ]
+      },
+      "tornado_top": [
+       {
+        "id": "yield_dispersion",
+        "swing": 1255
+       },
+       {
+        "id": "share_penciling_now",
+        "swing": 599
+       },
+       {
+        "id": "land_share_of_cost",
+        "swing": 247
+       },
+       {
+        "id": "fee_response_ramp_years",
+        "swing": 203
+       },
+       {
+        "id": "soft_cost_share",
+        "swing": 21
+       },
+       {
+        "id": "hz_cost_in_valuation_share",
+        "swing": 6
+       },
+       {
+        "id": "hz_snow_moderate_middle",
+        "swing": 3
+       },
+       {
+        "id": "hz_cold_cz6_middle",
+        "swing": 2
+       }
+      ]
+     },
+     "comparison": {
+      "st_top5_config_A": [
+       "yield_dispersion",
+       "share_penciling_now",
+       "land_share_of_cost",
+       "fee_response_ramp_years",
+       "demand_job_decline_response"
+      ],
+      "tornado_top5": [
+       "yield_dispersion",
+       "share_penciling_now",
+       "land_share_of_cost",
+       "fee_response_ramp_years",
+       "soft_cost_share"
+      ],
+      "squared_correlation_top5": [
+       "yield_dispersion",
+       "share_penciling_now",
+       "land_share_of_cost",
+       "fee_response_ramp_years",
+       "demand_labour_force_decline_response"
+      ],
+      "in_st_top5_not_tornado_top5": [
+       "demand_job_decline_response"
+      ],
+      "in_tornado_top5_not_st_top5": [
+       "soft_cost_share"
+      ],
+      "in_st_top5_not_correlation_top5": [
+       "demand_job_decline_response"
+      ],
+      "in_correlation_top5_not_st_top5": [
+       "demand_labour_force_decline_response"
+      ],
+      "correlation_other_share": 0.55
+     }
+    }
+   }
+  },
+  "42": {
+   "name": "Pennsylvania",
+   "fixed_future": {
+    "index": 821,
+    "baseline_state_total": 136150,
+    "baseline_median": 136130
+   },
+   "structural_baseline_state_totals_at_fixed_future": [
+    {
+     "phi": 0,
+     "fit": 10,
+     "cap": 0.6,
+     "total": 142715
+    },
+    {
+     "phi": 0,
+     "fit": 10,
+     "cap": 0.8,
+     "total": 149288
+    },
+    {
+     "phi": 0,
+     "fit": 10,
+     "cap": "none",
+     "total": 148724
+    },
+    {
+     "phi": 0,
+     "fit": 15,
+     "cap": 0.6,
+     "total": 142964
+    },
+    {
+     "phi": 0,
+     "fit": 15,
+     "cap": 0.8,
+     "total": 136150
+    },
+    {
+     "phi": 0,
+     "fit": 15,
+     "cap": "none",
+     "total": 154941
+    },
+    {
+     "phi": 0,
+     "fit": 20,
+     "cap": 0.6,
+     "total": 114226
+    },
+    {
+     "phi": 0,
+     "fit": 20,
+     "cap": 0.8,
+     "total": 113204
+    },
+    {
+     "phi": 0,
+     "fit": 20,
+     "cap": "none",
+     "total": 130965
+    },
+    {
+     "phi": 0.5,
+     "fit": 10,
+     "cap": 0.6,
+     "total": 138682
+    },
+    {
+     "phi": 0.5,
+     "fit": 10,
+     "cap": 0.8,
+     "total": 150043
+    },
+    {
+     "phi": 0.5,
+     "fit": 10,
+     "cap": "none",
+     "total": 142229
+    },
+    {
+     "phi": 0.5,
+     "fit": 15,
+     "cap": 0.6,
+     "total": 142085
+    },
+    {
+     "phi": 0.5,
+     "fit": 15,
+     "cap": 0.8,
+     "total": 137189
+    },
+    {
+     "phi": 0.5,
+     "fit": 15,
+     "cap": "none",
+     "total": 157219
+    },
+    {
+     "phi": 0.5,
+     "fit": 20,
+     "cap": 0.6,
+     "total": 104265
+    },
+    {
+     "phi": 0.5,
+     "fit": 20,
+     "cap": 0.8,
+     "total": 103506
+    },
+    {
+     "phi": 0.5,
+     "fit": 20,
+     "cap": "none",
+     "total": 111747
+    },
+    {
+     "phi": 1,
+     "fit": 10,
+     "cap": 0.6,
+     "total": 142951
+    },
+    {
+     "phi": 1,
+     "fit": 10,
+     "cap": 0.8,
+     "total": 169391
+    },
+    {
+     "phi": 1,
+     "fit": 10,
+     "cap": "none",
+     "total": 148638
+    },
+    {
+     "phi": 1,
+     "fit": 15,
+     "cap": 0.6,
+     "total": 187779
+    },
+    {
+     "phi": 1,
+     "fit": 15,
+     "cap": 0.8,
+     "total": 191853
+    },
+    {
+     "phi": 1,
+     "fit": 15,
+     "cap": "none",
+     "total": 181244
+    },
+    {
+     "phi": 1,
+     "fit": 20,
+     "cap": 0.6,
+     "total": 107334
+    },
+    {
+     "phi": 1,
+     "fit": 20,
+     "cap": 0.8,
+     "total": 95054
+    },
+    {
+     "phi": 1,
+     "fit": 20,
+     "cap": "none",
+     "total": 104655
+    }
+   ],
+   "seconds": 364.2,
+   "scenarios": {
+    "parking": {
+     "configurations": {
+      "A": {
+       "inputs": 20,
+       "N": 8192,
+       "model_runs": 180224,
+       "seconds_seed_1": 15.7,
+       "seconds_seed_2": 15.9,
+       "output_mean": 1659,
+       "output_sd": 1130,
+       "sum_S1": 0.8253,
+       "sum_ST": 1.161,
+       "interactions_share": 0.1747,
+       "top3_ci_half_width_ST": [
+        0.0254,
+        0.0197,
+        0.0068
+       ],
+       "top3_stable_across_seeds": true,
+       "top3_same_order": true,
+       "decomposition_accounts_for_variance": true,
+       "indices": [
+        {
+         "id": "yield_dispersion",
+         "label": "How much project returns vary within a county (σ of log yield)",
+         "evidence": "derived",
+         "S1": 0.3289,
+         "ST": 0.4248,
+         "S1_ci95": [
+          0.2985,
+          0.3604
+         ],
+         "ST_ci95": [
+          0.3993,
+          0.4501
+         ]
+        },
+        {
+         "id": "parking_cost_per_space",
+         "label": "Cost to build one parking space (mix of surface and structured)",
+         "evidence": "derived",
+         "S1": 0.2843,
+         "ST": 0.3791,
+         "S1_ci95": [
+          0.2567,
+          0.3135
+         ],
+         "ST_ci95": [
+          0.3601,
+          0.3994
+         ]
+        },
+        {
+         "id": "parking_spaces_required_per_unit",
+         "label": "Parking spaces Pennsylvania zoning typically requires per home",
+         "evidence": "judgment",
+         "S1": 0.0861,
+         "ST": 0.1212,
+         "S1_ci95": [
+          0.0583,
+          0.1139
+         ],
+         "ST_ci95": [
+          0.1146,
+          0.1282
+         ]
+        },
+        {
+         "id": "parking_share_dropped",
+         "label": "Share of required spaces developers stop building when minimums are removed",
+         "evidence": "sourced",
+         "S1": 0.0764,
+         "ST": 0.1083,
+         "S1_ci95": [
+          0.0477,
+          0.1035
+         ],
+         "ST_ci95": [
+          0.1023,
+          0.1156
+         ]
+        },
+        {
+         "id": "share_penciling_now",
+         "label": "Share of potential projects that pencil under current costs",
+         "evidence": "judgment",
+         "S1": 0.0572,
+         "ST": 0.0977,
+         "S1_ci95": [
+          0.0277,
+          0.086
+         ],
+         "ST_ci95": [
+          0.0925,
+          0.1043
+         ]
+        },
+        {
+         "id": "land_share_of_cost",
+         "label": "Land as a share of total development cost",
+         "evidence": "judgment",
+         "S1": 0.0065,
+         "ST": 0.0169,
+         "S1_ci95": [
+          -0.0156,
+          0.0285
+         ],
+         "ST_ci95": [
+          0.0159,
+          0.0179
+         ]
+        },
+        {
+         "id": "parking_response_ramp_years",
+         "label": "Years for builders to respond fully to lower parking costs",
+         "evidence": "judgment",
+         "S1": 0.0083,
+         "ST": 0.0115,
+         "S1_ci95": [
+          -0.0152,
+          0.0319
+         ],
+         "ST_ci95": [
+          0.0108,
+          0.0121
+         ]
+        },
+        {
+         "id": "fees_per_unit_pa_now",
+         "label": "Development and connection fees per home in Pennsylvania today",
+         "evidence": "judgment",
+         "S1": -0.0013,
+         "ST": 0.0011,
+         "S1_ci95": [
+          -0.0236,
+          0.0199
+         ],
+         "ST_ci95": [
+          0.0011,
+          0.0012
+         ]
+        },
+        {
+         "id": "demand_job_decline_response",
+         "label": "Absorption lost per point of annual job decline",
+         "evidence": "judgment",
+         "S1": -0.0021,
+         "ST": 0.0004,
+         "S1_ci95": [
+          -0.0237,
+          0.02
+         ],
+         "ST_ci95": [
+          0.0004,
+          0.0004
+         ]
+        },
+        {
+         "id": "demand_labour_force_decline_response",
+         "label": "How much a shrinking labour force slows absorption of added homes",
+         "evidence": "derived",
+         "S1": -0.0016,
+         "ST": 0.0001,
+         "S1_ci95": [
+          -0.0238,
+          0.0199
+         ],
+         "ST_ci95": [
+          0.0001,
+          0.0001
+         ]
+        },
+        {
+         "id": "demand_healthy_vacancy",
+         "label": "Share of homes for rent or for sale that signals a balanced market",
+         "evidence": "judgment",
+         "S1": -0.0018,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0235,
+          0.0196
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_cost_in_valuation_share",
+         "label": "Share of local hazard construction costs already reflected in county permit valuations",
+         "evidence": "judgment",
+         "S1": -0.0018,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0235,
+          0.0196
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "soft_cost_share",
+         "label": "Soft costs (design, permits, insurance, overhead) as a share of construction cost",
+         "evidence": "derived",
+         "S1": -0.0018,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0234,
+          0.0196
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "demand_vacancy_response",
+         "label": "Absorption lost per point of excess vacancy",
+         "evidence": "judgment",
+         "S1": -0.0017,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0235,
+          0.0196
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_cold_cz5_middle",
+         "label": "Cold climate: IECC climate zone 5 (insulation vs zones 3–4) — missing middle",
+         "evidence": "derived",
+         "S1": -0.0018,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0235,
+          0.0196
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_flood_new_building_share",
+         "label": "New buildings in mapped flood zones relative to the zone's share of mapped land",
+         "evidence": "judgment",
+         "S1": -0.0017,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0234,
+          0.0196
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_flood_a_middle",
+         "label": "Flood: building in a Special Flood Hazard Area (A zones) — elevation about 3 ft above grade incl. 1 ft freeboard, flood vents, flood-resistant materials — missing middle",
+         "evidence": "derived",
+         "S1": -0.0017,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0235,
+          0.0196
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "demand_absorption_floor",
+         "label": "Smallest share of added supply absorbed within five years, even in weak markets",
+         "evidence": "judgment",
+         "S1": -0.0018,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0235,
+          0.0196
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_wildfire_moderate_middle",
+         "label": "Wildfire: moderate exposure (ignition-resistant roof, vents, glazing, siding — California Chapter 7A / IWUIC class IR2–3 equivalent) — missing middle",
+         "evidence": "derived",
+         "S1": -0.0017,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0235,
+          0.0196
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_flood_v_middle",
+         "label": "Flood: coastal high-hazard V zones — open pile foundation, breakaway walls — missing middle",
+         "evidence": "judgment",
+         "S1": -0.0017,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0235,
+          0.0196
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        }
+       ],
+       "second_seed_top5": [
+        {
+         "id": "yield_dispersion",
+         "S1": 0.336,
+         "ST": 0.4102
+        },
+        {
+         "id": "parking_cost_per_space",
+         "S1": 0.2782,
+         "ST": 0.3718
+        },
+        {
+         "id": "parking_spaces_required_per_unit",
+         "S1": 0.0774,
+         "ST": 0.1156
+        },
+        {
+         "id": "parking_share_dropped",
+         "S1": 0.0515,
+         "ST": 0.1017
+        },
+        {
+         "id": "share_penciling_now",
+         "S1": 0.0661,
+         "ST": 0.091
+        }
+       ]
+      },
+      "B": {
+       "inputs": 23,
+       "N": 4096,
+       "model_runs": 102400,
+       "seconds_seed_1": 11.3,
+       "seconds_seed_2": 12,
+       "output_mean": 1807,
+       "output_sd": 1365,
+       "sum_S1": 0.4295,
+       "sum_ST": 1.2331,
+       "interactions_share": 0.5705,
+       "top3_ci_half_width_ST": [
+        0.0268,
+        0.0258,
+        0.0159
+       ],
+       "top3_stable_across_seeds": true,
+       "top3_same_order": false,
+       "decomposition_accounts_for_variance": true,
+       "indices": [
+        {
+         "id": "parking_cost_per_space",
+         "label": "Cost to build one parking space (mix of surface and structured)",
+         "evidence": "derived",
+         "S1": 0.2967,
+         "ST": 0.3475,
+         "S1_ci95": [
+          0.2531,
+          0.3394
+         ],
+         "ST_ci95": [
+          0.3212,
+          0.3748
+         ]
+        },
+        {
+         "id": "yield_dispersion",
+         "label": "How much project returns vary within a county (σ of log yield)",
+         "evidence": "derived",
+         "S1": 0.2681,
+         "ST": 0.3434,
+         "S1_ci95": [
+          0.2167,
+          0.3135
+         ],
+         "ST_ci95": [
+          0.3196,
+          0.3711
+         ]
+        },
+        {
+         "id": "fit_window_years",
+         "label": "Fit window ∈ {10, 15, 20} years (structural; production 15)",
+         "evidence": "structural choice (fixed in production)",
+         "S1": 0.0751,
+         "ST": 0.1424,
+         "S1_ci95": [
+          0.0355,
+          0.1109
+         ],
+         "ST_ci95": [
+          0.127,
+          0.1587
+         ]
+        },
+        {
+         "id": "parking_spaces_required_per_unit",
+         "label": "Parking spaces Pennsylvania zoning typically requires per home",
+         "evidence": "judgment",
+         "S1": 0.0565,
+         "ST": 0.1068,
+         "S1_ci95": [
+          0.0166,
+          0.0957
+         ],
+         "ST_ci95": [
+          0.0988,
+          0.1153
+         ]
+        },
+        {
+         "id": "parking_share_dropped",
+         "label": "Share of required spaces developers stop building when minimums are removed",
+         "evidence": "sourced",
+         "S1": 0.0389,
+         "ST": 0.0934,
+         "S1_ci95": [
+          -0.0023,
+          0.0813
+         ],
+         "ST_ci95": [
+          0.085,
+          0.102
+         ]
+        },
+        {
+         "id": "share_penciling_now",
+         "label": "Share of potential projects that pencil under current costs",
+         "evidence": "judgment",
+         "S1": 0.0276,
+         "ST": 0.0857,
+         "S1_ci95": [
+          -0.0178,
+          0.0674
+         ],
+         "ST_ci95": [
+          0.078,
+          0.0953
+         ]
+        },
+        {
+         "id": "trend_persistence_phi",
+         "label": "Trend persistence φ ∈ {0, 0.5, 1} (structural; production 0)",
+         "evidence": "structural choice (fixed in production)",
+         "S1": -0.0154,
+         "ST": 0.0618,
+         "S1_ci95": [
+          -0.0544,
+          0.0246
+         ],
+         "ST_ci95": [
+          0.0546,
+          0.0691
+         ]
+        },
+        {
+         "id": "shock_cap_log",
+         "label": "Shock cap ∈ {0.6, 0.8, none} (structural; production 0.8)",
+         "evidence": "structural choice (fixed in production)",
+         "S1": -0.02,
+         "ST": 0.0268,
+         "S1_ci95": [
+          -0.0508,
+          0.0106
+         ],
+         "ST_ci95": [
+          0.0239,
+          0.0301
+         ]
+        },
+        {
+         "id": "land_share_of_cost",
+         "label": "Land as a share of total development cost",
+         "evidence": "judgment",
+         "S1": -0.007,
+         "ST": 0.015,
+         "S1_ci95": [
+          -0.0354,
+          0.0232
+         ],
+         "ST_ci95": [
+          0.0137,
+          0.0165
+         ]
+        },
+        {
+         "id": "parking_response_ramp_years",
+         "label": "Years for builders to respond fully to lower parking costs",
+         "evidence": "judgment",
+         "S1": -0.0103,
+         "ST": 0.0088,
+         "S1_ci95": [
+          -0.0393,
+          0.0196
+         ],
+         "ST_ci95": [
+          0.008,
+          0.0097
+         ]
+        },
+        {
+         "id": "fees_per_unit_pa_now",
+         "label": "Development and connection fees per home in Pennsylvania today",
+         "evidence": "judgment",
+         "S1": -0.0183,
+         "ST": 0.001,
+         "S1_ci95": [
+          -0.0449,
+          0.0085
+         ],
+         "ST_ci95": [
+          0.0009,
+          0.0011
+         ]
+        },
+        {
+         "id": "demand_job_decline_response",
+         "label": "Absorption lost per point of annual job decline",
+         "evidence": "judgment",
+         "S1": -0.0212,
+         "ST": 0.0003,
+         "S1_ci95": [
+          -0.0481,
+          0.0055
+         ],
+         "ST_ci95": [
+          0.0003,
+          0.0003
+         ]
+        },
+        {
+         "id": "demand_labour_force_decline_response",
+         "label": "How much a shrinking labour force slows absorption of added homes",
+         "evidence": "derived",
+         "S1": -0.0217,
+         "ST": 0.0001,
+         "S1_ci95": [
+          -0.0482,
+          0.0043
+         ],
+         "ST_ci95": [
+          0.0001,
+          0.0001
+         ]
+        },
+        {
+         "id": "demand_healthy_vacancy",
+         "label": "Share of homes for rent or for sale that signals a balanced market",
+         "evidence": "judgment",
+         "S1": -0.0221,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0486,
+          0.0041
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_cost_in_valuation_share",
+         "label": "Share of local hazard construction costs already reflected in county permit valuations",
+         "evidence": "judgment",
+         "S1": -0.022,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0485,
+          0.0044
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "soft_cost_share",
+         "label": "Soft costs (design, permits, insurance, overhead) as a share of construction cost",
+         "evidence": "derived",
+         "S1": -0.0219,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0486,
+          0.0043
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "demand_vacancy_response",
+         "label": "Absorption lost per point of excess vacancy",
+         "evidence": "judgment",
+         "S1": -0.0219,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0485,
+          0.0043
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_cold_cz5_middle",
+         "label": "Cold climate: IECC climate zone 5 (insulation vs zones 3–4) — missing middle",
+         "evidence": "derived",
+         "S1": -0.022,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0486,
+          0.0043
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_flood_new_building_share",
+         "label": "New buildings in mapped flood zones relative to the zone's share of mapped land",
+         "evidence": "judgment",
+         "S1": -0.0219,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0486,
+          0.0043
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_flood_a_middle",
+         "label": "Flood: building in a Special Flood Hazard Area (A zones) — elevation about 3 ft above grade incl. 1 ft freeboard, flood vents, flood-resistant materials — missing middle",
+         "evidence": "derived",
+         "S1": -0.0219,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0485,
+          0.0043
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "demand_absorption_floor",
+         "label": "Smallest share of added supply absorbed within five years, even in weak markets",
+         "evidence": "judgment",
+         "S1": -0.0219,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0485,
+          0.0043
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_wildfire_moderate_middle",
+         "label": "Wildfire: moderate exposure (ignition-resistant roof, vents, glazing, siding — California Chapter 7A / IWUIC class IR2–3 equivalent) — missing middle",
+         "evidence": "derived",
+         "S1": -0.0219,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0485,
+          0.0043
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_flood_v_middle",
+         "label": "Flood: coastal high-hazard V zones — open pile foundation, breakaway walls — missing middle",
+         "evidence": "judgment",
+         "S1": -0.0219,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0485,
+          0.0043
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        }
+       ],
+       "second_seed_top5": [
+        {
+         "id": "yield_dispersion",
+         "S1": 0.2612,
+         "ST": 0.3822
+        },
+        {
+         "id": "parking_cost_per_space",
+         "S1": 0.2754,
+         "ST": 0.3595
+        },
+        {
+         "id": "fit_window_years",
+         "S1": 0.0509,
+         "ST": 0.145
+        },
+        {
+         "id": "parking_spaces_required_per_unit",
+         "S1": 0.047,
+         "ST": 0.1037
+        },
+        {
+         "id": "parking_share_dropped",
+         "S1": 0.074,
+         "ST": 0.0985
+        }
+       ]
+      },
+      "C": {
+       "inputs": 21,
+       "N": 16384,
+       "model_runs": 376832,
+       "seconds_seed_1": 33.9,
+       "seconds_seed_2": 34.1,
+       "output_mean": 2610,
+       "output_sd": 7835,
+       "sum_S1": 0.6781,
+       "sum_ST": 1.2811,
+       "interactions_share": 0.3219,
+       "top3_ci_half_width_ST": [
+        0.1653,
+        0.0449,
+        0.0319
+       ],
+       "top3_stable_across_seeds": true,
+       "top3_same_order": false,
+       "decomposition_accounts_for_variance": true,
+       "indices": [
+        {
+         "id": "baseline_future",
+         "label": "Simulated baseline future (one of 1,000 production draws)",
+         "evidence": "simulated future",
+         "S1": 0.6249,
+         "ST": 0.8716,
+         "S1_ci95": [
+          0.5131,
+          0.7195
+         ],
+         "ST_ci95": [
+          0.7192,
+          1.0498
+         ]
+        },
+        {
+         "id": "yield_dispersion",
+         "label": "How much project returns vary within a county (σ of log yield)",
+         "evidence": "derived",
+         "S1": -0.0775,
+         "ST": 0.1654,
+         "S1_ci95": [
+          -0.2088,
+          0.0366
+         ],
+         "ST_ci95": [
+          0.1251,
+          0.2149
+         ]
+        },
+        {
+         "id": "parking_cost_per_space",
+         "label": "Cost to build one parking space (mix of surface and structured)",
+         "evidence": "derived",
+         "S1": 0.0415,
+         "ST": 0.1194,
+         "S1_ci95": [
+          -0.0429,
+          0.127
+         ],
+         "ST_ci95": [
+          0.0903,
+          0.154
+         ]
+        },
+        {
+         "id": "parking_spaces_required_per_unit",
+         "label": "Parking spaces Pennsylvania zoning typically requires per home",
+         "evidence": "judgment",
+         "S1": 0.0201,
+         "ST": 0.0478,
+         "S1_ci95": [
+          -0.0584,
+          0.0904
+         ],
+         "ST_ci95": [
+          0.0325,
+          0.0658
+         ]
+        },
+        {
+         "id": "share_penciling_now",
+         "label": "Share of potential projects that pencil under current costs",
+         "evidence": "judgment",
+         "S1": 0.0212,
+         "ST": 0.0344,
+         "S1_ci95": [
+          -0.039,
+          0.0776
+         ],
+         "ST_ci95": [
+          0.0238,
+          0.0473
+         ]
+        },
+        {
+         "id": "parking_share_dropped",
+         "label": "Share of required spaces developers stop building when minimums are removed",
+         "evidence": "sourced",
+         "S1": -0.0092,
+         "ST": 0.0303,
+         "S1_ci95": [
+          -0.0636,
+          0.0436
+         ],
+         "ST_ci95": [
+          0.0223,
+          0.0396
+         ]
+        },
+        {
+         "id": "land_share_of_cost",
+         "label": "Land as a share of total development cost",
+         "evidence": "judgment",
+         "S1": 0.0067,
+         "ST": 0.0057,
+         "S1_ci95": [
+          -0.0167,
+          0.033
+         ],
+         "ST_ci95": [
+          0.0043,
+          0.0073
+         ]
+        },
+        {
+         "id": "parking_response_ramp_years",
+         "label": "Years for builders to respond fully to lower parking costs",
+         "evidence": "judgment",
+         "S1": 0.0046,
+         "ST": 0.0055,
+         "S1_ci95": [
+          -0.0232,
+          0.0335
+         ],
+         "ST_ci95": [
+          0.0038,
+          0.0076
+         ]
+        },
+        {
+         "id": "demand_job_decline_response",
+         "label": "Absorption lost per point of annual job decline",
+         "evidence": "judgment",
+         "S1": 0.0031,
+         "ST": 0.0004,
+         "S1_ci95": [
+          -0.0132,
+          0.0214
+         ],
+         "ST_ci95": [
+          0.0002,
+          0.0008
+         ]
+        },
+        {
+         "id": "fees_per_unit_pa_now",
+         "label": "Development and connection fees per home in Pennsylvania today",
+         "evidence": "judgment",
+         "S1": -0.0019,
+         "ST": 0.0004,
+         "S1_ci95": [
+          -0.0184,
+          0.0166
+         ],
+         "ST_ci95": [
+          0.0002,
+          0.0007
+         ]
+        },
+        {
+         "id": "demand_labour_force_decline_response",
+         "label": "How much a shrinking labour force slows absorption of added homes",
+         "evidence": "derived",
+         "S1": 0.0045,
+         "ST": 0.0001,
+         "S1_ci95": [
+          -0.0094,
+          0.0215
+         ],
+         "ST_ci95": [
+          0.0001,
+          0.0002
+         ]
+        },
+        {
+         "id": "demand_healthy_vacancy",
+         "label": "Share of homes for rent or for sale that signals a balanced market",
+         "evidence": "judgment",
+         "S1": 0.0037,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0095,
+          0.0211
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_cost_in_valuation_share",
+         "label": "Share of local hazard construction costs already reflected in county permit valuations",
+         "evidence": "judgment",
+         "S1": 0.0041,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0091,
+          0.0215
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "soft_cost_share",
+         "label": "Soft costs (design, permits, insurance, overhead) as a share of construction cost",
+         "evidence": "derived",
+         "S1": 0.004,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0094,
+          0.0214
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_cold_cz5_middle",
+         "label": "Cold climate: IECC climate zone 5 (insulation vs zones 3–4) — missing middle",
+         "evidence": "derived",
+         "S1": 0.004,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0094,
+          0.0215
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "demand_vacancy_response",
+         "label": "Absorption lost per point of excess vacancy",
+         "evidence": "judgment",
+         "S1": 0.004,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0094,
+          0.0214
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_flood_new_building_share",
+         "label": "New buildings in mapped flood zones relative to the zone's share of mapped land",
+         "evidence": "judgment",
+         "S1": 0.0041,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0093,
+          0.0215
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_flood_a_middle",
+         "label": "Flood: building in a Special Flood Hazard Area (A zones) — elevation about 3 ft above grade incl. 1 ft freeboard, flood vents, flood-resistant materials — missing middle",
+         "evidence": "derived",
+         "S1": 0.0041,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0093,
+          0.0215
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "demand_absorption_floor",
+         "label": "Smallest share of added supply absorbed within five years, even in weak markets",
+         "evidence": "judgment",
+         "S1": 0.004,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0093,
+          0.0214
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_wildfire_moderate_middle",
+         "label": "Wildfire: moderate exposure (ignition-resistant roof, vents, glazing, siding — California Chapter 7A / IWUIC class IR2–3 equivalent) — missing middle",
+         "evidence": "derived",
+         "S1": 0.004,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0093,
+          0.0214
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_flood_v_middle",
+         "label": "Flood: coastal high-hazard V zones — open pile foundation, breakaway walls — missing middle",
+         "evidence": "judgment",
+         "S1": 0.004,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0093,
+          0.0214
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        }
+       ],
+       "second_seed_top5": [
+        {
+         "id": "baseline_future",
+         "S1": 0.7356,
+         "ST": 0.9332
+        },
+        {
+         "id": "parking_cost_per_space",
+         "S1": 0.1037,
+         "ST": 0.168
+        },
+        {
+         "id": "yield_dispersion",
+         "S1": 0.0754,
+         "ST": 0.141
+        },
+        {
+         "id": "parking_spaces_required_per_unit",
+         "S1": -0.0566,
+         "ST": 0.0462
+        },
+        {
+         "id": "parking_share_dropped",
+         "S1": 0.0558,
+         "ST": 0.0453
+        }
+       ]
+      }
+     },
+     "existing_panel": {
+      "squared_correlation": {
+       "other": 0.909,
+       "top": [
+        {
+         "id": "parking_cost_per_space",
+         "share": 0.0214
+        },
+        {
+         "id": "yield_dispersion",
+         "share": 0.0158
+        },
+        {
+         "id": "parking_spaces_required_per_unit",
+         "share": 0.0089
+        },
+        {
+         "id": "parking_share_dropped",
+         "share": 0.0052
+        },
+        {
+         "id": "share_penciling_now",
+         "share": 0.004
+        },
+        {
+         "id": "land_share_of_cost",
+         "share": 0.0025
+        },
+        {
+         "id": "dg_release_rate_75_84",
+         "share": 0.002
+        },
+        {
+         "id": "ins_adu_incremental_share",
+         "share": 0.0016
+        }
+       ]
+      },
+      "tornado_top": [
+       {
+        "id": "yield_dispersion",
+        "swing": 1623
+       },
+       {
+        "id": "parking_cost_per_space",
+        "swing": 1612
+       },
+       {
+        "id": "parking_spaces_required_per_unit",
+        "swing": 831
+       },
+       {
+        "id": "parking_share_dropped",
+        "swing": 789
+       },
+       {
+        "id": "share_penciling_now",
+        "swing": 749
+       },
+       {
+        "id": "land_share_of_cost",
+        "swing": 313
+       },
+       {
+        "id": "parking_response_ramp_years",
+        "swing": 266
+       },
+       {
+        "id": "fees_per_unit_pa_now",
+        "swing": 77
+       }
+      ]
+     },
+     "comparison": {
+      "st_top5_config_A": [
+       "yield_dispersion",
+       "parking_cost_per_space",
+       "parking_spaces_required_per_unit",
+       "parking_share_dropped",
+       "share_penciling_now"
+      ],
+      "tornado_top5": [
+       "yield_dispersion",
+       "parking_cost_per_space",
+       "parking_spaces_required_per_unit",
+       "parking_share_dropped",
+       "share_penciling_now"
+      ],
+      "squared_correlation_top5": [
+       "parking_cost_per_space",
+       "yield_dispersion",
+       "parking_spaces_required_per_unit",
+       "parking_share_dropped",
+       "share_penciling_now"
+      ],
+      "in_st_top5_not_tornado_top5": [],
+      "in_tornado_top5_not_st_top5": [],
+      "in_st_top5_not_correlation_top5": [],
+      "in_correlation_top5_not_st_top5": [],
+      "correlation_other_share": 0.909
+     }
+    },
+    "fees": {
+     "configurations": {
+      "A": {
+       "inputs": 16,
+       "N": 8192,
+       "model_runs": 147456,
+       "seconds_seed_1": 13.5,
+       "seconds_seed_2": 13.7,
+       "output_mean": 7446,
+       "output_sd": 3314,
+       "sum_S1": 0.7963,
+       "sum_ST": 1.0546,
+       "interactions_share": 0.2037,
+       "top3_ci_half_width_ST": [
+        0.0225,
+        0.007,
+        0.0014
+       ],
+       "top3_stable_across_seeds": true,
+       "top3_same_order": true,
+       "decomposition_accounts_for_variance": true,
+       "indices": [
+        {
+         "id": "yield_dispersion",
+         "label": "How much project returns vary within a county (σ of log yield)",
+         "evidence": "derived",
+         "S1": 0.7576,
+         "ST": 0.8163,
+         "S1_ci95": [
+          0.7474,
+          0.7681
+         ],
+         "ST_ci95": [
+          0.7935,
+          0.8385
+         ]
+        },
+        {
+         "id": "share_penciling_now",
+         "label": "Share of potential projects that pencil under current costs",
+         "evidence": "judgment",
+         "S1": 0.1548,
+         "ST": 0.181,
+         "S1_ci95": [
+          0.13,
+          0.1769
+         ],
+         "ST_ci95": [
+          0.1741,
+          0.1882
+         ]
+        },
+        {
+         "id": "land_share_of_cost",
+         "label": "Land as a share of total development cost",
+         "evidence": "judgment",
+         "S1": 0.0141,
+         "ST": 0.0333,
+         "S1_ci95": [
+          -0.0102,
+          0.0372
+         ],
+         "ST_ci95": [
+          0.032,
+          0.0347
+         ]
+        },
+        {
+         "id": "fee_response_ramp_years",
+         "label": "Years for builders to respond fully to a fee cut",
+         "evidence": "judgment",
+         "S1": 0.0015,
+         "ST": 0.0231,
+         "S1_ci95": [
+          -0.021,
+          0.0228
+         ],
+         "ST_ci95": [
+          0.0221,
+          0.0241
+         ]
+        },
+        {
+         "id": "demand_job_decline_response",
+         "label": "Absorption lost per point of annual job decline",
+         "evidence": "judgment",
+         "S1": -0.0113,
+         "ST": 0.0005,
+         "S1_ci95": [
+          -0.0325,
+          0.0117
+         ],
+         "ST_ci95": [
+          0.0005,
+          0.0005
+         ]
+        },
+        {
+         "id": "soft_cost_share",
+         "label": "Soft costs (design, permits, insurance, overhead) as a share of construction cost",
+         "evidence": "derived",
+         "S1": -0.0108,
+         "ST": 0.0002,
+         "S1_ci95": [
+          -0.0325,
+          0.0119
+         ],
+         "ST_ci95": [
+          0.0002,
+          0.0003
+         ]
+        },
+        {
+         "id": "demand_labour_force_decline_response",
+         "label": "How much a shrinking labour force slows absorption of added homes",
+         "evidence": "derived",
+         "S1": -0.0107,
+         "ST": 0.0002,
+         "S1_ci95": [
+          -0.0322,
+          0.0121
+         ],
+         "ST_ci95": [
+          0.0002,
+          0.0002
+         ]
+        },
+        {
+         "id": "demand_healthy_vacancy",
+         "label": "Share of homes for rent or for sale that signals a balanced market",
+         "evidence": "judgment",
+         "S1": -0.011,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0325,
+          0.0114
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_cost_in_valuation_share",
+         "label": "Share of local hazard construction costs already reflected in county permit valuations",
+         "evidence": "judgment",
+         "S1": -0.011,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0324,
+          0.0115
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_cold_cz5_middle",
+         "label": "Cold climate: IECC climate zone 5 (insulation vs zones 3–4) — missing middle",
+         "evidence": "derived",
+         "S1": -0.011,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0324,
+          0.0115
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "demand_vacancy_response",
+         "label": "Absorption lost per point of excess vacancy",
+         "evidence": "judgment",
+         "S1": -0.0109,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0324,
+          0.0115
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_flood_new_building_share",
+         "label": "New buildings in mapped flood zones relative to the zone's share of mapped land",
+         "evidence": "judgment",
+         "S1": -0.011,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0324,
+          0.0114
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "demand_absorption_floor",
+         "label": "Smallest share of added supply absorbed within five years, even in weak markets",
+         "evidence": "judgment",
+         "S1": -0.011,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0324,
+          0.0114
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_flood_a_middle",
+         "label": "Flood: building in a Special Flood Hazard Area (A zones) — elevation about 3 ft above grade incl. 1 ft freeboard, flood vents, flood-resistant materials — missing middle",
+         "evidence": "derived",
+         "S1": -0.011,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0324,
+          0.0114
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_wildfire_moderate_middle",
+         "label": "Wildfire: moderate exposure (ignition-resistant roof, vents, glazing, siding — California Chapter 7A / IWUIC class IR2–3 equivalent) — missing middle",
+         "evidence": "derived",
+         "S1": -0.011,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0324,
+          0.0115
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_flood_v_middle",
+         "label": "Flood: coastal high-hazard V zones — open pile foundation, breakaway walls — missing middle",
+         "evidence": "judgment",
+         "S1": -0.011,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0324,
+          0.0115
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        }
+       ],
+       "second_seed_top5": [
+        {
+         "id": "yield_dispersion",
+         "S1": 0.7565,
+         "ST": 0.78
+        },
+        {
+         "id": "share_penciling_now",
+         "S1": 0.1774,
+         "ST": 0.1828
+        },
+        {
+         "id": "land_share_of_cost",
+         "S1": 0.0394,
+         "ST": 0.034
+        },
+        {
+         "id": "fee_response_ramp_years",
+         "S1": 0.0312,
+         "ST": 0.0222
+        },
+        {
+         "id": "demand_job_decline_response",
+         "S1": 0.0078,
+         "ST": 0.0005
+        }
+       ]
+      },
+      "B": {
+       "inputs": 19,
+       "N": 8192,
+       "model_runs": 172032,
+       "seconds_seed_1": 18.6,
+       "seconds_seed_2": 18.4,
+       "output_mean": 7730,
+       "output_sd": 3834,
+       "sum_S1": 1.2386,
+       "sum_ST": 1.1188,
+       "interactions_share": 0,
+       "top3_ci_half_width_ST": [
+        0.0243,
+        0.0109,
+        0.0072
+       ],
+       "top3_stable_across_seeds": true,
+       "top3_same_order": true,
+       "decomposition_accounts_for_variance": false,
+       "indices": [
+        {
+         "id": "yield_dispersion",
+         "label": "How much project returns vary within a county (σ of log yield)",
+         "evidence": "derived",
+         "S1": 0.6141,
+         "ST": 0.6533,
+         "S1_ci95": [
+          0.5978,
+          0.6302
+         ],
+         "ST_ci95": [
+          0.6288,
+          0.6774
+         ]
+        },
+        {
+         "id": "fit_window_years",
+         "label": "Fit window ∈ {10, 15, 20} years (structural; production 15)",
+         "evidence": "structural choice (fixed in production)",
+         "S1": 0.1192,
+         "ST": 0.1832,
+         "S1_ci95": [
+          0.093,
+          0.1469
+         ],
+         "ST_ci95": [
+          0.1726,
+          0.1945
+         ]
+        },
+        {
+         "id": "share_penciling_now",
+         "label": "Share of potential projects that pencil under current costs",
+         "evidence": "judgment",
+         "S1": 0.1301,
+         "ST": 0.1542,
+         "S1_ci95": [
+          0.1045,
+          0.157
+         ],
+         "ST_ci95": [
+          0.147,
+          0.1614
+         ]
+        },
+        {
+         "id": "trend_persistence_phi",
+         "label": "Trend persistence φ ∈ {0, 0.5, 1} (structural; production 0)",
+         "evidence": "structural choice (fixed in production)",
+         "S1": 0.0342,
+         "ST": 0.0588,
+         "S1_ci95": [
+          0.0109,
+          0.0596
+         ],
+         "ST_ci95": [
+          0.0551,
+          0.0626
+         ]
+        },
+        {
+         "id": "land_share_of_cost",
+         "label": "Land as a share of total development cost",
+         "evidence": "judgment",
+         "S1": 0.0325,
+         "ST": 0.0283,
+         "S1_ci95": [
+          0.0098,
+          0.0573
+         ],
+         "ST_ci95": [
+          0.027,
+          0.0296
+         ]
+        },
+        {
+         "id": "shock_cap_log",
+         "label": "Shock cap ∈ {0.6, 0.8, none} (structural; production 0.8)",
+         "evidence": "structural choice (fixed in production)",
+         "S1": 0.0255,
+         "ST": 0.0227,
+         "S1_ci95": [
+          0.0023,
+          0.0489
+         ],
+         "ST_ci95": [
+          0.0214,
+          0.0242
+         ]
+        },
+        {
+         "id": "fee_response_ramp_years",
+         "label": "Years for builders to respond fully to a fee cut",
+         "evidence": "judgment",
+         "S1": 0.0367,
+         "ST": 0.0176,
+         "S1_ci95": [
+          0.0144,
+          0.0608
+         ],
+         "ST_ci95": [
+          0.0168,
+          0.0185
+         ]
+        },
+        {
+         "id": "demand_job_decline_response",
+         "label": "Absorption lost per point of annual job decline",
+         "evidence": "judgment",
+         "S1": 0.0205,
+         "ST": 0.0004,
+         "S1_ci95": [
+          -0.001,
+          0.0438
+         ],
+         "ST_ci95": [
+          0.0004,
+          0.0005
+         ]
+        },
+        {
+         "id": "soft_cost_share",
+         "label": "Soft costs (design, permits, insurance, overhead) as a share of construction cost",
+         "evidence": "derived",
+         "S1": 0.0203,
+         "ST": 0.0002,
+         "S1_ci95": [
+          -0.0014,
+          0.0435
+         ],
+         "ST_ci95": [
+          0.0002,
+          0.0002
+         ]
+        },
+        {
+         "id": "demand_labour_force_decline_response",
+         "label": "How much a shrinking labour force slows absorption of added homes",
+         "evidence": "derived",
+         "S1": 0.0206,
+         "ST": 0.0001,
+         "S1_ci95": [
+          -0.0008,
+          0.044
+         ],
+         "ST_ci95": [
+          0.0001,
+          0.0001
+         ]
+        },
+        {
+         "id": "demand_healthy_vacancy",
+         "label": "Share of homes for rent or for sale that signals a balanced market",
+         "evidence": "judgment",
+         "S1": 0.0206,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0007,
+          0.0437
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_cost_in_valuation_share",
+         "label": "Share of local hazard construction costs already reflected in county permit valuations",
+         "evidence": "judgment",
+         "S1": 0.0205,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0008,
+          0.0436
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "demand_vacancy_response",
+         "label": "Absorption lost per point of excess vacancy",
+         "evidence": "judgment",
+         "S1": 0.0206,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0008,
+          0.0436
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_cold_cz5_middle",
+         "label": "Cold climate: IECC climate zone 5 (insulation vs zones 3–4) — missing middle",
+         "evidence": "derived",
+         "S1": 0.0205,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0009,
+          0.0435
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "demand_absorption_floor",
+         "label": "Smallest share of added supply absorbed within five years, even in weak markets",
+         "evidence": "judgment",
+         "S1": 0.0206,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0008,
+          0.0436
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_flood_new_building_share",
+         "label": "New buildings in mapped flood zones relative to the zone's share of mapped land",
+         "evidence": "judgment",
+         "S1": 0.0206,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0008,
+          0.0436
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_flood_a_middle",
+         "label": "Flood: building in a Special Flood Hazard Area (A zones) — elevation about 3 ft above grade incl. 1 ft freeboard, flood vents, flood-resistant materials — missing middle",
+         "evidence": "derived",
+         "S1": 0.0205,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0008,
+          0.0436
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_wildfire_moderate_middle",
+         "label": "Wildfire: moderate exposure (ignition-resistant roof, vents, glazing, siding — California Chapter 7A / IWUIC class IR2–3 equivalent) — missing middle",
+         "evidence": "derived",
+         "S1": 0.0206,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0008,
+          0.0436
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_flood_v_middle",
+         "label": "Flood: coastal high-hazard V zones — open pile foundation, breakaway walls — missing middle",
+         "evidence": "judgment",
+         "S1": 0.0206,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0008,
+          0.0436
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        }
+       ],
+       "second_seed_top5": [
+        {
+         "id": "yield_dispersion",
+         "S1": 0.614,
+         "ST": 0.6619
+        },
+        {
+         "id": "fit_window_years",
+         "S1": 0.1004,
+         "ST": 0.1707
+        },
+        {
+         "id": "share_penciling_now",
+         "S1": 0.1314,
+         "ST": 0.1497
+        },
+        {
+         "id": "trend_persistence_phi",
+         "S1": 0.022,
+         "ST": 0.0573
+        },
+        {
+         "id": "land_share_of_cost",
+         "S1": 0.026,
+         "ST": 0.0271
+        }
+       ]
+      },
+      "C": {
+       "inputs": 17,
+       "N": 16384,
+       "model_runs": 311296,
+       "seconds_seed_1": 29.1,
+       "seconds_seed_2": 29,
+       "output_mean": 9777,
+       "output_sd": 17939,
+       "sum_S1": 0.7977,
+       "sum_ST": 1.1173,
+       "interactions_share": 0.2023,
+       "top3_ci_half_width_ST": [
+        0.087,
+        0.0315,
+        0.0087
+       ],
+       "top3_stable_across_seeds": true,
+       "top3_same_order": true,
+       "decomposition_accounts_for_variance": true,
+       "indices": [
+        {
+         "id": "baseline_future",
+         "label": "Simulated baseline future (one of 1,000 production draws)",
+         "evidence": "simulated future",
+         "S1": 0.7774,
+         "ST": 0.892,
+         "S1_ci95": [
+          0.7336,
+          0.8147
+         ],
+         "ST_ci95": [
+          0.8051,
+          0.9792
+         ]
+        },
+        {
+         "id": "yield_dispersion",
+         "label": "How much project returns vary within a county (σ of log yield)",
+         "evidence": "derived",
+         "S1": 0.0291,
+         "ST": 0.1692,
+         "S1_ci95": [
+          -0.0538,
+          0.1043
+         ],
+         "ST_ci95": [
+          0.1394,
+          0.2024
+         ]
+        },
+        {
+         "id": "share_penciling_now",
+         "label": "Share of potential projects that pencil under current costs",
+         "evidence": "judgment",
+         "S1": 0.0186,
+         "ST": 0.0432,
+         "S1_ci95": [
+          -0.031,
+          0.0629
+         ],
+         "ST_ci95": [
+          0.0349,
+          0.0523
+         ]
+        },
+        {
+         "id": "land_share_of_cost",
+         "label": "Land as a share of total development cost",
+         "evidence": "judgment",
+         "S1": -0.0011,
+         "ST": 0.0073,
+         "S1_ci95": [
+          -0.0217,
+          0.0187
+         ],
+         "ST_ci95": [
+          0.0059,
+          0.0088
+         ]
+        },
+        {
+         "id": "fee_response_ramp_years",
+         "label": "Years for builders to respond fully to a fee cut",
+         "evidence": "judgment",
+         "S1": -0.0041,
+         "ST": 0.0051,
+         "S1_ci95": [
+          -0.0205,
+          0.0117
+         ],
+         "ST_ci95": [
+          0.0041,
+          0.0062
+         ]
+        },
+        {
+         "id": "demand_job_decline_response",
+         "label": "Absorption lost per point of annual job decline",
+         "evidence": "judgment",
+         "S1": -0.0008,
+         "ST": 0.0003,
+         "S1_ci95": [
+          -0.0093,
+          0.0091
+         ],
+         "ST_ci95": [
+          0.0002,
+          0.0004
+         ]
+        },
+        {
+         "id": "demand_labour_force_decline_response",
+         "label": "How much a shrinking labour force slows absorption of added homes",
+         "evidence": "derived",
+         "S1": -0.0033,
+         "ST": 0.0001,
+         "S1_ci95": [
+          -0.0113,
+          0.0067
+         ],
+         "ST_ci95": [
+          0.0001,
+          0.0001
+         ]
+        },
+        {
+         "id": "soft_cost_share",
+         "label": "Soft costs (design, permits, insurance, overhead) as a share of construction cost",
+         "evidence": "derived",
+         "S1": -0.0006,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0085,
+          0.0084
+         ],
+         "ST_ci95": [
+          0,
+          0.0001
+         ]
+        },
+        {
+         "id": "demand_healthy_vacancy",
+         "label": "Share of homes for rent or for sale that signals a balanced market",
+         "evidence": "judgment",
+         "S1": -0.0016,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0094,
+          0.0075
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "demand_vacancy_response",
+         "label": "Absorption lost per point of excess vacancy",
+         "evidence": "judgment",
+         "S1": -0.0019,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0098,
+          0.0073
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_cost_in_valuation_share",
+         "label": "Share of local hazard construction costs already reflected in county permit valuations",
+         "evidence": "judgment",
+         "S1": -0.002,
+         "ST": 0,
+         "S1_ci95": [
+          -0.01,
+          0.0072
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_cold_cz5_middle",
+         "label": "Cold climate: IECC climate zone 5 (insulation vs zones 3–4) — missing middle",
+         "evidence": "derived",
+         "S1": -0.002,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0099,
+          0.0072
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_flood_new_building_share",
+         "label": "New buildings in mapped flood zones relative to the zone's share of mapped land",
+         "evidence": "judgment",
+         "S1": -0.002,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0099,
+          0.0072
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_flood_a_middle",
+         "label": "Flood: building in a Special Flood Hazard Area (A zones) — elevation about 3 ft above grade incl. 1 ft freeboard, flood vents, flood-resistant materials — missing middle",
+         "evidence": "derived",
+         "S1": -0.002,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0099,
+          0.0072
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "demand_absorption_floor",
+         "label": "Smallest share of added supply absorbed within five years, even in weak markets",
+         "evidence": "judgment",
+         "S1": -0.002,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0099,
+          0.0072
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_wildfire_moderate_middle",
+         "label": "Wildfire: moderate exposure (ignition-resistant roof, vents, glazing, siding — California Chapter 7A / IWUIC class IR2–3 equivalent) — missing middle",
+         "evidence": "derived",
+         "S1": -0.002,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0099,
+          0.0072
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        },
+        {
+         "id": "hz_flood_v_middle",
+         "label": "Flood: coastal high-hazard V zones — open pile foundation, breakaway walls — missing middle",
+         "evidence": "judgment",
+         "S1": -0.002,
+         "ST": 0,
+         "S1_ci95": [
+          -0.0099,
+          0.0072
+         ],
+         "ST_ci95": [
+          0,
+          0
+         ]
+        }
+       ],
+       "second_seed_top5": [
+        {
+         "id": "baseline_future",
+         "S1": 0.8034,
+         "ST": 0.9013
+        },
+        {
+         "id": "yield_dispersion",
+         "S1": 0.0578,
+         "ST": 0.2087
+        },
+        {
+         "id": "share_penciling_now",
+         "S1": 0.0067,
+         "ST": 0.0418
+        },
+        {
+         "id": "land_share_of_cost",
+         "S1": -0.0037,
+         "ST": 0.0073
+        },
+        {
+         "id": "fee_response_ramp_years",
+         "S1": -0.0361,
+         "ST": 0.0057
+        }
+       ]
+      }
+     },
+     "existing_panel": {
+      "squared_correlation": {
+       "other": 0.89,
+       "top": [
+        {
+         "id": "yield_dispersion",
+         "share": 0.0536
+        },
+        {
+         "id": "share_penciling_now",
+         "share": 0.0129
+        },
+        {
+         "id": "land_share_of_cost",
+         "share": 0.0069
+        },
+        {
+         "id": "fee_response_ramp_years",
+         "share": 0.0064
+        },
+        {
+         "id": "dg_release_rate_75_84",
+         "share": 0.0022
+        },
+        {
+         "id": "ins_adu_incremental_share",
+         "share": 0.0016
+        },
+        {
+         "id": "hz_wind_special_middle",
+         "share": 0.0016
+        },
+        {
+         "id": "ins_premium_growth_since_2022",
+         "share": 0.0011
+        }
+       ]
+      },
+      "tornado_top": [
+       {
+        "id": "yield_dispersion",
+        "swing": 7772
+       },
+       {
+        "id": "share_penciling_now",
+        "swing": 3662
+       },
+       {
+        "id": "land_share_of_cost",
+        "swing": 1477
+       },
+       {
+        "id": "fee_response_ramp_years",
+        "swing": 1224
+       },
+       {
+        "id": "soft_cost_share",
+        "swing": 123
+       },
+       {
+        "id": "hz_cost_in_valuation_share",
+        "swing": 8
+       },
+       {
+        "id": "hz_cold_cz5_middle",
+        "swing": 5
+       },
+       {
+        "id": "hz_flood_new_building_share",
+        "swing": 4
+       }
+      ]
+     },
+     "comparison": {
+      "st_top5_config_A": [
+       "yield_dispersion",
+       "share_penciling_now",
+       "land_share_of_cost",
+       "fee_response_ramp_years",
+       "demand_job_decline_response"
+      ],
+      "tornado_top5": [
+       "yield_dispersion",
+       "share_penciling_now",
+       "land_share_of_cost",
+       "fee_response_ramp_years",
+       "soft_cost_share"
+      ],
+      "squared_correlation_top5": [
+       "yield_dispersion",
+       "share_penciling_now",
+       "land_share_of_cost",
+       "fee_response_ramp_years",
+       "dg_release_rate_75_84"
+      ],
+      "in_st_top5_not_tornado_top5": [
+       "demand_job_decline_response"
+      ],
+      "in_tornado_top5_not_st_top5": [
+       "soft_cost_share"
+      ],
+      "in_st_top5_not_correlation_top5": [
+       "demand_job_decline_response"
+      ],
+      "in_correlation_top5_not_st_top5": [
+       "dg_release_rate_75_84"
+      ],
+      "correlation_other_share": 0.89
+     }
+    }
+   }
+  }
+ },
+ "seconds_total": 473.7
+}
