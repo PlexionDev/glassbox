@@ -1056,6 +1056,28 @@
    "expected": "households-added exposure removes most of the urban bias and lowers hide-one error",
    "rule": "keep the best X only if (a) hide-one-county mean |log error| beats lots by more than one state-clustered SE, (b) hide-one-STATE error also improves (transfer, D-065), and (c) the urban median miss moves inside ±0.5; this changes the value-gap building diagnostic only — any use in scenarios is a separate experiment",
    "registered": "2026-10-16",
+   "decision": "reject",
+   "before": {},
+   "after": {
+    "lots": "county 0.701, state 0.713, urban median -1.112",
+    "households_added": "county 1.072 (-0.305 ± 0.054), state 1.076; rural +1.10, urban -0.84",
+    "lots_x_post1940": "county 0.658 (+0.042 ± 0.009), state 0.669 (+0.043 ± 0.009); urban median -1.048, Allegheny -0.88"
+   },
+   "note": "No exposure meets all three parts of the rule: households added is far worse; lots × post-1940 share improves county and state error beyond one SE but leaves urban counties ~2.9× too high. The urban miss is not an exposure-count problem; tested next as a separate urban level (E-041).",
+   "closed": "2026-10-16"
+  },
+  {
+   "id": "E-041",
+   "date": "2026-10-16",
+   "stage": "B1 building exposure",
+   "title": "Separate single-family building level for urban counties",
+   "hypothesis": "Urban counties build few new single-family homes per lot because land is built out and new urban housing is mostly multifamily; a level per county type (as ADU uptake has) captures that without changing exposure",
+   "role": "tuning",
+   "change": "level fitted per county type (rural, suburban, urban) on the tuning counties, exposure = single-family lots; same for lots × post-1940 share as a variant",
+   "decisions": "D-061",
+   "expected": "urban median miss near 0; small gains elsewhere",
+   "rule": "keep only if (a) hide-one-county error beats the single level by more than one state-clustered SE, (b) hide-one-STATE error also improves, and (c) the urban median miss is inside ±0.5; diagnostic only (value-gap building check); scenario use would be a separate experiment",
+   "registered": "2026-10-16",
    "decision": "pending"
   }
  ]

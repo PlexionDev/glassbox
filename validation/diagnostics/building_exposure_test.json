@@ -1,0 +1,52 @@
+{
+ "description": "E-040: exposure for new single-family building (value-gap building diagnostic)",
+ "counties": 1108,
+ "exposures": {
+  "lots": {
+   "hide_one_county_mae": 0.7009,
+   "hide_one_state_mae": 0.7126,
+   "median_miss_by_class": {
+    "rural": -0.002,
+    "suburban": 0.014,
+    "urban": -1.112
+   },
+   "allegheny_miss": -1.112
+  },
+  "households_added": {
+   "hide_one_county_mae": 1.0715,
+   "hide_one_state_mae": 1.0758,
+   "median_miss_by_class": {
+    "rural": 1.095,
+    "suburban": 0.375,
+    "urban": -0.844
+   },
+   "allegheny_miss": -0.016,
+   "improvement_vs_lots_county": {
+    "mean": -0.3046,
+    "se_state_clustered": 0.0543
+   },
+   "improvement_vs_lots_state": {
+    "mean": -0.3001,
+    "se_state_clustered": 0.0549
+   }
+  },
+  "lots_x_post1940": {
+   "hide_one_county_mae": 0.6584,
+   "hide_one_state_mae": 0.6685,
+   "median_miss_by_class": {
+    "rural": 0.039,
+    "suburban": -0.02,
+    "urban": -1.048
+   },
+   "allegheny_miss": -0.88,
+   "improvement_vs_lots_county": {
+    "mean": 0.0419,
+    "se_state_clustered": 0.0088
+   },
+   "improvement_vs_lots_state": {
+    "mean": 0.0429,
+    "se_state_clustered": 0.0089
+   }
+  }
+ }
+}

@@ -74,3 +74,52 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+def exposure_test() -> dict:
+    """E-040: hide-one-county and hide-one-state errors for three exposures (level refit without the held-out unit)."""
+    rows = json.loads((ROOT / "validation/diagnostics/building_attribution_rows.json").read_text())["rows"]
+    acs = pl.read_parquet(P / "acs5_housing.parquet").select("geoid", "housing_units", "built_1939_earlier", "year_built_total")
+    land = pl.read_parquet(P / "county_land_area.parquet").select("geoid", "land_sqmi")
+    occ = pl.read_parquet(P / "decennial_occupancy_county.parquet").pivot(on="year", index="geoid", values="occupied").rename({"2010": "o10", "2020": "o20"})
+    cov = {r["geoid"]: r for r in acs.join(land, on="geoid").join(occ, on="geoid").iter_rows(named=True)}
+    rs = []
+    for r in rows:
+        c = cov.get(r["geoid"])
+        if not c or not c["land_sqmi"] or not c["o10"] or not c["o20"]:
+            continue
+        dens = c["housing_units"] / c["land_sqmi"]
+        pre = (c["built_1939_earlier"] or 0) / max(1, c["year_built_total"] or 1)
+        hh_add = max((c["o20"] - c["o10"]) / 10, 0.001 * r["households"])
+        rs.append({**r, "class": "urban" if dens >= 750 else "suburban" if dens >= 75 else "rural",
+                   "X": {"lots": r["lots"], "households_added": hh_add, "lots_x_post1940": r["lots"] * (1 - pre)}})
+    out = {}
+    base_err: dict[str, dict] = {}
+    for name in ("lots", "households_added", "lots_x_post1940"):
+        def err_for(group_key):
+            e = {}
+            for r in rs:
+                rest = [q for q in rs if group_key(q) != group_key(r)]
+                A = sum(q["observed"] for q in rest) / sum(q["p_pencil"] * q["X"][name] for q in rest)
+                e[r["geoid"]] = math.log((r["observed"] + 0.5) / (A * r["p_pencil"] * r["X"][name] + 0.5))
+            return e
+        ec = err_for(lambda q: q["geoid"])
+        es = err_for(lambda q: q["geoid"][:2])
+        base_err[name] = {"county": ec, "state": es}
+        out[name] = {"hide_one_county_mae": round(sum(abs(x) for x in ec.values()) / len(ec), 4),
+                     "hide_one_state_mae": round(sum(abs(x) for x in es.values()) / len(es), 4),
+                     "median_miss_by_class": {k: round(median([ec[r["geoid"]] for r in rs if r["class"] == k]), 3) for k in ("rural", "suburban", "urban")},
+                     "allegheny_miss": round(ec.get("42003", float("nan")), 3)}
+    for name in ("households_added", "lots_x_post1940"):
+        for mode in ("county", "state"):
+            d = {}
+            for g in base_err["lots"][mode]:
+                d.setdefault(g[:2], []).append(abs(base_err["lots"][mode][g]) - abs(base_err[name][mode][g]))
+            sm = [sum(v) / len(v) for v in d.values()]
+            mu = sum(sm) / len(sm)
+            se = math.sqrt(sum((x - mu) ** 2 for x in sm) / (len(sm) - 1) / len(sm))
+            out[name][f"improvement_vs_lots_{mode}"] = {"mean": round(mu, 4), "se_state_clustered": round(se, 4)}
+    res = {"description": "E-040: exposure for new single-family building (value-gap building diagnostic)", "counties": len(rs), "exposures": out}
+    (ROOT / "validation/diagnostics/building_exposure_test.json").write_text(json.dumps(res, indent=1) + "\n")
+    print(json.dumps(res, indent=1))
+    return res
