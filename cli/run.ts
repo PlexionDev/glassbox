@@ -687,8 +687,14 @@ async function main(): Promise<void> {
   const sParams = applyPins(drawParameters(files, ids, SENSITIVITY_DRAWS, seed));
   const sBase = runBase(input, SENSITIVITY_DRAWS, sParams);
   const meta = new Map([...scen.parameters, ...hz.parameters, ...vg.parameters, ...dg.parameters].map((p) => [p.id, p]));
+  // Speed (E-026): a scenario can only swing on parameters it reads, so trace one run and pin only those (exact).
+  const readBy = (name: keyof ReturnType<typeof scenarios>) => {
+    const { draws: traced, read } = tracing(sParams);
+    (scenarios(traced, SENSITIVITY_DRAWS, sBase.countyYearDraws!)[name] as () => ScenarioResult)();
+    return ids.filter((id) => read.has(id));
+  };
   const bars = (name: keyof ReturnType<typeof scenarios>) =>
-    tornado((p) => (scenarios(p, SENSITIVITY_DRAWS, sBase.countyYearDraws!)[name] as () => ScenarioResult)().state.total.p50, sParams, ids)
+    tornado((p) => (scenarios(p, SENSITIVITY_DRAWS, sBase.countyYearDraws!)[name] as () => ScenarioResult)().state.total.p50, sParams, readBy(name))
       .filter((b) => b.swing > 0)
       .map((b) => ({ ...b, label: meta.get(b.id)!.label, evidence: meta.get(b.id)!.evidence ?? "unlabeled" }));
   const sensitivity = {

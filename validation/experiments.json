@@ -700,6 +700,31 @@
    },
    "note": "Exact apart from one bug it fixes: TOD variants computed after the sensitivity panel used the hazard arrays the last tornado run left (sized for the sensitivity draws, so later draws silently had no hazard multiplier); NH golden variant 130 → 131. Golden accepted under E-025.",
    "closed": "2026-10-16"
+  },
+  {
+   "id": "E-026",
+   "date": "2026-10-16",
+   "stage": "Speed (§5)",
+   "title": "Tornado only over parameters each scenario reads (retry after E-025)",
+   "hypothesis": "E-024 failed because the old hazard step read every hazard parameter; with per-part hazards (E-025) each scenario's read set is its own parameters, so skipping the rest is exact and now saves time",
+   "role": "tuning",
+   "change": "trace parameter reads once per scenario; tornado over that set",
+   "decisions": "",
+   "expected": "golden byte-identical; PA sensitivity falls from 52 s",
+   "rule": "keep if golden is byte-identical and time falls",
+   "registered": "2026-10-16",
+   "decision": "keep",
+   "before": {
+    "PA_total_s": 62.2,
+    "PA_sensitivity_s": 51.5
+   },
+   "after": {
+    "PA_total_s": 30.8,
+    "PA_sensitivity_s": 20.3,
+    "golden": "byte-identical"
+   },
+   "note": "Exact; the cache check reads each part's parameters through the traced map, so hazard parameters a scenario depends on stay in its set.",
+   "closed": "2026-10-16"
   }
  ]
 }
