@@ -35,6 +35,40 @@ def ca_adu_permits(case: dict) -> dict:
             "table_sha256": sha256_of(path)}
 
 
+# Sealing exceptions (D-078, Paul): cases whose outcome may be read from region files that also hold a sealed place's
+# outcome years, through `_filtered_place_rows` only — each file is held in memory, every row but the case place's is
+# discarded unread, and nothing is written to disk or displayed.
+SEALING_EXCEPTIONS = {"mpls_2040_2019": "D-078"}
+
+
+def _fetch_bytes(url: str) -> bytes:
+    import urllib.request
+    from pipeline.http import user_agent
+    req = urllib.request.Request(url, headers={"User-Agent": user_agent()})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        return r.read()
+
+
+def _filtered_place_rows(data: bytes, state_fips: str, fips_place: str) -> list[dict]:
+    """The rows of one place (by state and FIPS place code) from a BPS region place file held in memory; every other
+    row is skipped before it is parsed into fields beyond its identifiers."""
+    import csv
+    import io
+    out = []
+    reader = csv.reader(io.StringIO(data.decode("latin-1")))
+    header = next(reader)
+    fips_col = header.index("FIPS Place") if "FIPS Place" in header else None
+    if fips_col is None:
+        raise SystemExit("filtered place rows need files with a FIPS Place column (2007 on)")
+    for rec in reader:
+        if len(rec) < 30 or not rec[0].strip().isdigit() or rec[1].strip().zfill(2) != state_fips or rec[fips_col].strip() != fips_place:
+            continue  # another place's row: discarded unread
+        y = int(rec[0])
+        vals = [int(x) for x in rec[-24:-12]]
+        out.append({"year": y, "units_2": vals[4], "units_34": vals[7]})
+    return out
+
+
 def place_units_2_4(case: dict) -> dict:
     """Units in 2–4 unit buildings permitted in the case's place over the outcome years (Census BPS annual place
     files), downloaded only now, after the gate."""
@@ -44,10 +78,24 @@ def place_units_2_4(case: dict) -> dict:
     y0, y1 = case["outcome"]["years"]
     geoid = case["place"]["geoid"]
     region = bp._region(geoid[:2])
-    for s in sealed_places():  # region files hold every place: never fetch a sealed place's outcome years
-        st = s.get("state") or s["geoid"][:2]
-        if s["case_id"] != case["id"] and bp._region(st) == region and y1 >= s["first_sealed_year"]:
-            raise SystemExit(f"{case['id']}: {region[0]} region place files for {y0}–{y1} hold sealed outcome years of {s['case_id']}")
+    blocking = [s["case_id"] for s in sealed_places()  # region files hold every place
+                if s["case_id"] != case["id"] and bp._region(s.get("state") or s["geoid"][:2]) == region and y1 >= s["first_sealed_year"]]
+    if blocking and case["id"] not in SEALING_EXCEPTIONS:
+        raise SystemExit(f"{case['id']}: {region[0]} region place files for {y0}–{y1} hold sealed outcome years of {', '.join(blocking)}")
+    if blocking:
+        import hashlib
+        by_year, files = {}, []
+        for y in range(y0, y1 + 1):
+            url = f"https://www2.census.gov/econ/bps/Place/{region[0]}%20Region/{region[1]}{y}a.txt"
+            data = _fetch_bytes(url)
+            files.append({"url": url, "sha256": hashlib.sha256(data).hexdigest()})
+            rows = _filtered_place_rows(data, geoid[:2], geoid[2:])
+            del data  # the whole file, other places included, is dropped here; nothing was written or shown
+            if not rows:
+                raise SystemExit(f"{case['id']}: no {y} row for place {geoid}")
+            by_year[y] = sum(r["units_2"] + r["units_34"] for r in rows)
+        return {"value": sum(by_year.values()), "by_year": by_year, "files_sha256": files,
+                "sealing_exception": f"{SEALING_EXCEPTIONS[case['id']]}: region files held in memory only; rows of {', '.join(blocking)} and every other place discarded unread"}
     src = {"fetch": {"places": [geoid], "years": [y0, y1]}}
     raw, recs = _fetch(f"bps_place_{case['id']}_outcome", bp.files(src))
     df = bp.clean(raw, src).filter(pl.col("geoid") == geoid)

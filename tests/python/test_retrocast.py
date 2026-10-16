@@ -256,3 +256,21 @@ def test_1990s_bps_place_survey_dates(tmp_path):
     f.write_text("Survey,State\nDate,Code\n\n" + f"9499,17,001000,095,9999,9999,2,3,12,12,Abingdon,{nums}\n")
     r = bpsp._rows(f)[0]
     assert (r["year"], r["state_fips"], r["bps_id"], r["place_name"], r["units_1"]) == (1994, "17", "001000", "Abingdon", 2)
+
+
+def test_filtered_place_rows_keep_only_the_case_place():
+    from pipeline import retrocast_outcomes as O
+    head = "Survey,State,6-Digit,County,Census Place,FIPS Place,FIPS MCD,Pop,CSA,CBSA,Footnote,Central,Zip,Region,Division,Number of,Place,,1-unit\nDate,Code\n\n"
+    row = lambda st, fips, name, u2, u34: f"2021,{st},000001,053,0070,{fips} ,00000 ,1 ,1,1, , ,1,2,4,12,{name}," + ",".join(str(x) for x in [1, 1, 1, 1, u2, 1, 1, u34, 1, 0, 0, 0] * 2)
+    data = (head + "\n".join([row("27", "43000", "Minneapolis", 4, 9), row("26", "34000", "Grand Rapids", 99, 99), row("27", "58000", "St Paul", 7, 7)]) + "\n").encode("latin-1")
+    rows = O._filtered_place_rows(data, "27", "43000")
+    assert rows == [{"year": 2021, "units_2": 4, "units_34": 9}]
+
+
+def test_loader_refuses_sealed_regions_without_an_exception(monkeypatch):
+    from pipeline import retrocast_outcomes as O
+    monkeypatch.setattr(O, "may_load_outcomes", lambda c: True)
+    monkeypatch.setattr(R, "sealed_places", lambda: [{"case_id": "other", "geoid": "2634000", "first_sealed_year": 2018}])
+    case = {"id": "not_excepted", "outcome": {"years": [2020, 2024]}, "place": {"geoid": "2743000"}}
+    with pytest.raises(SystemExit, match="sealed outcome years"):
+        O.place_units_2_4(case)
