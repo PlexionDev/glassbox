@@ -115,15 +115,17 @@ parameters:
     evidence: judgment
     last_reviewed: 2026-10-16
   - id: place_sf_only_share
-    label: Minneapolis single-family lots in districts allowing one home only (R1, R1A) before the reform (secondary pre-2020 sources, widened)
-    value: 0.75
-    distribution: { type: triangular, min: 0.50, mode: 0.75, max: 0.95 }
-    units: share of single-family lots
+    label: Minneapolis single-family lots in districts allowing one home only (R1, R1A) before the reform (land-area proxies, widened)
+    value: 0.625
+    distribution: { type: uniform, min: 0.50, max: 0.75 }
+    units: share of single-family lots (proxied by land-area shares)
     source: >-
       "60 percent of the land in Minneapolis is zoned for single-family homes" (Thomson Reuters Foundation,
-      2019-04-09); the plan changes allowed residential uses on "roughly half the city's land" (Brookings, 2018-12-12);
-      pre-reform zoning already allowed two-family homes in R2 and above. No pre-cutoff primary figure was found.
+      2019-04-09); the plan changes allowed residential uses on "roughly half the city's land" (Brookings,
+      2018-12-12). Both are land-area shares of the whole city, not the share of single-family lots in
+      single-family-only districts, and they disagree; no dated pre-2020 zoning map was available from an official
+      archive (the city's zoning map is a living document).
     citation: https://netnewsledger.com/?p=97614 ; https://www.brookings.edu/articles/minneapolis-2040-the-most-wonderful-plan-of-the-year/
-    rationale: "Secondary, loosely defined figures; the share of single-family lots in R1 and R1A is a widened judgment consistent with them."
+    rationale: "Paul, 2026-10-16: a wide range of about 50-75 percent reflecting the sources' disagreement; land-area shares stand in for the share of lots (limitation stated in the case)."
     evidence: judgment
     last_reviewed: 2026-10-16
