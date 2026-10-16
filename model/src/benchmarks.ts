@@ -135,6 +135,8 @@ export interface ScenarioResult {
   counties: { geoid: string; name: string; byYear: Range[]; total: Range }[];
   state: { byYear: Range[]; total: Range };
   stateTotalDraws: Float64Array;
+  /** Five-year total per county, per draw (same order as `counties`): city-level retrocasts scale a county's draws. */
+  countyTotalDraws?: Float64Array[];
   /** Diagnostics: e.g. how often a bound was hit. */
   notes: string[];
 }
@@ -149,6 +151,7 @@ export function summarize(
 ): ScenarioResult {
   const H = years.length;
   const stateYear = Array.from({ length: H }, () => new Float64Array(draws));
+  const countyTotalDraws: Float64Array[] = [];
   const out = counties.map((c, i) => {
     const total = new Float64Array(draws);
     for (let h = 0; h < H; h++) {
@@ -158,11 +161,12 @@ export function summarize(
         stateYear[h]![d]! += yd[d]!;
       }
     }
+    countyTotalDraws.push(total);
     return { geoid: c.geoid, name: c.name, byYear: countyYear[i]!.map(range), total: range(total) };
   });
   const stateTotalDraws = new Float64Array(draws);
   for (let h = 0; h < H; h++) for (let d = 0; d < draws; d++) stateTotalDraws[d]! += stateYear[h]![d]!;
-  return { scenario, years, counties: out, state: { byYear: stateYear.map(range), total: range(stateTotalDraws) }, stateTotalDraws, notes };
+  return { scenario, years, counties: out, state: { byYear: stateYear.map(range), total: range(stateTotalDraws) }, stateTotalDraws, countyTotalDraws, notes };
 }
 
 /** ADU prototype per the benchmark: one detached unit, no parking, owner's lot. */
@@ -204,6 +208,12 @@ export function runAduBenchmark(args: {
   /** E-047: risk premium and construction spread for the California calibration rows when a stress changes today's
    *  conditions (the historical permits were built under the unstressed values); default = the run's own draws. */
   calibrationCredit?: { riskPremium: Float64Array; constructionSpread: Float64Array };
+  /**
+   * Retrocast refit before any post-reform permits exist (D-072): a prior mature ADU rate per single-family home per
+   * year, by uptake type, per draw. The calibration rows then supply only the reference counties' stock, rents,
+   * values and costs (their `permits` are ignored): A_type = rate × Σ homes / Σ (P_pencil × homes × value factor).
+   */
+  priorRate?: Record<string, Float64Array>;
 }): ScenarioResult & { currentLawAlone?: Range; uptakeLevels: Record<string, Range> } {
   const { counties, reference, treasury10y, years, draws: D, params, currentLaw: law } = args;
   const proto = aduPrototype(args.minSqft);
@@ -243,6 +253,8 @@ export function runAduBenchmark(args: {
   const typeOfCal = (o: AduCalibration) => o.uptakeType ?? o.densityClass;
   const typeOf = (c: CountyContext) => c.uptakeClass ?? c.densityClass;
   const TYPES = [...new Set(args.calibration.map(typeOfCal))].sort();
+  const missingPrior = args.priorRate ? TYPES.filter((t) => !args.priorRate![t]) : [];
+  if (missingPrior.length) throw new Error(`ADU prior rate missing for uptake type(s): ${missingPrior.join(", ")}`);
   const calAll = meanLog(args.calibration, (o) => o.sfDetached, (o) => o.medianValue) ?? 0;
   const calRef: Record<string, number> = Object.fromEntries(TYPES.map((k) =>
     [k, meanLog(args.calibration.filter((o) => typeOfCal(o) === k), (o) => o.sfDetached, (o) => o.medianValue) ?? calAll]));
@@ -258,7 +270,7 @@ export function runAduBenchmark(args: {
     const num: Record<string, number> = {}, den: Record<string, number> = {};
     for (const o of args.calibration) {
       const k = typeOfCal(o);
-      num[k] = (num[k] ?? 0) + o.permits;
+      num[k] = (num[k] ?? 0) + (args.priorRate ? args.priorRate[k]![d]! * o.sfDetached : o.permits);
       den[k] = (den[k] ?? 0) + pencil(d, o.medianGrossRent, o.costScaler, 0, 0, o.treasury10y, calPremium, calSpread) * o.sfDetached * valueFactor(o.medianValue, d, calRef[k]!);
     }
     const allNum = Object.values(num).reduce((a, b) => a + b, 0), allDen = Object.values(den).reduce((a, b) => a + b, 0);

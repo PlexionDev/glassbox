@@ -969,3 +969,100 @@ sources:
     limitations: >-
       Jurisdictions self-report and revise; 2016–2017 are on an older form and
       not in this table.
+
+  # --- Retrocast as-of sources (D-072). `retrocast_only`: fetched by `python -m pipeline.retrocast build <case>` into
+  # data/asof/<case>/, never by `make data`; tables there replace the current ones only inside an as-of run.
+  - id: census_acs5_asof
+    name: American Community Survey 5-year — earlier releases (real-time vintages) for retrocasts, states, counties and places
+    publisher: U.S. Census Bureau
+    adapter: adapters.national.census_acs_seq
+    retrocast_only: true
+    url: https://www2.census.gov/programs-surveys/acs/summary_file/
+    files: "{v}/documentation/user_tools/ACS_5yr_Seq_Table_Number_Lookup.txt; {v}/data/5_year_seq_by_state/{State}/All_Geographies_Not_Tracts_Block_Groups/g{v}5{st}.csv and {v}5{st}{seq}000.zip (releases before 2021); table-based files as census_acs5_county from 2021"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "The 5-year release public on each case's as-of date (e.g. 2011–2015 for 2016-12-31)"
+    access_date: 2026-10-16
+    access_method: http_download
+    cleaning: >-
+      Same columns as census_acs5_county, for the case's state and the model's reference states (CA, MD, OR), with
+      place rows (summary level 160) for city runs. Cell positions come from the release's own lookup file and each
+      kept line's label is checked; year-built bands whose years differ by release are not read (left empty).
+    limitations: >-
+      The newest-homes columns mean "built YYYY or later" with YYYY read from each release (2010 in the 2011–2014 releases, 2014 in 2015–2020), not
+      "2020 or later". Sampling error as published; margins of error not kept for sequence-file releases.
+
+  - id: census_tracts_2010
+    name: Census 2010 Gazetteer — tracts with 2010 housing units, for retrocasts
+    publisher: U.S. Census Bureau
+    adapter: adapters.national.census_tracts_2010
+    retrocast_only: true
+    url: https://www2.census.gov/geo/docs/maps-data/data/gazetteer/Gaz_tracts_national.zip
+    files: Gaz_tracts_national.zip
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "2010 Census Gazetteer (released 2012)"
+    access_date: 2026-10-16
+    access_method: http_download
+    cleaning: GEOID, land area (sq mi), internal point and HU10 renamed to the tract_housing columns.
+    limitations: >-
+      2010 counts: for as-of dates after the 2020 counts were published (September 2021) they are older than what
+      was public; the as-of manifest labels them stale.
+
+  - id: census_bps_place
+    name: Building Permits Survey — annual place files, chosen places and years only, for city-level retrocasts
+    publisher: U.S. Census Bureau
+    adapter: adapters.national.census_bps_place
+    retrocast_only: true
+    url: https://www2.census.gov/econ/bps/Place/
+    files: "{Region}%20Region/{ne|mw|so|we}{year}a.txt, years 2000 to the case's last published year"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "Annual place files 2000 to the as-of year"
+    access_date: 2026-10-16
+    access_method: http_download
+    cleaning: >-
+      Imputed units and valuation by structure size for the case's place, matched by FIPS place code (2007 on) or
+      by its BPS place ID in earlier files; units_total = 1 + 2 + 3–4 + 5+.
+    limitations: >-
+      Only years up to the case's cutoff are downloaded, so a sealed case's outcome years are never fetched here.
+      A year with no row for the place is left missing (the run then refuses the place).
+
+  - id: census_bps_county_1990s
+    name: Building Permits Survey — county annual files 1990–1999, for retrocast refits
+    publisher: U.S. Census Bureau
+    adapter: adapters.national.census_bps
+    retrocast_only: true
+    url: https://www2.census.gov/econ/bps/County/
+    files: "co1990a.txt … co1999a.txt"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "Annual county files 1990–1999"
+    access_date: 2026-10-16
+    access_method: http_download
+    cleaning: >-
+      Parsed like census_bps_county (survey dates "9099" read as 1990); Connecticut's old counties dropped. Added
+      before 2000 in an as-of permit table so refit back-tests have full 15-year windows.
+    limitations: Geography follows each year's county definitions; Connecticut has no 1990s rows in the as-of table.
+
+  - id: census_counties_2010
+    name: Census 2010 Gazetteer — counties with 2010 housing units and land area, for retrocast range types
+    publisher: U.S. Census Bureau
+    adapter: adapters.national.census_counties_2010
+    retrocast_only: true
+    url: https://www2.census.gov/geo/docs/maps-data/data/gazetteer/Gaz_counties_national.zip
+    files: Gaz_counties_national.zip
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "2010 Census Gazetteer (released 2012)"
+    access_date: 2026-10-16
+    access_method: http_download
+    cleaning: GEOID, HU10 and land area (sq mi); homes per square mile set each county's type (urban ≥ 750, suburban ≥ 75).
+    limitations: >-
+      2010 counts and 2010 county codes; counties created later (e.g. some Alaska boroughs) are missing, and the refit
+      back-test refuses rather than guessing their type.

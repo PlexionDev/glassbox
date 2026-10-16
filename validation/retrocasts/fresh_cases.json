@@ -1,18 +1,10 @@
 {
- "description": "Stage E fresh cases (docs/TUNING-PROGRAM.md \u00a73 E): reforms never used in tuning. Chosen 2026-10-16 before any of their outcome data was opened in this project; their outcome data stay unopened until each case is pre-registered (forecast committed). Scored once.",
+ "description": "Stage E fresh cases (docs/TUNING-PROGRAM.md §3 E): reforms never used in tuning. Chosen 2026-10-16 before any of their outcome data was opened in this project; their outcome data stay unopened until each case is pre-registered (forecast committed). Scored once.",
  "rule": "No outcome file for these places/years is downloaded, read or plotted before the case's pre-registered forecast is committed. Inputs are limited to what was public before each reform date (as-of mode, real-time vintages).",
  "cases": [
   {
-   "id": "montana_sb528_adu_2023",
-   "reform": "Montana SB 528 (2023): accessory dwelling units allowed by right in cities statewide",
-   "geography": "Montana cities subject to the law (county or place level, per the harness)",
-   "tests": "ADU uptake transfer outside California (fresh state)",
-   "as_of": "set at pre-registration from the law's effective date (official text)",
-   "status": "not pre-registered; outcomes unopened"
-  },
-  {
    "id": "spokane_boca_2022",
-   "reform": "Spokane, WA \u2014 Building Opportunity and Choices for All (interim ordinance, July 2022; made permanent later)",
+   "reform": "Spokane, WA — Building Opportunity and Choices for All (interim ordinance, July 2022; made permanent later)",
    "geography": "City of Spokane (place within Spokane County, 53063)",
    "tests": "city-level missing middle (fresh city)",
    "as_of": "set at pre-registration from the ordinance's effective date (official text)",
@@ -20,8 +12,88 @@
   }
  ],
  "considered_not_chosen": {
-  "washington_hb1110_2023": "too recent: most city deadlines mid-2025, so 2025\u20132026 outcomes are thin",
-  "austin_home": "already a Stage C case, so not fresh",
-  "montana_sb323_duplexes_2023": "kept in reserve as a third fresh case if one of the two lacks usable outcome data"
- }
+  "washington_hb1110_2023": "too recent: most city deadlines mid-2025, so 2025–2026 outcomes are thin",
+  "austin_home": "already a Stage C case, so not fresh"
+ },
+ "reserve": [
+  {
+   "id": "montana_sb528_adu_2023",
+   "reform": "Montana SB 528 (2023): accessory dwelling units allowed by right in cities statewide",
+   "geography": "Montana cities subject to the law (county or place level, per the harness)",
+   "tests": "ADU uptake transfer outside California (fresh state)",
+   "as_of": "set at pre-registration from the law's effective date (official text)",
+   "status": "reserve (2026-10-16): litigation cut the treatment window too short to score; outcomes unopened",
+   "legal_status": "see montana_legal_status"
+  },
+  {
+   "id": "montana_sb323_duplexes_2023",
+   "reform": "Montana SB 323 (2023): duplexes allowed wherever single-family homes are, in cities of at least 5,000",
+   "geography": "Montana cities of at least 5,000",
+   "tests": "missing middle (duplex) outside the tuning places",
+   "status": "promoted to a scored case by Paul (2026-10-16), then held in reserve the same day: litigation cut the treatment window too short to score; outcomes unopened",
+   "legal_status": "see montana_legal_status"
+  }
+ ],
+ "montana_legal_status": {
+  "verified_2026-10-16_from": "primary sources only (Legislature History and Final Status 2023, MCA 2025, Montana Supreme Court opinions 2024 MT 200 and 2026 MT 53, Legislative Services Division staff memos); no outcome data or coverage of results read",
+  "timeline": [
+   {
+    "date": "2023-05-04",
+    "event": "SB 323 signed (2023 Mont. Laws ch. 445; MCA 76-2-304(3): duplexes allowed wherever a single-family home is, in cities of at least 5,000)"
+   },
+   {
+    "date": "2023-05-17",
+    "event": "SB 528 signed (2023 Mont. Laws ch. 502; MCA 76-2-345: at least one ADU by right in every city, town or consolidated city-county with zoning)"
+   },
+   {
+    "date": "2023-12-15",
+    "event": "MAID LLC v. State filed, Eighteenth Judicial District (Gallatin County), DV-23-1248"
+   },
+   {
+    "date": "2023-12-29",
+    "event": "Preliminary injunction against SB 323 and SB 528 (granted before their effective date)"
+   },
+   {
+    "date": "2024-01-01",
+    "event": "Statutory effective date of both laws (and SB 528's compliance deadline) — enjoined"
+   },
+   {
+    "date": "2024-09-03",
+    "event": "Montana Supreme Court reverses the injunction (MAID v. State, 2024 MT 200, DA 24-0039); remittitur date unverified"
+   },
+   {
+    "date": "2026-03-17",
+    "event": "2026 MT 53 (DA 25-0200): equal-protection ruling affirmed; SB 323 and SB 528 were not re-enjoined"
+   }
+  ],
+  "unverified": [
+   "Supreme Court remittitur date after 2024 MT 200 (first enforceable day may be later than 2024-09-03)",
+   "effective dates of 2025 amendments to MCA 76-2-304 (ch. 591 and ch. 682, L. 2025; the duplex rule's text appears unchanged)",
+   "any order after 2026-03-17"
+  ],
+  "treatment_window": "Enforceable from about 2024-09-03, not 2024-01-01. Latest complete annual permit data today: 2025 (BPS, released May 2026) — about 16 months of enforceable law, one full calendar year."
+ },
+ "montana_scoring_note": "A five-year forecast cannot be scored on one calendar year of enforceable law; a score now would test only the first ramp year. Both Montana cases become scorable on a two-year window (2025–2026) once BPS publishes 2026 annual data (about May 2027), if the freeze date allows; their outcome data stay unopened until then and until pre-registration.",
+ "needs_decision": "With both Montana cases in reserve, Stage E has one scored fresh case (Spokane). A second is needed (program §3 E: at least two).",
+ "disclosure": "The national county permit table (data/processed, BPS through 2025) holds rows for every county, including Spokane County and Montana's counties after their reforms; it is processed in bulk for all-states health checks, and no row for these places after their reform dates has been read, summarised or plotted. As-of builds cut every table at the cutoff, and city permit files are downloaded only up to it.",
+ "sealed_places": [
+  {
+   "case_id": "spokane_boca_2022",
+   "geoid": "5367000",
+   "first_sealed_year": 2022,
+   "why": "BPS West-region place files from 2022 on hold Spokane's post-reform permits: no as-of build downloads them until this case is pre-registered"
+  },
+  {
+   "case_id": "montana_sb323_duplexes_2023",
+   "state": "30",
+   "first_sealed_year": 2024,
+   "why": "Montana reserve cases (SB 323, SB 528): BPS West-region place files from 2024 on hold every Montana city's post-law permits"
+  },
+  {
+   "case_id": "montana_sb528_adu_2023",
+   "state": "30",
+   "first_sealed_year": 2024,
+   "why": "as above (SB 528)"
+  }
+ ]
 }

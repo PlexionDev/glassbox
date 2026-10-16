@@ -74,6 +74,26 @@ export function densityClass(density: number, s: Pick<EligibilitySettings, "subu
   return density >= s.urbanFrom ? "urban" : density >= s.suburbanFrom ? "suburban" : "rural";
 }
 
+/** Thresholds for county types by homes per square mile (E-036 range widths); equal to eligibility.yaml's
+ *  density_suburban_from / density_urban_from (a test holds them together). */
+export const COUNTY_TYPE_THRESHOLDS = { suburbanFrom: 75, urbanFrom: 750 } as const;
+
+/**
+ * County type for baseline range widths (E-036): the one rule shared by production runs, as-of runs and the
+ * retrocast refit back-test (D-072), so the same homes and land always give the same type. No land ⇒ density 0.
+ * `strict`: a county with no row is an error (as-of builds give every permit geography a row); otherwise rural.
+ */
+export function countyTypeLookup(rows: Iterable<{ geoid: string; housingUnits: number; landSqmi: number }>, strict = false): (geoid: string) => DensityClass {
+  const m = new Map<string, DensityClass>();
+  for (const r of rows) m.set(r.geoid, densityClass(r.landSqmi > 0 ? r.housingUnits / r.landSqmi : 0, COUNTY_TYPE_THRESHOLDS));
+  return (g) => {
+    const t = m.get(g);
+    if (t) return t;
+    if (strict) throw new Error(`county ${g}: no homes-and-land row for its type`);
+    return "rural";
+  };
+}
+
 /**
  * Housing density where a county's median home sits (E-019): tracts sorted by homes per square mile of land,
  * the density of the tract at which cumulative homes reach half the county's. Describes what a typical owner

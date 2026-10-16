@@ -15,11 +15,11 @@
  * Usage:  node cli/baseline-backtest.ts [--draws 1000]
  */
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { asyncBufferFromFile, parquetReadObjects } from "hyparquet";
 import { parse as parseYaml } from "yaml";
-import { alignCounties, estimatePersistence, param, runBaseline, type AssumptionFile, type PermitRecord } from "../model/index.ts";
+import { alignCounties, countyTypeLookup, estimatePersistence, param, runBaseline, type AssumptionFile, type PermitRecord } from "../model/index.ts";
 
 const { values } = parseArgs({ options: {
   draws: { type: "string", default: "1000" },
@@ -34,11 +34,13 @@ const { values } = parseArgs({ options: {
   independence: { type: "string", default: "0" },
   // Writes the centred, sorted log errors by county type from this run (production ranges, E-036).
   "write-range-errors": { type: "string" },
+  // Retrocast refits (D-072): an as-of data folder, so the back-test sees only data public before the cutoff.
+  "data-dir": { type: "string", default: "data/processed" },
 } });
 const DRAWS = Number(values.draws);
 const ORIGINS = values.origins!.split(",").map(Number);
 const H = 5;
-const DATA = "data/processed";
+const DATA = values["data-dir"]!;
 
 async function read<T>(table: string, columns: string[]): Promise<T[]> {
   return (await parquetReadObjects({ file: await asyncBufferFromFile(`${DATA}/${table}.parquet`), columns })) as unknown as T[];
@@ -55,7 +57,15 @@ async function main(): Promise<void> {
     "permits_county_annual", ["geoid", "state_fips", "county_name", "year", "units_total"]);
   const acs = new Map((await read<{ geoid: string; housing_units: number | null }>("acs5_housing", ["geoid", "housing_units"])).map((r) => [r.geoid, r.housing_units ?? 0]));
   const land = new Map((await read<{ geoid: string; land_sqmi: number }>("county_land_area", ["geoid", "land_sqmi"])).map((r) => [r.geoid, r.land_sqmi]));
-  const cls = (g: string) => { const d = (acs.get(g) ?? 0) / Math.max(1e-9, land.get(g) ?? 0); return d >= 750 ? "urban" : d >= 75 ? "suburban" : "rural"; };
+  // County type (one rule with run.ts: model/src/eligibility.ts countyTypeLookup). Retrocast refits (D-072): the as-of
+  // ACS covers only a few states, so the as-of build's county_housing_units gives every county its homes and land,
+  // and a county without a row is an error, never "rural" by default.
+  const national = existsSync(`${DATA}/county_housing_units.parquet`)
+    ? (await read<{ geoid: string; housing_units: number; land_sqmi: number }>("county_housing_units", ["geoid", "housing_units", "land_sqmi"])).map((r) => ({ geoid: r.geoid, housingUnits: r.housing_units, landSqmi: r.land_sqmi }))
+    : undefined;
+  const cls = national ? countyTypeLookup(national, true)
+    : countyTypeLookup([...new Set([...acs.keys(), ...land.keys()])].map((g) => ({ geoid: g, housingUnits: acs.get(g) ?? 0, landSqmi: land.get(g) ?? 0 })));
+
   // Range calibration (E-036): centred, sorted log errors by county type from the tuning-origin run.
   let rangeErrors: ((g: string) => Float64Array | undefined) | undefined;
   if (values["calibrate-from"]) {
@@ -78,7 +88,8 @@ async function main(): Promise<void> {
     for (const [st, recs] of Map.groupBy(permits.filter((r) => Number(r.year) <= origin), (r) => r.state_fips)) {
       const records: PermitRecord[] = recs.map((r) => ({ geoid: r.geoid, name: r.county_name, year: Number(r.year), units: num(r.units_total) }));
       const { input } = alignCounties(records, v("fit_window_years"));
-      if (input.counties.length < 2 || input.years.at(-1) !== origin) continue;
+      // A state without a full fit window before the origin is skipped (retrocast refits: Connecticut has no 1990s counties).
+      if (input.counties.length < 2 || input.years.at(-1) !== origin || input.years.length < v("fit_window_years")) continue;
       const rho = estimatePersistence(input, v("fit_window_years")).rho;
       const res = runBaseline(input, {
         horizonYears: H, firstReportYear: origin + 1, fitWindowYears: v("fit_window_years"), startLevelYears: values["start-level"] ? Number(values["start-level"]) : v("start_level_years"),
