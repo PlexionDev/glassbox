@@ -8,7 +8,7 @@ from pathlib import Path
 import polars as pl
 import pytest
 
-from adapters.national import bls_ppi, census_acs, census_bps, fed_h15, fhfa_hpi, ntd
+from adapters.national import bls_ppi, census_acs, census_bps, fhfa_hpi, ntd, treasury_yields
 from pipeline.run import load_sources
 
 SAMPLE = Path("data/sample")
@@ -69,13 +69,13 @@ def test_fhfa_reads_below_notes_block():
     assert df["geoid"].str.len_chars().unique().to_list() == [5]
 
 
-def test_h15_annual_means():
-    df = fed_h15.clean(SAMPLE / "fed_h15_treasury", SOURCES["fed_h15_treasury"])
+def test_treasury_annual_means():
+    df = treasury_yields.clean(SAMPLE / "treasury_daily_yields", SOURCES["treasury_daily_yields"])
     y2024 = df.filter(pl.col("year") == 2024).row(0, named=True)
     assert y2024["ust_10y_pct"] == pytest.approx(4.208, abs=0.001)
     assert y2024["trading_days"] == 250
     assert y2024["partial_year"] is False
-    assert df.filter(pl.col("year") == 2026).row(0, named=True)["partial_year"] is True  # extract runs to Oct 2026
+    assert df.filter(pl.col("year") == 2026).row(0, named=True)["partial_year"] is True  # the 2026 file runs to Oct 2026
     # 30-year bond was not issued 2002–2006: those years are null or partial, never zero.
     assert (df["ust_30y_pct"].drop_nulls() > 0).all()
 

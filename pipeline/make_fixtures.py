@@ -30,7 +30,7 @@ REF_COUNTY_GEOIDS = ("41051", "24031")  # Portland (missing middle), Montgomery 
 REF_FROM_YEAR = 2021
 VALIDATION_STATES = ("09", "24", "39", "36", "11", "49", "25", "53", "55", "18", "34", "50")  # + MA, WA, WI, IN, NJ, VT (D-057)
 CALIBRATION_STATES = ("06",)  # California counties: σ calibration (D-051)
-H15_FROM = "2000-01-01"
+H15_FROM = "2000-01-01"  # first year of Treasury yields kept in the sample
 
 
 def write(path: Path, text: str) -> None:
@@ -78,11 +78,10 @@ def fhfa() -> None:
     print(f"{path.relative_to(ROOT)}  {path.stat().st_size:,} bytes")
 
 
-def h15() -> None:
-    lines = (RAW / "fed_h15_treasury/h15_treasury_daily.csv").read_text(encoding="utf-8").splitlines(keepends=True)
-    start = next(i for i, ln in enumerate(lines) if ln.startswith('"Time Period"'))
-    keep = lines[: start + 1] + [ln for ln in lines[start + 1:] if ln[:10] >= H15_FROM]
-    write(OUT / "fed_h15_treasury/h15_treasury_daily.csv", "".join(keep))
+def treasury() -> None:
+    for path in sorted((RAW / "treasury_daily_yields").glob("daily_treasury_yield_curve_*.csv")):
+        if int(path.stem.rsplit("_", 1)[1]) >= int(H15_FROM[:4]):
+            write(OUT / "treasury_daily_yields" / path.name, path.read_text(encoding="utf-8"))
 
 
 def ntd() -> None:
@@ -254,10 +253,10 @@ def usgs_seismic() -> None:
     rows = [ln for ln in lines[1:] if ln[:2] in keep]
     write(OUT / "usgs_seismic_county" / "CenPop2020_Mean_CO.txt", "".join(lines[:1] + rows))
     for ln in rows:
-        name = f"asce7_22_{ln[:2]}{ln.split(',')[1]}.json"
+        name = f"asce7_16_{ln[:2]}{ln.split(',')[1]}.json"
         d = json.loads((src / name).read_text())
-        # Drop the long spectrum tables; sds/sd1/sdc and the request echo are all the adapter reads.
-        d["response"]["data"] = {k: v for k, v in d["response"]["data"].items() if not isinstance(v, dict)}
+        # Drop the long spectrum tables and arrays; sds/sd1/sdc and the request echo are all the adapter reads.
+        d["response"]["data"] = {k: v for k, v in d["response"]["data"].items() if not isinstance(v, (dict, list))}
         write(OUT / "usgs_seismic_county" / name, json.dumps({"request": d["request"], "response": d["response"]}, separators=(",", ":")))
 
 
@@ -373,5 +372,5 @@ def tracts() -> None:
 
 
 if __name__ == "__main__":
-    for step in (bps, acs, fhfa, h15, ntd, bls, gazetteer, qcew, rail_stops, tracts, hcd, county_shapes, pnnl_climate_zones, hud_zones, nri, nfip, fio_homeowners, fema_flood, usgs_seismic, usfs_wildfire, acs_households, pums_crosstab, popest_county, popproj_national, nchs_life_tables, census_decennial_tenure_age):
+    for step in (bps, acs, fhfa, treasury, ntd, bls, gazetteer, qcew, rail_stops, tracts, hcd, county_shapes, pnnl_climate_zones, hud_zones, nri, nfip, fio_homeowners, fema_flood, usgs_seismic, usfs_wildfire, acs_households, pums_crosstab, popest_county, popproj_national, nchs_life_tables, census_decennial_tenure_age):
         step()

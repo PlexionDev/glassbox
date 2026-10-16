@@ -41,6 +41,57 @@ parameters:
     evidence: derived
     last_reviewed: 2026-10-15
 
+  - id: hz_wind_special_adu
+    label: "High wind: special wind region, local determination (Alaska) — ADU"
+    value: 0.03
+    distribution: { type: triangular, min: 0.0, mode: 0.03, max: 0.09 }
+    units: share of hard construction cost
+    source: "Modeling judgment spanning the no-premium case to the HVHZ maximum; human-checked rule (Paul, D-055)"
+    citation: >-
+      ASCE 7 and the IRC mark Alaska largely as special wind regions where the design wind speed is set locally; no
+      open, reusable map of design wind speeds by borough exists (the ASCE wind geodatabase and the IRC figure are
+      copyrighted), so no borough is assigned a mapped speed.
+    rationale: >-
+      Local determinations range from ordinary inland speeds to severe coastal and gap-wind speeds, so the range runs
+      from 0 to the HVHZ maximum, centred on the debris-region premium. Replaces (not adds to) other wind tiers.
+      Alaska's wide wind range reflects uncertainty about what each local building official will require, not Miami-level hurricane risk.
+    evidence: judgment
+    last_reviewed: 2026-10-15
+
+  - id: hz_wind_special_middle
+    label: "High wind: special wind region, local determination (Alaska) — missing middle"
+    value: 0.03
+    distribution: { type: triangular, min: 0.0, mode: 0.03, max: 0.08 }
+    units: share of hard construction cost
+    source: "Modeling judgment spanning the no-premium case to the HVHZ maximum; human-checked rule (Paul, D-055)"
+    citation: >-
+      ASCE 7 and the IRC mark Alaska largely as special wind regions where the design wind speed is set locally; no
+      open, reusable map of design wind speeds by borough exists (the ASCE wind geodatabase and the IRC figure are
+      copyrighted), so no borough is assigned a mapped speed.
+    rationale: >-
+      Local determinations range from ordinary inland speeds to severe coastal and gap-wind speeds, so the range runs
+      from 0 to the HVHZ maximum, centred on the debris-region premium. Replaces (not adds to) other wind tiers.
+      Alaska's wide wind range reflects uncertainty about what each local building official will require, not Miami-level hurricane risk.
+    evidence: judgment
+    last_reviewed: 2026-10-15
+
+  - id: hz_wind_special_midrise
+    label: "High wind: special wind region, local determination (Alaska) — mid-rise"
+    value: 0.02
+    distribution: { type: triangular, min: 0.0, mode: 0.02, max: 0.07 }
+    units: share of hard construction cost
+    source: "Modeling judgment spanning the no-premium case to the HVHZ maximum; human-checked rule (Paul, D-055)"
+    citation: >-
+      ASCE 7 and the IRC mark Alaska largely as special wind regions where the design wind speed is set locally; no
+      open, reusable map of design wind speeds by borough exists (the ASCE wind geodatabase and the IRC figure are
+      copyrighted), so no borough is assigned a mapped speed.
+    rationale: >-
+      Local determinations range from ordinary inland speeds to severe coastal and gap-wind speeds, so the range runs
+      from 0 to the HVHZ maximum, centred on the debris-region premium. Replaces (not adds to) other wind tiers.
+      Alaska's wide wind range reflects uncertainty about what each local building official will require, not Miami-level hurricane risk.
+    evidence: judgment
+    last_reviewed: 2026-10-15
+
   - id: hz_wind_hvhz_adu
     label: "High wind: Florida High-Velocity Hurricane Zone (Broward, Miami-Dade) — ADU"
     value: 0.06

@@ -63,3 +63,14 @@ test("wildfire add-on scales with the share of homes directly exposed; high ≥ 
     assert.ok(full >= hazardAddOns({ ...none, wildfire: "moderate", wildfireExposedShare: 1 }, "adu", p, d).total - 0.025);
   }
 });
+
+test("Alaska special wind region: wide range from no premium up to the HVHZ maximum", () => {
+  for (const proto of ["adu", "middle", "midrise"] as const) {
+    const s = Array.from({ length: D }, (_, d) => hazardAddOns({ ...none, wind: "special" }, proto, p, d).total);
+    const hv = Array.from({ length: D }, (_, d) => hazardAddOns({ ...none, wind: "hvhz" }, proto, p, d).total);
+    assert.ok(Math.min(...s) >= 0 && Math.max(...s) <= Math.max(...hv) + 0.03);
+    assert.ok(Math.max(...s) - Math.min(...s) > 0.03); // wide
+  }
+  const l = hazardAddOns({ ...none, wind: "special" }, "adu", p, 0, true).lines[0]!;
+  assert.equal(l.tier, "special wind region, local determination");
+});

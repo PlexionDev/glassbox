@@ -101,3 +101,11 @@ def test_reads_pre_extracted_rows_file_when_pdf_absent(raw, tmp_path):
     shutil.copytree(raw.parent / "census_gazetteer_counties", d.parent / "census_gazetteer_counties")
     from_rows = cz.clean(d, SOURCE)
     assert from_rows.equals(cz.clean(raw, SOURCE))
+
+
+def test_counties_absent_from_the_report_take_the_iecc_table_zone(df):
+    # Seven counties are missing from the PNNL appendix; their zones come from 2021 IECC Table R301.1.
+    ada = row(df, "16001")
+    assert (ada["iecc_zone"], ada["moisture"], ada["zone_source"]) == (5, "B", "IECC 2021 Table R301.1")
+    assert row(df, "36123")["iecc_zone"] == 5  # Yates, NY 5A
+    assert row(df, "42003")["zone_source"] == "PNNL-33270"

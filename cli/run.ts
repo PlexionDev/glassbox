@@ -766,7 +766,7 @@ async function main(): Promise<void> {
       counties: demoCounties,
     },
     hazards: {
-      method: "Hazard construction add-ons (% of hard cost, assumptions/hazards.yaml) by tier: wind (HUD wind zones II–III; Florida HVHZ), flood (FEMA NFHL A/V share of mapped land × new-building share), seismic (USGS ASCE 7-22 S_DS → IRC category), snow (HUD roof-load zones), cold (PNNL IECC climate zone). Structural = max(wind, seismic); others add. Multiplier = ((1 + add-on) / (1 + add-on at the cost source))^(1 − share already in permit valuations). Insurance: national median per home × (county homeowners premium ÷ national − 1) × growth since 2022 (Treasury FIO 2022; RHFS 2024), plus expected flood insurance in A/V zones (OpenFEMA v3). Wildfire and NRI-based tiers wait for a terms check (D-055).",
+      method: "Hazard construction add-ons (% of hard cost, assumptions/hazards.yaml) by tier: wind (HUD wind zones II–III; Florida HVHZ = Miami-Dade, Broward; Alaska special wind region, local determination), flood (FEMA NFHL A/V share of mapped land × new-building share), seismic (USGS ASCE 7-16 S_DS, Site Class D → 2018/2021 IRC category), snow (HUD roof-load zones), cold (PNNL IECC climate zone). Structural = max(wind, seismic); others add. Multiplier = ((1 + add-on) / (1 + add-on at the cost source))^(1 − share already in permit valuations). Insurance: national median per home × (county homeowners premium ÷ national − 1) × growth since 2022 (Treasury FIO 2022; RHFS 2024), plus expected flood insurance in A/V zones (OpenFEMA v3). Wildfire and NRI-based tiers wait for a terms check (D-055).",
       attribution: "This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA.",
       missing_tables: missingHazardTables,
       counties: hazardMath,
@@ -779,7 +779,7 @@ async function main(): Promise<void> {
 
   const [y0, y1] = [baseline.years[0], baseline.years[baseline.years.length - 1]];
   const pct = (r: Range) => `${((r.p50 / baseline.state.total.p50) * 100).toFixed(1)}%`;
-  console.log(`\nPERMIT run ${id} — state FIPS ${stateFips}, ${y0}–${y1}`);
+  console.log(`\nGlassbox run ${id} — state FIPS ${stateFips}, ${y0}–${y1}`);
   console.log(`Baseline ${BASELINE_METHOD} fitted to permits ${baseline.fitYears[0]}–${baseline.fitYears[1]}; ${baseline.counties.length} counties; ${draws.toLocaleString()} paired simulated futures.`);
   console.log(`Shocks fade with persistence ρ ≈ ${persistence.rho.toFixed(2)} (estimated from ${persistence.counties} counties); rates held at ${(treasury10y * 100).toFixed(2)}% (start-period average ${(treasuryStart * 100).toFixed(2)}%), costs vs values ${drift0}%/yr.`);
   if (excluded.length) console.log(`Excluded ${excluded.length} geographies without a full permit record (listed in the JSON).`);

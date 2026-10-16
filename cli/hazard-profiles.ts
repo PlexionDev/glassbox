@@ -67,6 +67,12 @@ export async function loadHazardProfiles(dir: string, settings: ProfileSettings)
     const h = get(r.geoid);
     const zone = num(r.hud_wind_zone);
     h.wind = r.hvhz ? "hvhz" : zone != null && zone >= 2 ? "debris" : zone == null ? null : "none";
+    if (h.wind === null && r.geoid.startsWith("02")) {
+      // Alaska: no open source of mapped design wind speeds by borough (ASCE and ICC maps are copyrighted), so
+      // every borough is a special wind region with a local determination and a wide add-on range (D-055).
+      h.wind = "special";
+      h.notes.push("wind: special wind region, local determination (no open mapped design wind speed for Alaska); the wide range reflects uncertainty about what each local building official will require, not Miami-level hurricane risk");
+    }
     h.snow = r.hud_roof_zone === "North" ? "heavy" : r.hud_roof_zone === "Middle" ? "moderate" : r.hud_roof_zone ? "none" : null;
   }
   for (const r of await read<{ geoid: string; a_share: unknown; vzone_share: unknown }>(dir, "hazard_flood_county")) {

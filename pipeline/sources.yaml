@@ -102,26 +102,28 @@ sources:
       Freddie Mac mortgages, so it under-represents cash, jumbo and
       government-insured sales. Small counties have gaps.
 
-  - id: fed_h15_treasury
-    name: Selected Interest Rates (H.15) — Treasury constant-maturity yields, daily
-    publisher: Board of Governors of the Federal Reserve System
-    adapter: adapters.national.fed_h15
-    url: https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&series=bf17364827e38702b42a58cf8eaa3f78&lastobs=&from=&to=&filetype=csv&label=include&layout=seriescolumn
-    files: h15_treasury_daily.csv
+  - id: treasury_daily_yields
+    name: Daily Treasury par yield curve rates — Treasury constant-maturity yields
+    publisher: U.S. Department of the Treasury
+    adapter: adapters.national.treasury_yields
+    url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/
+    files: "daily_treasury_yield_curve_<year>.csv — one CSV per calendar year, 1990 to the current year"
     license: Public domain (U.S. Government work)
     license_status: ok
-    terms_url: https://www.federalreserve.gov/disclaimer.htm
-    version: "Daily series from 1962; refreshed each business day"
-    access_date: 2026-10-14
+    terms_url: https://home.treasury.gov/subfooter/site-policies-and-notices
+    version: "Daily par yield curve rates, 1990 onward; refreshed each business day"
+    access_date: 2026-10-15
     access_method: http_download
     cleaning: >-
-      Skips the five metadata rows; "ND" (no data) becomes null; converts to
-      annual averages of daily yields for the 1-, 5-, 10- and 30-year
-      maturities.
+      One CSV per year (Date as MM/DD/YYYY; one column per maturity); columns a year lacks
+      (30 Yr in 2002–2005) are null. Annual averages of daily yields for the 1-, 5-, 10- and
+      30-year maturities; partial_year marks years with fewer than 240 trading days.
     limitations: >-
-      Market yields on Treasury securities, not mortgage or construction-loan
-      rates; the model adds a risk premium on top. The 30-year series has a
-      gap (2002–2006).
+      Market yields on Treasury securities, not mortgage or construction-loan rates; the model
+      adds a risk premium on top. Starts in 1990. The 30-year column is empty 2002–2005 (Treasury did not issue it; H.15 filled the gap differently, up to 0.03 points apart elsewhere); 1-, 5- and 10-year annual means match H.15 exactly for 2000–2025. These are the same constant-maturity yields the
+      Fed's H.15 release reports (replaced the Fed Data Download Program, which the Fed is
+      retiring; D-008 update). Daily yields are not revised, so they are also the as-of values
+      for retrocasts (D-063).
 
   - id: dot_ntd_agency_service
     name: National Transit Database — annual service by agency
@@ -242,9 +244,11 @@ sources:
       The report has defects, handled as follows. Two rows are placed by pairing the one unplaced report
       row with the one unplaced Census county in the state (Sussex DE is printed as a second "Kent";
       Hendry FL is printed "HenB"); Fairfax city VA is absent and inherits Fairfax County; these are
-      flagged row_repaired. Seven counties are absent from the report and stay null (AR Lawrence 05075,
-      AR Lee 05077, CO Yuma 08125, ID Ada 16001, IL Montgomery 17135, MS Newton 28101, NY Yates 36123);
-      the IECC 2021 Table C301.1 gives their zones. In 11 rows the moisture cell holds the county name
+      flagged row_repaired. Seven counties are absent from the report and have no predecessor county to inherit from (AR
+      Lawrence 05075 3A, AR Lee 05077 3A, CO Yuma 08125 5B, ID Ada 16001 5B, IL Montgomery 17135 4A, MS
+      Newton 28101 3A, NY Yates 36123 5A); their zones are read from the 2021 IECC Table R301.1 (ICC public
+      read-only copy, 2026-10-15) and marked zone_source = "IECC 2021 Table R301.1" (Building America
+      zone left null). Human-checked by Paul (D-055). In 11 rows the moisture cell holds the county name
       instead of A/B (MO Boone, Buchanan, Butler; NM Sandoval, Santa Fe, Sierra, Socorro, Taos, Torrance,
       Union, Valencia); moisture is null there. Zones 7 and 8 carry no moisture letter. The 2024 IECC
       keeps the 2021 zone assignments (not re-verified here). The OSTI host intermittently resets
@@ -281,11 +285,12 @@ sources:
     limitations: >-
       Wind zones use the 1988 ASCE 7 fastest-mile basis and omit some hurricane-prone coast (NJ, Long Island,
       Delmarva), so combine with other wind data. Alaska's Zone III is defined by a 90 mph isotach on a map,
-      not a county list: Alaska wind zone is null with a note (human assignment needed). The roof zones put all
+      not a county list: Alaska wind zone is null with a note, and the model treats every Alaska borough as a
+      special wind region with a local determination and a wide add-on range (no open mapped design wind
+      speed; human-checked rule, D-055). The roof zones put all
       of CA, OR, WA, NV, AZ and NM in South, which understates Sierra and Cascade snow. Puerto Rico is Zone III
-      (all U.S. Territories) and South roof. HVHZ rests on the FBC definition, which could not be fetched
-      verbatim (ICC site blocks automated access); confirm at
-      https://codes.iccsafe.org/content/FLBC2023P1/chapter-2-definitions.
+      (all U.S. Territories) and South roof. HVHZ = Miami-Dade and Broward countywide per FBC 8th ed. (2023) Section 202, effective
+      Dec 31, 2023; Monroe County is not in the HVHZ (human-checked by Paul, D-055).
 
   - id: fema_nri_county
     name: FEMA National Risk Index — county building expected annual loss by hazard
@@ -509,39 +514,43 @@ sources:
       connections often (retry).
 
   - id: usgs_seismic_county
-    name: USGS Seismic Design Maps (ASCE 7-22) — design ground motion at county population centers
+    name: USGS Seismic Design Maps (ASCE 7-16) — design ground motion at county population centers
     publisher: U.S. Geological Survey (Seismic Design Web Services); query points from U.S. Census Bureau
     adapter: adapters.national.usgs_seismic
-    url: https://earthquake.usgs.gov/ws/designmaps/asce7-22.json
-    files: "CenPop2020_Mean_CO.txt — Census 2020 county mean centers of population; asce7_22_<geoid>.json — one web-service response per county"
+    url: https://earthquake.usgs.gov/ws/designmaps/asce7-16.json
+    files: "CenPop2020_Mean_CO.txt — Census 2020 county mean centers of population; asce7_16_<geoid>.json — one web-service response per county"
     license: Public domain (USGS-authored data; credit requested); Census centers of population are public domain
     license_status: ok
     conditions: >-
       USGS asks for credit: "When using information from USGS information
       products, publications, or websites, we ask that proper credit be given."
-      Credit "U.S. Geological Survey, Seismic Design Web Services (ASCE 7-22)"
+      Credit "U.S. Geological Survey, Seismic Design Web Services (ASCE 7-16)"
       in Disclosures. The service page labels the software provisional and
       subject to revision.
     terms_url: https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits
-    version: "ASCE7-22 web service (erp-design-ws 1.2.2, model v5.0.x), queried 2026-10-15; Census 2020 centers of population"
+    version: "ASCE7-16 web service (building-codes/asce7-16/calculate), queried 2026-10-15; Census 2020 centers of population"
     access_date: 2026-10-15
     access_method: api_no_key
     cleaning: >-
       One request per county at its 2020 population-weighted center, with
-      riskCategory=II and siteClass=Default, each response kept as its own raw
-      file (the redirect to /ws/building-codes/ is followed). Keeps sds, sd1
-      and the ASCE 7 Seismic Design Category. irc_sdc is derived from SDS with
-      the IRC residential thresholds: A at or below 0.17, B to 0.33, C to
-      0.50, D0 to 0.67, D1 to 0.83, D2 to 1.25, E above. HUMAN CHECK: these
-      thresholds (IRC Table R301.2.2.1.1 in 2018 and later editions) and the
-      site class they assume must be confirmed against the IRC edition each
-      state has adopted. The IRC map itself is ICC copyright and is not used.
+      riskCategory=II and siteClass=D, each response kept as its own raw file
+      (the redirect to /ws/building-codes/ is followed). Keeps sds, sd1 (null
+      where ASCE 7-16 calls for a site-specific study) and the ASCE 7 Seismic
+      Design Category. irc_sdc is derived from SDS with the 2018/2021 IRC
+      residential thresholds (Table R301.2.2.1.1, identical in both editions,
+      verified 2026-10-15 against ICC's public read-only copies): A at or
+      below 0.17g, B to 0.33g, C to 0.50g, D0 to 0.67g, D1 to 0.83g, D2 to
+      1.25g, E above. Ground motion is ASCE 7-16 at Site Class D, the basis of
+      the 2018/2021 IRC maps (Site Class D default via IBC Section 1613). The
+      IRC map itself is ICC copyright and is not used.
     limitations: >-
-      One point per county (the population center), so counties with steep
-      gradients (California, Washington, Utah) can have much higher or lower
-      values in parts of the county. Site class Default, not a site-specific
-      soil class. ASCE 7-22 ground motion is not the same as the map in the
-      adopted IRC edition (older editions use older hazard maps). Counties
+      Default is the 2018/2021 IRC (human-checked rule, D-055). States adopt
+      different IRC editions, and some amend the seismic provisions; the 2024
+      IRC uses updated maps (ASCE 7-22 ground motion), so a county's category
+      under its adopted edition can differ. One point per county (the
+      population center), so counties with steep gradients (California,
+      Washington, Utah, Alaska) can have much higher or lower values in parts
+      of the county. Site Class D, not a site-specific soil class. Counties
       whose request returned no value are absent. About 3,220 requests at one
       per second, roughly an hour.
 

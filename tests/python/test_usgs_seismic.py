@@ -22,8 +22,8 @@ def test_files_cover_every_county_point():
     assert files[0] == (seis.CENTERS_URL, seis.CENTERS_FILE)
     names = [n for _, n in files]
     assert len(names) == len(set(names))
-    url = dict((n, u) for u, n in files)["asce7_22_42003.json"]
-    assert url.startswith(seis.SERVICE) and "riskCategory=II" in url and "siteClass=Default" in url
+    url = dict((n, u) for u, n in files)["asce7_16_42003.json"]
+    assert url.startswith(seis.SERVICE) and "riskCategory=II" in url and "siteClass=D" in url
     assert "latitude=40.447811" in url and "longitude=-79.971635" in url
 
 
@@ -35,17 +35,17 @@ def test_county_counts(df):
 
 def test_known_values(df):
     row = lambda g: df.filter(pl.col("geoid") == g).row(0, named=True)
-    la = row("06037")  # Los Angeles County: Seismic Design Maps, Site Class Default
-    assert (la["sds"], la["sd1"], la["asce_sdc"], la["irc_sdc"]) == (1.61, 1.13, "D", "E")
+    la = row("06037")  # Los Angeles County: ASCE 7-16, Site Class D
+    assert (la["sds"], la["sd1"], la["irc_sdc"]) == (1.347, None, "E")  # site-specific study required: no SD1 or ASCE category
     pit = row("42003")  # Allegheny County
     assert (pit["sds"], pit["asce_sdc"], pit["irc_sdc"]) == (0.095, "B", "A")
     assert row("53033")["irc_sdc"] == "D2"  # King County, WA
-    assert row("33011")["irc_sdc"] == "B"
+    assert row("33011")["irc_sdc"] == "C"  # Hillsborough, NH: S_DS 0.421 at Site Class D
 
 
 def test_tier_variety(df):
     # Pennsylvania stays at the bottom, California and Washington reach the top, Utah is in between.
-    assert set(df.filter(pl.col("geoid").str.starts_with("42"))["irc_sdc"]) <= {"A", "B", "C"}
+    assert set(df.filter(pl.col("geoid").str.starts_with("42"))["irc_sdc"]) <= {"A", "B"}
     assert {"A", "B", "C", "D0", "D1", "D2", "E"} <= set(df["irc_sdc"])
 
 
@@ -62,7 +62,17 @@ def test_failed_responses_are_left_out(tmp_path):
         "42,001,Adams,Pennsylvania,100,+39.9,-77.2\n42,003,Allegheny,Pennsylvania,200,+40.4,-80.0\n"
         "42,005,Armstrong,Pennsylvania,300,+40.8,-79.5\n")
     ok = {"request": {"status": "success"}, "response": {"data": {"sds": 0.2, "sd1": 0.1, "sdc": "B"}}}
-    (tmp_path / "asce7_22_42001.json").write_text(json.dumps(ok))
-    (tmp_path / "asce7_22_42003.json").write_text(json.dumps({"request": {"status": "error"}, "response": {}}))
+    (tmp_path / "asce7_16_42001.json").write_text(json.dumps(ok))
+    (tmp_path / "asce7_16_42003.json").write_text(json.dumps({"request": {"status": "error"}, "response": {}}))
     out = seis.clean(tmp_path, SOURCE)  # 42005 has no file at all
     assert out["geoid"].to_list() == ["42001"] and out["irc_sdc"].to_list() == ["B"]
+
+
+def test_missing_sd1_is_kept_as_null(tmp_path):
+    # ASCE 7-16 returns no SD1 where a site-specific study is required; the IRC category follows SDS alone.
+    (tmp_path / seis.CENTERS_FILE).write_text(
+        "STATEFP,COUNTYFP,COUNAME,STNAME,POPULATION,LATITUDE,LONGITUDE\n06,037,Los Angeles,California,100,+34.0,-118.2\n")
+    body = {"request": {"status": "success"}, "response": {"data": {"sds": 1.311, "sd1": None, "sdc": None}}}
+    (tmp_path / "asce7_16_06037.json").write_text(json.dumps(body))
+    out = seis.clean(tmp_path, SOURCE).row(0, named=True)
+    assert out["sd1"] is None and out["irc_sdc"] == "E"

@@ -12,11 +12,12 @@ Input:  The report PDF (the county table is in an appendix, two tables per
         state, county, ba_zone, iecc_zone, moisture) in the raw dir is read.
 Output: table `climate_zone_county`, one row per Census county of the 50 states
         and DC (geoid, state_abbr, county_name, iecc_zone, moisture, ba_zone,
-        row_repaired). Puerto Rico is not in the report. Where a cell shows a
+        row_repaired, zone_source). Puerto Rico is not in the report. Where a cell shows a
         change ("7→6", "NONE→A") the 2021 value, after the arrow, is kept.
         Zones 7-8 have no moisture letter (moisture is null). The report has
         typos (a repeated county, a misspelt name, county names in the moisture
-        column for 11 rows, 8 counties absent): see `limitations` in sources.yaml;
+        column for 11 rows, 7 counties absent, filled from the IECC 2021
+        county table and marked by zone_source): see `limitations` in sources.yaml;
         `row_repaired` marks rows placed by pairing one unplaced report row with
         the one unplaced Census county in its state, or inherited (Fairfax city).
 Source: Antonopoulos et al., "Guide to Determining Climate Zones by County:
@@ -57,6 +58,18 @@ _BODY_BOTTOM = 60
 NAME_ALIASES = {("SD", "shannon"): "oglalalakota"}
 # The report omits Fairfax city, VA (51600), an independent city enclosed by Fairfax County (51059).
 INHERIT = {"51600": "51059"}
+# Counties absent from the report (no predecessor county: rows missing from the appendix). Zones from the
+# 2021 IECC itself, Table R301.1 (residential; same assignments as C301.1), read 2026-10-15 at
+# https://codes.iccsafe.org/content/IECC2021P2/chapter-3-re-general-requirements. Flagged zone_source.
+IECC_TABLE_FILLS = {
+    "05075": (3, "A"),  # AR Lawrence
+    "05077": (3, "A"),  # AR Lee
+    "08125": (5, "B"),  # CO Yuma
+    "16001": (5, "B"),  # ID Ada
+    "17135": (4, "A"),  # IL Montgomery
+    "28101": (3, "A"),  # MS Newton
+    "36123": (5, "A"),  # NY Yates
+}
 # Alaska areas in the report that Census has since split or renamed (2015-2020).
 ALASKA_AREAS = {
     "wadehampton": ["Kusilvak"],
@@ -191,12 +204,19 @@ def clean(raw_dir: Path, source: dict) -> pl.DataFrame:
         if city not in out and county in out:
             out[city] = out[county]
             repaired.add(city)
+    filled = set()
+    for g, (zone, moist) in IECC_TABLE_FILLS.items():
+        if g not in out:
+            out[g] = {"iecc_zone": zone, "moisture": moist, "ba_zone": None}
+            filled.add(g)
     df = gaz.join(
         pl.DataFrame([{"geoid": g, **v} for g, v in out.items()], schema={"geoid": pl.String, "iecc_zone": pl.Int8, "moisture": pl.String, "ba_zone": pl.String}),
         on="geoid", how="left",
     )
     return (
         df.filter(pl.col("state_abbr") != "PR")  # the report covers the 50 states and DC
-        .with_columns(row_repaired=pl.col("geoid").is_in(list(repaired)))
+        .with_columns(row_repaired=pl.col("geoid").is_in(list(repaired)),
+                      zone_source=pl.when(pl.col("geoid").is_in(list(filled))).then(pl.lit("IECC 2021 Table R301.1"))
+                      .when(pl.col("iecc_zone").is_not_null()).then(pl.lit("PNNL-33270")))
         .sort("geoid")
     )

@@ -25,7 +25,8 @@ Join:   The regulation names counties, Louisiana parishes and Virginia cities
         text is never skipped silently.
 Limits: Wind zones use the 1988 ASCE 7 basis. Alaska's Zone III is defined by
         a 90 mph isotach line, not a county list, so Alaska wind zone is left
-        null (see hud_zone_note) for a human to assign.
+        null (see hud_zone_note); the model marks Alaska a special wind region,
+        local determination (D-055).
 """
 
 from __future__ import annotations
@@ -44,7 +45,8 @@ GAZETTEER_ZIP = "{v}_Gaz_counties_national.zip"
 GAZETTEER_DIR = "census_gazetteer_counties"
 ECFR = "https://www.ecfr.gov/api/renderer/v1/content/enhanced/{date}/title-24?part=3280&section=3280.305"
 
-# Florida High-Velocity Hurricane Zone: Broward and Miami-Dade counties.
+# Florida High-Velocity Hurricane Zone: Broward and Miami-Dade counties, countywide; Monroe is not included
+# (human-checked by Paul, 2026-10-15; FBC 8th ed. effective Dec 31, 2023).
 # Florida Building Code, Building, 8th ed. (2023), Section 202 (definition of "High-Velocity Hurricane Zone");
 # wind loads for the zone are in Section 1620 (assigns one wind speed per risk category to each of the two counties).
 HVHZ_GEOIDS = {"12011", "12086"}
@@ -221,7 +223,7 @@ def clean(raw_dir: Path, source: dict) -> pl.DataFrame:
     if missing:
         raise ValueError("24 CFR 3280.305 names not found among Census counties: " + "; ".join(sorted(set(missing))))
 
-    ak_note = "Alaska Wind Zone III covers coastal regions by the 90 mph isotach (24 CFR 3280.305(c)(2)(iii)(A)); not county-listed, needs a human assignment."
+    ak_note = "Alaska Wind Zone III covers coastal regions by the 90 mph isotach (24 CFR 3280.305(c)(2)(iii)(A)); not county-listed; treated as a special wind region, local determination (D-055)."
     return (
         gaz.with_columns(
             hud_wind_zone=pl.col("geoid").replace_strict(wind, default=1, return_dtype=pl.Int8),
