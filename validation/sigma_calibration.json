@@ -175,7 +175,7 @@
   }
  ],
  "hide_one_county": {
-  "method": "refit σ, the per-type levels and the home-value β without the county, estimate its 2022–2023 ADU permits; error = log((actual + 0.5) / (estimated + 0.5)) (D-057, E-015)",
+  "method": "refit σ, the per-type levels and the home-value β (value relative to the county type, E-018) without the county, estimate its 2022–2023 ADU permits; error = log((actual + 0.5) / (estimated + 0.5)) (D-057, E-015)",
   "method_tested": "σ from the single-level fit without the county; uptake level per county type (rural / suburban / urban) × (home value)^β, both without the county — the method the ADU scenario uses (β drawn from its range there)",
   "typical_abs_log_error": 0.645,
   "by_class": {

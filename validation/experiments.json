@@ -441,7 +441,27 @@
    "expected": "PA and NH results unchanged (their rows were already complete); CA, TX, FL, OH, WA transit and demand-layer results change",
    "rule": "keep if every table covers all 50 states + DC (where the source does) and PA/NH golden summaries are unchanged; otherwise find out why before accepting",
    "registered": "2026-10-15",
-   "decision": "pending"
+   "decision": "keep",
+   "before": {
+    "tract_housing_states": 3,
+    "ntd_states": 3,
+    "qcew_states": 9,
+    "hpi_states": 3,
+    "rail_stops": 839,
+    "tod_golden_CA_TX_FL_OH_WA": "0 in every state"
+   },
+   "after": {
+    "tract_housing_states": 52,
+    "ntd_states": 56,
+    "qcew_states": 53,
+    "hpi_states": 51,
+    "rail_stops": 6718,
+    "tod_golden": "CA 52,297; TX 8,109; WA 3,279; FL 2,433; OH 323",
+    "PA_tod": "10,093 → 10,480 (+3.8%)",
+    "PA_NH_rows_tracts_qcew_hpi_ntd": "identical"
+   },
+   "note": "Every table now national. The transit-oriented scenario was 0 in every non-demo state because their transit tables were empty — a data bug this fixes. PA's own rows were identical in four tables; its transit result rose 3.8% because the national rail-stop table includes stations across the border (NJ Transit, Delaware) within the radius of PA tracts, which the demo table lacked. Demand-layer results moved <1% in TX, WA, CA (complete jobs data). Local data only (data/ is not committed); golden live accepted under E-018 together with that model change.",
+   "closed": "2026-10-15"
   },
   {
    "id": "E-017",
@@ -484,6 +504,35 @@
    "decisions": "D-064",
    "expected": "California hide-one-county close to E-015/E-017 (about ×1.9–2.1; β may shrink because part of the value effect was between types); rural level near its pre-E-015 value (about 5.4 per 1,000 penciling lots); Oregon rural transfer ratio back toward 0.8 with the factor; PA total near its pre-E-015 value",
    "rule": "keep if California hide-one typical miss is within one paired SE of E-017's (or better), transfer cells in band with the central factor ≥ 3/5, and every fixture state total within ±25% of pre-E-015; otherwise keep E-017",
+   "registered": "2026-10-15",
+   "decision": "keep",
+   "before": {
+    "ca_typical_miss": 1.91,
+    "transfer_with_factor": "OR 0.54, 0.35, 0.42; NH 1.18, 0.97 (3/5)",
+    "rural_level_per_1000": 8.06,
+    "fixture_adu_vs_pre_E015": "PA +27%, NH +17%, RI -6%"
+   },
+   "after": {
+    "ca_typical_miss": 1.91,
+    "paired_change": "0.000 ± 0.000 (identical in California by construction)",
+    "transfer_with_factor": "OR 0.85, 0.45, 0.40; NH 1.85, 1.14 (3/5)",
+    "rural_level_per_1000": 4.89,
+    "fixture_adu_vs_pre_E015": "PA +17%, NH -7%, RI -9%"
+   },
+   "note": "Rule met. In California the change is a re-parametrization (one level per type absorbs the type reference), so its fit is identical; outside California each type's level now applies at that type's typical value, removing the type–value confound: Oregon rural back to 0.85, state totals within ±25% of pre-E-015. Transfer ratios before the factor (OR 0.55/0.29/0.26, NH 1.20/0.74) are close to those behind Paul's transfer-factor range (0.52/0.28/0.26, 0.81/0.75), so that range stands.",
+   "closed": "2026-10-15"
+  },
+  {
+   "id": "E-019",
+   "date": "2026-10-15",
+   "stage": "A1 ADU uptake",
+   "title": "Uptake county type from where the median home sits (tract density), not county-wide density",
+   "hypothesis": "County-wide density labels big counties whose homes sit in dense towns as rural (Santa Barbara: 1,561 ADUs in 2022–2023, labelled rural), which inflates the rural uptake level and over-estimates small rural counties (median rural miss −0.63, about 1.9× too high). Classifying by the density of the tract holding the county's median home matches what owners and builders face",
+   "role": "tuning",
+   "change": "uptake type (ADU scenario, σ calibration, transfer test) = rural / suburban / urban by the housing density of the tract where the county's homes reach 50% when tracts are sorted by density (thresholds 75 and 750 homes per sq mi, as now); eligible-lots classes unchanged",
+   "decisions": "D-064",
+   "expected": "fewer California counties labelled rural; rural median miss closer to 0; California hide-one typical miss improves or holds",
+   "rule": "keep if the California hide-one typical miss improves by more than one paired SE, or holds within one SE while the worst type bias shrinks; transfer cells in band with the central factor ≥ 3/5; fixture state totals within ±25% of E-018's",
    "registered": "2026-10-15",
    "decision": "pending"
   }

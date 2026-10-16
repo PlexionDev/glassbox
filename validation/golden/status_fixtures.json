@@ -4,34 +4,34 @@
  "total": 3,
  "states": {
   "33": {
-   "status": "accepted (E-017)",
+   "status": "accepted (E-018)",
    "changed": {
     "adu_benchmark_five_year_p50": [
-     29,
-     68
+     68,
+     54
     ]
    },
-   "seconds": 15.7
+   "seconds": 15
   },
   "42": {
-   "status": "accepted (E-017)",
+   "status": "accepted (E-018)",
    "changed": {
     "adu_benchmark_five_year_p50": [
-     2043,
-     8848
+     8848,
+     8148
     ]
    },
-   "seconds": 91.8
+   "seconds": 92.3
   },
   "44": {
-   "status": "accepted (E-017)",
+   "status": "accepted (E-018)",
    "changed": {
     "adu_benchmark_five_year_p50": [
-     289,
-     616
+     616,
+     596
     ]
    },
-   "seconds": 8.4
+   "seconds": 8.7
   }
  }
 }

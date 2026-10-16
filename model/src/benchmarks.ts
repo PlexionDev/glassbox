@@ -223,15 +223,23 @@ export function runAduBenchmark(args: {
   // Uptake also scales with home value (E-011, D-064): (value ÷ California reference)^β, the reference being the
   // exposure-weighted geometric mean of the calibration counties' values, so levels stay California-scaled.
   const beta = get(params, "adu_uptake_home_value_elasticity");
-  const calWeight = args.calibration.reduce((s, o) => s + o.sfDetached, 0);
-  const logRef = calWeight > 0 ? args.calibration.reduce((s, o) => s + o.sfDetached * Math.log(Math.max(1, o.medianValue)), 0) / calWeight : 0;
-  const valueFactor = (value: number, d: number, ref = logRef) => (value > 0 ? Math.exp(beta[d]! * (Math.log(value) - ref)) : 1);
-  // β comes from differences between counties within California, so outside it the term compares each county
-  // with its own state (exposure-weighted); the cross-state level is the transfer factor's job (E-017).
-  const stateWeight = counties.reduce((s, c) => s + (c.medianValue > 0 ? c.sfDetached : 0), 0);
-  const countyRef = args.outsideCalibrationState && stateWeight > 0
-    ? counties.reduce((s, c) => s + (c.medianValue > 0 ? c.sfDetached * Math.log(c.medianValue) : 0), 0) / stateWeight
-    : logRef;
+  // Value is measured against the average of the same county type (E-018): in California, type and value move
+  // together, so one reference would push the rural level up and the urban level down. Outside California the
+  // reference is the state's own average for that type (E-017: the cross-state level is the transfer factor's job).
+  const meanLog = <T>(rows: T[], w: (r: T) => number, v: (r: T) => number) => {
+    let sw = 0, s = 0;
+    for (const r of rows) if (v(r) > 0 && w(r) > 0) { sw += w(r); s += w(r) * Math.log(v(r)); }
+    return sw > 0 ? s / sw : undefined;
+  };
+  type Cls = "rural" | "suburban" | "urban";
+  const calAll = meanLog(args.calibration, (o) => o.sfDetached, (o) => o.medianValue) ?? 0;
+  const calRef = Object.fromEntries((["rural", "suburban", "urban"] as Cls[]).map((k) =>
+    [k, meanLog(args.calibration.filter((o) => o.densityClass === k), (o) => o.sfDetached, (o) => o.medianValue) ?? calAll])) as Record<Cls, number>;
+  const stateAll = meanLog(counties, (c) => c.sfDetached, (c) => c.medianValue) ?? calAll;
+  const stateRef = Object.fromEntries((["rural", "suburban", "urban"] as Cls[]).map((k) =>
+    [k, meanLog(counties.filter((c) => c.densityClass === k), (c) => c.sfDetached, (c) => c.medianValue) ?? stateAll])) as Record<Cls, number>;
+  const refFor = (cls: Cls | undefined, outside: boolean) => (cls ? (outside ? stateRef : calRef)[cls] : outside ? stateAll : calAll);
+  const valueFactor = (value: number, d: number, ref: number) => (value > 0 ? Math.exp(beta[d]! * (Math.log(value) - ref)) : 1);
   // Uptake level per county type, per draw (D-057): California's observed permits over its penciling lots.
   const TYPES = ["rural", "suburban", "urban"] as const;
   const levels = Object.fromEntries(TYPES.map((t) => [t, new Float64Array(D)])) as Record<(typeof TYPES)[number], Float64Array>;
@@ -240,7 +248,7 @@ export function runAduBenchmark(args: {
     const num: Record<string, number> = {}, den: Record<string, number> = {};
     for (const o of args.calibration) {
       num[o.densityClass] = (num[o.densityClass] ?? 0) + o.permits;
-      den[o.densityClass] = (den[o.densityClass] ?? 0) + pencil(d, o.medianGrossRent, o.costScaler, 0, 0, o.treasury10y) * o.sfDetached * valueFactor(o.medianValue, d);
+      den[o.densityClass] = (den[o.densityClass] ?? 0) + pencil(d, o.medianGrossRent, o.costScaler, 0, 0, o.treasury10y) * o.sfDetached * valueFactor(o.medianValue, d, calRef[o.densityClass]);
     }
     const allNum = Object.values(num).reduce((a, b) => a + b, 0), allDen = Object.values(den).reduce((a, b) => a + b, 0);
     pooled[d] = allDen > 0 ? allNum / allDen : 0;
@@ -265,9 +273,9 @@ export function runAduBenchmark(args: {
         const owner = 1 - law.ownerOccupancyShare[d]! * (c.renterShareDetached ?? 0) * law.ownerRuleBlocks[d]!;
         lawShare = parking * owner;
       }
-      // Uptake among penciling lots: California's level for this county type (D-057), scaled by home value (E-011;
-      // relative to the county's own state outside California, E-017).
-      let uptake = (c.densityClass ? levels[c.densityClass] : pooled)[d]! * valueFactor(c.medianValue, d, countyRef) * (transfer ? transfer[d]! : 1);
+      // Uptake among penciling lots: California's level for this county type (D-057), scaled by home value relative
+      // to the same county type (E-018), within its own state outside California (E-017).
+      let uptake = (c.densityClass ? levels[c.densityClass] : pooled)[d]! * valueFactor(c.medianValue, d, refFor(c.densityClass, !!args.outsideCalibrationState)) * (transfer ? transfer[d]! : 1);
       if (uptake > 1) {
         uptake = 1;
         capped++;

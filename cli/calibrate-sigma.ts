@@ -155,7 +155,15 @@ async function main(): Promise<void> {
     }
     return bestB;
   };
-  const homeValue = (o: Obs) => o.cov.home_value!;
+  // E-018: value relative to the exposure-weighted average of the same county type, from the counties in use.
+  const typeCentered = (obs: Obs[], key: string) => {
+    const mean = new Map<string, number>();
+    for (const cls of new Set(obs.map((o) => o.cls))) {
+      const os = obs.filter((o) => o.cls === cls);
+      mean.set(cls, os.reduce((s, o) => s + o.sfd * o.cov[key]!, 0) / os.reduce((s, o) => s + o.sfd, 0));
+    }
+    return (o: Obs) => o.cov[key]! - (mean.get(o.cls) ?? 0);
+  };
 
   // Hide-one-county test (D-057): refit σ and the level A without each tuning county, then estimate its permits.
   const hideOne = counties.map((cn) => {
@@ -163,6 +171,7 @@ async function main(): Promise<void> {
     // The adopted method (D-051, D-057, E-015): σ from the single-level fit, uptake level per county type, home-value
     // term with β fitted without the county.
     const sig = best(rest);
+    const homeValue = typeCentered(rest, "home_value");
     const b = fitBeta(rest, sig, homeValue);
     const A = covLevels(rest, sig, b, homeValue);
     const own = tuning.filter((o) => o.county === cn);
@@ -172,7 +181,7 @@ async function main(): Promise<void> {
     const o0 = own[0]!;
     const stages = { exposure_sf_detached: Math.round(o0.sfd), p_pencil: Number((own.reduce((s, o) => s + pen(o, sig), 0) / own.length).toFixed(4)),
       uptake_level: Number((A(o0) * Math.exp(b * homeValue(o0))).toFixed(5)), beta_without: Number(b.toFixed(1)), years: own.length, rent: o0.rent,
-      cost_scaler: Number(o0.scaler.toFixed(3)), home_value: Math.round(Math.exp(homeValue(o0))) };
+      cost_scaler: Number(o0.scaler.toFixed(3)), home_value: Math.round(Math.exp(o0.cov.home_value!)) };
     return { county: cn, class: own[0]!.cls, sigma_without: Number(sig.toFixed(2)), actual, estimated: Math.round(estimated), log_error: Number(Math.log((actual + 0.5) / (estimated + 0.5)).toFixed(3)), stages };
   });
   const absErr = hideOne.map((h) => Math.abs(h.log_error)).sort((a, b) => a - b);
@@ -195,7 +204,7 @@ async function main(): Promise<void> {
     sigma_bootstrap_p75: Number(q(0.75).toFixed(2)),
     profile,
     hide_one_county: {
-      method: "refit σ, the per-type levels and the home-value β without the county, estimate its 2022–2023 ADU permits; error = log((actual + 0.5) / (estimated + 0.5)) (D-057, E-015)",
+      method: "refit σ, the per-type levels and the home-value β (value relative to the county type, E-018) without the county, estimate its 2022–2023 ADU permits; error = log((actual + 0.5) / (estimated + 0.5)) (D-057, E-015)",
       method_tested: "σ from the single-level fit without the county; uptake level per county type (rural / suburban / urban) × (home value)^β, both without the county — the method the ADU scenario uses (β drawn from its range there)",
       typical_abs_log_error: absErr[Math.floor(absErr.length / 2)],
       by_class: Object.fromEntries([...Map.groupBy(hideOne, (h) => h.class)].map(([k, hs]) => {

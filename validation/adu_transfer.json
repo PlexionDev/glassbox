@@ -1,45 +1,45 @@
 {
- "method": "California per-type ADU uptake levels (tuning counties 2022–2023, σ from the single-level fit, home-value term at its central β relative to each state's own value level, E-015/E-017) applied to places outside California with their county's rent, cost scaler, home value and single-family share; county type of the place's county (D-057)",
+ "method": "California per-type ADU uptake levels (tuning counties 2022–2023, σ from the single-level fit, home-value term at its central β relative to the same county type in each state, E-015/E-017/E-018) applied to places outside California with their county's rent, cost scaler, home value and single-family share; county type of the place's county (D-057)",
  "band_fixed_in_advance": [
   0.5,
   2
  ],
  "levels_per_1000_penciling_lots": {
-  "rural": 8.06,
-  "suburban": 4.34,
-  "urban": 8.49
+  "rural": 4.89,
+  "suburban": 4.15,
+  "urban": 10.61
  },
  "oregon_2021_2023": {
   "rural": {
    "place_years": 89,
    "observed": 775,
-   "estimated": 2196,
-   "ratio_observed_over_estimated": 0.35,
+   "estimated": 1404,
+   "ratio_observed_over_estimated": 0.55,
    "ratio_90pct": [
-    0.33,
-    0.37
+    0.52,
+    0.58
    ],
-   "transfers": false
+   "transfers": true
   },
   "suburban": {
    "place_years": 62,
    "observed": 306,
-   "estimated": 1309,
-   "ratio_observed_over_estimated": 0.23,
+   "estimated": 1059,
+   "ratio_observed_over_estimated": 0.29,
    "ratio_90pct": [
-    0.21,
-    0.26
+    0.26,
+    0.32
    ],
    "transfers": false
   },
   "urban": {
    "place_years": 11,
    "observed": 774,
-   "estimated": 2829,
-   "ratio_observed_over_estimated": 0.27,
+   "estimated": 2952,
+   "ratio_observed_over_estimated": 0.26,
    "ratio_90pct": [
-    0.26,
-    0.29
+    0.25,
+    0.28
    ],
    "transfers": false
   }
@@ -48,22 +48,22 @@
   "rural": {
    "place_years": 5,
    "observed": 18,
-   "estimated": 23,
-   "ratio_observed_over_estimated": 0.77,
+   "estimated": 15,
+   "ratio_observed_over_estimated": 1.2,
    "ratio_90pct": [
-    0.47,
-    1.07
+    0.74,
+    1.67
    ],
    "transfers": true
   },
   "suburban": {
    "place_years": 9,
    "observed": 68,
-   "estimated": 108,
-   "ratio_observed_over_estimated": 0.63,
+   "estimated": 92,
+   "ratio_observed_over_estimated": 0.74,
    "ratio_90pct": [
-    0.5,
-    0.76
+    0.59,
+    0.88
    ],
    "transfers": true
   },
