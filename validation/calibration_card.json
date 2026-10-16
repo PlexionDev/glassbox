@@ -21,8 +21,8 @@
    "inside_80pct": true,
    "log_error": 0.538,
    "summary": "The median underpredicted by 1.7× while the outcome fell inside the 80% range, near its top.",
-   "where_the_miss_is": "Los Angeles County alone (5.6×; 107% of the statewide gap); the other 57 counties within 6% (0.94×). Misses rise with home value (Spearman 0.55).",
-   "known_weakness": "ADU uptake in very high-uptake places, and its response to home values (Stage D: E-050, E-051)",
+   "where_the_miss_is": "Los Angeles County alone (5.6×; 107% of the statewide gap); the other 57 counties within 6% (0.94×). Misses rise with home value (Spearman 0.55). E-050: HCD's ADU count includes conversions, attached units and JADUs; in the City of Los Angeles about 53% of 2018–19 ADU permits were garage conversions and 18–27% new detached ADUs, so on the benchmark's own type Los Angeles is about 1.0–1.5×, not 5.6× (type mismatch explains roughly 89–100% of its gap).",
+   "known_weakness": "ADU outcome counts include types the detached benchmark leaves out (conversions dominate where garages are plentiful); ADU uptake's response to home values is not pinned by out-of-state evidence (E-051: production β kept, range wide)",
    "prereg_commit": "d669f5dd87a13ac42212c2f6ae2ce80a749df92d",
    "pushed": "2026-10-16T16:55:58Z",
    "decision": "D-075"
