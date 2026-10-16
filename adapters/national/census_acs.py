@@ -87,13 +87,13 @@ def files(source: dict) -> list[tuple[str, str]]:
             for t in source["fetch"]["tables"]]
 
 
-def read_table(path: Path, table: str) -> pl.DataFrame:
-    """Read one Summary File table, keeping county and state rows only."""
+def read_table(path: Path, table: str, keep: tuple[str, ...] = KEEP_PREFIXES) -> pl.DataFrame:
+    """Read one Summary File table, keeping county and state rows only (retrocast builds also keep places)."""
     lines = []
     with path.open(encoding="utf-8") as f:
         header = f.readline()
         lines.append(header)
-        lines.extend(line for line in f if line.startswith(KEEP_PREFIXES))
+        lines.extend(line for line in f if line.startswith(keep))
     df = pl.read_csv("".join(lines).encode(), separator="|", infer_schema=False)
     rename = {"GEO_ID": "geo_id"}
     for line, name in COLUMNS[table].items():
@@ -112,7 +112,7 @@ def clean(raw_dir: Path, source: dict) -> pl.DataFrame:
     v = source["fetch"]["vintage"]
     out = None
     for t in source["fetch"]["tables"]:
-        df = read_table(raw_dir / _name(t, v), t)
+        df = read_table(raw_dir / _name(t, v), t, tuple(source["fetch"].get("keep_prefixes", KEEP_PREFIXES)))
         out = df if out is None else out.join(df, on="geo_id", how="full", coalesce=True)
     assert out is not None
     return (

@@ -221,3 +221,19 @@ test("E-045: reference share that pencils moves with absolute rates and costs; u
   const dearer = shiftForConditions(0.4, 0.043, 0, 0.035, 1.2, 0.6);
   assert.ok(higherRates < 0.4 && lowerRates > 0.4 && dearer < 0.4, `${higherRates} ${lowerRates} ${dearer}`);
 });
+
+test("ADU prior rate (D-072): a prior equal to the calibration rate gives the same result; permits are then ignored; missing type fails", () => {
+  const c = [county({ medianGrossRent: 2000, densityClass: "suburban" })];
+  const prior = Object.fromEntries((["rural", "suburban", "urban"] as const).map((t) => [t, new Float64Array(D).fill(RATE)]));
+  const fromPermits = adu(c).state.total.p50;
+  const zeroed = calibration.map((o) => ({ ...o, permits: 0 }));
+  const fromPrior = runAduBenchmark({ counties: c, reference: ref, treasury10y: 0.043, years, draws: D, params, minSqft: 600, calibration: zeroed, priorRate: prior }).state.total.p50;
+  assert.ok(Math.abs(fromPrior / fromPermits - 1) < 1e-9, `${fromPrior} vs ${fromPermits}`);
+  assert.throws(() => runAduBenchmark({ counties: c, reference: ref, treasury10y: 0.043, years, draws: D, params, minSqft: 600, calibration, priorRate: { urban: prior.urban! } }), /prior rate missing/);
+});
+
+test("Scenario results keep each county's five-year draws (city-level retrocasts): they sum to the state draws", () => {
+  const r = adu([county(), county({ geoid: "2", sfDetached: 50000 })]);
+  const sum = r.countyTotalDraws![0]!.map((x, d) => x + r.countyTotalDraws![1]![d]!);
+  for (let d = 0; d < D; d += 97) assert.ok(Math.abs(sum[d]! - r.stateTotalDraws[d]!) < 1e-6);
+});

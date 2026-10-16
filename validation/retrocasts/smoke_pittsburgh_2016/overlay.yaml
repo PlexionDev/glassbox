@@ -1,0 +1,23 @@
+# Smoke test only: exercises the refit overlay and the ADU prior-rate path. Not a pre-registered judgment.
+version: retrocast-refit-smoke_pittsburgh_2016
+parameters:
+  - id: adu_prior_mature_rate_urban
+    label: Prior mature ADU permits per single-family home per year, urban (smoke test)
+    value: 0.002
+    distribution: { type: triangular, min: 0.0005, mode: 0.002, max: 0.004 }
+    units: ADUs per single-family home per year
+    source: Harness smoke test placeholder
+    citation: pipeline/retrocast.py
+    rationale: Exercises the code path; never used for a forecast.
+    evidence: setting
+    last_reviewed: 2026-10-16
+  - id: adu_prior_mature_rate_not_urban
+    label: Prior mature ADU permits per single-family home per year, not urban (smoke test)
+    value: 0.001
+    distribution: { type: triangular, min: 0.0002, mode: 0.001, max: 0.002 }
+    units: ADUs per single-family home per year
+    source: Harness smoke test placeholder
+    citation: pipeline/retrocast.py
+    rationale: Exercises the code path; never used for a forecast.
+    evidence: setting
+    last_reviewed: 2026-10-16

@@ -110,7 +110,8 @@ def parse_file(path: Path) -> list[dict]:
             if len(rec) < 18 or not rec[0].strip().isdigit():
                 continue
             row = {
-                "year": int(rec[0]),
+                # 1990s files carry a survey date like "9099" (two-digit year + "99"); later ones the year.
+                "year": int(rec[0]) if 1900 <= int(rec[0]) <= 2100 else 1900 + int(rec[0]) // 100,
                 "state_fips": rec[1].strip().zfill(2),
                 "geoid": rec[1].strip().zfill(2) + rec[2].strip().zfill(3),
                 "county_name": rec[5].strip(),

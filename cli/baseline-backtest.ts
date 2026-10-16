@@ -34,11 +34,13 @@ const { values } = parseArgs({ options: {
   independence: { type: "string", default: "0" },
   // Writes the centred, sorted log errors by county type from this run (production ranges, E-036).
   "write-range-errors": { type: "string" },
+  // Retrocast refits (D-072): an as-of data folder, so the back-test sees only data public before the cutoff.
+  "data-dir": { type: "string", default: "data/processed" },
 } });
 const DRAWS = Number(values.draws);
 const ORIGINS = values.origins!.split(",").map(Number);
 const H = 5;
-const DATA = "data/processed";
+const DATA = values["data-dir"]!;
 
 async function read<T>(table: string, columns: string[]): Promise<T[]> {
   return (await parquetReadObjects({ file: await asyncBufferFromFile(`${DATA}/${table}.parquet`), columns })) as unknown as T[];
@@ -78,7 +80,8 @@ async function main(): Promise<void> {
     for (const [st, recs] of Map.groupBy(permits.filter((r) => Number(r.year) <= origin), (r) => r.state_fips)) {
       const records: PermitRecord[] = recs.map((r) => ({ geoid: r.geoid, name: r.county_name, year: Number(r.year), units: num(r.units_total) }));
       const { input } = alignCounties(records, v("fit_window_years"));
-      if (input.counties.length < 2 || input.years.at(-1) !== origin) continue;
+      // A state without a full fit window before the origin is skipped (retrocast refits: Connecticut has no 1990s counties).
+      if (input.counties.length < 2 || input.years.at(-1) !== origin || input.years.length < v("fit_window_years")) continue;
       const rho = estimatePersistence(input, v("fit_window_years")).rho;
       const res = runBaseline(input, {
         horizonYears: H, firstReportYear: origin + 1, fitWindowYears: v("fit_window_years"), startLevelYears: values["start-level"] ? Number(values["start-level"]) : v("start_level_years"),
