@@ -1655,8 +1655,34 @@
    "expected": "Mean absolute log error: model ties the last-5-year average and the last-3-year average × 5, beats last-year × 5 and drift. 80% interval score: model beats or ties each benchmark. Leave-one-origin-out county coverage pooled 0.65–0.80, below the in-sample 0.765, and lower on origins with few non-overlapping neighbours. Median signed log error +0.20 to +0.30 in every origin (structural, not calendar); no existing setting removes it",
    "rule": "Primary, pooled over all scored origins, for each benchmark and each of two metrics (mean absolute log error; mean 80% interval score on log(units + 1)): BEATS if benchmark minus model > 1.96 × the state-clustered SE and the state-block bootstrap 95% CI excludes 0; LOSES if model minus benchmark meets the same test; otherwise TIES. The claim 'beats or ties every standard benchmark' holds only if there is no LOSES. Coverage: pooled leave-one-origin-out county coverage meets if within 0.70–0.90, otherwise misses and is disclosed (no setting changed). Bias: median signed log error per origin and per calendar year; called structural if every origin's median is above +0.10 (same sign) and the spread across origins is under 0.20, calendar if the sign changes or the spread is 0.20 or more. Bias fix: only the existing E-034 grid (start level 3 or 5 years × trend damping fixed 0, fixed 0.25, uniform 0–1) is eligible; adopt a setting only if its pooled median |bias| ≤ 0.10 and its mean absolute log error is within one state-clustered SE of production; otherwise disclose and change nothing. Also re-run the E-034 rule (tuning 2014 and 2016, validation 2018 and 2019) and the E-036 rule (validation coverage 70–90%, calibration input from the committed file) with the corrected SE; any decision that flips is footnoted and the adopted settings stay as they are",
    "registered": "2026-10-16",
-   "decision": "pending",
-   "decisions": "D-085"
+   "decision": "keep",
+   "decisions": "D-085",
+   "before": {
+    "se_field_old": "se_state_clustered clustered by origin|state (200 cells for 50 states); model vs avg5 +0.003 ± 0.004 (committed A5 file); same estimator on today's rows +0.0025 ± 0.0038",
+    "benchmarks": "last-5-year average × 5, 10-year trend",
+    "production_coverage": "0.765 county / 0.88 statewide on origins 2018–19 from a scratch calibration file (/private/tmp/.../e036/tuning.json); production widths fitted on all four origins (in sample)",
+    "scorecard": "accuracy row read the uncalibrated file, coverage row the calibrated one",
+    "interval_score_mase_size_bands": "none"
+   },
+   "after": {
+    "origins": "2010, 2011, 2012, 2013 (fit windows from BPS 1990–1999 county files) + 2014, 2016, 2018, 2019; 23,732 county forecasts, 50 states",
+    "mae_model_vs": "avg5 +0.0006 ± 0.0045 [−0.008, 0.010] ties; last3 −0.0169 ± 0.0039 [−0.025, −0.010] LOSES; last1 +0.037 ± 0.011 beats; drift +0.471 ± 0.035 beats; trend10 +1.141 ± 0.103 beats (benchmark − model, SE by state, bootstrap 95% CI)",
+    "mae_levels": "model 0.551, avg5 0.552, last3 0.534, last1 0.588, drift 1.023, trend10 1.693",
+    "interval_score_80_model_vs": "avg5 −0.023 ± 0.027 ties; last3 +0.042 ± 0.032 ties; last1 +0.683 ± 0.108 beats; drift +2.94 ± 0.19 beats; trend10 +10.8 ± 1.0 beats (model 2.933)",
+    "mase_mean_median": "model 1.25 / 0.70; avg5 1.30 / 0.76; last3 1.22 / 0.68; last1 1.24 / 0.68",
+    "coverage_loo_county": "0.721 ± 0.018 pooled; by origin 2010 0.752, 2011 0.707, 2012 0.660, 2013 0.668, 2014 0.688, 2016 0.741, 2018 0.775, 2019 0.780; rural 0.743, suburban 0.646, urban 0.600; size < 20 0.448, 20–100 0.726, > 100 0.783",
+    "coverage_loo_statewide": "0.709 pooled; 2010 0.65, 2011 0.45, 2012 0.47, 2013 0.51, 2014 0.76, 2016 0.92, 2018 0.94, 2019 0.96",
+    "bias_by_origin": "2010 0.000, 2011 0.228, 2012 0.301, 2013 0.294, 2014 0.256, 2016 0.256, 2018 0.251, 2019 0.246 (spread 0.30: 'calendar' under the rule)",
+    "bias_by_horizon_year": "+0.06, +0.16, +0.22, +0.25, +0.29 (years 1–5); by calendar year −0.21 (2011) rising to +0.24 to +0.33 (2016–2024)",
+    "bias_by_type": "rural 0.207, suburban 0.299, urban 0.384 (target ±0.095: misses)",
+    "model_median_vs_last3": "median log(model ÷ last-3-year average × 5) −0.043 (p10 −0.134)",
+    "bias_fix_grid": "none eligible: pooled median bias 0.16–0.27 across the six E-034 settings (start 5, φ 0: 0.159 but MAE +0.012 ± 0.0045 worse)",
+    "e034_rule_rerun": "no flip: tuning best start 3 φ 0 (0.572); validation gain over the old setting 0.026 ± 0.003 (SE by state; was 0.029 ± 0.003)",
+    "e036_rule_rerun": "committed input (validation/baseline_backtest.json, origins 2014 and 2016) scored on 2018–19: county 0.767 (meets); statewide 0.909 = 90 of 99 (above the 0.90 bound by one state; binomial SE about 0.03) — nominal flip, from today's data and like-for-like statewide totals, not from the SE; settings unchanged",
+    "golden": "make golden 7/7 match, make golden-ci 3/3 match (production outputs unchanged)"
+   },
+   "note": "Evaluation adopted; no production setting changed. Primary (pre-registered): the production baseline TIES the last-5-year average on mean absolute log error and on the 80% interval score, BEATS last year × 5, drift and the 10-year trend on both, and LOSES to the last-3-year average × 5 on mean absolute log error (ties it on interval score), so the claim 'beats or ties every standard benchmark' does not hold. Cause: the model's median sits about 4% below the last-3-year average (shocks are centred so the mean, not the median, matches the recent level); not an existing setting, so not changed here (open question for Paul). Coverage out of sample 0.721 county (meets 70–90%), but under-covers suburban (0.65), urban (0.60) and small counties (0.45); statewide coverage swings 0.45–0.96 by origin. Bias: the rule calls it calendar (2010 origin 0.00, others +0.23 to +0.30) and it grows with horizon (+0.06 to +0.29): the level is held flat through a long expansion; with one cycle in sample, a calendar effect and a structural under-forecast in expansions cannot be told apart. Disclosed, not fixed. Sealed county-years (Wake, Durham from 2021; Kent from 2018; Spokane County from 2022; Montana from 2024) are dropped at load in every E-058 run; the earlier A5 files and the committed production range-error file included them. Calibration input validation/baseline_backtest.json (committed, SHA-256 in every calibrated output). D-085.",
+   "closed": "2026-10-16"
   }
  ]
 }

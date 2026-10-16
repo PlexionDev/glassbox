@@ -45,7 +45,7 @@ const { values } = parseArgs({ options: {
   // Settings overrides for Stage A5 experiments (E-034, E-035); defaults = assumptions/baseline.yaml.
   origins: { type: "string", default: "2014,2016,2018,2019" },
   "start-level": { type: "string" },
-  damping: { type: "string" }, // a fixed φ, e.g. 0 or 0.25
+  damping: { type: "string" }, // a fixed φ, e.g. 0 or 0.25, or "uniform" (φ uniform 0–1, the pre-E-034 setting)
   "shock-scale": { type: "string" },
   out: { type: "string", default: "validation/baseline_backtest.json" },
   // E-036: a back-test output with rows whose log errors by county type set each county's range width. E-058: it must be
@@ -205,7 +205,8 @@ async function main(): Promise<void> {
       const rho = estimatePersistence(input, W).rho;
       const res = runBaseline(input, {
         horizonYears: H, firstReportYear: origin + 1, fitWindowYears: W, startLevelYears: values["start-level"] ? Number(values["start-level"]) : v("start_level_years"),
-        trendDamping: values.damping !== undefined ? { value: Number(values.damping), distribution: { type: "fixed" } } : { value: damping.value, distribution: damping.distribution },
+        trendDamping: values.damping === "uniform" ? { value: 0.5, distribution: { type: "uniform", min: 0, max: 1 } }
+          : values.damping !== undefined ? { value: Number(values.damping), distribution: { type: "fixed" } } : { value: damping.value, distribution: damping.distribution },
         shockCapLog: v("shock_cap_log"), shockScale: values["shock-scale"] ? Number(values["shock-scale"]) : 1, rangeErrors, rangeIndependence: independence,
         persistence: hw > 0 ? { value: rho, distribution: { type: "uniform", min: Math.max(0, rho - hw), max: Math.min(1, rho + hw) } } : { value: rho, distribution: { type: "fixed" } },
         draws: DRAWS, seed: v("seed"),
