@@ -1,0 +1,27 @@
+{
+ "description": "Stage E fresh cases (docs/TUNING-PROGRAM.md \u00a73 E): reforms never used in tuning. Chosen 2026-10-16 before any of their outcome data was opened in this project; their outcome data stay unopened until each case is pre-registered (forecast committed). Scored once.",
+ "rule": "No outcome file for these places/years is downloaded, read or plotted before the case's pre-registered forecast is committed. Inputs are limited to what was public before each reform date (as-of mode, real-time vintages).",
+ "cases": [
+  {
+   "id": "montana_sb528_adu_2023",
+   "reform": "Montana SB 528 (2023): accessory dwelling units allowed by right in cities statewide",
+   "geography": "Montana cities subject to the law (county or place level, per the harness)",
+   "tests": "ADU uptake transfer outside California (fresh state)",
+   "as_of": "set at pre-registration from the law's effective date (official text)",
+   "status": "not pre-registered; outcomes unopened"
+  },
+  {
+   "id": "spokane_boca_2022",
+   "reform": "Spokane, WA \u2014 Building Opportunity and Choices for All (interim ordinance, July 2022; made permanent later)",
+   "geography": "City of Spokane (place within Spokane County, 53063)",
+   "tests": "city-level missing middle (fresh city)",
+   "as_of": "set at pre-registration from the ordinance's effective date (official text)",
+   "status": "not pre-registered; outcomes unopened"
+  }
+ ],
+ "considered_not_chosen": {
+  "washington_hb1110_2023": "too recent: most city deadlines mid-2025, so 2025\u20132026 outcomes are thin",
+  "austin_home": "already a Stage C case, so not fresh",
+  "montana_sb323_duplexes_2023": "kept in reserve as a third fresh case if one of the two lacks usable outcome data"
+ }
+}
