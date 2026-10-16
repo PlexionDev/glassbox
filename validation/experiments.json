@@ -1007,6 +1007,29 @@
    },
    "note": "Rule met: only scenario increments move (about −1% in PA), baseline unchanged, direction as stated.",
    "closed": "2026-10-16"
+  },
+  {
+   "id": "E-039",
+   "date": "2026-10-16",
+   "stage": "A7 fees",
+   "title": "12 more PA municipalities (partial fee totals) as lower-bound checks",
+   "hypothesis": "The fee companion's levels by county type (set from 16 municipalities, D-054) should not fall below what other municipalities are already known to charge",
+   "role": "validation",
+   "change": "append 12 rows from official schedules (research agent, 2026-10-16; all partial: water and Act 209 traffic fees mostly not published per home); value-based fees assume ,000 construction value (flagged per row); fee levels unchanged",
+   "decisions": "D-054",
+   "expected": "most partial totals below the type estimate; a few suburban townships with high sewer capacity fees above it",
+   "rule": "if partial totals exceed the estimate for a type in more than a third of its rows, widen that type's fee range upward (never narrow); otherwise record as consistent",
+   "registered": "2026-10-16",
+   "decision": "keep",
+   "before": {},
+   "after": {
+    "rows": "12 added, all partial (3 urban, 7 suburban, 2 rural)",
+    "above_type_estimate": "urban 2/3 (Harrisburg ≥ $5,963, Erie ≥ $4,696 vs $2,005); suburban 1/12 incl. earlier rows (College Twp ≥ $17,088); rural 1/4 (East Stroudsburg ≥ $15,419)",
+    "change": "fees_now_pa_urban max $6,500 → $8,000",
+    "PA_fee_companion": "1,816 → 1,846"
+   },
+   "note": "Rule triggered for urban only. Weak evidence: none of the 12 rows is complete (water and Act 209 traffic fees are rarely published per home); value-based fees assume a ,000 construction value.",
+   "closed": "2026-10-16"
   }
  ]
 }

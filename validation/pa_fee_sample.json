@@ -1,5 +1,5 @@
 {
- "description": "Development, connection and permit fees for one new single-family home in a sample of 16 Pennsylvania municipalities, from official fee schedules, ordinances and authority tariffs (D-054). Partial totals are lower bounds. Collected 2026-10-15.",
+ "description": "Development, connection and permit fees for one new single-family home in a sample of 16 Pennsylvania municipalities, from official fee schedules, ordinances and authority tariffs (D-054). Partial totals are lower bounds. Collected 2026-10-15. Plus 12 municipalities collected 2026-10-16 (all partial; validation only, E-039).",
  "rows": [
   {
    "municipality": "Philadelphia",
@@ -382,6 +382,313 @@
    ],
    "year": "2026 (Mansfield Municipal Authority rates eff. 1/1/2026)",
    "notes": "Borough site: one-time tapping fee $1,000/EDU each for water and sewer; meter/MXU hook-on fees are not itemized (excluded). Permit, zoning, park and Act 209 fees were not found on the official site (null). PARTIAL."
+  },
+  {
+   "municipality": "Hampton Township",
+   "county": "Allegheny",
+   "county_fips": "42003",
+   "type": "suburban",
+   "sewer": 2865.0,
+   "water": null,
+   "transport_impact": null,
+   "park_in_lieu": 0,
+   "permit_ucc": 854.5,
+   "other": 104.5,
+   "total": 3824.0,
+   "total_is_partial": true,
+   "components_missing": [
+    "water",
+    "transport_impact"
+   ],
+   "sources": [
+    "https://www.hampton-pa.gov/DocumentCenter/View/3435",
+    "https://www.hampton-pa.gov/DocumentCenter/View/3338/Res-1034---Codesys-Code-Consulting-Inc-Agreement-and-Fee-Schedule"
+   ],
+   "year": "Ordinance 841 comprehensive fee schedule (adopted c. 2021; amendable by resolution - confirm current)",
+   "notes": "Sewer: connection $145.50 + capacity & collection $2,719.50/EDU x 1 = $2,865.00 (p.7 Other Permit Related Fees). Permit: New SFD $0.35/sf GFA x 2,000 = $700 + $100 + $4.50 state = $804.50 (p.6); residential certificate of occupancy $50 (p.7); total $854.50. Other: residential earth disturbance permit $100 + $4.50 = $104.50 (p.6). Park: recreation fee only on subdivision/land development, 0 for existing lot (not itemized for single lot). Not included: ACHD plumbing inspection and Code.sys electrical permit (not township-assessed, per schedule note), stormwater utility fee is a recurring charge. Water supplier/tap fee not found; no Act 209 traffic fee found in schedule. Schedule is ~2021 (possibly outdated).",
+   "collected": "2026-10-16",
+   "role": "validation only (lower bound); not used to set fees_now_pa_* (E-039)"
+  },
+  {
+   "municipality": "East Goshen Township",
+   "county": "Chester",
+   "county_fips": "42029",
+   "type": "suburban",
+   "sewer": 3500.0,
+   "water": null,
+   "transport_impact": null,
+   "park_in_lieu": 0,
+   "permit_ucc": 7704.5,
+   "other": 0,
+   "total": 11204.5,
+   "total_is_partial": true,
+   "components_missing": [
+    "water",
+    "transport_impact"
+   ],
+   "sources": [
+    "https://eastgoshen.org/wp-content/uploads/2026/01/EGT-Fee-Table-Resolution-2026-03.pdf"
+   ],
+   "year": "2026 (Resolution 2026-03, Exhibit A)",
+   "notes": "Assumed construction value for value-based fees: $150/sq ft x 2,000 sq ft = $300,000 (my assumption, not from the source). Permit: New residential construction 1.5% of cost = $4,500; zoning 'project not listed above' 1% of cost = $3,000 (my reading - a new dwelling is not itemized, so this line was applied; could be lower if staff apply a flat fee); plumbing/mechanical with another permit $100; electrical $100; PA UCC $4.50 => $7,704.50. Sewer (Ridley Creek & Chester Creek district): tap-in $2,000 + tap inspection $750 + new sewer lateral permit $750 = $3,500 (Meadowbrook/Cornwallis district would be $7,480+$750+$750 = $8,980). Water is private (Aqua) - not found. 1997 transportation impact fee ordinance exists but per-trip amount not found. Stormwater full submission escrow $2,000 (refundable) and $100 application excluded as not clearly required for a lot with no subdivision.",
+   "collected": "2026-10-16",
+   "role": "validation only (lower bound); not used to set fees_now_pa_* (E-039)"
+  },
+  {
+   "municipality": "Upper Providence Township",
+   "county": "Montgomery",
+   "county_fips": "42091",
+   "type": "suburban",
+   "sewer": 1642.0,
+   "water": null,
+   "transport_impact": null,
+   "park_in_lieu": 0,
+   "permit_ucc": 1504.5,
+   "other": 0,
+   "total": 3146.5,
+   "total_is_partial": true,
+   "components_missing": [
+    "water",
+    "transport_impact"
+   ],
+   "sources": [
+    "https://www.upperprovmcpa.gov/296/Fee-Schedule"
+   ],
+   "year": "Fee schedule dated 06/15/2026",
+   "notes": "Permit: single/two-family new construction $1,500 up to 2,000 sq ft (home is exactly 2,000) + $4.50 state fee = $1,504.50 (pp.3-4, 'Add $4.50 State Fee'); residential U&O included in building permit fee (p.12). Sewer: residential EDU tapping fee $1,642.00 (p.8); $300 main connection fee only if stub at main is required (excluded). Park: $4,000/dwelling unit fee in lieu of open space is under Subdivision/Land Development (p.13) - 0 for an existing lot. Grading permit $250 + $1,500 escrow only if grading permit needed (excluded). Water (not township-run) and Act 209 fee not found. Separate plumbing/electrical/mechanical administrative permits apply only to work not in the building permit.",
+   "collected": "2026-10-16",
+   "role": "validation only (lower bound); not used to set fees_now_pa_* (E-039)"
+  },
+  {
+   "municipality": "Palmer Township",
+   "county": "Northampton",
+   "county_fips": "42095",
+   "type": "suburban",
+   "sewer": 7950.0,
+   "water": null,
+   "transport_impact": null,
+   "park_in_lieu": 0,
+   "permit_ucc": 964.5,
+   "other": 172.0,
+   "total": 9086.5,
+   "total_is_partial": true,
+   "components_missing": [
+    "water",
+    "transport_impact"
+   ],
+   "sources": [
+    "https://palmertwp.com/forms/2026_Fee_Schedule.pdf",
+    "https://palmertwp.com/forms/tappingfeeresolution_202315.pdf"
+   ],
+   "year": "2026 fee schedule; tapping Resolution 2023-15 (June 19, 2023)",
+   "notes": "Permit: building $0.35/sf x 2,000 = $700; residential plan review (1,000+ sf) $100; certificate of occupancy new principal use $60 + $4.50 UCC surcharge; zoning permit new residential $100 => $964.50 (pp.1-3). Sewer: Resolution 2023-15 Table 3 per EDU = $1,832 (Palmer capacity) + $2,743 (EAJSA capacity) + $2,760 (collection) = $7,335; + customer facilities fee $115 + sewer lateral inspection $500 (2026 schedule) = $7,950 (Table 4 adds $642 Shoeneck Creek interceptor area; actual-cost connection fee excluded). Other: minor stormwater permit application $172. Park: $5,500/dwelling unit recreation fee is in lieu of improvements under land development - 0 for existing lot. Water (Easton Suburban Water Authority or other) and Act 209 not found.",
+   "collected": "2026-10-16",
+   "role": "validation only (lower bound); not used to set fees_now_pa_* (E-039)"
+  },
+  {
+   "municipality": "Hilltown Township",
+   "county": "Bucks",
+   "county_fips": "42017",
+   "type": "suburban",
+   "sewer": null,
+   "water": null,
+   "transport_impact": null,
+   "park_in_lieu": 0,
+   "permit_ucc": 1969.5,
+   "other": 0,
+   "total": 1969.5,
+   "total_is_partial": true,
+   "components_missing": [
+    "sewer",
+    "water",
+    "transport_impact"
+   ],
+   "sources": [
+    "https://hilltown.org/media/5523/resolution-2025-006-fee-schedule-for-2025.pdf"
+   ],
+   "year": "2025 (Resolution 2025-006)",
+   "notes": "Permit: new residential construction $500 + $0.50/sf x 2,000 = $1,500 (item 1A); zoning new residential $150 (item 22A); electrical new R-3 $315 (item 4A); state UCC $4.50 => $1,969.50. Plumbing ($100 + $25/fixture) and mechanical ($150/unit) excluded because fixture and unit counts are unknown. Park: fee in lieu $2,685/dwelling unit is under subdivision/land development - 0 for existing lot. Sewer and water are by Hilltown Water & Sewer Authority - tariff not located. Act 209 per-trip fee not found.",
+   "collected": "2026-10-16",
+   "role": "validation only (lower bound); not used to set fees_now_pa_* (E-039)"
+  },
+  {
+   "municipality": "Worcester Township",
+   "county": "Montgomery",
+   "county_fips": "42091",
+   "type": "suburban",
+   "sewer": 3200.0,
+   "water": null,
+   "transport_impact": null,
+   "park_in_lieu": 0,
+   "permit_ucc": 1782.5,
+   "other": 0,
+   "total": 4982.5,
+   "total_is_partial": true,
+   "components_missing": [
+    "water",
+    "transport_impact"
+   ],
+   "sources": [
+    "https://www.worcestertwp.com/media/3608/2026-fee-schedule.pdf",
+    "https://worcestertwp.com/media/3504/fee-schedule-8-20-2025.pdf"
+   ],
+   "year": "2025 and 2026 fee schedules (Code fee table revised Aug 7, 2023)",
+   "notes": "Permit (Appendix A, PA UCC Part I, p.11 - table is an image in the PDF): plan review $250 + single-family up to 3,500 gross sf $1,500 (mechanical, electrical, plumbing included) + $4.50 UCC surcharge + general zoning permit $28 = $1,782.50. Sewer tapping fee $3,200 per EDU x 1. Act 209 traffic impact fee is $3,977 (North service area) or $3,125 (South) per peak PM trip, but the township's single-family trip rate was not found, so the fee is left missing (do not assume 1.0 trip). Grading permit $365 and stormwater escrow excluded unless required. Water not township-supplied/not found.",
+   "collected": "2026-10-16",
+   "role": "validation only (lower bound); not used to set fees_now_pa_* (E-039)"
+  },
+  {
+   "municipality": "Easttown Township",
+   "county": "Chester",
+   "county_fips": "42029",
+   "type": "suburban",
+   "sewer": 3755.0,
+   "water": null,
+   "transport_impact": null,
+   "park_in_lieu": 0,
+   "permit_ucc": 6254.5,
+   "other": 0,
+   "total": 10009.5,
+   "total_is_partial": true,
+   "components_missing": [
+    "water",
+    "transport_impact"
+   ],
+   "sources": [
+    "https://easttown.org/DocumentCenter/View/4090"
+   ],
+   "year": "2026 (adopted Dec 2, 2025)",
+   "notes": "Assumed construction value for value-based fees: $150/sq ft x 2,000 sq ft = $300,000 (my assumption, not from the source). Permit: building application $75 + permit fee 2% of construction cost = $6,000 (single-family cap $12,500) + CO single family $100 + zoning application $75 + UCC $4.50 = $6,254.50. Mechanical ($75 app + $300), electrical and plumbing not itemized/excluded. Sewer: tapping fee Sewer District I $3,280 (Districts II-V $14,380-$19,470) + sanitary sewer application $75 + permit $400 = $3,755. Park: $3,000/dwelling unit recreation fee under Impact Fees/Fees-in-Lieu - applicability to a single lot is unclear, treated as 0. Drainage permit $75 + refundable $5,000 escrow excluded. Water (Aqua) and Act 209 not found.",
+   "collected": "2026-10-16",
+   "role": "validation only (lower bound); not used to set fees_now_pa_* (E-039)"
+  },
+  {
+   "municipality": "Warrington Township",
+   "county": "York",
+   "county_fips": "42133",
+   "type": "rural",
+   "sewer": 1135.0,
+   "water": 0,
+   "transport_impact": null,
+   "park_in_lieu": 0,
+   "permit_ucc": 1969.5,
+   "other": 100.0,
+   "total": 3204.5,
+   "total_is_partial": true,
+   "components_missing": [
+    "transport_impact"
+   ],
+   "sources": [
+    "https://warringtontwp.org/wp-content/uploads/2025/11/RESOLUTION-2025-08-Fee-Schedule.pdf"
+   ],
+   "year": "2025 (Resolution 2025-08, Jan 6, 2025)",
+   "notes": "Assumed construction value for value-based fees: $150/sq ft x 2,000 sq ft = $300,000 (my assumption, not from the source). On-lot: sewer = SEO sewage permit, 'total fee for most new systems typically $1,135'. Water = private well; no municipal or well permit fee in the schedule, set 0. Permit: new residential $2 per $1,000 x 300 = $600 (plus plan review/inspection); new single-family plan review (up to 3,000 sf) $335; 10 inspections x $90 = $900; electrical service cut-in $100; use certificate (zoning) $30; UCC $4.50 => $1,969.50. Other: driveway permit $100. Park: $1,000 recreation fee only per dwelling in a subdivision plan - 0. No Act 209 fee found.",
+   "collected": "2026-10-16",
+   "role": "validation only (lower bound); not used to set fees_now_pa_* (E-039)"
+  },
+  {
+   "municipality": "Conestoga Township",
+   "county": "Lancaster",
+   "county_fips": "42071",
+   "type": "rural",
+   "sewer": null,
+   "water": null,
+   "transport_impact": null,
+   "park_in_lieu": 0,
+   "permit_ucc": 1014.5,
+   "other": 85.0,
+   "total": 1099.5,
+   "total_is_partial": true,
+   "components_missing": [
+    "sewer",
+    "water",
+    "transport_impact",
+    "permit_ucc_building_fee"
+   ],
+   "sources": [
+    "https://conestogatwp.com/wp-content/uploads/2026/07/2026-Conestoga-Township-Fee-Schedule-Revision-07.07.2026.pdf"
+   ],
+   "year": "2026 (revised 07/07/2026)",
+   "notes": "Permit (partial): zoning permit residential structure $0.45/sf x 2,000 = $900 (application fee $85 is credited toward permit cost); $25 administrative fee; U&O $85; L&I $4.50 => $1,014.50. Building permit fees are set by the third-party agency (Solanco Engineering) and are not published, so permit_ucc is understated. Other: driveway/curb/sidewalk permit $85. Park: in-lieu-of-parks $2,048 applies to subdivision - 0. Sewer/water/on-lot and traffic fee not found.",
+   "collected": "2026-10-16",
+   "role": "validation only (lower bound); not used to set fees_now_pa_* (E-039)"
+  },
+  {
+   "municipality": "City of Lancaster",
+   "county": "Lancaster",
+   "county_fips": "42071",
+   "type": "urban",
+   "sewer": null,
+   "water": null,
+   "transport_impact": null,
+   "park_in_lieu": 0,
+   "permit_ucc": 904.5,
+   "other": 0,
+   "total": 904.5,
+   "total_is_partial": true,
+   "components_missing": [
+    "sewer",
+    "water",
+    "transport_impact"
+   ],
+   "sources": [
+    "https://www.cityoflancasterpa.gov/wp-content/uploads/2023/01/PDF-Copy-of-New-Fee-Schedule-2023-1.pdf"
+   ],
+   "year": "Administrative Resolution 77-2022, effective Jan 1, 2023 (may be outdated)",
+   "notes": "Permit: new one/two-family construction $0.45/sf x 2,000 = $900 (min $150) + $4.50 mandatory state education fee = $904.50 (p.1); inspections by city staff included (note 1). Electrical service $130 not included. City water tariff (Supp. 49) lists a $2,000 tapping fee only for West Lampeter, no city-service tap fee found; city sewer tap fee not found.",
+   "collected": "2026-10-16",
+   "role": "validation only (lower bound); not used to set fees_now_pa_* (E-039)"
+  },
+  {
+   "municipality": "City of Harrisburg",
+   "county": "Dauphin",
+   "county_fips": "42043",
+   "type": "urban",
+   "sewer": 3304.0,
+   "water": 2659.0,
+   "transport_impact": null,
+   "park_in_lieu": 0,
+   "permit_ucc": null,
+   "other": 0,
+   "total": 5963.0,
+   "total_is_partial": true,
+   "components_missing": [
+    "permit_ucc",
+    "transport_impact"
+   ],
+   "sources": [
+    "https://capitalregionwater.com/?p=79"
+   ],
+   "year": "Capital Region Water tapping fees effective March 25, 2026",
+   "notes": "Water: 3/4-inch meter tapping fee $2,318 + 3/4-inch service line connection fee $341 = $2,659. Sewer: $3,304 per EDU x 1 (the page also lists a $2,148/EDU 'sewer system development charge' under miscellaneous fees, not added because its applicability is unclear). City building permit fee schedule could not be retrieved (site blocked automated access). Capital Region Water covers Harrisburg city only.",
+   "collected": "2026-10-16",
+   "role": "validation only (lower bound); not used to set fees_now_pa_* (E-039)"
+  },
+  {
+   "municipality": "City of Erie",
+   "county": "Erie",
+   "county_fips": "42049",
+   "type": "urban",
+   "sewer": null,
+   "water": 4696.0,
+   "transport_impact": null,
+   "park_in_lieu": 0,
+   "permit_ucc": null,
+   "other": 0,
+   "total": 4696.0,
+   "total_is_partial": true,
+   "components_missing": [
+    "sewer",
+    "permit_ucc",
+    "transport_impact"
+   ],
+   "sources": [
+    "https://www.eriewater.org/resources/rates-fees/"
+   ],
+   "year": "Erie Water Works 2025-2028 rate document (2026 shown)",
+   "notes": "Water: 3/4-inch tapping privilege fee $696 (facilities $209 + distribution $487) + 3/4-inch connection flat fee $4,000 = $4,696. City of Erie building permit page lists $29.50 + $7/$1,000 for standard residential work but does not give a new-dwelling fee, so permit left missing. City sewer connection fee not found.",
+   "collected": "2026-10-16",
+   "role": "validation only (lower bound); not used to set fees_now_pa_* (E-039)"
   }
  ]
 }

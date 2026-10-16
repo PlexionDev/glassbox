@@ -4,201 +4,43 @@
  "total": 7,
  "states": {
   "12": {
-   "status": "accepted (E-038)",
+   "status": "accepted (E-039)",
+   "changed": {},
+   "seconds": 4.7
+  },
+  "33": {
+   "status": "accepted (E-039)",
+   "changed": {},
+   "seconds": 2.4
+  },
+  "39": {
+   "status": "accepted (E-039)",
+   "changed": {},
+   "seconds": 5.4
+  },
+  "42": {
+   "status": "accepted (E-039)",
    "changed": {
-    "adu_benchmark_five_year_p50": [
-     17269,
-     17268
-    ],
-    "missing_middle_benchmark_five_year_p50": [
-     26453,
-     26447
-    ],
-    "parking_benchmark_five_year_p50": [
-     10316,
-     10315
-    ],
-    "fee_benchmark_five_year_p50": [
-     58836,
-     58820
+    "fee_companion_documented_fees_five_year_p50": [
+     1817,
+     1847
     ]
    },
    "seconds": 4.7
   },
-  "33": {
-   "status": "accepted (E-038)",
-   "changed": {
-    "missing_middle_benchmark_five_year_p50": [
-     945,
-     931
-    ],
-    "parking_benchmark_five_year_p50": [
-     260,
-     256
-    ],
-    "fee_benchmark_five_year_p50": [
-     1372,
-     1360
-    ]
-   },
-   "seconds": 2.3
-  },
-  "39": {
-   "status": "accepted (E-038)",
-   "changed": {
-    "adu_benchmark_five_year_p50": [
-     4888,
-     4849
-    ],
-    "missing_middle_benchmark_five_year_p50": [
-     6092,
-     6027
-    ],
-    "parking_benchmark_five_year_p50": [
-     3100,
-     3086
-    ],
-    "tod_benchmark_five_year_p50": [
-     323,
-     314
-    ],
-    "fee_benchmark_five_year_p50": [
-     10655,
-     10610
-    ],
-    "constraint_demand": [
-     0,
-     2
-    ],
-    "constraint_none dominant": [
-     14,
-     12
-    ]
-   },
-   "seconds": 5.3
-  },
-  "42": {
-   "status": "accepted (E-038)",
-   "changed": {
-    "adu_benchmark_five_year_p50": [
-     8363,
-     8293
-    ],
-    "missing_middle_benchmark_five_year_p50": [
-     6881,
-     6819
-    ],
-    "parking_benchmark_five_year_p50": [
-     1930,
-     1905
-    ],
-    "tod_benchmark_five_year_p50": [
-     10480,
-     10454
-    ],
-    "fee_benchmark_five_year_p50": [
-     8734,
-     8618
-    ],
-    "fee_companion_documented_fees_five_year_p50": [
-     1839,
-     1817
-    ]
-   },
-   "seconds": 4.6
-  },
   "48": {
-   "status": "accepted (E-038)",
-   "changed": {
-    "adu_benchmark_five_year_p50": [
-     33742,
-     33730
-    ],
-    "missing_middle_benchmark_five_year_p50": [
-     44463,
-     44405
-    ],
-    "parking_benchmark_five_year_p50": [
-     16116,
-     16115
-    ],
-    "fee_benchmark_five_year_p50": [
-     83949,
-     83939
-    ],
-    "constraint_demand": [
-     1,
-     3
-    ],
-    "constraint_none dominant": [
-     52,
-     50
-    ]
-   },
+   "status": "accepted (E-039)",
+   "changed": {},
    "seconds": 11.2
   },
   "53": {
-   "status": "accepted (E-038)",
-   "changed": {
-    "adu_benchmark_five_year_p50": [
-     7347,
-     7289
-    ],
-    "missing_middle_benchmark_five_year_p50": [
-     8652,
-     8537
-    ],
-    "parking_benchmark_five_year_p50": [
-     3366,
-     3330
-    ],
-    "fee_benchmark_five_year_p50": [
-     12427,
-     12293
-    ],
-    "constraint_demand": [
-     1,
-     3
-    ],
-    "constraint_none dominant": [
-     28,
-     26
-    ]
-   },
+   "status": "accepted (E-039)",
+   "changed": {},
    "seconds": 3.5
   },
   "06": {
-   "status": "accepted (E-038)",
-   "changed": {
-    "adu_benchmark_five_year_p50": [
-     83851,
-     82944
-    ],
-    "missing_middle_benchmark_five_year_p50": [
-     61373,
-     60896
-    ],
-    "parking_benchmark_five_year_p50": [
-     7443,
-     7395
-    ],
-    "tod_benchmark_five_year_p50": [
-     52297,
-     51787
-    ],
-    "fee_benchmark_five_year_p50": [
-     35946,
-     35754
-    ],
-    "constraint_demand": [
-     0,
-     1
-    ],
-    "constraint_none dominant": [
-     40,
-     39
-    ]
-   },
+   "status": "accepted (E-039)",
+   "changed": {},
    "seconds": 4.5
   }
  }

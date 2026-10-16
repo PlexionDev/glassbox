@@ -56,8 +56,8 @@
   ]
  },
  "partial_rows": {
-  "n": 8,
-  "estimate_below_known_lower_bound": 2,
+  "n": 18,
+  "estimate_below_known_lower_bound": 4,
   "rows": [
    {
     "municipality": "Peters Township",
@@ -122,6 +122,86 @@
     "estimate": 8570,
     "error_usd": -6570,
     "estimate_below_known_lower_bound": false
+   },
+   {
+    "municipality": "Hampton Township",
+    "class": "suburban",
+    "actual": 3824.0,
+    "estimate": 11728,
+    "error_usd": -7904,
+    "estimate_below_known_lower_bound": false
+   },
+   {
+    "municipality": "East Goshen Township",
+    "class": "suburban",
+    "actual": 11204.5,
+    "estimate": 11728,
+    "error_usd": -524,
+    "estimate_below_known_lower_bound": false
+   },
+   {
+    "municipality": "Upper Providence Township",
+    "class": "suburban",
+    "actual": 3146.5,
+    "estimate": 11728,
+    "error_usd": -8582,
+    "estimate_below_known_lower_bound": false
+   },
+   {
+    "municipality": "Hilltown Township",
+    "class": "suburban",
+    "actual": 1969.5,
+    "estimate": 11728,
+    "error_usd": -9759,
+    "estimate_below_known_lower_bound": false
+   },
+   {
+    "municipality": "Worcester Township",
+    "class": "suburban",
+    "actual": 4982.5,
+    "estimate": 11728,
+    "error_usd": -6746,
+    "estimate_below_known_lower_bound": false
+   },
+   {
+    "municipality": "Easttown Township",
+    "class": "suburban",
+    "actual": 10009.5,
+    "estimate": 11728,
+    "error_usd": -1719,
+    "estimate_below_known_lower_bound": false
+   },
+   {
+    "municipality": "Warrington Township",
+    "class": "rural",
+    "actual": 3204.5,
+    "estimate": 8570,
+    "error_usd": -5366,
+    "estimate_below_known_lower_bound": false
+   },
+   {
+    "municipality": "Conestoga Township",
+    "class": "rural",
+    "actual": 1099.5,
+    "estimate": 8570,
+    "error_usd": -7471,
+    "estimate_below_known_lower_bound": false
+   },
+   {
+    "municipality": "City of Harrisburg",
+    "class": "urban",
+    "actual": 5963.0,
+    "estimate": 2005,
+    "error_usd": 3958,
+    "estimate_below_known_lower_bound": true
+   },
+   {
+    "municipality": "City of Erie",
+    "class": "urban",
+    "actual": 4696.0,
+    "estimate": 2005,
+    "error_usd": 2691,
+    "estimate_below_known_lower_bound": true
    }
   ]
  },

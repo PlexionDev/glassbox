@@ -214,6 +214,8 @@
   "fees": [
    "Allentown",
    "Bellefonte Borough",
+   "City of Lancaster",
+   "Palmer Township",
    "Weatherly Borough"
   ],
   "adu_uptake": [
@@ -631,5 +633,6 @@
    "56025",
    "56037"
   ]
- }
+ },
+ "adu_uptake_note": "California counties held out by D-051 (sha1(name) mod 3 = 0), plus every county in 2024\u20132025"
 }

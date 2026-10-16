@@ -852,7 +852,7 @@ async function main(): Promise<void> {
       ...(feesLocal ? [{
         ...scenarioJson(feesLocal),
         companion_to: "fee_benchmark",
-        basis: "The same 50% cut applied to fees Pennsylvania municipalities actually charge (validation/pa_fee_sample.json, 16 municipalities), by county type, instead of the benchmark's $50,000",
+        basis: "The same 50% cut applied to fees Pennsylvania municipalities actually charge (validation/pa_fee_sample.json: 16 municipalities set the levels, 12 more partial rows check them), by county type, instead of the benchmark's $50,000",
         saving_per_home_by_county_type: { urban: feeSaving("urban"), suburban: feeSaving("suburban"), rural: feeSaving("rural") },
         benchmark_saving_per_home: Math.round(feeBefore * cut),
       }] : []),
