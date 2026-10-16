@@ -47,15 +47,62 @@
   },
   {
    "id": "grand_rapids_housing_now_2018",
-   "reform": "Grand Rapids, MI — Housing NOW! zoning amendments (ADU changes 2018; small-lot and attached-unit changes December 2018; two-family on corner lots possibly 2019) — pieces, ordinance numbers and effective dates to be verified from the City Clerk's official records before the case is defined",
+   "reform": "Grand Rapids, MI — Housing NOW! zoning ordinances (Chapter 61, Title V)",
    "geography": "City of Grand Rapids (place 2634000; Kent County 26081 only)",
    "tests": "city-level missing middle and ADUs (fresh city, fresh state)",
    "chosen": "2026-10-16, by Paul, from law text only, replacing Spokane (D-077)",
    "disclosures": [
     "The law-text research agent reported that its web search results showed snippets of Grand Rapids housing-unit charts (and Durham outcome statements); it ignored them and recorded none, and nothing was read here.",
-    "The Midwest BPS place file for 2018 (holding Grand Rapids's 2018 row) was downloaded on 2026-10-16 for the Minneapolis refit, before Grand Rapids was chosen; the row was not read, and Grand Rapids is not in the Minneapolis back-test pool (checked)."
+    "The Midwest BPS place file for 2018 (holding Grand Rapids's 2018 row) was downloaded on 2026-10-16 for the Minneapolis refit, before Grand Rapids was chosen; the row was not read, and Grand Rapids is not in the Minneapolis back-test pool (checked).",
+    "The Clerk-records research agent saw a dollar and unit figure on the city's Housing NOW! page while extracting links; it excluded it from its report, and nothing was read here."
    ],
-   "status": "scored fresh case; not pre-registered; outcomes sealed"
+   "status": "scored fresh case; not pre-registered; outcomes sealed",
+   "legal_record": {
+    "verified_from": "City Clerk's official City Commission minutes and item pages (IQM2: grandrapidscitymi.iqm2.com; minutes 12/4/2018 ID 3913, 12/18/2018 ID 3925, 3/26/2019 ID 4026); Municode Chapter 61 history notes as secondary corroboration",
+    "ordinances": [
+     {
+      "number": "2018-69",
+      "adopted": "2018-12-18",
+      "vote": "7-0",
+      "item": 88393,
+      "what": "Housing NOW! #3, #8, #9: minimum dwelling width 18 -> 14 ft; 20,000 sq ft multi-family minimum lot area removed in LDR and MDR; up to four attached single-family units in a row permitted in LDR on vacant lots within 500 ft of TBA/TOD/TCC/C zones; ADUs allowed on any lot meeting the district minimum (5,000 sq ft rule removed), up to 40% of the primary dwelling's floor area, detached height up to 25 ft"
+     },
+     {
+      "number": "2019-09",
+      "adopted": "2019-03-26",
+      "vote": "5-2",
+      "item": 88619,
+      "what": "#3: single-family dwellings on corner lots may be converted to two-family dwellings as a permitted use; related lot, building-element and parking (1.5 spaces per unit) changes"
+     },
+     {
+      "number": "2019-10",
+      "adopted": "2019-03-26",
+      "vote": "7-0",
+      "item": 88620,
+      "what": "#6: affordable-housing density bonus (immediate effect motion defeated 2-5)"
+     },
+     {
+      "number": "2019-11",
+      "adopted": "2019-03-26",
+      "vote": "6-1",
+      "item": 88621,
+      "what": "#8: ADUs by Qualified Review (administrative unless neighbours request a Planning Commission hearing)"
+     }
+    ],
+    "not_found": "publication and effective dates (the Charter requires publication of a summary; the Clerk's affidavit or Official Proceedings notice is needed); no immediate-effect motion adopted for any of the four",
+    "corrections": "no ADU ordinance on 2018-07-10 (that meeting had only a public communication); the city's project page dates the December adoption 2019 in one place — the proceedings say 2018"
+   },
+   "proposed_definition": {
+    "status": "proposed, awaiting Paul",
+    "as_of_date": "2018-12-17 (the day before 2018-69's adoption, so the unverified effective dates do not matter; BPS through 2017)",
+    "bundle": "2018-69 + 2019-09 + 2019-10 + 2019-11, scored together",
+    "scored_quantity": "units in 2–4 unit buildings permitted in the City of Grand Rapids, 2019–2023 (Census BPS place files), with-reform city forecast (missing-middle benchmark capped at 4 homes, gross new-building units, city 2–4 baseline), log error as the headline score",
+    "not_scored_and_why": [
+     "ADUs: BPS does not separate them and no type-separated city outcome is identified (D-076)",
+     "corner-lot conversions to two-family (2019-09): BPS excludes units created in existing structures",
+     "attached single-family rows (2018-69): BPS counts them as 1-unit, mixed with detached homes"
+    ]
+   }
   }
  ],
  "considered_not_chosen": {
