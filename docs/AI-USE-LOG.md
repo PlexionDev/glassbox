@@ -109,3 +109,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-16 | Claude Code / Claude Opus 5.5 | E-037 adopted (σ range to 2.0) with the building-rate check (cli/calibrate-cost.ts --sigma-check); D-051 update; D-068 (no-trend baseline vs benchmarks); D-069 (template history kept) | σ check across 7 values; golden fixtures and live accepted |
 | 2026-10-16 | Claude Code / Claude Opus 5.5 | Stage B1 building attribution (cli/calibrate-cost.ts --attribution, pipeline/building_attribution.py); E-040 pre-registered | 1,108 steady counties; stage response and screening |
 | 2026-10-16 | Claude Code / Claude Opus 5.5 | E-040 exposure test run and rejected; E-041 pre-registered | Hide-one county and state, state-clustered SE |
+| 2026-10-16 | Claude Code / Claude Opus 5.5 | E-041 per-type building level with post-1940 exposure (kept, diagnostic); D-061 Stage B1 note | Hide-one county and state, state-clustered SE |

@@ -123,3 +123,52 @@ def exposure_test() -> dict:
     (ROOT / "validation/diagnostics/building_exposure_test.json").write_text(json.dumps(res, indent=1) + "\n")
     print(json.dumps(res, indent=1))
     return res
+
+
+def type_level_test() -> dict:
+    """E-041: one building level per county type vs one shared level (hide-one county and state)."""
+    rows = json.loads((ROOT / "validation/diagnostics/building_attribution_rows.json").read_text())["rows"]
+    acs = pl.read_parquet(P / "acs5_housing.parquet").select("geoid", "housing_units", "built_1939_earlier", "year_built_total")
+    land = pl.read_parquet(P / "county_land_area.parquet").select("geoid", "land_sqmi")
+    cov = {r["geoid"]: r for r in acs.join(land, on="geoid").iter_rows(named=True)}
+    rs = []
+    for r in rows:
+        c = cov.get(r["geoid"])
+        if not c or not c["land_sqmi"]:
+            continue
+        dens = c["housing_units"] / c["land_sqmi"]
+        pre = (c["built_1939_earlier"] or 0) / max(1, c["year_built_total"] or 1)
+        rs.append({**r, "class": "urban" if dens >= 750 else "suburban" if dens >= 75 else "rural", "X": {"lots": r["lots"], "lots_x_post1940": r["lots"] * (1 - pre)}})
+
+    def errs(xname: str, by_type: bool, group) -> dict[str, float]:
+        e = {}
+        for r in rs:
+            rest = [q for q in rs if group(q) != group(r) and (not by_type or q["class"] == r["class"])]
+            A = sum(q["observed"] for q in rest) / sum(q["p_pencil"] * q["X"][xname] for q in rest)
+            e[r["geoid"]] = math.log((r["observed"] + 0.5) / (A * r["p_pencil"] * r["X"][xname] + 0.5))
+        return e
+
+    def compare(a: dict, b: dict) -> dict:
+        d = {}
+        for g in a:
+            d.setdefault(g[:2], []).append(abs(a[g]) - abs(b[g]))
+        sm = [sum(v) / len(v) for v in d.values()]
+        mu = sum(sm) / len(sm)
+        return {"mean": round(mu, 4), "se_state_clustered": round(math.sqrt(sum((x - mu) ** 2 for x in sm) / (len(sm) - 1) / len(sm)), 4)}
+
+    county = lambda q: q["geoid"]
+    state = lambda q: q["geoid"][:2]
+    base_c, base_s = errs("lots", False, county), errs("lots", False, state)
+    out = {}
+    for xname in ("lots", "lots_x_post1940"):
+        ec, es = errs(xname, True, county), errs(xname, True, state)
+        out[xname] = {"hide_one_county_mae": round(sum(map(abs, ec.values())) / len(ec), 4), "hide_one_state_mae": round(sum(map(abs, es.values())) / len(es), 4),
+                      "improvement_vs_single_level_lots_county": compare(base_c, ec), "improvement_vs_single_level_lots_state": compare(base_s, es),
+                      "median_miss_by_class": {k: round(median([ec[r["geoid"]] for r in rs if r["class"] == k]), 3) for k in ("rural", "suburban", "urban")},
+                      "allegheny_miss": round(ec["42003"], 3)}
+    res = {"description": "E-041: building level per county type", "counties": len(rs),
+           "single_level_lots": {"hide_one_county_mae": round(sum(map(abs, base_c.values())) / len(base_c), 4), "hide_one_state_mae": round(sum(map(abs, base_s.values())) / len(base_s), 4)},
+           "per_type": out}
+    (ROOT / "validation/diagnostics/building_type_level_test.json").write_text(json.dumps(res, indent=1) + "\n")
+    print(json.dumps(res, indent=1))
+    return res

@@ -1,0 +1,46 @@
+{
+ "description": "E-041: building level per county type",
+ "counties": 1108,
+ "single_level_lots": {
+  "hide_one_county_mae": 0.7009,
+  "hide_one_state_mae": 0.7126
+ },
+ "per_type": {
+  "lots": {
+   "hide_one_county_mae": 0.692,
+   "hide_one_state_mae": 0.7022,
+   "improvement_vs_single_level_lots_county": {
+    "mean": 0.0051,
+    "se_state_clustered": 0.0102
+   },
+   "improvement_vs_single_level_lots_state": {
+    "mean": 0.0056,
+    "se_state_clustered": 0.0103
+   },
+   "median_miss_by_class": {
+    "rural": -0.124,
+    "suburban": -0.142,
+    "urban": -0.402
+   },
+   "allegheny_miss": -0.402
+  },
+  "lots_x_post1940": {
+   "hide_one_county_mae": 0.649,
+   "hide_one_state_mae": 0.6576,
+   "improvement_vs_single_level_lots_county": {
+    "mean": 0.0466,
+    "se_state_clustered": 0.012
+   },
+   "improvement_vs_single_level_lots_state": {
+    "mean": 0.0481,
+    "se_state_clustered": 0.0121
+   },
+   "median_miss_by_class": {
+    "rural": -0.083,
+    "suburban": -0.156,
+    "urban": -0.386
+   },
+   "allegheny_miss": -0.216
+  }
+ }
+}

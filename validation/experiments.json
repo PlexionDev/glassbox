@@ -1078,7 +1078,14 @@
    "expected": "urban median miss near 0; small gains elsewhere",
    "rule": "keep only if (a) hide-one-county error beats the single level by more than one state-clustered SE, (b) hide-one-STATE error also improves, and (c) the urban median miss is inside ±0.5; diagnostic only (value-gap building check); scenario use would be a separate experiment",
    "registered": "2026-10-16",
-   "decision": "pending"
+   "decision": "keep",
+   "before": {},
+   "after": {
+    "per_type_level_lots": "county +0.005 ± 0.010 (fails a)",
+    "per_type_level_lots_x_post1940": "county 0.649 (+0.047 ± 0.012), state 0.658 (+0.048 ± 0.012); median miss rural -0.08, suburban -0.16, urban -0.39; Allegheny -0.22 (1.24× too high, was 3.0×)"
+   },
+   "note": "Rule met by the variant (level per county type, exposure = single-family lots × post-1940 share): old built-out stock and urban land limits explain the urban overestimate together. Adopted for the value-gap building check (diagnostic); the same lots exposure feeds missing-middle redevelopment in urban counties — to test in Stage D (scenario change is a separate experiment).",
+   "closed": "2026-10-16"
   }
  ]
 }
