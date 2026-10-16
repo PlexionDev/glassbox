@@ -1035,7 +1035,14 @@ async function main(): Promise<void> {
       counties: baseline.counties.map((c) => ({ geoid: c.geoid, name: c.name, recent_annual_mean: Math.round(c.recentAnnualMean), five_year_total: roundRange(c.total), by_year: c.byYear.map(roundRange) })),
     },
     scenarios: [
-      { ...scenarioJson(adu), ...(aduTransfer ? { decisive_assumption: aduTransfer } : {}) },
+      { ...scenarioJson(adu), ...(aduTransfer ? { decisive_assumption: aduTransfer } : {}),
+        // Shown side by side (D-076, E-054): the contest benchmark counts detached ADUs only; all types adds conversions,
+        // attached ADUs and junior ADUs from the other-types variant (summed draw by draw).
+        ...(aduTypes.length ? { side_by_side: {
+          detached_benchmark_five_year_total: roundRange(adu.state.total),
+          all_adu_types_five_year_total: roundRange(range(allTypesDraws)),
+          explanation: "The benchmark counts new detached ADUs only; all ADU types adds garage and interior conversions, junior ADUs and attached additions, which most permit counts include.",
+        } } : {}) },
       scenarioJson(middle),
       { ...scenarioJson(parking), decisive_assumption: parkingSigma, spaces_required_per_home: roundTo2(parking.spacesRequiredPerUnit), spaces_built_anyway_per_home: roundTo2(parking.spacesBuiltAnywayPerUnit) },
       {
@@ -1121,6 +1128,9 @@ async function main(): Promise<void> {
   console.log(`compared with ${fmt(baseline.state.recentAnnualMean)} a year recently.\n`);
   console.log(`ADU benchmark (one ≥${v(bench, "adu_min_size_sqft")} sq ft detached ADU per single-family lot, no parking):`);
   console.log(`  about ${fmtRange(adu.state.total)} additional homes over ${y0}–${y1} (${pct(adu.state.total)} of baseline).`);
+  if (aduTypes.length) {
+    console.log(`  all ADU types: about ${fmtRange(range(allTypesDraws))} — the benchmark counts new detached ADUs only; all types adds conversions, junior ADUs and attached additions, which most permit counts include.`);
+  }
   if (aduTransfer) console.log(`  decisive assumption — transfer from California: ${transferPins.map((v) => `factor ${v} → ${fmt(aduTransfer.five_year_total_p50_at[`factor_${v}`]!)}`).join(", ")}`);
   console.log(`Missing-middle benchmark (${v(bench, "middle_min_units")}–${v(bench, "middle_max_units")} homes on single-family lots, ≤${v(bench, "middle_max_stories")} stories; current parking rules):`);
   console.log(`  about ${fmtRange(middle.state.total)} additional homes (${pct(middle.state.total)} of baseline).`);

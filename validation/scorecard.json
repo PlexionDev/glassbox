@@ -1,5 +1,5 @@
 {
- "generated": "2026-10-16T11:30:20",
+ "generated": "2026-10-16T14:32:54",
  "run_ids": {
   "42": "2751e69ffcee",
   "42_counties": 67,
@@ -332,11 +332,11 @@
   },
   {
    "area": "Retrocasts",
-   "metric": "Forecast vs actual reform effect, end to end",
-   "target": "inside 80% range in most; direction right in all",
-   "value": null,
-   "status": "not yet measured",
-   "source": "Stage C (harness in progress, D-063)",
+   "metric": "Actual inside the 80% range (cases)",
+   "target": "most cases; direction right in all",
+   "value": "0/0",
+   "status": "reported",
+   "source": "validation/retrocasts/",
    "detail": null
   },
   {

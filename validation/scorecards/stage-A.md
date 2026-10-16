@@ -1,3 +1,5 @@
+> Snapshot from before E-054 (2026-10-16): any ADU benchmark figures below used a level fitted on all ADU types and are superseded (detached-only fit, about 0.53×).
+
 # Model scorecard — stage-A
 
 Generated 2026-10-16T09:55:31 by `make scorecard`. State runs: 42 0231f15c7f29, 33 e85f2d003760. Targets are aims, not promises (docs/TUNING-PROGRAM.md §2); every metric is listed, measured or not.
