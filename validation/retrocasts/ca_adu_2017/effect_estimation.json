@@ -6,46 +6,42 @@
  "excluded": "Oregon and New Hampshire (own ADU reforms), Michigan (sealed Grand Rapids's county), sealed cities' counties",
  "did": {
   "att_log_by_year": {
-   "2007": -0.0902,
-   "2008": -0.3639,
-   "2009": -0.431,
-   "2010": -0.4087,
-   "2011": -0.4291,
-   "2012": -0.4197,
-   "2013": -0.3331,
-   "2014": -0.2385,
-   "2015": -0.1128,
-   "2017": -0.0592,
-   "2018": -0.012,
-   "2019": 0.0146
+   "2007": 0.0268,
+   "2008": -0.2468,
+   "2009": -0.3139,
+   "2010": -0.2916,
+   "2011": -0.312,
+   "2012": -0.3026,
+   "2013": -0.216,
+   "2017": 0.0579,
+   "2018": 0.1051,
+   "2019": 0.1316
   },
   "counterfactual_units": {
-   "2018": 55521.2,
-   "2019": 55955.7
+   "2018": 53015.5,
+   "2019": 53430.4
   },
   "actual_units": {
    "2018": 58808.0,
    "2019": 58541.0
   },
-  "effect_units": 5872.1,
-  "counterfactual_total": 111476.9,
+  "effect_units": 10903.1,
+  "counterfactual_total": 106445.9,
   "pre_trend_att": {
-   "2007": -0.0902,
-   "2008": -0.3639,
-   "2009": -0.431,
-   "2010": -0.4087,
-   "2011": -0.4291,
-   "2012": -0.4197,
-   "2013": -0.3331,
-   "2014": -0.2385,
-   "2015": -0.1128
+   "2007": 0.0268,
+   "2008": -0.2468,
+   "2009": -0.3139,
+   "2010": -0.2916,
+   "2011": -0.312,
+   "2012": -0.3026,
+   "2013": -0.216
   },
-  "max_abs_pre_trend": 0.431
+  "max_abs_pre_trend": 0.3139
  },
  "did_placebo_states": {
   "n": 47,
-  "treated_effect_share": 0.0527,
-  "share_of_placebos_as_large": 0.681
+  "treated_effect_share": 0.1024,
+  "share_of_placebos_as_large": 0.521
  },
  "synthetic_control": {
   "weights": {
@@ -134,7 +130,7 @@
  "synthetic_placebo_space": {
   "n": 47,
   "treated_post_pre_ratio": 2.28,
-  "share_of_placebos_as_large": 0.766
+  "share_of_placebos_as_large": 0.771
  },
  "synthetic_placebo_time": {
   "fake_reform": 2013,

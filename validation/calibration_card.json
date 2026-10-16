@@ -27,7 +27,7 @@
    "pushed": "2026-10-16T16:55:58Z",
    "decision": "D-075",
    "benchmark_change_after_scoring": "The ADU benchmark definition was tightened after this case was scored: its level is now fitted on detached permits only (E-054, D-076), and future ADU cases are scored on detached-only outcomes where the data allow. This case stands as pre-registered: gross all-type ADUs on both the forecast and the outcome side.",
-   "effect_estimation": "Inconclusive (D-080): on BPS 1-unit permits, difference-in-differences fails its pre-trend check (California ran about 0.4 log points below other states in 2009–2012 relative to 2016) and estimates +5,900 over 2018–19; synthetic control estimates +2,900 and its fake-2013 placebo looks larger; both sit inside their placebo distributions. BPS counts ADUs only partly (no conversions), so the effect is too small to detect against about 110,000 1-unit permits; the model's ADU increment (11,682 net) can be neither confirmed nor rejected."
+   "effect_estimation": "Inconclusive (D-080): on BPS 1-unit permits, difference-in-differences (base 2014–16) estimates +10,900 over 2018–19, near the model's ADU increment (11,682 net), but California's pre-reform path still diverges from other states (up to 0.31 log points) and the estimate sits mid-placebo (52% of donor states as large); synthetic control estimates +2,900 and its fake-2013 placebo looks larger (77% as large). BPS counts ADUs only partly, so the model's increment can be neither confirmed nor rejected."
   },
   {
    "case": "mpls_2040_2019",
@@ -66,7 +66,7 @@
    "prereg_commit": "2c83b57f35a4d6b8a996982074cf617f69c70057",
    "pushed": "2026-10-16T19:50:21Z",
    "decisions": "D-072, D-078",
-   "effect_estimation": "Leans increment (D-080), not significant: synthetic control (8 Northeast cities) gives a no-reform counterfactual of 111 for 2020–24, the same as the model's baseline median, and an effect of 155 vs the model's 180 (about 16% high); difference-in-differences fails its pre-trend check (Minneapolis rose from near zero in 2010 to 49 in 2018) and is not credible. Neither estimate stands out from its placebos."
+   "effect_estimation": "No attribution possible (D-080): synthetic control (99 Northeast cities, Maine and Vermont left out for their own 2–4 unit reforms) gives a no-reform counterfactual of 98 and an effect of 168; difference-in-differences with a 2016–18 base gives 103 and 163 — both near the model's baseline median (111) and increment median (180), with gaps inside the fits' own error, and neither stands out from its placebos (37% and 35% as large). Most of the gap between the actual (266) and the scored median (378) reflects the skew of the forecast distribution: the components' medians sum to 291."
   }
  ],
  "fresh_cases_pending": [
