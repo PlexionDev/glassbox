@@ -1,0 +1,1181 @@
+{
+ "generated_at": "2026-10-16T22:18:07+00:00",
+ "states": [
+  "AL",
+  "AK",
+  "AZ",
+  "AR",
+  "CA",
+  "CO",
+  "CT",
+  "DE",
+  "DC",
+  "FL",
+  "GA",
+  "HI",
+  "ID",
+  "IL",
+  "IN",
+  "IA",
+  "KS",
+  "KY",
+  "LA",
+  "ME",
+  "MD",
+  "MA",
+  "MI",
+  "MN",
+  "MS",
+  "MO",
+  "MT",
+  "NE",
+  "NV",
+  "NH",
+  "NJ",
+  "NM",
+  "NY",
+  "NC",
+  "ND",
+  "OH",
+  "OK",
+  "OR",
+  "PA",
+  "RI",
+  "SC",
+  "SD",
+  "TN",
+  "TX",
+  "UT",
+  "VT",
+  "VA",
+  "WA",
+  "WV",
+  "WI",
+  "WY"
+ ],
+ "sources": [
+  {
+   "id": "census_tiger_sld",
+   "name": "TIGER/Line Shapefiles \u2014 State Legislative Districts, upper (SLDU) and lower (SLDL) chambers",
+   "publisher": "U.S. Census Bureau",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/",
+   "license": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+   "version": "TIGER/Line 2026 (legislative session year 2026 district plans)"
+  },
+  {
+   "id": "census_sld_bef",
+   "name": "Census Redistricting Data Office \u2014 2026 State Legislative District Block Equivalency Files",
+   "publisher": "U.S. Census Bureau",
+   "url": "https://www2.census.gov/programs-surveys/decennial/rdo/mapping-files/2027/2026-state-legislative-bef/",
+   "license": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+   "version": "2026 SLD block equivalency files (files dated 2026-08-24 to 2026-08-27), 2020 tabulation blocks"
+  },
+  {
+   "id": "census_pl_blocks",
+   "name": "Census 2020 Redistricting Data (PL 94-171) \u2014 total population by block",
+   "publisher": "U.S. Census Bureau",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/",
+   "license": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+   "version": "2020 Census Redistricting Data (PL 94-171), table P1 cell 1 (total population), summary level 750"
+  }
+ ],
+ "seat_table": {
+  "path": "districts/seats.yaml",
+  "sha256": "c03b640d9e46a6377db6c71cfcf92ceba523f673601eaa9e722d873bc4e6c557"
+ },
+ "raw_files": [
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_01_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_01_sldu.zip",
+   "bytes": 1948433,
+   "sha256": "e28f62d8b61083ea6e302f60f2c686d47e5dc8993663f956e36541f8f2a56c01"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_01_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_01_sldl.zip",
+   "bytes": 3873963,
+   "sha256": "f48b5196f342586f5eb9228352762cbe36b5fd2bb53bddb6c62a0db09891498f"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_02_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_02_sldu.zip",
+   "bytes": 903487,
+   "sha256": "2e7f47840099b8025441c169d3909655528c6f523671e1ffe9eaaaeda6dad2f6"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_02_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_02_sldl.zip",
+   "bytes": 1305785,
+   "sha256": "7f5c647ce3e6cb06a462f40e755f8904f859ce24a8adde78b88f0e38421faeef"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_04_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_04_sldu.zip",
+   "bytes": 1410684,
+   "sha256": "9c699fd0d2fdf3621ec264749a6d5a9dee11b2a455c9836d21c58831754ab69f"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_04_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_04_sldl.zip",
+   "bytes": 1406796,
+   "sha256": "d1df6fb0d05bccd0ba2cc6e26fd1e3a5a6088eda37e8652dedf6d44e7925c917"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_05_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_05_sldu.zip",
+   "bytes": 2161801,
+   "sha256": "bc15d04341e9544a5260bc2440017329dd4ebfa08d0b396ad1eeee33cd44445a"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_05_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_05_sldl.zip",
+   "bytes": 3216593,
+   "sha256": "108a3bd11e6d7d4eb88c6fbdfff6e951e0b9cca1a756deebc43eda64fb37d7ad"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_06_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_06_sldu.zip",
+   "bytes": 3249504,
+   "sha256": "bdcb8e8f712a4ab291e9d7434d054feb2482ddd989a231f7161e82965b537ffa"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_06_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_06_sldl.zip",
+   "bytes": 4123431,
+   "sha256": "e23b8e468f6e5e299943b92ea8ac66a06e14288b32994c099bcbc2cdff7e4233"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_08_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_08_sldu.zip",
+   "bytes": 1123720,
+   "sha256": "74d1aab4a31e24c8078ecebe6ee12e0ee5047c6f17efb80b63d50d6064da4097"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_08_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_08_sldl.zip",
+   "bytes": 1592296,
+   "sha256": "70e468fb4cf70875b52c72dbd65b1b990f3d6fb080ba10923e7c59967c80f373"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_09_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_09_sldu.zip",
+   "bytes": 741371,
+   "sha256": "2d39fa480e3fd074ae6806d7b4089f8f40decbf7baa2fe36a36870d43cec6698"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_09_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_09_sldl.zip",
+   "bytes": 1303363,
+   "sha256": "90b93596fb6684dd65c99720c0f86eab1395651a9bbc1dd78e020d60bbe2c46f"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_10_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_10_sldu.zip",
+   "bytes": 317495,
+   "sha256": "8db04dc1a0c14dad728dccc3444e04fa5842c92f1ec56b0bcca6ad029e3170bd"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_10_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_10_sldl.zip",
+   "bytes": 521042,
+   "sha256": "e01297d03246fc5ae7fb7ea12bccdfe8a3500d4f4eb375cf2dfd66d918bce09f"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_11_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_11_sldu.zip",
+   "bytes": 129185,
+   "sha256": "c066b500d52c4a363e759629230edbbf47127ffaeceff9f562f447722f0032ef"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_12_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_12_sldu.zip",
+   "bytes": 1271861,
+   "sha256": "7b20b7da6281081c0a0a6978282475d4b7d0233aebe7a1e67cf634bf55441f5e"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_12_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_12_sldl.zip",
+   "bytes": 2249108,
+   "sha256": "69a676ea2e8a39693e22c17798c78472a29492ca16f3b18eaad3d218a4fa133c"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_13_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_13_sldu.zip",
+   "bytes": 3256203,
+   "sha256": "db927432f102d9ac9c5a48a39c25d2661c29c31d45f1f0958d3b9a5c116ee4a7"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_13_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_13_sldl.zip",
+   "bytes": 5656624,
+   "sha256": "bd3bfa5f7cd62741d2d74a69f07f052c92515624fe599fc19e747dbb951d3b07"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_15_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_15_sldu.zip",
+   "bytes": 332343,
+   "sha256": "cb773ce080280146119314354b08177c59a0bfcacc79dff2e8b9271cfd67f916"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_15_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_15_sldl.zip",
+   "bytes": 686159,
+   "sha256": "fba317220e89393ce7b356d9ffd29e8914c049eeda3fda13a2a36ab544094baf"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_16_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_16_sldu.zip",
+   "bytes": 1750226,
+   "sha256": "0e4451fa194ddfb649b95171caeb5b9bf2a09ecff1c72f6d02d78fa7d91a4910"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_16_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_16_sldl.zip",
+   "bytes": 1768795,
+   "sha256": "d480fd33492c81184d008c430568f38120c55c996ee2522e85351ee8388f80bb"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_17_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_17_sldu.zip",
+   "bytes": 2147511,
+   "sha256": "b03896cd19de74a1797740ec9c4b82080c4c8b361672bb236a242bad95bfb98d"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_17_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_17_sldl.zip",
+   "bytes": 2854996,
+   "sha256": "2301d2939fbc2d23b86b4546752b64595848bd4295a9293a6bc9f5a7bb208d17"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_18_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_18_sldu.zip",
+   "bytes": 1164288,
+   "sha256": "1156192340711425aaef59f3cd2a21fb4c609be47f766aaab377f0ad0d08f749"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_18_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_18_sldl.zip",
+   "bytes": 1662891,
+   "sha256": "69fdfc5dde25cfa8b6857b8bb6cf349d1d22ac40ec97a3bd2786c71bb0cf72c9"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_19_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_19_sldu.zip",
+   "bytes": 1208729,
+   "sha256": "799b62170afe884b4818f705fd8a51f2058eb4fe850e6c28602411ade9cb224c"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_19_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_19_sldl.zip",
+   "bytes": 1577733,
+   "sha256": "55b53ab40afea80376be2058f3db5f36a79c24b6e67e0da9550fea1c08835fe8"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_20_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_20_sldu.zip",
+   "bytes": 955328,
+   "sha256": "8cbb8c2fd619bc12a7958aa13ea05d1341d219ad84fec2285d62b9fc8478d42e"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_20_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_20_sldl.zip",
+   "bytes": 1531626,
+   "sha256": "59ffc30b707cc80fa7bf930510f335626049e628ea839fffcfc1f163aeb1b1c9"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_21_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_21_sldu.zip",
+   "bytes": 2217443,
+   "sha256": "e75a1f4287cb9443311c1effff018b6a6a3b42e076513fe88deee111a8252af5"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_21_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_21_sldl.zip",
+   "bytes": 3629458,
+   "sha256": "bd75bf6f1993a509b9a562e9b2d880b24a3da70cad90e4be3c6bf68c4dd9be34"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_22_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_22_sldu.zip",
+   "bytes": 2992888,
+   "sha256": "0d0f52cf5d4b746db72c596f9cb9df5e8640ee4552618822d4f1ba392f7a4e47"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_22_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_22_sldl.zip",
+   "bytes": 3278898,
+   "sha256": "a90763ed5e871754c8fb0e5099998152ad951255a85e7fbc856cfa9cb1709e62"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_23_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_23_sldu.zip",
+   "bytes": 1494094,
+   "sha256": "65a0130d949135642fc8feda455cd69ead72332350e0c44a6dc22563f7bc51c0"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_23_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_23_sldl.zip",
+   "bytes": 2499264,
+   "sha256": "1e1b7b1e36af40c6161e1e0ff0df61c5a12bcf94388fbc2bdfb169415e802f46"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_24_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_24_sldu.zip",
+   "bytes": 1672370,
+   "sha256": "ad6b294c3a1f019884d5aeeeb332cfd865857e56d6a6ad4c3ced2c5d630aaf66"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_24_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_24_sldl.zip",
+   "bytes": 2156859,
+   "sha256": "fe911e8b1b3119d7c60523d0b9000780c4ccc736d8b7988da015563394ea7c8f"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_25_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_25_sldu.zip",
+   "bytes": 838017,
+   "sha256": "4c6b3c1ff294b72c9cd566e3f14cb9e39b8d1c93508712d4e947b2f4bb3909da"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_25_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_25_sldl.zip",
+   "bytes": 1817074,
+   "sha256": "e2fd56b4285e0bcead59a8b83bbf3f22ba1f373f41ba598d65c7f64804ec9200"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_26_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_26_sldu.zip",
+   "bytes": 636377,
+   "sha256": "65ec92eae0b23c1e5eec3e342af436f83cb6009b09d32ede12c2b139f7006730"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_26_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_26_sldl.zip",
+   "bytes": 980453,
+   "sha256": "865e24d20177a557f2a6d5bb23addd432ccee3a2ea7014aefb568fb3a7740b68"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_27_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_27_sldu.zip",
+   "bytes": 1821510,
+   "sha256": "8d49de9c0116cfb74cf48a0a001653bf49c79c23454025294b157474cceeb5bb"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_27_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_27_sldl.zip",
+   "bytes": 2272094,
+   "sha256": "fbef0ca5025e3395e14e2951bfdf32b4cd6d96c024c35ca73078976655add746"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_28_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_28_sldu.zip",
+   "bytes": 2795793,
+   "sha256": "7cd909a0f414bff0c720a133bbfe89e641820c21d669de6f3fa79bfbcd83eed5"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_28_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_28_sldl.zip",
+   "bytes": 4340903,
+   "sha256": "f7cd2f34b2110df6d6e911e79556990514958ee88e35b9691abd8cff3a84922a"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_29_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_29_sldu.zip",
+   "bytes": 1410439,
+   "sha256": "ead1070449ecf3540090480f796a46d4bc2bdd40361a429ed2ab37ec921d8d24"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_29_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_29_sldl.zip",
+   "bytes": 3113222,
+   "sha256": "b76be601bdd16d2130617988a900cb9ca63d8f02f09b647f841fa443c580d98c"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_30_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_30_sldu.zip",
+   "bytes": 2783453,
+   "sha256": "86ec3786ab224a4d16497bccff93803bc4a8a9336dd0115fdf821408913924da"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_30_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_30_sldl.zip",
+   "bytes": 3469246,
+   "sha256": "9d70051b154116a093016ab8574a680b5fbcfe57cbcd68b688256a27cbbde28b"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_31_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_31_sldu.zip",
+   "bytes": 846939,
+   "sha256": "3acbbbde17d04b7c4ee1a7dc7db3e55de71c9afc469950a5faf0d87b46012ea0"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_32_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_32_sldu.zip",
+   "bytes": 601292,
+   "sha256": "ebcb7511d58045767bf25e22501be1563501f9b108b0543b7212c0290d603059"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_32_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_32_sldl.zip",
+   "bytes": 778510,
+   "sha256": "08b0c79afe2c2219e84ee8d05002316cac1fb9d9e6b6eb0b8e43659af4d479dd"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_33_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_33_sldu.zip",
+   "bytes": 545272,
+   "sha256": "3bc279ca60f11dc45a48baf63d4b825233b9f8bef79ea17ec5bd5555c84f668a"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_33_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_33_sldl.zip",
+   "bytes": 953894,
+   "sha256": "57dd011dec91efc9a0b4e5782d41425e0c0e516702f986a2adefa0179360a851"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_34_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_34_sldu.zip",
+   "bytes": 1790995,
+   "sha256": "94c3a8f491d74e7e462dc0a76dc1c5657c02fafc933f2423d1a698e1d4ccf4c3"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_34_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_34_sldl.zip",
+   "bytes": 1781437,
+   "sha256": "e515dc7f37af806421186bbdec4a026c2c2b10dc96f09c10896224c879539ed3"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_35_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_35_sldu.zip",
+   "bytes": 2316872,
+   "sha256": "20dc75069d2ead265887ef3f95809109fd377f0299b9397173e032e15f39d597"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_35_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_35_sldl.zip",
+   "bytes": 2703791,
+   "sha256": "c789d0ff97574eb7c358b2fe4327c81ab6ddbfe46c1f09dc156730812ca0d52a"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_36_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_36_sldu.zip",
+   "bytes": 1094694,
+   "sha256": "761fe09d2531f7084694e499443004ee90c0f945adb341b70e62d64ac8dec961"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_36_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_36_sldl.zip",
+   "bytes": 1811819,
+   "sha256": "00b6dcd9597000f5fc047659c9da2b7b3c4b157fefeb442ba568ecc018044596"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_37_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_37_sldu.zip",
+   "bytes": 3736252,
+   "sha256": "22576283a6ce30854cb498d779614b7375728fa7ab2def8577b495281dc6e00b"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_37_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_37_sldl.zip",
+   "bytes": 5203538,
+   "sha256": "9b3ba4840a2906e1750b67106367feb3faab9dc887ace91a860cbfcc03fa6408"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_38_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_38_sldu.zip",
+   "bytes": 1050033,
+   "sha256": "f3500cffc37d154baebc0d66a5ba677b71178a1b7d26a35361dccca580030ff5"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_38_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_38_sldl.zip",
+   "bytes": 1054380,
+   "sha256": "982460db814630e71348791d10b84940cf1a388cbec3bdfe2d3b4ba56099ad7f"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_39_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_39_sldu.zip",
+   "bytes": 1209146,
+   "sha256": "c8958abc65d9861380cbeb84f2055a3d53ddebba5d4929e3464c31f13f2b5fa0"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_39_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_39_sldl.zip",
+   "bytes": 2118888,
+   "sha256": "a7bd4f295b1a0ddddc054c092e7852846537ec7df3125d14ab86d41f039e7941"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_40_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_40_sldu.zip",
+   "bytes": 1432064,
+   "sha256": "b91688ced38f36900c204421893b7cc28ad06b5ece805360aec1734edb0a90b8"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_40_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_40_sldl.zip",
+   "bytes": 1965502,
+   "sha256": "a95face649434a62c145090c6fe8510c271fca7634c9b682cc48cc49798e368f"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_41_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_41_sldu.zip",
+   "bytes": 1569364,
+   "sha256": "bb581b349134c85649298f41fea09ef39d0a82deacd7efaccbf7313c6ccd7bfb"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_41_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_41_sldl.zip",
+   "bytes": 2149585,
+   "sha256": "9f6318d6de481074e242337cd4f031e8d3336c8864695509ec936cebd1991b02"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_42_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_42_sldu.zip",
+   "bytes": 1848607,
+   "sha256": "9b6c233e1a2e95960184c80d62646f46aee8505ed73bb6487aade813cf98d0a7"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_42_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_42_sldl.zip",
+   "bytes": 3847026,
+   "sha256": "ff809232e9cd5884e4930d1d8a9e8bf4d48193c12d1ad5508377fcd2097eee44"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_44_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_44_sldu.zip",
+   "bytes": 428179,
+   "sha256": "7f76e872541a5e4193b4782a55b34cd855525f9ea5b5fa28e195602220785e71"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_44_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_44_sldl.zip",
+   "bytes": 648181,
+   "sha256": "e0ba069797b794f871ad73789f84b344e385219f5b7136e4abc7803f1a4dece8"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_45_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_45_sldu.zip",
+   "bytes": 2864281,
+   "sha256": "a7386ce724ec30c0f35098abfaa1b139e19a6b24470cb61b350143d8b986900d"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_45_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_45_sldl.zip",
+   "bytes": 3943936,
+   "sha256": "157f8e6e8826d3a7a181a0edfd39518d1fc3198ca60e273cf7d51f4139ff7eb1"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_46_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_46_sldu.zip",
+   "bytes": 1325214,
+   "sha256": "39297b8063beceea417c0a4f895ac0509cd825fb11c106dd2ddcee3339866d1d"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_46_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_46_sldl.zip",
+   "bytes": 1355301,
+   "sha256": "eeccc61938081fd1eee8fbaaca68927810a3a5184c0769699fd19d46b4229dfd"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_47_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_47_sldu.zip",
+   "bytes": 2286633,
+   "sha256": "7eba6946de06f8847b18f0f950290f344a231e89dfd221d450e63f31a320abe1"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_47_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_47_sldl.zip",
+   "bytes": 4629407,
+   "sha256": "2530dc063e3c879b7929ba5401b8522f0cc2ae743d0b88e340124ba3b3e1b037"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_48_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_48_sldu.zip",
+   "bytes": 4059157,
+   "sha256": "68ac411beac26d762bbfe20189be0701f4336337f084116cd90cc1f45a98ff78"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_48_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_48_sldl.zip",
+   "bytes": 6388279,
+   "sha256": "fe7e1fbd12aa4cd484524d11e3016bbe49f6f068cd1295a338d1cb0ecd97efe2"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_49_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_49_sldu.zip",
+   "bytes": 1362373,
+   "sha256": "17035ddbae23ef78255b47806a59e38e18596f738355ca8f5acd9fe4320575a6"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_49_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_49_sldl.zip",
+   "bytes": 1773453,
+   "sha256": "7896605253f9e7432b80af5d7e9f1ee42f4e04e1a90aac61bc0e0c7ce7e603aa"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_50_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_50_sldu.zip",
+   "bytes": 320098,
+   "sha256": "bc8d2f6839c96dd9b5d7a2fda42d0d8c424fe413da640a0482c7f223ce5bac52"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_50_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_50_sldl.zip",
+   "bytes": 658534,
+   "sha256": "706cf9337799b4714e1136f3a4b103e5b2f8ae94e06dea640ca1bf09e30139f1"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_51_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_51_sldu.zip",
+   "bytes": 3200992,
+   "sha256": "9de0c65d65ddc793b41dbda27066b53e79fb3e443eb95b64956186e8f06ab726"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_51_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_51_sldl.zip",
+   "bytes": 5020152,
+   "sha256": "aed1b8ae9fb86f714e62cde2417aff67b56be79fc95760d737a6fe522c83ca4c"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_53_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_53_sldu.zip",
+   "bytes": 1889241,
+   "sha256": "f3be16e826fe16d6758478300a76c17ae80d80069ff377fc02a29e956fd337ba"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_53_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_53_sldl.zip",
+   "bytes": 1885988,
+   "sha256": "cf362d444093cb7c5761f81fe95f275c39facc3b054dfe9522a4e9a7ca0caa36"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_54_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_54_sldu.zip",
+   "bytes": 1460233,
+   "sha256": "17454c3c95d76b12b1c68766a31f75e0b630f8ebdb4b9367b067039767d03f25"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_54_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_54_sldl.zip",
+   "bytes": 3671299,
+   "sha256": "d98e7bee2116aac9bdcf056412e2b337e191b69bad33ca3f5dcbc576e63086fa"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_55_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_55_sldu.zip",
+   "bytes": 3075308,
+   "sha256": "3b2a0508dd82dcc6fca4c22f41506a01a5e6da53e6688ac7c5fd4923bf7d468d"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_55_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_55_sldl.zip",
+   "bytes": 3665232,
+   "sha256": "a24cf8d5b6908cb1707c00b5180037f8e449b22e3099415158577a9c91931171"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_56_sldu.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDU/tl_2026_56_sldu.zip",
+   "bytes": 1011880,
+   "sha256": "695334669a5488512dc14c7960e33dc582b29406f7b1baff7803fb072b203d71"
+  },
+  {
+   "source": "census_tiger_sld",
+   "file": "tl_2026_56_sldl.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/SLDL/tl_2026_56_sldl.zip",
+   "bytes": 1390286,
+   "sha256": "7731031c1dc7690fe217bf092bdcdb692b16a937632afe7c5c3b35c3bde32cc3"
+  },
+  {
+   "source": "census_sld_bef",
+   "file": "sldu26.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/rdo/mapping-files/2027/2026-state-legislative-bef/sldu26.zip",
+   "bytes": 46793479,
+   "sha256": "4cb669e71e05caa0ff340b4525300ad503994a15c85b63873e07ef0ebf6d1200"
+  },
+  {
+   "source": "census_sld_bef",
+   "file": "sldl26.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/rdo/mapping-files/2027/2026-state-legislative-bef/sldl26.zip",
+   "bytes": 44600009,
+   "sha256": "78691acb59cebe5c9e7851d1ba8702699140a291d0311b04c560b3d3771141e0"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "al2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Alabama/al2020.pl.zip",
+   "bytes": 23974872,
+   "sha256": "bd3fbbf22615b166869f9119aa12017b9a7b82baf0f22a9170e92a88a397cd77"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "ak2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Alaska/ak2020.pl.zip",
+   "bytes": 4741817,
+   "sha256": "c90837c12ab2f5fe99132c558705e8d0b5174afdf2a0d28b71927f535fe63487"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "az2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Arizona/az2020.pl.zip",
+   "bytes": 23082436,
+   "sha256": "56997e8b1b5175148fd3e1157ab57eee7c1722221cafebfd5d12fe2e687b2aff"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "ar2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Arkansas/ar2020.pl.zip",
+   "bytes": 20179961,
+   "sha256": "940ad2916676e443dfdab98c3e145fcf62ef9dcd9f10c763ccdb195f4d5f132e"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "ca2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/California/ca2020.pl.zip",
+   "bytes": 79627235,
+   "sha256": "e02c83c85a9a5d69ded4bf0d4c8ebe3f4bcd2d8e5911db765e9e42915ad1f753"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "co2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Colorado/co2020.pl.zip",
+   "bytes": 24215854,
+   "sha256": "fce76008aedd10681bf0e57fa366ca788d280264edfe91e7d80a9b33ae86ab2c"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "ct2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Connecticut/ct2020.pl.zip",
+   "bytes": 10254583,
+   "sha256": "c4a2d42a79c52de10ea9397cca43db59c2df38e6d6e66b4396a0de8bd3f66780"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "de2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Delaware/de2020.pl.zip",
+   "bytes": 3720859,
+   "sha256": "2d7743cc442574dc785c728e9637c5d4648bef518beef41b5f03756eb56ea78a"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "dc2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/District_of_Columbia/dc2020.pl.zip",
+   "bytes": 1366469,
+   "sha256": "21b5189f45ce260c4607c9579f4ad52d11920133af827b14b183121b48d40ce4"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "fl2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Florida/fl2020.pl.zip",
+   "bytes": 65962055,
+   "sha256": "fdcc98180f634b69c40ed1d71a63fe00fdda4cda3e35fbaa6382336501f4b0cf"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "ga2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Georgia/ga2020.pl.zip",
+   "bytes": 35831859,
+   "sha256": "26434588ceab435fa33a138ff999e4187c923a74732fcc488c3a0597b4adebcb"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "hi2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Hawaii/hi2020.pl.zip",
+   "bytes": 3817508,
+   "sha256": "b7e1ba6350c5d75267b688504052af001ad227763995f6bb26ccdd92fc45261f"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "id2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Idaho/id2020.pl.zip",
+   "bytes": 10025551,
+   "sha256": "89345b6d5d12ccdec8af4039b0a6f1f5ba4cd7ca86c8f73ad6250b5713e3df47"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "il2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Illinois/il2020.pl.zip",
+   "bytes": 64763317,
+   "sha256": "e73f82d6aea0b9b372e9f8572c6edbedfa72ae9fc2039da84faf0cdf0c478a32"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "in2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Indiana/in2020.pl.zip",
+   "bytes": 32611077,
+   "sha256": "5f4999237a9bf3b3337865494d0d62c0a1dc620cad7e48caebaa83811f95901a"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "ia2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Iowa/ia2020.pl.zip",
+   "bytes": 21713685,
+   "sha256": "c55e8276080b684431b8629269d4225c31080ea17257a737f9d99e3cf2ac6822"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "ks2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Kansas/ks2020.pl.zip",
+   "bytes": 23446925,
+   "sha256": "ac6b4ae5e2af4c8d639b46748d55927ee7821756f6073cc4f8238c1fb00498ee"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "ky2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Kentucky/ky2020.pl.zip",
+   "bytes": 22595797,
+   "sha256": "252a04b760e4da69665d5654108be2b63d55d294c1c0c608bfc7e7fcf2360ac4"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "la2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Louisiana/la2020.pl.zip",
+   "bytes": 23768295,
+   "sha256": "d8d9ea96195f2b848be70ef33dcb224d433d8d58025e11aaa0432c5211e5345c"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "me2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Maine/me2020.pl.zip",
+   "bytes": 6098405,
+   "sha256": "f9bb6fe4cf13bb28b44e4d6a8d5d3e5209f9249ebc402db7ea5c24f8a673ac07"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "md2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Maryland/md2020.pl.zip",
+   "bytes": 18262586,
+   "sha256": "9af1e1f0185b6219a9432132ef78e47c2d74c474948d2ed6004c7061412393f3"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "ma2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Massachusetts/ma2020.pl.zip",
+   "bytes": 21002060,
+   "sha256": "9857362fbc1162d3943685134a77a91542a70eb667f3477559d07fd0a81e4889"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "mi2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Michigan/mi2020.pl.zip",
+   "bytes": 39966651,
+   "sha256": "971bd53abeb1d905bb9b09bfe4dc1afe8514a916f24d285b289e0f66ec5cfb62"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "mn2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Minnesota/mn2020.pl.zip",
+   "bytes": 29625918,
+   "sha256": "7d30974597e73893d25ffef0975c8e673afcc1166f9919d5ff2a466a2e0e188f"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "ms2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Mississippi/ms2020.pl.zip",
+   "bytes": 16282867,
+   "sha256": "cb64e3465cee9623dc574605f4dfcada33eaea6833062d31f769811fd20a5f26"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "mo2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Missouri/mo2020.pl.zip",
+   "bytes": 35967209,
+   "sha256": "900d8a3bcc59e2cc3c174730e2a8704bd653af1fc043c9fbd73196e1c0d7fba5"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "mt2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Montana/mt2020.pl.zip",
+   "bytes": 9835205,
+   "sha256": "e01288ce3ae37ae732eb61d40268c6ac3ec8f9772c8609c6e9ca538bdd0bc130"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "ne2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Nebraska/ne2020.pl.zip",
+   "bytes": 13595569,
+   "sha256": "29298d68a5905cf9cb14cd64e35750d14727a330c5940ccf5238a8ae6e110300"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "nv2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Nevada/nv2020.pl.zip",
+   "bytes": 11597053,
+   "sha256": "ac7e792e0a1d6248ff1700159f4ec6a3a7b3330ebe10899bb4f47ab97c19952d"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "nh2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/New_Hampshire/nh2020.pl.zip",
+   "bytes": 4807476,
+   "sha256": "31852c0cfa871ea81f933bb1df904f0d45997097e38ade83db87ba58255d4468"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "nj2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/New_Jersey/nj2020.pl.zip",
+   "bytes": 34066393,
+   "sha256": "caf0da4a9e9d46ced3f8020a7a2bf5240cd8805ed0679716f0cb2b8fcc65e811"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "nm2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/New_Mexico/nm2020.pl.zip",
+   "bytes": 15295141,
+   "sha256": "77133ba4bb2fb2c28d39993bb4cff5f1c42823c9d13b75e51e8ecf986354c259"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "ny2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/New_York/ny2020.pl.zip",
+   "bytes": 72608321,
+   "sha256": "9d046014bee6b61afa808c5dfe841a6d036c77bff70197472fbdd291a40b8ce2"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "nc2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/North_Carolina/nc2020.pl.zip",
+   "bytes": 37553822,
+   "sha256": "04f2f250dad877d237d94f553f9cb2209594c2a021d15f9fdeedd4404db538db"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "nd2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/North_Dakota/nd2020.pl.zip",
+   "bytes": 8780598,
+   "sha256": "a37d18e05a73b311a8fd7ade36dd5b17cac16ff125318c9ec6d2edd7f6968b71"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "oh2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Ohio/oh2020.pl.zip",
+   "bytes": 51648259,
+   "sha256": "ceef338247ad2dccc267885f2879e167ab6730c7a332d3ceb5aef9d6e2338aa0"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "ok2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Oklahoma/ok2020.pl.zip",
+   "bytes": 24870369,
+   "sha256": "e95c99e6385f4ed3a5ea67962444a53ad7a731f26d1dd88df2efde504f101dff"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "or2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Oregon/or2020.pl.zip",
+   "bytes": 14707780,
+   "sha256": "f8e7fa8c331446850b1bf545e6c4aa63733373f582b11edd6b3cf31016bc4509"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "pa2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Pennsylvania/pa2020.pl.zip",
+   "bytes": 57240396,
+   "sha256": "2d33a7dab29c8dd5692bbde203d253e06eebbc44fcbaa96b1caa958d454026ae"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "ri2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Rhode_Island/ri2020.pl.zip",
+   "bytes": 4269011,
+   "sha256": "a2a6de20d0bac0dfe91aef66d3c2dde0eb768863884fbc45d4f3df5c49f5dcd0"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "sc2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/South_Carolina/sc2020.pl.zip",
+   "bytes": 22200586,
+   "sha256": "e8996f6873405d6c048c42e8878231fc7f152564295498ff586a041648a46bb5"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "sd2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/South_Dakota/sd2020.pl.zip",
+   "bytes": 8729143,
+   "sha256": "30d4edc3ccc86ad76a2a388c763ecdaebe23f43a5dcb92658587c04ca5cfa1a5"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "tn2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Tennessee/tn2020.pl.zip",
+   "bytes": 25279315,
+   "sha256": "89f843dbc717409169fef44df2682548c308c06c0d825451bf2e78340234daf2"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "tx2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Texas/tx2020.pl.zip",
+   "bytes": 99593751,
+   "sha256": "6fee8ca5759eb4942db25a59b8cbd3439ad4188279fccff87dac70a89ceca6ff"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "ut2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Utah/ut2020.pl.zip",
+   "bytes": 13713435,
+   "sha256": "4e6de13cd7b5307bfdd327446dd7107e2fdb790903f59186bb8285881531d0f0"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "vt2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Vermont/vt2020.pl.zip",
+   "bytes": 3474558,
+   "sha256": "6a18a3364dff5e0432b25f4b4972eaf22ac0699ea0273430509a9b6a763638e9"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "va2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Virginia/va2020.pl.zip",
+   "bytes": 28074582,
+   "sha256": "e33c7c1ac0aa84b5fe5ba20188d2e562c5c96b1c02f59e766e18d037b23df9e8"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "wa2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Washington/wa2020.pl.zip",
+   "bytes": 36824364,
+   "sha256": "dde77f2db632a4af274a968c39a7ab58fac6cfd90718e4a72ec239b84980db5b"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "wv2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/West_Virginia/wv2020.pl.zip",
+   "bytes": 9611980,
+   "sha256": "8356c49f300e9c18658de56c06e551f5e8cb591c395fc3d1748077d46322889b"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "wi2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Wisconsin/wi2020.pl.zip",
+   "bytes": 34725175,
+   "sha256": "e70f80ef4a803cdeb1e1767fc42e13f7d01ce9f98566c82ca4c2379aa9809f7f"
+  },
+  {
+   "source": "census_pl_blocks",
+   "file": "wy2020.pl.zip",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Wyoming/wy2020.pl.zip",
+   "bytes": 5554716,
+   "sha256": "98dd7d035942fea2758e0fcabe71efa0588a7ec7c9c33110bcde493fe8e8b942"
+  }
+ ],
+ "outputs": [
+  {
+   "file": "sld_districts.parquet",
+   "rows": 6793,
+   "sha256": "4a7fd154af2550cf3ac37b7ae5099525b15eac03d837ad11217f3717f0db7ea6"
+  },
+  {
+   "file": "sld_block_assignment.parquet",
+   "rows": 8132968,
+   "sha256": "385bc50b0186b7d241eed43d90f23eed990b1f8889081ee6ac203ccec0fee571"
+  },
+  {
+   "file": "sld_crosswalk.parquet",
+   "rows": 295008,
+   "sha256": "72c26a8cc34a2238243087c0ca27043f9ae950070b6c148aa06c30728617d65b"
+  },
+  {
+   "file": "state_totals.parquet",
+   "rows": 51,
+   "sha256": "2ef7f40760b4f550ff77963e20679cf7ae171be41bed480d863236e73414031c"
+  }
+ ]
+}

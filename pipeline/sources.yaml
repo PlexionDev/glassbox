@@ -1066,3 +1066,77 @@ sources:
     limitations: >-
       2010 counts and 2010 county codes; counties created later (e.g. some Alaska boroughs) are missing, and the refit
       back-test refuses rather than guessing their type.
+
+  # --- State legislative districts (Phase 4, districts/). `districts_only`: fetched by `python -m districts.build`
+  # (`make districts`), not by `make data`; outputs go to data/processed/districts/ with their own manifest.
+  - id: census_tiger_sld
+    name: TIGER/Line Shapefiles — State Legislative Districts, upper (SLDU) and lower (SLDL) chambers
+    publisher: U.S. Census Bureau
+    builder: districts.build
+    districts_only: true
+    url: https://www2.census.gov/geo/tiger/TIGER2026/
+    files: "SLDU/tl_{vintage}_{st}_sldu.zip and SLDL/tl_{vintage}_{st}_sldl.zip for every state and DC (no SLDL for Nebraska or DC)"
+    fetch:
+      vintage: 2026
+      timeout_s: 300
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "TIGER/Line 2026 (legislative session year 2026 district plans)"
+    access_date: 2026-10-16
+    access_method: http_download
+    cleaning: >-
+      Read with pyshp; rings grouped into polygons (outer rings clockwise, holes assigned to the outer ring that
+      contains them) and written as WKB in NAD83 longitude/latitude. District code "ZZZ" (water or area not assigned
+      to any district) is kept and marked is_unassigned, and excluded from district counts and seat totals.
+    limitations: >-
+      Boundaries are the plans in force for the 2026 session year as reported to the Census Bureau; a plan redrawn
+      after the vintage closed is not reflected. New Hampshire floterial House districts overlap the base districts
+      and are not separate polygons (see districts/seats.yaml).
+
+  - id: census_sld_bef
+    name: Census Redistricting Data Office — 2026 State Legislative District Block Equivalency Files
+    publisher: U.S. Census Bureau
+    builder: districts.build
+    districts_only: true
+    url: https://www2.census.gov/programs-surveys/decennial/rdo/mapping-files/2027/2026-state-legislative-bef/
+    files: "sldu26.zip; sldl26.zip (national 2020-block to district files)"
+    fetch:
+      timeout_s: 600
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "2026 SLD block equivalency files (files dated 2026-08-24 to 2026-08-27), 2020 tabulation blocks"
+    access_date: 2026-10-16
+    access_method: http_download
+    cleaning: >-
+      National files only (the per-state files in the same zips are identical copies, checked at build time). One
+      district per 2020 block; blocks missing from the file are assigned by their internal point in the TIGER polygon.
+    limitations: >-
+      Where a state's plan split a 2020 block between districts, the file assigns the whole block to one district
+      (the Census Bureau's block-split lists in the same folder name those blocks), so the block's people are counted
+      in one district only.
+
+  - id: census_pl_blocks
+    name: Census 2020 Redistricting Data (PL 94-171) — total population by block
+    publisher: U.S. Census Bureau
+    builder: districts.build
+    districts_only: true
+    url: https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/
+    files: "{State}/{st}2020.pl.zip for every state and DC"
+    fetch:
+      timeout_s: 900
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "2020 Census Redistricting Data (PL 94-171), table P1 cell 1 (total population), summary level 750"
+    access_date: 2026-10-16
+    access_method: http_download
+    cleaning: >-
+      Block records (summary level 750) from the pipe-delimited geographic header give the block GEOID, county,
+      tract, place and internal point; P1_001N is the first table cell of segment 1, joined on LOGRECNO. The block
+      totals are checked against the state total (summary level 040).
+    limitations: >-
+      2020 counts; total population is held invariant at state level only, and block counts carry the Census
+      Bureau's disclosure-avoidance noise, so small-area shares are approximate. Place code 99999 means outside any
+      incorporated place or census-designated place.
