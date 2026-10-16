@@ -37,7 +37,7 @@ import { asyncBufferFromFile, parquetReadObjects } from "hyparquet";
 import { parse as parseYaml } from "yaml";
 import {
   alignCounties, centredSorted, clusterBootstrapCI, clusteredMean, countyTypeLookup, estimatePersistence, intervalScoreLog, logError,
-  naiveScale, param, pinballLog, runBaseline, sortedQuantile, verdict, type AssumptionFile, type PermitRecord,
+  naiveScale, param, pinballLog, range, runBaseline, sortedQuantile, verdict, type AssumptionFile, type PermitRecord,
 } from "../model/index.ts";
 
 const { values } = parseArgs({ options: {
@@ -190,6 +190,7 @@ async function main(): Promise<void> {
   const rows: Row[] = [];
   const stateRows: { origin: number; state: string; actual: number; model: number; p10: number; p90: number; pt: Record<F, number> }[] = [];
   const skippedStates: Record<number, string[]> = {};
+  const statewidePartial: Record<number, string[]> = {};
   for (const origin of ORIGINS) {
     const pool = poolFor(origin);
     const wByF = pool ? Object.fromEntries(FORECASTERS.map((f) => [f, widths(pool, f)])) as Record<F, Map<string, Float64Array>> : undefined;
@@ -208,7 +209,8 @@ async function main(): Promise<void> {
         shockCapLog: v("shock_cap_log"), shockScale: values["shock-scale"] ? Number(values["shock-scale"]) : 1, rangeErrors, rangeIndependence: independence,
         persistence: hw > 0 ? { value: rho, distribution: { type: "uniform", min: Math.max(0, rho - hw), max: Math.min(1, rho + hw) } } : { value: rho, distribution: { type: "fixed" } },
         draws: DRAWS, seed: v("seed"),
-      });
+      }, { keepCountyDraws: true });
+      const scored: number[] = [];
       const ssum = Object.fromEntries(FORECASTERS.map((f) => [f, 0])) as Record<F, number>;
       let sa = 0;
       for (const [i, c] of res.counties.entries()) {
@@ -235,10 +237,17 @@ async function main(): Promise<void> {
         const act = fut.reduce((a, b) => a + b, 0);
         rows.push({ origin, geoid: c.geoid, state: st, type: t, actual: act, scale: naiveScale(win), pt, lo, hi, yearsActual: fut, yearsModel: c.byYear.map((y) => y.p50) });
         sa += act;
+        scored.push(i);
         for (const f of FORECASTERS) if (f !== "model") ssum[f] += pt[f];
       }
-      ssum.model = res.state.total.p50;
-      stateRows.push({ origin, state: st, actual: sa, model: res.state.total.p50, p10: res.state.total.p10, p90: res.state.total.p90, pt: ssum });
+      // Statewide: the model's draws summed over the same counties as the actual total (those with all five actual years),
+      // so a county without outcomes (not reporting, restated or sealed) drops out of both sides.
+      const sd = new Float64Array(DRAWS);
+      for (const i of scored) { const td = res.countyTotalDraws![i]!; for (let k = 0; k < DRAWS; k++) sd[k]! += td[k]!; }
+      const sr = range(sd);
+      if (scored.length < res.counties.length) (statewidePartial[origin] ??= []).push(`${st} (${scored.length}/${res.counties.length})`);
+      ssum.model = sr.p50;
+      if (scored.length) stateRows.push({ origin, state: st, actual: sa, model: sr.p50, p10: sr.p10, p90: sr.p90, pt: ssum });
     }
   }
 
@@ -319,7 +328,7 @@ async function main(): Promise<void> {
     start_level: values["start-level"] ?? "yaml", damping: values.damping ?? "yaml", shock_scale: values["shock-scale"] ?? 1, origins: ORIGINS,
     calibration, ...(calibration ? { independence, pools } : {}),
     early_permits: early, sealed_excluded: values["exclude-sealed"] ? { county_years_dropped: sealedDropped, rules: SEALED.map((s) => `${s.why}: ${s.prefix}* from ${s.from}`) } : null,
-    states_skipped_without_full_fit_window: skippedStates, bootstrap_reps: REPS,
+    states_skipped_without_full_fit_window: skippedStates, statewide_states_summed_over_counties_with_outcomes: statewidePartial, bootstrap_reps: REPS,
   };
   // Rows one per line (the file stays small enough to commit as a calibration input).
   const head = JSON.stringify({ settings, ...out }, null, 1);
