@@ -31,7 +31,7 @@ const county = (over: Partial<CountyContext> = {}): CountyContext => ({
 });
 // California calibration rows (D-057): 3 ADUs per 1,000 single-family homes a year, in a place like the test county.
 const RATE = 3 / 1000;
-const calibration = (["rural", "suburban", "urban"] as const).map((t) => ({ densityClass: t, permits: RATE * 100000, sfDetached: 100000, medianGrossRent: 2000, costScaler: 1, treasury10y: 0.043 }));
+const calibration = (["rural", "suburban", "urban"] as const).map((t) => ({ densityClass: t, permits: RATE * 100000, sfDetached: 100000, medianGrossRent: 2000, medianValue: 250000, costScaler: 1, treasury10y: 0.043 }));
 const adu = (counties: CountyContext[]) => runAduBenchmark({ counties, reference: ref, treasury10y: 0.043, years, draws: D, params, minSqft: 600, calibration });
 
 test("ADU: a county identical to its California calibration places builds at their rate (after ramp and substitution)", () => {
@@ -181,8 +181,8 @@ test("Fee companion (D-054): per-county fees equal to the single figure give the
 
 test("ADU uptake by county type (D-057): each type uses its own California level", () => {
   const cal = [
-    { densityClass: "rural" as const, permits: 50, sfDetached: 100000, medianGrossRent: 2000, costScaler: 1, treasury10y: 0.043 },
-    { densityClass: "urban" as const, permits: 500, sfDetached: 100000, medianGrossRent: 2000, costScaler: 1, treasury10y: 0.043 },
+    { densityClass: "rural" as const, permits: 50, sfDetached: 100000, medianGrossRent: 2000, medianValue: 250000, costScaler: 1, treasury10y: 0.043 },
+    { densityClass: "urban" as const, permits: 500, sfDetached: 100000, medianGrossRent: 2000, medianValue: 250000, costScaler: 1, treasury10y: 0.043 },
   ];
   const run = (t: "rural" | "urban") => runAduBenchmark({ counties: [county({ medianGrossRent: 2000, densityClass: t })], reference: ref, treasury10y: 0.043, years, draws: D, params, minSqft: 600, calibration: cal });
   assert.ok(run("urban").state.total.p50 > 5 * run("rural").state.total.p50);
@@ -194,4 +194,12 @@ test("ADU transfer factor (D-051): applies only outside California and lowers up
   const run = (outside: boolean) => runAduBenchmark({ counties: c, reference: ref, treasury10y: 0.043, years, draws: D, params, minSqft: 600, calibration, outsideCalibrationState: outside });
   const inCa = run(false).state.total.p50, outside = run(true).state.total.p50;
   assert.ok(outside < inCa && outside > 0.25 * inCa, `${outside} vs ${inCa}`);
+});
+
+test("ADU uptake scales with home value (E-011): pricier counties build more, equal values change nothing", () => {
+  const run = (value: number) => adu([county({ medianGrossRent: 2000, densityClass: "suburban", medianValue: value })]).state.total.p50;
+  const same = run(250000), dear = run(500000), cheap = run(125000);
+  assert.ok(dear > same && same > cheap, `${cheap} < ${same} < ${dear}`);
+  const beta = params.get("adu_uptake_home_value_elasticity")!;
+  assert.ok(dear / same > 2 ** Math.min(...beta) * 0.7); // roughly 2^β, damped only by the uptake cap and ramp
 });

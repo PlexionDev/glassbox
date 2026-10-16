@@ -175,27 +175,27 @@
   }
  ],
  "hide_one_county": {
-  "method": "refit σ and the per-type levels without the county, estimate its 2022–2023 ADU permits; error = log((actual + 0.5) / (estimated + 0.5)) (D-057)",
-  "method_tested": "σ from the single-level fit without the county; uptake level per county type (rural / suburban / urban) without the county — the method the ADU scenario uses",
-  "typical_abs_log_error": 0.864,
+  "method": "refit σ, the per-type levels and the home-value β without the county, estimate its 2022–2023 ADU permits; error = log((actual + 0.5) / (estimated + 0.5)) (D-057, E-015)",
+  "method_tested": "σ from the single-level fit without the county; uptake level per county type (rural / suburban / urban) × (home value)^β, both without the county — the method the ADU scenario uses (β drawn from its range there)",
+  "typical_abs_log_error": 0.645,
   "by_class": {
    "urban": {
     "n": 3,
-    "median_log_error": 0.573,
-    "typical_abs": 0.767
+    "median_log_error": -0.029,
+    "typical_abs": 1.32
    },
    "rural": {
     "n": 22,
-    "median_log_error": -0.959,
-    "typical_abs": 1.117
+    "median_log_error": -0.631,
+    "typical_abs": 0.786
    },
    "suburban": {
     "n": 9,
-    "median_log_error": -0.464,
-    "typical_abs": 0.591
+    "median_log_error": -0.251,
+    "typical_abs": 0.302
    }
   },
-  "p90_abs_log_error": 1.971,
+  "p90_abs_log_error": 1.422,
   "sigma_range_without_one": [
    0.41,
    1.2
@@ -206,15 +206,17 @@
     "class": "urban",
     "sigma_without": 0.55,
     "actual": 1858,
-    "estimated": 4766,
-    "log_error": -0.942,
+    "estimated": 7702,
+    "log_error": -1.422,
     "stages": {
      "exposure_sf_detached": 324941,
      "p_pencil": 0.6264,
-     "uptake_level": 0.01171,
+     "uptake_level": 0.01892,
+     "beta_without": 1.9,
      "years": 2,
      "rent": 2357,
-     "cost_scaler": 1.051
+     "cost_scaler": 1.051,
+     "home_value": 1090100
     }
    },
    {
@@ -222,15 +224,17 @@
     "class": "rural",
     "sigma_without": 0.57,
     "actual": 17,
-    "estimated": 70,
-    "log_error": -1.389,
+    "estimated": 58,
+    "log_error": -1.202,
     "stages": {
      "exposure_sf_detached": 15920,
      "p_pencil": 0.3992,
-     "uptake_level": 0.00548,
+     "uptake_level": 0.00454,
+     "beta_without": 1.2,
      "years": 2,
      "rent": 1421,
-     "cost_scaler": 0.878
+     "cost_scaler": 0.878,
+     "home_value": 449800
     }
    },
    {
@@ -238,15 +242,17 @@
     "class": "rural",
     "sigma_without": 0.57,
     "actual": 139,
-    "estimated": 347,
-    "log_error": -0.913,
+    "estimated": 262,
+    "log_error": -0.631,
     "stages": {
      "exposure_sf_detached": 56145,
      "p_pencil": 0.5341,
-     "uptake_level": 0.00579,
+     "uptake_level": 0.00436,
+     "beta_without": 1.2,
      "years": 2,
      "rent": 1414,
-     "cost_scaler": 0.718
+     "cost_scaler": 0.718,
+     "home_value": 424700
     }
    },
    {
@@ -254,15 +260,17 @@
     "class": "rural",
     "sigma_without": 0.58,
     "actual": 22,
-    "estimated": 71,
-    "log_error": -1.155,
+    "estimated": 60,
+    "log_error": -0.988,
     "stages": {
      "exposure_sf_detached": 23999,
      "p_pencil": 0.2715,
-     "uptake_level": 0.00544,
+     "uptake_level": 0.0046,
+     "beta_without": 1.2,
      "years": 2,
      "rent": 1625,
-     "cost_scaler": 1.237
+     "cost_scaler": 1.237,
+     "home_value": 457200
     }
    },
    {
@@ -270,15 +278,17 @@
     "class": "rural",
     "sigma_without": 0.57,
     "actual": 4,
-    "estimated": 13,
-    "log_error": -1.117,
+    "estimated": 9,
+    "log_error": -0.786,
     "stages": {
      "exposure_sf_detached": 6602,
      "p_pencil": 0.186,
-     "uptake_level": 0.0054,
+     "uptake_level": 0.00382,
+     "beta_without": 1.2,
      "years": 2,
      "rent": 1157,
-     "cost_scaler": 1.031
+     "cost_scaler": 1.031,
+     "home_value": 393400
     }
    },
    {
@@ -286,15 +296,17 @@
     "class": "suburban",
     "sigma_without": 0.52,
     "actual": 1039,
-    "estimated": 1786,
-    "log_error": -0.542,
+    "estimated": 2269,
+    "log_error": -0.781,
     "stages": {
      "exposure_sf_detached": 289697,
      "p_pencil": 0.6663,
-     "uptake_level": 0.00463,
+     "uptake_level": 0.00588,
+     "beta_without": 1.3,
      "years": 2,
      "rent": 2375,
-     "cost_scaler": 1.011
+     "cost_scaler": 1.011,
+     "home_value": 866800
     }
    },
    {
@@ -302,15 +314,17 @@
     "class": "rural",
     "sigma_without": 0.57,
     "actual": 27,
-    "estimated": 16,
-    "log_error": 0.536,
+    "estimated": 9,
+    "log_error": 1.03,
     "stages": {
      "exposure_sf_detached": 6759,
      "p_pencil": 0.2154,
-     "uptake_level": 0.00536,
+     "uptake_level": 0.0032,
+     "beta_without": 1.2,
      "years": 2,
      "rent": 1233,
-     "cost_scaler": 1.035
+     "cost_scaler": 1.035,
+     "home_value": 342000
     }
    },
    {
@@ -318,15 +332,17 @@
     "class": "rural",
     "sigma_without": 0.58,
     "actual": 163,
-    "estimated": 166,
-    "log_error": -0.019,
+    "estimated": 232,
+    "log_error": -0.354,
     "stages": {
      "exposure_sf_detached": 76253,
      "p_pencil": 0.2036,
-     "uptake_level": 0.00535,
+     "uptake_level": 0.00749,
+     "beta_without": 1.2,
      "years": 2,
      "rent": 1715,
-     "cost_scaler": 1.486
+     "cost_scaler": 1.486,
+     "home_value": 679900
     }
    },
    {
@@ -334,15 +350,17 @@
     "class": "rural",
     "sigma_without": 0.57,
     "actual": 147,
-    "estimated": 261,
-    "log_error": -0.574,
+    "estimated": 212,
+    "log_error": -0.365,
     "stages": {
      "exposure_sf_detached": 43400,
      "p_pencil": 0.5375,
-     "uptake_level": 0.0056,
+     "uptake_level": 0.00455,
+     "beta_without": 1.2,
      "years": 2,
      "rent": 1287,
-     "cost_scaler": 0.65
+     "cost_scaler": 0.65,
+     "home_value": 446900
     }
    },
    {
@@ -350,15 +368,17 @@
     "class": "rural",
     "sigma_without": 0.59,
     "actual": 14,
-    "estimated": 96,
-    "log_error": -1.895,
+    "estimated": 53,
+    "log_error": -1.308,
     "stages": {
      "exposure_sf_detached": 33460,
      "p_pencil": 0.262,
-     "uptake_level": 0.00547,
+     "uptake_level": 0.00303,
+     "beta_without": 1.2,
      "years": 2,
      "rent": 1331,
-     "cost_scaler": 1.037
+     "cost_scaler": 1.037,
+     "home_value": 324300
     }
    },
    {
@@ -366,15 +386,17 @@
     "class": "rural",
     "sigma_without": 0.57,
     "actual": 3,
-    "estimated": 8,
-    "log_error": -0.864,
+    "estimated": 3,
+    "log_error": -0.119,
     "stages": {
      "exposure_sf_detached": 9115,
      "p_pencil": 0.159,
-     "uptake_level": 0.00539,
+     "uptake_level": 0.00238,
+     "beta_without": 1.2,
      "years": 1,
      "rent": 1000,
-     "cost_scaler": 0.875
+     "cost_scaler": 0.875,
+     "home_value": 265300
     }
    },
    {
@@ -382,15 +404,17 @@
     "class": "urban",
     "sigma_without": 1.2,
     "actual": 24182,
-    "estimated": 11234,
-    "log_error": 0.767,
+    "estimated": 6458,
+    "log_error": 1.32,
     "stages": {
      "exposure_sf_detached": 1726695,
      "p_pencil": 0.548,
-     "uptake_level": 0.00594,
+     "uptake_level": 0.00341,
+     "beta_without": 1.8,
      "years": 2,
      "rent": 1954,
-     "cost_scaler": 0.902
+     "cost_scaler": 0.902,
+     "home_value": 834200
     }
    },
    {
@@ -398,15 +422,17 @@
     "class": "rural",
     "sigma_without": 0.57,
     "actual": 13,
-    "estimated": 52,
-    "log_error": -1.36,
+    "estimated": 36,
+    "log_error": -0.997,
     "stages": {
      "exposure_sf_detached": 7393,
      "p_pencil": 0.6458,
-     "uptake_level": 0.00545,
+     "uptake_level": 0.00378,
+     "beta_without": 1.2,
      "years": 2,
      "rent": 1305,
-     "cost_scaler": 0.562
+     "cost_scaler": 0.562,
+     "home_value": 387900
     }
    },
    {
@@ -414,15 +440,17 @@
     "class": "rural",
     "sigma_without": 0.57,
     "actual": 8,
-    "estimated": 26,
-    "log_error": -1.146,
+    "estimated": 33,
+    "log_error": -1.383,
     "stages": {
      "exposure_sf_detached": 6436,
      "p_pencil": 0.3766,
-     "uptake_level": 0.00541,
+     "uptake_level": 0.00689,
+     "beta_without": 1.2,
      "years": 2,
      "rent": 1629,
-     "cost_scaler": 1.041
+     "cost_scaler": 1.041,
+     "home_value": 639400
     }
    },
    {
@@ -430,15 +458,17 @@
     "class": "rural",
     "sigma_without": 0.57,
     "actual": 188,
-    "estimated": 133,
-    "log_error": 0.344,
+    "estimated": 256,
+    "log_error": -0.306,
     "stages": {
      "exposure_sf_detached": 37404,
      "p_pencil": 0.3378,
-     "uptake_level": 0.00527,
+     "uptake_level": 0.01011,
+     "beta_without": 1.2,
      "years": 2,
      "rent": 2237,
-     "cost_scaler": 1.518
+     "cost_scaler": 1.518,
+     "home_value": 869500
     }
    },
    {
@@ -446,15 +476,17 @@
     "class": "rural",
     "sigma_without": 0.57,
     "actual": 93,
-    "estimated": 91,
-    "log_error": 0.024,
+    "estimated": 112,
+    "log_error": -0.187,
     "stages": {
      "exposure_sf_detached": 44345,
      "p_pencil": 0.1904,
-     "uptake_level": 0.00537,
+     "uptake_level": 0.00665,
+     "beta_without": 1.2,
      "years": 2,
      "rent": 1677,
-     "cost_scaler": 1.481
+     "cost_scaler": 1.481,
+     "home_value": 621800
     }
    },
    {
@@ -462,15 +494,17 @@
     "class": "suburban",
     "sigma_without": 0.58,
     "actual": 330,
-    "estimated": 603,
-    "log_error": -0.602,
+    "estimated": 550,
+    "log_error": -0.51,
     "stages": {
      "exposure_sf_detached": 140465,
      "p_pencil": 0.479,
-     "uptake_level": 0.00448,
+     "uptake_level": 0.00408,
+     "beta_without": 1.2,
      "years": 2,
      "rent": 2069,
-     "cost_scaler": 1.138
+     "cost_scaler": 1.138,
+     "home_value": 688100
     }
    },
    {
@@ -478,15 +512,17 @@
     "class": "rural",
     "sigma_without": 0.57,
     "actual": 6,
-    "estimated": 81,
-    "log_error": -2.528,
+    "estimated": 51,
+    "log_error": -2.07,
     "stages": {
      "exposure_sf_detached": 12473,
      "p_pencil": 0.5871,
-     "uptake_level": 0.00553,
+     "uptake_level": 0.00348,
+     "beta_without": 1.2,
      "years": 2,
      "rent": 1194,
-     "cost_scaler": 0.561
+     "cost_scaler": 0.561,
+     "home_value": 360200
     }
    },
    {
@@ -494,15 +530,17 @@
     "class": "suburban",
     "sigma_without": 0.56,
     "actual": 1589,
-    "estimated": 3164,
-    "log_error": -0.688,
+    "estimated": 2149,
+    "log_error": -0.302,
     "stages": {
      "exposure_sf_detached": 595953,
      "p_pencil": 0.5362,
-     "uptake_level": 0.00495,
+     "uptake_level": 0.00336,
+     "beta_without": 1.1,
      "years": 2,
      "rent": 1901,
-     "cost_scaler": 0.963
+     "cost_scaler": 0.963,
+     "home_value": 557300
     }
    },
    {
@@ -510,15 +548,17 @@
     "class": "suburban",
     "sigma_without": 0.61,
     "actual": 931,
-    "estimated": 1681,
-    "log_error": -0.591,
+    "estimated": 1082,
+    "log_error": -0.15,
     "stages": {
      "exposure_sf_detached": 388742,
      "p_pencil": 0.4633,
-     "uptake_level": 0.00467,
+     "uptake_level": 0.003,
+     "beta_without": 1.2,
      "years": 2,
      "rent": 1790,
-     "cost_scaler": 1.011
+     "cost_scaler": 1.011,
+     "home_value": 534200
     }
    },
    {
@@ -526,15 +566,17 @@
     "class": "rural",
     "sigma_without": 0.57,
     "actual": 80,
-    "estimated": 91,
-    "log_error": -0.128,
+    "estimated": 153,
+    "log_error": -0.645,
     "stages": {
      "exposure_sf_detached": 17086,
      "p_pencil": 0.4933,
-     "uptake_level": 0.0054,
+     "uptake_level": 0.00908,
+     "beta_without": 1.2,
      "years": 2,
      "rent": 1992,
-     "cost_scaler": 1.073
+     "cost_scaler": 1.073,
+     "home_value": 793400
     }
    },
    {
@@ -542,15 +584,17 @@
     "class": "suburban",
     "sigma_without": 0.54,
     "actual": 5412,
-    "estimated": 2730,
-    "log_error": 0.684,
+    "estimated": 3470,
+    "log_error": 0.445,
     "stages": {
      "exposure_sf_detached": 625841,
      "p_pencil": 0.6459,
-     "uptake_level": 0.00338,
+     "uptake_level": 0.00429,
+     "beta_without": 1.1,
      "years": 2,
      "rent": 2246,
-     "cost_scaler": 0.977
+     "cost_scaler": 0.977,
+     "home_value": 854700
     }
    },
    {
@@ -558,15 +602,17 @@
     "class": "urban",
     "sigma_without": 0.51,
     "actual": 632,
-    "estimated": 356,
-    "log_error": 0.573,
+    "estimated": 650,
+    "log_error": -0.029,
     "stages": {
      "exposure_sf_detached": 74473,
      "p_pencil": 0.2317,
-     "uptake_level": 0.01032,
+     "uptake_level": 0.01885,
+     "beta_without": 1.3,
      "years": 2,
      "rent": 2476,
-     "cost_scaler": 1.928
+     "cost_scaler": 1.928,
+     "home_value": 1394500
     }
    },
    {
@@ -574,15 +620,17 @@
     "class": "suburban",
     "sigma_without": 0.63,
     "actual": 408,
-    "estimated": 555,
-    "log_error": -0.307,
+    "estimated": 366,
+    "log_error": 0.109,
     "stages": {
      "exposure_sf_detached": 194064,
      "p_pencil": 0.3211,
-     "uptake_level": 0.00445,
+     "uptake_level": 0.00294,
+     "beta_without": 1.2,
      "years": 2,
      "rent": 1734,
-     "cost_scaler": 1.242
+     "cost_scaler": 1.242,
+     "home_value": 530700
     }
    },
    {
@@ -590,15 +638,17 @@
     "class": "suburban",
     "sigma_without": 0.41,
     "actual": 1402,
-    "estimated": 195,
-    "log_error": 1.971,
+    "estimated": 363,
+    "log_error": 1.349,
     "stages": {
      "exposure_sf_detached": 158871,
      "p_pencil": 0.1593,
-     "uptake_level": 0.00385,
+     "uptake_level": 0.00718,
+     "beta_without": 0.8,
      "years": 2,
      "rent": 2922,
-     "cost_scaler": 2.362
+     "cost_scaler": 2.362,
+     "home_value": 1559600
     }
    },
    {
@@ -606,15 +656,17 @@
     "class": "rural",
     "sigma_without": 0.54,
     "actual": 1561,
-    "estimated": 231,
-    "log_error": 1.908,
+    "estimated": 394,
+    "log_error": 1.376,
     "stages": {
      "exposure_sf_detached": 90067,
      "p_pencil": 0.4551,
-     "uptake_level": 0.00282,
+     "uptake_level": 0.0048,
+     "beta_without": 1,
      "years": 2,
      "rent": 2131,
-     "cost_scaler": 1.209
+     "cost_scaler": 1.209,
+     "home_value": 790700
     }
    },
    {
@@ -622,15 +674,17 @@
     "class": "rural",
     "sigma_without": 0.59,
     "actual": 75,
-    "estimated": 143,
-    "log_error": -0.644,
+    "estimated": 91,
+    "log_error": -0.197,
     "stages": {
      "exposure_sf_detached": 56703,
      "p_pencil": 0.2319,
-     "uptake_level": 0.00545,
+     "uptake_level": 0.00348,
+     "beta_without": 1.2,
      "years": 2,
      "rent": 1317,
-     "cost_scaler": 1.086
+     "cost_scaler": 1.086,
+     "home_value": 366400
     }
    },
    {
@@ -638,15 +692,17 @@
     "class": "suburban",
     "sigma_without": 0.56,
     "actual": 650,
-    "estimated": 761,
-    "log_error": -0.157,
+    "estimated": 862,
+    "log_error": -0.282,
     "stages": {
      "exposure_sf_detached": 138686,
      "p_pencil": 0.6219,
-     "uptake_level": 0.00441,
+     "uptake_level": 0.005,
+     "beta_without": 1.2,
      "years": 2,
      "rent": 2158,
-     "cost_scaler": 0.966
+     "cost_scaler": 0.966,
+     "home_value": 815500
     }
    },
    {
@@ -654,15 +710,17 @@
     "class": "rural",
     "sigma_without": 0.58,
     "actual": 18,
-    "estimated": 48,
-    "log_error": -0.959,
+    "estimated": 38,
+    "log_error": -0.73,
     "stages": {
      "exposure_sf_detached": 25211,
      "p_pencil": 0.1753,
-     "uptake_level": 0.0054,
+     "uptake_level": 0.00429,
+     "beta_without": 1.2,
      "years": 2,
      "rent": 1439,
-     "cost_scaler": 1.325
+     "cost_scaler": 1.325,
+     "home_value": 433500
     }
    },
    {
@@ -670,15 +728,17 @@
     "class": "rural",
     "sigma_without": 0.57,
     "actual": 12,
-    "estimated": 105,
-    "log_error": -2.135,
+    "estimated": 62,
+    "log_error": -1.602,
     "stages": {
      "exposure_sf_detached": 18911,
      "p_pencil": 0.5003,
-     "uptake_level": 0.00556,
+     "uptake_level": 0.00325,
+     "beta_without": 1.2,
      "years": 2,
      "rent": 1184,
-     "cost_scaler": 0.631
+     "cost_scaler": 0.631,
+     "home_value": 339600
     }
    },
    {
@@ -686,15 +746,17 @@
     "class": "rural",
     "sigma_without": 0.57,
     "actual": 7,
-    "estimated": 22,
-    "log_error": -1.094,
+    "estimated": 12,
+    "log_error": -0.537,
     "stages": {
      "exposure_sf_detached": 6358,
      "p_pencil": 0.6369,
-     "uptake_level": 0.00541,
+     "uptake_level": 0.00304,
+     "beta_without": 1.2,
      "years": 1,
      "rent": 1073,
-     "cost_scaler": 0.505
+     "cost_scaler": 0.505,
+     "home_value": 325800
     }
    },
    {
@@ -702,15 +764,17 @@
     "class": "rural",
     "sigma_without": 0.61,
     "actual": 135,
-    "estimated": 474,
-    "log_error": -1.253,
+    "estimated": 253,
+    "log_error": -0.625,
     "stages": {
      "exposure_sf_detached": 116311,
      "p_pencil": 0.345,
-     "uptake_level": 0.0059,
+     "uptake_level": 0.00315,
+     "beta_without": 1.2,
      "years": 2,
      "rent": 1280,
-     "cost_scaler": 0.873
+     "cost_scaler": 0.873,
+     "home_value": 330100
     }
    },
    {
@@ -718,15 +782,17 @@
     "class": "rural",
     "sigma_without": 0.58,
     "actual": 5,
-    "estimated": 95,
-    "log_error": -2.85,
+    "estimated": 75,
+    "log_error": -2.616,
     "stages": {
      "exposure_sf_detached": 25359,
      "p_pencil": 0.338,
-     "uptake_level": 0.00552,
+     "uptake_level": 0.00436,
+     "beta_without": 1.2,
      "years": 2,
      "rent": 1302,
-     "cost_scaler": 0.887
+     "cost_scaler": 0.887,
+     "home_value": 433200
     }
    },
    {
@@ -734,15 +800,17 @@
     "class": "suburban",
     "sigma_without": 0.57,
     "actual": 115,
-    "estimated": 183,
-    "log_error": -0.464,
+    "estimated": 148,
+    "log_error": -0.251,
     "stages": {
      "exposure_sf_detached": 47615,
      "p_pencil": 0.4373,
-     "uptake_level": 0.0044,
+     "uptake_level": 0.00355,
+     "beta_without": 1.2,
      "years": 2,
      "rent": 1857,
-     "cost_scaler": 1.085
+     "cost_scaler": 1.085,
+     "home_value": 620700
     }
    }
   ]

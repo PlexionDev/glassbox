@@ -55,8 +55,10 @@ async function main(): Promise<void> {
 
   const permits = await read<{ state_fips: string; geoid: string; county_name: string; year: number; units_1: unknown; value_1: unknown }>(
     "permits_county_annual", ["state_fips", "geoid", "county_name", "year", "units_1", "value_1"]);
-  const acs = new Map((await read<{ geoid: string; units_1_detached: number | null; housing_units: number | null; median_gross_rent_usd: number | null }>(
-    "acs5_housing", ["geoid", "units_1_detached", "housing_units", "median_gross_rent_usd"])).map((r) => [r.geoid, r]));
+  const acs = new Map((await read<{ geoid: string; units_1_detached: number | null; housing_units: number | null; median_gross_rent_usd: number | null; median_value_usd: number | null }>(
+    "acs5_housing", ["geoid", "units_1_detached", "housing_units", "median_gross_rent_usd", "median_value_usd"])).map((r) => [r.geoid, r]));
+  // Home-value term, as in the scenario (E-011, E-015): uptake × (value ÷ California reference)^β at β's central value.
+  const beta = c("adu_uptake_home_value_elasticity");
   const land = new Map((await read<{ geoid: string; land_sqmi: number }>("county_land_area", ["geoid", "land_sqmi"])).map((r) => [r.geoid, r.land_sqmi]));
   const rates = await read<{ year: number; ust_10y_pct: number | null; partial_year: boolean }>("treasury_yields_annual", ["year", "ust_10y_pct", "partial_year"]);
   const treasury = (y: number) => (rates.find((r) => Number(r.year) === y && !r.partial_year)?.ust_10y_pct ?? 4) / 100;
@@ -88,13 +90,17 @@ async function main(): Promise<void> {
   // California per-type levels (tuning counties, 2022–2023), as in the scenario.
   const ca = (await read<{ county_name: string; year: number; adu_permits: unknown }>("ca_adu_county_year", ["county_name", "year", "adu_permits"]))
     .filter((r) => [2022, 2023].includes(Number(r.year)) && sigmaCal.split.tuning_counties.includes(r.county_name));
+  const caRows = ca.flatMap((r) => { const k = byName("06", r.county_name), a = k ? acs.get(k.geoid) : undefined; return k && a?.units_1_detached && a.median_gross_rent_usd ? [{ r, k, a }] : []; });
+  const w = caRows.reduce((s, x) => s + x.a.units_1_detached!, 0);
+  const logRef = caRows.reduce((s, x) => s + x.a.units_1_detached! * Math.log(Math.max(1, x.a.median_value_usd ?? 1)), 0) / w;
+  const vf = (value: number | null | undefined) => (value && value > 0 ? Math.exp(beta * (Math.log(value) - logRef)) : 1);
   const numr: Record<string, number> = {}, den: Record<string, number> = {};
   for (const r of ca) {
     const k = byName("06", r.county_name), a = k ? acs.get(k.geoid) : undefined;
     if (!k || !a?.units_1_detached || !a.median_gross_rent_usd) continue;
     const t = cls(k.geoid);
     numr[t] = (numr[t] ?? 0) + num(r.adu_permits);
-    den[t] = (den[t] ?? 0) + pencil(a.median_gross_rent_usd, k.scaler, Number(r.year)) * a.units_1_detached;
+    den[t] = (den[t] ?? 0) + pencil(a.median_gross_rent_usd, k.scaler, Number(r.year)) * a.units_1_detached * vf(a.median_value_usd);
   }
   const level = (t: Cls) => (den[t] ? numr[t]! / den[t]! : 0);
 
@@ -124,7 +130,7 @@ async function main(): Promise<void> {
     const hu = r.state === "OR" ? orHU.get(r.place) ?? 0 : placeHU.get(`NH|${r.place} town`) ?? placeHU.get(`NH|${r.place}`) ?? 0;
     const sfd = hu * (a.units_1_detached ?? 0) / Math.max(1, a.housing_units ?? 1);
     const t = cls(r.countyGeoid);
-    return { ...r, type: t, estimated: level(t) * pencil(a.median_gross_rent_usd ?? 0, k.scaler, r.year) * sfd, hu };
+    return { ...r, type: t, estimated: level(t) * pencil(a.median_gross_rent_usd ?? 0, k.scaler, r.year) * sfd * vf(a.median_value_usd), hu };
   }).filter((r) => r.hu > 0);
 
   const summarize = (xs: typeof est) => {
@@ -135,7 +141,7 @@ async function main(): Promise<void> {
     return { place_years: xs.length, observed: o, estimated: Math.round(e), ratio_observed_over_estimated: Number(ratio.toFixed(2)), ratio_90pct: [Number(lo.toFixed(2)), Number(hi.toFixed(2))], transfers: ratio >= BAND[0] && ratio <= BAND[1] };
   };
   const result = {
-    method: "California per-type ADU uptake levels (tuning counties 2022–2023, σ from the single-level fit) applied to places outside California with their county's rent, cost scaler and single-family share; county type of the place's county (D-057)",
+    method: "California per-type ADU uptake levels (tuning counties 2022–2023, σ from the single-level fit, home-value term at its central β, E-015) applied to places outside California with their county's rent, cost scaler, home value and single-family share; county type of the place's county (D-057)",
     band_fixed_in_advance: BAND,
     levels_per_1000_penciling_lots: Object.fromEntries((["rural", "suburban", "urban"] as Cls[]).map((t) => [t, Number((1000 * level(t)).toFixed(2))])),
     oregon_2021_2023: Object.fromEntries((["rural", "suburban", "urban"] as Cls[]).map((t) => [t, summarize(est.filter((r) => r.state === "OR" && r.type === t))])),

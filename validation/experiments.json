@@ -406,6 +406,55 @@
    "expected": "California hide-one-county typical miss ×2.37 → about ×1.91; Oregon and NH observed ÷ modeled ratios move up (their homes are cheaper than California's, so modeled uptake falls); PA and NH ADU results fall",
    "rule": "keep if the transfer ratios stay within 0.5–2.0 in at least as many cells as before (3 of 5); if the transfer factor's evidence changes, re-derive its range from the new ratios and log that as its own experiment",
    "registered": "2026-10-15",
+   "decision": "keep",
+   "before": {
+    "ca_typical_miss": 2.37,
+    "transfer_cells_in_band_with_factor": "3/5 (OR 0.80, 0.43, 0.40; NH 1.25, 1.15)",
+    "golden_adu_PA": 6867,
+    "golden_adu_OH": 5154,
+    "golden_adu_TX": 28404,
+    "golden_adu_NH": 58
+   },
+   "after": {
+    "ca_typical_miss": 1.91,
+    "ca_bias_rural": -0.631,
+    "ca_bias_urban": -0.029,
+    "transfer_cells_in_band_with_factor": "3/5 (OR 0.91, 0.60, 0.71; NH 2.49, 2.05)",
+    "golden_adu_PA": 2015,
+    "golden_adu_OH": 1122,
+    "golden_adu_TX": 8817,
+    "golden_adu_NH": 29,
+    "golden_adu_CA": 79939
+   },
+   "note": "California improvement confirmed and kept. The pre-registered transfer rule (3/5 cells before the transfer factor) was met, but that rule left out the factor the scenario applies; counted with it, Oregon's cells move into the band and New Hampshire's move out, and ADU totals outside California fall 18–78% because β is applied against California's value level and extrapolated below its lowest tuning value. Out-of-state application revisited in E-017.",
+   "closed": "2026-10-15"
+  },
+  {
+   "id": "E-016",
+   "date": "2026-10-15",
+   "stage": "A0 data completeness",
+   "title": "Rebuild five demo-only tables nationally (tracts, transit agencies, rail stops, QCEW jobs, FHFA house prices)",
+   "hypothesis": "The local tables for these five sources were built from the offline sample (PA, NH, RI and a few calibration states), so runs for other states used missing jobs, transit and house-price inputs; rebuilding them from the live sources fixes inputs, not the model",
+   "role": "tuning",
+   "change": "make data-live for census_tract_housing, dot_ntd_agency_service, bts_ntm_rail_stops, bls_qcew_county, fhfa_hpi_county; golden live runs re-accepted",
+   "decisions": "",
+   "expected": "PA and NH results unchanged (their rows were already complete); CA, TX, FL, OH, WA transit and demand-layer results change",
+   "rule": "keep if every table covers all 50 states + DC (where the source does) and PA/NH golden summaries are unchanged; otherwise find out why before accepting",
+   "registered": "2026-10-15",
+   "decision": "pending"
+  },
+  {
+   "id": "E-017",
+   "date": "2026-10-15",
+   "stage": "A1 ADU uptake",
+   "title": "Home-value term relative to the county's own state (within-state differences only)",
+   "hypothesis": "β was estimated from differences between counties within California, so it says pricier counties within a state build more; the cross-state level (California vs elsewhere) is what the transfer factor measures. Applying β against California's value level double-counts that and extrapolates below California's lowest tuning value (,300): PA, OH, TX counties sit mostly below it, and New Hampshire's transfer ratio (with the factor) rose to 2.05–2.49 under E-015",
+   "role": "tuning",
+   "change": "outside California, uptake × (county value ÷ the state's exposure-weighted value)^β; in California unchanged (California reference); transfer test computed the same way",
+   "decisions": "D-064",
+   "expected": "California hide-one-county unchanged from E-015 (×1.91); transfer ratios near their pre-E-015 values (Oregon about 0.3–0.5, NH about 0.8 before the factor); each state's ADU total within about ±25% of its pre-E-015 golden value, shifted toward its pricier counties",
+   "rule": "keep if California is unchanged, transfer cells inside 0.5–2.0 after applying the central transfer factor are at least 3 of 5, and no state's golden ADU total moves more than ±25% from pre-E-015 without an explanation; otherwise revert E-015 outside California",
+   "registered": "2026-10-15",
    "decision": "pending"
   }
  ]

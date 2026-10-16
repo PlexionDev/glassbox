@@ -6,6 +6,22 @@
 # Research notes behind these values are summarized in docs/DECISIONS.md D-020.
 version: scenarios-v1
 parameters:
+  - id: adu_uptake_home_value_elasticity
+    label: How strongly ADU uptake rises with local home values (beyond the rental pro forma)
+    value: 1.2
+    distribution: { type: triangular, min: 0.8, mode: 1.2, max: 1.9 }
+    units: elasticity (uptake ∝ (county median home value ÷ California reference)^β)
+    source: Glassbox Stage A experiment E-011 (validation/experiments/uptake_covariates.json, D-064)
+    citation: >-
+      California hide-one-county test, 34 tuning counties × 2022–2023: β = 1.2 on all tuning counties, 0.8–1.9
+      when any one county is left out; typical miss ×2.37 → ×1.91 (mean improvement 0.18 ± 0.06 in log error).
+    rationale: >-
+      Owners build ADUs for family use and resale value as well as rent, and an ADU adds value roughly in
+      proportion to local home values, so high-value counties build more than the rental math alone implies.
+      Range = the spread of β with any one county left out.
+    evidence: derived
+    last_reviewed: 2026-10-15
+
   - id: adu_transfer_factor_outside_ca
     label: ADU uptake outside California relative to California's per-type levels
     value: 0.65

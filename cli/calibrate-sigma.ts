@@ -135,19 +135,44 @@ async function main(): Promise<void> {
   const q = (f: number) => boot[Math.round(f * (boot.length - 1))]!;
   const profile = SIGMA_GRID.filter((_, i) => i % 5 === 0).map((s) => ({ sigma: Number(s.toFixed(2)), neg_log_likelihood: Number(nll(tuning, s).toFixed(1)) }));
 
+  // Uptake also scales with home value (E-011 → adopted in E-015): level(type) × P_pencil × exposure × exp(β·x),
+  // x = log home value; β fitted on the counties in use (grid −2…4). Shared by the adopted fit and the experiments.
+  const BETA = Array.from({ length: 61 }, (_, i) => -2 + i * 0.1);
+  const pc = new Map<string, number>();
+  const pen = (o: Obs, s: number) => { const k = `${o.county}|${o.year}|${s.toFixed(2)}`; let v = pc.get(k); if (v === undefined) { v = pencil(o, s); pc.set(k, v); } return v; };
+  const covLevels = (obs: Obs[], sig: number, b: number, x: (o: Obs) => number) => {
+    const nu = new Map<string, number>(), de = new Map<string, number>();
+    for (const o of obs) { nu.set(o.cls, (nu.get(o.cls) ?? 0) + o.permits); de.set(o.cls, (de.get(o.cls) ?? 0) + pen(o, sig) * o.sfd * Math.exp(b * x(o))); }
+    return (o: Obs) => (de.get(o.cls) ? nu.get(o.cls)! / de.get(o.cls)! : 0);
+  };
+  const fitBeta = (obs: Obs[], sig: number, x: (o: Obs) => number) => {
+    let bestB = 0, bestV = Infinity;
+    for (const b of BETA) {
+      const A = covLevels(obs, sig, b, x);
+      let v = 0;
+      for (const o of obs) { const mu = A(o) * pen(o, sig) * o.sfd * Math.exp(b * x(o)); v += mu - (mu > 0 ? o.permits * Math.log(mu) : 0); }
+      if (v < bestV) { bestV = v; bestB = b; }
+    }
+    return bestB;
+  };
+  const homeValue = (o: Obs) => o.cov.home_value!;
+
   // Hide-one-county test (D-057): refit σ and the level A without each tuning county, then estimate its permits.
   const hideOne = counties.map((cn) => {
     const rest = tuning.filter((o) => o.county !== cn);
-    // The adopted method (D-051, D-057): σ from the single-level fit, uptake level per county type.
+    // The adopted method (D-051, D-057, E-015): σ from the single-level fit, uptake level per county type, home-value
+    // term with β fitted without the county.
     const sig = best(rest);
-    const A = levels(rest, sig, true);
+    const b = fitBeta(rest, sig, homeValue);
+    const A = covLevels(rest, sig, b, homeValue);
     const own = tuning.filter((o) => o.county === cn);
     const actual = own.reduce((s, o) => s + o.permits, 0);
-    const estimated = own.reduce((s, o) => s + A(o) * pencil(o, sig) * o.sfd, 0);
-    // Stage values behind the estimate (error attribution, docs/TUNING-PROGRAM.md §1): estimate = Σ years level × P_pencil × exposure.
+    const estimated = own.reduce((s, o) => s + A(o) * pen(o, sig) * o.sfd * Math.exp(b * homeValue(o)), 0);
+    // Stage values behind the estimate (error attribution, docs/TUNING-PROGRAM.md §1): estimate = Σ years level × value term × P_pencil × exposure.
     const o0 = own[0]!;
-    const stages = { exposure_sf_detached: Math.round(o0.sfd), p_pencil: Number((own.reduce((s, o) => s + pencil(o, sig), 0) / own.length).toFixed(4)),
-      uptake_level: Number(A(o0).toFixed(5)), years: own.length, rent: o0.rent, cost_scaler: Number(o0.scaler.toFixed(3)) };
+    const stages = { exposure_sf_detached: Math.round(o0.sfd), p_pencil: Number((own.reduce((s, o) => s + pen(o, sig), 0) / own.length).toFixed(4)),
+      uptake_level: Number((A(o0) * Math.exp(b * homeValue(o0))).toFixed(5)), beta_without: Number(b.toFixed(1)), years: own.length, rent: o0.rent,
+      cost_scaler: Number(o0.scaler.toFixed(3)), home_value: Math.round(Math.exp(homeValue(o0))) };
     return { county: cn, class: own[0]!.cls, sigma_without: Number(sig.toFixed(2)), actual, estimated: Math.round(estimated), log_error: Number(Math.log((actual + 0.5) / (estimated + 0.5)).toFixed(3)), stages };
   });
   const absErr = hideOne.map((h) => Math.abs(h.log_error)).sort((a, b) => a - b);
@@ -170,8 +195,8 @@ async function main(): Promise<void> {
     sigma_bootstrap_p75: Number(q(0.75).toFixed(2)),
     profile,
     hide_one_county: {
-      method: "refit σ and the per-type levels without the county, estimate its 2022–2023 ADU permits; error = log((actual + 0.5) / (estimated + 0.5)) (D-057)",
-      method_tested: "σ from the single-level fit without the county; uptake level per county type (rural / suburban / urban) without the county — the method the ADU scenario uses",
+      method: "refit σ, the per-type levels and the home-value β without the county, estimate its 2022–2023 ADU permits; error = log((actual + 0.5) / (estimated + 0.5)) (D-057, E-015)",
+      method_tested: "σ from the single-level fit without the county; uptake level per county type (rural / suburban / urban) × (home value)^β, both without the county — the method the ADU scenario uses (β drawn from its range there)",
       typical_abs_log_error: absErr[Math.floor(absErr.length / 2)],
       by_class: Object.fromEntries([...Map.groupBy(hideOne, (h) => h.class)].map(([k, hs]) => {
         const a = hs.map((h) => h.log_error).sort((x, y) => x - y);
@@ -190,20 +215,6 @@ async function main(): Promise<void> {
   // calibration above is untouched.
   const covList = (process.env.GLASSBOX_UPTAKE_COVARIATES ?? "").split(",").filter(Boolean);
   if (covList.length) {
-    const BETA = Array.from({ length: 61 }, (_, i) => -2 + i * 0.1);
-    const pc = new Map<string, number>();
-    const pen = (o: Obs, s: number) => { const k = `${o.county}|${o.year}|${s.toFixed(2)}`; let v = pc.get(k); if (v === undefined) { v = pencil(o, s); pc.set(k, v); } return v; };
-    const fitBeta = (obs: Obs[], sig: number, x: (o: Obs) => number) => {
-      let bestB = 0, bestV = Infinity;
-      for (const b of BETA) {
-        const nu = new Map<string, number>(), de = new Map<string, number>();
-        for (const o of obs) { nu.set(o.cls, (nu.get(o.cls) ?? 0) + o.permits); de.set(o.cls, (de.get(o.cls) ?? 0) + pen(o, sig) * o.sfd * Math.exp(b * x(o))); }
-        let v = 0;
-        for (const o of obs) { const mu = (nu.get(o.cls)! / de.get(o.cls)!) * pen(o, sig) * o.sfd * Math.exp(b * x(o)); v += mu - (mu > 0 ? o.permits * Math.log(mu) : 0); }
-        if (v < bestV) { bestV = v; bestB = b; }
-      }
-      return bestB;
-    };
     const adopted = new Map(hideOne.map((h) => [h.county, h.log_error]));
     const report: Record<string, unknown> = {};
     for (const name of covList) {

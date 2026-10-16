@@ -440,7 +440,7 @@ async function main(): Promise<void> {
       const k = caByName.get(r.county_name), a = k ? acs.get(k.geoid) : undefined;
       if (!k || !a?.units_1_detached || !a.median_gross_rent_usd) return [];
       const pr = profile(k.geoid, land.get(k.geoid) ?? 0);
-      return [{ densityClass: densityClass(pr.density, eligSettings), permits: Number(r.adu_permits ?? 0), sfDetached: a.units_1_detached, medianGrossRent: a.median_gross_rent_usd, costScaler: k.scaler, treasury10y: rateFor(Number(r.year)) }];
+      return [{ densityClass: densityClass(pr.density, eligSettings), permits: Number(r.adu_permits ?? 0), sfDetached: a.units_1_detached, medianGrossRent: a.median_gross_rent_usd, medianValue: a.median_value_usd ?? 0, costScaler: k.scaler, treasury10y: rateFor(Number(r.year)) }];
     });
   if (aduCalibration.length === 0) throw new Error("no California ADU calibration rows — run `make data`");
   const byConfidence = (["high", "medium", "low"] as const).map((k) => `${eligibility.filter((e) => e.confidence === k).length} ${k}`).join(", ");

@@ -1,45 +1,45 @@
 {
- "method": "California per-type ADU uptake levels (tuning counties 2022–2023, σ from the single-level fit) applied to places outside California with their county's rent, cost scaler and single-family share; county type of the place's county (D-057)",
+ "method": "California per-type ADU uptake levels (tuning counties 2022–2023, σ from the single-level fit, home-value term at its central β, E-015) applied to places outside California with their county's rent, cost scaler, home value and single-family share; county type of the place's county (D-057)",
  "band_fixed_in_advance": [
   0.5,
   2
  ],
  "levels_per_1000_penciling_lots": {
-  "rural": 5.38,
-  "suburban": 4.37,
-  "urban": 10.61
+  "rural": 8.06,
+  "suburban": 4.34,
+  "urban": 8.49
  },
  "oregon_2021_2023": {
   "rural": {
    "place_years": 89,
    "observed": 775,
-   "estimated": 1503,
-   "ratio_observed_over_estimated": 0.52,
+   "estimated": 1303,
+   "ratio_observed_over_estimated": 0.59,
    "ratio_90pct": [
-    0.49,
-    0.55
+    0.56,
+    0.63
    ],
    "transfers": true
   },
   "suburban": {
    "place_years": 62,
    "observed": 306,
-   "estimated": 1106,
-   "ratio_observed_over_estimated": 0.28,
+   "estimated": 777,
+   "ratio_observed_over_estimated": 0.39,
    "ratio_90pct": [
-    0.25,
-    0.3
+    0.36,
+    0.43
    ],
    "transfers": false
   },
   "urban": {
    "place_years": 11,
    "observed": 774,
-   "estimated": 2954,
-   "ratio_observed_over_estimated": 0.26,
+   "estimated": 1678,
+   "ratio_observed_over_estimated": 0.46,
    "ratio_90pct": [
-    0.25,
-    0.28
+    0.43,
+    0.49
    ],
    "transfers": false
   }
@@ -48,22 +48,22 @@
   "rural": {
    "place_years": 5,
    "observed": 18,
-   "estimated": 22,
-   "ratio_observed_over_estimated": 0.81,
+   "estimated": 11,
+   "ratio_observed_over_estimated": 1.62,
    "ratio_90pct": [
-    0.5,
-    1.13
+    0.99,
+    2.25
    ],
    "transfers": true
   },
   "suburban": {
    "place_years": 9,
    "observed": 68,
-   "estimated": 91,
-   "ratio_observed_over_estimated": 0.75,
+   "estimated": 51,
+   "ratio_observed_over_estimated": 1.33,
    "ratio_90pct": [
-    0.6,
-    0.9
+    1.07,
+    1.6
    ],
    "transfers": true
   },

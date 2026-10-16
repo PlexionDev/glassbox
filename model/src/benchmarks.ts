@@ -170,6 +170,8 @@ export interface AduCalibration {
   permits: number;
   sfDetached: number;
   medianGrossRent: number;
+  /** County median home value (ACS); uptake scales with it (E-011, D-064). */
+  medianValue: number;
   costScaler: number;
   treasury10y: number;
 }
@@ -190,7 +192,7 @@ export function runAduBenchmark(args: {
   /**
    * California county ADU permits (tuning counties and years only, D-051/D-057). Annual uptake among
    * lots where an ADU pencils is fitted per county type, draw by draw with that draw's σ and costs:
-   * A_type = Σ permits / Σ (P_pencil × single-family homes) over that type's California counties.
+   * A_type = Σ permits / Σ (P_pencil × single-family homes × (value ÷ reference)^β) over that type's California counties.
    */
   calibration: AduCalibration[];
   /** True outside California: uptake × the cross-state transfer factor (D-051). */
@@ -218,6 +220,12 @@ export function runAduBenchmark(args: {
     ).pPencil;
 
   const transfer = args.outsideCalibrationState ? get(params, "adu_transfer_factor_outside_ca") : undefined;
+  // Uptake also scales with home value (E-011, D-064): (value ÷ California reference)^β, the reference being the
+  // exposure-weighted geometric mean of the calibration counties' values, so levels stay California-scaled.
+  const beta = get(params, "adu_uptake_home_value_elasticity");
+  const calWeight = args.calibration.reduce((s, o) => s + o.sfDetached, 0);
+  const logRef = calWeight > 0 ? args.calibration.reduce((s, o) => s + o.sfDetached * Math.log(Math.max(1, o.medianValue)), 0) / calWeight : 0;
+  const valueFactor = (value: number, d: number) => (value > 0 ? Math.exp(beta[d]! * (Math.log(value) - logRef)) : 1);
   // Uptake level per county type, per draw (D-057): California's observed permits over its penciling lots.
   const TYPES = ["rural", "suburban", "urban"] as const;
   const levels = Object.fromEntries(TYPES.map((t) => [t, new Float64Array(D)])) as Record<(typeof TYPES)[number], Float64Array>;
@@ -226,7 +234,7 @@ export function runAduBenchmark(args: {
     const num: Record<string, number> = {}, den: Record<string, number> = {};
     for (const o of args.calibration) {
       num[o.densityClass] = (num[o.densityClass] ?? 0) + o.permits;
-      den[o.densityClass] = (den[o.densityClass] ?? 0) + pencil(d, o.medianGrossRent, o.costScaler, 0, 0, o.treasury10y) * o.sfDetached;
+      den[o.densityClass] = (den[o.densityClass] ?? 0) + pencil(d, o.medianGrossRent, o.costScaler, 0, 0, o.treasury10y) * o.sfDetached * valueFactor(o.medianValue, d);
     }
     const allNum = Object.values(num).reduce((a, b) => a + b, 0), allDen = Object.values(den).reduce((a, b) => a + b, 0);
     pooled[d] = allDen > 0 ? allNum / allDen : 0;
@@ -251,8 +259,8 @@ export function runAduBenchmark(args: {
         const owner = 1 - law.ownerOccupancyShare[d]! * (c.renterShareDetached ?? 0) * law.ownerRuleBlocks[d]!;
         lawShare = parking * owner;
       }
-      // Uptake among penciling lots: California's level for this county type (D-057).
-      let uptake = (c.densityClass ? levels[c.densityClass] : pooled)[d]! * (transfer ? transfer[d]! : 1);
+      // Uptake among penciling lots: California's level for this county type (D-057), scaled by home value (E-011).
+      let uptake = (c.densityClass ? levels[c.densityClass] : pooled)[d]! * valueFactor(c.medianValue, d) * (transfer ? transfer[d]! : 1);
       if (uptake > 1) {
         uptake = 1;
         capped++;
