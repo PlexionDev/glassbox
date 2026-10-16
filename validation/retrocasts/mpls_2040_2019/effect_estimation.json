@@ -4,21 +4,539 @@
  "rows_used": "Minneapolis 2000–2018 from the as-of build; 2020–2024 from score.json (D-079); Northeast-region donor cities 2000–2024 (no sealed place in that region); no Midwest file opened",
  "donors": 99,
  "actual_2020_2024": 266.0,
- "synthetic_control": {
-  "weights": {
-   "09285000": 0.1068,
-   "25017000": 0.0414,
-   "25209000": 0.0668,
-   "34092000": 0.0911,
-   "34361000": 0.0401,
-   "36377000": 0.3091,
-   "42371800": 0.3289
+ "result_label": "inconclusive — no attribution",
+ "gate": {
+  "label": "inconclusive — no attribution",
+  "failed_conditions": {
+   "main_base_2016_2018": [
+    "a_synthetic_prefit",
+    "b_did_pretrend",
+    "c_placebo_rank"
+   ],
+   "anticipation_free_base_2015_2017": [
+    "a_synthetic_prefit",
+    "b_did_pretrend",
+    "c_placebo_rank"
+   ]
   },
+  "thresholds": {
+   "sc_rmspe_pre_max": 0.1,
+   "did_pre_over_post_max": 0.5,
+   "placebo_p_max": 0.1,
+   "placebo_prefit_mult": 2.0,
+   "placebo_min_eligible": 9
+  },
+  "decision": "D-084",
+  "independence": "The synthetic control and the difference-in-differences use the same donors and the same series, so they are not independent: agreement between them is one piece of evidence, not two.",
+  "wording": "Inconclusive means the data cannot attribute an effect; it does not mean zero effect, and it does not mean the model is consistent with the outcome."
+ },
+ "variants": {
+  "main_base_2016_2018": {
+   "synthetic_control": {
+    "fit_years": [
+     2005,
+     2018
+    ],
+    "evaluation_years": [
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "rmspe_pre_index": 0.2415,
+    "post_pre_ratio": 7.781,
+    "convergence": {
+     "iterations": 405,
+     "duality_gap": 9.59e-07,
+     "converged": true,
+     "tolerance": 1e-06
+    },
+    "weights": {
+     "09285000": 0.1108,
+     "25017000": 0.0383,
+     "25209000": 0.07,
+     "34092000": 0.0892,
+     "34361000": 0.0393,
+     "36377000": 0.3202,
+     "42371800": 0.3304
+    },
+    "counterfactual_scored_units": 98.7,
+    "effect_scored_units": 167.3,
+    "placebo_space": {
+     "n_run": 99,
+     "n_dropped": {
+      "error": 0,
+      "no_ratio": 0,
+      "not_converged": 2
+     },
+     "n_kept": 97,
+     "n_eligible_prefit": 74,
+     "prefit_cut_rmspe": 0.4829,
+     "p_restricted": 0.507,
+     "p_unrestricted": 0.388
+    },
+    "leave_one_donor_out": {
+     "donors": {
+      "09285000": {
+       "weight": 0.1108,
+       "effect_scored_units": 161.5,
+       "converged": true
+      },
+      "25017000": {
+       "weight": 0.0383,
+       "effect_scored_units": 161.8,
+       "converged": true
+      },
+      "25209000": {
+       "weight": 0.07,
+       "effect_scored_units": 161.7,
+       "converged": true
+      },
+      "34092000": {
+       "weight": 0.0892,
+       "effect_scored_units": 181.5,
+       "converged": true
+      },
+      "34361000": {
+       "weight": 0.0393,
+       "effect_scored_units": 163.5,
+       "converged": true
+      },
+      "36087500": {
+       "weight": 0.0018,
+       "effect_scored_units": 167.2,
+       "converged": true
+      },
+      "36377000": {
+       "weight": 0.3202,
+       "effect_scored_units": 162.6,
+       "converged": true
+      },
+      "42371800": {
+       "weight": 0.3304,
+       "effect_scored_units": 160.1,
+       "converged": true
+      }
+     },
+     "effect_range": [
+      160.1,
+      181.5
+     ],
+     "sign_stable": true
+    }
+   },
+   "did": {
+    "base": [
+     2016,
+     2018
+    ],
+    "att_log_by_year": {
+     "2000": -0.1679,
+     "2001": -0.5294,
+     "2002": -0.6117,
+     "2003": 0.107,
+     "2004": -0.5499,
+     "2005": -0.5009,
+     "2006": -0.8026,
+     "2007": -0.894,
+     "2008": 0.2864,
+     "2009": -2.8693,
+     "2010": -3.0849,
+     "2011": -1.9321,
+     "2012": -0.6775,
+     "2013": -1.4083,
+     "2014": -0.7806,
+     "2015": -0.6411,
+     "2020": 0.8255,
+     "2021": 0.8787,
+     "2022": 0.9923,
+     "2023": 1.1523,
+     "2024": 0.6724
+    },
+    "pre_trend_years": [
+     2000,
+     2015
+    ],
+    "max_abs_pre_trend": 3.0849,
+    "pre_trend_rms": 1.3162,
+    "pre_trend_sd": 0.9504,
+    "post_att_scored": {
+     "2020": 0.8255,
+     "2021": 0.8787,
+     "2022": 0.9923,
+     "2023": 1.1523,
+     "2024": 0.6724
+    },
+    "min_abs_post_att": 0.6724,
+    "post_att_same_sign": true,
+    "counterfactual_scored_units": 103.4,
+    "effect_scored_units": 162.6,
+    "placebo": {
+     "unit": "donor group treated in turn",
+     "statistic": "mean_post_att",
+     "treated_statistic": 0.9042,
+     "n_run": 99,
+     "n_dropped": 0,
+     "n_eligible_prefit": 90,
+     "prefit_cut_rms": 2.6324,
+     "p_restricted": 0.319,
+     "p_unrestricted": 0.35
+    },
+    "leave_one_donor_out": {
+     "n": 99,
+     "effect_range": [
+      158.1,
+      167.8
+     ],
+     "sign_stable": true
+    }
+   },
+   "conditions": {
+    "a_synthetic_prefit": {
+     "pass": false,
+     "value": 0.2415,
+     "threshold": 0.1,
+     "converged": true
+    },
+    "b_did_pretrend": {
+     "pass": false,
+     "value": 3.0849,
+     "threshold": 0.3362,
+     "post_same_sign": true
+    },
+    "c_placebo_rank": {
+     "pass": false,
+     "synthetic_p": 0.507,
+     "synthetic_eligible": 74,
+     "did_p": 0.319,
+     "did_eligible": 90,
+     "threshold": 0.1
+    },
+    "d_leave_one_out": {
+     "pass": true,
+     "synthetic_sign_stable": true,
+     "did_sign_stable": true
+    }
+   },
+   "estimators_agree_in_sign": true
+  },
+  "anticipation_free_base_2015_2017": {
+   "synthetic_control": {
+    "fit_years": [
+     2005,
+     2017
+    ],
+    "evaluation_years": [
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "rmspe_pre_index": 0.2466,
+    "post_pre_ratio": 8.754,
+    "convergence": {
+     "iterations": 420,
+     "duality_gap": 7.62e-07,
+     "converged": true,
+     "tolerance": 1e-06
+    },
+    "weights": {
+     "09061000": 0.0979,
+     "09285000": 0.2605,
+     "25209000": 0.0276,
+     "34092000": 0.1004,
+     "34257000": 0.0126,
+     "34361000": 0.1164,
+     "36377000": 0.3448,
+     "42323500": 0.0375
+    },
+    "counterfactual_scored_units": 100.6,
+    "effect_scored_units": 165.4,
+    "placebo_space": {
+     "n_run": 99,
+     "n_dropped": {
+      "error": 0,
+      "no_ratio": 0,
+      "not_converged": 1
+     },
+     "n_kept": 98,
+     "n_eligible_prefit": 81,
+     "prefit_cut_rmspe": 0.4933,
+     "p_restricted": 0.463,
+     "p_unrestricted": 0.384
+    },
+    "leave_one_donor_out": {
+     "donors": {
+      "09061000": {
+       "weight": 0.0979,
+       "effect_scored_units": 172.6,
+       "converged": true
+      },
+      "09285000": {
+       "weight": 0.2605,
+       "effect_scored_units": 135.5,
+       "converged": true
+      },
+      "25209000": {
+       "weight": 0.0276,
+       "effect_scored_units": 160.3,
+       "converged": true
+      },
+      "34092000": {
+       "weight": 0.1004,
+       "effect_scored_units": 191.4,
+       "converged": true
+      },
+      "34257000": {
+       "weight": 0.0126,
+       "effect_scored_units": 162.1,
+       "converged": true
+      },
+      "34361000": {
+       "weight": 0.1164,
+       "effect_scored_units": 161.8,
+       "converged": true
+      },
+      "36377000": {
+       "weight": 0.3448,
+       "effect_scored_units": 165.0,
+       "converged": true
+      },
+      "42323500": {
+       "weight": 0.0375,
+       "effect_scored_units": 166.0,
+       "converged": true
+      },
+      "42493300": {
+       "weight": 0.0023,
+       "effect_scored_units": 164.7,
+       "converged": true
+      }
+     },
+     "effect_range": [
+      135.5,
+      191.4
+     ],
+     "sign_stable": true
+    }
+   },
+   "did": {
+    "base": [
+     2015,
+     2017
+    ],
+    "att_log_by_year": {
+     "2000": 0.2702,
+     "2001": -0.0914,
+     "2002": -0.1736,
+     "2003": 0.5451,
+     "2004": -0.1119,
+     "2005": -0.0628,
+     "2006": -0.3645,
+     "2007": -0.4559,
+     "2008": 0.7245,
+     "2009": -2.4312,
+     "2010": -2.6468,
+     "2011": -1.494,
+     "2012": -0.2395,
+     "2013": -0.9702,
+     "2014": -0.3425,
+     "2018": 1.1112,
+     "2020": 1.2636,
+     "2021": 1.3167,
+     "2022": 1.4304,
+     "2023": 1.5903,
+     "2024": 1.1105
+    },
+    "pre_trend_years": [
+     2000,
+     2018
+    ],
+    "max_abs_pre_trend": 2.6468,
+    "pre_trend_rms": 1.0837,
+    "pre_trend_sd": 1.0314,
+    "post_att_scored": {
+     "2020": 1.2636,
+     "2021": 1.3167,
+     "2022": 1.4304,
+     "2023": 1.5903,
+     "2024": 1.1105
+    },
+    "min_abs_post_att": 1.1105,
+    "post_att_same_sign": true,
+    "counterfactual_scored_units": 64.9,
+    "effect_scored_units": 201.1,
+    "placebo": {
+     "unit": "donor group treated in turn",
+     "statistic": "mean_post_att",
+     "treated_statistic": 1.3423,
+     "n_run": 99,
+     "n_dropped": 0,
+     "n_eligible_prefit": 83,
+     "prefit_cut_rms": 2.1674,
+     "p_restricted": 0.202,
+     "p_unrestricted": 0.21
+    },
+    "leave_one_donor_out": {
+     "n": 99,
+     "effect_range": [
+      198.3,
+      204.4
+     ],
+     "sign_stable": true
+    }
+   },
+   "conditions": {
+    "a_synthetic_prefit": {
+     "pass": false,
+     "value": 0.2466,
+     "threshold": 0.1,
+     "converged": true
+    },
+    "b_did_pretrend": {
+     "pass": false,
+     "value": 2.6468,
+     "threshold": 0.5553,
+     "post_same_sign": true
+    },
+    "c_placebo_rank": {
+     "pass": false,
+     "synthetic_p": 0.463,
+     "synthetic_eligible": 81,
+     "did_p": 0.202,
+     "did_eligible": 83,
+     "threshold": 0.1
+    },
+    "d_leave_one_out": {
+     "pass": true,
+     "synthetic_sign_stable": true,
+     "did_sign_stable": true
+    }
+   },
+   "estimators_agree_in_sign": true
+  }
+ },
+ "count_scale_did": {
+  "main_base_2016_2018": {
+   "rate_ratio": 2.01,
+   "log_rate_ratio": 0.6984,
+   "poisson_90pct_rate_ratio": [
+    1.639,
+    2.466
+   ],
+   "counterfactual_units": {
+    "2020": 28.0,
+    "2021": 31.8,
+    "2022": 24.0,
+    "2023": 23.0,
+    "2024": 25.5
+   },
+   "counterfactual_total": 132.3,
+   "effect_units": 133.7,
+   "pre_period_actual_over_counterfactual": {
+    "2000": 0.524,
+    "2001": 0.358,
+    "2002": 0.368,
+    "2003": 0.72,
+    "2004": 0.344,
+    "2005": 0.351,
+    "2006": 0.314,
+    "2007": 0.3,
+    "2008": 1.047,
+    "2009": 0.0,
+    "2010": 0.0,
+    "2011": 0.092,
+    "2012": 0.478,
+    "2013": 0.232,
+    "2014": 0.51,
+    "2015": 0.507
+   },
+   "placebo": {
+    "n_kept": 82,
+    "n_dropped": 17,
+    "p_log_rate_ratio": 0.482
+   }
+  },
+  "anticipation_free_base_2015_2017": {
+   "rate_ratio": 3.307,
+   "log_rate_ratio": 1.1959,
+   "poisson_90pct_rate_ratio": [
+    2.569,
+    4.255
+   ],
+   "counterfactual_units": {
+    "2020": 17.0,
+    "2021": 19.3,
+    "2022": 14.6,
+    "2023": 14.0,
+    "2024": 15.5
+   },
+   "counterfactual_total": 80.4,
+   "effect_units": 185.6,
+   "pre_period_actual_over_counterfactual": {
+    "2000": 0.862,
+    "2001": 0.588,
+    "2002": 0.605,
+    "2003": 1.185,
+    "2004": 0.566,
+    "2005": 0.578,
+    "2006": 0.516,
+    "2007": 0.493,
+    "2008": 1.722,
+    "2009": 0.0,
+    "2010": 0.0,
+    "2011": 0.151,
+    "2012": 0.787,
+    "2013": 0.382,
+    "2014": 0.839,
+    "2018": 2.804
+   },
+   "placebo": {
+    "n_kept": 84,
+    "n_dropped": 15,
+    "p_log_rate_ratio": 0.329
+   }
+  },
+  "note": "Ratio of pooled counts (two-period Poisson DiD): avoids log(1 + y) on Minneapolis's small counts; robustness line only, not part of the gate."
+ },
+ "base_year_sensitivity": {
+  "by_variant": {
+   "main_base_2016_2018": {
+    "did_effect_units": 162.6,
+    "synthetic_effect_units": 167.3,
+    "count_ratio_effect_units": 133.7
+   },
+   "anticipation_free_base_2015_2017": {
+    "did_effect_units": 201.1,
+    "synthetic_effect_units": 165.4,
+    "count_ratio_effect_units": 185.6
+   }
+  },
+  "effect_range_units": [
+   133.7,
+   201.1
+  ],
+  "note": "Main base 2016–18 includes 2018, when the 2040 plan was drafted and adopted (anticipation); the anticipation-free variant uses 2015–17 and fits the synthetic control through 2017."
+ },
+ "synthetic_control_main_detail": {
+  "weights": {
+   "09285000": 0.1108,
+   "25017000": 0.0383,
+   "25209000": 0.07,
+   "34092000": 0.0892,
+   "34361000": 0.0393,
+   "36377000": 0.3202,
+   "42371800": 0.3304
+  },
+  "donors_weight_above_0.001": 8,
+  "effective_donors": 4.17,
   "counterfactual_units": {
-   "2020": 25.3,
-   "2021": 12.2,
-   "2022": 25.4,
-   "2023": 19.1,
+   "2020": 25.6,
+   "2021": 12.1,
+   "2022": 25.3,
+   "2023": 19.2,
    "2024": 16.6
   },
   "actual_units": {
@@ -28,55 +546,61 @@
    "2023": 60.0,
    "2024": 36.0
   },
-  "effect_units": 167.5,
-  "counterfactual_total": 98.5,
-  "rmspe_pre_index": 0.2439,
-  "rmspe_post_index": 1.88,
-  "post_pre_ratio": 7.708,
+  "effect_units": 167.3,
+  "counterfactual_total": 98.7,
+  "rmspe_pre_index": 0.2415,
+  "rmspe_post_index": 1.8787,
+  "post_pre_ratio": 7.781,
+  "convergence": {
+   "iterations": 405,
+   "duality_gap": 9.59e-07,
+   "converged": true,
+   "tolerance": 1e-06
+  },
   "path_index": {
    "2005": [
     2.07,
-    2.083
+    2.082
    ],
    "2006": [
     1.907,
-    1.937
+    1.936
    ],
    "2007": [
     1.198,
-    1.381
+    1.382
    ],
    "2008": [
     1.689,
-    0.988
+    0.995
    ],
    "2009": [
     0.0,
-    0.172
+    0.17
    ],
    "2010": [
     0.0,
-    0.209
+    0.205
    ],
    "2011": [
     0.109,
-    0.321
+    0.32
    ],
    "2012": [
     0.545,
-    0.442
+    0.445
    ],
    "2013": [
     0.327,
-    0.625
+    0.62
    ],
    "2014": [
     0.708,
-    0.748
+    0.75
    ],
    "2015": [
     0.708,
-    0.665
+    0.666
    ],
    "2016": [
     0.817,
@@ -84,7 +608,7 @@
    ],
    "2017": [
     1.253,
-    1.079
+    1.08
    ],
    "2018": [
     2.669,
@@ -92,19 +616,19 @@
    ],
    "2020": [
     2.942,
-    1.377
+    1.394
    ],
    "2021": [
     2.887,
-    0.665
+    0.656
    ],
    "2022": [
     3.432,
-    1.381
+    1.377
    ],
    "2023": [
     3.268,
-    1.04
+    1.046
    ],
    "2024": [
     1.961,
@@ -112,78 +636,18 @@
    ]
   }
  },
- "synthetic_placebo_space": {
-  "n": 99,
-  "treated_post_pre_ratio": 7.708,
-  "share_of_placebos_as_large": 0.37
- },
  "synthetic_placebo_time": {
   "fake_reform": 2014,
-  "post_pre_ratio": 4.348,
-  "effect_units_2014_2018": 48.3
- },
- "did": {
-  "att_log_by_year": {
-   "2000": -0.1679,
-   "2001": -0.5294,
-   "2002": -0.6117,
-   "2003": 0.107,
-   "2004": -0.5499,
-   "2005": -0.5009,
-   "2006": -0.8026,
-   "2007": -0.894,
-   "2008": 0.2864,
-   "2009": -2.8693,
-   "2010": -3.0849,
-   "2011": -1.9321,
-   "2012": -0.6775,
-   "2013": -1.4083,
-   "2014": -0.7806,
-   "2015": -0.6411,
-   "2020": 0.8255,
-   "2021": 0.8787,
-   "2022": 0.9923,
-   "2023": 1.1523,
-   "2024": 0.6724
-  },
-  "counterfactual_units": {
-   "2020": 23.1,
-   "2021": 21.4,
-   "2022": 22.7,
-   "2023": 18.3,
-   "2024": 17.9
-  },
-  "actual_units": {
-   "2020": 54.0,
-   "2021": 53.0,
-   "2022": 63.0,
-   "2023": 60.0,
-   "2024": 36.0
-  },
-  "effect_units": 162.6,
-  "counterfactual_total": 103.4,
-  "pre_trend_att_2010_2017": {
-   "2008": 0.2864,
-   "2009": -2.8693,
-   "2010": -3.0849,
-   "2011": -1.9321,
-   "2012": -0.6775,
-   "2013": -1.4083,
-   "2014": -0.7806,
-   "2015": -0.6411
-  },
-  "max_abs_pre_trend": 3.0849
- },
- "did_placebo_space": {
-  "n": 99,
-  "treated_mean_post_att": 0.9042,
-  "share_of_placebos_as_large": 0.35
+  "post_pre_ratio": 4.382,
+  "effect_units_2014_2018": 49.5,
+  "treated_post_pre_ratio": 7.781,
+  "exceeds_treated": false
  },
  "excluded_donor_states": {
   "23": "Maine LD 2003 (2–4 units, in effect 2023–24)",
   "50": "Vermont HOME Act (2023)"
  },
- "fit_window": "synthetic control fitted on 2005–2018 and evaluated on 2020–2024; 2019 is a gap year (D-078); difference-in-differences base = mean of 2016–2018",
+ "fit_window": "synthetic control fitted on 2005–2018 (main) or 2005–2017 and evaluated on 2020–2024; 2019 is a gap year (D-078); difference-in-differences base = mean of 2016–2018 (main) or 2015–2017",
  "model": {
   "baseline_2020_2024": {
    "p10": 22,
@@ -208,22 +672,37 @@
   }
  },
  "attribution": {
-  "note": "Component medians do not add: baseline p50 + increment p50 = 291, while the with-reform median is 378; most of the scored miss (378 − 266) reflects the right skew of the combined forecast (the very wide city baseline range), not either component's centre.",
-  "synthetic_control": {
-   "estimated_counterfactual": 98.5,
-   "model_baseline_p50": 111,
-   "baseline_gap_model_minus_estimate": 12.5,
-   "estimated_effect": 167.5,
-   "model_increment_p50": 180,
-   "effect_gap_model_minus_estimate": 12.5
-  },
-  "did_3yr_base": {
-   "estimated_counterfactual": 103.4,
-   "model_baseline_p50": 111,
-   "baseline_gap_model_minus_estimate": 7.6,
-   "estimated_effect": 162.6,
-   "model_increment_p50": 180,
-   "effect_gap_model_minus_estimate": 17.4
+  "label": "inconclusive",
+  "note": "No model-vs-effect comparison is drawn: the effect estimate did not pass the D-084 gate, so the scored miss cannot be split between the city baseline and the reform increment. Separately (arithmetic on the forecast alone, no estimate involved): component medians do not add — baseline p50 + increment p50 = 291, while the with-reform median is 378; the right skew of the combined forecast accounts for part of the scored gap (378 − 266).",
+  "point_values_not_attributed": {
+   "main_base_2016_2018": {
+    "synthetic_control": {
+     "counterfactual_units": 98.7,
+     "actual_minus_counterfactual": 167.3
+    },
+    "did": {
+     "counterfactual_units": 103.4,
+     "actual_minus_counterfactual": 162.6
+    },
+    "count_ratio": {
+     "counterfactual_units": 132.3,
+     "actual_minus_counterfactual": 133.7
+    }
+   },
+   "anticipation_free_base_2015_2017": {
+    "synthetic_control": {
+     "counterfactual_units": 100.6,
+     "actual_minus_counterfactual": 165.4
+    },
+    "did": {
+     "counterfactual_units": 64.9,
+     "actual_minus_counterfactual": 201.1
+    },
+    "count_ratio": {
+     "counterfactual_units": 80.4,
+     "actual_minus_counterfactual": 185.6
+    }
+   }
   }
  }
 }

@@ -4,70 +4,401 @@
  "treated_counties": 53,
  "control_counties": 1691,
  "excluded": "Oregon and New Hampshire (own ADU reforms), Michigan (sealed Grand Rapids's county), sealed cities' counties",
- "did": {
-  "att_log_by_year": {
-   "2007": 0.0268,
-   "2008": -0.2468,
-   "2009": -0.3139,
-   "2010": -0.2916,
-   "2011": -0.312,
-   "2012": -0.3026,
-   "2013": -0.216,
-   "2017": 0.0579,
-   "2018": 0.1051,
-   "2019": 0.1316
+ "result_label": "inconclusive — no attribution",
+ "gate": {
+  "label": "inconclusive — no attribution",
+  "failed_conditions": {
+   "main_base_2014_2016": [
+    "b_did_pretrend",
+    "c_placebo_rank"
+   ],
+   "anticipation_free_base_2013_2015": [
+    "b_did_pretrend",
+    "c_placebo_rank"
+   ]
   },
-  "counterfactual_units": {
-   "2018": 53015.5,
-   "2019": 53430.4
+  "thresholds": {
+   "sc_rmspe_pre_max": 0.1,
+   "did_pre_over_post_max": 0.5,
+   "placebo_p_max": 0.1,
+   "placebo_prefit_mult": 2.0,
+   "placebo_min_eligible": 9
   },
-  "actual_units": {
-   "2018": 58808.0,
-   "2019": 58541.0
-  },
-  "effect_units": 10903.1,
-  "counterfactual_total": 106445.9,
-  "pre_trend_att": {
-   "2007": 0.0268,
-   "2008": -0.2468,
-   "2009": -0.3139,
-   "2010": -0.2916,
-   "2011": -0.312,
-   "2012": -0.3026,
-   "2013": -0.216
-  },
-  "max_abs_pre_trend": 0.3139
+  "decision": "D-084",
+  "independence": "The synthetic control and the difference-in-differences use the same donors and the same series, so they are not independent: agreement between them is one piece of evidence, not two.",
+  "wording": "Inconclusive means the data cannot attribute an effect; it does not mean zero effect, and it does not mean the model is consistent with the outcome."
  },
- "did_placebo_states": {
-  "n": 47,
-  "treated_effect_share": 0.1024,
-  "share_of_placebos_as_large": 0.521
+ "variants": {
+  "main_base_2014_2016": {
+   "synthetic_control": {
+    "fit_years": [
+     2007,
+     2016
+    ],
+    "evaluation_years": [
+     2017,
+     2018,
+     2019
+    ],
+    "rmspe_pre_index": 0.0178,
+    "post_pre_ratio": 2.75,
+    "convergence": {
+     "iterations": 708,
+     "duality_gap": 9.92e-07,
+     "converged": true,
+     "tolerance": 1e-06
+    },
+    "weights": {
+     "10": 0.1869,
+     "13": 0.5186,
+     "21": 0.1191,
+     "29": 0.1137,
+     "30": 0.0234,
+     "49": 0.0382
+    },
+    "counterfactual_scored_units": 113807.6,
+    "effect_scored_units": 3541.4,
+    "placebo_space": {
+     "n_run": 47,
+     "n_dropped": {
+      "error": 0,
+      "no_ratio": 0,
+      "not_converged": 0
+     },
+     "n_kept": 47,
+     "n_eligible_prefit": 31,
+     "prefit_cut_rmspe": 0.0356,
+     "p_restricted": 0.844,
+     "p_unrestricted": 0.729
+    },
+    "leave_one_donor_out": {
+     "donors": {
+      "10": {
+       "weight": 0.1869,
+       "effect_scored_units": 7419.8,
+       "converged": true
+      },
+      "13": {
+       "weight": 0.5186,
+       "effect_scored_units": 2793.2,
+       "converged": true
+      },
+      "21": {
+       "weight": 0.1191,
+       "effect_scored_units": 4458.0,
+       "converged": true
+      },
+      "29": {
+       "weight": 0.1137,
+       "effect_scored_units": 1626.5,
+       "converged": true
+      },
+      "30": {
+       "weight": 0.0234,
+       "effect_scored_units": 4326.9,
+       "converged": true
+      },
+      "49": {
+       "weight": 0.0382,
+       "effect_scored_units": 4803.5,
+       "converged": true
+      }
+     },
+     "effect_range": [
+      1626.5,
+      7419.8
+     ],
+     "sign_stable": true
+    }
+   },
+   "did": {
+    "base": [
+     2014,
+     2016
+    ],
+    "att_log_by_year": {
+     "2007": 0.0268,
+     "2008": -0.2468,
+     "2009": -0.3139,
+     "2010": -0.2916,
+     "2011": -0.312,
+     "2012": -0.3026,
+     "2013": -0.216,
+     "2017": 0.0579,
+     "2018": 0.1051,
+     "2019": 0.1316
+    },
+    "pre_trend_years": [
+     2007,
+     2013
+    ],
+    "max_abs_pre_trend": 0.3139,
+    "pre_trend_rms": 0.2621,
+    "pre_trend_sd": 0.1218,
+    "post_att_scored": {
+     "2018": 0.1051,
+     "2019": 0.1316
+    },
+    "min_abs_post_att": 0.1051,
+    "post_att_same_sign": true,
+    "counterfactual_scored_units": 106445.9,
+    "effect_scored_units": 10903.1,
+    "placebo": {
+     "unit": "donor group treated in turn",
+     "statistic": "effect_share",
+     "treated_statistic": 0.1024,
+     "n_run": 47,
+     "n_dropped": 0,
+     "n_eligible_prefit": 45,
+     "prefit_cut_rms": 0.5241,
+     "p_restricted": 0.522,
+     "p_unrestricted": 0.521
+    },
+    "leave_one_donor_out": {
+     "n": 47,
+     "effect_range": [
+      9714.9,
+      12334.9
+     ],
+     "sign_stable": true
+    }
+   },
+   "conditions": {
+    "a_synthetic_prefit": {
+     "pass": true,
+     "value": 0.0178,
+     "threshold": 0.1,
+     "converged": true
+    },
+    "b_did_pretrend": {
+     "pass": false,
+     "value": 0.3139,
+     "threshold": 0.0525,
+     "post_same_sign": true
+    },
+    "c_placebo_rank": {
+     "pass": false,
+     "synthetic_p": 0.844,
+     "synthetic_eligible": 31,
+     "did_p": 0.522,
+     "did_eligible": 45,
+     "threshold": 0.1
+    },
+    "d_leave_one_out": {
+     "pass": true,
+     "synthetic_sign_stable": true,
+     "did_sign_stable": true
+    }
+   },
+   "estimators_agree_in_sign": true
+  },
+  "anticipation_free_base_2013_2015": {
+   "synthetic_control": {
+    "fit_years": [
+     2007,
+     2015
+    ],
+    "evaluation_years": [
+     2017,
+     2018,
+     2019
+    ],
+    "rmspe_pre_index": 0.0194,
+    "post_pre_ratio": 3.673,
+    "convergence": {
+     "iterations": 380,
+     "duality_gap": 9.85e-07,
+     "converged": true,
+     "tolerance": 1e-06
+    },
+    "weights": {
+     "10": 0.1805,
+     "13": 0.5097,
+     "21": 0.0919,
+     "29": 0.2024,
+     "30": 0.0155
+    },
+    "counterfactual_scored_units": 112043.5,
+    "effect_scored_units": 5305.5,
+    "placebo_space": {
+     "n_run": 47,
+     "n_dropped": {
+      "error": 0,
+      "no_ratio": 0,
+      "not_converged": 0
+     },
+     "n_kept": 47,
+     "n_eligible_prefit": 35,
+     "prefit_cut_rmspe": 0.0388,
+     "p_restricted": 0.833,
+     "p_unrestricted": 0.729
+    },
+    "leave_one_donor_out": {
+     "donors": {
+      "10": {
+       "weight": 0.1805,
+       "effect_scored_units": 9353.2,
+       "converged": true
+      },
+      "13": {
+       "weight": 0.5097,
+       "effect_scored_units": 5817.3,
+       "converged": true
+      },
+      "21": {
+       "weight": 0.0919,
+       "effect_scored_units": 4874.5,
+       "converged": true
+      },
+      "29": {
+       "weight": 0.2024,
+       "effect_scored_units": 1572.5,
+       "converged": true
+      },
+      "30": {
+       "weight": 0.0155,
+       "effect_scored_units": 5280.3,
+       "converged": true
+      }
+     },
+     "effect_range": [
+      1572.5,
+      9353.2
+     ],
+     "sign_stable": true
+    }
+   },
+   "did": {
+    "base": [
+     2013,
+     2015
+    ],
+    "att_log_by_year": {
+     "2007": 0.1379,
+     "2008": -0.1358,
+     "2009": -0.2028,
+     "2010": -0.1805,
+     "2011": -0.201,
+     "2012": -0.1916,
+     "2016": 0.2281,
+     "2017": 0.1689,
+     "2018": 0.2161,
+     "2019": 0.2427
+    },
+    "pre_trend_years": [
+     2007,
+     2016
+    ],
+    "max_abs_pre_trend": 0.2281,
+    "pre_trend_rms": 0.1853,
+    "pre_trend_sd": 0.1816,
+    "post_att_scored": {
+     "2018": 0.2161,
+     "2019": 0.2427
+    },
+    "min_abs_post_att": 0.2161,
+    "post_att_same_sign": true,
+    "counterfactual_scored_units": 101213.3,
+    "effect_scored_units": 16135.7,
+    "placebo": {
+     "unit": "donor group treated in turn",
+     "statistic": "effect_share",
+     "treated_statistic": 0.1594,
+     "n_run": 47,
+     "n_dropped": 0,
+     "n_eligible_prefit": 45,
+     "prefit_cut_rms": 0.3706,
+     "p_restricted": 0.457,
+     "p_unrestricted": 0.458
+    },
+    "leave_one_donor_out": {
+     "n": 47,
+     "effect_range": [
+      14624.5,
+      18131.6
+     ],
+     "sign_stable": true
+    }
+   },
+   "conditions": {
+    "a_synthetic_prefit": {
+     "pass": true,
+     "value": 0.0194,
+     "threshold": 0.1,
+     "converged": true
+    },
+    "b_did_pretrend": {
+     "pass": false,
+     "value": 0.2281,
+     "threshold": 0.108,
+     "post_same_sign": true
+    },
+    "c_placebo_rank": {
+     "pass": false,
+     "synthetic_p": 0.833,
+     "synthetic_eligible": 35,
+     "did_p": 0.457,
+     "did_eligible": 45,
+     "threshold": 0.1
+    },
+    "d_leave_one_out": {
+     "pass": true,
+     "synthetic_sign_stable": true,
+     "did_sign_stable": true
+    }
+   },
+   "estimators_agree_in_sign": true
+  }
  },
- "synthetic_control": {
+ "base_year_sensitivity": {
+  "by_variant": {
+   "main_base_2014_2016": {
+    "did_effect_scored_units": 10903.1,
+    "synthetic_effect_scored_units": 3541.4
+   },
+   "anticipation_free_base_2013_2015": {
+    "did_effect_scored_units": 16135.7,
+    "synthetic_effect_scored_units": 5305.5
+   }
+  },
+  "effect_range_scored_units": [
+   3541.4,
+   16135.7
+  ],
+  "note": "Main base 2014–16 includes 2016, when the laws passed (anticipation); the anticipation-free variant uses 2013–15 and fits the synthetic control through 2015."
+ },
+ "synthetic_control_main_detail": {
   "weights": {
-   "08": 0.0079,
-   "10": 0.1802,
-   "13": 0.5185,
-   "21": 0.1251,
-   "29": 0.0725,
-   "30": 0.0231,
-   "49": 0.0517
+   "10": 0.1869,
+   "13": 0.5186,
+   "21": 0.1191,
+   "29": 0.1137,
+   "30": 0.0234,
+   "49": 0.0382
   },
+  "donors_weight_above_0.001": 6,
+  "effective_donors": 3.0,
   "counterfactual_units": {
-   "2017": 55278.5,
-   "2018": 57186.7,
-   "2019": 57285.6
+   "2017": 55175.0,
+   "2018": 56873.6,
+   "2019": 56934.0
   },
   "actual_units": {
    "2017": 57088.0,
    "2018": 58808.0,
    "2019": 58541.0
   },
-  "effect_units": 4686.2,
-  "counterfactual_total": 169750.8,
-  "rmspe_pre_index": 0.0186,
-  "rmspe_post_index": 0.0423,
-  "post_pre_ratio": 2.28,
+  "effect_units": 5454.5,
+  "counterfactual_total": 168982.5,
+  "rmspe_pre_index": 0.0178,
+  "rmspe_post_index": 0.0489,
+  "post_pre_ratio": 2.75,
+  "convergence": {
+   "iterations": 708,
+   "duality_gap": 9.92e-07,
+   "converged": true,
+   "tolerance": 1e-06
+  },
   "path_index": {
    "2007": [
     1.827,
@@ -75,15 +406,15 @@
    ],
    "2008": [
     0.867,
-    0.901
+    0.899
    ],
    "2009": [
     0.683,
-    0.657
+    0.658
    ],
    "2010": [
     0.687,
-    0.666
+    0.667
    ],
    "2011": [
     0.58,
@@ -99,11 +430,11 @@
    ],
    "2014": [
     1.05,
-    1.061
+    1.06
    ],
    "2015": [
     1.223,
-    1.203
+    1.204
    ],
    "2016": [
     1.347,
@@ -111,31 +442,24 @@
    ],
    "2017": [
     1.53,
-    1.482
+    1.479
    ],
    "2018": [
     1.576,
-    1.533
+    1.524
    ],
    "2019": [
     1.569,
-    1.535
+    1.526
    ]
-  },
-  "scored_years": {
-   "counterfactual_total": 114472.3,
-   "effect_units": 2876.7
   }
- },
- "synthetic_placebo_space": {
-  "n": 47,
-  "treated_post_pre_ratio": 2.28,
-  "share_of_placebos_as_large": 0.771
  },
  "synthetic_placebo_time": {
   "fake_reform": 2013,
-  "post_pre_ratio": 4.617,
-  "effect_units_2013_2015": 8517.7
+  "post_pre_ratio": 4.96,
+  "effect_units_2013_2015": 8715.8,
+  "treated_post_pre_ratio": 2.75,
+  "exceeds_treated": true
  },
  "model": {
   "baseline_2018_2019": {
@@ -153,6 +477,10 @@
    "p50": 12618,
    "p90": 22442
   },
-  "note": "The model's baseline is all permits (units_total); the estimators use 1-unit permits, where detached ADUs are counted when BPS counts them at all (conversions are excluded by BPS definition), so the effect comparison is with the ADU increment, not the baseline level."
+  "note": "The model's baseline is all permits (units_total); the estimators use 1-unit permits, where detached ADUs are counted when BPS counts them at all (conversions are excluded by BPS definition), so a comparison would be with the ADU increment, not the baseline level."
+ },
+ "comparison_with_model": {
+  "label": "inconclusive",
+  "note": "No model-vs-effect comparison is drawn: the effect estimate did not pass the D-084 gate."
  }
 }

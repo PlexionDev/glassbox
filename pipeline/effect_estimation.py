@@ -4,29 +4,44 @@ What:   Two estimators of a reform's effect on the scored permit series, each wi
           - sibling-blend synthetic control: non-negative weights summing to 1 on donor places, fitted to the treated
             place's pre-reform series (each series indexed to its own pre-reform mean), giving a no-reform
             counterfactual after the reform; placebos in space (each donor treated in turn) and in time (a fake reform
-            date inside the pre-period);
-          - Callaway–Sant'Anna difference-in-differences (one treated cohort, never-treated donors, base period the
-            last pre-reform year, outcome log(1 + units)): ATT by event time (an event study, with the pre-reform
+            date inside the pre-period); leave-one-donor-out for every donor with positive weight;
+          - Callaway–Sant'Anna difference-in-differences (one treated cohort, never-treated donors, base = mean of the
+            last pre-reform years, outcome log(1 + units)): ATT by event time (an event study, with the pre-reform
             ATTs as the pre-trend check), turned into units through each treated unit's own level; placebo
-            distribution from donors treated in turn.
-        Then the comparison with the model: estimated no-reform counterfactual vs the model's baseline, and estimated
-        effect vs the model's increment, over the scored years.
+            distribution from donors treated in turn; leave-one-donor-out.
+        Both run twice: with the main base years and with base years moved one year earlier, out of the reform's
+        anticipation window. The two estimators use the same donors and series, so they are NOT two independent
+        confirmations of one another.
+        The D-084 gate then labels the case "estimated effect" only if every condition holds in both variants:
+          (a) synthetic control converged and its pre-RMSPE (index scale) ≤ 0.10;
+          (b) DiD post ATTs share one sign and max |pre-trend ATT| ≤ 0.5 × the smallest |post ATT|;
+          (c) placebo rank p ≤ 0.10 for both estimators, placebos restricted to pre-fit ≤ 2× the treated unit's,
+              at least 9 eligible placebos;
+          (d) the scored-years effect keeps its sign when each donor is left out.
+        Otherwise the label is "inconclusive — no attribution" (never "zero effect", never "consistent with the
+        model"), and no model comparison is drawn.
 Cases:  ca_adu_2017 — California counties' 1-unit permits (BPS county table), reform 2017, effect over 2018–2019
           (the scored years, before the 2020 laws), donors: counties of other states except Oregon and New Hampshire
           (own ADU reforms in the window), Michigan (holds sealed Grand Rapids's county) and every sealed county.
         mpls_2040_2019 — Minneapolis units in 2–4 unit buildings: 2000–2018 from the as-of build, 2020–2024 only from
           the D-079 score record (2019 is left out: its region file also holds sealed Grand Rapids's year, D-078);
           donors: Northeast-region cities (the one BPS region holding no sealed place), full 2000–2024 records.
+          Adds a count-scale robustness line (ratio of pooled counts, the two-period Poisson DiD), since log(1 + y)
+          on small counts bends the DiD.
 Why:    "Did the forecast contain what happened" (the score) does not say which part missed; comparing the estimated
-        counterfactual and effect with the model's baseline and increment does (program §3 Stage C).
+        counterfactual and effect with the model's baseline and increment does (program §3 Stage C) — but only when
+        the estimate passes the gate (D-084).
 Output: validation/retrocasts/<case>/effect_estimation.json and event_study.svg
 Usage:  uv run python -m pipeline.effect_estimation {ca_adu_2017|mpls_2040_2019}
 """
 
 from __future__ import annotations
 
+import datetime as dt
 import json
 import math
+import subprocess
+import textwrap
 import sys
 from pathlib import Path
 
@@ -34,30 +49,63 @@ import polars as pl
 
 from pipeline.retrocast import CASE_OUT, ROOT, _fetch, sealed_places
 
-ITER = 600
+ITER = 50_000          # Frank–Wolfe iteration cap
+FW_TOL = 1e-6          # convergence: duality gap (an upper bound on the objective's distance from its minimum)
+W_MIN = 0.001          # a donor with weight above this counts as "positive weight" for leave-one-donor-out
+
+# D-084 gate thresholds (fixed before the E-059 re-run; apply to every later case)
+GATE = {"sc_rmspe_pre_max": 0.10, "did_pre_over_post_max": 0.5, "placebo_p_max": 0.10, "placebo_prefit_mult": 2.0,
+        "placebo_min_eligible": 9}
+EFFECT = "estimated effect"
+INCONCLUSIVE = "inconclusive — no attribution"
 
 
 # ---------------------------------------------------------------- estimators (pure Python, small problems)
 
-def simplex_weights(y: list[float], X: list[list[float]], iters: int = ITER) -> list[float]:
-    """min ||y − Σ w_j X_j||² over w ≥ 0, Σ w = 1 (Frank–Wolfe on the simplex). X: one series per donor."""
+def simplex_fit(y: list[float], X: list[list[float]], iters: int = ITER, tol: float = FW_TOL) -> dict:
+    """min ||y − Σ w_j X_j||² over w ≥ 0, Σ w = 1 by pairwise Frank–Wolfe on the simplex (X: one series per donor).
+
+    Works on the Gram matrix, so each step costs O(J). Stops when the Frank–Wolfe duality gap — an upper bound on how
+    far the objective is above its minimum — falls to `tol`; reports iterations, the final gap and whether it got there."""
     J, T = len(X), len(y)
+    if J == 0:
+        raise ValueError("no donors")
+    G = [[sum(X[i][t] * X[j][t] for t in range(T)) for j in range(J)] for i in range(J)]
+    b = [sum(X[j][t] * y[t] for t in range(T)) for j in range(J)]
     w = [1.0 / J] * J
-    for k in range(iters):
-        fit = [sum(w[j] * X[j][t] for j in range(J)) for t in range(T)]
-        r = [fit[t] - y[t] for t in range(T)]
-        grad = [2 * sum(r[t] * X[j][t] for t in range(T)) for j in range(J)]
-        s = min(range(J), key=lambda j: grad[j])
-        d = [(1.0 if j == s else 0.0) - w[j] for j in range(J)]
-        # exact line search for the quadratic along d
-        Xd = [sum(d[j] * X[j][t] for j in range(J)) for t in range(T)]
-        num = -sum(r[t] * Xd[t] for t in range(T))
-        den = sum(v * v for v in Xd)
-        gamma = max(0.0, min(1.0, num / den)) if den > 0 else 0.0
-        if gamma == 0.0:
+    Gw = [sum(G[i][j] * w[j] for j in range(J)) for i in range(J)]
+    gap, k = float("inf"), 0
+    for k in range(1, iters + 1):
+        grad = [2 * (Gw[j] - b[j]) for j in range(J)]
+        s = min(range(J), key=grad.__getitem__)
+        gap = sum(grad[j] * w[j] for j in range(J)) - grad[s]
+        if gap <= tol:
+            Gw = [sum(G[i][j] * w[j] for j in range(J)) for i in range(J)]  # no drift from the incremental updates
+            grad = [2 * (Gw[j] - b[j]) for j in range(J)]
+            s = min(range(J), key=grad.__getitem__)
+            gap = sum(grad[j] * w[j] for j in range(J)) - grad[s]
+            if gap <= tol:
+                break
+        a = max((j for j in range(J) if w[j] > 0), key=grad.__getitem__)
+        if a == s:
             break
-        w = [w[j] + gamma * d[j] for j in range(J)]
-    return w
+        curv = G[s][s] + G[a][a] - 2 * G[s][a]
+        step = (grad[a] - grad[s]) / (2 * curv) if curv > 0 else w[a]
+        gamma = max(0.0, min(w[a], step))
+        if gamma <= 0:
+            break
+        w[s] += gamma
+        w[a] -= gamma
+        if w[a] < 1e-15:
+            w[a] = 0.0
+        for i in range(J):
+            Gw[i] += gamma * (G[i][s] - G[i][a])
+    obj = sum((sum(w[j] * X[j][t] for j in range(J)) - y[t]) ** 2 for t in range(T))
+    return {"weights": w, "iterations": k, "duality_gap": max(gap, 0.0), "converged": gap <= tol, "objective": obj}
+
+
+def simplex_weights(y: list[float], X: list[list[float]], iters: int = ITER) -> list[float]:
+    return simplex_fit(y, X, iters)["weights"]
 
 
 def index_series(s: dict[int, float], pre: list[int]) -> dict[int, float] | None:
@@ -65,19 +113,41 @@ def index_series(s: dict[int, float], pre: list[int]) -> dict[int, float] | None
     return {y: v / m for y, v in s.items()} if m > 0 else None
 
 
-def synth(treated: dict[int, float], donors: dict[str, dict[int, float]], pre: list[int], post: list[int]) -> dict:
+def synth_core(treated: dict[int, float], donors: dict[str, dict[int, float]], pre: list[int], post: list[int]) -> dict:
+    """Raw synthetic-control fit (unrounded). Raises ValueError when the treated series has no positive pre mean."""
     ti = index_series(treated, pre)
+    if ti is None:
+        raise ValueError("treated series has no positive pre-period mean")
     di = {k: v for k, v in ((k, index_series(s, pre)) for k, s in donors.items()) if v is not None}
     keys = sorted(di)
-    w = simplex_weights([ti[y] for y in pre], [[di[k][y] for y in pre] for k in keys])
+    fw = simplex_fit([ti[y] for y in pre], [[di[k][y] for y in pre] for k in keys])
+    w = fw["weights"]
     cf = {y: sum(w[j] * di[keys[j]][y] for j in range(len(keys))) for y in pre + post}
     level = sum(treated[y] for y in pre) / len(pre)
     rmspe_pre = math.sqrt(sum((ti[y] - cf[y]) ** 2 for y in pre) / len(pre))
     rmspe_post = math.sqrt(sum((ti[y] - cf[y]) ** 2 for y in post) / len(post))
-    return {"weights": {keys[j]: round(w[j], 4) for j in range(len(keys)) if w[j] > 0.005},
+    return {"keys": keys, "w": dict(zip(keys, w)), "ti": ti, "cf": cf, "level": level, "rmspe_pre": rmspe_pre,
+            "rmspe_post": rmspe_post, "ratio": rmspe_post / rmspe_pre if rmspe_pre > 0 else None, "fw": fw}
+
+
+def _effect(treated: dict[int, float], core: dict, years: list[int]) -> float:
+    return sum(treated[y] - core["cf"][y] * core["level"] for y in years)
+
+
+def _conv(fw: dict) -> dict:
+    return {"iterations": fw["iterations"], "duality_gap": float(f"{fw['duality_gap']:.3g}"), "converged": fw["converged"], "tolerance": FW_TOL}
+
+
+def synth(treated: dict[int, float], donors: dict[str, dict[int, float]], pre: list[int], post: list[int]) -> dict:
+    c = synth_core(treated, donors, pre, post)
+    w, cf, level, ti = c["w"], c["cf"], c["level"], c["ti"]
+    return {"weights": {k: round(v, 4) for k, v in w.items() if v > 0.005},
+            "donors_weight_above_0.001": sum(1 for v in w.values() if v > W_MIN),
+            "effective_donors": round(1 / sum(v * v for v in w.values()), 2),
             "counterfactual_units": {y: round(cf[y] * level, 1) for y in post}, "actual_units": {y: treated[y] for y in post},
-            "effect_units": round(sum(treated[y] - cf[y] * level for y in post), 1), "counterfactual_total": round(sum(cf[y] * level for y in post), 1),
-            "rmspe_pre_index": round(rmspe_pre, 4), "rmspe_post_index": round(rmspe_post, 4), "post_pre_ratio": round(rmspe_post / rmspe_pre, 3) if rmspe_pre > 0 else None,
+            "effect_units": round(_effect(treated, c, post), 1), "counterfactual_total": round(sum(cf[y] * level for y in post), 1),
+            "rmspe_pre_index": round(c["rmspe_pre"], 4), "rmspe_post_index": round(c["rmspe_post"], 4),
+            "post_pre_ratio": round(c["ratio"], 3) if c["ratio"] is not None else None, "convergence": _conv(c["fw"]),
             "path_index": {y: [round(ti[y], 3), round(cf[y], 3)] for y in pre + post}}
 
 
@@ -98,46 +168,258 @@ def did(treated: dict[str, dict[int, float]], controls: dict[str, dict[int, floa
             "actual_units": act, "effect_units": round(sum(act[y] - cf[y] for y in post), 1), "counterfactual_total": round(sum(cf.values()), 1)}
 
 
+def count_ratio(treated: dict[int, float], controls: dict[str, dict[int, float]], base: list[int], post: list[int],
+                pre: list[int]) -> dict:
+    """Count-scale DiD on pooled counts: counterfactual_y = treated base mean × (pooled controls_y ÷ pooled controls'
+    base mean). With one treated unit and pooled controls this rate ratio is the two-period Poisson DiD (unit and period
+    fixed effects); the Poisson interval ignores over-dispersion, so the placebo spread is the honest uncertainty."""
+    pool = {y: sum(s[y] for s in controls.values()) for y in set(base) | set(post) | set(pre)}
+    tb, cb = sum(treated[y] for y in base) / len(base), sum(pool[y] for y in base) / len(base)
+    if tb <= 0 or cb <= 0:
+        raise ValueError("zero base")
+    cf = {y: tb * pool[y] / cb for y in post}
+    t_post, cf_post = sum(treated[y] for y in post), sum(cf.values())
+    rr = t_post / cf_post
+    se = math.sqrt(1 / t_post + 1 / sum(treated[y] for y in base) + 1 / sum(pool[y] for y in post) + 1 / sum(pool[y] for y in base)) if t_post > 0 else None
+    pre_ratio = {y: round(treated[y] / (tb * pool[y] / cb), 3) for y in pre if y not in base and pool[y] > 0}
+    return {"rate_ratio": round(rr, 3), "log_rate_ratio": round(math.log(rr), 4) if rr > 0 else float("-inf"),
+            "poisson_90pct_rate_ratio": [round(rr * math.exp(-1.645 * se), 3), round(rr * math.exp(1.645 * se), 3)] if se else None,
+            "counterfactual_units": {y: round(v, 1) for y, v in cf.items()}, "counterfactual_total": round(cf_post, 1),
+            "effect_units": round(t_post - cf_post, 1), "pre_period_actual_over_counterfactual": pre_ratio}
+
+
 def placebo_space(fn, donors: dict, n_max: int = 60) -> list[float]:
-    """Each donor (up to n_max, in key order) treated in turn against the rest: the estimator's value for it."""
+    """Each donor (up to n_max, in key order) treated in turn against the rest: the estimator's value for it. A placebo
+    that fails (exception or None) is dropped, never scored."""
     out = []
     for k in sorted(donors)[:n_max]:
         rest = {j: v for j, v in donors.items() if j != k}
         try:
-            out.append(fn(donors[k], rest, k))
-        except (ZeroDivisionError, KeyError, TypeError):
+            v = fn(donors[k], rest, k)
+        except (ZeroDivisionError, KeyError, TypeError, ValueError):
             continue
+        if v is not None:
+            out.append(v)
     return out
 
 
-def pctile(xs: list[float], v: float) -> float:
+def pctile(xs: list[float], v: float, digits: int | None = 3) -> float:
     """Share of placebo values at least as large in absolute value, the treated unit counted in (rank-based p-value)."""
-    return round((1 + sum(1 for x in xs if abs(x) >= abs(v))) / (1 + len(xs)), 3)
+    p = (1 + sum(1 for x in xs if abs(x) >= abs(v))) / (1 + len(xs))
+    return round(p, digits) if digits is not None else p
+
+
+def _sign(v: float) -> int:
+    return (v > 0) - (v < 0)
+
+
+def _sd(xs: list[float]) -> float:
+    m = sum(xs) / len(xs)
+    return math.sqrt(sum((x - m) ** 2 for x in xs) / max(1, len(xs) - 1))
+
+
+# ---------------------------------------------------------------- one specification (variant) and the D-084 gate
+
+def run_variant(*, sc_treated: dict[int, float], sc_donors: dict[str, dict[int, float]], sc_pre: list[int], sc_post: list[int],
+                did_treated: dict[str, dict[int, float]], did_controls: dict[str, dict[int, float]],
+                did_groups: dict[str, list[str]], did_years: list[int], did_pre: list[int], base: list[int],
+                scored: list[int], did_stat: str) -> dict:
+    """Both estimators for one base/fit-window choice, with every quantity the D-084 gate reads.
+
+    did_groups: donor groups left out / treated in turn for the DiD placebos and leave-one-out (California: states,
+    Minneapolis: single cities). did_stat: the DiD placebo statistic, "effect_share" (effect ÷ counterfactual over the
+    scored years) or "mean_post_att" (mean ATT over the scored years). did_pre: the pre-reform years; the pre-trend is
+    every one of them outside the base."""
+    # synthetic control
+    core = synth_core(sc_treated, sc_donors, sc_pre, sc_post)
+    sc_eff = _effect(sc_treated, core, scored)
+    plac, failed = [], {"error": 0, "no_ratio": 0, "not_converged": 0}
+    for k in sorted(sc_donors):
+        rest = {j: v for j, v in sc_donors.items() if j != k}
+        try:
+            ck = synth_core(sc_donors[k], rest, sc_pre, sc_post)
+        except (ZeroDivisionError, ValueError):
+            failed["error"] += 1
+            continue
+        if ck["ratio"] is None:
+            failed["no_ratio"] += 1
+        elif not ck["fw"]["converged"]:
+            failed["not_converged"] += 1
+        else:
+            plac.append((ck["rmspe_pre"], ck["ratio"]))
+    cut = GATE["placebo_prefit_mult"] * core["rmspe_pre"]
+    elig = [r for p, r in plac if p <= cut]
+    ratio = core["ratio"] if core["ratio"] is not None else float("inf")
+    sc_p_raw = (1 + sum(1 for r in elig if r >= ratio)) / (1 + len(elig))
+    sc_p = round(sc_p_raw, 3)
+    sc_p_all = round((1 + sum(1 for _, r in plac if r >= ratio)) / (1 + len(plac)), 3)
+    loo = {}
+    for k, wk in sorted(core["w"].items()):
+        if wk > W_MIN:
+            ck = synth_core(sc_treated, {j: v for j, v in sc_donors.items() if j != k}, sc_pre, sc_post)
+            loo[k] = {"weight": round(wk, 4), "effect_scored_units": round(_effect(sc_treated, ck, scored), 1), "converged": ck["fw"]["converged"]}
+    loo_eff = [v["effect_scored_units"] for v in loo.values()]
+    sc_loo_stable = _sign(sc_eff) != 0 and all(_sign(v) == _sign(sc_eff) for v in loo_eff)
+    sc = {"fit_years": [sc_pre[0], sc_pre[-1]], "evaluation_years": sc_post, "rmspe_pre_index": round(core["rmspe_pre"], 4),
+          "post_pre_ratio": round(core["ratio"], 3) if core["ratio"] is not None else None, "convergence": _conv(core["fw"]),
+          "weights": {k: round(v, 4) for k, v in core["w"].items() if v > 0.005},
+          "counterfactual_scored_units": round(sum(core["cf"][y] * core["level"] for y in scored), 1),
+          "effect_scored_units": round(sc_eff, 1),
+          "placebo_space": {"n_run": len(sc_donors), "n_dropped": failed, "n_kept": len(plac), "n_eligible_prefit": len(elig),
+                            "prefit_cut_rmspe": round(cut, 4), "p_restricted": sc_p, "p_unrestricted": sc_p_all},
+          "leave_one_donor_out": {"donors": loo, "effect_range": [min(loo_eff, default=None), max(loo_eff, default=None)],
+                                  "sign_stable": sc_loo_stable}}
+    # difference-in-differences
+    def stat(r: dict) -> float:
+        if did_stat == "effect_share":
+            return r["effect_units"] / r["counterfactual_total"]
+        return sum(r["att_log_by_year"][y] for y in scored) / len(scored)
+    def pre_rms(r: dict) -> float:
+        v = [r["att_log_by_year"][y] for y in did_pre if y not in base]
+        return math.sqrt(sum(x * x for x in v) / len(v))
+    d = did(did_treated, did_controls, did_years, base, scored)
+    pre_att = {y: d["att_log_by_year"][y] for y in did_pre if y not in base}
+    post_att = [d["att_log_by_year"][y] for y in scored]
+    d_stat, d_rms = stat(d), pre_rms(d)
+    dplac, dfail, dloo = [], 0, []
+    for g, keys in sorted(did_groups.items()):
+        ks = set(keys)
+        rest = {k: v for k, v in did_controls.items() if k not in ks}
+        dloo.append(did(did_treated, rest, did_years, base, scored)["effect_units"])
+        try:
+            r = did({k: did_controls[k] for k in keys}, rest, did_years, base, scored)
+            dplac.append((pre_rms(r), stat(r)))
+        except (ZeroDivisionError, ValueError, KeyError):
+            dfail += 1
+    dcut = GATE["placebo_prefit_mult"] * d_rms
+    delig = [s for p, s in dplac if p <= dcut]
+    d_p_raw = pctile(delig, d_stat, None)
+    d_p = round(d_p_raw, 3)
+    d_loo_stable = _sign(d["effect_units"]) != 0 and all(_sign(v) == _sign(d["effect_units"]) for v in dloo)
+    max_pre = max(abs(v) for v in pre_att.values())
+    min_post = min(abs(v) for v in post_att)
+    same_sign = len({_sign(v) for v in post_att}) == 1 and _sign(post_att[0]) != 0
+    dd = {"base": [base[0], base[-1]], "att_log_by_year": d["att_log_by_year"], "pre_trend_years": [min(pre_att), max(pre_att)],
+          "max_abs_pre_trend": round(max_pre, 4), "pre_trend_rms": round(d_rms, 4), "pre_trend_sd": round(_sd(list(pre_att.values())), 4),
+          "post_att_scored": dict(zip(scored, post_att)), "min_abs_post_att": round(min_post, 4), "post_att_same_sign": same_sign,
+          "counterfactual_scored_units": d["counterfactual_total"], "effect_scored_units": d["effect_units"],
+          "placebo": {"unit": "donor group treated in turn", "statistic": did_stat, "treated_statistic": round(d_stat, 4),
+                      "n_run": len(did_groups), "n_dropped": dfail, "n_eligible_prefit": len(delig), "prefit_cut_rms": round(dcut, 4),
+                      "p_restricted": d_p, "p_unrestricted": pctile([s for _, s in dplac], d_stat)},
+          "leave_one_donor_out": {"n": len(dloo), "effect_range": [min(dloo, default=None), max(dloo, default=None)], "sign_stable": d_loo_stable}}
+    cond = {
+        "a_synthetic_prefit": {"pass": core["fw"]["converged"] and core["rmspe_pre"] <= GATE["sc_rmspe_pre_max"],
+                               "value": round(core["rmspe_pre"], 4), "threshold": GATE["sc_rmspe_pre_max"], "converged": core["fw"]["converged"]},
+        "b_did_pretrend": {"pass": same_sign and max_pre <= GATE["did_pre_over_post_max"] * min_post,
+                           "value": round(max_pre, 4), "threshold": round(GATE["did_pre_over_post_max"] * min_post, 4), "post_same_sign": same_sign},
+        "c_placebo_rank": {"pass": len(elig) >= GATE["placebo_min_eligible"] and sc_p_raw <= GATE["placebo_p_max"]
+                           and len(delig) >= GATE["placebo_min_eligible"] and d_p_raw <= GATE["placebo_p_max"],
+                           "synthetic_p": sc_p, "synthetic_eligible": len(elig), "did_p": d_p, "did_eligible": len(delig),
+                           "threshold": GATE["placebo_p_max"]},
+        "d_leave_one_out": {"pass": sc_loo_stable and d_loo_stable, "synthetic_sign_stable": sc_loo_stable, "did_sign_stable": d_loo_stable},
+    }
+    return {"synthetic_control": sc, "did": dd, "conditions": cond,
+            "estimators_agree_in_sign": _sign(sc_eff) == _sign(d["effect_units"]), "_did_raw": d}
+
+
+def gate(variants: dict[str, dict]) -> dict:
+    """D-084: "estimated effect" only if every condition holds in every variant; else "inconclusive — no attribution"."""
+    failed = {name: [c for c, v in r["conditions"].items() if not v["pass"]] for name, r in variants.items()}
+    ok = all(not f for f in failed.values())
+    return {"label": EFFECT if ok else INCONCLUSIVE, "failed_conditions": failed, "thresholds": dict(GATE), "decision": "D-084",
+            "independence": "The synthetic control and the difference-in-differences use the same donors and the same series, "
+                            "so they are not independent: agreement between them is one piece of evidence, not two.",
+            "wording": "Inconclusive means the data cannot attribute an effect; it does not mean zero effect, and it does not mean "
+                       "the model is consistent with the outcome."}
 
 
 # ---------------------------------------------------------------- charts (plain SVG)
 
-def svg_event_study(title: str, att: dict[int, float], placebo: dict[int, list[float]], ref: int, path: Path) -> None:
-    ys = sorted(att)
-    lo = min(min(att.values()), min((min(v) for v in placebo.values() if v), default=0)) - 0.1
-    hi = max(max(att.values()), max((max(v) for v in placebo.values() if v), default=0)) + 0.1
-    W, H, L, B = 640, 300, 50, 40
-    X = lambda y: L + (y - ys[0]) / max(1, ys[-1] - ys[0]) * (W - L - 20)
-    Y = lambda v: H - B - (v - lo) / (hi - lo) * (H - B - 30)
-    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" font-family="sans-serif" font-size="11">',
-             f'<text x="{L}" y="18" font-size="13">{title}</text>',
-             f'<line x1="{L}" y1="{Y(0):.1f}" x2="{W-20}" y2="{Y(0):.1f}" stroke="#999"/>',
-             f'<line x1="{X(ref-0.5):.1f}" y1="30" x2="{X(ref-0.5):.1f}" y2="{H-B}" stroke="#bbb" stroke-dasharray="4 3"/>']
-    for y in ys:
-        p = sorted(placebo.get(y, []))
-        if len(p) >= 10:
-            a, b = p[len(p) // 20], p[(19 * len(p)) // 20]
-            parts.append(f'<rect x="{X(y)-4:.1f}" y="{Y(b):.1f}" width="8" height="{max(1, Y(a)-Y(b)):.1f}" fill="#ddd"/>')
-        parts.append(f'<circle cx="{X(y):.1f}" cy="{Y(att[y]):.1f}" r="3.5" fill="#1f4e79"/>')
-        parts.append(f'<text x="{X(y)-12:.1f}" y="{H-B+15}">{y}</text>')
-    parts.append(f'<text x="{L}" y="{H-8}">ATT on log(1 + permits) by year; grey bars: middle 90% of placebo (donor) estimates; dashed line: reform</text>')
+def _nice_step(span: float) -> float:
+    raw = span / 6 if span > 0 else 0.1
+    mag = 10 ** math.floor(math.log10(raw))
+    return next(m * mag for m in (1, 2, 2.5, 5, 10) if m * mag >= raw)
+
+
+def svg_event_study(title: str, att: dict[int, float], placebo: dict[int, list[float]], ref: int, path: Path, *,
+                    base: list[int], gap_years: list[int] = (), caption: list[str] = (), footer: list[str] = (), y_label: str = "log(1 + permits)") -> None:
+    """Event study over the full fitted window: ATT by year with the middle 90% of placebo estimates; y-axis ticks, a
+    labelled zero line, the base years and any gap year marked; caption and footer lines below the plot."""
+    years_all = sorted(set(att) | set(base) | set(gap_years))
+    bands = {y: (p[len(p) // 20], p[(19 * len(p)) // 20]) for y, p in ((y, sorted(v)) for y, v in placebo.items()) if len(p) >= 10}
+    vals = list(att.values()) + [v for ab in bands.values() for v in ab]
+    caption = [w for line in caption for w in textwrap.wrap(line, 112)]
+    footer = [w for line in footer for w in textwrap.wrap(line, 122)]
+    lo, hi = min(vals + [0.0]), max(vals + [0.0])
+    step = _nice_step(hi - lo)
+    lo, hi = math.floor(lo / step) * step, math.ceil(hi / step) * step
+    W, L, R, TOP, PH, line_h = 760, 58, 20, 34, 260, 14
+    H = TOP + PH + 34 + line_h * (len(caption) + len(footer)) + 10
+    x0, x1 = years_all[0], years_all[-1]
+    bw = (W - L - R) / (x1 - x0 + 1)
+    X = lambda y: L + (y - x0 + 0.5) * bw
+    Y = lambda v: TOP + (hi - v) / (hi - lo) * PH
+    esc = lambda s: s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="sans-serif" font-size="11">',
+             f'<rect width="{W}" height="{H}" fill="#fff"/>',
+             f'<text x="{L}" y="20" font-size="13" font-weight="bold">{esc(title)}</text>']
+    for y in base:
+        parts.append(f'<rect x="{X(y) - bw / 2:.1f}" y="{TOP}" width="{bw:.1f}" height="{PH}" fill="#e8f0e0"/>')
+    parts.append(f'<text x="{X(base[len(base) // 2]):.1f}" y="{TOP + 12}" text-anchor="middle" fill="#4a6b2a">base years</text>')
+    for y in gap_years:
+        parts.append(f'<rect x="{X(y) - bw / 2:.1f}" y="{TOP}" width="{bw:.1f}" height="{PH}" fill="#f3e3e3"/>')
+        parts.append(f'<text x="{X(y):.1f}" y="{TOP + 24}" text-anchor="middle" fill="#8a3030">{y}: no data</text>')
+    parts.append(f'<line x1="{L}" y1="{TOP}" x2="{L}" y2="{TOP + PH}" stroke="#333"/>')
+    for i in range(int(round((hi - lo) / step)) + 1):
+        v = lo + i * step
+        yy = Y(v)
+        if abs(v) > step / 1000:
+            parts.append(f'<line x1="{L}" y1="{yy:.1f}" x2="{W - R}" y2="{yy:.1f}" stroke="#eee"/>')
+        parts.append(f'<line x1="{L - 4}" y1="{yy:.1f}" x2="{L}" y2="{yy:.1f}" stroke="#333"/>')
+        parts.append(f'<text x="{L - 6}" y="{yy + 4:.1f}" text-anchor="end">{round(v, 6):g}</text>')
+    parts.append(f'<text x="14" y="{TOP + PH / 2:.1f}" transform="rotate(-90 14 {TOP + PH / 2:.1f})" text-anchor="middle">ATT, {y_label}</text>')
+    parts.append(f'<line x1="{L}" y1="{Y(0):.1f}" x2="{W - R}" y2="{Y(0):.1f}" stroke="#555"/>')
+    parts.append(f'<text x="{X(base[len(base) // 2]):.1f}" y="{Y(0) - 4:.1f}" text-anchor="middle" fill="#333" font-size="10">0 = donors</text>')
+    rx = X(ref) - bw / 2
+    parts.append(f'<line x1="{rx:.1f}" y1="{TOP}" x2="{rx:.1f}" y2="{TOP + PH}" stroke="#888" stroke-dasharray="4 3"/>')
+    parts.append(f'<text x="{rx + 3:.1f}" y="{TOP + PH - 4}" fill="#555">reform</text>')
+    every = 1 if len(years_all) <= 15 else 2
+    for y in years_all:
+        if (y - x0) % every == 0:
+            parts.append(f'<text x="{X(y):.1f}" y="{TOP + PH + 15}" text-anchor="middle">{y}</text>')
+        if y in bands:
+            a, b = bands[y]
+            parts.append(f'<rect x="{X(y) - 4:.1f}" y="{Y(b):.1f}" width="8" height="{max(1, Y(a) - Y(b)):.1f}" fill="#cfcfcf"/>')
+        if y in att:
+            parts.append(f'<circle cx="{X(y):.1f}" cy="{Y(att[y]):.1f}" r="3.5" fill="#1f4e79"/>')
+    yy = TOP + PH + 34
+    for i, line in enumerate(caption):
+        parts.append(f'<text x="{L}" y="{yy + i * line_h}">{esc(line)}</text>')
+    yy += line_h * len(caption)
+    for i, line in enumerate(footer):
+        parts.append(f'<text x="{L}" y="{yy + i * line_h}" font-size="10" fill="#666">{esc(line)}</text>')
     parts.append("</svg>")
     path.write_text("\n".join(parts) + "\n")
+
+
+def _run_stamp() -> str:
+    try:
+        sha = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+        dirty = subprocess.run(["git", "status", "--porcelain", "--", "pipeline/effect_estimation.py"], cwd=ROOT,
+                               capture_output=True, text=True, check=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        sha, dirty = "unknown", ""
+    return f"code {sha}{' (uncommitted changes)' if dirty else ''}, run {dt.date.today().isoformat()}"
+
+
+def _caption(v: dict, placebo_att: dict[int, list[float]], g: dict, unit_label: str = "log(1 + permits)") -> list[str]:
+    d = v["did"]
+    n_pl = max((len(x) for x in placebo_att.values()), default=0)
+    failed = "; ".join(f"{k}: {', '.join(c[:1] for c in f) or 'none'}" for k, f in g["failed_conditions"].items())
+    return [f"Dots: DiD ATT on {unit_label}, every DiD year shown; solid line at 0 = the same change as the donors; grey bars: middle 90% of {n_pl} placebo (donor) estimates per year.",
+            f"Pre-period spread (years {d['pre_trend_years'][0]}–{d['pre_trend_years'][1]} outside the base): max |ATT| {d['max_abs_pre_trend']:.2f}, "
+            f"SD {d['pre_trend_sd']:.2f}; smallest scored post ATT {d['min_abs_post_att']:.2f}.",
+            f"D-084 gate: {g['label']} (failed conditions by variant — {failed})."]
 
 
 # ---------------------------------------------------------------- cases
@@ -148,6 +430,15 @@ def _sealed_counties() -> set[str]:
         if s.get("geoid") == "2634000":
             out.add("26081")
     return out | {"53063", "37183", "37063", "26081"}  # Spokane, Wake, Durham, Kent counties (sealed cities' counties)
+
+
+def _public(v: dict) -> dict:
+    return {k: x for k, x in v.items() if not k.startswith("_")}
+
+
+def _time_placebo(fake: dict, sc: dict, fake_year: int, eff_key: str) -> dict:
+    return {"fake_reform": fake_year, "post_pre_ratio": fake["post_pre_ratio"], eff_key: fake["effect_units"],
+            "treated_post_pre_ratio": sc["post_pre_ratio"], "exceeds_treated": (fake["post_pre_ratio"] or 0) > (sc["post_pre_ratio"] or 0)}
 
 
 def ca_adu_2017() -> dict:
@@ -163,19 +454,9 @@ def ca_adu_2017() -> dict:
         series.setdefault(g, {})[int(y)] = float(u)
     treated = {g: s for g, s in series.items() if g.startswith("06")}
     controls = {g: s for g, s in series.items() if not g.startswith("06")}
-    d = did(treated, controls, years, base, post)
-    # placebo in space for DiD: each donor state treated in turn (its counties vs the rest)
-    by_state: dict[str, dict[str, dict[int, float]]] = {}
-    for g, s in controls.items():
-        by_state.setdefault(g[:2], {})[g] = s
-    placebo_att = {y: [] for y in years if y not in base}
-    placebo_effect_share = []
-    for st, cs in sorted(by_state.items()):
-        rest = {g: s for g, s in controls.items() if g[:2] != st}
-        r = did(cs, rest, years, base, post)
-        for y, v in r["att_log_by_year"].items():
-            placebo_att[y].append(v)
-        placebo_effect_share.append(r["effect_units"] / max(1.0, r["counterfactual_total"]))
+    by_state: dict[str, list[str]] = {}
+    for g in controls:
+        by_state.setdefault(g[:2], []).append(g)
     # synthetic control at state level
     st_tot: dict[str, dict[int, float]] = {}
     for g, s in series.items():
@@ -183,28 +464,48 @@ def ca_adu_2017() -> dict:
             st_tot.setdefault(g[:2], {}).setdefault(y, 0.0)
             st_tot[g[:2]][y] += v
     ca = st_tot.pop("06")
+    # Variants: main (base 2014–16, synthetic control fitted 2007–2016) and anticipation-free (the laws passed in
+    # 2016: base 2013–15, synthetic control fitted 2007–2015, 2016 left out of fit and evaluation).
+    specs = {"main_base_2014_2016": ([2014, 2015, 2016], list(range(2007, 2017))),
+             "anticipation_free_base_2013_2015": ([2013, 2014, 2015], list(range(2007, 2016)))}
+    variants = {name: run_variant(sc_treated=ca, sc_donors=st_tot, sc_pre=sc_pre, sc_post=[2017, 2018, 2019],
+                                  did_treated=treated, did_controls=controls, did_groups=by_state, did_years=years,
+                                  did_pre=pre, base=b, scored=post, did_stat="effect_share")
+                for name, (b, sc_pre) in specs.items()}
+    g = gate(variants)
+    main = variants["main_base_2014_2016"]
     sc = synth(ca, st_tot, pre, [2017, 2018, 2019])
-    sc_scored = {"counterfactual_total": round(sum(sc["counterfactual_units"][y] for y in post), 1),
-                 "effect_units": round(sum(ca[y] - sc["counterfactual_units"][y] for y in post), 1)}
-    space = placebo_space(lambda t, rest, k: synth(t, rest, pre, [2017, 2018, 2019])["post_pre_ratio"] or 0.0, st_tot)
     fake = synth(ca, st_tot, list(range(2007, 2013)), [2013, 2014, 2015])
-    pre_trend = {y: d["att_log_by_year"][y] for y in pre if y not in base}
+    placebo_att = {y: [] for y in years if y not in base}
+    for st, gs in sorted(by_state.items()):
+        r = did({c: controls[c] for c in gs}, {c: s for c, s in controls.items() if c[:2] != st}, years, base, post)
+        for y, v in r["att_log_by_year"].items():
+            placebo_att[y].append(v)
     run = json.loads((ROOT / "outputs/retrocasts/ca_adu_2017/run_06.json").read_text())
     sy = run["score_years"]
     model = {"baseline_2018_2019": sy["baseline"], "adu_increment_net_2018_2019": sy["scenarios"]["adu_benchmark"]["increment_net"],
              "adu_gross_2018_2019": sy["scenarios"]["adu_benchmark"]["adu_permits_gross"],
-             "note": "The model's baseline is all permits (units_total); the estimators use 1-unit permits, where detached ADUs are counted when BPS counts them at all (conversions are excluded by BPS definition), so the effect comparison is with the ADU increment, not the baseline level."}
+             "note": "The model's baseline is all permits (units_total); the estimators use 1-unit permits, where detached ADUs are counted when BPS counts them at all (conversions are excluded by BPS definition), so a comparison would be with the ADU increment, not the baseline level."}
+    sens = {name: {"did_effect_scored_units": v["did"]["effect_scored_units"], "synthetic_effect_scored_units": v["synthetic_control"]["effect_scored_units"]}
+            for name, v in variants.items()}
+    all_eff = [x for s in sens.values() for x in s.values()]
+    passed = g["label"] == EFFECT
     res = {"case": "ca_adu_2017", "outcome": "BPS 1-unit permits by county, 2007–2019", "treated_counties": len(treated), "control_counties": len(controls),
            "excluded": "Oregon and New Hampshire (own ADU reforms), Michigan (sealed Grand Rapids's county), sealed cities' counties",
-           "did": d | {"pre_trend_att": pre_trend, "max_abs_pre_trend": round(max(abs(v) for v in pre_trend.values()), 4)},
-           "did_placebo_states": {"n": len(placebo_effect_share), "treated_effect_share": round(d["effect_units"] / d["counterfactual_total"], 4),
-                                  "share_of_placebos_as_large": pctile(placebo_effect_share, d["effect_units"] / d["counterfactual_total"])},
-           "synthetic_control": sc | {"scored_years": sc_scored}, "synthetic_placebo_space": {"n": len(space), "treated_post_pre_ratio": sc["post_pre_ratio"],
-                                                                                           "share_of_placebos_as_large": pctile(space, sc["post_pre_ratio"] or 0)},
-           "synthetic_placebo_time": {"fake_reform": 2013, "post_pre_ratio": fake["post_pre_ratio"], "effect_units_2013_2015": fake["effect_units"]},
-           "model": model}
-    svg_event_study("California 2017 ADU laws: 1-unit permits, CA counties vs other states (base 2014–16)", d["att_log_by_year"],
-                    placebo_att, 2017, CASE_OUT / "ca_adu_2017/event_study.svg")
+           "result_label": g["label"], "gate": g,
+           "variants": {k: _public(v) for k, v in variants.items()},
+           "base_year_sensitivity": {"by_variant": sens, "effect_range_scored_units": [min(all_eff), max(all_eff)],
+                                     "note": "Main base 2014–16 includes 2016, when the laws passed (anticipation); the anticipation-free variant uses 2013–15 and fits the synthetic control through 2015."},
+           "synthetic_control_main_detail": sc,
+           "synthetic_placebo_time": _time_placebo(fake, sc, 2013, "effect_units_2013_2015"),
+           "model": model,
+           "comparison_with_model": {"label": EFFECT if passed else "inconclusive",
+                                     "note": "" if passed else "No model-vs-effect comparison is drawn: the effect estimate did not pass the D-084 gate."}}
+    svg_event_study("California 2017 ADU laws: 1-unit permits, CA counties vs other states (base 2014–16)", main["_did_raw"]["att_log_by_year"],
+                    placebo_att, 2017, CASE_OUT / "ca_adu_2017/event_study.svg", base=base,
+                    caption=_caption(main, placebo_att, g),
+                    footer=[f"Source: Census BPS county annual permits (1-unit), 2007–2019. n = {len(treated)} CA counties; donors {len(controls)} counties in {len(by_state)} states.",
+                            f"Glassbox pipeline/effect_estimation.py, {_run_stamp()}."])
     return res
 
 
@@ -234,45 +535,72 @@ def mpls_2040_2019() -> dict:
             donors[k][y] += r["units_2"] + r["units_34"]
     yrs = pre_years + post
     donors = {k: s for k, s in donors.items() if k[:2] not in reformed_states and all(y in s for y in yrs) and sum(s[y] for y in pre_years) / len(pre_years) >= 10}
-    pre_fit = list(range(2005, 2019))
-    sc = synth({y: mpls[y] for y in yrs}, donors, pre_fit, post)
-    d = did({"mpls": mpls}, donors, yrs, base, post)
-    space_sc = placebo_space(lambda t, rest, k: synth(t, rest, pre_fit, post)["post_pre_ratio"] or 0.0, donors, n_max=len(donors))
+    mp = {y: mpls[y] for y in yrs}
+    # Variants: main (base 2016–18, synthetic control fitted 2005–2018) and anticipation-free (the 2040 plan was drafted
+    # and adopted in 2018: base 2015–17, synthetic control fitted 2005–2017, 2018 left out of fit and evaluation).
+    specs = {"main_base_2016_2018": ([2016, 2017, 2018], list(range(2005, 2019))),
+             "anticipation_free_base_2015_2017": ([2015, 2016, 2017], list(range(2005, 2018)))}
+    variants = {name: run_variant(sc_treated=mp, sc_donors=donors, sc_pre=sc_pre, sc_post=post, did_treated={"mpls": mpls},
+                                  did_controls=donors, did_groups={k: [k] for k in donors}, did_years=yrs, did_pre=pre_years,
+                                  base=b, scored=post, did_stat="mean_post_att")
+                for name, (b, sc_pre) in specs.items()}
+    g = gate(variants)
+    main = variants["main_base_2016_2018"]
+    sc = synth(mp, donors, list(range(2005, 2019)), post)
+    fake = synth(mp, donors, list(range(2005, 2014)), list(range(2014, 2019)))
     placebo_att = {y: [] for y in yrs if y not in base}
-    placebo_eff = []
-    mean_post = lambda r: sum(r["att_log_by_year"][y] for y in post) / len(post)
     for k in sorted(donors):
-        rest = {j: v for j, v in donors.items() if j != k}
-        r = did({k: donors[k]}, rest, yrs, base, post)
+        r = did({k: donors[k]}, {j: v for j, v in donors.items() if j != k}, yrs, base, post)
         for y, v in r["att_log_by_year"].items():
             placebo_att[y].append(v)
-        placebo_eff.append(mean_post(r))
-    fake = synth({y: mpls[y] for y in yrs}, donors, list(range(2005, 2014)), list(range(2014, 2019)))
-    pre_trend = {y: d["att_log_by_year"][y] for y in range(2008, 2016)}
+    # Count scale: ratio of pooled counts, both bases, with a placebo spread (each donor city treated in turn).
+    counts = {}
+    for name, (b, _) in specs.items():
+        cr = count_ratio(mpls, donors, b, post, pre_years)
+        lrr = placebo_space(lambda t, rest, k: count_ratio(t, rest, b, post, pre_years)["log_rate_ratio"], donors, n_max=len(donors))
+        counts[name] = cr | {"placebo": {"n_kept": len(lrr), "n_dropped": len(donors) - len(lrr), "p_log_rate_ratio": pctile(lrr, cr["log_rate_ratio"])}}
     run = json.loads((ROOT / "outputs/retrocasts/mpls_2040_2019/run_27.json").read_text())
     s24 = run["place"]["structure_2_4"]
     model = {"baseline_2020_2024": s24["baseline_five_year_total"], "missing_middle_added": s24["missing_middle_gross_units_added"],
              "parking": s24["parking_uplift_units"], "with_reform": s24["with_reform_five_year_total"]}
     actual = sum(mpls[y] for y in post)
-    attribution = {"note": "Component medians do not add: baseline p50 + increment p50 = %d, while the with-reform median is %d; most of the scored miss (%d − %d) reflects the right skew of the combined forecast (the very wide city baseline range), not either component's centre." % (
-        model["baseline_2020_2024"]["p50"] + model["missing_middle_added"]["p50"] + model["parking"]["p50"], model["with_reform"]["p50"], model["with_reform"]["p50"], actual)}
-    for name, est in (("synthetic_control", sc), ("did_3yr_base", d)):
-        cf = est["counterfactual_total"]
-        attribution[name] = {"estimated_counterfactual": cf, "model_baseline_p50": model["baseline_2020_2024"]["p50"],
-                             "baseline_gap_model_minus_estimate": round(model["baseline_2020_2024"]["p50"] - cf, 1),
-                             "estimated_effect": round(actual - cf, 1), "model_increment_p50": model["missing_middle_added"]["p50"] + model["parking"]["p50"],
-                             "effect_gap_model_minus_estimate": round(model["missing_middle_added"]["p50"] + model["parking"]["p50"] - (actual - cf), 1)}
+    sens = {name: {"did_effect_units": v["did"]["effect_scored_units"], "synthetic_effect_units": v["synthetic_control"]["effect_scored_units"],
+                   "count_ratio_effect_units": counts[name]["effect_units"]} for name, v in variants.items()}
+    all_eff = [x for s in sens.values() for x in s.values()]
+    passed = g["label"] == EFFECT
+    unattributed = {name: {"synthetic_control": {"counterfactual_units": v["synthetic_control"]["counterfactual_scored_units"],
+                                                 "actual_minus_counterfactual": v["synthetic_control"]["effect_scored_units"]},
+                           "did": {"counterfactual_units": v["did"]["counterfactual_scored_units"],
+                                   "actual_minus_counterfactual": v["did"]["effect_scored_units"]},
+                           "count_ratio": {"counterfactual_units": counts[name]["counterfactual_total"],
+                                           "actual_minus_counterfactual": counts[name]["effect_units"]}}
+                    for name, v in variants.items()}
+    skew = model["baseline_2020_2024"]["p50"] + model["missing_middle_added"]["p50"] + model["parking"]["p50"]
+    attribution = {"label": EFFECT if passed else "inconclusive",
+                   "note": ("" if passed else "No model-vs-effect comparison is drawn: the effect estimate did not pass the D-084 gate, so the "
+                            "scored miss cannot be split between the city baseline and the reform increment. ")
+                   + f"Separately (arithmetic on the forecast alone, no estimate involved): component medians do not add — baseline p50 + increment p50 = {skew}, "
+                     f"while the with-reform median is {model['with_reform']['p50']}; the right skew of the combined forecast accounts for part of the scored gap ({model['with_reform']['p50']} − {actual:g}).",
+                   "point_values_not_attributed": unattributed}
     res = {"case": "mpls_2040_2019", "outcome": "units in 2–4 unit buildings, Minneapolis, BPS place files (2019 left out under D-078)",
            "rows_used": "Minneapolis 2000–2018 from the as-of build; 2020–2024 from score.json (D-079); Northeast-region donor cities 2000–2024 (no sealed place in that region); no Midwest file opened",
            "donors": len(donors), "actual_2020_2024": actual,
-           "synthetic_control": sc, "synthetic_placebo_space": {"n": len(space_sc), "treated_post_pre_ratio": sc["post_pre_ratio"], "share_of_placebos_as_large": pctile(space_sc, sc["post_pre_ratio"] or 0)},
-           "synthetic_placebo_time": {"fake_reform": 2014, "post_pre_ratio": fake["post_pre_ratio"], "effect_units_2014_2018": fake["effect_units"]},
-           "did": d | {"pre_trend_att_2010_2017": pre_trend, "max_abs_pre_trend": round(max(abs(v) for v in pre_trend.values()), 4)},
-           "did_placebo_space": {"n": len(placebo_eff), "treated_mean_post_att": round(mean_post(d), 4), "share_of_placebos_as_large": pctile(placebo_eff, mean_post(d))},
-           "excluded_donor_states": reformed_states, "fit_window": "synthetic control fitted on 2005–2018 and evaluated on 2020–2024; 2019 is a gap year (D-078); difference-in-differences base = mean of 2016–2018",
+           "result_label": g["label"], "gate": g,
+           "variants": {k: _public(v) for k, v in variants.items()},
+           "count_scale_did": counts | {"note": "Ratio of pooled counts (two-period Poisson DiD): avoids log(1 + y) on Minneapolis's small counts; robustness line only, not part of the gate."},
+           "base_year_sensitivity": {"by_variant": sens, "effect_range_units": [min(all_eff), max(all_eff)],
+                                     "note": "Main base 2016–18 includes 2018, when the 2040 plan was drafted and adopted (anticipation); the anticipation-free variant uses 2015–17 and fits the synthetic control through 2017."},
+           "synthetic_control_main_detail": sc,
+           "synthetic_placebo_time": _time_placebo(fake, sc, 2014, "effect_units_2014_2018"),
+           "excluded_donor_states": reformed_states,
+           "fit_window": "synthetic control fitted on 2005–2018 (main) or 2005–2017 and evaluated on 2020–2024; 2019 is a gap year (D-078); difference-in-differences base = mean of 2016–2018 (main) or 2015–2017",
            "model": model, "attribution": attribution}
-    svg_event_study("Minneapolis 2040: units in 2–4 unit buildings vs Northeast cities (base 2016–18)", {y: v for y, v in d["att_log_by_year"].items() if y >= 2008},
-                    {y: v for y, v in placebo_att.items() if y >= 2008}, 2020, case_dir / "event_study.svg")
+    svg_event_study("Minneapolis 2040: units in 2–4 unit buildings vs Northeast cities (base 2016–18)", main["_did_raw"]["att_log_by_year"],
+                    placebo_att, 2020, case_dir / "event_study.svg", base=base, gap_years=[2019], y_label="log(1 + units)",
+                    caption=_caption(main, placebo_att, g, "log(1 + units)"),
+                    footer=["log(1 + y) on small counts (Minneapolis 2–4 unit permits are single to double digits a year) bends this scale; see count_scale_did in effect_estimation.json.",
+                            f"Source: Census BPS place files; Minneapolis 2000–2018 as-of build, 2020–2024 D-079 score rows, 2019 left out (D-078). n = 1 treated city, {len(donors)} Northeast donor cities.",
+                            f"Glassbox pipeline/effect_estimation.py, {_run_stamp()}."])
     return res
 
 
@@ -280,7 +608,8 @@ def main() -> int:
     case = sys.argv[1]
     res = {"ca_adu_2017": ca_adu_2017, "mpls_2040_2019": mpls_2040_2019}[case]()
     (CASE_OUT / case / "effect_estimation.json").write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
-    print(json.dumps({k: v for k, v in res.items() if k not in ("synthetic_control", "did")}, indent=1, ensure_ascii=False)[:4000])
+    print(json.dumps({"case": case, "gate": res["gate"]["failed_conditions"], "label": res["result_label"],
+                      "sensitivity": res["base_year_sensitivity"]}, indent=1, ensure_ascii=False))
     return 0
 
 
