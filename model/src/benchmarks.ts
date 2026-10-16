@@ -137,6 +137,8 @@ export interface ScenarioResult {
   stateTotalDraws: Float64Array;
   /** Five-year total per county, per draw (same order as `counties`): city-level retrocasts scale a county's draws. */
   countyTotalDraws?: Float64Array[];
+  /** State total per reported year, per draw: retrocasts sum the scored years draw by draw (D-072). */
+  stateYearDraws?: Float64Array[];
   /** Diagnostics: e.g. how often a bound was hit. */
   notes: string[];
 }
@@ -166,7 +168,7 @@ export function summarize(
   });
   const stateTotalDraws = new Float64Array(draws);
   for (let h = 0; h < H; h++) for (let d = 0; d < draws; d++) stateTotalDraws[d]! += stateYear[h]![d]!;
-  return { scenario, years, counties: out, state: { byYear: stateYear.map(range), total: range(stateTotalDraws) }, stateTotalDraws, countyTotalDraws, notes };
+  return { scenario, years, counties: out, state: { byYear: stateYear.map(range), total: range(stateTotalDraws) }, stateTotalDraws, countyTotalDraws, stateYearDraws: stateYear, notes };
 }
 
 /** ADU prototype per the benchmark: one detached unit, no parking, owner's lot. */
@@ -214,7 +216,7 @@ export function runAduBenchmark(args: {
    * values and costs (their `permits` are ignored): A_type = rate × Σ homes / Σ (P_pencil × homes × value factor).
    */
   priorRate?: Record<string, Float64Array>;
-}): ScenarioResult & { currentLawAlone?: Range; uptakeLevels: Record<string, Range> } {
+}): ScenarioResult & { currentLawAlone?: Range; uptakeLevels: Record<string, Range>; grossStateYearDraws: Float64Array[] } {
   const { counties, reference, treasury10y, years, draws: D, params, currentLaw: law } = args;
   const proto = aduPrototype(args.minSqft);
   const rampY = get(params, "adu_ramp_years");
@@ -283,6 +285,8 @@ export function runAduBenchmark(args: {
 
   let capped = 0;
   const lawAlone = new Float64Array(D);
+  // Gross ADUs permitted (before substitution), state total per year and draw: what permit counts record (D-072).
+  const grossStateYear = years.map(() => new Float64Array(D));
   const countyYear = counties.map((c) => {
     const yd = years.map(() => new Float64Array(D));
     for (let d = 0; d < D; d++) {
@@ -320,16 +324,17 @@ export function runAduBenchmark(args: {
       for (let h = 0; h < years.length; h++) {
         lawAlone[d]! += inc[h]! * lawShare;
         yd[h]![d] = inc[h]! * (1 - lawShare);
+        grossStateYear[h]![d]! += subst[d]! < 1 ? yd[h]![d]! / (1 - subst[d]!) : 0;
       }
     }
     return yd;
   });
   const notes = capped ? [`uptake capped at 100% in ${capped} county-draws`] : [];
   const uptakeLevels = Object.fromEntries(TYPES.map((t) => [t, range(levels[t]!)]));
-  if (!law) return { ...summarize("adu_benchmark", years, counties, countyYear, D, notes), uptakeLevels };
+  if (!law) return { ...summarize("adu_benchmark", years, counties, countyYear, D, notes), uptakeLevels, grossStateYearDraws: grossStateYear };
   const alone = range(lawAlone);
   notes.push(`${law.label}: increment over current law only; current law alone ≈ ${Math.round(alone.p50).toLocaleString("en-US")} ADUs over five years (not added to the baseline)`);
-  return { ...summarize("adu_benchmark", years, counties, countyYear, D, notes), currentLawAlone: alone, uptakeLevels };
+  return { ...summarize("adu_benchmark", years, counties, countyYear, D, notes), currentLawAlone: alone, uptakeLevels, grossStateYearDraws: grossStateYear };
 }
 
 /**

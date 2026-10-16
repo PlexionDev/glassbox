@@ -104,6 +104,11 @@ const { values } = parseArgs({ options: {
   // of its county's single-family detached homes (ACS, same vintage).
   place: { type: "string" },
   "place-county": { type: "string" },
+  // Retrocast scoring years (D-072), e.g. "2018-2019": state totals over those years, summed draw by draw, for the
+  // baseline and each scenario (net increments), plus gross ADUs permitted (before substitution).
+  "score-years": { type: "string" },
+  // Overlay file name inside --refit (default overlay.yaml); retrocasts use a second one for a diagnostic run.
+  overlay: { type: "string", default: "overlay.yaml" },
 } });
 const stateFips = values.state!.padStart(2, "0");
 const REFERENCE_FIPS = "06"; // California: sibling evidence for the ADU scenario
@@ -180,7 +185,7 @@ function loadAssumptions(): { files: AssumptionFile[]; texts: string } {
     return file;
   });
   // Retrocast refit overlay (D-072): each entry replaces the assumption with the same id, or is added as a new one.
-  const overlayPath = REFIT ? `${REFIT}/overlay.yaml` : undefined;
+  const overlayPath = REFIT ? `${REFIT}/${values.overlay}` : undefined;
   if (overlayPath && existsSync(overlayPath)) {
     const text = readFileSync(overlayPath, "utf8");
     texts += text;
@@ -286,7 +291,7 @@ async function main(): Promise<void> {
   const vg = file("value-gap");
   const dg = file("demographics");
   const refitAdded = files.find((f) => f.version.startsWith("retrocast-refit"));
-  const overlayIds = REFIT && existsSync(`${REFIT}/overlay.yaml`) ? (parseYaml(readFileSync(`${REFIT}/overlay.yaml`, "utf8")) as AssumptionFile).parameters.map((q) => q.id) : [];
+  const overlayIds = REFIT && existsSync(`${REFIT}/${values.overlay}`) ? (parseYaml(readFileSync(`${REFIT}/${values.overlay}`, "utf8")) as AssumptionFile).parameters.map((q) => q.id) : [];
   const ids = [...scen.parameters, ...hz.parameters, ...vg.parameters, ...dg.parameters, ...(refitAdded?.parameters ?? [])].map((p) => p.id);
   const pins = [...pinsAll];
   const known = (id: string) => files.some((f) => f.parameters.some((q) => q.id === id));
@@ -674,6 +679,26 @@ async function main(): Promise<void> {
   // City-level run (D-072): the place's own permit history sets its baseline (same settings, the state's persistence,
   // its county's range type); lot-based scenarios take the county's draws × the place's share of the county's
   // single-family detached homes (ACS, same vintage). Paired draws, so baseline + increment is summed draw by draw.
+  // Scoring years (D-072): totals over a sub-window of the forecast years, draw by draw (paired).
+  let scoreYearsOut: Record<string, unknown> | undefined;
+  if (values["score-years"]) {
+    const [s0, s1] = values["score-years"].split("-").map(Number);
+    const idx = years.map((y, h) => [y, h] as const).filter(([y]) => y >= s0! && y <= s1!).map(([, h]) => h);
+    if (!(s0! <= s1!) || idx.length !== s1! - s0! + 1) throw new Error(`--score-years ${values["score-years"]}: must lie within the forecast years ${years[0]}–${years.at(-1)}`);
+    const sum = (perYear: Float64Array[]) => { const t = new Float64Array(draws); for (const h of idx) for (let d = 0; d < draws; d++) t[d]! += perYear[h]![d]!; return t; };
+    const baseYear = years.map((_, h) => { const t = new Float64Array(draws); for (const c of baseline.countyYearDraws!) for (let d = 0; d < draws; d++) t[d]! += c[h]![d]!; return t; });
+    const inc = (r: ScenarioResult) => roundRange(range(sum(r.stateYearDraws!)));
+    scoreYearsOut = {
+      years: [s0, s1],
+      note: "State totals over the scoring years, summed draw by draw. Scenario figures are increments over the baseline, net of substitution; adu_permits_gross counts every ADU permitted under the benchmark (before substitution), comparable with ADU permit counts.",
+      baseline: roundRange(range(sum(baseYear))),
+      scenarios: {
+        adu_benchmark: { increment_net: inc(adu), adu_permits_gross: roundRange(range(sum(adu.grossStateYearDraws))) },
+        missing_middle_benchmark: { increment_net: inc(middle) }, parking_benchmark: { increment_net: inc(parking) },
+        tod_benchmark: { increment_net: inc(tod) }, fee_benchmark: { increment_net: inc(fees) },
+      },
+    };
+  }
   let placeOut: Record<string, unknown> | undefined;
   if (values.place) {
     const pg = values.place, cg = values["place-county"]!;
@@ -909,7 +934,8 @@ async function main(): Promise<void> {
   };
   // Non-default draw counts change the numbers, so they are part of the command and the run ID.
   const drawFlags = (values.draws ? ` --draws ${draws}` : "") + (values["sensitivity-draws"] ? ` --sensitivity-draws ${SENSITIVITY_DRAWS}` : "") + pins.map(([id, x]) => ` --set ${id}=${x}`).join("") + (values["demand-shock"] ? ` --demand-shock ${values["demand-shock"]}` : "") + (values["credit-shock"] ? ` --credit-shock ${values["credit-shock"]}` : "")
-    + (asOf ? ` --as-of ${asOf.as_of_date} --data-dir ${relative(process.cwd(), resolve(DATA))} --refit ${relative(process.cwd(), resolve(REFIT!))}` : REFIT ? ` --refit ${relative(process.cwd(), resolve(REFIT))}` : "") + (values.place ? ` --place ${values.place} --place-county ${values["place-county"]}` : "");
+    + (asOf ? ` --as-of ${asOf.as_of_date} --data-dir ${relative(process.cwd(), resolve(DATA))} --refit ${relative(process.cwd(), resolve(REFIT!))}` : REFIT ? ` --refit ${relative(process.cwd(), resolve(REFIT))}` : "") + (values.place ? ` --place ${values.place} --place-county ${values["place-county"]}` : "")
+    + (values["score-years"] ? ` --score-years ${values["score-years"]}` : "") + (values.overlay !== "overlay.yaml" ? ` --overlay ${values.overlay}` : "");
   runId.update(drawFlags);
   const command = asOf
     ? `make setup && uv run python -m pipeline.retrocast build ${asOf.case_id} && node cli/run.ts --state ${stateFips}${drawFlags}`
@@ -948,6 +974,7 @@ async function main(): Promise<void> {
         ...(ADU_CURRENT_LAW[stateFips] ? [`state ADU law in force today (${ADU_CURRENT_LAW[stateFips]!.label}), not the law on the as-of date`] : []),
       ] } } : {}),
     ...(placeOut ? { place: placeOut } : {}),
+    ...(scoreYearsOut ? { score_years: scoreYearsOut } : {}),
     outcome: "housing units authorized by building permits (Census BPS); scenarios are relative to current law",
     history_years: [input.years[0], lastYear],
     forecast_years: baseline.years,

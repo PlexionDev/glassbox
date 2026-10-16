@@ -125,3 +125,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-16 | Claude Code / Claude Opus 5.5 | Pre-registered E-049 (range-width file regenerated after the Connecticut restatement) | Text only |
 | 2026-10-16 | Claude Code / Claude Opus 5.5 | E-049 closed: range-width file regenerated after the Connecticut restatement; golden outputs accepted | Difference reproduced exactly from raw BPS files before accepting |
 | 2026-10-16 | Claude Code / Claude Opus 5.5 | Raleigh fresh case recorded from primary City sources (fresh_cases.json, D-074, program amendment); outcomes sealed | No outcome data read |
+| 2026-10-16 | Claude Code / Claude Opus 5.5 | Retrocast scoring additions: --score-years totals (draw by draw), gross ADU permits before substitution, reported-not-scored figures, diagnostic overlay run; tests | Sent to the independent review agent before use |

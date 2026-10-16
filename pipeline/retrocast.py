@@ -280,8 +280,8 @@ def early_permits(current_geoids: set[str]) -> tuple[pl.DataFrame, list[dict], l
                             value_total=pl.sum_horizontal([f"value_{g}" for g in groups])), recs, dropped)
 
 
-def _overlay_ids(case_id: str) -> list[str]:
-    p = CASE_OUT / case_id / "overlay.yaml"
+def _overlay_ids(case_id: str, name: str = "overlay.yaml") -> list[str]:
+    p = CASE_OUT / case_id / name
     if not p.exists():
         return []
     o = yaml.safe_load(p.read_text())
@@ -290,11 +290,11 @@ def _overlay_ids(case_id: str) -> list[str]:
     return [q["id"] for q in o.get("parameters", [])]
 
 
-def _check_overlay(case_id: str) -> None:
+def _check_overlay(case_id: str, name: str = "overlay.yaml") -> None:
     baseline_ids = {q["id"] for q in yaml.safe_load((ROOT / "assumptions/baseline.yaml").read_text())["parameters"]}
-    clash = sorted(set(_overlay_ids(case_id)) & baseline_ids)
+    clash = sorted(set(_overlay_ids(case_id, name)) & baseline_ids)
     if clash:
-        raise SystemExit(f"{case_id}: the overlay changes baseline settings {clash}; the refit back-test would not use them")
+        raise SystemExit(f"{case_id}: {name} changes baseline settings {clash}; the refit back-test would not use them")
 
 
 def refit(case_id: str) -> None:
@@ -348,8 +348,18 @@ def _case_sha(case_id: str) -> str:
 
 
 def extract(run: dict, forecast: dict) -> dict:
-    """The pre-registered quantity from a run: geography state|place, measure baseline|increment|with_reform."""
+    """The pre-registered quantity from a run: geography state|place, measure baseline|increment|with_reform|adu_gross;
+    with `years` [y0, y1], the state total over those years (run with --score-years)."""
     geo, measure, scen = forecast["geography"], forecast["measure"], forecast.get("scenario")
+    if forecast.get("years"):
+        sy = run.get("score_years")
+        if geo != "state" or not sy or sy["years"] != forecast["years"]:
+            raise SystemExit(f"scoring years {forecast['years']}: state geography only, and the run must use --score-years for them")
+        if measure == "baseline":
+            return sy["baseline"]
+        return sy["scenarios"][scen]["adu_permits_gross" if measure == "adu_gross" else "increment_net"]
+    if measure == "adu_gross":
+        raise SystemExit("adu_gross needs scoring years")
     if geo == "place":
         p = run["place"]
         return p["baseline"]["five_year_total"] if measure == "baseline" else p["scenarios"][scen][
@@ -387,15 +397,32 @@ def prereg(case_id: str) -> None:
            "--set", f"horizon_start_year={case['horizon_start_year']}"]
     if case.get("place"):
         cmd += ["--place", case["place"]["geoid"], "--place-county", case["place"]["county"]]
-    run_dir.mkdir(parents=True, exist_ok=True)
-    p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
-    if p.returncode not in (0, 2):  # 2 = napkin check outside its band (reported, not fatal)
-        raise SystemExit(f"as-of run failed:\n{p.stderr or p.stdout}")
-    run = json.loads((run_dir / f"run_{case['state']}.json").read_text())
+    if case["forecast"].get("years"):
+        cmd += ["--score-years", "-".join(map(str, case["forecast"]["years"]))]
+
+    def run_model(extra: list[str], out: Path) -> dict:
+        out.mkdir(parents=True, exist_ok=True)
+        c = [*cmd, *extra]
+        c[c.index("--out-dir") + 1] = str(out.relative_to(ROOT))
+        p = subprocess.run(c, cwd=ROOT, capture_output=True, text=True)
+        if p.returncode not in (0, 2):  # 2 = napkin check outside its band (reported, not fatal)
+            raise SystemExit(f"as-of run failed:\n{p.stderr or p.stdout}")
+        return json.loads((out / f"run_{case['state']}.json").read_text())
+
+    run = run_model([], run_dir)
+    also = {f"{f['measure']}" + (f"_{f['scenario']}" if f.get("scenario") else ""): extract(run, f) for f in case.get("report_also", [])}
+    diagnostic = None
+    if case.get("diagnostic_overlay"):
+        _check_overlay(case_id, case["diagnostic_overlay"])
+        drun = run_model(["--overlay", case["diagnostic_overlay"]], run_dir / "diagnostic")
+        diagnostic = {"label": "diagnostic, not scored", "what": case.get("diagnostic_note", ""), "overlay": case["diagnostic_overlay"],
+                      "run_id": drun["run_id"], "forecast_80pct": extract(drun, case["forecast"]),
+                      "report_also": {k: extract(drun, f) for k, f in zip(also, case.get("report_also", []))}}
     result = {
         "case_id": case_id, "label": case["label"], "reform": case["reform"], "reform_date": case["reform_date"], "as_of_date": case["as_of_date"],
         "forecast_quantity": case["forecast"], "forecast_years": run["forecast_years"], "forecast_80pct": extract(run, case["forecast"]),
-        "scoring_rule": case["scoring_rule"], "run_id": run["run_id"], "reproduce": f"uv run python -m pipeline.retrocast build {case_id} && " + " ".join(cmd),
+        "reported_not_scored": also, "scoring_rule": case["scoring_rule"], "run_id": run["run_id"],
+        **({"diagnostic_not_scored": diagnostic} if diagnostic else {}), "reproduce": f"uv run python -m pipeline.retrocast build {case_id} && " + " ".join(cmd),
         "napkin_check": run["napkin_check"]["ok"], "as_of_not_real_time": run["as_of"]["tables_not_real_time"], "fits_used_as_is": run["as_of"]["fits_used_as_is"],
         "input_tables_sha256": {k: t["sha256"] for k, t in man["tables"].items()},
         "code_commit": _git("rev-parse", "HEAD"), "case_file_sha256": _case_sha(case_id),

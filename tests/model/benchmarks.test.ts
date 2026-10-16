@@ -237,3 +237,15 @@ test("Scenario results keep each county's five-year draws (city-level retrocasts
   const sum = r.countyTotalDraws![0]!.map((x, d) => x + r.countyTotalDraws![1]![d]!);
   for (let d = 0; d < D; d += 97) assert.ok(Math.abs(sum[d]! - r.stateTotalDraws[d]!) < 1e-6);
 });
+
+test("ADU gross permits (D-072): net increment ÷ (1 − substitution) draw by draw; per-year state draws add to the total", () => {
+  const r = adu([county(), county({ geoid: "2", sfDetached: 50000 })]);
+  const sub = params.get("adu_substitution_share")!;
+  for (let d = 0; d < D; d += 101) {
+    let net = 0, gross = 0;
+    for (let h = 0; h < years.length; h++) { net += r.stateYearDraws![h]![d]!; gross += r.grossStateYearDraws[h]![d]!; }
+    assert.ok(Math.abs(net - r.stateTotalDraws[d]!) < 1e-6);
+    assert.ok(Math.abs(gross * (1 - sub[d]!) - net) < 1e-6);
+    assert.ok(gross >= net);
+  }
+});

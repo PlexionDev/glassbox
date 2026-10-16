@@ -201,3 +201,16 @@ def test_county_types_table_uses_the_as_of_acs_where_it_exists():
     row = t.filter(pl.col("geoid") == "42003").row(0, named=True)
     assert (row["housing_units"], row["land_sqmi"], row["basis"]) == (589681.0, 730.08, "as-of ACS county")
     assert set(t["geoid"]) == {"42003", "01001"}  # states and places are not counties
+
+
+def test_extract_scoring_years_quantities():
+    run = {"score_years": {"years": [2018, 2019], "baseline": {"p50": 1},
+                           "scenarios": {"adu_benchmark": {"increment_net": {"p50": 2}, "adu_permits_gross": {"p50": 3}}}}}
+    f = {"geography": "state", "scenario": "adu_benchmark", "years": [2018, 2019]}
+    assert R.extract(run, f | {"measure": "adu_gross"})["p50"] == 3
+    assert R.extract(run, f | {"measure": "increment"})["p50"] == 2
+    assert R.extract(run, f | {"measure": "baseline"})["p50"] == 1
+    with pytest.raises(SystemExit):
+        R.extract(run, f | {"measure": "adu_gross", "years": [2017, 2021]})  # run made for other years
+    with pytest.raises(SystemExit):
+        R.extract({}, {"geography": "state", "measure": "adu_gross", "scenario": "adu_benchmark"})  # gross needs years
