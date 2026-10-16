@@ -9,7 +9,7 @@
     "node": ">=24"
   },
   "scripts": {
-    "test": "node --import ./tests/model/no-network.ts --test \"tests/model/**/*.test.ts\"",
+    "test": "node --import ./tests/model/no-network.ts --test \"tests/model/**/*.test.ts\" \"tests/app/**/*.test.ts\"",
     "typecheck": "tsc --noEmit",
     "run": "node cli/run.ts"
   },

@@ -1,0 +1,40 @@
+/** Selectors: turn a validated bundle into the rows the pages show. */
+import { CHAMBERS, type Bundle, type Chamber, type DistrictScenarioStat, type Summary } from "./contract.ts";
+import { summarize } from "./stats.ts";
+
+export function districtIds(b: Bundle, chamber: Chamber): string[] {
+  const byD = b.draws.districts[chamber];
+  const ids = byD ? Object.keys(byD) : [];
+  return ids.sort((x, y) => x.localeCompare(y, "en", { numeric: true }));
+}
+
+export function chambersPresent(b: Bundle): Chamber[] {
+  return CHAMBERS.filter((c) => b.draws.districts[c] !== undefined);
+}
+
+export function districtName(b: Bundle, chamber: Chamber, id: string): string {
+  return b.districts.find((d) => d.chamber === chamber && d.district === id)?.name ?? `${chamber === "house" ? "House" : "Senate"} district ${id}`;
+}
+
+export function statFor(b: Bundle, chamber: Chamber, id: string, scenario: string): DistrictScenarioStat {
+  const per = b.draws.districts[chamber]?.[id]?.[scenario];
+  if (per === undefined) throw new Error(`no series for ${chamber}/${id}/${scenario}`);
+  const s: Summary = Array.isArray(per) ? summarize(per) : (per as Summary);
+  return { district: id, chamber, scenario, ...s };
+}
+
+export function chamberStats(b: Bundle, chamber: Chamber): DistrictScenarioStat[] {
+  return districtIds(b, chamber).flatMap((id) => b.manifest.scenarios.map((s) => statFor(b, chamber, id, s.id)));
+}
+
+export type MapMeasure = "p50" | "p10" | "p90" | "width";
+export const MAP_MEASURES: { id: MapMeasure; label: string }[] = [
+  { id: "p50", label: "Median" },
+  { id: "p10", label: "Low end of the 80% range (P10)" },
+  { id: "p90", label: "High end of the 80% range (P90)" },
+  { id: "width", label: "Width of the 80% range" },
+];
+
+export function measureValue(s: Summary, m: MapMeasure): number {
+  return m === "width" ? s.p90 - s.p10 : s[m];
+}
