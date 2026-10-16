@@ -70,6 +70,8 @@ export interface BaselineSettings {
   trendDamping: { value: number; distribution: Distribution };
   /** Largest yearly shock (in log units) resampled from history. */
   shockCapLog: number;
+  /** Multiplier on resampled yearly shocks (range width; default 1 = history as observed). */
+  shockScale?: number;
   /** ρ: share of a year's deviation from trend that carries into the next (default 1 = random walk). */
   persistence?: { value: number; distribution: Distribution };
   draws: number;
@@ -315,7 +317,8 @@ export function runBaseline(
         // log E[exp(ρ^j·e)] for each one (shocks are drawn independently).
         for (let i = 0; i < nShocks; i++) innov[i] = dev[i + 1]! - r * dev[i]!;
         const m = mean(innov);
-        for (let i = 0; i < nShocks; i++) innov[i] = Math.max(-cap, Math.min(cap, innov[i]! - m));
+        const scale = s.shockScale ?? 1;
+        for (let i = 0; i < nShocks; i++) innov[i] = Math.max(-cap, Math.min(cap, (innov[i]! - m) * scale));
         let rk = 1;
         for (let k = 0; k < S; k++) {
           let acc = 0;

@@ -904,7 +904,26 @@
    "expected": "start level 5 and φ near 0 move the model toward the 5-year average; bias shrinks a little",
    "rule": "pick the simplest setting within one state-clustered SE of the best tuning mean |log error|; adopt only if on the validation origins it is not worse than the current setting by more than one SE; report whether the model then beats the 5-year average",
    "registered": "2026-10-16",
-   "decision": "pending"
+   "decision": "keep",
+   "before": {
+    "setting": "start level 3 years, φ uniform 0–1",
+    "tuning_mean_abs_log_error": 0.595,
+    "validation_mean_abs_log_error": 0.551,
+    "all_origins_median_vs_avg5": "0.418 vs 0.405",
+    "bias_median": 0.286,
+    "statewide_median_error": 0.208
+   },
+   "after": {
+    "setting": "start level 3 years, φ fixed 0 (no trend)",
+    "tuning_mean_abs_log_error": "0.572 (0.024 ± 0.002)",
+    "validation_mean_abs_log_error": "0.525 (0.029 ± 0.003; 5-year average 0.525)",
+    "all_origins_median_vs_avg5": "0.396 vs 0.405",
+    "bias_median": 0.254,
+    "statewide_median_error": 0.203,
+    "current_baseline_golden": "PA 135,255 → 124,779 (−8%); FL 1,028,530 → 905,381; TX 1,184,090 → 1,106,860; CA 568,292 → 525,153; NH 25,630 → 24,074"
+   },
+   "note": "Rule met on tuning and validation origins. Caveat for Paul: the back-test windows include the 2008 crash, when trends misled; today's window (2011–2025) has rising trends, so dropping them lowers current baselines 5–12%. Start level 5 years was worse in every combination.",
+   "closed": "2026-10-16"
   },
   {
    "id": "E-035",
@@ -917,6 +936,26 @@
    "decisions": "D-064",
    "expected": "coverage on validation origins (2018, 2019) between 70% and 90%",
    "rule": "keep if validation coverage lands in 70–90% for counties and statewide is not pushed above 95%; otherwise report the miss and widen honestly",
+   "registered": "2026-10-16",
+   "decision": "reject",
+   "before": {},
+   "after": {
+    "shock_scale_1_to_3": "county coverage 0.50 → 0.70 (rural 0.49 → 0.67), statewide 0.47 → 0.87, median error 0.42 → 0.48"
+   },
+   "note": "Widening shocks cannot reach 70% county coverage without worsening accuracy and over-widening statewide; the misses come mostly from a biased centre in an upswing. Replaced by E-036 (ranges from observed back-test errors by county type), Stage B.",
+   "closed": "2026-10-16"
+  },
+  {
+   "id": "E-036",
+   "date": "2026-10-16",
+   "stage": "B range calibration",
+   "title": "Baseline ranges from observed back-test errors by county type",
+   "hypothesis": "Simulated baseline ranges cover only 54% of county outcomes; the back-test's own log errors by county type are the honest spread",
+   "role": "tuning",
+   "change": "county five-year range = simulated median × exp(quantiles of back-test log errors for its county type), draws mapped so paired scenarios keep their ordering; statewide range from summed calibrated draws",
+   "decisions": "D-064",
+   "expected": "county coverage 70–90% on validation origins; statewide not above 95%",
+   "rule": "keep if validation coverage lands in 70–90% (county and statewide); otherwise widen further and say so",
    "registered": "2026-10-16",
    "decision": "pending"
   }

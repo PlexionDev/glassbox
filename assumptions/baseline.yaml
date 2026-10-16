@@ -57,11 +57,15 @@ parameters:
 
   - id: trend_damping
     label: How much of each county's past trend carries into each further year (φ)
-    value: 0.5
-    distribution: { type: uniform, min: 0.0, max: 1.0 }
+    value: 0.0
+    distribution: { type: fixed }
     units: share per year (0 = no trend, 1 = trend continues undamped)
-    source: Forecasting practice (damped-trend models)
-    citation: Gardner & McKenzie (1985), "Forecasting Trends in Time Series", Management Science 31(10)
+    source: Glassbox baseline back-test (E-034, validation/baseline_backtest.json); forecasting practice (damped-trend models)
+    citation: >-
+      Gardner & McKenzie (1985), "Forecasting Trends in Time Series", Management Science 31(10). Back-test, all
+      states, five-year county totals: on origins 2014 and 2016 (tuning) φ = 0 cut the mean absolute log error
+      from 0.595 to 0.572 (0.024 ± 0.002, state-clustered) and was the simplest setting within one SE of the best;
+      on origins 2018 and 2019 (validation) 0.551 → 0.525 (0.029 ± 0.003), level with the last-5-year average (0.525).
     rationale: >-
       Year h of the forecast adds the county's historical trend times φ^h, so
       the trend fades over the horizon unless φ is near 1. Extrapolating past
@@ -69,8 +73,11 @@ parameters:
       momentum. We do not know which is right, so each simulated future draws
       φ anywhere between 0 and 1 and the range carries that uncertainty. The
       2011–2025 window starts at the post-2008 trough, which tilts trends up;
-      damping limits how far that carries.
-    last_reviewed: 2026-10-14
+      damping limits how far that carries. Out of sample, carrying any of the
+      trend forward made county forecasts worse (E-034), so the baseline now
+      holds the recent level (no trend); the sensitivity panel still shows
+      φ = 1 as a what-if.
+    last_reviewed: 2026-10-16
 
   - id: shock_cap_log
     label: Largest one-year swing resampled from history

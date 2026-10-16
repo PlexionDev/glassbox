@@ -4,70 +4,218 @@
  "total": 7,
  "states": {
   "12": {
-   "status": "accepted (E-023)",
-   "changed": {},
+   "status": "accepted (E-034)",
+   "changed": {
+    "baseline_p50": [
+     1028530,
+     905381
+    ],
+    "baseline_p10": [
+     857862,
+     775811
+    ],
+    "baseline_p90": [
+     1328690,
+     1007190
+    ],
+    "parking_benchmark_five_year_p50": [
+     12012,
+     10316
+    ],
+    "fee_benchmark_five_year_p50": [
+     68760,
+     58836
+    ],
+    "net_homes_p50": [
+     1049880,
+     925982
+    ]
+   },
    "seconds": 4.7
   },
   "33": {
-   "status": "accepted (E-023)",
-   "changed": {},
+   "status": "accepted (E-034)",
+   "changed": {
+    "baseline_p50": [
+     25630,
+     24074
+    ],
+    "baseline_p10": [
+     23449,
+     22274
+    ],
+    "baseline_p90": [
+     29186,
+     25297
+    ],
+    "parking_benchmark_five_year_p50": [
+     279,
+     260
+    ],
+    "fee_benchmark_five_year_p50": [
+     1500,
+     1372
+    ],
+    "net_homes_p50": [
+     24885,
+     23313
+    ]
+   },
    "seconds": 2.3
   },
   "39": {
-   "status": "accepted (E-023)",
-   "changed": {},
+   "status": "accepted (E-034)",
+   "changed": {
+    "baseline_p50": [
+     164974,
+     152763
+    ],
+    "baseline_p10": [
+     150355,
+     143999
+    ],
+    "baseline_p90": [
+     192840,
+     160790
+    ],
+    "parking_benchmark_five_year_p50": [
+     3408,
+     3100
+    ],
+    "fee_benchmark_five_year_p50": [
+     11815,
+     10655
+    ],
+    "net_homes_p50": [
+     201304,
+     188438
+    ]
+   },
    "seconds": 5.2
   },
   "42": {
-   "status": "accepted (E-023)",
+   "status": "accepted (E-034)",
    "changed": {
-    "constraint_value gap": [
-     42,
-     45
+    "baseline_p50": [
+     135255,
+     124779
     ],
-    "constraint_demand": [
-     3,
-     1
+    "baseline_p10": [
+     121503,
+     117188
     ],
-    "constraint_zoning": [
-     13,
-     12
+    "baseline_p90": [
+     157260,
+     133076
+    ],
+    "parking_benchmark_five_year_p50": [
+     2211,
+     1930
+    ],
+    "fee_benchmark_five_year_p50": [
+     9730,
+     8734
+    ],
+    "fee_companion_documented_fees_five_year_p50": [
+     1970,
+     1839
+    ],
+    "net_homes_p50": [
+     163329,
+     152775
     ]
    },
-   "seconds": 4.5
+   "seconds": 4.4
   },
   "48": {
-   "status": "accepted (E-023)",
+   "status": "accepted (E-034)",
    "changed": {
-    "constraint_value gap": [
-     156,
-     157
+    "baseline_p50": [
+     1184090,
+     1106860
     ],
-    "constraint_none dominant": [
-     53,
-     52
+    "baseline_p10": [
+     1076840,
+     1017630
+    ],
+    "baseline_p90": [
+     1324820,
+     1189190
+    ],
+    "parking_benchmark_five_year_p50": [
+     17557,
+     16116
+    ],
+    "fee_benchmark_five_year_p50": [
+     89092,
+     83949
+    ],
+    "net_homes_p50": [
+     1219090,
+     1144490
     ]
    },
-   "seconds": 11
+   "seconds": 11.1
   },
   "53": {
-   "status": "accepted (E-023)",
-   "changed": {},
-   "seconds": 3.4
-  },
-  "06": {
-   "status": "accepted (E-023)",
+   "status": "accepted (E-034)",
    "changed": {
-    "constraint_value gap": [
-     7,
-     8
+    "baseline_p50": [
+     189496,
+     179707
     ],
-    "constraint_demand": [
-     1,
-     0
+    "baseline_p10": [
+     166010,
+     157249
+    ],
+    "baseline_p90": [
+     215907,
+     204600
+    ],
+    "parking_benchmark_five_year_p50": [
+     3541,
+     3366
+    ],
+    "fee_benchmark_five_year_p50": [
+     12996,
+     12427
+    ],
+    "net_homes_p50": [
+     193252,
+     183317
     ]
    },
-   "seconds": 4.3
+   "seconds": 3.5
+  },
+  "06": {
+   "status": "accepted (E-034)",
+   "changed": {
+    "baseline_p50": [
+     568292,
+     525153
+    ],
+    "baseline_p10": [
+     502063,
+     474997
+    ],
+    "baseline_p90": [
+     666670,
+     565594
+    ],
+    "parking_benchmark_five_year_p50": [
+     8046,
+     7443
+    ],
+    "fee_benchmark_five_year_p50": [
+     39374,
+     35946
+    ],
+    "net_homes_p50": [
+     575393,
+     531309
+    ]
+   },
+   "seconds": 4.4
   }
  }
 }

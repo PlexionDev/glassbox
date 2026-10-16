@@ -21,9 +21,17 @@ import { asyncBufferFromFile, parquetReadObjects } from "hyparquet";
 import { parse as parseYaml } from "yaml";
 import { alignCounties, estimatePersistence, param, runBaseline, type AssumptionFile, type PermitRecord } from "../model/index.ts";
 
-const { values } = parseArgs({ options: { draws: { type: "string", default: "1000" } } });
+const { values } = parseArgs({ options: {
+  draws: { type: "string", default: "1000" },
+  // Settings overrides for Stage A5 experiments (E-034, E-035); defaults = assumptions/baseline.yaml.
+  origins: { type: "string", default: "2014,2016,2018,2019" },
+  "start-level": { type: "string" },
+  damping: { type: "string" }, // a fixed φ, e.g. 0 or 0.25
+  "shock-scale": { type: "string" },
+  out: { type: "string", default: "validation/baseline_backtest.json" },
+} });
 const DRAWS = Number(values.draws);
-const ORIGINS = [2014, 2016, 2018, 2019];
+const ORIGINS = values.origins!.split(",").map(Number);
 const H = 5;
 const DATA = "data/processed";
 
@@ -56,8 +64,9 @@ async function main(): Promise<void> {
       if (input.counties.length < 2 || input.years.at(-1) !== origin) continue;
       const rho = estimatePersistence(input, v("fit_window_years")).rho;
       const res = runBaseline(input, {
-        horizonYears: H, firstReportYear: origin + 1, fitWindowYears: v("fit_window_years"), startLevelYears: v("start_level_years"),
-        trendDamping: { value: damping.value, distribution: damping.distribution }, shockCapLog: v("shock_cap_log"),
+        horizonYears: H, firstReportYear: origin + 1, fitWindowYears: v("fit_window_years"), startLevelYears: values["start-level"] ? Number(values["start-level"]) : v("start_level_years"),
+        trendDamping: values.damping !== undefined ? { value: Number(values.damping), distribution: { type: "fixed" } } : { value: damping.value, distribution: damping.distribution },
+        shockCapLog: v("shock_cap_log"), shockScale: values["shock-scale"] ? Number(values["shock-scale"]) : 1,
         persistence: hw > 0 ? { value: rho, distribution: { type: "uniform", min: Math.max(0, rho - hw), max: Math.min(1, rho + hw) } } : { value: rho, distribution: { type: "fixed" } },
         draws: DRAWS, seed: v("seed"),
       });
@@ -107,7 +116,9 @@ async function main(): Promise<void> {
       bias_median_signed: +med(stateRows.map((r) => le(r.actual, r.model))).toFixed(3),
     },
   };
-  writeFileSync("validation/baseline_backtest.json", JSON.stringify(out, null, 1) + "\n");
+  // Experiment outputs (any --out other than the default) carry per-county rows for paired comparisons.
+  const extra = values.out === "validation/baseline_backtest.json" ? {} : { rows: rows.map((r) => ({ o: r.origin, g: r.geoid, s: r.state, t: r.type, a: r.actual, m: Math.round(r.model), p10: Math.round(r.p10), p90: Math.round(r.p90), avg5: Math.round(r.avg5) })) };
+  writeFileSync(values.out!, JSON.stringify({ settings: { start_level: values["start-level"] ?? "yaml", damping: values.damping ?? "yaml", shock_scale: values["shock-scale"] ?? 1, origins: ORIGINS }, ...out, ...extra }, null, 1) + "\n");
   console.log(JSON.stringify(out, null, 1));
 }
 
