@@ -1,0 +1,172 @@
+{
+ "case_id": "ca_adu_2017",
+ "label": "tuning",
+ "reform": "California SB 1069, AB 2299 and AB 494 (2016 session): ADUs allowed by right on single-family lots statewide, parking limited (none near transit or for conversions), utility connection fees limited",
+ "reform_date": "2017-01-01",
+ "as_of_date": "2016-12-31",
+ "forecast_quantity": {
+  "geography": "state",
+  "measure": "adu_gross",
+  "scenario": "adu_benchmark",
+  "years": [
+   2018,
+   2019
+  ]
+ },
+ "forecast_years": [
+  2017,
+  2018,
+  2019,
+  2020,
+  2021
+ ],
+ "forecast_80pct": {
+  "p10": 6848,
+  "p50": 12618,
+  "p90": 22442
+ },
+ "reported_not_scored": {
+  "increment_adu_benchmark_state_2018_2019": {
+   "p10": 6315,
+   "p50": 11682,
+   "p90": 20752
+  },
+  "adu_gross_before_absorption_adu_benchmark_state_2018_2019": {
+   "p10": 6889,
+   "p50": 12705,
+   "p90": 22590
+  },
+  "baseline_state_2018_2019": {
+   "p10": 151192,
+   "p50": 209663,
+   "p90": 321753
+  }
+ },
+ "scoring_rule": "DIRECTIONAL: only two scoring years (2018–2019), because California's 2020 ADU laws (AB 68, AB 881, SB 13; effective 2020-01-01) change the reform from 2020 on. Scored quantity: gross ADUs permitted statewide in 2018 and 2019 under the benchmark, before substitution and after the model's demand absorption — the model as built, the same structure as production (the prior rates are observed rates, which already reflect local demand, so absorption is applied on top; the gross before absorption is reported, not scored) against ADU permits reported to HCD (Annual Progress Reports, Table A2, ADU unit category, permits issued in the report year, summed over all counties). Report: inside the pre-registered 80% range (yes/no) and log error ln((actual+1)/(median+1)). The net increment after substitution and the baseline over the same years are reported, not scored. 2017 is forecast but not scored (no county-level HCD ADU counts for 2017 in the data). A score from two years is directional evidence, not a calibration result. Known before scoring: (1) the model treats ADUs that would have been built anyway as a share of the ramping output, while the real pre-reform flow was roughly steady, so in ramp years 2–3 it understates that floor (by roughly 1,000 ADUs over 2018–2019 at the 2016 statewide level of about 1,300 a year); (2) HCD counts are not imputed: a county with no row in a year counts as zero, 2018 was the first year on the new reporting form, and the number of counties reporting each year is recorded with the score; (3) the baseline's range over two years inherits its five-year calibration. What this case tests: with prior rates calibrated on the same California counties it forecasts, the statewide gross is about prior rate × single-family homes × ramp fraction × demand absorption (× eligible lots per home, about 1); σ, the home-value elasticity and build cost largely cancel and only move ADUs between counties. So it tests the pre-2017 analog priors, the ramp and absorption, not the pro-forma economics. Not reset, used as today (fitted partly on post-2017 data): demand_labour_force_decline_response (2019–2024 LAUS; feeds absorption), the urban / not-urban uptake split (E-019/E-021, chosen on California ADU data from 2018), adu_substitution_share (affects the reported net only), and today's parcel-based eligible lots. Outcome vintage: the HCD table as processed now (data.ca.gov resource last modified 2026-10-13; pipeline/sources.yaml hcd_apr_adu_county); its sha256 and the counties reporting each year are recorded with the score, so a later refresh cannot change the actual silently. Notes on the priors (Paul, 2026-10-16): Portland waived ADU system development charges from about 2010, so its rate is a high-uptake benchmark rather than a typical one; the prior rate and the ramp are drawn independently, so the implied rate in a given ramp year varies more than either alone, which slightly widens the forecast range and makes 'inside the range' slightly easier.",
+ "run_id": "cd5c9b3c7578",
+ "diagnostic_not_scored": {
+  "label": "diagnostic, not scored",
+  "what": "the same as-of run with today's production values of yield_dispersion, adu_uptake_home_value_elasticity, adu_ramp_years and adu_all_in_cost_per_sqft_ca (fitted partly on post-2017 data); only the pre-2017 ADU priors are kept, since no California ADU permits before 2017 exist in the data. Expect it to land close to the scored run: σ, the elasticity and cost mostly cancel at state level, so only the ramp moves it much; a near match is not evidence of robustness. Diagnostic, not scored.",
+  "overlay": "overlay_diagnostic.yaml",
+  "run_id": "0fe810d96d85",
+  "command": "make setup && uv run python -m pipeline.retrocast build ca_adu_2017 && node cli/run.ts --state 06 --set horizon_start_year=2017 --as-of 2016-12-31 --data-dir data/asof/ca_adu_2017 --refit validation/retrocasts/ca_adu_2017 --score-years 2018-2019 --overlay overlay_diagnostic.yaml",
+  "as_of": {
+   "case_id": "ca_adu_2017",
+   "date": "2016-12-31",
+   "refit": "validation/retrocasts/ca_adu_2017",
+   "last_year": {
+    "permits_county_annual": 2015,
+    "treasury_yields_annual": 2015,
+    "credit_tightening_annual": 2015,
+    "qcew_county_annual": 2015,
+    "laus_county_annual": 2015,
+    "ppi_residential_inputs_annual": 2015,
+    "ca_adu_county_year": 2015
+   },
+   "tables_not_real_time": {
+    "qcew_county_annual": "truncated_current: QCEW annual averages (released about September) as published today, cut at the cutoff (small revisions after release); years ≤ 2015",
+    "laus_county_annual": "truncated_current: LAUS annual averages (released about April) as published today, cut at the cutoff: annual re-benchmarking and the 2015 redesign revise past years; years ≤ 2015",
+    "ppi_residential_inputs_annual": "truncated_current: PPI as published today (revised for four months after release, then fixed); years ≤ 2015",
+    "ca_adu_county_year": "truncated_current: HCD Annual Progress Reports (filed by 1 April, published later), only years public before the cutoff; years ≤ 2015",
+    "county_land_area": "static: Gazetteer 2024 county land areas (land areas barely change)",
+    "rail_stops": "static: today's National Transit Map stops: stations opened after the cutoff are included (TOD only)",
+    "hazard_flood_county": "static: today's FEMA flood maps",
+    "hazard_seismic_county": "static: today's USGS seismic design values",
+    "climate_zone_county": "static: IECC climate zones (2021 map)",
+    "hud_zones_county": "static: HUD wind and snow zones",
+    "nri_county": "static: today's FEMA National Risk Index",
+    "wildfire_county": "static: today's USFS wildfire hazard",
+    "flood_insurance_county": "stand_in: today's NFIP premiums (post-cutoff stand-in; hazard insurance in scenario pro formas)",
+    "homeowners_insurance_county": "stand_in: 2022 Treasury FIO premiums (post-cutoff stand-in; value gap and hazard insurance)",
+    "acs5_housing_2021": "stand_in: no earlier ACS release built: a copy of the as-of release, so the long-term-vacant change is zero (rehab lens off)"
+   },
+   "not_run": "demographics (projection inputs postdate the cutoff)",
+   "refit_assumptions": {
+    "adu_prior_mature_rate_urban": "replaced or added by the refit overlay",
+    "adu_prior_mature_rate_not_urban": "replaced or added by the refit overlay"
+   },
+   "fits_used_as_is": [
+    "assumptions/*.yaml apart from the overlay's ids: tuned through Stage B, partly on data after the cutoff",
+    "validation/eligible_lots_validation.json and eligible_lots_truth.json: today's parcel counts",
+    "validation/zoning_siblings.json and zoning_validation.json: today's zoning layers",
+    "today's dollar costs (e.g. adu_all_in_cost_per_sqft_ca, builder cost floor) against the as-of release's rents and values; ratio calibrations cancel part of this",
+    "ins_premium_growth_since_2022 and 2022 insurance premiums"
+   ]
+  },
+  "forecast_80pct": {
+   "p10": 9509,
+   "p50": 17665,
+   "p90": 30840
+  },
+  "report_also": {
+   "increment_adu_benchmark_state_2018_2019": {
+    "p10": 8759,
+    "p50": 16334,
+    "p90": 28544
+   },
+   "adu_gross_before_absorption_adu_benchmark_state_2018_2019": {
+    "p10": 9571,
+    "p50": 17751,
+    "p90": 31020
+   },
+   "baseline_state_2018_2019": {
+    "p10": 150228,
+    "p50": 208587,
+    "p90": 320135
+   }
+  }
+ },
+ "reproduce": "uv run python -m pipeline.retrocast build ca_adu_2017 && node cli/run.ts --state 06 --as-of 2016-12-31 --data-dir data/asof/ca_adu_2017 --refit validation/retrocasts/ca_adu_2017 --sensitivity skip --out-dir outputs/retrocasts/ca_adu_2017 --set horizon_start_year=2017 --score-years 2018-2019",
+ "napkin_check": true,
+ "as_of_not_real_time": {
+  "qcew_county_annual": "truncated_current: QCEW annual averages (released about September) as published today, cut at the cutoff (small revisions after release); years ≤ 2015",
+  "laus_county_annual": "truncated_current: LAUS annual averages (released about April) as published today, cut at the cutoff: annual re-benchmarking and the 2015 redesign revise past years; years ≤ 2015",
+  "ppi_residential_inputs_annual": "truncated_current: PPI as published today (revised for four months after release, then fixed); years ≤ 2015",
+  "ca_adu_county_year": "truncated_current: HCD Annual Progress Reports (filed by 1 April, published later), only years public before the cutoff; years ≤ 2015",
+  "county_land_area": "static: Gazetteer 2024 county land areas (land areas barely change)",
+  "rail_stops": "static: today's National Transit Map stops: stations opened after the cutoff are included (TOD only)",
+  "hazard_flood_county": "static: today's FEMA flood maps",
+  "hazard_seismic_county": "static: today's USGS seismic design values",
+  "climate_zone_county": "static: IECC climate zones (2021 map)",
+  "hud_zones_county": "static: HUD wind and snow zones",
+  "nri_county": "static: today's FEMA National Risk Index",
+  "wildfire_county": "static: today's USFS wildfire hazard",
+  "flood_insurance_county": "stand_in: today's NFIP premiums (post-cutoff stand-in; hazard insurance in scenario pro formas)",
+  "homeowners_insurance_county": "stand_in: 2022 Treasury FIO premiums (post-cutoff stand-in; value gap and hazard insurance)",
+  "acs5_housing_2021": "stand_in: no earlier ACS release built: a copy of the as-of release, so the long-term-vacant change is zero (rehab lens off)"
+ },
+ "fits_used_as_is": [
+  "assumptions/*.yaml apart from the overlay's ids: tuned through Stage B, partly on data after the cutoff",
+  "validation/eligible_lots_validation.json and eligible_lots_truth.json: today's parcel counts",
+  "validation/zoning_siblings.json and zoning_validation.json: today's zoning layers",
+  "today's dollar costs (e.g. adu_all_in_cost_per_sqft_ca, builder cost floor) against the as-of release's rents and values; ratio calibrations cancel part of this",
+  "ins_premium_growth_since_2022 and 2022 insurance premiums"
+ ],
+ "input_tables_sha256": {
+  "permits_county_annual": "3d0d9ae5e0d365ac51d9800dd6674374caf99cb5483ad72db2a81c7ee7023feb",
+  "treasury_yields_annual": "bf640adf7f9029a4519e733b103548d2e8add629bf7a6738fbc7f7546aae4450",
+  "credit_tightening_annual": "f138395cda68c0f10a76b612eb5cef99b3bf795ea7a3ccab8b025b1e15e90bbc",
+  "qcew_county_annual": "2eaab909e4f0501ef5de852f5099cf2be81531e4d84234176b5157208148e030",
+  "laus_county_annual": "3ae3680fc9b8b33246d5ea86015d8bfe7a38df4dfcb96f7f908181de376a7d79",
+  "ppi_residential_inputs_annual": "dcb3ac9ec9e4ca948206e846ded1c89a940e668e0312599675205aff3f1eb506",
+  "ca_adu_county_year": "388b04f4ba9289cde5984cb62e038a27d87d5fa79dc43325189b212105874205",
+  "county_land_area": "49fc08164d647bc4fd8d791e220fb05626f417852f11edb7f2111e67937b0fd9",
+  "rail_stops": "d8d2df974e35d625f022fd03ce894b4a73dc121d3a1ab96d2c891cae09bece30",
+  "hazard_flood_county": "8cf7903ec8e9d69cfa17808c4c1acd2045301f9b9bdcf7dd3d0fd438c0eda4ec",
+  "hazard_seismic_county": "a9c331e66beaca9761506135e52bbb3c17781f9ccd49ba24c3f6f0451c56d1ac",
+  "climate_zone_county": "fa68cd53c6bb74fbb2b740fe897114f310e437fba612206aa98a107ea91a1de9",
+  "hud_zones_county": "93eb8fcb0123bc57eaeade64815859c8bc4a85b98bc987ee4e7a3e3f7c4120a3",
+  "nri_county": "1341b763d76b6c6b5d49d37735875ee84b9380216238297774e9a49ded05d01a",
+  "wildfire_county": "51888bd1e6b2a8fe70f001f7f2e4452eb3f86ad8c43bebe0fc62e3c516144f3e",
+  "flood_insurance_county": "e5651ed90a32abf7aaf109b4d88eec14963ab397a2259bcc8163dfcd8ebfcb08",
+  "homeowners_insurance_county": "dbfc5420f6eee433c29e81c98115a8d9ff7714703c10e5b3176b134548d17f59",
+  "acs5_housing": "2cec4732f6a508dc22f6bd35d585c0306e1c9239296b23bad3e17347a5f05e44",
+  "acs5_housing_2021": "2cec4732f6a508dc22f6bd35d585c0306e1c9239296b23bad3e17347a5f05e44",
+  "tract_housing": "2a14335b57859dda2308d846554656ba0e99da66350174f2846ab789fcd3823e",
+  "county_housing_units": "85306b0d9b68bb9bead99ef2f5cfefd4074730be3cfc5ce06ffc9cf91445ad57"
+ },
+ "code_commit": "e67f293619a1db16cc588c6b12dcfa42599a2452",
+ "case_file_sha256": "a2b1966b01d60179",
+ "created_at": "2026-10-16T16:55:46+00:00",
+ "next": "commit and push this file; only then may `python -m pipeline.retrocast score` load outcomes"
+}
