@@ -114,17 +114,23 @@ parameters:
     evidence: judgment
     last_reviewed: 2026-10-16
   - id: place_sf_only_share
-    label: Grand Rapids single-family lots where only one home was allowed by right before the reform (widened judgment)
-    value: 0.7
-    distribution: { type: uniform, min: 0.50, max: 0.90 }
+    label: Grand Rapids single-family lots where the bundle newly makes a new 2–4 unit building allowed or feasible (judgment from pre-cutoff zoning text)
+    value: 0.15
+    distribution: { type: triangular, min: 0.05, mode: 0.15, max: 0.35 }
     units: share of single-family lots
     source: >-
-      Before Ordinance 2018-69 the low-density residential (LDR) districts allowed single-family homes by right and
-      two-family homes by right only on corner lots (special land use elsewhere); mixed-density districts allowed
-      two-family homes (Chapter 61, 2017, and 2017–18 Housing NOW! staff memos — search summaries only, primary text not
-      reachable). No pre-2018-12-17 figure for the share of lots or land in LDR was found.
-    citation: City of Grand Rapids Zoning Ordinance Chapter 61 (Ordinance 2017-27); Housing Advisory Committee recommendation memos 3, 8, 9 (2017)
-    rationale: "No figure exists before the cutoff: a wide judgment range; corner lots (already allowed two homes) and mixed-density lots fall outside the share."
+      Zoning text (Chapter 61 Article 5 as of September 2017, Committee of the Whole packet 2017-09-12; Ordinance
+      2018-69 in the 2018-12-18 minutes; Ordinances 2019-09 and 2019-10 in the 2019-03-26 minutes): new two-family
+      homes were a special land use in LDR and permitted in MDR; multi-family was a special land use in LDR and
+      permitted in MDR, with a 20,000–25,000 sq ft total lot minimum. The bundle newly allows a new 2–4 unit building
+      only (a) on LDR corner lots (two-family by right, 2019-09) and (b) in TN-MDR, where removing the 20,000 sq ft
+      total minimum makes 3–4 unit buildings fit on ordinary lots (TN-LDR still needs a special land use; MCN and MON
+      keep their minimums). No pre-2018-12-17 figure for the share of corner lots or TN-MDR lots was found.
+    citation: >-
+      http://grandrapidscitymi.iqm2.com/citizens/fileopen.aspx?type=1&id=3023 ;
+      https://grandrapidscitymi.iqm2.com/Citizens/FileOpen.aspx?Type=12&ID=3925&Inline=True ;
+      https://grandrapidscitymi.iqm2.com/Citizens/FileOpen.aspx?Type=12&ID=4026&Inline=True
+    rationale: "Paul, 2026-10-16: re-ranged to the lots the bundle newly opens to a 2–4 unit building (corner LDR lots plus TN-MDR lots); their shares are unknown, so a low, wide judgment range. The model reads this share as the reach of a by-right 2–4 home rule, which matches corner lots and roughly matches TN-MDR."
     evidence: judgment
     last_reviewed: 2026-10-16
   - id: adu_prior_mature_rate_urban

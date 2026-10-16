@@ -158,3 +158,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-16 | Claude Code / Claude Opus 5.5 | City retrocasts: --place-components switch; Grand Rapids case drops the parking component (no parking change in its reform) | From the review agent's findings |
 | 2026-10-16 | Claude Code / Claude Opus 5.5 | D-078: fresh cases pre-registered from the frozen model; sealing exception and in-memory filtered loader for Minneapolis's outcome (tests) | Independent review before use |
 | 2026-10-16 | Claude Code / Claude Opus 5.5 | Minneapolis 2040 retrocast scored once (score.json; D-079; calibration-card row) | Pre-registration pushed before outcomes; D-078 loader reviewed and approved |
+| 2026-10-16 | Claude Code / Claude Opus 5.5 | Grand Rapids share re-ranged from pre-cutoff zoning text to lots the bundle newly opens to 2–4 unit buildings (0.05 / 0.15 / 0.35, judgment) | Zoning text read from City Clerk records; no outcome data |
