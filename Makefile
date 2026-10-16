@@ -13,7 +13,7 @@
 #   make purge-fema   delete every cached FEMA file and every table built from one (D-055)
 # No API keys are needed for any target.
 
-.PHONY: setup data data-live test app all rules-check validate final-accuracy clean data-flood-national purge-fema
+.PHONY: setup data data-live test app all rules-check validate final-accuracy clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -57,6 +57,25 @@ validate:
 # Score the locked test set ONCE and publish the accuracy figure (D-057). Refuses if already scored.
 final-accuracy:
 	uv run --frozen python -m pipeline.final_accuracy
+
+# Tuning program instrumentation (docs/TUNING-PROGRAM.md §1).
+scorecard:
+	uv run --frozen python -m pipeline.scorecard $(if $(LABEL),--label $(LABEL),)
+
+diagnostics:
+	uv run --frozen python -m pipeline.diagnostics
+
+golden:
+	node cli/golden.ts --mode live $(if $(ACCEPT),--accept $(ACCEPT),)
+
+golden-ci:
+	node cli/golden.ts --mode fixtures $(if $(ACCEPT),--accept $(ACCEPT),)
+
+profile:
+	node cli/run.ts --state $(or $(STATE),42) --out-dir outputs/profile && cat outputs/profile/profile_$(or $(STATE),42).json
+
+experiments:
+	uv run --frozen python -m pipeline.experiments render
 
 rules-check:
 	uv run --frozen python tools/rules_check.py

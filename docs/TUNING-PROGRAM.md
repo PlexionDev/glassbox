@@ -1,0 +1,139 @@
+# TUNING-PROGRAM.md — Glassbox model: test → tune → retrocast → re-tune → freeze
+Goal: a model that is **accurate where it can be, honest where it can't, fast, and impossible to poke holes in.** This program turns the remaining Phase 3 work into a disciplined loop with clear exits. Add it to the repo as `docs/TUNING-PROGRAM.md` and follow it until Model Freeze (3F).
+
+---
+
+## 0. Ground rules (what keeps tuning honest)
+1. **Three data roles, never mixed.**
+   - **Tuning set:** anything we may look at and adjust against.
+   - **Validation set:** used to choose between candidate fixes; looked at sparingly.
+   - **Test set:** the locked counties + held-out reforms, scored **once** at the end.
+   Once a case is looked at for tuning, it is tuning data forever. Record every move in the experiment log.
+2. **Pre-register before running.** For every retrocast and experiment, write the expected result and the pass/fail rule *before* seeing the outcome (commit it first; the timestamp is the proof).
+3. **One change at a time,** each with a hypothesis, before/after metrics, and a decision.
+4. **Explainable fixes only.** Prefer fixes with a real-world reason ("rural owners build fewer ADUs") over parameters that just shave error.
+5. **One-standard-error rule** (with a robust error metric) for every model choice: keep the simplest option within noise of the best.
+6. **No silent refits.** A fix that touches a fitted value re-runs every check that depends on it.
+7. **Honesty beats accuracy.** If a component can't be made accurate, widen its range and say so; never narrow ranges to look good.
+
+---
+
+## 1. Instrumentation (build first — you can't tune what you can't see)
+| Tool | What it does |
+|---|---|
+| **Experiment log** (`docs/EXPERIMENTS.md`) | ID, date, hypothesis, data role used, change, before/after metrics, decision (keep/reject), linked DECISIONS entry |
+| **Model scorecard** (`make scorecard`) | One command → a table of every metric in §2, by component and end-to-end, by county type and state, stamped with run ID |
+| **Diagnostics pack** | Miss maps, residual-vs-input plots, error by county type (urban/suburban/rural/seasonal), worst-10 lists with drill-down receipts |
+| **Golden-output regression tests** | Frozen reference runs for PA, NH and 5 sample states; any change to outputs fails CI unless the experiment log explains it |
+| **Error attribution** | For any miss, decompose it by stage: eligible lots → pencil share → uptake → demand cap → substitution. Tells us *which part* to tune |
+| **Performance profiler** | Runtime and memory per state run; browser recompute time per slider move |
+
+---
+
+## 2. The scorecard (targets that define "purring")
+| Area | Metric | Target |
+|---|---|---|
+| **Range honesty** | 80% ranges contain the truth (coverage) | 70–90% across held-out checks |
+| **Bias** | Median signed error by county type | Within ±10% for every type; no type systematically high or low |
+| **Component accuracy** | Typical (median absolute) error: eligible lots, lot room, fees, zoning share | Lots ≤ 6%; others reported with worst cases, used to set ranges |
+| **ADU uptake** | Typical miss factor | Improve from ~2.4× toward ≤ 1.8×; if not achievable, ranges must cover it |
+| **Retrocasts** | Forecast vs actual reform effect, end to end | Actual inside the 80% range in most cases; direction right in all |
+| **Placebos** | Effect found at fake dates / untreated places | Near zero, inside noise |
+| **Transfer** | Out-of-state ratio (observed ÷ modeled) | 0.5–2.0 in most cases, with stated exceptions |
+| **Internal consistency** | Invariants, Σ counties = state, Σ districts = state, same seed = same result | 100% pass |
+| **Napkin checks** | Headlines within arithmetic bounds and historical reform ranges | 100% pass |
+| **Speed** | Full statewide run in the browser; slider recompute | State run ≤ 5 s; slider ≤ 300 ms (stretch: ≤ 100 ms) |
+| **All-states health** | Every scenario × every state runs, no impossible values | 51/51 |
+
+Targets are aims, not promises: report the actual numbers either way.
+
+---
+
+## 3. The loop
+```
+  ┌────────────► A. Component tuning ─────────────┐
+  │                                                 ▼
+  │                                   B. End-to-end checks
+  │                                                 ▼
+  │                                   C. Retrocasts (pre-registered)
+  │                                                 ▼
+  └──── D. Diagnose → attribute error → fix (tuning cases only)
+                                                    ▼
+                                     E. Fresh-case validation (once)
+                                                    ▼
+                                     F. Market-signals tuning pass
+                                                    ▼
+                                     G. Final test + calibration card → MODEL FREEZE
+```
+
+### Stage A — Component tuning (tighten every part)
+Priority by impact on results (from sensitivity):
+1. **ADU uptake** (biggest weakness): test explanations one at a time — county type, owner-occupancy share, income/rents vs cost, lot room, local ADU rules strictness, time since reform, contractor capacity. Keep only what improves hide-one-county error by more than noise.
+2. **σ / pencil share:** check against observed building in steadily building counties; confirm σ's range reflects real uncertainty.
+3. **Cost floor:** builder elicitation (Allegheny) + Census Survey of Construction + permit valuation; confirm York/Allegheny near break-even, check 3 more steady-building counties in other states.
+4. **Demand absorption:** test caps against observed absorption (vacancy changes vs new supply).
+5. **Baseline:** fit-window sensitivity, spike caps, damping; compare against simple benchmarks (last-5-year average, linear trend) — the model must beat them out of sample or we say so.
+6. **Releases (demographics):** 85+ rate confirmed in four fresh states; test migration-heavy places (Florida) separately.
+7. **Zoning borrowing and fees:** widen with observed errors; gather more PA fee rows.
+
+### Stage B — End-to-end checks
+- Invariants, napkin checks, consistency sums, seed reproducibility.
+- **Stress tests:** extreme inputs (rates 2% and 10%, lumber spike, recession, zero fees, huge job shock) — outputs must move in the right direction and stay plausible.
+- **Global sensitivity** (variance shares): confirm the decisive-assumption panels name the real drivers.
+- **Range calibration:** ranges widened/narrowed only to match observed cross-validation errors.
+
+### Stage C — Retrocasts (the proof)
+**Harness first:** as-of mode with real-time data vintages; per-case refitting with pre-reform cutoffs; city-level runs (place permits, place ACS, city share of eligible lots).
+**Pre-register each case:** write the forecast range (from the as-of run) and the scoring rule, commit, *then* load outcomes.
+**Cases (priority):**
+1. California ADU laws (2017, 2020) — flagship, best outcome data
+2. Minneapolis 2040 *or* Portland RIP — city missing middle + parking
+3. Houston minimum lot size (1998/2013) — new lot-size scenario (reused for Pittsburgh)
+4. Austin HOME phases 1–2; the other of Minneapolis/Portland; New Hampshire 2017 ADU (directional)
+**Two comparisons per case:**
+- **Forecast vs outcome:** did the as-of forecast contain what happened?
+- **Model effect vs estimated actual effect:** estimate the reform's real effect with sibling-blend synthetic control and Callaway–Sant'Anna DiD (event-study charts, pre-trend checks), then compare to the model's effect.
+**Placebos:** fake reform dates and untreated places for every case.
+
+### Stage D — Diagnose and re-tune
+- **Attribute each miss** to a stage (lots, pencil, uptake, demand, substitution, baseline).
+- **Fix the stage, not the headline.** No per-case fudge factors.
+- **Re-tune only on tuning cases.** Once a retrocast has informed a fix, it's a tuning case; note it on the calibration card.
+- **Iterate** A → D until improvements fall within noise (stop rule, §4).
+
+### Stage E — Fresh-case validation (once)
+Hold back at least **two reforms never used in tuning** (candidates: Spokane, Washington HB 1110 early data, Montana's 2023 reforms, Austin if not used). Run them once, pre-registered. This is the honest out-of-sample score for the documents.
+
+### Stage F — Market-signals tuning pass
+Add the leading-indicator layer; keep only signals that improve held-out forecasts beyond the baseline (one-SE rule); re-run Stage B checks and the golden tests.
+
+### Stage G — Final test and freeze
+- Score the **locked county test set once** (`make final-accuracy`).
+- Publish the **calibration card:** coverage, bias by county type, retrocast table (tuning vs fresh cases marked), placebo results, case count stated plainly, known weaknesses (e.g., ADU uptake) with their tested errors.
+- **MODEL FREEZE (3F):** tag the run IDs; from here, bug fixes only, each logged with before/after; Phases 4–8 use frozen outputs.
+
+---
+
+## 4. Stop rules (so tuning ends)
+Stop tuning a component when **any** holds:
+- the last two accepted changes each improved its held-out error by less than one standard error;
+- its coverage is inside 70–90% and its bias inside ±10% by county type;
+- further gains need data we don't have (log it as a known limitation and Phase 2 data request).
+Hard stop: Model Freeze must leave enough time for documents, deck, video and the pre-publication audit before the Dec 15 submission (Paul sets the freeze date).
+
+---
+
+## 5. Speed tuning (the other half of "purring")
+- Precompute heavy layers per state (lots, hazards, demographics) at build time; the browser only recomputes the scenario math.
+- Vectorized Monte Carlo with typed arrays; draw counts adaptive (fewer for live sliders, full count for reports).
+- Lazy-load state partitions; cache results per scenario setting.
+- Profile with the 5 largest states (CA, TX, FL, NY, PA) and meet the scorecard speed targets.
+
+---
+
+## 6. Deliverables from this program
+- `docs/EXPERIMENTS.md` (full log) · `make scorecard` output · diagnostics pack · golden tests
+- Retrocast reports (one page each: setup, pre-registered forecast, outcome, effect estimates, placebos, verdict)
+- Calibration card (public, plain language + technical table)
+- Known-limitations list feeding the Model & Assumptions Overview
+- Model Freeze tag and frozen run IDs

@@ -153,6 +153,7 @@ def test_r19_flags_former_product_name_but_not_building_permits():
     assert v19("README.md", f"{old} estimates homes")
     assert v19("README.md", "Policy Evaluation and Residential " + "Market Impact Tool")
     assert v19("README.md", "Census building permits; field PERMIT_ID; Building Permits Survey") == []
+    assert v19("cli/run.ts", "console.log(`\\n" + old + " run ${id}`)")  # escape before the name: no word boundary
 
 
 def test_r5_reads_gzip_fixtures(monkeypatch):

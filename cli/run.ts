@@ -13,7 +13,7 @@
  *         treasury_yields_annual}.parquet; assumptions/*.yaml.
  * Output: outputs/run_<fips>.json. The run ID hashes the model code, every
  *         assumption file and every input table, so each number traces to one run.
- * Usage:  node cli/run.ts [--state 42]
+ * Usage:  node cli/run.ts [--state 42] [--draws N] [--sensitivity-draws N] [--out-dir outputs] [--data-dir data/processed]
  */
 
 import { createHash } from "node:crypto";
@@ -71,14 +71,22 @@ import {
   type ScenarioResult,
 } from "../model/index.ts";
 
-const { values } = parseArgs({ options: { state: { type: "string", default: "42" } } });
+const { values } = parseArgs({ options: {
+  state: { type: "string", default: "42" },
+  // Golden tests and profiling (docs/TUNING-PROGRAM.md §1): fewer draws, another output folder. Defaults = production.
+  draws: { type: "string" },
+  "sensitivity-draws": { type: "string" },
+  "out-dir": { type: "string", default: "outputs" },
+  "data-dir": { type: "string", default: "data/processed" },
+} });
 const stateFips = values.state!.padStart(2, "0");
 const REFERENCE_FIPS = "06"; // California: sibling evidence for the ADU scenario
 const MM_REFERENCE_GEOID = "41051"; // Multnomah County, OR (Portland): sibling for missing middle
 const TOD_ANCHOR_GEOID = "24031"; // Montgomery County, MD: strong-market anchor for the TOD market factor (D-053)
-const SENSITIVITY_DRAWS = 1000; // tornado re-runs use fewer draws; same seed
+const SENSITIVITY_DRAWS = values["sensitivity-draws"] ? Number(values["sensitivity-draws"]) : 1000; // tornado re-runs use fewer draws; same seed
+const OUT_DIR = values["out-dir"]!;
 const COST_YEARS = 5; // recent years of permit valuations used for cost scalers
-const DATA = "data/processed";
+const DATA = values["data-dir"]!;
 /** State ADU laws already in force, by state FIPS → their parameters in scenarios.yaml (D-052). */
 const ADU_CURRENT_LAW: Record<string, { label: string; ownerOccupancyShare: string; parkingShare: string }> = {
   "33": { label: "New Hampshire RSA 674:71–73 (2016 law as amended by HB 577, 2025)", ownerOccupancyShare: "nh_adu_owner_occupancy_share", parkingShare: "nh_adu_parking_required_share" },
@@ -161,13 +169,22 @@ const scenarioJson = (s: ScenarioResult & { currentLawAlone?: Range }) => ({
 });
 
 async function main(): Promise<void> {
+  // Profiler (docs/TUNING-PROGRAM.md §1): wall time and heap per phase, written to outputs/profile_<fips>.json.
+  const prof: { phase: string; ms: number; heap_mb: number }[] = [];
+  const tStart = performance.now();
+  let tLast = tStart;
+  const mark = (phase: string) => {
+    const now = performance.now();
+    prof.push({ phase, ms: Math.round(now - tLast), heap_mb: Math.round(process.memoryUsage().heapUsed / 1e6) });
+    tLast = now;
+  };
   const { files, texts } = loadAssumptions();
   const file = (version: string) => files.find((f) => f.version.startsWith(version))!;
   const base = file("baseline");
   const bench = file("benchmarks");
   const v = (f: AssumptionFile, id: string) => param(f, id).value;
   const damping = param(base, "trend_damping");
-  const draws = v(base, "draws");
+  const draws = values.draws ? Number(values.draws) : v(base, "draws");
   const seed = v(base, "seed");
 
   // --- data
@@ -182,6 +199,7 @@ async function main(): Promise<void> {
   const lastDataYear = Math.max(...mine.map((r) => Number(r.year)));
   const treasury10y = rateRow.ust_10y_pct! / 100;
 
+  mark("load data");
   // --- baseline
   const { input, excluded } = alignCounties(records, v(base, "fit_window_years"));
   if (input.counties.length === 0) {
@@ -242,6 +260,7 @@ async function main(): Promise<void> {
   const napkin = napkinCheck(baseline);
   const flags = countyFlags(baseline);
 
+  mark("baseline");
   // --- county contexts for scenarios (same county order as the baseline)
   const lastYear = input.years[input.years.length - 1]!;
   const ref = permits.filter((r) => r.state_fips === REFERENCE_FIPS);
@@ -426,6 +445,7 @@ async function main(): Promise<void> {
   if (aduCalibration.length === 0) throw new Error("no California ADU calibration rows — run `make data`");
   const byConfidence = (["high", "medium", "low"] as const).map((k) => `${eligibility.filter((e) => e.confidence === k).length} ${k}`).join(", ");
 
+  mark("county contexts (lots, demand, zoning, uptake)");
   // --- scenarios (paired with baseline draws)
   const feeBefore = v(bench, "fee_baseline_per_unit_usd");
   const cut = v(bench, "fee_cut_share");
@@ -496,6 +516,7 @@ async function main(): Promise<void> {
   const tod = main.tod();
   const fees = main.fees();
   const feesLocal = stateFips === "42" ? main.feesLocal() : undefined;
+  mark("scenarios (main draws)");
   // σ is the decisive assumption for cost-change scenarios (D-051, D-057): rerun with it pinned.
   const pinned = (id: string, value: number): Draws => new Map([...params].map(([k, a]) => [k, k === id ? new Float64Array(a.length).fill(value) : a]));
   const sigmaPins = [0.35, 0.57, 1.2];
@@ -513,6 +534,7 @@ async function main(): Promise<void> {
     five_year_total_p50_at: Object.fromEntries(transferPins.map((v) => [`factor_${v}`, Math.round(scenarios(pinned("adu_transfer_factor_outside_ca", v), draws, baseline.countyYearDraws!).adu().state.total.p50)])),
   };
   const parkingSigma = sigmaSensitivity("parking");
+  mark("decisive-assumption reruns (σ, transfer factor)");
   // Show the math for hazards (D-055): central-value lines per county, plus the ranges the main draws used.
   applyHazards(params, draws);
   const central: Draws = new Map(ids.map((id) => [id, Float64Array.of(param(files.find((f) => f.parameters.some((q) => q.id === id))!, id).value)]));
@@ -537,6 +559,7 @@ async function main(): Promise<void> {
       adu: proto("adu"), middle: proto("middle", 4), midrise: proto("midrise"),
     };
   });
+  mark("hazard show-the-math");
   // Value gap, binding constraint and rehab lens (D-061), on the main draws (hazards applied above).
   const acs2021 = new Map((await read<{ geoid: string; vacant_other: number | null }>("acs5_housing_2021", ["geoid", "vacant_other"])).map((r) => [r.geoid, r.vacant_other ?? 0]));
   const homeowners = new Map((await read<{ geoid: string; premium_per_policy_2022: number | null }>("homeowners_insurance_county", ["geoid", "premium_per_policy_2022"]))
@@ -573,6 +596,7 @@ async function main(): Promise<void> {
   const rehabStateDraws = new Float64Array(draws);
   for (const { r } of valueGaps) for (let d = 0; d < draws; d++) rehabStateDraws[d]! += r.netVacantReturnsPerYear[d]! * years.length;
   const rehabByCounty = new Map(valueGaps.map(({ c, r }) => [c.geoid, Float64Array.from(r.netVacantReturnsPerYear, (x) => x * years.length)]));
+  mark("value gap and net homes");
   // Demographics (D-062): households formed, homes released by older owners, county balance 2027–2031.
   const demo = await countyDemographics(DATA, stateFips, contexts.map((c) => c.geoid), params);
   const yIdx = years.map((y) => y - DEMO_BASE_YEAR);
@@ -604,7 +628,8 @@ async function main(): Promise<void> {
   // Bedroom mismatch (D-062); PUMS is fetched for the demo states by default, so other states may have none.
   const mismatch = existsSync(`${DATA}/pums_bedrooms_household_size.parquet`) ? await bedroomMismatch(DATA, stateFips) : [];
   const districts = await districtPyramids(DATA, stateFips, demo.counties);
-  const statePyramid = Object.fromEntries([2025, 2030, 2035, 2040].map((y) => [y, demo.counties[0]!.pyramid[y]!.map((b, j) => ({
+  // A state with no county demographics (no population tables for it) reports none instead of failing.
+  const statePyramid = demo.counties.length === 0 ? {} : Object.fromEntries([2025, 2030, 2035, 2040].map((y) => [y, demo.counties[0]!.pyramid[y]!.map((b, j) => ({
     band: b.band, male: demo.counties.reduce((s, c) => s + c.pyramid[y]![j]!.male, 0), female: demo.counties.reduce((s, c) => s + c.pyramid[y]![j]!.female, 0) }))]));
   // Net homes = net additions to homes in use: new homes + net vacant returns. Releases are turnover of existing homes,
   // reported as homes reaching the market for new households (adding them to net homes would count dissolved households twice).
@@ -620,6 +645,7 @@ async function main(): Promise<void> {
   const pctMore = pencilAfterCostRatio(sv("share_penciling_now"), costBefore / (costBefore - feeBefore * cut), sv("yield_dispersion")) / sv("share_penciling_now") - 1;
   const impliedResponse = pctMore / pctCostCut;
 
+  mark("demographics, bedroom mismatch, diagnostics");
   // --- sensitivity panel
   const sParams = drawParameters(files, ids, SENSITIVITY_DRAWS, seed);
   const sBase = runBase(input, SENSITIVITY_DRAWS, sParams);
@@ -647,6 +673,7 @@ async function main(): Promise<void> {
     ),
   };
 
+  mark("sensitivity panel (tornado, fit window, variance shares)");
   // The run ID covers the model code too, so a code change always yields a new ID.
   const runId = createHash("sha256").update(BASELINE_METHOD).update(stateFips).update(texts);
   const codeHash = createHash("sha256");
@@ -660,9 +687,12 @@ async function main(): Promise<void> {
     mode: string;
     sources: { id: string; version: string; fetched_at: string; output_sha256: string }[];
   };
+  // Non-default draw counts change the numbers, so they are part of the command and the run ID.
+  const drawFlags = (values.draws ? ` --draws ${draws}` : "") + (values["sensitivity-draws"] ? ` --sensitivity-draws ${SENSITIVITY_DRAWS}` : "");
+  runId.update(drawFlags);
   const command = provenance.mode === "fixtures"
-    ? `make setup && make data FIXTURES=1 && node cli/run.ts --state ${stateFips}`
-    : `make setup && make data && node cli/run.ts --state ${stateFips}`;
+    ? `make setup && make data FIXTURES=1 && node cli/run.ts --state ${stateFips}${drawFlags}`
+    : `make setup && make data && node cli/run.ts --state ${stateFips}${drawFlags}`;
   for (const t of TABLES) if (!missingHazardTables.includes(t)) runId.update(readFileSync(`${DATA}/${t}.parquet`));
   const id = runId.digest("hex").slice(0, 12);
 
@@ -773,9 +803,15 @@ async function main(): Promise<void> {
     },
     sensitivity,
   };
-  mkdirSync("outputs", { recursive: true });
-  const path = `outputs/run_${stateFips}.json`;
+  mkdirSync(OUT_DIR, { recursive: true });
+  const path = `${OUT_DIR}/run_${stateFips}.json`;
   writeFileSync(path, JSON.stringify(out, null, 2) + "\n");
+  mark("assemble and write output");
+  writeFileSync(`${OUT_DIR}/profile_${stateFips}.json`, JSON.stringify({
+    state_fips: stateFips, run_id: id, draws, sensitivity_draws: SENSITIVITY_DRAWS,
+    total_ms: Math.round(performance.now() - tStart), peak_rss_mb: Math.round(process.resourceUsage().maxRSS / 1024),
+    phases: prof,
+  }, null, 2) + "\n");
 
   const [y0, y1] = [baseline.years[0], baseline.years[baseline.years.length - 1]];
   const pct = (r: Range) => `${((r.p50 / baseline.state.total.p50) * 100).toFixed(1)}%`;

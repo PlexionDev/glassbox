@@ -1,0 +1,25 @@
+{
+ "state_fips": "44",
+ "mode": "fixtures",
+ "draws": 300,
+ "sensitivity_draws": 60,
+ "sha256": "f3696b9956c117302ca609b391f27119d284bbbfdcdc517fb38b1fe3230dfef3",
+ "experiment": "initial golden (pre-program baseline)",
+ "summary": {
+  "baseline_p50": 8290,
+  "baseline_p10": 7489,
+  "baseline_p90": 9703,
+  "adu_benchmark_five_year_p50": 657,
+  "missing_middle_benchmark_five_year_p50": 1040,
+  "parking_benchmark_five_year_p50": 168,
+  "tod_benchmark_five_year_p50": 420,
+  "fee_benchmark_five_year_p50": 654,
+  "net_homes_p50": 14728,
+  "constraint_seasonal / second-home market": 1,
+  "constraint_value gap": 0,
+  "constraint_demand": 0,
+  "constraint_zoning": 0,
+  "constraint_none dominant": 4,
+  "napkin_ok": "true"
+ }
+}

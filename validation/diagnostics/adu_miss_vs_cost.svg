@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" font-family="sans-serif" font-size="12">
+<title>ADU uptake miss vs construction cost scaler</title>
+<rect width="640" height="420" fill="#fff"/>
+<text x="60" y="24" font-size="14">ADU uptake miss vs construction cost scaler (rank correlation +0.55)</text>
+<line x1="60" x2="580" y1="182.7" y2="182.7" stroke="#999" stroke-dasharray="4 3"/>
+<line x1="60" x2="60" y1="60" y2="360" stroke="#555"/>
+<line x1="60" x2="580" y1="360" y2="360" stroke="#555"/>
+<text x="320" y="402" text-anchor="middle">construction cost scaler (log, California = 0)</text>
+<text x="16" y="210" transform="rotate(-90 16 210)" text-anchor="middle">miss: log(actual ÷ estimate)</text>
+<text x="54" y="64.0" text-anchor="end">+2.0</text>
+<text x="54" y="364.0" text-anchor="end">-2.9</text>
+<text x="60" y="376">-0.68</text>
+<text x="580" y="376" text-anchor="end">0.86</text>
+<circle cx="307.1" cy="241.3" r="4.5" fill="#01665e" fill-opacity="0.8"><title>Alameda (urban): miss -0.94</title></circle>
+<circle cx="246.4" cy="269.1" r="4.5" fill="#8c510a" fill-opacity="0.8"><title>Amador (rural): miss -1.39</title></circle>
+<circle cx="178.6" cy="239.5" r="4.5" fill="#8c510a" fill-opacity="0.8"><title>Butte (rural): miss -0.91</title></circle>
+<circle cx="362.0" cy="254.5" r="4.5" fill="#8c510a" fill-opacity="0.8"><title>Calaveras (rural): miss -1.16</title></circle>
+<circle cx="300.6" cy="252.2" r="4.5" fill="#8c510a" fill-opacity="0.8"><title>Colusa (rural): miss -1.12</title></circle>
+<circle cx="294.0" cy="216.4" r="4.5" fill="#5ab4ac" fill-opacity="0.8"><title>Contra Costa (suburban): miss -0.54</title></circle>
+<circle cx="301.9" cy="149.3" r="4.5" fill="#8c510a" fill-opacity="0.8"><title>Del Norte (rural): miss +0.54</title></circle>
+<circle cx="423.8" cy="183.8" r="4.5" fill="#8c510a" fill-opacity="0.8"><title>El Dorado (rural): miss -0.02</title></circle>
+<circle cx="145.1" cy="218.4" r="4.5" fill="#8c510a" fill-opacity="0.8"><title>Humboldt (rural): miss -0.57</title></circle>
+<circle cx="302.5" cy="300.6" r="4.5" fill="#8c510a" fill-opacity="0.8"><title>Kings (rural): miss -1.90</title></circle>
+<circle cx="245.3" cy="236.4" r="4.5" fill="#8c510a" fill-opacity="0.8"><title>Lassen (rural): miss -0.86</title></circle>
+<circle cx="255.5" cy="134.9" r="4.5" fill="#01665e" fill-opacity="0.8"><title>Los Angeles (urban): miss +0.77</title></circle>
+<circle cx="96.0" cy="267.3" r="4.5" fill="#8c510a" fill-opacity="0.8"><title>Mariposa (rural): miss -1.36</title></circle>
+<circle cx="303.8" cy="254.0" r="4.5" fill="#8c510a" fill-opacity="0.8"><title>Mono (rural): miss -1.15</title></circle>
+<circle cx="431.0" cy="161.2" r="4.5" fill="#8c510a" fill-opacity="0.8"><title>Napa (rural): miss +0.34</title></circle>
+<circle cx="422.7" cy="181.2" r="4.5" fill="#8c510a" fill-opacity="0.8"><title>Nevada (rural): miss +0.02</title></circle>
+<circle cx="333.9" cy="220.1" r="4.5" fill="#5ab4ac" fill-opacity="0.8"><title>Placer (suburban): miss -0.60</title></circle>
+<circle cx="95.4" cy="340.0" r="4.5" fill="#8c510a" fill-opacity="0.8"><title>Plumas (rural): miss -2.53</title></circle>
+<circle cx="277.6" cy="225.5" r="4.5" fill="#5ab4ac" fill-opacity="0.8"><title>Riverside (suburban): miss -0.69</title></circle>
+<circle cx="294.0" cy="219.4" r="4.5" fill="#5ab4ac" fill-opacity="0.8"><title>Sacramento (suburban): miss -0.59</title></circle>
+<circle cx="314.0" cy="190.6" r="4.5" fill="#8c510a" fill-opacity="0.8"><title>San Benito (rural): miss -0.13</title></circle>
+<circle cx="282.4" cy="140.1" r="4.5" fill="#5ab4ac" fill-opacity="0.8"><title>San Diego (suburban): miss +0.68</title></circle>
+<circle cx="511.6" cy="147.0" r="4.5" fill="#01665e" fill-opacity="0.8"><title>San Francisco (urban): miss +0.57</title></circle>
+<circle cx="363.3" cy="201.8" r="4.5" fill="#5ab4ac" fill-opacity="0.8"><title>San Joaquin (suburban): miss -0.31</title></circle>
+<circle cx="580.0" cy="60.0" r="4.5" fill="#5ab4ac" fill-opacity="0.8"><title>San Mateo (suburban): miss +1.97</title></circle>
+<circle cx="354.3" cy="63.9" r="4.5" fill="#8c510a" fill-opacity="0.8"><title>Santa Barbara (rural): miss +1.91</title></circle>
+<circle cx="318.1" cy="222.7" r="4.5" fill="#8c510a" fill-opacity="0.8"><title>Shasta (rural): miss -0.64</title></circle>
+<circle cx="278.6" cy="192.4" r="4.5" fill="#5ab4ac" fill-opacity="0.8"><title>Sonoma (suburban): miss -0.16</title></circle>
+<circle cx="385.1" cy="242.3" r="4.5" fill="#8c510a" fill-opacity="0.8"><title>Sutter (rural): miss -0.96</title></circle>
+<circle cx="135.1" cy="315.5" r="4.5" fill="#8c510a" fill-opacity="0.8"><title>Tehama (rural): miss -2.13</title></circle>
+<circle cx="60.0" cy="250.7" r="4.5" fill="#8c510a" fill-opacity="0.8"><title>Trinity (rural): miss -1.09</title></circle>
+<circle cx="244.5" cy="260.6" r="4.5" fill="#8c510a" fill-opacity="0.8"><title>Tulare (rural): miss -1.25</title></circle>
+<circle cx="249.9" cy="360.0" r="4.5" fill="#8c510a" fill-opacity="0.8"><title>Tuolumne (rural): miss -2.85</title></circle>
+<circle cx="317.8" cy="211.5" r="4.5" fill="#5ab4ac" fill-opacity="0.8"><title>Yolo (suburban): miss -0.46</title></circle>
+<circle cx="490" cy="40" r="4.5" fill="#8c510a"/><text x="500" y="44">rural</text>
+<circle cx="490" cy="56" r="4.5" fill="#5ab4ac"/><text x="500" y="60">suburban</text>
+<circle cx="490" cy="72" r="4.5" fill="#01665e"/><text x="500" y="76">urban</text>
+</svg>

@@ -33,8 +33,9 @@ def color(e: float, limit: float) -> str:
     return "#%02x%02x%02x" % tuple(round(a[i] + (b[i] - a[i]) * t) for i in range(3))
 
 
-def draw(family: str, errors: dict[str, float], title: str, unit: str, limit: float, shapes: pl.DataFrame) -> Path:
-    locked = crossval.locked(family)
+def draw(family: str, errors: dict[str, float], title: str, unit: str, limit: float, shapes: pl.DataFrame,
+         locked_ids: set[str] | None = None) -> Path:
+    locked = crossval.locked(family) if locked_ids is None else locked_ids  # families locked by name pass GEOIDs here
     states = {g[:2] for g in [*errors, *locked]}
     sh = shapes.filter(pl.col("state_fips").is_in(sorted(states)))
     bbox = [float("inf"), float("inf"), float("-inf"), float("-inf")]

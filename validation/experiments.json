@@ -1,0 +1,313 @@
+{
+ "experiments": [
+  {
+   "id": "E-000",
+   "date": "2026-10-15",
+   "stage": "A (pre-program)",
+   "title": "eligible_lots: Model choice by the one-standard-error rule (simplest model whose hide-one-county MSE is w",
+   "hypothesis": "Model choice by the one-standard-error rule (simplest model whose hide-one-county MSE is within one SE of the best) instead of the minimum",
+   "role": "tuning",
+   "change": "",
+   "before": {
+    "chosen": "log_density_attached_pre1940",
+    "loo_rmse_log": 0.0805,
+    "loo_typical_abs": 0.04,
+    "hide_state_typical_abs": 0.05
+   },
+   "after": {
+    "chosen": "constant (k)",
+    "loo_rmse_log": 0.0811,
+    "loo_typical_abs": 0.039,
+    "hide_state_typical_abs": 0.043
+   },
+   "decision": "keep",
+   "note": "D-057 iteration 1: the 3-variable model's edge (0.0805 vs 0.0811) is within noise; the constant ratio is simpler, explainable and transfers better across states (hide-one-state 0.043 vs 0.050)",
+   "decisions": "D-057"
+  },
+  {
+   "id": "E-001",
+   "date": "2026-10-15",
+   "stage": "A (pre-program)",
+   "title": "sibling_zoning: Test pool widened from the model's siblings (PA 6 + NH 2 tuning places) to also include Wa",
+   "hypothesis": "Test pool widened from the model's siblings (PA 6 + NH 2 tuning places) to also include Washington's 32 tuning counties (measured after its statewide reform: not siblings, but a fair test of within-state borrowing)",
+   "role": "tuning",
+   "change": "",
+   "before": {
+    "n": 8,
+    "same_state_typical_abs": {
+     "PA": 0.045,
+     "NH": 0.947
+    }
+   },
+   "after": {
+    "n": 40,
+    "same_state_typical_abs": {
+     "PA": 0.045,
+     "WA": 0.357,
+     "NH": 0.947
+    },
+    "hide_one_state_county_typical_abs": 0.224
+   },
+   "decision": "keep",
+   "note": "D-057 zoning iteration 1: kept — Pennsylvania's six counties understated how far a county can sit from its state's median",
+   "decisions": "D-057"
+  },
+  {
+   "id": "E-002",
+   "date": "2026-10-15",
+   "stage": "A (pre-program)",
+   "title": "sibling_zoning: Borrow only from same-state siblings in the same density class (rural / suburban / urban)",
+   "hypothesis": "Borrow only from same-state siblings in the same density class (rural / suburban / urban)",
+   "role": "tuning",
+   "change": "",
+   "before": {
+    "rmse": 0.3846,
+    "typical_abs": 0.308
+   },
+   "after": {
+    "rmse": 0.4002,
+    "typical_abs": 0.314
+   },
+   "decision": "reject",
+   "note": "D-057 zoning iteration 2: rejected — no improvement; borrowed shares instead take their range from the observed hide-one errors by county type",
+   "decisions": "D-057"
+  },
+  {
+   "id": "E-003",
+   "date": "2026-10-15",
+   "stage": "A (pre-program)",
+   "title": "adu_uptake: Exposure = single-family homes × validated lot-room share (as in the scenario) instead of ",
+   "hypothesis": "Exposure = single-family homes × validated lot-room share (as in the scenario) instead of all single-family homes",
+   "role": "tuning",
+   "change": "",
+   "before": {
+    "hide_one_typical_abs_log": 1.092,
+    "p90": 2.172
+   },
+   "after": {
+    "hide_one_typical_abs_log": 1.187,
+    "p90": 2.225
+   },
+   "decision": "reject",
+   "note": "D-057 uptake iteration 1: rejected — rural counties have the most room but the fewest ADUs",
+   "decisions": "D-057"
+  },
+  {
+   "id": "E-004",
+   "date": "2026-10-15",
+   "stage": "A (pre-program)",
+   "title": "adu_uptake: Uptake level fitted per county type (rural / suburban / urban) instead of one level",
+   "hypothesis": "Uptake level fitted per county type (rural / suburban / urban) instead of one level",
+   "role": "tuning",
+   "change": "",
+   "before": {
+    "hide_one_typical_abs_log": 1.092,
+    "p90": 2.172,
+    "sigma": 0.57,
+    "rural_median_log_error": -1.245
+   },
+   "after": {
+    "hide_one_typical_abs_log": 0.823,
+    "p90": 2.084,
+    "sigma": "1.2 (top of search range: not identified)",
+    "rural_median_log_error": -1.044
+   },
+   "decision": "reject",
+   "note": "D-057 uptake iteration 2: better county estimates but σ becomes unidentified (rent-to-cost explains little within a county type); not adopted — flagged to Paul: σ = 0.57 may partly reflect urban/rural differences",
+   "decisions": "D-057"
+  },
+  {
+   "id": "E-005",
+   "date": "2026-10-15",
+   "stage": "A (pre-program)",
+   "title": "eligible_lots: Truth set widened with WA (39) and IN (92) county counts (count-only queries)",
+   "hypothesis": "Truth set widened with WA (39) and IN (92) county counts (count-only queries)",
+   "role": "tuning",
+   "change": "",
+   "before": {
+    "n_tuning": 101,
+    "states": 8,
+    "loo_typical_abs": 0.039,
+    "hide_state_typical_abs": 0.043,
+    "k": 0.937
+   },
+   "after": {
+    "n_tuning": 193,
+    "states": 10,
+    "loo_typical_abs": 0.056,
+    "hide_state_typical_abs": 0.06,
+    "k": 0.924
+   },
+   "decision": "keep",
+   "note": "D-057 iteration 6: kept — wider evidence raises the honest error (new rural outliers such as Pacific WA, Switzerland IN); the one-SE rule keeps the constant ratio; for lot room it now picks the density-only model because NYC outliers widen the standard error (rmse 0.0788 → 0.0877) — flagged for review",
+   "decisions": "D-057"
+  },
+  {
+   "id": "E-006",
+   "date": "2026-10-15",
+   "stage": "A (pre-program)",
+   "title": "eligible_lots: Second truth definition: single-unit lots (codes that do not separate detached from attach",
+   "hypothesis": "Second truth definition: single-unit lots (codes that do not separate detached from attached) vs ACS detached + attached, so 11 PA counties plus NJ, VT, WI count",
+   "role": "tuning",
+   "change": "",
+   "before": {
+    "pa_counties_usable": 8
+   },
+   "after": {
+    "pa_counties_usable": 19,
+    "single_unit_n_tuning": 37,
+    "single_unit_loo_typical_abs": 0.054,
+    "ratio": 0.874
+   },
+   "decision": "keep",
+   "note": "D-057 iteration 7: kept as a separate check; the model still estimates detached lots",
+   "decisions": "D-057"
+  },
+  {
+   "id": "E-007",
+   "date": "2026-10-15",
+   "stage": "A (pre-program)",
+   "title": "eligible_lots: Model selection by the lowest hide-one-county MEAN ABSOLUTE error (replaces the one-standa",
+   "hypothesis": "Model selection by the lowest hide-one-county MEAN ABSOLUTE error (replaces the one-standard-error rule on squared error; adopted on principle — a few extreme counties must not decide the model)",
+   "role": "tuning",
+   "change": "",
+   "before": {
+    "lot_count_chosen": "constant",
+    "lot_count_loo_mae": 0.0814,
+    "lot_room_chosen": "log_density",
+    "lot_room_loo_mae": 0.0432
+   },
+   "after": {
+    "lot_count_chosen": "density_class (k rural 0.903 / suburban 0.959 / urban 0.901)",
+    "lot_count_loo_mae": 0.0783,
+    "lot_room_chosen": "log_density_pre1940",
+    "lot_room_loo_mae": 0.0403
+   },
+   "decision": "keep",
+   "note": "D-057 iteration 8 (Paul's decision): robust error metric for all model choices from now on",
+   "decisions": "D-057"
+  },
+  {
+   "id": "E-008",
+   "date": "2026-10-15",
+   "stage": "A (pre-program)",
+   "title": "value_gap_calibration: Fit the land-and-profit multiplier so A × P_pencil × single-family lots matches observed p",
+   "hypothesis": "Fit the land-and-profit multiplier so A × P_pencil × single-family lots matches observed permits in 1,108 steadily building tuning counties (257 locked)",
+   "role": "tuning",
+   "change": "",
+   "before": {
+    "multiplier": 1.0,
+    "hide_one_mae_log": 0.739,
+    "lots_only_mae": 0.687
+   },
+   "after": {
+    "multiplier": "0.0 (grid boundary — not identified)",
+    "hide_one_mae_log": 0.683,
+    "spearman_pencil_share_vs_permits_per_lot": 0.198
+   },
+   "decision": "reject",
+   "note": "D-061: not adopted — with lots as the only scale, the value-to-cost ratio adds no out-of-sample accuracy over lots alone, and the fit runs to a corner (no land, no profit); locked counties not scored; next: model building per lot with demand (job growth, vacancy) alongside the pencil share",
+   "decisions": "D-061"
+  },
+  {
+   "id": "E-009",
+   "date": "2026-10-15",
+   "stage": "A (pre-program)",
+   "title": "demographics_releases: 85+ owner release rate fitted to the 2010→2020 census cohorts in PA and NH (tuning data, 7",
+   "hypothesis": "85+ owner release rate fitted to the 2010→2020 census cohorts in PA and NH (tuning data, 77 counties), 75–84 rate held at 5%",
+   "role": "tuning",
+   "change": "",
+   "before": {
+    "rate_85_plus": 0.12,
+    "range": [
+     0.1,
+     0.15
+    ],
+    "mean_abs_log_error": 0.253,
+    "median_log_error": -0.252
+   },
+   "after": {
+    "rate_85_plus": 0.155,
+    "range": [
+     0.12,
+     0.2
+    ],
+    "mean_abs_log_error": 0.06,
+    "median_log_error": 0.0
+   },
+   "decision": "keep",
+   "note": "D-062 (Paul's decision): PA and NH are tuning data for releases; validation on FL, OH, MN, AZ",
+   "decisions": "D-062"
+  },
+  {
+   "id": "E-010",
+   "date": "2026-10-15",
+   "stage": "A1 ADU uptake",
+   "title": "Uptake rises with median gross rent",
+   "hypothesis": "Owners build more ADUs where rents are high, beyond the rental pro forma (renting to family or tenants pays more, and the attribution shows misses rising with rent, rank correlation +0.66)",
+   "role": "tuning",
+   "change": "uptake = level(type) × P_pencil(σ) × single-family homes × exp(β·log median gross rent); β refit without each held-out county",
+   "decisions": "",
+   "expected": "beta > 0; misses by county type shrink",
+   "rule": "keep only if mean hide-one-county |log error| improves on the adopted method by more than one paired SE (one-SE rule) and β has the expected sign; at most one covariate kept per round (the best), others rejected",
+   "registered": "2026-10-15",
+   "decision": "pending"
+  },
+  {
+   "id": "E-011",
+   "date": "2026-10-15",
+   "stage": "A1 ADU uptake",
+   "title": "Uptake rises with median home value",
+   "hypothesis": "ADUs add resale value roughly in proportion to home values, so owners in high-value counties build more than the rental math implies",
+   "role": "tuning",
+   "change": "uptake = level(type) × P_pencil(σ) × single-family homes × exp(β·log median home value); β refit without each held-out county",
+   "decisions": "",
+   "expected": "beta > 0",
+   "rule": "keep only if mean hide-one-county |log error| improves on the adopted method by more than one paired SE (one-SE rule) and β has the expected sign; at most one covariate kept per round (the best), others rejected",
+   "registered": "2026-10-15",
+   "decision": "pending"
+  },
+  {
+   "id": "E-012",
+   "date": "2026-10-15",
+   "stage": "A1 ADU uptake",
+   "title": "Uptake rises with median household income",
+   "hypothesis": "Owners need savings or equity to build; higher-income counties build more ADUs for the same pro forma",
+   "role": "tuning",
+   "change": "uptake = level(type) × P_pencil(σ) × single-family homes × exp(β·log median household income); β refit without each held-out county",
+   "decisions": "",
+   "expected": "beta > 0",
+   "rule": "keep only if mean hide-one-county |log error| improves on the adopted method by more than one paired SE (one-SE rule) and β has the expected sign; at most one covariate kept per round (the best), others rejected",
+   "registered": "2026-10-15",
+   "decision": "pending"
+  },
+  {
+   "id": "E-013",
+   "date": "2026-10-15",
+   "stage": "A1 ADU uptake",
+   "title": "Uptake rises with owner share of single-family homes",
+   "hypothesis": "ADUs are mostly built by owner-occupants; counties where more single-family homes are owner-occupied should build more",
+   "role": "tuning",
+   "change": "uptake = level(type) × P_pencil(σ) × single-family homes × exp(β·log owner share of single-family homes); β refit without each held-out county",
+   "decisions": "",
+   "expected": "beta > 0",
+   "rule": "keep only if mean hide-one-county |log error| improves on the adopted method by more than one paired SE (one-SE rule) and β has the expected sign; at most one covariate kept per round (the best), others rejected",
+   "registered": "2026-10-15",
+   "decision": "pending"
+  },
+  {
+   "id": "E-014",
+   "date": "2026-10-15",
+   "stage": "A1 ADU uptake",
+   "title": "Uptake rises with county size (single-family homes)",
+   "hypothesis": "Large metro counties have more ADU designers, lenders and contractors (contractor capacity), so uptake per home is higher",
+   "role": "tuning",
+   "change": "uptake = level(type) × P_pencil(σ) × single-family homes × exp(β·log county size (single-family homes)); β refit without each held-out county",
+   "decisions": "",
+   "expected": "beta > 0",
+   "rule": "keep only if mean hide-one-county |log error| improves on the adopted method by more than one paired SE (one-SE rule) and β has the expected sign; at most one covariate kept per round (the best), others rejected",
+   "registered": "2026-10-15",
+   "decision": "pending"
+  }
+ ]
+}

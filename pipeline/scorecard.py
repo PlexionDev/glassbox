@@ -1,0 +1,244 @@
+"""Model scorecard (docs/TUNING-PROGRAM.md §1–§2): `make scorecard`.
+
+What:   One table of every scorecard metric — range honesty (coverage), bias by county type, component
+        accuracy, ADU uptake miss factor, retrocasts, placebos, transfer, internal consistency, napkin
+        checks, speed and all-states health — each with its target, the measured value, a status
+        (meets / misses / not yet measured) and the file it came from. Stamped with the run IDs of the
+        state runs it read.
+Why:    Tuning needs one place that shows every number against its aim, including the ones we have not
+        measured yet (reported as such, never dropped). Targets are aims, not promises.
+Inputs: validation/*.json (written by the validation scripts), outputs/run_<fips>.json and
+        outputs/profile_<fips>.json (from `make app` or `node cli/run.ts`), validation/golden/status.json
+        (from `make golden`), validation/retrocasts/*.json (Stage C, when present).
+Output: validation/scorecard.json and validation/scorecard.md; with --label X, also
+        validation/scorecards/<X>.md (the per-stage record the program asks for).
+Method: coverage of a leave-one-out error = share of held-out units whose error lies inside the
+        10th–90th percentile of the other units' errors in the same class (that is how the model draws
+        their ranges); bias = median signed error by county type; ratios as published by each check.
+Usage:  uv run python -m pipeline.scorecard [--label stage-0]
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import math
+from pathlib import Path
+from statistics import median
+
+ROOT = Path(__file__).resolve().parent.parent
+V = ROOT / "validation"
+OUT = ROOT / "outputs"
+STATES = ("42", "33")  # demo states with full runs; more as the all-states check lands
+
+
+def _load(path: Path) -> dict | None:
+    return json.loads(path.read_text()) if path.exists() else None
+
+
+def _q(xs: list[float], p: float) -> float:
+    s = sorted(xs)
+    if not s:
+        return math.nan
+    k = (len(s) - 1) * p
+    lo, hi = math.floor(k), math.ceil(k)
+    return s[lo] + (s[hi] - s[lo]) * (k - lo)
+
+
+def loo_coverage(rows: list[dict], key: str = "error", by: str = "class") -> dict:
+    """Share of units whose error lies inside the P10–P90 of the other units' errors in the same class."""
+    out, hits_all, n_all = {}, 0, 0
+    for cls in sorted({r[by] for r in rows}):
+        errs = [r[key] for r in rows if r[by] == cls and r.get(key) is not None]
+        if len(errs) < 5:
+            continue
+        hits = sum(_q(errs[:i] + errs[i + 1:], 0.1) <= e <= _q(errs[:i] + errs[i + 1:], 0.9) for i, e in enumerate(errs))
+        out[cls] = {"n": len(errs), "coverage": round(hits / len(errs), 3)}
+        hits_all += hits
+        n_all += len(errs)
+    out["all"] = {"n": n_all, "coverage": round(hits_all / n_all, 3) if n_all else None}
+    return out
+
+
+def bias_by_class(rows: list[dict], key: str = "error", by: str = "class") -> dict:
+    return {cls: {"n": len(v), "median_signed": round(median(v), 3)}
+            for cls in sorted({r[by] for r in rows}) for v in [[r[key] for r in rows if r[by] == cls and r.get(key) is not None]] if v}
+
+
+def status(value, lo=None, hi=None) -> str:
+    if value is None or (isinstance(value, float) and math.isnan(value)):
+        return "not yet measured"
+    ok = (lo is None or value >= lo) and (hi is None or value <= hi)
+    return "meets" if ok else "misses"
+
+
+def build() -> dict:
+    rows: list[dict] = []
+
+    def add(area: str, metric: str, target: str, value, st: str, source: str, detail=None):
+        rows.append({"area": area, "metric": metric, "target": target, "value": value, "status": st, "source": source, "detail": detail})
+
+    lots = _load(V / "eligible_lots_validation.json")
+    sigma = _load(V / "sigma_calibration.json")
+    zoning = _load(V / "zoning_validation.json")
+    fees = _load(V / "fee_validation.json")
+    transfer = _load(V / "adu_transfer.json")
+    rel_val = _load(V / "release_validation_states.json")
+    golden = {m: g for m in ("fixtures", "live") if (g := _load(V / f"golden/status_{m}.json"))}
+    retro = sorted((V / "retrocasts").glob("*.json")) if (V / "retrocasts").exists() else []
+
+    # --- Range honesty: coverage of 80% ranges on held-out checks
+    if lots:
+        c = loo_coverage(lots["lot_count"]["errors"])
+        add("Range honesty", "Eligible lots: held-out counties inside their 80% range", "70–90%", c["all"]["coverage"],
+            status(c["all"]["coverage"], 0.70, 0.90), "validation/eligible_lots_validation.json", c)
+        c = loo_coverage(lots["lot_room"]["errors"])
+        add("Range honesty", "Lot room: held-out counties inside their 80% range", "70–90%", c["all"]["coverage"],
+            status(c["all"]["coverage"], 0.70, 0.90), "validation/eligible_lots_validation.json", c)
+    if rel_val:
+        for name, co in rel_val["cohorts"].items():
+            if name == "55_64_to_65_74":
+                continue  # placeholder pre-65 rate, not used by the model
+            v = co["share_of_counties_within_model_range"]
+            label = {"65_74_to_75_84": "owners 65–74 → 75–84", "75_plus_to_85_plus": "owners 75+ → 85+"}[name]
+            add("Range honesty", f"Releases, {label}: fresh-state counties inside the model range (FL, OH, MN, AZ)",
+                "70–90%", v, status(v, 0.70, 0.90), "validation/release_validation_states.json", co["by_state"])
+    add("Range honesty", "Baseline: held-out years inside the 80% range (back-test)", "70–90%", None, "not yet measured",
+        "Stage A item 5 (baseline back-test)")
+    add("Range honesty", "ADU uptake: held-out counties inside the 80% range", "70–90%", None, "not yet measured",
+        "Stage A item 1 (uptake ranges per county)")
+
+    # --- Bias by county type
+    if lots:
+        b = bias_by_class(lots["lot_count"]["errors"])
+        worst = max(abs(x["median_signed"]) for x in b.values())
+        add("Bias", "Eligible lots: median signed log error by county type", "within ±10% every type", round(worst, 3),
+            status(worst, None, 0.10), "validation/eligible_lots_validation.json", b)
+    if sigma:
+        b = sigma["hide_one_county"]["by_class"]
+        worst = max(abs(x["median_log_error"]) for x in b.values())
+        add("Bias", "ADU uptake (California, hide-one-county): median signed log error by county type", "within ±10% every type",
+            round(worst, 3), status(worst, None, math.log(1.1)), "validation/sigma_calibration.json",
+            {k: {"n": x["n"], "median_signed_log": x["median_log_error"], "factor": round(math.exp(x["median_log_error"]), 2)} for k, x in b.items()})
+    add("Bias", "Baseline: median signed error by county type (back-test)", "within ±10% every type", None, "not yet measured",
+        "Stage A item 5 (baseline back-test)")
+
+    # --- Component accuracy
+    if lots:
+        t = lots["lot_count"]["train_leave_one_out"]["all"]["typical_abs"]
+        add("Component accuracy", "Eligible lots: typical (median absolute) hide-one-county error", "≤ 6%", t, status(t, None, 0.06),
+            "validation/eligible_lots_validation.json",
+            {"hide_one_state": lots["lot_count"]["train_hide_one_state"]["all"]["typical_abs"],
+             "worst": lots["lot_count"]["train_leave_one_out"]["all"]["worst"]})
+        t = lots["lot_room"]["train_leave_one_out"]["all"]["typical_abs"]
+        add("Component accuracy", "Lot room: typical hide-one-county error (share points)", "report with worst cases", t, "reported",
+            "validation/eligible_lots_validation.json", {"worst": lots["lot_room"]["train_leave_one_out"]["all"]["worst"]})
+    if zoning:
+        t = zoning["hide_one_state"]["all"]["typical_abs"]
+        add("Component accuracy", "Zoning share (borrowed from siblings): typical hide-one-state error (share points)", "report with worst cases",
+            t, "reported", "validation/zoning_validation.json", zoning["hide_one_state"])
+    if fees:
+        t = fees["complete_rows"]["summary"]["all"]["typical_abs"]
+        add("Component accuracy", "PA fees: typical hide-one-municipality error (USD per home)", "report with worst cases", t, "reported",
+            "validation/fee_validation.json", {"n": fees["complete_rows"]["summary"]["all"]["n"], "note": fees.get("note")})
+
+    # --- ADU uptake
+    if sigma:
+        t = sigma["hide_one_county"]["typical_abs_log_error"]
+        f = round(math.exp(t), 2)
+        add("ADU uptake", "Typical miss factor, hide-one-county (California tuning counties)", "≤ 1.8× (from ~2.4×)", f,
+            status(f, None, 1.8), "validation/sigma_calibration.json",
+            {"typical_abs_log": t, "p90_factor": round(math.exp(sigma["hide_one_county"]["p90_abs_log_error"]), 2)})
+
+    # --- Retrocasts and placebos
+    if retro:
+        res = [json.loads(p.read_text()) for p in retro]
+        inside = [r["verdict"]["inside_80"] for r in res if "verdict" in r]
+        add("Retrocasts", "Actual inside the 80% range (cases)", "most cases; direction right in all",
+            f"{sum(inside)}/{len(inside)}", "reported", "validation/retrocasts/")
+    else:
+        add("Retrocasts", "Forecast vs actual reform effect, end to end", "inside 80% range in most; direction right in all", None,
+            "not yet measured", "Stage C (harness in progress, D-063)")
+    add("Placebos", "Effect at fake dates / untreated places", "near zero, inside noise", None, "not yet measured", "Stage C")
+
+    # --- Transfer
+    if transfer:
+        ratios = {f"{place} {cls}": v["ratio_observed_over_estimated"]
+                  for place in ("oregon_2021_2023", "new_hampshire_2020_2022")
+                  for cls, v in transfer[place].items() if v.get("ratio_observed_over_estimated") is not None}
+        inside = sum(0.5 <= r <= 2.0 for r in ratios.values())
+        add("Transfer", "ADU out-of-state ratio (observed ÷ modeled) within 0.5–2.0", "most cases, exceptions stated",
+            f"{inside}/{len(ratios)}", "meets" if inside > len(ratios) / 2 else "misses", "validation/adu_transfer.json", ratios)
+
+    # --- Internal consistency, napkin checks, speed (from the state runs)
+    run_ids, napkin, speed = {}, {}, {}
+    for st in STATES:
+        run = _load(OUT / f"run_{st}.json")
+        prof = _load(OUT / "profile" / f"profile_{st}.json") or _load(OUT / f"profile_{st}.json")  # `make profile`, else the last run
+        if run:
+            run_ids[st] = run["run_id"]
+            napkin[st] = bool(run["napkin_check"]["ok"])
+            counties = run["baseline"]["counties"]
+            # county medians do not add to the state median; the draw-level identity is tested in tests/model.
+            run_ids[st + "_counties"] = len(counties)
+        if prof:
+            speed[st] = {"total_s": round(prof["total_ms"] / 1000, 1), "draws": prof["draws"], "peak_rss_mb": prof["peak_rss_mb"],
+                         "slowest_phase": max(prof["phases"], key=lambda p: p["ms"])}
+    if napkin:
+        ok = all(napkin.values())
+        add("Napkin checks", "Headlines within arithmetic bounds and past reform ranges", "100% pass",
+            f"{sum(napkin.values())}/{len(napkin)} states", "meets" if ok else "misses", "outputs/run_<fips>.json", napkin)
+    if golden:
+        passed, total = sum(g["passed"] for g in golden.values()), sum(g["total"] for g in golden.values())
+        add("Internal consistency", "Golden runs reproduce exactly (same seed = same result)", "100% pass", f"{passed}/{total}",
+            "meets" if passed == total else "misses", "validation/golden/status_<mode>.json",
+            {m: {"passed": g["passed"], "total": g["total"]} for m, g in golden.items()})
+    else:
+        add("Internal consistency", "Golden runs reproduce exactly (same seed = same result)", "100% pass", None, "not yet measured", "make golden")
+    add("Internal consistency", "Invariants and Σ counties = state (draw level)", "100% pass", "see `make test`", "reported",
+        "tests/model (economic invariants, aggregation tests)")
+    add("Internal consistency", "Σ districts = state", "100% pass", None, "not yet measured", "Phase 4 (district crosswalks)")
+    if speed:
+        worst = max(s["total_s"] for s in speed.values())
+        add("Speed", "Full state run, command line (production draws incl. sensitivity panel)", "browser state run ≤ 5 s; slider ≤ 300 ms",
+            worst, "misses" if worst > 5 else "meets", "outputs/profile_<fips>.json", speed)
+    add("Speed", "Browser recompute per slider move", "≤ 300 ms (stretch ≤ 100 ms)", None, "not yet measured", "Phase 5 app (precomputed layers, §5)")
+    add("All-states health", "Every scenario × every state runs with no impossible values", "51/51", None, "not yet measured",
+        "make all-states (to build; needs the speed work first)")
+
+    return {"generated": dt.datetime.now().isoformat(timespec="seconds"), "run_ids": run_ids, "rows": rows}
+
+
+def render(card: dict, label: str | None) -> str:
+    ids = ", ".join(f"{k} {v}" for k, v in card["run_ids"].items() if not k.endswith("_counties"))
+    out = [f"# Model scorecard{f' — {label}' if label else ''}", "",
+           f"Generated {card['generated']} by `make scorecard`. State runs: {ids or 'none'}. "
+           "Targets are aims, not promises (docs/TUNING-PROGRAM.md §2); every metric is listed, measured or not.", "",
+           "| Area | Metric | Target | Value | Status | Source |", "|---|---|---|---|---|---|"]
+    for r in card["rows"]:
+        v = r["value"]
+        v = "—" if v is None else (f"{v:.3f}".rstrip("0").rstrip(".") if isinstance(v, float) else v)
+        out.append(f"| {r['area']} | {r['metric']} | {r['target']} | {v} | {r['status']} | {r['source']} |")
+    counts = {s: sum(r["status"] == s for r in card["rows"]) for s in ("meets", "misses", "reported", "not yet measured")}
+    out += ["", "Summary: " + ", ".join(f"{n} {s}" for s, n in counts.items()) + "."]
+    return "\n".join(out) + "\n"
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--label")
+    a = ap.parse_args()
+    card = build()
+    (V / "scorecard.json").write_text(json.dumps(card, indent=1, ensure_ascii=False) + "\n")
+    md = render(card, a.label)
+    (V / "scorecard.md").write_text(md)
+    if a.label:
+        (V / "scorecards").mkdir(exist_ok=True)
+        (V / "scorecards" / f"{a.label}.md").write_text(md)
+    print(md)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

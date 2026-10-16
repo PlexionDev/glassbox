@@ -22,7 +22,7 @@
  */
 
 import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { asyncBufferFromFile, parquetReadObjects } from "hyparquet";
 import { parse as parseYaml } from "yaml";
 import { aduPrototype, makeRng, param, proForma, roomShareCentral, type AssumptionFile } from "../model/index.ts";
@@ -45,8 +45,9 @@ async function main(): Promise<void> {
 
   const permits = (await read<{ state_fips: string; geoid: string; county_name: string; year: number; units_1: unknown; value_1: unknown }>(
     "permits_county_annual", ["state_fips", "geoid", "county_name", "year", "units_1", "value_1"])).filter((r) => r.state_fips === "06");
-  const acs = new Map((await read<{ geoid: string; units_1_detached: number | null; median_gross_rent_usd: number | null; housing_units: number | null; built_1939_earlier: number | null; year_built_total: number | null }>(
-    "acs5_housing", ["geoid", "units_1_detached", "median_gross_rent_usd", "housing_units", "built_1939_earlier", "year_built_total"])).map((r) => [r.geoid, r]));
+  const acs = new Map((await read<{ geoid: string; units_1_detached: number | null; median_gross_rent_usd: number | null; housing_units: number | null; built_1939_earlier: number | null; year_built_total: number | null;
+    median_value_usd: number | null; median_household_income_usd: number | null; owner_1_detached: number | null }>(
+    "acs5_housing", ["geoid", "units_1_detached", "median_gross_rent_usd", "housing_units", "built_1939_earlier", "year_built_total", "median_value_usd", "median_household_income_usd", "owner_1_detached"])).map((r) => [r.geoid, r]));
   const land = new Map((await read<{ geoid: string; land_sqmi: number }>("county_land_area", ["geoid", "land_sqmi"])).map((r) => [r.geoid, r.land_sqmi]));
   // Lot room (D-046, validated model): ADUs need a lot with room, as in the scenario itself.
   const roomCoef = (JSON.parse(readFileSync("validation/eligible_lots_validation.json", "utf8")) as { lot_room: { coefficients: number[] } }).lot_room.coefficients;
@@ -74,7 +75,8 @@ async function main(): Promise<void> {
     byName.set(name, { geoid, scaler: Number.isFinite(v) && v > 0 ? v / caVal : 1 });
   }
 
-  type Obs = { county: string; year: number; permits: number; sfd: number; rent: number; scaler: number; cls: string };
+  // cov: candidate explanations for uptake beyond the pro forma (Stage A experiments; logs, not used by the adopted fit).
+  type Obs = { county: string; year: number; permits: number; sfd: number; rent: number; scaler: number; cls: string; cov: Record<string, number> };
   const roomOf = (geoid: string) => {
     const a = acs.get(geoid)!, l = land.get(geoid) ?? 0;
     return a.housing_units && l > 0 && a.year_built_total ? roomShareCentral(a.housing_units / l, (a.built_1939_earlier ?? 0) / a.year_built_total, roomCoef3) : 1;
@@ -84,7 +86,12 @@ async function main(): Promise<void> {
     const k = byName.get(r.county_name);
     const a = k ? acs.get(k.geoid) : undefined;
     if (!k || !a?.units_1_detached || !a.median_gross_rent_usd) continue;
-    all.push({ county: r.county_name, year: Number(r.year), permits: num(r.adu_permits), sfd: a.units_1_detached * (USE_ROOM ? roomOf(k.geoid) : 1), rent: a.median_gross_rent_usd, scaler: k.scaler, cls: densityClass(k.geoid) });
+    const cov = {
+      rent: Math.log(a.median_gross_rent_usd), home_value: Math.log(a.median_value_usd || a.median_gross_rent_usd * 200),
+      income: Math.log(a.median_household_income_usd || 1), owner_share: Math.log(Math.max(0.01, (a.owner_1_detached ?? 0) / a.units_1_detached)),
+      size: Math.log(a.units_1_detached), cost: Math.log(k.scaler),
+    };
+    all.push({ county: r.county_name, year: Number(r.year), permits: num(r.adu_permits), sfd: a.units_1_detached * (USE_ROOM ? roomOf(k.geoid) : 1), rent: a.median_gross_rent_usd, scaler: k.scaler, cls: densityClass(k.geoid), cov });
   }
   const tuning = all.filter((o) => isTuningCounty(o.county) && TUNING_YEARS.includes(o.year));
   const proto = aduPrototype(param(bench, "adu_min_size_sqft").value);
@@ -137,7 +144,11 @@ async function main(): Promise<void> {
     const own = tuning.filter((o) => o.county === cn);
     const actual = own.reduce((s, o) => s + o.permits, 0);
     const estimated = own.reduce((s, o) => s + A(o) * pencil(o, sig) * o.sfd, 0);
-    return { county: cn, class: own[0]!.cls, sigma_without: Number(sig.toFixed(2)), actual, estimated: Math.round(estimated), log_error: Number(Math.log((actual + 0.5) / (estimated + 0.5)).toFixed(3)) };
+    // Stage values behind the estimate (error attribution, docs/TUNING-PROGRAM.md §1): estimate = Σ years level × P_pencil × exposure.
+    const o0 = own[0]!;
+    const stages = { exposure_sf_detached: Math.round(o0.sfd), p_pencil: Number((own.reduce((s, o) => s + pencil(o, sig), 0) / own.length).toFixed(4)),
+      uptake_level: Number(A(o0).toFixed(5)), years: own.length, rent: o0.rent, cost_scaler: Number(o0.scaler.toFixed(3)) };
+    return { county: cn, class: own[0]!.cls, sigma_without: Number(sig.toFixed(2)), actual, estimated: Math.round(estimated), log_error: Number(Math.log((actual + 0.5) / (estimated + 0.5)).toFixed(3)), stages };
   });
   const absErr = hideOne.map((h) => Math.abs(h.log_error)).sort((a, b) => a - b);
   const heldCounties = [...new Set(all.map((o) => o.county))].filter((cn) => !isTuningCounty(cn)).sort();
@@ -172,6 +183,71 @@ async function main(): Promise<void> {
     },
     note: "Held-out counties and years were not used for fitting or scoring here; Phase 3 scores the method on them.",
   };
+  // Stage A experiments (docs/TUNING-PROGRAM.md): GLASSBOX_UPTAKE_COVARIATES=rent,home_value,... tests each candidate
+  // explanation alone: uptake = level(type) × P_pencil(σ) × exposure × exp(β·x), β fitted on the tuning counties
+  // without the held-out one (σ as adopted). Compared with the adopted method county by county (paired), so the
+  // one-standard-error rule can be applied. Writes validation/experiments/uptake_covariates.json; the adopted
+  // calibration above is untouched.
+  const covList = (process.env.GLASSBOX_UPTAKE_COVARIATES ?? "").split(",").filter(Boolean);
+  if (covList.length) {
+    const BETA = Array.from({ length: 61 }, (_, i) => -2 + i * 0.1);
+    const pc = new Map<string, number>();
+    const pen = (o: Obs, s: number) => { const k = `${o.county}|${o.year}|${s.toFixed(2)}`; let v = pc.get(k); if (v === undefined) { v = pencil(o, s); pc.set(k, v); } return v; };
+    const fitBeta = (obs: Obs[], sig: number, x: (o: Obs) => number) => {
+      let bestB = 0, bestV = Infinity;
+      for (const b of BETA) {
+        const nu = new Map<string, number>(), de = new Map<string, number>();
+        for (const o of obs) { nu.set(o.cls, (nu.get(o.cls) ?? 0) + o.permits); de.set(o.cls, (de.get(o.cls) ?? 0) + pen(o, sig) * o.sfd * Math.exp(b * x(o))); }
+        let v = 0;
+        for (const o of obs) { const mu = (nu.get(o.cls)! / de.get(o.cls)!) * pen(o, sig) * o.sfd * Math.exp(b * x(o)); v += mu - (mu > 0 ? o.permits * Math.log(mu) : 0); }
+        if (v < bestV) { bestV = v; bestB = b; }
+      }
+      return bestB;
+    };
+    const adopted = new Map(hideOne.map((h) => [h.county, h.log_error]));
+    const report: Record<string, unknown> = {};
+    for (const name of covList) {
+      const x = (o: Obs) => o.cov[name]!;
+      const betaAll = fitBeta(tuning, sigmaHat, x);
+      const rows = counties.map((cn) => {
+        const rest = tuning.filter((o) => o.county !== cn);
+        const sig = best(rest);
+        const b = fitBeta(rest, sig, x);
+        const nu = new Map<string, number>(), de = new Map<string, number>();
+        for (const o of rest) { nu.set(o.cls, (nu.get(o.cls) ?? 0) + o.permits); de.set(o.cls, (de.get(o.cls) ?? 0) + pen(o, sig) * o.sfd * Math.exp(b * x(o))); }
+        const own = tuning.filter((o) => o.county === cn);
+        const actual = own.reduce((s, o) => s + o.permits, 0);
+        const est = own.reduce((s, o) => s + (nu.get(o.cls)! / de.get(o.cls)!) * pen(o, sig) * o.sfd * Math.exp(b * x(o)), 0);
+        const e = Math.log((actual + 0.5) / (est + 0.5));
+        return { county: cn, class: own[0]!.cls, beta_without: Number(b.toFixed(1)), log_error: Number(e.toFixed(3)), improvement: Math.abs(adopted.get(cn)!) - Math.abs(e) };
+      });
+      const abs = rows.map((r) => Math.abs(r.log_error)).sort((a, b) => a - b);
+      const d = rows.map((r) => r.improvement);
+      const mean = d.reduce((a, b) => a + b, 0) / d.length;
+      const se = Math.sqrt(d.reduce((a, b) => a + (b - mean) ** 2, 0) / (d.length - 1) / d.length);
+      const byClass = Object.fromEntries([...Map.groupBy(rows, (r) => r.class)].map(([k, rs]) => {
+        const a = rs.map((r) => r.log_error).sort((u, v) => u - v);
+        return [k, { n: a.length, median_log_error: a[Math.floor(a.length / 2)] }];
+      }));
+      report[name] = {
+        beta_all_tuning: Number(betaAll.toFixed(1)),
+        typical_abs_log_error: abs[Math.floor(abs.length / 2)], typical_miss_factor: Number(Math.exp(abs[Math.floor(abs.length / 2)]!).toFixed(2)),
+        mean_abs_improvement_vs_adopted: Number(mean.toFixed(3)), se: Number(se.toFixed(3)),
+        beats_adopted_by_more_than_one_se: mean > se,
+        beta_range_without_one: [Math.min(...rows.map((r) => r.beta_without)), Math.max(...rows.map((r) => r.beta_without))],
+        by_class: byClass, counties: rows.map(({ improvement, ...r }) => ({ ...r, improvement: Number(improvement.toFixed(3)) })),
+      };
+      console.log(`${name}: β ${betaAll.toFixed(1)}, typical miss ×${Math.exp(abs[Math.floor(abs.length / 2)]!).toFixed(2)}, mean |error| improvement ${mean.toFixed(3)} ± ${se.toFixed(3)} (SE)`);
+    }
+    const adoptedAbs = [...adopted.values()].map(Math.abs).sort((a, b) => a - b);
+    mkdirSync("validation/experiments", { recursive: true });
+    writeFileSync("validation/experiments/uptake_covariates.json", JSON.stringify({
+      method: "hide-one-county on the 34 California tuning counties × 2022–2023; uptake = level(type) × P_pencil(σ) × single-family homes × exp(β·x); σ and levels refit without the county; paired comparison with the adopted method (one-SE rule, docs/TUNING-PROGRAM.md §0.5)",
+      adopted: { typical_abs_log_error: adoptedAbs[Math.floor(adoptedAbs.length / 2)], typical_miss_factor: Number(Math.exp(adoptedAbs[Math.floor(adoptedAbs.length / 2)]!).toFixed(2)) },
+      candidates: report,
+    }, null, 1) + "\n");
+    return;
+  }
   writeFileSync("validation/sigma_calibration.json", JSON.stringify(result, null, 1) + "\n");
   console.log(`σ = ${result.sigma} (bootstrap 80% range ${result.sigma_bootstrap_p10}–${result.sigma_bootstrap_p90}); tuning: ${counties.length} counties × ${TUNING_YEARS.join(", ")} (${tuning.length} observations); held out: ${heldCounties.length} counties + 2024–2025`);
 }

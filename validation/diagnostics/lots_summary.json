@@ -1,0 +1,194 @@
+{
+ "eligible_lots": {
+  "by_type": {
+   "rural": {
+    "n": 112,
+    "median_signed": 0.005,
+    "median_abs": 0.065
+   },
+   "suburban": {
+    "n": 73,
+    "median_signed": -0.003,
+    "median_abs": 0.032
+   },
+   "urban": {
+    "n": 8,
+    "median_signed": 0.057,
+    "median_abs": 0.101
+   }
+  },
+  "worst_10": [
+   {
+    "geoid": "53049",
+    "county": "Pacific",
+    "state": "WA",
+    "class": "rural",
+    "error": 0.6364732047637343,
+    "ratio_actual_over_estimate": 1.8898
+   },
+   {
+    "geoid": "18155",
+    "county": "Switzerland",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.4841860466106403,
+    "ratio_actual_over_estimate": 0.6162
+   },
+   {
+    "geoid": "36085",
+    "county": "Richmond (Staten Island)",
+    "state": "NY",
+    "class": "urban",
+    "error": -0.36261350917672314,
+    "ratio_actual_over_estimate": 0.6959
+   },
+   {
+    "geoid": "18115",
+    "county": "Ohio",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.3396501331916179,
+    "ratio_actual_over_estimate": 0.712
+   },
+   {
+    "geoid": "18119",
+    "county": "Owen",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.3020774999064548,
+    "ratio_actual_over_estimate": 0.7393
+   },
+   {
+    "geoid": "18047",
+    "county": "Franklin",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.2728317475116277,
+    "ratio_actual_over_estimate": 0.7612
+   },
+   {
+    "geoid": "18171",
+    "county": "Warren",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.2552312213857698,
+    "ratio_actual_over_estimate": 0.7747
+   },
+   {
+    "geoid": "53015",
+    "county": "Cowlitz",
+    "state": "WA",
+    "class": "rural",
+    "error": 0.25493697939940957,
+    "ratio_actual_over_estimate": 1.2904
+   },
+   {
+    "geoid": "18087",
+    "county": "LaGrange",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.2502632184276651,
+    "ratio_actual_over_estimate": 0.7786
+   },
+   {
+    "geoid": "25007",
+    "county": "Dukes",
+    "state": "MA",
+    "class": "suburban",
+    "error": -0.23577888755221588,
+    "ratio_actual_over_estimate": 0.79
+   }
+  ]
+ },
+ "lot_room": {
+  "by_type": {
+   "rural": {
+    "n": 113,
+    "median_signed": -0.001,
+    "median_abs": 0.019
+   },
+   "suburban": {
+    "n": 77,
+    "median_signed": 0.007,
+    "median_abs": 0.03
+   },
+   "urban": {
+    "n": 9,
+    "median_signed": -0.048,
+    "median_abs": 0.048
+   }
+  },
+  "worst_10": [
+   {
+    "geoid": "36081",
+    "county": "Queens",
+    "state": "NY",
+    "class": "urban",
+    "error": -0.630467409087727
+   },
+   {
+    "geoid": "36085",
+    "county": "Richmond (Staten Island)",
+    "state": "NY",
+    "class": "urban",
+    "error": -0.5042682819612124
+   },
+   {
+    "geoid": "53049",
+    "county": "Pacific",
+    "state": "WA",
+    "class": "rural",
+    "error": -0.3515311014239949
+   },
+   {
+    "geoid": "25025",
+    "county": "Suffolk",
+    "state": "MA",
+    "class": "urban",
+    "error": -0.20050775601984594
+   },
+   {
+    "geoid": "39147",
+    "county": "Seneca",
+    "state": "OH",
+    "class": "rural",
+    "error": -0.19639872231475253
+   },
+   {
+    "geoid": "39145",
+    "county": "Scioto",
+    "state": "OH",
+    "class": "rural",
+    "error": -0.16584231703178876
+   },
+   {
+    "geoid": "18117",
+    "county": "Orange",
+    "state": "IN",
+    "class": "rural",
+    "error": -0.14670219069066082
+   },
+   {
+    "geoid": "53073",
+    "county": "Whatcom",
+    "state": "WA",
+    "class": "rural",
+    "error": -0.14404852471115126
+   },
+   {
+    "geoid": "42003",
+    "county": "Allegheny",
+    "state": "PA",
+    "class": "urban",
+    "error": -0.12734329491728658
+   },
+   {
+    "geoid": "39173",
+    "county": "Wood",
+    "state": "OH",
+    "class": "suburban",
+    "error": -0.11735286620228169
+   }
+  ]
+ }
+}

@@ -102,6 +102,7 @@ strategy_exempt: ["CLAUDE.md", "RULES-GATE.md", "tools/rules/config.yaml"]
 # Former product name (D-058): case-sensitive, so building "permits" and third-party field names like PERMIT_ID pass.
 banned_copy_case_sensitive:
   - '\bPERMIT\b'
+  - '(?<=\\[ntr])PERMIT\b'  # right after an escape in a string literal ("\nPERMIT" has no word boundary)
   - 'Policy\s+Evaluation\s+and\s+Residential\s+Market\s+Impact\s+Tool'
 banned_copy_patterns:
   - '\bAI[- ]powered\b'

@@ -49,6 +49,14 @@ jobs:
           UV_CACHE_DIR="$UV_CACHE_DIR" UV_PYTHON_INSTALL_DIR="$UV_PYTHON_INSTALL_DIR"
           make all FIXTURES=1
 
+      # Golden outputs (docs/TUNING-PROGRAM.md §1): PA, NH, RI on the offline samples must match the committed
+      # hashes; a change fails unless an experiment in validation/experiments.json accepts it.
+      - name: golden outputs (fixture mode)
+        run: >-
+          env -i PATH="$PATH" HOME="$HOME"
+          UV_CACHE_DIR="$UV_CACHE_DIR" UV_PYTHON_INSTALL_DIR="$UV_PYTHON_INSTALL_DIR"
+          make golden-ci
+
   rules:
     runs-on: ubuntu-latest
     steps:

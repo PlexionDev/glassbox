@@ -1,0 +1,174 @@
+{
+ "case": "California ADU uptake, hide-one-county (34 tuning counties \u00d7 2022\u20132023), D-051/D-057",
+ "estimate": "uptake level (per county type) \u00d7 share that pencils (\u03c3) \u00d7 single-family detached homes, summed over years",
+ "miss_definition": "log((actual + 0.5) / (estimated + 0.5)); negative = the model is too high",
+ "stage_response": {
+  "pencil_share": {
+   "slope_within_type": 0.279,
+   "se": 0.339,
+   "n": 34,
+   "model_assumes": 1.0,
+   "reading": "observed ADUs per home rise less steeply with the share that pencils than the model assumes \u2014 the pencil stage spreads counties too far apart (\u03c3 too small for cross-county differences)"
+  },
+  "exposure": "single-family detached homes from ACS; no parcel truth for California counties, so not separately testable here",
+  "uptake_level": "one level per county type; within-type misses are not attributable to it"
+ },
+ "screening_rank_correlation_with_miss": {
+  "share that pencils (log)": -0.097,
+  "single-family homes (log, county size)": 0.508,
+  "median rent (log)": 0.658,
+  "construction cost scaler (log)": 0.553
+ },
+ "bias_by_type": {
+  "rural": {
+   "n": 22,
+   "median_log_miss": -1.026,
+   "factor": 0.36,
+   "reading": "model too high"
+  },
+  "suburban": {
+   "n": 9,
+   "median_log_miss": -0.464,
+   "factor": 0.63,
+   "reading": "model too high"
+  },
+  "urban": {
+   "n": 3,
+   "median_log_miss": 0.573,
+   "factor": 1.77,
+   "reading": "model too low"
+  }
+ },
+ "worst_10": [
+  {
+   "county": "Tuolumne",
+   "class": "rural",
+   "actual": 5,
+   "estimated": 95,
+   "log_miss": -2.85,
+   "exposure_sf_detached": 25359,
+   "p_pencil": 0.338,
+   "uptake_level": 0.00552,
+   "years": 2,
+   "rent": 1302,
+   "cost_scaler": 0.887
+  },
+  {
+   "county": "Plumas",
+   "class": "rural",
+   "actual": 6,
+   "estimated": 81,
+   "log_miss": -2.528,
+   "exposure_sf_detached": 12473,
+   "p_pencil": 0.5871,
+   "uptake_level": 0.00553,
+   "years": 2,
+   "rent": 1194,
+   "cost_scaler": 0.561
+  },
+  {
+   "county": "Tehama",
+   "class": "rural",
+   "actual": 12,
+   "estimated": 105,
+   "log_miss": -2.135,
+   "exposure_sf_detached": 18911,
+   "p_pencil": 0.5003,
+   "uptake_level": 0.00556,
+   "years": 2,
+   "rent": 1184,
+   "cost_scaler": 0.631
+  },
+  {
+   "county": "San Mateo",
+   "class": "suburban",
+   "actual": 1402,
+   "estimated": 195,
+   "log_miss": 1.971,
+   "exposure_sf_detached": 158871,
+   "p_pencil": 0.1593,
+   "uptake_level": 0.00385,
+   "years": 2,
+   "rent": 2922,
+   "cost_scaler": 2.362
+  },
+  {
+   "county": "Santa Barbara",
+   "class": "rural",
+   "actual": 1561,
+   "estimated": 231,
+   "log_miss": 1.908,
+   "exposure_sf_detached": 90067,
+   "p_pencil": 0.4551,
+   "uptake_level": 0.00282,
+   "years": 2,
+   "rent": 2131,
+   "cost_scaler": 1.209
+  },
+  {
+   "county": "Kings",
+   "class": "rural",
+   "actual": 14,
+   "estimated": 96,
+   "log_miss": -1.895,
+   "exposure_sf_detached": 33460,
+   "p_pencil": 0.262,
+   "uptake_level": 0.00547,
+   "years": 2,
+   "rent": 1331,
+   "cost_scaler": 1.037
+  },
+  {
+   "county": "Amador",
+   "class": "rural",
+   "actual": 17,
+   "estimated": 70,
+   "log_miss": -1.389,
+   "exposure_sf_detached": 15920,
+   "p_pencil": 0.3992,
+   "uptake_level": 0.00548,
+   "years": 2,
+   "rent": 1421,
+   "cost_scaler": 0.878
+  },
+  {
+   "county": "Mariposa",
+   "class": "rural",
+   "actual": 13,
+   "estimated": 52,
+   "log_miss": -1.36,
+   "exposure_sf_detached": 7393,
+   "p_pencil": 0.6458,
+   "uptake_level": 0.00545,
+   "years": 2,
+   "rent": 1305,
+   "cost_scaler": 0.562
+  },
+  {
+   "county": "Tulare",
+   "class": "rural",
+   "actual": 135,
+   "estimated": 474,
+   "log_miss": -1.253,
+   "exposure_sf_detached": 116311,
+   "p_pencil": 0.345,
+   "uptake_level": 0.0059,
+   "years": 2,
+   "rent": 1280,
+   "cost_scaler": 0.873
+  },
+  {
+   "county": "Calaveras",
+   "class": "rural",
+   "actual": 22,
+   "estimated": 71,
+   "log_miss": -1.155,
+   "exposure_sf_detached": 23999,
+   "p_pencil": 0.2715,
+   "uptake_level": 0.00544,
+   "years": 2,
+   "rent": 1625,
+   "cost_scaler": 1.237
+  }
+ ]
+}
