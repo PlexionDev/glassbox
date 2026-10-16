@@ -791,6 +791,40 @@ sources:
       most self-employed). Counted where people work, not where they live;
       commuting counties are not adjusted in v1.
 
+  - id: bls_laus_county
+    name: Local Area Unemployment Statistics — county labor force, annual averages
+    publisher: U.S. Bureau of Labor Statistics
+    adapter: adapters.national.bls_laus
+    url: https://www.bls.gov/lau/tables.htm
+    files: "laucnty<yy>.xlsx — Labor Force Data by County, Annual Averages, one workbook per year in fetch.years (https://www.bls.gov/lau/laucnty<yy>.xlsx)"
+    fetch:
+      years: [2000, 2025]
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.bls.gov/opub/copyright-information.htm
+    version: "Annual averages 2000–2025 as published in the May 2026 release (2025 = 11-month average)"
+    access_date: 2026-10-16
+    access_method: http_download
+    cleaning: >-
+      One workbook per year; keeps the county rows (LAUS series codes starting CN), builds the
+      5-digit county FIPS from state and county codes, and casts labor force, employed and
+      unemployed to integers and the rate to a float as published.
+    limitations: >-
+      County estimates are model-based (BLS LAUS models seeded by the Current Population Survey,
+      CES and unemployment-insurance claims), not a county survey count. BLS revises them every
+      March, so each workbook is the latest revision for its year, not the first estimate; files
+      for 2000 and later were fetched in one release and are not an as-of series. The 2025 annual
+      averages for all areas outside Puerto Rico are 11-month averages that exclude October 2025
+      (no data collected during the federal shutdown), so 2025 is not fully comparable with
+      other years. Labor-force participation is not in LAUS: compute it from the population aged
+      16 and over. Connecticut is published under its nine planning regions (09110-09190) for
+      every year 2000 onward in the current release, so the old eight counties (09001-09015) do
+      not appear and CT geoids do not match county-based tables (QCEW, older ACS) before 2022.
+      Alaska's Valdez-Cordova census area (02261) runs 2000-2019 and is replaced by Chugach
+      (02063) and Copper River (02066) from 2020; codes are not harmonized across the break.
+      Values BLS marks "N.A." are kept as nulls: seven Louisiana parishes in 2005-2006 (Hurricane
+      Katrina) and all 78 Puerto Rico municipios in 2020. Includes Puerto Rico (state FIPS 72).
+
   - id: bts_ntm_rail_stops
     name: National Transit Map — rail stops (light rail/trolley, subway, commuter rail)
     publisher: U.S. DOT Bureau of Transportation Statistics (NTAD), from GTFS submitted by NTD reporters

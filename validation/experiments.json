@@ -630,6 +630,45 @@
    },
    "note": "Paul's instruction: range covers every observed cell (0.28–1.14 before the factor); medians move a few percent because the triangle's upper side lengthened; ranges widen",
    "closed": "2026-10-16"
+  },
+  {
+   "id": "E-023",
+   "date": "2026-10-16",
+   "stage": "A3 cost floor",
+   "title": "Widen the permit-valuation gross-up range downward (cover 0.74)",
+   "hypothesis": "Builder elicitation and the Census Survey of Construction say Pennsylvania permit valuations understate construction cost per sq ft (51–76% of SOC contract prices vs the 0.88 gross-up); steady building in Allegheny and York rules out the low ratios, so widen the range rather than shift the centre",
+   "role": "validation",
+   "change": "vg_bps_share_of_structure_price triangular 0.80 / 0.88 / 0.92 → 0.74 / 0.88 / 0.92",
+   "decisions": "D-061",
+   "expected": "PA value-gap counties rise a few; Allegheny and York median gaps rise by a few thousand dollars; ranges widen upward",
+   "rule": "pending Paul's decision (D-061); if approved, keep if the label-vs-permit validation (zoning-bound above value-gap counties in PA; locked-set direction) does not get worse",
+   "registered": "2026-10-16",
+   "decision": "pending"
+  },
+  {
+   "id": "E-024",
+   "date": "2026-10-16",
+   "stage": "Speed (§5)",
+   "title": "Tornado only over parameters each scenario reads",
+   "hypothesis": "The tornado re-runs every scenario twice for every varying parameter of four assumption files; parameters a scenario never reads swing it by exactly 0 and are dropped, so skipping them is exact",
+   "role": "tuning",
+   "change": "trace parameter reads (model/src/params.ts tracing) once per scenario; tornado over that set only",
+   "decisions": "",
+   "expected": "sensitivity output identical (golden hashes unchanged); PA sensitivity time falls several-fold from 1,499 s",
+   "rule": "keep if golden outputs are byte-identical and time falls; else revert",
+   "registered": "2026-10-16",
+   "decision": "reject",
+   "before": {
+    "NH_total_s": 248,
+    "NH_sensitivity_s": 242
+   },
+   "after": {
+    "NH_total_s": 252,
+    "NH_sensitivity_s": 246,
+    "golden": "identical"
+   },
+   "note": "Exact but no gain: the hazard cache reads every hazard parameter on every run, so each scenario's read set is nearly all parameters. Reverted; the per-stage approach (E-025 onward) replaces it.",
+   "closed": "2026-10-16"
   }
  ]
 }

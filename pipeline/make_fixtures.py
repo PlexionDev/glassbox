@@ -109,6 +109,27 @@ def qcew() -> None:
         write(OUT / "bls_qcew_county" / f.name, lines[0] + "".join(rows))
 
 
+def bls_laus() -> None:
+    # PA, NH, RI and CA county rows from each annual workbook, rewritten as a small xlsx with the same
+    # title, header and data rows the adapter reads (footnotes dropped).
+    # Years kept: 2000 and 2005 (old years; 2005 has the Louisiana "N.A." rows) and 2010 onward, to stay under 300 KB.
+    for f in sorted((RAW / "bls_laus_county").glob("laucnty*.xlsx")):
+        yy = int(f.stem[-2:])
+        if yy not in (0, 5) and yy < 10:
+            continue
+        src = openpyxl.load_workbook(f, read_only=True).worksheets[0]
+        rows = list(src.iter_rows(values_only=True))
+        out = openpyxl.Workbook()
+        ws = out.active
+        ws.title = src.title
+        for r in rows[:2] + [r for r in rows[2:] if r[0] and str(r[0]).startswith("CN") and r[1] in ("42", "33", "44", "06")]:
+            ws.append(list(r))
+        dest = OUT / "bls_laus_county" / f.name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        out.save(dest)
+        print(f"{dest.relative_to(ROOT)}  {dest.stat().st_size:,} bytes")
+
+
 def hcd() -> None:
     # Already an aggregate (county × year): copied as returned.
     for f in sorted((RAW / "hcd_apr_adu_county").glob("*.json")):
@@ -373,5 +394,5 @@ def tracts() -> None:
 
 
 if __name__ == "__main__":
-    for step in (bps, acs, fhfa, treasury, ntd, bls, gazetteer, qcew, rail_stops, tracts, hcd, county_shapes, pnnl_climate_zones, hud_zones, nri, nfip, fio_homeowners, fema_flood, usgs_seismic, usfs_wildfire, acs_households, pums_crosstab, popest_county, popproj_national, nchs_life_tables, census_decennial_tenure_age):
+    for step in (bps, acs, fhfa, treasury, ntd, bls, gazetteer, qcew, rail_stops, tracts, hcd, county_shapes, pnnl_climate_zones, hud_zones, nri, nfip, fio_homeowners, fema_flood, usgs_seismic, usfs_wildfire, acs_households, pums_crosstab, popest_county, popproj_national, nchs_life_tables, census_decennial_tenure_age, bls_laus):
         step()

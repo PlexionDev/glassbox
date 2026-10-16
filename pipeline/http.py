@@ -23,7 +23,7 @@ import urllib.request
 from pathlib import Path
 from urllib.parse import urlparse
 
-USER_AGENT = "Glassbox-pipeline/0.1 (open-source housing policy model; +https://github.com/PlexionDev/glassbox)"
+USER_AGENT = "Glassbox-pipeline/0.1 (open-source housing policy model; +https://glassbox.org)"  # BLS refuses the GitHub URL (403)
 
 
 def user_agent() -> str:
