@@ -1,0 +1,263 @@
+{
+ "passed": 50,
+ "total": 51,
+ "states": {
+  "01": {
+   "ok": true,
+   "seconds": 4.3,
+   "problems": []
+  },
+  "02": {
+   "ok": true,
+   "seconds": 2.7,
+   "problems": []
+  },
+  "04": {
+   "ok": true,
+   "seconds": 2.5,
+   "problems": []
+  },
+  "05": {
+   "ok": true,
+   "seconds": 4.5,
+   "problems": []
+  },
+  "06": {
+   "ok": true,
+   "seconds": 4.2,
+   "problems": []
+  },
+  "08": {
+   "ok": true,
+   "seconds": 4.3,
+   "problems": []
+  },
+  "09": {
+   "ok": false,
+   "seconds": 0.4,
+   "problems": [
+    "run failed: no county has permits for every year 2011\u20132025; geography changed (e.g. Connecticut's 2022 planning regions) \u2014 a county crosswalk is needed (planned)"
+   ]
+  },
+  "10": {
+   "ok": true,
+   "seconds": 2.1,
+   "problems": []
+  },
+  "11": {
+   "ok": true,
+   "seconds": 1.9,
+   "problems": []
+  },
+  "12": {
+   "ok": true,
+   "seconds": 4.3,
+   "problems": []
+  },
+  "13": {
+   "ok": true,
+   "seconds": 7.5,
+   "problems": []
+  },
+  "15": {
+   "ok": true,
+   "seconds": 2.0,
+   "problems": []
+  },
+  "16": {
+   "ok": true,
+   "seconds": 3.4,
+   "problems": []
+  },
+  "17": {
+   "ok": true,
+   "seconds": 5.5,
+   "problems": []
+  },
+  "18": {
+   "ok": true,
+   "seconds": 5.2,
+   "problems": []
+  },
+  "19": {
+   "ok": true,
+   "seconds": 5.6,
+   "problems": []
+  },
+  "20": {
+   "ok": true,
+   "seconds": 5.7,
+   "problems": []
+  },
+  "21": {
+   "ok": true,
+   "seconds": 5.3,
+   "problems": []
+  },
+  "22": {
+   "ok": true,
+   "seconds": 4.2,
+   "problems": []
+  },
+  "23": {
+   "ok": true,
+   "seconds": 2.7,
+   "problems": []
+  },
+  "24": {
+   "ok": true,
+   "seconds": 2.6,
+   "problems": []
+  },
+  "25": {
+   "ok": true,
+   "seconds": 2.3,
+   "problems": []
+  },
+  "26": {
+   "ok": true,
+   "seconds": 4.8,
+   "problems": []
+  },
+  "27": {
+   "ok": true,
+   "seconds": 5.1,
+   "problems": []
+  },
+  "28": {
+   "ok": true,
+   "seconds": 4.6,
+   "problems": []
+  },
+  "29": {
+   "ok": true,
+   "seconds": 5.8,
+   "problems": []
+  },
+  "30": {
+   "ok": true,
+   "seconds": 3.6,
+   "problems": []
+  },
+  "31": {
+   "ok": true,
+   "seconds": 5.0,
+   "problems": []
+  },
+  "32": {
+   "ok": true,
+   "seconds": 2.4,
+   "problems": []
+  },
+  "33": {
+   "ok": true,
+   "seconds": 2.3,
+   "problems": []
+  },
+  "34": {
+   "ok": true,
+   "seconds": 2.7,
+   "problems": []
+  },
+  "35": {
+   "ok": true,
+   "seconds": 2.4,
+   "problems": []
+  },
+  "36": {
+   "ok": true,
+   "seconds": 4.3,
+   "problems": []
+  },
+  "37": {
+   "ok": true,
+   "seconds": 5.3,
+   "problems": []
+  },
+  "38": {
+   "ok": true,
+   "seconds": 3.9,
+   "problems": []
+  },
+  "39": {
+   "ok": true,
+   "seconds": 5.2,
+   "problems": []
+  },
+  "40": {
+   "ok": true,
+   "seconds": 4.5,
+   "problems": []
+  },
+  "41": {
+   "ok": true,
+   "seconds": 3.0,
+   "problems": []
+  },
+  "42": {
+   "ok": true,
+   "seconds": 4.3,
+   "problems": []
+  },
+  "44": {
+   "ok": true,
+   "seconds": 2.1,
+   "problems": []
+  },
+  "45": {
+   "ok": true,
+   "seconds": 3.5,
+   "problems": []
+  },
+  "46": {
+   "ok": true,
+   "seconds": 4.2,
+   "problems": []
+  },
+  "47": {
+   "ok": true,
+   "seconds": 5.1,
+   "problems": []
+  },
+  "48": {
+   "ok": true,
+   "seconds": 9.9,
+   "problems": []
+  },
+  "49": {
+   "ok": true,
+   "seconds": 3.0,
+   "problems": []
+  },
+  "50": {
+   "ok": true,
+   "seconds": 2.3,
+   "problems": []
+  },
+  "51": {
+   "ok": true,
+   "seconds": 6.8,
+   "problems": []
+  },
+  "53": {
+   "ok": true,
+   "seconds": 3.4,
+   "problems": []
+  },
+  "54": {
+   "ok": true,
+   "seconds": 3.8,
+   "problems": []
+  },
+  "55": {
+   "ok": true,
+   "seconds": 4.3,
+   "problems": []
+  },
+  "56": {
+   "ok": true,
+   "seconds": 2.5,
+   "problems": []
+  }
+ }
+}

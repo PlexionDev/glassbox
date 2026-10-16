@@ -4,33 +4,27 @@
  "miss_definition": "log((actual + 0.5) / (estimated + 0.5)); negative = the model is too high",
  "stage_response": {
   "pencil_share": {
-   "slope_within_type": 0.494,
-   "se": 0.322,
+   "slope_within_type": 0.256,
+   "se": 0.341,
    "n": 34,
    "model_assumes": 1.0,
-   "reading": "consistent with the model's slope (within two standard errors)"
+   "reading": "observed ADUs per home rise less steeply with the share that pencils than the model assumes \u2014 the pencil stage spreads counties too far apart (\u03c3 too small for cross-county differences)"
   },
   "exposure": "single-family detached homes from ACS; no parcel truth for California counties, so not separately testable here",
   "uptake_level": "one level per county type; within-type misses are not attributable to it"
  },
  "screening_rank_correlation_with_miss": {
-  "share that pencils (log)": -0.36,
-  "single-family homes (log, county size)": -0.345,
-  "median rent (log)": -0.281,
-  "construction cost scaler (log)": 0.049
+  "share that pencils (log)": -0.43,
+  "single-family homes (log, county size)": -0.019,
+  "median rent (log)": -0.041,
+  "construction cost scaler (log)": 0.287
  },
  "bias_by_type": {
-  "rural": {
-   "n": 10,
-   "median_log_miss": 0.317,
-   "factor": 1.37,
-   "reading": "model too low"
-  },
-  "suburban": {
-   "n": 7,
-   "median_log_miss": 0.027,
-   "factor": 1.03,
-   "reading": "model too low"
+  "not urban": {
+   "n": 17,
+   "median_log_miss": -0.192,
+   "factor": 0.83,
+   "reading": "model too high"
   },
   "urban": {
    "n": 17,
@@ -41,34 +35,49 @@
  },
  "worst_10": [
   {
+   "county": "Tuolumne",
+   "class": "not urban",
+   "actual": 5,
+   "estimated": 42,
+   "log_miss": -2.035,
+   "exposure_sf_detached": 25359,
+   "p_pencil": 0.338,
+   "uptake_level": 0.00243,
+   "beta_without": 1.5,
+   "years": 2,
+   "rent": 1302,
+   "cost_scaler": 0.887,
+   "home_value": 433200
+  },
+  {
    "county": "Del Norte",
-   "class": "suburban",
+   "class": "not urban",
    "actual": 27,
-   "estimated": 6,
-   "log_miss": 1.448,
+   "estimated": 5,
+   "log_miss": 1.685,
    "exposure_sf_detached": 6759,
    "p_pencil": 0.2154,
-   "uptake_level": 0.00205,
-   "beta_without": 1.4,
+   "uptake_level": 0.00158,
+   "beta_without": 1.5,
    "years": 2,
    "rent": 1233,
    "cost_scaler": 1.035,
    "home_value": 342000
   },
   {
-   "county": "Tuolumne",
-   "class": "rural",
-   "actual": 5,
-   "estimated": 21,
-   "log_miss": -1.372,
-   "exposure_sf_detached": 25359,
-   "p_pencil": 0.338,
-   "uptake_level": 0.00124,
-   "beta_without": 1.4,
+   "county": "Plumas",
+   "class": "not urban",
+   "actual": 6,
+   "estimated": 27,
+   "log_miss": -1.427,
+   "exposure_sf_detached": 12473,
+   "p_pencil": 0.5871,
+   "uptake_level": 0.00182,
+   "beta_without": 1.5,
    "years": 2,
-   "rent": 1302,
-   "cost_scaler": 0.887,
-   "home_value": 433200
+   "rent": 1194,
+   "cost_scaler": 0.561,
+   "home_value": 360200
   },
   {
    "county": "Contra Costa",
@@ -101,21 +110,6 @@
    "home_value": 1090100
   },
   {
-   "county": "Lassen",
-   "class": "rural",
-   "actual": 3,
-   "estimated": 1,
-   "log_miss": 1.023,
-   "exposure_sf_detached": 9115,
-   "p_pencil": 0.159,
-   "uptake_level": 0.00052,
-   "beta_without": 1.4,
-   "years": 1,
-   "rent": 1000,
-   "cost_scaler": 0.875,
-   "home_value": 265300
-  },
-  {
    "county": "Santa Barbara",
    "class": "urban",
    "actual": 1561,
@@ -146,6 +140,36 @@
    "home_value": 324300
   },
   {
+   "county": "Tehama",
+   "class": "not urban",
+   "actual": 12,
+   "estimated": 31,
+   "log_miss": -0.937,
+   "exposure_sf_detached": 18911,
+   "p_pencil": 0.5003,
+   "uptake_level": 0.00166,
+   "beta_without": 1.5,
+   "years": 2,
+   "rent": 1184,
+   "cost_scaler": 0.631,
+   "home_value": 339600
+  },
+  {
+   "county": "Mono",
+   "class": "not urban",
+   "actual": 8,
+   "estimated": 21,
+   "log_miss": -0.909,
+   "exposure_sf_detached": 6436,
+   "p_pencil": 0.3766,
+   "uptake_level": 0.00425,
+   "beta_without": 1.5,
+   "years": 2,
+   "rent": 1629,
+   "cost_scaler": 1.041,
+   "home_value": 639400
+  },
+  {
    "county": "Placer",
    "class": "urban",
    "actual": 330,
@@ -159,36 +183,6 @@
    "rent": 2069,
    "cost_scaler": 1.138,
    "home_value": 688100
-  },
-  {
-   "county": "Los Angeles",
-   "class": "urban",
-   "actual": 24182,
-   "estimated": 10040,
-   "log_miss": 0.879,
-   "exposure_sf_detached": 1726695,
-   "p_pencil": 0.548,
-   "uptake_level": 0.00531,
-   "beta_without": 1.3,
-   "years": 2,
-   "rent": 1954,
-   "cost_scaler": 0.902,
-   "home_value": 834200
-  },
-  {
-   "county": "Trinity",
-   "class": "rural",
-   "actual": 7,
-   "estimated": 3,
-   "log_miss": 0.832,
-   "exposure_sf_detached": 6358,
-   "p_pencil": 0.6369,
-   "uptake_level": 0.00068,
-   "beta_without": 1.4,
-   "years": 1,
-   "rent": 1073,
-   "cost_scaler": 0.505,
-   "home_value": 325800
   }
  ]
 }

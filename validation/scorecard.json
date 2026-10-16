@@ -1,9 +1,9 @@
 {
- "generated": "2026-10-16T09:38:47",
+ "generated": "2026-10-16T09:55:31",
  "run_ids": {
-  "42": "1bae083a2ed2",
+  "42": "0231f15c7f29",
   "42_counties": 67,
-  "33": "9ac98e8b4abf",
+  "33": "e85f2d003760",
   "33_counties": 10
  },
  "rows": [
@@ -201,7 +201,7 @@
   },
   {
    "area": "Component accuracy",
-   "metric": "Baseline vs last-5-year average: mean |log error|, five-year county totals (back-test)",
+   "metric": "Baseline vs last-5-year average: mean absolute log error, five-year county totals (back-test)",
    "target": "model must beat it or say so",
    "value": "0.549 vs 0.55",
    "status": "reported",
@@ -409,28 +409,28 @@
    "area": "Speed",
    "metric": "Full state build, command line (production draws, sensitivity panel computed)",
    "target": "PA build < 2 min (Paul, D-064 amendment)",
-   "value": 29.5,
+   "value": 29.7,
    "status": "meets",
    "source": "outputs/profile/profile_<fips>.json (`make profile`)",
    "detail": {
     "42": {
-     "total_s": 29.5,
+     "total_s": 29.7,
      "draws": 5000,
-     "peak_rss_mb": 956,
+     "peak_rss_mb": 968,
      "slowest_phase": {
       "phase": "sensitivity panel (tornado, fit window, variance shares)",
-      "ms": 20415,
-      "heap_mb": 53
+      "ms": 20515,
+      "heap_mb": 59
      }
     },
     "33": {
-     "total_s": 10.6,
+     "total_s": 10.7,
      "draws": 5000,
-     "peak_rss_mb": 762,
+     "peak_rss_mb": 857,
      "slowest_phase": {
       "phase": "sensitivity panel (tornado, fit window, variance shares)",
-      "ms": 7368,
-      "heap_mb": 111
+      "ms": 7431,
+      "heap_mb": 463
      }
     }
    }
@@ -439,7 +439,7 @@
    "area": "Speed",
    "metric": "Live state run (1,000 draws, cached sensitivity panel)",
    "target": "≤ 5 s",
-   "value": 3.8,
+   "value": 3.9,
    "status": "meets",
    "source": "outputs/live/profile_<fips>.json (`node cli/run.ts --live`)",
    "detail": null
@@ -448,36 +448,40 @@
    "area": "Speed",
    "metric": "Slider recompute: one scenario after moving one assumption (live draws, caches warm)",
    "target": "≤ 300 ms (stretch ≤ 100 ms)",
-   "value": 51,
+   "value": 52,
    "status": "meets",
    "source": "outputs/live/profile_<fips>.json",
    "detail": {
     "42": {
      "adu": 203,
-     "middle": 119,
-     "parking": 68,
-     "tod": 115,
-     "fees": 29,
-     "slider: ADU after moving one assumption": 51
+     "middle": 114,
+     "parking": 69,
+     "tod": 114,
+     "fees": 30,
+     "slider: ADU after moving one assumption": 52
     },
     "33": {
-     "adu": 123,
-     "middle": 27,
-     "parking": 17,
+     "adu": 122,
+     "middle": 26,
+     "parking": 16,
      "tod": 24,
      "fees": 6,
-     "slider: ADU after moving one assumption": 23
+     "slider: ADU after moving one assumption": 25
     }
    }
   },
   {
    "area": "All-states health",
-   "metric": "Every scenario × every state runs with no impossible values",
+   "metric": "Every scenario × every state runs with no impossible values (live draws)",
    "target": "51/51",
-   "value": null,
-   "status": "not yet measured",
-   "source": "make all-states (to build; needs the speed work first)",
-   "detail": null
+   "value": "50/51",
+   "status": "misses",
+   "source": "validation/all_states_health.json (`make all-states`)",
+   "detail": {
+    "09": [
+     "run failed: no county has permits for every year 2011–2025; geography changed (e.g. Connecticut's 2022 planning regions) — a county crosswalk is needed (planned)"
+    ]
+   }
   }
  ]
 }

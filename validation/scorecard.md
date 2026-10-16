@@ -1,6 +1,6 @@
-# Model scorecard
+# Model scorecard — stage-A
 
-Generated 2026-10-16T09:38:47 by `make scorecard`. State runs: 42 1bae083a2ed2, 33 9ac98e8b4abf. Targets are aims, not promises (docs/TUNING-PROGRAM.md §2); every metric is listed, measured or not.
+Generated 2026-10-16T09:55:31 by `make scorecard`. State runs: 42 0231f15c7f29, 33 e85f2d003760. Targets are aims, not promises (docs/TUNING-PROGRAM.md §2); every metric is listed, measured or not.
 
 | Area | Metric | Target | Value | Status | Source |
 |---|---|---|---|---|---|
@@ -13,7 +13,7 @@ Generated 2026-10-16T09:38:47 by `make scorecard`. State runs: 42 1bae083a2ed2, 
 | Bias | Eligible lots: median signed log error by county type | within ±10% every type | 0.057 | meets | validation/eligible_lots_validation.json |
 | Bias | ADU uptake (California, hide-one-county): median signed log error by county type | within ±10% every type | 0.268 | misses | validation/sigma_calibration.json |
 | Bias | Baseline: median signed log error by county type (back-test; + = model too low) | within ±10% every type | 0.259 | misses | validation/baseline_backtest.json |
-| Component accuracy | Baseline vs last-5-year average: mean |log error|, five-year county totals (back-test) | model must beat it or say so | 0.549 vs 0.55 | reported | validation/baseline_backtest.json |
+| Component accuracy | Baseline vs last-5-year average: mean absolute log error, five-year county totals (back-test) | model must beat it or say so | 0.549 vs 0.55 | reported | validation/baseline_backtest.json |
 | Component accuracy | Eligible lots: typical (median absolute) hide-one-county error | ≤ 6% | 0.049 | meets | validation/eligible_lots_validation.json |
 | Component accuracy | Lot room: typical hide-one-county error (share points) | report with worst cases | 0.023 | reported | validation/eligible_lots_validation.json |
 | Component accuracy | Zoning share (borrowed from siblings): typical hide-one-state error (share points) | report with worst cases | 0.239 | reported | validation/zoning_validation.json |
@@ -26,9 +26,9 @@ Generated 2026-10-16T09:38:47 by `make scorecard`. State runs: 42 1bae083a2ed2, 
 | Internal consistency | Golden runs reproduce exactly (same seed = same result) | 100% pass | 10/10 | meets | validation/golden/status_<mode>.json |
 | Internal consistency | Invariants and Σ counties = state (draw level) | 100% pass | see `make test` | reported | tests/model (economic invariants, aggregation tests) |
 | Internal consistency | Σ districts = state | 100% pass | — | not yet measured | Phase 4 (district crosswalks) |
-| Speed | Full state build, command line (production draws, sensitivity panel computed) | PA build < 2 min (Paul, D-064 amendment) | 29.5 | meets | outputs/profile/profile_<fips>.json (`make profile`) |
-| Speed | Live state run (1,000 draws, cached sensitivity panel) | ≤ 5 s | 3.8 | meets | outputs/live/profile_<fips>.json (`node cli/run.ts --live`) |
-| Speed | Slider recompute: one scenario after moving one assumption (live draws, caches warm) | ≤ 300 ms (stretch ≤ 100 ms) | 51 | meets | outputs/live/profile_<fips>.json |
-| All-states health | Every scenario × every state runs with no impossible values | 51/51 | — | not yet measured | make all-states (to build; needs the speed work first) |
+| Speed | Full state build, command line (production draws, sensitivity panel computed) | PA build < 2 min (Paul, D-064 amendment) | 29.7 | meets | outputs/profile/profile_<fips>.json (`make profile`) |
+| Speed | Live state run (1,000 draws, cached sensitivity panel) | ≤ 5 s | 3.9 | meets | outputs/live/profile_<fips>.json (`node cli/run.ts --live`) |
+| Speed | Slider recompute: one scenario after moving one assumption (live draws, caches warm) | ≤ 300 ms (stretch ≤ 100 ms) | 52 | meets | outputs/live/profile_<fips>.json |
+| All-states health | Every scenario × every state runs with no impossible values (live draws) | 51/51 | 50/51 | misses | validation/all_states_health.json (`make all-states`) |
 
-Summary: 11 meets, 5 misses, 5 reported, 5 not yet measured.
+Summary: 11 meets, 6 misses, 5 reported, 4 not yet measured.

@@ -231,8 +231,13 @@ def build() -> dict:
             {st: p["scenario_ms"] for st, p in live.items()})
     else:
         add("Speed", "Slider recompute", "≤ 300 ms (stretch ≤ 100 ms)", None, "not yet measured", "node cli/run.ts --live")
-    add("All-states health", "Every scenario × every state runs with no impossible values", "51/51", None, "not yet measured",
-        "make all-states (to build; needs the speed work first)")
+    ah = _load(V / "all_states_health.json")
+    if ah:
+        add("All-states health", "Every scenario × every state runs with no impossible values (live draws)", "51/51", f"{ah['passed']}/{ah['total']}",
+            "meets" if ah["passed"] == ah["total"] else "misses", "validation/all_states_health.json (`make all-states`)",
+            {st: r["problems"] for st, r in ah["states"].items() if not r["ok"]})
+    else:
+        add("All-states health", "Every scenario × every state runs with no impossible values", "51/51", None, "not yet measured", "make all-states")
 
     return {"generated": dt.datetime.now().isoformat(timespec="seconds"), "run_ids": run_ids, "rows": rows}
 
