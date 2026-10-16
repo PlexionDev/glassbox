@@ -3,14 +3,6 @@
  "rule": "No outcome file for these places/years is downloaded, read or plotted before the case's pre-registered forecast is committed. Inputs are limited to what was public before each reform date (as-of mode, real-time vintages).",
  "cases": [
   {
-   "id": "spokane_boca_2022",
-   "reform": "Spokane, WA — Building Opportunity and Choices for All (interim ordinance, July 2022; made permanent later)",
-   "geography": "City of Spokane (place within Spokane County, 53063)",
-   "tests": "city-level missing middle (fresh city)",
-   "as_of": "set at pre-registration from the ordinance's effective date (official text)",
-   "status": "EXPOSED (found 2026-10-16): production assumption mm_ramp_years (last reviewed 2026-10-14) cites Spokane's middle-housing share of permits 2020–2025, i.e. its post-reform outcome, read before Spokane was chosen as a fresh case; decision pending (relabel as tuning and choose another fresh case, or keep with the exposure disclosed)"
-  },
-  {
    "id": "raleigh_missing_middle_2021",
    "reform": "Raleigh, NC — TC-5-20 Missing Middle Housing (ordinance 263-TC-451): two-unit homes allowed wherever single-unit homes are except R-1; townhouses in R-6 (R-2/R-4 with open-space options); units-per-acre caps replaced by lot-area standards; one ADU per lot regardless of density",
    "reform_date": "2021-08-05",
@@ -144,5 +136,16 @@
    "first_sealed_year": 2021,
    "why": "BPS South-region place files from 2021 on hold Raleigh's post-reform permits (TC-5-20 took effect August 2021)"
   }
- ]
+ ],
+ "relabelled_tuning": [
+  {
+   "id": "spokane_boca_2022",
+   "reform": "Spokane, WA — Building Opportunity and Choices for All (interim ordinance, July 2022; made permanent later)",
+   "geography": "City of Spokane (place within Spokane County, 53063)",
+   "tests": "city-level missing middle (fresh city)",
+   "as_of": "set at pre-registration from the ordinance's effective date (official text)",
+   "status": "relabelled a TUNING case by Paul (2026-10-16): its post-reform middle-housing share of permits (2020–2025) was read on 2026-10-14 and cited in production mm_ramp_years before it was chosen; it stays sealed until its own pre-registration, but no longer counts toward the fresh-case score"
+  }
+ ],
+ "needs_decision": "Stage E needs a second scored fresh case to replace Spokane (candidates from law text only: Durham NC Expanding Housing Choices 2019; Grand Rapids MI Housing NOW! 2018–19); exposure audit 2026-10-16 found no prior reference to Raleigh's, Durham's or Grand Rapids's outcomes."
 }

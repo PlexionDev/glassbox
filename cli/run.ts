@@ -323,7 +323,7 @@ async function main(): Promise<void> {
   // E-045: costs vs values at mid-forecast, for the scenarios priced against a reference place (1 at the default drift).
   const costFactorMid = (1 + drift0 / 100) ** (conditionsFor(shift0, drift0).yearsToFirstReport + (v(base, "horizon_years") - 1) / 2);
 
-  type Over = Partial<{ fit: number; cap: number; damping: number; shift: number; drift: number }>;
+  type Over = Partial<{ fit: number; cap: number; damping: number; shift: number; drift: number; rangeErrors: (g: string) => Float64Array | undefined }>;
   // Baseline range width from back-test errors by county type (E-036; validation/baseline_range_errors.json).
   const landForRange = new Map((await read<LandRow>("county_land_area", ["geoid", "land_sqmi"])).map((r) => [r.geoid, r.land_sqmi]));
   const rangeFile = existsSync(RANGE_ERRORS_PATH)
@@ -351,7 +351,7 @@ async function main(): Promise<void> {
       persistence: rhoDist(fit === fit0 ? persistence.rho : estimatePersistence(inp, fit).rho),
       draws: D,
       seed,
-      rangeErrors, rangeIndependence: v(base, "range_independence"),
+      rangeErrors: over.rangeErrors ?? rangeErrors, rangeIndependence: v(base, "range_independence"),
     }, { keepCountyYearDraws: true });
     const mult = conditionMultipliers(conditionsFor(over.shift ?? shift0, over.drift ?? drift0), {
       shareNow: get(p, "share_penciling_now"), sigma: get(p, "yield_dispersion"), premium: get(p, "risk_premium_small_builder"),
@@ -545,9 +545,16 @@ async function main(): Promise<void> {
   const zoningVal = JSON.parse(readFileSync("validation/zoning_validation.json", "utf8")) as { by_state: Record<string, { counties: { error: number }[] }> };
   const zoningBorrowErrors = Object.values(zoningVal.by_state).flatMap((st) => st.counties.map((e) => e.error)).filter((e) => Number.isFinite(e));
   const zoning = contexts.map((c, i) => {
+    if (values["place-county"] === c.geoid && overlayIds.includes("place_sf_only_share")) {
+      c.sfOnlyShareDraws = get(params, "place_sf_only_share");
+      return { geoid: c.geoid, basis: "refit overlay: the place's single-family-only share (pre-cutoff evidence)", share: roundTo3(range(c.sfOnlyShareDraws)) };
+    }
     if (siblingRows.length === 0) return { geoid: c.geoid, basis: "no sibling zoning data for this state — all single-family lots treated as restricted", share: null };
     const z = zoningShare(c.geoid, siblingRows, draws, (seed + 104729 * (i + 1)) >>> 0, zoningBorrowErrors);
     c.sfOnlyShareDraws = z.draws;
+    // City retrocasts (D-072): a refit overlay may give the place's single-family-only share (pre-cutoff evidence),
+    // used for the place's county, whose increment is scaled to the place.
+    if (values["place-county"] === c.geoid && overlayIds.includes("place_sf_only_share")) c.sfOnlyShareDraws = get(params, "place_sf_only_share");
     const r = range(z.draws);
     return { geoid: c.geoid, basis: z.basis, confidence: z.confidence, share: { p10: Number(r.p10.toFixed(3)), p50: Number(r.p50.toFixed(3)), p90: Number(r.p90.toFixed(3)) } };
   });
@@ -752,7 +759,11 @@ async function main(): Promise<void> {
     let structureOut: Record<string, unknown> | undefined;
     if (values["place-structure"]) {
       const sin = alignCounties(prows.map((r) => ({ geoid: pg, name: r.place_name, year: Number(r.year), units: (num(r.units_2) ?? 0) + (num(r.units_34) ?? 0) })), fit0);
-      const sb = runBase(sin.input, draws, params);
+      // Range width from other cities' 2–4 unit back-tests when the refit has them (place_2_4_range_errors.json).
+      const p24Path = REFIT ? `${REFIT}/place_2_4_range_errors.json` : undefined;
+      const p24 = p24Path && existsSync(p24Path) ? Float64Array.from((JSON.parse(readFileSync(p24Path, "utf8")) as { by_type: { place_2_4: { errors: number[] } } }).by_type.place_2_4.errors) : undefined;
+      if (asOf && !p24) throw new Error(`--place-structure as of a past date needs ${p24Path} (python -m pipeline.retrocast refit <case>)`);
+      const sb = runBase(sin.input, draws, params, p24 ? { rangeErrors: () => p24 } : {});
       const countyBase = Float64Array.from({ length: draws }, (_, d) => baseline.countyYearDraws![ci]!.reduce((t, y) => t + y[d]!, 0));
       const share2 = contexts[ci]!.shareMultiUnit;
       // Units in the new buildings, less the projects that would have happened anyway (already in the fitted baseline).
@@ -765,6 +776,7 @@ async function main(): Promise<void> {
       const withReform = Float64Array.from({ length: draws }, (_, d) => sb.stateTotalDraws[d]! + mmGross[d]! + parkingPlace[d]!);
       structureOut = {
         structure: "units in 2–4 unit buildings (BPS units_2 + units_34)",
+        baseline_range_basis: p24 ? "back-test errors of other cities' 2–4 unit series (refit)" : "county-type errors (no city back-test in this run)",
         note: "BPS counts units in new buildings only: units created inside or added onto existing structures are excluded (Census BPS definitions), and the missing-middle benchmark models new buildings too.",
         baseline_five_year_total: roundRange(sb.state.total),
         missing_middle_gross_units_added: { ...roundRange(range(mmGross)), note: "units in the new buildings, less those built anyway (already in the baseline); this enters the with-reform total" },
@@ -1003,6 +1015,7 @@ async function main(): Promise<void> {
   for (const t of TABLES) if (!missingHazardTables.includes(t) && (!asOf || existsSync(`${DATA}/${t}.parquet`))) runId.update(readFileSync(`${DATA}/${t}.parquet`));
   if (asOf) for (const t of ASOF_TABLES) if (existsSync(`${DATA}/${t}.parquet`)) runId.update(`${t}:`).update(readFileSync(`${DATA}/${t}.parquet`));
   if (existsSync(RANGE_ERRORS_PATH)) runId.update(readFileSync(RANGE_ERRORS_PATH)); // shapes the baseline ranges (E-036)
+  if (REFIT && existsSync(`${REFIT}/place_2_4_range_errors.json`)) runId.update(readFileSync(`${REFIT}/place_2_4_range_errors.json`));
   const id = runId.digest("hex").slice(0, 12);
 
   const out = {

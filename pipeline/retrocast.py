@@ -314,6 +314,45 @@ def refit(case_id: str) -> None:
                     "--write-range-errors", str(dest / "baseline_range_errors.json")],
                    cwd=ROOT, check=True)
     print(f"refit {case_id}: range errors from origins {origins} → {(dest / 'baseline_range_errors.json').relative_to(ROOT)}")
+    if (case.get("place") or {}).get("structure") == "2-4":
+        place_2_4_refit(case, data, origins, dest)
+
+
+PLACE_MIN_MEAN = 10  # cities whose 2–4 unit series averages at least this many units a year (comparable volatility)
+
+
+def place_2_4_refit(case: dict, data: Path, origins: list[int], dest: Path) -> None:
+    """City 2–4 unit range widths (D-072): back-test the 2–4 unit series of the other cities in the case's BPS region
+    (place files already downloaded up to the as-of year), every city with a full record that averages at least
+    PLACE_MIN_MEAN units a year, the case's own city left out; one pool of centred log errors."""
+    from adapters.national import census_bps_place as bp
+    last = json.loads((data / "asof_manifest.json").read_text())["last_year"]["permits_place_annual"]
+    raw = RAW_ROOT / f"bps_place_{case['id']}"
+    region = bp._region(case["place"]["geoid"][:2])
+    # 1990–1999 files too, so origins have full 15-year fit windows (all before the cutoff).
+    early, _ = _fetch(f"bps_place_{case['id']}", [(f"https://www2.census.gov/econ/bps/Place/{region[0]}%20Region/{region[1]}{y}a.txt", f"{region[1]}{y}a.txt") for y in range(1990, 2000)])
+    rows = [r for y in range(1990, last + 1) for r in bp._rows(raw / f"{region[1]}{y}a.txt")]
+    own = {r["state_fips"] + r["bps_id"] for r in rows if r["state_fips"] + r["fips_place"] == case["place"]["geoid"]}
+    df = (pl.DataFrame([{"geoid": r["state_fips"] + r["bps_id"], "state_fips": r["state_fips"], "county_name": r["place_name"], "year": r["year"],
+                         "units_total": r["units_2"] + r["units_34"]} for r in rows])
+          .group_by("geoid", "state_fips", "year").agg(pl.col("county_name").first(), pl.col("units_total").sum())
+          .filter(~pl.col("geoid").is_in(list(own))))
+    full = df.group_by("geoid").agg(n=pl.len(), m=pl.col("units_total").mean()).filter((pl.col("n") == last - 1990 + 1) & (pl.col("m") >= PLACE_MIN_MEAN))
+    df = df.filter(pl.col("geoid").is_in(full["geoid"].to_list()))
+    tmp = _mkdir(ROOT / "outputs/retrocasts" / case["id"] / "place_2_4_backtest_data")
+    df.write_parquet(tmp / "permits_county_annual.parquet", compression="snappy")
+    for t in ("acs5_housing", "county_land_area"):
+        shutil.copyfile(data / f"{t}.parquet", tmp / f"{t}.parquet")
+    out = dest / "place_2_4_range_errors.json"
+    subprocess.run(["node", "cli/baseline-backtest.ts", "--data-dir", str(tmp.relative_to(ROOT)), "--origins", ",".join(map(str, origins)),
+                    "--out", str(tmp / "backtest.json"), "--write-range-errors", str(out)], cwd=ROOT, check=True, capture_output=True)
+    j = json.loads(out.read_text())
+    errs = [e for v in j["by_type"].values() for e in v["errors"]]
+    errs.sort()
+    j = {"description": f"Centred log errors of five-year totals of units in 2–4 unit buildings, {full.height} cities of the BPS {region[0]} region (full 1990–{last} record, mean ≥ {PLACE_MIN_MEAN} a year, the case's city left out), origins {', '.join(map(str, origins))}; one pool for the city's 2–4 unit baseline (D-072).",
+         "cities": full.height, "by_type": {"place_2_4": {"errors": errs}}}
+    out.write_text(json.dumps(j) + "\n")
+    print(f"refit {case['id']}: city 2–4 range errors from {full.height} cities ({len(errs)} errors) → {out.relative_to(ROOT)}")
 
 
 def _mkdir(p: Path) -> Path:

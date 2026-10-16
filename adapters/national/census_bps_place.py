@@ -53,7 +53,8 @@ def _rows(path: Path) -> list[dict]:
     for rec in recs:
         if len(rec) < 30 or not rec[0].strip().isdigit():
             continue
-        row = {"year": int(rec[0]), "state_fips": rec[1].strip().zfill(2), "bps_id": rec[2].strip(), "place_name": rec[-25].strip(),
+        y = int(rec[0])  # 1990s files carry a survey date like "9499" (two-digit year + "99")
+        row = {"year": y if 1900 <= y <= 2100 else 1900 + y // 100, "state_fips": rec[1].strip().zfill(2), "bps_id": rec[2].strip(), "place_name": rec[-25].strip(),
                "fips_place": rec[fips_col].strip() if fips_col is not None else ""}
         row.update(zip(MEASURES, (int(x) for x in rec[-24:-12])))
         out.append(row)

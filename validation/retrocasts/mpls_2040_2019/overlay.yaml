@@ -1,0 +1,127 @@
+# Pre-reform refit for the Minneapolis 2040 retrocast (as of 2019-11-07; Paul, 2026-10-16): values replaced here are
+# sourced to evidence published before 2019-11-07 or widened and marked judgment where none exists. Post-cutoff
+# citations in production (Portland's 2021–24 results, Spokane, BAE 2024, 2020–21 parking studies, σ fitted on
+# California ADU permits from 2018) are not used. Several pre-cutoff items were read from search summaries only (noted).
+version: retrocast-refit-mpls_2040_2019
+parameters:
+  - id: mm_portland_rate_per_1000
+    label: Middle homes per 1,000 single-family-only lots per year at maturity (pre-2020 evidence, widened)
+    value: 4
+    distribution: { type: triangular, min: 1, mode: 4, max: 12 }
+    units: homes per 1,000 lots per year
+    source: >-
+      Portland Residential Infill Project, Johnson Economics economic analysis of the revised proposal (City of
+      Portland BPS memo to the Planning and Sustainability Commission, 2018-12-05): +24,333 new units over 20 years
+      (about 1,220 a year) across about 118,500 evaluated parcels, about 10 per 1,000 a year — a projection, not an
+      observed rate; the April 2018 proposal projected far fewer (+1,713 over 20 years). City of Vancouver monthly
+      memos (2019, search summaries only): about 13% of applications in RS zones chose a duplex in the first year.
+    citation: https://efiles.portlandoregon.gov/Record/12497101/File/Document ; https://vancouver.ca/files/cov/2019-07-09-permit-applications-in-rs-zones-june-2019.pdf
+    rationale: >-
+      No observed by-right 2–4 home rate on single-family lots existed before 2020. The maximum covers Portland's
+      revised-proposal projection, widened; the mode is a judgment well below it (projections of this kind run
+      optimistic, and the earlier proposal projected under 1 per 1,000); the minimum is a judgment.
+    evidence: judgment
+    last_reviewed: 2026-10-16
+  - id: mm_share_penciling_portland
+    label: Share of single-family-only lots where a middle-housing project pencils in the reference place (widened)
+    value: 0.05
+    distribution: { type: uniform, min: 0.01, max: 0.20 }
+    units: share of lots
+    source: No pre-2020 feasible-parcel share found (the Portland analysis reports residual land values, not shares); widened
+    citation: https://efiles.portlandoregon.gov/Record/12497101/File/Document
+    rationale: Production's anchor is tied to Portland's 2025 progress report, so it is replaced by a wide judgment range.
+    evidence: judgment
+    last_reviewed: 2026-10-16
+  - id: mm_ramp_years
+    label: Years for middle-housing production to reach its mature rate (pre-2020 evidence, widened)
+    value: 4
+    distribution: { type: uniform, min: 2, max: 7 }
+    units: years
+    source: >-
+      Portland ADUs after the 2010 fee waiver rose for about five to six years before levelling off near 600 a year in
+      2016–2018 (accessorydwellings.org, 2019-01-14); Vancouver's duplex share of RS applications was roughly flat in
+      the first year (search summaries only)
+    citation: https://accessorydwellings.org/2019/01/14/adu-permit-trends-in-portland-in-2017-and-2018/
+    rationale: Production's citation of Spokane (a later outcome) is dropped; the analogues are ADUs and applications, so widened.
+    evidence: judgment
+    last_reviewed: 2026-10-16
+  - id: mm_hard_cost_per_unit_portland
+    label: Hard construction cost per unit of a small middle-housing project, reference place (pre-2020 evidence)
+    value: 230000
+    distribution: { type: triangular, min: 146000, mode: 230000, max: 316000 }
+    units: USD per unit
+    source: >-
+      Johnson Economics prototypes for Portland (Nov 2018): $185–204 per sq ft; fourplex about $146,000 per unit
+      (788 sq ft units), duplex about $316,000 per unit (1,710 sq ft units); a triplex at the briefing's 1,166 sq ft
+      units and $185–204 per sq ft is about $215,000–238,000 per unit (mode)
+    citation: https://efiles.portlandoregon.gov/Record/12497101/File/Document ; https://efiles.portlandoregon.gov/Record/12524619/File/Document
+    rationale: Per-unit figures are divisions of the prototypes' totals; the range spans the duplex and fourplex prototypes.
+    evidence: derived
+    last_reviewed: 2026-10-16
+  - id: soft_cost_share
+    label: Soft costs as a share of construction cost (widened; no pre-2020 figure found)
+    value: 0.2
+    distribution: { type: uniform, min: 0.15, max: 0.30 }
+    units: share of hard cost
+    source: The Portland analysis lists soft costs as an input but gives no share; production's source (BAE 2024) postdates the cutoff
+    citation: https://efiles.portlandoregon.gov/Record/12497101/File/Document
+    rationale: Widened judgment range.
+    evidence: judgment
+    last_reviewed: 2026-10-16
+  - id: fees_per_unit_portland
+    label: Development fees per unit in the reference place (widened; no pre-2020 figure found)
+    value: 20000
+    distribution: { type: uniform, min: 10000, max: 35000 }
+    units: USD per unit
+    source: No pre-2020 per-unit fee figure found in the admissible sources; production's source (BAE 2024) postdates the cutoff
+    citation: judgment
+    rationale: Widened judgment range around production's span.
+    evidence: judgment
+    last_reviewed: 2026-10-16
+  - id: parking_share_dropped
+    label: Share of required parking developers drop when minimums are removed (pre-2020 evidence)
+    value: 0.45
+    distribution: { type: triangular, min: 0.20, mode: 0.45, max: 0.70 }
+    units: share of required spaces
+    source: >-
+      Los Angeles Adaptive Reuse buildings supplied about 0.6 spaces per unit against typical requirements of 1–2
+      (Manville, JAPA 79(1), 2013; figures from the RePEc listing summary); developers usually supplied less than the
+      city would have required (Manville and Shoup, UCTC policy brief 2010); minimums bind in New York (McDonnell,
+      Madar and Been, Housing Policy Debate 21(1), 2011)
+    citation: https://ideas.repec.org/a/taf/rjpaxx/v79y2013i1p49-66.html ; https://escholarship.org/uc/item/3zz8k4k4 ; https://ideas.repec.org/a/taf/houspd/v21y2011i1p45-68.html
+    rationale: Production cites 2020–21 studies (post-cutoff); the pre-2020 evidence implies a larger drop, ranged widely.
+    evidence: derived
+    last_reviewed: 2026-10-16
+  - id: parking_cost_per_space
+    label: Cost per parking space for small projects (pre-2020 evidence)
+    value: 10000
+    distribution: { type: triangular, min: 4000, mode: 10000, max: 20000 }
+    units: USD per space
+    source: Johnson Economics (Nov 2018) $20,000 per structured space; about $4,000 per surface space (Shoup, as quoted in secondary sources — search summary only)
+    citation: https://efiles.portlandoregon.gov/Record/12497101/File/Document
+    rationale: Small 2–3 home projects mostly use surface spaces; structured cost as the upper bound.
+    evidence: derived
+    last_reviewed: 2026-10-16
+  - id: yield_dispersion
+    label: How much project returns vary within a county (σ) — pre-calibration judgment, widened (median about 0.8)
+    value: 0.35
+    distribution: { type: triangular, min: 0.25, mode: 0.35, max: 2.0 }
+    units: standard deviation of log(yield on cost)
+    source: No pre-2019 estimate; the model's original judgment (before calibration on California ADU permits from 2018) as the mode, widened
+    citation: assumptions/scenarios.yaml at commit 2ec036e (2026-10-14)
+    rationale: Same reset as the California 2017 case; the upper bound 2.0 is production's, itself chosen after later California data were seen.
+    evidence: judgment
+    last_reviewed: 2026-10-16
+  - id: place_sf_only_share
+    label: Minneapolis single-family lots in districts allowing one home only (R1, R1A) before the reform (secondary pre-2020 sources, widened)
+    value: 0.75
+    distribution: { type: triangular, min: 0.50, mode: 0.75, max: 0.95 }
+    units: share of single-family lots
+    source: >-
+      "60 percent of the land in Minneapolis is zoned for single-family homes" (Thomson Reuters Foundation,
+      2019-04-09); the plan changes allowed residential uses on "roughly half the city's land" (Brookings, 2018-12-12);
+      pre-reform zoning already allowed two-family homes in R2 and above. No pre-cutoff primary figure was found.
+    citation: https://netnewsledger.com/?p=97614 ; https://www.brookings.edu/articles/minneapolis-2040-the-most-wonderful-plan-of-the-year/
+    rationale: "Secondary, loosely defined figures; the share of single-family lots in R1 and R1A is a widened judgment consistent with them."
+    evidence: judgment
+    last_reviewed: 2026-10-16

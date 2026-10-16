@@ -248,3 +248,11 @@ def test_extract_city_2_4_quantity():
     assert R.extract(run, {"geography": "place", "measure": "with_reform_2_4"})["p50"] == 7
     with pytest.raises(SystemExit):
         R.extract({"place": {"baseline": {}, "scenarios": {}}}, {"geography": "place", "measure": "with_reform_2_4"})
+
+
+def test_1990s_bps_place_survey_dates(tmp_path):
+    f = tmp_path / "mw1994a.txt"
+    nums = ",".join(["1", "2", "100", "0", "0", "0", "0", "0", "0", "0", "0", "0"] * 2)
+    f.write_text("Survey,State\nDate,Code\n\n" + f"9499,17,001000,095,9999,9999,2,3,12,12,Abingdon,{nums}\n")
+    r = bpsp._rows(f)[0]
+    assert (r["year"], r["state_fips"], r["bps_id"], r["place_name"], r["units_1"]) == (1994, "17", "001000", "Abingdon", 2)
