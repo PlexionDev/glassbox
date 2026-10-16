@@ -4,15 +4,31 @@
  "total": 3,
  "states": {
   "33": {
-   "status": "match",
+   "status": "accepted (E-023)",
+   "changed": {},
    "seconds": 1.4
   },
   "42": {
-   "status": "match",
+   "status": "accepted (E-023)",
+   "changed": {
+    "constraint_value gap": [
+     42,
+     45
+    ],
+    "constraint_demand": [
+     3,
+     1
+    ],
+    "constraint_zoning": [
+     13,
+     12
+    ]
+   },
    "seconds": 3.4
   },
   "44": {
-   "status": "match",
+   "status": "accepted (E-023)",
+   "changed": {},
    "seconds": 1
   }
  }

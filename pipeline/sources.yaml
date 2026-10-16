@@ -164,8 +164,7 @@ sources:
       Monthly values averaged to calendar years per series; years with fewer
       than 12 months flagged `partial_year`. The keyless API v1 (≤ 10 years per
       request, 25 requests a day) is used because bls.gov's flat files reject
-      generic automated clients; an optional contact email can be added to the
-      User-Agent via GLASSBOX_CONTACT_EMAIL.
+      generic automated clients; the User-Agent identifies the project only (no contact email).
     limitations: >-
       Input prices only (materials, energy, services) — excludes labor and
       builder margins; use for changes over time, not cost levels. Series

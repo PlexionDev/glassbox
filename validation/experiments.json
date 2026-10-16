@@ -643,7 +643,26 @@
    "expected": "PA value-gap counties rise a few; Allegheny and York median gaps rise by a few thousand dollars; ranges widen upward",
    "rule": "pending Paul's decision (D-061); if approved, keep if the label-vs-permit validation (zoning-bound above value-gap counties in PA; locked-set direction) does not get worse",
    "registered": "2026-10-16",
-   "decision": "pending"
+   "decision": "keep",
+   "before": {
+    "range": "0.80 / 0.88 / 0.92",
+    "PA_labels": "value gap 42, zoning 13, demand 3",
+    "Allegheny_gap_p50": 1195,
+    "York_gap_p50": 13714,
+    "PA_zoning_vs_value_gap_permits_per_1000": "3.83 vs 2.44",
+    "spearman": -0.301
+   },
+   "after": {
+    "range": "0.74 / 0.88 / 0.92",
+    "PA_labels": "value gap 44, zoning 12, demand 2",
+    "Allegheny_gap": "p50 +10,365 (p10 -18,278, p90 +50,161)",
+    "York_gap_p50": 21077,
+    "PA_zoning_vs_value_gap_permits_per_1000": "3.83 vs 2.44",
+    "spearman": -0.301,
+    "NH": "unchanged"
+   },
+   "note": "Approved by Paul (2026-10-16); label-vs-permit validation unchanged (rule met).",
+   "closed": "2026-10-16"
   },
   {
    "id": "E-024",

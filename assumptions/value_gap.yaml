@@ -186,11 +186,11 @@ parameters:
   - id: vg_bps_share_of_structure_price
     label: "Census permit valuation as a share of a builder's price for the home excluding the lot"
     value: 0.88
-    distribution: { type: triangular, min: 0.80, mode: 0.88, max: 0.92 }
+    distribution: { type: triangular, min: 0.74, mode: 0.88, max: 0.92 }
     units: ratio
     source: "U.S. Census Bureau, Characteristics of New Housing 2015 (C25 annual, archived on www2.census.gov) and Building Permits Survey; Glassbox calculation"
     citation: >-
-      2015, the one year with every Census table: permit valuation per sq ft was 88% of the sale price per sq ft excluding the improved lot (0.88–0.90 in the Midwest, South and West; 0.63 in the Northeast, whose new-home sales are a thin high-end sample); 74% of the contract price for contractor-built homes on the owner's lot.
+      2015, the one year with every Census table: permit valuation per sq ft was 88% of the sale price per sq ft excluding the improved lot (0.88–0.90 in the Midwest, South and West; 0.63 in the Northeast, whose new-home sales are a thin high-end sample); 74% of the contract price for contractor-built homes on the owner's lot. Lower bound widened to 0.74 (E-023, Paul, 2026-10-16): in Pennsylvania, permit valuations are 51–76% (Allegheny) and 40–61% (York) of Survey of Construction Northeast contract prices per sq ft (2024–25), and a builder's elicited costs agree; steady building in both counties rules out the lowest ratios (validation/cost_floor_check.json, D-061).
     rationale: >-
       The builder's price already covers soft costs, financing, overhead and profit, so the floor grosses the valuation up by this share instead of stacking separate soft-cost and profit lines (which counted them twice and put steadily building counties ~15–20% too high).
     evidence: derived

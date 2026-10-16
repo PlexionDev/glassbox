@@ -5,9 +5,8 @@ Why:    Every source is fetched from its authoritative URL (Rules Gate R7);
         checksums let anyone confirm they got the same bytes (provenance).
 Method: identifies itself, waits >= 1 s between requests to the same host,
         retries 429/5xx with back-off. Standard library only; no API keys.
-        If GLASSBOX_CONTACT_EMAIL is set (e.g. in a local .env), it is added to
-        the User-Agent, as some publishers ask; it is optional and never
-        hard-coded. POST with a JSON body is supported for keyless APIs.
+        The User-Agent identifies the project only — never a person or an email
+        address (Paul, 2026-10-16). POST with a JSON body is supported for keyless APIs.
 """
 
 from __future__ import annotations
@@ -27,8 +26,8 @@ USER_AGENT = "Glassbox-pipeline/0.1 (open-source housing policy model; +https://
 
 
 def user_agent() -> str:
-    contact = os.environ.get("GLASSBOX_CONTACT_EMAIL", "").strip()
-    return f"{USER_AGENT[:-1]}; {contact})" if contact else USER_AGENT
+    """Project identification only; no personal contact details, from any setting."""
+    return USER_AGENT
 
 
 MIN_INTERVAL_S = 1.0

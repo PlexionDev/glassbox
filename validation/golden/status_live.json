@@ -4,32 +4,70 @@
  "total": 7,
  "states": {
   "12": {
-   "status": "match",
+   "status": "accepted (E-023)",
+   "changed": {},
    "seconds": 4.7
   },
   "33": {
-   "status": "match",
+   "status": "accepted (E-023)",
+   "changed": {},
    "seconds": 2.3
   },
   "39": {
-   "status": "match",
-   "seconds": 5
+   "status": "accepted (E-023)",
+   "changed": {},
+   "seconds": 5.2
   },
   "42": {
-   "status": "match",
-   "seconds": 4.4
+   "status": "accepted (E-023)",
+   "changed": {
+    "constraint_value gap": [
+     42,
+     45
+    ],
+    "constraint_demand": [
+     3,
+     1
+    ],
+    "constraint_zoning": [
+     13,
+     12
+    ]
+   },
+   "seconds": 4.5
   },
   "48": {
-   "status": "match",
+   "status": "accepted (E-023)",
+   "changed": {
+    "constraint_value gap": [
+     156,
+     157
+    ],
+    "constraint_none dominant": [
+     53,
+     52
+    ]
+   },
    "seconds": 11
   },
   "53": {
-   "status": "match",
+   "status": "accepted (E-023)",
+   "changed": {},
    "seconds": 3.4
   },
   "06": {
-   "status": "match",
-   "seconds": 4.4
+   "status": "accepted (E-023)",
+   "changed": {
+    "constraint_value gap": [
+     7,
+     8
+    ],
+    "constraint_demand": [
+     1,
+     0
+    ]
+   },
+   "seconds": 4.3
   }
  }
 }

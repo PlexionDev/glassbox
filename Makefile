@@ -17,7 +17,6 @@
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
-export GLASSBOX_CONTACT_EMAIL
 
 # Fixture mode by default: setup and tests reproduce in minutes; `make data-live` for live data.
 FIXTURES ?= 1

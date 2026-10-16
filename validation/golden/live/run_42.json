@@ -3,8 +3,8 @@
  "mode": "live",
  "draws": 300,
  "sensitivity_draws": 60,
- "sha256": "19bdf344f40172826902a3f1814067a9001e70a7fe67c7e36ef3c4d333b0c3cf",
- "experiment": "E-025",
+ "sha256": "7aadfeb6347a4843a7e86ba774f17957ab1a9b3a4f22e61727989017c893013b",
+ "experiment": "E-023",
  "summary": {
   "baseline_p50": 135255,
   "baseline_p10": 121503,
@@ -17,9 +17,9 @@
   "fee_companion_documented_fees_five_year_p50": 1970,
   "net_homes_p50": 163329,
   "constraint_seasonal / second-home market": 9,
-  "constraint_value gap": 42,
-  "constraint_demand": 3,
-  "constraint_zoning": 13,
+  "constraint_value gap": 45,
+  "constraint_demand": 1,
+  "constraint_zoning": 12,
   "constraint_none dominant": 0,
   "demographic_counties": 67,
   "napkin_ok": "true"

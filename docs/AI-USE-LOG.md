@@ -95,3 +95,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-16 | Claude Code / Claude Opus 5.5 | E-029–E-032 pre-registered (absorption target; unemployment in demand, cost floor and recession stress) | Text only |
 | 2026-10-16 | Claude Code / Claude Opus 5.5 | E-029–E-031 run (pipeline/demand_validation.py, pipeline/cost_labour_validation.py) and closed; D-066 | Hide-one-state with state-clustered SE; locked demand counties held out |
 | 2026-10-16 | Claude Code / Claude Opus 5.5 | E-029–E-031 closed in the experiment log | Text only |
+| 2026-10-16 | Claude Code / Claude Opus 5.5 | Contact email removed from the downloader, .env.example, Makefile and sources notes (D-067); E-023 applied (value_gap.yaml) and closed; golden accepted | Repo and scratch scanned for addresses; BLS API and LAUS downloads verified with the project-only header; PA/NH runs and label check |
