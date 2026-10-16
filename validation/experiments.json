@@ -772,6 +772,62 @@
    },
    "decision": "keep",
    "note": "Targets met: full PA build 31 s cold (< 2 min); slider recompute 51 ms (< 300 ms; stretch < 100 ms met). Not built, because the targets are met without them: vectorizing scenario loops (a scenario now costs 30–200 ms at live draws), worker-process parallelism for the cold build (would cut ~20 s of sensitivity to ~6 s), and Morris screening (tornados now cover only the 11–27 parameters each scenario reads; variance shares are a correlation over draws already computed)."
+  },
+  {
+   "id": "E-029",
+   "date": "2026-10-16",
+   "stage": "A4 demand",
+   "title": "Observable absorption target for the demand layer",
+   "hypothesis": "The demand layer's absorption share has no observed truth; the share of added homes that became occupied between ACS 2017–21 and 2020–24 (Δ occupied ÷ Δ housing units, counties that added ≥ 1% and ≥ 200 homes) is an observable stand-in, noisy because the 5-year windows overlap",
+   "role": "tuning",
+   "change": "pipeline/demand_validation.py: target, locked counties held out (crossval family demand), baseline = the current form (excess available vacancy + job decline 2016–21) fitted by least squares; hide-one-state mean absolute error",
+   "decisions": "D-048",
+   "expected": "absorption mostly between 0.6 and 1.1; baseline explains little (noisy target); report its error as the yardstick for E-030",
+   "rule": "set-up only (no model change); E-030 is judged against this baseline",
+   "registered": "2026-10-16",
+   "decision": "pending"
+  },
+  {
+   "id": "E-030",
+   "date": "2026-10-16",
+   "stage": "A4 demand",
+   "title": "Unemployment inputs (BLS LAUS) in the demand layer, beyond job growth",
+   "hypothesis": "Local labour-market slack bears on how fast added homes fill, beyond job growth: high or rising unemployment and shrinking labour force mean slower absorption",
+   "role": "tuning",
+   "change": "each candidate added alone to the E-029 baseline: unemployment rate 2021; change in unemployment rate 2016–21; labour-force growth 2016–21; labour-force participation 2021 (labour force ÷ population 16+); change in participation 2016–21",
+   "decisions": "D-048",
+   "expected": "small gains at most; the sign should be negative for unemployment and its rise, positive for labour-force growth and participation",
+   "rule": "keep the best candidate only if its hide-one-state mean absolute error beats the baseline by more than one paired SE with the expected sign (one-SE rule); otherwise keep job growth alone and record unemployment as tested and not kept",
+   "registered": "2026-10-16",
+   "decision": "pending"
+  },
+  {
+   "id": "E-031",
+   "date": "2026-10-16",
+   "stage": "A3 cost floor",
+   "title": "Construction-labour tightness (unemployment) in the cost floor",
+   "hypothesis": "Where local unemployment is low or falling, trades are scarce and construction costs rise faster; permit valuation per new home should grow faster there than the national construction-cost index",
+   "role": "tuning",
+   "change": "candidate: county log growth of permit valuation per new single-family home 2019→2024 regressed on the 2019–24 change and 2019 level of the unemployment rate, against a state-effects-only baseline",
+   "decisions": "D-061",
+   "expected": "a weak negative relation at most (valuations are declared, noisy)",
+   "rule": "add a labour-tightness term to the cost floor only if it beats the baseline in hide-one-state mean absolute error by more than one paired SE with the expected sign; otherwise record as tested and not kept",
+   "registered": "2026-10-16",
+   "decision": "pending"
+  },
+  {
+   "id": "E-032",
+   "date": "2026-10-16",
+   "stage": "B stress tests",
+   "title": "Unemployment in the recession stress scenarios",
+   "hypothesis": "A recession moves unemployment, rates and prices together; the stress scenarios should move them jointly rather than one at a time",
+   "role": "tuning",
+   "change": "Stage B recession scenario: unemployment +3 points, 10-year Treasury −1 point, home values −10%, construction costs −5% over two years, applied through the demand layer (E-030 if kept, else job growth) and the cost floor",
+   "decisions": "D-064",
+   "expected": "baseline and scenario results fall; directions as stated; magnitudes plausible against 2008–2011",
+   "rule": "built with Stage B; passes if every output moves in the expected direction and stays inside historical bounds",
+   "registered": "2026-10-16",
+   "decision": "pending"
   }
  ]
 }
