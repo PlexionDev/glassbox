@@ -890,7 +890,20 @@
    "expected": "absorption centred near 1 within states; baseline signs as the model assumes (more vacancy, more job decline → lower absorption); unemployment, if it helps, with a negative sign",
    "rule": "keep the best candidate only if it beats the baseline by more than one state-clustered SE with the expected sign AND the baseline's own signs match the model (otherwise the target is still not trustworthy and nothing is kept)",
    "registered": "2026-10-16",
-   "decision": "pending"
+   "decision": "keep",
+   "before": {},
+   "after": {
+    "counties_tuning": 1506,
+    "states": 48,
+    "target_median": 0.708,
+    "baseline_slopes_within_state": "vacancy -1.40, job decline -7.34 (signs match the model)",
+    "baseline_vs_no_input_mae": "0.498 vs 0.521",
+    "unemployment_rate_2010": "slope -2.49 (expected), improvement -0.0024 ± 0.0022",
+    "unemployment_change_2005_10": "slope +4.61 (opposite), +0.0058 ± 0.0022",
+    "labour_force_growth_2005_10": "slope +7.14 (expected), +0.0062 ± 0.0034 — beats baseline by one SE"
+   },
+   "note": "Target trustworthy this time (baseline signs match the model). Labour-force growth (BLS LAUS) is the one unemployment-data input that passes the one-SE rule with the expected sign; the unemployment rate itself adds nothing within states. Adopted in the demand layer via E-038. Job-decline slope (-7.3 per unit) sits inside the model's 5–15 range.",
+   "closed": "2026-10-16"
   },
   {
    "id": "E-034",
@@ -970,6 +983,20 @@
    "decisions": "D-051",
    "expected": "point estimate unchanged (0.57); bootstrap 90th percentile above 1.2",
    "rule": "widen yield_dispersion's maximum to the new bootstrap 90th percentile if it rises (honesty: never narrow); point estimate and mode unchanged unless the fit moves; re-run every dependent check (golden, transfer, cost check)",
+   "registered": "2026-10-16",
+   "decision": "pending"
+  },
+  {
+   "id": "E-038",
+   "date": "2026-10-16",
+   "stage": "A4 demand",
+   "title": "Labour-force decline in the demand layer (from E-033)",
+   "hypothesis": "Within states, counties whose labour force grew filled added homes faster (slope +7.1 absorption per unit of annual labour-force growth, 2005–10 → 2010–20); a shrinking labour force should cut absorption the way job decline does",
+   "role": "tuning",
+   "change": "absorption = 1 − λ·excess vacancy − μ·job decline − κ·labour-force decline (decline only, like jobs), clamped; labour-force growth 2019–2024 from BLS LAUS; κ uniform 3–11 per share per year (E-033 slope 7.1 ± about half), new parameter demand_labour_force_decline_response",
+   "decisions": "D-066",
+   "expected": "small effect: only counties with shrinking labour forces absorb less; statewide scenario increments fall a few percent at most",
+   "rule": "keep if golden changes are confined to scenario increments (not the baseline) and the direction is as stated; re-run the demand test (E-033) is not needed since the form follows it",
    "registered": "2026-10-16",
    "decision": "pending"
   }

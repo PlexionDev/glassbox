@@ -1,0 +1,53 @@
+{
+ "description": "Demand layer: absorption on the 2010 and 2020 censuses, with unemployment retested (E-033; D-048, D-066).",
+ "counties_tuning": 1506,
+ "counties_locked": 386,
+ "states": 48,
+ "target": {
+  "median": 0.708,
+  "p10": -0.5,
+  "p90": 1.398
+ },
+ "baseline": {
+  "features": [
+   "vacancy",
+   "job_decline"
+  ],
+  "slopes_within_state": [
+   -1.398,
+   -7.335
+  ],
+  "signs_match_model": true,
+  "hide_one_state_mae": 0.4977,
+  "no_input_mae": 0.5205
+ },
+ "candidates": {
+  "unemployment_rate_2010": {
+   "slope_within_state": -2.494,
+   "expected_sign": -1,
+   "sign_as_expected": true,
+   "hide_one_state_mae": 0.4966,
+   "mean_improvement_state_weighted": -0.0024,
+   "se_state_clustered": 0.0022,
+   "beats_baseline_by_one_se": false
+  },
+  "unemployment_change_2005_10": {
+   "slope_within_state": 4.609,
+   "expected_sign": -1,
+   "sign_as_expected": false,
+   "hide_one_state_mae": 0.4959,
+   "mean_improvement_state_weighted": 0.0058,
+   "se_state_clustered": 0.0022,
+   "beats_baseline_by_one_se": false
+  },
+  "labour_force_growth_2005_10": {
+   "slope_within_state": 7.139,
+   "expected_sign": 1,
+   "sign_as_expected": true,
+   "hide_one_state_mae": 0.4916,
+   "mean_improvement_state_weighted": 0.0062,
+   "se_state_clustered": 0.0034,
+   "beats_baseline_by_one_se": true
+  }
+ }
+}
