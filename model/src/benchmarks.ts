@@ -216,6 +216,14 @@ export function runAduBenchmark(args: {
    * values and costs (their `permits` are ignored): A_type = rate × Σ homes / Σ (P_pencil × homes × value factor).
    */
   priorRate?: Record<string, Float64Array>;
+  /**
+   * ADU other-types variant (D-076, E-053): the same mechanics for one other ADU type (garage conversion, interior
+   * conversion or junior ADU, attached addition), per draw: its size, its cost per sq ft and rent relative to the
+   * detached benchmark, the share of single-family lots where it is possible, and its share of the calibration
+   * places' ADU permits (the level is fitted on that share of the permits). Types that need yard room use the lot-room
+   * adjustment; conversions do not.
+   */
+  variant?: { name: string; sqft: Float64Array; costRatio: Float64Array; rentRatio: Float64Array; lotShare: Float64Array; permitShare: Float64Array; needsYardRoom: boolean };
 }): ScenarioResult & { currentLawAlone?: Range; uptakeLevels: Record<string, Range>; grossStateYearDraws: Float64Array[]; grossBeforeAbsorptionStateYearDraws: Float64Array[] } {
   const { counties, reference, treasury10y, years, draws: D, params, currentLaw: law } = args;
   const proto = aduPrototype(args.minSqft);
@@ -230,10 +238,12 @@ export function runAduBenchmark(args: {
   const sigma = get(params, "yield_dispersion");
 
   const calPremium = args.calibrationCredit?.riskPremium ?? premium, calSpread = args.calibrationCredit?.constructionSpread ?? cSpread;
+  const v = args.variant;
+  const protoFor = (d: number) => (v ? aduPrototype(v.sqft[d]!) : proto);
   const pencil = (d: number, rent: number, scaler: number, parkingCost = 0, insurance = 0, rate10y = treasury10y, prem = premium, spread = cSpread) =>
     proForma(
-      parkingCost > 0 ? { ...proto, parkingSpaces: 1 } : proto,
-      { rentPerUnitMonthly: rent * rentRatio[d]!, hardCostPerSqft: costRef[d]! * scaler, landCostPerProject: 0 },
+      parkingCost > 0 ? { ...protoFor(d), parkingSpaces: 1 } : protoFor(d),
+      { rentPerUnitMonthly: rent * rentRatio[d]! * (v ? v.rentRatio[d]! : 1), hardCostPerSqft: costRef[d]! * scaler * (v ? v.costRatio[d]! : 1), landCostPerProject: 0 },
       // Survey costs are all-in (design, permits, construction), so no separate soft costs or fees.
       { softCostShare: 0, feesPerUnit: 0, costPerParkingSpace: parkingCost, opexAndVacancyShare: opex[d]!, extraInsurancePerUnit: insurance },
       { treasury10y: rate10y, riskPremium: prem[d]!, constructionRate: rate10y + spread[d]!, constructionMonths: months[d]!, yieldDispersion: sigma[d]! },
@@ -272,8 +282,8 @@ export function runAduBenchmark(args: {
     const num: Record<string, number> = {}, den: Record<string, number> = {};
     for (const o of args.calibration) {
       const k = typeOfCal(o);
-      num[k] = (num[k] ?? 0) + (args.priorRate ? args.priorRate[k]![d]! * o.sfDetached : o.permits);
-      den[k] = (den[k] ?? 0) + pencil(d, o.medianGrossRent, o.costScaler, 0, 0, o.treasury10y, calPremium, calSpread) * o.sfDetached * valueFactor(o.medianValue, d, calRef[k]!);
+      num[k] = (num[k] ?? 0) + (args.priorRate ? args.priorRate[k]![d]! * o.sfDetached : o.permits) * (v ? v.permitShare[d]! : 1);
+      den[k] = (den[k] ?? 0) + pencil(d, o.medianGrossRent, o.costScaler, 0, 0, o.treasury10y, calPremium, calSpread) * o.sfDetached * valueFactor(o.medianValue, d, calRef[k]!) * (v ? v.lotShare[d]! : 1); // a type's level is per lot where it is possible
     }
     const allNum = Object.values(num).reduce((a, b) => a + b, 0), allDen = Object.values(den).reduce((a, b) => a + b, 0);
     pooled[d] = allDen > 0 ? allNum / allDen : 0;
@@ -313,14 +323,14 @@ export function runAduBenchmark(args: {
       }
       const inc = adoptionIncrement(
         {
-          eligibleLots: lotsWithRoom(c, reference, d),
+          eligibleLots: (v && !v.needsYardRoom ? c.eligibleLotsDraws?.[d] ?? c.sfDetached : lotsWithRoom(c, reference, d)) * (v ? v.lotShare[d]! : 1),
           pPencil: pencil(d, c.medianGrossRent, scalerOf(c, d), 0, insOf(c, d)),
           matureAnnualUptake: uptake,
           rampYears: rampY[d]!,
           demandAbsorption: c.absorptionDraws?.[d] ?? 1,
           capacityLimiter: 1,
           substitutionShare: subst[d]!,
-          netNewUnits: proto.netNewUnits,
+          netNewUnits: protoFor(d).netNewUnits,
         },
         years.length,
       );
@@ -336,10 +346,10 @@ export function runAduBenchmark(args: {
   });
   const notes = capped ? [`uptake capped at 100% in ${capped} county-draws`] : [];
   const uptakeLevels = Object.fromEntries(TYPES.map((t) => [t, range(levels[t]!)]));
-  if (!law) return { ...summarize("adu_benchmark", years, counties, countyYear, D, notes), uptakeLevels, grossStateYearDraws: grossStateYear, grossBeforeAbsorptionStateYearDraws: grossNoAbsStateYear };
+  if (!law) return { ...summarize(v?.name ?? "adu_benchmark", years, counties, countyYear, D, notes), uptakeLevels, grossStateYearDraws: grossStateYear, grossBeforeAbsorptionStateYearDraws: grossNoAbsStateYear };
   const alone = range(lawAlone);
   notes.push(`${law.label}: increment over current law only; current law alone ≈ ${Math.round(alone.p50).toLocaleString("en-US")} ADUs over five years (not added to the baseline)`);
-  return { ...summarize("adu_benchmark", years, counties, countyYear, D, notes), currentLawAlone: alone, uptakeLevels, grossStateYearDraws: grossStateYear, grossBeforeAbsorptionStateYearDraws: grossNoAbsStateYear };
+  return { ...summarize(v?.name ?? "adu_benchmark", years, counties, countyYear, D, notes), currentLawAlone: alone, uptakeLevels, grossStateYearDraws: grossStateYear, grossBeforeAbsorptionStateYearDraws: grossNoAbsStateYear };
 }
 
 /**

@@ -357,8 +357,8 @@ def extract(run: dict, forecast: dict) -> dict:
             raise SystemExit(f"scoring years {forecast['years']}: state geography only, and the run must use --score-years for them")
         if measure == "baseline":
             return sy["baseline"]
-        if measure in ("adu_gross", "adu_gross_before_absorption") and scen != "adu_benchmark":
-            raise SystemExit(f"{measure} is defined for adu_benchmark only")
+        if (measure == "adu_gross" and scen not in ("adu_benchmark", "adu_all_types")) or (measure == "adu_gross_before_absorption" and scen != "adu_benchmark"):
+            raise SystemExit(f"{measure} is not defined for {scen}")
         key = {"increment": "increment_net", "adu_gross": "adu_permits_gross", "adu_gross_before_absorption": "adu_permits_gross_before_absorption"}.get(measure)
         if key is None or scen not in sy["scenarios"]:
             raise SystemExit(f"scoring years: measure {measure!r} / scenario {scen!r} not available (baseline, increment, adu_gross, adu_gross_before_absorption)")

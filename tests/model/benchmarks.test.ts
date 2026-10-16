@@ -252,3 +252,19 @@ test("ADU gross permits (D-072): net increment ÷ (1 − substitution) draw by d
     assert.ok(before >= gross - 1e-9); // absorption ≤ 1
   }
 });
+
+test("ADU other-types variant (E-053): fitted on its permit share and lot share, it reproduces that share of the calibration rate", () => {
+  const like = county({ medianGrossRent: 2000, densityClass: "suburban" });
+  const one = (x: number) => new Float64Array(D).fill(x);
+  const base = adu([like]).state.total.p50;
+  const share = 0.3, lots = 0.5;
+  const r = runAduBenchmark({ counties: [like], reference: ref, treasury10y: 0.043, years, draws: D, params, minSqft: 600, calibration,
+    variant: { name: "test_type", sqft: one(600), costRatio: one(1), rentRatio: one(1), lotShare: one(lots), permitShare: one(share), needsYardRoom: true } });
+  assert.equal(r.scenario, "test_type");
+  // Same economics: level = share ÷ lots × the benchmark's, applied to lots × the lots ⇒ share × the benchmark (less depletion).
+  assert.ok(Math.abs(r.state.total.p50 / base - share) < 0.02 * share + 1e-9, `${r.state.total.p50} vs ${share * base}`);
+  // Different economics (smaller, cheaper, no yard room needed) still run and are calibrated the same way.
+  const cheap = runAduBenchmark({ counties: [like], reference: ref, treasury10y: 0.043, years, draws: D, params, minSqft: 600, calibration,
+    variant: { name: "cheap", sqft: one(450), costRatio: one(0.6), rentRatio: one(0.9), lotShare: one(lots), permitShare: one(share), needsYardRoom: false } });
+  assert.ok(cheap.state.total.p50 > 0);
+});

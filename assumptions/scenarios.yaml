@@ -716,3 +716,199 @@ parameters:
       Small towns vary most: where a municipal authority charges full tapping fees totals reach $15,000; elsewhere a few thousand. Few complete rows, so the range is wide.
     evidence: derived
     last_reviewed: 2026-10-15
+
+  - id: adu_types_share_garage
+    label: Share of California ADU permits that are garage conversions (calibrates the garage conversion level)
+    value: 0.23
+    distribution: { type: triangular, min: 0.12, mode: 0.23, max: 0.39 }
+    units: share of all ADU permits
+    source: >-
+      Garage or other building conversions were 23% of new California ADUs statewide (owner survey, Figure 4, n = 724); 39% in Los Angeles County, 11–14% in other regions
+    citation: >-
+      Chapple, Ganetsos and Lopez, Implementing the Backyard Revolution: Perspectives of California's ADU Owners, UC Berkeley Center for Community Innovation, April 2021 (Figure 4)
+    rationale: >-
+      The variant's garage conversion level is fitted on this share of California's all-type ADU permits (HCD); the regional spread sets the range (Los Angeles high, other regions low).
+    evidence: derived
+    last_reviewed: 2026-10-16
+
+  - id: adu_types_share_interior
+    label: Share of California ADU permits that are interior conversion or junior ADUs (calibrates the interior conversion or junior ADU level)
+    value: 0.09
+    distribution: { type: triangular, min: 0.05, mode: 0.09, max: 0.15 }
+    units: share of all ADU permits
+    source: >-
+      Basement, attic or internal-room conversions were 9% of new California ADUs statewide (Figure 4); junior ADUs are not separated in the survey and fall in this group
+    citation: >-
+      Chapple, Ganetsos and Lopez, Implementing the Backyard Revolution: Perspectives of California's ADU Owners, UC Berkeley Center for Community Innovation, April 2021 (Figure 4)
+    rationale: >-
+      The variant's interior conversion or junior ADU level is fitted on this share of California's all-type ADU permits (HCD); survey sample is owner-occupied lots, not a census of permits, so the range is widened by judgment.
+    evidence: derived
+    last_reviewed: 2026-10-16
+
+  - id: adu_types_share_attached
+    label: Share of California ADU permits that are attached additions (calibrates the attached addition level)
+    value: 0.13
+    distribution: { type: triangular, min: 0.07, mode: 0.13, max: 0.20 }
+    units: share of all ADU permits
+    source: >-
+      Attached additions were 13% of new California ADUs statewide (Figure 4)
+    citation: >-
+      Chapple, Ganetsos and Lopez, Implementing the Backyard Revolution: Perspectives of California's ADU Owners, UC Berkeley Center for Community Innovation, April 2021 (Figure 4)
+    rationale: >-
+      The variant's attached addition level is fitted on this share of California's all-type ADU permits (HCD); survey sample, widened by judgment.
+    evidence: derived
+    last_reviewed: 2026-10-16
+
+  - id: adu_types_cost_ratio_garage
+    label: Cost per square foot of a garage conversion relative to a detached ADU
+    value: 0.63
+    distribution: { type: triangular, min: 0.45, mode: 0.63, max: 0.85 }
+    units: ratio to adu_all_in_cost_per_sqft_ca
+    source: >-
+      California statewide owner survey, 2020-era owner-reported costs: median $189 per sq ft for garage ADUs vs $300 for detached new construction (Table 2); the garage group also holds additions to or above garages
+    citation: >-
+      Chapple, Ganetsos and Lopez, Implementing the Backyard Revolution: Perspectives of California's ADU Owners, UC Berkeley Center for Community Innovation, April 2021 (Table 2)
+    rationale: >-
+      Owner-reported medians, one survey: widened.
+    evidence: derived
+    last_reviewed: 2026-10-16
+
+  - id: adu_types_cost_ratio_interior
+    label: Cost per square foot of a interior conversion or junior ADU relative to a detached ADU
+    value: 0.58
+    distribution: { type: triangular, min: 0.40, mode: 0.58, max: 0.80 }
+    units: ratio to adu_all_in_cost_per_sqft_ca
+    source: >-
+      California statewide owner survey, 2020-era owner-reported costs: median $173 per sq ft for conversions of the main residence vs $300 detached (Table 2)
+    citation: >-
+      Chapple, Ganetsos and Lopez, Implementing the Backyard Revolution: Perspectives of California's ADU Owners, UC Berkeley Center for Community Innovation, April 2021 (Table 2)
+    rationale: >-
+      Owner-reported medians, one survey: widened.
+    evidence: derived
+    last_reviewed: 2026-10-16
+
+  - id: adu_types_cost_ratio_attached
+    label: Cost per square foot of a attached addition relative to a detached ADU
+    value: 0.83
+    distribution: { type: triangular, min: 0.70, mode: 0.83, max: 1.00 }
+    units: ratio to adu_all_in_cost_per_sqft_ca
+    source: >-
+      California statewide owner survey, 2020-era owner-reported costs: median $250 per sq ft for additions vs $300 detached (Table 2)
+    citation: >-
+      Chapple, Ganetsos and Lopez, Implementing the Backyard Revolution: Perspectives of California's ADU Owners, UC Berkeley Center for Community Innovation, April 2021 (Table 2)
+    rationale: >-
+      Owner-reported medians, one survey: widened.
+    evidence: derived
+    last_reviewed: 2026-10-16
+
+  - id: adu_types_sqft_garage
+    label: Typical size of a garage conversion
+    value: 475
+    distribution: { type: triangular, min: 300, mode: 475, max: 600 }
+    units: square feet
+    source: >-
+      Implied by the survey's medians: median cost $90,000 ÷ $189 per sq ft ≈ 476 sq ft
+    citation: >-
+      Chapple, Ganetsos and Lopez, Implementing the Backyard Revolution: Perspectives of California's ADU Owners, UC Berkeley Center for Community Innovation, April 2021 (Table 2)
+    rationale: >-
+      Ratio of medians is an approximation of the typical size: widened.
+    evidence: derived
+    last_reviewed: 2026-10-16
+
+  - id: adu_types_sqft_interior
+    label: Typical size of a interior conversion or junior ADU
+    value: 550
+    distribution: { type: triangular, min: 300, mode: 550, max: 700 }
+    units: square feet
+    source: >-
+      Implied by the survey's medians: median cost $100,000 ÷ $173 per sq ft ≈ 578 sq ft; junior ADUs are capped at 500 sq ft (Cal. Gov. Code 66313), so the mode is set a little lower
+    citation: >-
+      Chapple, Ganetsos and Lopez, Implementing the Backyard Revolution: Perspectives of California's ADU Owners, UC Berkeley Center for Community Innovation, April 2021 (Table 2)
+    rationale: >-
+      Ratio of medians is an approximation of the typical size: widened.
+    evidence: derived
+    last_reviewed: 2026-10-16
+
+  - id: adu_types_sqft_attached
+    label: Typical size of a attached addition
+    value: 600
+    distribution: { type: triangular, min: 450, mode: 600, max: 800 }
+    units: square feet
+    source: >-
+      Implied by the survey's medians: median cost $150,000 ÷ $250 per sq ft = 600 sq ft (statewide average ADU 615 sq ft)
+    citation: >-
+      Chapple, Ganetsos and Lopez, Implementing the Backyard Revolution: Perspectives of California's ADU Owners, UC Berkeley Center for Community Innovation, April 2021 (Table 2)
+    rationale: >-
+      Ratio of medians is an approximation of the typical size: widened.
+    evidence: derived
+    last_reviewed: 2026-10-16
+
+  - id: adu_types_rent_ratio_garage
+    label: Rent of a garage conversion relative to a detached ADU
+    value: 0.85
+    distribution: { type: triangular, min: 0.75, mode: 0.85, max: 0.95 }
+    units: ratio to the detached ADU rent
+    source: >-
+      California statewide owner survey: median rent $1,875 for garage ADUs vs $2,200 detached (Table 4)
+    citation: >-
+      Chapple, Ganetsos and Lopez, Implementing the Backyard Revolution: Perspectives of California's ADU Owners, UC Berkeley Center for Community Innovation, April 2021 (Table 4)
+    rationale: >-
+      2020–21 rents, wide survey intervals: ranged.
+    evidence: derived
+    last_reviewed: 2026-10-16
+
+  - id: adu_types_rent_ratio_interior
+    label: Rent of a interior conversion or junior ADU relative to a detached ADU
+    value: 1.0
+    distribution: { type: triangular, min: 0.85, mode: 1.0, max: 1.05 }
+    units: ratio to the detached ADU rent
+    source: >-
+      California statewide owner survey: median rent $2,200 for conversions of the main residence, the same as detached (Table 4)
+    citation: >-
+      Chapple, Ganetsos and Lopez, Implementing the Backyard Revolution: Perspectives of California's ADU Owners, UC Berkeley Center for Community Innovation, April 2021 (Table 4)
+    rationale: >-
+      2020–21 rents, wide survey intervals: ranged.
+    evidence: derived
+    last_reviewed: 2026-10-16
+
+  - id: adu_types_rent_ratio_attached
+    label: Rent of a attached addition relative to a detached ADU
+    value: 0.91
+    distribution: { type: triangular, min: 0.80, mode: 0.91, max: 1.00 }
+    units: ratio to the detached ADU rent
+    source: >-
+      California statewide owner survey: median rent $2,000 for additions vs $2,200 detached (Table 4)
+    citation: >-
+      Chapple, Ganetsos and Lopez, Implementing the Backyard Revolution: Perspectives of California's ADU Owners, UC Berkeley Center for Community Innovation, April 2021 (Table 4)
+    rationale: >-
+      2020–21 rents, wide survey intervals: ranged.
+    evidence: derived
+    last_reviewed: 2026-10-16
+
+  - id: adu_types_eligible_garage
+    label: Share of single-family lots with a garage that could be converted
+    value: 0.40
+    distribution: { type: triangular, min: 0.20, mode: 0.40, max: 0.65 }
+    units: share of single-family detached homes
+    source: >-
+      62.5% of occupied single-family detached homes have an attached garage (EIA RECS 2020, Table HC 2.1); detached garages are not counted there. No study gives the convertible share, so the mode discounts for size, code and the owner's use of the garage (judgment)
+    citation: >-
+      U.S. Energy Information Administration, Residential Energy Consumption Survey 2020, Table HC 2.1 (public domain)
+    rationale: >-
+      Ceiling from RECS; the convertible share is a judgment with a wide range. National shares are used everywhere (no regional table yet).
+    evidence: judgment
+    last_reviewed: 2026-10-16
+
+  - id: adu_types_eligible_interior
+    label: Share of single-family homes with interior space for a conversion or junior ADU
+    value: 0.30
+    distribution: { type: triangular, min: 0.15, mode: 0.30, max: 0.55 }
+    units: share of single-family detached homes
+    source: >-
+      43.9% of occupied single-family detached homes have a basement, 25.8% finished (EIA RECS 2020, Table HC 2.1); attics and spare rooms are not counted. Basements are rare in California and the South, so the national share is a ceiling there (judgment)
+    citation: >-
+      U.S. Energy Information Administration, Residential Energy Consumption Survey 2020, Table HC 2.1 (public domain)
+    rationale: >-
+      Wide range; regional basement shares would sharpen it.
+    evidence: judgment
+    last_reviewed: 2026-10-16

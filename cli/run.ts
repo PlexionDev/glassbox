@@ -668,6 +668,18 @@ async function main(): Promise<void> {
   const scenarioMs: Record<string, number> = {};
   const timed = <R>(name: string, f: () => R): R => { const t0 = performance.now(); const r = f(); scenarioMs[name] = Math.round(performance.now() - t0); return r; };
   const adu = timed("adu", main.adu);
+  // ADU other-types variant (D-076, E-053): garage conversions, interior conversions or junior ADUs, attached additions,
+  // each with its own size, cost, rent, eligible-lot share and share of California's permits. Never part of the benchmark.
+  const TYPE_NAMES = { garage: "garage_conversion", interior: "interior_conversion_or_junior_adu", attached: "attached_addition" } as const;
+  const aduTypes = timed("adu other types", () => (Object.keys(TYPE_NAMES) as (keyof typeof TYPE_NAMES)[]).map((k) => runAduBenchmark({
+    counties: contexts, reference: aduRef, treasury10y: treasuryForProjects, years, draws, params, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(params),
+    calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS, calibrationCredit: calibrationCreditFor(draws),
+    priorRate: usePrior ? { urban: get(params, priorIds.urban), "not urban": get(params, priorIds["not urban"]) } : undefined,
+    variant: { name: TYPE_NAMES[k], sqft: get(params, `adu_types_sqft_${k}`), costRatio: get(params, `adu_types_cost_ratio_${k}`), rentRatio: get(params, `adu_types_rent_ratio_${k}`),
+      lotShare: k === "attached" ? new Float64Array(draws).fill(1) : get(params, `adu_types_eligible_${k}`), permitShare: get(params, `adu_types_share_${k}`), needsYardRoom: k === "attached" },
+  })));
+  const otherTypesDraws = Float64Array.from({ length: draws }, (_, d) => aduTypes.reduce((t, r) => t + r.stateTotalDraws[d]!, 0));
+  const allTypesDraws = Float64Array.from(otherTypesDraws, (x, d) => x + adu.stateTotalDraws[d]!);
   const middle = timed("middle", main.middle);
   const parking = timed("parking", main.parking);
   const tod = timed("tod", () => main.tod());
@@ -695,6 +707,9 @@ async function main(): Promise<void> {
       baseline: roundRange(range(sum(baseYear))),
       scenarios: {
         adu_benchmark: { increment_net: inc(adu), adu_permits_gross: roundRange(range(sum(adu.grossStateYearDraws))), adu_permits_gross_before_absorption: roundRange(range(sum(adu.grossBeforeAbsorptionStateYearDraws))) },
+        // All-type comparator (D-076): the detached benchmark plus the other-types variant, gross, summed draw by draw.
+        adu_all_types: { increment_net: roundRange(range(sum(years.map((_, h) => Float64Array.from({ length: draws }, (_, d) => adu.stateYearDraws![h]![d]! + aduTypes.reduce((t, r) => t + r.stateYearDraws![h]![d]!, 0)))))),
+          adu_permits_gross: roundRange(range(sum(years.map((_, h) => Float64Array.from({ length: draws }, (_, d) => adu.grossStateYearDraws[h]![d]! + aduTypes.reduce((t, r) => t + r.grossStateYearDraws[h]![d]!, 0)))))) },
         missing_middle_benchmark: { increment_net: inc(middle) }, parking_benchmark: { increment_net: inc(parking) },
         tod_benchmark: { increment_net: inc(tod) }, fee_benchmark: { increment_net: inc(fees) },
       },
@@ -976,6 +991,12 @@ async function main(): Promise<void> {
       ] } } : {}),
     ...(placeOut ? { place: placeOut } : {}),
     ...(scoreYearsOut ? { score_years: scoreYearsOut } : {}),
+    adu_types_variant: {
+      method: "ADU types the benchmark leaves out (D-076): garage conversions, interior conversions or junior ADUs, and attached additions, each with its own size, cost per sq ft and rent relative to the detached benchmark, the share of single-family lots where it is possible (conversions need no yard room), and a level fitted on its share of California's all-type ADU permits (UC Berkeley CCI 2021 owner survey; EIA RECS 2020). Increments over the baseline, net of substitution. Not part of the contest benchmark. Caution: the detached benchmark is still fitted on all-type permits, so benchmark + other types counts the other types about twice until the benchmark is refitted on detached permits only (decision pending).",
+      components: Object.fromEntries(aduTypes.map((r) => [r.scenario, { five_year_total: roundRange(r.state.total) }])),
+      other_types_five_year_total: roundRange(range(otherTypesDraws)),
+      all_types_five_year_total: { ...roundRange(range(allTypesDraws)), note: "detached benchmark + other types, summed draw by draw" },
+    },
     outcome: "housing units authorized by building permits (Census BPS); scenarios are relative to current law",
     history_years: [input.years[0], lastYear],
     forecast_years: baseline.years,
