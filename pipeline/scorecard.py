@@ -205,9 +205,18 @@ def build() -> dict:
     add("Internal consistency", "Σ districts = state", "100% pass", None, "not yet measured", "Phase 4 (district crosswalks)")
     if speed:
         worst = max(s["total_s"] for s in speed.values())
-        add("Speed", "Full state run, command line (production draws incl. sensitivity panel)", "browser state run ≤ 5 s; slider ≤ 300 ms",
-            worst, "misses" if worst > 5 else "meets", "outputs/profile_<fips>.json", speed)
-    add("Speed", "Browser recompute per slider move", "≤ 300 ms (stretch ≤ 100 ms)", None, "not yet measured", "Phase 5 app (precomputed layers, §5)")
+        add("Speed", "Full state build, command line (production draws, sensitivity panel computed)", "PA build < 2 min (Paul, D-064 amendment)",
+            worst, "misses" if worst > 120 else "meets", "outputs/profile/profile_<fips>.json (`make profile`)", speed)
+    live = {st: p for st in STATES if (p := _load(OUT / "live" / f"profile_{st}.json"))}
+    if live:
+        sl = max(p["scenario_ms"].get("slider: ADU after moving one assumption", 0) for p in live.values())
+        add("Speed", "Live state run (1,000 draws, cached sensitivity panel)", "≤ 5 s", max(round(p["total_ms"] / 1000, 1) for p in live.values()),
+            "meets" if max(p["total_ms"] for p in live.values()) <= 5000 else "misses", "outputs/live/profile_<fips>.json (`node cli/run.ts --live`)")
+        add("Speed", "Slider recompute: one scenario after moving one assumption (live draws, caches warm)", "≤ 300 ms (stretch ≤ 100 ms)", sl,
+            "meets" if sl <= 300 else "misses", "outputs/live/profile_<fips>.json",
+            {st: p["scenario_ms"] for st, p in live.items()})
+    else:
+        add("Speed", "Slider recompute", "≤ 300 ms (stretch ≤ 100 ms)", None, "not yet measured", "node cli/run.ts --live")
     add("All-states health", "Every scenario × every state runs with no impossible values", "51/51", None, "not yet measured",
         "make all-states (to build; needs the speed work first)")
 

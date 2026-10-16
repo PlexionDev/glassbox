@@ -725,6 +725,53 @@
    },
    "note": "Exact; the cache check reads each part's parameters through the traced map, so hazard parameters a scenario depends on stay in its set.",
    "closed": "2026-10-16"
+  },
+  {
+   "id": "E-027",
+   "date": "2026-10-16",
+   "stage": "Speed (§5)",
+   "title": "Sensitivity ranking draws: 500 and 1,000 vs 5,000 (PA)",
+   "hypothesis": "Tornado ranking needs fewer draws than published ranges",
+   "role": "validation",
+   "change": "none (check); sensitivity stays at 1,000 draws, published ranges at 5,000",
+   "decisions": "",
+   "before": {
+    "draws": 5000,
+    "PA_sensitivity_s": 106.4
+   },
+   "after": {
+    "draws_1000": "top-5 set identical in 5/5 scenarios, order identical in 3/5; top-10 overlap 9-10/10; rank correlation 0.984-0.998; 20.6 s",
+    "draws_500": "top-5 set differs in ADU and missing middle; top-10 overlap 9-10/10; rank correlation 0.988-0.999; 10.5 s"
+   },
+   "decision": "keep",
+   "note": "1,000 draws reproduce the 5,000-draw ranking (same top-5 sets everywhere); 500 changes the top-5 in two scenarios, so 1,000 stays."
+  },
+  {
+   "id": "E-028",
+   "date": "2026-10-16",
+   "stage": "Speed (§5)",
+   "title": "Build-time sensitivity cache, live mode, state row-group reads",
+   "hypothesis": "Sensitivity depends only on the assumptions version and inputs, so it can be computed once at build time; live use needs fewer draws; demographics read two national tables in full",
+   "role": "tuning",
+   "change": "sensitivity cache in outputs/cache keyed to model code, assumption files, inputs, state, seed, pins and draw counts (--sensitivity auto | compute | cache-only | skip; make sensitivity); --live = 1,000 draws + cache-only panel; demographics read only the row groups covering the state (geoid statistics); per-scenario and slider timings in the profile",
+   "decisions": "",
+   "before": {
+    "PA_cold_s": 30.8,
+    "PA_live_s": "n/a",
+    "PA_demographics_s": 4.0,
+    "slider_ms": "not measured"
+   },
+   "after": {
+    "PA_cold_build_s": 30.9,
+    "PA_cached_s": 10.4,
+    "PA_live_s": 3.8,
+    "PA_demographics_s": 2.0,
+    "slider_ADU_one_assumption_ms": 51,
+    "ADU_first_compute_ms_live": 203,
+    "golden": "fixtures 3/3 and live 7/7 byte-identical"
+   },
+   "decision": "keep",
+   "note": "Targets met: full PA build 31 s cold (< 2 min); slider recompute 51 ms (< 300 ms; stretch < 100 ms met). Not built, because the targets are met without them: vectorizing scenario loops (a scenario now costs 30–200 ms at live draws), worker-process parallelism for the cold build (would cut ~20 s of sensitivity to ~6 s), and Morris screening (tornados now cover only the 11–27 parameters each scenario reads; variance shares are a correlation over draws already computed)."
   }
  ]
 }

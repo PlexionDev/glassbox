@@ -11,7 +11,7 @@
  *         cyclically across the main run's draws (draw d uses demographic draw d mod DEMO_DRAWS).
  */
 
-import { asyncBufferFromFile, parquetReadObjects } from "hyparquet";
+import { asyncBufferFromFile, parquetMetadataAsync, parquetReadObjects } from "hyparquet";
 import { AGES, households as householdsOf, project, releases, residualMigration, type AgeBand, type CohortInputs, type Draws, type Population } from "../model/index.ts";
 import { get } from "../model/index.ts";
 
@@ -21,6 +21,28 @@ export const END_YEAR = 2040;
 
 async function read<T>(dir: string, table: string, columns: string[]): Promise<T[]> {
   return (await parquetReadObjects({ file: await asyncBufferFromFile(`${dir}/${table}.parquet`), columns })) as unknown as T[];
+}
+
+/**
+ * Speed (E-028): read only the row groups whose geoid range can hold [lo, hi] (the tables are written sorted by
+ * geoid, with min/max statistics); callers filter rows exactly as before, so the result is unchanged. Falls back
+ * to a full read when statistics are missing.
+ */
+async function readGeoidRange<T>(dir: string, table: string, columns: string[], lo: string, hi: string): Promise<T[]> {
+  const file = await asyncBufferFromFile(`${dir}/${table}.parquet`);
+  const meta = await parquetMetadataAsync(file);
+  const gi = meta.schema.slice(1).findIndex((s) => s.name === "geoid");
+  const out: T[] = [];
+  let start = 0;
+  for (const g of meta.row_groups) {
+    const n = Number(g.num_rows);
+    const s = gi >= 0 ? g.columns[gi]?.meta_data?.statistics : undefined;
+    const min = s?.min_value ?? s?.min, max = s?.max_value ?? s?.max;
+    if (min === undefined || max === undefined) return read<T>(dir, table, columns);
+    if (String(max) >= lo && String(min) <= hi) for (const r of (await parquetReadObjects({ file, columns, rowStart: start, rowEnd: start + n })) as unknown as T[]) out.push(r);
+    start += n;
+  }
+  return out;
 }
 
 // Householder age bands of ACS B25007 (owner and renter), matched to single years of age.
@@ -45,13 +67,13 @@ export interface CountyDemographics {
 
 export async function countyDemographics(dir: string, stateFips: string, geoids: string[], p: Draws): Promise<{ counties: CountyDemographics[]; missing: string[] }> {
   const missing: string[] = [];
-  const pop = (await read<{ geoid: string; year: number; age: number; sex: string; population: unknown }>(dir, "population_county_age_sex", ["geoid", "year", "age", "sex", "population"]))
+  const pop = (await readGeoidRange<{ geoid: string; year: number; age: number; sex: string; population: unknown }>(dir, "population_county_age_sex", ["geoid", "year", "age", "sex", "population"], stateFips, `${stateFips}~`))
     .filter((r) => r.geoid.startsWith(stateFips) && (Number(r.year) === 2020 || Number(r.year) === BASE_YEAR));
   const life = (await read<{ state_fips: string; sex: string; age: number; qx: number }>(dir, "life_tables_state", ["state_fips", "sex", "age", "qx"]))
     .filter((r) => r.state_fips === stateFips || r.state_fips === "00");
   const proj = (await read<{ series: string; scenario: string; year: number; age: number; sex: string; value: number }>(dir, "projection_inputs_national", ["series", "scenario", "year", "age", "sex", "value"]))
     .filter((r) => r.series === "fertility_rate" && Number(r.year) === BASE_YEAR);
-  const hh = (await read<{ geoid: string; sumlev: string; label: string; estimate: number | null }>(dir, "acs5_households_age", ["geoid", "sumlev", "label", "estimate"]))
+  const hh = (await readGeoidRange<{ geoid: string; sumlev: string; label: string; estimate: number | null }>(dir, "acs5_households_age", ["geoid", "sumlev", "label", "estimate"], `0500000US${stateFips}`, `0500000US${stateFips}~`))
     .filter((r) => r.sumlev === "050" && r.geoid.slice(-5).startsWith(stateFips));
 
   const qx = (sex: "M" | "F") => {
@@ -179,7 +201,7 @@ const PYRAMID_BANDS: { band: string; labels: string[] }[] = [
  * that band (central path, 2025 → year). Upper chamber = ACS summary level 610/612, lower = 620/622.
  */
 export async function districtPyramids(dir: string, stateFips: string, counties: CountyDemographics[]): Promise<Record<string, { district: string; pyramid: Record<number, { band: string; male: number; female: number }[]> }[]>> {
-  const rows = (await read<{ geoid: string; sumlev: string; table: string; label: string; estimate: number | null }>(dir, "acs5_households_age", ["geoid", "sumlev", "table", "label", "estimate"]))
+  const rows = (await readGeoidRange<{ geoid: string; sumlev: string; table: string; label: string; estimate: number | null }>(dir, "acs5_households_age", ["geoid", "sumlev", "table", "label", "estimate"], "612", "622~"))
     .filter((r) => r.table === "b01001" && (r.sumlev === "612" || r.sumlev === "622") && r.geoid.slice(9, 11) === stateFips);
   const byCounty = new Map(counties.map((c) => [c.geoid, c.pyramid]));
   const out: Record<string, { district: string; pyramid: Record<number, { band: string; male: number; female: number }[]> }[]> = {};

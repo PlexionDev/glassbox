@@ -4,39 +4,32 @@
  "total": 7,
  "states": {
   "12": {
-   "status": "accepted (E-025)",
-   "changed": {},
-   "seconds": 8.5
-  },
-  "33": {
-   "status": "accepted (E-025)",
-   "changed": {},
+   "status": "match",
    "seconds": 4.7
   },
+  "33": {
+   "status": "match",
+   "seconds": 2.3
+  },
   "39": {
-   "status": "accepted (E-025)",
-   "changed": {},
-   "seconds": 9.8
+   "status": "match",
+   "seconds": 5
   },
   "42": {
-   "status": "accepted (E-025)",
-   "changed": {},
-   "seconds": 8
+   "status": "match",
+   "seconds": 4.4
   },
   "48": {
-   "status": "accepted (E-025)",
-   "changed": {},
-   "seconds": 18.5
+   "status": "match",
+   "seconds": 11
   },
   "53": {
-   "status": "accepted (E-025)",
-   "changed": {},
-   "seconds": 6.5
+   "status": "match",
+   "seconds": 3.4
   },
   "06": {
-   "status": "accepted (E-025)",
-   "changed": {},
-   "seconds": 7.8
+   "status": "match",
+   "seconds": 4.4
   }
  }
 }

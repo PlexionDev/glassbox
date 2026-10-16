@@ -79,6 +79,10 @@ const { values } = parseArgs({ options: {
   draws: { type: "string" },
   "sensitivity-draws": { type: "string" },
   "out-dir": { type: "string", default: "outputs" },
+  // Sensitivity panel (E-028): auto = load the build-time cache, else compute and save it; compute; cache-only; skip.
+  sensitivity: { type: "string", default: "auto" },
+  // Live use (E-028): adaptive draw count (1,000) and the sensitivity panel from the build-time cache only.
+  live: { type: "boolean", default: false },
   "data-dir": { type: "string", default: "data/processed" },
   // Pin assumptions for a what-if (`--set id=value`, repeatable); part of the run ID and the reproduce command.
   set: { type: "string", multiple: true },
@@ -89,6 +93,9 @@ const MM_REFERENCE_GEOID = "41051"; // Multnomah County, OR (Portland): sibling 
 const TOD_ANCHOR_GEOID = "24031"; // Montgomery County, MD: strong-market anchor for the TOD market factor (D-053)
 const SENSITIVITY_DRAWS = values["sensitivity-draws"] ? Number(values["sensitivity-draws"]) : 1000; // tornado re-runs use fewer draws; same seed
 const OUT_DIR = values["out-dir"]!;
+const LIVE_DRAWS = 1000; // live recompute; published ranges use the production count (baseline.yaml draws)
+const SENS_MODE = values.live && values.sensitivity === "auto" ? "cache-only" : values.sensitivity!;
+if (!["auto", "compute", "cache-only", "skip"].includes(SENS_MODE)) throw new Error(`--sensitivity ${SENS_MODE}: use auto, compute, cache-only or skip`);
 const COST_YEARS = 5; // recent years of permit valuations used for cost scalers
 const DATA = values["data-dir"]!;
 /** State ADU laws already in force, by state FIPS → their parameters in scenarios.yaml (D-052). */
@@ -188,7 +195,8 @@ async function main(): Promise<void> {
   const bench = file("benchmarks");
   const v = (f: AssumptionFile, id: string) => param(f, id).value;
   const damping = param(base, "trend_damping");
-  const draws = values.draws ? Number(values.draws) : v(base, "draws");
+  const productionDraws = v(base, "draws");
+  const draws = values.draws ? Number(values.draws) : values.live ? LIVE_DRAWS : productionDraws;
   const seed = v(base, "seed");
 
   // --- data
@@ -547,11 +555,18 @@ async function main(): Promise<void> {
       feeBeforePerUnit: eligibility.map((e) => get(p, `fees_now_pa_${e.density_class}`)) })),
   });
   const main = scenarios(params, draws, baseline.countyYearDraws!);
-  const adu = main.adu();
-  const middle = main.middle();
-  const parking = main.parking();
-  const tod = main.tod();
-  const fees = main.fees();
+  // Per-scenario timing: a slider move recomputes one scenario at the live draw count with every input cached.
+  const scenarioMs: Record<string, number> = {};
+  const timed = <R>(name: string, f: () => R): R => { const t0 = performance.now(); const r = f(); scenarioMs[name] = Math.round(performance.now() - t0); return r; };
+  const adu = timed("adu", main.adu);
+  const middle = timed("middle", main.middle);
+  const parking = timed("parking", main.parking);
+  const tod = timed("tod", () => main.tod());
+  const fees = timed("fees", main.fees);
+  // A second ADU run with one assumption moved, as a slider would (hazard and context caches warm).
+  const sliderParams: Draws = new Map(params);
+  sliderParams.set("adu_ramp_years", new Float64Array(draws).fill(get(params, "adu_ramp_years")[0]! + 0.5));
+  timed("slider: ADU after moving one assumption", () => scenarios(sliderParams, draws, baseline.countyYearDraws!).adu());
   const feesLocal = stateFips === "42" ? main.feesLocal() : undefined;
   mark("scenarios (main draws)");
   // σ is the decisive assumption for cost-change scenarios (D-051, D-057): rerun with it pinned.
@@ -636,6 +651,7 @@ async function main(): Promise<void> {
   mark("value gap and net homes");
   // Demographics (D-062): households formed, homes released by older owners, county balance 2027–2031.
   const demo = await countyDemographics(DATA, stateFips, contexts.map((c) => c.geoid), params);
+  mark("demographics: county projections");
   const yIdx = years.map((y) => y - DEMO_BASE_YEAR);
   const releaseStateDraws = new Float64Array(draws);
   const demoCounties = demo.counties.map((dc) => {
@@ -665,6 +681,7 @@ async function main(): Promise<void> {
   // Bedroom mismatch (D-062); PUMS is fetched for the demo states by default, so other states may have none.
   const mismatch = existsSync(`${DATA}/pums_bedrooms_household_size.parquet`) ? await bedroomMismatch(DATA, stateFips) : [];
   const districts = await districtPyramids(DATA, stateFips, demo.counties);
+  mark("demographics: bedroom mismatch, district pyramids");
   // A state with no county demographics (no population tables for it) reports none instead of failing.
   const statePyramid = demo.counties.length === 0 ? {} : Object.fromEntries([2025, 2030, 2035, 2040].map((y) => [y, demo.counties[0]!.pyramid[y]!.map((b, j) => ({
     band: b.band, male: demo.counties.reduce((s, c) => s + c.pyramid[y]![j]!.male, 0), female: demo.counties.reduce((s, c) => s + c.pyramid[y]![j]!.female, 0) }))]));
@@ -684,37 +701,60 @@ async function main(): Promise<void> {
 
   mark("demographics, bedroom mismatch, diagnostics");
   // --- sensitivity panel
-  const sParams = applyPins(drawParameters(files, ids, SENSITIVITY_DRAWS, seed));
-  const sBase = runBase(input, SENSITIVITY_DRAWS, sParams);
-  const meta = new Map([...scen.parameters, ...hz.parameters, ...vg.parameters, ...dg.parameters].map((p) => [p.id, p]));
-  // Speed (E-026): a scenario can only swing on parameters it reads, so trace one run and pin only those (exact).
-  const readBy = (name: keyof ReturnType<typeof scenarios>) => {
-    const { draws: traced, read } = tracing(sParams);
-    (scenarios(traced, SENSITIVITY_DRAWS, sBase.countyYearDraws!)[name] as () => ScenarioResult)();
-    return ids.filter((id) => read.has(id));
+  // Build-time cache (E-028): keyed to the model code, assumption files, input tables, state, seed, pins and both draw
+  // counts (the variance shares come from the main draws), so any change to the assumptions version rebuilds it.
+  const sensKeyFor = (mainDraws: number) => {
+    const h = createHash("sha256").update(BASELINE_METHOD).update(stateFips).update(texts).update(String(seed));
+    for (const f of readdirSync("model/src").filter((n) => n.endsWith(".ts")).sort()) h.update(readFileSync(`model/src/${f}`));
+    for (const tb of TABLES) if (existsSync(`${DATA}/${tb}.parquet`)) h.update(readFileSync(`${DATA}/${tb}.parquet`));
+    h.update(`${mainDraws}|${SENSITIVITY_DRAWS}|${pins.map(([id, x]) => `${id}=${x}`).join(",")}`);
+    return h.digest("hex").slice(0, 16);
   };
-  const bars = (name: keyof ReturnType<typeof scenarios>) =>
-    tornado((p) => (scenarios(p, SENSITIVITY_DRAWS, sBase.countyYearDraws!)[name] as () => ScenarioResult)().state.total.p50, sParams, readBy(name))
-      .filter((b) => b.swing > 0)
-      .map((b) => ({ ...b, label: meta.get(b.id)!.label, evidence: meta.get(b.id)!.evidence ?? "unlabeled" }));
-  const sensitivity = {
-    method: `Tornado: statewide five-year median with one parameter pinned at its 10th vs 90th percentile, others varying (${SENSITIVITY_DRAWS.toLocaleString()} draws). Shares: squared correlation with the statewide result across the main run's draws (approximate; the rest is simulated futures and interactions).`,
-    baseline: [
-      // A different fit window needs the county history re-aligned to that many years.
-      ...[10, 20].map((fit) => ({ assumption: `fit window ${fit} years`, p50: Math.round(runBase(alignCounties(records, fit).input, SENSITIVITY_DRAWS, sParams, { fit }).state.total.p50) })),
-      ...[0.6, 50].map((cap) => ({ assumption: cap > 10 ? "no shock cap" : `shock cap ${cap}`, p50: Math.round(runBase(input, SENSITIVITY_DRAWS, sParams, { cap }).state.total.p50) })),
-      ...[0, 1].map((d) => ({ assumption: `trend persistence φ = ${d}`, p50: Math.round(runBase(input, SENSITIVITY_DRAWS, sParams, { damping: d }).state.total.p50) })),
-      ...[-1, 1].map((x) => ({ assumption: `10-year Treasury ${x > 0 ? "+" : "−"}1 point`, p50: Math.round(runBase(input, SENSITIVITY_DRAWS, sParams, { shift: x }).state.total.p50) })),
-      ...[-2, 2].map((x) => ({ assumption: `costs vs home values ${x > 0 ? "+" : "−"}2%/yr`, p50: Math.round(runBase(input, SENSITIVITY_DRAWS, sParams, { drift: x }).state.total.p50) })),
-      { assumption: "as configured", p50: Math.round(sBase.state.total.p50) },
-    ],
-    scenarios: Object.fromEntries(
-      (["adu", "middle", "parking", "tod", "fees"] as const).map((name) => {
-        const res = { adu, middle, parking, tod, fees }[name];
-        return [name, { tornado: bars(name).map((b) => ({ id: b.id, label: b.label, evidence: b.evidence, low_value: b.lowValue, high_value: b.highValue, result_at_low: Math.round(b.resultAtLow), result_at_high: Math.round(b.resultAtHigh), swing: Math.round(b.swing) })), variance: varianceShares(params, res.stateTotalDraws, ids) }];
-      }),
-    ),
+  const sensPath = `outputs/cache/sensitivity_${stateFips}_${sensKeyFor(values.live && !values.draws ? productionDraws : draws)}.json`;
+  const computeSensitivity = () => {
+    const sParams = applyPins(drawParameters(files, ids, SENSITIVITY_DRAWS, seed));
+    const sBase = runBase(input, SENSITIVITY_DRAWS, sParams);
+    const meta = new Map([...scen.parameters, ...hz.parameters, ...vg.parameters, ...dg.parameters].map((p) => [p.id, p]));
+    // Speed (E-026): a scenario can only swing on parameters it reads, so trace one run and pin only those (exact).
+    const readBy = (name: keyof ReturnType<typeof scenarios>) => {
+      const { draws: traced, read } = tracing(sParams);
+      (scenarios(traced, SENSITIVITY_DRAWS, sBase.countyYearDraws!)[name] as () => ScenarioResult)();
+      return ids.filter((id) => read.has(id));
+    };
+    const bars = (name: keyof ReturnType<typeof scenarios>) =>
+      tornado((p) => (scenarios(p, SENSITIVITY_DRAWS, sBase.countyYearDraws!)[name] as () => ScenarioResult)().state.total.p50, sParams, readBy(name))
+        .filter((b) => b.swing > 0)
+        .map((b) => ({ ...b, label: meta.get(b.id)!.label, evidence: meta.get(b.id)!.evidence ?? "unlabeled" }));
+      return {
+      method: `Tornado: statewide five-year median with one parameter pinned at its 10th vs 90th percentile, others varying (${SENSITIVITY_DRAWS.toLocaleString()} draws). Shares: squared correlation with the statewide result across the main run's draws (approximate; the rest is simulated futures and interactions).`,
+      baseline: [
+        // A different fit window needs the county history re-aligned to that many years.
+        ...[10, 20].map((fit) => ({ assumption: `fit window ${fit} years`, p50: Math.round(runBase(alignCounties(records, fit).input, SENSITIVITY_DRAWS, sParams, { fit }).state.total.p50) })),
+        ...[0.6, 50].map((cap) => ({ assumption: cap > 10 ? "no shock cap" : `shock cap ${cap}`, p50: Math.round(runBase(input, SENSITIVITY_DRAWS, sParams, { cap }).state.total.p50) })),
+        ...[0, 1].map((d) => ({ assumption: `trend persistence φ = ${d}`, p50: Math.round(runBase(input, SENSITIVITY_DRAWS, sParams, { damping: d }).state.total.p50) })),
+        ...[-1, 1].map((x) => ({ assumption: `10-year Treasury ${x > 0 ? "+" : "−"}1 point`, p50: Math.round(runBase(input, SENSITIVITY_DRAWS, sParams, { shift: x }).state.total.p50) })),
+        ...[-2, 2].map((x) => ({ assumption: `costs vs home values ${x > 0 ? "+" : "−"}2%/yr`, p50: Math.round(runBase(input, SENSITIVITY_DRAWS, sParams, { drift: x }).state.total.p50) })),
+        { assumption: "as configured", p50: Math.round(sBase.state.total.p50) },
+      ],
+      scenarios: Object.fromEntries(
+        (["adu", "middle", "parking", "tod", "fees"] as const).map((name) => {
+          const res = { adu, middle, parking, tod, fees }[name];
+          return [name, { tornado: bars(name).map((b) => ({ id: b.id, label: b.label, evidence: b.evidence, low_value: b.lowValue, high_value: b.highValue, result_at_low: Math.round(b.resultAtLow), result_at_high: Math.round(b.resultAtHigh), swing: Math.round(b.swing) })), variance: varianceShares(params, res.stateTotalDraws, ids) }];
+        }),
+      ),
+    };
   };
+  type Sens = ReturnType<typeof computeSensitivity> | { method: string; status: string };
+  let sensitivity: Sens;
+  if (SENS_MODE !== "compute" && SENS_MODE !== "skip" && existsSync(sensPath)) {
+    sensitivity = { ...JSON.parse(readFileSync(sensPath, "utf8")), cache: sensPath };
+  } else if (SENS_MODE === "auto" || SENS_MODE === "compute") {
+    sensitivity = computeSensitivity();
+    mkdirSync("outputs/cache", { recursive: true });
+    writeFileSync(sensPath, JSON.stringify(sensitivity) + "\n");
+  } else {
+    sensitivity = { method: "sensitivity panel", status: SENS_MODE === "skip" ? "skipped (--sensitivity skip)" : `not built for this assumptions version: run \`make sensitivity\` (expected ${sensPath})` };
+  }
 
   mark("sensitivity panel (tornado, fit window, variance shares)");
   // The run ID covers the model code too, so a code change always yields a new ID.
@@ -853,7 +893,7 @@ async function main(): Promise<void> {
   writeFileSync(`${OUT_DIR}/profile_${stateFips}.json`, JSON.stringify({
     state_fips: stateFips, run_id: id, draws, sensitivity_draws: SENSITIVITY_DRAWS,
     total_ms: Math.round(performance.now() - tStart), peak_rss_mb: Math.round(process.resourceUsage().maxRSS / 1024),
-    phases: prof,
+    phases: prof, scenario_ms: scenarioMs,
   }, null, 2) + "\n");
 
   const [y0, y1] = [baseline.years[0], baseline.years[baseline.years.length - 1]];
@@ -886,11 +926,13 @@ async function main(): Promise<void> {
   }
   for (const n of [...adu.notes, ...middle.notes, ...parking.notes, ...fees.notes]) console.log(`  note: ${n}`);
   console.log("\nWhat matters most (largest swing in the statewide median, 10th→90th percentile of one assumption):");
-  for (const [name, res] of Object.entries(sensitivity.scenarios)) {
-    const top = res.tornado.slice(0, 3).map((b) => `${b.label} [${b.evidence}] ${fmt(b.result_at_low)}→${fmt(b.result_at_high)}`);
-    console.log(`  ${name}: ${top.join("; ")}`);
-  }
-  console.log(`  baseline: ${sensitivity.baseline.map((b) => `${b.assumption} ${fmt(b.p50)}`).join("; ")}`);
+  if ("scenarios" in sensitivity) {
+    for (const [name, res] of Object.entries(sensitivity.scenarios)) {
+      const top = res.tornado.slice(0, 3).map((b) => `${b.label} [${b.evidence}] ${fmt(b.result_at_low)}→${fmt(b.result_at_high)}`);
+      console.log(`  ${name}: ${top.join("; ")}`);
+    }
+    console.log(`  baseline: ${sensitivity.baseline.map((b) => `${b.assumption} ${fmt(b.p50)}`).join("; ")}`);
+  } else console.log(`  ${sensitivity.status}`);
   const vgCounts = ["seasonal / second-home market", "value gap", "demand", "zoning", "none dominant"].map((k) => `${k} ${valueGaps.filter((x) => x.constraint === k).length}`).join(", ");
   console.log(`\nValue gap (new single-family home; D-061): binding constraint by county — ${vgCounts}.`);
   console.log(`  Net homes 2027–2031 = new permitted ${fmtRange(baseline.state.total)} + long-term vacant returned, net ${fmtRange(range(rehabStateDraws))} = ${fmtRange(range(netHomesDraws))}.`);

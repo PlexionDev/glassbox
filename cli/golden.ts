@@ -76,7 +76,7 @@ function main(): void {
   const results: Record<string, { status: string; changed?: Record<string, [unknown, unknown]>; seconds: number }> = {};
   for (const st of STATES) {
     const t0 = Date.now();
-    execFileSync("node", ["cli/run.ts", "--state", st, "--draws", DRAWS, "--sensitivity-draws", SENS_DRAWS, "--out-dir", OUT, "--data-dir", `${DATA_DIR}/processed`], { stdio: "ignore" });
+    execFileSync("node", ["cli/run.ts", "--state", st, "--draws", DRAWS, "--sensitivity-draws", SENS_DRAWS, "--out-dir", OUT, "--data-dir", `${DATA_DIR}/processed`, "--sensitivity", "compute"], { stdio: "ignore" });
     const run = JSON.parse(readFileSync(`${OUT}/run_${st}.json`, "utf8")) as Run;
     const hash = createHash("sha256").update(JSON.stringify(canon(run))).digest("hex");
     const sum = summary(run);

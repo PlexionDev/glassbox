@@ -13,7 +13,7 @@
 #   make purge-fema   delete every cached FEMA file and every table built from one (D-055)
 # No API keys are needed for any target.
 
-.PHONY: setup data data-live test app all rules-check validate final-accuracy clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments
+.PHONY: setup data data-live test app all rules-check validate final-accuracy clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -70,6 +70,10 @@ golden:
 
 golden-ci:
 	node cli/golden.ts --mode fixtures $(if $(ACCEPT),--accept $(ACCEPT),)
+
+# Build-time sensitivity panels (E-028): cached per assumptions version; runs and the app then load them.
+sensitivity:
+	for s in $(or $(STATES),42 33); do node cli/run.ts --state $$s --sensitivity compute --out-dir outputs/build > /dev/null || exit 1; done
 
 profile:
 	node cli/run.ts --state $(or $(STATE),42) --out-dir outputs/profile && cat outputs/profile/profile_$(or $(STATE),42).json

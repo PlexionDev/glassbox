@@ -1,5 +1,5 @@
 {
- "generated": "2026-10-15T23:57:35",
+ "generated": "2026-10-16T08:53:35",
  "run_ids": {
   "42": "37fce9bd2237",
   "42_counties": 67,
@@ -163,7 +163,7 @@
    "area": "Bias",
    "metric": "ADU uptake (California, hide-one-county): median signed log error by county type",
    "target": "within ±10% every type",
-   "value": 0.43,
+   "value": 0.268,
    "status": "misses",
    "source": "validation/sigma_calibration.json",
    "detail": {
@@ -172,15 +172,10 @@
      "median_signed_log": -0.268,
      "factor": 0.76
     },
-    "rural": {
-     "n": 10,
-     "median_signed_log": 0.43,
-     "factor": 1.54
-    },
-    "suburban": {
-     "n": 7,
-     "median_signed_log": 0.027,
-     "factor": 1.03
+    "not urban": {
+     "n": 17,
+     "median_signed_log": -0.192,
+     "factor": 0.83
     }
    }
   },
@@ -295,12 +290,12 @@
    "area": "ADU uptake",
    "metric": "Typical miss factor, hide-one-county (California tuning counties)",
    "target": "≤ 1.8× (from ~2.4×)",
-   "value": 1.62,
+   "value": 1.67,
    "status": "meets",
    "source": "validation/sigma_calibration.json",
    "detail": {
-    "typical_abs_log": 0.482,
-    "p90_factor": 3.07
+    "typical_abs_log": 0.513,
+    "p90_factor": 3.21
    }
   },
   {
@@ -325,15 +320,13 @@
    "area": "Transfer",
    "metric": "ADU out-of-state ratio (observed ÷ modeled, with the 0.65 transfer factor) within 0.5–2.0",
    "target": "most cases, exceptions stated",
-   "value": "3/6",
-   "status": "misses",
+   "value": "3/4",
+   "status": "meets",
    "source": "validation/adu_transfer.json",
    "detail": {
-    "oregon_2021_2023 rural (11 place-years)": 10.46,
-    "oregon_2021_2023 suburban (69 place-years)": 1.11,
+    "oregon_2021_2023 not urban (80 place-years)": 1.72,
     "oregon_2021_2023 urban (82 place-years)": 0.43,
-    "new_hampshire_2020_2022 rural (4 place-years)": 7.94,
-    "new_hampshire_2020_2022 suburban (4 place-years)": 1.23,
+    "new_hampshire_2020_2022 not urban (8 place-years)": 1.75,
     "new_hampshire_2020_2022 urban (6 place-years)": 0.69
    }
   },
@@ -387,42 +380,68 @@
   },
   {
    "area": "Speed",
-   "metric": "Full state run, command line (production draws incl. sensitivity panel)",
-   "target": "browser state run ≤ 5 s; slider ≤ 300 ms",
-   "value": 1519.6,
-   "status": "misses",
-   "source": "outputs/profile_<fips>.json",
+   "metric": "Full state build, command line (production draws, sensitivity panel computed)",
+   "target": "PA build < 2 min (Paul, D-064 amendment)",
+   "value": 29.5,
+   "status": "meets",
+   "source": "outputs/profile/profile_<fips>.json (`make profile`)",
    "detail": {
     "42": {
-     "total_s": 1519.6,
+     "total_s": 29.5,
      "draws": 5000,
-     "peak_rss_mb": 1654,
+     "peak_rss_mb": 956,
      "slowest_phase": {
       "phase": "sensitivity panel (tornado, fit window, variance shares)",
-      "ms": 1498598,
-      "heap_mb": 87
+      "ms": 20415,
+      "heap_mb": 53
      }
     },
     "33": {
-     "total_s": 247.6,
+     "total_s": 10.6,
      "draws": 5000,
-     "peak_rss_mb": 1349,
+     "peak_rss_mb": 762,
      "slowest_phase": {
       "phase": "sensitivity panel (tornado, fit window, variance shares)",
-      "ms": 241539,
-      "heap_mb": 68
+      "ms": 7368,
+      "heap_mb": 111
      }
     }
    }
   },
   {
    "area": "Speed",
-   "metric": "Browser recompute per slider move",
-   "target": "≤ 300 ms (stretch ≤ 100 ms)",
-   "value": null,
-   "status": "not yet measured",
-   "source": "Phase 5 app (precomputed layers, §5)",
+   "metric": "Live state run (1,000 draws, cached sensitivity panel)",
+   "target": "≤ 5 s",
+   "value": 3.8,
+   "status": "meets",
+   "source": "outputs/live/profile_<fips>.json (`node cli/run.ts --live`)",
    "detail": null
+  },
+  {
+   "area": "Speed",
+   "metric": "Slider recompute: one scenario after moving one assumption (live draws, caches warm)",
+   "target": "≤ 300 ms (stretch ≤ 100 ms)",
+   "value": 51,
+   "status": "meets",
+   "source": "outputs/live/profile_<fips>.json",
+   "detail": {
+    "42": {
+     "adu": 203,
+     "middle": 119,
+     "parking": 68,
+     "tod": 115,
+     "fees": 29,
+     "slider: ADU after moving one assumption": 51
+    },
+    "33": {
+     "adu": 123,
+     "middle": 27,
+     "parking": 17,
+     "tod": 24,
+     "fees": 6,
+     "slider: ADU after moving one assumption": 23
+    }
+   }
   },
   {
    "area": "All-states health",
