@@ -93,3 +93,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-16 | Claude Code / Claude Opus 5.5 | E-026: tornado over each scenario's traced parameter reads | Golden byte-identical; PA production timing |
 | 2026-10-16 | Claude Code / Claude Opus 5.5 | E-027 ranking check (500/1,000 vs 5,000 sensitivity draws); E-028 build-time sensitivity cache, live mode, state row-group reads, per-scenario and slider timing; scorecard speed rows | Golden 10/10 byte-identical; PA/NH cold, cached and live timings |
 | 2026-10-16 | Claude Code / Claude Opus 5.5 | E-029–E-032 pre-registered (absorption target; unemployment in demand, cost floor and recession stress) | Text only |
+| 2026-10-16 | Claude Code / Claude Opus 5.5 | E-029–E-031 run (pipeline/demand_validation.py, pipeline/cost_labour_validation.py) and closed; D-066 | Hide-one-state with state-clustered SE; locked demand counties held out |

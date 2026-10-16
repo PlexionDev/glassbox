@@ -1,0 +1,67 @@
+{
+ "description": "Demand layer: observable absorption target and the unemployment test (E-029, E-030; D-048).",
+ "counties_tuning": 897,
+ "counties_locked": 226,
+ "target": {
+  "median": 1.23,
+  "p10": 0.792,
+  "p90": 2.0
+ },
+ "baseline": {
+  "features": [
+   "vacancy",
+   "job_decline"
+  ],
+  "coefficients": [
+   1.2564,
+   1.0521,
+   5.2974
+  ],
+  "hide_one_state_mae": 0.3996
+ },
+ "candidates": {
+  "unemployment_rate_2021": {
+   "coefficient": 2.4892,
+   "expected_sign": -1,
+   "sign_as_expected": false,
+   "hide_one_state_mae": 0.3989,
+   "mean_improvement": 0.0008,
+   "se_county": 0.0015,
+   "se_state_clustered": 0.0024,
+   "beats_baseline_by_one_se": false
+  },
+  "unemployment_change_2016_21": {
+   "coefficient": -1.7671,
+   "expected_sign": -1,
+   "sign_as_expected": true,
+   "hide_one_state_mae": 0.3997,
+   "mean_improvement": -0.0001,
+   "se_county": 0.0007,
+   "se_state_clustered": 0.0016,
+   "beats_baseline_by_one_se": false
+  },
+  "labour_force_growth_2016_21": {
+   "coefficient": -8.0415,
+   "expected_sign": 1,
+   "sign_as_expected": false,
+   "hide_one_state_mae": 0.3858,
+   "mean_improvement": 0.0139,
+   "se_county": 0.0027,
+   "se_state_clustered": 0.0038,
+   "beats_baseline_by_one_se": false
+  },
+  "participation_2021": {
+   "coefficient": -1.4802,
+   "expected_sign": 1,
+   "sign_as_expected": false,
+   "hide_one_state_mae": 0.3852,
+   "mean_improvement": 0.0144,
+   "se_county": 0.0033,
+   "se_state_clustered": 0.0056,
+   "beats_baseline_by_one_se": false
+  }
+ },
+ "not_testable": {
+  "participation change 2016\u201321": "population by age 16+ is held only for 2020\u20132025"
+ }
+}
