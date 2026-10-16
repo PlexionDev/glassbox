@@ -6,11 +6,29 @@
  "reform_date": "2019-11-08",
  "as_of_date": "2019-11-07",
  "state": "27",
- "place": {"geoid": "2743000", "county": "27053", "name": "Minneapolis city", "single_county": true, "structure": "2-4"},
+ "place": {
+  "geoid": "2743000",
+  "county": "27053",
+  "name": "Minneapolis city",
+  "single_county": true,
+  "structure": "2-4"
+ },
  "horizon_start_year": 2020,
- "pins": {"middle_max_units": 3},
+ "pins": {
+  "middle_max_units": 3
+ },
  "scenario_mapping": "Missing-middle benchmark capped at 3 homes per lot (the ordinance's limit) plus the parking benchmark's uplift on 2–4 unit buildings. City figures: the city's own BPS series of units in 2–4 unit buildings as baseline; missing middle's gross new-building units × the city's share of Hennepin County's single-family detached homes; parking's county uplift ratio applied to the city's 2–4 unit baseline.",
- "forecast": {"geography": "place", "measure": "with_reform_2_4"},
- "scoring_rule": "Scored quantity: units in 2–4 unit buildings permitted in the City of Minneapolis, 2020–2024 (Census BPS annual place files), against the pre-registered with-reform forecast for the same quantity. Report: inside the pre-registered 80% range (yes/no) and log error ln((actual+1)/(median+1)). Known before scoring: (1) BPS counts units in new buildings only — units created inside or added onto existing structures are excluded (Census BPS definitions) — so triplexes made by converting or adding onto existing houses are not in the outcome; the benchmark models new buildings too, but if the uptake rate it borrows (Portland's middle homes) includes conversions, the forecast overstates new-building units and the actual would fall below it. (2) The pandemic (2020–2021 construction disruption, rate swings) is a known noise source in all five years. (3) Litigation: district court orders of June 2022 and September 2023 told the city to stop implementing the 2040 plan's residential provisions and revert to the 2030 plan; both were reversed (the second on 2024-05-13) and a state law exempted the plan on 2024-05-25; whether either order took practical effect is unverified. If they did, 2022–2023 permits would be lower than under the rule, pushing the actual below the forecast. (4) Parking minimums were removed in May 2021, but the model's parking response starts in 2020, slightly overstating 2020. (5) Bundle: the three-unit rule and the parking change cannot be separated with permit counts.",
- "outcome": {"loader": "pipeline.retrocast_outcomes:place_units_2_4", "years": [2020, 2024], "source": "Census BPS annual place files (Midwest region), downloaded only after pre-registration"}
+ "forecast": {
+  "geography": "place",
+  "measure": "with_reform_2_4"
+ },
+ "scoring_rule": "Scored quantity: units in 2–4 unit buildings permitted in the City of Minneapolis, 2020–2024 (Census BPS annual place files), against the pre-registered with-reform forecast for the same quantity. Report: inside the pre-registered 80% range (yes/no) and log error ln((actual+1)/(median+1)). Known before scoring: (1) BPS counts units in new buildings only — units created inside or added onto existing structures are excluded (Census BPS definitions) — so triplexes made by converting or adding onto existing houses are not in the outcome; the benchmark models new buildings too, but if the uptake rate it borrows (Portland's middle homes) includes conversions, the forecast overstates new-building units and the actual would fall below it. (2) The pandemic (2020–2021 construction disruption, rate swings) is a known noise source in all five years. (3) Litigation: district court orders of June 2022 and September 2023 told the city to stop implementing the 2040 plan's residential provisions and revert to the 2030 plan; both were reversed (the second on 2024-05-13) and a state law exempted the plan on 2024-05-25; whether either order took practical effect is unverified. If they did, 2022–2023 permits would be lower than under the rule, pushing the actual below the forecast. (4) Parking minimums were removed in May 2021, but the model's parking response starts in 2020, slightly overstating 2020. (5) Bundle: the three-unit rule and the parking change cannot be separated with permit counts. (6) The city's 2–4 unit range comes from other Midwest cities' back-tests (32 scored), so the 80% range is very wide (roughly 0.2× to 9× its median): 'inside the range' is easy to hit, and the log error is the more informative part of the score. (7) Missing middle's pro forma still assumes required parking, which understates the bundle; fees use the benchmark's Pennsylvania-based figures. (8) The single-family-only share is a widened judgment from secondary, loosely defined figures ('60 percent of the land', 'roughly half the city's land'); R2B lots, which also gained a third home, are treated as gaining nothing, which understates. (9) The refit's judgment values (the uptake-rate mode, the penciling anchor, the ramp, the single-family-only share) were set by people who may know the widely reported Minneapolis results and Portland's later observed rate; the outcome data themselves have not been looked at. The case is labelled tuning.",
+ "outcome": {
+  "loader": "pipeline.retrocast_outcomes:place_units_2_4",
+  "years": [
+   2020,
+   2024
+  ],
+  "source": "Census BPS annual place files (Midwest region), downloaded only after pre-registration"
+ }
 }

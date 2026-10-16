@@ -19,7 +19,9 @@ parameters:
     rationale: >-
       No observed by-right 2–4 home rate on single-family lots existed before 2020. The maximum covers Portland's
       revised-proposal projection, widened; the mode is a judgment well below it (projections of this kind run
-      optimistic, and the earlier proposal projected under 1 per 1,000); the minimum is a judgment.
+      optimistic, and the earlier proposal projected under 1 per 1,000); the minimum is a judgment. Johnson's figure
+      counts new units added over the baseline and likely includes the project's ADU configurations, while the
+      model's rate counts every home in middle-housing projects; the wide range covers the difference.
     evidence: judgment
     last_reviewed: 2026-10-16
   - id: mm_share_penciling_portland
@@ -75,7 +77,7 @@ parameters:
     units: USD per unit
     source: No pre-2020 per-unit fee figure found in the admissible sources; production's source (BAE 2024) postdates the cutoff
     citation: judgment
-    rationale: Widened judgment range around production's span.
+    rationale: Widened judgment range around production's span, which is informed by a post-cutoff source (BAE 2024).
     evidence: judgment
     last_reviewed: 2026-10-16
   - id: parking_share_dropped

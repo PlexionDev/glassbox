@@ -349,10 +349,12 @@ def place_2_4_refit(case: dict, data: Path, origins: list[int], dest: Path) -> N
     j = json.loads(out.read_text())
     errs = [e for v in j["by_type"].values() for e in v["errors"]]
     errs.sort()
-    j = {"description": f"Centred log errors of five-year totals of units in 2–4 unit buildings, {full.height} cities of the BPS {region[0]} region (full 1990–{last} record, mean ≥ {PLACE_MIN_MEAN} a year, the case's city left out), origins {', '.join(map(str, origins))}; one pool for the city's 2–4 unit baseline (D-072).",
-         "cities": full.height, "by_type": {"place_2_4": {"errors": errs}}}
+    # Cities actually scored: the back-test skips a state with a single eligible city (no persistence estimate).
+    scored = len({r["g"] for r in json.loads((tmp / "backtest.json").read_text())["rows"]})
+    j = {"description": f"Centred log errors of five-year totals of units in 2–4 unit buildings: {scored} cities of the BPS {region[0]} region scored ({full.height} eligible — full 1990–{last} record, mean ≥ {PLACE_MIN_MEAN} a year, the case's city left out — less those alone in their state), origins {', '.join(map(str, origins))}; one pool for the city's 2–4 unit baseline (D-072).",
+         "cities_scored": scored, "cities_eligible": full.height, "by_type": {"place_2_4": {"errors": errs}}}
     out.write_text(json.dumps(j) + "\n")
-    print(f"refit {case['id']}: city 2–4 range errors from {full.height} cities ({len(errs)} errors) → {out.relative_to(ROOT)}")
+    print(f"refit {case['id']}: city 2–4 range errors from {scored} cities ({len(errs)} errors) → {out.relative_to(ROOT)}")
 
 
 def _mkdir(p: Path) -> Path:
