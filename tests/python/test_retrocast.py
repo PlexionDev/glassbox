@@ -274,3 +274,83 @@ def test_loader_refuses_sealed_regions_without_an_exception(monkeypatch):
     case = {"id": "not_excepted", "outcome": {"years": [2020, 2024]}, "place": {"geoid": "2743000"}}
     with pytest.raises(SystemExit, match="sealed outcome years"):
         O.place_units_2_4(case)
+
+
+# --- D-083: fresh cases must be able to fail --------------------------------------------------------------------
+def _repo(tmp_path):
+    repo = tmp_path / "frz"
+    repo.mkdir()
+    git = lambda *a: subprocess.run(["git", *a], cwd=repo, check=True, capture_output=True, text=True).stdout.strip()
+    git("init", "-q")
+    (repo / "a").write_text("1")
+    git("add", "a")
+    git("-c", "user.name=t", "-c", "user.email=test", "commit", "-qm", "one")
+    return repo, git
+
+
+def test_freeze_binding_needs_an_annotated_model_freeze_tag_on_the_commit(tmp_path):
+    repo, git = _repo(tmp_path)
+    head = git("rev-parse", "HEAD")
+    assert R.freeze_tag_of(head, repo) is None
+    git("tag", "model-freeze-light")  # lightweight: does not count
+    assert R.freeze_tag_of(head, repo) is None
+    git("-c", "user.name=t", "-c", "user.email=test", "tag", "-a", "other-tag", "-m", "x")  # wrong name
+    assert R.freeze_tag_of(head, repo) is None
+    git("-c", "user.name=t", "-c", "user.email=test", "tag", "-a", "model-freeze-2026-11-13", "-m", "freeze")
+    assert R.freeze_tag_of(head, repo) == "model-freeze-2026-11-13"
+    assert R.require_freeze(head[:10], repo) == "model-freeze-2026-11-13"
+    (repo / "a").write_text("2")
+    git("-c", "user.name=t", "-c", "user.email=test", "commit", "-qam", "two")
+    with pytest.raises(SystemExit, match="model-freeze"):
+        R.require_freeze(git("rev-parse", "HEAD"), repo)  # a later commit is not the frozen model
+
+
+def test_score_refuses_a_fresh_case_without_the_freeze_tag(tmp_path, monkeypatch):
+    cid = _case(tmp_path, monkeypatch, id="f", label="fresh")
+    out = tmp_path / "out" / "f"
+    out.mkdir(parents=True)
+    (out / "prereg.json").write_text(json.dumps({"label": "fresh", "case_file_sha256": R._case_sha(cid), "code_commit": "abc", "forecast_80pct": {}}))
+    monkeypatch.setattr(R, "CASE_OUT", tmp_path / "out")
+    monkeypatch.setattr(R, "ROOT", tmp_path)
+    monkeypatch.setattr(R, "may_load_outcomes", lambda c: True)
+    monkeypatch.setattr(R, "_git", lambda *a: "")
+    monkeypatch.setattr(subprocess, "run", lambda *a, **k: subprocess.CompletedProcess(a, 0, "", ""))
+    with pytest.raises(SystemExit, match="model-freeze"):
+        R.score(cid)
+
+
+def test_fresh_gate_needs_rule_benchmarks_freeze_exposure_and_timestamp_field(tmp_path, monkeypatch):
+    repo = tmp_path / "repo"
+    (repo / "validation/retrocasts/c").mkdir(parents=True)
+    git = lambda *a: subprocess.run(["git", *a], cwd=repo, check=True, capture_output=True)
+    git("init", "-q")
+    monkeypatch.setattr(R, "ROOT", repo)
+    monkeypatch.setattr(R, "CASE_OUT", repo / "validation/retrocasts")
+    p = repo / "validation/retrocasts/c/prereg.json"
+    base = {k: "x" for k in R.PREREG_KEYS} | {"case_id": "c", "label": "fresh", "forecast_80pct": {"p10": 1, "p50": 2, "p90": 3}}
+    p.write_text(json.dumps(base))
+    git("add", ".")
+    git("-c", "user.name=t", "-c", "user.email=test", "commit", "-qm", "a")
+    assert not R.may_load_outcomes("c")  # fresh without the D-083 fields
+    full = base | {"pass_fail_rule": {}, "freeze_tag": "model-freeze-x", "exposure": [], "external_timestamp": {"reference": None},
+                   "benchmarks": {"no_reform_baseline_median": {"value": 2}, "last5_average_x_years": {"value": 3.5}}}
+    p.write_text(json.dumps(full))
+    git("-c", "user.name=t", "-c", "user.email=test", "commit", "-qam", "b")
+    assert R.may_load_outcomes("c")
+
+
+def test_proper_scores_and_the_fresh_rule():
+    q = {"p10": 100, "p50": 200, "p90": 400}
+    assert R.interval_score(q, 250) == 300
+    assert R.interval_score(q, 500) == 300 + 10 * 100
+    assert R.pinball(q, 200) == {"p10": 10.0, "p50": 0.0, "p90": 20.0, "mean": 10.0}
+    assert R.pit(q, 200) == pytest.approx(0.5) and R.pit(q, 100) == pytest.approx(0.1, abs=1e-9) and R.pit(q, 400) == pytest.approx(0.9, abs=1e-9)
+    assert R.pit(q, 50) < 0.1 < R.pit(q, 150) < 0.5 < R.pit(q, 300) < 0.9 < R.pit(q, 800)
+    fc = json.loads(R.FRESH.read_text())
+    rule = fc["pass_fail_rule"]
+    bench = {"no_reform_baseline_median": {"value": 120}, "last5_average_x_years": {"value": 150}}
+    assert R.apply_fresh_rule(rule, q, bench, 230)["verdict"] == "pass"
+    assert R.apply_fresh_rule(rule, q, bench, 600)["verdict"] == "fail"  # outside the range, log error > ln 2
+    near = {"no_reform_baseline_median": {"value": 245}, "last5_average_x_years": {"value": 150}}
+    r = R.apply_fresh_rule(rule, q, near, 250)  # a point benchmark this close beats the range
+    assert r["verdict"] == "fail" and not r["checks"]["interval_score_beats_both_benchmarks"]

@@ -43,7 +43,73 @@
     "Raleigh lies in two counties: the harness scales one county's increment, so the Durham share of the city's homes (2020 Census place-by-county counts) must be checked and either accepted with a note or handled before pre-registration",
     "the 2021–2022 bundle (missing middle, parking, frequent-transit option) must be mapped to the model's scenarios in the case file"
    ],
-   "status": "scored fresh case; not pre-registered; outcomes unopened"
+   "status": "scored fresh case; not pre-registered; outcomes unopened",
+   "exposure": {
+    "reform_date": "2021-08-05",
+    "counties": [
+     "37183 Wake",
+     "37063 Durham"
+    ],
+    "post_reform_years": "2021 on",
+    "rows": [
+     {
+      "fitted_value": "trend_damping = 0 (assumptions/baseline.yaml)",
+      "experiment": "E-034, D-068",
+      "permit_rows": "national county back-test, origins 2014/2016/2018/2019, windows to 2024, no county excluded",
+      "used_in_as_of_run": "as is",
+      "wake_durham_rows_after_reform": "2021-2024"
+     },
+     {
+      "fitted_value": "range_independence = 1.0 (assumptions/baseline.yaml)",
+      "experiment": "E-036",
+      "permit_rows": "same back-test windows (tuning origins 2014/2016, validation 2018/2019)",
+      "used_in_as_of_run": "as is",
+      "wake_durham_rows_after_reform": "2021-2024"
+     },
+     {
+      "fitted_value": "start_level_years = 3 (modelling choice, tested)",
+      "experiment": "E-034",
+      "permit_rows": "same back-test windows",
+      "used_in_as_of_run": "as is",
+      "wake_durham_rows_after_reform": "2021-2024"
+     },
+     {
+      "fitted_value": "validation/baseline_range_errors.json (range widths)",
+      "experiment": "E-036",
+      "permit_rows": "same back-test windows",
+      "used_in_as_of_run": "no: replaced by the case's as-of refit (windows end by the as-of year)",
+      "wake_durham_rows_after_reform": "2021-2024"
+     },
+     {
+      "fitted_value": "baseline_job_growth / lending_tightening elasticities",
+      "experiment": "E-044, E-046",
+      "permit_rows": "fit 2006-2019; out-of-sample test 2020-2024 set the range minimum",
+      "used_in_as_of_run": "stress tests and what-ifs only; not in the scored forecast",
+      "wake_durham_rows_after_reform": "2021-2024 (test only)"
+     },
+     {
+      "fitted_value": "demand_labour_force_decline_response = 7",
+      "experiment": "E-033, E-038",
+      "permit_rows": "permits 2010-2019 summed (crossval tuning counties; demand family)",
+      "used_in_as_of_run": "as is",
+      "wake_durham_rows_after_reform": "none (ends 2019)"
+     },
+     {
+      "fitted_value": "yield_dispersion upper bound 2.0",
+      "experiment": "E-037",
+      "permit_rows": "fit on California ADU permits; corroborated by a national check of steady counties' single-family permits 2020-2024 (validation/sigma_building_check.json)",
+      "used_in_as_of_run": "as is unless the case overlay replaces it",
+      "wake_durham_rows_after_reform": "Durham 2021-2024 possibly (Wake is locked for that check)"
+     }
+    ],
+    "not_exposed": "effect estimation (D-080) leaves Wake and Durham out; city back-test pools leave sealed cities out; no fitted value reads Raleigh city rows",
+    "how_derived": "from the code and the experiment log (readers of permits_county_annual and their year ranges and filters); no Wake or Durham value was read for this table",
+    "reading": "each county is one row among about 3,100 in national pools; the inherited values are structural (damping, range independence, demand response), not fitted to Raleigh"
+   },
+   "external_timestamp": {
+    "reference": null,
+    "status": "pending Paul's choice (D-083)"
+   }
   },
   {
    "id": "grand_rapids_housing_now_2018",
@@ -102,6 +168,78 @@
      "corner-lot conversions to two-family (2019-09): BPS excludes units created in existing structures",
      "attached single-family rows (2018-69): BPS counts them as 1-unit, mixed with detached homes"
     ]
+   },
+   "exposure": {
+    "reform_date": "2018-12-18 (adopted; effective date unverified)",
+    "counties": [
+     "26081 Kent"
+    ],
+    "post_reform_years": "2019 on (2018 noted)",
+    "rows": [
+     {
+      "fitted_value": "trend_damping = 0 (assumptions/baseline.yaml)",
+      "experiment": "E-034, D-068",
+      "permit_rows": "national county back-test, origins 2014/2016/2018/2019, windows to 2024, no county excluded",
+      "used_in_as_of_run": "as is",
+      "kent_rows_after_reform": "2019-2024 (2018 too)"
+     },
+     {
+      "fitted_value": "range_independence = 1.0 (assumptions/baseline.yaml)",
+      "experiment": "E-036",
+      "permit_rows": "same back-test windows (tuning origins 2014/2016, validation 2018/2019)",
+      "used_in_as_of_run": "as is",
+      "kent_rows_after_reform": "2019-2024 (2018 too)"
+     },
+     {
+      "fitted_value": "start_level_years = 3 (modelling choice, tested)",
+      "experiment": "E-034",
+      "permit_rows": "same back-test windows",
+      "used_in_as_of_run": "as is",
+      "kent_rows_after_reform": "2019-2024 (2018 too)"
+     },
+     {
+      "fitted_value": "validation/baseline_range_errors.json (range widths)",
+      "experiment": "E-036",
+      "permit_rows": "same back-test windows",
+      "used_in_as_of_run": "no: replaced by the case's as-of refit (windows end by the as-of year)",
+      "kent_rows_after_reform": "2019-2024 (2018 too)"
+     },
+     {
+      "fitted_value": "baseline_job_growth / lending_tightening elasticities",
+      "experiment": "E-044, E-046",
+      "permit_rows": "fit 2006-2019; out-of-sample test 2020-2024 set the range minimum",
+      "used_in_as_of_run": "stress tests and what-ifs only; not in the scored forecast",
+      "kent_rows_after_reform": "2018-2019 in the fit; 2020-2024 in the test"
+     },
+     {
+      "fitted_value": "demand_labour_force_decline_response = 7",
+      "experiment": "E-033, E-038",
+      "permit_rows": "permits 2010-2019 summed (crossval tuning counties; demand family)",
+      "used_in_as_of_run": "as is",
+      "kent_rows_after_reform": "2019 (and 2018) in the 2010-2019 sum"
+     },
+     {
+      "fitted_value": "yield_dispersion upper bound 2.0",
+      "experiment": "E-037",
+      "permit_rows": "fit on California ADU permits; corroborated by a national check of steady counties' single-family permits 2020-2024 (validation/sigma_building_check.json)",
+      "used_in_as_of_run": "as is unless the case overlay replaces it",
+      "kent_rows_after_reform": "2020-2024 possibly (Kent is a tuning county for that check)"
+     }
+    ],
+    "not_exposed": "effect estimation (D-080) leaves Michigan out; city back-test pools leave sealed cities out; the case's own range widths come from its as-of refit (origins 2007-2012)",
+    "how_derived": "from the code and the experiment log; no Kent County or Grand Rapids value was read for this table",
+    "reading": "as for Raleigh: one county among about 3,100 in national pools"
+   },
+   "external_timestamp": {
+    "reference": null,
+    "status": "pending Paul's choice (D-083)"
+   },
+   "deviation_note": {
+    "commit": "53313aba0d6cfd0f313d60d218898da3c3437eac",
+    "what": "Grand Rapids's single-family-only share (place_sf_only_share in the case overlay) re-ranged from uniform 0.50-0.90 (central 0.7) to triangular 0.05 / 0.15 / 0.35, from pre-cutoff zoning text",
+    "timing": "committed 2026-10-16 17:15:01 -04:00, 2 min 8 s after the Minneapolis score commit f3187b5 (17:12:53; score.json scored_at 17:12:23) and before Grand Rapids's pre-registration",
+    "found": "The commit message and the overlay rationale ('Paul, 2026-10-16: re-ranged to the lots the bundle newly opens to a 2-4 unit building') attribute the change to Paul but carry no time for the instruction; no commit before 17:12 records it. The project lead's statement that the instruction was given before the Minneapolis score is therefore the only record of its timing.",
+    "why_it_matters": "Minneapolis's median overpredicted (about 1.4x); the re-range lowers the share that drives Grand Rapids's reform increment, the same direction. The change rests on zoning text public before the as-of date and no Grand Rapids outcome was read; it is disclosed so a reader can weigh it."
    }
   }
  ],
@@ -169,7 +307,7 @@
   "treatment_window": "Enforceable from about 2024-09-03, not 2024-01-01. Latest complete annual permit data today: 2025 (BPS, released May 2026) — about 16 months of enforceable law, one full calendar year."
  },
  "montana_scoring_note": "A five-year forecast cannot be scored on one calendar year of enforceable law; a score now would test only the first ramp year. Both Montana cases become scorable on a two-year window (2025–2026) once BPS publishes 2026 annual data (about May 2027), if the freeze date allows; their outcome data stay unopened until then and until pre-registration.",
- "disclosure": "The national county permit table (data/processed, BPS through 2025) holds rows for every county, including Spokane County, Montana's counties and Wake and Durham counties (Raleigh) after their reforms; it is processed in bulk for all-states health checks, and no row for these places after their reform dates has been read, summarised or plotted. As-of builds cut every table at the cutoff, and city permit files are downloaded only up to it. Correction (2026-10-16): Spokane's post-reform middle-housing share of permits (2020–2025) was read on 2026-10-14 and cited in the production assumption mm_ramp_years, before Spokane was chosen; its 'outcomes unopened' status was therefore wrong (see its status).",
+ "disclosure": "The national county permit table (data/processed, BPS through 2025) holds rows for every county, including Spokane County, Montana's counties and Wake and Durham counties (Raleigh) after their reforms; it is processed in bulk for all-states health checks, and no row for these places after their reform dates has been read, summarised or plotted. As-of builds cut every table at the cutoff, and city permit files are downloaded only up to it. Correction (2026-10-16): Spokane's post-reform middle-housing share of permits (2020–2025) was read on 2026-10-14 and cited in the production assumption mm_ramp_years, before Spokane was chosen; its 'outcomes unopened' status was therefore wrong (see its status). Kent County (26081, Grand Rapids) likewise: its rows after 2018 are in the national table and in the national back-tests and fits listed in each case's exposure table; no Kent row after the reform has been read, summarised or plotted.",
  "sealed_places": [
   {
    "case_id": "spokane_boca_2022",
@@ -212,5 +350,28 @@
    "status": "relabelled a TUNING case by Paul (2026-10-16): its post-reform middle-housing share of permits (2020–2025) was read on 2026-10-14 and cited in production mm_ramp_years before it was chosen; it stays sealed until its own pre-registration, but no longer counts toward the fresh-case score"
   }
  ],
- "stage_e_rule": "Paul (2026-10-16, D-078): fresh cases (Raleigh, Grand Rapids) stay sealed and are pre-registered from the frozen model in Stage E."
+ "stage_e_rule": "Paul (2026-10-16, D-078): fresh cases (Raleigh, Grand Rapids) stay sealed and are pre-registered from the frozen model in Stage E.",
+ "pass_fail_rule": {
+  "decision": "D-083 (proposed 2026-10-16, fixed before either fresh case is pre-registered; Paul to confirm the threshold)",
+  "applies_to": [
+   "raleigh_missing_middle_2021",
+   "grand_rapids_housing_now_2018"
+  ],
+  "confirmatory_cases": 2,
+  "abs_log_error_max": 0.6931,
+  "abs_log_error_note": "|ln((actual + 1) / (median + 1))| ≤ ln 2: the median within a factor of 2 of the actual",
+  "interval_score_80_better_than": [
+   "no_reform_baseline_median",
+   "last5_average_x_years"
+  ],
+  "interval_score_note": "the model's 80% interval score (Gneiting & Raftery 2007, alpha 0.2) must be strictly lower than each benchmark's, each benchmark scored as a zero-width 80% range on the same quantity: (1) the model's no-reform baseline median; (2) the pooled average of the last five as-of years × the number of forecast years",
+  "pit_range": [
+   0.1,
+   0.9
+  ],
+  "pit_note": "the actual's percentile in the forecast, from the saved p10/p50/p90 (piecewise linear in log(x + 1) on the normal-quantile scale; pipeline/retrocast.py pit)",
+  "verdict": "pass only if all three hold; each case is reported pass or fail separately, with the count (0, 1 or 2 of 2)",
+  "also_reported": "pinball loss at p10/p50/p90, width ratio p90/p10, and each benchmark's scores",
+  "limits": "Two cases test whether the model can fail on reforms it has never seen; they do not calibrate ranges (two PIT values cannot test coverage) and a pass is not evidence of accuracy elsewhere."
+ }
 }

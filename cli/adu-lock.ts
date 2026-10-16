@@ -1,0 +1,35 @@
+/**
+ * ADU uptake hold-out guard (D-051, D-057, D-082).
+ *
+ * What:   The California ADU rows a fit may use. A row is refused when its county is one of the 21 D-051 hold-out
+ *         counties (any year) or when it belongs to the ADU final test set (those counties in 2020–2023 and every
+ *         county in 2024–2025; validation/locked_test_set.json, adu_uptake_final_test). Every TypeScript reader of
+ *         the ca_adu_county_year table passes its calibration rows through `assertAduTuningRows`.
+ * Why:    The California 2017 retrocast work read the hold-out counties' 2018–2019 rows; the final ADU test is
+ *         redefined as county-years nothing has read (D-082), and this check keeps them unread by tuning code.
+ */
+
+import { readFileSync } from "node:fs";
+
+export type AduLock = { counties: string[]; years: number[]; allCountiesYears: number[] };
+
+export function loadAduLock(path = "validation/locked_test_set.json"): AduLock {
+  const doc = JSON.parse(readFileSync(path, "utf8")) as {
+    locked: Record<string, string[]>;
+    adu_uptake_final_test?: { counties: string[]; years: number[]; all_counties_years: number[] };
+  };
+  const t = doc.adu_uptake_final_test;
+  if (!t) throw new Error(`${path}: no adu_uptake_final_test entry (D-082)`);
+  return { counties: [...new Set([...(doc.locked.adu_uptake ?? []), ...t.counties])], years: t.years, allCountiesYears: t.all_counties_years };
+}
+
+/** Throws if any row is a hold-out county (any year) or a final-test county-year; returns the rows unchanged. */
+export function assertAduTuningRows<T extends { county_name: string; year: number | string }>(rows: T[], where: string, lock: AduLock = loadAduLock()): T[] {
+  const held = new Set(lock.counties);
+  const bad = rows
+    .map((r) => ({ c: String(r.county_name).replace(/ County$/, ""), y: Number(r.year) }))
+    .filter(({ c, y }) => held.has(c) || lock.allCountiesYears.includes(y))
+    .map(({ c, y }) => `${c} ${y}`);
+  if (bad.length) throw new Error(`${where}: locked ADU county-years reached a fit (D-051, D-082): ${[...new Set(bad)].slice(0, 5).join(", ")}`);
+  return rows;
+}

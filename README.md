@@ -118,7 +118,7 @@ Apache License 2.0 ([LICENSE](LICENSE)); third-party data attributions in [NOTIC
 
 ## How certain are the results?
 
-Each estimate carries its tested error (D-057). **ADU uptake is the least certain estimate in the model:** hiding one California county and estimating it from the others misses its ADU permits by a factor of about 2.4 in a typical county (about 7 at the 90th percentile), even with separate uptake levels for rural, suburban and urban counties; rural counties are estimated too high most often. County ADU results therefore carry wide ranges; statewide totals are steadier because county misses partly cancel. Other tested errors: eligible lots about 6% typical; borrowed zoning shares about ±0.3 (on a 0–1 share), so borrowed places are labeled low confidence.
+Each estimate carries its tested error (D-057). **ADU uptake is the least certain estimate in the model:** hiding one California county and estimating it from the others misses its ADU permits by a factor of about 1.67 in a typical county (about 3.21 at the 90th percentile; validation/sigma_calibration.json, `hide_one_county`, 34 tuning counties, 2022–2023, all ADU types), with separate uptake levels for urban and other counties and a home-value term; in both types the model runs too high more often than too low. County ADU results therefore carry wide ranges; statewide totals are steadier because county misses partly cancel. Other tested errors: eligible lots about 6% typical; borrowed zoning shares about ±0.3 (on a 0–1 share), so borrowed places are labeled low confidence.
 
 ## Documentation
 

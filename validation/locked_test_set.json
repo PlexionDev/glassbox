@@ -634,5 +634,53 @@
    "56037"
   ]
  },
- "adu_uptake_note": "California counties held out by D-051 (sha1(name) mod 3 = 0), plus every county in 2024\u20132025"
+ "adu_uptake_note": "California counties held out by D-051 (sha1(name) mod 3 = 0), plus every county in 2024\u20132025",
+ "adu_uptake_final_test": {
+  "decision": "D-082 (2026-10-16), replacing the D-051 'all years' hold-out as the scored set",
+  "counties": [
+   "Fresno",
+   "Glenn",
+   "Imperial",
+   "Inyo",
+   "Kern",
+   "Lake",
+   "Madera",
+   "Marin",
+   "Mendocino",
+   "Merced",
+   "Monterey",
+   "Orange",
+   "San Bernardino",
+   "San Luis Obispo",
+   "Santa Clara",
+   "Santa Cruz",
+   "Siskiyou",
+   "Solano",
+   "Stanislaus",
+   "Ventura",
+   "Yuba"
+  ],
+  "years": [
+   2020,
+   2021,
+   2022,
+   2023
+  ],
+  "all_counties_years": [
+   2024,
+   2025
+  ],
+  "test_set": "HCD ADU permits for the 21 hold-out counties in 2020-2023 plus every California county in 2024-2025: county-years no fit, sweep or attribution has read",
+  "exposed_retired": {
+   "counties": "the same 21 counties",
+   "years": [
+    2018,
+    2019
+   ],
+   "why": "read after the California 2017 retrocast was scored: the statewide score (pipeline/retrocast_outcomes.ca_adu_permits, D-075), the county attribution (validation/retrocasts/ca_adu_2017/attribution.py), and E-051's as-of beta sweep scored on 52 counties; E-052 then widened beta's upper bound. Retired from the test set; still excluded from every fit"
+  },
+  "still_excluded_from_fits": "every year of the 21 counties (locked.adu_uptake), as before",
+  "guard": "pipeline.crossval.assert_adu_final_untouched / assert_adu_tuning_rows (Python) and cli/adu-lock.ts (TypeScript), called by every reader of ca_adu_county_year (tests/python/test_adu_lock.py)",
+  "append_only": "entries here may be added, never removed or narrowed"
+ }
 }

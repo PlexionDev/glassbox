@@ -4,7 +4,32 @@
   {
    "case": "ca_adu_2017",
    "reform": "California ADU laws of 2017 (SB 1069, AB 2299, AB 494)",
-   "label": "tuning",
+   "label": "design-informed retrocast (tuning, in-sample)",
+   "proper_scores": {
+    "interval_score_80": 15594.0,
+    "pinball": {
+     "p10": 1477.0,
+     "p50": 4500.0,
+     "p90": 82.4,
+     "mean": 2019.8
+    },
+    "pit": 0.885,
+    "width_ratio_p90_p10": 3.277,
+    "pit_method": "three saved quantiles, piecewise linear in log(x + 1) on the normal-quantile scale, extended beyond p10/p90 (split log-normal)",
+    "source": "computed from the committed prereg.json quantiles and the score.json actual only (no outcome re-read); pipeline/retrocast.py proper_scores (D-083)"
+   },
+   "no_reform_comparator": {
+    "what": "no model no-reform baseline exists for gross ADU permits; comparator = the pre-2017 statewide ADU flow stated in the pre-registered scoring rule (about 1,300 a year × 2 years = 2,600), scored as a zero-width 80% range",
+    "interval_score_80": 190180.0,
+    "pinball": {
+     "p10": 1901.8,
+     "p50": 9509.0,
+     "p90": 17116.2,
+     "mean": 9509.0
+    },
+    "last5_average_x_years": "not defined: county HCD ADU counts start in 2018",
+    "reading": "the model's range scores far better than a no-reform flow (15,594 vs 190,180); in-sample, not a fresh test"
+   },
    "label_note": "post-reform California data were seen during design; any Stage D change informed by this case keeps it a tuning case",
    "scored_years": [
     2018,
@@ -32,7 +57,40 @@
   {
    "case": "mpls_2040_2019",
    "reform": "Minneapolis three-unit rule (Ordinance 2019-048, 2020) with parking minimums removed (Ordinance 2021-023, 2021), one bundle",
-   "label": "tuning",
+   "label": "design-informed retrocast (tuning, in-sample)",
+   "proper_scores": {
+    "interval_score_80": 1186.0,
+    "pinball": {
+     "p10": 14.8,
+     "p50": 56.0,
+     "p90": 103.8,
+     "mean": 58.2
+    },
+    "pit": 0.349,
+    "width_ratio_p90_p10": 11.051,
+    "pit_method": "three saved quantiles, piecewise linear in log(x + 1) on the normal-quantile scale, extended beyond p10/p90 (split log-normal)",
+    "source": "computed from the committed prereg.json quantiles and the score.json actual only (no outcome re-read); pipeline/retrocast.py proper_scores (D-083)"
+   },
+   "no_reform_comparator": {
+    "what": "the model's no-reform city 2–4 unit baseline, same quantity and draws (22 / 111 / 962; E-055 as-of rerun, same seed as the pre-registered run)",
+    "baseline_distribution": {
+     "interval_score_80": 940.0,
+     "pinball": {
+      "p10": 24.4,
+      "p50": 77.5,
+      "p90": 69.6,
+      "mean": 57.167
+     },
+     "pit": 0.698
+    },
+    "baseline_median_as_point_interval_score_80": 1550.0,
+    "last5_average_x_years": {
+     "value": 113.0,
+     "what": "mean units in 2–4 unit buildings 2014–2018 (as-of data) × 5 forecast years",
+     "interval_score_80_as_point": 1530.0
+    },
+    "reading": "the with-reform range (interval score 1,186, mean pinball 58.2) beats both point benchmarks (1,550 and 1,530) but not the full no-reform baseline distribution (940, mean pinball 57.2): on this case the reform layer adds no measurable skill; in-sample, not a fresh test"
+   },
    "label_note": "Stage C case; judgment values may reflect general knowledge of the reported Minneapolis results (disclosed); outcome data unseen before scoring",
    "scored_years": [
     2020,
@@ -70,7 +128,7 @@
   }
  ],
  "fresh_cases_pending": [
-  "spokane_boca_2022",
-  "raleigh_missing_middle_2021"
+  "raleigh_missing_middle_2021",
+  "grand_rapids_housing_now_2018"
  ]
 }

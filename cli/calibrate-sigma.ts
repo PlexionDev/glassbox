@@ -24,6 +24,7 @@
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { asyncBufferFromFile, parquetReadObjects } from "hyparquet";
+import { assertAduTuningRows } from "./adu-lock.ts";
 import { parse as parseYaml } from "yaml";
 import { aduPrototype, makeRng, medianHomeDensity, param, proForma, roomShareCentral, type AssumptionFile } from "../model/index.ts";
 
@@ -96,7 +97,7 @@ async function main(): Promise<void> {
     };
     all.push({ county: r.county_name, year: Number(r.year), permits: num(r.adu_permits), sfd: a.units_1_detached * (USE_ROOM ? roomOf(k.geoid) : 1), rent: a.median_gross_rent_usd, scaler: k.scaler, cls: densityClass(k.geoid), cov });
   }
-  const tuning = all.filter((o) => isTuningCounty(o.county) && TUNING_YEARS.includes(o.year));
+  const tuning = assertAduTuningRows(all.filter((o) => isTuningCounty(o.county) && TUNING_YEARS.includes(o.year)).map((o) => ({ ...o, county_name: o.county })), "calibrate-sigma tuning rows");
   const proto = aduPrototype(param(bench, "adu_min_size_sqft").value);
 
   const pencil = (o: Obs, sigma: number) => proForma(

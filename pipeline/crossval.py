@@ -62,7 +62,9 @@ def lock(units_by_family: dict[str, list[str]]) -> dict[str, list[str]]:
     for family, units in units_by_family.items():
         have = set(current.get(family, []))
         current[family] = sorted(have | {u for u in units if is_locked_by_rule(family, u)})
+    old = json.loads(LOCK_FILE.read_text()) if LOCK_FILE.exists() else {}
     doc = {
+        **old,  # other entries (adu_uptake_note, adu_uptake_final_test) are kept: the file is append-only
         "description": "Units held out of all tuning; scored once at the end (D-057). Append-only.",
         "rule": f"locked iff sha256('{SALT}|<family>|<unit id>') / 16^12 < {LOCK_SHARE}",
         "locked": current,
@@ -90,6 +92,47 @@ def assert_untouched(units: list[str], family: str) -> None:
     leak = sorted(set(units) & locked(family))
     if leak:
         raise RuntimeError(f"{family}: locked units reached a fit: {leak[:5]}{'…' if len(leak) > 5 else ''}")
+
+
+# ADU uptake final test set (D-082): county-years, not counties. The 21 D-051 hold-out counties stay out of every fit
+# (all years); of their rows, 2018–2019 were read by the California 2017 retrocast work and are retired from the test
+# set; 2020–2023 of those counties and every county's 2024–2025 are the test set, read by nothing before final scoring.
+ADU_FINAL_KEY = "adu_uptake_final_test"
+
+
+def adu_final_test() -> dict:
+    """The committed definition: {"counties": [...], "years": [...], "all_counties_years": [...], ...}."""
+    doc = json.loads(LOCK_FILE.read_text()) if LOCK_FILE.exists() else {}
+    if ADU_FINAL_KEY not in doc:
+        raise RuntimeError(f"{LOCK_FILE.name} has no {ADU_FINAL_KEY} entry (D-082)")
+    return doc[ADU_FINAL_KEY]
+
+
+def adu_in_final_test(county: str, year: int, spec: dict | None = None) -> bool:
+    spec = spec or adu_final_test()
+    year = int(year)
+    return year in spec["all_counties_years"] or (county.removesuffix(" County") in spec["counties"] and year in spec["years"])
+
+
+def assert_adu_final_untouched(rows, where: str, county_key: str = "county_name", year_key: str = "year") -> None:
+    """Fail loudly if any (county, year) of the ADU final test set reaches `where` (any reader but final scoring).
+    `rows` is a list of dicts or a polars DataFrame with county and year columns."""
+    spec = adu_final_test()
+    it = rows.select(county_key, year_key).iter_rows() if hasattr(rows, "select") else ((r[county_key], r[year_key]) for r in rows)
+    leak = sorted({(str(c), int(y)) for c, y in it if adu_in_final_test(str(c), int(y), spec)})
+    if leak:
+        raise RuntimeError(f"{where}: ADU final-test county-years reached a reader before final scoring (D-082): "
+                           f"{leak[:5]}{'…' if len(leak) > 5 else ''}")
+
+
+def assert_adu_tuning_rows(rows, where: str, county_key: str = "county_name", year_key: str = "year") -> None:
+    """Fits are stricter: no row of a hold-out county in any year, and no final-test county-year."""
+    assert_adu_final_untouched(rows, where, county_key, year_key)
+    lk = locked("adu_uptake")
+    it = rows.select(county_key).to_series().to_list() if hasattr(rows, "select") else [r[county_key] for r in rows]
+    leak = sorted({str(c) for c in it if str(c).removesuffix(" County") in lk})
+    if leak:
+        raise RuntimeError(f"{where}: locked ADU hold-out counties reached a fit (D-051, D-082): {leak[:5]}{'…' if len(leak) > 5 else ''}")
 
 
 def summary(errors: list[float]) -> dict:

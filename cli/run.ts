@@ -23,6 +23,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { asyncBufferFromFile, parquetReadObjects } from "hyparquet";
+import { assertAduTuningRows } from "./adu-lock.ts";
 import { parse as parseYaml } from "yaml";
 import { BASE_YEAR as DEMO_BASE_YEAR, DEMO_DRAWS, bedroomMismatch, countyDemographics, districtPyramids } from "./demographics-county.ts";
 import { HAZARD_TABLES, loadHazardProfiles, missingHazardTables, unknownProfile, type ProfileMap } from "./hazard-profiles.ts";
@@ -568,9 +569,9 @@ async function main(): Promise<void> {
     return [rows[0]!.county_name.replace(/ County$/, ""), { geoid: g, scaler: Number.isFinite(v1) && v1 > 0 ? v1 / refValuation1 : 1 }];
   }));
   const rateFor = (y: number) => (rates.find((r) => Number(r.year) === y)?.ust_10y_pct ?? rateRow.ust_10y_pct!) / 100;
-  const aduCalibration: AduCalibration[] = (await read<{ county_name: string; year: number; adu_permits: unknown }>("ca_adu_county_year", ["county_name", "year", "adu_permits"]))
+  const aduCalibration: AduCalibration[] = assertAduTuningRows((await read<{ county_name: string; year: number; adu_permits: unknown }>("ca_adu_county_year", ["county_name", "year", "adu_permits"]))
     // As of a past date: whatever county-years the as-of build kept (it drops every year after the cutoff).
-    .filter((r) => (asOf ? true : [2022, 2023].includes(Number(r.year))) && !lockedUptake.has(r.county_name))
+    .filter((r) => (asOf ? true : [2022, 2023].includes(Number(r.year))) && !lockedUptake.has(r.county_name)), "run.ts ADU calibration")
     .flatMap((r) => calRow(r.county_name, Number(r.adu_permits ?? 0), Number(r.year)));
   function calRow(county: string, permits: number, year: number): AduCalibration[] {
     const k = caByName.get(county), a = k ? acs.get(k.geoid) : undefined;
@@ -1122,7 +1123,7 @@ async function main(): Promise<void> {
       }] : []),
     ],
     value_gap: {
-      method: "Per county, new single-family home: cost floor (permit-valuation hard cost × hazard multiplier, soft costs, fees, construction financing, interest on land and predevelopment during approval, land from its cost share, builder net profit) vs value ceiling (the lower of the county median value × the new-home premium and the price a median-income household can afford at the 10-year Treasury + mortgage spread, with local property tax and homeowners insurance). Binding constraint: seasonal / second-home market where ≥ 15% of homes are held for seasonal use, else value gap if the median gap is positive, else demand if absorption is weak, else zoning if most single-family lots allow one home, else none dominant; infrastructure not yet assessed. Rehab lens: recoverable long-term vacant homes returned to use per year where buying and rehabbing costs less than a rehabbed home is worth (D-061).",
+      method: "Per county, new single-family home: cost floor = county 1-unit permit valuation per home × hazard multiplier ÷ the valuation's share of a builder's price excluding the lot (which already covers soft costs, construction financing, overhead and profit), + fees, + the lot from its share of the full price (× the land multiplier, fixed at 1), + interest on the lot and predevelopment during approval. Value ceiling = the ACS median value of homes built 2020 or later where the county has them; otherwise the county median value × the national new-home premium, capped by the price a typical new-home buyer (between the 60th and 80th household-income percentiles) can afford at the 10-year Treasury + mortgage spread, with local property tax and homeowners insurance. The prices affordable at that buyer's income and at the median income are reported as lenses, not used in the gap. Binding constraint: seasonal / second-home market where ≥ 15% of homes are held for seasonal use, else value gap if the median gap is positive, else demand if absorption is weak, else zoning if most single-family lots allow one home, else none dominant; infrastructure not yet assessed. Rehab lens: recoverable long-term vacant homes returned to use per year where buying and rehabbing costs less than a rehabbed home is worth (D-061).",
       constraint_counts: Object.fromEntries(["seasonal / second-home market", "value gap", "demand", "zoning", "none dominant"].map((k) => [k, valueGaps.filter((x) => x.constraint === k).length])),
       net_homes_five_year: { definition: "net additions to homes in use: new homes permitted + long-term vacant homes returned to use, net of homes newly going vacant and of demolitions (observed ACS change 2017–21 → 2020–24, continued at its recent pace)", total: roundRange(range(netHomesDraws)), new_permitted: roundRange(baseline.state.total), vacant_returned_net: roundRange(range(rehabStateDraws)) },
       homes_reaching_market_five_year: { definition: "net homes + homes released by older owners that reach the market (turnover of existing homes, D-062) — compare with gross household formation, not net", total: roundRange(range(toMarketDraws)), released_by_older_owners: roundRange(range(releaseStateDraws)) },

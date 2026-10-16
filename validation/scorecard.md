@@ -19,7 +19,7 @@ Generated 2026-10-16T14:32:54 by `make scorecard`. State runs: 42 2751e69ffcee, 
 | Component accuracy | Zoning share (borrowed from siblings): typical hide-one-state error (share points) | report with worst cases | 0.239 | reported | validation/zoning_validation.json |
 | Component accuracy | PA fees: typical hide-one-municipality error (USD per home) | report with worst cases | 1377 | reported | validation/fee_validation.json |
 | ADU uptake | Typical miss factor, hide-one-county (California tuning counties) | ≤ 1.8× (from ~2.4×) | 1.67 | meets | validation/sigma_calibration.json |
-| Retrocasts | Actual inside the 80% range (cases) | most cases; direction right in all | 0/0 | reported | validation/retrocasts/ |
+| Retrocasts | Actual inside the 80% range (cases) | most cases; direction right in all | 2/2 | reported | validation/calibration_card.json |
 | Placebos | Effect at fake dates / untreated places | near zero, inside noise | — | not yet measured | Stage C |
 | Transfer | ADU out-of-state ratio (observed ÷ modeled, with the 0.65 transfer factor) within 0.5–2.0 | most cases, exceptions stated | 3/4 | meets | validation/adu_transfer.json |
 | Napkin checks | Headlines within arithmetic bounds and past reform ranges | 100% pass | 2/2 states | meets | outputs/run_<fips>.json |

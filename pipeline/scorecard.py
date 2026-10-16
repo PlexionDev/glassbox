@@ -9,7 +9,7 @@ Why:    Tuning needs one place that shows every number against its aim, includin
         measured yet (reported as such, never dropped). Targets are aims, not promises.
 Inputs: validation/*.json (written by the validation scripts), outputs/run_<fips>.json and
         outputs/profile_<fips>.json (from `make app` or `node cli/run.ts`), validation/golden/status.json
-        (from `make golden`), validation/retrocasts/*.json (Stage C, when present).
+        (from `make golden`), validation/calibration_card.json (scored retrocasts).
 Output: validation/scorecard.json and validation/scorecard.md; with --label X, also
         validation/scorecards/<X>.md (the per-stage record the program asks for).
 Method: coverage of a leave-one-out error = share of held-out units whose error lies inside the
@@ -86,7 +86,7 @@ def build() -> dict:
     transfer = _load(V / "adu_transfer.json")
     rel_val = _load(V / "release_validation_states.json")
     golden = {m: g for m in ("fixtures", "live") if (g := _load(V / f"golden/status_{m}.json"))}
-    retro = sorted((V / "retrocasts").glob("*.json")) if (V / "retrocasts").exists() else []
+    retro = (_load(V / "calibration_card.json") or {}).get("retrocasts", [])  # scored cases (Stage C/E)
 
     # --- Range honesty: coverage of 80% ranges on held-out checks
     if lots:
@@ -174,10 +174,10 @@ def build() -> dict:
 
     # --- Retrocasts and placebos
     if retro:
-        res = [json.loads(p.read_text()) for p in retro]
-        inside = [r["verdict"]["inside_80"] for r in res if "verdict" in r]
+        inside = [r["inside_80pct"] for r in retro]
         add("Retrocasts", "Actual inside the 80% range (cases)", "most cases; direction right in all",
-            f"{sum(inside)}/{len(inside)}", "reported", "validation/retrocasts/")
+            f"{sum(inside)}/{len(inside)}", "reported", "validation/calibration_card.json",
+            [{"case": r["case"], "label": r["label"], "inside_80pct": r["inside_80pct"], "log_error": r["log_error"]} for r in retro])
     else:
         add("Retrocasts", "Forecast vs actual reform effect, end to end", "inside 80% range in most; direction right in all", None,
             "not yet measured", "Stage C (harness in progress, D-063)")

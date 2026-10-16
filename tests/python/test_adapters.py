@@ -169,6 +169,9 @@ def test_hcd_adu_aggregates_only():
     df = hcd_apr_adu.clean(SAMPLE / "hcd_apr_adu_county", SOURCES["hcd_apr_adu_county"])
     assert df.columns == ["county_name", "year", "adu_permits"]  # no record-level fields
     assert df["county_name"].n_unique() == 58
-    ca_2023 = df.filter(pl.col("year") == 2023)["adu_permits"].sum()
-    assert 20_000 < ca_2023 < 40_000
+    # Tuning counties only (D-082): the hold-out counties' 2020-2023 rows are the ADU final test set and stay unread.
+    from pipeline import crossval
+    tun = df.filter((pl.col("year") == 2023) & ~pl.col("county_name").is_in(sorted(crossval.locked("adu_uptake"))))
+    crossval.assert_adu_tuning_rows(tun, "adapter test")
+    assert 12_000 < tun["adu_permits"].sum() < 35_000
     assert "GROUP BY" in hcd_apr_adu.SQL and "APN" not in hcd_apr_adu.SQL.upper()

@@ -24,6 +24,11 @@ What:   One case = validation/retrocasts/cases/<id>.json (reform and its date, a
                          from a commit HEAD descends from, and the case file is the one registered; then (only then)
                          loads the outcome through the case's loader and writes score.json once (never re-scored,
                          even if the file is deleted).
+                         Every score carries proper scores (interval score, pinball loss at p10/p50/p90, PIT, width
+                         ratio). FRESH cases (D-083): the pre-registration must hold the numeric pass/fail rule of
+                         fresh_cases.json, both simple benchmarks, the exposure table and an external-timestamp field,
+                         and its code commit must be the commit of an annotated model-freeze-* tag (prereg and score
+                         both refuse otherwise); the score applies the rule and records pass or fail.
 Why:    A retrocast is only a test if the forecast is fixed before the outcome is seen (program §0.2). This is a
         procedural guard, not a vault: today's national tables in data/processed already hold every county's later
         years (processed in bulk, cut by `build`); `may_load_outcomes` is the gate every outcome loader calls, and the
@@ -85,6 +90,13 @@ ACS_RELEASES = {2015: dt.date(2016, 12, 8), 2018: dt.date(2019, 12, 19), 2020: d
 GAZ_2010_PUBLIC = dt.date(2012, 8, 21)  # 2010 Gazetteer files (the 2010 counts themselves were released in 2011)
 PL_2020_PUBLIC = dt.date(2021, 9, 16)
 PREREG_KEYS = ("case_id", "forecast_80pct", "scoring_rule", "run_id", "code_commit", "case_file_sha256", "input_tables_sha256")
+# A FRESH case's pre-registration must also carry (D-083): the numeric pass/fail rule fixed in fresh_cases.json, the
+# two simple benchmarks on the same quantity, the model-freeze tag its code commit carries, the exposure table, and a
+# field for an external timestamp reference.
+FRESH_PREREG_KEYS = ("pass_fail_rule", "benchmarks", "freeze_tag", "exposure", "external_timestamp")
+FREEZE_TAG_PREFIX = "model-freeze-"
+ALPHA = 0.2  # 80% central range
+Z90 = 1.2815515655446004  # standard normal quantile at 0.9
 
 
 def load_case(case_id: str) -> dict:
@@ -383,7 +395,97 @@ def may_load_outcomes(case_id: str) -> bool:
         pre = json.loads(p.read_text())
     except json.JSONDecodeError:
         return False
-    return all(k in pre for k in PREREG_KEYS) and pre["case_id"] == case_id and {"p10", "p50", "p90"} <= set(pre["forecast_80pct"])
+    ok = all(k in pre for k in PREREG_KEYS) and pre["case_id"] == case_id and {"p10", "p50", "p90"} <= set(pre["forecast_80pct"])
+    if pre.get("label") == "fresh":  # D-083: a fresh pre-registration must be able to fail
+        ok = ok and all(k in pre for k in FRESH_PREREG_KEYS) and all(isinstance(b.get("value"), (int, float)) for b in pre["benchmarks"].values())
+    return ok
+
+
+def freeze_tag_of(commit: str, root: Path | None = None) -> str | None:
+    """The annotated tag named model-freeze-* that points at `commit`, if any (lightweight tags do not count)."""
+    out = subprocess.run(["git", "for-each-ref", f"refs/tags/{FREEZE_TAG_PREFIX}*", "--format=%(objecttype) %(*objectname) %(refname:short)"],
+                         cwd=root or ROOT, capture_output=True, text=True, check=True).stdout.split("\n")
+    full = subprocess.run(["git", "rev-parse", "--verify", "--quiet", f"{commit}^{{commit}}"], cwd=root or ROOT, capture_output=True, text=True).stdout.strip()
+    for line in out:
+        parts = line.split()
+        if len(parts) == 3 and parts[0] == "tag" and full and parts[1] == full:
+            return parts[2]
+    return None
+
+
+def require_freeze(commit: str, root: Path | None = None) -> str:
+    tag = freeze_tag_of(commit, root)
+    if not tag:
+        raise SystemExit(f"fresh case: code commit {commit[:8]} is not the commit of an annotated {FREEZE_TAG_PREFIX}* tag (D-083); "
+                         "fresh cases are pre-registered and scored only from the frozen model")
+    return tag
+
+
+# --- Proper scores from the saved quantiles (D-083) -------------------------------------------------------------
+def interval_score(q: dict, y: float, alpha: float = ALPHA) -> float:
+    """Interval score of the central (1 − alpha) range [p10, p90] (Gneiting & Raftery 2007); lower is better."""
+    lo, hi = q["p10"], q["p90"]
+    return (hi - lo) + (2 / alpha) * max(0.0, lo - y) + (2 / alpha) * max(0.0, y - hi)
+
+
+def point_interval_score(x: float, y: float, alpha: float = ALPHA) -> float:
+    """A point forecast scored as a zero-width 80% range."""
+    return interval_score({"p10": x, "p90": x}, y, alpha)
+
+
+def pinball(q: dict, y: float) -> dict:
+    """Pinball (quantile) loss at p10, p50, p90 and their mean; lower is better."""
+    out = {}
+    for k, tau in (("p10", 0.1), ("p50", 0.5), ("p90", 0.9)):
+        out[k] = (y - q[k]) * tau if y >= q[k] else (q[k] - y) * (1 - tau)
+    out["mean"] = sum(out.values()) / 3
+    return {k: round(v, 3) for k, v in out.items()}
+
+
+def pit(q: dict, y: float) -> float:
+    """Percentile of the actual in the forecast, from the three saved quantiles: piecewise linear in log(x + 1)
+    against the normal quantile scale (z = −1.28, 0, +1.28 at p10, p50, p90), extended linearly beyond the range
+    (a split log-normal); PIT = Φ(z)."""
+    lx = [math.log(q[k] + 1) for k in ("p10", "p50", "p90")]
+    ly = math.log(y + 1)
+    if ly <= lx[1]:
+        z = -Z90 * (lx[1] - ly) / (lx[1] - lx[0]) if lx[1] > lx[0] else (-math.inf if ly < lx[1] else 0.0)
+    else:
+        z = Z90 * (ly - lx[1]) / (lx[2] - lx[1]) if lx[2] > lx[1] else math.inf
+    return 0.5 * math.erfc(-z / math.sqrt(2))
+
+
+def proper_scores(q: dict, y: float) -> dict:
+    return {"interval_score_80": round(interval_score(q, y), 3), "pinball": pinball(q, y), "pit": round(pit(q, y), 3),
+            "width_ratio_p90_p10": round(q["p90"] / q["p10"], 3) if q["p10"] > 0 else None,
+            "log_error": round(math.log((y + 1) / (q["p50"] + 1)), 4),
+            "pit_method": "three saved quantiles, piecewise linear in log(x + 1) on the normal-quantile scale, extended beyond p10/p90 (split log-normal)"}
+
+
+def apply_fresh_rule(rule: dict, q: dict, benchmarks: dict, y: float) -> dict:
+    """The D-083 rule: every condition must hold for a pass."""
+    s = proper_scores(q, y)
+    bench = {k: round(point_interval_score(b["value"], y), 3) for k, b in benchmarks.items() if k in rule["interval_score_80_better_than"]}
+    if set(bench) != set(rule["interval_score_80_better_than"]):
+        raise SystemExit(f"benchmarks missing from the pre-registration: {sorted(set(rule['interval_score_80_better_than']) - set(bench))}")
+    checks = {
+        "abs_log_error_at_most": abs(s["log_error"]) <= rule["abs_log_error_max"],
+        "interval_score_beats_both_benchmarks": all(s["interval_score_80"] < v for v in bench.values()),
+        "pit_inside": rule["pit_range"][0] <= s["pit"] <= rule["pit_range"][1],
+    }
+    return {**s, "benchmark_interval_scores_80": bench, "checks": checks, "verdict": "pass" if all(checks.values()) else "fail"}
+
+
+def last5_average(case: dict, data: Path, years: int) -> dict:
+    """Simple benchmark: the pooled average of the last five as-of years × the number of forecast years."""
+    if (case.get("place") or {}).get("structure") != "2-4":
+        raise SystemExit(f"{case['id']}: the last-5-year benchmark is defined for city 2–4 unit cases; define it in the case file first")
+    last = json.loads((data / "asof_manifest.json").read_text())["last_year"]["permits_place_annual"]
+    df = pl.read_parquet(data / "permits_place_annual.parquet").filter(pl.col("year").is_between(last - 4, last))
+    if df["year"].n_unique() != 5:
+        raise SystemExit(f"{case['id']}: the as-of place table lacks some of {last - 4}–{last}")
+    per_year = df.group_by("year").agg((pl.col("units_2").fill_null(0) + pl.col("units_34").fill_null(0)).sum().alias("u"))["u"].mean()
+    return {"value": round(per_year * years, 1), "what": f"mean units in 2–4 unit buildings {last - 4}–{last} (as-of data) × {years} forecast years"}
 
 
 def _case_sha(case_id: str) -> str:
@@ -441,6 +543,14 @@ def prereg(case_id: str) -> None:
     dirty = _git("status", "--porcelain", "--", *PREREG_CLEAN)
     if dirty:
         raise SystemExit("commit code, assumption, validation and case changes before pre-registering:\n" + dirty)
+    fresh = None
+    if case["label"] == "fresh":
+        fc = json.loads(FRESH.read_text())
+        entry = next((c for c in fc["cases"] if c["id"] == case_id), None)
+        if not entry or "exposure" not in entry:
+            raise SystemExit(f"{case_id}: fresh_cases.json needs this case with its exposure table (D-083)")
+        fresh = {"pass_fail_rule": fc["pass_fail_rule"], "freeze_tag": require_freeze(_git("rev-parse", "HEAD")), "exposure": entry["exposure"],
+                 "external_timestamp": entry.get("external_timestamp", {"reference": None, "status": "pending (D-083)"})}
     _check_overlay(case_id)  # version and baseline-settings checks, again after any edit since the refit
     data = ASOF_ROOT / case_id
     man = json.loads((data / "asof_manifest.json").read_text())
@@ -485,8 +595,15 @@ def prereg(case_id: str) -> None:
                       "run_id": drun["run_id"], "command": drun["reproduce"]["command"], "as_of": drun["as_of"],
                       "forecast_80pct": extract(drun, case["forecast"]),
                       "report_also": {k: extract(drun, f) for k, f in zip(also, case.get("report_also", []))}}
+    if fresh:
+        f = case["forecast"]
+        base_q = (run["place"]["structure_2_4"]["baseline_five_year_total"] if f.get("measure") == "with_reform_2_4"
+                  else extract(run, {**f, "measure": "baseline"}))
+        fresh["benchmarks"] = {"no_reform_baseline_median": {"value": base_q["p50"], "what": "the model's no-reform baseline median, same quantity", "quantiles": base_q},
+                               "last5_average_x_years": last5_average(case, data, len(run["forecast_years"]))}
     result = {
         **({"disclosure": case["disclosure"]} if case.get("disclosure") else {}),
+        **(fresh or {}),
         **({"headline_score": case["headline_score"]} if case.get("headline_score") else {}),
         "case_id": case_id, "label": case["label"], "reform": case["reform"], "reform_date": case["reform_date"], "as_of_date": case["as_of_date"],
         "forecast_quantity": case["forecast"], "forecast_years": run["forecast_years"], "forecast_80pct": extract(run, case["forecast"]),
@@ -517,6 +634,8 @@ def score(case_id: str) -> None:
         raise SystemExit(f"{case_id}: the case file changed after pre-registration")
     if subprocess.run(["git", "merge-base", "--is-ancestor", pre["code_commit"], "HEAD"], cwd=ROOT).returncode != 0:
         raise SystemExit(f"{case_id}: the pre-registration's code commit {pre['code_commit'][:8]} is not in this history")
+    if case["label"] == "fresh" or pre.get("label") == "fresh":
+        require_freeze(pre["code_commit"])  # D-083: only a pre-registration made from the frozen model is scored
     rel = str(pre_path.relative_to(ROOT))
     commit = _git("log", "-1", "--format=%H", "--", rel)
     remotes = _git("branch", "-r", "--contains", commit)
@@ -528,6 +647,8 @@ def score(case_id: str) -> None:
     f = pre["forecast_80pct"]
     res = {"case_id": case_id, "label": case["label"], "actual": actual, "outcome_notes": outcome_notes, "forecast_80pct": f, "inside_80pct": f["p10"] <= actual <= f["p90"],
            "log_error": round(math.log((actual + 1) / (f["p50"] + 1)), 4),
+           "proper_scores": proper_scores(f, actual),
+           **({"fresh_rule": apply_fresh_rule(pre["pass_fail_rule"], f, pre["benchmarks"], actual)} if pre.get("label") == "fresh" else {}),
            "prereg_commit": _git("log", "-1", "--format=%H %cI", "--", rel), "prereg_on_remote": remotes.split()[0],
            "scored_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
     score_path.write_text(json.dumps(res, indent=1) + "\n")
