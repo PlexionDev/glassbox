@@ -61,11 +61,11 @@
 <text x="713.8" y="309" text-anchor="middle">2019</text>
 <rect x="709.8" y="46.8" width="8" height="215.3" fill="#cfcfcf"/>
 <circle cx="713.8" cy="103.8" r="3.5" fill="#1f4e79"/>
-<text x="58" y="328">Dots: ATT on log(1 + permits), every fitted year shown; solid line at 0 = the same change as the donors; grey</text>
+<text x="58" y="328">Dots: DiD ATT on log(1 + permits), every DiD year shown; solid line at 0 = the same change as the donors; grey</text>
 <text x="58" y="342">bars: middle 90% of 47 placebo (donor) estimates per year.</text>
 <text x="58" y="356">Pre-period spread (years 2007–2013 outside the base): max |ATT| 0.31, SD 0.12; smallest scored post ATT 0.11.</text>
 <text x="58" y="370">D-084 gate: inconclusive — no attribution (failed conditions by variant — main_base_2014_2016: b, c;</text>
 <text x="58" y="384">anticipation_free_base_2013_2015: b, c).</text>
 <text x="58" y="398" font-size="10" fill="#666">Source: Census BPS county annual permits (1-unit), 2007–2019. n = 53 CA counties; donors 1691 counties in 47 states.</text>
-<text x="58" y="412" font-size="10" fill="#666">Glassbox pipeline/effect_estimation.py, code 80d2f95, run 2026-10-16.</text>
+<text x="58" y="412" font-size="10" fill="#666">Glassbox pipeline/effect_estimation.py, code bc5655a, run 2026-10-16.</text>
 </svg>

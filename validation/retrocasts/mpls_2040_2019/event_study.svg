@@ -25,7 +25,7 @@
 <line x1="58" y1="34.0" x2="740" y2="34.0" stroke="#eee"/>
 <line x1="54" y1="34.0" x2="58" y2="34.0" stroke="#333"/>
 <text x="52" y="38.0" text-anchor="end">4</text>
-<text x="14" y="164.0" transform="rotate(-90 14 164.0)" text-anchor="middle">ATT, log(1 + permits)</text>
+<text x="14" y="164.0" transform="rotate(-90 14 164.0)" text-anchor="middle">ATT, log(1 + units)</text>
 <line x1="58" y1="138.0" x2="740" y2="138.0" stroke="#555"/>
 <text x="535.4" y="134.0" text-anchor="middle" fill="#333" font-size="10">0 = donors</text>
 <line x1="603.6" y1="34" x2="603.6" y2="294" stroke="#888" stroke-dasharray="4 3"/>
@@ -85,7 +85,7 @@
 <text x="726.4" y="309" text-anchor="middle">2024</text>
 <rect x="722.4" y="71.1" width="8" height="135.7" fill="#cfcfcf"/>
 <circle cx="726.4" cy="120.5" r="3.5" fill="#1f4e79"/>
-<text x="58" y="328">Dots: ATT on log(1 + permits), every fitted year shown; solid line at 0 = the same change as the donors; grey</text>
+<text x="58" y="328">Dots: DiD ATT on log(1 + units), every DiD year shown; solid line at 0 = the same change as the donors; grey</text>
 <text x="58" y="342">bars: middle 90% of 99 placebo (donor) estimates per year.</text>
 <text x="58" y="356">Pre-period spread (years 2000–2015 outside the base): max |ATT| 3.08, SD 0.95; smallest scored post ATT 0.67.</text>
 <text x="58" y="370">D-084 gate: inconclusive — no attribution (failed conditions by variant — main_base_2016_2018: a, b, c;</text>
@@ -94,5 +94,5 @@
 <text x="58" y="412" font-size="10" fill="#666">count_scale_did in effect_estimation.json.</text>
 <text x="58" y="426" font-size="10" fill="#666">Source: Census BPS place files; Minneapolis 2000–2018 as-of build, 2020–2024 D-079 score rows, 2019 left out (D-078). n =</text>
 <text x="58" y="440" font-size="10" fill="#666">1 treated city, 99 Northeast donor cities.</text>
-<text x="58" y="454" font-size="10" fill="#666">Glassbox pipeline/effect_estimation.py, code 80d2f95, run 2026-10-16.</text>
+<text x="58" y="454" font-size="10" fill="#666">Glassbox pipeline/effect_estimation.py, code bc5655a, run 2026-10-16.</text>
 </svg>

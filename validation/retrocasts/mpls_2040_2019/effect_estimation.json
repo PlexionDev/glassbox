@@ -80,35 +80,43 @@
      "donors": {
       "09285000": {
        "weight": 0.1108,
-       "effect_scored_units": 161.5
+       "effect_scored_units": 161.5,
+       "converged": true
       },
       "25017000": {
        "weight": 0.0383,
-       "effect_scored_units": 161.8
+       "effect_scored_units": 161.8,
+       "converged": true
       },
       "25209000": {
        "weight": 0.07,
-       "effect_scored_units": 161.7
+       "effect_scored_units": 161.7,
+       "converged": true
       },
       "34092000": {
        "weight": 0.0892,
-       "effect_scored_units": 181.5
+       "effect_scored_units": 181.5,
+       "converged": true
       },
       "34361000": {
        "weight": 0.0393,
-       "effect_scored_units": 163.5
+       "effect_scored_units": 163.5,
+       "converged": true
       },
       "36087500": {
        "weight": 0.0018,
-       "effect_scored_units": 167.2
+       "effect_scored_units": 167.2,
+       "converged": true
       },
       "36377000": {
        "weight": 0.3202,
-       "effect_scored_units": 162.6
+       "effect_scored_units": 162.6,
+       "converged": true
       },
       "42371800": {
        "weight": 0.3304,
-       "effect_scored_units": 160.1
+       "effect_scored_units": 160.1,
+       "converged": true
       }
      },
      "effect_range": [
@@ -263,39 +271,48 @@
      "donors": {
       "09061000": {
        "weight": 0.0979,
-       "effect_scored_units": 172.6
+       "effect_scored_units": 172.6,
+       "converged": true
       },
       "09285000": {
        "weight": 0.2605,
-       "effect_scored_units": 135.5
+       "effect_scored_units": 135.5,
+       "converged": true
       },
       "25209000": {
        "weight": 0.0276,
-       "effect_scored_units": 160.3
+       "effect_scored_units": 160.3,
+       "converged": true
       },
       "34092000": {
        "weight": 0.1004,
-       "effect_scored_units": 191.4
+       "effect_scored_units": 191.4,
+       "converged": true
       },
       "34257000": {
        "weight": 0.0126,
-       "effect_scored_units": 162.1
+       "effect_scored_units": 162.1,
+       "converged": true
       },
       "34361000": {
        "weight": 0.1164,
-       "effect_scored_units": 161.8
+       "effect_scored_units": 161.8,
+       "converged": true
       },
       "36377000": {
        "weight": 0.3448,
-       "effect_scored_units": 165.0
+       "effect_scored_units": 165.0,
+       "converged": true
       },
       "42323500": {
        "weight": 0.0375,
-       "effect_scored_units": 166.0
+       "effect_scored_units": 166.0,
+       "converged": true
       },
       "42493300": {
        "weight": 0.0023,
-       "effect_scored_units": 164.7
+       "effect_scored_units": 164.7,
+       "converged": true
       }
      },
      "effect_range": [
@@ -437,9 +454,9 @@
     "2015": 0.507
    },
    "placebo": {
-    "n_kept": 77,
-    "n_dropped": 22,
-    "p_log_rate_ratio": 0.449
+    "n_kept": 82,
+    "n_dropped": 17,
+    "p_log_rate_ratio": 0.482
    }
   },
   "anticipation_free_base_2015_2017": {
@@ -477,9 +494,9 @@
     "2018": 2.804
    },
    "placebo": {
-    "n_kept": 77,
-    "n_dropped": 22,
-    "p_log_rate_ratio": 0.269
+    "n_kept": 84,
+    "n_dropped": 15,
+    "p_log_rate_ratio": 0.329
    }
   },
   "note": "Ratio of pooled counts (two-period Poisson DiD): avoids log(1 + y) on Minneapolis's small counts; robustness line only, not part of the gate."

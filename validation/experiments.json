@@ -1674,11 +1674,11 @@
     "mpls_label": "inconclusive — no attribution (fails a, b, c in both variants)",
     "mpls_sc": "pre-RMSPE 0.24 / 0.25 converged, p_restricted 0.51 / 0.46",
     "mpls_did_pretrend": "3.08 vs 0.34; 2.65 vs 0.56; p 0.32 / 0.20",
-    "mpls_count_ratio": "rate ratio 2.01 / 3.31, pre-period ratios 0.0–1.05",
+    "mpls_count_ratio": "rate ratio 2.01 / 3.31, pre-period ratios 0.0–1.05 (base 2016–18) / 0.0–2.80 (base 2015–17); placebo p 0.48 / 0.33",
     "mpls_range_2020_24": "134 to 201",
     "tests": "clean synthetic case passes; poor-fit case inconclusive"
    },
-   "note": "Kept under the pre-registered rule: the tests show the gate passing a clean synthetic case and labelling a poor-fit case inconclusive, and both cases were re-run. Outcome as expected: both cases inconclusive — no attribution, so the scored cases' model-vs-effect comparisons are inconclusive (D-080 amended, card text replaced). Minneapolis also fails (a) as expected; California passes (a) once Frank–Wolfe runs to convergence, contrary to the review's three-donor concern (six donors, leave-one-out sign stable). The synthetic control and DiD share donors and series, so they are not independent. Thresholds disclosed as set after the D-080 numbers were public.",
+   "note": "Kept under the pre-registered rule: the tests show the gate passing a clean synthetic case and labelling a poor-fit case inconclusive, and both cases were re-run. Outcome as expected: both cases inconclusive — no attribution, so the scored cases' model-vs-effect comparisons are inconclusive (D-080 amended, card text replaced). Minneapolis also fails (a) as expected; California passes (a) once Frank–Wolfe runs to convergence, contrary to the review's three-donor concern (six donors, leave-one-out sign stable). The synthetic control and DiD share donors and series, so they are not independent. Thresholds disclosed as set after the D-080 numbers were public. Review fixes (same day, gate labels unchanged): unrounded p in the gate; zero-count count-scale placebos ranked as extreme instead of dropped; pre-period ratio range corrected for the 2015–17 base.",
    "closed": "2026-10-16"
   }
  ]
