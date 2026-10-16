@@ -4,44 +4,302 @@
  "total": 7,
  "states": {
   "12": {
-   "status": "accepted (E-039)",
-   "changed": {},
-   "seconds": 4.7
-  },
-  "33": {
-   "status": "accepted (E-039)",
-   "changed": {},
-   "seconds": 2.4
-  },
-  "39": {
-   "status": "accepted (E-039)",
-   "changed": {},
-   "seconds": 5.4
-  },
-  "42": {
-   "status": "accepted (E-039)",
+   "status": "accepted (E-037)",
    "changed": {
-    "fee_companion_documented_fees_five_year_p50": [
-     1817,
-     1847
+    "baseline_p50": [
+     905381,
+     907809
+    ],
+    "baseline_p10": [
+     775811,
+     778303
+    ],
+    "baseline_p90": [
+     1007190,
+     1009850
+    ],
+    "adu_benchmark_five_year_p50": [
+     17268,
+     20551
+    ],
+    "missing_middle_benchmark_five_year_p50": [
+     26447,
+     27826
+    ],
+    "parking_benchmark_five_year_p50": [
+     10315,
+     7705
+    ],
+    "tod_benchmark_five_year_p50": [
+     2433,
+     3335
+    ],
+    "fee_benchmark_five_year_p50": [
+     58820,
+     43693
+    ],
+    "net_homes_p50": [
+     925982,
+     928365
     ]
    },
    "seconds": 4.7
   },
+  "33": {
+   "status": "accepted (E-037)",
+   "changed": {
+    "baseline_p50": [
+     24074,
+     24145
+    ],
+    "baseline_p10": [
+     22274,
+     22328
+    ],
+    "baseline_p90": [
+     25297,
+     25355
+    ],
+    "adu_benchmark_five_year_p50": [
+     52,
+     50
+    ],
+    "missing_middle_benchmark_five_year_p50": [
+     931,
+     1041
+    ],
+    "parking_benchmark_five_year_p50": [
+     256,
+     194
+    ],
+    "tod_benchmark_five_year_p50": [
+     61,
+     75
+    ],
+    "fee_benchmark_five_year_p50": [
+     1360,
+     1001
+    ],
+    "net_homes_p50": [
+     23313,
+     23381
+    ]
+   },
+   "seconds": 2.3
+  },
+  "39": {
+   "status": "accepted (E-037)",
+   "changed": {
+    "baseline_p50": [
+     152763,
+     153220
+    ],
+    "baseline_p10": [
+     143999,
+     144313
+    ],
+    "baseline_p90": [
+     160790,
+     161216
+    ],
+    "adu_benchmark_five_year_p50": [
+     4849,
+     6587
+    ],
+    "missing_middle_benchmark_five_year_p50": [
+     6027,
+     7878
+    ],
+    "parking_benchmark_five_year_p50": [
+     3086,
+     2249
+    ],
+    "tod_benchmark_five_year_p50": [
+     314,
+     652
+    ],
+    "fee_benchmark_five_year_p50": [
+     10610,
+     7739
+    ],
+    "net_homes_p50": [
+     188438,
+     188678
+    ]
+   },
+   "seconds": 5.2
+  },
+  "42": {
+   "status": "accepted (E-037)",
+   "changed": {
+    "baseline_p50": [
+     124779,
+     125107
+    ],
+    "baseline_p10": [
+     117188,
+     117478
+    ],
+    "baseline_p90": [
+     133076,
+     133353
+    ],
+    "adu_benchmark_five_year_p50": [
+     8293,
+     9444
+    ],
+    "missing_middle_benchmark_five_year_p50": [
+     6819,
+     7581
+    ],
+    "parking_benchmark_five_year_p50": [
+     1905,
+     1421
+    ],
+    "tod_benchmark_five_year_p50": [
+     10454,
+     12963
+    ],
+    "fee_benchmark_five_year_p50": [
+     8618,
+     6368
+    ],
+    "fee_companion_documented_fees_five_year_p50": [
+     1847,
+     1383
+    ],
+    "net_homes_p50": [
+     152775,
+     153202
+    ]
+   },
+   "seconds": 4.5
+  },
   "48": {
-   "status": "accepted (E-039)",
-   "changed": {},
-   "seconds": 11.2
+   "status": "accepted (E-037)",
+   "changed": {
+    "baseline_p50": [
+     1106860,
+     1109320
+    ],
+    "baseline_p10": [
+     1017630,
+     1020010
+    ],
+    "baseline_p90": [
+     1189190,
+     1191910
+    ],
+    "adu_benchmark_five_year_p50": [
+     33730,
+     36600
+    ],
+    "missing_middle_benchmark_five_year_p50": [
+     44405,
+     44238
+    ],
+    "parking_benchmark_five_year_p50": [
+     16115,
+     12212
+    ],
+    "tod_benchmark_five_year_p50": [
+     8109,
+     9246
+    ],
+    "fee_benchmark_five_year_p50": [
+     83939,
+     61633
+    ],
+    "net_homes_p50": [
+     1144490,
+     1147770
+    ]
+   },
+   "seconds": 11.3
   },
   "53": {
-   "status": "accepted (E-039)",
-   "changed": {},
-   "seconds": 3.5
+   "status": "accepted (E-037)",
+   "changed": {
+    "baseline_p50": [
+     179707,
+     180358
+    ],
+    "baseline_p10": [
+     157249,
+     157777
+    ],
+    "baseline_p90": [
+     204600,
+     204978
+    ],
+    "adu_benchmark_five_year_p50": [
+     7289,
+     8256
+    ],
+    "missing_middle_benchmark_five_year_p50": [
+     8537,
+     9245
+    ],
+    "parking_benchmark_five_year_p50": [
+     3330,
+     2490
+    ],
+    "tod_benchmark_five_year_p50": [
+     3279,
+     3990
+    ],
+    "fee_benchmark_five_year_p50": [
+     12293,
+     9183
+    ],
+    "net_homes_p50": [
+     183317,
+     183779
+    ]
+   },
+   "seconds": 3.4
   },
   "06": {
-   "status": "accepted (E-039)",
-   "changed": {},
-   "seconds": 4.5
+   "status": "accepted (E-037)",
+   "changed": {
+    "baseline_p50": [
+     525153,
+     526531
+    ],
+    "baseline_p10": [
+     474997,
+     476467
+    ],
+    "baseline_p90": [
+     565594,
+     567446
+    ],
+    "adu_benchmark_five_year_p50": [
+     82944,
+     84056
+    ],
+    "missing_middle_benchmark_five_year_p50": [
+     60896,
+     57824
+    ],
+    "parking_benchmark_five_year_p50": [
+     7395,
+     5551
+    ],
+    "tod_benchmark_five_year_p50": [
+     51787,
+     54138
+    ],
+    "fee_benchmark_five_year_p50": [
+     35754,
+     26307
+    ],
+    "net_homes_p50": [
+     531309,
+     532819
+    ]
+   },
+   "seconds": 4.4
   }
  }
 }

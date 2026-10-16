@@ -40,7 +40,7 @@ async function main(): Promise<void> {
   const central: Draws = new Map(files.flatMap((f) => f.parameters.map((p) => [p.id, Float64Array.of(p.value)] as const)));
   const elig = parseYaml(readFileSync("assumptions/eligibility.yaml", "utf8")) as AssumptionFile;
   const kOf = (cls: string) => elig.parameters.find((p) => p.id === `eligible_k_${cls}`)!.value;
-  const sigma = central.get("yield_dispersion")![0]!;
+  let sigma = central.get("yield_dispersion")![0]!; // varied only by --sigma-check
   const rates = await read<{ year: number; ust_10y_pct: number | null; partial_year: boolean }>("treasury_yields_annual", ["year", "ust_10y_pct", "partial_year"]);
   const treasury = (rates.filter((r) => !r.partial_year && r.ust_10y_pct != null).sort((a, b) => Number(b.year) - Number(a.year))[0]!.ust_10y_pct ?? 4) / 100;
 
@@ -88,13 +88,32 @@ async function main(): Promise<void> {
     return normalCdf(Math.log(r.valueCeiling[0]! / r.costFloor[0]!) / sigma);
   };
   const cache = new Map<string, number>();
-  const P = (o: Obs, m: number) => { const k = `${o.geoid}|${m}`; if (!cache.has(k)) cache.set(k, pencil(o, m)); return cache.get(k)!; };
+  const P = (o: Obs, m: number) => { const k = `${o.geoid}|${m}|${sigma}`; if (!cache.has(k)) cache.set(k, pencil(o, m)); return cache.get(k)!; };
   const level = (os: Obs[], m: number) => os.reduce((s, o) => s + o.observed, 0) / os.reduce((s, o) => s + P(o, m) * o.lots, 0);
   const nll = (os: Obs[], m: number) => { const A = level(os, m); return os.reduce((s, o) => { const mu = A * P(o, m) * o.lots; return s + mu - (mu > 0 ? o.observed * Math.log(mu) : 0); }, 0); };
   const fit = (os: Obs[]) => GRID.reduce((b, m) => { const v = nll(os, m); return v < b.v ? { m, v } : b; }, { m: NaN, v: Infinity }).m;
   const err = (o: Obs, os: Obs[], m: number) => Math.log((o.observed + 0.5) / (level(os, m) * P(o, m) * o.lots + 0.5));
   const mae = (xs: number[]) => xs.reduce((s, x) => s + Math.abs(x), 0) / xs.length;
 
+  if (process.argv.includes("--sigma-check")) {
+    // E-037 check: across σ's range, refit the level on tuning counties (multiplier 1) and compare estimated with
+    // observed single-family permits in steadily building counties (Allegheny, York), plus hide-one error overall.
+    const named = ["42003", "42133"];
+    const rows = [0.35, 0.57, 0.71, 0.97, 1.2, 1.5, 2.0].map((s) => {
+      sigma = s;
+      const A = level(tune, 1);
+      const counties = Object.fromEntries(named.map((g) => {
+        const o = obs.find((x) => x.geoid === g);
+        if (!o) return [g, "not a steadily building county"];
+        if (lockedByRule(g)) return [g, "locked test county (not scored)"];
+        return [g, { observed_per_year: Math.round(o.observed), estimated_per_year: Math.round(A * P(o, 1) * o.lots), share_that_pencils: Number(P(o, 1).toFixed(3)) }];
+      }));
+      return { sigma: s, level: Number(A.toPrecision(3)), tuning_hide_one_mae: Number(mae(tune.map((o) => err(o, tune.filter((q) => q !== o), 1))).toFixed(3)), counties };
+    });
+    writeFileSync("validation/sigma_building_check.json", JSON.stringify({ method: "multiplier fixed at 1; level A refit on tuning counties at each σ; estimate = A × P_pencil(σ) × single-family lots; observed = mean single-family permits 2020–2024 (E-037)", tuning_counties: tune.length, rows }, null, 1) + "\n");
+    console.log(JSON.stringify(rows, null, 1));
+    return;
+  }
   if (validate) {
     // Validation of the descriptive value gap (D-061): locked counties, multiplier fixed at 1, scored once.
     const VALIDATION_FILE = "validation/final_value_gap_validation.json";

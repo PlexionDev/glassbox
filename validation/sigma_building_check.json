@@ -1,0 +1,125 @@
+{
+ "method": "multiplier fixed at 1; level A refit on tuning counties at each σ; estimate = A × P_pencil(σ) × single-family lots; observed = mean single-family permits 2020–2024 (E-037)",
+ "tuning_counties": 1108,
+ "rows": [
+  {
+   "sigma": 0.35,
+   "level": 0.0195,
+   "tuning_hide_one_mae": 0.833,
+   "counties": {
+    "42003": {
+     "observed_per_year": 1317,
+     "estimated_per_year": 3904,
+     "share_that_pencils": 0.536
+    },
+    "42133": {
+     "observed_per_year": 990,
+     "estimated_per_year": 1325,
+     "share_that_pencils": 0.557
+    }
+   }
+  },
+  {
+   "sigma": 0.57,
+   "level": 0.0204,
+   "tuning_hide_one_mae": 0.701,
+   "counties": {
+    "42003": {
+     "observed_per_year": 1317,
+     "estimated_per_year": 3989,
+     "share_that_pencils": 0.522
+    },
+    "42133": {
+     "observed_per_year": 990,
+     "estimated_per_year": 1335,
+     "share_that_pencils": 0.535
+    }
+   }
+  },
+  {
+   "sigma": 0.71,
+   "level": 0.0209,
+   "tuning_hide_one_mae": 0.676,
+   "counties": {
+    "42003": {
+     "observed_per_year": 1317,
+     "estimated_per_year": 4051,
+     "share_that_pencils": 0.518
+    },
+    "42133": {
+     "observed_per_year": 990,
+     "estimated_per_year": 1350,
+     "share_that_pencils": 0.528
+    }
+   }
+  },
+  {
+   "sigma": 0.97,
+   "level": 0.0216,
+   "tuning_hide_one_mae": 0.663,
+   "counties": {
+    "42003": {
+     "observed_per_year": 1317,
+     "estimated_per_year": 4147,
+     "share_that_pencils": 0.513
+    },
+    "42133": {
+     "observed_per_year": 990,
+     "estimated_per_year": 1375,
+     "share_that_pencils": 0.521
+    }
+   }
+  },
+  {
+   "sigma": 1.2,
+   "level": 0.0221,
+   "tuning_hide_one_mae": 0.66,
+   "counties": {
+    "42003": {
+     "observed_per_year": 1317,
+     "estimated_per_year": 4212,
+     "share_that_pencils": 0.511
+    },
+    "42133": {
+     "observed_per_year": 990,
+     "estimated_per_year": 1392,
+     "share_that_pencils": 0.517
+    }
+   }
+  },
+  {
+   "sigma": 1.5,
+   "level": 0.0225,
+   "tuning_hide_one_mae": 0.661,
+   "counties": {
+    "42003": {
+     "observed_per_year": 1317,
+     "estimated_per_year": 4274,
+     "share_that_pencils": 0.508
+    },
+    "42133": {
+     "observed_per_year": 990,
+     "estimated_per_year": 1409,
+     "share_that_pencils": 0.513
+    }
+   }
+  },
+  {
+   "sigma": 2,
+   "level": 0.023,
+   "tuning_hide_one_mae": 0.665,
+   "counties": {
+    "42003": {
+     "observed_per_year": 1317,
+     "estimated_per_year": 4343,
+     "share_that_pencils": 0.506
+    },
+    "42133": {
+     "observed_per_year": 990,
+     "estimated_per_year": 1429,
+     "share_that_pencils": 0.51
+    }
+   }
+  }
+ ]
+}

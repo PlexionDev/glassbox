@@ -4,23 +4,133 @@
  "total": 3,
  "states": {
   "33": {
-   "status": "accepted (E-039)",
-   "changed": {},
-   "seconds": 1.4
+   "status": "accepted (E-037)",
+   "changed": {
+    "baseline_p50": [
+     24074,
+     24145
+    ],
+    "baseline_p10": [
+     22274,
+     22328
+    ],
+    "baseline_p90": [
+     25297,
+     25355
+    ],
+    "adu_benchmark_five_year_p50": [
+     52,
+     50
+    ],
+    "missing_middle_benchmark_five_year_p50": [
+     913,
+     1016
+    ],
+    "parking_benchmark_five_year_p50": [
+     256,
+     194
+    ],
+    "tod_benchmark_five_year_p50": [
+     61,
+     75
+    ],
+    "fee_benchmark_five_year_p50": [
+     1358,
+     999
+    ],
+    "net_homes_p50": [
+     23313,
+     23381
+    ]
+   },
+   "seconds": 1.3
   },
   "42": {
-   "status": "accepted (E-039)",
+   "status": "accepted (E-037)",
    "changed": {
+    "baseline_p50": [
+     124779,
+     125107
+    ],
+    "baseline_p10": [
+     117188,
+     117478
+    ],
+    "baseline_p90": [
+     133076,
+     133353
+    ],
+    "adu_benchmark_five_year_p50": [
+     8379,
+     9528
+    ],
+    "missing_middle_benchmark_five_year_p50": [
+     6710,
+     7432
+    ],
+    "parking_benchmark_five_year_p50": [
+     1904,
+     1420
+    ],
+    "tod_benchmark_five_year_p50": [
+     10069,
+     12517
+    ],
+    "fee_benchmark_five_year_p50": [
+     8612,
+     6365
+    ],
     "fee_companion_documented_fees_five_year_p50": [
-     1816,
-     1846
+     1846,
+     1382
+    ],
+    "net_homes_p50": [
+     152775,
+     153202
     ]
    },
    "seconds": 3.3
   },
   "44": {
-   "status": "accepted (E-039)",
-   "changed": {},
+   "status": "accepted (E-037)",
+   "changed": {
+    "baseline_p50": [
+     7689,
+     7712
+    ],
+    "baseline_p10": [
+     7092,
+     7107
+    ],
+    "baseline_p90": [
+     8189,
+     8208
+    ],
+    "adu_benchmark_five_year_p50": [
+     941,
+     1040
+    ],
+    "missing_middle_benchmark_five_year_p50": [
+     1039,
+     1132
+    ],
+    "parking_benchmark_five_year_p50": [
+     148,
+     116
+    ],
+    "tod_benchmark_five_year_p50": [
+     420,
+     489
+    ],
+    "fee_benchmark_five_year_p50": [
+     591,
+     438
+    ],
+    "net_homes_p50": [
+     14051,
+     14084
+    ]
+   },
    "seconds": 1
   }
  }

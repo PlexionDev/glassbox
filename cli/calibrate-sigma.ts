@@ -29,7 +29,7 @@ import { aduPrototype, makeRng, medianHomeDensity, param, proForma, roomShareCen
 
 const DATA = "data/processed";
 const TUNING_YEARS = [2022, 2023];
-const SIGMA_GRID = Array.from({ length: 111 }, (_, i) => 0.1 + i * 0.01);
+const SIGMA_GRID = Array.from({ length: 191 }, (_, i) => 0.1 + i * 0.01); // 0.10–2.00 (E-037)
 const BOOTSTRAP = 1000;
 
 async function read<T>(table: string, columns: string[]): Promise<T[]> {

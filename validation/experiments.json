@@ -984,7 +984,20 @@
    "expected": "point estimate unchanged (0.57); bootstrap 90th percentile above 1.2",
    "rule": "widen yield_dispersion's maximum to the new bootstrap 90th percentile if it rises (honesty: never narrow); point estimate and mode unchanged unless the fit moves; re-run every dependent check (golden, transfer, cost check)",
    "registered": "2026-10-16",
-   "decision": "pending"
+   "decision": "keep",
+   "before": {
+    "sigma_range": "0.35 / 0.57 / 1.2",
+    "bootstrap_p90": "1.2 (21% at grid top)",
+    "PA_golden": "fees 8,612; parking 1,904; ADU 8,379; TOD 10,069 (E-038 state)"
+   },
+   "after": {
+    "sigma_range": "0.35 / 0.57 / 2.0",
+    "bootstrap_p10_p50_p75_p90": "0.36 / 0.61 / 1.04 / 2.0 (14% at the new top)",
+    "PA_golden_shift": "fees and parking about -25%, ADU about +14%, TOD about +24%, baseline unchanged",
+    "building_check_steady_counties": "Allegheny estimate 3,989 → 4,343 per year (observed 1,317) and York 1,335 → 1,429 (observed 990) from σ 0.57 to 2.0; share that pencils 0.52 → 0.51 and 0.54 → 0.51; hide-one error over 1,108 tuning counties 0.701 (σ 0.57) → 0.660 (1.2) → 0.665 (2.0)"
+   },
+   "note": "Approved by Paul (2026-10-16). Check he asked for (validation/sigma_building_check.json): the wider σ keeps building rates in steadily building counties realistic — Allegheny and York sit near break-even, so σ barely moves them, and the fit across steady counties is as good or better at σ 1.2–2.0 than at 0.57. Separate issue found: the lots-based building estimate is ~3× too high for Allegheny at any σ (large, slow-building single-family stock) — logged for Stage B, not caused by σ.",
+   "closed": "2026-10-16"
   },
   {
    "id": "E-038",
