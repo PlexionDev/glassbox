@@ -125,12 +125,20 @@ async function main(): Promise<void> {
     }
   }
 
+  const stateLogRef = (st: string) => {
+    let w = 0, s = 0;
+    for (const [g, a] of acs) if (g.startsWith(st) && a.units_1_detached && a.median_value_usd) { w += a.units_1_detached; s += a.units_1_detached * Math.log(a.median_value_usd); }
+    return w > 0 ? s / w : logRef;
+  };
   const est = rows.map((r) => {
     const a = acs.get(r.countyGeoid)!, k = county.get(r.countyGeoid)!;
     const hu = r.state === "OR" ? orHU.get(r.place) ?? 0 : placeHU.get(`NH|${r.place} town`) ?? placeHU.get(`NH|${r.place}`) ?? 0;
     const sfd = hu * (a.units_1_detached ?? 0) / Math.max(1, a.housing_units ?? 1);
     const t = cls(r.countyGeoid);
-    return { ...r, type: t, estimated: level(t) * pencil(a.median_gross_rent_usd ?? 0, k.scaler, r.year) * sfd * vf(a.median_value_usd), hu };
+    // E-017: outside California the value term compares the county with its own state.
+    const stateRef = stateLogRef(k.state);
+    const within = a.median_value_usd && a.median_value_usd > 0 ? Math.exp(beta * (Math.log(a.median_value_usd) - stateRef)) : 1;
+    return { ...r, type: t, estimated: level(t) * pencil(a.median_gross_rent_usd ?? 0, k.scaler, r.year) * sfd * within, hu };
   }).filter((r) => r.hu > 0);
 
   const summarize = (xs: typeof est) => {
@@ -141,7 +149,7 @@ async function main(): Promise<void> {
     return { place_years: xs.length, observed: o, estimated: Math.round(e), ratio_observed_over_estimated: Number(ratio.toFixed(2)), ratio_90pct: [Number(lo.toFixed(2)), Number(hi.toFixed(2))], transfers: ratio >= BAND[0] && ratio <= BAND[1] };
   };
   const result = {
-    method: "California per-type ADU uptake levels (tuning counties 2022–2023, σ from the single-level fit, home-value term at its central β, E-015) applied to places outside California with their county's rent, cost scaler, home value and single-family share; county type of the place's county (D-057)",
+    method: "California per-type ADU uptake levels (tuning counties 2022–2023, σ from the single-level fit, home-value term at its central β relative to each state's own value level, E-015/E-017) applied to places outside California with their county's rent, cost scaler, home value and single-family share; county type of the place's county (D-057)",
     band_fixed_in_advance: BAND,
     levels_per_1000_penciling_lots: Object.fromEntries((["rural", "suburban", "urban"] as Cls[]).map((t) => [t, Number((1000 * level(t)).toFixed(2))])),
     oregon_2021_2023: Object.fromEntries((["rural", "suburban", "urban"] as Cls[]).map((t) => [t, summarize(est.filter((r) => r.state === "OR" && r.type === t))])),

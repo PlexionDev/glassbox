@@ -225,7 +225,13 @@ export function runAduBenchmark(args: {
   const beta = get(params, "adu_uptake_home_value_elasticity");
   const calWeight = args.calibration.reduce((s, o) => s + o.sfDetached, 0);
   const logRef = calWeight > 0 ? args.calibration.reduce((s, o) => s + o.sfDetached * Math.log(Math.max(1, o.medianValue)), 0) / calWeight : 0;
-  const valueFactor = (value: number, d: number) => (value > 0 ? Math.exp(beta[d]! * (Math.log(value) - logRef)) : 1);
+  const valueFactor = (value: number, d: number, ref = logRef) => (value > 0 ? Math.exp(beta[d]! * (Math.log(value) - ref)) : 1);
+  // β comes from differences between counties within California, so outside it the term compares each county
+  // with its own state (exposure-weighted); the cross-state level is the transfer factor's job (E-017).
+  const stateWeight = counties.reduce((s, c) => s + (c.medianValue > 0 ? c.sfDetached : 0), 0);
+  const countyRef = args.outsideCalibrationState && stateWeight > 0
+    ? counties.reduce((s, c) => s + (c.medianValue > 0 ? c.sfDetached * Math.log(c.medianValue) : 0), 0) / stateWeight
+    : logRef;
   // Uptake level per county type, per draw (D-057): California's observed permits over its penciling lots.
   const TYPES = ["rural", "suburban", "urban"] as const;
   const levels = Object.fromEntries(TYPES.map((t) => [t, new Float64Array(D)])) as Record<(typeof TYPES)[number], Float64Array>;
@@ -259,8 +265,9 @@ export function runAduBenchmark(args: {
         const owner = 1 - law.ownerOccupancyShare[d]! * (c.renterShareDetached ?? 0) * law.ownerRuleBlocks[d]!;
         lawShare = parking * owner;
       }
-      // Uptake among penciling lots: California's level for this county type (D-057), scaled by home value (E-011).
-      let uptake = (c.densityClass ? levels[c.densityClass] : pooled)[d]! * valueFactor(c.medianValue, d) * (transfer ? transfer[d]! : 1);
+      // Uptake among penciling lots: California's level for this county type (D-057), scaled by home value (E-011;
+      // relative to the county's own state outside California, E-017).
+      let uptake = (c.densityClass ? levels[c.densityClass] : pooled)[d]! * valueFactor(c.medianValue, d, countyRef) * (transfer ? transfer[d]! : 1);
       if (uptake > 1) {
         uptake = 1;
         capped++;

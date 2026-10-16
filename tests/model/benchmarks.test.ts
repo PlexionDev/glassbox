@@ -203,3 +203,12 @@ test("ADU uptake scales with home value (E-011): pricier counties build more, eq
   const beta = params.get("adu_uptake_home_value_elasticity")!;
   assert.ok(dear / same > 2 ** Math.min(...beta) * 0.7); // roughly 2^β, damped only by the uptake cap and ramp
 });
+
+test("Outside California the home-value term is relative to the state (E-017): scaling every value leaves the total", () => {
+  const cs = (k: number) => [county({ geoid: "a", medianGrossRent: 2000, densityClass: "suburban", medianValue: 200000 * k }),
+    county({ geoid: "b", medianGrossRent: 2000, densityClass: "suburban", medianValue: 400000 * k })];
+  const run = (k: number) => runAduBenchmark({ counties: cs(k), reference: ref, treasury10y: 0.043, years, draws: D, params, minSqft: 600, calibration, outsideCalibrationState: true });
+  const a = run(1), b = run(3);
+  assert.ok(Math.abs(a.state.total.p50 - b.state.total.p50) < 1e-6 * a.state.total.p50 + 1e-9, `${a.state.total.p50} vs ${b.state.total.p50}`);
+  assert.ok(a.counties[1]!.total.p50 > a.counties[0]!.total.p50); // the pricier county still builds more
+});

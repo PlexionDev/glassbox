@@ -455,6 +455,36 @@
    "expected": "California hide-one-county unchanged from E-015 (×1.91); transfer ratios near their pre-E-015 values (Oregon about 0.3–0.5, NH about 0.8 before the factor); each state's ADU total within about ±25% of its pre-E-015 golden value, shifted toward its pricier counties",
    "rule": "keep if California is unchanged, transfer cells inside 0.5–2.0 after applying the central transfer factor are at least 3 of 5, and no state's golden ADU total moves more than ±25% from pre-E-015 without an explanation; otherwise revert E-015 outside California",
    "registered": "2026-10-15",
+   "decision": "keep",
+   "before": {
+    "transfer_with_factor": "OR 0.91, 0.60, 0.71; NH 2.49, 2.05 (3/5)",
+    "fixture_adu_PA": 2043,
+    "fixture_adu_NH": 29,
+    "fixture_adu_RI": 289
+   },
+   "after": {
+    "transfer_with_factor": "OR 0.54, 0.35, 0.42; NH 1.18, 0.97 (3/5)",
+    "fixture_adu_PA": 8848,
+    "fixture_adu_NH": 68,
+    "fixture_adu_RI": 616,
+    "vs_pre_E015": "PA +27%, NH +17%, RI -6%",
+    "ca_typical_miss": 1.91
+   },
+   "note": "Rule met: California unchanged (×1.91), 3/5 transfer cells in band with the central factor (New Hampshire back in band), state totals within ±25% of pre-E-015 except PA +27%, explained: (a) convexity of the value term, +4.8% for PA; (b) with the value term the California rural level at the reference value is ×1.5 the old rural level (California's rural counties are also its cheapest), and PA's rural counties now get that level at PA's own value level. (b) is a type–value confound that probably overstates rural uptake outside California (Oregon rural 0.80 → 0.54); tested next in E-018.",
+   "closed": "2026-10-15"
+  },
+  {
+   "id": "E-018",
+   "date": "2026-10-15",
+   "stage": "A1 ADU uptake",
+   "title": "Value term measured within county type (removes the type–value confound)",
+   "hypothesis": "In California, county type and home value move together (rural counties are cheapest), so fitting the value term against one California reference pushes the rural level up and the urban level down; outside California counties are then compared with their state's average value. Measuring value relative to the average of the same county type — in California for the fit, and within the state outside it — keeps each type's level at its typical value and uses β only for differences within a type",
+   "role": "tuning",
+   "change": "reference for the value term = exposure-weighted average log value of the same county type (California tuning counties for the fit and for California runs; the state's counties of that type outside California, falling back to the state average when a state has none of that type); transfer test the same way",
+   "decisions": "D-064",
+   "expected": "California hide-one-county close to E-015/E-017 (about ×1.9–2.1; β may shrink because part of the value effect was between types); rural level near its pre-E-015 value (about 5.4 per 1,000 penciling lots); Oregon rural transfer ratio back toward 0.8 with the factor; PA total near its pre-E-015 value",
+   "rule": "keep if California hide-one typical miss is within one paired SE of E-017's (or better), transfer cells in band with the central factor ≥ 3/5, and every fixture state total within ±25% of pre-E-015; otherwise keep E-017",
+   "registered": "2026-10-15",
    "decision": "pending"
   }
  ]
