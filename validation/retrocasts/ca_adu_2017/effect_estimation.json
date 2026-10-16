@@ -1,0 +1,162 @@
+{
+ "case": "ca_adu_2017",
+ "outcome": "BPS 1-unit permits by county, 2007–2019",
+ "treated_counties": 53,
+ "control_counties": 1691,
+ "excluded": "Oregon and New Hampshire (own ADU reforms), Michigan (sealed Grand Rapids's county), sealed cities' counties",
+ "did": {
+  "att_log_by_year": {
+   "2007": -0.0902,
+   "2008": -0.3639,
+   "2009": -0.431,
+   "2010": -0.4087,
+   "2011": -0.4291,
+   "2012": -0.4197,
+   "2013": -0.3331,
+   "2014": -0.2385,
+   "2015": -0.1128,
+   "2017": -0.0592,
+   "2018": -0.012,
+   "2019": 0.0146
+  },
+  "counterfactual_units": {
+   "2018": 55521.2,
+   "2019": 55955.7
+  },
+  "actual_units": {
+   "2018": 58808.0,
+   "2019": 58541.0
+  },
+  "effect_units": 5872.1,
+  "counterfactual_total": 111476.9,
+  "pre_trend_att": {
+   "2007": -0.0902,
+   "2008": -0.3639,
+   "2009": -0.431,
+   "2010": -0.4087,
+   "2011": -0.4291,
+   "2012": -0.4197,
+   "2013": -0.3331,
+   "2014": -0.2385,
+   "2015": -0.1128
+  },
+  "max_abs_pre_trend": 0.431
+ },
+ "did_placebo_states": {
+  "n": 47,
+  "treated_effect_share": 0.0527,
+  "share_of_placebos_as_large": 0.681
+ },
+ "synthetic_control": {
+  "weights": {
+   "08": 0.0079,
+   "10": 0.1802,
+   "13": 0.5185,
+   "21": 0.1251,
+   "29": 0.0725,
+   "30": 0.0231,
+   "49": 0.0517
+  },
+  "counterfactual_units": {
+   "2017": 55278.5,
+   "2018": 57186.7,
+   "2019": 57285.6
+  },
+  "actual_units": {
+   "2017": 57088.0,
+   "2018": 58808.0,
+   "2019": 58541.0
+  },
+  "effect_units": 4686.2,
+  "counterfactual_total": 169750.8,
+  "rmspe_pre_index": 0.0186,
+  "rmspe_post_index": 0.0423,
+  "post_pre_ratio": 2.28,
+  "path_index": {
+   "2007": [
+    1.827,
+    1.818
+   ],
+   "2008": [
+    0.867,
+    0.901
+   ],
+   "2009": [
+    0.683,
+    0.657
+   ],
+   "2010": [
+    0.687,
+    0.666
+   ],
+   "2011": [
+    0.58,
+    0.602
+   ],
+   "2012": [
+    0.743,
+    0.752
+   ],
+   "2013": [
+    0.992,
+    0.996
+   ],
+   "2014": [
+    1.05,
+    1.061
+   ],
+   "2015": [
+    1.223,
+    1.203
+   ],
+   "2016": [
+    1.347,
+    1.344
+   ],
+   "2017": [
+    1.53,
+    1.482
+   ],
+   "2018": [
+    1.576,
+    1.533
+   ],
+   "2019": [
+    1.569,
+    1.535
+   ]
+  },
+  "scored_years": {
+   "counterfactual_total": 114472.3,
+   "effect_units": 2876.7
+  }
+ },
+ "synthetic_placebo_space": {
+  "n": 47,
+  "treated_post_pre_ratio": 2.28,
+  "share_of_placebos_as_large": 0.766
+ },
+ "synthetic_placebo_time": {
+  "fake_reform": 2013,
+  "post_pre_ratio": 4.617,
+  "effect_units_2013_2015": 8517.7
+ },
+ "model": {
+  "baseline_2018_2019": {
+   "p10": 151192,
+   "p50": 209663,
+   "p90": 321753
+  },
+  "adu_increment_net_2018_2019": {
+   "p10": 6315,
+   "p50": 11682,
+   "p90": 20752
+  },
+  "adu_gross_2018_2019": {
+   "p10": 6848,
+   "p50": 12618,
+   "p90": 22442
+  },
+  "note": "The model's baseline is all permits (units_total); the estimators use 1-unit permits, where detached ADUs are counted when BPS counts them at all (conversions are excluded by BPS definition), so the effect comparison is with the ADU increment, not the baseline level."
+ }
+}

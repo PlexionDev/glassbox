@@ -26,7 +26,8 @@
    "prereg_commit": "d669f5dd87a13ac42212c2f6ae2ce80a749df92d",
    "pushed": "2026-10-16T16:55:58Z",
    "decision": "D-075",
-   "benchmark_change_after_scoring": "The ADU benchmark definition was tightened after this case was scored: its level is now fitted on detached permits only (E-054, D-076), and future ADU cases are scored on detached-only outcomes where the data allow. This case stands as pre-registered: gross all-type ADUs on both the forecast and the outcome side."
+   "benchmark_change_after_scoring": "The ADU benchmark definition was tightened after this case was scored: its level is now fitted on detached permits only (E-054, D-076), and future ADU cases are scored on detached-only outcomes where the data allow. This case stands as pre-registered: gross all-type ADUs on both the forecast and the outcome side.",
+   "effect_estimation": "Inconclusive (D-080): on BPS 1-unit permits, difference-in-differences fails its pre-trend check (California ran about 0.4 log points below other states in 2009–2012 relative to 2016) and estimates +5,900 over 2018–19; synthetic control estimates +2,900 and its fake-2013 placebo looks larger; both sit inside their placebo distributions. BPS counts ADUs only partly (no conversions), so the effect is too small to detect against about 110,000 1-unit permits; the model's ADU increment (11,682 net) can be neither confirmed nor rejected."
   },
   {
    "case": "mpls_2040_2019",
@@ -64,7 +65,8 @@
    "sealing_exception": "D-078: the outcome was read through an in-memory filter from region files that also hold sealed Grand Rapids's years",
    "prereg_commit": "2c83b57f35a4d6b8a996982074cf617f69c70057",
    "pushed": "2026-10-16T19:50:21Z",
-   "decisions": "D-072, D-078"
+   "decisions": "D-072, D-078",
+   "effect_estimation": "Leans increment (D-080), not significant: synthetic control (8 Northeast cities) gives a no-reform counterfactual of 111 for 2020–24, the same as the model's baseline median, and an effect of 155 vs the model's 180 (about 16% high); difference-in-differences fails its pre-trend check (Minneapolis rose from near zero in 2010 to 49 in 2018) and is not credible. Neither estimate stands out from its placebos."
   }
  ],
  "fresh_cases_pending": [

@@ -1,0 +1,226 @@
+{
+ "case": "mpls_2040_2019",
+ "outcome": "units in 2–4 unit buildings, Minneapolis, BPS place files (2019 left out under D-078)",
+ "rows_used": "Minneapolis 2000–2018 from the as-of build; 2020–2024 from score.json (D-079); Northeast-region donor cities 2000–2024 (no sealed place in that region); no Midwest file opened",
+ "donors": 108,
+ "actual_2020_2024": 266.0,
+ "synthetic_control": {
+  "weights": {
+   "09061000": 0.0346,
+   "09285000": 0.0264,
+   "23363000": 0.2279,
+   "25017000": 0.0174,
+   "34092000": 0.1133,
+   "36377000": 0.1794,
+   "36810000": 0.022,
+   "42371800": 0.3694
+  },
+  "counterfactual_units": {
+   "2020": 23.8,
+   "2021": 16.4,
+   "2022": 30.2,
+   "2023": 21.1,
+   "2024": 19.4
+  },
+  "actual_units": {
+   "2020": 54.0,
+   "2021": 53.0,
+   "2022": 63.0,
+   "2023": 60.0,
+   "2024": 36.0
+  },
+  "effect_units": 155.1,
+  "counterfactual_total": 110.9,
+  "rmspe_pre_index": 0.2326,
+  "rmspe_post_index": 1.7421,
+  "post_pre_ratio": 7.491,
+  "path_index": {
+   "2005": [
+    2.07,
+    2.098
+   ],
+   "2006": [
+    1.907,
+    2.037
+   ],
+   "2007": [
+    1.198,
+    1.283
+   ],
+   "2008": [
+    1.689,
+    1.001
+   ],
+   "2009": [
+    0.0,
+    0.18
+   ],
+   "2010": [
+    0.0,
+    0.151
+   ],
+   "2011": [
+    0.109,
+    0.282
+   ],
+   "2012": [
+    0.545,
+    0.483
+   ],
+   "2013": [
+    0.327,
+    0.588
+   ],
+   "2014": [
+    0.708,
+    0.734
+   ],
+   "2015": [
+    0.708,
+    0.693
+   ],
+   "2016": [
+    0.817,
+    0.951
+   ],
+   "2017": [
+    1.253,
+    1.074
+   ],
+   "2018": [
+    2.669,
+    2.445
+   ],
+   "2020": [
+    2.942,
+    1.298
+   ],
+   "2021": [
+    2.887,
+    0.896
+   ],
+   "2022": [
+    3.432,
+    1.643
+   ],
+   "2023": [
+    3.268,
+    1.151
+   ],
+   "2024": [
+    1.961,
+    1.054
+   ]
+  }
+ },
+ "synthetic_placebo_space": {
+  "n": 80,
+  "treated_post_pre_ratio": 7.491,
+  "share_of_placebos_as_large": 0.45
+ },
+ "synthetic_placebo_time": {
+  "fake_reform": 2014,
+  "post_pre_ratio": 3.636,
+  "effect_units_2014_2018": 18.3
+ },
+ "did": {
+  "att_log_by_year": {
+   "2000": -0.871,
+   "2001": -1.2499,
+   "2002": -1.2863,
+   "2003": -0.6321,
+   "2004": -1.2576,
+   "2005": -1.2527,
+   "2006": -1.517,
+   "2007": -1.5906,
+   "2008": -0.4426,
+   "2009": -3.6433,
+   "2010": -3.7248,
+   "2011": -2.6286,
+   "2012": -1.402,
+   "2013": -2.1216,
+   "2014": -1.4957,
+   "2015": -1.3821,
+   "2016": -1.2774,
+   "2017": -0.8317,
+   "2020": 0.1315,
+   "2021": 0.1948,
+   "2022": 0.3092,
+   "2023": 0.4472,
+   "2024": -0.0443
+  },
+  "counterfactual_units": {
+   "2020": 47.2,
+   "2021": 43.4,
+   "2022": 46.0,
+   "2023": 38.0,
+   "2024": 37.7
+  },
+  "actual_units": {
+   "2020": 54.0,
+   "2021": 53.0,
+   "2022": 63.0,
+   "2023": 60.0,
+   "2024": 36.0
+  },
+  "effect_units": 53.7,
+  "counterfactual_total": 212.3,
+  "pre_trend_att_2010_2017": {
+   "2010": -3.7248,
+   "2011": -2.6286,
+   "2012": -1.402,
+   "2013": -2.1216,
+   "2014": -1.4957,
+   "2015": -1.3821,
+   "2016": -1.2774,
+   "2017": -0.8317
+  },
+  "max_abs_pre_trend": 3.7248
+ },
+ "did_placebo_space": {
+  "n": 80,
+  "treated_att_2024": -0.0443,
+  "share_of_placebos_as_large": 0.963
+ },
+ "model": {
+  "baseline_2020_2024": {
+   "p10": 22,
+   "p50": 111,
+   "p90": 962
+  },
+  "missing_middle_added": {
+   "p10": 34,
+   "p50": 177,
+   "p90": 555,
+   "note": "units in the new buildings, less those built anyway (already in the baseline); this enters the with-reform total"
+  },
+  "parking": {
+   "p10": 1,
+   "p50": 3,
+   "p90": 34
+  },
+  "with_reform": {
+   "p10": 118,
+   "p50": 378,
+   "p90": 1304
+  }
+ },
+ "attribution": {
+  "synthetic_control": {
+   "estimated_counterfactual": 110.9,
+   "model_baseline_p50": 111,
+   "baseline_gap_model_minus_estimate": 0.1,
+   "estimated_effect": 155.1,
+   "model_increment_p50": 180,
+   "effect_gap_model_minus_estimate": 24.9
+  },
+  "did": {
+   "estimated_counterfactual": 212.3,
+   "model_baseline_p50": 111,
+   "baseline_gap_model_minus_estimate": -101.3,
+   "estimated_effect": 53.7,
+   "model_increment_p50": 180,
+   "effect_gap_model_minus_estimate": 126.3
+  }
+ }
+}
