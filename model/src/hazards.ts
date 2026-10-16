@@ -33,8 +33,9 @@ export type HazardPrototype = "adu" | "middle" | "midrise";
 
 export interface HazardProfile {
   geoid: string;
-  /** "debris" = HUD wind zones II–III; "hvhz" = Florida High-Velocity Hurricane Zone. */
-  wind: "none" | "debris" | "hvhz" | null;
+  /** "debris" = HUD wind zones II–III; "hvhz" = Florida High-Velocity Hurricane Zone (Miami-Dade, Broward);
+   *  "special" = special wind region, local determination (Alaska: no open mapped design wind speed). */
+  wind: "none" | "debris" | "hvhz" | "special" | null;
   /** Share of mapped land in A zones and in V zones (FEMA NFHL); null = no digital map. */
   aShare: number | null;
   vShare: number | null;
@@ -64,9 +65,9 @@ export interface HazardLine {
 export function hazardAddOns(h: HazardProfile, proto: HazardPrototype, p: Draws, d: number, withLines = false): { total: number; lines: HazardLine[] } {
   const v = (key: string) => get(p, `hz_${key}_${proto}`)[d]!;
   const lines: HazardLine[] = [];
-  const wind = h.wind === "hvhz" ? v("wind_hvhz") : h.wind === "debris" ? v("wind_debris") : 0;
+  const wind = h.wind === "hvhz" ? v("wind_hvhz") : h.wind === "debris" ? v("wind_debris") : h.wind === "special" ? v("wind_special") : 0;
   const seismic = h.seismic === "E" ? v("seismic_e") : h.seismic === "D" ? v("seismic_d") : 0;
-  if (withLines && (wind)) lines.push({ hazard: "wind", tier: h.wind!, addOn: wind });
+  if (withLines && (wind)) lines.push({ hazard: "wind", tier: h.wind === "special" ? "special wind region, local determination" : h.wind!, addOn: wind });
   if (withLines && (seismic)) lines.push({ hazard: "seismic", tier: `SDC ${h.seismic}`, addOn: seismic });
   const structural = Math.max(wind, seismic);
   if (withLines && (wind && seismic)) lines.push({ hazard: "wind/seismic overlap", tier: "larger of the two applies", addOn: structural - wind - seismic });
