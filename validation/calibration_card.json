@@ -27,6 +27,44 @@
    "pushed": "2026-10-16T16:55:58Z",
    "decision": "D-075",
    "benchmark_change_after_scoring": "The ADU benchmark definition was tightened after this case was scored: its level is now fitted on detached permits only (E-054, D-076), and future ADU cases are scored on detached-only outcomes where the data allow. This case stands as pre-registered: gross all-type ADUs on both the forecast and the outcome side."
+  },
+  {
+   "case": "mpls_2040_2019",
+   "reform": "Minneapolis three-unit rule (Ordinance 2019-048, 2020) with parking minimums removed (Ordinance 2021-023, 2021), one bundle",
+   "label": "tuning",
+   "label_note": "Stage C case; judgment values may reflect general knowledge of the reported Minneapolis results (disclosed); outcome data unseen before scoring",
+   "scored_years": [
+    2020,
+    2024
+   ],
+   "quantity": "units in 2–4 unit buildings, City of Minneapolis (Census BPS place files)",
+   "forecast_80pct": {
+    "p10": 118,
+    "p50": 378,
+    "p90": 1304
+   },
+   "actual": 266,
+   "actual_by_year": {
+    "2020": 54,
+    "2021": 53,
+    "2022": 63,
+    "2023": 60,
+    "2024": 36
+   },
+   "inside_80pct": true,
+   "log_error": -0.35,
+   "headline_score": "log error (the city range is very wide)",
+   "summary": "The median overpredicted by about 1.4× (log error −0.35); the outcome fell inside the very wide 80% range.",
+   "components_p50": {
+    "city_baseline": 111,
+    "missing_middle_added": 177,
+    "parking": 3
+   },
+   "reading": "Not separable from permit totals alone: the actual (266) lies between the no-reform baseline median (111) and the with-reform median (378). Pre-reform 2–4 permits were already rising (23 in 2017, 49 in 2018), so the baseline may be low and the modelled reform increment high; effect estimation (synthetic control / difference-in-differences, Stage C's second comparison) is needed to tell which.",
+   "sealing_exception": "D-078: the outcome was read through an in-memory filter from region files that also hold sealed Grand Rapids's years",
+   "prereg_commit": "2c83b57f35a4d6b8a996982074cf617f69c70057",
+   "pushed": "2026-10-16T19:50:21Z",
+   "decisions": "D-072, D-078"
   }
  ],
  "fresh_cases_pending": [
