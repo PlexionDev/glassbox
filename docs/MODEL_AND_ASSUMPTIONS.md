@@ -205,7 +205,7 @@ None of the four bills has a municipal opt-out, exemption or sunset clause; the 
 
 ### SB 1346: which places it reaches
 
-SB 1346 amends the Pennsylvania Municipalities Planning Code. It is presented here as **excluding Philadelphia and Pittsburgh**, following the standard reading that the Planning Code does not govern cities of the first and second class. One caveat: the Planning Code's definition of "municipality" also lists home rule municipalities, and both cities have home rule charters. Rep. Inglis's office has been asked to confirm the reading. This caveat and the Planning Code text it rests on are being added on branch phase4/bills and are not yet in commit `edc5a09`. At commit `edc5a09` the run still counts ADUs in both cities, so it overstates SB 1346; a setting that removes them is being added on branch phase4/bills. [pending: phase4/bills]
+SB 1346 amends the Pennsylvania Municipalities Planning Code. It is presented here as **excluding Philadelphia and Pittsburgh**, following the standard reading that the Planning Code does not govern cities of the first and second class. One caveat: the Planning Code's definition of "municipality" also lists home rule municipalities, and both cities have home rule charters. The reading is being confirmed. This caveat and the Planning Code text it rests on are being added on branch phase4/bills and are not yet in commit `edc5a09`. At commit `edc5a09` the run still counts ADUs in both cities, so it overstates SB 1346; a setting that removes them is being added on branch phase4/bills. [pending: phase4/bills]
 
 ### HB 2186 and SB 1346: how they differ
 
