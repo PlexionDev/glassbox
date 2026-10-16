@@ -990,7 +990,7 @@ sources:
       place rows (summary level 160) for city runs. Cell positions come from the release's own lookup file and each
       kept line's label is checked; year-built bands whose years differ by release are not read (left empty).
     limitations: >-
-      The newest-homes columns mean "built in the last year or two of the release" (2015: built 2014 or later), not
+      The newest-homes columns mean "built YYYY or later" with YYYY read from each release (2010 in the 2011–2014 releases, 2014 in 2015–2020), not
       "2020 or later". Sampling error as published; margins of error not kept for sequence-file releases.
 
   - id: census_tracts_2010
@@ -1048,3 +1048,21 @@ sources:
       Parsed like census_bps_county (survey dates "9099" read as 1990); Connecticut's old counties dropped. Added
       before 2000 in an as-of permit table so refit back-tests have full 15-year windows.
     limitations: Geography follows each year's county definitions; Connecticut has no 1990s rows in the as-of table.
+
+  - id: census_counties_2010
+    name: Census 2010 Gazetteer — counties with 2010 housing units and land area, for retrocast range types
+    publisher: U.S. Census Bureau
+    adapter: adapters.national.census_counties_2010
+    retrocast_only: true
+    url: https://www2.census.gov/geo/docs/maps-data/data/gazetteer/Gaz_counties_national.zip
+    files: Gaz_counties_national.zip
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "2010 Census Gazetteer (released 2012)"
+    access_date: 2026-10-16
+    access_method: http_download
+    cleaning: GEOID, HU10 and land area (sq mi); homes per square mile set each county's type (urban ≥ 750, suburban ≥ 75).
+    limitations: >-
+      2010 counts and 2010 county codes; counties created later (e.g. some Alaska boroughs) are missing, and the refit
+      back-test refuses rather than guessing their type.

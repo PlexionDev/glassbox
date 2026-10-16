@@ -20,6 +20,7 @@
 
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { asyncBufferFromFile, parquetReadObjects } from "hyparquet";
 import { parse as parseYaml } from "yaml";
@@ -133,6 +134,8 @@ if (!!values.place !== !!values["place-county"]) throw new Error("--place and --
 const REFIT = values.refit;
 const RANGE_ERRORS_PATH = REFIT ? `${REFIT}/baseline_range_errors.json` : "validation/baseline_range_errors.json";
 if (REFIT && !existsSync(RANGE_ERRORS_PATH)) throw new Error(`--refit ${REFIT}: ${RANGE_ERRORS_PATH} missing (python -m pipeline.retrocast refit <case>)`);
+// Tables that exist only in as-of builds (or only matter there) and shape the forecast: hashed into the run ID too.
+const ASOF_TABLES = ["permits_place_annual", "ca_adu_county_year", "acs5_housing_2021", "county_housing_units", "homeowners_insurance_county"];
 const TABLES = ["population_county_age_sex", "life_tables_state", "projection_inputs_national", "acs5_households_age", "permits_county_annual", "acs5_housing", "treasury_yields_annual", "county_land_area", "qcew_county_annual", "laus_county_annual", "tract_housing", "rail_stops",
   ...HAZARD_TABLES];
 // Job growth window for the demand layer; as of a past date, the five years ending with the last QCEW year then public.
@@ -181,6 +184,7 @@ function loadAssumptions(): { files: AssumptionFile[]; texts: string } {
     const text = readFileSync(overlayPath, "utf8");
     texts += text;
     const overlay = parseYaml(text) as AssumptionFile;
+    if (!String(overlay.version).startsWith("retrocast-refit")) throw new Error(`${overlayPath}: version must start with 'retrocast-refit'`);
     const errors = validateAssumptions(overlay, overlayPath);
     if (errors.length) throw new Error(errors.join("\n"));
     const added: AssumptionFile = { ...overlay, parameters: [] };
@@ -312,9 +316,13 @@ async function main(): Promise<void> {
   const rangeFile = existsSync(RANGE_ERRORS_PATH)
     ? (JSON.parse(readFileSync(RANGE_ERRORS_PATH, "utf8")) as { by_type: Record<string, { errors: number[] }> }).by_type : undefined;
   const rangeByType = new Map(Object.entries(rangeFile ?? {}).map(([k, v]) => [k, Float64Array.from(v.errors)]));
+  // As of a past date, county type comes from the same national 2010 table the refit back-test used (D-072).
+  const typeTable = asOf ? new Map((await read<{ geoid: string; housing_units: number; land_sqmi: number }>("county_housing_units", ["geoid", "housing_units", "land_sqmi"])).map((r) => [r.geoid, r])) : undefined;
   const rangeErrors = rangeFile ? (g0: string) => {
     const g = g0 === values.place ? values["place-county"]! : g0; // a place takes its county's type
-    const hu = acs.get(g)?.housing_units ?? 0, l = landForRange.get(g) ?? 0;
+    const t = typeTable?.get(g);
+    if (typeTable && !t) throw new Error(`county ${g}: not in county_housing_units (as-of range type)`);
+    const hu = t ? t.housing_units : acs.get(g)?.housing_units ?? 0, l = t ? t.land_sqmi : landForRange.get(g) ?? 0;
     const d = l > 0 ? hu / l : 0;
     return rangeByType.get(d >= 750 ? "urban" : d >= 75 ? "suburban" : "rural");
   } : undefined;
@@ -688,7 +696,7 @@ async function main(): Promise<void> {
     };
     placeOut = {
       geoid: pg, name: prows[0]!.place_name, county: cg,
-      method: "City baseline from the place's own BPS permit history (same fit window, start level, damping and shock cap as counties; the state's persistence; range width of its county's type). Lot-based scenarios (ADU, missing middle) = the county's increment × the place's share of the county's single-family detached homes (ACS). Transit, parking and fee scenarios are not split to places.",
+      method: "Assumes the place lies in one county (case file: place.single_county). City baseline from the place's own BPS permit history (same fit window, start level, damping and shock cap as counties; the state's persistence; range width of its county's type). Lot-based scenarios (ADU, missing middle) = the county's increment × the place's share of the county's single-family detached homes (ACS). Transit, parking and fee scenarios are not split to places.",
       share_of_county_sf_detached: Number(share.toFixed(4)),
       history_years: [pin.input.years[0], lastYear],
       baseline: { recent_annual_mean: Math.round(pb.state.recentAnnualMean), by_year: pb.state.byYear.map(roundRange), five_year_total: roundRange(pb.state.total) },
@@ -902,7 +910,7 @@ async function main(): Promise<void> {
   };
   // Non-default draw counts change the numbers, so they are part of the command and the run ID.
   const drawFlags = (values.draws ? ` --draws ${draws}` : "") + (values["sensitivity-draws"] ? ` --sensitivity-draws ${SENSITIVITY_DRAWS}` : "") + pins.map(([id, x]) => ` --set ${id}=${x}`).join("") + (values["demand-shock"] ? ` --demand-shock ${values["demand-shock"]}` : "") + (values["credit-shock"] ? ` --credit-shock ${values["credit-shock"]}` : "")
-    + (asOf ? ` --as-of ${asOf.as_of_date} --data-dir ${DATA} --refit ${REFIT}` : REFIT ? ` --refit ${REFIT}` : "") + (values.place ? ` --place ${values.place} --place-county ${values["place-county"]}` : "");
+    + (asOf ? ` --as-of ${asOf.as_of_date} --data-dir ${relative(process.cwd(), resolve(DATA))} --refit ${relative(process.cwd(), resolve(REFIT!))}` : REFIT ? ` --refit ${relative(process.cwd(), resolve(REFIT))}` : "") + (values.place ? ` --place ${values.place} --place-county ${values["place-county"]}` : "");
   runId.update(drawFlags);
   const command = asOf
     ? `make setup && uv run python -m pipeline.retrocast build ${asOf.case_id} && node cli/run.ts --state ${stateFips}${drawFlags}`
@@ -911,6 +919,7 @@ async function main(): Promise<void> {
     : `make setup && make data && node cli/run.ts --state ${stateFips}${drawFlags}`;
   // As of a past date the demographic tables are not built (asof_manifest.json says so).
   for (const t of TABLES) if (!missingHazardTables.includes(t) && (!asOf || existsSync(`${DATA}/${t}.parquet`))) runId.update(readFileSync(`${DATA}/${t}.parquet`));
+  if (asOf) for (const t of ASOF_TABLES) if (existsSync(`${DATA}/${t}.parquet`)) runId.update(`${t}:`).update(readFileSync(`${DATA}/${t}.parquet`));
   if (existsSync(RANGE_ERRORS_PATH)) runId.update(readFileSync(RANGE_ERRORS_PATH)); // shapes the baseline ranges (E-036)
   const id = runId.digest("hex").slice(0, 12);
 
@@ -935,6 +944,9 @@ async function main(): Promise<void> {
         "assumptions/*.yaml apart from the overlay's ids: tuned through Stage B, partly on data after the cutoff",
         "validation/eligible_lots_validation.json and eligible_lots_truth.json: today's parcel counts",
         "validation/zoning_siblings.json and zoning_validation.json: today's zoning layers",
+        "today's dollar costs (e.g. adu_all_in_cost_per_sqft_ca, builder cost floor) against the as-of release's rents and values; ratio calibrations cancel part of this",
+        "ins_premium_growth_since_2022 and 2022 insurance premiums",
+        ...(ADU_CURRENT_LAW[stateFips] ? [`state ADU law in force today (${ADU_CURRENT_LAW[stateFips]!.label}), not the law on the as-of date`] : []),
       ] } } : {}),
     ...(placeOut ? { place: placeOut } : {}),
     outcome: "housing units authorized by building permits (Census BPS); scenarios are relative to current law",

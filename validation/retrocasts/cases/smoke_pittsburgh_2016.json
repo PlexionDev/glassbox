@@ -1,11 +1,20 @@
 {
  "id": "smoke_pittsburgh_2016",
  "label": "smoke",
- "reform": "none — harness smoke test (city-level as-of run); never pre-registered or scored",
+ "reform": "none \u2014 harness smoke test (city-level as-of run); never pre-registered or scored",
  "as_of_date": "2016-12-31",
  "state": "42",
- "place": {"geoid": "4261000", "county": "42003", "name": "Pittsburgh city"},
+ "place": {
+  "geoid": "4261000",
+  "county": "42003",
+  "name": "Pittsburgh city",
+  "single_county": true
+ },
  "horizon_start_year": 2017,
- "forecast": {"geography": "place", "measure": "with_reform", "scenario": "adu_benchmark"},
+ "forecast": {
+  "geography": "place",
+  "measure": "with_reform",
+  "scenario": "adu_benchmark"
+ },
  "scoring_rule": "none (smoke test)"
 }

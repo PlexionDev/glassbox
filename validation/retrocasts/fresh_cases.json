@@ -75,5 +75,13 @@
  },
  "montana_scoring_note": "A five-year forecast cannot be scored on one calendar year of enforceable law; a score now would test only the first ramp year. Both Montana cases become scorable on a two-year window (2025–2026) once BPS publishes 2026 annual data (about May 2027), if the freeze date allows; their outcome data stay unopened until then and until pre-registration.",
  "needs_decision": "With both Montana cases in reserve, Stage E has one scored fresh case (Spokane). A second is needed (program §3 E: at least two).",
- "disclosure": "The national county permit table (data/processed, BPS through 2025) holds rows for every county, including Spokane County and Montana's counties after their reforms; it is processed in bulk for all-states health checks, and no row for these places after their reform dates has been read, summarised or plotted. As-of builds cut every table at the cutoff, and city permit files are downloaded only up to it."
+ "disclosure": "The national county permit table (data/processed, BPS through 2025) holds rows for every county, including Spokane County and Montana's counties after their reforms; it is processed in bulk for all-states health checks, and no row for these places after their reform dates has been read, summarised or plotted. As-of builds cut every table at the cutoff, and city permit files are downloaded only up to it.",
+ "sealed_places": [
+  {
+   "case_id": "spokane_boca_2022",
+   "geoid": "5367000",
+   "first_sealed_year": 2022,
+   "why": "BPS West-region place files from 2022 on hold Spokane's post-reform permits: no as-of build downloads them until this case is pre-registered"
+  }
+ ]
 }

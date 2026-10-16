@@ -11,8 +11,9 @@ Input:  ACS_5yr_Seq_Table_Number_Lookup.txt; per state g{v}5{st}.csv (geography)
 Output: table `acs5_housing` (same schema as census_acs, plus summary_level 160 rows), written only into a
         retrocast's as-of data folder (pipeline.retrocast), never into data/processed.
 Source: https://www2.census.gov/programs-surveys/acs/summary_file/ (public domain).
-Note:   Newest-homes column: for vintage v, B25034/B25107 line 2 is "built (v − 1) or later" (2015: 2014 or later),
-        not "2020 or later"; the column keeps its name so the model reads it unchanged. The other year-built bands
+Note:   Newest-homes columns: B25034/B25107 line 2 is "built YYYY or later", YYYY from the release's lookup file
+        (2010 in the 2011–2014 releases, 2014 in 2015–2020),
+        not "2020 or later"; the column keeps its name so the model reads it unchanged (the as-of manifest records the year). The other year-built bands
         (B25034 lines 3–10) mean different years in each vintage, so only the lines in LABELS are kept; the rest
         are left empty rather than mislabelled.
 """
@@ -20,6 +21,7 @@ Note:   Newest-homes column: for vintage v, B25034/B25107 line 2 is "built (v �
 from __future__ import annotations
 
 import csv
+import re
 import io
 import zipfile
 from pathlib import Path
@@ -45,7 +47,9 @@ STATE_DIRS = {
     "47": ("Tennessee", "tn"), "48": ("Texas", "tx"), "49": ("Utah", "ut"), "50": ("Vermont", "vt"), "51": ("Virginia", "va"),
     "53": ("Washington", "wa"), "54": ("WestVirginia", "wv"), "55": ("Wisconsin", "wi"), "56": ("Wyoming", "wy"),
 }
-# Expected line labels (prefix, case-insensitive) for every column we keep; "{newest}" = the vintage's newest band.
+# Expected line labels (prefix, case-insensitive) for every column we keep; "{newest}" = the release's newest
+# year-built band ("built YYYY or later", YYYY read from the lookup file: 2010 in the 2011–2014 releases, 2014 in
+# 2015–2020). Columns in census_acs.COLUMNS that are deliberately not read are listed in SKIP.
 LABELS = {
     ("b25001", "001"): "total", ("b25024", "001"): "total", ("b25024", "002"): "1, detached", ("b25024", "003"): "1, attached",
     ("b25024", "004"): "2", ("b25024", "005"): "3 or 4", ("b25024", "006"): "5 to 9", ("b25024", "007"): "10 to 19",
@@ -60,14 +64,30 @@ LABELS = {
     ("b19080", "003"): "third quintile", ("b19080", "004"): "fourth quintile", ("b25077", "001"): "median value",
     ("b25064", "001"): "median gross rent",
 }
+# Year-built bands 3–10 cover different years in each release (2015: 2010–2013, …; 2024: 2010–2019, …).
+SKIP = {("b25034", f"{n:03d}") for n in range(3, 11)}
+NEWEST = re.compile(r"built (\d{4}) or later", re.IGNORECASE)
 
 
 def _states(source: dict) -> list[str]:
     return [str(s).zfill(2) for s in source["fetch"]["states"]]
 
 
+def newest_year(text: str) -> int:
+    """First year of the release's newest year-built band (B25034 line 2), from its lookup file."""
+    for r in csv.reader(io.StringIO(text)):
+        if len(r) > 7 and r[1].upper() == "B25034" and r[3].strip() == "2":
+            m = NEWEST.search(r[7])
+            if m:
+                return int(m.group(1))
+    raise ValueError("B25034 line 2 ('Built YYYY or later') not found in the lookup file")
+
+
 def _lookup_cells(text: str, vintage: int) -> dict[str, dict[str, int]]:
     """table -> {line: 0-based column in the sequence's estimate file}; sequence number in key '_seq'."""
+    unlabelled = [(t, ln) for t, cols in COLUMNS.items() for ln in cols if (t, ln) not in LABELS and (t, ln) not in SKIP]
+    if unlabelled:
+        raise ValueError(f"census_acs.COLUMNS lines with no expected label (add to LABELS or SKIP): {unlabelled}")
     rows = list(csv.reader(io.StringIO(text)))
     head = {h.strip(): i for i, h in enumerate(rows[0])}
     tid, seq, line, start, title = (head["Table ID"], head["Sequence Number"], head["Line Number"], head["Start Position"], head["Table Title"])
@@ -81,7 +101,7 @@ def _lookup_cells(text: str, vintage: int) -> dict[str, dict[str, int]]:
             out[t] = {"_seq": int(r[seq]), "_start": int(r[start]), "_labels": {}}
         elif r[line].strip() and "." not in r[line] and t in out:
             out[t]["_labels"][f"{int(r[line]):03d}"] = r[title].strip()
-    newest = f"built {vintage - 1} or later"
+    newest = f"built {newest_year(text)} or later"
     cells: dict[str, dict[str, int]] = {}
     for t, cols in COLUMNS.items():
         if t not in out:
