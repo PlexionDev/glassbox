@@ -1,9 +1,9 @@
 {
- "generated": "2026-10-16T09:55:31",
+ "generated": "2026-10-16T10:33:27",
  "run_ids": {
-  "42": "0231f15c7f29",
+  "42": "f6c7b10348c7",
   "42_counties": 67,
-  "33": "e85f2d003760",
+  "33": "2b3227173d4c",
   "33_counties": 10
  },
  "rows": [
@@ -121,18 +121,23 @@
   },
   {
    "area": "Range honesty",
-   "metric": "Baseline: actual five-year county permits inside the 80% range (back-test, 4 origins)",
+   "metric": "Baseline: actual five-year county permits inside the 80% range (calibrated ranges, validation origins 2018–19)",
    "target": "70–90%",
-   "value": 0.542,
-   "status": "misses",
-   "source": "validation/baseline_backtest.json",
+   "value": 0.765,
+   "status": "meets",
+   "source": "validation/baseline_backtest_calibrated.json",
    "detail": {
     "by_type": {
-     "rural": 0.521,
-     "suburban": 0.618,
-     "urban": 0.682
+     "rural": 0.755,
+     "suburban": 0.802,
+     "urban": 0.797
     },
-    "statewide": 0.56
+    "statewide": 0.88,
+    "statewide_bias": 0.051,
+    "statewide_median_error": {
+     "model": 0.104,
+     "avg5": 0.2
+    }
    }
   },
   {
@@ -416,21 +421,21 @@
     "42": {
      "total_s": 29.7,
      "draws": 5000,
-     "peak_rss_mb": 968,
+     "peak_rss_mb": 1063,
      "slowest_phase": {
       "phase": "sensitivity panel (tornado, fit window, variance shares)",
-      "ms": 20515,
-      "heap_mb": 59
+      "ms": 20439,
+      "heap_mb": 78
      }
     },
     "33": {
      "total_s": 10.7,
      "draws": 5000,
-     "peak_rss_mb": 857,
+     "peak_rss_mb": 766,
      "slowest_phase": {
       "phase": "sensitivity panel (tornado, fit window, variance shares)",
-      "ms": 7431,
-      "heap_mb": 463
+      "ms": 7439,
+      "heap_mb": 104
      }
     }
    }
@@ -448,25 +453,59 @@
    "area": "Speed",
    "metric": "Slider recompute: one scenario after moving one assumption (live draws, caches warm)",
    "target": "≤ 300 ms (stretch ≤ 100 ms)",
-   "value": 52,
+   "value": 51,
    "status": "meets",
    "source": "outputs/live/profile_<fips>.json",
    "detail": {
     "42": {
-     "adu": 203,
-     "middle": 114,
-     "parking": 69,
+     "adu": 201,
+     "middle": 116,
+     "parking": 71,
      "tod": 114,
-     "fees": 30,
-     "slider: ADU after moving one assumption": 52
+     "fees": 29,
+     "slider: ADU after moving one assumption": 51
     },
     "33": {
-     "adu": 122,
+     "adu": 118,
      "middle": 26,
      "parking": 16,
-     "tod": 24,
+     "tod": 23,
      "fees": 6,
      "slider: ADU after moving one assumption": 25
+    }
+   }
+  },
+  {
+   "area": "Internal consistency",
+   "metric": "Stress tests: outputs move the right way and stay plausible (PA, NH)",
+   "target": "100% pass",
+   "value": "8/14",
+   "status": "misses",
+   "source": "validation/stress_tests.md",
+   "detail": {
+    "42": {
+     "rates_2pct": [
+      "tod_benchmark"
+     ],
+     "rates_10pct": [
+      "tod_benchmark"
+     ],
+     "recession": [
+      "baseline"
+     ]
+    },
+    "33": {
+     "rates_2pct": [
+      "missing_middle_benchmark",
+      "tod_benchmark"
+     ],
+     "rates_10pct": [
+      "tod_benchmark"
+     ],
+     "recession": [
+      "baseline",
+      "adu_benchmark"
+     ]
     }
    }
   },
@@ -474,14 +513,10 @@
    "area": "All-states health",
    "metric": "Every scenario × every state runs with no impossible values (live draws)",
    "target": "51/51",
-   "value": "50/51",
-   "status": "misses",
+   "value": "51/51",
+   "status": "meets",
    "source": "validation/all_states_health.json (`make all-states`)",
-   "detail": {
-    "09": [
-     "run failed: no county has permits for every year 2011–2025; geography changed (e.g. Connecticut's 2022 planning regions) — a county crosswalk is needed (planned)"
-    ]
-   }
+   "detail": {}
   }
  ]
 }

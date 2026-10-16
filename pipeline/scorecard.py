@@ -238,6 +238,11 @@ def build() -> dict:
             {st: p["scenario_ms"] for st, p in live.items()})
     else:
         add("Speed", "Slider recompute", "≤ 300 ms (stretch ≤ 100 ms)", None, "not yet measured", "node cli/run.ts --live")
+    stx = _load(V / "stress_tests.json")
+    if stx:
+        add("Internal consistency", "Stress tests: outputs move the right way and stay plausible (PA, NH)", "100% pass", f"{stx['passed']}/{stx['total']}",
+            "meets" if stx["passed"] == stx["total"] else "misses", "validation/stress_tests.md",
+            {st: {n: [k for k, ok in x["checks"].items() if not ok] for n, x in v["stresses"].items() if not x["pass"]} for st, v in stx["states"].items()})
     ah = _load(V / "all_states_health.json")
     if ah:
         add("All-states health", "Every scenario × every state runs with no impossible values (live draws)", "51/51", f"{ah['passed']}/{ah['total']}",

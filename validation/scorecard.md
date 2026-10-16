@@ -1,6 +1,6 @@
-# Model scorecard — stage-A
+# Model scorecard — stage-B
 
-Generated 2026-10-16T09:55:31 by `make scorecard`. State runs: 42 0231f15c7f29, 33 e85f2d003760. Targets are aims, not promises (docs/TUNING-PROGRAM.md §2); every metric is listed, measured or not.
+Generated 2026-10-16T10:33:27 by `make scorecard`. State runs: 42 f6c7b10348c7, 33 2b3227173d4c. Targets are aims, not promises (docs/TUNING-PROGRAM.md §2); every metric is listed, measured or not.
 
 | Area | Metric | Target | Value | Status | Source |
 |---|---|---|---|---|---|
@@ -8,7 +8,7 @@ Generated 2026-10-16T09:55:31 by `make scorecard`. State runs: 42 0231f15c7f29, 
 | Range honesty | Lot room: held-out counties inside their 80% range | 70–90% | 0.774 | meets | validation/eligible_lots_validation.json |
 | Range honesty | Releases, owners 65–74 → 75–84: fresh-state counties inside the model range (FL, OH, MN, AZ) | 70–90% | 0.514 | misses | validation/release_validation_states.json |
 | Range honesty | Releases, owners 75+ → 85+: fresh-state counties inside the model range (FL, OH, MN, AZ) | 70–90% | 0.996 | misses | validation/release_validation_states.json |
-| Range honesty | Baseline: actual five-year county permits inside the 80% range (back-test, 4 origins) | 70–90% | 0.542 | misses | validation/baseline_backtest.json |
+| Range honesty | Baseline: actual five-year county permits inside the 80% range (calibrated ranges, validation origins 2018–19) | 70–90% | 0.765 | meets | validation/baseline_backtest_calibrated.json |
 | Range honesty | ADU uptake: held-out counties inside the 80% range | 70–90% | — | not yet measured | Stage A item 1 (uptake ranges per county) |
 | Bias | Eligible lots: median signed log error by county type | within ±10% every type | 0.057 | meets | validation/eligible_lots_validation.json |
 | Bias | ADU uptake (California, hide-one-county): median signed log error by county type | within ±10% every type | 0.268 | misses | validation/sigma_calibration.json |
@@ -28,7 +28,8 @@ Generated 2026-10-16T09:55:31 by `make scorecard`. State runs: 42 0231f15c7f29, 
 | Internal consistency | Σ districts = state | 100% pass | — | not yet measured | Phase 4 (district crosswalks) |
 | Speed | Full state build, command line (production draws, sensitivity panel computed) | PA build < 2 min (Paul, D-064 amendment) | 29.7 | meets | outputs/profile/profile_<fips>.json (`make profile`) |
 | Speed | Live state run (1,000 draws, cached sensitivity panel) | ≤ 5 s | 3.9 | meets | outputs/live/profile_<fips>.json (`node cli/run.ts --live`) |
-| Speed | Slider recompute: one scenario after moving one assumption (live draws, caches warm) | ≤ 300 ms (stretch ≤ 100 ms) | 52 | meets | outputs/live/profile_<fips>.json |
-| All-states health | Every scenario × every state runs with no impossible values (live draws) | 51/51 | 50/51 | misses | validation/all_states_health.json (`make all-states`) |
+| Speed | Slider recompute: one scenario after moving one assumption (live draws, caches warm) | ≤ 300 ms (stretch ≤ 100 ms) | 51 | meets | outputs/live/profile_<fips>.json |
+| Internal consistency | Stress tests: outputs move the right way and stay plausible (PA, NH) | 100% pass | 8/14 | misses | validation/stress_tests.md |
+| All-states health | Every scenario × every state runs with no impossible values (live draws) | 51/51 | 51/51 | meets | validation/all_states_health.json (`make all-states`) |
 
-Summary: 11 meets, 6 misses, 5 reported, 4 not yet measured.
+Summary: 13 meets, 5 misses, 5 reported, 4 not yet measured.
