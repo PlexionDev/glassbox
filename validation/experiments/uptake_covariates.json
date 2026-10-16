@@ -1,0 +1,1339 @@
+{
+ "method": "hide-one-county on the 34 California tuning counties × 2022–2023; uptake = level(type) × P_pencil(σ) × single-family homes × exp(β·x); σ and levels refit without the county; paired comparison with the adopted method (one-SE rule, docs/TUNING-PROGRAM.md §0.5)",
+ "adopted": {
+  "typical_abs_log_error": 0.864,
+  "typical_miss_factor": 2.37
+ },
+ "candidates": {
+  "rent": {
+   "beta_all_tuning": 1.7,
+   "typical_abs_log_error": 0.694,
+   "typical_miss_factor": 2,
+   "mean_abs_improvement_vs_adopted": 0.146,
+   "se": 0.059,
+   "beats_adopted_by_more_than_one_se": true,
+   "beta_range_without_one": [
+    1,
+    3.6
+   ],
+   "by_class": {
+    "urban": {
+     "n": 3,
+     "median_log_error": 0.23
+    },
+    "rural": {
+     "n": 22,
+     "median_log_error": -0.604
+    },
+    "suburban": {
+     "n": 9,
+     "median_log_error": -0.245
+    }
+   },
+   "counties": [
+    {
+     "county": "Alameda",
+     "class": "urban",
+     "beta_without": 3.6,
+     "log_error": -1.594,
+     "improvement": -0.652
+    },
+    {
+     "county": "Amador",
+     "class": "rural",
+     "beta_without": 1.7,
+     "log_error": -1.199,
+     "improvement": 0.19
+    },
+    {
+     "county": "Butte",
+     "class": "rural",
+     "beta_without": 1.7,
+     "log_error": -0.694,
+     "improvement": 0.219
+    },
+    {
+     "county": "Calaveras",
+     "class": "rural",
+     "beta_without": 1.7,
+     "log_error": -1.197,
+     "improvement": -0.042
+    },
+    {
+     "county": "Colusa",
+     "class": "rural",
+     "beta_without": 1.7,
+     "log_error": -0.604,
+     "improvement": 0.513
+    },
+    {
+     "county": "Contra Costa",
+     "class": "suburban",
+     "beta_without": 2,
+     "log_error": -0.818,
+     "improvement": -0.276
+    },
+    {
+     "county": "Del Norte",
+     "class": "rural",
+     "beta_without": 1.8,
+     "log_error": 0.978,
+     "improvement": -0.442
+    },
+    {
+     "county": "El Dorado",
+     "class": "rural",
+     "beta_without": 1.7,
+     "log_error": -0.161,
+     "improvement": -0.142
+    },
+    {
+     "county": "Humboldt",
+     "class": "rural",
+     "beta_without": 1.7,
+     "log_error": -0.19,
+     "improvement": 0.384
+    },
+    {
+     "county": "Kings",
+     "class": "rural",
+     "beta_without": 1.7,
+     "log_error": -1.59,
+     "improvement": 0.305
+    },
+    {
+     "county": "Lassen",
+     "class": "rural",
+     "beta_without": 1.7,
+     "log_error": -0.148,
+     "improvement": 0.716
+    },
+    {
+     "county": "Los Angeles",
+     "class": "urban",
+     "beta_without": 3.6,
+     "log_error": 1.467,
+     "improvement": -0.7
+    },
+    {
+     "county": "Mariposa",
+     "class": "rural",
+     "beta_without": 1.7,
+     "log_error": -1.026,
+     "improvement": 0.334
+    },
+    {
+     "county": "Mono",
+     "class": "rural",
+     "beta_without": 1.7,
+     "log_error": -1.191,
+     "improvement": -0.045
+    },
+    {
+     "county": "Napa",
+     "class": "rural",
+     "beta_without": 1.8,
+     "log_error": -0.314,
+     "improvement": 0.03
+    },
+    {
+     "county": "Nevada",
+     "class": "rural",
+     "beta_without": 1.7,
+     "log_error": -0.073,
+     "improvement": -0.049
+    },
+    {
+     "county": "Placer",
+     "class": "suburban",
+     "beta_without": 1.7,
+     "log_error": -0.567,
+     "improvement": 0.035
+    },
+    {
+     "county": "Plumas",
+     "class": "rural",
+     "beta_without": 1.7,
+     "log_error": -2.038,
+     "improvement": 0.49
+    },
+    {
+     "county": "Riverside",
+     "class": "suburban",
+     "beta_without": 1.5,
+     "log_error": -0.492,
+     "improvement": 0.196
+    },
+    {
+     "county": "Sacramento",
+     "class": "suburban",
+     "beta_without": 1.6,
+     "log_error": -0.295,
+     "improvement": 0.296
+    },
+    {
+     "county": "San Benito",
+     "class": "rural",
+     "beta_without": 1.8,
+     "log_error": -0.549,
+     "improvement": -0.421
+    },
+    {
+     "county": "San Diego",
+     "class": "suburban",
+     "beta_without": 1.5,
+     "log_error": 0.545,
+     "improvement": 0.139
+    },
+    {
+     "county": "San Francisco",
+     "class": "urban",
+     "beta_without": 1.7,
+     "log_error": 0.23,
+     "improvement": 0.343
+    },
+    {
+     "county": "San Joaquin",
+     "class": "suburban",
+     "beta_without": 1.7,
+     "log_error": 0.039,
+     "improvement": 0.268
+    },
+    {
+     "county": "San Mateo",
+     "class": "suburban",
+     "beta_without": 1,
+     "log_error": 1.635,
+     "improvement": 0.336
+    },
+    {
+     "county": "Santa Barbara",
+     "class": "rural",
+     "beta_without": 1,
+     "log_error": 1.521,
+     "improvement": 0.387
+    },
+    {
+     "county": "Shasta",
+     "class": "rural",
+     "beta_without": 1.7,
+     "log_error": -0.315,
+     "improvement": 0.329
+    },
+    {
+     "county": "Sonoma",
+     "class": "suburban",
+     "beta_without": 1.8,
+     "log_error": -0.2,
+     "improvement": -0.043
+    },
+    {
+     "county": "Sutter",
+     "class": "rural",
+     "beta_without": 1.7,
+     "log_error": -0.793,
+     "improvement": 0.166
+    },
+    {
+     "county": "Tehama",
+     "class": "rural",
+     "beta_without": 1.7,
+     "log_error": -1.626,
+     "improvement": 0.509
+    },
+    {
+     "county": "Trinity",
+     "class": "rural",
+     "beta_without": 1.7,
+     "log_error": -0.447,
+     "improvement": 0.647
+    },
+    {
+     "county": "Tulare",
+     "class": "rural",
+     "beta_without": 1.6,
+     "log_error": -0.864,
+     "improvement": 0.389
+    },
+    {
+     "county": "Tuolumne",
+     "class": "rural",
+     "beta_without": 1.7,
+     "log_error": -2.507,
+     "improvement": 0.343
+    },
+    {
+     "county": "Yolo",
+     "class": "suburban",
+     "beta_without": 1.7,
+     "log_error": -0.245,
+     "improvement": 0.219
+    }
+   ]
+  },
+  "home_value": {
+   "beta_all_tuning": 1.2,
+   "typical_abs_log_error": 0.645,
+   "typical_miss_factor": 1.91,
+   "mean_abs_improvement_vs_adopted": 0.18,
+   "se": 0.063,
+   "beats_adopted_by_more_than_one_se": true,
+   "beta_range_without_one": [
+    0.8,
+    1.9
+   ],
+   "by_class": {
+    "urban": {
+     "n": 3,
+     "median_log_error": -0.029
+    },
+    "rural": {
+     "n": 22,
+     "median_log_error": -0.631
+    },
+    "suburban": {
+     "n": 9,
+     "median_log_error": -0.251
+    }
+   },
+   "counties": [
+    {
+     "county": "Alameda",
+     "class": "urban",
+     "beta_without": 1.9,
+     "log_error": -1.422,
+     "improvement": -0.48
+    },
+    {
+     "county": "Amador",
+     "class": "rural",
+     "beta_without": 1.2,
+     "log_error": -1.202,
+     "improvement": 0.187
+    },
+    {
+     "county": "Butte",
+     "class": "rural",
+     "beta_without": 1.2,
+     "log_error": -0.631,
+     "improvement": 0.282
+    },
+    {
+     "county": "Calaveras",
+     "class": "rural",
+     "beta_without": 1.2,
+     "log_error": -0.988,
+     "improvement": 0.167
+    },
+    {
+     "county": "Colusa",
+     "class": "rural",
+     "beta_without": 1.2,
+     "log_error": -0.786,
+     "improvement": 0.331
+    },
+    {
+     "county": "Contra Costa",
+     "class": "suburban",
+     "beta_without": 1.3,
+     "log_error": -0.781,
+     "improvement": -0.239
+    },
+    {
+     "county": "Del Norte",
+     "class": "rural",
+     "beta_without": 1.2,
+     "log_error": 1.03,
+     "improvement": -0.494
+    },
+    {
+     "county": "El Dorado",
+     "class": "rural",
+     "beta_without": 1.2,
+     "log_error": -0.354,
+     "improvement": -0.335
+    },
+    {
+     "county": "Humboldt",
+     "class": "rural",
+     "beta_without": 1.2,
+     "log_error": -0.365,
+     "improvement": 0.209
+    },
+    {
+     "county": "Kings",
+     "class": "rural",
+     "beta_without": 1.2,
+     "log_error": -1.308,
+     "improvement": 0.587
+    },
+    {
+     "county": "Lassen",
+     "class": "rural",
+     "beta_without": 1.2,
+     "log_error": -0.119,
+     "improvement": 0.745
+    },
+    {
+     "county": "Los Angeles",
+     "class": "urban",
+     "beta_without": 1.8,
+     "log_error": 1.32,
+     "improvement": -0.553
+    },
+    {
+     "county": "Mariposa",
+     "class": "rural",
+     "beta_without": 1.2,
+     "log_error": -0.997,
+     "improvement": 0.363
+    },
+    {
+     "county": "Mono",
+     "class": "rural",
+     "beta_without": 1.2,
+     "log_error": -1.383,
+     "improvement": -0.237
+    },
+    {
+     "county": "Napa",
+     "class": "rural",
+     "beta_without": 1.2,
+     "log_error": -0.306,
+     "improvement": 0.038
+    },
+    {
+     "county": "Nevada",
+     "class": "rural",
+     "beta_without": 1.2,
+     "log_error": -0.187,
+     "improvement": -0.163
+    },
+    {
+     "county": "Placer",
+     "class": "suburban",
+     "beta_without": 1.2,
+     "log_error": -0.51,
+     "improvement": 0.092
+    },
+    {
+     "county": "Plumas",
+     "class": "rural",
+     "beta_without": 1.2,
+     "log_error": -2.07,
+     "improvement": 0.458
+    },
+    {
+     "county": "Riverside",
+     "class": "suburban",
+     "beta_without": 1.1,
+     "log_error": -0.302,
+     "improvement": 0.386
+    },
+    {
+     "county": "Sacramento",
+     "class": "suburban",
+     "beta_without": 1.2,
+     "log_error": -0.15,
+     "improvement": 0.441
+    },
+    {
+     "county": "San Benito",
+     "class": "rural",
+     "beta_without": 1.2,
+     "log_error": -0.645,
+     "improvement": -0.517
+    },
+    {
+     "county": "San Diego",
+     "class": "suburban",
+     "beta_without": 1.1,
+     "log_error": 0.445,
+     "improvement": 0.239
+    },
+    {
+     "county": "San Francisco",
+     "class": "urban",
+     "beta_without": 1.3,
+     "log_error": -0.029,
+     "improvement": 0.544
+    },
+    {
+     "county": "San Joaquin",
+     "class": "suburban",
+     "beta_without": 1.2,
+     "log_error": 0.109,
+     "improvement": 0.198
+    },
+    {
+     "county": "San Mateo",
+     "class": "suburban",
+     "beta_without": 0.8,
+     "log_error": 1.349,
+     "improvement": 0.622
+    },
+    {
+     "county": "Santa Barbara",
+     "class": "rural",
+     "beta_without": 1,
+     "log_error": 1.376,
+     "improvement": 0.532
+    },
+    {
+     "county": "Shasta",
+     "class": "rural",
+     "beta_without": 1.2,
+     "log_error": -0.197,
+     "improvement": 0.447
+    },
+    {
+     "county": "Sonoma",
+     "class": "suburban",
+     "beta_without": 1.2,
+     "log_error": -0.282,
+     "improvement": -0.125
+    },
+    {
+     "county": "Sutter",
+     "class": "rural",
+     "beta_without": 1.2,
+     "log_error": -0.73,
+     "improvement": 0.229
+    },
+    {
+     "county": "Tehama",
+     "class": "rural",
+     "beta_without": 1.2,
+     "log_error": -1.602,
+     "improvement": 0.533
+    },
+    {
+     "county": "Trinity",
+     "class": "rural",
+     "beta_without": 1.2,
+     "log_error": -0.537,
+     "improvement": 0.557
+    },
+    {
+     "county": "Tulare",
+     "class": "rural",
+     "beta_without": 1.2,
+     "log_error": -0.625,
+     "improvement": 0.628
+    },
+    {
+     "county": "Tuolumne",
+     "class": "rural",
+     "beta_without": 1.2,
+     "log_error": -2.616,
+     "improvement": 0.234
+    },
+    {
+     "county": "Yolo",
+     "class": "suburban",
+     "beta_without": 1.2,
+     "log_error": -0.251,
+     "improvement": 0.213
+    }
+   ]
+  },
+  "income": {
+   "beta_all_tuning": 0.2,
+   "typical_abs_log_error": 0.876,
+   "typical_miss_factor": 2.4,
+   "mean_abs_improvement_vs_adopted": -0.044,
+   "se": 0.034,
+   "beats_adopted_by_more_than_one_se": false,
+   "beta_range_without_one": [
+    -0.3,
+    2.3
+   ],
+   "by_class": {
+    "urban": {
+     "n": 3,
+     "median_log_error": 0.534
+    },
+    "rural": {
+     "n": 22,
+     "median_log_error": -0.958
+    },
+    "suburban": {
+     "n": 9,
+     "median_log_error": -0.438
+    }
+   },
+   "counties": [
+    {
+     "county": "Alameda",
+     "class": "urban",
+     "beta_without": 2.2,
+     "log_error": -1.709,
+     "improvement": -0.767
+    },
+    {
+     "county": "Amador",
+     "class": "rural",
+     "beta_without": 0.2,
+     "log_error": -1.409,
+     "improvement": -0.02
+    },
+    {
+     "county": "Butte",
+     "class": "rural",
+     "beta_without": 0.2,
+     "log_error": -0.876,
+     "improvement": 0.037
+    },
+    {
+     "county": "Calaveras",
+     "class": "rural",
+     "beta_without": 0.2,
+     "log_error": -1.152,
+     "improvement": 0.003
+    },
+    {
+     "county": "Colusa",
+     "class": "rural",
+     "beta_without": 0.2,
+     "log_error": -1.107,
+     "improvement": 0.01
+    },
+    {
+     "county": "Contra Costa",
+     "class": "suburban",
+     "beta_without": 0.4,
+     "log_error": -0.633,
+     "improvement": -0.091
+    },
+    {
+     "county": "Del Norte",
+     "class": "rural",
+     "beta_without": 0.2,
+     "log_error": 0.57,
+     "improvement": -0.034
+    },
+    {
+     "county": "El Dorado",
+     "class": "rural",
+     "beta_without": 0.2,
+     "log_error": -0.085,
+     "improvement": -0.066
+    },
+    {
+     "county": "Humboldt",
+     "class": "rural",
+     "beta_without": 0.2,
+     "log_error": -0.516,
+     "improvement": 0.058
+    },
+    {
+     "county": "Kings",
+     "class": "rural",
+     "beta_without": 0.2,
+     "log_error": -1.87,
+     "improvement": 0.025
+    },
+    {
+     "county": "Lassen",
+     "class": "rural",
+     "beta_without": 0.2,
+     "log_error": -0.832,
+     "improvement": 0.032
+    },
+    {
+     "county": "Los Angeles",
+     "class": "urban",
+     "beta_without": 2.3,
+     "log_error": 1.627,
+     "improvement": -0.86
+    },
+    {
+     "county": "Mariposa",
+     "class": "rural",
+     "beta_without": 0.2,
+     "log_error": -1.328,
+     "improvement": 0.032
+    },
+    {
+     "county": "Mono",
+     "class": "rural",
+     "beta_without": 0.2,
+     "log_error": -1.19,
+     "improvement": -0.044
+    },
+    {
+     "county": "Napa",
+     "class": "rural",
+     "beta_without": 0.2,
+     "log_error": 0.273,
+     "improvement": 0.071
+    },
+    {
+     "county": "Nevada",
+     "class": "rural",
+     "beta_without": 0.2,
+     "log_error": 0,
+     "improvement": 0.024
+    },
+    {
+     "county": "Placer",
+     "class": "suburban",
+     "beta_without": 0.2,
+     "log_error": -0.624,
+     "improvement": -0.022
+    },
+    {
+     "county": "Plumas",
+     "class": "rural",
+     "beta_without": 0.2,
+     "log_error": -2.489,
+     "improvement": 0.039
+    },
+    {
+     "county": "Riverside",
+     "class": "suburban",
+     "beta_without": 0,
+     "log_error": -0.688,
+     "improvement": 0
+    },
+    {
+     "county": "Sacramento",
+     "class": "suburban",
+     "beta_without": 0.1,
+     "log_error": -0.576,
+     "improvement": 0.015
+    },
+    {
+     "county": "San Benito",
+     "class": "rural",
+     "beta_without": 0.2,
+     "log_error": -0.202,
+     "improvement": -0.074
+    },
+    {
+     "county": "San Diego",
+     "class": "suburban",
+     "beta_without": 0.2,
+     "log_error": 0.679,
+     "improvement": 0.005
+    },
+    {
+     "county": "San Francisco",
+     "class": "urban",
+     "beta_without": 0.1,
+     "log_error": 0.534,
+     "improvement": 0.039
+    },
+    {
+     "county": "San Joaquin",
+     "class": "suburban",
+     "beta_without": 0.2,
+     "log_error": -0.28,
+     "improvement": 0.027
+    },
+    {
+     "county": "San Mateo",
+     "class": "suburban",
+     "beta_without": -0.3,
+     "log_error": 2.1,
+     "improvement": -0.129
+    },
+    {
+     "county": "Santa Barbara",
+     "class": "rural",
+     "beta_without": -0.1,
+     "log_error": 1.934,
+     "improvement": -0.026
+    },
+    {
+     "county": "Shasta",
+     "class": "rural",
+     "beta_without": 0.2,
+     "log_error": -0.624,
+     "improvement": 0.02
+    },
+    {
+     "county": "Sonoma",
+     "class": "suburban",
+     "beta_without": 0.2,
+     "log_error": -0.158,
+     "improvement": -0.001
+    },
+    {
+     "county": "Sutter",
+     "class": "rural",
+     "beta_without": 0.2,
+     "log_error": -0.958,
+     "improvement": 0.001
+    },
+    {
+     "county": "Tehama",
+     "class": "rural",
+     "beta_without": 0.2,
+     "log_error": -2.089,
+     "improvement": 0.046
+    },
+    {
+     "county": "Trinity",
+     "class": "rural",
+     "beta_without": 0.2,
+     "log_error": -1.013,
+     "improvement": 0.081
+    },
+    {
+     "county": "Tulare",
+     "class": "rural",
+     "beta_without": 0.2,
+     "log_error": -1.226,
+     "improvement": 0.027
+    },
+    {
+     "county": "Tuolumne",
+     "class": "rural",
+     "beta_without": 0.2,
+     "log_error": -2.844,
+     "improvement": 0.006
+    },
+    {
+     "county": "Yolo",
+     "class": "suburban",
+     "beta_without": 0.2,
+     "log_error": -0.438,
+     "improvement": 0.026
+    }
+   ]
+  },
+  "owner_share": {
+   "beta_all_tuning": -1.1,
+   "typical_abs_log_error": 0.839,
+   "typical_miss_factor": 2.31,
+   "mean_abs_improvement_vs_adopted": -0.08,
+   "se": 0.037,
+   "beats_adopted_by_more_than_one_se": false,
+   "beta_range_without_one": [
+    -2,
+    2.9
+   ],
+   "by_class": {
+    "urban": {
+     "n": 3,
+     "median_log_error": 0.556
+    },
+    "rural": {
+     "n": 22,
+     "median_log_error": -0.99
+    },
+    "suburban": {
+     "n": 9,
+     "median_log_error": -0.487
+    }
+   },
+   "counties": [
+    {
+     "county": "Alameda",
+     "class": "urban",
+     "beta_without": 2.9,
+     "log_error": -1.179,
+     "improvement": -0.237
+    },
+    {
+     "county": "Amador",
+     "class": "rural",
+     "beta_without": -1,
+     "log_error": -1.288,
+     "improvement": 0.101
+    },
+    {
+     "county": "Butte",
+     "class": "rural",
+     "beta_without": -0.9,
+     "log_error": -0.839,
+     "improvement": 0.074
+    },
+    {
+     "county": "Calaveras",
+     "class": "rural",
+     "beta_without": -1.2,
+     "log_error": -1.315,
+     "improvement": -0.16
+    },
+    {
+     "county": "Colusa",
+     "class": "rural",
+     "beta_without": -1.1,
+     "log_error": -1.099,
+     "improvement": 0.018
+    },
+    {
+     "county": "Contra Costa",
+     "class": "suburban",
+     "beta_without": -0.7,
+     "log_error": -0.495,
+     "improvement": 0.047
+    },
+    {
+     "county": "Del Norte",
+     "class": "rural",
+     "beta_without": -1.1,
+     "log_error": 0.599,
+     "improvement": -0.063
+    },
+    {
+     "county": "El Dorado",
+     "class": "rural",
+     "beta_without": -1.1,
+     "log_error": 0.057,
+     "improvement": -0.038
+    },
+    {
+     "county": "Humboldt",
+     "class": "rural",
+     "beta_without": -1.1,
+     "log_error": -0.62,
+     "improvement": -0.046
+    },
+    {
+     "county": "Kings",
+     "class": "rural",
+     "beta_without": -1.1,
+     "log_error": -1.869,
+     "improvement": 0.026
+    },
+    {
+     "county": "Lassen",
+     "class": "rural",
+     "beta_without": -1.1,
+     "log_error": -0.99,
+     "improvement": -0.126
+    },
+    {
+     "county": "Los Angeles",
+     "class": "urban",
+     "beta_without": 2.2,
+     "log_error": 0.923,
+     "improvement": -0.156
+    },
+    {
+     "county": "Mariposa",
+     "class": "rural",
+     "beta_without": -1.1,
+     "log_error": -1.456,
+     "improvement": -0.096
+    },
+    {
+     "county": "Mono",
+     "class": "rural",
+     "beta_without": -1.3,
+     "log_error": -1.725,
+     "improvement": -0.579
+    },
+    {
+     "county": "Napa",
+     "class": "rural",
+     "beta_without": -1.1,
+     "log_error": 0.416,
+     "improvement": -0.072
+    },
+    {
+     "county": "Nevada",
+     "class": "rural",
+     "beta_without": -1.1,
+     "log_error": 0.032,
+     "improvement": -0.008
+    },
+    {
+     "county": "Placer",
+     "class": "suburban",
+     "beta_without": -1,
+     "log_error": -0.581,
+     "improvement": 0.021
+    },
+    {
+     "county": "Plumas",
+     "class": "rural",
+     "beta_without": -2,
+     "log_error": -3.566,
+     "improvement": -1.038
+    },
+    {
+     "county": "Riverside",
+     "class": "suburban",
+     "beta_without": -1.4,
+     "log_error": -0.717,
+     "improvement": -0.029
+    },
+    {
+     "county": "Sacramento",
+     "class": "suburban",
+     "beta_without": -1,
+     "log_error": -0.581,
+     "improvement": 0.01
+    },
+    {
+     "county": "San Benito",
+     "class": "rural",
+     "beta_without": -1.1,
+     "log_error": 0.028,
+     "improvement": 0.1
+    },
+    {
+     "county": "San Diego",
+     "class": "suburban",
+     "beta_without": -1.2,
+     "log_error": 0.689,
+     "improvement": -0.005
+    },
+    {
+     "county": "San Francisco",
+     "class": "urban",
+     "beta_without": -1,
+     "log_error": 0.556,
+     "improvement": 0.017
+    },
+    {
+     "county": "San Joaquin",
+     "class": "suburban",
+     "beta_without": -1.2,
+     "log_error": -0.379,
+     "improvement": -0.072
+    },
+    {
+     "county": "San Mateo",
+     "class": "suburban",
+     "beta_without": -1.3,
+     "log_error": 1.992,
+     "improvement": -0.021
+    },
+    {
+     "county": "Santa Barbara",
+     "class": "rural",
+     "beta_without": -2,
+     "log_error": 2.059,
+     "improvement": -0.151
+    },
+    {
+     "county": "Shasta",
+     "class": "rural",
+     "beta_without": -1,
+     "log_error": -0.562,
+     "improvement": 0.082
+    },
+    {
+     "county": "Sonoma",
+     "class": "suburban",
+     "beta_without": -1.2,
+     "log_error": -0.245,
+     "improvement": -0.088
+    },
+    {
+     "county": "Sutter",
+     "class": "rural",
+     "beta_without": -1.1,
+     "log_error": -0.836,
+     "improvement": 0.123
+    },
+    {
+     "county": "Tehama",
+     "class": "rural",
+     "beta_without": -1,
+     "log_error": -2.049,
+     "improvement": 0.086
+    },
+    {
+     "county": "Trinity",
+     "class": "rural",
+     "beta_without": -1.1,
+     "log_error": -1.353,
+     "improvement": -0.259
+    },
+    {
+     "county": "Tulare",
+     "class": "rural",
+     "beta_without": -1.1,
+     "log_error": -1.249,
+     "improvement": 0.004
+    },
+    {
+     "county": "Tuolumne",
+     "class": "rural",
+     "beta_without": -1.2,
+     "log_error": -3.008,
+     "improvement": -0.158
+    },
+    {
+     "county": "Yolo",
+     "class": "suburban",
+     "beta_without": -1.1,
+     "log_error": -0.487,
+     "improvement": -0.023
+    }
+   ]
+  },
+  "size": {
+   "beta_all_tuning": 0.3,
+   "typical_abs_log_error": 0.678,
+   "typical_miss_factor": 1.97,
+   "mean_abs_improvement_vs_adopted": 0.103,
+   "se": 0.062,
+   "beats_adopted_by_more_than_one_se": true,
+   "beta_range_without_one": [
+    0.1,
+    0.4
+   ],
+   "by_class": {
+    "urban": {
+     "n": 3,
+     "median_log_error": 0.398
+    },
+    "rural": {
+     "n": 22,
+     "median_log_error": -0.538
+    },
+    "suburban": {
+     "n": 9,
+     "median_log_error": -0.077
+    }
+   },
+   "counties": [
+    {
+     "county": "Alameda",
+     "class": "urban",
+     "beta_without": 0.1,
+     "log_error": -0.78,
+     "improvement": 0.162
+    },
+    {
+     "county": "Amador",
+     "class": "rural",
+     "beta_without": 0.3,
+     "log_error": -1.036,
+     "improvement": 0.353
+    },
+    {
+     "county": "Butte",
+     "class": "rural",
+     "beta_without": 0.3,
+     "log_error": -0.947,
+     "improvement": -0.034
+    },
+    {
+     "county": "Calaveras",
+     "class": "rural",
+     "beta_without": 0.3,
+     "log_error": -0.927,
+     "improvement": 0.228
+    },
+    {
+     "county": "Colusa",
+     "class": "rural",
+     "beta_without": 0.3,
+     "log_error": -0.533,
+     "improvement": 0.584
+    },
+    {
+     "county": "Contra Costa",
+     "class": "suburban",
+     "beta_without": 0.3,
+     "log_error": -0.422,
+     "improvement": 0.12
+    },
+    {
+     "county": "Del Norte",
+     "class": "rural",
+     "beta_without": 0.3,
+     "log_error": 1.118,
+     "improvement": -0.582
+    },
+    {
+     "county": "El Dorado",
+     "class": "rural",
+     "beta_without": 0.3,
+     "log_error": -0.149,
+     "improvement": -0.13
+    },
+    {
+     "county": "Humboldt",
+     "class": "rural",
+     "beta_without": 0.3,
+     "log_error": -0.523,
+     "improvement": 0.051
+    },
+    {
+     "county": "Kings",
+     "class": "rural",
+     "beta_without": 0.3,
+     "log_error": -1.766,
+     "improvement": 0.129
+    },
+    {
+     "county": "Lassen",
+     "class": "rural",
+     "beta_without": 0.3,
+     "log_error": -0.388,
+     "improvement": 0.476
+    },
+    {
+     "county": "Los Angeles",
+     "class": "urban",
+     "beta_without": 0.2,
+     "log_error": 0.398,
+     "improvement": 0.369
+    },
+    {
+     "county": "Mariposa",
+     "class": "rural",
+     "beta_without": 0.3,
+     "log_error": -0.781,
+     "improvement": 0.579
+    },
+    {
+     "county": "Mono",
+     "class": "rural",
+     "beta_without": 0.3,
+     "log_error": -0.538,
+     "improvement": 0.608
+    },
+    {
+     "county": "Napa",
+     "class": "rural",
+     "beta_without": 0.3,
+     "log_error": 0.439,
+     "improvement": -0.095
+    },
+    {
+     "county": "Nevada",
+     "class": "rural",
+     "beta_without": 0.3,
+     "log_error": 0.066,
+     "improvement": -0.042
+    },
+    {
+     "county": "Placer",
+     "class": "suburban",
+     "beta_without": 0.3,
+     "log_error": -0.269,
+     "improvement": 0.333
+    },
+    {
+     "county": "Plumas",
+     "class": "rural",
+     "beta_without": 0.3,
+     "log_error": -2.1,
+     "improvement": 0.428
+    },
+    {
+     "county": "Riverside",
+     "class": "suburban",
+     "beta_without": 0.3,
+     "log_error": -0.84,
+     "improvement": -0.152
+    },
+    {
+     "county": "Sacramento",
+     "class": "suburban",
+     "beta_without": 0.3,
+     "log_error": -0.576,
+     "improvement": 0.015
+    },
+    {
+     "county": "San Benito",
+     "class": "rural",
+     "beta_without": 0.3,
+     "log_error": 0.206,
+     "improvement": -0.078
+    },
+    {
+     "county": "San Diego",
+     "class": "suburban",
+     "beta_without": 0.2,
+     "log_error": 0.556,
+     "improvement": 0.128
+    },
+    {
+     "county": "San Francisco",
+     "class": "urban",
+     "beta_without": 0.4,
+     "log_error": 1.744,
+     "improvement": -1.171
+    },
+    {
+     "county": "San Joaquin",
+     "class": "suburban",
+     "beta_without": 0.3,
+     "log_error": -0.077,
+     "improvement": 0.23
+    },
+    {
+     "county": "San Mateo",
+     "class": "suburban",
+     "beta_without": 0.4,
+     "log_error": 2.366,
+     "improvement": -0.395
+    },
+    {
+     "county": "Santa Barbara",
+     "class": "rural",
+     "beta_without": 0.2,
+     "log_error": 1.763,
+     "improvement": 0.145
+    },
+    {
+     "county": "Shasta",
+     "class": "rural",
+     "beta_without": 0.3,
+     "log_error": -0.678,
+     "improvement": -0.034
+    },
+    {
+     "county": "Sonoma",
+     "class": "suburban",
+     "beta_without": 0.3,
+     "log_error": 0.184,
+     "improvement": -0.027
+    },
+    {
+     "county": "Sutter",
+     "class": "rural",
+     "beta_without": 0.3,
+     "log_error": -0.748,
+     "improvement": 0.211
+    },
+    {
+     "county": "Tehama",
+     "class": "rural",
+     "beta_without": 0.3,
+     "log_error": -1.831,
+     "improvement": 0.304
+    },
+    {
+     "county": "Trinity",
+     "class": "rural",
+     "beta_without": 0.3,
+     "log_error": -0.486,
+     "improvement": 0.608
+    },
+    {
+     "county": "Tulare",
+     "class": "rural",
+     "beta_without": 0.3,
+     "log_error": -1.553,
+     "improvement": -0.3
+    },
+    {
+     "county": "Tuolumne",
+     "class": "rural",
+     "beta_without": 0.3,
+     "log_error": -2.637,
+     "improvement": 0.213
+    },
+    {
+     "county": "Yolo",
+     "class": "suburban",
+     "beta_without": 0.3,
+     "log_error": 0.184,
+     "improvement": 0.28
+    }
+   ]
+  }
+ }
+}

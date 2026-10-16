@@ -251,7 +251,24 @@
    "expected": "beta > 0; misses by county type shrink",
    "rule": "keep only if mean hide-one-county |log error| improves on the adopted method by more than one paired SE (one-SE rule) and β has the expected sign; at most one covariate kept per round (the best), others rejected",
    "registered": "2026-10-15",
-   "decision": "pending"
+   "decision": "reject",
+   "before": {
+    "typical_miss_factor": 2.37,
+    "bias_rural": -1.026,
+    "bias_suburban": -0.464,
+    "bias_urban": 0.573
+   },
+   "after": {
+    "beta": 1.7,
+    "typical_miss_factor": 2,
+    "mean_abs_improvement": 0.146,
+    "se": 0.059,
+    "bias_rural": -0.604,
+    "bias_suburban": -0.245,
+    "bias_urban": 0.23
+   },
+   "note": "passes the one-SE rule but the round keeps only the best candidate (home value); correlated with it — revisit only if home value is dropped",
+   "closed": "2026-10-15"
   },
   {
    "id": "E-011",
@@ -265,7 +282,24 @@
    "expected": "beta > 0",
    "rule": "keep only if mean hide-one-county |log error| improves on the adopted method by more than one paired SE (one-SE rule) and β has the expected sign; at most one covariate kept per round (the best), others rejected",
    "registered": "2026-10-15",
-   "decision": "pending"
+   "decision": "keep",
+   "before": {
+    "typical_miss_factor": 2.37,
+    "bias_rural": -1.026,
+    "bias_suburban": -0.464,
+    "bias_urban": 0.573
+   },
+   "after": {
+    "beta": 1.2,
+    "typical_miss_factor": 1.91,
+    "mean_abs_improvement": 0.18,
+    "se": 0.063,
+    "bias_rural": -0.631,
+    "bias_suburban": -0.251,
+    "bias_urban": -0.029
+   },
+   "note": "best of the round: improvement 0.180 > SE 0.063, β > 0 as expected (0.8–1.9 without any one county); urban bias removed; rural still ~1.9× too high. Adopted via E-015 with all dependent checks re-run",
+   "closed": "2026-10-15"
   },
   {
    "id": "E-012",
@@ -279,7 +313,24 @@
    "expected": "beta > 0",
    "rule": "keep only if mean hide-one-county |log error| improves on the adopted method by more than one paired SE (one-SE rule) and β has the expected sign; at most one covariate kept per round (the best), others rejected",
    "registered": "2026-10-15",
-   "decision": "pending"
+   "decision": "reject",
+   "before": {
+    "typical_miss_factor": 2.37,
+    "bias_rural": -1.026,
+    "bias_suburban": -0.464,
+    "bias_urban": 0.573
+   },
+   "after": {
+    "beta": 0.2,
+    "typical_miss_factor": 2.4,
+    "mean_abs_improvement": -0.044,
+    "se": 0.034,
+    "bias_rural": -0.958,
+    "bias_suburban": -0.438,
+    "bias_urban": 0.534
+   },
+   "note": "no improvement beyond one SE",
+   "closed": "2026-10-15"
   },
   {
    "id": "E-013",
@@ -293,7 +344,24 @@
    "expected": "beta > 0",
    "rule": "keep only if mean hide-one-county |log error| improves on the adopted method by more than one paired SE (one-SE rule) and β has the expected sign; at most one covariate kept per round (the best), others rejected",
    "registered": "2026-10-15",
-   "decision": "pending"
+   "decision": "reject",
+   "before": {
+    "typical_miss_factor": 2.37,
+    "bias_rural": -1.026,
+    "bias_suburban": -0.464,
+    "bias_urban": 0.573
+   },
+   "after": {
+    "beta": -1.1,
+    "typical_miss_factor": 2.31,
+    "mean_abs_improvement": -0.08,
+    "se": 0.037,
+    "bias_rural": -0.99,
+    "bias_suburban": -0.487,
+    "bias_urban": 0.556
+   },
+   "note": "no improvement beyond one SE; β has the wrong sign",
+   "closed": "2026-10-15"
   },
   {
    "id": "E-014",
@@ -306,6 +374,37 @@
    "decisions": "",
    "expected": "beta > 0",
    "rule": "keep only if mean hide-one-county |log error| improves on the adopted method by more than one paired SE (one-SE rule) and β has the expected sign; at most one covariate kept per round (the best), others rejected",
+   "registered": "2026-10-15",
+   "decision": "reject",
+   "before": {
+    "typical_miss_factor": 2.37,
+    "bias_rural": -1.026,
+    "bias_suburban": -0.464,
+    "bias_urban": 0.573
+   },
+   "after": {
+    "beta": 0.3,
+    "typical_miss_factor": 1.97,
+    "mean_abs_improvement": 0.103,
+    "se": 0.062,
+    "bias_rural": -0.538,
+    "bias_suburban": -0.077,
+    "bias_urban": 0.398
+   },
+   "note": "passes the one-SE rule but the round keeps only the best candidate (home value); correlated with it — revisit only if home value is dropped",
+   "closed": "2026-10-15"
+  },
+  {
+   "id": "E-015",
+   "date": "2026-10-15",
+   "stage": "A1 ADU uptake",
+   "title": "Adopt E-011 in the ADU scenario (uptake scales with home value)",
+   "hypothesis": "E-011 improved California hide-one-county error beyond one SE; carry it into the scenario and re-run every dependent check",
+   "role": "tuning",
+   "change": "per-type uptake levels fitted with exp(β·log(home value ÷ California exposure-weighted reference)), β triangular 0.8 / 1.2 / 1.9 (range of β without any one county); applied to every county's uptake; Oregon/NH transfer test, golden runs and scorecard re-run",
+   "decisions": "",
+   "expected": "California hide-one-county typical miss ×2.37 → about ×1.91; Oregon and NH observed ÷ modeled ratios move up (their homes are cheaper than California's, so modeled uptake falls); PA and NH ADU results fall",
+   "rule": "keep if the transfer ratios stay within 0.5–2.0 in at least as many cells as before (3 of 5); if the transfer factor's evidence changes, re-derive its range from the new ratios and log that as its own experiment",
    "registered": "2026-10-15",
    "decision": "pending"
   }
