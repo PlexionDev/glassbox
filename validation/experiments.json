@@ -785,7 +785,18 @@
    "expected": "absorption mostly between 0.6 and 1.1; baseline explains little (noisy target); report its error as the yardstick for E-030",
    "rule": "set-up only (no model change); E-030 is judged against this baseline",
    "registered": "2026-10-16",
-   "decision": "pending"
+   "decision": "reject",
+   "before": {},
+   "after": {
+    "counties_tuning": 897,
+    "counties_locked": 226,
+    "target_median": 1.23,
+    "target_p10_p90": "0.79–2.0 (capped)",
+    "baseline_hide_one_state_mae": 0.4,
+    "baseline_coefficients": "vacancy +1.05, job decline +5.30 (both opposite to the model)"
+   },
+   "note": "Set up and run, but the target is not usable as a yardstick: its median is 1.23 because vacancy fell almost everywhere between the 2017–21 and 2020–24 windows, so it measures falling vacancy more than the filling of new homes, and the overlapping windows make it noisy (error 0.40). A better target is needed (non-overlapping vintages, permits as the denominator).",
+   "closed": "2026-10-16"
   },
   {
    "id": "E-030",
@@ -799,7 +810,17 @@
    "expected": "small gains at most; the sign should be negative for unemployment and its rise, positive for labour-force growth and participation",
    "rule": "keep the best candidate only if its hide-one-state mean absolute error beats the baseline by more than one paired SE with the expected sign (one-SE rule); otherwise keep job growth alone and record unemployment as tested and not kept",
    "registered": "2026-10-16",
-   "decision": "pending"
+   "decision": "reject",
+   "before": {},
+   "after": {
+    "unemployment_rate_2021": "improvement 0.0008 ± 0.0024, sign opposite",
+    "unemployment_change_2016_21": "-0.0001 ± 0.0016",
+    "labour_force_growth_2016_21": "0.0139 ± 0.0038, sign opposite",
+    "participation_2021": "0.0144 ± 0.0056, sign opposite",
+    "participation_change": "not testable (population 16+ held only from 2020)"
+   },
+   "note": "No candidate beats job growth by more than one state-clustered SE with the expected sign; the two that improve error have the opposite sign, consistent with the target's flaw (E-029). Unemployment is not added to the demand layer on this evidence; the test is to be repeated with a better target.",
+   "closed": "2026-10-16"
   },
   {
    "id": "E-031",
@@ -813,7 +834,16 @@
    "expected": "a weak negative relation at most (valuations are declared, noisy)",
    "rule": "add a labour-tightness term to the cost floor only if it beats the baseline in hide-one-state mean absolute error by more than one paired SE with the expected sign; otherwise record as tested and not kept",
    "registered": "2026-10-16",
-   "decision": "pending"
+   "decision": "reject",
+   "before": {},
+   "after": {
+    "counties": 1288,
+    "states": 48,
+    "unemployment_rate_2019": "improvement 0.0001 ± 0.0003, sign opposite",
+    "unemployment_change_2019_24": "slope -0.045 log valuation per point (expected sign), improvement 0.0004 ± 0.0006"
+   },
+   "note": "Expected direction for the change in unemployment, but no held-out gain beyond one SE; no labour-tightness term in the cost floor.",
+   "closed": "2026-10-16"
   },
   {
    "id": "E-032",
