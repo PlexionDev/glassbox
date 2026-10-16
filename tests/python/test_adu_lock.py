@@ -45,8 +45,7 @@ def test_current_readers_pass():
 
 def test_every_reader_of_the_ca_adu_table_calls_a_guard():
     """New tuning code that reads ca_adu_county_year must call a guard, or be listed here with its reason."""
-    exempt = {"adapters/national/hcd_apr_adu.py": "writes the table",
-              "pipeline/retrocast.py": "as-of build copies rows up to the cutoff; run.ts guards what a run reads"}
+    exempt = {"adapters/national/hcd_apr_adu.py": "writes the table"}
     guards = re.compile(r"assertAduTuningRows|assert_adu_final_untouched|assert_adu_tuning_rows")
     files = subprocess.run(["git", "grep", "-l", "ca_adu_county_year", "--", "*.py", "*.ts"], cwd=ROOT, capture_output=True, text=True).stdout.split()
     files = [f for f in files if not f.startswith("tests/")]

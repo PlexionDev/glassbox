@@ -205,6 +205,12 @@ def build(case_id: str) -> Path:
         df = pl.read_parquet(PROCESSED / f"{table}.parquet").filter(pl.col("year") <= y)
         if "partial_year" in df.columns:
             df = df.filter(~pl.col("partial_year"))
+        if table == "ca_adu_county_year":  # D-082: hold-out counties (any year) and final-test county-years never reach as-of data
+            from pipeline.crossval import adu_in_final_test, assert_adu_tuning_rows, locked
+            held = locked("adu_uptake")
+            df = df.filter(~pl.col("county_name").is_in(sorted(held)) & ~pl.struct("county_name", "year").map_elements(
+                lambda r: adu_in_final_test(r["county_name"], r["year"]), return_dtype=pl.Boolean))
+            assert_adu_tuning_rows(df, f"as-of build {case_id}")
         if table == "permits_county_annual":
             early, early_files, early_dropped = early_permits(set(df["geoid"].unique()))
             df = pl.concat([early, df], how="diagonal_relaxed").sort("geoid", "year")
@@ -397,8 +403,19 @@ def may_load_outcomes(case_id: str) -> bool:
         return False
     ok = all(k in pre for k in PREREG_KEYS) and pre["case_id"] == case_id and {"p10", "p50", "p90"} <= set(pre["forecast_80pct"])
     if pre.get("label") == "fresh":  # D-083: a fresh pre-registration must be able to fail
-        ok = ok and all(k in pre for k in FRESH_PREREG_KEYS) and all(isinstance(b.get("value"), (int, float)) for b in pre["benchmarks"].values())
+        ok = ok and _fresh_inputs_ok(pre)
     return ok
+
+
+def _fresh_inputs_ok(pre: dict) -> bool:
+    """Everything the fresh rule needs, checked before any outcome is loaded (a bad rule must not surface after)."""
+    if not all(k in pre for k in FRESH_PREREG_KEYS):
+        return False
+    rule, bench = pre["pass_fail_rule"], pre["benchmarks"]
+    if not (isinstance(rule, dict) and isinstance(bench, dict) and all(k in rule for k in ("abs_log_error_max", "pit_range", "interval_score_80_better_than"))):
+        return False
+    return set(rule["interval_score_80_better_than"]) <= set(bench) and all(
+        isinstance(bench[k], dict) and isinstance(bench[k].get("value"), (int, float)) for k in rule["interval_score_80_better_than"])
 
 
 def freeze_tag_of(commit: str, root: Path | None = None) -> str | None:
@@ -482,6 +499,8 @@ def last5_average(case: dict, data: Path, years: int) -> dict:
         raise SystemExit(f"{case['id']}: the last-5-year benchmark is defined for city 2–4 unit cases; define it in the case file first")
     last = json.loads((data / "asof_manifest.json").read_text())["last_year"]["permits_place_annual"]
     df = pl.read_parquet(data / "permits_place_annual.parquet").filter(pl.col("year").is_between(last - 4, last))
+    if "geoid" in df.columns:
+        df = df.filter(pl.col("geoid") == case["place"]["geoid"])
     if df["year"].n_unique() != 5:
         raise SystemExit(f"{case['id']}: the as-of place table lacks some of {last - 4}–{last}")
     per_year = df.group_by("year").agg((pl.col("units_2").fill_null(0) + pl.col("units_34").fill_null(0)).sum().alias("u"))["u"].mean()
@@ -597,6 +616,8 @@ def prereg(case_id: str) -> None:
                       "report_also": {k: extract(drun, f) for k, f in zip(also, case.get("report_also", []))}}
     if fresh:
         f = case["forecast"]
+        if f.get("years"):
+            raise SystemExit(f"{case_id}: fresh benchmarks are defined for the full forecast window; scoring years need their own benchmark definition first")
         base_q = (run["place"]["structure_2_4"]["baseline_five_year_total"] if f.get("measure") == "with_reform_2_4"
                   else extract(run, {**f, "measure": "baseline"}))
         fresh["benchmarks"] = {"no_reform_baseline_median": {"value": base_q["p50"], "what": "the model's no-reform baseline median, same quantity", "quantiles": base_q},

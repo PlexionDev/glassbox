@@ -336,7 +336,14 @@ def test_fresh_gate_needs_rule_benchmarks_freeze_exposure_and_timestamp_field(tm
                    "benchmarks": {"no_reform_baseline_median": {"value": 2}, "last5_average_x_years": {"value": 3.5}}}
     p.write_text(json.dumps(full))
     git("-c", "user.name=t", "-c", "user.email=test", "commit", "-qam", "b")
+    assert not R.may_load_outcomes("c")  # rule without its keys: refused before any outcome is loaded
+    rule = {"abs_log_error_max": 0.69, "pit_range": [0.1, 0.9], "interval_score_80_better_than": ["no_reform_baseline_median", "last5_average_x_years"]}
+    p.write_text(json.dumps(full | {"pass_fail_rule": rule}))
+    git("-c", "user.name=t", "-c", "user.email=test", "commit", "-qam", "c")
     assert R.may_load_outcomes("c")
+    p.write_text(json.dumps(full | {"pass_fail_rule": rule, "benchmarks": {"no_reform_baseline_median": {"value": 2}}}))
+    git("-c", "user.name=t", "-c", "user.email=test", "commit", "-qam", "d")
+    assert not R.may_load_outcomes("c")  # a benchmark the rule names is missing
 
 
 def test_proper_scores_and_the_fresh_rule():
