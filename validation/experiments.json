@@ -1656,7 +1656,30 @@
    "expected": "Both cases labelled 'inconclusive — no attribution'. California fails (b) (max |pre ATT| 0.31 vs 0.5 × min post ATT ≈ 0.05) and (c); Minneapolis fails (a) (pre-RMSPE index ≈ 0.24), (b) and (c). Effects move by a material share across base choices. Disclosed: the thresholds are set after the D-080 numbers were public in the repo; they are chosen on general grounds (below), not to reach a label, and apply unchanged to Raleigh and Grand Rapids.",
    "rule": "Gate (D-084), evaluated on BOTH the stated base/fit-window variants; 'estimated effect' only if every condition holds in both, else 'inconclusive — no attribution' (never 'zero effect', never 'consistent with the model'). (a) synthetic control converged (Frank–Wolfe duality gap ≤ 1e-6) and pre-RMSPE on the index scale ≤ 0.10; (b) DiD: every post ATT over the scored years has the same sign and max |pre-trend ATT| over all pre-reform years outside the base ≤ 0.5 × min |post ATT| over the scored years; (c) rank p ≤ 0.10 for the synthetic control (post/pre RMSPE ratio; placebos with pre-RMSPE ≤ 2× the treated unit's) AND for the DiD (its placebo statistic; placebos with pre-trend RMS ≤ 2× the treated unit's), each with at least 9 eligible placebos so that p can reach 0.10; (d) the scored-years effect keeps its sign when each positive-weight donor (weight > 0.001) is dropped from the synthetic control and each donor (state for California, city for Minneapolis) from the DiD. The code change is kept if its tests show a synthetic poor-fit case labelled 'inconclusive' and a clean synthetic case passing, and both cases re-run; otherwise reject and report.",
    "registered": "2026-10-16",
-   "decision": "pending"
+   "decision": "keep",
+   "before": {
+    "ca_label": "D-080: inconclusive, DiD +10,900 called near the model ADU increment",
+    "ca_sc_effect_2018_19": 2877,
+    "ca_sc_converged": "not checked (600 steps; not converged)",
+    "mpls_label": "no attribution, estimates called near the model medians",
+    "failed_placebo_handling": "scored 0",
+    "base_year_sensitivity": "none",
+    "loo": "none"
+   },
+   "after": {
+    "ca_label": "inconclusive — no attribution (fails b, c in both variants)",
+    "ca_sc": "pre-RMSPE 0.018 converged, p_restricted 0.84 (31 eligible), LOO +1,600 to +7,400",
+    "ca_did_pretrend": "0.31 vs 0.05 (base 2014–16); 0.23 vs 0.11 (2013–15); p 0.52 / 0.46",
+    "ca_effect_range_2018_19": "+3,500 to +16,100",
+    "mpls_label": "inconclusive — no attribution (fails a, b, c in both variants)",
+    "mpls_sc": "pre-RMSPE 0.24 / 0.25 converged, p_restricted 0.51 / 0.46",
+    "mpls_did_pretrend": "3.08 vs 0.34; 2.65 vs 0.56; p 0.32 / 0.20",
+    "mpls_count_ratio": "rate ratio 2.01 / 3.31, pre-period ratios 0.0–1.05",
+    "mpls_range_2020_24": "134 to 201",
+    "tests": "clean synthetic case passes; poor-fit case inconclusive"
+   },
+   "note": "Kept under the pre-registered rule: the tests show the gate passing a clean synthetic case and labelling a poor-fit case inconclusive, and both cases were re-run. Outcome as expected: both cases inconclusive — no attribution, so the scored cases' model-vs-effect comparisons are inconclusive (D-080 amended, card text replaced). Minneapolis also fails (a) as expected; California passes (a) once Frank–Wolfe runs to convergence, contrary to the review's three-donor concern (six donors, leave-one-out sign stable). The synthetic control and DiD share donors and series, so they are not independent. Thresholds disclosed as set after the D-080 numbers were public.",
+   "closed": "2026-10-16"
   }
  ]
 }

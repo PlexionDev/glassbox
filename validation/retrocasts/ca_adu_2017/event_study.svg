@@ -1,36 +1,71 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" font-family="sans-serif" font-size="11">
-<text x="50" y="18" font-size="13">California 2017 ADU laws: 1-unit permits, CA counties vs other states (base 2014–16)</text>
-<line x1="50" y1="100.9" x2="620" y2="100.9" stroke="#999"/>
-<line x1="501.2" y1="30" x2="501.2" y2="260" stroke="#bbb" stroke-dasharray="4 3"/>
-<rect x="46.0" y="57.0" width="8" height="107.9" fill="#ddd"/>
-<circle cx="50.0" cy="97.7" r="3.5" fill="#1f4e79"/>
-<text x="38.0" y="275">2007</text>
-<rect x="93.5" y="64.9" width="8" height="103.3" fill="#ddd"/>
-<circle cx="97.5" cy="130.5" r="3.5" fill="#1f4e79"/>
-<text x="85.5" y="275">2008</text>
-<rect x="141.0" y="67.0" width="8" height="92.4" fill="#ddd"/>
-<circle cx="145.0" cy="138.5" r="3.5" fill="#1f4e79"/>
-<text x="133.0" y="275">2009</text>
-<rect x="188.5" y="59.6" width="8" height="83.7" fill="#ddd"/>
-<circle cx="192.5" cy="135.8" r="3.5" fill="#1f4e79"/>
-<text x="180.5" y="275">2010</text>
-<rect x="236.0" y="66.1" width="8" height="68.6" fill="#ddd"/>
-<circle cx="240.0" cy="138.3" r="3.5" fill="#1f4e79"/>
-<text x="228.0" y="275">2011</text>
-<rect x="283.5" y="60.6" width="8" height="72.9" fill="#ddd"/>
-<circle cx="287.5" cy="137.2" r="3.5" fill="#1f4e79"/>
-<text x="275.5" y="275">2012</text>
-<rect x="331.0" y="76.6" width="8" height="43.7" fill="#ddd"/>
-<circle cx="335.0" cy="126.8" r="3.5" fill="#1f4e79"/>
-<text x="323.0" y="275">2013</text>
-<rect x="521.0" y="79.2" width="8" height="63.1" fill="#ddd"/>
-<circle cx="525.0" cy="94.0" r="3.5" fill="#1f4e79"/>
-<text x="513.0" y="275">2017</text>
-<rect x="568.5" y="66.9" width="8" height="66.9" fill="#ddd"/>
-<circle cx="572.5" cy="88.3" r="3.5" fill="#1f4e79"/>
-<text x="560.5" y="275">2018</text>
-<rect x="616.0" y="58.9" width="8" height="99.2" fill="#ddd"/>
-<circle cx="620.0" cy="85.2" r="3.5" fill="#1f4e79"/>
-<text x="608.0" y="275">2019</text>
-<text x="50" y="292">ATT on log(1 + permits) by year; grey bars: middle 90% of placebo (donor) estimates; dashed line: reform</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="436" viewBox="0 0 760 436" font-family="sans-serif" font-size="11">
+<rect width="760" height="436" fill="#fff"/>
+<text x="58" y="20" font-size="13" font-weight="bold">California 2017 ADU laws: 1-unit permits, CA counties vs other states (base 2014–16)</text>
+<rect x="425.2" y="34" width="52.5" height="260" fill="#e8f0e0"/>
+<rect x="477.7" y="34" width="52.5" height="260" fill="#e8f0e0"/>
+<rect x="530.2" y="34" width="52.5" height="260" fill="#e8f0e0"/>
+<text x="503.9" y="46" text-anchor="middle" fill="#4a6b2a">base years</text>
+<line x1="58" y1="34" x2="58" y2="294" stroke="#333"/>
+<line x1="58" y1="294.0" x2="740" y2="294.0" stroke="#eee"/>
+<line x1="54" y1="294.0" x2="58" y2="294.0" stroke="#333"/>
+<text x="52" y="298.0" text-anchor="end">-0.6</text>
+<line x1="58" y1="242.0" x2="740" y2="242.0" stroke="#eee"/>
+<line x1="54" y1="242.0" x2="58" y2="242.0" stroke="#333"/>
+<text x="52" y="246.0" text-anchor="end">-0.4</text>
+<line x1="58" y1="190.0" x2="740" y2="190.0" stroke="#eee"/>
+<line x1="54" y1="190.0" x2="58" y2="190.0" stroke="#333"/>
+<text x="52" y="194.0" text-anchor="end">-0.2</text>
+<line x1="54" y1="138.0" x2="58" y2="138.0" stroke="#333"/>
+<text x="52" y="142.0" text-anchor="end">0</text>
+<line x1="58" y1="86.0" x2="740" y2="86.0" stroke="#eee"/>
+<line x1="54" y1="86.0" x2="58" y2="86.0" stroke="#333"/>
+<text x="52" y="90.0" text-anchor="end">0.2</text>
+<line x1="58" y1="34.0" x2="740" y2="34.0" stroke="#eee"/>
+<line x1="54" y1="34.0" x2="58" y2="34.0" stroke="#333"/>
+<text x="52" y="38.0" text-anchor="end">0.4</text>
+<text x="14" y="164.0" transform="rotate(-90 14 164.0)" text-anchor="middle">ATT, log(1 + permits)</text>
+<line x1="58" y1="138.0" x2="740" y2="138.0" stroke="#555"/>
+<text x="503.9" y="134.0" text-anchor="middle" fill="#333" font-size="10">0 = donors</text>
+<line x1="582.6" y1="34" x2="582.6" y2="294" stroke="#888" stroke-dasharray="4 3"/>
+<text x="585.6" y="290" fill="#555">reform</text>
+<text x="84.2" y="309" text-anchor="middle">2007</text>
+<rect x="80.2" y="42.6" width="8" height="234.3" fill="#cfcfcf"/>
+<circle cx="84.2" cy="131.0" r="3.5" fill="#1f4e79"/>
+<text x="136.7" y="309" text-anchor="middle">2008</text>
+<rect x="132.7" y="59.9" width="8" height="224.2" fill="#cfcfcf"/>
+<circle cx="136.7" cy="202.2" r="3.5" fill="#1f4e79"/>
+<text x="189.2" y="309" text-anchor="middle">2009</text>
+<rect x="185.2" y="64.3" width="8" height="200.6" fill="#cfcfcf"/>
+<circle cx="189.2" cy="219.6" r="3.5" fill="#1f4e79"/>
+<text x="241.6" y="309" text-anchor="middle">2010</text>
+<rect x="237.6" y="48.4" width="8" height="181.6" fill="#cfcfcf"/>
+<circle cx="241.6" cy="213.8" r="3.5" fill="#1f4e79"/>
+<text x="294.1" y="309" text-anchor="middle">2011</text>
+<rect x="290.1" y="62.4" width="8" height="149.0" fill="#cfcfcf"/>
+<circle cx="294.1" cy="219.1" r="3.5" fill="#1f4e79"/>
+<text x="346.5" y="309" text-anchor="middle">2012</text>
+<rect x="342.5" y="50.5" width="8" height="158.2" fill="#cfcfcf"/>
+<circle cx="346.5" cy="216.7" r="3.5" fill="#1f4e79"/>
+<text x="399.0" y="309" text-anchor="middle">2013</text>
+<rect x="395.0" y="85.2" width="8" height="94.8" fill="#cfcfcf"/>
+<circle cx="399.0" cy="194.2" r="3.5" fill="#1f4e79"/>
+<text x="451.5" y="309" text-anchor="middle">2014</text>
+<text x="503.9" y="309" text-anchor="middle">2015</text>
+<text x="556.4" y="309" text-anchor="middle">2016</text>
+<text x="608.8" y="309" text-anchor="middle">2017</text>
+<rect x="604.8" y="90.8" width="8" height="137.0" fill="#cfcfcf"/>
+<circle cx="608.8" cy="122.9" r="3.5" fill="#1f4e79"/>
+<text x="661.3" y="309" text-anchor="middle">2018</text>
+<rect x="657.3" y="64.2" width="8" height="145.2" fill="#cfcfcf"/>
+<circle cx="661.3" cy="110.7" r="3.5" fill="#1f4e79"/>
+<text x="713.8" y="309" text-anchor="middle">2019</text>
+<rect x="709.8" y="46.8" width="8" height="215.3" fill="#cfcfcf"/>
+<circle cx="713.8" cy="103.8" r="3.5" fill="#1f4e79"/>
+<text x="58" y="328">Dots: ATT on log(1 + permits), every fitted year shown; solid line at 0 = the same change as the donors; grey</text>
+<text x="58" y="342">bars: middle 90% of 47 placebo (donor) estimates per year.</text>
+<text x="58" y="356">Pre-period spread (years 2007–2013 outside the base): max |ATT| 0.31, SD 0.12; smallest scored post ATT 0.11.</text>
+<text x="58" y="370">D-084 gate: inconclusive — no attribution (failed conditions by variant — main_base_2014_2016: b, c;</text>
+<text x="58" y="384">anticipation_free_base_2013_2015: b, c).</text>
+<text x="58" y="398" font-size="10" fill="#666">Source: Census BPS county annual permits (1-unit), 2007–2019. n = 53 CA counties; donors 1691 counties in 47 states.</text>
+<text x="58" y="412" font-size="10" fill="#666">Glassbox pipeline/effect_estimation.py, code 80d2f95, run 2026-10-16.</text>
 </svg>

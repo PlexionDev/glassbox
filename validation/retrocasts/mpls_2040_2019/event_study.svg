@@ -1,45 +1,98 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" font-family="sans-serif" font-size="11">
-<text x="50" y="18" font-size="13">Minneapolis 2040: units in 2–4 unit buildings vs Northeast cities (base 2016–18)</text>
-<line x1="50" y1="156.4" x2="620" y2="156.4" stroke="#999"/>
-<line x1="459.7" y1="30" x2="459.7" y2="260" stroke="#bbb" stroke-dasharray="4 3"/>
-<rect x="46.0" y="81.1" width="8" height="150.9" fill="#ddd"/>
-<circle cx="50.0" cy="149.8" r="3.5" fill="#1f4e79"/>
-<text x="38.0" y="275">2008</text>
-<rect x="81.6" y="91.0" width="8" height="133.8" fill="#ddd"/>
-<circle cx="85.6" cy="222.3" r="3.5" fill="#1f4e79"/>
-<text x="73.6" y="275">2009</text>
-<rect x="117.2" y="79.7" width="8" height="149.7" fill="#ddd"/>
-<circle cx="121.2" cy="227.3" r="3.5" fill="#1f4e79"/>
-<text x="109.2" y="275">2010</text>
-<rect x="152.9" y="90.3" width="8" height="135.0" fill="#ddd"/>
-<circle cx="156.9" cy="200.8" r="3.5" fill="#1f4e79"/>
-<text x="144.9" y="275">2011</text>
-<rect x="188.5" y="85.7" width="8" height="120.1" fill="#ddd"/>
-<circle cx="192.5" cy="172.0" r="3.5" fill="#1f4e79"/>
-<text x="180.5" y="275">2012</text>
-<rect x="224.1" y="96.8" width="8" height="108.4" fill="#ddd"/>
-<circle cx="228.1" cy="188.8" r="3.5" fill="#1f4e79"/>
-<text x="216.1" y="275">2013</text>
-<rect x="259.8" y="99.9" width="8" height="115.9" fill="#ddd"/>
-<circle cx="263.8" cy="174.3" r="3.5" fill="#1f4e79"/>
-<text x="251.8" y="275">2014</text>
-<rect x="295.4" y="105.5" width="8" height="103.0" fill="#ddd"/>
-<circle cx="299.4" cy="171.1" r="3.5" fill="#1f4e79"/>
-<text x="287.4" y="275">2015</text>
-<rect x="473.5" y="94.4" width="8" height="128.0" fill="#ddd"/>
-<circle cx="477.5" cy="137.4" r="3.5" fill="#1f4e79"/>
-<text x="465.5" y="275">2020</text>
-<rect x="509.1" y="97.4" width="8" height="129.7" fill="#ddd"/>
-<circle cx="513.1" cy="136.2" r="3.5" fill="#1f4e79"/>
-<text x="501.1" y="275">2021</text>
-<rect x="544.8" y="97.6" width="8" height="130.8" fill="#ddd"/>
-<circle cx="548.8" cy="133.6" r="3.5" fill="#1f4e79"/>
-<text x="536.8" y="275">2022</text>
-<rect x="580.4" y="96.3" width="8" height="120.9" fill="#ddd"/>
-<circle cx="584.4" cy="129.9" r="3.5" fill="#1f4e79"/>
-<text x="572.4" y="275">2023</text>
-<rect x="616.0" y="97.3" width="8" height="120.0" fill="#ddd"/>
-<circle cx="620.0" cy="141.0" r="3.5" fill="#1f4e79"/>
-<text x="608.0" y="275">2024</text>
-<text x="50" y="292">ATT on log(1 + permits) by year; grey bars: middle 90% of placebo (donor) estimates; dashed line: reform</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="478" viewBox="0 0 760 478" font-family="sans-serif" font-size="11">
+<rect width="760" height="478" fill="#fff"/>
+<text x="58" y="20" font-size="13" font-weight="bold">Minneapolis 2040: units in 2–4 unit buildings vs Northeast cities (base 2016–18)</text>
+<rect x="494.5" y="34" width="27.3" height="260" fill="#e8f0e0"/>
+<rect x="521.8" y="34" width="27.3" height="260" fill="#e8f0e0"/>
+<rect x="549.0" y="34" width="27.3" height="260" fill="#e8f0e0"/>
+<text x="535.4" y="46" text-anchor="middle" fill="#4a6b2a">base years</text>
+<rect x="576.3" y="34" width="27.3" height="260" fill="#f3e3e3"/>
+<text x="590.0" y="58" text-anchor="middle" fill="#8a3030">2019: no data</text>
+<line x1="58" y1="34" x2="58" y2="294" stroke="#333"/>
+<line x1="58" y1="294.0" x2="740" y2="294.0" stroke="#eee"/>
+<line x1="54" y1="294.0" x2="58" y2="294.0" stroke="#333"/>
+<text x="52" y="298.0" text-anchor="end">-6</text>
+<line x1="58" y1="242.0" x2="740" y2="242.0" stroke="#eee"/>
+<line x1="54" y1="242.0" x2="58" y2="242.0" stroke="#333"/>
+<text x="52" y="246.0" text-anchor="end">-4</text>
+<line x1="58" y1="190.0" x2="740" y2="190.0" stroke="#eee"/>
+<line x1="54" y1="190.0" x2="58" y2="190.0" stroke="#333"/>
+<text x="52" y="194.0" text-anchor="end">-2</text>
+<line x1="54" y1="138.0" x2="58" y2="138.0" stroke="#333"/>
+<text x="52" y="142.0" text-anchor="end">0</text>
+<line x1="58" y1="86.0" x2="740" y2="86.0" stroke="#eee"/>
+<line x1="54" y1="86.0" x2="58" y2="86.0" stroke="#333"/>
+<text x="52" y="90.0" text-anchor="end">2</text>
+<line x1="58" y1="34.0" x2="740" y2="34.0" stroke="#eee"/>
+<line x1="54" y1="34.0" x2="58" y2="34.0" stroke="#333"/>
+<text x="52" y="38.0" text-anchor="end">4</text>
+<text x="14" y="164.0" transform="rotate(-90 14 164.0)" text-anchor="middle">ATT, log(1 + permits)</text>
+<line x1="58" y1="138.0" x2="740" y2="138.0" stroke="#555"/>
+<text x="535.4" y="134.0" text-anchor="middle" fill="#333" font-size="10">0 = donors</text>
+<line x1="603.6" y1="34" x2="603.6" y2="294" stroke="#888" stroke-dasharray="4 3"/>
+<text x="606.6" y="290" fill="#555">reform</text>
+<text x="71.6" y="309" text-anchor="middle">2000</text>
+<rect x="67.6" y="47.6" width="8" height="189.6" fill="#cfcfcf"/>
+<circle cx="71.6" cy="142.4" r="3.5" fill="#1f4e79"/>
+<rect x="94.9" y="56.6" width="8" height="184.0" fill="#cfcfcf"/>
+<circle cx="98.9" cy="151.8" r="3.5" fill="#1f4e79"/>
+<text x="126.2" y="309" text-anchor="middle">2002</text>
+<rect x="122.2" y="60.4" width="8" height="186.0" fill="#cfcfcf"/>
+<circle cx="126.2" cy="153.9" r="3.5" fill="#1f4e79"/>
+<rect x="149.5" y="61.0" width="8" height="171.7" fill="#cfcfcf"/>
+<circle cx="153.5" cy="135.2" r="3.5" fill="#1f4e79"/>
+<text x="180.8" y="309" text-anchor="middle">2004</text>
+<rect x="176.8" y="63.7" width="8" height="171.5" fill="#cfcfcf"/>
+<circle cx="180.8" cy="152.3" r="3.5" fill="#1f4e79"/>
+<rect x="204.0" y="62.9" width="8" height="163.6" fill="#cfcfcf"/>
+<circle cx="208.0" cy="151.0" r="3.5" fill="#1f4e79"/>
+<text x="235.3" y="309" text-anchor="middle">2006</text>
+<rect x="231.3" y="49.0" width="8" height="177.5" fill="#cfcfcf"/>
+<circle cx="235.3" cy="158.9" r="3.5" fill="#1f4e79"/>
+<rect x="258.6" y="61.3" width="8" height="168.5" fill="#cfcfcf"/>
+<circle cx="262.6" cy="161.2" r="3.5" fill="#1f4e79"/>
+<text x="289.9" y="309" text-anchor="middle">2008</text>
+<rect x="285.9" y="52.8" width="8" height="170.8" fill="#cfcfcf"/>
+<circle cx="289.9" cy="130.6" r="3.5" fill="#1f4e79"/>
+<rect x="313.2" y="64.0" width="8" height="151.4" fill="#cfcfcf"/>
+<circle cx="317.2" cy="212.6" r="3.5" fill="#1f4e79"/>
+<text x="344.4" y="309" text-anchor="middle">2010</text>
+<rect x="340.4" y="51.2" width="8" height="169.4" fill="#cfcfcf"/>
+<circle cx="344.4" cy="218.2" r="3.5" fill="#1f4e79"/>
+<rect x="367.7" y="63.2" width="8" height="152.8" fill="#cfcfcf"/>
+<circle cx="371.7" cy="188.2" r="3.5" fill="#1f4e79"/>
+<text x="399.0" y="309" text-anchor="middle">2012</text>
+<rect x="395.0" y="58.0" width="8" height="135.9" fill="#cfcfcf"/>
+<circle cx="399.0" cy="155.6" r="3.5" fill="#1f4e79"/>
+<rect x="422.3" y="70.5" width="8" height="122.7" fill="#cfcfcf"/>
+<circle cx="426.3" cy="174.6" r="3.5" fill="#1f4e79"/>
+<text x="453.6" y="309" text-anchor="middle">2014</text>
+<rect x="449.6" y="74.1" width="8" height="131.1" fill="#cfcfcf"/>
+<circle cx="453.6" cy="158.3" r="3.5" fill="#1f4e79"/>
+<rect x="476.8" y="80.4" width="8" height="116.5" fill="#cfcfcf"/>
+<circle cx="480.8" cy="154.7" r="3.5" fill="#1f4e79"/>
+<text x="508.1" y="309" text-anchor="middle">2016</text>
+<text x="562.7" y="309" text-anchor="middle">2018</text>
+<text x="617.2" y="309" text-anchor="middle">2020</text>
+<rect x="613.2" y="67.9" width="8" height="144.9" fill="#cfcfcf"/>
+<circle cx="617.2" cy="116.5" r="3.5" fill="#1f4e79"/>
+<rect x="640.5" y="71.2" width="8" height="146.8" fill="#cfcfcf"/>
+<circle cx="644.5" cy="115.2" r="3.5" fill="#1f4e79"/>
+<text x="671.8" y="309" text-anchor="middle">2022</text>
+<rect x="667.8" y="71.4" width="8" height="148.1" fill="#cfcfcf"/>
+<circle cx="671.8" cy="112.2" r="3.5" fill="#1f4e79"/>
+<rect x="695.1" y="70.0" width="8" height="136.9" fill="#cfcfcf"/>
+<circle cx="699.1" cy="108.0" r="3.5" fill="#1f4e79"/>
+<text x="726.4" y="309" text-anchor="middle">2024</text>
+<rect x="722.4" y="71.1" width="8" height="135.7" fill="#cfcfcf"/>
+<circle cx="726.4" cy="120.5" r="3.5" fill="#1f4e79"/>
+<text x="58" y="328">Dots: ATT on log(1 + permits), every fitted year shown; solid line at 0 = the same change as the donors; grey</text>
+<text x="58" y="342">bars: middle 90% of 99 placebo (donor) estimates per year.</text>
+<text x="58" y="356">Pre-period spread (years 2000–2015 outside the base): max |ATT| 3.08, SD 0.95; smallest scored post ATT 0.67.</text>
+<text x="58" y="370">D-084 gate: inconclusive — no attribution (failed conditions by variant — main_base_2016_2018: a, b, c;</text>
+<text x="58" y="384">anticipation_free_base_2015_2017: a, b, c).</text>
+<text x="58" y="398" font-size="10" fill="#666">log(1 + y) on small counts (Minneapolis 2–4 unit permits are single to double digits a year) bends this scale; see</text>
+<text x="58" y="412" font-size="10" fill="#666">count_scale_did in effect_estimation.json.</text>
+<text x="58" y="426" font-size="10" fill="#666">Source: Census BPS place files; Minneapolis 2000–2018 as-of build, 2020–2024 D-079 score rows, 2019 left out (D-078). n =</text>
+<text x="58" y="440" font-size="10" fill="#666">1 treated city, 99 Northeast donor cities.</text>
+<text x="58" y="454" font-size="10" fill="#666">Glassbox pipeline/effect_estimation.py, code 80d2f95, run 2026-10-16.</text>
 </svg>
