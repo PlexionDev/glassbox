@@ -10,10 +10,13 @@
 #   make rules-check  the Rules Gate (RULES-GATE.md §4a)
 #   make data-flood-national   optional: NFIP flood-insurance aggregates for all 50 states + DC (~550 API pages, ~70 min);
 #                              by default only the demo states (PA, NH) are fetched
+#   make districts    state legislative districts (50 states + DC): TIGER 2026 boundaries, block assignment, crosswalks
+#                     -> data/processed/districts/ (~1.5 GB download, kept in data/raw/; D-081)
+#   make districts-check  all-states check of that build (counts, seats, population sums, shares)
 #   make purge-fema   delete every cached FEMA file and every table built from one (D-055)
 # No API keys are needed for any target.
 
-.PHONY: setup data data-live test app all rules-check validate final-accuracy clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity all-states
+.PHONY: setup data data-live test app all rules-check validate final-accuracy clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity all-states districts districts-check
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -73,6 +76,12 @@ golden-ci:
 # Build-time sensitivity panels (E-028): cached per assumptions version; runs and the app then load them.
 sensitivity:
 	for s in $(or $(STATES),42 33); do node cli/run.ts --state $$s --sensitivity compute --out-dir outputs/build > /dev/null || exit 1; done
+
+districts:
+	uv run --frozen python -m districts.build
+
+districts-check:
+	uv run --frozen python -m districts.check
 
 all-states:
 	uv run --frozen python -m pipeline.all_states

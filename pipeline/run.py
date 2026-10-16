@@ -32,8 +32,10 @@ SAMPLE_DIR = ROOT / "data/sample"
 
 
 def load_sources(path: Path = SOURCES, retrocast: bool = False) -> list[dict]:
-    """Sources `make data` builds; retrocast-only ones (D-072) are fetched by pipeline.retrocast into as-of folders."""
-    return [x for x in yaml.safe_load(path.read_text())["sources"] if retrocast or not x.get("retrocast_only")]
+    """Sources `make data` builds; retrocast-only ones (D-072) are fetched by pipeline.retrocast into as-of folders,
+    districts-only ones (D-081) by districts.build."""
+    return [x for x in yaml.safe_load(path.read_text())["sources"]
+            if not x.get("districts_only") and (retrocast or not x.get("retrocast_only"))]
 
 
 def acquire(source: dict, adapter, raw_dir: Path, fixtures: bool) -> list[dict]:

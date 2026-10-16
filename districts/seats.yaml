@@ -1,0 +1,542 @@
+# Seats per state legislative district (districts/build.py, districts/check.py).
+# One entry per state and chamber: `districts` = district units in TIGER/Line 2026 (ZZZ water excluded),
+# `seats` = members the chamber elects from those units, `seats_per_district` (default 1) and
+# `seats_by_district` (TIGER code -> seats) where members per unit differ. `source` = official site or law.
+# Generated once from the cited sources and the TIGER codes, then reviewed; edit by hand when a plan changes.
+vintage: 2026
+states:
+  "01":
+    usps: AL
+    sldu:
+      districts: 35
+      seats: 35
+      source: https://alison.legislature.state.al.us/
+    sldl:
+      districts: 105
+      seats: 105
+      source: https://alison.legislature.state.al.us/
+  "02":
+    usps: AK
+    sldu:
+      districts: 20
+      seats: 20
+      source: https://www.akleg.gov/
+    sldl:
+      districts: 40
+      seats: 40
+      source: https://www.akleg.gov/
+  "04":
+    usps: AZ
+    sldu:
+      districts: 30
+      seats: 30
+      source: https://www.azleg.gov/
+    sldl:
+      districts: 30
+      seats: 60
+      seats_per_district: 2
+      source: https://www.azleg.gov/
+      note: "Two Representatives per legislative district (Arizona Constitution art. 4, pt. 2, sec. 1)."
+  "05":
+    usps: AR
+    sldu:
+      districts: 35
+      seats: 35
+      source: https://www.arkleg.state.ar.us/
+    sldl:
+      districts: 100
+      seats: 100
+      source: https://www.arkleg.state.ar.us/
+  "06":
+    usps: CA
+    sldu:
+      districts: 40
+      seats: 40
+      source: https://www.legislature.ca.gov/
+    sldl:
+      districts: 80
+      seats: 80
+      source: https://www.legislature.ca.gov/
+  "08":
+    usps: CO
+    sldu:
+      districts: 35
+      seats: 35
+      source: https://leg.colorado.gov/
+    sldl:
+      districts: 65
+      seats: 65
+      source: https://leg.colorado.gov/
+  "09":
+    usps: CT
+    sldu:
+      districts: 36
+      seats: 36
+      source: https://www.cga.ct.gov/
+    sldl:
+      districts: 151
+      seats: 151
+      source: https://www.cga.ct.gov/
+  "10":
+    usps: DE
+    sldu:
+      districts: 21
+      seats: 21
+      source: https://legis.delaware.gov/
+    sldl:
+      districts: 41
+      seats: 41
+      source: https://legis.delaware.gov/
+  "11":
+    usps: DC
+    sldu:
+      districts: 8
+      seats: 8
+      source: https://dccouncil.gov/
+      note: "Council of the District of Columbia: 8 ward members (the Chair and 4 at-large members are elected citywide and are not counted here)."
+    sldl: null  # no lower chamber
+  "12":
+    usps: FL
+    sldu:
+      districts: 40
+      seats: 40
+      source: https://www.flsenate.gov/
+    sldl:
+      districts: 120
+      seats: 120
+      source: https://www.flsenate.gov/
+  "13":
+    usps: GA
+    sldu:
+      districts: 56
+      seats: 56
+      source: https://www.legis.ga.gov/
+    sldl:
+      districts: 180
+      seats: 180
+      source: https://www.legis.ga.gov/
+  "15":
+    usps: HI
+    sldu:
+      districts: 25
+      seats: 25
+      source: https://www.capitol.hawaii.gov/
+    sldl:
+      districts: 51
+      seats: 51
+      source: https://www.capitol.hawaii.gov/
+  "16":
+    usps: ID
+    sldu:
+      districts: 35
+      seats: 35
+      source: https://legislature.idaho.gov/
+    sldl:
+      districts: 35
+      seats: 70
+      seats_per_district: 2
+      source: https://legislature.idaho.gov/
+      note: "Two Representatives per legislative district (seats A and B), both elected district-wide."
+  "17":
+    usps: IL
+    sldu:
+      districts: 59
+      seats: 59
+      source: https://www.ilga.gov/
+    sldl:
+      districts: 118
+      seats: 118
+      source: https://www.ilga.gov/
+  "18":
+    usps: IN
+    sldu:
+      districts: 50
+      seats: 50
+      source: https://iga.in.gov/
+    sldl:
+      districts: 100
+      seats: 100
+      source: https://iga.in.gov/
+  "19":
+    usps: IA
+    sldu:
+      districts: 50
+      seats: 50
+      source: https://www.legis.iowa.gov/
+    sldl:
+      districts: 100
+      seats: 100
+      source: https://www.legis.iowa.gov/
+  "20":
+    usps: KS
+    sldu:
+      districts: 40
+      seats: 40
+      source: https://www.kslegislature.gov/
+    sldl:
+      districts: 125
+      seats: 125
+      source: https://www.kslegislature.gov/
+  "21":
+    usps: KY
+    sldu:
+      districts: 38
+      seats: 38
+      source: https://legislature.ky.gov/
+    sldl:
+      districts: 100
+      seats: 100
+      source: https://legislature.ky.gov/
+  "22":
+    usps: LA
+    sldu:
+      districts: 39
+      seats: 39
+      source: https://legis.la.gov/
+    sldl:
+      districts: 105
+      seats: 105
+      source: https://legis.la.gov/
+  "23":
+    usps: ME
+    sldu:
+      districts: 35
+      seats: 35
+      source: https://legislature.maine.gov/
+    sldl:
+      districts: 151
+      seats: 151
+      source: https://legislature.maine.gov/
+  "24":
+    usps: MD
+    sldu:
+      districts: 47
+      seats: 47
+      source: https://mgaleg.maryland.gov/
+    sldl:
+      districts: 71
+      seats: 141
+      seats_per_district: 3
+      seats_by_district: {"01A": 1, "01B": 1, "01C": 1, "02A": 2, "02B": 1, "07A": 2, "07B": 1, "09A": 2, "09B": 1, "11A": 1, "11B": 2, "12A": 2, "12B": 1, "27A": 1, "27B": 1, "27C": 1, "29A": 1, "29B": 1, "29C": 1, "30A": 2, "30B": 1, "33A": 1, "33B": 1, "33C": 1, "34A": 2, "34B": 1, "35A": 2, "35B": 1, "37A": 1, "37B": 2, "38A": 1, "38B": 1, "38C": 1, "42A": 1, "42B": 1, "42C": 1, "43A": 2, "43B": 1, "44A": 1, "44B": 2, "47A": 2, "47B": 1}
+      source: https://mgaleg.maryland.gov/
+      note: "Three Delegates per district (Maryland Constitution art. III, secs. 2-3); split districts elect from subdistricts. Seats per subdistrict from the House of Delegates member list (https://mgaleg.maryland.gov/mgawebsite/Members/Index/house)."
+  "25":
+    usps: MA
+    sldu:
+      districts: 40
+      seats: 40
+      source: https://malegislature.gov/
+    sldl:
+      districts: 160
+      seats: 160
+      source: https://malegislature.gov/
+  "26":
+    usps: MI
+    sldu:
+      districts: 38
+      seats: 38
+      source: https://www.legislature.mi.gov/
+    sldl:
+      districts: 110
+      seats: 110
+      source: https://www.legislature.mi.gov/
+  "27":
+    usps: MN
+    sldu:
+      districts: 67
+      seats: 67
+      source: https://www.gis.lcc.mn.gov/
+    sldl:
+      districts: 134
+      seats: 134
+      source: https://www.gis.lcc.mn.gov/
+  "28":
+    usps: MS
+    sldu:
+      districts: 52
+      seats: 52
+      source: https://www.legislature.ms.gov/
+    sldl:
+      districts: 122
+      seats: 122
+      source: https://www.legislature.ms.gov/
+  "29":
+    usps: MO
+    sldu:
+      districts: 34
+      seats: 34
+      source: https://www.senate.mo.gov/
+    sldl:
+      districts: 163
+      seats: 163
+      source: https://www.senate.mo.gov/
+  "30":
+    usps: MT
+    sldu:
+      districts: 50
+      seats: 50
+      source: https://leg.mt.gov/
+    sldl:
+      districts: 100
+      seats: 100
+      source: https://leg.mt.gov/
+  "31":
+    usps: NE
+    sldu:
+      districts: 49
+      seats: 49
+      source: https://nebraskalegislature.gov/
+      note: "Unicameral Legislature: 49 single-member districts; no lower chamber."
+    sldl: null  # no lower chamber
+  "32":
+    usps: NV
+    sldu:
+      districts: 21
+      seats: 21
+      source: https://www.leg.state.nv.us/
+    sldl:
+      districts: 42
+      seats: 42
+      source: https://www.leg.state.nv.us/
+  "33":
+    usps: NH
+    sldu:
+      districts: 24
+      seats: 24
+      source: https://gc.nh.gov/
+    sldl:
+      districts: 164
+      total_districts: 203  # RSA 662:5: 164 base districts (TIGER polygons) + 39 floterial districts
+      seats: 400
+      seats_by_district: {"001": 1, "002": 2, "003": 1, "004": 1, "005": 4, "006": 4, "007": 3, "101": 3, "102": 2, "103": 2, "104": 2, "105": 1, "106": 2, "201": 1, "202": 1, "203": 1, "204": 1, "205": 1, "206": 2, "207": 1, "208": 1, "209": 1, "210": 2, "211": 1, "212": 1, "213": 1, "214": 1, "301": 2, "302": 1, "303": 1, "304": 1, "305": 2, "306": 1, "401": 3, "402": 1, "403": 1, "404": 1, "405": 2, "406": 1, "407": 1, "408": 3, "409": 1, "410": 1, "411": 1, "412": 4, "413": 1, "414": 1, "415": 1, "416": 1, "501": 4, "502": 7, "503": 3, "504": 3, "505": 3, "506": 3, "507": 3, "508": 3, "509": 3, "510": 3, "511": 3, "512": 8, "513": 6, "514": 2, "515": 2, "516": 2, "517": 2, "518": 2, "519": 2, "520": 2, "521": 2, "522": 2, "523": 2, "524": 2, "525": 2, "526": 2, "527": 1, "528": 2, "529": 4, "530": 3, "531": 1, "532": 3, "533": 2, "534": 3, "535": 2, "536": 2, "542": 3, "543": 4, "601": 1, "602": 1, "603": 2, "604": 2, "605": 2, "606": 1, "607": 2, "608": 3, "609": 4, "610": 4, "611": 1, "612": 2, "613": 2, "614": 1, "615": 1, "616": 1, "617": 1, "618": 1, "619": 1, "620": 1, "621": 1, "622": 1, "623": 1, "624": 1, "701": 3, "702": 3, "703": 1, "704": 3, "705": 2, "706": 1, "707": 1, "708": 1, "709": 2, "710": 3, "711": 4, "712": 2, "713": 10, "714": 2, "715": 2, "716": 7, "717": 4, "718": 2, "719": 1, "720": 3, "721": 1, "722": 1, "723": 1, "724": 2, "725": 9, "726": 1, "727": 1, "728": 1, "729": 4, "730": 2, "801": 2, "802": 3, "803": 1, "804": 3, "805": 1, "806": 1, "807": 1, "808": 1, "809": 1, "810": 4, "811": 3, "812": 4, "813": 1, "814": 1, "815": 1, "816": 1, "817": 1, "901": 1, "902": 1, "903": 3, "904": 1, "905": 1, "906": 3}
+      floterial_seats: 58
+      floterial_districts: {"Belknap|8": 2, "Carroll|7": 1, "Carroll|8": 2, "Cheshire|15": 2, "Cheshire|16": 1, "Cheshire|17": 1, "Cheshire|18": 2, "Coos|7": 1, "Grafton|17": 1, "Grafton|18": 1, "Hillsborough|37": 1, "Hillsborough|38": 2, "Hillsborough|39": 2, "Hillsborough|40": 4, "Hillsborough|41": 3, "Hillsborough|44": 2, "Hillsborough|45": 1, "Merrimack|25": 1, "Merrimack|26": 1, "Merrimack|27": 2, "Merrimack|28": 1, "Merrimack|29": 1, "Merrimack|30": 1, "Rockingham|31": 2, "Rockingham|32": 1, "Rockingham|33": 1, "Rockingham|34": 1, "Rockingham|35": 1, "Rockingham|36": 1, "Rockingham|37": 1, "Rockingham|38": 1, "Rockingham|39": 1, "Rockingham|40": 1, "Strafford|18": 1, "Strafford|19": 3, "Strafford|20": 1, "Strafford|21": 3, "Sullivan|7": 1, "Sullivan|8": 2}
+      source: https://gc.nh.gov/
+      note: "RSA 662:5 (https://gc.nh.gov/rsa/html/LXIII/662/662-5.htm): 203 districts, 400 Representatives. 39 floterial districts (58 seats) overlay groups of base districts and are not separate TIGER polygons; their seats are listed under floterial_seats and in floterial_districts."
+  "34":
+    usps: NJ
+    sldu:
+      districts: 40
+      seats: 40
+      source: https://www.njleg.state.nj.us/
+    sldl:
+      districts: 40
+      seats: 80
+      seats_per_district: 2
+      source: https://www.njleg.state.nj.us/
+      note: "Two members of the General Assembly per legislative district (New Jersey Constitution art. IV, sec. II)."
+  "35":
+    usps: NM
+    sldu:
+      districts: 42
+      seats: 42
+      source: https://www.nmlegis.gov/
+    sldl:
+      districts: 70
+      seats: 70
+      source: https://www.nmlegis.gov/
+  "36":
+    usps: NY
+    sldu:
+      districts: 63
+      seats: 63
+      source: https://www.nysenate.gov/
+    sldl:
+      districts: 150
+      seats: 150
+      source: https://www.nysenate.gov/
+  "37":
+    usps: NC
+    sldu:
+      districts: 50
+      seats: 50
+      source: https://www.ncleg.gov/
+    sldl:
+      districts: 120
+      seats: 120
+      source: https://www.ncleg.gov/
+  "38":
+    usps: ND
+    sldu:
+      districts: 47
+      seats: 47
+      source: https://ndlegis.gov/
+    sldl:
+      districts: 48
+      seats: 94
+      seats_per_district: 2
+      seats_by_district: {"04A": 1, "04B": 1}
+      source: https://ndlegis.gov/
+      note: "Two Representatives per district, except district 4, split into single-member subdistricts 4A and 4B."
+  "39":
+    usps: OH
+    sldu:
+      districts: 33
+      seats: 33
+      source: https://www.legislature.ohio.gov/
+    sldl:
+      districts: 99
+      seats: 99
+      source: https://www.legislature.ohio.gov/
+  "40":
+    usps: OK
+    sldu:
+      districts: 48
+      seats: 48
+      source: https://oksenate.gov/
+    sldl:
+      districts: 101
+      seats: 101
+      source: https://oksenate.gov/
+  "41":
+    usps: OR
+    sldu:
+      districts: 30
+      seats: 30
+      source: https://www.oregonlegislature.gov/
+    sldl:
+      districts: 60
+      seats: 60
+      source: https://www.oregonlegislature.gov/
+  "42":
+    usps: PA
+    sldu:
+      districts: 50
+      seats: 50
+      source: https://www.palegis.us/
+    sldl:
+      districts: 203
+      seats: 203
+      source: https://www.palegis.us/
+  "44":
+    usps: RI
+    sldu:
+      districts: 38
+      seats: 38
+      source: https://www.rilegislature.gov/
+    sldl:
+      districts: 75
+      seats: 75
+      source: https://www.rilegislature.gov/
+  "45":
+    usps: SC
+    sldu:
+      districts: 46
+      seats: 46
+      source: https://www.scstatehouse.gov/
+    sldl:
+      districts: 124
+      seats: 124
+      source: https://www.scstatehouse.gov/
+  "46":
+    usps: SD
+    sldu:
+      districts: 35
+      seats: 35
+      source: https://sdlegislature.gov/
+    sldl:
+      districts: 37
+      seats: 70
+      seats_per_district: 2
+      seats_by_district: {"26A": 1, "26B": 1, "28A": 1, "28B": 1}
+      source: https://sdlegislature.gov/
+      note: "Two Representatives per district, except districts 26 and 28, each split into single-member subdistricts A and B."
+  "47":
+    usps: TN
+    sldu:
+      districts: 33
+      seats: 33
+      source: https://www.capitol.tn.gov/
+    sldl:
+      districts: 99
+      seats: 99
+      source: https://www.capitol.tn.gov/
+  "48":
+    usps: TX
+    sldu:
+      districts: 31
+      seats: 31
+      source: https://capitol.texas.gov/
+    sldl:
+      districts: 150
+      seats: 150
+      source: https://capitol.texas.gov/
+  "49":
+    usps: UT
+    sldu:
+      districts: 29
+      seats: 29
+      source: https://le.utah.gov/
+    sldl:
+      districts: 75
+      seats: 75
+      source: https://le.utah.gov/
+  "50":
+    usps: VT
+    sldu:
+      districts: 16
+      seats: 30
+      seats_by_district: {"ADD": 2, "BEN": 2, "CAL": 1, "CHC": 3, "CHN": 1, "CHS": 3, "ESX": 1, "FRA": 2, "GRI": 1, "LAM": 1, "ORA": 1, "ORL": 1, "RUT": 3, "WAS": 3, "WDH": 2, "WSR": 3}
+      source: https://legislature.vermont.gov/
+      note: "17 V.S.A. sec. 1881 (https://legislature.vermont.gov/statutes/section/17/033/01881)."
+    sldl:
+      districts: 109
+      seats: 150
+      seats_by_district: {"A-1": 2, "A-2": 1, "A-3": 2, "A-4": 2, "A-5": 1, "A-R": 1, "B-1": 1, "B-2": 2, "B-3": 1, "B-4": 2, "B-5": 2, "B-R": 1, "C-1": 1, "C-2": 2, "C-3": 2, "C-4": 1, "C-5": 1, "C-6": 1, "C-7": 1, "C-8": 1, "C-9": 1, "C-F": 2, "C10": 1, "C11": 1, "C12": 1, "C13": 2, "C14": 2, "C15": 2, "C16": 2, "C17": 1, "C18": 2, "C19": 2, "C20": 2, "C21": 2, "C22": 2, "C23": 2, "C24": 1, "C25": 1, "CA1": 1, "CA2": 1, "CA3": 2, "CAE": 2, "CAW": 1, "E-C": 1, "E-O": 1, "F-1": 2, "F-2": 1, "F-3": 1, "F-4": 2, "F-5": 2, "F-6": 1, "F-7": 1, "F-8": 1, "GIC": 2, "L-1": 1, "L-2": 2, "L-3": 1, "L-W": 2, "O-1": 1, "O-2": 1, "O-3": 1, "O-4": 1, "O-L": 2, "OR1": 1, "OR2": 1, "OR3": 1, "ORC": 1, "OWA": 2, "R-1": 1, "R-2": 2, "R-3": 1, "R-4": 1, "R-5": 1, "R-6": 1, "R-7": 1, "R-8": 1, "R-9": 1, "R-B": 1, "R-W": 1, "R10": 1, "R11": 1, "W-1": 1, "W-2": 1, "W-3": 2, "W-4": 1, "W-5": 1, "W-6": 1, "W-7": 1, "W-8": 1, "W-9": 1, "WA1": 2, "WA2": 2, "WA3": 2, "WA4": 2, "WA5": 1, "WA6": 1, "WAC": 2, "WAO": 2, "WWB": 1, "Y-1": 2, "Y-2": 1, "Y-3": 2, "Y-4": 1, "Y-5": 1, "Y-6": 2, "Y-A": 1, "Y-W": 1, "YO1": 1, "YO2": 2}
+      source: https://legislature.vermont.gov/
+      note: "17 V.S.A. sec. 1893b (https://legislature.vermont.gov/statutes/section/17/034/01893b)."
+  "51":
+    usps: VA
+    sldu:
+      districts: 40
+      seats: 40
+      source: https://virginiageneralassembly.gov/
+    sldl:
+      districts: 100
+      seats: 100
+      source: https://virginiageneralassembly.gov/
+  "53":
+    usps: WA
+    sldu:
+      districts: 49
+      seats: 49
+      source: https://leg.wa.gov/
+    sldl:
+      districts: 49
+      seats: 98
+      seats_per_district: 2
+      source: https://leg.wa.gov/
+      note: "Two Representatives per legislative district (positions 1 and 2)."
+  "54":
+    usps: WV
+    sldu:
+      districts: 17
+      seats: 34
+      seats_per_district: 2
+      source: https://www.wvlegislature.gov/
+      note: "Two Senators per senatorial district (staggered terms)."
+    sldl:
+      districts: 100
+      seats: 100
+      source: https://www.wvlegislature.gov/
+      note: "100 single-member delegate districts from 2022."
+  "55":
+    usps: WI
+    sldu:
+      districts: 33
+      seats: 33
+      source: https://legis.wisconsin.gov/
+    sldl:
+      districts: 99
+      seats: 99
+      source: https://legis.wisconsin.gov/
+  "56":
+    usps: WY
+    sldu:
+      districts: 31
+      seats: 31
+      source: https://www.wyoleg.gov/
+    sldl:
+      districts: 62
+      seats: 62
+      source: https://www.wyoleg.gov/
