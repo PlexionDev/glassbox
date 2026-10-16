@@ -51,6 +51,7 @@ import {
   varianceShares,
   type BaselineInput,
   type Draws,
+  tracing,
   validateAssumptions,
   type AssumptionFile,
   type AduCurrentLaw,
@@ -483,47 +484,67 @@ async function main(): Promise<void> {
     return law && { label: law.label, ownerOccupancyShare: get(p, law.ownerOccupancyShare), ownerRuleBlocks: get(p, "adu_owner_rule_blocks_share"), parkingShare: get(p, law.parkingShare), parkingSpaceCost: get(p, "adu_surface_parking_cost") };
   };
   // Hazard construction costs and insurance (D-055), recomputed for each set of draws so the sensitivity panel sees them.
-  // Hazard arrays depend only on hazard and insurance parameters: reuse them when a rerun pins something else.
-  const hazardIds = ids.filter((id) => id.startsWith("hz_") || id.startsWith("ins_") || id === "midrise_units_per_building" || id === "mm_units_per_project");
-  let lastHazardKey: Float64Array[] = [];
-  const applyHazards = (p: Draws, D: number) => {
-    const key = hazardIds.map((id) => p.get(id)!);
-    if (key.length === lastHazardKey.length && key.every((a, i) => a === lastHazardKey[i]) && contexts[0]?.hazard?.costMultiplier.adu.length === D) return;
-    lastHazardKey = key;
-    const per = (proto: HazardPrototype, f: (h: HazardProfile, d: number) => number, h: HazardProfile) => Float64Array.from({ length: D }, (_, d) => f(h, d));
-    const refAddOn = (h: HazardProfile | undefined, proto: HazardPrototype, d: number) => (h ? hazardAddOns(h, proto, p, d).total : 0);
-    const refIns = (h: HazardProfile | undefined, proto: HazardPrototype, units = 1) => Float64Array.from({ length: D }, (_, d) => (h ? extraInsurancePerHome(h, proto, p, d, units).total : 0));
-    const units = get(p, "mm_units_per_project");
+  // Speed (E-025, exact): four parts (adu, middle, midrise, own), each computed only when a scenario needs it and
+  // cached by the parameters it actually read, so pinning a midrise parameter never recomputes ADU hazards; reference
+  // add-ons (California weighted, Portland, the TOD anchor) are computed once per draw, not once per county and draw.
+  type HazardPart = "adu" | "middle" | "midrise" | "own";
+  const partCache = new Map<HazardPart, { D: number; ids: string[]; key: Float64Array[] }>();
+  const ensureHazards = (p: Draws, D: number, part: HazardPart) => {
+    const c0 = partCache.get(part);
+    if (c0 && c0.D === D && c0.ids.every((id, i) => p.get(id) === c0.key[i])) return;
+    const { draws: tp, read } = tracing(p);
+    const perDraw = (f: (d: number) => number) => Float64Array.from({ length: D }, (_, d) => f(d));
     for (const c of contexts) {
-      const h = hazardProfiles.get(c.geoid) ?? unknownProfile(c.geoid);
-      c.hazard = {
-        costMultiplier: {
-          adu: per("adu", (x, d) => hazardCostMultiplier(hazardAddOns(x, "adu", p, d).total, caAddOn("adu", d), p, d), h),
-          middle: per("middle", (x, d) => hazardCostMultiplier(hazardAddOns(x, "middle", p, d).total, refAddOn(hazardProfiles.get(MM_REFERENCE_GEOID), "middle", d), p, d), h),
-          midrise: per("midrise", (x, d) => hazardCostMultiplier(hazardAddOns(x, "midrise", p, d).total, refAddOn(hazardProfiles.get(TOD_ANCHOR_GEOID), "midrise", d), p, d), h),
-          own: per("middle", (x, d) => hazardCostMultiplier(hazardAddOns(x, "middle", p, d).total, 0, p, d), h),
-        },
-        insurancePerHome: {
-          adu: per("adu", (x, d) => extraInsurancePerHome(x, "adu", p, d).total, h),
-          middle: per("middle", (x, d) => extraInsurancePerHome(x, "middle", p, d, Math.round(units[d]!)).total, h),
-          midrise: per("midrise", (x, d) => extraInsurancePerHome(x, "midrise", p, d).total, h),
-        },
-      };
+      c.hazard ??= { costMultiplier: { adu: new Float64Array(0), middle: new Float64Array(0), midrise: new Float64Array(0), own: new Float64Array(0) },
+        insurancePerHome: { adu: new Float64Array(0), middle: new Float64Array(0), midrise: new Float64Array(0) } };
     }
-    aduRef.insurancePerHome = Float64Array.from({ length: D }, (_, d) => caWeighted((h) => extraInsurancePerHome(h, "adu", p, d).total));
-    mmRef.insurancePerHome = refIns(hazardProfiles.get(MM_REFERENCE_GEOID), "middle", 4);
-    todAnchor.insurancePerHome = refIns(hazardProfiles.get(TOD_ANCHOR_GEOID), "midrise");
-    function caAddOn(proto: HazardPrototype, d: number) { return caWeighted((h) => hazardAddOns(h, proto, p, d).total); }
+    const profileOf = (geoid: string) => hazardProfiles.get(geoid) ?? unknownProfile(geoid);
+    if (part === "adu") {
+      const ref = perDraw((d) => caWeighted((h) => hazardAddOns(h, "adu", tp, d).total));
+      for (const c of contexts) {
+        const h = profileOf(c.geoid);
+        c.hazard!.costMultiplier.adu = perDraw((d) => hazardCostMultiplier(hazardAddOns(h, "adu", tp, d).total, ref[d]!, tp, d));
+        c.hazard!.insurancePerHome.adu = perDraw((d) => extraInsurancePerHome(h, "adu", tp, d).total);
+      }
+      aduRef.insurancePerHome = perDraw((d) => caWeighted((h) => extraInsurancePerHome(h, "adu", tp, d).total));
+    } else if (part === "middle") {
+      const rh = hazardProfiles.get(MM_REFERENCE_GEOID);
+      const ref = perDraw((d) => (rh ? hazardAddOns(rh, "middle", tp, d).total : 0));
+      const units = get(tp, "mm_units_per_project");
+      for (const c of contexts) {
+        const h = profileOf(c.geoid);
+        c.hazard!.costMultiplier.middle = perDraw((d) => hazardCostMultiplier(hazardAddOns(h, "middle", tp, d).total, ref[d]!, tp, d));
+        c.hazard!.insurancePerHome.middle = perDraw((d) => extraInsurancePerHome(h, "middle", tp, d, Math.round(units[d]!)).total);
+      }
+      mmRef.insurancePerHome = perDraw((d) => (rh ? extraInsurancePerHome(rh, "middle", tp, d, 4).total : 0));
+    } else if (part === "midrise") {
+      const rh = hazardProfiles.get(TOD_ANCHOR_GEOID);
+      const ref = perDraw((d) => (rh ? hazardAddOns(rh, "midrise", tp, d).total : 0));
+      for (const c of contexts) {
+        const h = profileOf(c.geoid);
+        c.hazard!.costMultiplier.midrise = perDraw((d) => hazardCostMultiplier(hazardAddOns(h, "midrise", tp, d).total, ref[d]!, tp, d));
+        c.hazard!.insurancePerHome.midrise = perDraw((d) => extraInsurancePerHome(h, "midrise", tp, d).total);
+      }
+      todAnchor.insurancePerHome = perDraw((d) => (rh ? extraInsurancePerHome(rh, "midrise", tp, d).total : 0));
+    } else {
+      for (const c of contexts) {
+        const h = profileOf(c.geoid);
+        c.hazard!.costMultiplier.own = perDraw((d) => hazardCostMultiplier(hazardAddOns(h, "middle", tp, d).total, 0, tp, d));
+      }
+    }
+    const ids = [...read];
+    partCache.set(part, { D, ids, key: ids.map((id) => p.get(id)!) });
   };
-  const scenarios = (p: Draws, D: number, baseCY: Float64Array[][]) => (applyHazards(p, D), {
-    adu: () => runAduBenchmark({ counties: contexts, reference: aduRef, treasury10y, years, draws: D, params: p, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(p), calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS }),
-    middle: () => runMissingMiddleBenchmark({ counties: contexts, reference: mmRef, treasury10y, years, draws: D, params: p, minUnits: v(bench, "middle_min_units"), maxUnits: v(bench, "middle_max_units") }),
-    parking: () => runParkingBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p }),
-    tod: (homes = todHomes, market = true) => runTodBenchmark({ counties: contexts, stationAreaHomes: homes, years, draws: D, params: p, anchor: market ? todAnchor : undefined }),
-    fees: () => runFeeBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p, feeBeforePerUnit: feeBefore, cutShare: cut }),
+  const applyHazards = (p: Draws, D: number) => (["adu", "middle", "midrise", "own"] as const).forEach((part) => ensureHazards(p, D, part));
+  const scenarios = (p: Draws, D: number, baseCY: Float64Array[][]) => ({
+    adu: () => (ensureHazards(p, D, "adu"), runAduBenchmark({ counties: contexts, reference: aduRef, treasury10y, years, draws: D, params: p, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(p), calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS })),
+    middle: () => (ensureHazards(p, D, "middle"), runMissingMiddleBenchmark({ counties: contexts, reference: mmRef, treasury10y, years, draws: D, params: p, minUnits: v(bench, "middle_min_units"), maxUnits: v(bench, "middle_max_units") })),
+    parking: () => (ensureHazards(p, D, "own"), runParkingBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p })),
+    tod: (homes = todHomes, market = true) => (ensureHazards(p, D, "midrise"), runTodBenchmark({ counties: contexts, stationAreaHomes: homes, years, draws: D, params: p, anchor: market ? todAnchor : undefined })),
+    fees: () => (ensureHazards(p, D, "own"), runFeeBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p, feeBeforePerUnit: feeBefore, cutShare: cut })),
     // Companion (D-054): the same cut applied to documented local fees, by county type. Pennsylvania only.
-    feesLocal: () => runFeeBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p, cutShare: cut, scenario: "fee_companion_documented_fees",
-      feeBeforePerUnit: eligibility.map((e) => get(p, `fees_now_pa_${e.density_class}`)) }),
+    feesLocal: () => (ensureHazards(p, D, "own"), runFeeBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p, cutShare: cut, scenario: "fee_companion_documented_fees",
+      feeBeforePerUnit: eligibility.map((e) => get(p, `fees_now_pa_${e.density_class}`)) })),
   });
   const main = scenarios(params, draws, baseline.countyYearDraws!);
   const adu = main.adu();

@@ -4,16 +4,19 @@
  "total": 3,
  "states": {
   "33": {
-   "status": "match",
-   "seconds": 16.4
+   "status": "accepted (E-025)",
+   "changed": {},
+   "seconds": 1.8
   },
   "42": {
-   "status": "match",
-   "seconds": 93.6
+   "status": "accepted (E-025)",
+   "changed": {},
+   "seconds": 4.9
   },
   "44": {
-   "status": "match",
-   "seconds": 8.7
+   "status": "accepted (E-025)",
+   "changed": {},
+   "seconds": 1.3
   }
  }
 }

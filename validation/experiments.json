@@ -669,6 +669,37 @@
    },
    "note": "Exact but no gain: the hazard cache reads every hazard parameter on every run, so each scenario's read set is nearly all parameters. Reverted; the per-stage approach (E-025 onward) replaces it.",
    "closed": "2026-10-16"
+  },
+  {
+   "id": "E-025",
+   "date": "2026-10-16",
+   "stage": "Speed (§5)",
+   "title": "Hazard arrays per part, cached by the parameters each part reads; reference add-ons once per draw",
+   "hypothesis": "Every hazard-parameter pin recomputed all four hazard parts for every county and draw, and the California-weighted reference add-on was recomputed inside the county × draw loop; computing parts lazily per scenario, cached by the parameters each read, and hoisting reference add-ons is exact",
+   "role": "tuning",
+   "change": "cli/run.ts ensureHazards(part) replaces applyHazards; scenarios ensure only their part",
+   "decisions": "",
+   "expected": "golden hashes unchanged; NH and PA sensitivity time falls several-fold",
+   "rule": "keep if golden is byte-identical and time falls",
+   "registered": "2026-10-16",
+   "decision": "keep",
+   "before": {
+    "PA_total_s": 1520,
+    "PA_sensitivity_s": 1499,
+    "PA_scenarios_main_s": 13.7,
+    "NH_total_s": 248,
+    "golden_live_set_s": 790
+   },
+   "after": {
+    "PA_total_s": 62.2,
+    "PA_sensitivity_s": 51.5,
+    "PA_scenarios_main_s": 2.8,
+    "NH_total_s": 20.4,
+    "golden_live_set_s": 64,
+    "PA_peak_rss_mb": 1227
+   },
+   "note": "Exact apart from one bug it fixes: TOD variants computed after the sensitivity panel used the hazard arrays the last tornado run left (sized for the sensitivity draws, so later draws silently had no hazard multiplier); NH golden variant 130 → 131. Golden accepted under E-025.",
+   "closed": "2026-10-16"
   }
  ]
 }
