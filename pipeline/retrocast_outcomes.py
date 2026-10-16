@@ -33,3 +33,20 @@ def ca_adu_permits(case: dict) -> dict:
     path = ROOT / "data/processed/ca_adu_county_year.parquet"
     return {"value": int(df["adu_permits"].sum()), "counties_reporting_by_year": dict(sorted(reporting.items())), "of_counties": 58,
             "table_sha256": sha256_of(path)}
+
+
+def place_units_2_4(case: dict) -> dict:
+    """Units in 2–4 unit buildings permitted in the case's place over the outcome years (Census BPS annual place
+    files), downloaded only now, after the gate."""
+    _gate(case)
+    from adapters.national import census_bps_place as bp
+    from pipeline.retrocast import _fetch
+    y0, y1 = case["outcome"]["years"]
+    geoid = case["place"]["geoid"]
+    src = {"fetch": {"places": [geoid], "years": [y0, y1]}}
+    raw, recs = _fetch(f"bps_place_{case['id']}_outcome", bp.files(src))
+    df = bp.clean(raw, src).filter(pl.col("geoid") == geoid)
+    if df["year"].n_unique() != y1 - y0 + 1:
+        raise SystemExit(f"{case['id']}: BPS place rows missing for some of {y0}–{y1}")
+    by_year = {int(r["year"]): int(r["units_2"] + r["units_34"]) for r in df.iter_rows(named=True)}
+    return {"value": sum(by_year.values()), "by_year": dict(sorted(by_year.items())), "files_sha256": [r["sha256"] for r in recs]}

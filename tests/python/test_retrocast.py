@@ -241,3 +241,10 @@ def test_all_types_total_is_scorable_after_e054_and_absent_runs_refuse():
     assert R.extract(run, f)["p50"] == 9
     with pytest.raises(SystemExit):  # an as-of run without the variant has no all-types entry
         R.extract({"score_years": {"years": [2018, 2019], "baseline": {"p50": 1}, "scenarios": {}}}, f)
+
+
+def test_extract_city_2_4_quantity():
+    run = {"place": {"structure_2_4": {"with_reform_five_year_total": {"p50": 7}}, "baseline": {"five_year_total": {"p50": 1}}, "scenarios": {}}}
+    assert R.extract(run, {"geography": "place", "measure": "with_reform_2_4"})["p50"] == 7
+    with pytest.raises(SystemExit):
+        R.extract({"place": {"baseline": {}, "scenarios": {}}}, {"geography": "place", "measure": "with_reform_2_4"})

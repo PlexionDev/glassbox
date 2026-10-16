@@ -284,3 +284,14 @@ test("ADU type shares (E-054): all four or none as of a past date; normalised to
     assert.ok(Math.abs(t - 1) < 1e-12);
   }
 });
+
+test("Missing middle gross units (Minneapolis case, D-072): increment × u ÷ ((u − 1)(1 − substitution)), per county and draw", () => {
+  const one = new Map([...params].map(([k, v]) => [k, v.slice(0, 1)]));
+  const c = county({ medianGrossRent: 2200, medianValue: 400000, densityClass: "urban" });
+  const r = runMissingMiddleBenchmark({ counties: [c], reference: { name: "Ref", medianGrossRent: 2000, medianValue: 400000 }, treasury10y: 0.043, years, draws: 1, params: one, minUnits: 2, maxUnits: 3 });
+  const u = Math.min(3, Math.max(2, Math.round(one.get("mm_units_per_project")![0]!)));
+  const s = one.get("mm_substitution_share")![0]!;
+  const net = r.countyTotalDraws![0]![0]!;
+  assert.ok(Math.abs(r.grossCountyTotalDraws[0]![0]! - (net * u) / ((u - 1) * (1 - s))) < 1e-9);
+  assert.ok(r.grossCountyTotalDraws[0]![0]! >= net);
+});

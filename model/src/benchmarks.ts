@@ -431,7 +431,7 @@ export function runMissingMiddleBenchmark(args: {
   costFactor?: number;
   /** E-047: change in the small-builder risk premium from today entered by a stress (decimal); default 0. */
   premiumShift?: number;
-}): ScenarioResult {
+}): ScenarioResult & { grossCountyTotalDraws: Float64Array[] } {
   const { counties, reference, treasury10y, years, draws: D, params } = args;
   const rate = get(params, "mm_portland_rate_per_1000");
   const units = get(params, "mm_units_per_project");
@@ -467,7 +467,10 @@ export function runMissingMiddleBenchmark(args: {
   const yRef = new Float64Array(D);
   for (let d = 0; d < D; d++) yRef[d] = yieldOf(d, reference.medianGrossRent, 1, reference.medianValue!, 0, feesRef[d]!, reference.insurancePerHome?.[d] ?? 0);
 
-  const countyYear = counties.map((c) => {
+  // Gross units in the new buildings (what permit counts record), per county and draw: the increment is net of the
+  // home each project replaces and of substitution, so gross = increment × u ÷ ((u − 1)(1 − substitution)) (D-072).
+  const grossCountyTotal = counties.map(() => new Float64Array(D));
+  const countyYear = counties.map((c, ci) => {
     const yd = years.map(() => new Float64Array(D));
     for (let d = 0; d < D; d++) {
       const u = Math.min(args.maxUnits, Math.max(args.minUnits, Math.round(units[d]!)));
@@ -488,10 +491,12 @@ export function runMissingMiddleBenchmark(args: {
         demandAbsorption: c.absorptionDraws?.[d] ?? 1, capacityLimiter: 1, substitutionShare: subst[d]!, netNewUnits: u - 1,
       }, years.length);
       for (let h = 0; h < years.length; h++) yd[h]![d] = inc[h]!;
+      const net = inc.reduce((a, b) => a + b, 0);
+      grossCountyTotal[ci]![d] = u > 1 && subst[d]! < 1 ? (net * u) / ((u - 1) * (1 - subst[d]!)) : 0;
     }
     return yd;
   });
-  return summarize("missing_middle_benchmark", years, counties, countyYear, D);
+  return { ...summarize("missing_middle_benchmark", years, counties, countyYear, D), grossCountyTotalDraws: grossCountyTotal };
 }
 
 export function runParkingBenchmark(args: {

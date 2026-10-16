@@ -368,6 +368,10 @@ def extract(run: dict, forecast: dict) -> dict:
         raise SystemExit("adu_gross needs scoring years")
     if geo == "place":
         p = run["place"]
+        if measure == "with_reform_2_4":
+            if "structure_2_4" not in p:
+                raise SystemExit("with_reform_2_4 needs a run with --place-structure 2-4")
+            return p["structure_2_4"]["with_reform_five_year_total"]
         return p["baseline"]["five_year_total"] if measure == "baseline" else p["scenarios"][scen][
             "increment_vs_baseline_five_year" if measure == "increment" else "with_reform_five_year_total"]
     if measure == "baseline":
@@ -403,6 +407,10 @@ def prereg(case_id: str) -> None:
            "--set", f"horizon_start_year={case['horizon_start_year']}"]
     if case.get("place"):
         cmd += ["--place", case["place"]["geoid"], "--place-county", case["place"]["county"]]
+        if case["place"].get("structure"):
+            cmd += ["--place-structure", case["place"]["structure"]]
+    for k, val in (case.get("pins") or {}).items():  # case-level settings, e.g. the benchmark's unit cap
+        cmd += ["--set", f"{k}={val}"]
     if case["forecast"].get("years"):
         cmd += ["--score-years", "-".join(map(str, case["forecast"]["years"]))]
 

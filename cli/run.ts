@@ -106,6 +106,9 @@ const { values } = parseArgs({ options: {
   // of its county's single-family detached homes (ACS, same vintage).
   place: { type: "string" },
   "place-county": { type: "string" },
+  // City runs scored on 2–4 unit buildings (D-072, Minneapolis): the place baseline counts units in 2–4 unit buildings
+  // (BPS units_2 + units_34); missing middle adds its gross new-building units, parking its uplift on that baseline.
+  "place-structure": { type: "string" },
   // Retrocast scoring years (D-072), e.g. "2018-2019": state totals over those years, summed draw by draw, for the
   // baseline and each scenario (net increments), plus gross ADUs permitted (before substitution).
   "score-years": { type: "string" },
@@ -139,6 +142,7 @@ if (asOf && asOf.as_of_date !== values["as-of"]) throw new Error(`--as-of ${valu
 if (!asOf && existsSync(ASOF_MANIFEST)) throw new Error(`${DATA} is an as-of build (${ASOF_MANIFEST}); pass --as-of`);
 if (asOf && !values.refit) throw new Error("--as-of needs --refit <folder>: production fits (range errors, uptake levels) use data after the cutoff");
 if (!!values.place !== !!values["place-county"]) throw new Error("--place and --place-county go together");
+if (values["place-structure"] && (values["place-structure"] !== "2-4" || !values.place)) throw new Error("--place-structure: only 2-4, with --place");
 if (values.overlay !== "overlay.yaml" && (!values.refit || !/^[\w.-]+\.yaml$/.test(values.overlay!) || values.overlay!.includes(".."))) throw new Error(`--overlay ${values.overlay}: a plain .yaml file name inside --refit`);
 const REFIT = values.refit;
 const RANGE_ERRORS_PATH = REFIT ? `${REFIT}/baseline_range_errors.json` : "validation/baseline_range_errors.json";
@@ -729,7 +733,7 @@ async function main(): Promise<void> {
     const pg = values.place, cg = values["place-county"]!;
     const ci = contexts.findIndex((c) => c.geoid === cg);
     if (ci < 0) throw new Error(`--place-county ${cg}: not a county of state ${stateFips} with a full permit record`);
-    const prows = (await read<PermitRow & { place_name: string }>("permits_place_annual", ["geoid", "place_name", "year", "units_total"])).filter((r) => r.geoid === pg);
+    const prows = (await read<PermitRow & { place_name: string }>("permits_place_annual", ["geoid", "place_name", "year", "units_total", "units_2", "units_34"])).filter((r) => r.geoid === pg);
     if (prows.length === 0) throw new Error(`--place ${pg}: no rows in ${DATA}/permits_place_annual.parquet`);
     const pin = alignCounties(prows.map((r) => ({ geoid: pg, name: r.place_name, year: Number(r.year), units: num(r.units_total) })), fit0);
     if (pin.input.counties.length === 0) throw new Error(`--place ${pg}: permit history has missing years ${pin.excluded[0]?.missingYears.join(", ")}`);
@@ -743,7 +747,31 @@ async function main(): Promise<void> {
       const withReform = Float64Array.from(inc, (x, d) => x + pb.stateTotalDraws[d]!);
       return { increment_vs_baseline_five_year: roundRange(range(inc)), with_reform_five_year_total: roundRange(range(withReform)) };
     };
+    // 2–4 unit buildings (--place-structure 2-4): the place's own 2–4 unit series as baseline; missing middle's gross
+    // new-building units × the share; parking's uplift ratio in the county applied to the place's 2–4 unit baseline.
+    let structureOut: Record<string, unknown> | undefined;
+    if (values["place-structure"]) {
+      const sin = alignCounties(prows.map((r) => ({ geoid: pg, name: r.place_name, year: Number(r.year), units: (num(r.units_2) ?? 0) + (num(r.units_34) ?? 0) })), fit0);
+      const sb = runBase(sin.input, draws, params);
+      const countyBase = Float64Array.from({ length: draws }, (_, d) => baseline.countyYearDraws![ci]!.reduce((t, y) => t + y[d]!, 0));
+      const share2 = contexts[ci]!.shareMultiUnit;
+      const mmGross = Float64Array.from(middle.grossCountyTotalDraws[ci]!, (x) => x * share);
+      const parkingPlace = Float64Array.from({ length: draws }, (_, d) => {
+        const denom = countyBase[d]! * share2;
+        return denom > 0 ? sb.stateTotalDraws[d]! * (parking.countyTotalDraws![ci]![d]! / denom) : 0;
+      });
+      const withReform = Float64Array.from({ length: draws }, (_, d) => sb.stateTotalDraws[d]! + mmGross[d]! + parkingPlace[d]!);
+      structureOut = {
+        structure: "units in 2–4 unit buildings (BPS units_2 + units_34)",
+        note: "BPS counts units in new buildings only: units created inside or added onto existing structures are excluded (Census BPS definitions), and the missing-middle benchmark models new buildings too.",
+        baseline_five_year_total: roundRange(sb.state.total),
+        missing_middle_gross_units: roundRange(range(mmGross)),
+        parking_uplift_units: roundRange(range(parkingPlace)),
+        with_reform_five_year_total: roundRange(range(withReform)),
+      };
+    }
     placeOut = {
+      ...(structureOut ? { structure_2_4: structureOut } : {}),
       geoid: pg, name: prows[0]!.place_name, county: cg,
       method: "Assumes the place lies in one county (case file: place.single_county). City baseline from the place's own BPS permit history (same fit window, start level, damping and shock cap as counties; the state's persistence; range width of its county's type). Lot-based scenarios (ADU, missing middle) = the county's increment × the place's share of the county's single-family detached homes (ACS). Transit, parking and fee scenarios are not split to places.",
       share_of_county_sf_detached: Number(share.toFixed(4)),
@@ -960,7 +988,7 @@ async function main(): Promise<void> {
   // Non-default draw counts change the numbers, so they are part of the command and the run ID.
   const drawFlags = (values.draws ? ` --draws ${draws}` : "") + (values["sensitivity-draws"] ? ` --sensitivity-draws ${SENSITIVITY_DRAWS}` : "") + pins.map(([id, x]) => ` --set ${id}=${x}`).join("") + (values["demand-shock"] ? ` --demand-shock ${values["demand-shock"]}` : "") + (values["credit-shock"] ? ` --credit-shock ${values["credit-shock"]}` : "")
     + (asOf ? ` --as-of ${asOf.as_of_date} --data-dir ${relative(process.cwd(), resolve(DATA))} --refit ${relative(process.cwd(), resolve(REFIT!))}` : REFIT ? ` --refit ${relative(process.cwd(), resolve(REFIT))}` : "") + (values.place ? ` --place ${values.place} --place-county ${values["place-county"]}` : "")
-    + (values["score-years"] ? ` --score-years ${values["score-years"]}` : "") + (values.overlay !== "overlay.yaml" ? ` --overlay ${values.overlay}` : "");
+    + (values["place-structure"] ? ` --place-structure ${values["place-structure"]}` : "") + (values["score-years"] ? ` --score-years ${values["score-years"]}` : "") + (values.overlay !== "overlay.yaml" ? ` --overlay ${values.overlay}` : "");
   runId.update(drawFlags);
   const command = asOf
     ? `make setup && uv run python -m pipeline.retrocast build ${asOf.case_id} && node cli/run.ts --state ${stateFips}${drawFlags}`
