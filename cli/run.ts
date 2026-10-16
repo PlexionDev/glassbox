@@ -13,7 +13,7 @@
  *         treasury_yields_annual}.parquet; assumptions/*.yaml.
  * Output: outputs/run_<fips>.json. The run ID hashes the model code, every
  *         assumption file and every input table, so each number traces to one run.
- * Usage:  node cli/run.ts [--state 42] [--draws N] [--sensitivity-draws N] [--out-dir outputs] [--data-dir data/processed]
+ * Usage:  node cli/run.ts [--state 42] [--draws N] [--sensitivity-draws N] [--out-dir outputs] [--data-dir data/processed] [--set id=value ...]
  */
 
 import { createHash } from "node:crypto";
@@ -79,6 +79,8 @@ const { values } = parseArgs({ options: {
   "sensitivity-draws": { type: "string" },
   "out-dir": { type: "string", default: "outputs" },
   "data-dir": { type: "string", default: "data/processed" },
+  // Pin assumptions for a what-if (`--set id=value`, repeatable); part of the run ID and the reproduce command.
+  set: { type: "string", multiple: true },
 } });
 const stateFips = values.state!.padStart(2, "0");
 const REFERENCE_FIPS = "06"; // California: sibling evidence for the ADU scenario
@@ -220,7 +222,9 @@ async function main(): Promise<void> {
   const vg = file("value-gap");
   const dg = file("demographics");
   const ids = [...scen.parameters, ...hz.parameters, ...vg.parameters, ...dg.parameters].map((p) => p.id);
-  const params = drawParameters(files, ids, draws, seed);
+  const pins = (values.set ?? []).map((s) => { const [id, v] = s.split("="); if (!id || v === undefined || !Number.isFinite(Number(v))) throw new Error(`--set ${s}: use id=number`); return [id, Number(v)] as const; });
+  const applyPins = (p: Draws) => { for (const [id, v] of pins) { if (!p.has(id)) throw new Error(`--set ${id}: unknown assumption`); p.set(id, new Float64Array(p.get(id)!.length).fill(v)); } return p; };
+  const params = applyPins(drawParameters(files, ids, draws, seed));
 
   // Economic conditions, relative to the years that set the starting level.
   const startYears = v(base, "start_level_years");
@@ -659,7 +663,7 @@ async function main(): Promise<void> {
 
   mark("demographics, bedroom mismatch, diagnostics");
   // --- sensitivity panel
-  const sParams = drawParameters(files, ids, SENSITIVITY_DRAWS, seed);
+  const sParams = applyPins(drawParameters(files, ids, SENSITIVITY_DRAWS, seed));
   const sBase = runBase(input, SENSITIVITY_DRAWS, sParams);
   const meta = new Map([...scen.parameters, ...hz.parameters, ...vg.parameters, ...dg.parameters].map((p) => [p.id, p]));
   const bars = (name: keyof ReturnType<typeof scenarios>) =>
@@ -700,7 +704,7 @@ async function main(): Promise<void> {
     sources: { id: string; version: string; fetched_at: string; output_sha256: string }[];
   };
   // Non-default draw counts change the numbers, so they are part of the command and the run ID.
-  const drawFlags = (values.draws ? ` --draws ${draws}` : "") + (values["sensitivity-draws"] ? ` --sensitivity-draws ${SENSITIVITY_DRAWS}` : "");
+  const drawFlags = (values.draws ? ` --draws ${draws}` : "") + (values["sensitivity-draws"] ? ` --sensitivity-draws ${SENSITIVITY_DRAWS}` : "") + pins.map(([id, v]) => ` --set ${id}=${v}`).join("");
   runId.update(drawFlags);
   const command = provenance.mode === "fixtures"
     ? `make setup && make data FIXTURES=1 && node cli/run.ts --state ${stateFips}${drawFlags}`
