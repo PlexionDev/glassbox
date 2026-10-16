@@ -596,3 +596,30 @@ export function runTodBenchmark(args: {
   });
   return { ...summarize("tod_benchmark", years, counties, countyYear, D), marketFactor: factors.map(range) };
 }
+
+/** ADU type-share ids (E-054, D-076): the detached benchmark's share and the three other types' shares of permits. */
+export const ADU_SHARE_IDS = ["adu_detached_share_ca", "adu_types_share_garage", "adu_types_share_interior", "adu_types_share_attached"] as const;
+
+/**
+ * Whether a run applies the ADU type shares: always in production; as of a past date only when the case overlay sets
+ * all four (pre-cutoff evidence). Some but not all would fit the benchmark on all-type permits while adding the other
+ * types — a double count — so that is refused.
+ */
+export function aduSharesApply(asOf: boolean, overlayIds: readonly string[]): boolean {
+  if (!asOf) return true;
+  const set = ADU_SHARE_IDS.filter((id) => overlayIds.includes(id)).length;
+  if (set > 0 && set < ADU_SHARE_IDS.length) throw new Error(`as-of overlay sets ${set} of the ${ADU_SHARE_IDS.length} ADU type shares (${ADU_SHARE_IDS.join(", ")}): set all of them or none`);
+  return set === ADU_SHARE_IDS.length;
+}
+
+/** The four shares for one set of draws, divided by their sum draw by draw, so they are fractions of one whole. */
+export function normalizedAduShares(p: Draws): Record<(typeof ADU_SHARE_IDS)[number], Float64Array> {
+  const raw = ADU_SHARE_IDS.map((id) => get(p, id));
+  const D = raw[0]!.length;
+  const out = raw.map(() => new Float64Array(D));
+  for (let d = 0; d < D; d++) {
+    const t = raw.reduce((a, r) => a + r[d]!, 0);
+    raw.forEach((r, i) => { out[i]![d] = t > 0 ? r[d]! / t : 0; });
+  }
+  return Object.fromEntries(ADU_SHARE_IDS.map((id, i) => [id, out[i]!])) as Record<(typeof ADU_SHARE_IDS)[number], Float64Array>;
+}

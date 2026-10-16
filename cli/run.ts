@@ -64,6 +64,8 @@ import {
   type HazardPrototype,
   type AduCalibration,
   densityClass,
+  aduSharesApply,
+  normalizedAduShares,
   countyTypeLookup,
   medianHomeDensity,
   type ReferenceContext,
@@ -572,9 +574,9 @@ async function main(): Promise<void> {
   // E-054 (D-076): the benchmark's level is fitted on the detached share of California's ADU permits. The share is
   // post-2017 survey evidence, so an as-of run applies it only if the case's overlay sets it (pre-cutoff evidence);
   // the other-types variant likewise runs as of a past date only when the overlay sets its shares.
-  const overlaySets = (id: string) => overlayIds.includes(id);
-  const detachedShareFor = (p: Draws) => (!asOf || overlaySets("adu_detached_share_ca") ? get(p, "adu_detached_share_ca") : undefined);
-  const typesAllowed = !asOf || ["garage", "interior", "attached"].every((k) => overlaySets(`adu_types_share_${k}`));
+  // All four shares or none as of a past date (no double count); the four are normalised to sum to 1 in each draw.
+  const typesAllowed = aduSharesApply(!!asOf, overlayIds);
+  const detachedShareFor = (p: Draws) => (typesAllowed ? normalizedAduShares(p).adu_detached_share_ca : undefined);
   if (aduCalibration.length === 0) throw new Error(asOf ? "no California ADU permits before the cutoff: the refit overlay needs adu_prior_mature_rate_urban and _not_urban" : "no California ADU calibration rows — run `make data`");
   const byConfidence = (["high", "medium", "low"] as const).map((k) => `${eligibility.filter((e) => e.confidence === k).length} ${k}`).join(", ");
 
@@ -682,7 +684,7 @@ async function main(): Promise<void> {
     calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS, calibrationCredit: calibrationCreditFor(draws),
     priorRate: usePrior ? { urban: get(params, priorIds.urban), "not urban": get(params, priorIds["not urban"]) } : undefined,
     variant: { name: TYPE_NAMES[k], sqft: get(params, `adu_types_sqft_${k}`), costRatio: get(params, `adu_types_cost_ratio_${k}`), rentRatio: get(params, `adu_types_rent_ratio_${k}`),
-      lotShare: k === "attached" ? new Float64Array(draws).fill(1) : get(params, `adu_types_eligible_${k}`), permitShare: get(params, `adu_types_share_${k}`), needsYardRoom: k === "attached" },
+      lotShare: k === "attached" ? new Float64Array(draws).fill(1) : get(params, `adu_types_eligible_${k}`), permitShare: normalizedAduShares(params)[`adu_types_share_${k}`], needsYardRoom: k === "attached" },
   })));
   const otherTypesDraws = Float64Array.from({ length: draws }, (_, d) => aduTypes.reduce((t, r) => t + r.stateTotalDraws[d]!, 0));
   const allTypesDraws = Float64Array.from(otherTypesDraws, (x, d) => x + adu.stateTotalDraws[d]!);

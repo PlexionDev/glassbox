@@ -13,6 +13,8 @@ import {
   varianceShares,
   pencilAfterCostRatio,
   runAduBenchmark,
+  aduSharesApply,
+  normalizedAduShares,
   runFeeBenchmark,
   runTodBenchmark,
   type AssumptionFile,
@@ -267,4 +269,18 @@ test("ADU other-types variant (E-053): fitted on its permit share and lot share,
   const cheap = runAduBenchmark({ counties: [like], reference: ref, treasury10y: 0.043, years, draws: D, params, minSqft: 600, calibration,
     variant: { name: "cheap", sqft: one(450), costRatio: one(0.6), rentRatio: one(0.9), lotShare: one(lots), permitShare: one(share), needsYardRoom: false } });
   assert.ok(cheap.state.total.p50 > 0);
+});
+
+test("ADU type shares (E-054): all four or none as of a past date; normalised to one whole in every draw", () => {
+  assert.equal(aduSharesApply(false, []), true);
+  assert.equal(aduSharesApply(true, []), false);
+  assert.equal(aduSharesApply(true, ["adu_detached_share_ca", "adu_types_share_garage", "adu_types_share_interior", "adu_types_share_attached"]), true);
+  assert.throws(() => aduSharesApply(true, ["adu_types_share_garage", "adu_types_share_interior", "adu_types_share_attached"]), /all of them or none/);
+  assert.throws(() => aduSharesApply(true, ["adu_detached_share_ca"]), /all of them or none/);
+  const p = drawParameters([scen], scen.parameters.map((q) => q.id), 500, 3);
+  const n = normalizedAduShares(p);
+  for (let d = 0; d < 500; d += 37) {
+    const t = n.adu_detached_share_ca[d]! + n.adu_types_share_garage[d]! + n.adu_types_share_interior[d]! + n.adu_types_share_attached[d]!;
+    assert.ok(Math.abs(t - 1) < 1e-12);
+  }
 });

@@ -1564,9 +1564,26 @@
     "other_types_variant": "unchanged",
     "all_types_total_CA": 89150,
     "non_ADU_results": "unchanged",
-    "as_of_ca_2017_retrocast": "reproduces the pre-registered 6,848 / 12,618 / 22,442 exactly (share not applied as of a past date)"
+    "as_of_ca_2017_retrocast": "reproduces the pre-registered 6,848 / 12,618 / 22,442 exactly (share not applied as of a past date)",
+    "after_normalisation_benchmark_p50": {
+     "PA": 5040,
+     "NH": 26,
+     "CA": 44616,
+     "TX": 19547,
+     "FL": 10664,
+     "OH": 3465,
+     "WA": 4279
+    },
+    "all_types_over_old_benchmark": {
+     "CA": 1.06,
+     "PA": 1.109,
+     "TX": 1.087,
+     "FL": 1.1,
+     "OH": 1.213,
+     "WA": 1.128
+    }
    },
-   "note": "Measured, not assumed: fitting the detached benchmark on the detached share (UC Berkeley CCI 2021, 53%, ranged 0.40-0.65) lowers every state's ADU benchmark to about 0.53x; the other-types variant and all non-ADU results are unchanged, and California's all-types total (89,150) is now close to the old all-type level (84,500), so the double count is gone and the all-types total is unblocked for pre-registration. The survey share is post-2017 evidence and is never applied in as-of runs (nor is the variant) unless a case overlay sets pre-cutoff values. Golden accepted under E-054.",
+   "note": "Measured, not assumed: fitting the detached benchmark on the detached share (UC Berkeley CCI 2021, 53%, ranged 0.40-0.65) lowers every state's ADU benchmark to about 0.53x; the other-types variant and all non-ADU results are unchanged, and California's all-types total (89,150) is now close to the old all-type level (84,500), so the double count is gone and the all-types total is unblocked for pre-registration. The survey share is post-2017 evidence and is never applied in as-of runs (nor is the variant) unless a case overlay sets pre-cutoff values. Golden accepted under E-054. Review follow-up (same experiment): as of a past date the four type shares (detached and the three other types) apply all together or not at all — some but not all is refused, since it would fit the benchmark on all-type permits while adding the other types; the four shares are divided by their sum in each draw so they make one whole (without this an all-types range would carry spread that does not exist). After normalisation: benchmark PA 5,040, CA 44,616; all types ÷ the old all-type benchmark = 1.06 in California (lot depletion, the uptake cap and value weighting differ by type) and 1.09–1.21 elsewhere (cheaper types pencil on more lots where rents are lower). The out-of-state transfer factor was fitted on all-type counts (Oregon city reports, New Hampshire towns), so applying it to the detached benchmark assumes those states' detached share equals California's; recorded in its rationale. Golden re-accepted under E-054.",
    "closed": "2026-10-16"
   }
  ]

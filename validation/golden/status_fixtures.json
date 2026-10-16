@@ -5,20 +5,15 @@
  "states": {
   "33": {
    "status": "accepted (E-054)",
-   "changed": {
-    "adu_benchmark_five_year_p50": [
-     50,
-     26
-    ]
-   },
+   "changed": {},
    "seconds": 1.4
   },
   "42": {
    "status": "accepted (E-054)",
    "changed": {
     "adu_benchmark_five_year_p50": [
-     9713,
-     5035
+     5035,
+     5047
     ]
    },
    "seconds": 3.5
@@ -27,11 +22,11 @@
    "status": "accepted (E-054)",
    "changed": {
     "adu_benchmark_five_year_p50": [
-     1023,
-     536
+     536,
+     530
     ]
    },
-   "seconds": 1.1
+   "seconds": 1
   }
  }
 }

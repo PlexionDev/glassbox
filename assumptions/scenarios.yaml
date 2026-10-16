@@ -37,7 +37,8 @@ parameters:
       NH 0.81 / 0.75, Oregon 0.52 / 0.28 / 0.26. Range widened to 0.25–1.2 to cover every cell (Paul, E-022):
       the out-of-state evidence is two states and few place-years
     rationale: >-
-      California's levels come from its strong 2017–2020 ADU laws and its market. Elsewhere uptake has run
+      Fitted with all-type California levels against all-type counts out of state (Oregon city reports count every ADU type; New Hampshire towns count accessory apartments), so applying it to the detached benchmark (E-054) assumes those states build the same detached share as California.
+            California's levels come from its strong 2017–2020 ADU laws and its market. Elsewhere uptake has run
       lower — the factor reflects both market differences and how strong each state's law is. Centered at
       0.65 between Oregon's suburban/urban result (~0.3) and full transfer (1.0); the decisive assumption for
       ADU results outside California. To revisit with Washington and Montana data.
@@ -930,6 +931,7 @@ parameters:
     rationale: >-
       HCD's ADU permits count every type (E-050), while the benchmark is one detached ADU, so its level is fitted on
       the detached share (E-054, D-076). Survey of owner-occupied lots, not a permit census: widened. Post-2017
-      evidence, so never applied in as-of retrocast runs.
+      evidence, so never applied in as-of retrocast runs. The four type shares (this and adu_types_share_*) are drawn
+      separately and divided by their sum in each draw, so they always make one whole.
     evidence: derived
     last_reviewed: 2026-10-16
