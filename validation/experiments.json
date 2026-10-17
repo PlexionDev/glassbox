@@ -2986,6 +2986,49 @@
    },
    "note": "ADOPTED under the registered rule: goldens byte-identical in both modes, make test, levers.validate and the Rules Gate pass, the SB 9 cross-validation passes (the pre-E-093 range failed it, about 3.4x high), lever 2 stays inside E-079's band with its checks true. The evidence closes most of the T5 gap but not all: 15.9x -> 3.6x gross (in-sample tuning; about 5-8x on a basis-consistent rate, see review_corrections). The remaining miss is measured: the new rate is Houston's citywide split rate, and the area beyond the Loop split at about a twentieth of it, because splits concentrate where land is worth far more than the house (median improvement-to-land ratio 0.14; odds fall about 42% a mile from downtown). Closing it would need a land-value or market-strength factor (deferred, D-098 amendment); not forced. T5 is now the tuning case of the lot-split rate. D-098's scored retrocast is unchanged (the E-093 Houston run is a separate in-sample copy).",
    "closed": "2026-10-17"
+  },
+  {
+   "id": "E-095",
+   "date": "2026-10-17",
+   "stage": "D fix (W9 follow-up)",
+   "role": "tuning",
+   "title": "W9 follow-up: the lot-split rate restated on the model's eligible-lot denominator (deed-restricted parcels removed; years of eligibility only); SB 9 check re-run",
+   "hypothesis": "E-093's split rate (mean 1.35) divided Houston's 5,359 split-lot homes by all 282,770 unprotected parcels over 14 years, but the model applies the rate to lots that exclude deed restrictions, and parcels beyond the Inner Loop were eligible only from the 2013 extension. On the model's basis (pipeline/e095_rate_basis.py, published citywide counts only) the mean is 3.11 (2.82-3.51 across the beyond-Loop parcel share 0.72-0.85 and 6-7 eligible years); the slowest and busiest years with every area eligible (2015-2020) are 1.75 (2017) and 3.85 (2015). The minimum no longer comes from T5's own count. A correctness fix: T5 is expected to move AWAY from the benchmark (roughly 6-9x gross), which is not offset.",
+   "change": "assumptions/levers/lot_size_caps.yaml lsc_split_rate_per_1000_houston triangular 0.05/1.0/3.0 -> 1.75/3.73/3.85 (value 3.11 = mean); validation/experiments/e095/houston_refit/ (the E-093 copy with ls_reference_rate_per_1000 the same); homes per split unchanged (E-093: 3/3.85/4.49). No model or CLI code change. Scripts: pipeline/e095_rate_basis.py (derivation, run before registration: it uses published counts only, no outcome); pipeline/e093_sb9_check.py gains --before e093 and --experiment (formula unchanged).",
+   "commands": [
+    "uv run --frozen python -m pipeline.e095_rate_basis --out validation/experiments/e095/rate_basis.json",
+    "T5 before/after: node cli/run.ts --state 48 --sensitivity skip --out-dir outputs/w9b/t5_{before,after} --as-of 2013-04-23 --data-dir data/asof/houston_lot_size_2013 --refit {validation/experiments/e093/houston_refit | validation/experiments/e095/houston_refit} --set horizon_start_year=2014 --place 4835000 --place-county 48201 --place-structure 1 --place-components lot_size --lot-size 48201 --set horizon_years=7",
+    "Lever 2: node cli/run.ts --state {42,33} --sensitivity skip --out-dir outputs/w9b/lsc_{before,after}/<variant>_<state> --lot-size-cap {ks_sb418,me_ld1829,id_s1352,tx_sb15}",
+    "uv run --frozen python -m pipeline.e093_sb9_check --before e093 --experiment E-095 --out validation/experiments/e095/sb9_check.json",
+    "make golden; make golden-ci; make test; uv run python -m levers.validate; make rules-check"
+   ],
+   "expected": "Goldens byte-identical in both modes (the yaml is read only with --lot-size-cap; the copy only with --refit). T5 gross median rises from 661 to roughly 1,300-1,700 (ratio about 7-9 to 182). Lever 2 split channels rise about 2.5x (PA ks_sb418 total roughly 3,000-3,500, about 2-3% of baseline), inside E-079's band. SB 9: the observed 0.074 is expected to stay inside the after range, nearer its lower end.",
+   "rule": "ADOPT only if all hold: (1) make golden and make golden-ci both match with no --accept; (2) make test passes; (3) levers.validate and the Rules Gate pass; (4) the pre-registered SB 9 cross-validation (E-093 rule, unchanged formula and draws: observed 13-city lot-split applications per 1,000 ACS single-family detached homes a year inside the after mechanism's first-year 80% range); (5) lever 2 on live PA and NH: plausibility checks true, NH tx_sb15 = 0, PA ks_sb418 and me_ld1829 five-year p50 within 0.1%-10% of the PA baseline. T5 is in-sample: reported before and after, labelled tuning, not gating, and not offset. If (4) FAILS: not adopted; the yaml reverts to E-093 and the failure is reported (a correctness fix that fails its out-of-sample check is a finding for Paul, not a reason to tune).",
+   "disclosures": "The derivation (rate_basis.json) was computed before registration from published citywide counts only; no T5, SB 9 or lever result was computed for the new values before this commit. The reviewer's 1.8-3.3 estimate was known. The 2015-2020-only average (2.35) is an alternative basis, reported as a sensitivity, not used.",
+   "registered": "2026-10-17",
+   "decisions": "D-131",
+   "before": {
+    "T5_gross_2014_2020": "661 (80% 260-1,398), ratio 3.63 (E-093; re-run on the merged head, run 531ef8aea3a3, identical)",
+    "sb9_after_E093_range": "0.0156-0.0948 (median 0.0414); observed 0.0737",
+    "lever2_PA_ks_sb418_5y": "1,723 (789-3,493), 1.3%: splits 1,078",
+    "lever2_PA_me_ld1829_5y": "1,229 (559-2,557): splits 698",
+    "lever2_NH_ks_sb418_5y": "202 (92-410): splits 110",
+    "lever2_NH_me_ld1829_5y": "153 (68-326): splits 76"
+   },
+   "decision": "keep",
+   "after": {
+    "T5_in_sample_tuning": "gross 1,647 (80% 912-2,727), ratio 9.04 to 182 (was 3.63); like-for-like (116) 14.2 (was 5.68); net of substitution 1,281 (698-2,129); net of demolitions and substitution 942 (509-1,574), 5.17; the paper's count is below every p10. Run 579ec1e0ec69. Expected direction; not offset.",
+    "sb9_check": "PASS: observed 0.0737 inside the after range 0.0538-0.1019-0.1939 (p10-p50-p90; median 1.38x observed); before (E-093) 0.0156-0.0414-0.0948 (0.56x)",
+    "lever2_PA_ks_sb418_5y": "3,374 (1,688-6,037), 2.47% of baseline: splits 2,732 (was 1,723; splits 1,078)",
+    "lever2_PA_me_ld1829_5y": "2,309 (1,160-4,186), 1.69%: splits 1,756 (was 1,229)",
+    "lever2_NH_ks_sb418_5y": "373 (183-675), 1.39%: splits 279 (was 202)",
+    "lever2_NH_me_ld1829_5y": "272 (135-508), 1.02%: splits 194 (was 153)",
+    "lever2_unchanged": "PA id_s1352 876, tx_sb15 44; NH id_s1352 118, tx_sb15 0 (no split channel)",
+    "plausibility_checks": "true for every variant in PA and NH",
+    "files": "validation/experiments/e095/rate_basis.json, result.json, sb9_check.json"
+   },
+   "note": "ADOPTED under the registered rule (goldens, tests, levers.validate, Rules Gate, SB 9 PASS, lever 2 inside E-079's band). A correctness fix: the rate now has the unit the model applies it in, and its minimum no longer uses T5. T5 moves away from the benchmark as expected (gross 9.0x, like-for-like 14x): on the same eligible-lot basis Houston's periphery split at about a fifteenth to a twentieth of the citywide mean (0.14-0.20 per 1,000 eligible lot-years, central 0.17, against 3.11; about a twelfth to a sixteenth of the 2015-2020 average 2.35), the land-value gradient that a deferred market-strength factor would carry. SB 9 now sits below the mechanism's median (0.72 of it) rather than above it.",
+   "closed": "2026-10-17"
   }
  ]
 }
