@@ -129,7 +129,7 @@
     "multiply_why": "share to percent"
    },
    "action": "justified (D-106; weak evidence, n 2, different quantity)",
-   "action_note": "Glassbox's healthy vacancy is homes for rent plus homes for sale over occupied plus available homes (ACS B25004), not the rental-only rate. Owner-occupied homes are most of the stock and their for-sale vacancy runs far lower than rental vacancy. On a combined basis, with about 35% of occupied homes rented and a for-sale rate of 1-2%, the two rental rates give 0.35 x 4.2 + 0.65 x 1 = 2.1% to 0.35 x 11.45 + 0.65 x 2 = 5.3%, which brackets the Glassbox 3-5%. The newer, better-measured estimate (Gabriel and Nothaft, 4.2% rental) sits at the low end of the rental literature.",
+   "action_note": "Glassbox's healthy vacancy is homes for rent plus homes for sale over occupied plus available homes (ACS B25004), not the rental-only rate. Owner-occupied homes are most of the stock and their for-sale vacancy runs far lower than rental vacancy. On a combined basis, with about 35% of occupied homes rented and a for-sale rate of 1-2%, the two rental rates give 0.35 x 4.2 + 0.65 x 1 = 2.1% to 0.35 x 11.45 + 0.65 x 2 = 5.3%, which brackets the Glassbox 3-5%. That upper end rests on Rosen and Smith, whose rates may be inflated; Gabriel and Nothaft's better-measured 4.2% alone gives 2.1-2.8% combined, below the Glassbox minimum of 3%. So the better estimate points to a lower healthy vacancy than Glassbox uses. Kept because both estimates are rental-only, n is 2, and the for-sale rate is an assumption; testing a lower range would be an experiment for Paul.",
    "result": {
     "n": 2,
     "min": 4.2,

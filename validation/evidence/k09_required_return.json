@@ -130,7 +130,7 @@
    "se": null,
    "ci_low": null,
    "ci_high": null,
-   "uncertainty_note": "Post-1950: 5.62 - 2.64 = 2.98. Post-1980: 5.66 - 5.71 = -0.05 (bond rally). No SE.",
+   "uncertainty_note": "Post-1950: 5.62 - 2.64 = 2.98. Post-1980: 5.66 - 5.71 = -0.05 (bond rally). No SE. The 2019 NBER revision gives housing 6.10 and bonds 2.85 (3.25), per the reviewer's check.",
    "conversion": "Full sample: housing 6.03% real minus bonds 2.79% real = 3.24 points (Tables 4 and 5).",
    "location_in_source": "WP Table 4 (bonds) and Table 5 (housing), pp.17-21",
    "verified": "fulltext",
@@ -196,7 +196,7 @@
     "multiply_why": "decimal to percentage points"
    },
    "action": "justified (D-106; weak evidence, n 2)",
-   "action_note": "Glassbox's 3-4 points (central 3.5) lies inside the two estimates (3.24-5.0) but does not reach their midpoint, 4.1, so rule (b) flags it. The 5.0 is a 1996-2014 survey average from a period of wide premia (the paper shows premia fell sharply in the 2000s boom), and survey respondents scarcely vary it by risk; the long-run realised housing premium, 3.24 (2.98 since 1950), sits inside the Glassbox range. The parameter is also not the whole hurdle: the model adds the construction-loan spread and land and cost terms separately. No range change; a wider range would be an experiment for Paul.",
+   "action_note": "Glassbox's central 3.5 lies inside the two estimates (3.24-5.0), but its range, 3-4, starts below the lower one and misses their midpoint, 4.1, so rule (b) flags it. The 5.0 is a 1996-2014 survey average for institutional-grade apartments; a small builder or homeowner taking on development risk would, if anything, need more than that, which cuts against the 3-4 range. The long-run realised housing premium over bonds, 3.24 (2.98 since 1950), sits inside the range, but it is realised, not required. The parameter is also not the whole hurdle: the model adds the construction-loan spread and land and cost terms separately. No range change; a higher or wider range would be an experiment for Paul.",
    "result": {
     "n": 2,
     "min": 3.24,
