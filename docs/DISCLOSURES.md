@@ -36,6 +36,10 @@ Forecast pre-registrations (D-083) are tagged in git and also timestamped with *
 - **Who uses it:** only the project maintainer, at the moment of pre-registration (`python -m pipeline.retrocast timestamp <case>`). Scoring records whether the proof verifies. The test suite mocks the tool and makes no network calls.
 - **Verifying a proof:** see D-083 for the third-party steps (`ots verify prereg.json.ots`).
 
+# Sealed Retrocast Cases: Literature Sightings
+
+While reading D'Amico, Soltas & Wang (working paper, September 2026) for the permit shot clock lever (E-080), the assistant had the paper's city table on screen; it has rows for three sealed retrocast cases (Raleigh, Grand Rapids, Spokane). Each row pools permit counts, permits per 10,000 people and unadjusted permit durations over the city's coverage window to 2025, across all new housing types, from city permit records. A light sealing review (D-118) found that no scored measure (units in 2–4 unit buildings in the post-reform years, Census Building Permits Survey) can be recovered from these rows, and that no value from them was recorded or used in any fit. Details are in each case's exposure table in `validation/retrocasts/fresh_cases.json`.
+
 # FEMA Data Terms (OpenFEMA and National Risk Index)
 
 This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA (NFIP policies, https://www.fema.gov/api/open/v3/NfipPolicies, v3). This product uses the Federal Emergency Management Agency's National Risk Index dataset API or downloadable datasets but is not endorsed by FEMA (NRI v1.20, county table, bulk download). FEMA's NRI terms say users "agree not to reverse engineer, decompile, or attempt to access or derive the underlying datasets, structures, or information from these datasets" and "will cease using the data and destroy any copy you may have if requested by FEMA"; OpenFEMA's terms ask users not to re-identify individuals or publish facts that could identify them (https://www.fema.gov/about/openfema/terms-conditions). How Glassbox complies (D-055):
