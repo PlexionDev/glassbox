@@ -85,7 +85,7 @@ Each numbered item below is a simplification in the current model, disclosed as 
 
 ## Bill provisions and what the model runs
 
-The four tables below list each operative provision of four Pennsylvania bills and how the tool handles it. They are read from the clause-by-clause bill definitions on branch phase4/bills (bills/definitions/*.json, bills/rules/*.yaml, bill text in bills/sources/*.txt) at commit `edc5a09`. Citations give page (p) and line (l) in the printer's number (PN) shown.
+The four tables below list each operative provision of four Pennsylvania bills and how the tool handles it. They are read from the clause-by-clause bill definitions (bills/definitions/*.json, bills/rules/*.yaml, bill text in bills/sources/*.txt; D-092, D-093). Citations give page (p) and line (l) in the printer's number (PN) shown.
 
 **Status** is one of:
 - *set by the bill and modeled*: the run already reflects it;
@@ -139,7 +139,7 @@ The run is the same ADU benchmark as HB 2186 (see the note on reach below).
 | At least one ADU per single-family detached home (more may be allowed) | set by the bill and modeled | — | § 603.2(a), p3 l24 |
 | ADU is a use by right where single-family detached homes are permitted | set by the bill and modeled | — | § 603(m), p3 l15 |
 | Applies to single-family detached lots | set by the bill and modeled | — | § 107(a), p2 l7 |
-| Reaches municipalities under the Planning Code, which excludes Philadelphia and Pittsburgh | set by the bill, not modeled at `edc5a09` [pending: phase4/bills] | lowers | Title of Act 247, p1 l2 |
+| Reaches municipalities under the Planning Code, which excludes Philadelphia and Pittsburgh | set by the bill and modeled (`--exclude-places`, D-093) | — | Title of Act 247, p1 l2 |
 | Municipalities without zoning may regulate through subdivision ordinances | set by the bill, not modeled | unknown | § 503(4.2), p2 l30 |
 | Deed restrictions, covenants and community rules still apply | set by the bill, not modeled | lowers | § 603(m), p3 l17 |
 | Ministerial approval, no hearing | set by the bill, not modeled | unknown | § 603.2(b), p3 l27 |
@@ -180,7 +180,7 @@ The run is the missing-middle benchmark capped at four homes per building.
 | Quadplexes only from 20,000 residents or 500 per sq mi | set by the bill, not modeled | lowers | § 602(d)(3), p4 l13 |
 | Rules may not stop a home from having at least 500 sq ft | set by the bill, not modeled | unknown | § 603(a)(5), p5 l6 |
 | No owner-occupancy requirement | set by the bill and modeled | — | § 603(a)(6), p5 l8 |
-| No minimum parking for 2–4 home buildings | set by the bill, not modeled at `edc5a09` [pending: phase4/bills] | raises | § 603(a)(7), p5 l10 |
+| No minimum parking for 2–4 home buildings | set by the bill and modeled (`--middle-parking market`: builders provide the parking scenario's spaces built anyway, D-093) | — | § 603(a)(7), p5 l10 |
 | Permitting no stricter than for a similar house | set by the bill, not modeled | raises | § 603(b), p5 l13 |
 | Reasonable accommodation required | set by the bill, not modeled | unknown | § 603(c), p5 l17 |
 | Administrative approval, no board appearance | set by the bill, not modeled | unknown | § 603(d), p5 l26 |
@@ -207,11 +207,11 @@ None of the four bills has a municipal opt-out, exemption or sunset clause; the 
 
 ### SB 1346: which places it reaches
 
-SB 1346 amends the Pennsylvania Municipalities Planning Code. It is presented here as **excluding Philadelphia and Pittsburgh**, following the standard reading that the Planning Code does not govern cities of the first and second class. One caveat: the Planning Code's definition of "municipality" also lists home rule municipalities, and both cities have home rule charters. The reading is being confirmed. This caveat and the Planning Code text it rests on are being added on branch phase4/bills and are not yet in commit `edc5a09`. At commit `edc5a09` the run still counts ADUs in both cities, so it overstates SB 1346; a setting that removes them is being added on branch phase4/bills. [pending: phase4/bills]
+SB 1346 amends the Pennsylvania Municipalities Planning Code. It is presented here as **excluding Philadelphia and Pittsburgh**, following the standard reading that the Planning Code does not govern cities of the first and second class. One caveat: the Planning Code's definition of "municipality" also lists home rule municipalities, and both cities have home rule charters. The reading is being confirmed. The caveat and the Planning Code text it rests on are recorded in bills/definitions/sb1346.json (MPC §107, hashed excerpt bills/sources/MPC_ACT247_P6.txt). The SB 1346 run removes both cities (`--exclude-places`, D-093): all of Philadelphia County and Pittsburgh's share of Allegheny County's homes (ACS 2020–24 B25024).
 
 ### HB 2186 and SB 1346: how they differ
 
-In the bill definitions, the only difference the model can act on is **reach**: SB 1346 leaves out Philadelphia (all of Philadelphia County) and Pittsburgh (part of Allegheny County), and HB 2186 does not (bills/definitions/adu_hb2186_vs_sb1346.json). At commit `edc5a09` even that difference is not yet applied, so the two runs are identical; the setting that removes the two cities is being added. [pending: phase4/bills] The bills also differ in ways the model does not capture:
+In the bill definitions, the only difference the model can act on is **reach**: SB 1346 leaves out Philadelphia (all of Philadelphia County) and Pittsburgh (part of Allegheny County), and HB 2186 does not (bills/definitions/adu_hb2186_vs_sb1346.json). That difference is applied: on the committed sample data, the ADU increment's middle estimate is 5,085 under HB 2186 and 4,970 under SB 1346 (D-093). The bills also differ in ways the model does not capture:
 
 | Provision | HB 2186 | SB 1346 | Effect on SB 1346 relative to HB 2186, if modeled |
 | --- | --- | --- | --- |
