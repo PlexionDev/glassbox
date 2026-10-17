@@ -217,7 +217,8 @@
      "what": "mean units in 2–4 unit buildings 2015–2019 (as-of data) × 5 forecast years",
      "interval_score_80_as_point": 4350.0
     },
-    "reading": "the with-reform range (interval score 19,311, mean pinball 1,009) is worse than the no-reform baseline distribution (11,101; mean pinball 435) and than both point benchmarks (3,920 and 4,350): on this case the reform layer subtracts skill; the baseline alone (median 707) was also above the actual"
+    "reading": "the with-reform range (interval score 19,311, mean pinball 1,009) is worse than the no-reform baseline distribution (11,101; mean pinball 435) and than both point benchmarks (3,920 and 4,350): on this case the reform layer subtracts skill; the baseline alone (median 707) was also above the actual",
+    "source": "computed after scoring with pipeline/retrocast.py proper_scores and point_interval_score from the pre-registered run's baseline quantiles (outputs/retrocasts/portland_rip_2020/run_41.json, run 973c6ce0bbc5) and the as-of place table (last5_average); tuning cases carry no benchmarks block in prereg.json"
    },
    "scored_years": [
     2021,
@@ -251,7 +252,7 @@
    "prereg_commit": "c577e63c7f3cc93e143734c85df18a3852fd331d",
    "pushed": "2026-10-17T14:34:59Z",
    "decisions": "D-099, D-102",
-   "effect_estimation": "Inconclusive — no attribution (D-084 gate): fails (b) the DiD pre-trend (1.17 against 0.38 main; 0.92 against 0.26 anticipation-free) and (c) placebo rank (synthetic p 0.80 and 0.60 with only 4 eligible placebos; DiD p 0.46 and 0.75); (a) passes (pre-RMSPE about 0.00 with 102 West-region donors — an interpolating fit, not evidence) and (d) passes. Actual minus counterfactual over 2021–25 runs from −904 to −358 units across estimators and bases; unattributed point values."
+   "effect_estimation": "Inconclusive — no attribution (D-084 gate): fails (b) the DiD pre-trend (1.17 against 0.38 main; 0.92 against 0.26 anticipation-free) and (c) placebo rank (synthetic p 0.80 and 0.60 with only 4 eligible placebos; DiD p 0.46 and 0.75 with 10 and 3 eligible); (a) passes (pre-RMSPE about 0.00 with 102 West-region donors — an interpolating fit with near-uniform weights, so its RMSPE-ratio placebos are not meaningful; not evidence) and (d) passes. Actual minus counterfactual over 2021–25 runs from −904 to −358 units across estimators and bases; unattributed point values."
   }
  ],
  "fresh_cases_pending": [
