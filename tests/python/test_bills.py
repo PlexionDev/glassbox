@@ -208,7 +208,11 @@ def test_house_vs_senate_adu_comparison():
     assert topics["max_size_cap_floor"]["SB 1346"]["values"]["cap_floor_sqft"] == 1250
     assert topics["min_size_cap"]["SB 1346"]["values"]["min_floor_area_limit_sqft"] == 150
     assert topics["jurisdiction"]["differs"] and topics["jurisdiction"]["SB 1346"]["model"] == ["flag"]
-    assert d["overlay_flags_diff"] == {"exclude-places": {"HB 2186": None, "SB 1346": "4260000:42101,4261000:42003"}}
+    assert d["overlay_flags_diff"] == {"approval-clock": {"HB 2186": None, "SB 1346": "pa_sb1346"},
+                                       "exclude-places": {"HB 2186": None, "SB 1346": "4260000:42101,4261000:42003"}}
+    # SB 1346's 14-day ADU deemed approval runs as a proposal input (E-080); HB 2186 has no deadline.
+    assert topics["approval_deadline"]["SB 1346"]["model"] == ["flag"] and topics["approval_deadline"]["SB 1346"]["values"]["deadline_days"] == 14
+    assert topics["approval_deadline"]["HB 2186"]["clauses"] == []
     # Both reach quotes, and no caveat outside SB 1346's own definition.
     quotes = {r["quote"] for rows in d["reach"].values() for r in rows}
     assert '"Municipality." A city, borough, incorporated town,' in quotes

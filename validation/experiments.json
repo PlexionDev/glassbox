@@ -2339,7 +2339,33 @@
    "expected": "Off: every existing output byte-identical (golden fixtures and live, no --accept). On (PA and NH, live data): every variant's draws >= 0 and the run's checks (non_negative, later_clock_not_higher, no_cut_no_homes, within_ranges) true; PA wy_hb2 five-year p50 between 0.1% and 5% of the PA five-year baseline p50 (above 5% signals an error: the cross-city slope in D'Amico et al., about 3.8 homes per 10,000 residents a year per year of permitting, gives roughly 1-2% for a month saved); p50 ordering wy_hb2 >= ks_sb418 and wy_hb2 >= ga_sb447 in PA and NH (deemed approval statewide beats opt-in third-party review and a fee refund); PA pa_sb1346 increment p50 between 0% and 10% of the SB 1346 overlay's ADU benchmark p50. The premium channel (judgment) is expected to dominate the carry channel. Cross-check (reported, not gating): PA wy_hb2 implied added homes per 10,000 residents a year per month saved vs the paper's cross-city 0.32 per month (expected within 0.25x-4x); no before/after permit timelines exist for any encoded statute (WY effective 2026-07-01, AZ 2025-09-26, KS and GA 2026), so no real-implementation outcome check is possible.",
    "rule": "PASS only if all hold: (1) make golden and make golden-ci both match with no --accept; (2) make test passes, including the new tests (closed form 1e-9, excess vs numerical integral, no coverage / no cut gives 0, non-negativity, later clock never higher, register verdicts); (3) on live data for PA and NH every variant's draws are >= 0 and its four plausibility checks are true; (4) PA wy_hb2 p50 within 0.1%-5% of the PA baseline p50, the wy >= ks and wy >= ga orderings hold in PA and NH, and PA pa_sb1346 p50 within 0%-10% of the SB 1346 overlay ADU benchmark p50; (5) levers.validate, bills.reader check and the Rules Gate pass. FAIL otherwise: not adopted, failure reported. Not a production change in either case (off by default).",
    "registered": "2026-10-17",
-   "decision": "pending"
+   "decision": "keep",
+   "before": {
+    "golden_fixtures": "3/3 match",
+    "golden_live": "7/7 match",
+    "scenario": "no approval-time input in any scenario; SB 1346 approval_deadline not modeled"
+   },
+   "after": {
+    "golden_fixtures": "3/3 match, no --accept",
+    "golden_live": "7/7 match, no --accept",
+    "make_test": "pass (7 new TS tests; 191 TS, 485 Python)",
+    "rules_gate": "pass",
+    "levers_validate": "pass",
+    "bills_reader_check": "pass",
+    "PA_wy_hb2_5y": "879 (258-2,275), 0.6% of baseline p50 136,607; months saved 1.57 (0.79-2.80); cost ratio 1.003; required return -0.10 pp (0.02-0.22)",
+    "PA_az_sb1353_5y": "248 (71-742)",
+    "PA_ks_sb418_5y": "135 (34-452)",
+    "PA_ga_sb447_5y": "104 (21-366)",
+    "PA_pa_sb1346_5y_with_SB1346_exclusions": "87 ADUs (20-241), 2.0% of the overlay ADU benchmark p50 4,286",
+    "NH_wy_hb2_5y": "175 (51-482)",
+    "NH_az_ks_ga_5y": "33, 27, 21",
+    "NH_pa_sb1346_5y": "0 (0-1)",
+    "orderings": "wy >= ks and wy >= ga in PA and NH",
+    "plausibility_checks": "non_negative, later_clock_not_higher, no_cut_no_homes, within_ranges true for every variant run as the main variant in PA and NH (wy_hb2, az_sb1353, ks_sb418, ga_sb447, pa_sb1346; NH pa_sb1346 without exclusions)",
+    "cross_check": "PA wy_hb2 0.10 homes per 10,000 residents a year per month saved vs paper 0.32 (0.3x); NH 0.18 (0.6x); inside 0.25x-4x. No before/after data for any encoded statute."
+   },
+   "note": "Pass on rules (1)-(5) as registered; no change to model code after registration. After the run, the bill workflow mapped SB 1346's approval_deadline clause to --approval-clock pa_sb1346 (reader FLAGS, schema, rules, README, comparison regenerated; bill tests updated); docs only otherwise. The premium channel (judgment, ac_permit_risk_share 0-0.15) drives most of the effect; at 0 only the carry channel (about 0.3% of cost) remains. Not a production change (off by default).",
+   "closed": "2026-10-17"
   }
  ]
 }

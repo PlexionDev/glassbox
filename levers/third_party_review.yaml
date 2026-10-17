@@ -1,41 +1,84 @@
-# Lever library entry (levers/README.md, D-103). Skeleton: mechanism map and status only; ranges are left to the helper who implements it.
+# Lever library entry (levers/README.md, D-103). Implemented as an off-by-default scenario (E-080, D-116), shared with
+# permit_shot_clocks: node cli/run.ts --state <fips> --approval-clock az_sb1353|ks_sb418; parameters in
+# assumptions/levers/approval_clocks.yaml, code in model/src/approvalClock.ts.
 schema_version: 1
 id: third_party_review
 name: Third-party plan review and inspection
 catalog: {section: "4. Time and risk: approvals (M4)", row: "Third-party plan review / inspection"}
 priority: P1
-status: not_modeled
+status: partial
 summary: >-
-  Applicants may use certified private reviewers or inspectors when a locality does not act in time. Same
-  mechanism as shot clocks (M4).
+  When a locality misses a deadline, review passes to a third party. Same mechanism and code as permit_shot_clocks
+  (M4), with a smaller time cut and certainty factor than deemed approval: the applicant must use and pay for the
+  route, and no outer date binds the third party. Arizona's city picks the reviewer; Kansas's rule applies only where a
+  political subdivision opts in.
 jurisdictions:
-  - place: Kansas
-    measure: HOME Act (if the locality does not act in 30 days)
-    primary_text: {status: unverified, register_id: null, verified_by: null}
   - place: Arizona
-    measure: Third-party review for single-family homes
-    primary_text: {status: unverified, register_id: null, verified_by: null}
+    measure: SB 1353 (2025, Laws 2025 ch. 187), A.R.S. 9-470.01; single-family building permits in municipalities of 30,000+ go to a qualified third party the municipality selects after 15 working days; clock starts after subdivision construction documents and vertical construction are approved; applicant pays; no deemed approval; effective 2025-09-26
+    primary_text: {status: verified, register_id: AZ-SB1353-2025, verified_by: null}
+    note: 'Register verdict "corrected" (the municipality, not the applicant, picks the reviewer; 15 working days; cities of 30,000+ only). Variant az_sb1353: clock 21 days + the third party''s review time (judgment 0.25-1 month); coverage = density-class judgment of lot permits in such cities.'
+  - place: Kansas
+    measure: SB 418 (2026, by-right housing development act) New Sec. 2; if a political subdivision that elects the section by ordinance or resolution does not act within 30 days, a licensed professional (PE), ICC-certified inspector or other approved person may review; results within 15 days; no extra fee
+    primary_text: {status: verified, register_id: KS-SB418-2026, verified_by: null}
+    note: 'Register verdict "corrected" (opt-in only; not the "HOME Act"). Variant ks_sb418: clock 30 + 15 days; coverage = opt-in share (judgment 0.05-0.4). The act''s separate 30/60/90-day deemed approval for by-right applications is not encoded (its scope needs a reading of Sec. 1 not yet in the register).'
 mechanisms:
   - mechanism: M4
-    change: Review and inspection delays fall.
+    change: >-
+      As permit_shot_clocks, with the third-party remedy: time cut 0.2-0.8 of the expected months beyond the clock,
+      certainty 0.2-0.6 of the permit-timing share of the risk premium; Arizona adds the third party's own review time
+      to the clock.
     direction: lowers
     inputs:
-      - {kind: parameter, id: vg_approval_months_sf, file: assumptions/value_gap.yaml, note: "value-gap lens only"}
-      - {kind: needs_capability, capability: "approval months and risk premium in scenario pro formas (deferred list: 'review regime')"}
-    range: {basis: pending, note: "Months saved; source to be found."}
+      - {kind: flag, id: approval-clock}
+      - {kind: parameter, id: ac_time_cut_third_party, file: assumptions/levers/approval_clocks.yaml}
+      - {kind: parameter, id: ac_certainty_third_party, file: assumptions/levers/approval_clocks.yaml}
+      - {kind: parameter, id: ac_third_party_review_months, file: assumptions/levers/approval_clocks.yaml}
+      - {kind: parameter, id: ac_permit_months_now, file: assumptions/levers/approval_clocks.yaml}
+      - {kind: parameter, id: ac_permit_risk_share, file: assumptions/levers/approval_clocks.yaml}
+      - {kind: parameter, id: risk_premium_small_builder, file: assumptions/scenarios.yaml}
+    range:
+      basis: judgment
+      value: 0.5
+      distribution: {type: triangular, min: 0.2, mode: 0.5, max: 0.8}
+      units: share of the expected months beyond the clock that third-party review removes
+      rationale: >-
+        No study measures how often applicants use third-party review or how much time it saves. Today's permit
+        months are derived (D'Amico, Soltas & Wang 2026; see permit_shot_clocks); everything else is judgment.
+  - mechanism: M5
+    change: Coverage of new 1-unit homes (AZ lot permits in cities of 30,000+ by density class; KS opt-in share), ramped, × demand absorption.
+    direction: raises
+    inputs:
+      - {kind: parameter, id: ac_az_scope_share_urban, file: assumptions/levers/approval_clocks.yaml, note: "and the suburban and rural shares"}
+      - {kind: parameter, id: ac_ks_opt_in_share, file: assumptions/levers/approval_clocks.yaml}
+    range:
+      basis: judgment
+      value: 0.35
+      distribution: {type: uniform, min: 0.15, max: 0.6}
+      units: share of a suburban county's new 1-unit homes reached by the AZ-style rule
+      rationale: Not measured; production-builder lots in cities of 30,000+ with approved subdivision construction documents.
 evidence:
   grade: limited
-  reason: Few studies measure time saved or permits added.
-  provisional: true
+  reason: Few studies measure time saved or homes added; coverage, time cut and certainty are judgment; no after-period data exist for AZ (2025) or KS (2026).
+  provisional: false
 limits:
-  - Cannot say how often applicants use the option or what it costs them.
+  - Cannot say how often applicants use the option, how long third parties take, or what the applicant fee costs (not deducted).
+  - AZ coverage and KS opt-ins are judgment, not measured.
+  - "Not modeled: KS SB 418's deemed approval for by-right applications; third-party inspections (construction phase)."
 bias:
-  direction: under
-  case: where the option is enacted
-  reason: Time saved is left out.
-not_modeled_reason: Same as permit_shot_clocks; approval time is not a scenario input.
+  direction: unknown
+  case: for Pennsylvania and New Hampshire what-if runs
+  reason: >-
+    Upward: the applicant's third-party fee is not deducted. Downward: entitlement time is untouched. Results are small
+    either way (Pennsylvania about 250 homes for az_sb1353 and 135 for ks_sb418 over five years).
+not_modeled_reason: Off by default (E-080). A what-if scenario sharing permit_shot_clocks' code and parameters.
 cross_check:
-  implementation: null
-  data: null
+  implementation: Arizona SB 1353 (effective 2025-09-26)
+  data: >-
+    No after-period data: the latest city permit-duration figures end in 2024-2025. Pre-law comparison only: D'Amico,
+    Soltas & Wang (2026, Table 2) report unadjusted mean times to issuance of 0.11 years in Phoenix (2000-2024) and
+    0.07 years in Mesa (2003-2025), about 1.3 and 0.9 months, near the 15-working-day trigger (0.7 months) plus a third
+    party's review, so the law can bind only on the slow tail in Arizona's largest permitting cities. The model agrees:
+    it gives az_sb1353 about a quarter of wy_hb2's homes in Pennsylvania. A plausibility check, not an outcome.
   retrocast: null
+records: [D-103, D-105, D-116, E-080]
 last_reviewed: "2026-10-17"

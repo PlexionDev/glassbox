@@ -31,10 +31,11 @@
     "scenario": "adu_benchmark",
     "set": {},
     "flags": {
-      "exclude-places": "4260000:42101,4261000:42003"
+      "exclude-places": "4260000:42101,4261000:42003",
+      "approval-clock": "pa_sb1346"
     },
-    "command": "node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003",
-    "note": "SB 1346 runs as the Pennsylvania ADU benchmark without Philadelphia and Pittsburgh, which the Municipalities Planning Code does not govern (--exclude-places): Philadelphia County drops out, and Allegheny County's ADUs are scaled by its single-family detached homes outside Pittsburgh (ACS B25024)."
+    "command": "node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346",
+    "note": "SB 1346 runs as the Pennsylvania ADU benchmark without Philadelphia and Pittsburgh, which the Municipalities Planning Code does not govern (--exclude-places): Philadelphia County drops out, and Allegheny County's ADUs are scaled by its single-family detached homes outside Pittsburgh (ACS B25024). The 14-day deemed-approval clause runs as --approval-clock pa_sb1346 (E-080, a proposal: the bill is pending); its ADUs are reported as a separate increment (approval_clock_scenario), not inside adu_benchmark."
   },
   "clauses": [
     {
@@ -232,8 +233,10 @@
         "deemed_approved": true
       },
       "model": {
-        "kind": "not_modeled",
-        "reason": "The ADU benchmark has no approval-time parameter (vg_approval_months_sf is the value-gap lens for new houses, not the ADU run)."
+        "kind": "flag",
+        "flag": "approval-clock",
+        "value": "pa_sb1346",
+        "note": "A PROPOSAL (pending bill, not law). --approval-clock pa_sb1346 (P1 lever 3, E-080, D-116) applies the 14-day deemed approval to the ADU benchmark's county pro formas: permit months beyond the clock carry interest on predevelopment spending and a judgment share of the risk premium (assumptions/levers/approval_clocks.yaml). Reported as its own increment (approval_clock_scenario), not added to adu_benchmark."
       }
     },
     {
@@ -639,11 +642,11 @@
   ],
   "summary": {
     "clauses": 24,
-    "encoded": 10,
+    "encoded": 11,
     "set": 0,
     "default": 4,
     "structural": 5,
-    "flag": 1,
-    "not_modeled": 14
+    "flag": 2,
+    "not_modeled": 13
   }
 }

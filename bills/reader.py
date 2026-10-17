@@ -29,7 +29,8 @@ Mapping kinds (per clause):
           flag          the clause is applied by a scenario input of the CLI (D-093):
                         --exclude-places (municipalities a bill does not reach) or
                         --middle-parking market (parking minimums removed for
-                        missing-middle buildings);
+                        missing-middle buildings) or --approval-clock pa_sb1346
+                        (SB 1346's 14-day ADU deemed approval, E-080, a proposal);
           not_modeled   no existing parameter expresses the clause; the reason
                         says what the run therefore over- or understates.
         No parameter is invented: `set` and `default` must name an id that
@@ -62,7 +63,8 @@ RAW = ROOT / "data" / "raw" / "bills"  # PDFs are not committed (git-ignored dat
 
 KINDS = ("set", "default", "structural", "flag", "not_modeled")
 # Scenario inputs a clause may map to (cli/run.ts options; D-093), with the values each accepts.
-FLAGS = {"exclude-places": re.compile(r"^\d{7}:\d{5}(,\d{7}:\d{5})*$"), "middle-parking": re.compile(r"^market$")}
+FLAGS = {"exclude-places": re.compile(r"^\d{7}:\d{5}(,\d{7}:\d{5})*$"), "middle-parking": re.compile(r"^market$"),
+         "approval-clock": re.compile(r"^pa_sb1346$")}
 MAX_QUOTE_WORDS = 14  # "under 15 words"
 WORD_NUMBERS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6}
 LINE_RX = re.compile(r"^p(\d+) l(\d+): (.*)$")
@@ -346,7 +348,8 @@ def compare(a: dict, b: dict) -> dict:
         "topics": rows,
         "note": (
             "Topic values are what each bill's clauses say (read from the quoted text). Model mapping per topic: "
-            "set = a --set pin; flag = a scenario input (--exclude-places); default / structural = the model already "
+            "set = a --set pin; flag = a scenario input (--exclude-places; --approval-clock pa_sb1346 for SB 1346's "
+            "14-day ADU deemed approval, run as a proposal with its own increment, E-080); default / structural = the model already "
             "matches; not_modeled = no model input. The difference that matters most for homes is reach: HB 2186 "
             "amends Title 53, whose 'Municipality' includes every city, so it reaches Philadelphia and Pittsburgh; "
             "SB 1346 amends the Municipalities Planning Code, whose 'Municipality' (section 107) covers cities of "
