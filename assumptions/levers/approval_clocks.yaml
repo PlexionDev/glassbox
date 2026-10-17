@@ -233,6 +233,45 @@ parameters:
     evidence: judgment
     last_reviewed: 2026-10-17
 
+  - id: ac_ks_by_right_excluded_share
+    label: "Share of new 1-unit homes in Kansas that the by-right definition's exclusions A-E remove from the deemed approval (KS variant, New Sec. 1(b)(2))"
+    value: 0.6
+    distribution: { type: uniform, min: 0.3, max: 0.9 }
+    units: share
+    source: Judgment
+    citation: judgment
+    rationale: >-
+      WIDE JUDGMENT (E-084, D-121); no data count homes against the exclusions. Exclusion (A), a federal or state discharge permit or a
+      stormwater drainage study, is the large one: construction stormwater permits cover sites disturbing an acre or
+      more, or part of a larger common plan, which takes in most homes in new subdivisions, and cities often require a
+      drainage study for a subdivision. The register does not settle whether a lot covered by its developer's permit
+      "requires" one; the narrower reading (it does) is taken, so the deemed approval reaches mainly homes on existing,
+      scattered or infill lots. (B) townhouse projects of 13 or more attached units, (C) unfinished public
+      infrastructure not agreed as a condition, (D) added impervious surface that harms drainage into a flood hazard
+      area and (E) National Register districts or other historic review each remove a few percent more. Minimum 0.3
+      (the wider reading of A, with B-E); maximum 0.9 (the narrower reading of A for almost every subdivision home).
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: ac_ks_deemed_permit_stage_share
+    label: "Share of building-permit-stage review that Kansas's deemed approval reaches (KS variant; which approval stage the clock covers)"
+    value: 0.5
+    distribution: { type: uniform, min: 0.0, max: 1.0 }
+    units: share
+    source: Judgment
+    citation: judgment
+    rationale: >-
+      WIDE JUDGMENT (E-084, D-121), the full range. New Sec. 1(c)(2) deems approved an application that meets "the zoning code and
+      land use regulations", decided by the "permitting or regulatory authority", and (c)(1) frees by-right projects
+      from planning commissions and zoning boards: a land-use (zoning, site, plat) approval. But (f) speaks of a
+      "denied permit application" and lets a court direct that "the permit" be granted, which points to permits too.
+      The act does not say which. 1 = the clock binds on the building permit (the stage the model's durations
+      measure); 0 = it binds only on land-use approval, which the model does not shorten (no credit, as for every
+      encoded clock). Plat applications (60 or 90 days; a plat is never deemed approved unless it complies) are a
+      subdivision stage and get no credit either.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
   - id: ac_ga_site_permit_share
     label: "Share of new 1-unit homes whose project needs its own land-disturbance permit (GA variant)"
     value: 0.55
