@@ -245,7 +245,7 @@ def t2() -> None:
     days = (e - s).days
     q = days / 91.3125
     primary = scale(inc15, share_2015 * f_land)
-    per_dq = lambda x, qq: scale(x, 1 / T2_DISTRICTS / qq, 2)
+    per_dq = lambda x, qq: scale(x, 1 / T2_DISTRICTS / qq, 4)
     body = {
         "headline": f"Glassbox TOD increment on the 2013-treated land, 2013-09-11 to 2015-09-24: median {primary['p50']:.0f} units "
                     f"(80% range {primary['p10']:.0f}-{primary['p90']:.0f}); {per_dq(primary, q)['p50']:.2f} units per planning district per quarter",
