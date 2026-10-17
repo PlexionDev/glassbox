@@ -277,3 +277,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-17 | Claude Code / Claude Opus 5.5 | D-100 Austin HOME scored once (directional 2024–2025), proper scores, effect estimation for Austin (D-102 donor filter; gate inconclusive), calibration card row (tuning), D-100 entry | Quick code review before commit; rules gate; make test |
 | 2026-10-17 | Claude Code / Claude Opus 5.5 | Merged stageD/austin (D-100); effect_estimation gains the Austin runner; calibration card holds six cases; scorecard regenerated | Branch reviewed three times; tests green |
 | 2026-10-17 | Claude Code / Claude Opus 5.5 | D-099 amendment: Portland year-one report exposure disclosed (raised by the Austin case) | From the Austin helper's report |
+| 2026-10-17 | Claude Code / Claude Opus 5.5 | E-076 pre-registered (W2 city permit-level truth: informational re-scores, scoring and calibration wiring) | Rules gate before commit |
