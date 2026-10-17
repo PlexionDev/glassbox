@@ -1,0 +1,70 @@
+{
+ "id": "nh_adu_2017",
+ "label": "tuning",
+ "label_reason": "TUNING case, directional, high exposure. New Hampshire town ADU permits for 2020–2022 (Goffstown, Londonderry, Pelham, Swanzey, Bow, Enfield; 14 town-years) set the production ADU transfer factor and its range (E-017–E-022, D-051, D-065), were used in the adoption rule of the ADU county noise (E-065, D-089) and in the low-tail check (E-060), and shaped the value-term method (E-017, E-018). The scored towns (Londonderry, Pelham) are two of those towns. D-052 already models this law as current law. The scored years 2018–2019 were not used in any fit, sweep or check (cli/adu-transfer.ts and cli/adu-low-tail.ts read 2020–2022 only), but they sit in the same outcome files, which the people who compiled them (2026-10-15) saw.",
+ "disclosure": "EXPOSURE (high): the people who set this case know New Hampshire's 2020–2022 out-of-state ratios (not urban 1.14, urban 0.45, validation/adu_transfer.json), the production transfer factor 0.25 / 0.65 / 1.2 fitted on them, and E-060/E-065's New Hampshire coverage; the helper who wrote this case read those aggregates, and the list of towns and years in the outcome files (town names, years and measure only, no counts), before choosing the scored towns and years. The 2016–2019 counts in those files were compiled by a research agent on 2026-10-15 and have not been read by any fit or by this helper. The transfer factor is replaced by a pre-2017 judgment; every other value the as-of run uses unchanged is listed in the prereg's fits_used_as_is. GENERAL KNOWLEDGE: the people setting the overlay may know published commentary on New Hampshire ADU uptake after 2017 (none of it consulted for this case).",
+ "headline_score": "log error ln((actual+1)/(median+1)) and inside the 80% range are both reported; the score is IN-SAMPLE, DIRECTIONAL ONLY: two towns, two years, a small count, in towns whose later years tuned the factor this run replaces.",
+ "reform": "New Hampshire 2016 SB 146 (Laws of 2016, chapter 6; RSA 674:71–73): every municipality that zones must allow one accessory dwelling unit with each single-family home in every district that permits single-family homes — by right, or by conditional use permit or special exception at the town's choice; attached units required, detached units optional for the town; towns may require owner occupancy, may set a size cap no lower than 750 sq ft, and keep parking and other standards",
+ "reform_date": "2017-06-01",
+ "reform_record": "RSA 674:71, 674:72, 674:73 source notes: '2016, 6:2, eff. June 1, 2017' (gc.nh.gov/rsa/html/LXIV/674/674-71.htm, 674-73.htm, read 2026-10-17); signed by the Governor 2016-03-16 (LegiScan bill status, NH SB146 2015 session carried into 2016); the 2016 text's provisions as summarised above (LegiScan bill text; the current RSA text reflects HB 577, 2025, and is not used for the 2016 provisions).",
+ "as_of_date": "2016-12-31",
+ "as_of_reason": "After the law was signed (2016-03-16) and before it took effect (2017-06-01): the law text is known, no permit under it exists. The same data vintages as the California 2017 case (ACS 2011–2015, released 2016-12-08; BPS county permits to 2015). A cutoff before the signing would remove only knowledge of the law itself, which the case needs.",
+ "state": "33",
+ "horizon_start_year": 2017,
+ "scenario_mapping": "adu_benchmark (one detached ADU of at least 600 sq ft per single-family lot, by right, no parking) stands for SB 146, with the pre-2017 analog priors (all ADU types, as in the California case). The as-of run applies no current-law adjustment: D-052's current law took effect 2017-06-01, after the as-of date, and it is the reform being forecast (cli/run.ts, D-101). Known gaps, stated before scoring: SB 146 let towns use conditional use permits or special exceptions, bar detached units, require owner occupancy and parking, so the benchmark is more permissive than the law (the model should run HIGH on this account; the pre-2017 transfer judgment's range is widened downward for it); towns that already allowed accessory apartments before 2017 had a pre-existing flow, which the model's ramp from zero understates in ramp years 2–3 (the model should run LOW on this account); the law took effect mid-2017, so model ramp year 1 (2017) is a full year and 2018–2019 are ramp years 2–3, about half a year ahead of the law (HIGH).",
+ "forecast": {
+  "geography": "county_weights",
+  "measure": "adu_gross",
+  "scenario": "adu_benchmark",
+  "years": [
+   2018,
+   2019
+  ],
+  "weights": {
+   "33015": 0.073288,
+   "33011": 0.040103
+  }
+ },
+ "report_also": [
+  {
+   "geography": "state",
+   "measure": "adu_gross",
+   "scenario": "adu_benchmark",
+   "years": [
+    2018,
+    2019
+   ]
+  },
+  {
+   "geography": "state",
+   "measure": "adu_gross_before_absorption",
+   "scenario": "adu_benchmark",
+   "years": [
+    2018,
+    2019
+   ]
+  },
+  {
+   "geography": "state",
+   "measure": "baseline",
+   "years": [
+    2018,
+    2019
+   ]
+  }
+ ],
+ "scoring_rule": "IN-SAMPLE, DIRECTIONAL ONLY (tuning case, high exposure; see label_reason and disclosure). No statewide count of ADU permits exists for 2017–2019 (D-052: the Office of Planning and Development's housing-supply estimates do not separate ADUs; no New Hampshire Housing Finance Authority statewide ADU count for those years was found or used), so the case is scored on town annual reports. Scored quantity: ADU (accessory dwelling unit / accessory apartment) building permits issued in 2018 and 2019 in Londonderry (Rockingham County) and Pelham (Hillsborough County), summed over both towns and both years. Why these: the only towns in the compiled town-report files with permits-issued counts for both 2018 and 2019 (chosen from the files' list of towns, years and measures, without reading any count); Swanzey has 2019 only and is not scored; 2017 is a part year under the law and is not scored; 2020–2022 were used in tuning (transfer factor E-017–E-022, E-060, E-065) and 2023 on are after the window. Forecast: the model's gross ADUs permitted under the benchmark in 2018 and 2019 (before substitution, after demand absorption, as in the California case) in Rockingham × 0.073288 plus Hillsborough × 0.040103, summed draw by draw — each weight the town's share of its county's single-family detached homes (ACS 2011–2015 B25024; town_weights.py). Report: inside the pre-registered 80% range (yes/no) and log error ln((actual+1)/(median+1)), both directional; plus the D-083 proper scores (interval score, pinball loss, PIT, width ratio), informational. No-reform comparator (informational, defined now, read at scoring): the same two towns' permits issued in 2016 (the year before the law, same files) × 2 years, scored as a zero-width 80% range; Londonderry and Pelham both have a 2016 permits-issued row in the file list. Known before scoring: (1) the town forecast carries each county's uptake noise (E-065) but no extra town-level variation, and the counts are small, so the 80% range is too narrow for two towns (count noise alone is about ±√n); (2) the benchmark is more permissive than SB 146 (conditional use or special exception allowed, detached optional, owner occupancy and parking allowed), so the model should run high; (3) towns with pre-2017 accessory-apartment ordinances had an existing flow the ramp from zero understates, so the model should run low; (4) the law took effect mid-2017 while the model's ramp year 1 is all of 2017; (5) town reports count every ADU type (mostly attached accessory apartments), the model's priors are all-type rates (as in the California case), and no detached-only outcome exists (D-076: all-types comparison stated before pre-registration). Effect estimation (D-084): not feasible — the law is statewide (no untreated New Hampshire towns), no comparison town series of ADU permits for 2014–2019 exists in the data, and BPS permits do not separate ADUs; the score is forecast-vs-outcome only. Outcome vintage: the compiled CSV's sha256 is recorded with the score.",
+ "outcome": {
+  "loader": "pipeline.retrocast_outcomes:nh_adu_town_permits",
+  "years": [
+   2018,
+   2019
+  ],
+  "towns": [
+   "Londonderry",
+   "Pelham"
+  ],
+  "measure": "permits_issued",
+  "source": "New Hampshire town annual reports (ADU / accessory apartment building permits issued), compiled 2026-10-15 into nh_towns_se.csv in the folder named by GLASSBOX_ADU_TRANSFER_DIR (not committed while their terms are confirmed; sha256 recorded with the score)"
+ }
+}

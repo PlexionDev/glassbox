@@ -2,6 +2,7 @@
 
 What:   ca_adu_permits — California ADU permits reported to HCD (Annual Progress Reports, Table A2, ADU unit category,
         permits issued in the report year), summed over every county for the case's outcome years.
+        nh_adu_town_permits — New Hampshire town annual reports, ADU permits issued in the case's towns (D-101).
 Why:    `python -m pipeline.retrocast score <case>` compares this with the pre-registered forecast, once.
 """
 
@@ -35,6 +36,42 @@ def ca_adu_permits(case: dict) -> dict:
     path = ROOT / "data/processed/ca_adu_county_year.parquet"
     return {"value": int(df["adu_permits"].sum()), "counties_reporting_by_year": dict(sorted(reporting.items())), "of_counties": 58,
             "table_sha256": sha256_of(path)}
+
+
+def nh_adu_town_permits(case: dict) -> dict:
+    """ADU permits issued in the case's New Hampshire towns over the outcome years, summed over towns (D-101), from the
+    town-report file compiled for the ADU transfer test (folder GLASSBOX_ADU_TRANSFER_DIR, not committed while its terms
+    are confirmed). Also the same towns' permits in the year before the law (the pre-registered no-reform comparator).
+    Every town-year must be present (no imputation); only totals over towns are returned, never a town's own count."""
+    _gate(case)
+    import csv
+    import os
+    folder = os.environ.get("GLASSBOX_ADU_TRANSFER_DIR", "")
+    path = Path(folder) / "nh_towns_se.csv"
+    if not folder or not path.exists():
+        raise SystemExit("set GLASSBOX_ADU_TRANSFER_DIR to the folder holding nh_towns_se.csv")
+    o = case["outcome"]
+    y0, y1 = o["years"]
+    towns, measure = set(o["towns"]), o["measure"]
+    comp_year = int(case["reform_date"][:4]) - 1
+    want = {(t, y) for t in towns for y in [*range(y0, y1 + 1), comp_year]}
+    got: dict[tuple[str, int], int] = {}
+    with path.open(newline="") as f:
+        for r in csv.DictReader(f):
+            k = (r["town"], int(r["year"]))
+            if r["state"] == "NH" and r["measure"] == measure and k in want:
+                if k in got:
+                    raise SystemExit(f"{case['id']}: two {measure} rows for {k}")
+                got[k] = int(r["adu_count"])
+    missing = sorted(want - set(got))
+    if missing:
+        raise SystemExit(f"{case['id']}: town-years missing from {path.name}: {missing}")
+    by_year = {y: sum(got[(t, y)] for t in towns) for y in range(y0, y1 + 1)}
+    pre = sum(got[(t, comp_year)] for t in towns)
+    return {"value": sum(by_year.values()), "by_year_over_towns": by_year, "towns": sorted(towns), "measure": measure,
+            "no_reform_comparator": {"what": f"the same towns' {measure} in {comp_year} (before the law) × {y1 - y0 + 1} years",
+                                     "value": pre * (y1 - y0 + 1)},
+            "file": path.name, "file_sha256": sha256_of(path)}
 
 
 # Sealing exceptions (D-078, Paul): cases whose outcome may be read from region files that also hold a sealed place's

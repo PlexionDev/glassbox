@@ -126,6 +126,9 @@ const { values } = parseArgs({ options: {
   // Retrocast scoring years (D-072), e.g. "2018-2019": state totals over those years, summed draw by draw, for the
   // baseline and each scenario (net increments), plus gross ADUs permitted (before substitution).
   "score-years": { type: "string" },
+  // Retrocasts scored on towns (D-101): "<county FIPS>=<weight>,…", each weight the towns' share of that county's
+  // single-family detached homes; adds the weighted gross ADUs over the scoring years (needs --score-years).
+  "score-weights": { type: "string" },
   // Overlay file name inside --refit (default overlay.yaml); retrocasts use a second one for a diagnostic run.
   overlay: { type: "string", default: "overlay.yaml" },
   // Bill overlays (bills/, D-093). Municipalities a reform excludes, as <7-digit place>:<5-digit county>, comma-separated
@@ -151,8 +154,8 @@ if (!["auto", "compute", "cache-only", "skip"].includes(SENS_MODE)) throw new Er
 const COST_YEARS = 5; // recent years of permit valuations used for cost scalers
 const DATA = values["data-dir"]!;
 /** State ADU laws already in force, by state FIPS → their parameters in scenarios.yaml (D-052). */
-const ADU_CURRENT_LAW: Record<string, { label: string; ownerOccupancyShare: string; parkingShare: string }> = {
-  "33": { label: "New Hampshire RSA 674:71–73 (2016 law as amended by HB 577, 2025)", ownerOccupancyShare: "nh_adu_owner_occupancy_share", parkingShare: "nh_adu_parking_required_share" },
+const ADU_CURRENT_LAW: Record<string, { label: string; ownerOccupancyShare: string; parkingShare: string; inForceFrom: string }> = {
+  "33": { label: "New Hampshire RSA 674:71–73 (2016 law as amended by HB 577, 2025)", ownerOccupancyShare: "nh_adu_owner_occupancy_share", parkingShare: "nh_adu_parking_required_share", inForceFrom: "2017-06-01" },
 };
 // As-of mode (D-072): the folder's manifest must match the date asked for, and an as-of folder is never read by accident.
 const ASOF_MANIFEST = `${DATA}/asof_manifest.json`;
@@ -163,6 +166,14 @@ if (asOf && asOf.as_of_date !== values["as-of"]) throw new Error(`--as-of ${valu
 if (!asOf && existsSync(ASOF_MANIFEST)) throw new Error(`${DATA} is an as-of build (${ASOF_MANIFEST}); pass --as-of`);
 if (asOf && !values.refit) throw new Error("--as-of needs --refit <folder>: production fits (range errors, uptake levels) use data after the cutoff");
 if (!!values.place !== !!values["place-county"]) throw new Error("--place and --place-county go together");
+// D-101: an as-of run dated before a state's ADU law took effect runs without it (the law is the reform being forecast).
+const aduLawInForce = (st: string) => !!ADU_CURRENT_LAW[st] && !(asOf && asOf.as_of_date < ADU_CURRENT_LAW[st]!.inForceFrom);
+const SCORE_WEIGHTS = values["score-weights"] ? new Map(values["score-weights"].split(",").map((kv) => {
+  const [g, w] = kv.split("=");
+  if (!/^\d{5}$/.test(g ?? "") || !(Number(w) > 0 && Number(w) <= 1)) throw new Error(`--score-weights ${kv}: use <5-digit county FIPS>=<weight in (0, 1]>`);
+  return [g!, Number(w)] as [string, number];
+})) : undefined;
+if (SCORE_WEIGHTS && !values["score-years"]) throw new Error("--score-weights needs --score-years");
 if (values["exclude-places"] && values.place) throw new Error("--exclude-places applies to state runs, not --place city runs");
 if (values["exclude-places"] && values["as-of"]) throw new Error("--exclude-places is not supported with --as-of (its place counts are today's ACS release)");
 if (!["required", "market"].includes(values["middle-parking"]!)) throw new Error(`--middle-parking ${values["middle-parking"]}: use required or market`);
@@ -668,7 +679,7 @@ async function main(): Promise<void> {
   const todAnchor: { medianGrossRent: number; costScaler: number; insurancePerHome?: Float64Array } = { medianGrossRent: todAnchorAcs.median_gross_rent_usd, costScaler: todAnchorValuation1 / refValuation1 };
   // State ADU laws already in force (D-052): the ADU scenario then reports only the benchmark's increment.
   const aduLaw = (p: Draws): AduCurrentLaw | undefined => {
-    const law = ADU_CURRENT_LAW[stateFips];
+    const law = aduLawInForce(stateFips) ? ADU_CURRENT_LAW[stateFips] : undefined;
     return law && { label: law.label, ownerOccupancyShare: get(p, law.ownerOccupancyShare), ownerRuleBlocks: get(p, "adu_owner_rule_blocks_share"), parkingShare: get(p, law.parkingShare), parkingSpaceCost: get(p, "adu_surface_parking_cost") };
   };
   // Hazard construction costs and insurance (D-055), recomputed for each set of draws so the sensitivity panel sees them.
@@ -732,7 +743,7 @@ async function main(): Promise<void> {
   const calibrationCreditFor = (D: number) => stressCredit && D === draws
     ? { riskPremium: get(unpinned, "risk_premium_small_builder"), constructionSpread: get(unpinned, "construction_rate_spread") } : undefined;
   const scenarios = (p: Draws, D: number, baseCY: Float64Array[][]) => ({
-    adu: () => (ensureHazards(p, D, "adu"), runAduBenchmark({ counties: contexts, reference: aduRef, treasury10y: treasuryForProjects, years, draws: D, params: p, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(p), calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS, calibrationCredit: calibrationCreditFor(D), priorRate: usePrior ? { urban: get(p, priorIds.urban), "not urban": get(p, priorIds["not urban"]) } : undefined, calibrationShare: detachedShareFor(p), seed })),
+    adu: () => (ensureHazards(p, D, "adu"), runAduBenchmark({ counties: contexts, reference: aduRef, treasury10y: treasuryForProjects, years, draws: D, params: p, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(p), calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS, calibrationCredit: calibrationCreditFor(D), priorRate: usePrior ? { urban: get(p, priorIds.urban), "not urban": get(p, priorIds["not urban"]) } : undefined, calibrationShare: detachedShareFor(p), seed, ...(SCORE_WEIGHTS ? { countyWeights: SCORE_WEIGHTS } : {}) })),
     middle: () => (ensureHazards(p, D, "middle"), runMissingMiddleBenchmark({ counties: contexts, reference: mmRef, treasury10y: treasuryForProjects, years, draws: D, params: p, minUnits: v(bench, "middle_min_units"), maxUnits: v(bench, "middle_max_units"), rateShift: shift0 / 100, costFactor: costFactorMid, premiumShift, ...(MARKET_PARKING ? { marketParking: true } : {}) })),
     parking: () => (ensureHazards(p, D, "own"), runParkingBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p })),
     tod: (homes = todHomes, market = true) => (ensureHazards(p, D, "midrise"), runTodBenchmark({ counties: contexts, stationAreaHomes: homes, years, draws: D, params: p, anchor: market ? todAnchor : undefined, treasury10y, rateShift: shift0 / 100, costFactor: costFactorMid, premiumShift })),
@@ -905,10 +916,12 @@ async function main(): Promise<void> {
     const inc = (r: ScenarioResult) => roundRange(range(sum(r.stateYearDraws!)));
     scoreYearsOut = {
       years: [s0, s1],
-      note: `State totals over the scoring years, summed draw by draw. Scenario figures are increments over the baseline, net of substitution. adu_permits_gross: every ADU the benchmark adds, before substitution and after demand absorption${ADU_CURRENT_LAW[stateFips] ? " (excluding ADUs the state's current law produces alone, so not comparable with total ADU permit counts)" : ", comparable with ADU permit counts"}; adu_permits_gross_before_absorption: the same before demand absorption (report only). The baseline's range is calibrated to five-year errors, not to totals over these years.`,
+      note: `State totals over the scoring years, summed draw by draw. Scenario figures are increments over the baseline, net of substitution. adu_permits_gross: every ADU the benchmark adds, before substitution and after demand absorption${aduLawInForce(stateFips) ? " (excluding ADUs the state's current law produces alone, so not comparable with total ADU permit counts)" : ", comparable with ADU permit counts"}; adu_permits_gross_before_absorption: the same before demand absorption (report only). The baseline's range is calibrated to five-year errors, not to totals over these years.`,
       baseline: roundRange(range(sum(baseYear))),
       scenarios: {
-        adu_benchmark: { increment_net: inc(adu), adu_permits_gross: roundRange(range(sum(adu.grossStateYearDraws))), adu_permits_gross_before_absorption: roundRange(range(sum(adu.grossBeforeAbsorptionStateYearDraws))) },
+        adu_benchmark: { increment_net: inc(adu), adu_permits_gross: roundRange(range(sum(adu.grossStateYearDraws))), adu_permits_gross_before_absorption: roundRange(range(sum(adu.grossBeforeAbsorptionStateYearDraws))),
+          // D-101: towns as weighted shares of their counties' gross, summed draw by draw (only with --score-weights).
+          ...(adu.grossWeightedYearDraws ? { adu_permits_gross_weighted: { ...roundRange(range(sum(adu.grossWeightedYearDraws))), weights: Object.fromEntries(SCORE_WEIGHTS!) } } : {}) },
         // All-type comparator (D-076, E-054): the detached benchmark plus the other-types variant, gross, summed draw by
         // draw; only when the variant runs (as of a past date, only if the case's overlay sets the type shares).
         ...(aduTypes.length ? { adu_all_types: { increment_net: roundRange(range(sum(years.map((_, h) => Float64Array.from({ length: draws }, (_, d) => adu.stateYearDraws![h]![d]! + aduTypes.reduce((t, r) => t + r.stateYearDraws![h]![d]!, 0)))))),
@@ -1190,7 +1203,7 @@ async function main(): Promise<void> {
   // Non-default draw counts change the numbers, so they are part of the command and the run ID.
   const drawFlags = (values.draws ? ` --draws ${draws}` : "") + (values["sensitivity-draws"] ? ` --sensitivity-draws ${SENSITIVITY_DRAWS}` : "") + pins.map(([id, x]) => ` --set ${id}=${x}`).join("") + (values["demand-shock"] ? ` --demand-shock ${values["demand-shock"]}` : "") + (values["credit-shock"] ? ` --credit-shock ${values["credit-shock"]}` : "")
     + (asOf ? ` --as-of ${asOf.as_of_date} --data-dir ${relative(process.cwd(), resolve(DATA))} --refit ${relative(process.cwd(), resolve(REFIT!))}` : REFIT ? ` --refit ${relative(process.cwd(), resolve(REFIT))}` : "") + (values.place ? ` --place ${values.place} --place-county ${values["place-county"]}` : "")
-    + (values["place-structure"] ? ` --place-structure ${values["place-structure"]}` : "") + (values["place-components"] !== "missing_middle,parking" ? ` --place-components ${values["place-components"]}` : "") + (values["score-years"] ? ` --score-years ${values["score-years"]}` : "") + (values.overlay !== "overlay.yaml" ? ` --overlay ${values.overlay}` : "")
+    + (values["place-structure"] ? ` --place-structure ${values["place-structure"]}` : "") + (values["place-components"] !== "missing_middle,parking" ? ` --place-components ${values["place-components"]}` : "") + (values["score-years"] ? ` --score-years ${values["score-years"]}` : "") + (values["score-weights"] ? ` --score-weights ${values["score-weights"]}` : "") + (values.overlay !== "overlay.yaml" ? ` --overlay ${values.overlay}` : "")
     + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "");
   runId.update(drawFlags);
   const command = asOf
@@ -1228,7 +1241,8 @@ async function main(): Promise<void> {
         "validation/zoning_siblings.json and zoning_validation.json: today's zoning layers",
         "today's dollar costs (e.g. adu_all_in_cost_per_sqft_ca, builder cost floor) against the as-of release's rents and values; ratio calibrations cancel part of this",
         "ins_premium_growth_since_2022 and 2022 insurance premiums",
-        ...(ADU_CURRENT_LAW[stateFips] ? [`state ADU law in force today (${ADU_CURRENT_LAW[stateFips]!.label}), not the law on the as-of date`] : []),
+        ...(aduLawInForce(stateFips) ? [`state ADU law in force today (${ADU_CURRENT_LAW[stateFips]!.label}), not the law on the as-of date`] : []),
+        ...(ADU_CURRENT_LAW[stateFips] && !aduLawInForce(stateFips) ? [`state ADU law (${ADU_CURRENT_LAW[stateFips]!.label}) not applied: it took effect ${ADU_CURRENT_LAW[stateFips]!.inForceFrom}, after the as-of date (D-101)`] : []),
       ] } } : {}),
     ...(placeOut ? { place: placeOut } : {}),
     ...(scoreYearsOut ? { score_years: scoreYearsOut } : {}),

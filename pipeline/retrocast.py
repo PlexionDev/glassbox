@@ -555,8 +555,19 @@ def _case_sha(case_id: str) -> str:
 
 def extract(run: dict, forecast: dict) -> dict:
     """The pre-registered quantity from a run: geography state|place, measure baseline|increment|with_reform|adu_gross;
-    with `years` [y0, y1], the state total over those years (run with --score-years)."""
+    with `years` [y0, y1], the state total over those years (run with --score-years); geography county_weights
+    (D-101): gross ADUs over those years in towns, as weighted shares of their counties (run with --score-weights)."""
     geo, measure, scen = forecast["geography"], forecast["measure"], forecast.get("scenario")
+    if geo == "county_weights" or forecast.get("weights"):  # D-101: towns as weighted shares of their counties
+        sy = run.get("score_years")
+        w = (sy or {}).get("scenarios", {}).get("adu_benchmark", {}).get("adu_permits_gross_weighted")
+        if geo != "county_weights" or measure != "adu_gross" or scen != "adu_benchmark" or not forecast.get("weights"):
+            raise SystemExit("county_weights: geography county_weights, measure adu_gross, scenario adu_benchmark and weights go together")
+        if not sy or sy["years"] != forecast["years"] or not w:
+            raise SystemExit("county_weights: the run must use --score-years and --score-weights for the forecast")
+        if {k: float(v) for k, v in w["weights"].items()} != {k: float(v) for k, v in forecast["weights"].items()}:
+            raise SystemExit(f"county_weights: run weights {w['weights']} differ from the case's {forecast['weights']}")
+        return {k: w[k] for k in ("p10", "p50", "p90")}
     if forecast.get("years"):
         sy = run.get("score_years")
         if geo != "state" or not sy or sy["years"] != forecast["years"]:
@@ -633,6 +644,8 @@ def prereg(case_id: str) -> None:
         cmd += ["--set", f"{k}={val}"]
     if case["forecast"].get("years"):
         cmd += ["--score-years", "-".join(map(str, case["forecast"]["years"]))]
+    if case["forecast"].get("weights"):  # D-101: town cases (county FIPS → the towns' share of its single-family homes)
+        cmd += ["--score-weights", ",".join(f"{g}={w}" for g, w in sorted(case["forecast"]["weights"].items()))]
 
     def run_model(extra: list[str], out: Path) -> dict:
         out.mkdir(parents=True, exist_ok=True)
