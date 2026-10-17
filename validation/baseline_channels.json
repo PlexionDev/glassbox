@@ -1,8 +1,8 @@
 {
  "description": "Baseline credit and demand channel (E-044): how county permits respond to jobs, labour force and lending standards.",
- "train_rows": 28141,
+ "train_rows": 28139,
  "train_counties": 2013,
- "test_rows_2020_2024": 10060,
+ "test_rows_2020_2024": 10031,
  "coefficients": {
   "intercept": {
    "estimate": -0.0153,
@@ -46,16 +46,16 @@
     "mae_channel": 0.3406
    },
    "2018-2019": {
-    "mae_no_channel": 0.3048,
-    "mae_channel": 0.3017
+    "mae_no_channel": 0.3049,
+    "mae_channel": 0.3019
    }
   }
  },
  "final_2020_2024": {
-  "mean_abs_improvement": -0.0261,
+  "mean_abs_improvement": -0.0259,
   "se_state_clustered": 0.0022,
-  "mae_no_channel": 0.3257,
-  "mae_channel": 0.3533
+  "mae_no_channel": 0.3259,
+  "mae_channel": 0.3534
  },
  "implied_log_change_two_years_recession": -0.352,
  "implied_change_pct": -0.296
