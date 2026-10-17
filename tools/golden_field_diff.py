@@ -30,14 +30,14 @@ E088_NEW = [
 E090_CHANGED = [
     "value_gap.net_homes_five_year.manufactured_homes_placed_not_in_permit_counts.*",
     "value_gap.net_homes_five_year.total_with_manufactured_homes_placed.*",
-    "value_gap.net_homes_five_year.manufactured_lever_increment.*",
     "value_gap.counties[*].manufactured_homes_placed_five_year_not_in_permit_counts.*",
 ]
 E090_NEW = ["value_gap.net_homes_five_year.manufactured_homes_placed_not_in_permit_counts.*"]
 
 
 def _pats(globs: list[str]) -> list[re.Pattern]:
-    return [re.compile(re.escape(g).replace(r"\*", ".*") + r"\Z") for g in globs]  # '*' is the only wildcard
+    # '[*]' matches one literal '[*]' (paths are normalised to it); any other '*' is the only wildcard.
+    return [re.compile(re.escape(g).replace(r"\[\*\]", "\0").replace(r"\*", ".*").replace("\0", r"\[\*\]") + r"\Z") for g in globs]
 
 
 def _matches(k: str, pats: list[re.Pattern]) -> bool:

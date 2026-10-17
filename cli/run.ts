@@ -1806,7 +1806,7 @@ async function main(): Promise<void> {
   for (const t of TABLES) if (!missingHazardTables.includes(t) && (!asOf || existsSync(`${DATA}/${t}.parquet`))) runId.update(readFileSync(`${DATA}/${t}.parquet`));
   if (asOf) for (const t of ASOF_TABLES) if (existsSync(`${DATA}/${t}.parquet`)) runId.update(`${t}:`).update(readFileSync(`${DATA}/${t}.parquet`));
   if (existsSync(RANGE_ERRORS_PATH)) runId.update(readFileSync(RANGE_ERRORS_PATH)); // shapes the baseline ranges (E-036)
-  if (placeBase) runId.update(readFileSync(MH_PLACEMENTS)); // the placements line (E-088) and the chassis base (E-090)
+  if (PLACEMENTS_ON || MHL === "road301") runId.update(readFileSync(MH_PLACEMENTS)); // the placements line (E-088) and the chassis base (E-090)
   if (REFIT && existsSync(`${REFIT}/place_2_4_range_errors.json`)) runId.update(readFileSync(`${REFIT}/place_2_4_range_errors.json`));
   if (REFIT && values["place-structure"] === "1" && existsSync(`${REFIT}/place_1_range_errors.json`)) runId.update(readFileSync(`${REFIT}/place_1_range_errors.json`));
   const id = runId.digest("hex").slice(0, 12);
@@ -1931,7 +1931,7 @@ async function main(): Promise<void> {
         : stateFips === "51" && mfd.variant === "va_hb655" ? "Virginia's own law (effective 2026-07-01, after the baseline history); its agricultural districts were already covered (15.2-2290(A), 1990) but the rural barred share is not adjusted for that"
         : "a what-if run: the variant's terms are applied to this state; Virginia, Idaho and Utah law is not this state's law",
       ...(mfd.terms.channel === "modular" ? {} : { state_shipments_per_year_2021_2025: mfd.shipMean, shipments_source: `${mfd.ship.url} (Census MHS; retrieved ${mfd.ship.retrieved})`,
-        ...(mfd.terms.channel === "chassis" ? { chassis_base: "E-090: the placements line's per-year draws (shipments × the region's placements ÷ shipments × the state-split error; same draws as the line), not shipments",
+        ...(mfd.terms.channel === "chassis" ? { chassis_base: "E-090: the placements line's per-year draws (shipments × the region's placements ÷ shipments × the state-split error; same draws as the line), not shipments; five_year_share_of_shipments keeps shipments as its denominator on purpose (comparable with E-087 to E-089)",
           chassis_base_placements_per_year: roundRange(range(mfd.chassisBase)) } : {}),
         ...(mfd.shipMean > 0 ? { five_year_share_of_shipments: roundTo3({ p10: mfd.state.total.p10 / (5 * mfd.shipMean), p50: mfd.state.total.p50 / (5 * mfd.shipMean), p90: mfd.state.total.p90 / (5 * mfd.shipMean) }) } : {}) }),
       by_county: contexts.map((c, i) => ({ geoid: c.geoid, name: c.name, density_class: c.densityClass, ratio: roundTo3(mfd.ratio[i]!), pencil_uplift: roundTo3(mfd.uplift[i]!),

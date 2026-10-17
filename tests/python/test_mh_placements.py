@@ -180,6 +180,9 @@ def test_permit_fields_byte_identical_with_and_without_placements_line(tmp_path,
         inc = nh_w["manufactured_lever_increment"]
         assert inc["variant"] == "road301" and inc["five_year"] == w["manufactured_housing_scenario"]["increment_vs_baseline"]["five_year_total"]
         assert json.dumps(w["manufactured_housing_scenario"]) == json.dumps(wo["manufactured_housing_scenario"])
+        # E-090: the chassis base is the line's draws per year (five-year line ÷ 5, quantile by quantile).
+        base, line = w["manufactured_housing_scenario"]["chassis_base_placements_per_year"], nh_w["manufactured_homes_placed_not_in_permit_counts"]["five_year"]
+        assert all(abs(base[q] - line[q] / 5) <= 1 for q in ("p10", "p50", "p90"))
     volatile = ("Glassbox run", "Reproduce run", "Full result")  # run ID and output path differ by construction
     keep = lambda t: [l for l in t.splitlines() if l not in extra_lines and not any(v in l for v in volatile)]  # noqa: E731
     assert keep(texts["with"]) == keep(texts["without"])
@@ -250,3 +253,6 @@ def test_golden_field_diff_allows_only_listed_changes_e090():
     d = g.diff(before, bad, g.E090_NEW, g.E090_CHANGED)
     assert d["changed"] == ["value_gap.net_homes_five_year.new_permitted.p50"]
     assert g.diff(before, ok, g.E088_NEW)["changed"]  # without the E-090 list every move is flagged
+    # '[*]' is one index, not a wildcard across path segments.
+    assert not g._matches("value_gap.counties[*].x.y[*].manufactured_homes_placed_five_year_not_in_permit_counts.p50", g._pats(g.E090_CHANGED))
+    assert g._matches("value_gap.counties[3].manufactured_homes_placed_five_year_not_in_permit_counts.p50", g._pats(g.E090_CHANGED))
