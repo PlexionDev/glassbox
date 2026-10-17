@@ -1,0 +1,67 @@
+{
+ "test_id": "s8_ucsd_adu",
+ "decision": "D-115",
+ "spec_decision": "D-112",
+ "spec_sha256": "053f7cb917d72d91c396f89d78da469806ead2f569e9d2c1474638b110e87e13",
+ "label": "tuning",
+ "written_at": "2026-10-17T17:19:59+00:00",
+ "code_commit": "205d00afcbd2324c1d758a5e4e4521f03a89ded6",
+ "pinned_model_commit": "39a9551",
+ "run_ids": [],
+ "inputs_sha256": null,
+ "blindness": "Written by the model agent (D-115) before any sealed estimate was opened; the sealed file, docs/LITERATURE-BENCHMARKS.md, docs/EVIDENCE-BASE.md, validation/evidence/ and the paper were not read.",
+ "headline": "Frozen California 2017 side: ADU benchmark increment 2018-2019 median 11,682 (statewide); files match the spec's SHA-256",
+ "frozen_files": {
+  "validation/retrocasts/ca_adu_2017/prereg.json": {
+   "expected": "89254092c93cc355df8fff8237f56bd1780d6cfe0a0ffee76bf8f3efbb3f6df3",
+   "actual": "89254092c93cc355df8fff8237f56bd1780d6cfe0a0ffee76bf8f3efbb3f6df3",
+   "match": true
+  },
+  "validation/retrocasts/ca_adu_2017/score.json": {
+   "expected": "e69b46505b7a19989bc27c7d80a670d500b46de3c8e14f9dfeae0bb8b5b264be",
+   "actual": "e69b46505b7a19989bc27c7d80a670d500b46de3c8e14f9dfeae0bb8b5b264be",
+   "match": true
+  },
+  "validation/retrocasts/ca_adu_2017/overlay.yaml": {
+   "expected": "451d8918d9889cb58a9a01ced9459efd0d94639d635b06e0b7896674e37c1f5e",
+   "actual": "451d8918d9889cb58a9a01ced9459efd0d94639d635b06e0b7896674e37c1f5e",
+   "match": true
+  },
+  "validation/retrocasts/ca_adu_2017/effect_estimation.json": {
+   "expected": "487b157a281c067f1982a1771c15a11eac5a826b8606a607b7f68d2b836920ba",
+   "actual": "487b157a281c067f1982a1771c15a11eac5a826b8606a607b7f68d2b836920ba",
+   "match": true
+  }
+ },
+ "frozen_commits_resolved": {
+  "prereg": "d669f5d",
+  "score": "ee0ec33"
+ },
+ "run_id": "cd5c9b3c7578",
+ "prereg_code_commit": "e67f293619a1db16cc588c6b12dcfa42599a2452",
+ "extract": {
+  "increment_adu_benchmark_state_2018_2019": {
+   "p10": 6315,
+   "p50": 11682,
+   "p90": 20752
+  },
+  "forecast_80pct_gross_adus_2018_2019_after_absorption": {
+   "p10": 6848,
+   "p50": 12618,
+   "p90": 22442
+  },
+  "adu_gross_before_absorption_adu_benchmark_state_2018_2019": {
+   "p10": 6889,
+   "p50": 12705,
+   "p90": 22590
+  },
+  "percent_effect_if_needed": {
+   "rule": "increment p50 / (gross-before-absorption p50 - increment p50), approximate (medians of different quantities)",
+   "value": 11.4194
+  }
+ },
+ "county_year_increments": {
+  "available_at_freeze": false,
+  "note": "The frozen prereg.json and score.json hold statewide quantities only; no committed file at the freeze holds the run's county-level increments. The spec forbids a new Glassbox run for S8, so none was made: a county- or city-level comparison is 'not comparable' under comparison_rules.geography. (score.json was hashed, not read.)"
+ }
+}
