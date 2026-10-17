@@ -56,6 +56,14 @@ Each item: what is wrong today, the likely objection, severity, the fix, and whe
 
 ---
 
+## W9. The lot-split mechanism runs far high against the Houston literature benchmark — HIGH (found 2026-10-17)
+**Today:** In the blind literature benchmark T5 (docs/LITERATURE-BENCHMARKS.md Part 4; D-115), Glassbox's lot-size scenario gives 2,905 homes on split lots in Houston for 2014–2020 (80% range 1,087–6,620). The published count is 182 townhouse units beyond the Inner Loop for 2007–2020, so Glassbox is about 16 times higher, and every p10 is above that count. The same run fitted Houston's total single-family permits (D-098), so the miss is in the split-lot mechanism, not the total. Differences in method (completions against permits; small-lot homes on vacant land left out of the paper's count) may explain part of the gap, but not a factor of 16.
+**Judge's attack:** "Your lot-size lever overstates what Houston's own reform produced by an order of magnitude."
+**Fix:** after every literature benchmark is scored (no re-tuning before then), a registered experiment on the lot-split share and its ramp, with Houston becoming a tuning case for that mechanism. Until then the lot-size results (lever 2, E-079) carry this miss in their limits.
+**Fixed when:** the split-lot mechanism falls within a documented band of the Houston benchmark, or the remaining gap is explained by a measured difference in method.
+
+Also from the same scoring: T9 (Saiz elasticities) is uninformative by construction. The rank correlation is 0.12 (90% interval −0.05 to 0.28), a FLAG under its rule, because the model's metro responses barely differ; a non-circular check is listed for later.
+
 ## Order of attack
 1. W1 evidence base (it feeds W5 and W6)
 2. W2 detailed truth data
