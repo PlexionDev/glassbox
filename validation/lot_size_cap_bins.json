@@ -1,0 +1,141 @@
+{
+ "description": "Lot-size distribution for the minimum-lot-size cap lever (P1 lever 2; E-079, D-114).\n\nWhat:   For each density class (rural / suburban / urban, D-046), the share of single-family detached lots at least\n        as large as a split threshold (twice a statutory cap: 6,000, 10,000 and 20,000 sq ft), across the truth\n        counties' parcel lot-size bins. Writes validation/lot_size_cap_bins.json (aggregates only).\nWhy:    M1 of the lever: a lot can be split under a cap only if it holds two lots of the cap's size.\nMethod: Counts per acreage bin come from validation/eligible_lots_truth.json (count/statistics queries; no parcel\n        records). Within a bin the share above a threshold is interpolated as if lot areas were spread evenly on a log\n        scale between the bin's edges. Only counties whose acreage covers at least 80% of single-family parcels\n        (the lot-room rule of D-046), ordinary groups (not rowhouse-dominant or dense-core) and the lot-room training\n        split (the locked D-057 test counties are left out) are used. Output per class and threshold: n, p10, p50,\n        p90 across counties; and, per cap, the mean homes a splittable lot holds (floor(area / cap), at most 4, over\n        lots of at least twice the cap).",
+ "source": "validation/eligible_lots_truth.json",
+ "decision": "D-114",
+ "experiment": "E-079",
+ "thresholds_sqft": [
+  6000,
+  10000,
+  20000
+ ],
+ "by_class": {
+  "rural": {
+   "n": 113,
+   "states": [
+    "IN",
+    "MA",
+    "MD",
+    "NY",
+    "OH",
+    "PA",
+    "UT",
+    "WA"
+   ],
+   "ge_6000": {
+    "p10": 0.809,
+    "p50": 0.89,
+    "p90": 0.952
+   },
+   "ge_10000": {
+    "p10": 0.576,
+    "p50": 0.718,
+    "p90": 0.853
+   },
+   "ge_20000": {
+    "p10": 0.391,
+    "p50": 0.526,
+    "p90": 0.675
+   },
+   "homes_per_split_lot_cap_3000": {
+    "p10": 3.38,
+    "p50": 3.59,
+    "p90": 3.79
+   },
+   "homes_per_split_lot_cap_5000": {
+    "p10": 3.47,
+    "p50": 3.58,
+    "p90": 3.69
+   },
+   "homes_per_split_lot_cap_10000": {
+    "p10": 3.3,
+    "p50": 3.47,
+    "p90": 3.63
+   }
+  },
+  "suburban": {
+   "n": 77,
+   "states": [
+    "CT",
+    "IN",
+    "MA",
+    "MD",
+    "NY",
+    "OH",
+    "PA",
+    "UT",
+    "WA"
+   ],
+   "ge_6000": {
+    "p10": 0.765,
+    "p50": 0.859,
+    "p90": 0.934
+   },
+   "ge_10000": {
+    "p10": 0.485,
+    "p50": 0.648,
+    "p90": 0.839
+   },
+   "ge_20000": {
+    "p10": 0.298,
+    "p50": 0.426,
+    "p90": 0.645
+   },
+   "homes_per_split_lot_cap_3000": {
+    "p10": 3.21,
+    "p50": 3.51,
+    "p90": 3.78
+   },
+   "homes_per_split_lot_cap_5000": {
+    "p10": 3.33,
+    "p50": 3.46,
+    "p90": 3.64
+   },
+   "homes_per_split_lot_cap_10000": {
+    "p10": 2.96,
+    "p50": 3.25,
+    "p90": 3.53
+   }
+  },
+  "urban": {
+   "n": 9,
+   "states": [
+    "IN",
+    "MA",
+    "MD",
+    "NY",
+    "OH",
+    "PA"
+   ],
+   "ge_6000": {
+    "p10": 0.253,
+    "p50": 0.689,
+    "p90": 0.856
+   },
+   "ge_10000": {
+    "p10": 0.069,
+    "p50": 0.41,
+    "p90": 0.513
+   },
+   "ge_20000": {
+    "p10": 0.017,
+    "p50": 0.233,
+    "p90": 0.284
+   },
+   "homes_per_split_lot_cap_3000": {
+    "p10": 2.47,
+    "p50": 3.13,
+    "p90": 3.22
+   },
+   "homes_per_split_lot_cap_5000": {
+    "p10": 2.57,
+    "p50": 3.25,
+    "p90": 3.3
+   },
+   "homes_per_split_lot_cap_10000": {
+    "p10": 2.61,
+    "p50": 2.87,
+    "p90": 2.98
+   }
+  }
+ }
+}

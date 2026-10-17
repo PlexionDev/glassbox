@@ -58,6 +58,10 @@ import {
   runCommercialByRight,
   COMMERCIAL_VARIANTS,
   type CommercialVariant,
+  runLotSizeCap,
+  LOT_SIZE_CAP_VARIANTS,
+  TX_SB15_COVERED_PLACES,
+  type LotSizeCapVariant,
   stationAreas,
   tornado,
   varianceShares,
@@ -156,12 +160,17 @@ const { values } = parseArgs({ options: {
   // (Live Local-style, 40% set-aside) or sb6 (allowed use, not by right). Its parameters are in
   // assumptions/levers/commercial_by_right.yaml, read only with this flag.
   "commercial-by-right": { type: "string" },
+  // Statewide minimum-lot-size caps / starter homes (P1 lever 2, E-079, D-114; off unless given): tx_sb15, me_ld1829,
+  // ks_sb418 or id_s1352 (statute register variants). Its parameters are in assumptions/levers/lot_size_caps.yaml,
+  // read only with this flag. Generalises the case-only --lot-size scenario (E-071) with each county as its own reference.
+  "lot-size-cap": { type: "string" },
 } });
 const stateFips = values.state!.padStart(2, "0");
 const REFERENCE_FIPS = "06"; // California: sibling evidence for the ADU scenario
 const MM_REFERENCE_GEOID = "41051"; // Multnomah County, OR (Portland): sibling for missing middle
 const CBR_PARAMS = "assumptions/levers/commercial_by_right.yaml"; // P1 lever 1 (E-078): read only with --commercial-by-right
 const FLORIDA_FIPS = "12"; // Live Local: the commercial-land lever's anchor (E-078)
+const LSC_PARAMS = "assumptions/levers/lot_size_caps.yaml"; // P1 lever 2 (E-079): read only with --lot-size-cap
 const TOD_ANCHOR_GEOID = "24031"; // Montgomery County, MD: strong-market anchor for the TOD market factor (D-053)
 const SENSITIVITY_DRAWS = values["sensitivity-draws"] ? Number(values["sensitivity-draws"]) : 1000; // tornado re-runs use fewer draws; same seed
 const OUT_DIR = values["out-dir"]!;
@@ -213,6 +222,8 @@ const EXCLUDE = (values["exclude-places"] ?? "").split(",").filter(Boolean).map(
 if (values["place-structure"] && (!["2-4", "1"].includes(values["place-structure"]) || !values.place)) throw new Error("--place-structure: 2-4 or 1, with --place");
 if (values["commercial-by-right"] !== undefined && !["tx", "fl", "sb6"].includes(values["commercial-by-right"])) throw new Error(`--commercial-by-right ${values["commercial-by-right"]}: tx, fl or sb6`);
 if (values["commercial-by-right"] !== undefined && (values["as-of"] || values.place)) throw new Error("--commercial-by-right: not with --as-of or --place (today's parcel counts and statutes; state runs only)");
+if (values["lot-size-cap"] !== undefined && !Object.keys(LOT_SIZE_CAP_VARIANTS).includes(values["lot-size-cap"])) throw new Error(`--lot-size-cap ${values["lot-size-cap"]}: ${Object.keys(LOT_SIZE_CAP_VARIANTS).join(", ")}`);
+if (values["lot-size-cap"] !== undefined && (values.place || values["lot-size"])) throw new Error("--lot-size-cap: county and state results only (not with --place or the case-only --lot-size)");
 if (values["lot-size"] !== undefined && !/^\d{5}$/.test(values["lot-size"])) throw new Error(`--lot-size ${values["lot-size"]}: the 5-digit FIPS of the reference county`);
 if (values["place-structure"] === "1" && values["place-components"] !== "lot_size") throw new Error("--place-structure 1: only --place-components lot_size (with --lot-size)");
 if (values["place-components"] === "lot_size" && (values["place-structure"] !== "1" || !values["lot-size"])) throw new Error("--place-components lot_size: with --place-structure 1 and --lot-size");
@@ -382,7 +393,15 @@ async function main(): Promise<void> {
     if (errors.length) throw new Error(errors.join("\n"));
     return f;
   })() : undefined;
-  const known = (id: string) => [...files, ...(cbrFile ? [cbrFile] : [])].some((f) => f.parameters.some((q) => q.id === id));
+  // P1 lever 2 (E-079): the same pattern.
+  const LSC = values["lot-size-cap"] as LotSizeCapVariant | undefined;
+  const lscFile = LSC ? (() => {
+    const f = parseYaml(readFileSync(LSC_PARAMS, "utf8")) as AssumptionFile;
+    const errors = validateAssumptions(f, LSC_PARAMS);
+    if (errors.length) throw new Error(errors.join("\n"));
+    return f;
+  })() : undefined;
+  const known = (id: string) => [...files, ...(cbrFile ? [cbrFile] : []), ...(lscFile ? [lscFile] : [])].some((f) => f.parameters.some((q) => q.id === id));
   for (const [id] of pins) if (!known(id)) throw new Error(`--set ${id}: unknown assumption`);
   const applyPins = (p: Draws) => { for (const [id, x] of pins) if (p.has(id)) p.set(id, new Float64Array(p.get(id)!.length).fill(x)); return p; };
   const params = applyPins(drawParameters(files, ids, draws, seed));
@@ -981,6 +1000,46 @@ async function main(): Promise<void> {
     };
     return { ...r, variant, ratioId, checks, anchor: { name: anchor.name, median_gross_rent_usd: anchor.medianGrossRent, cost_scaler: Number(anchor.costScaler.toFixed(3)), hazard_cost_multiplier: roundTo3(range(anchor.hazardCostMultiplier)), extra_insurance_per_home: roundRange(range(anchor.insurancePerHome)) }, others };
   };
+  // Statewide minimum-lot-size caps (E-079): lot splits (the E-071 mechanism, each county its own reference) and new
+  // subdivisions on smaller lots (a land-cost cut on new 1-unit homes); statute variants from the register.
+  const placeRows = LSC ? await read<{ geoid: string; units_1_detached: number | null }>("acs5_place_housing", ["geoid", "units_1_detached"]) : [];
+  const runLotSizeCapLever = (variant: LotSizeCapVariant) => {
+    const lp: Draws = applyPins(new Map([...params, ...drawParameters([lscFile!], lscFile!.parameters.map((q) => q.id), draws, seed)]));
+    const terms = LOT_SIZE_CAP_VARIANTS[variant];
+    const usesPlaces = (t: typeof terms) => [...t.split, ...t.subdivision].some((x) => x.coverage === "covered_places");
+    const list = TX_SB15_COVERED_PLACES[stateFips];
+    if (usesPlaces(terms) && !list) throw new Error(`--lot-size-cap ${variant}: covered cities are not listed for state ${stateFips} (model/src/lotSizeCap.ts TX_SB15_COVERED_PLACES)`);
+    let placeShare: Map<string, number> | undefined;
+    let covered: { place: string; county: string; name: string; share_of_county_sf_detached: number }[] = [];
+    if (list) {
+      const sf = new Map(placeRows.map((r) => [r.geoid, r.units_1_detached]));
+      covered = list.map((p) => {
+        const ps = sf.get(p.place), cs = sf.get(p.county);
+        if (!(ps! >= 0) || !(cs! > 0)) throw new Error(`--lot-size-cap ${variant}: ACS counts missing for ${p.place} or ${p.county}`);
+        if (!contexts.some((c) => c.geoid === p.county)) throw new Error(`--lot-size-cap ${variant}: county ${p.county} is not a county of this run`);
+        return { ...p, share_of_county_sf_detached: Number(Math.min(1, ps! / cs!).toFixed(4)) };
+      });
+      placeShare = new Map<string, number>();
+      for (const p of covered) placeShare.set(p.county, Math.min(1, (placeShare.get(p.county) ?? 0) + p.share_of_county_sf_detached));
+    }
+    const run = (v: LotSizeCapVariant, t = LOT_SIZE_CAP_VARIANTS[v]) => runLotSizeCap({ counties: contexts, baselineCountyYear: baseline.countyYearDraws!, variant: v, terms: t, years, draws, params: lp, treasury10y: treasuryForProjects,
+      placeShare, rateShift: shift0 / 100, costFactor: costFactorMid, premiumShift });
+    const r = run(variant);
+    // E-079 plausibility checks, draw by draw: never negative; M2 factor ≥ 1 whenever a split lot holds more homes than
+    // Houston's (≤ 1 when fewer); a smaller cap never lowers the subdivision uplift (checked on the same draws with every tier's cap halved).
+    const every = (f: (d: number) => boolean) => Array.from({ length: draws }, (_, d) => d).every(f);
+    const uV = get(lp, "lsc_homes_per_split_lot"), uH = get(lp, "lsc_houston_homes_per_split_lot");
+    const rh = (x: number) => Math.min(4, Math.max(2, Math.round(x)));
+    const smaller = run(variant, { ...terms, split: [], subdivision: terms.subdivision.map((t) => ({ ...t, capSqft: t.capSqft / 2 })) });
+    const checks = {
+      non_negative: r.countyYearDraws!.every((cy) => cy.every((yd) => yd.every((u) => u >= 0))),
+      m2_direction: contexts.every((c, i) => !(c.medianValue > 0) || every((d) => { const f = r.m2FactorDraws[i]![d]!; return rh(uV[d]!) > rh(uH[d]!) ? f >= 1 - 1e-12 : rh(uV[d]!) < rh(uH[d]!) ? f <= 1 + 1e-12 : Math.abs(f - 1) < 1e-12; })),
+      smaller_cap_not_lower: every((d) => smaller.subdivision.stateTotalDraws[d]! >= r.subdivision.stateTotalDraws[d]! - 1e-9),
+    };
+    const others = (Object.keys(LOT_SIZE_CAP_VARIANTS) as LotSizeCapVariant[]).filter((x) => x !== variant && (!usesPlaces(LOT_SIZE_CAP_VARIANTS[x]) || list))
+      .map((x) => ({ variant: x, five_year_total: roundRange(run(x).state.total) }));
+    return { ...r, variant, checks, covered, others };
+  };
   const main = scenarios(params, draws, baseline.countyYearDraws!);
   // Per-scenario timing: a slider move recomputes one scenario at the live draw count with every input cached.
   const scenarioMs: Record<string, number> = {};
@@ -1006,6 +1065,8 @@ async function main(): Promise<void> {
   const lotSize = values["lot-size"] ? timed("lot size", () => runLotSize(values["lot-size"]!)) : undefined;
   // Housing by right on commercial land (E-078, D-111): off unless --commercial-by-right names a variant.
   const commercial = CBR ? timed("commercial land", () => runCommercialLand(CBR)) : undefined;
+  // Statewide minimum-lot-size caps (E-079, D-114): off unless --lot-size-cap names a variant.
+  const lotCap = LSC ? timed("lot-size cap", () => runLotSizeCapLever(LSC)) : undefined;
   // A second ADU run with one assumption moved, as a slider would (hazard and context caches warm).
   const sliderParams: Draws = new Map(params);
   sliderParams.set("adu_ramp_years", new Float64Array(draws).fill(get(params, "adu_ramp_years")[0]! + 0.5));
@@ -1351,6 +1412,7 @@ async function main(): Promise<void> {
   // The run ID covers the model code too, so a code change always yields a new ID.
   const runId = createHash("sha256").update(BASELINE_METHOD).update(stateFips).update(texts);
   if (CBR) runId.update(readFileSync(CBR_PARAMS)); // E-078: the lever's own parameter file, only when its flag is on
+  if (LSC) runId.update(readFileSync(LSC_PARAMS)); // E-079: likewise
   const codeHash = createHash("sha256");
   for (const f of readdirSync("model/src").filter((n) => n.endsWith(".ts")).sort()) {
     const src = readFileSync(`model/src/${f}`);
@@ -1366,7 +1428,7 @@ async function main(): Promise<void> {
   const drawFlags = (values.draws ? ` --draws ${draws}` : "") + (values["sensitivity-draws"] ? ` --sensitivity-draws ${SENSITIVITY_DRAWS}` : "") + pins.map(([id, x]) => ` --set ${id}=${x}`).join("") + (values["demand-shock"] ? ` --demand-shock ${values["demand-shock"]}` : "") + (values["credit-shock"] ? ` --credit-shock ${values["credit-shock"]}` : "")
     + (asOf ? ` --as-of ${asOf.as_of_date} --data-dir ${relative(process.cwd(), resolve(DATA))} --refit ${relative(process.cwd(), resolve(REFIT!))}` : REFIT ? ` --refit ${relative(process.cwd(), resolve(REFIT))}` : "") + (values.place ? ` --place ${values.place} --place-county ${values["place-county"]}` : "") + (PLACE_OTHER_COUNTIES.length ? ` --place-other-counties ${PLACE_OTHER_COUNTIES.join(",")} --place-primary-share ${values["place-primary-share"]}` : "")
     + (values["place-structure"] ? ` --place-structure ${values["place-structure"]}` : "") + (values["place-components"] !== "missing_middle,parking" ? ` --place-components ${values["place-components"]}` : "") + (values["score-years"] ? ` --score-years ${values["score-years"]}` : "") + (values["score-weights"] ? ` --score-weights ${values["score-weights"]}` : "") + (values.overlay !== "overlay.yaml" ? ` --overlay ${values.overlay}` : "")
-    + (values["lot-size"] ? ` --lot-size ${values["lot-size"]}` : "") + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "") + (CBR ? ` --commercial-by-right ${CBR}` : "");
+    + (values["lot-size"] ? ` --lot-size ${values["lot-size"]}` : "") + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "") + (CBR ? ` --commercial-by-right ${CBR}` : "") + (LSC ? ` --lot-size-cap ${LSC}` : "");
   runId.update(drawFlags);
   const command = asOf
     ? `make setup && uv run python -m pipeline.retrocast build ${asOf.case_id} && node cli/run.ts --state ${stateFips}${drawFlags}`
@@ -1386,7 +1448,7 @@ async function main(): Promise<void> {
     reproduce: {
       command,
       model_code_sha256: codeHash.digest("hex").slice(0, 16),
-      assumptions_versions: [...files.map((f) => f.version), ...(cbrFile ? [cbrFile.version] : [])],
+      assumptions_versions: [...files.map((f) => f.version), ...(cbrFile ? [cbrFile.version] : []), ...(lscFile ? [lscFile.version] : [])],
       data_mode: provenance.mode,
       data_versions: provenance.sources.map((s) => ({ source: s.id, version: s.version, fetched_at: s.fetched_at, table_sha256: s.output_sha256 })),
       note: "Live downloads can change when publishers revise data; the table checksums show whether yours match.",
@@ -1428,6 +1490,18 @@ async function main(): Promise<void> {
       not_additive: "do not add to the TOD benchmark: commercial parcels near rail stops are in both",
       method: "E-078 (off by default; levers/commercial_land_by_right.yaml): M1 commercial parcels = ACS homes × commercial parcels per 1,000 homes (count queries; validation/commercial_parcels.json); M5 Florida's Live Local homes under construction in its first 2.75 years ÷ the ramp over those years ÷ Florida's commercial parcels = a mature yearly rate per parcel, ramped in over cbr_ramp_years; market factor as the TOD benchmark: the share of Florida's anchor projects that still pencil at this county's mid-rise yield (rent, opex, hazard costs and insurance) relative to Florida's, capped at 1; M3 the variant's set-aside lowers rent on the set-aside share (Florida's own 40% is in the anchor); M4 approval months (administrative when by right, vg_approval_months_sf otherwise) carry interest on land and predevelopment spending; × demand absorption × (1 − cbr_substitution_share).",
       limits: "Not modeled: which parcels owners redevelop; TX SB 840's coverage limits (cities > 150,000 in counties > 300,000) and exclusions (heavy industrial, airports); ME LD 997 (units within existing buildings, from 2027-07-01); parking terms; Florida's separate property-tax exemption (s. 196.1978, in the anchor's observed rate, not transferred); SB 6's labor standards and denial risk; office-to-residential conversion (a separate lever)." } } : {}),
+    ...(lotCap ? { lot_size_cap_scenario: { ...scenarioJson(lotCap), variant: lotCap.variant, label: LOT_SIZE_CAP_VARIANTS[lotCap.variant].label,
+      register_ids: LOT_SIZE_CAP_VARIANTS[lotCap.variant].register, parameters_file: LSC_PARAMS,
+      channels: { lot_splits_five_year: roundRange(lotCap.split.state.total), new_subdivisions_five_year: roundRange(lotCap.subdivision.state.total),
+        lot_splits_gross_homes_net_of_substitution_five_year: roundRange(range(Float64Array.from({ length: draws }, (_, d) => lotCap.splitGrossNetOfSubstitutionCountyTotalDraws.reduce((t, c) => t + c[d]!, 0)))) },
+      eligible_lots_for_splits: roundRange(lotCap.eligibleLotsTotal),
+      by_county_factors: contexts.map((c, i) => ({ geoid: c.geoid, name: c.name, density_class: c.densityClass, m2_split_factor: roundTo2(lotCap.m2Factor[i]!), subdivision_uplift: roundTo3(lotCap.subdivisionUplift[i]!) })),
+      ...(lotCap.covered.length ? { covered_places: lotCap.covered } : {}),
+      other_variants: lotCap.others, plausibility_checks_by_draw: lotCap.checks,
+      what_if: "a what-if run: the variant's terms are applied to this state; Texas, Maine, Kansas and Idaho law is not this state's law (UT HB 184 did not pass and is not encoded)",
+      anchor: "Houston's 2013 small-lot rules (E-071, D-098), a TUNING case: the split rate is calibrated there and is not adjusted for this county's market strength (no out-of-state reference county; deferred)",
+      method: "E-079 (off by default; levers/min_lot_size_caps.yaml): channel 1, lot splits — the E-071 scenario (missing middle's adoption mechanism and split pro forma) with each county as its own reference; M1 eligible lots × share of lots at least twice the cap (parcel lot-size bins by density class) × coverage (sewered; Maine growth areas) × share where the cap binds; M5 Houston's small-lot rate per 1,000 eligible lots, ramped; M2 the county's split yield at this cap's homes per lot vs Houston's shifts the share that pencils (σ). Channel 2, new subdivisions — M2 land cost per home cut by land share × take × (1 − cap ÷ today's new lot), the share of new 1-unit homes that pencil rises (as the parking benchmark), on baseline 1-unit permits × share in new subdivisions × coverage (listed cities for TX; cities over 10,000 for ID; KS homes under 2,500 sq ft only); both ramped and × demand absorption.",
+      limits: "Not modeled: the Houston rate's transfer to weaker markets (range only); local minimum lot sizes (a binding-share judgment; no zoning-district data); deed restrictions and HOA covenants (in the binding share); Maine's 4 homes per sewered or growth-area lot (the missing-middle lever) and its unsewered growth-area 20,000 sq ft cap; TX SB 15's small-lot setback, parking and open-space caps and its airport and base exclusions; Idaho's infrastructure carve-outs; KS SB 418's deemed-approval clock; place-level (city) results." } } : {}),
     ...(MARKET_PARKING ? { middle_parking: "market: parking minimums removed for missing-middle buildings; builders provide required × (1 − parking_share_dropped) spaces" } : {}),
     outcome: "housing units authorized by building permits (Census BPS); scenarios are relative to current law",
     history_years: [input.years[0], lastYear],
@@ -1566,6 +1640,10 @@ async function main(): Promise<void> {
   if (commercial) {
     console.log(`Housing by right on commercial land (${COMMERCIAL_VARIANTS[commercial.variant].label}; off by default, E-078):`);
     console.log(`  about ${fmtRange(commercial.state.total)} additional homes (${pct(commercial.state.total)} of baseline); other variants: ${commercial.others.map((o) => `${o.variant} ${fmt(o.five_year_total.p50)}`).join(", ")}.`);
+  }
+  if (lotCap) {
+    console.log(`Statewide minimum-lot-size cap (${LOT_SIZE_CAP_VARIANTS[lotCap.variant].label}; off by default, E-079):`);
+    console.log(`  about ${fmtRange(lotCap.state.total)} additional homes (${pct(lotCap.state.total)} of baseline): lot splits ${fmt(lotCap.split.state.total.p50)}, new subdivisions ${fmt(lotCap.subdivision.state.total.p50)}; other variants: ${lotCap.others.map((o) => `${o.variant} ${fmt(o.five_year_total.p50)}`).join(", ")}.`);
   }
   console.log(`Fee benchmark (fees cut from $${fmt(feeBefore)} to $${fmt(feeBefore * (1 - cut))} per home):`);
   console.log(`  about ${fmtRange(fees.state.total)} additional homes (${pct(fees.state.total)} of baseline);`);
