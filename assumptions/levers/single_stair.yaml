@@ -1,0 +1,186 @@
+version: lever-single-stair-v1
+# P1 lever 4, single-stair buildings (E-086, D-122). Read ONLY when cli/run.ts gets --single-stair
+# mt_sb213|nh_sb282|co_hb1273|tn_sb2834|tx_sb2835|id_h706; this sub-folder is not loaded with assumptions/*.yaml, so no
+# other run changes. Statute terms (stories, coverage, construction type) come from validation/statute_register.json,
+# "verified" entries only; they are coded in model/src/singleStair.ts, not here. The federal ROAD Act (Sec. 102) only
+# directs HUD guidelines and preempts no code: not encoded.
+# Mechanisms M2 (cost of a second stair and its corridor) and M1 (small lots too narrow for two stairs). The cost
+# saving is sourced (one public report); the flow shares are derived from Census tables; the rest is judgment.
+parameters:
+  # ---------------------------------------------------------------- M2: the saving
+  - id: ss_cost_saving_share
+    label: "Cost of a second stair and the corridor joining the two, as a share of construction cost, in a 4-6 story building on a small lot"
+    value: 0.095
+    distribution: { type: uniform, min: 0.06, max: 0.13 }
+    units: share of construction cost
+    source: >-
+      The Pew Charitable Trusts, "Small Single-Stairway Apartment Buildings Have Strong Safety Record" (report summary,
+      February 2025, with the Center for Building in North America; pewtrusts.org/-/media/assets/2025/05/
+      single-stair_report_summary.pdf, PDF SHA-256 d32fbe8d…36b7, retrieved 2026-10-17). Public report; published
+      figures only.
+    citation: >-
+      Key findings: for a four-to-six-story building on a small lot, a second stairway and a central corridor on every
+      level equal approximately 6%-13% of total construction costs; they take about 7% of floor area.
+    rationale: >-
+      The report's range, uniform. Applied as a share of construction (hard) cost; soft costs scale with construction
+      in this model (as the parking benchmark's saving), so the cut in total development cost is the share times
+      (1 - land_share_of_cost). The 7% floor-area figure is the same stair and corridor seen as space, not an extra
+      saving: it is not added (no double count). A California report on three mid-rise projects is described in the
+      press as 7.5%-12% (inside this range; not read from primary text here).
+    evidence: sourced
+    last_reviewed: 2026-10-17
+
+  # ---------------------------------------------------------------- the flow the rule can reach
+  - id: ss_small_building_share
+    label: "Share of new homes in 2+ unit buildings that are in small apartment buildings (10-29 homes)"
+    value: 0.128
+    distribution: { type: triangular, min: 0.08, mode: 0.128, max: 0.235 }
+    units: share of multi-unit homes
+    source: >-
+      US Census Bureau, Survey of Construction, Characteristics of New Housing: Number of Multifamily Units Completed by
+      Number of Units Per Building (census.gov/construction/chars/xls/mfu_unitsperbldg_cust.xls, SHA-256 050d012b…30b4,
+      retrieved 2026-10-17; public domain).
+    citation: >-
+      2019-2025 completions, buildings of 10-19 and 20-29 units: Northeast 24 + 34 of 456 thousand (12.8%); United
+      States 214 + 469 of 2,908 thousand (23.5%).
+    rationale: >-
+      A single stair serves at most 4 homes a floor, so a 4-6 story single-stair building holds about 13-24 homes: the
+      10-29 band. Mode at the Northeast (PA and NH's region), maximum at the US share, minimum below both for counties
+      whose multi-unit permits run to large buildings. Derived; county shares are not published.
+    evidence: derived
+    last_reviewed: 2026-10-17
+
+  - id: ss_midrise_share
+    label: "Share of homes in small apartment buildings that would be built at 4-6 stories where one stair is allowed (cost channel)"
+    value: 0.4
+    distribution: { type: triangular, min: 0.2, mode: 0.4, max: 0.7 }
+    units: share
+    source: Judgment
+    citation: judgment
+    rationale: >-
+      Census SOC tables do not cross floors with units per building. 57%-61% of all multi-unit homes completed in
+      2024-2025 were in buildings of 4 floors or more (mfu_floors_cust.xls), but most small buildings are 3-story walk-
+      ups; zoning height limits also bind on many small lots. A wide range around 40%.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: ss_share_4_stories
+    label: "Share of the 4-6 story single-stair flow at 4 stories (reached by a 4-floor limit, NH)"
+    value: 0.475
+    distribution: { type: uniform, min: 0.35, max: 0.6 }
+    units: share
+    source: Judgment
+    citation: judgment
+    rationale: >-
+      No public split by story count for small buildings. Shorter buildings are more common (height limits, wood-frame
+      economics), so 4 stories takes the largest share; with ss_share_5_stories the two never exceed 0.95.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: ss_share_5_stories
+    label: "Share of the 4-6 story single-stair flow at 5 stories (added by a 5-story limit, CO and TN as read)"
+    value: 0.275
+    distribution: { type: uniform, min: 0.2, max: 0.35 }
+    units: share
+    source: Judgment
+    citation: judgment
+    rationale: The rest of the 4-6 story flow (at least 0.05) is at 6 stories.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  # ---------------------------------------------------------------- M1: small lots
+  - id: ss_small_lot_gain
+    label: "Extra homes on lots too small for a two-stair building, per home now built in small apartment buildings, at maturity, with a 6-story limit"
+    value: 0.08
+    distribution: { type: triangular, min: 0, mode: 0.08, max: 0.25 }
+    units: homes per home
+    source: Judgment informed by Pew (2025) and Boston Indicators, Harvard JCHS and Utile (2024)
+    citation: >-
+      Pew (2025): two-stair 4-6 story buildings need a large floor plate, so developers assemble several lots; single-
+      stair buildings fit smaller infill lots. The Boston report estimates about 130,000 homes of capacity on small and
+      mid-sized parcels near transit (capacity, not a yearly flow; press summary only).
+    rationale: >-
+      No source gives a yearly flow. The minimum is zero (height limits and lot assembly may already absorb it); the
+      maximum lets newly usable small lots add a quarter of today's small-building flow. Scaled by the floors a
+      statute's limit adds above three (4 floors: one third).
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  # ---------------------------------------------------------------- coverage
+  - id: ss_local_option_adoption_share
+    label: "Share of small-apartment building in places that adopt a local-option single-stair rule (TN, TX, ID variants)"
+    value: 0.25
+    distribution: { type: triangular, min: 0.05, mode: 0.25, max: 0.6 }
+    units: share
+    source: Judgment
+    citation: judgment
+    rationale: >-
+      Local options take effect only where a town adopts them. Secondary reports say Tennessee's four largest cities
+      adopted (not verified from local ordinances here); large cities hold much of the small-apartment flow, so the
+      range is wide.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: ss_co_scope_share_urban
+    label: "CO variant: share of an urban county's small-apartment building in municipalities of 100,000+ with an accredited fire department"
+    value: 0.5
+    distribution: { type: uniform, min: 0.3, max: 0.8 }
+    units: share
+    source: Judgment
+    citation: judgment
+    rationale: >-
+      C.R.S. 31-15-605(14)(e) limits the mandate to municipalities of 100,000+ served by a CFAI-accredited department
+      meeting ISO aerial-apparatus requirements; no county table of those cities is used. Urban counties hold most such
+      cities; accreditation narrows it.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: ss_co_scope_share_suburban
+    label: "CO variant: the same share for a suburban county"
+    value: 0.1
+    distribution: { type: uniform, min: 0, max: 0.2 }
+    units: share
+    source: Judgment
+    citation: judgment
+    rationale: Few suburban counties contain a city of 100,000+.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: ss_co_scope_share_rural
+    label: "CO variant: the same share for a rural county"
+    value: 0
+    distribution: { type: fixed }
+    units: share
+    source: Judgment
+    citation: judgment
+    rationale: No rural county contains a city of 100,000+.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: ss_noncombustible_share
+    label: "CO variant: share of small 4-5 story apartment projects built in Type I, II or IV construction"
+    value: 0.25
+    distribution: { type: uniform, min: 0.1, max: 0.4 }
+    units: share
+    source: Judgment
+    citation: judgment
+    rationale: >-
+      C.R.S. 31-15-605(1) admits only Type I, II or IV construction; small 4-5 story buildings are mostly wood frame
+      (Type III or V). Switching type to use the rule would cost more than the stair saves in many cases, so only the
+      share already built that way is counted (the narrower reading).
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  # ---------------------------------------------------------------- timing
+  - id: ss_ramp_years
+    label: "Years for builders to respond fully to a single-stair rule"
+    value: 3
+    distribution: { type: triangular, min: 2, mode: 3, max: 5 }
+    units: years
+    source: Judgment
+    citation: judgment
+    rationale: >-
+      Longer than the fee and parking ramps (1-3 years): code adoption (CO by 2027-12-01; NH board conditions; local
+      ordinances), new designs, lenders and insurers, and fire officials' review practice.
+    evidence: judgment
+    last_reviewed: 2026-10-17
