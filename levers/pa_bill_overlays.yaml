@@ -1,0 +1,68 @@
+# Lever library entry (levers/README.md, D-103). Documentation and a validated mapping: no model run reads this file.
+schema_version: 1
+id: pa_bill_overlays
+name: Pennsylvania bill overlays (reach, unit caps and parking for middle housing)
+catalog:
+  section: "Repository: bills/"
+  row: null
+  note: >-
+    Not a catalog row: the scenario inputs that turn the four encoded Pennsylvania bills into runs (D-092, D-093).
+    The bills themselves appear as jurisdictions of adu_by_right, missing_middle and parking_minimums.
+priority: none
+status: modeled
+summary: >-
+  Bill overlays run the benchmarks with existing flags only: municipal exclusions (--exclude-places), a unit cap
+  (--set middle_max_units=4) and market parking for middle housing (--middle-parking market). Each operative
+  clause is cited to the hashed official text; clauses no input expresses are listed as not modeled with a direction.
+jurisdictions:
+  - place: Pennsylvania
+    measure: HB 2186, PN 3373
+    primary_text: {status: verified, register_id: null, verified_by: bills/definitions/hb2186.json}
+  - place: Pennsylvania
+    measure: SB 1346, PN 1747
+    primary_text: {status: verified, register_id: null, verified_by: bills/definitions/sb1346.json}
+  - place: Pennsylvania
+    measure: HB 2185, PN 2841
+    primary_text: {status: verified, register_id: null, verified_by: bills/definitions/hb2185.json}
+  - place: Pennsylvania
+    measure: HB 2155, PN 2789
+    primary_text: {status: verified, register_id: null, verified_by: bills/definitions/hb2155.json}
+mechanisms:
+  - mechanism: M1
+    change: >-
+      A bill's reach and unit cap: places it does not reach are excluded (each county scaled by the share of its
+      homes outside them); HB 2185 caps homes per lot at four.
+    direction: lowers
+    inputs:
+      - {kind: flag, id: exclude-places}
+      - {kind: flag, id: set, note: "--set middle_max_units=4 (HB 2185)"}
+      - {kind: parameter, id: middle_max_units, file: assumptions/benchmarks.yaml}
+      - {kind: bill_definition, id: bills/definitions/sb1346.json}
+      - {kind: bill_definition, id: bills/definitions/hb2185.json}
+    range: {basis: parameter}
+  - mechanism: M2
+    change: HB 2185 removes parking minimums for middle housing; builders provide the parking scenario's spaces built anyway.
+    direction: lowers
+    inputs:
+      - {kind: flag, id: middle-parking}
+      - {kind: parameter, id: parking_share_dropped, file: assumptions/scenarios.yaml}
+      - {kind: bill_definition, id: bills/definitions/hb2185.json}
+    range: {basis: parameter}
+evidence:
+  grade: moderate
+  reason: Clauses are read from hashed official text with quotes checked offline (D-092); effects inherit the ADU, missing-middle and parking grades.
+  provisional: false
+limits:
+  - Approval-process clauses, effective-date delays and HB 2185's population and density thresholds are not modeled (bills/definitions, limit 12).
+  - No reallocation from excluded places (limit 6).
+bias:
+  direction: unknown
+  case: for each bill run
+  reason: Not-modeled clauses push both ways; each definition lists its own directions (docs/MODEL_AND_ASSUMPTIONS.md, bill tables).
+cross_check:
+  implementation: null
+  data: null
+  retrocast: null
+  note: Pending bills; no outcome exists.
+records: [D-092, D-093]
+last_reviewed: "2026-10-17"

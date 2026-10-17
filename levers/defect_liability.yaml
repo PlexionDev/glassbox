@@ -1,0 +1,36 @@
+# Lever library entry (levers/README.md, D-103). Skeleton: mechanism map and status only; ranges are left to the helper who implements it.
+schema_version: 1
+id: defect_liability
+name: Construction-defect liability reform (condos)
+catalog: {section: "2. Cost: what it takes to build (M2)", row: "Construction-defect liability reform (condos)"}
+priority: P2
+status: not_modeled
+summary: >-
+  Lower construction-defect liability for condominium builders.
+jurisdictions:
+  - place: Colorado
+    measure: HB25-1272, Multifamily Construction Incentive Program from January 2026 (catalog reports condo developers fell 84% 2007-2022)
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+mechanisms:
+  - mechanism: M2
+    change: Lower liability and insurance cost for condominium builders.
+    direction: lowers
+    inputs:
+      - {kind: needs_capability, capability: "condominium prototype and liability insurance cost per home"}
+    range: {basis: pending, note: "Liability cost share; source to be found."}
+evidence:
+  grade: limited
+  reason: One state's program started in 2026; earlier evidence is descriptive.
+  provisional: true
+limits:
+  - Cannot separate liability from other reasons condo building fell.
+bias:
+  direction: under
+  case: where enacted
+  reason: Condominium homes are not a separate prototype.
+not_modeled_reason: No condominium prototype or tenure split (limit 18).
+cross_check:
+  implementation: null
+  data: null
+  retrocast: null
+last_reviewed: "2026-10-17"

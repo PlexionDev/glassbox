@@ -1,0 +1,47 @@
+# Lever library entry (levers/README.md, D-103). Disclosed only (priority D): listed in the limits register (D-104); no model run reads this file.
+schema_version: 1
+id: ceqa_nepa_reform
+name: Environmental review reform (CEQA/NEPA-style)
+catalog: {section: "4. Time and risk: approvals (M4)", row: "CEQA/NEPA-style review reform"}
+priority: D
+status: disclosed_only
+summary: >-
+  Exemptions from, or limits on, state or federal environmental review for housing projects. Shortens approval
+  time and lowers the risk of litigation.
+jurisdictions:
+  - place: California
+    measure: 2025 CEQA reform
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+  - place: United States
+    measure: ROAD Act NEPA exemptions for small projects
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+mechanisms:
+  - mechanism: M4
+    change: Months to approval and litigation risk fall for exempt projects.
+    direction: lowers
+    inputs:
+      - {kind: parameter, id: vg_approval_months_sf, file: assumptions/value_gap.yaml, note: "value-gap lens only; one national range"}
+      - {kind: needs_capability, capability: "approval months and risk premium in scenario pro formas (deferred list: 'review regime')"}
+    range: {basis: not_quantified, note: "No approval-time input in scenarios; approval time is one national range in the lens (limit 20)."}
+evidence:
+  grade: limited
+  reason: Reforms are recent; time saved and permits added are not yet measured.
+  provisional: false
+limits:
+  - Cannot say how many projects were subject to review, or delayed by it, before the reform.
+bias:
+  direction: under
+  case: in states that streamline review
+  reason: Shorter, less risky approvals are left out of the scenarios; the baseline reflects the earlier review regime.
+not_modeled_reason: >-
+  Approval time is not a scenario input and the review-regime item is on the deferred list. Only states with
+  their own environmental review laws are affected, and the share of projects reviewed is not known.
+register:
+  change: shorter approvals and lower litigation risk for exempt projects
+  why_not_modeled: approval time is not a scenario input (review regime deferred); share of projects subject to review unknown
+cross_check:
+  implementation: California 2025 CEQA reform
+  data: null
+  retrocast: null
+records: [D-104]
+last_reviewed: "2026-10-17"

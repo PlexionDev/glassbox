@@ -110,7 +110,7 @@ banned_copy_patterns:
   - '\bengine\w*'
   - '\bblack[- ]box\w*'
   - '\bproprietary\b'
-  - '\bpredict\w*'
+  - 'predict\w*'
   - '\bguarantee\w*'
   - '\bmagic\w*'
   - '\bsmart\w*'

@@ -1,0 +1,53 @@
+# Lever library entry (levers/README.md, D-103). Disclosed only (priority D): listed in the limits register (D-104); no model run reads this file.
+schema_version: 1
+id: vacancy_taxes
+name: Vacancy taxes
+catalog: {section: "5. Existing stock (M6)", row: "Vacancy taxes"}
+priority: D
+status: disclosed_only
+summary: >-
+  An annual tax on homes left empty. Aims to return vacant homes to use; also raises the holding cost of
+  keeping any home empty, including new ones.
+jurisdictions:
+  - place: San Francisco, CA
+    measure: Vacancy tax
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+  - place: Vancouver, BC (Canada)
+    measure: Empty Homes Tax
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+mechanisms:
+  - mechanism: M6
+    change: Some vacant homes return to use.
+    direction: raises
+    inputs:
+      - {kind: parameter, id: vg_loss_share_of_vacant_exits, file: assumptions/value_gap.yaml, note: "net homes carry the vacancy trend between two census releases"}
+      - {kind: needs_capability, capability: "count of taxable vacant homes by county"}
+    range: {basis: not_quantified, note: "Few implementations with short histories; no magnitude is used."}
+  - mechanism: M3
+    change: Holding a home empty costs more, slightly lowering the value of homes bought to hold.
+    direction: lowers
+    inputs:
+      - {kind: needs_capability, capability: "holding cost in the pro forma by intended use"}
+    range: {basis: not_quantified, note: "Direction only."}
+evidence:
+  grade: limited
+  reason: Few cities, short histories, and vacancy counts that are hard to compare across sources.
+  provisional: false
+limits:
+  - Net homes treat vacant homes returned to use as a trend, not a policy effect (limit 21).
+bias:
+  direction: unknown
+  case: in places with a vacancy tax
+  reason: Net homes may be understated if vacant homes return faster than the trend; any effect on new permits is small and of unclear sign.
+not_modeled_reason: >-
+  Vacant homes returned to use enter as a census trend, not a policy input (limit 21); there are few
+  implementations and no county data on taxable vacant homes.
+register:
+  change: vacant homes returned to use; higher holding cost for empty homes
+  why_not_modeled: vacancy returns are a census trend in the model (limit 21); few implementations; no taxable-vacancy data
+cross_check:
+  implementation: San Francisco; Vancouver Empty Homes Tax
+  data: null
+  retrocast: null
+records: [D-061, D-104]
+last_reviewed: "2026-10-17"

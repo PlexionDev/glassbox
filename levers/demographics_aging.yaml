@@ -1,0 +1,49 @@
+# Lever library entry (levers/README.md, D-103). Documentation and a validated mapping: no model run reads this file.
+schema_version: 1
+id: demographics_aging
+name: Demographics and aging
+catalog: {section: "6. Demand and macro (M7)", row: "Demographics / aging"}
+priority: none
+status: modeled
+summary: >-
+  Households projected by age, and homes released by older owners. Reported beside each run as the county
+  household balance; not a policy input.
+jurisdictions:
+  - place: Any state
+    measure: Population by age (a condition, not a statute)
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+mechanisms:
+  - mechanism: M7
+    change: Household growth from population by age, migration, fertility and mortality.
+    direction: mixed
+    inputs:
+      - {kind: parameter, id: dg_migration_factor, file: assumptions/demographics.yaml}
+      - {kind: parameter, id: dg_fertility_factor, file: assumptions/demographics.yaml}
+      - {kind: parameter, id: dg_mortality_improvement, file: assumptions/demographics.yaml}
+    range: {basis: parameter}
+  - mechanism: M6
+    change: Homes released by older owners return to the market.
+    direction: raises
+    inputs:
+      - {kind: parameter, id: dg_release_rate_65_74, file: assumptions/demographics.yaml}
+      - {kind: parameter, id: dg_release_rate_75_84, file: assumptions/demographics.yaml}
+      - {kind: parameter, id: dg_release_rate_85_plus, file: assumptions/demographics.yaml}
+      - {kind: parameter, id: dg_share_released_to_market, file: assumptions/demographics.yaml}
+    range: {basis: parameter}
+evidence:
+  grade: moderate
+  reason: Population by age and household formation rates are census measures; formation rates are held constant (limit 19).
+  provisional: false
+limits:
+  - Household formation rates are held constant (limit 19).
+  - No owner/renter split; releases count owners only (limit 18).
+bias:
+  direction: unknown
+  case: for the household balance
+  reason: Limit 19; formation could rise or fall with prices.
+cross_check:
+  implementation: null
+  data: null
+  retrocast: null
+records: [D-062]
+last_reviewed: "2026-10-17"

@@ -1,0 +1,41 @@
+# Lever library entry (levers/README.md, D-103). Skeleton: mechanism map and status only; ranges are left to the helper who implements it.
+schema_version: 1
+id: third_party_review
+name: Third-party plan review and inspection
+catalog: {section: "4. Time and risk: approvals (M4)", row: "Third-party plan review / inspection"}
+priority: P1
+status: not_modeled
+summary: >-
+  Applicants may use certified private reviewers or inspectors when a locality does not act in time. Same
+  mechanism as shot clocks (M4).
+jurisdictions:
+  - place: Kansas
+    measure: HOME Act (if the locality does not act in 30 days)
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+  - place: Arizona
+    measure: Third-party review for single-family homes
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+mechanisms:
+  - mechanism: M4
+    change: Review and inspection delays fall.
+    direction: lowers
+    inputs:
+      - {kind: parameter, id: vg_approval_months_sf, file: assumptions/value_gap.yaml, note: "value-gap lens only"}
+      - {kind: needs_capability, capability: "approval months and risk premium in scenario pro formas (deferred list: 'review regime')"}
+    range: {basis: pending, note: "Months saved; source to be found."}
+evidence:
+  grade: limited
+  reason: Few studies measure time saved or permits added.
+  provisional: true
+limits:
+  - Cannot say how often applicants use the option or what it costs them.
+bias:
+  direction: under
+  case: where the option is enacted
+  reason: Time saved is left out.
+not_modeled_reason: Same as permit_shot_clocks; approval time is not a scenario input.
+cross_check:
+  implementation: null
+  data: null
+  retrocast: null
+last_reviewed: "2026-10-17"

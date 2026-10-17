@@ -1,0 +1,41 @@
+# Lever library entry (levers/README.md, D-103). Documentation and a validated mapping: no model run reads this file.
+schema_version: 1
+id: rehab_vacant_homes
+name: Rehab of vacant and aging homes
+catalog: {section: "5. Existing stock (M6)", row: "Rehab of vacant/aging homes"}
+priority: none
+status: modeled
+summary: >-
+  Vacant or aging homes repaired and returned to use. The value-gap rehab lens reports, per county, whether
+  rehab pays off against rehabbed value, and net homes add long-term vacant homes returned to use (D-061).
+jurisdictions:
+  - place: Pennsylvania
+    measure: Whole-Home Repairs program; county land banks
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+mechanisms:
+  - mechanism: M6
+    change: Homes come back into use from existing buildings where rehab pays off.
+    direction: raises
+    inputs:
+      - {kind: parameter, id: vg_rehab_cost_per_home, file: assumptions/value_gap.yaml}
+      - {kind: parameter, id: vg_vacant_acquisition_share_of_value, file: assumptions/value_gap.yaml}
+      - {kind: parameter, id: vg_rehabbed_value_share, file: assumptions/value_gap.yaml}
+      - {kind: parameter, id: vg_loss_share_of_vacant_exits, file: assumptions/value_gap.yaml}
+    range: {basis: parameter}
+evidence:
+  grade: limited
+  reason: The returned-vacant term carries forward the change between two census survey releases and is the same with or without a program (limit 21).
+  provisional: false
+limits:
+  - Vacant homes returned to use are a trend, not a reform effect (limit 21).
+  - No repair-program input (no rehab subsidy in the lens); a program's added effect is not estimated (needs capability).
+bias:
+  direction: unknown
+  case: for net homes in places with a repair program
+  reason: The trend term already includes whatever programs ran between the two releases.
+cross_check:
+  implementation: null
+  data: ACS other-vacant counts (B25004) in two releases
+  retrocast: null
+records: [D-061]
+last_reviewed: "2026-10-17"

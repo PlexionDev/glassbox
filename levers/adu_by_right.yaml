@@ -1,0 +1,86 @@
+# Lever library entry (levers/README.md, D-103). Documentation and a validated mapping: no model run reads this file.
+schema_version: 1
+id: adu_by_right
+name: ADUs by right
+catalog: {section: "1. Land: where homes are allowed (M1)", row: "ADUs by right"}
+priority: none
+status: modeled
+summary: >-
+  One accessory dwelling unit allowed by right on each single-family lot. Runs as the ADU benchmark
+  (adu_benchmark): eligible lots with room, a detached ADU of at least 600 sq ft, no added parking, and an
+  owner-uptake ramp scaled from California's statewide reform.
+jurisdictions:
+  - place: Pennsylvania
+    measure: HB 2186, PN 3373 (one ADU per lot by right, all municipalities with zoning)
+    primary_text: {status: verified, register_id: null, verified_by: bills/definitions/hb2186.json}
+  - place: Pennsylvania
+    measure: SB 1346, PN 1747 (ADUs by right through the Municipalities Planning Code; Philadelphia and Pittsburgh not reached)
+    primary_text: {status: verified, register_id: null, verified_by: bills/definitions/sb1346.json}
+  - place: California
+    measure: SB 1069, AB 2299 and AB 494 (2016 session)
+    note: Retrocast case validation/retrocasts/cases/ca_adu_2017.json records the reform as summarised there.
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+  - place: New Hampshire
+    measure: SB 146 (Laws of 2016, ch. 6; RSA 674:71-73)
+    note: Retrocast case validation/retrocasts/cases/nh_adu_2017.json records the RSA source notes it was read from.
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+  - place: Oregon, Washington, Montana, Virginia (2026)
+    measure: State ADU laws named in the catalog
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+mechanisms:
+  - mechanism: M1
+    change: Single-family lots with room become eligible for one ADU each.
+    direction: raises
+    inputs:
+      - {kind: parameter, id: adu_per_parcel, file: assumptions/benchmarks.yaml}
+      - {kind: parameter, id: adu_min_size_sqft, file: assumptions/benchmarks.yaml}
+      - {kind: parameter, id: lot_room_min_acres, file: assumptions/eligibility.yaml}
+      - {kind: scenario, id: adu_benchmark}
+    range: {basis: parameter}
+  - mechanism: M2
+    change: No parking space is required for the ADU; the prototype is priced per square foot from California costs.
+    direction: lowers
+    inputs:
+      - {kind: parameter, id: adu_all_in_cost_per_sqft_ca, file: assumptions/scenarios.yaml}
+      - {kind: parameter, id: adu_surface_parking_cost, file: assumptions/scenarios.yaml}
+      - {kind: parameter, id: soft_cost_share, file: assumptions/scenarios.yaml}
+    range: {basis: parameter}
+  - mechanism: M4
+    change: >-
+      By-right approval removes discretionary review. There is no review-procedure setting; the procedure of
+      the reference places is carried inside their observed rates (limit 12).
+    direction: lowers
+    inputs:
+      - {kind: needs_capability, capability: "review-procedure setting (on the deferred list as 'review regime')"}
+      - {kind: parameter, id: adu_construction_months, file: assumptions/scenarios.yaml}
+    range: {basis: parameter}
+  - mechanism: M5
+    change: Owners take up the option at a rate scaled from California by home values, with a ramp and substitution.
+    direction: raises
+    inputs:
+      - {kind: parameter, id: adu_uptake_home_value_elasticity, file: assumptions/scenarios.yaml}
+      - {kind: parameter, id: adu_transfer_factor_outside_ca, file: assumptions/scenarios.yaml}
+      - {kind: parameter, id: adu_place_noise_sd, file: assumptions/scenarios.yaml}
+      - {kind: parameter, id: adu_ramp_years, file: assumptions/scenarios.yaml}
+      - {kind: parameter, id: adu_substitution_share, file: assumptions/scenarios.yaml}
+      - {kind: parameter, id: adu_owner_rule_blocks_share, file: assumptions/scenarios.yaml}
+    range: {basis: parameter}
+evidence:
+  grade: moderate
+  reason: Uptake rests on California's statewide reform and New Hampshire towns, with two tuning retrocasts; county and place ranges still sit high (E-065).
+  provisional: false
+limits:
+  - County and place ranges sit too high and are too narrow at the low end (limit 24, E-060, E-065).
+  - Garage, interior and attached ADUs enter as type shares of one reform (adu_types_* parameters); a bill allowing only some types is not run separately.
+  - Rents of the added homes and who lives in them are not estimated.
+bias:
+  direction: over
+  case: for county and place ADU estimates
+  reason: About half of out-of-state place outcomes fall below the 80% range after E-065 (limit 24).
+cross_check:
+  implementation: California statewide ADU reform (2017) and New Hampshire SB 146 (2017)
+  data: Census BPS and state or town ADU permit counts used in the retrocast cases
+  retrocast: ca_adu_2017
+  note: Also nh_adu_2017 (tuning, in-sample, directional only; D-101). Both are tuning cases, not fresh tests.
+records: [D-075, D-101, E-065]
+last_reviewed: "2026-10-17"

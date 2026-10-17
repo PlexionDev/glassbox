@@ -1,0 +1,52 @@
+# Lever library entry (levers/README.md, D-103). Skeleton: mechanism map and status only; ranges are left to the helper who implements it.
+schema_version: 1
+id: adaptive_reuse
+name: Gap funding for adaptive reuse (office to residential)
+catalog:
+  section: "3. Value and subsidy (M3) and 5. Existing stock (M6)"
+  row: "Gap funding / adaptive reuse (office → residential)"
+  note: Also covers the catalog row "Office conversions" (P1); outcome to be reported with public cost per added home.
+priority: P1
+status: not_modeled
+summary: >-
+  Public gap funding or tax abatements for converting offices to homes. Adds homes from existing buildings (M6)
+  through a subsidy (M3); reported with the public cost per added home.
+jurisdictions:
+  - place: Pittsburgh, PA
+    measure: URA Downtown Conversion Program
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+  - place: Pennsylvania
+    measure: State funding for conversions (catalog reports 22 million of 62.6 million USD)
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+  - place: New York City
+    measure: 467-m tax incentive
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+mechanisms:
+  - mechanism: M6
+    change: Office floor area converted to homes.
+    direction: raises
+    inputs:
+      - {kind: needs_capability, capability: "conversion prototype and convertible office stock by county"}
+    range: {basis: pending, note: "Convertible share of office stock and homes per square foot; source to be found."}
+  - mechanism: M3
+    change: Subsidy per home closes the gap between conversion cost and value.
+    direction: raises
+    inputs:
+      - {kind: needs_capability, capability: "subsidy per home input and public cost per added home output"}
+    range: {basis: pending, note: "Program award per home from program records."}
+evidence:
+  grade: limited
+  reason: Few completed programs with published per-home costs; building suitability varies widely.
+  provisional: true
+limits:
+  - Cannot say which buildings are physically suitable without building-level data.
+bias:
+  direction: under
+  case: where a conversion program is funded
+  reason: Homes from conversions are not counted; where a conversion needs a new-unit permit it may already appear in permit data, so the size of the gap is unclear.
+not_modeled_reason: No conversion prototype or office-stock data.
+cross_check:
+  implementation: Pittsburgh URA Downtown Conversion Program
+  data: null
+  retrocast: null
+last_reviewed: "2026-10-17"

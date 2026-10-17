@@ -1,0 +1,36 @@
+# Lever library entry (levers/README.md, D-103). Skeleton: mechanism map and status only; ranges are left to the helper who implements it.
+schema_version: 1
+id: revolving_funds
+name: Public revolving funds and social housing
+catalog: {section: "3. Value and subsidy: making projects pencil (M3)", row: "Public revolving funds"}
+priority: P2
+status: not_modeled
+summary: >-
+  Public revolving loan funds that finance mixed-income building.
+jurisdictions:
+  - place: Montgomery County MD, Chicago, Atlanta, Seattle, Massachusetts, Michigan, New York, Colorado
+    measure: Montgomery County Housing Production Fund (catalog reports 100 million USD, 3,000+ homes); CO Prop 123; city and state funds
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+mechanisms:
+  - mechanism: M3
+    change: Public construction loans at low cost recycle into new projects.
+    direction: raises
+    inputs:
+      - {kind: needs_capability, capability: "public financing cost and fund size to homes per year"}
+    range: {basis: pending, note: "Homes per dollar of fund; program records (e.g. Montgomery County Housing Production Fund)."}
+evidence:
+  grade: limited
+  reason: A few funds report outputs; long-run results are not yet known.
+  provisional: true
+limits:
+  - Cannot say whether funded homes would have been built anyway.
+bias:
+  direction: under
+  case: where a fund operates
+  reason: Fund-financed homes are not counted.
+not_modeled_reason: No public-financing input.
+cross_check:
+  implementation: null
+  data: null
+  retrocast: null
+last_reviewed: "2026-10-17"

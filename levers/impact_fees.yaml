@@ -1,0 +1,57 @@
+# Lever library entry (levers/README.md, D-103). Documentation and a validated mapping: no model run reads this file.
+schema_version: 1
+id: impact_fees
+name: Impact and tapping fee cuts
+catalog: {section: "2. Cost: what it takes to build (M2)", row: "Impact/tapping fees"}
+priority: none
+status: modeled
+summary: >-
+  Development fees cut. Runs as the fee benchmark ($50,000 per home cut by half, set by the challenge) and a
+  Pennsylvania companion with fees sampled from official municipal schedules.
+jurisdictions:
+  - place: Challenge benchmark
+    measure: Fees cut 50% from $50,000 per home (docs/CHALLENGE_SPEC.md)
+    note: A challenge definition, not a statute.
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+  - place: Pennsylvania
+    measure: Municipalities Planning Code fee limits (Act 209 transportation impact fees)
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+mechanisms:
+  - mechanism: M2
+    change: Fees per home fall; the cost floor falls by the fee saved.
+    direction: lowers
+    inputs:
+      - {kind: parameter, id: fee_baseline_per_unit_usd, file: assumptions/benchmarks.yaml}
+      - {kind: parameter, id: fee_cut_share, file: assumptions/benchmarks.yaml}
+      - {kind: parameter, id: fees_now_pa_urban, file: assumptions/scenarios.yaml}
+      - {kind: parameter, id: fees_now_pa_suburban, file: assumptions/scenarios.yaml}
+      - {kind: parameter, id: fees_now_pa_rural, file: assumptions/scenarios.yaml}
+      - {kind: scenario, id: fee_benchmark}
+      - {kind: stress_test, id: zero_fees}
+    range: {basis: parameter}
+  - mechanism: M5
+    change: More projects pay off; the response follows the spread of project returns and a ramp.
+    direction: raises
+    inputs:
+      - {kind: parameter, id: share_penciling_now, file: assumptions/scenarios.yaml}
+      - {kind: parameter, id: yield_dispersion, file: assumptions/scenarios.yaml}
+      - {kind: parameter, id: fee_response_ramp_years, file: assumptions/scenarios.yaml}
+    range: {basis: parameter}
+evidence:
+  grade: moderate
+  reason: Pennsylvania fee levels are derived from official schedules (validation/pa_fee_sample.json); the response runs through the feasibility logic, not a measured fee elasticity.
+  provisional: false
+limits:
+  - Fees a municipality forgoes and the infrastructure they paid for are not counted (D-021, D-054).
+  - One spread of project returns everywhere (limit 7).
+  - Applied to baseline homes, so it inherits the baseline's low bias (limit 23).
+bias:
+  direction: under
+  case: for the fee increment
+  reason: The increment scales with the baseline, which runs about a fifth low for the median county (limit 23).
+cross_check:
+  implementation: null
+  data: validation/fee_validation.json (fee levels against official schedules)
+  retrocast: null
+records: [D-021, D-054, E-061]
+last_reviewed: "2026-10-17"

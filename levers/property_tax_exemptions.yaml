@@ -1,0 +1,36 @@
+# Lever library entry (levers/README.md, D-103). Skeleton: mechanism map and status only; ranges are left to the helper who implements it.
+schema_version: 1
+id: property_tax_exemptions
+name: Property-tax exemptions for affordable homes
+catalog: {section: "3. Value and subsidy: making projects pencil (M3)", row: "Property-tax exemptions for affordable units"}
+priority: P2
+status: not_modeled
+summary: >-
+  Property-tax exemptions or abatements for affordable or new homes. The catalog marks LERTA as partial through a bill builder; no such component is on this branch.
+jurisdictions:
+  - place: Florida, Washington, Pennsylvania
+    measure: FL Live Local (75-100%), WA MFTE, PA LERTA
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+mechanisms:
+  - mechanism: M3
+    change: Lower property tax raises net operating income for qualifying homes.
+    direction: raises
+    inputs:
+      - {kind: needs_capability, capability: "property tax in the rental pro forma (opex) with an exemption share"}
+    range: {basis: pending, note: "Exemption share and qualifying share of homes; statute and program records."}
+evidence:
+  grade: moderate
+  reason: Exemption programs are well documented; added homes are harder to separate from those built anyway.
+  provisional: true
+limits:
+  - Cannot say how many exempted homes are additional.
+bias:
+  direction: under
+  case: where an exemption applies
+  reason: Higher net income for qualifying homes is left out.
+not_modeled_reason: Rental pro formas use one operating-cost share (opex_vacancy_share) with no tax line; the catalog's LERTA bill-builder item is not on this branch.
+cross_check:
+  implementation: null
+  data: null
+  retrocast: null
+last_reviewed: "2026-10-17"

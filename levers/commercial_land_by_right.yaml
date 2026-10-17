@@ -1,0 +1,59 @@
+# Lever library entry (levers/README.md, D-103). Skeleton: mechanism map and status only; ranges are left to the helper who implements it.
+schema_version: 1
+id: commercial_land_by_right
+name: Housing allowed by right on commercial land
+catalog: {section: "1. Land: where homes are allowed (M1)", row: "Housing allowed by right on commercial land"}
+priority: P1
+status: not_modeled
+summary: >-
+  Homes allowed by right on commercial or mixed-use parcels, sometimes with an affordability set-aside. Needs a
+  new eligibility class (commercial and mixed-use parcels) with a by-right flag.
+jurisdictions:
+  - place: Texas
+    measure: SB 840 (2025)
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+  - place: Florida
+    measure: Live Local Act
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+  - place: California
+    measure: SB 6 and AB 2011
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+  - place: Montana, New Hampshire, Arizona, Maine
+    measure: State laws named in the catalog (ME LD 997); Pew counts 5 states before 2025 and 9 more in 2025
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+mechanisms:
+  - mechanism: M1
+    change: Commercial and mixed-use parcels become eligible for multi-home buildings.
+    direction: raises
+    inputs:
+      - {kind: needs_capability, capability: "eligibility class for commercial and mixed-use parcels (parcel or land-use counts by county)"}
+    range: {basis: pending, note: "Eligible commercial acreage or parcels per county; source to be found (government parcel or land-use data)."}
+  - mechanism: M4
+    change: By-right approval removes rezoning and discretionary review for these parcels.
+    direction: lowers
+    inputs:
+      - {kind: needs_capability, capability: "review-procedure setting (deferred list: 'review regime')"}
+    range: {basis: pending, note: "Approval months with and without rezoning; source to be found."}
+  - mechanism: M5
+    change: Share of eligible commercial parcels redeveloped with homes per year.
+    direction: raises
+    inputs:
+      - {kind: needs_capability, capability: "uptake rate for commercial-to-residential redevelopment (sibling evidence)"}
+      - {kind: parameter, id: midrise_units_per_building, file: assumptions/hazards.yaml, note: "a mid-rise prototype size already exists"}
+    range: {basis: pending, note: "Candidate evidence named in the catalog: Florida Live Local results, Texas early data, California SB 6."}
+evidence:
+  grade: limited
+  reason: The laws are recent; published outcome data are early and few.
+  provisional: true
+limits:
+  - Cannot say which commercial parcels owners would redevelop, or how affordability set-asides change feasibility.
+bias:
+  direction: under
+  case: for states that have enacted it
+  reason: Homes on newly eligible commercial land are not counted.
+not_modeled_reason: No commercial-parcel eligibility class and no uptake evidence in the repo yet.
+cross_check:
+  implementation: Florida Live Local Act; California SB 6 and AB 2011
+  data: null
+  retrocast: null
+last_reviewed: "2026-10-17"

@@ -1,0 +1,75 @@
+# Lever library entry (levers/README.md, D-103). Documentation and a validated mapping: no model run reads this file.
+schema_version: 1
+id: missing_middle
+name: Missing middle in single-family zones
+catalog: {section: "1. Land: where homes are allowed (M1)", row: "Missing middle in single-family zones"}
+priority: none
+status: modeled
+summary: >-
+  Two to six homes allowed on lots restricted to single-family homes, up to three stories. Runs as the
+  missing-middle benchmark: a house is bought, torn down and replaced by a 2-6 home building, at a rate
+  anchored on Portland's 2021 reform.
+jurisdictions:
+  - place: Pennsylvania
+    measure: HB 2185, PN 2841 (duplex to quadplex where single-family homes are allowed)
+    primary_text: {status: verified, register_id: null, verified_by: bills/definitions/hb2185.json}
+  - place: Portland, OR
+    measure: Residential Infill Project, Ordinance 190093 As Amended (2020)
+    note: Retrocast case validation/retrocasts/cases/portland_rip_2020.json lists the official records it was read from.
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+  - place: Minneapolis, MN
+    measure: Ordinance 2019-048 (up to three homes in R1-R2B)
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+  - place: Oregon, Washington, Montana, Maine
+    measure: OR HB 2001, WA HB 1110, MT (2023), ME (as named in the catalog)
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+mechanisms:
+  - mechanism: M1
+    change: Lots zoned for single-family homes only may hold 2-6 homes, up to three stories.
+    direction: raises
+    inputs:
+      - {kind: parameter, id: middle_min_units, file: assumptions/benchmarks.yaml}
+      - {kind: parameter, id: middle_max_units, file: assumptions/benchmarks.yaml}
+      - {kind: parameter, id: middle_max_stories, file: assumptions/benchmarks.yaml}
+      - {kind: scenario, id: missing_middle_benchmark}
+    range: {basis: parameter}
+  - mechanism: M2
+    change: >-
+      Cost per home from a Portland range; land as a share of the median home value. Where a bill also removes
+      parking minimums for these buildings, builders provide the parking scenario's spaces built anyway.
+    direction: lowers
+    inputs:
+      - {kind: parameter, id: mm_hard_cost_per_unit_portland, file: assumptions/scenarios.yaml}
+      - {kind: parameter, id: mm_land_to_median_value, file: assumptions/scenarios.yaml}
+      - {kind: flag, id: middle-parking, note: "market = minimums removed (HB 2185, D-093)"}
+    range: {basis: parameter}
+  - mechanism: M5
+    change: Homes per 1,000 eligible lots a year at Portland's rate, adjusted by the share of projects that pay off locally.
+    direction: raises
+    inputs:
+      - {kind: parameter, id: mm_portland_rate_per_1000, file: assumptions/scenarios.yaml}
+      - {kind: parameter, id: mm_share_penciling_portland, file: assumptions/scenarios.yaml}
+      - {kind: parameter, id: mm_units_per_project, file: assumptions/scenarios.yaml}
+      - {kind: parameter, id: mm_ramp_years, file: assumptions/scenarios.yaml}
+      - {kind: parameter, id: mm_substitution_share, file: assumptions/scenarios.yaml}
+    range: {basis: parameter}
+evidence:
+  grade: limited
+  reason: The rate comes from one city's multi-rule package; the Portland retrocast's median ran high about 8x (D-099, tuning).
+  provisional: false
+limits:
+  - Portland's rate comes as a package; a narrower bill borrows the whole package's rate (limit 13).
+  - Teardown and rebuild only; conversions and lot splits are not priced (limit 5).
+  - No cost step for 3-6 home buildings and homes per project do not depend on lot size (limits 3, 4).
+  - Rate sensitivity is about twice ADU's and untested against published evidence (limit 25, D-095).
+bias:
+  direction: over
+  case: for bills narrower than Portland's package
+  reason: Limit 13; the Portland retrocast's actual fell below the 80% range (D-099).
+cross_check:
+  implementation: Portland Residential Infill Project (2021); Minneapolis 2040 (2020)
+  data: City permit counts by structure type (Census BPS place files)
+  retrocast: portland_rip_2020
+  note: Also mpls_2040_2019 (tuning). Both are tuning cases.
+records: [D-025, D-095, D-096, D-099]
+last_reviewed: "2026-10-17"

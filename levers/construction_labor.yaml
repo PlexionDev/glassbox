@@ -1,0 +1,50 @@
+# Lever library entry (levers/README.md, D-103). Skeleton: mechanism map and status only; ranges are left to the helper who implements it.
+schema_version: 1
+id: construction_labor
+name: Construction labour supply and immigration enforcement (stress scenario)
+catalog: {section: "2. Cost: what it takes to build (M2)", row: "Construction labor / immigration enforcement"}
+priority: P1
+status: partial
+summary: >-
+  A smaller construction workforce raises costs and limits how much builders can take on. A labour-tightness
+  term was tested and not kept (E-031); only the generic cost-drift stress can stand in for it today.
+jurisdictions:
+  - place: United States
+    measure: Immigration enforcement; catalog reports about a quarter to a third of construction workers are foreign-born
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+mechanisms:
+  - mechanism: M2
+    change: Labour costs rise when the workforce shrinks.
+    direction: raises
+    inputs:
+      - {kind: parameter, id: cost_to_value_drift_pct, file: assumptions/baseline.yaml}
+      - {kind: needs_capability, capability: "labour cost input by county (E-031 found no term worth keeping)"}
+    range: {basis: pending, note: "Labour share of cost and its response to workforce change; source to be found (BLS, ACS)."}
+  - mechanism: M5
+    change: Builder capacity falls, capping homes started per year.
+    direction: lowers
+    inputs:
+      - {kind: needs_capability, capability: "capacity limiter from builder establishments or workers (County Business Patterns; E-070 tested a baseline term)"}
+    range: {basis: pending, note: "Capacity elasticity; source to be found."}
+stress_scenario:
+  design: Combine a cost-drift stress with a capacity cap once a capacity input exists; until then cost drift only.
+  inputs:
+    - {kind: parameter, id: cost_to_value_drift_pct, file: assumptions/baseline.yaml}
+  run: false
+evidence:
+  grade: limited
+  reason: E-031 found at most a weak relation between local labour tightness and permit valuations.
+  provisional: true
+limits:
+  - Cannot separate labour from other costs; no capacity limit in production.
+bias:
+  direction: over
+  case: if the construction workforce shrinks after the data's last year
+  reason: Costs and capacity in the data reflect the earlier workforce.
+not_modeled_reason: E-031 tested a labour-tightness term and did not keep it; no capacity limiter in production.
+cross_check:
+  implementation: null
+  data: validation/cost_labour_validation.json
+  retrocast: null
+records: [E-031]
+last_reviewed: "2026-10-17"

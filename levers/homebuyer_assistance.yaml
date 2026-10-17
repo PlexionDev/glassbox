@@ -1,0 +1,50 @@
+# Lever library entry (levers/README.md, D-103). Disclosed only (priority D): listed in the limits register (D-104); no model run reads this file.
+schema_version: 1
+id: homebuyer_assistance
+name: Homebuyer assistance (demand side)
+catalog: {section: "3. Value and subsidy: making projects pencil (M3)", row: "Homebuyer assistance (demand side)"}
+priority: D
+status: disclosed_only
+summary: >-
+  Down-payment grants or loans for buyers. Raises what buyers can pay; supply responds only through higher
+  values, and part of the aid goes into prices.
+jurisdictions:
+  - place: Utah, Pennsylvania
+    measure: State programs and proposals named in the catalog
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+mechanisms:
+  - mechanism: M7
+    change: More households can buy at a given price.
+    direction: raises
+    inputs:
+      - {kind: parameter, id: vg_down_payment_share, file: assumptions/value_gap.yaml, note: "value-gap lens only"}
+      - {kind: parameter, id: vg_front_end_dti, file: assumptions/value_gap.yaml, note: "value-gap lens only"}
+    range: {basis: not_quantified, note: "Program size per county is not an input; no magnitude is used."}
+  - mechanism: M3
+    change: Higher values for homes buyers can now afford; part of the aid is passed into prices.
+    direction: raises
+    inputs:
+      - {kind: needs_capability, capability: "buyer-side value input in scenario pro formas"}
+    range: {basis: not_quantified, note: "Direction only."}
+evidence:
+  grade: limited
+  reason: Program evaluations focus on buyers helped, not homes built; the split between prices and building is not well measured.
+  provisional: false
+limits:
+  - Cannot say how much of the aid becomes higher prices rather than more homes.
+bias:
+  direction: under
+  case: where a large program is funded
+  reason: Higher buyer budgets raise values and so feasibility a little; the effect on permits is likely small.
+not_modeled_reason: >-
+  It acts on demand, not on what may be built or what it costs; buyer budgets enter only the value-gap lens,
+  and program sizes by county are not inputs.
+register:
+  change: what buyers can pay, and through it home values
+  why_not_modeled: demand-side; buyer budgets enter only the value-gap lens; program size by county is not an input
+cross_check:
+  implementation: null
+  data: null
+  retrocast: null
+records: [D-104]
+last_reviewed: "2026-10-17"

@@ -1,0 +1,470 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Glassbox lever library entry",
+  "description": "One housing policy lever described as changes to mechanisms M1-M7 (levers/README.md, D-103). Documentation and a validated mapping only: no model run reads it. Rules the schema cannot express (input references exist, range basis, priority/status pairs) are checked by levers/validate.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "name",
+    "catalog",
+    "priority",
+    "status",
+    "summary",
+    "jurisdictions",
+    "mechanisms",
+    "evidence",
+    "limits",
+    "bias",
+    "cross_check",
+    "last_reviewed"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "enum": [
+        1
+      ]
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "catalog": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "section",
+        "row"
+      ],
+      "properties": {
+        "section": {
+          "type": "string",
+          "minLength": 1
+        },
+        "row": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "none",
+        "P1",
+        "P2",
+        "D"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "modeled",
+        "partial",
+        "not_modeled",
+        "disclosed_only"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "jurisdictions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/jurisdiction"
+      }
+    },
+    "mechanisms": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/mechanism"
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "grade",
+        "reason",
+        "provisional"
+      ],
+      "properties": {
+        "grade": {
+          "type": "string",
+          "enum": [
+            "strong",
+            "moderate",
+            "limited"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provisional": {
+          "type": "boolean"
+        }
+      }
+    },
+    "limits": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "bias": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "direction",
+        "case",
+        "reason"
+      ],
+      "properties": {
+        "direction": {
+          "type": "string",
+          "enum": [
+            "over",
+            "under",
+            "unknown"
+          ]
+        },
+        "case": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "not_modeled_reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "register": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "change",
+        "why_not_modeled"
+      ],
+      "description": "Short row for the limits register in docs/MODEL_AND_ASSUMPTIONS.md (D-104); required for priority D.",
+      "properties": {
+        "change": {
+          "type": "string",
+          "minLength": 1
+        },
+        "why_not_modeled": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "stress_scenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "design",
+        "inputs",
+        "run"
+      ],
+      "properties": {
+        "design": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inputs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/input"
+          }
+        },
+        "run": {
+          "type": "boolean"
+        }
+      }
+    },
+    "cross_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "implementation",
+        "retrocast"
+      ],
+      "properties": {
+        "implementation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "data": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "retrocast": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[DE]-[0-9]{3}$"
+      }
+    },
+    "last_reviewed": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    }
+  },
+  "$defs": {
+    "jurisdiction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "place",
+        "measure",
+        "primary_text"
+      ],
+      "properties": {
+        "place": {
+          "type": "string",
+          "minLength": 1
+        },
+        "measure": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "primary_text": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "register_id",
+            "verified_by"
+          ],
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "unverified",
+                "verified"
+              ]
+            },
+            "register_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "verified_by": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "mechanism": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mechanism",
+        "change",
+        "direction",
+        "inputs",
+        "range"
+      ],
+      "properties": {
+        "mechanism": {
+          "type": "string",
+          "enum": [
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7"
+          ]
+        },
+        "change": {
+          "type": "string",
+          "minLength": 1
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "raises",
+            "lowers",
+            "mixed",
+            "unknown"
+          ]
+        },
+        "inputs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/input"
+          }
+        },
+        "range": {
+          "$ref": "#/$defs/range"
+        }
+      }
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "parameter",
+            "overlay_parameter",
+            "flag",
+            "scenario",
+            "stress_test",
+            "bill_definition",
+            "needs_capability"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "capability": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "range": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "basis"
+      ],
+      "properties": {
+        "basis": {
+          "type": "string",
+          "enum": [
+            "parameter",
+            "sourced",
+            "derived",
+            "judgment",
+            "pending",
+            "not_quantified"
+          ]
+        },
+        "value": {
+          "type": "number"
+        },
+        "distribution": {
+          "$ref": "#/$defs/distribution"
+        },
+        "units": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "citation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "distribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "fixed",
+            "uniform",
+            "triangular",
+            "normal"
+          ]
+        },
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "mode": {
+          "type": "number"
+        },
+        "mean": {
+          "type": "number"
+        },
+        "sd": {
+          "type": "number"
+        }
+      }
+    }
+  }
+}
