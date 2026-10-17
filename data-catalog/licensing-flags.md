@@ -2,7 +2,7 @@
 
 Every catalogued dataset whose `license_ok` is not *yes*, grouped by status. Generated from `catalog.json`; reasons are the checker's notes (shortened). Datasets marked *no* are also listed in `not-usable.md`.
 
-## Restricted (share-alike, no redistribution, automation banned, registration, revocable or unusual conditions) — 43
+## Restricted (share-alike, no redistribution, automation banned, registration, revocable or unusual conditions) — 44
 
 | id | title | license / terms | reason |
 |---|---|---|---|
@@ -10,6 +10,7 @@ Every catalogued dataset whose `license_ok` is not *yes*, grouped by status. Gen
 | `US-building_footprints-osm` | OpenStreetMap | ODbL 1.0; attribution + share-alike | Share-alike on derived databases; attribution required. Geofabrik extracts not probed. |
 | `US-building_footprints-overture` | Overture Maps buildings theme | Buildings theme: ODbL (OSM-derived) with CC BY 4.0 (Esri), ODbL (Microsoft ML), CC BY 4.0 (Google) components | Whole theme carries ODbL obligations. Bucket listing not probed. |
 | `US-land_cover-nasa-lulc` | NASA land cover products (e.g., MODIS MCD12Q1) | NASA data generally open; Earthdata Login required for download | Not probed (brief). Coarser than NLCD; adds nothing for parcel/jurisdiction housing modeling. Earthdata login requirement from general knowledge = unverified here. |
+| `US-other-code-host-ecode360` | eCode360 municipal code library | Terms of Use: nonexclusive, revocable, limited licence; uses not expressly permitted are a breach (search snippet; page 403) | Terms page and code pages return 403 to automated clients; not scraped or cited as a source (W4, D-109). |
 | `US-other-census-api` | Census Data API (ACS, CBP, etc.) | US federal government work (public domain); API ToS requires notice 'uses the Census Bureau Data API but is not endorsed...' | Keyless requests now rejected (missing_key page). Key needs registration (form) -> not usable for keyless runs; use Summary File / FTP paths instead. |
 | `US-other-earthexplorer` | USGS EarthExplorer | US federal government work (public domain) | Search UI open; page shows Login. Downloads/M2M API require USGS ERS account (standard practice; not tested per no-login rule). |
 | `US-other-fannie-hpsi` | Fannie Mae Home Purchase Sentiment Index (National Housing Survey) | Copyright Fannie Mae (per FRED series notes); fanniemae.com terms page not located (guessed URL 404) | FRED lists HPSI as DISCONTINUED (2011-03 to 2025-09); press reports NHS suspended 2025. fanniemae.com page still describes it. Status unverified on publisher site. |
@@ -50,10 +51,13 @@ Every catalogued dataset whose `license_ok` is not *yes*, grouped by status. Gen
 | `TN-parcels-tnmap` | Tennessee Property Boundaries Public Use (TNMap) | Comptroller disclaimer; description says intended for state agencies with approved access | Same Comptroller source -> treat as restricted. PII: OWNER, OWNER2, ADDRESS. No land use field in layer. Count note: 9. |
 | `VA-zoning-atlas` | Virginia Zoning Atlas | National Zoning Atlas terms | Part of NZA -> restricted by project decision. Completed Nov 2025 per Virginia Housing. |
 
-## Unknown (no license or terms found — must be read before use) — 156
+## Unknown (no license or terms found — must be read before use) — 159
 
 | id | title | license / terms | reason |
 |---|---|---|---|
+| `US-other-code-host-amlegal` | American Legal Publishing Code Library | Terms not read (host 403) | Not opened by the W4 tracker research (D-109); municipal sources used instead. |
+| `US-other-code-host-municode` | Municode Library | Terms not read (host 403) | Not opened by the W4 tracker research (D-109); municipal sources used instead. |
+| `US-other-code-host-zoninghub` | ZoningHub (General Code zoning maps and codes) | Terms not read | Not opened by the W4 tracker research (D-109). |
 | `US-other-fcc-bdc` | FCC National Broadband Map (BDC) availability | Terms not read (host 403). Location Fabric (location_id -> coordinates) needs separate license | broadbandmap.fcc.gov 403s our UA. Bulk via interactive UI; API needs account username + hash token (search). Not keyless. |
 | `US-other-furman-lurt` | NYU Furman Center Land Use Reform Tracker |  | Launched 2026; host 403 (Cloudflare challenge) to our UA. Terms and export option unverified. |
 | `US-other-obi-zrt` | Othering & Belonging Institute Zoning Reform Tracker |  | Page read; no download link or license statement found. Metadata page: /zoning-reform-tracker-database-metadata. State-level reforms planned. |

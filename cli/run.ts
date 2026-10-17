@@ -71,6 +71,8 @@ import {
   validateAssumptions,
   type AssumptionFile,
   type AduCurrentLaw,
+  type LocalAduLaw,
+  type LocalAduTown,
   type CountyContext,
   type HazardProfile,
   type HazardPrototype,
@@ -193,6 +195,15 @@ if (PLACE_OTHER_COUNTIES.length && !values.place) throw new Error("--place-other
 if (PLACE_OTHER_COUNTIES.some((g, i) => !/^\d{5}$/.test(g) || g === values["place-county"] || PLACE_OTHER_COUNTIES.indexOf(g) !== i)) throw new Error(`--place-other-counties ${values["place-other-counties"]}: distinct 5-digit county FIPS other than --place-county`);
 if (PLACE_PRIMARY_SHARE !== undefined && !(PLACE_PRIMARY_SHARE > 0 && PLACE_PRIMARY_SHARE < 1)) throw new Error(`--place-primary-share ${values["place-primary-share"]}: the primary county's share of the city's homes, in (0, 1)`);
 // D-101: an as-of run dated before a state's ADU law took effect runs without it (the law is the reform being forecast).
+/** Local implementation tracker (W4, D-109): today's municipal ADU rules for a state with no state ADU law. Read for
+ *  state runs of today's data only: an as-of run (retrocast) uses no tracker, since it records today's rules. */
+interface TrackerTown { geoid: string; name: string; county: string; place_geoid?: string | null; sf_detached: number; renter_share_detached: number;
+  adu: { status: "adopted" | "partial" | "not_adopted" | "unknown"; occupancy: string; parking_spaces_required: number | null } }
+interface TrackerFile { state: string; label: string; parking_unknown_spaces: number; county_sf_detached: Record<string, number>; municipalities: TrackerTown[] }
+const TRACKER_PATH = `assumptions/local_implementation/${stateFips}.json`;
+const TRACKER_TEXT = existsSync(TRACKER_PATH) && !values["as-of"] ? readFileSync(TRACKER_PATH, "utf8") : "";
+const TRACKER = TRACKER_TEXT ? (JSON.parse(TRACKER_TEXT) as TrackerFile) : undefined;
+if (TRACKER && TRACKER.state !== stateFips) throw new Error(`${TRACKER_PATH}: state ${TRACKER.state} is not ${stateFips}`);
 const aduLawInForce = (st: string) => !!ADU_CURRENT_LAW[st] && !(asOf && asOf.as_of_date < ADU_CURRENT_LAW[st]!.inForceFrom);
 const SCORE_WEIGHTS = values["score-weights"] ? new Map(values["score-weights"].split(",").map((kv, i, all) => {
   const parts = kv.split("="), [g, w] = parts;
@@ -372,7 +383,12 @@ async function main(): Promise<void> {
   const dg = file("demographics");
   const refitAdded = files.find((f) => f.version.startsWith("retrocast-refit"));
   const overlayIds = REFIT && existsSync(`${REFIT}/${values.overlay}`) ? (parseYaml(readFileSync(`${REFIT}/${values.overlay}`, "utf8")) as AssumptionFile).parameters.map((q) => q.id) : [];
-  const ids = [...scen.parameters, ...hz.parameters, ...vg.parameters, ...dg.parameters, ...(refitAdded?.parameters ?? [])].map((p) => p.id);
+  // The local-rules parameters (W4, D-109) are drawn only when a tracker applies, so states without one keep their
+  // draws, variance shares and futures exactly as before.
+  const ids = [...scen.parameters, ...hz.parameters, ...vg.parameters, ...dg.parameters, ...(refitAdded?.parameters ?? [])].map((p) => p.id)
+    .filter((id) => TRACKER || !id.startsWith("local_adu_"));
+  // Scenarios other than ADU never read them: their squared-correlation shares leave them out (D-109).
+  const idsNotAdu = ids.filter((id) => !id.startsWith("local_adu_"));
   const pins = [...pinsAll];
   // P1 lever 1 (E-078): its own parameter file, loaded only with the flag, so no other run sees it.
   const CBR = values["commercial-by-right"] as CommercialVariant | undefined;
@@ -722,6 +738,30 @@ async function main(): Promise<void> {
     const law = aduLawInForce(stateFips) ? ADU_CURRENT_LAW[stateFips] : undefined;
     return law && { label: law.label, ownerOccupancyShare: get(p, law.ownerOccupancyShare), ownerRuleBlocks: get(p, "adu_owner_rule_blocks_share"), parkingShare: get(p, law.parkingShare), parkingSpaceCost: get(p, "adu_surface_parking_cost") };
   };
+  // Local ADU rules town by town (W4, D-109): each tracked town's share of its county's single-family detached homes
+  // (ACS B25024_002), status and modifiers; towns a run excludes (--exclude-places) leave the county's mix, and the
+  // remaining weights are taken relative to the lots the reform still reaches.
+  const localTowns: Map<string, LocalAduTown[]> | undefined = TRACKER && !aduLawInForce(stateFips) ? new Map() : undefined;
+  if (localTowns && TRACKER) {
+    const excluded = new Set(EXCLUDE.map((e) => e.place));
+    for (const t of TRACKER.municipalities) {
+      if (t.adu.status === "unknown" || (t.place_geoid && excluded.has(t.place_geoid))) continue;
+      const c = contexts.find((x) => x.geoid === t.county);
+      if (!c) continue; // county not in this run (fixtures, or no full permit record)
+      const countyLots = TRACKER.county_sf_detached[t.county];
+      if (!(countyLots! > 0)) throw new Error(`${TRACKER_PATH}: county ${t.county} has no single-family detached count`);
+      const reach = c.reformReach?.lots ?? 1;
+      if (!(reach > 0)) continue;
+      const list = localTowns.get(t.county) ?? [];
+      list.push({ weight: t.sf_detached / countyLots! / reach, status: t.adu.status, ownerRequired: t.adu.occupancy === "owner_required",
+        parkingSpaces: t.adu.parking_spaces_required ?? TRACKER.parking_unknown_spaces, renterShareDetached: t.renter_share_detached });
+      localTowns.set(t.county, list);
+    }
+  }
+  const localAduLaw = (p: Draws): LocalAduLaw | undefined => localTowns && TRACKER && {
+    label: TRACKER.label, towns: localTowns, partialCredit: get(p, "local_adu_partial_credit"), unknownInForce: get(p, "local_adu_unknown_in_force"),
+    ownerRuleBlocks: get(p, "adu_owner_rule_blocks_share"), parkingSpaceCost: get(p, "adu_surface_parking_cost"),
+  };
   // Hazard construction costs and insurance (D-055), recomputed for each set of draws so the sensitivity panel sees them.
   // Speed (E-025, exact): four parts (adu, middle, midrise, own), each computed only when a scenario needs it and
   // cached by the parameters it actually read, so pinning a midrise parameter never recomputes ADU hazards; reference
@@ -783,7 +823,7 @@ async function main(): Promise<void> {
   const calibrationCreditFor = (D: number) => stressCredit && D === draws
     ? { riskPremium: get(unpinned, "risk_premium_small_builder"), constructionSpread: get(unpinned, "construction_rate_spread") } : undefined;
   const scenarios = (p: Draws, D: number, baseCY: Float64Array[][]) => ({
-    adu: () => (ensureHazards(p, D, "adu"), runAduBenchmark({ counties: contexts, reference: aduRef, treasury10y: treasuryForProjects, years, draws: D, params: p, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(p), calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS, calibrationCredit: calibrationCreditFor(D), priorRate: usePrior ? { urban: get(p, priorIds.urban), "not urban": get(p, priorIds["not urban"]) } : undefined, calibrationShare: detachedShareFor(p), seed, ...(SCORE_WEIGHTS ? { countyWeights: SCORE_WEIGHTS } : {}) })),
+    adu: () => (ensureHazards(p, D, "adu"), runAduBenchmark({ counties: contexts, reference: aduRef, treasury10y: treasuryForProjects, years, draws: D, params: p, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(p), localLaw: localAduLaw(p), calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS, calibrationCredit: calibrationCreditFor(D), priorRate: usePrior ? { urban: get(p, priorIds.urban), "not urban": get(p, priorIds["not urban"]) } : undefined, calibrationShare: detachedShareFor(p), seed, ...(SCORE_WEIGHTS ? { countyWeights: SCORE_WEIGHTS } : {}) })),
     middle: () => (ensureHazards(p, D, "middle"), runMissingMiddleBenchmark({ counties: contexts, reference: mmRef, treasury10y: treasuryForProjects, years, draws: D, params: p, minUnits: v(bench, "middle_min_units"), maxUnits: v(bench, "middle_max_units"), rateShift: shift0 / 100, costFactor: costFactorMid, premiumShift, ...(MARKET_PARKING ? { marketParking: true } : {}) })),
     parking: () => (ensureHazards(p, D, "own"), runParkingBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p })),
     tod: (homes = todHomes, market = true) => (ensureHazards(p, D, "midrise"), runTodBenchmark({ counties: contexts, stationAreaHomes: homes, years, draws: D, params: p, anchor: market ? todAnchor : undefined, treasury10y, rateShift: shift0 / 100, costFactor: costFactorMid, premiumShift })),
@@ -894,7 +934,7 @@ async function main(): Promise<void> {
     // Existing panel's view for comparison (D-027): squared correlation over the main draws, tornado at the sensitivity draws.
     const compare = (name: "parking" | "fees") => {
       const res = main0[name]();
-      const shares = varianceShares(params, res.stateTotalDraws, ids);
+      const shares = varianceShares(params, res.stateTotalDraws, idsNotAdu);
       const sp = drawParameters(files, ids, SENSITIVITY_DRAWS, seed);
       const sb = runBase(input, SENSITIVITY_DRAWS, sp);
       const bars = tornado((q) => scenarios(q, SENSITIVITY_DRAWS, sb.countyYearDraws!)[name]().state.total.p50, sp, readSets[name]).filter((b) => b.swing > 0);
@@ -990,7 +1030,7 @@ async function main(): Promise<void> {
   // each with its own size, cost, rent, eligible-lot share and share of California's permits. Never part of the benchmark.
   const TYPE_NAMES = { garage: "garage_conversion", interior: "interior_conversion_or_junior_adu", attached: "attached_addition" } as const;
   const aduTypes = !typesAllowed ? [] : timed("adu other types", () => (Object.keys(TYPE_NAMES) as (keyof typeof TYPE_NAMES)[]).map((k) => runAduBenchmark({
-    counties: contexts, reference: aduRef, treasury10y: treasuryForProjects, years, draws, params, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(params),
+    counties: contexts, reference: aduRef, treasury10y: treasuryForProjects, years, draws, params, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(params), localLaw: localAduLaw(params),
     calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS, calibrationCredit: calibrationCreditFor(draws), seed,
     priorRate: usePrior ? { urban: get(params, priorIds.urban), "not urban": get(params, priorIds["not urban"]) } : undefined,
     variant: { name: TYPE_NAMES[k], sqft: get(params, `adu_types_sqft_${k}`), costRatio: get(params, `adu_types_cost_ratio_${k}`), rentRatio: get(params, `adu_types_rent_ratio_${k}`),
@@ -1294,7 +1334,7 @@ async function main(): Promise<void> {
   // Build-time cache (E-028): keyed to the model code, assumption files, input tables, state, seed, pins and both draw
   // counts (the variance shares come from the main draws), so any change to the assumptions version rebuilds it.
   const sensKeyFor = (mainDraws: number) => {
-    const h = createHash("sha256").update(BASELINE_METHOD).update(stateFips).update(texts).update(String(seed));
+    const h = createHash("sha256").update(BASELINE_METHOD).update(stateFips).update(texts).update(TRACKER_TEXT).update(String(seed));
     for (const f of readdirSync("model/src").filter((n) => n.endsWith(".ts")).sort()) h.update(readFileSync(`model/src/${f}`));
     for (const tb of TABLES) if (existsSync(`${DATA}/${tb}.parquet`)) h.update(readFileSync(`${DATA}/${tb}.parquet`));
     if (existsSync(RANGE_ERRORS_PATH)) h.update(readFileSync(RANGE_ERRORS_PATH));
@@ -1330,7 +1370,7 @@ async function main(): Promise<void> {
       scenarios: Object.fromEntries(
         (["adu", "middle", "parking", "tod", "fees"] as const).map((name) => {
           const res = { adu, middle, parking, tod, fees }[name];
-          return [name, { tornado: bars(name).map((b) => ({ id: b.id, label: b.label, evidence: b.evidence, low_value: b.lowValue, high_value: b.highValue, result_at_low: Math.round(b.resultAtLow), result_at_high: Math.round(b.resultAtHigh), swing: Math.round(b.swing) })), variance: varianceShares(params, res.stateTotalDraws, ids) }];
+          return [name, { tornado: bars(name).map((b) => ({ id: b.id, label: b.label, evidence: b.evidence, low_value: b.lowValue, high_value: b.highValue, result_at_low: Math.round(b.resultAtLow), result_at_high: Math.round(b.resultAtHigh), swing: Math.round(b.swing) })), variance: varianceShares(params, res.stateTotalDraws, name === "adu" ? ids : idsNotAdu) }];
         }),
       ),
     };
@@ -1416,6 +1456,16 @@ async function main(): Promise<void> {
       all_types_five_year_total: { ...roundRange(range(allTypesDraws)), note: "detached benchmark + other types, summed draw by draw" },
     } } : { adu_types_variant: { status: "not run as of a past date: the type shares are post-2017 evidence (set them in the case overlay to run it)" } }),
     ...(exclusionOut ? { excluded_places: exclusionOut } : {}),
+    ...(localTowns && TRACKER ? { local_implementation: {
+      tracker: TRACKER_PATH, label: TRACKER.label, decision: "D-109",
+      municipalities_tracked: TRACKER.municipalities.length,
+      status_counts: Object.fromEntries(["adopted", "partial", "not_adopted", "unknown"].map((k) => [k, TRACKER.municipalities.filter((t) => t.adu.status === k).length])),
+      share_of_state_sf_detached_tracked: Number((TRACKER.municipalities.reduce((a, t) => a + t.sf_detached, 0) / Object.values(TRACKER.county_sf_detached).reduce((a, x) => a + x, 0)).toFixed(4)),
+      share_of_state_sf_detached_known_status: Number((TRACKER.municipalities.filter((t) => t.adu.status !== "unknown").reduce((a, t) => a + t.sf_detached, 0) / Object.values(TRACKER.county_sf_detached).reduce((a, x) => a + x, 0)).toFixed(4)),
+      applies_to: ["adu_benchmark (and ADU types): increment over each town's current rules"],
+      not_applied: { missing_middle_benchmark: "duplex status recorded only; single-family-only zoning shares come from zoning layers (D-045)", fees: "recorded only; ADU costs are all-in survey costs", permit_timelines: "recorded only" },
+      method: "Per county: share already in force = Σ tracked towns' weight × credit (adopted 1, partial local_adu_partial_credit, not adopted 0) × parking factor × owner factor + untracked or unknown lots × local_adu_unknown_in_force; the ADU increment is the benchmark × (1 − that share).",
+    } } : {}),
     ...(lotSize ? { min_lot_size_scenario: { ...scenarioJson(lotSize), reference_county: lotSize.reference,
       method: "E-071 (off by default): missing middle's adoption mechanism and pro forma with the lot-size inputs (ls_* from the refit overlay): an owner or builder buys a house at the county median value × a land factor, splits the lot and builds u small-lot homes (net u − 1); the reference county's small-lot rate per 1,000 eligible lots, anchored to its share that pencils and shifted by this county's yield relative to the reference; eligible lots × ls_eligible_share (the place's county: ls_place_eligible_share when given); hazard costs and insurance relative to the reference; eligible lots not rescaled by lot room (the rate is per eligible lot); no homes in the first ls_delay_years reported years. With the reference equal to the county, today's rates and the default cost drift, the anchor and pro forma cancel and the rate passes through.",
       gross_homes_net_of_substitution_five_year: roundRange(range(Float64Array.from({ length: draws }, (_, d) => lotSize.grossNetOfSubstitutionCountyTotalDraws.reduce((t, c) => t + c[d]!, 0)))) } } : {}),

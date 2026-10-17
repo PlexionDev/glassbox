@@ -17,6 +17,9 @@ import {
   normalizedAduShares,
   runFeeBenchmark,
   runTodBenchmark,
+  localLawShare,
+  type LocalAduLaw,
+  type LocalAduTown,
   type AssumptionFile,
   type CountyContext,
 } from "../../model/index.ts";
@@ -196,6 +199,43 @@ test("ADU current law (D-052): increment + current law alone = the full benchmar
   alone = all - inc;
   assert.ok(inc > 0 && alone > inc, "current law alone carries most of the benchmark output");
   assert.ok(run(1, 1).state.total.p50 > some.state.total.p50);
+});
+
+test("Local ADU rules town by town (W4, D-109): the town mix reduces to the state-law formula, and unknown lots take the default", () => {
+  const f = (x: number) => new Float64Array(D).fill(x);
+  const law = (unknown: number, partial = 0.5): LocalAduLaw => ({ label: "towns", towns: new Map(), partialCredit: f(partial), unknownInForce: f(unknown),
+    ownerRuleBlocks: params.get("adu_owner_rule_blocks_share")!, parkingSpaceCost: params.get("adu_surface_parking_cost")! });
+  const town = (over: Partial<LocalAduTown> = {}): LocalAduTown => ({ weight: 0.25, status: "adopted", ownerRequired: false, parkingSpaces: 0, renterShareDetached: 0.2, ...over });
+  const pf = (k: number) => 1 - 0.1 * k; // a stand-in parking factor
+  // No towns: every lot takes the unknown default (0 = the old county assumption).
+  assert.equal(localLawShare(undefined, law(0), 0, pf), 0);
+  assert.equal(localLawShare([], law(0.3), 0, pf), 0.3);
+  // One adopted town with no rules covering all lots: everything is already allowed.
+  assert.equal(localLawShare([town({ weight: 1 })], law(0.3), 0, pf), 1);
+  // Not adopted contributes nothing; partial takes its credit; unknown lots take the default.
+  const s = localLawShare([town({ status: "not_adopted" }), town({ status: "partial" }), town()], law(0.2, 0.4), 0, pf);
+  assert.ok(Math.abs(s - (0.25 * 0.4 + 0.25 + 0.25 * 0.2)) < 1e-12);
+  // Modifiers: the same terms as a state law (D-052) with share 1.
+  const blocks = params.get("adu_owner_rule_blocks_share")![3]!;
+  const m = localLawShare([town({ weight: 1, ownerRequired: true, parkingSpaces: 2 })], law(0), 3, pf);
+  assert.ok(Math.abs(m - (1 - 0.2 * blocks) * pf(2)) < 1e-12);
+  assert.throws(() => localLawShare([town({ weight: 0.7 }), town({ weight: 0.7 })], law(0), 0, pf), /sum to/);
+  // In the benchmark: an all-adopted county with no rules leaves nothing to add; an empty mix with default 0 is the
+  // full benchmark exactly; a state law and local rules are never combined.
+  const c = [county({ renterShareDetached: 0.2 })];
+  const full = adu(c).stateTotalDraws;
+  const run = (l: LocalAduLaw) => runAduBenchmark({ counties: c, reference: ref, treasury10y: 0.043, years, draws: D, params, minSqft: 600, localLaw: l, calibration });
+  assert.deepEqual(run(law(0)).stateTotalDraws, full);
+  const all = law(0); (all.towns as Map<string, LocalAduTown[]>).set("1", [town({ weight: 1 })]);
+  assert.equal(run(all).state.total.p90, 0);
+  const strict = law(0); (strict.towns as Map<string, LocalAduTown[]>).set("1", [town({ weight: 1, ownerRequired: true, parkingSpaces: 1 })]);
+  const r = run(strict);
+  let inc = 0, tot = 0;
+  for (let d = 0; d < D; d++) { inc += r.stateTotalDraws[d]!; tot += full[d]!; }
+  assert.ok(inc > 0 && inc < tot, "rules a town keeps leave part of the benchmark to add");
+  assert.ok(Math.abs(r.currentLawAlone!.p50 + r.state.total.p50 - adu(c).state.total.p50) / adu(c).state.total.p50 < 0.2);
+  assert.throws(() => runAduBenchmark({ counties: c, reference: ref, treasury10y: 0.043, years, draws: D, params, minSqft: 600, localLaw: law(0), calibration,
+    currentLaw: { label: "x", ownerOccupancyShare: f(0), ownerRuleBlocks: f(0), parkingShare: f(0), parkingSpaceCost: f(0) } }), /not combined/);
 });
 
 test("TOD market factor (D-053): 1 at the anchor, lower where rents are weaker or costs higher, never above 1", () => {

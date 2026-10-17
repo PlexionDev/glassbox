@@ -2220,6 +2220,41 @@
    "closed": "2026-10-17"
   },
   {
+   "id": "E-077",
+   "date": "2026-10-17",
+   "stage": "D (W4)",
+   "role": "tuning",
+   "title": "Local implementation tracker: Pennsylvania towns' own ADU rules subtracted as current law, town by town (W4)",
+   "hypothesis": "Pennsylvania has no state ADU law, so the ADU benchmark treated every Pennsylvania lot as allowing nothing today. Some towns already allow ADUs (by right, by hearing, or for relatives only). Recording each large town's rules (assumptions/local_implementation/42.json: status adopted / partial / not adopted / unknown, owner occupancy, parking, from official municipal sources) and subtracting what they already allow as current law (the D-052 formula per town: weight x credit x parking factor x owner factor; untracked or unknown lots take local_adu_unknown_in_force, triangular 0/0/0.3, mode = the old assumption) makes the Pennsylvania ADU increment an increment over today's local law.",
+   "change": "model/src/benchmarks.ts localLawShare + LocalAduLaw (runAduBenchmark localLaw, never combined with a state law); cli/run.ts reads assumptions/local_implementation/<state>.json for state runs of today's data (not as-of runs), drops towns a run excludes (--exclude-places) and renormalises to the reached lots, adds a local_implementation output block, and keys the sensitivity cache to the tracker; assumptions/scenarios.yaml local_adu_partial_credit (uniform 0.1-0.6) and local_adu_unknown_in_force (triangular 0/0/0.3); pipeline/local_tracker.py (assemble, ACS 2020-2024 county-subdivision weights, check); tests.",
+   "expected": "Only Pennsylvania's ADU outputs move: the ADU benchmark (and the ADU other-types companions, which share the current-law term) fall, five-year p50 by between 3% and 30%, with a new 'current law alone' note; the decrease in the p50 is close to the lot-weighted mean share in force implied by the tracker at the parameters' means (within 5 percentage points); Pennsylvania baseline, missing middle, parking, fees, TOD and value gap unchanged; every other state (fixtures NH, RI; live NH, CA, TX, FL, OH, WA) byte-identical in both golden modes.",
+   "rule": "ADOPT only if all hold: (1) make golden and make golden-ci: every non-Pennsylvania state matches with no --accept; (2) in Pennsylvania only ADU-scenario numbers (adu_benchmark, ADU types, their notes and the new local_implementation block) change; (3) the Pennsylvania ADU benchmark five-year p50 falls by 3-30% and the fall is within 5 points of the tracker's implied mean share in force; (4) make test and the Rules Gate pass. Otherwise do not adopt and report.",
+   "registered": "2026-10-17",
+   "decision": "keep",
+   "decisions": "D-109",
+   "before": {
+    "pa_adu_benchmark_five_year_production": "2,796 / 5,066 / 8,691 (p10/p50/p90)",
+    "pa_adu_all_types_production": "6,148 / 10,688 / 17,689",
+    "golden_fixtures_pa_adu_p50": 4975,
+    "golden_live_pa_adu_p50": 4911
+   },
+   "after": {
+    "pa_adu_benchmark_five_year_production": "2,385 / 4,385 / 7,569 (p50 -13.4%)",
+    "pa_adu_current_law_alone_production": "230 / 604 / 1,357 (context, not added to the baseline)",
+    "pa_adu_all_types_production": "5,260 / 9,222 / 15,450",
+    "golden_fixtures_pa_adu_p50": "4,264 (-14.3%)",
+    "golden_live_pa_adu_p50": "4,242 (-13.6%)",
+    "implied_mean_share_in_force": "0.129 at parameter means before parking factors: 4.3 points from towns whose rules were read, 8.6 from local_adu_unknown_in_force on untracked or unknown lots",
+    "non_pa_golden": "fixtures NH, RI and live NH, CA, TX, FL, OH, WA byte-identical, no --accept",
+    "pa_other_outputs": "baseline, missing middle, parking, fees, TOD, value gap and their sensitivity panels unchanged; only adu_benchmark, ADU types, the ADU sensitivity panel and the new local_implementation block differ",
+    "tracker": "73 municipalities (23.7% of PA single-family detached homes); ADU status adopted 4, partial 21, not adopted 12, unknown 36 (known status 14.2% of homes)",
+    "make_test": "pass (326 Python, 165 TS)",
+    "rules_gate": "pass"
+   },
+   "note": "PASS under the registered rule: (1) every non-PA golden matches in both modes with no --accept; (2) in PA only ADU outputs move; two sensitivity-panel side effects found on the first run were removed before acceptance (the new parameters are drawn only when a tracker applies, and are left out of the non-ADU variance shares) - neither touches an ADU number; (3) PA ADU p50 falls 13.4% (production), 14.3% / 13.6% (golden fixtures / live), within 5 points of the implied 12.9% - by construction close, so the check guards against wiring errors rather than testing a forecast; (4) make test and the Rules Gate pass. After the independent review four town codings resting on minutes, a draft or a comprehensive plan (Falls, Lower Makefield, Haverford, Mount Lebanon) were recoded unknown and incorporated places got place codes; the run was repeated and re-accepted under E-077 (figures above). Most of the reduction comes from the unknown-lots parameter (8.6 of 12.9 points), a judgment, not from rules read.",
+   "closed": "2026-10-17"
+  },
+  {
    "id": "E-078",
    "date": "2026-10-17",
    "stage": "D lever",

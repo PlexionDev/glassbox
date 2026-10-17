@@ -1,0 +1,3843 @@
+{
+ "state": "42",
+ "label": "Pennsylvania local ADU rules (W4 local implementation tracker, D-109)",
+ "decision": "D-109",
+ "experiment": "E-077",
+ "built": "2026-10-17",
+ "what": "Today's municipal ADU and duplex rules for the Pennsylvania municipalities with the most single-family detached homes. Pennsylvania has no state ADU or duplex law (the bills in bills/ are not enacted), so each town's rules are current law (the D-052 logic, town by town). The model subtracts them from the ADU benchmark; every other lot keeps the county default (nothing in force) with a wider range (local_adu_unknown_in_force).",
+ "selection_rule": "The 60 Pennsylvania county subdivisions with the most single-family detached homes (ACS B25024_002), plus the three largest in each of the 15 counties with the most such homes, plus every municipality in a retrocast-relevant Pennsylvania place (Pittsburgh, the smoke-test case, is already in the top 60): 73 municipalities. Chosen from ACS counts only, before any rule was read.",
+ "status_definitions": {
+  "adopted": "an ADU any household may rent is permitted by right (zoning permit only) in the main single-family districts; owner-occupancy and parking rules are recorded as modifiers",
+  "partial": "ADUs allowed but only with a hearing (special exception / conditional use), only attached or internal, only for family members, carers or elderly relatives, only in some single-family districts, or below 600 sq ft",
+  "not_adopted": "the official ordinance text was read and allows no ADU in the single-family districts",
+  "unknown": "no official text could be read (mostly: the codified ordinance is only on a commercial code host whose terms were not read, data-catalog US-other-code-host-*)"
+ },
+ "duplex_coding_note": "Duplex status is recorded for reference and not used by the model (single-family-only zoning shares come from zoning layers, D-045). Researchers differed on districts of medium density: a two-family home allowed by right in an R-2/R-3 district that also allows single-family homes was coded partial by some and not_adopted by others (noted per row).",
+ "modifiers_used_by_model": "adu.status; adu.occupancy (owner_required → the owner-occupancy factor with the town's renter share; family_only → status partial); adu.parking_spaces_required (null → parking_unknown_spaces). Size caps, fees and permit timelines are recorded, not applied (ADU costs are all-in survey costs; caps below 600 sq ft are coded partial).",
+ "parking_unknown_spaces": 1,
+ "parking_unknown_spaces_rationale": "Judgment: of the 12 tracked towns allowing ADUs whose parking rule was read, 10 require one added space, 1 requires two and 1 none; a town whose rule was not read is assumed to require one (the same judgment as nh_adu_parking_required_share, D-052).",
+ "sources_policy": "Official municipal, county and state documents only (municipal websites, ordinance PDFs, council legislation records, minutes); each source lists URL, publisher, terms and retrieval date. Commercial code hosts (eCode360, Municode, American Legal, ZoningHub) were not opened; consultant-hosted copies were not used.",
+ "retrocast_adoption_dates": "validation/local_implementation/retrocast_adoption_dates.json",
+ "municipalities": [
+  {
+   "geoid": "4200303928",
+   "name": "Baldwin borough, Allegheny County",
+   "county": "42003",
+   "place_geoid": "4203928",
+   "sf_detached": 7170,
+   "renter_share_detached": 0.0441,
+   "adu": {
+    "status": "unknown",
+    "approval": null,
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "R-1 Low-Density Single Family is the main SF district (Ch. 168)",
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "The current Ch. 168 is on ecode360, not opened. Zoning text in the 2015 Comp Plan appendix lists R-1 accessory uses (pools, garage, nameplates) with no ADU."
+   },
+   "duplex": {
+    "status": "unknown",
+    "approval": null,
+    "districts_note": "In the 2015 Comp Plan text, two-family/duplex is by right in R-2, R-3 and R-4 and not in R-1",
+    "evidence": "2015 Comp Plan Appendix D §168-15: R-1 by-right uses are SF detached, PRD (PR-1) and family day care only. This is a review/proposed text, not the current code."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://www.baldwinborough.org/DocumentCenter/View/180/Comp-Plan-2015",
+     "publisher": "Baldwin Borough",
+     "document": "One Vision, One Baldwin Comprehensive Plan (2015), Appendix D Zoning Ordinance Review",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "http://baldwinborough.org/Faq.aspx?QID=80",
+     "publisher": "Baldwin Borough",
+     "document": "FAQ: Where are the Borough Codes? (points to ecode360)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "low",
+   "notes": "The only readable zoning text is a 2015 comprehensive-plan review appendix, which marks up proposed revisions. Its R-1 text suggests no ADU and no duplex, but this is not confirmed as current law. The current Ch. 168 is on ecode360 (not opened)."
+  },
+  {
+   "geoid": "4200306064",
+   "name": "Bethel Park municipality, Allegheny County",
+   "county": "42003",
+   "place_geoid": "4206064",
+   "sf_detached": 11452,
+   "renter_share_detached": 0.0525,
+   "adu": {
+    "status": "unknown",
+    "approval": null,
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "Not determined",
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "Zoning code only on ecode360 (BE0278), not opened; planning/zoning and proposed-ordinance pages have no ADU item."
+   },
+   "duplex": {
+    "status": "unknown",
+    "approval": null,
+    "districts_note": "Not determined",
+    "evidence": "Code on ecode360, not opened."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://www.bethelparkpa.gov/community-development/planning-and-zoning",
+     "publisher": "Municipality of Bethel Park",
+     "document": "Planning and Zoning page",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.bethelparkpa.gov/about/proposed-codes-and-ordinances",
+     "publisher": "Municipality of Bethel Park",
+     "document": "Proposed Codes and Ordinances page (2026 list)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "low",
+   "notes": "Code on ecode360.com, not opened. Only pending zoning item is a C-3 adaptive-reuse ordinance (draft sent to county 9/2/26), unrelated to ADUs."
+  },
+  {
+   "geoid": "4200345900",
+   "name": "McCandless township, Allegheny County",
+   "county": "42003",
+   "place_geoid": null,
+   "sf_detached": 8437,
+   "renter_share_detached": 0.0518,
+   "adu": {
+    "status": "adopted",
+    "approval": "by_right",
+    "types_allowed": [
+     "detached",
+     "attached",
+     "internal"
+    ],
+    "occupancy": "owner_required",
+    "parking_spaces_required": null,
+    "max_size_sqft": 1000,
+    "max_size_note": "lesser of 50% of principal dwelling GFA or 1,000 sq ft",
+    "districts_note": "Permitted by right (Table 1303.I) in R-VL and R-L; not in R-M or other districts",
+    "adopted_date": "2023-06-26",
+    "adoption_record": "Zoning Ordinance (Part 13) enacted June 26, 2023, effective July 17, 2023",
+    "evidence": "Table 1303.I lists ADU 'P' in R-VL, R-L; §1303.220(B)(1) requires owner occupancy, one ADU, cap 50%/1,000 sf, new/existing detached or internal with separate entrance."
+   },
+   "duplex": {
+    "status": "partial",
+    "approval": "by_right",
+    "districts_note": "Two-family dwelling permitted by right in R-L, R-M, M-N, M-C; not permitted in R-VL",
+    "evidence": "Residential use table: Dwelling, Two-Family 'P' in R-L, R-M, M-N, M-C; §1302.210 R-L purpose permits two-unit dwellings in single-unit form."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://www.townofmccandless.org/DocumentCenter/View/562/Final-McCandless-Zoning-Ordinance-6-26-23",
+     "publisher": "Town of McCandless",
+     "document": "Town of McCandless Zoning Ordinance, enacted 2023-06-26, effective 2023-07-17",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "high",
+   "notes": "Census lists it as McCandless township; municipality styles itself Town of McCandless. ADU occupancy capped at one household (1-2 adults plus related minors), not limited to relatives of the owner. ADU parking 'per Article 1304' with no ADU-specific row in Table 1304.A, so the space count is unclear. ADU addresses and separate utility connections are prohibited. Duplex marked partial because the R-VL single-family district excludes it. Later amendments to the 2023 ordinance were not checked."
+  },
+  {
+   "geoid": "4200350528",
+   "name": "Monroeville municipality, Allegheny County",
+   "county": "42003",
+   "place_geoid": "4250528",
+   "sf_detached": 9000,
+   "renter_share_detached": 0.0743,
+   "adu": {
+    "status": "partial",
+    "approval": "special_exception",
+    "types_allowed": [
+     "detached",
+     "attached"
+    ],
+    "occupancy": "family_only",
+    "parking_spaces_required": null,
+    "max_size_sqft": 625,
+    "max_size_note": "625 sq ft per story (min 400), max 2 stories/25 ft, 1 bedroom; lot at least 7,200 sq ft",
+    "districts_note": "'Dependent Dwelling (Granny Flat)': SE in R-1; CU in R-2, R-3, R-4",
+    "adopted_date": "2023-11-14",
+    "adoption_record": "Zoning Ordinance No. 2779 adopted Nov. 14, 2023; amended by Ord. 2805, June 10, 2025",
+    "evidence": "Sec. 320 use chart: Dependent Dwelling SE in R-1, CU in R-2; defined as solely for elderly parents or dependent close relatives; supplemental standards Z."
+   },
+   "duplex": {
+    "status": "not_adopted",
+    "approval": "none",
+    "districts_note": "Two-family home by right in R-3 and R-4 (which also allow apartments/townhouses), CU in C-3/BLVD; not permitted in R-1 or R-2",
+    "evidence": "Sec. 320 use chart: Two-Family Home N in R-1, R-2; R in R-3, R-4; supplemental standards PPPP require a traffic study."
+   },
+   "fees": null,
+   "permit_timeline": "Building permit applications take 15-30 business days for review (Building & Engineering page)",
+   "sources": [
+    {
+     "url": "https://www.monroeville.pa.us/DocumentCenter/View/2666/ORD-2779-Zoning-Ordinance---AMMENDED-6-10-25-FINAL-PDF",
+     "publisher": "Municipality of Monroeville",
+     "document": "Zoning Ordinance No. 2779 (adopted 11/14/2023, amended 6/10/2025 by Ord. 2805)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.monroeville.pa.us/160/Community-Development",
+     "publisher": "Municipality of Monroeville",
+     "document": "Community Development page",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.monroeville.pa.us/159/Building-Engineering",
+     "publisher": "Municipality of Monroeville",
+     "document": "Building & Engineering page",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "high",
+   "notes": "A generic 'Accessory Dwelling Unit' is defined but appears in no use-chart row; the only ADU-type use is Dependent Dwelling, which is family-only. The standards say it is 'only permitted as an Accessory Structure' but also cover an attached version. The SE/CU hearing and family-only limit make it partial. Duplex coded not_adopted because it is allowed only in R-3/R-4, which also allow apartments and townhouses."
+  },
+  {
+   "geoid": "4200350784",
+   "name": "Moon township, Allegheny County",
+   "county": "42003",
+   "place_geoid": null,
+   "sf_detached": 7366,
+   "renter_share_detached": 0.0376,
+   "adu": {
+    "status": "unknown",
+    "approval": null,
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": null,
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "Zoning ordinance only on ecode360.com/MO1356; township 'Zoning Use Table' is listed but not linked."
+   },
+   "duplex": {
+    "status": "unknown",
+    "approval": null,
+    "districts_note": null,
+    "evidence": "Code on ecode360.com, not opened."
+   },
+   "fees": null,
+   "permit_timeline": "Township states a permit is typically issued within a week of a complete submittal (Permit Forms page)",
+   "sources": [
+    {
+     "url": "https://www.moontwp.us/358/Permit-Forms-Project-Packets",
+     "publisher": "Moon Township",
+     "document": "Permit Forms & Project Packets page",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.moontwp.us/166/Zoning-Maps",
+     "publisher": "Moon Township",
+     "document": "Zoning Maps page",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "low",
+   "notes": "code on ecode360.com, not opened. The Zoning/Accessory Use Permit form (January 2026) lists no ADU option."
+  },
+  {
+   "geoid": "4200351696",
+   "name": "Mount Lebanon township, Allegheny County",
+   "county": "42003",
+   "place_geoid": null,
+   "sf_detached": 9965,
+   "renter_share_detached": 0.0534,
+   "adu": {
+    "status": "unknown",
+    "approval": "by_right",
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "ADUs permitted by right in some (unspecified) districts per 2023 Comprehensive Plan; plan recommends expanding districts and allowing internal ADUs",
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "Ascend Lebo 2023 Comp Plan (Resiliency rec. 4): 'consider expanding the districts where ADUs are permitted by right'; internal ADUs could become permitted."
+   },
+   "duplex": {
+    "status": "unknown",
+    "approval": null,
+    "districts_note": null,
+    "evidence": "Chapter 20 Zoning only on ecode360.com/42261301, not opened; comp plan does not state current two-family rules."
+   },
+   "fees": null,
+   "permit_timeline": "Residential building permits generally within 15 business days; zoning permits (fences, sheds, etc.) within 30 days (township permits page)",
+   "sources": [
+    {
+     "url": "https://www.ascendlebo.com/_files/ugd/ca4e1d_80351500cec44fe9bc284d4d405ab99f.pdf",
+     "publisher": "Mt. Lebanon (Ascend Lebo comprehensive plan)",
+     "document": "Ascend Lebo Comprehensive Plan, adopted edition 2023",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://mtlebanon.org/departments/planning/the-zoning-hub/",
+     "publisher": "Mt. Lebanon",
+     "document": "The Zoning Hub (zoning rewrite: OHM Advisors, adoption targeted Feb-May 2027)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://mtlebanon.org/departments/permits-zoning/",
+     "publisher": "Mt. Lebanon",
+     "document": "Inspections, Permits & Zoning page",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "low",
+   "notes": "Second pass (2026-10-17). Partial status inferred from comp plan wording implying by-right ADUs exist only in some districts; which districts, occupancy limits and size caps unverified (Ch. 20 on ecode360). Zoning last fully updated early 2000s, amended 2017; full rewrite underway with adoption targeted Feb-May 2027 - recheck. D-109 review coding: research found 'partial', recoded unknown because the only evidence is comprehensive-plan wording, not the ordinance text (status definitions require the ordinance text); the finding is kept here for the next pass."
+  },
+  {
+   "geoid": "4200359032",
+   "name": "Penn Hills township, Allegheny County",
+   "county": "42003",
+   "place_geoid": null,
+   "sf_detached": 16770,
+   "renter_share_detached": 0.1339,
+   "adu": {
+    "status": "not_adopted",
+    "approval": "none",
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "R-1, R-1A, R-2 and R-3 (single-family districts) permit only single-family residences and listed accessory uses. No ADU or accessory apartment use exists.",
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "Sec. 5.1: R-1 permits single-family residences plus accessory uses; the residential accessory-use definition (garages, sheds, etc.) includes no dwelling; no ADU term in ordinance."
+   },
+   "duplex": {
+    "status": "partial",
+    "approval": "special_exception",
+    "districts_note": "Not allowed in R-1, R-1A or R-3. Converting a single-family house to two-family is a special exception in R-2 only (7,500 sf lot, 1,600 sf floor area, 4 parking spaces). Duplexes are permitted in R-4.",
+    "evidence": "Sec. 5.23.A(1): in R-2, converting a single-family residence to two-family is a special exception, with conditions."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://pennhillspa.gov/wp-content/uploads/2020/03/Penn-Hills-Zoning-Ordinance.pdf",
+     "publisher": "Municipality of Penn Hills",
+     "document": "Penn Hills Zoning Ordinance (PDF dated Oct 2017; posted 2020)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://pennhillspa.gov/planning-department/",
+     "publisher": "Municipality of Penn Hills",
+     "document": "Planning Department page",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "medium",
+   "notes": "The posted ordinance PDF is a 2017 compilation, so amendments since 2017 may be missing. No newer version was found on the municipal site."
+  },
+  {
+   "geoid": "4200361000",
+   "name": "Pittsburgh city, Allegheny County",
+   "county": "42003",
+   "place_geoid": "4261000",
+   "sf_detached": 70572,
+   "renter_share_detached": 0.1929,
+   "adu": {
+    "status": "not_adopted",
+    "approval": "none",
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "No citywide ADU provision in effect. Garfield ADU Overlay (Code 912.08, Ord. 32 of 2018) was a 2-year pilot that expired in 2020 and was not renewed. Citywide by-right ADUs are proposed in Bill 2025-1545, which is still pending.",
+    "adopted_date": null,
+    "adoption_record": "History only: Bill 2018-0558 created the Garfield ADU Overlay District (Sec. 912.08), enacted as Ordinance 32 of 2018 on 2018-09-04, expired 2020. Pending: Bill 2025-1545, status 'Held In Council'; public hearing held 2026-09-23.",
+    "evidence": "ZBA decision Zone Case 85/2025 (Sept 2025): the Sec. 911.02 use table does not permit two-unit residential in R1 districts; the Garfield ADU overlay expired in 2020."
+   },
+   "duplex": {
+    "status": "not_adopted",
+    "approval": "none",
+    "districts_note": "Two-unit residential is not permitted in R1 (R1D/R1A) districts.",
+    "evidence": "ZBA Zone Case 85 of 2025, Conclusion 1: under Sec. 911.02, two-unit residential uses are not permitted in R1 Districts."
+   },
+   "fees": {
+    "total_usd_per_new_home": 2078.58,
+    "total_is_partial": false,
+    "components_missing": [],
+    "year": "2026 (PLI); 2022+ (PWSA tariff)",
+    "source": "validation/pa_fee_sample.json (D-054): official fee schedules, ordinances and tariffs",
+    "note": "fees for a new single-family home (D-054 sample); recorded, not applied to the ADU scenario (its costs are all-in survey costs)"
+   },
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://www.pittsburghpa.gov/files/assets/city/v/1/dcp/documents/zoning-board-of-adjustment/bda-2025-01935-4819-dearborn-street-zba-decision-2025-08-07_1.pdf",
+     "publisher": "City of Pittsburgh",
+     "document": "Zoning Board of Adjustment decision, Zone Case 85 of 2025 (decided 2025-09-04)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://webapi.legistar.com/v1/pittsburgh/matters?$filter=MatterFile eq '2018-0558'",
+     "publisher": "City of Pittsburgh (City Council Legistar)",
+     "document": "Bill 2018-0558, ADU Overlay District, Ord. 32 of 2018",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://webapi.legistar.com/v1/pittsburgh/matters/31504/histories",
+     "publisher": "City of Pittsburgh (City Council Legistar)",
+     "document": "Bill 2025-1545 Housing Needs Assessment zoning amendments, status and history",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://engage.pittsburghpa.gov/implementing-housing-needs-assessment",
+     "publisher": "City of Pittsburgh",
+     "document": "Implementing the Housing Needs Assessment (engagement page)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://pittsburghpa.gov/files/assets/city/v/1/dcp/documents/planning-commission/housing-needs-assessment-text-amendments-hearing-2024-12-10.pdf",
+     "publisher": "City of Pittsburgh",
+     "document": "HNA text amendments, Planning Commission hearing 2024-12-10 (proposal)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "medium",
+   "notes": "Title 9 zoning code is on municode and was not opened. The status rests on the ZBA decision's statement of 911.02, the overlay expiry, and the pending-bill records. The pending Bill 2025-1545 proposal would allow ADUs by right with no owner occupancy, up to 2 per lot and up to 1,000 sq ft each. If it is enacted, this record flips to adopted. Latest Legistar update was 2026-09-24 and showed no passage."
+  },
+  {
+   "geoid": "4200361536",
+   "name": "Plum borough, Allegheny County",
+   "county": "42003",
+   "place_geoid": "4261536",
+   "sf_detached": 9034,
+   "renter_share_detached": 0.0347,
+   "adu": {
+    "status": "unknown",
+    "approval": null,
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": null,
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "Official site plumboro.com returned HTTP 403 to all automated requests; no official text read."
+   },
+   "duplex": {
+    "status": "unknown",
+    "approval": null,
+    "districts_note": null,
+    "evidence": "No official text could be read."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [],
+   "confidence": "low",
+   "notes": "plumboro.com blocks automated access (403); robots.txt was the only reachable page. Web.archive.org is not reachable from this tool, and the search budget was exhausted. Needs a manual browser check."
+  },
+  {
+   "geoid": "4200366264",
+   "name": "Ross township, Allegheny County",
+   "county": "42003",
+   "place_geoid": null,
+   "sf_detached": 9752,
+   "renter_share_detached": 0.0516,
+   "adu": {
+    "status": "unknown",
+    "approval": null,
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": null,
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "Zoning (Chapter 27) is published only on ecode360 (RO2521); township zoning page links there."
+   },
+   "duplex": {
+    "status": "unknown",
+    "approval": null,
+    "districts_note": null,
+    "evidence": "Zoning text only on ecode360, not opened."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://www.ross.pa.us/314/Zoning",
+     "publisher": "Ross Township",
+     "document": "Zoning page",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.ross.pa.us/229/Code-Enforcement",
+     "publisher": "Ross Township",
+     "document": "Code Enforcement page",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "low",
+   "notes": "Code on ecode360.com, not opened."
+  },
+  {
+   "geoid": "4200369584",
+   "name": "Shaler township, Allegheny County",
+   "county": "42003",
+   "place_geoid": null,
+   "sf_detached": 10943,
+   "renter_share_detached": 0.056,
+   "adu": {
+    "status": "unknown",
+    "approval": null,
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "no official text read",
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": null
+   },
+   "duplex": {
+    "status": "not_adopted",
+    "approval": "none",
+    "districts_note": "R-1 Limited One-Family District (§225-13): converting a one-family dwelling to two-family needed a use variance. R-3 is a separate Two-Family District. R-2 was not checked.",
+    "evidence": "Mar 12, 2026 ZHB: a use variance to §225-13 (R-1 Limited One-Family) was needed to use a converted one-family dwelling as two-family. Granted."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://www.shaler.org/AgendaCenter/ViewFile/Agenda/_03122026-542",
+     "publisher": "Shaler Township",
+     "document": "Zoning Hearing Board agenda, Mar 12, 2026",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.shaler.org/AgendaCenter/ViewFile/Minutes/_03122026-542",
+     "publisher": "Shaler Township",
+     "document": "Zoning Hearing Board minutes, Mar 12, 2026",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.shaler.org/446/Accessory-Zoning-Permits",
+     "publisher": "Shaler Township",
+     "document": "Accessory Zoning Permits page",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.shaler.org/342/Township-Code-Quick-Reference",
+     "publisher": "Shaler Township",
+     "document": "Township Code Quick Reference page",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "low",
+   "notes": "Second pass (2026-10-17). Code on ecode360, not opened. The duplex finding is inferred from a use-variance case, not the ordinance text. Searching the AgendaCenter turned up no ADU or accessory-apartment provision."
+  },
+  {
+   "geoid": "4200379274",
+   "name": "Upper St. Clair township, Allegheny County",
+   "county": "42003",
+   "place_geoid": null,
+   "sf_detached": 6763,
+   "renter_share_detached": 0.0279,
+   "adu": {
+    "status": "not_adopted",
+    "approval": "none",
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "R1, R2 and R3 (R2/R3 adopt the R1 accessory list)",
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "§130.8.2.1.2 lists R1 accessory uses (garages, pools, home occupation, day care, etc.) with no accessory dwelling. §130.3.99 defines an SF dwelling as one unit for one family."
+   },
+   "duplex": {
+    "status": "not_adopted",
+    "approval": "none",
+    "districts_note": "Not permitted in R1 or R2. In R3, two-family is allowed only within a Planned Residential Development on sites of 4+ acres.",
+    "evidence": "§130.8.2.1.1 and §130.9.2.1.1 permit only SF dwellings and utilities by right. §130.10.2.4.1.2 allows two-family in R3 only by planned development."
+   },
+   "fees": null,
+   "permit_timeline": "Zoning approval for a single-family dwelling acted on within 30 days (§130.50.5); occupancy/use zoning approval within 15 working days (§130.51.6)",
+   "sources": [
+    {
+     "url": "https://www.twpusc.org/Document_Center/Government/Township%20Code/Numerical/Chapter%20130%20Zoning/130.8.pdf",
+     "publisher": "Township of Upper St. Clair",
+     "document": "Code §130.8 R1 Single Family Residential District (code updated through 12/31/2025)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.twpusc.org/Document_Center/Government/Township%20Code/Numerical/Chapter%20130%20Zoning/chapter-130.9.pdf",
+     "publisher": "Township of Upper St. Clair",
+     "document": "Code §130.9 R2 Suburban Residential District",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.twpusc.org/Document_Center/Government/Township%20Code/Numerical/Chapter%20130%20Zoning/chapter-130.10.pdf",
+     "publisher": "Township of Upper St. Clair",
+     "document": "Code §130.10 R3 Medium Density Residential District",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.twpusc.org/Document_Center/Government/Township%20Code/Numerical/Chapter%20130%20Zoning/130.3RCooper.pdf",
+     "publisher": "Township of Upper St. Clair",
+     "document": "Code §130.3 Definitions",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.twpusc.org/Document_Center/Government/Township%20Code/Numerical/Chapter%20130%20Zoning/chapter-130.50-61.pdf",
+     "publisher": "Township of Upper St. Clair",
+     "document": "Code §130.50-61 Administration and Enforcement",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "high",
+   "notes": "The township self-hosts its code, stated as current through 12/31/2025. No ADU term appears in the definitions or the R1–R3 chapters."
+  },
+  {
+   "geoid": "4200383512",
+   "name": "West Mifflin borough, Allegheny County",
+   "county": "42003",
+   "place_geoid": "4283512",
+   "sf_detached": 7399,
+   "renter_share_detached": 0.0926,
+   "adu": {
+    "status": "unknown",
+    "approval": null,
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": null,
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "Zoning Ch. 290 and Table of Uses hosted on ecode360.com (WE2499), not opened."
+   },
+   "duplex": {
+    "status": "unknown",
+    "approval": null,
+    "districts_note": null,
+    "evidence": "Table of Uses is an ecode360 attachment linked from the borough zoning map page; not opened."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://www.westmifflin.gov/165/Zoning-Map",
+     "publisher": "Borough of West Mifflin",
+     "document": "Zoning Map page (links Table of Uses on ecode360)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "low",
+   "notes": "code on ecode360.com, not opened"
+  },
+  {
+   "geoid": "4201124384",
+   "name": "Exeter township, Berks County",
+   "county": "42011",
+   "place_geoid": null,
+   "sf_detached": 7407,
+   "renter_share_detached": 0.0602,
+   "adu": {
+    "status": "not_adopted",
+    "approval": "none",
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "No ADU/accessory apartment use in R, SR0, SR1, SR2, SR3 or UR districts",
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "Ch. 390 (updated 2023-09-11): §390-15/16 SR1/SR2 by-right uses are single-family (semi-)detached; no accessory dwelling/apartment defined or listed anywhere."
+   },
+   "duplex": {
+    "status": "partial",
+    "approval": "by_right",
+    "districts_note": "Two-family detached by right in SR3 (§390-17) and UR (§390-18); not permitted in R, SR0, SR1, SR2",
+    "evidence": "§390-17.B(4) and §390-18.B(4) list two-family detached dwelling by right; SR0-SR2 use lists omit it."
+   },
+   "fees": null,
+   "permit_timeline": "Zoning Officer to approve or disapprove zoning permit within 35 days of filing (§390-83)",
+   "sources": [
+    {
+     "url": "https://www.exetertownship.com/Zoning%20Ordinance%2020231010.pdf?t=202310101308040",
+     "publisher": "Exeter Township, Berks County",
+     "document": "Zoning Ordinance Ch. 390, last updated 2023-09-11",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.exetertownship.com/government/departments/building_zoning_engineering/permits_applications_documents.php",
+     "publisher": "Exeter Township, Berks County",
+     "document": "Permits, Applications & Documents page",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "high",
+   "notes": "Older 2013 version (cms3.revize.com township PDF) gives the same answer. Amendments after September 2023 were not checked."
+  },
+  {
+   "geoid": "4201152200",
+   "name": "Muhlenberg township, Berks County",
+   "county": "42011",
+   "place_geoid": null,
+   "sf_detached": 5549,
+   "renter_share_detached": 0.0514,
+   "adu": {
+    "status": "unknown",
+    "approval": null,
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "Not read.",
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "Township Zoning page states full codebook incl. Zoning is on ecode360 (MU0814); not opened."
+   },
+   "duplex": {
+    "status": "unknown",
+    "approval": null,
+    "districts_note": "Not read.",
+    "evidence": "Zoning code on ecode360, not opened."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://www.muhlenbergtwp.com/318/Zoning",
+     "publisher": "Muhlenberg Township",
+     "document": "Zoning page",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "http://www.muhlenbergtwp.com/235/Forms-Documents",
+     "publisher": "Muhlenberg Township",
+     "document": "Forms & Documents page (no zoning ordinance PDF)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "low",
+   "notes": "Code on ecode360, not opened. Township zoning map references the Muhlenberg Township Zoning Ordinance of 2004 as amended. No township-hosted ordinance text found."
+  },
+  {
+   "geoid": "4201172824",
+   "name": "Spring township, Berks County",
+   "county": "42011",
+   "place_geoid": null,
+   "sf_detached": 7607,
+   "renter_share_detached": 0.0528,
+   "adu": {
+    "status": "not_adopted",
+    "approval": "none",
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "No ADU/accessory apartment use in RS, LDS, MDS, SS or U districts (Ch. XXXII as restated 2015)",
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "Restated zoning Ch. XXXII (Ord. 415, enacted 2015-06-22): §308/§309 LDS/MDS by-right uses are single-family detached; no accessory dwelling/apartment use defined or listed."
+   },
+   "duplex": {
+    "status": "partial",
+    "approval": "by_right",
+    "districts_note": "Two-family detached/semidetached and SF-to-multifamily conversions by right (site plan review) in SS (§310) and U (§311); not permitted in RS, LDS, MDS",
+    "evidence": "§310(B)(8),(10),(11) SS permits conversions and two-family dwellings by right; §308(B)/§309(B) LDS/MDS list only single-family detached."
+   },
+   "fees": null,
+   "permit_timeline": "Zoning Officer to issue or refuse permits within 60 days of receipt of application (§803); certificate of use and occupancy within 10 days (§802)",
+   "sources": [
+    {
+     "url": "https://www.springtwpberks.org/wp-content/uploads/2023/09/2015-Zoning-Ordinance-Amendments-Ordinance-415.pdf",
+     "publisher": "Spring Township, Berks County",
+     "document": "Zoning Ordinance Ch. XXXII, restated by Ord. 415 (FINAL revised 5-19-15, enacted 2015-06-22)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.springtwpberks.org/spring-ordinances",
+     "publisher": "Spring Township, Berks County",
+     "document": "Township ordinances page listing zoning amendments Ord. 418-469 (2024-2025)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "medium",
+   "notes": "Later amendments (Ord. 418, 424, 425, 428, 429, 431, 448, 462, 468, 469) not fully read; titles concern signs, wireless, garden apartments, mixed use, map. Ord. 469 (2025 definition changes) PDF is a scan with no extractable text, so a new ADU definition cannot be fully ruled out."
+  },
+  {
+   "geoid": "4201302184",
+   "name": "Altoona city, Blair County",
+   "county": "42013",
+   "place_geoid": "4202184",
+   "sf_detached": 14732,
+   "renter_share_detached": 0.1432,
+   "adu": {
+    "status": "unknown",
+    "approval": null,
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "unknown",
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "City zoning page links 'FINAL_Altoona_Zoning_Sept2025.pdf' (broken link) and ecode360; ordinance text not read."
+   },
+   "duplex": {
+    "status": "unknown",
+    "approval": null,
+    "districts_note": "unknown",
+    "evidence": "Ordinance text not read."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://www.altoonapa.gov/zoning",
+     "publisher": "City of Altoona",
+     "document": "Zoning page",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "low",
+   "notes": "Code on ecode360.com (AL2257), not opened. The city's zoning-ordinance link is broken. The city-linked comprehensive plan site (alltogetheraltoona.org, run by consultant czbLLC) says a new Zoning Ordinance (Chapter 800) was adopted by City Council on Sept 8 (2025). Its text is hosted on the consultant's Box account, not a municipal host, so I did not open it. Worth rechecking once the city posts the PDF."
+  },
+  {
+   "geoid": "4201705616",
+   "name": "Bensalem township, Bucks County",
+   "county": "42017",
+   "place_geoid": null,
+   "sf_detached": 11130,
+   "renter_share_detached": 0.0646,
+   "adu": {
+    "status": "unknown",
+    "approval": null,
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "Not determined",
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "Zoning code only on library.municode.com, not opened; Building & Planning pages and fee schedule do not address ADUs."
+   },
+   "duplex": {
+    "status": "unknown",
+    "approval": null,
+    "districts_note": "Not determined",
+    "evidence": "Code on municode, not opened."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://bensalempa.gov/departments/building-and-planning/",
+     "publisher": "Bensalem Township",
+     "document": "Building and Planning department page",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "low",
+   "notes": "Code on library.municode.com, not opened. 2024 zoning map PDF exists on bensalempa.gov but has no use rules."
+  },
+  {
+   "geoid": "4201708768",
+   "name": "Bristol township, Bucks County",
+   "county": "42017",
+   "place_geoid": null,
+   "sf_detached": 15710,
+   "renter_share_detached": 0.0757,
+   "adu": {
+    "status": "partial",
+    "approval": "special_exception",
+    "types_allowed": [
+     "attached"
+    ],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "Accessory apartment (use G3) needs a special exception in R-2 under §205-25.B(12). Treatment in R-1 and R-3 was not confirmed.",
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "Aug 12, 2024 ZHB agenda: a special exception was sought under Ch. 205-25.B.(12) '(G3) accessory apartment' in R-2. Apr 2023 PC minutes cite an attached accessory apartment (use G3)."
+   },
+   "duplex": {
+    "status": "partial",
+    "approval": "special_exception",
+    "districts_note": "Residential Conversion (use A6) to a duplex: special exception in R-2 (§205-25.B(13)) and R-3 (§205-28.B(13)) per 2026 ZHB agendas. 2023 and Jan 2024 PC minutes called it a conditional use.",
+    "evidence": "Aug 10, 2026 ZHB: special exception under Ch. 205-25.B.(13) '(A6) Residential Conversion' for a duplex in R-2, denied. May 11, 2026: §205-28.B.(13) in R-3, approved."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://www.bristoltwppa.gov/AgendaCenter/ViewFile/Agenda/_08122024-47",
+     "publisher": "Bristol Township",
+     "document": "Zoning Hearing Board agenda/minutes, Aug 12, 2024",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.bristoltwppa.gov/AgendaCenter/ViewFile/Minutes/_04042023-85",
+     "publisher": "Bristol Township",
+     "document": "Planning Commission minutes, Apr 4, 2023",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.bristoltwppa.gov/AgendaCenter/ViewFile/Minutes/_01092024-82",
+     "publisher": "Bristol Township",
+     "document": "Planning Commission minutes, Jan 9, 2024",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.bristoltwppa.gov/AgendaCenter/ViewFile/Minutes/_08102026-202",
+     "publisher": "Bristol Township",
+     "document": "Zoning Hearing Board notice/decisions, Aug 10, 2026",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.bristoltwppa.gov/AgendaCenter/ViewFile/Minutes/_05112026-188",
+     "publisher": "Bristol Township",
+     "document": "Zoning Hearing Board notice/decisions, May 11, 2026",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.bristoltwppa.gov/359/Code-of-Ordinances",
+     "publisher": "Bristol Township",
+     "document": "Code of Ordinances page (links to ecode360)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "medium",
+   "notes": "Second pass (2026-10-17). Based on official ZHB and PC records that cite the code sections. The Chapter 205 text itself is on ecode360 and was not opened. ADU size, parking and occupancy rules were not seen. A Jan 2024 PC member said in-law approvals are usually limited to family (informal remark). The duplex approval route seems to have moved from conditional use (2023-24) to special exception (2026); no amending ordinance was found."
+  },
+  {
+   "geoid": "4201725112",
+   "name": "Falls township, Bucks County",
+   "county": "42017",
+   "place_geoid": null,
+   "sf_detached": 8661,
+   "renter_share_detached": 0.0443,
+   "adu": {
+    "status": "unknown",
+    "approval": "none",
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "NCR (Neighborhood Conservation Residential, the Levittown/Fairless Hills single-family district): a second dwelling unit needs a use variance",
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "ZHB 4/12/2022 minutes and 4/8/2025 agenda: NCR owners sought use variances to allow a second dwelling unit under §§209-5, 209-20.B."
+   },
+   "duplex": {
+    "status": "unknown",
+    "approval": null,
+    "districts_note": null,
+    "evidence": "Code on ecode360 (FA0549), not opened. 2/11/2014 ZHB agenda: duplex in CR district needed a use variance (§209-25), which is dated."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://www.fallstwp.com/government/zoning-hearing-board/",
+     "publisher": "Falls Township",
+     "document": "ZHB agendas/minutes incl. 4-12-22 minutes, 4-8-25 revised agenda, 2-11-14 agenda",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.fallstwp.com/departments/code-enforcement-zoning/online-codes/",
+     "publisher": "Falls Township",
+     "document": "Online Codes page (links ecode360)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.fallstwp.com/departments/code-enforcement-zoning/",
+     "publisher": "Falls Township",
+     "document": "Code Enforcement & Zoning page",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.fallstwp.com/media/5341/2026-fee-schedule-4-10-2026.pdf",
+     "publisher": "Falls Township",
+     "document": "2026 Adopted Fee Schedule (4/10/2026)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "low",
+   "notes": "Second pass (2026-10-17). The not_adopted status comes from ZHB records showing a second dwelling in NCR requires a use variance, not from reading the ordinance text, which is on ecode360 and was not opened. Other residential districts were not checked. Downgrade to unknown if the policy requires the ordinance text itself. D-109 review coding: research found 'not_adopted', recoded unknown because the only evidence is Zoning Hearing Board use-variance records, not the ordinance text (status definitions require the ordinance text); the finding is kept here for the next pass."
+  },
+  {
+   "geoid": "4201744968",
+   "name": "Lower Makefield township, Bucks County",
+   "county": "42017",
+   "place_geoid": null,
+   "sf_detached": 9249,
+   "renter_share_detached": 0.0149,
+   "adu": {
+    "status": "unknown",
+    "approval": "none",
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "Township-wide: only one dwelling unit per lot, per the Community Development Director in June 2024. No later amendment was found in PC/BOS/ZHB minutes through Sept 2026.",
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "PC minutes Jun 10, 2024: the Community Development Director said ADUs are prohibited everywhere because only one dwelling unit is allowed per lot. A future amendment was floated."
+   },
+   "duplex": {
+    "status": "not_adopted",
+    "approval": "none",
+    "districts_note": "R-2: §200-20A.2 permits single-family detached dwellings, so an existing two-family dwelling needed a use variance (May 2026). Other SF districts were not checked.",
+    "evidence": "ZHB minutes May 5, 2026: use variance from §200-20A.2 to allow an existing nonconforming two-family dwelling in R-2, where single-family detached is permitted."
+   },
+   "fees": {
+    "total_usd_per_new_home": 8326.5,
+    "total_is_partial": true,
+    "components_missing": [
+     "sewer",
+     "water"
+    ],
+    "year": "2026 (Schedule of Fees dated 5 Jan 2026)",
+    "source": "validation/pa_fee_sample.json (D-054): official fee schedules, ordinances and tariffs",
+    "note": "fees for a new single-family home (D-054 sample); recorded, not applied to the ADU scenario (its costs are all-in survey costs)"
+   },
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://www.lmt.org/media/4825/pc-61024-meeting-minutes.pdf",
+     "publisher": "Lower Makefield Township",
+     "document": "Planning Commission minutes, June 10, 2024",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.lmt.org/media/6551/zhbmay5-meeting-minutes.pdf",
+     "publisher": "Lower Makefield Township",
+     "document": "Zoning Hearing Board minutes, May 5, 2026",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.lmt.org/government/boards-commissions/zoning-hearing-board/",
+     "publisher": "Lower Makefield Township",
+     "document": "ZHB meetings page",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.lmt.org/departments/community-development/",
+     "publisher": "Lower Makefield Township",
+     "document": "Community Development page",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.lmt.org/media/6188/general-instructions-for-permits.pdf",
+     "publisher": "Lower Makefield Township",
+     "document": "General Instructions for Permits",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "medium",
+   "notes": "Second pass (2026-10-17). Code on ecode360, not opened. Based on official minutes that state the rule, not the ordinance text. About 1,270 PDFs (agendas and minutes 2018-2026) were searched with no ADU amendment found. A May 2026 ZHB member mentioned 'specific rules about accessory dwelling units in certain Zoning'; this is unverified, possibly the PRD/age-restricted districts. D-109 review coding: research found 'not_adopted', recoded unknown because the only evidence is Planning Commission minutes quoting staff, not the ordinance text (status definitions require the ordinance text); the finding is kept here for the next pass."
+  },
+  {
+   "geoid": "4201749120",
+   "name": "Middletown township, Bucks County",
+   "county": "42017",
+   "place_geoid": null,
+   "sf_detached": 11268,
+   "renter_share_detached": 0.0402,
+   "adu": {
+    "status": "unknown",
+    "approval": null,
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "Not determined",
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "Zoning ordinance only on ecode360 (13027681), not opened; township Zoning Information page silent on ADUs."
+   },
+   "duplex": {
+    "status": "unknown",
+    "approval": null,
+    "districts_note": "Not determined",
+    "evidence": "Code on ecode360, not opened."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://www.middletownbucks.org/Departments/Building-Zoning/Zoning-Information",
+     "publisher": "Middletown Township (Bucks)",
+     "document": "Zoning Information page",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "low",
+   "notes": "Code on ecode360.com, not opened. Web search budget exhausted; no municipal-hosted ordinance PDF found."
+  },
+  {
+   "geoid": "4201754688",
+   "name": "Northampton township, Bucks County",
+   "county": "42017",
+   "place_geoid": null,
+   "sf_detached": 11737,
+   "renter_share_detached": 0.018,
+   "adu": {
+    "status": "unknown",
+    "approval": null,
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "Not determined",
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "Zoning text only on ecode360 (NO0896), not opened; township FAQ, forms and fee schedule do not address ADUs."
+   },
+   "duplex": {
+    "status": "unknown",
+    "approval": null,
+    "districts_note": "Not determined",
+    "evidence": "Code on ecode360, not opened."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://www.northamptontownship.com/departments/building-codes/documents-forms/",
+     "publisher": "Northampton Township",
+     "document": "Building & Codes Documents & Forms page",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "low",
+   "notes": "Code on ecode360.com, not opened. Web search budget exhausted mid-batch; no other official copy of the zoning ordinance located."
+  },
+  {
+   "geoid": "4201780952",
+   "name": "Warminster township, Bucks County",
+   "county": "42017",
+   "place_geoid": null,
+   "sf_detached": 7788,
+   "renter_share_detached": 0.0195,
+   "adu": {
+    "status": "partial",
+    "approval": "by_right",
+    "types_allowed": [
+     "attached",
+     "internal",
+     "detached"
+    ],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": "none stated; one per lot; no basement unless at-grade wall with direct exterior access",
+    "districts_note": "Use 79 Accessory in-law dwelling permitted by right in R-1, R-2, R-3 and R-4 (2009 text), accessory to single-family detached only",
+    "adopted_date": "2009",
+    "adoption_record": "Chapter 27 Zoning, September 2009 (township file 'adopted 10/01/09')",
+    "evidence": "§401.A lists Use 79 Accessory in-law dwelling by right in R-1; Use 79 standards require one per lot within the principal house or an existing garage; new detached only if lot is 1.5x minimum."
+   },
+   "duplex": {
+    "status": "not_adopted",
+    "approval": "none",
+    "districts_note": "Use 4 two-family dwelling by right only in R-3 and R-4; not listed in R-1 or R-2",
+    "evidence": "§601.A (R-3) and the R-4 list include Use 4 Two-family dwelling; the §401 (R-1) and §501 (R-2) permitted lists omit it."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://warminstertownship.org/wp-content/uploads/2013/03/zoning_ord_adopted_100109.pdf",
+     "publisher": "Warminster Township",
+     "document": "Chapter 27 Zoning, September 2009 version",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://warminstertownship.org/codification-now-online/",
+     "publisher": "Warminster Township",
+     "document": "Codification Is Now Online (Feb 9, 2017)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "low",
+   "notes": "Only the 2009 township-hosted text was read. The current codified Chapter 27 is on ecode360, not opened, and later amendments may have changed the rules. The 2009 Use 79 standards contain no explicit family-occupancy or owner-occupancy clause, but the use is named 'in-law', so occupancy is set to unknown rather than none. No size cap stated. No exterior changes may suggest more than a single-family dwelling. D-109 coding: the use is an 'accessory in-law dwelling' read only in the 2009 text with no confirmed open-rental clause, so it is coded partial (adopted needs a rentable ADU by right)."
+  },
+  {
+   "geoid": "4201916920",
+   "name": "Cranberry township, Butler County",
+   "county": "42019",
+   "place_geoid": null,
+   "sf_detached": 8984,
+   "renter_share_detached": 0.0385,
+   "adu": {
+    "status": "unknown",
+    "approval": null,
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": null,
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "Zoning (form-based since Feb 2008) is published only on ecode360 (CR0448)."
+   },
+   "duplex": {
+    "status": "unknown",
+    "approval": null,
+    "districts_note": null,
+    "evidence": "Zoning text only on ecode360, not opened."
+   },
+   "fees": {
+    "total_usd_per_new_home": 11039.5,
+    "total_is_partial": false,
+    "components_missing": [],
+    "year": "2026 (Fee Resolution 2025-79, Dec 2025)",
+    "source": "validation/pa_fee_sample.json (D-054): official fee schedules, ordinances and tariffs",
+    "note": "fees for a new single-family home (D-054 sample); recorded, not applied to the ADU scenario (its costs are all-in survey costs)"
+   },
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://www.cranberrytownship.org/3497/Zoning",
+     "publisher": "Cranberry Township",
+     "document": "Zoning page",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://cranberrytownship.org/814/Planning-Development",
+     "publisher": "Cranberry Township",
+     "document": "Planning & Development page",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "low",
+   "notes": "Code on ecode360.com, not opened. The current fee resolution has no ADU or two-family entries."
+  },
+  {
+   "geoid": "4202558968",
+   "name": "Penn Forest township, Carbon County",
+   "county": "42025",
+   "place_geoid": null,
+   "sf_detached": 6468,
+   "renter_share_detached": 0.098,
+   "adu": {
+    "status": "partial",
+    "approval": "by_right",
+    "types_allowed": [
+     "detached",
+     "attached",
+     "internal"
+    ],
+    "occupancy": "family_only",
+    "parking_spaces_required": 0,
+    "max_size_sqft": 900,
+    "max_size_note": "900 sf maximum applies to a detached unit",
+    "districts_note": "'Unit for Care of Relative' is permitted by right in all districts (R-1, R-2, R-3, C-1, C-2, I-1)",
+    "adopted_date": "2011-12-05",
+    "adoption_record": "Penn Forest Township Zoning Ordinance of 2011, adopted Dec 5, 2011",
+    "evidence": "§403.D.15: max 2 occupants who are relatives needing care. Permit renewed every 24 months. Detached unit max 900 sf and removed afterward. No added parking."
+   },
+   "duplex": {
+    "status": "not_adopted",
+    "approval": "none",
+    "districts_note": "Duplex ('apartments, only 2 units') is N in R-1 and R-2, P in R-3, SE in C-2. Conversion of an existing building is N in R-1/R-2 and SE in R-3.",
+    "evidence": "§306.B.1 use table: a building with only 2 dwelling units is not permitted in R-1 Rural Residential or R-2 Low Density Residential, and is permitted in R-3 Medium Density."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://pennforesttownship.org/wp-content/uploads/2021/05/ZONING-BOOK-1.pdf",
+     "publisher": "Penn Forest Township",
+     "document": "Penn Forest Township Zoning Ordinance (as adopted Dec 5, 2011), Book 1 (Articles 1–2, definitions)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://pennforesttownship.org/wp-content/uploads/2021/05/ZONING-BOOK-2.pdf",
+     "publisher": "Penn Forest Township",
+     "document": "Zoning Ordinance 2011, Book 2 (Article 3 use table §306)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://pennforesttownship.org/wp-content/uploads/2021/05/ZONING-BOOK-3.pdf",
+     "publisher": "Penn Forest Township",
+     "document": "Zoning Ordinance 2011, Book 3 (Article 4 §403.D.15)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "medium",
+   "notes": "The text read is the 2011 adopted version. Later amendments (Ord. 1-2022, Ord. 1-2026 data center overlay) were not read. The Dec 2025 draft amendments PDF on the township site has no residential or ADU terms. Duplex is marked not_adopted because R-1/R-2 are the main SF districts, though R-3 allows duplexes by right."
+  },
+  {
+   "geoid": "4202977344",
+   "name": "Tredyffrin township, Chester County",
+   "county": "42029",
+   "place_geoid": null,
+   "sf_detached": 6614,
+   "renter_share_detached": 0.0405,
+   "adu": {
+    "status": "unknown",
+    "approval": null,
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "Residential districts RC, R-1/2, R-1, R-2, R-3, R-4 (Ch. 208)",
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "Ch. 208 Zoning: the township ordinances page links to ecode360 (and ZoningHub), not opened."
+   },
+   "duplex": {
+    "status": "unknown",
+    "approval": null,
+    "districts_note": "Not read",
+    "evidence": "The township permits page sets a 2,000 sf minimum floor area for two-family dwellings, but which districts allow them was not read."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://www.tredyffrin.org/About-Us/Township-Ordinances",
+     "publisher": "Tredyffrin Township",
+     "document": "Township Ordinances page (links Zoning Ordinance on ecode360)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "low",
+   "notes": "The code is on ecode360, and the interactive map is on zoninghub.com, a commercial host. Neither was opened. No Chester County Planning Commission review of a Tredyffrin ADU amendment was found."
+  },
+  {
+   "geoid": "4202982544",
+   "name": "West Bradford township, Chester County",
+   "county": "42029",
+   "place_geoid": null,
+   "sf_detached": 4552,
+   "renter_share_detached": 0.0229,
+   "adu": {
+    "status": "partial",
+    "approval": "conditional_use",
+    "types_allowed": [
+     "internal"
+    ],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "Accessory/in-law suites approved by Board of Supervisors conditional use (CU #52 Jan 2026, CU #53 July 2026). Districts not confirmed.",
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "PC 7/7/26 and BOS 7/28/26 minutes: accessory suite needs conditional use, deed restrictions, and utilities not separated from main dwelling."
+   },
+   "duplex": {
+    "status": "unknown",
+    "approval": null,
+    "districts_note": "zoning code on ecode360 (WE3104), not opened",
+    "evidence": "No official use-table text read."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://www.westbradford.org/AgendaCenter/ViewFile/Minutes/_07072026-166",
+     "publisher": "West Bradford Township",
+     "document": "Planning Commission minutes July 7, 2026 (CU 53)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.westbradford.org/AgendaCenter/ViewFile/Minutes/_07282026-167",
+     "publisher": "West Bradford Township",
+     "document": "Board of Supervisors minutes July 28, 2026 (CU #53 approved)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.westbradford.org/AgendaCenter/ViewFile/Minutes/_01052026-152",
+     "publisher": "West Bradford Township",
+     "document": "Board of Supervisors minutes Jan 5, 2026 (CU #52 in-law suite)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.westbradford.org/185/Building-Zoning-Codes",
+     "publisher": "West Bradford Township",
+     "document": "Building, Zoning & Codes page (code linked to ecode360)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "low",
+   "notes": "Code is on ecode360, not opened. The ADU classification is inferred from minutes only. Both cases were mother-in-law suites inside the dwelling. Whether detached units are allowed, and the occupancy, size and district rules, are not confirmed."
+  },
+  {
+   "geoid": "4202983080",
+   "name": "West Goshen township, Chester County",
+   "county": "42029",
+   "place_geoid": null,
+   "sf_detached": 6174,
+   "renter_share_detached": 0.0172,
+   "adu": {
+    "status": "unknown",
+    "approval": null,
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "Current Chapter 84 not readable from allowed sources.",
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "Current zoning code on ecode360, not opened; township's proposed rewrite (not adopted as of retrieval) includes ADUs."
+   },
+   "duplex": {
+    "status": "unknown",
+    "approval": null,
+    "districts_note": "Current code not read.",
+    "evidence": "Current zoning code on ecode360, not opened."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://www.westgoshen.org/m/newsflash/Home/Detail/813",
+     "publisher": "West Goshen Township",
+     "document": "Zoning Ordinance Update news item (2026)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.westgoshen.org/251/Ordinances-Resolutions",
+     "publisher": "West Goshen Township",
+     "document": "Ordinances & Resolutions page (2026 ordinances 1-5, none zoning)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.westgoshen.org/DocumentCenter/View/2374",
+     "publisher": "West Goshen Township",
+     "document": "Proposed Zoning Ordinance (draft, authorized for advertisement June 16, 2026)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "low",
+   "notes": "Code on ecode360, not opened. PROPOSED (not adopted) rewrite: Sec. 84-12 accessory use (3) ADU - one per SF dwelling, owner occupies one unit, max 1,200 sf / 2 bedrooms, no rentals <28 days, +1 parking, zoning + U&O permit; use table H3 ADU P in R-1, R-2, R-3, MUC; B4 duplex P in R-1, R-2, R-3. Planning Commission reviewed July 14, 2026; no adoption hearing found. If adopted, ADU would be 'adopted' and duplex 'adopted' - re-check."
+  },
+  {
+   "geoid": "4204132296",
+   "name": "Hampden township, Cumberland County",
+   "county": "42041",
+   "place_geoid": null,
+   "sf_detached": 8259,
+   "renter_share_detached": 0.0405,
+   "adu": {
+    "status": "unknown",
+    "approval": null,
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "Residential districts are R-C, R-S and R-T (Chapter 27 Parts 6-8); rules not read",
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "Chapter 27 zoning text is linked from the township site only to library.municode.com, which was not opened."
+   },
+   "duplex": {
+    "status": "unknown",
+    "approval": null,
+    "districts_note": "not read",
+    "evidence": "Code on library.municode.com, not opened."
+   },
+   "fees": null,
+   "permit_timeline": "Township states most standard residential building permits are processed within 15 business days (non-residential 30 business days); no zoning-permit timeline stated",
+   "sources": [
+    {
+     "url": "https://www.hampdentownship.us/township_departments/community_development/index.php",
+     "publisher": "Hampden Township",
+     "document": "Community Development page (2026)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.hampdentownship.us/government/planning_commission/current_plans_and_proposed_text_amendments.php",
+     "publisher": "Hampden Township",
+     "document": "Current Plans and Proposed Text Amendments (2026)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "low",
+   "notes": "Code on library.municode.com, not opened. The township's list of recent and proposed Chapter 27 text amendments shows no ADU or two-family item; the only residential one is age-restricted 55+ housing. Ordinance 2026-03 (data centers) is the latest adopted Chapter 27 amendment."
+  },
+  {
+   "geoid": "4204170792",
+   "name": "Silver Spring township, Cumberland County",
+   "county": "42041",
+   "place_geoid": null,
+   "sf_detached": 6204,
+   "renter_share_detached": 0.0727,
+   "adu": {
+    "status": "partial",
+    "approval": "by_right",
+    "types_allowed": [
+     "internal",
+     "detached"
+    ],
+    "occupancy": "owner_required",
+    "parking_spaces_required": 1,
+    "max_size_sqft": null,
+    "max_size_note": "max 40% of habitable floor space of principal dwelling (Sec. 401.C)",
+    "districts_note": "Accessory Apartment listed P in C, A, R (Rural Residential), RE use tables; NOT listed in R-1 (main suburban SF zone) or R-2; conditional use in Village Overlay (Sec. 207). Sec. 401 text says 'permitted by conditional use' - conflicts with P in tables.",
+    "adopted_date": "2022-03-23",
+    "adoption_record": "Zoning Ordinance Ord. No. 2022-02 adopted March 23, 2022 (as amended through Ord. 2026-02, Jan 28, 2026)",
+    "evidence": "Sec. 401: one apartment per owner-occupied SF detached dwelling, inside principal building or portion of accessory building, max 40% floor space, +1 parking space."
+   },
+   "duplex": {
+    "status": "partial",
+    "approval": "by_right",
+    "districts_note": "Duplex P in R-2 (high density) and VO/MUA; not permitted in R-1. Two-Family Conversion (existing SF house >=3,000 sf) P in C, A, R (Sec. 304.16).",
+    "evidence": "Sec. 204.B R-1 use list has only single-family detached dwellings; Sec. 205.B lists Duplex P in R-2; Sec. 304.16 conversions of >=3,000 sf houses."
+   },
+   "fees": null,
+   "permit_timeline": "Zoning permits granted or refused within 90 days from date of application (Article 8 administration)",
+   "sources": [
+    {
+     "url": "https://cms2.revize.com/revize/silverspringtowns/Documents/Departments/Community%20Development/Permit%20Forms%20Applications/Silver%20Spring%20Zoning%20Ordinance%202022%20(updated%20January%2028,%202026).pdf",
+     "publisher": "Silver Spring Township",
+     "document": "Silver Spring Township Zoning Ordinance 2022 (updated January 28, 2026)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "medium",
+   "notes": "Internal conflict: district tables mark Accessory Apartment 'P' (ref. 301.20, which could not be located) while Sec. 401 says conditional use; approval recorded per tables. Rural districts only (C/A/R/RE), so partial. ECHO housing (elder cottage <=900 sf, related occupant 50+ or disabled) also P in rural districts (Sec. 304.9). Definition calls it 'detached dwelling unit' but location is principal building or part of accessory building."
+  },
+  {
+   "geoid": "4204178736",
+   "name": "Upper Allen township, Cumberland County",
+   "county": "42041",
+   "place_geoid": null,
+   "sf_detached": 4945,
+   "renter_share_detached": 0.0429,
+   "adu": {
+    "status": "partial",
+    "approval": "special_exception",
+    "types_allowed": [
+     "detached",
+     "attached",
+     "internal"
+    ],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "Accessory apartments by special exception (§245-5.2 Table V-1 Use #45/#46; §245-14.3) in R-1 Low-Density and R-2 Medium-Density; also PRD overlay",
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "ZHB agendas/minutes 2022-2026 require special exception under §245-5.2 Table V-1 Use #45/46 for accessory apartments (internal, addition, detached) in R-1/R-2."
+   },
+   "duplex": {
+    "status": "unknown",
+    "approval": null,
+    "districts_note": "Chapter 245 use table is only on ecode360 (not opened)",
+    "evidence": "No official text read for two-family dwellings."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://uatwp.org/government/agendas___minutes/zoning_hearing_board.php",
+     "publisher": "Upper Allen Township",
+     "document": "ZHB agendas/minutes index (2022-2026)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://uatwp.org/Documents/Agenda%20&%20Minutes/Zoning%20Hearing%20Board%20(ZHB)/2026/Agendas/August%2013%202026%20ZHB%20Agenda%20v2.pdf",
+     "publisher": "Upper Allen Township",
+     "document": "ZHB agenda Aug 13, 2026 (SE 26-05, detached accessory apartment, R-2)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://uatwp.org/Documents/Agenda%20&%20Minutes/Zoning%20Hearing%20Board%20(ZHB)/2023/Agenda/12-January-2023-ZHB-Agenda.pdf",
+     "publisher": "Upper Allen Township",
+     "document": "ZHB agenda Jan 12, 2023 (SE 22-09, R-1, §245-14.3)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://uatwp.org/Documents/Agenda%20&%20Minutes/Zoning%20Hearing%20Board%20(ZHB)/2022/Minutes/ZHB-2022-08-11-Minutes.pdf",
+     "publisher": "Upper Allen Township",
+     "document": "ZHB minutes Aug 11, 2022 (SE 22-04 denied)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://uatwp.org/i_want_to/learn_about_find/ordinance_amendments.php",
+     "publisher": "Upper Allen Township",
+     "document": "Ordinance Amendments page (no ADU or duplex amendments listed)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "medium",
+   "notes": "Code is on ecode360 (UP1380), not opened. ADU terms (occupancy, size, parking) unknown. A 2022 case for a rented apartment with an absentee owner was denied, which may point to owner or family limits, but this is unverified. The ZHB PDF URLs are built from the township page's relative links under base https://uatwp.org/."
+  },
+  {
+   "geoid": "4204345056",
+   "name": "Lower Paxton township, Dauphin County",
+   "county": "42043",
+   "place_geoid": null,
+   "sf_detached": 13294,
+   "renter_share_detached": 0.0569,
+   "adu": {
+    "status": "partial",
+    "approval": "by_right",
+    "types_allowed": [
+     "attached",
+     "detached"
+    ],
+    "occupancy": "family_only",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": "No minimum floor area (township presentation); no maximum stated in ordinance text",
+    "districts_note": "P in Table of Authorized Accessory Uses for CO, AR, R-1, R-2, R-3 (all residential) plus some village/mixed districts",
+    "adopted_date": "2025-05-19",
+    "adoption_record": "Ordinance 25-01, Comprehensive Zoning Ordinance Update (zoning ordinance approved 5-19-25)",
+    "evidence": "Accessory use table lists ADUs as P in AR, R-1, R-2, R-3; §314.A requires building permit/U&O; conversion-dwelling definition says ADUs primarily house family members."
+   },
+   "duplex": {
+    "status": "partial",
+    "approval": "by_right",
+    "districts_note": "Duplex P in R-2 (Med Density), R-3, V, NDD; not listed in R-1 (Low Density) or AR",
+    "evidence": "Table of Authorized Principal Uses: Duplex permitted in R-2/R-3/Village/NDD, blank for R-1 and AR."
+   },
+   "fees": {
+    "total_usd_per_new_home": 8573.12,
+    "total_is_partial": true,
+    "components_missing": [
+     "water"
+    ],
+    "year": "2025 (Twp Res. 2024-29); 2026 (LPTA Res. 26-02)",
+    "source": "validation/pa_fee_sample.json (D-054): official fee schedules, ordinances and tariffs",
+    "note": "fees for a new single-family home (D-054 sample); recorded, not applied to the ADU scenario (its costs are all-in survey costs)"
+   },
+   "permit_timeline": "Zoning permits granted or refused within 60 days of application (§1202.E)",
+   "sources": [
+    {
+     "url": "https://lowerpaxton-pa.gov/DocumentCenter/View/2455/Lower-Paxton-Township-Zoning-Ordinance-approved-5-19-25",
+     "publisher": "Lower Paxton Township",
+     "document": "Lower Paxton Township Zoning Ordinance, May 19, 2025",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.lowerpaxton-pa.gov/DocumentCenter/View/2425/5-13-25-New-Zoning-PowerPoint-Presentation",
+     "publisher": "Lower Paxton Township",
+     "document": "Comprehensive Zoning Ordinance Update Ordinance 25-01 presentation, 5-13-25",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "medium",
+   "notes": "Ordinance §314.A itself states no occupancy restriction, but the township presentation says the ADU occupant 'must be related to the primary homeowner' and the ordinance's Conversion Dwelling definition says ADUs/in-law suites are primarily intended to house family members; classified partial/family_only on that basis. If the text controls with no relation limit, status would be 'adopted'. No ADU-specific parking or size cap found."
+  },
+  {
+   "geoid": "4204533144",
+   "name": "Haverford township, Delaware County",
+   "county": "42045",
+   "place_geoid": null,
+   "sf_detached": 12715,
+   "renter_share_detached": 0.0245,
+   "adu": {
+    "status": "unknown",
+    "approval": "none",
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "No ADU/accessory apartment use listed for R-1 through R-9",
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "§182-404 residential use tables list no accessory dwelling use; accessory uses limited to day care, parking/garages (reorganized Ch. 182 draft 3/19/26)."
+   },
+   "duplex": {
+    "status": "not_adopted",
+    "approval": "none",
+    "districts_note": "Two-family detached not permitted R-1 to R-5; conditional use in R-6 only (§182-406.D); conversion SF to two-family by special exception only in C-3 (§182-1208)",
+    "evidence": "§182-404 table: Two-Family Detached blank in R-1–R-5, CU in R-6."
+   },
+   "fees": null,
+   "permit_timeline": "Zoning permits granted or refused within 30 days after application (§182-2102 in reorganized code)",
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/689de3b5cc321153a5e4aa82/t/69c530704cfafe2c5975a047/1774530672991/Haverford+Zoning+-+Reorganization+Draft+-+2026.03.19.pdf",
+     "publisher": "Township of Haverford (Comprehensive Zoning Update site)",
+     "document": "Chapter 182 Zoning, Proposed Reorganization, DRAFT March 19, 2026",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.havtwp.org/Document_Library/Ordinances/Ordinance_No._3048_2026.pdf",
+     "publisher": "Township of Haverford",
+     "document": "Ordinance No. 3048-2026 replacing Chapter 182 (1st reading 9/14/26, 2nd reading 10/13/26)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "medium",
+   "notes": "Ordinance 3048-2026 (adopted 10/13/2026) states the recodification is policy-neutral; its Appendix A text was not in the posted PDF, so the March 2026 draft was used. Draft hosted on the township's zoning-update Squarespace site (linked from havtwp.org news). Prior code on ecode360, not opened. D-109 review coding: research found 'not_adopted', recoded unknown because read from a March 2026 draft of the reorganised Chapter 182, not the adopted text (status definitions require the ordinance text); the finding is kept here for the next pass."
+  },
+  {
+   "geoid": "4204547616",
+   "name": "Marple township, Delaware County",
+   "county": "42045",
+   "place_geoid": null,
+   "sf_detached": 6619,
+   "renter_share_detached": 0.0328,
+   "adu": {
+    "status": "unknown",
+    "approval": null,
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "Residential districts R-A, R-B, R-C, R-1, R-1A, R-2, R-3, R-4 (Ch. 300)",
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "Ch. 300 Zoning: the township code link redirects to ecode360, not opened."
+   },
+   "duplex": {
+    "status": "unknown",
+    "approval": null,
+    "districts_note": "The dimensional table gives twin/duplex lot-width and side-yard notes only in the R-4 column",
+    "evidence": "Ord. 2023-1 Exhibit A (§300-20A table): duplex footnotes appear only in R-4, suggesting duplexes are limited to R-4. The use regulations were not read."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://marpletwp.com/DocumentCenter/View/685/Ordinance-2023-01---Zoning--Amendment-w-exhibit",
+     "publisher": "Marple Township",
+     "document": "Ordinance No. 2023-1 (June 12, 2023), amending §300-20A development standards, with Exhibit A",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "low",
+   "notes": "Full Ch. 300 is on ecode360 (not opened). Searching for ZHB agendas on ADU/duplex cases was blocked when the shared web-search budget ran out."
+  },
+  {
+   "geoid": "4204573032",
+   "name": "Springfield township, Delaware County",
+   "county": "42045",
+   "place_geoid": null,
+   "sf_detached": 7807,
+   "renter_share_detached": 0.0172,
+   "adu": {
+    "status": "unknown",
+    "approval": null,
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "not read",
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "Zoning Ordinance (Chapter 143, 2010 as amended) not posted on township site; township says printed copies are sold at the office."
+   },
+   "duplex": {
+    "status": "unknown",
+    "approval": null,
+    "districts_note": "not read",
+    "evidence": "Chapter 143 text not available from an allowed source."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://www.springfielddelco.org/wp-content/uploads/2021/12/Submittal-Instructions-Subdivision-Land-Development.pdf",
+     "publisher": "Springfield Township (Delaware County)",
+     "document": "Subdivision and Land Development Submittal Packet",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.springfielddelco.org/wp-content/uploads/2025/05/Zoning-Amendment-Proposal-Package-Memo-to-PC-2.25.25.pdf",
+     "publisher": "Springfield Township (Delaware County)",
+     "document": "Zoning amendment proposal memo to Planning Commission, Feb 25, 2025 (TND-5 overlay)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "low",
+   "notes": "Chapter 143 is the 2010 Zoning Ordinance, as amended. The online code host was not identified or opened. The 2025 amendment memo covers the TND-5 overlay and does not address ADUs or two-family dwellings. Search budget ran out before more township documents could be found."
+  },
+  {
+   "geoid": "4204579000",
+   "name": "Upper Darby township, Delaware County",
+   "county": "42045",
+   "place_geoid": null,
+   "sf_detached": 7761,
+   "renter_share_detached": 0.0601,
+   "adu": {
+    "status": "unknown",
+    "approval": null,
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "not read",
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "Zoning Code (Chapter 550) is linked from township Zoning page only to ecode360, not opened."
+   },
+   "duplex": {
+    "status": "unknown",
+    "approval": null,
+    "districts_note": "not read",
+    "evidence": "Code on ecode360, not opened."
+   },
+   "fees": null,
+   "permit_timeline": "Zoning permit decision within 30 days of a completed Zoning Permit submission (township Zoning page)",
+   "sources": [
+    {
+     "url": "https://www.upperdarby.org/252/Zoning",
+     "publisher": "Upper Darby Township",
+     "document": "Zoning page (2026)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "low",
+   "notes": "Code on ecode360, not opened. A June 23, 2026 ZHB agenda, seen only in a search summary and not opened, cites §550-8.A Table 3-1 (use table) and a variance request for a 3-unit dwelling in R-3."
+  },
+  {
+   "geoid": "4204924000",
+   "name": "Erie city, Erie County",
+   "county": "42049",
+   "place_geoid": "4224000",
+   "sf_detached": 26529,
+   "renter_share_detached": 0.2093,
+   "adu": {
+    "status": "adopted",
+    "approval": "by_right",
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "'Accessory Dwelling Unit' is P (permitted) in R-1, R-1A, R-2, R-3 and RLB per the city's Zoning Use Matrix.",
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "City Zoning Use Matrix (sec. 204.1 to 204.4 columns): Accessory Dwelling Unit marked P in R-1, R-1A, R-2, R-3."
+   },
+   "duplex": {
+    "status": "not_adopted",
+    "approval": "none",
+    "districts_note": "Two-Family Dwellings are N in R-1 and R-1A; P in R-2, R-3 and RLB.",
+    "evidence": "City Zoning Use Matrix: Two-Family Dwellings marked N in R-1 and R-1A, P in R-2/R-3."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://www.erie.pa.us/Documents/Business/zoning_use_matrix_web.html",
+     "publisher": "City of Erie",
+     "document": "Zoning Use Matrix (web, undated)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.erie.pa.us/government/city_offices_departments/planning_and_neighborhood_resources/zoning.php",
+     "publisher": "City of Erie",
+     "document": "Zoning page (Ordinance 80-2005)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "http://camtv.erie.pa.us/cablecastapi/shows/6494/publicfiles/2",
+     "publisher": "City of Erie",
+     "document": "City Council agenda 2024-09-04 (Council File 16,464 amending Articles 2, 3, 6 of Ord. 80-2005)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "low",
+   "notes": "The full zoning text, including ADU criteria (owner occupancy, size, types), is only on ecode360 and was not opened. 'Adopted' is based on P in the city's use matrix; ADU conditions are unverified. If the code requires family-only occupancy, the status should be partial. A third-party site attributes ADUs to Ord. 52-2024 (passed 2024-09-18); not verified officially. Council File 16,464 (Sept 2024) amended Articles 2, 3 and 6 for land-use flexibility and is the likely vehicle."
+  },
+  {
+   "geoid": "4204932520",
+   "name": "Harborcreek township, Erie County",
+   "county": "42049",
+   "place_geoid": null,
+   "sf_detached": 5337,
+   "renter_share_detached": 0.0616,
+   "adu": {
+    "status": "not_adopted",
+    "approval": "none",
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "No ADU/accessory apartment use in any district table (AG, R-1, R-2, R-3, etc.).",
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "2025 Zoning Ordinance use tables (Secs. 502, 602, 702) list no accessory dwelling; township FAQ: two dwelling units on one residential parcel not permitted."
+   },
+   "duplex": {
+    "status": "partial",
+    "approval": "by_right",
+    "districts_note": "Two-family P in R-2 (if not abutting another two-family), R-3, R-4; not permitted in R-1 Low Density (single-family) district.",
+    "evidence": "Sec. 502 R-1 table has single-family only; Sec. 602 R-2 lists Two-Family P provided no such dwelling abuts another; Sec. 702 R-3 P."
+   },
+   "fees": null,
+   "permit_timeline": "Zoning Administrator acts on zoning permit application within ten business days (Article on administration, item 8 'Action upon permit')",
+   "sources": [
+    {
+     "url": "https://www.harborcreek.org/zoning/ordinance/2025_ZOrdinance.pdf",
+     "publisher": "Harborcreek Township",
+     "document": "Harborcreek Township Zoning Ordinance, enacted January 8, 2025",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.harborcreek.org/departments/plan-dev/zoningfaq/",
+     "publisher": "Harborcreek Township",
+     "document": "Zoning / Land Development FAQ",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "high",
+   "notes": "FAQ says ordinance does not recognize 'in-law apartment'; a family member may live in an addition with kitchen that remains part of the single-family dwelling (not a separate unit). R-2 (medium density, sewered) arguably the main suburban district; duplex marked partial because excluded from R-1."
+  },
+  {
+   "geoid": "4204949548",
+   "name": "Millcreek township, Erie County",
+   "county": "42049",
+   "place_geoid": null,
+   "sf_detached": 16235,
+   "renter_share_detached": 0.0923,
+   "adu": {
+    "status": "partial",
+    "approval": "special_exception",
+    "types_allowed": [
+     "internal"
+    ],
+    "occupancy": "family_only",
+    "parking_spaces_required": null,
+    "max_size_sqft": 720,
+    "max_size_note": "720 sq ft or 40% of the principal dwelling's total area, whichever is less; owner's unit must be over 70% of living space; max 2 bedrooms",
+    "districts_note": "'In-Law Apartment' is allowed by special exception in CR, R1 and R2 only.",
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "Sec. 145-58: in-law apartment inside an owner-occupied single-family detached house only; rental to non-in-laws prohibited; Accessory Use Table shows SE in CR/R1/R2."
+   },
+   "duplex": {
+    "status": "partial",
+    "approval": "by_right",
+    "districts_note": "'Dwelling, Duplex' is P in CR and R2. It is not permitted in R1 (Single Family Residential).",
+    "evidence": "Principal Use Table (as of 2024-09-15) and Sec. 145-16.B: R2 permits Dwelling, Duplex; R1 does not."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://www.millcreektownship.com/DocumentCenter/View/3307/Zoning-Ordinance-as-of-Sept-15-2024-w-Appendix",
+     "publisher": "Millcreek Township",
+     "document": "Zoning Ordinance (as of Sept. 15, 2024, with Appendix)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.millcreektownship.com/358/Zoning-Code-Update",
+     "publisher": "Millcreek Township",
+     "document": "Zoning Code & SALDO Update 2026 page",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.millcreektownship.com/DocumentCenter/View/4775/Zoning-Amendment-Public-Summary---Sept-2026",
+     "publisher": "Millcreek Township",
+     "document": "Zoning Amendment Public Summary, Sept 2026 (proposed; covers data centers etc., no ADU changes)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "high",
+   "notes": "A 2026 amendment package (public hearing 2026-09-22) does not touch in-law apartments or duplexes. The duplex status is 'partial' because duplexes are by right in the CR and R2 residential districts but not in R1, the main single-family district."
+  },
+  {
+   "geoid": "4206969000",
+   "name": "Scranton city, Lackawanna County",
+   "county": "42069",
+   "place_geoid": "4269000",
+   "sf_detached": 17292,
+   "renter_share_detached": 0.1997,
+   "adu": {
+    "status": "adopted",
+    "approval": "by_right",
+    "types_allowed": [
+     "detached",
+     "attached",
+     "internal"
+    ],
+    "occupancy": "none",
+    "parking_spaces_required": 1,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "'Dwelling: accessory (ADU)' is P in R-6 (Suburban Single Family), R-8 (Town Single Family) and the other residential districts.",
+    "adopted_date": "2023",
+    "adoption_record": "Zoning Ordinance adopted by File of the Council No. 54 of 2023",
+    "evidence": "Art. 2 defines ADU (within or detached from a single-family dwelling); R-6/R-8 use tables list ADU as P; Sec. 6.2.X requires 1 parking space."
+   },
+   "duplex": {
+    "status": "partial",
+    "approval": "by_right",
+    "districts_note": "Two-family is not listed in R-6 (Suburban Single Family). It is P by right in R-8 (Town Single Family) and other residential districts.",
+    "evidence": "R-8 use table lists 'Dwelling: two-family' as P; R-6 table lists only single-family detached among dwellings."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://scrantonpa.gov/wp-content/uploads/2023/05/2023-Proposed-Zoning-Ordinance-Final-452023-with-Council-amendments.pdf",
+     "publisher": "City of Scranton",
+     "document": "Zoning Ordinance (final 4/5/2023 with Council amendments; linked as 'Current Zoning Ordinance')",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://scrantonpa.gov/wp-content/uploads/2025/11/Scranton-Proposed-Ordinance-and-Exhibit-A-Zoning-Amendment-2025.pdf",
+     "publisher": "City of Scranton",
+     "document": "Proposed 2025 zoning amendment (hospitals/parking; cites File of Council 54 of 2023)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "medium",
+   "notes": "No owner-occupancy or size cap was found in the ADU definition or in the Sec. 6.2.X criteria (parking only). The ADU definition says the units follow 'standards set forth in local code', which may exist elsewhere. The posted file is titled 'Proposed... Final with Council amendments' but is linked as the current ordinance. The exact adoption date in 2023 was not confirmed."
+  },
+  {
+   "geoid": "4207121232",
+   "name": "East Hempfield township, Lancaster County",
+   "county": "42071",
+   "place_geoid": null,
+   "sf_detached": 7550,
+   "renter_share_detached": 0.0513,
+   "adu": {
+    "status": "partial",
+    "approval": "special_exception",
+    "types_allowed": [
+     "attached",
+     "detached"
+    ],
+    "occupancy": "family_only",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "2014 ordinance lists ADU as a special exception use (subsection D) in A, RB, RL, RM, VR, VC, CBC and AH zones; 2021 draft would move it to permitted accessory use",
+    "adopted_date": "2014",
+    "adoption_record": "East Hempfield Township Zoning Ordinance of 2014 (Ch. 270); amendment Ord. 2021-12 tabled 2021-12-15",
+    "evidence": "Draft Ord. 2021-12 defines ADU for immediate family only and moves ADUs from §270-3.5.D(1) etc. to accessory uses; §270-5.2.A bars non-family rental."
+   },
+   "duplex": {
+    "status": "unknown",
+    "approval": null,
+    "districts_note": "Use regulations hosted on ecode360 (not opened); draft defines 'two-family conversion' but its district placement was not readable",
+    "evidence": "No official township-hosted use table read; code on ecode360.com, not opened."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "http://www.easthempfield.org/document_center/Department/Development%20Services/Zoning/Amendments%20Pending/Ordinance%20-%20revision%20to%20uses%20in%20ZO%20(final%209-9-21%20version)%20(01327474x9DAE1).pdf",
+     "publisher": "East Hempfield Township",
+     "document": "Draft Ordinance 2021-__ revising uses in Zoning Ordinance (revision 2021-09-09), listed as 'Amendments Pending'",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "http://www.easthempfield.org/document_center/Agenda%20%26%20Minutes/Board%20of%20Supervisors/2021/Minutes/EHT%20BOS%202021.12.15%20%20Minutes.pdf",
+     "publisher": "East Hempfield Township",
+     "document": "Board of Supervisors minutes 2021-12-15 (hearing; Ord. 2021-12 tabled)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.easthempfield.org/departments/development_services/zoning,_saldo,___stormwater_ordinances.php",
+     "publisher": "East Hempfield Township",
+     "document": "Zoning, SALDO & Stormwater Ordinances page (full code links to ecode360)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "low",
+   "notes": "Current Ch. 270 text is only on ecode360 (and General Code ZoningHub), not opened. Underline/strikeout is lost in the PDF text; I read the order as old item first, new item second (consistent with the bars, nightclub and vehicle wash items). On that reading the 2014 code had ADUs by special exception. Ord. 2021-12 was tabled 2021-12-15 and no adoption appears in the 2022 minutes; if it was adopted later, ADUs would be by right but family-only, which is still 'partial'. Whether the family-only clause is new or pre-existing could not be confirmed, and parking was not confirmed from an allowed source."
+  },
+  {
+   "geoid": "4207146896",
+   "name": "Manheim township, Lancaster County",
+   "county": "42071",
+   "place_geoid": null,
+   "sf_detached": 10938,
+   "renter_share_detached": 0.0501,
+   "adu": {
+    "status": "partial",
+    "approval": "special_exception",
+    "types_allowed": [
+     "internal",
+     "attached",
+     "detached"
+    ],
+    "occupancy": "family_only",
+    "parking_spaces_required": 1,
+    "max_size_sqft": 1000,
+    "max_size_note": "lesser of 40% of principal dwelling floor area or 1,000 sq ft; max 2 bedrooms; no basements; detached only above a detached garage",
+    "districts_note": "Special exception in R-1, R-2, R-3 (residential use table); public sewer and water required",
+    "adopted_date": null,
+    "adoption_record": "Section 2515, 2014 Zoning Ordinance (township regulations sheet dated 2015); residential use table amended by Ord. 2021-04, June 28, 2021",
+    "evidence": "Sec. 2515: ADUs by special exception; owner must occupy one unit; occupancy limited to owner's relatives; annual permit renewal; 1 extra parking space."
+   },
+   "duplex": {
+    "status": "not_adopted",
+    "approval": "none",
+    "districts_note": "Duplex dwellings by right only in R-3 (which also allows apartments/townhouses); not in R-1 or R-2. Single-family semidetached by right in R-2/R-3.",
+    "evidence": "Residential use table (Art. VII): duplex dwellings marked X only under R-3; R-1 Sec. 702 lists single-family detached only."
+   },
+   "fees": {
+    "total_usd_per_new_home": 1524.5,
+    "total_is_partial": true,
+    "components_missing": [
+     "sewer",
+     "transport_impact",
+     "park_in_lieu"
+    ],
+    "year": "2026 (Res. 2025-72); Lancaster water tariff Supp. 51 (eff. 6/29/2026)",
+    "source": "validation/pa_fee_sample.json (D-054): official fee schedules, ordinances and tariffs",
+    "note": "fees for a new single-family home (D-054 sample); recorded, not applied to the ADU scenario (its costs are all-in survey costs)"
+   },
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://manheimtownship.org/DocumentCenter/View/2752",
+     "publisher": "Manheim Township",
+     "document": "ADU regulations: Article 5 definition and Section 2515 (PDF created 2015-10-23)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://manheimtownship.org/DocumentCenter/View/3063/10ARTICLE-7-Residential-1",
+     "publisher": "Manheim Township",
+     "document": "Zoning Ordinance Article VII R-1 and residential use table (amended by Ord. 2021-04, 6/28/2021)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.manheimtownship.org/1874/Zoning-Ordinance-Rewrite-Project",
+     "publisher": "Manheim Township",
+     "document": "Zoning Ordinance Rewrite Project page (rewrite of 2014 ordinance in progress, not adopted)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "medium",
+   "notes": "Section 2515 text is from a 2015 township handout; current codified text is on ecode360 (not opened). A comprehensive zoning rewrite is underway, with adoption not yet reported. Duplex coded not_adopted because it is allowed only in R-3, a higher-density district that also allows apartments; recode to partial if R-3 counts as a single-family district."
+  },
+  {
+   "geoid": "4207146992",
+   "name": "Manor township, Lancaster County",
+   "county": "42071",
+   "place_geoid": null,
+   "sf_detached": 5080,
+   "renter_share_detached": 0.0582,
+   "adu": {
+    "status": "partial",
+    "approval": "by_right",
+    "types_allowed": [
+     "detached",
+     "attached"
+    ],
+    "occupancy": "family_only",
+    "parking_spaces_required": null,
+    "max_size_sqft": 900,
+    "max_size_note": "900 sf max per 425-73.A; max two family-member occupants with recorded ADU agreement (425-73.G); utilities must connect to principal dwelling (425-73.D)",
+    "districts_note": "Ord. 2-2023 moved ADUs from special exception to permitted use in residential districts (staff approval). ZHB cases show ADUs in A, R and RL zones.",
+    "adopted_date": "2023-09-05",
+    "adoption_record": "Ordinance 2-2023, adopted by Board of Supervisors 9/5/2023 (hearing 8/7/2023)",
+    "evidence": "Supervisors minutes 8/7/23: ADUs moving from special exception to permitted use, staff-approved; ZHB 2/5/25: §425-73 caps ADUs at 900 sf, family occupancy only."
+   },
+   "duplex": {
+    "status": "partial",
+    "approval": "by_right",
+    "districts_note": "Not permitted in RL Low Density Residential (main SF district). Permitted by right in RM Medium Density (SF and duplex, public sewer/water). Conversion apartments by special exception in A and R zones (2016 text).",
+    "evidence": "2016 ZO §203.2 (RL) permitted uses list single-family only; §204.2.3 (RM) permits duplexes with public sewer and water."
+   },
+   "fees": null,
+   "permit_timeline": "zoning permit granted or refused within 90 days of application (2016 ZO administration section)",
+   "sources": [
+    {
+     "url": "https://manortownship.net/wp-content/uploads/2023/09/Supervisors-Meeting-8.7.23.pdf",
+     "publisher": "Manor Township",
+     "document": "Board of Supervisors minutes, Aug 7, 2023 (Ord. 2-2023 hearing)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://manortownship.net/wp-content/uploads/2023/10/Supervisors-Meeting-9.5.23.pdf",
+     "publisher": "Manor Township",
+     "document": "Board of Supervisors minutes, Sept 5, 2023 (Ord. 2-2023 adopted)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://lancastercountyplanning.org/AgendaCenter/ViewFile/Agenda/_08142023-488",
+     "publisher": "Lancaster County Planning Commission",
+     "document": "LCPC meeting packet Aug 14, 2023, CPO #41-162 review",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://manortownship.net/wp-content/uploads/2025/05/February-5-2025-ZHB-Meeting-Minutes-final.pdf",
+     "publisher": "Manor Township",
+     "document": "Zoning Hearing Board minutes, Feb 5, 2025",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://manortownship.net/wp-content/uploads/2022/12/November-9-2022-ZHB-Meeting-Minutes.pdf",
+     "publisher": "Manor Township",
+     "document": "Zoning Hearing Board minutes, Nov 9, 2022 (pre-amendment special exception, §425-13.C(4))",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://manortownship.net/wp-content/uploads/2015/01/MT-Zoning-Ordinance-3-2016-adopted-6_6_2016.pdf",
+     "publisher": "Manor Township",
+     "document": "Zoning Ordinance 3-2016, adopted June 6, 2016",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "medium",
+   "notes": "Current codified §425-73 is on ecode360 (not opened). ADU terms come from minutes: Ord. 2-2023 adoption, plus ZHB statements (2025-2026) of a 900 sf cap and family-only occupancy. Parking requirement not confirmed. Duplex finding is from the 2016 ordinance; later amendments are not verified."
+  },
+  {
+   "geoid": "4207353368",
+   "name": "New Castle city, Lawrence County",
+   "county": "42073",
+   "place_geoid": "4253368",
+   "sf_detached": 7741,
+   "renter_share_detached": 0.2703,
+   "adu": {
+    "status": "not_adopted",
+    "approval": "none",
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "No ADU or accessory-apartment use listed for R-1 or R-2; unlisted uses prohibited. A second unit only via conversion to two-family (R-1 conditional use)",
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "§1329.04: any use not expressly listed is prohibited; Table 1329.04(A) R-1/R-2 lists no accessory dwelling, only generic 'Accessory Use'."
+   },
+   "duplex": {
+    "status": "partial",
+    "approval": "conditional_use",
+    "districts_note": "R-1: conversion of an existing building to two-family by conditional use (Council); R-2: two-family dwelling by special exception; R-3: permitted",
+    "evidence": "Table 1329.04(A): R-1 conditional use 'Conversion to Two-family Dwelling' (§1329.05(g)); R-2 special exception 'Two-family Dwelling'; 6,500 sf lot."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://www.newcastlepa.org/wp-content/uploads/2025/01/ARTICLE-1329-Zoning-Ordinance-District-Regulations.pdf",
+     "publisher": "City of New Castle",
+     "document": "Article 1329 Zoning Ordinance District Regulations (posted Jan 2025; Ord. 7903 passed 11-12-2009, as amended)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "medium",
+   "notes": "The clause 'uses which are normally accessory to the declared uses are also permitted' could arguably be read to cover an accessory unit. The Article 1327 definitions were not read to rule that out. The city has an RFP out for a comprehensive plan and zoning update, so the rules may change."
+  },
+  {
+   "geoid": "4207702000",
+   "name": "Allentown city, Lehigh County",
+   "county": "42077",
+   "place_geoid": "4202000",
+   "sf_detached": 12820,
+   "renter_share_detached": 0.2182,
+   "adu": {
+    "status": "adopted",
+    "approval": "by_right",
+    "types_allowed": [
+     "detached",
+     "attached",
+     "internal"
+    ],
+    "occupancy": "owner_required",
+    "parking_spaces_required": 1,
+    "max_size_sqft": 800,
+    "max_size_note": "800 sq ft or 40% of principal unit floor area, whichever is less; principal+ADU combined must be >= 1,750 sq ft",
+    "districts_note": "Allowed via building-type tables in N1-N5 neighborhood zones (House B/C allow principal building or outbuilding in N3-N5; rowhouses in principal building only); not in N2 Lane Rowhouse type; detached ADU needs alley or rear/side street access",
+    "adopted_date": "2025-10-15",
+    "adoption_record": "Ordinance No. 16166, adopted October 15, 2025, effective January 1, 2026",
+    "evidence": "§660-42: one ADU per single-unit lot, max 800 sf/40%, 1 parking space, owner occupancy and deed restriction, no short-term rental; zoning officer approval."
+   },
+   "duplex": {
+    "status": "partial",
+    "approval": "by_right",
+    "districts_note": "House A may hold up to 2 principal units in GX-N, NX, N2; Twin House (one unit per lot) in N3, N4; only 1 principal unit per House building in N3, N4, N5 (House Neighborhood)",
+    "evidence": "§660-29.F: House A allows up to 2 principal units in GX-N/NX/N2 but 1 in N3/N4; House B/C (N3-N5) 1 unit."
+   },
+   "fees": {
+    "total_usd_per_new_home": 4537.43,
+    "total_is_partial": true,
+    "components_missing": [
+     "transport_impact",
+     "park_in_lieu",
+     "permit_ucc"
+    ],
+    "year": "2026 (LCA, tapping parts eff. 2026; CFF/connection eff. 1/1/2025)",
+    "source": "validation/pa_fee_sample.json (D-054): official fee schedules, ordinances and tariffs",
+    "note": "fees for a new single-family home (D-054 sample); recorded, not applied to the ADU scenario (its costs are all-in survey costs)"
+   },
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://www.allentownpa.gov/Portals/0/files/Departments/PlanningZoning/Zoning%20Ordinance.pdf",
+     "publisher": "City of Allentown",
+     "document": "Zoning Ordinance, Ordinance No. 16166, adopted Oct 15, 2025 (effective Jan 1, 2026)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "high",
+   "notes": "Form-based code: dwelling-unit counts set per building type per zone. Two-unit houses not allowed in N3-N5 house/twin neighborhoods, so duplex is partial. Zoning permit application expires 6 months after filing (§660-114.G); no stated decision deadline."
+  },
+  {
+   "geoid": "4207744952",
+   "name": "Lower Macungie township, Lehigh County",
+   "county": "42077",
+   "place_geoid": null,
+   "sf_detached": 7777,
+   "renter_share_detached": 0.0365,
+   "adu": {
+    "status": "unknown",
+    "approval": null,
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "not read",
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "Zoning Ordinance 2019-10 (Chapter 27) is linked from township site only to ecode360, not opened."
+   },
+   "duplex": {
+    "status": "unknown",
+    "approval": null,
+    "districts_note": "not read",
+    "evidence": "Code on ecode360, not opened."
+   },
+   "fees": {
+    "total_usd_per_new_home": 12416.97,
+    "total_is_partial": false,
+    "components_missing": [],
+    "year": "2026 (Twp Res. 2025-60 as amended by Res. 2026-12, eff. 4/3/2026); LCA 2025-2026",
+    "source": "validation/pa_fee_sample.json (D-054): official fee schedules, ordinances and tariffs",
+    "note": "fees for a new single-family home (D-054 sample); recorded, not applied to the ADU scenario (its costs are all-in survey costs)"
+   },
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://lowermac.com/AgendaCenter/ViewFile/Minutes/_10102023-358",
+     "publisher": "Lower Macungie Township",
+     "document": "Planning Commission minutes, Oct 10, 2023",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.lowermac.com/QuickLinks.aspx?CID=56",
+     "publisher": "Lower Macungie Township",
+     "document": "Permits, Codes & Planning quick links (Code of Ordinances -> ecode360)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "low",
+   "notes": "Code on ecode360, not opened. Oct 2023 Planning Commission minutes, seen only in a search summary and not opened, mention an existing attached ADU at a barn-conversion conditional use. They also cite a family-farmstead provision allowing up to four units. This does not establish the rules for single-family lots."
+  },
+  {
+   "geoid": "4207772632",
+   "name": "South Whitehall township, Lehigh County",
+   "county": "42077",
+   "place_geoid": null,
+   "sf_detached": 6143,
+   "renter_share_detached": 0.0426,
+   "adu": {
+    "status": "unknown",
+    "approval": null,
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "Not read.",
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "Zoning code (Ch. 350) on ecode360, not opened; township ZHB notice cites Sec. 350-48(a)(1) Accessory Dwelling Unit, Attached."
+   },
+   "duplex": {
+    "status": "unknown",
+    "approval": null,
+    "districts_note": "Not read.",
+    "evidence": "Zoning code on ecode360, not opened."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://www.southwhitehall.com/departments/community-development/land-development/zoning",
+     "publisher": "South Whitehall Township",
+     "document": "Zoning page (links code to ecode360); read via web.archive.org 2026 capture because live site returned 403",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.southwhitehall.com/Home/Components/Calendar/Event/1134/3",
+     "publisher": "South Whitehall Township",
+     "document": "Boards & Commissions / ZHB notice citing Sec. 350-48(a)(1) (search snippet only)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "low",
+   "notes": "Code on ecode360, not opened. Township references (ZHB notice; Aug 18, 2022 Planning Commission packet) show Sec. 350-48(a)(1) 'Accessory Dwelling Unit, Attached' and 350-48(a)(2) 'Accessory Dwelling Unit, Detached' exist as uses, but district permissions and standards were not readable. Live township site blocks automated fetches (403). Web search budget ran out before BoardDocs (go.boarddocs.com/pa/sowh) could be searched for the enacting ordinance."
+  },
+  {
+   "geoid": "4207932416",
+   "name": "Hanover township, Luzerne County",
+   "county": "42079",
+   "place_geoid": null,
+   "sf_detached": 3380,
+   "renter_share_detached": 0.1595,
+   "adu": {
+    "status": "partial",
+    "approval": "by_right",
+    "types_allowed": [
+     "attached",
+     "internal"
+    ],
+    "occupancy": "family_only",
+    "parking_spaces_required": 1,
+    "max_size_sqft": null,
+    "max_size_note": "max two occupants who must be relatives; one must need care (illness, infirmity, age, disability); reconvert within 6 months",
+    "districts_note": "§307 general regulation: permitted accessory use with a single-family dwelling (zoning permit); applies township-wide where SF dwellings are allowed",
+    "adopted_date": "2016-06-13",
+    "adoption_record": "Zoning Ordinance enacted June 13, 2016 (as amended through May 14, 2025); exact date of §307 not stated",
+    "evidence": "§307 Residential Units for Care of Relatives: attached/internal unit is a permitted accessory use, max 2 relatives, one needing care, plus 1 parking space."
+   },
+   "duplex": {
+    "status": "partial",
+    "approval": "by_right",
+    "districts_note": "Not permitted in R-1 Single Family Residential. Permitted in R-2 Two Family, R-3, R-MHP and MU.",
+    "evidence": "§502 Residential Use Table: Two-Family Dwelling Units N in R-1, P in R-2/R-3/R-MHP/MU."
+   },
+   "fees": null,
+   "permit_timeline": "zoning permit approved or denied within 30 days of a complete application (§1202.4)",
+   "sources": [
+    {
+     "url": "https://www.hanovertownship.org/pdf/Zoning%20Ordinance.pdf",
+     "publisher": "Hanover Township (Luzerne County)",
+     "document": "Zoning Ordinance as amended (enacted 6/13/2016; amended 9/10/2018, 8/12/2020, 8/9/2023, 5/14/2025)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.hanovertownship.org/zoning-maps.html",
+     "publisher": "Hanover Township (Luzerne County)",
+     "document": "Zoning/Subdivision page",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "high",
+   "notes": "ADU is limited to care-of-relatives units, so the status is partial even though approval is by zoning permit. The adoption date is the enactment date of the current ordinance; §307 may be older. The township also links a code on ecode360 (not opened)."
+  },
+  {
+   "geoid": "4207933408",
+   "name": "Hazleton city, Luzerne County",
+   "county": "42079",
+   "place_geoid": "4233408",
+   "sf_detached": 5183,
+   "renter_share_detached": 0.2506,
+   "adu": {
+    "status": "partial",
+    "approval": "by_right",
+    "types_allowed": [
+     "internal",
+     "attached"
+    ],
+    "occupancy": "family_only",
+    "parking_spaces_required": 1,
+    "max_size_sqft": null,
+    "max_size_note": "max two occupants",
+    "districts_note": "Permitted accessory use with any single-family dwelling (Sec. 412.c); applies citywide where SF dwellings allowed (R-1, R-2, R-3, CC).",
+    "adopted_date": "2021",
+    "adoption_record": "Hazleton City Zoning Ordinance of 2021 (repealed 1995 ordinance); ordinance number/date not stated in text read",
+    "evidence": "Sec. 412.c: separate unit within/attached to SF dwelling is permitted accessory use; max two occupants related to principal occupants; one extra parking space."
+   },
+   "duplex": {
+    "status": "partial",
+    "approval": "by_right",
+    "districts_note": "Two-family P in R-2, R-3, CC; N in R-1 (low density single-family). SF-to-two-family conversion allowed where two-family permitted by right (Sec. 610.a.3).",
+    "evidence": "Sec. 503 use table: Two-Family Dwelling Unit N in R-1, P in R-2, R-3, CC."
+   },
+   "fees": null,
+   "permit_timeline": "Zoning permit approved or denied within 30 days of receipt of a complete application (Sec. 1102.c)",
+   "sources": [
+    {
+     "url": "https://hazletoncity.org/images/2021_Hazleton_City_Zoning_Ordinance_6421.pdf",
+     "publisher": "City of Hazleton",
+     "document": "Hazleton City Zoning Ordinance of 2021",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "medium",
+   "notes": "Later amendments (2022-2026) not checked; city also hosts a 2020 draft and an older scanned ordinance. Use table oddly shows Multi-Family 'P' in R-1 (possible table error)."
+  },
+  {
+   "geoid": "4207985152",
+   "name": "Wilkes-Barre city, Luzerne County",
+   "county": "42079",
+   "place_geoid": "4285152",
+   "sf_detached": 10177,
+   "renter_share_detached": 0.1903,
+   "adu": {
+    "status": "not_adopted",
+    "approval": "none",
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "No ADU, accessory apartment, or in-law use in the ordinance. Sec. 702.15 bars converting single-family dwellings in R-1 to two or more units. A second unit is possible in R-2/R-3 only as a two-family dwelling.",
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "OCR of the full 2012 ordinance found no ADU term; Sec. 702.15 prohibits R-1 single-family conversions to 2+ units; 'Accessory Residential Uses' are generic accessory uses."
+   },
+   "duplex": {
+    "status": "partial",
+    "approval": "by_right",
+    "districts_note": "Two-family dwellings by right in R-2 (Residential Two-Family) and R-3; not permitted in R-1 (Residential Single-Family).",
+    "evidence": "Sec. 501 residential use table: two-family dwellings marked X under R-2 and R-3, blank under R-1."
+   },
+   "fees": null,
+   "permit_timeline": "Zoning permit approved or denied within 30 days of a complete application (Sec. 1302.4)",
+   "sources": [
+    {
+     "url": "https://www.wilkes-barre.city/DocumentCenter/View/112/2012-Zoning-Ordinance-PDF",
+     "publisher": "City of Wilkes-Barre",
+     "document": "2012 Zoning Ordinance, File of Council No. 18 of 2012, passed 10/25/2012 (scanned PDF, modified 2015)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.wilkes-barre.city/278/Zoning-Ordinances-Zoning-Map",
+     "publisher": "City of Wilkes-Barre",
+     "document": "Zoning Ordinances & Zoning Map page",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "medium",
+   "notes": "The ordinance PDF is a scan; it was read by local OCR plus a visual check of the use table. The city page lists no amendments since 2012, but later amendments could exist. Duplex coded partial because R-2 allows single-family by right."
+  },
+  {
+   "geoid": "4208915960",
+   "name": "Coolbaugh township, Monroe County",
+   "county": "42089",
+   "place_geoid": null,
+   "sf_detached": 10045,
+   "renter_share_detached": 0.1667,
+   "adu": {
+    "status": "unknown",
+    "approval": null,
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": null,
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "Zoning ordinance is published only on ecode360 (CO2303); township site hosts no zoning text."
+   },
+   "duplex": {
+    "status": "unknown",
+    "approval": null,
+    "districts_note": null,
+    "evidence": "Zoning text only on ecode360, not opened."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://coolbaughtwp.org/departments/zoning-code-enforcement/",
+     "publisher": "Coolbaugh Township",
+     "document": "Zoning/Code Enforcement page",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://coolbaughtwp.org/resources/ordinances/",
+     "publisher": "Coolbaugh Township",
+     "document": "Ordinances page (links code to ecode360)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "low",
+   "notes": "Code on ecode360.com, not opened. The setback sheet and 2026 fee schedule have no ADU or two-family content."
+  },
+  {
+   "geoid": "4208974880",
+   "name": "Stroud township, Monroe County",
+   "county": "42089",
+   "place_geoid": null,
+   "sf_detached": 7128,
+   "renter_share_detached": 0.1304,
+   "adu": {
+    "status": "unknown",
+    "approval": null,
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "Not read",
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "Ch. 27 Zoning and the Schedule 27-I use table are hosted on ecode360 and were not opened. A search snippet suggests an accessory apartment section exists (amended by Ord. 95-07)."
+   },
+   "duplex": {
+    "status": "unknown",
+    "approval": null,
+    "districts_note": "Not read",
+    "evidence": "Schedule of Uses (Sch. 27-I) is on ecode360, not opened."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://www.stroudtownship.org/zoning-department/",
+     "publisher": "Stroud Township",
+     "document": "Zoning & Enforcement page (links Zoning Ordinance and Schedule of Uses on ecode360)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "low",
+   "notes": "Search snippets (ecode360, not opened) mention an accessory apartment provision with a deed-restricted affordability requirement and a CO for the first tenant. This is unverified, and it is unclear whether it is Stroud's text."
+  },
+  {
+   "geoid": "4208976960",
+   "name": "Tobyhanna township, Monroe County",
+   "county": "42089",
+   "place_geoid": null,
+   "sf_detached": 7171,
+   "renter_share_detached": 0.1783,
+   "adu": {
+    "status": "unknown",
+    "approval": null,
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "Zoning is Chapter 155; districts include RR, R-1 and others. Text not read.",
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "Code on ecode360, not opened. The township zoning page links only to ecode360 for ordinance text."
+   },
+   "duplex": {
+    "status": "unknown",
+    "approval": null,
+    "districts_note": "Not read",
+    "evidence": "Code on ecode360, not opened. 2021 Planning Commission minutes say the two-family definition defers to the SALDO."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://tobyhannatownshippa.gov/zoning/",
+     "publisher": "Tobyhanna Township",
+     "document": "Zoning/Codes Enforcement page (links Chapter 155 on ecode360)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "low",
+   "notes": "The zoning text is hosted only on ecode360. No self-hosted ordinance PDF was found on tobyhannatownshippa.gov."
+  },
+  {
+   "geoid": "4209100156",
+   "name": "Abington township, Montgomery County",
+   "county": "42091",
+   "place_geoid": null,
+   "sf_detached": 15784,
+   "renter_share_detached": 0.0328,
+   "adu": {
+    "status": "partial",
+    "approval": "special_exception",
+    "types_allowed": [
+     "detached",
+     "attached"
+    ],
+    "occupancy": "family_only",
+    "parking_spaces_required": 1,
+    "max_size_sqft": 625,
+    "max_size_note": "625 sq ft max for detached ADU; on lots under 10,000 sf the ADU must be attached",
+    "districts_note": "Use A-1 ADU is shown as SE in R1 to R4 in the Comprehensive Use Matrix; N in most BC districts.",
+    "adopted_date": "2017",
+    "adoption_record": "Abington Township Zoning Ordinance of 2017",
+    "evidence": "Use A-1: occupants limited to the owner family's parent, grandparent or related relatives; rentals prohibited; detached max 625 sf; permits renewed yearly. Matrix: SE in R1-R4."
+   },
+   "duplex": {
+    "status": "not_adopted",
+    "approval": "none",
+    "districts_note": "H-4 Duplex is N in R1 to R4 (Y in AO, MS-L, SI-G). H-10 Twin is N in R1 to R4.",
+    "evidence": "Comprehensive Use Matrix Appendix: H-4 Duplex Dwelling Unit and H-10 Twin marked N in R1, R2, R3, R4."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://www.abingtonpa.gov/DocumentCenter/View/444/2017-Abington-Township-Zoning-Ordinance-with-Maps-PDF",
+     "publisher": "Abington Township",
+     "document": "2017 Abington Township Zoning Ordinance with maps",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.abingtonpa.gov/237/Zoning",
+     "publisher": "Abington Township",
+     "document": "Zoning page listing amending Ordinances 2131 to 2237",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "medium",
+   "notes": "The A-1 row in the matrix extracts as two stacked lines ('SE' and 'Y') under R1 to R4. SE is recorded, but this layout is ambiguous. I scanned the posted amendments (2131 to 2237) and none mentions ADUs. Parking: 1 additional space (Sec. 'Use A-1: one additional space is required')."
+  },
+  {
+   "geoid": "4209112968",
+   "name": "Cheltenham township, Montgomery County",
+   "county": "42091",
+   "place_geoid": null,
+   "sf_detached": 7065,
+   "renter_share_detached": 0.0368,
+   "adu": {
+    "status": "not_adopted",
+    "approval": "none",
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "R1 and R2 (lowest-density SF districts); R3/R4 accessory lists reference Article IV uses A-1..A-19, none an ADU",
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "§295-501/§295-601 (Ord. 2358-17): R1/R2 permit only listed uses 'and no other'. Accessory uses A-1–A-18 include no accessory dwelling."
+   },
+   "duplex": {
+    "status": "partial",
+    "approval": "by_right",
+    "districts_note": "Duplex (Use G-3) and twin (G-8) are by right in R3 and R4, but not in R1 or R2. Duplex conversion on nonconforming lots needs a special exception.",
+    "evidence": "§295-701.C lists Use G-3 two-family duplex as permitted in R3. §295-501/601 (R1/R2) list only SF detached. G-3 requires a 7,500 sf minimum lot."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://www.cheltenhamtownship.org/files/documents/document1680063439112117.pdf",
+     "publisher": "Cheltenham Township",
+     "document": "Ordinance No. 2358-17, Comprehensive Zoning Code and Zoning Map Amendment (Nov 15, 2017)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "medium",
+   "notes": "Based on the 2017 comprehensive rewrite of Ch. 295. Amendments since 2017 could not be checked because the current code is on ecode360 (not opened). No 2025–2026 township document mentioning an ADU ordinance was found. R3/R4 cover large SF-twin neighborhoods, which is why duplex is marked partial rather than not_adopted."
+  },
+  {
+   "geoid": "4209144976",
+   "name": "Lower Merion township, Montgomery County",
+   "county": "42091",
+   "place_geoid": null,
+   "sf_detached": 14052,
+   "renter_share_detached": 0.049,
+   "adu": {
+    "status": "partial",
+    "approval": "by_right",
+    "types_allowed": [
+     "internal",
+     "detached"
+    ],
+    "occupancy": "family_only",
+    "parking_spaces_required": 1,
+    "max_size_sqft": null,
+    "max_size_note": "Restricted ADU: one unit must have at least 2x the occupied floor area of the other (Draft 5.0 §155-10.2.3.i)",
+    "districts_note": "Restricted ADU (family + one occupant 62 or older) in LDR, MDR, IC, IH; an ADU for any household only on Class I/II Historic Resource Inventory properties (Table 7.1.1, regulated use)",
+    "adopted_date": "2020-02-26",
+    "adoption_record": "New Zoning Code adopted by Board of Commissioners 02/26/2020 (township page lists Ords. 4181-4184); Ord. 4316 (Sept 2025) Table 8.1 notes define 'ADU = Accessory dwelling unit'",
+    "evidence": "Draft 5.0 §155-10.2.3: in LDR/MDR a single-family dwelling may become two units only for related occupants, one unit 62 or older; annual permit. Table 8.1 LDR: 2/unit + 1/ADU."
+   },
+   "duplex": {
+    "status": "partial",
+    "approval": "by_right",
+    "districts_note": "Duplex/Twin permitted (P) in MDR districts (MDR1-3); not listed for LDR (LDR1-4), the main low-density single-family districts",
+    "evidence": "Draft 5.0 Table 5.1 Uses: Duplex/Twin = P in MDR, blank in LDR; §1.1.5 describes MDR1 as single-family, twins and duplexes."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20260716024820/https://www.lowermerion.org/departments/building-and-planning-department/planning-division/new-zoning-code-adopted-02-26-2020",
+     "publisher": "Lower Merion Township (Internet Archive copy)",
+     "document": "Zoning Code - Adopted 02/26/2020 page (snapshot 2026-07-16)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.lowermerion.org/home/showpublisheddocument/22860/637132988209000000",
+     "publisher": "Lower Merion Township (read via web.archive.org snapshot 2023-10-15)",
+     "document": "Draft 5.0 Zoning Code, December 19, 2019 (final draft before 2/26/2020 adoption)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.lowermerion.org/home/showpublisheddocument/30859/638957107869300000",
+     "publisher": "Lower Merion Township (read via web.archive.org snapshot 2026-03-02)",
+     "document": "Ordinance No. 4316, Minor Zoning Amendments, September 2025",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.lowermerion.org/home/showpublisheddocument/23139/637184799327170000",
+     "publisher": "Lower Merion Township (web.archive.org copy)",
+     "document": "Ordinance No. 4182, comprehensive rezoning/zoning map (2020)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://lowermerion.novusagenda.com/Agendapublic/AttachmentViewer.ashx?AttachmentID=5101&ItemID=4244",
+     "publisher": "Township of Lower Merion",
+     "document": "Draft ordinance amending Ch. 155 Zoning (incl. Table 8.1 parking), undated agenda attachment",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "medium",
+   "notes": "Second pass (2026-10-17). lowermerion.org returns 403 to automated access; all documents were read from Internet Archive copies. The text was read from Draft 5.0 (Dec 2019), not the adopted Ord. 4181 text, which the archive did not return. Ord. 4316 (2025) confirms the current Table 8.1 still has an ADU parking note. Restricted ADU wording ('may be converted ... provided criteria met', plus an annual permit) reads as by-right with conditions. No special exception is stated, but this could not be checked against the adopted text. The old (pre-2020) Ch. 155 §155-177 required a special exception. Not checked: whether 2020-2026 amendments added a general ADU. ecode360 was not opened."
+  },
+  {
+   "geoid": "4209179008",
+   "name": "Upper Dublin township, Montgomery County",
+   "county": "42091",
+   "place_geoid": null,
+   "sf_detached": 7197,
+   "renter_share_detached": 0.0152,
+   "adu": {
+    "status": "unknown",
+    "approval": "conditional_use",
+    "types_allowed": [
+     "internal",
+     "detached"
+    ],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "Only properties listed as Class I or II on the Historic Resource Inventory (Historic Resource Overlay District, Art. XXXIV §§255-253 to 255-258); detached only in existing accessory structures",
+    "adopted_date": "2011",
+    "adoption_record": "Historic Resource Overlay District adopted by Commissioners in 2011 (township page)",
+    "evidence": "Township 'Older Homes' page: accessory apartment allowed on Historic Resource Inventory properties by conditional use (§255-255), also in existing accessory structures."
+   },
+   "duplex": {
+    "status": "unknown",
+    "approval": null,
+    "districts_note": null,
+    "evidence": "Zoning code (Ch. 255) not read; the same overlay allows conversion to multi-family only by conditional use on historic properties."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20230926055419/https://www.upperdublin.net/departments/community-planning-and-zoning/older-home-opportunities/",
+     "publisher": "Upper Dublin Township (Internet Archive copy)",
+     "document": "Opportunities for Owners of Older Homes (snapshot 2023-09-26)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://web.archive.org/web/20230530033954/https://www.upperdublin.net/departments/community-planning-and-zoning/older-home-opportunities/permitted-uses/",
+     "publisher": "Upper Dublin Township (Internet Archive copy)",
+     "document": "Older Homes - Permitted Uses (snapshot 2023-05-30)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "low",
+   "notes": "Second pass (2026-10-17). upperdublin.net returns 403, so a 2023 archived summary page was used, not the ordinance text. It is not confirmed that no general ADU exists elsewhere in the code, or whether there were changes after 2023. Ch. 255 is on ecode360 and was not opened. D-109 coding: the only ADU rule seen is a conditional use limited to Historic Resource Inventory properties (a small share of lots); the rule for other lots was not read, so the status is unknown rather than partial."
+  },
+  {
+   "geoid": "4209506088",
+   "name": "Bethlehem city, Northampton County",
+   "county": "42095",
+   "place_geoid": "4206088",
+   "sf_detached": 8187,
+   "renter_share_detached": 0.1563,
+   "adu": {
+    "status": "not_adopted",
+    "approval": "none",
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "No ADU use in the Art. 1304 residential use table (RR, RS, RG, RT, RRC); detached accessory buildings barred from kitchens, baths and sleeping",
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "§1302.02: detached building accessory to dwelling shall not include cooking facilities, shower/bath or overnight sleeping; Art. 1304 use table lists no accessory dwelling."
+   },
+   "duplex": {
+    "status": "not_adopted",
+    "approval": "none",
+    "districts_note": "Two-family detached P only in RG and RT; conversion of a one-family dwelling to 2+ units by special exception in RG and RT; all 'N' in RR and RS (single-family districts)",
+    "evidence": "Art. 1304 table: Two-Family Detached N in RR/RS, P in RG/RT; Conversion of one-family dwelling SE in RG/RT, N in RR/RS."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://www.bethlehem-pa.gov/CityOfBethlehem/media/DCED-Media-Library/PlanningZoning/Zoning_Ordinance_22.pdf",
+     "publisher": "City of Bethlehem",
+     "document": "City of Bethlehem Zoning Ordinance (Part 13), last revised August 21, 2023",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.bethlehem-pa.gov/getmedia/4b36e4e1-fb2c-4806-bb26-63408fdca7a8/08a-Bill-22-2026-%E2%80%93-Amendments-to-Zoning-Ordinance.pdf",
+     "publisher": "City of Bethlehem",
+     "document": "Bill No. 22-2026, Amendments to Zoning Ordinance (draft, 2026)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "medium",
+   "notes": "The ordinance read is the August 2023 revision. Draft Bill 22-2026 adds §1318.26(e), 'no more than one single-family detached dwelling may be located on a lot', and does not legalize ADUs. A Jan 22, 2026 city housing deck (Opening Doors) proposes piloting an ADU program; this is not adopted. Amendments between Aug 2023 and Oct 2026 beyond Bill 22-2026 were not fully checked."
+  },
+  {
+   "geoid": "4209506096",
+   "name": "Bethlehem township, Northampton County",
+   "county": "42095",
+   "place_geoid": null,
+   "sf_detached": 7696,
+   "renter_share_detached": 0.063,
+   "adu": {
+    "status": "unknown",
+    "approval": null,
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "not read",
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "Township Forms page links the Zoning Ordinance (Chapter 275) only to ecode360, not opened."
+   },
+   "duplex": {
+    "status": "unknown",
+    "approval": null,
+    "districts_note": "not read",
+    "evidence": "Code on ecode360, not opened."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://www.bethlehemtownship.org/forms",
+     "publisher": "Bethlehem Township",
+     "document": "Forms & Documents page (Zoning Ordinance link -> ecode360)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "low",
+   "notes": "Code on ecode360, not opened. Search budget ran out before township minutes could be checked for ADU amendments."
+  },
+  {
+   "geoid": "4209557672",
+   "name": "Palmer township, Northampton County",
+   "county": "42095",
+   "place_geoid": null,
+   "sf_detached": 6647,
+   "renter_share_detached": 0.0526,
+   "adu": {
+    "status": "partial",
+    "approval": "by_right",
+    "types_allowed": [
+     "detached",
+     "attached",
+     "internal"
+    ],
+    "occupancy": "owner_required",
+    "parking_spaces_required": 1,
+    "max_size_sqft": null,
+    "max_size_note": "No maximum. Conversions of an existing SF home need a 1,500 sf house and at least 600 sf per unit afterward.",
+    "districts_note": "Permitted accessory use by right in LDR, MDR and HDR; not listed in RA",
+    "adopted_date": "2023-12-27",
+    "adoption_record": "Ordinance No. 2023-484 (Zoning Ordinance adopted Dec 27, 2023)",
+    "evidence": "Table 2 / §190 LDR D.2: ADU permitted accessory. §190-981 'Unit, Accessory Dwelling (Relative Care)': may be restricted to relatives, 1 extra parking space, owner/relative occupancy for 36 months on conversion."
+   },
+   "duplex": {
+    "status": "not_adopted",
+    "approval": "none",
+    "districts_note": "Two-family (duplex) and twin are by right only in HDR (Table 1). LDR and MDR allow SF detached only.",
+    "evidence": "Table 1 Principal Land Use Table: two-family dwelling (duplex) is P only in HDR (plus overlays). It is not permitted in RA, LDR or MDR."
+   },
+   "fees": {
+    "total_usd_per_new_home": 9086.5,
+    "total_is_partial": true,
+    "components_missing": [
+     "water",
+     "transport_impact"
+    ],
+    "year": "2026 fee schedule; tapping Resolution 2023-15 (June 19, 2023)",
+    "source": "validation/pa_fee_sample.json (D-054): official fee schedules, ordinances and tariffs",
+    "note": "fees for a new single-family home (D-054 sample); recorded, not applied to the ADU scenario (its costs are all-in survey costs)"
+   },
+   "permit_timeline": "Zoning permits granted or denied by the Zoning Officer within 30 days of receipt of application and fees (zoning permit review section)",
+   "sources": [
+    {
+     "url": "https://palmertwp.com/forms/2023adoptedzoningordinance.122723.pdf",
+     "publisher": "Palmer Township",
+     "document": "Palmer Township Zoning Ordinance, Ord. No. 2023-484, adopted Dec 27, 2023",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "medium",
+   "notes": "Status is a judgment call. The use is titled 'Relative Care', and §190-981.A says it 'may be restricted' to relatives, which is permissive wording, while §190-981.C references tenant reporting. Attached units may not have separate exterior entrances (§190-981.E). A Declaration of Covenant is required. Later amendments (e.g., a 2024 curative amendment) were not checked."
+  },
+  {
+   "geoid": "4210160000",
+   "name": "Philadelphia city, Philadelphia County",
+   "county": "42101",
+   "place_geoid": "4260000",
+   "sf_detached": 63292,
+   "renter_share_detached": 0.1917,
+   "adu": {
+    "status": "partial",
+    "approval": "by_right",
+    "types_allowed": [
+     "internal",
+     "detached"
+    ],
+    "occupancy": "owner_required",
+    "parking_spaces_required": null,
+    "max_size_sqft": 800,
+    "max_size_note": "800 sq ft max unless within a historic structure",
+    "districts_note": "Only in RSA-5 and CMX-1 base districts. In Council Districts 1, 2, 3 and 7: historic structures, or lots of at least 1,600 sq ft. In Districts 4, 5, 8 and 9: historic structures only. Not permitted in Districts 6 and 10. Not permitted in RSD-1 to RSD-3 or RSA-1 to RSA-4. Must be inside the principal building or an existing detached accessory building.",
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "14-604(11) per L&I ADU checklist: owner occupancy plus recorded deed restriction, one ADU per lot, 800 sq ft cap, only in existing buildings, RSA-5/CMX-1 only."
+   },
+   "duplex": {
+    "status": "not_adopted",
+    "approval": "none",
+    "districts_note": "Two-family use is N (expressly prohibited) in RSD-1 to RSD-3 and RSA-1 to RSA-6. Allowed by right in RTA-1 and RM districts.",
+    "evidence": "Table 14-602-1 (Quick Guide, Feb 2026): Two-Family is 'N' in RSD-1/2/3 and RSA-1 through RSA-6."
+   },
+   "fees": {
+    "total_usd_per_new_home": 1931.5,
+    "total_is_partial": false,
+    "components_missing": [],
+    "year": "2025-2026 (L&I/zoning); 2023-24 (PWD)",
+    "source": "validation/pa_fee_sample.json (D-054): official fee schedules, ordinances and tariffs",
+    "note": "fees for a new single-family home (D-054 sample); recorded, not applied to the ADU scenario (its costs are all-in survey costs)"
+   },
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://www.phila.gov/media/20220308130807/PZ_004_INF_Accessory-Dwelling-Unit-Checklist-rev-3.8.2022.pdf",
+     "publisher": "City of Philadelphia (L&I)",
+     "document": "Accessory Dwelling Unit Checklist PZ_004_INF, rev 3.2022",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.phila.gov/media/20260213170558/ZONING-QUICK-GUIDE_feb-2026.pdf",
+     "publisher": "City of Philadelphia (City Planning Commission)",
+     "document": "Philadelphia Zoning Code Base Districts Quick Guide, February 2026",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://phila.legistar.com/LegislationDetail.aspx?ID=7114074&GUID=7F77F4AC-EAE7-4EE9-9EFD-F7CC7C2DB05F",
+     "publisher": "City of Philadelphia (City Council Legistar)",
+     "document": "Bill 250042, amending 14-604 ADU restrictions (In Committee)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "medium",
+   "notes": "Philadelphia's main single-family districts are RSA-5 and RSD/RSA. ADUs apply only in RSA-5 among them, with geographic limits, so the status is partial. Pending Bill 250042 (introduced 2025-01-30, in Committee on Rules) would drop the 800 sq ft cap and the 1,600 sq ft lot rule; it was not enacted per its Legistar page. The ADU checklist is from 2022, so later amendments are possible. The 2026 quick guide still shows the same council-district limits. I could not find the date the ADU provision was adopted. A phila.gov zoning-legislation tracker PDF returned 403."
+  },
+  {
+   "geoid": "4212555432",
+   "name": "North Strabane township, Washington County",
+   "county": "42125",
+   "place_geoid": null,
+   "sf_detached": 4924,
+   "renter_share_detached": 0.0531,
+   "adu": {
+    "status": "unknown",
+    "approval": null,
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "Zoning Ordinance (Chapter 27) is on municode (township links library.municode.com), not opened",
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "No official ordinance text found on township site; ~115 Agenda Center minutes/agendas scanned, no ADU references."
+   },
+   "duplex": {
+    "status": "unknown",
+    "approval": null,
+    "districts_note": "code on municode, not opened",
+    "evidence": "Only PRD duplex references in 2018 Planning Commission minutes (R-3); no use-table text read."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://www.northstrabanetwp.com/228/Permit-Applications",
+     "publisher": "North Strabane Township",
+     "document": "Permit Applications page (links code on municode)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.northstrabanetwp.com/AgendaCenter/ViewFile/Minutes/_02192018-3",
+     "publisher": "North Strabane Township",
+     "document": "Planning Commission minutes Feb 19, 2018",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "low",
+   "notes": "Code on library.municode.com (and ecode360), not opened. Third-party aggregators (zoneomics) list ADU and two-family uses but are not allowed sources."
+  },
+  {
+   "geoid": "4212559608",
+   "name": "Peters township, Washington County",
+   "county": "42125",
+   "place_geoid": null,
+   "sf_detached": 7641,
+   "renter_share_detached": 0.023,
+   "adu": {
+    "status": "unknown",
+    "approval": null,
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "not read",
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "Zoning Ordinance (Chapter 440) is linked from township Zoning page only to ecode360, not opened."
+   },
+   "duplex": {
+    "status": "unknown",
+    "approval": null,
+    "districts_note": "not read",
+    "evidence": "Code on ecode360, not opened."
+   },
+   "fees": {
+    "total_usd_per_new_home": 5839.5,
+    "total_is_partial": true,
+    "components_missing": [
+     "water",
+     "park_in_lieu"
+    ],
+    "year": "2023 (PTSA); 2022 impact-fee rate; Ord. 920 (Ch. 195 Fees, 22 Dec 2025)",
+    "source": "validation/pa_fee_sample.json (D-054): official fee schedules, ordinances and tariffs",
+    "note": "fees for a new single-family home (D-054 sample); recorded, not applied to the ADU scenario (its costs are all-in survey costs)"
+   },
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://www.peterstownship.com/353/Zoning-and-Code-Enforcement",
+     "publisher": "Peters Township",
+     "document": "Zoning and Code Enforcement page (Zoning Ordinance link -> ecode360)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "low",
+   "notes": "Code on ecode360, not opened. A township-hosted proposed amendment, DocumentCenter/View/2427, covers MA district dimensions and parking only, with no ADU or duplex content. Ordinance No. 928, adopted June 22, 2026 and amending the §406.2 MR Mixed Residential Overlay, was seen only in a search summary and not read."
+  },
+  {
+   "geoid": "4212581328",
+   "name": "Washington city, Washington County",
+   "county": "42125",
+   "place_geoid": "4281328",
+   "sf_detached": 4118,
+   "renter_share_detached": 0.3167,
+   "adu": {
+    "status": "not_adopted",
+    "approval": "none",
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "No ADU/accessory apartment use in Table 301 or Table 302 for any district; §306.1 prohibits unlisted uses (§307 allows ZHB special exception for 'uses not specifically regulated')",
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "2017 Multi-Municipal ZO Tables 301/302 list no accessory dwelling; §306.1 bars unlisted uses. Only conversion apartments (C in R-2) exist."
+   },
+   "duplex": {
+    "status": "partial",
+    "approval": "by_right",
+    "districts_note": "Not permitted in R-1/R-1-A (low-density SF). Permitted by right in R-2, R-2A, R-3, T-1, MD, ED, GB. Conversion apartments are conditional use in R-2/R-2A/R-3.",
+    "evidence": "Table 301: Duplex N in R1/R1A, P in R2/R2A/R-3; §304.1.C R-2 provides for single-family and two-family development."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://washingtonpa.us/wp-content/uploads/2017/05/Washington-East-Washington-Multi-Municipal-Zoning-Ordinance-Enacted-April-3-2017.pdf",
+     "publisher": "City of Washington",
+     "document": "Washington & East Washington Multi-Municipal Zoning Ordinance, enacted April 3, 2017",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://washingtonpa.us/codes-and-ordinances/",
+     "publisher": "City of Washington",
+     "document": "Codes and Ordinances page",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "medium",
+   "notes": "Based on the 2017 enacted ordinance hosted by the city. The current codified version on ecode360 was not opened, so later amendments are not checked. The city site also hosts a 2023 MCDT amendment PDF, which was not reviewed."
+  },
+  {
+   "geoid": "4212933792",
+   "name": "Hempfield township, Westmoreland County",
+   "county": "42129",
+   "place_geoid": null,
+   "sf_detached": 14345,
+   "renter_share_detached": 0.0564,
+   "adu": {
+    "status": "unknown",
+    "approval": null,
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "unknown",
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "Chapter 87 Zoning on ecode360 (HE0496), not opened; '2026 Amendments to Chapter 87' documents listed on township page returned 404."
+   },
+   "duplex": {
+    "status": "unknown",
+    "approval": null,
+    "districts_note": "unknown",
+    "evidence": "Code on ecode360, not opened."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://www.hempfieldtwp.com/163/Zoning-Ordinance",
+     "publisher": "Hempfield Township",
+     "document": "Zoning Ordinance and Map page (2014 amended ordinance; links ecode360)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "low",
+   "notes": "Code on ecode360.com, not opened. The township page lists '2026 Amendments to Chapter 87 Zoning' (DocumentCenter IDs 2480 to 2482), but those URLs returned 404."
+  },
+  {
+   "geoid": "4212952432",
+   "name": "Murrysville municipality, Westmoreland County",
+   "county": "42129",
+   "place_geoid": "4252432",
+   "sf_detached": 7214,
+   "renter_share_detached": 0.0438,
+   "adu": {
+    "status": "unknown",
+    "approval": null,
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": null,
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "Zoning ordinance only on ecode360.com/MU1309 (linked from municipal Forms/Permits page), not opened."
+   },
+   "duplex": {
+    "status": "unknown",
+    "approval": null,
+    "districts_note": null,
+    "evidence": "Code on ecode360.com, not opened."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://murrysville.com/167/Forms-Permits-Maps",
+     "publisher": "Municipality of Murrysville",
+     "document": "Forms, Permits & Maps page",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "low",
+   "notes": "code on ecode360.com, not opened"
+  },
+  {
+   "geoid": "4212955128",
+   "name": "North Huntingdon township, Westmoreland County",
+   "county": "42129",
+   "place_geoid": null,
+   "sf_detached": 12446,
+   "renter_share_detached": 0.0429,
+   "adu": {
+    "status": "not_adopted",
+    "approval": "none",
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "No ADU use in Table 4 for O, R-1, R-1A, R-2, R-3, R-4",
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "Table 4 Residential Districts lists no accessory dwelling; district standards (§503) allow only one principal building per lot."
+   },
+   "duplex": {
+    "status": "partial",
+    "approval": "by_right",
+    "districts_note": "Duplex P in R-1 and R-1A (older, smaller-lot areas); not permitted in R-2, R-3, R-4 (single-family districts)",
+    "evidence": "Table 4: Duplex Dwelling Units P in R-1, R-1A only; §503.2 R-1 purpose covers single family and two-family development."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://www.township.north-huntingdon.pa.us/DocumentCenter/View/234/Zoning-Ordinance-with-Amendments-through-August-2016-Adopted-1991-PDF",
+     "publisher": "Township of North Huntingdon",
+     "document": "Zoning Ordinance No. 765 (1991) with amendments through August 2016",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.township.north-huntingdon.pa.us/440/Zoning",
+     "publisher": "Township of North Huntingdon",
+     "document": "Zoning page",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "medium",
+   "notes": "Township's posted ordinance compiles amendments only through Aug 2016; later amendments (if any) not checked. Separate Ord. 867 (1995) on accessory structures not read in full."
+  },
+  {
+   "geoid": "4212958880",
+   "name": "Penn township, Westmoreland County",
+   "county": "42129",
+   "place_geoid": null,
+   "sf_detached": 7301,
+   "renter_share_detached": 0.0502,
+   "adu": {
+    "status": "unknown",
+    "approval": null,
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": null,
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "Ch. 190 Zoning (adopted 2016) only on ecode360.com/PE1662, not opened; 2025 RR draft amendment has no ADU."
+   },
+   "duplex": {
+    "status": "unknown",
+    "approval": null,
+    "districts_note": "The 2025 Rural Resource (RR) draft amendment lists duplex (minimum one acre) as a permitted principal use; residential district (LDR/MDR) use lists not read",
+    "evidence": "Final Draft RR Text Amendment (2025-02-12) §190 RR permitted uses item (13): duplex, minimum one acre."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://penntwp.org/proposed-zoning-changes/",
+     "publisher": "Penn Township, Westmoreland County",
+     "document": "Proposed Zoning Changes page",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://penntwp.org/wp-content/uploads/2025/02/FINAL-DRAFT-RR-Text-Amendment-2-12-2025.pdf",
+     "publisher": "Penn Township, Westmoreland County",
+     "document": "Final Draft RR Text Amendment, 2025-02-12",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://penntwp.org/wp-content/uploads/2026/02/PENN-Zoning-Ordinance-Public-Open-House-Boards.pdf",
+     "publisher": "Penn Township, Westmoreland County",
+     "document": "Zoning Ordinance Update open house boards, 2026-02-10",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "low",
+   "notes": "code on ecode360.com, not opened. A comprehensive zoning rewrite is underway (Aug 2025 to about Jul 2026, adoption phase); its status as of Oct 2026 is unknown. RR is a rural district, not the main SF district."
+  },
+  {
+   "geoid": "4212978656",
+   "name": "Unity township, Westmoreland County",
+   "county": "42129",
+   "place_geoid": null,
+   "sf_detached": 7512,
+   "renter_share_detached": 0.0967,
+   "adu": {
+    "status": "unknown",
+    "approval": null,
+    "types_allowed": [],
+    "occupancy": "unknown",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": null,
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "Zoning ordinance only on ecode360.com/UN1097 (linked from township zoning page), not opened."
+   },
+   "duplex": {
+    "status": "unknown",
+    "approval": null,
+    "districts_note": null,
+    "evidence": "Code on ecode360.com, not opened; the township site hosts only fence, shed, pool, garage and home occupation excerpts."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://www.unitytownship.org/departments/zoning/",
+     "publisher": "Unity Township",
+     "document": "Zoning department page (links ordinance excerpts and eCode360)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "low",
+   "notes": "code on ecode360.com, not opened"
+  },
+  {
+   "geoid": "4213319704",
+   "name": "Dover township, York County",
+   "county": "42133",
+   "place_geoid": null,
+   "sf_detached": 6202,
+   "renter_share_detached": 0.0275,
+   "adu": {
+    "status": "partial",
+    "approval": "special_exception",
+    "types_allowed": [
+     "internal",
+     "attached",
+     "detached"
+    ],
+    "occupancy": "owner_required",
+    "parking_spaces_required": 2,
+    "max_size_sqft": null,
+    "max_size_note": "no size cap stated for accessory apartment in Ord. 2026-02; min lot 1/2 acre; max 2 adult occupants",
+    "districts_note": "Ord. 2026-02 Sec. 8 adds Accessory apartments as SE in R1, Ag, Village, Conservation. Township web use table (Sec. 27-401) shows Accessory Apartment P in R-1, R-3, R-4, CV, CRV, A, V - conflicting/possibly pre-amendment.",
+    "adopted_date": "2026-06-22",
+    "adoption_record": "Ordinance No. 2026-02, adopted June 22, 2026 (per township Ordinances page)",
+    "evidence": "Ord. 2026-02 Sec. 10 (new 27-602): owner-occupied principal dwelling, 1/2-acre min lot, two parking spaces per unit, one per lot, max two adults."
+   },
+   "duplex": {
+    "status": "partial",
+    "approval": "by_right",
+    "districts_note": "Two-Family P in R-3 and R-4 only; not in R-1, A, CV, V. Residential Conversion SE in R-3.",
+    "evidence": "Township Table of Permitted Uses (Sec. 27-401) on Zoning & Land Use page: Two-Family P under R-3, R-4; blank under R-1."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://www.dovertownship.org/wp-content/uploads/2026/07/Ordinance-2026-02.pdf",
+     "publisher": "Dover Township",
+     "document": "Ordinance No. 2026-02 amending Chapter 27 Zoning (2026)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.dovertownship.org/home/business/ordinances/",
+     "publisher": "Dover Township",
+     "document": "Ordinances & Regulations page (Ord. 2026-02 adopted June 22, 2026)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://www.dovertownship.org/home/departments/planning-development/zoning-land-use/",
+     "publisher": "Dover Township",
+     "document": "Zoning & Land Use page incl. Table of Permitted Uses and Zoning by the Numbers (Oct 2025)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "low",
+   "notes": "Codified Chapter 27 is on amlegal (not opened). Ord. 2026-02 PDF is a marked-up version (duplicated owner-occupancy lines). Web use table shows ADUs P in 7 districts incl. R-3 (largest residential zone, 10%) - conflicts with the ordinance's SE designation; status set to partial on the adopted ordinance. Separate Accessory Family Dwelling Unit (Sec. 27-603) limited to owner's family, detached max 50% of principal floor area, annual use permit, removal within 6 months. R-3 (medium density) allows two-family by right; if R-3 is treated as main SF district duplex could be 'adopted'."
+  },
+  {
+   "geoid": "4213372992",
+   "name": "Springettsbury township, York County",
+   "county": "42133",
+   "place_geoid": null,
+   "sf_detached": 6817,
+   "renter_share_detached": 0.0609,
+   "adu": {
+    "status": "partial",
+    "approval": "special_exception",
+    "types_allowed": [],
+    "occupancy": "family_only",
+    "parking_spaces_required": null,
+    "max_size_sqft": null,
+    "max_size_note": null,
+    "districts_note": "Confirmed for R-20 (large-lot SF) via §325-22.C.4. Other districts not verified.",
+    "adopted_date": null,
+    "adoption_record": null,
+    "evidence": "ZHB 7/3/2024 minutes: an 'Accessory Dwelling Unit for a Family Member' is a special exception (§325-22.C.4, criteria §325-159), limited to grandparent, parent, children or grandchildren."
+   },
+   "duplex": {
+    "status": "unknown",
+    "approval": null,
+    "districts_note": "Districts: R-1 high density; R-7, R-10, R-20 SF; R-R rural",
+    "evidence": "Ch. 325 is on ecode360, not opened. No official text on two-family uses was found."
+   },
+   "fees": null,
+   "permit_timeline": "Township FAQ: residential permit applications may take 10–15 days to review/approve",
+   "sources": [
+    {
+     "url": "https://springettsbury.com/government_documents/07-03-2024-springettsbury-township-zoning-hearing-board-meeting-minutes/",
+     "publisher": "Springettsbury Township",
+     "document": "Zoning Hearing Board minutes, July 3, 2024 (ZHB-2024-0008)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://springettsbury.com/construction/community-development/faq/",
+     "publisher": "Springettsbury Township",
+     "document": "Community Development FAQ",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://springettsbury.com/construction/community-development/zoning/",
+     "publisher": "Springettsbury Township",
+     "document": "Zoning page (district list)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "medium",
+   "notes": "The ADU rules come from ZHB minutes quoting §325-159, not from the ordinance itself. The approval conditions included an annual affidavit of owner residence and no rent charged, so the owner must live on site. Whether detached units are allowed is unknown. The 2025 Comprehensive Plan (adopted 7/24/2025) recommends updating the zoning to manage ADUs, but no amendment was found."
+  },
+  {
+   "geoid": "4213387056",
+   "name": "York township, York County",
+   "county": "42133",
+   "place_geoid": null,
+   "sf_detached": 7327,
+   "renter_share_detached": 0.0336,
+   "adu": {
+    "status": "partial",
+    "approval": "special_exception",
+    "types_allowed": [
+     "internal",
+     "attached",
+     "detached"
+    ],
+    "occupancy": "owner_required",
+    "parking_spaces_required": 1,
+    "max_size_sqft": 720,
+    "max_size_note": "one bedroom only; must also meet the minimum habitable floor area (§265-517)",
+    "districts_note": "Special exception in RL, RM, RH, RA and MRC (all residential districts)",
+    "adopted_date": "2012-09-11",
+    "adoption_record": "Zoning Ordinance 2012-13 adopted 9/11/2012 (amended through Ord. 2023-01, 3/14/2023)",
+    "evidence": "§265-602: single-bedroom accessory unit by special exception in RL/RM/RH/RA/MRC; max 720 sf, owner-occupied, one added parking space."
+   },
+   "duplex": {
+    "status": "partial",
+    "approval": "by_right",
+    "districts_note": "Two-family detached permitted in RM, RH and MRC; not in RL (main low-density SF district). Conversion apartments by special exception in RM/RH/MRC (§265-624)",
+    "evidence": "§265-402.B(3) RM permits two-family detached by right; §265-401.B RL permits only single-family detached."
+   },
+   "fees": null,
+   "permit_timeline": null,
+   "sources": [
+    {
+     "url": "https://yorktownshippa.gov/wp-content/uploads/Zoning-Ordinance-last-amendment-3-14-23.pdf",
+     "publisher": "York Township, York County",
+     "document": "Zoning Ordinance Ch. 265 (Ord. 2012-13), incorporating amendments through Ord. 2023-01 (3/14/2023)",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    },
+    {
+     "url": "https://yorktownshippa.gov/OS",
+     "publisher": "York Township, York County",
+     "document": "Ordinances and Studies page",
+     "terms": "official government publication (public record)",
+     "retrieved": "2026-10-17"
+    }
+   ],
+   "confidence": "high",
+   "notes": "A detached unit is allowed only within an existing accessory structure, per the definition. The Ordinances page lists 31 files and only the first 10 were visible, so amendments after March 2023 may exist; the zoning map was amended 2026-05-22."
+  }
+ ],
+ "county_sf_detached": {
+  "42001": 32607,
+  "42003": 373731,
+  "42005": 24877,
+  "42007": 60638,
+  "42009": 17263,
+  "42011": 96704,
+  "42013": 39803,
+  "42015": 21214,
+  "42017": 163200,
+  "42019": 60740,
+  "42021": 47964,
+  "42023": 3108,
+  "42025": 23666,
+  "42027": 37951,
+  "42029": 127481,
+  "42031": 14242,
+  "42033": 28787,
+  "42035": 13301,
+  "42037": 20648,
+  "42039": 30941,
+  "42041": 66917,
+  "42043": 63327,
+  "42045": 100207,
+  "42047": 13681,
+  "42049": 82017,
+  "42051": 45500,
+  "42053": 5784,
+  "42055": 46231,
+  "42057": 5595,
+  "42059": 11458,
+  "42061": 16152,
+  "42063": 25112,
+  "42065": 17253,
+  "42067": 8077,
+  "42069": 64480,
+  "42071": 121493,
+  "42073": 30806,
+  "42075": 36901,
+  "42077": 75046,
+  "42079": 96926,
+  "42081": 36302,
+  "42083": 15431,
+  "42085": 38199,
+  "42087": 15097,
+  "42089": 66553,
+  "42091": 185742,
+  "42093": 5532,
+  "42095": 75171,
+  "42097": 26965,
+  "42099": 16166,
+  "42101": 63292,
+  "42103": 34755,
+  "42105": 10017,
+  "42107": 39046,
+  "42109": 12049,
+  "42111": 28009,
+  "42113": 4870,
+  "42115": 16869,
+  "42117": 15537,
+  "42119": 11650,
+  "42121": 20505,
+  "42123": 16855,
+  "42125": 72027,
+  "42127": 27039,
+  "42129": 129771,
+  "42131": 10100,
+  "42133": 122089
+ },
+ "acs_release": "ACS 2020–2024 5-year, table-based Summary File (B25024, B25032): county subdivisions (060) and counties (050)",
+ "coverage": {
+  "municipalities_in_state": 2573,
+  "municipalities_tracked": 73,
+  "state_sf_detached": 3287467,
+  "share_of_sf_detached_tracked": 0.2367,
+  "share_of_sf_detached_adu_status_known": 0.1417,
+  "adu_status_counts": {
+   "adopted": 4,
+   "partial": 21,
+   "not_adopted": 12,
+   "unknown": 36
+  },
+  "adu_share_of_sf_detached_by_status": {
+   "adopted": 0.0198,
+   "partial": 0.0719,
+   "not_adopted": 0.0499,
+   "unknown": 0.095
+  },
+  "duplex_status_counts": {
+   "adopted": 0,
+   "partial": 22,
+   "not_adopted": 14,
+   "unknown": 37
+  }
+ },
+ "acs_source_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/ (acsdt5y2024-b25024.dat, acsdt5y2024-b25032.dat; public domain)",
+ "place_geoid_source": "ACS 2020–2024 place rows (summary level 160) matched to the municipality by exact name; Bethlehem city's place also covers its Lehigh County part",
+ "limitations": [
+  "Most of the statewide reduction comes from local_adu_unknown_in_force on untracked or unknown lots (about 8.6 of 12.9 points at parameter means, before parking factors), not from towns whose rules were read (about 4.3 points).",
+  "Philadelphia is one county and one town: its 'partial' credit applies to the whole county although its ADU rule reaches only RSA-5 and CMX-1 lots, existing buildings and some council districts.",
+  "The ADU-types companions use the same share in force; a town coded partial because it allows only attached or internal units fully allows those types, so their increment there is overstated.",
+  "--place city runs take the county's mix, not the city's own status (a Pittsburgh run is reduced by Allegheny's mix, about 10% at central values)."
+ ]
+}

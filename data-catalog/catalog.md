@@ -3,7 +3,7 @@
 Human-readable index of `catalog.json` (same rows; the JSON has all 25 schema fields, see `catalog.schema.json`).
 Metadata only: no dataset was downloaded and no record values were stored. `license_ok`: yes / restricted / unknown / no. `tier`: the tier the dataset supports (T1–T4, R = restricted).
 
-**393 datasets** · checked 2026-10-14/15 UTC.
+**398 datasets** · checked 2026-10-14/15 UTC (five rows added 2026-10-17 for the W4 local implementation tracker, D-109).
 
 ## US — National datasets
 
@@ -24,6 +24,10 @@ Metadata only: no dataset was downloaded and no record values were stored. `lice
 | `US-other-bls-ppi` | other | [BLS Producer Price Index - lumber and residential construction inputs](https://www.bls.gov/ppi/) | Bureau of Labor Statistics | api |  | yes | yes | no | T4 |
 | `US-other-bls-qcew` | other | [BLS Quarterly Census of Employment and Wages](https://www.bls.gov/cew/) | Bureau of Labor Statistics | direct_download |  | yes | yes | no | T4 |
 | `US-other-cbp` | other | [County Business Patterns](https://www.census.gov/programs-surveys/cbp.html) | U.S. Census Bureau | direct_download |  | yes | yes | no | T4 |
+| `US-other-code-host-amlegal` | zoning | [American Legal Publishing Code Library](https://codelibrary.amlegal.com/) | American Legal Publishing | none |  | unknown | no | no | none |
+| `US-other-code-host-ecode360` | zoning | [eCode360 municipal code library](https://ecode360.com/) | General Code (ICC Code Solutions) | none |  | restricted | no | no | none |
+| `US-other-code-host-municode` | zoning | [Municode Library](https://library.municode.com/) | Municipal Code Corporation (CivicPlus) | none |  | unknown | no | no | none |
+| `US-other-code-host-zoninghub` | zoning | [ZoningHub (General Code zoning maps and codes)](https://www.zoninghub.com/) | General Code (ICC Code Solutions) | none |  | unknown | no | no | none |
 | `US-other-census-api` | other | [Census Data API (ACS, CBP, etc.)](https://www.census.gov/data/developers.html) | U.S. Census Bureau | api |  | restricted | no | no | none |
 | `US-other-earthexplorer` | other | [USGS EarthExplorer](https://earthexplorer.usgs.gov/) | USGS EROS | login_required |  | restricted | no | no | none |
 | `US-other-fannie-hpsi` | other | [Fannie Mae Home Purchase Sentiment Index (National Housing Survey)](https://www.fanniemae.com/data-and-insights/surveys-indices/national-housing-survey) | Fannie Mae | none |  | restricted | no | no | none |
@@ -509,6 +513,7 @@ Metadata only: no dataset was downloaded and no record values were stored. `lice
 | `PA-transit-prt` | transit | [Pittsburgh Regional Transit GTFS (WPRDC archive)](https://data.wprdc.org/dataset/gtfs-archive) | Pittsburgh Regional Transit via WPRDC | ckan |  | yes | yes | no | none |
 | `PA-transit-rabbittransit` | transit | [rabbittransit GTFS (Capital Region, York/Adams)](https://rabbittransit.org/about/developer-resources) | rabbittransit | direct_download |  | unknown | yes | no | none |
 | `PA-transit-septa` | transit | [SEPTA GTFS (bus/trolley/subway + regional rail)](https://opendataphilly.org/datasets/septa-gtfs/) | SEPTA | direct_download |  | unknown | yes | no | none |
+| `PA-zoning-municipal-adu-tracker` | zoning | Pennsylvania municipal zoning ordinances and fee schedules (official municipal websites) | Pennsylvania municipalities | none |  | yes | no | no | none |
 | `PA-zoning-adams` | zoning | [Adams County compiled municipal zoning](https://www.arcgis.com/home/item.html?id=391cd8f940da474f867607a5869f25f5) | Adams County | arcgis_rest | 61 | yes | yes | no | T3 |
 | `PA-zoning-bucks` | zoning | [Bucks County compiled municipal zoning](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1929) | Bucks County | arcgis_rest | 242 | yes | yes | no | T3 |
 | `PA-zoning-carbon` | zoning | [Carbon County compiled municipal zoning](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2047) | Carbon County | arcgis_rest | 33 | yes | yes | no | T3 |
