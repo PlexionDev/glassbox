@@ -1,0 +1,21 @@
+{
+ "test_id": "t3_pew_austin",
+ "decision": "D-115",
+ "approval": "Paul, 2026-10-17: fetch Austin's ADU counts with the <=2014 filter applied in the query; confirm the license first",
+ "status": "filter defined from metadata only; no rows fetched yet",
+ "source": {
+  "dataset": "Accessory Dwelling Unit Building Permits Issued (City of Austin open data, Austin Development Services)",
+  "id": "qsf3-fhnv",
+  "metadata_url": "https://data.austintexas.gov/api/views/qsf3-fhnv.json",
+  "license": "Public Domain U.S. Government (licenseId USGOV_WORKS, terms link https://www.usa.gov/government-works); attribution: City of Austin, Texas - data.austintexas.gov",
+  "terms_of_use": "https://data.austintexas.gov/stories/s/ranj-cccq: data 'offered free and without restriction'; unless otherwise noted in metadata, datasets are in the public domain; Development Services disclaimer: informational use, database continuously updated, no liability"
+ },
+ "filter_definition": {
+  "written_before_fetch": true,
+  "adu_identification": "the dataset itself: qsf3-fhnv is the city's own selection of ADU building permits (title and owner in metadata), so every row counts as one ADU building permit; no further condition on permittype, permit_class, work_class or description, whose code values are not documented in the metadata",
+  "date": "issue_date (calendar_date, 'Date on which the permit was issued') from 2010-01-01T00:00:00 to 2014-12-31T23:59:59, applied by the server in $where",
+  "unit": "permits: count(*) per calendar year of issue_date; count(distinct permit_number) also returned as a duplicate check",
+  "rate": "2010-2014 total / 5 (the forecast's ratio_secondary formula)",
+  "diagnostic_not_used_for_ratio": "same window grouped by year x permit_class_mapped x work_class x jurisdiction, with sum(housing_units), to show what the dataset holds; the ratio uses the primary count only"
+ }
+}

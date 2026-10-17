@@ -315,3 +315,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-17 | Claude Code / Claude Opus 5.5 | Litbench s8 (D-115): OpenTimestamps proof of frozen_extract.json (pending Bitcoin confirmation) | Proof digest checked against the file |
 | 2026-10-17 | Claude Code / Claude Opus 5.5 | D-115: decision entry for the litbench forecasts and blindness attestation | Docs only |
 | 2026-10-17 | Claude Code / Claude Opus 5.5 | D-115 review fixes: T9 permit read via read_county_permits (byte-identical table; satisfies the D-087 guard test), base/shock exclusion check, reading notes added to D-115 before unsealing | Independent code-reviewer pass (COMMENT, no blockers); make test; Rules Gate |
+| 2026-10-17 | Claude Code / Claude Opus 5.5 | Litbench t3 (D-115): ADU filter for Austin's 2010–2014 count defined from qsf3-fhnv metadata (public domain, U.S. Government works) before any row was fetched | Metadata and terms of use read; no rows read |
