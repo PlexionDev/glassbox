@@ -1252,12 +1252,28 @@
    "hypothesis": "After E-045, a rate change moves missing-middle output about twice as much as ADU output (PA at 2% / 10% rates: 7,492 → 16,899 / 1,647 vs ADU 9,275 → 13,898 / 3,992); small-multifamily and infill feasibility may indeed be more rate-sensitive than owner-built ADUs, but the size needs outside evidence",
    "role": "validation",
    "change": "compare the model's implied elasticity of missing-middle and ADU output to the 10-year Treasury (and to the required return) with published estimates of interest-rate sensitivity of multifamily / small-multifamily starts and of accessory-unit construction",
-   "decisions": "D-071",
+   "decisions": "D-071, D-095",
    "expected": "missing middle more rate-sensitive than ADUs; the 2× ratio within the published range or near its upper end",
    "rule": "if the model's elasticity is outside the published range, widen or re-anchor the missing-middle feasibility spread (σ use or anchor) as a separate experiment; otherwise record as consistent",
    "registered": "2026-10-16",
-   "decision": "pending",
-   "note": " [ADU benchmark figures here are superseded by E-054 (2026-10-16): the benchmark's level is now fitted on detached permits only, about 0.53× earlier figures.] [Operationalisation fixed 2026-10-17 before the current-model elasticities or the literature were tabulated (one PA base run had been seen): model metric = semi-elasticity of the five-year P50 increment, d ln Q per +1 point, by central difference at Treasury shift ±1 point (live draws, PA, NH, OR; 2%/10% endpoints also reported); required-return metric = the same for the small-builder risk premium pinned at 3.5% ± 1 point (base also pinned at 3.5%), and the arc elasticity d ln Q / d ln R with R = Treasury + premium; ratio = missing-middle ÷ ADU semi-elasticity. Published range = the min-max of the comparable published semi-elasticities of multifamily (or 2–4 unit) starts/permits per +1 point in interest rates (mortgage, Treasury or policy rate, as each states), with units, horizon and starts-vs-permits recorded. 'Outside' = the model's missing-middle semi-elasticity (PA, NH and OR all) beyond that range; if fewer than two comparable estimates exist, the result is recorded as not testable rather than consistent.]"
+   "decision": "keep",
+   "note": "Not testable against published evidence, so neither 'outside' nor 'consistent': under the operationalisation fixed before tabulation, fewer than two comparable published semi-elasticities for multifamily or 2–4 unit starts were found (none in any source searched, of any licence; none for ADUs either; subscription journals not searched exhaustively), so the registered rule's trigger cannot be evaluated and E-068 is not registered; model unchanged. The 'not testable' branch amends the registered two-branch rule; it was added 2026-10-17 (commit ff5e6af) before tabulation, because the registered rule did not cover an empty range. On the current model the ~2× ratio holds (PA 2.05, OR 2.00, NH 2.38) for both the Treasury and the required return. Context only: the two quantitative published estimates (single-family and all-type, transitory, short-run flows) sit at −10% to −20% per point, the same order as the model's missing middle (−28% of a five-year total per sustained point) and ADU (−15%); in the 2021–2024 national episode 5+ unit starts fell about 3× as much per point as single-family, but 2–4 unit starts (the class closest to missing middle, 2–6 units) rose, and naive annual regressions do not identify a rate effect for either multifamily class. Measurement reproducible with uv run python -m pipeline.e048_rate_elasticity. [ADU benchmark figures here are superseded by E-054 (2026-10-16): the benchmark's level is now fitted on detached permits only, about 0.53× earlier figures.] [Operationalisation fixed 2026-10-17 before the current-model elasticities or the literature were tabulated (one PA base run had been seen): model metric = semi-elasticity of the five-year P50 increment, d ln Q per +1 point, by central difference at Treasury shift ±1 point (live draws, PA, NH, OR; 2%/10% endpoints also reported); required-return metric = the same for the small-builder risk premium pinned at 3.5% ± 1 point (base also pinned at 3.5%), and the arc elasticity d ln Q / d ln R with R = Treasury + premium; ratio = missing-middle ÷ ADU semi-elasticity. Published range = the min-max of the comparable published semi-elasticities of multifamily (or 2–4 unit) starts/permits per +1 point in interest rates (mortgage, Treasury or policy rate, as each states), with units, horizon and starts-vs-permits recorded. 'Outside' = the model's missing-middle semi-elasticity (PA, NH and OR all) beyond that range; if fewer than two comparable estimates exist, the result is recorded as not testable rather than consistent.]",
+   "before": {
+    "registered_PA_2pct_10pct": "missing middle 7,492 → 16,899 / 1,647; ADU 9,275 → 13,898 / 3,992 (ADU pre-E-054)"
+   },
+   "after": {
+    "PA_semi_elasticity_per_point_treasury": "missing middle −0.335 (−28.5%), ADU −0.164 (−15.1%), ratio 2.05; premium ±1: −0.334 / −0.162, ratio 2.06; elasticity to the required return (premium runs) −2.59 / −1.26",
+    "NH": "missing middle −0.342, ADU −0.144 (24 units, noisy), ratio 2.38 (premium 2.68); required-return elasticity −2.61 / −0.97",
+    "OR": "missing middle −0.334, ADU −0.168, ratio 2.00 (premium 2.02); required-return elasticity −2.54 / −1.26",
+    "baseline_all_types": "−0.07 per point",
+    "PA_2pct_10pct": "missing middle 16,899 / 7,492 / 1,647; ADU 7,583 / 5,166 / 2,163",
+    "published_multifamily_or_2_4_range": "none found in any source searched (0 comparable estimates)",
+    "published_ADU_range": "none found",
+    "published_other": "single-family permits about −10%/point or more (mortgage rate; NY Fed 2021); all-type starts and permits −10% on impact, about −20% peak per +100 bp 1-year rate, short-lived (arXiv 2307.06145)",
+    "files": "validation/experiments/e048/model_elasticities.json, published_evidence.json"
+   },
+   "closed": "2026-10-17",
+   "verdict": "not testable"
   },
   {
    "id": "E-049",
