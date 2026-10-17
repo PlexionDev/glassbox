@@ -469,7 +469,7 @@ def build(case_id: str) -> Path:
 
 
 def _place_table(case: dict, region: tuple[str, str], y: int, src: dict) -> tuple[pl.DataFrame, list[dict], str]:
-    """The case place's BPS rows 2000–y. Refuses a region-year holding a not-yet-registered seal, unless the case is
+    """The case place's BPS rows from place.history_from (default 2000) to y. Refuses a region-year holding a not-yet-registered seal, unless the case is
     in SEALED_ROW_FILTER (D-102): then any region-year holding a seal not yet scored is read in memory with sealed
     rows dropped at parse time."""
     from adapters.national import census_bps_place as bp
