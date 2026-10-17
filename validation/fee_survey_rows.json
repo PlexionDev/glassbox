@@ -1,0 +1,246 @@
+{
+ "description": "Published fee survey rows outside Pennsylvania admitted to the E-101 pooled fee prior (D-138): per-home totals for one new single-family home. Each row is a municipality; county_fips is the primary county (Census 2020 place-county list). Collected 2026-10-17.",
+ "admission_rule": "Admitted: surveys by a government body or public university of the full set of explicit fees one new single-family home pays, with per-home dollar totals by municipality, publicly posted, cited with attribution as facts (no text or tables reproduced). Excluded: sources restricted by the repo rules (RULES-GATE R12), private consultancy surveys whose terms could not be read, and surveys of one fee type only.",
+ "sources": [
+  {
+   "citation": "Perdue, A. and Yan, W. (June 2022), Initial Report on a Survey of Residential Land and Housing Development Fees in Texas: Select Municipalities in the Austin Metro and Across Texas, Technical Report 2348, Texas Real Estate Research Center at Texas A&M University, Table 1 (40-acre suburban-style development yielding 200 single-family homes)",
+   "url": "https://trerc.tamu.edu/wp-content/uploads/files/PDFs/Articles/2348.pdf",
+   "publisher": "Texas Real Estate Research Center at Texas A&M University (a state agency)",
+   "terms": "Publicly posted technical report of a state agency; no licence or reuse restriction is stated in the document; the dollar totals are cited as facts with attribution, and no text, table or figure is reproduced.",
+   "retrieved": "2026-10-17",
+   "place_codes": "https://www2.census.gov/geo/docs/reference/codes2020/place/st48_tx_place2020.txt (public domain)"
+  }
+ ],
+ "rows": [
+  {
+   "municipality": "Houston, TX",
+   "state_fips": "48",
+   "county_fips": "48201",
+   "place_geoid": "4835000",
+   "unit": "place",
+   "total": 4854.0,
+   "total_is_partial": false,
+   "components_missing": [],
+   "components": "every explicit municipal fee in the report's development model: platting and subdivision review, site plan, building permit, water and wastewater tap fees, water, wastewater and drainage impact fees (per home, 1,500 sq ft)",
+   "year": "fee schedules surveyed for the June 2022 report (nominal dollars)",
+   "sources": [
+    "https://trerc.tamu.edu/wp-content/uploads/files/PDFs/Articles/2348.pdf"
+   ],
+   "range_in_source": [
+    4841,
+    4867
+   ],
+   "notes": "The report gives a minimum and a maximum fee set (4,841 and 4,867); the midpoint is used."
+  },
+  {
+   "municipality": "Dallas, TX",
+   "state_fips": "48",
+   "county_fips": "48113",
+   "place_geoid": "4819000",
+   "unit": "place",
+   "total": 11320,
+   "total_is_partial": false,
+   "components_missing": [],
+   "components": "every explicit municipal fee in the report's development model: platting and subdivision review, site plan, building permit, water and wastewater tap fees, water, wastewater and drainage impact fees (per home, 1,500 sq ft)",
+   "year": "fee schedules surveyed for the June 2022 report (nominal dollars)",
+   "sources": [
+    "https://trerc.tamu.edu/wp-content/uploads/files/PDFs/Articles/2348.pdf"
+   ]
+  },
+  {
+   "municipality": "Fort Worth, TX",
+   "state_fips": "48",
+   "county_fips": "48439",
+   "place_geoid": "4827000",
+   "unit": "place",
+   "total": 10178.0,
+   "total_is_partial": false,
+   "components_missing": [],
+   "components": "every explicit municipal fee in the report's development model: platting and subdivision review, site plan, building permit, water and wastewater tap fees, water, wastewater and drainage impact fees (per home, 1,500 sq ft)",
+   "year": "fee schedules surveyed for the June 2022 report (nominal dollars)",
+   "sources": [
+    "https://trerc.tamu.edu/wp-content/uploads/files/PDFs/Articles/2348.pdf"
+   ],
+   "range_in_source": [
+    8800,
+    11556
+   ],
+   "notes": "The report gives a minimum and a maximum fee set (8,800 and 11,556); the midpoint is used."
+  },
+  {
+   "municipality": "Liberty Hill, TX",
+   "state_fips": "48",
+   "county_fips": "48491",
+   "place_geoid": "4842664",
+   "unit": "place",
+   "total": 20388,
+   "total_is_partial": false,
+   "components_missing": [],
+   "components": "every explicit municipal fee in the report's development model: platting and subdivision review, site plan, building permit, water and wastewater tap fees, water, wastewater and drainage impact fees (per home, 1,500 sq ft)",
+   "year": "fee schedules surveyed for the June 2022 report (nominal dollars)",
+   "sources": [
+    "https://trerc.tamu.edu/wp-content/uploads/files/PDFs/Articles/2348.pdf"
+   ]
+  },
+  {
+   "municipality": "Manor, TX",
+   "state_fips": "48",
+   "county_fips": "48453",
+   "place_geoid": "4846440",
+   "unit": "place",
+   "total": 9149,
+   "total_is_partial": false,
+   "components_missing": [],
+   "components": "every explicit municipal fee in the report's development model: platting and subdivision review, site plan, building permit, water and wastewater tap fees, water, wastewater and drainage impact fees (per home, 1,500 sq ft)",
+   "year": "fee schedules surveyed for the June 2022 report (nominal dollars)",
+   "sources": [
+    "https://trerc.tamu.edu/wp-content/uploads/files/PDFs/Articles/2348.pdf"
+   ]
+  },
+  {
+   "municipality": "Pflugerville, TX",
+   "state_fips": "48",
+   "county_fips": "48453",
+   "place_geoid": "4857176",
+   "unit": "place",
+   "total": 10151.5,
+   "total_is_partial": false,
+   "components_missing": [],
+   "components": "every explicit municipal fee in the report's development model: platting and subdivision review, site plan, building permit, water and wastewater tap fees, water, wastewater and drainage impact fees (per home, 1,500 sq ft)",
+   "year": "fee schedules surveyed for the June 2022 report (nominal dollars)",
+   "sources": [
+    "https://trerc.tamu.edu/wp-content/uploads/files/PDFs/Articles/2348.pdf"
+   ],
+   "range_in_source": [
+    8580,
+    11723
+   ],
+   "notes": "The report gives a minimum and a maximum fee set (8,580 and 11,723); the midpoint is used."
+  },
+  {
+   "municipality": "Round Rock, TX",
+   "state_fips": "48",
+   "county_fips": "48491",
+   "place_geoid": "4863500",
+   "unit": "place",
+   "total": 10891,
+   "total_is_partial": false,
+   "components_missing": [],
+   "components": "every explicit municipal fee in the report's development model: platting and subdivision review, site plan, building permit, water and wastewater tap fees, water, wastewater and drainage impact fees (per home, 1,500 sq ft)",
+   "year": "fee schedules surveyed for the June 2022 report (nominal dollars)",
+   "sources": [
+    "https://trerc.tamu.edu/wp-content/uploads/files/PDFs/Articles/2348.pdf"
+   ]
+  },
+  {
+   "municipality": "San Marcos, TX",
+   "state_fips": "48",
+   "county_fips": "48209",
+   "place_geoid": "4865600",
+   "unit": "place",
+   "total": 8212,
+   "total_is_partial": false,
+   "components_missing": [],
+   "components": "every explicit municipal fee in the report's development model: platting and subdivision review, site plan, building permit, water and wastewater tap fees, water, wastewater and drainage impact fees (per home, 1,500 sq ft)",
+   "year": "fee schedules surveyed for the June 2022 report (nominal dollars)",
+   "sources": [
+    "https://trerc.tamu.edu/wp-content/uploads/files/PDFs/Articles/2348.pdf"
+   ]
+  },
+  {
+   "municipality": "Austin, TX",
+   "state_fips": "48",
+   "county_fips": "48453",
+   "place_geoid": "4805000",
+   "unit": "place",
+   "total": 18168,
+   "total_is_partial": false,
+   "components_missing": [],
+   "components": "every explicit municipal fee in the report's development model: platting and subdivision review, site plan, building permit, water and wastewater tap fees, water, wastewater and drainage impact fees (per home, 1,500 sq ft)",
+   "year": "fee schedules surveyed for the June 2022 report (nominal dollars)",
+   "sources": [
+    "https://trerc.tamu.edu/wp-content/uploads/files/PDFs/Articles/2348.pdf"
+   ]
+  },
+  {
+   "municipality": "San Antonio, TX",
+   "state_fips": "48",
+   "county_fips": "48029",
+   "place_geoid": "4865000",
+   "unit": "place",
+   "total": 10516.0,
+   "total_is_partial": false,
+   "components_missing": [],
+   "components": "every explicit municipal fee in the report's development model: platting and subdivision review, site plan, building permit, water and wastewater tap fees, water, wastewater and drainage impact fees (per home, 1,500 sq ft)",
+   "year": "fee schedules surveyed for the June 2022 report (nominal dollars)",
+   "sources": [
+    "https://trerc.tamu.edu/wp-content/uploads/files/PDFs/Articles/2348.pdf"
+   ],
+   "range_in_source": [
+    9202,
+    11830
+   ],
+   "notes": "The report gives a minimum and a maximum fee set (9,202 and 11,830); the midpoint is used."
+  },
+  {
+   "municipality": "Kyle, TX",
+   "state_fips": "48",
+   "county_fips": "48209",
+   "place_geoid": "4839952",
+   "unit": "place",
+   "total": 11320,
+   "total_is_partial": false,
+   "components_missing": [],
+   "components": "every explicit municipal fee in the report's development model: platting and subdivision review, site plan, building permit, water and wastewater tap fees, water, wastewater and drainage impact fees (per home, 1,500 sq ft)",
+   "year": "fee schedules surveyed for the June 2022 report (nominal dollars)",
+   "sources": [
+    "https://trerc.tamu.edu/wp-content/uploads/files/PDFs/Articles/2348.pdf"
+   ]
+  },
+  {
+   "municipality": "Georgetown, TX",
+   "state_fips": "48",
+   "county_fips": "48491",
+   "place_geoid": "4829336",
+   "unit": "place",
+   "total": 11170,
+   "total_is_partial": false,
+   "components_missing": [],
+   "components": "every explicit municipal fee in the report's development model: platting and subdivision review, site plan, building permit, water and wastewater tap fees, water, wastewater and drainage impact fees (per home, 1,500 sq ft)",
+   "year": "fee schedules surveyed for the June 2022 report (nominal dollars)",
+   "sources": [
+    "https://trerc.tamu.edu/wp-content/uploads/files/PDFs/Articles/2348.pdf"
+   ]
+  },
+  {
+   "municipality": "Buda, TX",
+   "state_fips": "48",
+   "county_fips": "48209",
+   "place_geoid": "4811080",
+   "unit": "place",
+   "total": 10214,
+   "total_is_partial": false,
+   "components_missing": [],
+   "components": "every explicit municipal fee in the report's development model: platting and subdivision review, site plan, building permit, water and wastewater tap fees, water, wastewater and drainage impact fees (per home, 1,500 sq ft)",
+   "year": "fee schedules surveyed for the June 2022 report (nominal dollars)",
+   "sources": [
+    "https://trerc.tamu.edu/wp-content/uploads/files/PDFs/Articles/2348.pdf"
+   ]
+  },
+  {
+   "municipality": "Leander, TX",
+   "state_fips": "48",
+   "county_fips": "48491",
+   "place_geoid": "4842016",
+   "unit": "place",
+   "total": 10488,
+   "total_is_partial": false,
+   "components_missing": [],
+   "components": "every explicit municipal fee in the report's development model: platting and subdivision review, site plan, building permit, water and wastewater tap fees, water, wastewater and drainage impact fees (per home, 1,500 sq ft)",
+   "year": "fee schedules surveyed for the June 2022 report (nominal dollars)",
+   "sources": [
+    "https://trerc.tamu.edu/wp-content/uploads/files/PDFs/Articles/2348.pdf"
+   ]
+  }
+ ]
+}

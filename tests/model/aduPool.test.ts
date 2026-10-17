@@ -68,15 +68,11 @@ test("E-100: California counties shrink toward their own rows; a county without 
   assert.ok(Math.abs(own.uptakeLevels.urban!.p50 - pooled.uptakeLevels.urban!.p50) < 1e-12);
   const [pa, pb, pc] = pooled.counties.map((c) => c.total.p50), [oa, ob, oc] = own.counties.map((c) => c.total.p50);
   assert.ok(oa! < pa! && ob! > pb!, "the low-permit county falls, the high-permit county rises");
-  assert.ok(ob! / oa! > 2 && ob! / oa! < 5, `the counties move part of the way from 1:1 toward their own 1:5 ratio (${ob! / oa!})`);
-  // Without year-to-year variance (τ = 0, the registered form) counts this large are nearly their own ratio.
-  const noTau = new Map(params); noTau.delete("adu_county_year_noise_sd");
-  const t0 = run([row("a", 100), row("b", 500)], { params: noTau }).counties.map((c) => c.total.p50);
-  assert.ok(Math.abs(t0[1]! / t0[0]! - 5) < 0.6, `τ = 0: near 1:5 (${t0[1]! / t0[0]!})`);
+  assert.ok(Math.abs(ob! / oa! - 5) < 0.6, `with hundreds of permits the counties sit near their own 1:5 ratio (${ob! / oa!})`);
   assert.ok(Math.abs(oc! - pc!) < 1e-9, "county c has no rows: unchanged");
-  // Its noise keeps only the remaining variance s²(1 − w) + τ²: county a's range is narrower than county c's.
+  // Its noise keeps only the remaining variance s²(1 − w): county a's range is much narrower than county c's.
   const width = (r: { p10: number; p90: number }) => Math.log(r.p90 / r.p10);
-  assert.ok(width(own.counties[0]!.total) < 0.9 * width(own.counties[2]!.total));
+  assert.ok(width(own.counties[0]!.total) < 0.5 * width(own.counties[2]!.total));
   // Prior rates (as-of refits) never shrink.
   const prior = { urban: new Float64Array(D).fill(0.003) };
   const a = run([row("a", 0), row("b", 0)], { priorRate: prior }), b = run([row(undefined, 0), row(undefined, 0)], { priorRate: prior });

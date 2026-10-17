@@ -1,12 +1,12 @@
 {
  "experiment": "E-100",
- "before_commit": "8e66dbc",
+ "before_commit": "fb33acb",
  "after": "outputs/golden/live",
  "states": {
   "run_06": {
-   "changed": 1735,
+   "changed": 1760,
    "by_class": {
-    "adu_path": 1733,
+    "adu_path": 1758,
     "bookkeeping": 2,
     "other": 0
    },
@@ -20,29 +20,29 @@
     "adu_types_variant.other_types_five_year_total.p10": 1,
     "adu_types_variant.other_types_five_year_total.p50": 1,
     "adu_types_variant.other_types_five_year_total.p90": 1,
-    "long_range_context.counties[i].adu_benchmark.balance_2027_2031": 98,
-    "long_range_context.counties[i].adu_benchmark.balance_2027_2036": 98,
-    "long_range_context.counties[i].adu_benchmark.balance_2027_2040": 100,
-    "long_range_context.counties[i].adu_benchmark.dips_back_below_threshold": 1,
-    "long_range_context.counties[i].adu_benchmark.likely_surplus_sustained_from": 1,
+    "long_range_context.counties[i].adu_benchmark.balance_2027_2031": 102,
+    "long_range_context.counties[i].adu_benchmark.balance_2027_2036": 100,
+    "long_range_context.counties[i].adu_benchmark.balance_2027_2040": 102,
+    "long_range_context.counties[i].adu_benchmark.dips_back_below_threshold": 2,
+    "long_range_context.counties[i].adu_benchmark.likely_surplus_sustained_from": 3,
     "long_range_context.counties[i].release_speed.faster": 4,
-    "long_range_context.counties[i].release_speed.slower": 4,
+    "long_range_context.counties[i].release_speed.slower": 8,
     "long_range_context.counts.adu_benchmark.faster": 2,
-    "long_range_context.counts.adu_benchmark.slower": 6,
-    "long_range_context.districts.lower[i].release_speed": 8,
+    "long_range_context.counts.adu_benchmark.slower": 9,
+    "long_range_context.districts.lower[i].release_speed": 12,
     "long_range_context.districts.lower[i].variants": 577,
     "long_range_context.districts.upper[i].release_speed": 9,
-    "long_range_context.districts.upper[i].variants": 323,
+    "long_range_context.districts.upper[i].variants": 325,
     "long_range_context.state.adu_benchmark.balance_2027_2031": 3,
     "long_range_context.state.adu_benchmark.balance_2027_2036": 3,
     "long_range_context.state.adu_benchmark.balance_2027_2040": 3,
     "reproduce.model_code_sha256": 1,
     "run_id": 1,
-    "scenarios[adu_benchmark].counties[i].five_year_total.p10": 31,
+    "scenarios[adu_benchmark].counties[i].five_year_total.p10": 32,
     "scenarios[adu_benchmark].counties[i].five_year_total.p50": 31,
     "scenarios[adu_benchmark].counties[i].five_year_total.p90": 33,
     "scenarios[adu_benchmark].increment_vs_baseline.by_year[i].p10": 5,
-    "scenarios[adu_benchmark].increment_vs_baseline.by_year[i].p50": 4,
+    "scenarios[adu_benchmark].increment_vs_baseline.by_year[i].p50": 5,
     "scenarios[adu_benchmark].increment_vs_baseline.by_year[i].p90": 5,
     "scenarios[adu_benchmark].increment_vs_baseline.five_year_total.p10": 1,
     "scenarios[adu_benchmark].increment_vs_baseline.five_year_total.p50": 1,
@@ -73,7 +73,7 @@
     "sensitivity.scenarios.adu.tornado[hz_flood_v_adu]": 2,
     "sensitivity.scenarios.adu.tornado[hz_seismic_d_adu]": 3,
     "sensitivity.scenarios.adu.tornado[hz_seismic_e_adu]": 3,
-    "sensitivity.scenarios.adu.tornado[hz_wildfire_high_adu]": 2,
+    "sensitivity.scenarios.adu.tornado[hz_wildfire_high_adu]": 3,
     "sensitivity.scenarios.adu.tornado[hz_wildfire_moderate_adu]": 3,
     "sensitivity.scenarios.adu.tornado[ins_adu_incremental_share]": 3,
     "sensitivity.scenarios.adu.tornado[ins_flood_adu_incremental_share]": 3,
@@ -82,103 +82,103 @@
     "sensitivity.scenarios.adu.tornado[opex_vacancy_share]": 3,
     "sensitivity.scenarios.adu.tornado[risk_premium_small_builder]": 3,
     "sensitivity.scenarios.adu.tornado[yield_dispersion]": 3,
-    "sensitivity.scenarios.adu.variance": 279
+    "sensitivity.scenarios.adu.variance": 277
    },
    "other": [],
    "bookkeeping": [
     {
      "path": "reproduce.model_code_sha256",
-     "before": "4a5a95f6416e05d8",
-     "after": "efa07b77eaa5e4d4"
+     "before": "a361a5b6335a3e44",
+     "after": "dbe54f83341a97a4"
     },
     {
      "path": "run_id",
-     "before": "d15e96412e33",
-     "after": "f99a6a8ed4e9"
+     "before": "7ad47ca28ef7",
+     "after": "2f1126059526"
     }
    ],
    "adu_path_examples": [
     {
      "path": "adu_types_variant.all_types_five_year_total.p10",
      "before": 62574,
-     "after": 63178
+     "after": 68304
     },
     {
      "path": "adu_types_variant.all_types_five_year_total.p50",
      "before": 87045,
-     "after": 86644
+     "after": 88445
     },
     {
      "path": "adu_types_variant.all_types_five_year_total.p90",
      "before": 124471,
-     "after": 124301
+     "after": 120560
     },
     {
      "path": "adu_types_variant.components.attached_addition.five_year_total.p10",
      "before": 7429,
-     "after": 7328
+     "after": 7872
     },
     {
      "path": "adu_types_variant.components.attached_addition.five_year_total.p50",
      "before": 11043,
-     "after": 10830
+     "after": 11143
     },
     {
      "path": "adu_types_variant.components.attached_addition.five_year_total.p90",
      "before": 17003,
-     "after": 16310
+     "after": 15794
     },
     {
      "path": "adu_types_variant.components.garage_conversion.five_year_total.p10",
      "before": 15181,
-     "after": 15404
+     "after": 16489
     },
     {
      "path": "adu_types_variant.components.garage_conversion.five_year_total.p50",
      "before": 22821,
-     "after": 22854
+     "after": 23886
     },
     {
      "path": "adu_types_variant.components.garage_conversion.five_year_total.p90",
      "before": 34998,
-     "after": 34465
+     "after": 33352
     },
     {
      "path": "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total.p10",
      "before": 5917,
-     "after": 6028
+     "after": 6569
     },
     {
      "path": "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total.p50",
      "before": 8685,
-     "after": 8889
+     "after": 9094
     },
     {
      "path": "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total.p90",
      "before": 14507,
-     "after": 14554
+     "after": 13952
     },
     {
      "path": "adu_types_variant.other_types_five_year_total.p10",
      "before": 30667,
-     "after": 30582
+     "after": 33714
     },
     {
      "path": "adu_types_variant.other_types_five_year_total.p50",
      "before": 42851,
-     "after": 43122
+     "after": 43973
     },
     {
      "path": "adu_types_variant.other_types_five_year_total.p90",
      "before": 64553,
-     "after": 63104
+     "after": 60517
     }
    ]
   },
   "run_12": {
-   "changed": 2713,
+   "changed": 2711,
    "by_class": {
-    "adu_path": 2711,
+    "adu_path": 2709,
     "bookkeeping": 2,
     "other": 0
    },
@@ -269,19 +269,19 @@
     "sensitivity.scenarios.adu.tornado[opex_vacancy_share]": 3,
     "sensitivity.scenarios.adu.tornado[risk_premium_small_builder]": 3,
     "sensitivity.scenarios.adu.tornado[yield_dispersion]": 3,
-    "sensitivity.scenarios.adu.variance": 278
+    "sensitivity.scenarios.adu.variance": 276
    },
    "other": [],
    "bookkeeping": [
     {
      "path": "reproduce.model_code_sha256",
-     "before": "4a5a95f6416e05d8",
-     "after": "efa07b77eaa5e4d4"
+     "before": "a361a5b6335a3e44",
+     "after": "dbe54f83341a97a4"
     },
     {
      "path": "run_id",
-     "before": "31bc984946f8",
-     "after": "b64ff6e002d1"
+     "before": "b44a4afdc621",
+     "after": "a341c001e11d"
     }
    ],
    "adu_path_examples": [
@@ -363,9 +363,9 @@
    ]
   },
   "run_33": {
-   "changed": 824,
+   "changed": 822,
    "by_class": {
-    "adu_path": 822,
+    "adu_path": 820,
     "bookkeeping": 2,
     "other": 0
    },
@@ -455,19 +455,19 @@
     "sensitivity.scenarios.adu.tornado[opex_vacancy_share]": 3,
     "sensitivity.scenarios.adu.tornado[risk_premium_small_builder]": 2,
     "sensitivity.scenarios.adu.tornado[yield_dispersion]": 2,
-    "sensitivity.scenarios.adu.variance": 279
+    "sensitivity.scenarios.adu.variance": 277
    },
    "other": [],
    "bookkeeping": [
     {
      "path": "reproduce.model_code_sha256",
-     "before": "4a5a95f6416e05d8",
-     "after": "efa07b77eaa5e4d4"
+     "before": "a361a5b6335a3e44",
+     "after": "dbe54f83341a97a4"
     },
     {
      "path": "run_id",
-     "before": "37001ebefc5c",
-     "after": "86253c30a539"
+     "before": "c8e80154957b",
+     "after": "5c86fb8826c8"
     }
    ],
    "adu_path_examples": [
@@ -549,9 +549,9 @@
    ]
   },
   "run_39": {
-   "changed": 2603,
+   "changed": 2601,
    "by_class": {
-    "adu_path": 2601,
+    "adu_path": 2599,
     "bookkeeping": 2,
     "other": 0
    },
@@ -634,19 +634,19 @@
     "sensitivity.scenarios.adu.tornado[opex_vacancy_share]": 3,
     "sensitivity.scenarios.adu.tornado[risk_premium_small_builder]": 3,
     "sensitivity.scenarios.adu.tornado[yield_dispersion]": 3,
-    "sensitivity.scenarios.adu.variance": 278
+    "sensitivity.scenarios.adu.variance": 276
    },
    "other": [],
    "bookkeeping": [
     {
      "path": "reproduce.model_code_sha256",
-     "before": "4a5a95f6416e05d8",
-     "after": "efa07b77eaa5e4d4"
+     "before": "a361a5b6335a3e44",
+     "after": "dbe54f83341a97a4"
     },
     {
      "path": "run_id",
-     "before": "b493cd2b8106",
-     "after": "d73c68f27acb"
+     "before": "ba835400e4f3",
+     "after": "e45cba3adbb5"
     }
    ],
    "adu_path_examples": [
@@ -728,9 +728,9 @@
    ]
   },
   "run_42": {
-   "changed": 3411,
+   "changed": 3409,
    "by_class": {
-    "adu_path": 3409,
+    "adu_path": 3407,
     "bookkeeping": 2,
     "other": 0
    },
@@ -819,19 +819,19 @@
     "sensitivity.scenarios.adu.tornado[opex_vacancy_share]": 3,
     "sensitivity.scenarios.adu.tornado[risk_premium_small_builder]": 3,
     "sensitivity.scenarios.adu.tornado[yield_dispersion]": 3,
-    "sensitivity.scenarios.adu.variance": 282
+    "sensitivity.scenarios.adu.variance": 280
    },
    "other": [],
    "bookkeeping": [
     {
      "path": "reproduce.model_code_sha256",
-     "before": "4a5a95f6416e05d8",
-     "after": "efa07b77eaa5e4d4"
+     "before": "a361a5b6335a3e44",
+     "after": "dbe54f83341a97a4"
     },
     {
      "path": "run_id",
-     "before": "9ba9800bd920",
-     "after": "851b4596c253"
+     "before": "56c73ac00310",
+     "after": "60278b68ba9a"
     }
    ],
    "adu_path_examples": [
@@ -913,9 +913,9 @@
    ]
   },
   "run_48": {
-   "changed": 4095,
+   "changed": 4093,
    "by_class": {
-    "adu_path": 4093,
+    "adu_path": 4091,
     "bookkeeping": 2,
     "other": 0
    },
@@ -1008,19 +1008,19 @@
     "sensitivity.scenarios.adu.tornado[opex_vacancy_share]": 3,
     "sensitivity.scenarios.adu.tornado[risk_premium_small_builder]": 3,
     "sensitivity.scenarios.adu.tornado[yield_dispersion]": 3,
-    "sensitivity.scenarios.adu.variance": 278
+    "sensitivity.scenarios.adu.variance": 276
    },
    "other": [],
    "bookkeeping": [
     {
      "path": "reproduce.model_code_sha256",
-     "before": "4a5a95f6416e05d8",
-     "after": "efa07b77eaa5e4d4"
+     "before": "a361a5b6335a3e44",
+     "after": "dbe54f83341a97a4"
     },
     {
      "path": "run_id",
-     "before": "0a714e06abab",
-     "after": "69644ec34c08"
+     "before": "9aa7e2365b1c",
+     "after": "b1789d1ee112"
     }
    ],
    "adu_path_examples": [
@@ -1102,9 +1102,9 @@
    ]
   },
   "run_53": {
-   "changed": 1927,
+   "changed": 1925,
    "by_class": {
-    "adu_path": 1925,
+    "adu_path": 1923,
     "bookkeeping": 2,
     "other": 0
    },
@@ -1190,19 +1190,19 @@
     "sensitivity.scenarios.adu.tornado[opex_vacancy_share]": 3,
     "sensitivity.scenarios.adu.tornado[risk_premium_small_builder]": 3,
     "sensitivity.scenarios.adu.tornado[yield_dispersion]": 3,
-    "sensitivity.scenarios.adu.variance": 278
+    "sensitivity.scenarios.adu.variance": 276
    },
    "other": [],
    "bookkeeping": [
     {
      "path": "reproduce.model_code_sha256",
-     "before": "4a5a95f6416e05d8",
-     "after": "efa07b77eaa5e4d4"
+     "before": "a361a5b6335a3e44",
+     "after": "dbe54f83341a97a4"
     },
     {
      "path": "run_id",
-     "before": "40714fbb510f",
-     "after": "64a05ee325a8"
+     "before": "459407e597c8",
+     "after": "c3a2277f25f4"
     }
    ],
    "adu_path_examples": [

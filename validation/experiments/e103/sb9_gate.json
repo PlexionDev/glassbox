@@ -1,0 +1,31 @@
+{
+ "experiment": "E-103",
+ "decision": "D-140",
+ "check": "SB 9 first-year lot splits, 13 cities, leave-one-out E-103 priors",
+ "observed_applications": 100.0,
+ "estimated_total": {
+  "p10": 12.0,
+  "p50": 73.1,
+  "p90": 449.3
+ },
+ "ratio_p50_to_observed": 0.73,
+ "per_city_loo_prior_median_per_1000": {
+  "Anaheim city": 0.3739,
+  "Bakersfield city": 0.2767,
+  "Berkeley city": 0.5808,
+  "Burbank city": 0.4366,
+  "Danville town": 0.4398,
+  "Long Beach city": 0.4907,
+  "Los Angeles city": 0.4081,
+  "Sacramento city": 0.2782,
+  "San Diego city": 0.5071,
+  "San Francisco city": 0.5324,
+  "San Jose city": 0.5299,
+  "Santa Maria city": 0.2652,
+  "Saratoga city": 0.531
+ },
+ "primary_rule": "PASS if observed >= p10 (gating)",
+ "primary": "PASS",
+ "secondary_rule": "p10 <= observed <= p90 (reported; not outside the pooled data)",
+ "secondary": "PASS"
+}

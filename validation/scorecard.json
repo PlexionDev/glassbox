@@ -1,9 +1,9 @@
 {
- "generated": "2026-10-17T19:38:58",
+ "generated": "2026-10-17T19:57:49",
  "run_ids": {
-  "42": "a38ea727d8da",
+  "42": "0570b9131cf9",
   "42_counties": 67,
-  "33": "c74b7a8a5f8d",
+  "33": "8697191fe2af",
   "33_counties": 10
  },
  "rows": [
@@ -464,14 +464,14 @@
   },
   {
    "area": "Component accuracy",
-   "metric": "PA fees: typical hide-one-municipality error (USD per home)",
+   "metric": "Fees: typical hide-one-county error of the pooled fee prior, PA and TX tuning rows (USD per home; E-101)",
    "target": "report with worst cases",
-   "value": 1377,
+   "value": 3956,
    "status": "reported",
    "source": "validation/fee_validation.json",
    "detail": {
-    "n": 4,
-    "note": "Only 6 complete rows (2 per type): errors are indicative, not a distribution"
+    "n": 16,
+    "note": "Few complete rows (5 in Pennsylvania): errors are indicative, not a distribution. Superseded: the D-054 same-type median of complete rows."
    }
   },
   {
@@ -607,28 +607,28 @@
    "area": "Speed",
    "metric": "Full state build, command line (production draws, sensitivity panel computed)",
    "target": "PA build < 2 min (Paul, D-064 amendment)",
-   "value": 29.2,
+   "value": 26.1,
    "status": "meets",
    "source": "outputs/profile/profile_<fips>.json (`make profile`)",
    "detail": {
     "42": {
-     "total_s": 29.2,
+     "total_s": 26.1,
      "draws": 5000,
-     "peak_rss_mb": 1412,
+     "peak_rss_mb": 1391,
      "slowest_phase": {
       "phase": "long-range context",
-      "ms": 17434,
-      "heap_mb": 88
+      "ms": 13051,
+      "heap_mb": 87
      }
     },
     "33": {
-     "total_s": 20.7,
+     "total_s": 17.1,
      "draws": 5000,
-     "peak_rss_mb": 892,
+     "peak_rss_mb": 875,
      "slowest_phase": {
       "phase": "sensitivity panel (tornado, fit window, variance shares)",
-      "ms": 9186,
-      "heap_mb": 92
+      "ms": 8210,
+      "heap_mb": 113
      }
     }
    }
@@ -637,7 +637,7 @@
    "area": "Speed",
    "metric": "Live state run (1,000 draws, cached sensitivity panel)",
    "target": "≤ 5 s",
-   "value": 8.4,
+   "value": 9.3,
    "status": "misses",
    "source": "outputs/live/profile_<fips>.json (`node cli/run.ts --live`)",
    "detail": null
@@ -651,22 +651,22 @@
    "source": "outputs/live/profile_<fips>.json",
    "detail": {
     "42": {
-     "adu": 249,
-     "adu other types": 239,
-     "middle": 122,
-     "parking": 74,
-     "tod": 124,
-     "fees": 30,
+     "adu": 327,
+     "adu other types": 238,
+     "middle": 127,
+     "parking": 75,
+     "tod": 119,
+     "fees": 29,
      "slider: ADU after moving one assumption": 74
     },
     "33": {
-     "adu": 134,
-     "adu other types": 85,
+     "adu": 129,
+     "adu other types": 83,
      "middle": 27,
-     "parking": 17,
-     "tod": 25,
+     "parking": 16,
+     "tod": 24,
      "fees": 6,
-     "slider: ADU after moving one assumption": 23
+     "slider: ADU after moving one assumption": 22
     }
    }
   },

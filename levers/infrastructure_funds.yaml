@@ -27,7 +27,7 @@ mechanisms:
     change: Connection and extension costs paid publicly instead of per home.
     direction: lowers
     inputs:
-      - {kind: parameter, id: fees_now_pa_suburban, file: assumptions/scenarios.yaml, note: "includes sewer and water tapping fees"}
+      - {kind: parameter, id: fees_pool_z_suburban, file: assumptions/scenarios.yaml, note: "E-101 pooled-then-local fee level; includes sewer and water tapping fees"}
       - {kind: needs_capability, capability: "line-extension cost per lot"}
     range: {basis: pending, note: "Extension cost per lot; source to be found."}
 evidence:

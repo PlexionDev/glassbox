@@ -23,9 +23,9 @@ mechanisms:
     inputs:
       - {kind: parameter, id: fee_baseline_per_unit_usd, file: assumptions/benchmarks.yaml}
       - {kind: parameter, id: fee_cut_share, file: assumptions/benchmarks.yaml}
-      - {kind: parameter, id: fees_now_pa_urban, file: assumptions/scenarios.yaml}
-      - {kind: parameter, id: fees_now_pa_suburban, file: assumptions/scenarios.yaml}
-      - {kind: parameter, id: fees_now_pa_rural, file: assumptions/scenarios.yaml}
+      - {kind: parameter, id: fees_pool_z_urban, file: assumptions/scenarios.yaml, note: "E-101 pooled-then-local fee level (assumptions/fees_pooled.json)"}
+      - {kind: parameter, id: fees_pool_z_suburban, file: assumptions/scenarios.yaml}
+      - {kind: parameter, id: fees_pool_z_rural, file: assumptions/scenarios.yaml}
       - {kind: scenario, id: fee_benchmark}
       - {kind: stress_test, id: zero_fees}
     range: {basis: parameter}

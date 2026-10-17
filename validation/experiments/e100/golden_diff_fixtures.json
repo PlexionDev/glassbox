@@ -1,12 +1,12 @@
 {
  "experiment": "E-100",
- "before_commit": "8e66dbc",
+ "before_commit": "fb33acb",
  "after": "outputs/golden/fixtures",
  "states": {
   "run_33": {
-   "changed": 854,
+   "changed": 852,
    "by_class": {
-    "adu_path": 821,
+    "adu_path": 819,
     "bookkeeping": 33,
     "other": 0
    },
@@ -97,109 +97,109 @@
     "sensitivity.scenarios.adu.tornado[opex_vacancy_share]": 2,
     "sensitivity.scenarios.adu.tornado[risk_premium_small_builder]": 3,
     "sensitivity.scenarios.adu.tornado[yield_dispersion]": 1,
-    "sensitivity.scenarios.adu.variance": 279
+    "sensitivity.scenarios.adu.variance": 277
    },
    "other": [],
    "bookkeeping": [
     {
      "path": "reproduce.data_versions[0].fetched_at",
-     "before": "2026-10-17T22:58:15+00:00",
-     "after": "2026-10-17T23:32:54+00:00"
+     "before": "2026-10-17T23:43:12+00:00",
+     "after": "2026-10-17T23:52:25+00:00"
     },
     {
      "path": "reproduce.data_versions[10].fetched_at",
-     "before": "2026-10-17T22:58:15+00:00",
-     "after": "2026-10-17T23:32:55+00:00"
+     "before": "2026-10-17T23:43:12+00:00",
+     "after": "2026-10-17T23:52:26+00:00"
     },
     {
      "path": "reproduce.data_versions[11].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:55+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:26+00:00"
     },
     {
      "path": "reproduce.data_versions[12].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:55+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:26+00:00"
     },
     {
      "path": "reproduce.data_versions[13].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:55+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:26+00:00"
     },
     {
      "path": "reproduce.data_versions[14].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:55+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:26+00:00"
     },
     {
      "path": "reproduce.data_versions[15].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:55+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
     },
     {
      "path": "reproduce.data_versions[16].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:55+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
     },
     {
      "path": "reproduce.data_versions[17].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:56+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
     },
     {
      "path": "reproduce.data_versions[18].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:56+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
     },
     {
      "path": "reproduce.data_versions[19].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:56+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
     },
     {
      "path": "reproduce.data_versions[1].fetched_at",
-     "before": "2026-10-17T22:58:15+00:00",
-     "after": "2026-10-17T23:32:54+00:00"
+     "before": "2026-10-17T23:43:12+00:00",
+     "after": "2026-10-17T23:52:25+00:00"
     },
     {
      "path": "reproduce.data_versions[20].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:56+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
     },
     {
      "path": "reproduce.data_versions[21].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:56+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
     },
     {
      "path": "reproduce.data_versions[22].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:56+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
     },
     {
      "path": "reproduce.data_versions[23].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:56+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
     },
     {
      "path": "reproduce.data_versions[24].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:56+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
     },
     {
      "path": "reproduce.data_versions[25].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:56+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
     },
     {
      "path": "reproduce.data_versions[26].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:56+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
     },
     {
      "path": "reproduce.data_versions[27].fetched_at",
-     "before": "2026-10-17T22:58:17+00:00",
-     "after": "2026-10-17T23:32:56+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
     }
    ],
    "adu_path_examples": [
@@ -281,9 +281,9 @@
    ]
   },
   "run_42": {
-   "changed": 3450,
+   "changed": 3448,
    "by_class": {
-    "adu_path": 3417,
+    "adu_path": 3415,
     "bookkeeping": 33,
     "other": 0
    },
@@ -374,109 +374,109 @@
     "sensitivity.scenarios.adu.tornado[opex_vacancy_share]": 3,
     "sensitivity.scenarios.adu.tornado[risk_premium_small_builder]": 3,
     "sensitivity.scenarios.adu.tornado[yield_dispersion]": 3,
-    "sensitivity.scenarios.adu.variance": 282
+    "sensitivity.scenarios.adu.variance": 280
    },
    "other": [],
    "bookkeeping": [
     {
      "path": "reproduce.data_versions[0].fetched_at",
-     "before": "2026-10-17T22:58:15+00:00",
-     "after": "2026-10-17T23:32:54+00:00"
+     "before": "2026-10-17T23:43:12+00:00",
+     "after": "2026-10-17T23:52:25+00:00"
     },
     {
      "path": "reproduce.data_versions[10].fetched_at",
-     "before": "2026-10-17T22:58:15+00:00",
-     "after": "2026-10-17T23:32:55+00:00"
+     "before": "2026-10-17T23:43:12+00:00",
+     "after": "2026-10-17T23:52:26+00:00"
     },
     {
      "path": "reproduce.data_versions[11].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:55+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:26+00:00"
     },
     {
      "path": "reproduce.data_versions[12].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:55+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:26+00:00"
     },
     {
      "path": "reproduce.data_versions[13].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:55+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:26+00:00"
     },
     {
      "path": "reproduce.data_versions[14].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:55+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:26+00:00"
     },
     {
      "path": "reproduce.data_versions[15].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:55+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
     },
     {
      "path": "reproduce.data_versions[16].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:55+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
     },
     {
      "path": "reproduce.data_versions[17].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:56+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
     },
     {
      "path": "reproduce.data_versions[18].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:56+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
     },
     {
      "path": "reproduce.data_versions[19].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:56+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
     },
     {
      "path": "reproduce.data_versions[1].fetched_at",
-     "before": "2026-10-17T22:58:15+00:00",
-     "after": "2026-10-17T23:32:54+00:00"
+     "before": "2026-10-17T23:43:12+00:00",
+     "after": "2026-10-17T23:52:25+00:00"
     },
     {
      "path": "reproduce.data_versions[20].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:56+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
     },
     {
      "path": "reproduce.data_versions[21].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:56+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
     },
     {
      "path": "reproduce.data_versions[22].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:56+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
     },
     {
      "path": "reproduce.data_versions[23].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:56+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
     },
     {
      "path": "reproduce.data_versions[24].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:56+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
     },
     {
      "path": "reproduce.data_versions[25].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:56+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
     },
     {
      "path": "reproduce.data_versions[26].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:56+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
     },
     {
      "path": "reproduce.data_versions[27].fetched_at",
-     "before": "2026-10-17T22:58:17+00:00",
-     "after": "2026-10-17T23:32:56+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
     }
    ],
    "adu_path_examples": [
@@ -558,9 +558,9 @@
    ]
   },
   "run_44": {
-   "changed": 447,
+   "changed": 445,
    "by_class": {
-    "adu_path": 414,
+    "adu_path": 412,
     "bookkeeping": 33,
     "other": 0
    },
@@ -624,109 +624,109 @@
     "sensitivity.scenarios.adu.tornado[opex_vacancy_share]": 3,
     "sensitivity.scenarios.adu.tornado[risk_premium_small_builder]": 3,
     "sensitivity.scenarios.adu.tornado[yield_dispersion]": 3,
-    "sensitivity.scenarios.adu.variance": 279
+    "sensitivity.scenarios.adu.variance": 277
    },
    "other": [],
    "bookkeeping": [
     {
      "path": "reproduce.data_versions[0].fetched_at",
-     "before": "2026-10-17T22:58:15+00:00",
-     "after": "2026-10-17T23:32:54+00:00"
+     "before": "2026-10-17T23:43:12+00:00",
+     "after": "2026-10-17T23:52:25+00:00"
     },
     {
      "path": "reproduce.data_versions[10].fetched_at",
-     "before": "2026-10-17T22:58:15+00:00",
-     "after": "2026-10-17T23:32:55+00:00"
+     "before": "2026-10-17T23:43:12+00:00",
+     "after": "2026-10-17T23:52:26+00:00"
     },
     {
      "path": "reproduce.data_versions[11].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:55+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:26+00:00"
     },
     {
      "path": "reproduce.data_versions[12].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:55+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:26+00:00"
     },
     {
      "path": "reproduce.data_versions[13].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:55+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:26+00:00"
     },
     {
      "path": "reproduce.data_versions[14].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:55+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:26+00:00"
     },
     {
      "path": "reproduce.data_versions[15].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:55+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
     },
     {
      "path": "reproduce.data_versions[16].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:55+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
     },
     {
      "path": "reproduce.data_versions[17].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:56+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
     },
     {
      "path": "reproduce.data_versions[18].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:56+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
     },
     {
      "path": "reproduce.data_versions[19].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:56+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
     },
     {
      "path": "reproduce.data_versions[1].fetched_at",
-     "before": "2026-10-17T22:58:15+00:00",
-     "after": "2026-10-17T23:32:54+00:00"
+     "before": "2026-10-17T23:43:12+00:00",
+     "after": "2026-10-17T23:52:25+00:00"
     },
     {
      "path": "reproduce.data_versions[20].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:56+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
     },
     {
      "path": "reproduce.data_versions[21].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:56+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
     },
     {
      "path": "reproduce.data_versions[22].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:56+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
     },
     {
      "path": "reproduce.data_versions[23].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:56+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
     },
     {
      "path": "reproduce.data_versions[24].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:56+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
     },
     {
      "path": "reproduce.data_versions[25].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:56+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
     },
     {
      "path": "reproduce.data_versions[26].fetched_at",
-     "before": "2026-10-17T22:58:16+00:00",
-     "after": "2026-10-17T23:32:56+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
     },
     {
      "path": "reproduce.data_versions[27].fetched_at",
-     "before": "2026-10-17T22:58:17+00:00",
-     "after": "2026-10-17T23:32:56+00:00"
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
     }
    ],
    "adu_path_examples": [

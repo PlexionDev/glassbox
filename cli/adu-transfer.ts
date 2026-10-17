@@ -232,7 +232,7 @@ async function main(): Promise<void> {
     });
     const err = (o: number, e: number) => Math.abs(Math.log((o + 0.5) / (e + 0.5)));
     const score = (tau2: number) => rowsCmp.map((x) => {
-      // Registered form (tau2 = 0): w = s² ÷ (s² + 1/(P + 0.5)); review fix: one year's rows also carry year-to-year
+      // Registered form (tau2 = 0, the model): w = s² ÷ (s² + 1/(P + 0.5)); diagnostic (withdrawn): one year's rows also carry year-to-year
       // variance tau2, so w = s² ÷ (s² + 1/(P + 0.5) + tau2) and the remaining spread is s²(1 − w) + tau2.
       const w = s ** 2 / (s ** 2 + 1 / (x.P + 0.5) + tau2), shrunk = x.pooledEst * Math.exp(w * x.r);
       const sd = Math.sqrt(s ** 2 * (1 - w) + tau2 + 1 / (shrunk + 0.5)), z = Math.log((x.obs + 0.5) / (shrunk + 0.5)) / sd;
@@ -253,8 +253,8 @@ async function main(): Promise<void> {
       mean_abs_log_error: { pooled: m("pooled", reg), shrunk: m("shrunk", reg) },
       by_type: Object.fromEntries((["not urban", "urban"] as Cls[]).map((t) => [t, { counties: reg.filter((x) => x.type === t).length, pooled: m("pooled", reg.filter((x) => x.type === t)), shrunk: m("shrunk", reg.filter((x) => x.type === t)) }])),
       pass: m("shrunk", reg) < m("pooled", reg),
-      review_fix_year_noise: {
-        note: "Logged deviation (E-100 review): the registered weight ignores year-to-year variance, so shrunk county ranges were too narrow. tau = adu_county_year_noise_sd is fitted here from the registered residuals and is IN SAMPLE for the coverage below.",
+      year_noise_diagnostic: {
+        note: "Diagnostic only, NOT in the model: a review-stage year-to-year term tau was withdrawn (Paul, 2026-10-17; to be tested separately, E-106). tau is fitted here from the registered residuals and is IN SAMPLE for the coverage below; coverage_80_registered_form is the model as adopted.",
         tau: Number(Math.sqrt(tau2).toFixed(3)),
         coverage_80_registered_form: cov(reg), coverage_80_with_tau: cov(fix),
         mean_abs_log_error_with_tau: { pooled: m("pooled", fix), shrunk: m("shrunk", fix) },

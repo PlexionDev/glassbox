@@ -451,7 +451,7 @@
       },
       "model": {
         "kind": "not_modeled",
-        "reason": "fees_per_unit_pa_now is an all-in fee level with no park or impact-fee split, so the saving is not counted (understates)."
+        "reason": "the county fee level (E-101 pooled-then-local) is an all-in total with no park or impact-fee split, so the saving is not counted (understates)."
       }
     },
     {

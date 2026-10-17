@@ -183,3 +183,16 @@ Hard stop: Model Freeze must leave enough time for documents, deck, video and th
 
   Levers 6–10 and the stress scenarios go in before the freeze only if they are done; otherwise they are added afterwards as separate scenarios labelled as not covered by the calibration card. W3, W5 and W7 are reporting and process items, not freeze conditions. The 2026-12-15 submission is the only fixed date, and the release audit runs 8–15 December.
 - **2026-10-17 — post-freeze candidate (Paul):** map modelled missing-middle homes to the measured 2–4 unit count (E-074, D-113), then revisit the missing-middle rate under a new pre-registration.
+
+## "Humming" criteria (Paul, 2026-10-17)
+Every progress update reports against these eight criteria, from the scripted report (`make humming`, validation/humming.json, D-143). A criterion is met, not met, or not yet measurable (stated with the reason).
+1. **Calibration.** On held-out counties, held-out states and retrocasts, 80% ranges cover 70–90% of outcomes and 50% ranges cover 40–60%.
+2. **Sharpness.** Proper interval scores beat the simple benchmarks; range widths are reported by level (county, state).
+3. **Skill.** Beat the best simple benchmark (currently the 3-year average) by more than one standard error at state level, and at least tie it at county level.
+4. **Bias.** Median signed error within ±10% overall and for every county type.
+5. **Reform effects.** Correct direction in every scored case, and inside the interval of every conclusive causal estimate.
+6. **Blind tests.** Raleigh and Grand Rapids pass their pre-registered rules.
+7. **Robustness.** Placebos near zero, and the top drivers stable across seeds.
+8. **Levers.** Every P1 lever passes an out-of-sample check, or is graded limited with its bias direction stated.
+
+**Priority (Paul):** the baseline's low bias and its loss to the 3-year average are the same problem; fix them first (E-105, D-142). This supersedes the 2026-10-16 "county baseline bias disclosed, not fixed" wording in freeze criterion 1 (D-090): the bias is now to be fixed where the evidence allows, and disclosed for whatever remains.
