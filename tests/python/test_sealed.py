@@ -19,10 +19,10 @@ FRESH = json.loads((ROOT / "validation/retrocasts/fresh_cases.json").read_text()
 NOT_A_FIT = {
     "cli/run.ts": "the production forecast for one state (not a fit across counties; open question in D-087)",
     "cli/calibrate-sigma.ts": "California counties only",
-    "cli/adu-transfer.ts": "California fit; Oregon and New Hampshire comparison",
+    "cli/adu-transfer.ts": "California fit; Oregon and New Hampshire comparison (loads every state, uses those three)",
     "pipeline/diagnostics.py": "California counties only (plots)",
     "pipeline/cost_floor_check.py": "named Pennsylvania counties only (a check, not a fit)",
-    "pipeline/value_gap_check.py": "run states only (Pennsylvania, New Hampshire; descriptive)",
+    "pipeline/value_gap_check.py": "descriptive check for the run states given on the command line (PA, NH in use); not a fit",
     "pipeline/retrocast.py": "as-of builds copy the table; refits call the back-test, which drops sealed rows",
     "cli/golden.ts": "golden outputs (production runs)",
 }
@@ -63,17 +63,32 @@ def test_read_county_permits_drops_at_load(tmp_path):
     assert got["units_total"].to_list() == [1, 3]
 
 
-def test_every_reader_of_the_county_permit_table_drops_sealed_rows():
-    files = [*ROOT.glob("pipeline/*.py"), *ROOT.glob("cli/*.ts")]
+def _code(text: str, py: bool) -> list[str]:
+    """Source lines with docstrings / block comments and line comments blanked (line numbers kept)."""
+    blank = lambda m: "\n" * m.group(0).count("\n")  # noqa: E731
+    text = re.sub(r'"""[\s\S]*?"""', blank, text) if py else re.sub(r"/\*[\s\S]*?\*/", blank, text)
+    return [re.sub(r"\s#\s.*$|^\s*#.*$", "", l) if py else re.sub(r"\s//\s.*$|^\s*//.*$", "", l) for l in text.splitlines()]
+
+
+def test_every_read_of_the_county_permit_table_drops_sealed_rows():
+    """Each statement that names the county permit table, outside docstrings and comments, in files that are not
+    exempt, must call a seal helper on that line or within the next three (one read, one seal)."""
+    files = [p for d in ("pipeline", "cli", "model", "scripts", "tools") for p in [*ROOT.glob(f"{d}/**/*.py"), *ROOT.glob(f"{d}/**/*.ts")]]
+    checked = 0
     for f in files:
         rel = str(f.relative_to(ROOT))
-        text = f.read_text()
-        if "permits_county_annual" not in text or rel in ("pipeline/sealed.py", "cli/sealed.ts", "cli/baseline-backtest.ts"):
+        # The back-test drops after merging the 1990s files: checked by the assertions below and the poison-value test.
+        if rel in NOT_A_FIT or rel in ("pipeline/sealed.py", "cli/sealed.ts", "tools/rules_check.py", "cli/baseline-backtest.ts"):
             continue
-        assert rel in NOT_A_FIT or SEAL_CALLS.search(text), f"{rel} reads the county permit table without dropping sealed county-years (D-087)"
+        lines = _code(f.read_text(), f.suffix == ".py")
+        for i, line in enumerate(lines):
+            if "permits_county_annual" not in line:
+                continue
+            checked += 1
+            assert SEAL_CALLS.search(" ".join(lines[i:i + 4])), f"{rel}:{i + 1} reads the county permit table without dropping sealed county-years (D-087)"
+    assert checked >= 5  # three Python fits, cost calibration, effect estimation
     bt = (ROOT / "cli/baseline-backtest.ts").read_text()
-    assert re.search(r'"exclude-sealed": \{ type: "boolean", default: true \}', bt)
-    assert "dropSealed(permits" in bt
+    assert 'const EXCLUDE = !values["include-sealed"];' in bt and "dropSealed(permits" in bt
 
 
 def _write_fixture(d: Path, poison: float) -> None:
@@ -106,6 +121,6 @@ def test_baseline_backtest_never_uses_a_sealed_county_year(tmp_path):
     # Changing the sealed rows' values changes nothing.
     assert ja["rows"] == jb["rows"] and ja["all"] == jb["all"]
     # Opting out is refused for anything written under validation/.
-    r = subprocess.run(["node", "cli/baseline-backtest.ts", "--data-dir", str(a), "--include-sealed", "--out", "validation/x.json"],
+    r = subprocess.run(["node", "cli/baseline-backtest.ts", "--data-dir", str(a), "--include-sealed", "--out", "validation/__never__/x.json"],
                        cwd=ROOT, capture_output=True, text=True)
     assert r.returncode != 0 and "--include-sealed" in r.stderr

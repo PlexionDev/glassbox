@@ -87,7 +87,8 @@ export interface BaselineSettings {
    * Centre of each county's simulated futures (E-062). "mean" (default, production): shocks are centred so the
    * draws average out in homes. "median": after simulation, each county's draws are scaled by one factor so the
    * median five-year total equals the no-shock path (start level carried by the trend at φ's stated value; with
-   * φ = 0, the recent level × the horizon). Applied before range calibration, which keeps the median.
+   * φ = 0, the recent level × the horizon); left as simulated when that path or the simulated median is 0. Applied
+   * before range calibration, which keeps the median only approximately (Q near the centre is about 0).
    */
   centre?: "mean" | "median";
   draws: number;
@@ -370,7 +371,8 @@ export function runBaseline(
         if (t >= B) target += Math.max(0, Math.expm1(path));
       }
       const m = Float64Array.from(total).sort()[Math.floor(D / 2)]!;
-      if (m > 0) {
+      // A county with no recent permits (target 0) or a zero simulated median is left as simulated (no collapse).
+      if (m > 0 && target > 0) {
         const f = target / m;
         for (let d = 0; d < D; d++) total[d]! *= f;
         for (const yd of yearDraws) for (let d = 0; d < D; d++) yd[d]! *= f;

@@ -22,9 +22,11 @@ const load = (f: string) => {
   if (!j.rows) throw new Error(`${f}: no per-county rows (run the back-test with --rows yes)`);
   return new Map(j.rows.map((r) => [`${r.o}|${r.g}`, r]));
 };
-const P = load(values.production!), C = load(values.candidate!);
+if (!values.production || !values.candidate) throw new Error("--production and --candidate are both required");
+const P = load(values.production), C = load(values.candidate);
 const keys = [...P.keys()].filter((k) => C.has(k));
 if (keys.length !== P.size || keys.length !== C.size) throw new Error(`rows differ: production ${P.size}, candidate ${C.size}, shared ${keys.length}`);
+for (const k of keys) if (P.get(k)!.a !== C.get(k)!.a || P.get(k)!.s !== C.get(k)!.s) throw new Error(`${k}: actual or state differs between the files (different data?)`);
 
 const metrics: Record<string, (r: R) => number> = {
   abs_log_error: (r) => Math.abs(logError(r.a, r.m)),

@@ -103,6 +103,7 @@ const H = 5;
 const DATA = values["data-dir"]!;
 const REPS = Number(values.bootstrap);
 const EXCLUDE = !values["include-sealed"];
+if (!/^[0-6]$/.test(values["row-decimals"]!)) throw new Error("--row-decimals must be an integer 0–6");
 if (!["county", "place"].includes(values.geography!)) throw new Error("--geography must be county or place");
 if (!["mean", "median"].includes(values.centre!)) throw new Error("--centre must be mean or median");
 const inValidation = (f?: string) => f !== undefined && resolve(f).startsWith(resolve("validation") + sep);
@@ -202,6 +203,7 @@ async function main(): Promise<void> {
     const keep = values["calibrate-origins"] ? new Set(values["calibrate-origins"].split(",").map(Number)) : undefined;
     const calFile = JSON.parse(readFileSync(f, "utf8")) as { rows?: CalRow[] };
     if (!calFile.rows) throw new Error(`--calibrate-from ${f}: no per-county rows; regenerate it with the E-058 command (see the header)`);
+    if (EXCLUDE && !(calFile as { settings?: { sealed_excluded?: unknown } }).settings?.sealed_excluded) throw new Error(`--calibrate-from ${f}: its rows were not built with sealed county-years dropped (D-087)`);
     calRows = calFile.rows.filter((r) => !keep || keep.has(r.o));
     const unchanged = committedUnchanged(f);
     if (!unchanged) console.error(`warning: ${f} is not committed unchanged; commit it so the output's SHA-256 names a reproducible input`);
