@@ -262,6 +262,9 @@ Use the private reference SOURCES-AND-LICENSES.md and DATA-RECON-MISSION.md. Sum
 3. **Reproduce** — run ID, model version (code hash), assumption versions, data versions (source vintages + SHA-256 checksums from provenance), and the exact command, e.g. `make setup && make data && node cli/run.ts --state 42`.
 **Tone:** neutral, plain language first, ranges before medians, the baseline in the same sentence ("relative to current law"), limits stated next to the number. Never "will build"; say "likely to be permitted, 80% range …".
 
+## 18a. DESIGN PRINCIPLE (D-136)
+One mechanism everywhere, with place-specific inputs; never city- or state-specific code paths (statute scope, sealed filters, hold-outs and documented data gaps excepted). Where local evidence exists, use partial pooling: start from pooled evidence and shift toward local data in proportion to its strength; sparse places borrow from similar places, defined before use.
+
 ## 19. WHERE TO RESUME (keep current; technical state only)
 - Integration branch `phase3/cross-validation`; push with an explicit refspec (`git push origin <b>:refs/heads/<b>`). Work branches `stageD/<name>` in worktrees `~/Projects/permit-d-<name>`.
 - Freeze is criteria-based: `docs/TUNING-PROGRAM.md` (freeze criteria, items 1–11). Decisions D-080..D-117 in `docs/DECISIONS.md`; experiments in `validation/experiments.json`.
