@@ -8,7 +8,7 @@ from pathlib import Path
 import polars as pl
 import pytest
 
-from adapters.national import bls_ppi, census_acs, census_bps, fhfa_hpi, ntd, treasury_yields
+from adapters.national import bls_ppi, census_acs, census_bps, fhfa_hpi, fhfa_land, ntd, treasury_yields
 from pipeline.run import load_sources
 
 SAMPLE = Path("data/sample")
@@ -175,3 +175,27 @@ def test_hcd_adu_aggregates_only():
     crossval.assert_adu_tuning_rows(tun, "adapter test")
     assert 12_000 < tun["adu_permits"].sum() < 35_000
     assert "GROUP BY" in hcd_apr_adu.SQL and "APN" not in hcd_apr_adu.SQL.upper()
+
+
+def test_fhfa_land_county_and_tract_tables():
+    c = fhfa_land.clean(SAMPLE / "fhfa_land_county", SOURCES["fhfa_land_county"])
+    assert c.height == 74 and set(c["state_fips"].unique()) == {"42", "33"}
+    assert c["geoid"].str.len_chars().unique().to_list() == [5]
+    assert (c.drop_nulls("land_value_quarter_acre_std")["land_value_quarter_acre_std"] > 0).all()
+    t = fhfa_land.clean(SAMPLE / "fhfa_land_tract", SOURCES["fhfa_land_tract"])
+    assert t.height == 40 and t["geoid"].str.starts_with("48201").all() and t["geoid"].str.len_chars().unique().to_list() == [11]
+
+
+def test_fhfa_land_pads_fips_and_reads_missing_values(tmp_path):
+    import openpyxl
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.title = "Cross-Section Counties "
+    ws.append([None, None, None, "All Single-Family Parcels"])
+    ws.append(["State", "County", "FIPS", "Land Value", "Per Acre", "Share", "Lot", "Sqft", "Std", "As-is"])
+    ws.append(["Alabama", "Autauga County", 1001, 23400, ".", 0.163, 24560, 1770, 150300, 150300])
+    wb.save(tmp_path / fhfa_land.FILENAME)
+    df = fhfa_land.clean(tmp_path, {"table": "fhfa_land_county"})
+    row = df.row(0, named=True)
+    assert row["geoid"] == "01001" and row["state_fips"] == "01"
+    assert row["land_value_per_acre"] is None and row["land_value_quarter_acre_std"] == 23400

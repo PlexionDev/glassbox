@@ -193,6 +193,7 @@ test("E-102: the lever's similarity weights and bandwidth equal the evidence fil
   const ev = JSON.parse(readFileSync("validation/split_rate_evidence.json", "utf8"));
   assert.equal(v("lsc_sim_weight_value"), ev.settings.weights.log_value_ratio);
   assert.equal(v("lsc_sim_weight_density"), ev.settings.weights.log_density);
+  assert.equal(v("lsc_sim_weight_land"), ev.settings.weights.log_land_price);
   assert.equal(v("lsc_sim_bandwidth"), ev.settings.bandwidth);
 });
 

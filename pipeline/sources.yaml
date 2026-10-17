@@ -139,6 +139,53 @@ sources:
       Freddie Mac mortgages, so it under-represents cash, jumbo and
       government-insured sales. Small counties have gaps.
 
+  - id: fhfa_land_county
+    name: FHFA residential land prices — counties (pooled cross-section, all single-family parcels)
+    publisher: Federal Housing Finance Agency (method FHFA Working Paper 19-01; Davis, Larson, Oliner and Shui)
+    adapter: adapters.national.fhfa_land
+    table: fhfa_land_county
+    url: https://www.fhfa.gov/document/land-prices_2024_20_june.xlsx
+    files: land-prices_2024_20_june.xlsx (sheet Cross-Section Counties)
+    license: "no explicit terms of use are posted; treated as a U.S. federal agency publication (Paul, 2026-10-17)"
+    license_status: conditional-documented
+    conditions: >-
+      no explicit terms of use are posted; treated as a U.S. federal agency publication (Paul, 2026-10-17).
+      Cited as: Federal Housing Finance Agency, "The Price of Residential Land for Counties, ZIP Codes, and Census
+      Tracts in the United States", version 4.0 (June 2024); method: Davis, M. A., Larson, W. D., Oliner, S. D. and
+      Shui, J., FHFA Working Paper 19-01. Aggregate county values only.
+    terms_url: https://www.fhfa.gov/research/papers/wp1901
+    version: "Version 4.0 (June 2024), pooled cross-section"
+    access_date: 2026-10-17
+    access_method: http_download
+    cleaning: >-
+      Reads the "Cross-Section Counties" tab below its title and header rows; 5-digit FIPS; keeps the standardized
+      quarter-acre land value, land value per acre, land share, lot size, interior square feet and property values.
+    limitations: >-
+      FHFA calls the estimates experimental and subject to change. Built from GSE appraisals of recently built homes
+      and spatially interpolated at the county level; some counties have no estimate (filled downstream from similar
+      counties, never with a fixed default).
+
+  - id: fhfa_land_tract
+    name: FHFA residential land prices — census tracts (pooled cross-section, all single-family parcels)
+    publisher: Federal Housing Finance Agency (method FHFA Working Paper 19-01; Davis, Larson, Oliner and Shui)
+    adapter: adapters.national.fhfa_land
+    table: fhfa_land_tract
+    url: https://www.fhfa.gov/document/land-prices_2024_20_june.xlsx
+    files: land-prices_2024_20_june.xlsx (sheet Cross-Section Census Tracts)
+    license: "no explicit terms of use are posted; treated as a U.S. federal agency publication (Paul, 2026-10-17)"
+    license_status: conditional-documented
+    conditions: >-
+      no explicit terms of use are posted; treated as a U.S. federal agency publication (Paul, 2026-10-17).
+      Cited as for fhfa_land_county. Aggregate tract values only.
+    terms_url: https://www.fhfa.gov/research/papers/wp1901
+    version: "Version 4.0 (June 2024), pooled cross-section"
+    access_date: 2026-10-17
+    access_method: http_download
+    cleaning: >-
+      Reads the "Cross-Section Census Tracts" tab; 11-digit tract GEOID (2010 tracts); same columns as the county table.
+    limitations: >-
+      Experimental; tracts without enough appraisals are missing; tract boundaries are 2010's.
+
   - id: fed_sloos_credit
     name: Senior Loan Officer Opinion Survey — net percentage of banks tightening standards on construction lending
     publisher: Board of Governors of the Federal Reserve System

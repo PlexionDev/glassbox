@@ -110,22 +110,28 @@ export function pooledSplitsPer1000(mu: number, sigma: number, z: number): numbe
 }
 
 /**
- * E-102/E-103 similarity-weighted pooling of split rates (pipeline/e103_evidence.py, validation/split_rate_evidence.json).
+ * E-102 to E-104 similarity-weighted pooling of split rates (pipeline/e104_evidence.py, validation/split_rate_evidence.json).
  * E-103 (D-140): each evidence place enters with its own partially pooled rate r_i = (alpha + y_i) / (beta + E_i) and a
  * similarity weight only (no exposure weight), on the log scale (place-level random effects): mu = sum k ln(1000 r) /
  * sum k, sigma^2 = sum k (ln(1000 r) - mu)^2 / sum k, with a heavy-tailed kernel k = 1 / (1 + d^2 / h^2) and
- * d^2 = sum_f w_f ((x_f - x_f,i) / s_f)^2 over log home value / U.S. median and log density of the median home's tract.
+ * d^2 = sum_f w_f ((x_f - x_f,i) / s_f)^2 over log home value / U.S. median, log density of the median home's tract and
+ * (E-104) log FHFA standardized quarter-acre land value.
  * The excluded place (a place's own prior) is left out. Returns each place's weight share for the dominance check.
  */
-export type SplitFeature = "log_value_ratio" | "log_density";
-export interface SplitEvidencePlace { name: string; y: number; E: number; log_value_ratio: number; log_density: number; shrunk_rate_per_lot_year: number }
-export interface SplitSimilaritySettings { weights: Record<SplitFeature, number>; scales: Record<SplitFeature, number>; bandwidth: number }
-export function similarityPrior(places: SplitEvidencePlace[], x: Record<SplitFeature, number>, s: SplitSimilaritySettings, exclude?: string): { meanPer1000: number; medianPer1000: number; mu: number; sigma: number; shares: Map<string, number> } {
+export type SplitFeature = "log_value_ratio" | "log_density" | "log_land_price";
+export interface SplitEvidencePlace { name: string; y: number; E: number; log_value_ratio: number; log_density: number; log_land_price?: number; shrunk_rate_per_lot_year: number }
+export interface SplitSimilaritySettings { weights: Partial<Record<SplitFeature, number>>; scales: Partial<Record<SplitFeature, number>>; bandwidth: number }
+export function similarityPrior(places: SplitEvidencePlace[], x: Partial<Record<SplitFeature, number>>, s: SplitSimilaritySettings, exclude?: string): { meanPer1000: number; medianPer1000: number; mu: number; sigma: number; shares: Map<string, number> } {
   const ws = new Map<string, number>();
   for (const p of places) {
     if (p.name === exclude) continue;
     let d2 = 0;
-    for (const f of Object.keys(s.weights) as SplitFeature[]) d2 += s.weights[f] * ((x[f] - p[f]) / s.scales[f]) ** 2;
+    for (const f of Object.keys(s.weights) as SplitFeature[]) {
+      const xv = x[f], pv = p[f], sc = s.scales[f], w = s.weights[f]!;
+      if (w === 0) continue;
+      if (xv === undefined || pv === undefined || !(sc! > 0)) throw new Error(`similarityPrior: feature ${f} missing`);
+      d2 += w * ((xv - pv) / sc!) ** 2;
+    }
     ws.set(p.name, 1 / (1 + d2 / s.bandwidth ** 2));
   }
   const den = [...ws.values()].reduce((a, b) => a + b, 0);

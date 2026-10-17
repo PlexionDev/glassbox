@@ -498,6 +498,13 @@
       "note": "Per-place shrunk rates, similarity weights only; T5 unchanged at 98 (53-165); still a tuning case, calibrated E-099.",
       "result_file": "validation/experiments/e103/result.json",
       "sb9_gate": "leave-one-out no-overshoot PASS (p10 12.0, p50 73.1 vs 100)"
+     },
+     "e104": {
+      "experiment": "E-104",
+      "decision": "D-141",
+      "note": "FHFA land price added to the similarity; T5 unchanged at 98 (53-165); still a tuning case, calibrated E-099.",
+      "result_file": "validation/experiments/e104/result.json",
+      "sb9_gate": "leave-one-out no-overshoot PASS (p10 11.9, p50 78.6 vs 100)"
      }
     }
    },
