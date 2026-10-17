@@ -349,7 +349,7 @@ def compare(a: dict, b: dict) -> dict:
         "note": (
             "Topic values are what each bill's clauses say (read from the quoted text). Model mapping per topic: "
             "set = a --set pin; flag = a scenario input (--exclude-places; --approval-clock pa_sb1346 for SB 1346's "
-            "14-day ADU deemed approval, run as a proposal with its own increment, E-080); default / structural = the model already "
+            "14-day ADU deemed approval over every ADU its clause covers, run as a proposal with its own increment, E-080, E-083); default / structural = the model already "
             "matches; not_modeled = no model input. The difference that matters most for homes is reach: HB 2186 "
             "amends Title 53, whose 'Municipality' includes every city, so it reaches Philadelphia and Pittsburgh; "
             "SB 1346 amends the Municipalities Planning Code, whose 'Municipality' (section 107) covers cities of "
