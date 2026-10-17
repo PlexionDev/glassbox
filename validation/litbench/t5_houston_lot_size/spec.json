@@ -49,5 +49,17 @@
   "ratio": "Glassbox median (gross) / sealed count",
   "reported_with": "Glassbox 80% range beside the paper's interval; no re-tuning on the result until every benchmark is scored (LITERATURE-BENCHMARKS Part 2.6)"
  },
- "exposure": "High: the paper's title (citation) characterises its subject; D-098 already scored Houston on Census 1-unit permits, a City planning page on inner-Loop permits was read for that case, and LITERATURE-BENCHMARKS S7 describes the reform's general effect."
+ "exposure": "High: the paper's title (citation) characterises its subject; D-098 already scored Houston on Census 1-unit permits, a City planning page on inner-Loop permits was read for that case, and LITERATURE-BENCHMARKS S7 describes the reform's general effect.",
+ "pre_unseal_notes": {
+  "decided": "Paul, 2026-10-17 (D-115 amendment, pre-unsealing); committed and pushed before any sealed file was opened",
+  "spec_hash_note": "forecast.json's spec_sha256 refers to this spec as it was before this field was added (commit 55a3073 and earlier); this field changes the file's hash and nothing else",
+  "all_tests": [
+   "Every result is labelled 'literature benchmark; designers knew the published conclusion'.",
+   "T3 and T5 are also tuning cases.",
+   "No re-tuning on any benchmark until all of them are scored."
+  ],
+  "this_test": [
+   "Tuning case (D-098): every result is also labelled 'tuning'."
+  ]
+ }
 }
