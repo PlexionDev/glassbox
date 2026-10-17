@@ -304,3 +304,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-17 | Claude Code / Claude Opus 5.5 | Litbench T2 (D-115): forecast.json for the Chicago 2013 TOD benchmark, written before unsealing | Run from committed code 0267c43; no sealed file read |
 | 2026-10-17 | Claude Code / Claude Opus 5.5 | Litbench T2 (D-115): OpenTimestamps proof of forecast.json (pending Bitcoin confirmation) | Proof digest checked against the file |
 | 2026-10-17 | Claude Code / Claude Opus 5.5 | Litbench T9 (D-115): driver for the 93-metro demand-shock response (production runs per state, sealed county-years dropped at load, CT planning-region overlap) | Model code unchanged |
+| 2026-10-17 | Claude Code / Claude Opus 5.5 | Litbench t9 (D-115): R_m table for the 93-metro demand-shock response (glassbox_forecast.json is the same file, as the spec names it), written before unsealing | Run from committed code; no sealed file read |
