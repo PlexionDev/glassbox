@@ -1,0 +1,694 @@
+{
+ "test_id": "t9_saiz_elasticities",
+ "decision": "D-112 (spec), D-115 (forecast, pre-unsealing amendment, score)",
+ "label": "literature benchmark; designers knew the published conclusion",
+ "test_label": "uninformative by construction",
+ "test_label_reason": "Glassbox's implied responsiveness is nearly uniform across the 93 metros (R_m 0.046-0.055, coefficient of variation 0.026, against 0.53 for Saiz's elasticities), so a rank comparison cannot test structure (D-115 reading note 1)",
+ "tuning_case": false,
+ "forecast": {
+  "file": "validation/litbench/t9_saiz_elasticities/forecast.json (= glassbox_forecast.json)",
+  "commit": "01d8bdd51b488b89805758e0a61bf8327bf3a95b",
+  "tag": "litbench/t9",
+  "sha256": "05a41a54ac89e0e4492ccbcc3c354876f08f4cf9602d5611c696f11f3dde83e0",
+  "ots": {
+   "proof": "forecast.json.ots",
+   "bitcoin_block_height": 971892,
+   "upgraded_in_commit": "55a307346b602d7d454847e22d0bb41936b7cb88",
+   "checked_with": "ots info (opentimestamps-client 0.7.2)"
+  }
+ },
+ "pre_unseal_amendment": {
+  "commit": "0a35360c56302f6e91e1cad5bb8bd463979b4149",
+  "pushed": "2026-10-17T15:02:00-04:00 (origin confirmed by ls-remote 15:02:02-04:00)"
+ },
+ "sealed": {
+  "sha256": "b8f05d4ddd65f30cb771695e4bf862fed5c31152064451ac6af0278e92de5901",
+  "hash_check": "match",
+  "sealed_at": "2026-10-17T16:31:52+00:00"
+ },
+ "paper_estimate": {
+  "source": "Saiz (2010), Table VI supply elasticities (metros over 500,000), 93 of 95 metros (Raleigh and Grand Rapids excluded)",
+  "interval": "none (point estimates only)",
+  "range": [
+   0.6,
+   5.45
+  ]
+ },
+ "scoring_rule": "spec.json scoring (D-112): Spearman rank correlation between R_m and Saiz's elasticity across 93 metros, 90% bootstrap interval (10,000 resamples of metros, seed 112); CONSISTENT if above zero and the interval excludes zero, FLAG otherwise",
+ "method": "ranks with average ties; Spearman = Pearson correlation of ranks; bootstrap: numpy default_rng(112), 10,000 resamples of the 93 metros with replacement, 5th and 95th percentiles; all 93 metro names matched exactly",
+ "result": {
+  "spearman": 0.117,
+  "ci90_bootstrap": [
+   -0.053,
+   0.279
+  ],
+  "pearson_reported_only": 0.108,
+  "rule_outcome": "FLAG (the 90% interval includes zero)",
+  "verdict": "FLAG under the spec's rule, read as uninformative by construction: the weak positive rank correlation (0.12) neither supports nor contradicts Glassbox's structure, because Glassbox's metro responses barely differ",
+  "direction": "not applicable (rank test)",
+  "inside_ci": "not applicable",
+  "ratio": "not applicable",
+  "largest_rank_differences": [
+   {
+    "metro": "Ventura, CA",
+    "glassbox_rank": 5.0,
+    "saiz_rank": 86.5,
+    "R": 0.052758,
+    "saiz_elasticity": 0.75
+   },
+   {
+    "metro": "San Francisco, CA",
+    "glassbox_rank": 10.0,
+    "saiz_rank": 90.0,
+    "R": 0.052492,
+    "saiz_elasticity": 0.66
+   },
+   {
+    "metro": "Charlotte–Gastonia–Rock Hill, NC–SC",
+    "glassbox_rank": 86.0,
+    "saiz_rank": 11.0,
+    "R": 0.049318,
+    "saiz_elasticity": 3.09
+   },
+   {
+    "metro": "Indianapolis, IN",
+    "glassbox_rank": 76.0,
+    "saiz_rank": 3.0,
+    "R": 0.049935,
+    "saiz_elasticity": 4.0
+   },
+   {
+    "metro": "Dayton–Springfield, OH",
+    "glassbox_rank": 72.0,
+    "saiz_rank": 4.0,
+    "R": 0.050197,
+    "saiz_elasticity": 3.71
+   },
+   {
+    "metro": "Greensboro–Winston–Salem–High Point, NC",
+    "glassbox_rank": 75.0,
+    "saiz_rank": 10.0,
+    "R": 0.04997,
+    "saiz_elasticity": 3.1
+   },
+   {
+    "metro": "Cleveland–Lorain–Elyria, OH",
+    "glassbox_rank": 9.0,
+    "saiz_rank": 73.0,
+    "R": 0.052513,
+    "saiz_elasticity": 1.02
+   },
+   {
+    "metro": "Fort Lauderdale, FL",
+    "glassbox_rank": 33.0,
+    "saiz_rank": 91.0,
+    "R": 0.051508,
+    "saiz_elasticity": 0.65
+   },
+   {
+    "metro": "Akron, OH",
+    "glassbox_rank": 79.0,
+    "saiz_rank": 21.0,
+    "R": 0.049843,
+    "saiz_elasticity": 2.59
+   },
+   {
+    "metro": "Tucson, AZ",
+    "glassbox_rank": 1.0,
+    "saiz_rank": 58.5,
+    "R": 0.054769,
+    "saiz_elasticity": 1.42
+   }
+  ],
+  "rank_convention": "rank 1 = most responsive (highest R_m or highest elasticity); ties averaged"
+ },
+ "paired_table": [
+  {
+   "metro": "Akron, OH",
+   "R": 0.049843,
+   "saiz_elasticity": 2.59,
+   "saiz_table_vi_rank": 75
+  },
+  {
+   "metro": "Albany–Schenectady–Troy, NY",
+   "R": 0.051567,
+   "saiz_elasticity": 1.7,
+   "saiz_table_vi_rank": 50
+  },
+  {
+   "metro": "Albuquerque, NM",
+   "R": 0.050304,
+   "saiz_elasticity": 2.11,
+   "saiz_table_vi_rank": 61
+  },
+  {
+   "metro": "Allentown–Bethlehem–Easton, PA",
+   "R": 0.050282,
+   "saiz_elasticity": 1.86,
+   "saiz_table_vi_rank": 56
+  },
+  {
+   "metro": "Ann Arbor, MI",
+   "R": 0.051956,
+   "saiz_elasticity": 2.29,
+   "saiz_table_vi_rank": 67
+  },
+  {
+   "metro": "Atlanta, GA",
+   "R": 0.052051,
+   "saiz_elasticity": 2.55,
+   "saiz_table_vi_rank": 74
+  },
+  {
+   "metro": "Austin–San Marcos, TX",
+   "R": 0.052743,
+   "saiz_elasticity": 3.0,
+   "saiz_table_vi_rank": 84
+  },
+  {
+   "metro": "Bakersfield, CA",
+   "R": 0.051473,
+   "saiz_elasticity": 1.64,
+   "saiz_table_vi_rank": 47
+  },
+  {
+   "metro": "Baltimore, MD",
+   "R": 0.051642,
+   "saiz_elasticity": 1.23,
+   "saiz_table_vi_rank": 31
+  },
+  {
+   "metro": "Baton Rouge, LA",
+   "R": 0.050414,
+   "saiz_elasticity": 1.74,
+   "saiz_table_vi_rank": 52
+  },
+  {
+   "metro": "Birmingham, AL",
+   "R": 0.050619,
+   "saiz_elasticity": 2.14,
+   "saiz_table_vi_rank": 62
+  },
+  {
+   "metro": "Boston–Worcester–Lawrence–Lowell–Brockton, MA–NH",
+   "R": 0.050469,
+   "saiz_elasticity": 0.86,
+   "saiz_table_vi_rank": 15
+  },
+  {
+   "metro": "Buffalo–Niagara Falls, NY",
+   "R": 0.052546,
+   "saiz_elasticity": 1.83,
+   "saiz_table_vi_rank": 54
+  },
+  {
+   "metro": "Charleston–North Charleston, SC",
+   "R": 0.051629,
+   "saiz_elasticity": 1.2,
+   "saiz_table_vi_rank": 28
+  },
+  {
+   "metro": "Charlotte–Gastonia–Rock Hill, NC–SC",
+   "R": 0.049318,
+   "saiz_elasticity": 3.09,
+   "saiz_table_vi_rank": 85
+  },
+  {
+   "metro": "Chicago, IL",
+   "R": 0.050872,
+   "saiz_elasticity": 0.81,
+   "saiz_table_vi_rank": 12
+  },
+  {
+   "metro": "Cincinnati, OH–KY–IN",
+   "R": 0.051914,
+   "saiz_elasticity": 2.46,
+   "saiz_table_vi_rank": 73
+  },
+  {
+   "metro": "Cleveland–Lorain–Elyria, OH",
+   "R": 0.052513,
+   "saiz_elasticity": 1.02,
+   "saiz_table_vi_rank": 21
+  },
+  {
+   "metro": "Colorado Springs, CO",
+   "R": 0.051253,
+   "saiz_elasticity": 1.67,
+   "saiz_table_vi_rank": 49
+  },
+  {
+   "metro": "Columbia, SC",
+   "R": 0.051618,
+   "saiz_elasticity": 2.64,
+   "saiz_table_vi_rank": 78
+  },
+  {
+   "metro": "Columbus, OH",
+   "R": 0.050308,
+   "saiz_elasticity": 2.71,
+   "saiz_table_vi_rank": 79
+  },
+  {
+   "metro": "Dallas, TX",
+   "R": 0.050411,
+   "saiz_elasticity": 2.18,
+   "saiz_table_vi_rank": 63
+  },
+  {
+   "metro": "Dayton–Springfield, OH",
+   "R": 0.050197,
+   "saiz_elasticity": 3.71,
+   "saiz_table_vi_rank": 92
+  },
+  {
+   "metro": "Denver, CO",
+   "R": 0.05186,
+   "saiz_elasticity": 1.53,
+   "saiz_table_vi_rank": 41
+  },
+  {
+   "metro": "Detroit, MI",
+   "R": 0.049817,
+   "saiz_elasticity": 1.24,
+   "saiz_table_vi_rank": 32
+  },
+  {
+   "metro": "El Paso, TX",
+   "R": 0.053517,
+   "saiz_elasticity": 2.35,
+   "saiz_table_vi_rank": 70
+  },
+  {
+   "metro": "Fort Lauderdale, FL",
+   "R": 0.051508,
+   "saiz_elasticity": 0.65,
+   "saiz_table_vi_rank": 3
+  },
+  {
+   "metro": "Fort Wayne, IN",
+   "R": 0.051234,
+   "saiz_elasticity": 5.36,
+   "saiz_table_vi_rank": 94
+  },
+  {
+   "metro": "Fort Worth–Arlington, TX",
+   "R": 0.050956,
+   "saiz_elasticity": 2.8,
+   "saiz_table_vi_rank": 82
+  },
+  {
+   "metro": "Fresno, CA",
+   "R": 0.047794,
+   "saiz_elasticity": 1.84,
+   "saiz_table_vi_rank": 55
+  },
+  {
+   "metro": "Gary, IN",
+   "R": 0.051324,
+   "saiz_elasticity": 1.74,
+   "saiz_table_vi_rank": 51
+  },
+  {
+   "metro": "Greensboro–Winston–Salem–High Point, NC",
+   "R": 0.04997,
+   "saiz_elasticity": 3.1,
+   "saiz_table_vi_rank": 86
+  },
+  {
+   "metro": "Greenville–Spartanburg–Anderson, SC",
+   "R": 0.052312,
+   "saiz_elasticity": 2.71,
+   "saiz_table_vi_rank": 80
+  },
+  {
+   "metro": "Harrisburg–Lebanon–Carlisle, PA",
+   "R": 0.051788,
+   "saiz_elasticity": 1.63,
+   "saiz_table_vi_rank": 46
+  },
+  {
+   "metro": "Hartford, CT",
+   "R": 0.053661,
+   "saiz_elasticity": 1.5,
+   "saiz_table_vi_rank": 39
+  },
+  {
+   "metro": "Houston, TX",
+   "R": 0.051459,
+   "saiz_elasticity": 2.3,
+   "saiz_table_vi_rank": 68
+  },
+  {
+   "metro": "Indianapolis, IN",
+   "R": 0.049935,
+   "saiz_elasticity": 4.0,
+   "saiz_table_vi_rank": 93
+  },
+  {
+   "metro": "Jacksonville, FL",
+   "R": 0.049985,
+   "saiz_elasticity": 1.06,
+   "saiz_table_vi_rank": 23
+  },
+  {
+   "metro": "Jersey City, NJ",
+   "R": 0.048497,
+   "saiz_elasticity": 1.44,
+   "saiz_table_vi_rank": 37
+  },
+  {
+   "metro": "Kansas City, MO–KS",
+   "R": 0.051212,
+   "saiz_elasticity": 3.19,
+   "saiz_table_vi_rank": 87
+  },
+  {
+   "metro": "Knoxville, TN",
+   "R": 0.049905,
+   "saiz_elasticity": 1.42,
+   "saiz_table_vi_rank": 36
+  },
+  {
+   "metro": "Las Vegas, NV–AZ",
+   "R": 0.052544,
+   "saiz_elasticity": 1.39,
+   "saiz_table_vi_rank": 33
+  },
+  {
+   "metro": "Little Rock–North Little Rock, AR",
+   "R": 0.052068,
+   "saiz_elasticity": 2.79,
+   "saiz_table_vi_rank": 81
+  },
+  {
+   "metro": "Los Angeles–Long Beach, CA",
+   "R": 0.04638,
+   "saiz_elasticity": 0.63,
+   "saiz_table_vi_rank": 2
+  },
+  {
+   "metro": "Louisville, KY–IN",
+   "R": 0.049625,
+   "saiz_elasticity": 2.34,
+   "saiz_table_vi_rank": 69
+  },
+  {
+   "metro": "McAllen–Edinburg–Mission, TX",
+   "R": 0.051489,
+   "saiz_elasticity": 3.68,
+   "saiz_table_vi_rank": 91
+  },
+  {
+   "metro": "Memphis, TN–AR–MS",
+   "R": 0.051404,
+   "saiz_elasticity": 1.76,
+   "saiz_table_vi_rank": 53
+  },
+  {
+   "metro": "Miami, FL",
+   "R": 0.05088,
+   "saiz_elasticity": 0.6,
+   "saiz_table_vi_rank": 1
+  },
+  {
+   "metro": "Milwaukee–Waukesha, WI",
+   "R": 0.050871,
+   "saiz_elasticity": 1.03,
+   "saiz_table_vi_rank": 22
+  },
+  {
+   "metro": "Minneapolis–St. Paul, MN–WI",
+   "R": 0.050624,
+   "saiz_elasticity": 1.45,
+   "saiz_table_vi_rank": 38
+  },
+  {
+   "metro": "Mobile, AL",
+   "R": 0.048747,
+   "saiz_elasticity": 2.04,
+   "saiz_table_vi_rank": 58
+  },
+  {
+   "metro": "Nashville, TN",
+   "R": 0.051006,
+   "saiz_elasticity": 2.24,
+   "saiz_table_vi_rank": 66
+  },
+  {
+   "metro": "New Haven–Bridgeport–Stamford–Danbury–Waterbury, CT",
+   "R": 0.051705,
+   "saiz_elasticity": 0.98,
+   "saiz_table_vi_rank": 19
+  },
+  {
+   "metro": "New Orleans, LA",
+   "R": 0.050471,
+   "saiz_elasticity": 0.81,
+   "saiz_table_vi_rank": 11
+  },
+  {
+   "metro": "New York, NY",
+   "R": 0.048307,
+   "saiz_elasticity": 0.76,
+   "saiz_table_vi_rank": 9
+  },
+  {
+   "metro": "Newark, NJ",
+   "R": 0.050326,
+   "saiz_elasticity": 1.16,
+   "saiz_table_vi_rank": 27
+  },
+  {
+   "metro": "Norfolk–Virginia Beach–Newport News, VA–NC",
+   "R": 0.051098,
+   "saiz_elasticity": 0.82,
+   "saiz_table_vi_rank": 13
+  },
+  {
+   "metro": "Oakland, CA",
+   "R": 0.049858,
+   "saiz_elasticity": 0.7,
+   "saiz_table_vi_rank": 6
+  },
+  {
+   "metro": "Oklahoma City, OK",
+   "R": 0.052155,
+   "saiz_elasticity": 3.29,
+   "saiz_table_vi_rank": 88
+  },
+  {
+   "metro": "Omaha, NE–IA",
+   "R": 0.051472,
+   "saiz_elasticity": 3.47,
+   "saiz_table_vi_rank": 90
+  },
+  {
+   "metro": "Orlando, FL",
+   "R": 0.050297,
+   "saiz_elasticity": 1.12,
+   "saiz_table_vi_rank": 25
+  },
+  {
+   "metro": "Philadelphia, PA–NJ",
+   "R": 0.049187,
+   "saiz_elasticity": 1.65,
+   "saiz_table_vi_rank": 48
+  },
+  {
+   "metro": "Phoenix–Mesa, AZ",
+   "R": 0.051621,
+   "saiz_elasticity": 1.61,
+   "saiz_table_vi_rank": 44
+  },
+  {
+   "metro": "Pittsburgh, PA",
+   "R": 0.047914,
+   "saiz_elasticity": 1.2,
+   "saiz_table_vi_rank": 29
+  },
+  {
+   "metro": "Portland–Vancouver, OR–WA",
+   "R": 0.050827,
+   "saiz_elasticity": 1.07,
+   "saiz_table_vi_rank": 24
+  },
+  {
+   "metro": "Providence–Warwick–Pawtucket, RI",
+   "R": 0.051922,
+   "saiz_elasticity": 1.61,
+   "saiz_table_vi_rank": 42
+  },
+  {
+   "metro": "Richmond–Petersburg, VA",
+   "R": 0.051416,
+   "saiz_elasticity": 2.6,
+   "saiz_table_vi_rank": 76
+  },
+  {
+   "metro": "Riverside–San Bernardino, CA",
+   "R": 0.050251,
+   "saiz_elasticity": 0.94,
+   "saiz_table_vi_rank": 18
+  },
+  {
+   "metro": "Rochester, NY",
+   "R": 0.050329,
+   "saiz_elasticity": 1.4,
+   "saiz_table_vi_rank": 34
+  },
+  {
+   "metro": "Salt Lake City–Ogden, UT",
+   "R": 0.050309,
+   "saiz_elasticity": 0.75,
+   "saiz_table_vi_rank": 7
+  },
+  {
+   "metro": "San Antonio, TX",
+   "R": 0.052192,
+   "saiz_elasticity": 2.98,
+   "saiz_table_vi_rank": 83
+  },
+  {
+   "metro": "San Diego, CA",
+   "R": 0.051403,
+   "saiz_elasticity": 0.67,
+   "saiz_table_vi_rank": 5
+  },
+  {
+   "metro": "San Francisco, CA",
+   "R": 0.052492,
+   "saiz_elasticity": 0.66,
+   "saiz_table_vi_rank": 4
+  },
+  {
+   "metro": "San Jose, CA",
+   "R": 0.049595,
+   "saiz_elasticity": 0.76,
+   "saiz_table_vi_rank": 10
+  },
+  {
+   "metro": "Sarasota–Bradenton, FL",
+   "R": 0.050134,
+   "saiz_elasticity": 0.92,
+   "saiz_table_vi_rank": 17
+  },
+  {
+   "metro": "Scranton–Wilkes-Barre–Hazleton, PA",
+   "R": 0.052938,
+   "saiz_elasticity": 1.62,
+   "saiz_table_vi_rank": 45
+  },
+  {
+   "metro": "Seattle–Bellevue–Everett, WA",
+   "R": 0.049706,
+   "saiz_elasticity": 0.88,
+   "saiz_table_vi_rank": 16
+  },
+  {
+   "metro": "Springfield, MA",
+   "R": 0.051305,
+   "saiz_elasticity": 1.52,
+   "saiz_table_vi_rank": 40
+  },
+  {
+   "metro": "St. Louis, MO–IL",
+   "R": 0.052161,
+   "saiz_elasticity": 2.36,
+   "saiz_table_vi_rank": 71
+  },
+  {
+   "metro": "Stockton–Lodi, CA",
+   "R": 0.052269,
+   "saiz_elasticity": 2.07,
+   "saiz_table_vi_rank": 59
+  },
+  {
+   "metro": "Syracuse, NY",
+   "R": 0.05138,
+   "saiz_elasticity": 2.21,
+   "saiz_table_vi_rank": 64
+  },
+  {
+   "metro": "Tacoma, WA",
+   "R": 0.052365,
+   "saiz_elasticity": 1.21,
+   "saiz_table_vi_rank": 30
+  },
+  {
+   "metro": "Tampa–St. Petersburg–Clearwater, FL",
+   "R": 0.051577,
+   "saiz_elasticity": 1.0,
+   "saiz_table_vi_rank": 20
+  },
+  {
+   "metro": "Toledo, OH",
+   "R": 0.051174,
+   "saiz_elasticity": 2.21,
+   "saiz_table_vi_rank": 65
+  },
+  {
+   "metro": "Tucson, AZ",
+   "R": 0.054769,
+   "saiz_elasticity": 1.42,
+   "saiz_table_vi_rank": 35
+  },
+  {
+   "metro": "Tulsa, OK",
+   "R": 0.051603,
+   "saiz_elasticity": 3.35,
+   "saiz_table_vi_rank": 89
+  },
+  {
+   "metro": "Vallejo–Fairfield–Napa, CA",
+   "R": 0.051793,
+   "saiz_elasticity": 1.14,
+   "saiz_table_vi_rank": 26
+  },
+  {
+   "metro": "Ventura, CA",
+   "R": 0.052758,
+   "saiz_elasticity": 0.75,
+   "saiz_table_vi_rank": 8
+  },
+  {
+   "metro": "Washington, DC–MD–VA–WV",
+   "R": 0.049724,
+   "saiz_elasticity": 1.61,
+   "saiz_table_vi_rank": 43
+  },
+  {
+   "metro": "West Palm Beach–Boca Raton, FL",
+   "R": 0.051247,
+   "saiz_elasticity": 0.83,
+   "saiz_table_vi_rank": 14
+  },
+  {
+   "metro": "Wichita, KS",
+   "R": 0.050749,
+   "saiz_elasticity": 5.45,
+   "saiz_table_vi_rank": 95
+  },
+  {
+   "metro": "Wilmington–Newark, DE–MD",
+   "R": 0.049539,
+   "saiz_elasticity": 1.99,
+   "saiz_table_vi_rank": 57
+  },
+  {
+   "metro": "Youngstown–Warren, OH",
+   "R": 0.050234,
+   "saiz_elasticity": 2.63,
+   "saiz_table_vi_rank": 77
+  }
+ ],
+ "method_mismatches": [
+  "Concept: Saiz estimates a long-run price elasticity of the housing stock (1970-2000, IV); Glassbox has no price module, so R_m is a permit-quantity response to a one-point job and labour-force growth shock over five years.",
+  "Mechanism: in the pinned model the shock reaches the baseline through one job-growth multiplier shared by every county in a draw, so R_m differences come from how county medians aggregate, not from metro-specific supply constraints.",
+  "Time: Saiz 1970-2000; Glassbox today's production model and data.",
+  "Geography: 1999 metro definitions mapped to today's counties (Connecticut via planning regions; Las Vegas covers 97.6% of 2020 homes)."
+ ],
+ "later_alternative": "a non-circular check: compare against an outcome Glassbox does not take as an input, such as observed permit growth after price shocks by metro",
+ "re_tuning": "none; no re-tuning on any benchmark until all are scored (LITERATURE-BENCHMARKS Part 2.6)",
+ "scored_at": "2026-10-17"
+}

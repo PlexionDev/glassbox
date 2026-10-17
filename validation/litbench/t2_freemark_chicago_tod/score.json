@@ -1,0 +1,118 @@
+{
+ "test_id": "t2_freemark_chicago_tod",
+ "decision": "D-112 (spec), D-115 (forecast, pre-unsealing amendment, score)",
+ "label": "literature benchmark; designers knew the published conclusion",
+ "test_label": "the transit-upzoning scenario's first test",
+ "tuning_case": false,
+ "forecast": {
+  "file": "validation/litbench/t2_freemark_chicago_tod/forecast.json",
+  "commit": "b5831cae5664641e31ab65df25106eca51dbade0",
+  "tag": "litbench/t2",
+  "sha256": "883781f743da0fa50228bad01ac0e05bd5553d18333e3f33e5a9feae2f2dda59",
+  "ots": {
+   "proof": "forecast.json.ots",
+   "bitcoin_block_height": 971889,
+   "upgraded_in_commit": "55a307346b602d7d454847e22d0bb41936b7cb88",
+   "checked_with": "ots info (opentimestamps-client 0.7.2)"
+  }
+ },
+ "pre_unseal_amendment": {
+  "commit": "0a35360c56302f6e91e1cad5bb8bd463979b4149",
+  "pushed": "2026-10-17T15:02:00-04:00 (origin confirmed by ls-remote 15:02:02-04:00)"
+ },
+ "sealed": {
+  "sha256": "1356533dcd4b2f1e40a14acfb98408da75915ef1786c299e6e233ee544617fd1",
+  "hash_check": "match (computed 2026-10-17 after the pre-unsealing amendment was pushed)",
+  "sealed_at": "2026-10-17T16:31:52+00:00"
+ },
+ "paper_estimate": {
+  "source": "Freemark (2020), Table 5, model 2 (the sealed estimates.primary)",
+  "what": "difference in differences, 2013-affected vs 2015-affected parcels, density and parking classes combined; new dwelling units permitted per treatment area x planning district x quarter",
+  "estimate": 0.329,
+  "se": 6.803,
+  "ci95": [
+   -13.005,
+   13.663
+  ],
+  "significance": "not significant at 10%",
+  "ci_note": "95% interval = estimate +/- 1.96 robust SE (computed by the literature agent)"
+ },
+ "glassbox": {
+  "unit": "new dwelling units per planning district per quarter, plain level (Q = 8.137 quarters, 743 days)",
+  "primary_div16": {
+   "p10": 0.0154,
+   "p50": 0.1022,
+   "p90": 0.2458
+  },
+  "sensitivity_div32": {
+   "p10": 0.0077,
+   "p50": 0.0511,
+   "p90": 0.1229
+  },
+  "cumulative_units": {
+   "p10": 2.0,
+   "p50": 13.3,
+   "p90": 32.0
+  }
+ },
+ "scoring_rule": "spec.json scoring (D-112): the paper's 95% interval contains zero, so its central estimate is scored as 'no detectable effect'; Glassbox matches if its own 80% range contains zero or its median is inside the paper's 95% interval; ratio not computed when the paper's interval contains zero",
+ "result": {
+  "primary_div16": {
+   "direction": "matches 'no detectable effect' (median 0.1022 inside the paper's 95% interval; Glassbox's 80% range 0.0154-0.2458 does not contain zero)",
+   "median_inside_paper_ci95": true,
+   "glassbox_80pct_range_inside_paper_ci95": true,
+   "ratio": "not applicable (paper's interval contains zero)",
+   "ratio_informational_only": 0.31
+  },
+  "sensitivity_div32": {
+   "direction": "matches 'no detectable effect' (median 0.0511 inside the paper's 95% interval)",
+   "median_inside_paper_ci95": true,
+   "glassbox_80pct_range_inside_paper_ci95": true,
+   "ratio": "not applicable",
+   "ratio_informational_only": 0.16
+  },
+  "secondary_by_class": {
+   "note": "reported only; the spec's comparator is the primary. Per district-quarter = class units / 16 / Q",
+   "density": {
+    "paper_model_3": {
+     "estimate": -0.923,
+     "ci95": [
+      -2.528,
+      0.682
+     ]
+    },
+    "glassbox_median": 0.0108,
+    "inside": true
+   },
+   "parking": {
+    "paper_model_4": {
+     "estimate": 1.252,
+     "ci95": [
+      -11.972,
+      14.476
+     ]
+    },
+    "glassbox_median": 0.0914,
+    "inside": true
+   }
+  },
+  "alternative_alignments_from_d115_note_2": {
+   "ramp_from_passage_18_2_units_div16": 0.1398,
+   "ramp_year1_2013_about_54_units_div16": 0.415,
+   "inside_paper_ci95": true
+  },
+  "verdict": "consistent with the paper's null (the median and the whole 80% range sit inside the paper's 95% interval)",
+  "power_caveat": "weak test: the paper's 95% interval (about +/-13.3 units per district-quarter) is about 130 times Glassbox's median, so almost any small effect passes; it cannot tell Glassbox's small positive increment from zero. Glassbox's 80% range excludes zero, i.e. Glassbox implies a small positive effect that the paper could not have detected."
+ },
+ "method_mismatches": [
+  "Comparison group: the paper's estimate is relative to 2015-treated parcels (treated later, possibly anticipating); Glassbox's increment is relative to its own no-reform baseline.",
+  "Area: the paper uses B/C/D/M parcels within 600/1,200 ft of station entrances (0.53 + 4.51 sq mi); Glassbox uses tract disks of 600 ft around 127 stations scaled to 5.04 sq mi, with no zoning-district filter, no Pedestrian Streets, and dense tracts at zero increment.",
+  "Measure: the paper counts City of Chicago permit units parsed from notes; Glassbox is a Census BPS-calibrated county model (Cook County, permits).",
+  "Window: the paper's post period is 2013-09-11 to 2015-09-24; Glassbox's increment is zero in 2013-2014 (ramp) and falls in 2015 (pro rata to 09-24), averaged over 8.137 quarters.",
+  "Period unit: the paper's equation says year but its observation counts only fit quarters (literature agent's check); quarterly used, as pre-committed.",
+  "Cells: whether model 2 keeps density and parking land as separate cells per district is not stated; hence /16 primary and /32 sensitivity."
+ ],
+ "q_discrepancy_logged": "the spec states Q = 8.46, which matches no date or count in the paper or spec; 8.137 kept (D-115 amendment). At 8.46 the median would be 0.0983, also inside.",
+ "re_tuning": "none; no re-tuning on any benchmark until all are scored (LITERATURE-BENCHMARKS Part 2.6)",
+ "scored_at": "2026-10-17"
+}

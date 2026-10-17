@@ -1,0 +1,76 @@
+{
+ "test_id": "t5_houston_lot_size",
+ "decision": "D-112 (spec), D-115 (forecast, pre-unsealing amendment, score)",
+ "label": "literature benchmark; designers knew the published conclusion",
+ "tuning_label": "tuning",
+ "tuning_case": true,
+ "tuning_note": "Houston 2013 is a Stage C tuning case (D-098, E-071)",
+ "forecast": {
+  "file": "validation/litbench/t5_houston_lot_size/forecast.json",
+  "commit": "fc7e019936f05bb2ec0b205d4cef6be8c0ce09ec",
+  "tag": "litbench/t5",
+  "sha256": "c347824c4620fbd36bac8c1a3cba91d5c09e5ed728515350535c3218bce28387",
+  "ots": {
+   "proof": "forecast.json.ots",
+   "bitcoin_block_height": 971892,
+   "upgraded_in_commit": "55a307346b602d7d454847e22d0bb41936b7cb88",
+   "checked_with": "ots info (opentimestamps-client 0.7.2)"
+  }
+ },
+ "pre_unseal_amendment": {
+  "commit": "0a35360c56302f6e91e1cad5bb8bd463979b4149",
+  "pushed": "2026-10-17T15:02:00-04:00 (origin confirmed by ls-remote 15:02:02-04:00)"
+ },
+ "sealed": {
+  "sha256": "71946121a4bfe4feacb6a94b01a095b690467152d0aa14ae43625c4d67d7718f",
+  "hash_check": "match",
+  "sealed_at": "2026-10-17T16:31:52+00:00"
+ },
+ "paper_estimate": {
+  "source": "Wegmann, Baqai and Conrad (2023), Cityscape 25(2): counts p.183, share p.184",
+  "sf2th_units_built_2007_2020": 5359,
+  "share_beyond_inner_loop_pct": 3.4,
+  "derived_units_beyond_inner_loop_2007_2020": 182.2,
+  "interval": "none reported (authors note an undercount: subdivisions before 2005 missed)",
+  "unit": "completed townhouse units (HCAD year built) on new lots under 5,000 sq ft from subdivided formerly residential parcels"
+ },
+ "glassbox": {
+  "quantity": "gross small-lot homes on split lots, City of Houston outside Loop 610, permitted 2014-2020",
+  "primary_gross": {
+   "p10": 1087,
+   "p50": 2905,
+   "p90": 6620
+  },
+  "gross_net_of_substitution": {
+   "p10": 843,
+   "p50": 2262,
+   "p90": 5169
+  },
+  "net_of_demolitions_and_substitution": {
+   "p10": 512,
+   "p50": 1399,
+   "p90": 3239
+  }
+ },
+ "scoring_rule": "spec.json scoring (D-112): direction not applicable (level, not effect); the paper reports no interval, so: is the sealed count inside Glassbox's 80% range?; ratio = Glassbox median (gross) / sealed count",
+ "result": {
+  "direction": "not applicable (the paper reports a level)",
+  "paper_count_inside_glassbox_80pct": false,
+  "paper_count_vs_glassbox_p10": "182.2 is below Glassbox's p10 (1087), by a factor of 6.0",
+  "ratio_gross": 15.94,
+  "ratio_net_of_substitution_reported_only": 12.41,
+  "ratio_net_of_demolitions_and_substitution_reported_only": 7.68,
+  "verdict": "MISS: Glassbox's lot-split homes outside Loop 610 are about 16 times the paper's count; even its lowest reported variant (net of demolitions and substitution, median 1,399) is about 7.7 times, and every p10 is above the paper's count",
+  "window_direction_of_bias": "the paper's 2007-2020 window contains Glassbox's 2014-2020 window, so for like-for-like years the paper's count would be at most 182; the window mismatch cannot explain the gap (it makes it larger)"
+ },
+ "method_mismatches": [
+  "Measure: the paper counts completed units (HCAD year built); Glassbox counts permits. Units permitted 2019-2020 and completed later are missing from the paper (small against a 16x gap).",
+  "Window: paper 2007-2020 (14 years, including pre-2013 units beyond the Loop under the 1998 rules' limited reach); Glassbox 2014-2020 (7 years, no homes in 2014 under the phase-in).",
+  "Scope: the paper counts only townhouse lots under 5,000 sq ft created by subdividing formerly residential parcels; small-lot homes on vacant or greenfield subdivisions beyond the Loop are outside its count. Glassbox's E-071 path is meant to be the same (split an existing house lot), but its eligible-lot pool and uptake are not restricted to parcels that are redeveloped in practice; whether this explains the gap is not settled.",
+  "Undercount: the authors note that subdivisions before 2005 are missed.",
+  "Geography: Glassbox scales the Harris County increment by Houston's share of single-family detached homes and takes the land outside an approximate Loop 610 polygon (D-098); the paper's split is the HCAD inside/beyond Inner Loop location."
+ ],
+ "reading": "In D-098 the same run sat inside its 80% range on total Census 1-unit permits (2014-2018), so the total was fitted but this mechanism-level count is not: the lot-size increment looks too large for redevelopment beyond the Loop, or the scenario's increment is standing in for small-lot building the paper does not count. Not resolved here; no re-tuning until all benchmarks are scored.",
+ "re_tuning": "none; no re-tuning on any benchmark until all are scored (LITERATURE-BENCHMARKS Part 2.6)",
+ "scored_at": "2026-10-17"
+}
