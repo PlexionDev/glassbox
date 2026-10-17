@@ -64,6 +64,7 @@ import {
   roundHomes,
   type LotSizeCapVariant,
   runApprovalClock,
+  missingOwnStateExclusions,
   clockEffect,
   summarize,
   APPROVAL_CLOCK_VARIANTS,
@@ -254,6 +255,12 @@ if (values["lot-size-cap"] !== undefined && !Object.keys(LOT_SIZE_CAP_VARIANTS).
 if (values["lot-size-cap"] !== undefined && (values.place || values["lot-size"])) throw new Error("--lot-size-cap: county and state results only (not with --place or the case-only --lot-size)");
 if (values["approval-clock"] !== undefined && !Object.keys(APPROVAL_CLOCK_VARIANTS).includes(values["approval-clock"])) throw new Error(`--approval-clock ${values["approval-clock"]}: ${Object.keys(APPROVAL_CLOCK_VARIANTS).join(", ")}`);
 if (values["approval-clock"] !== undefined && (values.place || values["as-of"])) throw new Error("--approval-clock: county and state results only (not with --place or --as-of)");
+// E-083: SB 1346's clause covers Planning Code municipalities only; a Pennsylvania run must carry its exclusions.
+if (values["approval-clock"] !== undefined) {
+  const t = APPROVAL_CLOCK_VARIANTS[values["approval-clock"] as ApprovalClockVariant];
+  const miss = missingOwnStateExclusions(t, stateFips, EXCLUDE.map((e) => `${e.place}:${e.county}`));
+  if (miss.length) throw new Error(`--approval-clock ${values["approval-clock"]} in state ${stateFips}: add --exclude-places ${t.ownStateExclusions!.places.join(",")} (${t.ownStateExclusions!.reason})`);
+}
 if (values["lot-size"] !== undefined && !/^\d{5}$/.test(values["lot-size"])) throw new Error(`--lot-size ${values["lot-size"]}: the 5-digit FIPS of the reference county`);
 if (values["place-structure"] === "1" && values["place-components"] !== "lot_size") throw new Error("--place-structure 1: only --place-components lot_size (with --lot-size)");
 if (values["place-components"] === "lot_size" && (values["place-structure"] !== "1" || !values["lot-size"])) throw new Error("--place-components lot_size: with --place-structure 1 and --lot-size");
@@ -869,7 +876,7 @@ async function main(): Promise<void> {
   const calibrationCreditFor = (D: number) => stressCredit && D === draws
     ? { riskPremium: get(unpinned, "risk_premium_small_builder"), constructionSpread: get(unpinned, "construction_rate_spread") } : undefined;
   const scenarios = (p: Draws, D: number, baseCY: Float64Array[][]) => ({
-    adu: (extra: { countyApproval?: { costFactor: Float64Array; premiumCut: Float64Array } } = {}) => (ensureHazards(p, D, "adu"), runAduBenchmark({ counties: contexts, reference: aduRef, treasury10y: treasuryForProjects, years, draws: D, params: p, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(p), localLaw: localAduLaw(p), calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS, calibrationCredit: calibrationCreditFor(D), priorRate: usePrior ? { urban: get(p, priorIds.urban), "not urban": get(p, priorIds["not urban"]) } : undefined, calibrationShare: detachedShareFor(p), seed, ...(SCORE_WEIGHTS ? { countyWeights: SCORE_WEIGHTS } : {}), ...extra })),
+    adu: (extra: { countyApproval?: { costFactor: Float64Array; premiumCut: Float64Array }; reportCovered?: boolean } = {}) => (ensureHazards(p, D, "adu"), runAduBenchmark({ counties: contexts, reference: aduRef, treasury10y: treasuryForProjects, years, draws: D, params: p, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(p), localLaw: localAduLaw(p), calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS, calibrationCredit: calibrationCreditFor(D), priorRate: usePrior ? { urban: get(p, priorIds.urban), "not urban": get(p, priorIds["not urban"]) } : undefined, calibrationShare: detachedShareFor(p), seed, ...(SCORE_WEIGHTS ? { countyWeights: SCORE_WEIGHTS } : {}), ...extra })),
     middle: () => (ensureHazards(p, D, "middle"), runMissingMiddleBenchmark({ counties: contexts, reference: mmRef, treasury10y: treasuryForProjects, years, draws: D, params: p, minUnits: v(bench, "middle_min_units"), maxUnits: v(bench, "middle_max_units"), rateShift: shift0 / 100, costFactor: costFactorMid, premiumShift, ...(MARKET_PARKING ? { marketParking: true } : {}) })),
     parking: () => (ensureHazards(p, D, "own"), runParkingBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p })),
     tod: (homes = todHomes, market = true) => (ensureHazards(p, D, "midrise"), runTodBenchmark({ counties: contexts, stationAreaHomes: homes, years, draws: D, params: p, anchor: market ? todAnchor : undefined, treasury10y, rateShift: shift0 / 100, costFactor: costFactorMid, premiumShift })),
@@ -1118,10 +1125,21 @@ async function main(): Promise<void> {
       if (t.coverage !== "adu") return { ...runApprovalClock({ counties: contexts, baselineCountyYear: baseline.countyYearDraws!, variant: name, terms: t, years, draws, params: p, treasury10y: treasuryForProjects }), target: "new 1-unit homes" };
       const effect = clockEffect(t, p, treasuryForProjects, draws);
       const sc = scenarios(p, draws, baseline.countyYearDraws!);
-      const without = sc.adu(), withClock = sc.adu({ countyApproval: { costFactor: effect.aduCostRatio.map((x) => 1 / x), premiumCut: effect.premiumCut } });
-      const cy = withClock.countyYearDraws!.map((yd, i) => yd.map((x, h) => Float64Array.from(x, (u, d) => u - without.countyYearDraws![i]![h]![d]!)));
+      // E-083: the covered draws (every ADU on the reached lots, current-law ADUs included) are always computed; the
+      // increment counts them when the clause covers every ADU permit (aduScope "covered"), else the newly allowed only.
+      const without = sc.adu({ reportCovered: true }), withClock = sc.adu({ countyApproval: { costFactor: effect.aduCostRatio.map((x) => 1 / x), premiumCut: effect.premiumCut }, reportCovered: true });
+      const diff = (a: Float64Array[][], b: Float64Array[][]) => a.map((yd, i) => yd.map((x, h) => Float64Array.from(x, (u, d) => u - b[i]![h]![d]!)));
+      const newly = diff(withClock.countyYearDraws!, without.countyYearDraws!);
+      const all = diff(withClock.coveredCountyYearDraws!, without.coveredCountyYearDraws!);
+      const cy = t.aduScope === "covered" ? all : newly;
       const r = summarize(`approval_clock_${name}`, years, contexts, cy, draws, [`${t.label}; register ${t.register.join(", ")}`]);
-      return { ...r, effect, target: "ADU benchmark (detached ADUs, county pro formas)", aduWithout: without.state.total, aduWith: withClock.state.total };
+      const stateTotal = (cyd: Float64Array[][]) => Float64Array.from({ length: draws }, (_, d) => cyd.reduce((s, yd) => s + yd.reduce((u, x) => u + x[d]!, 0), 0));
+      const newlyTotal = stateTotal(newly), allTotal = stateTotal(all);
+      return { ...r, effect, target: t.aduScope === "covered" ? "ADU benchmark, every ADU the clause covers on the reached lots (detached ADUs, county pro formas; current-law ADUs included)" : "ADU benchmark (detached ADUs newly allowed, county pro formas)",
+        aduWithout: without.state.total, aduWith: withClock.state.total,
+        aduCoveredWithout: range(stateTotal(without.coveredCountyYearDraws!)), aduCoveredWith: range(stateTotal(withClock.coveredCountyYearDraws!)),
+        aduSplit: { newly_allowed: range(newlyTotal), already_allowed: range(Float64Array.from(allTotal, (x, d) => x - newlyTotal[d]!)) },
+        alreadyAllowedNonNegative: allTotal.every((x, d) => x - newlyTotal[d]! >= -1e-9) };
     };
     const r = run(terms);
     // E-080 plausibility checks, draw by draw: never negative; a later clock (twice the days) never raises homes; no time
@@ -1137,9 +1155,14 @@ async function main(): Promise<void> {
       no_cut_no_homes: every((d) => Math.abs(zero.stateTotalDraws[d]!) < 1e-9),
       within_ranges: every((d) => e.saved[d]! <= e.excess[d]! + 1e-12 && e.excess[d]! <= e.monthsNow[d]! + 1e-12 && e.premiumCut[d]! <= prem[d]! * rs[d]! + 1e-15
         && e.costRatio[d]! >= 1 && e.aduCostRatio[d]! >= 1 && e.returnRatio[d]! >= 1),
+      // E-083 (ADU variant): the clock never lowers the ADUs a current law already allows, draw by draw.
+      ...("alreadyAllowedNonNegative" in r ? { already_allowed_not_negative: r.alreadyAllowedNonNegative } : {}),
     };
+    const excluded = EXCLUDE.map((x) => `${x.place}:${x.county}`);
     const others = (Object.keys(APPROVAL_CLOCK_VARIANTS) as ApprovalClockVariant[]).filter((x) => x !== variant)
-      .map((x) => ({ variant: x, five_year_total: roundRange(run(APPROVAL_CLOCK_VARIANTS[x], ap, x).state.total) }));
+      .map((x) => missingOwnStateExclusions(APPROVAL_CLOCK_VARIANTS[x], stateFips, excluded).length
+        ? { variant: x, five_year_total: null, note: `not run: in this state the clause needs --exclude-places ${APPROVAL_CLOCK_VARIANTS[x].ownStateExclusions!.places.join(",")}` }
+        : { variant: x, five_year_total: roundRange(run(APPROVAL_CLOCK_VARIANTS[x], ap, x).state.total) });
     return { ...r, variant, checks, others };
   };
   const main = scenarios(params, draws, baseline.countyYearDraws!);
@@ -1690,7 +1713,11 @@ async function main(): Promise<void> {
         months_saved: roundTo2(range(clock.effect.saved)), cost_before_over_after_new_homes: roundTo3(range(clock.effect.costRatio)), cost_before_over_after_adu: roundTo3(range(clock.effect.aduCostRatio)),
         premium_cut_pp: roundTo3(range(clock.effect.premiumCut.map((x) => x * 100))), required_return_before_over_after: roundTo3(range(clock.effect.returnRatio)) },
       ...("upliftDraws" in clock ? { by_county: contexts.map((c, i) => ({ geoid: c.geoid, name: c.name, density_class: c.densityClass, coverage: roundTo2(clock.coverage[i]!), pencil_uplift: roundTo3(clock.uplift[i]!) })) } : {}),
-      ...("aduWith" in clock ? { adu_benchmark_five_year: { without_clock: roundRange(clock.aduWithout), with_clock: roundRange(clock.aduWith) } } : {}),
+      ...("aduWith" in clock ? { adu_benchmark_five_year: { without_clock: roundRange(clock.aduWithout), with_clock: roundRange(clock.aduWith) },
+        adu_covered_five_year: { without_clock: roundRange(clock.aduCoveredWithout), with_clock: roundRange(clock.aduCoveredWith),
+          note: "every ADU on the reached lots: the benchmark's increment plus what the current law alone produces (E-083)" },
+        adu_increment_split: { newly_allowed: roundRange(clock.aduSplit.newly_allowed), already_allowed: roundRange(clock.aduSplit.already_allowed),
+          counted: APPROVAL_CLOCK_VARIANTS[clock.variant].aduScope === "covered" ? "both (E-083)" : "newly_allowed only" } } : {}),
       other_variants: clock.others, plausibility_checks_by_draw: clock.checks,
       checks_note: "consistency checks: true by construction of the formulas (regression guards), not evidence of plausibility",
       what_if: APPROVAL_CLOCK_VARIANTS[clock.variant].proposal
@@ -1844,7 +1871,7 @@ async function main(): Promise<void> {
   }
   if (clock) {
     console.log(`Permit clock (${APPROVAL_CLOCK_VARIANTS[clock.variant].label}; off by default, E-080):`);
-    console.log(`  about ${fmtRange(clock.state.total)} additional ${clock.target === "new 1-unit homes" ? "homes" : "ADUs"} (${pct(clock.state.total)} of baseline); months saved ${clock.effect.saved.length ? range(clock.effect.saved).p50.toFixed(2) : "0"}; other variants: ${clock.others.map((o) => `${o.variant} ${fmt(o.five_year_total.p50)}`).join(", ")}.`);
+    console.log(`  about ${fmtRange(clock.state.total)} additional ${clock.target === "new 1-unit homes" ? "homes" : "ADUs"} (${pct(clock.state.total)} of baseline); months saved ${clock.effect.saved.length ? range(clock.effect.saved).p50.toFixed(2) : "0"}; other variants: ${clock.others.map((o) => `${o.variant} ${o.five_year_total ? fmt(o.five_year_total.p50) : "not run (needs exclusions)"}`).join(", ")}.`);
   }
   console.log(`Fee benchmark (fees cut from $${fmt(feeBefore)} to $${fmt(feeBefore * (1 - cut))} per home):`);
   console.log(`  about ${fmtRange(fees.state.total)} additional homes (${pct(fees.state.total)} of baseline);`);

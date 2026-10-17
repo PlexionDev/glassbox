@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { parse } from "yaml";
 import {
-  APPROVAL_CLOCK_VARIANTS, DAYS_PER_MONTH, approvalCarry, clockEffect, expectedExcess, pencilAfterCostRatio, ramp, runApprovalClock,
+  APPROVAL_CLOCK_VARIANTS, DAYS_PER_MONTH, approvalCarry, clockEffect, expectedExcess, missingOwnStateExclusions, pencilAfterCostRatio, ramp, runApprovalClock,
   type ApprovalClockVariant, type CountyContext, type Draws,
 } from "../../model/index.ts";
 
@@ -127,4 +127,17 @@ test("statute terms: register ids exist with verdict verified or corrected (PA S
   assert.equal(APPROVAL_CLOCK_VARIANTS.az_sb1353.remedy, "third_party_review");
   const file = parse(readFileSync("assumptions/levers/approval_clocks.yaml", "utf8")) as { parameters: { id: string }[] };
   for (const id of ["ac_permit_months_now", "ac_permit_risk_share", "ac_share_under_3000_sqft"]) assert.ok(file.parameters.some((q) => q.id === id));
+});
+
+test("SB 1346 scope (E-083): every ADU permit the clause covers; Planning Code municipalities only in Pennsylvania", () => {
+  const t = APPROVAL_CLOCK_VARIANTS.pa_sb1346;
+  assert.equal(t.aduScope, "covered");
+  // In Pennsylvania the run must leave out Philadelphia and Pittsburgh (the bill overlay's exclusions); elsewhere a what-if.
+  assert.deepEqual(missingOwnStateExclusions(t, "42", []), ["4260000:42101", "4261000:42003"]);
+  assert.deepEqual(missingOwnStateExclusions(t, "42", ["4261000:42003", "4260000:42101"]), []);
+  assert.deepEqual(missingOwnStateExclusions(t, "33", []), []);
+  for (const v of NEW_HOME) assert.deepEqual(missingOwnStateExclusions(APPROVAL_CLOCK_VARIANTS[v], "42", []), []);
+  // The exclusions match the bill definition's jurisdiction clause.
+  const bill = JSON.parse(readFileSync("bills/definitions/sb1346.json", "utf8")) as { overlay: { flags: Record<string, string> } };
+  assert.deepEqual(bill.overlay.flags["exclude-places"]!.split(",").sort(), [...t.ownStateExclusions!.places].sort());
 });
