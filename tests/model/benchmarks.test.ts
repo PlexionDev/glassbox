@@ -386,3 +386,17 @@ test("ADU county weights (D-101): weighted gross = Σ weight × county gross dra
   }
   assert.throws(() => run([["9", 0.5]]), /not in the run/);
 });
+
+test("ADU countyApproval (E-080): neutral values change nothing; a cost or premium cut never lowers ADUs; calibration levels untouched", () => {
+  const c = [county({ medianGrossRent: 1500 })];
+  const base = adu(c);
+  const withCA = (costFactor: number, premiumCut: number) => runAduBenchmark({ counties: c, reference: ref, treasury10y: 0.043, years, draws: D, params, minSqft: 600, calibration,
+    countyApproval: { costFactor: new Float64Array(D).fill(costFactor), premiumCut: new Float64Array(D).fill(premiumCut) } });
+  const neutral = withCA(1, 0);
+  assert.deepEqual(neutral.stateTotalDraws, base.stateTotalDraws);
+  const cut = withCA(0.995, 0.002);
+  for (let d = 0; d < D; d++) assert.ok(cut.stateTotalDraws[d]! >= base.stateTotalDraws[d]! - 1e-9);
+  assert.ok(cut.state.total.p50 > base.state.total.p50);
+  // The uptake levels are fitted on the California rows only: the clock leaves them as they are.
+  assert.deepEqual(cut.uptakeLevels, base.uptakeLevels);
+});

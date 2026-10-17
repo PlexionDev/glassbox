@@ -1,0 +1,130 @@
+/** Permit shot clocks / third-party review (E-080): closed form, coverage, directions, ranges, ADU path off = identical. */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { parse } from "yaml";
+import {
+  APPROVAL_CLOCK_VARIANTS, DAYS_PER_MONTH, approvalCarry, clockEffect, expectedExcess, pencilAfterCostRatio, ramp, runApprovalClock,
+  type ApprovalClockVariant, type CountyContext, type Draws,
+} from "../../model/index.ts";
+
+const D = 4;
+const fill = (x: number) => new Float64Array(D).fill(x);
+function params(over: Record<string, number | number[]> = {}): Draws {
+  const base: Record<string, number | number[]> = {
+    ac_permit_months_now: [1, 2.5, 4, 6], ac_permit_months_log_sd: [0.75, 1.25, 1.5, 2], ac_site_permit_months_now: [1, 2, 3, 4], ac_third_party_review_months: 0.6,
+    ac_time_cut_deemed: 0.8, ac_time_cut_third_party: 0.5, ac_time_cut_fee_refund: 0.2, ac_certainty_deemed: 0.65, ac_certainty_third_party: 0.4, ac_certainty_fee_refund: 0.15,
+    ac_permit_risk_share: [0, 0.05, 0.1, 0.15], ac_share_under_3000_sqft: 0.78, ac_az_scope_share_urban: 0.6, ac_az_scope_share_suburban: 0.35, ac_az_scope_share_rural: 0.05,
+    ac_ks_opt_in_share: 0.2, ac_ga_site_permit_share: 0.55,
+    risk_premium_small_builder: 0.035, construction_rate_spread: 0.03, land_share_of_cost: 0.2, vg_predevelopment_share_of_direct: 0.1,
+    share_penciling_now: 0.45, yield_dispersion: [0.35, 0.57, 1, 2], fee_response_ramp_years: [1, 2, 2, 3], ...over,
+  };
+  return new Map(Object.entries(base).map(([k, v]) => [k, Array.isArray(v) ? Float64Array.from(v) : fill(v)]));
+}
+const county = (extra: Partial<CountyContext> = {}): CountyContext => ({
+  geoid: "00001", name: "Test", sfDetached: 100000, medianGrossRent: 1100, costScaler: 1, valuationPerUnit: 0, medianValue: 230000,
+  valuationMultiPerUnit: 0, shareMultiUnit: 0.2, densityClass: "suburban", absorptionDraws: Float64Array.from([0.6, 0.8, 0.9, 1]), ...extra,
+});
+const years = [2027, 2028, 2029, 2030, 2031];
+const baseline = (n: number, perYear = 1000) => Array.from({ length: n }, () => years.map(() => fill(perYear)));
+const NEW_HOME: ApprovalClockVariant[] = ["wy_hb2", "az_sb1353", "ks_sb418", "ga_sb447"];
+const T10 = 0.043;
+const run = (variant: ApprovalClockVariant, c: CountyContext[], p = params(), terms = APPROVAL_CLOCK_VARIANTS[variant]) =>
+  runApprovalClock({ counties: c, baselineCountyYear: baseline(c.length), variant, terms, years, draws: D, params: p, treasury10y: T10 });
+
+test("expected excess: log-normal partial expectation, bounded by the mean, zero far beyond the tail", () => {
+  // The closed form against its s → 0 limit and a numerical integral over the log-normal.
+  assert.ok(Math.abs(expectedExcess(3, 1, 1e-9) - 2) < 1e-6);
+  assert.equal(expectedExcess(1, 3, 1e-9), 0);
+  const M = 2.5, C = 1.45, s = 1.25, mu = Math.log(M) - (s * s) / 2;
+  let num = 0;
+  for (let i = 0; i < 200000; i++) {
+    const z = -8 + (16 * (i + 0.5)) / 200000, t = Math.exp(mu + s * z);
+    num += Math.max(0, t - C) * Math.exp(-(z * z) / 2) / Math.sqrt(2 * Math.PI) * (16 / 200000);
+  }
+  assert.ok(Math.abs(expectedExcess(M, C, s) - num) < 1e-4, `${expectedExcess(M, C, s)} vs ${num}`);
+  for (const [m, c, sd] of [[1, 0.1, 2], [6, 0.46, 0.75], [0.5, 2, 1]] as const) {
+    const e = expectedExcess(m, c, sd);
+    assert.ok(e >= 0 && e <= m);
+  }
+  assert.ok(expectedExcess(2.5, 0.46, 1) > expectedExcess(2.5, 1.45, 1), "an earlier clock leaves more time to cut");
+});
+
+test("new-home closed form (WY): baseline × 1-unit share × coverage × pencil uplift × ramp × absorption", () => {
+  const p = params(), c = county();
+  const r = run("wy_hb2", [c], p);
+  const g = (id: string, d: number) => p.get(id)![d]!;
+  for (let d = 0; d < D; d++) {
+    const M = g("ac_permit_months_now", d), C = (30 + 10 * 7 / 5) / DAYS_PER_MONTH;
+    const ex = expectedExcess(M, C, g("ac_permit_months_log_sd", d)), saved = 0.8 * ex, rate = T10 + 0.03;
+    const cost = (1 + approvalCarry(M, 0.2, 0.1, rate)) / (1 + approvalCarry(M - saved, 0.2, 0.1, rate));
+    const cut = 0.035 * g("ac_permit_risk_share", d) * 0.65 * ex / M;
+    const ret = cut > 0 ? (T10 + 0.035) / (T10 + 0.035 - cut) : 1;
+    const up = pencilAfterCostRatio(0.45, cost * ret, g("yield_dispersion", d)) / 0.45 - 1;
+    for (let h = 0; h < years.length; h++) {
+      const want = 1000 * 0.8 * 0.78 * up * ramp(h + 1, g("fee_response_ramp_years", d)) * c.absorptionDraws![d]!;
+      const got = r.countyYearDraws![0]![h]![d]!;
+      assert.ok(Math.abs(got - want) <= 1e-9 * Math.max(1, want), `draw ${d} year ${h}: ${got} vs ${want}`);
+    }
+  }
+});
+
+test("outputs never negative and effects inside their ranges, every variant and county type", () => {
+  const cs = (["urban", "suburban", "rural"] as const).map((k, i) => county({ geoid: `0000${i}`, densityClass: k }));
+  for (const v of NEW_HOME) {
+    const r = run(v, cs);
+    assert.ok(r.countyYearDraws!.every((cy) => cy.every((yd) => yd.every((u) => u >= 0))), v);
+    const e = r.effect, p = params();
+    for (let d = 0; d < D; d++) {
+      assert.ok(e.saved[d]! <= e.excess[d]! + 1e-12 && e.excess[d]! <= e.monthsNow[d]! + 1e-12, v);
+      assert.ok(e.premiumCut[d]! <= 0.035 * p.get("ac_permit_risk_share")![d]! + 1e-15, v);
+      assert.ok(e.costRatio[d]! >= 1 && e.aduCostRatio[d]! >= 1 && e.returnRatio[d]! >= 1, v);
+    }
+  }
+  const e = clockEffect(APPROVAL_CLOCK_VARIANTS.pa_sb1346, params(), T10, D);
+  for (let d = 0; d < D; d++) assert.ok(e.aduCostRatio[d]! >= 1 && e.aduCostRatio[d]! <= e.costRatio[d]! + 1e-12, "ADUs carry predevelopment only");
+});
+
+test("no coverage, or no time cut and no certainty ⇒ no homes", () => {
+  assert.equal(run("wy_hb2", [county()], params({ ac_share_under_3000_sqft: 0 })).state.total.p90, 0);
+  assert.equal(run("az_sb1353", [county({ densityClass: "rural" })], params({ ac_az_scope_share_rural: 0 })).state.total.p90, 0);
+  assert.equal(run("ks_sb418", [county()], params({ ac_ks_opt_in_share: 0 })).state.total.p90, 0);
+  assert.equal(run("ga_sb447", [county()], params({ ac_ga_site_permit_share: 0 })).state.total.p90, 0);
+  const none = params({ ac_time_cut_deemed: 0, ac_certainty_deemed: 0 });
+  assert.equal(run("wy_hb2", [county()], none).state.total.p90, 0);
+});
+
+test("direction: a later clock never raises homes; more months today never lowers them; deemed approval beats a fee refund on the same terms", () => {
+  for (const v of NEW_HOME) {
+    const t = APPROVAL_CLOCK_VARIANTS[v];
+    const a = run(v, [county()]), b = run(v, [county()], params(), { ...t, clockDays: t.clockDays * 2 });
+    for (let d = 0; d < D; d++) assert.ok(b.stateTotalDraws[d]! <= a.stateTotalDraws[d]! + 1e-9, v);
+    const slow = run(v, [county()], params({ ac_permit_months_now: [2, 3.5, 5, 7], ac_site_permit_months_now: [2, 3, 4, 5] }));
+    for (let d = 0; d < D; d++) assert.ok(slow.stateTotalDraws[d]! >= a.stateTotalDraws[d]! - 1e-9, v);
+  }
+  const t = APPROVAL_CLOCK_VARIANTS.wy_hb2;
+  const deemed = run("wy_hb2", [county()]), refund = run("wy_hb2", [county()], params(), { ...t, remedy: "fee_refund" });
+  for (let d = 0; d < D; d++) assert.ok(deemed.stateTotalDraws[d]! >= refund.stateTotalDraws[d]! - 1e-9);
+});
+
+test("the ADU variant is refused by the new-home runner (it runs through the ADU benchmark)", () => {
+  assert.throws(() => run("pa_sb1346", [county()]), /ADU benchmark/);
+});
+
+test("statute terms: register ids exist with verdict verified or corrected (PA SB 1346: not enacted, run as a proposal)", () => {
+  const reg = JSON.parse(readFileSync("validation/statute_register.json", "utf8")) as { statutes: { id: string; claims: { verdict: string }[] }[] };
+  const verdicts = new Map(reg.statutes.map((x) => [x.id, new Set(x.claims.map((c) => c.verdict))]));
+  for (const [k, t] of Object.entries(APPROVAL_CLOCK_VARIANTS)) {
+    for (const id of t.register) {
+      const v = verdicts.get(id);
+      assert.ok(v, `${k}: ${id} not in the register`);
+      if (t.proposal) assert.ok(v.has("not enacted"), `${k}: a proposal must be a pending bill`);
+      else assert.ok([...v].every((x) => x === "verified" || x === "corrected"), `${k}: ${id} verdicts ${[...v]}`);
+    }
+  }
+  assert.equal(APPROVAL_CLOCK_VARIANTS.pa_sb1346.clockDays, 14);
+  assert.equal(APPROVAL_CLOCK_VARIANTS.ga_sb447.remedy, "fee_refund");
+  assert.equal(APPROVAL_CLOCK_VARIANTS.az_sb1353.remedy, "third_party_review");
+  const file = parse(readFileSync("assumptions/levers/approval_clocks.yaml", "utf8")) as { parameters: { id: string }[] };
+  for (const id of ["ac_permit_months_now", "ac_permit_risk_share", "ac_share_under_3000_sqft"]) assert.ok(file.parameters.some((q) => q.id === id));
+});

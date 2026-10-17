@@ -10,6 +10,10 @@
   },
   "overlay_set_diff": {},
   "overlay_flags_diff": {
+    "approval-clock": {
+      "HB 2186": null,
+      "SB 1346": "pa_sb1346"
+    },
     "exclude-places": {
       "HB 2186": null,
       "SB 1346": "4260000:42101,4261000:42003"
@@ -17,7 +21,7 @@
   },
   "commands": {
     "HB 2186": "node cli/run.ts --state 42",
-    "SB 1346": "node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003"
+    "SB 1346": "node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346"
   },
   "scenario": {
     "HB 2186": "adu_benchmark",
@@ -96,7 +100,7 @@
           "deemed_approved": true
         },
         "model": [
-          "not_modeled"
+          "flag"
         ],
         "parameters": []
       }
@@ -864,5 +868,5 @@
       }
     }
   ],
-  "note": "Topic values are what each bill's clauses say (read from the quoted text). Model mapping per topic: set = a --set pin; flag = a scenario input (--exclude-places); default / structural = the model already matches; not_modeled = no model input. The difference that matters most for homes is reach: HB 2186 amends Title 53, whose 'Municipality' includes every city, so it reaches Philadelphia and Pittsburgh; SB 1346 amends the Municipalities Planning Code, whose 'Municipality' (section 107) covers cities of the second class A and third class, so it excludes Philadelphia (first class) and Pittsburgh (second class). The SB 1346 run applies the exclusion: Philadelphia County drops out and Allegheny County's increment is scaled by the share of its homes outside Pittsburgh."
+  "note": "Topic values are what each bill's clauses say (read from the quoted text). Model mapping per topic: set = a --set pin; flag = a scenario input (--exclude-places; --approval-clock pa_sb1346 for SB 1346's 14-day ADU deemed approval, run as a proposal with its own increment, E-080); default / structural = the model already matches; not_modeled = no model input. The difference that matters most for homes is reach: HB 2186 amends Title 53, whose 'Municipality' includes every city, so it reaches Philadelphia and Pittsburgh; SB 1346 amends the Municipalities Planning Code, whose 'Municipality' (section 107) covers cities of the second class A and third class, so it excludes Philadelphia (first class) and Pittsburgh (second class). The SB 1346 run applies the exclusion: Philadelphia County drops out and Allegheny County's increment is scaled by the share of its homes outside Pittsburgh."
 }

@@ -125,6 +125,8 @@ Every run reports, in `rent_price_effects`, how much each scenario's added homes
 
 **Statewide minimum-lot-size caps / starter homes** (P1 lever 2; levers/min_lot_size_caps.yaml, E-079, D-114). Run with `node cli/run.ts --state <fips> --lot-size-cap tx_sb15|me_ld1829|ks_sb418|id_s1352`; parameters in assumptions/levers/lot_size_caps.yaml, read only with the flag. Two channels. Lot splits: the Houston scenario (E-071) with each county as its own reference: single-family lots at least twice the cap (parcel lot-size bins by density class) × sewered and growth-area coverage × the share where the cap binds, at Houston's small-lot rate (a tuning case; not adjusted for market strength), shifted by the county's split yield at its homes per lot vs Houston's. New subdivisions: land cost per home falls with the smaller lot, raising the share of new 1-unit homes that pencil (as the parking benchmark). Variants follow the statute register with its corrections (Maine as amended by P.L. 2026 c. 733; Kansas homes under 2,500 sq ft; Texas and Idaho new subdivisions only); Utah HB 184 did not pass and is not encoded. Pennsylvania and New Hampshire runs are what-if runs; likely bias over (Houston's rate in slower markets).
 
+**Permit shot clocks / deemed approval and third-party review** (P1 lever 3; levers/permit_shot_clocks.yaml, levers/third_party_review.yaml, E-080, D-116). Run with `node cli/run.ts --state <fips> --approval-clock wy_hb2|az_sb1353|ks_sb418|ga_sb447|pa_sb1346`; parameters in assumptions/levers/approval_clocks.yaml, read only with the flag. Mechanism M4 only. Building-permit durations are log-normal (mean 1–6 months, from D'Amico, Soltas & Wang 2026; spread judgment); a clock can only shorten the tail beyond it. Months saved carry less interest on land and predevelopment spending (the value-gap lens's carry), and a judgment share (0–15%) of the small-builder risk premium falls with certainty; each remedy has its own time cut and certainty factor (deemed approval > third-party review > fee refund). WY, AZ, KS and GA variants (register terms, corrections applied: Georgia has no 60-day clock, only a 45-day land-disturbance clock with a fee refund) shift the share of new 1-unit homes that pencil, as the fee benchmark does; the SB 1346 variant is a **proposal** (pending bill) applied to the ADU benchmark's county pro formas. Pennsylvania, wy_hb2: about 880 added homes over five years (80% range 260–2,300; 0.6% of baseline); SB 1346's 14-day clause adds about 90 ADUs (20–240) to its overlay's 4,300. New Hampshire, wy_hb2: about 175 (50–480). The premium share (judgment) drives most of the effect; entitlement time (vg_approval_months_sf) is not shortened by any encoded clock; the permit-duration spread used (centre 1.25) is below what the source implies (about 2), and the SB 1346 run leaves out lots where ADUs are already allowed (New Hampshire about 0 for that reason). Evidence limited; bias likely under (no deemed approval of zoning or subdivision steps), partly offset by the certainty judgment.
+
 ## Bill provisions and what the model runs
 
 The four tables below list each operative provision of four Pennsylvania bills and how the tool handles it. They are read from the clause-by-clause bill definitions (bills/definitions/*.json, bills/rules/*.yaml, bill text in bills/sources/*.txt; D-092, D-093). Citations give page (p) and line (l) in the printer's number (PN) shown.
@@ -185,7 +187,7 @@ The run is the same ADU benchmark as HB 2186 (see the note on reach below).
 | Municipalities without zoning may regulate through subdivision ordinances | set by the bill, not modeled | unknown | § 503(4.2), p2 l30 |
 | Deed restrictions, covenants and community rules still apply | set by the bill, not modeled | lowers | § 603(m), p3 l17 |
 | Ministerial approval, no hearing | set by the bill, not modeled | unknown | § 603.2(b), p3 l27 |
-| Decision within 14 days or deemed approved | set by the bill, not modeled | unknown | § 603.2(b), p4 l12 |
+| Decision within 14 days or deemed approved | set by the bill; modeled as a proposal input (`--approval-clock pa_sb1346`, E-080; a separate increment, not in the ADU benchmark) | raises | § 603.2(b), p4 l12 |
 | Review fees limited to cost; no permit renewals | set by the bill, not modeled | raises | § 603.2(b), p4 l13 |
 | A denial must list defects and how to fix them | set by the bill, not modeled | unknown | § 603.2(c), p4 l18 |
 | Attached, interior and detached ADUs allowed; the model prices detached only | set by the bill, modeled in part | raises | § 603.2(d), p4 l22 |
@@ -253,13 +255,13 @@ SB 1346 amends the Pennsylvania Municipalities Planning Code. It is presented he
 
 ### HB 2186 and SB 1346: how they differ
 
-In the bill definitions, the only difference the model can act on is **reach**: SB 1346 leaves out Philadelphia (all of Philadelphia County) and Pittsburgh (part of Allegheny County), and HB 2186 does not (bills/definitions/adu_hb2186_vs_sb1346.json). That difference is applied: on the committed sample data, the ADU increment's middle estimate is 5,085 under HB 2186 and 4,970 under SB 1346 (D-093). The bills also differ in ways the model does not capture:
+In the bill definitions, the main difference the model can act on is **reach**: SB 1346 leaves out Philadelphia (all of Philadelphia County) and Pittsburgh (part of Allegheny County), and HB 2186 does not (bills/definitions/adu_hb2186_vs_sb1346.json). That difference is applied: on the committed sample data, the ADU increment's middle estimate is 5,085 under HB 2186 and 4,970 under SB 1346 (D-093). The other difference the model can act on is SB 1346's 14-day ADU deadline (`--approval-clock pa_sb1346`, E-080, a proposal input): about 90 ADUs over five years on live data, reported separately. The bills also differ in ways the model does not capture:
 
 | Provision | HB 2186 | SB 1346 | Effect on SB 1346 relative to HB 2186, if modeled |
 | --- | --- | --- | --- |
 | Lots covered | any lot where a residential building is permitted | single-family detached lots | lowers |
 | ADUs per lot | one | at least one; more may be allowed | raises (slight) |
-| Approval | existing process, no new deadline | ministerial, 14-day deadline, written denial reasons | unknown |
+| Approval | existing process, no new deadline | ministerial, 14-day deadline, written denial reasons | raises: the 14-day deadline is modeled as a proposal input (E-080); ministerial review and denial reasons are not |
 | Review fees | not addressed | limited to cost | raises |
 | Utility connection fees | not addressed | no new-use fees or separate connection | raises |
 | Smallest size a municipality may demand | 200 sq ft | 150 sq ft | raises (slight) |

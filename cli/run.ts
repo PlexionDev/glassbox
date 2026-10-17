@@ -63,6 +63,11 @@ import {
   TX_SB15_COVERED_PLACES,
   roundHomes,
   type LotSizeCapVariant,
+  runApprovalClock,
+  clockEffect,
+  summarize,
+  APPROVAL_CLOCK_VARIANTS,
+  type ApprovalClockVariant,
   stationAreas,
   tornado,
   varianceShares,
@@ -170,6 +175,11 @@ const { values } = parseArgs({ options: {
   // ks_sb418 or id_s1352 (statute register variants). Its parameters are in assumptions/levers/lot_size_caps.yaml,
   // read only with this flag. Generalises the case-only --lot-size scenario (E-071) with each county as its own reference.
   "lot-size-cap": { type: "string" },
+  // Permit shot clocks / deemed approval and third-party review (P1 lever 3, E-080, D-116; off unless given): wy_hb2,
+  // az_sb1353, ks_sb418, ga_sb447 (statute register variants, new 1-unit homes) or pa_sb1346 (PROPOSAL: the pending
+  // bill's 14-day ADU clause, on the ADU benchmark). Its parameters are in assumptions/levers/approval_clocks.yaml,
+  // read only with this flag. Adds an approval_clock_scenario block; no other output changes.
+  "approval-clock": { type: "string" },
 } });
 const stateFips = values.state!.padStart(2, "0");
 const REFERENCE_FIPS = "06"; // California: sibling evidence for the ADU scenario
@@ -179,6 +189,7 @@ const FLORIDA_FIPS = "12"; // Live Local: the commercial-land lever's anchor (E-
 const LSC_PARAMS = "assumptions/levers/lot_size_caps.yaml"; // P1 lever 2 (E-079): read only with --lot-size-cap
 const RP_PARAMS = "assumptions/reporting/rent_price.yaml"; // W6 rent-and-price block (E-081): reporting only, own draws
 const FMR_CROSSCHECK = "validation/w6/hud_fmr_county.json"; // HUD FMR at county internal points (cross-check only)
+const ACL_PARAMS = "assumptions/levers/approval_clocks.yaml"; // P1 lever 3 (E-080): read only with --approval-clock
 const TOD_ANCHOR_GEOID = "24031"; // Montgomery County, MD: strong-market anchor for the TOD market factor (D-053)
 const SENSITIVITY_DRAWS = values["sensitivity-draws"] ? Number(values["sensitivity-draws"]) : 1000; // tornado re-runs use fewer draws; same seed
 const OUT_DIR = values["out-dir"]!;
@@ -241,6 +252,8 @@ if (values["commercial-by-right"] !== undefined && !["tx", "fl", "sb6"].includes
 if (values["commercial-by-right"] !== undefined && (values["as-of"] || values.place)) throw new Error("--commercial-by-right: not with --as-of or --place (today's parcel counts and statutes; state runs only)");
 if (values["lot-size-cap"] !== undefined && !Object.keys(LOT_SIZE_CAP_VARIANTS).includes(values["lot-size-cap"])) throw new Error(`--lot-size-cap ${values["lot-size-cap"]}: ${Object.keys(LOT_SIZE_CAP_VARIANTS).join(", ")}`);
 if (values["lot-size-cap"] !== undefined && (values.place || values["lot-size"])) throw new Error("--lot-size-cap: county and state results only (not with --place or the case-only --lot-size)");
+if (values["approval-clock"] !== undefined && !Object.keys(APPROVAL_CLOCK_VARIANTS).includes(values["approval-clock"])) throw new Error(`--approval-clock ${values["approval-clock"]}: ${Object.keys(APPROVAL_CLOCK_VARIANTS).join(", ")}`);
+if (values["approval-clock"] !== undefined && (values.place || values["as-of"])) throw new Error("--approval-clock: county and state results only (not with --place or --as-of)");
 if (values["lot-size"] !== undefined && !/^\d{5}$/.test(values["lot-size"])) throw new Error(`--lot-size ${values["lot-size"]}: the 5-digit FIPS of the reference county`);
 if (values["place-structure"] === "1" && values["place-components"] !== "lot_size") throw new Error("--place-structure 1: only --place-components lot_size (with --lot-size)");
 if (values["place-components"] === "lot_size" && (values["place-structure"] !== "1" || !values["lot-size"])) throw new Error("--place-components lot_size: with --place-structure 1 and --lot-size");
@@ -423,7 +436,15 @@ async function main(): Promise<void> {
     if (errors.length) throw new Error(errors.join("\n"));
     return f;
   })() : undefined;
-  const known = (id: string) => [...files, ...(cbrFile ? [cbrFile] : []), ...(lscFile ? [lscFile] : [])].some((f) => f.parameters.some((q) => q.id === id));
+  // P1 lever 3 (E-080): the same pattern.
+  const ACL = values["approval-clock"] as ApprovalClockVariant | undefined;
+  const aclFile = ACL ? (() => {
+    const f = parseYaml(readFileSync(ACL_PARAMS, "utf8")) as AssumptionFile;
+    const errors = validateAssumptions(f, ACL_PARAMS);
+    if (errors.length) throw new Error(errors.join("\n"));
+    return f;
+  })() : undefined;
+  const known = (id: string) => [...files, ...(cbrFile ? [cbrFile] : []), ...(lscFile ? [lscFile] : []), ...(aclFile ? [aclFile] : [])].some((f) => f.parameters.some((q) => q.id === id));
   for (const [id] of pins) if (!known(id)) throw new Error(`--set ${id}: unknown assumption`);
   const applyPins = (p: Draws) => { for (const [id, x] of pins) if (p.has(id)) p.set(id, new Float64Array(p.get(id)!.length).fill(x)); return p; };
   const params = applyPins(drawParameters(files, ids, draws, seed));
@@ -848,7 +869,7 @@ async function main(): Promise<void> {
   const calibrationCreditFor = (D: number) => stressCredit && D === draws
     ? { riskPremium: get(unpinned, "risk_premium_small_builder"), constructionSpread: get(unpinned, "construction_rate_spread") } : undefined;
   const scenarios = (p: Draws, D: number, baseCY: Float64Array[][]) => ({
-    adu: () => (ensureHazards(p, D, "adu"), runAduBenchmark({ counties: contexts, reference: aduRef, treasury10y: treasuryForProjects, years, draws: D, params: p, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(p), localLaw: localAduLaw(p), calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS, calibrationCredit: calibrationCreditFor(D), priorRate: usePrior ? { urban: get(p, priorIds.urban), "not urban": get(p, priorIds["not urban"]) } : undefined, calibrationShare: detachedShareFor(p), seed, ...(SCORE_WEIGHTS ? { countyWeights: SCORE_WEIGHTS } : {}) })),
+    adu: (extra: { countyApproval?: { costFactor: Float64Array; premiumCut: Float64Array } } = {}) => (ensureHazards(p, D, "adu"), runAduBenchmark({ counties: contexts, reference: aduRef, treasury10y: treasuryForProjects, years, draws: D, params: p, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(p), localLaw: localAduLaw(p), calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS, calibrationCredit: calibrationCreditFor(D), priorRate: usePrior ? { urban: get(p, priorIds.urban), "not urban": get(p, priorIds["not urban"]) } : undefined, calibrationShare: detachedShareFor(p), seed, ...(SCORE_WEIGHTS ? { countyWeights: SCORE_WEIGHTS } : {}), ...extra })),
     middle: () => (ensureHazards(p, D, "middle"), runMissingMiddleBenchmark({ counties: contexts, reference: mmRef, treasury10y: treasuryForProjects, years, draws: D, params: p, minUnits: v(bench, "middle_min_units"), maxUnits: v(bench, "middle_max_units"), rateShift: shift0 / 100, costFactor: costFactorMid, premiumShift, ...(MARKET_PARKING ? { marketParking: true } : {}) })),
     parking: () => (ensureHazards(p, D, "own"), runParkingBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p })),
     tod: (homes = todHomes, market = true) => (ensureHazards(p, D, "midrise"), runTodBenchmark({ counties: contexts, stationAreaHomes: homes, years, draws: D, params: p, anchor: market ? todAnchor : undefined, treasury10y, rateShift: shift0 / 100, costFactor: costFactorMid, premiumShift })),
@@ -1086,6 +1107,41 @@ async function main(): Promise<void> {
       .map((x) => ({ variant: x, five_year_total: roundRange(run(x).state.total) }));
     return { ...r, variant, checks, covered, others };
   };
+  // Permit shot clocks / third-party review (E-080, D-116): the WY, AZ, KS and GA variants act on new 1-unit homes
+  // (baseline × 1-unit share × coverage × pencil uplift); the SB 1346 proposal acts on the ADU benchmark's county pro
+  // formas (the increment is the ADU run with the clock minus the same run without it).
+  const runApprovalClockLever = (variant: ApprovalClockVariant) => {
+    const ap: Draws = applyPins(new Map([...params, ...drawParameters([aclFile!], aclFile!.parameters.map((q) => q.id), draws, seed)]));
+    const terms = APPROVAL_CLOCK_VARIANTS[variant];
+    const every = (f: (d: number) => boolean) => Array.from({ length: draws }, (_, d) => d).every(f);
+    const run = (t: typeof terms, p: Draws = ap, name: ApprovalClockVariant = variant) => {
+      if (t.coverage !== "adu") return { ...runApprovalClock({ counties: contexts, baselineCountyYear: baseline.countyYearDraws!, variant: name, terms: t, years, draws, params: p, treasury10y: treasuryForProjects }), target: "new 1-unit homes" };
+      const effect = clockEffect(t, p, treasuryForProjects, draws);
+      const sc = scenarios(p, draws, baseline.countyYearDraws!);
+      const without = sc.adu(), withClock = sc.adu({ countyApproval: { costFactor: effect.aduCostRatio.map((x) => 1 / x), premiumCut: effect.premiumCut } });
+      const cy = withClock.countyYearDraws!.map((yd, i) => yd.map((x, h) => Float64Array.from(x, (u, d) => u - without.countyYearDraws![i]![h]![d]!)));
+      const r = summarize(`approval_clock_${name}`, years, contexts, cy, draws, [`${t.label}; register ${t.register.join(", ")}`]);
+      return { ...r, effect, target: "ADU benchmark (detached ADUs, county pro formas)", aduWithout: without.state.total, aduWith: withClock.state.total };
+    };
+    const r = run(terms);
+    // E-080 plausibility checks, draw by draw: never negative; a later clock (twice the days) never raises homes; no time
+    // cut and no certainty gives no homes; the effect stays inside its own ranges.
+    const later = run({ ...terms, clockDays: terms.clockDays * 2 });
+    const zp: Draws = new Map(ap);
+    for (const id of ["ac_time_cut_deemed", "ac_time_cut_third_party", "ac_time_cut_fee_refund", "ac_certainty_deemed", "ac_certainty_third_party", "ac_certainty_fee_refund"]) zp.set(id, new Float64Array(draws));
+    const zero = run(terms, zp);
+    const e = r.effect, prem = get(ap, "risk_premium_small_builder"), rs = get(ap, "ac_permit_risk_share");
+    const checks = {
+      non_negative: r.countyYearDraws!.every((cy) => cy.every((yd) => yd.every((u) => u >= -1e-9))),
+      later_clock_not_higher: every((d) => later.stateTotalDraws[d]! <= r.stateTotalDraws[d]! + 1e-9),
+      no_cut_no_homes: every((d) => Math.abs(zero.stateTotalDraws[d]!) < 1e-9),
+      within_ranges: every((d) => e.saved[d]! <= e.excess[d]! + 1e-12 && e.excess[d]! <= e.monthsNow[d]! + 1e-12 && e.premiumCut[d]! <= prem[d]! * rs[d]! + 1e-15
+        && e.costRatio[d]! >= 1 && e.aduCostRatio[d]! >= 1 && e.returnRatio[d]! >= 1),
+    };
+    const others = (Object.keys(APPROVAL_CLOCK_VARIANTS) as ApprovalClockVariant[]).filter((x) => x !== variant)
+      .map((x) => ({ variant: x, five_year_total: roundRange(run(APPROVAL_CLOCK_VARIANTS[x], ap, x).state.total) }));
+    return { ...r, variant, checks, others };
+  };
   const main = scenarios(params, draws, baseline.countyYearDraws!);
   // Per-scenario timing: a slider move recomputes one scenario at the live draw count with every input cached.
   const scenarioMs: Record<string, number> = {};
@@ -1113,6 +1169,8 @@ async function main(): Promise<void> {
   const commercial = CBR ? timed("commercial land", () => runCommercialLand(CBR)) : undefined;
   // Statewide minimum-lot-size caps (E-079, D-114): off unless --lot-size-cap names a variant.
   const lotCap = LSC ? timed("lot-size cap", () => runLotSizeCapLever(LSC)) : undefined;
+  // Permit shot clocks / third-party review (E-080, D-116): off unless --approval-clock names a variant.
+  const clock = ACL ? timed("approval clock", () => runApprovalClockLever(ACL)) : undefined;
   // A second ADU run with one assumption moved, as a slider would (hazard and context caches warm).
   const sliderParams: Draws = new Map(params);
   sliderParams.set("adu_ramp_years", new Float64Array(draws).fill(get(params, "adu_ramp_years")[0]! + 0.5));
@@ -1522,6 +1580,7 @@ async function main(): Promise<void> {
   const runId = createHash("sha256").update(BASELINE_METHOD).update(stateFips).update(texts);
   if (CBR) runId.update(readFileSync(CBR_PARAMS)); // E-078: the lever's own parameter file, only when its flag is on
   if (LSC) runId.update(readFileSync(LSC_PARAMS)); // E-079: likewise
+  if (ACL) runId.update(readFileSync(ACL_PARAMS)); // E-080: likewise
   const codeHash = createHash("sha256");
   for (const f of readdirSync("model/src").filter((n) => n.endsWith(".ts")).sort()) {
     const src = readFileSync(`model/src/${f}`);
@@ -1537,7 +1596,7 @@ async function main(): Promise<void> {
   const drawFlags = (values.draws ? ` --draws ${draws}` : "") + (values["sensitivity-draws"] ? ` --sensitivity-draws ${SENSITIVITY_DRAWS}` : "") + pins.map(([id, x]) => ` --set ${id}=${x}`).join("") + (values["demand-shock"] ? ` --demand-shock ${values["demand-shock"]}` : "") + (values["credit-shock"] ? ` --credit-shock ${values["credit-shock"]}` : "")
     + (asOf ? ` --as-of ${asOf.as_of_date} --data-dir ${relative(process.cwd(), resolve(DATA))} --refit ${relative(process.cwd(), resolve(REFIT!))}` : REFIT ? ` --refit ${relative(process.cwd(), resolve(REFIT))}` : "") + (values.place ? ` --place ${values.place} --place-county ${values["place-county"]}` : "") + (PLACE_OTHER_COUNTIES.length ? ` --place-other-counties ${PLACE_OTHER_COUNTIES.join(",")} --place-primary-share ${values["place-primary-share"]}` : "")
     + (values["place-structure"] ? ` --place-structure ${values["place-structure"]}` : "") + (values["place-components"] !== "missing_middle,parking" ? ` --place-components ${values["place-components"]}` : "") + (values["score-years"] ? ` --score-years ${values["score-years"]}` : "") + (values["score-weights"] ? ` --score-weights ${values["score-weights"]}` : "") + (values.overlay !== "overlay.yaml" ? ` --overlay ${values.overlay}` : "")
-    + (values["lot-size"] ? ` --lot-size ${values["lot-size"]}` : "") + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "") + (CBR ? ` --commercial-by-right ${CBR}` : "") + (LSC ? ` --lot-size-cap ${LSC}` : "");
+    + (values["lot-size"] ? ` --lot-size ${values["lot-size"]}` : "") + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "") + (CBR ? ` --commercial-by-right ${CBR}` : "") + (LSC ? ` --lot-size-cap ${LSC}` : "") + (ACL ? ` --approval-clock ${ACL}` : "");
   runId.update(drawFlags);
   const command = asOf
     ? `make setup && uv run python -m pipeline.retrocast build ${asOf.case_id} && node cli/run.ts --state ${stateFips}${drawFlags}`
@@ -1624,6 +1683,21 @@ async function main(): Promise<void> {
       anchor: "Houston's 2013 small-lot rules (E-071, D-098), a TUNING case: the split rate is calibrated there and is not adjusted for this county's market strength (no out-of-state reference county; deferred)",
       method: "E-079 (off by default; levers/min_lot_size_caps.yaml): channel 1, lot splits — the E-071 scenario (missing middle's adoption mechanism and split pro forma) with each county as its own reference; M1 eligible lots × share of lots at least twice the cap (parcel lot-size bins by density class) × coverage (sewered; Maine growth areas) × share where the cap binds; M5 Houston's small-lot rate per 1,000 eligible lots, ramped; M2 the county's split yield at this cap's homes per lot vs Houston's shifts the share that pencils (σ). Channel 2, new subdivisions — M2 land cost per home cut by land share × take × (1 − cap ÷ today's new lot), the share of new 1-unit homes that pencil rises (as the parking benchmark), on baseline 1-unit permits × share in new subdivisions × coverage (listed cities for TX; cities over 10,000 for ID; KS homes under 2,500 sq ft only); both ramped and × demand absorption.",
       limits: "Not modeled: the Houston rate's transfer to weaker markets (range only); local minimum lot sizes (a binding-share judgment; no zoning-district data); deed restrictions and HOA covenants (in the binding share); Maine's 4 homes per sewered or growth-area lot (the missing-middle lever) and its unsewered growth-area 20,000 sq ft cap; TX SB 15's small-lot setback, parking and open-space caps and its airport and base exclusions; Idaho's infrastructure carve-outs; KS SB 418's deemed-approval clock; Maine's shoreland, Lewiston-Auburn watershed and coastal/flood-zone exceptions and its municipal application dates (July 2026 / 2027); a binding share for new subdivisions; lot size and sewer service treated as independent; place-level (city) results." } } : {}),
+    ...(clock ? { approval_clock_scenario: { ...scenarioJson(clock), variant: clock.variant, label: APPROVAL_CLOCK_VARIANTS[clock.variant].label,
+      proposal: APPROVAL_CLOCK_VARIANTS[clock.variant].proposal, register_ids: APPROVAL_CLOCK_VARIANTS[clock.variant].register, parameters_file: ACL_PARAMS,
+      remedy: APPROVAL_CLOCK_VARIANTS[clock.variant].remedy, stage: APPROVAL_CLOCK_VARIANTS[clock.variant].stage, target: clock.target,
+      effect: { months_now_mean: roundTo2(range(clock.effect.monthsNow)), clock_months: roundTo2(range(clock.effect.clockMonths)), expected_months_beyond_clock: roundTo2(range(clock.effect.excess)),
+        months_saved: roundTo2(range(clock.effect.saved)), cost_before_over_after_new_homes: roundTo3(range(clock.effect.costRatio)), cost_before_over_after_adu: roundTo3(range(clock.effect.aduCostRatio)),
+        premium_cut_pp: roundTo3(range(clock.effect.premiumCut.map((x) => x * 100))), required_return_before_over_after: roundTo3(range(clock.effect.returnRatio)) },
+      ...("upliftDraws" in clock ? { by_county: contexts.map((c, i) => ({ geoid: c.geoid, name: c.name, density_class: c.densityClass, coverage: roundTo2(clock.coverage[i]!), pencil_uplift: roundTo3(clock.uplift[i]!) })) } : {}),
+      ...("aduWith" in clock ? { adu_benchmark_five_year: { without_clock: roundRange(clock.aduWithout), with_clock: roundRange(clock.aduWith) } } : {}),
+      other_variants: clock.others, plausibility_checks_by_draw: clock.checks,
+      checks_note: "consistency checks: true by construction of the formulas (regression guards), not evidence of plausibility",
+      what_if: APPROVAL_CLOCK_VARIANTS[clock.variant].proposal
+        ? `a PROPOSAL: Pennsylvania SB 1346 is a pending bill, not law; its 14-day clause covers ADU permit applications only${stateFips !== "42" ? "; applied to this state as a what-if" : ""}`
+        : "a what-if run: the variant's terms are applied to this state; Wyoming, Arizona, Kansas and Georgia law is not this state's law",
+      method: "E-080 (off by default; levers/permit_shot_clocks.yaml, levers/third_party_review.yaml): M4 only. Permit durations log-normal (mean ac_permit_months_now or ac_site_permit_months_now, log spread ac_permit_months_log_sd); the clock (statutory days, plus a third party's review time for AZ) can only shorten the tail: months saved = time cut (by remedy) × E[(T − clock)+]; carry = interest (10-year Treasury + construction spread) on land and predevelopment spending (land_share_of_cost, vg_predevelopment_share_of_direct; ADUs: predevelopment only) for those months; required return cut = risk_premium_small_builder × ac_permit_risk_share × certainty (by remedy) × E[(T − clock)+] ÷ mean. New 1-unit homes (WY, AZ, KS, GA): share_penciling_now shifted by cost ratio × required-return ratio (σ), uplift on baseline 1-unit permits × coverage, ramped over fee_response_ramp_years, × demand absorption. ADUs (SB 1346 proposal): the ADU benchmark's county pro formas with costs and premium changed (California calibration rows unchanged); increment = with clock − without.",
+      limits: "Not modeled: entitlement (zoning, subdivision) time, which none of the encoded clocks covers (vg_approval_months_sf stays the value-gap lens); KS SB 418's 30/60/90-day deemed approval for by-right applications (its scope is not encoded); GA SB 447's 2-business-day private-provider inspection rule and its permit-status website; WY's 10% fee cut for later requirements; denials or added conditions used to beat a clock; applicant fees for third-party review; missing middle, TOD and other ADU types (no clock applied); 2-unit homes (WY covers them); for SB 1346, the clock's effect on ADUs the current law already allows (the current-law share is recomputed with the clock, so that part is left out: bias under, and why a state whose own ADU law already covers most lots shows about 0). The permit-risk share of the premium, the time cuts and the certainty factors are judgment." } } : {}),
     ...(MARKET_PARKING ? { middle_parking: "market: parking minimums removed for missing-middle buildings; builders provide required × (1 − parking_share_dropped) spaces" } : {}),
     outcome: "housing units authorized by building permits (Census BPS); scenarios are relative to current law",
     history_years: [input.years[0], lastYear],
@@ -1767,6 +1841,10 @@ async function main(): Promise<void> {
   if (lotCap) {
     console.log(`Statewide minimum-lot-size cap (${LOT_SIZE_CAP_VARIANTS[lotCap.variant].label}; off by default, E-079):`);
     console.log(`  about ${fmtRange(lotCap.state.total)} additional homes (${pct(lotCap.state.total)} of baseline): lot splits ${fmt(lotCap.split.state.total.p50)}, new subdivisions ${fmt(lotCap.subdivision.state.total.p50)}; other variants: ${lotCap.others.map((o) => `${o.variant} ${fmt(o.five_year_total.p50)}`).join(", ")}.`);
+  }
+  if (clock) {
+    console.log(`Permit clock (${APPROVAL_CLOCK_VARIANTS[clock.variant].label}; off by default, E-080):`);
+    console.log(`  about ${fmtRange(clock.state.total)} additional ${clock.target === "new 1-unit homes" ? "homes" : "ADUs"} (${pct(clock.state.total)} of baseline); months saved ${clock.effect.saved.length ? range(clock.effect.saved).p50.toFixed(2) : "0"}; other variants: ${clock.others.map((o) => `${o.variant} ${fmt(o.five_year_total.p50)}`).join(", ")}.`);
   }
   console.log(`Fee benchmark (fees cut from $${fmt(feeBefore)} to $${fmt(feeBefore * (1 - cut))} per home):`);
   console.log(`  about ${fmtRange(fees.state.total)} additional homes (${pct(fees.state.total)} of baseline);`);

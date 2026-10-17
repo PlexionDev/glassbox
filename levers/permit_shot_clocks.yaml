@@ -1,51 +1,123 @@
-# Lever library entry (levers/README.md, D-103). Skeleton: mechanism map and status only; ranges are left to the helper who implements it.
+# Lever library entry (levers/README.md, D-103). Implemented as an off-by-default scenario (E-080, D-116):
+# node cli/run.ts --state <fips> --approval-clock wy_hb2|ga_sb447|pa_sb1346 (az_sb1353 and ks_sb418: third_party_review.yaml);
+# parameters in assumptions/levers/approval_clocks.yaml, code in model/src/approvalClock.ts.
 schema_version: 1
 id: permit_shot_clocks
 name: Permit shot clocks and deemed approval
 catalog: {section: "4. Time and risk: approvals (M4)", row: "Permit shot clocks / deemed approval"}
 priority: P1
-status: not_modeled
+status: partial
 summary: >-
-  A deadline for deciding a complete application, after which it is deemed approved. Shorter approval time
-  lowers carrying cost and risk. Approval months exist only in the value-gap lens (vg_approval_months_sf);
-  scenarios have no approval-time input, and SB 1346's 14-day clause is recorded as not modeled.
+  A deadline for deciding a complete permit application. Runs as an off-by-default scenario on mechanism M4: permit
+  durations are log-normal and a clock shortens only the tail beyond it; the months saved carry less interest on land
+  and predevelopment spending, and a judgment share of the small builder's risk premium falls with certainty. The
+  remedy sets how much: deemed approval (WY; PA SB 1346, a proposal) cuts more time and risk than a fee refund (GA).
+  New-home variants shift the share of new 1-unit homes that pencil (as the fee benchmark); SB 1346's 14-day clause
+  acts on the ADU benchmark's county pro formas.
 jurisdictions:
-  - place: Pennsylvania
-    measure: SB 1346, PN 1747, clause approval_deadline (14 days, deemed approved)
-    primary_text: {status: verified, register_id: null, verified_by: bills/definitions/sb1346.json}
-  - place: Pennsylvania
-    measure: HB 2185, PN 2841, clause approval_deadline (60 days, deemed approved)
-    primary_text: {status: verified, register_id: null, verified_by: bills/definitions/hb2185.json}
   - place: Wyoming
-    measure: Fast Track Permits Act (30 days)
-    primary_text: {status: unverified, register_id: null, verified_by: null}
+    measure: HB 2 (2026 Budget Session, Fast Track Permits Act), W.S. 16-13-102; residential building permits for 1-2 unit homes and townhouses up to 3 stories and 3,000 sq ft per unit deemed approved 30 calendar days after a complete application; completeness notice within 10 business days; effective 2026-07-01
+    primary_text: {status: verified, register_id: WY-HB2-2026, verified_by: null}
+    note: "Variant wy_hb2: clock 30 days + 10 business days = 1.45 months; coverage = new single-family homes under 3,000 sq ft (Census SOC). Not modeled: 2-unit homes, the 10% fee cut for requirements added after approval, the clock's suspensions."
   - place: Georgia
-    measure: SB 447 (60 days, 2026)
-    primary_text: {status: unverified, register_id: null, verified_by: null}
+    measure: SB 447 (2026), O.C.G.A. 12-7-9(c), 12-7-11(a); 45-day land-disturbance permit clock (resubmissions 20 and 14 days) with a fee refund and mandamus, not deemed approval; private-provider inspection reports deemed approved after 2 business days
+    primary_text: {status: verified, register_id: GA-SB447-2026, verified_by: null}
+    note: 'Register verdict "corrected": there is no 60-day clock. Variant ga_sb447 runs the 45-day land-disturbance clock with the fee-refund remedy; the 2-business-day inspection rule (construction phase) and the 2028 permit-status website are not modeled.'
+  - place: Pennsylvania
+    measure: SB 1346, PN 1747 (PENDING, not law), § 603.2(b); ADU permit applications on lots with a single-family detached home deemed approved 14 days after a complete application
+    primary_text: {status: verified, register_id: PA-SB1346-2025, verified_by: bills/definitions/sb1346.json}
+    note: 'Register "not enacted": run as a PROPOSAL (variant pa_sb1346; bill overlay flag --approval-clock pa_sb1346), ADUs only, reported as its own increment (approval_clock_scenario).'
+  - place: Pennsylvania
+    measure: HB 2185, PN 2841, clause approval_deadline (60 days, deemed approved; middle housing)
+    primary_text: {status: verified, register_id: null, verified_by: bills/definitions/hb2185.json}
+    note: Pending bill; not run (no variant applies a clock to the missing-middle benchmark).
 mechanisms:
   - mechanism: M4
-    change: Months from application to approval fall; carrying cost and risk premium fall with them.
+    change: >-
+      Months beyond the clock fall by a remedy-specific time cut (deemed approval 0.5-1.0, fee refund 0-0.4) and the
+      required return falls by risk premium × permit-risk share (0-0.15) × certainty (deemed 0.4-0.9, fee refund 0-0.3)
+      × expected months beyond the clock ÷ mean months. Carry = (land share + predevelopment share × (1 − land share))
+      × (10-yr Treasury + construction spread) × months ÷ 12; ADUs carry predevelopment only.
     direction: lowers
     inputs:
-      - {kind: parameter, id: vg_approval_months_sf, file: assumptions/value_gap.yaml, note: "value-gap lens only"}
+      - {kind: flag, id: approval-clock}
+      - {kind: parameter, id: ac_permit_months_now, file: assumptions/levers/approval_clocks.yaml}
+      - {kind: parameter, id: ac_permit_months_log_sd, file: assumptions/levers/approval_clocks.yaml}
+      - {kind: parameter, id: ac_site_permit_months_now, file: assumptions/levers/approval_clocks.yaml}
+      - {kind: parameter, id: ac_time_cut_deemed, file: assumptions/levers/approval_clocks.yaml, note: "and ac_time_cut_fee_refund"}
+      - {kind: parameter, id: ac_certainty_deemed, file: assumptions/levers/approval_clocks.yaml, note: "and ac_certainty_fee_refund"}
+      - {kind: parameter, id: ac_permit_risk_share, file: assumptions/levers/approval_clocks.yaml}
+      - {kind: parameter, id: risk_premium_small_builder, file: assumptions/scenarios.yaml}
+      - {kind: parameter, id: land_share_of_cost, file: assumptions/scenarios.yaml}
+      - {kind: parameter, id: vg_predevelopment_share_of_direct, file: assumptions/value_gap.yaml}
+      - {kind: parameter, id: vg_approval_months_sf, file: assumptions/value_gap.yaml, note: "entitlement months: no encoded clock covers this stage, so the lever leaves it unchanged; the carry formula is the value-gap lens's"}
       - {kind: bill_definition, id: bills/definitions/sb1346.json}
-      - {kind: needs_capability, capability: "approval months and risk premium in scenario pro formas (deferred list: 'review regime')"}
-    range: {basis: pending, note: "Approval months before and after a shot clock; vg_approval_months_sf (2-12, central 5) is one national range (limit 20)."}
+    range:
+      basis: derived
+      value: 2.5
+      distribution: {type: triangular, min: 1, mode: 2.5, max: 6}
+      units: mean months from building-permit application to issuance, new single-family home, no clock
+      source: D'Amico, Soltas & Wang, "Where Is Housing Slow to Build, And Is It Getting Slower?", working paper, September 2026 (permit records of 60 US cities, 2000-2025)
+      citation: "Single-family permitting 0.2 years on average across cities; 1.6 months (2000) to 4.9 months (2023); Philadelphia 0.33 and Pittsburgh 0.66 years unadjusted, all projects"
+      rationale: >-
+        The time part is derived; the spread (log sd 0.75-2.0), time cuts, certainty factors and the permit-risk share
+        of the premium are judgment. Result: Pennsylvania wy_hb2 saves about 1.6 months (0.8-2.8), costs fall about
+        0.3% (carry) and the required return about 0.10 points (0.02-0.22), the larger channel.
+  - mechanism: M5
+    change: >-
+      Coverage: WY homes under 3,000 sq ft (0.67-0.82, Census SOC 2023-25); GA new 1-unit homes needing their own
+      land-disturbance permit (judgment 0.3-0.8). The response ramps in over fee_response_ramp_years, × demand absorption.
+    direction: raises
+    inputs:
+      - {kind: parameter, id: ac_share_under_3000_sqft, file: assumptions/levers/approval_clocks.yaml}
+      - {kind: parameter, id: ac_ga_site_permit_share, file: assumptions/levers/approval_clocks.yaml}
+      - {kind: parameter, id: share_penciling_now, file: assumptions/scenarios.yaml}
+      - {kind: parameter, id: yield_dispersion, file: assumptions/scenarios.yaml}
+      - {kind: parameter, id: fee_response_ramp_years, file: assumptions/scenarios.yaml}
+    range:
+      basis: derived
+      value: 0.78
+      distribution: {type: triangular, min: 0.67, mode: 0.78, max: 0.82}
+      units: share of new single-family homes under 3,000 sq ft (WY coverage)
+      source: US Census Bureau, Survey of Construction, Square Feet of Floor Area in New Single-Family Houses Completed (public domain)
+      citation: "United States 77% / 81% / 80% (2023-2025); Northeast 67% / 76% / 70%"
+      rationale: Coverage of the Wyoming size limit; the GA coverage is judgment.
 evidence:
   grade: limited
-  reason: Laws are recent; little measured evidence links deadlines to permits.
-  provisional: true
+  reason: >-
+    Permit durations are measured (one working paper), but no study measures homes added by a clock and no
+    before/after data exist for the encoded statutes (2025-26 laws); the risk-premium share that drives most of the
+    effect is judgment (0-15%).
+  provisional: false
 limits:
-  - Cannot say whether municipalities meet deadlines or deny more applications to avoid deemed approval.
+  - The permit-risk share of the risk premium is judgment; at its minimum (0) only the carry channel remains (about a third of a percent of cost) and homes added fall to a small fraction.
+  - Entitlement (zoning, subdivision) time is not shortened; none of the encoded clocks covers it, and vg_approval_months_sf stays the value-gap lens.
+  - Cannot say whether municipalities meet deadlines, deny more applications or demand more resubmissions to avoid deemed approval (in the time cut, judgment).
+  - "Not modeled: WY's 2-unit homes and its fee cut, GA's 2-business-day inspection rule and permit-status website, HB 2185's 60-day middle-housing clock, missing middle and TOD pro formas, ADU types other than detached."
+  - The permit-duration spread (log sd 0.75-2.0, centre 1.25) sits below what the source's two summary pairs imply (about 2.0-2.2), so months beyond a clock are likely understated (bias under; not changed after registration).
+  - "SB 1346 run: the current-law share of the ADU benchmark is recomputed with the clock, so the clock's effect on ADUs the current law already allows is left out (bias under); this is why New Hampshire, whose own ADU law covers most lots, shows about 0."
+  - One national range for today's permit times; no county measure. The SB 1346 effect is measured against that range, while the ADU benchmark's California calibration absorbs California's own review times.
 bias:
   direction: under
-  case: for bills with a deadline clause
-  reason: Shorter approval time is left out of every scenario run.
+  case: for new-home variants in Pennsylvania and New Hampshire what-if runs
+  reason: >-
+    Zoning and subdivision delays, the bigger part of approval time, are untouched, and the cross-city link between
+    permitting time and rents (D'Amico et al., Figure 2: about 39% higher rent per year of permitting) is far steeper
+    than a carrying cost; the duration spread used is below what the source implies; partly offset by the certainty
+    judgment, which could be too high where clocks are gamed.
 not_modeled_reason: >-
-  Scenario pro formas have no approval-time input; the review-regime item is on the deferred list, so this
-  stays not modeled before the freeze.
+  Off by default (E-080). A what-if scenario: the variants' terms are applied to the run's state; the PA SB 1346 clause
+  is a proposal (pending bill), not law.
 cross_check:
-  implementation: null
-  data: null
+  implementation: Wyoming HB 2 (effective 2026-07-01); Georgia SB 447 (2026); Arizona's comparison in third_party_review.yaml
+  data: >-
+    No before/after permit timelines or permit counts exist yet for any encoded clock. Consistency check against the
+    cross-city slope in D'Amico, Soltas & Wang (2026; about 3.8 fewer homes per 10,000 residents a year per year of
+    permitting, about 0.32 per month, Figure 2, not robust to all controls): Pennsylvania wy_hb2 at maturity adds about
+    197 homes a year (p50) for 1.57 months saved (p50), and with 13.0 million residents (2020 Census) that is about 0.10
+    per 10,000 residents per month (0.30x the slope, near the band's lower edge); New Hampshire 39 homes a year, 1.38
+    million residents, about 0.18 (0.57x). Inside the pre-registered 0.25x-4x band; below the slope, as expected for a
+    lever that leaves zoning and subdivision time alone. A ratio of medians, crude. A cross-sectional association, not an implementation outcome.
   retrocast: null
+records: [D-103, D-105, D-116, E-080]
 last_reviewed: "2026-10-17"
