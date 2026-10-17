@@ -152,5 +152,5 @@ cross_check:
     baseline. No out-of-sample check is possible yet: SB 15 took effect 2025-09-01, it covers tracts not yet platted,
     the latest permit year is 2025, and building permits do not record lot size.
   retrocast: houston_lot_size_2013
-records: [D-098, D-114, D-129, D-131, D-132, E-071, E-079, E-093, E-095, E-096]
+records: [D-098, D-114, D-129, D-131, D-132, D-134, E-071, E-079, E-093, E-095, E-096, E-098]
 last_reviewed: "2026-10-17"

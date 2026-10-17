@@ -1,0 +1,35 @@
+{
+ "experiment": "E-098",
+ "decision": "D-134",
+ "check": "SB 9 first-year lot splits, 13 cities, with the split pencil factor (gating for E-098)",
+ "mechanism_without_factor": {
+  "p10": 0.0538,
+  "p50": 0.1019,
+  "p90": 0.1939
+ },
+ "weighted_factor": 2.327,
+ "city_factors": {
+  "Anaheim city": 2.501,
+  "Bakersfield city": 1.323,
+  "Berkeley city": 2.519,
+  "Burbank city": 2.466,
+  "Danville town": 2.423,
+  "Long Beach city": 2.466,
+  "Los Angeles city": 2.466,
+  "Sacramento city": 1.728,
+  "San Diego city": 2.437,
+  "San Francisco city": 2.299,
+  "San Jose city": 2.579,
+  "Santa Maria city": 2.144,
+  "Saratoga city": 2.579
+ },
+ "mechanism_with_factor": {
+  "p10": 0.1252,
+  "p50": 0.2371,
+  "p90": 0.4511
+ },
+ "observed": 0.0737,
+ "ratio_median_to_observed": 3.22,
+ "rule": "PASS if the observed rate lies inside the scaled 80% range",
+ "verdict": "FAIL"
+}
