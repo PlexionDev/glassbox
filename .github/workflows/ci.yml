@@ -5,23 +5,36 @@
 #   rules      the Rules Gate (RULES-GATE.md §4a): gitleaks over full history,
 #              dependency licenses, data/PII/provenance/strategy scans, R11 trailers
 #   sbom       CycloneDX SBOMs for Python and npm (artifact; GitHub's SPDX export once public)
+#
+# Runs on the project's self-hosted macOS runner (D-120) while hosted Actions minutes are exhausted and the
+# repository is private: full CI on pull requests, pushes to the integration branch, and manual runs only.
+# Jobs from forks or outside pull requests never run on it; no repository secrets are used.
 
 name: CI
 
 on:
   push:
-    branches: ["**"]
+    branches: ["phase3/cross-validation"]
   pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, macOS, glassbox]
+    # Same-repository events only: never run code from a fork on the self-hosted runner.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.3.0
+        with:
+          version: "0.11.6"
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
@@ -33,10 +46,14 @@ jobs:
         run: bash scripts/test.sh
 
   reproduce:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, macOS, glassbox]
+    # Same-repository events only: never run code from a fork on the self-hosted runner.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.3.0
+        with:
+          version: "0.11.6"
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
@@ -58,12 +75,16 @@ jobs:
           make golden-ci
 
   rules:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, macOS, glassbox]
+    # Same-repository events only: never run code from a fork on the self-hosted runner.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0 # R1 scans the full history
       - uses: astral-sh/setup-uv@v10.3.0
+        with:
+          version: "0.11.6"
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
@@ -73,10 +94,12 @@ jobs:
           # Downloaded outside the checkout so the archive is never scanned as repo content (R4).
           cd "$RUNNER_TEMP"
           v=8.30.1
-          f=gitleaks_${v}_linux_x64.tar.gz
+          f=gitleaks_${v}_darwin_arm64.tar.gz
           curl -sSfL -o "$f" "https://github.com/gitleaks/gitleaks/releases/download/v${v}/${f}"
-          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $f" | sha256sum -c -
-          tar -xzf "$f" gitleaks && sudo mv gitleaks /usr/local/bin/ && rm "$f"
+          echo "b40ab0ae55c505963e365f271a8d3846efbc170aa17f2607f13df610a9aeb6a5  $f" | shasum -a 256 -c -
+          # No sudo on the runner: install into the job's temp folder and put it on PATH for this job.
+          mkdir -p "$RUNNER_TEMP/bin" && tar -xzf "$f" -C "$RUNNER_TEMP/bin" gitleaks && rm "$f"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
 
       - run: make setup
 
@@ -98,10 +121,14 @@ jobs:
           uv run --frozen python tools/rules_check.py --commits "$range"
 
   sbom:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, macOS, glassbox]
+    # Same-repository events only: never run code from a fork on the self-hosted runner.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.3.0
+        with:
+          version: "0.11.6"
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc

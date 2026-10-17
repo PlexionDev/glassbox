@@ -21,12 +21,14 @@
 
 name: CodeQL
 
+# DISABLED while the repository is private (D-120): manual runs only, and the workflow is also disabled in
+# GitHub. Before submission, once the repo is public: restore the push / pull_request / schedule triggers
+# below, re-enable the workflow, and confirm a passing run (CLAUDE.md §17 checklist).
+#   push: { branches: ["**"] }
+#   pull_request:
+#   schedule: [{ cron: "0 6 * * 1" }]   # weekly, Mondays 06:00 UTC
 on:
-  push:
-    branches: ["**"]
-  pull_request:
-  schedule:
-    - cron: "0 6 * * 1" # weekly, Mondays 06:00 UTC
+  workflow_dispatch:
 
 jobs:
   analyze:

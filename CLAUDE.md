@@ -249,6 +249,7 @@ Use the private reference SOURCES-AND-LICENSES.md and DATA-RECON-MISSION.md. Sum
 - [ ] No data files or samples that violate a license; no PII
 - [ ] README, LICENSE (Apache-2.0), Disclosures, Data Provenance complete
 - [ ] All gates pass on a clean clone
+- [ ] CodeQL re-enabled (restore its triggers, `gh workflow enable CodeQL`) and a run passes; decide whether CI goes back to hosted runners and remove the self-hosted runner if so (D-120)
 - [ ] Paul's explicit go-ahead
 
 ## 18. COPY AND MESSAGING GUIDE (applies to UI text, docs, briefs, CLI output, slides, video)
@@ -264,7 +265,7 @@ Use the private reference SOURCES-AND-LICENSES.md and DATA-RECON-MISSION.md. Sum
 ## 19. WHERE TO RESUME (keep current; technical state only)
 - Integration branch `phase3/cross-validation`; push with an explicit refspec (`git push origin <b>:refs/heads/<b>`). Work branches `stageD/<name>` in worktrees `~/Projects/permit-d-<name>`.
 - Freeze is criteria-based: `docs/TUNING-PROGRAM.md` (freeze criteria, items 1–11). Decisions D-080..D-117 in `docs/DECISIONS.md`; experiments in `validation/experiments.json`.
-- Branches pushed but not merged (2026-10-17): `stageD/retune` (E-072 kept as deviation, E-073 adopted, E-074 held; merging moves goldens — accept under E-072/E-073, regenerate the external benchmark panel and scorecard), `stageD/lever3` (E-080/D-116, golden byte-identical), `stageD/litmodel` (blind literature-benchmark forecasts, D-115; committed and timestamped, not yet scored).
+- Merged 2026-10-17: lever 3 (E-080/D-116) and the retune (E-072 deviation, E-073 adopted, E-074 held). Not merged: `stageD/litmodel` (blind literature-benchmark forecasts, D-115; committed and timestamped, not yet scored), `stageD/lever3b` (lever 3 follow-ups, D-119), `stageD/sealrev` (sealing review, D-118).
 - Remaining freeze items: levers 4 (single-stair) and 5 (manufactured/modular); score literature benchmarks after the blind forecasts land; golden re-run on the freeze candidate; Raleigh and Grand Rapids pre-registration; locked test set scored once; calibration card; freeze tag.
-- GitHub Actions is out of minutes until Nov 1: treat hosted CI as blocked, not passing. Rely on `make test`, golden checks and the Rules Gate until a self-hosted runner is green.
+- CI runs on a self-hosted macOS runner (D-120): pull requests, pushes to the integration branch and manual runs only; CodeQL disabled until public. Until a manual run passes on that runner, treat CI as blocked, not passing, and rely on `make test`, golden checks and the Rules Gate.
 - Private working notes (not part of the repo): `~/Projects/permit-private/STATUS.md`.
