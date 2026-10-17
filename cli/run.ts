@@ -69,6 +69,10 @@ import {
   summarize,
   APPROVAL_CLOCK_VARIANTS,
   type ApprovalClockVariant,
+  runSingleStair,
+  SINGLE_STAIR_VARIANTS,
+  type SingleStairVariant,
+  type SingleStairTerms,
   stationAreas,
   tornado,
   varianceShares,
@@ -181,6 +185,10 @@ const { values } = parseArgs({ options: {
   // bill's 14-day ADU clause, on the ADU benchmark). Its parameters are in assumptions/levers/approval_clocks.yaml,
   // read only with this flag. Adds an approval_clock_scenario block; no other output changes.
   "approval-clock": { type: "string" },
+  // Single-stair buildings (P1 lever 4, E-086, D-122; off unless given): mt_sb213, nh_sb282, co_hb1273, tn_sb2834,
+  // tx_sb2835 or id_h706 (statute register variants; small apartment buildings). Its parameters are in
+  // assumptions/levers/single_stair.yaml, read only with this flag. Adds a single_stair_scenario block; no other output changes.
+  "single-stair": { type: "string" },
 } });
 const stateFips = values.state!.padStart(2, "0");
 const REFERENCE_FIPS = "06"; // California: sibling evidence for the ADU scenario
@@ -191,6 +199,8 @@ const LSC_PARAMS = "assumptions/levers/lot_size_caps.yaml"; // P1 lever 2 (E-079
 const RP_PARAMS = "assumptions/reporting/rent_price.yaml"; // W6 rent-and-price block (E-081): reporting only, own draws
 const FMR_CROSSCHECK = "validation/w6/hud_fmr_county.json"; // HUD FMR at county internal points (cross-check only)
 const ACL_PARAMS = "assumptions/levers/approval_clocks.yaml"; // P1 lever 3 (E-080): read only with --approval-clock
+const SST_PARAMS = "assumptions/levers/single_stair.yaml"; // P1 lever 4 (E-086): read only with --single-stair
+const SINGLE_STAIR_STATE_FIPS: Record<string, string> = { MT: "30", NH: "33", CO: "08", TN: "47", TX: "48", ID: "16" }; // register id prefix → state
 const TOD_ANCHOR_GEOID = "24031"; // Montgomery County, MD: strong-market anchor for the TOD market factor (D-053)
 const SENSITIVITY_DRAWS = values["sensitivity-draws"] ? Number(values["sensitivity-draws"]) : 1000; // tornado re-runs use fewer draws; same seed
 const OUT_DIR = values["out-dir"]!;
@@ -261,6 +271,8 @@ if (values["approval-clock"] !== undefined) {
   const miss = missingOwnStateExclusions(t, stateFips, EXCLUDE.map((e) => `${e.place}:${e.county}`));
   if (miss.length) throw new Error(`--approval-clock ${values["approval-clock"]} in state ${stateFips}: add --exclude-places ${t.ownStateExclusions!.places.join(",")} (${t.ownStateExclusions!.reason})`);
 }
+if (values["single-stair"] !== undefined && !Object.keys(SINGLE_STAIR_VARIANTS).includes(values["single-stair"])) throw new Error(`--single-stair ${values["single-stair"]}: ${Object.keys(SINGLE_STAIR_VARIANTS).join(", ")}`);
+if (values["single-stair"] !== undefined && (values.place || values["as-of"])) throw new Error("--single-stair: county and state results only (not with --place or --as-of)");
 if (values["lot-size"] !== undefined && !/^\d{5}$/.test(values["lot-size"])) throw new Error(`--lot-size ${values["lot-size"]}: the 5-digit FIPS of the reference county`);
 if (values["place-structure"] === "1" && values["place-components"] !== "lot_size") throw new Error("--place-structure 1: only --place-components lot_size (with --lot-size)");
 if (values["place-components"] === "lot_size" && (values["place-structure"] !== "1" || !values["lot-size"])) throw new Error("--place-components lot_size: with --place-structure 1 and --lot-size");
@@ -451,7 +463,15 @@ async function main(): Promise<void> {
     if (errors.length) throw new Error(errors.join("\n"));
     return f;
   })() : undefined;
-  const known = (id: string) => [...files, ...(cbrFile ? [cbrFile] : []), ...(lscFile ? [lscFile] : []), ...(aclFile ? [aclFile] : [])].some((f) => f.parameters.some((q) => q.id === id));
+  // P1 lever 4 (E-086): the same pattern.
+  const SST = values["single-stair"] as SingleStairVariant | undefined;
+  const sstFile = SST ? (() => {
+    const f = parseYaml(readFileSync(SST_PARAMS, "utf8")) as AssumptionFile;
+    const errors = validateAssumptions(f, SST_PARAMS);
+    if (errors.length) throw new Error(errors.join("\n"));
+    return f;
+  })() : undefined;
+  const known = (id: string) => [...files, ...(cbrFile ? [cbrFile] : []), ...(lscFile ? [lscFile] : []), ...(aclFile ? [aclFile] : []), ...(sstFile ? [sstFile] : [])].some((f) => f.parameters.some((q) => q.id === id));
   for (const [id] of pins) if (!known(id)) throw new Error(`--set ${id}: unknown assumption`);
   const applyPins = (p: Draws) => { for (const [id, x] of pins) if (p.has(id)) p.set(id, new Float64Array(p.get(id)!.length).fill(x)); return p; };
   const params = applyPins(drawParameters(files, ids, draws, seed));
@@ -1168,6 +1188,36 @@ async function main(): Promise<void> {
         : { variant: x, five_year_total: roundRange(run(APPROVAL_CLOCK_VARIANTS[x], ap, x).state.total) });
     return { ...r, variant, checks, others };
   };
+  // Single-stair buildings (E-086, D-122): small apartment buildings (baseline × 2+ unit share × small-building share ×
+  // coverage); channel A the stair-and-corridor saving shifts the share that pencils, channel B newly usable small lots.
+  const runSingleStairLever = (variant: SingleStairVariant) => {
+    const sp: Draws = applyPins(new Map([...params, ...drawParameters([sstFile!], sstFile!.parameters.map((q) => q.id), draws, seed)]));
+    const terms = SINGLE_STAIR_VARIANTS[variant];
+    const every = (f: (d: number) => boolean) => Array.from({ length: draws }, (_, d) => d).every(f);
+    const run = (t: typeof terms, p: Draws = sp, name: SingleStairVariant = variant) =>
+      runSingleStair({ counties: contexts, baselineCountyYear: baseline.countyYearDraws!, variant: name, terms: t, years, draws, params: p });
+    const r = run(terms);
+    // E-086 plausibility checks, draw by draw: never negative; a lower story limit never raises homes; no saving and no
+    // small-lot gain gives no homes; the cost cut stays inside the saving share and the uplift is non-negative.
+    const lower = run({ ...terms, maxStories: (terms.maxStories - 1) as SingleStairTerms["maxStories"] });
+    const zp: Draws = new Map(sp);
+    for (const id of ["ss_cost_saving_share", "ss_small_lot_gain"]) zp.set(id, new Float64Array(draws));
+    const zero = run(terms, zp);
+    const sv = get(sp, "ss_cost_saving_share");
+    const checks = {
+      non_negative: r.countyYearDraws!.every((cy) => cy.every((yd) => yd.every((u) => u >= -1e-9))),
+      lower_story_limit_not_higher: every((d) => lower.stateTotalDraws[d]! <= r.stateTotalDraws[d]! + 1e-9),
+      no_saving_no_homes: every((d) => Math.abs(zero.stateTotalDraws[d]!) < 1e-9),
+      within_ranges: every((d) => r.effect.costCut[d]! >= 0 && r.effect.costCut[d]! <= sv[d]! + 1e-15 && r.effect.uplift[d]! >= 0),
+    };
+    const others = (Object.keys(SINGLE_STAIR_VARIANTS) as SingleStairVariant[]).filter((x) => x !== variant)
+      .map((x) => ({ variant: x, five_year_total: roundRange(run(SINGLE_STAIR_VARIANTS[x], sp, x).state.total) }));
+    // Ordering checks against the statewide 6-story variant (same draws): local options and lower limits never exceed it.
+    const mt = variant === "mt_sb213" ? r : run(SINGLE_STAIR_VARIANTS.mt_sb213, sp, "mt_sb213");
+    const ordering = Object.fromEntries((Object.keys(SINGLE_STAIR_VARIANTS) as SingleStairVariant[]).filter((x) => x !== "mt_sb213")
+      .map((x) => { const o = x === variant ? r : run(SINGLE_STAIR_VARIANTS[x], sp, x); return [`mt_sb213_not_below_${x}`, every((d) => o.stateTotalDraws[d]! <= mt.stateTotalDraws[d]! + 1e-9)]; }));
+    return { ...r, variant, checks: { ...checks, ...ordering }, others };
+  };
   const main = scenarios(params, draws, baseline.countyYearDraws!);
   // Per-scenario timing: a slider move recomputes one scenario at the live draw count with every input cached.
   const scenarioMs: Record<string, number> = {};
@@ -1197,6 +1247,8 @@ async function main(): Promise<void> {
   const lotCap = LSC ? timed("lot-size cap", () => runLotSizeCapLever(LSC)) : undefined;
   // Permit shot clocks / third-party review (E-080, D-116): off unless --approval-clock names a variant.
   const clock = ACL ? timed("approval clock", () => runApprovalClockLever(ACL)) : undefined;
+  // Single-stair buildings (E-086, D-122): off unless --single-stair names a variant.
+  const stair = SST ? timed("single stair", () => runSingleStairLever(SST)) : undefined;
   // A second ADU run with one assumption moved, as a slider would (hazard and context caches warm).
   const sliderParams: Draws = new Map(params);
   sliderParams.set("adu_ramp_years", new Float64Array(draws).fill(get(params, "adu_ramp_years")[0]! + 0.5));
@@ -1607,6 +1659,7 @@ async function main(): Promise<void> {
   if (CBR) runId.update(readFileSync(CBR_PARAMS)); // E-078: the lever's own parameter file, only when its flag is on
   if (LSC) runId.update(readFileSync(LSC_PARAMS)); // E-079: likewise
   if (ACL) runId.update(readFileSync(ACL_PARAMS)); // E-080: likewise
+  if (SST) runId.update(readFileSync(SST_PARAMS)); // E-086: likewise
   const codeHash = createHash("sha256");
   for (const f of readdirSync("model/src").filter((n) => n.endsWith(".ts")).sort()) {
     const src = readFileSync(`model/src/${f}`);
@@ -1622,7 +1675,7 @@ async function main(): Promise<void> {
   const drawFlags = (values.draws ? ` --draws ${draws}` : "") + (values["sensitivity-draws"] ? ` --sensitivity-draws ${SENSITIVITY_DRAWS}` : "") + pins.map(([id, x]) => ` --set ${id}=${x}`).join("") + (values["demand-shock"] ? ` --demand-shock ${values["demand-shock"]}` : "") + (values["credit-shock"] ? ` --credit-shock ${values["credit-shock"]}` : "")
     + (asOf ? ` --as-of ${asOf.as_of_date} --data-dir ${relative(process.cwd(), resolve(DATA))} --refit ${relative(process.cwd(), resolve(REFIT!))}` : REFIT ? ` --refit ${relative(process.cwd(), resolve(REFIT))}` : "") + (values.place ? ` --place ${values.place} --place-county ${values["place-county"]}` : "") + (PLACE_OTHER_COUNTIES.length ? ` --place-other-counties ${PLACE_OTHER_COUNTIES.join(",")} --place-primary-share ${values["place-primary-share"]}` : "")
     + (values["place-structure"] ? ` --place-structure ${values["place-structure"]}` : "") + (values["place-components"] !== "missing_middle,parking" ? ` --place-components ${values["place-components"]}` : "") + (values["score-years"] ? ` --score-years ${values["score-years"]}` : "") + (values["score-weights"] ? ` --score-weights ${values["score-weights"]}` : "") + (values.overlay !== "overlay.yaml" ? ` --overlay ${values.overlay}` : "")
-    + (values["lot-size"] ? ` --lot-size ${values["lot-size"]}` : "") + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "") + (CBR ? ` --commercial-by-right ${CBR}` : "") + (LSC ? ` --lot-size-cap ${LSC}` : "") + (ACL ? ` --approval-clock ${ACL}` : "");
+    + (values["lot-size"] ? ` --lot-size ${values["lot-size"]}` : "") + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "") + (CBR ? ` --commercial-by-right ${CBR}` : "") + (LSC ? ` --lot-size-cap ${LSC}` : "") + (ACL ? ` --approval-clock ${ACL}` : "") + (SST ? ` --single-stair ${SST}` : "");
   runId.update(drawFlags);
   const command = asOf
     ? `make setup && uv run python -m pipeline.retrocast build ${asOf.case_id} && node cli/run.ts --state ${stateFips}${drawFlags}`
@@ -1736,6 +1789,20 @@ async function main(): Promise<void> {
         : "a what-if run: the variant's terms are applied to this state; Wyoming, Arizona, Kansas and Georgia law is not this state's law",
       method: "E-080 (off by default; levers/permit_shot_clocks.yaml, levers/third_party_review.yaml): M4 only. Permit durations log-normal (mean ac_permit_months_now or ac_site_permit_months_now, log spread ac_permit_months_log_sd, derived in E-082); the clock (statutory days, plus a third party's review time for AZ) can only shorten the tail: months saved = time cut (by remedy) × E[(T − clock)+]; carry = interest (10-year Treasury + construction spread) on land and predevelopment spending (land_share_of_cost, vg_predevelopment_share_of_direct; ADUs: predevelopment only) for those months; required return cut = risk_premium_small_builder × ac_permit_risk_share × certainty (by remedy) × E[(T − clock)+] ÷ mean. New 1-unit homes (WY, AZ, KS, GA): share_penciling_now shifted by cost ratio × required-return ratio (σ), uplift on baseline 1-unit permits × coverage, ramped over fee_response_ramp_years, × demand absorption. KS (E-084): New Sec. 1(c)(2)'s 30-day deemed approval reaches (1 − ac_ks_by_right_excluded_share) × ac_ks_deemed_permit_stage_share of new 1-unit homes (both wide judgment); New Sec. 2's opt-in third-party review (30 + 15 days) reaches ac_ks_opt_in_share of the rest; homes = baseline 1-unit × (c1 u1 + (1 − c1) c2 u2), ramped, × absorption. ADUs (SB 1346 proposal): the ADU benchmark's county pro formas with costs and premium changed (California calibration rows unchanged); increment = with clock − without, over every ADU the clause covers on the reached lots (the benchmark's increment plus what the current law alone produces; E-083).",
       limits: "Not modeled: entitlement (zoning, subdivision) time, which none of the encoded clocks covers (vg_approval_months_sf stays the value-gap lens); for KS SB 418 (E-084), the deemed approval's 60- and 90-day plat clocks (subdivision stage), its ADUs and duplexes, and any land-use time it cuts (the share of permit-stage review it reaches and the share of homes its by-right exclusions remove are wide judgment ranges; the narrower reading of the stormwater exclusion is taken); GA SB 447's 2-business-day private-provider inspection rule and its permit-status website; WY's 10% fee cut for later requirements; denials or added conditions used to beat a clock; applicant fees for third-party review; time spent before an application is ruled complete (no completeness deadline in KS SB 418; WY's 10 business days are added); missing middle, TOD and other ADU types (no clock applied); 2-unit homes (WY covers them); for SB 1346, ADU types other than detached, which its clause also covers (bias under). The SB 1346 increment counts every ADU on the reached lots, current-law ADUs included (E-083); outside Pennsylvania it is a what-if applied statewide. The permit-risk share of the premium, the time cuts and the certainty factors are judgment." } } : {}),
+    ...(stair ? { single_stair_scenario: { ...scenarioJson(stair), variant: stair.variant, label: SINGLE_STAIR_VARIANTS[stair.variant].label,
+      register_ids: SINGLE_STAIR_VARIANTS[stair.variant].register, parameters_file: SST_PARAMS, max_stories: SINGLE_STAIR_VARIANTS[stair.variant].maxStories,
+      coverage_rule: SINGLE_STAIR_VARIANTS[stair.variant].coverage, target: "homes in small apartment buildings (10-29 homes), new and on newly usable small lots",
+      channels_five_year: { cost: roundRange(stair.costChannel.state.total), small_lots: roundRange(stair.smallLotChannel.state.total) },
+      effect: { cost_cut_share_of_total_cost: roundTo3(range(stair.effect.costCut)), pencil_uplift: roundTo3(range(stair.effect.uplift)) },
+      by_county: contexts.map((c, i) => ({ geoid: c.geoid, name: c.name, density_class: c.densityClass, share_multi_unit: Number(c.shareMultiUnit.toFixed(3)), coverage: roundTo2(stair.coverage[i]!),
+        five_year: roundRange(stair.counties[i]!.total) })),
+      other_variants: stair.others, plausibility_checks_by_draw: stair.checks,
+      checks_note: "consistency checks: true by construction of the formulas (regression guards), not evidence of plausibility",
+      what_if: SINGLE_STAIR_STATE_FIPS[SINGLE_STAIR_VARIANTS[stair.variant].register[0]!.slice(0, 2)] === stateFips
+        ? `this state's own law (${SINGLE_STAIR_VARIANTS[stair.variant].register[0]}): an increment over a baseline fitted to permits through the last data year, in which the law could barely show; conditions left to rule-making (e.g. NH's review board) are not encoded, and whether they are adopted is not checked`
+        : `a what-if run: the ${SINGLE_STAIR_VARIANTS[stair.variant].register[0]!.slice(0, 2)} statute's terms are applied to this state; this state's own single-stair law, if any, is not applied`,
+      method: "E-086 (off by default; levers/single_stair.yaml): flow = baseline × share in 2+ unit buildings × ss_small_building_share (10-29 homes, Census SOC) × coverage (statewide 1; local option ss_local_option_adoption_share; CO ss_co_scope_share_<density class> × ss_noncombustible_share). Channel A (M2): cost cut = ss_cost_saving_share (Pew 2025: 6-13% of construction) × (1 − land_share_of_cost); share_penciling_now shifted by 1 ÷ (1 − cut) (σ), uplift × ss_midrise_share × the story limit's reach (ss_share_4_stories, ss_share_5_stories). Channel B (M1): ss_small_lot_gain × (stories − 3) ÷ 3. Both ramped over ss_ramp_years, × demand absorption.",
+      limits: "Not modeled: zoning height and density limits on small lots (in ss_midrise_share and ss_small_lot_gain, judgment); the rent premium for family-sized, dual-aspect units; elevator rules (disclosed lever); NH's review-board conditions; CO's 4,000 sq ft floor cap, reporting and 2037 sunset; TN/TX/ID travel-distance, floor-area and stair-width conditions (taken as met by small-lot designs); which towns adopt a local option (one judgment share); the federal ROAD Act's HUD guidelines (non-binding); county differences in building-size mix (one national/regional range)." } } : {}),
     ...(MARKET_PARKING ? { middle_parking: "market: parking minimums removed for missing-middle buildings; builders provide required × (1 − parking_share_dropped) spaces" } : {}),
     outcome: "housing units authorized by building permits (Census BPS); scenarios are relative to current law",
     history_years: [input.years[0], lastYear],
@@ -1883,6 +1950,10 @@ async function main(): Promise<void> {
   if (clock) {
     console.log(`Permit clock (${APPROVAL_CLOCK_VARIANTS[clock.variant].label}; off by default, E-080):`);
     console.log(`  about ${fmtRange(clock.state.total)} additional ${clock.target === "new 1-unit homes" ? "homes" : "ADUs"} (${pct(clock.state.total)} of baseline); months saved ${clock.effect.saved.length ? range(clock.effect.saved).p50.toFixed(2) : "0"}; other variants: ${clock.others.map((o) => `${o.variant} ${o.five_year_total ? fmt(o.five_year_total.p50) : "not run (needs exclusions)"}`).join(", ")}.`);
+  }
+  if (stair) {
+    console.log(`Single-stair buildings (${SINGLE_STAIR_VARIANTS[stair.variant].label}; off by default, E-086):`);
+    console.log(`  about ${fmtRange(stair.state.total)} additional homes (${pct(stair.state.total)} of baseline): cost ${fmt(stair.costChannel.state.total.p50)}, small lots ${fmt(stair.smallLotChannel.state.total.p50)}; other variants: ${stair.others.map((o) => `${o.variant} ${fmt(o.five_year_total.p50)}`).join(", ")}.`);
   }
   console.log(`Fee benchmark (fees cut from $${fmt(feeBefore)} to $${fmt(feeBefore * (1 - cut))} per home):`);
   console.log(`  about ${fmtRange(fees.state.total)} additional homes (${pct(fees.state.total)} of baseline);`);

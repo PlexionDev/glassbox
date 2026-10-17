@@ -1,0 +1,169 @@
+{
+  "experiment": "E-086",
+  "decision": "D-122",
+  "years": [
+    2015,
+    2024
+  ],
+  "source": "US Census Bureau, Building Permits Survey, county annual (the processed county permit table, sealed rows dropped at load; public domain)",
+  "metric": "homes per 5+ unit building permitted (units_5p / bldgs_5p, summed over the years)",
+  "single_stair_places": {
+    "Seattle (King County, WA)": {
+      "geoids": [
+        "53033"
+      ],
+      "units_5p": 117806,
+      "bldgs_5p": 2150,
+      "homes_per_building": 54.8
+    },
+    "New York City (5 counties)": {
+      "geoids": [
+        "36005",
+        "36047",
+        "36061",
+        "36081",
+        "36085"
+      ],
+      "units_5p": 259315,
+      "bldgs_5p": 5036,
+      "homes_per_building": 51.5
+    },
+    "Honolulu (Honolulu County, HI)": {
+      "geoids": [
+        "15003"
+      ],
+      "units_5p": 12120,
+      "bldgs_5p": 322,
+      "homes_per_building": 37.6
+    }
+  },
+  "peer_counties": {
+    "Portland (Multnomah, OR)": {
+      "geoids": [
+        "41051"
+      ],
+      "units_5p": 33510,
+      "bldgs_5p": 740,
+      "homes_per_building": 45.3
+    },
+    "San Francisco (CA)": {
+      "geoids": [
+        "06075"
+      ],
+      "units_5p": 27561,
+      "bldgs_5p": 316,
+      "homes_per_building": 87.2
+    },
+    "Oakland (Alameda, CA)": {
+      "geoids": [
+        "06001"
+      ],
+      "units_5p": 35474,
+      "bldgs_5p": 1099,
+      "homes_per_building": 32.3
+    },
+    "Los Angeles (CA)": {
+      "geoids": [
+        "06037"
+      ],
+      "units_5p": 142533,
+      "bldgs_5p": 3807,
+      "homes_per_building": 37.4
+    },
+    "Denver (CO)": {
+      "geoids": [
+        "08031"
+      ],
+      "units_5p": 56827,
+      "bldgs_5p": 675,
+      "homes_per_building": 84.2
+    },
+    "Minneapolis (Hennepin, MN)": {
+      "geoids": [
+        "27053"
+      ],
+      "units_5p": 46528,
+      "bldgs_5p": 473,
+      "homes_per_building": 98.4
+    },
+    "Boston (Suffolk, MA)": {
+      "geoids": [
+        "25025"
+      ],
+      "units_5p": 34074,
+      "bldgs_5p": 928,
+      "homes_per_building": 36.7
+    },
+    "Philadelphia (PA)": {
+      "geoids": [
+        "42101"
+      ],
+      "units_5p": 43081,
+      "bldgs_5p": 1231,
+      "homes_per_building": 35.0
+    },
+    "Washington (DC)": {
+      "geoids": [
+        "11001"
+      ],
+      "units_5p": 47656,
+      "bldgs_5p": 484,
+      "homes_per_building": 98.5
+    },
+    "Chicago (Cook, IL)": {
+      "geoids": [
+        "17031"
+      ],
+      "units_5p": 60812,
+      "bldgs_5p": 1600,
+      "homes_per_building": 38.0
+    },
+    "Austin (Travis, TX)": {
+      "geoids": [
+        "48453"
+      ],
+      "units_5p": 128409,
+      "bldgs_5p": 3059,
+      "homes_per_building": 42.0
+    },
+    "Atlanta (Fulton, GA)": {
+      "geoids": [
+        "13121"
+      ],
+      "units_5p": 57149,
+      "bldgs_5p": 1327,
+      "homes_per_building": 43.1
+    },
+    "Pittsburgh (Allegheny, PA)": {
+      "geoids": [
+        "42003"
+      ],
+      "units_5p": 12409,
+      "bldgs_5p": 248,
+      "homes_per_building": 50.0
+    },
+    "Baltimore city (MD)": {
+      "geoids": [
+        "24510"
+      ],
+      "units_5p": 11089,
+      "bldgs_5p": 128,
+      "homes_per_building": 86.6
+    },
+    "San Diego (CA)": {
+      "geoids": [
+        "06073"
+      ],
+      "units_5p": 63448,
+      "bldgs_5p": 2355,
+      "homes_per_building": 26.9
+    }
+  },
+  "peer_median_homes_per_building": 43.1,
+  "single_stair_below_peer_median": {
+    "Seattle (King County, WA)": false,
+    "New York City (5 counties)": false,
+    "Honolulu (Honolulu County, HI)": true
+  },
+  "reading": "reported, not gating: a sign check of the mechanism (smaller buildings where one stair is allowed), heavily confounded"
+}
