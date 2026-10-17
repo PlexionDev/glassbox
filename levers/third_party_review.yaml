@@ -20,7 +20,7 @@ jurisdictions:
   - place: Kansas
     measure: SB 418 (2026, by-right housing development act) New Sec. 2; if a political subdivision that elects the section by ordinance or resolution does not act within 30 days, a licensed professional (PE), ICC-certified inspector or other approved person may review; results within 15 days; no extra fee
     primary_text: {status: verified, register_id: KS-SB418-2026, verified_by: null}
-    note: 'Register verdict "corrected" (opt-in only; not the "HOME Act"). Variant ks_sb418, clause 2: clock 30 + 15 days; coverage = opt-in share (judgment 0.05-0.4) of the homes the act''s New Sec. 1(c)(2) deemed approval does not reach. Since E-084 (D-121) that deemed approval is clause 1 of the variant (permit_shot_clocks.yaml, Kansas). PA ks_sb418 369 (93-1,184), of which clause 2 alone 118 (30-407); NH 75, clause 2 23.'
+    note: 'Register verdict "corrected" (opt-in only; not the "HOME Act"). Variant ks_sb418, clause 2: clock 30 + 15 days; coverage = opt-in share (judgment 0.05-0.4) of the homes the act''s New Sec. 1(c)(2) deemed approval does not reach. Since E-084 (D-121) that deemed approval is clause 1 of the variant (permit_shot_clocks.yaml, Kansas). PA ks_sb418 369 (93-1,184); clause 2''s own part 118 (30-407); NH 75, clause 2''s own part 23 (parts not additive).'
 mechanisms:
   - mechanism: M4
     change: >-

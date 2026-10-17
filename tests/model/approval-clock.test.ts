@@ -98,7 +98,7 @@ test("no coverage, or no time cut and no certainty ⇒ no homes", () => {
 test("direction: a later clock never raises homes; more months today never lowers them; deemed approval beats a fee refund on the same terms", () => {
   for (const v of NEW_HOME) {
     const t = APPROVAL_CLOCK_VARIANTS[v];
-    const a = run(v, [county()]), b = run(v, [county()], params(), { ...t, clockDays: t.clockDays * 2 });
+    const a = run(v, [county()]), b = run(v, [county()], params(), { ...t, clockDays: t.clockDays * 2, ...(t.fallback ? { fallback: { ...t.fallback, clockDays: t.fallback.clockDays * 2 } } : {}) });
     for (let d = 0; d < D; d++) assert.ok(b.stateTotalDraws[d]! <= a.stateTotalDraws[d]! + 1e-9, v);
     const slow = run(v, [county()], params({ ac_permit_months_now: [2, 3.5, 5, 7], ac_site_permit_months_now: [2, 3, 4, 5] }));
     for (let d = 0; d < D; d++) assert.ok(slow.stateTotalDraws[d]! >= a.stateTotalDraws[d]! - 1e-9, v);
@@ -183,8 +183,19 @@ test("KS SB 418 (E-084): deemed approval on the by-right, permit-stage share; op
   // More reach by the deemed approval never lowers homes when its uplift is at least the third party's (same draws).
   const lo = run("ks_sb418", [c], params({ ac_ks_deemed_permit_stage_share: 0.2 })), hi = run("ks_sb418", [c], params({ ac_ks_deemed_permit_stage_share: 0.8 }));
   for (let d = 0; d < D; d++) assert.ok(hi.stateTotalDraws[d]! >= lo.stateTotalDraws[d]! - 1e-9);
-  // Single-clause variants carry no fallback block.
+  // Single-clause variants carry no fallback block, and their draws are exactly the E-080 expression (bit for bit).
   assert.equal(run("wy_hb2", [c]).fallback, undefined);
+  for (const v of ["wy_hb2", "az_sb1353", "ga_sb447"] as ApprovalClockVariant[]) {
+    const t1 = APPROVAL_CLOCK_VARIANTS[v], r1 = run(v, [c], p), e1 = clockEffect(t1, p, T10, D);
+    for (let d = 0; d < D; d++) {
+      const after = pencilAfterCostRatio(p.get("share_penciling_now")![d]!, e1.costRatio[d]! * e1.returnRatio[d]!, g("yield_dispersion", d));
+      const u = Math.max(0, after / p.get("share_penciling_now")![d]! - 1), cov = r1.coverage[0]!.p50;
+      for (let h = 0; h < years.length; h++) {
+        const want = 1000 * (1 - c.shareMultiUnit) * cov * u * ramp(h + 1, g("fee_response_ramp_years", d)) * c.absorptionDraws![d]! * 1;
+        assert.equal(r1.countyYearDraws![0]![h]![d]!, want, `${v} draw ${d} year ${h}`);
+      }
+    }
+  }
   const file = parse(readFileSync("assumptions/levers/approval_clocks.yaml", "utf8")) as { parameters: { id: string; evidence: string }[] };
   for (const id of ["ac_ks_by_right_excluded_share", "ac_ks_deemed_permit_stage_share"]) assert.equal(file.parameters.find((q) => q.id === id)?.evidence, "judgment");
 });
