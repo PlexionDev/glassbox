@@ -1,0 +1,67 @@
+{
+ "positive_counties_only": {
+  "n": 18,
+  "rho_observed_value": 0.04,
+  "rho_observed_after": 0.015
+ },
+ "partial_rank_correlation_given_sf_homes": {
+  "observed_value": 0.335,
+  "observed_after": 0.418
+ },
+ "rho_any_tag_vs_sf_homes": 0.603,
+ "rho_after_mechanism_vs_value": 0.804,
+ "paired_bootstrap_rho_after_minus_before": {
+  "median": 0.255,
+  "ci90": [
+   0.074,
+   0.441
+  ]
+ },
+ "ventura": {
+  "geoid": "06111",
+  "county": "VENTURA",
+  "sf_detached": 185447.0,
+  "median_value": 822700.0,
+  "sb9_units": 95.0,
+  "lot_split_units": 91.0,
+  "records": 5,
+  "observed_per_1000": 0.5123,
+  "after_per_1000": 4.783,
+  "before_per_1000": 1.3427
+ },
+ "e093_first_year_check_with_e096_factor": {
+  "status": "non-gating disclosure (the E-096 rule did not include it); city factor = its county's split pencil factor p50 (ks_sb418 run on California), weighted by single-family homes; the E-095 range is scaled by it (draw-by-draw dependence ignored)",
+  "weighted_factor": 2.693,
+  "city_factors": {
+   "Anaheim city": 2.99,
+   "Bakersfield city": 1.358,
+   "Berkeley city": 3.076,
+   "Burbank city": 2.843,
+   "Danville town": 2.712,
+   "Long Beach city": 2.843,
+   "Los Angeles city": 2.843,
+   "Sacramento city": 1.77,
+   "San Diego city": 2.746,
+   "San Francisco city": 2.431,
+   "San Jose city": 3.45,
+   "Santa Maria city": 2.197,
+   "Saratoga city": 3.45
+  },
+  "scaled_range": {
+   "p10": 0.1449,
+   "p50": 0.2744,
+   "p90": 0.5221
+  },
+  "observed": 0.0737,
+  "observed_inside": false,
+  "ratio_median_to_observed": 3.72
+ },
+ "factor_bound": {
+  "note": "splitPencilFactor can reach 1/anchor (anchor uniform 0.02-0.20: a ceiling of 5-50); California county p50 factors range 0.73-3.71; no cap (a cap would change registered code)"
+ },
+ "county_join": {
+  "hcd_counties_with_records": 18,
+  "not_in_scored_rows": [],
+  "note": "names not in the scored rows are counties below 10,000 single-family homes or unmatched; listed so a failed join is visible"
+ }
+}
