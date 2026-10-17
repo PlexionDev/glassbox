@@ -16,11 +16,9 @@ status:
     - "First consideration, July 12, 2026"
 scenario: adu_benchmark
 overlay_note: >-
-  With existing parameters SB 1346 runs as the same Pennsylvania ADU benchmark as HB 2186. Its main
-  difference for homes — Philadelphia and Pittsburgh are outside the Municipalities Planning Code, so
-  outside the bill — has no model parameter yet; the two cities are listed under municipal_exclusions by
-  FIPS code. Until the model can drop them, the run overstates SB 1346 by the ADUs it counts in
-  Philadelphia County (all of it) and in Pittsburgh (part of Allegheny County).
+  SB 1346 runs as the Pennsylvania ADU benchmark without Philadelphia and Pittsburgh, which the
+  Municipalities Planning Code does not govern (--exclude-places): Philadelphia County drops out, and
+  Allegheny County's ADUs are scaled by its single-family detached homes outside Pittsburgh (ACS B25024).
 
 clauses:
   - id: units_per_lot
@@ -57,20 +55,32 @@ clauses:
 
   - id: jurisdiction
     topic: jurisdiction
-    section: "Title of Act 247 (the act amended)"
+    section: "Title of Act 247 (the act amended); MPC § 107 \"Municipality\""
     quote: "\"An act to empower cities of the second class A, and third"
     reading: >-
       The bill amends the Municipalities Planning Code, which governs cities of the second class A and
       third class, boroughs, incorporated towns, townships and counties of the second through eighth
-      classes. Cities of the first class (Philadelphia) and second class (Pittsburgh) are not in the act,
-      so the bill does not reach them. The bill itself names neither city.
+      classes. It excludes Philadelphia (a city of the first class) and Pittsburgh (a city of the second
+      class), which the Planning Code does not govern.
+    also_cites:
+      - source: MPC_ACT247_P6
+        quote: "\"Municipality,\" any city of the second class A or third"
+        reading: The Planning Code's definition of the municipalities it governs (section 107).
+      - source: MPC_ACT247_P6
+        quote: "home rule municipality, or any similar general purpose unit of"
+        caveat: true
+        reading: >-
+          Caveat: section 107 also lists "home rule municipality", and Philadelphia and Pittsburgh both have
+          home rule charters. The exclusion follows the standard reading that the Planning Code does not govern
+          cities of the first and second class; Rep. Inglis's office has been asked to confirm.
     values: {cities_of_first_class: false, cities_of_second_class: false, municipalities_excluded: Philadelphia and Pittsburgh (see municipal_exclusions)}
     model:
-      kind: not_modeled
-      reason: >-
-        No parameter or flag removes a county or municipality from a state run; see municipal_exclusions.
-        Philadelphia is all of Philadelphia County (42101); Pittsburgh is part of Allegheny County (42003).
-        The run overstates SB 1346 by the ADUs it places in the two cities.
+      kind: flag
+      flag: exclude-places
+      value_from: municipal_exclusions
+      note: >-
+        Philadelphia is all of Philadelphia County (42101), which drops out; Pittsburgh is part of Allegheny
+        County (42003), whose increment is scaled by the share of its homes outside the city.
 
   - id: unzoned_municipalities
     topic: unzoned_municipalities

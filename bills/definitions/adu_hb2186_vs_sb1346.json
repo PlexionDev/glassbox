@@ -9,6 +9,16 @@
     "SB 1346": 1747
   },
   "overlay_set_diff": {},
+  "overlay_flags_diff": {
+    "exclude-places": {
+      "HB 2186": null,
+      "SB 1346": "4260000:42101,4261000:42003"
+    }
+  },
+  "commands": {
+    "HB 2186": "node cli/run.ts --state 42",
+    "SB 1346": "node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003"
+  },
   "scenario": {
     "HB 2186": "adu_benchmark",
     "SB 1346": "adu_benchmark"
@@ -39,6 +49,31 @@
         "share_of_county": "part of the county",
         "basis_clause": "jurisdiction",
         "codes_source": "https://www2.census.gov/geo/docs/reference/codes2020/cousub/st42_pa_cousub2020.txt"
+      }
+    ]
+  },
+  "reach": {
+    "HB 2186": [
+      {
+        "document": "HB 2186 PN 3373",
+        "page": 2,
+        "line": 18,
+        "quote": "\"Municipality.\" A city, borough, incorporated town,"
+      }
+    ],
+    "SB 1346": [
+      {
+        "document": "SB 1346 PN 1747",
+        "page": 1,
+        "line": 2,
+        "quote": "\"An act to empower cities of the second class A, and third"
+      },
+      {
+        "document": "Pennsylvania Municipalities Planning Code (Act of July 31, 1968, P.L.805, No.247), official text, section 107 (page 6)",
+        "page": 6,
+        "line": 13,
+        "quote": "\"Municipality,\" any city of the second class A or third",
+        "reading": "The Planning Code's definition of the municipalities it governs (section 107)."
       }
     ]
   },
@@ -377,7 +412,7 @@
       },
       "SB 1346": {
         "clauses": [
-          "Title of Act 247 (the act amended) (p1 l2)"
+          "Title of Act 247 (the act amended); MPC § 107 \"Municipality\" (p1 l2)"
         ],
         "values": {
           "cities_of_first_class": false,
@@ -385,7 +420,7 @@
           "municipalities_excluded": "Philadelphia and Pittsburgh (see municipal_exclusions)"
         },
         "model": [
-          "not_modeled"
+          "flag"
         ],
         "parameters": []
       }
@@ -829,5 +864,5 @@
       }
     }
   ],
-  "note": "Topic values are what each bill's clauses say (read from the quoted text). Model mapping per topic: set = an overlay flag; default / structural = the model already matches; not_modeled = no existing parameter. With existing flags both ADU bills run as the same adu_benchmark for Pennsylvania; the difference that matters most for homes — the Senate bill's exclusion of Philadelphia and Pittsburgh — has no parameter yet, so it is listed here by FIPS code for the model to apply when it can."
+  "note": "Topic values are what each bill's clauses say (read from the quoted text). Model mapping per topic: set = a --set pin; flag = a scenario input (--exclude-places); default / structural = the model already matches; not_modeled = no model input. The difference that matters most for homes is reach: HB 2186 amends Title 53, whose 'Municipality' includes every city, so it reaches Philadelphia and Pittsburgh; SB 1346 amends the Municipalities Planning Code, whose 'Municipality' (section 107) covers cities of the second class A and third class, so it excludes Philadelphia (first class) and Pittsburgh (second class). The SB 1346 run applies the exclusion: Philadelphia County drops out and Allegheny County's increment is scaled by the share of its homes outside Pittsburgh."
 }

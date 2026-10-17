@@ -30,8 +30,11 @@
     "state_fips": "42",
     "scenario": "adu_benchmark",
     "set": {},
-    "command": "node cli/run.ts --state 42",
-    "note": "With existing parameters SB 1346 runs as the same Pennsylvania ADU benchmark as HB 2186. Its main difference for homes — Philadelphia and Pittsburgh are outside the Municipalities Planning Code, so outside the bill — has no model parameter yet; the two cities are listed under municipal_exclusions by FIPS code. Until the model can drop them, the run overstates SB 1346 by the ADUs it counts in Philadelphia County (all of it) and in Pittsburgh (part of Allegheny County)."
+    "flags": {
+      "exclude-places": "4260000:42101,4261000:42003"
+    },
+    "command": "node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003",
+    "note": "SB 1346 runs as the Pennsylvania ADU benchmark without Philadelphia and Pittsburgh, which the Municipalities Planning Code does not govern (--exclude-places): Philadelphia County drops out, and Allegheny County's ADUs are scaled by its single-family detached homes outside Pittsburgh (ACS B25024)."
   },
   "clauses": [
     {
@@ -108,7 +111,7 @@
     {
       "id": "jurisdiction",
       "topic": "jurisdiction",
-      "section": "Title of Act 247 (the act amended)",
+      "section": "Title of Act 247 (the act amended); MPC § 107 \"Municipality\"",
       "citation": {
         "page": 1,
         "line": 2,
@@ -116,15 +119,40 @@
         "line_end": 2,
         "quote": "\"An act to empower cities of the second class A, and third"
       },
-      "reading": "The bill amends the Municipalities Planning Code, which governs cities of the second class A and third class, boroughs, incorporated towns, townships and counties of the second through eighth classes. Cities of the first class (Philadelphia) and second class (Pittsburgh) are not in the act, so the bill does not reach them. The bill itself names neither city.",
+      "reading": "The bill amends the Municipalities Planning Code, which governs cities of the second class A and third class, boroughs, incorporated towns, townships and counties of the second through eighth classes. It excludes Philadelphia (a city of the first class) and Pittsburgh (a city of the second class), which the Planning Code does not govern.",
       "values": {
         "cities_of_first_class": false,
         "cities_of_second_class": false,
         "municipalities_excluded": "Philadelphia and Pittsburgh (see municipal_exclusions)"
       },
+      "supporting_citations": [
+        {
+          "source": "MPC_ACT247_P6",
+          "document": "Pennsylvania Municipalities Planning Code (Act of July 31, 1968, P.L.805, No.247), official text, section 107 (page 6)",
+          "page": 6,
+          "line": 13,
+          "page_end": 6,
+          "line_end": 13,
+          "quote": "\"Municipality,\" any city of the second class A or third",
+          "reading": "The Planning Code's definition of the municipalities it governs (section 107)."
+        },
+        {
+          "source": "MPC_ACT247_P6",
+          "document": "Pennsylvania Municipalities Planning Code (Act of July 31, 1968, P.L.805, No.247), official text, section 107 (page 6)",
+          "page": 6,
+          "line": 16,
+          "page_end": 6,
+          "line_end": 16,
+          "quote": "home rule municipality, or any similar general purpose unit of",
+          "reading": "Caveat: section 107 also lists \"home rule municipality\", and Philadelphia and Pittsburgh both have home rule charters. The exclusion follows the standard reading that the Planning Code does not govern cities of the first and second class; Rep. Inglis's office has been asked to confirm.",
+          "caveat": true
+        }
+      ],
       "model": {
-        "kind": "not_modeled",
-        "reason": "No parameter or flag removes a county or municipality from a state run; see municipal_exclusions. Philadelphia is all of Philadelphia County (42101); Pittsburgh is part of Allegheny County (42003). The run overstates SB 1346 by the ADUs it places in the two cities."
+        "kind": "flag",
+        "flag": "exclude-places",
+        "note": "Philadelphia is all of Philadelphia County (42101), which drops out; Pittsburgh is part of Allegheny County (42003), whose increment is scaled by the share of its homes outside the city.",
+        "value": "4260000:42101,4261000:42003"
       }
     },
     {
@@ -611,10 +639,11 @@
   ],
   "summary": {
     "clauses": 24,
-    "encoded": 9,
+    "encoded": 10,
     "set": 0,
     "default": 4,
     "structural": 5,
-    "not_modeled": 15
+    "flag": 1,
+    "not_modeled": 14
   }
 }

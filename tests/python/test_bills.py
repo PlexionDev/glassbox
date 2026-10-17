@@ -102,6 +102,10 @@ def test_every_cited_span_is_in_the_hashed_text(name):
     d = load(name)
     bt = reader.BillText(Path(d["source"]["text_path"]).read_text())
     cites = [c["citation"] for c in d["clauses"]] + [v for c in d["clauses"] for v in c.get("value_citations", {}).values()]
+    for c in d["clauses"]:
+        for sc in c.get("supporting_citations", []):  # quotes from a statute the bill amends, checked in its own hashed excerpt
+            other = reader.load_text(MANIFEST[sc["source"]])
+            assert len(sc["quote"].split()) < 15 and sc["quote"] in other.span(sc) and len(other.find_all(sc["quote"])) == 1
     assert len(cites) >= len(d["clauses"])
     for c in cites:
         assert len(c["quote"].split()) < 15, c["quote"]
@@ -122,6 +126,10 @@ def test_every_parameter_has_a_citation_and_exists(name):
             assert m["model_element"]["contains"] in Path(m["model_element"]["file"]).read_text()
         if m["kind"] == "not_modeled":
             assert m["reason"]
+    for k, v in d["overlay"]["flags"].items():
+        owner = [c for c in d["clauses"] if c["model"]["kind"] == "flag" and c["model"]["flag"] == k]
+        assert owner and owner[0]["model"]["value"] == v and f"--{k} {v}" in d["overlay"]["command"]
+        assert f'"{k}": {{' in Path("cli/run.ts").read_text()
     for k, v in d["overlay"]["set"].items():
         owner = [c for c in d["clauses"] if c["model"]["kind"] == "set" and c["model"]["parameter"] == k]
         assert owner and owner[0]["model"]["value"] == v
@@ -165,6 +173,20 @@ def test_quote_must_be_unique():
         bt.cite("shall take effect")
 
 
+def test_sb1346_home_rule_caveat_sits_in_its_own_definition():
+    sb = load("sb1346")
+    j = next(c for c in sb["clauses"] if c["id"] == "jurisdiction")
+    cav = [x for x in j["supporting_citations"] if x.get("caveat")]
+    assert len(cav) == 1 and "home rule municipality" in cav[0]["quote"] and "Inglis" in cav[0]["reading"]
+    for name in ["hb2186", "hb2185", "hb2155"]:
+        assert "caveat" not in json.dumps(load(name)).lower()
+
+
+def test_mpc_excerpt_is_hashed():
+    e = MANIFEST["MPC_ACT247_P6"]
+    assert reader.sha256_text(Path(e["text_path"]).read_text()) == e["text_sha256"] and e["excerpt_pages"] == [6]
+
+
 def test_owner_occupancy_mapping_still_holds():
     """The ADU bills' owner-occupancy clauses map to 'Pennsylvania has no current-law ADU entry'. If one is
     added to cli/run.ts, these mappings must be revisited."""
@@ -185,7 +207,13 @@ def test_house_vs_senate_adu_comparison():
     assert topics["max_size_cap_floor"]["HB 2186"]["values"]["cap_floor_sqft"] == 850
     assert topics["max_size_cap_floor"]["SB 1346"]["values"]["cap_floor_sqft"] == 1250
     assert topics["min_size_cap"]["SB 1346"]["values"]["min_floor_area_limit_sqft"] == 150
-    assert topics["jurisdiction"]["differs"] and topics["jurisdiction"]["SB 1346"]["model"] == ["not_modeled"]
+    assert topics["jurisdiction"]["differs"] and topics["jurisdiction"]["SB 1346"]["model"] == ["flag"]
+    assert d["overlay_flags_diff"] == {"exclude-places": {"HB 2186": None, "SB 1346": "4260000:42101,4261000:42003"}}
+    # Both reach quotes, and no caveat outside SB 1346's own definition.
+    quotes = {r["quote"] for rows in d["reach"].values() for r in rows}
+    assert '"Municipality." A city, borough, incorporated town,' in quotes
+    assert '"Municipality," any city of the second class A or third' in quotes
+    assert "caveat" not in json.dumps(d).lower()
     for m in excl.values():
         sb = load("sb1346")
         assert m["basis_clause"] in {c["id"] for c in sb["clauses"]}

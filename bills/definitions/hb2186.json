@@ -32,6 +32,7 @@
     "state_fips": "42",
     "scenario": "adu_benchmark",
     "set": {},
+    "flags": {},
     "command": "node cli/run.ts --state 42",
     "note": "With existing parameters HB 2186 runs as the ADU benchmark for Pennsylvania unchanged: one detached ADU per single-family lot, no added parking, no owner-occupancy rule (Pennsylvania has no current-law ADU hook in cli/run.ts). Clauses marked not_modeled are where the bill differs from that run."
   },
@@ -606,6 +607,7 @@
     "set": 0,
     "default": 4,
     "structural": 7,
+    "flag": 0,
     "not_modeled": 13
   }
 }

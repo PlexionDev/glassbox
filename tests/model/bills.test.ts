@@ -1,7 +1,7 @@
 /**
  * Bill overlays load in the model (dry run, no data needed).
  *
- * Each bills/definitions/<bill>.json names a scenario and `--set` pins. This checks them the way
+ * Each bills/definitions/<bill>.json names a scenario, `--set` pins and scenario inputs (flags). This checks them the way
  * cli/run.ts does: every pinned id is a known assumption, the value is a number, the assumption file
  * still validates with the pin applied, the pin reaches the parameter draws, and the scenario name is
  * one the model reports.
@@ -42,10 +42,18 @@ test("every bill names a scenario the model reports", () => {
   for (const d of bills) assert.ok(benchmarksSource.includes(`"${d.overlay.scenario}"`), `${d.bill}: ${d.overlay.scenario}`);
 });
 
-test("HB 2185 caps the missing-middle building at four homes; the ADU and parking bills pin nothing", () => {
-  const by = Object.fromEntries(bills.map((d) => [d.bill, d.overlay.set]));
-  assert.deepEqual(by["HB 2185"], { middle_max_units: 4 });
-  assert.deepEqual(by["HB 2186"], {});
-  assert.deepEqual(by["SB 1346"], {});
-  assert.deepEqual(by["HB 2155"], {});
+test("overlay pins and scenario inputs per bill", () => {
+  const by = Object.fromEntries(bills.map((d) => [d.bill, { set: d.overlay.set, flags: d.overlay.flags }]));
+  assert.deepEqual(by["HB 2185"], { set: { middle_max_units: 4 }, flags: { "middle-parking": "market" } });
+  assert.deepEqual(by["HB 2186"], { set: {}, flags: {} });
+  assert.deepEqual(by["SB 1346"], { set: {}, flags: { "exclude-places": "4260000:42101,4261000:42003" } });
+  assert.deepEqual(by["HB 2155"], { set: {}, flags: {} });
+});
+
+test("every overlay flag is a cli/run.ts option, written as the command uses it", () => {
+  const cli = readFileSync("cli/run.ts", "utf8");
+  for (const d of bills) for (const [k, v] of Object.entries(d.overlay.flags as Record<string, string>)) {
+    assert.ok(cli.includes(`"${k}": { type: "string"`), `${d.bill}: --${k}`);
+    assert.ok((d.overlay.command as string).includes(` --${k} ${v}`), d.bill);
+  }
 });

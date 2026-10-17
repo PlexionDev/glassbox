@@ -4,80 +4,287 @@
   "description": "One Pennsylvania bill read clause by clause (bills/reader.py). The overlay runs through existing CLI flags only.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "bill", "title", "session", "chamber", "prime_sponsor", "printers_number", "source", "status", "overlay", "clauses", "municipal_exclusions", "absence_checks", "summary"],
+  "required": [
+    "schema_version",
+    "bill",
+    "title",
+    "session",
+    "chamber",
+    "prime_sponsor",
+    "printers_number",
+    "source",
+    "status",
+    "overlay",
+    "clauses",
+    "municipal_exclusions",
+    "absence_checks",
+    "summary"
+  ],
   "properties": {
-    "schema_version": {"type": "integer", "enum": [1]},
-    "bill": {"type": "string", "pattern": "^(HB|SB) \\d+$"},
-    "title": {"type": "string", "minLength": 1},
-    "session": {"type": "string", "minLength": 1},
-    "chamber": {"type": "string", "enum": ["House", "Senate"]},
-    "prime_sponsor": {"type": "string", "minLength": 1},
-    "printers_number": {"type": "integer", "minimum": 1},
+    "schema_version": {
+      "type": "integer",
+      "enum": [
+        1
+      ]
+    },
+    "bill": {
+      "type": "string",
+      "pattern": "^(HB|SB) \\d+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "session": {
+      "type": "string",
+      "minLength": 1
+    },
+    "chamber": {
+      "type": "string",
+      "enum": [
+        "House",
+        "Senate"
+      ]
+    },
+    "prime_sponsor": {
+      "type": "string",
+      "minLength": 1
+    },
+    "printers_number": {
+      "type": "integer",
+      "minimum": 1
+    },
     "source": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["pdf_url", "bill_page_url", "retrieved", "pdf_sha256", "pdf_bytes", "text_path", "text_sha256", "extraction"],
+      "required": [
+        "pdf_url",
+        "bill_page_url",
+        "retrieved",
+        "pdf_sha256",
+        "pdf_bytes",
+        "text_path",
+        "text_sha256",
+        "extraction"
+      ],
       "properties": {
-        "pdf_url": {"type": "string", "pattern": "^https://www\\.palegis\\.us/legislation/bills/text/PDF/"},
-        "bill_page_url": {"type": "string", "pattern": "^https://www\\.palegis\\.us/legislation/bills/"},
-        "retrieved": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
-        "pdf_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
-        "pdf_bytes": {"type": "integer", "minimum": 1},
-        "text_path": {"type": "string", "pattern": "^bills/sources/.+\\.txt$"},
-        "text_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
-        "extraction": {"type": "string", "minLength": 1}
+        "pdf_url": {
+          "type": "string",
+          "pattern": "^https://www\\.palegis\\.us/legislation/bills/text/PDF/"
+        },
+        "bill_page_url": {
+          "type": "string",
+          "pattern": "^https://www\\.palegis\\.us/legislation/bills/"
+        },
+        "retrieved": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "pdf_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "pdf_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "text_path": {
+          "type": "string",
+          "pattern": "^bills/sources/.+\\.txt$"
+        },
+        "text_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "extraction": {
+          "type": "string",
+          "minLength": 1
+        }
       }
     },
     "status": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["as_of", "source_url", "last_action", "history"],
+      "required": [
+        "as_of",
+        "source_url",
+        "last_action",
+        "history"
+      ],
       "properties": {
-        "as_of": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
-        "source_url": {"type": "string", "pattern": "^https://www\\.palegis\\.us/"},
-        "last_action": {"type": "string", "minLength": 1},
-        "history": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+        "as_of": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "source_url": {
+          "type": "string",
+          "pattern": "^https://www\\.palegis\\.us/"
+        },
+        "last_action": {
+          "type": "string",
+          "minLength": 1
+        },
+        "history": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
       }
     },
     "overlay": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["state_fips", "scenario", "set", "command", "note"],
+      "required": [
+        "state_fips",
+        "scenario",
+        "set",
+        "flags",
+        "command",
+        "note"
+      ],
       "properties": {
-        "state_fips": {"type": "string", "enum": ["42"]},
-        "scenario": {"type": "string", "enum": ["adu_benchmark", "missing_middle_benchmark", "parking_benchmark", "tod_benchmark", "fee_benchmark"]},
-        "set": {"type": "object", "additionalProperties": {"type": "number"}},
-        "command": {"type": "string", "pattern": "^node cli/run\\.ts --state 42( --set [a-z0-9_]+=[0-9.eE+-]+)*$"},
-        "note": {"type": "string", "minLength": 1}
+        "state_fips": {
+          "type": "string",
+          "enum": [
+            "42"
+          ]
+        },
+        "scenario": {
+          "type": "string",
+          "enum": [
+            "adu_benchmark",
+            "missing_middle_benchmark",
+            "parking_benchmark",
+            "tod_benchmark",
+            "fee_benchmark"
+          ]
+        },
+        "set": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "command": {
+          "type": "string",
+          "pattern": "^node cli/run\\.ts --state 42( --set [a-z0-9_]+=[0-9.eE+-]+)*( --exclude-places [0-9:,]+)?( --middle-parking market)?$"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "flags": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "exclude-places": {
+              "type": "string",
+              "pattern": "^\\d{7}:\\d{5}(,\\d{7}:\\d{5})*$"
+            },
+            "middle-parking": {
+              "type": "string",
+              "enum": [
+                "market"
+              ]
+            }
+          }
+        }
       }
     },
-    "clauses": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/clause"}},
-    "municipal_exclusions": {"type": "array", "items": {"$ref": "#/$defs/exclusion"}},
+    "clauses": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/clause"
+      }
+    },
+    "municipal_exclusions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/exclusion"
+      }
+    },
     "absence_checks": {
       "type": "array",
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["topic", "patterns", "matches", "reading"],
+        "required": [
+          "topic",
+          "patterns",
+          "matches",
+          "reading"
+        ],
         "properties": {
-          "topic": {"type": "string", "minLength": 1},
-          "patterns": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
-          "matches": {"type": "array", "items": {"type": "object"}},
-          "reading": {"type": "string", "minLength": 1}
+          "topic": {
+            "type": "string",
+            "minLength": 1
+          },
+          "patterns": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "matches": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "reading": {
+            "type": "string",
+            "minLength": 1
+          }
         }
       }
     },
     "summary": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["clauses", "encoded", "set", "default", "structural", "not_modeled"],
+      "required": [
+        "clauses",
+        "encoded",
+        "set",
+        "default",
+        "structural",
+        "flag",
+        "not_modeled"
+      ],
       "properties": {
-        "clauses": {"type": "integer", "minimum": 1},
-        "encoded": {"type": "integer", "minimum": 0},
-        "set": {"type": "integer", "minimum": 0},
-        "default": {"type": "integer", "minimum": 0},
-        "structural": {"type": "integer", "minimum": 0},
-        "not_modeled": {"type": "integer", "minimum": 0}
+        "clauses": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "encoded": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "set": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "default": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "structural": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "not_modeled": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "flag": {
+          "type": "integer",
+          "minimum": 0
+        }
       }
     }
   },
@@ -85,66 +292,280 @@
     "citation": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["page", "line", "page_end", "line_end", "quote"],
+      "required": [
+        "page",
+        "line",
+        "page_end",
+        "line_end",
+        "quote"
+      ],
       "properties": {
-        "page": {"type": "integer", "minimum": 1},
-        "line": {"type": "integer", "minimum": 1},
-        "page_end": {"type": "integer", "minimum": 1},
-        "line_end": {"type": "integer", "minimum": 1},
-        "quote": {"type": "string", "minLength": 1}
+        "page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "page_end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "line_end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1
+        }
       }
     },
     "clause": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "topic", "section", "citation", "reading", "values", "model"],
+      "required": [
+        "id",
+        "topic",
+        "section",
+        "citation",
+        "reading",
+        "values",
+        "model"
+      ],
       "properties": {
-        "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
-        "topic": {"type": "string", "pattern": "^[a-z0-9_]+$"},
-        "section": {"type": "string", "minLength": 1},
-        "citation": {"$ref": "#/$defs/citation"},
-        "reading": {"type": "string", "minLength": 1},
-        "values": {"type": "object", "additionalProperties": {"type": ["string", "number", "integer", "boolean"]}},
-        "value_citations": {"type": "object", "additionalProperties": {"$ref": "#/$defs/citation"}},
-        "model": {"$ref": "#/$defs/model"}
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "topic": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "section": {
+          "type": "string",
+          "minLength": 1
+        },
+        "citation": {
+          "$ref": "#/$defs/citation"
+        },
+        "reading": {
+          "type": "string",
+          "minLength": 1
+        },
+        "values": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean"
+            ]
+          }
+        },
+        "value_citations": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/citation"
+          }
+        },
+        "model": {
+          "$ref": "#/$defs/model"
+        },
+        "supporting_citations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/supportingCitation"
+          }
+        }
       }
     },
     "model": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["kind"],
+      "required": [
+        "kind"
+      ],
       "properties": {
-        "kind": {"type": "string", "enum": ["set", "default", "structural", "not_modeled"]},
-        "parameter": {"type": "string", "pattern": "^[a-z0-9_]+$"},
-        "parameter_file": {"type": "string", "pattern": "^assumptions/.+\\.yaml$"},
-        "current_value": {"type": "number"},
-        "value": {"type": "number"},
+        "kind": {
+          "type": "string",
+          "enum": [
+            "set",
+            "default",
+            "structural",
+            "flag",
+            "not_modeled"
+          ]
+        },
+        "parameter": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "parameter_file": {
+          "type": "string",
+          "pattern": "^assumptions/.+\\.yaml$"
+        },
+        "current_value": {
+          "type": "number"
+        },
+        "value": {
+          "type": [
+            "number",
+            "string"
+          ]
+        },
         "model_element": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["file", "contains"],
-          "properties": {"file": {"type": "string", "minLength": 1}, "contains": {"type": "string", "minLength": 1}}
+          "required": [
+            "file",
+            "contains"
+          ],
+          "properties": {
+            "file": {
+              "type": "string",
+              "minLength": 1
+            },
+            "contains": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
         },
-        "reason": {"type": "string", "minLength": 1},
-        "note": {"type": "string", "minLength": 1},
-        "gap": {"type": "string", "minLength": 1}
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "gap": {
+          "type": "string",
+          "minLength": 1
+        },
+        "flag": {
+          "type": "string",
+          "enum": [
+            "exclude-places",
+            "middle-parking"
+          ]
+        }
       }
     },
     "exclusion": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["name", "municipal_class", "state_fips", "county_fips", "county_name", "place_fips", "mcd_fips", "share_of_county", "basis_clause", "codes_source"],
+      "required": [
+        "name",
+        "municipal_class",
+        "state_fips",
+        "county_fips",
+        "county_name",
+        "place_fips",
+        "mcd_fips",
+        "share_of_county",
+        "basis_clause",
+        "codes_source"
+      ],
       "properties": {
-        "name": {"type": "string", "minLength": 1},
-        "municipal_class": {"type": "string", "minLength": 1},
-        "state_fips": {"type": "string", "pattern": "^42$"},
-        "county_fips": {"type": "string", "pattern": "^42\\d{3}$"},
-        "county_name": {"type": "string", "minLength": 1},
-        "place_fips": {"type": "string", "pattern": "^42\\d{5}$"},
-        "mcd_fips": {"type": "string", "pattern": "^42\\d{8}$"},
-        "share_of_county": {"type": "string", "minLength": 1},
-        "basis_clause": {"type": "string", "pattern": "^[a-z0-9_]+$"},
-        "codes_source": {"type": "string", "pattern": "^https://www2\\.census\\.gov/"}
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "municipal_class": {
+          "type": "string",
+          "minLength": 1
+        },
+        "state_fips": {
+          "type": "string",
+          "pattern": "^42$"
+        },
+        "county_fips": {
+          "type": "string",
+          "pattern": "^42\\d{3}$"
+        },
+        "county_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "place_fips": {
+          "type": "string",
+          "pattern": "^42\\d{5}$"
+        },
+        "mcd_fips": {
+          "type": "string",
+          "pattern": "^42\\d{8}$"
+        },
+        "share_of_county": {
+          "type": "string",
+          "minLength": 1
+        },
+        "basis_clause": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "codes_source": {
+          "type": "string",
+          "pattern": "^https://www2\\.census\\.gov/"
+        }
+      }
+    },
+    "supportingCitation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "document",
+        "page",
+        "line",
+        "page_end",
+        "line_end",
+        "quote",
+        "reading"
+      ],
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "document": {
+          "type": "string",
+          "minLength": 1
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "page_end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "line_end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reading": {
+          "type": "string",
+          "minLength": 1
+        },
+        "caveat": {
+          "type": "boolean",
+          "enum": [
+            true
+          ]
+        }
       }
     }
   }

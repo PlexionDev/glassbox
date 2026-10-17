@@ -1,8 +1,9 @@
 """Bill reader — Pennsylvania bills, clause by clause, with receipts.
 
 What:   Turns the official text of a bill into a machine-readable definition the
-        model can run as a scenario overlay, through existing flags only
-        (`node cli/run.ts --state 42 --set id=value ...`, then the named scenario).
+        model can run as a scenario overlay through the CLI's flags
+        (`node cli/run.ts --state 42 [--set id=value ...] [--exclude-places ...]
+        [--middle-parking market]`, then the named scenario).
           fetch  downloads each bill's current printer's number (PDF) from the
                  Pennsylvania General Assembly site, records its SHA-256, and
                  writes the text as numbered lines ("p<page> l<line>: text",
@@ -15,7 +16,8 @@ What:   Turns the official text of a bill into a machine-readable definition the
 Why:    Bill reading is rule-based (CLAUDE.md §2: no AI computes or reads for
         the model). Each operative clause is located by a short quoted span
         (under 15 words) that must occur exactly once in the hashed text; the
-        reader derives the page and line numbers itself, and any number a
+        reader derives the page and line numbers itself (a clause may also cite
+        a statute the bill amends, from a hashed excerpt), and any number a
         clause sets is extracted from that quote by a regular expression, so
         every value traces to the official words.
 Mapping kinds (per clause):
@@ -24,6 +26,10 @@ Mapping kinds (per clause):
           default       the clause matches an existing assumption's current value;
           structural    the clause matches how the model is built (a named code
                         or file element, checked by the tests), with no parameter;
+          flag          the clause is applied by a scenario input of the CLI (D-082):
+                        --exclude-places (municipalities a bill does not reach) or
+                        --middle-parking market (parking minimums removed for
+                        missing-middle buildings);
           not_modeled   no existing parameter expresses the clause; the reason
                         says what the run therefore over- or understates.
         No parameter is invented: `set` and `default` must name an id that
@@ -54,7 +60,9 @@ DEFS = BILLS / "definitions"
 MANIFEST = SOURCES / "manifest.json"
 RAW = ROOT / "data" / "raw" / "bills"  # PDFs are not committed (git-ignored data/); the manifest keeps their checksums
 
-KINDS = ("set", "default", "structural", "not_modeled")
+KINDS = ("set", "default", "structural", "flag", "not_modeled")
+# Scenario inputs a clause may map to (cli/run.ts options; D-082), with the values each accepts.
+FLAGS = {"exclude-places": re.compile(r"^\d{7}:\d{5}(,\d{7}:\d{5})*$"), "middle-parking": re.compile(r"^market$")}
 MAX_QUOTE_WORDS = 14  # "under 15 words"
 WORD_NUMBERS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6}
 LINE_RX = re.compile(r"^p(\d+) l(\d+): (.*)$")
@@ -67,18 +75,31 @@ def sha256_text(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
-def pdf_to_lines(pdf_path: Path) -> str:
-    """The bill's numbered lines: 'p<page> l<line>: text', whitespace collapsed. Unnumbered lines (headers,
-    sponsor lists, the footer) are dropped; they hold no operative text."""
+def pdf_to_lines(pdf_path: Path, pages: list[int] | None = None) -> str:
+    """A bill's numbered lines: 'p<page> l<line>: text', whitespace collapsed. Unnumbered lines (headers,
+    sponsor lists, the footer) are dropped; they hold no operative text. With `pages` (a statute excerpt, whose
+    pages carry no margin numbers), only those pages are kept and lines are counted from the top of each page."""
     import pypdf
 
     out = []
     for i, page in enumerate(pypdf.PdfReader(str(pdf_path)).pages, start=1):
+        if pages is not None:
+            if i in pages:
+                rows = [re.sub(r"\s+", " ", r).strip() for r in page.extract_text().splitlines()]
+                out += [f"p{i} l{n}: {r}" for n, r in enumerate((r for r in rows if r), start=1)]
+            continue
         for raw in page.extract_text(extraction_mode="layout").splitlines():
             m = re.match(r"^\s*(\d+)\s\s(.*)$", raw)
             if m:
                 out.append(f"p{i} l{int(m.group(1))}: " + re.sub(r"\s+", " ", m.group(2)).strip())
     return "\n".join(out) + "\n"
+
+
+def load_text(src: dict) -> "BillText":
+    text = (ROOT / src["text_path"]).read_text()
+    if sha256_text(text) != src["text_sha256"]:
+        raise ValueError(f"{src['text_path']}: SHA-256 differs from the manifest — rerun `fetch`")
+    return BillText(text)
 
 
 class BillText:
@@ -176,11 +197,8 @@ def extract_value(spec, quote: str, where: str):
 
 def read_bill(rules: dict, manifest: dict, assumptions: dict) -> dict:
     src = manifest[rules["source"]]
-    text = (ROOT / src["text_path"]).read_text()
-    if sha256_text(text) != src["text_sha256"]:
-        raise ValueError(f"{src['text_path']}: SHA-256 differs from the manifest — rerun `fetch`")
-    bt = BillText(text)
-    clauses, overlay_set = [], {}
+    bt = load_text(src)
+    clauses, overlay_set, overlay_flags = [], {}, {}
     for c in rules["clauses"]:
         where = f"{rules['bill']}:{c['id']}"
         if len(c["quote"].split()) > MAX_QUOTE_WORDS:
@@ -193,7 +211,7 @@ def read_bill(rules: dict, manifest: dict, assumptions: dict) -> dict:
                 if len(v["quote"].split()) > MAX_QUOTE_WORDS:
                     raise ValueError(f"{where}.{k}: quote has more than {MAX_QUOTE_WORDS} words")
                 value_citations[k] = bt.cite(v["quote"])
-        model = dict(c["model"])
+        model = json.loads(json.dumps(c["model"]))  # a copy: the rules stay as loaded
         kind = model["kind"]
         if kind not in KINDS:
             raise ValueError(f"{where}: model.kind {kind!r} not in {KINDS}")
@@ -216,19 +234,39 @@ def read_bill(rules: dict, manifest: dict, assumptions: dict) -> dict:
             f = ROOT / el["file"]
             if not f.exists() or el["contains"] not in f.read_text():
                 raise ValueError(f"{where}: model element {el} not found — re-check this mapping")
+        if kind == "flag":
+            name = model["flag"]
+            if name not in FLAGS or f'"{name}": {{' not in (ROOT / "cli/run.ts").read_text():
+                raise ValueError(f"{where}: flag {name!r} is not a cli/run.ts scenario input")
+            if model.get("value_from") == "municipal_exclusions":
+                model.pop("value_from")
+                model["value"] = ",".join(f"{m['place_fips']}:{m['county_fips']}" for m in rules["municipal_exclusions"])
+            if not FLAGS[name].match(str(model["value"])):
+                raise ValueError(f"{where}: --{name} {model['value']!r} is not a value it accepts")
+            if name in overlay_flags:
+                raise ValueError(f"{where}: --{name} is already set by another clause")
+            overlay_flags[name] = model["value"]
         if kind == "not_modeled" and not model.get("reason"):
             raise ValueError(f"{where}: not_modeled needs a reason")
+        supporting = []
+        for sc in c.get("also_cites", []):
+            if len(sc["quote"].split()) > MAX_QUOTE_WORDS:
+                raise ValueError(f"{where}: supporting quote has more than {MAX_QUOTE_WORDS} words")
+            other = manifest[sc["source"]]
+            supporting.append({"source": sc["source"], "document": other["document"], **load_text(other).cite(sc["quote"]), "reading": sc["reading"],
+                               **({"caveat": True} if sc.get("caveat") else {})})
         clauses.append({
             "id": c["id"], "topic": c["topic"], "section": c["section"],
             "citation": bt.cite(c["quote"]), "reading": c["reading"], "values": values,
-            **({"value_citations": value_citations} if value_citations else {}), "model": model,
+            **({"value_citations": value_citations} if value_citations else {}),
+            **({"supporting_citations": supporting} if supporting else {}), "model": model,
         })
     absence = []
     for chk in rules.get("absence_checks", []):
         hits = [{"pattern": pat, **bt.cite_at(i, len(pat))} for pat in chk["patterns"] for i in bt.find_all_ci(pat)]
         absence.append({"topic": chk["topic"], "patterns": chk["patterns"], "matches": hits, "reading": chk["reading"]})
     counts = {k: sum(1 for c in clauses if c["model"]["kind"] == k) for k in KINDS}
-    flags = "".join(f" --set {k}={v}" for k, v in overlay_set.items())
+    flags = "".join(f" --set {k}={v}" for k, v in overlay_set.items()) + "".join(f" --{k} {v}" for k, v in overlay_flags.items())
     return {
         "schema_version": 1,
         "bill": rules["bill"],
@@ -243,6 +281,7 @@ def read_bill(rules: dict, manifest: dict, assumptions: dict) -> dict:
             "state_fips": "42",
             "scenario": rules["scenario"],
             "set": overlay_set,
+            "flags": overlay_flags,
             "command": f"node cli/run.ts --state 42{flags}",
             "note": rules["overlay_note"],
         },
@@ -285,23 +324,35 @@ def compare(a: dict, b: dict) -> dict:
     ex_a = {m["place_fips"] for m in a["municipal_exclusions"]}
     ex_b = {m["place_fips"] for m in b["municipal_exclusions"]}
     sa, sb = a["overlay"]["set"], b["overlay"]["set"]
+    fa, fb = a["overlay"]["flags"], b["overlay"]["flags"]
     return {
         "schema_version": 1,
         "bills": [a["bill"], b["bill"]],
         "printers_numbers": {a["bill"]: a["printers_number"], b["bill"]: b["printers_number"]},
         "overlay_set_diff": {k: {a["bill"]: sa.get(k), b["bill"]: sb.get(k)} for k in sorted(set(sa) | set(sb)) if sa.get(k) != sb.get(k)},
+        "overlay_flags_diff": {k: {a["bill"]: fa.get(k), b["bill"]: fb.get(k)} for k in sorted(set(fa) | set(fb)) if fa.get(k) != fb.get(k)},
+        "commands": {a["bill"]: a["overlay"]["command"], b["bill"]: b["overlay"]["command"]},
         "scenario": {a["bill"]: a["overlay"]["scenario"], b["bill"]: b["overlay"]["scenario"]},
         "excluded_only_by": {
             a["bill"]: [m for m in a["municipal_exclusions"] if m["place_fips"] not in ex_b],
             b["bill"]: [m for m in b["municipal_exclusions"] if m["place_fips"] not in ex_a],
         },
+        "reach": {
+            d["bill"]: [{"document": src, **{k: c[k] for k in ("page", "line", "quote")}, **({"reading": c["reading"]} if "reading" in c else {})}
+                        for cl in d["clauses"] if cl["topic"] == "jurisdiction"
+                        for src, c in [(f"{d['bill']} PN {d['printers_number']}", cl["citation"])] + [(x["document"], x) for x in cl.get("supporting_citations", []) if not x.get("caveat")]]
+            for d in (a, b)
+        },
         "topics": rows,
         "note": (
             "Topic values are what each bill's clauses say (read from the quoted text). Model mapping per topic: "
-            "set = an overlay flag; default / structural = the model already matches; not_modeled = no existing "
-            "parameter. With existing flags both ADU bills run as the same adu_benchmark for Pennsylvania; the "
-            "difference that matters most for homes — the Senate bill's exclusion of Philadelphia and Pittsburgh — "
-            "has no parameter yet, so it is listed here by FIPS code for the model to apply when it can."
+            "set = a --set pin; flag = a scenario input (--exclude-places); default / structural = the model already "
+            "matches; not_modeled = no model input. The difference that matters most for homes is reach: HB 2186 "
+            "amends Title 53, whose 'Municipality' includes every city, so it reaches Philadelphia and Pittsburgh; "
+            "SB 1346 amends the Municipalities Planning Code, whose 'Municipality' (section 107) covers cities of "
+            "the second class A and third class, so it excludes Philadelphia (first class) and Pittsburgh (second "
+            "class). The SB 1346 run applies the exclusion: Philadelphia County drops out and Allegheny County's "
+            "increment is scaled by the share of its homes outside Pittsburgh."
         ),
     }
 
@@ -349,12 +400,14 @@ def cmd_fetch() -> None:
     for e in doc["sources"]:
         pdf = RAW / f"{e['id']}.pdf"
         info = download(e["pdf_url"], pdf)
-        text = pdf_to_lines(pdf)
+        pages = e.get("excerpt_pages")
+        text = pdf_to_lines(pdf, pages)
         (ROOT / e["text_path"]).write_text(text)
         changed = e.get("pdf_sha256") not in (None, info["sha256"])
+        how = (f"pypdf {pypdf.__version__}; excerpt of page(s) {', '.join(map(str, pages))}, non-empty lines counted from the top of each page as 'p<page> l<line>: text'"
+               if pages else f"pypdf {pypdf.__version__} layout mode; numbered lines kept as 'p<page> l<line>: text', whitespace collapsed")
         e.update({"retrieved": today, "pdf_sha256": sha256_of(pdf), "pdf_bytes": pdf.stat().st_size,
-                  "text_sha256": sha256_text(text),
-                  "extraction": f"pypdf {pypdf.__version__} layout mode; numbered lines kept as 'p<page> l<line>: text', whitespace collapsed"})
+                  "text_sha256": sha256_text(text), "extraction": how})
         print(f"{e['id']}: {info['bytes']:,} bytes, sha256 {info['sha256'][:12]}{'  (CHANGED since last fetch)' if changed else ''}")
     MANIFEST.write_text(dumps(doc))
 

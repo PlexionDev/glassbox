@@ -5,8 +5,8 @@ Rule-based bill reader and bill definitions for the Pennsylvania bills (CLAUDE.m
 | Bill | Printer's no. | What | Scenario | Overlay flags |
 | ---- | ------------- | ---- | -------- | ------------- |
 | HB 2186 (Inglis) | 3373 | One ADU per lot by right, all municipalities with zoning | `adu_benchmark` | none |
-| SB 1346 (Rothman) | 1747 | ADUs by right through the Municipalities Planning Code (Philadelphia and Pittsburgh are outside it) | `adu_benchmark` | none (exclusion not modeled yet) |
-| HB 2185 (Inglis) | 2841 | Duplex to quadplex where single-family homes are allowed | `missing_middle_benchmark` | `--set middle_max_units=4` |
+| SB 1346 (Rothman) | 1747 | ADUs by right through the Municipalities Planning Code, excluding Philadelphia and Pittsburgh | `adu_benchmark` | `--exclude-places 4260000:42101,4261000:42003` |
+| HB 2185 (Inglis) | 2841 | Duplex to quadplex where single-family homes are allowed | `missing_middle_benchmark` | `--set middle_max_units=4 --middle-parking market` |
 | HB 2155 (Scott) | 2789 | No municipal parking minimums | `parking_benchmark` | none |
 
 Status, sponsors and printer's numbers are as of 2026-10-16 from each bill's page on palegis.us (recorded in each definition).
@@ -16,6 +16,7 @@ Status, sponsors and printer's numbers are as of 2026-10-16 from each bill's pag
 | Path | What |
 | ---- | ---- |
 | `reader.py` | `fetch` (download the PDFs, hash them, write numbered text), `read` (rules → definitions), `check` (definitions are current) |
+| `sources/MPC_ACT247_P6.txt` | Excerpt of the Municipalities Planning Code (page 6, section 107 "Municipality"), hashed; SB 1346's reach cites it |
 | `sources/manifest.json` | For each bill: printer's number, PDF URL, retrieval date, PDF SHA-256 and size, text SHA-256, extraction method |
 | `sources/*.txt` | The bill's numbered lines (`p<page> l<line>: text`) extracted from the official PDF — the hashed text every citation is checked against. The PDFs themselves go to `data/raw/bills/` and are not committed. |
 | `rules/<bill>.yaml` | Hand-written clause rules: quote, topic, plain reading, values (numbers extracted from the quote by pattern), model mapping |
@@ -28,17 +29,19 @@ Status, sponsors and printer's numbers are as of 2026-10-16 from each bill's pag
 - **set** — the clause changes an existing assumption; it becomes a `--set id=value` flag.
 - **default** — the clause matches an existing assumption's current value.
 - **structural** — the clause matches how the model is built (a named element in a named file; the tests check it still exists).
+- **flag** — the clause is applied by a scenario input of `cli/run.ts` (D-082): `--exclude-places <place>:<county>,…` (municipalities a bill does not reach: a place that is a whole county drops it; a place inside a county scales that county's increment by the share of its homes outside the place, ACS B25024) or `--middle-parking market` (no parking minimums for missing-middle buildings: builders provide the parking scenario's spaces built anyway).
 - **not_modeled** — no existing parameter expresses the clause; the reason says whether the run over- or understates the bill.
 
-Parameters are never invented, and the reader never changes model code or `assumptions/`.
+Parameters are never invented, and the reader never changes model code or `assumptions/`. With neither flag set, every model result is identical to a run without them (golden tests, D-082).
 
 ## Running a bill
 
 ```sh
 uv run python -m bills.reader check                    # definitions match the rules and hashed texts
-node cli/run.ts --state 42 --set middle_max_units=4    # HB 2185 (read missing_middle_benchmark)
-node cli/run.ts --state 42                             # HB 2186, SB 1346 (adu_benchmark); HB 2155 (parking_benchmark)
+node cli/run.ts --state 42 --set middle_max_units=4 --middle-parking market   # HB 2185 (missing_middle_benchmark)
+node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003      # SB 1346 (adu_benchmark)
+node cli/run.ts --state 42                             # HB 2186 (adu_benchmark); HB 2155 (parking_benchmark)
 uv run python -m bills.reader fetch                    # refresh texts from palegis.us (network), then `read`
 ```
 
-Limits: the two ADU bills currently run identically; the Senate bill's exclusion of Philadelphia and Pittsburgh, HB 2185's population and density thresholds and every effective-date delay need model inputs that do not exist yet (listed as not_modeled in each definition).
+Limits: HB 2185's population and density thresholds (follow-up: Census county-subdivision population and land area, bulk files, no key) and every effective-date delay need model inputs that do not exist yet (listed as not_modeled in each definition).

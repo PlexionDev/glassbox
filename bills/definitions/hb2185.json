@@ -30,8 +30,11 @@
     "set": {
       "middle_max_units": 4
     },
-    "command": "node cli/run.ts --state 42 --set middle_max_units=4",
-    "note": "HB 2185 runs as the missing-middle benchmark capped at four homes per building (--set middle_max_units=4; the benchmark allows up to six). The bill's population and density thresholds — duplexes from 5,000 residents, triplexes from 10,000, quadplexes from 20,000 (or denser zoning districts) — have no model parameter, so the run applies the bill in every municipality and overstates it in small, sparse ones."
+    "flags": {
+      "middle-parking": "market"
+    },
+    "command": "node cli/run.ts --state 42 --set middle_max_units=4 --middle-parking market",
+    "note": "HB 2185 runs as the missing-middle benchmark capped at four homes per building (--set middle_max_units=4; the benchmark allows up to six), with parking minimums removed (--middle-parking market). The bill's population and density thresholds — duplexes from 5,000 residents, triplexes from 10,000, quadplexes from 20,000 (or denser zoning districts) — have no model parameter, so the run applies the bill in every municipality and overstates it in small, sparse ones."
   },
   "clauses": [
     {
@@ -220,7 +223,7 @@
       },
       "model": {
         "kind": "not_modeled",
-        "reason": "The model is county-level with no municipal population or density parameter; the run applies the bill everywhere (overstates in small municipalities)."
+        "reason": "The model is county-level with no municipal population or density parameter; the run applies the bill everywhere, so it overstates the bill in small towns. Follow-up: Census county-subdivision population and land area (bulk files, no key) for Pennsylvania townships and boroughs."
       }
     },
     {
@@ -343,8 +346,10 @@
         "parking_minimum_allowed": false
       },
       "model": {
-        "kind": "not_modeled",
-        "reason": "The missing-middle pro forma prices parking_spaces_required_per_unit as spaces built. Pinning it to 0 would assume builders add no parking at all, against the model's own evidence that most spaces are built anyway (parking_share_dropped); no existing flag sets \"spaces built anyway\" for this scenario. The run therefore understates the bill on parking."
+        "kind": "flag",
+        "flag": "middle-parking",
+        "value": "market",
+        "note": "The missing-middle pro forma then prices the parking builders provide without a minimum — the parking scenario's spaces built anyway, parking_spaces_required_per_unit × (1 − parking_share_dropped) — instead of the full requirement."
       }
     },
     {
@@ -538,10 +543,11 @@
   ],
   "summary": {
     "clauses": 21,
-    "encoded": 8,
+    "encoded": 9,
     "set": 1,
     "default": 1,
     "structural": 6,
-    "not_modeled": 13
+    "flag": 1,
+    "not_modeled": 12
   }
 }

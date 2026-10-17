@@ -93,6 +93,31 @@ sources:
       pooled data describe 2020–2024, not a single year. Medians cannot be
       summed or averaged across counties.
 
+  - id: census_acs5_place
+    name: American Community Survey 5-year — units in structure (B25024), places and counties, for municipal exclusions in bill overlays
+    publisher: U.S. Census Bureau
+    adapter: adapters.national.census_acs
+    table: acs5_place_housing
+    url: https://www2.census.gov/programs-surveys/acs/summary_file/
+    files: "{vintage}/table-based-SF/data/5YRData/acsdt5y{vintage}-{table}.dat"
+    fetch:
+      vintage: 2024
+      tables: [b25024]
+      keep_prefixes: ["1600000US", "0500000US"]
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "ACS 2020–2024 5-year estimates, table-based Summary File"
+    access_date: 2026-10-16
+    access_method: http_download
+    cleaning: >-
+      Same file and columns as census_acs5_county's B25024, keeping place (summary level 160) and county (050)
+      rows, so a place's share of its county's single-family detached homes and of all homes comes from one
+      release (D-082). Read only when a run excludes municipalities (`--exclude-places`).
+    limitations: >-
+      Survey estimates with sampling error (margins of error kept). A place in more than one county is not
+      split by county; such places cannot be excluded until it is.
+
   - id: fhfa_hpi_county
     name: FHFA House Price Index — counties, annual (all-transactions, developmental)
     publisher: Federal Housing Finance Agency

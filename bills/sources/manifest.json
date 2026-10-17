@@ -1,5 +1,5 @@
 {
-  "note": "Official text of each bill's current printer's number, from the Pennsylvania General Assembly (palegis.us). PDFs are downloaded to data/raw/bills/ (not committed); their SHA-256 is recorded here. The committed .txt files are the bills' numbered lines extracted from those PDFs, hashed in text_sha256; every cited span is checked against them. Refresh: uv run python -m bills.reader fetch.",
+  "note": "Official text of each bill's current printer's number, from the Pennsylvania General Assembly (palegis.us). PDFs are downloaded to data/raw/bills/ (not committed); their SHA-256 is recorded here. The committed .txt files are the bills' numbered lines (and, for the Municipalities Planning Code, an excerpt of the page holding section 107) extracted from those PDFs, hashed in text_sha256; every cited span is checked against them. Refresh: uv run python -m bills.reader fetch.",
   "publisher": "Pennsylvania General Assembly",
   "terms": "Legislative text of the Commonwealth (public record); quoted with citation.",
   "sources": [
@@ -15,7 +15,8 @@
       "pdf_sha256": "d883a1cced9a58176ac4ed0bf92ad6d1592d8eefed338e646cd1371c91bdab6a",
       "pdf_bytes": 80589,
       "text_sha256": "9e48fff9d2bdb7bfddbf51bb58fc771e5bd8ca4dfab0be52489f61b309170ad2",
-      "extraction": "pypdf 6.20.1 layout mode; numbered lines kept as 'p<page> l<line>: text', whitespace collapsed"
+      "extraction": "pypdf 6.20.1 layout mode; numbered lines kept as 'p<page> l<line>: text', whitespace collapsed",
+      "document": "HB 2186 PN 3373"
     },
     {
       "id": "SB1346_PN1747",
@@ -29,7 +30,8 @@
       "pdf_sha256": "c7124ab0958b3366a49a0a5c17ca300d6bf0cd26d0967b57f85babe8b71f9e76",
       "pdf_bytes": 77929,
       "text_sha256": "678284ec3b86da8b4c228243870acadb7514ca5d6bf51b1c9cfdaa0fcd70e5e4",
-      "extraction": "pypdf 6.20.1 layout mode; numbered lines kept as 'p<page> l<line>: text', whitespace collapsed"
+      "extraction": "pypdf 6.20.1 layout mode; numbered lines kept as 'p<page> l<line>: text', whitespace collapsed",
+      "document": "SB 1346 PN 1747"
     },
     {
       "id": "HB2185_PN2841",
@@ -43,7 +45,8 @@
       "pdf_sha256": "79c0386a80bdbd262c5af3bb008b8fc7eae0a350746e6308d64dd50052e9c611",
       "pdf_bytes": 77022,
       "text_sha256": "32fc35b9f985951156ebb517ddb1400ee41e7c0ea7eb31cb2278002258d2e586",
-      "extraction": "pypdf 6.20.1 layout mode; numbered lines kept as 'p<page> l<line>: text', whitespace collapsed"
+      "extraction": "pypdf 6.20.1 layout mode; numbered lines kept as 'p<page> l<line>: text', whitespace collapsed",
+      "document": "HB 2185 PN 2841"
     },
     {
       "id": "HB2155_PN2789",
@@ -57,7 +60,24 @@
       "pdf_sha256": "26a966bfef807776f697d92a2b352bbb204e2b8c9d46febc5ad55687e3f59fc1",
       "pdf_bytes": 65763,
       "text_sha256": "1baed41cc1e6d090aa5e03cb12a9908fdfe5d9b37205c2ebf63cf0dd88f05358",
-      "extraction": "pypdf 6.20.1 layout mode; numbered lines kept as 'p<page> l<line>: text', whitespace collapsed"
+      "extraction": "pypdf 6.20.1 layout mode; numbered lines kept as 'p<page> l<line>: text', whitespace collapsed",
+      "document": "HB 2155 PN 2789"
+    },
+    {
+      "id": "MPC_ACT247_P6",
+      "document": "Pennsylvania Municipalities Planning Code (Act of July 31, 1968, P.L.805, No.247), official text, section 107 (page 6)",
+      "kind": "statute_excerpt",
+      "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=1968&ActNum=0247.&SessInd=0",
+      "bill_page_url": "https://www.palegis.us/statutes/unconsolidated/law-information?sessYr=1968&sessInd=0&actNum=247",
+      "excerpt_pages": [
+        6
+      ],
+      "text_path": "bills/sources/MPC_ACT247_P6.txt",
+      "retrieved": "2026-10-16",
+      "pdf_sha256": "73080e35622ee89b37b02d8fe13f984eefeac3b2435e03c00b65617212d3758b",
+      "pdf_bytes": 788024,
+      "text_sha256": "03f8baf56523c6836c1c24d0959784e6c712eb6992667162a8f47b1fe8769eab",
+      "extraction": "pypdf 6.20.1; excerpt of page(s) 6, non-empty lines counted from the top of each page as 'p<page> l<line>: text'"
     }
   ]
 }

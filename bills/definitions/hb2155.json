@@ -28,6 +28,7 @@
     "state_fips": "42",
     "scenario": "parking_benchmark",
     "set": {},
+    "flags": {},
     "command": "node cli/run.ts --state 42",
     "note": "HB 2155 runs as the parking benchmark unchanged: minimums removed statewide, with the share of spaces builders drop (parking_share_dropped) and the spaces built anyway reported with every run. The benchmark applies the saving to multi-home construction only; the bill also covers houses and non-residential uses."
   },
@@ -165,6 +166,7 @@
     "set": 0,
     "default": 1,
     "structural": 1,
+    "flag": 0,
     "not_modeled": 3
   }
 }
