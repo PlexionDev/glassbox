@@ -187,6 +187,40 @@ parameters:
     evidence: judgment
     last_reviewed: 2026-10-17
 
+  - id: mh_chassis_adoption_share
+    label: "Share of manufactured-home shipments that take the chassis-free option once HUD's standards allow it (and so get the saving)"
+    value: 0.20
+    distribution: { type: triangular, min: 0.05, mode: 0.20, max: 0.60 }
+    units: share of shipments
+    source: Judgment, anchored on U.S. Census Bureau, Manufactured Housing Survey, "Selected Characteristics of New Manufactured Homes Sold and Placed" 2014-2025 (www2.census.gov/programs-surveys/mhs/tables/time-series/Annual_Char.xlsx, retrieved 2026-10-17, SHA-256 212dff30...); public domain
+    citation: >-
+      judgment (E-089). Anchors, MHS 2021-2025: homes on a permanent masonry or concrete foundation 15.8-19.5% of
+      placements (2023 9.8 of 62.1 thousand; 2024 12.3 of 67.7; 2025 13.8 of 70.7); titled as real estate 18.5-22.1%
+      (2024 12.5 of 67.7; 2025 15.6 of 70.7); multi-section homes about 60% (2025 42.2 of 70.7).
+    rationale: >-
+      A home without a permanent chassis needs a foundation that carries it and a different way to move and set it, so
+      the likeliest adopters are homes set on permanent foundations or titled as real estate (mode near their 16-22%
+      share); the maximum is the multi-section share; the minimum allows few plants to switch in the first years. No
+      measured adoption exists (HUD's standards are not yet written). E-087 assumed every shipment adopts (1.0).
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: mh_buyer_response_factor
+    label: "Chassis channel: buyers' response to a lower manufactured-home price as a share of the builders' pencil response used as its stand-in"
+    value: 0.6
+    distribution: { type: triangular, min: 0.25, mode: 0.6, max: 1.0 }
+    units: ratio
+    source: Judgment
+    citation: >-
+      judgment (E-089). The stand-in (share_penciling_now shifted by the cost ratio, σ) gives about 1% more homes per 1%
+      lower price at the median (E-087, Pennsylvania: a 4.0% saving gives a 3.9% uplift). Price elasticities of housing
+      demand in the economics literature are mostly below 1 in absolute value (for example Polinsky and Ellwood 1979;
+      Hanushek and Quigley 1980; as commonly summarized, not re-read here), but they measure how much housing a household
+      buys, not whether it buys a new manufactured home, so they only suggest the direction.
+    rationale: Addresses the disclosed overstatement that buyers respond like builders (E-087 limits). Maximum 1 keeps the E-087 stand-in; minimum 0.25.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
   - id: mh_home_price_usd
     label: "Average sales price of a new manufactured home (home and dealer set-up, no land)"
     value: 124300

@@ -31,8 +31,10 @@
  *           absorption × reach.
  *         Chassis (road301). The saving per home is judgment (no public measure found); cost ratio = H ÷ (H − saving),
  *           H the survey's average manufactured-home price; uplift as above on the state's manufactured-home
- *           shipments (2021-2025 mean, held flat) split by each county's share of the state's mobile homes; nothing
- *           before HUD's standards (delay), then ramped; × absorption.
+ *           shipments (2021-2025 mean, held flat) split by each county's share of the state's mobile homes, × the
+ *           share of shipments that take the chassis-free option (adoption, judgment) × a buyer-response factor
+ *           (judgment: the builders' pencil response stands in for buyers'; E-089); nothing before HUD's standards
+ *           (delay), then ramped; × absorption.
  *         Modular (ut_sb168). A cost saving share on the structure, S ÷ F of the floor; uplift on baseline 1-unit
  *           permits × the modular share of new single-family homes (Census CHARS, by region), ramped, × absorption ×
  *           reach.
@@ -41,8 +43,9 @@
  * Method: Manufactured homes (parity and chassis channels) are NOT in building-permit counts (Census BPS excludes
  *         them; they are counted as shipments and placements by the Manufactured Housing Survey); modular homes are.
  *         Results are added homes of each kind, not BPS permits, and are labelled so.
- * Invariants (tested): outputs ≥ 0; no barred lots, no take-up or no saving ⇒ no homes; a larger value discount never
- *         raises homes; Idaho's placement standards never raise homes above Virginia's terms; R ≤ F ÷ F_m.
+ * Invariants (tested): outputs ≥ 0; no barred lots, no take-up, no saving or no chassis adoption ⇒ no homes; a larger
+ *         value discount never raises homes; Idaho's placement standards never raise homes above Virginia's terms;
+ *         R ≤ F ÷ F_m; chassis adoption and the buyer factor below 1 never raise homes.
  */
 
 import type { Draws } from "./params.ts";
@@ -162,7 +165,10 @@ export function runManufactured(args: {
       } else if (terms.channel === "chassis") {
         const H = g("mh_home_price_usd")[d]!, s = Math.max(0, g("mh_chassis_saving_usd")[d]!);
         ratio[i]![d] = H > s && s > 0 ? H / (H - s) : 1;
-        reach = Math.min(1, Math.max(0, args.mobileHomeShare[i]!));
+        // E-089: only shipments that take the chassis-free option get the saving (adoption), and buyers' response is
+        // the builders' pencil response × a factor (both judgment, in [0, 1]).
+        const adopt = Math.min(1, Math.max(0, g("mh_chassis_adoption_share")[d]!)), buyer = Math.min(1, Math.max(0, g("mh_buyer_response_factor")[d]!));
+        reach = Math.min(1, Math.max(0, args.mobileHomeShare[i]!)) * adopt * buyer;
         start = g("mh_chassis_delay_years")[d]!;
       } else {
         const save = Math.max(0, g("mod_code_saving_share")[d]!) * (F > 0 ? S / F : 0);
