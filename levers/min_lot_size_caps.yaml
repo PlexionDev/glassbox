@@ -90,7 +90,7 @@ mechanisms:
     change: Houston's homes on split house lots per 1,000 eligible lots a year (E-093; T5 is its tuning case), ramped over 2-6 years; × demand absorption; less substitution.
     direction: raises
     inputs:
-      - {kind: parameter, id: lsc_split_rate_per_1000_houston, file: assumptions/levers/lot_size_caps.yaml}
+      - {kind: parameter, id: lsc_pool_mu_lower, file: assumptions/levers/lot_size_caps.yaml, note: "E-099 pooled split rate; with lsc_pool_sigma_lower, the higher-value pair, lsc_split_rate_z, lsc_us_median_value and lsc_value_band_ratio"}
       - {kind: parameter, id: lsc_ramp_years, file: assumptions/levers/lot_size_caps.yaml}
       - {kind: parameter, id: lsc_substitution_share, file: assumptions/levers/lot_size_caps.yaml}
       - {kind: scenario, id: min_lot_size}

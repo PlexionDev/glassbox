@@ -59,6 +59,7 @@ import {
   COMMERCIAL_VARIANTS,
   type CommercialVariant,
   runLotSizeCap,
+  pooledSplitsPer1000,
   LOT_SIZE_CAP_VARIANTS,
   TX_SB15_COVERED_PLACES,
   roundHomes,
@@ -1122,7 +1123,16 @@ async function main(): Promise<void> {
     const reference: ReferenceContext = { name: `${rc.name} (lot-size reference)`, medianGrossRent: ra.median_gross_rent_usd, medianValue: ra.median_value_usd, costScaler: rc.costScaler,
       insurancePerHome: Float64Array.from({ length: draws }, (_, d) => extraInsurancePerHome(prof(refGeoid), "middle", params, d, u(d)).total) };
     const byCounty = values["place-county"] && params.has("ls_place_eligible_share") ? new Map([[values["place-county"], get(params, "ls_place_eligible_share")]]) : undefined;
-    const r = runMinLotSizeScenario({ counties, reference, treasury10y: treasuryForProjects, years, draws, params, eligibleShare: get(params, "ls_eligible_share"),
+    // E-099: when the overlay gives the place's pooled split rate (lognormal mu, sigma per 1,000 eligible lot-years and
+    // its z), the reference rate is that rate x the drawn homes per split (homes per 1,000 lots), the same transform the
+    // lever uses (pooledSplitsPer1000).
+    let lp: Draws = params;
+    if (params.has("ls_split_rate_mu_place")) {
+      const mu = get(params, "ls_split_rate_mu_place"), sg = get(params, "ls_split_rate_sigma_place"), z = get(params, "ls_split_rate_z");
+      lp = new Map(params);
+      lp.set("ls_reference_rate_per_1000", Float64Array.from({ length: draws }, (_, d) => pooledSplitsPer1000(mu[d]!, sg[d]!, z[d]!) * u(d)));
+    }
+    const r = runMinLotSizeScenario({ counties, reference, treasury10y: treasuryForProjects, years, draws, params: lp, eligibleShare: get(params, "ls_eligible_share"),
       eligibleShareByCounty: byCounty, rateShift: shift0 / 100, costFactor: costFactorMid, premiumShift });
     return { ...r, reference: { geoid: refGeoid, name: rc.name } };
   };

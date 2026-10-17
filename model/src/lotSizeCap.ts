@@ -98,6 +98,20 @@ export function splitShareId(capSqft: number, cls: "rural" | "suburban" | "urban
 /** Homes on a split lot as the split scenario counts them: rounded, at least 2, at most `max` (4). */
 export const roundHomes = (x: number, max = 4) => Math.min(max, Math.max(2, Math.round(x)));
 
+/**
+ * E-099 (Paul's principle: one mechanism everywhere, place-specific inputs, partial pooling). The split rate is a
+ * lognormal draw matched to an empirical-Bayes Gamma (pipeline/e099_pool.py): splits per 1,000 eligible lot-years at
+ * maturity = exp(mu + sigma z). A place with local split counts uses its posterior (mu, sigma); a place without them
+ * borrows the prior of similar places (home value relative to the U.S. median, lower or higher band).
+ */
+export function pooledSplitsPer1000(mu: number, sigma: number, z: number): number {
+  return Math.exp(mu + sigma * z);
+}
+export type ValueBand = "lower" | "higher";
+export function valueBand(medianValue: number, usMedian: number, ratio: number): ValueBand {
+  return medianValue / usMedian >= ratio ? "higher" : "lower";
+}
+
 export function runLotSizeCap(args: {
   counties: CountyContext[];
   /** Baseline draws [county][year][draw], same county order (all structure types; 1-unit = × (1 − shareMultiUnit)). */
@@ -142,7 +156,9 @@ export function runLotSizeCap(args: {
   };
 
   // ---------------------------------------------------------------- channel 1: lot splits (E-071 mechanism)
-  const rateH = g("lsc_split_rate_per_1000_houston");
+  // E-099: pooled split rates by value band (splits per 1,000 eligible lot-years); z shared by every county in a draw.
+  const zRate = g("lsc_split_rate_z"), usMedian = g("lsc_us_median_value"), bandRatio = g("lsc_value_band_ratio");
+  const bandMu = { lower: g("lsc_pool_mu_lower"), higher: g("lsc_pool_mu_higher") }, bandSigma = { lower: g("lsc_pool_sigma_lower"), higher: g("lsc_pool_sigma_higher") };
   const uHraw = g("lsc_houston_homes_per_split_lot");
   const uVraw = g("lsc_homes_per_split_lot");
   const anchor = g("lsc_share_penciling_split");
@@ -173,7 +189,10 @@ export function runLotSizeCap(args: {
       const yH = c.medianValue > 0 && c.medianGrossRent > 0 ? yieldAt(c, uH, d) : 0;
       m2[i]![d] = yV > 0 && yH > 0 ? pencilAfterCostRatio(anchor[d]!, yV / yH, sigma[d]!) / anchor[d]! : 0;
       // Houston's rate is homes per lot at Houston's yield: projects per lot = rateH ÷ uH; here each project builds uV.
-      rate[d] = rateH[d]! * (uV / uH) * m2[i]![d]!;
+      // Homes per 1,000 eligible lots a year at Houston's homes per split = splits x uH (projects per lot = splits).
+      const band = valueBand(c.medianValue, usMedian[d]!, bandRatio[d]!);
+      const rateH = pooledSplitsPer1000(bandMu[band][d]!, bandSigma[band][d]!, zRate[d]!) * uH;
+      rate[d] = rateH * (uV / uH) * m2[i]![d]!;
       if (c.medianValue > 0 && c.medianGrossRent > 0) eligibleTotal[d]! += (c.eligibleLotsDraws?.[d] ?? c.sfDetached) * share[d]! * (c.reformReach?.lots ?? 1);
     }
     if (!terms.split.length || !(c.medianValue > 0) || !(c.medianGrossRent > 0)) {

@@ -8,7 +8,11 @@ const D = 4;
 const fill = (x: number) => new Float64Array(D).fill(x);
 function params(over: Record<string, number | number[]> = {}): Draws {
   const base: Record<string, number | number[]> = {
-    lsc_split_rate_per_1000_houston: [0.5, 3, 8, 15], lsc_share_penciling_split: [0.02, 0.08, 0.12, 0.2], lsc_houston_homes_per_split_lot: 2.6,
+    lsc_split_rate_per_1000_houston: [0.5, 3, 8, 15], // the homes rate the tests expect; the code reads the E-099 pooled inputs below
+    // E-099 pooled rate reproducing those homes rates at Houston's homes per split (2.6 rounds to 3): splits = rate / 3, sigma 0.
+    lsc_pool_mu_lower: [0.5, 3, 8, 15].map((r) => Math.log(r / 3)), lsc_pool_sigma_lower: 0, lsc_pool_mu_higher: [0.5, 3, 8, 15].map((r) => Math.log(r / 3)), lsc_pool_sigma_higher: 0,
+    lsc_split_rate_z: 0, lsc_us_median_value: 330000, lsc_value_band_ratio: 1.5,
+    lsc_share_penciling_split: [0.02, 0.08, 0.12, 0.2], lsc_houston_homes_per_split_lot: 2.6,
     lsc_homes_per_split_lot: 2.6 /* same rounding as Houston's: M2 factor 1 */, lsc_binding_share: [0.25, 0.5, 0.6, 0.75], lsc_ramp_years: [2, 3, 4, 6],
     lsc_substitution_share: 0.15, lsc_hard_cost_per_home: 240000, lsc_rent_to_median_ratio: 1.6, lsc_land_to_median_value: 1, lsc_fees_per_home: 8000,
     lsc_share_ge_6000_rural: 0.89, lsc_share_ge_6000_suburban: 0.86, lsc_share_ge_6000_urban: 0.69, lsc_share_ge_10000_rural: 0.72, lsc_share_ge_10000_suburban: 0.65,
@@ -107,7 +111,7 @@ test("variants encode the statute register's verified or corrected facts only (U
 });
 
 test("split closed form with more homes per lot than Houston (uV = 3, uH = 2): projects per lot = rateH ÷ uH × M2 factor", () => {
-  const p = params({ lsc_homes_per_split_lot: 3, lsc_houston_homes_per_split_lot: 2 });
+  const p = params({ lsc_homes_per_split_lot: 3, lsc_houston_homes_per_split_lot: 2, lsc_pool_mu_lower: [0.5, 3, 8, 15].map((r) => Math.log(r / 2)) });
   const c = county();
   const r = run("ks_sb418", [c], p);
   for (let d = 0; d < D; d++) {
@@ -127,7 +131,7 @@ test("split closed form with more homes per lot than Houston (uV = 3, uH = 2): p
 test("each county is its own reference: hazards and a different cost scaler change nothing", () => {
   const z = new Float64Array(D);
   const hazard = { costMultiplier: { adu: z, middle: fill(1.3), midrise: z, own: fill(1.2) }, insurancePerHome: { adu: z, middle: fill(900), midrise: z } };
-  const p = params({ lsc_homes_per_split_lot: 3, lsc_houston_homes_per_split_lot: 2 });
+  const p = params({ lsc_homes_per_split_lot: 3, lsc_houston_homes_per_split_lot: 2, lsc_pool_mu_lower: [0.5, 3, 8, 15].map((r) => Math.log(r / 2)) });
   const a = run("me_ld1829", [county()], p), b = run("me_ld1829", [county({ hazard, costScaler: 1.4 })], p);
   for (let d = 0; d < D; d++) assert.equal(a.stateTotalDraws[d], b.stateTotalDraws[d]);
 });
@@ -147,4 +151,13 @@ test("new-subdivision closed form: baseline 1-unit × share × coverage × (penc
       assert.ok(Math.abs(got - want) <= 1e-9 * want, `draw ${d} year ${h}: ${got} vs ${want}`);
     }
   }
+});
+
+test("E-099: one pooled mechanism; the value band picks the prior; z moves every county together", () => {
+  const p = params({ lsc_pool_mu_lower: Math.log(0.5), lsc_pool_sigma_lower: 1, lsc_pool_mu_higher: Math.log(2), lsc_pool_sigma_higher: 1 });
+  const lo = run("ks_sb418", [county({ medianValue: 200000 })], p), hi = run("ks_sb418", [county({ medianValue: 600000 })], p);
+  for (let d = 0; d < D; d++) assert.ok(hi.split.stateTotalDraws[d]! > lo.split.stateTotalDraws[d]!);
+  const up = run("ks_sb418", [county()], params({ lsc_split_rate_z: 1, lsc_pool_sigma_lower: 0.5 }));
+  const base = run("ks_sb418", [county()], params({ lsc_split_rate_z: 0, lsc_pool_sigma_lower: 0.5 }));
+  for (let d = 0; d < D; d++) assert.ok(up.split.stateTotalDraws[d]! > base.split.stateTotalDraws[d]!);
 });
