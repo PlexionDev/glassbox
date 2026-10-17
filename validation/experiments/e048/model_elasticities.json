@@ -1,0 +1,401 @@
+{
+ "description": "E-048: the model's interest-rate sensitivity of missing-middle and ADU output, for comparison with published evidence.",
+ "states": {
+  "PA": {
+   "treasury_pct": 4.293,
+   "required_return_pct": 7.79,
+   "levels": {
+    "base": {
+     "settings": [],
+     "baseline": 136198,
+     "treasury": 4.293,
+     "adu_benchmark": 5166,
+     "missing_middle_benchmark": 7492,
+     "tod_benchmark": 12419
+    },
+    "t_minus1": {
+     "settings": [
+      "--set",
+      "treasury_10y_shift_pp=-1"
+     ],
+     "baseline": 146247,
+     "treasury": 4.293,
+     "adu_benchmark": 6031,
+     "missing_middle_benchmark": 10647,
+     "tod_benchmark": 14957
+    },
+    "t_plus1": {
+     "settings": [
+      "--set",
+      "treasury_10y_shift_pp=1"
+     ],
+     "baseline": 127244,
+     "treasury": 4.293,
+     "adu_benchmark": 4346,
+     "missing_middle_benchmark": 5447,
+     "tod_benchmark": 10135
+    },
+    "rates_2pct": {
+     "settings": [
+      "--set",
+      "treasury_10y_shift_pp=-2.293"
+     ],
+     "baseline": 159610,
+     "treasury": 4.293,
+     "adu_benchmark": 7583,
+     "missing_middle_benchmark": 16899,
+     "tod_benchmark": 19650
+    },
+    "rates_10pct": {
+     "settings": [
+      "--set",
+      "treasury_10y_shift_pp=5.707"
+     ],
+     "baseline": 96256,
+     "treasury": 4.293,
+     "adu_benchmark": 2163,
+     "missing_middle_benchmark": 1647,
+     "tod_benchmark": 4934
+    },
+    "prem_base": {
+     "settings": [
+      "--set",
+      "risk_premium_small_builder=0.0350"
+     ],
+     "baseline": 136176,
+     "treasury": 4.293,
+     "adu_benchmark": 5110,
+     "missing_middle_benchmark": 7492,
+     "tod_benchmark": 12419
+    },
+    "prem_minus1": {
+     "settings": [
+      "--set",
+      "risk_premium_small_builder=0.0250"
+     ],
+     "baseline": 135971,
+     "treasury": 4.293,
+     "adu_benchmark": 6015,
+     "missing_middle_benchmark": 10691,
+     "tod_benchmark": 14885
+    },
+    "prem_plus1": {
+     "settings": [
+      "--set",
+      "risk_premium_small_builder=0.0450"
+     ],
+     "baseline": 136454,
+     "treasury": 4.293,
+     "adu_benchmark": 4348,
+     "missing_middle_benchmark": 5484,
+     "tod_benchmark": 10143
+    }
+   },
+   "metrics": {
+    "adu_benchmark": {
+     "treasury_semi_elasticity_per_point": -0.164,
+     "treasury_pct_change_per_point": -15.1,
+     "premium_semi_elasticity_per_point": -0.162,
+     "elasticity_wrt_required_return": -1.26,
+     "elasticity_wrt_required_return_via_treasury": -1.27,
+     "rates_2pct_to_10pct": [
+      7583,
+      5166,
+      2163
+     ]
+    },
+    "missing_middle_benchmark": {
+     "treasury_semi_elasticity_per_point": -0.335,
+     "treasury_pct_change_per_point": -28.5,
+     "premium_semi_elasticity_per_point": -0.334,
+     "elasticity_wrt_required_return": -2.59,
+     "elasticity_wrt_required_return_via_treasury": -2.6,
+     "rates_2pct_to_10pct": [
+      16899,
+      7492,
+      1647
+     ]
+    },
+    "tod_benchmark": {
+     "treasury_semi_elasticity_per_point": -0.195,
+     "treasury_pct_change_per_point": -17.7,
+     "premium_semi_elasticity_per_point": -0.192,
+     "elasticity_wrt_required_return": -1.49,
+     "elasticity_wrt_required_return_via_treasury": -1.51,
+     "rates_2pct_to_10pct": [
+      19650,
+      12419,
+      4934
+     ]
+    }
+   },
+   "ratio_mm_over_adu_treasury": 2.05,
+   "ratio_mm_over_adu_premium": 2.06,
+   "baseline_treasury_semi_elasticity_per_point": -0.07
+  },
+  "NH": {
+   "treasury_pct": 4.293,
+   "required_return_pct": 7.79,
+   "levels": {
+    "base": {
+     "settings": [],
+     "baseline": 26740,
+     "treasury": 4.293,
+     "adu_benchmark": 24,
+     "missing_middle_benchmark": 1025,
+     "tod_benchmark": 72
+    },
+    "t_minus1": {
+     "settings": [
+      "--set",
+      "treasury_10y_shift_pp=-1"
+     ],
+     "baseline": 28638,
+     "treasury": 4.293,
+     "adu_benchmark": 28,
+     "missing_middle_benchmark": 1480,
+     "tod_benchmark": 87
+    },
+    "t_plus1": {
+     "settings": [
+      "--set",
+      "treasury_10y_shift_pp=1"
+     ],
+     "baseline": 24965,
+     "treasury": 4.293,
+     "adu_benchmark": 21,
+     "missing_middle_benchmark": 747,
+     "tod_benchmark": 59
+    },
+    "rates_2pct": {
+     "settings": [
+      "--set",
+      "treasury_10y_shift_pp=-2.293"
+     ],
+     "baseline": 31470,
+     "treasury": 4.293,
+     "adu_benchmark": 33,
+     "missing_middle_benchmark": 2393,
+     "tod_benchmark": 115
+    },
+    "rates_10pct": {
+     "settings": [
+      "--set",
+      "treasury_10y_shift_pp=5.707"
+     ],
+     "baseline": 18521,
+     "treasury": 4.293,
+     "adu_benchmark": 12,
+     "missing_middle_benchmark": 228,
+     "tod_benchmark": 29
+    },
+    "prem_base": {
+     "settings": [
+      "--set",
+      "risk_premium_small_builder=0.0350"
+     ],
+     "baseline": 26734,
+     "treasury": 4.293,
+     "adu_benchmark": 24,
+     "missing_middle_benchmark": 1025,
+     "tod_benchmark": 72
+    },
+    "prem_minus1": {
+     "settings": [
+      "--set",
+      "risk_premium_small_builder=0.0250"
+     ],
+     "baseline": 26682,
+     "treasury": 4.293,
+     "adu_benchmark": 27,
+     "missing_middle_benchmark": 1472,
+     "tod_benchmark": 87
+    },
+    "prem_plus1": {
+     "settings": [
+      "--set",
+      "risk_premium_small_builder=0.0450"
+     ],
+     "baseline": 26764,
+     "treasury": 4.293,
+     "adu_benchmark": 21,
+     "missing_middle_benchmark": 751,
+     "tod_benchmark": 59
+    }
+   },
+   "metrics": {
+    "adu_benchmark": {
+     "treasury_semi_elasticity_per_point": -0.144,
+     "treasury_pct_change_per_point": -13.4,
+     "premium_semi_elasticity_per_point": -0.126,
+     "elasticity_wrt_required_return": -0.97,
+     "elasticity_wrt_required_return_via_treasury": -1.11,
+     "rates_2pct_to_10pct": [
+      33,
+      24,
+      12
+     ]
+    },
+    "missing_middle_benchmark": {
+     "treasury_semi_elasticity_per_point": -0.342,
+     "treasury_pct_change_per_point": -29.0,
+     "premium_semi_elasticity_per_point": -0.336,
+     "elasticity_wrt_required_return": -2.61,
+     "elasticity_wrt_required_return_via_treasury": -2.65,
+     "rates_2pct_to_10pct": [
+      2393,
+      1025,
+      228
+     ]
+    },
+    "tod_benchmark": {
+     "treasury_semi_elasticity_per_point": -0.194,
+     "treasury_pct_change_per_point": -17.6,
+     "premium_semi_elasticity_per_point": -0.194,
+     "elasticity_wrt_required_return": -1.5,
+     "elasticity_wrt_required_return_via_treasury": -1.5,
+     "rates_2pct_to_10pct": [
+      115,
+      72,
+      29
+     ]
+    }
+   },
+   "ratio_mm_over_adu_treasury": 2.38,
+   "ratio_mm_over_adu_premium": 2.68,
+   "baseline_treasury_semi_elasticity_per_point": -0.069
+  },
+  "OR": {
+   "treasury_pct": 4.293,
+   "required_return_pct": 7.79,
+   "levels": {
+    "base": {
+     "settings": [],
+     "baseline": 90290,
+     "treasury": 4.293,
+     "adu_benchmark": 2083,
+     "missing_middle_benchmark": 4956,
+     "tod_benchmark": 4640
+    },
+    "t_minus1": {
+     "settings": [
+      "--set",
+      "treasury_10y_shift_pp=-1"
+     ],
+     "baseline": 96539,
+     "treasury": 4.293,
+     "adu_benchmark": 2501,
+     "missing_middle_benchmark": 6959,
+     "tod_benchmark": 5593
+    },
+    "t_plus1": {
+     "settings": [
+      "--set",
+      "treasury_10y_shift_pp=1"
+     ],
+     "baseline": 84137,
+     "treasury": 4.293,
+     "adu_benchmark": 1789,
+     "missing_middle_benchmark": 3566,
+     "tod_benchmark": 3931
+    },
+    "rates_2pct": {
+     "settings": [
+      "--set",
+      "treasury_10y_shift_pp=-2.293"
+     ],
+     "baseline": 105454,
+     "treasury": 4.293,
+     "adu_benchmark": 3107,
+     "missing_middle_benchmark": 11071,
+     "tod_benchmark": 7207
+    },
+    "rates_10pct": {
+     "settings": [
+      "--set",
+      "treasury_10y_shift_pp=5.707"
+     ],
+     "baseline": 62510,
+     "treasury": 4.293,
+     "adu_benchmark": 909,
+     "missing_middle_benchmark": 1087,
+     "tod_benchmark": 1926
+    },
+    "prem_base": {
+     "settings": [
+      "--set",
+      "risk_premium_small_builder=0.0350"
+     ],
+     "baseline": 90274,
+     "treasury": 4.293,
+     "adu_benchmark": 2105,
+     "missing_middle_benchmark": 4956,
+     "tod_benchmark": 4640
+    },
+    "prem_minus1": {
+     "settings": [
+      "--set",
+      "risk_premium_small_builder=0.0250"
+     ],
+     "baseline": 90163,
+     "treasury": 4.293,
+     "adu_benchmark": 2476,
+     "missing_middle_benchmark": 6900,
+     "tod_benchmark": 5603
+    },
+    "prem_plus1": {
+     "settings": [
+      "--set",
+      "risk_premium_small_builder=0.0450"
+     ],
+     "baseline": 90390,
+     "treasury": 4.293,
+     "adu_benchmark": 1790,
+     "missing_middle_benchmark": 3586,
+     "tod_benchmark": 3931
+    }
+   },
+   "metrics": {
+    "adu_benchmark": {
+     "treasury_semi_elasticity_per_point": -0.168,
+     "treasury_pct_change_per_point": -15.4,
+     "premium_semi_elasticity_per_point": -0.162,
+     "elasticity_wrt_required_return": -1.26,
+     "elasticity_wrt_required_return_via_treasury": -1.3,
+     "rates_2pct_to_10pct": [
+      3107,
+      2083,
+      909
+     ]
+    },
+    "missing_middle_benchmark": {
+     "treasury_semi_elasticity_per_point": -0.334,
+     "treasury_pct_change_per_point": -28.4,
+     "premium_semi_elasticity_per_point": -0.327,
+     "elasticity_wrt_required_return": -2.54,
+     "elasticity_wrt_required_return_via_treasury": -2.59,
+     "rates_2pct_to_10pct": [
+      11071,
+      4956,
+      1087
+     ]
+    },
+    "tod_benchmark": {
+     "treasury_semi_elasticity_per_point": -0.176,
+     "treasury_pct_change_per_point": -16.2,
+     "premium_semi_elasticity_per_point": -0.177,
+     "elasticity_wrt_required_return": -1.37,
+     "elasticity_wrt_required_return_via_treasury": -1.37,
+     "rates_2pct_to_10pct": [
+      7207,
+      4640,
+      1926
+     ]
+    }
+   },
+   "ratio_mm_over_adu_treasury": 2.0,
+   "ratio_mm_over_adu_premium": 2.02,
+   "baseline_treasury_semi_elasticity_per_point": -0.069
+  }
+ }
+}
