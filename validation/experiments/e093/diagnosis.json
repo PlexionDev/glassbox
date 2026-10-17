@@ -63,12 +63,17 @@
    "assumption": "beyond-Loop units follow the citywide timing; upper bound: all 182 in 2014-2020 (the 1998 rules applied inside the Loop only)"
   },
   "completions_vs_permits": {
-   "factor": {
-    "low": 1.0,
-    "central": 1.143,
-    "high": 1.286
+   "like_for_like_basis": {
+    "low": "completions 2015-2020",
+    "central": "completions 2015-2020 plus 2021 estimated at the 2016-2020 mean (98.8 events)",
+    "high": "all 182 in the window plus one more year at its mean"
    },
-   "effect": "permits 2014-2020 complete about a year later; the paper stops at 2020, so the like-for-like count is about 1/7 higher (high: 2/7)"
+   "window_share_of_chart_events": {
+    "low": 0.557,
+    "central": 0.638,
+    "high": 1.167
+   },
+   "effect": "permits 2014-2020 complete about a year later: the like-for-like count drops 2014 completions (a peak year) and adds an estimated 2021, so it is smaller than the paper's 2014-2020 completions"
   },
   "pre_2005_undercount": {
    "factor": {
@@ -88,13 +93,13 @@
    "factor": 1.0
   },
   "like_for_like_paper_count_2014_2020_permits": {
-   "low": 127.8,
-   "central": 146.1,
-   "high": 246.0
+   "low": 101.6,
+   "central": 116.3,
+   "high": 223.2
   },
-  "ratio_like_for_like_central": 19.89,
-  "counting_factor_on_ratio": 1.247,
-  "reading": "the counting differences do not explain the gap: on balance they widen it (the window effect outweighs the completion lag)"
+  "ratio_like_for_like_central": 24.97,
+  "counting_factor_on_ratio": 1.566,
+  "reading": "the counting differences do not explain the gap: on balance they widen it (the paper's window holds pre-reform years and the completion lag moves 2014, a peak year, out of the like-for-like count)"
  },
  "mechanism_components": {
   "eligible_lots": {
@@ -107,8 +112,8 @@
   "split_rate": {
    "model_median_draw_per_1000_lots_year": 5.67,
    "model_distribution": "triangular 0.5 / 3 / 15 (judgment set from total 1-unit permits)",
-   "observed_beyond_loop_per_active_year": 0.146,
-   "observed_beyond_loop_mature_equivalent": 0.237,
+   "observed_beyond_loop_per_active_year": 0.116,
+   "observed_beyond_loop_mature_equivalent": 0.189,
    "houston_citywide_2007_2020": 1.354,
    "houston_citywide_peak_year_2015": 2.532,
    "houston_inner_loop_2007_2020": {
@@ -116,8 +121,8 @@
     "central": 6.08,
     "high": 8.72
    },
-   "factor": 23.93,
-   "reading": "the whole gap: the model's rate is about 4x Houston's citywide split rate and about 24x the rate beyond the Loop (mature-equivalent); splits concentrate where land is worth far more than the house (median improvement-to-land ratio 0.14 before redevelopment; the logit's distance-to-CBD odds fall by about 42% a mile)"
+   "factor": 30.05,
+   "reading": "the whole gap: the model's rate is about 4x Houston's citywide split rate (per unprotected parcel-year, deed-restricted parcels included) and about 20-30x the beyond-Loop rate on the model's basis (mature-equivalent); splits concentrate where land is worth far more than the house (median improvement-to-land ratio 0.14 before redevelopment; the logit's distance-to-CBD odds fall by about 42% a mile)"
   },
   "builder_response_homes_per_split": {
    "model": "triangular 2 / 2.6 / 3.49, rounded (mean about 2.6)",
@@ -148,9 +153,9 @@
  },
  "summary": {
   "ratio_as_scored": 15.9,
-  "counting": "x1.25 (widens: window 0.70, completion lag 1.14)",
+  "counting": "x1.57 (widens: 2014-2020 holds 0.70 of events; with a one-year lag the like-for-like share is 0.64)",
   "eligible_lots": "x0.96",
-  "split_rate": "x23.9",
+  "split_rate": "x30.0",
   "builder_response, ramp, absorption, substitution": "x1.0 on the scored quantity",
   "finding": "the miss is the split rate: E-071's rate stands for all small-lot building measured in total permits and for an urban-core market, applied to periphery house lots; eligible lots and counting differences do not explain it"
  }

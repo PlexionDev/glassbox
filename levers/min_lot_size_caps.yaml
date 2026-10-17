@@ -10,11 +10,11 @@ status: partial
 summary: >-
   A state caps the minimum single-family lot size local rules may require. Runs as an off-by-default scenario with
   four statute variants and two channels: existing lots split into small lots (the E-071 Houston mechanism, each county
-  its own reference: M1 lots at least twice the cap, M5 Houston's small-lot rate, M2 more homes per lot spread the land
+  its own reference: M1 lots at least twice the cap, M5 Houston's split rate (E-093), M2 more homes per lot spread the land
   cost) and new subdivisions laid out on smaller lots (M2 lower land cost per home, as a cost cut on new 1-unit homes).
 jurisdictions:
   - place: Houston, TX
-    measure: Ordinance No. 2013-343 (city-wide small-lot rules); the rate anchor, a tuning case
+    measure: Ordinance No. 2013-343 (city-wide small-lot rules); the split rate comes from its 2007-2020 split counts (Wegmann, Baqai and Conrad 2023; E-093), with T5 as the tuning case
     note: D-098 records the number and date from the Code's history notes and the text from a redline draft, not the final text. A city ordinance, not a statute; not in the register.
     primary_text: {status: unverified, register_id: null, verified_by: null}
   - place: Texas
@@ -84,10 +84,10 @@ mechanisms:
       rationale: >-
         The new-subdivision land saving rests on judgment (today's new lot 6,000-15,000 sq ft, take 0.15-0.6, share of
         1-unit homes in new subdivisions 0.3-0.7); homes per split lot (2-3.49, mode 3) are derived from the lot bins.
-        Result: split M2 factor about 0.8-1.4 per county (p10-p90; homes-per-lot uncertainty, the same for every cap),
+        Result: split M2 factor about 0.6-1.0 per county (p10-p90 in PA; 0.8-1.4 before E-093 set Houston's homes per split to 3.85; homes-per-lot uncertainty, the same for every cap),
         subdivision uplift about 0.1-12% of covered new homes. The subdivision channel has no binding share (in the take).
   - mechanism: M5
-    change: Houston's small-lot homes per 1,000 eligible lots a year (a tuning case), ramped over 2-6 years; × demand absorption; less substitution.
+    change: Houston's homes on split house lots per 1,000 eligible lots a year (E-093; T5 is its tuning case), ramped over 2-6 years; × demand absorption; less substitution.
     direction: raises
     inputs:
       - {kind: parameter, id: lsc_split_rate_per_1000_houston, file: assumptions/levers/lot_size_caps.yaml}
@@ -98,21 +98,24 @@ mechanisms:
       - {kind: parameter, id: lsc_ks_share_under_2500, file: assumptions/levers/lot_size_caps.yaml}
     range:
       basis: derived
-      value: 3
-      distribution: {type: triangular, min: 0.25, mode: 3, max: 15}
-      units: small-lot homes per 1,000 eligible lots per year at maturity (Houston's homes per lot)
-      source: Houston 2013 retrocast (E-071, D-098) and its effect estimation (validation/retrocasts/houston_lot_size_2013/effect_estimation.json)
-      citation: "Pre-registered judgment 3 (0.5-15); Houston 2014-2018 1-unit permits above the counterfactuals by 3,300-4,600 (unattributed) vs a modeled 1,247 at rate 3, so full attribution implies about 8-11"
+      value: 1.0
+      distribution: {type: triangular, min: 0.05, mode: 1.0, max: 3.0}
+      units: homes on split lots per 1,000 eligible lots per year at maturity (Houston's homes per split, 3.85)
+      source: Wegmann, Baqai and Conrad (2023), Cityscape 25(2), pp. 183-187 (HCAD tieback tables, 2007-2020); E-093, D-129
+      citation: "5,359 homes from 1,392 splits of 282,770 unprotected single-family parcels: 1.35 per 1,000 a year citywide (the mean), about 2.5 in the 2015 peak (maximum 3.0), about 0.06 beyond the Inner Loop (minimum 0.05, T5's own count); mean 3.85 homes per split"
       rationale: >-
-        A TUNING case: the rate is calibrated in Houston, so the Houston cross-check is in-sample. Widened (minimum
-        0.25) for transfer to weaker markets because the county's market strength relative to Houston is not applied
-        (no out-of-state reference county, deferred).
+        Replaces the lever's 3 (0.25-15; E-071's judgment was 0.5-15), which was set from total 1-unit permits and so counted small-lot homes on
+        vacant and commercial land as splits (diagnosis: validation/experiments/e093/diagnosis.json). T5 informs the
+        minimum and is now this rate's tuning case. The county's market strength relative to Houston is still not
+        applied (deferred), so counties without a high-value core are biased high.
 evidence:
   grade: limited
-  reason: One tuning city sets the split rate (its effect estimation was inconclusive); coverage, binding share and the new-subdivision response are judgment; only the lot-size shares are measured.
+  reason: The split rate and homes per split come from one city's published split counts (Houston 2007-2020, T5 the tuning case) and pass one out-of-sample check (California SB 9's first-year lot splits, E-093); coverage, binding share, market strength and the new-subdivision response are judgment or not applied; the lot-size shares are measured.
   provisional: false
 limits:
-  - The Houston rate is not adjusted for market strength (no out-of-state reference county; deferred to after the freeze, D-098 amendment); weak-market counties carry Houston's rate inside a wide range.
+  - The Houston split rate is a citywide average and is not adjusted for market strength (no out-of-state reference county; deferred to after the freeze, D-098 amendment). Splits concentrate where land is worth far more than the house; in Houston the area beyond the Inner Loop split at about a seventh of the citywide figure, so on T5 the lever's mechanism is still about 3.6 times the paper's count (E-093, in-sample). Counties without a high-value core are biased high.
+  - The rate's denominator is all of Houston's unprotected single-family parcels over 14 years (deed-restricted parcels included, beyond-Loop parcels before they were eligible), broader than the lever's eligible lots; on a consistent basis the citywide rate would be about 1.8-3.3, so for strong-market counties the rate may be low (E-093 review; not changed after registration).
+  - Small-lot homes on vacant, commercial or new-subdivision land are not splits (more than four-fifths of Houston's townhouses); the split channel no longer stands for them, and the new-subdivision channel covers only new subdivisions laid out on smaller lots.
   - Local minimum lot sizes are not measured; the share where a cap binds and covenants (deed restrictions, HOAs) are one judgment.
   - Sewer service and Maine growth areas are density-class judgments, not maps; Idaho's city coverage likewise.
   - "Not modeled: Maine's 4 homes per sewered or growth-area lot (missing-middle lever), its unsewered growth-area cap, TX SB 15's setback, parking and open-space caps and exclusions near airports and bases, Idaho's infrastructure carve-outs, KS SB 418's deemed-approval clock."
@@ -122,20 +125,28 @@ bias:
   direction: over
   case: for Pennsylvania and New Hampshire what-if runs
   reason: >-
-    Houston's rate comes from a fast-growing city without zoning, applied to slower markets without a market-strength
-    adjustment; partly offset by the binding-share and coverage judgments and by the rate's widened lower end.
+    Houston's citywide split rate (a fast-growing city without zoning, with a high-value core) is applied to slower
+    markets and to counties without such a core, without a market-strength adjustment; partly offset by the binding-share
+    and coverage judgments and by the rate's low minimum. SB 9 (California, first year) sits inside the range, in its
+    upper half (median about 0.56 of the observed application rate, which is itself an upper bound on permitted splits).
 not_modeled_reason: >-
   Off by default (E-079). A what-if scenario: the variants' terms are applied to the run's state, with coverage mapped
   to density classes, and the split rate is transferred from Houston without a market-strength adjustment.
 cross_check:
-  implementation: Houston city-wide small-lot rules (2013); Texas SB 15 (2025)
+  implementation: Houston city-wide small-lot rules (2013); California SB 9 (2021, lot splits from 2022); Texas SB 15 (2025)
   data: >-
-    In-sample (the rate is calibrated there): the ks_sb418 variant run for Texas as of 2013-04-23, Harris County ×
+    Out-of-sample (E-093, pre-registered): California SB 9 lot-split applications in the 13 cities of the Terner
+    Center's count (Garcia and Alameldin 2023, Table 1; January-November 2022), annualised, 0.074 per 1,000 ACS
+    single-family detached homes a year, inside the mechanism's first-year 80% range 0.016-0.095 (median 0.041); before
+    E-093 the range was 0.086-0.638 (median 0.254, 3.4 times the observed). Applications are not permits and SB 9 adds
+    an owner-occupancy condition, so the check is crude. In-sample (T5, the tuning case): Houston beyond the Loop,
+    2014-2020, 661 (260-1,398) gross homes on split lots against the paper's 182 completions 2007-2020 (2,905 before).
+    Earlier, before E-093 and in-sample: the ks_sb418 variant run for Texas as of 2013-04-23, Harris County ×
     Houston's share of its single-family homes (0.4517), 2014-2018: lot splits 1,404 (437-3,726) gross homes net of
     substitution plus new subdivisions 175 (51-611), against E-071's 1,247 (452-2,929) and the unattributed excess of
     3,300-4,600 (D-098). The lever sits at E-071's level and below the excess, as D-098 placed most of the miss in the
     baseline. No out-of-sample check is possible yet: SB 15 took effect 2025-09-01, it covers tracts not yet platted,
     the latest permit year is 2025, and building permits do not record lot size.
   retrocast: houston_lot_size_2013
-records: [D-098, D-114, E-071, E-079]
+records: [D-098, D-114, D-129, E-071, E-079, E-093]
 last_reviewed: "2026-10-17"

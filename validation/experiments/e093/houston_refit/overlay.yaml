@@ -21,7 +21,7 @@ parameters:
     source: >-
       Wegmann, Baqai and Conrad (2023), Cityscape 25(2), pp. 183-184: 5,359 single-family-to-townhouse homes on lots
       split from 282,770 single-family parcels not in a block-vote district, 2007-2020 (1.35 per 1,000 parcels a year
-      citywide); events by year from Exhibit 2 (peak 2015, about 2.5 per 1,000); 3.4% of the homes beyond the Inner
+      citywide); events by year from Exhibit 2 (peak 2015, about 2.5 per 1,000 as read, 2.9 rescaled to the text's event total); 3.4% of the homes beyond the Inner
       Loop (about 0.06 per 1,000 beyond-Loop parcels a year over 2007-2020). Same values as lsc_split_rate_per_1000_houston.
     citation: https://www.huduser.gov/portal/periodicals/cityscape/vol25num2/ch8.pdf ; validation/experiments/e093/diagnosis.json
     rationale: >-
@@ -50,7 +50,7 @@ parameters:
       common 2, median 4); median original lot 6,500 sq ft split into lots of median 2,105 sq ft (Exhibit 5).
       Same values as lsc_houston_homes_per_split_lot.
     citation: https://www.huduser.gov/portal/periodicals/cityscape/vol25num2/ch8.pdf
-    rationale: One value per draw stands for the average over all splits, so it is centred on the mean; rounds to 3 or 4 (cap 4).
+    rationale: One value per draw stands for the average over all splits, so it is centred near the mean (mode 3.85, distribution mean 3.78); rounds to 3 or 4 (cap 4).
     evidence: derived
     last_reviewed: 2026-10-17
   - id: ls_max_homes_per_split_lot

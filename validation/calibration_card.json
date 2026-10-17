@@ -415,7 +415,7 @@
   }
  ],
  "literature_benchmarks": {
-  "description": "Literature benchmarks (docs/LITERATURE-BENCHMARKS.md Part 2; D-112 specs, D-115 forecasts and scores). Kept apart from the retrocasts: the designers knew each paper's published conclusion, so these are not sealed tests. No re-tuning on any of them until all are scored.",
+  "description": "Literature benchmarks (docs/LITERATURE-BENCHMARKS.md Part 2; D-112 specs, D-115 forecasts and scores). Kept apart from the retrocasts: the designers knew each paper's published conclusion, so these are not sealed tests. The no-re-tuning hold was lifted on 2026-10-17 for T2, T3, T5 and T9 (D-115 amendment); S8 stays pre-registered until published. T5 informed E-093 and is a tuning case.",
   "label": "literature benchmark; designers knew the published conclusion",
   "scored": [
    {
@@ -451,7 +451,7 @@
    {
     "test": "t5_houston_lot_size",
     "label": "literature benchmark; designers knew the published conclusion",
-    "tuning_label": "tuning",
+    "tuning_label": "tuning case (informed E-093)",
     "tuning_case": true,
     "quantity": "townhouse/small-lot homes on split residential lots beyond Houston's Inner Loop (paper 2007-2020 completions; Glassbox 2014-2020 permits)",
     "paper": {
@@ -467,7 +467,13 @@
     "inside_ci": "paper's count is not inside Glassbox's 80% range (below p10)",
     "ratio": 15.94,
     "summary": "Miss: Glassbox is about 16 times the paper's count (7.7 times on its lowest, net variant).",
-    "score_file": "validation/litbench/t5_houston_lot_size/score.json"
+    "score_file": "validation/litbench/t5_houston_lot_size/score.json",
+    "informed": {
+     "experiment": "E-093",
+     "decision": "D-129",
+     "note": "T5's paper set the lot-split rate and homes per split (E-093); the scored forecast above is unchanged. In-sample after E-093: 661 (80% 260-1,398) gross, ratio 3.63; net of demolitions and substitution 378 (147-808), which contains 182. Not an out-of-sample test any more.",
+     "result_file": "validation/experiments/e093/result.json"
+    }
    },
    {
     "test": "t9_saiz_elasticities",

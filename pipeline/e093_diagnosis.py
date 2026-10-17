@@ -117,12 +117,18 @@ def main() -> None:
     share_1420 = sum(v for y, v in EXHIBIT2.items() if y >= 2014) / sum(EXHIBIT2.values())
     # Completions vs permits: Glassbox's 2014-2020 permits correspond to completions about one year later
     # (2015-2021); the paper ends in 2020, so the like-for-like count adds about one post-2014 year in seven.
-    lag = {"low": 1.0, "central": 1 + 1 / 7, "high": 1 + 2 / 7}
+    # Completions vs permits: Glassbox's 2014-2020 permits correspond to completions about one year later (2015-2021),
+    # so the like-for-like count drops 2014 completions and adds 2021 (after the paper; estimated at the 2016-2020
+    # mean). Low: 2015-2020 only (no 2021); central: 2015-2020 plus the 2021 estimate; high: all 182 inside the
+    # window, plus one more year at its own mean (x 7/6), plus the undercount allowance.
+    total_chart = sum(EXHIBIT2.values())
+    est_2021 = sum(EXHIBIT2[y] for y in range(2016, 2021)) / 5
+    share_1520 = sum(v for y, v in EXHIBIT2.items() if y >= 2015) / total_chart
+    window = {"low": share_1520, "central": share_1520 + est_2021 / total_chart, "high": 7 / 6}
+    lag = {"low": "completions 2015-2020", "central": f"completions 2015-2020 plus 2021 estimated at the 2016-2020 mean ({est_2021:.1f} events)",
+           "high": "all 182 in the window plus one more year at its mean"}
     undercount = {"low": 1.0, "central": 1.0, "high": 1.05}  # pre-2005 subdivisions: matter for 2007-2008 completions only
-    # Low: citywide timing, no lag; central: citywide timing and a one-year lag; high: all 182 in 2014-2020, two-year
-    # lag share and the undercount allowance.
-    window = {"low": share_1420, "central": share_1420, "high": 1.0}
-    lfl = {k: beyond_units * window[k] * lag[k] * undercount[k] for k in lag}
+    lfl = {k: beyond_units * window[k] * undercount[k] for k in window}
     # Eligible lots on the paper's basis: unprotected single-family parcels beyond the Loop and not deed-restricted.
     beyond_parcel_share = {"low": 0.72, "central": 0.785, "high": 0.85}  # the model's own outside-Loop range (homes, 2010)
     elig_paper = P["unprotected_sf_parcels_2007"] * beyond_parcel_share["central"] * (1 - P["deed_restricted_share_of_parcels"])
@@ -160,8 +166,8 @@ def main() -> None:
             "window": {"paper_2014_2020_share_of_2007_2020_events_citywide": round(share_1420, 3),
                        "effect": "the paper's 2007-2020 count holds pre-reform years; like-for-like 2014-2020 is smaller, so the gap widens",
                        "assumption": "beyond-Loop units follow the citywide timing; upper bound: all 182 in 2014-2020 (the 1998 rules applied inside the Loop only)"},
-            "completions_vs_permits": {"factor": {k: round(v, 3) for k, v in lag.items()},
-                                        "effect": "permits 2014-2020 complete about a year later; the paper stops at 2020, so the like-for-like count is about 1/7 higher (high: 2/7)"},
+            "completions_vs_permits": {"like_for_like_basis": lag, "window_share_of_chart_events": {k: round(v, 3) for k, v in window.items()},
+                                        "effect": "permits 2014-2020 complete about a year later: the like-for-like count drops 2014 completions (a peak year) and adds an estimated 2021, so it is smaller than the paper's 2014-2020 completions"},
             "pre_2005_undercount": {"factor": undercount, "effect": "affects 2007-2008 completions only (Exhibit 2 note); negligible for 2014-2020"},
             "vacant_or_nonresidential_land": {
                 "effect_on_score": "none: both quantities exclude it (the paper by definition, E-071 by mechanism)",
@@ -171,7 +177,7 @@ def main() -> None:
             "like_for_like_paper_count_2014_2020_permits": {k: round(v, 1) for k, v in lfl.items()},
             "ratio_like_for_like_central": round(ratio_lfl, 2),
             "counting_factor_on_ratio": round(counting_factor, 3),
-            "reading": "the counting differences do not explain the gap: on balance they widen it (the window effect outweighs the completion lag)",
+            "reading": "the counting differences do not explain the gap: on balance they widen it (the paper's window holds pre-reform years and the completion lag moves 2014, a peak year, out of the like-for-like count)",
         },
         "mechanism_components": {
             "eligible_lots": {
@@ -188,7 +194,7 @@ def main() -> None:
                 "houston_citywide_peak_year_2015": round(peak_2015, 3),
                 "houston_inner_loop_2007_2020": {k: round(v, 2) for k, v in inner_rate.items()},
                 "factor": round(f_rate, 2),
-                "reading": "the whole gap: the model's rate is about 4x Houston's citywide split rate and about 24x the rate beyond the Loop (mature-equivalent); splits concentrate where land is worth far more than the house (median improvement-to-land ratio 0.14 before redevelopment; the logit's distance-to-CBD odds fall by about 42% a mile)"},
+                "reading": "the whole gap: the model's rate is about 4x Houston's citywide split rate (per unprotected parcel-year, deed-restricted parcels included) and about 20-30x the beyond-Loop rate on the model's basis (mature-equivalent); splits concentrate where land is worth far more than the house (median improvement-to-land ratio 0.14 before redevelopment; the logit's distance-to-CBD odds fall by about 42% a mile)"},
             "builder_response_homes_per_split": {
                 "model": "triangular 2 / 2.6 / 3.49, rounded (mean about 2.6)", "paper_mean": round(homes_per_event, 2),
                 "paper_most_common": P["homes_per_event_most_common"], "paper_median": P["homes_per_event_median"],
@@ -203,7 +209,7 @@ def main() -> None:
         },
         "summary": {
             "ratio_as_scored": round(ratio_raw, 1),
-            "counting": f"x{counting_factor:.2f} (widens: window {share_1420:.2f}, completion lag {lag['central']:.2f})",
+            "counting": f"x{counting_factor:.2f} (widens: 2014-2020 holds {share_1420:.2f} of events; with a one-year lag the like-for-like share is {window['central']:.2f})",
             "eligible_lots": f"x{f_elig:.2f}",
             "split_rate": f"x{f_rate:.1f}",
             "builder_response, ramp, absorption, substitution": "x1.0 on the scored quantity",

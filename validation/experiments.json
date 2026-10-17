@@ -2896,7 +2896,28 @@
     "lever2_NH_ks_sb418_5y": "930 (326-2,480), 3.5%: splits 839, subdivisions 70",
     "lever2_NH_me_ld1829_5y": "659 (240-1,756), 2.5%: splits 577, subdivisions 59",
     "lever2_other_variants": "PA tx_sb15 44, id_s1352 876; NH tx_sb15 0, id_s1352 118 (no split channel; unchanged by construction)"
-   }
+   },
+   "decision": "keep",
+   "after": {
+    "T5_in_sample_tuning": "gross homes on split lots 2014-2020: 661 (80% 260-1,398), ratio 3.63 to 182 (was 15.94); net of substitution 514 (199-1,092), 2.82; net of demolitions and substitution 378 (147-808), 2.07, the paper's count now inside this variant's range; like-for-like ratio (paper 2014-2020 permits, central 116) 5.68 (was 24.97). The paper's 182 is still below the gross p10 (260). Run f62daef1c806.",
+    "sb9_check": "PASS: 100 lot-split applications in 13 cities, January-November 2022, 1,481,024 ACS single-family detached homes: 0.0737 per 1,000 a year, inside the after range 0.0156-0.0948 (median 0.0414, 0.56x observed); before 0.0861-0.638 (median 0.254, 3.45x), observed below its p10",
+    "lever2_PA_ks_sb418_5y": "1,723 (789-3,493), 1.26% of baseline: splits 1,078 (356-2,559), subdivisions 484 (was 8,353; splits 7,673)",
+    "lever2_PA_me_ld1829_5y": "1,229 (559-2,557), 0.90% (was 5,520)",
+    "lever2_PA_id_s1352_5y": "876 (319-2,413), unchanged (no split channel)",
+    "lever2_PA_tx_sb15_5y": "44 (15-129), unchanged",
+    "lever2_NH_ks_sb418_5y": "202 (92-410), 0.75% (was 930)",
+    "lever2_NH_me_ld1829_5y": "153 (68-326), 0.57% (was 659)",
+    "lever2_NH_id_s1352_5y": "118 (41-337), unchanged",
+    "lever2_NH_tx_sb15_5y": "0",
+    "plausibility_checks": "non_negative, m2_direction, smaller_cap_not_lower true for every variant in PA and NH",
+    "split_m2_factor_PA": "about 0.6-1.0 per county (was 0.8-1.4): Houston's homes per split now 3.85 against PA's lot-bin 2-3.49",
+    "golden_fixtures": "3/3 match, no --accept",
+    "golden_live": "7/7 match, no --accept",
+    "files": "validation/experiments/e093/diagnosis.json, result.json, sb9_check.json",
+    "review_corrections": "Independent review (approve with fixes): (a) the diagnosis's completion lag added a year instead of shifting the window; corrected after registration: counting x1.57 (not x1.25), like-for-like 116 (not 146), split-rate factor x30 (not x24); the conclusion is unchanged and stronger. (b) The rate's denominator (282,770 unprotected parcels over 14 years, deed-restricted included) is broader than the model's eligible lots; on a consistent basis the citywide rate would be about 1.8-3.3 and T5 about 5-8x; disclosed, values kept as registered. (c) Beyond-Loop vs citywide is about a seventh (mature-equivalent), not a twentieth. (d) SB 9: Danville and Saratoga hold 41 of the 100 applications; the 80% range is wide (6x)."
+   },
+   "note": "ADOPTED under the registered rule: goldens byte-identical in both modes, make test, levers.validate and the Rules Gate pass, the SB 9 cross-validation passes (the pre-E-093 range failed it, about 3.4x high), lever 2 stays inside E-079's band with its checks true. The evidence closes most of the T5 gap but not all: 15.9x -> 3.6x gross (in-sample tuning; about 5-8x on a basis-consistent rate, see review_corrections). The remaining miss is measured: the new rate is Houston's citywide split rate, and the area beyond the Loop split at about a twentieth of it, because splits concentrate where land is worth far more than the house (median improvement-to-land ratio 0.14; odds fall about 42% a mile from downtown). Closing it would need a land-value or market-strength factor (deferred, D-098 amendment); not forced. T5 is now the tuning case of the lot-split rate. D-098's scored retrocast is unchanged (the E-093 Houston run is a separate in-sample copy).",
+   "closed": "2026-10-17"
   }
  ]
 }

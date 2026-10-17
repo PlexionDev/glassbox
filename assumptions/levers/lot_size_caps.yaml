@@ -18,8 +18,8 @@ parameters:
       Wegmann, Baqai and Conrad (2023), Here Come the Tall Skinny Houses, Cityscape 25(2), pp. 183-184 (HCAD tieback
       tables): 5,359 homes on lots split from formerly single-family parcels, 2007-2020, out of 282,770 single-family
       parcels not in a block-vote district in 2007 = 1.35 per 1,000 parcels a year citywide; the busiest year (2015,
-      Exhibit 2) about 2.5; beyond the Inner Loop, where the 2013 extension applied, 3.4% of the homes = about 0.06 per
-      1,000 parcels a year. Replaces E-071's judgment 3 (0.25-15), which was set from total 1-unit permits and so held
+      Exhibit 2) about 2.5 as read from the chart, about 2.9 rescaled to the text's 1,392 events; beyond the Inner Loop, where the 2013 extension applied, 3.4% of the homes = about 0.06 per
+      1,000 parcels a year. Replaces the lever's 3 (0.25-15; E-071's judgment was 0.5-15), which was set from total 1-unit permits and so held
       small-lot homes on vacant and commercial land (more than four-fifths of Houston's townhouses) as if they were splits.
     citation: https://www.huduser.gov/portal/periodicals/cityscape/vol25num2/ch8.pdf ; validation/experiments/e093/diagnosis.json ; docs/DECISIONS.md D-129
     rationale: >-
@@ -52,7 +52,7 @@ parameters:
       common 2, median 4); median original lot 6,500 sq ft, new lots median 2,105 sq ft (Exhibit 5). Replaces the
       Houston case's judgment 2-3.49 (mode 2.6).
     citation: https://www.huduser.gov/portal/periodicals/cityscape/vol25num2/ch8.pdf
-    rationale: The rate above is homes per lot at this yield, so projects per lot = rate / this; one value per draw stands for the average over all splits, so it is centred on the mean (rounds to 3 or 4).
+    rationale: The rate above is homes per lot at this yield, so projects per lot = rate / this; one value per draw stands for the average over all splits, so it is centred near the mean (mode 3.85, distribution mean 3.78; rounds to 3 or 4).
     evidence: derived
     last_reviewed: 2026-10-17
 

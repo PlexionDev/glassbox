@@ -123,6 +123,7 @@ def main() -> None:
         "mechanism_year_1_splits_per_1000_lots": {"before_E093": before, "after_E093": aft, "after_distributions": after, "before_distributions": BEFORE,
                                                   "draws": N, "seed": SEED,
                                                   "assumptions": "share of lots >= 2,400 sq ft = 1; absorption 1; M2 shift 1; ramp year 1 = 2022"},
+        "limits": "applications are not permits (an upper bound on permitted splits); SB 9's owner-occupancy affidavit and absorption are not in the mechanism (bias high); Danville and Saratoga hold 41 of the 100 applications; one year, 13 cities; the 80% range spans about 6x, so the check is crude",
         "rule": "PASS if the observed 13-city rate lies inside the after-E-093 mechanism's 80% range (p10-p90); before is reported",
         "result": {"observed_inside_after_80pct": inside(aft), "observed_inside_before_80pct": inside(before),
                    "abs_log_error_median_before": round(logerr(before), 3), "abs_log_error_median_after": round(logerr(aft), 3),
