@@ -2671,6 +2671,26 @@
      ],
      "verdict": "corrected",
      "correction": "$22M of the state's $62.6M is for five mixed-use residential projects (800 units, 135 affordable), not strictly office conversions; it is DCED state money separate from URA's PDCP. Do not conflate with the City's $22.1M via URA."
+    },
+    {
+     "claim": "PDCP approval pace: 2 projects / 108 homes (April 2024 board) and 3 projects / 217 homes (September 2025 board) since a January 2023 pilot launch (lever 7 programme capacity, E-097)",
+     "primary_text_says": "2024-04-09 release: staff recommend the April 2024 board approve 4.875 million USD of PDCP funding for two projects (Triangle Building; First and Market) creating 108 homes; with these awards all ARPA pilot money is obligated. 2025-09-09 release: the board votes that Thursday on up to 11.6 million USD for three conversions (120 Cecil Place 97 homes; 933 Penn Ave. 70; 901-903 Liberty Ave. 50) creating 217 homes, obligating all existing PDCP funding; the PDCP started as a pilot in January 2023. Both rounds were limited by the money available.",
+     "quotes": [
+      {
+       "section": "URA press release 2024-04-09",
+       "text": "Collectively the two projects will create 108 new residential units Downtown"
+      },
+      {
+       "section": "URA press release 2025-09-09",
+       "text": "The three developments are on track to create 217 total housing units Downtown"
+      },
+      {
+       "section": "URA press release 2025-09-09",
+       "text": "The PDCP started out as a pilot initiative in January 2023"
+      }
+     ],
+     "verdict": "verified",
+     "correction": null
     }
    ],
    "overall_verdict": "corrected",
@@ -2721,6 +2741,22 @@
       {
        "section": "26 U.S.C. 42(d)(5)(B)(i)(II)",
        "text": "shall be 130 percent of such expenditures"
+      }
+     ],
+     "verdict": "verified",
+     "correction": null
+    },
+    {
+     "claim": "imputed occupancy of a rent-restricted unit: 1 person with no separate bedroom, 1.5 per bedroom (lever 7 unit-mix rent limits, E-097)",
+     "primary_text_says": "42(g)(2)(C): the imputed income limitation of a unit is the income limitation for 1 individual where the unit has no separate bedroom, and 1.5 individuals for each separate bedroom otherwise. Used with HUD's household-size adjustments (not statute) to set studio, 1-, 2- and 3-bedroom limits from the 3-person limit.",
+     "quotes": [
+      {
+       "section": "26 U.S.C. 42(g)(2)(C)(i)",
+       "text": "which does not have a separate bedroom, 1 individual"
+      },
+      {
+       "section": "26 U.S.C. 42(g)(2)(C)(ii)",
+       "text": "1.5 individuals for each separate bedroom"
       }
      ],
      "verdict": "verified",
