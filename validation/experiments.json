@@ -3315,7 +3315,24 @@
     "NH_me_ld1829": "119 (42-326)",
     "T5": "99 (53-167)",
     "sb9_gate": "PASS: p10 24.7, p50 122.5 (1.23x)"
-   }
+   },
+   "decision": "keep",
+   "after": {
+    "dominance": "PASS: largest single-place share of any PA or NH county's prior 37.4% (Allegheny, Houston beyond the Loop); PA county maxima median 11.5% (was 89%); Houston beyond the Loop median share 9.4% (was 89%)",
+    "PA_NH_prior": "PA median rate: median county 0.345, weighted 0.246 per 1,000 eligible lot-years (E-102 about 0.042 and 0.21); means 0.43-1.96 (log spread about 1.5-1.8 in PA and 1.7-1.8 in NH); NH median rate: median county 0.36, weighted 0.30",
+    "sb9_gate": "primary PASS (observed 100 >= p10 12.0); p50 73.1 (0.73x); secondary two-sided PASS (p90 449)",
+    "T5_in_sample_tuning": "98 (53-165), unchanged (run 589ed46e6ce5)",
+    "lever2_PA_ks_sb418_5y": "1,512 (457-8,543), 1.11% (was 1,450, 529-4,677)",
+    "lever2_PA_me_ld1829_5y": "1,155 (341-5,823) (was 1,044)",
+    "lever2_NH_ks_sb418_5y": "209 (62-1,168) (was 152)",
+    "lever2_NH_me_ld1829_5y": "165 (47-839) (was 119)",
+    "pa_counties": "lot-split channel, gross net of substitution, five-year p50: gains: Westmoreland 23 -> 59, York 24 -> 59, Monroe 8 -> 40, Butler, Washington, Franklin; losses: Allegheny 253 -> 85, Montgomery 114 -> 50, Delaware 87 -> 44, Bucks 90 -> 50, Philadelphia 50 -> 24; county differences shrink (Allegheny's lever total 242 -> 131)",
+    "plausibility_checks": "true; PA inside 0.1%-10%; NH tx_sb15 0",
+    "files": "validation/experiments/e103/evidence.json, shares.json, sb9_gate.json, result.json",
+    "review_disclosures": "Bakersfield (no splits; shrunk rate 0.027 per 1,000, the lowest of the 15) is the largest-weight place for 72 of 77 PA and NH counties (about 9-30%), within the 50% limit. Far from the evidence the Cauchy weights are nearly even. The leave-one-out keeps the 15-place feature scales."
+   },
+   "note": "ADOPTED under the registered rule. No single place dominates any PA or NH county's prior (largest share 37%, median county 11%); Houston beyond the Loop's share falls from about 89% to 9%. The PA total barely moves at the median (1,450 -> 1,512) but the range widens (to 8,543 at p90), because the 15 places' log rates are widely spread; the denser counties lose the Houston inner-Loop pull of E-102 and the rural ones rise. The SB 9 leave-one-out median is 0.73x the observed. Similarity now matters only modestly far from the evidence (most PA and NH counties): their priors are close to the log-mean of all 15 places. W9 stays partly fixed.",
+   "closed": "2026-10-17"
   }
  ]
 }

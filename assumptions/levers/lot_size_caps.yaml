@@ -15,8 +15,8 @@ parameters:
     distribution: { type: fixed }
     units: weight
     source: >-
-      E-102 (D-139): similarity-weighted pooling of split rates across the places with published split counts (Houston's two areas, 13 SB 9 cities); fixed before any result
-    citation: validation/split_rate_evidence.json ; pipeline/e102_evidence.py
+      E-102 (D-139), kept by E-103 (D-140): similarity-weighted pooling of split rates across the places with published split counts (Houston's two areas, 13 SB 9 cities); fixed before any result
+    citation: validation/split_rate_evidence.json ; pipeline/e102_evidence.py ; pipeline/e103_evidence.py (writes the file since E-103)
     rationale: "Equal weights: no evidence that value or density matters more (Wegmann et al.'s logit has both value and location effects)."
     evidence: judgment
     last_reviewed: 2026-10-17
@@ -28,7 +28,7 @@ parameters:
     units: weight
     source: >-
       E-102 (D-139); lot size enters as density (land per home, inverted); FHFA land prices state no terms of use and are not used
-    citation: validation/split_rate_evidence.json ; pipeline/e102_evidence.py
+    citation: validation/split_rate_evidence.json ; pipeline/e102_evidence.py ; pipeline/e103_evidence.py (writes the file since E-103)
     rationale: Equal weights (as above).
     evidence: judgment
     last_reviewed: 2026-10-17
@@ -40,7 +40,7 @@ parameters:
     units: weight
     source: >-
       E-102 (D-139); feature scales = their SD across the 15 evidence places
-    citation: validation/split_rate_evidence.json ; pipeline/e102_evidence.py
+    citation: validation/split_rate_evidence.json ; pipeline/e102_evidence.py ; pipeline/e103_evidence.py (writes the file since E-103)
     rationale: "E-103: half an SD with the Cauchy kernel, so a place 1 SD away weighs 0.2 of an identical one and 2 SD away 0.06 (similar markets dominate near the evidence) while the 1/d^2 tail spreads weight over several places far from it (at h = 1 the Cauchy weights were nearly flat)."
     evidence: judgment
     last_reviewed: 2026-10-17

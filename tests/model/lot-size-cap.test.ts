@@ -195,3 +195,13 @@ test("E-102: the lever's similarity weights and bandwidth equal the evidence fil
   assert.equal(v("lsc_sim_weight_density"), ev.settings.weights.log_density);
   assert.equal(v("lsc_sim_bandwidth"), ev.settings.bandwidth);
 });
+
+test("E-103: TS weight shares equal the evidence file's for every place", async () => {
+  const { similarityPrior } = await import("../../model/index.ts");
+  const ev = JSON.parse(readFileSync("validation/split_rate_evidence.json", "utf8"));
+  for (const p of ev.places) {
+    const pr = similarityPrior(ev.places, p, ev.settings, p.name);
+    for (const [n, w] of Object.entries(p.prior_excluding_self.weight_shares as Record<string, number>)) assert.ok(Math.abs(pr.shares.get(n)! - w) < 1e-12, `${p.name} / ${n}`);
+    assert.ok(!pr.shares.has(p.name));
+  }
+});

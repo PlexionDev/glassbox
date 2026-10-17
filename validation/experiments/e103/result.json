@@ -1,0 +1,111 @@
+{
+ "experiment": "E-103",
+ "decision": "D-140",
+ "verdict": "PASS on every gating rule (adopted; independent review approve with fixes, applied)",
+ "dominance": {
+  "limit": 0.5,
+  "PA": {
+   "before_max_share_min_median_max": [
+    0.505,
+    0.89,
+    0.932
+   ],
+   "before_houston_beyond_share_median": 0.89,
+   "after_max_share_min_median_max": [
+    0.091,
+    0.115,
+    0.374
+   ],
+   "after_houston_beyond_share_median": 0.094
+  },
+  "NH": {
+   "before_max_share_min_median_max": [
+    0.71,
+    0.867,
+    0.889
+   ],
+   "after_max_share_min_median_max": [
+    0.093,
+    0.115,
+    0.266
+   ],
+   "after_houston_beyond_share_max": 0.102
+  },
+  "worst_after": "Allegheny 37.4% (Houston beyond the Loop)",
+  "verdict": "PASS",
+  "file": "validation/experiments/e103/shares.json"
+ },
+ "pa_nh_prior": {
+  "units": "splits per 1,000 eligible lot-years at maturity",
+  "before_E102": {
+   "PA": "mean: county median 0.084, weighted 0.41; median = half the mean",
+   "NH": "mean weighted 0.26"
+  },
+  "after_E103": {
+   "PA": {
+    "median_rate_county_median": 0.345,
+    "median_rate_weighted": 0.246,
+    "mean_county_median": 1.722,
+    "mean_range": [
+     0.426,
+     1.964
+    ],
+    "mean_weighted": 1.145
+   },
+   "NH": {
+    "median_rate_county_median": 0.36,
+    "median_rate_weighted": 0.304,
+    "mean_county_median": 1.864,
+    "mean_weighted": 1.561
+   },
+   "note": "log-scale spread sigma about 1.5-1.8 in PA and 1.7-1.8 in NH, so means are 3.0-5.4 times the medians"
+  }
+ },
+ "sb9_gate": {
+  "observed": 100,
+  "estimated_total": {
+   "p10": 12.0,
+   "p50": 73.1,
+   "p90": 449.3
+  },
+  "ratio_p50_to_observed": 0.73,
+  "primary": "PASS",
+  "secondary": "PASS"
+ },
+ "t5_in_sample_tuning": {
+  "before": "99 (53-167)",
+  "after": {
+   "p10": 53,
+   "p50": 98,
+   "p90": 165
+  },
+  "run_id": "589ed46e6ce5"
+ },
+ "lever2": {
+  "PA_ks_sb418": {
+   "before": "1,450 (529-4,677)",
+   "after": "1,512 (457-8,543), 1.11%: splits 742",
+   "run_id": "40b8cc8333ff"
+  },
+  "PA_me_ld1829": {
+   "before": "1,044 (374-3,099)",
+   "after": "1,155 (341-5,823)"
+  },
+  "NH_ks_sb418": {
+   "before": "152 (58-422)",
+   "after": "209 (62-1,168)"
+  },
+  "NH_me_ld1829": {
+   "before": "119 (42-326)",
+   "after": "165 (47-839)"
+  },
+  "PA_counties": {
+   "largest_gains": "Westmoreland 23 -> 59, York 24 -> 59, Monroe 8 -> 40, Butler 9 -> 37, Washington 12 -> 37, Franklin 5 -> 30",
+   "losses": "Allegheny 253 -> 85, Montgomery 114 -> 50, Delaware 87 -> 44, Bucks 90 -> 50, Philadelphia 50 -> 24, Lehigh, Northampton, Cumberland, Erie, Dauphin, Berks, Blair",
+   "reading": "county differences shrink: no place's exposure sets the denser counties' priors any more",
+   "note": "lot-split channel, gross homes net of substitution, five-year p50 (Allegheny's lever total 242 -> 131)"
+  },
+  "plausibility_checks": "true; PA inside 0.1%-10%"
+ },
+ "review_disclosures": "Bakersfield (no splits; shrunk rate 0.027 per 1,000, the lowest of the 15) is the largest-weight place for 72 of 77 PA and NH counties (about 9-30%), within the 50% limit. Far from the evidence the Cauchy weights are nearly even. The leave-one-out keeps the 15-place feature scales."
+}

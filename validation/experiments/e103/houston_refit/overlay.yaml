@@ -241,9 +241,9 @@ parameters:
     value: -3.0296
     distribution: { type: fixed }
     units: log of splits per 1,000 eligible lot-years
-    source: E-102 similarity-weighted pooling (validation/split_rate_evidence.json); the place's local evidence is T5's like-for-like count (tuning input, disclosed); E-099's shrinkage weight was 1.000
+    source: E-103 similarity-weighted log-scale pooling (validation/split_rate_evidence.json); the place's local evidence is T5's like-for-like count (tuning input, disclosed); E-099's shrinkage weight was 1.000
     citation: validation/split_rate_evidence.json
-    rationale: Posterior Gamma(alpha + y, beta + E) of the place's similarity-weighted prior (itself excluded) and its count, matched to a lognormal.
+    rationale: The place's E-103 prior (itself excluded) moment-matched to a Gamma(a0, b0), updated to Gamma(a0 + y, b0 + E) with its count and matched back to a lognormal.
     evidence: derived
     last_reviewed: 2026-10-17
   - id: ls_split_rate_sigma_place
@@ -251,7 +251,7 @@ parameters:
     value: 0.1803
     distribution: { type: fixed }
     units: log units
-    source: E-102 similarity-weighted pooling (validation/split_rate_evidence.json)
+    source: E-103 similarity-weighted log-scale pooling (validation/split_rate_evidence.json)
     citation: validation/split_rate_evidence.json
     rationale: Lognormal matched to the posterior's mean and variance.
     evidence: derived
