@@ -1,0 +1,168 @@
+{
+ "experiment": "E-065",
+ "method": "Units and draws as E-060 (cli/adu-units.ts; production assumptions and seed; transfer minimum 0.25). Noise exp(s × z) multiplies uptake × transfer before the 100% cap; z standard normal, one seeded stream per unit. s² = Var(r) − mean parameter variance of log(model + 0.5) − mean 1/(observed + 0.5), r = log(observed + 0.5) − mean log(model + 0.5), over California hide-one-county county-years (tuning counties 2022–2023). Interval score (alpha 0.2) on log(x + 1). SEs on paired differences clustered by place (county in California).",
+ "draws": 2000,
+ "seed": 20261014,
+ "fit": {
+  "s": 0.6074,
+  "s_90pct_county_bootstrap": [
+   0.4052,
+   0.7427
+  ],
+  "residual_variance": 0.4869,
+  "parameter_variance": 0.0408,
+  "count_variance": 0.0772,
+  "mean_residual": -0.2746,
+  "county_years": 66,
+  "counties": 34,
+  "s_leave_one_county_out_range": [
+   0.5282,
+   0.6276
+  ]
+ },
+ "primary_or_nh": {
+  "units": 176,
+  "clusters": 64,
+  "before": {
+   "coverage_80": 0.1818,
+   "below_p10": 0.5795,
+   "above_p90": 0.2386,
+   "mean_interval_score": 9.2102,
+   "median_log_width": 0.6927
+  },
+  "after": {
+   "coverage_80": 0.3693,
+   "below_p10": 0.5,
+   "above_p90": 0.1307,
+   "mean_interval_score": 7.4832,
+   "median_log_width": 1.4927
+  },
+  "interval_score_change": {
+   "mean": -1.727,
+   "se_clustered": 0.1602
+  },
+  "median_p50_ratio_after_over_before": 0.9806
+ },
+ "oregon": {
+  "units": 162,
+  "clusters": 58,
+  "before": {
+   "coverage_80": 0.1728,
+   "below_p10": 0.6111,
+   "above_p90": 0.216,
+   "mean_interval_score": 9.5778,
+   "median_log_width": 0.6959
+  },
+  "after": {
+   "coverage_80": 0.3457,
+   "below_p10": 0.5309,
+   "above_p90": 0.1235,
+   "mean_interval_score": 7.7852,
+   "median_log_width": 1.4988
+  },
+  "interval_score_change": {
+   "mean": -1.7927,
+   "se_clustered": 0.1642
+  },
+  "median_p50_ratio_after_over_before": 0.981
+ },
+ "new_hampshire": {
+  "units": 14,
+  "clusters": 6,
+  "before": {
+   "coverage_80": 0.2857,
+   "below_p10": 0.2143,
+   "above_p90": 0.5,
+   "mean_interval_score": 4.9557,
+   "median_log_width": 0.6692
+  },
+  "after": {
+   "coverage_80": 0.6429,
+   "below_p10": 0.1429,
+   "above_p90": 0.2143,
+   "mean_interval_score": 3.989,
+   "median_log_width": 1.475
+  },
+  "interval_score_change": {
+   "mean": -0.9667,
+   "se_clustered": 0.5799
+  },
+  "median_p50_ratio_after_over_before": 0.9766
+ },
+ "washington": {
+  "units": 6,
+  "clusters": 2,
+  "before": {
+   "coverage_80": 0,
+   "below_p10": 0.5,
+   "above_p90": 0.5,
+   "mean_interval_score": 10.1749,
+   "median_log_width": 0.948
+  },
+  "after": {
+   "coverage_80": 0.5,
+   "below_p10": 0.5,
+   "above_p90": 0,
+   "mean_interval_score": 8.4905,
+   "median_log_width": 1.7761
+  },
+  "interval_score_change": {
+   "mean": -1.6845,
+   "se_clustered": 1.4075
+  },
+  "median_p50_ratio_after_over_before": 0.9741
+ },
+ "all_out_of_state_sensitivity": {
+  "units": 182,
+  "clusters": 66,
+  "before": {
+   "coverage_80": 0.1758,
+   "below_p10": 0.5769,
+   "above_p90": 0.2473,
+   "mean_interval_score": 9.242,
+   "median_log_width": 0.6959
+  },
+  "after": {
+   "coverage_80": 0.3736,
+   "below_p10": 0.5,
+   "above_p90": 0.1264,
+   "mean_interval_score": 7.5164,
+   "median_log_width": 1.5052
+  },
+  "interval_score_change": {
+   "mean": -1.7256,
+   "se_clustered": 0.1583
+  },
+  "median_p50_ratio_after_over_before": 0.9806
+ },
+ "california_nested": {
+  "units": 66,
+  "clusters": 34,
+  "before": {
+   "coverage_80": 0.2424,
+   "below_p10": 0.5455,
+   "above_p90": 0.2121,
+   "mean_interval_score": 4.445,
+   "median_log_width": 0.428
+  },
+  "after": {
+   "coverage_80": 0.6667,
+   "below_p10": 0.2273,
+   "above_p90": 0.1061,
+   "mean_interval_score": 2.6059,
+   "median_log_width": 1.5557
+  },
+  "interval_score_change": {
+   "mean": -1.8391,
+   "se_clustered": 0.3813
+  },
+  "median_p50_ratio_after_over_before": 0.9862
+ },
+ "rule": {
+  "a_coverage_closer_to_080": true,
+  "b_or_nh_interval_score_not_worse_than_1se": true,
+  "c_ca_nested_interval_score_not_worse_than_1se": true
+ },
+ "adopt": true,
+ "note": "Aggregates only; place rows stay outside the repo while their terms are confirmed."
+}
