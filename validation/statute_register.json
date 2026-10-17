@@ -2933,6 +2933,277 @@
    ],
    "overall_verdict": "verified",
    "notes": "Statewide; sunset July 1, 2040. Cap applies within tenancy; landlord may reset rent after tenant vacates (Sec. 101(1)(b)). Signed 2025-05-07, filed 2025-05-12; House 54-44, Senate 27-20 (final passage 2025-04-27)."
+  },
+  {
+   "id": "CA-PROP19-2020",
+   "lever": "senior_mobility",
+   "jurisdiction": "CA",
+   "bill": "Proposition 19 (2020)",
+   "act_name": "The Home Protection for Seniors, Severely Disabled, Families, and Victims of Wildfire or Natural Disasters Act",
+   "session": "November 3, 2020 statewide general election",
+   "chamber_of_origin": null,
+   "status": "enacted (approved by voters 2020-11-03)",
+   "chapter_or_public_law": null,
+   "date_signed": null,
+   "effective_date": "2021-04-01 (base-year value transfers)",
+   "codified_at": "Cal. Const. art. XIII A, §2.1; Rev. & Tax. Code §69.6",
+   "sources": [
+    {
+     "url": "https://vig.cdn.sos.ca.gov/2020/general/pdf/topl-prop19.pdf",
+     "kind": "text of proposed law (Secretary of State, Official Voter Information Guide)",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/CA-PROP19-2020.pdf",
+     "sha256_raw": "50981155c99076f0e211e4a4104519dbaf18e59751cb0de1f0c84efe9470b18f",
+     "text_file": "outputs/statute_texts/CA-PROP19-2020.txt",
+     "sha256_text": "f657028e71c74e367f05f4d8c5d4f55ed8d92217bb8bc5fcf76b59e3cb0ac659",
+     "text_capture": "curl"
+    },
+    {
+     "url": "https://www.boe.ca.gov/prop19/",
+     "kind": "State Board of Equalization Proposition 19 page",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/CA-BOE-PROP19.htm",
+     "sha256_raw": "96c500d6aaecf69bee510b92da99a3e4dba10071afb322d20b9d71b2c7b4ad90",
+     "text_file": "outputs/statute_texts/CA-BOE-PROP19.txt",
+     "sha256_text": "532bf9d069a227d0a5cc74dadf9947f3eb544eb54069ee1341437e02493846a8",
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "CA Prop 19 (2020): property-tax portability for owners over 55",
+     "primary_text_says": "From 2021-04-01 an owner over 55 (or severely disabled, or a disaster victim) may transfer the primary residence's taxable value to a replacement primary residence anywhere in California, of any value, bought or built within two years of the sale; a more valuable replacement adds the difference in full cash value; up to three transfers. Approved by voters 2020-11-03 (BOE).",
+     "quotes": [
+      {
+       "section": "art. XIII A §2.1(b)(1)",
+       "text": "owner of a primary residence who is over 55 years of age, severely"
+      },
+      {
+       "section": "art. XIII A §2.1(b)(1)",
+       "text": "anywhere in this state, regardless of the location or"
+      },
+      {
+       "section": "art. XIII A §2.1(b)(3)",
+       "text": "more than three times pursuant to this subdivision"
+      },
+      {
+       "section": "BOE Proposition 19 page",
+       "text": "On November 3, 2020, California voters approved Proposition 19"
+      }
+     ],
+     "verdict": "verified",
+     "correction": null,
+     "clarification": "Replaced Propositions 60/90/110 (same-county or opt-in counties, equal or lesser value, once). Portability matters because California assesses at acquisition value (Proposition 13); Pennsylvania and New Hampshire have no acquisition-value cap, so a portability rule has no lock-in to undo there."
+    }
+   ],
+   "overall_verdict": "verified",
+   "notes": "leginfo.legislature.ca.gov returned a bot-challenge page to curl on 2026-10-17 (not bypassed); the Secretary of State's text of the measure and the BOE page were used."
+  },
+  {
+   "id": "FL-193.155-8",
+   "lever": "senior_mobility",
+   "jurisdiction": "FL",
+   "bill": "Fla. Stat. 193.155(8)",
+   "act_name": "Save Our Homes portability",
+   "session": "2008 (Laws of Florida ch. 2008-173, per the section's history line)",
+   "chamber_of_origin": null,
+   "status": "enacted",
+   "chapter_or_public_law": "ch. 2008-173, as amended",
+   "date_signed": null,
+   "effective_date": null,
+   "codified_at": "Fla. Stat. §193.155(8)",
+   "sources": [
+    {
+     "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0193/Sections/0193.155.html",
+     "kind": "Florida Statutes (Online Sunshine)",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/FL-193.155.htm",
+     "sha256_raw": "74d2819e0546163697934411cdf000e87421bf16f6ea9cdb42186b785cedd556",
+     "text_file": "outputs/statute_texts/FL-193.155.txt",
+     "sha256_text": "9fca655f814d62cd5f8a08d8bc05e0dcba72cd5f92db2670420d6f5ae43096d1",
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Florida's property-tax portability",
+     "primary_text_says": "A person who had a homestead exemption on 1 January of any of the 3 preceding years may carry the prior homestead's assessment difference (just value minus assessed value) to a new homestead, up to $500,000; a less valuable new homestead carries a proportional share. Then the 3% / CPI cap applies again.",
+     "quotes": [
+      {
+       "section": "193.155(8)",
+       "text": "homestead exemption as of January 1 of any of the 3 immediately preceding years"
+      },
+      {
+       "section": "193.155(8)(a)",
+       "text": "the lesser of $500,000 or the difference between the just value and"
+      }
+     ],
+     "verdict": "verified",
+     "correction": null,
+     "clarification": "Not age-limited: any homestead owner may port. The benefit exists because Save Our Homes caps assessment growth at 3% or CPI a year (193.155(1)); history line cites ch. 2008-173."
+    }
+   ],
+   "overall_verdict": "verified",
+   "notes": null
+  },
+  {
+   "id": "US-HR1340-2025",
+   "lever": "senior_mobility",
+   "jurisdiction": "US",
+   "bill": "H.R. 1340",
+   "act_name": "More Homes on the Market Act",
+   "session": "119th Congress, 1st Session",
+   "chamber_of_origin": "House",
+   "status": "introduced (referred to House Ways and Means, 2025-02-13); not enacted",
+   "chapter_or_public_law": null,
+   "date_signed": null,
+   "effective_date": null,
+   "codified_at": null,
+   "sources": [
+    {
+     "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr1340ih/html/BILLS-119hr1340ih.htm",
+     "kind": "bill text, introduced (govinfo.gov)",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/US-HR1340-2025.htm",
+     "sha256_raw": "d9e55f7af3343c1fde0767b6a115f20565afbcaeaf98a988f0ab405f3c890655",
+     "text_file": "outputs/statute_texts/US-HR1340-2025.txt",
+     "sha256_text": "aa17afa0a15d7a6f32fd3fbc7f265dcb978f77ec4994227206b4547a3ee7d8f3",
+     "text_capture": "curl"
+    },
+    {
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr1340.xml",
+     "kind": "bill status (govinfo bulk data)",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/US-HR1340-2025_status.xml",
+     "sha256_raw": "f141d3109b3e5d909b5fb91c2471721f64b747ab1d4dbad1628e405bccc6f2f7",
+     "text_file": null,
+     "sha256_text": null,
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "pending federal bill to raise and index the §121 exclusion",
+     "primary_text_says": "Doubles the exclusion to $500,000 single / $1,000,000 joint and indexes both to inflation for taxable years after 2024; applies to sales after enactment. Bill status: introduced 2025-02-13 and referred to Ways and Means; no later action of its own.",
+     "quotes": [
+      {
+       "section": "Sec. 2(a)(1)",
+       "text": "by striking ``$250,000'' and inserting ``$500,000''"
+      },
+      {
+       "section": "Sec. 2(a)(4), new 121(b)(5)",
+       "text": "In the case of a taxable year beginning after 2024"
+      }
+     ],
+     "verdict": "not enacted",
+     "correction": "A pending bill, not law: may be described only as a proposal."
+    }
+   ],
+   "overall_verdict": "not enacted",
+   "notes": "Later actions in the status file belong to related bills listed there, not to H.R. 1340."
+  },
+  {
+   "id": "US-IRC121",
+   "lever": "senior_mobility",
+   "jurisdiction": "US",
+   "bill": "26 U.S.C. 121",
+   "act_name": "Exclusion of gain from sale of principal residence",
+   "session": "Taxpayer Relief Act of 1997 (Pub. L. 105-34), as amended",
+   "chamber_of_origin": null,
+   "status": "enacted",
+   "chapter_or_public_law": "Pub. L. 105-34 (1997)",
+   "date_signed": null,
+   "effective_date": null,
+   "codified_at": "26 U.S.C. §121",
+   "sources": [
+    {
+     "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapB-partIII-sec121.htm",
+     "kind": "United States Code (2023 edition, govinfo.gov)",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/US-IRC121.htm",
+     "sha256_raw": "1346e95d0986b6a5379d161d703e6fa0359a77682123ed4a3684a7e6514c3064",
+     "text_file": "outputs/statute_texts/US-IRC121.txt",
+     "sha256_text": "4eadafff22b36664b7e5cd4bf9133fd36e5875a1c504089e9551595fb2cf07b5",
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "federal IRC §121 excludes $250,000 / $500,000 of gain on the sale of a principal residence",
+     "primary_text_says": "121(b)(1): excluded gain may not exceed $250,000; 121(b)(2)(A): $500,000 for joint returns meeting the ownership and use tests. No inflation adjustment appears in subsection (b).",
+     "quotes": [
+      {
+       "section": "26 U.S.C. 121(b)(1)",
+       "text": "shall not exceed $250,000"
+      },
+      {
+       "section": "26 U.S.C. 121(b)(2)(A)",
+       "text": "shall be applied by substituting \"$500,000\" for \"$250,000\""
+      }
+     ],
+     "verdict": "verified",
+     "correction": null,
+     "clarification": "The amounts are not indexed for inflation (the pending bills below would add indexing). Ownership and use for 2 of the 5 years before the sale are required (121(a)); the exclusion is not age-limited."
+    }
+   ],
+   "overall_verdict": "verified",
+   "notes": "2023 edition from govinfo.gov (uscode.house.gov returned a page-not-found for the section link on 2026-10-17). Pub. L. 119-21 (2025), already in this register, contains no amendment of section 121 (text searched)."
+  },
+  {
+   "id": "US-S3332-2025",
+   "lever": "senior_mobility",
+   "jurisdiction": "US",
+   "bill": "S. 3332",
+   "act_name": "More Homes on the Market Act",
+   "session": "119th Congress, 1st Session",
+   "chamber_of_origin": "Senate",
+   "status": "introduced (referred to Senate Finance, 2025-12-03); not enacted",
+   "chapter_or_public_law": null,
+   "date_signed": null,
+   "effective_date": null,
+   "codified_at": null,
+   "sources": [
+    {
+     "url": "https://www.govinfo.gov/content/pkg/BILLS-119s3332is/html/BILLS-119s3332is.htm",
+     "kind": "bill text, introduced (govinfo.gov)",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/US-S3332-2025.htm",
+     "sha256_raw": "cd2fd6a718112a5a52b2f841c671148c7ccc52d2f1504115493f4fa5aef370ff",
+     "text_file": "outputs/statute_texts/US-S3332-2025.txt",
+     "sha256_text": "01c726018f03b14e1d3c7c3e709e9542659c7d32477974664daa0132337f28ef",
+     "text_capture": "curl"
+    },
+    {
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s3332.xml",
+     "kind": "bill status (govinfo bulk data)",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/US-S3332-2025_status.xml",
+     "sha256_raw": "d96ddaaa83d0748afa89ffaa9fc7dca9f87244a124231a79d60753333c66be53",
+     "text_file": null,
+     "sha256_text": null,
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Senate companion to raise and index the §121 exclusion",
+     "primary_text_says": "Same amounts as H.R. 1340 ($500,000 / $1,000,000), indexed for taxable years after 2025. Introduced 2025-12-03 and referred to Finance.",
+     "quotes": [
+      {
+       "section": "Sec. 2(a)(1)",
+       "text": "by striking ``$250,000'' and inserting ``$500,000''"
+      },
+      {
+       "section": "Sec. 2(a)(4), new 121(b)(5)",
+       "text": "year beginning after 2025, the $500,000 and $1,000,000 amounts"
+      }
+     ],
+     "verdict": "not enacted",
+     "correction": "A pending bill, not law."
+    }
+   ],
+   "overall_verdict": "not enacted",
+   "notes": null
   }
  ]
 }

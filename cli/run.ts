@@ -1732,7 +1732,7 @@ async function main(): Promise<void> {
   // report-only block: it reads the demographic projection, the baseline and scenario permits and the net vacant returns
   // above, feeds nothing back, and draws its own parameters on their own seeded streams (seed XOR hash of each id).
   // Not run as of a past date (the demographic inputs postdate any cutoff, D-072).
-  const longRangeOut = asOf ? { status: "not run as of a past date (reporting block; the demographic projection inputs postdate the cutoff)" }
+  const longRangeOut = asOf ? { status: "not run as of a past date (reporting block; the demographic projection inputs postdate the cutoff)", label: LONG_RANGE_LABEL }
     : demo.counties.length === 0 ? { status: "not run: no county demographics for this state", label: LONG_RANGE_LABEL } : await (async () => {
     const lrFile = parseYaml(readFileSync(LR_PARAMS, "utf8")) as AssumptionFile;
     const lrErrors = validateAssumptions(lrFile, LR_PARAMS);
@@ -1768,10 +1768,12 @@ async function main(): Promise<void> {
     const keyYears = [SHORT_TERM_LAST_YEAR, 2036, LR_LAST_YEAR];
     const bal = (b: Float64Array[]) => Object.fromEntries(keyYears.map((y) => [`balance_2027_${y}`, round0(range(b[at(y)]!))]));
     let districtsSumOk = true;
+    const missingParts = new Set<string>();
     for (const v of variants) {
       counts[v.id] = {} as Record<Speed, Record<string, Record<string, number>>>;
       for (const sp of SPEEDS) {
-        const comp = new Map(lrCounties.map((c) => [c.geoid, countyBalance(c, settings, v.reform?.(c.geoid), sp, gaps.get(c.geoid)![sp])]));
+        const full = v.id === "baseline" && sp === "central";
+        const comp = new Map(lrCounties.map((c) => { const x = countyBalance(c, settings, v.reform?.(c.geoid), sp, gaps.get(c.geoid)![sp]); return [c.geoid, full ? x : { balance: x.balance } as typeof x]; }));
         const tally = (fs: Flag[]) => ({ areas: fs.length, likely_tips_into_surplus_2030s: fs.filter((f) => f.likely_tips_into_surplus_2030s).length,
           short_term_shortage_long_term_surplus_risk: fs.filter((f) => f.short_term_shortage_long_term_surplus_risk).length,
           likely_surplus_before_2030: fs.filter((f) => f.status === "likely surplus before 2030").length, no_likely_surplus_by_2040: fs.filter((f) => f.status === "no likely surplus by 2040").length,
@@ -1784,13 +1786,17 @@ async function main(): Promise<void> {
             if (v.id === "baseline") {
               const rel = releasesPath(c, settings, "central");
               const cum = (a: Float64Array[], y: number) => { const o = new Float64Array(draws); for (let d = 0; d < draws; d++) { let s = 0; for (let i = 0; i <= at(y); i++) s += a[i]![d % DEMO_DRAWS]!; o[d] = s; } return o; };
-              entry.p_surplus_by_year = Object.fromEntries(LR_YEARS.map((y, i) => [y, pSurplusPath(x.balance)[i]]));
+              const ps = pSurplusPath(x.balance);
+              entry.p_surplus_by_year = Object.fromEntries(LR_YEARS.map((y, i) => [y, ps[i]]));
               entry.balance_by_year = Object.fromEntries(LR_YEARS.map((y, i) => [y, round0(range(x.balance[i]!))]));
-              entry.components = Object.fromEntries([2036, LR_LAST_YEAR].map((y) => [`2027_${y}`, {
-                net_household_growth: round0(range(x.netHouseholdGrowth[at(y)]!)), new_homes_permitted: round0(range(x.newHomes[at(y)]!)), net_vacant_returns: round0(range(x.vacant[at(y)]!)),
-                homes_released_by_older_owners_reaching_market: round0(range(cum(rel, y))),
-                gross_household_formation_approx: round0(range(Float64Array.from(x.netHouseholdGrowth[at(y)]!, (g, d) => g + cum(rel, y)[d]!))),
-              }]));
+              entry.components = Object.fromEntries([2036, LR_LAST_YEAR].map((y) => {
+                const cr = cum(rel, y);
+                return [`2027_${y}`, {
+                  net_household_growth: round0(range(x.netHouseholdGrowth[at(y)]!)), new_homes_permitted: round0(range(x.newHomes[at(y)]!)), net_vacant_returns: round0(range(x.vacant[at(y)]!)),
+                  homes_released_by_older_owners_reaching_market: round0(range(cr)),
+                  gross_household_formation_approx: round0(range(Float64Array.from(x.netHouseholdGrowth[at(y)]!, (g, d) => g + cr[d]!))),
+                }];
+              }));
             }
             counties[ci]!.variants[v.id] = entry;
           } else counties[ci]!.release_speed[sp][v.id] = f;
@@ -1799,17 +1805,19 @@ async function main(): Promise<void> {
         // State
         const stateBal = weightedSum(lrCounties.map((c) => ({ x: comp.get(c.geoid)!.balance, w: 1 })), n, draws);
         const sFlag = flagOf(stateBal, threshold);
-        if (sp === "central") state[v.id] = { ...sFlag, ...bal(stateBal), p_surplus_by_year: Object.fromEntries(LR_YEARS.map((y, i) => [y, pSurplusPath(stateBal)[i]])) };
+        const sps = pSurplusPath(stateBal);
+        if (sp === "central") state[v.id] = { ...sFlag, ...bal(stateBal), p_surplus_by_year: Object.fromEntries(LR_YEARS.map((y, i) => [y, sps[i]])) };
         else (state[`${v.id}_${sp}`] = sFlag);
         // Districts
         const dCounts: Record<string, Record<string, number>> = {};
         for (const ch of ["upper", "lower"] as const) {
           const sumDist = new Float64Array(draws);
           const fs = shares[ch].map((x, di) => {
+            for (const p of x.parts) if (!comp.has(p.county) && p.share > 0) missingParts.add(`${ch} ${x.district}: ${p.county}`);
             const b = weightedSum(x.parts.filter((p) => comp.has(p.county)).map((p) => ({ x: comp.get(p.county)!.balance, w: p.share })), n, draws);
             const last = b[n - 1]!; for (let d = 0; d < draws; d++) sumDist[d]! += last[d]!;
             const f = flagOf(b, threshold), o = districtOut[ch][di]!;
-            if (sp === "central") { o.variants[v.id] = { ...f, ...bal(b) }; if (v.id === "baseline") o.panel_note = panelNote(f); }
+            if (sp === "central") { o.variants[v.id] = { ...f, ...bal(b) }; if (v.id === "baseline") o.panel_note = panelNote(f, threshold); }
             else o.release_speed[sp][v.id] = f;
             return f;
           });
@@ -1822,7 +1830,7 @@ async function main(): Promise<void> {
     }
     // District panel notes with reform: one per scenario where the rule fires under that scenario (central speed).
     for (const ch of ["upper", "lower"] as const) for (const o of districtOut[ch]) {
-      const notes = Object.fromEntries(variants.filter((v) => v.id !== "baseline").map((v) => [v.id, panelNote(o.variants[v.id] as Flag)]).filter(([, t]) => t));
+      const notes = Object.fromEntries(variants.filter((v) => v.id !== "baseline").map((v) => [v.id, panelNote(o.variants[v.id] as Flag, threshold)]).filter(([, t]) => t));
       (o as Record<string, unknown>).panel_note_with_reform = Object.keys(notes).length ? notes : null;
     }
     const rdist = (id: string) => { const d = param(lrFile, id).distribution as { min?: number; mode?: number; max?: number }; return { min: d.min, mode: d.mode, max: d.max, evidence: param(lrFile, id).evidence }; };
@@ -1845,7 +1853,12 @@ async function main(): Promise<void> {
       state,
       counties: counties.map((c) => ({ geoid: c.geoid, name: c.name, ...c.variants, release_speed: c.release_speed })),
       districts: districtOut,
-      checks: { districts_sum_to_state_2040: districtsSumOk },
+      checks: { districts_sum_to_state_2040: districtsSumOk, district_county_parts_without_demographics: [...missingParts].sort() },
+      sustained_companion: { note: "Disclosed beside the registered rule (E-094 review), not part of it: likely_surplus_sustained_from is the first year from which P(surplus) stays at or above the threshold through 2040; dips_back_below_threshold marks areas whose probability falls back below it after the first likely-surplus year (a first crossing in 2027 rests on one year of additions).",
+        counts_baseline_central: { counties_dip_back: counties.filter((c) => (c.variants.baseline as Flag).dips_back_below_threshold).length,
+          counties_sustained_by_2030: counties.filter((c) => { const y = (c.variants.baseline as Flag).likely_surplus_sustained_from; return y !== null && y < 2030; }).length,
+          counties_sustained_from_2030s: counties.filter((c) => { const y = (c.variants.baseline as Flag).likely_surplus_sustained_from; return y !== null && y >= 2030 && y <= 2039; }).length,
+          counties_short_term_shortage_and_sustained_from_2030s: counties.filter((c) => { const f = c.variants.baseline as Flag; return f.short_term_shortage && f.likely_surplus_sustained_from !== null && f.likely_surplus_sustained_from >= 2030 && f.likely_surplus_sustained_from <= 2039; }).length } },
       limits: [
         "Long-range demographic projections are uncertain: migration (0.5–1.3 × the 2020–2025 pace) dominates county household growth, and headship by age is held constant (limit 19).",
         "Homes after 2031 are not projected by the model: each draw's 2031 level is held with a judgment factor, and the baseline runs low (limit 23).",
@@ -1853,6 +1866,9 @@ async function main(): Promise<void> {
         "Permits are counted as homes in use when permitted; demolitions beyond the net vacant trend are not modeled.",
         "District figures are county figures shared out by population; a district inside one county carries that county's flag.",
         "A surplus of additions does not by itself mean falling prices or vacant homes: it can be absorbed by lower crowding, more people living alone, second homes or in-migration not in the 2020–2025 pace.",
+        "Net vacant homes returned to use keep their recent annual pace for 14 years with no cap at the county's long-term vacant stock; where returns are positive this probably leans toward flagging.",
+        "The registered flag uses the first year the threshold is met; in some places the probability later falls back below it (see sustained_companion).",
+        "Release-speed alternatives multiply rates already sampled across their D-062 ranges, so some draws fall outside those ranges: they are behaviour alternatives, not parameter uncertainty.",
       ],
     };
   })();

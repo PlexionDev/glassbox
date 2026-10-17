@@ -152,6 +152,10 @@ export interface Flag {
   likely_tips_into_surplus_2030s: boolean;
   short_term_shortage: boolean;
   short_term_shortage_long_term_surplus_risk: boolean;
+  /** Disclosed companion, not part of the registered rule (E-094 review): the first year from which P(surplus) ≥ θ in
+   *  every year through 2040, or null; and whether P falls back below θ after the first likely-surplus year. */
+  likely_surplus_sustained_from: number | null;
+  dips_back_below_threshold: boolean;
 }
 
 /** The pre-registered rule (E-094) applied to a cumulative balance path (one array of draws per year in LR_YEARS). */
@@ -163,7 +167,11 @@ export function flagOf(balance: Float64Array[], threshold: number): Flag {
   const tips = first !== null && first >= TIP_WINDOW[0] && first <= TIP_WINDOW[1];
   const shortTerm = range(balance[LR_YEARS.indexOf(SHORT_TERM_LAST_YEAR)]!).p50 < 0;
   const status: FlagStatus = first === null ? "no likely surplus by 2040" : first < TIP_WINDOW[0] ? "likely surplus before 2030" : tips ? "likely tips into surplus in the 2030s" : "likely surplus first in 2040";
-  return { first_likely_surplus_year: first, status, likely_tips_into_surplus_2030s: tips, short_term_shortage: shortTerm, short_term_shortage_long_term_surplus_risk: shortTerm && tips };
+  let sus = -1;
+  for (let i = pSurplus.length - 1; i >= 0 && pSurplus[i]! >= threshold - 1e-12; i--) sus = i;
+  const dips = idx >= 0 && pSurplus.slice(idx).some((p) => p < threshold - 1e-12);
+  return { first_likely_surplus_year: first, status, likely_tips_into_surplus_2030s: tips, short_term_shortage: shortTerm, short_term_shortage_long_term_surplus_risk: shortTerm && tips,
+    likely_surplus_sustained_from: sus >= 0 ? LR_YEARS[sus]! : null, dips_back_below_threshold: dips };
 }
 
 export function pSurplusPath(balance: Float64Array[]): number[] {
@@ -180,7 +188,7 @@ export function weightedSum(parts: { x: Float64Array[]; w: number }[], years: nu
 }
 
 /** Plain-language note for the district panel (neutral wording; the app shows it only where the flag applies). */
-export function panelNote(f: Flag): string | null {
+export function panelNote(f: Flag, threshold: number): string | null {
   if (!f.short_term_shortage_long_term_surplus_risk) return null;
-  return `Short-term shortage, long-term surplus risk (${LONG_RANGE_LABEL}): over 2027–2031, household growth here is likely to exceed homes added (median). By ${f.first_likely_surplus_year}, homes added since 2027 are likely (at least 2 in 3 simulated futures) to exceed household growth, as household growth slows with an aging population. Long-range projections are uncertain and ranges are wide; today's backlog is not counted.`;
+  return `Short-term shortage, long-term surplus risk (${LONG_RANGE_LABEL}): over 2027–2031, household growth exceeds homes added here in the median simulated future. By ${f.first_likely_surplus_year}, homes added since 2027 exceed household growth in at least ${(100 * threshold).toFixed(1)}% of simulated futures ("likely"), as projected household growth slows. Long-range projections are uncertain and ranges are wide; today's backlog is not counted.`;
 }

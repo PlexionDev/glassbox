@@ -42,6 +42,8 @@ export interface BundleFiles {
   crosswalk?: string;
   /** District polygons (GeoJSON). Optional; the map page needs it. */
   geometry?: string;
+  /** Long-range context per district (E-094). Optional; the district panel shows its note where it applies. */
+  long_range?: string;
 }
 
 export interface Manifest {
@@ -115,12 +117,35 @@ export interface GeoFeatureCollection {
   features: GeoFeature[];
 }
 
+/** Exact label of the long-range block (E-094); the loader refuses a file with any other label. */
+export const LONG_RANGE_LABEL = "long-range context, outside the 5-year horizon";
+
+/** One district's long-range result (from the run's long_range_context block, baseline, central release speed). */
+export interface LongRangeDistrict {
+  status: string;
+  first_likely_surplus_year: number | null;
+  /** The "short-term shortage, long-term surplus risk" note, or null where the rule does not fire. */
+  note: string | null;
+  /** Scenario id -> the same note under that reform, where it fires. */
+  notes_with_reform?: Record<string, string> | null;
+}
+
+export interface LongRangeFile {
+  label: string;
+  experiment: string;
+  /** Run the notes come from (same run as the draws in a real bundle). */
+  run_id: string;
+  districts: Partial<Record<Chamber, Record<string, LongRangeDistrict>>>;
+}
+
 export interface Bundle {
   manifest: Manifest;
   draws: DrawsFile | SummariesFile;
   districts: DistrictRow[];
   crosswalk: CrosswalkRow[];
   geometry: GeoFeatureCollection | null;
+  /** Long-range context per district (E-094), or null when the bundle has none. */
+  longRange: LongRangeFile | null;
   /** Non-fatal findings (missing optional files, unrecognised columns, ...). */
   warnings: string[];
 }

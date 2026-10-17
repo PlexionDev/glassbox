@@ -1,0 +1,65 @@
+# Lever library entry (levers/README.md, D-103). Disclosed only (priority D): listed in the limits register (D-104); no model run reads this file.
+schema_version: 1
+id: property_tax_portability
+name: Property-tax portability for older owners
+catalog: {section: "5. Existing stock (M6)", row: "Property-tax portability (older owners)"}
+priority: D
+status: disclosed_only
+summary: >-
+  Lets an owner carry a low assessed value (or its savings) to a new home, so moving no longer raises the property
+  tax. Aimed at older owners who stay in large homes; it can only matter where assessments are tied to the purchase
+  date (acquisition-value or capped-assessment systems).
+jurisdictions:
+  - place: California
+    measure: Proposition 19 (2020), Cal. Const. art. XIII A §2.1 — owners over 55 may transfer taxable value anywhere in the state, any value, within two years, up to three times
+    primary_text: {status: verified, register_id: CA-PROP19-2020, verified_by: null}
+  - place: Florida
+    measure: Fla. Stat. 193.155(8) — any homestead owner may carry the Save Our Homes difference to a new homestead, up to $500,000
+    primary_text: {status: verified, register_id: FL-193.155-8, verified_by: null}
+  - place: Pennsylvania, New Hampshire
+    measure: None found. Neither state caps assessments by purchase date, so there is no lock-in for portability to undo. A web search on 2026-10-17 found PA senior tax-freeze bills (e.g. SB 393, 2025–26) and a dead 2019 bill with a within-municipality transfer clause (HB 1672), none checked against official text; nothing in NH.
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+mechanisms:
+  - mechanism: M6
+    change: More older owners sell and move, so more existing homes reach the market sooner (releases speed up).
+    direction: raises
+    inputs:
+      - {kind: parameter, id: dg_release_rate_65_74, file: assumptions/demographics.yaml, note: "E-094's faster-release alternative (rates × high end ÷ mode of this range) is a disclosed what-if, not a bound or an estimate; no portability-specific size is estimated"}
+      - {kind: parameter, id: dg_release_rate_75_84, file: assumptions/demographics.yaml}
+      - {kind: needs_capability, capability: "release rates by tax regime (acquisition-value vs market assessment) and an age-55 discontinuity"}
+    range: {basis: not_quantified, note: "Ferreira (2010, J. Public Econ. 94(9-10)): under California's age-55 transfer rules (Props 60/90), owners aged 55 moved at about 25% higher rates than those aged 54. No post-2021 study of Prop 19's effect was found. Florida's portability saw limited, declining use (Guo and Frank 2015, J. Public Budgeting, Accounting & Financial Management 27(2)). Not transferable to PA or NH, which have no acquisition-value cap."}
+  - mechanism: M7
+    change: Movers still need a home, usually in the same state; most added releases are turnover, not new homes for new households.
+    direction: mixed
+    inputs:
+      - {kind: needs_capability, capability: "destination of older movers (smaller home, rental, other county) by policy"}
+    range: {basis: not_quantified, note: "D-062 accounting: a release that moves a household within the county leaves the household balance unchanged; only the share that ends a household or leaves the county counts (E-094 lr_dissolution_share, judgment 0.35–0.7)."}
+evidence:
+  grade: limited
+  reason: >-
+    One strong quasi-experimental result (Ferreira 2010, California age-55 threshold, about 25% more moves) under an
+    acquisition-value tax; limited uptake in Florida; no evaluation of Prop 19; the mechanism is largely absent in
+    Pennsylvania and New Hampshire.
+  provisional: false
+limits:
+  - Releases are a fixed age-specific rate in D-062; they do not respond to tax rules.
+  - A faster release mostly moves who lives where (turnover); its effect on the county household balance depends on the share of movers whose household ends or leaves the county.
+bias:
+  direction: unknown
+  case: in states with acquisition-value property taxes (not PA or NH)
+  reason: Leaving it out understates releases where a portability rule ends a lock-in; it overstates nothing in PA and NH, where there is no lock-in from assessment.
+not_modeled_reason: >-
+  The demographics layer uses one release rate per age band (D-062) with no tax-regime input; the evidence is from
+  California and Florida, whose assessment caps have no counterpart in the demo states. E-094's faster-release
+  alternative (each release rate at the top of its D-062 range) is a disclosed upper what-if for any policy that speeds
+  releases, not an estimate for this lever.
+register:
+  change: older owners move sooner where assessments reset on sale; more existing homes change hands (turnover)
+  why_not_modeled: releases do not respond to tax rules in D-062; the lock-in it removes does not exist in PA or NH; E-094's faster-release alternative is a disclosed what-if, not a bound or an estimate
+cross_check:
+  implementation: California Prop 19 (2021-); Florida Save Our Homes portability (2008-)
+  data: null
+  retrocast: null
+  note: "Ferreira (2010) is the cross-check on the earlier California rules; no county data on transfers used here."
+records: [D-062, D-104, E-094, D-130]
+last_reviewed: "2026-10-17"

@@ -7,7 +7,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Map as MlMap, GeoJSONSource, MapMouseEvent } from "maplibre-gl";
 import type { Bundle, Chamber } from "../../lib/contract.ts";
-import { MAP_MEASURES, chambersPresent, districtIds, districtName, measureValue, statFor, type MapMeasure } from "../../lib/select.ts";
+import { MAP_MEASURES, chambersPresent, districtIds, districtName, longRangeFor, measureValue, statFor, type MapMeasure } from "../../lib/select.ts";
 import { formatCount } from "../../lib/stats.ts";
 
 function boundsOf(g: Bundle["geometry"]): [[number, number], [number, number]] {
@@ -110,6 +110,9 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
   const unit = sc?.unit ?? "homes";
   const measureLabel = MAP_MEASURES.find((m) => m.id === measure)?.label ?? "";
   const detail = selected ? scenarios.map((s) => ({ s, st: statFor(bundle, chamber, selected, s.id) })) : null;
+  // Long-range context (E-094): shown only where the pre-registered rule fires for this district.
+  const lr = selected ? longRangeFor(bundle, chamber, selected) : null;
+  const reformNotes = lr?.notes_with_reform ? Object.keys(lr.notes_with_reform) : [];
 
   if (!bundle.geometry) return <p className="card">This bundle has no district shapes, so the map is unavailable. The chamber view still works.</p>;
 
@@ -151,6 +154,17 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
               {detail.map(({ s, st }) => (
                 <p key={s.id}><strong>{s.bill}</strong>: median {formatCount(st.p50)}, 80% range {formatCount(st.p10)} to {formatCount(st.p90)} {s.unit}, relative to current law.</p>
               ))}
+              {lr?.note && (
+                <div className="longrange" role="note" aria-label="Long-range context">
+                  <p><strong>Short-term shortage, long-term surplus risk</strong></p>
+                  <p className="small">{lr.note}</p>
+                </div>
+              )}
+              {!lr?.note && reformNotes.length > 0 && (
+                <div className="longrange" role="note" aria-label="Long-range context">
+                  <p className="small"><strong>Long-range context, outside the 5-year horizon:</strong> under {reformNotes.join(", ")} (generic reform benchmarks, not the bills above), this district shows a short-term shortage and a likely surplus of homes added over household growth in the 2030s. Ranges are wide; today's backlog is not counted.</p>
+                </div>
+              )}
               {bundle.manifest.fixture && <p className="small">Fixture numbers, not model output.</p>}
             </>
           ) : (

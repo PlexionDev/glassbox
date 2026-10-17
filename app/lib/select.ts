@@ -1,5 +1,5 @@
 /** Selectors: turn a validated bundle into the rows the pages show. */
-import { CHAMBERS, type Bundle, type Chamber, type DistrictScenarioStat, type Summary } from "./contract.ts";
+import { CHAMBERS, type Bundle, type Chamber, type DistrictScenarioStat, type LongRangeDistrict, type Summary } from "./contract.ts";
 import { summarize } from "./stats.ts";
 
 export function districtIds(b: Bundle, chamber: Chamber): string[] {
@@ -37,4 +37,9 @@ export const MAP_MEASURES: { id: MapMeasure; label: string }[] = [
 
 export function measureValue(s: Summary, m: MapMeasure): number {
   return m === "width" ? s.p90 - s.p10 : s[m];
+}
+
+/** A district's long-range result (E-094), or null when the bundle has none for it. */
+export function longRangeFor(b: Bundle, chamber: Chamber, id: string): LongRangeDistrict | null {
+  return b.longRange?.districts[chamber]?.[id] ?? null;
 }

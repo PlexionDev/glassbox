@@ -1,0 +1,66 @@
+# Lever library entry (levers/README.md, D-103). Disclosed only (priority D): listed in the limits register (D-104); no model run reads this file.
+schema_version: 1
+id: capital_gains_home_exclusion
+name: Capital-gains exclusion on home sales
+catalog: {section: "5. Existing stock (M6)", row: "Capital-gains exclusion on home sales"}
+priority: D
+status: disclosed_only
+summary: >-
+  The federal exclusion of gain on selling a main home (IRC §121). Owners whose gain exceeds the cap owe tax when they
+  sell, which can keep long-time (often older) owners in place. Raising or indexing the cap lowers that tax.
+jurisdictions:
+  - place: United States (federal)
+    measure: 26 U.S.C. 121 — $250,000 ($500,000 joint) of gain excluded; not indexed for inflation
+    primary_text: {status: verified, register_id: US-IRC121, verified_by: null}
+  - place: United States (federal), PROPOSAL
+    measure: H.R. 1340 (119th, "More Homes on the Market Act") — $500,000 / $1,000,000, indexed; introduced 2025-02-13, in Ways and Means; not enacted
+    primary_text: {status: verified, register_id: US-HR1340-2025, verified_by: null}
+  - place: United States (federal), PROPOSAL
+    measure: S. 3332 (119th, same title) — same amounts, indexed after 2025; introduced 2025-12-03, in Finance; not enacted
+    primary_text: {status: verified, register_id: US-S3332-2025, verified_by: null}
+  - place: Pennsylvania, New Hampshire
+    measure: None found (federal tax; neither state has a separate proposal; NH has no broad income tax). Web search 2026-10-17, not checked against official sites.
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+mechanisms:
+  - mechanism: M6
+    change: Owners with large gains sell sooner, so existing homes reach the market sooner (releases speed up for long-time owners).
+    direction: raises
+    inputs:
+      - {kind: parameter, id: dg_release_rate_65_74, file: assumptions/demographics.yaml, note: "E-094's faster-release alternative is a disclosed what-if, not a bound or an estimate; no lever-specific size is estimated"}
+      - {kind: parameter, id: dg_release_rate_75_84, file: assumptions/demographics.yaml}
+      - {kind: needs_capability, capability: "share of older owners with gains above the cap, by county (no public county data on owners' gains)"}
+    range: {basis: not_quantified, note: "Shan (2011, J. Public Econ. 95): after the 1997 exclusion, sales of homes with gains under $500,000 rose 0.40–0.62 points (19–24%) in 16 affluent Boston-area towns, mostly at once; a $10,000 higher tax lowered the semiannual sale rate 6–13%. Cunningham and Engelhardt (2008, J. Urban Econ. 63(3)): mobility of under-55 owners rose after 1997. Only owners with gains above the cap respond to raising it: in PA and NH a small share, given median values (ACS) well under the caps."}
+  - mechanism: M7
+    change: Sellers still need a home; most added sales are turnover.
+    direction: mixed
+    inputs:
+      - {kind: needs_capability, capability: "destination of sellers (smaller home, rental, other state)"}
+    range: {basis: not_quantified, note: "As for portability: only moves that end a household or leave the county change the household balance (E-094)."}
+evidence:
+  grade: moderate
+  reason: >-
+    Quasi-experimental studies of the 1997 change agree that the tax locked owners in and the exclusion released sales
+    (Shan 2011; Cunningham and Engelhardt 2008). Transfer to PA and NH is uncertain: few owners there have gains above
+    the current caps, and no study measures the effect of indexing.
+  provisional: false
+limits:
+  - Releases are a fixed age-specific rate in D-062; they do not respond to taxes.
+  - Shan's estimates come from affluent towns where large gains are common; the response is smaller where few owners exceed the cap.
+bias:
+  direction: unknown
+  case: where many long-time owners have gains above the cap (high-appreciation areas)
+  reason: Leaving it out understates releases there; elsewhere the effect is small. Most added sales are turnover, so the household balance moves less than sales.
+not_modeled_reason: >-
+  The release rates have no tax input (D-062) and there are no county data on owners' unrealised gains. E-094's
+  faster-release alternative is a disclosed upper what-if for any policy that speeds releases, not an estimate for
+  this lever. The federal bills are proposals and are described only as such.
+register:
+  change: long-time owners with gains above the cap sell sooner; more existing homes change hands (turnover)
+  why_not_modeled: releases do not respond to taxes in D-062; no county data on owners' gains; E-094's faster-release alternative is a disclosed what-if, not a bound or an estimate
+cross_check:
+  implementation: Taxpayer Relief Act of 1997 (the current §121 exclusion)
+  data: null
+  retrocast: null
+  note: "Shan (2011) and Cunningham and Engelhardt (2008) are the cross-checks on the 1997 change."
+records: [D-062, D-104, E-094, D-130]
+last_reviewed: "2026-10-17"

@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { BundleError, loadBundle, normaliseCrosswalkRows, parseManifest, validateDraws, type BundleReader } from "../../app/lib/loader.ts";
-import { chamberStats, districtIds } from "../../app/lib/select.ts";
+import { chamberStats, districtIds, longRangeFor } from "../../app/lib/select.ts";
 
 const DIR = join(import.meta.dirname, "..", "..", "app", "public", "fixtures", "frozen-run-fixture");
 const read = (f: string): any => JSON.parse(readFileSync(join(DIR, f), "utf8"));
@@ -18,7 +18,7 @@ function memReader(files: Record<string, unknown>): BundleReader {
     },
   };
 }
-const allFiles = (): Record<string, unknown> => Object.fromEntries(["manifest.json", "draws.json", "districts.json", "crosswalk.json", "districts-shapes.json"].map((f) => [f, read(f)]));
+const allFiles = (): Record<string, unknown> => Object.fromEntries(["manifest.json", "draws.json", "districts.json", "crosswalk.json", "districts-shapes.json", "long-range.json"].map((f) => [f, read(f)]));
 
 async function rejects(p: Promise<unknown>, code: string): Promise<void> {
   await assert.rejects(p, (e: unknown) => e instanceof BundleError && e.code === code, `expected BundleError ${code}`);
@@ -99,6 +99,7 @@ function summariesFiles(): Record<string, unknown> {
   f["districts.json"] = [];
   f["crosswalk.json"] = [];
   f["districts-shapes.json"] = { type: "FeatureCollection", features: [] };
+  delete (f["manifest.json"] as any).files.long_range;
   return f;
 }
 
@@ -189,6 +190,7 @@ test("a missing chamber is rejected unless the manifest declares a unicameral st
   f["districts.json"] = (f["districts.json"] as any[]).filter((d) => d.chamber === "house");
   f["crosswalk.json"] = (f["crosswalk.json"] as any[]).filter((d) => d.chamber === "house");
   (f["districts-shapes.json"] as any).features = (f["districts-shapes.json"] as any).features.filter((x: any) => x.properties.chamber === "house");
+  delete (f["long-range.json"] as any).districts.senate;
   const b = await loadBundle(memReader(f));
   assert.equal(districtIds(b, "house").length, 12);
 });
@@ -261,4 +263,30 @@ test("a supplied district table or crosswalk with no usable rows is rejected; cr
   const c = allFiles();
   (c["crosswalk.json"] as any[]).push({ district: "99", chamber: "house", target_geography: "g", pop_share: 0, weight_method: "m" });
   await rejects(loadBundle(memReader(c)), "district_mismatch");
+});
+
+test("long-range file (E-094): notes load for the districts where the rule fires; label and ids are checked", async () => {
+  const b = await loadBundle(memReader(allFiles()));
+  assert.ok(longRangeFor(b, "house", "03")?.note?.includes("long-range context, outside the 5-year horizon"));
+  assert.equal(longRangeFor(b, "house", "01")?.note, null);
+  assert.equal(longRangeFor(b, "senate", "02")?.first_likely_surplus_year, 2034);
+  const wrongLabel = allFiles();
+  (wrongLabel["long-range.json"] as any).label = "long-range context";
+  await rejects(loadBundle(memReader(wrongLabel)), "table_invalid");
+  const unknownDistrict = allFiles();
+  (unknownDistrict["long-range.json"] as any).districts.house["99"] = { status: "x", first_likely_surplus_year: null, note: null };
+  await rejects(loadBundle(memReader(unknownDistrict)), "district_mismatch");
+  const badYear = allFiles();
+  (badYear["long-range.json"] as any).districts.house["01"].first_likely_surplus_year = 2050;
+  await rejects(loadBundle(memReader(badYear)), "table_invalid");
+  const otherRun = allFiles();
+  (otherRun["long-range.json"] as any).run_id = "OTHER-RUN";
+  await rejects(loadBundle(memReader(otherRun)), "table_invalid");
+  const badNotes = allFiles();
+  (badNotes["long-range.json"] as any).districts.house["01"].notes_with_reform = "text";
+  await rejects(loadBundle(memReader(badNotes)), "table_invalid");
+  // Optional: a bundle without the file loads with longRange null.
+  const none = allFiles();
+  delete (none["manifest.json"] as any).files.long_range;
+  assert.equal((await loadBundle(memReader(none))).longRange, null);
 });

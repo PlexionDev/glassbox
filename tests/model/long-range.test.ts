@@ -59,15 +59,26 @@ test("flag rule: first likely-surplus year in 2030–2039 tips; with a 2027–20
   assert.ok(f.first_likely_surplus_year !== null && f.first_likely_surplus_year >= 2032 && f.first_likely_surplus_year <= 2039);
   assert.equal(f.likely_tips_into_surplus_2030s, true);
   assert.equal(f.short_term_shortage_long_term_surplus_risk, true);
-  assert.ok(panelNote(f)!.includes(LONG_RANGE_LABEL));
+  assert.ok(panelNote(f, 0.667)!.includes(LONG_RANGE_LABEL));
   // Always short: no flag, no note.
   const g = flagOf(countyBalance(county((yi) => 10000 + 500 * yi), S, undefined, "central").balance, 0.667);
   assert.equal(g.status, "no likely surplus by 2040");
-  assert.equal(panelNote(g), null);
+  assert.equal(panelNote(g, 0.667), null);
   // Surplus from the start: not "tipping in the 2030s".
   const h = flagOf(countyBalance(county(() => 10000), S, undefined, "central").balance, 0.667);
   assert.equal(h.status, "likely surplus before 2030");
   assert.equal(h.likely_tips_into_surplus_2030s, false);
+  assert.equal(h.likely_surplus_sustained_from, 2027);
+  assert.equal(h.dips_back_below_threshold, false);
+});
+
+test("sustained companion: a first crossing that falls back is marked, and the sustained year is later", () => {
+  const p = [1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]; // 3 of 4 draws in surplus where 1, 1 of 4 where 0
+  const b = p.map((x) => Float64Array.from(x ? [1, 1, 1, -1] : [1, -1, -1, -1]));
+  const f = flagOf(b, 0.667);
+  assert.equal(f.first_likely_surplus_year, 2027);
+  assert.equal(f.dips_back_below_threshold, true);
+  assert.equal(f.likely_surplus_sustained_from, 2033);
 });
 
 test("threshold: 2 of 4 draws in surplus is not 'likely'; 3 of 4 is", () => {
