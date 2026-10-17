@@ -187,3 +187,16 @@ test("chassis adoption and buyer factor (E-089): none adopting gives no homes; f
   const over = run("road301", c, params({ mh_chassis_adoption_share: 1.5, mh_buyer_response_factor: 2 }), [1]);
   assert.deepEqual(Array.from(over.stateTotalDraws), Array.from(full.stateTotalDraws));
 });
+
+test("chassis base (E-090): per-draw placements replace shipments; equal base gives equal homes; linear; length checked", () => {
+  const c = [county()];
+  const go = (b?: number[]) => runManufactured({ counties: c, baselineCountyYear: baseline(1), cost: [cost()], variant: "road301", stateFips: "42",
+    stateShipmentsPerYear: 1800, ...(b ? { chassisBasePerYear: Float64Array.from(b) } : {}), mobileHomeShare: [1], years, draws: D, params: params() });
+  const ship = go(), same = go([1800, 1800, 1800, 1800]), placed = go([1800 * 0.77, 1800 * 0.9, 1800, 1800 * 0.6]), none = go([0, 0, 0, 0]);
+  for (let d = 0; d < D; d++) {
+    assert.ok(Math.abs(same.stateTotalDraws[d]! - ship.stateTotalDraws[d]!) < 1e-9);
+    assert.ok(Math.abs(placed.stateTotalDraws[d]! - ship.stateTotalDraws[d]! * [0.77, 0.9, 1, 0.6][d]!) < 1e-6);
+    assert.equal(none.stateTotalDraws[d], 0);
+  }
+  assert.throws(() => go([1800]), /one chassis base per draw/);
+});

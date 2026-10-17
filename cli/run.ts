@@ -1584,6 +1584,20 @@ async function main(): Promise<void> {
     const mobileTotal = contexts.reduce((t, c) => t + (mobile.get(c.geoid) ?? 0), 0);
     return contexts.map((c) => (mobileTotal > 0 ? (mobile.get(c.geoid) ?? 0) / mobileTotal : 0));
   })() : [];
+  // Manufactured homes placed: the baseline the line and (E-090) the chassis channel share. Read whenever either runs;
+  // its own random stream, so reading it never changes another draw.
+  type PlacementsFile = { sources: Record<string, { url: string; sha256: string }>; retrieved: string; method: string; state_split_log_sd: number;
+    state_split_log_sd_small?: number; ratio_upper?: number; ratio_upper_basis?: string; small_state_rule?: string;
+    states: Record<string, { name: string; region: string; shipments_per_year_2021_2025: number; ratio: { min: number; mode: number; max: number }; placements_per_year_central: number;
+      size_class?: "small" | "large"; split_log_sd?: number }> };
+  const placeBase = PLACEMENTS_ON || MHL ? (() => {
+    const pl = JSON.parse(readFileSync(MH_PLACEMENTS, "utf8")) as PlacementsFile;
+    const row = pl.states[stateFips];
+    if (!row && stateFips !== "11") throw new Error(`${MH_PLACEMENTS}: no placements row for state ${stateFips}`);
+    // E-090: each state's split spread by size class (small states: the 2009-2013 spread of states below 500 a year).
+    const b: PlacementBaseline = row ? { shipmentsPerYear: row.shipments_per_year_2021_2025, ratio: row.ratio, splitLogSd: row.split_log_sd ?? pl.state_split_log_sd } : { shipmentsPerYear: 0, ratio: { min: 0, mode: 0, max: 0 }, splitLogSd: 0 };
+    return { pl, row, b };
+  })() : undefined;
   const mfd = MHL ? await (async () => {
     const mp: Draws = applyPins(new Map([...params, ...drawParameters([mhlFile!], mhlFile!.parameters.map((q) => q.id), draws, seed)]));
     const ship = JSON.parse(readFileSync(MH_SHIPMENTS, "utf8")) as { years: number[]; url: string; retrieved: string; states: Record<string, { name: string; mean_2021_2025: number; shipments: Record<string, number> }> };
@@ -1591,8 +1605,10 @@ async function main(): Promise<void> {
     const shipMean = ship.states[stateFips]?.mean_2021_2025 ?? 0; // DC is not in the table: it ships none
     const cost = valueGaps.map(({ r }) => ({ costFloor: r.costFloor, structure: r.structure, valueCeiling: r.valueCeiling }));
     const every = (f: (d: number) => boolean) => Array.from({ length: draws }, (_, d) => d).every(f);
+    // E-090: the chassis channel's base is the placements line's per-year draws (same stream and draws), not shipments.
+    const chassisBase = placementDraws(placeBase!.b, 1, draws, seed);
     const run = (variant: ManufacturedVariant, p: Draws = mp, terms = MANUFACTURED_VARIANTS[variant]) => runManufactured({ counties: contexts, baselineCountyYear: baseline.countyYearDraws!, cost, variant, terms, stateFips,
-      stateShipmentsPerYear: shipMean, mobileHomeShare: mobileShare, years, draws, params: p });
+      stateShipmentsPerYear: shipMean, chassisBasePerYear: chassisBase, mobileHomeShare: mobileShare, years, draws, params: p });
     const r = run(MHL);
     const withParam = (id: string, f: (x: number) => number) => { const q: Draws = new Map(mp); q.set(id, Float64Array.from(get(mp, id), f)); return q; };
     const zero = (ids: string[]) => { const q: Draws = new Map(mp); for (const id of ids) q.set(id, new Float64Array(draws)); return q; };
@@ -1635,19 +1651,15 @@ async function main(): Promise<void> {
           pencil_ratio: roundTo3(r.ratio[i]!), pencil_uplift: roundTo3(r.uplift[i]!), five_year: roundRange(r.counties[i]!.total) })),
       };
     })() : undefined;
-    return { ...r, variant: MHL, checks, others, lens, shipMean, ship, mobileShare };
+    return { ...r, variant: MHL, checks, others, lens, shipMean, ship, mobileShare, chassisBase };
   })() : undefined;
   if (MHL) mark("manufactured housing");
   // Manufactured homes placed (E-088, D-124): a separate line beside net homes, outside permit counts. Its own random
   // stream; reads the permit draws only to report a separate total, never changes them.
   const placed = PLACEMENTS_ON ? (() => {
-    const pl = JSON.parse(readFileSync(MH_PLACEMENTS, "utf8")) as { sources: Record<string, { url: string; sha256: string }>; retrieved: string; method: string; state_split_log_sd: number;
-      states: Record<string, { name: string; region: string; shipments_per_year_2021_2025: number; ratio: { min: number; mode: number; max: number }; placements_per_year_central: number }> };
-    const row = pl.states[stateFips];
-    if (!row && stateFips !== "11") throw new Error(`${MH_PLACEMENTS}: no placements row for state ${stateFips}`);
-    const b: PlacementBaseline = row ? { shipmentsPerYear: row.shipments_per_year_2021_2025, ratio: row.ratio, splitLogSd: pl.state_split_log_sd } : { shipmentsPerYear: 0, ratio: { min: 0, mode: 0, max: 0 }, splitLogSd: 0 };
+    const { pl, row, b } = placeBase!;
     const state = placementDraws(b, years.length, draws, seed);
-    return { state, county: splitByShare(state, mobileShare), row, pl };
+    return { state, county: splitByShare(state, mobileShare), row, pl, b };
   })() : undefined;
   if (placed) mark("manufactured homes placed");
   // Demographics (D-062): households formed, homes released by older owners, county balance 2027–2031.
@@ -1794,7 +1806,7 @@ async function main(): Promise<void> {
   for (const t of TABLES) if (!missingHazardTables.includes(t) && (!asOf || existsSync(`${DATA}/${t}.parquet`))) runId.update(readFileSync(`${DATA}/${t}.parquet`));
   if (asOf) for (const t of ASOF_TABLES) if (existsSync(`${DATA}/${t}.parquet`)) runId.update(`${t}:`).update(readFileSync(`${DATA}/${t}.parquet`));
   if (existsSync(RANGE_ERRORS_PATH)) runId.update(readFileSync(RANGE_ERRORS_PATH)); // shapes the baseline ranges (E-036)
-  if (placed) runId.update(readFileSync(MH_PLACEMENTS)); // the placements line (E-088)
+  if (PLACEMENTS_ON || MHL === "road301") runId.update(readFileSync(MH_PLACEMENTS)); // the placements line (E-088) and the chassis base (E-090)
   if (REFIT && existsSync(`${REFIT}/place_2_4_range_errors.json`)) runId.update(readFileSync(`${REFIT}/place_2_4_range_errors.json`));
   if (REFIT && values["place-structure"] === "1" && existsSync(`${REFIT}/place_1_range_errors.json`)) runId.update(readFileSync(`${REFIT}/place_1_range_errors.json`));
   const id = runId.digest("hex").slice(0, 12);
@@ -1919,14 +1931,16 @@ async function main(): Promise<void> {
         : stateFips === "51" && mfd.variant === "va_hb655" ? "Virginia's own law (effective 2026-07-01, after the baseline history); its agricultural districts were already covered (15.2-2290(A), 1990) but the rural barred share is not adjusted for that"
         : "a what-if run: the variant's terms are applied to this state; Virginia, Idaho and Utah law is not this state's law",
       ...(mfd.terms.channel === "modular" ? {} : { state_shipments_per_year_2021_2025: mfd.shipMean, shipments_source: `${mfd.ship.url} (Census MHS; retrieved ${mfd.ship.retrieved})`,
+        ...(mfd.terms.channel === "chassis" ? { chassis_base: "E-090: the placements line's per-year draws (shipments × the region's placements ÷ shipments × the state-split error; same draws as the line), not shipments; five_year_share_of_shipments keeps shipments as its denominator on purpose (comparable with E-087 to E-089)",
+          chassis_base_placements_per_year: roundRange(range(mfd.chassisBase)) } : {}),
         ...(mfd.shipMean > 0 ? { five_year_share_of_shipments: roundTo3({ p10: mfd.state.total.p10 / (5 * mfd.shipMean), p50: mfd.state.total.p50 / (5 * mfd.shipMean), p90: mfd.state.total.p90 / (5 * mfd.shipMean) }) } : {}) }),
       by_county: contexts.map((c, i) => ({ geoid: c.geoid, name: c.name, density_class: c.densityClass, ratio: roundTo3(mfd.ratio[i]!), pencil_uplift: roundTo3(mfd.uplift[i]!),
         ...(mfd.terms.channel === "chassis" ? { mobile_home_share: Number(mfd.mobileShare[i]!.toFixed(4)) } : {}) })),
       ...(mfd.lens ? { value_gap_lens: mfd.lens } : {}),
       other_variants: mfd.others, plausibility_checks_by_draw: mfd.checks,
       checks_note: "consistency checks: true by construction of the formulas (regression guards), not evidence of plausibility; the E-087 magnitude band is the substantive check",
-      method: "E-087 (off by default; levers/manufactured_housing.yaml, levers/modular_building_code.yaml). Parity (va_hb655, id_h800): M2 — per county, a manufactured home of the same floor area costs the value-gap lens's structure price × (Census price-per-sq-ft ratio + site work [+ Idaho placement standards]); lot, fees and carry unchanged; value × (1 − discount); pencil ratio R = (1 − discount) × floor ÷ manufactured floor shifts share_penciling_now (σ), uplift = P(R) ÷ P − 1; M1 — on baseline 1-unit permits × share of single-family lots that bar manufactured homes today (density class) × (1 − historic districts) × take-up share (density class), ramped over mh_ramp_years, × demand absorption. Chassis (road301): cost ratio = home price ÷ (home price − saving) on the state's 2021–2025 mean manufactured-home shipments split by each county's share of mobile homes (ACS), × the share of shipments that take the chassis-free option (mh_chassis_adoption_share) × the buyer-response factor (mh_buyer_response_factor; E-089), starting after HUD's standards (mh_chassis_delay_years), ramped, × absorption. Modular (ut_sb168): structure saving × structure ÷ floor on baseline 1-unit permits × the modular share of new single-family homes (Census CHARS, Northeast or other), ramped, × absorption.",
-      limits: "Not modeled: current state manufactured-home law in the run's state (PA MPC 604(4) and NH RSA 674:32 are in the statute register but not encoded: neither bounds the share of single-family lots that bar manufactured homes, so the barred share carries them); restrictive covenants and HOA rules (both laws keep them); manufactured-home communities and land-lease placements (parity covers individual lots); Idaho's lower minimum sizes (400 / 800 sq ft) and multisection homes in multifamily zones; Virginia's 5-year-age and real-property conditions beyond the foundation in site work; chassis-free homes' effect on financing, titling or appraisal; Sec. 302 (Modular Housing Production Act, not reviewed); a switch from site-built to modular under Utah's code; substitution of manufactured homes for site-built homes that already pencil (they would lower permit counts); a response conditioned on the value gap (deferred); predevelopment carry that would fall with the cheaper structure (held fixed: a small bias under). The chassis channel borrows the builders' pencil distribution (share_penciling_now, σ) as a stand-in for how manufactured-home buyers respond to price, scaled by a judgment buyer-response factor (0.25–1), and applies the saving only to an adopting share of shipments (judgment 0.05–0.6, anchored on MHS foundation and titling shares; E-089); its base is shipments, which run above current-survey placements (E-088). The barred and take-up shares, site work, value discount, chassis saving and its timing, and the modular saving are judgment." } } : {}),
+      method: "E-087 (off by default; levers/manufactured_housing.yaml, levers/modular_building_code.yaml). Parity (va_hb655, id_h800): M2 — per county, a manufactured home of the same floor area costs the value-gap lens's structure price × (Census price-per-sq-ft ratio + site work [+ Idaho placement standards]); lot, fees and carry unchanged; value × (1 − discount); pencil ratio R = (1 − discount) × floor ÷ manufactured floor shifts share_penciling_now (σ), uplift = P(R) ÷ P − 1; M1 — on baseline 1-unit permits × share of single-family lots that bar manufactured homes today (density class) × (1 − historic districts) × take-up share (density class), ramped over mh_ramp_years, × demand absorption. Chassis (road301): cost ratio = home price ÷ (home price − saving) on the state's manufactured-home placements per year (the placements line's draws: 2021–2025 mean shipments × the region's placements ÷ shipments; E-090) split by each county's share of mobile homes (ACS), × the share of shipments that take the chassis-free option (mh_chassis_adoption_share) × the buyer-response factor (mh_buyer_response_factor; E-089), starting after HUD's standards (mh_chassis_delay_years), ramped, × absorption. Modular (ut_sb168): structure saving × structure ÷ floor on baseline 1-unit permits × the modular share of new single-family homes (Census CHARS, Northeast or other), ramped, × absorption.",
+      limits: "Not modeled: current state manufactured-home law in the run's state (PA MPC 604(4) and NH RSA 674:32 are in the statute register but not encoded: neither bounds the share of single-family lots that bar manufactured homes, so the barred share carries them); restrictive covenants and HOA rules (both laws keep them); manufactured-home communities and land-lease placements (parity covers individual lots); Idaho's lower minimum sizes (400 / 800 sq ft) and multisection homes in multifamily zones; Virginia's 5-year-age and real-property conditions beyond the foundation in site work; chassis-free homes' effect on financing, titling or appraisal; Sec. 302 (Modular Housing Production Act, not reviewed); a switch from site-built to modular under Utah's code; substitution of manufactured homes for site-built homes that already pencil (they would lower permit counts); a response conditioned on the value gap (deferred); predevelopment carry that would fall with the cheaper structure (held fixed: a small bias under). The chassis channel borrows the builders' pencil distribution (share_penciling_now, σ) as a stand-in for how manufactured-home buyers respond to price, scaled by a judgment buyer-response factor (0.25–1), and applies the saving only to an adopting share of shipments (judgment 0.05–0.6, anchored on MHS foundation and titling shares; E-089); its base is the placements line's per-year draws (E-090; it was shipments, which run above current-survey placements), so it carries that line's ratio range and state-split error. The barred and take-up shares, site work, value discount, chassis saving and its timing, and the modular saving are judgment." } } : {}),
     ...(MARKET_PARKING ? { middle_parking: "market: parking minimums removed for missing-middle buildings; builders provide required × (1 − parking_share_dropped) spaces" } : {}),
     outcome: "housing units authorized by building permits (Census BPS); scenarios are relative to current law",
     history_years: [input.years[0], lastYear],
@@ -2004,9 +2018,10 @@ async function main(): Promise<void> {
             five_year: roundRange(range(placed.state)),
             per_year_central: placed.row ? Math.round(placed.row.placements_per_year_central) : 0,
             region: placed.row?.region ?? null, shipments_per_year_2021_2025: placed.row?.shipments_per_year_2021_2025 ?? 0, placements_to_shipments_ratio: placed.row?.ratio ?? null,
-            state_split_log_sd: placed.pl.state_split_log_sd,
+            state_split_log_sd: placed.b.splitLogSd,
+            ...(placed.row?.size_class ? { size_class: placed.row.size_class, small_state_rule: placed.pl.small_state_rule, ratio_upper_basis: placed.pl.ratio_upper_basis } : {}),
             method: placed.pl.method, source_file: MH_PLACEMENTS, sources: placed.pl.sources, retrieved: placed.pl.retrieved,
-            limits: "Held flat at the 2021–2025 level (no response to the run's demand or rates); independent of the permit draws (no correlation modeled); state placements are implied from shipments (MHS publishes placements by state only through 2013; validation/manufactured_placements_check.json); counties by ACS mobile-home stock; placements in communities and replacements of older homes count as placements (no netting of removals).",
+            limits: "Held flat at the 2021–2025 level (no response to the run's demand or rates); independent of the permit draws (no correlation modeled); state placements are implied from shipments (MHS publishes placements by state only through 2013; validation/manufactured_placements_check.json); counties by ACS mobile-home stock; placements in communities and replacements of older homes count as placements (no netting of removals); the ratio's upper end is 1.0, every shipment placed (E-090: the 2009-2013 level; homes in dealer stock are placed later), so the range leans above the current survey's ratios; states placing fewer than 500 homes a year take the wider spread of small states' 2009-2013 errors (E-090), which includes the published figures' rounding to 100 homes.",
           },
           total_with_manufactured_homes_placed: roundRange(range(addDraws(netHomesDraws, placed.state))),
           ...(mfd ? { manufactured_lever_increment: mfd.terms.channel === "modular"

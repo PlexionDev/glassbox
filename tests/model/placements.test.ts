@@ -41,3 +41,11 @@ test("the separate total reads the permit draws and leaves them unchanged", () =
   assert.deepEqual(permits, copy);
   assert.throws(() => addDraws(permits, Float64Array.from([1])));
 });
+
+test("a wider spread (small states, E-090) widens the range around the same centre; a ratio up to 1.0 lifts the top", () => {
+  const narrow = range(placementDraws({ ...base, splitLogSd: 0.1 }, 5, 4000, 11)), wide = range(placementDraws({ ...base, splitLogSd: 0.29 }, 5, 4000, 11));
+  assert.ok(wide.p90 / wide.p10 > narrow.p90 / narrow.p10);
+  assert.ok(Math.abs(Math.log(wide.p50 / narrow.p50)) < 0.05);
+  const up = range(placementDraws({ ...base, ratio: { ...base.ratio, max: 1 } }, 5, 4000, 11)), now = range(placementDraws(base, 5, 4000, 11));
+  assert.ok(up.p90 > now.p90 && up.p10 >= now.p10 - 1e-9);
+});
