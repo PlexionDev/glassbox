@@ -1,0 +1,88 @@
+{
+ "disclosure": "GENERAL-KNOWLEDGE DISCLOSURE: Houston's small-lot reforms are widely cited as a success, and the people who set this refit's judgment values (the reference rate, the eligible share, the ramp) know that reputation. While the case was being defined, web-search summaries showed two post-cutoff aggregate figures for small-lot homes (roughly 25,000 homes on lots under 5,000 sq ft over 1999–2016, and a similar figure as of 2018); neither is used, and they mix the 1998 and 2013 reforms and include the outcome years. The scored Houston permit counts for 2014–2018 have not been looked at. The case is labelled tuning. The model was dry-run on the as-of inputs before pre-registration, to check the new code path (with-reform 7,363 / 15,197 / 33,500, then 7,891 / 15,653 / 33,908 after the review's lot-room fix); afterwards the reference rate's maximum was widened from 12 to 15 because the review dropped a source not shown to be public before the cutoff, not because of the forecast's level. The pre-registered run is a fresh run from the committed files.",
+ "headline_score": "log error ln((actual+1)/(median+1)) is the headline score for this case; 'inside the 80% range' is reported but the city baseline range comes from other cities' back-tests and is wide, so it is easy to hit and says little.",
+ "case_id": "houston_lot_size_2013",
+ "label": "tuning",
+ "reform": "Houston: City of Houston Ordinance No. 2013-343 (passed 2013-04-24), amending Chapters 10 and 42 of the Code of Ordinances: the 'urban area' standards that since 1998 allowed single-family lots down to 1,400 sq ft (performance standards) inside Interstate 610 now apply city-wide — a standard minimum of 3,500 sq ft in the city (5,000 sq ft in the extraterritorial jurisdiction) and lots under 3,500 sq ft, down to an average of 1,400 sq ft per subdivision or block face, under optional performance standards or compensating open space; special minimum lot size blocks and areas extended city-wide; outside Loop 610, plats under one acre submitted within two years of the effective date (one year for one acre or more) are still treated under the old rules (Section 5).",
+ "reform_date": "2013-04-24",
+ "as_of_date": "2013-04-23",
+ "forecast_quantity": {
+  "geography": "place",
+  "measure": "with_reform_1"
+ },
+ "forecast_years": [
+  2014,
+  2015,
+  2016,
+  2017,
+  2018
+ ],
+ "forecast_80pct": {
+  "p10": 7891,
+  "p50": 15653,
+  "p90": 33908
+ },
+ "reported_not_scored": {
+  "baseline_1_place": {
+   "p10": 6268,
+   "p50": 14111,
+   "p90": 32616
+  }
+ },
+ "scoring_rule": "Scored quantity: units in 1-unit buildings permitted in the City of Houston, 2014–2018 (Census BPS annual place files, South region), against the pre-registered with-reform forecast for the same quantity. Report: inside the pre-registered 80% range (yes/no) and log error ln((actual+1)/(median+1)), with the D-083 proper scores (interval score, pinball loss, PIT, width ratio) and the no-reform comparator (the city 1-unit baseline, reported_not_scored.baseline_1, scored the same way); informational for a tuning case. Known before scoring: (1) What BPS captures: new privately owned residential buildings authorised by permit, by structure size; a 1-unit building is a single-family home, detached or attached (a townhouse separated from its neighbours by a ground-to-roof wall with no shared systems, on its own lot), so small-lot homes count as 1-unit whether detached or attached; units inside or added onto existing buildings and the demolished house a split lot replaces are not counted or netted. BPS place figures include imputation for non-reporting months. (2) The baseline is fitted on 1-unit permits that already include the inner-Loop small-lot homes since 1999 and small lots outside the Loop built with compensating open space before 2013; the scenario adds only lots newly opened outside the Loop. (3) The as-of history ends in 2011 (BPS 2012 annual files were released after the cutoff); 2012–2013 are simulated bridge years. (4) Houston grew fast after 2011 (oil-price boom to 2014, bust 2015–2016; Hurricane Harvey in August 2017): large swings in single-family building that the model's baseline does not know; they act on the whole 1-unit series, which the reform increment is small against, so the score mostly tests the city baseline. (5) Greenfield single-family subdivisions inside the city dominate Houston's 1-unit permits and are in the baseline; the scenario does not model a change in greenfield lot sizes. (6) The reference rate, eligible share, ramp and substitution share are judgments (no pre-2013 rate of small-lot homes per eligible lot was found in an admissible source); the reference is Harris County itself, so pro forma inputs cancel. A City Planning Department page on inner-Loop permits (credited 2013, first archived July 2013) was read while the rate range was first drafted; it is not used, and the range's maximum was widened from 12 to 15 when it was dropped. (7) Not strictly single-county (98.3% of the city's homes in Harris County). (8) The refit's judgment values were set by people who know the reform's reputation; the outcome data have not been looked at. The case is labelled tuning.",
+ "run_id": "9b3506f96556",
+ "reproduce": "uv run python -m pipeline.retrocast build houston_lot_size_2013 && node cli/run.ts --state 48 --as-of 2013-04-23 --data-dir data/asof/houston_lot_size_2013 --refit validation/retrocasts/houston_lot_size_2013 --sensitivity skip --out-dir outputs/retrocasts/houston_lot_size_2013 --set horizon_start_year=2014 --place 4835000 --place-county 48201 --place-structure 1 --place-components lot_size --lot-size 48201",
+ "napkin_check": true,
+ "as_of_not_real_time": {
+  "qcew_county_annual": "truncated_current: QCEW annual averages (released about September) as published today, cut at the cutoff (small revisions after release); years ≤ 2011",
+  "laus_county_annual": "truncated_current: LAUS annual averages (released about April) as published today, cut at the cutoff: annual re-benchmarking and the 2015 redesign revise past years; years ≤ 2011",
+  "ppi_residential_inputs_annual": "truncated_current: PPI as published today (revised for four months after release, then fixed); years ≤ 2012",
+  "ca_adu_county_year": "truncated_current: HCD Annual Progress Reports (filed by 1 April, published later), only years public before the cutoff; years ≤ 2011",
+  "county_land_area": "static: Gazetteer 2024 county land areas (land areas barely change)",
+  "rail_stops": "static: today's National Transit Map stops: stations opened after the cutoff are included (TOD only)",
+  "hazard_flood_county": "static: today's FEMA flood maps",
+  "hazard_seismic_county": "static: today's USGS seismic design values",
+  "climate_zone_county": "static: IECC climate zones (2021 map)",
+  "hud_zones_county": "static: HUD wind and snow zones",
+  "nri_county": "static: today's FEMA National Risk Index",
+  "wildfire_county": "static: today's USFS wildfire hazard",
+  "flood_insurance_county": "stand_in: today's NFIP premiums (post-cutoff stand-in; hazard insurance in scenario pro formas)",
+  "homeowners_insurance_county": "stand_in: 2022 Treasury FIO premiums (post-cutoff stand-in; value gap and hazard insurance)",
+  "acs5_housing_2021": "stand_in: no earlier ACS release built: a copy of the as-of release, so the long-term-vacant change is zero (rehab lens off)"
+ },
+ "fits_used_as_is": [
+  "assumptions/*.yaml apart from the overlay's ids: tuned through Stage B, partly on data after the cutoff",
+  "validation/eligible_lots_validation.json and eligible_lots_truth.json: today's parcel counts",
+  "validation/zoning_siblings.json and zoning_validation.json: today's zoning layers",
+  "today's dollar costs (e.g. adu_all_in_cost_per_sqft_ca, builder cost floor) against the as-of release's rents and values; ratio calibrations cancel part of this",
+  "ins_premium_growth_since_2022 and 2022 insurance premiums"
+ ],
+ "input_tables_sha256": {
+  "permits_county_annual": "1b59a9755aab5e6b23911d17ade00a2ac8c40840ea563ecd9aedbf39919b96e2",
+  "treasury_yields_annual": "117b6149c67efb0218c514385d4d33a97a4c8c033b8a0db4f722507c1fd6054b",
+  "credit_tightening_annual": "10037511e14878d52217af04a76e04f721c2f8f8d3ec55795bd31ad66f5f351a",
+  "qcew_county_annual": "17724d59f493887a12189a9e24c0f27899011c1ce6945a73e75df8bba6d39d5c",
+  "laus_county_annual": "19d01d227aae558f115a6d5c823632f0c929fbc653a7e2ac1e9350a9847a2ab1",
+  "ppi_residential_inputs_annual": "1a53d50458f8245ac84051e9c6bf17ceb761469ece26d38612c8a53eca8fb95a",
+  "ca_adu_county_year": "388b04f4ba9289cde5984cb62e038a27d87d5fa79dc43325189b212105874205",
+  "county_land_area": "49fc08164d647bc4fd8d791e220fb05626f417852f11edb7f2111e67937b0fd9",
+  "rail_stops": "d8d2df974e35d625f022fd03ce894b4a73dc121d3a1ab96d2c891cae09bece30",
+  "hazard_flood_county": "8cf7903ec8e9d69cfa17808c4c1acd2045301f9b9bdcf7dd3d0fd438c0eda4ec",
+  "hazard_seismic_county": "a9c331e66beaca9761506135e52bbb3c17781f9ccd49ba24c3f6f0451c56d1ac",
+  "climate_zone_county": "fa68cd53c6bb74fbb2b740fe897114f310e437fba612206aa98a107ea91a1de9",
+  "hud_zones_county": "93eb8fcb0123bc57eaeade64815859c8bc4a85b98bc987ee4e7a3e3f7c4120a3",
+  "nri_county": "1341b763d76b6c6b5d49d37735875ee84b9380216238297774e9a49ded05d01a",
+  "wildfire_county": "51888bd1e6b2a8fe70f001f7f2e4452eb3f86ad8c43bebe0fc62e3c516144f3e",
+  "flood_insurance_county": "e5651ed90a32abf7aaf109b4d88eec14963ab397a2259bcc8163dfcd8ebfcb08",
+  "homeowners_insurance_county": "dbfc5420f6eee433c29e81c98115a8d9ff7714703c10e5b3176b134548d17f59",
+  "acs5_housing": "efe6a29cf4140f17dc305a848598a47005ff9dd120e61232e358a38d437b1df4",
+  "acs5_housing_2021": "efe6a29cf4140f17dc305a848598a47005ff9dd120e61232e358a38d437b1df4",
+  "tract_housing": "2a14335b57859dda2308d846554656ba0e99da66350174f2846ab789fcd3823e",
+  "county_housing_units": "46a8832b0a29a802c27599f43a801ba40476080be750ab6cef87ec1af3f7030e",
+  "permits_place_annual": "54b6737336595cca5c5ecd3cdfc44b732abd73c89376ea561a0abc0546e2f38f"
+ },
+ "code_commit": "b593f79bc3cf0dc9e300300bbeaa6ce0ec945a8c",
+ "case_file_sha256": "b57a0102d255a92a",
+ "created_at": "2026-10-17T14:58:13+00:00",
+ "next": "commit and push this file; only then may `python -m pipeline.retrocast score` load outcomes"
+}
