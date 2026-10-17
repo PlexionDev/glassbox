@@ -9,56 +9,44 @@ version: lever-lot-size-caps-v1
 # Lot-size shares: validation/lot_size_cap_bins.json (pipeline/lot_size_cap_bins.py; parcel count bins, aggregates only).
 parameters:
   # ---------------------------------------------------------------- channel 1: lot splits (M1, M2, M5)
-  - id: lsc_pool_mu_lower
-    label: "Pooled split rate, lower-value places: mean of the log of splits per 1,000 eligible lot-years (E-099)"
-    value: -0.9177
+  - id: lsc_sim_weight_value
+    label: "Similarity weight on home value (log of median value / U.S. median; E-102)"
+    value: 0.5
     distribution: { type: fixed }
-    units: log of splits per 1,000 eligible lot-years
+    units: weight
     source: >-
-      Partial pooling (E-099, D-135; pipeline/e099_pool.py, validation/experiments/e099/pool.json): empirical-Bayes Gamma prior of splits per 1,000 eligible lot-years at maturity across places with published split counts (Houston inner Loop and beyond the Inner Loop, Wegmann, Baqai and Conrad 2023; 13 California cities' SB 9 lot-split applications, Terner Center 2023), by home-value band; matched to a lognormal (mu, sigma on the log of the rate per 1,000); lower-value prior from: Houston inner Loop, Houston beyond the Inner Loop (T5), Bakersfield city; Gamma alpha 0.2592, beta 294.48 lot-years, mean 0.880
-    citation: validation/experiments/e099/pool.json
-    rationale: A place with no local split counts borrows the prior of its value band (home value at or above 1.5 x the U.S. median = higher).
-    evidence: derived
+      E-102 (D-139): similarity-weighted pooling of split rates across the places with published split counts (Houston's two areas, 13 SB 9 cities); fixed before any result
+    citation: validation/split_rate_evidence.json ; pipeline/e102_evidence.py
+    rationale: "Equal weights: no evidence that value or density matters more (Wegmann et al.'s logit has both value and location effects)."
+    evidence: judgment
     last_reviewed: 2026-10-17
 
-  - id: lsc_pool_sigma_lower
-    label: "Pooled split rate, lower-value places: spread of the log rate (E-099)"
-    value: 1.2572
+  - id: lsc_sim_weight_density
+    label: "Similarity weight on density (log homes per sq mi of the tract holding the median home; E-102)"
+    value: 0.5
     distribution: { type: fixed }
-    units: log units
+    units: weight
     source: >-
-      Partial pooling (E-099, D-135; pipeline/e099_pool.py, validation/experiments/e099/pool.json): empirical-Bayes Gamma prior of splits per 1,000 eligible lot-years at maturity across places with published split counts (Houston inner Loop and beyond the Inner Loop, Wegmann, Baqai and Conrad 2023; 13 California cities' SB 9 lot-split applications, Terner Center 2023), by home-value band; matched to a lognormal (mu, sigma on the log of the rate per 1,000)
-    citation: validation/experiments/e099/pool.json
-    rationale: Lognormal matched to the Gamma prior's mean and variance.
-    evidence: derived
+      E-102 (D-139); lot size enters as density (land per home, inverted); FHFA land prices state no terms of use and are not used
+    citation: validation/split_rate_evidence.json ; pipeline/e102_evidence.py
+    rationale: Equal weights (as above).
+    evidence: judgment
     last_reviewed: 2026-10-17
 
-  - id: lsc_pool_mu_higher
-    label: "Pooled split rate, higher-value places: mean of the log of splits per 1,000 eligible lot-years (E-099)"
-    value: 0.3303
+  - id: lsc_sim_bandwidth
+    label: "Gaussian kernel bandwidth in standard deviations of the features (E-102)"
+    value: 1.0
     distribution: { type: fixed }
-    units: log of splits per 1,000 eligible lot-years
+    units: weight
     source: >-
-      Partial pooling (E-099, D-135; pipeline/e099_pool.py, validation/experiments/e099/pool.json): empirical-Bayes Gamma prior of splits per 1,000 eligible lot-years at maturity across places with published split counts (Houston inner Loop and beyond the Inner Loop, Wegmann, Baqai and Conrad 2023; 13 California cities' SB 9 lot-split applications, Terner Center 2023), by home-value band; matched to a lognormal (mu, sigma on the log of the rate per 1,000); higher-value prior from: Anaheim city, Berkeley city, Burbank city, Danville town, Long Beach city, Los Angeles city, Sacramento city, San Diego city, San Francisco city, San Jose city, Santa Maria city, Saratoga city; Gamma alpha 0.3867, beta 146.78 lot-years, mean 2.635
-    citation: validation/experiments/e099/pool.json
-    rationale: A place with no local split counts borrows the prior of its value band (home value at or above 1.5 x the U.S. median = higher).
-    evidence: derived
-    last_reviewed: 2026-10-17
-
-  - id: lsc_pool_sigma_higher
-    label: "Pooled split rate, higher-value places: spread of the log rate (E-099)"
-    value: 1.13
-    distribution: { type: fixed }
-    units: log units
-    source: >-
-      Partial pooling (E-099, D-135; pipeline/e099_pool.py, validation/experiments/e099/pool.json): empirical-Bayes Gamma prior of splits per 1,000 eligible lot-years at maturity across places with published split counts (Houston inner Loop and beyond the Inner Loop, Wegmann, Baqai and Conrad 2023; 13 California cities' SB 9 lot-split applications, Terner Center 2023), by home-value band; matched to a lognormal (mu, sigma on the log of the rate per 1,000)
-    citation: validation/experiments/e099/pool.json
-    rationale: Lognormal matched to the Gamma prior's mean and variance.
-    evidence: derived
+      E-102 (D-139); feature scales = their SD across the 15 evidence places
+    citation: validation/split_rate_evidence.json ; pipeline/e102_evidence.py
+    rationale: "One SD: a place 2 SD away gets weight 0.14 of an identical one; places far from all evidence borrow mostly from the nearest."
+    evidence: judgment
     last_reviewed: 2026-10-17
 
   - id: lsc_split_rate_z
-    label: "Standard normal draw of the pooled split rate (shared by every county in a draw; E-099)"
+    label: "Standard normal draw of the pooled split rate (shared by every county in a draw; E-099, E-102)"
     value: 0
     distribution: { type: normal, mean: 0, sd: 1 }
     units: standard deviations
@@ -79,18 +67,6 @@ parameters:
     citation: https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25077.dat
     rationale: Value bands compare each county's ACS median with the U.S. median of the same vintage.
     evidence: sourced
-    last_reviewed: 2026-10-17
-
-  - id: lsc_value_band_ratio
-    label: "Home value relative to the U.S. median at or above which a place is 'higher-value' (E-099 similarity rule)"
-    value: 1.5
-    distribution: { type: fixed }
-    units: ratio
-    source: >-
-      Judgment, fixed before any T5, gate or lever outcome (after the pool fit, which was registered with it; chosen knowing which places fall in which band)
-    citation: judgment
-    rationale: Two bands keep at least 3 evidence places in each (Houston's two areas and Bakersfield below; 12 California cities above).
-    evidence: judgment
     last_reviewed: 2026-10-17
 
   - id: lsc_share_penciling_split
