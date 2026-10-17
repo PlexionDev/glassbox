@@ -15,6 +15,7 @@
  */
 import {
   CHAMBERS,
+  LONG_RANGE_LABEL,
   SUPPORTED_SCHEMA_MAJOR,
   type Bundle,
   type Chamber,
@@ -22,6 +23,7 @@ import {
   type DistrictRow,
   type DrawsFile,
   type GeoFeatureCollection,
+  type LongRangeFile,
   type Manifest,
   type ScenarioDef,
   type Summary,
@@ -91,7 +93,7 @@ export function parseManifest(raw: unknown): Manifest {
   });
   if (!isObj(raw.files) || !isStr(raw.files.draws)) fail('"files.draws" is required');
   const files = raw.files as Record<string, unknown>;
-  for (const k of ["districts", "crosswalk", "geometry"]) if (files[k] !== undefined && !isStr(files[k])) fail(`files.${k} must be a string`);
+  for (const k of ["districts", "crosswalk", "geometry", "long_range"]) if (files[k] !== undefined && !isStr(files[k])) fail(`files.${k} must be a string`);
   return { ...(raw as unknown as Manifest), scenarios, draws: draws as number | null };
 }
 
@@ -357,6 +359,34 @@ function checkDistrictIds(draws: DrawsFile | SummariesFile, districts: DistrictR
   }
 }
 
+/**
+ * The optional long-range file (E-094): the exact label, known chambers, district ids that have draws, and a note that
+ * is a string or null. A wrong label or an unknown district is an error: a note on the wrong district would mislead.
+ */
+export function validateLongRange(raw: unknown, draws: DrawsFile | SummariesFile, runId: string): LongRangeFile {
+  const bad = (m: string): never => {
+    throw new BundleError("table_invalid", `long-range file: ${m}`);
+  };
+  if (!isObj(raw)) return bad("not an object");
+  if (raw.label !== LONG_RANGE_LABEL) bad(`label must be exactly "${LONG_RANGE_LABEL}"`);
+  if (!isStr(raw.experiment) || !isStr(raw.run_id)) bad("needs experiment and run_id");
+  if (raw.run_id !== runId) bad(`run_id ${String(raw.run_id)} is not the bundle's run ${runId} (every number comes from one run)`);
+  if (!isObj(raw.districts)) return bad("needs a districts object");
+  for (const [ch, byD] of Object.entries(raw.districts)) {
+    if (!(CHAMBERS as readonly string[]).includes(ch)) bad(`unknown chamber ${ch}`);
+    if (!isObj(byD)) return bad(`districts.${ch} must be an object`);
+    for (const [d, v] of Object.entries(byD)) {
+      if (draws.districts[ch as Chamber]?.[d] === undefined) throw new BundleError("district_mismatch", `long-range file lists ${ch} district ${d}, which has no draws`);
+      if (!isObj(v) || !isStr(v.status) || !(v.note === null || isStr(v.note))) bad(`${ch}/${d}: needs status and a note (string or null)`);
+      const y = (v as Record<string, unknown>).first_likely_surplus_year;
+      if (!(y === null || (Number.isInteger(y) && (y as number) >= 2027 && (y as number) <= 2040))) bad(`${ch}/${d}: first_likely_surplus_year must be null or a year 2027–2040`);
+      const nr = (v as Record<string, unknown>).notes_with_reform;
+      if (!(nr === undefined || nr === null || (isObj(nr) && Object.values(nr).every(isStr)))) bad(`${ch}/${d}: notes_with_reform must be null or an object of text`);
+    }
+  }
+  return raw as unknown as LongRangeFile;
+}
+
 /** Load and validate a bundle. `manifestPath` defaults to "manifest.json". */
 export async function loadBundle(reader: BundleReader, manifestPath = "manifest.json"): Promise<Bundle> {
   let rawManifest: unknown;
@@ -407,7 +437,18 @@ export async function loadBundle(reader: BundleReader, manifestPath = "manifest.
   } else warnings.push("no geometry in the manifest; map unavailable");
 
   checkDistrictIds(draws, districts, geometry, crosswalk);
-  return { manifest, draws, districts, crosswalk, geometry, warnings };
+
+  let longRange: LongRangeFile | null = null;
+  if (manifest.files.long_range) {
+    let raw: unknown;
+    try {
+      raw = await reader.json(manifest.files.long_range);
+    } catch (e) {
+      warnings.push(`long-range file: could not read ${manifest.files.long_range} (${e instanceof Error ? e.message : String(e)}); notes unavailable`);
+    }
+    if (raw !== undefined) longRange = validateLongRange(raw, draws, manifest.run_id);
+  }
+  return { manifest, draws, districts, crosswalk, geometry, longRange, warnings };
 }
 
 /** Reader over a base URL using fetch (browser). */

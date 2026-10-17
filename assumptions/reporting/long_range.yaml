@@ -1,0 +1,70 @@
+version: reporting-long-range-v1
+# Long-range context block (E-094, D-130): "long-range context, outside the 5-year horizon". A REPORTING module, off the
+# critical path: model/src/longRange.ts compares household growth with homes added from 2027 to 2040 for each county,
+# legislative district and the state, using the D-062 demographic projection (assumptions/demographics.yaml) and the
+# run's own baseline and scenario permits. Nothing here is read by the baseline, any scenario, the sensitivity panels,
+# the value-gap lens or the demographics block; this sub-folder is not loaded with assumptions/*.yaml, so no other output
+# moves. Draws use their own seeded streams (seed XOR hash of each id), so no other draw changes.
+# The release-speed alternatives are NOT parameters here: they are the low and high ends of each D-062 release-rate
+# range divided by its mode (dg_release_rate_65_74 / _75_84 / _85_plus), read from assumptions/demographics.yaml.
+parameters:
+  - id: lr_construction_extension_factor
+    label: "Baseline permits per year after 2031, relative to each draw's 2031 level (long-range context only)"
+    value: 1.0
+    distribution: { type: triangular, min: 0.7, mode: 1.0, max: 1.2 }
+    units: multiplier on the 2031 annual permits
+    source: Glassbox judgment (E-094); no sourced county permit projection beyond the run's five years exists in the repo
+    citation: docs/DECISIONS.md D-130
+    rationale: >-
+      The baseline is fitted and checked for five years only (and runs low, limit 23). After 2031 each draw holds its
+      2031 level times this factor: a wide band that allows a slowdown as household growth slows (down to 0.7) or a
+      modest rise (to 1.2). Judgment, labelled as such; the flag counts are reported with it.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: lr_reform_extension_factor
+    label: "Reform increment per year after 2031, relative to each draw's 2031 increment (long-range context only)"
+    value: 1.0
+    distribution: { type: triangular, min: 0.5, mode: 1.0, max: 1.3 }
+    units: multiplier on the 2031 annual increment
+    source: Glassbox judgment (E-094); uptake ramps end within the five years for most scenarios (adu_ramp_years and fee_response_ramp_years in assumptions/scenarios.yaml)
+    citation: docs/DECISIONS.md D-130
+    rationale: >-
+      After 2031 the increment could fade as the most feasible lots are used (0.5) or keep growing as uptake matures
+      (1.3, the pattern of California ADUs after 2017). Judgment, wider than the baseline factor.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: lr_dissolution_share
+    label: "Share of extra (or forgone) older-owner exits that end a household in the county (release-speed stress test only)"
+    value: 0.5
+    distribution: { type: triangular, min: 0.35, mode: 0.5, max: 0.7 }
+    units: share
+    source: >-
+      Glassbox judgment anchored on a U.S. Census Bureau press release on older Americans' moving patterns
+      (2022-09-22; ACS 2015–2019): about 58% of moves by adults 65 and over were within the same county, so about 42%
+      left the county; moves into care facilities or into another household within the county also end a household.
+    citation: https://www.census.gov/newsroom/press-releases/2022/older-americans-moving-patterns.html
+    rationale: >-
+      A faster release that sends an owner to a rental in the same county frees an owned home but the household still
+      needs a home, so it does not change the balance; one that ends the household or takes it out of the county does.
+      The low end (0.35) is below the out-of-county share alone; the high end (0.7) adds moves into care and into
+      relatives' homes. Used only for the slower and faster alternatives; the central run does not use it.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: lr_surplus_probability_threshold
+    label: "Probability of a surplus that counts as 'likely' in the long-range flag"
+    value: 0.667
+    distribution: { type: fixed }
+    units: probability
+    source: >-
+      Glassbox reporting rule (E-094), fixed before any run: the calibrated-language convention in which "likely" means
+      a probability of 66% or more (Mastrandrea et al. 2010, IPCC guidance note for lead authors on consistent treatment
+      of uncertainties).
+    citation: docs/DECISIONS.md D-130
+    rationale: >-
+      A median above zero is a coin flip; 2 in 3 is the lowest probability that the word "likely" conventionally
+      carries, and it keeps the flag from firing on noise in a wide long-range band.
+    evidence: rule
+    last_reviewed: 2026-10-17

@@ -3,8 +3,9 @@
  "mode": "live",
  "draws": 300,
  "blocks": [
-  "rent_price_effects"
+  "rent_price_effects",
+  "long_range_context"
  ],
- "sha256": "ece3de900fa4b203c73a3f5fd782aefc1b5f6cc3ce5471ae22def6ad02d56ead",
- "experiment": "E-073"
+ "sha256": "c81d7250c98f6b2b2e9f6d1d40fc3bf1aac5946ac619cdfec418e4393c66201e",
+ "experiment": "E-094"
 }

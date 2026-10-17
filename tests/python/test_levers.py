@@ -29,6 +29,7 @@ D_LEVERS = {  # Paul's list (D-104)
     "housing_targets_builders_remedy", "ceqa_nepa_reform", "vacancy_taxes", "short_term_rental_limits",
     "investor_ownership_caps", "homebuyer_assistance", "energy_code_costs", "elevator_rules",
     "migration_immigration", "rent_stabilization",
+    "property_tax_portability", "capital_gains_home_exclusion",  # added by Paul's 2026-10-17 request (D-130)
 }
 ALREADY_MODELED = {"adu_by_right", "missing_middle", "tod_upzoning", "parking_minimums", "impact_fees", "pa_bill_overlays"}
 

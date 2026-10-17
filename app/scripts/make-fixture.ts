@@ -98,7 +98,7 @@ const manifest = {
   state_fips: "00",
   draws: DRAWS,
   scenarios: scenarios.map(({ level: _l, ...s }) => s),
-  files: { draws: "draws.json", districts: "districts.json", crosswalk: "crosswalk.json", geometry: "districts-shapes.json" },
+  files: { draws: "draws.json", districts: "districts.json", crosswalk: "crosswalk.json", geometry: "districts-shapes.json", long_range: "long-range.json" },
   note: "Fixture: synthetic numbers on invented rectangles. Not model output.",
 };
 
@@ -109,4 +109,13 @@ w("draws.json", { mode: "draws", state_total, districts });
 w("districts.json", districtRows);
 w("crosswalk.json", crosswalk);
 w("districts-shapes.json", { type: "FeatureCollection", features });
+// Long-range context (E-094): a fixed, invented note on two districts so the panel can be checked. Not model output.
+const fixtureNote = "Fixture text, not model output. Short-term shortage, long-term surplus risk (long-range context, outside the 5-year horizon): over 2027–2031, household growth exceeds homes added here in the median simulated future. By 2034, homes added since 2027 exceed household growth in at least 66.7% of simulated futures (\"likely\"), as projected household growth slows. Long-range projections are uncertain and ranges are wide; today's backlog is not counted.";
+w("long-range.json", {
+  label: "long-range context, outside the 5-year horizon", experiment: "E-094", run_id: "FIXTURE-0000",
+  districts: {
+    house: Object.fromEntries(Object.keys(districts.house!).map((id) => [id, id === "03" ? { status: "likely tips into surplus in the 2030s", first_likely_surplus_year: 2034, note: fixtureNote } : { status: "no likely surplus by 2040", first_likely_surplus_year: null, note: null }])),
+    senate: Object.fromEntries(Object.keys(districts.senate!).map((id) => [id, id === "02" ? { status: "likely tips into surplus in the 2030s", first_likely_surplus_year: 2034, note: fixtureNote } : { status: "no likely surplus by 2040", first_likely_surplus_year: null, note: null }])),
+  },
+});
 console.log(`fixture written to ${OUT}`);

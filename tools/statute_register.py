@@ -36,6 +36,7 @@ LEVERS = {
     "occupancy_coliving": "8. Occupancy limits / co-living (P1)",
     "infrastructure_funds": "9. Infrastructure funds (P1)",
     "rent_stabilization": "10. Rent stabilization (stress scenario)",
+    "senior_mobility": "11. Senior mobility: property-tax portability, capital-gains exclusion (lever library, D-130)",
 }
 MAX_QUOTE_WORDS = 14
 # Worst first: an entry's overall verdict is the worst of its claims' verdicts,

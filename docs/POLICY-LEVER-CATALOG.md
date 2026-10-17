@@ -83,6 +83,8 @@ Almost every lever below changes one or more of the model's existing mechanisms:
 | Vacancy taxes | SF, Vancouver | ❌ | D |
 | Short-term rental limits / preemption | ID HB 583 (limits local STR regulation, 2026); NYC | ❌ | D |
 | Investor ownership caps | ROAD Act (no buying existing homes above 350 properties) | ❌ | D |
+| Property-tax portability (older owners) | CA Prop 19 (2020; 55+, anywhere in the state); FL Save Our Homes portability (2008; any homestead owner, up to $500,000); no PA or NH proposal found | ❌ (E-094's faster-release alternative is a disclosed what-if, not an estimate) | D (added 2026-10-17, D-130) |
+| Capital-gains exclusion on home sales | Federal IRC §121 ($250,000 / $500,000, not indexed); H.R. 1340 / S. 3332 "More Homes on the Market Act" (pending: $500,000 / $1,000,000, indexed) | ❌ (E-094's faster-release alternative is a disclosed what-if, not an estimate) | D (added 2026-10-17, D-130) |
 
 ## 6. Demand and macro (M7)
 | Lever | Glassbox | Priority |

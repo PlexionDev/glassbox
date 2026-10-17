@@ -3,8 +3,9 @@
  "mode": "fixtures",
  "draws": 300,
  "blocks": [
-  "rent_price_effects"
+  "rent_price_effects",
+  "long_range_context"
  ],
- "sha256": "716b1cabecb39ff81172cfab1171acdd80cb1c6f97b64d34bd219db5ca494d34",
- "experiment": "E-073"
+ "sha256": "24c6d605a1fa6b2387cb92c92bc3633e0ef789674b1018d28f8fa99612dd350c",
+ "experiment": "E-094"
 }

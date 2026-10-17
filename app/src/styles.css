@@ -31,3 +31,4 @@ button.link { background:none; border:0; padding:0; color:var(--accent); text-de
 tr[aria-selected="true"] { background:var(--card); }
 .repro dl { display:grid; grid-template-columns:max-content 1fr; gap:4px 16px; } .repro dt { font-weight:600; } .repro dd { margin:0; }
 footer { margin-top:32px; padding-bottom:24px; color:var(--muted); font-size:.85rem; }
+.longrange { border-left: 3px solid var(--muted); padding: .25rem .6rem; margin: .5rem 0; }
