@@ -2914,7 +2914,26 @@
    "expected": "No target. Off: goldens byte-identical (fixtures and live, no --accept). On (PA live, 5,000 draws): report the Pittsburgh and Philadelphia gap per home (P10/P50/P90) with no layers, each layer alone, and cumulatively (fed_htc; +pa_htc; +lihtc; +lerta), and homes, grant per added home, all public money per home and programme cost for all four variants with no layers and with all layers; compare with the PDCP (325 homes, 45,139-53,456 USD a home) as information only, whether or not the gap closes. Direction expected (not a pass condition): the new rents and distressed prices lower the Pittsburgh gap from E-091's ~352,000; each layer lowers it further; the cumulative layers are not expected to close it.",
    "rule": "PASS (the measurement is valid) only if all hold: (1) make golden and make golden-ci both match with no --accept; (2) make test passes; (3) on live PA data every plausibility check is true (including layers_never_raise_a_gap) and all draws >= 0, and an NH run returns the not-estimated block; (4) levers.validate, statute_register --check and the Rules Gate pass. No magnitude band and no target: whatever the gaps and homes are, they are reported. FAIL otherwise: not adopted, failure reported. Not a production change (off by default).",
    "registered": "2026-10-17",
-   "decision": "pending"
+   "decision": "keep",
+   "before": {
+    "inputs": "E-091 (Hamilton figures; citywide Pittsburgh rent; 95-125 acquisition)",
+    "pittsburgh_gap_per_home_p50": "351,660 (257,562-494,795)",
+    "philadelphia_gap_per_home_p50": "188,717 (94,367-330,111)",
+    "budget_pdcp": "153 homes at 107,789",
+    "full_gap": "1,681 at 255,227"
+   },
+   "after": {
+    "checks": "all eleven plausibility checks true (PA live, 5,000 draws, no layers and all layers); NH not-estimated block",
+    "pittsburgh_gap_p50_by_layer": "none 165,618 (88,226-278,797); fed alone 146,434; PA alone 164,166; LIHTC alone 146,709; LERTA alone 157,752; cumulative fed 146,434, +PA 145,003, +LIHTC 125,994, +LERTA 112,651 (42,378-208,015)",
+    "philadelphia_gap_p50_by_layer": "none 147,575 (67,622-261,195); fed alone 128,092; PA alone 146,087; LIHTC alone 129,912; LERTA n/a; cumulative 128,092, 126,623, 108,849, 108,849 (39,102-203,326)",
+    "share_penciling_without_grant_all_layers": "P50 0; P90 0.023 Pittsburgh, 0.035 Philadelphia",
+    "no_layers": "market 0; cap_pdcp 0 (0-228); budget_pdcp 209 (142-378) at 78,767; full_gap 1,839 (1,079-2,807) at 163,538",
+    "all_layers": "market 0 (layered 0, 0-68); cap_pdcp 139 (0-601) at 35,907 grant; budget_pdcp 328 (202-575) at 50,286 grant, 125,344 all public money; full_gap 1,818 (1,059-2,785) at 117,792 grant, 195,552 all public money (150,531-239,502), programme 209.3 M + layers 140.7 M",
+    "pittsburgh_all_layers": "budget_pdcp 102 (12-251); cap_pdcp 27 (0-219); full_gap 612 at 120,179",
+    "jchs": "verified: 199 and 205 USD/gsf, 201,368 and 243,028 a home (slide 10); modeled cost per home 250,396 (196,149-351,604)"
+   },
+   "note": "PASS: measurement rule (3) met; (1), (2), (4) re-run after the docs commit. No target set and no tuning (Paul). Inputs deviate from E-091 by design (logged in the hypothesis). The layers do not close the gap; all public money per home with all layers exceeds the grant-only cost (credits priced below face, set-aside rent losses). Comparison with the PDCP is information only.",
+   "closed": "2026-10-17"
   }
  ]
 }

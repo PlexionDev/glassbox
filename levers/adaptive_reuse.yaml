@@ -13,7 +13,8 @@ status: partial
 summary: >-
   Public gap funding for converting offices to homes in downtown Pittsburgh and Center City Philadelphia. A building
   converts when acquisition + conversion cost is covered by the finished apartments' value at the required return
-  (Hamilton Project framework); the programme closes the gap. Homes from office conversion are reported on their own
+  (method of the Hamilton Project paper, none of its figures used); tax-credit and abatement layers can be added
+  (E-092) and the programme closes the remaining gap. Homes from office conversion are reported on their own
   line, not as new-construction permits, with the public subsidy per added home and the programme's total cost.
 jurisdictions:
   - place: Pittsburgh, PA
@@ -29,6 +30,22 @@ jurisdictions:
     note: >-
       Register claim verdict "corrected" (D-105; status left unverified because the catalog's wording is wrong): the 22 million USD funds five mixed-use projects (800 homes, some new
       construction), not conversions only, and is separate from the PDCP. Not used as a conversion budget.
+  - place: United States
+    measure: Federal rehabilitation credit, 26 U.S.C. 47 (20% of QREs, certified historic structures, five years)
+    primary_text: {status: verified, register_id: US-IRC47-2024, verified_by: null}
+    note: Layer fed_htc (E-092).
+  - place: United States
+    measure: Low-income housing credit, 26 U.S.C. 42 (4% floor, 40-60 set-aside, 130% basis in a QCT or DDA)
+    primary_text: {status: verified, register_id: US-IRC42-2024, verified_by: null}
+    note: Layer lihtc (E-092); the 2025 bond-test change is US-PL119-21-2025 (not encoded).
+  - place: Pennsylvania
+    measure: Historic Preservation Incentive Tax Credit, Tax Reform Code Art. XVII-H (25%; 500,000 USD per taxpayer and 20 million statewide per fiscal year)
+    primary_text: {status: verified, register_id: PA-HPTC-1971-XVIIH, verified_by: null}
+    note: Layer pa_htc (E-092).
+  - place: Pittsburgh, PA
+    measure: Downtown LERTA (City, Pittsburgh Public Schools, Allegheny County; 2024)
+    primary_text: {status: verified, register_id: PGH-DTLERTA-2024, verified_by: null}
+    note: Layer lerta (E-092); read from the URA's official release, not the three ordinances.
   - place: New York City
     measure: 467-m tax incentive
     primary_text: {status: unverified, register_id: null, verified_by: null}
@@ -117,29 +134,31 @@ evidence:
 limits:
   - Homes from office conversion are not new-construction permits (Census building-permit counts cover new buildings); they are reported on a separate net-homes line, "homes from office conversion (not new-construction permits)", never in permit totals.
   - Pennsylvania only (downtown Pittsburgh and Center City Philadelphia). Other Pennsylvania downtowns and New Hampshire are not estimated (no sourced office value, rent or convertible stock).
-  - Programmes pay exactly each building's gap and nothing to buildings that pencil anyway, so the subsidy per added home is a lower bound for a real programme.
-  - The single public gap stands for every layer real projects stack (PDCP grants, LIHTC, historic credits, LERTA abatements); affordability set-asides (PDCP's 80% AMI units) are not modeled and would widen the gap.
-  - "Pittsburgh: modeled value per gross sq ft (about 88-129 USD) is below acquisition alone, so no Pittsburgh building pencils and the capped and budgeted programmes fund none there, unlike the real PDCP (325 homes). Likely causes, none measured: the citywide-average rent centre, the required yield (Treasury + 3.5 + 0-2 points), and acquisition (an all-office average applied to mostly vacant class B/C buildings; per office sq ft treated as per gross sq ft, about 10%). Its gap leans high."
+  - Programmes pay exactly each building's remaining gap and nothing to buildings that pencil anyway, so the grant per added home is a lower bound for a real programme.
+  - "Layers (E-092): historic eligibility is a judgment share, not a building list; the Pennsylvania credit's 20 million USD statewide limit is reported, not enforced; the LIHTC bond test, the historic credit's reduction of LIHTC basis (IRC 50(c)) and QCT/DDA status are not modeled (boost judgment 1.0-1.3); Philadelphia's own abatement and the 30% Pennsylvania workforce rate are not modeled; LERTA uses its 10%-at-50%-AMI option only."
+  - Rents are ACS 2020-2024 medians of homes built 2010 or later in a few downtown tracts (three values in Pittsburgh); converted buildings keep their original year built in the ACS, so these are new-construction rents. Acquisition is per office sq ft read as per gross sq ft.
   - Acquisition price and rent are market-level, not building-level; deep floor plates raise cost but their lower efficiency is not modeled; no office-market or apartment-market feedback beyond county absorption.
   - Not with --place or --as-of; homes are counted when conversion starts (about 30 months to complete).
 bias:
   direction: unknown
   case: subsidy per added home and homes added
   reason: >-
-    Over on the gap where converted units rent above the citywide average (Pittsburgh) and from treating every layer
-    as one public cost; under where programmes pay windfalls or require affordable units. Homes are under statewide
-    (two downtowns only).
+    Over on the gap where layers not modeled apply (PHFA credits, other local money) and where buildings sell below the
+    distressed range; under where programmes pay windfalls, where the LIHTC basis reduction applies, or where real
+    projects add deeper affordability. Homes are under statewide (two downtowns only).
 not_modeled_reason: >-
   Off by default (E-091). Pennsylvania's two large downtowns only; New Hampshire and other states not estimated.
 cross_check:
   implementation: Pittsburgh Downtown Conversion Program (URA), 2023-2025
   data: >-
-    PDCP awards 45,139 (2024) and 53,456 (2025) USD a home, 16.475 million for 325 homes. Modeled Pittsburgh full-gap
-    subsidy per added home 360,730 USD (299,507-440,028), about 7 times the PDCP award; the PDCP is one layer: the
-    2024 downtown plan lists 48.3 million federal LIHTC, 11.9 million PHFA credits, 22 million state and 22.1 million
-    City/URA money for about 1,000 homes (about 104,000 a home, mixed-use projects including new construction, D-105),
-    still about a third of the modeled gap. The model's Pittsburgh gap looks high (rent input, see limits) or projects
-    carry layers not counted here (historic credits, abatements). E-091 figures; E-092 (D-128) results pending.
+    Information only (not tuned, Paul 2026-10-17). PDCP: 325 homes, 45,139 (2024) and 53,456 (2025) USD a home,
+    alongside tax credits and abatements. E-092 (all layers: federal and Pennsylvania historic credits, 4% LIHTC on
+    40% at 60% AMI, Downtown LERTA): Pittsburgh gap per home P50 112,651 (42,378-208,015), from 165,618 with no layers
+    (E-091's inputs gave 351,660); a PDCP-sized budget funds about 102 Pittsburgh homes (12-251) and 328 statewide at
+    about 50,300 USD of grant a home statewide; closing every Pittsburgh gap needs about 120,200 a home. The layers do
+    not close the gap. Per-unit cost: modeled conversion cost per home 250,396 (196,149-351,604) vs Harvard JCHS slide
+    10 (one project, two buildings): 201,368 and 243,028 USD a home at 199 and 205 USD per gross sq ft (verified).
+    Crude; no causal comparison.
   retrocast: null
 records: [D-105, D-127, D-128, E-091, E-092]
 last_reviewed: "2026-10-17"
