@@ -84,7 +84,8 @@ mechanisms:
       rationale: >-
         The new-subdivision land saving rests on judgment (today's new lot 6,000-15,000 sq ft, take 0.15-0.6, share of
         1-unit homes in new subdivisions 0.3-0.7); homes per split lot (2-3.49, mode 3) are derived from the lot bins.
-        Result: split M2 factor about 0.9-1.2 per county (p10-p90), subdivision uplift about 0.5-5% of covered new homes.
+        Result: split M2 factor about 0.8-1.4 per county (p10-p90; homes-per-lot uncertainty, the same for every cap),
+        subdivision uplift about 0.1-12% of covered new homes. The subdivision channel has no binding share (in the take).
   - mechanism: M5
     change: Houston's small-lot homes per 1,000 eligible lots a year (a tuning case), ramped over 2-6 years; × demand absorption; less substitution.
     direction: raises

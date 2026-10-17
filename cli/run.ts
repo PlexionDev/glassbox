@@ -61,6 +61,7 @@ import {
   runLotSizeCap,
   LOT_SIZE_CAP_VARIANTS,
   TX_SB15_COVERED_PLACES,
+  roundHomes,
   type LotSizeCapVariant,
   stationAreas,
   tornado,
@@ -1029,11 +1030,11 @@ async function main(): Promise<void> {
     // Houston's (≤ 1 when fewer); a smaller cap never lowers the subdivision uplift (checked on the same draws with every tier's cap halved).
     const every = (f: (d: number) => boolean) => Array.from({ length: draws }, (_, d) => d).every(f);
     const uV = get(lp, "lsc_homes_per_split_lot"), uH = get(lp, "lsc_houston_homes_per_split_lot");
-    const rh = (x: number) => Math.min(4, Math.max(2, Math.round(x)));
+    const rh = (x: number) => roundHomes(x);
     const smaller = run(variant, { ...terms, split: [], subdivision: terms.subdivision.map((t) => ({ ...t, capSqft: t.capSqft / 2 })) });
     const checks = {
       non_negative: r.countyYearDraws!.every((cy) => cy.every((yd) => yd.every((u) => u >= 0))),
-      m2_direction: contexts.every((c, i) => !(c.medianValue > 0) || every((d) => { const f = r.m2FactorDraws[i]![d]!; return rh(uV[d]!) > rh(uH[d]!) ? f >= 1 - 1e-12 : rh(uV[d]!) < rh(uH[d]!) ? f <= 1 + 1e-12 : Math.abs(f - 1) < 1e-12; })),
+      m2_direction: contexts.every((c, i) => !(c.medianValue > 0) || !(c.medianGrossRent > 0) || every((d) => { const f = r.m2FactorDraws[i]![d]!; return rh(uV[d]!) > rh(uH[d]!) ? f >= 1 - 1e-12 : rh(uV[d]!) < rh(uH[d]!) ? f <= 1 + 1e-12 : Math.abs(f - 1) < 1e-12; })),
       smaller_cap_not_lower: every((d) => smaller.subdivision.stateTotalDraws[d]! >= r.subdivision.stateTotalDraws[d]! - 1e-9),
     };
     const others = (Object.keys(LOT_SIZE_CAP_VARIANTS) as LotSizeCapVariant[]).filter((x) => x !== variant && (!usesPlaces(LOT_SIZE_CAP_VARIANTS[x]) || list))
@@ -1499,10 +1500,12 @@ async function main(): Promise<void> {
         lot_splits_gross_homes_net_of_substitution_five_year: roundRange(range(lotCap.splitGrossNetOfSubstitutionCountyTotalDraws[i]!)), new_subdivisions_five_year: roundRange(lotCap.subdivision.counties[i]!.total) })),
       ...(lotCap.covered.length ? { covered_places: lotCap.covered } : {}),
       other_variants: lotCap.others, plausibility_checks_by_draw: lotCap.checks,
+      checks_note: "consistency checks: true by construction of the formulas (regression guards), not evidence of plausibility; the E-079 magnitude band is the substantive check",
+      ...(asOf ? { as_of_note: "the lever's split-rate range was set with Houston's 2014-2018 outcomes, so an as-of run with this flag uses post-cutoff information (an in-sample check, not a retrocast)" } : {}),
       what_if: "a what-if run: the variant's terms are applied to this state; Texas, Maine, Kansas and Idaho law is not this state's law (UT HB 184 did not pass and is not encoded)",
       anchor: "Houston's 2013 small-lot rules (E-071, D-098), a TUNING case: the split rate is calibrated there and is not adjusted for this county's market strength (no out-of-state reference county; deferred)",
       method: "E-079 (off by default; levers/min_lot_size_caps.yaml): channel 1, lot splits — the E-071 scenario (missing middle's adoption mechanism and split pro forma) with each county as its own reference; M1 eligible lots × share of lots at least twice the cap (parcel lot-size bins by density class) × coverage (sewered; Maine growth areas) × share where the cap binds; M5 Houston's small-lot rate per 1,000 eligible lots, ramped; M2 the county's split yield at this cap's homes per lot vs Houston's shifts the share that pencils (σ). Channel 2, new subdivisions — M2 land cost per home cut by land share × take × (1 − cap ÷ today's new lot), the share of new 1-unit homes that pencil rises (as the parking benchmark), on baseline 1-unit permits × share in new subdivisions × coverage (listed cities for TX; cities over 10,000 for ID; KS homes under 2,500 sq ft only); both ramped and × demand absorption.",
-      limits: "Not modeled: the Houston rate's transfer to weaker markets (range only); local minimum lot sizes (a binding-share judgment; no zoning-district data); deed restrictions and HOA covenants (in the binding share); Maine's 4 homes per sewered or growth-area lot (the missing-middle lever) and its unsewered growth-area 20,000 sq ft cap; TX SB 15's small-lot setback, parking and open-space caps and its airport and base exclusions; Idaho's infrastructure carve-outs; KS SB 418's deemed-approval clock; place-level (city) results." } } : {}),
+      limits: "Not modeled: the Houston rate's transfer to weaker markets (range only); local minimum lot sizes (a binding-share judgment; no zoning-district data); deed restrictions and HOA covenants (in the binding share); Maine's 4 homes per sewered or growth-area lot (the missing-middle lever) and its unsewered growth-area 20,000 sq ft cap; TX SB 15's small-lot setback, parking and open-space caps and its airport and base exclusions; Idaho's infrastructure carve-outs; KS SB 418's deemed-approval clock; Maine's shoreland, Lewiston-Auburn watershed and coastal/flood-zone exceptions and its municipal application dates (July 2026 / 2027); a binding share for new subdivisions; lot size and sewer service treated as independent; place-level (city) results." } } : {}),
     ...(MARKET_PARKING ? { middle_parking: "market: parking minimums removed for missing-middle buildings; builders provide required × (1 − parking_share_dropped) spaces" } : {}),
     outcome: "housing units authorized by building permits (Census BPS); scenarios are relative to current law",
     history_years: [input.years[0], lastYear],

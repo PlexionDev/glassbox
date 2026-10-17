@@ -105,3 +105,46 @@ test("variants encode the statute register's verified or corrected facts only (U
   assert.equal(LOT_SIZE_CAP_VARIANTS.id_s1352.split.length, 0); // starter-home subdivisions of 4+ acres only
   assert.equal(splitShareId(3000, "urban"), "lsc_share_ge_6000_urban");
 });
+
+test("split closed form with more homes per lot than Houston (uV = 3, uH = 2): projects per lot = rateH ÷ uH × M2 factor", () => {
+  const p = params({ lsc_homes_per_split_lot: 3, lsc_houston_homes_per_split_lot: 2 });
+  const c = county();
+  const r = run("ks_sb418", [c], p);
+  for (let d = 0; d < D; d++) {
+    const m2 = r.m2FactorDraws[0]![d]!;
+    assert.ok(m2 > 1);
+    let remaining = 100000 * 0.7 * 0.86 * p.get("lsc_binding_share")![d]!;
+    for (let h = 0; h < years.length; h++) {
+      const projects = remaining * c.absorptionDraws![d]! * (p.get("lsc_split_rate_per_1000_houston")![d]! / 1000 / 2) * m2 * ramp(h + 1, p.get("lsc_ramp_years")![d]!);
+      remaining -= projects;
+      const want = projects * (3 - 1) * (1 - 0.15);
+      const got = r.split.countyYearDraws![0]![h]![d]!;
+      assert.ok(Math.abs(got - want) <= 1e-9 * want, `draw ${d} year ${h}: ${got} vs ${want}`);
+    }
+  }
+});
+
+test("each county is its own reference: hazards and a different cost scaler change nothing", () => {
+  const z = new Float64Array(D);
+  const hazard = { costMultiplier: { adu: z, middle: fill(1.3), midrise: z, own: fill(1.2) }, insurancePerHome: { adu: z, middle: fill(900), midrise: z } };
+  const p = params({ lsc_homes_per_split_lot: 3, lsc_houston_homes_per_split_lot: 2 });
+  const a = run("me_ld1829", [county()], p), b = run("me_ld1829", [county({ hazard, costScaler: 1.4 })], p);
+  for (let d = 0; d < D; d++) assert.equal(a.stateTotalDraws[d], b.stateTotalDraws[d]);
+});
+
+test("new-subdivision closed form: baseline 1-unit × share × coverage × (pencil after ÷ before − 1) × ramp × absorption", async () => {
+  const { pencilAfterCostRatio } = await import("../../model/index.ts");
+  const p = params();
+  const c = county();
+  const t = LOT_SIZE_CAP_VARIANTS.ks_sb418;
+  const r = runLotSizeCap({ counties: [c], baselineCountyYear: baseline(1), variant: "ks_sb418", terms: { ...t, split: [], smallHomesOnly: false }, years, draws: D, params: p, treasury10y: 0.043 });
+  for (let d = 0; d < D; d++) {
+    const saving = 0.2 * 0.35 * Math.max(0, 1 - 3000 / p.get("lsc_new_lot_sqft_now")![d]!);
+    const uplift = pencilAfterCostRatio(0.45, 1 / (1 - saving), p.get("yield_dispersion")![d]!) / 0.45 - 1;
+    for (let h = 0; h < years.length; h++) {
+      const want = 1000 * 0.8 * 0.5 * 0.7 * uplift * ramp(h + 1, p.get("lsc_ramp_years")![d]!) * c.absorptionDraws![d]!;
+      const got = r.subdivision.countyYearDraws![0]![h]![d]!;
+      assert.ok(Math.abs(got - want) <= 1e-9 * want, `draw ${d} year ${h}: ${got} vs ${want}`);
+    }
+  }
+});

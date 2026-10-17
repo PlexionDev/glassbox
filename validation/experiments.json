@@ -2255,7 +2255,7 @@
     "plausibility_checks": "non_negative, m2_direction, smaller_cap_not_lower true for every variant in PA and NH",
     "Houston_in_sample": "ks_sb418, Texas as of 2013, Harris x 0.4517, 2014-2018: splits 1,404 (437-3,726) + subdivisions 175 (51-611) vs E-071 1,247 and unattributed excess 3,300-4,600"
    },
-   "note": "Pass on rules (1)-(5) as registered; no deviation in the model path. After registration two output-only CLI edits were made before the cross-check: the place table is read only for states with listed TX SB 15 cities (the 2013 Texas as-of build has none), and per-county channel totals were added to the output; PA and NH reruns after them are identical. Houston cross-check is in-sample (rate calibrated there, a tuning case) and was not gating; no out-of-sample data exists yet. Not a production change (off by default).",
+   "note": "Pass on rules (1)-(5) as registered; no deviation in the model path. After registration two CLI edits that do not change any PA or NH number were made before the cross-check: the place table (an input) is read only for states with listed TX SB 15 cities (the 2013 Texas as-of build has none), and per-county channel totals were added to the output; PA and NH reruns after them are identical. Houston cross-check is in-sample (rate calibrated there, a tuning case) and was not gating; no out-of-sample data exists yet. Not a production change (off by default).",
    "closed": "2026-10-17"
   }
  ]

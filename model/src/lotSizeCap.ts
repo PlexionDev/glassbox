@@ -12,6 +12,10 @@
  *           M5 Houston's rate of small-lot homes per 1,000 eligible lots a year (a TUNING case, D-098), ramped;
  *           M2 more homes per split lot spread the land cost: the county's own split pro forma at this cap's homes per
  *              lot vs at Houston's shifts the share of lots where a split pencils (pencilAfterCostRatio, σ).
+ *              Homes per split lot is one parameter for every cap (the lot bins show about 3 homes per splittable
+ *              lot at all three caps), so this factor carries homes-per-lot uncertainty, not a difference between
+ *              caps; caps differ through M1 (the split threshold) only. Kansas's size condition (homes under
+ *              2,500 sq ft) is not applied to splits: homes on 3,000 sq ft lots are taken as all under it.
  *           Each county is its own reference, so local rent, cost and hazards cancel (no out-of-state reference
  *           county and no 1-unit hazard prototype: both deferred, D-098 amendment); the Houston rate is therefore
  *           NOT adjusted for market strength, which its range must carry.
@@ -20,6 +24,8 @@
  *              new single-family homes that pencil, as the parking benchmark does for a cost cut;
  *           M5 the response ramps in over lsc_ramp_years, × demand absorption.
  *           Homes = baseline 1-unit permits × share built in new subdivisions × coverage × (pencil after ÷ before − 1).
+ *           No binding share here: where a local minimum is already at or below the cap, lsc_lot_shrink_take and
+ *           lsc_new_lot_sqft_now must carry it (a likely upward bias, disclosed).
  * Method: Channel 1 homes are the split scenario's increment (net of the house replaced and of substitution);
  *         channel 2 homes are added 1-unit homes. Their sum is the lever's increment; the split channel's gross homes
  *         net of substitution (what 1-unit permit counts record) are reported for comparisons with permit data.
@@ -88,7 +94,8 @@ export function splitShareId(capSqft: number, cls: "rural" | "suburban" | "urban
   return `lsc_share_ge_${t}_${cls}`;
 }
 
-const roundHomes = (x: number, max: number) => Math.min(max, Math.max(2, Math.round(x)));
+/** Homes on a split lot as the split scenario counts them: rounded, at least 2, at most `max` (4). */
+export const roundHomes = (x: number, max = 4) => Math.min(max, Math.max(2, Math.round(x)));
 
 export function runLotSizeCap(args: {
   counties: CountyContext[];
@@ -166,7 +173,7 @@ export function runLotSizeCap(args: {
       m2[i]![d] = yV > 0 && yH > 0 ? pencilAfterCostRatio(anchor[d]!, yV / yH, sigma[d]!) / anchor[d]! : 0;
       // Houston's rate is homes per lot at Houston's yield: projects per lot = rateH ÷ uH; here each project builds uV.
       rate[d] = rateH[d]! * (uV / uH) * m2[i]![d]!;
-      eligibleTotal[d]! += (c.eligibleLotsDraws?.[d] ?? c.sfDetached) * share[d]! * (c.reformReach?.lots ?? 1);
+      if (c.medianValue > 0 && c.medianGrossRent > 0) eligibleTotal[d]! += (c.eligibleLotsDraws?.[d] ?? c.sfDetached) * share[d]! * (c.reformReach?.lots ?? 1);
     }
     if (!terms.split.length || !(c.medianValue > 0) || !(c.medianGrossRent > 0)) {
       splitCountyYear.push(years.map(() => new Float64Array(D)));

@@ -59,13 +59,14 @@ parameters:
     units: homes per lot
     source: >-
       Parcel lot-size bins of the D-046 truth counties (training split): among lots of at least twice the cap, the
-      mean of floor(area ÷ cap), clamped at 4 homes, is 3.1-3.6 in suburban and rural counties and 2.5-3.3 in urban
+      mean of floor(area ÷ cap), clamped at 4 homes, is about 3.0-3.8 in suburban and rural counties and 2.5-3.3 in urban
       counties, for caps of 3,000, 5,000 and 10,000 sq ft alike (validation/lot_size_cap_bins.json)
     citation: validation/lot_size_cap_bins.json; pipeline/lot_size_cap_bins.py
     rationale: >-
       Single-lot splits rarely go beyond three homes (frontage and access), the Houston case's judgment, so the range
       is Houston's 2-3.49 with its mode moved to 3 where the bins show larger lots relative to the cap. M2: more homes
-      per lot spread the land cost over more homes.
+      per lot spread the land cost over more homes. One value for every cap (the bins differ little by cap), so the
+      M2 split factor carries homes-per-lot uncertainty, not a difference between caps.
     evidence: derived
     last_reviewed: 2026-10-17
 
@@ -342,7 +343,10 @@ parameters:
     units: share
     source: Judgment; buyers and builders do not all move to the minimum (Houston's small lots averaged above its 1,400 sq ft floor)
     citation: judgment
-    rationale: Scales the land saving per home in covered new subdivisions.
+    rationale: >-
+      Scales the land saving per home in covered new subdivisions. The subdivision channel has no separate binding
+      share, so this take (with today's new lot) also carries places whose minimum is already at or below the cap; a
+      likely upward bias.
     evidence: judgment
     last_reviewed: 2026-10-17
   - id: lsc_ks_share_under_2500
