@@ -1708,6 +1708,20 @@
    },
    "note": "Report only; no model change. Partially successful under the registered rule: ranking stable in all cells, variance accounted for in 11 of 12 (PA fees, configuration B, sum S1 1.24 exceeds 1.05; its ST ranking is stable and the sum of ST is 1.12). Main finding: with the baseline future held fixed, parameters explain the parking and fee variance with modest interactions (sum S1 0.80-0.84 in PA); the 91% / 89% the old panel called other is mostly the simulated baseline future, which multiplies every uplift. The parameter ranking agrees with the tornado. Structural choices fixed in production would add variance (fit window more than phi in PA). Precomputed in validation/sensitivity_sobol.json with evidence labels.",
    "closed": "2026-10-16"
+  },
+  {
+   "id": "E-064",
+   "date": "2026-10-16",
+   "stage": "D (Stage D sensitivity)",
+   "title": "Replace the Mercatus citation in adu_substitution_share with Terner Center / HCD figures and recompute the range (Paul)",
+   "hypothesis": "The substitution share's upper bound (0.11) rests on a Mercatus figure (pre-2017 Los Angeles 0.34 ADUs per 1,000 single-family homes a year), a source the project does not use. The Terner Center ADU Update (Dec 2017, hosted by HCD) gives City of Los Angeles ADU construction permits from city planning staff (2015: 90; 2016: 80, to be checked on the page image); over 565,981 one-unit detached homes (ACS 2024 1-year B25024, City of Los Angeles, figure supplied by the coordinator) that is about 0.15 per 1,000, close to HCD's statewide 0.16",
+   "role": "tuning",
+   "change": "assumptions/scenarios.yaml adu_substitution_share: drop the Mercatus citation; cite Terner/HCD and the computed rate; recompute the range with the rationale's own formula, share = pre-reform rate / mature rate 3.2, over the pre-reform rates the entry cites (the existing 0.12 lower rate, HCD 0.16, Los Angeles about 0.15): about 0.04 to 0.05 (max 0.11 -> about 0.05); value 0.05 (HCD) unchanged. Only figures confirmed on the page are used; an unconfirmed one widens the range instead",
+   "decisions": "D-086",
+   "expected": "ADU increments rise slightly (a smaller share netted out; mean share 0.075 -> 0.045, so increments about +3%); ADU gross permits unchanged (gross is before substitution); nothing outside the ADU scenario and its other-types variant changes (per-parameter random streams); Sobol inputs for parking and fees do not include this parameter",
+   "rule": "Adopt if the recomputed range follows the stated formula from the cited primary or independent numbers and only ADU results move; run golden in both modes, explain every change, accept under E-064. Note that the denominator vintage (ACS 2024 rather than 2015-2016) is a small approximation",
+   "registered": "2026-10-16",
+   "decision": "pending"
   }
  ]
 }
