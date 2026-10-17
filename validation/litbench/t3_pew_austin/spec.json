@@ -1,0 +1,94 @@
+{
+ "test_id": "t3_pew_austin",
+ "decision": "D-112",
+ "protocol": "docs/LITERATURE-BENCHMARKS.md Part 2",
+ "label": "literature benchmark; designers knew the published conclusion",
+ "sealed_file": "/Users/paulmartinez/Projects/permit-private/litbench-sealed/t3_pew_austin.json (outside the repository; not readable by the model agent)",
+ "sealed_sha256": "3facc8fff569f786e77a8af7e81b5c1710369269f08aba6a91ff50ad40706d19",
+ "unseal_rule": "Unseal only after the model agent's forecast for this test is committed, pushed to origin and externally timestamped (tag + OpenTimestamps, as for retrocasts); the unsealing commit must cite that forecast commit and check this sealed_sha256 against the sealed file (D-112).",
+ "tuning_case": true,
+ "tuning_note": "Austin is a Stage C tuning case (D-100); label every result 'tuning'.",
+ "status": "spec ready; model agent forecast pending",
+ "citation": {
+  "text": "Clifford, L., Rodnyansky, S. and Su, D. (2026). Austin's Surge of New Housing Construction Drove Down Rents. The Pew Charitable Trusts, article, 2026-03-18.",
+  "url": "https://www.pew.org/en/research-and-analysis/articles/2026/03/18/austins-surge-of-new-housing-construction-drove-down-rents",
+  "copy_read": "Internet Archive capture (pew.org returned 403 to direct fetch)",
+  "copy_sha256": "16d51aed75737976cf2eaa15b61737cb00f8705584e7425ac93a916f9c598045",
+  "type": "descriptive analysis, not a causal design"
+ },
+ "place": "City of Austin, Texas (primary county Travis, 48453; D-100 form)",
+ "reform": {
+  "scored_reform": {
+   "name": "Accessory dwelling unit amendments to City Code chapters 25-2 and 25-6",
+   "number": "Ordinance No. 20151119-080",
+   "passed": "2015-11-19",
+   "effective": "2015-11-30",
+   "verified_from": "signed ordinance PDF, City of Austin EDIMS document 243658 (Part 9 gives the effective date); council agenda 2015-11-19 item 80 (third reading)",
+   "content_in_own_words": "Eased the two-family / secondary-unit rules: minimum lot size tied to a standard lot instead of 7,000 sq ft, smaller separation from the main house, driveway requirement removed, parking relaxed; short-term-rental limits added."
+  },
+  "other_reforms_in_window_named_by_pew": [
+   {
+    "name": "Downtown Density Bonus Program",
+    "year": "2014 (heights capped 2025)"
+   },
+   {
+    "name": "University Neighborhood Overlay updates",
+    "year": "2014, 2019"
+   },
+   {
+    "name": "Affordability Unlocked",
+    "year": "2019 (year from general knowledge; not dated in the article)"
+   },
+   {
+    "name": "Citywide parking-minimum repeal",
+    "year": "2023 (council vote 2023-11-02)"
+   },
+   {
+    "name": "HOME Phase 1",
+    "number": "Ordinance No. 20231207-001",
+    "date": "passed 2023-12-07 (D-100)"
+   },
+   {
+    "name": "HOME Phase 2",
+    "number": "Ordinance No. 20240516-006",
+    "date": "passed 2024-05-16 (D-100)"
+   },
+   {
+    "name": "Equitable TOD density bonus",
+    "year": "2024"
+   },
+   {
+    "name": "Affordable housing bonds",
+    "year": "including a 2022 bond"
+   }
+  ]
+ },
+ "outcome_measure": {
+  "primary": "ADU building permits issued, City of Austin, 2015-2024 (count) and the ratio of the 2015-2024 annual rate to the 2010-2014 annual rate (Pew's data source: City of Austin open data, 'Accessory Dwelling Unit Building Permits Issued', dataset qsf3-fhnv)",
+  "secondary_reported": "housing units added to Austin's stock 2015-2024 (Pew's source not named in the article)",
+  "later": "rents, after W6"
+ },
+ "study_window": "2015-2024 (with 2010-2014 as the ADU comparison period)",
+ "geography": "City of Austin (Pew: city; some figures metro)",
+ "method_mismatches": [
+  "Pew's ADU count is all ADU permits, including lots where ADUs were already allowed before 2015; Glassbox's ADU benchmark models a by-right ADU reform as an increment over a no-ADU-reform baseline.",
+  "Pew's window includes 2015 months before the ordinance and the 2023-2024 HOME phases, which also eased ADUs; an as-of-2015 forecast cannot include later reforms.",
+  "Glassbox's ADU benchmark is a county model calibrated on California (partly on post-2017 data); the city share of Travis County must be set by the model agent from pre-cutoff data.",
+  "Descriptive, not causal: Pew bundles reforms and demand shifts."
+ ],
+ "glassbox_quantity": {
+  "scenario": "ADU benchmark for Travis County, as of 2015-11-18 (the day before passage; BPS to 2014, ACS 2009-2013 or as available), forecast years 2015-2024",
+  "primary": "Gross ADUs permitted in the City of Austin, 2015-2024 total: the Travis County ADU benchmark (gross, before substitution) times the city's share of the county's eligible single-family lots (share and source documented, pre-cutoff); median and 80% range",
+  "ratio_measure_secondary": "(primary / 10) / (City of Austin ADU permits 2010-2014 / 5). The 2010-2014 count is pre-cutoff data the model agent may compute from dataset qsf3-fhnv, filtering rows to issue dates on or before 2014-12-31 at load and recording the filter; it must not read later rows.",
+  "units": "ADU permits (count) and a dimensionless rate ratio"
+ },
+ "scoring": {
+  "comparator_primary": "the sealed 2015-2024 ADU permit count",
+  "comparator_secondary": "the sealed rate ratio to 2010-2014 (approximate as published)",
+  "direction": "not applicable to the count (a level, not an effect); for the rate ratio: on the same side of 1 as the published ratio?",
+  "inside_ci": "Pew reports no interval: instead, is the sealed count inside Glassbox's 80% range?",
+  "ratio": "Glassbox median count / sealed count",
+  "reported_with": "Glassbox 80% range beside the paper's interval; no re-tuning on the result until every benchmark is scored (LITERATURE-BENCHMARKS Part 2.6)"
+ },
+ "exposure": "Not blind: docs/LITERATURE-BENCHMARKS.md S5 quotes the Pew figures this test scores against; the article's title and URL (citation) state its headline conclusion; the scored count can be computed from the public dataset qsf3-fhnv, so only the filter-at-load rule keeps the model agent from post-2014 rows; Austin is already a tuning case (D-100). The model agent must not read S5 or the article before committing; the result is reported as tuning and exposed."
+}

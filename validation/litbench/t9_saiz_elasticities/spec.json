@@ -1,0 +1,1256 @@
+{
+ "test_id": "t9_saiz_elasticities",
+ "decision": "D-112",
+ "protocol": "docs/LITERATURE-BENCHMARKS.md Part 2",
+ "label": "literature benchmark; designers knew the published conclusion",
+ "sealed_file": "/Users/paulmartinez/Projects/permit-private/litbench-sealed/t9_saiz_elasticities.json (outside the repository; not readable by the model agent)",
+ "sealed_sha256": "b8f05d4ddd65f30cb771695e4bf862fed5c31152064451ac6af0278e92de5901",
+ "unseal_rule": "Unseal only after the model agent's forecast for this test is committed, pushed to origin and externally timestamped (tag + OpenTimestamps, as for retrocasts); the unsealing commit must cite that forecast commit and check this sealed_sha256 against the sealed file (D-112).",
+ "tuning_case": false,
+ "status": "spec ready; model agent computation pending",
+ "citation": {
+  "text": "Saiz, A. (2010). The Geographic Determinants of Housing Supply. Quarterly Journal of Economics 125(3): 1253-1296.",
+  "doi": "10.1162/qjec.2010.125.3.1253",
+  "copy_sha256": "1cea33ee6916e73bb82788d71486806a2c0e7030ff0ac500c5ac153b121493d2"
+ },
+ "place": "93 US metropolitan areas (Saiz's 95 metros with 2000 population above 500,000, less 2 that contain sealed-case counties)",
+ "reform": "none (consistency test, not a reform)",
+ "outcome_measure": "Saiz's per-metro housing supply elasticity (Table VI) - sealed. Compared by rank only.",
+ "study_window": "1970-2000 (Saiz); Glassbox side: today's production model, five-year horizon",
+ "geography": {
+  "definition": "1999 OMB metropolitan definitions as used by Saiz (MSA/PMSA; NECMA in New England), matched to counties from the Census Bureau's 1999 delineation files 99mfips.txt and 99nfips.txt (public domain)",
+  "metros_listed_in": "alphabetical order (not Saiz's table order, which is sorted by the sealed value)",
+  "excluded": [
+   {
+    "metro": "Raleigh–Durham–Chapel Hill, NC",
+    "reason": "contains Wake (37183) and Durham (37063): sealed Raleigh case"
+   },
+   {
+    "metro": "Grand Rapids–Muskegon–Holland, MI",
+    "reason": "contains Kent (26081): sealed Grand Rapids case"
+   }
+  ],
+  "fips_notes": [
+   "Connecticut: Census BPS and the repository's county tables now use the 2022 planning regions (FIPS 09110-09190), not the 1999 counties 09001-09015; the model agent maps Hartford NECMA (09003, 09007, 09013) and New Haven-Bridgeport-Stamford-Danbury-Waterbury NECMA (09001, 09009) to planning regions with the Census county-to-planning-region crosswalk and records the overlap.",
+   "All other 1999 county codes listed are present in data/processed/permits_county_annual.parquet (checked by code only)."
+  ]
+ },
+ "metros": [
+  {
+   "metro": "Akron, OH",
+   "area_1999": "Akron, OH PMSA",
+   "area_type_1999": "PMSA",
+   "area_code_1999": "0080",
+   "county_fips_1999": [
+    "39133",
+    "39153"
+   ]
+  },
+  {
+   "metro": "Albany–Schenectady–Troy, NY",
+   "area_1999": "Albany-Schenectady-Troy, NY MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "0160",
+   "county_fips_1999": [
+    "36001",
+    "36057",
+    "36083",
+    "36091",
+    "36093",
+    "36095"
+   ]
+  },
+  {
+   "metro": "Albuquerque, NM",
+   "area_1999": "Albuquerque, NM MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "0200",
+   "county_fips_1999": [
+    "35001",
+    "35043",
+    "35061"
+   ]
+  },
+  {
+   "metro": "Allentown–Bethlehem–Easton, PA",
+   "area_1999": "Allentown-Bethlehem-Easton, PA MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "0240",
+   "county_fips_1999": [
+    "42025",
+    "42077",
+    "42095"
+   ]
+  },
+  {
+   "metro": "Ann Arbor, MI",
+   "area_1999": "Ann Arbor, MI PMSA",
+   "area_type_1999": "PMSA",
+   "area_code_1999": "0440",
+   "county_fips_1999": [
+    "26091",
+    "26093",
+    "26161"
+   ]
+  },
+  {
+   "metro": "Atlanta, GA",
+   "area_1999": "Atlanta, GA MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "0520",
+   "county_fips_1999": [
+    "13013",
+    "13015",
+    "13045",
+    "13057",
+    "13063",
+    "13067",
+    "13077",
+    "13089",
+    "13097",
+    "13113",
+    "13117",
+    "13121",
+    "13135",
+    "13151",
+    "13217",
+    "13223",
+    "13227",
+    "13247",
+    "13255",
+    "13297"
+   ]
+  },
+  {
+   "metro": "Austin–San Marcos, TX",
+   "area_1999": "Austin-San Marcos, TX MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "0640",
+   "county_fips_1999": [
+    "48021",
+    "48055",
+    "48209",
+    "48453",
+    "48491"
+   ]
+  },
+  {
+   "metro": "Bakersfield, CA",
+   "area_1999": "Bakersfield, CA MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "0680",
+   "county_fips_1999": [
+    "06029"
+   ]
+  },
+  {
+   "metro": "Baltimore, MD",
+   "area_1999": "Baltimore, MD PMSA",
+   "area_type_1999": "PMSA",
+   "area_code_1999": "0720",
+   "county_fips_1999": [
+    "24003",
+    "24005",
+    "24013",
+    "24025",
+    "24027",
+    "24035",
+    "24510"
+   ]
+  },
+  {
+   "metro": "Baton Rouge, LA",
+   "area_1999": "Baton Rouge, LA MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "0760",
+   "county_fips_1999": [
+    "22005",
+    "22033",
+    "22063",
+    "22121"
+   ]
+  },
+  {
+   "metro": "Birmingham, AL",
+   "area_1999": "Birmingham, AL MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "1000",
+   "county_fips_1999": [
+    "01009",
+    "01073",
+    "01115",
+    "01117"
+   ]
+  },
+  {
+   "metro": "Boston–Worcester–Lawrence–Lowell–Brockton, MA–NH",
+   "area_1999": "Boston-Worcester-Lawrence-Lowell-Brockton, MA-NH NECMA",
+   "area_type_1999": "NECMA",
+   "area_code_1999": "1123",
+   "county_fips_1999": [
+    "25005",
+    "25009",
+    "25017",
+    "25021",
+    "25023",
+    "25025",
+    "25027",
+    "33011",
+    "33015",
+    "33017"
+   ]
+  },
+  {
+   "metro": "Buffalo–Niagara Falls, NY",
+   "area_1999": "Buffalo-Niagara Falls, NY MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "1280",
+   "county_fips_1999": [
+    "36029",
+    "36063"
+   ]
+  },
+  {
+   "metro": "Charleston–North Charleston, SC",
+   "area_1999": "Charleston-North Charleston, SC MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "1440",
+   "county_fips_1999": [
+    "45015",
+    "45019",
+    "45035"
+   ]
+  },
+  {
+   "metro": "Charlotte–Gastonia–Rock Hill, NC–SC",
+   "area_1999": "Charlotte-Gastonia-Rock Hill, NC-SC MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "1520",
+   "county_fips_1999": [
+    "37025",
+    "37071",
+    "37109",
+    "37119",
+    "37159",
+    "37179",
+    "45091"
+   ]
+  },
+  {
+   "metro": "Chicago, IL",
+   "area_1999": "Chicago, IL PMSA",
+   "area_type_1999": "PMSA",
+   "area_code_1999": "1600",
+   "county_fips_1999": [
+    "17031",
+    "17037",
+    "17043",
+    "17063",
+    "17089",
+    "17093",
+    "17097",
+    "17111",
+    "17197"
+   ]
+  },
+  {
+   "metro": "Cincinnati, OH–KY–IN",
+   "area_1999": "Cincinnati, OH-KY-IN PMSA",
+   "area_type_1999": "PMSA",
+   "area_code_1999": "1640",
+   "county_fips_1999": [
+    "18029",
+    "18115",
+    "21015",
+    "21037",
+    "21077",
+    "21081",
+    "21117",
+    "21191",
+    "39015",
+    "39025",
+    "39061",
+    "39165"
+   ]
+  },
+  {
+   "metro": "Cleveland–Lorain–Elyria, OH",
+   "area_1999": "Cleveland-Lorain-Elyria, OH PMSA",
+   "area_type_1999": "PMSA",
+   "area_code_1999": "1680",
+   "county_fips_1999": [
+    "39007",
+    "39035",
+    "39055",
+    "39085",
+    "39093",
+    "39103"
+   ]
+  },
+  {
+   "metro": "Colorado Springs, CO",
+   "area_1999": "Colorado Springs, CO MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "1720",
+   "county_fips_1999": [
+    "08041"
+   ]
+  },
+  {
+   "metro": "Columbia, SC",
+   "area_1999": "Columbia, SC MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "1760",
+   "county_fips_1999": [
+    "45063",
+    "45079"
+   ]
+  },
+  {
+   "metro": "Columbus, OH",
+   "area_1999": "Columbus, OH MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "1840",
+   "county_fips_1999": [
+    "39041",
+    "39045",
+    "39049",
+    "39089",
+    "39097",
+    "39129"
+   ]
+  },
+  {
+   "metro": "Dallas, TX",
+   "area_1999": "Dallas, TX PMSA",
+   "area_type_1999": "PMSA",
+   "area_code_1999": "1920",
+   "county_fips_1999": [
+    "48085",
+    "48113",
+    "48121",
+    "48139",
+    "48213",
+    "48231",
+    "48257",
+    "48397"
+   ]
+  },
+  {
+   "metro": "Dayton–Springfield, OH",
+   "area_1999": "Dayton-Springfield, OH MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "2000",
+   "county_fips_1999": [
+    "39023",
+    "39057",
+    "39109",
+    "39113"
+   ]
+  },
+  {
+   "metro": "Denver, CO",
+   "area_1999": "Denver, CO PMSA",
+   "area_type_1999": "PMSA",
+   "area_code_1999": "2080",
+   "county_fips_1999": [
+    "08001",
+    "08005",
+    "08031",
+    "08035",
+    "08059"
+   ]
+  },
+  {
+   "metro": "Detroit, MI",
+   "area_1999": "Detroit, MI PMSA",
+   "area_type_1999": "PMSA",
+   "area_code_1999": "2160",
+   "county_fips_1999": [
+    "26087",
+    "26099",
+    "26115",
+    "26125",
+    "26147",
+    "26163"
+   ]
+  },
+  {
+   "metro": "El Paso, TX",
+   "area_1999": "El Paso, TX MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "2320",
+   "county_fips_1999": [
+    "48141"
+   ]
+  },
+  {
+   "metro": "Fort Lauderdale, FL",
+   "area_1999": "Fort Lauderdale, FL PMSA",
+   "area_type_1999": "PMSA",
+   "area_code_1999": "2680",
+   "county_fips_1999": [
+    "12011"
+   ]
+  },
+  {
+   "metro": "Fort Wayne, IN",
+   "area_1999": "Fort Wayne, IN MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "2760",
+   "county_fips_1999": [
+    "18001",
+    "18003",
+    "18033",
+    "18069",
+    "18179",
+    "18183"
+   ]
+  },
+  {
+   "metro": "Fort Worth–Arlington, TX",
+   "area_1999": "Fort Worth-Arlington, TX PMSA",
+   "area_type_1999": "PMSA",
+   "area_code_1999": "2800",
+   "county_fips_1999": [
+    "48221",
+    "48251",
+    "48367",
+    "48439"
+   ]
+  },
+  {
+   "metro": "Fresno, CA",
+   "area_1999": "Fresno, CA MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "2840",
+   "county_fips_1999": [
+    "06019",
+    "06039"
+   ]
+  },
+  {
+   "metro": "Gary, IN",
+   "area_1999": "Gary, IN PMSA",
+   "area_type_1999": "PMSA",
+   "area_code_1999": "2960",
+   "county_fips_1999": [
+    "18089",
+    "18127"
+   ]
+  },
+  {
+   "metro": "Greensboro–Winston–Salem–High Point, NC",
+   "area_1999": "Greensboro--Winston-Salem--High Point, NC MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "3120",
+   "county_fips_1999": [
+    "37001",
+    "37057",
+    "37059",
+    "37067",
+    "37081",
+    "37151",
+    "37169",
+    "37197"
+   ]
+  },
+  {
+   "metro": "Greenville–Spartanburg–Anderson, SC",
+   "area_1999": "Greenville-Spartanburg-Anderson, SC MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "3160",
+   "county_fips_1999": [
+    "45007",
+    "45021",
+    "45045",
+    "45077",
+    "45083"
+   ]
+  },
+  {
+   "metro": "Harrisburg–Lebanon–Carlisle, PA",
+   "area_1999": "Harrisburg-Lebanon-Carlisle, PA MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "3240",
+   "county_fips_1999": [
+    "42041",
+    "42043",
+    "42075",
+    "42099"
+   ]
+  },
+  {
+   "metro": "Hartford, CT",
+   "area_1999": "Hartford, CT NECMA",
+   "area_type_1999": "NECMA",
+   "area_code_1999": "3283",
+   "county_fips_1999": [
+    "09003",
+    "09007",
+    "09013"
+   ]
+  },
+  {
+   "metro": "Houston, TX",
+   "area_1999": "Houston, TX PMSA",
+   "area_type_1999": "PMSA",
+   "area_code_1999": "3360",
+   "county_fips_1999": [
+    "48071",
+    "48157",
+    "48201",
+    "48291",
+    "48339",
+    "48473"
+   ]
+  },
+  {
+   "metro": "Indianapolis, IN",
+   "area_1999": "Indianapolis, IN MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "3480",
+   "county_fips_1999": [
+    "18011",
+    "18057",
+    "18059",
+    "18063",
+    "18081",
+    "18095",
+    "18097",
+    "18109",
+    "18145"
+   ]
+  },
+  {
+   "metro": "Jacksonville, FL",
+   "area_1999": "Jacksonville, FL MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "3600",
+   "county_fips_1999": [
+    "12019",
+    "12031",
+    "12089",
+    "12109"
+   ]
+  },
+  {
+   "metro": "Jersey City, NJ",
+   "area_1999": "Jersey City, NJ PMSA",
+   "area_type_1999": "PMSA",
+   "area_code_1999": "3640",
+   "county_fips_1999": [
+    "34017"
+   ]
+  },
+  {
+   "metro": "Kansas City, MO–KS",
+   "area_1999": "Kansas City, MO-KS MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "3760",
+   "county_fips_1999": [
+    "20091",
+    "20103",
+    "20121",
+    "20209",
+    "29037",
+    "29047",
+    "29049",
+    "29095",
+    "29107",
+    "29165",
+    "29177"
+   ]
+  },
+  {
+   "metro": "Knoxville, TN",
+   "area_1999": "Knoxville, TN MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "3840",
+   "county_fips_1999": [
+    "47001",
+    "47009",
+    "47093",
+    "47105",
+    "47155",
+    "47173"
+   ]
+  },
+  {
+   "metro": "Las Vegas, NV–AZ",
+   "area_1999": "Las Vegas, NV-AZ MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "4120",
+   "county_fips_1999": [
+    "04015",
+    "32003",
+    "32023"
+   ]
+  },
+  {
+   "metro": "Little Rock–North Little Rock, AR",
+   "area_1999": "Little Rock-North Little Rock, AR MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "4400",
+   "county_fips_1999": [
+    "05045",
+    "05085",
+    "05119",
+    "05125"
+   ]
+  },
+  {
+   "metro": "Los Angeles–Long Beach, CA",
+   "area_1999": "Los Angeles-Long Beach, CA PMSA",
+   "area_type_1999": "PMSA",
+   "area_code_1999": "4480",
+   "county_fips_1999": [
+    "06037"
+   ]
+  },
+  {
+   "metro": "Louisville, KY–IN",
+   "area_1999": "Louisville, KY-IN MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "4520",
+   "county_fips_1999": [
+    "18019",
+    "18043",
+    "18061",
+    "18143",
+    "21029",
+    "21111",
+    "21185"
+   ]
+  },
+  {
+   "metro": "McAllen–Edinburg–Mission, TX",
+   "area_1999": "McAllen-Edinburg-Mission, TX MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "4880",
+   "county_fips_1999": [
+    "48215"
+   ]
+  },
+  {
+   "metro": "Memphis, TN–AR–MS",
+   "area_1999": "Memphis, TN-AR-MS MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "4920",
+   "county_fips_1999": [
+    "05035",
+    "28033",
+    "47047",
+    "47157",
+    "47167"
+   ]
+  },
+  {
+   "metro": "Miami, FL",
+   "area_1999": "Miami, FL PMSA",
+   "area_type_1999": "PMSA",
+   "area_code_1999": "5000",
+   "county_fips_1999": [
+    "12086"
+   ]
+  },
+  {
+   "metro": "Milwaukee–Waukesha, WI",
+   "area_1999": "Milwaukee-Waukesha, WI PMSA",
+   "area_type_1999": "PMSA",
+   "area_code_1999": "5080",
+   "county_fips_1999": [
+    "55079",
+    "55089",
+    "55131",
+    "55133"
+   ]
+  },
+  {
+   "metro": "Minneapolis–St. Paul, MN–WI",
+   "area_1999": "Minneapolis-St. Paul, MN-WI MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "5120",
+   "county_fips_1999": [
+    "27003",
+    "27019",
+    "27025",
+    "27037",
+    "27053",
+    "27059",
+    "27123",
+    "27139",
+    "27141",
+    "27163",
+    "27171",
+    "55093",
+    "55109"
+   ]
+  },
+  {
+   "metro": "Mobile, AL",
+   "area_1999": "Mobile, AL MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "5160",
+   "county_fips_1999": [
+    "01003",
+    "01097"
+   ]
+  },
+  {
+   "metro": "Nashville, TN",
+   "area_1999": "Nashville, TN MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "5360",
+   "county_fips_1999": [
+    "47021",
+    "47037",
+    "47043",
+    "47147",
+    "47149",
+    "47165",
+    "47187",
+    "47189"
+   ]
+  },
+  {
+   "metro": "New Haven–Bridgeport–Stamford–Danbury–Waterbury, CT",
+   "area_1999": "New Haven-Bridgeport-Stamford-Waterbury-Danbury, CT NECMA",
+   "area_type_1999": "NECMA",
+   "area_code_1999": "5483",
+   "county_fips_1999": [
+    "09001",
+    "09009"
+   ]
+  },
+  {
+   "metro": "New Orleans, LA",
+   "area_1999": "New Orleans, LA MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "5560",
+   "county_fips_1999": [
+    "22051",
+    "22071",
+    "22075",
+    "22087",
+    "22089",
+    "22093",
+    "22095",
+    "22103"
+   ]
+  },
+  {
+   "metro": "New York, NY",
+   "area_1999": "New York, NY PMSA",
+   "area_type_1999": "PMSA",
+   "area_code_1999": "5600",
+   "county_fips_1999": [
+    "36005",
+    "36047",
+    "36061",
+    "36079",
+    "36081",
+    "36085",
+    "36087",
+    "36119"
+   ]
+  },
+  {
+   "metro": "Newark, NJ",
+   "area_1999": "Newark, NJ PMSA",
+   "area_type_1999": "PMSA",
+   "area_code_1999": "5640",
+   "county_fips_1999": [
+    "34013",
+    "34027",
+    "34037",
+    "34039",
+    "34041"
+   ]
+  },
+  {
+   "metro": "Norfolk–Virginia Beach–Newport News, VA–NC",
+   "area_1999": "Norfolk-Virginia Beach-Newport News, VA-NC MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "5720",
+   "county_fips_1999": [
+    "37053",
+    "51073",
+    "51093",
+    "51095",
+    "51115",
+    "51199",
+    "51550",
+    "51650",
+    "51700",
+    "51710",
+    "51735",
+    "51740",
+    "51800",
+    "51810",
+    "51830"
+   ]
+  },
+  {
+   "metro": "Oakland, CA",
+   "area_1999": "Oakland, CA PMSA",
+   "area_type_1999": "PMSA",
+   "area_code_1999": "5775",
+   "county_fips_1999": [
+    "06001",
+    "06013"
+   ]
+  },
+  {
+   "metro": "Oklahoma City, OK",
+   "area_1999": "Oklahoma City, OK MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "5880",
+   "county_fips_1999": [
+    "40017",
+    "40027",
+    "40083",
+    "40087",
+    "40109",
+    "40125"
+   ]
+  },
+  {
+   "metro": "Omaha, NE–IA",
+   "area_1999": "Omaha, NE-IA MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "5920",
+   "county_fips_1999": [
+    "19155",
+    "31025",
+    "31055",
+    "31153",
+    "31177"
+   ]
+  },
+  {
+   "metro": "Orlando, FL",
+   "area_1999": "Orlando, FL MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "5960",
+   "county_fips_1999": [
+    "12069",
+    "12095",
+    "12097",
+    "12117"
+   ]
+  },
+  {
+   "metro": "Philadelphia, PA–NJ",
+   "area_1999": "Philadelphia, PA-NJ PMSA",
+   "area_type_1999": "PMSA",
+   "area_code_1999": "6160",
+   "county_fips_1999": [
+    "34005",
+    "34007",
+    "34015",
+    "34033",
+    "42017",
+    "42029",
+    "42045",
+    "42091",
+    "42101"
+   ]
+  },
+  {
+   "metro": "Phoenix–Mesa, AZ",
+   "area_1999": "Phoenix-Mesa, AZ MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "6200",
+   "county_fips_1999": [
+    "04013",
+    "04021"
+   ]
+  },
+  {
+   "metro": "Pittsburgh, PA",
+   "area_1999": "Pittsburgh, PA MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "6280",
+   "county_fips_1999": [
+    "42003",
+    "42007",
+    "42019",
+    "42051",
+    "42125",
+    "42129"
+   ]
+  },
+  {
+   "metro": "Portland–Vancouver, OR–WA",
+   "area_1999": "Portland-Vancouver, OR-WA PMSA",
+   "area_type_1999": "PMSA",
+   "area_code_1999": "6440",
+   "county_fips_1999": [
+    "41005",
+    "41009",
+    "41051",
+    "41067",
+    "41071",
+    "53011"
+   ]
+  },
+  {
+   "metro": "Providence–Warwick–Pawtucket, RI",
+   "area_1999": "Providence-Warwick-Pawtucket, RI NECMA",
+   "area_type_1999": "NECMA",
+   "area_code_1999": "6483",
+   "county_fips_1999": [
+    "44001",
+    "44003",
+    "44007",
+    "44009"
+   ]
+  },
+  {
+   "metro": "Richmond–Petersburg, VA",
+   "area_1999": "Richmond-Petersburg, VA MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "6760",
+   "county_fips_1999": [
+    "51036",
+    "51041",
+    "51053",
+    "51075",
+    "51085",
+    "51087",
+    "51127",
+    "51145",
+    "51149",
+    "51570",
+    "51670",
+    "51730",
+    "51760"
+   ]
+  },
+  {
+   "metro": "Riverside–San Bernardino, CA",
+   "area_1999": "Riverside-San Bernardino, CA PMSA",
+   "area_type_1999": "PMSA",
+   "area_code_1999": "6780",
+   "county_fips_1999": [
+    "06065",
+    "06071"
+   ]
+  },
+  {
+   "metro": "Rochester, NY",
+   "area_1999": "Rochester, NY MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "6840",
+   "county_fips_1999": [
+    "36037",
+    "36051",
+    "36055",
+    "36069",
+    "36073",
+    "36117"
+   ]
+  },
+  {
+   "metro": "Salt Lake City–Ogden, UT",
+   "area_1999": "Salt Lake City-Ogden, UT MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "7160",
+   "county_fips_1999": [
+    "49011",
+    "49035",
+    "49057"
+   ]
+  },
+  {
+   "metro": "San Antonio, TX",
+   "area_1999": "San Antonio, TX MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "7240",
+   "county_fips_1999": [
+    "48029",
+    "48091",
+    "48187",
+    "48493"
+   ]
+  },
+  {
+   "metro": "San Diego, CA",
+   "area_1999": "San Diego, CA MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "7320",
+   "county_fips_1999": [
+    "06073"
+   ]
+  },
+  {
+   "metro": "San Francisco, CA",
+   "area_1999": "San Francisco, CA PMSA",
+   "area_type_1999": "PMSA",
+   "area_code_1999": "7360",
+   "county_fips_1999": [
+    "06041",
+    "06075",
+    "06081"
+   ]
+  },
+  {
+   "metro": "San Jose, CA",
+   "area_1999": "San Jose, CA PMSA",
+   "area_type_1999": "PMSA",
+   "area_code_1999": "7400",
+   "county_fips_1999": [
+    "06085"
+   ]
+  },
+  {
+   "metro": "Sarasota–Bradenton, FL",
+   "area_1999": "Sarasota-Bradenton, FL MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "7510",
+   "county_fips_1999": [
+    "12081",
+    "12115"
+   ]
+  },
+  {
+   "metro": "Scranton–Wilkes-Barre–Hazleton, PA",
+   "area_1999": "Scranton--Wilkes-Barre--Hazleton, PA MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "7560",
+   "county_fips_1999": [
+    "42037",
+    "42069",
+    "42079",
+    "42131"
+   ]
+  },
+  {
+   "metro": "Seattle–Bellevue–Everett, WA",
+   "area_1999": "Seattle-Bellevue-Everett, WA PMSA",
+   "area_type_1999": "PMSA",
+   "area_code_1999": "7600",
+   "county_fips_1999": [
+    "53029",
+    "53033",
+    "53061"
+   ]
+  },
+  {
+   "metro": "Springfield, MA",
+   "area_1999": "Springfield, MA NECMA",
+   "area_type_1999": "NECMA",
+   "area_code_1999": "8003",
+   "county_fips_1999": [
+    "25013",
+    "25015"
+   ]
+  },
+  {
+   "metro": "St. Louis, MO–IL",
+   "area_1999": "St. Louis, MO-IL MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "7040",
+   "county_fips_1999": [
+    "17027",
+    "17083",
+    "17119",
+    "17133",
+    "17163",
+    "29055",
+    "29071",
+    "29099",
+    "29113",
+    "29183",
+    "29189",
+    "29219",
+    "29510"
+   ]
+  },
+  {
+   "metro": "Stockton–Lodi, CA",
+   "area_1999": "Stockton-Lodi, CA MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "8120",
+   "county_fips_1999": [
+    "06077"
+   ]
+  },
+  {
+   "metro": "Syracuse, NY",
+   "area_1999": "Syracuse, NY MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "8160",
+   "county_fips_1999": [
+    "36011",
+    "36053",
+    "36067",
+    "36075"
+   ]
+  },
+  {
+   "metro": "Tacoma, WA",
+   "area_1999": "Tacoma, WA PMSA",
+   "area_type_1999": "PMSA",
+   "area_code_1999": "8200",
+   "county_fips_1999": [
+    "53053"
+   ]
+  },
+  {
+   "metro": "Tampa–St. Petersburg–Clearwater, FL",
+   "area_1999": "Tampa-St. Petersburg-Clearwater, FL MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "8280",
+   "county_fips_1999": [
+    "12053",
+    "12057",
+    "12101",
+    "12103"
+   ]
+  },
+  {
+   "metro": "Toledo, OH",
+   "area_1999": "Toledo, OH MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "8400",
+   "county_fips_1999": [
+    "39051",
+    "39095",
+    "39173"
+   ]
+  },
+  {
+   "metro": "Tucson, AZ",
+   "area_1999": "Tucson, AZ MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "8520",
+   "county_fips_1999": [
+    "04019"
+   ]
+  },
+  {
+   "metro": "Tulsa, OK",
+   "area_1999": "Tulsa, OK MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "8560",
+   "county_fips_1999": [
+    "40037",
+    "40113",
+    "40131",
+    "40143",
+    "40145"
+   ]
+  },
+  {
+   "metro": "Vallejo–Fairfield–Napa, CA",
+   "area_1999": "Vallejo-Fairfield-Napa, CA PMSA",
+   "area_type_1999": "PMSA",
+   "area_code_1999": "8720",
+   "county_fips_1999": [
+    "06055",
+    "06095"
+   ]
+  },
+  {
+   "metro": "Ventura, CA",
+   "area_1999": "Ventura, CA PMSA",
+   "area_type_1999": "PMSA",
+   "area_code_1999": "8735",
+   "county_fips_1999": [
+    "06111"
+   ]
+  },
+  {
+   "metro": "Washington, DC–MD–VA–WV",
+   "area_1999": "Washington, DC-MD-VA-WV PMSA",
+   "area_type_1999": "PMSA",
+   "area_code_1999": "8840",
+   "county_fips_1999": [
+    "11001",
+    "24009",
+    "24017",
+    "24021",
+    "24031",
+    "24033",
+    "51013",
+    "51043",
+    "51047",
+    "51059",
+    "51061",
+    "51099",
+    "51107",
+    "51153",
+    "51177",
+    "51179",
+    "51187",
+    "51510",
+    "51600",
+    "51610",
+    "51630",
+    "51683",
+    "51685",
+    "54003",
+    "54037"
+   ]
+  },
+  {
+   "metro": "West Palm Beach–Boca Raton, FL",
+   "area_1999": "West Palm Beach-Boca Raton, FL MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "8960",
+   "county_fips_1999": [
+    "12099"
+   ]
+  },
+  {
+   "metro": "Wichita, KS",
+   "area_1999": "Wichita, KS MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "9040",
+   "county_fips_1999": [
+    "20015",
+    "20079",
+    "20173"
+   ]
+  },
+  {
+   "metro": "Wilmington–Newark, DE–MD",
+   "area_1999": "Wilmington-Newark, DE-MD PMSA",
+   "area_type_1999": "PMSA",
+   "area_code_1999": "9160",
+   "county_fips_1999": [
+    "10003",
+    "24015"
+   ]
+  },
+  {
+   "metro": "Youngstown–Warren, OH",
+   "area_1999": "Youngstown-Warren, OH MSA",
+   "area_type_1999": "MSA",
+   "area_code_1999": "9320",
+   "county_fips_1999": [
+    "39029",
+    "39099",
+    "39155"
+   ]
+  }
+ ],
+ "method_mismatches": [
+  "Saiz estimates a long-run price elasticity of the housing stock (1970-2000, IV with geography and regulation); Glassbox has no price module (W6 pending), so its measure is a quantity response to a demand shock. Only ranks are compared.",
+  "Saiz's metros use 1999 boundaries; Glassbox works on today's counties.",
+  "The population-weighted average of Saiz's elasticities is already quoted in docs/EVIDENCE-BASE.md (W1); the per-metro values are sealed."
+ ],
+ "glassbox_quantity": {
+  "per_metro": "R_m = (P_shock - P_base) / P_base, where P is the median five-year baseline permit total summed over the metro's counties (today's production settings, default horizon), P_base without a shock and P_shock with `--demand-shock jobs=0.01,lf=0.01` (one percentage point more annual job and labour-force growth in every county). Run per state; no other settings changed.",
+  "aggregation": "sum the county medians over the metro's counties (CT via planning regions as noted); if a county is missing, report the metro with the share of 2020 housing units covered",
+  "committed_output": "validation/litbench/t9_saiz_elasticities/glassbox_forecast.json with R_m for all 93 metros, run IDs and code commit, committed and timestamped before unsealing"
+ },
+ "scoring": {
+  "primary": "Spearman rank correlation between R_m and Saiz's elasticity across the 93 metros, with a 90% bootstrap interval (10,000 resamples of metros, seed 112).",
+  "rule": "CONSISTENT if the correlation is above zero and its 90% interval excludes zero; FLAG (possible structural problem, per LITERATURE-BENCHMARKS S9) otherwise. Direction/inside-CI/ratio rules do not apply to a rank test.",
+  "reported_with": "scatter of ranks; the 10 largest rank differences listed by name"
+ },
+ "exposure": "Designers know the paper's published findings in general terms; the per-metro values are sealed."
+}
