@@ -1,0 +1,289 @@
+{
+ "experiment": "E-085",
+ "note": "Five-year (2027-2031) homes added (ADUs for pa_sb1346), p10/p50/p90, live data, default draws and seed; each key run as the main variant (validation/experiments/e085/collect_runs.py). e082 = triangular(1.3, 1.65, 2.15) at 50c86ec (E-083 scope; e082_reference_runs.json); e085 = triangular(1.3, 1.65, 2.0) at 46fc275 (e085_runs.json). 42_pa_sb1346_excl = with SB 1346's exclusions (Philadelphia, Pittsburgh); 33_pa_sb1346 = a what-if applied statewide.",
+ "rule_4_pass": true,
+ "runs": {
+  "42_wy_hb2": {
+   "e082": {
+    "p10": 296,
+    "p50": 998,
+    "p90": 2583
+   },
+   "e085": {
+    "p10": 291,
+    "p50": 986,
+    "p90": 2560
+   },
+   "p50_change_pct": -1.2,
+   "months_saved_p50": {
+    "e082": 1.7,
+    "e085": 1.68
+   },
+   "premium_cut_pp_p50": {
+    "e082": 0.115,
+    "e085": 0.113
+   },
+   "checks_e085": {
+    "non_negative": true,
+    "later_clock_not_higher": true,
+    "no_cut_no_homes": true,
+    "within_ranges": true
+   },
+   "baseline_p50": 136542
+  },
+  "42_az_sb1353": {
+   "e082": {
+    "p10": 80,
+    "p50": 277,
+    "p90": 824
+   },
+   "e085": {
+    "p10": 79,
+    "p50": 274,
+    "p90": 819
+   },
+   "p50_change_pct": -1.1,
+   "months_saved_p50": {
+    "e082": 1.11,
+    "e085": 1.1
+   },
+   "premium_cut_pp_p50": {
+    "e082": 0.07,
+    "e085": 0.069
+   },
+   "checks_e085": {
+    "non_negative": true,
+    "later_clock_not_higher": true,
+    "no_cut_no_homes": true,
+    "within_ranges": true
+   },
+   "baseline_p50": 136542
+  },
+  "42_ks_sb418": {
+   "e082": {
+    "p10": 39,
+    "p50": 153,
+    "p90": 509
+   },
+   "e085": {
+    "p10": 39,
+    "p50": 152,
+    "p90": 503
+   },
+   "p50_change_pct": -0.7,
+   "months_saved_p50": {
+    "e082": 1.08,
+    "e085": 1.06
+   },
+   "premium_cut_pp_p50": {
+    "e082": 0.068,
+    "e085": 0.067
+   },
+   "checks_e085": {
+    "non_negative": true,
+    "later_clock_not_higher": true,
+    "no_cut_no_homes": true,
+    "within_ranges": true
+   },
+   "baseline_p50": 136542
+  },
+  "42_ga_sb447": {
+   "e082": {
+    "p10": 26,
+    "p50": 121,
+    "p90": 430
+   },
+   "e085": {
+    "p10": 26,
+    "p50": 120,
+    "p90": 421
+   },
+   "p50_change_pct": -0.8,
+   "months_saved_p50": {
+    "e082": 0.29,
+    "e085": 0.29
+   },
+   "premium_cut_pp_p50": {
+    "e082": 0.02,
+    "e085": 0.019
+   },
+   "checks_e085": {
+    "non_negative": true,
+    "later_clock_not_higher": true,
+    "no_cut_no_homes": true,
+    "within_ranges": true
+   },
+   "baseline_p50": 136542
+  },
+  "42_pa_sb1346_excl": {
+   "e082": {
+    "p10": 25,
+    "p50": 106,
+    "p90": 290
+   },
+   "e085": {
+    "p10": 24,
+    "p50": 105,
+    "p90": 288
+   },
+   "p50_change_pct": -0.9,
+   "months_saved_p50": {
+    "e082": 2.04,
+    "e085": 2.03
+   },
+   "premium_cut_pp_p50": {
+    "e082": 0.139,
+    "e085": 0.138
+   },
+   "checks_e085": {
+    "non_negative": true,
+    "later_clock_not_higher": true,
+    "no_cut_no_homes": true,
+    "within_ranges": true,
+    "already_allowed_not_negative": true
+   },
+   "baseline_p50": 136542
+  },
+  "33_wy_hb2": {
+   "e082": {
+    "p10": 57,
+    "p50": 198,
+    "p90": 547
+   },
+   "e085": {
+    "p10": 57,
+    "p50": 195,
+    "p90": 540
+   },
+   "p50_change_pct": -1.5,
+   "months_saved_p50": {
+    "e082": 1.7,
+    "e085": 1.68
+   },
+   "premium_cut_pp_p50": {
+    "e082": 0.115,
+    "e085": 0.113
+   },
+   "checks_e085": {
+    "non_negative": true,
+    "later_clock_not_higher": true,
+    "no_cut_no_homes": true,
+    "within_ranges": true
+   },
+   "baseline_p50": 26790
+  },
+  "33_az_sb1353": {
+   "e082": {
+    "p10": 10,
+    "p50": 36,
+    "p90": 114
+   },
+   "e085": {
+    "p10": 10,
+    "p50": 36,
+    "p90": 112
+   },
+   "p50_change_pct": 0.0,
+   "months_saved_p50": {
+    "e082": 1.11,
+    "e085": 1.1
+   },
+   "premium_cut_pp_p50": {
+    "e082": 0.07,
+    "e085": 0.069
+   },
+   "checks_e085": {
+    "non_negative": true,
+    "later_clock_not_higher": true,
+    "no_cut_no_homes": true,
+    "within_ranges": true
+   },
+   "baseline_p50": 26790
+  },
+  "33_ks_sb418": {
+   "e082": {
+    "p10": 8,
+    "p50": 31,
+    "p90": 109
+   },
+   "e085": {
+    "p10": 8,
+    "p50": 30,
+    "p90": 107
+   },
+   "p50_change_pct": -3.2,
+   "months_saved_p50": {
+    "e082": 1.08,
+    "e085": 1.06
+   },
+   "premium_cut_pp_p50": {
+    "e082": 0.068,
+    "e085": 0.067
+   },
+   "checks_e085": {
+    "non_negative": true,
+    "later_clock_not_higher": true,
+    "no_cut_no_homes": true,
+    "within_ranges": true
+   },
+   "baseline_p50": 26790
+  },
+  "33_ga_sb447": {
+   "e082": {
+    "p10": 5,
+    "p50": 25,
+    "p90": 90
+   },
+   "e085": {
+    "p10": 5,
+    "p50": 24,
+    "p90": 88
+   },
+   "p50_change_pct": -4.0,
+   "months_saved_p50": {
+    "e082": 0.29,
+    "e085": 0.29
+   },
+   "premium_cut_pp_p50": {
+    "e082": 0.02,
+    "e085": 0.019
+   },
+   "checks_e085": {
+    "non_negative": true,
+    "later_clock_not_higher": true,
+    "no_cut_no_homes": true,
+    "within_ranges": true
+   },
+   "baseline_p50": 26790
+  },
+  "33_pa_sb1346": {
+   "e082": {
+    "p10": 2,
+    "p50": 10,
+    "p90": 29
+   },
+   "e085": {
+    "p10": 2,
+    "p50": 10,
+    "p90": 29
+   },
+   "p50_change_pct": 0.0,
+   "months_saved_p50": {
+    "e082": 2.04,
+    "e085": 2.03
+   },
+   "premium_cut_pp_p50": {
+    "e082": 0.139,
+    "e085": 0.138
+   },
+   "checks_e085": {
+    "non_negative": true,
+    "later_clock_not_higher": true,
+    "no_cut_no_homes": true,
+    "within_ranges": true,
+    "already_allowed_not_negative": true
+   },
+   "baseline_p50": 26790
+  }
+ }
+}
