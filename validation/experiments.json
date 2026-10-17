@@ -2538,7 +2538,32 @@
    "expected": "Off: every existing output byte-identical (golden fixtures and live, no --accept). On (PA and NH, live data, 5,000 draws): every variant's draws >= 0 and its checks true (non_negative, no_reach_no_homes; parity also larger_discount_not_higher and idaho_standards_not_above_virginia). PA va_hb655 five-year p50 roughly 300-2,000 added manufactured homes (0.2%-1.5% of the PA five-year baseline p50), NH 30-300; p10 may be 0 (draws where a manufactured home does not pencil better than site-built); road301 PA 20-300 (about 1%-15% of five-year shipments); ut_sb168 PA under 0.2% of baseline; id_h800 below va_hb655. Value-gap lens: some value-gap counties close their median gap with a manufactured home. Cross-check (reported, not gating): PA va_hb655 added homes per year vs PA's 2021-2025 shipments (1,831 a year) and its 1994-1999 level (6,000-7,300 a year); no post-reform data exist (VA and ID effective 2026-07-01; MHS state shipments only through July 2026; Sec. 301 awaits HUD standards).",
    "rule": "PASS only if all hold: (1) make golden and make golden-ci both match with no --accept; (2) make test passes, including the new tests; (3) on live data for PA and NH every variant's draws are >= 0 and its plausibility checks are true; (4) PA and NH va_hb655 p50 each between 0.05% and 3% of the state's five-year baseline p50, and PA va_hb655 p50 below PA's five-year 2021-2025 shipments (9,156); (5) PA road301 p50 > 0 and at most 25% of PA five-year shipments; (6) PA ut_sb168 p50 between 0 and 0.5% of the PA baseline p50; (7) levers.validate, statute_register --check and the Rules Gate pass. FAIL otherwise: not adopted, failure reported. Not a production change in either case (off by default).",
    "registered": "2026-10-17",
-   "decision": "pending"
+   "decision": "keep",
+   "before": {
+    "golden_fixtures": "3/3 match",
+    "golden_live": "7/7 match",
+    "scenario": "no manufactured or modular prototype; chassis rule and parity not modeled"
+   },
+   "after": {
+    "golden_fixtures": "3/3 match, no --accept",
+    "golden_live": "7/7 match, no --accept",
+    "make_test": "pass (7 new TS tests, 3 new Python tests; 205 TS, 489 Python)",
+    "rules_gate": "pass",
+    "levers_validate": "pass",
+    "statute_register_check": "pass",
+    "PA_va_hb655_5y": "444 (0-1,713) added manufactured homes, 0.33% of the permit baseline p50 136,542 (not in that measure); 4.9% of five-year shipments (9,156)",
+    "PA_id_h800_5y": "155 (0-1,191)",
+    "PA_road301_5y": "93 (30-235), 1.0% of five-year shipments",
+    "PA_ut_sb168_5y": "44 (15-105) modular homes, 0.03% of baseline",
+    "NH_va_hb655_5y": "94 (0-365), 0.35% of baseline p50 26,790",
+    "NH_id_h800_road301_ut_sb168_5y": "35, 17 (6-43), 9 (3-23)",
+    "plausibility_checks": "non_negative, no_reach_no_homes true for every variant in PA and NH; larger_discount_not_higher and idaho_standards_not_above_virginia true for both parity variants",
+    "pencil_ratio_parity": "p10 about 0.95, median 1.06-1.07, p90 about 1.19 by county",
+    "value_gap_lens": "PA 8 of 44 value-gap counties close their median gap; value-gap counties 235 of 444 parity homes; NH 0 of 1",
+    "cross_check": "no post-reform data; PA va_hb655 about 116 homes a year at maturity, about 6% of 2021-2025 shipments (1,831 a year), far below 1994-1999 (6,000-7,300 a year)"
+   },
+   "note": "PASS on rules (1)-(7) as registered; no model code changed after registration. The 80% ranges of the parity variants start at 0: in some draws a manufactured home does not pencil better than a site-built one (judgment site work and value discount). Results are judgment-dominated (barred share, take-up, discount, site work, chassis saving and timing); only the price ratio, shipments and modular shares are measured. Not a production change (off by default).",
+   "closed": "2026-10-17"
   }
  ]
 }

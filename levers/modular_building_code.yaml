@@ -1,36 +1,56 @@
-# Lever library entry (levers/README.md, D-103). Skeleton: mechanism map and status only; ranges are left to the helper who implements it.
+# Lever library entry (levers/README.md, D-103). Implemented as an off-by-default variant of the manufactured-housing
+# scenario (E-087, D-123): node cli/run.ts --state <fips> --manufactured ut_sb168 ; parameters in
+# assumptions/levers/manufactured_housing.yaml.
 schema_version: 1
 id: modular_building_code
 name: Statewide modular building code
 catalog: {section: "2. Cost: what it takes to build (M2)", row: "Statewide modular building code"}
 priority: P2
-status: not_modeled
+status: partial
 summary: >-
-  A single statewide code for modular construction (the catalog files it under the modular lever).
+  A single statewide code for modular construction. Runs as the ut_sb168 variant of the manufactured-housing scenario:
+  a judgment cost saving on the structure of modular homes shifts the share of new 1-unit homes that pencil, on the
+  modular share of new single-family homes (Census). Zoning is untouched (Utah's law preempts building codes only).
 jurisdictions:
   - place: Utah
-    measure: UT SB 168
-    primary_text: {status: unverified, register_id: null, verified_by: null}
+    measure: SB 168 (2024 General Session, Affordable Building Amendments; signed 2024-03-19, effective 2024-05-01); Utah Code 15A-1-202(7)(j), 15A-1-302 to -309, 10-9a-538, 17-27a-1201
+    primary_text: {status: verified, register_id: UT-SB168-2024, verified_by: null}
+    note: Register verdict "verified" (year corrected to 2024 in the claim). ICC/MBI Standards 1200 and 1205 in the state code; state framework for manufacturers, decals and third-party inspection; local modular ordinances must conform. It does not grant zoning by right. Its Home Ownership Promotion Zones are not encoded.
 mechanisms:
   - mechanism: M2
-    change: One statewide approval for factory-built modules lowers cost and time.
+    change: One statewide approval and third-party inspection for factory-built modules lowers the structure cost of modular homes; the share of new 1-unit homes that pencil shifts (σ) on the modular share of new single-family homes.
     direction: lowers
     inputs:
-      - {kind: needs_capability, capability: "modular cost prototype (shared with manufactured_housing)"}
-    range: {basis: pending, note: "Cost saving per home; source to be found."}
+      - {kind: flag, id: manufactured}
+      - {kind: parameter, id: mod_code_saving_share, file: assumptions/levers/manufactured_housing.yaml}
+      - {kind: parameter, id: mod_share_1unit_northeast, file: assumptions/levers/manufactured_housing.yaml}
+      - {kind: parameter, id: mod_share_1unit_other, file: assumptions/levers/manufactured_housing.yaml}
+      - {kind: parameter, id: share_penciling_now, file: assumptions/scenarios.yaml}
+    range:
+      basis: judgment
+      value: 0.02
+      distribution: {type: triangular, min: 0.0, mode: 0.02, max: 0.05}
+      units: share of a modular home's structure price saved
+      rationale: >-
+        No measured estimate of savings from code uniformity was found. The modular share it applies to is measured
+        (Census Characteristics of New Housing, 2021-2025: Northeast 3-5%, rest of the country about 1%).
 evidence:
   grade: limited
-  reason: Little measured evidence on cost savings from code uniformity.
-  provisional: true
+  reason: The cost saving is judgment; only the modular share of new homes is measured; no before/after data were assembled for Utah.
+  provisional: false
 limits:
-  - Cannot say how many builders switch to modular.
+  - No switch from site-built to modular construction is modeled, only more modular homes penciling.
+  - Utah's Home Ownership Promotion Zones and first-time homebuyer changes in the same bill are not encoded.
 bias:
   direction: under
   case: where enacted
-  reason: The cost saving is left out.
-not_modeled_reason: No modular prototype; see manufactured_housing.
+  reason: Builders switching to modular because approval is simpler are left out.
+not_modeled_reason: Off by default (E-087); a what-if outside Utah.
 cross_check:
-  implementation: null
-  data: null
+  implementation: Utah SB 168 (2024)
+  data: >-
+    Not attempted: Utah's modular completions are not published by state (Census reports construction method by region
+    only). Pennsylvania ut_sb168 gives 44 (15-105) added modular homes over five years, about 0.03% of the baseline.
   retrocast: null
+records: [D-105, D-123, E-087]
 last_reviewed: "2026-10-17"

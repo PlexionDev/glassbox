@@ -1,4 +1,6 @@
-# Lever library entry (levers/README.md, D-103). Skeleton: mechanism map and status only; ranges are left to the helper who implements it.
+# Lever library entry (levers/README.md, D-103). Implemented as an off-by-default scenario (E-087, D-123):
+# node cli/run.ts --state <fips> --manufactured road301|va_hb655|id_h800|ut_sb168 ; parameters in
+# assumptions/levers/manufactured_housing.yaml. The statewide modular code (ut_sb168) is levers/modular_building_code.yaml.
 schema_version: 1
 id: manufactured_housing
 name: Manufactured and modular housing (zoning parity and the chassis rule)
@@ -8,48 +10,106 @@ catalog:
   note: >-
     Also covers the catalog row "Manufactured/modular: chassis rule removed" (P1); the statewide modular code row is modular_building_code (P2).
 priority: P1
-status: not_modeled
+status: partial
 summary: >-
-  Manufactured homes allowed wherever single-family homes are, and the federal permanent-chassis requirement
-  removed. Acts on M1 (more lots for factory-built homes) and M2 (lower cost per home), most relevant where
-  nothing else pays off.
+  Manufactured homes allowed wherever single-family homes are (Virginia and Idaho terms), and the federal
+  permanent-chassis requirement removed. Runs as an off-by-default scenario: parity (M1 lots that bar manufactured homes
+  today, M2 a manufactured home at the Census price ratio on the value-gap lens's structure price) and the chassis rule
+  (M2 on Census manufactured-home shipments). Added homes are manufactured homes, which building-permit counts leave out.
 jurisdictions:
   - place: United States
-    measure: ROAD Act (catalog reports enactment July 11, 2026), chassis rule removal
-    primary_text: {status: unverified, register_id: null, verified_by: null}
+    measure: 21st Century ROAD to Housing Act, Pub. L. 119-101 (law without signature 2026-07-11), Sec. 301; 42 U.S.C. 5402(6) reads "with or without a permanent chassis"; HUD standards for chassis-free homes under the new 5403(a)(7)
+    primary_text: {status: verified, register_id: US-PL119-101-2026, verified_by: null}
+    note: Variant road301. Federal law in every state; chassis-free homes wait for HUD standards (timing judgment). Sec. 302 (Modular Housing Production Act) was not reviewed and is not encoded.
   - place: Virginia
-    measure: Manufactured housing zoning parity (2026)
-    primary_text: {status: unverified, register_id: null, verified_by: null}
+    measure: HB 655 / SB 346 (2026, Acts cc. 19-20), Va. Code 15.2-2290(B)
+    primary_text: {status: verified, register_id: VA-HB655-2026, verified_by: null}
+    note: Register verdict "corrected" (scope limited to homes converted to real property, under 5 years old at occupancy, on individual lots; historic districts carved out). Variant va_hb655 uses the corrected scope; design standards only if uniform (no add-on).
   - place: Idaho
-    measure: HB 800 (2026)
-    primary_text: {status: unverified, register_id: null, verified_by: null}
+    measure: H 800 (2026, Sess. Laws ch. 171), Idaho Code 67-6509A
+    primary_text: {status: verified, register_id: ID-H800-2026, verified_by: null}
+    note: The single-family siting mandate predates H 800 (which lowered minimum sizes and required clear standards); variant id_h800 applies the section as amended as a what-if, with local placement standards as a cost add-on. Lower minimum sizes and multisection homes in multifamily zones are not modeled.
 mechanisms:
   - mechanism: M1
-    change: Lots that allow single-family homes also allow manufactured homes.
+    change: >-
+      Parity: single-family lots that bar manufactured homes today (barred share by density class) outside historic
+      districts, × the share of newly penciling homes buyers, lenders and appraisers take up as manufactured homes.
     direction: raises
     inputs:
-      - {kind: needs_capability, capability: "share of single-family lots that bar manufactured homes today (by county)"}
-    range: {basis: pending, note: "Share of lots barring manufactured homes; source to be found."}
+      - {kind: flag, id: manufactured}
+      - {kind: parameter, id: mh_barred_share_suburban, file: assumptions/levers/manufactured_housing.yaml, note: "and the rural and urban shares"}
+      - {kind: parameter, id: mh_take_share_suburban, file: assumptions/levers/manufactured_housing.yaml, note: "and the rural and urban shares"}
+      - {kind: parameter, id: mh_historic_share, file: assumptions/levers/manufactured_housing.yaml}
+    range:
+      basis: judgment
+      value: 0.5
+      distribution: {type: triangular, min: 0.2, mode: 0.5, max: 0.8}
+      units: share of suburban single-family lots that bar a manufactured home on its own lot today
+      rationale: >-
+        No public map of local manufactured-home rules was found; current state law in the run's state (PA MPC 604(4),
+        NH RSA 674:32) is not in the register and is carried by this range. Rural 0.05-0.5 (mode 0.2); take-up rural
+        0.2-0.8, suburban 0.1-0.5, urban 0-0.3.
   - mechanism: M2
-    change: A manufactured or modular prototype at lower cost per home; removing the chassis requirement lowers it further.
+    change: >-
+      Parity: a manufactured home of equal floor area costs the structure price × (manufactured ÷ site-built price per
+      sq ft + site work [+ Idaho placement standards]); lot, fees and carry unchanged; value × (1 − discount); the share
+      of new 1-unit homes that pencil shifts (σ), as the fee benchmark. Chassis: the saving per home ÷ the average
+      manufactured-home price shifts the same share on the state's shipments, after HUD's standards.
     direction: lowers
     inputs:
-      - {kind: needs_capability, capability: "manufactured/modular cost prototype (Census Manufactured Housing Survey prices)"}
-      - {kind: parameter, id: hz_cost_in_valuation_share, file: assumptions/hazards.yaml, note: "hazard cost add-ons would need a manufactured-home row"}
-    range: {basis: pending, note: "Catalog lead (unverified, source not recorded): chassis adds 5,000-10,000 USD per home, up to about 9% of a single-section home."}
+      - {kind: parameter, id: mh_cost_ratio_per_sqft, file: assumptions/levers/manufactured_housing.yaml}
+      - {kind: parameter, id: mh_site_cost_share, file: assumptions/levers/manufactured_housing.yaml}
+      - {kind: parameter, id: mh_design_standard_share, file: assumptions/levers/manufactured_housing.yaml}
+      - {kind: parameter, id: mh_value_discount, file: assumptions/levers/manufactured_housing.yaml}
+      - {kind: parameter, id: mh_chassis_saving_usd, file: assumptions/levers/manufactured_housing.yaml}
+      - {kind: parameter, id: mh_chassis_delay_years, file: assumptions/levers/manufactured_housing.yaml}
+      - {kind: parameter, id: mh_home_price_usd, file: assumptions/levers/manufactured_housing.yaml}
+      - {kind: parameter, id: mh_ramp_years, file: assumptions/levers/manufactured_housing.yaml}
+      - {kind: parameter, id: vg_bps_share_of_structure_price, file: assumptions/value_gap.yaml, note: "the value-gap lens's structure price and cost floor, same draws"}
+      - {kind: parameter, id: share_penciling_now, file: assumptions/scenarios.yaml}
+      - {kind: parameter, id: yield_dispersion, file: assumptions/scenarios.yaml}
+    range:
+      basis: derived
+      value: 0.50
+      distribution: {type: triangular, min: 0.476, mode: 0.50, max: 0.524}
+      units: manufactured ÷ site-built price per square foot, land excluded
+      source: U.S. Census Bureau, Manufactured Housing Survey (HUD-sponsored), Cost & Size Comparisons 2014-2024 (public domain)
+      citation: "2019-2024: 0.476, 0.479, 0.498, 0.524, 0.522, 0.500 (manufactured price includes dealer set-up)"
+      rationale: >-
+        Measured; the rest of M2 is judgment: site work 0.10-0.35 of the structure price, value discount 0.05-0.30,
+        Idaho placement standards 0-0.10, chassis saving 0-10,000 USD (the often-quoted 5,000-10,000 has no public
+        measure behind it) starting 1-4 years after 2027. Per county (PA, NH live runs) the parity pencil ratio is about
+        0.95-1.19 (p10-p90, median 1.06-1.07) and the pencil uplift about 6% at the median: in some draws a manufactured
+        home does not pencil better than a site-built one, so the 80% range starts at 0.
 evidence:
   grade: limited
-  reason: Zoning-parity laws are recent; the chassis cost figure in the catalog has no recorded source yet.
-  provisional: true
+  reason: The price ratio is measured (Census MHS); where manufactured homes are barred, who takes them up, the value discount, site work and the chassis saving are judgment; no before/after outcome exists for any encoded law.
+  provisional: false
 limits:
-  - Cannot say how many owners or lenders would choose manufactured homes, or how appraisals respond.
+  - Manufactured homes are not in Census building-permit counts; the added homes are placements, outside the model's outcome measure, and must not be added to permit totals.
+  - Current state manufactured-home law (PA MPC 604(4), NH RSA 674:32) is not in the statute register; the barred share carries it, so New Hampshire, whose law already requires reasonable siting opportunities, may be overstated.
+  - "Not modeled: restrictive covenants and HOA rules (kept by both laws); communities and land-lease placements; Idaho's lower minimum sizes and multisection homes in multifamily zones; financing, titling and appraisal changes from chassis-free homes; Sec. 302; substitution for site-built homes that already pencil (which would lower permit counts)."
+  - The response is not conditioned on the value gap (a wedge-conditional response is deferred); the value gap enters only through each county's structure share of cost, and the gap with a manufactured home is reported as a lens.
+  - Equal floor area is assumed; manufactured homes are smaller on average, so land per square foot is understated for them.
+  - County and state results only (not with --place or --as-of).
 bias:
   direction: under
-  case: for low-value places where the law applies
-  reason: A cheaper home type is left out where site-built homes do not pay off.
-not_modeled_reason: No manufactured or modular prototype and no data on where manufactured homes are barred.
+  case: for value-gap (low-value, rural) counties
+  reason: >-
+    The response is the statewide pencil shift, not one conditioned on how far site-built homes fall short; where
+    nothing site-built pencils, a cheaper home type likely adds more than this. Over in New Hampshire, whose current
+    law is not encoded, and in the chassis channel, whose saving is taken against the home price without land.
+not_modeled_reason: >-
+  Off by default (E-087). Parity variants are what-ifs outside Virginia and Idaho; the chassis channel is federal law
+  but waits for HUD standards, so its timing is judgment.
 cross_check:
-  implementation: null
-  data: null
+  implementation: Virginia 15.2-2290(B) as amended 2026; Idaho 67-6509A as amended by H 800; federal Sec. 301
+  data: >-
+    No post-reform data: both state laws took effect 2026-07-01 and the Census state shipment table runs only through
+    July 2026; Sec. 301 awaits HUD standards. Magnitude check against Census MHS shipments: Pennsylvania va_hb655 adds
+    about 116 homes a year at maturity (p50), about 6% of the state's 2021-2025 shipments (1,831 a year) and far below
+    its 1994-1999 level (6,000-7,300 a year), so the increment fits within capacity the state has used before;
+    road301 adds about 1% of five-year shipments. Crude (state totals; no causal comparison).
   retrocast: null
+records: [D-105, D-123, E-087]
 last_reviewed: "2026-10-17"
