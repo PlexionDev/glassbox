@@ -642,10 +642,22 @@ def is_copy_file(path: str) -> bool:
     return any(fnmatch(path, g) for g in globs if not (g.startswith("*.") and "/" in path))
 
 
+def is_technical_text(path: str) -> bool:
+    """Methods docs where standard statistical terms are allowed; plain-English and UI copy are not."""
+    from fnmatch import fnmatch
+    def match(pats: list[str]) -> bool:
+        return any(fnmatch(path, g) for pat in pats for g in (pat, pat.replace("**/", "")))
+    return match(CONFIG.get("copy_technical_globs", [])) and not match(CONFIG.get("copy_plain_english", []))
+
+
 def r19_copy_violations(path: str, text: str) -> list[str]:
-    """Banned words in user-facing copy (CLAUDE.md §18). Allowed third-party names are removed first."""
+    """Banned words in user-facing copy (CLAUDE.md §18). Allowed third-party names are removed first;
+    in technical text, standard statistical terms (e.g. "prediction interval") are also removed."""
     for phrase in CONFIG["copy_allow_phrases"]:
         text = text.replace(phrase, "")
+    if is_technical_text(path):
+        for pat in CONFIG.get("copy_allow_technical_patterns", []):
+            text = re.sub(pat, lambda m: " " * len(m.group(0)), text, flags=re.IGNORECASE)
     out = []
     for rx in BANNED_COPY:
         for m in rx.finditer(text):

@@ -284,3 +284,14 @@ def test_r2_exception_counts_only_once_approved(monkeypatch, tmp_path):
     for who, expected in (("pending Paul", "FAIL"), ("", "FAIL"), ("Paul", "PASS")):
         r = _run_r2(monkeypatch, tmp_path, {"package-lock.json": ok, "uv.lock": uv}, exceptions=[{**base, "approved_by": who}])
         assert r.status == expected, who
+
+
+def test_r19_prediction_interval_allowed_only_in_technical_text():
+    r19_copy_violations = rules_check.r19_copy_violations
+    txt = "The 95% prediction interval of the pooled estimate."
+    assert r19_copy_violations("docs/EVIDENCE-BASE.md", txt) == []
+    assert r19_copy_violations("app/src/Result.tsx", txt)
+    assert r19_copy_violations("cli/run.ts", txt)
+    assert r19_copy_violations("docs/POLICY_SCENARIO_COMPARISON.md", txt)
+    # Only the statistical term is allowed; other forms stay banned in technical text.
+    assert r19_copy_violations("docs/EVIDENCE-BASE.md", "The model predicts 5% more homes.")

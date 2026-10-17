@@ -121,6 +121,11 @@ copy_scan_globs: ["*.md", "docs/**/*.md", "data-catalog/**/*.md", "data-catalog/
 copy_exempt: ["CLAUDE.md", "RULES-GATE.md", "SUBMISSION_CHECKLIST.md", "SECURITY.md", "docs/CHALLENGE_SPEC.md", "docs/REPO_SETUP_GUIDE.md", "docs/PRESENTATION_GUIDE.md", "data/DATA_SOURCES.md", "data/README.md", "tools/rules/config.yaml", "app/package-lock.json"]
 # Exact third-party names we must quote as published (dataset titles, agency names).
 copy_allow_phrases: ["Predicted statewide zoning", "DDOT/SMART", "SMART URL", "reverse engineer", "Reverse Engineering"]  # third-party names and quoted terms (FEMA NRI terms, D-055)
+# Standard statistical terms allowed in technical text only (methods docs, assumptions, data catalog).
+# Plain-English and UI copy (app/, cli/, model/ strings, generated briefs, the Policy Scenario Comparison) stays strict.
+copy_technical_globs: ["docs/**/*.md", "assumptions/**/*.yaml", "data-catalog/**/*.md", "data-catalog/*.json"]
+copy_plain_english: ["docs/POLICY_SCENARIO_COMPARISON.md", "docs/generated/**"]
+copy_allow_technical_patterns: ['\bprediction intervals?\b']
 
 # Paths never scanned (generated / vendored).
 skip_dirs: [".git", "node_modules", ".venv", "data/raw", "data/processed", "outputs", ".pytest_cache", "dist", "build", "out"]
