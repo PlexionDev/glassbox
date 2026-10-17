@@ -124,7 +124,7 @@ export const LONG_RANGE_LABEL = "long-range context, outside the 5-year horizon"
 export interface LongRangeDistrict {
   status: string;
   first_likely_surplus_year: number | null;
-  /** The "short-term shortage, long-term surplus risk" note, or null where the rule does not fire. */
+  /** The "short-term shortage, possible long-term surplus" note, or null where the rule does not fire. */
   note: string | null;
   /** Scenario id -> the same note under that reform, where it fires. */
   notes_with_reform?: Record<string, string> | null;

@@ -110,7 +110,7 @@ w("districts.json", districtRows);
 w("crosswalk.json", crosswalk);
 w("districts-shapes.json", { type: "FeatureCollection", features });
 // Long-range context (E-094): a fixed, invented note on two districts so the panel can be checked. Not model output.
-const fixtureNote = "Fixture text, not model output. Short-term shortage, long-term surplus risk (long-range context, outside the 5-year horizon): over 2027–2031, household growth exceeds homes added here in the median simulated future. By 2034, homes added since 2027 exceed household growth in at least 66.7% of simulated futures (\"likely\"), as projected household growth slows. Long-range projections are uncertain and ranges are wide; today's backlog is not counted.";
+const fixtureNote = "Fixture text, not model output. Short-term shortage, possible long-term surplus (long-range context, outside the 5-year horizon): over 2027–2031, household growth exceeds homes added here in the median simulated future. By 2034, homes added since 2027 exceed household growth in at least 66.7% of simulated futures (\"likely\"), as projected household growth slows. Long-range projections are uncertain and ranges are wide; today's backlog is not counted.";
 w("long-range.json", {
   label: "long-range context, outside the 5-year horizon", experiment: "E-094", run_id: "FIXTURE-0000",
   districts: {

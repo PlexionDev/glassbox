@@ -156,7 +156,7 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
               ))}
               {lr?.note && (
                 <div className="longrange" role="note" aria-label="Long-range context">
-                  <p><strong>Short-term shortage, long-term surplus risk</strong></p>
+                  <p><strong>Short-term shortage, possible long-term surplus</strong></p>
                   <p className="small">{lr.note}</p>
                 </div>
               )}

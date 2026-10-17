@@ -2,7 +2,7 @@
  * Writes a bundle's long-range file (E-094) from a run's long_range_context block.
  *
  * What: for each district (upper -> senate, lower -> house), the baseline status, first likely-surplus year and
- *       "short-term shortage, long-term surplus risk" note at the central release speed, plus the notes that fire
+ *       "short-term shortage, possible long-term surplus" note at the central release speed, plus the notes that fire
  *       with each reform scenario. Copies text and numbers only; computes nothing.
  * Why:  the district panel shows the note where the pre-registered rule fires (CLAUDE.md §18: every number
  *       comes from one run ID).

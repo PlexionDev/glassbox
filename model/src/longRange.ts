@@ -19,7 +19,7 @@
  * After 2031: the run's permits stop at its five-year horizon. Later years hold each draw's 2031 level × an extension
  *         factor (judgment), separately for the baseline and the reform increment; net vacant returns keep their pace.
  * Flag (pre-registered, E-094): P(B(Y) ≥ 0) ≥ θ (θ = 2/3, "likely"). The first such year Y; "likely tips into surplus in
- *         the 2030s" when it falls in 2030–2039; "short-term shortage, long-term surplus risk" when also the 2027–2031
+ *         the 2030s" when it falls in 2030–2039; "short-term shortage, possible long-term surplus" when also the 2027–2031
  *         balance has a negative median.
  * Method: pure functions; no I/O. Parameters in assumptions/reporting/long_range.yaml (own seeded draws).
  */
@@ -190,5 +190,5 @@ export function weightedSum(parts: { x: Float64Array[]; w: number }[], years: nu
 /** Plain-language note for the district panel (neutral wording; the app shows it only where the flag applies). */
 export function panelNote(f: Flag, threshold: number): string | null {
   if (!f.short_term_shortage_long_term_surplus_risk) return null;
-  return `Short-term shortage, long-term surplus risk (${LONG_RANGE_LABEL}): over 2027–2031, household growth exceeds homes added here in the median simulated future. By ${f.first_likely_surplus_year}, homes added since 2027 exceed household growth in at least ${(100 * threshold).toFixed(1)}% of simulated futures ("likely"), as projected household growth slows. Long-range projections are uncertain and ranges are wide; today's backlog is not counted.`;
+  return `Short-term shortage, possible long-term surplus (${LONG_RANGE_LABEL}): over 2027–2031, household growth exceeds homes added here in the median simulated future. By ${f.first_likely_surplus_year}, homes added since 2027 exceed household growth in at least ${(100 * threshold).toFixed(1)}% of simulated futures ("likely"), as projected household growth slows. Long-range projections are uncertain and ranges are wide; today's backlog is not counted.`;
 }
