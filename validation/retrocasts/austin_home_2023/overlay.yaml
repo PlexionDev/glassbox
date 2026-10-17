@@ -1,0 +1,110 @@
+# Pre-reform refit for the Austin HOME retrocast (as of 2023-12-06; D-100): values replaced here are sourced to
+# evidence published before 2023-12-07 or widened and marked judgment where none exists. Post-cutoff citations in
+# production (Portland's January 2025 progress report, BAE January 2024, Spokane's outcomes — a sealed case — and σ
+# fitted on California ADU permits that include 2023 rows filed in 2024) are not used.
+version: retrocast-refit-austin_home_2023
+parameters:
+  - id: mm_portland_rate_per_1000
+    label: Middle homes per 1,000 single-family-only lots per year at maturity (pre-cutoff evidence, widened)
+    value: 5
+    distribution: { type: triangular, min: 2, mode: 5, max: 12 }
+    units: homes per 1,000 lots per year
+    source: >-
+      City of Portland BPS, Residential Infill Project year-one report (news release 2023-07-05): 271 middle-housing
+      units (duplexes to sixplexes) permitted in R2.5, R5 and R7 in the first year after 2021-08-01, on 81 lots.
+      Over the about 118,500 parcels the 2018 Johnson Economics analysis evaluated, that is about 2.3 per 1,000 lots
+      in year one, a ramp-year reading.
+    citation: https://www.portland.gov/bps/planning/rip/news/2023/7/5/new-study-shows-promising-housing-production-results-residential ; https://efiles.portlandoregon.gov/Record/12497101/File/Document
+    rationale: >-
+      The model reaches 1/ramp of the mature rate in year one; with a ramp of 2–7 years a 2.3 year-one reading implies
+      a mature rate of about 5–16. The mode (5) is a judgment toward the low end because first-year counts may hold
+      projects waiting for the rule; the maximum (12) is a judgment cap below the 16 that a 7-year ramp would imply;
+      the minimum is the year-one rate rounded down. The parcel count is a 2018 figure
+      for a slightly different area than the three zones.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+  - id: mm_share_penciling_portland
+    label: Share of single-family-only lots where a middle-housing project pencils in the reference place (widened)
+    value: 0.05
+    distribution: { type: uniform, min: 0.01, max: 0.20 }
+    units: share of lots
+    source: No pre-cutoff feasible-parcel share found; production's anchor is tied to Portland's 2025 progress report
+    citation: judgment
+    rationale: Replaced by the same wide judgment range as the Minneapolis case.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+  - id: mm_ramp_years
+    label: Years for middle-housing production to reach its mature rate (pre-cutoff evidence, widened)
+    value: 4
+    distribution: { type: uniform, min: 2, max: 7 }
+    units: years
+    source: >-
+      Portland ADUs after the 2010 fee waiver rose for about five to six years before levelling off
+      (accessorydwellings.org, 2019-01-14); Portland's RIP year-one report (2023-07-05) gives only the first year
+    citation: https://accessorydwellings.org/2019/01/14/adu-permit-trends-in-portland-in-2017-and-2018/
+    rationale: Production cites Spokane (a sealed case and a later outcome); dropped. Same range as the Minneapolis case.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+  - id: mm_hard_cost_per_unit_portland
+    label: Hard construction cost per unit of a small middle-housing project, reference place (pre-cutoff evidence)
+    value: 300000
+    distribution: { type: triangular, min: 183000, mode: 300000, max: 436000 }
+    units: USD per unit
+    source: >-
+      Johnson Economics prototypes for Portland (Nov 2018): fourplex about $146,000 per unit, duplex about $316,000,
+      triplex about $230,000 (as in the Minneapolis overlay), escalated to 2022 prices by the BLS PPI for multifamily
+      residential construction inputs (2018 average 110.08 → 2022 average 151.87, ×1.38; as-of data table
+      ppi_residential_inputs_annual); minimum fourplex ×1.25, mode triplex ×1.3, maximum duplex ×1.38 (labour costs,
+      which the PPI does not cover, rose less than materials)
+    citation: https://efiles.portlandoregon.gov/Record/12497101/File/Document ; BLS PPI (as-of table)
+    rationale: >-
+      Production's BAE (January 2024) figures postdate the cutoff by weeks; derived pre-cutoff instead. The
+      prototypes and the PPI ratio are sourced; the ×1.25 and ×1.3 multipliers are judgment.
+    evidence: derived
+    last_reviewed: 2026-10-17
+  - id: soft_cost_share
+    label: Soft costs as a share of construction cost (widened; no pre-cutoff figure in hand)
+    value: 0.2
+    distribution: { type: uniform, min: 0.15, max: 0.30 }
+    units: share of hard cost
+    source: Production's source (BAE 2024) postdates the cutoff
+    citation: judgment
+    rationale: Same widened range as the Minneapolis case.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+  - id: fees_per_unit_portland
+    label: Development fees per unit in the reference place (widened; no pre-cutoff figure in hand)
+    value: 20000
+    distribution: { type: uniform, min: 10000, max: 35000 }
+    units: USD per unit
+    source: Production's source (BAE 2024) postdates the cutoff
+    citation: judgment
+    rationale: Same widened range as the Minneapolis case.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+  - id: yield_dispersion
+    label: How much project returns vary within a county (σ) — pre-calibration judgment, widened (median about 0.8)
+    value: 0.35
+    distribution: { type: triangular, min: 0.25, mode: 0.35, max: 2.0 }
+    units: standard deviation of log(yield on cost)
+    source: Production's fit uses California 2023 ADU permits (reports filed in 2024, after the cutoff); the model's original judgment as the mode, widened
+    citation: assumptions/scenarios.yaml at commit 2ec036e (2026-10-14)
+    rationale: Same reset as the California 2017 and Minneapolis cases.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+  - id: place_sf_only_share
+    label: Share of Austin's single-family lots treated as newly eligible for middle housing (gross, including SF-3 lots where duplexes were already allowed; judgment, widened)
+    value: 0.65
+    distribution: { type: uniform, min: 0.40, max: 0.90 }
+    units: share of single-family lots
+    source: >-
+      Ordinance 20231207-001 applies to lots zoned SF-1, SF-2 and SF-3, which hold most of the city's single-family
+      lots (SF-3 is the most common category). Not reached: single-family homes in other districts (SF-4A, SF-5,
+      SF-6, planned unit developments, multifamily zones) and lots under private deed restrictions or HOA covenants
+      limiting a lot to one home, common in post-1950 subdivisions. SF-3 lots could already hold two homes before
+      HOME, so for them the change is the third home. No pre-cutoff count of lots by zone or of deed-restricted lots
+      was found.
+    citation: https://services.austintexas.gov/edims/document.cfm?id=421611
+    rationale: A wide judgment range; the model's eligible lots are this share × lots with room.
+    evidence: judgment
+    last_reviewed: 2026-10-17
