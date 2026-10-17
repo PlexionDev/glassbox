@@ -43,6 +43,12 @@ def interval_score(actual: float, lo: float, hi: float, alpha: float = 0.2) -> f
     return (u - l) + (2 / alpha) * max(0.0, l - y) + (2 / alpha) * max(0.0, y - u)
 
 
+def med(x) -> float:
+    """Upper-middle median, the convention of cli/baseline-backtest.ts med."""
+    v = sorted(x)
+    return v[len(v) // 2]
+
+
 def clustered_mean(d: list[float], clusters: list[str]) -> dict:
     """Same estimator as model/src/forecastEval.ts clusteredMean."""
     n = len(d)
@@ -51,7 +57,7 @@ def clustered_mean(d: list[float], clusters: list[str]) -> dict:
     for x, c in zip(d, clusters):
         g[c] += x - mean
     G = len(g)
-    se = math.sqrt(G / (G - 1) * sum(v * v for v in g.values())) / n
+    se = math.sqrt(G / (G - 1) * sum(v * v for v in g.values())) / n if G > 1 else math.nan
     return {"mean": round(mean, 4), "se_clustered_by_state": round(se, 4), "states": G, "n": n}
 
 
@@ -105,7 +111,7 @@ def main() -> int:
     def table(rs: list[dict], e: list[float]) -> dict:
         cov = [1 if r["p10"] <= r["a"] <= r["p90"] else 0 for r in rs]
         return {"mean_abs_log_error": round(statistics.fmean(abs(x) for x in e), 4),
-                "bias_median_signed": round(statistics.median(e), 4),
+                "bias_median_signed": round(med(e), 4),
                 "interval_score_80": round(statistics.fmean(interval_score(r["a"], r["p10"], r["p90"]) for r in rs), 4),
                 "coverage_80": round(statistics.fmean(cov), 4)}
 
@@ -128,9 +134,9 @@ def main() -> int:
     red = []
     for _ in range(a.reps):
         idx = [i for _k in keys for i in by_state[keys[rng.randrange(len(keys))]]]
-        red.append(abs(statistics.median(e_prod[i] for i in idx)) - abs(statistics.median(e_cand[i] for i in idx)))
+        red.append(abs(med(e_prod[i] for i in idx)) - abs(med(e_cand[i] for i in idx)))
     red.sort()
-    point = abs(statistics.median(e_prod)) - abs(statistics.median(e_cand))
+    point = abs(med(e_prod)) - abs(med(e_cand))
     se_red = statistics.stdev(red)
     crit_a = {"reduction": round(point, 4), "bootstrap_se": round(se_red, 4),
               "bootstrap_ci95": [round(red[int(0.025 * a.reps)], 4), round(red[int(0.975 * a.reps) - 1], 4)],
@@ -155,10 +161,10 @@ def main() -> int:
         org = defaultdict(list)
         for r in rs:
             org[r["o"]].append(log_err(r["a"], r["m"]))
-        return {"by_horizon_year_annual": {h: round(statistics.median(v), 3) for h, v in sorted(hz.items())},
-                "by_type_horizon_year_annual": {t: {h: round(statistics.median(th[(t, h)]), 3) for h in range(1, 6)} for t in ("rural", "suburban", "urban")},
-                "by_type_five_year_total": {t: round(statistics.median(v), 3) for t, v in sorted(five.items())},
-                "by_origin": {o: round(statistics.median(v), 3) for o, v in sorted(org.items())}}
+        return {"by_horizon_year_annual": {h: round(med(v), 3) for h, v in sorted(hz.items())},
+                "by_type_horizon_year_annual": {t: {h: round(med(th[(t, h)]), 3) for h in range(1, 6)} for t in ("rural", "suburban", "urban")},
+                "by_type_five_year_total": {t: round(med(v), 3) for t, v in sorted(five.items())},
+                "by_origin": {o: round(med(v), 3) for o, v in sorted(org.items())}}
 
     hs = [H[r["g"]] for r in rows if r["g"] in H]
     out = {
