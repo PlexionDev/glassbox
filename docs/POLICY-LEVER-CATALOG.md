@@ -110,3 +110,21 @@ Every P1 lever ships with: sourced parameter ranges, an evidence grade (strong /
 
 ## What to disclose (D)
 Builder's remedy, CEQA/NEPA reform, vacancy taxes, short-term rental rules, investor caps, homebuyer aid, energy/elevator code changes, migration: each listed in the limits section with the direction it would likely push results and why it isn't modeled.
+
+---
+
+## Corrections from the statute register (D-105, checked against primary text 2026-10-17)
+The rows above are kept as written; where they differ from the primary text, the register (validation/statute_register.json, docs/STATUTE-REGISTER.md) governs:
+- **GA SB 447:** no 60-day clock. A 45-day clock covers land-disturbance permits; a missed deadline brings a fee refund and mandamus, not deemed approval. Private-provider inspection reports are deemed approved after 2 business days.
+- **AZ third-party review:** SB 1353 (2025, A.R.S. 9-470.01); triggered after 15 working days; the city picks the reviewer; cities of 30,000+ only.
+- **KS SB 418:** short title "by-right housing development act" (not "HOME Act"); the 3,000 sq ft lot applies to homes under 2,500 sq ft; third-party review after 30 days is a local opt-in.
+- **ME LD 1829:** as amended (P.L. 2026 c.733), 5,000 sq ft applies in growth areas only (10,000 sq ft outside); sewered or growth-area lots get 4 units, not 3.
+- **UT HB 184:** a 2026 bill that did not pass. Utah's infrastructure fund is HB 492 (2026, $100M), not HB 68; the "~200,000 latent lots" figure is secondary only.
+- **PA SB 1346, PA HB 2109, PA $1B infrastructure fund:** none is law (SB 1346's 14-day clause covers ADUs only; the $1B fund was not in the signed 2026-27 budget). They remain modeled or listed as pending proposals, not as enacted law.
+- **CA SB 6:** housing becomes an allowed use, but not by right or ministerial. **ME LD 997:** units within existing buildings only, required from 2027-07-01. **FL Live Local 2023 parking:** "consider" only; mandatory reductions came in 2024.
+- **VA manufactured housing:** only homes converted to real property, under 5 years old at occupancy, on individual lots.
+- **OR rent stabilization:** the lesser of 7% + CPI or 10%.
+- **Pittsburgh:** the state's $22M funds mixed-use projects, not conversions only.
+- **ROAD Act:** the "21st Century ROAD to Housing Act", Pub. L. 119-101, law on 2026-07-11 without signature; chassis change Sec. 301; single-stair guidance Sec. 102; the investor provision is a purchase ban, not an ownership cap.
+- **UT SB 168:** 2024. **TN, TX, ID single-stair:** local options (counted as local-option adopters, not statewide mandates).
+- **Secondary only (not encoded until verified):** NH HB 631 (official site unreachable; retry pending), Pew's commercial-land state count, the "19 states + DC" single-stair count, and the Novogradac LIHTC estimate.
