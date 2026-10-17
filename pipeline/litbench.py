@@ -302,6 +302,107 @@ def t2() -> None:
     write_forecast("t2", body, [r15, r1415], code)
 
 
+# --- T9: metro demand-shock response ----------------------------------------------------------------------------
+T9_DATA = ROOT / "outputs/litbench/t9_data"
+T9_SHOCK = "jobs=0.01,lf=0.01"
+
+
+def t9_data() -> tuple[Path, int]:
+    """Today's processed tables with the sealed county-years dropped from the county permit table at load (D-087): every
+    other file is a link to data/processed (read only), the permit table a filtered copy. Only row counts of sealed rows
+    are taken."""
+    from pipeline.sealed import drop_sealed, sealed_expr
+    T9_DATA.mkdir(parents=True, exist_ok=True)
+    for f in PROCESSED.iterdir():
+        dest = T9_DATA / f.name
+        if f.name == "permits_county_annual.parquet":
+            continue
+        if not dest.exists() and not dest.is_symlink():
+            dest.symlink_to(f.resolve())
+    full = pl.read_parquet(PROCESSED / "permits_county_annual.parquet")
+    n_sealed = full.select(sealed_expr().sum()).item()
+    drop_sealed(full).write_parquet(T9_DATA / "permits_county_annual.parquet", compression="snappy")
+    return T9_DATA, n_sealed
+
+
+def ct_overlap(old_counties: list[str]) -> dict[str, float]:
+    """Connecticut planning region -> share of its 2010 homes in the given 1999 counties (towns summed with the Census
+    town-to-region crosswalk, as adapters/national/census_counties_2010.py does)."""
+    from adapters.national.census_bps import CROSSWALK, parse_crosswalk
+    from adapters.national.census_counties_2010 import TOWNS, _gazetteer
+    raw = ROOT / "data/raw_asof/counties_2010"
+    region_of = {town: region for town, (region, _) in parse_crosswalk(raw / CROSSWALK).items()}
+    towns = _gazetteer(raw / TOWNS).filter(pl.col("geoid").str.starts_with("09") & ~pl.col("geoid").str.ends_with("00000"))
+    towns = towns.with_columns(region=pl.col("geoid").str.slice(5, 5).replace_strict(region_of, default=None), old=pl.col("geoid").str.slice(0, 5))
+    if towns["region"].null_count():
+        raise SystemExit("T9: Connecticut towns with no planning region")
+    g = towns.group_by("region").agg(total=pl.col("housing_units").sum(), inside=pl.col("housing_units").filter(pl.col("old").is_in(old_counties)).sum())
+    return {r["region"]: r["inside"] / r["total"] for r in g.iter_rows(named=True) if r["inside"] > 0}
+
+
+def t9() -> None:
+    code = check_pinned()
+    sp, _ = spec("t9")
+    data, n_sealed = t9_data()
+    metros = sp["metros"]
+    if len(metros) != 93:
+        raise SystemExit(f"T9: spec lists {len(metros)} metros, expected 93")
+    states = sorted({g[:2] for m in metros for g in m["county_fips_1999"]})
+    runs, med = [], {"base": {}, "shock": {}}
+    excluded: dict[str, list] = {}
+    for st in states:
+        for kind, extra in (("base", []), ("shock", ["--demand-shock", T9_SHOCK])):
+            r = run_model(["--data-dir", str(data.relative_to(ROOT)), *extra], RUNS / f"t9/{kind}/{st}", st)
+            runs.append(r)
+            for c in r["baseline"]["counties"]:
+                med[kind][c["geoid"]] = c["five_year_total"]["p50"]
+            excluded[st] = [e.get("geoid") if isinstance(e, dict) else e for e in r.get("excluded_counties", [])]
+        print(f"T9 state {st}: {len(med['base'])} counties so far", flush=True)
+    hu = dict(pl.read_parquet(PROCESSED / "decennial_occupancy_county.parquet").filter(pl.col("year") == 2020).select("geoid", "housing_units").iter_rows())
+    rows = []
+    for m in metros:
+        olds = m["county_fips_1999"]
+        weights = {g: 1.0 for g in olds if not g.startswith("09")}
+        ct: dict[str, float] = {}
+        if any(g.startswith("09") for g in olds):
+            ct = ct_overlap([g for g in olds if g.startswith("09")])
+            weights.update(ct)
+        have = {g: w for g, w in weights.items() if g in med["base"] and g in med["shock"]}
+        missing = sorted(set(weights) - set(have))
+        pb = sum(med["base"][g] * w for g, w in have.items())
+        ps = sum(med["shock"][g] * w for g, w in have.items())
+        ct_ok = not any(g.startswith("09") for g in missing)  # Connecticut's 1999 counties are covered when every overlapping region has a result
+        cov_den = sum(hu.get(g, 0) for g in olds)
+        cov_num = sum(hu.get(g, 0) for g in olds if (g.startswith("09") and ct_ok) or g in have)
+        rows.append({"metro": m["metro"], "area_code_1999": m["area_code_1999"], "counties": len(olds),
+                     "counties_used": sorted(have), **({"ct_planning_region_overlap": {k: round(v, 4) for k, v in sorted(ct.items())}} if ct else {}),
+                     "counties_missing": missing, "housing_units_2020_covered_share": round(cov_num / cov_den, 4) if cov_den else None,
+                     "p_base": pb, "p_shock": ps, "R": round((ps - pb) / pb, 6) if pb > 0 else None})
+    rs = [r["R"] for r in rows if r["R"] is not None]
+    body = {
+        "headline": f"R_m computed for {len(rs)} of 93 metros (median R {sorted(rs)[len(rs) // 2]:.4f}); compared with the sealed elasticities by rank only",
+        "forecast": {"quantity": "R_m = (P_shock - P_base) / P_base, P = sum over the metro's counties of the median five-year baseline permit total",
+                     "table": rows},
+        "method": {
+            "model": "today's production settings and data (cli/run.ts, default horizon), one run per state with and without the shock, --sensitivity skip (no effect on the baseline)",
+            "shock": f"--demand-shock {T9_SHOCK} (one percentage point more annual job and labour-force growth in every county)",
+            "states": states,
+            "sealed_county_years": f"dropped from the county permit table at load (D-087, validation/sealed_county_years.json): {n_sealed} rows, values never read; "
+                                   "a county missing years is left out of the run by the model (excluded_counties)",
+            "excluded_counties_by_state": {k: v for k, v in excluded.items() if v},
+            "connecticut": "1999 NECMA counties mapped to the 2022 planning regions with the Census town-to-region crosswalk "
+                           "(ct_cou_to_cousub_crosswalk.txt); each region's median is weighted by the share of its 2010 homes (Gazetteer towns) in the metro's 1999 counties",
+            "coverage": "share of the metro's 2020 Census housing units (decennial_occupancy_county, 1999 county codes) in counties with a result; Connecticut counted as covered when every overlapping region has a result",
+            "p_values": "sums of county medians (not the median of the sum), as the spec defines",
+        },
+        "runs": [{"run_id": r["run_id"], "command": r["_command"]} for r in runs],
+    }
+    write_forecast("t9", body, runs, code)
+    # The spec names this file for the committed output; same content.
+    src = LB / SPEC_DIRS["t9"] / "forecast.json"
+    (LB / SPEC_DIRS["t9"] / "glassbox_forecast.json").write_bytes(src.read_bytes())
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("command", choices=["build", "refit", "t2", "t9", "t3", "t5", "s8"])
