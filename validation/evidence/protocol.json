@@ -1,0 +1,236 @@
+{
+ "registered": "2026-10-17",
+ "registered_before_search": true,
+ "weakness": "W1 (docs/WEAKNESSES.md)",
+ "decision": "D-106",
+ "experiments_reserved": [
+  "E-072",
+  "E-073",
+  "E-074",
+  "E-075"
+ ],
+ "purpose": "For every key parameter, collect every credible published estimate of the same quantity, combine them (random-effects pool where comparable, otherwise a documented range synthesis), and compare the result with the Glassbox range.",
+ "key_parameter_selection": "Parameters that drive results most per the Sobol panel (validation/sensitivity_sobol.json, E-061, configurations A-C, Pennsylvania and New Hampshire) and the one-at-a-time tornado in each run's sensitivity block, plus the parameter groups W1 names and the supply-to-rent and supply-to-price elasticities W6 will need.",
+ "key_parameters": [
+  {
+   "key": "K1",
+   "priority": 1,
+   "name": "Output response to development cost",
+   "glassbox_ids": [
+    "yield_dispersion",
+    "share_penciling_now"
+   ],
+   "literature_quantity": "Percent change in new residential construction (permits/starts/completions) per 1% change in price or development cost (flow elasticity); Glassbox reports it as implied_output_response_per_1pct_cost_cut",
+   "why_key": "Sobol ST 0.42 (parking) and 0.80 (fees) for yield_dispersion, 0.09-0.18 for share_penciling_now; top or second tornado bar in fees, parking, missing middle, TOD"
+  },
+  {
+   "key": "K2",
+   "priority": 2,
+   "name": "Cost per parking space",
+   "glassbox_ids": [
+    "parking_cost_per_space",
+    "adu_surface_parking_cost"
+   ],
+   "literature_quantity": "Construction cost per space by type (surface, structured, underground), USD of a stated year, land excluded",
+   "why_key": "Sobol ST 0.40 (parking); first tornado bar in parking"
+  },
+  {
+   "key": "K3",
+   "priority": 3,
+   "name": "Parking built after minimums are removed",
+   "glassbox_ids": [
+    "parking_share_dropped",
+    "parking_spaces_required_per_unit"
+   ],
+   "literature_quantity": "Share of previously required spaces not built after a minimum is removed or cut; typical minimum spaces per multifamily home",
+   "why_key": "Sobol ST 0.11-0.12 each (parking)"
+  },
+  {
+   "key": "K4",
+   "priority": 4,
+   "name": "ADU uptake outside California",
+   "glassbox_ids": [
+    "adu_transfer_factor_outside_ca"
+   ],
+   "literature_quantity": "ADU permits per 1,000 single-family homes (or lots) per year after a by-right ADU reform, outside California, as a ratio to California's mature rate",
+   "why_key": "First tornado bar and decisive assumption in the ADU scenario outside California"
+  },
+  {
+   "key": "K5",
+   "priority": 6,
+   "name": "ADU uptake vs home values",
+   "glassbox_ids": [
+    "adu_uptake_home_value_elasticity"
+   ],
+   "literature_quantity": "Elasticity of ADU production per lot with respect to local home values",
+   "why_key": "Fifth tornado bar in the ADU scenario"
+  },
+  {
+   "key": "K6",
+   "priority": 5,
+   "name": "Missing-middle uptake",
+   "glassbox_ids": [
+    "mm_portland_rate_per_1000",
+    "mm_share_penciling_portland"
+   ],
+   "literature_quantity": "Middle-housing (2-6 home) homes permitted per 1,000 eligible single-family lots per year after a reform",
+   "why_key": "First tornado bar in missing middle"
+  },
+  {
+   "key": "K7",
+   "priority": 7,
+   "name": "Fee pass-through and fee response",
+   "glassbox_ids": [
+    "fee_response_ramp_years",
+    "share_penciling_now",
+    "yield_dispersion"
+   ],
+   "literature_quantity": "Incidence of impact/development fees (change in new-home price or land price per $1 of fee) and effect of fees on the quantity of construction",
+   "why_key": "Fee scenario runs only through cost; checks the K1 response with fee-specific evidence"
+  },
+  {
+   "key": "K8",
+   "priority": 10,
+   "name": "Demand absorption",
+   "glassbox_ids": [
+    "demand_vacancy_response",
+    "demand_job_decline_response",
+    "demand_labour_force_decline_response",
+    "demand_absorption_floor",
+    "demand_healthy_vacancy"
+   ],
+   "literature_quantity": "Natural/healthy vacancy rate; response of absorption or construction to excess vacancy and to employment change",
+   "why_key": "W1 names it; judgment parameters"
+  },
+  {
+   "key": "K9",
+   "priority": 8,
+   "name": "Required return",
+   "glassbox_ids": [
+    "risk_premium_small_builder",
+    "rate_passthrough"
+   ],
+   "literature_quantity": "Spread of required residential property/development returns over the 10-year Treasury; pass-through of Treasury yields to cap rates",
+   "why_key": "W1 names it; judgment parameters on the sensitivity panel"
+  },
+  {
+   "key": "K10",
+   "priority": 5,
+   "name": "Transit-oriented upzoning effect",
+   "glassbox_ids": [
+    "tod_five_year_share_of_stock"
+   ],
+   "literature_quantity": "Added homes over about five years from an upzoning (transit-area or general), as a share of the affected area's housing stock",
+   "why_key": "First tornado bar in TOD"
+  },
+  {
+   "key": "K11",
+   "priority": 9,
+   "name": "Baseline trend and persistence",
+   "glassbox_ids": [
+    "trend_damping",
+    "mean_reversion_halfwidth"
+   ],
+   "literature_quantity": "Damped-trend parameter phi in permit/starts forecasting; first-order persistence of annual housing permits/starts",
+   "why_key": "Sobol configuration B: trend persistence adds ST 0.04-0.08"
+  },
+  {
+   "key": "K12",
+   "priority": 11,
+   "name": "W6: supply-to-rent and supply-to-price elasticities",
+   "glassbox_ids": [],
+   "literature_quantity": "Percent change in rents (and prices) per 1% added housing supply (inverse demand elasticity), local and metro; price elasticity of housing supply (stock)",
+   "why_key": "Not used by the model today; collected for the W6 price-and-rent module"
+  }
+ ],
+ "search": {
+  "indexes": [
+   "Google Scholar",
+   "SSRN",
+   "NBER working papers",
+   "RePEc/IDEAS",
+   "Federal Reserve working papers (Board FEDS and regional banks)",
+   "government reports (city and state planning departments, HUD PD&R, CBO, GAO, state housing agencies)",
+   "university research centres (Terner Center, Furman Center, Harvard JCHS, Lincoln Institute, UCLA Lewis Center)"
+  ],
+  "terms": {
+   "K1": [
+    "price elasticity of housing supply new construction",
+    "housing starts elasticity price",
+    "elasticity of residential construction cost",
+    "supply elasticity permits metropolitan"
+   ],
+   "K2": [
+    "parking structure construction cost per space",
+    "cost of surface parking space",
+    "cost of underground parking per space"
+   ],
+   "K3": [
+    "parking minimum removal developers parking supplied",
+    "parking reform effect on parking provision",
+    "minimum parking requirements binding"
+   ],
+   "K4": [
+    "accessory dwelling unit permits per single-family home",
+    "ADU production after reform Oregon Washington Seattle Portland",
+    "ADU annual report permits"
+   ],
+   "K5": [
+    "accessory dwelling unit production home values regression",
+    "determinants of ADU construction"
+   ],
+   "K6": [
+    "middle housing permits after reform Portland Spokane Minneapolis",
+    "duplex triplex legalization effect construction",
+    "upzoning single-family missing middle production"
+   ],
+   "K7": [
+    "impact fee incidence house price",
+    "impact fees effect on residential construction",
+    "development fees pass through"
+   ],
+   "K8": [
+    "natural vacancy rate housing",
+    "rental vacancy construction response",
+    "employment growth housing construction elasticity"
+   ],
+   "K9": [
+    "cap rate spread Treasury pass-through",
+    "required return residential development hurdle rate",
+    "cap rates interest rates elasticity"
+   ],
+   "K10": [
+    "upzoning effect on housing construction",
+    "transit-oriented upzoning housing supply",
+    "Auckland Unitary Plan upzoning"
+   ],
+   "K11": [
+    "damped trend forecasting housing starts",
+    "persistence housing permits autoregressive"
+   ],
+   "K12": [
+    "effect of new housing supply on rents",
+    "inverse demand elasticity housing",
+    "new construction nearby rents",
+    "housing supply rent elasticity metropolitan"
+   ]
+  },
+  "also": "Backward and forward citation chasing from each included study and from review articles found."
+ },
+ "inclusion": [
+  "Published or publicly posted: peer-reviewed article, working paper (NBER, Fed, SSRN, university), or government / public research-centre report, readable or citable without a licence that restricts use.",
+  "Reports a number for the parameter's quantity, or one convertible by stated arithmetic (the conversion is recorded).",
+  "Data from the United States, or another high-income market (Canada, United Kingdom, Australia, New Zealand, Western Europe) flagged as such.",
+  "Any year; the year of the data is recorded."
+ ],
+ "exclusion": [
+  "Restricted sources: the list in CLAUDE.md section 1d and the Stage D rules (named in docs/EVIDENCE-BASE.md, Exclusions; JSON files may not name them under Rules Gate R12); each excluded study is recorded with the reason.",
+  "Commercial closed-licence market data (cap-rate vendors, brokerage research) as a source of numbers; may be named as context only.",
+  "Advocacy pieces without a stated method, duplicates of the same estimate (the later or peer-reviewed version is kept), and estimates of a different quantity that cannot be converted."
+ ],
+ "synthesis": {
+  "pooling": "DerSimonian-Laird random-effects in pure Python (validation/evidence/meta.py) when at least three estimates share quantity and units and report a standard error or a confidence interval from which one can be recovered. Report the pooled estimate, its 95% CI, the 95% prediction interval (t with k-2 df, Higgins-Thompson-Spiegelhalter 2009), tau^2, Q and I^2. Elasticities and ratios are pooled on the scale reported (log scale where the estimates are ratios).",
+  "range_synthesis": "Otherwise: list every included estimate, report min, median and max, the spread by method, and say why pooling is not valid.",
+  "comparison_rule": "A Glassbox range DEVIATES if (a) its central value lies outside the literature's 95% prediction interval (pooled) or outside the min-max of included estimates (range synthesis), or (b) it excludes the pooled estimate / synthesis median, or (c) it is narrower than the literature's 95% CI (pooled) or the interquartile range of included estimates (range synthesis) where those quantities are comparable. Each deviation gets either an experiment (E-072..E-075) that changes the range, or a written justification in D-106 (for example a value fitted on California data the literature does not cover, or a literature quantity that differs from the model's)."
+ }
+}
