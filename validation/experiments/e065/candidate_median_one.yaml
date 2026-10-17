@@ -1,0 +1,34 @@
+# E-065 candidate (median_one): insert into assumptions/scenarios.yaml before adu_ramp_years, then run golden in both modes
+# and accept under E-065. Without these entries the county noise in runAduBenchmark is off (production today).
+  - id: adu_place_noise_sd
+    label: County-to-county variation in ADU uptake beyond the model's inputs (log scale, standard deviation)
+    value: 0.61
+    distribution: { type: fixed }
+    units: standard deviation of log uptake
+    source: Glassbox hide-one-county fit (validation/adu_place_noise.json, E-065, D-089)
+    citation: >-
+      California tuning counties 2022–2023 (34 counties, 66 county-years; D-082 hold-out guard): each county's ADU
+      permits estimated from the other counties' levels; residual variance of log(observed + 0.5) 0.487, minus the
+      spread the parameter draws already give (0.041) and count noise (0.077), leaves s = 0.607 (90% county
+      bootstrap 0.41–0.74; leaving one county out 0.53–0.63).
+    rationale: >-
+      Places with the same rents, costs, home values and stock still build ADUs at different rates. Each county's
+      uptake is multiplied by a lognormal term drawn independently per county and draw and held for all five
+      years. County ranges widen; state totals widen only through the sum of independent county terms. The term
+      is symmetric and does not fix the model's tendency to run high.
+    evidence: derived
+    last_reviewed: 2026-10-16
+
+  - id: adu_place_noise_mean_one
+    label: ADU county variation centred on mean 1 (1) or median 1 (0)
+    value: 0
+    distribution: { type: fixed }
+    units: switch
+    source: E-065 (D-089)
+    citation: —
+    rationale: >-
+      0 = exp(s × z), median 1 (the registered form; state medians rise 4–23%, about 15–20% in large states). 1 = exp(s × z − s²/2), mean 1:
+      the uptake level is a ratio of sums over California counties (a mean), so this keeps expected totals at the
+      fitted level and lowers county medians by about 17%.
+    evidence: setting
+    last_reviewed: 2026-10-16

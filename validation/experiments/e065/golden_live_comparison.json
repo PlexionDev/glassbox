@@ -1,0 +1,199 @@
+{
+ "experiment": "E-065",
+ "what": "ADU benchmark five-year state totals and county ranges at golden live settings (300 draws, production seed): production (no noise) vs the two candidate forms of the county noise term, s = 0.61. Ratios: state P90-P10 width after/before; state P50 after/before; median over counties (P50 >= 5) of log(P90/P10) after/before and of county P50 after/before. 300 draws, so state ratios carry a few percent of sampling noise.",
+ "forms": {
+  "median1": "exp(s z): registered form; county medians unchanged, state medians rise because independent right-skewed county terms add up (mean exp(s^2/2) = 1.20)",
+  "mean1": "exp(s z - s^2/2): secondary added after the run; keeps expected totals at the fitted level (the uptake level is a ratio of sums, a mean); county medians fall by exp(-s^2/2) = 0.83"
+ },
+ "states": {
+  "42": {
+   "before": {
+    "p10": 3134,
+    "p50": 5124,
+    "p90": 8802
+   },
+   "median1": {
+    "p10": 3576,
+    "p50": 5913,
+    "p90": 10988,
+    "state_width_ratio": 1.31,
+    "state_p50_ratio": 1.154,
+    "county_logwidth_ratio_median": 1.56,
+    "county_p50_ratio_median": 1.0,
+    "counties": 53
+   },
+   "mean1": {
+    "p10": 2970,
+    "p50": 4911,
+    "p90": 9129,
+    "state_width_ratio": 1.09,
+    "state_p50_ratio": 0.958,
+    "county_logwidth_ratio_median": 1.56,
+    "county_p50_ratio_median": 0.826,
+    "counties": 53
+   }
+  },
+  "33": {
+   "before": {
+    "p10": 15,
+    "p50": 27,
+    "p90": 42
+   },
+   "median1": {
+    "p10": 15,
+    "p50": 28,
+    "p90": 58,
+    "state_width_ratio": 1.59,
+    "state_p50_ratio": 1.037,
+    "county_logwidth_ratio_median": 1.62,
+    "county_p50_ratio_median": 0.964,
+    "counties": 2
+   },
+   "mean1": {
+    "p10": 12,
+    "p50": 23,
+    "p90": 48,
+    "state_width_ratio": 1.33,
+    "state_p50_ratio": 0.852,
+    "county_logwidth_ratio_median": 1.52,
+    "county_p50_ratio_median": 0.81,
+    "counties": 2
+   }
+  },
+  "06": {
+   "before": {
+    "p10": 34433,
+    "p50": 45673,
+    "p90": 59896
+   },
+   "median1": {
+    "p10": 37802,
+    "p50": 52960,
+    "p90": 75579,
+    "state_width_ratio": 1.48,
+    "state_p50_ratio": 1.16,
+    "county_logwidth_ratio_median": 2.19,
+    "county_p50_ratio_median": 0.985,
+    "counties": 52
+   },
+   "mean1": {
+    "p10": 31402,
+    "p50": 44008,
+    "p90": 62827,
+    "state_width_ratio": 1.23,
+    "state_p50_ratio": 0.964,
+    "county_logwidth_ratio_median": 2.16,
+    "county_p50_ratio_median": 0.816,
+    "counties": 52
+   }
+  },
+  "48": {
+   "before": {
+    "p10": 12101,
+    "p50": 19976,
+    "p90": 31670
+   },
+   "median1": {
+    "p10": 14502,
+    "p50": 23323,
+    "p90": 39787,
+    "state_width_ratio": 1.29,
+    "state_p50_ratio": 1.168,
+    "county_logwidth_ratio_median": 1.76,
+    "county_p50_ratio_median": 1.0,
+    "counties": 108
+   },
+   "mean1": {
+    "p10": 12043,
+    "p50": 19371,
+    "p90": 33068,
+    "state_width_ratio": 1.07,
+    "state_p50_ratio": 0.97,
+    "county_logwidth_ratio_median": 1.71,
+    "county_p50_ratio_median": 0.833,
+    "counties": 108
+   }
+  },
+  "12": {
+   "before": {
+    "p10": 6179,
+    "p50": 10882,
+    "p90": 19424
+   },
+   "median1": {
+    "p10": 7591,
+    "p50": 12719,
+    "p90": 24023,
+    "state_width_ratio": 1.24,
+    "state_p50_ratio": 1.169,
+    "county_logwidth_ratio_median": 1.71,
+    "county_p50_ratio_median": 1.004,
+    "counties": 43
+   },
+   "mean1": {
+    "p10": 6303,
+    "p50": 10563,
+    "p90": 19955,
+    "state_width_ratio": 1.03,
+    "state_p50_ratio": 0.971,
+    "county_logwidth_ratio_median": 1.66,
+    "county_p50_ratio_median": 0.833,
+    "counties": 43
+   }
+  },
+  "39": {
+   "before": {
+    "p10": 1635,
+    "p50": 3517,
+    "p90": 7240
+   },
+   "median1": {
+    "p10": 1933,
+    "p50": 4208,
+    "p90": 8140,
+    "state_width_ratio": 1.11,
+    "state_p50_ratio": 1.196,
+    "county_logwidth_ratio_median": 1.46,
+    "county_p50_ratio_median": 1.0,
+    "counties": 60
+   },
+   "mean1": {
+    "p10": 1605,
+    "p50": 3495,
+    "p90": 6761,
+    "state_width_ratio": 0.92,
+    "state_p50_ratio": 0.994,
+    "county_logwidth_ratio_median": 1.45,
+    "county_p50_ratio_median": 0.818,
+    "counties": 60
+   }
+  },
+  "53": {
+   "before": {
+    "p10": 2658,
+    "p50": 4379,
+    "p90": 7336
+   },
+   "median1": {
+    "p10": 2842,
+    "p50": 5366,
+    "p90": 9764,
+    "state_width_ratio": 1.48,
+    "state_p50_ratio": 1.225,
+    "county_logwidth_ratio_median": 1.74,
+    "county_p50_ratio_median": 1.0,
+    "counties": 31
+   },
+   "mean1": {
+    "p10": 2360,
+    "p50": 4456,
+    "p90": 8111,
+    "state_width_ratio": 1.23,
+    "state_p50_ratio": 1.018,
+    "county_logwidth_ratio_median": 1.77,
+    "county_p50_ratio_median": 0.833,
+    "counties": 31
+   }
+  }
+ }
+}

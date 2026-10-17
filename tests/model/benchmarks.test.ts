@@ -27,6 +27,9 @@ const scen = parse(readFileSync("assumptions/scenarios.yaml", "utf8")) as Assump
 const D = 1000;
 const years = [2027, 2028, 2029, 2030, 2031];
 const params = drawParameters([scen], scen.parameters.map((p) => p.id), D, 11);
+// ADU county noise (E-065) is off in production until a candidate stanza is adopted (D-089); its test sets it.
+const noisy = new Map(params);
+noisy.set("adu_place_noise_sd", new Float64Array(D).fill(0.61));
 const ref = { name: "Reference", medianGrossRent: 2000 };
 const county = (over: Partial<CountyContext> = {}): CountyContext => ({
   geoid: "1", name: "C", sfDetached: 100000, medianGrossRent: 1500, costScaler: 1, valuationPerUnit: 300000,
@@ -68,6 +71,34 @@ test("ADU: counties sum to the state draw by draw (via totals of two identical c
   const one = adu([county()]);
   const two = adu([county({ geoid: "1" }), county({ geoid: "2" })]);
   for (let d = 0; d < D; d++) assert.ok(Math.abs(two.stateTotalDraws[d]! - 2 * one.stateTotalDraws[d]!) < 1e-6);
+});
+
+test("ADU county noise (E-065): wider county range, median about the same, independent counties, deterministic", () => {
+  // Absent parameter (production today) = no noise; a zero spread = no noise either.
+  const zero = new Map(params);
+  zero.set("adu_place_noise_sd", new Float64Array(D));
+  const run = (p: typeof params, counties: CountyContext[]) => runAduBenchmark({ counties, reference: ref, treasury10y: 0.043, years, draws: D, params: p, minSqft: 600, calibration, seed: 5 });
+  const quiet = run(params, [county()]), loud = run(noisy, [county()]);
+  const w = (r: typeof quiet) => Math.log(r.state.total.p90 / r.state.total.p10);
+  assert.ok(w(loud) > w(quiet) + 1, `log width ${w(quiet)} -> ${w(loud)}`);
+  assert.ok(Math.abs(Math.log(loud.state.total.p50 / quiet.state.total.p50)) < 0.15, "median about unchanged");
+  // Same seed and county = same draws; another county draws its own noise.
+  const off = run(zero, [county()]);
+  for (let d = 0; d < D; d++) assert.equal(off.stateTotalDraws[d], quiet.stateTotalDraws[d]);
+  // Mean-1 form (E-065 secondary): county median falls by about exp(−s²/2), the mean stays about the same.
+  const m1 = new Map(noisy);
+  m1.set("adu_place_noise_mean_one", new Float64Array(D).fill(1));
+  const meanOne = run(m1, [county()]);
+  assert.ok(Math.abs(Math.log(meanOne.state.total.p50 / loud.state.total.p50) + 0.61 ** 2 / 2) < 0.03, "median shifted by −s²/2");
+  const again = run(noisy, [county()]);
+  for (let d = 0; d < D; d++) assert.equal(again.stateTotalDraws[d], loud.stateTotalDraws[d]);
+  const two = run(noisy, [county({ geoid: "1" }), county({ geoid: "2" })]);
+  let differ = 0;
+  for (let d = 0; d < D; d++) if (Math.abs(two.countyTotalDraws![0]![d]! - two.countyTotalDraws![1]![d]!) > 1e-9) differ++;
+  assert.ok(differ > D * 0.9, "counties draw independent noise");
+  // Independent county terms: the state's relative width is narrower than one county's.
+  const many = run(noisy, Array.from({ length: 20 }, (_, i) => county({ geoid: String(100 + i) })));
+  assert.ok(w(many) < w(loud) * 0.7, `20 counties ${w(many)} vs one ${w(loud)}`);
 });
 
 test("fee: P after a cost cut — no cut changes nothing; any cut raises P", () => {
