@@ -478,6 +478,12 @@
       "decision": "D-131",
       "note": "Rate restated on the eligible-lot basis (no T5 input): in-sample 1,647 (80% 912-2,727) gross, ratio 9.04; the paper's count is below p10. Expected; not offset.",
       "result_file": "validation/experiments/e095/result.json"
+     },
+     "followup_e096": {
+      "experiment": "E-096",
+      "decision": "D-132",
+      "note": "Splits through the value-based pencil test: in-sample 1,203 (80% 630-2,099) gross, ratio 6.60; the paper's count is below p10.",
+      "result_file": "validation/experiments/e096/result.json"
      }
     }
    },

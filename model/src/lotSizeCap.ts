@@ -18,8 +18,9 @@
  *              caps; caps differ through M1 (the split threshold) only. Kansas's size condition (homes under
  *              2,500 sq ft) is not applied to splits: homes on 3,000 sq ft lots are taken as all under it.
  *           Each county is its own reference, so local rent, cost and hazards cancel (no out-of-state reference
- *           county and no 1-unit hazard prototype: both deferred, D-098 amendment); the Houston rate is therefore
- *           NOT adjusted for market strength, which its range must carry.
+ *           county and no 1-unit hazard prototype: both deferred, D-098 amendment). E-096: with a split reference (the
+ *           CLI passes Harris County, Houston's citywide market) the rate is scaled by the value-based split pencil
+ *           test (splitValueYield / splitPencilFactor below), so county values and build costs shift it.
  *         Channel 2, new subdivisions (tracts of several acres laid out on smaller lots):
  *           M2 land cost per home falls by land share × take × (1 − cap ÷ today's new lot), raising the share of
  *              new single-family homes that pencil, as the parking benchmark does for a cost cut;

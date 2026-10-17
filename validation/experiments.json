@@ -3060,7 +3060,24 @@
     "lever2_NH_me_ld1829_5y": "272",
     "lever2_NH_id_s1352_5y": "118",
     "lever2_NH_tx_sb15_5y": "0"
-   }
+   },
+   "decision": "keep",
+   "after": {
+    "T5_in_sample_tuning": "gross 1,203 (80% 630-2,099), ratio 6.60 to 182 (was 9.04); net of demolitions and substitution 690 (356-1,203), 3.79 (was 5.17); beyond-Loop split pencil factor 0.77 (0.56-0.87); the paper's count is still below every p10. Run ddf762a4092a.",
+    "sb9_counties": "PASS: 47 California counties (>= 10,000 single-family detached homes), 18 with any tagged SB 9 / lot-split homes (237 homes, 114 tagged lot splits), 2022-2025. (a) Spearman with county median value 0.507 (90% 0.294-0.685); (b) with the E-096 mechanism 0.602 (0.406-0.755); E-095 mechanism (no pencil) 0.338 (0.094-0.557); log-log slope on value 0.32 among counties with any.",
+    "lever2_PA_ks_sb418_5y": "2,964 (1,483-5,335), 2.17% of baseline: splits 2,331 (was 3,374; splits 2,732)",
+    "lever2_PA_me_ld1829_5y": "2,068 (was 2,309)",
+    "lever2_PA_id_s1352_tx_sb15": "876, 44 (unchanged)",
+    "lever2_NH_ks_sb418_5y": "485 (237-903), 1.81%: splits 394 (was 373; 279)",
+    "lever2_NH_me_ld1829_5y": "348 (was 272)",
+    "lever2_NH_id_s1352_tx_sb15": "118, 0 (unchanged)",
+    "pa_counties": "split pencil factor above 1 in 4 of 67 (Chester 1.65, Bucks 1.48, Montgomery 1.30, Northampton 1.05); median 0.46. Split homes gain in Bucks (244 -> 459), Chester (183 -> 394), Montgomery (273 -> 446), Northampton, Delaware, Lehigh, Cumberland, Centre; largest losses Allegheny (520 -> 252), Westmoreland (186 -> 76), Luzerne (158 -> 55), Erie, Lackawanna; Philadelphia 45 -> 29 (its permit valuation per home is above Houston's).",
+    "reference": "Harris County: ACS median value 276,600 (live tables), 1-unit permit valuation 273,888 per home",
+    "plausibility_checks": "true for every variant in PA and NH",
+    "files": "validation/experiments/e096/houston_values.json, result.json, sb9_counties.json"
+   },
+   "note": "ADOPTED under the registered rule (goldens, tests, levers.validate, Rules Gate, the SB 9 cross-county check, lever 2 inside E-079's band). The value-based pencil test is supported outside Houston: California SB 9 activity rises with county home values and follows the mechanism's county pattern better than E-095's (0.60 vs 0.34). On T5 it explains only part of the gradient: beyond-Loop homes are worth 0.87 of the city's, which cuts splits there to about 0.77 of the citywide rate, not to the twentieth observed; the rest follows distance to downtown and neighbourhood redevelopment, which county or area values do not carry (the paper's logit). The SB 9 counts are sparse free-text tags (18 of 47 counties).",
+   "closed": "2026-10-17"
   }
  ]
 }
