@@ -491,6 +491,13 @@
       "note": "Similarity-weighted pooling replaces the value bands; T5 unchanged at 99 (53-167); still a tuning case, calibrated E-099.",
       "result_file": "validation/experiments/e102/result.json",
       "sb9_gate": "leave-one-out no-overshoot PASS (p10 24.7, p50 122.5 vs 100)"
+     },
+     "e103": {
+      "experiment": "E-103",
+      "decision": "D-140",
+      "note": "Per-place shrunk rates, similarity weights only; T5 unchanged at 98 (53-165); still a tuning case, calibrated E-099.",
+      "result_file": "validation/experiments/e103/result.json",
+      "sb9_gate": "leave-one-out no-overshoot PASS (p10 12.0, p50 73.1 vs 100)"
      }
     }
    },

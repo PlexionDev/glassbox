@@ -1,0 +1,835 @@
+{
+ "experiment": "E-103",
+ "decision": "D-140",
+ "limit": 0.5,
+ "rule": "PASS if no single place supplies more than 50% of any PA or NH county's prior weight (E-103)",
+ "summary": {
+  "42": {
+   "before_max_share": [
+    0.5049,
+    0.8898,
+    0.9321
+   ],
+   "before_houston_beyond_share": [
+    0.2056,
+    0.8898,
+    0.9321
+   ],
+   "after_max_share": [
+    0.0906,
+    0.1145,
+    0.374
+   ],
+   "after_houston_beyond_share": [
+    0.063,
+    0.0942,
+    0.374
+   ]
+  },
+  "33": {
+   "before_max_share": [
+    0.7103,
+    0.8672,
+    0.8889
+   ],
+   "before_houston_beyond_share": [
+    0.7103,
+    0.8672,
+    0.8889
+   ],
+   "after_max_share": [
+    0.0928,
+    0.1147,
+    0.2658
+   ],
+   "after_houston_beyond_share": [
+    0.0827,
+    0.0895,
+    0.1021
+   ]
+  }
+ },
+ "worst_after": {
+  "geoid": "42003",
+  "state": "42",
+  "before_max_place": "Houston beyond the Inner Loop (T5)",
+  "before_max_share": 0.6428,
+  "before_houston_beyond_share": 0.6428,
+  "after_max_place": "Houston beyond the Inner Loop (T5)",
+  "after_max_share": 0.374,
+  "after_houston_beyond_share": 0.374
+ },
+ "verdict": "PASS",
+ "counties": [
+  {
+   "geoid": "33001",
+   "state": "33",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.8775,
+   "before_houston_beyond_share": 0.8775,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.1183,
+   "after_houston_beyond_share": 0.0906
+  },
+  {
+   "geoid": "33003",
+   "state": "33",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.8672,
+   "before_houston_beyond_share": 0.8672,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.1049,
+   "after_houston_beyond_share": 0.0854
+  },
+  {
+   "geoid": "33005",
+   "state": "33",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.8889,
+   "before_houston_beyond_share": 0.8889,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.1071,
+   "after_houston_beyond_share": 0.0887
+  },
+  {
+   "geoid": "33007",
+   "state": "33",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.8395,
+   "before_houston_beyond_share": 0.8395,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.0928,
+   "after_houston_beyond_share": 0.0827
+  },
+  {
+   "geoid": "33009",
+   "state": "33",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.8672,
+   "before_houston_beyond_share": 0.8672,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.1022,
+   "after_houston_beyond_share": 0.0851
+  },
+  {
+   "geoid": "33011",
+   "state": "33",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.7103,
+   "before_houston_beyond_share": 0.7103,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.2658,
+   "after_houston_beyond_share": 0.1021
+  },
+  {
+   "geoid": "33013",
+   "state": "33",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.8792,
+   "before_houston_beyond_share": 0.8792,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.1147,
+   "after_houston_beyond_share": 0.0895
+  },
+  {
+   "geoid": "33015",
+   "state": "33",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.828,
+   "before_houston_beyond_share": 0.828,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.1367,
+   "after_houston_beyond_share": 0.0901
+  },
+  {
+   "geoid": "33017",
+   "state": "33",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.8496,
+   "before_houston_beyond_share": 0.8496,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.1526,
+   "after_houston_beyond_share": 0.1012
+  },
+  {
+   "geoid": "33019",
+   "state": "33",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.8854,
+   "before_houston_beyond_share": 0.8854,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.1044,
+   "after_houston_beyond_share": 0.0876
+  },
+  {
+   "geoid": "42001",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.8951,
+   "before_houston_beyond_share": 0.8951,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.1102,
+   "after_houston_beyond_share": 0.0905
+  },
+  {
+   "geoid": "42003",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.6428,
+   "before_houston_beyond_share": 0.6428,
+   "after_max_place": "Houston beyond the Inner Loop (T5)",
+   "after_max_share": 0.374,
+   "after_houston_beyond_share": 0.374
+  },
+  {
+   "geoid": "42005",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.9124,
+   "before_houston_beyond_share": 0.9124,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.1059,
+   "after_houston_beyond_share": 0.0917
+  },
+  {
+   "geoid": "42007",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.8657,
+   "before_houston_beyond_share": 0.8657,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.1871,
+   "after_houston_beyond_share": 0.1427
+  },
+  {
+   "geoid": "42009",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.8795,
+   "before_houston_beyond_share": 0.8795,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.0978,
+   "after_houston_beyond_share": 0.0859
+  },
+  {
+   "geoid": "42011",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.7925,
+   "before_houston_beyond_share": 0.7925,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.2493,
+   "after_houston_beyond_share": 0.1515
+  },
+  {
+   "geoid": "42013",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.8152,
+   "before_houston_beyond_share": 0.8152,
+   "after_max_place": "Houston beyond the Inner Loop (T5)",
+   "after_max_share": 0.2148,
+   "after_houston_beyond_share": 0.2148
+  },
+  {
+   "geoid": "42015",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.8714,
+   "before_houston_beyond_share": 0.8714,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.0968,
+   "after_houston_beyond_share": 0.0851
+  },
+  {
+   "geoid": "42017",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.6862,
+   "before_houston_beyond_share": 0.6862,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.2703,
+   "after_houston_beyond_share": 0.0959
+  },
+  {
+   "geoid": "42019",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.8885,
+   "before_houston_beyond_share": 0.8885,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.1318,
+   "after_houston_beyond_share": 0.099
+  },
+  {
+   "geoid": "42021",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.9321,
+   "before_houston_beyond_share": 0.9321,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.1334,
+   "after_houston_beyond_share": 0.1151
+  },
+  {
+   "geoid": "42023",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.8532,
+   "before_houston_beyond_share": 0.8532,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.0906,
+   "after_houston_beyond_share": 0.0831
+  },
+  {
+   "geoid": "42025",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.9097,
+   "before_houston_beyond_share": 0.9097,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.1136,
+   "after_houston_beyond_share": 0.0942
+  },
+  {
+   "geoid": "42027",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.8727,
+   "before_houston_beyond_share": 0.8727,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.1416,
+   "after_houston_beyond_share": 0.1008
+  },
+  {
+   "geoid": "42029",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.7821,
+   "before_houston_beyond_share": 0.7821,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.1691,
+   "after_houston_beyond_share": 0.0937
+  },
+  {
+   "geoid": "42031",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.8936,
+   "before_houston_beyond_share": 0.8936,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.0995,
+   "after_houston_beyond_share": 0.0875
+  },
+  {
+   "geoid": "42033",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.9173,
+   "before_houston_beyond_share": 0.9173,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.1056,
+   "after_houston_beyond_share": 0.0923
+  },
+  {
+   "geoid": "42035",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.885,
+   "before_houston_beyond_share": 0.885,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.0988,
+   "after_houston_beyond_share": 0.0866
+  },
+  {
+   "geoid": "42037",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.9131,
+   "before_houston_beyond_share": 0.9131,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.1201,
+   "after_houston_beyond_share": 0.0981
+  },
+  {
+   "geoid": "42039",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.9086,
+   "before_houston_beyond_share": 0.9086,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.1037,
+   "after_houston_beyond_share": 0.0904
+  },
+  {
+   "geoid": "42041",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.7476,
+   "before_houston_beyond_share": 0.7476,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.2931,
+   "after_houston_beyond_share": 0.1609
+  },
+  {
+   "geoid": "42043",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.7855,
+   "before_houston_beyond_share": 0.7855,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.2549,
+   "after_houston_beyond_share": 0.1719
+  },
+  {
+   "geoid": "42045",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.5049,
+   "before_houston_beyond_share": 0.5049,
+   "after_max_place": "Sacramento city",
+   "after_max_share": 0.1609,
+   "after_houston_beyond_share": 0.1563
+  },
+  {
+   "geoid": "42047",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.9278,
+   "before_houston_beyond_share": 0.9278,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.1124,
+   "after_houston_beyond_share": 0.0972
+  },
+  {
+   "geoid": "42049",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.7977,
+   "before_houston_beyond_share": 0.7977,
+   "after_max_place": "Houston beyond the Inner Loop (T5)",
+   "after_max_share": 0.2214,
+   "after_houston_beyond_share": 0.2214
+  },
+  {
+   "geoid": "42051",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.9271,
+   "before_houston_beyond_share": 0.9271,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.115,
+   "after_houston_beyond_share": 0.0985
+  },
+  {
+   "geoid": "42053",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.8927,
+   "before_houston_beyond_share": 0.8927,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.0967,
+   "after_houston_beyond_share": 0.0868
+  },
+  {
+   "geoid": "42055",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.9033,
+   "before_houston_beyond_share": 0.9033,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.121,
+   "after_houston_beyond_share": 0.0965
+  },
+  {
+   "geoid": "42057",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.8397,
+   "before_houston_beyond_share": 0.8397,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.0933,
+   "after_houston_beyond_share": 0.0827
+  },
+  {
+   "geoid": "42059",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.9032,
+   "before_houston_beyond_share": 0.9032,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.1019,
+   "after_houston_beyond_share": 0.0892
+  },
+  {
+   "geoid": "42061",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.8743,
+   "before_houston_beyond_share": 0.8743,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.0971,
+   "after_houston_beyond_share": 0.0854
+  },
+  {
+   "geoid": "42063",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.9115,
+   "before_houston_beyond_share": 0.9115,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.1049,
+   "after_houston_beyond_share": 0.0912
+  },
+  {
+   "geoid": "42065",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.894,
+   "before_houston_beyond_share": 0.894,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.0985,
+   "after_houston_beyond_share": 0.0874
+  },
+  {
+   "geoid": "42067",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.8852,
+   "before_houston_beyond_share": 0.8852,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.101,
+   "after_houston_beyond_share": 0.087
+  },
+  {
+   "geoid": "42069",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.8288,
+   "before_houston_beyond_share": 0.8288,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.2173,
+   "after_houston_beyond_share": 0.1645
+  },
+  {
+   "geoid": "42071",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.8255,
+   "before_houston_beyond_share": 0.8255,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.1973,
+   "after_houston_beyond_share": 0.1198
+  },
+  {
+   "geoid": "42073",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.9242,
+   "before_houston_beyond_share": 0.9242,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.1349,
+   "after_houston_beyond_share": 0.1126
+  },
+  {
+   "geoid": "42075",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.8897,
+   "before_houston_beyond_share": 0.8897,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.1479,
+   "after_houston_beyond_share": 0.1099
+  },
+  {
+   "geoid": "42077",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.6607,
+   "before_houston_beyond_share": 0.6607,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.2896,
+   "after_houston_beyond_share": 0.2016
+  },
+  {
+   "geoid": "42079",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.8548,
+   "before_houston_beyond_share": 0.8548,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.1964,
+   "after_houston_beyond_share": 0.1611
+  },
+  {
+   "geoid": "42081",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.9027,
+   "before_houston_beyond_share": 0.9027,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.1452,
+   "after_houston_beyond_share": 0.1128
+  },
+  {
+   "geoid": "42083",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.8975,
+   "before_houston_beyond_share": 0.8975,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.0968,
+   "after_houston_beyond_share": 0.0872
+  },
+  {
+   "geoid": "42085",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.9233,
+   "before_houston_beyond_share": 0.9233,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.1251,
+   "after_houston_beyond_share": 0.104
+  },
+  {
+   "geoid": "42087",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.9162,
+   "before_houston_beyond_share": 0.9162,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.1079,
+   "after_houston_beyond_share": 0.093
+  },
+  {
+   "geoid": "42089",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.898,
+   "before_houston_beyond_share": 0.898,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.1259,
+   "after_houston_beyond_share": 0.0979
+  },
+  {
+   "geoid": "42091",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.658,
+   "before_houston_beyond_share": 0.658,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.2957,
+   "after_houston_beyond_share": 0.0951
+  },
+  {
+   "geoid": "42093",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.8962,
+   "before_houston_beyond_share": 0.8962,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.1375,
+   "after_houston_beyond_share": 0.1045
+  },
+  {
+   "geoid": "42095",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.6976,
+   "before_houston_beyond_share": 0.6976,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.3284,
+   "after_houston_beyond_share": 0.1583
+  },
+  {
+   "geoid": "42097",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.9218,
+   "before_houston_beyond_share": 0.9218,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.1145,
+   "after_houston_beyond_share": 0.0971
+  },
+  {
+   "geoid": "42099",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.8979,
+   "before_houston_beyond_share": 0.8979,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.1076,
+   "after_houston_beyond_share": 0.0901
+  },
+  {
+   "geoid": "42101",
+   "state": "42",
+   "before_max_place": "Houston inner Loop",
+   "before_max_share": 0.7176,
+   "before_houston_beyond_share": 0.2056,
+   "after_max_place": "Houston inner Loop",
+   "after_max_share": 0.1517,
+   "after_houston_beyond_share": 0.063
+  },
+  {
+   "geoid": "42103",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.8969,
+   "before_houston_beyond_share": 0.8969,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.1134,
+   "after_houston_beyond_share": 0.0919
+  },
+  {
+   "geoid": "42105",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.8407,
+   "before_houston_beyond_share": 0.8407,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.0919,
+   "after_houston_beyond_share": 0.0827
+  },
+  {
+   "geoid": "42107",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.9259,
+   "before_houston_beyond_share": 0.9259,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.1184,
+   "after_houston_beyond_share": 0.1002
+  },
+  {
+   "geoid": "42109",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.8968,
+   "before_houston_beyond_share": 0.8968,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.1049,
+   "after_houston_beyond_share": 0.0892
+  },
+  {
+   "geoid": "42111",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.9033,
+   "before_houston_beyond_share": 0.9033,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.1017,
+   "after_houston_beyond_share": 0.0891
+  },
+  {
+   "geoid": "42113",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.8331,
+   "before_houston_beyond_share": 0.8331,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.0924,
+   "after_houston_beyond_share": 0.0823
+  },
+  {
+   "geoid": "42115",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.8731,
+   "before_houston_beyond_share": 0.8731,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.0982,
+   "after_houston_beyond_share": 0.0854
+  },
+  {
+   "geoid": "42117",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.873,
+   "before_houston_beyond_share": 0.873,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.0968,
+   "after_houston_beyond_share": 0.0852
+  },
+  {
+   "geoid": "42119",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.8964,
+   "before_houston_beyond_share": 0.8964,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.1072,
+   "after_houston_beyond_share": 0.0897
+  },
+  {
+   "geoid": "42121",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.9206,
+   "before_houston_beyond_share": 0.9206,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.1047,
+   "after_houston_beyond_share": 0.0924
+  },
+  {
+   "geoid": "42123",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.8945,
+   "before_houston_beyond_share": 0.8945,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.0978,
+   "after_houston_beyond_share": 0.0872
+  },
+  {
+   "geoid": "42125",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.8898,
+   "before_houston_beyond_share": 0.8898,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.1522,
+   "after_houston_beyond_share": 0.1135
+  },
+  {
+   "geoid": "42127",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.8943,
+   "before_houston_beyond_share": 0.8943,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.1062,
+   "after_houston_beyond_share": 0.0892
+  },
+  {
+   "geoid": "42129",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.8894,
+   "before_houston_beyond_share": 0.8894,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.1605,
+   "after_houston_beyond_share": 0.1215
+  },
+  {
+   "geoid": "42131",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.893,
+   "before_houston_beyond_share": 0.893,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.1034,
+   "after_houston_beyond_share": 0.0883
+  },
+  {
+   "geoid": "42133",
+   "state": "42",
+   "before_max_place": "Houston beyond the Inner Loop (T5)",
+   "before_max_share": 0.8764,
+   "before_houston_beyond_share": 0.8764,
+   "after_max_place": "Bakersfield city",
+   "after_max_share": 0.1608,
+   "after_houston_beyond_share": 0.1151
+  }
+ ]
+}
