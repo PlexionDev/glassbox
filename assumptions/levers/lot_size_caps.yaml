@@ -1,0 +1,361 @@
+version: lever-lot-size-caps-v1
+# P1 lever 2, statewide minimum-lot-size caps / starter homes (E-079, D-114). Read ONLY when cli/run.ts gets
+# --lot-size-cap tx_sb15|me_ld1829|ks_sb418|id_s1352; this sub-folder is not loaded with assumptions/*.yaml, so no
+# other run changes. Statute terms (caps, coverage) come from validation/statute_register.json, verified or corrected
+# entries only, with the corrections applied; they are coded in model/src/lotSizeCap.ts, not here. UT HB 184 (not
+# enacted) is not encoded.
+# Two channels: (1) existing single-family lots split into small lots (the E-071 Houston mechanism, run with each
+# county as its own reference); (2) new subdivisions laid out on smaller lots (lower land cost per home).
+# Lot-size shares: validation/lot_size_cap_bins.json (pipeline/lot_size_cap_bins.py; parcel count bins, aggregates only).
+parameters:
+  # ---------------------------------------------------------------- channel 1: lot splits (M1, M2, M5)
+  - id: lsc_split_rate_per_1000_houston
+    label: "Small-lot homes per 1,000 newly eligible single-family lots a year at maturity, Houston anchor (tuning case)"
+    value: 3
+    distribution: { type: triangular, min: 0.25, mode: 3, max: 15 }
+    units: homes per 1,000 eligible lots per year (at Houston's homes per split lot)
+    source: >-
+      Houston 2013 retrocast (E-071, D-098; a TUNING case). Pre-registered judgment 3 (0.5-15). Houston's own
+      post-2013 outcome: the 2014-2018 City 1-unit permits exceed the effect estimation's counterfactuals by 3,300-4,600
+      (unattributed: the difference-in-differences failed its pre-trend check and neither estimator beat its
+      placebos), against a modeled increment of 1,247 homes at rate 3, so attributing ALL of the excess to the reform
+      implies about 8-11; D-098 places most of the forecast miss in the baseline's start level, not the increment,
+      which supports the mode.
+    citation: validation/retrocasts/houston_lot_size_2013/overlay.yaml (ls_reference_rate_per_1000); validation/retrocasts/houston_lot_size_2013/effect_estimation.json; docs/DECISIONS.md D-098
+    rationale: >-
+      Widened at both ends for a transfer out of Houston (no zoning, deed restrictions instead, a fast-growing market):
+      the minimum halved (0.25) for weak markets; the maximum (15) stays above the full-attribution 8-11. The county's
+      own market strength relative to Houston is NOT applied (that needs an out-of-state reference county, deferred
+      by the D-098 amendment), so the range must carry it.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: lsc_share_penciling_split
+    label: "Share of eligible lots where a split pencils at Houston's homes per lot (anchor for the M2 shift; judgment)"
+    value: 0.08
+    distribution: { type: uniform, min: 0.02, max: 0.20 }
+    units: share of eligible lots
+    source: Houston 2013 retrocast overlay (ls_share_penciling_reference), a judgment
+    citation: validation/retrocasts/houston_lot_size_2013/overlay.yaml
+    rationale: Enters only through the M2 shift (homes per lot here vs Houston's) and the E-045 rate and cost shift.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: lsc_houston_homes_per_split_lot
+    label: "Homes on one split lot in Houston (the anchor's lot yield; rounded per draw)"
+    value: 2.6
+    distribution: { type: triangular, min: 2, mode: 2.6, max: 3.49 }
+    units: homes per lot
+    source: Ordinance 2013-343 (draft of 2013-03-18), secs. 42-181 and 42-184(3), as recorded for the Houston case
+    citation: validation/retrocasts/houston_lot_size_2013/overlay.yaml (ls_homes_per_split_lot)
+    rationale: The rate above is per lot at this yield; projects per lot = rate ÷ this.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: lsc_homes_per_split_lot
+    label: "Homes on one split lot under a statewide cap (rounded per draw)"
+    value: 3
+    distribution: { type: triangular, min: 2, mode: 3, max: 3.49 }
+    units: homes per lot
+    source: >-
+      Parcel lot-size bins of the D-046 truth counties (training split): among lots of at least twice the cap, the
+      mean of floor(area ÷ cap), clamped at 4 homes, is about 3.0-3.8 in suburban and rural counties and 2.5-3.3 in urban
+      counties, for caps of 3,000, 5,000 and 10,000 sq ft alike (validation/lot_size_cap_bins.json)
+    citation: validation/lot_size_cap_bins.json; pipeline/lot_size_cap_bins.py
+    rationale: >-
+      Single-lot splits rarely go beyond three homes (frontage and access), the Houston case's judgment, so the range
+      is Houston's 2-3.49 with its mode moved to 3 where the bins show larger lots relative to the cap. M2: more homes
+      per lot spread the land cost over more homes. One value for every cap (the bins differ little by cap), so the
+      M2 split factor carries homes-per-lot uncertainty, not a difference between caps.
+    evidence: derived
+    last_reviewed: 2026-10-17
+
+  - id: lsc_binding_share
+    label: "Share of large-enough sewered lots where the cap newly allows a split (local minimum above the cap; no deed restriction or HOA barring it)"
+    value: 0.5
+    distribution: { type: uniform, min: 0.25, max: 0.75 }
+    units: share of lots
+    source: >-
+      No count of local minimum lot sizes is used (no zoning-district dataset with reuse terms is available). Houston's analogue, the
+      share of single-family lots not protected by deed restrictions or special minimum lot sizes, was 25-65%
+      (D-098); state caps leave private deed restrictions and HOA covenants in force (TX register notes; the
+      statutes regulate municipalities only).
+    citation: judgment; validation/retrocasts/houston_lot_size_2013/overlay.yaml (ls_place_eligible_share)
+    rationale: Wide judgment; covers towns whose minimum is already at or below the cap (no change) and covenanted subdivisions.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: lsc_ramp_years
+    label: "Years for building under the cap to reach its mature rate (both channels)"
+    value: 4
+    distribution: { type: uniform, min: 2, max: 6 }
+    units: years
+    source: Houston 2013 retrocast overlay (ls_ramp_years), a judgment; new subdivisions also need platting
+    citation: validation/retrocasts/houston_lot_size_2013/overlay.yaml
+    rationale: Builders, lenders and plat reviewers adapt over a few years.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: lsc_substitution_share
+    label: "Share of split-lot homes that would have been built under the old rules anyway (variances, cluster options)"
+    value: 0.15
+    distribution: { type: triangular, min: 0.05, mode: 0.15, max: 0.35 }
+    units: share
+    source: Houston 2013 overlay (ls_substitution_share 0.05-0.4, where smaller lots were already possible with open space); slightly lower here because the binding share already drops towns whose minimum is at or below the cap
+    citation: judgment
+    rationale: Judgment.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: lsc_hard_cost_per_home
+    label: "Hard cost of one small-lot home (M2 pro forma; 1,400-2,000 sq ft townhouse or small detached home)"
+    value: 240000
+    distribution: { type: triangular, min: 180000, mode: 240000, max: 320000 }
+    units: USD per home
+    source: Judgment for 1,400-2,000 sq ft at about $120-160 per sq ft (2024-2025); the same in every county (each county is its own reference)
+    citation: judgment
+    rationale: Enters only the M2 ratio of yields at this cap's homes per lot vs Houston's, in the same county; a higher hard cost shrinks the land share and so the M2 shift.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: lsc_rent_to_median_ratio
+    label: "Rent of a new small-lot home relative to the county median gross rent (M2 pro forma)"
+    value: 1.6
+    distribution: { type: fixed }
+    units: ratio
+    source: Houston 2013 overlay (ls_rent_to_median_ratio), a judgment
+    citation: validation/retrocasts/houston_lot_size_2013/overlay.yaml
+    rationale: Scales income equally at both lot yields; it moves the M2 ratio only through the fixed cost terms.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: lsc_land_to_median_value
+    label: "Price of the house bought for a split relative to the county median home value (M2 pro forma)"
+    value: 1.0
+    distribution: { type: uniform, min: 0.8, max: 1.3 }
+    units: ratio
+    source: Houston 2013 overlay used 1.0 (judgment); widened (splittable lots are larger than the median lot)
+    citation: judgment
+    rationale: The land cost a split spreads over its homes.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: lsc_fees_per_home
+    label: "Development fees per small-lot home (M2 pro forma)"
+    value: 8000
+    distribution: { type: triangular, min: 3000, mode: 8000, max: 20000 }
+    units: USD per home
+    source: Judgment (tap-in, impact and permit fees for a new single-family home)
+    citation: judgment
+    rationale: Same at both lot yields; affects the M2 ratio slightly.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  # Lot-size shares (M1): lots of at least twice the cap, by density class (D-046), p10 / p50 / p90 across truth counties.
+  - id: lsc_share_ge_6000_rural
+    label: "Share of single-family lots of at least 6,000 sq ft (splittable at a 3,000 sq ft cap), rural counties"
+    value: 0.89
+    distribution: { type: triangular, min: 0.809, mode: 0.89, max: 0.952 }
+    units: share of single-family detached lots
+    source: Parcel lot-size bins, 113 rural truth counties (training split), log-interpolated within bins
+    citation: validation/lot_size_cap_bins.json
+    rationale: Range = p10 / p50 / p90 across counties.
+    evidence: derived
+    last_reviewed: 2026-10-17
+  - id: lsc_share_ge_6000_suburban
+    label: "Share of single-family lots of at least 6,000 sq ft, suburban counties"
+    value: 0.859
+    distribution: { type: triangular, min: 0.765, mode: 0.859, max: 0.934 }
+    units: share of single-family detached lots
+    source: Parcel lot-size bins, 77 suburban truth counties (training split)
+    citation: validation/lot_size_cap_bins.json
+    rationale: Range = p10 / p50 / p90 across counties.
+    evidence: derived
+    last_reviewed: 2026-10-17
+  - id: lsc_share_ge_6000_urban
+    label: "Share of single-family lots of at least 6,000 sq ft, urban counties"
+    value: 0.689
+    distribution: { type: triangular, min: 0.253, mode: 0.689, max: 0.856 }
+    units: share of single-family detached lots
+    source: Parcel lot-size bins, 9 urban truth counties (training split; few counties, low confidence)
+    citation: validation/lot_size_cap_bins.json
+    rationale: Range = p10 / p50 / p90 across counties.
+    evidence: derived
+    last_reviewed: 2026-10-17
+  - id: lsc_share_ge_10000_rural
+    label: "Share of single-family lots of at least 10,000 sq ft (splittable at a 5,000 sq ft cap), rural counties"
+    value: 0.718
+    distribution: { type: triangular, min: 0.576, mode: 0.718, max: 0.853 }
+    units: share of single-family detached lots
+    source: Parcel lot-size bins, 113 rural truth counties (training split)
+    citation: validation/lot_size_cap_bins.json
+    rationale: Range = p10 / p50 / p90 across counties.
+    evidence: derived
+    last_reviewed: 2026-10-17
+  - id: lsc_share_ge_10000_suburban
+    label: "Share of single-family lots of at least 10,000 sq ft, suburban counties"
+    value: 0.648
+    distribution: { type: triangular, min: 0.485, mode: 0.648, max: 0.839 }
+    units: share of single-family detached lots
+    source: Parcel lot-size bins, 77 suburban truth counties (training split)
+    citation: validation/lot_size_cap_bins.json
+    rationale: Range = p10 / p50 / p90 across counties.
+    evidence: derived
+    last_reviewed: 2026-10-17
+  - id: lsc_share_ge_10000_urban
+    label: "Share of single-family lots of at least 10,000 sq ft, urban counties"
+    value: 0.41
+    distribution: { type: triangular, min: 0.069, mode: 0.41, max: 0.513 }
+    units: share of single-family detached lots
+    source: Parcel lot-size bins, 9 urban truth counties (training split; low confidence)
+    citation: validation/lot_size_cap_bins.json
+    rationale: Range = p10 / p50 / p90 across counties.
+    evidence: derived
+    last_reviewed: 2026-10-17
+  - id: lsc_share_ge_20000_rural
+    label: "Share of single-family lots of at least 20,000 sq ft (splittable at a 10,000 sq ft cap), rural counties"
+    value: 0.526
+    distribution: { type: triangular, min: 0.391, mode: 0.526, max: 0.675 }
+    units: share of single-family detached lots
+    source: Parcel lot-size bins, 113 rural truth counties (training split)
+    citation: validation/lot_size_cap_bins.json
+    rationale: Range = p10 / p50 / p90 across counties.
+    evidence: derived
+    last_reviewed: 2026-10-17
+  - id: lsc_share_ge_20000_suburban
+    label: "Share of single-family lots of at least 20,000 sq ft, suburban counties"
+    value: 0.426
+    distribution: { type: triangular, min: 0.298, mode: 0.426, max: 0.645 }
+    units: share of single-family detached lots
+    source: Parcel lot-size bins, 77 suburban truth counties (training split)
+    citation: validation/lot_size_cap_bins.json
+    rationale: Range = p10 / p50 / p90 across counties.
+    evidence: derived
+    last_reviewed: 2026-10-17
+  - id: lsc_share_ge_20000_urban
+    label: "Share of single-family lots of at least 20,000 sq ft, urban counties"
+    value: 0.233
+    distribution: { type: triangular, min: 0.017, mode: 0.233, max: 0.284 }
+    units: share of single-family detached lots
+    source: Parcel lot-size bins, 9 urban truth counties (training split; low confidence)
+    citation: validation/lot_size_cap_bins.json
+    rationale: Range = p10 / p50 / p90 across counties.
+    evidence: derived
+    last_reviewed: 2026-10-17
+
+  # Infrastructure (coverage conditions mapped to density classes): public sewer and water.
+  - id: lsc_sewered_share_urban
+    label: "Share of single-family lots on public sewer and water, urban counties"
+    value: 0.95
+    distribution: { type: uniform, min: 0.85, max: 1.0 }
+    units: share of lots
+    source: Judgment; no county sewer-service count is in the data (the decennial census stopped asking in 1990)
+    citation: judgment
+    rationale: Maine's caps apply only to sewered lots; a 3,000 sq ft lot also needs sewer in practice (septic rules), so the Kansas variant uses the same share as a physical limit.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+  - id: lsc_sewered_share_suburban
+    label: "Share of single-family lots on public sewer and water, suburban counties"
+    value: 0.7
+    distribution: { type: uniform, min: 0.5, max: 0.9 }
+    units: share of lots
+    source: Judgment
+    citation: judgment
+    rationale: As above.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+  - id: lsc_sewered_share_rural
+    label: "Share of single-family lots on public sewer and water, rural counties"
+    value: 0.2
+    distribution: { type: uniform, min: 0.05, max: 0.35 }
+    units: share of lots
+    source: Judgment
+    citation: judgment
+    rationale: As above.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+  - id: lsc_me_growth_area_share
+    label: "Share of sewered single-family lots inside a designated growth area (Maine variant)"
+    value: 0.65
+    distribution: { type: uniform, min: 0.4, max: 0.9 }
+    units: share of sewered lots
+    source: Judgment; growth areas are designated in local comprehensive plans (30-A M.R.S. ch. 187), and no statewide map is used
+    citation: judgment
+    rationale: Growth-area sewered lots get the 5,000 sq ft cap; other sewered lots the 10,000 sq ft cap (P.L. 2026 c. 733).
+    evidence: judgment
+    last_reviewed: 2026-10-17
+  - id: lsc_id_city_share_suburban
+    label: "Share of a suburban county's single-family building inside cities of more than 10,000 people (Idaho variant)"
+    value: 0.55
+    distribution: { type: uniform, min: 0.3, max: 0.8 }
+    units: share
+    source: Judgment (no place-to-county population table is in the data)
+    citation: judgment
+    rationale: Idaho S 1352 binds only cities over 10,000; urban counties are taken as fully covered (0.85-1), rural ones mostly not.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+  - id: lsc_id_city_share_urban
+    label: "Share of an urban county's single-family building inside cities of more than 10,000 people (Idaho variant)"
+    value: 0.95
+    distribution: { type: uniform, min: 0.85, max: 1.0 }
+    units: share
+    source: Judgment
+    citation: judgment
+    rationale: As above.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+  - id: lsc_id_city_share_rural
+    label: "Share of a rural county's single-family building inside cities of more than 10,000 people (Idaho variant)"
+    value: 0.1
+    distribution: { type: uniform, min: 0.0, max: 0.25 }
+    units: share
+    source: Judgment
+    citation: judgment
+    rationale: As above.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  # ---------------------------------------------------------------- channel 2: new subdivisions (M2, M5)
+  - id: lsc_greenfield_share_of_1unit
+    label: "Share of new 1-unit homes built in new subdivisions on tracts large enough for the statutes (≥ 4-5 acres)"
+    value: 0.5
+    distribution: { type: uniform, min: 0.3, max: 0.7 }
+    units: share of 1-unit permits
+    source: Judgment; no public count splits single-family permits by subdivision size
+    citation: judgment
+    rationale: The rest are infill homes on existing lots (channel 1 covers new lot splits).
+    evidence: judgment
+    last_reviewed: 2026-10-17
+  - id: lsc_new_lot_sqft_now
+    label: "Typical lot of a new single-family home in a new subdivision today (before a cap)"
+    value: 9000
+    distribution: { type: triangular, min: 6000, mode: 9000, max: 15000 }
+    units: sq ft
+    source: Judgment; the Census Survey of Construction reports lot sizes of new homes sold (a lead, not read into the model)
+    citation: judgment
+    rationale: The land saved per home is (1 − cap ÷ this lot) of the land cost, times the share of the shrink builders take; zero if the cap is above this lot.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+  - id: lsc_lot_shrink_take
+    label: "Share of the possible lot shrink builders take in covered new subdivisions (market demand for small lots)"
+    value: 0.35
+    distribution: { type: uniform, min: 0.15, max: 0.6 }
+    units: share
+    source: Judgment; buyers and builders do not all move to the minimum (Houston's small lots averaged above its 1,400 sq ft floor)
+    citation: judgment
+    rationale: >-
+      Scales the land saving per home in covered new subdivisions. The subdivision channel has no separate binding
+      share, so this take (with today's new lot) also carries places whose minimum is already at or below the cap; a
+      likely upward bias.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+  - id: lsc_ks_share_under_2500
+    label: "Share of new single-family homes under 2,500 sq ft of livable floor area (Kansas variant's size condition)"
+    value: 0.55
+    distribution: { type: uniform, min: 0.4, max: 0.7 }
+    units: share of new 1-unit homes
+    source: Judgment near the national median new-home size (Census Survey of Construction, about 2,200-2,400 sq ft in recent years; a lead, not read into the model)
+    citation: judgment
+    rationale: KS SB 418 New Sec. 3 applies only to homes under 2,500 sq ft (register correction); new-subdivision homes above it get no cap. Split-lot homes on 3,000 sq ft lots are taken as all under it.
+    evidence: judgment
+    last_reviewed: 2026-10-17

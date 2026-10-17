@@ -16,7 +16,7 @@ test("every assumptions/*.yaml file validates", () => {
 
 test("every lever parameter file (assumptions/levers/*.yaml, read only with its flag) validates", () => {
   const levers = readdirSync("assumptions/levers").filter((f) => f.endsWith(".yaml"));
-  assert.ok(levers.includes("commercial_by_right.yaml"));
+  assert.ok(levers.includes("commercial_by_right.yaml") && levers.includes("lot_size_caps.yaml"));
   for (const f of levers) {
     const file = parse(readFileSync(`assumptions/levers/${f}`, "utf8")) as AssumptionFile;
     assert.deepEqual(validateAssumptions(file, f), []);

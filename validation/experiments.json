@@ -2288,6 +2288,44 @@
    },
    "note": "Kept as an off-by-default capability, with a deviation from the registered run: the FIRST live run FAILED rule (3) (tx below sb6 in some draws), because vg_approval_months_sf (2-12) could fall below cbr_months_by_right (1-4). After registration, discretionary months were floored at the by-right months: a logic fix (discretionary review cannot be faster than administrative approval), no parameter value tuned, with a regression test. With the fix, rules (1)-(5) hold (goldens identical under the golden canon in both modes; all checks hold draw by draw for PA, NH and FL). AB 2011 has no variant (not run). Built-in calibration offset: the fl variant on Florida reproduces about 82% of the count it was calibrated on. Independent reviews (two): approve / approve with fixes; fixes applied before push. Not a production change.",
    "closed": "2026-10-17"
+  },
+  {
+   "id": "E-079",
+   "date": "2026-10-17",
+   "stage": "D lever",
+   "title": "P1 lever 2: statewide minimum-lot-size caps / starter homes (off-by-default scenario, --lot-size-cap tx_sb15|me_ld1829|ks_sb418|id_s1352)",
+   "hypothesis": "Statewide minimum-lot-size caps (register D-105, corrections applied: TX SB 15 3,000 sq ft on new unplatted tracts of 5+ acres in cities >150,000 in counties >300,000; ME LD 1829 as amended by P.L. 2026 c.733, 5,000 sq ft on sewered growth-area lots and 10,000 sq ft on sewered lots outside growth areas; KS SB 418 by-right housing development act New Sec. 3, 3,000 sq ft for new homes under 2,500 sq ft; ID S 1352, 1,500 sq ft in starter-home subdivisions of 4+ acres in cities >10,000; UT HB 184 not enacted, not encoded) can be run on existing mechanisms. Channel 1, lot splits: the E-071 Houston scenario (runMinLotSizeScenario, unchanged) with each county as its own reference (no out-of-state reference county, no 1-unit hazard prototype: both deferred, D-098 amendment); M1 eligible lots x share of lots at least twice the cap (parcel lot-size bins of the D-046 truth counties by density class, training split; validation/lot_size_cap_bins.json) x coverage (sewer and growth areas mapped to density-class shares) x binding share; M5 Houston's small-lot rate per 1,000 eligible lots (tuning case D-098: triangular 0.25/3/15, mode = the pre-registered judgment, maximum above the 8-11 implied by attributing all of Houston's unattributed 2014-2018 excess of 3,300-4,600 to the reform); M2 the county's split pro forma at this cap's homes per lot vs Houston's shifts the share that pencils. Channel 2, new subdivisions: M2 land cost per home cut by land share x take x (1 - cap / today's new lot), pencil uplift as in the parking benchmark, on baseline 1-unit permits x share in new subdivisions x coverage.",
+   "role": "tuning",
+   "change": "New model/src/lotSizeCap.ts (runLotSizeCap; reuses runMinLotSizeScenario, proForma, pencilAfterCostRatio); parameters in assumptions/levers/lot_size_caps.yaml (sub-folder not loaded without the flag); cli/run.ts --lot-size-cap <variant> (OFF unless given; refused with --place or --lot-size) adding a lot_size_cap_scenario block; pipeline/lot_size_cap_bins.py and validation/lot_size_cap_bins.json (aggregate lot-size shares); tests/model/lot-size-cap.test.ts.",
+   "decisions": "D-114",
+   "expected": "Off: every existing output byte-identical (golden fixtures 3/3, live 7/7, no --accept). On (PA and NH, live data): every variant's five-year draws >= 0; M2 factor >= 1 exactly when a split lot holds more homes than Houston's; halving the caps never lowers the new-subdivision channel; NH tx_sb15 = 0 (no city over 150,000); PA ks_sb418 and me_ld1829 five-year p50 between 0.1% and 10% of the PA five-year baseline p50 (Houston's modeled increment was about 9% of the city's 1-unit baseline under a city-wide rule; statewide caps reach fewer lots, so above 10% signals an error). Houston in-sample cross-check (reported, not gating): ks_sb418 on Texas as of 2013-04-23, Harris County x Houston's share of the county's single-family homes (0.4517, as the retrocast's place method), 2014-2018, compared with the unattributed excess 3,300-4,600 and E-071's 1,247; expected to bracket E-071's increment and to sit at or below the excess.",
+   "rule": "PASS only if all hold: (1) make golden and make golden-ci both match with no --accept; (2) make test passes, including new tests (split closed form 1e-9, zero coverage, non-negativity, M2 direction, smaller cap never lowers the subdivision channel, KS size condition, register verdicts); (3) on live data for PA and NH every variant's draws are >= 0 and the run's plausibility checks (non_negative, m2_direction, smaller_cap_not_lower) are true; (4) NH tx_sb15 total is 0 and PA ks_sb418 and me_ld1829 five-year p50 lie within 0.1%-10% of the PA baseline five-year p50; (5) levers.validate and the Rules Gate pass. FAIL otherwise: not adopted, failure reported. Not a production change in either case (off by default).",
+   "registered": "2026-10-17",
+   "decision": "keep",
+   "before": {
+    "golden_fixtures": "3/3 match",
+    "golden_live": "7/7 match",
+    "scenario": "case-only --lot-size (E-071, Houston); no statewide lever"
+   },
+   "after": {
+    "golden_fixtures": "3/3 match, no --accept",
+    "golden_live": "7/7 match, no --accept",
+    "make_test": "pass (7 new TS tests; 180 TS, 452 Python)",
+    "rules_gate": "pass",
+    "levers_validate": "pass",
+    "PA_ks_sb418_5y": "8,326 (2,894-21,546), 6.1% of baseline (splits 7,670, subdivisions 471)",
+    "PA_me_ld1829_5y": "5,488 (2,000-14,295), 4.0%",
+    "PA_id_s1352_5y": "855 (315-2,296)",
+    "PA_tx_sb15_5y": "42 (15-125)",
+    "NH_ks_sb418_5y": "926 (325-2,466), 3.5%",
+    "NH_me_ld1829_5y": "656 (237-1,738)",
+    "NH_id_s1352_5y": "115 (41-324)",
+    "NH_tx_sb15_5y": "0",
+    "plausibility_checks": "non_negative, m2_direction, smaller_cap_not_lower true for every variant in PA and NH",
+    "Houston_in_sample": "ks_sb418, Texas as of 2013, Harris x 0.4517, 2014-2018: splits 1,404 (437-3,726) + subdivisions 175 (51-611) vs E-071 1,247 and unattributed excess 3,300-4,600"
+   },
+   "note": "Pass on rules (1)-(5) as registered; no deviation in the model path. After registration two CLI edits that do not change any PA or NH number were made before the cross-check: the place table (an input) is read only for states with listed TX SB 15 cities (the 2013 Texas as-of build has none), and per-county channel totals were added to the output; PA and NH reruns after them are identical. Houston cross-check is in-sample (rate calibrated there, a tuning case) and was not gating; no out-of-sample data exists yet. Not a production change (off by default).",
+   "closed": "2026-10-17"
   }
  ]
 }
