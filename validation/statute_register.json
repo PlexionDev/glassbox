@@ -1,0 +1,2806 @@
+{
+ "decision": "D-105",
+ "retrieved": "2026-10-17",
+ "catalog": "docs/POLICY-LEVER-CATALOG.md",
+ "texts_dir": "outputs/statute_texts (git-ignored)",
+ "verdicts": [
+  "verified",
+  "corrected",
+  "not enacted",
+  "not found",
+  "unverified — secondary only"
+ ],
+ "statutes": [
+  {
+   "id": "AZ-HB2297-2024",
+   "lever": "commercial_by_right",
+   "jurisdiction": "AZ",
+   "bill": "HB 2297",
+   "act_name": null,
+   "session": "56th Legislature, Second Regular Session (2024)",
+   "chamber_of_origin": "House",
+   "status": "enacted",
+   "chapter_or_public_law": "Laws 2024, ch. 141",
+   "date_signed": "2024-04-10",
+   "effective_date": null,
+   "codified_at": "A.R.S. §9-462.10",
+   "sources": [
+    {
+     "url": "https://www.azleg.gov/legtext/56leg/2R/laws/0141.htm",
+     "kind": "chaptered law text",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/AZ-HB2297-2024.htm",
+     "sha256_raw": "462bd5803ef89b60f14cac127de5b661ccb3bfb62aa01f70c4a0132c93d36684",
+     "text_file": "outputs/statute_texts/AZ-HB2297-2024.txt",
+     "sha256_text": "9a3ad11d48c0adaf43b6aafcfc28cfb9ceff77cff7b29148833737879de0552a",
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "AZ HB 2297 (2024): adaptive reuse / multifamily on commercial buildings",
+     "primary_text_says": "Cities of 150,000+ must by Jan 1, 2025 adopt objective standards allowing multifamily redevelopment or adaptive reuse of up to 10% of existing commercial/office/mixed-use buildings without CUP, PUD, rezoning or any public-hearing application. Conditions: buildings economically/functionally obsolete (disrepair or 50% vacancy), parcels 1-20 acres, 10% of units set aside for moderate (<=120% AMI) or low (<=80% AMI) income for 20 years. Height/density = highest multifamily district within 1 mile, max 5 stories (2 stories within 100 ft of single-family). Excludes historic districts, military/airport vicinity, tribal land.",
+     "quotes": [
+      {
+       "section": "A.R.S. 9-462.10(A)",
+       "text": "HUNDRED fifty THOUSAND OR MORE PERSONS SHALL establish objective standards to"
+      },
+      {
+       "section": "A.R.S. 9-462.10(A)",
+       "text": "ten percent of the TOTAL EXISTING COMMERCIAL, OFFICE OR MIXED USE BUILDINGS"
+      },
+      {
+       "section": "A.R.S. 9-462.10(C)(6)",
+       "text": "6. A SET ASIDE of TEN PERCENT of the"
+      },
+      {
+       "section": "A.R.S. 9-462.10(E)(4)",
+       "text": "EXCEED FIVE STORIES AND A MUNICIPALITY MAY LIMIT THE HEIGHT"
+      },
+      {
+       "section": "Ch. 141 endorsement",
+       "text": "APPROVED BY THE GOVERNOR APRIL 10, 2024."
+      }
+     ],
+     "verdict": "verified",
+     "correction": null
+    }
+   ],
+   "overall_verdict": "verified",
+   "notes": "Not a general commercial-zone by-right rule: it is capped at (not more than) 10% of existing commercial buildings, limited to obsolete buildings, and only in cities >=150,000. Effective date not stated in act (general effective date for 2024 2nd Regular Session applies; exact date not captured). Pew lists AZ among 2025 states; I did not identify a separate 2025 AZ statute."
+  },
+  {
+   "id": "CA-AB2011-2022",
+   "lever": "commercial_by_right",
+   "jurisdiction": "CA",
+   "bill": "AB 2011",
+   "act_name": "Affordable Housing and High Road Jobs Act of 2022",
+   "session": "2021-2022 Regular Session",
+   "chamber_of_origin": "Assembly",
+   "status": "enacted",
+   "chapter_or_public_law": "Stats. 2022, ch. 647",
+   "date_signed": "2022-09-28",
+   "effective_date": "2023-07-01 (act operative date)",
+   "codified_at": "Cal. Gov. Code §§65912.100-65912.140 (repealed 2033-01-01)",
+   "sources": [
+    {
+     "url": "https://downloads.leginfo.legislature.ca.gov/pubinfo_2021.zip (BILL_VERSION_TBL_18454.lob, version 20210AB201190CHP; leginfo web pages blocked by Cloudflare)",
+     "kind": "enrolled bill text (chaptered)",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/CA-AB2011-2022.xml",
+     "sha256_raw": "0dade504eced75d1466bc3aa66930c0a10a0e3575ecf78ada9017ab679369d83",
+     "text_file": "outputs/statute_texts/CA-AB2011-2022.txt",
+     "sha256_text": "71023f22cd338a3032034aae4b8541a9ed4e6caf50516a73611f0e756763b155",
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Housing by right, ministerial, in commercial zones",
+     "primary_text_says": "Two pathways, both 'use by right' with streamlined ministerial review (CEQA-exempt): Art. 2 (100% lower-income projects) on sites in office/retail/parking zones; Art. 3 (mixed-income) on sites in such zones fronting a commercial corridor (70-150 ft ROW) with >=50 ft frontage and <=20 acres. Sites must be urban (75% perimeter urban uses) and not adjoin >1/3 industrial.",
+     "quotes": [
+      {
+       "section": "Gov. Code 65912.110",
+       "text": "a use by right and that shall be subject to a streamlined, ministerial review"
+      },
+      {
+       "section": "Gov. Code 65912.111(a)",
+       "text": "located in a zone where office, retail, or parking are a principally permitted"
+      },
+      {
+       "section": "Gov. Code 65912.121(d)",
+       "text": "(d) The site is not greater than 20 acres."
+      },
+      {
+       "section": "Gov. Code 65912.105",
+       "text": "This chapter shall remain in effect only until January 1, 2033"
+      },
+      {
+       "section": "SEC. 7",
+       "text": "This act shall become operative July 1, 2023."
+      }
+     ],
+     "verdict": "verified",
+     "correction": null
+    },
+    {
+     "claim": "Affordability",
+     "primary_text_says": "Art. 2: 100% of units for lower-income households (55-yr rental / 45-yr ownership deed restriction). Art. 3 rental: 8% VLI + 5% ELI, or 15% lower-income (55 yrs); ownership: 30% moderate or 15% lower (45 yrs); higher local inclusionary governs.",
+     "quotes": [
+      {
+       "section": "Gov. Code 65912.112(a)",
+       "text": "One hundred percent of the units within the development project"
+      },
+      {
+       "section": "Gov. Code 65912.122(a)(1)(A)",
+       "text": "(A) Eight percent of the units for very low income households and 5 percent"
+      },
+      {
+       "section": "Gov. Code 65912.122(a)(1)(B)",
+       "text": "(B) Fifteen percent of the units for lower income households."
+      }
+     ],
+     "verdict": "verified",
+     "correction": null
+    },
+    {
+     "claim": "Density/height (Art. 3)",
+     "primary_text_says": "Metro jurisdictions: at least 30 du/ac (<1 acre), 40 or 60 du/ac (by corridor width), 80 du/ac within 1/2 mile of major transit stop; non-metro 20/30/50/70. Height: greater of local height or 35 ft (<100 ft corridor) / 45 ft (>=100 ft corridor).",
+     "quotes": [
+      {
+       "section": "Gov. Code 65912.123(b)(1)(B)",
+       "text": "(B) For sites of less than one acre in size, 30 units per acre."
+      },
+      {
+       "section": "Gov. Code 65912.123(b)(1)(E)",
+       "text": "for sites within one-half mile of a major transit stop, 80 units per acre."
+      }
+     ],
+     "verdict": "verified",
+     "correction": null
+    },
+    {
+     "claim": "Labor standards",
+     "primary_text_says": "Prevailing wage for all projects; projects of 50+ units add apprenticeship-program participation and health-care expenditure requirements (no skilled-and-trained mandate).",
+     "quotes": [
+      {
+       "section": "Gov. Code 65912.130(a)(1)",
+       "text": "shall be paid at least the general prevailing rate of per diem wages"
+      },
+      {
+       "section": "Gov. Code 65912.131",
+       "text": "a development of 50 or more housing units approved by a local government"
+      }
+     ],
+     "verdict": "verified",
+     "correction": null
+    }
+   ],
+   "overall_verdict": "verified",
+   "notes": "Operative 2023-07-01; chapter repealed 2033-01-01. Exclusions: within 500 ft of freeway, 3,200 ft of oil/gas extraction/refining, very high fire hazard zones (vacant sites), demolition of rent-restricted/rent-controlled/recently tenant-occupied housing, historic structures."
+  },
+  {
+   "id": "CA-SB6-2022",
+   "lever": "commercial_by_right",
+   "jurisdiction": "CA",
+   "bill": "SB 6",
+   "act_name": "Middle Class Housing Act of 2022",
+   "session": "2021-2022 Regular Session",
+   "chamber_of_origin": "Senate",
+   "status": "enacted",
+   "chapter_or_public_law": "Stats. 2022, ch. 659",
+   "date_signed": "2022-09-28",
+   "effective_date": "2023-01-01 (Gov. Code 65852.24 operative 2023-07-01)",
+   "codified_at": "Cal. Gov. Code §65852.24 (repealed 2033-01-01); amends §65913.4",
+   "sources": [
+    {
+     "url": "https://downloads.leginfo.legislature.ca.gov/pubinfo_2021.zip",
+     "kind": "enrolled bill text (chaptered)",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/CA-SB6-2022.xml",
+     "sha256_raw": "2fc52a6052d8a9bcbb5a76f4481bdd7ab6547f9fbed82a5712578fa63bb9590b",
+     "text_file": "outputs/statute_texts/CA-SB6-2022.txt",
+     "sha256_text": "3f2be4e53f28de9fbcb3dcb84ab085325876d619e1ba0ea3ac60da536ffb89af",
+     "text_capture": "curl",
+     "member": "BILL_VERSION_TBL_18442.lob (SB 6, chaptered version); leginfo web pages blocked scripted reads"
+    },
+    {
+     "url": "https://downloads.leginfo.legislature.ca.gov/pubinfo_2021.zip",
+     "kind": "bill history",
+     "retrieved": "2026-10-17",
+     "file": null,
+     "sha256_raw": null,
+     "text_file": "outputs/statute_texts/CA-SB6-2022.txt",
+     "sha256_text": "3f2be4e53f28de9fbcb3dcb84ab085325876d619e1ba0ea3ac60da536ffb89af",
+     "text_capture": "curl",
+     "member": "BILL_HISTORY_TBL.dat"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Housing allowed on commercial land (office/retail/parking zones)",
+     "primary_text_says": "Housing (residential or mixed-use >=50% residential) is an allowable use on parcels in zones where office, retail or parking are principally permitted, if density meets the jurisdiction's 'default' lower-income density, site <=20 acres, in an urban area, not adjoining sites >1/3 industrial, consistent with SCS, and labor standards met.",
+     "quotes": [
+      {
+       "section": "Gov. Code 65852.24(b)",
+       "text": "shall be deemed an allowable use on a parcel that is within a zone"
+      },
+      {
+       "section": "Gov. Code 65852.24(b)(4)",
+       "text": "(4) The project site is 20 acres or less."
+      },
+      {
+       "section": "Gov. Code 65852.24(m)(2)",
+       "text": "(2) This section shall remain in effect only until January 1, 2033"
+      }
+     ],
+     "verdict": "verified",
+     "correction": null
+    },
+    {
+     "claim": "Ministerial vs by right",
+     "primary_text_says": "SB 6 itself is NOT ministerial: projects remain subject to local zoning, parking, design and permitting procedures and any notice/hearing procedures of the comparable residential zone; CEQA still applies. Projects may separately seek SB 35 (Gov. Code 65913.4) streamlined ministerial approval, which SB 6 amends to cover office/retail zones.",
+     "quotes": [
+      {
+       "section": "Gov. Code 65852.24(b)(2)(A)",
+       "text": "subject to local zoning, parking, design, and other ordinances, local code requirements"
+      },
+      {
+       "section": "Gov. Code 65852.24(b)(3)",
+       "text": "(3) The housing development shall comply with any public notice, comment, hearing,"
+      }
+     ],
+     "verdict": "corrected",
+     "correction": "SB 6 makes housing an allowable use (no rezoning) but not by-right/ministerial; discretionary local procedures and CEQA still apply unless the project uses SB 35 streamlining."
+    },
+    {
+     "claim": "Affordability",
+     "primary_text_says": "No state affordability set-aside; projects must meet local inclusionary requirements.",
+     "quotes": [
+      {
+       "section": "Gov. Code 65852.24(b)(5)",
+       "text": "including, but not limited to, impact fee requirements and inclusionary housing requirements."
+      }
+     ],
+     "verdict": "verified",
+     "correction": null
+    },
+    {
+     "claim": "Labor standards",
+     "primary_text_says": "Prevailing wages for all construction workers AND certification that a skilled-and-trained workforce will be used (with bidding-based exception).",
+     "quotes": [
+      {
+       "section": "Gov. Code 65852.24(b)(8)(A)(ii)",
+       "text": "will be paid at least the general prevailing rate of per diem wages"
+      },
+      {
+       "section": "Gov. Code 65852.24(b)(8)(B)",
+       "text": "a skilled and trained workforce will be used to perform all construction work"
+      }
+     ],
+     "verdict": "verified",
+     "correction": null
+    }
+   ],
+   "overall_verdict": "corrected",
+   "notes": "Operative 2023-07-01; sunset 2033-01-01. Local agency may exempt parcels if density is reallocated with no net loss. Rentals must be >30 days. Commercial tenant relocation assistance required. Applies to charter cities."
+  },
+  {
+   "id": "FL-SB102-2023",
+   "lever": "commercial_by_right",
+   "jurisdiction": "FL",
+   "bill": "SB 102 (CS for SB 102)",
+   "act_name": "Live Local Act",
+   "session": "2023 Regular Session",
+   "chamber_of_origin": "Senate",
+   "status": "enacted",
+   "chapter_or_public_law": "Laws of Fla. ch. 2023-17",
+   "date_signed": "2023-03-29",
+   "effective_date": "2023-07-01",
+   "codified_at": "Fla. Stat. §§125.01055(7) (counties), 166.04151(7) (municipalities), 196.1978(3), 196.1979",
+   "sources": [
+    {
+     "url": "https://www.flsenate.gov/Session/Bill/2023/102/BillText/er/PDF",
+     "kind": "enrolled bill text",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/FL-SB102-2023.pdf",
+     "sha256_raw": "c7e87131b66ccf0c79a5f03e493899bec0c36514784493907c0ecc7222a6dd1f",
+     "text_file": "outputs/statute_texts/FL-SB102-2023.txt",
+     "sha256_text": "e1598a81ad72e3375308b76687afc647d6d314e3aeebf7e6a9abcebd5bd16aab",
+     "text_capture": "curl"
+    },
+    {
+     "url": "https://www.flsenate.gov/Session/Bill/2023/102",
+     "kind": "bill history",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/FL-SB102-2023_history.htm",
+     "sha256_raw": "83cd0377320f02f13b5e9cda66b79206337f49ad7b0037c6bd2d9ce5793f5b6a",
+     "text_file": "outputs/statute_texts/FL-SB102-2023_history.txt",
+     "sha256_text": "3a9bcfa91ab08bff9cb270df14983f8862f8d5ea94b88f17352c4f6dd323a5ef",
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Live Local Act: multifamily/mixed-use allowed by right on commercial, industrial and mixed-use land with 40% affordable set-aside",
+     "primary_text_says": "Counties and municipalities must allow multifamily and mixed-use residential in any area zoned commercial, industrial or mixed use if >=40% of units in a multifamily rental development are affordable (s. 420.0004, i.e. up to 120% AMI) for >=30 years; no rezoning, special exception, CUP, variance or comp plan amendment for the authorized height/zoning/density; administrative approval required. Mixed-use: >=65% residential sq ft.",
+     "quotes": [
+      {
+       "section": "s. 166.04151(7)(a)",
+       "text": "A municipality must authorize multifamily and mixed-use"
+      },
+      {
+       "section": "s. 166.04151(7)(a)",
+       "text": "commercial, industrial, or mixed use if at least 40 percent of"
+      },
+      {
+       "section": "s. 166.04151(7)(a)",
+       "text": "development are, for a period of at least 30 years, affordable"
+      },
+      {
+       "section": "s. 166.04151(7)(d)",
+       "text": "must be administratively approved and no further action by the"
+      }
+     ],
+     "verdict": "verified",
+     "correction": null
+    },
+    {
+     "claim": "Density/height rules",
+     "primary_text_says": "Density may not be restricted below the highest density allowed anywhere residential is allowed in the jurisdiction; height not below the highest currently allowed commercial or residential height within 1 mile, or 3 stories, whichever is higher.",
+     "quotes": [
+      {
+       "section": "s. 166.04151(7)(b)",
+       "text": "highest allowed density on any land in the municipality where"
+      },
+      {
+       "section": "s. 166.04151(7)(c)",
+       "text": "development located in its jurisdiction within 1 mile of the"
+      },
+      {
+       "section": "s. 166.04151(7)(c)",
+       "text": "proposed development or 3 stories, whichever is higher."
+      }
+     ],
+     "verdict": "verified",
+     "correction": null
+    },
+    {
+     "claim": "Parking reduction near transit",
+     "primary_text_says": "As enacted in 2023, only a duty to CONSIDER reducing parking within 1/2 mile of an accessible major transit stop. Mandatory reductions came in 2024 (SB 328) and 2025 (SB 1730).",
+     "quotes": [
+      {
+       "section": "s. 166.04151(7)(e)",
+       "text": "subsection if the development is located within one-half mile of"
+      }
+     ],
+     "verdict": "corrected",
+     "correction": "2023 text only requires local governments to 'consider' reducing parking within 1/2 mile of a major transit stop; mandatory 20% reduction / elimination added by SB 328 (2024)."
+    },
+    {
+     "claim": "FL Live Local property-tax exemption 75-100%",
+     "primary_text_says": "Separate from the zoning preemption: s. 196.1978(3) gives new multifamily projects with >70 affordable units a 75% exemption for units at 80-120% AMI and a full (100%) exemption for units at <=80% AMI, with rent caps (effective 2024 tax roll). s. 196.1979 adds a local-option exemption (50+ unit projects, >=20% affordable, 30-60% / <=30% AMI). Not tied to commercial zoning.",
+     "quotes": [
+      {
+       "section": "s. 196.1978(3)(b)2.",
+       "text": "contains more than 70 units dedicated to housing natural persons"
+      },
+      {
+       "section": "s. 196.1978(3)(d)1.",
+       "text": "must receive an ad valorem property tax exemption of 75 percent"
+      },
+      {
+       "section": "s. 196.1978(3)(d)2.",
+       "text": "which the person or family resides, is exempt from ad valorem"
+      }
+     ],
+     "verdict": "verified",
+     "correction": null
+    },
+    {
+     "claim": "Applies to counties and municipalities statewide",
+     "primary_text_says": "Parallel provisions for counties (unincorporated areas) and municipalities. Municipalities with <20% of land zoned commercial/industrial need only allow mixed-use residential there. Excludes industrial-zoned working waterfront. Subsection expires Oct 1, 2033.",
+     "quotes": [
+      {
+       "section": "s. 166.04151(7)(i)",
+       "text": "(i) This subsection expires October 1, 2033."
+      }
+     ],
+     "verdict": "verified",
+     "correction": null
+    }
+   ],
+   "overall_verdict": "corrected",
+   "notes": "Only the parking claim needs correcting for the 2023 text (later amendments made reductions mandatory). Zoning provisions sunset 2033-10-01. The 40% set-aside is 'affordable' per s. 420.0004 (incomes up to 120% AMI), rental only. Exemption s. 196.1978(3) effective Jan 1, 2024; repealed Dec 31, 2059."
+  },
+  {
+   "id": "FL-SB1730-2025",
+   "lever": "commercial_by_right",
+   "jurisdiction": "FL",
+   "bill": "SB 1730 (CS/CS/SB 1730)",
+   "act_name": null,
+   "session": "2025 Regular Session",
+   "chamber_of_origin": "Senate",
+   "status": "enacted",
+   "chapter_or_public_law": "Laws of Fla. ch. 2025-172",
+   "date_signed": "2025-06-23",
+   "effective_date": "2025-07-01",
+   "codified_at": "Fla. Stat. §§125.01055(7), 166.04151(7); new §420.5098",
+   "sources": [
+    {
+     "url": "https://www.flsenate.gov/Session/Bill/2025/1730/BillText/er/PDF",
+     "kind": "enrolled bill text",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/FL-SB1730-2025.pdf",
+     "sha256_raw": "4d05df896d574c474aa66d74280181f5b64f5db8970baa5aaa2faf198ec9aaa6",
+     "text_file": "outputs/statute_texts/FL-SB1730-2025.txt",
+     "sha256_text": "f05103a8d7076569f48713d275725dfe26879c263baebc8794ed3e4551ce0ce9",
+     "text_capture": "curl"
+    },
+    {
+     "url": "https://www.flsenate.gov/Session/Bill/2025/1730",
+     "kind": "bill history",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/FL-SB1730-2025_history.htm",
+     "sha256_raw": "e66fa6517cd1eb8a29f2ee8ff3694abb9ff4558d3662897ae076ce65a4d24d6a",
+     "text_file": "outputs/statute_texts/FL-SB1730-2025_history.txt",
+     "sha256_text": "94c04769bcd34a93ac9066d99e94b0e74ac0bd6bde3528120a4b4ba8ea0f5193",
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Live Local amendment (2025, if enacted)",
+     "primary_text_says": "Enacted. Extends by-right use to commercial/industrial/mixed-use portions of flexibly zoned areas such as PUDs; caps required nonresidential share of mixed-use at 10%; density/FAR/height baselines become the higher of current or July 1, 2023 levels; height cap near single-family set at 150% of tallest adjacent building or 3 stories, not to exceed 10 stories; on request, 15% parking cut within 1/4 mile of a transit stop; adds exclusions (airport-impacted areas, Wekiva Study Area, Everglades Protection Area); 40% affordable for 30 years retained.",
+     "quotes": [
+      {
+       "section": "s. 166.04151(7)(a)",
+       "text": "flexibly zoned area such as a planned unit development permitted"
+      },
+      {
+       "section": "s. 166.04151(7)(a)",
+       "text": "require that more than 10 percent of the total square footage of"
+      },
+      {
+       "section": "s. 166.04151(7)(d)2.",
+       "text": "not to exceed 10 stories. For the purposes of this paragraph,"
+      },
+      {
+       "section": "s. 166.04151(7)(f)1.",
+       "text": "development authorized under this subsection by 15 percent if"
+      },
+      {
+       "section": "s. 166.04151(7)(o)1.",
+       "text": "1. Airport-impacted areas as provided in s. 333.03."
+      }
+     ],
+     "verdict": "verified",
+     "correction": null
+    }
+   ],
+   "overall_verdict": "verified",
+   "notes": "Approved by Governor 2025-06-23 (flsenate.gov history), effective 2025-07-01. Sunset of the Live Local zoning subsection remains October 1, 2033. Also adds by-right affordable housing on religious-institution parcels and limits on building moratoria."
+  },
+  {
+   "id": "FL-SB328-2024",
+   "lever": "commercial_by_right",
+   "jurisdiction": "FL",
+   "bill": "SB 328 (CS/CS/SB 328)",
+   "act_name": null,
+   "session": "2024 Regular Session",
+   "chamber_of_origin": "Senate",
+   "status": "enacted",
+   "chapter_or_public_law": "Laws of Fla. ch. 2024-188",
+   "date_signed": "2024-05-16",
+   "effective_date": "2024-05-16",
+   "codified_at": "Fla. Stat. §§125.01055(7), 166.04151(7), 196.1978",
+   "sources": [
+    {
+     "url": "https://www.flsenate.gov/Session/Bill/2024/328/BillText/er/PDF",
+     "kind": "enrolled bill text",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/FL-SB328-2024.pdf",
+     "sha256_raw": "cf65ba4d08c501d850c5383d8ba5677dd1fea81902652f93a70bba26181afba5",
+     "text_file": "outputs/statute_texts/FL-SB328-2024.txt",
+     "sha256_text": "b4179b60131ec0a2862ed48b300a1cc09c0e79f5230cc3bc8db736635769056b",
+     "text_capture": "curl"
+    },
+    {
+     "url": "https://www.flsenate.gov/Session/Bill/2024/328",
+     "kind": "bill history",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/FL-SB328-2024_history.htm",
+     "sha256_raw": "8e50dc1492046a7cff31d36adeb48035f7933faab67c1778233baacfb244c3e2",
+     "text_file": "outputs/statute_texts/FL-SB328-2024_history.txt",
+     "sha256_text": "1fd03a23debcbd71c021aa86e44ceea566cf08de676387d8ad41af3e55a12838",
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Live Local amendment (2024): parking reduction near transit; FAR/height rules",
+     "primary_text_says": "Adds FAR floor (no restriction below 150% of highest allowed FAR); mandatory parking cut of >=20% within 1/2 mile of an accessible major transportation hub or with parking within 600 ft; parking eliminated for mixed-use residential in recognized TOD areas; 'consider' reduction radius changed to 1/4 mile; height may be limited next to single-family; no administrative approval within 1/4 mile of a military installation.",
+     "quotes": [
+      {
+       "section": "s. 166.04151(7)(c)",
+       "text": "150 percent of the highest currently allowed floor area ratio on"
+      },
+      {
+       "section": "s. 166.04151(7)(f)2.",
+       "text": "2. A municipality must reduce parking requirements by at"
+      },
+      {
+       "section": "s. 166.04151(7)(f)3.",
+       "text": "3. A municipality must eliminate parking requirements for a"
+      },
+      {
+       "section": "s. 166.04151(7)(e)",
+       "text": "military installation identified in s. 163.3175(2) may not be"
+      }
+     ],
+     "verdict": "verified",
+     "correction": null
+    }
+   ],
+   "overall_verdict": "verified",
+   "notes": "Effective upon becoming law (approved 2024-05-16 per flsenate.gov history; history lists date before the 'Approved by Governor' entry). Companion HB 7073 (ch. 2024-158) also amended the exemption provisions. Also revises 196.1978 'newly constructed' definition."
+  },
+  {
+   "id": "ME-LD997-2025",
+   "lever": "commercial_by_right",
+   "jurisdiction": "ME",
+   "bill": "LD 997 (H.P. 644)",
+   "act_name": "An Act to Allow Residential Use Development in Commercial Districts",
+   "session": "132nd Legislature (2025)",
+   "chamber_of_origin": "House",
+   "status": "enacted",
+   "chapter_or_public_law": "P.L. 2025, ch. 364",
+   "date_signed": "2025-06-18",
+   "effective_date": null,
+   "codified_at": "30-A M.R.S. §4364-D (new); repeals §4364-C(3)",
+   "sources": [
+    {
+     "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0644&item=3&snum=132",
+     "kind": "chaptered law text",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/ME-LD997-2025.pdf",
+     "sha256_raw": "bc36dea5afa17d577d5a85e2ed497c8959081f844c344104436f1f9fb30b11d8",
+     "text_file": "outputs/statute_texts/ME-LD997-2025.txt",
+     "sha256_text": "70a726cf0c75355f1c6129cc17e88f28a08ca8d49a111991885c2056ab1fb16a",
+     "text_capture": "curl"
+    },
+    {
+     "url": "https://legislature.maine.gov/legis/bills/display_ps.asp?LD=997&snum=132",
+     "kind": "bill history",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/ME-LD997-2025_page.htm",
+     "sha256_raw": "fc13e23f5b7a37ecfc527fe69d5289fe7697af7e5913dd7072fc286946920713",
+     "text_file": "outputs/statute_texts/ME-LD997-2025_page.txt",
+     "sha256_text": "e1f3da7531d925f99a8b9406adf91a9385c3dd42c70348d26b6da5bb7c866dc1",
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "ME LD 997: housing by right on commercial land",
+     "primary_text_says": "Municipalities must allow residential units within buildings in areas zoned commercial (incl. vacant retail), except where flooding/natural hazards make a building unfit. But towns may cap the number of units in a commercial development, require ground-floor commercial, and apply siting/design rules that do not cause unreasonable cost or delay; limits may not be stricter than those in §§4364, 4364-A and 4364-B. Compliance required from July 1, 2027. No density, parking or affordability terms.",
+     "quotes": [
+      {
+       "section": "30-A MRSA §4364-D",
+       "text": "A municipality shall allow residential units within buildings located in an area zoned"
+      },
+      {
+       "section": "§4364-D(1)",
+       "text": "may establish standards that limit the number of"
+      },
+      {
+       "section": "§4364-D(2)",
+       "text": "may require the ground floor of a building containing residential"
+      },
+      {
+       "section": "§4364-D(7)",
+       "text": "beginning July 1, 2027."
+      }
+     ],
+     "verdict": "corrected",
+     "correction": "Enacted as P.L. 2025, ch. 364 (signed 2025-06-18) but it is a qualified mandate: residential units 'within buildings' in commercial zones, towns may limit unit counts and require ground-floor commercial, and compliance is not required until 2027-07-01."
+    }
+   ],
+   "overall_verdict": "corrected",
+   "notes": "No emergency clause, so general 90-day effective date applies (exact date not in captured text). Municipal compliance date 2027-07-01. Bill page notes texts are unofficial pending Session Laws of Maine. A pending 2026 bill (LD 2173) may revise these sections (secondary report only)."
+  },
+  {
+   "id": "MT-SB245-2023",
+   "lever": "commercial_by_right",
+   "jurisdiction": "MT",
+   "bill": "SB 245",
+   "act_name": null,
+   "session": "68th Legislature, Regular Session (2023)",
+   "chamber_of_origin": "Senate",
+   "status": "enacted",
+   "chapter_or_public_law": "Laws of Montana 2023, ch. 499",
+   "date_signed": null,
+   "effective_date": "2023-05-17",
+   "codified_at": "MCA 76-2-304(4) (and 76-2-309)",
+   "sources": [
+    {
+     "url": "https://mca.legmt.gov/bills/mca/title_0760/chapter_0020/part_0030/section_0040/0760-0020-0030-0040.html",
+     "kind": "code section",
+     "retrieved": "2026-10-17",
+     "file": null,
+     "sha256_raw": null,
+     "text_file": "outputs/statute_texts/MT-SB245-2023.txt",
+     "sha256_text": "f3de3c3ab7874a789dfdfe1dc07a30ebc3a30e7a85748a294b605bf884a80486",
+     "text_capture": "webfetch"
+    },
+    {
+     "url": "https://archive.legmt.gov/content/Publications/sales/2023-legislative-review.pdf",
+     "kind": "bill history (Legislative Services Division session-law/chapter tables)",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/MT-SB245-2023_legreview.pdf",
+     "sha256_raw": "17034d9bc652a8c193663685b1b94ec42900e268e9db80e59fb103fef7507f09",
+     "text_file": "outputs/statute_texts/MT-SB245-2023_legreview.txt",
+     "sha256_text": "b8825d6e08e4b535f0bf4a8d670e278edf46c467d44e5283aa479451445f40b1",
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "MT SB 245 (2023): multifamily/mixed use permitted in commercial zones in cities",
+     "primary_text_says": "Municipalities in a Census urban area with >5,000 population must allow multiple-unit dwellings and mixed-use developments including them as a permitted use on commercial-zone lots with municipal water and sewer will-serve letters; parking capped at 1 space/unit plus ADA spaces (or shared-parking equivalent). Enrolled bill text not retrievable (leg.mt.gov blocks/404); verified via current MCA text and LSD chapter tables (SB 245 = ch. 499, effective 05/17/2023).",
+     "quotes": [
+      {
+       "section": "MCA 76-2-304(4)(a)",
+       "text": "shall allow as a permitted use multiple-unit dwellings and mixed-use developments"
+      },
+      {
+       "section": "MCA 76-2-304(4)(a)",
+       "text": "with a population over 5,000 as of the most recent census"
+      },
+      {
+       "section": "MCA 76-2-304(4)(a)(ii)",
+       "text": "(ii) is located in a commercial zone."
+      },
+      {
+       "section": "MCA 76-2-304(4)(b)(i)",
+       "text": "(i) one off-street parking space for each unit"
+      },
+      {
+       "section": "LSD 2023 Legislative Review, bill-to-chapter table",
+       "text": "SB 245.............Ch. 499"
+      }
+     ],
+     "verdict": "verified",
+     "correction": null
+    }
+   ],
+   "overall_verdict": "verified",
+   "notes": "Quoted code text is the current MCA version, which was further amended in 2025 (Ch. 591, Ch. 682); a version effective 2026-10-01 adds a height limit and more parking limits per WebFetch summary (not verified verbatim). Requires municipal water+sewer will-serve letters. No affordability requirement."
+  },
+  {
+   "id": "NH-HB631-2025",
+   "lever": "commercial_by_right",
+   "jurisdiction": "NH",
+   "bill": "HB 631",
+   "act_name": null,
+   "session": "2025 Regular Session",
+   "chamber_of_origin": "House",
+   "status": "enacted",
+   "chapter_or_public_law": "Laws 2025, ch. 201 (per secondary source)",
+   "date_signed": "2025-07-15",
+   "effective_date": "2026-07-01",
+   "codified_at": "RSA 674:77-78 (per secondary source)",
+   "sources": [
+    {
+     "url": "https://bills.nhliberty.org/bills/2025/HB631",
+     "kind": "secondary (bill tracker reproducing docket/text)",
+     "retrieved": "2026-10-17",
+     "file": null,
+     "sha256_raw": null,
+     "text_file": null,
+     "sha256_text": null,
+     "text_capture": "webfetch"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "NH 2025 commercial-to-residential law",
+     "primary_text_says": "Primary text not reachable: gc.nh.gov returned empty replies to curl and socket hang-ups to WebFetch. Secondary tracker reports HB 631 enacted as ch. 201 (signed 2025-07-15, effective 2026-07-01), creating RSA 674:77-78: municipalities must allow multifamily residential on commercially zoned land where roads/water/sewer are available or provided; may restrict near industrial/manufacturing zones, may require ground-floor retail; adaptive-reuse conversions exempt from setback/height/frontage if envelope unchanged; no density/parking terms.",
+     "quotes": [],
+     "verdict": "unverified — secondary only",
+     "correction": null
+    }
+   ],
+   "overall_verdict": "unverified — secondary only",
+   "notes": "Needs primary check at https://gc.nh.gov/legislation/2025/HB0631.html or RSA 674:77-78 from a network that can reach gc.nh.gov."
+  },
+  {
+   "id": "PEW-COUNT-2025",
+   "lever": "commercial_by_right",
+   "jurisdiction": "US (multi-state)",
+   "bill": "n/a (Pew count)",
+   "act_name": null,
+   "session": "2025",
+   "chamber_of_origin": null,
+   "status": "n/a (secondary count)",
+   "chapter_or_public_law": null,
+   "date_signed": null,
+   "effective_date": null,
+   "codified_at": null,
+   "sources": [
+    {
+     "url": "https://www.pew.org/en/research-and-analysis/articles/2025/09/15/state-legislatures-make-bipartisan-breakthroughs-on-policies-that-promote-housing",
+     "kind": "secondary (Pew article; WebFetch 403, claim taken from search-result summary)",
+     "retrieved": "2026-10-17",
+     "file": null,
+     "sha256_raw": null,
+     "text_file": null,
+     "sha256_text": null,
+     "text_capture": "webfetch"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "5 states before 2025 and 9 more in 2025 allow housing on commercial land",
+     "primary_text_says": "Secondary only. Per search summary, Pew (2025-09-15) counts states allowing homes in commercial zones OR near transit: pre-2025 CA, CO, FL, MA, OR; 2025 AZ, HI, ME, MT, NV, NH, RI, TX, WA. The count mixes commercial-zone and transit-area laws, so it is not a pure commercial-by-right count; of these, primary text here confirms only TX, FL, CA, ME, MT, AZ, and the MT and AZ laws checked here predate 2025 (MT SB 245 = 2023; AZ HB 2297 = 2024), so Pew's 2025 MT/AZ entries probably refer to later laws not checked here (MCA 76-2-304 was amended again in 2025 by chs. 591 and 682).",
+     "quotes": [],
+     "verdict": "unverified — secondary only",
+     "correction": null
+    }
+   ],
+   "overall_verdict": "unverified — secondary only",
+   "notes": "Do not use as a statute count. Pew page itself returned 403 to WebFetch."
+  },
+  {
+   "id": "TX-SB840-2025",
+   "lever": "commercial_by_right",
+   "jurisdiction": "TX",
+   "bill": "SB 840",
+   "act_name": null,
+   "session": "89th Legislature, Regular Session (2025)",
+   "chamber_of_origin": "Senate",
+   "status": "enacted",
+   "chapter_or_public_law": "Acts 2025, 89th Leg., R.S. (chapter number not shown on TLO history page)",
+   "date_signed": "2025-06-20",
+   "effective_date": "2025-09-01",
+   "codified_at": "Tex. Loc. Gov't Code ch. 218 (new); §211.0011; §395.011",
+   "sources": [
+    {
+     "url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00840F.htm",
+     "kind": "enrolled bill text",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/TX-SB840-2025.htm",
+     "sha256_raw": "bc4122ace54ed68dc954ce5a6e37e9b9c65ac7ad7d9e5a50a945f22f4de40025",
+     "text_file": "outputs/statute_texts/TX-SB840-2025.txt",
+     "sha256_text": "f376ebfaa8738ac3740207df66091294fdd584b6e09ec243bbc929114c4a1c51",
+     "text_capture": "curl"
+    },
+    {
+     "url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB840",
+     "kind": "bill history",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/TX-SB840-2025_history.htm",
+     "sha256_raw": "5fbdd1d15b1ab4fb9f0f1ac31863969777bc48536dcbefa37f1c8f5716f82549",
+     "text_file": "outputs/statute_texts/TX-SB840-2025_history.txt",
+     "sha256_text": "163efaa5dea7c9119a335cd1b08627ad5e83fc2d464eefe101919a52b450fd89",
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "TX SB 840 (2025) allows residential/mixed-use by right on commercial-zoned land",
+     "primary_text_says": "Covered cities must allow multifamily (3+ units) and mixed-use residential (>=65% residential sq ft) in any zoning classification allowing office, commercial, retail, warehouse or mixed use; no rezoning, SUP, CUP, variance or other discretionary approval may be required; compliant projects must be administratively approved.",
+     "quotes": [
+      {
+       "section": "Sec. 218.101(a)",
+       "text": "development in a zoning classification that allows office,"
+      },
+      {
+       "section": "Sec. 218.101(b)",
+       "text": "a municipality may not require the change of a zoning district"
+      },
+      {
+       "section": "Sec. 218.102(b)(1)",
+       "text": "(1) shall administratively approve the permit or other"
+      }
+     ],
+     "verdict": "verified",
+     "correction": null
+    },
+    {
+     "claim": "Which cities/counties",
+     "primary_text_says": "Only municipalities with population >150,000 wholly or partly in a county >300,000. Counties are not regulated.",
+     "quotes": [
+      {
+       "section": "Sec. 218.002",
+       "text": "a municipality with a population greater than 150,000 that is"
+      },
+      {
+       "section": "Sec. 218.002",
+       "text": "wholly or partly located in a county with a population greater than"
+      }
+     ],
+     "verdict": "verified",
+     "correction": null
+    },
+    {
+     "claim": "Density, height, setback, parking thresholds",
+     "primary_text_says": "City may not cap density below the greater of the city's highest residential density or 36 du/acre; height below the greater of the commercial height on the site or 45 ft; setbacks may be no more restrictive than the lesser of commercial setback or 25 ft; max 1 parking space per unit, no structured parking mandate; no FAR limit; no ground-floor commercial mandate outside mixed-use zones.",
+     "quotes": [
+      {
+       "section": "Sec. 218.102(a)(1)(A)(ii)",
+       "text": "(ii) 36 units per acre;"
+      },
+      {
+       "section": "Sec. 218.102(a)(1)(B)(ii)",
+       "text": "(ii) 45 feet; or"
+      },
+      {
+       "section": "Sec. 218.102(a)(1)(C)(ii)",
+       "text": "(ii) 25 feet;"
+      },
+      {
+       "section": "Sec. 218.102(a)(2)(A)",
+       "text": "(A) more than one parking space per dwelling"
+      }
+     ],
+     "verdict": "verified",
+     "correction": null
+    },
+    {
+     "claim": "Exclusions",
+     "primary_text_says": "Does not apply to zones allowing heavy industrial use, land within 1,000 ft of a heavy industrial site, within 3,000 ft of an airport or military base, or clear/accident potential zones. Cities keep STR, water quality, stormwater, building code, utility access, and historic preservation rules.",
+     "quotes": [
+      {
+       "section": "Sec. 218.101(c)(2)(A)",
+       "text": "(A) 1,000 feet of an existing heavy industrial"
+      },
+      {
+       "section": "Sec. 218.101(c)(2)(B)",
+       "text": "(B) 3,000 feet of an airport or military base; or"
+      }
+     ],
+     "verdict": "verified",
+     "correction": null
+    }
+   ],
+   "overall_verdict": "verified",
+   "notes": "No affordability set-aside. Also Subch. C: office/retail/warehouse buildings >=5 years old converted (>=65% residential) are exempt from TIA, added parking, impact fees, and design rules stricter than IBC. Private right of action for housing organizations with fee-shifting; Fifteenth Court of Appeals. Applies to projects initiated on/after 2025-09-01. Signed 2025-06-20 per TLO history; no sunset."
+  },
+  {
+   "id": "ID-S1352-2026",
+   "lever": "lot_size_caps",
+   "jurisdiction": "ID",
+   "bill": "S 1352",
+   "act_name": null,
+   "session": "68th Legislature, Second Regular Session (2026)",
+   "chamber_of_origin": "Senate",
+   "status": "enacted",
+   "chapter_or_public_law": "2026 Idaho Sess. Laws ch. 264",
+   "date_signed": "2026-03-31",
+   "effective_date": "2026-07-01",
+   "codified_at": "Idaho Code sec. 67-6541",
+   "sources": [
+    {
+     "url": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/S1352E1.pdf",
+     "kind": "engrossed (final, as amended) bill text",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/ID-S1352-2026.pdf",
+     "sha256_raw": "8a00f4262041406ea1f2212e96a568661d6a99ceb8a751b1338ca0886d54ff0e",
+     "text_file": "outputs/statute_texts/ID-S1352-2026.txt",
+     "sha256_text": "7155baba9224fc022c1135488759643ed1175387dbeb81d74db566faf715107f",
+     "text_capture": "curl"
+    },
+    {
+     "url": "https://legislature.idaho.gov/sessioninfo/2026/legislation/S1352/",
+     "kind": "bill history",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/ID-S1352-2026_history.htm",
+     "sha256_raw": "f7cbfa5f70960487c32f5e49a6ba8461bde81691b3b0c78d03cf1d95a54dcbfd",
+     "text_file": "outputs/statute_texts/ID-S1352-2026_history.txt",
+     "sha256_text": "32cce69266cf5c0769a7fc4434e712d2d1f08a5d5f4c1fbd93cac445d8907bd5",
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "minimum lot size / starter homes",
+     "primary_text_says": "Cities >10,000 pop. may not ban 'starter home subdivisions' (>=4 acres, single-family detached on small lots) and by Feb 1, 2027 must amend plans/codes to allow them in residential zones (except historic districts), barring: min lot sizes >1,500 sq ft (unless infrastructure/lot/environmental constraints make it unfeasible), setbacks >15 ft front/rear or >5 ft side, front widths >30 ft for narrow lots, depths >70 ft, and higher fees than other single-family subdivisions. Cities may still condition/deny for inadequate infrastructure. Passed Senate 25-10, House 36-34; signed 3/31/26.",
+     "quotes": [
+      {
+       "section": "67-6541(2)(a)",
+       "text": "(a) Prohibit requiring minimum lot sizes exceeding one thousand five"
+      },
+      {
+       "section": "67-6541(1)",
+       "text": "dential subdivision on at least four (4) acres of land that is designed to"
+      },
+      {
+       "section": "67-6541(4)",
+       "text": "population greater than ten thousand (10,000)."
+      },
+      {
+       "section": "Hist.",
+       "text": "Signed by Governor on 03/31/26"
+      }
+     ],
+     "verdict": "verified",
+     "correction": null
+    }
+   ],
+   "overall_verdict": "verified",
+   "notes": "1,500 sq ft lot cap within starter home subdivisions only (>=4 acres); cities >10,000 pop. only; compliance deadline 2027-02-01; emergency clause, effective 2026-07-01. Broad carve-outs for infrastructure capacity, water/sewer, aquifer recharge, steep slopes."
+  },
+  {
+   "id": "KS-SB418-2026",
+   "lever": "lot_size_caps",
+   "jurisdiction": "KS",
+   "bill": "SB 418",
+   "act_name": "by-right housing development act (New Sec. 1); no 'HOME Act' short title in the text",
+   "session": "2025-2026 Legislature, 2026 Session",
+   "chamber_of_origin": "Senate",
+   "status": "enacted",
+   "chapter_or_public_law": null,
+   "date_signed": "2026-04-07 (secondary only: news reports; the legislature page says 'Signed by Governor' without a date)",
+   "effective_date": "on publication in the statute book (2026 Session Laws; exact date not retrieved)",
+   "codified_at": "New sections (K.S.A. supp., numbers not retrieved); amends K.S.A. 12-757, 12-758",
+   "sources": [
+    {
+     "url": "https://kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/sb_418/sb418_enrolled.pdf",
+     "kind": "enrolled bill text",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/KS-SB418-2026.pdf",
+     "sha256_raw": "b864360449aee557635fb1a10db7559ad136b5c15ee23dfaea2845ecfcd45a50",
+     "text_file": "outputs/statute_texts/KS-SB418-2026.txt",
+     "sha256_text": "1a5dec8087718f197683d307598f8de270b0bcf91b95b3accd0cf9f0c9cb430f",
+     "text_capture": "curl"
+    },
+    {
+     "url": "https://kslegislature.gov/li/b2025_26/measures/sb418/",
+     "kind": "bill history",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/KS-SB418-2026_status.htm",
+     "sha256_raw": "3337562fbfaa6e6012912f0a23956531cab3f6ee55c86856f9f9cf3af9e10dc7",
+     "text_file": "outputs/statute_texts/KS-SB418-2026_status.txt",
+     "sha256_text": "4949480944dca4a455056c1895899df8a1202fccd8b9effd0b193288c9d1221d",
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "minimum-lot-size / starter homes (HOME Act)",
+     "primary_text_says": "New Sec. 3: for new single-family homes under 2,500 sq ft livable floor area on their own lot, all political subdivisions must allow a minimum lot size of 3,000 sq ft (subject to reasonable setbacks), single-car garages, one-side architectural finish, and the 2018 IRC. Conflicting local rules null and void as applied. Official short title is 'by-right housing development act' (Sec. 1); 'HOME Act' does not appear.",
+     "quotes": [
+      {
+       "section": "New Sec. 3(a)(4)",
+       "text": "(4) a minimum residential lot size of 3,000 square feet subject to"
+      },
+      {
+       "section": "New Sec. 3(a)",
+       "text": "than 2,500 square feet of total livable floor area, or gross floor area"
+      },
+      {
+       "section": "New Sec. 1(a)(1)",
+       "text": "cited as the by-right housing development act."
+      }
+     ],
+     "verdict": "corrected",
+     "correction": "Enacted (status page: Signed by Governor); short title is 'by-right housing development act', not 'HOME Act'. Cap = 3,000 sq ft min lot, only for homes <2,500 sq ft livable."
+    },
+    {
+     "claim": "KS HOME Act third-party review if the locality doesn't act in 30 days",
+     "primary_text_says": "New Sec. 2: if a regulatory authority does not act on a development document within 30 days, or does not inspect within 30 days of request, review/inspection may be done by a licensed PE, ICC-certified inspector, or other approved person; no extra fee; results noticed within 15 days. BUT it applies only where the political subdivision opts in by ordinance/resolution. Separately, Sec. 1: complete by-right applications are deemed approved unless denied within 30 days (60 days with a plat; 90 days for plats over 40 homes).",
+     "quotes": [
+      {
+       "section": "New Sec. 2(b)",
+       "text": "of a political subdivision may elect to be subject to this section by the"
+      },
+      {
+       "section": "New Sec. 2(b)(1)",
+       "text": "approve or deny a development document within 30 days of receipt,"
+      },
+      {
+       "section": "New Sec. 1(c)(2)",
+       "text": "unless the application is denied within 30 days of receipt by the"
+      }
+     ],
+     "verdict": "corrected",
+     "correction": "30-day third-party review is opt-in only (applies to political subdivisions that elect it by ordinance/resolution); not mandatory statewide. Mandatory piece is a 30/60/90-day deemed-approval for by-right applications."
+    }
+   ],
+   "overall_verdict": "corrected",
+   "notes": "Signed date 2026-04-07 is from news reports (KSN/KCTV5); kslegislature.gov status page shows 'Signed by Governor' but its history loads via JS and gave no date. Effective on statute-book publication (typically July 1). By-right definition excludes projects needing discharge permits/stormwater studies, townhouse projects >12 units, historic districts, and projects adversely affecting flood hazard drainage. Also: owner-initiated rezoning to single-family excluded from protest petitions (amends K.S.A. 12-757)."
+  },
+  {
+   "id": "ME-LD1829-2025",
+   "lever": "lot_size_caps",
+   "jurisdiction": "ME",
+   "bill": "LD 1829 (HP 1224)",
+   "act_name": "An Act to Build Housing for Maine Families and Attract Workers to Maine Businesses by Amending the Laws Governing Municipal Land Use Decisions",
+   "session": "132nd Legislature, First Special Session (2025)",
+   "chamber_of_origin": "House",
+   "status": "enacted",
+   "chapter_or_public_law": "P.L. 2025, ch. 385 (amended by P.L. 2026, ch. 733 / LD 2173)",
+   "date_signed": "2025-06-20",
+   "effective_date": "2025-09-24",
+   "codified_at": "30-A M.R.S. sec. 4364-A(1), (2-A) (also secs. 4364, 4364-B, 4401, 4402)",
+   "sources": [
+    {
+     "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1224&item=3&snum=132",
+     "kind": "chaptered law text",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/ME-LD1829-2025.pdf",
+     "sha256_raw": "e0d6975b2ec1f0199a54d614a36262c0c35486508f0e10a89dffc6566890dbc5",
+     "text_file": "outputs/statute_texts/ME-LD1829-2025.txt",
+     "sha256_text": "60340a18d882ee53fc7209b35d6b100eab146ca4bcb37677b1217972b7f8ad32",
+     "text_capture": "curl"
+    },
+    {
+     "url": "https://legislature.maine.gov/LawMakerWeb/summary.asp?LD=1829&SessionID=16",
+     "kind": "bill history",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/ME-LD1829-2025_status.htm",
+     "sha256_raw": "f9373bb2030c40b24774c07d704363bc550dcab0caeccb55cb061f28064f2236",
+     "text_file": "outputs/statute_texts/ME-LD1829-2025_status.txt",
+     "sha256_text": "780f147ffd2e3a052e88182b79104d11824d24d9b6cd514a09dd0c5e6078583b",
+     "text_capture": "curl"
+    },
+    {
+     "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1461&item=5&snum=132",
+     "kind": "chaptered law text (amending law LD 2173, P.L. 2026 c. 733)",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/ME-LD2173-2026.pdf",
+     "sha256_raw": "b4c610b031ed640d57cae1c748ea7b287cf071e4b220d53ac177b715b1f279dd",
+     "text_file": "outputs/statute_texts/ME-LD2173-2026.txt",
+     "sha256_text": "3ead6ed67f6aaa00fe12421465315468c0b607383951fda42a0b30ccb3943fe1",
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "5,000 sq ft sewered",
+     "primary_text_says": "As enacted (c. 385 sec. 9, 30-A MRSA 4364-A(2-A)): growth-area lots on public water + sewer: min lot size cap 5,000 sq ft and density cap 1,250 sq ft/unit for first 4 units (5,000 sq ft per additional unit); lots outside growth areas but on water+sewer: min lot cap 5,000 sq ft, 5,000 sq ft for the first 2 units in one structure; growth-area lots without sewer: no stricter than state plumbing/subsurface rules. P.L. 2026 c. 733 (LD 2173, signed 4/16/2026) repealed and replaced 2-A retroactive to 9/24/2025: growth-area cap stays 5,000 sq ft/1,250 per unit for first 4 units, but outside-growth-area water/sewer cap raised to 10,000 sq ft (10,000 for 1st unit, 20,000 for 2 units), and unsewered growth-area cap 20,000 sq ft.",
+     "quotes": [
+      {
+       "section": "P.L. 2025 c. 385 sec. 9 (30-A MRSA 4364-A(2-A)(A))",
+       "text": "comparable sewer system, a minimum lot size requirement may not exceed 5,000"
+      },
+      {
+       "section": "P.L. 2025 c. 385 sec. 9 (4364-A(2-A)(A))",
+       "text": "dwelling unit for the first 4 dwelling units and 5,000 additional square feet"
+      },
+      {
+       "section": "P.L. 2026 c. 733 sec. 14 (4364-A(2-A)(B))",
+       "text": "minimum lot size that exceeds 10,000 square feet and may not require more than"
+      }
+     ],
+     "verdict": "corrected",
+     "correction": "5,000 sq ft cap applies only to lots served by public water AND sewer; since P.L. 2026 c. 733 (retroactive to 9/24/2025) it holds only in designated growth areas — outside growth areas the cap is 10,000 sq ft."
+    },
+    {
+     "claim": "3 units/lot",
+     "primary_text_says": "Municipality must allow at minimum 3 units (incl. ADUs) per lot wherever residential use allowed, and 4 units per lot in designated growth areas or on lots served by public water and sewer. Application: from July 1, 2026 for municipalities whose officers can enact ordinances without voter approval, July 1, 2027 for others (c. 385 sec. 23, as amended by c. 733 sec. 25; strike-through edits not visible in text extraction, so the amended dates are not confirmed).",
+     "quotes": [
+      {
+       "section": "P.L. 2025 c. 385 sec. 7 (4364-A(1)(A))",
+       "text": "A. Three dwelling units, attached or detached, including accessory dwelling units, per"
+      },
+      {
+       "section": "P.L. 2025 c. 385 sec. 7 (4364-A(1)(B))",
+       "text": "B. Four dwelling units, attached or detached, including accessory dwelling units, per"
+      },
+      {
+       "section": "P.L. 2025 c. 385 sec. 23",
+       "text": "municipality beginning July 1, 2026 and applies to all other municipalities beginning July"
+      }
+     ],
+     "verdict": "corrected",
+     "correction": "3 units per lot is the statewide floor where housing is allowed; lots in growth areas or served by public water and sewer must be allowed 4."
+    }
+   ],
+   "overall_verdict": "corrected",
+   "notes": "Non-emergency law; effective 2025-09-24 (90 days after adjournment; c. 733 refers to that date for retroactivity). Municipal application deferred to 7/1/2026 or 7/1/2027. LD 2173 (P.L. 2026 c. 733) revised the lot-size rules; model should use the c. 733 version. Exempts lots subject to Title 12 ch. 423-A (shoreland) rules; c. 733 adds Lewiston/Auburn watershed and coastal/flood-zone exceptions."
+  },
+  {
+   "id": "TX-SB15-2025",
+   "lever": "lot_size_caps",
+   "jurisdiction": "TX",
+   "bill": "SB 15",
+   "act_name": null,
+   "session": "89th Legislature, Regular Session (2025)",
+   "chamber_of_origin": "Senate",
+   "status": "enacted",
+   "chapter_or_public_law": null,
+   "date_signed": "2025-06-20",
+   "effective_date": "2025-09-01",
+   "codified_at": "Tex. Loc. Gov't Code ch. 211, subch. D (Secs. 211.051-211.058)",
+   "sources": [
+    {
+     "url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00015F.htm",
+     "kind": "enrolled bill text",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/TX-SB15-2025.htm",
+     "sha256_raw": "5e2962595fec4258a1a968fa8ba2bca7ca92053ed23cd67a8d20acb389fee02d",
+     "text_file": "outputs/statute_texts/TX-SB15-2025.txt",
+     "sha256_text": "e7ed2a4cc2f8c0624c5a61f9e0b01bf42668251efeea50164e90dce92072d069",
+     "text_capture": "curl"
+    },
+    {
+     "url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB15",
+     "kind": "bill history",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/TX-SB15-2025_history.htm",
+     "sha256_raw": "51ac935403c33a5f3965eda2239917042d5dffbe0893636ebdfab0d5055e8b00",
+     "text_file": "outputs/statute_texts/TX-SB15-2025_history.txt",
+     "sha256_text": "cca09e383acb52da05a7bb3f2002263f4ac914bbbdab958dba6ea05efe9171f8",
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "3,000 sq ft in large new subdivisions",
+     "primary_text_says": "In covered cities, a city may not require a residential lot larger than 3,000 sq ft, wider than 30 ft, or deeper than 75 ft, nor a density ratio that blocks a single-family home on a 3,000 sq ft lot. Applies only to unplatted tracts of 5 acres or more to be platted in single-family zones, in cities >150,000 pop. wholly/partly in a county >300,000. 'Small lots' (<=4,000 sq ft) also get caps: setbacks max 15 ft front/10 ft rear/5 ft side; no covered parking, max 1 space/unit; open space/permeable surface max 30%; must allow 3 stories; no max bulk or wall articulation. Exclusions near airports/military bases/a law-enforcement training center. Private right of action incl. housing organizations, mandatory attorney fees.",
+     "quotes": [
+      {
+       "section": "Sec. 211.054(1)(A)",
+       "text": "(A) larger than 3,000 square feet;"
+      },
+      {
+       "section": "Sec. 211.054(1)(C)",
+       "text": "(C) deeper than 75 feet; or"
+      },
+      {
+       "section": "Sec. 211.052(a)(1)(A)",
+       "text": "(A) has a population of more than 150,000; and"
+      },
+      {
+       "section": "Sec. 211.052(a)(2)(B)",
+       "text": "(B) is five acres or more; and"
+      },
+      {
+       "section": "Sec. 211.055(a)(5)",
+       "text": "(5) more than 30 percent open space or permeable"
+      },
+      {
+       "section": "SECTION 2",
+       "text": "SECTION 2. This Act takes effect September 1, 2025."
+      }
+     ],
+     "verdict": "verified",
+     "correction": null
+    }
+   ],
+   "overall_verdict": "verified",
+   "notes": "Scope: cities >150,000 pop. wholly/partly in a county >300,000 pop.; only new tracts >=5 acres, unplatted, zoned single-family. Width cap 30 ft, depth cap 75 ft. Small-lot (<=4,000 sq ft) setback cap 15 ft front/10 ft rear/5 ft side; open space/permeable max 30% (aquifer recharge zone exception); 1 parking space/unit max. HOA/deed restrictions unaffected. Session-law chapter number not retrieved (statutes.capitol.texas.gov is a JS app; no curl text). Signed 06/20/2025 per TLO history."
+  },
+  {
+   "id": "UT-HB184-2026",
+   "lever": "lot_size_caps",
+   "jurisdiction": "UT",
+   "bill": "HB 184 (3rd Sub.)",
+   "act_name": "Small Lots and Starter Homes Amendments",
+   "session": "2026 General Session",
+   "chamber_of_origin": "House",
+   "status": "died",
+   "chapter_or_public_law": null,
+   "date_signed": null,
+   "effective_date": null,
+   "codified_at": null,
+   "sources": [
+    {
+     "url": "https://le.utah.gov/Session/2026/bills/introduced/HB0184S03.pdf",
+     "kind": "bill text (3rd substitute, last version)",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/UT-HB184-2026.pdf",
+     "sha256_raw": "9d9daaa5ec62202f59ce0305f158a3ab38669f64e655400d9baa3f5dc768b8fe",
+     "text_file": "outputs/statute_texts/UT-HB184-2026.txt",
+     "sha256_text": "09bbc49ae55eaa2ba908bf99fd00915963632917b1c18169e8a5addd51d8575a",
+     "text_capture": "curl"
+    },
+    {
+     "url": "https://le.utah.gov/data/2026GS/HB0184.json",
+     "kind": "bill history",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/UT-HB184-2026_status.json",
+     "sha256_raw": "97659af4ef40736b5abb1aca780e3395e7de66328fba154d4ec7c192a8062cf6",
+     "text_file": null,
+     "sha256_text": null,
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "UT HB 184 — minimum lot size / starter homes",
+     "primary_text_says": "2026 HB 184 (Rep. Ward) would have let owners in first-, second-, third-class counties request a 'preferred land use regulation' (starter homes on any lot size with >=35 ft frontage, or a 5,400 sq ft min lot) that becomes a permitted use if not denied within 45 days. House committee motion to recommend failed 3-6-1 (2/18/2026); enacting clause struck and filed 3/6/2026. 2025 HB 184 is an unrelated bill ('School Trust Land Amendments').",
+     "quotes": [
+      {
+       "section": "Proposed sec. (2)(b)",
+       "text": "(b) for lot size requirements, a minimum of 5,400 square feet."
+      },
+      {
+       "section": "Proposed sec. (1)(f)(iv)(A)",
+       "text": "(A) on a lot of any size;"
+      }
+     ],
+     "verdict": "not enacted",
+     "correction": "HB 184 is from the 2026 General Session (not 2025) and died: last action 'House/ filed' 3/6/2026."
+    }
+   ],
+   "overall_verdict": "not enacted",
+   "notes": "Status from le.utah.gov bill JSON (lastAction 'House/ filed', 3/6/2026). Do not model as law."
+  },
+  {
+   "id": "AZ-SB1353-2025",
+   "lever": "shot_clocks_third_party",
+   "jurisdiction": "AZ",
+   "bill": "SB 1353",
+   "act_name": null,
+   "session": "57th Legislature, First Regular Session (2025)",
+   "chamber_of_origin": "Senate",
+   "status": "enacted",
+   "chapter_or_public_law": "Laws 2025, ch. 187",
+   "date_signed": "2025-05-13",
+   "effective_date": "2025-09-26 (general effective date; no special effective date clause found)",
+   "codified_at": "A.R.S. § 9-470.01 (new); amends §§ 9-463.01, 9-835",
+   "sources": [
+    {
+     "url": "https://www.azleg.gov/legtext/57leg/1R/laws/0187.htm",
+     "kind": "enrolled bill text (chaptered)",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/AZ-SB1353-2025.htm",
+     "sha256_raw": "714539bdffb7919e3d8d6d3a7f269edd79b3e0a700762bcc11c0be4064072e8f",
+     "text_file": "outputs/statute_texts/AZ-SB1353-2025.txt",
+     "sha256_text": "39d8c048743f536aacc9858dbffefc12dfd1471467ef85447af46c3fb1b7622c",
+     "text_capture": "curl"
+    },
+    {
+     "url": "https://www.azleg.gov/ars/9/00470-01.htm",
+     "kind": "code section",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/AZ-ARS9-470.01.htm",
+     "sha256_raw": "dd33306e853580025db3b43ccee0f76088fce7ac748240c67f024ab217bef5fb",
+     "text_file": "outputs/statute_texts/AZ-ARS9-470.01.txt",
+     "sha256_text": "dfefb99636823acb797aeeff15f200807b755a9575c9dbc59b14a7a5deba798b",
+     "text_capture": "curl"
+    },
+    {
+     "url": "https://www.azleg.gov/legtext/57leg/1R/summary/H.SB1353_060325_SIGNED.DOCX.htm",
+     "kind": "bill history (House signed summary, Chapter 187)",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/AZ-SB1353-2025_summary.htm",
+     "sha256_raw": "5b136d03e3d6424411c8bbabd10afe2b4f6794139099cb8e2f71988d7f392436",
+     "text_file": "outputs/statute_texts/AZ-SB1353-2025_summary.txt",
+     "sha256_text": "d40a9366ae5901164dc6f48b085c9a951d374d8d4ac85c684e558b244935404f",
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "AZ single-family third-party review: applicants may use third-party/private plan reviewers for single-family homes if the municipality misses a deadline (2025)",
+     "primary_text_says": "If a municipality with >=30,000 population does not approve, conditionally approve, or return required revisions on a single-family residential building permit application within 15 working days of submission, any required review may be done by a qualified third party SELECTED BY THE MUNICIPALITY from a list of at least 3 that the municipality must maintain. The applicant pays the fees. The clock does not start until the municipality has approved the construction documents and approved vertical construction for the subdivision or lot. The municipality may not require a waiver of the deadline. The applicant may appeal. The municipality gets immunity for permits issued after a third-party review. Excluded: hillside ordinance applications, federal floodplain reviews, certificates of occupancy, and subdivision preplats. There is no deemed approval. A separate change to § 9-835(G) bars denial of residential applications unless the applicant is notified within 15 working days of possible denial for excessive deficiencies.",
+     "quotes": [
+      {
+       "section": "§ 9-470.01(A)",
+       "text": "within fifteen working days after the date the application is submitted"
+      },
+      {
+       "section": "§ 9-470.01(A)",
+       "text": "qualified third party selected by the municipality"
+      },
+      {
+       "section": "§ 9-470.01(A)",
+       "text": "municipality with a population of thirty thousand persons or more"
+      },
+      {
+       "section": "§ 9-470.01(F)",
+       "text": "the applicant is responsible for any fees and costs"
+      }
+     ],
+     "verdict": "corrected",
+     "correction": "Enacted as SB 1353, Laws 2025 ch. 187, A.R.S. § 9-470.01, signed 2025-05-13, effective 2025-09-26. Corrections to the claim: the MUNICIPALITY, not the applicant, selects the third-party reviewer, from a list of at least 3 that it maintains. The trigger is 15 working days. It applies only to municipalities of >=30,000 people, and the clock starts only after construction documents and vertical construction are approved."
+    }
+   ],
+   "overall_verdict": "corrected",
+   "notes": "Cities only (municipalities >=30,000; counties not covered). The trigger is narrow: in practice it covers lot-level single-family building permits in subdivisions that already have approved construction documents and vertical-construction approval (a production-builder lever). Excludes hillside and federal floodplain reviews. The applicant pays the third-party fee. Earlier drafts let the applicant choose the reviewer; the enacted text gives the choice to the municipality. Effective date is the 2025 general effective date (91 days after 2025-06-27 sine die), per the House session summary located via search; no special effective-date clause appears in ch. 187."
+  },
+  {
+   "id": "GA-SB447-2026",
+   "lever": "shot_clocks_third_party",
+   "jurisdiction": "GA",
+   "bill": "SB 447",
+   "act_name": null,
+   "session": "2025-2026 Regular Session (2026)",
+   "chamber_of_origin": "Senate",
+   "status": "enacted",
+   "chapter_or_public_law": "Listed as signed on the Governor's 2026 Signed Legislation page; Act number not captured",
+   "date_signed": "2026-05-11 (date from secondary source BillTrack50; Governor's page confirms signature but shows no date)",
+   "effective_date": "2026-07-01 (no effective-date section in the act, so Georgia's default July 1 applies; O.C.G.A. 36-60-34 website duty begins 2028-01-01)",
+   "codified_at": "O.C.G.A. 8-2-26(g)(14); 12-7-3; 12-7-9; 12-7-11; new 36-60-34",
+   "sources": [
+    {
+     "url": "https://gov.georgia.gov/document/2026-signed-legislation/sb-447/download",
+     "kind": "enrolled bill text (as passed, Governor signed-legislation copy; byte-identical to legis.ga.gov /api/legislation/document/20252026/249199, LC 47 4324S)",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/GA-SB447-2026.pdf",
+     "sha256_raw": "e970503d48b106764a4af27e39de289961f28659a35912241372c5c330dd4e92",
+     "text_file": "outputs/statute_texts/GA-SB447-2026.txt",
+     "sha256_text": "780db2337d7efaf19cc552f0ede7b66de883b2ba1aca598095d20b1245a7dec2",
+     "text_capture": "curl"
+    },
+    {
+     "url": "https://gov.georgia.gov/executive-action/legislation/signed-legislation/2026?page=1",
+     "kind": "bill history (Governor signed list)",
+     "retrieved": "2026-10-17",
+     "file": null,
+     "sha256_raw": null,
+     "text_file": null,
+     "sha256_text": null,
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "GA SB 447: 60 days, 2026",
+     "primary_text_says": "SB 447 contains no 60-day clock. (1) Private professional provider inspections (8-2-26(g)(14)): the local authority has 2 business days to flag deficiencies in a private provider's inspection report, otherwise the inspection is deemed approved as a matter of law. (2) Land-disturbance (erosion and sediment) permits (12-7-9(c)): the existing 45-day issue-or-deny deadline is kept. Completeness must be determined in 5 days or the application is deemed complete. Resubmissions must be decided in 20 days (first) or 14 days (later), and new comments are barred. Missing the deadline triggers a full fee refund plus mandamus relief, NOT deemed approval of the permit. Developments of regional impact are excluded, as is a carve-out for one airport county. (3) New 36-60-34: from 2028-01-01, local governments issuing more than 250 building permits a year must run a real-time public permit-status website; this does not change review timelines. Year 2026 is correct.",
+     "quotes": [
+      {
+       "section": "12-7-9(c)",
+       "text": "but in any event not later than 45 days thereafter after such filing"
+      },
+      {
+       "section": "12-7-9(c)(1)",
+       "text": "Twenty days after the first resubmission by the applicant"
+      },
+      {
+       "section": "12-7-11(a)",
+       "text": "shall refund all fees collected in association with the applicant's permit application"
+      },
+      {
+       "section": "8-2-26(g)(14)",
+       "text": "such inspection shall be deemed approved as a matter of law"
+      },
+      {
+       "section": "36-60-34(b)",
+       "text": "Beginning January 1, 2028, each local government shall maintain"
+      }
+     ],
+     "verdict": "corrected",
+     "correction": "There is no 60-day clock. The shot clock is for land-disturbance (erosion and sediment) permits: 45 days (existing), with 20-day and 14-day resubmission deadlines; the remedy is a fee refund plus mandamus, not deemed approval. Private-provider inspection reports are deemed approved if not rejected within 2 business days. A permit-status website is required from 2028 where more than 250 permits are issued a year. Signed 2026; effective 2026-07-01."
+    }
+   ],
+   "overall_verdict": "corrected",
+   "notes": "Enacted 2026 per the Governor's signed-legislation list. The signing date (2026-05-11) comes from a secondary source only, because the legis.ga.gov status API needs a token (not used) and its SPA page did not render. The shot clock in 12-7-9 applies to Erosion and Sedimentation Act land-disturbance permits, not building permits generally. The 2-business-day deemed approval applies to private-provider INSPECTION reports under 8-2-26(g); plan review by private providers already existed in 8-2-26(g) and is not newly created here. For a housing model, this is a modest timeline lever on site and land-disturbance permits."
+  },
+  {
+   "id": "PA-SB1346-2025",
+   "lever": "shot_clocks_third_party",
+   "jurisdiction": "PA",
+   "bill": "SB 1346 (PN 1747)",
+   "act_name": null,
+   "session": "2025-2026 Regular Session",
+   "chamber_of_origin": "Senate",
+   "status": "pending",
+   "chapter_or_public_law": null,
+   "date_signed": null,
+   "effective_date": "would take effect 60 days after enactment (Sec. 5); not enacted",
+   "codified_at": "Proposed new MPC (Act 247 of 1968) § 603.2",
+   "sources": [
+    {
+     "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1346/PN1747",
+     "kind": "introduced bill text (existing repo copy reused, not re-downloaded; PN unchanged)",
+     "retrieved": "2026-10-16",
+     "file": null,
+     "sha256_raw": "c7124ab0958b3366a49a0a5c17ca300d6bf0cd26d0967b57f85babe8b71f9e76",
+     "text_file": "bills/sources/SB1346_PN1747.txt",
+     "sha256_text": "678284ec3b86da8b4c228243870acadb7514ca5d6bf51b1c9cfdaa0fcd70e5e4",
+     "text_capture": "curl",
+     "raw_note": "sha256_raw is the PDF's hash (bills/sources/manifest.json; PDF kept under data/raw/bills/, not committed); the committed text is bills/sources/SB1346_PN1747.txt"
+    },
+    {
+     "url": "https://www.palegis.us/legislation/bills/2025/sb1346",
+     "kind": "bill history",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/PA-SB1346-2025_history.htm",
+     "sha256_raw": "4f6088ba17953ed8478ba09f163ebf201db38a6964c58f6605abdd9ee8f4de19",
+     "text_file": "outputs/statute_texts/PA-SB1346-2025_history.txt",
+     "sha256_text": "49b0d7a5006c78f137a8979e60676f8c9b088470afc4ab0fecbd7f6b681144d8",
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "PA SB 1346: 14-day deemed approval",
+     "primary_text_says": "Proposed MPC § 603.2(b) applies ONLY to accessory dwelling unit (ADU) permit applications. The application is ministerial, with no discretionary review or hearing. The municipality must approve or deny within 14 days of receiving a COMPLETED application when an existing single-family detached dwelling is on the lot, or the application is deemed approved. If the ADU is filed together with a new single-family home application, the municipality may delay until it decides the house application. If the applicant requests a delay, the 14 days are tolled. Denials need written comments that list the defects and the remedy. The text matches the repo's sb1346.yaml approval_deadline entry (§ 603.2(b), p3 l30-p4 l13).",
+     "quotes": [
+      {
+       "section": "§ 603.2(b) (p3 l30)",
+       "text": "dwelling unit within 14 days from the date the municipality"
+      },
+      {
+       "section": "§ 603.2(b) (p4 l12)",
+       "text": "application within 14 days, the application shall be deemed"
+      }
+     ],
+     "verdict": "not enacted",
+     "correction": "The text says what is claimed, but only for ADU permit applications on lots with an existing single-family detached home, and the bill is not law. Last action: reported as committed from Senate Urban Affairs & Housing and given first consideration, 2026-07-12."
+    }
+   ],
+   "overall_verdict": "not enacted",
+   "notes": "The only printer's number is PN 1747; no newer PN exists, so the repo copy is current. Status: referred to Senate Urban Affairs & Housing 2026-05-26; reported as committed 2026-07-12; first consideration 2026-07-12; still pending in the Senate. It has not passed either chamber. The session ends 2026-11-30, so the bill dies if not enacted by then. Scope: ADU only (one ADU per single-family detached dwelling, by right); the clock starts from receipt of a completed application."
+  },
+  {
+   "id": "WY-HB2-2026",
+   "lever": "shot_clocks_third_party",
+   "jurisdiction": "WY",
+   "bill": "HB 2 (HB0002)",
+   "act_name": "Fast Track Permits Act",
+   "session": "68th Legislature, 2026 Budget Session",
+   "chamber_of_origin": "House",
+   "status": "enacted",
+   "chapter_or_public_law": "Enrolled Act HEA No. 0016; Session Laws of Wyoming 2026, ch. 42",
+   "date_signed": "2026-03-05",
+   "effective_date": "2026-07-01",
+   "codified_at": "W.S. 16-13-101, 16-13-102 (new ch. 13, 'Building Permit Timelines')",
+   "sources": [
+    {
+     "url": "https://wyoleg.gov/2026/Enroll/HB0002.pdf",
+     "kind": "enrolled bill text",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/WY-HB2-2026.pdf",
+     "sha256_raw": "700066bf9ff9cd3e97c95fc6009dff84140f971f5d18494a47b4206cc368b18f",
+     "text_file": "outputs/statute_texts/WY-HB2-2026.txt",
+     "sha256_text": "daae0612f51ebf9bccfbe16845612275e563fc4496cdddcf199f0061523f642b",
+     "text_capture": "curl"
+    },
+    {
+     "url": "https://www.wyoleg.gov/2026/Digest/HB0002.pdf",
+     "kind": "bill history",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/WY-HB2-2026_digest.pdf",
+     "sha256_raw": "147dbd8a4cd12813d8c0be9565d28be250e3d1ae1778802d5eee87d56ff30b16",
+     "text_file": "outputs/statute_texts/WY-HB2-2026_digest.txt",
+     "sha256_text": "0c51411eb17a9f56b157032883dd73ee75f477279c3ec87e49396b5347477db9",
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Fast Track Permits Act: 30 days",
+     "primary_text_says": "Local government must approve or deny a completed residential building permit application within 30 calendar days. If it misses the deadline, the application is deemed approved the day after it lapses. Applies only to IRC-regulated 1-2 unit dwellings or townhouses of up to 3 stories and up to 3,000 sq ft finished floor area per unit. A completeness notice is due within 10 business days. The clock is suspended while clarification is pending or while state or federal approval is pending, and it can be extended by written agreement. Requirements added after approval cut the fee by 10%. A written denial with reasons is due within 7 days. Inspections are still required before a certificate of occupancy.",
+     "quotes": [
+      {
+       "section": "16-13-102(c)",
+       "text": "not later than thirty (30) calendar days after the date the completed application"
+      },
+      {
+       "section": "16-13-102(g)",
+       "text": "shall be deemed approved as submitted on the day after the deadline"
+      },
+      {
+       "section": "16-13-102(a)(i)(C)",
+       "text": "not more than three thousand (3,000) square feet of finished floor area"
+      },
+      {
+       "section": "16-13-102(b)",
+       "text": "not later than ten (10) business days after receipt of an application"
+      }
+     ],
+     "verdict": "verified",
+     "correction": null
+    }
+   ],
+   "overall_verdict": "verified",
+   "notes": "Bill is HB0002, 2026 Budget Session. 'Fast Track Permits Act' is the catch title in the LSO digest; the enrolled text has no short-title section. The remedy is deemed approval, not third-party review. Scope: residential building permits only (not zoning or land-use), limited to IRC 1-2 family dwellings and townhouses of <=3 stories and <=3,000 sq ft per unit. Applies to counties and cities/towns that zone and have adopted the IRC. Applies to applications filed on or after 2026-07-01 (Sec. 2). The 30 days run from submission of a COMPLETE application, with suspensions for info requests and state/federal approvals. House vote 53-4, Senate 31-0. The 2025 predecessor HB0202 (60-day, broader) is a different bill."
+  },
+  {
+   "id": "CO-HB25-1273-2025",
+   "lever": "single_stair",
+   "jurisdiction": "CO",
+   "bill": "HB25-1273",
+   "act_name": "Residential Building Stair Modernization",
+   "session": "75th General Assembly, First Regular Session (2025)",
+   "chamber_of_origin": "House",
+   "status": "enacted",
+   "chapter_or_public_law": "Session Laws 2025, ch. 188 (per leg.colorado.gov bill page via WebFetch)",
+   "date_signed": "2025-05-13",
+   "effective_date": "2025-05-13",
+   "codified_at": "C.R.S. § 31-15-605 (repealed eff. 2037-07-01)",
+   "sources": [
+    {
+     "url": "https://leg.colorado.gov/sites/default/files/2025a_1273_signed.pdf",
+     "kind": "enrolled bill text (signed act)",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/CO-HB25-1273-2025.pdf",
+     "sha256_raw": "f6241bca3a8818e8d078c17faf99874661c32da2f903673a0723aea1ef78179f",
+     "text_file": "outputs/statute_texts/CO-HB25-1273-2025.txt",
+     "sha256_text": "7c378c78bd4ec03e32a46d06a6ded227c995b2f3dda4e6c2e2a371a272642968",
+     "text_capture": "curl"
+    },
+    {
+     "url": "https://leg.colorado.gov/bills/hb25-1273",
+     "kind": "bill history",
+     "retrieved": "2026-10-17",
+     "file": null,
+     "sha256_raw": null,
+     "text_file": "outputs/statute_texts/CO-HB25-1273-2025_history.txt",
+     "sha256_text": "a5a154d8ccf65982d150946f4a74b5cfe85769a81bd0f0803f152057a2801cf6",
+     "text_capture": "webfetch"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "CO single-stair law",
+     "primary_text_says": "Enacted mandate (not a study): by Dec 1, 2027 each 'subject jurisdiction' must adopt/amend its building code to allow a single exit to serve up to 5 stories (including any occupiable roof) of Group R-2. Subject jurisdiction = municipality with population >= 100,000 AND served by a CFAI-accredited fire department/district meeting ISO aerial apparatus requirements. Conditions include: IBC Type I, II or IV construction; full automatic sprinklers incl. stair landings; max 20 ft from unit door to stair; max 125 ft travel; max 4,000 sq ft per floor with 48-in stair (up to 6,000 sq ft with proportionally wider stair, <54 in); max 4 dwelling units per story; NFPA 72 smoke detection in common areas; no more than one story below grade; plus other items (a)-(v); annual reporting; section repealed July 1, 2037. Safety clause, so effective on signature.",
+     "quotes": [
+      {
+       "section": "C.R.S. 31-15-605(1)",
+       "text": "ANY OTHER PROVISION OF LAW, ON OR BEFORE DECEMBER 1, 2027, THE"
+      },
+      {
+       "section": "C.R.S. 31-15-605(1)",
+       "text": "ALLOW A SINGLE EXIT TO SERVE NO MORE THAN FIVE STORIES INCLUDING"
+      },
+      {
+       "section": "C.R.S. 31-15-605(1)(g)",
+       "text": "(g) HAS NO MORE THAN FOUR DWELLING UNITS PER STORY;"
+      },
+      {
+       "section": "C.R.S. 31-15-605(1)(e)",
+       "text": "DOES NOT HAVE A FLOOR WITH A SQUARE FOOTAGE GREATER THAN FOUR"
+      },
+      {
+       "section": "C.R.S. 31-15-605(14)(e)(I)",
+       "text": "(I) WITH A POPULATION OF ONE HUNDRED THOUSAND OR GREATER;"
+      },
+      {
+       "section": "C.R.S. 31-15-605(15)",
+       "text": "(15) THIS SECTION IS REPEALED, EFFECTIVE JULY 1, 2037."
+      }
+     ],
+     "verdict": "verified",
+     "correction": null
+    }
+   ],
+   "overall_verdict": "verified",
+   "notes": "Mandatory only for subject jurisdictions (approx. the large Front Range cities); other municipalities may opt in. Practical effect not until local code adoption by 2027-12-01. Signed date/chapter number from leg.colorado.gov page via WebFetch (approval date on the signed PDF is handwritten and OCR-illegible). Section sunsets 2037-07-01. Locator note: Bill is HB25-1273 (not HB24-1152, which is ADUs). Mandate limited to large municipalities (>=100k pop. with accredited fire service), 5 stories, compliance deadline 2027-12-01, sunset 2037-07-01."
+  },
+  {
+   "id": "ID-H0706-2026",
+   "lever": "single_stair",
+   "jurisdiction": "ID",
+   "bill": "H 706 (H0706)",
+   "act_name": null,
+   "session": "68th Legislature, Second Regular Session (2026)",
+   "chamber_of_origin": "House",
+   "status": "enacted",
+   "chapter_or_public_law": "2026 Idaho Sess. Laws ch. 320",
+   "date_signed": "2026-04-10",
+   "effective_date": "2026-07-01",
+   "codified_at": "Idaho Code § 39-4109C (and amends § 39-4116)",
+   "sources": [
+    {
+     "url": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/H0706.pdf",
+     "kind": "bill text (as introduced; history shows no amendments adopted)",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/ID-H0706-2026.pdf",
+     "sha256_raw": "a063db6b712c8e0143f29eb0ae16c2e2e973c3ba489c612e04a76bcb90a56190",
+     "text_file": "outputs/statute_texts/ID-H0706-2026.txt",
+     "sha256_text": "cb40137873a32cd72cf782be9305091c5d3ad4bb9328b4b78114788ddd5648ee",
+     "text_capture": "curl"
+    },
+    {
+     "url": "https://legislature.idaho.gov/sessioninfo/2026/legislation/H0706/",
+     "kind": "bill history",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/ID-H0706-2026_history.htm",
+     "sha256_raw": "a99154122d4f8992f3863db56f9428d5a195b0ae3fa2eb4bac409763081e0319",
+     "text_file": "outputs/statute_texts/ID-H0706-2026_history.txt",
+     "sha256_text": "b1de5d68cd402275d549892be78d5a9734b2383f0d8701d9dd22b969c0a0dc1c",
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "ID HB 706 (2026)",
+     "primary_text_says": "Passed House 63-7, Senate 18-17; signed 2026-04-10; Session Law ch. 320; effective 2026-07-01 (emergency clause). New Idaho Code 39-4109C: local governments MAY allow R-2 apartment buildings with one stairway if: max 6 stories above grade plane without occupiable roof (or 5 with occupiable roof) and max 1 basement level; max 4 dwelling units per floor and max 6,000 sq ft gross per story; Type I-V construction; NFPA 13 sprinklers throughout; 2-hour stair/elevator shaft; 48-in min stair width; 1-hour corridors; max 20 ft unit door to stair; max 125 ft travel; max 2 single-exit buildings/areas per lot; sign 'THIS BUILDING CONTAINS ONLY ONE STAIR'; fire alarm/smoke detection; other items (a)-(u).",
+     "quotes": [
+      {
+       "section": "Idaho Code 39-4109C(1)",
+       "text": "provision of law to the contrary, local governments may allow residential"
+      },
+      {
+       "section": "Idaho Code 39-4109C(1)(a)",
+       "text": "(a) The building has no more than six (6) stories above grade plane"
+      },
+      {
+       "section": "Idaho Code 39-4109C(1)(b)",
+       "text": "(b) The building has no more than four (4) dwelling units on any floor"
+      },
+      {
+       "section": "Idaho Code 39-4109C(1)(b)",
+       "text": "with a maximum gross floor area not exceeding six thousand (6,000)"
+      },
+      {
+       "section": "H0706 Sec. 3",
+       "text": "July 1, 2026."
+      },
+      {
+       "section": "Bill history",
+       "text": "Session Law Chapter 320"
+      }
+     ],
+     "verdict": "verified",
+     "correction": null,
+     "clarification": "Local option: local governments 'may allow' single-stair buildings; not a mandate."
+    }
+   ],
+   "overall_verdict": "verified",
+   "notes": "Local option ('may allow'), not mandate. 6 stories (5 with occupiable roof), 4 units/floor, 6,000 sq ft per story, sprinklered. Text file is the introduced print; the status page lists no adopted amendments, so introduced = enacted text (enrolled/session-law PDF not separately retrieved)."
+  },
+  {
+   "id": "MT-SB213-2025",
+   "lever": "single_stair",
+   "jurisdiction": "MT",
+   "bill": "SB 213",
+   "act_name": null,
+   "session": "69th Legislature, Regular Session (2025)",
+   "chamber_of_origin": "Senate",
+   "status": "enacted",
+   "chapter_or_public_law": "Ch. 368, Laws of 2025",
+   "date_signed": null,
+   "effective_date": "2025-10-01 (inferred: act has no effective-date section, so MCA 1-2-201 default applies; not confirmed on a primary status page)",
+   "codified_at": "MCA 50-60-203(10)",
+   "sources": [
+    {
+     "url": "https://archive.legmt.gov/content/Sessions/69th/Contractor_index/CH0368.pdf",
+     "kind": "enrolled bill text (chapter file)",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/MT-SB213-2025.pdf",
+     "sha256_raw": "260e25871482e53a820637985cc0448dae5d15d7cd48f930e59d493507ec33f6",
+     "text_file": "outputs/statute_texts/MT-SB213-2025.txt",
+     "sha256_text": "fd66652ff86a2560eba127b5ea0382467977d0f68196533b305d5b7c0f68aadb",
+     "text_capture": "curl"
+    },
+    {
+     "url": "https://mca.legmt.gov/bills/mca/title_0500/chapter_0600/part_0020/section_0030/0500-0600-0020-0030.html",
+     "kind": "code section",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/MT-SB213-2025_mca.htm",
+     "sha256_raw": "f219303af4ceed8acdfce700c951d347ca45d580ed6424b607aa6807ba858df0",
+     "text_file": "outputs/statute_texts/MT-SB213-2025_mca.txt",
+     "sha256_text": "aeb0872613cca2276ead7a718e640c90e092579a6265869a52e18fae8ee239a5",
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "MT single-stair law",
+     "primary_text_says": "Enacted (Ch. 368, L. 2025; MCA history note 'amd. Sec. 1, Ch. 368, L. 2025'). Adds MCA 50-60-203(10): the Department of Labor & Industry SHALL permit in the state building code Group R-2 buildings with a single stairway serving as exit for all units if: no more than 6 stories above grade plane; no more than 4 dwelling units per floor; automatic sprinkler system; each unit has at least one window or other emergency exit provision. Statewide (state building code, which local codes must follow). No floor-area or travel-distance limits in the statute.",
+     "quotes": [
+      {
+       "section": "MCA 50-60-203(10)",
+       "text": "The department shall permit buildings of group R-2 occupancy to have a single stairway"
+      },
+      {
+       "section": "MCA 50-60-203(10)(a)",
+       "text": "the building has no more than six stories above grade plane;"
+      },
+      {
+       "section": "MCA 50-60-203(10)(b)",
+       "text": "there are no more than four dwelling units on one floor;"
+      },
+      {
+       "section": "MCA 50-60-203(10)(c)",
+       "text": "the building is equipped with an automatic sprinkler system; and"
+      }
+     ],
+     "verdict": "verified",
+     "correction": null
+    }
+   ],
+   "overall_verdict": "verified",
+   "notes": "Statewide via state building code rules (department implements by rule). Broadest of the group: no floor-area or travel-distance caps in statute, 6 stories. Governor signing date not retrieved from a primary page (bills.legmt.gov is a JS app); enrolled 2025-04-11 per secondary tracker. Locator note: Year is 2025 (SB 213), if the catalog implies otherwise; 6 stories, 4 units/floor, sprinklered."
+  },
+  {
+   "id": "MULTI-19STATES-DC-2022",
+   "lever": "single_stair",
+   "jurisdiction": "multi-state",
+   "bill": "n/a (count of introduced bills)",
+   "act_name": null,
+   "session": "2022-2025",
+   "chamber_of_origin": null,
+   "status": "n/a",
+   "chapter_or_public_law": null,
+   "date_signed": null,
+   "effective_date": null,
+   "codified_at": null,
+   "sources": [
+    {
+     "url": "https://www.newstribune.com/news/2026/jun/28/states-are-changing-fire-codes-to-make-housing/",
+     "kind": "secondary (Stateline reprint citing Pew)",
+     "retrieved": "2026-10-17",
+     "file": null,
+     "sha256_raw": null,
+     "text_file": null,
+     "sha256_text": null,
+     "text_capture": "webfetch"
+    },
+    {
+     "url": "https://www.pew.org/en/research-and-analysis/articles/2025/11/04/states-advance-single-stairway-reforms-to-expand-housing",
+     "kind": "secondary (Pew; HTTP 403 to WebFetch, seen only in search snippet)",
+     "retrieved": "2026-10-17",
+     "file": null,
+     "sha256_raw": null,
+     "text_file": null,
+     "sha256_text": null,
+     "text_capture": "webfetch"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "19 states + DC introduced bills since 2022",
+     "primary_text_says": "No primary compilation exists. Stateline (June 2026), citing Pew, says 19 states and DC introduced bills between 2022 and 2025 to STUDY OR ALLOW single-stairway apartment buildings, and seven states passed such bills in 2025 alone.",
+     "quotes": [],
+     "verdict": "unverified — secondary only",
+     "correction": "Count covers bills to 'study or allow' (not only to allow), window 2022-2025, per Pew."
+    }
+   ],
+   "overall_verdict": "unverified — secondary only",
+   "notes": "Same Stateline piece reports Connecticut enacted a single-stair law in 2024 and repealed it in 2026, and that California's 2023 law was study-only (State Fire Marshal report released early 2026); IL, NY, RI bills failed in 2026. None of these verified against primary text here."
+  },
+  {
+   "id": "NH-SB282-2025",
+   "lever": "single_stair",
+   "jurisdiction": "NH",
+   "bill": "SB 282",
+   "act_name": "relative to stairway requirements in certain residential buildings",
+   "session": "2025 Session",
+   "chamber_of_origin": "Senate",
+   "status": "enacted",
+   "chapter_or_public_law": "Laws 2025, ch. 257",
+   "date_signed": "2025-07-15",
+   "effective_date": "2025-07-15",
+   "codified_at": "RSA 155-A:2, XII",
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20251122011139id_/https://gc.nh.gov/rsa/html/XII/155-A/155-A-2.htm",
+     "kind": "code section (official gc.nh.gov RSA page, Wayback capture 2025-11-22; gc.nh.gov unreachable from this host on 2026-10-17)",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/NH-SB282-2025_rsa.htm",
+     "sha256_raw": "155780e7e9a6d7537ac005eba2760570cd758f600f47b73d3028b55779f413c7",
+     "text_file": "outputs/statute_texts/NH-SB282-2025_rsa.txt",
+     "sha256_text": "7b51f00350ab7c868d08971c7aa6f1f7a4be293962f5a09cfb4c837e8a81476b",
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "NH (to 4 stories)",
+     "primary_text_says": "RSA 155-A:2, XII (2025, 257:1, eff. July 15, 2025): notwithstanding the adopted IBC, residential buildings up to 4 floors above grade plane shall be allowed to have only one stairway, under conditions established by the state building code review board. Statewide (state building code). The statute itself sets no unit, floor-area or sprinkler conditions; those are delegated to the review board. Earlier bill drafts with 10,000 sq ft / 5-6 floor provisions were amended out.",
+     "quotes": [
+      {
+       "section": "RSA 155-A:2, XII",
+       "text": "residential buildings up to 4 floors above grade plane shall be allowed"
+      },
+      {
+       "section": "RSA 155-A:2, XII",
+       "text": "only one stairway under conditions established by the state building code"
+      },
+      {
+       "section": "RSA 155-A:2 source note",
+       "text": "2025, 257:1, eff. July 15, 2025"
+      }
+     ],
+     "verdict": "verified",
+     "correction": null
+    }
+   ],
+   "overall_verdict": "verified",
+   "notes": "Statewide, 4 floors above grade plane; operational conditions left to the state building code review board (check whether board has adopted conditions). Signing date = effective date per source note (act effective on passage); 'signed 07/15/2025' also per secondary trackers. Chaptered bill text page on gc.nh.gov could not be fetched (site timed out); verification rests on the official RSA page captured by Wayback."
+  },
+  {
+   "id": "TN-SB2834-2024",
+   "lever": "single_stair",
+   "jurisdiction": "TN",
+   "bill": "SB 2834 (companion HB 2925)",
+   "act_name": null,
+   "session": "113th General Assembly (2024)",
+   "chamber_of_origin": "Senate",
+   "status": "enacted",
+   "chapter_or_public_law": "Public Chapter No. 820 (2024)",
+   "date_signed": "2024-04-29",
+   "effective_date": "2024-04-29 (on becoming law, Sec. 4; Pub. Ch. 820 assigned 2024-05-09)",
+   "codified_at": "Tenn. Code Ann. § 68-120-101(a)(11)",
+   "sources": [
+    {
+     "url": "https://publications.tnsosfiles.com/acts/113/pub/pc0820.pdf",
+     "kind": "enrolled bill text (public chapter)",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/TN-SB2834-2024.pdf",
+     "sha256_raw": "f29c4daa27d899bfe4d8dfd1f9ef8965e67d04bc8c5594521434d86a23efca4a",
+     "text_file": "outputs/statute_texts/TN-SB2834-2024.txt",
+     "sha256_text": "be5f83dd6acddab0a1b86f78f8e1513f2bc1862a2de26d09d17e6fe65ccd5f10",
+     "text_capture": "curl"
+    },
+    {
+     "url": "https://wapp.capitol.tn.gov/apps/BillInfo/Default.aspx?BillNumber=SB2834&GA=113",
+     "kind": "bill history",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/TN-SB2834-2024_history.htm",
+     "sha256_raw": "c467ce597fdfaf8a9c90bd5f9a295d1d2f282f0db83e1db3ee110dc1a90334d7",
+     "text_file": "outputs/statute_texts/TN-SB2834-2024_history.txt",
+     "sha256_text": "c8dd0e1592181e84137dd69352440b680d63dedd1ac1476e46c7d3e46d0a0a22",
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "TN (2024) single-stair law",
+     "primary_text_says": "Pub. Ch. 820 (signed 2024-05-09, effective on becoming law) adds TCA 68-120-101(a)(11): the state fire marshal's minimum building standards shall not prohibit Group R-2 buildings of up to 6 stories above grade plane served by a single exit, if: max 4 dwelling units per floor; exterior or interior exit stairway; rated corridor separation, unit doors not opening into interior stair; max 20 ft from unit door to stair; max 125 ft travel distance; other occupancies no access to R-2 portion/stair (parking garages and occupied roofs may); exit does not discharge through other occupancy; no openings within 10 ft of unprotected stair openings except 1-hr rated exit doors. LOCAL OPTION: the exception becomes operative only when a local government adopts it by resolution or ordinance. No explicit sprinkler condition in the statute text (IBC R-2 sprinkler rules otherwise apply). Note internal wording inconsistency: lead-in says 'less than six (6) stories' while (i) says 'not more than six (6) stories'.",
+     "quotes": [
+      {
+       "section": "TCA 68-120-101(a)(11)(A)",
+       "text": "Shall not prohibit less than six (6) stories of Group R-2 occupancy"
+      },
+      {
+       "section": "TCA 68-120-101(a)(11)(A)(i)",
+       "text": "The building has not more than six (6) stories above grade plane;"
+      },
+      {
+       "section": "TCA 68-120-101(a)(11)(A)(ii)",
+       "text": "The building does not contain more than four (4) dwelling units on"
+      },
+      {
+       "section": "TCA 68-120-101(a)(11)(B)",
+       "text": "A local government may adopt the exception set out in this subdivision"
+      },
+      {
+       "section": "Pub. Ch. 820, Sec. 4",
+       "text": "This act takes effect; upon becoming a law"
+      }
+     ],
+     "verdict": "verified",
+     "correction": null,
+     "clarification": "Local option: in force in a locality only once it adopts it by resolution or ordinance (68-120-101(a)(11)(B)); not statewide."
+    }
+   ],
+   "overall_verdict": "verified",
+   "notes": "Local option, not statewide mandate: effective in a locality only upon local adoption by resolution/ordinance (Pew/Stateline report the four most populous TN cities adopted). Max 6 stories (statute lead-in says 'less than six'), 4 units/floor, 20 ft to stair, 125 ft travel. Same act also bars utilities from charging offsite improvements where line is adjacent (TCA 7-82-709) - unrelated lever."
+  },
+  {
+   "id": "TX-SB2835-2025",
+   "lever": "single_stair",
+   "jurisdiction": "TX",
+   "bill": "SB 2835 (companion HB 5148)",
+   "act_name": null,
+   "session": "89th Legislature, Regular Session (2025)",
+   "chamber_of_origin": "Senate",
+   "status": "enacted",
+   "chapter_or_public_law": "Acts 2025, 89th Leg., R.S. (chapter number not retrieved)",
+   "date_signed": null,
+   "effective_date": "2025-09-01",
+   "codified_at": "Tex. Loc. Gov't Code § 214.301 (ch. 214, subch. I)",
+   "sources": [
+    {
+     "url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB02835F.htm",
+     "kind": "enrolled bill text",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/TX-SB2835-2025.htm",
+     "sha256_raw": "c26a9f040484e30f4baee600314e1b75c8836cb9a48f6ca48b02a0b978ad8143",
+     "text_file": "outputs/statute_texts/TX-SB2835-2025.txt",
+     "sha256_text": "726ebef0058cabb8bbe06c2bc92b04039085f1285620721d1e197018f7b51717",
+     "text_capture": "curl"
+    },
+    {
+     "url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB2835",
+     "kind": "bill history",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/TX-SB2835-2025_history.htm",
+     "sha256_raw": "d4eb6b1af8c36e9725fc154d734a05dcbfd584ba0a98a736799c5581c47fc9e1",
+     "text_file": "outputs/statute_texts/TX-SB2835-2025_history.txt",
+     "sha256_text": "b794c4038069e4bf35af817e3b12b6acbc3e84e7ebd5574757fe5dce81c5fbd2",
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "TX (2025) single-stair law",
+     "primary_text_says": "SB 2835 became law without the Governor's signature (filed 2025-06-20), effective 2025-09-01. Adds Loc. Gov't Code 214.301: a municipality MAY authorize an apartment building to have a single stairway only if: max 6 stories above grade plane and not a high-rise; max 4 dwelling units per floor; sprinklers in interior exit stairways per NFPA 13; 2-hour rated stair enclosure with no elevator opening; 1-hour rated corridor; max 20 ft from unit door to stair; max 125 ft exit access travel; no discharge through other occupancy; egress court limits; emergency escape openings; no stair receptacles; smoke/fire detection with occupant notification. No floor-area cap in text.",
+     "quotes": [
+      {
+       "section": "Loc. Gov't Code 214.301(b)",
+       "text": "A municipality may authorize an apartment building to"
+      },
+      {
+       "section": "Loc. Gov't Code 214.301(b)(1)",
+       "text": "does not have more than six stories above grade"
+      },
+      {
+       "section": "Loc. Gov't Code 214.301(b)(2)",
+       "text": "does not have more than four dwelling units on any"
+      },
+      {
+       "section": "SB 2835, Sec. 2",
+       "text": "This Act takes effect September 1, 2025."
+      },
+      {
+       "section": "Bill history",
+       "text": "Filed without the Governor's signature"
+      }
+     ],
+     "verdict": "verified",
+     "correction": null,
+     "clarification": "Local option: a municipality 'may authorize' single-stair buildings; counties not covered; not statewide."
+    }
+   ],
+   "overall_verdict": "verified",
+   "notes": "Permissive/local option only; applies to municipalities (not counties). 6 stories, 4 units/floor; Pew's 'limits on square footage' is not in the statutory text (no floor-area cap). Session-law chapter number not retrieved. Locator note: Bill is SB 2835 (not SB 2347). Local option (municipality 'may authorize'), not a statewide mandate; became law without signature."
+  },
+  {
+   "id": "US-PL119-101-2026-SEC102",
+   "lever": "single_stair",
+   "jurisdiction": "US",
+   "bill": "H.R. 6644",
+   "act_name": "21st Century ROAD to Housing Act",
+   "session": "119th Congress, 2nd Session (2026)",
+   "chamber_of_origin": "House",
+   "status": "enacted",
+   "chapter_or_public_law": "Pub. L. 119-101, 140 Stat. 846",
+   "date_signed": null,
+   "effective_date": "2026-07-11",
+   "codified_at": "42 U.S.C. 5402(6), 5403(a)(7) (sec. 301); 42 U.S.C. 5301 note (sec. 102); 42 U.S.C. 1471a (sec. 103); 42 U.S.C. 19503 (sec. 206); 42 U.S.C. 19506 (sec. 209); 42 U.S.C. 19521 (sec. 1001)",
+   "sources": [
+    {
+     "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ101/html/PLAW-119publ101.htm",
+     "kind": "public law",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/US-PL119-101-2026.htm",
+     "sha256_raw": "0f5914f071fae74d2957989e6b1639f77e75ebcb7706037e5a2be25313b7d864",
+     "text_file": "outputs/statute_texts/US-PL119-101-2026.txt",
+     "sha256_text": "45c67f6826bcfceb45f43a7148046ce72963fece89b2b9cae9278135626b063f",
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "ROAD Act directs HUD guidelines for single-stair buildings",
+     "primary_text_says": "Sec. 102 requires HUD to issue guidelines within 18 months for point-access block buildings: IBC R-2, one internal stairway, up to 6 stories. The guidelines cover model code language, best practices, and technical guidance. HUD must coordinate with the ICC. HUD may also run an optional competitive pilot-grant program, which sunsets after 7 years. The section does not preempt state or local codes.",
+     "quotes": [
+      {
+       "section": "Sec. 102(a)",
+       "text": "shall issue guidelines to provide States, territories, Tribes, and localities with model code language"
+      },
+      {
+       "section": "Sec. 102(f)",
+       "text": "may be construed to preempt a State or local building code."
+      }
+     ],
+     "verdict": "verified",
+     "correction": null
+    }
+   ],
+   "overall_verdict": "verified",
+   "notes": "Same public law as US-PL119-101-2026 (manufactured/modular). Guidelines due about 18 months after 2026-07-11; non-binding; no preemption of state or local codes."
+  },
+  {
+   "id": "ID-H800-2026",
+   "lever": "manufactured_modular",
+   "jurisdiction": "ID",
+   "bill": "H 800",
+   "act_name": null,
+   "session": "68th Legislature, Second Regular Session (2026)",
+   "chamber_of_origin": "House",
+   "status": "enacted",
+   "chapter_or_public_law": "2026 Idaho Sess. Laws ch. 171",
+   "date_signed": "2026-03-26",
+   "effective_date": "2026-07-01",
+   "codified_at": "Idaho Code §§ 39-4105(8), 67-6509A",
+   "sources": [
+    {
+     "url": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/H0800.pdf",
+     "kind": "enrolled bill text",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/ID-H800-2026.pdf",
+     "sha256_raw": "9c1ddbcbd84585ec785d40b2dc20b8406acb1bf79e8f68f5fb7af2fa61638372",
+     "text_file": "outputs/statute_texts/ID-H800-2026.txt",
+     "sha256_text": "6284a7992ad322b255374f2bbad83af5fc83da00500d16773b78f0715da8ad34",
+     "text_capture": "curl"
+    },
+    {
+     "url": "https://legislature.idaho.gov/sessioninfo/2026/legislation/H0800/",
+     "kind": "bill history",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/ID-H800-2026_history.htm",
+     "sha256_raw": "5e41ca23a89f1d8440aff635efa7871681bae041cd8904558eaff2687584a2a5",
+     "text_file": "outputs/statute_texts/ID-H800-2026_history.txt",
+     "sha256_text": "6e24065129e8721a87d00cd655b2ed4088f8f653d857e117f880083d5f30628a",
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "ID HB 800 (2026): manufactured housing allowed where single-family is",
+     "primary_text_says": "Idaho Code 67-6509A already required local plans to allow manufactured homes on all land zoned single-family, except historic districts. H 800 does four things: (1) single-dwelling-unit homes may be sited on lots where single-family dwellings are allowed; (2) multidwelling-unit homes are limited to areas where multifamily is allowed; (3) the optional local minimum size drops from 1,000 sq ft to 400 sq ft (single-section) or 800 sq ft (multisection); (4) local standards must be clear and objective. Localities may still impose placement standards on foundation, roof pitch (up to 3:12), siding, and garage parity.",
+     "quotes": [
+      {
+       "section": "§ 67-6509A(1)",
+       "text": "a single dwelling unit may be sited on lots where"
+      },
+      {
+       "section": "§ 67-6509A(4)(a)",
+       "text": "at least four hundred (400) square feet for a single"
+      },
+      {
+       "section": "Bill history",
+       "text": "Reported Signed by Governor on March 26, 2026"
+      }
+     ],
+     "verdict": "verified",
+     "clarification": "The single-family siting mandate already existed. H 800 lowers the minimum-size standards, adds multidwelling HUD-code homes (multifamily zones only), and requires clear and objective standards. Design standards are still allowed.",
+     "correction": null
+    }
+   ],
+   "overall_verdict": "verified",
+   "notes": "Extracted PDF text cannot show strike/underline markup. The struck items ('1,000 sq ft', 'shall be') were inferred from context and the Statement of Purpose. It is unconfirmed whether 'built on a permanent chassis' in 39-4105(8) was struck. Historic districts are exempt and restrictive covenants are preserved."
+  },
+  {
+   "id": "US-PL119-101-2026",
+   "lever": "manufactured_modular",
+   "jurisdiction": "US",
+   "bill": "H.R. 6644",
+   "act_name": "21st Century ROAD to Housing Act",
+   "session": "119th Congress, 2nd Session (2026)",
+   "chamber_of_origin": "House",
+   "status": "enacted",
+   "chapter_or_public_law": "Pub. L. 119-101, 140 Stat. 846",
+   "date_signed": null,
+   "effective_date": "2026-07-11",
+   "codified_at": "42 U.S.C. 5402(6), 5403(a)(7) (sec. 301); 42 U.S.C. 5301 note (sec. 102); 42 U.S.C. 1471a (sec. 103); 42 U.S.C. 19503 (sec. 206); 42 U.S.C. 19506 (sec. 209); 42 U.S.C. 19521 (sec. 1001)",
+   "sources": [
+    {
+     "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ101/html/PLAW-119publ101.htm",
+     "kind": "public law",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/US-PL119-101-2026.htm",
+     "sha256_raw": "0f5914f071fae74d2957989e6b1639f77e75ebcb7706037e5a2be25313b7d864",
+     "text_file": "outputs/statute_texts/US-PL119-101-2026.txt",
+     "sha256_text": "45c67f6826bcfceb45f43a7148046ce72963fece89b2b9cae9278135626b063f",
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "law July 11, 2026",
+     "primary_text_says": "The Act was presented to the President on June 29, 2026 and became law without his signature on July 11, 2026 (Office of the Federal Register note). It is a standalone public law, not part of an NDAA or appropriations act.",
+     "quotes": [
+      {
+       "section": "OFR note following Sec. 1202",
+       "text": "has become law without his signature on July 11, 2026."
+      }
+     ],
+     "verdict": "verified",
+     "clarification": "It became law without the President's signature. Official short title: '21st Century ROAD to Housing Act' (Pub. L. 119-101, H.R. 6644).",
+     "correction": null
+    },
+    {
+     "claim": "Removes the permanent-chassis requirement from the federal manufactured-home definition (42 U.S.C. 5402(6))",
+     "primary_text_says": "Sec. 301(a), the Housing Supply Expansion Act in Title III, amends 42 U.S.C. 5402(6) to read 'with or without a permanent chassis'. Sec. 301(b) adds 42 U.S.C. 5403(a)(7), directing HUD and the consensus committee to issue standards for homes without a chassis, including a distinct label.",
+     "quotes": [
+      {
+       "section": "Sec. 301(a)",
+       "text": "striking ``on a permanent chassis'' and inserting ``with or without a permanent chassis''"
+      }
+     ],
+     "verdict": "verified",
+     "correction": null
+    },
+    {
+     "claim": "grants for pre-approved plans",
+     "primary_text_says": "Sec. 209, the Accelerating Home Building Act, authorizes HUD grants to local governments, municipal membership organizations, and tribes to select prereviewed designs (pattern books). The designs cover mixed-income buildings of 2 to 25 units. Grants cannot fund construction, and the program depends on appropriations; Sec. 1202 authorizes no additional funds.",
+     "quotes": [
+      {
+       "section": "Sec. 209(a)(7)",
+       "text": "also known as pattern books, means sets of construction plans"
+      },
+      {
+       "section": "Sec. 209(b)",
+       "text": "award grants to eligible entities utilizing funds appropriated for such purpose"
+      }
+     ],
+     "verdict": "verified",
+     "correction": null
+    },
+    {
+     "claim": "NEPA exemptions for small projects",
+     "primary_text_says": "Sec. 206(b) directs HUD to reclassify housing activities through rulemaking under 24 CFR 58.34, 58.35, 50.19 and 50.20. New construction of up to 4 units per site becomes a categorical exclusion not subject to 58.5. The following become categorical exclusions subject to 58.5: 5 to 15 units per site, infill projects up to 5 acres, and office conversions. Separately, Sec. 103 removes the requirement for USDA environmental studies for Housing Act of 1949 assistance on infill sites.",
+     "quotes": [
+      {
+       "section": "Sec. 103(a)",
+       "text": "not be required to carry out any study or report on the environmental effects"
+      },
+      {
+       "section": "Sec. 206(b)(1)(C)(iii)",
+       "text": "demolition, acquisition, or disposition of 5 to 15 dwelling units"
+      }
+     ],
+     "verdict": "verified",
+     "clarification": "HUD relief arrives as categorical exclusions created through rulemaking (Sec. 206), not as a self-executing exemption. Only the USDA infill exemption in Sec. 103 applies directly.",
+     "correction": null
+    },
+    {
+     "claim": "investor ownership caps (no buying existing homes above 350 properties)",
+     "primary_text_says": "Sec. 1001 bars a 'large institutional investor' (one with investment control of 350 or more single-family homes) from purchasing any single-family home. Excepted purchases include new construction, renovation or rental conversion for sale, and build-to-rent. Divestiture is not required. The ban takes effect 180 days after enactment (about 2027-01-07) and is repealed 15 years after that.",
+     "quotes": [
+      {
+       "section": "Sec. 1001(a)",
+       "text": "not less than 350 single-family homes in the aggregate"
+      },
+      {
+       "section": "Sec. 1001(b)(1)",
+       "text": "No large institutional investor may purchase, or enter into a contract"
+      }
+     ],
+     "verdict": "verified",
+     "clarification": "The threshold is 350 or more homes. This is a purchase ban with exceptions, not an ownership cap. It takes effect about 2027-01-07 and sunsets 15 years later.",
+     "correction": null
+    }
+   ],
+   "overall_verdict": "verified",
+   "notes": "Standalone Pub. L. 119-101. Sec. 1202 authorizes no new funds, so the grants depend on appropriations. The single-stair guidelines (due about January 2028) are non-binding. The chassis change needs HUD standards under the new 5403(a)(7) before it takes practical effect. Sec. 302, the Modular Housing Production Act, was not reviewed."
+  },
+  {
+   "id": "UT-SB168-2024",
+   "lever": "manufactured_modular",
+   "jurisdiction": "UT",
+   "bill": "S.B. 168",
+   "act_name": "Affordable Building Amendments",
+   "session": "2024 General Session",
+   "chamber_of_origin": "Senate",
+   "status": "enacted",
+   "chapter_or_public_law": "Laws of Utah 2024 (chapter number not found)",
+   "date_signed": "2024-03-19",
+   "effective_date": "2024-05-01",
+   "codified_at": "Utah Code 15A-1-202(7)(j); 15A-1-302, -304, -304.1, -306.1, -307 to -309; 10-9a-538; 17-27a-1201",
+   "sources": [
+    {
+     "url": "https://le.utah.gov/~2024/bills/sbillenr/SB0168.pdf",
+     "kind": "enrolled bill text",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/UT-SB168-2024.pdf",
+     "sha256_raw": "2d7e9276d023363def51fba51cc23ffea3c8ae685c32995fb506a4cc05f2a842",
+     "text_file": "outputs/statute_texts/UT-SB168-2024.txt",
+     "sha256_text": "f3b76b3564aa64d7178a126889dfda36d153713513c0a05f6a86140e1c78f95d",
+     "text_capture": "curl"
+    },
+    {
+     "url": "https://le.utah.gov/~2024/bills/static/SB0168.html",
+     "kind": "bill history",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/UT-SB168-2024_status.htm",
+     "sha256_raw": "c4a08dc494acbf2c7b7ef96b878a827b3be7ecb50393c3c4d232bb5f40c5879f",
+     "text_file": "outputs/statute_texts/UT-SB168-2024_status.txt",
+     "sha256_text": "0c2b7d40ffe1f750f48875c546129c86ce7014cd594f2c30fc07360860515fc9",
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "UT SB 168 - statewide modular building code (year unspecified)",
+     "primary_text_says": "This is the 2024 General Session bill: Governor signed 19 Mar 2024, effective May 1, 2024. Sec. 8 amends 15A-1-202 so that the state construction code includes ICC/MBI Standards 1200 and 1205. The bill also creates a state framework for modular manufacturers, decals, and third-party inspection (15A-1-302 to -309). New 10-9a-538 (municipalities) and a parallel county section make Title 15A govern modular building; local modular ordinances must conform to it. Zoning still applies.",
+     "quotes": [
+      {
+       "section": "Long title",
+       "text": "adopts a statewide building code for modular building units"
+      },
+      {
+       "section": "15A-1-202(7)(j)",
+       "text": "Modular Building Institute Standards 1200 and 1205, issued by the International"
+      },
+      {
+       "section": "10-9a-538(2)",
+       "text": "A municipality may adopt an ordinance regulating modular building so long as the"
+      },
+      {
+       "section": "Sec. 30",
+       "text": "This bill takes effect on May 1, 2024."
+      }
+     ],
+     "verdict": "verified",
+     "clarification": "Year is 2024.",
+     "correction": null
+    }
+   ],
+   "overall_verdict": "verified",
+   "notes": "The bill also creates Home Ownership Promotion Zones (10 acres or less, up to 15 years of tax increment) and amends the First-Time Homebuyer program. It preempts building codes; it does not grant zoning by right."
+  },
+  {
+   "id": "VA-HB655-2026",
+   "lever": "manufactured_modular",
+   "jurisdiction": "VA",
+   "bill": "HB 655 (identical companion SB 346)",
+   "act_name": null,
+   "session": "2026 Regular Session",
+   "chamber_of_origin": "House",
+   "status": "enacted",
+   "chapter_or_public_law": "Acts 2026, cc. 19 and 20 (HB 655 / SB 346). BillTrack50, a secondary source, lists SB 346 as c. 20, so HB 655 is likely c. 19. Unconfirmed.",
+   "date_signed": "2026-03-31 (secondary only)",
+   "effective_date": "2026-07-01 (Virginia default; not read in chapter text)",
+   "codified_at": "Va. Code § 15.2-2290(B)",
+   "sources": [
+    {
+     "url": "https://law.lis.virginia.gov/vacode/title15.2/chapter22/section15.2-2290/",
+     "kind": "code section",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/VA-HB655-2026_code.htm",
+     "sha256_raw": "bd592b64fc6d91a68e31555d98db5236a6073dc9ff19d55b0935dd0f60d93f69",
+     "text_file": "outputs/statute_texts/VA-HB655-2026_code.txt",
+     "sha256_text": "37312b7bdc5ccf0061cb1d480a432a2fefc57cc8f747ca5cd02e0db5c5f81d11",
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "VA (2026): manufactured housing allowed where single-family is",
+     "primary_text_says": "As amended by 2026 cc. 19 and 20, § 15.2-2290(B) covers every non-agricultural district where site-built housing is allowed. In those districts, localities must permit manufactured homes that are (i) converted to real property under § 46.2-653.1, (ii) issued a certificate of occupancy within 5 years of the manufacture date, and (iii) placed on individual lots. Localities may not treat manufactured homes differently from, or more restrictively than, single-family site-built homes in the same district. Historic-district ordinances are preserved. Subsection C allows uniform design standards only if they apply to all residential structures. Restrictive covenants are preserved. Agricultural districts were already covered by subsection A (1990).",
+     "quotes": [
+      {
+       "section": "§ 15.2-2290(B)",
+       "text": "treats manufactured homes differently or more restrictively than a single-family site-built dwelling"
+      },
+      {
+       "section": "§ 15.2-2290(B)",
+       "text": "certificate of occupancy is issued within five years following the date of manufacture"
+      }
+     ],
+     "verdict": "corrected",
+     "correction": "Scope is limited: the home must be converted to real property, be no more than 5 years old at the certificate of occupancy, and sit on an individual lot. Historic districts are carved out."
+    }
+   ],
+   "overall_verdict": "corrected",
+   "notes": "lis.virginia.gov is a JavaScript app (curl and WebFetch returned an empty shell) and legacylis returned 'not available'. The amendment is confirmed from the official Code page's history line ('2026, cc. 19, 20') and the amended text. The bill-to-chapter mapping and the signing date are secondary only."
+  },
+  {
+   "id": "US-PL119-21-2025",
+   "lever": "lihtc",
+   "jurisdiction": "US",
+   "bill": "H.R. 1",
+   "act_name": null,
+   "session": "119th Congress, 1st Session (2025)",
+   "chamber_of_origin": "House",
+   "status": "enacted",
+   "chapter_or_public_law": "Pub. L. 119-21, 139 Stat. 72, sec. 70422",
+   "date_signed": "2025-07-04",
+   "effective_date": "(a) calendar years beginning after 2025-12-31; (b) buildings placed in service in taxable years beginning after 2025-12-31",
+   "codified_at": "26 U.S.C. 42(h)(3)(I); 26 U.S.C. 42(h)(4)(B)",
+   "sources": [
+    {
+     "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+     "kind": "public law",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/US-PL119-21-2025.htm",
+     "sha256_raw": "84000b07c382db50ead04ce65b70983e2dcd699a931d80cd3d2edac584e9004d",
+     "text_file": "outputs/statute_texts/US-PL119-21-2025.txt",
+     "sha256_text": "d4968ad415a9027d75bdefe5f38d8321c563e98ba841b9c128f5391a357fe77b",
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "permanent +12% 9% credits from 2026 (IRC 42(h)(3)(I) state housing credit ceiling increase)",
+     "primary_text_says": "Sec. 70422(a) amends 42(h)(3)(I): the temporary 2018-2021 multiplier (1.125) is replaced by 1.12, applying to calendar years beginning after Dec 31, 2025, with no sunset (heading becomes 'calendar years after 2025'). This raises the state housing credit ceiling (the per-capita/small-state allocation that funds 9% credits) by 12%.",
+     "quotes": [
+      {
+       "section": "Sec. 70422(a)(1)(B)",
+       "text": "(B) by striking ``1.125'' and inserting ``1.12''"
+      },
+      {
+       "section": "Sec. 70422(a)(1)(A)",
+       "text": "inserting ``beginning after December 31, 2025,''"
+      }
+     ],
+     "verdict": "verified",
+     "correction": null
+    },
+    {
+     "claim": "4% bond test 50% -> 25% (IRC 42(h)(4)(B), buildings placed in service / bonds issued after 2025)",
+     "primary_text_says": "Sec. 70422(b) rewrites 42(h)(4)(B): a building qualifies for the bond-financed (no-allocation) credit if 50% or more of aggregate basis is tax-exempt-bond financed, OR 25% or more is so financed and at least one bond is part of an issue dated after Dec 31, 2025 that finances at least 5% of aggregate basis. Applies to buildings placed in service in taxable years beginning after Dec 31, 2025.",
+     "quotes": [
+      {
+       "section": "26 U.S.C. 42(h)(4)(B)(ii)(I), as amended by sec. 70422(b)(1)",
+       "text": "``(ii)(I) 25 percent or more of the aggregate"
+      },
+      {
+       "section": "26 U.S.C. 42(h)(4)(B)(ii)(II)(aa)",
+       "text": "issue date of which is after December"
+      },
+      {
+       "section": "Sec. 70422(b)(2)(A)",
+       "text": "subsection shall apply to buildings placed in service in"
+      }
+     ],
+     "verdict": "verified",
+     "clarification": "Precision: BOTH conditions apply - building placed in service in a taxable year beginning after 2025 AND at least one financing bond from an issue dated after 2025-12-31 covering at least 5% of aggregate basis; the 50% test remains as an alternative.",
+     "correction": null
+    },
+    {
+     "claim": "~1.14M additional units (Novogradac estimate)",
+     "primary_text_says": "Not in statute; secondary estimate only.",
+     "quotes": [],
+     "verdict": "unverified — secondary only",
+     "correction": null,
+     "estimate": true
+    }
+   ],
+   "overall_verdict": "verified",
+   "notes": "Statutory section heading: 'Permanent enhancement of low-income housing tax credit'. Enacted text has no short title (the 'One Big Beautiful Bill Act' name is not in the law). 12% uplift applies to state ceiling dollar amounts under 42(h)(3)(C)(ii) (per-capita and small-state minimum) and is permanent. The 25% test affects only the bond-financed 4% pipeline and depends on private activity bond volume cap. Novogradac unit estimate is secondary only."
+  },
+  {
+   "id": "PGH-URA-PDCP-2023",
+   "lever": "office_conversion",
+   "jurisdiction": "PA (Pittsburgh)",
+   "bill": "Pittsburgh Downtown Conversion Program (URA administrative program; not legislation)",
+   "act_name": "Pittsburgh Downtown Conversion Program (PDCP)",
+   "session": "N/A (local agency program launched 2023; state package announced 2024-10-25)",
+   "chapter_or_public_law": null,
+   "chamber_of_origin": null,
+   "status": "enacted",
+   "date_signed": null,
+   "effective_date": "2023-01 (pilot launch)",
+   "codified_at": null,
+   "sources": [
+    {
+     "url": "https://www.ura.org/pages/downtown-revitalization",
+     "kind": "official agency program page",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/PGH-URA-PDCP-page.htm",
+     "sha256_raw": "8e3d98b044dc03d6ab92e4bfb855a6541bc1de1541d0d0057a1f0d90eedf9be8",
+     "text_file": "outputs/statute_texts/PGH-URA-PDCP-page.txt",
+     "sha256_text": "17465f185c8a8d7fea77b189b9840353352265fce1e0e13f6e5c03a9f2515153",
+     "text_capture": "curl"
+    },
+    {
+     "url": "https://www.ura.org/news/ura-to-advance-multiple-downtown-residential-developments",
+     "kind": "official agency press release (2025-09-09)",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/PGH-URA-PDCP-2025PR.htm",
+     "sha256_raw": "3b16843bf0feffad4dd41403c588d0c067146bec0cf4deb98ca571c7b8ab0515",
+     "text_file": "outputs/statute_texts/PGH-URA-PDCP-2025PR.txt",
+     "sha256_text": "386cb48bd212f720fbaad3e85ce0780b4549800dd6b5139b1dd0d3f7cda23ff5",
+     "text_capture": "curl"
+    },
+    {
+     "url": "https://www.ura.org/news/urban-redevelopment-authority-of-pittsburgh-announces-funding-for-multiple-downtown-conversion-projects",
+     "kind": "official agency press release (2024-04-09)",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/PGH-URA-PDCP-2024PR.htm",
+     "sha256_raw": "24b459646e56810079cbb2dd179073c5ec0d895c44d140488ff310e8fd504068",
+     "text_file": "outputs/statute_texts/PGH-URA-PDCP-2024PR.txt",
+     "sha256_text": "ce1c1c043101129163f012970e52315fbc4294804622818be66c112f76c0d6f0",
+     "text_capture": "curl"
+    },
+    {
+     "url": "https://www.pa.gov/en/governor/newsroom/2024-press-releases/governor-shapiro-announces-historic-plan-to-revitalize-downtown-.html",
+     "kind": "Governor of PA press release (2024-10-25)",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/PA-GovPgh-Downtown-2024.htm",
+     "sha256_raw": "878433f6117f3cb7071e06252a6a603f972e7d63b6cc48d604e8f5c1dac25813",
+     "text_file": "outputs/statute_texts/PA-GovPgh-Downtown-2024.txt",
+     "sha256_text": "902ef885dd412fde0c9178e821e1cd349a7e5a5aee44df0223de7b5152f129d3",
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "URA Downtown Conversion Program funds office-to-residential conversions",
+     "primary_text_says": "URA launched the PDCP pilot in 2023 (Jan 2023 per 2025 release), funding developers to convert vacant/underutilized office buildings to housing, originally with state and local ARPA funds, later extended via the City/URA Affordable Housing Bond. Awards: $4.875M PDCP for Triangle Building + First & Market (Apr 2024; 101 of 108 units at or below 80% AMI); up to $11.6M for three projects/217 units (154 affordable) (Sept 2025). URA says these awards obligate all existing PDCP funding; total URA downtown residential commitment more than $36M (page: $37M+ invested, ~1,000 units projected).",
+     "quotes": [
+      {
+       "section": "URA Downtown Revitalization page",
+       "text": "In 2023, the URA launched the pilot Pittsburgh Downtown Conversion Program (PDCP)"
+      },
+      {
+       "section": "URA press release 2025-09-09",
+       "text": "will have obligated all of its existing Pittsburgh Downtown Conversion Program (PDCP) funding"
+      },
+      {
+       "section": "URA press release 2024-04-09",
+       "text": "a total of $4.875 million in PDCP funding between two projects"
+      }
+     ],
+     "verdict": "verified",
+     "correction": null
+    },
+    {
+     "claim": "state $22M of $62.6M for conversions",
+     "primary_text_says": "Governor's 2024-10-25 release: the Commonwealth invests $62.6M in the Downtown Pittsburgh plan, of which $22M is for five mixed-use projects yielding 800 total new residential units incl. 135 affordable; remainder $25M Point State Park, $15M Market Square/8th Street Block, $0.4M arts. Separately the City commits $22.1M through the URA. The $22M state money is DCED project funding, not part of the URA PDCP, and the five projects are 'mixed-use' (the plan's 7-project list includes new construction, e.g. City Club Apartments on the former YWCA site), not exclusively conversions.",
+     "quotes": [
+      {
+       "section": "Governor press release 2024-10-25",
+       "text": "the Shapiro Administration is investing $62.6 million"
+      },
+      {
+       "section": "Governor press release 2024-10-25",
+       "text": "for five mixed-use projects that will result in 800 total new residential units"
+      },
+      {
+       "section": "Governor press release 2024-10-25",
+       "text": "committing $22.1 million through the Urban Redevelopment Authority"
+      }
+     ],
+     "verdict": "corrected",
+     "correction": "$22M of the state's $62.6M is for five mixed-use residential projects (800 units, 135 affordable), not strictly office conversions; it is DCED state money separate from URA's PDCP. Do not conflate with the City's $22.1M via URA."
+    }
+   ],
+   "overall_verdict": "corrected",
+   "notes": "Program funds are exhausted as of Sept 2025 per URA (URA is seeking new funds). Affordability: PDCP targets units at or below 80% AMI. Pittsburgh-only; Downtown (Central Business District) only. Downtown LERTA 10-year tax abatement is a companion tool."
+  },
+  {
+   "id": "PA-HB2109-2025",
+   "lever": "occupancy_coliving",
+   "jurisdiction": "PA",
+   "bill": "HB 2109",
+   "act_name": null,
+   "session": "2025-2026 Regular Session",
+   "chamber_of_origin": "House",
+   "status": "pending",
+   "chapter_or_public_law": null,
+   "date_signed": null,
+   "effective_date": "60 days after enactment (if enacted)",
+   "codified_at": "Would add 53 Pa.C.S. 307",
+   "sources": [
+    {
+     "url": "https://www.palegis.us/legislation/bills/2025/hb2109",
+     "kind": "bill history",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/PA-HB2109-2025.htm",
+     "sha256_raw": "617a15d629021b1330b5833e32dfd9268130ac230d5b5724189d3c34a67ab6ec",
+     "text_file": "outputs/statute_texts/PA-HB2109-2025.txt",
+     "sha256_text": "7334e6ff1516205f199710ddcfb0f670914b069d6d48b9b4aef4e1d3839582ad",
+     "text_capture": "curl"
+    },
+    {
+     "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2109/PN3488",
+     "kind": "bill text (PN 3488, as amended on House second consideration)",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/PA-HB2109-2025-PN3488.pdf",
+     "sha256_raw": "aa6537c850735d4ebb6b1aa5d45ab54dd38eb457ccdffc6b6dbf0d3591f0787a",
+     "text_file": "outputs/statute_texts/PA-HB2109-2025-PN3488.txt",
+     "sha256_text": "37feff0d3950926cd932a397ce88d6684d5b114de0ea79c490b475a916b22c32",
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "PA HB 2109 limits municipal occupancy limits / enables co-living",
+     "primary_text_says": "PN 3488 would add 53 Pa.C.S. 307: a local government may not limit the number of individuals living together based on familial relationship; it MAY limit occupancy to five unrelated individuals based on demonstrated health/safety standards (UCC, fire, DEP water/wastewater) or on whether occupants are matriculated college students. Licensed facilities unaffected. Passed House 123-78 on 2026-06-08; referred to Senate Urban Affairs & Housing 2026-06-11; no further action.",
+     "quotes": [
+      {
+       "section": "Proposed 53 Pa.C.S. 307(a) (PN 3488)",
+       "text": "GOVERNMENT MAY LIMIT OCCUPANCY TO FIVE INDIVIDUALS WHO ARE NOT"
+      },
+      {
+       "section": "Proposed 53 Pa.C.S. 307(b) (PN 3488)",
+       "text": "NUMBER OF INDIVIDUALS WHO LIVE TOGETHER IN A SINGLE DWELLING"
+      },
+      {
+       "section": "Proposed 53 Pa.C.S. 307(a)(2) (PN 3488)",
+       "text": "WHETHER THE INDIVIDUALS ARE MATRICULATED STUDENTS AT"
+      },
+      {
+       "section": "palegis.us bill history",
+       "text": "Last Action: Referred to Urban Affairs & Housing"
+      }
+     ],
+     "verdict": "not enacted",
+     "correction": "Pending in Senate committee. Amended version expressly allows a 5-unrelated-person cap (and student-based limits), so it is weaker than a pure ban on unrelated-occupancy caps."
+    }
+   ],
+   "overall_verdict": "not enacted",
+   "notes": "Sponsor Rep. Tarik Khan ('Golden Girls Law' co-sponsorship memo). Introduced 2025-12-22, PN 2728; amended PN 3172 (2026-04-13) and PN 3488 (2026-06-02). Session ends 2026-11-30; dies if not passed by Senate. If enacted, minimum effective cap of 5 unrelated persons allowed; family-based limits banned statewide."
+  },
+  {
+   "id": "PA-CIIF-2026",
+   "lever": "infrastructure_funds",
+   "jurisdiction": "PA",
+   "bill": "Governor's 2026-27 Executive Budget proposal (no bill number identified)",
+   "act_name": "Pennsylvania Program for Critical Infrastructure Investment (proposed)",
+   "session": "2025-2026 Regular Session (FY2026-27 budget)",
+   "chamber_of_origin": null,
+   "status": "died",
+   "chapter_or_public_law": null,
+   "date_signed": null,
+   "effective_date": null,
+   "codified_at": null,
+   "sources": [
+    {
+     "url": "https://dced.pa.gov/newsroom/shapiro-administration-highlights-the-need-for-critical-infrastructure-funding-for-housing-during-allegheny-county-visit/",
+     "kind": "DCED press release (2026-06-12) describing Governor's proposed budget",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/PA-CIIF-2026-DCED.htm",
+     "sha256_raw": "b9a0726ae5020b3c43ad3cd91526c361591c2b520849b6c4d6c7a7c9a38bb9f6",
+     "text_file": "outputs/statute_texts/PA-CIIF-2026-DCED.txt",
+     "sha256_text": "4e62d0b7f65b1674d02b00588b86f60d1120d4b1cfb295ebc79a65a1447dbf12",
+     "text_capture": "curl"
+    },
+    {
+     "url": "https://www.pa.gov/governor/newsroom/2026-press-releases/governor-shapiro-signs-bipartisan-2026-27-budget--securing-major",
+     "kind": "Governor press release on signed 2026-27 budget (2026-07-12)",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/PA-Budget2026-27-signed.htm",
+     "sha256_raw": "658bf7644873f27a1d2cbd7ad5f39d249bf662721431f99cfd881836876aea3e",
+     "text_file": "outputs/statute_texts/PA-Budget2026-27-signed.txt",
+     "sha256_text": "a62f139a0ee4f5d9240ea001f04ebb7be6ca0a8d650af65062044513f3378e1a",
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "PA proposed $1B Critical Infrastructure Investment Fund",
+     "primary_text_says": "DCED (June 2026): the Governor's proposed 2026-27 budget invests $1 billion through the Pennsylvania Program for Critical Infrastructure Investment for housing (new construction and rehab) and other critical infrastructure (secondary reporting: GO bonds via the Capital Facilities Fund; also energy, school/municipal facilities). The Governor's release on the signed 2026-27 budget (2026-07-12) does not mention housing or the critical infrastructure program at all; a secondary newsletter (July 13, 2026) reports it was dropped from the final budget.",
+     "quotes": [
+      {
+       "section": "DCED release 2026-06-12",
+       "text": "Investing $1 billion through the Pennsylvania Program for Critical Infrastructure Investment"
+      },
+      {
+       "section": "DCED release 2026-06-12",
+       "text": "The Governor’s proposed 2026-27 budget calls for targeted investments"
+      }
+     ],
+     "verdict": "not enacted",
+     "correction": "Proposal only; official name 'Pennsylvania Program for Critical Infrastructure Investment'; not multi-purpose housing-only (housing, energy, schools, municipal facilities). Not included in the 2026-27 budget signed 2026-07-12 (absence in Governor's signing release; exclusion confirmed only by secondary reporting)."
+    }
+   ],
+   "overall_verdict": "not enacted",
+   "notes": "No enabling bill located on palegis.us. Exclusion from final budget is inferred from primary absence plus one secondary source; a capital budget/GO bond act could still be introduced. Treat as zero enacted funding for modeling."
+  },
+  {
+   "id": "UT-HB492-2026",
+   "lever": "infrastructure_funds",
+   "jurisdiction": "UT",
+   "bill": "HB 492",
+   "act_name": "Transportation, Infrastructure, and Housing Amendments",
+   "session": "2026 General Session",
+   "chamber_of_origin": "House",
+   "status": "enacted",
+   "chapter_or_public_law": null,
+   "date_signed": "2026-03-25",
+   "effective_date": "2026-05-06",
+   "codified_at": "Utah Code 63N-3-1801 to -1805 (State Housing Infrastructure Partnership Fund); also 72-2-136, 63A-2-412, others",
+   "sources": [
+    {
+     "url": "https://le.utah.gov/Session/2026/bills/enrolled/HB0492.pdf",
+     "kind": "enrolled bill text (HB0492S06)",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/UT-HB492-2026.pdf",
+     "sha256_raw": "7ddc13c90858ba1a049879c71681e80e5b3cdc5236ca8c040942323df46b0217",
+     "text_file": "outputs/statute_texts/UT-HB492-2026.txt",
+     "sha256_text": "f3b5543c39fa8759593aa1746b1a5b9c13707c5e695e3089b963d0e98472ac54",
+     "text_capture": "curl"
+    },
+    {
+     "url": "https://le.utah.gov/data/2026GS/HB0492.json",
+     "kind": "bill history (le.utah.gov bill-status data)",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/UT-HB492-2026-status.json",
+     "sha256_raw": "cf6bb7995d9ad7476fe5512722e3a3405e8b3a101c1b3f8f3bbd0487932ee56b",
+     "text_file": "outputs/statute_texts/UT-HB492-2026-status.json",
+     "sha256_text": "cf6bb7995d9ad7476fe5512722e3a3405e8b3a101c1b3f8f3bbd0487932ee56b",
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "state infrastructure bank for housing infrastructure",
+     "primary_text_says": "Creates the State Housing Infrastructure Partnership Fund, a revolving loan fund, and a 5-member board in GOEO that lends to municipalities, counties, special districts, special service districts, CRAs and the Point of the Mountain authority for 'system improvements' (water, wastewater, stormwater, power lines, regional transportation) that facilitate housing. Applicant must have approved the housing, show acceleration, secure a builder timeline, provide a local match, have a repayment source and a compliant moderate income housing plan; preference for detached owner-occupied starter homes; loan terms up to 20 years. Appropriates $100,000,000 one-time FY2027 to the fund.",
+     "quotes": [
+      {
+       "section": "Utah Code 63N-3-1802(1)",
+       "text": "(1) There is created a revolving loan fund known as the \"State Housing Infrastructure"
+      },
+      {
+       "section": "Utah Code 63N-3-1805(1)",
+       "text": "(1) A qualifying political subdivision may receive an infrastructure loan under this part to"
+      },
+      {
+       "section": "Utah Code 63N-3-1805(3)(a)",
+       "text": "give preference to a housing development that includes, as a substantial component,"
+      },
+      {
+       "section": "HB 492 long title",
+       "text": "This bill appropriates $100,000,000 in restricted fund and account transfers"
+      }
+     ],
+     "verdict": "verified",
+     "correction": null
+    },
+    {
+     "claim": "~200,000 latent lots",
+     "primary_text_says": "No such figure in the enrolled text. Secondary reporting quotes sponsor Rep. Roberts at ~180,000-190,000 entitled-but-unbuilt units; a League of Cities-cited op-ed says ~200,000 parcels.",
+     "quotes": [],
+     "verdict": "unverified — secondary only",
+     "correction": "Use as a secondary estimate (range 180k-200k), not statutory.",
+     "estimate": true
+    }
+   ],
+   "overall_verdict": "verified",
+   "notes": "Loans, not grants; local match required; fund revolving. State treasurer study of economic effect due 2028-10-01. Also increases UDOT bond cap for Affordable Housing Infrastructure Grants (owner-occupied only in certain counties). Laws of Utah 2026 chapter number not captured."
+  },
+  {
+   "id": "UT-HB68-2026",
+   "lever": "infrastructure_funds",
+   "jurisdiction": "UT",
+   "bill": "HB 68",
+   "act_name": "Housing and Community Development Amendments",
+   "session": "2026 General Session",
+   "chamber_of_origin": "House",
+   "status": "enacted",
+   "chapter_or_public_law": null,
+   "date_signed": "2026-03-25",
+   "effective_date": "2026-07-01 (most sections)",
+   "codified_at": "Title 63N (new Division of Housing and Community Development, GOEO); various",
+   "sources": [
+    {
+     "url": "https://le.utah.gov/Session/2026/bills/enrolled/HB0068.pdf",
+     "kind": "enrolled bill text",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/UT-HB68-2026.pdf",
+     "sha256_raw": "91c6133a7cce7c1956ec5eaf5404be3739970961192c35449cce82e1bfc080e7",
+     "text_file": "outputs/statute_texts/UT-HB68-2026.txt",
+     "sha256_text": "d9ccae5f4bb46fcb53bb43ec699f1828a65596aec50349bfabe0421a2e50a87a",
+     "text_capture": "curl"
+    },
+    {
+     "url": "https://le.utah.gov/data/2026GS/HB0068.json",
+     "kind": "bill history (le.utah.gov bill-status data)",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/UT-HB68-2026-status.json",
+     "sha256_raw": "18b1f552f4cbb6721f20376b9dada87911d7807f49b5924a83f5d468ff9d0f3e",
+     "text_file": "outputs/statute_texts/UT-HB68-2026-status.json",
+     "sha256_text": "18b1f552f4cbb6721f20376b9dada87911d7807f49b5924a83f5d468ff9d0f3e",
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "UT HB 68 / state infrastructure bank unlocks ~200,000 latent lots",
+     "primary_text_says": "2026 HB 68 creates a Division of Housing and Community Development in GOEO and a state housing coordinator, repeals the Commission on Housing Affordability, moves the Throughput Infrastructure Fund and other programs; it does not create a housing infrastructure bank/loan fund and contains no '200,000' lots figure. (HB 68 in 2024 = drug sentencing; 2025 = insurance funds.) The housing infrastructure loan fund is 2026 HB 492 (separate entry).",
+     "quotes": [
+      {
+       "section": "HB 68 (2026) long title",
+       "text": "This bill creates the Division of Housing and Community Development within the"
+      }
+     ],
+     "verdict": "corrected",
+     "correction": "Wrong bill: the infrastructure fund is 2026 H.B. 492 (State Housing Infrastructure Partnership Fund, $100M). The ~200,000 lots figure is not in either bill (secondary only; legislators cited ~180,000-190,000 entitled units)."
+    }
+   ],
+   "overall_verdict": "corrected",
+   "notes": "Chapter number of Laws of Utah 2026 not captured. Signed 2026-03-25 per le.utah.gov status data."
+  },
+  {
+   "id": "OR-SB611-2023",
+   "lever": "rent_stabilization",
+   "jurisdiction": "OR",
+   "bill": "SB 608 (2019) as amended by SB 611 (2023)",
+   "act_name": null,
+   "session": "80th Legislative Assembly 2019 Regular Session (SB 608); 82nd Legislative Assembly 2023 Regular Session (SB 611)",
+   "chamber_of_origin": "Senate",
+   "status": "enacted",
+   "chapter_or_public_law": "Or. Laws 2019 ch. 1; Or. Laws 2023 ch. 226; Or. Laws 2025 ch. 387 (90.324 amended)",
+   "date_signed": null,
+   "effective_date": null,
+   "codified_at": "ORS 90.323, ORS 90.324",
+   "sources": [
+    {
+     "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors090.html",
+     "kind": "code section (ORS ch. 90, 2025 edition)",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/OR-ORS90-rent.htm",
+     "sha256_raw": "baa019d59a4abd116a7f132cbaa1ac69fc1a529dab78bdd4e861acb678548631",
+     "text_file": "outputs/statute_texts/OR-ORS90-rent.txt",
+     "sha256_text": "361e56b8fd9f5efec947078998577f3d6a4f3f38a57b8272fcfa376c68c2ab17",
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "7% + CPI cap",
+     "primary_text_says": "ORS 90.324(1)(b): for tenancies under ORS 90.323 the maximum annual increase is the LESSER of 10% or 7% plus CPI (CPI = September 12-month average change, CPI-U West Region), calculated annually by DAS by Sept 30. Also: no increase in first year of tenancy, max once per 12 months, 90 days notice.",
+     "quotes": [
+      {
+       "section": "ORS 90.324(1)(b)",
+       "text": "lesser of:"
+      },
+      {
+       "section": "ORS 90.324(1)(b)(A)",
+       "text": "(A) Ten percent;"
+      },
+      {
+       "section": "ORS 90.324(1)(b)(B)",
+       "text": "(B) Seven percent plus CPI."
+      }
+     ],
+     "verdict": "corrected",
+     "correction": "Cap is the lesser of 7% + CPI or 10% (10% ceiling added by 2023 c.226 / SB 611)."
+    },
+    {
+     "claim": "new buildings exempt 15 yrs",
+     "primary_text_says": "ORS 90.323(5)(a): the cap does not apply if the first certificate of occupancy was issued less than 15 years before the rent increase notice (rolling 15-year exemption). Also exempts regulated affordable housing increases meeting conditions.",
+     "quotes": [
+      {
+       "section": "ORS 90.323(5)(a)",
+       "text": "certificate of occupancy for the dwelling unit was issued less than 15 years"
+      }
+     ],
+     "verdict": "verified",
+     "correction": null
+    }
+   ],
+   "overall_verdict": "corrected",
+   "notes": "Statewide; applies to residential tenancies other than week-to-week (separate rules) and manufactured dwelling parks (90.600; 2025 c.387 set 6% for parks >30 spaces). Violation: 3 months' rent plus actual damages. Vacancy decontrol: cap applies within a tenancy; 90.323(4) limits rent reset after no-cause termination in first year. Signing dates not captured from primary sources."
+  },
+  {
+   "id": "WA-HB1217-2025",
+   "lever": "rent_stabilization",
+   "jurisdiction": "WA",
+   "bill": "EHB 1217",
+   "act_name": null,
+   "session": "69th Legislature, 2025 Regular Session",
+   "chamber_of_origin": "House",
+   "status": "enacted",
+   "chapter_or_public_law": "Laws of 2025, ch. 209",
+   "date_signed": "2025-05-07",
+   "effective_date": "2025-05-07 (emergency clause)",
+   "codified_at": "New sections in ch. 59.18 RCW (residential) and ch. 59.20 RCW (manufactured/mobile home); amends RCW 59.18.140",
+   "sources": [
+    {
+     "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1217.SL.pdf",
+     "kind": "session law (enrolled)",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/WA-HB1217-2025.pdf",
+     "sha256_raw": "0ab76e582cd5c09580a72e185a6da8a26a4ab03ac172c93600e4cc148e282532",
+     "text_file": "outputs/statute_texts/WA-HB1217-2025.txt",
+     "sha256_text": "0c871b8cb5e7bbb3484083a768da7bc423242fdbfe272bc2ec01c249e35e8303",
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "new construction exempt 12 yrs",
+     "primary_text_says": "Sec. 102(1)(a): rent increases not limited for a dwelling unit whose first certificate of occupancy was issued 12 or fewer years before the rent-increase notice (rolling exemption). Also exempts units owned by PHAs, PDAs, and qualifying nonprofits with regulated rents.",
+     "quotes": [
+      {
+       "section": "Sec. 102(1)(a)",
+       "text": "of occupancy was issued 12 or less years before the date of the"
+      }
+     ],
+     "verdict": "verified",
+     "correction": null
+    },
+    {
+     "claim": "cap formula 7% + CPI, max 10%",
+     "primary_text_says": "Sec. 101(1)(a): no increase in first 12 months of tenancy; no increase in any 12-month period greater than 7% plus CPI or 10%, whichever is less (CPI = June 12-month change, CPI-U Seattle area; Commerce publishes annually). Manufactured/mobile home lot rent: 5% cap (Sec. 201). Sections expire July 1, 2040.",
+     "quotes": [
+      {
+       "section": "Sec. 101(1)(a)(ii)",
+       "text": "greater than seven percent plus the consumer price index, or 10"
+      },
+      {
+       "section": "Sec. 101(8)",
+       "text": "(8) This section expires July 1, 2040."
+      },
+      {
+       "section": "Sec. 201(1)(b)",
+       "text": "greater than five percent."
+      }
+     ],
+     "verdict": "verified",
+     "correction": null
+    }
+   ],
+   "overall_verdict": "verified",
+   "notes": "Statewide; sunset July 1, 2040. Cap applies within tenancy; landlord may reset rent after tenant vacates (Sec. 101(1)(b)). Signed 2025-05-07, filed 2025-05-12; House 54-44, Senate 27-20 (final passage 2025-04-27)."
+  }
+ ]
+}
