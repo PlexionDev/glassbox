@@ -22,6 +22,7 @@ import { parseArgs } from "node:util";
 import { asyncBufferFromFile, parquetReadObjects } from "hyparquet";
 import { parse as parseYaml } from "yaml";
 import { assertAduTuningRows } from "./adu-lock.ts";
+import { dropSealed } from "./sealed.ts";
 import { absorption, aduPrototype, drawParameters, get, medianHomeDensity, param, proForma, quantile, type AssumptionFile, type Draws } from "../model/index.ts";
 
 const DATA = "data/processed";
@@ -75,8 +76,8 @@ async function main(): Promise<void> {
   };
   const beta = get(P, "adu_uptake_home_value_elasticity"), sigma = get(P, "yield_dispersion");
 
-  const permits = await read<{ state_fips: string; geoid: string; county_name: string; year: number; units_1: unknown; value_1: unknown }>(
-    "permits_county_annual", ["state_fips", "geoid", "county_name", "year", "units_1", "value_1"]);
+  type PermitRow = { state_fips: string; geoid: string; county_name: string; year: number; units_1: unknown; value_1: unknown };
+  const permits = dropSealed(await read<PermitRow>("permits_county_annual", ["state_fips", "geoid", "county_name", "year", "units_1", "value_1"])).rows;
   const acs = new Map((await read<{ geoid: string; units_1_detached: number | null; housing_units: number | null; median_gross_rent_usd: number | null; median_value_usd: number | null; occupied: number | null; vacant_for_rent: number | null; vacant_for_sale: number | null }>(
     "acs5_housing", ["geoid", "units_1_detached", "housing_units", "median_gross_rent_usd", "median_value_usd", "occupied", "vacant_for_rent", "vacant_for_sale"])).map((r) => [r.geoid, r]));
   const land = new Map((await read<{ geoid: string; land_sqmi: number }>("county_land_area", ["geoid", "land_sqmi"])).map((r) => [r.geoid, r.land_sqmi]));

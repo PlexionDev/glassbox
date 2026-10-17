@@ -20,12 +20,15 @@ from statistics import mean
 
 import polars as pl
 
+from pipeline.sealed import read_county_permits
+
 ROOT = Path(__file__).resolve().parent.parent
 P = ROOT / "data/processed"
 
 
 def main() -> int:
-    b = pl.read_parquet(P / "permits_county_annual.parquet").filter(pl.col("year").is_in([2019, 2024]))
+    b = read_county_permits(P / "permits_county_annual.parquet").filter(  # sealed county-years dropped (D-087)
+        pl.col("year").is_in([2019, 2024]))
     b = b.with_columns(vpu=pl.col("value_1") / pl.col("units_1")).filter(pl.col("units_1") >= 50)
     b = b.pivot(on="year", index="geoid", values="vpu").drop_nulls().rename({"2019": "v19", "2024": "v24"})
     l = pl.read_parquet(P / "laus_county_annual.parquet").filter(pl.col("year").is_in([2019, 2024]))

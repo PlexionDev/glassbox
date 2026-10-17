@@ -1,0 +1,11 @@
+{
+ "description": "Sealed county-years (D-087): the counties holding the fresh cases' places (validation/retrocasts/fresh_cases.json sealed_places and each case's exposure table, D-083), from the first sealed year on. Every back-test or fit that reads the national county permit table (data/processed/permits_county_annual.parquet) drops these county-years when it loads the table, and never reads their values: the baseline back-test (trend damping, range independence, range widths, benchmarks), retrocast refits, the demand labour-force response fit, the credit and demand channel fit, the construction-labour cost check, the cost-floor calibration and sigma's national check. Pipeline: pipeline/sealed.py; TypeScript: cli/sealed.ts; guard: tests/python/test_sealed.py.",
+ "rule": "A county-year is sealed if the county's 5-digit FIPS starts with `prefix` and year >= `from`. A 2-digit prefix seals every county of a state. The seal is permanent for fits (it does not lift when a case is pre-registered), so production settings never move when a case is scored. Years follow the repo's sealing, not the exposure tables' post-reform years where those are later: Kent County from 2018 (sealed_places first_sealed_year; the exposure table says 2019 on, 2018 noted).",
+ "counties": [
+  {"prefix": "37183", "from": 2021, "case_id": "raleigh_missing_middle_2021", "why": "Wake County NC (Raleigh, TC-5-20 effective 2021-08-05)"},
+  {"prefix": "37063", "from": 2021, "case_id": "raleigh_missing_middle_2021", "why": "Durham County NC (part of Raleigh)"},
+  {"prefix": "26081", "from": 2018, "case_id": "grand_rapids_housing_now_2018", "why": "Kent County MI (Grand Rapids; sealed from 2018 as in sealed_places)"},
+  {"prefix": "53063", "from": 2022, "case_id": "spokane_boca_2022", "why": "Spokane County WA (Spokane, reform year 2022)"},
+  {"prefix": "30", "from": 2024, "case_id": "montana_sb323_duplexes_2023", "why": "Montana, every county (reserve cases SB 323 and SB 528; place files sealed from 2024)"}
+ ]
+}

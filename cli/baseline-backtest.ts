@@ -25,14 +25,22 @@
  *         optionally --early-permits (BPS county files 1990–1999, as built by pipeline/retrocast.py early_permits)
  *         so origins 2010–2013 have full 15-year fit windows.
  * Output: validation/baseline_backtest.json (default), or --out.
- * Usage:  node cli/baseline-backtest.ts --out <file> [--draws 1000] [--origins 2014,2016,2018,2019] [--exclude-sealed]
+ * Usage:  node cli/baseline-backtest.ts --out <file> [--draws 1000] [--origins 2014,2016,2018,2019]
  *           [--early-permits <parquet>] [--calibrate-from validation/<file>.json [--calibrate-origins a,b] [--loo]]
+ *           [--centre mean|median] [--geography county|place]
+ *         Sealed county-years (validation/sealed_county_years.json) are dropped at load BY DEFAULT (D-087; was
+ *         --exclude-sealed, still accepted); --include-sealed only for reproducing pre-D-087 files, never for
+ *         anything written under validation/. --geography place (city 2–4 unit refits): ids are not county FIPS, so
+ *         only state-wide seals apply here and the caller drops sealed cities (pipeline/retrocast.py).
  *         E-058 commands (EP = data/asof/ca_adu_2017/permits_county_annual.parquet, O = 2010,2011,2012,2013,2014,2016,2018,2019):
  *           calibration input  --origins O --early-permits EP --exclude-sealed --rows yes   (writes validation/baseline_backtest.json)
  *           benchmark table    --origins O --early-permits EP --exclude-sealed --calibrate-from validation/baseline_backtest.json --loo
  *                              --rows no --out validation/baseline_benchmarks.json
  *           E-036 re-run       --origins 2018,2019 --early-permits EP --exclude-sealed --calibrate-from validation/baseline_backtest.json
  *                              --calibrate-origins 2014,2016 --rows no --out validation/baseline_backtest_calibrated.json
+ *         E-063 production range widths (validation/baseline_range_errors.json; the E-036 command, sealed rows dropped):
+ *                            --origins 2014,2016,2018,2019 --out outputs/e063_backtest.json --write-range-errors validation/baseline_range_errors.json
+ *         E-062 (re-centred median; REJECTED, production stays --centre mean): commands in validation/experiments/e062_result.json.
  *         Changed in E-058: --independence defaults to range_independence in assumptions/baseline.yaml (was 0; it only
  *         matters with --calibrate-from), and --calibrate-from must be a file under validation/.
  */
@@ -44,6 +52,7 @@ import { resolve, sep } from "node:path";
 import { parseArgs } from "node:util";
 import { asyncBufferFromFile, parquetReadObjects } from "hyparquet";
 import { parse as parseYaml } from "yaml";
+import { dropSealed, SEALED_FILE, sealedRules } from "./sealed.ts";
 import {
   alignCounties, centredSorted, clusterBootstrapCI, clusteredMean, countyTypeLookup, estimatePersistence, intervalScoreLog, logError,
   naiveScale, param, pinballLog, range, runBaseline, sortedQuantile, verdict, type AssumptionFile, type PermitRecord,
@@ -72,10 +81,20 @@ const { values } = parseArgs({ options: {
   "data-dir": { type: "string", default: "data/processed" },
   // E-058: permits for years before the main table starts (BPS county files 1990–1999), for origins 2010–2013.
   "early-permits": { type: "string" },
-  // E-058: drop the sealed county-years (SEALED below) when the permits are loaded; they are never used.
-  "exclude-sealed": { type: "boolean", default: false },
+  // D-087: sealed county-years (validation/sealed_county_years.json) are dropped when the permits are loaded, by
+  // default; --exclude-sealed is kept as a no-op for the E-058 commands. --include-sealed: pre-D-087 reproduction only.
+  "exclude-sealed": { type: "boolean", default: true },
+  "include-sealed": { type: "boolean", default: false },
+  // county (FIPS ids; every seal applies) or place (city 2–4 unit refits; only state-wide seals apply, cities pre-dropped).
+  geography: { type: "string", default: "county" },
+  // E-062: mean = production (shocks centred so the mean matches the recent level); median = each county's median
+  // five-year total set to the no-shock path (the recent level when φ = 0).
+  centre: { type: "string", default: "mean" },
   // Per-county rows in the output: auto = only when --out is not the default (as before), yes, no.
   rows: { type: "string", default: "auto" },
+  // Decimals kept in per-county rows' estimates (default 0, whole units, as in the calibration inputs). E-062's paired
+  // comparison (cli/compare-backtests.ts) uses 3: rounding small counties' p10/p90 to whole units moves coverage.
+  "row-decimals": { type: "string", default: "0" },
   bootstrap: { type: "string", default: "2000" },
 } });
 const DRAWS = Number(values.draws);
@@ -83,24 +102,25 @@ const ORIGINS = values.origins!.split(",").map(Number);
 const H = 5;
 const DATA = values["data-dir"]!;
 const REPS = Number(values.bootstrap);
+const EXCLUDE = !values["include-sealed"];
+if (!/^[0-6]$/.test(values["row-decimals"]!)) throw new Error("--row-decimals must be an integer 0–6");
+if (!["county", "place"].includes(values.geography!)) throw new Error("--geography must be county or place");
+if (!["mean", "median"].includes(values.centre!)) throw new Error("--centre must be mean or median");
+const inValidation = (f?: string) => f !== undefined && resolve(f).startsWith(resolve("validation") + sep);
+if (!EXCLUDE && (inValidation(values.out) || inValidation(values["write-range-errors"]))) {
+  throw new Error("--include-sealed output may not be written under validation/ (D-087: sealed county-years never reach a committed fit)");
+}
 // validation/baseline_backtest.json is the committed calibration input (E-058): only the E-058 command may rewrite it.
-if (values.out === "validation/baseline_backtest.json" && !(values["early-permits"] && values["exclude-sealed"] && values.rows === "yes")) {
+if (values.out === "validation/baseline_backtest.json" && !(values["early-permits"] && EXCLUDE && values.centre === "mean" && values.rows === "yes")) {
   throw new Error("validation/baseline_backtest.json is the committed calibration input; regenerate it only with the E-058 command (see the header) or pass --out");
 }
 
 /**
- * Sealed outcome years (docs/TUNING-PROGRAM.md §3 E; validation/retrocasts/fresh_cases.json): the counties holding
- * the fresh cases' places, from the first sealed year on. Spokane County and Montana are sealed conservatively (the
- * gate seals the city of Spokane and Montana's place files).
+ * Sealed outcome years (docs/TUNING-PROGRAM.md §3 E; D-087): the counties holding the fresh cases' places, from the
+ * first sealed year on, one list with pipeline/sealed.py (validation/sealed_county_years.json). Spokane County and
+ * Montana are sealed conservatively (the gate seals the city of Spokane and Montana's place files).
  */
-const SEALED: { prefix: string; from: number; why: string }[] = [
-  { prefix: "37183", from: 2021, why: "Wake County NC (Raleigh, raleigh_missing_middle_2021)" },
-  { prefix: "37063", from: 2021, why: "Durham County NC (part of Raleigh)" },
-  { prefix: "26081", from: 2018, why: "Kent County MI (Grand Rapids, grand_rapids_housing_now_2018)" },
-  { prefix: "53063", from: 2022, why: "Spokane County WA (Spokane, spokane_boca_2022)" },
-  { prefix: "30", from: 2024, why: "Montana (reserve cases montana_sb323/sb528)" },
-];
-const sealed = (geoid: string, year: number) => SEALED.some((s) => geoid.startsWith(s.prefix) && year >= s.from);
+const SEALED = sealedRules();
 
 async function read<T>(file: string, columns: string[]): Promise<T[]> {
   return (await parquetReadObjects({ file: await asyncBufferFromFile(file), columns })) as unknown as T[];
@@ -157,10 +177,10 @@ async function main(): Promise<void> {
     permits = [...e, ...permits];
   }
   let sealedDropped = 0;
-  if (values["exclude-sealed"]) {
-    const n0 = permits.length;
-    permits = permits.filter((r) => !sealed(r.geoid, Number(r.year)));
-    sealedDropped = n0 - permits.length; // a count only; the values are never read
+  if (EXCLUDE) {
+    const d = dropSealed(permits, SEALED, values.geography === "place");
+    permits = d.rows;
+    sealedDropped = d.dropped; // a count only; the values are never read
   }
   const acs = new Map((await read<{ geoid: string; housing_units: number | null }>(`${DATA}/acs5_housing.parquet`, ["geoid", "housing_units"])).map((r) => [r.geoid, r.housing_units ?? 0]));
   const land = new Map((await read<{ geoid: string; land_sqmi: number }>(`${DATA}/county_land_area.parquet`, ["geoid", "land_sqmi"])).map((r) => [r.geoid, r.land_sqmi]));
@@ -183,6 +203,7 @@ async function main(): Promise<void> {
     const keep = values["calibrate-origins"] ? new Set(values["calibrate-origins"].split(",").map(Number)) : undefined;
     const calFile = JSON.parse(readFileSync(f, "utf8")) as { rows?: CalRow[] };
     if (!calFile.rows) throw new Error(`--calibrate-from ${f}: no per-county rows; regenerate it with the E-058 command (see the header)`);
+    if (EXCLUDE && !(calFile as { settings?: { sealed_excluded?: unknown } }).settings?.sealed_excluded) throw new Error(`--calibrate-from ${f}: its rows were not built with sealed county-years dropped (D-087)`);
     calRows = calFile.rows.filter((r) => !keep || keep.has(r.o));
     const unchanged = committedUnchanged(f);
     if (!unchanged) console.error(`warning: ${f} is not committed unchanged; commit it so the output's SHA-256 names a reproducible input`);
@@ -224,7 +245,7 @@ async function main(): Promise<void> {
           : values.damping !== undefined ? { value: Number(values.damping), distribution: { type: "fixed" } } : { value: damping.value, distribution: damping.distribution },
         shockCapLog: v("shock_cap_log"), shockScale: values["shock-scale"] ? Number(values["shock-scale"]) : 1, rangeErrors, rangeIndependence: independence,
         persistence: hw > 0 ? { value: rho, distribution: { type: "uniform", min: Math.max(0, rho - hw), max: Math.min(1, rho + hw) } } : { value: rho, distribution: { type: "fixed" } },
-        draws: DRAWS, seed: v("seed"),
+        draws: DRAWS, seed: v("seed"), centre: values.centre as "mean" | "median",
       }, { keepCountyDraws: true });
       const scored: number[] = [];
       const ssum = Object.fromEntries(FORECASTERS.map((f) => [f, 0])) as Record<F, number>;
@@ -301,11 +322,13 @@ async function main(): Promise<void> {
     };
   };
   const by = <K extends string | number>(key: (r: Row) => K, keys: K[]) => Object.fromEntries(keys.map((k) => [k, summarize(rows.filter((r) => key(r) === k))]));
-  const yearErr = new Map<number, number[]>(), hErr = new Map<number, number[]>();
+  const yearErr = new Map<number, number[]>(), hErr = new Map<number, number[]>(), thErr = new Map<string, number[]>();
   for (const r of rows) for (let h = 0; h < H; h++) {
     const e = logError(r.yearsActual[h]!, r.yearsModel[h]!);
     (yearErr.get(r.origin + 1 + h) ?? yearErr.set(r.origin + 1 + h, []).get(r.origin + 1 + h)!).push(e);
     (hErr.get(h + 1) ?? hErr.set(h + 1, []).get(h + 1)!).push(e);
+    const k = `${r.type}|${h + 1}`;
+    (thErr.get(k) ?? thErr.set(k, []).get(k)!).push(e);
   }
   const four = [2014, 2016, 2018, 2019];
   const out = {
@@ -321,6 +344,9 @@ async function main(): Promise<void> {
       by_origin: Object.fromEntries(ORIGINS.map((o) => { const rs = rows.filter((r) => r.origin === o); return [o, { window: `${o + 1}–${o + H}`, n: rs.length, model: r3(med(rs.map((r) => logError(r.actual, r.pt.model)))), avg5: r3(med(rs.map((r) => logError(r.actual, r.pt.avg5)))) }]; })),
       by_calendar_year_annual: Object.fromEntries([...yearErr].sort((a, b) => a[0] - b[0]).map(([y, e]) => [y, { n: e.length, median_signed: r3(med(e)) }])),
       by_horizon_year_annual: Object.fromEntries([...hErr].sort((a, b) => a[0] - b[0]).map(([h, e]) => [h, { n: e.length, median_signed: r3(med(e)) }])),
+      // E-062: model median signed error of annual permits by county type and horizon year; five-year totals by type.
+      by_type_horizon_year_annual: Object.fromEntries(["rural", "suburban", "urban"].map((t) => [t, Object.fromEntries(Array.from({ length: H }, (_, h) => [h + 1, r3(med(thErr.get(`${t}|${h + 1}`) ?? []))]))])),
+      by_type_five_year_total: Object.fromEntries(["rural", "suburban", "urban"].map((t) => [t, r3(med(rows.filter((r) => r.type === t).map((r) => logError(r.actual, r.pt.model))))])),
     },
     statewide: {
       states: stateRows.length,
@@ -331,19 +357,22 @@ async function main(): Promise<void> {
     },
   };
   const withRows = values.rows === "yes" || (values.rows === "auto" && values.out !== "validation/baseline_backtest.json");
-  const extra: { rows?: OutRow[] } = withRows ? { rows: rows.map((r): OutRow => ({ o: r.origin, g: r.geoid, s: r.state, t: r.type, a: r.actual, m: Math.round(r.pt.model), p10: Math.round(r.lo.model!), p90: Math.round(r.hi.model!), avg5: Math.round(r.pt.avg5), last3: Math.round(r.pt.last3), last1: Math.round(r.pt.last1), drift: Math.round(r.pt.drift), trend10: Math.round(r.pt.trend10) })) } : {};
+  const RD = 10 ** Number(values["row-decimals"]), rd = (x: number) => Math.round(x * RD) / RD;
+  const extra: { rows?: OutRow[] } = withRows ? { rows: rows.map((r): OutRow => ({ o: r.origin, g: r.geoid, s: r.state, t: r.type, a: r.actual, m: rd(r.pt.model), p10: rd(r.lo.model!), p90: rd(r.hi.model!), avg5: rd(r.pt.avg5), last3: rd(r.pt.last3), last1: rd(r.pt.last1), drift: rd(r.pt.drift), trend10: rd(r.pt.trend10) })) } : {};
   if (values["write-range-errors"]) {
     const byType = Object.fromEntries([...Map.groupBy(rows, (r) => r.type)].map(([t, rs]) => {
       const e = rs.map((r) => logError(r.actual, r.pt.model)).sort((a, b) => a - b);
       const m = e[Math.floor(e.length / 2)]!;
       return [t, { n: e.length, median_removed: +m.toFixed(4), errors: e.map((x) => +(x - m).toFixed(4)) }];
     }));
-    writeFileSync(values["write-range-errors"], JSON.stringify({ description: "Centred log errors of five-year county permit totals by county type, baseline back-test (origins " + ORIGINS.join(", ") + "); used to set baseline range width (E-036). Medians removed: width only.", by_type: byType }) + "\n");
+    const sealedNote = EXCLUDE ? `; sealed county-years dropped at load (${sealedDropped}; ${SEALED_FILE}, D-087)` : "; sealed county-years NOT dropped (--include-sealed)";
+    writeFileSync(values["write-range-errors"], JSON.stringify({ description: "Centred log errors of five-year county permit totals by county type, baseline back-test (origins " + ORIGINS.join(", ") + sealedNote + (values.centre !== "mean" ? `; centre ${values.centre}` : "") + "); used to set baseline range width (E-036). Medians removed: width only.", by_type: byType }) + "\n");
   }
   const settings = {
     start_level: values["start-level"] ?? "yaml", damping: values.damping ?? "yaml", shock_scale: values["shock-scale"] ?? 1, origins: ORIGINS,
+    ...(values.centre !== "mean" ? { centre: values.centre } : {}),
     calibration, ...(calibration ? { independence, pools } : {}),
-    early_permits: early, sealed_excluded: values["exclude-sealed"] ? { county_years_dropped: sealedDropped, rules: SEALED.map((s) => `${s.why}: ${s.prefix}* from ${s.from}`) } : null,
+    early_permits: early, sealed_excluded: EXCLUDE ? { county_years_dropped: sealedDropped, file: SEALED_FILE, geography: values.geography, rules: SEALED.filter((s) => values.geography === "county" || s.prefix.length === 2).map((s) => `${s.why}: ${s.prefix}* from ${s.from}`) } : null,
     states_skipped_without_full_fit_window: skippedStates, statewide_states_summed_over_counties_with_outcomes: statewidePartial, bootstrap_reps: REPS,
   };
   // Rows one per line (the file stays small enough to commit as a calibration input).

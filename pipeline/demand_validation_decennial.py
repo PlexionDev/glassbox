@@ -26,6 +26,7 @@ from statistics import mean, median
 import polars as pl
 
 from pipeline import crossval
+from pipeline.sealed import read_county_permits
 
 ROOT = Path(__file__).resolve().parent.parent
 P = ROOT / "data/processed"
@@ -33,7 +34,8 @@ P = ROOT / "data/processed"
 
 def build() -> list[dict]:
     occ = pl.read_parquet(P / "decennial_occupancy_county.parquet").pivot(on="year", index="geoid", values=["housing_units", "occupied", "vacant"])
-    perm = (pl.read_parquet(P / "permits_county_annual.parquet").filter(pl.col("year").is_between(2010, 2019))
+    perm = (read_county_permits(P / "permits_county_annual.parquet").filter(  # sealed county-years dropped (D-087)
+            pl.col("year").is_between(2010, 2019))
             .group_by("geoid").agg(permits=pl.col("units_total").sum(), years=pl.len()))
     q = pl.read_parquet(P / "qcew_county_annual.parquet").filter(pl.col("year").is_in([2005, 2010])).pivot(on="year", index="geoid", values="employment")
     l = pl.read_parquet(P / "laus_county_annual.parquet").filter(pl.col("year").is_in([2005, 2010])).pivot(on="year", index="geoid", values=["labor_force", "unemployment_rate_pct"])

@@ -22,6 +22,8 @@ from pathlib import Path
 
 import polars as pl
 
+from pipeline.sealed import read_county_permits
+
 ROOT = Path(__file__).resolve().parent.parent
 P = ROOT / "data/processed"
 FEATS = ["job_growth", "lf_growth", "tightening_lag"]
@@ -29,7 +31,8 @@ BLOCKS = [(2006, 2008), (2009, 2011), (2012, 2014), (2015, 2017), (2018, 2019)]
 
 
 def panel() -> pl.DataFrame:
-    p = (pl.read_parquet(P / "permits_county_annual.parquet").select("geoid", "year", pl.col("units_total").cast(pl.Float64).alias("permits"))
+    p = (read_county_permits(P / "permits_county_annual.parquet").select(  # sealed county-years dropped (D-087)
+         "geoid", "year", pl.col("units_total").cast(pl.Float64).alias("permits"))
          .sort("geoid", "year").with_columns(dy=(pl.col("permits").log1p() - pl.col("permits").log1p().shift(1)).over("geoid")))
     q = (pl.read_parquet(P / "qcew_county_annual.parquet").select("geoid", "year", "employment").sort("geoid", "year")
          .with_columns(job_growth=(pl.col("employment") / pl.col("employment").shift(1) - 1).over("geoid")))
