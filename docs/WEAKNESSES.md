@@ -14,6 +14,7 @@ Each item: what is wrong today, the likely objection, severity, the fix, and whe
 **Likely objection:** "You can't validate an ADU or conversion policy with data that can't see ADUs or conversions."
 **Fix:** add openly licensed city building-permit portals as a second, detailed truth source (permit type, ADU, conversion, units), used for calibration and retrocasts wherever available.
 **Fixed when:** at least the retrocast cities and the largest cities in each demo state have permit-level truth data; every ADU/conversion score uses it where it exists.
+**Status (2026-10-17, D-107, E-076): partly fixed.** Permit-level truth with an open licence is wired for Minneapolis, Austin, San Francisco (inside the California ADU case) and Pittsburgh, plus Houston's city summary (data-catalog/city-permits.md). Every new ADU or conversion-sensitive city case must be scored on it where it exists (the pre-registration refuses otherwise). Still open: Los Angeles and Portland publish no licence (pending terms), Philadelphia's licence reserves the City's rights (pending terms), and neither Manchester nor Nashua publishes a usable source.
 
 ## W3. We never compare ourselves with anyone else's forecast — HIGH
 **Today:** Glassbox is benchmarked only against simple statistical rules, not against published projections.

@@ -40,6 +40,11 @@ Every dataset the tool uses. The code license does **not** relicense data — ea
 | H.15 | Drop metadata rows; "ND" → missing; annual mean of daily yields; trading days recorded so partial years are visible | The current year is a partial-year average until December |
 | BLS PPI | Monthly values averaged to years; partial years flagged | Input prices exclude labor: used for changes over time, not cost levels |
 | NTD | Select identity, location, urbanized area, service and ridership columns; numbers cast from text | — |
+| City building permits, permit level (validation truth, W2/D-107): San Francisco DBI Building Permits | City and County of San Francisco — https://data.sfgov.org/d/i98e-djp9 (SoQL; no addresses requested) | Issue years 2018–2023 only (D-082) | 2026-10-17 | ODC-PDDL 1.0 | Public |
+| City building permits, permit level (W2/D-107): Minneapolis CCS Permits | City of Minneapolis — ArcGIS item df4bfccbe60b42a6a93fb7bc1fd84cc0 (attributes only; no names, addresses, parcels) | Records from Dec 2016 | 2026-10-17 | City waiver of all copyright and related rights (CC0-style); as-is disclaimer | Public |
+| City building permits, permit level (W2/D-107): Austin Issued Construction Permits | City of Austin — https://data.austintexas.gov/d/3syk-w9eu (SoQL; no names, phones, addresses) | As accessed | 2026-10-17 | Public Domain U.S. Government (dataset metadata) | Public |
+| City residential permits by month (W2/D-107; summary, not permit level) | City of Houston — https://data.houstontx.gov/dataset/residential-building-permits | 2004 on (modified 2026-05-01) | 2026-10-17 | ODC-BY 1.0 — attribution: "Contains data from the City of Houston" wherever figures derived from it are shown (validation/experiments/e076/rescores.json, D-107) | Public (attribution) |
+| City building permits, permit level (W2/D-107): Pittsburgh PLI monthly permit summaries | City of Pittsburgh PLI via WPRDC — https://data.wprdc.org/dataset/city-of-pittsburgh-building-permit-summary (resource downloads; names, addresses, parcels dropped) | June 2019 – April 2023 | 2026-10-17 | CC0 1.0 | Public |
 
 All cleaning code is in `adapters/national/`, one module per source, each with a header stating its inputs and outputs and tests in `tests/python/test_adapters.py` that check parsed values against the published files.
 

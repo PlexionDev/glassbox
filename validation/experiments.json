@@ -2186,6 +2186,40 @@
    "closed": "2026-10-17"
   },
   {
+   "id": "E-076",
+   "date": "2026-10-17",
+   "stage": "D (W2)",
+   "role": "tuning",
+   "title": "City permit-level truth (W2): informational re-scores of the scored cases, and 'use permit-level truth where it exists' wired into ADU/conversion scoring and ADU-uptake calibration",
+   "hypothesis": "Census BPS counts miss conversions, junior ADUs and units created inside existing buildings and do not separate ADUs (W2). Openly licensed city permit portals record these per permit. Recomputing each scored case's outcome on the permit-level truth, where a usable portal exists, shows how far the BPS-based actual is from a measure that sees conversions and ADUs. Informational only: every pre-registered score stands.",
+   "change": "adapters/city_permits/ (one adapter per city with an open licence: San Francisco, Minneapolis, Austin, Houston summary, Pittsburgh archive); pipeline/city_permits.py (registry, sealing and D-082 guards, gate: a city with a scored case is read in its outcome window only once score.json is committed; future cases read it at scoring through the prereg gate); pipeline/retrocast_outcomes.city_permit_truth (gated loader); pipeline/retrocast.py prereg refuses an ADU/conversion case whose place has usable permit-level truth unless its outcome loader is city_permit_truth or the case gives a waiver; validation/experiments/e076/ re-score script and results; data-catalog rows.",
+   "expected": "(a) Minneapolis: units in 2–4 unit buildings plus units added by conversions 2020–2024 above the BPS actual 266 (BPS misses conversions); (b) Austin 2024–2025: permit-level 2–4 units within ±30% of the BPS actual 507, with secondary apartments (ADUs) reported separately; (c) Houston 2014–2018: the city's own monthly single-family summary within ±15% of the BPS 1-unit actual 25,422; (d) San Francisco 2018–2019 (part of the California ADU case): DBI ADU units within ±30% of HCD's San Francisco count, most of them conversions inside existing buildings; (e) Los Angeles and Portland cannot be re-scored: no licence stated (pending terms); (f) calibration rule not met (permit-level ADU-by-type truth exists for one tuning county at most), so ADU-uptake calibration is unchanged; (g) production unchanged: golden fixtures and live match byte for byte in both modes.",
+   "rule": "Re-scores are informational: no pre-registered score, range or parameter changes whatever they show. The wiring is KEPT only if all hold: (1) make test passes, with tests that a city permit read in a scored case's outcome window is refused before score.json is committed, that no adapter targets a sealed place (fresh_cases.json sealed_places), and that California reads refuse 2024–2025 and the 21 hold-out counties (D-082); (2) make golden and make golden-ci both match with no --accept; (3) the Rules Gate passes. Calibration: permit-level truth is ADOPTED for ADU-uptake calibration only if it is available for every tuning county the fit uses AND reads no hold-out county-year; otherwise the HCD county counts stay. Disclosure: before registration the helper read portal metadata and a few aggregates for scored places only (Austin permit-class totals 2018 on, after Austin's score.json was on phase3/cross-validation; San Francisco permit-type × ADU-flag counts 2018–2023; Minneapolis type totals since 2016; Houston's monthly summary file), no outcome-window sum was computed.",
+   "registered": "2026-10-17",
+   "decisions": "D-107",
+   "decision": "keep",
+   "before": {
+    "truth_sources": "Census BPS place files and HCD county counts only",
+    "adu_conversion_scoring": "no permit-level path",
+    "golden": "fixtures 3/3, live 7/7 match"
+   },
+   "after": {
+    "rescores_informational": {
+     "mpls_2040_2019": "263 permit-level (2–3 family + 3–4 units incl. 38 conversion units) vs BPS 266; +14 units from conversions recorded on single-family occupancy (277 if counted); ADUs 134 separately; PIT 0.349 → 0.345",
+     "austin_home_2023": "538 vs BPS 507 (+6%; PIT 0.103 → 0.120); first run 733 counted per-unit permits that repeat the building's units (bug, fixed before push: capped per master permit); secondary apartments 113 separately",
+     "houston_lot_size_2013": "25,720 city single-family summary vs BPS 25,422 (+1.2%)",
+     "ca_adu_2017 (San Francisco only)": "840 DBI ADU units, all conversions, vs HCD San Francisco 755 (+11%)",
+     "portland_rip_2020, Los Angeles": "not re-scored: no licence stated (pending terms)"
+    },
+    "calibration_rule": "not met: permit-level ADU-by-type truth covers 1 of 33 tuning counties (San Francisco); HCD counts stay",
+    "golden": "fixtures 3/3 and live 7/7 match, no --accept",
+    "make_test": "pass (Python incl. 27 tests in test_city_permits.py; TS suite pass)",
+    "rules_gate": "pass"
+   },
+   "note": "Wiring KEPT under the registered rule: (1) make test passes with the guard tests (unscored outcome window refused, sealed places and counties never contacted, California 2024–2025 and hold-out counties refused); (2) goldens match in both modes; (3) Rules Gate passes. Expected results vs outcome: (a) Minneapolis not above BPS under the measure as coded (263 vs 266: the city records fewer new 2–4 unit homes, 208, than BPS; conversions add 38 and alterations 15); counting the 14 units from conversions recorded on single-family occupancy gives 277, above BPS — which reading matches the registered wording is a question for Paul; (b) Austin within ±30% (+6%) after the per-unit double count found in review was fixed (first run 733, +45%); (c) Houston within ±15% (+1.2%); (d) San Francisco within ±30% (+11%), all conversions as expected; (e) as expected; (f) as expected (not adopted); (g) as expected. The miss in (a), if any, is about the truth sources, not the wiring rule, and no score changes: the pre-registered scores stand. Pittsburgh (no case) parsed June 2019–2022 for coverage.",
+   "closed": "2026-10-17"
+  },
+  {
    "id": "E-078",
    "date": "2026-10-17",
    "stage": "D lever",
