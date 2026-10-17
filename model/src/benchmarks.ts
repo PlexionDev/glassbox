@@ -311,6 +311,9 @@ export function runAduBenchmark(args: {
   /** Retrocasts scored on towns (D-101): county FIPS → weight (the towns' share of the county's single-family homes);
    *  the gross is also summed per year and draw with these weights. Omitted = not computed (production). */
   countyWeights?: ReadonlyMap<string, number>;
+  /** P1 lever 3 (E-080, D-116; approvalClock.ts): a permit clock on the county rows only (California's calibration rows
+   *  keep their own conditions), per draw: hard costs × costFactor (≤ 1) and the risk premium − premiumCut. Omitted = none. */
+  countyApproval?: { costFactor: Float64Array; premiumCut: Float64Array };
 }): ScenarioResult & { currentLawAlone?: Range; uptakeLevels: Record<string, Range>; grossStateYearDraws: Float64Array[]; grossBeforeAbsorptionStateYearDraws: Float64Array[]; grossWeightedYearDraws?: Float64Array[] } {
   const { counties, reference, treasury10y, years, draws: D, params, currentLaw: law, localLaw: local } = args;
   if (law && local) throw new Error("runAduBenchmark: a state ADU law and local ADU rules are not combined");
@@ -336,6 +339,12 @@ export function runAduBenchmark(args: {
       { softCostShare: 0, feesPerUnit: 0, costPerParkingSpace: parkingCost, opexAndVacancyShare: opex[d]!, extraInsurancePerUnit: insurance },
       { treasury10y: rate10y, riskPremium: prem[d]!, constructionRate: rate10y + spread[d]!, constructionMonths: months[d]!, yieldDispersion: sigma[d]! },
     ).pPencil;
+
+  // County rows only: with a permit clock (E-080), costs scaled and the premium cut; without one, `pencil` unchanged.
+  const ca = args.countyApproval;
+  const countyPremium = ca ? premium.map((x, d) => x - ca.premiumCut[d]!) : premium;
+  const pencilC = (d: number, rent: number, scaler: number, parkingCost = 0, insurance = 0) =>
+    ca ? pencil(d, rent, scaler * ca.costFactor[d]!, parkingCost, insurance, treasury10y, countyPremium) : pencil(d, rent, scaler, parkingCost, insurance);
 
   const transfer = args.outsideCalibrationState ? get(params, "adu_transfer_factor_outside_ca") : undefined;
   // Uptake also scales with home value (E-011, D-064): (value ÷ California reference)^β, the reference being the
@@ -413,14 +422,14 @@ export function runAduBenchmark(args: {
       // rules block some renter-occupied lots; a parking space raises the cost.
       let lawShare = 0;
       if (law) {
-        const p0 = pencil(d, c.medianGrossRent, scalerOf(c, d), 0, insOf(c, d));
-        const pPark = pencil(d, c.medianGrossRent, scalerOf(c, d), law.parkingSpaceCost[d]!, insOf(c, d));
+        const p0 = pencilC(d, c.medianGrossRent, scalerOf(c, d), 0, insOf(c, d));
+        const pPark = pencilC(d, c.medianGrossRent, scalerOf(c, d), law.parkingSpaceCost[d]!, insOf(c, d));
         const parking = p0 > 0 ? 1 - law.parkingShare[d]! * (1 - pPark / p0) : 1;
         const owner = 1 - law.ownerOccupancyShare[d]! * (c.renterShareDetached ?? 0) * law.ownerRuleBlocks[d]!;
         lawShare = parking * owner;
       } else if (local) {
-        const p0 = pencil(d, c.medianGrossRent, scalerOf(c, d), 0, insOf(c, d));
-        const parkingFactor = (spaces: number) => (p0 > 0 ? pencil(d, c.medianGrossRent, scalerOf(c, d), local.parkingSpaceCost[d]! * spaces, insOf(c, d)) / p0 : 1);
+        const p0 = pencilC(d, c.medianGrossRent, scalerOf(c, d), 0, insOf(c, d));
+        const parkingFactor = (spaces: number) => (p0 > 0 ? pencilC(d, c.medianGrossRent, scalerOf(c, d), local.parkingSpaceCost[d]! * spaces, insOf(c, d)) / p0 : 1);
         lawShare = localLawShare(local.towns.get(c.geoid), local, d, parkingFactor);
       }
       // Uptake among penciling lots: California's level for this county type (D-057), scaled by home value relative
@@ -434,7 +443,7 @@ export function runAduBenchmark(args: {
       const inc = adoptionIncrement(
         {
           eligibleLots: (v && !v.needsYardRoom ? c.eligibleLotsDraws?.[d] ?? c.sfDetached : lotsWithRoom(c, reference, d)) * (v ? v.lotShare[d]! : 1) * (c.reformReach?.lots ?? 1),
-          pPencil: pencil(d, c.medianGrossRent, scalerOf(c, d), 0, insOf(c, d)),
+          pPencil: pencilC(d, c.medianGrossRent, scalerOf(c, d), 0, insOf(c, d)),
           matureAnnualUptake: uptake,
           rampYears: rampY[d]!,
           demandAbsorption: c.absorptionDraws?.[d] ?? 1,

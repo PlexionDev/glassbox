@@ -1,0 +1,236 @@
+version: lever-approval-clocks-v1
+# P1 lever 3, permit shot clocks / deemed approval and third-party review (E-080, D-116). Read ONLY when cli/run.ts
+# gets --approval-clock wy_hb2|az_sb1353|ks_sb418|ga_sb447|pa_sb1346; this sub-folder is not loaded with
+# assumptions/*.yaml, so no other run changes. Statute terms (days, remedy, scope) come from
+# validation/statute_register.json, verified or corrected entries only, with the corrections applied; they are coded in
+# model/src/approvalClock.ts, not here. PA SB 1346 is a pending bill: its 14-day ADU clause runs as a PROPOSAL.
+# Mechanism M4 only: months carried on land and predevelopment spending, and the part of the small builder's risk
+# premium that comes from not knowing when the permit will come. Evidence on the size of either is thin: most entries
+# below are judgment, and the lever is graded limited.
+parameters:
+  # ---------------------------------------------------------------- months today
+  - id: ac_permit_months_now
+    label: "Mean months from building-permit application to issuance for a new single-family home, with no clock"
+    value: 2.5
+    distribution: { type: triangular, min: 1, mode: 2.5, max: 6 }
+    units: months
+    source: >-
+      D'Amico, Soltas & Wang, "Where Is Housing Slow to Build, And Is It Getting Slower?", working paper, September
+      2026 (author's site, evansoltas.com/papers/Durations_DSW2026.pdf; PDF SHA-256 0548c70e…ceb). Permit records of 60
+      US cities, 2000-2025. Published summary numbers only.
+    citation: >-
+      Standardized single-family project: permitting (submission to issuance) 0.2 years on average across cities (about
+      2.4 months); the time series rises from 1.6 months (2000) to 4.9 months (2023). Unadjusted mean time to issuance,
+      all projects: Philadelphia 0.33 years, Pittsburgh 0.66 years (Table 2).
+    rationale: >-
+      The stage the WY, AZ and KS clocks cover (building permits, not zoning). Mode at the cross-city average; the
+      maximum covers the 2023 national level and slower Pennsylvania cities. One national range: no county measure.
+      Also used for the ADU permit under SB 1346 (the ADU benchmark's California calibration absorbs California's own
+      review times, so the clock is measured against this range, not against California).
+    evidence: derived
+    last_reviewed: 2026-10-17
+
+  - id: ac_permit_months_log_sd
+    label: "Spread of permit durations across applications (standard deviation of log months)"
+    value: 1.25
+    distribution: { type: uniform, min: 0.75, max: 2.0 }
+    units: log months
+    source: Judgment informed by D'Amico, Soltas & Wang (2026)
+    citation: >-
+      Single-family approval within two months fell from 88% (2000) to 70% (2025) while the mean rose to 4.9 months
+      (2023): a log-normal with mean 4.9 and 70% under two months needs a log spread near 2; the 2000 pair does not fit a
+      log-normal (a spread near 0.5-1 comes closest).
+    rationale: >-
+      Clocks bind only on the slow tail, so the tail matters more than the mean: E[(T - clock)+] grows with the spread.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: ac_site_permit_months_now
+    label: "Mean months to a land-disturbance (erosion and sediment) permit for a residential site, with no fee-refund clock (GA variant)"
+    value: 2
+    distribution: { type: triangular, min: 1, mode: 2, max: 4 }
+    units: months
+    source: Judgment
+    citation: judgment
+    rationale: >-
+      No public measure found. GA SB 447 kept an existing 45-day deadline and added 20- and 14-day resubmission
+      deadlines with a fee refund; the range centres a little above 45 days.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: ac_third_party_review_months
+    label: "Months a third-party reviewer takes once the clock runs out (AZ variant; Kansas's statute gives 15 days)"
+    value: 0.6
+    distribution: { type: uniform, min: 0.25, max: 1.0 }
+    units: months
+    source: Judgment
+    citation: judgment
+    rationale: >-
+      AZ SB 1353 gives the city the choice of reviewer from a list it keeps and sets no review deadline for the third
+      party; one to four weeks.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  # ---------------------------------------------------------------- remedies: time cut and certainty
+  - id: ac_time_cut_deemed
+    label: "Share of the expected time beyond the clock that a deemed-approval remedy removes"
+    value: 0.8
+    distribution: { type: triangular, min: 0.5, mode: 0.8, max: 1.0 }
+    units: share
+    source: Judgment
+    citation: judgment
+    rationale: >-
+      Below 1: the clock runs from a complete application (completeness reviews and resubmissions sit outside it), it
+      pauses for information requests, and a city can deny to stop it.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: ac_time_cut_third_party
+    label: "Share of the expected time beyond the clock that a third-party-review remedy removes"
+    value: 0.5
+    distribution: { type: triangular, min: 0.2, mode: 0.5, max: 0.8 }
+    units: share
+    source: Judgment
+    citation: judgment
+    rationale: The applicant must use and pay for it, and the city may still pick the reviewer and issue the permit.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: ac_time_cut_fee_refund
+    label: "Share of the expected time beyond the clock that a fee refund (with mandamus) removes"
+    value: 0.2
+    distribution: { type: uniform, min: 0.0, max: 0.4 }
+    units: share
+    source: Judgment
+    citation: judgment
+    rationale: The permit is not issued when the clock runs out; the city loses a fee, and mandamus takes a court.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: ac_certainty_deemed
+    label: "Share of permit-timing risk a deemed-approval remedy removes"
+    value: 0.65
+    distribution: { type: uniform, min: 0.4, max: 0.9 }
+    units: share
+    source: Judgment
+    citation: judgment
+    rationale: A known outer date; denials remain possible.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: ac_certainty_third_party
+    label: "Share of permit-timing risk a third-party-review remedy removes"
+    value: 0.4
+    distribution: { type: uniform, min: 0.2, max: 0.6 }
+    units: share
+    source: Judgment
+    citation: judgment
+    rationale: A route out of a slow queue, but no outer date for the third party's own review.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: ac_certainty_fee_refund
+    label: "Share of permit-timing risk a fee refund (with mandamus) removes"
+    value: 0.15
+    distribution: { type: uniform, min: 0.0, max: 0.3 }
+    units: share
+    source: Judgment
+    citation: judgment
+    rationale: A small penalty on the city; no outer date for the applicant.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: ac_permit_risk_share
+    label: "Share of the small-builder risk premium (risk_premium_small_builder) due to permit-stage timing uncertainty"
+    value: 0.075
+    distribution: { type: uniform, min: 0.0, max: 0.15 }
+    units: share of the premium
+    source: Judgment
+    citation: >-
+      No study splits a builder's required return by source. Context only: D'Amico, Soltas & Wang (2026) find the
+      cross-city link between permitting time and rents much steeper than a carrying cost alone would give.
+    rationale: >-
+      The premium (3-4 points) covers market, construction, financing and approval risk; building permits are
+      ministerial, so their timing is a small part. The minimum of 0 lets the data say there is none; the cut applied
+      also scales with the expected time beyond the clock ÷ the mean, so a clock that rarely binds removes little.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  # ---------------------------------------------------------------- coverage
+  - id: ac_share_under_3000_sqft
+    label: "Share of new single-family homes with under 3,000 sq ft of floor area (WY variant's size limit)"
+    value: 0.78
+    distribution: { type: triangular, min: 0.67, mode: 0.78, max: 0.82 }
+    units: share
+    source: >-
+      US Census Bureau, Survey of Construction, Characteristics of New Housing: Square Feet of Floor Area in New
+      Single-Family Houses Completed (census.gov/construction/chars/xls/squarefeet_cust.xls, retrieved 2026-10-17;
+      SHA-256 81c9156c…735). Public domain.
+    citation: >-
+      Under 3,000 sq ft: United States 77% (2023), 81% (2024), 80% (2025); Northeast 67%, 76%, 70%.
+    rationale: >-
+      WY HB 2 covers homes of up to 3,000 sq ft of finished floor area per unit; Census floor area is close to it.
+      Minimum at the Northeast's lowest recent year (Pennsylvania and New Hampshire).
+    evidence: derived
+    last_reviewed: 2026-10-17
+
+  - id: ac_az_scope_share_urban
+    label: "Share of an urban county's new 1-unit homes that are lot permits in cities of 30,000+ with approved subdivision construction documents (AZ variant)"
+    value: 0.6
+    distribution: { type: uniform, min: 0.4, max: 0.85 }
+    units: share
+    source: Judgment
+    citation: judgment
+    rationale: >-
+      AZ SB 1353's clock starts only after construction documents and vertical construction are approved for the
+      subdivision or lot, in cities of 30,000+: in practice production-builder lots. Not measured; density-class judgment.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: ac_az_scope_share_suburban
+    label: "As above, suburban county (AZ variant)"
+    value: 0.35
+    distribution: { type: uniform, min: 0.15, max: 0.6 }
+    units: share
+    source: Judgment
+    citation: judgment
+    rationale: As above; fewer homes in cities of 30,000+ and more custom homes outside subdivisions.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: ac_az_scope_share_rural
+    label: "As above, rural county (AZ variant)"
+    value: 0.05
+    distribution: { type: uniform, min: 0.0, max: 0.15 }
+    units: share
+    source: Judgment
+    citation: judgment
+    rationale: As above; few cities of 30,000+.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: ac_ks_opt_in_share
+    label: "Share of new 1-unit homes in political subdivisions that opt in to third-party review (KS variant)"
+    value: 0.2
+    distribution: { type: uniform, min: 0.05, max: 0.4 }
+    units: share
+    source: Judgment
+    citation: judgment
+    rationale: >-
+      KS SB 418 New Sec. 2 applies only where a political subdivision elects it by ordinance or resolution; no count
+      of opt-ins exists yet (2026 law).
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: ac_ga_site_permit_share
+    label: "Share of new 1-unit homes whose project needs its own land-disturbance permit (GA variant)"
+    value: 0.55
+    distribution: { type: uniform, min: 0.3, max: 0.8 }
+    units: share
+    source: Judgment
+    citation: judgment
+    rationale: >-
+      New subdivisions and larger sites disturb land under an erosion and sediment permit; homes on existing lots
+      often fall under a subdivision's permit or below the threshold.
+    evidence: judgment
+    last_reviewed: 2026-10-17
