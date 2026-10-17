@@ -260,3 +260,11 @@ Use the private reference SOURCES-AND-LICENSES.md and DATA-RECON-MISSION.md. Sum
 2. **Editable assumptions** — every parameter shown with its range and evidence label (sourced / derived / judgment / rule / setting); changing one reruns the estimate.
 3. **Reproduce** — run ID, model version (code hash), assumption versions, data versions (source vintages + SHA-256 checksums from provenance), and the exact command, e.g. `make setup && make data && node cli/run.ts --state 42`.
 **Tone:** neutral, plain language first, ranges before medians, the baseline in the same sentence ("relative to current law"), limits stated next to the number. Never "will build"; say "likely to be permitted, 80% range …".
+
+## 19. WHERE TO RESUME (keep current; technical state only)
+- Integration branch `phase3/cross-validation`; push with an explicit refspec (`git push origin <b>:refs/heads/<b>`). Work branches `stageD/<name>` in worktrees `~/Projects/permit-d-<name>`.
+- Freeze is criteria-based: `docs/TUNING-PROGRAM.md` (freeze criteria, items 1–11). Decisions D-080..D-117 in `docs/DECISIONS.md`; experiments in `validation/experiments.json`.
+- Branches pushed but not merged (2026-10-17): `stageD/retune` (E-072 kept as deviation, E-073 adopted, E-074 held; merging moves goldens — accept under E-072/E-073, regenerate the external benchmark panel and scorecard), `stageD/lever3` (E-080/D-116, golden byte-identical), `stageD/litmodel` (blind literature-benchmark forecasts, D-115; in progress).
+- Remaining freeze items: levers 4 (single-stair) and 5 (manufactured/modular); score literature benchmarks after the blind forecasts land; golden re-run on the freeze candidate; Raleigh and Grand Rapids pre-registration; locked test set scored once; calibration card; freeze tag.
+- GitHub Actions is out of minutes until Nov 1: treat hosted CI as blocked, not passing. Rely on `make test`, golden checks and the Rules Gate until a self-hosted runner is green.
+- Private working notes (not part of the repo): `~/Projects/permit-private/STATUS.md`.
