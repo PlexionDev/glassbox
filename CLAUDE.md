@@ -93,7 +93,7 @@ Tie-break: Transparency. Avoid: parcel precision as the point, opaque models, pa
 /model         TypeScript: pure, typed, tested functions; shared by browser app + Node CLI; no I/O
 /districts     PA House (203) + Senate (50) boundaries; tract/county→district population-weighted crosswalks
 /bills         rule-based bill reader + bill definitions (HB 2186, SB 1346, HB 2185, parking bill, MPC update)
-/app           Next.js static export + MapLibre + deck.gl; DuckDB-WASM reads Parquet; no server, no DB
+/app           Vite + React static build + MapLibre (D-094); deck.gl optional; DuckDB-WASM reads Parquet; no server, no DB
 /docs          templates: Model & Assumptions Overview, Policy Scenario Comparison, Data Provenance, Disclosures; DECISIONS.md; AI-USE-LOG.md
 /tests         unit · golden · economic invariants · sensitivity · retrocast regression · pipeline smoke (offline fixtures)
 ```

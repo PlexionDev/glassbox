@@ -1,0 +1,68 @@
+/**
+ * Loads the frozen-run bundle in the browser and passes it to children.
+ * Shows the fixture label above anything built from a fixture bundle, and the
+ * reproduce details (run ID, model version, freeze tag) for every bundle.
+ */
+import { useEffect, useState, type ReactNode } from "react";
+import type { Bundle } from "../../lib/contract.ts";
+import { BundleError, fetchReader, loadBundle } from "../../lib/loader.ts";
+
+export const BUNDLE_URL = `${import.meta.env.BASE_URL}fixtures/frozen-run-fixture`;
+
+export function BundleGate({ children }: { children: (b: Bundle) => ReactNode }) {
+  const [bundle, setBundle] = useState<Bundle | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let live = true;
+    loadBundle(fetchReader(BUNDLE_URL))
+      .then((b) => live && setBundle(b))
+      .catch((e: unknown) => live && setError(e instanceof BundleError ? `${e.code}: ${e.message}` : String(e)));
+    return () => {
+      live = false;
+    };
+  }, []);
+
+  if (error) {
+    return (
+      <div role="alert" className="card err">
+        <h2>This run bundle could not be used</h2>
+        <p>The numbers were not shown because the bundle failed its checks.</p>
+        <pre>{error}</pre>
+      </div>
+    );
+  }
+  if (!bundle) return <p aria-live="polite">Loading the run bundle.</p>;
+  const m = bundle.manifest;
+  return (
+    <>
+      {m.fixture && (
+        <div className="banner" role="note">
+          <strong>Fixture, not model output.</strong> The numbers and shapes on this page are synthetic and exist only to build and test the screens. Final numbers will come from a frozen run.
+        </div>
+      )}
+      {children(bundle)}
+      <details className="card repro">
+        <summary>Reproduce: which run these numbers come from</summary>
+        <dl>
+          <dt>Run ID</dt><dd>{m.run_id}</dd>
+          <dt>Model version</dt><dd>{m.model_version}</dd>
+          <dt>Freeze tag</dt><dd>{m.freeze_tag}</dd>
+          <dt>Draws per series</dt><dd>{m.draws ?? "summaries only"}</dd>
+          <dt>Checks on load</dt>
+          <dd>
+            {bundle.draws.mode === "draws"
+              ? "District numbers add to the state total in every draw, for each chamber and each bill."
+              : "Summaries only: the draw-by-draw check against the state total did not run."}
+          </dd>
+        </dl>
+        {bundle.warnings.length > 0 && (
+          <>
+            <h3>Notes from loading</h3>
+            <ul>{bundle.warnings.map((w) => <li key={w}>{w}</li>)}</ul>
+          </>
+        )}
+      </details>
+    </>
+  );
+}

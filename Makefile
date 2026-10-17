@@ -30,6 +30,7 @@ PIPELINE_FLAGS := $(if $(filter 1,$(FIXTURES)),--fixtures,)
 setup:
 	uv sync --frozen
 	npm ci --no-audit --no-fund
+	npm --prefix app ci --no-audit --no-fund
 	@if [ -d .git ]; then git config core.hooksPath .githooks && echo "git hooks installed (.githooks)"; fi
 
 data:
@@ -41,6 +42,7 @@ data-live:
 test:
 	uv run --frozen pytest
 	npx --no-install tsc --noEmit
+	npm --prefix app run typecheck --silent
 	npm test --silent
 
 app:

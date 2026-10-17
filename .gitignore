@@ -69,4 +69,6 @@ node_modules/
 outputs/
 
 # A worktree may link node_modules as a symlink, which "node_modules/" does not match.
+# App build output
+app/*.tsbuildinfo
 node_modules
