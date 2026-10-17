@@ -80,6 +80,7 @@ parameters:
       structural what-if, outside the published range, and the Sobol panel
       (E-061, validation/sensitivity_sobol.json, configuration B) shows how
       much of the parking and fee variance φ ∈ {0, 0.5, 1} would add.
+    evidence_table: validation/evidence/k11_trend_persistence.json
     last_reviewed: 2026-10-16
 
   - id: shock_cap_log
@@ -129,6 +130,7 @@ parameters:
       with few counties (Rhode Island has five) get a noisier estimate; the
       run reports the number of counties behind it.
     evidence: judgment
+    evidence_table: validation/evidence/k11_trend_persistence.json
     last_reviewed: 2026-10-14
 
   - id: treasury_10y_shift_pp

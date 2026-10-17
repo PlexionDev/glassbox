@@ -128,6 +128,11 @@ def test_glassbox_range_from_yaml_and_multiply():
     assert (g["min"], g["central"], g["max"]) == pytest.approx((d["min"] * 100, d["mode"] * 100, d["max"] * 100))
 
 
+def test_glassbox_range_reported_at_run_time():
+    g = ev.glassbox_range({"reported": {"min": 0.2, "central": 0.4, "max": 0.6, "how": "run block"}}, {})
+    assert (g["min"], g["central"], g["max"], g["how"]) == (0.2, 0.4, 0.6, "run block")
+
+
 def test_implied_response_matches_model_central():
     """The model reports the finite-cut response (run.ts); at the fee benchmark's small cut it is close to the marginal one."""
     params = ev.load_parameters()

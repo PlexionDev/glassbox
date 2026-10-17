@@ -384,7 +384,7 @@
     "multiply_why": "share to percent"
    },
    "action": "consistent",
-   "action_note": "Range 0-5% (mode 3.3%) spans the transit-specific nulls and the affected-area upzoning effects (2.4-4.5%); Auckland's crude affected-area 5.5% sits just above the top. Citation note for Paul: the parameter quotes Auckland's earlier working-paper figure (26,903 dwellings, 5.07% over six years); the published JUE version reports 21,808 (4.11% of citywide stock over five years). The mode is not changed here.",
+   "action_note": "Range 0-5% (mode 3.3%) spans the transit-specific nulls and the affected-area upzoning effects (2.4-4.5%); Auckland's crude affected-area 5.5% sits just above the top. Citation corrected 2026-10-17 (D-106): the parameter now quotes the published JUE figure (21,808 dwellings, 4.11% of citywide stock over five years) instead of the working paper (26,903, 5.07% over six years); the mode and range are unchanged.",
    "result": {
     "n": 5,
     "min": 0,

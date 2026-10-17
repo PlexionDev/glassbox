@@ -1,0 +1,224 @@
+{
+ "key": "K9",
+ "title": "Required return (risk_premium_small_builder, rate_passthrough)",
+ "glassbox_ids": [
+  "risk_premium_small_builder",
+  "rate_passthrough"
+ ],
+ "literature_quantity": "Spread of required residential property/development returns over the 10-year Treasury; pass-through of Treasury yields to cap rates.",
+ "protocol": "validation/evidence/protocol.json",
+ "searched": "2026-10-17",
+ "searches": [
+  {
+   "index": "web / Fed working papers",
+   "terms": "cap rates 10-year Treasury yield pass-through coefficient estimate apartment Federal Reserve working paper",
+   "date": "2026-10-17",
+   "hits_screened": 10
+  },
+  {
+   "index": "MIT DSpace / web",
+   "terms": "Chervachidze Costello Wheaton determinants of capitalization rates Treasury coefficient",
+   "date": "2026-10-17",
+   "hits_screened": 10
+  },
+  {
+   "index": "FEDS Notes / web",
+   "terms": "commercial real estate cap rates sensitivity to Treasury yields regression multifamily",
+   "date": "2026-10-17",
+   "hits_screened": 9
+  },
+  {
+   "index": "regional Fed / web",
+   "terms": "economic bulletin 2023 commercial real estate cap rates interest rates basis points per point",
+   "date": "2026-10-17",
+   "hits_screened": 10
+  },
+  {
+   "index": "web / journals (extended)",
+   "terms": "long-run effect of 10-year Treasury yield on cap rates coefficient JREFE apartment",
+   "date": "2026-10-17",
+   "hits_screened": 10
+  },
+  {
+   "index": "Dallas Fed WP / RePEc",
+   "terms": "Duca Ling risk premia commercial real estate boom bust cap rate Treasury",
+   "date": "2026-10-17",
+   "hits_screened": 9
+  },
+  {
+   "index": "FRBSF / CESifo WP",
+   "terms": "Jorda Knoll Kuvshinov Schularick Taylor Rate of Return on Everything USA housing bonds",
+   "date": "2026-10-17",
+   "hits_screened": 10
+  },
+  {
+   "index": "NBER",
+   "terms": "Demers Eisfeldt Total returns to single-family rentals",
+   "date": "2026-10-17",
+   "hits_screened": 10
+  },
+  {
+   "index": "RePEc / USC Lusk",
+   "terms": "Shilling 2003 risk premium puzzle in real estate survey expected returns",
+   "date": "2026-10-17",
+   "hits_screened": 9
+  },
+  {
+   "index": "web",
+   "terms": "Sivitanides Southard Torto Wheaton 2001 determinants of appraisal-based capitalization rates",
+   "date": "2026-10-17",
+   "hits_screened": 9
+  },
+  {
+   "index": "web (extended)",
+   "terms": "Liberty Street Economics or FEDS Notes cap rates 10-year Treasury sensitivity",
+   "date": "2026-10-17",
+   "hits_screened": 9
+  },
+  {
+   "index": "RePEc",
+   "terms": "Clayton Ling Naranjo 2009 fundamentals versus investor sentiment cap rate Treasury coefficient",
+   "date": "2026-10-17",
+   "hits_screened": 9
+  },
+  {
+   "index": "MIT DSpace / web",
+   "terms": "Chervachidze Wheaton 2013 great cap rate compression",
+   "date": "2026-10-17",
+   "hits_screened": 9
+  }
+ ],
+ "studies": [
+  {
+   "id": "duca_ling_2020_apartments",
+   "authors": "Duca, J.V.; Ling, D.C.",
+   "year": 2020,
+   "title": "The Other (Commercial) Real Estate Boom and Bust: The Effects of Risk Premia and Regulatory Capital Arbitrage",
+   "venue": "Journal of Banking and Finance 112:105317 (Dallas Fed WP 1504, 2015, read)",
+   "url": "https://www.dallasfed.org/-/media/documents/research/papers/2015/wp1504.pdf",
+   "place": "United States, apartments (national investor survey)",
+   "data_years": "1996q1-2014q3",
+   "sample": "quarterly survey of required unlevered returns (IRRs) by property type",
+   "method": "descriptive mean of the survey's required IRR minus the 10-year Treasury yield",
+   "quantity": "Required unlevered return on apartments minus the 10-year Treasury (ex ante risk premium)",
+   "estimate": 5.0,
+   "units": "percentage points over the 10-year Treasury",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "Sample mean; varies a lot over time (office ranged 2.8-7.2 points). No SE.",
+   "conversion": null,
+   "location_in_source": "WP Section IVa, text describing Table 1",
+   "verified": "fulltext",
+   "comparable_group": "K9 required return premium over the 10-year Treasury",
+   "notes": "Institutional stabilised property, not small-builder development. Survey respondents barely distinguish risk across property types (other types 5.4). Underlying survey is commercial; the number is the paper's own summary."
+  },
+  {
+   "id": "jorda_et_al_2019_us_housing",
+   "authors": "Jorda, O.; Knoll, K.; Kuvshinov, D.; Schularick, M.; Taylor, A.M.",
+   "year": 2019,
+   "title": "The Rate of Return on Everything, 1870-2015",
+   "venue": "Quarterly Journal of Economics 134(3) (CESifo WP 6899, 2017, read)",
+   "url": "https://www.cesifo.org/DocDL/cesifo1_wp6899.pdf",
+   "place": "United States",
+   "data_years": "1870-2015 (housing 1891-2015)",
+   "sample": "annual total real returns on housing (rent plus capital gain, net of costs) and long-term government bonds",
+   "method": "long-run realised returns",
+   "quantity": "Realised US housing total return minus long-term government bond return (ex post premium)",
+   "estimate": 3.24,
+   "units": "percentage points a year",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "Post-1950: 5.62 - 2.64 = 2.98. Post-1980: 5.66 - 5.71 = -0.05 (bond rally). No SE.",
+   "conversion": "Full sample: housing 6.03% real minus bonds 2.79% real = 3.24 points (Tables 4 and 5).",
+   "location_in_source": "WP Table 4 (bonds) and Table 5 (housing), pp.17-21",
+   "verified": "fulltext",
+   "comparable_group": "K9 required return premium over the 10-year Treasury",
+   "notes": "Realised, not required, and for owner and rental housing as a whole; used as the long-run ex post benchmark for a required premium."
+  }
+ ],
+ "excluded": [
+  {
+   "citation": "Brokerage and market-research cap-rate sensitivities (about 0.4-0.8 point per point of 10-year yield since 1995-1999; spreads of 150-335 bps)",
+   "reason": "Commercial closed-licence data or brokerage research: context only under the protocol."
+  },
+  {
+   "citation": "Tsui (2023), Determinants of Cap Rates Across Multifamily, Industrial, Retail, and Office Asset Classes, UNC undergraduate research paper",
+   "reason": "Commercial transaction data; undergraduate paper (short-run coefficient 0.32 with a lagged cap rate). Not used as a number."
+  },
+  {
+   "citation": "Chervachidze, Costello and Wheaton (2009), JPM; Chervachidze and Wheaton (2013), JREFE",
+   "reason": "Treasury coefficients not obtained: the MIT repository returned HTTP 429 twice; abstracts give no magnitudes."
+  },
+  {
+   "citation": "Clayton, Ling and Naranjo (2009), JREFE 38(1)",
+   "reason": "Full text restricted; secondary summary gives only the sign (10-year yield positive)."
+  },
+  {
+   "citation": "Sivitanides, Southard, Torto and Wheaton (2001), Real Estate Finance Journal",
+   "reason": "Office cap rates; coefficients not obtained."
+  },
+  {
+   "citation": "Hendershott and MacGregor (2005), UK cap rates (NBER w9894)",
+   "reason": "UK office and retail; Treasury bill and inflation coefficients, not a 10-year pass-through."
+  },
+  {
+   "citation": "Demers and Eisfeldt (2022), Total Returns to Single Family Rentals (NBER w21804)",
+   "reason": "Reports 8.5% nominal total return (1986-2014 per secondary summaries) but no Treasury comparison; conversion would need a period Treasury average not in the source."
+  },
+  {
+   "citation": "Linneman, Wharton Real Estate Review essays on cap-rate spreads",
+   "reason": "Assumed premiums (about 200 bps) and appraisal-based series without an estimation method for the quantity."
+  },
+  {
+   "citation": "Shilling (2003), Is There a Risk Premium Puzzle in Real Estate?, Real Estate Economics 31(4)",
+   "reason": "Survey premium not obtained (full text not reached)."
+  },
+  {
+   "citation": "Munneke and Slade (2024 draft), capital-market vs space-market cap rates",
+   "reason": "Different quantity (gap between two cap-rate series)."
+  }
+ ],
+ "syntheses": [
+  {
+   "group": "Required return premium over the 10-year Treasury",
+   "method": "range",
+   "scale": "linear",
+   "studies": [
+    "duca_ling_2020_apartments",
+    "jorda_et_al_2019_us_housing"
+   ],
+   "why": "Two estimates of different kinds (ex ante survey premium for institutional apartments; long-run realised housing premium over bonds), no SEs.",
+   "glassbox": {
+    "id": "risk_premium_small_builder",
+    "multiply": 100,
+    "multiply_why": "decimal to percentage points"
+   },
+   "action": "justified (D-106; weak evidence, n 2)",
+   "action_note": "Glassbox's 3-4 points (central 3.5) lies inside the two estimates (3.24-5.0) but does not reach their midpoint, 4.1, so rule (b) flags it. The 5.0 is a 1996-2014 survey average from a period of wide premia (the paper shows premia fell sharply in the 2000s boom), and survey respondents scarcely vary it by risk; the long-run realised housing premium, 3.24 (2.98 since 1950), sits inside the Glassbox range. The parameter is also not the whole hurdle: the model adds the construction-loan spread and land and cost terms separately. No range change; a wider range would be an experiment for Paul.",
+   "result": {
+    "n": 2,
+    "min": 3.24,
+    "q1": 3.68,
+    "median": 4.12,
+    "q3": 4.56,
+    "max": 5.0
+   },
+   "glassbox_range": {
+    "min": 3.0,
+    "central": 3.5,
+    "max": 4.0,
+    "how": "assumptions/scenarios.yaml:risk_premium_small_builder uniform distribution, times 100 (decimal to percentage points)"
+   },
+   "comparison": {
+    "deviates": true,
+    "flags": [
+     "range [3.00, 4.00] excludes the literature centre 4.12"
+    ],
+    "glassbox_central_vs_literature": "inside"
+   }
+  }
+ ],
+ "gaps": "rate_passthrough: no academic estimate of the share of a 10-year Treasury change that passes into apartment cap rates or required returns was obtained, so there is no synthesis; it stays judgment on the sensitivity panel. Duca and Ling find required returns pass into cap rates close to one for one in the long run, but they do not split the Treasury and premium parts. Brokerage sensitivities (context only) of about 0.4-0.8 bracket the Glassbox 0.3-0.7 at its upper half. Not obtained: Chervachidze-Wheaton coefficients (HTTP 429), Clayton-Ling-Naranjo full text, Shilling 2003 survey premium, Plazzi-Torous-Valkanov 2010 apartment expected returns."
+}

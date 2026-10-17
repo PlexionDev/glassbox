@@ -1,0 +1,159 @@
+{
+ "key": "K8",
+ "title": "Demand absorption (demand_healthy_vacancy, demand_vacancy_response, demand_job_decline_response, demand_labour_force_decline_response, demand_absorption_floor)",
+ "glassbox_ids": [
+  "demand_healthy_vacancy",
+  "demand_vacancy_response",
+  "demand_job_decline_response",
+  "demand_labour_force_decline_response",
+  "demand_absorption_floor"
+ ],
+ "literature_quantity": "Natural (healthy) vacancy rate; response of absorption or construction to excess vacancy and to employment change.",
+ "protocol": "validation/evidence/protocol.json",
+ "searched": "2026-10-17",
+ "searches": [
+  {
+   "index": "web / RePEc",
+   "terms": "Gabriel Nothaft natural vacancy rate rental housing estimates metropolitan Journal of Urban Economics 2001",
+   "date": "2026-10-17",
+   "hits_screened": 9
+  },
+  {
+   "index": "web / RePEc",
+   "terms": "natural vacancy rate rental estimate Rosen Smith 1983; Hagen Hansen 2010 Rental housing and the natural vacancy rate",
+   "date": "2026-10-17",
+   "hits_screened": 10
+  },
+  {
+   "index": "web",
+   "terms": "rental vacancy rate effect on multifamily construction starts elasticity excess vacancy absorption",
+   "date": "2026-10-17",
+   "hits_screened": 10
+  },
+  {
+   "index": "web",
+   "terms": "employment growth housing construction elasticity declining cities asymmetric response permits job loss durable housing",
+   "date": "2026-10-17",
+   "hits_screened": 9
+  }
+ ],
+ "studies": [
+  {
+   "id": "gabriel_nothaft_2001",
+   "authors": "Gabriel, S.A.; Nothaft, F.E.",
+   "year": 2001,
+   "title": "Rental Housing Markets, the Incidence and Duration of Vacancy, and the Natural Vacancy Rate",
+   "venue": "Journal of Urban Economics 49(1):121-149 (USC Lusk WP, June 1999 version read)",
+   "url": "https://lusk.usc.edu/sites/default/files/working_papers/wp_1999_100.pdf",
+   "place": "29 US metropolitan areas (Pittsburgh 4.2, Philadelphia 4.4)",
+   "data_years": "1987-1996",
+   "sample": "BLS CPI housing sample (rental vacancy incidence and duration) by metro and year",
+   "method": "rent-adjustment regression; natural rate = vacancy at which real rents are flat",
+   "quantity": "Natural rental vacancy rate",
+   "estimate": 4.2,
+   "units": "% of rental units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "Median across metros with a common rent-adjustment speed (range 3.9-4.4); with metro-specific speeds 1.4-4.5. No SE on the rates.",
+   "conversion": "Median of Table 8 column 1 (29 metros).",
+   "location_in_source": "Table 8 (WP p.39); text p.28: 'in the 4 to 4.5 percent range'",
+   "verified": "fulltext",
+   "comparable_group": "K8 natural rental vacancy rate",
+   "notes": "The authors say the CPI-based vacancy measure catches short spells that older Census series miss, and that their rate is below others in the literature."
+  },
+  {
+   "id": "rosen_smith_1983",
+   "authors": "Rosen, K.T.; Smith, L.B.",
+   "year": 1983,
+   "title": "The Price-Adjustment Process for Rental Housing and the Natural Vacancy Rate",
+   "venue": "American Economic Review 73(4):779-786",
+   "url": "https://media.economics.uconn.edu/working/2010-30.pdf",
+   "place": "15 US metropolitan areas (including Pittsburgh)",
+   "data_years": "1969-1980",
+   "sample": "metro rental vacancy and rent series",
+   "method": "rent-adjustment regression; natural rate = vacancy at which rents are in long-run equilibrium",
+   "quantity": "Natural rental vacancy rate",
+   "estimate": 11.45,
+   "units": "% of rental units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "Mean across 15 metros (SD 4.60; range 6.0 New York to 23.2 Milwaukee). Gabriel and Nothaft (2001) note that Rosen and Smith themselves flagged their rates as possibly inflated.",
+   "conversion": null,
+   "location_in_source": "as reported by Miceli and Sirmans (2010), UConn WP 2010-30, p.8",
+   "verified": "secondary:Miceli&Sirmans 2010 UConn WP",
+   "comparable_group": "K8 natural rental vacancy rate",
+   "notes": "Original not accessed."
+  }
+ ],
+ "excluded": [
+  {
+   "citation": "Gabriel and Nothaft (1988), Rental Housing Markets and the Natural Vacancy Rate, Real Estate Economics 16(4)",
+   "reason": "16 metros 1981-85; no numbers in the abstract and full text not available. Superseded by the 2001 paper for this purpose."
+  },
+  {
+   "citation": "Hagen and Hansen (2010), Rental Housing and the Natural Vacancy Rate, Journal of Real Estate Research 32(4)",
+   "reason": "Seattle apartments 1989-2005; abstract gives direction (falling after the Web) but no number; full text not reached."
+  },
+  {
+   "citation": "Anari and Hunt, Natural Vacancy Rates in Major Texas Office Markets, Texas A&M Real Estate Center",
+   "reason": "Office, not housing (17-22.3%)."
+  },
+  {
+   "citation": "Miceli and Sirmans (2013), Efficiency rents: a new theory of the natural vacancy rate, Journal of Housing Economics 22(1)",
+   "reason": "Theory; used only as the secondary source for Rosen and Smith's numbers."
+  },
+  {
+   "citation": "Housing durability evidence (Glaeser and Gyourko 2005, Urban Decline and Durable Housing, JPE), cited in NBER w11097",
+   "reason": "Direction only for the decline asymmetry (housing stock falls slowly when demand falls; net losses rarely above 1% a year); not convertible to absorption lost per point of job decline."
+  },
+  {
+   "citation": "Regional multifamily starts model (Real Estate Economics 7(1), 1979)",
+   "reason": "Elasticity of starts to profitability (5-14), not to vacancy or employment."
+  }
+ ],
+ "syntheses": [
+  {
+   "group": "Natural rental vacancy rate (rental units only)",
+   "method": "range",
+   "scale": "linear",
+   "studies": [
+    "gabriel_nothaft_2001",
+    "rosen_smith_1983"
+   ],
+   "why": "Two studies with no SEs on the rates, different data (CPI sample vs older vacancy series) and decades.",
+   "glassbox": {
+    "id": "demand_healthy_vacancy",
+    "multiply": 100,
+    "multiply_why": "share to percent"
+   },
+   "action": "justified (D-106; weak evidence, n 2, different quantity)",
+   "action_note": "Glassbox's healthy vacancy is homes for rent plus homes for sale over occupied plus available homes (ACS B25004), not the rental-only rate. Owner-occupied homes are most of the stock and their for-sale vacancy runs far lower than rental vacancy. On a combined basis, with about 35% of occupied homes rented and a for-sale rate of 1-2%, the two rental rates give 0.35 x 4.2 + 0.65 x 1 = 2.1% to 0.35 x 11.45 + 0.65 x 2 = 5.3%, which brackets the Glassbox 3-5%. The newer, better-measured estimate (Gabriel and Nothaft, 4.2% rental) sits at the low end of the rental literature.",
+   "result": {
+    "n": 2,
+    "min": 4.2,
+    "q1": 6.0125,
+    "median": 7.825,
+    "q3": 9.6375,
+    "max": 11.45
+   },
+   "glassbox_range": {
+    "min": 3.0,
+    "central": 4.0,
+    "max": 5.0,
+    "how": "assumptions/scenarios.yaml:demand_healthy_vacancy uniform distribution, times 100 (share to percent)"
+   },
+   "comparison": {
+    "deviates": true,
+    "flags": [
+     "central value 4.00 outside the min-max of the estimates [4.20, 11.4]",
+     "range [3.00, 5.00] excludes the literature centre 7.82",
+     "range width 2.00 narrower than the interquartile range of the estimates width 3.62"
+    ],
+    "glassbox_central_vs_literature": "below"
+   }
+  }
+ ],
+ "gaps": "No convertible published estimate was found for demand_vacancy_response (absorption lost per point of excess vacancy), demand_job_decline_response (per point of job decline), or demand_absorption_floor; they remain judgment and stay on the sensitivity panel. demand_labour_force_decline_response is Glassbox's own census back-test (E-033), not a literature number. The 1-2% for-sale vacancy used in the combined-basis check is a stated assumption, not a tabled estimate. Not obtained: Rosen and Smith original, Gabriel and Nothaft 1988 numbers, Hagen and Hansen numbers, Glaeser and Gyourko 2005 magnitudes."
+}

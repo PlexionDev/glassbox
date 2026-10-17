@@ -1,0 +1,244 @@
+{
+ "key": "K11",
+ "title": "Baseline trend and persistence (trend_damping, mean_reversion_halfwidth)",
+ "glassbox_ids": [
+  "trend_damping",
+  "mean_reversion_halfwidth"
+ ],
+ "literature_quantity": "Damped-trend parameter phi in permit/starts forecasting; first-order persistence of annual housing permits/starts.",
+ "protocol": "validation/evidence/protocol.json",
+ "searched": "2026-10-17",
+ "searches": [
+  {
+   "index": "web / Wharton / Harvard",
+   "terms": "Glaeser Gyourko Morales Nathanson Housing dynamics: An urban approach serial correlation construction permits",
+   "date": "2026-10-17",
+   "hits_screened": 9
+  },
+  {
+   "index": "web / Gardner (Houston) / RePEc",
+   "terms": "damped trend exponential smoothing estimated phi values annual series M3 competition Gardner 2006 review",
+   "date": "2026-10-17",
+   "hits_screened": 9
+  },
+  {
+   "index": "web",
+   "terms": "damped trend forecasting housing starts or building permits estimated damping parameter phi",
+   "date": "2026-10-17",
+   "hits_screened": 10
+  },
+  {
+   "index": "web",
+   "terms": "serial correlation of annual building permits metropolitan areas persistence first-order autocorrelation panel",
+   "date": "2026-10-17",
+   "hits_screened": 10
+  }
+ ],
+ "studies": [
+  {
+   "id": "ggmn_2014_coastal",
+   "authors": "Glaeser, E.L.; Gyourko, J.; Morales, E.; Nathanson, C.G.",
+   "year": 2014,
+   "title": "Housing dynamics: An urban approach",
+   "venue": "Journal of Urban Economics 81:45-56",
+   "url": "https://faculty.wharton.upenn.edu/wp-content/uploads/2017/05/Housing-Dynamics-an-Urban-approach-.pdf",
+   "place": "US metropolitan areas, coastal region",
+   "data_years": "1990-2004",
+   "sample": "metro permits (new construction, units), metro means removed",
+   "method": "1-year serial correlation of construction in the data (model comparison table)",
+   "quantity": "First-order serial correlation of annual new construction (permits), metro level",
+   "estimate": 0.75,
+   "units": "correlation",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "No SE. The calibrated model gives 0.50.",
+   "conversion": null,
+   "location_in_source": "Table 4, 'Serial correlation of construction', 1 year, Data column (p.52)",
+   "verified": "fulltext",
+   "comparable_group": "K11 one-year persistence of permits",
+   "notes": "Series are not detrended beyond removing each metro's mean; 15-year window."
+  },
+  {
+   "id": "ggmn_2014_sunbelt",
+   "authors": "Glaeser, E.L.; Gyourko, J.; Morales, E.; Nathanson, C.G.",
+   "year": 2014,
+   "title": "Housing dynamics: An urban approach",
+   "venue": "Journal of Urban Economics 81:45-56",
+   "url": "https://faculty.wharton.upenn.edu/wp-content/uploads/2017/05/Housing-Dynamics-an-Urban-approach-.pdf",
+   "place": "US metropolitan areas, sunbelt region",
+   "data_years": "1990-2004",
+   "sample": "as above",
+   "method": "as above",
+   "quantity": "First-order serial correlation of annual new construction (permits), metro level",
+   "estimate": 0.82,
+   "units": "correlation",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "No SE. Model 0.56.",
+   "conversion": null,
+   "location_in_source": "Table 4 (p.52)",
+   "verified": "fulltext",
+   "comparable_group": "K11 one-year persistence of permits",
+   "notes": "Same paper as the coastal and interior rows (regional splits, not independent studies)."
+  },
+  {
+   "id": "ggmn_2014_interior",
+   "authors": "Glaeser, E.L.; Gyourko, J.; Morales, E.; Nathanson, C.G.",
+   "year": 2014,
+   "title": "Housing dynamics: An urban approach",
+   "venue": "Journal of Urban Economics 81:45-56",
+   "url": "https://faculty.wharton.upenn.edu/wp-content/uploads/2017/05/Housing-Dynamics-an-Urban-approach-.pdf",
+   "place": "US metropolitan areas, interior region (closest to Pennsylvania)",
+   "data_years": "1990-2004",
+   "sample": "as above",
+   "method": "as above",
+   "quantity": "First-order serial correlation of annual new construction (permits), metro level",
+   "estimate": 0.74,
+   "units": "correlation",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "No SE. Model 0.72.",
+   "conversion": null,
+   "location_in_source": "Table 4 (p.52)",
+   "verified": "fulltext",
+   "comparable_group": "K11 one-year persistence of permits",
+   "notes": "Three-year serial correlation 0.25, five-year 0.72 in the data."
+  },
+  {
+   "id": "head_lloyd_ellis_sun_2014",
+   "authors": "Head, A.; Lloyd-Ellis, H.; Sun, H.",
+   "year": 2014,
+   "title": "Search, Liquidity, and the Dynamics of House Prices and Construction",
+   "venue": "American Economic Review 104(4):1172-1210 (Chicago Fed workshop slides, August 2011, read)",
+   "url": "https://www.chicagofed.org/-/media/others/events/2011/money-banking-payments-finance/head-lloyd-ellis-sun-pdf.pdf",
+   "place": "98 US metropolitan areas",
+   "data_years": "annual 1980-2008",
+   "sample": "construction rate = growth of the housing stock from HUD permits and Census stocks",
+   "method": "first-order autocorrelation of the city-level construction rate (all shocks)",
+   "quantity": "First-order autocorrelation of the annual construction rate (permits / stock)",
+   "estimate": 0.76,
+   "units": "correlation",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "No SE. The income-driven component alone: 0.89. Year-2 autocorrelation 0.52.",
+   "conversion": null,
+   "location_in_source": "slide 8, 'Summary statistics - All shocks'",
+   "verified": "fulltext (conference slides; AER version not opened)",
+   "comparable_group": "K11 one-year persistence of permits",
+   "notes": "Construction rate is normalised by the stock, close to a log-permits series."
+  }
+ ],
+ "excluded": [
+  {
+   "citation": "Glaeser and Gyourko (2006), Housing Dynamics, NBER w12787",
+   "reason": "Earlier version of the 2014 JUE paper (duplicate)."
+  },
+  {
+   "citation": "Gardner and McKenzie (2011), Why the damped trend works, Journal of the Operational Research Society",
+   "reason": "Different quantity: shares of M3 series where the fitted damped-trend family selects each special case (damping in 84% of series), not a phi for housing permits."
+  },
+  {
+   "citation": "Damped-trend textbooks and tutorials (phi usually restricted to 0.80-0.98)",
+   "reason": "A convention for fitting, not an estimate."
+  },
+  {
+   "citation": "Gardner and McKenzie (1985), Forecasting Trends in Time Series, Management Science 31(10)",
+   "reason": "Method paper (already cited by the parameter); no housing-permit phi."
+  }
+ ],
+ "syntheses": [
+  {
+   "group": "One-year persistence of permits vs Pennsylvania rho",
+   "method": "range",
+   "scale": "linear",
+   "studies": [
+    "ggmn_2014_coastal",
+    "ggmn_2014_sunbelt",
+    "ggmn_2014_interior",
+    "head_lloyd_ellis_sun_2014"
+   ],
+   "why": "No SEs; three rows are regions of one paper.",
+   "glassbox": {
+    "reported": {
+     "min": 0.218,
+     "central": 0.418,
+     "max": 0.618,
+     "how": "rho estimated by each run from the state's county permit history (model/src/baseline.ts estimatePersistence: lag-1 autocorrelation of least-squares-detrended log permits, bias-corrected by indirect inference), drawn within +/- mean_reversion_halfwidth (0.2); values from node cli/run.ts --state 42 on 2026-10-17 data (run persistence block: rho 0.418, before bias correction 0.197, 66 counties)"
+    }
+   },
+   "action": "justified (D-106)",
+   "action_note": "Different quantity. The literature measures the serial correlation of metro permit levels (or the construction rate) with only the metro mean removed, so slow booms and busts count as persistence. Glassbox's rho is the persistence of deviations from each county's own straight-line trend in log permits, after the trend has absorbed most of the slow cycle, and it is corrected for short-panel bias; county series are also noisier than metro totals. The baseline holds each county's recent level (phi = 0), which keeps the slow part as level rather than as shock. Persistence across many years is what both capture, and the model's back-test (E-034, E-058) tests that directly. No range change; estimating rho on undetrended series would be an experiment for Paul.",
+   "result": {
+    "n": 4,
+    "min": 0.74,
+    "q1": 0.7475,
+    "median": 0.755,
+    "q3": 0.775,
+    "max": 0.82
+   },
+   "glassbox_range": {
+    "min": 0.218,
+    "central": 0.418,
+    "max": 0.618,
+    "how": "rho estimated by each run from the state's county permit history (model/src/baseline.ts estimatePersistence: lag-1 autocorrelation of least-squares-detrended log permits, bias-corrected by indirect inference), drawn within +/- mean_reversion_halfwidth (0.2); values from node cli/run.ts --state 42 on 2026-10-17 data (run persistence block: rho 0.418, before bias correction 0.197, 66 counties)"
+   },
+   "comparison": {
+    "deviates": true,
+    "flags": [
+     "central value 0.418 outside the min-max of the estimates [0.740, 0.820]",
+     "range [0.218, 0.618] excludes the literature centre 0.755"
+    ],
+    "glassbox_central_vs_literature": "below"
+   }
+  },
+  {
+   "group": "One-year persistence of permits vs New Hampshire rho",
+   "method": "range",
+   "scale": "linear",
+   "studies": [
+    "ggmn_2014_coastal",
+    "ggmn_2014_sunbelt",
+    "ggmn_2014_interior",
+    "head_lloyd_ellis_sun_2014"
+   ],
+   "why": "As above.",
+   "glassbox": {
+    "reported": {
+     "min": 0.072,
+     "central": 0.272,
+     "max": 0.472,
+     "how": "rho estimated by each run from the state's county permit history (model/src/baseline.ts estimatePersistence: lag-1 autocorrelation of least-squares-detrended log permits, bias-corrected by indirect inference), drawn within +/- mean_reversion_halfwidth (0.2); values from node cli/run.ts --state 33 on 2026-10-17 data (run persistence block: rho 0.272, before bias correction 0.073, 10 counties)"
+    }
+   },
+   "action": "justified (D-106)",
+   "action_note": "As for Pennsylvania. New Hampshire's ten counties give a noisier, lower estimate.",
+   "result": {
+    "n": 4,
+    "min": 0.74,
+    "q1": 0.7475,
+    "median": 0.755,
+    "q3": 0.775,
+    "max": 0.82
+   },
+   "glassbox_range": {
+    "min": 0.072,
+    "central": 0.272,
+    "max": 0.472,
+    "how": "rho estimated by each run from the state's county permit history (model/src/baseline.ts estimatePersistence: lag-1 autocorrelation of least-squares-detrended log permits, bias-corrected by indirect inference), drawn within +/- mean_reversion_halfwidth (0.2); values from node cli/run.ts --state 33 on 2026-10-17 data (run persistence block: rho 0.272, before bias correction 0.073, 10 counties)"
+   },
+   "comparison": {
+    "deviates": true,
+    "flags": [
+     "central value 0.272 outside the min-max of the estimates [0.740, 0.820]",
+     "range [0.072, 0.472] excludes the literature centre 0.755"
+    ],
+    "glassbox_central_vs_literature": "below"
+   }
+  }
+ ],
+ "gaps": "trend_damping (phi = 0, fixed): no published estimate of phi for housing permits or starts was found; the damped-trend literature fits phi per series in sample (usually 0.80-0.98 by convention), while Glassbox fixed phi = 0 because carrying any trend forward made out-of-sample county forecasts worse (E-034, E-058). That is a deviation from forecasting practice, justified in D-106 by the out-of-sample test; no synthesis is possible. The parameter text says rho is about 0.55-0.66 for most states; the 2026-10-17 runs give 0.42 (Pennsylvania) and 0.27 (New Hampshire), so that sentence looks out of date (noted for Paul, not changed here). Not obtained: Head, Lloyd-Ellis and Sun AER published tables; county-level permit persistence studies."
+}

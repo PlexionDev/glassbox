@@ -22,6 +22,7 @@ parameters:
       (Oregon, New Hampshire, Washington, hide-one-state) and in California's hide-one-county test, values up to
       2.5 did as well or slightly better than 1.2 without pinning β (E-051).
     evidence: derived
+    evidence_table: validation/evidence/k05_adu_home_value.json
     last_reviewed: 2026-10-16
 
   - id: adu_transfer_factor_outside_ca
@@ -179,6 +180,7 @@ parameters:
       points matches the market evidence. The 10-year Treasury itself comes from
       the Fed's H.15 data (pipeline).
     evidence: judgment
+    evidence_table: validation/evidence/k09_required_return.json
     last_reviewed: 2026-10-14
 
   - id: rate_passthrough
@@ -198,6 +200,7 @@ parameters:
       30%, more than the market evidence suggests. Applies to the economic
       conditions only; on the sensitivity panel.
     evidence: judgment
+    evidence_table: validation/evidence/k09_required_return.json
     last_reviewed: 2026-10-14
 
   - id: construction_rate_spread
@@ -584,6 +587,7 @@ parameters:
       slowly. Combined rental and for-sale availability of a few percent is a
       common rule of thumb for a balanced market; no single published standard was found.
     evidence: judgment
+    evidence_table: validation/evidence/k08_demand_absorption.json
     last_reviewed: 2026-10-15
 
   - id: demand_vacancy_response
@@ -595,6 +599,7 @@ parameters:
     citation: —
     rationale: No published estimate found; a wide range sits on the sensitivity panel.
     evidence: judgment
+    evidence_table: validation/evidence/k08_demand_absorption.json
     last_reviewed: 2026-10-15
 
   - id: demand_job_decline_response
@@ -606,6 +611,7 @@ parameters:
     citation: BLS QCEW (job growth 2019–2024)
     rationale: Shrinking job bases absorb new homes slowly; no published elasticity found for this use.
     evidence: judgment
+    evidence_table: validation/evidence/k08_demand_absorption.json
     last_reviewed: 2026-10-15
 
   - id: baseline_job_growth_elasticity
@@ -655,6 +661,7 @@ parameters:
       (retirements, out-migration). Applied to declines only, like job decline. The unemployment rate itself added
       nothing in the same test (D-066).
     evidence: derived
+    evidence_table: validation/evidence/k08_demand_absorption.json
     last_reviewed: 2026-10-16
 
   - id: demand_absorption_floor
@@ -666,6 +673,7 @@ parameters:
     citation: —
     rationale: Even weak markets absorb some new homes (replacement of obsolete stock, local moves).
     evidence: judgment
+    evidence_table: validation/evidence/k08_demand_absorption.json
     last_reviewed: 2026-10-15
 
   # ---------------------------------------------------------------- transit-oriented density (D-050)
@@ -677,9 +685,12 @@ parameters:
     source: Greenaway-McGrevy & Phillips (2023); Kestelman (2025)
     citation: >-
       Greenaway-McGrevy & Phillips, "The impact of upzoning on housing
-      construction in Auckland", Journal of Urban Economics 136 (2023):
-      ~26,903 additional dwellings 2016–2021 = 5.07% of the 2016 stock; yearly
-      effects −25, 49, 132, 174, 215, 296 per area (five-year share ≈ 3.3%).
+      construction in Auckland", Journal of Urban Economics 136 (2023), 103555:
+      ~21,808 additional dwelling permits in the five years after the 2016
+      reform = 4.11% of the 2016 citywide stock (sec. 5.4). The earlier working
+      paper reported 26,903 = 5.07% over six years; the mode, 3.3%, was set from
+      that version's yearly effects (−25, 49, 132, 174, 215, 296 per area; first
+      five years ≈ 3.3%) and lies below the published 4.11%.
       Kestelman, "Effects of Transit-Oriented Incentive Programs: Evidence
       from Los Angeles" (JCHS seminar, Nov 2025, working paper): TOC raised
       proposed but not permitted multifamily units
@@ -687,11 +698,11 @@ parameters:
       No source gives a causal per-station rate. Auckland is the strongest
       peer-reviewed upzoning effect (not transit-specific); Los Angeles's
       transit incentives showed no permitted-unit effect. The range spans
-      both: 0 (Los Angeles) to 5% (Auckland's six-year effect), centered on
-      Auckland's five-year 3.3%.
+      both: 0 (Los Angeles) to 5% (just above Auckland's published five-year
+      4.11% of citywide stock), with the mode at 3.3%.
     evidence: derived
     evidence_table: validation/evidence/k10_tod_upzoning.json
-    last_reviewed: 2026-10-15
+    last_reviewed: 2026-10-17
 
   - id: tod_anchor_pencil_share
     label: Share of mid-rise projects that pencil in the strong-market anchor (Montgomery County, MD)

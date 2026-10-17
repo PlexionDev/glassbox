@@ -395,7 +395,7 @@
     "mathur_waddell_blanco_2004"
    ],
    "why": "Two hedonic studies without usable SEs.",
-   "action": "open (no Glassbox parameter; informs K1 and W6)",
+   "action": "consistent (no Glassbox parameter; checked 2026-10-17)",
    "result": {
     "n": 2,
     "min": 1.0,
@@ -403,7 +403,8 @@
     "median": 1.33,
     "q3": 1.495,
     "max": 1.66
-   }
+   },
+   "action_note": "The fee scenario lowers what a builder pays by the full fee cut and does not pass part of it to buyers or land first. A fee raises new-home prices by at least the fee ($1.00-$1.66 per $1), so builders and buyers treat it as a full cost; a full-cost treatment of a cut is in line with that. Weak evidence (n 2)."
   },
   {
    "group": "Land price change per $1 of fee (backward incidence)",
@@ -415,7 +416,7 @@
     "burge_2014_wsif"
    ],
    "why": "Different fee types and places; Ihlanfeldt and Shaughnessy seen only through Burge (secondary).",
-   "action": "open (cited in the K1 justification)",
+   "action": "justified (D-106; weak evidence, n 3)",
    "result": {
     "n": 3,
     "min": -1.0,
@@ -423,7 +424,8 @@
     "median": -0.5,
     "q3": -0.33,
     "max": -0.16
-   }
+   },
+   "action_note": "Part of a fee falls back on land ($0.16-$1.00 per $1). Over time a fee cut may raise land prices by a similar share, so the cost cut builders keep is smaller than the fee and the fee result is on the high side on this channel. Land capitalisation is on the deferred list (not modelled); the effect is noted in D-106 and in the K1 justification, and no range changes here."
   }
  ],
  "gaps": "Lag evidence (for fee_response_ramp_years, 1-3 years): construction adjusts to price within about 1-6 quarters (Topel and Rosen 1988; Mayer and Somerville 2000, 4 quarters national and 6 metro), consistent with the range; not synthesised (open). Search budget ran out after about 20 queries (shared per-turn limit), so a follow-up could add more. Not obtained: the Ihlanfeldt-Shaughnessy home-price pass-through number (cited as about $1.6 per $1, unverified); Singell-Lillydahl and Dresch-Sheffrin numbers; Burge-Ihlanfeldt 2006 magnitudes; Skidmore-Peddle original; JUE published version of Mayer-Somerville (WP used); Green-Malpezzi-Mayo per-MSA values; Murphy 2018 elasticity; Blackley 1999 and Somerville 2001 (lag structure) not opened; JMCB published values of AAA. No study directly reports construction elasticity with respect to fee dollars, so K7a cannot be converted to %/% from verified sources. Lag evidence (K7c): Topel-Rosen (long run reached within 1 year), Mayer-Somerville (4 quarters national, 6 quarters metro), Harter-Dreiman (22%/yr price-gap closure), DiPasquale-Wheaton (2%/yr stock-gap closure, secondary), Wheaton et al. (5%/qtr), Delaney-Smith (fee price premium gone after about 6 years), Paciorek (regulatory permit lags lower elasticity)."
