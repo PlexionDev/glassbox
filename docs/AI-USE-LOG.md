@@ -298,3 +298,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-17 | Claude Code / Claude Sonnet 5.5 | W7 fixes: reviewer follow-ups (counts wording, test hardening, stale compare output removed on pin failure) | Independent code-reviewer pass (COMMENT, no blockers); make test; Rules Gate |
 | 2026-10-17 | Claude Code / Claude Opus 5.5 | Merged stageD/w7fix (replication kit fixes) | Reviewed; tests green |
 | 2026-10-17 | Claude Code / Claude Opus 5.5 | TUNING-PROGRAM: updated freeze criteria approved by Paul (levers 1–5, library and register, MM re-tune, W1/W2/W4/W6) | Paul's approval |
+| 2026-10-17 | Claude Code / Claude Opus 5.5 | docs/LITERATURE-BENCHMARKS.md added from Paul's protocol (a restricted-source example removed) | Paul's document |
