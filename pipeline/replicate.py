@@ -46,7 +46,8 @@ PUBLISHED_SHA256 = "6857003491a70dc311a7f0e44bf6bacdd7679863d9d96f8b0a714364da7e
 
 # Absolute tolerances when the input hashes differ (with identical hashes every number should match exactly).
 # Paired differences are on the scale of their metric: log error (0.003) or interval score (0.03, as for the level).
-# The +-SEs and the county/state counts shown in the report are not tolerance-checked (see docs/REPLICATION.md).
+# The +-SEs shown in the report are not tolerance-checked. The county and state counts are checked exactly: on identical
+# inputs they must match; under revised vintages a count difference is expected and is reported, not a failed replication.
 TOL = {"mean_abs_log_error": 0.005, "coverage_80": 0.01, "interval_score_80": 0.03,
        "benchmark_minus_model.mean_abs_log_error": 0.003, "benchmark_minus_model.interval_score_80": 0.03}
 BENCHMARKS = ("avg5", "last3", "last1", "drift", "trend10")
@@ -73,7 +74,7 @@ def headline(d: dict) -> dict[str, float | str]:
 def tolerance(name: str) -> float:
     if "_minus_model." in name:
         metric = name.split("_minus_model.", 1)[1]
-        return TOL[f"benchmark_minus_model.{metric}"]
+        return TOL.get(f"benchmark_minus_model.{metric}", 0.0)
     return next((t for k, t in TOL.items() if name.endswith(k)), 0.0)
 
 
@@ -119,6 +120,7 @@ def pinned_reference(raw: bytes) -> bool:
 def cmd_compare() -> int:
     raw = subprocess.check_output(["git", "show", f"HEAD:{TARGET}"], cwd=ROOT)
     if not pinned_reference(raw):
+        (OUT_DIR / "e058_compare.json").unlink(missing_ok=True)  # never leave an earlier run's output to be attached
         print(f"FAIL: {TARGET} at HEAD is not the published E-058 file (SHA-256 {hashlib.sha256(raw).hexdigest()}, "
               f"expected {PUBLISHED_SHA256}). Check out the commit named in your invitation and run `git checkout validation/`.")
         return 2

@@ -7,8 +7,6 @@ from pathlib import Path
 import hashlib
 import subprocess
 
-import pytest
-
 import pipeline.replicate as rep
 from pipeline.replicate import compare, headline, tolerance
 
@@ -47,8 +45,9 @@ def test_missing_replicated_key_fails():
     del r["all"]["forecasters"]["model"]["coverage_80"]
     rows = compare(PUBLISHED, r)
     assert not all(x["within_tolerance"] for x in rows)
-    del r["statewide"]
-    assert not any(x["within_tolerance"] for x in compare(PUBLISHED, r))
+    r2 = copy.deepcopy(PUBLISHED)
+    del r2["statewide"]
+    assert not any(x["within_tolerance"] for x in compare(PUBLISHED, r2))
 
 
 def test_interval_score_difference_has_its_own_tolerance():
@@ -64,7 +63,8 @@ def test_interval_score_difference_has_its_own_tolerance():
 
 
 def test_pinned_file_is_the_published_one():
-    assert hashlib.sha256(Path("validation/baseline_benchmarks.json").read_bytes()).hexdigest() == rep.PUBLISHED_SHA256
+    head = subprocess.check_output(["git", "show", "HEAD:validation/baseline_benchmarks.json"])
+    assert hashlib.sha256(head).hexdigest() == rep.PUBLISHED_SHA256
 
 
 def test_cmd_compare_exit_codes(tmp_path, monkeypatch, capsys):
@@ -79,6 +79,8 @@ def test_cmd_compare_exit_codes(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(rep.subprocess, "check_output",
                         lambda cmd, **kw: published if cmd[:2] == ["git", "show"] else "abc" if "rev-parse" in cmd else real(cmd, **kw))
     assert rep.cmd_compare() == 1  # a number outside tolerance
+    (tmp_path / "validation/baseline_benchmarks.json").write_bytes(published)
+    assert rep.cmd_compare() == 0  # identical files
     monkeypatch.setattr(rep, "PUBLISHED_SHA256", "0" * 64)
     assert rep.cmd_compare() == 2  # HEAD's copy is not the pinned one
     assert "not the published E-058 file" in capsys.readouterr().out

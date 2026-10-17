@@ -87,7 +87,7 @@ sensitivity-sobol:
 	node cli/sobol.ts
 
 # Outside replication of the E-058 baseline benchmark table (docs/REPLICATION.md, D-110). Downloads three Census
-# sources (~0.45 GB) and the 1990s BPS county files, reruns both back-test steps, compares with the committed file.
+# sources (~0.45 GB; ~0.47 GB in total with the 1990s files) and the 1990s BPS county files, reruns both back-test steps, compares with the committed file.
 # Overwrites validation/baseline_backtest.json and validation/baseline_benchmarks.json (`git checkout validation/` restores).
 REPL_ORIGINS := 2010,2011,2012,2013,2014,2016,2018,2019
 REPL_EARLY := outputs/replication/early_permits_1990s.parquet

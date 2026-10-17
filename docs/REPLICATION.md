@@ -26,7 +26,7 @@ git clone https://github.com/PlexionDev/permit.git glassbox && cd glassbox
 git checkout <commit named in your invitation>   # stageD/w7 or later
 make setup        # Python + Node dependencies, pinned by uv.lock and package-lock.json          ~20 s
                   # (it also installs the app's packages, which replication does not need)
-make replicate    # downloads, both back-test steps, comparison                                  ~3.5 min on the measured run
+make replicate    # downloads, both back-test steps, comparison                                  ~3.2 min on the measured run (3.5 min with setup)
 ```
 
 `make replicate` runs these steps (each can be run by hand; the exact lines are in the `Makefile`):
@@ -49,7 +49,7 @@ Step 4 warns that `baseline_backtest.json` is not committed unchanged; that is e
 ## Tolerances and where results may legitimately differ
 
 - **Same inputs → same numbers.** Model draws (1,000) and the state bootstrap (2,000 resamples) use fixed seeds, so if `compare` reports `inputs identical to the reference run: True`, every row should match exactly.
-- **Data vintages.** Vintages are pinned in `pipeline/sources.yaml`. Your run's manifest, `data/processed/provenance.json`, records the URL, size and SHA-256 of every downloaded file. If the Census Bureau revises or moves a file, checksums differ. Then expect drift within these tolerances: mean absolute log error ±0.005, coverage ±0.01, interval score ±0.03, paired differences in mean absolute log error ±0.003, paired differences in interval score ±0.03 (the same as for the level), and the same verdicts. Anything beyond that is worth reporting. The ±SEs and the county and state counts shown above are not tolerance-checked: on identical inputs the counts must match exactly, and under revised vintages they may drift.
+- **Data vintages.** Vintages are pinned in `pipeline/sources.yaml`. Your run's manifest, `data/processed/provenance.json`, records the URL, size and SHA-256 of every downloaded file. If the Census Bureau revises or moves a file, checksums differ. Then expect drift within these tolerances: mean absolute log error ±0.005, coverage ±0.01, interval score ±0.03, paired differences in mean absolute log error ±0.003, paired differences in interval score ±0.03 (the same as for the level), and the same verdicts. Anything beyond that is worth reporting. The ±SEs shown above are not tolerance-checked. The county and state counts are checked exactly: they must match on identical inputs, and under revised vintages a count difference is expected, so report it rather than treating it as a failed replication.
 - **1990s permits.** The published run read these rows from a local as-of folder (`data/asof/ca_adu_2017`, not in the repository). Step 2 downloads the same ten files and keeps the same counties (30,071 county-years, checked identical).
 - **Held-out county-years.** 114 county-years in places whose outcomes are reserved for later tests are dropped by design (`validation/sealed_county_years.json`). They are part of the published definition; do not re-add them.
 - **Environment.** A different Node or Python version could move the last printed digit. None was observed.
