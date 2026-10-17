@@ -8,7 +8,8 @@
  },
  "sealed_untouched": [
   "grand_rapids_housing_now_2018",
-  "raleigh_missing_middle_2021"
+  "raleigh_missing_middle_2021",
+  "spokane_boca_2022"
  ],
  "leave_one_case_out": [
   {
@@ -493,63 +494,5 @@
    3,
    5
   ]
- },
- "post_hoc_not_part_of_the_rule": {
-  "loco_with_L3_and_a1_fixed": {
-   "chosen_every_fold": {
-    "r": 0.5,
-    "a": 1,
-    "L": 3
-   },
-   "held_out_interval_score": {
-    "mpls_2040_2019": 993.0,
-    "portland_rip_2020": 11721.0,
-    "austin_home_2023": 4665.0
-   },
-   "mean": 5793.0,
-   "note": "the setting production could actually take (start level unchanged); still below the current model's 8,431.7"
-  },
-  "anchor_a_is_noise": "across the grid, a in {0.5, 1, 2} moves the three-case mean interval score by at most about 90 points (about 1%; 1 point at r 0.5); the all-case choice a 0.5 beats a 1 by 0.7 points",
-  "r_at_grid_edge": "every fold chose the lowest rate in the grid (0.5); the interval score keeps falling as r falls because the scored measure (BPS units in 2-4 unit buildings) shows little of the modelled increment",
-  "start_level_share_of_gain": "at r 0.5, a 1: mean 5,793 with L 3 and 4,830 with L 5, so about a quarter of the gain over the current model comes from the start level, which production does not take under the registered rule",
-  "production_what_if_uncommitted": {
-   "what": "full production runs (default draws) with mm_portland_rate_per_1000 triangular 0.25 / 0.5 / 1 (assumption file restored afterwards)",
-   "PA_missing_middle_p10_p50_p90": {
-    "now": [
-     3797,
-     6758,
-     10988
-    ],
-    "r0.5_a1": [
-     950,
-     1690,
-     2749
-    ],
-    "r0.5_a0.5": [
-     876,
-     1602,
-     2646
-    ]
-   },
-   "NH_missing_middle_p10_p50_p90": {
-    "now": [
-     476,
-     940,
-     1638
-    ],
-    "r0.5_a1": [
-     119,
-     235,
-     410
-    ],
-    "r0.5_a0.5": [
-     109,
-     222,
-     392
-    ]
-   },
-   "other_scenarios": "unchanged (fee, parking, ADU, TOD and baseline do not read these parameters)"
-  },
-  "c0_note": "Austin's current-model re-run (472 / 1,129 / 5,270; interval score 4,798) differs from its pre-registered score (502 / 1,174 / 5,319; 4,817) only through E-073's parking cost, which its overlay does not set; Minneapolis and Portland reproduce their scores exactly."
  }
 }

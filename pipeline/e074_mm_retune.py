@@ -20,8 +20,13 @@ Rule:   for each case, (r, a, L) is chosen on the OTHER two cases only (lowest m
         mean held-out interval score over the three cases is below C0's (Paul: "adopted only if it beats the current
         model leave-one-case-out"). Log error, interval score / actual and coverage are reported, not decisive.
 Output: validation/experiments/e074/result.json; run folders under outputs/e074/ (git-ignored).
-Usage:  uv run python -m pipeline.e074_mm_retune run       # every candidate run (about 150 as-of runs, parallel)
+Usage:  uv run python -m pipeline.e074_mm_retune run [--fresh]  # every candidate run (148 as-of runs, parallel)
         uv run python -m pipeline.e074_mm_retune score     # leave-one-case-out table and the rule
+        uv run python -m pipeline.e074_mm_retune posthoc   # analyses added after the result (not part of the rule):
+            leave-one-case-out with L 3 and a 1 fixed, the anchor's spread, the start level's share of the gain, and
+            the production what-if read from outputs/stageD_retune/e074_whatif_{a1,a05}/run_{42,33}.json (made by
+            node cli/run.ts --state 42|33 --sensitivity skip with mm_portland_rate_per_1000 triangular 0.25 / 0.5 / 1,
+            and for a05 also mm_share_penciling_portland uniform 0.01-0.05, assumption file restored afterwards)
 """
 
 from __future__ import annotations
@@ -44,11 +49,13 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "outputs/e074"
 RESULT = ROOT / "validation/experiments/e074/result.json"
 CASES = ["mpls_2040_2019", "portland_rip_2020", "austin_home_2023"]
-SEALED_NEVER = {"grand_rapids_housing_now_2018", "raleigh_missing_middle_2021"}
+SEALED_NEVER = {"grand_rapids_housing_now_2018", "raleigh_missing_middle_2021", "spokane_boca_2022"}  # documentation: CASES is a whitelist of three scored cases
 R_GRID = [0.5, 0.75, 1.0, 1.5, 2.0, 3.0, 4.0, 5.0]
 A_GRID = [0.5, 1.0, 2.0]
 L_GRID = [3, 5]
 PRODUCTION = {"r": 2.0, "a": 1.0, "L": 3}
+FRESH = False
+POSTHOC = ROOT / "validation/experiments/e074/posthoc.json"
 SF3_SUBST = {"id": "mm_substitution_share",
              "label": "Share of HOME's middle homes already in the city's 2-4 unit baseline (SF-3 duplexes; E-074 mapping fix)",
              "value": 0.333, "distribution": {"type": "uniform", "min": 0.0, "max": 0.667}, "units": "share",
@@ -90,7 +97,7 @@ def run_one(case_id: str, name: str, r: float | None, a: float | None, L: int, s
     refit = OUT / name / case_id
     out_dir = refit / "run"
     res_path = refit / "forecast.json"
-    if res_path.exists():
+    if res_path.exists() and not FRESH:  # cached: valid only for the code and assumptions it was run on (use --fresh)
         return json.loads(res_path.read_text())
     refit.mkdir(parents=True, exist_ok=True)
     src = ROOT / f"validation/retrocasts/{case_id}"
@@ -200,17 +207,53 @@ def cmd_score() -> None:
               "| re-tuned", t["re_tuned"]["interval_score"], t["re_tuned"]["log_error"], t["re_tuned"]["q"])
 
 
+def cmd_posthoc() -> None:
+    res = json.loads(RESULT.read_text())
+    s = res["interval_score_surface"]
+    mean = lambda k: sum(s[k].values()) / len(CASES)  # noqa: E731
+    folds = {}
+    for held in CASES:
+        train = [c for c in CASES if c != held]
+        ks = [cand_id(r, 1.0, 3) for r in R_GRID]
+        b = min(ks, key=lambda k: (sum(s[k][c] for c in train), abs(math.log(float(k.split("_")[0][1:]) / PRODUCTION["r"]))))
+        folds[held] = {"chosen": b, "held_out_interval_score": s[b][held]}
+    spread = {f"r{r:g}_L{L}": round(max(mean(cand_id(r, a, L)) for a in A_GRID) - min(mean(cand_id(r, a, L)) for a in A_GRID), 1) for r in R_GRID for L in L_GRID}
+    c0 = res["summary"]["mean_interval_score"]["current_model"]
+    l3, l5 = mean(cand_id(0.5, 1.0, 3)), mean(cand_id(0.5, 1.0, 5))
+    whatif = {}
+    for v in ("a1", "a05"):
+        for st, name in (("42", "PA"), ("33", "NH")):
+            f = ROOT / f"outputs/stageD_retune/e074_whatif_{v}/run_{st}.json"
+            if f.exists():
+                t = next(x for x in json.loads(f.read_text())["scenarios"] if x["scenario"] == "missing_middle_benchmark")["increment_vs_baseline"]["five_year_total"]
+                whatif[f"{name}_{v}"] = [round(t[k]) for k in ("p10", "p50", "p90")]
+    out = {"label": "post hoc: added after the result, not part of the registered rule",
+           "loco_with_L3_a1_fixed": {"folds": folds, "mean": round(sum(f["held_out_interval_score"] for f in folds.values()) / len(CASES), 1), "current_model_mean": c0},
+           "anchor_spread_of_three_case_mean_by_r_L": spread, "anchor_spread_max": max(spread.values()),
+           "start_level_share_of_gain_at_r0.5_a1": round((l3 - l5) / (c0 - l5), 3),
+           "production_what_if_missing_middle_p10_p50_p90": whatif,
+           "c0_note": "Austin's current-model re-run differs from its pre-registered score only through E-073's parking cost, which its overlay does not set; Minneapolis and Portland reproduce their scores exactly."}
+    POSTHOC.write_text(json.dumps(out, indent=1) + "\n")
+    print(json.dumps(out, indent=1))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
     r.add_argument("--workers", type=int, default=3)
+    r.add_argument("--fresh", action="store_true", help="ignore cached forecasts")
     sub.add_parser("score")
+    sub.add_parser("posthoc")
     a = ap.parse_args()
     if a.cmd == "run":
+        global FRESH
+        FRESH = a.fresh
         cmd_run(a.workers)
-    else:
+    elif a.cmd == "score":
         cmd_score()
+    else:
+        cmd_posthoc()
     return 0
 
 
