@@ -10,7 +10,11 @@
  * Why:    Tuning changes must never move results silently; same seed = same result is checked on every run.
  * Modes:  fixtures — PA, NH, RI on the committed offline samples (CI, empty environment);
  *         live — PA, NH plus five sample states (CA, TX, FL, OH, WA) on full data (local, `make data-live`).
- * Output: validation/golden/<mode>/run_<fips>.json (hash + summary), validation/golden/status_<mode>.json.
+ * Report-only blocks (E-081): top-level blocks that read results and feed nothing back (REPORT_ONLY, today the W6
+ *         rent_price_effects block) are left out of the run hash, so adding one cannot move run_<fips>.json; each is
+ *         hashed on its own into validation/golden/<mode>/report_<fips>.json, with the same --accept rule.
+ * Output: validation/golden/<mode>/run_<fips>.json (hash + summary), report_<fips>.json (report-only blocks),
+ *         validation/golden/status_<mode>.json.
  * Usage:  node cli/golden.ts [--mode fixtures|live] [--accept E-NNN]
  */
 
@@ -29,6 +33,8 @@ const OUT = `outputs/golden/${mode}`;
 const DATA_DIR = mode === "fixtures" ? "outputs/golden/fixture-data" : "data";
 const DIR = `validation/golden/${mode}`;
 const DROP = new Set(["run_id", "reproduce"]);
+/** Top-level report-only blocks: hashed separately (report_<fips>.json), never part of the run hash. */
+const REPORT_ONLY = ["rent_price_effects"];
 
 /** Canonical form: keys sorted, numbers to 6 significant digits, volatile keys dropped. */
 function canon(x: unknown): unknown {
@@ -41,6 +47,7 @@ function canon(x: unknown): unknown {
 }
 
 type Run = Record<string, any>;
+const withoutReportOnly = (r: Run): Run => Object.fromEntries(Object.entries(r).filter(([k]) => !REPORT_ONLY.includes(k)));
 /** Headline numbers shown when a golden test fails (where the change landed). */
 function summary(r: Run): Record<string, number | string> {
   const s: Record<string, number | string> = {
@@ -61,7 +68,7 @@ function main(): void {
       const path = `${DIR}/run_${st}.json`;
       if (!existsSync(path)) continue;
       const g = JSON.parse(readFileSync(path, "utf8"));
-      const run = JSON.parse(readFileSync(`${OUT}/run_${st}.json`, "utf8")) as Run;
+      const run = withoutReportOnly(JSON.parse(readFileSync(`${OUT}/run_${st}.json`, "utf8")) as Run);
       if (createHash("sha256").update(JSON.stringify(canon(run))).digest("hex") !== g.sha256) throw new Error(`${st}: last output does not match the golden hash`);
       writeFileSync(path, JSON.stringify({ ...g, summary: summary(run) }, null, 1) + "\n");
     }
@@ -73,30 +80,43 @@ function main(): void {
   }
   mkdirSync(DIR, { recursive: true });
   if (mode === "fixtures") execFileSync("uv", ["run", "--frozen", "python", "-m", "pipeline.run", "--fixtures", "--data-dir", DATA_DIR], { stdio: "ignore" });
-  const results: Record<string, { status: string; changed?: Record<string, [unknown, unknown]>; seconds: number }> = {};
+  const results: Record<string, { status: string; report?: string; changed?: Record<string, [unknown, unknown]>; seconds: number }> = {};
   for (const st of STATES) {
     const t0 = Date.now();
     execFileSync("node", ["cli/run.ts", "--state", st, "--draws", DRAWS, "--sensitivity-draws", SENS_DRAWS, "--out-dir", OUT, "--data-dir", `${DATA_DIR}/processed`, "--sensitivity", "compute"], { stdio: "ignore" });
-    const run = JSON.parse(readFileSync(`${OUT}/run_${st}.json`, "utf8")) as Run;
+    const full = JSON.parse(readFileSync(`${OUT}/run_${st}.json`, "utf8")) as Run;
+    const run = withoutReportOnly(full);
     const hash = createHash("sha256").update(JSON.stringify(canon(run))).digest("hex");
+    const report = Object.fromEntries(REPORT_ONLY.filter((k) => k in full).map((k) => [k, full[k]]));
+    const reportHash = createHash("sha256").update(JSON.stringify(canon(report))).digest("hex");
+    const reportPath = `${DIR}/report_${st}.json`;
+    const oldReport = existsSync(reportPath) ? (JSON.parse(readFileSync(reportPath, "utf8")) as { sha256: string }) : undefined;
+    let reportStatus = "match";
+    if (!oldReport || oldReport.sha256 !== reportHash) {
+      if (!oldReport || values.accept) {
+        writeFileSync(reportPath, JSON.stringify({ state_fips: st, mode, draws: Number(DRAWS), blocks: Object.keys(report), sha256: reportHash,
+          experiment: values.accept ?? "initial report golden" }, null, 1) + "\n");
+        reportStatus = oldReport ? `accepted (${values.accept})` : "created";
+      } else reportStatus = "CHANGED";
+    }
     const sum = summary(run);
     const path = `${DIR}/run_${st}.json`;
     const seconds = Math.round((Date.now() - t0) / 100) / 10;
     const old = existsSync(path) ? (JSON.parse(readFileSync(path, "utf8")) as { sha256: string; summary: Record<string, unknown>; experiment: string }) : undefined;
-    if (old && old.sha256 === hash) { results[st] = { status: "match", seconds }; continue; }
+    if (old && old.sha256 === hash) { results[st] = { status: reportStatus === "CHANGED" ? "REPORT CHANGED" : "match", report: reportStatus, seconds }; continue; }
     const changed = old ? Object.fromEntries(Object.keys({ ...old.summary, ...sum }).filter((k) => old.summary[k] !== sum[k]).map((k) => [k, [old.summary[k], sum[k]] as [unknown, unknown]])) : undefined;
     if (!old || values.accept) {
       writeFileSync(path, JSON.stringify({ state_fips: st, mode, draws: Number(DRAWS), sensitivity_draws: Number(SENS_DRAWS), sha256: hash,
         experiment: values.accept ?? "initial golden (pre-program baseline)", summary: sum }, null, 1) + "\n");
-      results[st] = { status: old ? `accepted (${values.accept})` : "created", ...(changed ? { changed } : {}), seconds };
+      results[st] = { status: old ? `accepted (${values.accept})` : "created", report: reportStatus, ...(changed ? { changed } : {}), seconds };
     } else {
-      results[st] = { status: "CHANGED", changed, seconds };
+      results[st] = { status: "CHANGED", report: reportStatus, changed, seconds };
     }
   }
-  const passed = Object.values(results).filter((r) => r.status !== "CHANGED").length;
+  const passed = Object.values(results).filter((r) => r.status !== "CHANGED" && r.status !== "REPORT CHANGED" && r.report !== "CHANGED").length;
   writeFileSync(`validation/golden/status_${mode}.json`, JSON.stringify({ mode, passed, total: STATES.length, states: results }, null, 1) + "\n");
   for (const [st, r] of Object.entries(results)) {
-    console.log(`${st}: ${r.status} (${r.seconds}s)`);
+    console.log(`${st}: ${r.status}; report-only blocks: ${r.report} (${r.seconds}s)`);
     if (r.changed) for (const [k, [a, b]] of Object.entries(r.changed)) console.log(`    ${k}: ${a} → ${b}`);
   }
   if (passed < STATES.length) {

@@ -97,6 +97,9 @@ import {
   type PermitRecord,
   type Range,
   type ScenarioResult,
+  runRentPrice,
+  RENT_PRICE_LABEL,
+  type ScenarioEvidence,
 } from "../model/index.ts";
 
 const { values } = parseArgs({ options: {
@@ -174,6 +177,8 @@ const MM_REFERENCE_GEOID = "41051"; // Multnomah County, OR (Portland): sibling 
 const CBR_PARAMS = "assumptions/levers/commercial_by_right.yaml"; // P1 lever 1 (E-078): read only with --commercial-by-right
 const FLORIDA_FIPS = "12"; // Live Local: the commercial-land lever's anchor (E-078)
 const LSC_PARAMS = "assumptions/levers/lot_size_caps.yaml"; // P1 lever 2 (E-079): read only with --lot-size-cap
+const RP_PARAMS = "assumptions/reporting/rent_price.yaml"; // W6 rent-and-price block (E-081): reporting only, own draws
+const FMR_CROSSCHECK = "validation/w6/hud_fmr_county.json"; // HUD FMR at county internal points (cross-check only)
 const TOD_ANCHOR_GEOID = "24031"; // Montgomery County, MD: strong-market anchor for the TOD market factor (D-053)
 const SENSITIVITY_DRAWS = values["sensitivity-draws"] ? Number(values["sensitivity-draws"]) : 1000; // tornado re-runs use fewer draws; same seed
 const OUT_DIR = values["out-dir"]!;
@@ -1113,6 +1118,68 @@ async function main(): Promise<void> {
   sliderParams.set("adu_ramp_years", new Float64Array(draws).fill(get(params, "adu_ramp_years")[0]! + 0.5));
   timed("slider: ADU after moving one assumption", () => scenarios(sliderParams, draws, baseline.countyYearDraws!).adu());
   const feesLocal = stateFips === "42" ? main.feesLocal() : undefined;
+  // W6 rent-and-price block (E-081, D-117): reads the scenario results above and feeds nothing back. Its elasticity
+  // draws use their own seeded streams (drawParameters: seed XOR hash of each id), so no other draw changes.
+  const rentPriceOut = asOf ? { status: "not run as of a past date (reporting block; rents, values and elasticities are today's)" } : await (async () => {
+    const rpFile = parseYaml(readFileSync(RP_PARAMS, "utf8")) as AssumptionFile & { scenario_evidence: Record<string, ScenarioEvidence> };
+    const rpErrors = validateAssumptions(rpFile, RP_PARAMS);
+    if (rpErrors.length) throw new Error(rpErrors.join("\n"));
+    const rpIds = ["rp_rent_elasticity_per_stock", "rp_price_elasticity_per_stock"];
+    const rpDraws = drawParameters([rpFile], rpIds, draws, seed);
+    const pr = (id: string) => rpFile.parameters.find((q) => q.id === id)!;
+    const area = (geoid: string, name: string) => {
+      const a = acs.get(geoid);
+      return { geoid, name, housingUnits: a?.housing_units ?? 0, medianGrossRent: a?.median_gross_rent_usd ?? 0, medianValue: a?.median_value_usd ?? 0 };
+    };
+    const results = [adu, middle, parking, tod, fees, ...(feesLocal ? [feesLocal] : [])];
+    const scenariosRp = runRentPrice({
+      scenarios: results.map((r) => {
+        if (!r.countyTotalDraws) throw new Error(`${r.scenario}: no county draws for the rent-and-price block`);
+        return { scenario: r.scenario, counties: r.counties, countyTotalDraws: r.countyTotalDraws, stateTotalDraws: r.stateTotalDraws };
+      }),
+      counties: new Map(contexts.map((c) => [c.geoid, area(c.geoid, c.name)])),
+      state: area(stateFips, "state"),
+      rent: { id: rpIds[0]!, distribution: pr(rpIds[0]!).distribution, draws: get(rpDraws, rpIds[0]!) },
+      price: { id: rpIds[1]!, distribution: pr(rpIds[1]!).distribution, draws: get(rpDraws, rpIds[1]!) },
+      rentValue: pr(rpIds[0]!).value, priceValue: pr(rpIds[1]!).value, zeroSpanLimit: pr("rp_zero_span_limit").value,
+      evidence: rpFile.scenario_evidence ?? {},
+    });
+    // Context only (never enters an estimate): HUD FMR two-bedroom rents and the FHFA HPI five-year change.
+    const fmr = existsSync(FMR_CROSSCHECK) ? JSON.parse(readFileSync(FMR_CROSSCHECK, "utf8")) as { fiscal_year: string; accessed: string; counties: Record<string, { fmr_area_name: string | null; fmr_2br_usd: number | null }> } : undefined;
+    const hpiRows = existsSync(`${DATA}/hpi_county_annual.parquet`) ? await read<{ geoid: string; year: number; hpi: number | null }>("hpi_county_annual", ["geoid", "year", "hpi"]) : [];
+    const hpi = new Map<string, Map<number, number>>();
+    for (const r of hpiRows) if (r.hpi != null && r.geoid?.startsWith(stateFips)) (hpi.get(r.geoid) ?? hpi.set(r.geoid, new Map()).get(r.geoid)!).set(Number(r.year), Number(r.hpi));
+    const hpiLast = Math.max(...[...hpi.values()].flatMap((m) => [...m.keys()]), -Infinity);
+    const hpiChange = (geoid: string) => { const m = hpi.get(geoid); const a = m?.get(hpiLast - 5), b = m?.get(hpiLast); return a && b ? Number((100 * (b / a - 1)).toFixed(1)) : null; };
+    const rpDist = (id: string) => { const d = pr(id).distribution as { min?: number; mode?: number; max?: number }; const r = range(get(rpDraws, id)); return { min: d.min, mode: d.mode, max: d.max, draws: { p10: Number(r.p10.toFixed(3)), p50: Number(r.p50.toFixed(3)), p90: Number(r.p90.toFixed(3)) }, source: pr(id).source.trim() }; };
+    return {
+      label: RENT_PRICE_LABEL,
+      experiment: "E-081", decision: "D-117", parameters_file: RP_PARAMS, parameters_version: rpFile.version,
+      method: "Per scenario and draw: change (%) = elasticity × 100 × five-year added homes (the scenario's increment over the baseline, net of substitution) ÷ existing homes (ACS 5-year total housing units); dollars apply that change to the ACS median gross rent (per month) and median value. County and state only: effects are diffuse, because chains of moves spread them beyond where homes are built, so no district or neighbourhood figure is given. Added homes are permits counted as if built and occupied: a long-run level change, not a path within 2027–2031. Elasticities are drawn independently of added homes, from literature ranges (K12, docs/EVIDENCE-BASE.md).",
+      not_a_measured_effect: "Glassbox measures homes permitted, not rents or prices. These figures apply published elasticities to the model's added homes; no rent or price outcome was observed or fitted.",
+      elasticities: { rent_per_1pct_stock: rpDist(rpIds[0]!), value_per_1pct_stock: rpDist(rpIds[1]!) },
+      counter_evidence: "Molloy, Nathanson and Paciorek (2020) find supply constraints move prices much more than rents; Louie, Mondragon and Wieland (2025) find price growth after income growth does not differ with supply elasticity. Both are why each range reaches 0.",
+      scenarios: scenariosRp,
+      ...(lotSize || commercial || lotCap ? { optional_scenarios: "optional lever scenarios in this run are not covered (no evidence mapping reviewed): not estimated" } : {}),
+      context: {
+        note: "Context only; neither series enters an estimate.",
+        rent_cross_check: fmr ? {
+          source: `HUD Fair Market Rents, ${fmr.fiscal_year}, two-bedroom, FMR area at each county's internal point (${FMR_CROSSCHECK}, accessed ${fmr.accessed})`,
+          reading: "FMRs are the 40th percentile of gross rents paid by recent movers; ACS median gross rent covers all renters and unit sizes, so a ratio below 1 is expected. A ratio outside 0.6–1.4 is flagged.",
+          counties: contexts.map((c) => {
+            const f = fmr.counties[c.geoid]; const rent = acs.get(c.geoid)?.median_gross_rent_usd ?? null;
+            const ratio = f?.fmr_2br_usd && rent ? Number((rent / f.fmr_2br_usd).toFixed(2)) : null;
+            return { geoid: c.geoid, name: c.name, acs_median_gross_rent_usd: rent, hud_fmr_2br_usd: f?.fmr_2br_usd ?? null, fmr_area: f?.fmr_area_name ?? null, acs_to_fmr_ratio: ratio, flagged: ratio == null ? null : ratio < 0.6 || ratio > 1.4 };
+          }),
+        } : { status: `not available: ${FMR_CROSSCHECK} covers the demo states only (uv run python -m pipeline.hud_fmr_crosscheck --states <fips>)` },
+        price_trend: hpi.size ? {
+          source: `FHFA all-transactions house price index, county, ${hpiLast - 5}–${hpiLast} change (%)`,
+          reading: "Recent price trend, for scale against the indirect effects above.",
+          counties: contexts.map((c) => ({ geoid: c.geoid, name: c.name, five_year_change_pct: hpiChange(c.geoid) })),
+        } : { status: "not available: FHFA HPI table missing" },
+      },
+    };
+  })();
   // City-level run (D-072): the place's own permit history sets its baseline (same settings, the state's persistence,
   // its county's range type); lot-based scenarios take the county's draws × the place's share of the county's
   // single-family detached homes (ACS, same vintage). Paired draws, so baseline + increment is summed draw by draw.
@@ -1621,6 +1688,7 @@ async function main(): Promise<void> {
         benchmark_saving_per_home: Math.round(feeBefore * cut),
       }] : []),
     ],
+    rent_price_effects: rentPriceOut,
     value_gap: {
       method: "Per county, new single-family home: cost floor = county 1-unit permit valuation per home × hazard multiplier ÷ the valuation's share of a builder's price excluding the lot (which already covers soft costs, construction financing, overhead and profit), + fees, + the lot from its share of the full price (× the land multiplier, fixed at 1), + interest on the lot and predevelopment during approval. Value ceiling = the ACS median value of homes built 2020 or later where the county has them; otherwise the county median value × the national new-home premium, capped by the price a typical new-home buyer (between the 60th and 80th household-income percentiles) can afford at the 10-year Treasury + mortgage spread, with local property tax and homeowners insurance. The prices affordable at that buyer's income and at the median income are reported as lenses, not used in the gap. Binding constraint: seasonal / second-home market where ≥ 15% of homes are held for seasonal use, else value gap if the median gap is positive, else demand if absorption is weak, else zoning if most single-family lots allow one home, else none dominant; infrastructure not yet assessed. Rehab lens: recoverable long-term vacant homes returned to use per year where buying and rehabbing costs less than a rehabbed home is worth (D-061).",
       constraint_counts: Object.fromEntries(["seasonal / second-home market", "value gap", "demand", "zoning", "none dominant"].map((k) => [k, valueGaps.filter((x) => x.constraint === k).length])),

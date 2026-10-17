@@ -1,0 +1,476 @@
+{
+ "source": "HUD Fair Market Rents (HUD PD&R; public ArcGIS feature service published by HUD.Official.Content)",
+ "item_url": "https://www.arcgis.com/sharing/rest/content/items/12d2516901f947b5bb4da4e780e35f07",
+ "layer_url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/Fair_Market_Rents/FeatureServer/0",
+ "license": "U.S. federal government work (public domain); HUD's item carries a no-warranty disclaimer only",
+ "accessed": "2026-10-17",
+ "data_last_edited": "2025-09-30",
+ "fiscal_year": "FY2026 (inferred: the layer has no year field; data last edited 2025-09-30)",
+ "method": "FMR area containing each county's Census 2024 Gazetteer internal point; two-bedroom FMR. New England FMR areas follow towns, so a New Hampshire county can span several areas; only the one at the point is recorded.",
+ "use": "Cross-check of the ACS median gross rent base in the W6 rent-and-price block only (E-081, D-117); never enters an estimate.",
+ "responses_sha256": "f0b212bdf64b120a88140b575b7f76920df0341cad0d56a7e507b332c1cd87bc",
+ "counties": {
+  "33001": {
+   "name": "Belknap County",
+   "fmr_area_code": "NCNTY33001N33001",
+   "fmr_area_name": "Belknap County, NH",
+   "fmr_2br_usd": 1800
+  },
+  "33003": {
+   "name": "Carroll County",
+   "fmr_area_code": "NCNTY33003N33003",
+   "fmr_area_name": "Carroll County, NH",
+   "fmr_2br_usd": 1709
+  },
+  "33005": {
+   "name": "Cheshire County",
+   "fmr_area_code": "NCNTY33005N33005",
+   "fmr_area_name": "Cheshire County, NH",
+   "fmr_2br_usd": 1926
+  },
+  "33007": {
+   "name": "Coos County",
+   "fmr_area_code": "NCNTY33007N33007",
+   "fmr_area_name": "Coos County, NH",
+   "fmr_2br_usd": 1287
+  },
+  "33009": {
+   "name": "Grafton County",
+   "fmr_area_code": "NCNTY33009N33009",
+   "fmr_area_name": "Grafton County, NH",
+   "fmr_2br_usd": 1909
+  },
+  "33011": {
+   "name": "Hillsborough County",
+   "fmr_area_code": "METRO31700MM5350",
+   "fmr_area_name": "Nashua, NH HUD Metro FMR Area",
+   "fmr_2br_usd": 2127
+  },
+  "33013": {
+   "name": "Merrimack County",
+   "fmr_area_code": "NCNTY33013N33013",
+   "fmr_area_name": "Merrimack County, NH",
+   "fmr_2br_usd": 1974
+  },
+  "33015": {
+   "name": "Rockingham County",
+   "fmr_area_code": "METRO14460MM4160",
+   "fmr_area_name": "Lawrence, MA-NH HUD Metro FMR Area",
+   "fmr_2br_usd": 2270
+  },
+  "33017": {
+   "name": "Strafford County",
+   "fmr_area_code": "METRO14460MM6450",
+   "fmr_area_name": "Portsmouth-Rochester, NH HUD Metro FMR Area",
+   "fmr_2br_usd": 2194
+  },
+  "33019": {
+   "name": "Sullivan County",
+   "fmr_area_code": "NCNTY33019N33019",
+   "fmr_area_name": "Sullivan County, NH",
+   "fmr_2br_usd": 1747
+  },
+  "42001": {
+   "name": "Adams County",
+   "fmr_area_code": "METRO23900M23900",
+   "fmr_area_name": "Gettysburg, PA MSA",
+   "fmr_2br_usd": 1374
+  },
+  "42003": {
+   "name": "Allegheny County",
+   "fmr_area_code": "METRO38300M38300",
+   "fmr_area_name": "Pittsburgh, PA HUD Metro FMR Area",
+   "fmr_2br_usd": 1299
+  },
+  "42005": {
+   "name": "Armstrong County",
+   "fmr_area_code": "METRO38300N42005",
+   "fmr_area_name": "Armstrong County, PA HUD Metro FMR Area",
+   "fmr_2br_usd": 1002
+  },
+  "42007": {
+   "name": "Beaver County",
+   "fmr_area_code": "METRO38300M38300",
+   "fmr_area_name": "Pittsburgh, PA HUD Metro FMR Area",
+   "fmr_2br_usd": 1299
+  },
+  "42009": {
+   "name": "Bedford County",
+   "fmr_area_code": "NCNTY42009N42009",
+   "fmr_area_name": "Bedford County, PA",
+   "fmr_2br_usd": 973
+  },
+  "42011": {
+   "name": "Berks County",
+   "fmr_area_code": "METRO39740M39740",
+   "fmr_area_name": "Reading, PA MSA",
+   "fmr_2br_usd": 1575
+  },
+  "42013": {
+   "name": "Blair County",
+   "fmr_area_code": "METRO11020M11020",
+   "fmr_area_name": "Altoona, PA MSA",
+   "fmr_2br_usd": 1138
+  },
+  "42015": {
+   "name": "Bradford County",
+   "fmr_area_code": "NCNTY42015N42015",
+   "fmr_area_name": "Bradford County, PA",
+   "fmr_2br_usd": 1066
+  },
+  "42017": {
+   "name": "Bucks County",
+   "fmr_area_code": "METRO37980M37980",
+   "fmr_area_name": "Philadelphia-Camden-Wilmington, PA-NJ-DE-MD MSA",
+   "fmr_2br_usd": 1810
+  },
+  "42019": {
+   "name": "Butler County",
+   "fmr_area_code": "METRO38300M38300",
+   "fmr_area_name": "Pittsburgh, PA HUD Metro FMR Area",
+   "fmr_2br_usd": 1299
+  },
+  "42021": {
+   "name": "Cambria County",
+   "fmr_area_code": "METRO27780M27780",
+   "fmr_area_name": "Johnstown, PA MSA",
+   "fmr_2br_usd": 1035
+  },
+  "42023": {
+   "name": "Cameron County",
+   "fmr_area_code": "NCNTY42023N42023",
+   "fmr_area_name": "Cameron County, PA",
+   "fmr_2br_usd": 981
+  },
+  "42025": {
+   "name": "Carbon County",
+   "fmr_area_code": "METRO10900M10900",
+   "fmr_area_name": "Allentown-Bethlehem-Easton, PA HUD Metro FMR Area",
+   "fmr_2br_usd": 1634
+  },
+  "42027": {
+   "name": "Centre County",
+   "fmr_area_code": "METRO44300M44300",
+   "fmr_area_name": "State College, PA MSA",
+   "fmr_2br_usd": 1406
+  },
+  "42029": {
+   "name": "Chester County",
+   "fmr_area_code": "METRO37980M37980",
+   "fmr_area_name": "Philadelphia-Camden-Wilmington, PA-NJ-DE-MD MSA",
+   "fmr_2br_usd": 1810
+  },
+  "42031": {
+   "name": "Clarion County",
+   "fmr_area_code": "NCNTY42031N42031",
+   "fmr_area_name": "Clarion County, PA",
+   "fmr_2br_usd": 973
+  },
+  "42033": {
+   "name": "Clearfield County",
+   "fmr_area_code": "NCNTY42033N42033",
+   "fmr_area_name": "Clearfield County, PA",
+   "fmr_2br_usd": 975
+  },
+  "42035": {
+   "name": "Clinton County",
+   "fmr_area_code": "NCNTY42035N42035",
+   "fmr_area_name": "Clinton County, PA",
+   "fmr_2br_usd": 995
+  },
+  "42037": {
+   "name": "Columbia County",
+   "fmr_area_code": "NCNTY42037N42037",
+   "fmr_area_name": "Columbia County, PA",
+   "fmr_2br_usd": 1140
+  },
+  "42039": {
+   "name": "Crawford County",
+   "fmr_area_code": "NCNTY42039N42039",
+   "fmr_area_name": "Crawford County, PA",
+   "fmr_2br_usd": 973
+  },
+  "42041": {
+   "name": "Cumberland County",
+   "fmr_area_code": "METRO25420M25420",
+   "fmr_area_name": "Harrisburg-Carlisle, PA MSA",
+   "fmr_2br_usd": 1493
+  },
+  "42043": {
+   "name": "Dauphin County",
+   "fmr_area_code": "METRO25420M25420",
+   "fmr_area_name": "Harrisburg-Carlisle, PA MSA",
+   "fmr_2br_usd": 1493
+  },
+  "42045": {
+   "name": "Delaware County",
+   "fmr_area_code": "METRO37980M37980",
+   "fmr_area_name": "Philadelphia-Camden-Wilmington, PA-NJ-DE-MD MSA",
+   "fmr_2br_usd": 1810
+  },
+  "42047": {
+   "name": "Elk County",
+   "fmr_area_code": "NCNTY42047N42047",
+   "fmr_area_name": "Elk County, PA",
+   "fmr_2br_usd": 973
+  },
+  "42049": {
+   "name": "Erie County",
+   "fmr_area_code": "METRO21500M21500",
+   "fmr_area_name": "Erie, PA MSA",
+   "fmr_2br_usd": 1212
+  },
+  "42051": {
+   "name": "Fayette County",
+   "fmr_area_code": "METRO38300M38300",
+   "fmr_area_name": "Pittsburgh, PA HUD Metro FMR Area",
+   "fmr_2br_usd": 1299
+  },
+  "42053": {
+   "name": "Forest County",
+   "fmr_area_code": "NCNTY42053N42053",
+   "fmr_area_name": "Forest County, PA",
+   "fmr_2br_usd": 973
+  },
+  "42055": {
+   "name": "Franklin County",
+   "fmr_area_code": "METRO16540M16540",
+   "fmr_area_name": "Chambersburg, PA MSA",
+   "fmr_2br_usd": 1379
+  },
+  "42057": {
+   "name": "Fulton County",
+   "fmr_area_code": "NCNTY42057N42057",
+   "fmr_area_name": "Fulton County, PA",
+   "fmr_2br_usd": 973
+  },
+  "42059": {
+   "name": "Greene County",
+   "fmr_area_code": "NCNTY42059N42059",
+   "fmr_area_name": "Greene County, PA",
+   "fmr_2br_usd": 1096
+  },
+  "42061": {
+   "name": "Huntingdon County",
+   "fmr_area_code": "NCNTY42061N42061",
+   "fmr_area_name": "Huntingdon County, PA",
+   "fmr_2br_usd": 973
+  },
+  "42063": {
+   "name": "Indiana County",
+   "fmr_area_code": "NCNTY42063N42063",
+   "fmr_area_name": "Indiana County, PA",
+   "fmr_2br_usd": 981
+  },
+  "42065": {
+   "name": "Jefferson County",
+   "fmr_area_code": "NCNTY42065N42065",
+   "fmr_area_name": "Jefferson County, PA",
+   "fmr_2br_usd": 973
+  },
+  "42067": {
+   "name": "Juniata County",
+   "fmr_area_code": "NCNTY42067N42067",
+   "fmr_area_name": "Juniata County, PA",
+   "fmr_2br_usd": 973
+  },
+  "42069": {
+   "name": "Lackawanna County",
+   "fmr_area_code": "METRO42540M42540",
+   "fmr_area_name": "Scranton--Wilkes-Barre, PA MSA",
+   "fmr_2br_usd": 1252
+  },
+  "42071": {
+   "name": "Lancaster County",
+   "fmr_area_code": "METRO29540M29540",
+   "fmr_area_name": "Lancaster, PA MSA",
+   "fmr_2br_usd": 1526
+  },
+  "42073": {
+   "name": "Lawrence County",
+   "fmr_area_code": "METRO38300N42073",
+   "fmr_area_name": "Lawrence County, PA HUD Metro FMR Area",
+   "fmr_2br_usd": 1023
+  },
+  "42075": {
+   "name": "Lebanon County",
+   "fmr_area_code": "METRO30140M30140",
+   "fmr_area_name": "Lebanon, PA MSA",
+   "fmr_2br_usd": 1411
+  },
+  "42077": {
+   "name": "Lehigh County",
+   "fmr_area_code": "METRO10900M10900",
+   "fmr_area_name": "Allentown-Bethlehem-Easton, PA HUD Metro FMR Area",
+   "fmr_2br_usd": 1634
+  },
+  "42079": {
+   "name": "Luzerne County",
+   "fmr_area_code": "METRO42540M42540",
+   "fmr_area_name": "Scranton--Wilkes-Barre, PA MSA",
+   "fmr_2br_usd": 1252
+  },
+  "42081": {
+   "name": "Lycoming County",
+   "fmr_area_code": "METRO48700M48700",
+   "fmr_area_name": "Williamsport, PA MSA",
+   "fmr_2br_usd": 1195
+  },
+  "42083": {
+   "name": "McKean County",
+   "fmr_area_code": "NCNTY42083N42083",
+   "fmr_area_name": "McKean County, PA",
+   "fmr_2br_usd": 973
+  },
+  "42085": {
+   "name": "Mercer County",
+   "fmr_area_code": "NCNTY42085N42085",
+   "fmr_area_name": "Mercer County, PA",
+   "fmr_2br_usd": 996
+  },
+  "42087": {
+   "name": "Mifflin County",
+   "fmr_area_code": "NCNTY42087N42087",
+   "fmr_area_name": "Mifflin County, PA",
+   "fmr_2br_usd": 973
+  },
+  "42089": {
+   "name": "Monroe County",
+   "fmr_area_code": "NCNTY42089N42089",
+   "fmr_area_name": "Monroe County, PA",
+   "fmr_2br_usd": 1529
+  },
+  "42091": {
+   "name": "Montgomery County",
+   "fmr_area_code": "METRO37980M37980",
+   "fmr_area_name": "Philadelphia-Camden-Wilmington, PA-NJ-DE-MD MSA",
+   "fmr_2br_usd": 1810
+  },
+  "42093": {
+   "name": "Montour County",
+   "fmr_area_code": "NCNTY42093N42093",
+   "fmr_area_name": "Montour County, PA",
+   "fmr_2br_usd": 1372
+  },
+  "42095": {
+   "name": "Northampton County",
+   "fmr_area_code": "METRO10900M10900",
+   "fmr_area_name": "Allentown-Bethlehem-Easton, PA HUD Metro FMR Area",
+   "fmr_2br_usd": 1634
+  },
+  "42097": {
+   "name": "Northumberland County",
+   "fmr_area_code": "NCNTY42097N42097",
+   "fmr_area_name": "Northumberland County, PA",
+   "fmr_2br_usd": 973
+  },
+  "42099": {
+   "name": "Perry County",
+   "fmr_area_code": "METRO25420M25420",
+   "fmr_area_name": "Harrisburg-Carlisle, PA MSA",
+   "fmr_2br_usd": 1493
+  },
+  "42101": {
+   "name": "Philadelphia County",
+   "fmr_area_code": "METRO37980M37980",
+   "fmr_area_name": "Philadelphia-Camden-Wilmington, PA-NJ-DE-MD MSA",
+   "fmr_2br_usd": 1810
+  },
+  "42103": {
+   "name": "Pike County",
+   "fmr_area_code": "NCNTY42103N42103",
+   "fmr_area_name": "Pike County, PA",
+   "fmr_2br_usd": 1496
+  },
+  "42105": {
+   "name": "Potter County",
+   "fmr_area_code": "NCNTY42105N42105",
+   "fmr_area_name": "Potter County, PA",
+   "fmr_2br_usd": 973
+  },
+  "42107": {
+   "name": "Schuylkill County",
+   "fmr_area_code": "NCNTY42107N42107",
+   "fmr_area_name": "Schuylkill County, PA",
+   "fmr_2br_usd": 1030
+  },
+  "42109": {
+   "name": "Snyder County",
+   "fmr_area_code": "NCNTY42109N42109",
+   "fmr_area_name": "Snyder County, PA",
+   "fmr_2br_usd": 1059
+  },
+  "42111": {
+   "name": "Somerset County",
+   "fmr_area_code": "NCNTY42111N42111",
+   "fmr_area_name": "Somerset County, PA",
+   "fmr_2br_usd": 973
+  },
+  "42113": {
+   "name": "Sullivan County",
+   "fmr_area_code": "NCNTY42113N42113",
+   "fmr_area_name": "Sullivan County, PA",
+   "fmr_2br_usd": 973
+  },
+  "42115": {
+   "name": "Susquehanna County",
+   "fmr_area_code": "NCNTY42115N42115",
+   "fmr_area_name": "Susquehanna County, PA",
+   "fmr_2br_usd": 1045
+  },
+  "42117": {
+   "name": "Tioga County",
+   "fmr_area_code": "NCNTY42117N42117",
+   "fmr_area_name": "Tioga County, PA",
+   "fmr_2br_usd": 1051
+  },
+  "42119": {
+   "name": "Union County",
+   "fmr_area_code": "NCNTY42119N42119",
+   "fmr_area_name": "Union County, PA",
+   "fmr_2br_usd": 1001
+  },
+  "42121": {
+   "name": "Venango County",
+   "fmr_area_code": "NCNTY42121N42121",
+   "fmr_area_name": "Venango County, PA",
+   "fmr_2br_usd": 973
+  },
+  "42123": {
+   "name": "Warren County",
+   "fmr_area_code": "NCNTY42123N42123",
+   "fmr_area_name": "Warren County, PA",
+   "fmr_2br_usd": 973
+  },
+  "42125": {
+   "name": "Washington County",
+   "fmr_area_code": "METRO38300M38300",
+   "fmr_area_name": "Pittsburgh, PA HUD Metro FMR Area",
+   "fmr_2br_usd": 1299
+  },
+  "42127": {
+   "name": "Wayne County",
+   "fmr_area_code": "NCNTY42127N42127",
+   "fmr_area_name": "Wayne County, PA",
+   "fmr_2br_usd": 1132
+  },
+  "42129": {
+   "name": "Westmoreland County",
+   "fmr_area_code": "METRO38300M38300",
+   "fmr_area_name": "Pittsburgh, PA HUD Metro FMR Area",
+   "fmr_2br_usd": 1299
+  },
+  "42131": {
+   "name": "Wyoming County",
+   "fmr_area_code": "METRO42540M42540",
+   "fmr_area_name": "Scranton--Wilkes-Barre, PA MSA",
+   "fmr_2br_usd": 1252
+  },
+  "42133": {
+   "name": "York County",
+   "fmr_area_code": "METRO49620M49620",
+   "fmr_area_name": "York-Hanover, PA MSA",
+   "fmr_2br_usd": 1335
+  }
+ }
+}
