@@ -87,6 +87,7 @@ def sha256(path: Path) -> str | None:
 
 
 def cmd_early() -> None:
+    # Sealing: the 1990s files are safe without the D-087 filter only because every seal year is later (earliest 2018).
     import polars as pl
 
     from pipeline.retrocast import early_permits

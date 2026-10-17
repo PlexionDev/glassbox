@@ -8,7 +8,7 @@
 #   make validate     cross-validation on the tuning sets: hide-one-county / hide-one-state errors, maps of misses (D-057)
 #   make final-accuracy   score the locked ~20% test set once and publish the accuracy figure (D-057)
 #   make rules-check  the Rules Gate (RULES-GATE.md §4a)
-#   make replicate    outside replication of the E-058 baseline benchmark table from public data (docs/REPLICATION.md; ~5 min)
+#   make replicate    outside replication of the E-058 baseline benchmark table from public data (docs/REPLICATION.md; about 4 min)
 #   make data-flood-national   optional: NFIP flood-insurance aggregates for all 50 states + DC (~550 API pages, ~70 min);
 #                              by default only the demo states (PA, NH) are fetched
 #   make sensitivity-sobol  Sobol indices for the parking and fee scenarios (precomputed, E-061)
