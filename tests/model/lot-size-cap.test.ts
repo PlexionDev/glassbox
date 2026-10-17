@@ -10,8 +10,8 @@ function params(over: Record<string, number | number[]> = {}): Draws {
   const base: Record<string, number | number[]> = {
     lsc_split_rate_per_1000_houston: [0.5, 3, 8, 15], // the homes rate the tests expect; the code reads the E-099 pooled inputs below
     // E-099 pooled rate reproducing those homes rates at Houston's homes per split (2.6 rounds to 3): splits = rate / 3, sigma 0.
-    lsc_pool_mu_lower: [0.5, 3, 8, 15].map((r) => Math.log(r / 3)), lsc_pool_sigma_lower: 0, lsc_pool_mu_higher: [0.5, 3, 8, 15].map((r) => Math.log(r / 3)), lsc_pool_sigma_higher: 0,
-    lsc_split_rate_z: 0, lsc_us_median_value: 330000, lsc_value_band_ratio: 1.5,
+    lsc_pool_mu_lower: [0.5, 3, 8, 15].map((r) => Math.log(r / 3)), lsc_pool_sigma_lower: 0,
+    lsc_split_rate_z: 0, lsc_us_median_value: 330000,
     lsc_share_penciling_split: [0.02, 0.08, 0.12, 0.2], lsc_houston_homes_per_split_lot: 2.6,
     lsc_homes_per_split_lot: 2.6 /* same rounding as Houston's: M2 factor 1 */, lsc_binding_share: [0.25, 0.5, 0.6, 0.75], lsc_ramp_years: [2, 3, 4, 6],
     lsc_substitution_share: 0.15, lsc_hard_cost_per_home: 240000, lsc_rent_to_median_ratio: 1.6, lsc_land_to_median_value: 1,
@@ -31,8 +31,10 @@ const county = (extra: Partial<CountyContext> = {}): CountyContext => ({
 });
 const years = [2027, 2028, 2029, 2030, 2031];
 const baseline = (n: number, perYear = 1000) => Array.from({ length: n }, () => years.map(() => fill(perYear)));
+// E-102: the lever takes a per-county prior; the tests give every county the test map's lsc_pool_mu_lower / _sigma_lower.
+const priorOf = (p: Draws, c: CountyContext[]) => new Map(c.map((x) => [x.geoid, { mu: p.get("lsc_pool_mu_lower")!, sigma: p.get("lsc_pool_sigma_lower")! }]));
 const run = (variant: LotSizeCapVariant, c: CountyContext[], p = params(), placeShare?: Map<string, number>) =>
-  runLotSizeCap({ counties: c, feesPerHome: c.map(() => fill(8000)), baselineCountyYear: baseline(c.length), variant, years, draws: D, params: p, treasury10y: 0.043, placeShare });
+  runLotSizeCap({ counties: c, feesPerHome: c.map(() => fill(8000)), baselineCountyYear: baseline(c.length), variant, years, draws: D, params: p, treasury10y: 0.043, placeShare, splitPrior: priorOf(p, c) });
 
 test("split channel closed form (KS): each county its own reference, same homes per lot as Houston ⇒ the rate passes through", () => {
   const p = params();
@@ -82,7 +84,7 @@ test("M2: more homes per split lot than Houston's raises the split factor and th
 test("new subdivisions: a smaller cap never lowers homes; a cap at or above today's new lot adds none", () => {
   const t = LOT_SIZE_CAP_VARIANTS.ks_sb418;
   const at = (cap: number) => runLotSizeCap({ counties: [county()], feesPerHome: [fill(8000)], baselineCountyYear: baseline(1), variant: "ks_sb418", terms: { ...t, split: [], subdivision: [{ capSqft: cap, coverage: "sewered" }] },
-    years, draws: D, params: params(), treasury10y: 0.043 }).subdivision.stateTotalDraws;
+    years, draws: D, params: params(), treasury10y: 0.043, splitPrior: priorOf(params(), [county()]) }).subdivision.stateTotalDraws;
   const caps = [1500, 3000, 5000, 9000, 20000];
   for (let i = 1; i < caps.length; i++) for (let d = 0; d < D; d++) assert.ok(at(caps[i - 1]!)[d]! >= at(caps[i]!)[d]! - 1e-12);
   assert.equal(Math.max(...at(20000)), 0);
@@ -90,7 +92,7 @@ test("new subdivisions: a smaller cap never lowers homes; a cap at or above toda
 
 test("the Kansas size condition only lowers the subdivision channel", () => {
   const t = LOT_SIZE_CAP_VARIANTS.ks_sb418;
-  const r = (small: boolean) => runLotSizeCap({ counties: [county()], feesPerHome: [fill(8000)], baselineCountyYear: baseline(1), variant: "ks_sb418", terms: { ...t, smallHomesOnly: small }, years, draws: D, params: params(), treasury10y: 0.043 });
+  const r = (small: boolean) => runLotSizeCap({ counties: [county()], feesPerHome: [fill(8000)], baselineCountyYear: baseline(1), variant: "ks_sb418", terms: { ...t, smallHomesOnly: small }, years, draws: D, params: params(), treasury10y: 0.043, splitPrior: priorOf(params(), [county()]) });
   for (let d = 0; d < D; d++) {
     assert.ok(r(true).subdivision.stateTotalDraws[d]! <= r(false).subdivision.stateTotalDraws[d]!);
     assert.equal(r(true).split.stateTotalDraws[d], r(false).split.stateTotalDraws[d]);
@@ -141,7 +143,7 @@ test("new-subdivision closed form: baseline 1-unit × share × coverage × (penc
   const p = params();
   const c = county();
   const t = LOT_SIZE_CAP_VARIANTS.ks_sb418;
-  const r = runLotSizeCap({ counties: [c], feesPerHome: [fill(8000)], baselineCountyYear: baseline(1), variant: "ks_sb418", terms: { ...t, split: [], smallHomesOnly: false }, years, draws: D, params: p, treasury10y: 0.043 });
+  const r = runLotSizeCap({ counties: [c], feesPerHome: [fill(8000)], baselineCountyYear: baseline(1), variant: "ks_sb418", terms: { ...t, split: [], smallHomesOnly: false }, years, draws: D, params: p, treasury10y: 0.043, splitPrior: priorOf(p, [c]) });
   for (let d = 0; d < D; d++) {
     const saving = 0.2 * 0.35 * Math.max(0, 1 - 3000 / p.get("lsc_new_lot_sqft_now")![d]!);
     const uplift = pencilAfterCostRatio(0.45, 1 / (1 - saving), p.get("yield_dispersion")![d]!) / 0.45 - 1;
@@ -153,22 +155,53 @@ test("new-subdivision closed form: baseline 1-unit × share × coverage × (penc
   }
 });
 
-test("E-099: one pooled mechanism; the value band picks the prior; z moves every county together", () => {
-  const p = params({ lsc_pool_mu_lower: Math.log(0.5), lsc_pool_sigma_lower: 1, lsc_pool_mu_higher: Math.log(2), lsc_pool_sigma_higher: 1 });
-  const lo = run("ks_sb418", [county({ medianValue: 200000 })], p), hi = run("ks_sb418", [county({ medianValue: 600000 })], p);
-  for (let d = 0; d < D; d++) assert.ok(hi.split.stateTotalDraws[d]! > lo.split.stateTotalDraws[d]!);
+test("E-102/E-103: the similarity prior reproduces the evidence file; closer places weigh more; z moves every county together", async () => {
+  const { similarityPrior } = await import("../../model/index.ts");
+  const ev = JSON.parse(readFileSync("validation/split_rate_evidence.json", "utf8"));
+  const anaheim = ev.places.find((x: { name: string }) => x.name === "Anaheim city");
+  const pr = similarityPrior(ev.places, anaheim, ev.settings, "Anaheim city");
+  assert.ok(Math.abs(pr.meanPer1000 - anaheim.prior_excluding_self.mean_per_1000) < 1e-9 * anaheim.prior_excluding_self.mean_per_1000);
+  assert.ok(Math.abs(pr.sigma - anaheim.prior_excluding_self.lognormal.sigma_ln) < 1e-9);
+  assert.ok(Math.abs(pr.mu - anaheim.prior_excluding_self.lognormal.mu_ln_per_1000) < 1e-9);
+  // two places: a target at place A's features borrows mostly from A
+  const places = [{ name: "A", y: 10, E: 10000, log_value_ratio: 0, log_density: 7, shrunk_rate_per_lot_year: 0.001 }, { name: "B", y: 100, E: 10000, log_value_ratio: 1, log_density: 8, shrunk_rate_per_lot_year: 0.01 }];
+  const st = { weights: { log_value_ratio: 0.5, log_density: 0.5 }, scales: { log_value_ratio: 0.5, log_density: 0.5 }, bandwidth: 0.5 };
+  const nearA = similarityPrior(places, { log_value_ratio: 0, log_density: 7 }, st), nearB = similarityPrior(places, { log_value_ratio: 1, log_density: 8 }, st);
+  assert.ok(nearA.medianPer1000 < Math.sqrt(10) && nearB.medianPer1000 > Math.sqrt(10));
+  // dominance: shares sum to 1 and the nearer place weighs more
+  assert.ok(Math.abs([...nearA.shares.values()].reduce((a, b) => a + b, 0) - 1) < 1e-12 && nearA.shares.get("A")! > nearA.shares.get("B")!);
   const up = run("ks_sb418", [county()], params({ lsc_split_rate_z: 1, lsc_pool_sigma_lower: 0.5 }));
   const base = run("ks_sb418", [county()], params({ lsc_split_rate_z: 0, lsc_pool_sigma_lower: 0.5 }));
   for (let d = 0; d < D; d++) assert.ok(up.split.stateTotalDraws[d]! > base.split.stateTotalDraws[d]!);
 });
 
-test("E-099: z is shared: two counties in different bands move together with z", () => {
-  const p0 = params({ lsc_split_rate_z: 0, lsc_pool_sigma_lower: 0.5, lsc_pool_sigma_higher: 0.8 });
-  const p1 = params({ lsc_split_rate_z: 1, lsc_pool_sigma_lower: 0.5, lsc_pool_sigma_higher: 0.8 });
+test("E-099/E-102: z is shared: two counties with different priors move together with z", () => {
+  const p0 = params({ lsc_split_rate_z: 0, lsc_pool_sigma_lower: 0.5 });
+  const p1 = params({ lsc_split_rate_z: 1, lsc_pool_sigma_lower: 0.5 });
   const cs = [county({ medianValue: 200000 }), county({ geoid: "48003", medianValue: 700000 })];
   const a = run("ks_sb418", cs, p0), b = run("ks_sb418", cs, p1);
   for (let d = 0; d < D; d++) for (let i = 0; i < 2; i++) {
     const ra = a.split.counties[i]!.total.p50, rb = b.split.counties[i]!.total.p50;
     assert.ok(rb > ra);
+  }
+});
+
+test("E-102: the lever's similarity weights and bandwidth equal the evidence file's (Python and TS stay in step)", async () => {
+  const { parse } = await import("yaml");
+  const y = parse(readFileSync("assumptions/levers/lot_size_caps.yaml", "utf8")) as { parameters: { id: string; value: number }[] };
+  const v = (id: string) => y.parameters.find((q) => q.id === id)!.value;
+  const ev = JSON.parse(readFileSync("validation/split_rate_evidence.json", "utf8"));
+  assert.equal(v("lsc_sim_weight_value"), ev.settings.weights.log_value_ratio);
+  assert.equal(v("lsc_sim_weight_density"), ev.settings.weights.log_density);
+  assert.equal(v("lsc_sim_bandwidth"), ev.settings.bandwidth);
+});
+
+test("E-103: TS weight shares equal the evidence file's for every place", async () => {
+  const { similarityPrior } = await import("../../model/index.ts");
+  const ev = JSON.parse(readFileSync("validation/split_rate_evidence.json", "utf8"));
+  for (const p of ev.places) {
+    const pr = similarityPrior(ev.places, p, ev.settings, p.name);
+    for (const [n, w] of Object.entries(p.prior_excluding_self.weight_shares as Record<string, number>)) assert.ok(Math.abs(pr.shares.get(n)! - w) < 1e-12, `${p.name} / ${n}`);
+    assert.ok(!pr.shares.has(p.name));
   }
 });
