@@ -2613,7 +2613,34 @@
    "expected": "Off: goldens byte-identical (fixtures 3/3 and live 7/7, no --accept). On (live data, default draws and seed, E-085 spread): ks_sb418 five-year p10, p50 and p90 at or above E-085's (PA 152 (39-503), NH 30 (8-107)); p50 roughly PA 250-600 and NH 50-120 (clause 1 reaches about a fifth of new 1-unit homes at the centre of both ranges, with a 30-day deemed clock; clause 2 keeps most of its E-085 result on the rest); every other variant (wy_hb2, az_sb1353, ga_sb447, pa_sb1346) identical to E-085 at p10/p50/p90 (each parameter has its own seeded stream, so the two new parameters move no other draw); ks_sb418's plausibility checks true; wy_hb2 >= ks_sb418 (p50) in PA and NH still holds (WY reaches about 0.78 of new 1-unit homes, KS's clause 1 at most 0.7); the range is wide because both new parameters are wide. Secondary: stage share pinned 0 gives about E-085's ks result; pinned 1 about doubles clause 1.",
    "rule": "PASS only if all hold: (1) make golden and make golden-ci both match with no --accept; (2) make test passes, including the new KS tests; (3) on live data for PA and NH ks_sb418 run as the main variant has draws >= 0 and its four plausibility checks true, and every other variant's checks stay true; (4) ks_sb418 five-year p10, p50 and p90 >= its E-085 value in PA and NH, and its p50 <= wy_hb2's p50 in PA and NH; PA ks_sb418 p50 within 0.1%-5% of the PA baseline p50; (5) wy_hb2, az_sb1353, ga_sb447 and pa_sb1346 (PA with exclusions, NH statewide) identical to E-085 at p10, p50 and p90; (6) levers.validate, statute_register --check, bills reader check and the Rules Gate pass. PASS: the encoding is kept in the ks_sb418 variant (still off by default; not a production change). FAIL: ks_sb418 reverts to New Sec. 2 alone (E-080 terms) and the failure is reported.",
    "registered": "2026-10-17",
-   "decision": "pending"
+   "decision": "keep",
+   "before": {
+    "ks_sb418": "New Sec. 2 opt-in third-party review alone (E-080 terms; E-085 spread); New Sec. 1(c)(2) deemed approval registered, not encoded (D-119)",
+    "PA_ks_sb418_5y": "152 (39-503)",
+    "NH_ks_sb418_5y": "30 (8-107)",
+    "golden_fixtures": "3/3 match",
+    "golden_live": "7/7 match",
+    "source": "validation/experiments/e085/e085_runs.json"
+   },
+   "after": {
+    "ks_sb418": "New Sec. 1(c)(2) 30-day deemed approval on (1 - by-right exclusions, uniform 0.3-0.9) x permit-stage share (uniform 0-1) of new 1-unit homes, with New Sec. 2 on the opt-in share of the rest",
+    "golden_fixtures": "3/3 match, no --accept",
+    "golden_live": "7/7 match, no --accept",
+    "make_test": "pass (486 Python, 201 TS; 1 new TS test)",
+    "rules_gate": "pass",
+    "levers_validate": "pass",
+    "statute_register_check": "pass",
+    "bills_reader_check": "pass",
+    "PA_ks_sb418_5y": "369 (93-1,184), 0.27% of baseline p50 136,542; clause 1 (deemed) 204 (28-881), clause 2 (third party) 118 (30-407) (each part p10/p50/p90, not additive); clause 1 reach 0.16 (0.03-0.44) of new 1-unit homes; months saved where it binds 1.82 (1.01-3.08), premium cut 0.123 pp",
+    "NH_ks_sb418_5y": "75 (19-250), 0.28% of baseline; clause 1 41 (6-186), clause 2 23 (6-85)",
+    "other_variants": "wy_hb2, az_sb1353, ga_sb447, pa_sb1346 identical to E-085 at p10/p50/p90 in PA and NH",
+    "plausibility_checks": "true for every variant run as the main variant in PA and NH",
+    "secondary_pinned": "stage share 0: PA 152, NH 30 (= E-085, New Sec. 2 alone); stage share 1: PA 629 (171-1,785), NH 125; excluded share 0.3: PA 539, NH 109; excluded share 0.9: PA 218, NH 44",
+    "rules": "(1)-(6) all hold: ks p10/p50/p90 >= E-085 in PA and NH; ks p50 <= wy p50 (369 vs 986; 75 vs 195); PA ks 0.27% of baseline; other variants identical",
+    "results": "validation/experiments/e084/results.json"
+   },
+   "note": "Pass on rules (1)-(6) as registered; no code change after registration. PA 369 sits inside the rough 250-600 guess and NH 75 inside 50-120 (not gating). The 80% range (PA 93-1,184) is wide by design: the two judgment parameters span 0-1 and 0.3-0.9; their ends alone move the PA p50 from 152 (stage share 0, New Sec. 2 alone) to 629 (stage share 1), and from 539 to 218 across the exclusion share. Evidence limited. Narrower readings (disclosed): a subdivision lot under its developer's stormwater permit counts as requiring one; 60/90-day plat clocks and any land-use time get no credit; ADUs and duplexes not run; a home reached by both clauses gets the deemed approval only. Not a production change (off by default).",
+   "closed": "2026-10-17"
   },
   {
    "id": "E-085",
