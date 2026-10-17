@@ -1,0 +1,98 @@
+version: reporting-rent-price-v1
+# W6 rent-and-price block (E-081, D-117). A REPORTING module, off the critical path: model/src/rentPrice.ts turns each
+# scenario's five-year added homes into an indirect, literature-based rent and price effect at county and state
+# level. Nothing here is read by the baseline, any scenario, the sensitivity panels or the value-gap lens; this
+# sub-folder is not loaded with assumptions/*.yaml, so no other output moves.
+# Every elasticity range comes from K12 of the evidence base (docs/EVIDENCE-BASE.md; validation/evidence/
+# k12_w6_rent_price.json). Draws use their own seeded streams (seed XOR hash of each id), so no other draw changes.
+parameters:
+  - id: rp_rent_elasticity_per_stock
+    label: "Change in county rents (%) per 1% more homes in the county, long run (indirect, literature-based)"
+    value: -0.1
+    distribution: { type: triangular, min: -0.43, mode: -0.1, max: 0 }
+    units: "% change in median gross rent per 1% added housing stock"
+    source: >-
+      K12 (W1 evidence base). Direct US rent estimates: Li (2022, J. Econ. Geography 22(6)) -0.10 within 500 ft in
+      New York City; Anenberg and Kung (2018, FEDS 2018-035) between -0.1 and 0 for a neighbourhood (about -0.2 with
+      more preference heterogeneity). City-wide equilibrium-model ratios: Anagol, Ferreira and Rexer (2021, NBER
+      w29440) -0.26 (prices, São Paulo, not a high-income market); Peng (2023, job-market paper) -0.43 (cost of
+      living, New York City). Counter-evidence: Molloy, Nathanson and Paciorek (2020, FEDS 2020-044) find supply
+      constraints have large price but modest-to-negligible rent effects.
+    citation: docs/EVIDENCE-BASE.md K12; validation/evidence/k12_w6_rent_price.json (li2022_nyc_rent, anenberg_kung2018_feds, anagol2021_price_per_stock, peng2023_costofliving_per_stock)
+    rationale: >-
+      Mode at the two direct US rent estimates (-0.10, which agree; the draws' median is about -0.16); minimum at the largest city-wide ratio (Peng,
+      -0.43); maximum at 0, the upper end of Anenberg and Kung's reported range, which also carries the Molloy et al.
+      counter-evidence. The range never goes above 0 (added homes never raise rents in this block). Not used: the
+      Likely bias toward too small a magnitude: Peng's -0.43 is a cost-of-living ratio, and K12 notes the rent
+      effect would be larger; the local designs (Li; Anenberg and Kung) compare with nearby places, so they leave out
+      any city-wide effect. Not used: the inverse of the household demand elasticity (Albouy, Ehrlich and Liu 2016, -0.70, i.e. -1.43% per 1%), which
+      ignores migration and overstates a county's response.
+    evidence: derived
+    last_reviewed: 2026-10-17
+
+  - id: rp_price_elasticity_per_stock
+    label: "Change in county home values (%) per 1% more homes in the county, long run (indirect, literature-based)"
+    value: -0.26
+    distribution: { type: triangular, min: -0.43, mode: -0.26, max: 0 }
+    units: "% change in median home value per 1% added housing stock"
+    source: >-
+      K12 (W1 evidence base). Li (2022) condominium prices -0.09 per 1% condominium stock (New York City, within 500
+      ft); Anagol, Ferreira and Rexer (2021) -0.26 (city-wide prices, São Paulo, model ratio); Peng (2023) -0.43
+      (city-wide cost of living, New York City, model ratio). Counter-evidence: Louie, Mondragon and Wieland (2025,
+      NBER w33576) find that price growth after income growth does not differ with measured supply elasticity.
+    citation: docs/EVIDENCE-BASE.md K12; validation/evidence/k12_w6_rent_price.json (li2022_nyc_rent notes, anagol2021_price_per_stock, peng2023_costofliving_per_stock)
+    rationale: >-
+      Mode at the middle of the three estimates (-0.26); minimum at -0.43; maximum at 0 for the Louie et al.
+      counter-evidence. Weaker than the rent range: one estimate is local and for condominiums only, one is from a
+      middle-income city, one is a cost-of-living index.
+    evidence: derived
+    last_reviewed: 2026-10-17
+
+  - id: rp_zero_span_limit
+    label: "Not estimated when an elasticity range reaches above zero by more than this share of its negative extent"
+    value: 0.25
+    distribution: { type: fixed }
+    units: share (max ÷ |min|)
+    source: Glassbox reporting rule (E-081, D-117)
+    citation: docs/DECISIONS.md D-117
+    rationale: >-
+      A range whose upper end lies above zero by more than a quarter of its lower end's size leaves the sign itself
+      in doubt, so no effect is reported ("not estimated"). Both ranges above stop at 0, so neither triggers it today;
+      the rule stays so that a future evidence update cannot report a sign the literature does not support.
+    evidence: rule
+    last_reviewed: 2026-10-17
+
+# Which scenarios the per-stock elasticities cover (rule table, read by model/src/rentPrice.ts). A scenario missing
+# from this table is "not estimated". Grades: strong / moderate / limited (docs/POLICY-LEVER-CATALOG.md scale).
+scenario_evidence:
+  adu_benchmark:
+    status: not_estimated
+    reason: >-
+      Evidence too thin: no study in K12, or found in the W1 search, estimates how accessory dwelling units change
+      market rents or prices, and many ADUs house relatives or are not offered on the open market, so elasticities
+      measured for conventional homes and apartment buildings may not carry over.
+  missing_middle_benchmark:
+    status: estimated
+    grade: limited
+    coverage: >-
+      Conventional homes (2-6 per lot) sold or rented on the open market. Only the city-wide equilibrium ratios and
+      the neighbourhood choice model treat added homes of any type; no study isolates small infill, and its local
+      (street or neighbourhood) rent effects are not estimated.
+  parking_benchmark:
+    status: estimated
+    grade: limited
+    coverage: Conventional new homes and apartment buildings made feasible by lower parking costs.
+  tod_benchmark:
+    status: estimated
+    grade: limited
+    coverage: >-
+      Mid-rise apartment buildings near rail stations, the building type closest to the large new buildings studied
+      locally in K12; those local effects are not carried over to county level, only the per-stock elasticities.
+  fee_benchmark:
+    status: estimated
+    grade: limited
+    coverage: All new homes made feasible by lower fees.
+  fee_companion_documented_fees:
+    status: estimated
+    grade: limited
+    coverage: All new homes made feasible by lower fees (the companion run on Pennsylvania's documented fee levels).
