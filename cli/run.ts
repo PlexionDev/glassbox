@@ -1243,7 +1243,9 @@ async function main(): Promise<void> {
       within_ranges: every((d) => r.effect.costCut[d]! >= 0 && r.effect.costCut[d]! <= sv[d]! + 1e-15 && r.effect.uplift[d]! >= 0),
     };
     const others = (Object.keys(SINGLE_STAIR_VARIANTS) as SingleStairVariant[]).filter((x) => x !== variant)
-      .map((x) => ({ variant: x, five_year_total: roundRange(run(SINGLE_STAIR_VARIANTS[x], sp, x).state.total) }));
+      .map((x) => { const o = run(SINGLE_STAIR_VARIANTS[x], sp, x);
+        // D-126: the headline is the cost channel; the small-lot channel is reported apart as a possible additional effect.
+        return { variant: x, five_year_total: roundRange(o.costChannel.state.total), possible_additional_small_lots: roundRange(o.smallLotChannel.state.total) }; });
     // Ordering checks against the statewide 6-story variant (same draws): local options and lower limits never exceed it.
     const mt = variant === "mt_sb213" ? r : run(SINGLE_STAIR_VARIANTS.mt_sb213, sp, "mt_sb213");
     const ordering = Object.fromEntries((Object.keys(SINGLE_STAIR_VARIANTS) as SingleStairVariant[]).filter((x) => x !== "mt_sb213")
@@ -1910,13 +1912,18 @@ async function main(): Promise<void> {
         : "a what-if run: the variant's terms are applied to this state; Wyoming, Arizona, Kansas and Georgia law is not this state's law",
       method: "E-080 (off by default; levers/permit_shot_clocks.yaml, levers/third_party_review.yaml): M4 only. Permit durations log-normal (mean ac_permit_months_now or ac_site_permit_months_now, log spread ac_permit_months_log_sd, derived in E-082); the clock (statutory days, plus a third party's review time for AZ) can only shorten the tail: months saved = time cut (by remedy) × E[(T − clock)+]; carry = interest (10-year Treasury + construction spread) on land and predevelopment spending (land_share_of_cost, vg_predevelopment_share_of_direct; ADUs: predevelopment only) for those months; required return cut = risk_premium_small_builder × ac_permit_risk_share × certainty (by remedy) × E[(T − clock)+] ÷ mean. New 1-unit homes (WY, AZ, KS, GA): share_penciling_now shifted by cost ratio × required-return ratio (σ), uplift on baseline 1-unit permits × coverage, ramped over fee_response_ramp_years, × demand absorption. KS (E-084): New Sec. 1(c)(2)'s 30-day deemed approval reaches (1 − ac_ks_by_right_excluded_share) × ac_ks_deemed_permit_stage_share of new 1-unit homes (both wide judgment); New Sec. 2's opt-in third-party review (30 + 15 days) reaches ac_ks_opt_in_share of the rest; homes = baseline 1-unit × (c1 u1 + (1 − c1) c2 u2), ramped, × absorption. ADUs (SB 1346 proposal): the ADU benchmark's county pro formas with costs and premium changed (California calibration rows unchanged); increment = with clock − without, over every ADU the clause covers on the reached lots (the benchmark's increment plus what the current law alone produces; E-083).",
       limits: "Not modeled: entitlement (zoning, subdivision) time, which none of the encoded clocks covers (vg_approval_months_sf stays the value-gap lens); for KS SB 418 (E-084), the deemed approval's 60- and 90-day plat clocks (subdivision stage), its ADUs and duplexes, and any land-use time it cuts (the share of permit-stage review it reaches and the share of homes its by-right exclusions remove are wide judgment ranges; the narrower reading of the stormwater exclusion is taken); GA SB 447's 2-business-day private-provider inspection rule and its permit-status website; WY's 10% fee cut for later requirements; denials or added conditions used to beat a clock; applicant fees for third-party review; time spent before an application is ruled complete (no completeness deadline in KS SB 418; WY's 10 business days are added); missing middle, TOD and other ADU types (no clock applied); 2-unit homes (WY covers them); for SB 1346, ADU types other than detached, which its clause also covers (bias under). The SB 1346 increment counts every ADU on the reached lots, current-law ADUs included (E-083); outside Pennsylvania it is a what-if applied statewide. The permit-risk share of the premium, the time cuts and the certainty factors are judgment." } } : {}),
-    ...(stair ? { single_stair_scenario: { ...scenarioJson(stair), variant: stair.variant, label: SINGLE_STAIR_VARIANTS[stair.variant].label,
+    ...(stair ? { single_stair_scenario: { ...scenarioJson(stair.costChannel), headline_basis: "cost channel only (D-126): the stair-and-corridor saving; the small-lot channel is reported apart under possible_additional_effect", variant: stair.variant, label: SINGLE_STAIR_VARIANTS[stair.variant].label,
       register_ids: SINGLE_STAIR_VARIANTS[stair.variant].register, parameters_file: SST_PARAMS, max_stories: SINGLE_STAIR_VARIANTS[stair.variant].maxStories,
-      coverage_rule: SINGLE_STAIR_VARIANTS[stair.variant].coverage, target: "homes in small apartment buildings (10-29 homes), new and on newly usable small lots",
+      coverage_rule: SINGLE_STAIR_VARIANTS[stair.variant].coverage, target: "homes in small apartment buildings (10-29 homes) that pencil once the second stair is dropped",
       channels_five_year: { cost: roundRange(stair.costChannel.state.total), small_lots: roundRange(stair.smallLotChannel.state.total) },
+      possible_additional_effect: { label: "possible additional effect, evidence limited", channel: "site feasibility: small lots that become usable for a 4-6 story building with one stair",
+        five_year: roundRange(stair.smallLotChannel.state.total), cost_plus_site_feasibility_five_year: roundRange(stair.state.total), evidence_grade: "limited",
+        basis: "judgment (ss_small_lot_gain, ss_midrise_share); not added to the headline (D-126)",
+        overlap: "may overlap the missing-middle and lot-size levers on the same lots; do not add it to their results",
+        by_county: contexts.map((c, i) => ({ geoid: c.geoid, five_year: roundRange(stair.smallLotChannel.counties[i]!.total) })) },
       effect: { cost_cut_share_of_total_cost: roundTo3(range(stair.effect.costCut)), pencil_uplift: roundTo3(range(stair.effect.uplift)) },
       by_county: contexts.map((c, i) => ({ geoid: c.geoid, name: c.name, density_class: c.densityClass, share_multi_unit: Number(c.shareMultiUnit.toFixed(3)), coverage: roundTo2(stair.coverage[i]!),
-        five_year: roundRange(stair.counties[i]!.total) })),
+        five_year: roundRange(stair.costChannel.counties[i]!.total) })),
       other_variants: stair.others, plausibility_checks_by_draw: stair.checks,
       checks_note: "consistency checks: true by construction of the formulas (regression guards), not evidence of plausibility",
       what_if: SINGLE_STAIR_STATE_FIPS[SINGLE_STAIR_VARIANTS[stair.variant].register[0]!.slice(0, 2)] === stateFips
@@ -2115,7 +2122,8 @@ async function main(): Promise<void> {
   }
   if (stair) {
     console.log(`Single-stair buildings (${SINGLE_STAIR_VARIANTS[stair.variant].label}; off by default, E-086):`);
-    console.log(`  about ${fmtRange(stair.state.total)} additional homes (${pct(stair.state.total)} of baseline): cost ${fmt(stair.costChannel.state.total.p50)}, small lots ${fmt(stair.smallLotChannel.state.total.p50)}; other variants: ${stair.others.map((o) => `${o.variant} ${fmt(o.five_year_total.p50)}`).join(", ")}.`);
+    console.log(`  about ${fmtRange(stair.costChannel.state.total)} additional homes (${pct(stair.costChannel.state.total)} of baseline), from the stair-and-corridor saving; other variants: ${stair.others.map((o) => `${o.variant} ${fmt(o.five_year_total.p50)}`).join(", ")}.`);
+    console.log(`  possible additional effect, evidence limited: about ${fmtRange(stair.smallLotChannel.state.total)} more on small lots a one-stair building makes usable (judgment; may overlap the missing-middle and lot-size levers on the same lots; not in the headline, D-126).`);
   }
   console.log(`Fee benchmark (fees cut from $${fmt(feeBefore)} to $${fmt(feeBefore * (1 - cut))} per home):`);
   console.log(`  about ${fmtRange(fees.state.total)} additional homes (${pct(fees.state.total)} of baseline);`);
