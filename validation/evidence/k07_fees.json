@@ -1,0 +1,430 @@
+{
+ "key": "K7",
+ "title": "Fee pass-through and fee response (fee_response_ramp_years; context for K1)",
+ "glassbox_ids": [
+  "fee_response_ramp_years"
+ ],
+ "literature_quantity": "(a) Change in new-home price, and in land price, per $1 of impact or development fee (incidence). (b) Effect of fees or regulatory delay on the quantity built. (c) How long construction takes to respond.",
+ "protocol": "validation/evidence/protocol.json",
+ "searched": "2026-10-17",
+ "searches": [
+  {
+   "index": "Google Scholar/web",
+   "terms": "Topel Rosen 1988 housing investment elasticity",
+   "date": "2026-10-17",
+   "hits_screened": 10
+  },
+  {
+   "index": "Google Scholar/web, Boston Fed WP",
+   "terms": "Mayer Somerville 2000 Residential construction urban growth model elasticity",
+   "date": "2026-10-17",
+   "hits_screened": 9
+  },
+  {
+   "index": "RePEc/IDEAS, Lincoln Institute",
+   "terms": "Ihlanfeldt Shaughnessy 2004 impact fees house prices land prices",
+   "date": "2026-10-17",
+   "hits_screened": 9
+  },
+  {
+   "index": "web",
+   "terms": "Mathur Waddell Blanco 2004 impact fees new single-family price",
+   "date": "2026-10-17",
+   "hits_screened": 9
+  },
+  {
+   "index": "web, MIT",
+   "terms": "DiPasquale Wheaton 1994 housing market dynamics supply elasticity",
+   "date": "2026-10-17",
+   "hits_screened": 10
+  },
+  {
+   "index": "RePEc/IDEAS",
+   "terms": "Malpezzi Maclennan 2001 long-run price elasticity new residential construction US UK",
+   "date": "2026-10-17",
+   "hits_screened": 9
+  },
+  {
+   "index": "RePEc/IDEAS",
+   "terms": "Green Malpezzi Mayo 2005 metropolitan-specific supply elasticity",
+   "date": "2026-10-17",
+   "hits_screened": 10
+  },
+  {
+   "index": "web, NBER",
+   "terms": "Baum-Snow Han Microgeography of Housing Supply",
+   "date": "2026-10-17",
+   "hits_screened": 10
+  },
+  {
+   "index": "Norges Bank / BoE WP",
+   "terms": "Aastveit Albuquerque Anundsen changing supply elasticities",
+   "date": "2026-10-17",
+   "hits_screened": 10
+  },
+  {
+   "index": "Fed FEDS",
+   "terms": "Paciorek supply constraints housing market dynamics",
+   "date": "2026-10-17",
+   "hits_screened": 10
+  },
+  {
+   "index": "AEA",
+   "terms": "Murphy dynamic model of housing supply AEJ Policy 2018",
+   "date": "2026-10-17",
+   "hits_screened": 9
+  },
+  {
+   "index": "FHFA WP / IDEAS",
+   "terms": "Harter-Dreiman 2004 housing supply elasticity income shocks",
+   "date": "2026-10-17",
+   "hits_screened": 9
+  },
+  {
+   "index": "web",
+   "terms": "Saiz 2010 geographic determinants housing supply elasticity",
+   "date": "2026-10-17",
+   "hits_screened": 9
+  },
+  {
+   "index": "AEA/web",
+   "terms": "Cosman Davidoff Williams 2018 marginal land supply",
+   "date": "2026-10-17",
+   "hits_screened": 10
+  },
+  {
+   "index": "web",
+   "terms": "Skidmore Peddle 1998 impact fees rate of residential development",
+   "date": "2026-10-17",
+   "hits_screened": 10
+  },
+  {
+   "index": "web/IDEAS",
+   "terms": "Burge Ihlanfeldt 2006 impact fees single-family / multifamily construction",
+   "date": "2026-10-17",
+   "hits_screened": 18
+  },
+  {
+   "index": "HUD PD&R/web",
+   "terms": "Impact Fees and Housing Affordability HUD guidebook pass-through literature",
+   "date": "2026-10-17",
+   "hits_screened": 10
+  },
+  {
+   "index": "IDEAS",
+   "terms": "Evans-Cowley Forgey Rutherford 2005 impact fees land values",
+   "date": "2026-10-17",
+   "hits_screened": 9
+  },
+  {
+   "index": "Wharton WP/IDEAS",
+   "terms": "Mayer Somerville 2000 land use regulation and new construction",
+   "date": "2026-10-17",
+   "hits_screened": 9
+  },
+  {
+   "index": "web",
+   "terms": "Jeong Feiock 2006 impact fees growth management development",
+   "date": "2026-10-17",
+   "hits_screened": 9
+  }
+ ],
+ "studies": [
+  {
+   "id": "skidmore_peddle_1998",
+   "authors": "Skidmore, M.; Peddle, M.",
+   "year": 1998,
+   "title": "Do Development Impact Fees Reduce the Rate of Residential Development?",
+   "venue": "Growth and Change 29",
+   "url": "https://realestate.wharton.upenn.edu/wp-content/uploads/2017/03/331.pdf",
+   "place": "DuPage County, IL municipalities",
+   "data_years": "c.1977-1992",
+   "sample": "city-year building permits",
+   "method": "fixed effects panel",
+   "quantity": "% change in residential permits associated with presence of impact fees",
+   "estimate": -25,
+   "units": "% change in permits",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "No SE seen.",
+   "conversion": "Cannot convert to an elasticity because the fee level relative to house cost is not available.",
+   "location_in_source": "quoted in Mayer & Somerville 2000 WP p.~8",
+   "verified": "secondary:Mayer&Somerville 2000 RSUE WP",
+   "comparable_group": "K7a fee effect on construction quantity (dummy)",
+   "notes": "Original not accessed. Data years are from memory and unverified."
+  },
+  {
+   "id": "mayer_somerville_2000_rsue_delay",
+   "authors": "Mayer, C.; Somerville, C.T.",
+   "year": 2000,
+   "title": "Land Use Regulation and New Construction",
+   "venue": "RSUE 30(6)",
+   "url": "https://realestate.wharton.upenn.edu/wp-content/uploads/2017/03/331.pdf",
+   "place": "44 US MSAs",
+   "data_years": "1985-1996",
+   "sample": "as above",
+   "method": "as above",
+   "quantity": "effect on permits of +1 SD months of subdivision-approval delay (a cost/time shifter)",
+   "estimate": -22.5,
+   "units": "% change in permits",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "Text gives a range of 20-25%. The ci fields hold that range. Reported range -25 to -20 (not a statistical CI).",
+   "conversion": "midpoint of reported 20-25% range",
+   "location_in_source": "WP text near Table 2",
+   "verified": "fulltext",
+   "comparable_group": "K1c construction response to costs/regulatory delay",
+   "notes": "A 4.5-month delay plus 2 growth-management tools gives about 45% fewer starts than a 1.5-month delay with none. An impact-fee dummy is negative but not significant (the fee amount was not used because the data were noisy)."
+  },
+  {
+   "id": "mathur_waddell_blanco_2004",
+   "authors": "Mathur, S.; Waddell, P.; Blanco, H.",
+   "year": 2004,
+   "title": "The Effect of Impact Fees on the Price of New Single-family Housing",
+   "venue": "Urban Studies 41(7):1303-1312",
+   "url": "https://ideas.repec.org/a/sae/urbstu/v41y2004i7p1303-1312.html",
+   "place": "38 cities, King County WA",
+   "data_years": "1991-2000",
+   "sample": "single-family sales",
+   "method": "hedonic regression",
+   "quantity": "change in new-home price per $1 of impact fee",
+   "estimate": 1.66,
+   "units": "$ per $1 fee",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "High-quality homes 3.58. Low-quality homes not significant.",
+   "conversion": "166% of the fee = $1.66 per $1",
+   "location_in_source": "abstract",
+   "verified": "abstract",
+   "comparable_group": "K7b pass-through to new-home price",
+   "notes": "A Nelson slide deck describes this paper as about 60 cents per $1. That conflicts with the abstract; the abstract is used."
+  },
+  {
+   "id": "delaney_smith_1989",
+   "authors": "Delaney, C.J.; Smith, M.T.",
+   "year": 1989,
+   "title": "Impact Fees and the Price of New Housing: An Empirical Study",
+   "venue": "AREUEA Journal / Real Estate Economics 17(1):41-54",
+   "url": "https://ideas.repec.org/a/bla/reesec/v17y1989i1p41-54.html",
+   "place": "Dunedin vs 3 other Pinellas County FL cities",
+   "data_years": "1971-1982",
+   "sample": "5,839 new-home sales; fee $1,150",
+   "method": "hedonic, treated vs comparison cities",
+   "quantity": "pass-through of fee to new-home price",
+   "estimate": 1.0,
+   "units": "$ per $1 fee (at least full)",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "The abstract says the 'total cost' was passed forward, without a precise multiple. The premium disappeared after about 6 years.",
+   "conversion": "full pass-through coded as 1.0",
+   "location_in_source": "abstract",
+   "verified": "abstract",
+   "comparable_group": "K7b pass-through to new-home price",
+   "notes": "Timing evidence: the effect dissipated over about 6 years."
+  },
+  {
+   "id": "skaburskis_qadeer_1992",
+   "authors": "Skaburskis, A.; Qadeer, M.",
+   "year": 1992,
+   "title": "An Empirical Estimation of the Price Effects of Development Impact Fees",
+   "venue": "Urban Studies 29(5):653-667",
+   "url": "https://ideas.repec.org/a/sae/urbstu/v29y1992i5p653-667.html",
+   "place": "3 suburban municipalities, Toronto, Canada",
+   "data_years": "1977-1986",
+   "sample": "vacant lot sales",
+   "method": "hedonic",
+   "quantity": "change in serviced-lot price per $1 of fee",
+   "estimate": 1.2,
+   "units": "$ per $1 fee",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "none in abstract",
+   "conversion": null,
+   "location_in_source": "abstract",
+   "verified": "abstract",
+   "comparable_group": "K7b pass-through to (serviced) land/lot price",
+   "notes": "Canada. The effect is weaker where growth is faster."
+  },
+  {
+   "id": "ihlanfeldt_shaughnessy_2004_land",
+   "authors": "Ihlanfeldt, K.R.; Shaughnessy, T.M.",
+   "year": 2004,
+   "title": "An empirical investigation of the effects of impact fees on housing and land markets",
+   "venue": "Regional Science and Urban Economics 34(6):639-661",
+   "url": "https://ideas.repec.org/a/eee/regeco/v34y2004i6p639-661.html",
+   "place": "Dade County, FL",
+   "data_years": "1985-2000 monthly",
+   "sample": "constant-quality land and house price indices; fee rose 0 to $5,239",
+   "method": "time-series",
+   "quantity": "change in raw land price per $1 fee",
+   "estimate": -1.0,
+   "units": "$ per $1 fee",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "'roughly the size of the fee'. New and existing home prices rose by 'considerably more than' the fee; the commonly cited value of about $1.6 was not verified.",
+   "conversion": null,
+   "location_in_source": "Burge 2012 Lincoln WP p.5; Burge 2014 AEA draft p.7",
+   "verified": "secondary:Burge 2012 Lincoln Institute WP12GB1",
+   "comparable_group": "K7b backward incidence on land",
+   "notes": "Original paywalled."
+  },
+  {
+   "id": "evans_cowley_2005",
+   "authors": "Evans-Cowley, J.; Forgey, F.; Rutherford, R.",
+   "year": 2005,
+   "title": "The Effect of Development Impact Fees on Land Values",
+   "venue": "Growth and Change 36(1):100-112",
+   "url": "https://ideas.repec.org/a/bla/growch/v36y2005i1p100-112.html",
+   "place": "43 Texas cities",
+   "data_years": "cross-section/panel (years not stated in abstract)",
+   "sample": "lot and undeveloped land values",
+   "method": "random effects",
+   "quantity": "% change in residential lot value per $1,000 fee",
+   "estimate": 1.3,
+   "units": "% per $1,000 fee",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "Undeveloped land is -0.042% per $1,000. Burge (2012, 2014) reads the paper as -$114 per $1,000 on lots. The sign conflicts with the abstract.",
+   "conversion": "Not converted to $/$ because the mean lot value was not seen.",
+   "location_in_source": "abstract",
+   "verified": "abstract",
+   "comparable_group": "K7b incidence on land",
+   "notes": "The authors conclude buyers bear most of the fee."
+  },
+  {
+   "id": "burge_2014_sif",
+   "authors": "Burge, G.S.",
+   "year": 2014,
+   "title": "The Effects of School Impact Fees on Commercial and Residential Land Values (AEA 2014 draft; published RSUE 2014 as capitalization of school, residential and commercial impact fees)",
+   "venue": "AEA 2014 conference paper",
+   "url": "https://topcat.aeaweb.org/conference/2014/retrieve.php?pdfid=30",
+   "place": "61 Florida counties",
+   "data_years": "1994-2009",
+   "sample": "county constant-quality land prices",
+   "method": "first-difference and random-trend panels",
+   "quantity": "change in residential land price per $1 of school impact fee",
+   "estimate": -0.16,
+   "units": "$ per $1 fee (quarter-acre lot)",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "Urban sample: well below $100 per $1,000 and not significant.",
+   "conversion": "-$161 per $1,000 = -0.16",
+   "location_in_source": "draft pp.19-20, Table 8",
+   "verified": "fulltext",
+   "comparable_group": "K7b incidence on land",
+   "notes": "School fees raise commercial land by $375/acre per $1,000."
+  },
+  {
+   "id": "burge_2014_wsif",
+   "authors": "Burge, G.S.",
+   "year": 2014,
+   "title": "as above",
+   "venue": "AEA 2014 draft",
+   "url": "https://topcat.aeaweb.org/conference/2014/retrieve.php?pdfid=30",
+   "place": "Florida",
+   "data_years": "1994-2009",
+   "sample": "as above",
+   "method": "as above",
+   "quantity": "change in residential land price per $1 water/sewer impact fee",
+   "estimate": -0.5,
+   "units": "$ per $1 fee (quarter-acre lot)",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "Average parcel (about 1/3 acre) is -$662 per $1,000.",
+   "conversion": "'just over $500' per $1,000 for a quarter-acre lot",
+   "location_in_source": "draft p.20, Table 8",
+   "verified": "fulltext",
+   "comparable_group": "K7b incidence on land",
+   "notes": null
+  }
+ ],
+ "excluded": [
+  {
+   "citation": "Burge & Ihlanfeldt 2006a JUE 60(2) 'Impact fees and single-family home construction'",
+   "reason": "Full text blocked (401/cert error), no magnitude verified. Direction (abstract-level): non-water/sewer fees INCREASE small-home construction in inner suburbs and medium/large homes across suburbs."
+  },
+  {
+   "citation": "Burge & Ihlanfeldt 2006b JRS 46(1) 'Effects of impact fees on multifamily housing construction'",
+   "reason": "No magnitude in the abstract and full text inaccessible. Direction: non-water/sewer fees increase multifamily in inner suburbs; water/sewer fees reduce it metro-wide."
+  },
+  {
+   "citation": "Jeong & Feiock 2006 Urban Affairs Review",
+   "reason": "Original not found; only a qualitative secondary mention."
+  },
+  {
+   "citation": "Singell & Lillydahl 1990 Land Economics 66(1)",
+   "reason": "No abstract on IDEAS and full text not accessed; number not verifiable."
+  },
+  {
+   "citation": "Dresch & Sheffrin 1997 PPIC",
+   "reason": "PPIC page returned 403; not verified."
+  },
+  {
+   "citation": "Nelson et al. 1992a/b (Loveland CO, Sarasota FL land prices)",
+   "reason": "Secondary only (Burge): no effect in Loveland, positive in Sarasota; no number."
+  },
+  {
+   "citation": "Nelson, 'Research Evidence on Impact Fees & Growth Patterns' slide deck",
+   "reason": "Presentation without method; used only as a pointer (it claims 'each $1 raises prices by $2-$20')."
+  },
+  {
+   "citation": "James Madison Institute 'Regulations make Florida's housing more expensive'",
+   "reason": "Advocacy piece without a method."
+  },
+  {
+   "citation": "Cost-of-regulation studies by a home-builder trade association (named in docs/EVIDENCE-BASE.md)",
+   "reason": "Restricted source."
+  }
+ ],
+ "syntheses": [
+  {
+   "group": "New-home price change per $1 of fee",
+   "method": "range",
+   "scale": "linear",
+   "studies": [
+    "delaney_smith_1989",
+    "mathur_waddell_blanco_2004"
+   ],
+   "why": "Two hedonic studies without usable SEs.",
+   "action": "open (no Glassbox parameter; informs K1 and W6)",
+   "result": {
+    "n": 2,
+    "min": 1.0,
+    "q1": 1.165,
+    "median": 1.33,
+    "q3": 1.495,
+    "max": 1.66
+   }
+  },
+  {
+   "group": "Land price change per $1 of fee (backward incidence)",
+   "method": "range",
+   "scale": "linear",
+   "studies": [
+    "ihlanfeldt_shaughnessy_2004_land",
+    "burge_2014_sif",
+    "burge_2014_wsif"
+   ],
+   "why": "Different fee types and places; Ihlanfeldt and Shaughnessy seen only through Burge (secondary).",
+   "action": "open (cited in the K1 justification)",
+   "result": {
+    "n": 3,
+    "min": -1.0,
+    "q1": -0.75,
+    "median": -0.5,
+    "q3": -0.33,
+    "max": -0.16
+   }
+  }
+ ],
+ "gaps": "Lag evidence (for fee_response_ramp_years, 1-3 years): construction adjusts to price within about 1-6 quarters (Topel and Rosen 1988; Mayer and Somerville 2000, 4 quarters national and 6 metro), consistent with the range; not synthesised (open). Search budget ran out after about 20 queries (shared per-turn limit), so a follow-up could add more. Not obtained: the Ihlanfeldt-Shaughnessy home-price pass-through number (cited as about $1.6 per $1, unverified); Singell-Lillydahl and Dresch-Sheffrin numbers; Burge-Ihlanfeldt 2006 magnitudes; Skidmore-Peddle original; JUE published version of Mayer-Somerville (WP used); Green-Malpezzi-Mayo per-MSA values; Murphy 2018 elasticity; Blackley 1999 and Somerville 2001 (lag structure) not opened; JMCB published values of AAA. No study directly reports construction elasticity with respect to fee dollars, so K7a cannot be converted to %/% from verified sources. Lag evidence (K7c): Topel-Rosen (long run reached within 1 year), Mayer-Somerville (4 quarters national, 6 quarters metro), Harter-Dreiman (22%/yr price-gap closure), DiPasquale-Wheaton (2%/yr stock-gap closure, secondary), Wheaton et al. (5%/qtr), Delaney-Smith (fee price premium gone after about 6 years), Paciorek (regulatory permit lags lower elasticity)."
+}

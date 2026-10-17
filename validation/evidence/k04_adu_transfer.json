@@ -1,0 +1,384 @@
+{
+ "key": "K4",
+ "title": "ADU uptake outside California (adu_transfer_factor_outside_ca)",
+ "glassbox_ids": [
+  "adu_transfer_factor_outside_ca"
+ ],
+ "literature_quantity": "ADU permits per 1,000 single-family lots (or homes) per year a few years after a by-right ADU reform, outside California, divided by California's rate. The Glassbox factor is a residual applied after the model's own adjustments for rents, costs and home values, so raw rate ratios are an upper-level check, not the same quantity.",
+ "protocol": "validation/evidence/protocol.json",
+ "searched": "2026-10-17",
+ "searches": [
+  {
+   "index": "Web (gov reports: Seattle OPCD)",
+   "terms": "Seattle ADU annual report 2023 permits issued DADU AADU OPCD",
+   "date": "2026-10-17",
+   "hits_screened": 9
+  },
+  {
+   "index": "Web (gov reports: Portland BPS)",
+   "terms": "Portland ADU permits per year single-family lots Bureau of Planning ADU report",
+   "date": "2026-10-17",
+   "hits_screened": 10
+  },
+  {
+   "index": "Web (gov reports: Portland BPS)",
+   "terms": "Portland Residential Infill Project monitoring report middle housing units permitted duplex triplex fourplex",
+   "date": "2026-10-17",
+   "hits_screened": 10
+  },
+  {
+   "index": "Web (gov: Seattle ADU FEIS)",
+   "terms": "Seattle ADU final EIS number of lots in single-family zones",
+   "date": "2026-10-17",
+   "hits_screened": 10
+  },
+  {
+   "index": "Web (City of Vancouver)",
+   "terms": "Vancouver laneway house permits per year annual number single-family lots RS zones report",
+   "date": "2026-10-17",
+   "hits_screened": 10
+  },
+  {
+   "index": "Web (Terner Center / university centres)",
+   "terms": "Terner Center ADU production California per single-family parcel 2018 2022 rate permits per 1,000 single family homes",
+   "date": "2026-10-17",
+   "hits_screened": 9
+  },
+  {
+   "index": "Web (Portland BPS)",
+   "terms": "Portland Residential Infill Project 2025 progress report Cascadia Partners middle housing units per year single-dwelling zones PDF",
+   "date": "2026-10-17",
+   "hits_screened": 10
+  },
+  {
+   "index": "data.ca.gov (HCD APR Table A2 metadata only)",
+   "terms": "housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year",
+   "date": "2026-10-17",
+   "hits_screened": 1
+  }
+ ],
+ "studies": [
+  {
+   "id": "seattle_opcd_adu_2024_nr",
+   "authors": "City of Seattle Office of Planning and Community Development",
+   "year": 2025,
+   "title": "2024 ADU Annual Report",
+   "venue": "City government report (Oct 2025)",
+   "url": "https://seattle.gov/documents/Departments/OPCD/OngoingInitiatives/EncouragingBackyardCottages/OPCD-ADUAnnualReport2024.pdf",
+   "place": "Seattle, WA (Neighborhood Residential zones)",
+   "data_years": "2024 (reform effective Aug 2019)",
+   "sample": "All ADU permits issued in 2024. 798 in NR zones out of 913 citywide",
+   "method": "Administrative permit counts (Accela)",
+   "quantity": "ADU permits (units) issued per 1,000 lots in single-family/NR zones per year, about 5 years after the 2019 by-right reform",
+   "estimate": 5.91,
+   "units": "ADU permits per 1,000 single-family-zoned lots per year",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "Census count, no sampling error. The denominator is a rounded 2018 figure ('roughly 135,000 lots'), so expect about ±5% denominator error",
+   "conversion": "798 NR-zone ADU permits (Exhibit 3/4, 2024) / 135,000 lots in single-family zones (Seattle ADU Final EIS Oct 2018, p.1-2) x 1000 = 5.91",
+   "location_in_source": "Exhibit 2 (p.6), Exhibits 3-4 (p.7). Denominator: ADU FEIS Summary p.1-2 (https://seattle.gov/Documents/Departments/Council/1_Summary_ADU_FEIS_2018.pdf)",
+   "verified": "fulltext",
+   "comparable_group": "K4_ADU_permits_per_1000_SF_lots_nonCA",
+   "notes": "Unit permits, not completions. In 2024, 330 of 780 NR ADUs were AADU+DADU pairs on one lot, and most were full-site redevelopments with a new house. Seattle allows 2 ADUs per lot."
+  },
+  {
+   "id": "seattle_opcd_adu_2022_2024_avg",
+   "authors": "City of Seattle OPCD",
+   "year": 2025,
+   "title": "2024 ADU Annual Report (Exhibit 2 time series)",
+   "venue": "City government report",
+   "url": "https://seattle.gov/documents/Departments/OPCD/OngoingInitiatives/EncouragingBackyardCottages/OPCD-ADUAnnualReport2024.pdf",
+   "place": "Seattle, WA (citywide, all zones)",
+   "data_years": "2022-2024 (pre-reform 2018: 245, 2019: 283, 2020: 476, 2021: 762)",
+   "sample": "Citywide ADU permits: 2022 924, 2023 905, 2024 913",
+   "method": "Administrative permit counts",
+   "quantity": "ADU permits per 1,000 single-family-zoned lots per year, 3-5 years post-reform, citywide numerator",
+   "estimate": 6.77,
+   "units": "ADU permits per 1,000 SF-zoned lots per year",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "About 12% of the numerator lies outside NR zones (RSL/LR), so this overstates the NR-lot rate. Denominator rounded. Pre-reform 2018 rate = 245/135,000 = 1.81",
+   "conversion": "(924+905+913)/3 = 914.0. 914.0/135,000 x 1000 = 6.77",
+   "location_in_source": "Exhibit 2, p.6",
+   "verified": "fulltext",
+   "comparable_group": "K4_ADU_permits_per_1000_SF_lots_nonCA",
+   "notes": "The 2022 report gave 988 for 2022 (437 AADU + 551 DADU), later revised to 924 in the 2024 report. The later figure is used."
+  },
+  {
+   "id": "portland_rip_year1_adu",
+   "authors": "City of Portland Bureau of Planning and Sustainability",
+   "year": 2023,
+   "title": "Residential Infill Project Year-One report (news release 'New study shows promising housing production results')",
+   "venue": "City government report",
+   "url": "https://www.portland.gov/bps/planning/rip/news/2023/7/5/new-study-shows-promising-housing-production-results-residential",
+   "place": "Portland, OR (R2.5, R5, R7 zones)",
+   "data_years": "Aug 2021 - Jul 2022 (ADUs liberalized since ~2010 SDC waiver; RIP effective Aug 2021)",
+   "sample": "646 units permitted in R2.5/R5/R7: 271 middle housing, 102 houses, the rest ADUs",
+   "method": "Administrative permit counts",
+   "quantity": "ADU permits per 1,000 single-dwelling-zoned lots per year",
+   "estimate": 2.07,
+   "units": "ADU permits per 1,000 SD lots per year",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "The ADU count is inferred (646-271-102 = 273; the page also says ADUs are 42%: 0.42 x 646 = 271). Denominator taken from the 2025 BPS report",
+   "conversion": "273 / (26K R2.5 + 74K R5 + 32K R7 = 132,000 lots; BPS 2025 progress report p.25) x 1000 = 2.07",
+   "location_in_source": "News release text. Lot counts: Middle Housing Progress Report Jan 2025, p.25 chart axis",
+   "verified": "fulltext (news release); denominator fulltext from 2025 report",
+   "comparable_group": "K4_ADU_permits_per_1000_SF_lots_nonCA",
+   "notes": "Portland's ADU reforms (SDC waiver 2010, earlier code changes) were more than 10 years old by then. Earlier peak: about 450 ADUs in SD zones in 2018 (chart, p.13, approximate). Full report: https://efiles.portlandoregon.gov/record/17159746 (not opened)."
+  },
+  {
+   "id": "marantz_elmendorf_kim_furman_adu_rate",
+   "authors": "Marantz, N.J.; Elmendorf, C.S.; Kim, Y.B.",
+   "year": 2023,
+   "title": "Evaluating California's Accessory Dwelling Unit Reforms: Preliminary Evidence and Lessons for State Governments",
+   "venue": "NYU Furman Center, 'Learning from Land Use Reforms' series (Pew-funded)",
+   "url": "https://furmancenter.org/files/Evaluating_California%E2%80%99s_Accessory_Dwelling_Unit_Reforms_508.pdf",
+   "place": "California: incorporated, urbanized cities in the Bay Area + Southern California (LA, Orange, Riverside, San Bernardino, Ventura)",
+   "data_years": "2018-2021 (post 2016-2017 state ADU reforms)",
+   "sample": "3,569,148 single-family parcels. 34,779 received ADU permits in 2018-2021 (7,500 / 8,380 / 8,245 / 10,654 by year)",
+   "method": "HCD APR ADU permits matched to parcels",
+   "quantity": "Single-family parcels receiving an ADU permit per 1,000 SF parcels per year (California reference rate)",
+   "estimate": 2.44,
+   "units": "parcels with ADU permit per 1,000 SF parcels per year",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "Counts parcels, not units, so it is a slight undercount of units. The 2021 rate is 10,654/3,569,148 x 1000 = 2.99",
+   "conversion": "34,779 / 3,569,148 / 4 years x 1000 = 2.436",
+   "location_in_source": "Table 3 (PDF p.16)",
+   "verified": "fulltext",
+   "comparable_group": "K4_ADU_permits_per_1000_SF_lots_CA_reference",
+   "notes": "Table 1 (p.10) also gives LA County incorporated ADU permits 2018-21 = 26,383 (City of LA ~70%), but no SF-parcel denominator. The sample drops parcels under 1,000 sf or over 2 acres. The regression controls use NHGIS (vacant land) and CoreLogic (HOA) data. The descriptive rate here does not depend on them."
+  },
+  {
+   "id": "seattle_opcd_adu_2024_nr_ratio",
+   "authors": "City of Seattle Office of Planning and Community Development",
+   "year": 2025,
+   "title": "2024 ADU Annual Report",
+   "venue": "City government report (Oct 2025)",
+   "url": "https://seattle.gov/documents/Departments/OPCD/OngoingInitiatives/EncouragingBackyardCottages/OPCD-ADUAnnualReport2024.pdf",
+   "place": "Seattle, WA (Neighborhood Residential zones)",
+   "data_years": "2024 (reform effective Aug 2019)",
+   "sample": "All ADU permits issued in 2024. 798 in NR zones out of 913 citywide",
+   "method": "Administrative permit counts (Accela)",
+   "quantity": "ADU permits per 1,000 single-family lots per year divided by California's mature 3.2 per 1,000 single-family detached homes (D-020; HCD APR)",
+   "estimate": 1.847,
+   "units": "ratio to California mature rate",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "Census count, no sampling error. The denominator is a rounded 2018 figure ('roughly 135,000 lots'), so expect about ±5% denominator error",
+   "conversion": "5.91 / 3.2 = 1.847 (rate: 798 NR-zone ADU permits (Exhibit 3/4, 2024) / 135,000 lots in single-family zones (Seattle ADU Final EIS Oct 2018, p.1-2) x 1000 = 5.91)",
+   "location_in_source": "Exhibit 2 (p.6), Exhibits 3-4 (p.7). Denominator: ADU FEIS Summary p.1-2 (https://seattle.gov/Documents/Departments/Council/1_Summary_ADU_FEIS_2018.pdf)",
+   "verified": "fulltext",
+   "comparable_group": "K4 ratio to California, raw (no market adjustment)",
+   "notes": "Unit permits, not completions. In 2024, 330 of 780 NR ADUs were AADU+DADU pairs on one lot, and most were full-site redevelopments with a new house. Seattle allows 2 ADUs per lot."
+  },
+  {
+   "id": "seattle_opcd_adu_2022_2024_avg_ratio",
+   "authors": "City of Seattle OPCD",
+   "year": 2025,
+   "title": "2024 ADU Annual Report (Exhibit 2 time series)",
+   "venue": "City government report",
+   "url": "https://seattle.gov/documents/Departments/OPCD/OngoingInitiatives/EncouragingBackyardCottages/OPCD-ADUAnnualReport2024.pdf",
+   "place": "Seattle, WA (citywide, all zones)",
+   "data_years": "2022-2024 (pre-reform 2018: 245, 2019: 283, 2020: 476, 2021: 762)",
+   "sample": "Citywide ADU permits: 2022 924, 2023 905, 2024 913",
+   "method": "Administrative permit counts",
+   "quantity": "ADU permits per 1,000 single-family lots per year divided by California's mature 3.2 per 1,000 single-family detached homes (D-020; HCD APR)",
+   "estimate": 2.116,
+   "units": "ratio to California mature rate",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "About 12% of the numerator lies outside NR zones (RSL/LR), so this overstates the NR-lot rate. Denominator rounded. Pre-reform 2018 rate = 245/135,000 = 1.81",
+   "conversion": "6.77 / 3.2 = 2.116 (rate: (924+905+913)/3 = 914.0. 914.0/135,000 x 1000 = 6.77)",
+   "location_in_source": "Exhibit 2, p.6",
+   "verified": "fulltext",
+   "comparable_group": "K4 ratio to California, raw (no market adjustment)",
+   "notes": "The 2022 report gave 988 for 2022 (437 AADU + 551 DADU), later revised to 924 in the 2024 report. The later figure is used."
+  },
+  {
+   "id": "portland_rip_year1_adu_ratio",
+   "authors": "City of Portland Bureau of Planning and Sustainability",
+   "year": 2023,
+   "title": "Residential Infill Project Year-One report (news release 'New study shows promising housing production results')",
+   "venue": "City government report",
+   "url": "https://www.portland.gov/bps/planning/rip/news/2023/7/5/new-study-shows-promising-housing-production-results-residential",
+   "place": "Portland, OR (R2.5, R5, R7 zones)",
+   "data_years": "Aug 2021 - Jul 2022 (ADUs liberalized since ~2010 SDC waiver; RIP effective Aug 2021)",
+   "sample": "646 units permitted in R2.5/R5/R7: 271 middle housing, 102 houses, the rest ADUs",
+   "method": "Administrative permit counts",
+   "quantity": "ADU permits per 1,000 single-family lots per year divided by California's mature 3.2 per 1,000 single-family detached homes (D-020; HCD APR)",
+   "estimate": 0.647,
+   "units": "ratio to California mature rate",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "The ADU count is inferred (646-271-102 = 273; the page also says ADUs are 42%: 0.42 x 646 = 271). Denominator taken from the 2025 BPS report",
+   "conversion": "2.07 / 3.2 = 0.647 (rate: 273 / (26K R2.5 + 74K R5 + 32K R7 = 132,000 lots; BPS 2025 progress report p.25) x 1000 = 2.07)",
+   "location_in_source": "News release text. Lot counts: Middle Housing Progress Report Jan 2025, p.25 chart axis",
+   "verified": "fulltext (news release); denominator fulltext from 2025 report",
+   "comparable_group": "K4 ratio to California, raw (no market adjustment)",
+   "notes": "Portland's ADU reforms (SDC waiver 2010, earlier code changes) were more than 10 years old by then. Earlier peak: about 450 ADUs in SD zones in 2018 (chart, p.13, approximate). Full report: https://efiles.portlandoregon.gov/record/17159746 (not opened)."
+  },
+  {
+   "id": "seattle_opcd_adu_2024_nr_ratio_furman",
+   "authors": "City of Seattle Office of Planning and Community Development",
+   "year": 2025,
+   "title": "2024 ADU Annual Report",
+   "venue": "City government report (Oct 2025)",
+   "url": "https://seattle.gov/documents/Departments/OPCD/OngoingInitiatives/EncouragingBackyardCottages/OPCD-ADUAnnualReport2024.pdf",
+   "place": "Seattle, WA (Neighborhood Residential zones)",
+   "data_years": "2024 (reform effective Aug 2019)",
+   "sample": "All ADU permits issued in 2024. 798 in NR zones out of 913 citywide",
+   "method": "Administrative permit counts (Accela)",
+   "quantity": "ADU permits (units) issued per 1,000 lots in single-family/NR zones per year, about 5 years after the 2019 by-right reform",
+   "estimate": 2.422,
+   "units": "ratio to Furman California rate",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "Census count, no sampling error. The denominator is a rounded 2018 figure ('roughly 135,000 lots'), so expect about ±5% denominator error",
+   "conversion": "5.91 / 2.44 (Marantz, Elmendorf and Kim 2023, 2018-2021 Bay Area and Southern California parcels)",
+   "location_in_source": "Exhibit 2 (p.6), Exhibits 3-4 (p.7). Denominator: ADU FEIS Summary p.1-2 (https://seattle.gov/Documents/Departments/Council/1_Summary_ADU_FEIS_2018.pdf)",
+   "verified": "fulltext",
+   "comparable_group": "K4 ratio to California (Furman 2018-21 sample), raw",
+   "notes": "Unit permits, not completions. In 2024, 330 of 780 NR ADUs were AADU+DADU pairs on one lot, and most were full-site redevelopments with a new house. Seattle allows 2 ADUs per lot."
+  },
+  {
+   "id": "seattle_opcd_adu_2022_2024_avg_ratio_furman",
+   "authors": "City of Seattle OPCD",
+   "year": 2025,
+   "title": "2024 ADU Annual Report (Exhibit 2 time series)",
+   "venue": "City government report",
+   "url": "https://seattle.gov/documents/Departments/OPCD/OngoingInitiatives/EncouragingBackyardCottages/OPCD-ADUAnnualReport2024.pdf",
+   "place": "Seattle, WA (citywide, all zones)",
+   "data_years": "2022-2024 (pre-reform 2018: 245, 2019: 283, 2020: 476, 2021: 762)",
+   "sample": "Citywide ADU permits: 2022 924, 2023 905, 2024 913",
+   "method": "Administrative permit counts",
+   "quantity": "ADU permits per 1,000 single-family-zoned lots per year, 3-5 years post-reform, citywide numerator",
+   "estimate": 2.775,
+   "units": "ratio to Furman California rate",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "About 12% of the numerator lies outside NR zones (RSL/LR), so this overstates the NR-lot rate. Denominator rounded. Pre-reform 2018 rate = 245/135,000 = 1.81",
+   "conversion": "6.77 / 2.44 (Marantz, Elmendorf and Kim 2023, 2018-2021 Bay Area and Southern California parcels)",
+   "location_in_source": "Exhibit 2, p.6",
+   "verified": "fulltext",
+   "comparable_group": "K4 ratio to California (Furman 2018-21 sample), raw",
+   "notes": "The 2022 report gave 988 for 2022 (437 AADU + 551 DADU), later revised to 924 in the 2024 report. The later figure is used."
+  },
+  {
+   "id": "portland_rip_year1_adu_ratio_furman",
+   "authors": "City of Portland Bureau of Planning and Sustainability",
+   "year": 2023,
+   "title": "Residential Infill Project Year-One report (news release 'New study shows promising housing production results')",
+   "venue": "City government report",
+   "url": "https://www.portland.gov/bps/planning/rip/news/2023/7/5/new-study-shows-promising-housing-production-results-residential",
+   "place": "Portland, OR (R2.5, R5, R7 zones)",
+   "data_years": "Aug 2021 - Jul 2022 (ADUs liberalized since ~2010 SDC waiver; RIP effective Aug 2021)",
+   "sample": "646 units permitted in R2.5/R5/R7: 271 middle housing, 102 houses, the rest ADUs",
+   "method": "Administrative permit counts",
+   "quantity": "ADU permits per 1,000 single-dwelling-zoned lots per year",
+   "estimate": 0.848,
+   "units": "ratio to Furman California rate",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "The ADU count is inferred (646-271-102 = 273; the page also says ADUs are 42%: 0.42 x 646 = 271). Denominator taken from the 2025 BPS report",
+   "conversion": "2.07 / 2.44 (Marantz, Elmendorf and Kim 2023, 2018-2021 Bay Area and Southern California parcels)",
+   "location_in_source": "News release text. Lot counts: Middle Housing Progress Report Jan 2025, p.25 chart axis",
+   "verified": "fulltext (news release); denominator fulltext from 2025 report",
+   "comparable_group": "K4 ratio to California (Furman 2018-21 sample), raw",
+   "notes": "Portland's ADU reforms (SDC waiver 2010, earlier code changes) were more than 10 years old by then. Earlier peak: about 450 ADUs in SD zones in 2018 (chart, p.13, approximate). Full report: https://efiles.portlandoregon.gov/record/17159746 (not opened)."
+  }
+ ],
+ "excluded": [
+  {
+   "citation": "California YIMBY (2024), ADU report (cayimby.org CAY-ADU_Report-2024-v4.pdf)",
+   "reason": "Advocacy piece without a method section. Gives LA counts but no denominator."
+  },
+  {
+   "citation": "accessorydwellings.org blog (Portland ADU permits 2016-2018 avg 621/yr; 2020 ~250-300/yr)",
+   "reason": "Blog/secondary, not an official report. Superseded by BPS reports."
+  },
+  {
+   "citation": "Brandon Donnelly blog on Vancouver laneway permits (2009-2015)",
+   "reason": "Blog/secondary. No lot denominator."
+  },
+  {
+   "citation": "Terner Center 'Reaching California's ADU Potential' (2020): CA ADU permits 5,911 (2018) -> 15,571 (2019); completions 1,984 -> 6,668",
+   "reason": "Seen only in search snippets (not opened), and no SF-home denominator was verified. Statewide per-1,000 rate not computed."
+  },
+  {
+   "citation": "A home-builder trade association's ADU ordinance compilation (named in docs/EVIDENCE-BASE.md)",
+   "reason": "Restricted source."
+  }
+ ],
+ "syntheses": [
+  {
+   "group": "Raw ADU rate outside California / California mature rate 3.2",
+   "method": "range",
+   "scale": "linear",
+   "studies": [
+    "seattle_opcd_adu_2024_nr_ratio",
+    "seattle_opcd_adu_2022_2024_avg_ratio",
+    "portland_rip_year1_adu_ratio"
+   ],
+   "why": "Three city-years from two cities, no sampling error (administrative counts); pooling is not meaningful. Weak evidence: n = 3 from two cities, and the two Seattle figures overlap (2024 is inside 2022-24).",
+   "glassbox": {
+    "id": "adu_transfer_factor_outside_ca"
+   },
+   "action": "justified (D-106)",
+   "action_note": "Seattle builds ADUs at about twice California's per-lot rate and Portland at about two-thirds; the Glassbox range (0.25-1.2) excludes Seattle. Kept, because the factor applies after the model has already scaled uptake by local rents, costs and home values (beta 1.2 on home value relative to California): Seattle's high values and rents are counted there, and Seattle allows two ADUs per lot, often built with a new house. Glassbox's own out-of-state tests on the model's residual (Oregon cities 0.28-1.12, New Hampshire towns 0.45-1.14; D-051, E-022) are the like-for-like evidence and sit inside the range. Seattle and Washington data are named in the parameter as the next check.",
+   "result": {
+    "n": 3,
+    "min": 0.647,
+    "q1": 1.247,
+    "median": 1.847,
+    "q3": 1.9815,
+    "max": 2.116
+   },
+   "glassbox_range": {
+    "min": 0.25,
+    "central": 0.65,
+    "max": 1.2,
+    "how": "assumptions/scenarios.yaml:adu_transfer_factor_outside_ca triangular distribution"
+   },
+   "comparison": {
+    "deviates": true,
+    "flags": [
+     "range [0.250, 1.20] excludes the literature centre 1.85"
+    ],
+    "glassbox_central_vs_literature": "inside"
+   }
+  },
+  {
+   "group": "Same, relative to the Furman California sample (2.44 per 1,000 parcels)",
+   "method": "range",
+   "scale": "linear",
+   "studies": [
+    "seattle_opcd_adu_2024_nr_ratio_furman",
+    "seattle_opcd_adu_2022_2024_avg_ratio_furman",
+    "portland_rip_year1_adu_ratio_furman"
+   ],
+   "why": "Sensitivity of the ratio to the California reference: Marantz, Elmendorf and Kim's 2018-2021 parcel rate is lower than Glassbox's mature statewide 3.2 (an earlier window, parcels not units).",
+   "action": "context only",
+   "result": {
+    "n": 3,
+    "min": 0.848,
+    "q1": 1.635,
+    "median": 2.422,
+    "q3": 2.5985,
+    "max": 2.775
+   }
+  }
+ ],
+ "gaps": "The web-search budget for this turn ran out after 8 searches, so coverage outside Seattle, Portland and the California Furman sample is missing. Not found or verified: Minneapolis 2040 triplex/duplex permits per lot; Spokane, Walla Walla, Sacramento, Arlington EHO; Oregon HB 2001 cities and DLCD; Washington Commerce; Vancouver BC laneway rate with an RS-lot denominator; Austin (2015 ADU / 2023-24 HOME); Montana, NH, VT, ME, MA; Auckland (Greenaway-McGrevy & Phillips are causal-effect papers, not per-lot rates, and were not opened). Statewide California and City of LA ADU rates per 1,000 SF homes could not be computed: the Census API and CA DOF E-5 were unreachable (blocked/403), and the HCD APR data on data.ca.gov is raw parcel data, not a published rate. For K5, only one convertible estimate was found (Marantz/Elmendorf/Kim). Chapple et al. (Terner/UDP 'Implementing the Backyard Revolution'), Volker/Handy, Gabbe, Wegmann and Auckland determinants papers were not retrieved (the UDP PDF link returned HTML). For K6, the SB 9 per-eligible-parcel rate is missing for lack of an eligible-parcel denominator."
+}

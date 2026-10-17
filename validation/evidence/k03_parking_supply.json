@@ -1,0 +1,386 @@
+{
+ "key": "K3",
+ "title": "Parking built after minimums are removed (parking_share_dropped, parking_spaces_required_per_unit)",
+ "glassbox_ids": [
+  "parking_share_dropped",
+  "parking_spaces_required_per_unit"
+ ],
+ "literature_quantity": "(a) Share of the spaces the old minimum would have required that developers do not build after it is removed or cut (aggregate spaces). (b) Typical minimum off-street spaces per multifamily home in US codes.",
+ "protocol": "validation/evidence/protocol.json",
+ "searched": "2026-10-17",
+ "searches": [
+  {
+   "index": "Web (Google-type)",
+   "terms": "WGI parking structure cost outlook median construction cost per space",
+   "date": "2026-10-17",
+   "hits_screened": 9
+  },
+  {
+   "index": "Web / ScienceDirect / RePEc",
+   "terms": "Gabbe Pierce Clowers 2020 Seattle residential minimum parking requirements fewer spaces",
+   "date": "2026-10-17",
+   "hits_screened": 18
+  },
+  {
+   "index": "Web / JAPA",
+   "terms": "Hess Rehler 2021 Minus Minimums Buffalo 53% fewer",
+   "date": "2026-10-17",
+   "hits_screened": 10
+  },
+  {
+   "index": "Web / Emerald / eScholarship",
+   "terms": "Shoup High Cost of Minimum Parking Requirements Rider Levett Bucknall cost per space",
+   "date": "2026-10-17",
+   "hits_screened": 10
+  },
+  {
+   "index": "Web / VTPI",
+   "terms": "VTPI Transportation Cost and Benefit Analysis 5.4 Parking Costs construction cost per space",
+   "date": "2026-10-17",
+   "hits_screened": 9
+  },
+  {
+   "index": "Web / UCLA ITS / eScholarship",
+   "terms": "UCLA 2026 cost per parking space 17 cities RLB underground aboveground",
+   "date": "2026-10-17",
+   "hits_screened": 10
+  },
+  {
+   "index": "Web / portland.gov",
+   "terms": "BAE Urban Economics Portland Housing Bureau 2024 residential development cost study parking",
+   "date": "2026-10-17",
+   "hits_screened": 9
+  },
+  {
+   "index": "Web / Terner Center",
+   "terms": "Terner Center construction cost parking per space podium underground",
+   "date": "2026-10-17",
+   "hits_screened": 9
+  },
+  {
+   "index": "IDEAS/RePEc (direct pages)",
+   "terms": "Li & Guo 2014 TR-A; Guo & Ren 2013 Urban Studies; Manville 2013 JAPA; Hess & Rehler 2021; Sohoni & Lee 2024 JAPA",
+   "date": "2026-10-17",
+   "hits_screened": 5
+  },
+  {
+   "index": "Web (budget exhausted)",
+   "terms": "Manville 2013 adaptive reuse ordinance spaces per unit — search refused, session search limit reached",
+   "date": "2026-10-17",
+   "hits_screened": 0
+  }
+ ],
+ "studies": [
+  {
+   "id": "hess_rehler2021_aggregate",
+   "authors": "Daniel Baldwin Hess, Jeffrey Rehler",
+   "year": 2021,
+   "title": "Minus Minimums: Development Response to the Removal of Minimum Parking Requirements in Buffalo (NY)",
+   "venue": "JAPA 87(3):396-408",
+   "url": "https://doi.org/10.1080/01944363.2020.1864225",
+   "place": "Buffalo NY",
+   "data_years": "Apr 2017 - 2019 (first 2 years of Green Code)",
+   "sample": "36 major developments (1,600 units)",
+   "method": "Compare approved spaces to the spaces the repealed code would have required for the same project",
+   "quantity": "Share of previously required spaces not built, all project types (aggregate spaces)",
+   "estimate": 0.205,
+   "units": "share of required spaces",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "Census of projects. Paired t-test reported for the mixed-use subset: t(13)=3.68, p=.003",
+   "conversion": "(2,444 required - 1,942 built)/2,444 = 502/2,444 = 0.205 (paper rounds to 21%)",
+   "location_in_source": "Table 1, p.403",
+   "verified": "fulltext",
+   "comparable_group": "aggregate spaces, all uses",
+   "notes": "47% of projects (17/36) provided fewer spaces than the old minimum. Those 17 provided 56% fewer (1,014 of 1,823 required). The old residential minimum was 1 space/unit."
+  },
+  {
+   "id": "hess_rehler2021_mixeduse",
+   "authors": "Hess & Rehler",
+   "year": 2021,
+   "title": "Minus Minimums",
+   "venue": "JAPA 87(3)",
+   "url": "https://ideas.repec.org/a/taf/rjpaxx/v87y2021i3p396-408.html",
+   "place": "Buffalo NY",
+   "data_years": "2017-2019",
+   "sample": "14 mixed-use projects (1,034 units)",
+   "method": "As above",
+   "quantity": "Share of previously required spaces not built, mixed-use (mostly residential) projects",
+   "estimate": 0.528,
+   "units": "share",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "Mean difference -58.09 spaces, SD 59.03, N=14; SE of the mean difference = 15.8 spaces",
+   "conversion": "813/1,539 = 0.528",
+   "location_in_source": "Abstract; Table 1 p.403; text p.403",
+   "verified": "fulltext",
+   "comparable_group": "aggregate spaces, mixed-use",
+   "notes": "Single-use residential projects (14 projects, 566 units) built 760 spaces vs 652 required, so -17% (oversupply). Pre-reform projects exceeded the minimum by 22%."
+  },
+  {
+   "id": "gabbe2020_seattle",
+   "authors": "C.J. Gabbe, Gregory Pierce, Gordon Clowers",
+   "year": 2020,
+   "title": "Parking policy: The effects of residential minimum parking requirements in Seattle",
+   "venue": "Land Use Policy 91:104053 (findings read from the authors' Transfers summary)",
+   "url": "https://transfersmagazine.org/magazine-article/issue-6/how-developers-respond-to-parking-reform/",
+   "place": "Seattle WA (urban centers, urban villages, frequent-transit areas)",
+   "data_years": "Jun 2012 - Oct 2017",
+   "sample": "868 residential/mixed-use developments (60,361 units); 26,300 units in reduced-requirement areas",
+   "method": "Compare spaces built to pre-2012 requirement (1 space/unit) for the same projects",
+   "quantity": "Share of previously required spaces not built, in reformed areas",
+   "estimate": 0.4,
+   "units": "share",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "No SE in the summary. Internal check: 18,000/26,300 units implies an old requirement of about 1.7 spaces/unit, which conflicts with the stated 1/unit minimum. Treat the 40% as the headline figure.",
+   "conversion": null,
+   "location_in_source": "Transfers article text (journal full text paywalled, 403)",
+   "verified": "secondary:authors' own Transfers Magazine summary (not the journal full text)",
+   "comparable_group": "aggregate spaces, residential",
+   "notes": "About 18,000 fewer spaces; average 0.91 spaces/unit in reduced-requirement areas; 0.49/unit in areas with no requirement; about 88% of buildings in 0.5/unit areas built below the old 1/unit; about 20% of buildings had zero parking."
+  },
+  {
+   "id": "sohoni_lee2024_champaign",
+   "authors": "Srirang Sohoni, Bumsoo Lee",
+   "year": 2024,
+   "title": "After the Minimum Parking Requirement: Parking Reform in a Small University City",
+   "venue": "JAPA 90(3):471-485",
+   "url": "https://ideas.repec.org/a/taf/rjpaxx/v90y2024i3p471-485.html",
+   "place": "Champaign IL (downtown and university districts)",
+   "data_years": "about 7 years post-reform",
+   "sample": "43 major developments",
+   "method": "Quasi-experimental before/after; onsite supply as % of earlier requirement",
+   "quantity": "Share of previously required spaces not built",
+   "estimate": 0.54,
+   "units": "share",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "Not reported in the abstract",
+   "conversion": "1 - 0.46 (supply = 46% of earlier requirement) = 0.54; pre-reform supply was 108% of requirement",
+   "location_in_source": "Abstract",
+   "verified": "abstract",
+   "comparable_group": "aggregate spaces, all uses",
+   "notes": "84% of developments provided less parking than the earlier requirement; 8 developments had zero parking. The sample is largely student/multifamily housing."
+  },
+  {
+   "id": "li_guo2014_london",
+   "authors": "Fei Li, Zhan Guo",
+   "year": 2014,
+   "title": "Do parking standards matter? Evaluating the London parking reform with a matched-pair approach",
+   "venue": "Transportation Research Part A 67:352-365",
+   "url": "https://ideas.repec.org/a/eee/transa/v67y2014icp352-365.html",
+   "place": "London UK",
+   "data_years": "Pre/post early-2000s reform",
+   "sample": "Matched pre/post residential planning applications",
+   "method": "Matched-pair comparison of neighboring developments",
+   "quantity": "Reduction in residential parking supply per unit attributable to the reform (relative to pre-reform supply, not to the minimum)",
+   "estimate": 0.49,
+   "units": "share of pre-reform supply",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "Not in the abstract",
+   "conversion": "0.76 spaces/unit = 49% of pre-reform level, so pre-reform supply was about 0.76/0.49 = 1.55 spaces/unit",
+   "location_in_source": "Abstract",
+   "verified": "abstract",
+   "comparable_group": "spaces per unit vs pre-reform supply",
+   "notes": "The reform switched minimum standards to maximums, so the effect combines both. Not strictly 'share of required not built'."
+  },
+  {
+   "id": "guo_ren2013_london",
+   "authors": "Zhan Guo, Shuai Ren",
+   "year": 2013,
+   "title": "From Minimum to Maximum: Impact of the London Parking Reform on Residential Parking Supply from 2004 to 2010?",
+   "venue": "Urban Studies 50(6):1183-1200",
+   "url": "https://ideas.repec.org/a/sae/urbstu/v50y2013i6p1183-1200.html",
+   "place": "London UK",
+   "data_years": "2004-2010 (216 pre, 11,428 post developments)",
+   "sample": "11,644 residential developments",
+   "method": "Before/after comparison with decomposition into minimum-removal vs maximum effects",
+   "quantity": "Reduction in residential parking supply after the minimum was replaced by a maximum",
+   "estimate": 0.4,
+   "units": "share of pre-reform supply",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "Not in the abstract",
+   "conversion": "98% of the reduction is attributed to removing the minimum, so about 0.39 is due to minimum removal",
+   "location_in_source": "Abstract",
+   "verified": "abstract",
+   "comparable_group": "spaces per unit vs pre-reform supply",
+   "notes": "Overlaps with Li & Guo 2014 (same reform, later matched design). Keep the later study as primary and use this one as a robustness check."
+  },
+  {
+   "id": "schwartz2026_minimums_table4",
+   "authors": "Ellen Schwartz (UCLA)",
+   "year": 2026,
+   "title": "No Such Thing as Free Parking: Construction Costs in 17 U.S. Cities",
+   "venue": "UCLA ITS report",
+   "url": "https://escholarship.org/uc/item/9f88x32n",
+   "place": "7 US cities (Nashville, Seattle, Chicago, LA, Las Vegas, Phoenix, Honolulu)",
+   "data_years": "2025 codes",
+   "sample": "7 city codes",
+   "method": "Code review",
+   "quantity": "Average minimum off-street spaces per multifamily unit (1-bedroom)",
+   "estimate": 1.14,
+   "units": "spaces per dwelling unit",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "Range across cities for 1BR: Honolulu 0.75 (sqft-based) to LA/Phoenix 1.5. Studio average 1.03, 2BR 1.34, 3BR 1.48. Reported range 0.75 to 1.5 (across cities or specifications; not a statistical CI).",
+   "conversion": null,
+   "location_in_source": "Table 4, p.19",
+   "verified": "fulltext",
+   "comparable_group": "K3b minimum per unit",
+   "notes": "The authors say the US-wide average is likely substantially higher because these cities have reformed."
+  },
+  {
+   "id": "shoup2014_typical_two",
+   "authors": "Donald Shoup",
+   "year": 2014,
+   "title": "The High Cost of Minimum Parking Requirements",
+   "venue": "Emerald Transport & Sustainability Vol 5",
+   "url": "https://efiles.portlandoregon.gov/Record/15011794/File/Document",
+   "place": "US (general)",
+   "data_years": "c.2012",
+   "sample": "Author characterization, not a systematic survey",
+   "method": "Expert statement",
+   "quantity": "Typical minimum spaces per apartment",
+   "estimate": 2,
+   "units": "spaces per dwelling unit",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "Not a code survey",
+   "conversion": null,
+   "location_in_source": "p.100",
+   "verified": "fulltext",
+   "comparable_group": "K3b minimum per unit",
+   "notes": "Same page: suburban Seattle requirements averaged 0.4 spaces/unit above observed occupancy (King County Right Size Parking 2013)."
+  },
+  {
+   "id": "buffalo_seattle_old_minimum",
+   "authors": "Hess & Rehler 2021; Gabbe et al. 2020",
+   "year": 2021,
+   "title": "(pre-reform minimums documented in the reform studies)",
+   "venue": "JAPA; Transfers",
+   "url": "https://doi.org/10.1080/01944363.2020.1864225",
+   "place": "Buffalo NY; Seattle WA",
+   "data_years": "pre-2017 / pre-2012",
+   "sample": "2 city codes",
+   "method": "Code citation",
+   "quantity": "Pre-reform minimum spaces per multifamily unit",
+   "estimate": 1,
+   "units": "spaces per dwelling unit",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "Two cities",
+   "conversion": null,
+   "location_in_source": "Hess & Rehler p.400; Transfers article",
+   "verified": "fulltext",
+   "comparable_group": "K3b minimum per unit",
+   "notes": "Both cities had 1 space/unit before reform."
+  }
+ ],
+ "excluded": [
+  {
+   "citation": "Sightline Institute, Gould 2023 'Parking Reform Legalized Most of the New Homes in Buffalo and Seattle'",
+   "reason": "Secondary restatement of Hess & Rehler and Gabbe et al."
+  },
+  {
+   "citation": "Planetizen 2021 summary of Hess & Rehler",
+   "reason": "Duplicate/secondary"
+  },
+  {
+   "citation": "Oregon DLCD 2020 'Parking and Middle Housing' memo",
+   "reason": "No code-survey number for typical minimum per unit; hypothetical 2/unit scenarios only"
+  },
+  {
+   "citation": "Manville 2013, Parking Requirements and Housing Development, JAPA 79(1):49-66",
+   "reason": "Abstract (IDEAS) gives no convertible number; full text paywalled (403); share not built could not be verified"
+  },
+  {
+   "citation": "CoStar article on UCLA report",
+   "reason": "Restricted commercial source"
+  }
+ ],
+ "syntheses": [
+  {
+   "group": "Share of required spaces not built after removal (US, all projects)",
+   "method": "range",
+   "scale": "linear",
+   "studies": [
+    "hess_rehler2021_aggregate",
+    "gabbe2020_seattle",
+    "sohoni_lee2024_champaign"
+   ],
+   "why": "Three US cities, each a census of projects with no reported SE on the share; the London studies measure the cut against pre-reform supply under a switch to maximums (a different quantity) and the Buffalo mixed-use subset overlaps the Buffalo total. Borderline: the Glassbox top (0.40) equals the median and Champaign (0.54) is above it; n = 3.",
+   "glassbox": {
+    "id": "parking_share_dropped"
+   },
+   "action": "consistent",
+   "action_note": "Range 0.21-0.40 runs from the Buffalo total to the Seattle figure; Champaign (0.54, a student-housing downtown) is above it. Buffalo's single-use residential projects built 17% more than the old minimum, a reminder that suburban Pennsylvania may sit at the low end.",
+   "result": {
+    "n": 3,
+    "min": 0.205,
+    "q1": 0.3025,
+    "median": 0.4,
+    "q3": 0.47,
+    "max": 0.54
+   },
+   "glassbox_range": {
+    "min": 0.21,
+    "central": 0.3,
+    "max": 0.4,
+    "how": "assumptions/scenarios.yaml:parking_share_dropped uniform distribution"
+   },
+   "comparison": {
+    "deviates": false,
+    "flags": [],
+    "glassbox_central_vs_literature": "inside"
+   }
+  },
+  {
+   "group": "Typical minimum spaces per multifamily home",
+   "method": "range",
+   "scale": "linear",
+   "studies": [
+    "schwartz2026_minimums_table4",
+    "buffalo_seattle_old_minimum",
+    "shoup2014_typical_two"
+   ],
+   "why": "Code reviews and an expert characterisation, no national survey found; not poolable.",
+   "glassbox": {
+    "id": "parking_spaces_required_per_unit"
+   },
+   "action": "consistent",
+   "action_note": "No Pennsylvania code survey was found (open); the range 1-2 covers the large-city average (1.14 for a one-bedroom) and the typical suburban 2.",
+   "result": {
+    "n": 3,
+    "min": 1,
+    "q1": 1.07,
+    "median": 1.14,
+    "q3": 1.57,
+    "max": 2
+   },
+   "glassbox_range": {
+    "min": 1.0,
+    "central": 1.5,
+    "max": 2.0,
+    "how": "assumptions/scenarios.yaml:parking_spaces_required_per_unit uniform distribution"
+   },
+   "comparison": {
+    "deviates": false,
+    "flags": [],
+    "glassbox_central_vs_literature": "inside"
+   }
+  }
+ ],
+ "gaps": "Not found or not verifiable after the search budget ran out: Jia & Wachs 1999 (SF per-space cost); the Terner Center per-space parking figure; city studies for SF, Minneapolis, Austin, LA, Boston; state DOT park-and-ride cost reports; any other independent surface-lot per-space cost besides BAE's $5,000; a tuck-under per-space cost (BAE gives per-unit only); the Gabbe et al. 2020 journal full text (paywalled), so their SE and exact aggregate arithmetic are unconfirmed; Manville 2013 ARO numbers; San Diego 2019, Edmonton 2020, Minneapolis and Hamilton reform outcome reports; Cutter & Franco 2012; and a systematic national code survey of multifamily minimums (no APA PAS, ITE-based or Pennsylvania survey verified). A follow-up session with a fresh search budget could target these."
+}

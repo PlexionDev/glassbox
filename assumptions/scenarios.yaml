@@ -43,6 +43,7 @@ parameters:
       0.65 between Oregon's suburban/urban result (~0.3) and full transfer (1.0); the decisive assumption for
       ADU results outside California. To revisit with Washington and Montana data.
     evidence: derived
+    evidence_table: validation/evidence/k04_adu_transfer.json
     last_reviewed: 2026-10-15
 
   - id: adu_place_noise_sd
@@ -243,6 +244,7 @@ parameters:
       means output responds less to cost changes — σ is named as the decisive
       assumption in the fee and parking results.
     evidence: derived
+    evidence_table: validation/evidence/k01_output_response.json
     last_reviewed: 2026-10-15
 
   - id: nh_adu_owner_occupancy_share
@@ -300,6 +302,7 @@ parameters:
       An extra driveway or pad on the owner's lot; no land cost. The space
       also takes yard area, which this cost does not count.
     evidence: derived
+    evidence_table: validation/evidence/k02_parking_cost.json
     last_reviewed: 2026-10-15
 
   - id: soft_cost_share
@@ -344,6 +347,7 @@ parameters:
       reported with every run so it can be compared with published estimates;
       it is on the sensitivity panel.
     evidence: judgment
+    evidence_table: validation/evidence/k01_output_response.json
     last_reviewed: 2026-10-14
 
   - id: fee_response_ramp_years
@@ -355,6 +359,7 @@ parameters:
     citation: —
     rationale: Projects already in design or permitting take a year or two to reflect lower fees.
     evidence: judgment
+    evidence_table: validation/evidence/k07_fees.json
     last_reviewed: 2026-10-14
 
   # ---------------------------------------------------------------- missing middle
@@ -373,6 +378,7 @@ parameters:
       Most single-dwelling lots are R5-like, so 2 is central; 4 is the densest
       zone; 1 allows for the lower rates in outer zones.
     evidence: sourced
+    evidence_table: validation/evidence/k06_missing_middle.json
     last_reviewed: 2026-10-14
 
   - id: mm_share_penciling_portland
@@ -389,6 +395,7 @@ parameters:
       build each year. Pennsylvania counties move up or down from this anchor
       by how their returns compare with Portland's. On the sensitivity panel.
     evidence: judgment
+    evidence_table: validation/evidence/k06_missing_middle.json
     last_reviewed: 2026-10-14
 
   - id: mm_units_per_project
@@ -513,6 +520,7 @@ parameters:
     citation: —
     rationale: Typical municipal minimums for multi-home buildings range from 1 to 2 spaces per home; no statewide compilation was found.
     evidence: judgment
+    evidence_table: validation/evidence/k03_parking_supply.json
     last_reviewed: 2026-10-14
 
   - id: parking_cost_per_space
@@ -531,6 +539,7 @@ parameters:
       near surface cost; the top of the range allows for structured parking.
       Land taken by surface lots is not counted (conservative).
     evidence: derived
+    evidence_table: validation/evidence/k02_parking_cost.json
     last_reviewed: 2026-10-14
 
   - id: parking_share_dropped
@@ -548,6 +557,7 @@ parameters:
       spaces built anyway (required × (1 − this share)) are reported with
       every run, as the challenge asks.
     evidence: sourced
+    evidence_table: validation/evidence/k03_parking_supply.json
     last_reviewed: 2026-10-14
 
   - id: parking_response_ramp_years
@@ -680,6 +690,7 @@ parameters:
       both: 0 (Los Angeles) to 5% (Auckland's six-year effect), centered on
       Auckland's five-year 3.3%.
     evidence: derived
+    evidence_table: validation/evidence/k10_tod_upzoning.json
     last_reviewed: 2026-10-15
 
   - id: tod_anchor_pencil_share

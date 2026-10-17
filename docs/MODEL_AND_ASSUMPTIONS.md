@@ -12,6 +12,8 @@ Replace every [bracketed prompt] with your content. Keep it concise; clarity bea
 
 [List the assumptions your model makes and why each is reasonable. Be explicit about behavioral, economic, and land-use assumptions. Where you chose a parameter value, say where it came from.]
 
+**Literature vs Glassbox.** For the key parameters, every credible published estimate found, how they combine, and where Glassbox's range sits against them are shown in [EVIDENCE-BASE.md](EVIDENCE-BASE.md) (W1, D-106). Each key parameter in assumptions/*.yaml carries an `evidence_table` pointer to its table.
+
 | Assumption | Value / choice | Rationale | Source |
 | ---------- | -------------- | --------- | ------ |
 | [e.g., share of eligible parcels that redevelop] | [value] | [why] | [citation] |

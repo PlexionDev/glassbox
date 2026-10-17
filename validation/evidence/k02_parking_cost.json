@@ -1,0 +1,435 @@
+{
+ "key": "K2",
+ "title": "Cost per parking space (parking_cost_per_space, adu_surface_parking_cost)",
+ "glassbox_ids": [
+  "parking_cost_per_space",
+  "adu_surface_parking_cost"
+ ],
+ "literature_quantity": "Hard construction cost of one parking space, land excluded, by type (surface, above-ground structure, underground), in USD of the year stated. Glassbox's parking_cost_per_space is a mix of surface and structured for Pennsylvania multi-home buildings; adu_surface_parking_cost is a surface pad.",
+ "protocol": "validation/evidence/protocol.json",
+ "searched": "2026-10-17",
+ "searches": [
+  {
+   "index": "Web (Google-type)",
+   "terms": "WGI parking structure cost outlook median construction cost per space",
+   "date": "2026-10-17",
+   "hits_screened": 9
+  },
+  {
+   "index": "Web / ScienceDirect / RePEc",
+   "terms": "Gabbe Pierce Clowers 2020 Seattle residential minimum parking requirements fewer spaces",
+   "date": "2026-10-17",
+   "hits_screened": 18
+  },
+  {
+   "index": "Web / JAPA",
+   "terms": "Hess Rehler 2021 Minus Minimums Buffalo 53% fewer",
+   "date": "2026-10-17",
+   "hits_screened": 10
+  },
+  {
+   "index": "Web / Emerald / eScholarship",
+   "terms": "Shoup High Cost of Minimum Parking Requirements Rider Levett Bucknall cost per space",
+   "date": "2026-10-17",
+   "hits_screened": 10
+  },
+  {
+   "index": "Web / VTPI",
+   "terms": "VTPI Transportation Cost and Benefit Analysis 5.4 Parking Costs construction cost per space",
+   "date": "2026-10-17",
+   "hits_screened": 9
+  },
+  {
+   "index": "Web / UCLA ITS / eScholarship",
+   "terms": "UCLA 2026 cost per parking space 17 cities RLB underground aboveground",
+   "date": "2026-10-17",
+   "hits_screened": 10
+  },
+  {
+   "index": "Web / portland.gov",
+   "terms": "BAE Urban Economics Portland Housing Bureau 2024 residential development cost study parking",
+   "date": "2026-10-17",
+   "hits_screened": 9
+  },
+  {
+   "index": "Web / Terner Center",
+   "terms": "Terner Center construction cost parking per space podium underground",
+   "date": "2026-10-17",
+   "hits_screened": 9
+  },
+  {
+   "index": "IDEAS/RePEc (direct pages)",
+   "terms": "Li & Guo 2014 TR-A; Guo & Ren 2013 Urban Studies; Manville 2013 JAPA; Hess & Rehler 2021; Sohoni & Lee 2024 JAPA",
+   "date": "2026-10-17",
+   "hits_screened": 5
+  },
+  {
+   "index": "Web (budget exhausted)",
+   "terms": "Manville 2013 adaptive reuse ordinance spaces per unit — search refused, session search limit reached",
+   "date": "2026-10-17",
+   "hits_screened": 0
+  }
+ ],
+ "studies": [
+  {
+   "id": "bae2024_portland_surface",
+   "authors": "BAE Urban Economics (Kowta, Fairris) for Portland Housing Bureau",
+   "year": 2024,
+   "title": "Residential Development Cost Study Summary (draft memorandum, Jan 30 2024)",
+   "venue": "City of Portland report",
+   "url": "https://www.portland.gov/phb/documents/residential-development-cost-study-2024/download",
+   "place": "Portland OR",
+   "data_years": "2023",
+   "sample": "Prototype pro forma (40-unit surface-parked MFR, 20 spaces)",
+   "method": "Developer interviews plus prototype cost estimate",
+   "quantity": "Parking construction cost per surface space (land shown separately)",
+   "estimate": 5000,
+   "units": "USD 2023 per space",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "Single prototype estimate",
+   "conversion": "$100,000 parking cost / 20 spaces = $5,000 per space",
+   "location_in_source": "p.5 prototype description; Table 2 p.8",
+   "verified": "fulltext",
+   "comparable_group": "surface",
+   "notes": "Tuck-under prototype parking costs $480,000 ($7,500/unit for 64 units), but the space count is not given, so no per-space figure for tuck-under."
+  },
+  {
+   "id": "shoup2014_rlb_aboveground",
+   "authors": "Donald Shoup",
+   "year": 2014,
+   "title": "The High Cost of Minimum Parking Requirements",
+   "venue": "Emerald, Transport and Sustainability Vol 5",
+   "url": "https://efiles.portlandoregon.gov/Record/15011794/File/Document",
+   "place": "12 US cities",
+   "data_years": "2012",
+   "sample": "12 cities",
+   "method": "RLB $/sqft x 330",
+   "quantity": "Construction cost per above-ground structured parking space, land excluded",
+   "estimate": 24000,
+   "units": "USD 2012 per space",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "City range: Phoenix $17,000 to Chicago/SF $29,000 Reported range 17000 to 29000 (across cities or specifications; not a statistical CI).",
+   "conversion": null,
+   "location_in_source": "pp. 89-90, Table 1",
+   "verified": "fulltext",
+   "comparable_group": "structured",
+   "notes": "Seattle values are $25,000 above ground and $35,000 underground."
+  },
+  {
+   "id": "vtpi2026_carlwalker",
+   "authors": "Todd Litman (VTPI)",
+   "year": 2026,
+   "title": "Comprehensive Parking Supply, Cost and Pricing Analysis (19 April 2026 ed.)",
+   "venue": "VTPI report",
+   "url": "https://vtpi.org/pscp.pdf",
+   "place": "26 US cities, national average",
+   "data_years": "Carl Walker 2016 costs updated to 2022 values",
+   "sample": "26 cities",
+   "method": "Consultant $/sqft index inflated to 2022",
+   "quantity": "Construction cost per space in a basic parking structure, land excluded",
+   "estimate": 24748,
+   "units": "USD 2022 per space",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "City range: Charlotte $20,690 to New York $32,444 Reported range 20690 to 32444 (across cities or specifications; not a statistical CI).",
+   "conversion": null,
+   "location_in_source": "p.16, Table 7",
+   "verified": "fulltext",
+   "comparable_group": "structured",
+   "notes": "This is a secondary compilation of Carl Walker data; down-weight it. The text says structured parking typically costs about $20,000 more per space than surface parking."
+  },
+  {
+   "id": "wgi2024_median",
+   "authors": "WGI Inc.",
+   "year": 2024,
+   "title": "Parking Structure Cost Outlook for 2024",
+   "venue": "WGI public annual article (consultant publication, not peer reviewed)",
+   "url": "https://publications.wginc.com/hubfs/WGIs%20Parking%20Structure%20Cost%20Outlook%20for%202024.pdf",
+   "place": "US national median (city-factored table: NY $38,093 high, Dallas $25,475 low; Pittsburgh $30,498)",
+   "data_years": "May 2024",
+   "sample": "WGI project database, normalized with ENR index and RSMeans location factors",
+   "method": "Median of actual project costs adjusted to national basis",
+   "quantity": "Hard construction cost per space in a new above-grade precast open parking structure, excluding land and soft costs",
+   "estimate": 29900,
+   "units": "USD May-2024 per space",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "Range is the city location-factor range, not sampling error. Soft costs add 15-25%. Reported range 25475 to 38093 (across cities or specifications; not a statistical CI).",
+   "conversion": null,
+   "location_in_source": "p.2-3 text and city table",
+   "verified": "fulltext",
+   "comparable_group": "structured",
+   "notes": "Also $89.45/sqft; 2023 median was $29,000. The figures exclude sprinklers in most of the database and exclude underground garages."
+  },
+  {
+   "id": "wgi2026_median",
+   "authors": "WGI Inc. (reported by Parking & Mobility / NPA and BDC Network)",
+   "year": 2026,
+   "title": "2026 Parking Structure Cost Outlook",
+   "venue": "WGI public annual article (consultant), via NPA news page",
+   "url": "https://www.parking-mobility.org/news/wgi-releases-2026-parking-structure-cost-outlook/",
+   "place": "US national median (SF $43,000 high; Houston $27,806 low)",
+   "data_years": "2026",
+   "sample": "WGI database",
+   "method": "Median, ENR/RSMeans normalized",
+   "quantity": "Hard construction cost per space in an above-grade parking structure, excluding land and soft costs",
+   "estimate": 33300,
+   "units": "USD 2026 per space",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "City range only; soft costs add 15-25% Reported range 27806 to 43000 (across cities or specifications; not a statistical CI).",
+   "conversion": null,
+   "location_in_source": "NPA news page (report PDF not opened)",
+   "verified": "secondary:NPA news page and bdcnetwork.com article quoting WGI",
+   "comparable_group": "structured",
+   "notes": "$98.75/sqft; 2025 median $31,400. Underground and below-occupied-building garages are excluded. Same series as wgi2024; keep one per pooled estimate."
+  },
+  {
+   "id": "schwartz2026_ucla_aboveground",
+   "authors": "Ellen Schwartz",
+   "year": 2026,
+   "title": "No Such Thing as Free Parking: Construction Costs in 17 U.S. Cities",
+   "venue": "UCLA ITS report",
+   "url": "https://escholarship.org/uc/item/9f88x32n",
+   "place": "17 US cities",
+   "data_years": "2025",
+   "sample": "17 cities",
+   "method": "RLB $/sqft x 330",
+   "quantity": "Construction cost per above-ground structured parking space, land and soft costs excluded",
+   "estimate": 52000,
+   "units": "USD 2025 per space",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "City range: Phoenix/DC $29,000 to Portland $99,000 Reported range 29000 to 99000 (across cities or specifications; not a statistical CI).",
+   "conversion": null,
+   "location_in_source": "p.12; Table A-1 p.25",
+   "verified": "fulltext",
+   "comparable_group": "structured",
+   "notes": "RLB above-ground figures are much higher than WGI's for the same year; the two methods differ."
+  },
+  {
+   "id": "shoup2014_rlb_underground",
+   "authors": "Donald Shoup",
+   "year": 2014,
+   "title": "The High Cost of Minimum Parking Requirements",
+   "venue": "In Ison & Mulley (eds), Parking: Issues and Policies, Transport and Sustainability Vol 5, Emerald, pp. 87-113 (DOI 10.1108/S2044-994120140000005011)",
+   "url": "https://efiles.portlandoregon.gov/Record/15011794/File/Document",
+   "place": "12 US cities (Boston, Chicago, Denver, Honolulu, Las Vegas, LA, NY, Phoenix, Portland, SF, Seattle, DC)",
+   "data_years": "2012 (RLB Q3 2012)",
+   "sample": "12 cities; RLB low/high $/sqft averaged",
+   "method": "RLB cost per sq ft x 330 sq ft per space (incl. aisles)",
+   "quantity": "Construction cost per underground parking space, land excluded",
+   "estimate": 34000,
+   "units": "USD 2012 per space",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "Range across cities: Phoenix $26,000 to Honolulu $48,000 Reported range 26000 to 48000 (across cities or specifications; not a statistical CI).",
+   "conversion": null,
+   "location_in_source": "pp. 89-90, Table 1",
+   "verified": "fulltext",
+   "comparable_group": "underground",
+   "notes": "The RLB figures are hard construction cost only. VTPI tca0504 Table 5.4.3-4 reproduces this same table but labels it 2011; it is a duplicate."
+  },
+  {
+   "id": "schwartz2026_ucla_underground",
+   "authors": "Ellen Schwartz (UCLA Center for Parking Policy)",
+   "year": 2026,
+   "title": "No Such Thing as Free Parking: Construction Costs in 17 U.S. Cities",
+   "venue": "UCLA ITS report, DOI 10.17610/T62G75",
+   "url": "https://escholarship.org/uc/item/9f88x32n",
+   "place": "17 US cities",
+   "data_years": "2025 (RLB 2025)",
+   "sample": "17 cities",
+   "method": "RLB high/low $/sqft averaged x 330 sq ft; updates Shoup 2014",
+   "quantity": "Construction cost per underground parking space, land and soft costs excluded",
+   "estimate": 73000,
+   "units": "USD 2025 per space",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "City range: Washington DC $40,000 to Portland OR $111,000 Reported range 40000 to 111000 (across cities or specifications; not a statistical CI).",
+   "conversion": null,
+   "location_in_source": "p.12 text; Fig 1; Table A-1 p.25; Table 1 p.13",
+   "verified": "fulltext",
+   "comparable_group": "underground",
+   "notes": "Table 1 inflates Shoup's 2012 figures to 2025$: $47,600 underground and $33,600 above ground. Real growth to 2025 was 53% and 55%. This updates and supersedes the Shoup 2014 series; pool only one of the two, or treat them as a time series."
+  },
+  {
+   "id": "bae2024_portland_podium_underground",
+   "authors": "BAE Urban Economics for Portland Housing Bureau",
+   "year": 2024,
+   "title": "Residential Development Cost Study Summary",
+   "venue": "City of Portland report",
+   "url": "https://www.portland.gov/phb/documents/residential-development-cost-study-2024/download",
+   "place": "Portland OR",
+   "data_years": "2023",
+   "sample": "6-story podium prototype, 143 units, 72 underground spaces; 30-story high-rise prototype, 532 units, 266 underground spaces",
+   "method": "Prototype pro forma",
+   "quantity": "Construction cost per underground space beneath a podium/high-rise residential building (land separate)",
+   "estimate": 60000,
+   "units": "USD 2023 per space",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "Prototype assumption; both prototypes give $60,000",
+   "conversion": "$4,320,000/72 = $60,000; $15,960,000/266 = $60,000",
+   "location_in_source": "pp.5-7; Table 2",
+   "verified": "fulltext",
+   "comparable_group": "underground",
+   "notes": "Text says Seattle parking costs are 5-10% higher than Portland's for the same prototype. Podium parking here is underground."
+  },
+  {
+   "id": "gabbe2020_cost_assumption",
+   "authors": "C.J. Gabbe, Gregory Pierce, Gordon Clowers",
+   "year": 2020,
+   "title": "How Developers Respond to Parking Reform (summary of Land Use Policy 91:104053)",
+   "venue": "Transfers Magazine Issue 6",
+   "url": "https://transfersmagazine.org/magazine-article/issue-6/how-developers-respond-to-parking-reform/",
+   "place": "Seattle WA",
+   "data_years": "2012-2017",
+   "sample": "Assumption applied to 868 developments",
+   "method": "Assumed average cost per space used for savings estimate",
+   "quantity": "Assumed construction cost per parking space (type mixed/unspecified)",
+   "estimate": 30000,
+   "units": "USD per space (c.2017-2019)",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "Assumption, not measured",
+   "conversion": null,
+   "location_in_source": "Transfers article text",
+   "verified": "fulltext",
+   "comparable_group": "mixed",
+   "notes": "This is an assumption; down-weight it. It gives $537M savings, about $20,000 per unit."
+  }
+ ],
+ "excluded": [
+  {
+   "citation": "Litman/VTPI, Transportation Cost and Benefit Analysis II ch.5.4 Parking Costs (Oct 2022), Table 5.4.3-4",
+   "reason": "Duplicate of Shoup 2014 RLB 2012 table (mislabelled 2011)"
+  },
+  {
+   "citation": "VTPI quoting Franco (2000 LA: surface $4,282, structured $13,924-14,522, underground $11,637-34,956) and DiRaimo (surface $20,000, underground $30,000)",
+   "reason": "Secondary only; the Franco figures mix land and construction; original sources not opened"
+  },
+  {
+   "citation": "Schwartz 2026 UCLA issue brief 'Parking Requirements Drive Up Housing Costs'",
+   "reason": "Duplicate of the Schwartz 2026 report figures"
+  },
+  {
+   "citation": "Oregon DLCD 2020 'Parking and Middle Housing' memo",
+   "reason": "No code-survey number for typical minimum per unit; hypothetical 2/unit scenarios only"
+  },
+  {
+   "citation": "Reason 2017 citing Carl Walker Seattle median $24,792/space",
+   "reason": "Press secondary; not opened"
+  },
+  {
+   "citation": "CoStar article on UCLA report",
+   "reason": "Restricted commercial source"
+  }
+ ],
+ "syntheses": [
+  {
+   "group": "Above-ground structured parking, cost per space",
+   "method": "range",
+   "scale": "linear",
+   "studies": [
+    "shoup2014_rlb_aboveground",
+    "vtpi2026_carlwalker",
+    "wgi2024_median",
+    "schwartz2026_ucla_aboveground"
+   ],
+   "why": "Each source is a national or multi-city median or average with a city range, not a sampling error; price years differ (2012, 2022, 2024, 2025, not deflated), and the two cost bases differ (RLB cost per square foot x 330 sq ft vs WGI project database). WGI 2026 ($33,300, secondary) is the same series as WGI 2024 and is listed but not counted twice.",
+   "glassbox": {
+    "id": "parking_cost_per_space"
+   },
+   "action": "justified (D-106)",
+   "action_note": "Glassbox's central $10,000 sits below every structured estimate on purpose: the parameter is a mix, and most new Pennsylvania multi-home buildings outside Philadelphia and Pittsburgh park on surface lots (about $5,000 a space, BAE 2024). Its top, $30,000, matches the current hard-cost medians for a precast above-ground garage (WGI $29,900 in 2024, $33,300 in 2026) and Shoup's 2012 figures in 2025 dollars ($33,600, Schwartz 2026 Table 1). It is below the RLB-based 2025 average ($52,000), which is driven by high-cost cities (Portland $99,000) and has no Pennsylvania city. Underground ($34,000-$73,000) is outside the range by design: Pennsylvania podium and underground garages are rare outside the two big cities.",
+   "result": {
+    "n": 4,
+    "min": 24000,
+    "q1": 24561.0,
+    "median": 27324.0,
+    "q3": 35425.0,
+    "max": 52000
+   },
+   "glassbox_range": {
+    "min": 5000.0,
+    "central": 10000.0,
+    "max": 30000.0,
+    "how": "assumptions/scenarios.yaml:parking_cost_per_space triangular distribution"
+   },
+   "comparison": {
+    "deviates": true,
+    "flags": [
+     "central value 10,000 outside the min-max of the estimates [24,000, 52,000]"
+    ],
+    "glassbox_central_vs_literature": "below"
+   }
+  },
+  {
+   "group": "Surface parking, cost per space",
+   "method": "range",
+   "scale": "linear",
+   "studies": [
+    "bae2024_portland_surface"
+   ],
+   "why": "One verified estimate only (a prototype pro forma); listed, not pooled. Weak evidence: n = 1, so the width test cannot fail.",
+   "glassbox": {
+    "id": "adu_surface_parking_cost"
+   },
+   "action": "consistent",
+   "action_note": "Glassbox's surface pad ($2,500-$10,000, mode $5,000) is centred on the only verified figure; the evidence is thin (open: no independent surface-cost study found).",
+   "result": {
+    "n": 1,
+    "min": 5000,
+    "q1": 5000.0,
+    "median": 5000.0,
+    "q3": 5000.0,
+    "max": 5000
+   },
+   "glassbox_range": {
+    "min": 2500.0,
+    "central": 5000.0,
+    "max": 10000.0,
+    "how": "assumptions/scenarios.yaml:adu_surface_parking_cost triangular distribution"
+   },
+   "comparison": {
+    "deviates": false,
+    "flags": [],
+    "glassbox_central_vs_literature": "inside"
+   }
+  },
+  {
+   "group": "Underground parking, cost per space (context)",
+   "method": "range",
+   "scale": "linear",
+   "studies": [
+    "shoup2014_rlb_underground",
+    "schwartz2026_ucla_underground",
+    "bae2024_portland_podium_underground"
+   ],
+   "why": "Context for the top of the range; not used in Pennsylvania's mix.",
+   "action": "context only",
+   "result": {
+    "n": 3,
+    "min": 34000,
+    "q1": 47000.0,
+    "median": 60000.0,
+    "q3": 66500.0,
+    "max": 73000
+   }
+  }
+ ],
+ "gaps": "Not found or not verifiable after the search budget ran out: Jia & Wachs 1999 (SF per-space cost); the Terner Center per-space parking figure; city studies for SF, Minneapolis, Austin, LA, Boston; state DOT park-and-ride cost reports; any other independent surface-lot per-space cost besides BAE's $5,000; a tuck-under per-space cost (BAE gives per-unit only); the Gabbe et al. 2020 journal full text (paywalled), so their SE and exact aggregate arithmetic are unconfirmed; Manville 2013 ARO numbers; San Diego 2019, Edmonton 2020, Minneapolis and Hamilton reform outcome reports; Cutter & Franco 2012; and a systematic national code survey of multifamily minimums (no APA PAS, ITE-based or Pennsylvania survey verified). A follow-up session with a fresh search budget could target these."
+}
