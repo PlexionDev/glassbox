@@ -10,24 +10,25 @@ version: lever-lot-size-caps-v1
 parameters:
   # ---------------------------------------------------------------- channel 1: lot splits (M1, M2, M5)
   - id: lsc_split_rate_per_1000_houston
-    label: "Homes built on split single-family lots per 1,000 eligible lots a year at maturity, at Houston's homes per split (E-093; T5 is its tuning case)"
-    value: 1.0
-    distribution: { type: triangular, min: 0.05, mode: 1.0, max: 3.0 }
-    units: homes per 1,000 eligible lots per year (at Houston's homes per split lot)
+    label: "Homes built on split single-family lots per 1,000 eligible lots a year at maturity, at Houston's homes per split (E-093, restated on the eligible-lot basis by E-095; T5 is its tuning case)"
+    value: 3.11
+    distribution: { type: triangular, min: 1.75, mode: 3.73, max: 3.85 }
+    units: homes per 1,000 eligible lots per year (lots not deed-restricted, counted in years they were eligible; at Houston's homes per split lot)
     source: >-
-      Wegmann, Baqai and Conrad (2023), Here Come the Tall Skinny Houses, Cityscape 25(2), pp. 183-184 (HCAD tieback
-      tables): 5,359 homes on lots split from formerly single-family parcels, 2007-2020, out of 282,770 single-family
-      parcels not in a block-vote district in 2007 = 1.35 per 1,000 parcels a year citywide; the busiest year (2015,
-      Exhibit 2) about 2.5 as read from the chart, about 2.9 rescaled to the text's 1,392 events; beyond the Inner Loop, where the 2013 extension applied, 3.4% of the homes = about 0.06 per
-      1,000 parcels a year. Replaces the lever's 3 (0.25-15; E-071's judgment was 0.5-15), which was set from total 1-unit permits and so held
-      small-lot homes on vacant and commercial land (more than four-fifths of Houston's townhouses) as if they were splits.
-    citation: https://www.huduser.gov/portal/periodicals/cityscape/vol25num2/ch8.pdf ; validation/experiments/e093/diagnosis.json ; docs/DECISIONS.md D-129
+      Wegmann, Baqai and Conrad (2023), Cityscape 25(2), pp. 176 and 183-187 (HCAD tieback tables): 5,359 homes on lots
+      split from 282,770 single-family parcels not in a block-vote district (2007-2020); deed restrictions on about
+      one-fourth of parcels (Kapur 2004, as cited); events by year from Exhibit 2, rescaled to the text's 1,392 events.
+      On the model's eligible-lot basis (deed-restricted parcels removed; the inner Loop eligible 2007-2020, the area
+      beyond it from the 2013 extension, 6-7 years): mean 3.11 (2.82-3.51 across the beyond-Loop share 0.72-0.85 and
+      6-7 eligible years); with every area eligible (2015-2020) the slowest year is 1.75 (2017) and the busiest 3.85
+      (2015). E-093's 1.35 (0.05-3.0) divided by all parcels over all 14 years; its minimum (T5's own count) is dropped.
+    citation: https://www.huduser.gov/portal/periodicals/cityscape/vol25num2/ch8.pdf ; validation/experiments/e095/rate_basis.json ; docs/DECISIONS.md D-129, D-131
     rationale: >-
-      Mean 1.35 = Houston's citywide rate, a strong market with a mature urban core where splits concentrate; maximum
-      3.0 = its peak year rounded up; minimum 0.05 = the beyond-Loop rate, which is the T5 count itself (T5 informs the
-      minimum only, disclosed; T5 is now the tuning case of this rate). A county's own market strength relative to
-      Houston is still NOT applied (deferred, D-098 amendment): counties without a high-value core sit nearer the
-      minimum, so the rate is biased high there.
+      Triangular with the derived mean (3.11) between the slowest and busiest all-eligible years; nothing from T5's
+      beyond-Loop count. The 2015-2020 average alone would give 2.35 (the 14-year mean weights the inner Loop's
+      earlier years, when only its lots were eligible); disclosed as a sensitivity. A county's own market strength
+      relative to Houston is still NOT applied (deferred, D-098 amendment): counties without a high-value core are
+      biased high, more so than under E-093 (Houston's periphery split at about a seventh of the citywide figure).
     evidence: derived
     last_reviewed: 2026-10-17
 

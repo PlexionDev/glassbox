@@ -58,6 +58,9 @@ BEFORE = {
     "lsc_ramp_years": {"type": "uniform", "min": 2, "max": 6},
     "lsc_binding_share": {"type": "uniform", "min": 0.25, "max": 0.75},
 }
+# E-093's values (commit d2cf088), the "before" of its follow-up E-095.
+BEFORE_E093 = {**BEFORE, "lsc_split_rate_per_1000_houston": {"type": "triangular", "min": 0.05, "mode": 1.0, "max": 3.0},
+               "lsc_houston_homes_per_split_lot": {"type": "triangular", "min": 3, "mode": 3.85, "max": 4.49}}
 IDS = list(BEFORE)
 N, SEED = 20000, 93
 
@@ -93,7 +96,10 @@ def mechanism(dists: dict) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
+    ap.add_argument("--before", choices=["e079", "e093"], default="e079", help="the distributions compared as 'before' (E-093: e079; E-095: e093)")
+    ap.add_argument("--experiment", default="E-093")
     a = ap.parse_args()
+    before_d = BEFORE if a.before == "e079" else BEFORE_E093
     lever = {p["id"]: p for p in yaml.safe_load(LEVER.read_text())["parameters"]}
     after = {i: {**lever[i]["distribution"], **({"value": lever[i]["value"]} if lever[i]["distribution"]["type"] == "fixed" else {})} for i in IDS}
 
@@ -108,23 +114,23 @@ def main() -> None:
     obs = apps * 12 / MONTHS / lots * 1000
     per_city = {CITIES[g][0]: {"applications": CITIES[g][1], "sf_detached": det[g], "per_1000_year": round(CITIES[g][1] * 12 / MONTHS / det[g] * 1000, 4)} for g in CITIES}
 
-    before, aft = mechanism(BEFORE), mechanism(after)
+    before, aft = mechanism(before_d), mechanism(after)
     inside = lambda r: r["p10"] <= obs <= r["p90"]
     logerr = lambda r: abs(math.log(r["p50"] / obs))
     passed = inside(aft)
     out = {
-        "experiment": "E-093",
+        "experiment": a.experiment,
         "check": "non-Houston cross-validation: California SB 9 lot splits, first year (2022)",
         "source": SOURCE,
         "denominator": {"table": "data/processed/acs5_place_housing.parquet", "field": "units_1_detached", "vintage": vint,
                         "gazetteer": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_gaz_place_06.txt"},
         "observed": {"applications_13_cities": apps, "months": MONTHS, "sf_detached_13_cities": lots,
                      "lot_split_applications_per_1000_sf_lots_year": round(obs, 4), "per_city": per_city},
-        "mechanism_year_1_splits_per_1000_lots": {"before_E093": before, "after_E093": aft, "after_distributions": after, "before_distributions": BEFORE,
+        "mechanism_year_1_splits_per_1000_lots": {"before": before, "after": aft, "after_distributions": after, "before_distributions": before_d, "before_basis": a.before,
                                                   "draws": N, "seed": SEED,
                                                   "assumptions": "share of lots >= 2,400 sq ft = 1; absorption 1; M2 shift 1; ramp year 1 = 2022"},
         "limits": "applications are not permits (an upper bound on permitted splits); SB 9's owner-occupancy affidavit and absorption are not in the mechanism (bias high); Danville and Saratoga hold 41 of the 100 applications; one year, 13 cities; the 80% range spans about 6x, so the check is crude",
-        "rule": "PASS if the observed 13-city rate lies inside the after-E-093 mechanism's 80% range (p10-p90); before is reported",
+        "rule": "PASS if the observed 13-city rate lies inside the after mechanism's 80% range (p10-p90); before is reported",
         "result": {"observed_inside_after_80pct": inside(aft), "observed_inside_before_80pct": inside(before),
                    "abs_log_error_median_before": round(logerr(before), 3), "abs_log_error_median_after": round(logerr(aft), 3),
                    "ratio_median_to_observed_before": round(before["p50"] / obs, 2), "ratio_median_to_observed_after": round(aft["p50"] / obs, 2),
