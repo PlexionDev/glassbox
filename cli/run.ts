@@ -68,6 +68,9 @@ import {
   summarize,
   APPROVAL_CLOCK_VARIANTS,
   type ApprovalClockVariant,
+  runManufactured,
+  MANUFACTURED_VARIANTS,
+  type ManufacturedVariant,
   stationAreas,
   tornado,
   varianceShares,
@@ -180,6 +183,11 @@ const { values } = parseArgs({ options: {
   // bill's 14-day ADU clause, on the ADU benchmark). Its parameters are in assumptions/levers/approval_clocks.yaml,
   // read only with this flag. Adds an approval_clock_scenario block; no other output changes.
   "approval-clock": { type: "string" },
+  // Manufactured and modular housing (P1 lever 5, E-087, D-123; off unless given): road301 (federal chassis rule,
+  // Pub. L. 119-101 Sec. 301), va_hb655 or id_h800 (zoning parity, what-ifs outside those states) or ut_sb168 (statewide
+  // modular code). Its parameters are in assumptions/levers/manufactured_housing.yaml, read only with this flag. Adds a
+  // manufactured_housing_scenario block; no other output changes.
+  "manufactured": { type: "string" },
 } });
 const stateFips = values.state!.padStart(2, "0");
 const REFERENCE_FIPS = "06"; // California: sibling evidence for the ADU scenario
@@ -190,6 +198,8 @@ const LSC_PARAMS = "assumptions/levers/lot_size_caps.yaml"; // P1 lever 2 (E-079
 const RP_PARAMS = "assumptions/reporting/rent_price.yaml"; // W6 rent-and-price block (E-081): reporting only, own draws
 const FMR_CROSSCHECK = "validation/w6/hud_fmr_county.json"; // HUD FMR at county internal points (cross-check only)
 const ACL_PARAMS = "assumptions/levers/approval_clocks.yaml"; // P1 lever 3 (E-080): read only with --approval-clock
+const MHL_PARAMS = "assumptions/levers/manufactured_housing.yaml"; // P1 lever 5 (E-087): read only with --manufactured
+const MH_SHIPMENTS = "validation/manufactured_shipments.json"; // Census MHS shipments to states (pipeline/mh_shipments.py)
 const TOD_ANCHOR_GEOID = "24031"; // Montgomery County, MD: strong-market anchor for the TOD market factor (D-053)
 const SENSITIVITY_DRAWS = values["sensitivity-draws"] ? Number(values["sensitivity-draws"]) : 1000; // tornado re-runs use fewer draws; same seed
 const OUT_DIR = values["out-dir"]!;
@@ -254,6 +264,8 @@ if (values["lot-size-cap"] !== undefined && !Object.keys(LOT_SIZE_CAP_VARIANTS).
 if (values["lot-size-cap"] !== undefined && (values.place || values["lot-size"])) throw new Error("--lot-size-cap: county and state results only (not with --place or the case-only --lot-size)");
 if (values["approval-clock"] !== undefined && !Object.keys(APPROVAL_CLOCK_VARIANTS).includes(values["approval-clock"])) throw new Error(`--approval-clock ${values["approval-clock"]}: ${Object.keys(APPROVAL_CLOCK_VARIANTS).join(", ")}`);
 if (values["approval-clock"] !== undefined && (values.place || values["as-of"])) throw new Error("--approval-clock: county and state results only (not with --place or --as-of)");
+if (values.manufactured !== undefined && !Object.keys(MANUFACTURED_VARIANTS).includes(values.manufactured)) throw new Error(`--manufactured ${values.manufactured}: ${Object.keys(MANUFACTURED_VARIANTS).join(", ")}`);
+if (values.manufactured !== undefined && (values.place || values["as-of"])) throw new Error("--manufactured: county and state results only (not with --place or --as-of)");
 if (values["lot-size"] !== undefined && !/^\d{5}$/.test(values["lot-size"])) throw new Error(`--lot-size ${values["lot-size"]}: the 5-digit FIPS of the reference county`);
 if (values["place-structure"] === "1" && values["place-components"] !== "lot_size") throw new Error("--place-structure 1: only --place-components lot_size (with --lot-size)");
 if (values["place-components"] === "lot_size" && (values["place-structure"] !== "1" || !values["lot-size"])) throw new Error("--place-components lot_size: with --place-structure 1 and --lot-size");
@@ -444,7 +456,15 @@ async function main(): Promise<void> {
     if (errors.length) throw new Error(errors.join("\n"));
     return f;
   })() : undefined;
-  const known = (id: string) => [...files, ...(cbrFile ? [cbrFile] : []), ...(lscFile ? [lscFile] : []), ...(aclFile ? [aclFile] : [])].some((f) => f.parameters.some((q) => q.id === id));
+  // P1 lever 5 (E-087): the same pattern.
+  const MHL = values.manufactured as ManufacturedVariant | undefined;
+  const mhlFile = MHL ? (() => {
+    const f = parseYaml(readFileSync(MHL_PARAMS, "utf8")) as AssumptionFile;
+    const errors = validateAssumptions(f, MHL_PARAMS);
+    if (errors.length) throw new Error(errors.join("\n"));
+    return f;
+  })() : undefined;
+  const known = (id: string) => [...files, ...(cbrFile ? [cbrFile] : []), ...(lscFile ? [lscFile] : []), ...(aclFile ? [aclFile] : []), ...(mhlFile ? [mhlFile] : [])].some((f) => f.parameters.some((q) => q.id === id));
   for (const [id] of pins) if (!known(id)) throw new Error(`--set ${id}: unknown assumption`);
   const applyPins = (p: Draws) => { for (const [id, x] of pins) if (p.has(id)) p.set(id, new Float64Array(p.get(id)!.length).fill(x)); return p; };
   const params = applyPins(drawParameters(files, ids, draws, seed));
@@ -1219,7 +1239,7 @@ async function main(): Promise<void> {
       elasticities: { rent_per_1pct_stock: rpDist(rpIds[0]!), value_per_1pct_stock: rpDist(rpIds[1]!) },
       counter_evidence: "Molloy, Nathanson and Paciorek (2020) find supply constraints move prices much more than rents; Louie, Mondragon and Wieland (2025) find price growth after income growth does not differ with supply elasticity. Both are why each range reaches 0.",
       scenarios: scenariosRp,
-      ...(lotSize || commercial || lotCap ? { optional_scenarios: "optional lever scenarios in this run are not covered (no evidence mapping reviewed): not estimated" } : {}),
+      ...(lotSize || commercial || lotCap || MHL ? { optional_scenarios: "optional lever scenarios in this run are not covered (no evidence mapping reviewed): not estimated" } : {}),
       context: {
         note: "Context only; neither series enters an estimate.",
         rent_cross_check: fmr ? {
@@ -1465,6 +1485,55 @@ async function main(): Promise<void> {
   for (const { r } of valueGaps) for (let d = 0; d < draws; d++) rehabStateDraws[d]! += r.netVacantReturnsPerYear[d]! * years.length;
   const rehabByCounty = new Map(valueGaps.map(({ c, r }) => [c.geoid, Float64Array.from(r.netVacantReturnsPerYear, (x) => x * years.length)]));
   mark("value gap and net homes");
+  // Manufactured and modular housing (E-087, D-123): off unless --manufactured names a variant. Runs after the value-gap
+  // lens because the parity channel reads each county's cost floor, structure price and value ceiling from it (same draws).
+  const mfd = MHL ? await (async () => {
+    const mp: Draws = applyPins(new Map([...params, ...drawParameters([mhlFile!], mhlFile!.parameters.map((q) => q.id), draws, seed)]));
+    const ship = JSON.parse(readFileSync(MH_SHIPMENTS, "utf8")) as { years: number[]; url: string; retrieved: string; states: Record<string, { name: string; mean_2021_2025: number; shipments: Record<string, number> }> };
+    const shipMean = ship.states[stateFips]?.mean_2021_2025 ?? 0; // a state not in the table (DC) ships none
+    const mobile = new Map((await read<{ geoid: string; units_mobile_home: number | null }>("acs5_housing", ["geoid", "units_mobile_home"])).map((r) => [r.geoid, r.units_mobile_home ?? 0]));
+    const mobileTotal = contexts.reduce((t, c) => t + (mobile.get(c.geoid) ?? 0), 0);
+    const mobileShare = contexts.map((c) => (mobileTotal > 0 ? (mobile.get(c.geoid) ?? 0) / mobileTotal : 0));
+    const cost = valueGaps.map(({ r }) => ({ costFloor: r.costFloor, structure: r.structure, valueCeiling: r.valueCeiling }));
+    const every = (f: (d: number) => boolean) => Array.from({ length: draws }, (_, d) => d).every(f);
+    const run = (variant: ManufacturedVariant, p: Draws = mp, terms = MANUFACTURED_VARIANTS[variant]) => runManufactured({ counties: contexts, baselineCountyYear: baseline.countyYearDraws!, cost, variant, terms, stateFips,
+      stateShipmentsPerYear: shipMean, mobileHomeShare: mobileShare, years, draws, params: p });
+    const r = run(MHL);
+    const withParam = (id: string, f: (x: number) => number) => { const q: Draws = new Map(mp); q.set(id, Float64Array.from(get(mp, id), f)); return q; };
+    const zero = (ids: string[]) => { const q: Draws = new Map(mp); for (const id of ids) q.set(id, new Float64Array(draws)); return q; };
+    const reachIds = { parity: ["mh_barred_share_rural", "mh_barred_share_suburban", "mh_barred_share_urban"], chassis: ["mh_chassis_saving_usd"], modular: ["mod_code_saving_share"] }[r.terms.channel];
+    const none = run(MHL, zero(reachIds));
+    // E-087 plausibility checks, draw by draw: never negative; no barred lots / no saving gives no homes; a larger value
+    // discount never raises homes; Idaho's placement standards never raise homes above Virginia's terms.
+    const disc = r.terms.channel === "parity" ? run(MHL, withParam("mh_value_discount", (x) => x + 0.1)) : undefined;
+    const va = r.terms.channel === "parity" ? run("va_hb655") : undefined, id = r.terms.channel === "parity" ? run("id_h800") : undefined;
+    const checks = {
+      non_negative: r.countyYearDraws!.every((cy) => cy.every((yd) => yd.every((u) => u >= 0))),
+      no_reach_no_homes: every((d) => none.stateTotalDraws[d]! === 0),
+      ...(disc ? { larger_discount_not_higher: every((d) => disc.stateTotalDraws[d]! <= r.stateTotalDraws[d]! + 1e-9) } : {}),
+      ...(va && id ? { idaho_standards_not_above_virginia: every((d) => id.stateTotalDraws[d]! <= va.stateTotalDraws[d]! + 1e-9) } : {}),
+    };
+    const others = (Object.keys(MANUFACTURED_VARIANTS) as ManufacturedVariant[]).filter((x) => x !== MHL)
+      .map((x) => ({ variant: x, five_year_total: roundRange(run(x).state.total), measure: MANUFACTURED_VARIANTS[x].measure }));
+    // Value-gap lens (parity): the gap per home with a manufactured home, by county and binding-constraint label.
+    const med = (a: Float64Array) => range(a).p50;
+    const lens = r.terms.channel === "parity" ? (() => {
+      const byLabel = new Map<string, Float64Array>();
+      valueGaps.forEach(({ constraint }, i) => { const t = byLabel.get(constraint) ?? new Float64Array(draws); for (let d = 0; d < draws; d++) t[d]! += r.countyTotalDraws![i]![d]!; byLabel.set(constraint, t); });
+      const vgCounties = valueGaps.map((x, i) => ({ ...x, i })).filter((x) => x.constraint === "value gap");
+      return {
+        method: "Per county and draw: cost floor with a manufactured home = site-built cost floor − structure price × (1 − (price-per-sq-ft ratio + site work [+ Idaho placement standards])); gap = that floor − value ceiling × (1 − value discount). A lens: the homes above are NOT conditioned on it (a wedge-conditional response is deferred).",
+        value_gap_counties: vgCounties.length,
+        value_gap_counties_closed_at_median: vgCounties.filter((x) => med(r.gapWithManufactured[x.i]!) <= 0).length,
+        five_year_by_binding_constraint: Object.fromEntries([...byLabel].map(([k, t]) => [k, roundRange(range(t))])),
+        counties: valueGaps.map(({ c, r: g, constraint }, i) => ({ geoid: c.geoid, name: c.name, binding_constraint: constraint, density_class: c.densityClass,
+          gap_per_home_site_built: roundRange(range(g.gap)), gap_per_home_manufactured: roundRange(range(r.gapWithManufactured[i]!)),
+          pencil_ratio: roundTo3(r.ratio[i]!), pencil_uplift: roundTo3(r.uplift[i]!), five_year: roundRange(r.counties[i]!.total) })),
+      };
+    })() : undefined;
+    return { ...r, variant: MHL, checks, others, lens, shipMean, ship, mobileShare };
+  })() : undefined;
+  if (MHL) mark("manufactured housing");
   // Demographics (D-062): households formed, homes released by older owners, county balance 2027–2031.
   // Not run as of a past date (D-072): the projection inputs (Vintage 2025 estimates, ACS 2020–24) postdate any cutoff,
   // and retrocasts score permits, not households.
@@ -1581,6 +1650,7 @@ async function main(): Promise<void> {
   if (CBR) runId.update(readFileSync(CBR_PARAMS)); // E-078: the lever's own parameter file, only when its flag is on
   if (LSC) runId.update(readFileSync(LSC_PARAMS)); // E-079: likewise
   if (ACL) runId.update(readFileSync(ACL_PARAMS)); // E-080: likewise
+  if (MHL) { runId.update(readFileSync(MHL_PARAMS)); runId.update(readFileSync(MH_SHIPMENTS)); } // E-087: likewise, with its shipments file
   const codeHash = createHash("sha256");
   for (const f of readdirSync("model/src").filter((n) => n.endsWith(".ts")).sort()) {
     const src = readFileSync(`model/src/${f}`);
@@ -1596,7 +1666,7 @@ async function main(): Promise<void> {
   const drawFlags = (values.draws ? ` --draws ${draws}` : "") + (values["sensitivity-draws"] ? ` --sensitivity-draws ${SENSITIVITY_DRAWS}` : "") + pins.map(([id, x]) => ` --set ${id}=${x}`).join("") + (values["demand-shock"] ? ` --demand-shock ${values["demand-shock"]}` : "") + (values["credit-shock"] ? ` --credit-shock ${values["credit-shock"]}` : "")
     + (asOf ? ` --as-of ${asOf.as_of_date} --data-dir ${relative(process.cwd(), resolve(DATA))} --refit ${relative(process.cwd(), resolve(REFIT!))}` : REFIT ? ` --refit ${relative(process.cwd(), resolve(REFIT))}` : "") + (values.place ? ` --place ${values.place} --place-county ${values["place-county"]}` : "") + (PLACE_OTHER_COUNTIES.length ? ` --place-other-counties ${PLACE_OTHER_COUNTIES.join(",")} --place-primary-share ${values["place-primary-share"]}` : "")
     + (values["place-structure"] ? ` --place-structure ${values["place-structure"]}` : "") + (values["place-components"] !== "missing_middle,parking" ? ` --place-components ${values["place-components"]}` : "") + (values["score-years"] ? ` --score-years ${values["score-years"]}` : "") + (values["score-weights"] ? ` --score-weights ${values["score-weights"]}` : "") + (values.overlay !== "overlay.yaml" ? ` --overlay ${values.overlay}` : "")
-    + (values["lot-size"] ? ` --lot-size ${values["lot-size"]}` : "") + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "") + (CBR ? ` --commercial-by-right ${CBR}` : "") + (LSC ? ` --lot-size-cap ${LSC}` : "") + (ACL ? ` --approval-clock ${ACL}` : "");
+    + (values["lot-size"] ? ` --lot-size ${values["lot-size"]}` : "") + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "") + (CBR ? ` --commercial-by-right ${CBR}` : "") + (LSC ? ` --lot-size-cap ${LSC}` : "") + (ACL ? ` --approval-clock ${ACL}` : "") + (MHL ? ` --manufactured ${MHL}` : "");
   runId.update(drawFlags);
   const command = asOf
     ? `make setup && uv run python -m pipeline.retrocast build ${asOf.case_id} && node cli/run.ts --state ${stateFips}${drawFlags}`
@@ -1698,6 +1768,19 @@ async function main(): Promise<void> {
         : "a what-if run: the variant's terms are applied to this state; Wyoming, Arizona, Kansas and Georgia law is not this state's law",
       method: "E-080 (off by default; levers/permit_shot_clocks.yaml, levers/third_party_review.yaml): M4 only. Permit durations log-normal (mean ac_permit_months_now or ac_site_permit_months_now, log spread ac_permit_months_log_sd); the clock (statutory days, plus a third party's review time for AZ) can only shorten the tail: months saved = time cut (by remedy) × E[(T − clock)+]; carry = interest (10-year Treasury + construction spread) on land and predevelopment spending (land_share_of_cost, vg_predevelopment_share_of_direct; ADUs: predevelopment only) for those months; required return cut = risk_premium_small_builder × ac_permit_risk_share × certainty (by remedy) × E[(T − clock)+] ÷ mean. New 1-unit homes (WY, AZ, KS, GA): share_penciling_now shifted by cost ratio × required-return ratio (σ), uplift on baseline 1-unit permits × coverage, ramped over fee_response_ramp_years, × demand absorption. ADUs (SB 1346 proposal): the ADU benchmark's county pro formas with costs and premium changed (California calibration rows unchanged); increment = with clock − without.",
       limits: "Not modeled: entitlement (zoning, subdivision) time, which none of the encoded clocks covers (vg_approval_months_sf stays the value-gap lens); KS SB 418's 30/60/90-day deemed approval for by-right applications (its scope is not encoded); GA SB 447's 2-business-day private-provider inspection rule and its permit-status website; WY's 10% fee cut for later requirements; denials or added conditions used to beat a clock; applicant fees for third-party review; missing middle, TOD and other ADU types (no clock applied); 2-unit homes (WY covers them); for SB 1346, the clock's effect on ADUs the current law already allows (the current-law share is recomputed with the clock, so that part is left out: bias under, and why a state whose own ADU law already covers most lots shows about 0). The permit-risk share of the premium, the time cuts and the certainty factors are judgment." } } : {}),
+    ...(mfd ? { manufactured_housing_scenario: { ...scenarioJson(mfd), variant: mfd.variant, label: mfd.terms.label, register_ids: mfd.terms.register, parameters_file: MHL_PARAMS,
+      channel: mfd.terms.channel, measure: mfd.terms.measure,
+      not_in_permit_counts: mfd.terms.channel === "modular" ? undefined : "Census building permits (BPS) do not count manufactured homes; these added homes are manufactured-home placements, outside this run's outcome measure, and must not be added to permit totals or compared with permit data",
+      what_if: mfd.terms.federalLaw ? "federal law in force in every state (Pub. L. 119-101 Sec. 301); chassis-free homes wait for HUD standards" : "a what-if run: the variant's terms are applied to this state; Virginia, Idaho and Utah law is not this state's law",
+      ...(mfd.terms.channel === "modular" ? {} : { state_shipments_per_year_2021_2025: mfd.shipMean, shipments_source: `${mfd.ship.url} (Census MHS; retrieved ${mfd.ship.retrieved})`,
+        five_year_share_of_shipments: roundTo3({ p10: mfd.state.total.p10 / (5 * mfd.shipMean || 1), p50: mfd.state.total.p50 / (5 * mfd.shipMean || 1), p90: mfd.state.total.p90 / (5 * mfd.shipMean || 1) }) }),
+      by_county: contexts.map((c, i) => ({ geoid: c.geoid, name: c.name, density_class: c.densityClass, ratio: roundTo3(mfd.ratio[i]!), pencil_uplift: roundTo3(mfd.uplift[i]!),
+        ...(mfd.terms.channel === "chassis" ? { mobile_home_share: Number(mfd.mobileShare[i]!.toFixed(4)) } : {}) })),
+      ...(mfd.lens ? { value_gap_lens: mfd.lens } : {}),
+      other_variants: mfd.others, plausibility_checks_by_draw: mfd.checks,
+      checks_note: "consistency checks: true by construction of the formulas (regression guards), not evidence of plausibility; the E-087 magnitude band is the substantive check",
+      method: "E-087 (off by default; levers/manufactured_housing.yaml, levers/modular_building_code.yaml). Parity (va_hb655, id_h800): M2 — per county, a manufactured home of the same floor area costs the value-gap lens's structure price × (Census price-per-sq-ft ratio + site work [+ Idaho placement standards]); lot, fees and carry unchanged; value × (1 − discount); pencil ratio R = (1 − discount) × floor ÷ manufactured floor shifts share_penciling_now (σ), uplift = P(R) ÷ P − 1; M1 — on baseline 1-unit permits × share of single-family lots that bar manufactured homes today (density class) × (1 − historic districts) × take-up share (density class), ramped over mh_ramp_years, × demand absorption. Chassis (road301): cost ratio = home price ÷ (home price − saving) on the state's 2021–2025 mean manufactured-home shipments split by each county's share of mobile homes (ACS), starting after HUD's standards (mh_chassis_delay_years), ramped, × absorption. Modular (ut_sb168): structure saving × structure ÷ floor on baseline 1-unit permits × the modular share of new single-family homes (Census CHARS, Northeast or other), ramped, × absorption.",
+      limits: "Not modeled: current state manufactured-home law in the run's state (PA MPC 604(4), NH RSA 674:32 are not in the statute register; the barred share carries it); restrictive covenants and HOA rules (both laws keep them); manufactured-home communities and land-lease placements (parity covers individual lots); Idaho's lower minimum sizes (400 / 800 sq ft) and multisection homes in multifamily zones; Virginia's 5-year-age and real-property conditions beyond the foundation in site work; chassis-free homes' effect on financing, titling or appraisal; Sec. 302 (Modular Housing Production Act, not reviewed); a switch from site-built to modular under Utah's code; substitution of manufactured homes for site-built homes that already pencil (they would lower permit counts); a response conditioned on the value gap (deferred). The barred and take-up shares, site work, value discount, chassis saving and its timing, and the modular saving are judgment." } } : {}),
     ...(MARKET_PARKING ? { middle_parking: "market: parking minimums removed for missing-middle buildings; builders provide required × (1 − parking_share_dropped) spaces" } : {}),
     outcome: "housing units authorized by building permits (Census BPS); scenarios are relative to current law",
     history_years: [input.years[0], lastYear],
@@ -1841,6 +1924,11 @@ async function main(): Promise<void> {
   if (lotCap) {
     console.log(`Statewide minimum-lot-size cap (${LOT_SIZE_CAP_VARIANTS[lotCap.variant].label}; off by default, E-079):`);
     console.log(`  about ${fmtRange(lotCap.state.total)} additional homes (${pct(lotCap.state.total)} of baseline): lot splits ${fmt(lotCap.split.state.total.p50)}, new subdivisions ${fmt(lotCap.subdivision.state.total.p50)}; other variants: ${lotCap.others.map((o) => `${o.variant} ${fmt(o.five_year_total.p50)}`).join(", ")}.`);
+  }
+  if (mfd) {
+    console.log(`Manufactured and modular housing (${mfd.terms.label}; off by default, E-087):`);
+    console.log(`  about ${fmtRange(mfd.state.total)} added ${mfd.terms.channel === "modular" ? "modular homes" : "manufactured homes (NOT in building-permit counts)"} over five years; other variants: ${mfd.others.map((o) => `${o.variant} ${fmt(o.five_year_total.p50)}`).join(", ")}.`);
+    if (mfd.lens) console.log(`  value-gap lens: ${mfd.lens.value_gap_counties_closed_at_median} of ${mfd.lens.value_gap_counties} value-gap counties close their median gap with a manufactured home.`);
   }
   if (clock) {
     console.log(`Permit clock (${APPROVAL_CLOCK_VARIANTS[clock.variant].label}; off by default, E-080):`);

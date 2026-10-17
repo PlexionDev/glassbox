@@ -5,60 +5,18 @@
  "states": {
   "33": {
    "status": "match",
-   "report": "accepted (E-073)",
-   "seconds": 1.4
+   "report": "match",
+   "seconds": 1.5
   },
   "42": {
-   "status": "accepted (E-073)",
-   "report": "accepted (E-073)",
-   "changed": {
-    "baseline_p50": [
-     136120,
-     136080
-    ],
-    "baseline_p10": [
-     120021,
-     119996
-    ],
-    "baseline_p90": [
-     170691,
-     170676
-    ],
-    "adu_benchmark_five_year_p50": [
-     4264,
-     4224
-    ],
-    "missing_middle_benchmark_five_year_p50": [
-     7432,
-     6734
-    ],
-    "parking_benchmark_five_year_p50": [
-     1515,
-     2253
-    ],
-    "tod_benchmark_five_year_p50": [
-     12517,
-     12110
-    ],
-    "fee_benchmark_five_year_p50": [
-     7110,
-     7259
-    ],
-    "fee_companion_documented_fees_five_year_p50": [
-     1496,
-     1526
-    ],
-    "net_homes_p50": [
-     164294,
-     164247
-    ]
-   },
-   "seconds": 3.7
+   "status": "match",
+   "report": "match",
+   "seconds": 3.9
   },
   "44": {
    "status": "match",
-   "report": "accepted (E-073)",
-   "seconds": 1
+   "report": "match",
+   "seconds": 1.1
   }
  }
 }
