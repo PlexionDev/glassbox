@@ -1,0 +1,104 @@
+{
+ "disclosure": "GENERAL-KNOWLEDGE DISCLOSURE: Austin HOME's early results have been widely reported. While verifying the ordinances (2026-10-17), two web-search summaries surfaced unprompted with post-cutoff figures on HOME applications and approvals (city application and approval counts for 2024–2025, not BPS counts of units in 2–4 unit buildings); they were not opened further and are used for nothing here. The people setting the overlay's judgment values may also know Portland's later reported rates. The BPS outcome data themselves have not been opened. The case is labelled tuning.",
+ "headline_score": "log error ln((actual+1)/(median+1)) on 2024–2025 is the headline; the score is DIRECTIONAL: two of five forecast years, the first a ramp year, with ranges calibrated to five-year totals (D-102). 'Inside the 80% range' is reported but says little.",
+ "case_id": "austin_home_2023",
+ "label": "tuning",
+ "reform": "Austin HOME Phase 1: up to three homes on lots zoned SF-1, SF-2 and SF-3 (tiny homes included), relaxed two-unit rules (Ordinance No. 20231207-001, passed 2023-12-07; Part 21: takes effect 2023-12-18 and applies only to applications filed on or after 2024-02-05). Phase 2 (Ordinance No. 20240516-006, passed 2024-05-16; Part 12: takes effect 2024-05-27; Part 10: applies to applications filed on or after 2024-08-16, or 2024-11-16 in the wildland-urban interface and some other areas) cut the minimum lot for one home from 5,750 to 1,800 sq ft: NOT MODELED (no lot-size scenario is used; E-071 is not a dependency).",
+ "reform_date": "2023-12-07",
+ "as_of_date": "2023-12-06",
+ "score_label": "directional: a city scored on 2024–2025, a sub-window of its five-year forecast; the ranges are calibrated to five-year totals, not to totals over these years, so the score shows direction and rough size only (D-102)",
+ "place_counties": {
+  "primary_county": "48453",
+  "other_counties": [
+   "48491",
+   "48209"
+  ],
+  "primary_county_home_share": 0.9376,
+  "primary_county_share_source": "2020 Census P.L. 94-171 redistricting file, Texas geographic header (tx2020.pl.zip, www2.census.gov, sha256 6fee8ca5759eb4942db25a59b8cbd3439ad4188279fccff87dac70a89ceca6ff), summary level 155 (place within county), HU100: Austin city in Travis County 416,699 of 444,426 homes (93.76%); Williamson County part 27,389; Hays County part 338; a Bastrop County part with 0 homes and 0 people is not listed. Legacy-format files released 2021-08-12 (the harness dates the 2020 counts from 2021-09-16; both before the cutoff). The share is of all homes, not single-family detached homes."
+ },
+ "forecast_quantity": {
+  "geography": "place",
+  "measure": "with_reform_2_4",
+  "years": [
+   2024,
+   2025
+  ]
+ },
+ "forecast_years": [
+  2024,
+  2025,
+  2026,
+  2027,
+  2028
+ ],
+ "forecast_80pct": {
+  "p10": 502,
+  "p50": 1174,
+  "p90": 5319
+ },
+ "reported_not_scored": {
+  "baseline_2_4_place_2024_2025": {
+   "p10": 50,
+   "p50": 402,
+   "p90": 4735
+  }
+ },
+ "scoring_rule": "Scored quantity: units in 2–4 unit buildings permitted in the City of Austin (Census BPS annual place files, South region), 2024 and 2025 summed, against the pre-registered with-reform forecast for the same two years. Report: log error ln((actual+1)/(median+1)) (headline), inside the 80% range (yes/no), and the D-083 proper scores (informational). DIRECTIONAL: two of five forecast years (the latest annual release is 2025), ranges calibrated to five-year totals. Known before scoring: (1) BPS counts new buildings by structure type: three homes built as separate detached structures on one lot, house-plus-ADU projects and Phase 2 small-lot homes count as 1-unit buildings, not 2–4, and units added inside or onto existing houses are not counted; so the measure sees only HOME projects built as duplex or triplex buildings, and the actual would fall below the forecast if most HOME homes are detached. The borrowed Portland count (271 middle-housing units permitted in year one) may also include conversions of or additions to existing houses, which BPS would not count in Austin; that too pushes the forecast high. (2) Phase 2 (applications from 2024-08-16) and the 2023-11 parking change both act in 2024–2025 and cannot be separated from Phase 1 with permit counts; Phase 2 mostly adds 1-unit homes, which the measure does not see. (3) Applications under Phase 1 opened 2024-02-05 and permits lag applications, while the model's first year assumes a full year at 1/ramp of the mature rate: the 2024 forecast runs high. (4) The 80% range takes its width from other South-region cities' back-tests (D-072) and is wide. (5) The eligible share is a judgment range (no pre-cutoff count of lots by zone or of deed-restricted lots was found). (6) Austin lies in Travis, Williamson and Hays counties; Travis is the primary county (93.8% of the city's homes, 2020 Census). (7) The pre-cutoff evidence on uptake is Portland's first-year report (2023-07-05), a ramp-year reading. (8) Austin's 2022–2023 market (rising rates, cooling prices) is in the as-of data only through 2022. (9) Double count, biasing the forecast HIGH: the model adds missing middle's GROSS units (every home in 2–3 home projects) on eligible lots on top of the city's own 2–4 unit baseline; SF-3 lots could already hold two homes (duplexes) before HOME, so duplexes the baseline already carries are counted again on those lots. The eligible share (overlay place_sf_only_share) is the share of single-family lots treated as newly eligible for middle housing, gross, including SF-3 lots where duplexes were already allowed; the actual would come in below the forecast for this reason alone, unrelated to HOME's effect.",
+ "run_id": "83475143fc8f",
+ "reproduce": "uv run python -m pipeline.retrocast build austin_home_2023 && node cli/run.ts --state 48 --as-of 2023-12-06 --data-dir data/asof/austin_home_2023 --refit validation/retrocasts/austin_home_2023 --sensitivity skip --out-dir outputs/retrocasts/austin_home_2023 --set horizon_start_year=2024 --place 4805000 --place-county 48453 --place-other-counties 48491,48209 --place-primary-share 0.9376 --place-structure 2-4 --place-components missing_middle --set middle_max_units=3 --score-years 2024-2025",
+ "napkin_check": true,
+ "as_of_not_real_time": {
+  "qcew_county_annual": "truncated_current: QCEW annual averages (released about September) as published today, cut at the cutoff (small revisions after release); years ≤ 2022",
+  "laus_county_annual": "truncated_current: LAUS annual averages (released about April) as published today, cut at the cutoff: annual re-benchmarking and the 2015 redesign revise past years; years ≤ 2022",
+  "ppi_residential_inputs_annual": "truncated_current: PPI as published today (revised for four months after release, then fixed); years ≤ 2022",
+  "ca_adu_county_year": "truncated_current: HCD Annual Progress Reports (filed by 1 April, published later), only years public before the cutoff; years ≤ 2022",
+  "county_land_area": "static: Gazetteer 2024 county land areas (land areas barely change)",
+  "rail_stops": "static: today's National Transit Map stops: stations opened after the cutoff are included (TOD only)",
+  "hazard_flood_county": "static: today's FEMA flood maps",
+  "hazard_seismic_county": "static: today's USGS seismic design values",
+  "climate_zone_county": "static: IECC climate zones (2021 map)",
+  "hud_zones_county": "static: HUD wind and snow zones",
+  "nri_county": "static: today's FEMA National Risk Index",
+  "wildfire_county": "static: today's USFS wildfire hazard",
+  "flood_insurance_county": "stand_in: today's NFIP premiums (post-cutoff stand-in; hazard insurance in scenario pro formas)",
+  "homeowners_insurance_county": "stand_in: 2022 Treasury FIO premiums (post-cutoff stand-in; value gap and hazard insurance)",
+  "acs5_housing_2021": "stand_in: no earlier ACS release built: a copy of the as-of release, so the long-term-vacant change is zero (rehab lens off)",
+  "tract_housing": "stale: 2010 Census tract housing units (Gazetteer); older than the 2020 counts public on the as-of date",
+  "county_housing_units": "stale: homes and land per county for range-width types: counties of the as-of ACS states use exactly the as-of ACS homes and the land table a production run reads (same inputs, same types); other counties 2010 Census (Gazetteer); older than the 2020 counts public on the as-of date"
+ },
+ "fits_used_as_is": [
+  "assumptions/*.yaml apart from the overlay's ids: tuned through Stage B, partly on data after the cutoff",
+  "validation/eligible_lots_validation.json and eligible_lots_truth.json: today's parcel counts",
+  "validation/zoning_siblings.json and zoning_validation.json: today's zoning layers",
+  "today's dollar costs (e.g. adu_all_in_cost_per_sqft_ca, builder cost floor) against the as-of release's rents and values; ratio calibrations cancel part of this",
+  "ins_premium_growth_since_2022 and 2022 insurance premiums"
+ ],
+ "input_tables_sha256": {
+  "permits_county_annual": "c35ab60c3a2686507c94895f88d039d040a2cc9d6d1fb9748aa534ff6de949c0",
+  "treasury_yields_annual": "e3c517a77dda6ab7ab0c15d4e18bb95bb0552b198bab9af37fa472f063740ec6",
+  "credit_tightening_annual": "0890f8afba14d023f1c894556c54c1ae70c6ecb13a7e3cbfade9a67fab5a35fa",
+  "qcew_county_annual": "a6f95721a39ed015dc43edcdbb4df32b1f33c2c21a9d934140115c6a207309bb",
+  "laus_county_annual": "b4e01684b5e13fe42d9cb61e5f2c2bade87cef23602b0e3585e0a68410bacae4",
+  "ppi_residential_inputs_annual": "d88e546ad09744c841b1b8e3eebe9458585fe94bd98ab0cb70d143305df6eec6",
+  "ca_adu_county_year": "7b566dc3c25e8bb8baafae47060e29b93cb8d9055c417faaa3acbd0e63967cee",
+  "county_land_area": "49fc08164d647bc4fd8d791e220fb05626f417852f11edb7f2111e67937b0fd9",
+  "rail_stops": "d8d2df974e35d625f022fd03ce894b4a73dc121d3a1ab96d2c891cae09bece30",
+  "hazard_flood_county": "8cf7903ec8e9d69cfa17808c4c1acd2045301f9b9bdcf7dd3d0fd438c0eda4ec",
+  "hazard_seismic_county": "a9c331e66beaca9761506135e52bbb3c17781f9ccd49ba24c3f6f0451c56d1ac",
+  "climate_zone_county": "fa68cd53c6bb74fbb2b740fe897114f310e437fba612206aa98a107ea91a1de9",
+  "hud_zones_county": "93eb8fcb0123bc57eaeade64815859c8bc4a85b98bc987ee4e7a3e3f7c4120a3",
+  "nri_county": "1341b763d76b6c6b5d49d37735875ee84b9380216238297774e9a49ded05d01a",
+  "wildfire_county": "51888bd1e6b2a8fe70f001f7f2e4452eb3f86ad8c43bebe0fc62e3c516144f3e",
+  "flood_insurance_county": "e5651ed90a32abf7aaf109b4d88eec14963ab397a2259bcc8163dfcd8ebfcb08",
+  "homeowners_insurance_county": "dbfc5420f6eee433c29e81c98115a8d9ff7714703c10e5b3176b134548d17f59",
+  "acs5_housing": "fd45f03022ba3af70f96cf731e1144f0c68480f94fef33d1b93e940c4933c3b0",
+  "acs5_housing_2021": "fd45f03022ba3af70f96cf731e1144f0c68480f94fef33d1b93e940c4933c3b0",
+  "tract_housing": "2a14335b57859dda2308d846554656ba0e99da66350174f2846ab789fcd3823e",
+  "county_housing_units": "d98dc0da8ed2f658d81fcb4183911e36900fc31b39cd5778ce8a1a4893022611",
+  "permits_place_annual": "cb76bff0697cda3599fe5befca0fb463f9feab9ee3866be6e2e2bffad2c4a1ce"
+ },
+ "code_commit": "79f09521521f8f7f2f0b88ccfe2eeee14afbcdda",
+ "case_file_sha256": "96f5a343bbc80f47",
+ "created_at": "2026-10-17T15:26:50+00:00",
+ "next": "commit and push this file; only then may `python -m pipeline.retrocast score` load outcomes"
+}
