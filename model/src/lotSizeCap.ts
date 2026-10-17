@@ -98,6 +98,27 @@ export function splitShareId(capSqft: number, cls: "rural" | "suburban" | "urban
 /** Homes on a split lot as the split scenario counts them: rounded, at least 2, at most `max` (4). */
 export const roundHomes = (x: number, max = 4) => Math.min(max, Math.max(2, Math.round(x)));
 
+/**
+ * E-096: the value-based split pencil test. A split buys a house (county median value x land factor), demolishes it,
+ * re-plats the lot, and builds u homes, each worth the county median value times a size factor (the factor cancels
+ * between a county and its reference, so it is left out). Build cost per home = the county's mean 1-unit permit
+ * valuation / the BPS share of the structure price (value-gap inputs: that price already holds soft costs,
+ * financing and profit, so they are not stacked). Returns value of the new homes / total cost (a margin, not a yield;
+ * only its ratio to the reference's enters the pencil test).
+ */
+export function splitValueYield(value: number, buildPerHome: number, u: number, landFactor: number, feesPerHome: number, demolition: number, subdivision: number): number {
+  const cost = value * landFactor + demolition + subdivision + u * (buildPerHome + feesPerHome);
+  return value > 0 && cost > 0 ? (u * value) / cost : 0;
+}
+
+/** Share of split projects that pencil here relative to the reference (anchor), from the yield ratio (pencilAfterCostRatio, σ). */
+export function splitPencilFactor(yPlace: number, yRef: number, anchor: number, sigma: number): number {
+  return yPlace > 0 && yRef > 0 && anchor > 0 ? pencilAfterCostRatio(anchor, yPlace / yRef, sigma) / anchor : 0;
+}
+
+/** The citywide Houston market the split rate was counted in (E-096): Harris County's ACS median value and 1-unit permit valuation per home. */
+export interface SplitReference { name: string; medianValue: number; valuationPerHome: number }
+
 export function runLotSizeCap(args: {
   counties: CountyContext[];
   /** Baseline draws [county][year][draw], same county order (all structure types; 1-unit = × (1 − shareMultiUnit)). */
@@ -112,6 +133,14 @@ export function runLotSizeCap(args: {
   treasury10y: number;
   /** Share of each county's single-family homes inside covered places (tx_sb15), by geoid; missing = 0. */
   placeShare?: Map<string, number>;
+  /**
+   * E-096: when given, splits are routed through the value-based pencil test against this reference (Houston's
+   * citywide market, where the rate was counted): the rate is scaled by the share of split projects that pencil in the
+   * county relative to the reference. `caValuationPerHome` turns costScaler back into a valuation per home. Without it
+   * the E-079 behaviour is unchanged (each county its own reference; rent-based M2 only).
+   */
+  splitReference?: SplitReference;
+  caValuationPerHome?: number;
   rateShift?: number;
   costFactor?: number;
   premiumShift?: number;
@@ -119,6 +148,7 @@ export function runLotSizeCap(args: {
   split: ScenarioResult; subdivision: ScenarioResult;
   splitGrossNetOfSubstitutionCountyTotalDraws: Float64Array[];
   eligibleLotsTotal: Range; m2Factor: Range[]; m2FactorDraws: Float64Array[]; subdivisionUplift: Range[];
+  marketFactor?: Range[]; splitPencilFactor?: Range[]; splitPencilFactorDraws?: Float64Array[];
 } {
   const { counties, years, draws: D, params } = args;
   const terms = args.terms ?? LOT_SIZE_CAP_VARIANTS[args.variant];
@@ -160,6 +190,12 @@ export function runLotSizeCap(args: {
   ).yieldOnCost;
 
   const m2 = counties.map(() => new Float64Array(D));
+  // E-096 value-based pencil test (only with a split reference).
+  const ref = args.splitReference;
+  if (ref && !(args.caValuationPerHome! > 0 && ref.medianValue > 0 && ref.valuationPerHome > 0)) throw new Error("lot-size cap: split reference needs a median value, a valuation per home and caValuationPerHome");
+  const bps = ref ? g("vg_bps_share_of_structure_price") : undefined;
+  const demo = ref ? g("lsc_demolition_per_split") : undefined, plat = ref ? g("lsc_subdivision_cost_per_split") : undefined;
+  const mkt = counties.map(() => new Float64Array(D)), applied = counties.map(() => new Float64Array(D));
   const eligibleTotal = new Float64Array(D);
   const splitCountyYear: Float64Array[][] = [];
   const splitGross: Float64Array[] = [];
@@ -169,11 +205,24 @@ export function runLotSizeCap(args: {
       const cls = classOf(c);
       share[d] = Math.min(1, terms.split.reduce((t, tier) => t + coverage(c, tier.coverage, d) * g(splitShareId(tier.capSqft, cls))[d]!, 0) * binding[d]!);
       const uV = roundHomes(uVraw[d]!, MAX_HOMES), uH = roundHomes(uHraw[d]!, MAX_HOMES);
-      const yV = c.medianValue > 0 && c.medianGrossRent > 0 ? yieldAt(c, uV, d) : 0;
-      const yH = c.medianValue > 0 && c.medianGrossRent > 0 ? yieldAt(c, uH, d) : 0;
-      m2[i]![d] = yV > 0 && yH > 0 ? pencilAfterCostRatio(anchor[d]!, yV / yH, sigma[d]!) / anchor[d]! : 0;
-      // Houston's rate is homes per lot at Houston's yield: projects per lot = rateH ÷ uH; here each project builds uV.
-      rate[d] = rateH[d]! * (uV / uH) * m2[i]![d]!;
+      if (ref) {
+        // E-096: one pencil test against Houston's citywide market at Houston's homes per split (calibrated there:
+        // the factor is 1 at the reference's own values, so the citywide rate is unchanged); M2 (homes per lot) and the
+        // market part are reported separately and multiply to about the applied factor.
+        const build = (c.costScaler * args.caValuationPerHome!) / bps![d]!, buildR = ref.valuationPerHome / bps![d]!;
+        const y = (v: number, b: number, u: number) => splitValueYield(v, b, u, landFactor[d]!, fees[d]!, demo![d]!, plat![d]!);
+        const yCV = y(c.medianValue, build, uV), yCH = y(c.medianValue, build, uH), yRH = y(ref.medianValue, buildR, uH);
+        m2[i]![d] = splitPencilFactor(yCV, yCH, anchor[d]!, sigma[d]!);
+        mkt[i]![d] = splitPencilFactor(yCH, yRH, anchor[d]!, sigma[d]!);
+        applied[i]![d] = splitPencilFactor(yCV, yRH, anchor[d]!, sigma[d]!);
+        rate[d] = rateH[d]! * (uV / uH) * applied[i]![d]!;
+      } else {
+        const yV = c.medianValue > 0 && c.medianGrossRent > 0 ? yieldAt(c, uV, d) : 0;
+        const yH = c.medianValue > 0 && c.medianGrossRent > 0 ? yieldAt(c, uH, d) : 0;
+        m2[i]![d] = yV > 0 && yH > 0 ? pencilAfterCostRatio(anchor[d]!, yV / yH, sigma[d]!) / anchor[d]! : 0;
+        // Houston's rate is homes per lot at Houston's yield: projects per lot = rateH ÷ uH; here each project builds uV.
+        rate[d] = rateH[d]! * (uV / uH) * m2[i]![d]!;
+      }
       if (c.medianValue > 0 && c.medianGrossRent > 0) eligibleTotal[d]! += (c.eligibleLotsDraws?.[d] ?? c.sfDetached) * share[d]! * (c.reformReach?.lots ?? 1);
     }
     if (!terms.split.length || !(c.medianValue > 0) || !(c.medianGrossRent > 0)) {
@@ -239,6 +288,7 @@ export function runLotSizeCap(args: {
     eligibleLotsTotal: range(eligibleTotal),
     m2Factor: m2.map(range),
     m2FactorDraws: m2,
+    ...(ref ? { marketFactor: mkt.map(range), splitPencilFactor: applied.map(range), splitPencilFactorDraws: applied } : {}),
     subdivisionUplift: uplift.map(range),
   };
 }

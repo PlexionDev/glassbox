@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { LOT_SIZE_CAP_VARIANTS, ramp, runLotSizeCap, splitShareId, type CountyContext, type Draws, type LotSizeCapVariant } from "../../model/index.ts";
+import { LOT_SIZE_CAP_VARIANTS, ramp, runLotSizeCap, splitPencilFactor, splitShareId, splitValueYield, type CountyContext, type Draws, type LotSizeCapVariant } from "../../model/index.ts";
 
 const D = 4;
 const fill = (x: number) => new Float64Array(D).fill(x);
@@ -147,4 +147,43 @@ test("new-subdivision closed form: baseline 1-unit × share × coverage × (penc
       assert.ok(Math.abs(got - want) <= 1e-9 * want, `draw ${d} year ${h}: ${got} vs ${want}`);
     }
   }
+});
+
+// ---------------------------------------------------------------- E-096: value-based split pencil test
+const vgParams = (over: Record<string, number | number[]> = {}) => params({ vg_bps_share_of_structure_price: 0.88, lsc_demolition_per_split: 15000, lsc_subdivision_cost_per_split: 10000, ...over });
+const CA_VAL = 300000; // valuation per home at costScaler 1
+const runRef = (c: CountyContext[], ref: { medianValue: number; valuationPerHome: number }, p = vgParams()) =>
+  runLotSizeCap({ counties: c, baselineCountyYear: baseline(c.length), variant: "ks_sb418", years, draws: D, params: p, treasury10y: 0.043,
+    splitReference: { name: "ref", ...ref }, caValuationPerHome: CA_VAL });
+
+test("E-096 splitValueYield closed form and splitPencilFactor = 1 at the reference", () => {
+  const y = splitValueYield(200000, 250000, 3, 1, 8000, 15000, 10000);
+  assert.ok(Math.abs(y - (3 * 200000) / (200000 + 15000 + 10000 + 3 * 258000)) < 1e-12);
+  assert.equal(splitPencilFactor(y, y, 0.08, 0.57), 1);
+  assert.equal(splitValueYield(0, 250000, 3, 1, 8000, 15000, 10000), 0);
+});
+
+test("E-096: a county identical to the reference (values, cost, homes per lot) gives the no-reference result exactly", () => {
+  const c = county();
+  const ref = { medianValue: c.medianValue, valuationPerHome: c.costScaler * CA_VAL };
+  const a = runRef([c], ref), b = run("ks_sb418", [c], vgParams());
+  for (let d = 0; d < D; d++) {
+    assert.ok(Math.abs(a.splitPencilFactorDraws![0]![d]! - 1) < 1e-12);
+    assert.ok(Math.abs(a.split.stateTotalDraws[d]! - b.split.stateTotalDraws[d]!) <= 1e-9 * b.split.stateTotalDraws[d]!);
+  }
+});
+
+test("E-096: higher home values (same costs) raise the split pencil factor and the splits; lower values lower them", () => {
+  const ref = { medianValue: 230000, valuationPerHome: CA_VAL };
+  const lo = runRef([county({ medianValue: 150000 })], ref), mid = runRef([county()], ref), hi = runRef([county({ medianValue: 400000 })], ref);
+  for (let d = 0; d < D; d++) {
+    assert.ok(lo.splitPencilFactorDraws![0]![d]! < 1 && hi.splitPencilFactorDraws![0]![d]! > 1);
+    assert.ok(lo.split.stateTotalDraws[d]! < mid.split.stateTotalDraws[d]! && mid.split.stateTotalDraws[d]! < hi.split.stateTotalDraws[d]!);
+  }
+});
+
+test("E-096: higher build cost in the county (costScaler) lowers the splits; never negative", () => {
+  const ref = { medianValue: 230000, valuationPerHome: CA_VAL };
+  const cheap = runRef([county({ costScaler: 0.8 })], ref), dear = runRef([county({ costScaler: 1.3 })], ref);
+  for (let d = 0; d < D; d++) assert.ok(dear.split.stateTotalDraws[d]! < cheap.split.stateTotalDraws[d]! && dear.split.stateTotalDraws[d]! >= 0);
 });

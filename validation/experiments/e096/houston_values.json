@@ -1,0 +1,55 @@
+{
+ "experiment": "E-096",
+ "decision": "D-132",
+ "sources": {
+  "b25082": {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2021/table-based-SF/data/5YRData/acsdt5y2021-b25082.dat",
+   "file": "acsdt5y2021-b25082.dat",
+   "sha256": "263c9c95168d7d5bd766459a7715d6cbf6ebf0e3f61ec08d093bfba6bd1915a7"
+  },
+  "b25003": {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2021/table-based-SF/data/5YRData/acsdt5y2021-b25003.dat",
+   "file": "acsdt5y2021-b25003.dat",
+   "sha256": "85b0c6651d7aac983ac848b1cf4bba1db0c3a71d55a1cc072d20b3a5eb673d9a"
+  },
+  "b25077": {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2021/table-based-SF/data/5YRData/acsdt5y2021-b25077.dat",
+   "file": "acsdt5y2021-b25077.dat",
+   "sha256": "287f416163b160c0c6530a48f8c4704ac243f34f56503cb26c67a14cb5e926b7"
+  },
+  "tracts": {
+   "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2021_Gazetteer/2021_gaz_tracts_48.txt",
+   "file": "2021_gaz_tracts_48.txt",
+   "sha256": "71059fe561f406448b8d67b8715e2bd209a5b88207af5a6187485ed9e1b70734"
+  }
+ },
+ "acs": "American Community Survey 2017-2021 5-year, table-based Summary File (U.S. Census Bureau, public domain)",
+ "inner_loop_tracts": 140,
+ "excluded_places_inside_loop": {
+  "1600000US4877956": "West University Place city",
+  "1600000US4869272": "Southside Place city"
+ },
+ "owner_occupied_homes": {
+  "city": 373161.0,
+  "harris": 910721.0,
+  "inner_loop_houston": 83968.0,
+  "beyond_loop_houston": 289193.0
+ },
+ "mean_value_owner_occupied": {
+  "city": 309656,
+  "harris": 282082,
+  "inner_loop_houston": 445282,
+  "beyond_loop_houston": 270277
+ },
+ "median_value_b25077": {
+  "city": 200700.0,
+  "harris": 201200.0
+ },
+ "ratios": {
+  "beyond_loop_to_city_mean": 0.8728,
+  "inner_loop_to_city_mean": 1.438,
+  "city_to_harris_median": 0.9975,
+  "city_to_harris_mean": 1.0978
+ },
+ "use": "ls_split_value_ratio_place (E-096 Houston refit) = beyond_loop_to_city_mean; the run's reference (citywide Houston) is Harris County's ACS median (city_to_harris_median shows how close the county is to the city)"
+}

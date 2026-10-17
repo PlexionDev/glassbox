@@ -3029,6 +3029,38 @@
    },
    "note": "ADOPTED under the registered rule (goldens, tests, levers.validate, Rules Gate, SB 9 PASS, lever 2 inside E-079's band). A correctness fix: the rate now has the unit the model applies it in, and its minimum no longer uses T5. T5 moves away from the benchmark as expected (gross 9.0x, like-for-like 14x): on the same eligible-lot basis Houston's periphery split at about a fifteenth to a twentieth of the citywide mean (0.14-0.20 per 1,000 eligible lot-years, central 0.17, against 3.11; about a twelfth to a sixteenth of the 2015-2020 average 2.35), the land-value gradient that a deferred market-strength factor would carry. SB 9 now sits below the mechanism's median (0.72 of it) rather than above it.",
    "closed": "2026-10-17"
+  },
+  {
+   "id": "E-096",
+   "date": "2026-10-17",
+   "stage": "D fix (W9, value-based splits)",
+   "role": "tuning",
+   "title": "W9: lot splits routed through the pencil test (value of the new homes vs the cost of buying, demolishing, re-platting and building, by county) against Houston's citywide market; SB 9 cross-county check",
+   "hypothesis": "Paul's ruling (2026-10-17): before the freeze, route lot splits through the existing pencil test rather than a separate market-strength multiplier. A split happens in proportion to the share of split projects that pencil: Y = u x V / (V x land factor + demolition + re-platting + u x (build + fees)), V = the county's ACS median home value (a size factor on the new homes' value cancels between county and reference), build = the county's mean 1-unit permit valuation / the BPS share of the structure price (value-gap inputs, which already hold soft costs, financing and profit); the split rate is scaled by pencilAfterCostRatio(anchor, Y_county(u_county) / Y_ref(u_Houston), sigma) / anchor, with the existing anchor (lsc_share_penciling_split) and sigma (yield_dispersion). The reference is Houston's citywide market, where E-095's rate was counted: Harris County's ACS median value (it equals the city's: 201,200 vs 200,700, ACS 2017-2021) and its 1-unit permit valuation, loaded from the national tables like the Portland reference. At the reference the factor is exactly 1, so the citywide rate stays 3.11 (calibration by construction; T5 not used). Expected: lower-value, higher-cost counties split less. For T5, the area beyond the Inner Loop is valued at 0.873 of the city (ACS 2017-2021 means; pipeline/e096_houston_values.py), so the factor there is below 1, but values alone probably explain only a small part of the beyond-Loop gap (the paper's logit puts most of it in distance to downtown).",
+   "change": "model/src/lotSizeCap.ts: splitValueYield, splitPencilFactor, runLotSizeCap(splitReference, caValuationPerHome) (without a reference the E-079 path is unchanged); cli/run.ts: --lot-size-cap passes Harris County (48201) as the split reference; the case path (--lot-size) applies the same factor to the place's eligible share when the overlay gives ls_split_value_ratio_place; outputs market_factor, split_pencil_factor per county. assumptions/levers/lot_size_caps.yaml: lsc_demolition_per_split (judgment 8k/15k/30k), lsc_subdivision_cost_per_split (judgment 5k/10k/25k). validation/experiments/e096/houston_refit/ (E-095 copy + ls_split_value_ratio_place 0.8728 + the two costs). Tests: 4 new (closed form, factor 1 at the reference and identical results, value direction, cost direction). Scripts: pipeline/e096_houston_values.py (run before registration: Census inputs only), pipeline/e096_sb9_counties.py (the check).",
+   "commands": [
+    "uv run --frozen python -m pipeline.e096_houston_values --raw <scratch> --out validation/experiments/e096/houston_values.json",
+    "T5: node cli/run.ts --state 48 --sensitivity skip --out-dir outputs/w9c/t5_{before,after} --as-of 2013-04-23 --data-dir data/asof/houston_lot_size_2013 --refit {validation/experiments/e095/houston_refit | validation/experiments/e096/houston_refit} --set horizon_start_year=2014 --place 4835000 --place-county 48201 --place-structure 1 --place-components lot_size --lot-size 48201 --set horizon_years=7",
+    "Lever 2: node cli/run.ts --state {42,33,06} --sensitivity skip --out-dir outputs/w9c/{before,after}_<state> --lot-size-cap ks_sb418 (before = code at 0c729f3)",
+    "uv run --frozen python -m pipeline.e096_sb9_counties --raw <scratch> --after outputs/w9c/after_06/run_06.json --before outputs/w9c/before_06/run_06.json --out validation/experiments/e096/sb9_counties.json",
+    "make golden; make golden-ci; make test; uv run python -m levers.validate; make rules-check"
+   ],
+   "expected": "Goldens byte-identical (the code runs only with --lot-size-cap or with the new overlay parameter). T5 gross falls modestly from 1,647 (perhaps to 1,000-1,400): values beyond the Loop are 0.87 of the city. PA falls (most PA counties have lower values than Houston, and permit valuations are higher), with metropolitan Philadelphia counties gaining relative to rural ones; NH changes less. SB 9: observed activity rises with home values across California counties.",
+   "rule": "ADOPT only if all hold: (1) make golden and make golden-ci match with no --accept; (2) make test passes (with the new tests); (3) levers.validate and the Rules Gate pass; (4) NON-HOUSTON CHECK (pipeline/e096_sb9_counties.py): across California counties with at least 10,000 single-family detached homes, (a) the 90% bootstrap interval of Spearman(observed SB 9 / lot-split homes permitted 2022-2025 per 1,000 single-family detached homes, county median home value) lies above 0, and (b) Spearman(observed, the E-096 mechanism's split homes per 1,000 single-family detached homes, ks_sb418 run on California) >= 0.3 with its 90% interval above 0 (2,000 resamples, seed 96); (5) lever 2 on live PA and NH: plausibility checks true, NH tx_sb15 = 0, PA ks_sb418 and me_ld1829 five-year p50 within 0.1%-10% of the PA baseline. T5 in-sample (tuning): reported before and after, not gating, not offset. FAIL on (4): not adopted, code and yaml revert to E-095, reported to Paul as evidence that a value-based mechanism is not supported.",
+   "disclosures": "Before registration: the Census value inputs (houston_values.json) were computed, the before runs (E-095 code) were made, and only the APR table's field list was read; no SB 9 count, no after run and no T5 after value was computed. The demolition and re-platting costs are judgment. The reference is Harris County for Houston citywide (their ACS medians are equal). The beyond-Loop value ratio is from 2017-2021 (post-reform) means.",
+   "registered": "2026-10-17",
+   "decisions": "D-132",
+   "before": {
+    "T5_gross_2014_2020": "1,647 (80% 912-2,727), ratio 9.04 (E-095)",
+    "lever2_PA_ks_sb418_5y": "3,374 (1,688-6,037), 2.47% of baseline: splits 2,732",
+    "lever2_PA_me_ld1829_5y": "2,309",
+    "lever2_PA_id_s1352_5y": "876",
+    "lever2_PA_tx_sb15_5y": "44",
+    "lever2_NH_ks_sb418_5y": "373 (183-675), 1.39%: splits 279",
+    "lever2_NH_me_ld1829_5y": "272",
+    "lever2_NH_id_s1352_5y": "118",
+    "lever2_NH_tx_sb15_5y": "0"
+   }
   }
  ]
 }

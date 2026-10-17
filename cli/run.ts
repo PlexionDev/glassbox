@@ -59,6 +59,8 @@ import {
   COMMERCIAL_VARIANTS,
   type CommercialVariant,
   runLotSizeCap,
+  splitValueYield,
+  splitPencilFactor,
   LOT_SIZE_CAP_VARIANTS,
   TX_SB15_COVERED_PLACES,
   roundHomes,
@@ -229,6 +231,7 @@ const { values } = parseArgs({ options: {
 } });
 const stateFips = values.state!.padStart(2, "0");
 const REFERENCE_FIPS = "06"; // California: sibling evidence for the ADU scenario
+const SPLIT_REFERENCE_GEOID = "48201"; // Harris County, TX: Houston's citywide market for the lot-split pencil test (E-096)
 const MM_REFERENCE_GEOID = "41051"; // Multnomah County, OR (Portland): sibling for missing middle
 const CBR_PARAMS = "assumptions/levers/commercial_by_right.yaml"; // P1 lever 1 (E-078): read only with --commercial-by-right
 const FLORIDA_FIPS = "12"; // Live Local: the commercial-land lever's anchor (E-078)
@@ -1119,10 +1122,27 @@ async function main(): Promise<void> {
     // cancels with the reference equal to the county, but a borrowed rate (Pittsburgh) needs a 1-unit hazard prototype first.
     const reference: ReferenceContext = { name: `${rc.name} (lot-size reference)`, medianGrossRent: ra.median_gross_rent_usd, medianValue: ra.median_value_usd, costScaler: rc.costScaler,
       insurancePerHome: Float64Array.from({ length: draws }, (_, d) => extraInsurancePerHome(prof(refGeoid), "middle", params, d, u(d)).total) };
-    const byCounty = values["place-county"] && params.has("ls_place_eligible_share") ? new Map([[values["place-county"], get(params, "ls_place_eligible_share")]]) : undefined;
+    let byCounty = values["place-county"] && params.has("ls_place_eligible_share") ? new Map([[values["place-county"], get(params, "ls_place_eligible_share")]]) : undefined;
+    // E-096 (only when the overlay gives ls_split_value_ratio_place): the place's eligible area is valued at the ratio
+    // to the reference county's median value, and its splits are scaled by the value-based pencil test against the
+    // reference (the county itself = the citywide market): factor = share of split projects that pencil there relative
+    // to the reference. Gross homes are linear in the eligible share, so the factor is applied to it, draw by draw.
+    let splitFactor: Float64Array | undefined;
+    if (byCounty && params.has("ls_split_value_ratio_place")) {
+      const ratio = get(params, "ls_split_value_ratio_place"), bps = get(params, "vg_bps_share_of_structure_price"), landF = get(params, "ls_land_to_median_value");
+      const fees = get(params, "ls_fees_per_home"), demo = get(params, "ls_demolition_per_split"), plat = get(params, "ls_subdivision_cost_per_split");
+      const anchor = get(params, "ls_share_penciling_reference"), sigma = get(params, "yield_dispersion");
+      const v = ra.median_value_usd, valuation1 = rc.costScaler * refValuation1;
+      splitFactor = Float64Array.from({ length: draws }, (_, d) => {
+        const y = (val: number) => splitValueYield(val, valuation1 / bps[d]!, u(d), landF[d]!, fees[d]!, demo[d]!, plat[d]!);
+        return splitPencilFactor(y(v * ratio[d]!), y(v), anchor[d]!, sigma[d]!);
+      });
+      const g = values["place-county"]!, sh = byCounty.get(g)!;
+      byCounty = new Map([[g, Float64Array.from(sh, (x: number, d: number) => Math.min(1, x * splitFactor![d]!))]]);
+    }
     const r = runMinLotSizeScenario({ counties, reference, treasury10y: treasuryForProjects, years, draws, params, eligibleShare: get(params, "ls_eligible_share"),
       eligibleShareByCounty: byCounty, rateShift: shift0 / 100, costFactor: costFactorMid, premiumShift });
-    return { ...r, reference: { geoid: refGeoid, name: rc.name } };
+    return { ...r, reference: { geoid: refGeoid, name: rc.name }, splitFactor };
   };
   // Housing by right on commercial land (E-078): commercial parcels = homes × parcels per 1,000 homes (measured for
   // Pennsylvania and Florida; a judgment range elsewhere); Florida (Live Local) is the anchor whose observed rate is
@@ -1184,8 +1204,13 @@ async function main(): Promise<void> {
       placeShare = new Map<string, number>();
       for (const p of covered) placeShare.set(p.county, Math.min(1, (placeShare.get(p.county) ?? 0) + p.share_of_county_sf_detached));
     }
+    // E-096: splits go through the value-based pencil test against Houston's citywide market (Harris County's ACS
+    // median value and 1-unit permit valuation per home; loaded from the national tables like the Portland reference).
+    const hAcs = acs.get(SPLIT_REFERENCE_GEOID), hVal = valuation(permits.filter((r) => r.geoid === SPLIT_REFERENCE_GEOID), lastYear, "1");
+    if (!hAcs?.median_value_usd || !Number.isFinite(hVal)) throw new Error(`--lot-size-cap: split reference ${SPLIT_REFERENCE_GEOID} (Harris County) data missing — run \`make data\``);
+    const splitReference = { name: "Houston citywide market (Harris County, TX)", medianValue: hAcs.median_value_usd, valuationPerHome: hVal };
     const run = (v: LotSizeCapVariant, t = LOT_SIZE_CAP_VARIANTS[v]) => runLotSizeCap({ counties: contexts, baselineCountyYear: baseline.countyYearDraws!, variant: v, terms: t, years, draws, params: lp, treasury10y: treasuryForProjects,
-      placeShare, rateShift: shift0 / 100, costFactor: costFactorMid, premiumShift });
+      placeShare, splitReference, caValuationPerHome: refValuation1, rateShift: shift0 / 100, costFactor: costFactorMid, premiumShift });
     const r = run(variant);
     // E-079 plausibility checks, draw by draw: never negative; M2 factor ≥ 1 whenever a split lot holds more homes than
     // Houston's (≤ 1 when fewer); a smaller cap never lowers the subdivision uplift (checked on the same draws with every tier's cap halved).
@@ -1200,7 +1225,7 @@ async function main(): Promise<void> {
     };
     const others = (Object.keys(LOT_SIZE_CAP_VARIANTS) as LotSizeCapVariant[]).filter((x) => x !== variant && (!usesPlaces(LOT_SIZE_CAP_VARIANTS[x]) || list))
       .map((x) => ({ variant: x, five_year_total: roundRange(run(x).state.total) }));
-    return { ...r, variant, checks, covered, others };
+    return { ...r, variant, checks, covered, others, splitReference };
   };
   // Permit shot clocks / third-party review (E-080, D-116): the WY, AZ, KS and GA variants act on new 1-unit homes
   // (baseline × 1-unit share × coverage × pencil uplift); the SB 1346 proposal acts on the ADU benchmark's county pro
@@ -1969,6 +1994,7 @@ async function main(): Promise<void> {
       method: "Per county: share already in force = Σ tracked towns' weight × credit (adopted 1, partial local_adu_partial_credit, not adopted 0) × parking factor × owner factor + untracked or unknown lots × local_adu_unknown_in_force; the ADU increment is the benchmark × (1 − that share).",
     } } : {}),
     ...(lotSize ? { min_lot_size_scenario: { ...scenarioJson(lotSize), reference_county: lotSize.reference,
+      ...(lotSize.splitFactor ? { split_value_pencil_factor_place: roundTo3(range(lotSize.splitFactor)), split_value_note: "E-096: the place's eligible share × the value-based split pencil factor (place valued at ls_split_value_ratio_place × the reference's median value)" } : {}),
       method: "E-071 (off by default): missing middle's adoption mechanism and pro forma with the lot-size inputs (ls_* from the refit overlay): an owner or builder buys a house at the county median value × a land factor, splits the lot and builds u small-lot homes (net u − 1); the reference county's small-lot rate per 1,000 eligible lots, anchored to its share that pencils and shifted by this county's yield relative to the reference; eligible lots × ls_eligible_share (the place's county: ls_place_eligible_share when given); hazard costs and insurance relative to the reference; eligible lots not rescaled by lot room (the rate is per eligible lot); no homes in the first ls_delay_years reported years. With the reference equal to the county, today's rates and the default cost drift, the anchor and pro forma cancel and the rate passes through.",
       gross_homes_net_of_substitution_five_year: roundRange(range(Float64Array.from({ length: draws }, (_, d) => lotSize.grossNetOfSubstitutionCountyTotalDraws.reduce((t, c) => t + c[d]!, 0)))) } } : {}),
     ...(commercial ? { commercial_by_right_scenario: { ...scenarioJson(commercial), variant: commercial.variant, label: COMMERCIAL_VARIANTS[commercial.variant].label,
@@ -1985,7 +2011,9 @@ async function main(): Promise<void> {
       channels: { lot_splits_five_year: roundRange(lotCap.split.state.total), new_subdivisions_five_year: roundRange(lotCap.subdivision.state.total),
         lot_splits_gross_homes_net_of_substitution_five_year: roundRange(range(Float64Array.from({ length: draws }, (_, d) => lotCap.splitGrossNetOfSubstitutionCountyTotalDraws.reduce((t, c) => t + c[d]!, 0)))) },
       eligible_lots_for_splits: roundRange(lotCap.eligibleLotsTotal),
-      by_county_factors: contexts.map((c, i) => ({ geoid: c.geoid, name: c.name, density_class: c.densityClass, m2_split_factor: roundTo2(lotCap.m2Factor[i]!), subdivision_uplift: roundTo3(lotCap.subdivisionUplift[i]!),
+      split_reference: { ...lotCap.splitReference, method: "E-096: split rate x share of split projects that pencil here relative to Houston's citywide market (value of u new homes at the county median value vs buying the house, demolition, re-platting, building at the 1-unit permit valuation / BPS share, fees), pencilAfterCostRatio with the anchor and sigma; 1 at the reference" },
+      by_county_factors: contexts.map((c, i) => ({ geoid: c.geoid, name: c.name, density_class: c.densityClass, m2_split_factor: roundTo2(lotCap.m2Factor[i]!),
+        ...(lotCap.splitPencilFactor ? { market_factor: roundTo3(lotCap.marketFactor![i]!), split_pencil_factor: roundTo3(lotCap.splitPencilFactor[i]!), median_value: c.medianValue, valuation_per_home: Math.round(c.costScaler * refValuation1) } : {}), subdivision_uplift: roundTo3(lotCap.subdivisionUplift[i]!),
         lot_splits_gross_homes_net_of_substitution_five_year: roundRange(range(lotCap.splitGrossNetOfSubstitutionCountyTotalDraws[i]!)), new_subdivisions_five_year: roundRange(lotCap.subdivision.counties[i]!.total) })),
       ...(lotCap.covered.length ? { covered_places: lotCap.covered } : {}),
       other_variants: lotCap.others, plausibility_checks_by_draw: lotCap.checks,

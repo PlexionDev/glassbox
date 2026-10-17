@@ -43,6 +43,30 @@ parameters:
     evidence: judgment
     last_reviewed: 2026-10-17
 
+  - id: lsc_demolition_per_split
+    label: "Demolition and site clearing of the house bought for a split (E-096 value-based pencil test; judgment)"
+    value: 15000
+    distribution: { type: triangular, min: 8000, mode: 15000, max: 30000 }
+    units: USD per split
+    source: >-
+      Judgment for demolishing and clearing a small, old single-family house (Wegmann, Baqai and Conrad 2023, Exhibit 5:
+      the median house torn down was 1,348 sq ft, built 1936). No admissible published unit cost was found.
+    citation: judgment
+    rationale: Same in every county and in the reference; a fixed cost per split weighs more where homes are worth less.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: lsc_subdivision_cost_per_split
+    label: "Re-platting a lot for a split: survey, plat and legal costs and plat fees (E-096; judgment)"
+    value: 10000
+    distribution: { type: triangular, min: 5000, mode: 10000, max: 25000 }
+    units: USD per split
+    source: Judgment (surveying, a replat or minor subdivision application and recording, legal work); utility connections per home are in lsc_fees_per_home
+    citation: judgment
+    rationale: Same in every county and in the reference.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
   - id: lsc_houston_homes_per_split_lot
     label: "Homes on one split lot in Houston (the rate's lot yield; rounded per draw, at most 4; E-093)"
     value: 3.85
