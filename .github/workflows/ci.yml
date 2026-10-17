@@ -58,12 +58,13 @@ jobs:
         with:
           node-version-file: .nvmrc
 
-      # Only PATH/HOME and setup-uv's own cache/install locations pass through:
+      # Only PATH/HOME and setup-uv's own cache/install locations pass through (each only when set;
+      # the self-hosted runner leaves UV_CACHE_DIR unset, and an empty value breaks uv):
       # no tokens or secrets reach the run (R18).
       - name: make all (fixture mode, empty environment)
         run: >-
           env -i PATH="$PATH" HOME="$HOME"
-          UV_CACHE_DIR="$UV_CACHE_DIR" UV_PYTHON_INSTALL_DIR="$UV_PYTHON_INSTALL_DIR"
+          ${UV_CACHE_DIR:+UV_CACHE_DIR="$UV_CACHE_DIR"} ${UV_PYTHON_INSTALL_DIR:+UV_PYTHON_INSTALL_DIR="$UV_PYTHON_INSTALL_DIR"}
           make all FIXTURES=1
 
       # Golden outputs (docs/TUNING-PROGRAM.md §1): PA, NH, RI on the offline samples must match the committed
@@ -71,7 +72,7 @@ jobs:
       - name: golden outputs (fixture mode)
         run: >-
           env -i PATH="$PATH" HOME="$HOME"
-          UV_CACHE_DIR="$UV_CACHE_DIR" UV_PYTHON_INSTALL_DIR="$UV_PYTHON_INSTALL_DIR"
+          ${UV_CACHE_DIR:+UV_CACHE_DIR="$UV_CACHE_DIR"} ${UV_PYTHON_INSTALL_DIR:+UV_PYTHON_INSTALL_DIR="$UV_PYTHON_INSTALL_DIR"}
           make golden-ci
 
   rules:
