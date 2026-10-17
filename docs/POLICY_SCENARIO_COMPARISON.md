@@ -1,5 +1,7 @@
 # Policy Scenario Comparison
 
+<!-- Drafting requirement (Paul, 2026-10-17): when this document is written, the parking and fee scenario results must carry the note from docs/MODEL_AND_ASSUMPTIONS.md limit 23. Those increments are computed as a change applied to the no-reform baseline's homes, so they inherit its low bias (about 21% for the median county, D-085) and are likely understated by a similar share. The ADU, missing-middle and transit-oriented increments do not depend on the baseline level. -->
+
 This is a required deliverable and the basis for the Policy Insight &
 Interpretation criterion. Rank the benchmark scenarios you addressed, explain what drives the differences, identify which assumptions matter most, and be honest about what the tool cannot say.
 
