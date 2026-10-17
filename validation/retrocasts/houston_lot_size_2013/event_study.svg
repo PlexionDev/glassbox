@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="450" viewBox="0 0 760 450" font-family="sans-serif" font-size="11">
+<rect width="760" height="450" fill="#fff"/>
+<text x="58" y="20" font-size="13" font-weight="bold">Houston 2013 lot-size extension: 1-unit permits vs South-region cities (base 2009–11)</text>
+<rect x="487.4" y="34" width="25.3" height="260" fill="#e8f0e0"/>
+<rect x="512.7" y="34" width="25.3" height="260" fill="#e8f0e0"/>
+<rect x="537.9" y="34" width="25.3" height="260" fill="#e8f0e0"/>
+<text x="525.3" y="46" text-anchor="middle" fill="#4a6b2a">base years</text>
+<rect x="563.2" y="34" width="25.3" height="260" fill="#f3e3e3"/>
+<text x="575.8" y="58" text-anchor="middle" fill="#8a3030">2012: no data</text>
+<rect x="588.4" y="34" width="25.3" height="260" fill="#f3e3e3"/>
+<text x="601.1" y="58" text-anchor="middle" fill="#8a3030">2013: no data</text>
+<line x1="58" y1="34" x2="58" y2="294" stroke="#333"/>
+<line x1="58" y1="294.0" x2="740" y2="294.0" stroke="#eee"/>
+<line x1="54" y1="294.0" x2="58" y2="294.0" stroke="#333"/>
+<text x="52" y="298.0" text-anchor="end">-3</text>
+<line x1="58" y1="242.0" x2="740" y2="242.0" stroke="#eee"/>
+<line x1="54" y1="242.0" x2="58" y2="242.0" stroke="#333"/>
+<text x="52" y="246.0" text-anchor="end">-2</text>
+<line x1="58" y1="190.0" x2="740" y2="190.0" stroke="#eee"/>
+<line x1="54" y1="190.0" x2="58" y2="190.0" stroke="#333"/>
+<text x="52" y="194.0" text-anchor="end">-1</text>
+<line x1="54" y1="138.0" x2="58" y2="138.0" stroke="#333"/>
+<text x="52" y="142.0" text-anchor="end">0</text>
+<line x1="58" y1="86.0" x2="740" y2="86.0" stroke="#eee"/>
+<line x1="54" y1="86.0" x2="58" y2="86.0" stroke="#333"/>
+<text x="52" y="90.0" text-anchor="end">1</text>
+<line x1="58" y1="34.0" x2="740" y2="34.0" stroke="#eee"/>
+<line x1="54" y1="34.0" x2="58" y2="34.0" stroke="#333"/>
+<text x="52" y="38.0" text-anchor="end">2</text>
+<text x="14" y="164.0" transform="rotate(-90 14 164.0)" text-anchor="middle">ATT, log(1 + units)</text>
+<line x1="58" y1="138.0" x2="740" y2="138.0" stroke="#555"/>
+<text x="525.3" y="134.0" text-anchor="middle" fill="#333" font-size="10">0 = donors</text>
+<line x1="613.7" y1="34" x2="613.7" y2="294" stroke="#888" stroke-dasharray="4 3"/>
+<text x="616.7" y="290" fill="#555">reform</text>
+<text x="70.6" y="309" text-anchor="middle">1992</text>
+<rect x="66.6" y="52.4" width="8" height="190.0" fill="#cfcfcf"/>
+<circle cx="70.6" cy="203.6" r="3.5" fill="#1f4e79"/>
+<rect x="91.9" y="52.4" width="8" height="177.7" fill="#cfcfcf"/>
+<circle cx="95.9" cy="202.5" r="3.5" fill="#1f4e79"/>
+<text x="121.1" y="309" text-anchor="middle">1994</text>
+<rect x="117.1" y="58.3" width="8" height="160.3" fill="#cfcfcf"/>
+<circle cx="121.1" cy="189.7" r="3.5" fill="#1f4e79"/>
+<rect x="142.4" y="53.8" width="8" height="169.7" fill="#cfcfcf"/>
+<circle cx="146.4" cy="180.8" r="3.5" fill="#1f4e79"/>
+<text x="171.7" y="309" text-anchor="middle">1996</text>
+<rect x="167.7" y="54.5" width="8" height="163.6" fill="#cfcfcf"/>
+<circle cx="171.7" cy="178.7" r="3.5" fill="#1f4e79"/>
+<rect x="192.9" y="56.3" width="8" height="163.8" fill="#cfcfcf"/>
+<circle cx="196.9" cy="164.9" r="3.5" fill="#1f4e79"/>
+<text x="222.2" y="309" text-anchor="middle">1998</text>
+<rect x="218.2" y="58.5" width="8" height="157.3" fill="#cfcfcf"/>
+<circle cx="222.2" cy="166.4" r="3.5" fill="#1f4e79"/>
+<rect x="243.4" y="55.9" width="8" height="156.5" fill="#cfcfcf"/>
+<circle cx="247.4" cy="167.9" r="3.5" fill="#1f4e79"/>
+<text x="272.7" y="309" text-anchor="middle">2000</text>
+<rect x="268.7" y="56.6" width="8" height="148.1" fill="#cfcfcf"/>
+<circle cx="272.7" cy="158.6" r="3.5" fill="#1f4e79"/>
+<rect x="294.0" y="56.6" width="8" height="150.1" fill="#cfcfcf"/>
+<circle cx="298.0" cy="165.5" r="3.5" fill="#1f4e79"/>
+<text x="323.2" y="309" text-anchor="middle">2002</text>
+<rect x="319.2" y="59.7" width="8" height="141.1" fill="#cfcfcf"/>
+<circle cx="323.2" cy="167.6" r="3.5" fill="#1f4e79"/>
+<rect x="344.5" y="63.1" width="8" height="138.3" fill="#cfcfcf"/>
+<circle cx="348.5" cy="160.7" r="3.5" fill="#1f4e79"/>
+<text x="373.7" y="309" text-anchor="middle">2004</text>
+<rect x="369.7" y="61.0" width="8" height="137.1" fill="#cfcfcf"/>
+<circle cx="373.7" cy="159.7" r="3.5" fill="#1f4e79"/>
+<rect x="395.0" y="57.9" width="8" height="136.1" fill="#cfcfcf"/>
+<circle cx="399.0" cy="154.5" r="3.5" fill="#1f4e79"/>
+<text x="424.3" y="309" text-anchor="middle">2006</text>
+<rect x="420.3" y="69.1" width="8" height="121.7" fill="#cfcfcf"/>
+<circle cx="424.3" cy="146.5" r="3.5" fill="#1f4e79"/>
+<rect x="445.5" y="81.7" width="8" height="100.5" fill="#cfcfcf"/>
+<circle cx="449.5" cy="138.8" r="3.5" fill="#1f4e79"/>
+<text x="474.8" y="309" text-anchor="middle">2008</text>
+<rect x="470.8" y="95.3" width="8" height="77.3" fill="#cfcfcf"/>
+<circle cx="474.8" cy="136.5" r="3.5" fill="#1f4e79"/>
+<text x="525.3" y="309" text-anchor="middle">2010</text>
+<text x="575.8" y="309" text-anchor="middle">2012</text>
+<text x="626.3" y="309" text-anchor="middle">2014</text>
+<rect x="622.3" y="89.0" width="8" height="88.7" fill="#cfcfcf"/>
+<circle cx="626.3" cy="118.8" r="3.5" fill="#1f4e79"/>
+<rect x="647.6" y="83.2" width="8" height="105.0" fill="#cfcfcf"/>
+<circle cx="651.6" cy="126.3" r="3.5" fill="#1f4e79"/>
+<text x="676.9" y="309" text-anchor="middle">2016</text>
+<rect x="672.9" y="79.9" width="8" height="106.8" fill="#cfcfcf"/>
+<circle cx="676.9" cy="141.2" r="3.5" fill="#1f4e79"/>
+<rect x="698.1" y="80.9" width="8" height="112.3" fill="#cfcfcf"/>
+<circle cx="702.1" cy="132.9" r="3.5" fill="#1f4e79"/>
+<text x="727.4" y="309" text-anchor="middle">2018</text>
+<rect x="723.4" y="72.2" width="8" height="126.3" fill="#cfcfcf"/>
+<circle cx="727.4" cy="132.7" r="3.5" fill="#1f4e79"/>
+<text x="58" y="328">Dots: DiD ATT on log(1 + units), every DiD year shown; solid line at 0 = the same change as the donors; grey</text>
+<text x="58" y="342">bars: middle 90% of 505 placebo (donor) estimates per year.</text>
+<text x="58" y="356">Pre-period spread (years 1992–2008 outside the base): max |ATT| 1.26, SD 0.37; smallest scored post ATT 0.06.</text>
+<text x="58" y="370">D-084 gate: inconclusive — no attribution (failed conditions by variant — main_base_2009_2011: b, c;</text>
+<text x="58" y="384">anticipation_free_base_2006_2008: b, c).</text>
+<text x="58" y="398" font-size="10" fill="#666">Source: Census BPS place files; Houston 1992–2011 as-of build, 2014–2018 D-098 score rows, 2012–2013 left out. n = 1</text>
+<text x="58" y="412" font-size="10" fill="#666">treated city, 505 South-region donor cities.</text>
+<text x="58" y="426" font-size="10" fill="#666">Glassbox pipeline/effect_estimation.py, code c87c08d, run 2026-10-17.</text>
+</svg>

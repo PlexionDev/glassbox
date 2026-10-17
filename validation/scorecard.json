@@ -334,7 +334,7 @@
    "area": "Retrocasts",
    "metric": "Actual inside the 80% range (cases)",
    "target": "most cases; direction right in all",
-   "value": "2/2",
+   "value": "3/3",
    "status": "reported",
    "source": "validation/calibration_card.json",
    "detail": [
@@ -349,6 +349,12 @@
      "label": "design-informed retrocast (tuning, in-sample)",
      "inside_80pct": true,
      "log_error": -0.35
+    },
+    {
+     "case": "houston_lot_size_2013",
+     "label": "design-informed retrocast (tuning, in-sample)",
+     "inside_80pct": true,
+     "log_error": 0.485
     }
    ]
   },
