@@ -20,7 +20,7 @@ jurisdictions:
   - place: Kansas
     measure: SB 418 (2026, by-right housing development act) New Sec. 2; if a political subdivision that elects the section by ordinance or resolution does not act within 30 days, a licensed professional (PE), ICC-certified inspector or other approved person may review; results within 15 days; no extra fee
     primary_text: {status: verified, register_id: KS-SB418-2026, verified_by: null}
-    note: 'Register verdict "corrected" (opt-in only; not the "HOME Act"). Variant ks_sb418: clock 30 + 15 days; coverage = opt-in share (judgment 0.05-0.4). The act''s separate New Sec. 1(c)(2) deemed approval (by-right applications: 30 days, 60 with a plat, 90 with a plat of 40+ homes; exclusions for discharge permits or stormwater studies, townhouse projects of 13 or more attached units, unfinished infrastructure, flood-hazard drainage, historic review) is now in the register (verified, D-119) but not encoded: which approval stage it covers and the share of homes its exclusions remove need judgment beyond the register.'
+    note: 'Register verdict "corrected" (opt-in only; not the "HOME Act"). Variant ks_sb418, clause 2: clock 30 + 15 days; coverage = opt-in share (judgment 0.05-0.4) of the homes the act''s New Sec. 1(c)(2) deemed approval does not reach. Since E-084 (D-121) that deemed approval is clause 1 of the variant (permit_shot_clocks.yaml, Kansas). PA ks_sb418 369 (93-1,184), of which clause 2 alone 118 (30-407); NH 75, clause 2 23.'
 mechanisms:
   - mechanism: M4
     change: >-
@@ -63,13 +63,13 @@ evidence:
 limits:
   - Cannot say how often applicants use the option, how long third parties take, or what the applicant fee costs (not deducted).
   - AZ coverage and KS opt-ins are judgment, not measured.
-  - "Not modeled: KS SB 418's deemed approval for by-right applications (registered, D-119; encoding needs a stage reading and a coverage share, a follow-up); third-party inspections (construction phase)."
+  - "Not modeled: third-party inspections (construction phase). KS SB 418's deemed approval is encoded with ks_sb418 (E-084; permit_shot_clocks.yaml); a home reached by both Kansas clauses gets the deemed approval only, and opt-in is taken as independent of by-right status."
 bias:
   direction: unknown
   case: for Pennsylvania and New Hampshire what-if runs
   reason: >-
     Upward: the applicant's third-party fee is not deducted. Downward: entitlement time is untouched. Results are small
-    either way (Pennsylvania about 250 homes for az_sb1353 and 135 for ks_sb418 over five years).
+    either way (Pennsylvania about 275 homes for az_sb1353 and 118 for ks_sb418's third-party clause over five years).
 not_modeled_reason: Off by default (E-080). A what-if scenario sharing permit_shot_clocks' code and parameters.
 cross_check:
   implementation: Arizona SB 1353 (effective 2025-09-26)
@@ -81,5 +81,5 @@ cross_check:
     the Pennsylvania and New Hampshire what-if runs use the national permit-duration range, not Arizona's durations,
     and their small az_sb1353 result comes from the remedy factors and coverage judgment. Not an outcome check.
   retrocast: null
-records: [D-103, D-105, D-116, D-119, E-080, E-082]
+records: [D-103, D-105, D-116, D-119, D-121, E-080, E-082, E-084, E-085]
 last_reviewed: "2026-10-17"
