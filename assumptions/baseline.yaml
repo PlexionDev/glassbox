@@ -80,6 +80,7 @@ parameters:
       structural what-if, outside the published range, and the Sobol panel
       (E-061, validation/sensitivity_sobol.json, configuration B) shows how
       much of the parking and fee variance φ ∈ {0, 0.5, 1} would add.
+    evidence_table: validation/evidence/k11_trend_persistence.json
     last_reviewed: 2026-10-16
 
   - id: shock_cap_log
@@ -123,12 +124,14 @@ parameters:
     source: Modeling judgment; ρ itself is estimated from the state's county permit history
     citation: "Nickell (1981), Econometrica 49(6): short-panel bias correction used in the estimate"
     rationale: >-
-      Each run estimates ρ by pooling the state's counties (about 0.55–0.66
-      for most states after the bias correction) and draws ρ uniformly within
+      Each run estimates ρ by pooling the state's counties (it varies by state
+      after the bias correction: about 0.42 for PA and 0.27 for NH in the
+      2026-10-17 runs; see docs/EVIDENCE-BASE.md K11) and draws ρ uniformly within
       ± this half-width, so the range carries estimation uncertainty. States
       with few counties (Rhode Island has five) get a noisier estimate; the
       run reports the number of counties behind it.
     evidence: judgment
+    evidence_table: validation/evidence/k11_trend_persistence.json
     last_reviewed: 2026-10-14
 
   - id: treasury_10y_shift_pp

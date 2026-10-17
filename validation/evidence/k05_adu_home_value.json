@@ -1,0 +1,119 @@
+{
+ "key": "K5",
+ "title": "ADU uptake vs home values (adu_uptake_home_value_elasticity)",
+ "glassbox_ids": [
+  "adu_uptake_home_value_elasticity"
+ ],
+ "literature_quantity": "Elasticity of ADU production per lot with respect to local home values (protocol). Convertible evidence found is with respect to tract rent, a related but different quantity; it is tabled and compared under the protocol rule, and the difference is explained in the action.",
+ "protocol": "validation/evidence/protocol.json",
+ "searched": "2026-10-17",
+ "searches": [
+  {
+   "index": "web / Google Scholar",
+   "terms": "accessory dwelling unit permits regression home values parcel-level determinants Los Angeles Portland Seattle",
+   "date": "2026-10-17",
+   "hits_screened": 10
+  },
+  {
+   "index": "web / Google Scholar (extended)",
+   "terms": "accessory dwelling construction likelihood median home value property value regression odds ratio census tract determinants",
+   "date": "2026-10-17",
+   "hits_screened": 10
+  },
+  {
+   "index": "NYU Furman Center, HUD Cityscape",
+   "terms": "Marantz Elmendorf Kim Evaluating California's Accessory Dwelling Unit Reforms (full text, Table 4, Table 3)",
+   "date": "2026-10-17",
+   "hits_screened": 2
+  },
+  {
+   "index": "Terner Center",
+   "terms": "Reaching California's ADU Potential (2020), Table 3 logit signs",
+   "date": "2026-10-17",
+   "hits_screened": 1
+  }
+ ],
+ "studies": [
+  {
+   "id": "marantz_elmendorf_kim_2023_rent",
+   "authors": "Marantz, N.J.; Elmendorf, C.S.; Kim, Y.B.",
+   "year": 2023,
+   "title": "Evaluating California's Accessory Dwelling Unit Reforms: Preliminary Evidence and Lessons for State Governments",
+   "venue": "NYU Furman Center, 'Learning from Land Use Reforms' series (also Cityscape 25(2), HUD PD&R, 2023)",
+   "url": "https://furmancenter.org/files/Evaluating_California%E2%80%99s_Accessory_Dwelling_Unit_Reforms_508.pdf",
+   "place": "California: incorporated, urbanized cities in the Bay Area and Southern California",
+   "data_years": "ADU permits 2018-2021; ACS tract rents",
+   "sample": "3,569,148 single-family parcels (1,000 sq ft to 2 acres, at most four structures)",
+   "method": "random-effects logit of an ADU permit on the parcel (parcel, tract and city covariates; city random effects)",
+   "quantity": "Elasticity of the odds (about the probability, as permits are rare) of an ADU permit on a parcel with respect to tract median gross rent, at the sample mean rent",
+   "estimate": -0.566,
+   "units": "elasticity (% change in ADU permit odds per 1% higher tract rent)",
+   "se": 0.022,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "SE from the odds-ratio SE (0.006 / 0.83 on the log scale) by the same scaling. Nonlinear: rent quintile 2 has odds 1.17 vs quintile 1, quintile 5 has 0.65.",
+   "conversion": "Odds ratio 0.83 per one SD of tract median gross rent (SD $567, mean $1,723; Table 3). ln(0.83) / 567 x 1,723 = -0.566. SE: (0.006 / 0.83) / 567 x 1,723 = 0.022. Odds ratio is close to the rate ratio because about 1% of parcels got a permit.",
+   "location_in_source": "Table 4 (pooled model, column 1), Table 3 (rent mean and SD), Table A-1 (annual models 0.82-0.86)",
+   "verified": "fulltext",
+   "comparable_group": "K5 ADU permit elasticity to tract rent (within California cities)",
+   "notes": "Rent, not home value; the model holds the city effect and tract vacant land fixed. Tract rents topcoded in ACS were filled from census microdata, and missing rents imputed from home values. One control (tract vacant land) uses a restricted data source; citing the paper is allowed by Paul's ruling (D-106, 2026-10-17), and Glassbox does not use that source. Same parcel sample as the K4 reference rate."
+  }
+ ],
+ "excluded": [
+  {
+   "citation": "Chapple, Garcia, Gorska et al. (2020), Reaching California's ADU Potential, Terner Center and Center for Community Innovation, Table 3",
+   "reason": "Direction only, not convertible: parcel logits report signs, not magnitudes. Statewide, home value is positive for permits and completions while median rent is negative for permits, holding both in the model. Supports the sign Glassbox assumes for home value beyond rent."
+  },
+  {
+   "citation": "Brueckner (2024), ADUs in Los Angeles: where are they located and by how much do they raise property value?, Real Estate Economics 52(3); Thomaz (2020) working paper",
+   "reason": "Different quantity: the effect of an ADU on the parcel's value (7-9% published), not ADU uptake per lot with respect to home values. Location model found higher neighbourhood income lowers ADU presence (direction only, full text not reached)."
+  },
+  {
+   "citation": "Marantz, Elmendorf and Kim (2023), Cityscape 25(2) version",
+   "reason": "Same estimate as the Furman report (duplicate); the HUD PDF returned empty, so the report's Table 4 is used."
+  },
+  {
+   "citation": "Seattle OPCD ADU Annual Report 2022",
+   "reason": "Different quantity: tract income vs ADU permits, reported as not significant (R squared 0.035); no home-value elasticity."
+  }
+ ],
+ "syntheses": [
+  {
+   "group": "ADU permit elasticity to tract rent, within California cities",
+   "method": "range",
+   "scale": "linear",
+   "studies": [
+    "marantz_elmendorf_kim_2023_rent"
+   ],
+   "why": "One convertible study, so no pooling. It measures rent, not home value: the closest convertible quantity found.",
+   "glassbox": {
+    "id": "adu_uptake_home_value_elasticity"
+   },
+   "action": "justified (D-106; weak evidence, n 1, different quantity)",
+   "action_note": "Glassbox's beta is a home-value elasticity applied on top of the rental pro forma, which already raises uptake where rents are higher; it is fitted across California counties (E-011, D-064) and tested out of state (E-051, E-052). The Furman estimate is a within-city, cross-tract rent elasticity, so it answers a different question. The Terner Center logits, with both variables in the model, find home value positive and rent negative, the same split Glassbox uses. No range change.",
+   "result": {
+    "n": 1,
+    "min": -0.566,
+    "q1": -0.566,
+    "median": -0.566,
+    "q3": -0.566,
+    "max": -0.566
+   },
+   "glassbox_range": {
+    "min": 0.8,
+    "central": 1.2,
+    "max": 2.5,
+    "how": "assumptions/scenarios.yaml:adu_uptake_home_value_elasticity triangular distribution"
+   },
+   "comparison": {
+    "deviates": true,
+    "flags": [
+     "central value 1.20 outside the min-max of the estimates [-0.566, -0.566]",
+     "range [0.800, 2.50] excludes the literature centre -0.566"
+    ],
+    "glassbox_central_vs_literature": "above"
+   }
+  }
+ ],
+ "gaps": "No study found that reports a convertible elasticity of ADU uptake with respect to home values. Not obtained: the Cityscape PDF (empty response), Brueckner 2024 full text (location model magnitudes), Volker and Handy, Gabbe, Wegmann and Chapple, Auckland determinants papers. The Terner Center 2020 Figure 5 (permits by zip home-value quartile) has no quartile values in the text, so it cannot be converted."
+}

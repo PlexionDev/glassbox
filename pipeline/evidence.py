@@ -250,6 +250,11 @@ def derived_glassbox(name: str, params: dict[str, dict]) -> dict:
 def glassbox_range(spec: dict, params: dict[str, dict]) -> dict:
     if "derived" in spec:
         g = derived_glassbox(spec["derived"], params)
+    elif "reported" in spec:
+        # A quantity the model estimates at run time rather than holding in assumptions/*.yaml (e.g. the baseline's
+        # persistence rho, printed in each run's persistence block); the spec records the reported numbers and where.
+        r = spec["reported"]
+        g = {"min": r["min"], "central": r["central"], "max": r["max"], "how": r["how"]}
     else:
         p = params[spec["id"]]
         g = dist_range(p)
