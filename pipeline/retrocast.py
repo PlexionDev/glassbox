@@ -280,11 +280,14 @@ def build(case_id: str) -> Path:
             if s["case_id"] != case_id and bp._region(st) == region and y >= s["first_sealed_year"]:
                 raise SystemExit(f"{case_id}: BPS {region[0]} region place files for {s['first_sealed_year']}–{y} hold sealed outcome years "
                                  f"of {s['case_id']} ({s.get('geoid') or 'state ' + st}); pre-register that case first")
-        src = {"fetch": {"places": [geoid], "years": [2000, y]}}
+        # From 2000 by default; a case whose cutoff leaves fewer years than the fit window starts earlier
+        # (place.history_from, e.g. 1990 for Houston as of 2013: E-071).
+        y0 = int(case["place"].get("history_from", 2000))
+        src = {"fetch": {"places": [geoid], "years": [y0, y]}}
         raw, recs = _fetch(f"bps_place_{case_id}", bp.files(src))  # per case: no shared cache of region files
         bp.clean(raw, src).write_parquet(out / "permits_place_annual.parquet", compression="snappy")
         last_year["permits_place_annual"] = y
-        record("permits_place_annual", "real_time", f"BPS annual place files 2000–{y} (final when released)", "census_bps_place", f"2000–{y}", recs)
+        record("permits_place_annual", "real_time", f"BPS annual place files {y0}–{y} (final when released)", "census_bps_place", f"{y0}–{y}", recs)
 
     (out / "provenance.json").write_text(json.dumps({"mode": "asof", "case_id": case_id, "as_of_date": case["as_of_date"], "sources": sources}, indent=1) + "\n")
     manifest = {"case_id": case_id, "as_of_date": case["as_of_date"], "acs_vintage": v, "acs_newest_built_from": newest, "last_year": last_year,
@@ -353,17 +356,22 @@ def refit(case_id: str) -> None:
                     "--write-range-errors", str(dest / "baseline_range_errors.json")],
                    cwd=ROOT, check=True)
     print(f"refit {case_id}: range errors from origins {origins} → {(dest / 'baseline_range_errors.json').relative_to(ROOT)}")
-    if (case.get("place") or {}).get("structure") == "2-4":
-        place_2_4_refit(case, data, origins, dest)
+    if (case.get("place") or {}).get("structure") in PLACE_STRUCTURES:
+        place_structure_refit(case, data, origins, dest, case["place"]["structure"])
 
 
-PLACE_MIN_MEAN = 10  # cities whose 2–4 unit series averages at least this many units a year (comparable volatility)
+PLACE_MIN_MEAN = 10  # cities whose series averages at least this many units a year (comparable volatility)
+# City series a case may be scored on: structure → (BPS measures summed, range-error file stem and type key, label).
+# "1" (E-071, Houston): units in 1-unit buildings.
+PLACE_STRUCTURES = {"2-4": (("units_2", "units_34"), "place_2_4", "2–4 unit"), "1": (("units_1",), "place_1", "1-unit")}
 
 
-def place_2_4_refit(case: dict, data: Path, origins: list[int], dest: Path) -> None:
-    """City 2–4 unit range widths (D-072): back-test the 2–4 unit series of the other cities in the case's BPS region
-    (place files already downloaded up to the as-of year), every city with a full record that averages at least
-    PLACE_MIN_MEAN units a year, the case's own city left out; one pool of centred log errors."""
+def place_structure_refit(case: dict, data: Path, origins: list[int], dest: Path, structure: str = "2-4") -> None:
+    """City range widths (D-072; E-071 for 1-unit series): back-test the chosen structure's series (2–4 unit or
+    1-unit buildings) of the other cities in the case's BPS region (place files already downloaded up to the as-of
+    year), every city with a full record that averages at least PLACE_MIN_MEAN units a year, the case's own city left
+    out; one pool of centred log errors."""
+    measures, stem, label = PLACE_STRUCTURES[structure]
     from adapters.national import census_bps_place as bp
     last = json.loads((data / "asof_manifest.json").read_text())["last_year"]["permits_place_annual"]
     raw = RAW_ROOT / f"bps_place_{case['id']}"
@@ -380,16 +388,16 @@ def place_2_4_refit(case: dict, data: Path, origins: list[int], dest: Path) -> N
     rows = [r for r in rows if not any(r["state_fips"] == st and r["year"] >= y0 for st, y0 in state_seals)]
     own = {r["state_fips"] + r["bps_id"] for r in rows if r["state_fips"] + r["fips_place"] in exclude}
     df = (pl.DataFrame([{"geoid": r["state_fips"] + r["bps_id"], "state_fips": r["state_fips"], "county_name": r["place_name"], "year": r["year"],
-                         "units_total": r["units_2"] + r["units_34"]} for r in rows])
+                         "units_total": sum(r[m] for m in measures)} for r in rows])
           .group_by("geoid", "state_fips", "year").agg(pl.col("county_name").first(), pl.col("units_total").sum())
           .filter(~pl.col("geoid").is_in(list(own))))
     full = df.group_by("geoid").agg(n=pl.len(), m=pl.col("units_total").mean()).filter((pl.col("n") == last - 1990 + 1) & (pl.col("m") >= PLACE_MIN_MEAN))
     df = df.filter(pl.col("geoid").is_in(full["geoid"].to_list()))
-    tmp = _mkdir(ROOT / "outputs/retrocasts" / case["id"] / "place_2_4_backtest_data")
+    tmp = _mkdir(ROOT / "outputs/retrocasts" / case["id"] / f"{stem}_backtest_data")
     df.write_parquet(tmp / "permits_county_annual.parquet", compression="snappy")
     for t in ("acs5_housing", "county_land_area"):
         shutil.copyfile(data / f"{t}.parquet", tmp / f"{t}.parquet")
-    out = dest / "place_2_4_range_errors.json"
+    out = dest / f"{stem}_range_errors.json"
     subprocess.run(["node", "cli/baseline-backtest.ts", "--data-dir", str(tmp.relative_to(ROOT)), "--origins", ",".join(map(str, origins)),
                     "--geography", "place", "--out", str(tmp / "backtest.json"), "--write-range-errors", str(out)], cwd=ROOT, check=True, capture_output=True)
     j = json.loads(out.read_text())
@@ -397,10 +405,13 @@ def place_2_4_refit(case: dict, data: Path, origins: list[int], dest: Path) -> N
     errs.sort()
     # Cities actually scored: the back-test skips a state with a single eligible city (no persistence estimate).
     scored = len({r["g"] for r in json.loads((tmp / "backtest.json").read_text())["rows"]})
-    j = {"description": f"Centred log errors of five-year totals of units in 2–4 unit buildings: {scored} cities of the BPS {region[0]} region scored ({full.height} eligible — full 1990–{last} record, mean ≥ {PLACE_MIN_MEAN} a year, the case's city left out — less those alone in their state), origins {', '.join(map(str, origins))}; one pool for the city's 2–4 unit baseline (D-072).",
-         "cities_scored": scored, "cities_eligible": full.height, "by_type": {"place_2_4": {"errors": errs}}}
+    j = {"description": f"Centred log errors of five-year totals of units in {label} buildings: {scored} cities of the BPS {region[0]} region scored ({full.height} eligible — full 1990–{last} record, mean ≥ {PLACE_MIN_MEAN} a year, the case's city left out — less those alone in their state), origins {', '.join(map(str, origins))}; one pool for the city's {label} baseline (D-072{'' if structure == '2-4' else ', E-071'}).",
+         "cities_scored": scored, "cities_eligible": full.height, "by_type": {stem: {"errors": errs}}}
     out.write_text(json.dumps(j) + "\n")
-    print(f"refit {case['id']}: city 2–4 range errors from {scored} cities ({len(errs)} errors) → {out.relative_to(ROOT)}")
+    print(f"refit {case['id']}: city {label} range errors from {scored} cities ({len(errs)} errors) → {out.relative_to(ROOT)}")
+
+
+place_2_4_refit = place_structure_refit  # former name (D-072)
 
 
 def _mkdir(p: Path) -> Path:
@@ -536,17 +547,20 @@ def apply_fresh_rule(rule: dict, q: dict, benchmarks: dict, y: float) -> dict:
 
 
 def last5_average(case: dict, data: Path, years: int) -> dict:
-    """Simple benchmark: the pooled average of the last five as-of years × the number of forecast years."""
-    if (case.get("place") or {}).get("structure") != "2-4":
-        raise SystemExit(f"{case['id']}: the last-5-year benchmark is defined for city 2–4 unit cases; define it in the case file first")
+    """Simple benchmark: the pooled average of the last five as-of years × the number of forecast years, on the case's
+    city series (PLACE_STRUCTURES: 2–4 unit or 1-unit buildings)."""
+    structure = (case.get("place") or {}).get("structure")
+    if structure not in PLACE_STRUCTURES:
+        raise SystemExit(f"{case['id']}: the last-5-year benchmark is defined for city structure cases ({', '.join(PLACE_STRUCTURES)}); define it in the case file first")
+    measures, _, label = PLACE_STRUCTURES[structure]
     last = json.loads((data / "asof_manifest.json").read_text())["last_year"]["permits_place_annual"]
     df = pl.read_parquet(data / "permits_place_annual.parquet").filter(pl.col("year").is_between(last - 4, last))
     if "geoid" in df.columns:
         df = df.filter(pl.col("geoid") == case["place"]["geoid"])
     if df["year"].n_unique() != 5:
         raise SystemExit(f"{case['id']}: the as-of place table lacks some of {last - 4}–{last}")
-    per_year = df.group_by("year").agg((pl.col("units_2").fill_null(0) + pl.col("units_34").fill_null(0)).sum().alias("u"))["u"].mean()
-    return {"value": round(per_year * years, 1), "what": f"mean units in 2–4 unit buildings {last - 4}–{last} (as-of data) × {years} forecast years"}
+    per_year = df.group_by("year").agg(pl.sum_horizontal([pl.col(m).fill_null(0) for m in measures]).sum().alias("u"))["u"].mean()
+    return {"value": round(per_year * years, 1), "what": f"mean units in {label} buildings {last - 4}–{last} (as-of data) × {years} forecast years"}
 
 
 def _case_sha(case_id: str) -> str:
@@ -578,6 +592,10 @@ def extract(run: dict, forecast: dict) -> dict:
             if "structure_2_4" not in p:
                 raise SystemExit("with_reform_2_4 needs a run with --place-structure 2-4")
             return p["structure_2_4"]["with_reform_five_year_total"]
+        if measure in ("with_reform_1", "baseline_1"):  # E-071: city 1-unit series with the lot-size scenario
+            if "structure_1" not in p:
+                raise SystemExit(f"{measure} needs a run with --place-structure 1")
+            return p["structure_1"]["with_reform_five_year_total" if measure == "with_reform_1" else "baseline_five_year_total"]
         return p["baseline"]["five_year_total"] if measure == "baseline" else p["scenarios"][scen][
             "increment_vs_baseline_five_year" if measure == "increment" else "with_reform_five_year_total"]
     if measure == "baseline":
@@ -629,6 +647,13 @@ def prereg(case_id: str) -> None:
             cmd += ["--place-structure", case["place"]["structure"]]
         if case["place"].get("components"):
             cmd += ["--place-components", ",".join(case["place"]["components"])]
+    if case.get("lot_size_reference_county"):  # E-071: the minimum-lot-size scenario, priced against this county
+        ref = str(case["lot_size_reference_county"])
+        if not (len(ref) == 5 and ref.isdigit()):
+            raise SystemExit(f"{case_id}: lot_size_reference_county must be a 5-digit county FIPS")
+        if ref != (case.get("place") or {}).get("county") and not case.get("lot_size_reference_note"):
+            raise SystemExit(f"{case_id}: lot_size_reference_county differs from place.county; say why in lot_size_reference_note")
+        cmd += ["--lot-size", ref]
     for k, val in (case.get("pins") or {}).items():  # case-level settings, e.g. the benchmark's unit cap
         cmd += ["--set", f"{k}={val}"]
     if case["forecast"].get("years"):
@@ -665,6 +690,7 @@ def prereg(case_id: str) -> None:
         if f.get("years"):
             raise SystemExit(f"{case_id}: fresh benchmarks are defined for the full forecast window; scoring years need their own benchmark definition first")
         base_q = (run["place"]["structure_2_4"]["baseline_five_year_total"] if f.get("measure") == "with_reform_2_4"
+                  else run["place"]["structure_1"]["baseline_five_year_total"] if f.get("measure") == "with_reform_1"
                   else extract(run, {**f, "measure": "baseline"}))
         fresh["benchmarks"] = {"no_reform_baseline_median": {"value": base_q["p50"], "what": "the model's no-reform baseline median, same quantity", "quantiles": base_q},
                                "last5_average_x_years": last5_average(case, data, len(run["forecast_years"])),

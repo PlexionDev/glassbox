@@ -32,7 +32,9 @@ Why:    "Did the forecast contain what happened" (the score) does not say which 
         counterfactual and effect with the model's baseline and increment does (program §3 Stage C) — but only when
         the estimate passes the gate (D-084).
 Output: validation/retrocasts/<case>/effect_estimation.json and event_study.svg
-Usage:  uv run python -m pipeline.effect_estimation {ca_adu_2017|mpls_2040_2019}
+        houston_lot_size_2013 — Houston units in 1-unit buildings (D-098): 1992–2011 from the as-of build, 2014–2018 from the
+          score record; donors: South-region cities with ≥ 200 1-unit permits a year (no sealed year in 1992–2018).
+Usage:  uv run python -m pipeline.effect_estimation {ca_adu_2017|mpls_2040_2019|houston_lot_size_2013}
 """
 
 from __future__ import annotations
@@ -606,9 +608,103 @@ def mpls_2040_2019() -> dict:
     return res
 
 
+HOU_DONOR_MIN_MEAN = 200  # South-region cities averaging at least this many 1-unit permits a year before the reform
+
+
+def houston_lot_size_2013() -> dict:
+    """Houston 2013 lot-size extension (D-098, E-071): City of Houston units in 1-unit buildings, 1992–2011 from the
+    as-of build, 2012–2013 (reform year; left out of fit and evaluation) not used, 2014–2018 only from the D-098 score
+    record; donors: other South-region cities averaging ≥ HOU_DONOR_MIN_MEAN 1-unit permits a year over 1992–2011
+    with full 1992–2018 records, every place listed as sealed left out (none of their sealed years is in 1992–2018)."""
+    from pipeline.retrocast import may_load_outcomes
+    if not may_load_outcomes("houston_lot_size_2013"):  # before any read or download: the South files 2014–2018 hold the outcome
+        raise SystemExit("houston_lot_size_2013: outcomes are sealed until prereg.json is committed (run after scoring)")
+    from adapters.national import census_bps_place as bp
+    case_dir = CASE_OUT / "houston_lot_size_2013"
+    score = json.loads((case_dir / "score.json").read_text())
+    pre_years, post = list(range(1992, 2012)), list(range(2014, 2019))
+    asof = pl.read_parquet(ROOT / "data/asof/houston_lot_size_2013/permits_place_annual.parquet").filter(pl.col("geoid") == "4835000")
+    hou = {int(r["year"]): float(r["units_1"]) for r in asof.iter_rows(named=True) if r["year"] >= 1992}
+    hou |= {int(y): float(v) for y, v in score["outcome_notes"]["by_year"].items()}  # D-098 rows only
+    assert all(y in hou for y in pre_years + post)
+    if any(s.get("state") and bp._region(s["state"])[1] == "so" and s["first_sealed_year"] <= 2018 for s in sealed_places()):
+        raise SystemExit("a South-region state is sealed within 1992–2018: donors would need another region")
+    listed = json.loads((ROOT / "validation/retrocasts/fresh_cases.json").read_text()).get("sealed_places", [])
+    if any(x.get("geoid") and bp._region(x["geoid"][:2])[1] == "so" and x["first_sealed_year"] <= 2018 for x in listed):
+        raise SystemExit("a South-region place is sealed within 1992–2018")
+    sealed_geo = {x["geoid"] for x in listed if x.get("geoid")}
+    raw, _ = _fetch("bps_place_effect_so", [(f"https://www2.census.gov/econ/bps/Place/South%20Region/so{y}a.txt", f"so{y}a.txt") for y in range(1992, 2019)])
+    donors: dict[str, dict[int, float]] = {}
+    hou_ids, sealed_ids = set(), set()
+    for y in range(1992, 2019):
+        for r in bp._rows(raw / f"so{y}a.txt"):
+            k = r["state_fips"] + r["bps_id"]
+            if r["state_fips"] + r["fips_place"] == "4835000":
+                hou_ids.add(k)
+            if r["state_fips"] + r["fips_place"] in sealed_geo:
+                sealed_ids.add(k)
+            donors.setdefault(k, {}).setdefault(y, 0.0)
+            donors[k][y] += r["units_1"]
+    yrs = pre_years + post
+    donors = {k: v for k, v in donors.items() if k not in hou_ids | sealed_ids and all(y in v for y in yrs)
+              and sum(v[y] for y in pre_years) / len(pre_years) >= HOU_DONOR_MIN_MEAN}
+    hp = {y: hou[y] for y in yrs}
+    # Variants: main (base 2009–11, synthetic control fitted 1997–2011) and anticipation-free (the urban-area expansion
+    # was proposed publicly from 2009 and again in late 2011: base 2006–08, fitted 1997–2008, 2009–11 out of the fit).
+    specs = {"main_base_2009_2011": ([2009, 2010, 2011], list(range(1997, 2012))),
+             "anticipation_free_base_2006_2008": ([2006, 2007, 2008], list(range(1997, 2009)))}
+    variants = {name: run_variant(sc_treated=hp, sc_donors=donors, sc_pre=sc_pre, sc_post=post, did_treated={"houston": hp},
+                                  did_controls=donors, did_groups={k: [k] for k in donors}, did_years=yrs, did_pre=pre_years,
+                                  base=b, scored=post, did_stat="mean_post_att")
+                for name, (b, sc_pre) in specs.items()}
+    g = gate(variants)
+    main = variants["main_base_2009_2011"]
+    base = specs["main_base_2009_2011"][0]
+    sc = synth(hp, donors, list(range(1997, 2012)), post)
+    fake = synth(hp, donors, list(range(1997, 2006)), list(range(2006, 2012)))
+    placebo_att = {y: [] for y in yrs if y not in base}
+    for k in sorted(donors):
+        r = did({k: donors[k]}, {j: v for j, v in donors.items() if j != k}, yrs, base, post)
+        for y, v in r["att_log_by_year"].items():
+            placebo_att[y].append(v)
+    run = json.loads((ROOT / "outputs/retrocasts/houston_lot_size_2013/run_48.json").read_text())
+    s1 = run["place"]["structure_1"]
+    model = {"baseline_2014_2018": s1["baseline_five_year_total"], "min_lot_size_added": s1["min_lot_size_gross_homes_added"],
+             "with_reform": s1["with_reform_five_year_total"]}
+    actual = sum(hou[y] for y in post)
+    sens = {name: {"did_effect_units": v["did"]["effect_scored_units"], "synthetic_effect_units": v["synthetic_control"]["effect_scored_units"]}
+            for name, v in variants.items()}
+    all_eff = [x for s_ in sens.values() for x in s_.values()]
+    passed = g["label"] == EFFECT
+    unattributed = {name: {"synthetic_control": {"counterfactual_units": v["synthetic_control"]["counterfactual_scored_units"],
+                                                 "actual_minus_counterfactual": v["synthetic_control"]["effect_scored_units"]},
+                           "did": {"counterfactual_units": v["did"]["counterfactual_scored_units"],
+                                   "actual_minus_counterfactual": v["did"]["effect_scored_units"]}}
+                    for name, v in variants.items()}
+    attribution = {"label": EFFECT if passed else "inconclusive",
+                   "note": "" if passed else ("No model-vs-effect comparison is drawn: the effect estimate did not pass the D-084 gate, so the "
+                                              "scored miss cannot be split between the city baseline and the lot-size increment."),
+                   "point_values_not_attributed": unattributed}
+    res = {"case": "houston_lot_size_2013", "outcome": "units in 1-unit buildings, City of Houston, BPS place files",
+           "rows_used": "Houston 1992–2011 from the as-of build; 2014–2018 from score.json (D-098); 2012–2013 not used (reform year and the year before it, outside both fits); South-region donor cities 1992–2018 (no sealed year in that span)",
+           "donors": len(donors), "donor_rule": f"South-region cities with full 1992–2018 records averaging ≥ {HOU_DONOR_MIN_MEAN} 1-unit permits a year over 1992–2011; Houston and every listed sealed place left out",
+           "actual_2014_2018": actual, "result_label": g["label"], "gate": g,
+           "variants": {k: _public(v) for k, v in variants.items()},
+           "base_year_sensitivity": {"by_variant": sens, "effect_range_units": [min(all_eff), max(all_eff)]},
+           "synthetic_control_main_detail": sc, "synthetic_placebo_time": _time_placebo(fake, sc, 2006, "effect_units_2006_2011"),
+           "fit_window": "synthetic control fitted on 1997–2011 (main) or 1997–2008, evaluated on 2014–2018; 2012–2013 gap years; DiD base = mean of 2009–2011 (main) or 2006–2008",
+           "model": model, "attribution": attribution}
+    svg_event_study("Houston 2013 lot-size extension: 1-unit permits vs South-region cities (base 2009–11)", main["_did_raw"]["att_log_by_year"],
+                    placebo_att, 2014, case_dir / "event_study.svg", base=base, gap_years=[2012, 2013], y_label="log(1 + units)",
+                    caption=_caption(main, placebo_att, g, "log(1 + units)"),
+                    footer=[f"Source: Census BPS place files; Houston 1992–2011 as-of build, 2014–2018 D-098 score rows, 2012–2013 left out. n = 1 treated city, {len(donors)} South-region donor cities.",
+                            f"Glassbox pipeline/effect_estimation.py, {_run_stamp()}."])
+    return res
+
+
 def main() -> int:
     case = sys.argv[1]
-    res = {"ca_adu_2017": ca_adu_2017, "mpls_2040_2019": mpls_2040_2019}[case]()
+    res = {"ca_adu_2017": ca_adu_2017, "mpls_2040_2019": mpls_2040_2019, "houston_lot_size_2013": houston_lot_size_2013}[case]()
     (CASE_OUT / case / "effect_estimation.json").write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
     print(json.dumps({"case": case, "gate": res["gate"]["failed_conditions"], "label": res["result_label"],
                       "sensitivity": res["base_year_sensitivity"]}, indent=1, ensure_ascii=False))

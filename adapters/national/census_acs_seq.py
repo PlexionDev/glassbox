@@ -12,7 +12,7 @@ Output: table `acs5_housing` (same schema as census_acs, plus summary_level 160 
         retrocast's as-of data folder (pipeline.retrocast), never into data/processed.
 Source: https://www2.census.gov/programs-surveys/acs/summary_file/ (public domain).
 Note:   Newest-homes columns: B25034/B25107 line 2 is "built YYYY or later", YYYY from the release's lookup file
-        (2010 in the 2011–2014 releases, 2014 in 2015–2020),
+        (2005 in the 2011 release, 2010 in 2012–2014, 2014 in 2015–2020),
         not "2020 or later"; the column keeps its name so the model reads it unchanged (the as-of manifest records the year). The other year-built bands
         (B25034 lines 3–10) mean different years in each vintage, so only the lines in LABELS are kept; the rest
         are left empty rather than mislabelled.
@@ -33,6 +33,13 @@ from adapters.national.census_acs import COLUMNS
 TABLE = "acs5_housing"
 BASE = "https://www2.census.gov/programs-surveys/acs/summary_file/"
 LOOKUP = "ACS_5yr_Seq_Table_Number_Lookup.txt"
+# Releases whose lookup file sits elsewhere (saved under LOOKUP all the same): the 2007–2011 release (E-071, Houston
+# 2013 retrocast) keeps it under documentation/5_year/user_tools/ with other header names (HEADER_ALIASES).
+LOOKUP_PATHS = {2011: "documentation/5_year/user_tools/Sequence_Number_and_Table_Number_Lookup.txt"}
+HEADER_ALIASES = {"seq": "Sequence Number", "Line Number Decimal M Lines": "Line Number", "position": "Start Position", "Long Table Title": "Table Title"}
+# Lines whose number differs between releases, found by their label: B25034's oldest band is line 11 from the
+# 2012 release on and line 10 in the 2011 release (one band fewer: "Built 2005 or later" is its newest).
+FIND_BY_LABEL = {("b25034", "011")}
 KEEP_LEVELS = {"040", "050", "160"}
 STATE_DIRS = {
     "01": ("Alabama", "al"), "02": ("Alaska", "ak"), "04": ("Arizona", "az"), "05": ("Arkansas", "ar"), "06": ("California", "ca"),
@@ -48,8 +55,8 @@ STATE_DIRS = {
     "53": ("Washington", "wa"), "54": ("WestVirginia", "wv"), "55": ("Wisconsin", "wi"), "56": ("Wyoming", "wy"),
 }
 # Expected line labels (prefix, case-insensitive) for every column we keep; "{newest}" = the release's newest
-# year-built band ("built YYYY or later", YYYY read from the lookup file: 2010 in the 2011–2014 releases, 2014 in
-# 2015–2020). Columns in census_acs.COLUMNS that are deliberately not read are listed in SKIP.
+# year-built band ("built YYYY or later", YYYY read from the lookup file: 2005 in the 2011 release, 2010 in
+# 2012–2014, 2014 in 2015–2020). Columns in census_acs.COLUMNS that are deliberately not read are listed in SKIP.
 LABELS = {
     ("b25001", "001"): "total", ("b25024", "001"): "total", ("b25024", "002"): "1, detached", ("b25024", "003"): "1, attached",
     ("b25024", "004"): "2", ("b25024", "005"): "3 or 4", ("b25024", "006"): "5 to 9", ("b25024", "007"): "10 to 19",
@@ -89,7 +96,7 @@ def _lookup_cells(text: str, vintage: int) -> dict[str, dict[str, int]]:
     if unlabelled:
         raise ValueError(f"census_acs.COLUMNS lines with no expected label (add to LABELS or SKIP): {unlabelled}")
     rows = list(csv.reader(io.StringIO(text)))
-    head = {h.strip(): i for i, h in enumerate(rows[0])}
+    head = {HEADER_ALIASES.get(h.strip(), h.strip()): i for i, h in enumerate(rows[0])}
     tid, seq, line, start, title = (head["Table ID"], head["Sequence Number"], head["Line Number"], head["Start Position"], head["Table Title"])
     want = {t.upper() for t in COLUMNS}
     out: dict[str, dict] = {}
@@ -97,9 +104,9 @@ def _lookup_cells(text: str, vintage: int) -> dict[str, dict[str, int]]:
         if len(r) <= title or r[tid].upper() not in want:
             continue
         t = r[tid].lower()
-        if r[start].strip():
+        if r[start].strip() not in ("", "."):
             out[t] = {"_seq": int(r[seq]), "_start": int(r[start]), "_labels": {}}
-        elif r[line].strip() and "." not in r[line] and t in out:
+        elif r[line].strip() not in ("", ".") and "." not in r[line] and t in out:
             out[t]["_labels"][f"{int(r[line]):03d}"] = r[title].strip()
     newest = f"built {newest_year(text)} or later"
     cells: dict[str, dict[str, int]] = {}
@@ -107,12 +114,19 @@ def _lookup_cells(text: str, vintage: int) -> dict[str, dict[str, int]]:
         if t not in out:
             raise ValueError(f"ACS {vintage}: table {t.upper()} not in the lookup file")
         info = out[t]
+        actual: dict[str, str] = {}
         for ln in [x for x in cols if (t, x) in LABELS]:
             want_label = LABELS[(t, ln)].replace("{newest}", newest)
+            ok = lambda x: info["_labels"].get(x, "").lower().replace('"', "").startswith(want_label)
+            found = [x for x in sorted(info["_labels"]) if ok(x)] if (t, ln) in FIND_BY_LABEL and not ok(ln) else []
+            if len(found) == 1:
+                actual[ln] = found[0]
+                continue
             got = info["_labels"].get(ln, "")
-            if not got.lower().replace('"', "").startswith(want_label):
+            if not ok(ln):
                 raise ValueError(f"ACS {vintage}: {t.upper()} line {ln} is {got!r}, expected {want_label!r}")
-        cells[t] = {"_seq": info["_seq"], **{ln: info["_start"] - 1 + int(ln) - 1 for ln in cols if (t, ln) in LABELS}}
+            actual[ln] = ln
+        cells[t] = {"_seq": info["_seq"], **{ln: info["_start"] - 1 + int(actual[ln]) - 1 for ln in cols if (t, ln) in LABELS}}
     return cells
 
 
@@ -127,7 +141,7 @@ def _state_url(vintage: int, st: str) -> str:
 def requests(source: dict) -> list[tuple[str, str, None]]:
     """Lookup first; the sequence numbers come from it, so the state files are listed by `files_after_lookup`."""
     v = source["fetch"]["vintage"]
-    return [(f"{BASE}{v}/documentation/user_tools/{LOOKUP}", LOOKUP, None)]
+    return [(f"{BASE}{v}/{LOOKUP_PATHS.get(v, 'documentation/user_tools/' + LOOKUP)}", LOOKUP, None)]
 
 
 def files_after_lookup(raw_dir: Path, source: dict) -> list[tuple[str, str]]:

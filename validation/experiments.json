@@ -2081,8 +2081,21 @@
    "expected": "Production and every existing run are unchanged: golden fixtures 3/3 and live 7/7 match byte for byte with no --accept (no assumption file changes; only model and CLI code, which the golden canon ignores through the run ID). With the reference county equal to the run's county, the scenario reduces exactly to eligible lots x eligible share x rate / 1,000 / u x ramp x absorption x (1 - substitution) x (u - 1) per year (anchor and pro forma cancel), so the Houston forecast rests on the stated rate judgment; elsewhere the pro forma shifts the borrowed rate.",
    "rule": "PASS only if all hold: (1) make golden and make golden-ci both match with no --accept; (2) make test passes, including new tests that check (a) the same-county reduction to the closed form within 1e-9 relative, (b) zero eligible share gives zero, (c) the delay gives zero homes in the delayed years and a ramp that starts after them, (d) a lower reference yield (cheaper reference) lowers the county's increment, (e) runMissingMiddleBenchmark outputs are unchanged by the wrapper (same draws); (3) the Rules Gate passes. FAIL otherwise: the capability is not used for the Houston pre-registration and the failure is reported. Not a production change in either case; adopting it in production would be a separate experiment.",
    "registered": "2026-10-17",
-   "decision": "pending",
-   "decisions": "D-098"
+   "decision": "keep",
+   "decisions": "D-098",
+   "before": {
+    "golden_fixtures": "3/3 match (production, before the change)",
+    "golden_live": "7/7 match"
+   },
+   "after": {
+    "golden_fixtures": "3/3 match, no --accept",
+    "golden_live": "7/7 match, no --accept (Texas included)",
+    "make_test": "pass (8 new TS tests in tests/model/min-lot-size.test.ts; 4 new Python tests)",
+    "rules_gate": "pass",
+    "houston_dry_run_city_1_unit_2014_2018": "baseline 6,268 / 14,111 / 32,616; lot-size homes added 452 / 1,247 / 2,929; with reform 7,891 / 15,653 / 33,908"
+   },
+   "note": "PASS under the registered rule: production and every existing run unchanged (goldens byte-identical in both modes); the same-county reduction, zero-share, delay, yield-direction, no-mutation and per-county-share tests pass. Kept as an OFF-by-default capability used only through --lot-size with ls_* parameters from a case overlay; not a production change. Review (code-reviewer) found the reference's lot-room ratio broke the same-county pass-through (~17% shading); fixed before pre-registration by leaving the reference room share unset, with a test. Notes for reuse (Pittsburgh): hazards use the 'middle' prototype (cancels only when the reference is the county itself); a borrowed rate needs a reference outside the run's state to be loadable.",
+   "closed": "2026-10-17"
   }
  ]
 }

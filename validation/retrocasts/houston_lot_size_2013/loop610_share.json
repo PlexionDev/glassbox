@@ -1,0 +1,60 @@
+{
+ "source": "https://www2.census.gov/census_2010/01-Redistricting_File--PL_94-171/Texas/tx2010.pl.zip",
+ "sha256": "bb7bfb6d6cde0415be961ab15976842824884cf4b422bca6a15d9aeca9549d71",
+ "houston_housing_units_by_county_part": {
+  "48157": 12569,
+  "48201": 877428,
+  "48339": 2649
+ },
+ "houston_housing_units_blocks": 892646,
+ "inside_loop_610": 204645,
+ "outside_loop_610": 688001,
+ "share_outside": 0.7707,
+ "polygon": [
+  [
+   29.8085,
+   -95.4545
+  ],
+  [
+   29.7335,
+   -95.456
+  ],
+  [
+   29.7,
+   -95.452
+  ],
+  [
+   29.68,
+   -95.427
+  ],
+  [
+   29.6815,
+   -95.3855
+  ],
+  [
+   29.6935,
+   -95.302
+  ],
+  [
+   29.715,
+   -95.278
+  ],
+  [
+   29.734,
+   -95.265
+  ],
+  [
+   29.774,
+   -95.263
+  ],
+  [
+   29.806,
+   -95.278
+  ],
+  [
+   29.81,
+   -95.374
+  ]
+ ],
+ "note": "All housing units, not single-family lots; the polygon is an approximation (judgment). Used as one input to ls_place_eligible_share (overlay.yaml)."
+}
