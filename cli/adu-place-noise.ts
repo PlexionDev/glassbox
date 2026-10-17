@@ -82,6 +82,7 @@ async function main(): Promise<void> {
   };
   type S = ReturnType<typeof score>;
   const cluster = (p: P) => (p.u.state === "CA" ? p.u.county : `${p.u.state}|${p.u.place}`);
+  const rawOf = new Map<P[], { covBefore: number; covAfter: number; isMean: number; isSe: number }>();
   const summary = (ps: P[], before: S[], after: S[]) => {
     const n = ps.length;
     const agg = (ss: S[]) => ({
@@ -98,18 +99,23 @@ async function main(): Promise<void> {
     const v = [...byC.values()].reduce((s, c) => s + (c.s - mean * c.n) ** 2, 0) / n ** 2 * g / Math.max(1, g - 1);
     // Median ratio of unit P50 after / before (noise has median 1; the cap and quantile noise move it a little).
     const ratio = quantile(Float64Array.from(ps.map((_, i) => (after[i]!.mid + 0.5) / (before[i]!.mid + 0.5))).sort(), 0.5);
+    const inside = (ss: S[]) => ss.filter((x) => !x.below && !x.above).length / n;
+    // Unrounded values for the rule (the reported fields are rounded to 4 decimals).
+    rawOf.set(ps, { covBefore: inside(before), covAfter: inside(after), isMean: mean, isSe: Math.sqrt(v) });
     return { units: n, clusters: g, before: agg(before), after: agg(after),
       interval_score_change: { mean: r4(mean), se_clustered: r4(Math.sqrt(v)) }, median_p50_ratio_after_over_before: r4(ratio) };
   };
   const run = (ps: P[], sOf: (p: P) => number, meanOne = false) => summary(ps, ps.map((p) => score(p, 0)), ps.map((p) => score(p, sOf(p), meanOne)));
   const of = (...st: string[]) => prep.filter((p) => st.includes(p.u.state));
 
-  const orNh = run(of("OR", "NH"), () => fit.s);
+  const orNhUnits = of("OR", "NH");
+  const orNh = run(orNhUnits, () => fit.s);
   const caNested = run(ca, (p) => sLeaveOut.get(p.u.county)!);
+  const rOrNh = rawOf.get(orNhUnits)!, rCa = rawOf.get(ca)!;
   const rule = {
-    a_coverage_closer_to_080: Math.abs(orNh.after.coverage_80 - 0.8) < Math.abs(orNh.before.coverage_80 - 0.8),
-    b_or_nh_interval_score_not_worse_than_1se: orNh.interval_score_change.mean <= orNh.interval_score_change.se_clustered,
-    c_ca_nested_interval_score_not_worse_than_1se: caNested.interval_score_change.mean <= caNested.interval_score_change.se_clustered,
+    a_coverage_closer_to_080: Math.abs(rOrNh.covAfter - 0.8) < Math.abs(rOrNh.covBefore - 0.8),
+    b_or_nh_interval_score_not_worse_than_1se: rOrNh.isMean <= rOrNh.isSe,
+    c_ca_nested_interval_score_not_worse_than_1se: rCa.isMean <= rCa.isSe,
   };
   const result = {
     experiment: "E-065",

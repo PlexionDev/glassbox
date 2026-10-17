@@ -44,8 +44,6 @@ function csv(path: string): Record<string, string>[] {
   return lines.slice(1).map((l) => Object.fromEntries(split(l).map((v, i) => [head[i]!, v])));
 }
 
-/** Unit: one place-year (or California county-year) with its model draws. */
-
 /** Unit: one place-year (or California county-year) with its model draws. `place` is the county FIPS for California. */
 export interface Unit { state: string; place: string; county: string; year: number; observed: number; value: number; absorptionP50: number; lfGrowth: number; uptake: Float64Array; rest: Float64Array }
 
