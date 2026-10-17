@@ -2802,7 +2802,28 @@
    "expected": "Off: golden fixtures and live byte-identical with no --accept (after the E-088 acceptance). PA road301 five-year p50 from 93 (30-235) to roughly 10-20 (mean of adoption x factor about 0.17), 80% range roughly 2-50; NH from 17 (6-43) to roughly 2-4. With adoption = factor = 1 pinned, PA and NH reproduce E-087 exactly. Other variants unchanged (PA va_hb655 444, id_h800 155, ut_sb168 44; NH 94, 35, 9).",
    "rule": "PASS only if all hold: (1) make golden and make golden-ci both match with no --accept; (2) make test passes, including the new tests; (3) on live data (production draws) for PA and NH, road301 draws are >= 0, every check true (non_negative, no_reach_no_homes, mobile_shares_sum_to_one, no_adoption_no_homes, full_adoption_and_response_not_lower), the new p50 > 0 and <= the E-087 p50 (PA 93, NH 17), and --set mh_chassis_adoption_share=1 --set mh_buyer_response_factor=1 reproduces the E-087 road301 results exactly; the other three variants' p50 unchanged; (4) levers.validate, statute_register --check and the Rules Gate pass. FAIL otherwise: not adopted, reported. Not a production change (off by default).",
    "registered": "2026-10-17",
-   "decision": "pending"
+   "decision": "keep",
+   "before": {
+    "PA_road301_5y": "93 (30-235)",
+    "NH_road301_5y": "17 (6-43)",
+    "assumption": "every shipment after HUD standards takes the saving; buyers respond like builders (disclosed, bias over)",
+    "PA_other_variants": "va_hb655 444, id_h800 155, ut_sb168 44",
+    "NH_other_variants": "va_hb655 94, id_h800 35, ut_sb168 9"
+   },
+   "after": {
+    "PA_road301_5y": "14 (4-44), 0.2% of five-year shipments (p50)",
+    "NH_road301_5y": "3 (1-8)",
+    "pinned_adoption_1_factor_1": "PA 93 (30-235), NH 17 (6-43): increment, counties and other variants identical to E-087",
+    "PA_other_variants": "unchanged (444, 155, 44)",
+    "NH_other_variants": "unchanged (94, 35, 9)",
+    "plausibility_checks": "non_negative, no_reach_no_homes, mobile_shares_sum_to_one, no_adoption_no_homes, full_adoption_and_response_not_lower: true in PA and NH",
+    "net_homes_sub_line": "PA + road301 14 (4-44), with placements and lever 171,784; NH + 3 (1-8), 27,289",
+    "golden_fixtures": "3/3 match, no --accept",
+    "golden_live": "7/7 match, no --accept",
+    "barred_share": "unchanged: PA MPC 604(4) and NH RSA 674:32 registered (verified) but neither bounds it; follow-up listed"
+   },
+   "note": "PASS on rules (1)-(4); make test, levers.validate, statute_register --check and the Rules Gate run at the close of the branch. No model code changed after registration. Both new parameters are judgment (no measured adoption: HUD standards are not written; no measured buyer response for new manufactured homes), so the road301 result now rests even more on judgment; the 80% range spans about 4-44 in PA. The barred-share narrowing from the newly registered PA and NH statutes was not straightforward (neither bounds the share) and is listed as a follow-up. Not a production change (off by default).",
+   "closed": "2026-10-17"
   }
  ]
 }
