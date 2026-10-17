@@ -103,6 +103,15 @@
       "permit_rows": "fit on California ADU permits; corroborated by a national check of steady counties' single-family permits 2020-2024 (validation/sigma_building_check.json)",
       "used_in_as_of_run": "as is unless the case overlay replaces it",
       "wake_durham_rows_after_reform": "Durham 2021-2024 possibly (Wake is locked for that check)"
+     },
+     {
+      "fitted_value": "none: literature sighting, D'Amico, Soltas & Wang (2026) Table 2 row (D-118 light sealing review)",
+      "experiment": "E-080, D-116 (lever 3 reading); reviewed D-118",
+      "seen": "2026-10-17, lever 3 helper (E-080, D-116), while reading D'Amico, Soltas & Wang (working paper, September 2026) for permit-duration parameters: the city's row in Table 2 ('Permit Coverage and Sample Characteristics Across U.S. Cities') was on screen; the three cities also appear as labelled bars in Figure 1 (archetype durations) and in some appendix figures; no value in any of them was recorded",
+      "permit_rows": "Table 2 columns: coverage start/end year of submitted permits (city-specific window ending by 2025); counts of new single- and multi-family permits issued and completed, pooled over that window; annual permits (records, all types) per 10,000 people, pooled; unadjusted mean years to issuance and to completion, completed projects. Source: the city's own permit records (open data, portals, records requests), not Census BPS place files",
+      "verdict": "partially overlapping (pooled), not recoverable: the pooled window includes the sealed years, but the row has no year split, counts permit records of all new single- and multi-family housing (not units in 2-4 unit buildings), comes from city records rather than BPS place files, and its durations are not a scored measure; at most it carries a weak, all-types signal on total permitting volume over the whole window",
+      "used_in_as_of_run": "no: no value recorded or used in any fit; lever 3 parameters cite only cross-city averages, national time series and the Philadelphia, Pittsburgh, Phoenix and Mesa rows (assumptions/levers/approval_clocks.yaml, levers/*.yaml); the lever is off by default and not in any scored forecast",
+      "wake_durham_rows_after_reform": "City of Raleigh row pooled over its coverage window (sealed 2021 on inside it, not separable). Review note: an over-broad search during D-118 displayed other cities' Table 2 rows, including Durham city NC (a separate city, partly in sealed Durham County); no Raleigh, Grand Rapids or Spokane row was displayed and no value was recorded"
      }
     ],
     "not_exposed": "effect estimation (D-080) leaves Wake and Durham out; city back-test pools leave sealed cities out; no fitted value reads Raleigh city rows",
@@ -235,6 +244,15 @@
       "permit_rows": "fit on California ADU permits; corroborated by a national check of steady counties' single-family permits 2020-2024 (validation/sigma_building_check.json)",
       "used_in_as_of_run": "as is unless the case overlay replaces it",
       "kent_rows_after_reform": "2020-2024 possibly (Kent is a tuning county for that check)"
+     },
+     {
+      "fitted_value": "none: literature sighting, D'Amico, Soltas & Wang (2026) Table 2 row (D-118 light sealing review)",
+      "experiment": "E-080, D-116 (lever 3 reading); reviewed D-118",
+      "seen": "2026-10-17, lever 3 helper (E-080, D-116), while reading D'Amico, Soltas & Wang (working paper, September 2026) for permit-duration parameters: the city's row in Table 2 ('Permit Coverage and Sample Characteristics Across U.S. Cities') was on screen; the three cities also appear as labelled bars in Figure 1 (archetype durations) and in some appendix figures; no value in any of them was recorded",
+      "permit_rows": "Table 2 columns: coverage start/end year of submitted permits (city-specific window ending by 2025); counts of new single- and multi-family permits issued and completed, pooled over that window; annual permits (records, all types) per 10,000 people, pooled; unadjusted mean years to issuance and to completion, completed projects. Source: the city's own permit records (open data, portals, records requests), not Census BPS place files",
+      "verdict": "partially overlapping (pooled), not recoverable: the pooled window includes the sealed years, but the row has no year split, counts permit records of all new single- and multi-family housing (not units in 2-4 unit buildings), comes from city records rather than BPS place files, and its durations are not a scored measure; at most it carries a weak, all-types signal on total permitting volume over the whole window",
+      "used_in_as_of_run": "no: no value recorded or used in any fit; lever 3 parameters cite only cross-city averages, national time series and the Philadelphia, Pittsburgh, Phoenix and Mesa rows (assumptions/levers/approval_clocks.yaml, levers/*.yaml); the lever is off by default and not in any scored forecast",
+      "kent_rows_after_reform": "City of Grand Rapids row pooled over its coverage window (sealed 2018 on, scored 2019-2023, inside it, not separable)"
      }
     ],
     "not_exposed": "effect estimation (D-080) leaves Michigan out; city back-test pools leave sealed cities out; the case's own range widths come from its as-of refit (origins 2007-2012)",
@@ -321,7 +339,7 @@
   "treatment_window": "Enforceable from about 2024-09-03, not 2024-01-01. Latest complete annual permit data today: 2025 (BPS, released May 2026) — about 16 months of enforceable law, one full calendar year."
  },
  "montana_scoring_note": "A five-year forecast cannot be scored on one calendar year of enforceable law; a score now would test only the first ramp year. Both Montana cases become scorable on a two-year window (2025–2026) once BPS publishes 2026 annual data (about May 2027), if the freeze date allows; their outcome data stay unopened until then and until pre-registration.",
- "disclosure": "The national county permit table (data/processed, BPS through 2025) holds rows for every county, including Spokane County, Montana's counties and Wake and Durham counties (Raleigh) after their reforms; it is processed in bulk for all-states health checks, and no row for these places after their reform dates has been read, summarised or plotted. As-of builds cut every table at the cutoff, and city permit files are downloaded only up to it. Correction (2026-10-16): Spokane's post-reform middle-housing share of permits (2020–2025) was read on 2026-10-14 and cited in the production assumption mm_ramp_years, before Spokane was chosen; its 'outcomes unopened' status was therefore wrong (see its status). Kent County (26081, Grand Rapids) likewise: its rows after 2018 are in the national table and in the national back-tests and fits listed in each case's exposure table; no Kent row after the reform has been read, summarised or plotted.",
+ "disclosure": "The national county permit table (data/processed, BPS through 2025) holds rows for every county, including Spokane County, Montana's counties and Wake and Durham counties (Raleigh) after their reforms; it is processed in bulk for all-states health checks, and no row for these places after their reform dates has been read, summarised or plotted. As-of builds cut every table at the cutoff, and city permit files are downloaded only up to it. Correction (2026-10-16): Spokane's post-reform middle-housing share of permits (2020–2025) was read on 2026-10-14 and cited in the production assumption mm_ramp_years, before Spokane was chosen; its 'outcomes unopened' status was therefore wrong (see its status). Kent County (26081, Grand Rapids) likewise: its rows after 2018 are in the national table and in the national back-tests and fits listed in each case's exposure table; no Kent row after the reform has been read, summarised or plotted. Lever 3 sighting (2026-10-17, D-118): the lever 3 helper read the city table of D'Amico, Soltas & Wang (2026), whose rows for Raleigh, Grand Rapids and Spokane hold permit counts, permits per 10,000 people and unadjusted durations pooled over each city's coverage window to 2025; a light sealing review found no scored measure recoverable from them (all permit types pooled, no year split, city records not BPS), and no value was recorded or used in any fit.",
  "sealed_places": [
   {
    "case_id": "spokane_boca_2022",
@@ -361,7 +379,22 @@
    "geography": "City of Spokane (place within Spokane County, 53063)",
    "tests": "city-level missing middle (fresh city)",
    "as_of": "set at pre-registration from the ordinance's effective date (official text)",
-   "status": "relabelled a TUNING case by Paul (2026-10-16): its post-reform middle-housing share of permits (2020–2025) was read on 2026-10-14 and cited in production mm_ramp_years before it was chosen; it stays sealed until its own pre-registration, but no longer counts toward the fresh-case score"
+   "status": "relabelled a TUNING case by Paul (2026-10-16): its post-reform middle-housing share of permits (2020–2025) was read on 2026-10-14 and cited in production mm_ramp_years before it was chosen; it stays sealed until its own pre-registration, but no longer counts toward the fresh-case score",
+   "exposure": {
+    "reform_date": "July 2022 (interim ordinance; set at pre-registration)",
+    "note": "started 2026-10-17 (D-118) for the lever 3 sighting; Spokane's earlier exposure (mm_ramp_years, read 2026-10-14) is recorded in its status and the file's disclosure",
+    "rows": [
+     {
+      "fitted_value": "none: literature sighting, D'Amico, Soltas & Wang (2026) Table 2 row (D-118 light sealing review)",
+      "experiment": "E-080, D-116 (lever 3 reading); reviewed D-118",
+      "seen": "2026-10-17, lever 3 helper (E-080, D-116), while reading D'Amico, Soltas & Wang (working paper, September 2026) for permit-duration parameters: the city's row in Table 2 ('Permit Coverage and Sample Characteristics Across U.S. Cities') was on screen; the three cities also appear as labelled bars in Figure 1 (archetype durations) and in some appendix figures; no value in any of them was recorded",
+      "permit_rows": "Table 2 columns: coverage start/end year of submitted permits (city-specific window ending by 2025); counts of new single- and multi-family permits issued and completed, pooled over that window; annual permits (records, all types) per 10,000 people, pooled; unadjusted mean years to issuance and to completion, completed projects. Source: the city's own permit records (open data, portals, records requests), not Census BPS place files",
+      "verdict": "partially overlapping (pooled), not recoverable: the pooled window includes the sealed years, but the row has no year split, counts permit records of all new single- and multi-family housing (not units in 2-4 unit buildings), comes from city records rather than BPS place files, and its durations are not a scored measure; at most it carries a weak, all-types signal on total permitting volume over the whole window",
+      "used_in_as_of_run": "no: no value recorded or used in any fit; lever 3 parameters cite only cross-city averages, national time series and the Philadelphia, Pittsburgh, Phoenix and Mesa rows (assumptions/levers/approval_clocks.yaml, levers/*.yaml); the lever is off by default and not in any scored forecast",
+      "spokane_rows_after_reform": "City of Spokane row pooled over its coverage window (sealed 2022 on inside it, not separable)"
+     }
+    ]
+   }
   }
  ],
  "stage_e_rule": "Paul (2026-10-16, D-078): fresh cases (Raleigh, Grand Rapids) stay sealed and are pre-registered from the frozen model in Stage E.",
