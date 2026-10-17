@@ -2248,7 +2248,37 @@
    "expected": "Computed from the assumption alone before registration: the parameter's median rises from about $14,200 to $20,600 (+45%) and its mean from $15,000 to $22,400; P90 from $23,000 to $38,000. Scenario outputs: baseline unchanged (no baseline path uses this parameter); parking increments rise roughly in proportion to the cost saved, median +30 to +50% and P90 +50 to +80% in PA and NH (the saving is capped at half the valuation per home, which may bind at the top); missing middle falls modestly (its pro forma pays required parking at this cost; about -3 to -15%); fee, ADU and TOD about unchanged (ADU uses its own surface pad; the TOD benchmark does not price this parameter). Evidence table: Glassbox range 5,000-52,000, central 10,000; the protocol rule will STILL flag K2 structured because the central value stays below every structured estimate (by design: it is a surface-heavy mix); the range now includes the median (27,324) and the maximum (52,000).",
    "rule": "Report-and-adopt with disclosure (Paul's approval; not judged on fit). ADOPT only if ALL hold: (1) make test passes; (2) make golden and make golden-ci: every difference is explained and accepted under E-073, and the baseline headline numbers do not move (no baseline path reads this parameter); (3) direction: in PA and NH (full production runs, default draws) the parking P50 and P90 increments do not fall, and the fee increments change by less than 1% at P50; (4) the Rules Gate passes, and no RLB data file or table enters the repo (citation only); (5) the evidence table is recomputed and its verdict reported as computed. If any fails: revert and report.",
    "registered": "2026-10-17",
-   "decision": "pending"
+   "decision": "keep",
+   "before": {
+    "parking_cost_per_space": "triangular 5,000 / 10,000 / 30,000 (after E-072)",
+    "K2 structured comparison": "5,000-30,000 (10,000): deviates (central below every estimate; range excludes the 52,000 maximum)",
+    "PA parking P10/P50/P90": "621 / 1,551 / 3,812",
+    "PA missing middle": "4,401 / 7,332 / 11,598",
+    "PA fee": "3,947 / 7,284 / 14,440",
+    "PA ADU": "2,712 / 4,996 / 8,632",
+    "NH parking": "90 / 217 / 554",
+    "NH missing middle": "535 / 1,018 / 1,722",
+    "NH fee": "613 / 1,175 / 2,427",
+    "NH ADU": "12 / 24 / 48"
+   },
+   "after": {
+    "parking_cost_per_space": "triangular 5,000 / 10,000 / 52,000",
+    "K2 structured comparison": "5,000-52,000 (10,000): still 'deviates' on the central value only (by design, a surface-heavy mix); range now covers every structured estimate and their median",
+    "PA parking": "780 / 2,189 / 5,832 (+41% median, +53% P90)",
+    "PA missing middle": "3,797 / 6,758 / 10,988 (-7.8% median)",
+    "PA fee": "unchanged",
+    "PA ADU": "unchanged",
+    "NH parking": "113 / 308 / 883 (+42%, +59%)",
+    "NH missing middle": "476 / 940 / 1,638 (-7.7%)",
+    "NH fee": "unchanged",
+    "NH ADU": "unchanged",
+    "baseline": "unchanged in every golden state",
+    "make test": "pass",
+    "golden": "live 7/7 and fixtures 3/3 changed only in parking and missing middle; accepted under E-073; re-run matches",
+    "rules gate": "pass"
+   },
+   "note": "Adopted (report-and-adopt with disclosure). All five rule conditions hold. Why each output moves: the parking scenario's saving is the dropped spaces x this cost, so it rises with the cost's median (+45%) and more at P90; the missing-middle pro forma pays today's required parking at this cost (the reference place pays none), so a dearer space lowers the share of counties' projects that pencil (-7 to -10% across states); fee, ADU (own surface pad) and TOD do not read it. Citation terms: RLB's cost publications forbid reproduction, so only the published aggregate in the UCLA report (Schwartz 2026, DOI 10.17610/T62G75) is cited; no RLB data enters the repo. Side effect stated: the Austin HOME case's overlay does not set this parameter, so an as-of re-run of that scored case now prices middle-housing parking higher (its score.json is unchanged; E-074 reports the re-run). External benchmark panel rebuilt.",
+   "closed": "2026-10-17"
   }
  ]
 }

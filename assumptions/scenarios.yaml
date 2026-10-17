@@ -532,21 +532,31 @@ parameters:
   - id: parking_cost_per_space
     label: Cost to build one parking space (mix of surface and structured)
     value: 10000
-    distribution: { type: triangular, min: 5000, mode: 10000, max: 30000 }
+    distribution: { type: triangular, min: 5000, mode: 10000, max: 52000 }
     units: USD per space
-    source: BAE Urban Economics for the Portland Housing Bureau (2024); Seattle study assumption
+    source: BAE Urban Economics for the Portland Housing Bureau (2024); Seattle study assumption; maximum from Schwartz (2026, UCLA ITS), above-ground structured average (E-073, W1 K2)
     citation: >-
       BAE 2024: surface ≈ $5,000/space ($100,000 for 20 spaces), podium and
       high-rise ≈ $60,000/space; Gabbe, Pierce & Clowers (2020) assume $30,000
-      for structured parking
+      for structured parking; Schwartz (2026), No Such Thing as Free Parking:
+      Construction Costs in 17 U.S. Cities, UCLA Institute of Transportation
+      Studies, DOI 10.17610/T62G75: above-ground structured parking about
+      $52,000 per space in 2025 (land excluded; Rider Levett Bucknall 2025 cost
+      per square foot × 330 sq ft). Only this published aggregate is cited;
+      no Rider Levett Bucknall data is stored or read (its cost publications
+      are copyrighted and forbid reproduction).
     rationale: >-
       Most new Pennsylvania multi-home buildings outside Philadelphia and
       Pittsburgh use surface or tuck-under parking, so the central value sits
-      near surface cost; the top of the range allows for structured parking.
-      Land taken by surface lots is not counted (conservative).
+      near surface cost. The top of the range allows for an above-ground
+      garage at the 2025 published average ($52,000, E-073; it was $30,000,
+      the precast-garage hard-cost median, before). That average is pulled up
+      by high-cost cities (Portland $99,000) and includes no Pennsylvania
+      city, so it is a maximum, not a typical value. Land taken by surface
+      lots is not counted (conservative).
     evidence: derived
     evidence_table: validation/evidence/k02_parking_cost.json
-    last_reviewed: 2026-10-14
+    last_reviewed: 2026-10-17
 
   - id: parking_share_dropped
     label: Share of required spaces developers stop building when minimums are removed

@@ -303,3 +303,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-17 | Claude Code / Claude Opus 5.5 | E-072 run and closed (sigma lower end 0.29 adopted, golden accepted, evidence and external benchmarks rebuilt) | make test, golden both modes, Rules Gate |
 | 2026-10-17 | Claude Code / Claude Opus 5.5 | E-072 record: exact before value of the sigma panel | Checked against the before run |
 | 2026-10-17 | Claude Code / Claude Opus 5.5 | E-073 pre-registered (parking cost maximum to $52,000, W1 K2) | Rule committed before the run |
+| 2026-10-17 | Claude Code / Claude Opus 5.5 | E-073 run and closed (parking cost maximum $52,000 adopted; golden accepted; evidence and external benchmarks rebuilt) | make test, golden both modes, Rules Gate |
