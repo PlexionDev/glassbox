@@ -136,12 +136,14 @@
   },
   "sealed_excluded": {
    "county_years_dropped": 114,
+   "file": "validation/sealed_county_years.json",
+   "geography": "county",
    "rules": [
-    "Wake County NC (Raleigh, raleigh_missing_middle_2021): 37183* from 2021",
+    "Wake County NC (Raleigh, TC-5-20 effective 2021-08-05): 37183* from 2021",
     "Durham County NC (part of Raleigh): 37063* from 2021",
-    "Kent County MI (Grand Rapids, grand_rapids_housing_now_2018): 26081* from 2018",
-    "Spokane County WA (Spokane, spokane_boca_2022): 53063* from 2022",
-    "Montana (reserve cases montana_sb323/sb528): 30* from 2024"
+    "Kent County MI (Grand Rapids; sealed from 2018 as in sealed_places): 26081* from 2018",
+    "Spokane County WA (Spokane, reform year 2022): 53063* from 2022",
+    "Montana, every county (reserve cases SB 323 and SB 528; place files sealed from 2024): 30* from 2024"
    ]
   },
   "states_skipped_without_full_fit_window": {
@@ -3535,6 +3537,34 @@
     "n": 23732,
     "median_signed": 0.29
    }
+  },
+  "by_type_horizon_year_annual": {
+   "rural": {
+    "1": 0.036,
+    "2": 0.123,
+    "3": 0.176,
+    "4": 0.206,
+    "5": 0.251
+   },
+   "suburban": {
+    "1": 0.136,
+    "2": 0.264,
+    "3": 0.324,
+    "4": 0.358,
+    "5": 0.396
+   },
+   "urban": {
+    "1": 0.181,
+    "2": 0.298,
+    "3": 0.408,
+    "4": 0.412,
+    "5": 0.482
+   }
+  },
+  "by_type_five_year_total": {
+   "rural": 0.207,
+   "suburban": 0.299,
+   "urban": 0.384
   }
  },
  "statewide": {

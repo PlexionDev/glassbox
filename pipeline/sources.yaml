@@ -993,6 +993,49 @@ sources:
       The newest-homes columns mean "built YYYY or later" with YYYY read from each release (2010 in the 2011–2014 releases, 2014 in 2015–2020), not
       "2020 or later". Sampling error as published; margins of error not kept for sequence-file releases.
 
+  - id: census_popest_county_asof
+    name: Census Population Estimates — county population by five-year age group as published in Vintages 2009 and 2011–2019, for E-067
+    publisher: U.S. Census Bureau, Population Estimates Program
+    adapter: adapters.national.census_popest_county_asof
+    retrocast_only: true
+    url: https://www2.census.gov/programs-surveys/popest/datasets/
+    files: "2000-2009/counties/asrh/cc-est2009-alldata-{st}.csv (per state); 2010-{V}/counties/asrh/cc-est{V}-alldata.csv (V = 2011–2019)"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "The vintage public on each back-test origin's information date (E-067: V2009, V2011, V2012, V2013, V2015, V2017, V2018)"
+    access_date: 2026-10-16
+    access_method: http_download
+    cleaning: >-
+      STATE+COUNTY joined to a 5-digit geoid; July 1 estimates only (YEAR codes 1–2, the April census and base, dropped);
+      AGEGRP 1–18 (0–4 … 85+), TOT_POP. Fetched by `python -m pipeline.e067_household_asof fetch` into data/raw_asof/;
+      tables only under outputs/e067/, never data/processed.
+    limitations: >-
+      Five-year age groups only (no single years by county before Vintage 2020). No Vintage 2010 county-by-age release
+      is archived. County codes are each vintage's own (e.g. Bedford city VA to 2013, Shannon County SD to 2014).
+      The archived files are today's postings of each vintage; a quiet re-posting with corrections cannot be ruled out.
+      V2011's release month (May 2012, from its layout file) makes it public exactly on origin 2011's information date.
+
+  - id: census_acs5_headship_asof
+    name: American Community Survey 5-year, 2009–2018 releases — county householders and population by age (headship), for E-067
+    publisher: U.S. Census Bureau
+    adapter: adapters.national.census_acs_seq_headship
+    retrocast_only: true
+    url: https://www2.census.gov/programs-surveys/acs/summary_file/
+    files: "{v}/documentation/[5_year/]user_tools/ lookup file; {v}/data/5_year_seq_by_state/{State}/All_Geographies_Not_Tracts_Block_Groups/g{v}5{st}.txt and the sequence zips holding B01001 and B25007"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "The 5-year release public on each back-test origin's information date (pipeline/retrocast.py acs_vintage: 2009–2013, 2015, 2017, 2018 releases)"
+    access_date: 2026-10-16
+    access_method: http_download
+    cleaning: >-
+      County rows (summary level 050) from the fixed-width geography file; B25007 owner + renter householders and
+      B01001 male + female population in the householder bands 15–24 … 85+; every line label checked against the
+      release's lookup file. Headship = householders ÷ population, capped at 1; a missing or zero-population cell
+      takes its state's rate.
+    limitations: Sampling error as published; margins of error not kept. Small counties' band rates are noisy.
+
   - id: census_tracts_2010
     name: Census 2010 Gazetteer — tracts with 2010 housing units, for retrocasts
     publisher: U.S. Census Bureau

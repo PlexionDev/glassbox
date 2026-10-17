@@ -1995,7 +1995,44 @@
    "expected": "As-of H correlates with the oracle's census H but is noisier and misses the 2010s' realised growth (the projection extends each county's recent cohort change, and early vintages carry 2004-2009 or one-to-three-year migration). Fitted k smaller or similar to the oracle's (2.5-5.7). Pooled bias falls by less than the oracle's 0.068 (to about +0.19 to +0.22), which may or may not exceed one bootstrap SE (about 0.01); MAE gain 0.003-0.015, not enough to overturn the 0.017 loss to the last-3-year average x 5, so (b) fails against last3; interval score roughly unchanged. Expected decision: REJECT on (b).",
    "rule": "Same rule and operationalisation as E-066 (Paul: 'accepted only if it reduces the low bias and beats the simple benchmarks out of sample'), pooled over held-out origins (each scored with k fitted only on other, non-overlapping origins), SEs clustered by state (every county and origin of a state in one cluster), paired by county and origin against production: (a) |pooled median signed log error| falls by more than one SE, where SE = the standard deviation of the reduction over 2,000 state-block bootstrap resamples (seed 66; 95% percentile CI reported); (b) for EACH of last-5-year average x 5, last-3-year average x 5, last year x 5 and drift, benchmark minus candidate mean absolute log error > 1 x its state-clustered SE (clusteredMean formula, model/src/forecastEval.ts); (c) candidate minus production mean 80% interval score (log(units + 1), alpha 0.2) <= 1 x its state-clustered SE. ACCEPT only if (a), (b) and (c) all hold; otherwise REJECT. Sealed county-years dropped (D-087). Reported either way: benchmark table and bias by horizon year, county type and origin for production, E-067 and the E-066 oracle; vintage used by each origin; vintages missing.",
    "registered": "2026-10-16",
-   "decision": "pending"
+   "decision": "reject",
+   "before": {
+    "model_mae": "0.551",
+    "vs_avg5_mae": "+0.0006 ± 0.0045",
+    "vs_last3_mae": "−0.0169 ± 0.0039 (loses)",
+    "vs_last1_mae": "+0.037 ± 0.011",
+    "vs_drift_mae": "+0.471 ± 0.035",
+    "interval_score_80": "2.933",
+    "coverage_loo_county": "0.721",
+    "bias_pooled": "0.231",
+    "bias_by_horizon_year": "+0.06, +0.16, +0.22, +0.25, +0.29",
+    "bias_by_type_five_year": "rural 0.207, suburban 0.299, urban 0.384",
+    "oracle_e066": "MAE 0.527; vs last3 +0.008 ± 0.003; interval score 2.852; bias 0.163 (by year −0.01/+0.08/+0.14/+0.18/+0.22; rural 0.176, suburban 0.115, urban 0.236)"
+   },
+   "after": {
+    "vintages_used": "origin 2010 V2009 / ACS 2005–09; 2011 V2011 / 2006–10; 2012 V2011 / 2007–11; 2013 V2012 / 2008–12; 2014 V2013 / 2009–13; 2016 V2015 / 2011–15; 2018 V2017 / 2013–17; 2019 V2018 / 2014–18",
+    "vintages_missing": "Vintage 2010 county by age not archived (origin 2010 uses V2009, the vintage it would have used anyway); V2014, V2016, V2019 archived but never the latest vintage public on an origin information date",
+    "fetch_fallbacks": "2009 Nevada sequence 10 and 2015 Vermont geography refused by www2.census.gov every time; taken from the same release's per-state bundle",
+    "H_p10_p50_p90": "−0.031 / +0.015 / +0.082; corr with census H 0.70 across rows (by origin 0.59–0.83); rows without H set to 0: 4 per origin 2010–2013 (BPS state-unallocated codes xx000), 13 per origin 2014–2019 (those plus Connecticut planning regions)",
+    "k_by_scored_origin": "2010 2.85, 2011 2.85, 2012 2.70, 2013 2.70, 2014 2.50, 2016 2.16, 2018 3.08, 2019 3.18; all eight pooled 3.06 (not used)",
+    "model_mae": "0.532 (paired vs production −0.019 ± 0.004)",
+    "vs_avg5_mae": "+0.020 ± 0.005 (> 1 SE)",
+    "vs_last3_mae": "+0.0024 ± 0.0031 (NOT > 1 SE)",
+    "vs_last1_mae": "+0.056 ± 0.010 (> 1 SE)",
+    "vs_drift_mae": "+0.491 ± 0.035 (> 1 SE)",
+    "interval_score_80": "2.875 (paired −0.058 ± 0.020; passes c)",
+    "coverage_loo_county": "0.740 (paired +0.018 ± 0.004)",
+    "bias_pooled": "0.166 (reduction 0.065, bootstrap SE 0.009, 95% CI 0.050–0.083; passes a)",
+    "bias_by_horizon_year": "0.00, +0.08, +0.15, +0.18, +0.22",
+    "bias_by_type_five_year": "rural 0.169, suburban 0.148, urban 0.242",
+    "bias_by_type_horizon_year": "rural 0.00/+0.08/+0.13/+0.16/+0.21; suburban −0.02/+0.10/+0.17/+0.21/+0.25; urban +0.07/+0.15/+0.28/+0.30/+0.34",
+    "bias_by_origin": "2010 −0.10; 2011 0.16; 2012 0.22; 2013 0.23; 2014 0.20; 2016 0.22; 2018 0.19; 2019 0.18",
+    "rule_a_b_c": "(a) holds, (b) fails against last3 only, (c) holds: REJECT",
+    "production_rows_reproduce_e066": "yes (production MAE, bias, interval score and coverage identical to validation/experiments/e066/oracle_result.json)",
+    "golden": "production unchanged; make golden and make golden-ci match"
+   },
+   "note": "Rejected under the pre-registered rule, narrowly. With only data public at each origin (Census county population by age from the vintage then public, ACS headship then public), the household-growth term keeps almost all of the hindsight oracle's gain: pooled bias +0.23 -> +0.17 (oracle +0.16), MAE 0.551 -> 0.532 (oracle 0.527), interval score better by 0.058 ± 0.020; it beats the last-5-year average, last year and drift by more than one SE. It does not beat the last-3-year average x 5 by more than one SE (+0.0024 ± 0.0031), so (b) fails and nothing is adopted. Production unchanged; freeze criterion 1 stays 'bias disclosed'; limit 23 updated. Not changed: the form (one national k, no intercept). Open for Paul: adopt as a logged deviation or keep the verdict. Review note (not changed after scoring): the state rate used to fill 5-17 missing headship cells per release divides by population including the missing counties' population, so it runs slightly low; H for those few counties is affected, the verdict is not.",
+   "closed": "2026-10-16"
   }
  ]
 }
