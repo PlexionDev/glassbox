@@ -31,7 +31,9 @@
  *           absorption × reach.
  *         Chassis (road301). The saving per home is judgment (no public measure found); cost ratio = H ÷ (H − saving),
  *           H the survey's average manufactured-home price; uplift as above on the state's manufactured-home
- *           shipments (2021-2025 mean, held flat) split by each county's share of the state's mobile homes, × the
+ *           placements per year (E-090: the placements line's draws, i.e. 2021-2025 mean shipments × the region's
+ *           placements ÷ shipments × the state-split error, held flat; shipments if no draws are given) split by each
+ *           county's share of the state's mobile homes, × the
  *           share of shipments that take the chassis-free option (adoption, judgment) × a buyer-response factor
  *           (judgment: the builders' pencil response stands in for buyers'; E-089); nothing before HUD's standards
  *           (delay), then ramped; × absorption.
@@ -117,8 +119,12 @@ export function runManufactured(args: {
   /** Override of the variant's terms (tests); default MANUFACTURED_VARIANTS[variant]. */
   terms?: ManufacturedTerms;
   stateFips: string;
-  /** Mean annual manufactured-home shipments to the state (validation/manufactured_shipments.json); chassis channel. */
+  /** Mean annual manufactured-home shipments to the state (validation/manufactured_shipments.json); chassis channel
+   *  base when chassisBasePerYear is not given. */
   stateShipmentsPerYear: number;
+  /** E-090: per draw, the state's manufactured-home placements per year (the placements line's draws); the chassis
+   *  channel's base when given. */
+  chassisBasePerYear?: ArrayLike<number>;
   /** Each county's share of the state's mobile homes (ACS B25024), same order; chassis channel. */
   mobileHomeShare: number[];
   years: number[];
@@ -137,6 +143,7 @@ export function runManufactured(args: {
   if (!terms) throw new Error(`unknown manufactured-housing variant '${args.variant}'`);
   if (args.baselineCountyYear.length !== counties.length || args.cost.length !== counties.length) throw new Error("manufactured: one baseline and one cost entry per county");
   if (terms.channel === "chassis" && args.mobileHomeShare.length !== counties.length) throw new Error("manufactured: one mobile-home share per county");
+  if (args.chassisBasePerYear && args.chassisBasePerYear.length !== D) throw new Error("manufactured: one chassis base per draw");
   const g = (id: string) => get(params, id);
   const p0 = g("share_penciling_now"), sigma = g("yield_dispersion"), rampY = g("mh_ramp_years");
   const cls = (c: CountyContext) => {
@@ -179,7 +186,7 @@ export function runManufactured(args: {
       uplift[i]![d] = pencilUplift(p0[d]!, ratio[i]![d]!, sigma[d]!);
       const absorb = c.absorptionDraws?.[d] ?? 1;
       for (let h = 0; h < years.length; h++) {
-        const level = terms.channel === "chassis" ? args.stateShipmentsPerYear : args.baselineCountyYear[i]![h]![d]! * base;
+        const level = terms.channel === "chassis" ? (args.chassisBasePerYear ? Math.max(0, args.chassisBasePerYear[d]!) : args.stateShipmentsPerYear) : args.baselineCountyYear[i]![h]![d]! * base;
         yd[h]![d] = Math.max(0, level * reach * uplift[i]![d]! * delayedRamp(years[h]! - CHASSIS_CLOCK_START + 1 - start, rampY[d]!) * absorb);
       }
     }

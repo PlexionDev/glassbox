@@ -11,10 +11,17 @@ Why:    Building permits (Census BPS) leave out manufactured homes, so net homes
         by region since 2014). Shipments are not placements: some homes go to dealer stock, to non-residential use, or
         are placed in a later year. The run reports placements on their own labelled line, never in permit counts.
 Method: Implied state placements in year y = state shipments_y × (region placements_y ÷ region shipments_y), the region
-        shipments being the sum of its states' shipments. Baseline: the 2021-2025 mean shipments × a ratio drawn from
-        the region's five yearly ratios (triangular: min, five-year pooled ratio, max), × exp(e), e ~ Normal(0, s), s =
-        the spread (standard deviation) of the log error of the same method across states in 2009-2013, the last
-        years with published state placements. Check (2009-2013): implied vs published state placements, five-year
+        shipments being the sum of its states' shipments. Baseline: the 2021-2025 mean shipments × a ratio drawn
+        triangular (the region's lowest yearly 2021-2025 ratio, its five-year pooled ratio, and an upper end of 1.0;
+        E-090), × exp(e), e ~ Normal(0, s), s = the spread (standard deviation) of the log error of the same method
+        across states in 2009-2013, the last years with published state placements, taken by state size (E-090):
+        states placing at least 500 homes a year use the spread of the evaluated states; smaller states use the spread
+        of the states below that floor (all five years published). Upper end 1.0 (E-090): in 2009-2013 placements about
+        equalled shipments (regional ratios 0.91-1.18 by year), and homes shipped to dealer stock are placed later, so
+        over time placements cannot run much below shipments unless homes leave residential use; the current-survey
+        ratios (0.48-0.80) likely run low. Small states (E-090): central placements 2021-2025 below the same 500-a-year
+        floor that set the evaluated sample, so the spread applied to a state matches the size of the states it was
+        measured on. Check (2009-2013): implied vs published state placements, five-year
         sums, on states with every year published (no "S") and at least 500 placements a year. Pass rule (registered
         in E-088 before the comparison was run): median |ln(implied ÷ published)| ≤ ln 1.25 and Spearman rank
         correlation ≥ 0.90; if fewer than 15 states qualify, the 500 floor drops to 300. Reported, not gating: the same
@@ -62,6 +69,9 @@ REGION_OF = {f: r for r, fs in REGIONS.items() for f in fs}
 # Pre-registered (E-088): evaluation floor, its fallback, and the pass thresholds.
 MIN_PER_YEAR, MIN_PER_YEAR_FALLBACK, MIN_STATES = 500, 300, 15
 MAX_MEDIAN_ABS_LOG_ERROR, MIN_SPEARMAN = math.log(1.25), 0.90
+# E-090: the ratio's upper end (every shipment placed, the 2009-2013 level) and the small-state floor (placements a year).
+RATIO_UPPER = 1.0
+SMALL_STATE_FLOOR = MIN_PER_YEAR
 
 
 def _num(v) -> float | None:
@@ -190,6 +200,9 @@ def check(ship: dict[str, dict], states: dict[str, dict], regions: dict[str, dic
     for r in rows:
         r["evaluated"] = r in ev
     errs = [r["log_error_implied"] for r in ev]
+    # E-090: the same errors for the states below the floor (every year published), the small-state spread.
+    small = [r for r in rows if r not in ev and r["published_2009_2013"] and r["log_error_implied"] is not None]
+    serrs = [r["log_error_implied"] for r in small]
     naive = [r["log_error_shipments_as_placements"] for r in ev]
     med_abs = statistics.median(abs(e) for e in errs) if errs else float("nan")
     rho = spearman([r["implied_2009_2013"] for r in ev], [r["published_2009_2013"] for r in ev]) if len(ev) > 2 else float("nan")
@@ -205,6 +218,14 @@ def check(ship: dict[str, dict], states: dict[str, dict], regions: dict[str, dic
             "log_error_sd": round(statistics.stdev(errs), 4) if len(errs) > 1 else None,
             "pass_rule": f"median |ln(implied / published)| <= ln 1.25 ({MAX_MEDIAN_ABS_LOG_ERROR:.4f}) and Spearman >= {MIN_SPEARMAN}",
             "passed": bool(errs) and med_abs <= MAX_MEDIAN_ABS_LOG_ERROR and rho >= MIN_SPEARMAN,
+            "small_states": {
+                "rule": f"all five years published and fewer than {floor} placements a year (E-090)",
+                "states": len(small), "names": sorted(r["name"] for r in small),
+                "log_error_sd": round(statistics.stdev(serrs), 4) if len(serrs) > 1 else None,
+                "median_log_error": round(statistics.median(serrs), 4) if serrs else None,
+                "median_abs_log_error": round(statistics.median(abs(e) for e in serrs), 4) if serrs else None,
+                "mad_sd": round(1.4826 * statistics.median(abs(e - statistics.median(serrs)) for e in serrs), 4) if serrs else None,
+            },
             "shipments_as_placements": {
                 "median_log_error": round(statistics.median(naive), 4) if naive else None,
                 "median_abs_log_error": round(statistics.median(abs(e) for e in naive), 4) if naive else None,
@@ -215,8 +236,12 @@ def check(ship: dict[str, dict], states: dict[str, dict], regions: dict[str, dic
     }
 
 
-def baseline(ship_now: dict[str, dict], region_now: dict[str, dict], split_sd: float) -> dict:
-    """Per state: placements per year implied for 2021-2025 and the triangular ratio range the run draws from."""
+def baseline(ship_now: dict[str, dict], region_now: dict[str, dict], split_sd: float, split_sd_small: float | None = None,
+             small_floor: float = SMALL_STATE_FLOOR) -> dict:
+    """Per state: placements per year implied for 2021-2025, the triangular ratio range the run draws from (upper end
+    at least RATIO_UPPER, E-090) and the state-split spread by size (small: central placements below
+    small_floor a year, the check's evaluation floor, use split_sd_small, never narrower than split_sd; E-090)."""
+    sd_small = split_sd if split_sd_small is None else max(split_sd, split_sd_small)
     ratio = region_ratios(ship_now, region_now, BASE_YEARS)
     pooled = {}
     for reg, fs in REGIONS.items():
@@ -227,15 +252,27 @@ def baseline(ship_now: dict[str, dict], region_now: dict[str, dict], split_sd: f
         reg = REGION_OF[f]
         rs = [ratio[reg][str(y)] for y in BASE_YEARS]
         mean_ship = sum(ship_now[f]["shipments"][str(y)] for y in BASE_YEARS) / len(BASE_YEARS)
+        central = mean_ship * pooled[reg]
+        small = central < small_floor
         out[f] = {"name": ship_now[f]["name"], "region": reg, "shipments_per_year_2021_2025": round(mean_ship, 1),
-                  "ratio": {"min": round(min(rs), 4), "mode": round(pooled[reg], 4), "max": round(max(rs), 4)},
-                  "placements_per_year_central": round(mean_ship * pooled[reg], 1)}
+                  "ratio": {"min": round(min(rs), 4), "mode": round(pooled[reg], 4), "max": round(max(max(rs), RATIO_UPPER), 4)},
+                  "ratio_max_current_survey": round(max(rs), 4),
+                  "placements_per_year_central": round(central, 1),
+                  "size_class": "small" if small else "large", "split_log_sd": sd_small if small else split_sd}
     us_ship = {str(y): sum(ship_now[f]["shipments"][str(y)] for f in ship_now) for y in BASE_YEARS}
     return {
         "states": out,
         "region_ratio_by_year": {k: {y: round(v, 4) for y, v in d.items()} for k, d in ratio.items()},
         "national_ratio_by_year": {y: round(region_now["United States"][y] / us_ship[y], 4) for y in us_ship},
         "state_split_log_sd": split_sd,
+        "state_split_log_sd_small": sd_small,
+        "ratio_upper": RATIO_UPPER,
+        "ratio_upper_basis": "E-090: every shipment placed, the 2009-2013 level (regional placements ÷ shipments 0.91-1.18 "
+                             "by year, about 1.0 pooled); homes shipped to dealer stock are placed later, so the "
+                             "current-survey ratios (0.48-0.80) likely run low; above the region's highest 2021-2025 ratio",
+        "small_state_rule": f"E-090: central placements 2021-2025 below {small_floor:g} a year (the floor of the "
+                            "2009-2013 evaluated sample); these states take the log-error spread of the 2009-2013 states "
+                            "below that floor (state_split_log_sd_small), the others the evaluated states' spread",
     }
 
 
@@ -265,16 +302,17 @@ def main() -> None:
     sources = {k: {"url": URLS[k], "sha256": hashlib.sha256(v).hexdigest()} for k, v in raw.items()}
     meta = {"source": "U.S. Census Bureau, Manufactured Housing Survey (HUD-sponsored; shipments from the Institute for "
                       "Building Technology & Safety); US government works, public domain",
-            "sources": sources, "retrieved": date.today().isoformat(), "experiment": "E-088", "decision": "D-124"}
-    base = baseline(ship_now, region_now, sd)
+            "sources": sources, "retrieved": date.today().isoformat(), "experiment": "E-088; E-090", "decision": "D-124; D-125"}
+    ev = chk["evaluation"]
+    base = baseline(ship_now, region_now, sd, ev["small_states"]["log_error_sd"], ev["floor_placements_per_year"])
     OUT.write_text(json.dumps({
         "what": "New manufactured homes placed for residential use per state and year, implied from 2021-2025 shipments "
                 "and each region's placements ÷ shipments (the net-homes line, not in permit counts; E-088)",
         **meta, "years": BASE_YEARS,
         "method": "placements per year = mean 2021-2025 shipments × ratio (triangular: the region's lowest yearly "
-                  "ratio, five-year pooled ratio, highest yearly ratio) × exp(e), e ~ Normal(0, state_split_log_sd); "
-                  "state_split_log_sd = spread of the log error of this method across states, 2009-2013 "
-                  "(validation/manufactured_placements_check.json)",
+                  "ratio, five-year pooled ratio, upper end 1.0, E-090) × exp(e), e ~ Normal(0, the state's "
+                  "split_log_sd); split_log_sd = spread of the log error of this method across states of the same "
+                  "size class, 2009-2013 (validation/manufactured_placements_check.json; small states E-090)",
         **base}, indent=1) + "\n")
     CHECK.write_text(json.dumps({
         "what": "Check of implied state placements (shipments × the region's placements ÷ shipments) against published "

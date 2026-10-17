@@ -123,6 +123,14 @@ def test_committed_files_shape():
         assert row["placements_per_year_central"] >= 0
     assert k["evaluation"]["pass_rule"].startswith("median |ln(implied / published)| <= ln 1.25")
     assert d["state_split_log_sd"] == k["evaluation"]["log_error_sd"]
+    if "state_split_log_sd_small" in d:  # E-090 build
+        assert d["state_split_log_sd_small"] >= d["state_split_log_sd"] and d["ratio_upper"] == 1.0
+        floor = k["evaluation"]["floor_placements_per_year"]
+        for row in d["states"].values():
+            assert row["ratio"]["max"] >= 1.0
+            small = row["placements_per_year_central"] < floor
+            assert row["size_class"] == ("small" if small else "large")
+            assert row["split_log_sd"] == (d["state_split_log_sd_small"] if small else d["state_split_log_sd"])
 
 
 PERMIT_KEYS = ["definition", "total", "new_permitted", "vacant_returned_net"]
@@ -194,3 +202,51 @@ def test_golden_field_diff_flags_changed_fields_and_unlisted_new_ones():
     bad["baseline"]["extra"] = 1
     d = g.diff(before, bad, g.E088_NEW)
     assert d["changed"] == ["value_gap.net_homes_five_year.total.p50"] and d["new_disallowed"] == ["baseline.extra"]
+
+
+def test_baseline_ratio_upper_end_and_small_state_spread():
+    # E-090: the ratio's upper end is at least 1.0; states below the floor take the small-state spread, never narrower.
+    fips = [f for f in m.REGION_OF if f != "11"]
+    ship = _ship({f: (200 if i % 2 else 2000) for i, f in enumerate(fips)}, m.BASE_YEARS)
+    region = {r: {str(y): 0.7 * sum(ship[f]["shipments"][str(y)] for f in fs if f in ship) for y in m.BASE_YEARS} for r, fs in m.REGIONS.items()}
+    region["United States"] = {str(y): sum(region[r][str(y)] for r in m.REGIONS) for y in m.BASE_YEARS}
+    b = m.baseline(ship, region, 0.1, 0.3)
+    for f, row in b["states"].items():
+        assert row["ratio"]["min"] == pytest.approx(0.7) and row["ratio"]["mode"] == pytest.approx(0.7) and row["ratio"]["max"] == 1.0
+        assert row["ratio_max_current_survey"] == pytest.approx(0.7)
+        assert (row["size_class"], row["split_log_sd"]) == (("small", 0.3) if row["placements_per_year_central"] < 500 else ("large", 0.1))
+    assert {r["size_class"] for r in b["states"].values()} == {"small", "large"}
+    assert all(r["split_log_sd"] == 0.1 for r in m.baseline(ship, region, 0.1, 0.05)["states"].values())  # never narrower
+    assert all(r["split_log_sd"] == 0.1 for r in m.baseline(ship, region, 0.1, None)["states"].values())
+
+
+def test_check_reports_small_state_errors():
+    fips = [f for f in m.REGION_OF if f != "11"]
+    ship = _ship({f: (200 if i % 3 == 0 else 1000) for i, f in enumerate(fips)}, m.CHECK_YEARS)
+    states = {f: {str(y): ship[f]["shipments"][str(y)] * (1.3 if i % 6 == 0 else 1.0) for y in m.CHECK_YEARS} for i, f in enumerate(fips)}
+    regions = {r: {str(y): sum(states[f][str(y)] for f in fs if f in states) for y in m.CHECK_YEARS} for r, fs in m.REGIONS.items()}
+    e = m.check(ship, states, regions)["evaluation"]
+    sm = e["small_states"]
+    assert sm["states"] == sum(1 for i, f in enumerate(fips) if i % 3 == 0 and states[f]["2009"] < e["floor_placements_per_year"])
+    assert sm["states"] > 1 and sm["log_error_sd"] > 0 and sm["log_error_sd"] > e["log_error_sd"]
+
+
+def test_golden_field_diff_allows_only_listed_changes_e090():
+    sys.path.insert(0, str(ROOT / "tools"))
+    import golden_field_diff as g
+
+    nh = {"total": {"p50": 90}, "new_permitted": {"p50": 80},
+          "manufactured_homes_placed_not_in_permit_counts": {"five_year": {"p50": 5}}, "total_with_manufactured_homes_placed": {"p50": 95}}
+    before = {"value_gap": {"net_homes_five_year": nh, "counties": [{"geoid": "1", "manufactured_homes_placed_five_year_not_in_permit_counts": {"p50": 5}}]}}
+    ok = json.loads(json.dumps(before))
+    ok["value_gap"]["net_homes_five_year"]["manufactured_homes_placed_not_in_permit_counts"]["five_year"]["p50"] = 6
+    ok["value_gap"]["net_homes_five_year"]["manufactured_homes_placed_not_in_permit_counts"]["size_class"] = "small"
+    ok["value_gap"]["net_homes_five_year"]["total_with_manufactured_homes_placed"]["p50"] = 96
+    ok["value_gap"]["counties"][0]["manufactured_homes_placed_five_year_not_in_permit_counts"]["p50"] = 6
+    d = g.diff(before, ok, g.E090_NEW, g.E090_CHANGED)
+    assert not d["changed"] and not d["removed"] and not d["new_disallowed"] and d["changed_allowed"] == 3
+    bad = json.loads(json.dumps(ok))
+    bad["value_gap"]["net_homes_five_year"]["new_permitted"]["p50"] = 81
+    d = g.diff(before, bad, g.E090_NEW, g.E090_CHANGED)
+    assert d["changed"] == ["value_gap.net_homes_five_year.new_permitted.p50"]
+    assert g.diff(before, ok, g.E088_NEW)["changed"]  # without the E-090 list every move is flagged
