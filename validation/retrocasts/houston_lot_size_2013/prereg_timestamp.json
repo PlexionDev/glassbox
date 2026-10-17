@@ -1,0 +1,27 @@
+{
+ "case_id": "houston_lot_size_2013",
+ "decision": "D-083 amendment (2026-10-16)",
+ "prereg_file": "validation/retrocasts/houston_lot_size_2013/prereg.json",
+ "prereg_sha256": "fde7dc67eef450e02ef7204e6a5b9bc4bcc7c8a5b848f4dfddf13e75af84e97d",
+ "prereg_commit": "a819f275183ad4504817b12a5155ff154671f0db",
+ "tag": {
+  "name": "prereg/houston_lot_size_2013",
+  "signature": "unsigned",
+  "signature_verifies": null,
+  "commit": "a819f275183ad4504817b12a5155ff154671f0db",
+  "tag_object": "10f9d40b4cc2e41a8c3ade5bb27fe59de9a2f02f",
+  "pushed_to": "origin"
+ },
+ "ots": {
+  "proof": "validation/retrocasts/houston_lot_size_2013/prereg.json.ots",
+  "client": "opentimestamps-client==0.7.2",
+  "status_at_creation": "pending",
+  "sent": "only the SHA-256 digest of prereg.json, to the public OpenTimestamps calendar servers",
+  "upgrade_and_verify": "uv run python -m pipeline.retrocast timestamp-verify houston_lot_size_2013",
+  "upgrade": "uvx --from opentimestamps-client==0.7.2 ots upgrade validation/retrocasts/houston_lot_size_2013/prereg.json.ots",
+  "verify": "uvx --from opentimestamps-client==0.7.2 ots verify validation/retrocasts/houston_lot_size_2013/prereg.json.ots",
+  "info": "uvx --from opentimestamps-client==0.7.2 ots info validation/retrocasts/houston_lot_size_2013/prereg.json.ots"
+ },
+ "created_at": "2026-10-17T14:58:23+00:00",
+ "next": "commit and push validation/retrocasts/houston_lot_size_2013/prereg.json.ots and this record; after a few hours run `uv run python -m pipeline.retrocast timestamp-verify houston_lot_size_2013` and commit the upgraded proof"
+}
