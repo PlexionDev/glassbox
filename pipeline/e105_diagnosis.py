@@ -39,16 +39,14 @@ from pathlib import Path
 
 import polars as pl
 
+from pipeline.sealed import drop_sealed, read_county_permits
+
 ROOT = Path(__file__).resolve().parent.parent
 ROWS = ROOT / "outputs/e105/bt_prod_all.json"
 OUT = ROOT / "validation/experiments/e105/diagnosis.json"
 E058 = [2010, 2011, 2012, 2013, 2014, 2016, 2018, 2019]
 DOWNTURN = [2005, 2006, 2007, 2008, 2009]
 TYPES = ["rural", "suburban", "urban"]
-BACKTEST_CMD = ("node cli/baseline-backtest.ts --origins 2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,"
-                "2019,2020 --early-permits data/asof/ca_adu_2017/permits_county_annual.parquet --calibrate-from "
-                "validation/baseline_backtest.json --loo --rows yes --annual-rows --row-decimals 3 --out outputs/e105/bt_prod_all.json")
-
 
 def le(a: float, e: float) -> float:
     return math.log((a + 1) / (e + 1))
@@ -96,8 +94,8 @@ def clustered_se(d: list[float], g: list[str]) -> float:
 
 def history() -> dict[tuple[str, int], float]:
     cols = ["geoid", "year", "units_total"]
-    cur = pl.read_parquet(ROOT / "data/processed/permits_county_annual.parquet", columns=cols)
-    early = pl.read_parquet(ROOT / "data/asof/ca_adu_2017/permits_county_annual.parquet", columns=cols).filter(pl.col("year") < 2000)
+    cur = read_county_permits(ROOT / "data/processed/permits_county_annual.parquet", columns=cols)  # sealed county-years dropped (D-087)
+    early = drop_sealed(pl.read_parquet(ROOT / "data/asof/ca_adu_2017/permits_county_annual.parquet", columns=cols)).filter(pl.col("year") < 2000)
     cast = {"year": pl.Int64, "units_total": pl.Float64}
     p = pl.concat([early.cast(cast), cur.cast(cast)])
     return {(g, y): u for g, y, u in p.iter_rows() if u is not None}
@@ -117,7 +115,7 @@ def main() -> None:
     e8 = sel(E058)
     out: dict = {
         "id": "E-105", "decision": "D-142", "what": "diagnosis of the baseline's low bias and its loss to the last-3-year average x 5 (before any pre-registration; no setting fitted)",
-        "inputs": {"backtest_rows": str(ROWS.relative_to(ROOT)), "command": BACKTEST_CMD, "rows": len(rows), "origins": origins,
+        "inputs": {"backtest_rows": str(ROWS.relative_to(ROOT)), "command": "the first command in this script's Usage (pipeline/e105_diagnosis.py docstring)", "rows": len(rows), "origins": origins,
                    "sealed_county_years_dropped_at_load": bt["settings"]["sealed_excluded"]["county_years_dropped"],
                    "range_widths": "leave-one-origin-out from validation/baseline_backtest.json (the E-058 benchmark command); medians do not depend on them",
                    "check_against_committed_e058": "the eight E-058 origins reproduce validation/baseline_benchmarks.json (model bias, last-3 bias, MAEs) exactly"},

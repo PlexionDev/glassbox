@@ -91,6 +91,22 @@ export interface BaselineSettings {
    * before range calibration, which keeps the median only approximately (Q near the centre is about 0).
    */
   centre?: "mean" | "median";
+  /**
+   * E-105 (D-142) recent-level anchor, applied after simulation and before range calibration; absent = production.
+   * Each county's draws (every year) are multiplied by exp(λ·d + w·gap) × exp(g·s):
+   *   gap = log((no-shock five-year path + 1) ÷ (simulated five-year median + 1)), the centring gap (the median sits
+   *         below the recent level because shocks are centred on the mean); w = weight (0 = production, 1 = median on
+   *         the recent level, as E-062);
+   *   d   = log((long-run + 1) ÷ (recent + 1)) − log(state long-run ÷ state recent): the county's 15-year (fit window)
+   *         annual mean against its recent (start-level) mean, relative to the same ratio for all the state's
+   *         counties (share reversion; leaves the state level);
+   *   λ   = k ÷ (k + permits in the start-level years), k = poolingK: partial pooling toward the long-run share,
+   *         strongest where the recent level rests on few permits (k = 0: none);
+   *   g   = drift(geoid), an annual log drift (default 0), s = years from the last data year to the simulated year.
+   * A county whose simulated median is 0 is left as simulated. One mechanism for every county; places differ only
+   * through their own permit history (and, for drift, their county type).
+   */
+  anchor?: { weight: number; poolingK: number; drift?: (geoid: string) => number };
   draws: number;
   seed: number;
 }
@@ -310,6 +326,13 @@ export function runBaseline(
   const countyYearDraws: Float64Array[][] = [];
   const counties: CountyBaseline[] = [];
   let stateRecent = 0;
+  // E-105 share reversion: state sums of recent and long-run (fit-window) annual means over the state's counties.
+  let anchorRecent = 0, anchorLong = 0;
+  if (s.anchor) {
+    if (s.centre === "median") throw new Error("anchor and centre median are alternatives (E-105 nests E-062 at weight 1)");
+    if (!(s.anchor.weight >= 0 && s.anchor.weight <= 1) || !(s.anchor.poolingK >= 0)) throw new Error("anchor: weight in 0–1, poolingK ≥ 0");
+    for (const c of input.counties) { const w = c.units.slice(-W); anchorRecent += mean(w.slice(-s.startLevelYears)); anchorLong += mean(w); }
+  }
 
   for (const c of input.counties) {
     const window = c.units.slice(-W);
@@ -376,6 +399,29 @@ export function runBaseline(
         const f = target / m;
         for (let d = 0; d < D; d++) total[d]! *= f;
         for (const yd of yearDraws) for (let d = 0; d < D; d++) yd[d]! *= f;
+      }
+    }
+    if (s.anchor) {
+      let path = start, phiPow = 1, target = 0;
+      for (let t = 0; t < S; t++) {
+        phiPow *= s.trendDamping.value;
+        path += phiPow * trendLog;
+        if (t >= B) target += Math.max(0, Math.expm1(path));
+      }
+      const m = Float64Array.from(total).sort()[Math.floor(D / 2)]!;
+      if (m > 0) {
+        const longRun = mean(window);
+        const k = s.anchor.poolingK;
+        const lambda = k > 0 ? k / (k + s.startLevelYears * recentAnnualMean) : 0;
+        const d = anchorRecent > 0 && anchorLong > 0 ? Math.log((longRun + 1) / (recentAnnualMean + 1)) - Math.log(anchorLong / anchorRecent) : 0;
+        const base = Math.exp(lambda * d + s.anchor.weight * Math.log((target + 1) / (m + 1)));
+        const g = s.anchor.drift?.(c.geoid) ?? 0;
+        total.fill(0);
+        for (let h = 0; h < H; h++) {
+          const f = base * Math.exp(g * (B + 1 + h));
+          const yd = yearDraws[h]!;
+          for (let dd = 0; dd < D; dd++) { yd[dd]! *= f; total[dd]! += yd[dd]!; }
+        }
       }
     }
     const errs = s.rangeErrors?.(c.geoid);

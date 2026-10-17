@@ -99,6 +99,13 @@ const { values } = parseArgs({ options: {
   // bias by horizon year. Off by default (rows unchanged).
   "annual-rows": { type: "boolean", default: false },
   bootstrap: { type: "string", default: "2000" },
+  // E-105 (D-142): recent-level anchor settings (model/src/baseline.ts BaselineSettings.anchor), a JSON file
+  // { "by_origin": { "<origin>": P }, "all": P } with P = { weight, pooling_k, drift?: { rural, suburban, urban } };
+  // each origin uses by_origin[origin], else all. Absent = production.
+  anchor: { type: "string" },
+  // E-105: also write each row's fit-window annual mean (lr) and its state's sums of recent and fit-window annual
+  // means over the state's counties (rs, lrs), so candidate settings can be fitted from rows. Off by default.
+  "anchor-rows": { type: "boolean", default: false },
 } });
 const DRAWS = Number(values.draws);
 const ORIGINS = values.origins!.split(",").map(Number);
@@ -154,14 +161,15 @@ const DEFINITIONS: Record<F, string> = {
   trend10: "10-year linear trend extrapolated, each year floored at 0, summed",
 };
 /** Compact row keys (as in the E-036 rows: o, g, s, t, a, m, p10, p90, avg5). */
-type OutRow = { o: number; g: string; s: string; t: string; a: number; m: number; p10: number; p90: number; avg5: number; last3?: number; last1?: number; drift?: number; trend10?: number; ya?: number[]; ym?: number[] };
+type OutRow = { o: number; g: string; s: string; t: string; a: number; m: number; p10: number; p90: number; avg5: number; last3?: number; last1?: number; drift?: number; trend10?: number; ya?: number[]; ym?: number[]; lr?: number; rs?: number; lrs?: number };
 const KEY: Record<F, keyof OutRow> = { model: "m", avg5: "avg5", last3: "last3", last1: "last1", drift: "drift", trend10: "trend10" };
 
 type Row = {
   origin: number; geoid: string; state: string; type: string; actual: number; scale: number;
   pt: Record<F, number>; lo: Partial<Record<F, number>>; hi: Partial<Record<F, number>>;
-  yearsActual: number[]; yearsModel: number[];
+  yearsActual: number[]; yearsModel: number[]; longRun: number; stateRecent: number; stateLong: number;
 };
+type AnchorP = { weight: number; pooling_k: number; drift?: Record<string, number> };
 
 async function main(): Promise<void> {
   const base = parseYaml(readFileSync("assumptions/baseline.yaml", "utf8")) as AssumptionFile;
@@ -222,6 +230,12 @@ async function main(): Promise<void> {
     return out;
   };
   const pools: Record<string, unknown> = {};
+  const anchorFile = values.anchor ? JSON.parse(readFileSync(values.anchor, "utf8")) as { by_origin?: Record<string, AnchorP>; all?: AnchorP } : undefined;
+  const anchorFor = (origin: number) => {
+    const p = anchorFile?.by_origin?.[String(origin)] ?? anchorFile?.all;
+    if (anchorFile && !p) throw new Error(`--anchor ${values.anchor}: no settings for origin ${origin}`);
+    return p ? { weight: p.weight, poolingK: p.pooling_k, drift: p.drift ? (g: string) => p.drift![cls(g)] ?? 0 : undefined } : undefined;
+  };
 
   const actual = new Map<string, number>();
   for (const r of permits) actual.set(`${r.geoid}|${r.year}`, num(r.units_total) ?? NaN);
@@ -248,8 +262,12 @@ async function main(): Promise<void> {
           : values.damping !== undefined ? { value: Number(values.damping), distribution: { type: "fixed" } } : { value: damping.value, distribution: damping.distribution },
         shockCapLog: v("shock_cap_log"), shockScale: values["shock-scale"] ? Number(values["shock-scale"]) : 1, rangeErrors, rangeIndependence: independence,
         persistence: hw > 0 ? { value: rho, distribution: { type: "uniform", min: Math.max(0, rho - hw), max: Math.min(1, rho + hw) } } : { value: rho, distribution: { type: "fixed" } },
-        draws: DRAWS, seed: v("seed"), centre: values.centre as "mean" | "median",
+        draws: DRAWS, seed: v("seed"), centre: values.centre as "mean" | "median", anchor: anchorFor(origin),
       }, { keepCountyDraws: true });
+      const sl = v("start_level_years");
+      const meanOf = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
+      let stR = 0, stL = 0;
+      for (const cs of input.counties) { const w = cs.units.slice(-W); stR += meanOf(w.slice(-sl)); stL += meanOf(w); }
       const scored: number[] = [];
       const ssum = Object.fromEntries(FORECASTERS.map((f) => [f, 0])) as Record<F, number>;
       let sa = 0;
@@ -275,7 +293,7 @@ async function main(): Promise<void> {
           if (e && e.length > 1) { lo[f] = pt[f] * Math.exp(sortedQuantile(e, 0.1)); hi[f] = pt[f] * Math.exp(sortedQuantile(e, 0.9)); }
         }
         const act = fut.reduce((a, b) => a + b, 0);
-        rows.push({ origin, geoid: c.geoid, state: st, type: t, actual: act, scale: naiveScale(win), pt, lo, hi, yearsActual: fut, yearsModel: c.byYear.map((y) => y.p50) });
+        rows.push({ origin, geoid: c.geoid, state: st, type: t, actual: act, scale: naiveScale(win), pt, lo, hi, yearsActual: fut, yearsModel: c.byYear.map((y) => y.p50), longRun: meanOf(win), stateRecent: stR, stateLong: stL });
         sa += act;
         scored.push(i);
         for (const f of FORECASTERS) if (f !== "model") ssum[f] += pt[f];
@@ -357,11 +375,19 @@ async function main(): Promise<void> {
       coverage_80: r3(avg(stateRows.map((r) => (r.actual >= r.p10 && r.actual <= r.p90 ? 1 : 0)))),
       coverage_80_by_origin: Object.fromEntries(ORIGINS.map((o) => [o, r3(avg(stateRows.filter((r) => r.origin === o).map((r) => (r.actual >= r.p10 && r.actual <= r.p90 ? 1 : 0))))])),
       bias_median_signed: r3(med(stateRows.map((r) => logError(r.actual, r.model)))),
+      // E-105: paired benchmark − model absolute log error of statewide five-year totals, SE clustered by state.
+      mean_abs_log_error: Object.fromEntries(FORECASTERS.map((f) => [f, r3(avg(stateRows.map((r) => Math.abs(logError(r.actual, r.pt[f])))))])),
+      vs_model_mean_abs_log_error: Object.fromEntries(BENCHMARKS.map((b) => {
+        const dd = stateRows.map((r) => Math.abs(logError(r.actual, r.pt[b])) - Math.abs(logError(r.actual, r.pt.model))), g = stateRows.map((r) => r.state);
+        if (dd.length < 2) return [b, null];
+        const m = clusteredMean(dd, g), ci = clusterBootstrapCI(dd, g, REPS, 105);
+        return [b, { benchmark_minus_model: r4(m.mean), se_clustered_by_state: r4(m.se), states: m.clusters, n: m.n, bootstrap_ci95: [r4(ci[0]), r4(ci[1])], verdict: verdict(m, ci) }];
+      })),
     },
   };
   const withRows = values.rows === "yes" || (values.rows === "auto" && values.out !== "validation/baseline_backtest.json");
   const RD = 10 ** Number(values["row-decimals"]), rd = (x: number) => Math.round(x * RD) / RD;
-  const extra: { rows?: OutRow[] } = withRows ? { rows: rows.map((r): OutRow => ({ o: r.origin, g: r.geoid, s: r.state, t: r.type, a: r.actual, m: rd(r.pt.model), p10: rd(r.lo.model!), p90: rd(r.hi.model!), avg5: rd(r.pt.avg5), last3: rd(r.pt.last3), last1: rd(r.pt.last1), drift: rd(r.pt.drift), trend10: rd(r.pt.trend10), ...(values["annual-rows"] ? { ya: r.yearsActual, ym: r.yearsModel.map(rd) } : {}) })) } : {};
+  const extra: { rows?: OutRow[] } = withRows ? { rows: rows.map((r): OutRow => ({ o: r.origin, g: r.geoid, s: r.state, t: r.type, a: r.actual, m: rd(r.pt.model), p10: rd(r.lo.model!), p90: rd(r.hi.model!), avg5: rd(r.pt.avg5), last3: rd(r.pt.last3), last1: rd(r.pt.last1), drift: rd(r.pt.drift), trend10: rd(r.pt.trend10), ...(values["annual-rows"] ? { ya: r.yearsActual, ym: r.yearsModel.map(rd) } : {}), ...(values["anchor-rows"] ? { lr: r4(r.longRun)!, rs: r4(r.stateRecent)!, lrs: r4(r.stateLong)! } : {}) })) } : {};
   if (values["write-range-errors"]) {
     const byType = Object.fromEntries([...Map.groupBy(rows, (r) => r.type)].map(([t, rs]) => {
       const e = rs.map((r) => logError(r.actual, r.pt.model)).sort((a, b) => a - b);
@@ -374,6 +400,7 @@ async function main(): Promise<void> {
   const settings = {
     start_level: values["start-level"] ?? "yaml", damping: values.damping ?? "yaml", shock_scale: values["shock-scale"] ?? 1, origins: ORIGINS,
     ...(values.centre !== "mean" ? { centre: values.centre } : {}),
+    ...(anchorFile ? { anchor: { file: values.anchor, sha256: sha256(values.anchor!), settings: anchorFile } } : {}),
     calibration, ...(calibration ? { independence, pools } : {}),
     early_permits: early, sealed_excluded: EXCLUDE ? { county_years_dropped: sealedDropped, file: SEALED_FILE, geography: values.geography, rules: SEALED.filter((s) => values.geography === "county" || s.prefix.length === 2).map((s) => `${s.why}: ${s.prefix}* from ${s.from}`) } : null,
     states_skipped_without_full_fit_window: skippedStates, statewide_states_summed_over_counties_with_outcomes: statewidePartial, bootstrap_reps: REPS,
