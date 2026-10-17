@@ -241,10 +241,14 @@ def test_two_year_directional_place_extract():
     assert R.directional_label({"geography": "state", "measure": "adu_gross", "years": [2018, 2019]}) == {}
 
 
-def test_a_registered_seal_on_the_cached_path_must_still_match_its_rows(world, tmp_path, monkeypatch):
-    """Once a seal is pre-registered its sealed-year files go through the cache, but the seal still applies to fits
-    (D-087): a seal matching no row refuses the file there too."""
-    monkeypatch.setattr(R, "may_load_outcomes", lambda c: c == "raleigh_x")
+def test_a_seal_stays_in_memory_until_scored_and_must_match_its_rows_on_the_cache_path(world, tmp_path, monkeypatch):
+    """Pre-registered but not scored: still memory only, never cached. Scored: the file may be cached, but the seal
+    still applies to fits (D-087), so a seal matching no row refuses the file there too."""
+    monkeypatch.setattr(R, "may_load_outcomes", lambda c: c == "raleigh_x")  # pre-registered
+    _, files = R.region_place_rows("austin_home_2023", ("South", "so"), [2022], cache_key="k", purpose="t")
+    assert files[0]["storage"].startswith("memory") and world["disk"] == [] and not (tmp_path / "raw/k/so2022a.txt").exists()
+    (tmp_path / "validation/raleigh_x").mkdir(parents=True)
+    (tmp_path / "validation/raleigh_x/score.json").write_text("{}")  # scored
     by_year, files = R.region_place_rows("austin_home_2023", ("South", "so"), [2022], cache_key="k", purpose="t")
     assert files[0]["storage"].startswith("cache") and files[0]["sealed_rows_dropped"] == {"raleigh_x": 2}
     assert {r["place_name"] for r in by_year[2022]} == {"Austin", "Dallas", "Houston"}

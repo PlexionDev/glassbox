@@ -254,7 +254,8 @@ def sealed_places() -> list[dict]:
 
 
 # D-102 (Paul): the two TUNING cases that may read BPS region place files also holding sealed places' outcome years,
-# through `region_place_rows` only — sealed-year files are held in memory and never written; each sealed place's rows
+# through `region_place_rows` only — files holding the sealed years of any case not yet scored are held in memory and
+# never written; each sealed place's rows
 # in its sealed years are discarded at parse time from their identifiers (never parsed further, never returned, only
 # counted); every read is logged in validation/retrocasts/<case>/sealed_row_filter_log.jsonl. Any other case refuses.
 SEALED_ROW_FILTER = {"austin_home_2023": "D-102", "portland_rip_2020": "D-102"}
@@ -278,6 +279,13 @@ def place_seals() -> list[dict]:
         s["ids"].add(x["case_id"])
         s["from"] = min(s["from"], int(x["first_sealed_year"]))
     return [{"case_id": "+".join(sorted(s.pop("ids"))), **s} for s in out.values()]
+
+
+def unscored_seals() -> list[dict]:
+    """Seal entries (fresh_cases.json sealed_places, plus `sealed_places`) whose case has no score.json yet: a file
+    holding any of their sealed years is read in memory only (D-102, stricter rule: not merely pre-registered)."""
+    listed = json.loads(FRESH.read_text()).get("sealed_places", []) if FRESH.exists() else []
+    return [x for x in [*listed, *sealed_places()] if not (CASE_OUT / x["case_id"] / "score.json").exists()]
 
 
 def _seal_drop(seals: list[dict]):
@@ -304,15 +312,15 @@ def _fetch_bytes(url: str) -> bytes:
 
 def region_place_rows(case_id: str, region: tuple[str, str], years, *, cache_key: str, purpose: str) -> tuple[dict[int, list[dict]], list[dict]]:
     """BPS place rows of one region, by year, for a case in SEALED_ROW_FILTER (D-102), with every sealed place's rows
-    in its sealed years dropped at parse time (counted, never returned). A year whose file holds a not-yet-registered
-    seal (`sealed_places`) is downloaded into memory only, never written; other years go through the per-case cache as
-    before. Returns (rows by year, one record per file: url, sha256, storage, rows kept, sealed rows dropped by case);
+    in its sealed years dropped at parse time (counted, never returned). A year whose file holds the sealed years of a
+    case not yet scored (`unscored_seals`, pre-registered or not) is downloaded into memory only, never written; other
+    years go through the per-case cache as before. Returns (rows by year, one record per file: url, sha256, storage, rows kept, sealed rows dropped by case);
     the records are also appended to the case's log."""
     if case_id not in SEALED_ROW_FILTER:
         raise SystemExit(f"{case_id}: not allowed to read region place files holding sealed places (D-102 lists {', '.join(sorted(SEALED_ROW_FILTER))})")
     from adapters.national import census_bps_place as bp
     seals = [s for s in place_seals() if bp._region(s["state"]) == region]
-    active = [(bp._region(x.get("state") or x["geoid"][:2]), int(x["first_sealed_year"])) for x in sealed_places()]
+    active = [(bp._region(x.get("state") or x["geoid"][:2]), int(x["first_sealed_year"])) for x in unscored_seals()]
     drop = _seal_drop(seals)
     by_year: dict[int, list[dict]] = {}
     files: list[dict] = []
