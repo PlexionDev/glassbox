@@ -14,6 +14,7 @@ Output: validation/external_benchmarks.json and docs/EXTERNAL-BENCHMARKS.md (the
 Usage:
   node cli/run.ts --state 42 && node cli/run.ts --state 33
   node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003 --out-dir outputs/bill_sb1346
+      (needs data/processed/acs5_place_housing.parquet, D-093; pass --data-dir to a folder that has it)
   node cli/run.ts --state 42 --set middle_max_units=4 --middle-parking market --out-dir outputs/bill_hb2185
   uv run python -m pipeline.external_benchmarks
 """
@@ -104,9 +105,16 @@ NOT_USED = [
     "Sources the repo rules restrict were not consulted",
 ]
 
+# Headlines computed on baseline homes or equal to it, which inherit limit 23's low bias (docs/MODEL_AND_ASSUMPTIONS.md).
+INHERITS_LOW_BIAS = {"baseline", "net_homes", "parking_benchmark", "fee_benchmark", "fee_companion_documented_fees"}
+
 LIMIT23_BASELINE = (
     "Limit 23 applies: in the back-test the baseline ran about a fifth low for the median county (worse by year 5), "
     "so actual permits are more likely above this figure than below it."
+)
+LIMIT23_NET = (
+    "Limit 23 applies to the permitted component: the baseline ran about a fifth low for the median county in the "
+    "back-test, so actual net additions are more likely above this figure than below it."
 )
 LIMIT23_INCREMENT = (
     "Limit 23 applies: this increment is computed on baseline homes and inherits the baseline's low bias, "
@@ -119,7 +127,10 @@ def _p(r: dict) -> dict:
 
 
 def _scenario(run: dict, name: str) -> dict:
-    return next(s for s in run["scenarios"] if s["scenario"] == name)["increment_vs_baseline"]["five_year_total"]
+    hit = next((s for s in run["scenarios"] if s["scenario"] == name), None)
+    if hit is None:
+        raise KeyError(f"run {run['run_id']}: no scenario {name!r}")
+    return hit["increment_vs_baseline"]["five_year_total"]
 
 
 def _cmp(source: str, figure: str, definition: str, conversion: str | None, comparable: float | None,
@@ -158,15 +169,15 @@ def build() -> dict:
             _cmp("pa_hap_2026", "Shortfall of nearly 185,000 units by 2035 at the current build rate, against a need of 450,000; production must rise 18,500 a year (nearly 70%)",
                  "Housing units added to supply over the plan period 2026-2035 at the 'current build rate' (450,000 - 185,000 = 265,000; 26,500 a year, which the plan's +18,500 a year and 'nearly 70%' confirm). Whether permits or completions is not stated.",
                  "26,500 a year x 5", hap_current_5, b["p50"], "agreement",
-                 "Agree within about 3%: both carry the recent build rate forward (the plan's 26,500 a year vs Glassbox's recent 25,280 permits a year), so this is a consistency check, not independent confirmation."),
+                 "Agree within about 3%, but not independently: both carry recent building forward (the plan's 26,500 a year; Glassbox's recent 25,280 permits a year, with its median about 8% above that pace). If limit 23's low bias holds, actual permits would run above the plan's current-rate path."),
             _cmp("pa_hap_2026", "450,000 new housing units needed by 2035",
                  "Homes needed to meet projected demand and replace aging homes, 2026-2035 (a target, not a forecast)",
                  "450,000 / 10 years x 5", hap_need_5, b["p50"], "definition",
-                 "Definition: a need target, not a forecast; current law reaches about 61% of the needed pace, a five-year gap of about 88,000 that matches the plan's own shortfall (185,000 over ten years, about 92,500 per five)."),
+                 "Definition: a need target, not a forecast; current law reaches about 61% of the needed pace, a five-year gap of about 88,000, close to the plan's own shortfall (about 92,500 per five years; this follows from the 1.03 ratio above)."),
             _cmp("ufg_2024", "Pennsylvania underproduction 105K units (2022)",
                  "Stock gap in 2022: target units (households incl. missing households x 1.05) minus occupied stock; a level, not a five-year flow",
                  None, None, b["p50"], "definition",
-                 "Not convertible: a one-time stock gap, not a production pace; it says current-law permits would have to exceed household growth by about 105,000 to close it."),
+                 "Not convertible: a one-time stock gap, not a production pace; closing it would take production above household growth and replacement by about 105,000."),
         ],
         "no_comparable_published_projection": False, "searched": [], "limit_23": LIMIT23_BASELINE,
     })
@@ -178,9 +189,9 @@ def build() -> dict:
             _cmp("pa_hap_2026", "450,000 new housing units needed by 2035",
                  "Homes needed to meet projected demand and replace aging homes, 2026-2035",
                  "450,000 / 10 years x 5", hap_need_5, nhm["p50"], "definition",
-                 "Definition and method: net homes count vacant homes returned to use, which the plan treats separately (repair waitlists); even so current law reaches about 73% of the needed pace."),
+                 "Definition: net homes add vacant homes returned to use and subtract demolitions, which the plan's need counts as replacement; current law reaches about 73% of the needed pace (a target, not a forecast)."),
         ],
-        "no_comparable_published_projection": False, "searched": [], "limit_23": LIMIT23_BASELINE,
+        "no_comparable_published_projection": False, "searched": [], "limit_23": LIMIT23_NET,
     })
 
     # ---------------- Pennsylvania scenarios and bills
@@ -193,10 +204,10 @@ def build() -> dict:
         ("fee_benchmark", "Fee benchmark ($50,000 to $25,000 per home)", True),
         ("fee_companion_documented_fees", "Fee companion (50% cut of documented Pennsylvania fees)", True),
     ]
-    for name, label, inherits in scen:
+    for name, label, _ in scen:
         inc = _scenario(pa, name)
         rows.append(_noproj("PA-" + name, "42", name, None, gb(pa, label, "additional homes permitted vs the no-reform baseline, 2027-2031", inc),
-                            SEARCHED_PA_REFORM, LIMIT23_INCREMENT if inherits else None,
+                            SEARCHED_PA_REFORM, LIMIT23_INCREMENT if name in INHERITS_LOW_BIAS else None,
                             {"plan_added_production_five_year": gap5,
                              "share_of_plan_gap": round(inc["p50"] / gap5, 3),
                              "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year (92,500 per five years)."}))
@@ -206,10 +217,10 @@ def build() -> dict:
         ("HB 2185", "missing_middle_benchmark", runs["HB 2185"], "HB 2185 (duplex to quadplex by right, no parking minimums for them)", False),
         ("HB 2155", "parking_benchmark", pa, "HB 2155 (no municipal parking minimums): parking benchmark unchanged", True),
     ]
-    for bill, name, run, label, inherits in bills:
+    for bill, name, run, label, _ in bills:
         inc = _scenario(run, name)
         row = _noproj("PA-" + bill.replace(" ", ""), "42", name, bill, gb(run, label, "additional homes permitted vs the no-reform baseline, 2027-2031", inc),
-                      SEARCHED_PA_REFORM, LIMIT23_INCREMENT if inherits else None,
+                      SEARCHED_PA_REFORM, LIMIT23_INCREMENT if name in INHERITS_LOW_BIAS else None,
                       {"plan_added_production_five_year": gap5, "share_of_plan_gap": round(inc["p50"] / gap5, 3),
                        "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year."})
         if bill == "HB 2186":
@@ -231,15 +242,15 @@ def build() -> dict:
             _cmp("nh_hna_2023", "Permits must rise 36% through 2030 from about 4,000 a year (2017-2021)",
                  "Required building-permit pace to meet year-round need through 2030 (about 5,440 a year)",
                  "4,000 x 1.36 x 5", hna_permit_5, b["p50"], "agreement",
-                 "Close (ratio about 0.98): permits have since risen to about 4,850 a year, so the flat-level baseline already sits near the assessment's required pace; it covers 2027-2031, the requirement runs to 2030."),
-            _cmp("nh_hna_2023", "59,934 year-round units needed 2020-2030 (incl. a 2022 shortage of 23,670)",
+                 "Close (ratio about 0.98): recent permits (about 4,850 a year) are about 89% of the required pace; Glassbox's median (about 5,360 a year) sits about 10% above recent pace, which brings it near. Not an independent check: the published figure is a target. The requirement runs to 2030, Glassbox covers 2027-2031."),
+            _cmp("nh_hna_2023", "59,934 year-round units needed 2020-2030 (includes part of the 2022 shortage of 23,670, smoothed over 2020-2040)",
                  "Year-round housing units needed, 2020-2030, shortage smoothed over 2020-2040; excludes seasonal and second homes",
                  "59,934 / 10 years x 5", hna_2030_5, b["p50"], "horizon",
                  "Horizon and definition: the 2020s need front-loads growth that the 2030s do not repeat; permits also include seasonal homes the need excludes, so year-round supply falls short by more than the ratio shows."),
             _cmp("nh_hna_2023", "88,395 year-round units needed 2020-2040; 102,200-111,700 including seasonal and second-home demand",
                  "Housing units needed, 2020-2040, including seasonal and second-home demand (the definition closest to all permits)",
-                 "106,950 (midpoint) / 20 years x 5", (seasonal_lo + seasonal_hi) / 2, b["p50"], "agreement",
-                 "Close (ratio about 1.00) over the twenty-year average including seasonal homes; the year-round-only figure (22,099 per five years) is below the baseline because it averages in a slower 2030s.",
+                 "106,950 (midpoint) / 20 years x 5", (seasonal_lo + seasonal_hi) / 2, b["p50"], "definition",
+                 "Current law meets the twenty-year average need including seasonal homes (ratio about 1.00; a target, not a forecast); the year-round-only figure (22,099 per five years) is below the baseline because it averages in a slower 2030s.",
                  [round(seasonal_lo), round(seasonal_hi)]),
             _cmp("ufg_2024", "New Hampshire underproduction 26K units (2022)",
                  "Stock gap in 2022, a level, not a five-year flow",
@@ -255,12 +266,12 @@ def build() -> dict:
         "comparisons": [
             _cmp("nh_hna_2023", "59,934 year-round units needed 2020-2030",
                  "Year-round housing units needed, 2020-2030 (net additions to the year-round stock)",
-                 "59,934 / 10 years x 5", hna_2030_5, nhm["p50"], "disagreement",
-                 "Genuine gap: net homes fall short of the 2020s year-round need by about 13%, and further for year-round use because some new homes go seasonal (net vacant returns are negative in New Hampshire)."),
+                 "59,934 / 10 years x 5", hna_2030_5, nhm["p50"], "definition",
+                 "Current law falls about 13% short of the 2020s year-round need (a target, not a forecast); permits include seasonal homes the need excludes, so year-round additions are likely lower still."),
         ],
-        "no_comparable_published_projection": False, "searched": [], "limit_23": LIMIT23_BASELINE,
+        "no_comparable_published_projection": False, "searched": [], "limit_23": LIMIT23_NET,
     })
-    for name, label, inherits in [
+    for name, label, _ in [
         ("adu_benchmark", "ADU benchmark (increment over current law RSA 674:71-73)", False),
         ("missing_middle_benchmark", "Missing-middle benchmark (2-6 homes on single-family lots)", False),
         ("parking_benchmark", "Parking benchmark (minimums removed for 2+ home buildings)", True),
@@ -269,7 +280,11 @@ def build() -> dict:
     ]:
         inc = _scenario(nh, name)
         rows.append(_noproj("NH-" + name, "33", name, None, gb(nh, label, "additional homes permitted vs the no-reform baseline, 2027-2031", inc),
-                            SEARCHED_NH_REFORM, LIMIT23_INCREMENT if inherits else None, None))
+                            SEARCHED_NH_REFORM, LIMIT23_INCREMENT if name in INHERITS_LOW_BIAS else None, None))
+
+    for r in rows:
+        summary = json.loads((ROOT / f"validation/golden/live/run_{r['state']}.json").read_text())["summary"]
+        r["golden_live_p50_at_build"] = summary[_golden_key(r["headline"])]
 
     return {
         "decision": "D-108",
@@ -278,11 +293,16 @@ def build() -> dict:
         "horizon": "2027-2031",
         "conversion_rule": "A published figure is converted only when it is a statewide flow over a stated period: its annual average x 5 years. Stock gaps (a level at one date) and figures with no unit count are shown side by side with the difference in definition stated, with no ratio.",
         "ratio": "Glassbox P50 / converted published figure",
+        "freshness": "Each row stores the golden live P50 of its headline at build time (golden_live_p50_at_build); a test fails when the golden runs move, so the panel must be rebuilt after any change to model outputs.",
         "inputs_note": "SB 1346 run used the Census ACS place table (acs5_place_housing) built in the bills worktree, since the shared processed folder lacks it; all other data identical (the plain PA run gives the same run ID with that folder).",
         "sources": SOURCES,
         "not_used": NOT_USED,
         "rows": rows,
     }
+
+
+def _golden_key(headline: str) -> str:
+    return {"baseline": "baseline_p50", "net_homes": "net_homes_p50"}.get(headline, f"{headline}_five_year_p50")
 
 
 def _noproj(rid: str, state: str, headline: str, bill: str | None, glassbox: dict, searched: list[str],
@@ -325,7 +345,20 @@ def render_table(doc: dict) -> str:
     return "\n".join(lines)
 
 
+def render_searched(doc: dict) -> str:
+    out = []
+    for state, name in (("42", "Pennsylvania"), ("33", "New Hampshire")):
+        row = next(r for r in doc["rows"] if r["state"] == state and r["no_comparable_published_projection"])
+        out.append(f"**Searched for {name} reform projections (nothing comparable found):**\n")
+        out += [f"- {x}" for x in row["searched"]]
+        out.append("")
+    out.append("**Not used:**\n")
+    out += [f"- {x}" for x in doc["not_used"]]
+    return "\n".join(out)
+
+
 BEGIN, END = "<!-- BEGIN TABLE (pipeline/external_benchmarks.py) -->", "<!-- END TABLE -->"
+BEGIN_S, END_S = "<!-- BEGIN SEARCHED (pipeline/external_benchmarks.py) -->", "<!-- END SEARCHED -->"
 
 
 def main() -> None:
@@ -333,7 +366,9 @@ def main() -> None:
     OUT_JSON.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
     md = OUT_MD.read_text()
     a, b = md.index(BEGIN) + len(BEGIN), md.index(END)
-    OUT_MD.write_text(md[:a] + "\n" + render_table(doc) + "\n" + md[b:])
+    md = md[:a] + "\n" + render_table(doc) + "\n" + md[b:]
+    a, b = md.index(BEGIN_S) + len(BEGIN_S), md.index(END_S)
+    OUT_MD.write_text(md[:a] + "\n" + render_searched(doc) + "\n" + md[b:])
     print(f"wrote {OUT_JSON.relative_to(ROOT)} ({len(doc['rows'])} rows) and the table in {OUT_MD.relative_to(ROOT)}")
 
 

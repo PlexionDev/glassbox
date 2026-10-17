@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from pipeline.external_benchmarks import BEGIN, END, render_table
+from pipeline.external_benchmarks import BEGIN, BEGIN_S, END, END_S, INHERITS_LOW_BIAS, _golden_key, render_searched, render_table
 
 ROOT = Path(__file__).resolve().parents[2]
 PANEL = json.loads((ROOT / "validation/external_benchmarks.json").read_text())
@@ -62,7 +62,7 @@ def test_each_row_compares_or_says_what_was_searched():
 
 def test_low_bias_note_on_rows_that_inherit_it():
     for r in ROWS:
-        inherits = r["headline"] in {"baseline", "net_homes", "parking_benchmark", "fee_benchmark", "fee_companion_documented_fees"}
+        inherits = r["headline"] in INHERITS_LOW_BIAS
         assert bool(r["limit_23"]) == inherits, r["id"]
 
 
@@ -78,6 +78,7 @@ def test_doc_table_matches_the_json_and_is_linked():
     md = (ROOT / "docs/EXTERNAL-BENCHMARKS.md").read_text()
     table = md[md.index(BEGIN) + len(BEGIN):md.index(END)].strip()
     assert table == render_table(PANEL)
+    assert md[md.index(BEGIN_S) + len(BEGIN_S):md.index(END_S)].strip() == render_searched(PANEL)
     assert "docs/EXTERNAL-BENCHMARKS.md" in (ROOT / "docs/MODEL_AND_ASSUMPTIONS.md").read_text()
 
 
@@ -104,3 +105,11 @@ def test_figures_match_the_production_runs_when_present():
         checked += 1
     if not checked:
         pytest.skip("production runs not in outputs/")
+
+
+def test_panel_is_current_with_the_golden_runs():
+    """Each row stores its headline's golden live P50 at build time; if the golden runs move, rebuild the panel."""
+    for r in ROWS:
+        summary = json.loads((ROOT / f"validation/golden/live/run_{r['state']}.json").read_text())["summary"]
+        assert r["golden_live_p50_at_build"] == summary[_golden_key(r["headline"])], (
+            f"{r['id']}: golden run moved since the panel was built; rerun pipeline.external_benchmarks")

@@ -5,6 +5,7 @@
  "horizon": "2027-2031",
  "conversion_rule": "A published figure is converted only when it is a statewide flow over a stated period: its annual average x 5 years. Stock gaps (a level at one date) and figures with no unit count are shown side by side with the difference in definition stated, with no ratio.",
  "ratio": "Glassbox P50 / converted published figure",
+ "freshness": "Each row stores the golden live P50 of its headline at build time (golden_live_p50_at_build); a test fails when the golden runs move, so the panel must be rebuilt after any change to model outputs.",
  "inputs_note": "SB 1346 run used the Census ACS place table (acs5_place_housing) built in the bills worktree, since the shared processed folder lacks it; all other data identical (the plain PA run gives the same run ID with that folder).",
  "sources": {
   "pa_hap_2026": {
@@ -82,7 +83,7 @@
      "ratio_glassbox_p50_to_published": 1.031,
      "comparability": "converted",
      "gap_kind": "agreement",
-     "gap_explanation": "Agree within about 3%: both carry the recent build rate forward (the plan's 26,500 a year vs Glassbox's recent 25,280 permits a year), so this is a consistency check, not independent confirmation."
+     "gap_explanation": "Agree within about 3%, but not independently: both carry recent building forward (the plan's 26,500 a year; Glassbox's recent 25,280 permits a year, with its median about 8% above that pace). If limit 23's low bias holds, actual permits would run above the plan's current-rate path."
     },
     {
      "source": "pa_hap_2026",
@@ -94,7 +95,7 @@
      "ratio_glassbox_p50_to_published": 0.607,
      "comparability": "converted",
      "gap_kind": "definition",
-     "gap_explanation": "Definition: a need target, not a forecast; current law reaches about 61% of the needed pace, a five-year gap of about 88,000 that matches the plan's own shortfall (185,000 over ten years, about 92,500 per five)."
+     "gap_explanation": "Definition: a need target, not a forecast; current law reaches about 61% of the needed pace, a five-year gap of about 88,000, close to the plan's own shortfall (about 92,500 per five years; this follows from the 1.03 ratio above)."
     },
     {
      "source": "ufg_2024",
@@ -106,12 +107,13 @@
      "ratio_glassbox_p50_to_published": null,
      "comparability": "side_by_side",
      "gap_kind": "definition",
-     "gap_explanation": "Not convertible: a one-time stock gap, not a production pace; it says current-law permits would have to exceed household growth by about 105,000 to close it."
+     "gap_explanation": "Not convertible: a one-time stock gap, not a production pace; closing it would take production above household growth and replacement by about 105,000."
     }
    ],
    "no_comparable_published_projection": false,
    "searched": [],
-   "limit_23": "Limit 23 applies: in the back-test the baseline ran about a fifth low for the median county (worse by year 5), so actual permits are more likely above this figure than below it."
+   "limit_23": "Limit 23 applies: in the back-test the baseline ran about a fifth low for the median county (worse by year 5), so actual permits are more likely above this figure than below it.",
+   "golden_live_p50_at_build": 136120
   },
   {
    "id": "PA-net-homes",
@@ -138,12 +140,13 @@
      "ratio_glassbox_p50_to_published": 0.732,
      "comparability": "converted",
      "gap_kind": "definition",
-     "gap_explanation": "Definition and method: net homes count vacant homes returned to use, which the plan treats separately (repair waitlists); even so current law reaches about 73% of the needed pace."
+     "gap_explanation": "Definition: net homes add vacant homes returned to use and subtract demolitions, which the plan's need counts as replacement; current law reaches about 73% of the needed pace (a target, not a forecast)."
     }
    ],
    "no_comparable_published_projection": false,
    "searched": [],
-   "limit_23": "Limit 23 applies: in the back-test the baseline ran about a fifth low for the median county (worse by year 5), so actual permits are more likely above this figure than below it."
+   "limit_23": "Limit 23 applies to the permitted component: the baseline ran about a fifth low for the median county in the back-test, so actual net additions are more likely above this figure than below it.",
+   "golden_live_p50_at_build": 164294
   },
   {
    "id": "PA-adu_benchmark",
@@ -176,7 +179,8 @@
     "plan_added_production_five_year": 92500,
     "share_of_plan_gap": 0.055,
     "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year (92,500 per five years)."
-   }
+   },
+   "golden_live_p50_at_build": 4911
   },
   {
    "id": "PA-missing_middle_benchmark",
@@ -209,7 +213,8 @@
     "plan_added_production_five_year": 92500,
     "share_of_plan_gap": 0.08,
     "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year (92,500 per five years)."
-   }
+   },
+   "golden_live_p50_at_build": 7581
   },
   {
    "id": "PA-parking_benchmark",
@@ -242,7 +247,8 @@
     "plan_added_production_five_year": 92500,
     "share_of_plan_gap": 0.016,
     "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year (92,500 per five years)."
-   }
+   },
+   "golden_live_p50_at_build": 1516
   },
   {
    "id": "PA-tod_benchmark",
@@ -275,7 +281,8 @@
     "plan_added_production_five_year": 92500,
     "share_of_plan_gap": 0.134,
     "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year (92,500 per five years)."
-   }
+   },
+   "golden_live_p50_at_build": 12963
   },
   {
    "id": "PA-fee_benchmark",
@@ -308,7 +315,8 @@
     "plan_added_production_five_year": 92500,
     "share_of_plan_gap": 0.077,
     "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year (92,500 per five years)."
-   }
+   },
+   "golden_live_p50_at_build": 7113
   },
   {
    "id": "PA-fee_companion_documented_fees",
@@ -341,7 +349,8 @@
     "plan_added_production_five_year": 92500,
     "share_of_plan_gap": 0.016,
     "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year (92,500 per five years)."
-   }
+   },
+   "golden_live_p50_at_build": 1497
   },
   {
    "id": "PA-HB2186",
@@ -387,7 +396,8 @@
     "plan_added_production_five_year": 92500,
     "share_of_plan_gap": 0.055,
     "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year."
-   }
+   },
+   "golden_live_p50_at_build": 4911
   },
   {
    "id": "PA-SB1346",
@@ -420,7 +430,8 @@
     "plan_added_production_five_year": 92500,
     "share_of_plan_gap": 0.053,
     "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year."
-   }
+   },
+   "golden_live_p50_at_build": 4911
   },
   {
    "id": "PA-HB2185",
@@ -453,7 +464,8 @@
     "plan_added_production_five_year": 92500,
     "share_of_plan_gap": 0.085,
     "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year."
-   }
+   },
+   "golden_live_p50_at_build": 7581
   },
   {
    "id": "PA-HB2155",
@@ -486,7 +498,8 @@
     "plan_added_production_five_year": 92500,
     "share_of_plan_gap": 0.016,
     "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year."
-   }
+   },
+   "golden_live_p50_at_build": 1516
   },
   {
    "id": "NH-baseline",
@@ -513,11 +526,11 @@
      "ratio_glassbox_p50_to_published": 0.985,
      "comparability": "converted",
      "gap_kind": "agreement",
-     "gap_explanation": "Close (ratio about 0.98): permits have since risen to about 4,850 a year, so the flat-level baseline already sits near the assessment's required pace; it covers 2027-2031, the requirement runs to 2030."
+     "gap_explanation": "Close (ratio about 0.98): recent permits (about 4,850 a year) are about 89% of the required pace; Glassbox's median (about 5,360 a year) sits about 10% above recent pace, which brings it near. Not an independent check: the published figure is a target. The requirement runs to 2030, Glassbox covers 2027-2031."
     },
     {
      "source": "nh_hna_2023",
-     "published_figure": "59,934 year-round units needed 2020-2030 (incl. a 2022 shortage of 23,670)",
+     "published_figure": "59,934 year-round units needed 2020-2030 (includes part of the 2022 shortage of 23,670, smoothed over 2020-2040)",
      "published_definition": "Year-round housing units needed, 2020-2030, shortage smoothed over 2020-2040; excludes seasonal and second homes",
      "conversion_to_2027_2031": "59,934 / 10 years x 5",
      "comparable_five_year": 29967,
@@ -539,8 +552,8 @@
      ],
      "ratio_glassbox_p50_to_published": 1.002,
      "comparability": "converted",
-     "gap_kind": "agreement",
-     "gap_explanation": "Close (ratio about 1.00) over the twenty-year average including seasonal homes; the year-round-only figure (22,099 per five years) is below the baseline because it averages in a slower 2030s."
+     "gap_kind": "definition",
+     "gap_explanation": "Current law meets the twenty-year average need including seasonal homes (ratio about 1.00; a target, not a forecast); the year-round-only figure (22,099 per five years) is below the baseline because it averages in a slower 2030s."
     },
     {
      "source": "ufg_2024",
@@ -557,7 +570,8 @@
    ],
    "no_comparable_published_projection": false,
    "searched": [],
-   "limit_23": "Limit 23 applies: in the back-test the baseline ran about a fifth low for the median county (worse by year 5), so actual permits are more likely above this figure than below it."
+   "limit_23": "Limit 23 applies: in the back-test the baseline ran about a fifth low for the median county (worse by year 5), so actual permits are more likely above this figure than below it.",
+   "golden_live_p50_at_build": 27052
   },
   {
    "id": "NH-net-homes",
@@ -583,13 +597,14 @@
      "comparable_five_year_range": null,
      "ratio_glassbox_p50_to_published": 0.87,
      "comparability": "converted",
-     "gap_kind": "disagreement",
-     "gap_explanation": "Genuine gap: net homes fall short of the 2020s year-round need by about 13%, and further for year-round use because some new homes go seasonal (net vacant returns are negative in New Hampshire)."
+     "gap_kind": "definition",
+     "gap_explanation": "Current law falls about 13% short of the 2020s year-round need (a target, not a forecast); permits include seasonal homes the need excludes, so year-round additions are likely lower still."
     }
    ],
    "no_comparable_published_projection": false,
    "searched": [],
-   "limit_23": "Limit 23 applies: in the back-test the baseline ran about a fifth low for the median county (worse by year 5), so actual permits are more likely above this figure than below it."
+   "limit_23": "Limit 23 applies to the permitted component: the baseline ran about a fifth low for the median county in the back-test, so actual net additions are more likely above this figure than below it.",
+   "golden_live_p50_at_build": 26335
   },
   {
    "id": "NH-adu_benchmark",
@@ -615,7 +630,8 @@
     "Up for Growth 2024 and 2025 reports: shortage levels only"
    ],
    "limit_23": null,
-   "context": null
+   "context": null,
+   "golden_live_p50_at_build": 23
   },
   {
    "id": "NH-missing_middle_benchmark",
@@ -641,7 +657,8 @@
     "Up for Growth 2024 and 2025 reports: shortage levels only"
    ],
    "limit_23": null,
-   "context": null
+   "context": null,
+   "golden_live_p50_at_build": 1041
   },
   {
    "id": "NH-parking_benchmark",
@@ -667,7 +684,8 @@
     "Up for Growth 2024 and 2025 reports: shortage levels only"
    ],
    "limit_23": "Limit 23 applies: this increment is computed on baseline homes and inherits the baseline's low bias, so it is likely understated by a similar share (about a fifth).",
-   "context": null
+   "context": null,
+   "golden_live_p50_at_build": 229
   },
   {
    "id": "NH-tod_benchmark",
@@ -693,7 +711,8 @@
     "Up for Growth 2024 and 2025 reports: shortage levels only"
    ],
    "limit_23": null,
-   "context": null
+   "context": null,
+   "golden_live_p50_at_build": 75
   },
   {
    "id": "NH-fee_benchmark",
@@ -719,7 +738,8 @@
     "Up for Growth 2024 and 2025 reports: shortage levels only"
    ],
    "limit_23": "Limit 23 applies: this increment is computed on baseline homes and inherits the baseline's low bias, so it is likely understated by a similar share (about a fifth).",
-   "context": null
+   "context": null,
+   "golden_live_p50_at_build": 1212
   }
  ]
 }
