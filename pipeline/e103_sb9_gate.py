@@ -25,6 +25,8 @@ N, SEED = 20000, 93
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
+    ap.add_argument("--experiment", default="E-103", help="label only (E-104 reuses this gate on its evidence file)")
+    ap.add_argument("--decision", default="D-140")
     a = ap.parse_args()
     ev = json.loads((ROOT / "validation/split_rate_evidence.json").read_text())
     places, settings = ev["places"], ev["settings"]
@@ -49,7 +51,7 @@ def main() -> None:
     tot.sort()
     q = lambda x: tot[min(N - 1, int(x * N))]
     est = {"p10": round(q(0.1), 1), "p50": round(q(0.5), 1), "p90": round(q(0.9), 1)}
-    out = {"experiment": "E-103", "decision": "D-140", "check": "SB 9 first-year lot splits, 13 cities, leave-one-out E-103 priors",
+    out = {"experiment": a.experiment, "decision": a.decision, "check": f"SB 9 first-year lot splits, 13 cities, leave-one-out {a.experiment} priors (validation/split_rate_evidence.json)",
            "observed_applications": observed, "estimated_total": est, "ratio_p50_to_observed": round(est["p50"] / observed, 2),
            "per_city_loo_prior_median_per_1000": {k: round(v["median_per_1000"], 4) for k, v in loo.items()},
            "primary_rule": "PASS if observed >= p10 (gating)", "primary": "PASS" if observed >= est["p10"] else "FAIL",

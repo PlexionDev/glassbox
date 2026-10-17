@@ -1225,19 +1225,21 @@ async function main(): Promise<void> {
     // (validation/split_rate_evidence.json): log home value / U.S. median and log density of the tract holding the
     // county's median home (E-103: per-place shrunk rates, similarity weights only, log scale, Cauchy kernel). A county
     // without a value or tracts takes the unweighted log-mean of all places (weights 0; no PA or NH county uses it today).
-    const ev = JSON.parse(readFileSync(SPLIT_EVIDENCE, "utf8")) as { settings: SplitSimilaritySettings; places: SplitEvidencePlace[] };
+    const ev = JSON.parse(readFileSync(SPLIT_EVIDENCE, "utf8")) as { settings: SplitSimilaritySettings; places: SplitEvidencePlace[]; county_log_land_price?: Record<string, { log_land_price: number; filled: boolean }> };
     if ((ev.settings as { kernel?: string }).kernel !== "cauchy") throw new Error(`${SPLIT_EVIDENCE}: kernel must be cauchy (E-103; similarityPrior implements only that kernel)`);
     const usMedian = get(lp, "lsc_us_median_value")[0]!;
     const splitPrior = new Map<string, { mu: Float64Array; sigma: Float64Array }>();
     const splitPriorMean = new Map<string, { mean: number; median: number; maxShare: number; maxPlace: string; houstonBeyondShare: number }>();
     for (const c of contexts) {
       const dens = medianHomeDensity((tractsByCounty.get(c.geoid) ?? []).map((t) => ({ housingUnits: t.housing_units ?? 0, landSqmi: t.land_sqmi })));
-      const ok = c.medianValue > 0 && dens !== undefined && dens > 0;
+      // E-104: the county's FHFA land price (or, where FHFA has none, the mean of its 5 most similar FHFA counties; filled in the evidence file).
+      const land = ev.county_log_land_price?.[c.geoid]?.log_land_price;
+      const ok = c.medianValue > 0 && dens !== undefined && dens > 0 && land !== undefined;
       // Weights and bandwidth are lever parameters (assumptions/levers/lot_size_caps.yaml); feature scales and the places' shrunk rates come from the evidence file.
-      for (const id of ["lsc_sim_weight_value", "lsc_sim_weight_density", "lsc_sim_bandwidth"]) if (get(lp, id).some((x) => x !== get(lp, id)[0])) throw new Error(`${id} must be fixed (one value in every draw)`);
-      const base = { ...ev.settings, weights: { log_value_ratio: get(lp, "lsc_sim_weight_value")[0]!, log_density: get(lp, "lsc_sim_weight_density")[0]! }, bandwidth: get(lp, "lsc_sim_bandwidth")[0]! };
-      const settings = ok ? base : { ...base, weights: { log_value_ratio: 0, log_density: 0 } };
-      const pr = similarityPrior(ev.places, { log_value_ratio: ok ? Math.log(c.medianValue / usMedian) : 0, log_density: ok ? Math.log(dens!) : 0 }, settings);
+      for (const id of ["lsc_sim_weight_value", "lsc_sim_weight_density", "lsc_sim_weight_land", "lsc_sim_bandwidth"]) if (get(lp, id).some((x) => x !== get(lp, id)[0])) throw new Error(`${id} must be fixed (one value in every draw)`);
+      const base = { ...ev.settings, weights: { log_value_ratio: get(lp, "lsc_sim_weight_value")[0]!, log_density: get(lp, "lsc_sim_weight_density")[0]!, log_land_price: get(lp, "lsc_sim_weight_land")[0]! }, bandwidth: get(lp, "lsc_sim_bandwidth")[0]! };
+      const settings = ok ? base : { ...base, weights: { log_value_ratio: 0, log_density: 0, log_land_price: 0 } };
+      const pr = similarityPrior(ev.places, ok ? { log_value_ratio: Math.log(c.medianValue / usMedian), log_density: Math.log(dens!), log_land_price: land } : {}, settings);
       splitPrior.set(c.geoid, { mu: new Float64Array(draws).fill(pr.mu), sigma: new Float64Array(draws).fill(pr.sigma) });
       const top = [...pr.shares].sort((a, b) => b[1] - a[1])[0]!;
       splitPriorMean.set(c.geoid, { mean: pr.meanPer1000, median: pr.medianPer1000, maxShare: top[1], maxPlace: top[0], houstonBeyondShare: pr.shares.get("Houston beyond the Inner Loop (T5)") ?? 0 });
