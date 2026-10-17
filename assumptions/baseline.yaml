@@ -68,15 +68,16 @@ parameters:
       on origins 2018 and 2019 (validation) 0.551 → 0.525 (0.029 ± 0.003), level with the last-5-year average (0.525).
     rationale: >-
       Year h of the forecast adds the county's historical trend times φ^h, so
-      the trend fades over the horizon unless φ is near 1. Extrapolating past
-      growth in full tends to overshoot; assuming no trend ignores real
-      momentum. We do not know which is right, so each simulated future draws
-      φ anywhere between 0 and 1 and the range carries that uncertainty. The
-      2011–2025 window starts at the post-2008 trough, which tilts trends up;
-      damping limits how far that carries. Out of sample, carrying any of the
-      trend forward made county forecasts worse (E-034), so the baseline now
-      holds the recent level (no trend); the sensitivity panel still shows
-      φ = 1 as a what-if.
+      φ = 0 means no trend and φ = 1 means the trend continues undamped. φ is
+      fixed at 0 in every simulated future (distribution: fixed): out of
+      sample, carrying any of the trend forward made county forecasts worse
+      (E-034), so the baseline holds the recent level. The 2011–2025 window
+      starts at the post-2008 trough, which tilts trends up; holding the
+      level avoids carrying that tilt forward. φ's uncertainty is therefore
+      not in the published range. The sensitivity panel shows φ = 1 as a
+      structural what-if, outside the published range, and the Sobol panel
+      (E-061, validation/sensitivity_sobol.json, configuration B) shows how
+      much of the parking and fee variance φ ∈ {0, 0.5, 1} would add.
     last_reviewed: 2026-10-16
 
   - id: shock_cap_log

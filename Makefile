@@ -10,6 +10,7 @@
 #   make rules-check  the Rules Gate (RULES-GATE.md §4a)
 #   make data-flood-national   optional: NFIP flood-insurance aggregates for all 50 states + DC (~550 API pages, ~70 min);
 #                              by default only the demo states (PA, NH) are fetched
+#   make sensitivity-sobol  Sobol indices for the parking and fee scenarios (precomputed, E-061)
 #   make districts    state legislative districts (50 states + DC): TIGER 2026 boundaries, block assignment, crosswalks
 #                     -> data/processed/districts/ (~1.5 GB download, kept in data/raw/; D-081)
 #   make districts-check  all-states check of that build (counts, seats, population sums, shares)
@@ -17,7 +18,7 @@
 #   make purge-fema   delete every cached FEMA file and every table built from one (D-055)
 # No API keys are needed for any target.
 
-.PHONY: setup data data-live test app all rules-check validate final-accuracy clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity all-states districts districts-check districts-profile
+.PHONY: setup data data-live test app all rules-check validate final-accuracy clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol all-states districts districts-check districts-profile
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -77,6 +78,10 @@ golden-ci:
 # Build-time sensitivity panels (E-028): cached per assumptions version; runs and the app then load them.
 sensitivity:
 	for s in $(or $(STATES),42 33); do node cli/run.ts --state $$s --sensitivity compute --out-dir outputs/build > /dev/null || exit 1; done
+
+# Sobol panel (E-061, D-086): parking and fee variance decomposition for PA and NH -> validation/sensitivity_sobol.json (~8 min).
+sensitivity-sobol:
+	node cli/sobol.ts
 
 districts:
 	uv run --frozen python -m districts.build

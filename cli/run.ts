@@ -54,6 +54,10 @@ import {
   stationAreas,
   tornado,
   varianceShares,
+  saltelliDesign,
+  sobolIndices,
+  inverseCdf,
+  discreteChoice,
   type BaselineInput,
   type Draws,
   tracing,
@@ -113,6 +117,11 @@ const { values } = parseArgs({ options: {
   // Which components a city's with-reform 2–4 total includes (default both): a reform without a parking change
   // (Grand Rapids) leaves parking out.
   "place-components": { type: "string", default: "missing_middle,parking" },
+  // Sobol panel (E-061, D-086): write first- and total-order indices for the parking and fee scenarios to this path and
+  // exit (production settings only; precomputed by cli/sobol.ts, never computed live).
+  sobol: { type: "string" },
+  "sobol-n": { type: "string", default: "1024" },
+  "sobol-n-max": { type: "string", default: "16384" },
   // Retrocast scoring years (D-072), e.g. "2018-2019": state totals over those years, summed draw by draw, for the
   // baseline and each scenario (net increments), plus gross ADUs permitted (before substitution).
   "score-years": { type: "string" },
@@ -496,6 +505,8 @@ async function main(): Promise<void> {
     ? new Map((await read<{ geoid: string; year: number; labor_force: number | null }>("laus_county_annual", ["geoid", "year", "labor_force"]))
       .filter((r) => r.geoid.startsWith(stateFips) && (Number(r.year) === JOBS_FROM || Number(r.year) === JOBS_TO)).map((r) => [`${r.geoid}|${Number(r.year)}`, num(r.labor_force)]))
     : new Map<string, number | null>();
+  // Exact demand inputs per county (the Sobol panel recomputes absorption for its own parameter rows).
+  const demandInputs = new Map<string, { availableVacancy: number; jobGrowth: number; laborForceGrowth: number }>();
   const demand = contexts.map((c) => {
     const a = acs.get(c.geoid);
     const avail = (a?.vacant_for_rent ?? 0) + (a?.vacant_for_sale ?? 0);
@@ -504,7 +515,9 @@ async function main(): Promise<void> {
     const growth = e0 && e1 ? (e1 / e0) ** (1 / (JOBS_TO - JOBS_FROM)) - 1 : 0;
     const l0 = laus.get(`${c.geoid}|${JOBS_FROM}`), l1 = laus.get(`${c.geoid}|${JOBS_TO}`);
     const lfGrowth = l0 && l1 ? (l1 / l0) ** (1 / (JOBS_TO - JOBS_FROM)) - 1 : 0;
-    c.absorptionDraws = absorptionDraws({ availableVacancy: vacancy, jobGrowth: growth + demandShock.jobs, laborForceGrowth: lfGrowth + demandShock.lf }, demandDrawsP);
+    const demandIn = { availableVacancy: vacancy, jobGrowth: growth + demandShock.jobs, laborForceGrowth: lfGrowth + demandShock.lf };
+    demandInputs.set(c.geoid, demandIn);
+    c.absorptionDraws = absorptionDraws(demandIn, demandDrawsP);
     const r = range(c.absorptionDraws);
     return { geoid: c.geoid, name: c.name, available_vacancy: Number(vacancy.toFixed(4)), job_growth_per_year: Number(growth.toFixed(4)), labour_force_growth_per_year: Number(lfGrowth.toFixed(4)),
              absorption: { p10: Number(r.p10.toFixed(3)), p50: Number(r.p50.toFixed(3)), p90: Number(r.p90.toFixed(3)) } };
@@ -686,6 +699,130 @@ async function main(): Promise<void> {
     feesLocal: () => (ensureHazards(p, D, "own"), runFeeBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p, cutShare: cut, scenario: "fee_companion_documented_fees",
       feeBeforePerUnit: eligibility.map((e) => get(p, `fees_now_pa_${e.density_class}`)) })),
   });
+  // --- Sobol panel (E-061, D-086): precomputed by cli/sobol.ts; this run writes it and exits.
+  if (values.sobol) {
+    if (pins.length || asOf || REFIT || values.place || values["demand-shock"] || values["credit-shock"] || values.draws || values.live || values["sensitivity-draws"]) throw new Error("--sobol: production settings only (no --set, --as-of, --refit, --place, shocks, --draws, --live or --sensitivity-draws)");
+    const t0 = performance.now();
+    const FUTURES = SENSITIVITY_DRAWS;
+    const meta = new Map([...scen.parameters, ...hz.parameters, ...vg.parameters, ...dg.parameters].map((q) => [q.id, q]));
+    const fParams = drawParameters(files, ids, FUTURES, seed);
+    // Structural baseline choices (each equally likely in configuration B; production = φ 0, fit 15, cap 0.8).
+    const PHI = [0, 0.5, 1], FIT = [10, 15, 20], CAP = [0.6, 0.8, 50];
+    const prodCombo = { phi: v(base, "trend_damping"), fit: fit0, cap: v(base, "shock_cap_log") };
+    const geoIndex = new Map(contexts.map((c, i) => [c.geoid, i]));
+    // Each structural choice's baseline over the same 1,000 simulated futures. Range calibration maps draws by rank, so
+    // a draw index is not the same future under another choice (review, E-061): each choice uses its OWN median draw.
+    // Baselines are stored before the economic-conditions multiplier, which is re-applied per row from that row's
+    // parameters (share penciling now, σ, risk premium, rate pass-through), so those parameters keep their baseline channel.
+    const condNow = conditionsFor(shift0, drift0);
+    const multAt = (pp: { shareNow: Float64Array; sigma: Float64Array; premium: Float64Array; passThrough: Float64Array }) => conditionMultipliers(condNow, pp);
+    const multF = multAt({ shareNow: get(fParams, "share_penciling_now"), sigma: get(fParams, "yield_dispersion"), premium: get(fParams, "risk_premium_small_builder"), passThrough: get(fParams, "rate_passthrough") });
+    const runs: { phi: number; fit: number; cap: number; r: ReturnType<typeof runBase> }[] = [];
+    for (const phi of PHI) for (const fit of FIT) for (const cap of CAP) runs.push({ phi, fit, cap, r: runBase(fit === fit0 ? input : alignCounties(records, fit).input, FUTURES, fParams, { fit, cap, damping: phi }) });
+    const prodRun = runs.find((x) => x.phi === prodCombo.phi && x.fit === prodCombo.fit && x.cap === prodCombo.cap);
+    if (!prodRun) throw new Error("--sobol: production baseline settings are not among the structural choices");
+    const prodByGeo = new Map(prodRun.r.counties.map((c, i) => [c.geoid, prodRun.r.countyYearDraws![i]!]));
+    let droppedCountyCombos = 0;
+    const nearestMedian = (xs: Float64Array) => { const m = range(xs).p50; let j = 0; for (let d = 1; d < xs.length; d++) if (Math.abs(xs[d]! - m) < Math.abs(xs[j]! - m)) j = d; return j; };
+    // raw[i][h][d]: county-year baseline before conditions; jMed: the choice's own median draw.
+    const combos = runs.map(({ phi, fit, cap, r }) => {
+      const byGeo = new Map(r.counties.map((c, i) => [c.geoid, r.countyYearDraws![i]!]));
+      // A county a longer fit window drops keeps the production choice's baseline (counted and reported).
+      const raw = contexts.map((c) => { const cy = byGeo.get(c.geoid); if (!cy) droppedCountyCombos++; return (cy ?? prodByGeo.get(c.geoid)!).map((yd, h) => Float64Array.from(yd, (x, d) => x / multF[h]![d]!)); });
+      return { phi, fit, cap, raw, state: r.stateTotalDraws, jMed: nearestMedian(r.stateTotalDraws) };
+    });
+    const comboIdx = (phi: number, fit: number, cap: number) => combos.findIndex((c) => c.phi === phi && c.fit === fit && c.cap === cap);
+    const prodIdx = comboIdx(prodCombo.phi, prodCombo.fit, prodCombo.cap);
+    const prodState = combos[prodIdx]!.state;
+    const med = range(prodState).p50;
+    const jStar = combos[prodIdx]!.jMed;
+    const H = years.length;
+    const DEMAND_IDS = ["demand_healthy_vacancy", "demand_vacancy_response", "demand_job_decline_response", "demand_labour_force_decline_response", "demand_absorption_floor"];
+    // Parameters behind the baseline's economic-conditions multiplier (cli/run.ts runBase).
+    const CONDITION_IDS = ["share_penciling_now", "yield_dispersion", "risk_premium_small_builder", "rate_passthrough"];
+    const runScenario = (name: "parking" | "fees", inputs: { id: string; kind: "param" | "phi" | "fit" | "cap" | "future" }[], N: number, dseed: number) => {
+      const des = saltelliDesign(inputs.length, N, dseed);
+      const cols = inputs.map((_, i) => des.column(i));
+      const col = (kind: string) => { const i = inputs.findIndex((x) => x.kind === kind); return i < 0 ? undefined : cols[i]!; };
+      const uPhi = col("phi"), uFit = col("fit"), uCap = col("cap"), uFut = col("future");
+      const rowCombo = (r: number) => uPhi ? comboIdx(PHI[discreteChoice(uPhi[r]!, 3)]!, FIT[discreteChoice(uFit![r]!, 3)]!, CAP[discreteChoice(uCap![r]!, 3)]!) : prodIdx;
+      const rowFuture = (r: number) => (uFut ? discreteChoice(uFut[r]!, FUTURES) : combos[rowCombo(r)]!.jMed);
+      const rowVal = (id: string, s0: number, n: number) => { const q = meta.get(id)!, i = inputs.findIndex((x) => x.id === id);
+        return i >= 0 ? Float64Array.from({ length: n }, (_, r) => inverseCdf(q.distribution, q.value, cols[i]![s0 + r]!)) : new Float64Array(n).fill(q.value); };
+      const out = new Float64Array(des.rows);
+      const CHUNK = 32768;
+      for (let s0 = 0; s0 < des.rows; s0 += CHUNK) {
+        const n = Math.min(CHUNK, des.rows - s0);
+        const p: Draws = new Map();
+        for (const id of readSets[name]) p.set(id, rowVal(id, s0, n));
+        const dp = Object.fromEntries(DEMAND_IDS.map((id) => [id, rowVal(id, s0, n)]));
+        const mult = multAt({ shareNow: rowVal("share_penciling_now", s0, n), sigma: rowVal("yield_dispersion", s0, n), premium: rowVal("risk_premium_small_builder", s0, n), passThrough: rowVal("rate_passthrough", s0, n) });
+        for (const c of contexts) c.absorptionDraws = absorptionDraws(demandInputs.get(c.geoid)!, { healthyVacancy: dp.demand_healthy_vacancy!, vacancyResponse: dp.demand_vacancy_response!,
+          jobDeclineResponse: dp.demand_job_decline_response!, laborForceDeclineResponse: dp.demand_labour_force_decline_response!, floor: dp.demand_absorption_floor! });
+        const cy = contexts.map((_, i) => Array.from({ length: H }, (_, h) => Float64Array.from({ length: n }, (_, r) => combos[rowCombo(s0 + r)]!.raw[i]![h]![rowFuture(s0 + r)]! * mult[h]![r]!)));
+        out.set(scenarios(p, n, cy)[name]().stateTotalDraws, s0);
+      }
+      return out;
+    };
+    // Parameters each scenario reads (traced, E-026), plus the demand parameters behind absorption; varying ones only.
+    const readSets = Object.fromEntries((["parking", "fees"] as const).map((name) => {
+      const { draws: traced, read } = tracing(fParams);
+      scenarios(traced, FUTURES, baseline.countyYearDraws!.map((cy) => cy.map((y) => y.subarray(0, FUTURES))))[name]();
+      return [name, [...read].filter((id) => meta.has(id))];
+    })) as Record<"parking" | "fees", string[]>;
+    const varying = (id: string) => meta.get(id)!.distribution.type !== "fixed";
+    const STRUCT = [{ id: "trend_persistence_phi", kind: "phi" as const }, { id: "fit_window_years", kind: "fit" as const }, { id: "shock_cap_log", kind: "cap" as const }];
+    const labelOf = (id: string) => id === "trend_persistence_phi" ? { label: "Trend persistence φ ∈ {0, 0.5, 1} (structural; production 0)", evidence: "structural choice (fixed in production)" }
+      : id === "fit_window_years" ? { label: "Fit window ∈ {10, 15, 20} years (structural; production 15)", evidence: "structural choice (fixed in production)" }
+      : id === "shock_cap_log" ? { label: "Shock cap ∈ {0.6, 0.8, none} (structural; production 0.8)", evidence: "structural choice (fixed in production)" }
+      : id === "baseline_future" ? { label: `Simulated baseline future (one of ${FUTURES.toLocaleString("en-US")} simulated futures at the sensitivity draw count)`, evidence: "simulated future" }
+      : { label: meta.get(id)!.label, evidence: meta.get(id)!.evidence ?? "unlabeled" };
+    const N0 = Number(values["sobol-n"]), NMAX = Number(values["sobol-n-max"]), TARGET = 0.03;
+    const analyse = (name: "parking" | "fees", config: "A" | "B" | "C") => {
+      const params0 = [...new Set([...readSets[name], ...DEMAND_IDS, ...CONDITION_IDS])].filter(varying).sort();
+      const inputs = [...params0.map((id) => ({ id, kind: "param" as const })), ...(config === "B" ? STRUCT : []), ...(config === "C" ? [{ id: "baseline_future", kind: "future" as const }] : [])];
+      const once = (N: number, dseed: number) => {
+        const t = performance.now();
+        const f = runScenario(name, inputs, N, dseed);
+        const r = sobolIndices(f, N, inputs.length, { bootstrap: 1000, seed: dseed ^ 0x5b0b });
+        const rows = inputs.map((x, i) => ({ id: x.id, ...labelOf(x.id), S1: r.indices[i]!.S1, ST: r.indices[i]!.ST, S1_ci95: r.indices[i]!.S1_ci95, ST_ci95: r.indices[i]!.ST_ci95 }))
+          .sort((a, b) => b.ST - a.ST);
+        return { N, seed: dseed, runs: f.length, seconds: Number(((performance.now() - t) / 1000).toFixed(1)), mean: r.mean, variance: r.variance, sum_S1: rows.reduce((s, x) => s + x.S1, 0), sum_ST: rows.reduce((s, x) => s + x.ST, 0), indices: rows };
+      };
+      let N = N0, res = once(N, seed);
+      const halfWidth = (x: { ST_ci95: [number, number] }) => (x.ST_ci95[1] - x.ST_ci95[0]) / 2;
+      while (res.indices.slice(0, 3).some((x) => halfWidth(x) > TARGET) && N < NMAX) { N *= 2; res = once(N, seed); }
+      const second = once(N, seed + 1);
+      const top3 = (r: typeof res) => r.indices.slice(0, 3).map((x) => x.id);
+      return { config, inputs: inputs.length, N, top3_ci_half_width_ST: res.indices.slice(0, 3).map((x) => Number(halfWidth(x).toFixed(4))), seed_1: res, seed_2: { N: second.N, seed: second.seed, seconds: second.seconds, sum_S1: second.sum_S1, sum_ST: second.sum_ST, top: second.indices.slice(0, 5).map((x) => ({ id: x.id, S1: x.S1, ST: x.ST })) },
+        top3_stable_across_seeds: [...top3(res)].sort().join() === [...top3(second)].sort().join(), top3_same_order: top3(res).join() === top3(second).join(),
+        decomposition_accounts_for_variance: res.sum_S1 <= 1.05 && res.sum_ST >= 0.95 };
+    };
+    // Existing panel's view for comparison (D-027): squared correlation over the main draws, tornado at the sensitivity draws.
+    const compare = (name: "parking" | "fees") => {
+      const res = main0[name]();
+      const shares = varianceShares(params, res.stateTotalDraws, ids);
+      const sp = drawParameters(files, ids, SENSITIVITY_DRAWS, seed);
+      const sb = runBase(input, SENSITIVITY_DRAWS, sp);
+      const bars = tornado((q) => scenarios(q, SENSITIVITY_DRAWS, sb.countyYearDraws!)[name]().state.total.p50, sp, readSets[name]).filter((b) => b.swing > 0);
+      return { squared_correlation: { other: Number(shares.other.toFixed(3)), top: shares.shares.slice(0, 8).map((x) => ({ id: x.id, share: Number(x.share.toFixed(4)) })) },
+        tornado_top: bars.slice(0, 8).map((b) => ({ id: b.id, swing: Math.round(b.swing) })) };
+    };
+    const main0 = scenarios(params, draws, baseline.countyYearDraws!);
+    const comparisons = { parking: compare("parking"), fees: compare("fees") };
+    const result = {
+      state_fips: stateFips, seed, futures: FUTURES,
+      fixed_future: { rule: "each structural choice's own draw nearest its median (production choice for A and C)", index_production: jStar, baseline_state_total: Math.round(prodState[jStar]!), baseline_median: Math.round(med) },
+      structural_baseline_state_totals_at_fixed_future: combos.map((c) => ({ phi: c.phi, fit: c.fit, cap: c.cap > 10 ? "none" : c.cap, index: c.jMed, total: Math.round(c.state[c.jMed]!), p10: Math.round(range(c.state).p10), p90: Math.round(range(c.state).p90) })),
+      counties_dropped_by_a_fit_window: droppedCountyCombos,
+      scenarios: Object.fromEntries((["parking", "fees"] as const).map((name) => [name, { configurations: { A: analyse(name, "A"), B: analyse(name, "B"), C: analyse(name, "C") }, existing_panel: comparisons[name] }])),
+      seconds_total: 0,
+    };
+    result.seconds_total = Number(((performance.now() - t0) / 1000).toFixed(1));
+    writeFileSync(values.sobol, JSON.stringify(result, null, 1) + "\n");
+    console.log(`Sobol panel for ${stateFips} written to ${values.sobol} (${result.seconds_total} s)`);
+    return;
+  }
   const main = scenarios(params, draws, baseline.countyYearDraws!);
   // Per-scenario timing: a slider move recomputes one scenario at the live draw count with every input cached.
   const scenarioMs: Record<string, number> = {};
