@@ -112,6 +112,11 @@ const { values } = parseArgs({ options: {
   // of its county's single-family detached homes (ACS, same vintage).
   place: { type: "string" },
   "place-county": { type: "string" },
+  // A city spanning counties (D-102): --place-county is its primary county, whose increment is scaled exactly as for a
+  // single-county city; the other counties and the primary county's share of the city's homes are disclosed in the
+  // output, not modelled. Without them the run is the single-county run.
+  "place-other-counties": { type: "string" },
+  "place-primary-share": { type: "string" },
   // City runs scored on 2–4 unit buildings (D-072, Minneapolis): the place baseline counts units in 2–4 unit buildings
   // (BPS units_2 + units_34); missing middle adds its gross new-building units, parking its uplift on that baseline.
   "place-structure": { type: "string" },
@@ -166,6 +171,12 @@ if (asOf && asOf.as_of_date !== values["as-of"]) throw new Error(`--as-of ${valu
 if (!asOf && existsSync(ASOF_MANIFEST)) throw new Error(`${DATA} is an as-of build (${ASOF_MANIFEST}); pass --as-of`);
 if (asOf && !values.refit) throw new Error("--as-of needs --refit <folder>: production fits (range errors, uptake levels) use data after the cutoff");
 if (!!values.place !== !!values["place-county"]) throw new Error("--place and --place-county go together");
+const PLACE_OTHER_COUNTIES = (values["place-other-counties"] ?? "").split(",").filter(Boolean);
+const PLACE_PRIMARY_SHARE = values["place-primary-share"] === undefined ? undefined : Number(values["place-primary-share"]);
+if ((PLACE_OTHER_COUNTIES.length > 0) !== (PLACE_PRIMARY_SHARE !== undefined)) throw new Error("--place-other-counties and --place-primary-share go together");
+if (PLACE_OTHER_COUNTIES.length && !values.place) throw new Error("--place-other-counties needs --place");
+if (PLACE_OTHER_COUNTIES.some((g, i) => !/^\d{5}$/.test(g) || g === values["place-county"] || PLACE_OTHER_COUNTIES.indexOf(g) !== i)) throw new Error(`--place-other-counties ${values["place-other-counties"]}: distinct 5-digit county FIPS other than --place-county`);
+if (PLACE_PRIMARY_SHARE !== undefined && !(PLACE_PRIMARY_SHARE > 0 && PLACE_PRIMARY_SHARE < 1)) throw new Error(`--place-primary-share ${values["place-primary-share"]}: the primary county's share of the city's homes, in (0, 1)`);
 // D-101: an as-of run dated before a state's ADU law took effect runs without it (the law is the reform being forecast).
 const aduLawInForce = (st: string) => !!ADU_CURRENT_LAW[st] && !(asOf && asOf.as_of_date < ADU_CURRENT_LAW[st]!.inForceFrom);
 const SCORE_WEIGHTS = values["score-weights"] ? new Map(values["score-weights"].split(",").map((kv, i, all) => {
@@ -973,7 +984,35 @@ async function main(): Promise<void> {
       const comps = new Set(values["place-components"]!.split(","));
       if ([...comps].some((x) => x !== "missing_middle" && x !== "parking")) throw new Error(`--place-components ${values["place-components"]}: missing_middle and/or parking`);
       const withReform = Float64Array.from({ length: draws }, (_, d) => sb.stateTotalDraws[d]! + (comps.has("missing_middle") ? mmGross[d]! : 0) + (comps.has("parking") ? parkingPlace[d]! : 0));
+      // Scoring years for a city (D-102): the same three parts summed over a sub-window of the forecast, draw by draw.
+      // Missing middle per year = the county's net increment that year × u ÷ (u − 1) (the draw's ratio of gross net of
+      // substitution to net increment, constant over years) × the share; parking = the county's uplift ratio over the
+      // sub-window applied to the place's 2–4 unit baseline over it. Labelled directional: the ranges are calibrated
+      // to five-year totals.
+      let placeScoreYears: Record<string, unknown> | undefined;
+      if (values["score-years"]) {
+        const [s0, s1] = values["score-years"].split("-").map(Number);
+        const idx = years.map((y, h) => [y, h] as const).filter(([y]) => y >= s0! && y <= s1!).map(([, h]) => h);
+        const placeYear = sb.countyYearDraws?.[0], mmYear = middle.countyYearDraws?.[ci], pkYear = parking.countyYearDraws?.[ci], cbYear = baseline.countyYearDraws![ci]!;
+        if (!placeYear || !mmYear || !pkYear) throw new Error("--score-years with --place-structure: per-year draws missing");
+        const over = (f: (h: number, d: number) => number) => Float64Array.from({ length: draws }, (_, d) => idx.reduce((t, h) => t + f(h, d), 0));
+        const sbS = over((h, d) => placeYear[h]![d]!);
+        const mmNet = middle.countyTotalDraws![ci]!, mmNetSub = middle.grossNetOfSubstitutionCountyTotalDraws[ci]!;
+        // gross net of substitution = net × u ÷ (u − 1) per draw (0 when net is 0), and yearly net increments are
+        // non-negative, so the yearly split is exact: over the whole horizon it is the five-year figure.
+        const mmS = over((h, d) => (mmNet[d]! !== 0 ? mmYear[h]![d]! * (mmNetSub[d]! / mmNet[d]!) : 0) * share);
+        const cbS = over((h, d) => cbYear[h]![d]!), pkS = over((h, d) => pkYear[h]![d]!);
+        const pkPlace = Float64Array.from({ length: draws }, (_, d) => { const denom = cbS[d]! * share2; return denom > 0 ? sbS[d]! * (pkS[d]! / denom) : 0; });
+        const wrS = Float64Array.from({ length: draws }, (_, d) => sbS[d]! + (comps.has("missing_middle") ? mmS[d]! : 0) + (comps.has("parking") ? pkPlace[d]! : 0));
+        placeScoreYears = {
+          years: [s0, s1], label: "directional",
+          note: `City totals over ${s0}–${s1}, summed draw by draw: a sub-window of the five-year forecast. The ranges are calibrated to five-year totals (back-test errors), not to totals over these years, so a score on them shows direction and rough size only (D-102).`,
+          baseline: roundRange(range(sbS)), missing_middle_gross_units_added: roundRange(range(mmS)), parking_uplift_units: roundRange(range(pkPlace)),
+          with_reform_total: roundRange(range(wrS)),
+        };
+      }
       structureOut = {
+        ...(placeScoreYears ? { score_years: placeScoreYears } : {}),
         structure: "units in 2–4 unit buildings (BPS units_2 + units_34)",
         baseline_range_basis: p24 ? "back-test errors of other cities' 2–4 unit series (refit)" : "county-type errors (no city back-test in this run)",
         note: "BPS counts units in new buildings only: units created inside or added onto existing structures are excluded (Census BPS definitions), and the missing-middle benchmark models new buildings too.",
@@ -989,7 +1028,9 @@ async function main(): Promise<void> {
     placeOut = {
       ...(structureOut ? { structure_2_4: structureOut } : {}),
       geoid: pg, name: prows[0]!.place_name, county: cg,
-      method: "Assumes the place lies in one county (case file: place.single_county). City baseline from the place's own BPS permit history (same fit window, start level, damping and shock cap as counties; the state's persistence; range width of its county's type). Lot-based scenarios (ADU, missing middle) = the county's increment × the place's share of the county's single-family detached homes (ACS). Transit, parking and fee scenarios are not split to places.",
+      ...(PLACE_OTHER_COUNTIES.length ? { counties: { primary: cg, other: PLACE_OTHER_COUNTIES, primary_county_home_share: PLACE_PRIMARY_SHARE,
+        note: "The city spans counties (case file: place.primary_county, D-102). Only the primary county's increment is scaled, by the whole city's share of that county's single-family detached homes, so the city's homes in the other counties take the primary county's per-home increment; the baseline is the whole city's own permit series." } } : {}),
+      method: (PLACE_OTHER_COUNTIES.length ? `Assumes the place's homes follow its primary county ${cg} (${(PLACE_PRIMARY_SHARE! * 100).toFixed(1)}% of the city's homes; other counties ${PLACE_OTHER_COUNTIES.join(", ")}, case file: place.primary_county).` : "Assumes the place lies in one county (case file: place.single_county).") + " City baseline from the place's own BPS permit history (same fit window, start level, damping and shock cap as counties; the state's persistence; range width of its county's type). Lot-based scenarios (ADU, missing middle) = the county's increment × the place's share of the county's single-family detached homes (ACS). Transit, parking and fee scenarios are not split to places.",
       share_of_county_sf_detached: Number(share.toFixed(4)),
       history_years: [pin.input.years[0], lastYear],
       baseline: { recent_annual_mean: Math.round(pb.state.recentAnnualMean), by_year: pb.state.byYear.map(roundRange), five_year_total: roundRange(pb.state.total) },
@@ -1203,7 +1244,7 @@ async function main(): Promise<void> {
   };
   // Non-default draw counts change the numbers, so they are part of the command and the run ID.
   const drawFlags = (values.draws ? ` --draws ${draws}` : "") + (values["sensitivity-draws"] ? ` --sensitivity-draws ${SENSITIVITY_DRAWS}` : "") + pins.map(([id, x]) => ` --set ${id}=${x}`).join("") + (values["demand-shock"] ? ` --demand-shock ${values["demand-shock"]}` : "") + (values["credit-shock"] ? ` --credit-shock ${values["credit-shock"]}` : "")
-    + (asOf ? ` --as-of ${asOf.as_of_date} --data-dir ${relative(process.cwd(), resolve(DATA))} --refit ${relative(process.cwd(), resolve(REFIT!))}` : REFIT ? ` --refit ${relative(process.cwd(), resolve(REFIT))}` : "") + (values.place ? ` --place ${values.place} --place-county ${values["place-county"]}` : "")
+    + (asOf ? ` --as-of ${asOf.as_of_date} --data-dir ${relative(process.cwd(), resolve(DATA))} --refit ${relative(process.cwd(), resolve(REFIT!))}` : REFIT ? ` --refit ${relative(process.cwd(), resolve(REFIT))}` : "") + (values.place ? ` --place ${values.place} --place-county ${values["place-county"]}` : "") + (PLACE_OTHER_COUNTIES.length ? ` --place-other-counties ${PLACE_OTHER_COUNTIES.join(",")} --place-primary-share ${values["place-primary-share"]}` : "")
     + (values["place-structure"] ? ` --place-structure ${values["place-structure"]}` : "") + (values["place-components"] !== "missing_middle,parking" ? ` --place-components ${values["place-components"]}` : "") + (values["score-years"] ? ` --score-years ${values["score-years"]}` : "") + (values["score-weights"] ? ` --score-weights ${values["score-weights"]}` : "") + (values.overlay !== "overlay.yaml" ? ` --overlay ${values.overlay}` : "")
     + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "");
   runId.update(drawFlags);
