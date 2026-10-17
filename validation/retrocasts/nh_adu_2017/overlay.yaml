@@ -1,6 +1,7 @@
 # Pre-reform refit for the New Hampshire 2017 ADU retrocast (D-101, tuning case). The ADU priors, ramp, cost, σ and β
 # entries are the California 2017 case's pre-2017 values unchanged (approved by Paul for that case on 2026-10-16; every
-# source is dated before 2017-01-01). The transfer factor, fitted in production on New Hampshire and Oregon permits from
+# source is dated before 2017-01-01; applying them to New Hampshire is this case's choice, D-101). The not-urban prior's
+# mode is a 2026 judgment made after California's post-2017 permits were seen (as stated in its entry). The transfer factor, fitted in production on New Hampshire and Oregon permits from
 # 2020 on (E-022), is replaced by a pre-2017 judgment. Denominators: ACS 2011–2015 5-year (released 2016-12-08).
 version: retrocast-refit-nh_adu_2017
 parameters:
@@ -99,7 +100,7 @@ parameters:
     evidence: judgment
     last_reviewed: 2026-10-16
   - id: adu_transfer_factor_outside_ca
-    label: Cross-state factor on ADU uptake outside California — pre-2017 judgment (replaces the factor fitted on New Hampshire and Oregon permits from 2020 on)
+    label: Cross-state factor on ADU uptake outside California — judgment, no pre-2017 evidence; set with exposure to New Hampshire's 2020–2022 ratios (replaces the factor fitted on New Hampshire and Oregon permits from 2020 on)
     value: 1.0
     distribution: { type: triangular, min: 0.25, mode: 1.0, max: 2.0 }
     units: multiplier on the uptake level

@@ -168,9 +168,10 @@ if (asOf && !values.refit) throw new Error("--as-of needs --refit <folder>: prod
 if (!!values.place !== !!values["place-county"]) throw new Error("--place and --place-county go together");
 // D-101: an as-of run dated before a state's ADU law took effect runs without it (the law is the reform being forecast).
 const aduLawInForce = (st: string) => !!ADU_CURRENT_LAW[st] && !(asOf && asOf.as_of_date < ADU_CURRENT_LAW[st]!.inForceFrom);
-const SCORE_WEIGHTS = values["score-weights"] ? new Map(values["score-weights"].split(",").map((kv) => {
-  const [g, w] = kv.split("=");
-  if (!/^\d{5}$/.test(g ?? "") || !(Number(w) > 0 && Number(w) <= 1)) throw new Error(`--score-weights ${kv}: use <5-digit county FIPS>=<weight in (0, 1]>`);
+const SCORE_WEIGHTS = values["score-weights"] ? new Map(values["score-weights"].split(",").map((kv, i, all) => {
+  const parts = kv.split("="), [g, w] = parts;
+  if (parts.length !== 2 || !/^\d{5}$/.test(g ?? "") || !(Number(w) > 0 && Number(w) <= 1)) throw new Error(`--score-weights ${kv}: use <5-digit county FIPS>=<weight in (0, 1]>`);
+  if (all.findIndex((x) => x.split("=")[0] === g) !== i) throw new Error(`--score-weights: county ${g} listed twice`);
   return [g!, Number(w)] as [string, number];
 })) : undefined;
 if (SCORE_WEIGHTS && !values["score-years"]) throw new Error("--score-weights needs --score-years");

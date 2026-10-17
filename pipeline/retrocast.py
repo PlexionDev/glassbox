@@ -944,6 +944,10 @@ def score(case_id: str) -> None:
     res = {"case_id": case_id, "label": case["label"], "actual": actual, "outcome_notes": outcome_notes, "forecast_80pct": f, "inside_80pct": f["p10"] <= actual <= f["p90"],
            "log_error": round(math.log((actual + 1) / (f["p50"] + 1)), 4),
            "proper_scores": proper_scores(f, actual),
+           # D-101: a no-reform comparator the case pre-registered and the loader supplies, scored as a zero-width range.
+           **({"no_reform_comparator_scores": {**outcome_notes["no_reform_comparator"],
+                                              **proper_scores({k: outcome_notes["no_reform_comparator"]["value"] for k in ("p10", "p50", "p90")}, actual)}}
+              if isinstance(outcome_notes.get("no_reform_comparator"), dict) else {}),
            **({"fresh_rule": apply_fresh_rule(pre["pass_fail_rule"], f, pre["benchmarks"], actual)} if pre.get("label") == "fresh" else {}),
            **({"external_timestamp": ext} if ext else {}),
            "prereg_commit": _git("log", "-1", "--format=%H %cI", "--", rel), "prereg_on_remote": remotes.split()[0],
