@@ -1,0 +1,102 @@
+{
+  "quantity": "Share of Grand Rapids single-family-detached residential lots on which the Housing NOW! bundle (2018-69, 2019-09, 2019-10, 2019-11) newly allows a 2-4 unit building (duplex, triplex, fourplex, or attached row of up to 4) that was not already allowed before. ADUs excluded.",
+  "p10": 0.05,
+  "p50": 0.095,
+  "p90": 0.145,
+  "definition_of_allowed": "Allowed = permitted by right or administratively. A Special Land Use (SLU) needing a discretionary Planning Commission hearing is NOT counted as allowed. Sensitivity: if SLU is counted as allowed, the answer barely changes, because converting an existing single-family house to a duplex was prohibited in LDR before (unless the house was over 5,000 sq ft, and then only by SLU). v2: following the coordinator's reading, a lot also counts as newly opened if the bundle newly allows a 3-4 unit building where only a duplex was allowed before. Under the strict v1 reading (any 2-4 unit building already allowed means not new), that TN-MDR channel is 0 and v1 stands: 0.05 / 0.09 / 0.14.",
+  "method": [
+    "1. Pre-reform baseline, from the ordinance last amended July 24, 2018 (Table 5.5.05.B; Secs. 5.2.07.B, 5.9.06, 5.9.20.C). MDR (TN/MCN/MON): attached single-family, new two-family and multiple-family are all permitted by right, so 2-4 unit buildings were already allowed on MDR lots. LDR: attached single-family = SLU, new two-family = SLU, multiple-family = SLU or not permitted (with a 20,000 sq ft total minimum in MCN/MON; in TN the Planning Commission could waive it). Converting an existing single-family house to more units was prohibited unless the house was over 5,000 sq ft and an SLU was approved.",
+    "2. Effect of each piece of the bundle on existing single-family-detached lots. (a) 2018-69, 14 ft width and ADU changes: no 2-4 unit effect. (b) 2018-69, removal of the 20,000 sq ft minimum: applies to TN only. Multiple-family stays SLU in LDR and was already permitted in MDR, and the PC could already waive the minimum in TN, so no new by-right 2-4 lots. (c) 2018-69, attached rows of up to 4: permitted in LDR within 500 linear ft of TBA, TOD, TCC or C only on a vacant lot with no demolition. Where demolition is needed it stays SLU. An existing single-family-detached lot is not vacant, so this channel adds about 0 such lots. It was SLU before and stays SLU. (d) 2019-09: single-family homes on corner lots may convert to two-family. This is new in LDR (no by-right duplex there before). In MDR, duplexes were already permitted, so MDR corners are not new. (e) 2019-10 density bonus: changes lot area per unit for bonus-qualifying projects but does not change which districts allow 2-4 unit buildings. 2019-11 is about ADUs only. Both add about 0.",
+    "3. Share = (share of SFD lots zoned LDR) x (share of LDR SFD lots that are corner lots) x (share of those corner lots that meet the applicable site, placement and building-element standards for a two-family conversion) + rows channel (about 0).",
+    "4. Factor ranges (all judged, no pre-cutoff parcel counts found). LDR share of SFD lots: 0.70-0.92, mode 0.83. LDR is the predominant residential district; MDR covers the older core and apartment areas. Corner share: 0.08-0.20, mode 0.13. In TN grid blocks with about 10-16 lots per face, 4 corners per block gives 12-20%; MCN/MON curvilinear subdivisions have fewer. Dimensional eligibility: 0.55-1.0, mode 0.88. The two-family minimum lot area (6,000 / 7,000 / 9,000 sq ft in TN / MCN / MON) is above the corner SFD minimum (5,000 / 6,000 / 8,000), though the drafts allowed a block-median alternative. Rows channel: 0-0.01.",
+    "5. Monte Carlo product of triangular distributions: P10 0.068, P50 0.092, P90 0.121. Widened to 0.05 / 0.09 / 0.14 because the adopted 2019-09 text details (lot-area rule, any occupancy or parking conditions) could not be read directly.",
+    "6. v2: added the TN-MDR channel (removal of the 20,000 sq ft minimum opens 3-4 units where only a duplex was allowed): TN-MDR share x share at least 80 ft wide x share meeting Sec. 5.9.20.B location rule. Monte Carlo combined: P10 0.074, P50 0.098, P90 0.128. Widened as in v1 to 0.05 / 0.095 / 0.145."
+  ],
+  "sources": [
+    {
+      "url": "https://www.grandrapidsmi.gov/files/assets/public/departments/planning-department/2017-zoning-ordinance-for-web.pdf (via web.archive.org 20200803120254)",
+      "title": "City of Grand Rapids Zoning Ordinance, Chapter 61 (pages marked Last Amended July 24, 2018)",
+      "date": "2018-07-24 (PDF created 2018-08-30)",
+      "supported": "Pre-reform use table 5.5.05.B (LDR vs MDR status for attached, two-family and multi-family); Sec. 5.2.07.B (SFD conversion only if over 5,000 sq ft, by SLU); Sec. 5.9.06.C (new two-family is SLU in LDR and permitted in MDR); Sec. 5.9.20.C (no SFD-to-multifamily conversion); 18 ft minimum dimension."
+    },
+    {
+      "url": "https://www.grandrapidsmi.gov/files/assets/public/initatives/housing-now/commission-documents/zoning-ordinance-text-amendments-public-hearing-resolution.pdf (via web.archive.org 20220303223246)",
+      "title": "Resolution setting public hearing on Housing NOW! zoning text amendments (memo by S. Schulz)",
+      "date": "2018-02-20",
+      "supported": "Proposed language and PC recommendations (500 ft buffer, corner-lot two-family); statement that attached SF was SLU in LDR and permitted in MDR; dimensional tables (corner SFD and two-family lot minimums)."
+    },
+    {
+      "url": "https://www.grandrapidsmi.gov/files/assets/public/initatives/housing-now/files/housing-amendments-analysis.pdf (via web.archive.org 20200802095135)",
+      "title": "Attachment 1: Proposed Zoning Text Amendments - Housing NOW! (for 01/25/18 PC hearing)",
+      "date": "2018-01-25",
+      "supported": "Section references and the zones named in the buffer rules (TBA, TOD, TCC, C)."
+    },
+    {
+      "url": "https://www.grandrapidsmi.gov/files/assets/public/initatives/housing-now/recommendations/zoning-strategy-recommendations.pdf (via web.archive.org)",
+      "title": "Zoning Strategies for Affordable Housing and Housing Supply (HAC presentation)",
+      "date": "2017-11-30 (PDF creation)",
+      "supported": "Confirms the baseline (attached SF: SLU in LDR, by right in MDR); 77% of residential lots are at least 5,000 sq ft (context for lot-size eligibility)."
+    },
+    {
+      "url": "https://www.grandrapidsmi.gov/files/assets/public/initatives/housing-now/recommendations/housing-advisory-committee-recommendation-3-ldr-map.pdf (via web.archive.org)",
+      "title": "LDR Parcels Within Various Buffer Distances of TBA Zone Districts (neighborhood maps)",
+      "date": "2017-11-08 (PDF creation)",
+      "supported": "Qualitative view of LDR block and lot geometry (long TN blocks with narrow lots) for the corner-share judgment. No counts are printed."
+    },
+    {
+      "url": "https://www.grandrapidsmi.gov/files/assets/public/departments/planning-department/files/maps/citywide-500-buffer-map-and-more-information.pdf (via web.archive.org)",
+      "title": "City of Grand Rapids Areas Within 500 Feet of Mixed-Use Commercial Zoning Districts",
+      "date": "2018-02-02 (PDF creation)",
+      "supported": "The 500 ft buffer covers a minority of residential land. Relevant only to the rows channel, which does not reach occupied SFD lots."
+    },
+    {
+      "url": "https://www.grandrapidsmi.gov/files/assets/public/initatives/housing-now/files/zoning-amendments-community-feedback.pdf and wmcat-city-commission-presentation-10918.pdf and housing-now-faq.pdf (via web.archive.org)",
+      "title": "WMCAT community feedback report and presentation; Housing NOW! FAQ",
+      "date": "2018-10-05 / 2018-10-09 / 2018-01-26",
+      "supported": "Corner-lot clause covered all LDR corner lots, by conversion or new construction; the FAQ confirms the amendments would allow conversion of existing SFDs."
+    },
+    {
+      "url": "https://www.grandrapidsmi.gov/files/assets/public/initatives/housing-now/files/housing-now-recommendations-worksheet.pdf (via web.archive.org)",
+      "title": "Housing NOW! Zoning Recommendations worksheet (COW 11/27/18)",
+      "date": "2018-11-15 (PDF creation)",
+      "supported": "Corner-lot two-family moved to 'more work'; multi-family within 500 ft deferred to the Master Plan; rows limited to vacant lots."
+    },
+    {
+      "url": "https://www.grandrapidsmi.gov/files/assets/public/initatives/housing-now/commission-documents/agenda-action-request-dec-2018.pdf (via web.archive.org 20200802095130)",
+      "title": "Agenda action request and draft ordinance for adoption (becomes 2018-69)",
+      "date": "2018-12-18 (the reform text itself)",
+      "supported": "Adopted text: rows of 4 or fewer permitted in LDR within 500 ft only on a vacant lot with no demolition, otherwise SLU; 20,000 sq ft minimum removed in TN LDR/MDR only; 14 ft dimension; ADU changes."
+    },
+    {
+      "url": "Task statement (2019-09 summary)",
+      "title": "Ordinance 2019-09 content as described by the requester",
+      "date": "2019-03-26 (reform text)",
+      "supported": "Corner-lot SFD to two-family conversion. The ordinance's full text could not be retrieved (Municode blocked; the clerk file is not archived)."
+    }
+  ],
+  "measured_vs_judged": {
+    "measured": [
+      "Pre-reform permission status by district (ordinance text).",
+      "Adopted 2018-69 provisions, including the vacant-lot and no-demolition condition on rows and the TN-only removal of the 20,000 sq ft minimum.",
+      "Dimensional minimums for corner SFD and two-family lots.",
+      "Pre-reform TN-MDR 20,000 sq ft multi-family total and the SLU-only reduction (Sec. 5.5.06.B.4.b); the 80 ft width and the Sec. 5.9.20.B/C rules, which 2018-69 did not change."
+    ],
+    "judged": [
+      "Share of SFD lots zoned LDR (0.70-0.92). No pre-cutoff parcel count by district was found; the 'Data Compendium for Informed Housing Policy: Zoning' (2018) could not be located.",
+      "Corner-lot share of LDR SFD lots (0.08-0.20), from typical block geometry.",
+      "Share of corner lots meeting the two-family conversion standards (0.55-1.0).",
+      "That 2019-09 applies in LDR with no further locational limits.",
+      "TN-MDR share of SFD lots; share of TN-MDR lots at least 80 ft wide; share meeting the street-location rule."
+    ]
+  },
+  "confidence": "Low-to-moderate. The structure is well supported (corner LDR lots are essentially the only channel). All three multiplicative factors are judged, not measured.",
+  "blindness_statement": "I did not access post-cutoff housing outcomes, building permits, construction data, news about reform results, city reports dated after 2018-12-17 (other than ordinance/adoption text), Minneapolis 2040 results, zoning-atlas files, Mercatus files, Google Maps or Mapbox, or the project repository. One web-search summary surfaced a snippet from a post-cutoff Planning Commission annual report describing the 2019-09 rule's content only. I did not open that report and did not use any outcome information from it.",
+  "version": "v2 (v1 kept as derivation_v1.json)",
+  "v2_tn_mdr_check": {
+    "q1_answer": "Yes. In the pre-reform Table 5.5.06.A (as amended 2018-07-24), multiple-family in TN-MDR needed a total lot area of 20,000 sq ft. TN lots could get a reduction only through a Special Land Use (Sec. 5.5.06.B.4.b). MCN-MDR (20,000) and MON-MDR (25,000) kept their minimums after 2018-69. So on an ordinary TN-MDR lot a new 3-4 unit building was not allowed by right; only a duplex was, as a use. Even the duplex was dimensionally limited: in established blocks it needed a lot 30% above the block median (Sec. 5.5.06.B.3.b).",
+    "binding_constraints_after_2018_69": "2018-69 removed only the 20,000 sq ft total. These stayed in place: (a) multiple-family minimum lot width of 80 ft in TN-MDR, with no block-median alternative and only a 2 ft administrative departure; (b) Sec. 5.9.20.B, which allows multiple-family only on a Regional, Major or Collector street or within 200 ft of a Regional or Major street, unless the PC grants a waiver; (c) Sec. 5.9.20.C, which bars converting an existing SFD to multiple-family, so the house must be demolished and rebuilt; (d) 1,250 sq ft per unit, i.e. 3,750-5,000 sq ft for 3-4 units. Typical TN lots are about 33-50 ft wide, so the 80 ft width rule excludes most ordinary TN-MDR lots.",
+    "q2_estimate": "TN-MDR share of city SFD lots: judged 0.05-0.20, mode 0.11. No pre-cutoff parcel count by district was found. Share of those lots at least 80 ft wide: judged 0.03-0.20, mode 0.08. Share meeting the street-location rule: judged 0.25-0.70, mode 0.45. Channel = about 0.5% of city SFD lots (P10 0.3%, P90 1.0%).",
+    "no_double_counting": "LDR corners and TN-MDR lots are disjoint districts, so the two channels add directly."
+  },
+  "what_changed_v1_to_v2": "P50 rises from 0.09 to 0.095 and P90 from 0.14 to 0.145. Removing the TN 20,000 sq ft minimum newly opens 3-4 units on TN-MDR lots, but the unchanged 80 ft multi-family width, the major-street location rule and the conversion ban limit this to about 0.5% of SFD lots. Corrected v1 wording: MDR allowed 2-4 unit buildings as a use by right, but dimensional rules (the 20,000 sq ft multi-family total; duplex lots 30% above the block median) constrained them on ordinary lots."
+}

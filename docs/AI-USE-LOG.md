@@ -190,3 +190,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-16 | Claude Code / Claude Opus 5.5 | Model & Assumptions: SB 1346 confirmation note made generic (Paul) | Paul's decision |
 | 2026-10-16 | Claude Code / Claude Opus 5.5 | Model & Assumptions: limit 22 wording corrected to match E-055 | From an independent review of the last fixes |
 | 2026-10-16 | Claude Code / Claude Opus 5.5 | Merged stageD/docs (limits and appropriate-use sections) into phase3/cross-validation | Two review passes plus a final check |
+| 2026-10-16 | Claude Code / Claude Opus 5.5 | D-088: Grand Rapids reach share replaced by a blind re-derivation from pre-cutoff zoning text (separate reviewer, no repo or outcome access) | Paul's decision; blind files filed with the case |

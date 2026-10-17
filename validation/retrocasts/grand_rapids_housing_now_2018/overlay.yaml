@@ -114,23 +114,24 @@ parameters:
     evidence: judgment
     last_reviewed: 2026-10-16
   - id: place_sf_only_share
-    label: Grand Rapids single-family lots where the bundle newly makes a new 2–4 unit building allowed or feasible (judgment from pre-cutoff zoning text)
-    value: 0.15
-    distribution: { type: triangular, min: 0.05, mode: 0.15, max: 0.35 }
+    label: Grand Rapids single-family lots where the bundle newly allows a 2–4 unit building by right (blind derivation from pre-cutoff zoning text, D-088)
+    value: 0.089
+    distribution: { type: triangular, min: 0.014, mode: 0.089, max: 0.186 }
     units: share of single-family lots
     source: >-
-      Zoning text (Chapter 61 Article 5 as of September 2017, Committee of the Whole packet 2017-09-12; Ordinance
-      2018-69 in the 2018-12-18 minutes; Ordinances 2019-09 and 2019-10 in the 2019-03-26 minutes): new two-family
-      homes were a special land use in LDR and permitted in MDR; multi-family was a special land use in LDR and
-      permitted in MDR, with a 20,000–25,000 sq ft total lot minimum. The bundle newly allows a new 2–4 unit building
-      only (a) on LDR corner lots (two-family by right, 2019-09) and (b) in TN-MDR, where removing the 20,000 sq ft
-      total minimum makes 3–4 unit buildings fit on ordinary lots (TN-LDR still needs a special land use; MCN and MON
-      keep their minimums). No pre-2018-12-17 figure for the share of corner lots or TN-MDR lots was found.
-    citation: >-
-      http://grandrapidscitymi.iqm2.com/citizens/fileopen.aspx?type=1&id=3023 ;
-      https://grandrapidscitymi.iqm2.com/Citizens/FileOpen.aspx?Type=12&ID=3925&Inline=True ;
-      https://grandrapidscitymi.iqm2.com/Citizens/FileOpen.aspx?Type=12&ID=4026&Inline=True
-    rationale: "Paul, 2026-10-16: re-ranged to the lots the bundle newly opens to a 2–4 unit building (corner LDR lots plus TN-MDR lots); their shares are unknown, so a low, wide judgment range. The model reads this share as the reach of a by-right 2–4 home rule, which matches corner lots and roughly matches TN-MDR."
+      Blind re-derivation (D-088), done by a separate reviewer barred from this repository, from Minneapolis results and
+      from post-cutoff data on Grand Rapids: Zoning Ordinance Ch. 61 as amended 2018-07-24, Ordinance 2018-69
+      (2018-12-18) and the 2017–2018 Housing NOW! documents. Channels: LDR corner lots, newly two-family by right
+      (2019-09), plus TN-MDR lots where removing the 20,000 sq ft total minimum newly allows a 3–4 unit building
+      (about 0.5 points, limited by the 80 ft width, street-location and no-conversion rules). Attached rows of four
+      in LDR need a vacant lot; the density bonus and ADU items do not open 2–4 unit buildings. Blind P10 / P50 /
+      P90 = 5% / 9.5% / 14.5%, fitted here as a triangular distribution.
+    citation: validation/retrocasts/grand_rapids_housing_now_2018/blind_share_derivation.md (sources listed there)
+    rationale: >-
+      Paul, 2026-10-16: the earlier re-range (0.05 / 0.15 / 0.35, commit 53313ab) was committed about 2.5 minutes
+      after the Minneapolis score, so it was replaced by a blind derivation rather than kept on the strength of
+      the timing account. All three factors (LDR share of lots, corner share, corners meeting two-family lot
+      standards) are judged; no pre-cutoff parcel counts were found.
     evidence: judgment
     last_reviewed: 2026-10-16
   - id: adu_prior_mature_rate_urban
