@@ -10,7 +10,7 @@ const APP = join(import.meta.dirname, "..", "..", "app");
 const have = existsSync(join(APP, "node_modules", "vite"));
 
 test("static build writes the home, chamber and map pages", { skip: have ? false : "app dependencies not installed: run `npm --prefix app ci`", timeout: 300_000 }, () => {
-  const r = spawnSync("npm", ["run", "build"], { cwd: APP, encoding: "utf8", env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1" } });
+  const r = spawnSync("npm", ["run", "build"], { cwd: APP, encoding: "utf8" });
   assert.equal(r.status, 0, r.stdout + r.stderr);
   for (const f of ["index.html", "chamber/index.html", "map/index.html", "fixtures/frozen-run-fixture/manifest.json", "vendor/maplibre-gl-worker.mjs"]) {
     assert.ok(existsSync(join(APP, "dist", f)), `dist/${f} missing`);

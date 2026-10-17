@@ -10,6 +10,18 @@ import type { Bundle, Chamber } from "../../lib/contract.ts";
 import { MAP_MEASURES, chambersPresent, districtIds, districtName, measureValue, statFor, type MapMeasure } from "../../lib/select.ts";
 import { formatCount } from "../../lib/stats.ts";
 
+function boundsOf(g: Bundle["geometry"]): [[number, number], [number, number]] {
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  const walk = (c: unknown): void => {
+    if (Array.isArray(c) && typeof c[0] === "number") {
+      const [x, y] = c as number[];
+      x0 = Math.min(x0, x!); x1 = Math.max(x1, x!); y0 = Math.min(y0, y!); y1 = Math.max(y1, y!);
+    } else if (Array.isArray(c)) c.forEach(walk);
+  };
+  g?.features.forEach((f) => walk(f.geometry.coordinates));
+  return Number.isFinite(x0) ? [[x0, y0], [x1, y1]] : [[-180, -85], [180, 85]];
+}
+
 const RAMP = ["#f1eef6", "#bdc9e1", "#74a9cf", "#2b8cbe", "#045a8d"];
 
 export function DistrictMap({ bundle }: { bundle: Bundle }) {
@@ -67,7 +79,8 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
             { id: "line", type: "line", source: "d", paint: { "line-color": "#333", "line-width": 1 } },
           ],
         },
-        bounds: [[-0.2, -0.2], [4.2, 3.2]],
+        bounds: boundsOf(bundle.geometry),
+        fitBoundsOptions: { padding: 20 },
         attributionControl: false,
       });
       m.on("load", () => setReady(true));
@@ -138,7 +151,7 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
               {detail.map(({ s, st }) => (
                 <p key={s.id}><strong>{s.bill}</strong>: median {formatCount(st.p50)}, 80% range {formatCount(st.p10)} to {formatCount(st.p90)} {s.unit}, relative to current law.</p>
               ))}
-              <p className="small">Fixture numbers appear here only while the bundle is a fixture.</p>
+              {bundle.manifest.fixture && <p className="small">Fixture numbers, not model output.</p>}
             </>
           ) : (
             <p>Select a district on the map or in the table to see its range for each bill.</p>
@@ -160,7 +173,8 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
           </tbody>
         </table>
       </div>
-      <p className="note">Shapes are invented rectangles in a fixture bundle. Real boundaries (Census state legislative districts, public domain) arrive with the districts branch.</p>
+      {bundle.manifest.fixture && <p className="note">Shapes are invented rectangles in a fixture bundle. Real boundaries (Census state legislative districts, public domain) arrive with the districts branch.</p>}
+      {bundle.manifest.note && <p className="note">{bundle.manifest.note}</p>}
     </>
   );
 }

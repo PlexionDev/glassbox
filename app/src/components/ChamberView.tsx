@@ -47,7 +47,7 @@ export function ChamberView({ bundle }: { bundle: Bundle }) {
   return (
     <>
       <p>
-        Each cell gives the median and the 80% range (the 10th to the 90th percentile of the draws), in {scenarios[0]?.unit ?? "homes"} over five years relative to current law. {bundle.draws.mode === "draws" ? "Districts in a chamber add up to the state total in every draw." : "This bundle holds summaries only, so district numbers were not checked against the state total."}
+        Each cell gives the median and the 80% range (the 10th to the 90th percentile of the draws), in {scenarios[0]?.unit ?? "homes"}. Measure: {scenarios[0]?.measure}. {bundle.draws.mode === "draws" ? "Districts in a chamber add up to the state total in every draw." : "This bundle holds summaries only, so district numbers were not checked against the state total."}
       </p>
 
       <section aria-label="State totals" className="grid2">
@@ -121,6 +121,7 @@ export function ChamberView({ bundle }: { bundle: Bundle }) {
           </tbody>
         </table>
       </div>
+      {bundle.manifest.note && <p className="note">{bundle.manifest.note}</p>}
       <p className="note">Medians of different districts do not add to the state median; the draws do. Benefit is shown by district, not by party or vote.</p>
     </>
   );

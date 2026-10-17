@@ -173,21 +173,21 @@ def _failures(lock: dict) -> list[str]:
 
 
 def test_synthetic_npm_lock_with_lgpl_entry_fails():
-    lock = {"packages": {"": {}, "node_modules/good": {"version": "1.0.0", "license": "MIT"},
+    lock = {"lockfileVersion": 3, "packages": {"": {}, "node_modules/good": {"version": "1.0.0", "license": "MIT"},
                          "node_modules/bad": {"version": "2.0.0", "license": "LGPL-3.0-or-later", "optional": True}}}
     out = _failures(lock)
     assert len(out) == 1 and "bad@2.0.0" in out[0] and "copyleft" in out[0]
 
 
 def test_synthetic_npm_lock_with_missing_license_fails():
-    lock = {"packages": {"node_modules/nolicense": {"version": "1.0.0"},
+    lock = {"lockfileVersion": 3, "packages": {"node_modules/nolicense": {"version": "1.0.0"},
                          "node_modules/unknown": {"version": "1.0.0", "license": "UNKNOWN"}}}
     out = _failures(lock)
     assert len(out) == 2 and all("missing or unknown" in o for o in out)
 
 
 def test_share_alike_and_platform_packages_count():
-    lock = {"packages": {"node_modules/@img/sharp-libvips-darwin-arm64": {"version": "1", "license": "LGPL-3.0-or-later", "optional": True},
+    lock = {"lockfileVersion": 3, "packages": {"node_modules/@img/sharp-libvips-darwin-arm64": {"version": "1", "license": "LGPL-3.0-or-later", "optional": True},
                          "node_modules/caniuse-lite": {"version": "1", "license": "CC-BY-4.0"},
                          "node_modules/ok": {"version": "1", "license": "Apache-2.0"}}}
     assert len(_failures(lock)) == 2
@@ -195,7 +195,7 @@ def test_share_alike_and_platform_packages_count():
 
 def test_license_object_and_list_forms():
     assert rules_check.license_text({"type": "MIT"}) == "MIT"
-    assert rules_check.license_text([{"type": "MIT"}, "Apache-2.0"]) == "MIT OR Apache-2.0"
+    assert rules_check.license_text([{"type": "MIT"}, "Apache-2.0"]) == "MIT AND Apache-2.0"
     assert rules_check.license_text(None) == ""
 
 
@@ -218,3 +218,60 @@ def test_repo_lockfiles_are_all_found():
     locks = rules_check.lockfiles()
     assert "package-lock.json" in locks["npm"] and "app/package-lock.json" in locks["npm"]
     assert locks["uv"] == ["uv.lock"] and locks["unsupported"] == []
+
+
+# ---- R2 end to end on a temporary repository -------------------------------
+
+import json as _json
+
+
+def _run_r2(monkeypatch, tmp_path, files: dict[str, str], py_rows=None):
+    for name, text in files.items():
+        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / name).write_text(text)
+    monkeypatch.setattr(rules_check, "ROOT", tmp_path)
+    monkeypatch.setattr(rules_check, "git", lambda *a: "\n".join(files))
+    monkeypatch.setattr(rules_check, "python_licenses", lambda: py_rows or [])
+    monkeypatch.setattr(rules_check, "EXCEPTIONS", [])
+    return rules_check.r2_licenses()
+
+
+def _lock(entries: dict, version: int = 3) -> str:
+    return _json.dumps({"lockfileVersion": version, "packages": {"": {}, **entries}})
+
+
+def test_r2_lgpl_in_a_second_lockfile_fails(monkeypatch, tmp_path):
+    ok = _lock({"node_modules/a": {"version": "1", "license": "MIT"}})
+    bad = _lock({"node_modules/b": {"version": "1", "license": "LGPL-3.0-or-later", "optional": True}})
+    r = _run_r2(monkeypatch, tmp_path, {"package-lock.json": ok, "app/package-lock.json": bad})
+    assert r.status == "FAIL" and any("app/package-lock.json" in d and "copyleft" in d for d in r.details)
+
+
+def test_r2_missing_license_fails_and_clean_lock_passes(monkeypatch, tmp_path):
+    r = _run_r2(monkeypatch, tmp_path, {"package-lock.json": _lock({"node_modules/a": {"version": "1"}})})
+    assert r.status == "FAIL"
+    r = _run_r2(monkeypatch, tmp_path, {"package-lock.json": _lock({"node_modules/a": {"version": "1", "license": "MIT"}})})
+    assert r.status == "PASS"
+
+
+def test_r2_old_lockfile_format_and_unsupported_lockfiles_fail(monkeypatch, tmp_path):
+    v1 = _json.dumps({"lockfileVersion": 1, "dependencies": {"gplpkg": {"version": "1"}}})
+    assert _run_r2(monkeypatch, tmp_path, {"package-lock.json": v1}).status == "FAIL"
+    ok = _lock({"node_modules/a": {"version": "1", "license": "MIT"}})
+    assert _run_r2(monkeypatch, tmp_path, {"package-lock.json": ok, "yarn.lock": ""}).status == "FAIL"
+    assert _run_r2(monkeypatch, tmp_path, {"package-lock.json": ok, "poetry.lock": ""}).status == "FAIL"
+    assert _run_r2(monkeypatch, tmp_path, {"npm-shrinkwrap.json": _lock({"node_modules/b": {"version": "1", "license": "GPL-3.0"}})}).status == "FAIL"
+
+
+def test_r2_uv_lock_package_not_installed_needs_an_exception(monkeypatch, tmp_path):
+    uv = '[[package]]\nname = "winonly"\nversion = "1.0"\nsource = { registry = "x" }\n'
+    ok = _lock({"node_modules/a": {"version": "1", "license": "MIT"}})
+    assert _run_r2(monkeypatch, tmp_path, {"package-lock.json": ok, "uv.lock": uv}).status == "FAIL"
+    assert _run_r2(monkeypatch, tmp_path, {"package-lock.json": ok, "uv.lock": uv}, py_rows=[("winonly", "1.0", "MIT")]).status == "PASS"
+    assert _run_r2(monkeypatch, tmp_path, {"package-lock.json": ok, "uv.lock": uv}, py_rows=[("winonly", "0.9", "MIT")]).status == "FAIL"
+    assert _run_r2(monkeypatch, tmp_path, {"package-lock.json": ok, "uv.lock": "not toml ["}).status == "FAIL"
+
+
+def test_license_list_means_every_license_applies():
+    assert rules_check.license_text(["MIT", "GPL-3.0"]) == "MIT AND GPL-3.0"
+    assert not rules_check.license_ok(rules_check.license_text(["MIT", "GPL-3.0"]))

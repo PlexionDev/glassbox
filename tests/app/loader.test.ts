@@ -165,7 +165,8 @@ test("extra district in the table, a chamber only in the tables, null geometry p
   await rejects(loadBundle(memReader(d)), "draws_invalid");
   const e = allFiles();
   (e["districts-shapes.json"] as any).features[1].properties.chamber = "House";
-  await assert.doesNotReject(loadBundle(memReader(e))); // geometry chamber labels are normalised like the tables
+  const be = await loadBundle(memReader(e)); // geometry chamber labels are normalised like the tables
+  assert.equal(be.geometry?.features[1]?.properties.chamber, "house");
 });
 
 test("a negative summary p10 is rejected", async () => {
@@ -239,4 +240,25 @@ test("crosswalk shares outside [0, 1] are rejected; shares not adding to 1 warn"
 test("validateDraws is exported for direct use", () => {
   const m = parseManifest(read("manifest.json"));
   assert.doesNotThrow(() => validateDraws(m, read("draws.json")));
+});
+
+test("geometry returned by the loader carries the normalised chamber and string ids the map uses", async () => {
+  const f = allFiles();
+  const feats = (f["districts-shapes.json"] as any).features;
+  feats[0].properties = { chamber: "lower", district: "01" };
+  const b = await loadBundle(memReader(f));
+  assert.ok(b.geometry!.features.every((x) => x.properties.chamber === "house" || x.properties.chamber === "senate"));
+  assert.equal(typeof b.geometry!.features[0]!.properties.district, "string");
+});
+
+test("a supplied district table or crosswalk with no usable rows is rejected; crosswalk ids need draws", async () => {
+  const a = allFiles();
+  a["districts.json"] = [{ foo: 1 }];
+  await rejects(loadBundle(memReader(a)), "table_invalid");
+  const b = allFiles();
+  b["crosswalk.json"] = [{ foo: 1 }];
+  await rejects(loadBundle(memReader(b)), "table_invalid");
+  const c = allFiles();
+  (c["crosswalk.json"] as any[]).push({ district: "99", chamber: "house", target_geography: "g", pop_share: 0, weight_method: "m" });
+  await rejects(loadBundle(memReader(c)), "district_mismatch");
 });

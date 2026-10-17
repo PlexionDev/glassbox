@@ -191,8 +191,15 @@ def license_ok(expr: str) -> bool:
 
 
 def excepted(ecosystem: str, name: str, version: str) -> bool:
+    """An approved exception whose stated license is itself on the allowlist (entries still pending Paul count, and are listed by R2)."""
     return any(e["ecosystem"] == ecosystem and e["package"] == name and str(e["version"]) == version
+               and license_ok(str(e.get("resolved_license", "")))
                for e in EXCEPTIONS)
+
+
+def pending_exceptions() -> list[str]:
+    return [f"{e['ecosystem']} {e['package']}@{e['version']}" for e in EXCEPTIONS
+            if not str(e.get("approved_by", "")).strip() or str(e.get("approved_by", "")).lower().startswith("pending")]
 
 
 def python_licenses() -> list[tuple[str, str, str]]:
@@ -202,7 +209,7 @@ def python_licenses() -> list[tuple[str, str, str]]:
 
 
 COPYLEFT = re.compile(CONFIG.get("license_copyleft_pattern", r"GPL|MPL|EUPL|CC-BY|SSPL|CPAL|OSL|CDDL|EPL"), re.IGNORECASE)
-UNSUPPORTED_LOCKFILES = ("yarn.lock", "pnpm-lock.yaml", "bun.lockb", "bun.lock")
+UNSUPPORTED_LOCKFILES = ("yarn.lock", "pnpm-lock.yaml", "bun.lockb", "bun.lock", "poetry.lock", "Pipfile.lock", "pdm.lock", "pylock.toml")
 
 
 def lockfiles() -> dict[str, list[str]]:
@@ -213,7 +220,7 @@ def lockfiles() -> dict[str, list[str]]:
         base = f.rsplit("/", 1)[-1]
         if not (ROOT / f).is_file():
             continue
-        if base == "package-lock.json":
+        if base in ("package-lock.json", "npm-shrinkwrap.json"):
             out["npm"].append(f)
         elif base == "uv.lock":
             out["uv"].append(f)
@@ -230,14 +237,16 @@ def license_text(value: object) -> str:
         return license_text(value.get("type", ""))
     if isinstance(value, list):
         parts = [license_text(v) for v in value]
-        return " OR ".join(p for p in parts if p) if all(parts) else ""
+        return " AND ".join(parts) if parts and all(parts) else ""  # a list means every license applies (fail closed)
     return ""
 
 
 def npm_lock_rows(lock: dict) -> list[tuple[str, str, str]]:
     """Every package in an npm lockfile (runtime, dev, optional and platform-specific) with its declared license."""
+    if "packages" not in lock or int(lock.get("lockfileVersion", 0)) < 2:
+        raise ValueError("lockfileVersion 2 or 3 with a 'packages' table is required (older lockfiles carry no license data the check can read)")
     rows = []
-    for path, info in lock.get("packages", {}).items():
+    for path, info in lock["packages"].items():
         if not path or info.get("link"):
             continue  # the root project itself, or a link to a folder in this repo
         name = path.rsplit("node_modules/", 1)[-1]
@@ -289,7 +298,7 @@ def r2_licenses() -> Result:
     for f in locks["npm"]:
         try:
             rows = npm_licenses(f)
-        except (OSError, ValueError) as exc:
+        except (OSError, ValueError, AttributeError) as exc:
             r.fail(f"{f}: cannot read ({exc})")
             continue
         for name, version, lic in rows:
@@ -303,15 +312,22 @@ def r2_licenses() -> Result:
     for name, version, lic in py_rows:
         checked += 1
         check_license(r, "python", "installed environment", name, version, lic)
-    installed = {norm_py(n) for n, _, _ in py_rows}
+    installed = {(norm_py(n), v) for n, v, _ in py_rows}
     for f in locks["uv"]:
-        for name, version in uv_lock_packages((ROOT / f).read_text()):
-            if norm_py(name) in installed:
+        try:
+            uv_pkgs = uv_lock_packages((ROOT / f).read_text())
+        except (OSError, ValueError, KeyError) as exc:
+            r.fail(f"{f}: cannot read ({exc})")
+            continue
+        for name, version in uv_pkgs:
+            if (norm_py(name), version) in installed:
                 continue  # its license was read from the installed package above
             checked += 1  # in the lockfile but not installed here (platform-specific): needs an explicit approval
             if not excepted("python", name, version):
                 r.fail(f"{f}: python {name}@{version} is in the lockfile but not installed, so its licence cannot be read; "
                        "record its licence in tools/rules/license-exceptions.yaml")
+    for p in pending_exceptions():
+        r.details.append(f"PENDING APPROVAL: license exception for {p} awaits Paul (tools/rules/license-exceptions.yaml)")
     r.details.insert(0, f"{checked} packages checked across {len(locks['npm'])} npm lockfile(s) and {len(locks['uv'])} uv.lock")
     return r
 

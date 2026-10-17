@@ -18,6 +18,6 @@ createRoot(document.getElementById("root")!).render(
         <p>Districts shaded by a measure you choose: the median, either end of the range, or how wide the range is.</p>
       </a>
     </div>
-    <p className="note">This build reads a labelled fixture bundle of synthetic numbers. It does not read any model run.</p>
+    <p className="note">Each page says which run its numbers come from; a fixture bundle of synthetic numbers is labelled as such.</p>
   </Shell>,
 );

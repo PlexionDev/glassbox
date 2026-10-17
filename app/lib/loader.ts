@@ -301,27 +301,41 @@ async function readTable(reader: BundleReader, path: string, what: string, warni
   }
 }
 
+/** GeoJSON with chamber and district normalised to the values the checks and the map use. */
+export function normaliseGeometry(g: GeoFeatureCollection): GeoFeatureCollection {
+  return {
+    ...g,
+    features: g.features.map((f) => {
+      const ch = normaliseChamber(f.properties?.chamber);
+      const d = f.properties?.district;
+      if (ch === null || d === undefined || d === null) {
+        throw new BundleError("table_invalid", "geometry: every feature needs properties.district and a known properties.chamber");
+      }
+      return { ...f, properties: { ...f.properties, chamber: ch, district: String(d) } };
+    }),
+  };
+}
+
 /**
  * District ids in draws must match the district table and the geometry when
  * those are present: same chambers, same ids, no duplicates. Ids compare as
  * exact strings on purpose ("1" is not "01"): a silent mismatch would put a
  * number on the wrong district.
  */
-function checkDistrictIds(draws: DrawsFile | SummariesFile, districts: DistrictRow[], geometry: GeoFeatureCollection | null): void {
+function checkDistrictIds(draws: DrawsFile | SummariesFile, districts: DistrictRow[], geometry: GeoFeatureCollection | null, crosswalk: CrosswalkRow[]): void {
   const sources: { what: string; rows: { chamber: Chamber; district: string }[] }[] = [];
   if (districts.length > 0) sources.push({ what: "district table", rows: districts });
   if (geometry && geometry.features.length > 0) {
     sources.push({
       what: "geometry",
-      rows: geometry.features.map((f) => {
-        const ch = normaliseChamber(f.properties?.chamber);
-        const d = f.properties?.district;
-        if (ch === null || d === undefined || d === null) {
-          throw new BundleError("table_invalid", "geometry: every feature needs properties.district and a known properties.chamber");
-        }
-        return { chamber: ch, district: String(d) };
-      }),
+      rows: geometry.features.map((f) => ({ chamber: f.properties.chamber, district: f.properties.district })),
     });
+  }
+  // The crosswalk may list a district many times (once per target geography), but only districts that have draws.
+  for (const r of crosswalk) {
+    if (draws.districts[r.chamber]?.[r.district] === undefined) {
+      throw new BundleError("district_mismatch", `crosswalk lists ${r.chamber} district ${r.district}, which has no draws`);
+    }
   }
   for (const { what, rows } of sources) {
     for (const ch of CHAMBERS) {
@@ -363,13 +377,19 @@ export async function loadBundle(reader: BundleReader, manifestPath = "manifest.
   let districts: DistrictRow[] = [];
   if (manifest.files.districts) {
     const rows = await readTable(reader, manifest.files.districts, "district table", warnings);
-    if (rows) districts = normaliseDistrictRows(rows, warnings);
+    if (rows) {
+      districts = normaliseDistrictRows(rows, warnings);
+      if (rows.length > 0 && districts.length === 0) throw new BundleError("table_invalid", "district table: rows were supplied but none have a recognised district id and chamber");
+    }
   } else warnings.push("no district table in the manifest; names come from district ids");
 
   let crosswalk: CrosswalkRow[] = [];
   if (manifest.files.crosswalk) {
     const rows = await readTable(reader, manifest.files.crosswalk, "crosswalk", warnings);
-    if (rows) crosswalk = normaliseCrosswalkRows(rows, warnings);
+    if (rows) {
+      crosswalk = normaliseCrosswalkRows(rows, warnings);
+      if (rows.length > 0 && crosswalk.length === 0) throw new BundleError("table_invalid", "crosswalk: rows were supplied but none have a recognised district, chamber, geography and share");
+    }
   } else warnings.push("no crosswalk in the manifest");
 
   let geometry: GeoFeatureCollection | null = null;
@@ -379,14 +399,14 @@ export async function loadBundle(reader: BundleReader, manifestPath = "manifest.
       if (!isObj(g) || g.type !== "FeatureCollection" || !Array.isArray(g.features)) {
         throw new BundleError("table_invalid", "geometry must be a GeoJSON FeatureCollection");
       }
-      geometry = g as unknown as GeoFeatureCollection;
+      geometry = normaliseGeometry(g as unknown as GeoFeatureCollection);
     } catch (e) {
       if (e instanceof BundleError) throw e;
       warnings.push(`geometry: could not read ${manifest.files.geometry}; map unavailable`);
     }
   } else warnings.push("no geometry in the manifest; map unavailable");
 
-  checkDistrictIds(draws, districts, geometry);
+  checkDistrictIds(draws, districts, geometry, crosswalk);
   return { manifest, draws, districts, crosswalk, geometry, warnings };
 }
 
