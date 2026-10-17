@@ -38,8 +38,18 @@ REFERENCE_SHA256 = {
     "outputs/replication/early_permits_1990s.parquet": "51f40dc50b0665d7c292de2012fbeab175943ea3255ffb964c49c24b7079c19b",
 }
 
+# The published file itself is pinned: `compare` reads the reference with `git show HEAD:`, so after a checkout or a
+# commit HEAD could hold the regenerated file and the comparison would test the file against itself. It fails instead
+# if HEAD's copy is not this one (SHA-256 of the file content; git blob b27e3371668c23a0234ace96a0a186d6bd69d045,
+# the same content at commit fe9aaed).
+PUBLISHED_SHA256 = "6857003491a70dc311a7f0e44bf6bacdd7679863d9d96f8b0a714364da7e977e"
+
 # Absolute tolerances when the input hashes differ (with identical hashes every number should match exactly).
-TOL = {"mean_abs_log_error": 0.005, "coverage_80": 0.01, "interval_score_80": 0.03, "benchmark_minus_model": 0.003}
+# Paired differences are on the scale of their metric: log error (0.003) or interval score (0.03, as for the level).
+# The +-SEs shown in the report are not tolerance-checked. The county and state counts are checked exactly: on identical
+# inputs they must match; under revised vintages a count difference is expected and is reported, not a failed replication.
+TOL = {"mean_abs_log_error": 0.005, "coverage_80": 0.01, "interval_score_80": 0.03,
+       "benchmark_minus_model.mean_abs_log_error": 0.003, "benchmark_minus_model.interval_score_80": 0.03}
 BENCHMARKS = ("avg5", "last3", "last1", "drift", "trend10")
 METRICS = ("mean_abs_log_error", "interval_score_80")
 
@@ -62,14 +72,19 @@ def headline(d: dict) -> dict[str, float | str]:
 
 
 def tolerance(name: str) -> float:
-    if "_minus_model" in name:
-        return TOL["benchmark_minus_model"]
+    if "_minus_model." in name:
+        metric = name.split("_minus_model.", 1)[1]
+        return TOL.get(f"benchmark_minus_model.{metric}", 0.0)
     return next((t for k, t in TOL.items() if name.endswith(k)), 0.0)
 
 
 def compare(published: dict, replicated: dict) -> list[dict]:
     """One row per headline number: published, replicated, difference, within tolerance."""
-    p, r = headline(published), headline(replicated)
+    p = headline(published)
+    try:
+        r = headline(replicated)
+    except (KeyError, TypeError):  # a replicated file missing a headline key fails every row, not the run
+        r = {}
     rows = []
     for k, pv in p.items():
         rv = r.get(k)
@@ -98,14 +113,24 @@ def cmd_early() -> None:
     print(f"{EARLY.relative_to(ROOT)}: {df.height:,} county-years 1990-1999; {len(dropped)} old county codes left out")
 
 
+def pinned_reference(raw: bytes) -> bool:
+    return hashlib.sha256(raw).hexdigest() == PUBLISHED_SHA256
+
+
 def cmd_compare() -> int:
-    published = json.loads(subprocess.check_output(["git", "show", f"HEAD:{TARGET}"], cwd=ROOT))
+    raw = subprocess.check_output(["git", "show", f"HEAD:{TARGET}"], cwd=ROOT)
+    if not pinned_reference(raw):
+        (OUT_DIR / "e058_compare.json").unlink(missing_ok=True)  # never leave an earlier run's output to be attached
+        print(f"FAIL: {TARGET} at HEAD is not the published E-058 file (SHA-256 {hashlib.sha256(raw).hexdigest()}, "
+              f"expected {PUBLISHED_SHA256}). Check out the commit named in your invitation and run `git checkout validation/`.")
+        return 2
+    published = json.loads(raw)
     replicated = json.loads((ROOT / TARGET).read_text())
     rows = compare(published, replicated)
     inputs = {f: {"sha256": sha256(ROOT / f), "reference": ref, "same": sha256(ROOT / f) == ref} for f, ref in REFERENCE_SHA256.items()}
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     node = subprocess.run(["node", "--version"], capture_output=True, text=True).stdout.strip()
-    result = {"target": "E-058 baseline benchmark table", "file": TARGET, "commit": commit,
+    result = {"target": "E-058 baseline benchmark table", "file": TARGET, "commit": commit, "published_sha256": PUBLISHED_SHA256,
               "environment": {"os": platform.platform(), "machine": platform.machine(), "python": platform.python_version(), "node": node},
               "inputs": inputs, "all_inputs_match_reference": all(v["same"] for v in inputs.values()),
               "rows": rows, "all_within_tolerance": all(r["within_tolerance"] for r in rows)}

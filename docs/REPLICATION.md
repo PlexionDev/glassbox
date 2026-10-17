@@ -1,6 +1,6 @@
 # Replicating one Glassbox result
 
-One page for an outside economist (W7, D-110). Target: **does the no-reform baseline beat simple benchmarks out of sample, and are its 80% ranges honest?** That is the E-058 baseline benchmark table, `validation/baseline_benchmarks.json`. It uses public Census data only, needs no API key, and runs in about 4 minutes on a laptop.
+One page for an outside economist (W7, D-110). Target: **does the no-reform baseline beat simple benchmarks out of sample, and are its 80% ranges honest?** That is the E-058 baseline benchmark table, `validation/baseline_benchmarks.json`. It uses public Census data only, needs no API key, and runs in about 4 minutes on a laptop (mostly download, so it depends on your connection; about 0.47 GB downloaded).
 
 ## What to replicate
 
@@ -17,7 +17,7 @@ Five-year county permit totals, forecast from 8 origins (2010–2014, 2016, 2018
 
 ## Prerequisites
 
-macOS or Linux (tested: macOS 26.2, Apple silicon; Windows only through WSL, untested). `git`, [uv](https://docs.astral.sh/uv/) ≥ 0.11 (it installs the pinned Python 3.14), Node 24 with npm (`.nvmrc`). About 1.2 GB of free disk space (repository, dependencies and 0.47 GB of downloads). Peak memory under 0.5 GB. Internet access to `www2.census.gov`. Repository access: it is private until publication, so ask the project lead for read access.
+macOS or Linux (tested: macOS 26.2, Apple silicon; Windows only through WSL, untested). `git`, [uv](https://docs.astral.sh/uv/) ≥ 0.11 (it installs the pinned Python 3.14), Node 24 with npm (`.nvmrc`). About 1.2 GB of free disk space (repository, dependencies and the 0.47 GB download). Peak memory under 0.5 GB. Internet access to `www2.census.gov`. Repository access: it is private until publication, so ask the project lead for read access.
 
 ## Commands (from a clean clone)
 
@@ -25,7 +25,8 @@ macOS or Linux (tested: macOS 26.2, Apple silicon; Windows only through WSL, unt
 git clone https://github.com/PlexionDev/permit.git glassbox && cd glassbox
 git checkout <commit named in your invitation>   # stageD/w7 or later
 make setup        # Python + Node dependencies, pinned by uv.lock and package-lock.json          ~20 s
-make replicate    # downloads, both back-test steps, comparison                                  ~3.5 min
+                  # (it also installs the app's packages, which replication does not need)
+make replicate    # downloads, both back-test steps, comparison                                  ~3.2 min on the measured run (3.5 min with setup)
 ```
 
 `make replicate` runs these steps (each can be run by hand; the exact lines are in the `Makefile`):
@@ -34,16 +35,21 @@ make replicate    # downloads, both back-test steps, comparison                 
 2. `pipeline.replicate early`: BPS county files 1990–1999 → `outputs/replication/early_permits_1990s.parquet`, so 2010–2013 origins have 15-year fit windows (about 10 s).
 3. `cli/baseline-backtest.ts … --rows yes`: the calibration input, `validation/baseline_backtest.json` (about 25 s).
 4. `cli/baseline-backtest.ts … --calibrate-from validation/baseline_backtest.json --loo`: the benchmark table, `validation/baseline_benchmarks.json` (about 35 s).
-5. `pipeline.replicate compare`: every headline number against the committed file (`git show HEAD:`), plus input checksums → `outputs/replication/e058_compare.json`. Exits non-zero if a number is outside tolerance.
+5. `pipeline.replicate compare`: every headline number against the committed file (`git show HEAD:`, which must be the pinned published file: its SHA-256 is stored in `pipeline/replicate.py` and the check fails if HEAD's copy differs), plus input checksums → `outputs/replication/e058_compare.json`. Exits non-zero if a number is outside tolerance.
 
-**Measured (2026-10-17, clean clone, empty uv and npm caches, 10-core laptop):** setup 21 s, `make replicate` 190 s, total **3.5 min**. All 31 headline rows matched exactly, and all four input tables were byte-identical to the reference run.
+**Measured (2026-10-17, clean clone, empty uv and npm caches, 10-core laptop):** setup 21 s, `make replicate` 190 s, total **3.5 min** on that machine; expect about 4 minutes on a typical laptop, most of it download. All 31 headline rows matched exactly, and all four input tables were byte-identical to the reference run.
 
-Steps 3–4 overwrite the two committed files; `git diff validation/` should then show only metadata (the early-permits file path and checksum, and `committed_unchanged: false`). Step 4 warns that `baseline_backtest.json` is not committed unchanged; that is expected. `git checkout validation/` restores both.
+Steps 3–4 overwrite the two committed files, so run `make replicate` on a clean checkout and compare with `git diff validation/`:
+
+- `baseline_benchmarks.json` changes only in metadata (the early-permits file path and checksum, and `committed_unchanged: false`).
+- `baseline_backtest.json` changes in 42 lines, none of them a headline number: some sealed-rule labels are reworded, `file` and geography keys are added, and a `by_type_horizon_year_annual` diagnostics block is added. The committed file was written by an older version of the command, and it is not regenerated because its SHA-256 is recorded as the E-058 calibration input.
+
+Step 4 warns that `baseline_backtest.json` is not committed unchanged; that is expected. `git checkout validation/` restores both files. Do not commit the regenerated ones before `compare` has run: it checks the pinned published copy at HEAD.
 
 ## Tolerances and where results may legitimately differ
 
 - **Same inputs → same numbers.** Model draws (1,000) and the state bootstrap (2,000 resamples) use fixed seeds, so if `compare` reports `inputs identical to the reference run: True`, every row should match exactly.
-- **Data vintages.** Vintages are pinned in `pipeline/sources.yaml`. Your run's manifest, `data/processed/provenance.json`, records the URL, size and SHA-256 of every downloaded file. If the Census Bureau revises or moves a file, checksums differ. Then expect drift within these tolerances: mean absolute log error ±0.005, coverage ±0.01, interval score ±0.03, paired differences ±0.003, and the same verdicts. Anything beyond that is worth reporting.
+- **Data vintages.** Vintages are pinned in `pipeline/sources.yaml`. Your run's manifest, `data/processed/provenance.json`, records the URL, size and SHA-256 of every downloaded file. If the Census Bureau revises or moves a file, checksums differ. Then expect drift within these tolerances: mean absolute log error ±0.005, coverage ±0.01, interval score ±0.03, paired differences in mean absolute log error ±0.003, paired differences in interval score ±0.03 (the same as for the level), and the same verdicts. Anything beyond that is worth reporting. The ±SEs shown above are not tolerance-checked. The county and state counts are checked exactly: they must match on identical inputs, and under revised vintages a count difference is expected, so report it rather than treating it as a failed replication.
 - **1990s permits.** The published run read these rows from a local as-of folder (`data/asof/ca_adu_2017`, not in the repository). Step 2 downloads the same ten files and keeps the same counties (30,071 county-years, checked identical).
 - **Held-out county-years.** 114 county-years in places whose outcomes are reserved for later tests are dropped by design (`validation/sealed_county_years.json`). They are part of the published definition; do not re-add them.
 - **Environment.** A different Node or Python version could move the last printed digit. None was observed.
