@@ -1,9 +1,9 @@
 {
- "generated": "2026-10-17T19:16:56",
+ "generated": "2026-10-17T19:30:09",
  "run_ids": {
-  "42": "f787ea9fc60a",
+  "42": "8b3293353bb1",
   "42_counties": 67,
-  "33": "43355381fd76",
+  "33": "50f5310d0c89",
   "33_counties": 10
  },
  "rows": [
@@ -464,14 +464,14 @@
   },
   {
    "area": "Component accuracy",
-   "metric": "PA fees: typical hide-one-municipality error (USD per home)",
+   "metric": "Fees: typical hide-one-county error of the pooled fee prior, PA and TX tuning rows (USD per home; E-101)",
    "target": "report with worst cases",
-   "value": 1377,
+   "value": 3956,
    "status": "reported",
    "source": "validation/fee_validation.json",
    "detail": {
-    "n": 4,
-    "note": "Only 6 complete rows (2 per type): errors are indicative, not a distribution"
+    "n": 16,
+    "note": "Few complete rows (5 in Pennsylvania): errors are indicative, not a distribution. Superseded: the D-054 same-type median of complete rows."
    }
   },
   {
@@ -607,18 +607,18 @@
    "area": "Speed",
    "metric": "Full state build, command line (production draws, sensitivity panel computed)",
    "target": "PA build < 2 min (Paul, D-064 amendment)",
-   "value": 25.0,
+   "value": 25.1,
    "status": "meets",
    "source": "outputs/profile/profile_<fips>.json (`make profile`)",
    "detail": {
     "42": {
-     "total_s": 25.0,
+     "total_s": 25.1,
      "draws": 5000,
-     "peak_rss_mb": 1625,
+     "peak_rss_mb": 1398,
      "slowest_phase": {
       "phase": "long-range context",
-      "ms": 13276,
-      "heap_mb": 89
+      "ms": 13289,
+      "heap_mb": 87
      }
     },
     "33": {
@@ -637,7 +637,7 @@
    "area": "Speed",
    "metric": "Live state run (1,000 draws, cached sensitivity panel)",
    "target": "≤ 5 s",
-   "value": 7.9,
+   "value": 7.8,
    "status": "misses",
    "source": "outputs/live/profile_<fips>.json (`node cli/run.ts --live`)",
    "detail": null
@@ -646,26 +646,26 @@
    "area": "Speed",
    "metric": "Slider recompute: one scenario after moving one assumption (live draws, caches warm)",
    "target": "≤ 300 ms (stretch ≤ 100 ms)",
-   "value": 72,
+   "value": 70,
    "status": "meets",
    "source": "outputs/live/profile_<fips>.json",
    "detail": {
     "42": {
-     "adu": 245,
-     "adu other types": 232,
-     "middle": 124,
-     "parking": 75,
-     "tod": 122,
+     "adu": 239,
+     "adu other types": 233,
+     "middle": 123,
+     "parking": 73,
+     "tod": 118,
      "fees": 29,
-     "slider: ADU after moving one assumption": 72
+     "slider: ADU after moving one assumption": 70
     },
     "33": {
-     "adu": 129,
-     "adu other types": 79,
+     "adu": 130,
+     "adu other types": 80,
      "middle": 27,
      "parking": 17,
      "tod": 24,
-     "fees": 7,
+     "fees": 6,
      "slider: ADU after moving one assumption": 23
     }
    }

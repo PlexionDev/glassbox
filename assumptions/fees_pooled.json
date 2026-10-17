@@ -10,17 +10,17 @@
   "tau_floor": 0.25
  },
  "fit": {
-  "mu": 9.206688,
+  "mu": 9.190573,
   "class_effect": {
-   "urban": -0.513706,
-   "suburban": 0.221034,
-   "rural": 0.292672
+   "urban": -0.506905,
+   "suburban": 0.21896,
+   "rural": 0.287945
   },
   "state_effect": {
-   "42": 0.001259,
-   "48": -0.001259
+   "42": -0.010492,
+   "48": 0.010492
   },
-  "s_town_spread_log": 0.522914,
+  "s_town_spread_log": 0.479947,
   "tau_between_states_log": 0.25,
   "n_rows": 34,
   "n_complete": 16,
@@ -34,44 +34,44 @@
  "level_prior": {
   "42": {
    "urban": {
-    "mean_log": 8.694241,
-    "sd_log": 0.572823
+    "mean_log": 8.673176,
+    "sd_log": 0.526139
    },
    "suburban": {
-    "mean_log": 9.428981,
-    "sd_log": 0.55272
+    "mean_log": 9.399041,
+    "sd_log": 0.507536
    },
    "rural": {
-    "mean_log": 9.500619,
-    "sd_log": 0.649694
+    "mean_log": 9.468026,
+    "sd_log": 0.595101
    }
   },
   "48": {
    "urban": {
-    "mean_log": 8.691723,
-    "sd_log": 0.569065
+    "mean_log": 8.694161,
+    "sd_log": 0.522685
    },
    "suburban": {
-    "mean_log": 9.426462,
-    "sd_log": 0.546945
+    "mean_log": 9.420025,
+    "sd_log": 0.502276
    },
    "rural": {
-    "mean_log": 9.4981,
-    "sd_log": 0.655195
+    "mean_log": 9.48901,
+    "sd_log": 0.601079
    }
   },
   "other": {
    "urban": {
-    "mean_log": 8.692982,
-    "sd_log": 0.640161
+    "mean_log": 8.683668,
+    "sd_log": 0.599993
    },
    "suburban": {
-    "mean_log": 9.427722,
-    "sd_log": 0.621409
+    "mean_log": 9.409533,
+    "sd_log": 0.583024
    },
    "rural": {
-    "mean_log": 9.499359,
-    "sd_log": 0.713804
+    "mean_log": 9.478518,
+    "sd_log": 0.665358
    }
   }
  },

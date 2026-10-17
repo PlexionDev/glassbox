@@ -3272,22 +3272,23 @@
     "flat_range_cv": "PA MALE 0.737 (flat $10,000)"
    },
    "after": {
-    "cv_gate": "PASS: PA leave-one-county-out MALE 0.645 (pooled) < 0.737 (flat $10,000), n = 5 complete rows; floor shortfall 0.059 vs 0.060 (n = 18 partial rows); 3 of 5 inside P10-P90 (Philadelphia and Pittsburgh below P10). Outside PA (Texas, reported): MALE 0.357 vs flat 0.199 (the flat $10,000 happens to sit at Texas's median), 10 of 11 inside P10-P90",
-    "fit": "34 tuning rows (16 complete, 18 partial; urban 6, suburban 26, rural 2 by county class): town spread s 0.52 (log), state effects PA +0.001, TX -0.001, tau at its 0.25 floor; prior medians urban $5,970, suburban $12,440, rural $13,370",
-    "PA_fee_companion": "1,615 (740-3,784); saving per home urban 2,494 / suburban 6,183 / rural 6,569",
-    "PA_missing_middle": "6,621 (3,647-10,776)",
-    "PA_parking": "2,222 (780-5,874)",
+    "cv_gate": "PASS: PA leave-one-county-out MALE 0.626 (pooled) < 0.737 (flat $10,000), n = 5 complete rows; floor shortfall 0.062 vs 0.060 (n = 18 partial rows; within the +0.10 allowance); 3 of 5 inside P10-P90 (Philadelphia and Pittsburgh below P10). Outside PA (Texas, reported): MALE 0.351 vs flat 0.199 (the flat $10,000 happens to sit at Texas's median), 10 of 11 inside P10-P90",
+    "fit": "34 tuning rows (16 complete, 18 partial; urban 6, suburban 26, rural 2 by county class): town spread s 0.48 (log), state effects PA -0.010, TX +0.010, tau at its 0.25 floor; PA prior medians urban $5,850, suburban $12,070, rural $12,930",
+    "PA_fee_companion": "1,569 (731-3,561); saving per home urban 2,446 / suburban 6,004 / rural 6,368",
+    "PA_missing_middle": "6,645 (3,674-10,810)",
+    "PA_parking": "2,224 (782-5,887)",
     "PA_labels": "value gap 45, demand 1 (Fulton County)",
-    "NH_missing_middle": "912 (451-1,607)",
-    "NH_parking": "301 (110-864)",
+    "NH_missing_middle": "914 (453-1,608)",
+    "NH_parking": "302 (110-865)",
     "fee_benchmark": "unchanged",
     "net_homes": "unchanged",
     "lot_split_ks_sb418": "PA 2,038, NH 244",
-    "goldens": "accepted under E-101 after the field diff (validation/experiments/e101/golden_field_diff_*.json, result.json); TX gains a companion (18,883 p50, golden draws)",
-    "runs": "f787ea9fc60a (PA), 43355381fd76 (NH)"
+    "goldens": "accepted under E-101 after the field diff (validation/experiments/e101/golden_field_diff_*.json, result.json); TX gains a companion (18,586 p50, golden draws)",
+    "runs": "8b3293353bb1 (PA), 50f5310d0c89 (NH)",
+    "review_fixes": "Independent review: the class-effect prior's normalizing term (3 log s) was missing from the fit; added to match the registered density, the pool rebuilt and the CV re-run under the same rule (pass). Runtime shares rescaled when they sum above 1; fees_per_unit_pa_now made fixed (no scenario reads it); pipeline/fee_validation.py now scores the pooled prior (hide-one-county; --final against a tuning-only fit); tests added."
    },
    "decision": "keep",
-   "note": "ADOPTED under the registered rule. One mechanism in every state: no state branch remains for fees. The CV gain is modest and rests on 5 complete PA rows; it comes from Philadelphia and Pittsburgh, whose totals the flat $10,000 overstates most, while the pooled urban prior still overstates them (Texas cities and Hampton's floor pull it up) and suburban Brighton is overstated more than by the flat value. The data cannot separate Pennsylvania from Texas (state effect about 0, tau at its floor). Rural rests on two partial rows and pooling, so PA rural counties move from a $6,000 mode to about $13,000 at the median: the largest single change, flagged. Missing middle and parking move 1-3% in every state, value-gap labels shift in a few counties (6 of 254 in TX), ADU, TOD, the $50,000 fee benchmark, baselines and net homes do not move. The live-run speed miss on the rebuilt scorecard (7.9 s vs 5 s) comes from the long-range block (E-094), added after the scorecard was last built, not from E-101.",
+   "note": "ADOPTED under the registered rule. One mechanism in every state: no state branch remains for fees. The CV gain is modest and rests on 5 complete PA rows; it comes from Philadelphia and Pittsburgh, whose totals the flat $10,000 overstates most, while the pooled urban prior still overstates them (Texas cities and Hampton's floor pull it up) and suburban Brighton is overstated more than by the flat value. The data cannot separate Pennsylvania from Texas (state effect about 0, tau at its floor). Rural rests on two partial rows and pooling, so PA rural counties move from a $6,000 mode to about $12,900 at the median: the largest single change, flagged. Missing middle and parking move 1-3% in every state, value-gap labels shift in a few counties (one in PA), ADU, TOD, the $50,000 fee benchmark, baselines and net homes do not move. The live-run speed miss on the rebuilt scorecard (7.9 s vs 5 s) comes from the long-range block (E-094), added after the scorecard was last built, not from E-101. Review fix: the fit lacked the class prior's normalizing term (registered density a_class ~ Normal(0, s^2/K0)); added, the CV re-run under the registered rule and every after figure recomputed. Not fixed (disclosed): Texas multi-county cities count all their homes against the primary county, overstating coverage there (Texas runs only).",
    "closed": "2026-10-17"
   }
  ]

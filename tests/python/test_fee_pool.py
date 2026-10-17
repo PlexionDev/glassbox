@@ -60,3 +60,26 @@ def test_committed_file_matches_a_refit_of_its_rows():
             assert abs(m - p["mean_log"]) < 1e-3 and abs(s - p["sd_log"]) < 1e-3
     for c in doc["local"].values():
         assert sum(t["share"] for t in c["towns"]) <= 1 + 1e-9
+
+
+def test_class_cutoffs_match_eligibility_yaml():
+    import yaml
+
+    params = {p["id"]: p["value"] for p in yaml.safe_load((fp.ROOT / "assumptions/eligibility.yaml").read_text())["parameters"]}
+    assert params["density_suburban_from"] == fp.SUBURBAN_FROM and params["density_urban_from"] == fp.URBAN_FROM
+
+
+def test_cross_validation_holds_out_the_whole_county():
+    rows = _rows(n=4)
+    rows += [dict(rows[0], unit="twin", total=rows[0]["total"] * 50)]  # same county as rows[0]: must not inform its estimate
+    base = fp.cross_validate(_rows(n=4))
+    with_twin = fp.cross_validate(rows)
+    first = lambda r: next(x for x in r["rows"] if x["unit"] == rows[0]["unit"])  # noqa: E731
+    assert first(base)["estimate_county_out"] == first(with_twin)["estimate_county_out"]
+    assert first(with_twin)["estimate_town_out"] > first(base)["estimate_town_out"]
+
+
+def test_committed_file_gives_texas_and_pennsylvania_documented_fees_and_no_new_hampshire_rows():
+    doc = json.loads(fp.OUT.read_text())
+    states = {c["state"] for c in doc["local"].values()}
+    assert {"42", "48"} <= states and "33" not in states

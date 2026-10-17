@@ -48,15 +48,18 @@ export function feeCoverage(pool: FeePool, geoid: string): number {
 export function countyFeeDraws(pool: FeePool, geoid: string, stateFips: string, cls: FeeClass, z: Float64Array): Float64Array {
   const { mean_log: m, sd_log: S } = feePrior(pool, stateFips, cls);
   const towns = pool.local[geoid]?.towns ?? [];
-  const covered = Math.min(1, towns.reduce((t, x) => t + x.share, 0));
+  const total = towns.reduce((t, x) => t + x.share, 0);
+  const scale = total > 1 ? 1 / total : 1; // shares never sum above 1 (the pipeline scales them; rounding can leave 1.0001)
+  const covered = total * scale;
   const out = new Float64Array(z.length);
   for (let d = 0; d < z.length; d++) {
     let fee = (1 - covered) * Math.exp(m + S * z[d]!);
     for (const t of towns) {
-      if (!t.partial) { fee += t.share * t.total; continue; }
+      const share = t.share * scale;
+      if (!t.partial) { fee += share * t.total; continue; }
       const pL = normalCdf((Math.log(t.total) - m) / S);
       const q = Math.min(1 - 1e-12, pL + (1 - pL) * normalCdf(z[d]!));
-      fee += t.share * Math.max(t.total, Math.exp(m + S * normalInv(q)));
+      fee += share * Math.max(t.total, Math.exp(m + S * normalInv(q)));
     }
     out[d] = fee;
   }

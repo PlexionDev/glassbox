@@ -53,3 +53,21 @@ test("the committed pooled file has a prior for every class, for 'other', and sh
   assert.ok(f.level_prior.other);
   for (const c of Object.values(f.local)) assert.ok(c.towns.reduce((t, x) => t + x.share, 0) <= 1 + 1e-9);
 });
+
+test("a partial floor far above the prior returns at least the floor (clipped tail)", () => {
+  const far: FeePool = { ...pool, local: { "42009": { state: "42", class: "urban", covered_share: 1, towns: [{ unit: "D", share: 1, total: 5e6, partial: true }] } } };
+  const r = countyFeeDraws(far, "42009", "42", "urban", Float64Array.from([-3, 0, 3]));
+  assert.ok(r.every((x) => x >= 5e6 - 1e-6 && Number.isFinite(x)));
+});
+
+test("shares summing above 1 are scaled down at run time", () => {
+  const over: FeePool = { ...pool, local: { "42011": { state: "42", class: "urban", covered_share: 1, towns: [{ unit: "E", share: 0.6, total: 1000, partial: false }, { unit: "F", share: 0.6, total: 3000, partial: false }] } } };
+  assert.ok(Math.abs(countyFeeDraws(over, "42011", "42", "urban", Float64Array.of(0))[0]! - 2000) < 1e-9);
+});
+
+test("the committed file documents fees in Pennsylvania and Texas, not New Hampshire", () => {
+  const f = JSON.parse(readFileSync("assumptions/fees_pooled.json", "utf8")) as FeePool;
+  assert.equal(hasDocumentedFees(f, "42"), true);
+  assert.equal(hasDocumentedFees(f, "48"), true);
+  assert.equal(hasDocumentedFees(f, "33"), false);
+});

@@ -532,8 +532,8 @@ parameters:
   - id: fees_per_unit_pa_now
     label: "Flat fee level per home used before E-101 (now only the value-gap calibration's central fee and the E-101 comparison)"
     value: 10000
-    distribution: { type: uniform, min: 5000, max: 15000 }
-    units: USD per home
+    distribution: { type: fixed }
+    units: "USD per home (fixed since E-101: no scenario reads it, so it is not drawn; was uniform 5,000-15,000)"
     source: Modeling judgment informed by statute and municipal fee schedules
     citation: >-
       MPC Art. V-A (53 P.S. §10503-A): impact fees only for offsite

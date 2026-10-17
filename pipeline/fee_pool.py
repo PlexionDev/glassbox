@@ -111,7 +111,8 @@ def neg_log_post(th: list[float], rows: list[dict], states: list[str], tau: floa
     for r in rows:
         z = (math.log(r["total"]) - (mu + a[r["cls"]] + u[r["state"]])) / s
         nlp -= log_phi_sf(z) if r["partial"] else (-0.5 * z * z - math.log(s))
-    nlp += K0 * sum(x * x for x in a.values()) / (2 * s * s)
+    # a_class ~ Normal(0, s^2 / K0): the quadratic term and its normalizing term (len(CLASSES) x log s; review fix).
+    nlp += K0 * sum(x * x for x in a.values()) / (2 * s * s) + len(CLASSES) * math.log(s)
     nlp += sum(x * x for x in u.values()) / (2 * tau * tau)
     return nlp
 

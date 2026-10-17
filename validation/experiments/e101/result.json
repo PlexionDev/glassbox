@@ -9,8 +9,8 @@
    "33": "8159dfdc742d"
   },
   "after": {
-   "42": "f787ea9fc60a",
-   "33": "43355381fd76"
+   "42": "8b3293353bb1",
+   "33": "50f5310d0c89"
   },
   "base_commit": "8e66dbc"
  },
@@ -21,7 +21,7 @@
   ],
   "fee_companion": [
    "1,545 (827-3,099)",
-   "1,615 (740-3,784)"
+   "1,569 (731-3,561)"
   ],
   "companion_saving_per_home_p50": [
    {
@@ -30,18 +30,18 @@
     "rural": 3803
    },
    {
-    "urban": 2494,
-    "suburban": 6183,
-    "rural": 6569
+    "urban": 2446,
+    "suburban": 6004,
+    "rural": 6368
    }
   ],
   "missing_middle": [
    "6,758 (3,797-10,988)",
-   "6,621 (3,647-10,776)"
+   "6,645 (3,674-10,810)"
   ],
   "parking": [
    "2,189 (780-5,832)",
-   "2,222 (780-5,874)"
+   "2,224 (782-5,887)"
   ],
   "value_gap_labels": [
    "value gap 44, demand 2",
@@ -67,11 +67,11 @@
   ],
   "missing_middle": [
    "940 (476-1,638)",
-   "912 (451-1,607)"
+   "914 (453-1,608)"
   ],
   "parking": [
    "308 (113-883)",
-   "301 (110-864)"
+   "302 (110-865)"
   ],
   "value_gap_labels": [
    "unchanged",
@@ -90,5 +90,6 @@
   "live": "validation/experiments/e101/golden_field_diff_live.json",
   "fixtures": "validation/experiments/e101/golden_field_diff_fixtures.json",
   "summary": "Moved in every golden state: missing_middle_benchmark, parking_benchmark, value_gap (county gaps and labels), and the report blocks that read them (rent_price_effects, long_range_context); the sensitivity panel's variance-share list reorders in its near-zero tail (three parameters removed, three added); Texas gains the fee companion; PA's companion moves. Unchanged: baseline, adu_benchmark, tod_benchmark, fee_benchmark, net homes."
- }
+ },
+ "review_fixes": "Independent review: the class-effect prior's normalizing term (3 log s) was missing from the fit; added to match the registered density, the pool rebuilt and the CV re-run under the same rule (pass). Runtime shares rescaled when they sum above 1; fees_per_unit_pa_now made fixed (no scenario reads it); pipeline/fee_validation.py now scores the pooled prior (hide-one-county; --final against a tuning-only fit); tests added."
 }
