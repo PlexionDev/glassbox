@@ -155,18 +155,21 @@ test("new-subdivision closed form: baseline 1-unit × share × coverage × (penc
   }
 });
 
-test("E-102: the similarity prior reproduces the evidence file; closer places weigh more; z moves every county together", async () => {
+test("E-102/E-103: the similarity prior reproduces the evidence file; closer places weigh more; z moves every county together", async () => {
   const { similarityPrior } = await import("../../model/index.ts");
   const ev = JSON.parse(readFileSync("validation/split_rate_evidence.json", "utf8"));
   const anaheim = ev.places.find((x: { name: string }) => x.name === "Anaheim city");
   const pr = similarityPrior(ev.places, anaheim, ev.settings, "Anaheim city");
   assert.ok(Math.abs(pr.meanPer1000 - anaheim.prior_excluding_self.mean_per_1000) < 1e-9 * anaheim.prior_excluding_self.mean_per_1000);
+  assert.ok(Math.abs(pr.sigma - anaheim.prior_excluding_self.lognormal.sigma_ln) < 1e-9);
   assert.ok(Math.abs(pr.mu - anaheim.prior_excluding_self.lognormal.mu_ln_per_1000) < 1e-9);
   // two places: a target at place A's features borrows mostly from A
-  const places = [{ name: "A", y: 10, E: 10000, log_value_ratio: 0, log_density: 7 }, { name: "B", y: 100, E: 10000, log_value_ratio: 1, log_density: 8 }];
-  const st = { weights: { log_value_ratio: 0.5, log_density: 0.5 }, scales: { log_value_ratio: 0.5, log_density: 0.5 }, bandwidth: 1, alpha: 0.5 };
+  const places = [{ name: "A", y: 10, E: 10000, log_value_ratio: 0, log_density: 7, shrunk_rate_per_lot_year: 0.001 }, { name: "B", y: 100, E: 10000, log_value_ratio: 1, log_density: 8, shrunk_rate_per_lot_year: 0.01 }];
+  const st = { weights: { log_value_ratio: 0.5, log_density: 0.5 }, scales: { log_value_ratio: 0.5, log_density: 0.5 }, bandwidth: 0.5 };
   const nearA = similarityPrior(places, { log_value_ratio: 0, log_density: 7 }, st), nearB = similarityPrior(places, { log_value_ratio: 1, log_density: 8 }, st);
-  assert.ok(nearA.meanPer1000 < 5 && nearB.meanPer1000 > 5);
+  assert.ok(nearA.medianPer1000 < Math.sqrt(10) && nearB.medianPer1000 > Math.sqrt(10));
+  // dominance: shares sum to 1 and the nearer place weighs more
+  assert.ok(Math.abs([...nearA.shares.values()].reduce((a, b) => a + b, 0) - 1) < 1e-12 && nearA.shares.get("A")! > nearA.shares.get("B")!);
   const up = run("ks_sb418", [county()], params({ lsc_split_rate_z: 1, lsc_pool_sigma_lower: 0.5 }));
   const base = run("ks_sb418", [county()], params({ lsc_split_rate_z: 0, lsc_pool_sigma_lower: 0.5 }));
   for (let d = 0; d < D; d++) assert.ok(up.split.stateTotalDraws[d]! > base.split.stateTotalDraws[d]!);

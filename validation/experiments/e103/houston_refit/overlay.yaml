@@ -1,0 +1,268 @@
+# E-103 (D-140): as validation/experiments/e102/houston_refit/overlay.yaml with the place's posterior from the E-103
+# prior (per-place shrunk rates, similarity weights only, log scale). E-102 header follows.
+# E-102 (D-139): as validation/experiments/e099/houston_refit/overlay.yaml with the place's posterior from the
+# similarity-weighted prior (validation/split_rate_evidence.json; the place is not in its own prior). E-099 header follows.
+# E-099 (D-135): as validation/experiments/e095/houston_refit/overlay.yaml plus the place's pooled split rate
+# (ls_split_rate_mu_place, ls_split_rate_sigma_place, ls_split_rate_z), which replaces ls_reference_rate_per_1000 at run time
+# (cli/run.ts). E-095 header follows.
+# E-095 (D-131): as validation/experiments/e093/houston_refit/overlay.yaml with ls_reference_rate_per_1000 restated on
+# the eligible-lot basis (assumptions/levers/lot_size_caps.yaml lsc_split_rate_per_1000_houston). E-093 header follows.
+# E-093 (D-129): copy of validation/retrocasts/houston_lot_size_2013/overlay.yaml (D-098; unchanged there and still
+# the scored retrocast). Only ls_reference_rate_per_1000 and ls_homes_per_split_lot differ: they take the lot-size
+# lever's general lot-split values (assumptions/levers/lot_size_caps.yaml), set from Wegmann, Baqai and Conrad (2023).
+# IN-SAMPLE tuning run for T5 (the paper is T5's source): not as-of 2013 evidence; does not rescore D-098.
+#
+# Pre-reform refit for the Houston minimum-lot-size retrocast (as of 2013-04-23; E-071 scenario, D-098). Every ls_*
+# value is added here (none is in assumptions/*.yaml: the scenario is off by default). Values come from evidence
+# published before 2013-04-24 or are ranged judgments, labelled as such. The reference county is Harris County
+# itself (--lot-size 48201), so the pro forma inputs (cost, rent, land, months, fees, parking) cancel exactly between
+# the county and its reference: they are fixed values recorded for completeness and matter only when the rate is
+# borrowed elsewhere (Pittsburgh). Eligible lots are not rescaled by lot room (the rate is per eligible lot).
+# Post-cutoff figures seen in search summaries while defining the case (about 25,000 small-lot homes in 1999–2016) are
+# not used. The Chapter 42 FAQ is dated by its file metadata (created 2012-03-08).
+version: retrocast-refit-houston_lot_size_2013-e103
+parameters:
+  - id: ls_reference_rate_per_1000
+    label: Homes built on split single-family lots per 1,000 eligible lots per year at maturity (E-095; the lot-size lever's general rate on the eligible-lot basis)
+    value: 3.11
+    distribution: { type: triangular, min: 1.75, mode: 3.73, max: 3.85 }
+    units: homes per 1,000 eligible lots per year
+    source: >-
+      Wegmann, Baqai and Conrad (2023): 5,359 homes, 282,770 unprotected parcels, deed restrictions on about a quarter,
+      2007-2020; restated on the eligible-lot basis (validation/experiments/e095/rate_basis.json). Same values as
+      lsc_split_rate_per_1000_houston.
+    citation: https://www.huduser.gov/portal/periodicals/cityscape/vol25num2/ch8.pdf ; validation/experiments/e095/rate_basis.json
+    rationale: Mean 3.11 on the eligible-lot basis; minimum and maximum the slowest and busiest all-eligible years (2017, 2015); T5's count is not used. In-sample tuning value, not as-of 2013 evidence.
+    evidence: derived
+    last_reviewed: 2026-10-17
+  - id: ls_share_penciling_reference
+    label: Share of eligible lots in the reference county where a lot split pencils (anchor; judgment)
+    value: 0.08
+    distribution: { type: uniform, min: 0.02, max: 0.20 }
+    units: share of eligible lots
+    source: No pre-2013 figure; with the reference equal to the county it cancels except through the E-045 rate and cost shift
+    citation: judgment
+    rationale: Wide judgment range; uptake among penciling lots = rate / 1,000 / homes per lot / anchor stays below 1 across it.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+  - id: ls_homes_per_split_lot
+    label: Homes built on one split single-family lot (E-093; mean of Houston's redevelopments, rounded per draw, at most 4)
+    value: 3.85
+    distribution: { type: triangular, min: 3, mode: 3.85, max: 4.49 }
+    units: homes per lot (rounded per draw)
+    source: >-
+      Wegmann, Baqai and Conrad (2023), p. 183 and p. 186: 1,392 redevelopments yielded 5,359 homes (mean 3.85; most
+      common 2, median 4); median original lot 6,500 sq ft split into lots of median 2,105 sq ft (Exhibit 5).
+      Same values as lsc_houston_homes_per_split_lot.
+    citation: https://www.huduser.gov/portal/periodicals/cityscape/vol25num2/ch8.pdf
+    rationale: One value per draw stands for the average over all splits, so it is centred near the mean (mode 3.85, distribution mean 3.78); rounds to 3 or 4 (cap 4).
+    evidence: derived
+    last_reviewed: 2026-10-17
+  - id: ls_max_homes_per_split_lot
+    label: Cap on homes per split lot (27 homes per gross acre on the larger lots)
+    value: 4
+    distribution: { type: fixed }
+    units: homes per lot
+    source: Ordinance 2013-343 (draft of 2013-03-18), sec. 42-184(3) density limit of 27 units per gross acre (4.3 homes on 7,000 sq ft)
+    citation: https://www.houstontx.gov/planning/DevelopRegs/docs_pdfs/chapter_42_redline_03_18_2013.pdf
+    rationale: Not binding for the homes-per-lot range above; recorded for the scenario's clamp.
+    evidence: derived
+    last_reviewed: 2026-10-17
+  - id: ls_delay_years
+    label: Reported years in which the old lot-size rules still apply to lot splits outside Loop 610
+    value: 1
+    distribution: { type: fixed }
+    units: years (of the 2014–2018 forecast)
+    source: >-
+      Ordinance 2013-343 (draft of 2013-03-18), Section 5: outside Interstate 610, plats under one acre submitted
+      before two years after the effective date (about 2015-05-24) are treated as in the extraterritorial
+      jurisdiction (5,000 sq ft minimum); Section 8: effective 30 days after passage and approval
+    citation: https://www.houstontx.gov/planning/DevelopRegs/docs_pdfs/chapter_42_redline_03_18_2013.pdf
+    rationale: Derived from Section 5 with a judgment rounding (about 1.4 years of old rules in the forecast plus a plat-to-permit lag rounded to one year); no new-rule lot splits in 2014; the ramp (min two years) absorbs the partial year 2015.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+  - id: ls_ramp_years
+    label: Years for small-lot building outside the Loop to reach its mature rate (judgment)
+    value: 4
+    distribution: { type: uniform, min: 2, max: 6 }
+    units: years
+    source: No pre-2013 measure; the inner-Loop experience after 1998–1999 built up over several years (Houston Agent Magazine, 2011-12-08, describes subdividing inside the Loop as active "since 1999")
+    citation: https://houstonagentmagazine.com/2011/12/08/houston-city-council-proposes-expansion-of-urban-area/
+    rationale: Widened judgment; builders, lenders and plat reviewers adapt over a few years.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+  - id: ls_substitution_share
+    label: Share of the scenario's small-lot homes that would have been built under the old rules anyway (judgment)
+    value: 0.2
+    distribution: { type: triangular, min: 0.05, mode: 0.2, max: 0.4 }
+    units: share
+    source: >-
+      Before 2013, lots under 5,000 sq ft outside the Loop were already possible with compensating open space
+      (Chapter 42 FAQ on the proposed amendments: suburban 5,000 sq ft standard, smaller lots with compensating open
+      space), and areas could seek urban-area designation (sec. 42-101)
+    citation: https://www.houstontx.gov/planning/DevelopRegs/docs_pdfs/chapter42-faq-v2.doc
+    rationale: Judgment; most infill splits on single lots could not provide open space, so the share is modest.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+  - id: ls_eligible_share
+    label: Share of single-family lots where the reform newly allows smaller lots (counties other than the city's; not scored)
+    value: 0.35
+    distribution: { type: uniform, min: 0.18, max: 0.55 }
+    units: share of single-family lots
+    source: Same judgment as ls_place_eligible_share; other Texas counties' results are a hypothetical (Houston's ordinance applies in the city only)
+    citation: judgment
+    rationale: Reported in the state output only; the scored quantity uses the city's county with ls_place_eligible_share.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+  - id: ls_place_eligible_share
+    label: Share of Houston's single-family lots newly eligible for smaller lots (outside Loop 610, not barred by deed restrictions or special minimum lot sizes)
+    value: 0.35
+    distribution: { type: uniform, min: 0.18, max: 0.55 }
+    units: share of single-family lots
+    source: >-
+      (a) Outside Loop 610: 688,001 of Houston's 892,646 homes (77%; 2010 Census PL 94-171 blocks of place 35000
+      outside an approximate Loop 610 polygon drawn from the interchanges; validation/retrocasts/houston_lot_size_2013/
+      loop610_share.json, pipeline/houston_loop610_share.py; single-family lots taken as 72–85% outside the Loop). (b) Not protected: deed restrictions that bar further subdivision or set a minimum lot size are not
+      affected by the amendments (Chapter 42 FAQ); Siegan's 1972 survey put deed-restricted land at no more than about
+      a quarter of the city (as reported in secondary sources, search summary only), concentrated in single-family
+      neighbourhoods; the ordinance also extends special minimum lot size blocks and areas (up to 400–500 lots)
+      city-wide (Summary of Proposed Amendments, 2012-11-29). Unprotected share of single-family lots taken as 25–65%.
+    citation: https://www.houstontx.gov/planning/DevelopRegs/docs_pdfs/chapter42-faq-v2.doc ; https://houstontx.gov/planning/DevelopRegs/docs_pdfs/summary_of_amendments.pdf ; https://www2.census.gov/census_2010/01-Redistricting_File--PL_94-171/Texas/
+    rationale: Product of (a) and (b), about 0.18–0.55, uniform; no pre-2013 count of deed-restricted lots exists in an admissible source.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+  - id: ls_hard_cost_per_home_reference
+    label: Hard cost per small-lot home, reference county (cancels in this case)
+    value: 160000
+    distribution: { type: fixed }
+    units: USD per home
+    source: Judgment for a 1,800–2,200 sq ft townhouse at about $75–90 per sq ft (2012 Texas costs); cancels when the reference is the county itself
+    citation: judgment
+    rationale: Recorded for completeness; matters only when the rate is borrowed elsewhere.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+  - id: ls_rent_to_median_ratio
+    label: Rent of a new small-lot home relative to the county median gross rent (cancels in this case)
+    value: 1.6
+    distribution: { type: fixed }
+    units: ratio
+    source: Judgment (new, larger homes rent well above the median); cancels when the reference is the county itself
+    citation: judgment
+    rationale: Recorded for completeness.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+  - id: ls_land_to_median_value
+    label: Price of the house bought for a split relative to the county median home value (cancels in this case)
+    value: 1.0
+    distribution: { type: fixed }
+    units: ratio
+    source: Judgment; cancels when the reference is the county itself
+    citation: judgment
+    rationale: Recorded for completeness.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+  - id: ls_construction_months
+    label: Construction months for a small-lot project (cancels in this case)
+    value: 9
+    distribution: { type: fixed }
+    units: months
+    source: Judgment; cancels when the reference is the county itself
+    citation: judgment
+    rationale: Recorded for completeness.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+  - id: ls_parking_spaces_per_home
+    label: Parking spaces priced separately per small-lot home (garages are in the hard cost)
+    value: 0
+    distribution: { type: fixed }
+    units: spaces per home
+    source: Chapter 42 requires on-lot parking for single-family homes; small-lot homes build it into the house (garage), so it is in the hard cost
+    citation: https://www.houstontx.gov/planning/DevelopRegs/docs_pdfs/chapter_42_redline_03_18_2013.pdf
+    rationale: The reference yield is computed without separate parking, so the county's must be too for the comparison to hold.
+    evidence: derived
+    last_reviewed: 2026-10-17
+  - id: ls_fees_per_home
+    label: Development fees per small-lot home (cancels in this case)
+    value: 5000
+    distribution: { type: fixed }
+    units: USD per home
+    source: Judgment (water and wastewater impact fees and permit fees); set equal to the reference's so they cancel
+    citation: judgment
+    rationale: Recorded for completeness.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+  - id: ls_fees_per_home_reference
+    label: Development fees per small-lot home in the reference county (cancels in this case)
+    value: 5000
+    distribution: { type: fixed }
+    units: USD per home
+    source: Judgment; equal to ls_fees_per_home (same county)
+    citation: judgment
+    rationale: Recorded for completeness.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+  - id: yield_dispersion
+    label: How much project returns vary within a county (σ) — pre-calibration judgment, widened (median about 0.8)
+    value: 0.35
+    distribution: { type: triangular, min: 0.25, mode: 0.35, max: 2.0 }
+    units: standard deviation of log(yield on cost)
+    source: No pre-2013 estimate; the model's original judgment (before calibration on California ADU permits from 2018) as the mode, widened (same reset as the California 2017 and Minneapolis cases)
+    citation: assumptions/scenarios.yaml at commit 2ec036e (2026-10-14)
+    rationale: Production's σ is fitted on post-cutoff California permits; here it acts on the baseline's rate response and the E-045 anchor shift.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+  - id: adu_prior_mature_rate_urban
+    label: ADU permits per single-family home per year at maturity, urban (needed for the ADU benchmark to run; not scored here)
+    value: 0.00187
+    distribution: { type: triangular, min: 0.00025, mode: 0.00187, max: 0.0035 }
+    units: ADU permits per single-family detached home per year (mature)
+    source: >-
+      As in the California 2017 case, using only its pre-2013 sources: Portland after its 2010 fee waiver, 12.8 permits a
+      month in 2012 (Spevak, accessorydwellings.org, 2012-12-05), about 1.02 per 1,000 homes in year 3 of its ramp, a
+      mature 1.87 at the ramp's centre; Santa Cruz about 2.48 per 1,000 some six years after its 2002 program
+      (Institute for Local Government case story, 2009-04-09). The floor is a judgment (that case's 2016 Seattle source
+      postdates this cutoff).
+    citation: https://accessorydwellings.org/2012/12/05/ ; Institute for Local Government, Santa Cruz ADU case story (2009-04-09)
+    rationale: The ADU benchmark is not part of this case's scored quantity (structure 1 with the lot-size scenario only); it must run.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+  - id: adu_prior_mature_rate_not_urban
+    label: ADU permits per single-family home per year at maturity, not urban (needed for the ADU benchmark to run; not scored here)
+    value: 0.00094
+    distribution: { type: triangular, min: 0.00005, mode: 0.00094, max: 0.0035 }
+    units: ADU permits per single-family detached home per year (mature)
+    source: No pre-2013 source separates urban from other places; the California 2017 case's widened judgment
+    citation: judgment
+    rationale: Not scored here; must run.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+  - id: ls_split_rate_mu_place
+    label: Pooled split rate for Houston beyond the Inner Loop, posterior (E-103 similarity-weighted log-scale prior; log of splits per 1,000 eligible lot-years)
+    value: -3.0296
+    distribution: { type: fixed }
+    units: log of splits per 1,000 eligible lot-years
+    source: E-102 similarity-weighted pooling (validation/split_rate_evidence.json); the place's local evidence is T5's like-for-like count (tuning input, disclosed); E-099's shrinkage weight was 1.000
+    citation: validation/split_rate_evidence.json
+    rationale: Posterior Gamma(alpha + y, beta + E) of the place's similarity-weighted prior (itself excluded) and its count, matched to a lognormal.
+    evidence: derived
+    last_reviewed: 2026-10-17
+  - id: ls_split_rate_sigma_place
+    label: Spread of the log of the pooled split rate for Houston beyond the Inner Loop (E-099)
+    value: 0.1803
+    distribution: { type: fixed }
+    units: log units
+    source: E-102 similarity-weighted pooling (validation/split_rate_evidence.json)
+    citation: validation/split_rate_evidence.json
+    rationale: Lognormal matched to the posterior's mean and variance.
+    evidence: derived
+    last_reviewed: 2026-10-17
+  - id: ls_split_rate_z
+    label: Standard normal draw of the place's pooled split rate (E-099)
+    value: 0
+    distribution: { type: normal, mean: 0, sd: 1 }
+    units: standard deviations
+    source: E-099 pooling
+    citation: validation/experiments/e099/pool.json
+    rationale: rate = exp(mu + sigma z).
+    evidence: derived
+    last_reviewed: 2026-10-17

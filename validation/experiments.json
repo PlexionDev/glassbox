@@ -3283,6 +3283,39 @@
    },
    "note": "ADOPTED under the registered rule. Sparse places now borrow from similar markets: most PA and NH counties are less dense than every evidence place and borrow mainly from the lowest-density, lowest-value ones (in weight mostly Houston beyond the Loop, T5's tuning count), so their rate falls (PA weighted mean 0.41 vs 0.88); Philadelphia, Delaware and Allegheny borrow more from denser places and rise. The SB 9 gate's median falls from 2.5x to 1.2x the observed. Most PA and NH counties lie outside the evidence range on density, so their prior is an extrapolation from the nearest places; W9 stays partly fixed. Review disclosure (E-102): exposure weighting lets Houston's two areas (528k and 616k lot-years) swamp the SB 9 cities (1k-69k): for low-density PA and NH counties Houston beyond the Loop carries 83-90% of the kernel x exposure weight and 86-96% of the borrowed splits (Bakersfield adds weight but no splits); Philadelphia's prior takes 98% of its splits from Houston's inner Loop; the SB 9 leave-one-out priors are mostly Houston's inner Loop. So the lever in practice interpolates between Houston's core and periphery by density, its low-density end is T5's own tuning count (tuning information reaches the PA and NH lever), and the gate mostly tests Houston's inner-Loop rate moved to California. The leave-one-out keeps the 15-place feature scales (the held-out city's features still shape them; small). The all-places fallback (1.11 per 1,000, driven by the inner Loop) is above almost every PA and NH county's prior (no county uses it now). A change of weighting (unweighted or per-place shrunk rates) would be a new experiment.",
    "closed": "2026-10-17"
+  },
+  {
+   "id": "E-103",
+   "date": "2026-10-17",
+   "stage": "D fix (W9, dominance)",
+   "role": "tuning",
+   "title": "W9 follow-up to E-102: per-place shrunk split rates pooled on the log scale with similarity weights only (no exposure weight), heavy-tailed kernel; dominance limit",
+   "hypothesis": "E-102's prior mean sum k y / sum k E let Houston's two areas (most of the exposure) set most of every county's prior; for low-density PA and NH counties Houston beyond the Loop (T5's tuning count) carried 83-90% of the weight. Chosen option: per-place shrunk estimates (each place's rate partially pooled toward E-099's full-pool Gamma: r_i = (alpha + y_i) / (beta + E_i), alpha 0.333, beta 148.7 lot-years) entering with similarity weight only, as place-level random effects on the log scale (mu = weighted mean of ln(1000 r), sigma^2 = weighted variance): exposure no longer buys weight, and logs keep a small place with an extreme rate (Danville, Saratoga barely shrink at alpha 0.33) from dominating an arithmetic mean. Kernel: Cauchy k = 1 / (1 + d^2 / h^2) with h = 0.5 SD (same features, weights 0.5 / 0.5 and scales as E-102): near the evidence similar markets dominate (1 SD away weighs 0.2 of an identical place), and far from it (most PA and NH counties) the heavy tail spreads weight over several places rather than the single nearest. Settings fixed here; h was set after seeing the evidence places' weight spread at h = 1 (nearly flat with the Cauchy kernel), not any outcome. Expected: no place above 50% of any PA or NH county's weight; PA and NH priors move toward the log-mean of all places' shrunk rates (around 0.25-0.5 per 1,000 at the median), above E-102's low-density priors.",
+   "change": "pipeline/e103_evidence.py (shrunk rates, log-scale similarity prior, writes validation/split_rate_evidence.json); model/src/lotSizeCap.ts similarityPrior rewritten (E-103 form; returns weight shares); cli/run.ts outputs each county's prior mean, median, largest place share and Houston-beyond share; assumptions/levers/lot_size_caps.yaml lsc_sim_bandwidth 1.0 -> 0.5; validation/experiments/e103/houston_refit/ (place posterior from the E-103 prior); tests updated. Scripts: pipeline/e103_sb9_gate.py, pipeline/e103_shares.py.",
+   "commands": [
+    "uv run --frozen python -m pipeline.e103_evidence --out validation/experiments/e103/evidence.json",
+    "T5: node cli/run.ts --state 48 --sensitivity skip --out-dir outputs/w9h/t5_after --as-of 2013-04-23 --data-dir data/asof/houston_lot_size_2013 --refit validation/experiments/e103/houston_refit --set horizon_start_year=2014 --place 4835000 --place-county 48201 --place-structure 1 --place-components lot_size --lot-size 48201 --set horizon_years=7",
+    "Lever 2: node cli/run.ts --state {42,33} --sensitivity skip --out-dir outputs/w9h/after_<variant>_<state> --lot-size-cap {ks_sb418,me_ld1829} (before: outputs/w9g/after_*, E-102)",
+    "uv run --frozen python -m pipeline.e103_sb9_gate --out validation/experiments/e103/sb9_gate.json",
+    "uv run --frozen python -m pipeline.e103_shares --out validation/experiments/e103/shares.json",
+    "make golden; make golden-ci; make test; uv run python -m levers.validate; make rules-check"
+   ],
+   "expected": "Goldens byte-identical. Dominance limit met. PA and NH priors rise from E-102's (most counties' medians toward about 0.25-0.5 per 1,000, from about 0.04-0.1), so lever 2 rises; county differences shrink. T5 essentially unchanged (its own counts dominate its posterior). SB 9 gate: medians near the observed.",
+   "rule": "ADOPT only if all hold: (1) make golden and make golden-ci match with no --accept; (2) make test passes; (3) levers.validate and the Rules Gate pass; (4) SB 9 leave-one-out gate (pipeline/e103_sb9_gate.py), primary no overshoot: observed 100 >= estimated p10 (20,000 draws, seed 93); secondary two-sided reported; (5) DOMINANCE (pipeline/e103_shares.py): no single place supplies more than 50% of any PA or NH county's prior weight (50%: above it one place determines the prior; chosen before running); (6) lever 2 on live PA and NH: plausibility checks true, NH tx_sb15 = 0, PA ks_sb418 and me_ld1829 within 0.1%-10% of baseline. T5 reported (tuning). W9 stays partly fixed. FAIL: not adopted; E-102 kept.",
+   "disclosures": "Before registration: the evidence file (shrunk rates, priors, evidence places' weight shares) and the E-102 before runs; no county share, gate, lever or T5 result under E-103 was computed. The global alpha and beta used for shrinkage include every place (the gate refits them without the held-out city). FHFA land prices not used.",
+   "registered": "2026-10-17",
+   "decisions": "D-140",
+   "before": {
+    "basis": "E-102 (merged 104a2b0)",
+    "PA_prior": "county means 0.044-1.865 (median county 0.084; weighted 0.41); medians half",
+    "NH_prior": "0.048-0.574 (weighted 0.26)",
+    "PA_ks_sb418": "1,450 (529-4,677)",
+    "PA_me_ld1829": "1,044 (374-3,099)",
+    "NH_ks_sb418": "152 (58-422)",
+    "NH_me_ld1829": "119 (42-326)",
+    "T5": "99 (53-167)",
+    "sb9_gate": "PASS: p10 24.7, p50 122.5 (1.23x)"
+   }
   }
  ]
 }

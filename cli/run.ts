@@ -1223,12 +1223,12 @@ async function main(): Promise<void> {
     }
     // E-102: each county's split-rate prior, similarity-weighted over the places with split counts
     // (validation/split_rate_evidence.json): log home value / U.S. median and log density of the tract holding the
-    // county's median home. A county without a value or tracts takes the exposure-weighted mean of all places (weights 0;
-    // 1.11 per 1,000, above almost every PA and NH county's prior; no county uses it today).
+    // county's median home (E-103: per-place shrunk rates, similarity weights only, log scale, Cauchy kernel). A county
+    // without a value or tracts takes the unweighted log-mean of all places (weights 0; no PA or NH county uses it today).
     const ev = JSON.parse(readFileSync(SPLIT_EVIDENCE, "utf8")) as { settings: SplitSimilaritySettings; places: SplitEvidencePlace[] };
     const usMedian = get(lp, "lsc_us_median_value")[0]!;
     const splitPrior = new Map<string, { mu: Float64Array; sigma: Float64Array }>();
-    const splitPriorMean = new Map<string, number>();
+    const splitPriorMean = new Map<string, { mean: number; median: number; maxShare: number; maxPlace: string; houstonBeyondShare: number }>();
     for (const c of contexts) {
       const dens = medianHomeDensity((tractsByCounty.get(c.geoid) ?? []).map((t) => ({ housingUnits: t.housing_units ?? 0, landSqmi: t.land_sqmi })));
       const ok = c.medianValue > 0 && dens !== undefined && dens > 0;
@@ -1238,7 +1238,8 @@ async function main(): Promise<void> {
       const settings = ok ? base : { ...base, weights: { log_value_ratio: 0, log_density: 0 } };
       const pr = similarityPrior(ev.places, { log_value_ratio: ok ? Math.log(c.medianValue / usMedian) : 0, log_density: ok ? Math.log(dens!) : 0 }, settings);
       splitPrior.set(c.geoid, { mu: new Float64Array(draws).fill(pr.mu), sigma: new Float64Array(draws).fill(pr.sigma) });
-      splitPriorMean.set(c.geoid, pr.meanPer1000);
+      const top = [...pr.shares].sort((a, b) => b[1] - a[1])[0]!;
+      splitPriorMean.set(c.geoid, { mean: pr.meanPer1000, median: pr.medianPer1000, maxShare: top[1], maxPlace: top[0], houstonBeyondShare: pr.shares.get("Houston beyond the Inner Loop (T5)") ?? 0 });
     }
     const run = (v: LotSizeCapVariant, t = LOT_SIZE_CAP_VARIANTS[v]) => runLotSizeCap({ counties: contexts, baselineCountyYear: baseline.countyYearDraws!, variant: v, terms: t, years, draws, params: lp, treasury10y: treasuryForProjects,
       placeShare, splitPrior, rateShift: shift0 / 100, costFactor: costFactorMid, premiumShift });
@@ -2197,7 +2198,8 @@ async function main(): Promise<void> {
       channels: { lot_splits_five_year: roundRange(lotCap.split.state.total), new_subdivisions_five_year: roundRange(lotCap.subdivision.state.total),
         lot_splits_gross_homes_net_of_substitution_five_year: roundRange(range(Float64Array.from({ length: draws }, (_, d) => lotCap.splitGrossNetOfSubstitutionCountyTotalDraws.reduce((t, c) => t + c[d]!, 0)))) },
       eligible_lots_for_splits: roundRange(lotCap.eligibleLotsTotal),
-      by_county_factors: contexts.map((c, i) => ({ geoid: c.geoid, name: c.name, density_class: c.densityClass, m2_split_factor: roundTo2(lotCap.m2Factor[i]!), split_prior_mean_per_1000_lot_years: Number(lotCap.splitPriorMean.get(c.geoid)!.toFixed(4)), subdivision_uplift: roundTo3(lotCap.subdivisionUplift[i]!),
+      by_county_factors: contexts.map((c, i) => ({ geoid: c.geoid, name: c.name, density_class: c.densityClass, m2_split_factor: roundTo2(lotCap.m2Factor[i]!), split_prior_mean_per_1000_lot_years: Number(lotCap.splitPriorMean.get(c.geoid)!.mean.toFixed(4)), split_prior_median_per_1000_lot_years: Number(lotCap.splitPriorMean.get(c.geoid)!.median.toFixed(4)),
+        split_prior_max_place_share: Number(lotCap.splitPriorMean.get(c.geoid)!.maxShare.toFixed(4)), split_prior_max_place: lotCap.splitPriorMean.get(c.geoid)!.maxPlace, split_prior_houston_beyond_share: Number(lotCap.splitPriorMean.get(c.geoid)!.houstonBeyondShare.toFixed(4)), subdivision_uplift: roundTo3(lotCap.subdivisionUplift[i]!),
         lot_splits_gross_homes_net_of_substitution_five_year: roundRange(range(lotCap.splitGrossNetOfSubstitutionCountyTotalDraws[i]!)), new_subdivisions_five_year: roundRange(lotCap.subdivision.counties[i]!.total) })),
       ...(lotCap.covered.length ? { covered_places: lotCap.covered } : {}),
       other_variants: lotCap.others, plausibility_checks_by_draw: lotCap.checks,
