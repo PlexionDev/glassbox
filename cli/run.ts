@@ -1109,13 +1109,13 @@ async function main(): Promise<void> {
     const ap: Draws = applyPins(new Map([...params, ...drawParameters([aclFile!], aclFile!.parameters.map((q) => q.id), draws, seed)]));
     const terms = APPROVAL_CLOCK_VARIANTS[variant];
     const every = (f: (d: number) => boolean) => Array.from({ length: draws }, (_, d) => d).every(f);
-    const run = (t: typeof terms, p: Draws = ap) => {
-      if (t.coverage !== "adu") return { ...runApprovalClock({ counties: contexts, baselineCountyYear: baseline.countyYearDraws!, variant, terms: t, years, draws, params: p, treasury10y: treasuryForProjects }), target: "new 1-unit homes" };
+    const run = (t: typeof terms, p: Draws = ap, name: ApprovalClockVariant = variant) => {
+      if (t.coverage !== "adu") return { ...runApprovalClock({ counties: contexts, baselineCountyYear: baseline.countyYearDraws!, variant: name, terms: t, years, draws, params: p, treasury10y: treasuryForProjects }), target: "new 1-unit homes" };
       const effect = clockEffect(t, p, treasuryForProjects, draws);
       const sc = scenarios(p, draws, baseline.countyYearDraws!);
       const without = sc.adu(), withClock = sc.adu({ countyApproval: { costFactor: effect.aduCostRatio.map((x) => 1 / x), premiumCut: effect.premiumCut } });
       const cy = withClock.countyYearDraws!.map((yd, i) => yd.map((x, h) => Float64Array.from(x, (u, d) => u - without.countyYearDraws![i]![h]![d]!)));
-      const r = summarize(`approval_clock_${variant}`, years, contexts, cy, draws, [`${t.label}; register ${t.register.join(", ")}`]);
+      const r = summarize(`approval_clock_${name}`, years, contexts, cy, draws, [`${t.label}; register ${t.register.join(", ")}`]);
       return { ...r, effect, target: "ADU benchmark (detached ADUs, county pro formas)", aduWithout: without.state.total, aduWith: withClock.state.total };
     };
     const r = run(terms);
@@ -1134,7 +1134,7 @@ async function main(): Promise<void> {
         && e.costRatio[d]! >= 1 && e.aduCostRatio[d]! >= 1 && e.returnRatio[d]! >= 1),
     };
     const others = (Object.keys(APPROVAL_CLOCK_VARIANTS) as ApprovalClockVariant[]).filter((x) => x !== variant)
-      .map((x) => ({ variant: x, five_year_total: roundRange(run(APPROVAL_CLOCK_VARIANTS[x]).state.total) }));
+      .map((x) => ({ variant: x, five_year_total: roundRange(run(APPROVAL_CLOCK_VARIANTS[x], ap, x).state.total) }));
     return { ...r, variant, checks, others };
   };
   const main = scenarios(params, draws, baseline.countyYearDraws!);
@@ -1626,10 +1626,10 @@ async function main(): Promise<void> {
       other_variants: clock.others, plausibility_checks_by_draw: clock.checks,
       checks_note: "consistency checks: true by construction of the formulas (regression guards), not evidence of plausibility",
       what_if: APPROVAL_CLOCK_VARIANTS[clock.variant].proposal
-        ? "a PROPOSAL: Pennsylvania SB 1346 is a pending bill, not law; its 14-day clause covers ADU permit applications only"
+        ? `a PROPOSAL: Pennsylvania SB 1346 is a pending bill, not law; its 14-day clause covers ADU permit applications only${stateFips !== "42" ? "; applied to this state as a what-if" : ""}`
         : "a what-if run: the variant's terms are applied to this state; Wyoming, Arizona, Kansas and Georgia law is not this state's law",
       method: "E-080 (off by default; levers/permit_shot_clocks.yaml, levers/third_party_review.yaml): M4 only. Permit durations log-normal (mean ac_permit_months_now or ac_site_permit_months_now, log spread ac_permit_months_log_sd); the clock (statutory days, plus a third party's review time for AZ) can only shorten the tail: months saved = time cut (by remedy) × E[(T − clock)+]; carry = interest (10-year Treasury + construction spread) on land and predevelopment spending (land_share_of_cost, vg_predevelopment_share_of_direct; ADUs: predevelopment only) for those months; required return cut = risk_premium_small_builder × ac_permit_risk_share × certainty (by remedy) × E[(T − clock)+] ÷ mean. New 1-unit homes (WY, AZ, KS, GA): share_penciling_now shifted by cost ratio × required-return ratio (σ), uplift on baseline 1-unit permits × coverage, ramped over fee_response_ramp_years, × demand absorption. ADUs (SB 1346 proposal): the ADU benchmark's county pro formas with costs and premium changed (California calibration rows unchanged); increment = with clock − without.",
-      limits: "Not modeled: entitlement (zoning, subdivision) time, which none of the encoded clocks covers (vg_approval_months_sf stays the value-gap lens); KS SB 418's 30/60/90-day deemed approval for by-right applications (its scope is not encoded); GA SB 447's 2-business-day private-provider inspection rule and its permit-status website; WY's 10% fee cut for later requirements; denials or added conditions used to beat a clock; applicant fees for third-party review; missing middle, TOD and other ADU types (no clock applied); 2-unit homes (WY covers them). The permit-risk share of the premium, the time cuts and the certainty factors are judgment." } } : {}),
+      limits: "Not modeled: entitlement (zoning, subdivision) time, which none of the encoded clocks covers (vg_approval_months_sf stays the value-gap lens); KS SB 418's 30/60/90-day deemed approval for by-right applications (its scope is not encoded); GA SB 447's 2-business-day private-provider inspection rule and its permit-status website; WY's 10% fee cut for later requirements; denials or added conditions used to beat a clock; applicant fees for third-party review; missing middle, TOD and other ADU types (no clock applied); 2-unit homes (WY covers them); for SB 1346, the clock's effect on ADUs the current law already allows (the current-law share is recomputed with the clock, so that part is left out: bias under, and why a state whose own ADU law already covers most lots shows about 0). The permit-risk share of the premium, the time cuts and the certainty factors are judgment." } } : {}),
     ...(MARKET_PARKING ? { middle_parking: "market: parking minimums removed for missing-middle buildings; builders provide required × (1 − parking_share_dropped) spaces" } : {}),
     outcome: "housing units authorized by building permits (Census BPS); scenarios are relative to current law",
     history_years: [input.years[0], lastYear],

@@ -94,13 +94,16 @@ limits:
   - Entitlement (zoning, subdivision) time is not shortened; none of the encoded clocks covers it, and vg_approval_months_sf stays the value-gap lens.
   - Cannot say whether municipalities meet deadlines, deny more applications or demand more resubmissions to avoid deemed approval (in the time cut, judgment).
   - "Not modeled: WY's 2-unit homes and its fee cut, GA's 2-business-day inspection rule and permit-status website, HB 2185's 60-day middle-housing clock, missing middle and TOD pro formas, ADU types other than detached."
+  - The permit-duration spread (log sd 0.75-2.0, centre 1.25) sits below what the source's two summary pairs imply (about 2.0-2.2), so months beyond a clock are likely understated (bias under; not changed after registration).
+  - "SB 1346 run: the current-law share of the ADU benchmark is recomputed with the clock, so the clock's effect on ADUs the current law already allows is left out (bias under); this is why New Hampshire, whose own ADU law covers most lots, shows about 0."
   - One national range for today's permit times; no county measure. The SB 1346 effect is measured against that range, while the ADU benchmark's California calibration absorbs California's own review times.
 bias:
   direction: under
   case: for new-home variants in Pennsylvania and New Hampshire what-if runs
   reason: >-
     Zoning and subdivision delays, the bigger part of approval time, are untouched, and the cross-city link between
-    permitting time and rents (D'Amico et al.) is far steeper than a carrying cost; partly offset by the certainty
+    permitting time and rents (D'Amico et al., Figure 2: about 39% higher rent per year of permitting) is far steeper
+    than a carrying cost; the duration spread used is below what the source implies; partly offset by the certainty
     judgment, which could be too high where clocks are gamed.
 not_modeled_reason: >-
   Off by default (E-080). A what-if scenario: the variants' terms are applied to the run's state; the PA SB 1346 clause
@@ -110,10 +113,11 @@ cross_check:
   data: >-
     No before/after permit timelines or permit counts exist yet for any encoded clock. Consistency check against the
     cross-city slope in D'Amico, Soltas & Wang (2026; about 3.8 fewer homes per 10,000 residents a year per year of
-    permitting, about 0.32 per month, not robust to all controls): Pennsylvania wy_hb2 at maturity adds about 197
-    homes a year for 1.57 months saved, about 0.10 per 10,000 residents per month (0.3x the slope); New Hampshire
-    about 0.18 (0.6x). Inside the pre-registered 0.25x-4x band; below the slope, as expected for a lever that leaves
-    zoning and subdivision time alone. A cross-sectional association, not an implementation outcome.
+    permitting, about 0.32 per month, Figure 2, not robust to all controls): Pennsylvania wy_hb2 at maturity adds about
+    197 homes a year (p50) for 1.57 months saved (p50), and with 13.0 million residents (2020 Census) that is about 0.10
+    per 10,000 residents per month (0.30x the slope, near the band's lower edge); New Hampshire 39 homes a year, 1.38
+    million residents, about 0.18 (0.57x). Inside the pre-registered 0.25x-4x band; below the slope, as expected for a
+    lever that leaves zoning and subdivision time alone. A ratio of medians, crude. A cross-sectional association, not an implementation outcome.
   retrocast: null
 records: [D-103, D-105, D-116, E-080]
 last_reviewed: "2026-10-17"

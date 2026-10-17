@@ -32,7 +32,7 @@ Status, sponsors and printer's numbers are as of 2026-10-16 from each bill's pag
 - **flag** — the clause is applied by a scenario input of `cli/run.ts` (D-093): `--exclude-places <place>:<county>,…` (municipalities a bill does not reach: a place that is a whole county drops it; a place inside a county scales that county's increment by the share of its homes outside the place, ACS B25024), `--middle-parking market` (no parking minimums for missing-middle buildings: builders provide the parking scenario's spaces built anyway) or `--approval-clock pa_sb1346` (SB 1346's 14-day ADU deemed approval, P1 lever 3, E-080: a pending bill run as a proposal; its ADUs are reported as a separate increment, `approval_clock_scenario`).
 - **not_modeled** — no existing parameter expresses the clause; the reason says whether the run over- or understates the bill.
 
-Parameters are never invented, and the reader never changes model code or `assumptions/`. With neither flag set, every model result is identical to a run without them (golden tests, D-093).
+Parameters are never invented, and the reader never changes model code or `assumptions/`. With none of these flags set, every model result is identical to a run without them (golden tests, D-093).
 
 ## Running a bill
 

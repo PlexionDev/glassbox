@@ -312,7 +312,9 @@ export function runAduBenchmark(args: {
    *  the gross is also summed per year and draw with these weights. Omitted = not computed (production). */
   countyWeights?: ReadonlyMap<string, number>;
   /** P1 lever 3 (E-080, D-116; approvalClock.ts): a permit clock on the county rows only (California's calibration rows
-   *  keep their own conditions), per draw: hard costs × costFactor (≤ 1) and the risk premium − premiumCut. Omitted = none. */
+   *  keep their own conditions), per draw: the survey all-in cost per sq ft × costFactor (≤ 1; not the parking cost) and the
+   *  risk premium − premiumCut. Omitted = none. The current-law share (lawShare) is computed with the clock too, so the
+   *  clock's effect on ADUs the current law already allows is left out of the increment (disclosed, E-080). */
   countyApproval?: { costFactor: Float64Array; premiumCut: Float64Array };
 }): ScenarioResult & { currentLawAlone?: Range; uptakeLevels: Record<string, Range>; grossStateYearDraws: Float64Array[]; grossBeforeAbsorptionStateYearDraws: Float64Array[]; grossWeightedYearDraws?: Float64Array[] } {
   const { counties, reference, treasury10y, years, draws: D, params, currentLaw: law, localLaw: local } = args;

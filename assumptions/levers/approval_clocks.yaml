@@ -37,11 +37,14 @@ parameters:
     units: log months
     source: Judgment informed by D'Amico, Soltas & Wang (2026)
     citation: >-
-      Single-family approval within two months fell from 88% (2000) to 70% (2025) while the mean rose to 4.9 months
-      (2023): a log-normal with mean 4.9 and 70% under two months needs a log spread near 2; the 2000 pair does not fit a
-      log-normal (a spread near 0.5-1 comes closest).
+      Single-family approval within two months fell from 88% (2000) to 70% (2025) while the mean rose from 1.6 to 4.9
+      months (2000, 2023): a log-normal with mean 4.9 and 70% under two months needs a log spread near 2.0; mean 1.6 with
+      88% under two months needs about 2.2. Both sit at or above this range's top (corrected in review, E-080).
     rationale: >-
       Clocks bind only on the slow tail, so the tail matters more than the mean: E[(T - clock)+] grows with the spread.
+      The pre-registered range (centre 1.25) sits below what the paper's two summary pairs imply (about 2.0-2.2), so the
+      months beyond a clock, and the effect, are likely understated (central WY case: 1.52 months beyond the clock at
+      1.25 vs 1.91 at 2.0). Not changed after registration; a new experiment would be needed.
     evidence: judgment
     last_reviewed: 2026-10-17
 
@@ -80,8 +83,9 @@ parameters:
     source: Judgment
     citation: judgment
     rationale: >-
-      Below 1: the clock runs from a complete application (completeness reviews and resubmissions sit outside it), it
-      pauses for information requests, and a city can deny to stop it.
+      Below 1: the clock pauses for information requests and resubmissions, and a city can deny to stop it. (The WY
+      variant also adds its 10-business-day completeness window to the clock itself; counting both is deliberate and
+      conservative.)
     evidence: judgment
     last_reviewed: 2026-10-17
 
