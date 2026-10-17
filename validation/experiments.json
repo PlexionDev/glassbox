@@ -2356,7 +2356,7 @@
     "checks": "sign_non_positive and within_literature_range true for every estimated scenario; every state |P10| < 0.1%",
     "fmr_ratio": "ACS/FMR 2BR 0.59-0.97 (PA), 0.65-0.76 (NH); 1 PA county flagged below 0.6"
    },
-   "note": "PASS on rules (1)-(5) as registered. Grades limited throughout. After registration, one presentation-only edit: the monthly rent change is rounded to cents instead of whole dollars (whole dollars showed 0 for every P50); no estimate changed. The report goldens were created after that edit with --accept E-081. Rules Gate result recorded at commit.",
+   "note": "PASS on rules (1)-(5) as registered. Grades limited throughout. After registration, one presentation-only edit: the monthly rent change is rounded to cents instead of whole dollars (whole dollars showed 0 for every P50); no estimate changed. The report goldens were created after that edit with --accept E-081. Rules Gate result recorded at commit. Review fixes (code-reviewer, approve with fixes): disclosures only, no estimate changed. The rent mode is -0.10 but the draw median is about -0.16; likely bias for rents is too small a magnitude; rent and value elasticities are drawn independently; ACS-FMR vintages differ; the stock includes seasonal homes; county negative-added-homes draws are now counted; the FMR fiscal year is derived from the layer edit date. Report goldens re-accepted under E-081 for the changed method text; run goldens still match with no --accept.",
    "closed": "2026-10-17"
   }
  ]

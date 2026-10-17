@@ -1118,7 +1118,8 @@ async function main(): Promise<void> {
   sliderParams.set("adu_ramp_years", new Float64Array(draws).fill(get(params, "adu_ramp_years")[0]! + 0.5));
   timed("slider: ADU after moving one assumption", () => scenarios(sliderParams, draws, baseline.countyYearDraws!).adu());
   const feesLocal = stateFips === "42" ? main.feesLocal() : undefined;
-  // W6 rent-and-price block (E-081, D-117): reads the scenario results above and feeds nothing back. Its elasticity
+  // W6 rent-and-price block (E-081, D-117): reads the scenario results above and feeds nothing back. A bad parameter
+  // file or a scenario without county draws stops the run on purpose (fail loudly, never report a silent gap). Its elasticity
   // draws use their own seeded streams (drawParameters: seed XOR hash of each id), so no other draw changes.
   const rentPriceOut = asOf ? { status: "not run as of a past date (reporting block; rents, values and elasticities are today's)" } : await (async () => {
     const rpFile = parseYaml(readFileSync(RP_PARAMS, "utf8")) as AssumptionFile & { scenario_evidence: Record<string, ScenarioEvidence> };
@@ -1155,7 +1156,7 @@ async function main(): Promise<void> {
     return {
       label: RENT_PRICE_LABEL,
       experiment: "E-081", decision: "D-117", parameters_file: RP_PARAMS, parameters_version: rpFile.version,
-      method: "Per scenario and draw: change (%) = elasticity × 100 × five-year added homes (the scenario's increment over the baseline, net of substitution) ÷ existing homes (ACS 5-year total housing units); dollars apply that change to the ACS median gross rent (per month) and median value. County and state only: effects are diffuse, because chains of moves spread them beyond where homes are built, so no district or neighbourhood figure is given. Added homes are permits counted as if built and occupied: a long-run level change, not a path within 2027–2031. Elasticities are drawn independently of added homes, from literature ranges (K12, docs/EVIDENCE-BASE.md).",
+      method: "Per scenario and draw: change (%) = elasticity × 100 × five-year added homes (the scenario's increment over the baseline, net of substitution) ÷ existing homes (ACS 5-year total housing units); dollars apply that change to the ACS median gross rent (per month) and median value. County and state only: effects are diffuse, because chains of moves spread them beyond where homes are built, so no district or neighbourhood figure is given. Added homes are permits counted as if built and occupied: a long-run level change, not a path within 2027–2031. Elasticities are drawn independently of added homes and of each other (rent and value), from literature ranges (K12, docs/EVIDENCE-BASE.md); read the rent and value ranges separately, not draw by draw. The rent range's mode is −0.10 but its draws centre on about −0.16 (median). Existing homes include seasonal and vacant homes and are not grown to 2027–2031.",
       not_a_measured_effect: "Glassbox measures homes permitted, not rents or prices. These figures apply published elasticities to the model's added homes; no rent or price outcome was observed or fitted.",
       elasticities: { rent_per_1pct_stock: rpDist(rpIds[0]!), value_per_1pct_stock: rpDist(rpIds[1]!) },
       counter_evidence: "Molloy, Nathanson and Paciorek (2020) find supply constraints move prices much more than rents; Louie, Mondragon and Wieland (2025) find price growth after income growth does not differ with supply elasticity. Both are why each range reaches 0.",
@@ -1165,7 +1166,7 @@ async function main(): Promise<void> {
         note: "Context only; neither series enters an estimate.",
         rent_cross_check: fmr ? {
           source: `HUD Fair Market Rents, ${fmr.fiscal_year}, two-bedroom, FMR area at each county's internal point (${FMR_CROSSCHECK}, accessed ${fmr.accessed})`,
-          reading: "FMRs are the 40th percentile of gross rents paid by recent movers; ACS median gross rent covers all renters and unit sizes, so a ratio below 1 is expected. A ratio outside 0.6–1.4 is flagged.",
+          reading: "FMRs are the 40th percentile of gross rents paid by recent movers; ACS median gross rent covers all renters and unit sizes, so a ratio below 1 is expected; the ACS rents are also 2020–2024 dollars against FY2026 FMRs, so rent growth since then lowers the ratio too. The 0.6–1.4 flag band is a Glassbox rule.",
           counties: contexts.map((c) => {
             const f = fmr.counties[c.geoid]; const rent = acs.get(c.geoid)?.median_gross_rent_usd ?? null;
             const ratio = f?.fmr_2br_usd && rent ? Number((rent / f.fmr_2br_usd).toFixed(2)) : null;

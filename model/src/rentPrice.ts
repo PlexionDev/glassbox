@@ -89,8 +89,10 @@ interface AreaEffect {
 export interface RentPriceChecks {
   /** Every draw with added homes ≥ 0 gives a rent and value change ≤ 0. */
   sign_non_positive: boolean;
-  /** Every draw's implied elasticity (effect ÷ share) lies inside the literature range. */
+  /** Every draw's implied elasticity (effect ÷ share) lies inside the literature range: a regression guard on the
+   *  sampler (true by construction when the ranges are respected), not evidence of plausibility. */
   within_literature_range: boolean;
+  /** Draws with negative added homes, state and counties together (their sign is not checked). */
   draws_with_negative_added_homes: number;
 }
 
@@ -107,6 +109,7 @@ function areaEffect(added: Float64Array, area: RentPriceArea, rent: Float64Array
     vp[d] = price[d]! * s;
     ru[d] = (rp[d]! / 100) * area.medianGrossRent;
     vu[d] = (vp[d]! / 100) * area.medianValue;
+    if (added[d]! < 0) checks.draws_with_negative_added_homes++;
     if (added[d]! >= 0) {
       if (rp[d]! > 0 || vp[d]! > 0) checks.sign_non_positive = false;
     }
@@ -147,11 +150,10 @@ export function runRentPrice(args: {
     if (!ev || ev.status !== "estimated" || rentThin || priceThin) {
       const reason = !ev ? "No evidence mapping is recorded for this scenario (assumptions/reporting/rent_price.yaml), so no effect is reported."
         : ev.status !== "estimated" ? (ev.reason ?? "Evidence too thin.")
-        : `The ${rentThin ? "rent" : "price"} elasticity range leaves the sign in doubt (rp_zero_span_limit).`;
+        : `The ${[rentThin ? "rent" : "", priceThin ? "value" : ""].filter(Boolean).join(" and ")} elasticity range leaves the sign in doubt (rp_zero_span_limit).`;
       return { scenario: s.scenario, status: "not estimated" as const, reason };
     }
     const checks: RentPriceChecks = { sign_non_positive: true, within_literature_range: true, draws_with_negative_added_homes: 0 };
-    for (const x of s.stateTotalDraws) if (x < 0) checks.draws_with_negative_added_homes++;
     const state = areaEffect(s.stateTotalDraws, args.state, rent.draws, price.draws, rentB, priceB, checks);
     const counties = s.counties.map((c, i) => {
       const area = args.counties.get(c.geoid);

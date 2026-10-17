@@ -20,10 +20,12 @@ parameters:
       constraints have large price but modest-to-negligible rent effects.
     citation: docs/EVIDENCE-BASE.md K12; validation/evidence/k12_w6_rent_price.json (li2022_nyc_rent, anenberg_kung2018_feds, anagol2021_price_per_stock, peng2023_costofliving_per_stock)
     rationale: >-
-      Mode at the two direct US rent estimates (-0.10, which agree); minimum at the largest city-wide ratio (Peng,
+      Mode at the two direct US rent estimates (-0.10, which agree; the draws' median is about -0.16); minimum at the largest city-wide ratio (Peng,
       -0.43); maximum at 0, the upper end of Anenberg and Kung's reported range, which also carries the Molloy et al.
       counter-evidence. The range never goes above 0 (added homes never raise rents in this block). Not used: the
-      inverse of the household demand elasticity (Albouy, Ehrlich and Liu 2016, -0.70, i.e. -1.43% per 1%), which
+      Likely bias toward too small a magnitude: Peng's -0.43 is a cost-of-living ratio, and K12 notes the rent
+      effect would be larger; the local designs (Li; Anenberg and Kung) compare with nearby places, so they leave out
+      any city-wide effect. Not used: the inverse of the household demand elasticity (Albouy, Ehrlich and Liu 2016, -0.70, i.e. -1.43% per 1%), which
       ignores migration and overstates a county's response.
     evidence: derived
     last_reviewed: 2026-10-17

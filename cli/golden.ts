@@ -33,7 +33,8 @@ const OUT = `outputs/golden/${mode}`;
 const DATA_DIR = mode === "fixtures" ? "outputs/golden/fixture-data" : "data";
 const DIR = `validation/golden/${mode}`;
 const DROP = new Set(["run_id", "reproduce"]);
-/** Top-level report-only blocks: hashed separately (report_<fips>.json), never part of the run hash. */
+/** Top-level report-only blocks: hashed separately (report_<fips>.json), never part of the run hash. Only add a key
+ *  that is NEW to the run output: listing an existing key would silently drop it from the run hash. */
 const REPORT_ONLY = ["rent_price_effects"];
 
 /** Canonical form: keys sorted, numbers to 6 significant digits, volatile keys dropped. */

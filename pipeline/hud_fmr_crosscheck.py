@@ -53,6 +53,15 @@ def county_points(states: set[str]) -> list[dict]:
     return out
 
 
+def fiscal_year(edited_ms: int | None) -> str:
+    """FMRs for fiscal year Y+1 are published by HUD in August-September of year Y; the layer has no year field."""
+    if not edited_ms:
+        raise SystemExit("layer has no data edit date: fiscal year unknown")
+    d = dt.datetime.fromtimestamp(edited_ms / 1000, dt.timezone.utc).date()
+    fy = d.year + 1 if d.month >= 8 else d.year
+    return f"FY{fy} (inferred: the layer has no year field; data last edited {d.isoformat()})"
+
+
 def get_json(url: str) -> tuple[dict, bytes]:
     req = urllib.request.Request(url, headers={"User-Agent": user_agent()})
     with urllib.request.urlopen(req, timeout=60) as resp:
@@ -78,7 +87,8 @@ def main() -> None:
             feats = data.get("features", [])
             if len(feats) == 1 and "error" not in data:
                 break
-            time.sleep(5 * (attempt + 1))
+            if attempt < 3:
+                time.sleep(5 * (attempt + 1))
         digest.update(body)
         if len(feats) != 1:
             counties[c["geoid"]] = {"name": c["name"], "fmr_area_code": None, "fmr_area_name": None, "fmr_2br_usd": None,
@@ -94,7 +104,7 @@ def main() -> None:
         "license": "U.S. federal government work (public domain); HUD's item carries a no-warranty disclaimer only",
         "accessed": dt.date.today().isoformat(),
         "data_last_edited": dt.datetime.fromtimestamp(edited / 1000, dt.timezone.utc).date().isoformat() if edited else None,
-        "fiscal_year": "FY2026 (inferred: the layer has no year field; data last edited 2025-09-30)",
+        "fiscal_year": fiscal_year(edited),
         "method": "FMR area containing each county's Census 2024 Gazetteer internal point; two-bedroom FMR. New England "
                   "FMR areas follow towns, so a New Hampshire county can span several areas; only the one at the point is recorded.",
         "use": "Cross-check of the ACS median gross rent base in the W6 rent-and-price block only (E-081, D-117); never enters an estimate.",
