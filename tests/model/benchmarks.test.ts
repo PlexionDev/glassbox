@@ -130,7 +130,7 @@ test("fee: no baseline homes ⇒ no increment", () => {
 
 const portland = { name: "Ref", medianGrossRent: 1500, medianValue: 400000, costScaler: 1 };
 const middle = (counties: CountyContext[], p = params) =>
-  runMissingMiddleBenchmark({ counties, reference: portland, treasury10y: 0.043, years, draws: D, params: p, minUnits: 2, maxUnits: 6 });
+  runMissingMiddleBenchmark({ counties, reference: portland, treasury10y: 0.043, years, draws: D, params: p, minUnits: 2, maxUnits: 6, feesPerHome: counties.map(() => p.get("fees_per_unit_pa_now")!) });
 
 test("missing middle: a county like the reference without the parking requirement builds at the reference rate", () => {
   const noParking = pinned(params, "parking_spaces_required_per_unit", 0);
@@ -138,7 +138,7 @@ test("missing middle: a county like the reference without the parking requiremen
   const r = middle([county({ medianGrossRent: 1500, medianValue: 400000 })], sameFees);
   // Anchor P × uptake = Portland's homes per lot; net homes = (u−1)/u of gross.
   const one = new Map([...sameFees].map(([k, v]) => [k, v.slice(0, 1)]));
-  const single = runMissingMiddleBenchmark({ counties: [county({ medianGrossRent: 1500, medianValue: 400000 })], reference: portland, treasury10y: 0.043, years, draws: 1, params: one, minUnits: 2, maxUnits: 6 });
+  const single = runMissingMiddleBenchmark({ counties: [county({ medianGrossRent: 1500, medianValue: 400000 })], reference: portland, treasury10y: 0.043, years, draws: 1, params: one, minUnits: 2, maxUnits: 6, feesPerHome: [one.get("fees_per_unit_pa_now")!] });
   const u = Math.round(one.get("mm_units_per_project")![0]!);
   const expected = adoptionIncrement({
     eligibleLots: 100000, pPencil: one.get("mm_share_penciling_portland")![0]!,
@@ -160,7 +160,7 @@ test("missing middle invariants: parking requirements and land prices never add 
 test("parking invariants: more spaces dropped or costlier spaces never add less; no multi-home share ⇒ none", () => {
   const baseline = [years.map(() => Float64Array.from({ length: D }, () => 1000))];
   const run = (p: typeof params, over: Partial<CountyContext> = {}) =>
-    runParkingBenchmark({ counties: [county(over)], baselineCountyYear: baseline, years, draws: D, params: p });
+    runParkingBenchmark({ counties: [county(over)], baselineCountyYear: baseline, years, draws: D, params: p, feesPerHome: [p.get("fees_per_unit_pa_now")!] });
   const r = run(params);
   assert.ok(r.state.total.p10 >= 0);
   assert.equal(run(params, { shareMultiUnit: 0 }).state.total.p90, 0);
@@ -362,7 +362,7 @@ test("ADU type shares (E-054): all four or none as of a past date; normalised to
 test("Missing middle gross units (Minneapolis case, D-072): increment × u ÷ ((u − 1)(1 − substitution)), per county and draw", () => {
   const one = new Map([...params].map(([k, v]) => [k, v.slice(0, 1)]));
   const c = county({ medianGrossRent: 2200, medianValue: 400000, densityClass: "urban" });
-  const r = runMissingMiddleBenchmark({ counties: [c], reference: { name: "Ref", medianGrossRent: 2000, medianValue: 400000 }, treasury10y: 0.043, years, draws: 1, params: one, minUnits: 2, maxUnits: 3 });
+  const r = runMissingMiddleBenchmark({ counties: [c], reference: { name: "Ref", medianGrossRent: 2000, medianValue: 400000 }, treasury10y: 0.043, years, draws: 1, params: one, minUnits: 2, maxUnits: 3, feesPerHome: [one.get("fees_per_unit_pa_now")!] });
   const u = Math.min(3, Math.max(2, Math.round(one.get("mm_units_per_project")![0]!)));
   const s = one.get("mm_substitution_share")![0]!;
   const net = r.countyTotalDraws![0]![0]!;

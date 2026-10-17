@@ -2,7 +2,8 @@
 
 eligible_lots / lot_room: counties in the parcel truth set (validation/eligible_lots_truth.json).
 sibling_zoning: counties and towns with their own zoning layer (validation/zoning_siblings.json).
-fees: municipalities in the documented fee sample (validation/pa_fee_sample.json).
+fees: municipalities in the documented fee sample (validation/pa_fee_sample.json) and the published fee survey
+    rows admitted to the pooled fee prior (validation/fee_survey_rows.json, E-101).
 adu_uptake: California counties; locked units are the D-051 hold-out (fixed before the
     σ fit), not a new draw, so the σ calibration stays honest (2024–2025 are also held out).
 demand: no observable truth for absorption yet (D-057); no units.
@@ -30,7 +31,7 @@ def all_units() -> dict[str, list[str]]:
         "eligible_lots": truth,
         "lot_room": truth,
         "sibling_zoning": [zoning_key(r) for r in _rows("zoning_siblings.json")],
-        "fees": [r["municipality"] for r in _rows("pa_fee_sample.json")],
+        "fees": [r["municipality"] for r in _rows("pa_fee_sample.json") + _rows("fee_survey_rows.json")],
         "demand": [],
     }
 

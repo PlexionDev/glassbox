@@ -14,7 +14,7 @@ function params(over: Record<string, number | number[]> = {}): Draws {
     lsc_split_rate_z: 0, lsc_us_median_value: 330000, lsc_value_band_ratio: 1.5,
     lsc_share_penciling_split: [0.02, 0.08, 0.12, 0.2], lsc_houston_homes_per_split_lot: 2.6,
     lsc_homes_per_split_lot: 2.6 /* same rounding as Houston's: M2 factor 1 */, lsc_binding_share: [0.25, 0.5, 0.6, 0.75], lsc_ramp_years: [2, 3, 4, 6],
-    lsc_substitution_share: 0.15, lsc_hard_cost_per_home: 240000, lsc_rent_to_median_ratio: 1.6, lsc_land_to_median_value: 1, lsc_fees_per_home: 8000,
+    lsc_substitution_share: 0.15, lsc_hard_cost_per_home: 240000, lsc_rent_to_median_ratio: 1.6, lsc_land_to_median_value: 1,
     lsc_share_ge_6000_rural: 0.89, lsc_share_ge_6000_suburban: 0.86, lsc_share_ge_6000_urban: 0.69, lsc_share_ge_10000_rural: 0.72, lsc_share_ge_10000_suburban: 0.65,
     lsc_share_ge_10000_urban: 0.41, lsc_share_ge_20000_rural: 0.53, lsc_share_ge_20000_suburban: 0.43, lsc_share_ge_20000_urban: 0.23,
     lsc_sewered_share_urban: 0.95, lsc_sewered_share_suburban: 0.7, lsc_sewered_share_rural: 0.2, lsc_me_growth_area_share: 0.65,
@@ -32,7 +32,7 @@ const county = (extra: Partial<CountyContext> = {}): CountyContext => ({
 const years = [2027, 2028, 2029, 2030, 2031];
 const baseline = (n: number, perYear = 1000) => Array.from({ length: n }, () => years.map(() => fill(perYear)));
 const run = (variant: LotSizeCapVariant, c: CountyContext[], p = params(), placeShare?: Map<string, number>) =>
-  runLotSizeCap({ counties: c, baselineCountyYear: baseline(c.length), variant, years, draws: D, params: p, treasury10y: 0.043, placeShare });
+  runLotSizeCap({ counties: c, feesPerHome: c.map(() => fill(8000)), baselineCountyYear: baseline(c.length), variant, years, draws: D, params: p, treasury10y: 0.043, placeShare });
 
 test("split channel closed form (KS): each county its own reference, same homes per lot as Houston ⇒ the rate passes through", () => {
   const p = params();
@@ -81,7 +81,7 @@ test("M2: more homes per split lot than Houston's raises the split factor and th
 
 test("new subdivisions: a smaller cap never lowers homes; a cap at or above today's new lot adds none", () => {
   const t = LOT_SIZE_CAP_VARIANTS.ks_sb418;
-  const at = (cap: number) => runLotSizeCap({ counties: [county()], baselineCountyYear: baseline(1), variant: "ks_sb418", terms: { ...t, split: [], subdivision: [{ capSqft: cap, coverage: "sewered" }] },
+  const at = (cap: number) => runLotSizeCap({ counties: [county()], feesPerHome: [fill(8000)], baselineCountyYear: baseline(1), variant: "ks_sb418", terms: { ...t, split: [], subdivision: [{ capSqft: cap, coverage: "sewered" }] },
     years, draws: D, params: params(), treasury10y: 0.043 }).subdivision.stateTotalDraws;
   const caps = [1500, 3000, 5000, 9000, 20000];
   for (let i = 1; i < caps.length; i++) for (let d = 0; d < D; d++) assert.ok(at(caps[i - 1]!)[d]! >= at(caps[i]!)[d]! - 1e-12);
@@ -90,7 +90,7 @@ test("new subdivisions: a smaller cap never lowers homes; a cap at or above toda
 
 test("the Kansas size condition only lowers the subdivision channel", () => {
   const t = LOT_SIZE_CAP_VARIANTS.ks_sb418;
-  const r = (small: boolean) => runLotSizeCap({ counties: [county()], baselineCountyYear: baseline(1), variant: "ks_sb418", terms: { ...t, smallHomesOnly: small }, years, draws: D, params: params(), treasury10y: 0.043 });
+  const r = (small: boolean) => runLotSizeCap({ counties: [county()], feesPerHome: [fill(8000)], baselineCountyYear: baseline(1), variant: "ks_sb418", terms: { ...t, smallHomesOnly: small }, years, draws: D, params: params(), treasury10y: 0.043 });
   for (let d = 0; d < D; d++) {
     assert.ok(r(true).subdivision.stateTotalDraws[d]! <= r(false).subdivision.stateTotalDraws[d]!);
     assert.equal(r(true).split.stateTotalDraws[d], r(false).split.stateTotalDraws[d]);
@@ -141,7 +141,7 @@ test("new-subdivision closed form: baseline 1-unit × share × coverage × (penc
   const p = params();
   const c = county();
   const t = LOT_SIZE_CAP_VARIANTS.ks_sb418;
-  const r = runLotSizeCap({ counties: [c], baselineCountyYear: baseline(1), variant: "ks_sb418", terms: { ...t, split: [], smallHomesOnly: false }, years, draws: D, params: p, treasury10y: 0.043 });
+  const r = runLotSizeCap({ counties: [c], feesPerHome: [fill(8000)], baselineCountyYear: baseline(1), variant: "ks_sb418", terms: { ...t, split: [], smallHomesOnly: false }, years, draws: D, params: p, treasury10y: 0.043 });
   for (let d = 0; d < D; d++) {
     const saving = 0.2 * 0.35 * Math.max(0, 1 - 3000 / p.get("lsc_new_lot_sqft_now")![d]!);
     const uplift = pencilAfterCostRatio(0.45, 1 / (1 - saving), p.get("yield_dispersion")![d]!) / 0.45 - 1;

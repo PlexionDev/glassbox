@@ -151,6 +151,11 @@ import {
   type Speed,
   RENT_PRICE_LABEL,
   type ScenarioEvidence,
+  countyFeeDraws,
+  feeCoverage,
+  hasDocumentedFees,
+  type FeeClass,
+  type FeePool,
 } from "../model/index.ts";
 
 const { values } = parseArgs({ options: {
@@ -256,6 +261,7 @@ const MM_REFERENCE_GEOID = "41051"; // Multnomah County, OR (Portland): sibling 
 const CBR_PARAMS = "assumptions/levers/commercial_by_right.yaml"; // P1 lever 1 (E-078): read only with --commercial-by-right
 const FLORIDA_FIPS = "12"; // Live Local: the commercial-land lever's anchor (E-078)
 const LSC_PARAMS = "assumptions/levers/lot_size_caps.yaml"; // P1 lever 2 (E-079): read only with --lot-size-cap
+const FEE_POOL = "assumptions/fees_pooled.json"; // E-101 (D-138): pooled fee prior by density class + local fee evidence
 const RP_PARAMS = "assumptions/reporting/rent_price.yaml"; // W6 rent-and-price block (E-081): reporting only, own draws
 const LR_PARAMS = "assumptions/reporting/long_range.yaml"; // long-range context block (E-094): reporting only, own draws
 const FMR_CROSSCHECK = "validation/w6/hud_fmr_county.json"; // HUD FMR at county internal points (cross-check only)
@@ -987,15 +993,22 @@ async function main(): Promise<void> {
   const premiumShift = pinsAll.has("risk_premium_small_builder") ? pinsAll.get("risk_premium_small_builder")! - param(scen, "risk_premium_small_builder").value : 0;
   const calibrationCreditFor = (D: number) => stressCredit && D === draws
     ? { riskPremium: get(unpinned, "risk_premium_small_builder"), constructionSpread: get(unpinned, "construction_rate_spread") } : undefined;
+  // E-101 (D-138): each county's fees per new home, one mechanism in every state: the pooled prior for its state and
+  // density class, shifted toward its towns' recorded fees by the share of its single-family homes they cover.
+  const feePool = JSON.parse(readFileSync(FEE_POOL, "utf8")) as FeePool;
+  const feeClassOf = (c: CountyContext): FeeClass => { if (!c.densityClass) throw new Error(`${c.name}: no density class for the fee prior`); return c.densityClass; };
+  const countyFees = (p: Draws): Float64Array[] => contexts.map((c) => countyFeeDraws(feePool, c.geoid, stateFips, feeClassOf(c), get(p, `fees_pool_z_${feeClassOf(c)}`)));
+  const documentedFees = hasDocumentedFees(feePool, stateFips);
   const scenarios = (p: Draws, D: number, baseCY: Float64Array[][]) => ({
     adu: (extra: { countyApproval?: { costFactor: Float64Array; premiumCut: Float64Array }; reportCovered?: boolean } = {}) => (ensureHazards(p, D, "adu"), runAduBenchmark({ counties: contexts, reference: aduRef, treasury10y: treasuryForProjects, years, draws: D, params: p, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(p), localLaw: localAduLaw(p), calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS, calibrationCredit: calibrationCreditFor(D), priorRate: usePrior ? { urban: get(p, priorIds.urban), "not urban": get(p, priorIds["not urban"]) } : undefined, calibrationShare: detachedShareFor(p), seed, ...(SCORE_WEIGHTS ? { countyWeights: SCORE_WEIGHTS } : {}), ...extra })),
-    middle: () => (ensureHazards(p, D, "middle"), runMissingMiddleBenchmark({ counties: contexts, reference: mmRef, treasury10y: treasuryForProjects, years, draws: D, params: p, minUnits: v(bench, "middle_min_units"), maxUnits: v(bench, "middle_max_units"), rateShift: shift0 / 100, costFactor: costFactorMid, premiumShift, ...(MARKET_PARKING ? { marketParking: true } : {}) })),
-    parking: () => (ensureHazards(p, D, "own"), runParkingBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p })),
+    middle: () => (ensureHazards(p, D, "middle"), runMissingMiddleBenchmark({ counties: contexts, reference: mmRef, treasury10y: treasuryForProjects, years, draws: D, params: p, minUnits: v(bench, "middle_min_units"), maxUnits: v(bench, "middle_max_units"), feesPerHome: countyFees(p), rateShift: shift0 / 100, costFactor: costFactorMid, premiumShift, ...(MARKET_PARKING ? { marketParking: true } : {}) })),
+    parking: () => (ensureHazards(p, D, "own"), runParkingBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p, feesPerHome: countyFees(p) })),
     tod: (homes = todHomes, market = true) => (ensureHazards(p, D, "midrise"), runTodBenchmark({ counties: contexts, stationAreaHomes: homes, years, draws: D, params: p, anchor: market ? todAnchor : undefined, treasury10y, rateShift: shift0 / 100, costFactor: costFactorMid, premiumShift })),
     fees: () => (ensureHazards(p, D, "own"), runFeeBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p, feeBeforePerUnit: feeBefore, cutShare: cut })),
-    // Companion (D-054): the same cut applied to documented local fees, by county type. Pennsylvania only.
+    // Companion (D-054, E-101): the same cut applied to each county's pooled-then-local fee level; run wherever the
+    // state has documented (recorded) town fees.
     feesLocal: () => (ensureHazards(p, D, "own"), runFeeBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p, cutShare: cut, scenario: "fee_companion_documented_fees",
-      feeBeforePerUnit: eligibility.map((e) => get(p, `fees_now_pa_${e.density_class}`)) })),
+      feeBeforePerUnit: countyFees(p) })),
   });
   // --- Sobol panel (E-061, D-086): precomputed by cli/sobol.ts; this run writes it and exits.
   if (values.sobol) {
@@ -1124,7 +1137,7 @@ async function main(): Promise<void> {
   // Minimum-lot-size scenario (E-071): missing middle's mechanism with the ls_* parameters, priced against a reference
   // county (it must be a county of this run); hazard costs and insurance relative to that reference.
   const runLotSize = (refGeoid: string) => {
-    const missing = [...Object.values(LOT_SIZE_ALIASES), ...LOT_SIZE_OWN_IDS, "ls_eligible_share"].filter((id) => !params.has(id));
+    const missing = [...Object.values(LOT_SIZE_ALIASES), ...LOT_SIZE_OWN_IDS, "ls_eligible_share", "ls_fees_per_home"].filter((id) => !params.has(id));
     if (missing.length) throw new Error(`--lot-size: parameters missing (set them in the refit overlay): ${missing.join(", ")}`);
     const rc = contexts.find((c) => c.geoid === refGeoid);
     const ra = acs.get(refGeoid);
@@ -1201,6 +1214,7 @@ async function main(): Promise<void> {
   const runLotSizeCapLever = (variant: LotSizeCapVariant) => {
     const lp: Draws = applyPins(new Map([...params, ...drawParameters([lscFile!], lscFile!.parameters.map((q) => q.id), draws, seed)]));
     const terms = LOT_SIZE_CAP_VARIANTS[variant];
+    const lscFees = countyFees(lp); // E-101: the same pooled-then-local fees as every scenario
     const usesPlaces = (t: typeof terms) => [...t.split, ...t.subdivision].some((x) => x.coverage === "covered_places");
     const list = TX_SB15_COVERED_PLACES[stateFips];
     if (usesPlaces(terms) && !list) throw new Error(`--lot-size-cap ${variant}: covered cities are not listed for state ${stateFips} (model/src/lotSizeCap.ts TX_SB15_COVERED_PLACES)`);
@@ -1218,7 +1232,7 @@ async function main(): Promise<void> {
       for (const p of covered) placeShare.set(p.county, Math.min(1, (placeShare.get(p.county) ?? 0) + p.share_of_county_sf_detached));
     }
     const run = (v: LotSizeCapVariant, t = LOT_SIZE_CAP_VARIANTS[v]) => runLotSizeCap({ counties: contexts, baselineCountyYear: baseline.countyYearDraws!, variant: v, terms: t, years, draws, params: lp, treasury10y: treasuryForProjects,
-      placeShare, rateShift: shift0 / 100, costFactor: costFactorMid, premiumShift });
+      placeShare, feesPerHome: lscFees, rateShift: shift0 / 100, costFactor: costFactorMid, premiumShift });
     const r = run(variant);
     // E-079 plausibility checks, draw by draw: never negative; M2 factor ≥ 1 whenever a split lot holds more homes than
     // Houston's (≤ 1 when fewer); a smaller cap never lowers the subdivision uplift (checked on the same draws with every tier's cap halved).
@@ -1356,7 +1370,7 @@ async function main(): Promise<void> {
   const sliderParams: Draws = new Map(params);
   sliderParams.set("adu_ramp_years", new Float64Array(draws).fill(get(params, "adu_ramp_years")[0]! + 0.5));
   timed("slider: ADU after moving one assumption", () => scenarios(sliderParams, draws, baseline.countyYearDraws!).adu());
-  const feesLocal = stateFips === "42" ? main.feesLocal() : undefined;
+  const feesLocal = documentedFees ? main.feesLocal() : undefined;
   // W6 rent-and-price block (E-081, D-117): reads the scenario results above and feeds nothing back. A bad parameter
   // file or a scenario without county draws stops the run on purpose (fail loudly, never report a silent gap). Its elasticity
   // draws use their own seeded streams (drawParameters: seed XOR hash of each id), so no other draw changes.
@@ -1615,6 +1629,7 @@ async function main(): Promise<void> {
     .map((r) => [r.geoid, r.premium_per_policy_2022]));
   const nationalPremium = homeowners.get("00000") ?? 1900;
   const insGrowth = get(params, "ins_premium_growth_since_2022");
+  const feesNow = countyFees(params);
   const valueGaps = contexts.map((c, i) => {
     const a = acs.get(c.geoid);
     const v1 = valuation(byCounty.get(c.geoid) ?? [], lastYear, "1");
@@ -1622,7 +1637,7 @@ async function main(): Promise<void> {
     const county: ValueGapCounty = {
       hardCostPerHome: Number.isFinite(v1) && v1 > 0 ? v1 : stateValuation1,
       hazardMultiplier: c.hazard?.costMultiplier.own,
-      feesPerHome: stateFips === "42" ? get(params, `fees_now_pa_${eligibility[i]!.density_class}`) : get(params, "fees_per_unit_pa_now"),
+      feesPerHome: feesNow[i]!,
       medianValue: a?.median_value_usd ?? 0,
       newHomeValue: a?.median_value_built_2020_later_usd ?? 0,
       medianHouseholdIncome: a?.median_household_income_usd ?? 0,
@@ -2005,7 +2020,13 @@ async function main(): Promise<void> {
   })();
   mark("long-range context");
 
-  const feeSaving = (cls: string) => roundRange(range(get(params, `fees_now_pa_${cls}`).map((x) => x * cut)));
+  // Fee saving per home by county type: the cut × the single-family-home-weighted mean of the counties' fee levels (E-101).
+  const feeSaving = (cls: FeeClass) => {
+    const idx = contexts.map((c, i) => [c, i] as const).filter(([c]) => c.densityClass === cls);
+    const w = idx.reduce((t, [c]) => t + c.sfDetached, 0);
+    if (!idx.length || !(w > 0)) return null;
+    return roundRange(range(Float64Array.from({ length: draws }, (_, d) => (cut * idx.reduce((t, [c, i]) => t + c.sfDetached * feesNow[i]![d]!, 0)) / w)));
+  };
 
   // Implied supply response to the fee cut at central values, statewide average costs (diagnostic).
   const sv = (id: string) => param(scen, id).value;
@@ -2367,7 +2388,8 @@ async function main(): Promise<void> {
       ...(feesLocal ? [{
         ...scenarioJson(feesLocal),
         companion_to: "fee_benchmark",
-        basis: "The same 50% cut applied to fees Pennsylvania municipalities actually charge (validation/pa_fee_sample.json: 16 municipalities set the levels, 12 more partial rows check them), by county type, instead of the benchmark's $50,000",
+        basis: "The same 50% cut applied to each county's fee level instead of the benchmark's $50,000 (E-101, D-138): the pooled fee prior for the state and county density class (assumptions/fees_pooled.json, from the documented municipal fee sample and published fee surveys), shifted toward the county's towns with recorded fees by the share of its single-family detached homes they cover",
+        fee_level_by_county: contexts.map((c, i) => ({ geoid: c.geoid, name: c.name, density_class: c.densityClass, recorded_fee_coverage: Number(feeCoverage(feePool, c.geoid).toFixed(4)), fee_per_home: roundRange(range(feesNow[i]!)) })),
         saving_per_home_by_county_type: { urban: feeSaving("urban"), suburban: feeSaving("suburban"), rural: feeSaving("rural") },
         benchmark_saving_per_home: Math.round(feeBefore * cut),
       }] : []),
@@ -2505,8 +2527,9 @@ async function main(): Promise<void> {
   console.log(`  at central values this is ${impliedResponse.toFixed(1)}% more homes per 1% cut in development cost.`);
   console.log(`  decisive assumption σ (spread of project returns): ${sigmaPins.map((v) => `σ ${v} → ${fmt(feeSigma.five_year_total_p50_at[`sigma_${v}`]!)}`).join(", ")}`);
   if (feesLocal) {
-    console.log(`Fee companion (same 50% cut, on fees Pennsylvania towns actually charge):`);
-    console.log(`  about ${fmtRange(feesLocal.state.total)} additional homes; saves about $${fmt(feeSaving("urban").p50)} (urban), $${fmt(feeSaving("suburban").p50)} (suburban), $${fmt(feeSaving("rural").p50)} (rural) per home vs $${fmt(feeBefore * cut)} in the benchmark.`);
+    console.log(`Fee companion (same 50% cut, on each county's documented-or-pooled fee level, E-101):`);
+    const fsv = (["urban", "suburban", "rural"] as const).map((k) => [k, feeSaving(k)] as const).filter(([, x]) => x).map(([k, x]) => `$${fmt(x!.p50)} (${k})`).join(", ");
+    console.log(`  about ${fmtRange(feesLocal.state.total)} additional homes; saves about ${fsv} per home vs $${fmt(feeBefore * cut)} in the benchmark.`);
   }
   for (const n of [...adu.notes, ...middle.notes, ...parking.notes, ...fees.notes]) console.log(`  note: ${n}`);
   console.log("\nWhat matters most (largest swing in the statewide median, 10th→90th percentile of one assumption):");

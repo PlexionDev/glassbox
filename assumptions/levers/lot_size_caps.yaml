@@ -206,17 +206,6 @@ parameters:
     evidence: judgment
     last_reviewed: 2026-10-17
 
-  - id: lsc_fees_per_home
-    label: "Development fees per small-lot home (M2 pro forma)"
-    value: 8000
-    distribution: { type: triangular, min: 3000, mode: 8000, max: 20000 }
-    units: USD per home
-    source: Judgment (tap-in, impact and permit fees for a new single-family home)
-    citation: judgment
-    rationale: Same at both lot yields; affects the M2 ratio slightly.
-    evidence: judgment
-    last_reviewed: 2026-10-17
-
   # Lot-size shares (M1): lots of at least twice the cap, by density class (D-046), p10 / p50 / p90 across truth counties.
   - id: lsc_share_ge_6000_rural
     label: "Share of single-family lots of at least 6,000 sq ft (splittable at a 3,000 sq ft cap), rural counties"
