@@ -1,0 +1,12 @@
+{
+ "id": "litbench_t2_chicago_tod_2013",
+ "label": "fresh",
+ "label_note": "Harness label only (load_case accepts tuning, fresh or smoke). Not a retrocast: never pre-registered or scored through pipeline.retrocast; the litbench spec (validation/litbench/t2_freemark_chicago_tod/spec.json) governs. Chicago is not a Stage C tuning case.",
+ "reform": "City of Chicago Transit-Served Location ordinance SO2013-5995 (passed 2013-09-11): as-of-right reduced parking and, on B/C/D land at FAR 3, a density boost within 600 ft of a CTA rail station entrance (1,200 ft on Pedestrian Streets).",
+ "reform_date": "2013-09-11",
+ "as_of_date": "2013-09-10",
+ "state": "17",
+ "horizon_start_year": 2014,
+ "forecast": {"geography": "state", "measure": "increment", "scenario": "tod_benchmark", "years": [2015, 2015]},
+ "scoring_rule": "Not scored by the retrocast harness. Litbench spec D-112 glassbox_quantity and scoring apply (pipeline/litbench.py t2)."
+}

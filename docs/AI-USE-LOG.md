@@ -299,3 +299,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-17 | Claude Code / Claude Opus 5.5 | Merged stageD/w7fix (replication kit fixes) | Reviewed; tests green |
 | 2026-10-17 | Claude Code / Claude Opus 5.5 | TUNING-PROGRAM: updated freeze criteria approved by Paul (levers 1–5, library and register, MM re-tune, W1/W2/W4/W6) | Paul's approval |
 | 2026-10-17 | Claude Code / Claude Opus 5.5 | Litbench model agent (D-115): brought in the public litbench specs only (validation/litbench from phase3/cross-validation) | Specs copied unchanged; no answers read |
+| 2026-10-17 | Claude Code / Claude Opus 5.5 | Litbench model agent (D-115): pipeline/litbench.py driver; T2 as-of case file, refit range errors and overlay (σ and ADU priors copied from the Houston 2013 case) | Model code unchanged from 39a9551; dry run checked the station-area port against the run |
