@@ -285,3 +285,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-17 | Claude Code / Claude Opus 5.5 | Merged stageD/statutes (statute register, D-105) | Reviewed by an independent spot-check; register check passes |
 | 2026-10-17 | Claude Code / Claude Opus 5.5 | Policy lever catalog: corrections section from the statute register (D-105) | Primary-text verification |
 | 2026-10-17 | Claude Code / Claude Opus 5.5 | E-078 pre-registration: P1 lever 1, housing by right on commercial land (off-by-default scenario) | Rule and expected result recorded before any run |
+| 2026-10-17 | Claude Code / Claude Opus 5.5 | E-078 / D-111: off-by-default commercial-land scenario (--commercial-by-right tx\|fl\|sb6), lever entry, parcel counts, tests; E-078 closed (pass) | make test; goldens byte-identical in both modes; levers.validate; Rules Gate; code-reviewer review pending at commit |

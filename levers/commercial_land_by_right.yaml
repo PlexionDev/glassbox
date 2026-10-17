@@ -1,59 +1,129 @@
-# Lever library entry (levers/README.md, D-103). Skeleton: mechanism map and status only; ranges are left to the helper who implements it.
+# Lever library entry (levers/README.md, D-103). Implemented as an off-by-default scenario (E-078, D-111):
+# node cli/run.ts --state <fips> --commercial-by-right tx|fl|sb6 ; parameters in assumptions/levers/commercial_by_right.yaml.
 schema_version: 1
 id: commercial_land_by_right
 name: Housing allowed by right on commercial land
 catalog: {section: "1. Land: where homes are allowed (M1)", row: "Housing allowed by right on commercial land"}
 priority: P1
-status: not_modeled
+status: partial
 summary: >-
-  Homes allowed by right on commercial or mixed-use parcels, sometimes with an affordability set-aside. Needs a
-  new eligibility class (commercial and mixed-use parcels) with a by-right flag.
+  Multifamily or mixed-use homes allowed on commercially zoned parcels, by right (Texas, Florida) or as an allowed
+  use with discretionary review (California SB 6). Runs as an off-by-default scenario with three statute variants:
+  commercial parcels per county (M1), a yearly rate of new homes per commercial parcel borrowed from Florida's Live
+  Local Act (M5) scaled by a mid-rise market factor against Florida, the variant's set-aside (M3) and approval months
+  (M4).
 jurisdictions:
   - place: Texas
-    measure: SB 840 (2025)
-    primary_text: {status: unverified, register_id: null, verified_by: null}
+    measure: SB 840 (2025), by right in cities over 150,000 in counties over 300,000; no set-aside; 1 parking space per home at most
+    primary_text: {status: verified, register_id: TX-SB840-2025, verified_by: null}
   - place: Florida
-    measure: Live Local Act
-    primary_text: {status: unverified, register_id: null, verified_by: null}
+    measure: Live Local Act, SB 102 (2023); 40% of homes affordable (≤ 120% AMI) for 30 years; administrative approval
+    primary_text: {status: verified, register_id: FL-SB102-2023, verified_by: null}
+    note: Register verdict "corrected" (the 2023 text only asks towns to consider parking cuts); the corrected fact is used and parking is not modeled.
+  - place: Florida
+    measure: SB 328 (2024), mandatory parking cuts near transit hubs; FAR floor
+    primary_text: {status: verified, register_id: FL-SB328-2024, verified_by: null}
+  - place: Florida
+    measure: SB 1730 (2025), PUDs and flexibly zoned areas; non-residential share capped at 10%
+    primary_text: {status: verified, register_id: FL-SB1730-2025, verified_by: null}
   - place: California
-    measure: SB 6 and AB 2011
-    primary_text: {status: unverified, register_id: null, verified_by: null}
-  - place: Montana, New Hampshire, Arizona, Maine
-    measure: State laws named in the catalog (ME LD 997); Pew counts 5 states before 2025 and 9 more in 2025
-    primary_text: {status: unverified, register_id: null, verified_by: null}
+    measure: AB 2011 (2022), use by right with ministerial review on office, retail and parking zones; set-asides by pathway
+    primary_text: {status: verified, register_id: CA-AB2011-2022, verified_by: null}
+  - place: California
+    measure: SB 6 (2022), housing an allowed use but NOT by right (the sb6 variant)
+    primary_text: {status: verified, register_id: CA-SB6-2022, verified_by: null}
+    note: Register verdict "corrected"; modeled as M1 without the by-right approval gain (M4).
+  - place: Maine
+    measure: LD 997 (2025), homes within existing buildings in commercial zones, required from 2027-07-01
+    primary_text: {status: verified, register_id: ME-LD997-2025, verified_by: null}
+    note: Register verdict "corrected"; not run (conversion of existing buildings, a different prototype).
+  - place: Montana
+    measure: SB 245 (2023), multi-unit homes a permitted use in commercial zones of cities over 5,000 with water and sewer
+    primary_text: {status: verified, register_id: MT-SB245-2023, verified_by: null}
+  - place: Arizona
+    measure: HB 2297 (2024), adaptive reuse of up to 10% of obsolete commercial buildings in cities of 150,000+
+    primary_text: {status: verified, register_id: AZ-HB2297-2024, verified_by: null}
+    note: Not run (a capped conversion rule, not a commercial-zone rule).
+  - place: New Hampshire
+    measure: HB 631 (2025), reported multifamily on commercially zoned land from 2026-07-01
+    primary_text: {status: unverified, register_id: NH-HB631-2025, verified_by: null}
+    note: Register "unverified — secondary only"; not encoded as law. New Hampshire runs are what-if runs of the variants.
 mechanisms:
   - mechanism: M1
-    change: Commercial and mixed-use parcels become eligible for multi-home buildings.
+    change: Commercial parcels become eligible for multifamily or mixed-use buildings; base = ACS homes × commercial parcels per 1,000 homes.
     direction: raises
     inputs:
-      - {kind: needs_capability, capability: "eligibility class for commercial and mixed-use parcels (parcel or land-use counts by county)"}
-    range: {basis: pending, note: "Eligible commercial acreage or parcels per county; source to be found (government parcel or land-use data)."}
-  - mechanism: M4
-    change: By-right approval removes rezoning and discretionary review for these parcels.
+      - {kind: flag, id: commercial-by-right}
+      - {kind: parameter, id: cbr_commercial_parcels_per_1000_homes_pa, file: assumptions/levers/commercial_by_right.yaml}
+      - {kind: parameter, id: cbr_commercial_parcels_per_1000_homes_other, file: assumptions/levers/commercial_by_right.yaml, note: "New Hampshire and other states without a measured count (judgment)"}
+      - {kind: parameter, id: cbr_commercial_parcels_per_1000_homes_fl, file: assumptions/levers/commercial_by_right.yaml}
+    range:
+      basis: derived
+      value: 45
+      distribution: {type: triangular, min: 26, mode: 45, max: 95}
+      units: commercial parcels per 1,000 homes (Pennsylvania)
+      source: County parcel layers (PASDA, OpenDataPhilly), grouped count queries, 2026-10-17 (validation/commercial_parcels.json)
+      citation: Nine Pennsylvania counties 25.8-95.0 per 1,000 homes, median 48.3; Florida statewide 33.1 (DOR use codes 010-039)
+      rationale: The eligible base. New Hampshire uses a judgment range (15 / 35 / 95) because its parcel land-use codes could not be identified; evidence there is limited.
+  - mechanism: M5
+    change: A mature yearly rate of new homes per commercial parcel, from Florida's first 2.75 years under Live Local, ramped in and scaled by a mid-rise market factor against Florida (capped at 1), demand absorption and substitution.
+    direction: raises
+    inputs:
+      - {kind: parameter, id: cbr_fl_units_started, file: assumptions/levers/commercial_by_right.yaml}
+      - {kind: parameter, id: cbr_fl_years_observed, file: assumptions/levers/commercial_by_right.yaml}
+      - {kind: parameter, id: cbr_fl_commercial_parcels, file: assumptions/levers/commercial_by_right.yaml}
+      - {kind: parameter, id: cbr_ramp_years, file: assumptions/levers/commercial_by_right.yaml}
+      - {kind: parameter, id: cbr_anchor_pencil_share, file: assumptions/levers/commercial_by_right.yaml}
+      - {kind: parameter, id: cbr_substitution_share, file: assumptions/levers/commercial_by_right.yaml}
+      - {kind: parameter, id: midrise_units_per_building, file: assumptions/hazards.yaml, note: "mid-rise hazard costs and flood insurance per home (TOD prototype)"}
+    range:
+      basis: derived
+      value: 0.0185
+      distribution: {type: triangular, min: 0.0141, mode: 0.0185, max: 0.0252}
+      units: new homes per commercial parcel per year once mature (Florida; p10 / p50 / p90 of the draws)
+      source: Florida Housing Coalition Housing Action Lab LLA tracking dashboard (post of 2026-03-31; a later count reported by HousingWire); Florida DOR parcels
+      citation: 6,899 homes in 18 projects under construction by 2026-03-31 (a stated undercount); about 9,400 in 24 projects later; ÷ the ramp over 2.75 years ÷ 339,670 commercial parcels
+      rationale: Homes started are the closest public count to permits. Texas has no public SB 840 project counts yet (law effective 2025-09-01), so Florida is the only rate source; the range carries the tracker's undercount (up to about twice) and the ramp.
+  - mechanism: M3
+    change: The fl variant holds 40% of homes affordable (≤ 120% AMI); their rent is market rent × a ratio ≤ 1. Florida's own set-aside is in the anchor, so the tx and sb6 variants (no set-aside) pencil slightly better.
     direction: lowers
     inputs:
-      - {kind: needs_capability, capability: "review-procedure setting (deferred list: 'review regime')"}
-    range: {basis: pending, note: "Approval months with and without rezoning; source to be found."}
-  - mechanism: M5
-    change: Share of eligible commercial parcels redeveloped with homes per year.
-    direction: raises
+      - {kind: parameter, id: cbr_setaside_rent_ratio, file: assumptions/levers/commercial_by_right.yaml}
+    range: {basis: parameter}
+  - mechanism: M4
+    change: By right, approval is administrative (cbr_months_by_right); the sb6 variant keeps discretionary review (vg_approval_months_sf, never shorter than administrative). Months carry interest on land and predevelopment spending.
+    direction: lowers
     inputs:
-      - {kind: needs_capability, capability: "uptake rate for commercial-to-residential redevelopment (sibling evidence)"}
-      - {kind: parameter, id: midrise_units_per_building, file: assumptions/hazards.yaml, note: "a mid-rise prototype size already exists"}
-    range: {basis: pending, note: "Candidate evidence named in the catalog: Florida Live Local results, Texas early data, California SB 6."}
+      - {kind: parameter, id: cbr_months_by_right, file: assumptions/levers/commercial_by_right.yaml}
+      - {kind: parameter, id: vg_approval_months_sf, file: assumptions/value_gap.yaml}
+      - {kind: parameter, id: vg_predevelopment_share_of_direct, file: assumptions/value_gap.yaml}
+      - {kind: parameter, id: land_share_of_cost, file: assumptions/scenarios.yaml}
+    range: {basis: parameter}
 evidence:
   grade: limited
-  reason: The laws are recent; published outcome data are early and few.
-  provisional: true
+  reason: One state's early count (a stated undercount) sets the rate; the commercial base is measured in nine Pennsylvania counties and Florida only; the market factor and substitution are judgment.
+  provisional: false
 limits:
-  - Cannot say which commercial parcels owners would redevelop, or how affordability set-asides change feasibility.
+  - Cannot say which commercial parcels owners would redevelop; the rate is an average over all commercial parcels.
+  - Texas SB 840's coverage (cities over 150,000 in counties over 300,000) and exclusions (heavy industrial, near airports and bases) are not applied; the variants are run statewide.
+  - Approval time enters only as carrying cost; denial risk under discretionary review (SB 6) and SB 6's labor standards are not modeled, so sb6 comes out close to tx.
+  - Florida's separate property-tax exemption (s. 196.1978, projects with more than 70 affordable homes) is inside the observed Florida rate and is not transferred.
+  - Parking terms (Texas cap, Florida's 2024 cuts) are not modeled; conversion of existing buildings (ME LD 997, AZ HB 2297, TX SB 840 Subch. C) belongs to another lever.
+  - New Hampshire's commercial base is judgment (no usable land-use code list); its law (HB 631) is secondary only in the register.
 bias:
-  direction: under
-  case: for states that have enacted it
-  reason: Homes on newly eligible commercial land are not counted.
-not_modeled_reason: No commercial-parcel eligibility class and no uptake evidence in the repo yet.
+  direction: over
+  case: for Pennsylvania and New Hampshire what-if runs
+  reason: The rate comes from Florida (fast-growing, with a tax exemption and an active mid-rise industry) and the variants are applied statewide, while Texas-style coverage would reach only large cities; partly offset by the tracker's undercount.
+not_modeled_reason: >-
+  Off by default (E-078). Run statewide only: Texas's city-size coverage, Maine's existing-building rule, parking terms,
+  Florida's tax exemption and SB 6's denial risk and labor standards are not modeled.
 cross_check:
-  implementation: Florida Live Local Act; California SB 6 and AB 2011
-  data: null
+  implementation: Florida Live Local Act (2023-), Florida Housing Coalition tracker
+  data: >-
+    In-sample check: run for Florida with the tracker's 9,400 homes, no substitution and a 3-year ramp, the model gives
+    about 7,750 homes over the first 2.75 years (82% of the count; the gap is the market-factor cap and demand
+    absorption). The proposed pipeline (58,000-67,000 homes) is far above both; most of it has not started.
   retrocast: null
+  note: Not an out-of-sample test (the rate is calibrated on Florida). Texas has no public SB 840 counts yet; a Texas check is the obvious next one.
+records: [D-105, D-111, E-078]
 last_reviewed: "2026-10-17"

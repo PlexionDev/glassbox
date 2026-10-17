@@ -104,6 +104,10 @@ The policy lever catalog (docs/POLICY-LEVER-CATALOG.md) lists levers to disclose
 | Vacancy taxes (levers/vacancy_taxes.yaml) | M6 existing stock, M3 value and subsidy: vacant homes returned to use; higher holding cost for empty homes | **unknown** in places with a vacancy tax | vacancy returns are a census trend in the model (limit 21); few implementations; no taxable-vacancy data |
 <!-- levers:limits-table:end -->
 
+## Optional lever scenarios (off by default)
+
+**Housing allowed by right on commercial land** (P1 lever 1; levers/commercial_land_by_right.yaml, E-078, D-111). Run with `node cli/run.ts --state <fips> --commercial-by-right tx|fl|sb6`; no other run reads its parameters (assumptions/levers/commercial_by_right.yaml). Commercial parcels per county (homes × parcels per 1,000 homes, from count queries) × a yearly rate of new homes per commercial parcel observed in Florida's first years under the Live Local Act × a mid-rise market factor against Florida (as the TOD benchmark) × demand absorption × (1 − substitution). The variants follow the statute register: tx (Texas SB 840: by right, no set-aside), fl (Florida Live Local: by right, 40% of homes affordable), sb6 (California SB 6: housing allowed but not by right, so no approval-time gain). Pennsylvania, tx: about 11,700 added homes over five years (80% range 7,300–18,100; 8.6% of baseline); New Hampshire: about 1,200 (670–2,000). Evidence limited: one state's early, undercounted figures set the rate; the variants run statewide, while Texas's law covers only large cities; likely over for both states.
+
 ## Bill provisions and what the model runs
 
 The four tables below list each operative provision of four Pennsylvania bills and how the tool handles it. They are read from the clause-by-clause bill definitions (bills/definitions/*.json, bills/rules/*.yaml, bill text in bills/sources/*.txt; D-092, D-093). Citations give page (p) and line (l) in the printer's number (PN) shown.

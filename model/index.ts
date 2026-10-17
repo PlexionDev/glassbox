@@ -19,3 +19,4 @@ export * from "./src/valueGap.ts";
 export * from "./src/demographics.ts";
 export * from "./src/forecastEval.ts";
 export * from "./src/exclusions.ts";
+export * from "./src/commercialLand.ts";
