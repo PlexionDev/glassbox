@@ -1257,7 +1257,7 @@
    "rule": "if the model's elasticity is outside the published range, widen or re-anchor the missing-middle feasibility spread (σ use or anchor) as a separate experiment; otherwise record as consistent",
    "registered": "2026-10-16",
    "decision": "pending",
-   "note": " [ADU benchmark figures here are superseded by E-054 (2026-10-16): the benchmark's level is now fitted on detached permits only, about 0.53× earlier figures.]"
+   "note": " [ADU benchmark figures here are superseded by E-054 (2026-10-16): the benchmark's level is now fitted on detached permits only, about 0.53× earlier figures.] [Operationalisation fixed 2026-10-17 before the current-model elasticities or the literature were tabulated (one PA base run had been seen): model metric = semi-elasticity of the five-year P50 increment, d ln Q per +1 point, by central difference at Treasury shift ±1 point (live draws, PA, NH, OR; 2%/10% endpoints also reported); required-return metric = the same for the small-builder risk premium pinned at 3.5% ± 1 point (base also pinned at 3.5%), and the arc elasticity d ln Q / d ln R with R = Treasury + premium; ratio = missing-middle ÷ ADU semi-elasticity. Published range = the min-max of the comparable published semi-elasticities of multifamily (or 2–4 unit) starts/permits per +1 point in interest rates (mortgage, Treasury or policy rate, as each states), with units, horizon and starts-vs-permits recorded. 'Outside' = the model's missing-middle semi-elasticity (PA, NH and OR all) beyond that range; if fewer than two comparable estimates exist, the result is recorded as not testable rather than consistent.]"
   },
   {
    "id": "E-049",
