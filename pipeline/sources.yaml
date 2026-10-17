@@ -1061,6 +1061,35 @@ sources:
       takes its state's rate.
     limitations: Sampling error as published; margins of error not kept. Small counties' band rates are noisy.
 
+  - id: census_cbp_county_asof
+    name: Census County Business Patterns — county establishments of new-housing builders (NAICS 236115, 236116, 236117), data years 2005–2017, for E-070
+    publisher: U.S. Census Bureau, County Business Patterns
+    adapter: adapters.national.census_cbp_county
+    retrocast_only: true
+    url: https://www2.census.gov/programs-surveys/cbp/datasets/
+    files: "{Y}/cbp{yy}co.zip (Y = 2005–2009, 2011, 2012, 2013, 2014, 2016, 2017)"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "Data year origin − 2 for each back-test origin (2008, 2009, 2010, 2011, 2012, 2014, 2016, 2017) and the year three before it; release dates in the adapter (RELEASE)"
+    access_date: 2026-10-17
+    access_method: http_download
+    cleaning: >-
+      fipstate+fipscty joined to a 5-digit geoid; county 999 (statewide, no county) dropped; NAICS 236115, 236116 and
+      236117 only; establishment counts (est), never employment; cells with fewer than 3 establishments dropped in
+      every year (the Census Bureau stopped publishing them from CBP 2017, so the threshold keeps years comparable).
+      Fetched by `python -m pipeline.e070_cbp_signal fetch` into data/raw_asof/cbp/; tables only under outputs/e070/,
+      never data/processed.
+    limitations: >-
+      Establishments with paid employees only (no self-employed builders). Counts by establishment location, not
+      where homes are built. The archived files are today's postings; several were re-posted (posting dates 2015–2018
+      for data years 2005–2013) and a quiet correction cannot be ruled out (a 2016 notice revised 2012–2013
+      Educational Services, not construction). Release dates for 2008 and 2014–2016 rest on secondary citation or
+      posting dates; every one used is at least five months before its origin's information date. CBP's 2005 -> 2006
+      NAICS reclassification moved about 27,000 establishments from 236115 to 236118 (outside the signal), so growth
+      from a 2005 base is understated. County FIPS changes between base and signal years are not crosswalked (tiny
+      counties, mostly below the 3-establishment threshold).
+
   - id: census_tracts_2010
     name: Census 2010 Gazetteer — tracts with 2010 housing units, for retrocasts
     publisher: U.S. Census Bureau

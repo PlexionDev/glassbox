@@ -1,0 +1,139 @@
+{
+ "description": "E-048: published evidence on the interest-rate sensitivity of housing construction by type, gathered 2026-10-17 (sources cited here are permissively citable, per the task brief; paraphrased, no long quotations). Semi-elasticity = % change in units per +1 percentage point.",
+ "search_scope": "Web searches 2026-10-17 of the Federal Reserve Board (FEDS, IFDP, FEDS Notes), regional Reserve Banks, NBER, arXiv, BIS/ESM, HUD, CBO, Harvard JCHS, Terner Center and HCD, with queries on multifamily / apartment / 2-4 unit starts or permits and interest rates, monetary-policy shocks by structure type, cost-of-capital elasticity of apartment construction, and ADU construction and financing. No source of any licence turned up in these searches that reports a rate semi-elasticity of multifamily, 2-4 unit or accessory-unit starts or permits; the licence filter therefore excluded no comparable estimate. Subscription journals (real-estate economics) were not searched exhaustively: a structure-type estimate may exist there.",
+ "estimates": [
+  {
+   "source": "Liu, Lucca, Parker and Rays-Wahba (2021), 'The Housing Boom and the Decline in Mortgage Rates', Federal Reserve Bank of New York, Liberty Street Economics",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2021/09/the-housing-boom-and-the-decline-in-mortgage-rates/",
+   "type": "single-family",
+   "measure": "permits",
+   "rate": "30-year mortgage rate",
+   "horizon": "local projections, quarterly 1975-2020; peak of the impulse response",
+   "semi_elasticity_pct_per_point": "about -10 or larger (a 1-point fall raises permits by more than 10%)",
+   "comparability": "single-family only; transitory rate change; permits; mortgage rate tracks the 10-year Treasury roughly one for one"
+  },
+  {
+   "source": "Brignone, Franconi and Mazzali (2023), 'Robust Impulse Responses using External Instruments: the Role of Information', arXiv:2307.06145",
+   "url": "https://arxiv.org/abs/2307.06145",
+   "type": "all types",
+   "measure": "starts and permits",
+   "rate": "1-year Treasury, monetary-policy shock normalised to +100 bp on impact",
+   "horizon": "monthly, 1990-2012 instruments; about -10% on impact, close to -20% at the peak within six months, short-lived",
+   "semi_elasticity_pct_per_point": "-10 on impact, about -20 at the peak, per +100 bp on the 1-year Treasury",
+   "comparability": "all structure types; transitory shock; monthly flows, not a five-year total. Our reading, not the paper's: per point of the 10-year the response would be larger, since the 10-year moves less than the 1-year in such shocks"
+  }
+ ],
+ "descriptive_context_not_estimates": [
+  {
+   "source": "Harvard JCHS, The State of the Nation's Housing 2025",
+   "url": "https://www.jchs.harvard.edu/sites/default/files/reports/files/Harvard_JCHS_The_State_of_the_Nations_Housing_2025.pdf",
+   "finding": "multifamily starts fell 14% in 2023 and 25% in 2024; elevated interest rates named as an impediment (no elasticity)"
+  },
+  {
+   "source": "Federal Reserve Bank of St. Louis, FRED Blog (Nov 2023), multi-family construction slows as single-family picks up",
+   "url": "https://fredblog.stlouisfed.org/2023/11/multi-family-construction-slows-as-single-family-construction-picks-up/",
+   "finding": "single-family starts fell sharply in 2022 after the hikes while multifamily lagged because of longer permitting and construction pipelines (no elasticity)"
+  },
+  {
+   "source": "Federal Reserve Bank of Minneapolis (2025), multifamily operators and Ninth District apartment permits",
+   "url": "https://www.minneapolisfed.org/article/2025/multifamily-housing-operators-describe-a-precarious-position",
+   "finding": "interest rates the most-cited reason for weak development (interviews; no elasticity)"
+  },
+  {
+   "source": "Chapple, Garcia, Valchuis and Tucker (Aug 2020), Reaching California's ADU Potential: Progress to Date and the Need for ADU Finance, Terner Center and Center for Community Innovation (UC Berkeley)",
+   "url": "https://ternercenter.berkeley.edu/wp-content/uploads/2020/12/ADU-Brief-2020.pdf",
+   "finding": "financing is a main obstacle and existing loan products serve homeowners without cash savings or home equity poorly (no rate elasticity)"
+  },
+  {
+   "source": "Census Bureau New Residential Construction (starts by units in structure; annual means of monthly SAAR, thousands, via FRED HOUST1F/HOUST2F/HOUST5F) and Federal Reserve H.15 10-year Treasury (GS10)",
+   "annual_values": {
+    "2021": {
+     "1_unit": 1129,
+     "2_4_units": 11.8,
+     "5_plus": 462.2,
+     "ust10": 1.44
+    },
+    "2022": {
+     "1_unit": 1004,
+     "2_4_units": 16.4,
+     "5_plus": 530.1,
+     "ust10": 2.95
+    },
+    "2023": {
+     "1_unit": 947,
+     "2_4_units": 13.5,
+     "5_plus": 460.0,
+     "ust10": 3.96
+    },
+    "2024": {
+     "1_unit": 1015,
+     "2_4_units": 17.9,
+     "5_plus": 336.8,
+     "ust10": 4.21
+    }
+   },
+   "episode_2021_2024": "10-year +2.8 points; ln change: 1 unit -0.11 (about -4% per point), 5+ units -0.32 (about -11% per point), 2-4 units +0.42 (rose)",
+   "naive_regression_1988_2017": "annual dln(starts) on current and two lags of d(10-year): cumulative 1 unit -0.155 (SE 0.112), 2-4 units +0.084 (SE 0.128), 5+ units +0.117 (SE 0.197) per point; rates are endogenous to the cycle, so these are not causal estimates",
+   "note": "national aggregates only; no figure for any sealed place was isolated or used"
+  },
+  {
+   "source": "California HCD Annual Progress Reports, ADU permits (data/processed/ca_adu_county_year.parquet)",
+   "finding": "statewide ADU permits rose 20,619 (2021) -> 25,481 -> 28,418 -> 30,603 (2024) while the 10-year rose 2.8 points; confounded by the legal ramp after the 2017-2020 state laws, so no rate elasticity is identified"
+  }
+ ],
+ "published_range_multifamily_or_2_4": null,
+ "published_range_adu": null,
+ "comparability_summary": "No permissively citable multifamily, 2-4 unit or ADU semi-elasticity exists among the sources searched. The two quantitative estimates found are for single-family permits (about -10%/point or more, mortgage rate) and all-type starts and permits (-10% to -20% per point of the 1-year rate, transitory, peak within six months). Both measure short-run flows after a temporary rate move, not the five-year total under a sustained shift that the model reports.",
+ "candidates_examined": [
+  {
+   "source": "Liu et al. 2021 (NY Fed Liberty Street)",
+   "used": true,
+   "why": "single-family permits only; counted as context, not in the multifamily range"
+  },
+  {
+   "source": "Brignone, Franconi and Mazzali 2023 (arXiv 2307.06145)",
+   "used": true,
+   "why": "all structure types; counted as context, not in the multifamily range"
+  },
+  {
+   "source": "Mishkin 2007, Housing and the Monetary Transmission Mechanism (FEDS 2007-40)",
+   "used": false,
+   "why": "survey of channels; no structure-type semi-elasticity"
+  },
+  {
+   "source": "Dias and Duarte (Fed IFDP 1248) and follow-up IFDP 1344",
+   "used": false,
+   "why": "rents, vacancies and homeownership; no construction by type"
+  },
+  {
+   "source": "ESM Working Paper 59, The housing supply channel of monetary policy (non-technical summary)",
+   "used": false,
+   "why": "states by supply constraint; summary reports no structure-type construction response"
+  },
+  {
+   "source": "Sign-restriction VAR on housing activity (Economic Modelling, ScienceDirect abstract)",
+   "used": false,
+   "why": "residential investment, total permits and starts; no structure split; journal (not permissive)"
+  },
+  {
+   "source": "NBER w13553 (Shiller 2007), w31013, w33958",
+   "used": false,
+   "why": "descriptive or price/cost studies; no rate elasticity of multifamily construction"
+  },
+  {
+   "source": "Harvard JCHS 2025; St. Louis Fed FRED Blog 2023; Minneapolis Fed 2025; Atlanta Fed 2024; Richmond Fed 2024",
+   "used": false,
+   "why": "descriptive declines or interviews; no elasticity (listed as context)"
+  },
+  {
+   "source": "Boston Fed conference volume 14 (mortgage instruments and housing starts)",
+   "used": false,
+   "why": "scanned 1970s volume; text not machine-readable; pre-dates the modern rate regime"
+  },
+  {
+   "source": "Chapple et al. 2020 (Terner/CCI); CalHFA ADU outcome report 2025",
+   "used": false,
+   "why": "ADU financing barriers and grant programme; no rate elasticity"
+  }
+ ]
+}

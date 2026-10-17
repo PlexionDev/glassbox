@@ -1,0 +1,19 @@
+{
+ "cbp_year": 2023,
+ "base_year": 2020,
+ "cbp_2023_public_from": "2025-07-01",
+ "k_all": -0.36,
+ "counties": 2147,
+ "S_p10_p50_p90": [
+  -0.2513,
+  0.0381,
+  0.452
+ ],
+ "S_mean_weighted_by_2020_establishments": 0.0451,
+ "factor_at_weighted_mean_S": 0.9839,
+ "county_factor_p10_p90": [
+  0.8498,
+  1.0947
+ ],
+ "note": "Connecticut: CBP 2022+ uses planning regions; not crosswalked here (adoption work)."
+}

@@ -7,7 +7,8 @@ What:   One case = validation/retrocasts/cases/<id>.json (reform and its date, a
                          margin), the ACS 5-year release then public (sequence files before 2021), 2010 Census tract
                          and county counts, and for a city the place's own permits (only years up to the cutoff are
                          downloaded, into a per-case folder, and never a region-year holding a sealed place's
-                         outcome). Tables with no real-time vintage are copied and labelled in asof_manifest.json
+                         outcome — except for the cases in SEALED_ROW_FILTER (D-102), which read such files in memory
+                         only, sealed places' sealed-year rows dropped at parse time, counted and logged). Tables with no real-time vintage are copied and labelled in asof_manifest.json
                          (truncated_current = today's revised series cut at the cutoff; static = today's maps/areas;
                          stand_in = a post-cutoff table the model needs, with the leak stated). Refuses once the case
                          is pre-registered (the inputs behind a registered forecast are never rebuilt).
@@ -136,10 +137,71 @@ def load_case(case_id: str) -> dict:
         if "reform_date" not in case or dt.date.fromisoformat(case["reform_date"]) <= as_of:
             raise SystemExit(f"{case_id}: 'reform_date' required and must fall after the as-of date")
     place = case.get("place")
-    if place and place.get("single_county") is not True:
-        raise SystemExit(f"{case_id}: city runs scale one county's increment, so the case must state place.single_county: true "
-                         "(checked against the Census place-to-county relationship file)")
+    if place:
+        _check_place_counties(case_id, case["state"], place)
     return case
+
+
+def _check_place_counties(case_id: str, state: str, place: dict) -> None:
+    """City runs scale one county's increment. Either place.single_county: true (with place.county), or (D-102) the
+    primary-county form for a city spanning counties: place.primary_county (the county whose increment is scaled),
+    place.other_counties (every other county the city lies in, disclosed), place.primary_county_home_share (the share
+    of the city's homes in the primary county) and place.primary_county_share_source (where that share comes from)."""
+    if "primary_county" not in place:
+        if place.get("single_county") is not True:
+            raise SystemExit(f"{case_id}: city runs scale one county's increment, so the case must state place.single_county: true "
+                             "(checked against the Census place-to-county relationship file), or use place.primary_county with "
+                             "place.other_counties and the disclosed share (D-102)")
+        return
+    pc, others, share = place["primary_county"], place.get("other_counties"), place.get("primary_county_home_share")
+    if place.get("single_county") is not None:
+        raise SystemExit(f"{case_id}: place.single_county and place.primary_county are two different forms; state one")
+    fips = lambda g: isinstance(g, str) and len(g) == 5 and g.isdigit() and g[:2] == state
+    if not fips(pc) or place.get("county", pc) != pc:
+        raise SystemExit(f"{case_id}: place.primary_county must be a 5-digit county FIPS in state {state} (and equal place.county if given)")
+    if not isinstance(others, list) or not all(fips(g) for g in others) or pc in others or len(set(others)) != len(others):
+        raise SystemExit(f"{case_id}: place.other_counties must list the city's other counties (5-digit FIPS in state {state}, distinct, "
+                         "not the primary county); an empty list means the city lies in one county")
+    if not isinstance(share, (int, float)) or isinstance(share, bool) or not 0 < share <= 1 or (share == 1) != (not others):
+        raise SystemExit(f"{case_id}: place.primary_county_home_share must give the share of the city's homes in the primary county: "
+                         "in (0, 1) with other counties, 1 without")
+    if not str(place.get("primary_county_share_source", "")).strip():
+        raise SystemExit(f"{case_id}: place.primary_county_share_source must say where the primary county's share of homes comes from")
+
+
+def place_county(place: dict) -> str:
+    """The county whose increment a city run scales: place.county (single-county form) or place.primary_county."""
+    return place.get("primary_county") or place["county"]
+
+
+def run_command(case: dict, data: Path, run_dir: Path, dest: Path) -> list[str]:
+    """The as-of model run behind a pre-registration."""
+    cmd = ["node", "cli/run.ts", "--state", case["state"], "--as-of", case["as_of_date"], "--data-dir", str(data.relative_to(ROOT)),
+           "--refit", str(dest.relative_to(ROOT)), "--sensitivity", "skip", "--out-dir", str(run_dir.relative_to(ROOT)),
+           "--set", f"horizon_start_year={case['horizon_start_year']}"]
+    if case.get("place"):
+        cmd += ["--place", case["place"]["geoid"], "--place-county", place_county(case["place"])]
+        if case["place"].get("other_counties"):  # D-102: disclosed, not modelled; with none the run is the single-county run
+            cmd += ["--place-other-counties", ",".join(case["place"]["other_counties"]),
+                    "--place-primary-share", str(case["place"]["primary_county_home_share"])]
+        if case["place"].get("structure"):
+            cmd += ["--place-structure", case["place"]["structure"]]
+        if case["place"].get("components"):
+            cmd += ["--place-components", ",".join(case["place"]["components"])]
+    for k, val in (case.get("pins") or {}).items():  # case-level settings, e.g. the benchmark's unit cap
+        cmd += ["--set", f"{k}={val}"]
+    if case["forecast"].get("years"):
+        cmd += ["--score-years", "-".join(map(str, case["forecast"]["years"]))]
+    if case.get("lot_size_reference_county"):  # E-071: the minimum-lot-size scenario, priced against this county
+        ref = str(case["lot_size_reference_county"])
+        if not (len(ref) == 5 and ref.isdigit()):
+            raise SystemExit(f"{case['id']}: lot_size_reference_county must be a 5-digit county FIPS")
+        if ref != place_county(case.get("place") or {"county": None}) and not case.get("lot_size_reference_note"):
+            raise SystemExit(f"{case['id']}: lot_size_reference_county differs from the place's county; say why in lot_size_reference_note")
+        cmd += ["--lot-size", ref]
+    if case["forecast"].get("weights"):  # D-101: town cases (county FIPS → the towns' share of its single-family homes)
+        cmd += ["--score-weights", ",".join(f"{g}={w}" for g, w in sorted(case["forecast"]["weights"].items()))]
+    return cmd
 
 
 def last_published_year(as_of: dt.date, public_month: int) -> int:
@@ -196,6 +258,119 @@ def sealed_places() -> list[dict]:
     if not FRESH.exists():
         return []
     return [p for p in json.loads(FRESH.read_text()).get("sealed_places", []) if not may_load_outcomes(p["case_id"])]
+
+
+# D-102 (Paul): the two TUNING cases that may read BPS region place files also holding sealed places' outcome years,
+# through `region_place_rows` only — files holding the sealed years of any case not yet scored are held in memory and
+# never written; each sealed place's rows
+# in its sealed years are discarded at parse time from their identifiers (never parsed further, never returned, only
+# counted); every read is logged in validation/retrocasts/<case>/sealed_row_filter_log.jsonl. Any other case refuses.
+SEALED_ROW_FILTER = {"austin_home_2023": "D-102", "portland_rip_2020": "D-102"}
+SEALED_ROW_LOG = "sealed_row_filter_log.jsonl"
+
+
+def place_seals() -> list[dict]:
+    """Every place seal, as {case_id, state, fips_place (None = the whole state), from}: each entry of fresh_cases.json
+    `sealed_places`, pre-registered or not (the seal is permanent for fits, D-087), and anything `sealed_places`
+    returns. Seals of the same place (two Montana cases seal the whole state) are merged: case_id joins their ids with
+    "+", and `from` is the earliest first sealed year. Nothing is hard-coded: places and years come from
+    fresh_cases.json."""
+    listed = json.loads(FRESH.read_text()).get("sealed_places", []) if FRESH.exists() else []
+    out: dict[tuple, dict] = {}
+    for x in [*listed, *sealed_places()]:
+        if not (x.get("state") and len(x["state"]) == 2 and not x.get("geoid")) and not (len(x.get("geoid") or "") == 7 and not x.get("state")):
+            raise SystemExit(f"fresh_cases.json sealed_places: {x.get('case_id')} must give either a 7-digit 'geoid' or a 2-digit 'state'")
+        st = x.get("state") or x["geoid"][:2]
+        fp = x["geoid"][2:] if x.get("geoid") else None
+        s = out.setdefault((st, fp), {"ids": set(), "state": st, "fips_place": fp, "from": int(x["first_sealed_year"])})
+        s["ids"].add(x["case_id"])
+        s["from"] = min(s["from"], int(x["first_sealed_year"]))
+    return [{"case_id": "+".join(sorted(s.pop("ids"))), **s} for s in out.values()]
+
+
+def unscored_seals() -> list[dict]:
+    """Seal entries whose case is not yet scored: every `sealed_places` entry (not pre-registered), and each listed
+    fresh_cases.json entry without a score.json from a pre-registered case. A file holding any of their sealed years is
+    read in memory only (D-102, stricter rule: pre-registration alone is not enough)."""
+    listed = json.loads(FRESH.read_text()).get("sealed_places", []) if FRESH.exists() else []
+    scored = lambda c: may_load_outcomes(c) and (CASE_OUT / c / "score.json").exists()
+    return [*[x for x in listed if not scored(x["case_id"])], *sealed_places()]
+
+
+def _seal_drop(seals: list[dict]):
+    """drop(year, state, fips_place) → the seal whose place and sealed years the row falls in (its case_id), else None.
+    A place seal is checked before a whole-state seal."""
+    order = sorted(seals, key=lambda s: s["fips_place"] is None)
+
+    def drop(y: int, st: str, fp: str) -> str | None:
+        for s in order:
+            if st == s["state"] and y >= s["from"] and (s["fips_place"] is None or fp == s["fips_place"]):
+                return s["case_id"]
+        return None
+    return drop
+
+
+def _fetch_bytes(url: str) -> bytes:
+    """One file into memory; nothing is written to disk."""
+    import urllib.request
+    from pipeline.http import user_agent
+    req = urllib.request.Request(url, headers={"User-Agent": user_agent()})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        return r.read()
+
+
+def region_place_rows(case_id: str, region: tuple[str, str], years, *, cache_key: str, purpose: str) -> tuple[dict[int, list[dict]], list[dict]]:
+    """BPS place rows of one region, by year, for a case in SEALED_ROW_FILTER (D-102), with every sealed place's rows
+    in its sealed years dropped at parse time (counted, never returned). A year whose file holds the sealed years of a
+    case not yet scored (`unscored_seals`, pre-registered or not) is downloaded into memory only, never written; other
+    years go through the per-case cache as before. Returns (rows by year, one record per file: url, sha256, storage, rows kept, sealed rows dropped by case);
+    the records are also appended to the case's log."""
+    if case_id not in SEALED_ROW_FILTER:
+        raise SystemExit(f"{case_id}: not allowed to read region place files holding sealed places (D-102 lists {', '.join(sorted(SEALED_ROW_FILTER))})")
+    from adapters.national import census_bps_place as bp
+    seals = [s for s in place_seals() if bp._region(s["state"]) == region]
+    active = [(bp._region(x.get("state") or x["geoid"][:2]), int(x["first_sealed_year"])) for x in unscored_seals()]
+    drop = _seal_drop(seals)
+    by_year: dict[int, list[dict]] = {}
+    files: list[dict] = []
+    for y in years:
+        url, name = f"https://www2.census.gov/econ/bps/Place/{region[0]}%20Region/{region[1]}{y}a.txt", f"{region[1]}{y}a.txt"
+        dropped: dict[str, int] = {}
+        # Years before every seal in the region (including 1990s files without a FIPS place column) need no filter.
+        d = drop if any(y >= s["from"] for s in seals) else None
+        # Every seal in force must match its rows (on identifiers, before any value is parsed), on both paths.
+        in_force = tuple(sorted({s["case_id"] for s in seals if y >= s["from"]}))
+        if any(r == region and y >= y0 for r, y0 in active):
+            data = _fetch_bytes(url)
+            sha = hashlib.sha256(data).hexdigest()
+            import io
+            try:  # a seal in force must match its rows (on identifiers, before any value is parsed)
+                rows = bp.parse_rows(io.StringIO(data.decode("latin-1"), newline=""), d, dropped, require=in_force)
+            except ValueError as e:
+                raise SystemExit(f"{case_id}: {name}: {e}; refusing to use the file (D-102)") from None
+            finally:
+                del data  # the whole file, sealed rows included, is dropped here; nothing was written or shown
+            storage = "memory only (holds sealed outcome years)"
+        else:
+            raw, recs = _fetch(cache_key, [(url, name)])
+            sha = recs[0]["sha256"]
+            try:
+                rows = bp._rows(raw / name, d, dropped, require=in_force)
+            except ValueError as e:
+                raise SystemExit(f"{case_id}: {name}: {e}; refusing to use the file (D-102)") from None
+            storage = f"cache data/raw_asof/{cache_key}"
+        by_year[y] = rows
+        files.append({"year": y, "url": url, "sha256": sha, "storage": storage, "rows_kept": len(rows), "sealed_rows_dropped": dict(sorted(dropped.items()))})
+    log_sealed_read(case_id, SEALED_ROW_FILTER[case_id], purpose, region[0], files)
+    return by_year, files
+
+
+def log_sealed_read(case_id: str, decision: str, purpose: str, region: str, files: list[dict]) -> None:
+    """One line per read of region files holding sealed places (D-102): when, why, which files (URL, SHA-256), how
+    they were held and how many rows were kept and dropped. Never a value."""
+    with (_mkdir(CASE_OUT / case_id) / SEALED_ROW_LOG).open("a") as f:
+        f.write(json.dumps({"at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "case_id": case_id, "decision": decision,
+                            "purpose": purpose, "region": region, "files": files}) + "\n")
 
 
 def build(case_id: str) -> Path:
@@ -275,19 +450,15 @@ def build(case_id: str) -> Path:
         y = last_published_year(as_of, 6)
         geoid = case["place"]["geoid"]
         region = bp._region(geoid[:2])
-        for s in sealed_places():  # an entry seals one place ("geoid") or every place in a state ("state")
-            st = s.get("state") or s["geoid"][:2]
-            if s["case_id"] != case_id and bp._region(st) == region and y >= s["first_sealed_year"]:
-                raise SystemExit(f"{case_id}: BPS {region[0]} region place files for {s['first_sealed_year']}–{y} hold sealed outcome years "
-                                 f"of {s['case_id']} ({s.get('geoid') or 'state ' + st}); pre-register that case first")
         # From 2000 by default; a case whose cutoff leaves fewer years than the fit window starts earlier
         # (place.history_from, e.g. 1990 for Houston as of 2013: E-071).
         y0 = int(case["place"].get("history_from", 2000))
         src = {"fetch": {"places": [geoid], "years": [y0, y]}}
-        raw, recs = _fetch(f"bps_place_{case_id}", bp.files(src))  # per case: no shared cache of region files
-        bp.clean(raw, src).write_parquet(out / "permits_place_annual.parquet", compression="snappy")
+        df, recs, filtered = _place_table(case, region, y, src)
+        df.write_parquet(out / "permits_place_annual.parquet", compression="snappy")
         last_year["permits_place_annual"] = y
-        record("permits_place_annual", "real_time", f"BPS annual place files {y0}–{y} (final when released)", "census_bps_place", f"{y0}–{y}", recs)
+        record("permits_place_annual", "real_time", f"BPS annual place files {y0}–{y} (final when released)"
+               + (f"; {filtered}" if filtered else ""), "census_bps_place", f"{y0}–{y}", recs)
 
     (out / "provenance.json").write_text(json.dumps({"mode": "asof", "case_id": case_id, "as_of_date": case["as_of_date"], "sources": sources}, indent=1) + "\n")
     manifest = {"case_id": case_id, "as_of_date": case["as_of_date"], "acs_vintage": v, "acs_newest_built_from": newest, "last_year": last_year,
@@ -295,6 +466,29 @@ def build(case_id: str) -> Path:
     (out / "asof_manifest.json").write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + "\n")
     print(f"as-of build {out.relative_to(ROOT)}: {len(tables)} tables; not real time: " + "; ".join(f"{k} ({t['status']})" for k, t in tables.items() if t["status"] != "real_time"))
     return out
+
+
+def _place_table(case: dict, region: tuple[str, str], y: int, src: dict) -> tuple[pl.DataFrame, list[dict], str]:
+    """The case place's BPS rows 2000–y. Refuses a region-year holding a not-yet-registered seal, unless the case is
+    in SEALED_ROW_FILTER (D-102): then any region-year holding a seal not yet scored is read in memory with sealed
+    rows dropped at parse time."""
+    from adapters.national import census_bps_place as bp
+    blocking = []
+    # an entry seals one place ("geoid") or every place in a state ("state")
+    for s in (unscored_seals() if case["id"] in SEALED_ROW_FILTER else sealed_places()):
+        st = s.get("state") or s["geoid"][:2]
+        if s["case_id"] != case["id"] and bp._region(st) == region and y >= s["first_sealed_year"]:
+            blocking.append(s)
+            if case["id"] not in SEALED_ROW_FILTER:
+                raise SystemExit(f"{case['id']}: BPS {region[0]} region place files for {s['first_sealed_year']}–{y} hold sealed outcome years "
+                                 f"of {s['case_id']} ({s.get('geoid') or 'state ' + st}); pre-register that case first")
+    if not blocking:
+        raw, recs = _fetch(f"bps_place_{case['id']}", bp.files(src))  # per case: no shared cache of region files
+        return bp.clean(raw, src), recs, ""
+    by_year, files = region_place_rows(case["id"], region, range(src["fetch"]["years"][0], y + 1), cache_key=f"bps_place_{case['id']}", purpose="as-of build: the case place's rows")
+    note = (f"{SEALED_ROW_FILTER[case['id']]}: files holding sealed outcome years of {', '.join(sorted({s['case_id'] for s in blocking}))} read in memory only, "
+            "those places' sealed-year rows dropped at parse time (counted in sealed_row_filter_log.jsonl)")
+    return bp.clean_rows(by_year, src), files, note
 
 
 def county_types_table(gaz2010: pl.DataFrame, acs: pl.DataFrame, land: pl.DataFrame) -> pl.DataFrame:
@@ -366,19 +560,21 @@ PLACE_MIN_MEAN = 10  # cities whose series averages at least this many units a y
 PLACE_STRUCTURES = {"2-4": (("units_2", "units_34"), "place_2_4", "2–4 unit"), "1": (("units_1",), "place_1", "1-unit")}
 
 
-def place_structure_refit(case: dict, data: Path, origins: list[int], dest: Path, structure: str = "2-4") -> None:
-    """City range widths (D-072; E-071 for 1-unit series): back-test the chosen structure's series (2–4 unit or
-    1-unit buildings) of the other cities in the case's BPS region (place files already downloaded up to the as-of
-    year), every city with a full record that averages at least PLACE_MIN_MEAN units a year, the case's own city left
-    out; one pool of centred log errors."""
-    measures, stem, label = PLACE_STRUCTURES[structure]
+def place_2_4_pool(case: dict, last: int, measures: tuple[str, ...] = ("units_2", "units_34")) -> tuple[tuple[str, str], pl.DataFrame, pl.DataFrame]:
+    """The refit pool: other cities' series (2–4 unit buildings by default; `measures` from PLACE_STRUCTURES, E-071)
+    1990–last in the case's BPS region (full record, mean ≥ PLACE_MIN_MEAN), the case's own city and every sealed city
+    left out; (region, series, eligible cities)."""
     from adapters.national import census_bps_place as bp
-    last = json.loads((data / "asof_manifest.json").read_text())["last_year"]["permits_place_annual"]
     raw = RAW_ROOT / f"bps_place_{case['id']}"
     region = bp._region(case["place"]["geoid"][:2])
     # 1990–1999 files too, so origins have full 15-year fit windows (all before the cutoff).
-    early, _ = _fetch(f"bps_place_{case['id']}", [(f"https://www2.census.gov/econ/bps/Place/{region[0]}%20Region/{region[1]}{y}a.txt", f"{region[1]}{y}a.txt") for y in range(1990, 2000)])
-    rows = [r for y in range(1990, last + 1) for r in bp._rows(raw / f"{region[1]}{y}a.txt")]
+    if case["id"] in SEALED_ROW_FILTER:  # D-102: sealed-year files in memory, sealed places' rows dropped at parse time
+        by_year, _ = region_place_rows(case["id"], region, range(1990, last + 1), cache_key=f"bps_place_{case['id']}",
+                                       purpose="refit: other cities' series (range pool)" if tuple(measures) != ("units_2", "units_34") else "refit: other cities' 2–4 unit series (range pool)")
+        rows = [r for y in range(1990, last + 1) for r in by_year[y]]
+    else:
+        early, _ = _fetch(f"bps_place_{case['id']}", [(f"https://www2.census.gov/econ/bps/Place/{region[0]}%20Region/{region[1]}{y}a.txt", f"{region[1]}{y}a.txt") for y in range(1990, 2000)])
+        rows = [r for y in range(1990, last + 1) for r in bp._rows(raw / f"{region[1]}{y}a.txt")]
     # The case's own city and every sealed city stay out of the pool (their later years are outcomes). D-087: every
     # place listed in fresh_cases.json sealed_places, pre-registered or not (the seal is permanent for fits), and
     # state-wide seals (Montana from 2024) drop those state-years.
@@ -393,6 +589,17 @@ def place_structure_refit(case: dict, data: Path, origins: list[int], dest: Path
           .filter(~pl.col("geoid").is_in(list(own))))
     full = df.group_by("geoid").agg(n=pl.len(), m=pl.col("units_total").mean()).filter((pl.col("n") == last - 1990 + 1) & (pl.col("m") >= PLACE_MIN_MEAN))
     df = df.filter(pl.col("geoid").is_in(full["geoid"].to_list()))
+    return region, df, full
+
+
+def place_structure_refit(case: dict, data: Path, origins: list[int], dest: Path, structure: str = "2-4") -> None:
+    """City range widths (D-072; E-071 for 1-unit series): back-test the chosen structure's series (2–4 unit or
+    1-unit buildings) of the other cities in the case's BPS region (place files already downloaded up to the as-of
+    year), every city with a full record that averages at least PLACE_MIN_MEAN units a year, the case's own city left
+    out; one pool of centred log errors."""
+    measures, stem, label = PLACE_STRUCTURES[structure]
+    last = json.loads((data / "asof_manifest.json").read_text())["last_year"]["permits_place_annual"]
+    region, df, full = place_2_4_pool(case, last, measures)
     tmp = _mkdir(ROOT / "outputs/retrocasts" / case["id"] / f"{stem}_backtest_data")
     df.write_parquet(tmp / "permits_county_annual.parquet", compression="snappy")
     for t in ("acs5_housing", "county_land_area"):
@@ -563,18 +770,52 @@ def last5_average(case: dict, data: Path, years: int) -> dict:
     return {"value": round(per_year * years, 1), "what": f"mean units in {label} buildings {last - 4}–{last} (as-of data) × {years} forecast years"}
 
 
+DIRECTIONAL = ("directional: a city scored on {y0}–{y1}, a sub-window of its five-year forecast; the ranges are calibrated "
+               "to five-year totals, not to totals over these years, so the score shows direction and rough size only (D-102)")
+
+
+def directional_label(forecast: dict) -> dict:
+    """{"score_label": …} for a place forecast scored on a sub-window (D-102); {} otherwise."""
+    if forecast.get("geography") == "place" and forecast.get("years"):
+        y0, y1 = forecast["years"]
+        return {"score_label": DIRECTIONAL.format(y0=y0, y1=y1)}
+    return {}
+
+
 def _case_sha(case_id: str) -> str:
     return hashlib.sha256((CASES / f"{case_id}.json").read_bytes()).hexdigest()[:16]
 
 
 def extract(run: dict, forecast: dict) -> dict:
     """The pre-registered quantity from a run: geography state|place, measure baseline|increment|with_reform|adu_gross;
-    with `years` [y0, y1], the state total over those years (run with --score-years)."""
+    with `years` [y0, y1], the state total over those years (run with --score-years), or for a place (D-102) its
+    2–4 unit total over those years, labelled directional (with_reform_2_4 or baseline_2_4); geography county_weights
+    (D-101): gross ADUs over those years in towns, as weighted shares of their counties (run with --score-weights)."""
     geo, measure, scen = forecast["geography"], forecast["measure"], forecast.get("scenario")
+    if geo == "county_weights" or forecast.get("weights"):  # D-101: towns as weighted shares of their counties
+        sy = run.get("score_years")
+        w = (sy or {}).get("scenarios", {}).get("adu_benchmark", {}).get("adu_permits_gross_weighted")
+        if geo != "county_weights" or measure != "adu_gross" or scen != "adu_benchmark" or not forecast.get("weights"):
+            raise SystemExit("county_weights: geography county_weights, measure adu_gross, scenario adu_benchmark and weights go together")
+        if not sy or sy["years"] != forecast["years"] or not w:
+            raise SystemExit("county_weights: the run must use --score-years and --score-weights for the forecast")
+        if {k: float(v) for k, v in w["weights"].items()} != {k: float(v) for k, v in forecast["weights"].items()}:
+            raise SystemExit(f"county_weights: run weights {w['weights']} differ from the case's {forecast['weights']}")
+        return {k: w[k] for k in ("p10", "p50", "p90")}
+    if forecast.get("years") and geo == "place":  # D-102: a city scored on a sub-window of its forecast (directional)
+        sy = ((run.get("place") or {}).get("structure_2_4") or {}).get("score_years")
+        if not sy or sy["years"] != forecast["years"]:
+            raise SystemExit(f"scoring years {forecast['years']} for a place: the run must use --place-structure 2-4 and --score-years for them")
+        if sy.get("label") != "directional":
+            raise SystemExit("place scoring years: the run's sub-window figures must carry the 'directional' label")
+        key = {"with_reform_2_4": "with_reform_total", "baseline_2_4": "baseline"}.get(measure)
+        if key is None:
+            raise SystemExit(f"place scoring years: measure {measure!r} not available (with_reform_2_4, baseline_2_4)")
+        return sy[key]
     if forecast.get("years"):
         sy = run.get("score_years")
         if geo != "state" or not sy or sy["years"] != forecast["years"]:
-            raise SystemExit(f"scoring years {forecast['years']}: state geography only, and the run must use --score-years for them")
+            raise SystemExit(f"scoring years {forecast['years']}: state or place geography only, and the run must use --score-years for them")
         if measure == "baseline":
             return sy["baseline"]
         # E-054 removed the double count, so the all-types total (benchmark + other types) may be scored on adu_gross.
@@ -638,26 +879,7 @@ def prereg(case_id: str) -> None:
     data = ASOF_ROOT / case_id
     man = json.loads((data / "asof_manifest.json").read_text())
     run_dir = ROOT / "outputs/retrocasts" / case_id
-    cmd = ["node", "cli/run.ts", "--state", case["state"], "--as-of", case["as_of_date"], "--data-dir", str(data.relative_to(ROOT)),
-           "--refit", str(dest.relative_to(ROOT)), "--sensitivity", "skip", "--out-dir", str(run_dir.relative_to(ROOT)),
-           "--set", f"horizon_start_year={case['horizon_start_year']}"]
-    if case.get("place"):
-        cmd += ["--place", case["place"]["geoid"], "--place-county", case["place"]["county"]]
-        if case["place"].get("structure"):
-            cmd += ["--place-structure", case["place"]["structure"]]
-        if case["place"].get("components"):
-            cmd += ["--place-components", ",".join(case["place"]["components"])]
-    if case.get("lot_size_reference_county"):  # E-071: the minimum-lot-size scenario, priced against this county
-        ref = str(case["lot_size_reference_county"])
-        if not (len(ref) == 5 and ref.isdigit()):
-            raise SystemExit(f"{case_id}: lot_size_reference_county must be a 5-digit county FIPS")
-        if ref != (case.get("place") or {}).get("county") and not case.get("lot_size_reference_note"):
-            raise SystemExit(f"{case_id}: lot_size_reference_county differs from place.county; say why in lot_size_reference_note")
-        cmd += ["--lot-size", ref]
-    for k, val in (case.get("pins") or {}).items():  # case-level settings, e.g. the benchmark's unit cap
-        cmd += ["--set", f"{k}={val}"]
-    if case["forecast"].get("years"):
-        cmd += ["--score-years", "-".join(map(str, case["forecast"]["years"]))]
+    cmd = run_command(case, data, run_dir, dest)
 
     def run_model(extra: list[str], out: Path) -> dict:
         out.mkdir(parents=True, exist_ok=True)
@@ -700,6 +922,9 @@ def prereg(case_id: str) -> None:
         **(fresh or {}),
         **({"headline_score": case["headline_score"]} if case.get("headline_score") else {}),
         "case_id": case_id, "label": case["label"], "reform": case["reform"], "reform_date": case["reform_date"], "as_of_date": case["as_of_date"],
+        **directional_label(case["forecast"]),
+        **({"place_counties": {k: case["place"][k] for k in ("primary_county", "other_counties", "primary_county_home_share", "primary_county_share_source")}}
+           if (case.get("place") or {}).get("primary_county") else {}),
         "forecast_quantity": case["forecast"], "forecast_years": run["forecast_years"], "forecast_80pct": extract(run, case["forecast"]),
         "reported_not_scored": also, "scoring_rule": case["scoring_rule"], "run_id": run["run_id"],
         **({"diagnostic_not_scored": diagnostic} if diagnostic else {}), "reproduce": f"uv run python -m pipeline.retrocast build {case_id} && " + " ".join(cmd),
@@ -954,9 +1179,13 @@ def score(case_id: str) -> None:
     loaded = getattr(importlib.import_module(mod), fn)(case)  # the loader calls may_load_outcomes itself, too
     actual, outcome_notes = (loaded["value"], {k: v for k, v in loaded.items() if k != "value"}) if isinstance(loaded, dict) else (loaded, {})
     f = pre["forecast_80pct"]
-    res = {"case_id": case_id, "label": case["label"], "actual": actual, "outcome_notes": outcome_notes, "forecast_80pct": f, "inside_80pct": f["p10"] <= actual <= f["p90"],
+    res = {"case_id": case_id, "label": case["label"], **directional_label(case["forecast"]), "actual": actual, "outcome_notes": outcome_notes, "forecast_80pct": f, "inside_80pct": f["p10"] <= actual <= f["p90"],
            "log_error": round(math.log((actual + 1) / (f["p50"] + 1)), 4),
            "proper_scores": proper_scores(f, actual),
+           # D-101: a no-reform comparator the case pre-registered and the loader supplies, scored as a zero-width range.
+           **({"no_reform_comparator_scores": {**outcome_notes["no_reform_comparator"],
+                                              **proper_scores({k: outcome_notes["no_reform_comparator"]["value"] for k in ("p10", "p50", "p90")}, actual)}}
+              if isinstance(outcome_notes.get("no_reform_comparator"), dict) else {}),
            **({"fresh_rule": apply_fresh_rule(pre["pass_fail_rule"], f, pre["benchmarks"], actual)} if pre.get("label") == "fresh" else {}),
            **({"external_timestamp": ext} if ext else {}),
            "prereg_commit": _git("log", "-1", "--format=%H %cI", "--", rel), "prereg_on_remote": remotes.split()[0],

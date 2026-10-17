@@ -658,3 +658,42 @@ def test_score_refuses_a_fresh_case_without_its_timestamp_before_loading_outcome
     monkeypatch.setattr(R.importlib, "import_module", lambda m: (_ for _ in ()).throw(AssertionError("outcome loader reached")))
     with pytest.raises(SystemExit, match="prereg/f"):
         R.score("f")
+
+
+def test_extract_county_weights_for_town_cases():
+    # D-101: towns scored as weighted shares of their counties' gross ADUs over the scoring years.
+    w = {"33011": 0.1, "33015": 0.2}
+    run = {"score_years": {"years": [2018, 2019], "scenarios": {"adu_benchmark": {
+        "adu_permits_gross": {"p10": 1, "p50": 9, "p90": 99},
+        "adu_permits_gross_weighted": {"p10": 1, "p50": 2, "p90": 4, "weights": dict(w)}}}}}
+    f = {"geography": "county_weights", "measure": "adu_gross", "scenario": "adu_benchmark", "years": [2018, 2019], "weights": w}
+    assert R.extract(run, f) == {"p10": 1, "p50": 2, "p90": 4}
+    with pytest.raises(SystemExit):
+        R.extract(run, f | {"weights": {"33011": 0.1, "33015": 0.3}})  # run made with other weights
+    with pytest.raises(SystemExit):
+        R.extract(run, f | {"measure": "increment"})  # weighted gross only
+    with pytest.raises(SystemExit):
+        R.extract(run, f | {"geography": "state"})  # weights belong to the county_weights geography
+    no_w = {"score_years": {"years": [2018, 2019], "scenarios": {"adu_benchmark": {"adu_permits_gross": {"p50": 9}}}}}
+    with pytest.raises(SystemExit):
+        R.extract(no_w, f)  # run made without --score-weights
+
+
+def test_nh_town_loader_gated_and_totals_only(monkeypatch, tmp_path):
+    from pipeline import retrocast_outcomes as O
+    case = {"id": "nh_adu_2017", "reform_date": "2017-06-01",
+            "outcome": {"years": [2018, 2019], "towns": ["A", "B"], "measure": "permits_issued"}}
+    monkeypatch.setattr(O, "may_load_outcomes", lambda c: False)
+    with pytest.raises(SystemExit, match="sealed"):
+        O.nh_adu_town_permits(case)
+    monkeypatch.setattr(O, "may_load_outcomes", lambda c: True)
+    rows = ["state,town,county,year,adu_count,measure", "NH,A,X,2016,1,permits_issued", "NH,B,Y,2016,2,permits_issued",
+            "NH,A,X,2018,3,permits_issued", "NH,B,Y,2018,4,permits_issued", "NH,A,X,2019,5,permits_issued",
+            "NH,B,Y,2019,6,permits_issued", "NH,A,X,2019,99,completed", "NH,C,Z,2019,99,permits_issued"]
+    (tmp_path / "nh_towns_se.csv").write_text("\n".join(rows) + "\n")
+    monkeypatch.setenv("GLASSBOX_ADU_TRANSFER_DIR", str(tmp_path))
+    r = O.nh_adu_town_permits(case)
+    assert (r["value"], r["by_year_over_towns"], r["no_reform_comparator"]["value"]) == (18, {2018: 7, 2019: 11}, 6)
+    (tmp_path / "nh_towns_se.csv").write_text("\n".join(rows[:-3]) + "\n")  # B 2019 missing: no imputation
+    with pytest.raises(SystemExit, match="missing"):
+        O.nh_adu_town_permits(case)

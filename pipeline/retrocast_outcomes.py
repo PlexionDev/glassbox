@@ -2,6 +2,7 @@
 
 What:   ca_adu_permits — California ADU permits reported to HCD (Annual Progress Reports, Table A2, ADU unit category,
         permits issued in the report year), summed over every county for the case's outcome years.
+        nh_adu_town_permits — New Hampshire town annual reports, ADU permits issued in the case's towns (D-101).
 Why:    `python -m pipeline.retrocast score <case>` compares this with the pre-registered forecast, once.
 """
 
@@ -12,7 +13,7 @@ from pathlib import Path
 import polars as pl
 
 from pipeline.http import sha256_of
-from pipeline.retrocast import may_load_outcomes
+from pipeline.retrocast import _fetch_bytes, may_load_outcomes  # noqa: F401 (_fetch_bytes: one in-memory download, D-078/D-102)
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -37,18 +38,47 @@ def ca_adu_permits(case: dict) -> dict:
             "table_sha256": sha256_of(path)}
 
 
-# Sealing exceptions (D-078, Paul): cases whose outcome may be read from region files that also hold a sealed place's
-# outcome years, through `_filtered_place_rows` only — each file is held in memory, every row but the case place's is
-# discarded unread, and nothing is written to disk or displayed.
-SEALING_EXCEPTIONS = {"mpls_2040_2019": "D-078"}
+def nh_adu_town_permits(case: dict) -> dict:
+    """ADU permits issued in the case's New Hampshire towns over the outcome years, summed over towns (D-101), from the
+    town-report file compiled for the ADU transfer test (folder GLASSBOX_ADU_TRANSFER_DIR, not committed while its terms
+    are confirmed). Also the same towns' permits in the year before the law (the pre-registered no-reform comparator).
+    Every town-year must be present (no imputation); only totals over towns are returned, never a town's own count."""
+    _gate(case)
+    import csv
+    import os
+    folder = os.environ.get("GLASSBOX_ADU_TRANSFER_DIR", "")
+    path = Path(folder) / "nh_towns_se.csv"
+    if not folder or not path.exists():
+        raise SystemExit("set GLASSBOX_ADU_TRANSFER_DIR to the folder holding nh_towns_se.csv")
+    o = case["outcome"]
+    y0, y1 = o["years"]
+    towns, measure = set(o["towns"]), o["measure"]
+    comp_year = int(case["reform_date"][:4]) - 1
+    want = {(t, y) for t in towns for y in [*range(y0, y1 + 1), comp_year]}
+    got: dict[tuple[str, int], int] = {}
+    with path.open(newline="") as f:
+        for r in csv.DictReader(f):
+            k = (r["town"], int(r["year"]))
+            if r["state"] == "NH" and r["measure"] == measure and k in want:
+                if k in got:
+                    raise SystemExit(f"{case['id']}: two {measure} rows for {k}")
+                got[k] = int(r["adu_count"])
+    missing = sorted(want - set(got))
+    if missing:
+        raise SystemExit(f"{case['id']}: town-years missing from {path.name}: {missing}")
+    by_year = {y: sum(got[(t, y)] for t in towns) for y in range(y0, y1 + 1)}
+    pre = sum(got[(t, comp_year)] for t in towns)
+    return {"value": sum(by_year.values()), "by_year_over_towns": by_year, "towns": sorted(towns), "measure": measure,
+            "no_reform_comparator": {"what": f"the same towns' {measure} in {comp_year} (before the law) × {y1 - y0 + 1} years",
+                                     "value": pre * (y1 - y0 + 1)},
+            "file": path.name, "file_sha256": sha256_of(path)}
 
 
-def _fetch_bytes(url: str) -> bytes:
-    import urllib.request
-    from pipeline.http import user_agent
-    req = urllib.request.Request(url, headers={"User-Agent": user_agent()})
-    with urllib.request.urlopen(req, timeout=120) as r:
-        return r.read()
+# Sealing exceptions (D-078, D-102; Paul): cases whose outcome may be read from region files that also hold a sealed
+# place's outcome years, through `_filtered_place_rows` only — each file is held in memory, every row but the case
+# place's is discarded unread, and nothing is written to disk or displayed. D-102 adds Portland (West files 2022–2025:
+# Spokane, Montana) and Austin (South files 2024–2025: Raleigh), both TUNING cases.
+SEALING_EXCEPTIONS = {"mpls_2040_2019": "D-078", "portland_rip_2020": "D-102", "austin_home_2023": "D-102"}
 
 
 def _filtered_place_rows(data: bytes, state_fips: str, fips_place: str) -> list[dict]:
@@ -86,11 +116,13 @@ def place_units_1(case: dict) -> dict:
 def _place_units(case: dict, measures: tuple[str, ...]) -> dict:
     _gate(case)
     from adapters.national import census_bps_place as bp
-    from pipeline.retrocast import _fetch, sealed_places
+    from pipeline.retrocast import _fetch, sealed_places, unscored_seals
     y0, y1 = case["outcome"]["years"]
     geoid = case["place"]["geoid"]
     region = bp._region(geoid[:2])
-    blocking = [s["case_id"] for s in sealed_places()  # region files hold every place
+    # D-102 cases: files holding any seal not yet scored are read in memory only; others refuse on unregistered seals.
+    seals = unscored_seals() if SEALING_EXCEPTIONS.get(case["id"]) == "D-102" else sealed_places()
+    blocking = [s["case_id"] for s in seals  # region files hold every place
                 if s["case_id"] != case["id"] and bp._region(s.get("state") or s["geoid"][:2]) == region and y1 >= s["first_sealed_year"]]
     if blocking and case["id"] not in SEALING_EXCEPTIONS:
         raise SystemExit(f"{case['id']}: {region[0]} region place files for {y0}–{y1} hold sealed outcome years of {', '.join(blocking)}")
@@ -105,9 +137,14 @@ def _place_units(case: dict, measures: tuple[str, ...]) -> dict:
             del data  # the whole file, other places included, is dropped here; nothing was written or shown
             if not rows:
                 raise SystemExit(f"{case['id']}: no {y} row for place {geoid}")
+            if SEALING_EXCEPTIONS[case["id"]] != "D-078":  # the D-078 record keeps its shape
+                files[-1].update({"year": y, "storage": "memory only", "rows_kept": len(rows)})
             by_year[y] = sum(sum(r[m] for m in measures) for r in rows)
+        if SEALING_EXCEPTIONS[case["id"]] != "D-078":  # D-102 reads are logged (the D-078 score predates the log)
+            from pipeline.retrocast import log_sealed_read
+            log_sealed_read(case["id"], SEALING_EXCEPTIONS[case["id"]], "score: the case place's own outcome rows", region[0], files)
         return {"value": sum(by_year.values()), "by_year": by_year, "files_sha256": files,
-                "sealing_exception": f"{SEALING_EXCEPTIONS[case['id']]}: region files held in memory only; rows of {', '.join(blocking)} and every other place discarded unread"}
+                "sealing_exception": f"{SEALING_EXCEPTIONS[case['id']]}: region files held in memory only; rows of {', '.join(sorted(set(blocking)))} and every other place discarded unread"}
     src = {"fetch": {"places": [geoid], "years": [y0, y1]}}
     raw, recs = _fetch(f"bps_place_{case['id']}_outcome", bp.files(src))
     df = bp.clean(raw, src).filter(pl.col("geoid") == geoid)

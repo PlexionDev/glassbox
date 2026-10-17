@@ -45,17 +45,55 @@ def files(source: dict) -> list[tuple[str, str]]:
     return [(f"https://www2.census.gov/econ/bps/Place/{name}%20Region/{rr}{y}a.txt", f"{rr}{y}a.txt") for name, rr in regions for y in _years(source)]
 
 
-def _rows(path: Path) -> list[dict]:
+def _rows(path: Path, drop=None, dropped: dict | None = None, require: tuple[str, ...] = ()) -> list[dict]:
     with path.open(newline="", encoding="latin-1") as f:
-        recs = list(csv.reader(f))
-    fips_col = recs[0].index("FIPS Place") if "FIPS Place" in recs[0] else None
+        return parse_rows(f, drop, dropped, require)
+
+
+def parse_rows(lines, drop=None, dropped: dict | None = None, require: tuple[str, ...] = ()) -> list[dict]:
+    """Rows of one place file (an open file or any iterable of lines; the first record is the header).
+
+    `drop(year, state_fips, fips_place)` (D-102): returns the id of the seal a row falls under, or None. Such a row is
+    skipped as soon as its identifiers (survey year, state, BPS ID, FIPS place) are read — no other field of it is
+    parsed, and it is never returned; only its count goes into `dropped` (seal id → rows). A row sharing its state and
+    BPS ID with a sealed row of the same file (one survey year per file) is dropped too, in case a part of a sealed
+    place lacks its FIPS place code. A file without the FIPS place column (before 2007) cannot be filtered this way and
+    is refused if `drop` is given. `require`: seal ids that must match at least one row, checked on identifiers alone
+    before any value is parsed (a seal matching nothing means its rows could not be identified: the file is refused)."""
+    reader = csv.reader(lines)
+    header = next(reader, None) or []
+    fips_col = header.index("FIPS Place") if "FIPS Place" in header else None
+    if drop is not None and fips_col is None:
+        raise ValueError("BPS place file without a FIPS Place column: sealed rows cannot be identified, so it is not read (D-102)")
+    recs = [rec for rec in reader if len(rec) >= 30 and rec[0].strip().isdigit()]
+
+    def ident(rec: list[str]) -> tuple[int, str, str, str]:
+        y = int(rec[0])  # 1990s files carry a survey date like "9499" (two-digit year + "99")
+        fp = rec[fips_col].strip() if fips_col is not None else ""
+        return (y if 1900 <= y <= 2100 else 1900 + y // 100, rec[1].strip().zfill(2), rec[2].strip(), fp.zfill(5) if fp and drop is not None else fp)
+
+    sealed_ids: dict[tuple[str, str], str] = {}
+    if drop is not None and len({ident(rec)[0] for rec in recs}) > 1:  # one survey year per file; a garbled year could slip a seal
+        raise ValueError("BPS place file with more than one survey year: sealed rows cannot be dated, so it is not read (D-102)")
+    if drop is not None:  # identifiers only: which BPS IDs carry a sealed place's rows in this file
+        for rec in recs:
+            y, st, bid, fp = ident(rec)
+            seal = drop(y, st, fp)
+            if seal is not None:
+                sealed_ids[(st, bid)] = seal
+    missing = sorted(set(require) - set(sealed_ids.values()))
+    if missing:
+        raise ValueError(f"no row matched the seal of {', '.join(missing)}")
     out = []
     for rec in recs:
-        if len(rec) < 30 or not rec[0].strip().isdigit():
-            continue
-        y = int(rec[0])  # 1990s files carry a survey date like "9499" (two-digit year + "99")
-        row = {"year": y if 1900 <= y <= 2100 else 1900 + y // 100, "state_fips": rec[1].strip().zfill(2), "bps_id": rec[2].strip(), "place_name": rec[-25].strip(),
-               "fips_place": rec[fips_col].strip() if fips_col is not None else ""}
+        y, st, bid, fp = ident(rec)
+        if drop is not None:
+            seal = drop(y, st, fp) or sealed_ids.get((st, bid))
+            if seal is not None:
+                if dropped is not None:
+                    dropped[seal] = dropped.get(seal, 0) + 1
+                continue  # a sealed place's row in a sealed year: discarded unread
+        row = {"year": y, "state_fips": st, "bps_id": bid, "place_name": rec[-25].strip(), "fips_place": fp}
         row.update(zip(MEASURES, (int(x) for x in rec[-24:-12])))
         out.append(row)
     return out
@@ -67,6 +105,13 @@ def clean(raw_dir: Path, source: dict) -> pl.DataFrame:
     for name, rr in sorted({_region(p[:2]) for p in want}):
         for y in _years(source):
             by_year.setdefault(y, []).extend(_rows(raw_dir / f"{rr}{y}a.txt"))
+    return clean_rows(by_year, source)
+
+
+def clean_rows(by_year: dict[int, list[dict]], source: dict) -> pl.DataFrame:
+    """The table from rows already parsed, by year (`clean` on files; D-102 builds pass rows read through the
+    sealed-row filter)."""
+    want = {str(p) for p in source["fetch"]["places"]}
     # BPS ID per wanted place, from the years that carry the FIPS place code.
     ids: dict[str, set[str]] = {p: set() for p in want}
     for rows in by_year.values():
