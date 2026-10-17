@@ -1,0 +1,236 @@
+version: lever-manufactured-housing-v1
+# P1 lever 5, manufactured and modular housing (E-087, D-123). Read ONLY when cli/run.ts gets
+# --manufactured road301|va_hb655|id_h800|ut_sb168; this sub-folder is not loaded with assumptions/*.yaml, so no other
+# run changes. Statute terms come from validation/statute_register.json (verified or corrected entries, corrections
+# applied) and are coded in model/src/manufactured.ts, not here.
+# Three channels: parity (manufactured homes allowed where single-family homes are: M1 + M2), the federal chassis rule
+# (M2) and a statewide modular code (M2). Manufactured homes are NOT in Census building-permit counts; modular homes are.
+# Base for the chassis channel: validation/manufactured_shipments.json (pipeline/mh_shipments.py; state totals only).
+parameters:
+  # ---------------------------------------------------------------- parity: cost and value of a manufactured home (M2)
+  - id: mh_cost_ratio_per_sqft
+    label: "Price per square foot of a new manufactured home ÷ that of a new site-built single-family home, land excluded"
+    value: 0.50
+    distribution: { type: triangular, min: 0.476, mode: 0.50, max: 0.524 }
+    units: ratio
+    source: >-
+      U.S. Census Bureau, Manufactured Housing Survey (HUD-sponsored), "Cost & Size Comparisons: New Manufactured Homes
+      and New Single-Family Site-Built Homes, 2014 - 2024" (www2.census.gov/programs-surveys/mhs/tables/time-series/
+      sitebuiltvsmh.xlsx, retrieved 2026-10-17, SHA-256 42e8b0c9...); public domain. Glassbox calculation.
+    citation: >-
+      Manufactured average cost per sq ft ÷ site-built average price per sq ft excluding land: 2019 56.56 / 118.91 =
+      0.476; 2020 59.14 / 123.45 = 0.479; 2021 72.21 / 144.89 = 0.498; 2022 87.79 / 167.48 = 0.524; 2023 86.62 / 165.94
+      = 0.522; 2024 84.45 / 168.86 = 0.500. Manufactured prices are reported by dealers "instructed to include dealer
+      set-up costs" (MHS glossary) and leave out other work to make a home ready to occupy.
+    rationale: >-
+      The structure part of the value-gap lens's cost floor (permit valuation ÷ its share of the builder's price
+      excluding the lot) is the same concept as the site-built price per square foot excluding land. Equal floor area
+      is assumed; the survey's site-built homes are larger (2,404 vs 1,460 sq ft in 2024). Smaller homes usually cost
+      more per foot, so the measured ratio likely overstates a same-size manufactured home's cost a little (a small
+      bias under); the direction is not measured.
+    evidence: derived
+    last_reviewed: 2026-10-17
+
+  - id: mh_site_cost_share
+    label: "Site work the survey price leaves out (permanent foundation, utility connections, site preparation, transport beyond dealer set-up, permits), as a share of the site-built structure price"
+    value: 0.20
+    distribution: { type: triangular, min: 0.10, mode: 0.20, max: 0.35 }
+    units: share of the site-built structure price
+    source: Judgment
+    citation: judgment (no public-domain measure of foundation and site costs for manufactured homes on private lots was found)
+    rationale: >-
+      Virginia's parity covers only homes converted to real property, which needs a permanent foundation. With the
+      price ratio, a manufactured home costs about 0.6-0.85 of a site-built structure of the same size.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: mh_design_standard_share
+    label: "Idaho variant: cost of local placement standards for manufactured homes (foundation skirting, roof pitch up to 3:12, siding, garage parity), as a share of the site-built structure price"
+    value: 0.03
+    distribution: { type: triangular, min: 0.0, mode: 0.03, max: 0.10 }
+    units: share of the site-built structure price
+    source: Judgment
+    citation: "judgment; the standards themselves are in the register (ID-H800-2026, Idaho Code 67-6509A)"
+    rationale: Virginia allows design standards only if they apply to every home (no manufactured-home add-on); Idaho allows standards aimed at manufactured homes. Garage parity is the costly item where it applies.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: mh_value_discount
+    label: "Value of a manufactured home on its own lot below a site-built home of the same size (appraisal, financing, buyer preference)"
+    value: 0.15
+    distribution: { type: triangular, min: 0.05, mode: 0.15, max: 0.30 }
+    units: share of value
+    source: Judgment
+    citation: judgment (no public-domain hedonic estimate was found for new homes on owned land)
+    rationale: >-
+      Most new manufactured homes are titled as personal property (78% in 2024: Census MHS cost and size comparison table, "Titled as Personal Property") and financed as chattel at
+      higher rates; homes converted to real property on owned land (the Virginia condition) sit at the low end.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  # ---------------------------------------------------------------- parity: where it reaches (M1) and who takes it up
+  - id: mh_barred_share_rural
+    label: "Rural counties: share of single-family lots where a manufactured home on its own lot is barred or effectively barred today"
+    value: 0.20
+    distribution: { type: triangular, min: 0.05, mode: 0.20, max: 0.50 }
+    units: share of single-family lots
+    source: Judgment
+    citation: judgment; no public map of local manufactured-home rules was found
+    rationale: >-
+      Rural and agricultural districts usually allow them. Current state law in the run's state is NOT encoded (for
+      example Pennsylvania's MPC 604(4) and New Hampshire's RSA 674:32 are not in the statute register): this range
+      carries it, so New Hampshire, whose law already requires reasonable siting opportunities, may be overstated.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: mh_barred_share_suburban
+    label: "Suburban counties: share of single-family lots where a manufactured home on its own lot is barred or effectively barred today"
+    value: 0.50
+    distribution: { type: triangular, min: 0.20, mode: 0.50, max: 0.80 }
+    units: share of single-family lots
+    source: Judgment
+    citation: judgment
+    rationale: Exclusion by district, minimum size, roof-pitch, width or design rules is common in suburban single-family districts.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: mh_barred_share_urban
+    label: "Urban counties: share of single-family lots where a manufactured home on its own lot is barred or effectively barred today"
+    value: 0.50
+    distribution: { type: triangular, min: 0.20, mode: 0.50, max: 0.80 }
+    units: share of single-family lots
+    source: Judgment
+    citation: judgment
+    rationale: As suburban; few vacant single-family lots, which the take-up share carries.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: mh_historic_share
+    label: "Share of single-family lots in historic districts (carved out by both parity laws)"
+    value: 0.03
+    distribution: { type: triangular, min: 0.0, mode: 0.03, max: 0.10 }
+    units: share of single-family lots
+    source: Judgment
+    citation: judgment
+    rationale: Local historic districts cover a small share of single-family lots outside old cores.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: mh_take_share_rural
+    label: "Rural counties: share of newly penciling single-family homes buyers, lenders and appraisers take up as manufactured homes"
+    value: 0.50
+    distribution: { type: triangular, min: 0.20, mode: 0.50, max: 0.80 }
+    units: share
+    source: Judgment
+    citation: judgment
+    rationale: Manufactured homes already have a market and dealers in rural counties.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: mh_take_share_suburban
+    label: "Suburban counties: share of newly penciling single-family homes taken up as manufactured homes"
+    value: 0.25
+    distribution: { type: triangular, min: 0.10, mode: 0.25, max: 0.50 }
+    units: share
+    source: Judgment
+    citation: judgment
+    rationale: Covenants, neighbour objections and appraisal comparables hold take-up down where few manufactured homes stand.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: mh_take_share_urban
+    label: "Urban counties: share of newly penciling single-family homes taken up as manufactured homes"
+    value: 0.10
+    distribution: { type: triangular, min: 0.0, mode: 0.10, max: 0.30 }
+    units: share
+    source: Judgment
+    citation: judgment
+    rationale: Few vacant lots, delivery and crane access, and little market.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: mh_ramp_years
+    label: "Years for the response to reach its full level (dealers, lenders and local permit practice adjust)"
+    value: 3
+    distribution: { type: triangular, min: 2, mode: 3, max: 5 }
+    units: years
+    source: Judgment
+    citation: judgment
+    rationale: Slower than the fee benchmark's 1-3 years because a new home type needs dealers, lenders and appraisers in places that had none.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  # ---------------------------------------------------------------- chassis (federal Sec. 301; M2)
+  - id: mh_chassis_saving_usd
+    label: "Net cost saved per manufactured home built without a permanent chassis"
+    value: 5000
+    distribution: { type: triangular, min: 0, mode: 5000, max: 10000 }
+    units: USD per home
+    source: Judgment
+    citation: >-
+      judgment. The often-quoted 5,000-10,000 USD per home (policy catalog lead; trade press) has no public-domain
+      measure behind it that we could find; HUD's Next-Generation Manufactured Housing Action Plan (2026) gives no
+      figure. The minimum 0 allows a chassis-free home to need its own transport frame or crane set that offsets the
+      steel saved.
+    rationale: Labelled judgment, not a verified figure.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: mh_chassis_delay_years
+    label: "Years after the start of 2027 before chassis-free HUD-code homes are sold (HUD standards under 42 U.S.C. 5403(a)(7))"
+    value: 2
+    distribution: { type: triangular, min: 1, mode: 2, max: 4 }
+    units: years
+    source: Judgment
+    citation: "judgment; the register notes the change needs HUD standards first (US-PL119-101-2026); HUD's action plan lists the Part 3280 update without a date"
+    rationale: The consensus committee proposes, HUD rules; standards in 2028-2031.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: mh_home_price_usd
+    label: "Average sales price of a new manufactured home (home and dealer set-up, no land)"
+    value: 124300
+    distribution: { type: triangular, min: 123300, mode: 124300, max: 127300 }
+    units: USD per home
+    source: U.S. Census Bureau, Manufactured Housing Survey, cost and size comparison table (as mh_cost_ratio_per_sqft)
+    citation: "All homes: 2022 127,300; 2023 124,300; 2024 123,300 USD"
+    rationale: The chassis saving is taken as a share of the home's price without land (an upward bias where the buyer also pays for a lot, disclosed).
+    evidence: derived
+    last_reviewed: 2026-10-17
+
+  # ---------------------------------------------------------------- statewide modular code (M2)
+  - id: mod_share_1unit_northeast
+    label: "Northeast: modular share of new single-family homes completed"
+    value: 0.04
+    distribution: { type: triangular, min: 0.03, mode: 0.04, max: 0.05 }
+    units: share of new single-family homes
+    source: >-
+      U.S. Census Bureau, Characteristics of New Housing, "Type of Construction Method of New Single-Family Houses
+      Completed" (www.census.gov/construction/chars/xls/conmethod_cust.xls, retrieved 2026-10-17, SHA-256
+      73da1282...); public domain
+    citation: "Northeast percent modular 2021-2025: 4, 5, 4, 3, 5"
+    rationale: Modular homes are built to the state or local building code and counted in building permits.
+    evidence: derived
+    last_reviewed: 2026-10-17
+
+  - id: mod_share_1unit_other
+    label: "Other regions: modular share of new single-family homes completed"
+    value: 0.01
+    distribution: { type: triangular, min: 0.009, mode: 0.01, max: 0.012 }
+    units: share of new single-family homes
+    source: Census Characteristics of New Housing, as mod_share_1unit_northeast; Glassbox calculation
+    citation: "United States less the Northeast, 2021-2025 (thousands): (10-2)/(970-61) = 0.9%, 0.9%, 1.0%, 1.2%, 1.1%; US percent modular 1% each year"
+    rationale: As above.
+    evidence: derived
+    last_reviewed: 2026-10-17
+
+  - id: mod_code_saving_share
+    label: "Cost saved on a modular home's structure by one statewide code with state approval and third-party inspection"
+    value: 0.02
+    distribution: { type: triangular, min: 0.0, mode: 0.02, max: 0.05 }
+    units: share of the structure price
+    source: Judgment
+    citation: judgment (the levers library records little measured evidence on cost savings from code uniformity)
+    rationale: Fewer local plan reviews and re-inspections of factory-sealed modules; no switch from site-built to modular is modeled.
+    evidence: judgment
+    last_reviewed: 2026-10-17

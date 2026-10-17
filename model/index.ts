@@ -24,3 +24,4 @@ export * from "./src/lotSizeCap.ts";
 export * from "./src/rentPrice.ts";
 export * from "./src/approvalClock.ts";
 export * from "./src/singleStair.ts";
+export * from "./src/manufactured.ts";

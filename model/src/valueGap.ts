@@ -71,6 +71,9 @@ export interface ValueGapCounty {
 
 export interface ValueGapResult {
   costFloor: Float64Array;
+  /** The structure part of the cost floor (builder's price excluding the lot, hazards applied), per draw. Internal: read by
+   * the manufactured-housing lever (E-087) and not written to any output. */
+  structure: Float64Array;
   marketValue: Float64Array;
   /** Price affordable to a typical new-home buyer (between the 60th and 80th income percentiles). */
   affordablePrice: Float64Array;
@@ -112,7 +115,7 @@ export function valueGap(c: ValueGapCounty, p: Draws, treasury10y: number, draws
   // Calibration multiplier on the lot (D-061): the least-measured part of the floor.
   const landProfit = v("vg_land_profit_multiplier");
   const out: ValueGapResult = {
-    costFloor: new Float64Array(draws), marketValue: new Float64Array(draws), affordablePrice: new Float64Array(draws), affordableAtMedian: new Float64Array(draws),
+    costFloor: new Float64Array(draws), structure: new Float64Array(draws), marketValue: new Float64Array(draws), affordablePrice: new Float64Array(draws), affordableAtMedian: new Float64Array(draws),
     valueCeiling: new Float64Array(draws), gap: new Float64Array(draws), rehabGap: new Float64Array(draws),
     vacantChangePerYear: 0, netVacantReturnsPerYear: new Float64Array(draws), rehabPaysShare: new Float64Array(draws),
   };
@@ -135,7 +138,7 @@ export function valueGap(c: ValueGapCounty, p: Draws, treasury10y: number, draws
     // Where new homes sell, their observed value already reflects what buyers (with income and equity) pay;
     // where none sold recently, the national premium is capped by what a typical new-home buyer can afford.
     const ceiling = c.newHomeValue > 0 ? market : Math.min(market, afford);
-    out.costFloor[d] = floor; out.marketValue[d] = market; out.affordablePrice[d] = afford; out.valueCeiling[d] = ceiling; out.gap[d] = floor - ceiling;
+    out.costFloor[d] = floor; out.structure[d] = structure; out.marketValue[d] = market; out.affordablePrice[d] = afford; out.valueCeiling[d] = ceiling; out.gap[d] = floor - ceiling;
     out.affordableAtMedian[d] = affordablePrice(c.medianHouseholdIncome, mortgage, dti[d]!, down[d]!, c.propertyTaxRate, c.homeownersInsurance[d]!, pmi[d]!);
     // Rehab lens: buy a long-term vacant home and rehab it; it pays if a rehabbed home is worth more than that.
     const rehabCost = c.medianValue * acq[d]! + rehab[d]!;
