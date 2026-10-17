@@ -72,7 +72,7 @@ clauses:
         reading: >-
           Caveat: section 107 also lists "home rule municipality", and Philadelphia and Pittsburgh both have
           home rule charters. The exclusion follows the standard reading that the Planning Code does not govern
-          cities of the first and second class; Rep. Inglis's office has been asked to confirm.
+          cities of the first and second class; the reading is being confirmed.
     values: {cities_of_first_class: false, cities_of_second_class: false, municipalities_excluded: Philadelphia and Pittsburgh (see municipal_exclusions)}
     model:
       kind: flag

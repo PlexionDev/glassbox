@@ -177,7 +177,7 @@ def test_sb1346_home_rule_caveat_sits_in_its_own_definition():
     sb = load("sb1346")
     j = next(c for c in sb["clauses"] if c["id"] == "jurisdiction")
     cav = [x for x in j["supporting_citations"] if x.get("caveat")]
-    assert len(cav) == 1 and "home rule municipality" in cav[0]["quote"] and "Inglis" in cav[0]["reading"]
+    assert len(cav) == 1 and "home rule municipality" in cav[0]["quote"] and "being confirmed" in cav[0]["reading"]
     for name in ["hb2186", "hb2185", "hb2155"]:
         assert "caveat" not in json.dumps(load(name)).lower()
 
