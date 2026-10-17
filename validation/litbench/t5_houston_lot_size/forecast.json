@@ -1,0 +1,70 @@
+{
+ "test_id": "t5_houston_lot_size",
+ "decision": "D-115",
+ "spec_decision": "D-112",
+ "spec_sha256": "3c4f3d2d066cd1e2383face4273557da0fba110bfe7f7a2fbad848a6c0dd9fc1",
+ "label": "tuning",
+ "written_at": "2026-10-17T17:19:59+00:00",
+ "code_commit": "205d00afcbd2324c1d758a5e4e4521f03a89ded6",
+ "pinned_model_commit": "39a9551",
+ "run_ids": [
+  "acefe0d68a2d"
+ ],
+ "inputs_sha256": "5e420d4b23822f45cf459ca7ff4832406ef44d29658113dce57841da60f78fc7",
+ "blindness": "Written by the model agent (D-115) before any sealed estimate was opened; the sealed file, docs/LITERATURE-BENCHMARKS.md, docs/EVIDENCE-BASE.md, validation/evidence/ and the paper were not read.",
+ "headline": "Glassbox gross small-lot homes on split lots, City of Houston (outside Loop 610 by construction), 2014-2020: median 2,905 (80% range 1,087-6,620)",
+ "forecast": {
+  "quantity": "gross small-lot homes added by the lot-size scenario (homes on split lots, u per split, not net of the demolished house), City of Houston, cumulative 2014-2020",
+  "primary_units": {
+   "p10": 1087,
+   "p50": 2905,
+   "p90": 6620
+  },
+  "primary_basis": "structure_1.min_lot_size_gross_homes_all: every home in the new small-lot buildings, before substitution (homes on split lots, u per split, the spec's definition)"
+ },
+ "also_reported": {
+  "gross_net_of_substitution": {
+   "p10": 843,
+   "p50": 2262,
+   "p90": 5169,
+   "basis": "structure_1.min_lot_size_gross_homes_added: less homes built anyway (already in the baseline); the part that enters the with-reform total"
+  },
+  "net_of_demolitions_and_substitution": {
+   "p10": 512,
+   "p50": 1399,
+   "p90": 3239,
+   "basis": "place.scenarios.min_lot_size.increment_vs_baseline_five_year (horizon 2014-2020 despite the key's name): (u - 1) per split, net of substitution; the run does not report a figure net of demolitions only"
+  },
+  "with_reform_1_unit_total_2014_2020": {
+   "p10": 11492,
+   "p50": 22619,
+   "p90": 48627,
+   "basis": "the D-098 with-reform City 1-unit permits over 2014-2020 (no paper comparator)"
+  },
+  "baseline_1_unit_total_2014_2020": {
+   "p10": 8871,
+   "p50": 19846,
+   "p90": 45410
+  }
+ },
+ "method": {
+  "scenario": "E-071 minimum-lot-size scenario (--lot-size 48201), the D-098 case unchanged: as-of build data/asof/houston_lot_size_2013 (checked against the pre-registration's input checksums), refit and overlay validation/retrocasts/houston_lot_size_2013/ (read only)",
+  "change_from_d098": "--set horizon_years=7 (forecast years 2014-2020 instead of 2014-2018); nothing else",
+  "d098_prereg": {
+   "run_id": "9b3506f96556",
+   "code_commit": "b593f79bc3cf0dc9e300300bbeaa6ce0ec945a8c"
+  },
+  "geography": "City of Houston = Harris County increment x Houston's share of Harris's single-family detached homes (ACS 2007-2011); the eligible share is the land outside an approximate Loop 610 polygon (D-098), so a beyond-the-Loop quantity by construction",
+  "ranges": "city baseline ranges come from five-year back-test errors; over seven years they are not recalibrated (affects the with-reform total only)"
+ },
+ "disclosures": [
+  "Tuning case (D-098): the D-098 judgment values were set by people who know the reform's reputation; the case file discloses post-cutoff aggregate figures seen in search summaries, not used.",
+  "The paper counts completed units 2007-2020 (HCAD year built) beyond the Inner Loop; Glassbox counts permitted homes from 2014 (no homes in 2014 under the phase-in)."
+ ],
+ "runs": [
+  {
+   "run_id": "acefe0d68a2d",
+   "command": "node cli/run.ts --state 48 --sensitivity skip --out-dir outputs/litbench/runs/t5 --as-of 2013-04-23 --data-dir data/asof/houston_lot_size_2013 --refit validation/retrocasts/houston_lot_size_2013 --set horizon_start_year=2014 --place 4835000 --place-county 48201 --place-structure 1 --place-components lot_size --lot-size 48201 --set horizon_years=7"
+  }
+ ]
+}

@@ -309,3 +309,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-17 | Claude Code / Claude Opus 5.5 | Litbench T3/T5/S8 (D-115): driver functions; T3 as-of case, refit range errors and overlay of pre-2015-11-18 ADU evidence (re-dated from the California 2017 refit) | Model code unchanged; T3 dry run checked the run path |
 | 2026-10-17 | Claude Code / Claude Opus 5.5 | Litbench t3 (D-115): Glassbox t3 forecast (forecast.json), written before unsealing | Run from committed code; no sealed file read |
 | 2026-10-17 | Claude Code / Claude Opus 5.5 | Litbench t3 (D-115): OpenTimestamps proof of forecast.json (pending Bitcoin confirmation) | Proof digest checked against the file |
+| 2026-10-17 | Claude Code / Claude Opus 5.5 | Litbench t5 (D-115): Glassbox t5 forecast (forecast.json), written before unsealing | Run from committed code; no sealed file read |
