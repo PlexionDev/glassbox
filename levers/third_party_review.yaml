@@ -20,7 +20,7 @@ jurisdictions:
   - place: Kansas
     measure: SB 418 (2026, by-right housing development act) New Sec. 2; if a political subdivision that elects the section by ordinance or resolution does not act within 30 days, a licensed professional (PE), ICC-certified inspector or other approved person may review; results within 15 days; no extra fee
     primary_text: {status: verified, register_id: KS-SB418-2026, verified_by: null}
-    note: 'Register verdict "corrected" (opt-in only; not the "HOME Act"). Variant ks_sb418: clock 30 + 15 days; coverage = opt-in share (judgment 0.05-0.4). The act''s separate 30/60/90-day deemed approval for by-right applications is not encoded (its scope needs a reading of Sec. 1 not yet in the register).'
+    note: 'Register verdict "corrected" (opt-in only; not the "HOME Act"). Variant ks_sb418: clock 30 + 15 days; coverage = opt-in share (judgment 0.05-0.4). The act''s separate New Sec. 1(c)(2) deemed approval (by-right applications: 30 days, 60 with a plat, 90 with a plat of 40+ homes; exclusions for discharge permits or stormwater studies, 12+ attached townhouses, unfinished infrastructure, flood-hazard drainage, historic review) is now in the register (verified, D-119) but not encoded: which approval stage it covers and the share of homes its exclusions remove need judgment beyond the register.'
 mechanisms:
   - mechanism: M4
     change: >-
@@ -63,7 +63,7 @@ evidence:
 limits:
   - Cannot say how often applicants use the option, how long third parties take, or what the applicant fee costs (not deducted).
   - AZ coverage and KS opt-ins are judgment, not measured.
-  - "Not modeled: KS SB 418's deemed approval for by-right applications; third-party inspections (construction phase)."
+  - "Not modeled: KS SB 418's deemed approval for by-right applications (registered, D-119; encoding needs a stage reading and a coverage share, a follow-up); third-party inspections (construction phase)."
 bias:
   direction: unknown
   case: for Pennsylvania and New Hampshire what-if runs
@@ -81,5 +81,5 @@ cross_check:
     the Pennsylvania and New Hampshire what-if runs use the national permit-duration range, not Arizona's durations,
     and their small az_sb1353 result comes from the remedy factors and coverage judgment. Not an outcome check.
   retrocast: null
-records: [D-103, D-105, D-116, E-080]
+records: [D-103, D-105, D-116, D-119, E-080, E-082]
 last_reviewed: "2026-10-17"
