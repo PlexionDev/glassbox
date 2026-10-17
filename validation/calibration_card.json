@@ -130,5 +130,23 @@
  "fresh_cases_pending": [
   "raleigh_missing_middle_2021",
   "grand_rapids_housing_now_2018"
+ ],
+ "exploratory_checks": [
+  {
+   "id": "E-065",
+   "label": "exploratory, not confirmatory (form chosen after seeing results)",
+   "what": "ADU county-to-county variation (mean-1 lognormal, s = 0.61, fitted on California tuning counties 2022–23)",
+   "out_of_sample": {
+    "OR_NH_place_years": 176,
+    "inside_80pct": "0.18 → 0.35",
+    "below_p10": "0.58 → 0.48",
+    "above_p90": "0.24 → 0.17",
+    "interval_score": "9.21 → 6.99 (−2.22 ± 0.23)",
+    "CA_nested_county_years": 66,
+    "CA_inside_80pct": "0.24 → 0.77",
+    "CA_interval_score": "4.45 → 2.49"
+   },
+   "disclosure": "Logged deviation (D-089 amendment): the registered median-1 form was mis-specified; the mean-1 form was chosen after seeing results; part of the gain comes from shifting estimates toward the known tendency to run high. About half of out-of-state place-years still fall below P10."
+  }
  ]
 }

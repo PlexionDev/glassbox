@@ -27,7 +27,10 @@ const scen = parse(readFileSync("assumptions/scenarios.yaml", "utf8")) as Assump
 const D = 1000;
 const years = [2027, 2028, 2029, 2030, 2031];
 const params = drawParameters([scen], scen.parameters.map((p) => p.id), D, 11);
-// ADU county noise (E-065) is off in production until a candidate stanza is adopted (D-089); its test sets it.
+// ADU county noise (E-065) is on in production since its adoption (D-089 amendment, mean-1 form). These tests check the
+// benchmark's mechanics without it; the noise test below switches it on explicitly.
+params.delete("adu_place_noise_sd");
+params.delete("adu_place_noise_mean_one");
 const noisy = new Map(params);
 noisy.set("adu_place_noise_sd", new Float64Array(D).fill(0.61));
 const ref = { name: "Reference", medianGrossRent: 2000 };
