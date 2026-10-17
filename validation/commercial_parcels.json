@@ -1,0 +1,2876 @@
+{
+ "description": "Commercial parcel counts for the commercial-land lever (E-078, D-111): grouped count queries on public parcel layers' land-use fields, 2026-10-17. Counts only \u2014 no parcel records, geometry, owner or address fields were requested or kept.",
+ "pennsylvania": {
+  "rows": [
+   {
+    "geoid": "42001",
+    "county": "Adams",
+    "state": "PA",
+    "layer": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/AdamsCounty/MapServer/2",
+    "use_field": "PROPERTY_T",
+    "commercial_rule": "PROPERTY_T prefix C",
+    "commercial_parcels": 2703,
+    "total_parcels": 46908,
+    "housing_units_acs_2024": 43672,
+    "commercial_per_1000_homes": 61.9,
+    "terms": "open or disclaimer-only",
+    "query": "where=1=1&outStatistics=[count by PROPERTY_T]&groupByFieldsForStatistics=PROPERTY_T&returnGeometry=false"
+   },
+   {
+    "geoid": "42121",
+    "county": "Venango",
+    "state": "PA",
+    "layer": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/VenangoCounty/MapServer/1",
+    "use_field": "PropertyTy",
+    "commercial_rule": "PropertyTy prefix C",
+    "commercial_parcels": 2492,
+    "total_parcels": 38479,
+    "housing_units_acs_2024": 26244,
+    "commercial_per_1000_homes": 95.0,
+    "terms": "open or disclaimer-only",
+    "query": "where=1=1&outStatistics=[count by PropertyTy]&groupByFieldsForStatistics=PropertyTy&returnGeometry=false"
+   },
+   {
+    "geoid": "42053",
+    "county": "Forest",
+    "state": "PA",
+    "layer": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/ForestCounty/MapServer/3",
+    "use_field": "PROP_USE",
+    "commercial_rule": "PROP_USE = C",
+    "commercial_parcels": 179,
+    "total_parcels": 11320,
+    "housing_units_acs_2024": 6937,
+    "commercial_per_1000_homes": 25.8,
+    "terms": "open or disclaimer-only",
+    "query": "where=1=1&outStatistics=[count by PROP_USE]&groupByFieldsForStatistics=PROP_USE&returnGeometry=false"
+   },
+   {
+    "geoid": "42043",
+    "county": "Dauphin",
+    "state": "PA",
+    "layer": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/DauphinCounty/MapServer/0",
+    "use_field": "py_used_co",
+    "commercial_rule": "py_used_co prefix C",
+    "commercial_parcels": 6171,
+    "total_parcels": 116764,
+    "housing_units_acs_2024": 127828,
+    "commercial_per_1000_homes": 48.3,
+    "terms": "open or disclaimer-only",
+    "query": "where=1=1&outStatistics=[count by py_used_co]&groupByFieldsForStatistics=py_used_co&returnGeometry=false"
+   },
+   {
+    "geoid": "42019",
+    "county": "Butler",
+    "state": "PA",
+    "layer": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/ButlerCounty/MapServer/0",
+    "use_field": "luc",
+    "commercial_rule": "luc in COMM,COMX,COM2,COM,R/CM,HSCM,HOTE",
+    "commercial_parcels": 2942,
+    "total_parcels": 96584,
+    "housing_units_acs_2024": 87382,
+    "commercial_per_1000_homes": 33.7,
+    "terms": "open or disclaimer-only",
+    "query": "where=1=1&outStatistics=[count by luc]&groupByFieldsForStatistics=luc&returnGeometry=false"
+   },
+   {
+    "geoid": "42091",
+    "county": "Montgomery",
+    "state": "PA",
+    "layer": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/MontgomeryCounty/MapServer/14",
+    "use_field": "LAND_USE",
+    "commercial_rule": "LAND_USE 2xxx (LBCS commerce)",
+    "commercial_parcels": 11051,
+    "total_parcels": 309732,
+    "housing_units_acs_2024": 350351,
+    "commercial_per_1000_homes": 31.5,
+    "terms": "open or disclaimer-only",
+    "query": "where=1=1&outStatistics=[count by LAND_USE]&groupByFieldsForStatistics=LAND_USE&returnGeometry=false"
+   },
+   {
+    "geoid": "42017",
+    "county": "Bucks",
+    "state": "PA",
+    "layer": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/BucksCounty/MapServer/17",
+    "use_field": "LAND_USE_C",
+    "commercial_rule": "LAND_USE_C 2xxx (LBCS commerce)",
+    "commercial_parcels": 14658,
+    "total_parcels": 237546,
+    "housing_units_acs_2024": 257260,
+    "commercial_per_1000_homes": 57.0,
+    "terms": "open or disclaimer-only",
+    "query": "where=1=1&outStatistics=[count by LAND_USE_C]&groupByFieldsForStatistics=LAND_USE_C&returnGeometry=false"
+   },
+   {
+    "geoid": "42101",
+    "county": "Philadelphia",
+    "state": "PA",
+    "layer": "https://services.arcgis.com/fLeGjb7u4uXqeF9q/arcgis/rest/services/OPA_PROPERTIES_PUBLIC/FeatureServer/0",
+    "use_field": "category_code",
+    "commercial_rule": "category_code 3 (store with dwelling) or 4 (commercial)",
+    "commercial_parcels": 26666,
+    "total_parcels": 583690,
+    "housing_units_acs_2024": 748270,
+    "commercial_per_1000_homes": 35.6,
+    "terms": "open or disclaimer-only",
+    "query": "where=1=1&outStatistics=[count by category_code]&groupByFieldsForStatistics=category_code&returnGeometry=false"
+   },
+   {
+    "geoid": "42009",
+    "county": "Bedford",
+    "state": "PA",
+    "layer": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/BedfordCounty/MapServer/0",
+    "use_field": "LAND_USE_1",
+    "commercial_rule": "LAND_USE_1 300-399",
+    "commercial_parcels": 1304,
+    "total_parcels": 34225,
+    "housing_units_acs_2024": 23567,
+    "commercial_per_1000_homes": 55.3,
+    "terms": "open or disclaimer-only",
+    "query": "where=1=1&outStatistics=[count by LAND_USE_1]&groupByFieldsForStatistics=LAND_USE_1&returnGeometry=false"
+   }
+  ],
+  "per_1000_homes_median": 48.3,
+  "note": "Commercial = the county's commercial land-use codes (rule per row); industrial, exempt, farm and vacant-residential codes left out. Codes are county-specific; Montgomery and Bucks use 4-digit LBCS-style codes (2xxx = commerce); Philadelphia OPA category 3 (store with dwelling) and 4 (commercial). Lancaster, York and others not counted: code lists not checked or terms restricted. Used: cbr_commercial_parcels_per_1000_homes_pa (triangular 26 / 45 / 95)."
+ },
+ "florida": {
+  "layer": "https://gis.fdacs.gov/mapping/rest/services/GIO_Parcels_for_OAWP_Optimized/FeatureServer/0",
+  "source": "Florida DOR statewide parcels via FDACS GIO layer (catalog id FL-parcels-dor-fdacs)",
+  "terms": "Florida public records (ch. 119 F.S.); no license text on the layer; the data catalog lists the layer as pending a terms check. Only aggregate counts by DOR use code are used.",
+  "query": "where=1=1&outStatistics=[count of OBJECTID]&groupByFieldsForStatistics=DOR_UC&returnGeometry=false",
+  "total_parcels": 10814744,
+  "commercial_parcels_dor_010_039": 339670,
+  "industrial_parcels_dor_040_049": 88132,
+  "housing_units_acs_2024": 10256470,
+  "commercial_per_1000_homes": 33.1,
+  "groups": [
+   {
+    "DOR_UC": "019",
+    "n": 24587
+   },
+   {
+    "DOR_UC": "064",
+    "n": 1235
+   },
+   {
+    "DOR_UC": "000",
+    "n": 1276868
+   },
+   {
+    "DOR_UC": "038",
+    "n": 4615
+   },
+   {
+    "DOR_UC": "041",
+    "n": 11460
+   },
+   {
+    "DOR_UC": "002",
+    "n": 441572
+   },
+   {
+    "DOR_UC": "026",
+    "n": 2886
+   },
+   {
+    "DOR_UC": "060",
+    "n": 34927
+   },
+   {
+    "DOR_UC": "039",
+    "n": 17962
+   },
+   {
+    "DOR_UC": "010",
+    "n": 88749
+   },
+   {
+    "DOR_UC": "051",
+    "n": 6389
+   },
+   {
+    "DOR_UC": "062",
+    "n": 8155
+   },
+   {
+    "DOR_UC": "063",
+    "n": 17032
+   },
+   {
+    "DOR_UC": "094",
+    "n": 39290
+   },
+   {
+    "DOR_UC": "056",
+    "n": 25330
+   },
+   {
+    "DOR_UC": "005",
+    "n": 44202
+   },
+   {
+    "DOR_UC": "023",
+    "n": 4444
+   },
+   {
+    "DOR_UC": "083",
+    "n": 6430
+   },
+   {
+    "DOR_UC": "092",
+    "n": 2099
+   },
+   {
+    "DOR_UC": "077",
+    "n": 3451
+   },
+   {
+    "DOR_UC": "025",
+    "n": 3995
+   },
+   {
+    "DOR_UC": "003",
+    "n": 16636
+   },
+   {
+    "DOR_UC": "059",
+    "n": 8734
+   },
+   {
+    "DOR_UC": "029",
+    "n": 409
+   },
+   {
+    "DOR_UC": "036",
+    "n": 630
+   },
+   {
+    "DOR_UC": "058",
+    "n": 3177
+   },
+   {
+    "DOR_UC": "085",
+    "n": 329
+   },
+   {
+    "DOR_UC": "016",
+    "n": 8905
+   },
+   {
+    "DOR_UC": "013",
+    "n": 966
+   },
+   {
+    "DOR_UC": "004",
+    "n": 1360037
+   },
+   {
+    "DOR_UC": "097",
+    "n": 11031
+   },
+   {
+    "DOR_UC": "015",
+    "n": 421
+   },
+   {
+    "DOR_UC": "080",
+    "n": 99731
+   },
+   {
+    "DOR_UC": "054",
+    "n": 6439
+   },
+   {
+    "DOR_UC": "024",
+    "n": 168
+   },
+   {
+    "DOR_UC": "084",
+    "n": 699
+   },
+   {
+    "DOR_UC": "009",
+    "n": 190514
+   },
+   {
+    "DOR_UC": "071",
+    "n": 23027
+   },
+   {
+    "DOR_UC": "053",
+    "n": 9978
+   },
+   {
+    "DOR_UC": "022",
+    "n": 5433
+   },
+   {
+    "DOR_UC": "008",
+    "n": 159911
+   },
+   {
+    "DOR_UC": "067",
+    "n": 2366
+   },
+   {
+    "DOR_UC": "082",
+    "n": 26731
+   },
+   {
+    "DOR_UC": "006",
+    "n": 972
+   },
+   {
+    "DOR_UC": "055",
+    "n": 32369
+   },
+   {
+    "DOR_UC": "031",
+    "n": 49
+   },
+   {
+    "DOR_UC": "047",
+    "n": 665
+   },
+   {
+    "DOR_UC": "018",
+    "n": 11758
+   },
+   {
+    "DOR_UC": "011",
+    "n": 44571
+   },
+   {
+    "DOR_UC": "050",
+    "n": 26259
+   },
+   {
+    "DOR_UC": "087",
+    "n": 55903
+   },
+   {
+    "DOR_UC": "020",
+    "n": 5093
+   },
+   {
+    "DOR_UC": "043",
+    "n": 435
+   },
+   {
+    "DOR_UC": "032",
+    "n": 303
+   },
+   {
+    "DOR_UC": "096",
+    "n": 21660
+   },
+   {
+    "DOR_UC": " ",
+    "n": 90431
+   },
+   {
+    "DOR_UC": "091",
+    "n": 11946
+   },
+   {
+    "DOR_UC": "037",
+    "n": 117
+   },
+   {
+    "DOR_UC": "044",
+    "n": 399
+   },
+   {
+    "DOR_UC": "068",
+    "n": 4309
+   },
+   {
+    "DOR_UC": "061",
+    "n": 20913
+   },
+   {
+    "DOR_UC": "078",
+    "n": 462
+   },
+   {
+    "DOR_UC": "052",
+    "n": 9758
+   },
+   {
+    "DOR_UC": "079",
+    "n": 311
+   },
+   {
+    "DOR_UC": "076",
+    "n": 3754
+   },
+   {
+    "DOR_UC": "040",
+    "n": 14155
+   },
+   {
+    "DOR_UC": "001",
+    "n": 6027170
+   },
+   {
+    "DOR_UC": "042",
+    "n": 658
+   },
+   {
+    "DOR_UC": "098",
+    "n": 1720
+   },
+   {
+    "DOR_UC": "099",
+    "n": 99869
+   },
+   {
+    "DOR_UC": "045",
+    "n": 171
+   },
+   {
+    "DOR_UC": "057",
+    "n": 4805
+   },
+   {
+    "DOR_UC": "027",
+    "n": 16738
+   },
+   {
+    "DOR_UC": "017",
+    "n": 42697
+   },
+   {
+    "DOR_UC": "046",
+    "n": 326
+   },
+   {
+    "DOR_UC": "074",
+    "n": 4047
+   },
+   {
+    "DOR_UC": "081",
+    "n": 436
+   },
+   {
+    "DOR_UC": "070",
+    "n": 6938
+   },
+   {
+    "DOR_UC": "021",
+    "n": 9535
+   },
+   {
+    "DOR_UC": "086",
+    "n": 41481
+   },
+   {
+    "DOR_UC": "035",
+    "n": 1090
+   },
+   {
+    "DOR_UC": "072",
+    "n": 4454
+   },
+   {
+    "DOR_UC": "075",
+    "n": 2848
+   },
+   {
+    "DOR_UC": "066",
+    "n": 10881
+   },
+   {
+    "DOR_UC": "065",
+    "n": 1605
+   },
+   {
+    "DOR_UC": "069",
+    "n": 8049
+   },
+   {
+    "DOR_UC": "030",
+    "n": 320
+   },
+   {
+    "DOR_UC": "093",
+    "n": 2709
+   },
+   {
+    "DOR_UC": "095",
+    "n": 12597
+   },
+   {
+    "DOR_UC": "033",
+    "n": 1681
+   },
+   {
+    "DOR_UC": "048",
+    "n": 55104
+   },
+   {
+    "DOR_UC": "088",
+    "n": 10049
+   },
+   {
+    "DOR_UC": "028",
+    "n": 20346
+   },
+   {
+    "DOR_UC": "014",
+    "n": 2549
+   },
+   {
+    "DOR_UC": "073",
+    "n": 573
+   },
+   {
+    "DOR_UC": "007",
+    "n": 15148
+   },
+   {
+    "DOR_UC": "089",
+    "n": 24204
+   },
+   {
+    "DOR_UC": "034",
+    "n": 495
+   },
+   {
+    "DOR_UC": "049",
+    "n": 4759
+   },
+   {
+    "DOR_UC": "012",
+    "n": 18158
+   },
+   {
+    "DOR_UC": "090",
+    "n": 1992
+   }
+  ]
+ },
+ "new_hampshire": {
+  "layer": "https://nhgeodata.unh.edu/hosting/rest/services/Hosted/CAD_ParcelMosaic/FeatureServer/1",
+  "source": "NH Parcel Mosaic (NH DRA via GRANIT; catalog id NH-parcels-mosaic, disclaimer-only)",
+  "query": "count of objectid grouped by countyid, slu, sluc",
+  "status": "not used: the state land-use code (slu) has no public code list found, so commercial codes cannot be identified; New Hampshire uses the judgment range cbr_commercial_parcels_per_1000_homes_other (evidence limited).",
+  "groups": [
+   {
+    "sluc": "11",
+    "countyid": "1",
+    "slu": "11",
+    "n": 17840
+   },
+   {
+    "sluc": "11",
+    "countyid": "1",
+    "slu": "11-70",
+    "n": 3705
+   },
+   {
+    "sluc": "11",
+    "countyid": "1",
+    "slu": "11-71",
+    "n": 1666
+   },
+   {
+    "sluc": "12",
+    "countyid": "1",
+    "slu": "12",
+    "n": 1107
+   },
+   {
+    "sluc": "12",
+    "countyid": "1",
+    "slu": "12-70",
+    "n": 102
+   },
+   {
+    "sluc": "12",
+    "countyid": "1",
+    "slu": "12-71",
+    "n": 35
+   },
+   {
+    "sluc": "13",
+    "countyid": "1",
+    "slu": "13",
+    "n": 177
+   },
+   {
+    "sluc": "14",
+    "countyid": "1",
+    "slu": "14",
+    "n": 961
+   },
+   {
+    "sluc": "14",
+    "countyid": "1",
+    "slu": "14-70",
+    "n": 6
+   },
+   {
+    "sluc": "14",
+    "countyid": "1",
+    "slu": "14-71",
+    "n": 8
+   },
+   {
+    "sluc": "17",
+    "countyid": "1",
+    "slu": "17",
+    "n": 736
+   },
+   {
+    "sluc": "17",
+    "countyid": "1",
+    "slu": "17-70",
+    "n": 12
+   },
+   {
+    "sluc": "17",
+    "countyid": "1",
+    "slu": "17-71",
+    "n": 19
+   },
+   {
+    "sluc": "18",
+    "countyid": "1",
+    "slu": "18",
+    "n": 854
+   },
+   {
+    "sluc": "19",
+    "countyid": "1",
+    "slu": "19",
+    "n": 1551
+   },
+   {
+    "sluc": "19",
+    "countyid": "1",
+    "slu": "19-70",
+    "n": 463
+   },
+   {
+    "sluc": "19",
+    "countyid": "1",
+    "slu": "19-71",
+    "n": 227
+   },
+   {
+    "sluc": "20",
+    "countyid": "1",
+    "slu": "20",
+    "n": 242
+   },
+   {
+    "sluc": "20",
+    "countyid": "1",
+    "slu": "20-70",
+    "n": 2
+   },
+   {
+    "sluc": "20",
+    "countyid": "1",
+    "slu": "20-71",
+    "n": 8
+   },
+   {
+    "sluc": "22",
+    "countyid": "1",
+    "slu": "22",
+    "n": 3451
+   },
+   {
+    "sluc": "22",
+    "countyid": "1",
+    "slu": "22-70",
+    "n": 491
+   },
+   {
+    "sluc": "22",
+    "countyid": "1",
+    "slu": "22-71",
+    "n": 717
+   },
+   {
+    "sluc": "23",
+    "countyid": "1",
+    "slu": "23",
+    "n": 311
+   },
+   {
+    "sluc": "24",
+    "countyid": "1",
+    "slu": "24",
+    "n": 49
+   },
+   {
+    "sluc": "26",
+    "countyid": "1",
+    "slu": "26",
+    "n": 82
+   },
+   {
+    "sluc": "27",
+    "countyid": "1",
+    "slu": "27",
+    "n": 841
+   },
+   {
+    "sluc": "33",
+    "countyid": "1",
+    "slu": "33",
+    "n": 934
+   },
+   {
+    "sluc": "34",
+    "countyid": "1",
+    "slu": "34",
+    "n": 99
+   },
+   {
+    "sluc": "35",
+    "countyid": "1",
+    "slu": "35",
+    "n": 32
+   },
+   {
+    "sluc": "36",
+    "countyid": "1",
+    "slu": "36",
+    "n": 16
+   },
+   {
+    "sluc": "37",
+    "countyid": "1",
+    "slu": "37",
+    "n": 59
+   },
+   {
+    "sluc": "44",
+    "countyid": "1",
+    "slu": "44",
+    "n": 36
+   },
+   {
+    "sluc": "45",
+    "countyid": "1",
+    "slu": "45",
+    "n": 13
+   },
+   {
+    "sluc": "55",
+    "countyid": "1",
+    "slu": "55",
+    "n": 4
+   },
+   {
+    "sluc": "56",
+    "countyid": "1",
+    "slu": "56",
+    "n": 42
+   },
+   {
+    "sluc": "57",
+    "countyid": "1",
+    "slu": "57",
+    "n": 1899
+   },
+   {
+    "sluc": "58",
+    "countyid": "1",
+    "slu": "58",
+    "n": 8
+   },
+   {
+    "sluc": "60",
+    "countyid": "1",
+    "slu": "60",
+    "n": 47
+   },
+   {
+    "sluc": "11",
+    "countyid": "10",
+    "slu": "11",
+    "n": 12880
+   },
+   {
+    "sluc": "11",
+    "countyid": "10",
+    "slu": "11-70",
+    "n": 1257
+   },
+   {
+    "sluc": "11",
+    "countyid": "10",
+    "slu": "11-71",
+    "n": 456
+   },
+   {
+    "sluc": "12",
+    "countyid": "10",
+    "slu": "12",
+    "n": 507
+   },
+   {
+    "sluc": "12",
+    "countyid": "10",
+    "slu": "12-70",
+    "n": 16
+   },
+   {
+    "sluc": "12",
+    "countyid": "10",
+    "slu": "12-71",
+    "n": 5
+   },
+   {
+    "sluc": "13",
+    "countyid": "10",
+    "slu": "13",
+    "n": 65
+   },
+   {
+    "sluc": "14",
+    "countyid": "10",
+    "slu": "14",
+    "n": 185
+   },
+   {
+    "sluc": "14",
+    "countyid": "10",
+    "slu": "14-70",
+    "n": 4
+   },
+   {
+    "sluc": "17",
+    "countyid": "10",
+    "slu": "17",
+    "n": 1231
+   },
+   {
+    "sluc": "17",
+    "countyid": "10",
+    "slu": "17-70",
+    "n": 6
+   },
+   {
+    "sluc": "17",
+    "countyid": "10",
+    "slu": "17-71",
+    "n": 5
+   },
+   {
+    "sluc": "18",
+    "countyid": "10",
+    "slu": "18",
+    "n": 293
+   },
+   {
+    "sluc": "19",
+    "countyid": "10",
+    "slu": "19",
+    "n": 1646
+   },
+   {
+    "sluc": "19",
+    "countyid": "10",
+    "slu": "19-70",
+    "n": 456
+   },
+   {
+    "sluc": "19",
+    "countyid": "10",
+    "slu": "19-71",
+    "n": 43
+   },
+   {
+    "sluc": "20",
+    "countyid": "10",
+    "slu": "20",
+    "n": 2
+   },
+   {
+    "sluc": "20",
+    "countyid": "10",
+    "slu": "20-70",
+    "n": 2
+   },
+   {
+    "sluc": "22",
+    "countyid": "10",
+    "slu": "22",
+    "n": 4206
+   },
+   {
+    "sluc": "22",
+    "countyid": "10",
+    "slu": "22-70",
+    "n": 234
+   },
+   {
+    "sluc": "22",
+    "countyid": "10",
+    "slu": "22-71",
+    "n": 167
+   },
+   {
+    "sluc": "23",
+    "countyid": "10",
+    "slu": "23",
+    "n": 29
+   },
+   {
+    "sluc": "24",
+    "countyid": "10",
+    "slu": "24",
+    "n": 20
+   },
+   {
+    "sluc": "25",
+    "countyid": "10",
+    "slu": "25",
+    "n": 23
+   },
+   {
+    "sluc": "26",
+    "countyid": "10",
+    "slu": "26",
+    "n": 95
+   },
+   {
+    "sluc": "27",
+    "countyid": "10",
+    "slu": "27",
+    "n": 717
+   },
+   {
+    "sluc": "33",
+    "countyid": "10",
+    "slu": "33",
+    "n": 521
+   },
+   {
+    "sluc": "34",
+    "countyid": "10",
+    "slu": "34",
+    "n": 105
+   },
+   {
+    "sluc": "35",
+    "countyid": "10",
+    "slu": "35",
+    "n": 36
+   },
+   {
+    "sluc": "36",
+    "countyid": "10",
+    "slu": "36",
+    "n": 3
+   },
+   {
+    "sluc": "37",
+    "countyid": "10",
+    "slu": "37",
+    "n": 15
+   },
+   {
+    "sluc": "44",
+    "countyid": "10",
+    "slu": "44",
+    "n": 6
+   },
+   {
+    "sluc": "45",
+    "countyid": "10",
+    "slu": "45",
+    "n": 3
+   },
+   {
+    "sluc": "57",
+    "countyid": "10",
+    "slu": "57",
+    "n": 1487
+   },
+   {
+    "sluc": "58",
+    "countyid": "10",
+    "slu": "58",
+    "n": 32
+   },
+   {
+    "sluc": "60",
+    "countyid": "10",
+    "slu": "60",
+    "n": 62
+   },
+   {
+    "sluc": "11",
+    "countyid": "2",
+    "slu": "11",
+    "n": 19190
+   },
+   {
+    "sluc": "11",
+    "countyid": "2",
+    "slu": "11-70",
+    "n": 5121
+   },
+   {
+    "sluc": "11",
+    "countyid": "2",
+    "slu": "11-71",
+    "n": 3692
+   },
+   {
+    "sluc": "12",
+    "countyid": "2",
+    "slu": "12",
+    "n": 673
+   },
+   {
+    "sluc": "12",
+    "countyid": "2",
+    "slu": "12-70",
+    "n": 298
+   },
+   {
+    "sluc": "12",
+    "countyid": "2",
+    "slu": "12-71",
+    "n": 38
+   },
+   {
+    "sluc": "13",
+    "countyid": "2",
+    "slu": "13",
+    "n": 55
+   },
+   {
+    "sluc": "14",
+    "countyid": "2",
+    "slu": "14",
+    "n": 1127
+   },
+   {
+    "sluc": "14",
+    "countyid": "2",
+    "slu": "14-70",
+    "n": 28
+   },
+   {
+    "sluc": "14",
+    "countyid": "2",
+    "slu": "14-71",
+    "n": 4
+   },
+   {
+    "sluc": "15",
+    "countyid": "2",
+    "slu": "15-71",
+    "n": 76
+   },
+   {
+    "sluc": "17",
+    "countyid": "2",
+    "slu": "17",
+    "n": 1078
+   },
+   {
+    "sluc": "17",
+    "countyid": "2",
+    "slu": "17-70",
+    "n": 28
+   },
+   {
+    "sluc": "17",
+    "countyid": "2",
+    "slu": "17-71",
+    "n": 424
+   },
+   {
+    "sluc": "18",
+    "countyid": "2",
+    "slu": "18",
+    "n": 161
+   },
+   {
+    "sluc": "18",
+    "countyid": "2",
+    "slu": "18-71",
+    "n": 85
+   },
+   {
+    "sluc": "19",
+    "countyid": "2",
+    "slu": "19",
+    "n": 2923
+   },
+   {
+    "sluc": "19",
+    "countyid": "2",
+    "slu": "19-70",
+    "n": 1606
+   },
+   {
+    "sluc": "19",
+    "countyid": "2",
+    "slu": "19-71",
+    "n": 422
+   },
+   {
+    "sluc": "20",
+    "countyid": "2",
+    "slu": "20",
+    "n": 112
+   },
+   {
+    "sluc": "20",
+    "countyid": "2",
+    "slu": "20-70",
+    "n": 17
+   },
+   {
+    "sluc": "20",
+    "countyid": "2",
+    "slu": "20-71",
+    "n": 2
+   },
+   {
+    "sluc": "22",
+    "countyid": "2",
+    "slu": "22",
+    "n": 7360
+   },
+   {
+    "sluc": "22",
+    "countyid": "2",
+    "slu": "22-70",
+    "n": 1061
+   },
+   {
+    "sluc": "22",
+    "countyid": "2",
+    "slu": "22-71",
+    "n": 1346
+   },
+   {
+    "sluc": "23",
+    "countyid": "2",
+    "slu": "23",
+    "n": 56
+   },
+   {
+    "sluc": "24",
+    "countyid": "2",
+    "slu": "24",
+    "n": 16
+   },
+   {
+    "sluc": "25",
+    "countyid": "2",
+    "slu": "25",
+    "n": 1
+   },
+   {
+    "sluc": "26",
+    "countyid": "2",
+    "slu": "26",
+    "n": 341
+   },
+   {
+    "sluc": "27",
+    "countyid": "2",
+    "slu": "27",
+    "n": 1485
+   },
+   {
+    "sluc": "33",
+    "countyid": "2",
+    "slu": "33",
+    "n": 1157
+   },
+   {
+    "sluc": "34",
+    "countyid": "2",
+    "slu": "34",
+    "n": 60
+   },
+   {
+    "sluc": "35",
+    "countyid": "2",
+    "slu": "35",
+    "n": 120
+   },
+   {
+    "sluc": "35",
+    "countyid": "2",
+    "slu": "35-70",
+    "n": 14
+   },
+   {
+    "sluc": "36",
+    "countyid": "2",
+    "slu": "36",
+    "n": 1
+   },
+   {
+    "sluc": "37",
+    "countyid": "2",
+    "slu": "37",
+    "n": 25
+   },
+   {
+    "sluc": "38",
+    "countyid": "2",
+    "slu": "38-71",
+    "n": 1
+   },
+   {
+    "sluc": "44",
+    "countyid": "2",
+    "slu": "44",
+    "n": 5
+   },
+   {
+    "sluc": "56",
+    "countyid": "2",
+    "slu": "56",
+    "n": 116
+   },
+   {
+    "sluc": "57",
+    "countyid": "2",
+    "slu": "57",
+    "n": 770
+   },
+   {
+    "sluc": "57",
+    "countyid": "2",
+    "slu": "57-70",
+    "n": 2
+   },
+   {
+    "sluc": "58",
+    "countyid": "2",
+    "slu": "58",
+    "n": 47
+   },
+   {
+    "sluc": "58",
+    "countyid": "2",
+    "slu": "58-71",
+    "n": 5
+   },
+   {
+    "sluc": "60",
+    "countyid": "2",
+    "slu": "60",
+    "n": 46
+   },
+   {
+    "sluc": "11",
+    "countyid": "3",
+    "slu": "11",
+    "n": 21124
+   },
+   {
+    "sluc": "11",
+    "countyid": "3",
+    "slu": "11-70",
+    "n": 1142
+   },
+   {
+    "sluc": "11",
+    "countyid": "3",
+    "slu": "11-71",
+    "n": 266
+   },
+   {
+    "sluc": "12",
+    "countyid": "3",
+    "slu": "12",
+    "n": 1753
+   },
+   {
+    "sluc": "12",
+    "countyid": "3",
+    "slu": "12-70",
+    "n": 58
+   },
+   {
+    "sluc": "12",
+    "countyid": "3",
+    "slu": "12-71",
+    "n": 8
+   },
+   {
+    "sluc": "13",
+    "countyid": "3",
+    "slu": "13",
+    "n": 20
+   },
+   {
+    "sluc": "14",
+    "countyid": "3",
+    "slu": "14",
+    "n": 99
+   },
+   {
+    "sluc": "17",
+    "countyid": "3",
+    "slu": "17",
+    "n": 1052
+   },
+   {
+    "sluc": "17",
+    "countyid": "3",
+    "slu": "17-70",
+    "n": 23
+   },
+   {
+    "sluc": "17",
+    "countyid": "3",
+    "slu": "17-71",
+    "n": 2
+   },
+   {
+    "sluc": "18",
+    "countyid": "3",
+    "slu": "18",
+    "n": 378
+   },
+   {
+    "sluc": "19",
+    "countyid": "3",
+    "slu": "19",
+    "n": 2890
+   },
+   {
+    "sluc": "19",
+    "countyid": "3",
+    "slu": "19-70",
+    "n": 406
+   },
+   {
+    "sluc": "19",
+    "countyid": "3",
+    "slu": "19-71",
+    "n": 63
+   },
+   {
+    "sluc": "20",
+    "countyid": "3",
+    "slu": "20",
+    "n": 8
+   },
+   {
+    "sluc": "20",
+    "countyid": "3",
+    "slu": "20-70",
+    "n": 4
+   },
+   {
+    "sluc": "22",
+    "countyid": "3",
+    "slu": "22",
+    "n": 4374
+   },
+   {
+    "sluc": "22",
+    "countyid": "3",
+    "slu": "22-70",
+    "n": 332
+   },
+   {
+    "sluc": "22",
+    "countyid": "3",
+    "slu": "22-71",
+    "n": 60
+   },
+   {
+    "sluc": "23",
+    "countyid": "3",
+    "slu": "23",
+    "n": 121
+   },
+   {
+    "sluc": "24",
+    "countyid": "3",
+    "slu": "24",
+    "n": 39
+   },
+   {
+    "sluc": "25",
+    "countyid": "3",
+    "slu": "25",
+    "n": 64
+   },
+   {
+    "sluc": "26",
+    "countyid": "3",
+    "slu": "26",
+    "n": 237
+   },
+   {
+    "sluc": "27",
+    "countyid": "3",
+    "slu": "27",
+    "n": 1163
+   },
+   {
+    "sluc": "33",
+    "countyid": "3",
+    "slu": "33",
+    "n": 940
+   },
+   {
+    "sluc": "34",
+    "countyid": "3",
+    "slu": "34",
+    "n": 127
+   },
+   {
+    "sluc": "35",
+    "countyid": "3",
+    "slu": "35",
+    "n": 33
+   },
+   {
+    "sluc": "35",
+    "countyid": "3",
+    "slu": "35-71",
+    "n": 1
+   },
+   {
+    "sluc": "36",
+    "countyid": "3",
+    "slu": "36",
+    "n": 3
+   },
+   {
+    "sluc": "37",
+    "countyid": "3",
+    "slu": "37",
+    "n": 13
+   },
+   {
+    "sluc": "44",
+    "countyid": "3",
+    "slu": "44",
+    "n": 33
+   },
+   {
+    "sluc": "45",
+    "countyid": "3",
+    "slu": "45",
+    "n": 4
+   },
+   {
+    "sluc": "57",
+    "countyid": "3",
+    "slu": "57",
+    "n": 1915
+   },
+   {
+    "sluc": "57",
+    "countyid": "3",
+    "slu": "57-70",
+    "n": 3
+   },
+   {
+    "sluc": "58",
+    "countyid": "3",
+    "slu": "58",
+    "n": 16
+   },
+   {
+    "sluc": "60",
+    "countyid": "3",
+    "slu": "60",
+    "n": 126
+   },
+   {
+    "sluc": "11",
+    "countyid": "4",
+    "slu": "11",
+    "n": 10861
+   },
+   {
+    "sluc": "11",
+    "countyid": "4",
+    "slu": "11-70",
+    "n": 354
+   },
+   {
+    "sluc": "11",
+    "countyid": "4",
+    "slu": "11-71",
+    "n": 64
+   },
+   {
+    "sluc": "12",
+    "countyid": "4",
+    "slu": "12",
+    "n": 1036
+   },
+   {
+    "sluc": "12",
+    "countyid": "4",
+    "slu": "12-70",
+    "n": 16
+   },
+   {
+    "sluc": "12",
+    "countyid": "4",
+    "slu": "12-71",
+    "n": 1
+   },
+   {
+    "sluc": "13",
+    "countyid": "4",
+    "slu": "13",
+    "n": 73
+   },
+   {
+    "sluc": "14",
+    "countyid": "4",
+    "slu": "14",
+    "n": 20
+   },
+   {
+    "sluc": "17",
+    "countyid": "4",
+    "slu": "17",
+    "n": 932
+   },
+   {
+    "sluc": "17",
+    "countyid": "4",
+    "slu": "17-70",
+    "n": 29
+   },
+   {
+    "sluc": "17",
+    "countyid": "4",
+    "slu": "17-71",
+    "n": 2
+   },
+   {
+    "sluc": "18",
+    "countyid": "4",
+    "slu": "18",
+    "n": 42
+   },
+   {
+    "sluc": "19",
+    "countyid": "4",
+    "slu": "19",
+    "n": 2621
+   },
+   {
+    "sluc": "19",
+    "countyid": "4",
+    "slu": "19-70",
+    "n": 205
+   },
+   {
+    "sluc": "19",
+    "countyid": "4",
+    "slu": "19-71",
+    "n": 24
+   },
+   {
+    "sluc": "20",
+    "countyid": "4",
+    "slu": "20",
+    "n": 265
+   },
+   {
+    "sluc": "20",
+    "countyid": "4",
+    "slu": "20-70",
+    "n": 14
+   },
+   {
+    "sluc": "22",
+    "countyid": "4",
+    "slu": "22",
+    "n": 5114
+   },
+   {
+    "sluc": "22",
+    "countyid": "4",
+    "slu": "22-70",
+    "n": 169
+   },
+   {
+    "sluc": "22",
+    "countyid": "4",
+    "slu": "22-71",
+    "n": 91
+   },
+   {
+    "sluc": "23",
+    "countyid": "4",
+    "slu": "23",
+    "n": 113
+   },
+   {
+    "sluc": "26",
+    "countyid": "4",
+    "slu": "26",
+    "n": 150
+   },
+   {
+    "sluc": "27",
+    "countyid": "4",
+    "slu": "27",
+    "n": 693
+   },
+   {
+    "sluc": "33",
+    "countyid": "4",
+    "slu": "33",
+    "n": 607
+   },
+   {
+    "sluc": "34",
+    "countyid": "4",
+    "slu": "34",
+    "n": 16
+   },
+   {
+    "sluc": "35",
+    "countyid": "4",
+    "slu": "35",
+    "n": 44
+   },
+   {
+    "sluc": "35",
+    "countyid": "4",
+    "slu": "35-70",
+    "n": 3
+   },
+   {
+    "sluc": "36",
+    "countyid": "4",
+    "slu": "36",
+    "n": 2
+   },
+   {
+    "sluc": "37",
+    "countyid": "4",
+    "slu": "37",
+    "n": 4
+   },
+   {
+    "sluc": "44",
+    "countyid": "4",
+    "slu": "44",
+    "n": 7
+   },
+   {
+    "sluc": "57",
+    "countyid": "4",
+    "slu": "57",
+    "n": 1183
+   },
+   {
+    "sluc": "57",
+    "countyid": "4",
+    "slu": "57-70",
+    "n": 1
+   },
+   {
+    "sluc": "58",
+    "countyid": "4",
+    "slu": "58",
+    "n": 33
+   },
+   {
+    "sluc": "60",
+    "countyid": "4",
+    "slu": "60",
+    "n": 83
+   },
+   {
+    "sluc": "11",
+    "countyid": "5",
+    "slu": "11",
+    "n": 26787
+   },
+   {
+    "sluc": "11",
+    "countyid": "5",
+    "slu": "11-70",
+    "n": 1673
+   },
+   {
+    "sluc": "11",
+    "countyid": "5",
+    "slu": "11-71",
+    "n": 838
+   },
+   {
+    "sluc": "12",
+    "countyid": "5",
+    "slu": "12",
+    "n": 1570
+   },
+   {
+    "sluc": "12",
+    "countyid": "5",
+    "slu": "12-70",
+    "n": 20
+   },
+   {
+    "sluc": "12",
+    "countyid": "5",
+    "slu": "12-71",
+    "n": 2
+   },
+   {
+    "sluc": "13",
+    "countyid": "5",
+    "slu": "13",
+    "n": 238
+   },
+   {
+    "sluc": "14",
+    "countyid": "5",
+    "slu": "14",
+    "n": 1715
+   },
+   {
+    "sluc": "15",
+    "countyid": "5",
+    "slu": "15",
+    "n": 12
+   },
+   {
+    "sluc": "17",
+    "countyid": "5",
+    "slu": "17",
+    "n": 2308
+   },
+   {
+    "sluc": "17",
+    "countyid": "5",
+    "slu": "17-70",
+    "n": 26
+   },
+   {
+    "sluc": "17",
+    "countyid": "5",
+    "slu": "17-71",
+    "n": 3
+   },
+   {
+    "sluc": "18",
+    "countyid": "5",
+    "slu": "18",
+    "n": 588
+   },
+   {
+    "sluc": "19",
+    "countyid": "5",
+    "slu": "19",
+    "n": 4451
+   },
+   {
+    "sluc": "19",
+    "countyid": "5",
+    "slu": "19-70",
+    "n": 462
+   },
+   {
+    "sluc": "19",
+    "countyid": "5",
+    "slu": "19-71",
+    "n": 51
+   },
+   {
+    "sluc": "20",
+    "countyid": "5",
+    "slu": "20",
+    "n": 180
+   },
+   {
+    "sluc": "22",
+    "countyid": "5",
+    "slu": "22",
+    "n": 9431
+   },
+   {
+    "sluc": "22",
+    "countyid": "5",
+    "slu": "22-70",
+    "n": 622
+   },
+   {
+    "sluc": "22",
+    "countyid": "5",
+    "slu": "22-71",
+    "n": 804
+   },
+   {
+    "sluc": "23",
+    "countyid": "5",
+    "slu": "23",
+    "n": 133
+   },
+   {
+    "sluc": "24",
+    "countyid": "5",
+    "slu": "24",
+    "n": 41
+   },
+   {
+    "sluc": "25",
+    "countyid": "5",
+    "slu": "25",
+    "n": 4
+   },
+   {
+    "sluc": "26",
+    "countyid": "5",
+    "slu": "26",
+    "n": 230
+   },
+   {
+    "sluc": "27",
+    "countyid": "5",
+    "slu": "27",
+    "n": 1638
+   },
+   {
+    "sluc": "33",
+    "countyid": "5",
+    "slu": "33",
+    "n": 1477
+   },
+   {
+    "sluc": "33",
+    "countyid": "5",
+    "slu": "33-70",
+    "n": 1
+   },
+   {
+    "sluc": "34",
+    "countyid": "5",
+    "slu": "34",
+    "n": 108
+   },
+   {
+    "sluc": "35",
+    "countyid": "5",
+    "slu": "35",
+    "n": 101
+   },
+   {
+    "sluc": "36",
+    "countyid": "5",
+    "slu": "36",
+    "n": 6
+   },
+   {
+    "sluc": "37",
+    "countyid": "5",
+    "slu": "37",
+    "n": 120
+   },
+   {
+    "sluc": "44",
+    "countyid": "5",
+    "slu": "44",
+    "n": 38
+   },
+   {
+    "sluc": "57",
+    "countyid": "5",
+    "slu": "57",
+    "n": 2778
+   },
+   {
+    "sluc": "57",
+    "countyid": "5",
+    "slu": "57-70",
+    "n": 1
+   },
+   {
+    "sluc": "58",
+    "countyid": "5",
+    "slu": "58",
+    "n": 26
+   },
+   {
+    "sluc": "60",
+    "countyid": "5",
+    "slu": "60",
+    "n": 83
+   },
+   {
+    "sluc": "11",
+    "countyid": "6",
+    "slu": "11",
+    "n": 89878
+   },
+   {
+    "sluc": "11",
+    "countyid": "6",
+    "slu": "11-70",
+    "n": 1705
+   },
+   {
+    "sluc": "11",
+    "countyid": "6",
+    "slu": "11-71",
+    "n": 472
+   },
+   {
+    "sluc": "11",
+    "countyid": "6",
+    "slu": "11-76",
+    "n": 168
+   },
+   {
+    "sluc": "12",
+    "countyid": "6",
+    "slu": "12",
+    "n": 9938
+   },
+   {
+    "sluc": "12",
+    "countyid": "6",
+    "slu": "12-70",
+    "n": 35
+   },
+   {
+    "sluc": "12",
+    "countyid": "6",
+    "slu": "12-71",
+    "n": 5
+   },
+   {
+    "sluc": "13",
+    "countyid": "6",
+    "slu": "13",
+    "n": 1626
+   },
+   {
+    "sluc": "14",
+    "countyid": "6",
+    "slu": "14",
+    "n": 2935
+   },
+   {
+    "sluc": "14",
+    "countyid": "6",
+    "slu": "14-70",
+    "n": 3
+   },
+   {
+    "sluc": "17",
+    "countyid": "6",
+    "slu": "17",
+    "n": 692
+   },
+   {
+    "sluc": "17",
+    "countyid": "6",
+    "slu": "17-70",
+    "n": 9
+   },
+   {
+    "sluc": "17",
+    "countyid": "6",
+    "slu": "17-71",
+    "n": 8
+   },
+   {
+    "sluc": "18",
+    "countyid": "6",
+    "slu": "18",
+    "n": 305
+   },
+   {
+    "sluc": "19",
+    "countyid": "6",
+    "slu": "19",
+    "n": 2970
+   },
+   {
+    "sluc": "19",
+    "countyid": "6",
+    "slu": "19-70",
+    "n": 315
+   },
+   {
+    "sluc": "19",
+    "countyid": "6",
+    "slu": "19-71",
+    "n": 19
+   },
+   {
+    "sluc": "20",
+    "countyid": "6",
+    "slu": "20",
+    "n": 188
+   },
+   {
+    "sluc": "20",
+    "countyid": "6",
+    "slu": "20-70",
+    "n": 25
+   },
+   {
+    "sluc": "20",
+    "countyid": "6",
+    "slu": "20-71",
+    "n": 6
+   },
+   {
+    "sluc": "22",
+    "countyid": "6",
+    "slu": "22",
+    "n": 8035
+   },
+   {
+    "sluc": "22",
+    "countyid": "6",
+    "slu": "22-70",
+    "n": 240
+   },
+   {
+    "sluc": "22",
+    "countyid": "6",
+    "slu": "22-71",
+    "n": 61
+   },
+   {
+    "sluc": "23",
+    "countyid": "6",
+    "slu": "23",
+    "n": 308
+   },
+   {
+    "sluc": "24",
+    "countyid": "6",
+    "slu": "24",
+    "n": 296
+   },
+   {
+    "sluc": "25",
+    "countyid": "6",
+    "slu": "25",
+    "n": 1
+   },
+   {
+    "sluc": "26",
+    "countyid": "6",
+    "slu": "26",
+    "n": 264
+   },
+   {
+    "sluc": "27",
+    "countyid": "6",
+    "slu": "27",
+    "n": 3242
+   },
+   {
+    "sluc": "33",
+    "countyid": "6",
+    "slu": "33",
+    "n": 3297
+   },
+   {
+    "sluc": "34",
+    "countyid": "6",
+    "slu": "34",
+    "n": 581
+   },
+   {
+    "sluc": "35",
+    "countyid": "6",
+    "slu": "35",
+    "n": 71
+   },
+   {
+    "sluc": "36",
+    "countyid": "6",
+    "slu": "36",
+    "n": 4
+   },
+   {
+    "sluc": "37",
+    "countyid": "6",
+    "slu": "37",
+    "n": 237
+   },
+   {
+    "sluc": "38",
+    "countyid": "6",
+    "slu": "38",
+    "n": 1
+   },
+   {
+    "sluc": "44",
+    "countyid": "6",
+    "slu": "44",
+    "n": 127
+   },
+   {
+    "sluc": "45",
+    "countyid": "6",
+    "slu": "45",
+    "n": 71
+   },
+   {
+    "sluc": "56",
+    "countyid": "6",
+    "slu": "56",
+    "n": 2
+   },
+   {
+    "sluc": "57",
+    "countyid": "6",
+    "slu": "57",
+    "n": 4931
+   },
+   {
+    "sluc": "57",
+    "countyid": "6",
+    "slu": "57-70",
+    "n": 6
+   },
+   {
+    "sluc": "57",
+    "countyid": "6",
+    "slu": "57-71",
+    "n": 8
+   },
+   {
+    "sluc": "58",
+    "countyid": "6",
+    "slu": "58",
+    "n": 44
+   },
+   {
+    "sluc": "60",
+    "countyid": "6",
+    "slu": "60",
+    "n": 157
+   },
+   {
+    "sluc": "11",
+    "countyid": "7",
+    "slu": "11",
+    "n": 36196
+   },
+   {
+    "sluc": "11",
+    "countyid": "7",
+    "slu": "11-70",
+    "n": 2001
+   },
+   {
+    "sluc": "11",
+    "countyid": "7",
+    "slu": "11-71",
+    "n": 683
+   },
+   {
+    "sluc": "12",
+    "countyid": "7",
+    "slu": "12",
+    "n": 2941
+   },
+   {
+    "sluc": "12",
+    "countyid": "7",
+    "slu": "12-70",
+    "n": 72
+   },
+   {
+    "sluc": "12",
+    "countyid": "7",
+    "slu": "12-71",
+    "n": 3
+   },
+   {
+    "sluc": "13",
+    "countyid": "7",
+    "slu": "13",
+    "n": 370
+   },
+   {
+    "sluc": "14",
+    "countyid": "7",
+    "slu": "14",
+    "n": 1108
+   },
+   {
+    "sluc": "14",
+    "countyid": "7",
+    "slu": "14-70",
+    "n": 1
+   },
+   {
+    "sluc": "17",
+    "countyid": "7",
+    "slu": "17",
+    "n": 974
+   },
+   {
+    "sluc": "17",
+    "countyid": "7",
+    "slu": "17-70",
+    "n": 15
+   },
+   {
+    "sluc": "17",
+    "countyid": "7",
+    "slu": "17-71",
+    "n": 5
+   },
+   {
+    "sluc": "18",
+    "countyid": "7",
+    "slu": "18",
+    "n": 1672
+   },
+   {
+    "sluc": "19",
+    "countyid": "7",
+    "slu": "19",
+    "n": 3109
+   },
+   {
+    "sluc": "19",
+    "countyid": "7",
+    "slu": "19-70",
+    "n": 567
+   },
+   {
+    "sluc": "19",
+    "countyid": "7",
+    "slu": "19-71",
+    "n": 39
+   },
+   {
+    "sluc": "20",
+    "countyid": "7",
+    "slu": "20",
+    "n": 317
+   },
+   {
+    "sluc": "22",
+    "countyid": "7",
+    "slu": "22",
+    "n": 5721
+   },
+   {
+    "sluc": "22",
+    "countyid": "7",
+    "slu": "22-70",
+    "n": 405
+   },
+   {
+    "sluc": "22",
+    "countyid": "7",
+    "slu": "22-71",
+    "n": 175
+   },
+   {
+    "sluc": "23",
+    "countyid": "7",
+    "slu": "23",
+    "n": 246
+   },
+   {
+    "sluc": "24",
+    "countyid": "7",
+    "slu": "24",
+    "n": 108
+   },
+   {
+    "sluc": "26",
+    "countyid": "7",
+    "slu": "26",
+    "n": 522
+   },
+   {
+    "sluc": "27",
+    "countyid": "7",
+    "slu": "27",
+    "n": 2308
+   },
+   {
+    "sluc": "33",
+    "countyid": "7",
+    "slu": "33",
+    "n": 1544
+   },
+   {
+    "sluc": "34",
+    "countyid": "7",
+    "slu": "34",
+    "n": 247
+   },
+   {
+    "sluc": "35",
+    "countyid": "7",
+    "slu": "35",
+    "n": 104
+   },
+   {
+    "sluc": "35",
+    "countyid": "7",
+    "slu": "35-70",
+    "n": 1
+   },
+   {
+    "sluc": "36",
+    "countyid": "7",
+    "slu": "36",
+    "n": 3
+   },
+   {
+    "sluc": "37",
+    "countyid": "7",
+    "slu": "37",
+    "n": 310
+   },
+   {
+    "sluc": "38",
+    "countyid": "7",
+    "slu": "38",
+    "n": 2
+   },
+   {
+    "sluc": "44",
+    "countyid": "7",
+    "slu": "44",
+    "n": 44
+   },
+   {
+    "sluc": "45",
+    "countyid": "7",
+    "slu": "45",
+    "n": 17
+   },
+   {
+    "sluc": "46",
+    "countyid": "7",
+    "slu": "46",
+    "n": 4
+   },
+   {
+    "sluc": "56",
+    "countyid": "7",
+    "slu": "56",
+    "n": 7
+   },
+   {
+    "sluc": "57",
+    "countyid": "7",
+    "slu": "57",
+    "n": 1871
+   },
+   {
+    "sluc": "57",
+    "countyid": "7",
+    "slu": "57-70",
+    "n": 1
+   },
+   {
+    "sluc": "58",
+    "countyid": "7",
+    "slu": "58",
+    "n": 66
+   },
+   {
+    "sluc": "60",
+    "countyid": "7",
+    "slu": "60",
+    "n": 143
+   },
+   {
+    "sluc": "11",
+    "countyid": "8",
+    "slu": "11",
+    "n": 77129
+   },
+   {
+    "sluc": "11",
+    "countyid": "8",
+    "slu": "11-70",
+    "n": 3784
+   },
+   {
+    "sluc": "11",
+    "countyid": "8",
+    "slu": "11-71",
+    "n": 1004
+   },
+   {
+    "sluc": "11",
+    "countyid": "8",
+    "slu": "11-73",
+    "n": 589
+   },
+   {
+    "sluc": "12",
+    "countyid": "8",
+    "slu": "12",
+    "n": 3685
+   },
+   {
+    "sluc": "12",
+    "countyid": "8",
+    "slu": "12-70",
+    "n": 73
+   },
+   {
+    "sluc": "12",
+    "countyid": "8",
+    "slu": "12-71",
+    "n": 9
+   },
+   {
+    "sluc": "12",
+    "countyid": "8",
+    "slu": "12-73",
+    "n": 150
+   },
+   {
+    "sluc": "13",
+    "countyid": "8",
+    "slu": "13",
+    "n": 410
+   },
+   {
+    "sluc": "14",
+    "countyid": "8",
+    "slu": "14",
+    "n": 7172
+   },
+   {
+    "sluc": "14",
+    "countyid": "8",
+    "slu": "14-70",
+    "n": 1
+   },
+   {
+    "sluc": "17",
+    "countyid": "8",
+    "slu": "17",
+    "n": 1754
+   },
+   {
+    "sluc": "17",
+    "countyid": "8",
+    "slu": "17-70",
+    "n": 19
+   },
+   {
+    "sluc": "17",
+    "countyid": "8",
+    "slu": "17-71",
+    "n": 17
+   },
+   {
+    "sluc": "18",
+    "countyid": "8",
+    "slu": "18",
+    "n": 1721
+   },
+   {
+    "sluc": "19",
+    "countyid": "8",
+    "slu": "19",
+    "n": 1809
+   },
+   {
+    "sluc": "19",
+    "countyid": "8",
+    "slu": "19-70",
+    "n": 558
+   },
+   {
+    "sluc": "19",
+    "countyid": "8",
+    "slu": "19-71",
+    "n": 85
+   },
+   {
+    "sluc": "20",
+    "countyid": "8",
+    "slu": "20",
+    "n": 288
+   },
+   {
+    "sluc": "20",
+    "countyid": "8",
+    "slu": "20-70",
+    "n": 14
+   },
+   {
+    "sluc": "20",
+    "countyid": "8",
+    "slu": "20-71",
+    "n": 2
+   },
+   {
+    "sluc": "22",
+    "countyid": "8",
+    "slu": "22",
+    "n": 5702
+   },
+   {
+    "sluc": "22",
+    "countyid": "8",
+    "slu": "22-70",
+    "n": 303
+   },
+   {
+    "sluc": "22",
+    "countyid": "8",
+    "slu": "22-71",
+    "n": 85
+   },
+   {
+    "sluc": "22",
+    "countyid": "8",
+    "slu": "22-73",
+    "n": 15
+   },
+   {
+    "sluc": "23",
+    "countyid": "8",
+    "slu": "23",
+    "n": 396
+   },
+   {
+    "sluc": "24",
+    "countyid": "8",
+    "slu": "24",
+    "n": 243
+   },
+   {
+    "sluc": "26",
+    "countyid": "8",
+    "slu": "26",
+    "n": 364
+   },
+   {
+    "sluc": "27",
+    "countyid": "8",
+    "slu": "27",
+    "n": 2628
+   },
+   {
+    "sluc": "33",
+    "countyid": "8",
+    "slu": "33",
+    "n": 2723
+   },
+   {
+    "sluc": "33",
+    "countyid": "8",
+    "slu": "33-70",
+    "n": 1
+   },
+   {
+    "sluc": "34",
+    "countyid": "8",
+    "slu": "34",
+    "n": 407
+   },
+   {
+    "sluc": "35",
+    "countyid": "8",
+    "slu": "35",
+    "n": 51
+   },
+   {
+    "sluc": "36",
+    "countyid": "8",
+    "slu": "36",
+    "n": 18
+   },
+   {
+    "sluc": "37",
+    "countyid": "8",
+    "slu": "37",
+    "n": 138
+   },
+   {
+    "sluc": "44",
+    "countyid": "8",
+    "slu": "44",
+    "n": 371
+   },
+   {
+    "sluc": "45",
+    "countyid": "8",
+    "slu": "45",
+    "n": 61
+   },
+   {
+    "sluc": "55",
+    "countyid": "8",
+    "slu": "55-73",
+    "n": 13
+   },
+   {
+    "sluc": "56",
+    "countyid": "8",
+    "slu": "56",
+    "n": 75
+   },
+   {
+    "sluc": "57",
+    "countyid": "8",
+    "slu": "57",
+    "n": 5487
+   },
+   {
+    "sluc": "57",
+    "countyid": "8",
+    "slu": "57-70",
+    "n": 1
+   },
+   {
+    "sluc": "58",
+    "countyid": "8",
+    "slu": "58",
+    "n": 181
+   },
+   {
+    "sluc": "60",
+    "countyid": "8",
+    "slu": "60",
+    "n": 221
+   },
+   {
+    "sluc": "11",
+    "countyid": "9",
+    "slu": "11",
+    "n": 27312
+   },
+   {
+    "sluc": "11",
+    "countyid": "9",
+    "slu": "11-70",
+    "n": 1762
+   },
+   {
+    "sluc": "11",
+    "countyid": "9",
+    "slu": "11-71",
+    "n": 538
+   },
+   {
+    "sluc": "12",
+    "countyid": "9",
+    "slu": "12",
+    "n": 2271
+   },
+   {
+    "sluc": "12",
+    "countyid": "9",
+    "slu": "12-70",
+    "n": 58
+   },
+   {
+    "sluc": "12",
+    "countyid": "9",
+    "slu": "12-71",
+    "n": 8
+   },
+   {
+    "sluc": "13",
+    "countyid": "9",
+    "slu": "13",
+    "n": 239
+   },
+   {
+    "sluc": "14",
+    "countyid": "9",
+    "slu": "14",
+    "n": 661
+   },
+   {
+    "sluc": "17",
+    "countyid": "9",
+    "slu": "17",
+    "n": 1064
+   },
+   {
+    "sluc": "17",
+    "countyid": "9",
+    "slu": "17-70",
+    "n": 31
+   },
+   {
+    "sluc": "17",
+    "countyid": "9",
+    "slu": "17-71",
+    "n": 29
+   },
+   {
+    "sluc": "18",
+    "countyid": "9",
+    "slu": "18",
+    "n": 527
+   },
+   {
+    "sluc": "19",
+    "countyid": "9",
+    "slu": "19",
+    "n": 801
+   },
+   {
+    "sluc": "19",
+    "countyid": "9",
+    "slu": "19-70",
+    "n": 300
+   },
+   {
+    "sluc": "19",
+    "countyid": "9",
+    "slu": "19-71",
+    "n": 25
+   },
+   {
+    "sluc": "20",
+    "countyid": "9",
+    "slu": "20",
+    "n": 864
+   },
+   {
+    "sluc": "20",
+    "countyid": "9",
+    "slu": "20-70",
+    "n": 2
+   },
+   {
+    "sluc": "22",
+    "countyid": "9",
+    "slu": "22",
+    "n": 3295
+   },
+   {
+    "sluc": "22",
+    "countyid": "9",
+    "slu": "22-70",
+    "n": 273
+   },
+   {
+    "sluc": "22",
+    "countyid": "9",
+    "slu": "22-71",
+    "n": 168
+   },
+   {
+    "sluc": "23",
+    "countyid": "9",
+    "slu": "23",
+    "n": 161
+   },
+   {
+    "sluc": "24",
+    "countyid": "9",
+    "slu": "24",
+    "n": 103
+   },
+   {
+    "sluc": "26",
+    "countyid": "9",
+    "slu": "26",
+    "n": 198
+   },
+   {
+    "sluc": "27",
+    "countyid": "9",
+    "slu": "27",
+    "n": 835
+   },
+   {
+    "sluc": "33",
+    "countyid": "9",
+    "slu": "33",
+    "n": 1003
+   },
+   {
+    "sluc": "34",
+    "countyid": "9",
+    "slu": "34",
+    "n": 175
+   },
+   {
+    "sluc": "35",
+    "countyid": "9",
+    "slu": "35",
+    "n": 12
+   },
+   {
+    "sluc": "36",
+    "countyid": "9",
+    "slu": "36",
+    "n": 2
+   },
+   {
+    "sluc": "37",
+    "countyid": "9",
+    "slu": "37",
+    "n": 73
+   },
+   {
+    "sluc": "44",
+    "countyid": "9",
+    "slu": "44",
+    "n": 32
+   },
+   {
+    "sluc": "45",
+    "countyid": "9",
+    "slu": "45",
+    "n": 2
+   },
+   {
+    "sluc": "57",
+    "countyid": "9",
+    "slu": "57",
+    "n": 2328
+   },
+   {
+    "sluc": "57",
+    "countyid": "9",
+    "slu": "57-70",
+    "n": 1
+   },
+   {
+    "sluc": "58",
+    "countyid": "9",
+    "slu": "58",
+    "n": 21
+   },
+   {
+    "sluc": "60",
+    "countyid": "9",
+    "slu": "60",
+    "n": 72
+   },
+   {
+    "sluc": null,
+    "countyid": null,
+    "slu": null,
+    "n": 15708
+   }
+  ]
+ }
+}

@@ -55,6 +55,9 @@ import {
   LOT_SIZE_OWN_IDS,
   runParkingBenchmark,
   runTodBenchmark,
+  runCommercialByRight,
+  COMMERCIAL_VARIANTS,
+  type CommercialVariant,
   stationAreas,
   tornado,
   varianceShares,
@@ -149,10 +152,16 @@ const { values } = parseArgs({ options: {
   // Minimum-lot-size scenario (E-071, off unless given): the 5-digit FIPS of the reference county whose small-lot rate
   // the scenario borrows; every ls_* parameter must come from the refit overlay (none is in assumptions/*.yaml).
   "lot-size": { type: "string" },
+  // Housing allowed by right on commercial land (P1 lever 1, E-078, D-111; off unless given): tx (SB 840-style), fl
+  // (Live Local-style, 40% set-aside) or sb6 (allowed use, not by right). Its parameters are in
+  // assumptions/levers/commercial_by_right.yaml, read only with this flag.
+  "commercial-by-right": { type: "string" },
 } });
 const stateFips = values.state!.padStart(2, "0");
 const REFERENCE_FIPS = "06"; // California: sibling evidence for the ADU scenario
 const MM_REFERENCE_GEOID = "41051"; // Multnomah County, OR (Portland): sibling for missing middle
+const CBR_PARAMS = "assumptions/levers/commercial_by_right.yaml"; // P1 lever 1 (E-078): read only with --commercial-by-right
+const FLORIDA_FIPS = "12"; // Live Local: the commercial-land lever's anchor (E-078)
 const TOD_ANCHOR_GEOID = "24031"; // Montgomery County, MD: strong-market anchor for the TOD market factor (D-053)
 const SENSITIVITY_DRAWS = values["sensitivity-draws"] ? Number(values["sensitivity-draws"]) : 1000; // tornado re-runs use fewer draws; same seed
 const OUT_DIR = values["out-dir"]!;
@@ -202,6 +211,8 @@ const EXCLUDE = (values["exclude-places"] ?? "").split(",").filter(Boolean).map(
   return { place, county };
 }).sort((a, b) => a.place.localeCompare(b.place)); // canonical order: the same set gives the same run ID
 if (values["place-structure"] && (!["2-4", "1"].includes(values["place-structure"]) || !values.place)) throw new Error("--place-structure: 2-4 or 1, with --place");
+if (values["commercial-by-right"] !== undefined && !["tx", "fl", "sb6"].includes(values["commercial-by-right"])) throw new Error(`--commercial-by-right ${values["commercial-by-right"]}: tx, fl or sb6`);
+if (values["commercial-by-right"] !== undefined && (values["as-of"] || values.place)) throw new Error("--commercial-by-right: not with --as-of or --place (today's parcel counts and statutes; state runs only)");
 if (values["lot-size"] !== undefined && !/^\d{5}$/.test(values["lot-size"])) throw new Error(`--lot-size ${values["lot-size"]}: the 5-digit FIPS of the reference county`);
 if (values["place-structure"] === "1" && values["place-components"] !== "lot_size") throw new Error("--place-structure 1: only --place-components lot_size (with --lot-size)");
 if (values["place-components"] === "lot_size" && (values["place-structure"] !== "1" || !values["lot-size"])) throw new Error("--place-components lot_size: with --place-structure 1 and --lot-size");
@@ -363,7 +374,15 @@ async function main(): Promise<void> {
   const overlayIds = REFIT && existsSync(`${REFIT}/${values.overlay}`) ? (parseYaml(readFileSync(`${REFIT}/${values.overlay}`, "utf8")) as AssumptionFile).parameters.map((q) => q.id) : [];
   const ids = [...scen.parameters, ...hz.parameters, ...vg.parameters, ...dg.parameters, ...(refitAdded?.parameters ?? [])].map((p) => p.id);
   const pins = [...pinsAll];
-  const known = (id: string) => files.some((f) => f.parameters.some((q) => q.id === id));
+  // P1 lever 1 (E-078): its own parameter file, loaded only with the flag, so no other run sees it.
+  const CBR = values["commercial-by-right"] as CommercialVariant | undefined;
+  const cbrFile = CBR ? (() => {
+    const f = parseYaml(readFileSync(CBR_PARAMS, "utf8")) as AssumptionFile;
+    const errors = validateAssumptions(f, CBR_PARAMS);
+    if (errors.length) throw new Error(errors.join("\n"));
+    return f;
+  })() : undefined;
+  const known = (id: string) => [...files, ...(cbrFile ? [cbrFile] : [])].some((f) => f.parameters.some((q) => q.id === id));
   for (const [id] of pins) if (!known(id)) throw new Error(`--set ${id}: unknown assumption`);
   const applyPins = (p: Draws) => { for (const [id, x] of pins) if (p.has(id)) p.set(id, new Float64Array(p.get(id)!.length).fill(x)); return p; };
   const params = applyPins(drawParameters(files, ids, draws, seed));
@@ -924,6 +943,44 @@ async function main(): Promise<void> {
       eligibleShareByCounty: byCounty, rateShift: shift0 / 100, costFactor: costFactorMid, premiumShift });
     return { ...r, reference: { geoid: refGeoid, name: rc.name } };
   };
+  // Housing by right on commercial land (E-078): commercial parcels = homes × parcels per 1,000 homes (measured for
+  // Pennsylvania and Florida; a judgment range elsewhere); Florida (Live Local) is the anchor whose observed rate is
+  // borrowed, priced with Florida hazard costs and insurance weighted by recent multi-unit permits and insurance for the mid-rise prototype.
+  const runCommercialLand = (variant: CommercialVariant) => {
+    const cp: Draws = applyPins(new Map([...params, ...drawParameters([cbrFile!], cbrFile!.parameters.map((q) => q.id), draws, seed)]));
+    ensureHazards(cp, draws, "midrise");
+    const ratioId = stateFips === "42" ? "cbr_commercial_parcels_per_1000_homes_pa" : stateFips === FLORIDA_FIPS ? "cbr_commercial_parcels_per_1000_homes_fl" : "cbr_commercial_parcels_per_1000_homes_other";
+    const ratio = get(cp, ratioId);
+    const noAcs = contexts.filter((c) => !(acs.get(c.geoid)?.housing_units! > 0)).map((c) => c.name);
+    if (noAcs.length) throw new Error(`--commercial-by-right: ACS housing units missing for ${noAcs.join(", ")}`);
+    const parcels = contexts.map((c) => { const hu = acs.get(c.geoid)!.housing_units!; return Float64Array.from({ length: draws }, (_, d) => (hu * ratio[d]!) / 1000); });
+    const flAcs = acs.get(FLORIDA_FIPS);
+    const fl = permits.filter((r) => r.state_fips === FLORIDA_FIPS);
+    const flValuation1 = valuation(fl, lastYear, "1");
+    if (!flAcs?.median_gross_rent_usd || !Number.isFinite(flValuation1)) throw new Error("Florida (commercial-land anchor) data missing — run `make data`");
+    const flW = [...Map.groupBy(fl.filter((r) => Number(r.year) >= lastYear - COST_YEARS + 1), (r) => r.geoid)]
+      .map(([g, rows]) => ({ h: hazardProfiles.get(g), w: rows.reduce((a, r) => a + unitsOf(r, "multi"), 0) })).filter((x) => x.h && x.w > 0) as { h: HazardProfile; w: number }[];
+    const flTotal = flW.reduce((a, x) => a + x.w, 0);
+    if (!(flTotal > 0)) throw new Error("Florida (commercial-land anchor): no recent multi-unit permits with hazard profiles to weight hazard costs — run `make data`");
+    const flWeighted = (f: (h: HazardProfile) => number) => (flTotal > 0 ? flW.reduce((a, x) => a + f(x.h) * x.w, 0) / flTotal : 0);
+    const mdRef = hazardProfiles.get(TOD_ANCHOR_GEOID);
+    const perDraw = (f: (d: number) => number) => Float64Array.from({ length: draws }, (_, d) => f(d));
+    const anchor = { name: "Florida (Live Local)", medianGrossRent: flAcs.median_gross_rent_usd, costScaler: flValuation1 / refValuation1,
+      hazardCostMultiplier: perDraw((d) => flWeighted((h) => hazardCostMultiplier(hazardAddOns(h, "midrise", cp, d).total, mdRef ? hazardAddOns(mdRef, "midrise", cp, d).total : 0, cp, d))),
+      insurancePerHome: perDraw((d) => flWeighted((h) => extraInsurancePerHome(h, "midrise", cp, d).total)) };
+    const run = (v: CommercialVariant) => runCommercialByRight({ counties: contexts, parcels, variant: v, anchor, years, draws, params: cp, treasury10y, rateShift: shift0 / 100, costFactor: costFactorMid, premiumShift });
+    const all = { tx: run("tx"), fl: run("fl"), sb6: run("sb6") };
+    const r = all[variant];
+    const others = (["tx", "fl", "sb6"] as const).filter((x) => x !== variant).map((x) => ({ variant: x, label: COMMERCIAL_VARIANTS[x].label, five_year_total: roundRange(all[x].state.total) }));
+    // E-078 plausibility checks, draw by draw: never negative; a set-aside or discretionary approval never adds homes.
+    const every = (f: (d: number) => boolean) => Array.from({ length: draws }, (_, d) => d).every(f);
+    const checks = {
+      non_negative: (["tx", "fl", "sb6"] as const).every((x) => all[x].countyYearDraws!.every((cy) => cy.every((yd) => yd.every((u) => u >= 0)))),
+      tx_at_least_fl: every((d) => all.tx.stateTotalDraws[d]! >= all.fl.stateTotalDraws[d]! - 1e-9),
+      tx_at_least_sb6: every((d) => all.tx.stateTotalDraws[d]! >= all.sb6.stateTotalDraws[d]! - 1e-9),
+    };
+    return { ...r, variant, ratioId, checks, anchor: { name: anchor.name, median_gross_rent_usd: anchor.medianGrossRent, cost_scaler: Number(anchor.costScaler.toFixed(3)), hazard_cost_multiplier: roundTo3(range(anchor.hazardCostMultiplier)), extra_insurance_per_home: roundRange(range(anchor.insurancePerHome)) }, others };
+  };
   const main = scenarios(params, draws, baseline.countyYearDraws!);
   // Per-scenario timing: a slider move recomputes one scenario at the live draw count with every input cached.
   const scenarioMs: Record<string, number> = {};
@@ -947,6 +1004,8 @@ async function main(): Promise<void> {
   const fees = timed("fees", main.fees);
   // Minimum-lot-size scenario (E-071): off unless --lot-size names the reference county.
   const lotSize = values["lot-size"] ? timed("lot size", () => runLotSize(values["lot-size"]!)) : undefined;
+  // Housing by right on commercial land (E-078, D-111): off unless --commercial-by-right names a variant.
+  const commercial = CBR ? timed("commercial land", () => runCommercialLand(CBR)) : undefined;
   // A second ADU run with one assumption moved, as a slider would (hazard and context caches warm).
   const sliderParams: Draws = new Map(params);
   sliderParams.set("adu_ramp_years", new Float64Array(draws).fill(get(params, "adu_ramp_years")[0]! + 0.5));
@@ -1291,6 +1350,7 @@ async function main(): Promise<void> {
   mark("sensitivity panel (tornado, fit window, variance shares)");
   // The run ID covers the model code too, so a code change always yields a new ID.
   const runId = createHash("sha256").update(BASELINE_METHOD).update(stateFips).update(texts);
+  if (CBR) runId.update(readFileSync(CBR_PARAMS)); // E-078: the lever's own parameter file, only when its flag is on
   const codeHash = createHash("sha256");
   for (const f of readdirSync("model/src").filter((n) => n.endsWith(".ts")).sort()) {
     const src = readFileSync(`model/src/${f}`);
@@ -1306,7 +1366,7 @@ async function main(): Promise<void> {
   const drawFlags = (values.draws ? ` --draws ${draws}` : "") + (values["sensitivity-draws"] ? ` --sensitivity-draws ${SENSITIVITY_DRAWS}` : "") + pins.map(([id, x]) => ` --set ${id}=${x}`).join("") + (values["demand-shock"] ? ` --demand-shock ${values["demand-shock"]}` : "") + (values["credit-shock"] ? ` --credit-shock ${values["credit-shock"]}` : "")
     + (asOf ? ` --as-of ${asOf.as_of_date} --data-dir ${relative(process.cwd(), resolve(DATA))} --refit ${relative(process.cwd(), resolve(REFIT!))}` : REFIT ? ` --refit ${relative(process.cwd(), resolve(REFIT))}` : "") + (values.place ? ` --place ${values.place} --place-county ${values["place-county"]}` : "") + (PLACE_OTHER_COUNTIES.length ? ` --place-other-counties ${PLACE_OTHER_COUNTIES.join(",")} --place-primary-share ${values["place-primary-share"]}` : "")
     + (values["place-structure"] ? ` --place-structure ${values["place-structure"]}` : "") + (values["place-components"] !== "missing_middle,parking" ? ` --place-components ${values["place-components"]}` : "") + (values["score-years"] ? ` --score-years ${values["score-years"]}` : "") + (values["score-weights"] ? ` --score-weights ${values["score-weights"]}` : "") + (values.overlay !== "overlay.yaml" ? ` --overlay ${values.overlay}` : "")
-    + (values["lot-size"] ? ` --lot-size ${values["lot-size"]}` : "") + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "");
+    + (values["lot-size"] ? ` --lot-size ${values["lot-size"]}` : "") + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "") + (CBR ? ` --commercial-by-right ${CBR}` : "");
   runId.update(drawFlags);
   const command = asOf
     ? `make setup && uv run python -m pipeline.retrocast build ${asOf.case_id} && node cli/run.ts --state ${stateFips}${drawFlags}`
@@ -1326,7 +1386,7 @@ async function main(): Promise<void> {
     reproduce: {
       command,
       model_code_sha256: codeHash.digest("hex").slice(0, 16),
-      assumptions_versions: files.map((f) => f.version),
+      assumptions_versions: [...files.map((f) => f.version), ...(cbrFile ? [cbrFile.version] : [])],
       data_mode: provenance.mode,
       data_versions: provenance.sources.map((s) => ({ source: s.id, version: s.version, fetched_at: s.fetched_at, table_sha256: s.output_sha256 })),
       note: "Live downloads can change when publishers revise data; the table checksums show whether yours match.",
@@ -1359,6 +1419,15 @@ async function main(): Promise<void> {
     ...(lotSize ? { min_lot_size_scenario: { ...scenarioJson(lotSize), reference_county: lotSize.reference,
       method: "E-071 (off by default): missing middle's adoption mechanism and pro forma with the lot-size inputs (ls_* from the refit overlay): an owner or builder buys a house at the county median value × a land factor, splits the lot and builds u small-lot homes (net u − 1); the reference county's small-lot rate per 1,000 eligible lots, anchored to its share that pencils and shifted by this county's yield relative to the reference; eligible lots × ls_eligible_share (the place's county: ls_place_eligible_share when given); hazard costs and insurance relative to the reference; eligible lots not rescaled by lot room (the rate is per eligible lot); no homes in the first ls_delay_years reported years. With the reference equal to the county, today's rates and the default cost drift, the anchor and pro forma cancel and the rate passes through.",
       gross_homes_net_of_substitution_five_year: roundRange(range(Float64Array.from({ length: draws }, (_, d) => lotSize.grossNetOfSubstitutionCountyTotalDraws.reduce((t, c) => t + c[d]!, 0)))) } } : {}),
+    ...(commercial ? { commercial_by_right_scenario: { ...scenarioJson(commercial), variant: commercial.variant, label: COMMERCIAL_VARIANTS[commercial.variant].label,
+      register_ids: COMMERCIAL_VARIANTS[commercial.variant].register, parameters_file: CBR_PARAMS, parcel_ratio_parameter: commercial.ratioId,
+      commercial_parcels_total: roundRange(commercial.parcelsTotal), florida_rate_homes_per_commercial_parcel_per_year: { p10: Number(commercial.ratePerParcel.p10.toFixed(5)), p50: Number(commercial.ratePerParcel.p50.toFixed(5)), p90: Number(commercial.ratePerParcel.p90.toFixed(5)) },
+      anchor: commercial.anchor, other_variants: commercial.others, plausibility_checks_by_draw: commercial.checks,
+      market_factor_by_county: contexts.map((c, i) => ({ geoid: c.geoid, name: c.name, factor: roundTo2(commercial.marketFactor[i]!), factor_with_discretionary_approval: roundTo2(commercial.factorNoM4[i]!) })),
+      ...(stateFips !== FLORIDA_FIPS ? { what_if: `a what-if run: the variant's terms are applied statewide and this state's own law, if any, is not encoded (New Hampshire's HB 631 is secondary only in the statute register)` } : {}),
+      not_additive: "do not add to the TOD benchmark: commercial parcels near rail stops are in both",
+      method: "E-078 (off by default; levers/commercial_land_by_right.yaml): M1 commercial parcels = ACS homes × commercial parcels per 1,000 homes (count queries; validation/commercial_parcels.json); M5 Florida's Live Local homes under construction in its first 2.75 years ÷ the ramp over those years ÷ Florida's commercial parcels = a mature yearly rate per parcel, ramped in over cbr_ramp_years; market factor as the TOD benchmark: the share of Florida's anchor projects that still pencil at this county's mid-rise yield (rent, opex, hazard costs and insurance) relative to Florida's, capped at 1; M3 the variant's set-aside lowers rent on the set-aside share (Florida's own 40% is in the anchor); M4 approval months (administrative when by right, vg_approval_months_sf otherwise) carry interest on land and predevelopment spending; × demand absorption × (1 − cbr_substitution_share).",
+      limits: "Not modeled: which parcels owners redevelop; TX SB 840's coverage limits (cities > 150,000 in counties > 300,000) and exclusions (heavy industrial, airports); ME LD 997 (units within existing buildings, from 2027-07-01); parking terms; Florida's separate property-tax exemption (s. 196.1978, in the anchor's observed rate, not transferred); SB 6's labor standards and denial risk; office-to-residential conversion (a separate lever)." } } : {}),
     ...(MARKET_PARKING ? { middle_parking: "market: parking minimums removed for missing-middle buildings; builders provide required × (1 − parking_share_dropped) spaces" } : {}),
     outcome: "housing units authorized by building permits (Census BPS); scenarios are relative to current law",
     history_years: [input.years[0], lastYear],
@@ -1494,6 +1563,10 @@ async function main(): Promise<void> {
   console.log(`  developers still build about ${parking.spacesBuiltAnywayPerUnit.p50.toFixed(1)} of ${parking.spacesRequiredPerUnit.p50.toFixed(1)} required spaces per home.`);
   console.log(`TOD benchmark (higher density within ${todRadius} mi of major transit stops; ${fmt(todHomes.reduce((a, b) => a + b, 0))} homes there today outside already-dense tracts):`);
   console.log(`  about ${fmtRange(tod.state.total)} additional homes (${pct(tod.state.total)} of baseline).`);
+  if (commercial) {
+    console.log(`Housing by right on commercial land (${COMMERCIAL_VARIANTS[commercial.variant].label}; off by default, E-078):`);
+    console.log(`  about ${fmtRange(commercial.state.total)} additional homes (${pct(commercial.state.total)} of baseline); other variants: ${commercial.others.map((o) => `${o.variant} ${fmt(o.five_year_total.p50)}`).join(", ")}.`);
+  }
   console.log(`Fee benchmark (fees cut from $${fmt(feeBefore)} to $${fmt(feeBefore * (1 - cut))} per home):`);
   console.log(`  about ${fmtRange(fees.state.total)} additional homes (${pct(fees.state.total)} of baseline);`);
   console.log(`  at central values this is ${impliedResponse.toFixed(1)}% more homes per 1% cut in development cost.`);

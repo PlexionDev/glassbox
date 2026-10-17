@@ -3,9 +3,10 @@
 What:   Loads every levers/<id>.yaml, checks it against levers/schema/lever.schema.json (a small standard-library
         validator for the keywords the schema uses, as in tests/python/test_bills.py), then checks the rules the
         schema cannot express:
-        - every mechanism input names something that exists: a parameter in assumptions/*.yaml, a parameter in a
-          retrocast overlay, a flag of cli/run.ts, a scenario of model/src/benchmarks.ts, a stress test of
-          pipeline/stress_tests.py or a bill definition; otherwise it is marked "needs_capability";
+        - every mechanism input names something that exists: a parameter in assumptions/*.yaml (or in a lever's own
+          file under assumptions/levers/), a parameter in a retrocast overlay, a flag of cli/run.ts, a scenario of
+          model/src/benchmarks.ts, a stress test of pipeline/stress_tests.py or a bill definition; otherwise it is
+          marked "needs_capability";
         - every range has a source (sourced / derived, with citation), points to a parameter that carries its own
           source, or is labelled "judgment"; "pending" only on P1/P2 skeletons; "not_quantified" only on
           disclosed-only levers;
@@ -98,11 +99,12 @@ def schema_errors(value, schema: dict | None = None, path: str = "$") -> list[st
 
 
 def assumption_ids() -> dict[str, str]:
-    """Parameter id -> assumptions file (relative path)."""
+    """Parameter id -> assumptions file (relative path): assumptions/*.yaml and the lever parameter files in
+    assumptions/levers/*.yaml (read by cli/run.ts only when a lever's flag is given, e.g. E-078)."""
     out = {}
-    for f in sorted((ROOT / "assumptions").glob("*.yaml")):
+    for f in sorted((ROOT / "assumptions").glob("*.yaml")) + sorted((ROOT / "assumptions" / "levers").glob("*.yaml")):
         for p in yaml.safe_load(f.read_text()).get("parameters", []):
-            out[p["id"]] = f"assumptions/{f.name}"
+            out[p["id"]] = f.relative_to(ROOT).as_posix()
     return out
 
 
@@ -266,7 +268,7 @@ def _input_errors(inp: dict, ctx: dict, where: str) -> list[str]:
     i = inp["id"]
     if k == "parameter":
         if i not in ctx["params"]:
-            return [f"{where}: parameter {i} not in assumptions/*.yaml"]
+            return [f"{where}: parameter {i} not in assumptions/*.yaml or assumptions/levers/*.yaml"]
         if "file" in inp and inp["file"] != ctx["params"][i]:
             return [f"{where}: parameter {i} is in {ctx['params'][i]}, not {inp['file']}"]
     elif k == "overlay_parameter":

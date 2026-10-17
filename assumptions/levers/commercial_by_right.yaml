@@ -1,0 +1,167 @@
+version: lever-commercial-by-right-v1
+# P1 lever 1, housing allowed by right on commercial land (E-078, D-111). Read ONLY when cli/run.ts gets
+# --commercial-by-right tx|fl|sb6; this sub-folder is not loaded with assumptions/*.yaml, so no other run changes.
+# Statute terms come from validation/statute_register.json (verified or corrected entries only).
+# Parcel counts: validation/commercial_parcels.json (count / group-by queries only; no parcel records).
+parameters:
+  - id: cbr_commercial_parcels_per_1000_homes_pa
+    label: "Commercial parcels per 1,000 homes, Pennsylvania counties"
+    value: 45
+    distribution: { type: triangular, min: 26, mode: 45, max: 95 }
+    units: parcels per 1,000 housing units (ACS 2020-2024)
+    source: "County parcel layers (PASDA, OpenDataPhilly), grouped count queries on the land-use field, 2026-10-17 (validation/commercial_parcels.json)"
+    citation: >-
+      Nine counties: Forest 25.8, Montgomery 31.5, Butler 33.7, Philadelphia 35.6, Dauphin 48.3, Bedford 55.3,
+      Bucks 57.0, Adams 61.9, Venango 95.0 per 1,000 homes (median 48.3). Commercial codes per county are listed
+      with each count; industrial and exempt parcels are left out.
+    rationale: >-
+      The eligible base (M1): commercial parcels where a statute would allow homes. No density pattern appears
+      across the nine counties (dense Philadelphia and rural Bedford sit near the median), so one statewide range
+      is used; mode slightly below the median because the largest counties sit low. Florida's statewide figure
+      (33.1) lies inside the range.
+    evidence: derived
+    last_reviewed: 2026-10-17
+
+  - id: cbr_commercial_parcels_per_1000_homes_other
+    label: "Commercial parcels per 1,000 homes, states without a measured count (e.g. New Hampshire)"
+    value: 35
+    distribution: { type: triangular, min: 15, mode: 35, max: 95 }
+    units: parcels per 1,000 housing units
+    source: "Modeling judgment spanning the measured Pennsylvania counties and Florida statewide"
+    citation: >-
+      Florida 33.1 (DOR use codes 010-039); Pennsylvania counties 26-95. New Hampshire's statewide parcel mosaic has
+      a state land-use code (slu), but no public code list was found, so its commercial codes could not be identified.
+    rationale: >-
+      Evidence limited: a borrowed range, wider at the low end for rural states where many towns have little
+      commercial zoning.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: cbr_commercial_parcels_per_1000_homes_fl
+    label: "Commercial parcels per 1,000 homes, Florida (statewide)"
+    value: 33.1
+    distribution: { type: fixed }
+    units: parcels per 1,000 housing units
+    source: "Florida DOR statewide parcels (FDACS GIO layer), grouped count by DOR_UC, 2026-10-17; ACS 2020-2024 housing units"
+    citation: >-
+      339,670 parcels with DOR use codes 010-039 (commercial, incl. vacant commercial) ÷ 10,256,470 homes.
+    rationale: >-
+      Used only for Florida runs (the cross-check), on the same basis as the calibration.
+    evidence: derived
+    last_reviewed: 2026-10-17
+
+  - id: cbr_fl_commercial_parcels
+    label: "Florida commercial parcels (calibration base)"
+    value: 339670
+    distribution: { type: fixed }
+    units: parcels
+    source: "Florida DOR statewide parcels (FDACS GIO layer), grouped count by DOR_UC, 2026-10-17 (validation/commercial_parcels.json)"
+    citation: >-
+      DOR use codes 010-039. Live Local also covers industrial (040-049, 88,132 parcels) and mixed-use zones; those
+      are left out of the base, so the rate per commercial parcel is somewhat high (projects on industrial land
+      are counted in the numerator).
+    rationale: >-
+      The rate borrowed from Florida is homes per commercial parcel; the same parcel definition is used for the
+      states it is applied to.
+    evidence: derived
+    last_reviewed: 2026-10-17
+
+  - id: cbr_fl_units_started
+    label: "Live Local homes under construction in Florida, first 2.75 years"
+    value: 9400
+    distribution: { type: triangular, min: 6899, mode: 9400, max: 14000 }
+    units: homes (units in buildings under construction)
+    source: "Florida Housing Coalition, Housing Action Lab, LLA tracking dashboard (post of 2026-03-31); HousingWire report of the same dashboard (2026)"
+    citation: >-
+      18 projects, 6,899 homes under construction by 2026-03-31, called conservative by the authors (local
+      reporting not required until 2026-11-01); a later count of the same dashboard reported 24 projects and about
+      9,400 homes. Pipeline: 194-223 projects, 58,000-67,000 homes proposed.
+    rationale: >-
+      Started homes are the closest public count to permits. Low end = the tracked count; mode = the later count;
+      the high end (about twice the tracked count, for projects the tracker misses) is judgment.
+    evidence: derived
+    last_reviewed: 2026-10-17
+
+  - id: cbr_fl_years_observed
+    label: "Years of Live Local covered by the Florida count"
+    value: 2.75
+    distribution: { type: fixed }
+    units: years (2023-07-01 to 2026-03-31)
+    source: "Fla. Laws ch. 2023-17 effective 2023-07-01 (register FL-SB102-2023); tracker date"
+    citation: >-
+      —
+    rationale: >-
+      With the ramp, sets the mature yearly rate: rate = homes started ÷ (sum of the ramp over these years) ÷ parcels.
+    evidence: rule
+    last_reviewed: 2026-10-17
+
+  - id: cbr_ramp_years
+    label: "Years for building on newly eligible commercial land to reach its mature rate"
+    value: 3
+    distribution: { type: triangular, min: 2, mode: 3, max: 5 }
+    units: years
+    source: "Modeling judgment"
+    citation: >-
+      The tracker names a June 2025 groundbreaking, two years after the law took effect, and only 18 starts by
+      2026-03-31; site control, design and financing of a mid-rise take two to three years.
+    rationale: >-
+      A slower ramp raises the mature rate inferred from Florida's early years and delays it in the state being
+      run; the two partly offset.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: cbr_anchor_pencil_share
+    label: "Share of mid-rise projects on commercial land that pencil in Florida under Live Local terms"
+    value: 0.5
+    distribution: { type: uniform, min: 0.35, max: 0.65 }
+    units: share of projects
+    source: "Modeling judgment (as tod_anchor_pencil_share)"
+    citation: >-
+      —
+    rationale: >-
+      Florida's market built under the law, so its typical project sits near the margin; a weaker market keeps the
+      share of those projects that would still pencil at its rents and costs (market factor, capped at 1).
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: cbr_setaside_rent_ratio
+    label: "Rent on set-aside homes (≤ 120% AMI) as a share of the market rent of a new mid-rise home"
+    value: 0.95
+    distribution: { type: triangular, min: 0.8, mode: 0.95, max: 1.0 }
+    units: ratio (capped at 1)
+    source: "Modeling judgment"
+    citation: >-
+      Live Local's 40% set-aside is 'affordable' under s. 420.0004 (up to 120% AMI) for 30 years (register
+      FL-SB102-2023, verified). The tracker reports half of started projects target ≤ 80% AMI with public subsidy.
+    rationale: >-
+      120% AMI rent is near or above market rent in many places, so the haircut is small; the low end covers
+      high-rent metros. Applies to the fl variant (and to the Florida anchor, so it cancels for fl).
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: cbr_months_by_right
+    label: "Months to administrative approval for a by-right project on commercial land"
+    value: 2
+    distribution: { type: triangular, min: 1, mode: 2, max: 4 }
+    units: months
+    source: "Modeling judgment"
+    citation: >-
+      TX SB 840 and FL Live Local require administrative approval (no hearing, rezoning or variance; register
+      TX-SB840-2025, FL-SB102-2023); neither sets a clock for it.
+    rationale: >-
+      Site-plan review without hearings. Discretionary review uses vg_approval_months_sf (value_gap.yaml).
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: cbr_substitution_share
+    label: "Share of homes on commercial land that would have been built anyway (rezoning, PUD, variance)"
+    value: 0.25
+    distribution: { type: triangular, min: 0.1, mode: 0.25, max: 0.5 }
+    units: share
+    source: "Modeling judgment"
+    citation: >-
+      —
+    rationale: >-
+      Some Live Local projects would have gone ahead through a rezoning; the Florida count is gross.
+    evidence: judgment
+    last_reviewed: 2026-10-17

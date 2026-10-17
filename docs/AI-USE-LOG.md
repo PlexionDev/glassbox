@@ -299,3 +299,7 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-17 | Claude Code / Claude Opus 5.5 | Merged stageD/w7fix (replication kit fixes) | Reviewed; tests green |
 | 2026-10-17 | Claude Code / Claude Opus 5.5 | TUNING-PROGRAM: updated freeze criteria approved by Paul (levers 1–5, library and register, MM re-tune, W1/W2/W4/W6) | Paul's approval |
 | 2026-10-17 | Claude Code / Claude Opus 5.5 | docs/LITERATURE-BENCHMARKS.md added from Paul's protocol (a restricted-source example removed) | Paul's document |
+| 2026-10-17 | Claude Code / Claude Opus 5.5 | E-078 pre-registration: P1 lever 1, housing by right on commercial land (off-by-default scenario) | Rule and expected result recorded before any run |
+| 2026-10-17 | Claude Code / Claude Opus 5.5 | E-078 / D-111: off-by-default commercial-land scenario (--commercial-by-right tx\|fl\|sb6), lever entry, parcel counts, tests; E-078 closed (pass) | make test; goldens byte-identical in both modes; levers.validate; Rules Gate; code-reviewer review pending at commit |
+| 2026-10-17 | Claude Code / Claude Opus 5.5 | E-078 review fixes: lever file hashed into run ID and versions, anchor guards, honest E-078 close, AB 2011 and calibration-offset disclosures, tests, FL parcel terms caveat in catalog | Two independent reviews (approve / approve with fixes); make test; goldens in both modes; Rules Gate |
+| 2026-10-17 | Claude Code / Claude Opus 5.5 | Merged stageD/lever1 (commercial land lever, E-078, D-111) | Two reviews; fixes applied; tests and golden green |

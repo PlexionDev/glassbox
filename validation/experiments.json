@@ -2184,6 +2184,41 @@
    },
    "note": "PASS under the registered rule: production and every existing run unchanged (goldens byte-identical in both modes); the same-county reduction, zero-share, delay, yield-direction, no-mutation and per-county-share tests pass. Kept as an OFF-by-default capability used only through --lot-size with ls_* parameters from a case overlay; not a production change. Review (code-reviewer) found the reference's lot-room ratio broke the same-county pass-through (~17% shading); fixed before pre-registration by leaving the reference room share unset, with a test. Notes for reuse (Pittsburgh): hazards use the 'middle' prototype (cancels only when the reference is the county itself); a borrowed rate needs a reference outside the run's state to be loadable.",
    "closed": "2026-10-17"
+  },
+  {
+   "id": "E-078",
+   "date": "2026-10-17",
+   "stage": "D lever",
+   "role": "tuning",
+   "title": "P1 lever 1: housing allowed by right on commercial land (off-by-default scenario, --commercial-by-right tx|fl|sb6)",
+   "hypothesis": "Statutes that allow multifamily or mixed-use housing on commercially zoned parcels (TX SB 840, FL Live Local SB 102 as amended by SB 328 and SB 1730, CA AB 2011; CA SB 6 as an allowed use only; register D-105) can be run on the model's existing mechanisms: M1 a new eligible base (commercial parcels per county = homes x commercial parcels per 1,000 homes, measured by count queries on Pennsylvania county parcel layers and the Florida statewide DOR parcel layer); M5 a mature annual rate of homes per commercial parcel borrowed from Florida's first 2.75 years under Live Local (Florida Housing Coalition tracker: 6,899 units under construction by 2026-03-31, a stated undercount), ramped, times demand absorption, times (1 - substitution); a market factor as in the TOD benchmark (share of anchor projects that still pencil at the county's mid-rise yield relative to Florida's, capped at 1, hazard costs and insurance included); M3 the variant's affordability set-aside (FL 40% at <=120% AMI) as a rent haircut relative to the Florida anchor; M4 approval months (by right: administrative approval months; SB 6-style allowed use: the existing vg_approval_months_sf) as carrying cost on land and predevelopment spending.",
+   "change": "New pure function model/src/commercialLand.ts (runCommercialByRight); parameters in assumptions/levers/commercial_by_right.yaml, a sub-folder the run does not load unless the flag is given (assumptions/*.yaml unchanged, so assumption versions, draws and variance tables of every existing run are unchanged); cli/run.ts flag --commercial-by-right tx|fl|sb6 (OFF unless given) adding a commercial_by_right_scenario block; levers/validate.py also reads assumptions/levers/*.yaml; validation/commercial_parcels.json (count-query results); tests.",
+   "expected": "Off: every existing output byte-identical (golden fixtures 3/3 and live 7/7 with no --accept). On (PA and NH, live data): five-year increments non-negative in every draw; tx >= fl and tx >= sb6 in every draw (set-aside and approval months only lower yields); a county with zero commercial parcels adds nothing; with the county equal to the Florida anchor and the fl variant the increment reduces to the closed form parcels x rate x ramp x absorption x (1 - substitution); PA five-year p50 between 0.5% and 15% of the PA five-year baseline p50 (sourced Florida rate x PA commercial parcels x a market factor <= 1 puts it in this band; outside it signals an error); Florida cross-check (fl variant run for FL) reported against the tracker, in-sample by construction.",
+   "rule": "PASS only if all hold: (1) make golden and make golden-ci both match with no --accept; (2) make test passes, including new tests for non-negativity, zero parcels, the closed-form reduction (1e-9 relative), set-aside and approval-month direction (tx >= fl, tx >= sb6), and a higher county rent never lowering the increment; (3) on live data for PA and NH every variant's draws are >= 0 and tx >= fl, tx >= sb6 draw by draw; (4) the PA tx and fl five-year p50 lie within 0.5%-15% of the PA baseline five-year p50; (5) levers.validate and the Rules Gate pass. FAIL otherwise: the scenario is not adopted and the failure is reported. Not a production change in either case (off by default).",
+   "registered": "2026-10-17",
+   "decision": "keep",
+   "decisions": "D-111",
+   "before": {
+    "golden_fixtures": "3/3 match",
+    "golden_live": "7/7 match",
+    "scenario": "none (lever not modeled)"
+   },
+   "after": {
+    "golden_fixtures": "3/3 match, no --accept",
+    "golden_live": "7/7 match, no --accept",
+    "make_test": "pass (6 new TS tests)",
+    "rules_gate": "pass",
+    "levers_validate": "pass",
+    "PA_tx_5y": "11,727 (7,334-18,104), 8.6% of baseline",
+    "PA_fl_5y": "11,353 (7,090-17,679)",
+    "PA_sb6_5y": "11,656 (7,275-18,014)",
+    "NH_tx_5y": "1,197 (669-2,022), 4.5%",
+    "NH_fl_5y": "1,151",
+    "NH_sb6_5y": "1,186",
+    "FL_in_sample_check": "7,750 homes over 2.75 years vs 9,400 tracked (82%)"
+   },
+   "note": "Kept as an off-by-default capability, with a deviation from the registered run: the FIRST live run FAILED rule (3) (tx below sb6 in some draws), because vg_approval_months_sf (2-12) could fall below cbr_months_by_right (1-4). After registration, discretionary months were floored at the by-right months: a logic fix (discretionary review cannot be faster than administrative approval), no parameter value tuned, with a regression test. With the fix, rules (1)-(5) hold (goldens identical under the golden canon in both modes; all checks hold draw by draw for PA, NH and FL). AB 2011 has no variant (not run). Built-in calibration offset: the fl variant on Florida reproduces about 82% of the count it was calibrated on. Independent reviews (two): approve / approve with fixes; fixes applied before push. Not a production change.",
+   "closed": "2026-10-17"
   }
  ]
 }

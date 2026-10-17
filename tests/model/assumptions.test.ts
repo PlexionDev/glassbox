@@ -14,6 +14,18 @@ test("every assumptions/*.yaml file validates", () => {
   }
 });
 
+test("every lever parameter file (assumptions/levers/*.yaml, read only with its flag) validates", () => {
+  const levers = readdirSync("assumptions/levers").filter((f) => f.endsWith(".yaml"));
+  assert.ok(levers.includes("commercial_by_right.yaml"));
+  for (const f of levers) {
+    const file = parse(readFileSync(`assumptions/levers/${f}`, "utf8")) as AssumptionFile;
+    assert.deepEqual(validateAssumptions(file, f), []);
+    // Lever ids must not collide with the always-loaded assumptions.
+    const core = new Set(files.flatMap((g) => (parse(readFileSync(`assumptions/${g}`, "utf8")) as AssumptionFile).parameters.map((q) => q.id)));
+    for (const q of file.parameters) assert.ok(!core.has(q.id), `${f}: ${q.id} also in assumptions/*.yaml`);
+  }
+});
+
 test("benchmark definitions match the challenge rules (manual check M6)", () => {
   const b = parse(readFileSync("assumptions/benchmarks.yaml", "utf8")) as AssumptionFile;
   const v = (id: string) => param(b, id).value;
