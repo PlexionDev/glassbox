@@ -1,0 +1,38 @@
+{
+ "schema": "glassbox-replication/1",
+ "target": "E-058 baseline benchmark table (validation/baseline_benchmarks.json)",
+ "date": "YYYY-MM-DD",
+ "replicator": {
+  "role": "e.g. economist, university; or 'anonymous'",
+  "independent_of_project": true,
+  "named_in_publication": false
+ },
+ "what_was_run": {
+  "commit": "full git SHA of the checkout",
+  "commands": ["make setup", "make replicate"],
+  "deviations_from_docs": "none, or what was changed and why",
+  "runtime_minutes": {"setup": null, "data_download": null, "back_tests": null, "total": null}
+ },
+ "environment": {
+  "os": "e.g. macOS 15.4 arm64 / Ubuntu 24.04 x86_64",
+  "cpu_and_ram": "e.g. 8 cores, 16 GB",
+  "python": "from outputs/replication/e058_compare.json",
+  "node": "from outputs/replication/e058_compare.json",
+  "uv": "uv --version"
+ },
+ "inputs": {
+  "all_inputs_match_reference": null,
+  "notes": "if false: which table differs and the access date (data/processed/provenance.json)"
+ },
+ "what_matched": ["names of headline rows marked ok, or 'all'"],
+ "what_did_not_match": [
+  {"name": "headline row", "published": null, "replicated": null, "likely_reason": "data vintage / environment / code / unknown"}
+ ],
+ "attachments": ["outputs/replication/e058_compare.json"],
+ "method_review": {
+  "done": false,
+  "comments": "optional: is the benchmark set, the clustering, the leave-one-origin-out coverage and the verdict rule appropriate? what would you add?"
+ },
+ "overall": "replicated | replicated with differences | not replicated | could not run",
+ "what_we_learned": "free text: one paragraph"
+}

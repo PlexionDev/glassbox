@@ -8,6 +8,7 @@
 #   make validate     cross-validation on the tuning sets: hide-one-county / hide-one-state errors, maps of misses (D-057)
 #   make final-accuracy   score the locked ~20% test set once and publish the accuracy figure (D-057)
 #   make rules-check  the Rules Gate (RULES-GATE.md §4a)
+#   make replicate    outside replication of the E-058 baseline benchmark table from public data (docs/REPLICATION.md; ~5 min)
 #   make data-flood-national   optional: NFIP flood-insurance aggregates for all 50 states + DC (~550 API pages, ~70 min);
 #                              by default only the demo states (PA, NH) are fetched
 #   make sensitivity-sobol  Sobol indices for the parking and fee scenarios (precomputed, E-061)
@@ -18,7 +19,7 @@
 #   make purge-fema   delete every cached FEMA file and every table built from one (D-055)
 # No API keys are needed for any target.
 
-.PHONY: setup data data-live test app all rules-check validate final-accuracy clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol all-states districts districts-check districts-profile
+.PHONY: setup data data-live test app all rules-check validate final-accuracy clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -84,6 +85,19 @@ sensitivity:
 # Sobol panel (E-061, D-086): parking and fee variance decomposition for PA and NH -> validation/sensitivity_sobol.json (~8 min).
 sensitivity-sobol:
 	node cli/sobol.ts
+
+# Outside replication of the E-058 baseline benchmark table (docs/REPLICATION.md, D-110). Downloads three Census
+# sources (~0.45 GB) and the 1990s BPS county files, reruns both back-test steps, compares with the committed file.
+# Overwrites validation/baseline_backtest.json and validation/baseline_benchmarks.json (`git checkout validation/` restores).
+REPL_ORIGINS := 2010,2011,2012,2013,2014,2016,2018,2019
+REPL_EARLY := outputs/replication/early_permits_1990s.parquet
+replicate:
+	@if [ -L data/processed ]; then echo "data/processed is a symlink to shared data: run make replicate in a fresh clone"; exit 1; fi
+	uv run --frozen python -m pipeline.run --only census_bps_county census_acs5_county census_gazetteer_counties
+	uv run --frozen python -m pipeline.replicate early
+	node cli/baseline-backtest.ts --origins $(REPL_ORIGINS) --early-permits $(REPL_EARLY) --rows yes > outputs/replication/step1.log
+	node cli/baseline-backtest.ts --origins $(REPL_ORIGINS) --early-permits $(REPL_EARLY) --calibrate-from validation/baseline_backtest.json --loo --rows no --out validation/baseline_benchmarks.json > outputs/replication/step2.log
+	uv run --frozen python -m pipeline.replicate compare
 
 districts:
 	uv run --frozen python -m districts.build
