@@ -28,8 +28,8 @@
  *         quantile grid); a share of the stock is certified historic (oc_historic_share_<market>), which only the two
  *         historic credits need, so every grid point is split into a historic and a non-historic part.
  *         Layers lower the gap by what the developer receives (credit × its price; abatement in present value) net of
- *         the rent lost on set-aside homes; LIHTC and LERTA are taken only where they help (net > 0). Public cost counts
- *         each credit at face value and the abatement as taxes forgone in present value.
+ *         the rent lost on set-aside homes; LIHTC and LERTA are taken only where they help (net > 0). Public cost is the
+ *         present value at the 10-year Treasury of the credits as claimed and of the taxes LERTA forgoes.
  *         Homes per year = stock homes × share of stock taken × the year's share of the pace (cumulative ≤ 1) × county
  *         demand absorption. "Market" homes pencil with no public money; "layered" homes pencil with the layers alone;
  *         the programme adds homes whose remaining gap it pays.
@@ -166,12 +166,17 @@ export function layerValues(a: {
   rent: number; limit60: number; limit50: number; opex: number; r: number; lertaApplies: boolean;
   qreShare: number; fedPrice: number; paPrice: number; homesPerProject: number; lihtcPrice: number; lihtcBoost: number;
   mills: number; assessRatio: number;
+  /** Rate the public cost is discounted at (the 10-year Treasury); default r. */
+  publicRate?: number;
 }): LayerValues {
   const net = { fed_htc: 0, pa_htc: 0, lihtc: 0, lerta: 0 }, publicCost = { fed_htc: 0, pa_htc: 0, lihtc: 0, lerta: 0 };
   const on = (l: OfficeLayer) => a.layers.includes(l);
   const qre = Math.max(0, a.qreShare) * Math.max(0, a.convCostPerHome);
   const capitalise = (monthly: number) => (monthly * 12 * (1 - a.opex)) / a.r;
-  if (a.historic && on("fed_htc")) { const face = LAYER_TERMS.fedHtcRate * qre; net.fed_htc = face * a.fedPrice; publicCost.fed_htc = face; }
+  // Public cost: present value at the public rate of the credits as claimed (federal historic: five equal years;
+  // LIHTC: ten; Pennsylvania's credit is not spread, 1708-H) and of the taxes LERTA forgoes (review of E-092).
+  const pr = a.publicRate ?? a.r, spread = (face: number, n: number) => (face / n) * annuity(pr, n);
+  if (a.historic && on("fed_htc")) { const face = LAYER_TERMS.fedHtcRate * qre; net.fed_htc = face * a.fedPrice; publicCost.fed_htc = spread(face, 5); }
   if (a.historic && on("pa_htc")) {
     const face = Math.min(LAYER_TERMS.paHtcRate * qre, LAYER_TERMS.paHtcPerTaxpayerPerYear / Math.max(1, a.homesPerProject));
     net.pa_htc = face * a.paPrice; publicCost.pa_htc = face;
@@ -180,7 +185,7 @@ export function layerValues(a: {
   if (on("lihtc")) {
     const face = LAYER_TERMS.lihtcRate * LAYER_TERMS.lihtcYears * Math.max(0, a.convCostPerHome) * LAYER_TERMS.lihtcSetAside * Math.min(LAYER_TERMS.lihtcMaxBoost, Math.max(1, a.lihtcBoost));
     const loss = capitalise(LAYER_TERMS.lihtcSetAside * Math.max(0, a.rent - a.limit60));
-    if (face * a.lihtcPrice - loss > 0) { net.lihtc = face * a.lihtcPrice - loss; publicCost.lihtc = face; lihtcTaken = true; }
+    if (face * a.lihtcPrice - loss > 0) { net.lihtc = face * a.lihtcPrice - loss; publicCost.lihtc = spread(face, LAYER_TERMS.lihtcYears); lihtcTaken = true; }
   }
   if (on("lerta") && a.lertaApplies) {
     const improvement = Math.max(0, a.valuePerHome - a.acqPerHome) * Math.max(0, a.assessRatio);
@@ -188,7 +193,7 @@ export function layerValues(a: {
     const pv = annual * annuity(a.r, LAYER_TERMS.lertaYears);
     const affordable = lihtcTaken ? Math.min(a.rent, a.limit60) : a.rent; // what the set-aside homes would rent for otherwise
     const loss = capitalise(LAYER_TERMS.lertaSetAside * Math.max(0, affordable - a.limit50));
-    if (pv - loss > 0) { net.lerta = pv - loss; publicCost.lerta = pv; }
+    if (pv - loss > 0) { net.lerta = pv - loss; publicCost.lerta = annual * annuity(pr, LAYER_TERMS.lertaYears); }
   }
   return { net, publicCost };
 }
@@ -298,7 +303,7 @@ export function runOfficeConversion(args: {
         if (lp) {
           const lv = layerValues({ layers, historic: hist, convCostPerHome: cj * G, acqPerHome: acq * G, valuePerHome: V, rent, limit60: g(m.limit60Param)[d]!, limit50: g(m.limit50Param)[d]!,
             opex: opex[d]!, r, lertaApplies: m.lerta, qreShare: lp.qre[d]!, fedPrice: lp.fed[d]!, paPrice: lp.pa[d]!, homesPerProject: lp.hpp[d]!,
-            lihtcPrice: lp.lihtc[d]!, lihtcBoost: lp.boost[d]!, mills: lp.mills[d]!, assessRatio: lp.assess[d]! });
+            lihtcPrice: lp.lihtc[d]!, lihtcBoost: lp.boost[d]!, mills: lp.mills[d]!, assessRatio: lp.assess[d]!, publicRate: Math.max(1e-4, args.treasury10y) });
           after[k] = before[k]! - OFFICE_LAYERS.reduce((t, l) => t + lv.net[l], 0);
           OFFICE_LAYERS.forEach((l, li) => { pubBy[li]![k] = lv.publicCost[l]; pub[k]! += lv.publicCost[l]; });
         } else after[k] = before[k]!;

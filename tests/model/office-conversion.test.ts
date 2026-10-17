@@ -67,13 +67,13 @@ test("layers: closed forms for each layer; none raises a gap; LIHTC and LERTA ta
     opex: 0.32, r: 0.088, lertaApplies: true, qreShare: 0.9, fedPrice: 0.9, paPrice: 0.8, homesPerProject: 100, lihtcPrice: 0.9, lihtcBoost: 1.3, mills: 26.8, assessRatio: 0.8 };
   const cap = (m: number) => (m * 12 * 0.68) / 0.088;
   const fed = layerValues({ ...base, layers: ["fed_htc"] });
-  assert.ok(Math.abs(fed.publicCost.fed_htc - 0.2 * 0.9 * 220000) < 1e-6 && Math.abs(fed.net.fed_htc - 0.9 * 0.2 * 0.9 * 220000) < 1e-6);
+  assert.ok(Math.abs(fed.publicCost.fed_htc - (0.2 * 0.9 * 220000 / 5) * annuity(0.088, 5)) < 1e-6 && Math.abs(fed.net.fed_htc - 0.9 * 0.2 * 0.9 * 220000) < 1e-6);
   assert.equal(layerValues({ ...base, layers: ["fed_htc"], historic: false }).net.fed_htc, 0);
   const pa = layerValues({ ...base, layers: ["pa_htc"] });
   assert.ok(Math.abs(pa.publicCost.pa_htc - Math.min(0.25 * 0.9 * 220000, 500000 / 100)) < 1e-6); // the per-taxpayer cap binds
   const li = layerValues({ ...base, layers: ["lihtc"] });
   const face = 0.04 * 10 * 220000 * 0.4 * 1.3, loss = cap(0.4 * (2200 - 1491));
-  assert.ok(Math.abs(li.net.lihtc - (face * 0.9 - loss)) < 1e-6 && Math.abs(li.publicCost.lihtc - face) < 1e-6);
+  assert.ok(Math.abs(li.net.lihtc - (face * 0.9 - loss)) < 1e-6 && Math.abs(li.publicCost.lihtc - (face / 10) * annuity(0.088, 10)) < 1e-6);
   // At very high rent the set-aside costs more than the credit: not taken.
   assert.equal(layerValues({ ...base, layers: ["lihtc"], rent: 6000 }).net.lihtc, 0);
   const le = layerValues({ ...base, layers: ["lerta"] });
@@ -171,5 +171,30 @@ test("layers parse; parameter file validates and covers the code; every register
   assert.match(budget.citation, /NOT used/);
   // D-128: the Hamilton Project paper is the method only; none of its figures (or ids built on them) remains.
   const text = readFileSync("assumptions/levers/office_conversion.yaml", "utf8");
-  for (const gone of ["oc_efficiency", "oc_unit_net_sqft", "3.4 million", "2.9 USD", "255,000", "77 USD"]) assert.ok(!text.includes(gone), gone);
+  for (const gone of ["oc_efficiency", "oc_unit_net_sqft", "3.4 million", "2.9 USD", "255,000", "77 USD", "875 sq ft", "0.70"]) assert.ok(!text.includes(gone), gone);
+});
+
+test("layered homes stay out of programme homes and spend; public cost is the present value at the public rate; budget works on post-layer gaps", () => {
+  // One-point cost grid, every building historic: gap before > 0, federal credit closes it, so homes are 'layered'.
+  const p = params({ ...one, oc_acq_psf_pittsburgh: 70, oc_rent_month_pittsburgh: 2350, oc_gsf_per_home: 1000, oc_carry_share: 0.05, opex_vacancy_share: 0.3,
+    risk_premium_small_builder: 0.03, oc_conversion_premium: 0, oc_historic_share_pittsburgh: 1, oc_qre_share: 0.9, oc_fed_htc_price: 0.9 });
+  const V = (2350 * 12 * 0.7) / (0.043 + 0.03), before = (70 + 200) * 1.05 * 1000 - V, credit = 0.2 * 0.9 * 200 * 1000;
+  assert.ok(before > 0 && before - credit * 0.9 <= 0, `${before} ${credit}`);
+  const r = run("full_gap", p, ["fed_htc"]);
+  const pgh = r.markets.find((m) => m.key === "pittsburgh")!;
+  assert.ok(Math.abs(pgh.layeredShare[0]! - 1) < 1e-12 && pgh.addedShare[0] === 0 && pgh.spend[0] === 0);
+  assert.ok(pgh.layeredHomes[0]! > 0 && pgh.addedHomes[0] === 0);
+  const pv = (credit / 5) * annuity(0.043, 5);
+  assert.ok(Math.abs(pgh.layerCost[0]! / pgh.layeredHomes[0]! - pv) < 1e-3, `${pgh.layerCost[0]! / pgh.layeredHomes[0]!} vs ${pv}`);
+  // publicCostPerHome = (spend + layer cost) ÷ (layered + added) homes, statewide.
+  const needed = r.markets.reduce((t, m) => t + m.layeredHomes[0]! + m.addedHomes[0]!, 0);
+  assert.ok(Math.abs(r.publicCostPerHomeDraws[0]! - (r.spendDraws[0]! + r.layerCostDraws[0]!) / needed) < 1e-6);
+  // Budget on post-layer gaps: with all layers the same budget funds at least as many homes.
+  const b0 = run("budget_pdcp"), b1 = run("budget_pdcp", params(), [...OFFICE_LAYERS]);
+  for (let d = 0; d < D; d++) assert.ok(b1.added.stateTotalDraws[d]! + b1.layered.stateTotalDraws[d]! >= b0.added.stateTotalDraws[d]! - 1e-6);
+  // LERTA cap binds with few homes per project's opposite: many homes per project spread the cap thin.
+  const base = { layers: ["lerta"] as OfficeLayer[], historic: false, convCostPerHome: 220000, acqPerHome: 0, valuePerHome: 400000, rent: 1300, limit60: 1491, limit50: 1242.5,
+    opex: 0.32, r: 0.088, lertaApplies: true, qreShare: 0.9, fedPrice: 0.9, paPrice: 0.8, homesPerProject: 1000, lihtcPrice: 0.9, lihtcBoost: 1, mills: 26.8, assessRatio: 1, publicRate: 0.043 };
+  const capped = layerValues(base);
+  assert.ok(Math.abs(capped.publicCost.lerta - (750000 / 1000) * annuity(0.043, 10)) < 1e-6); // 750 a home a year < 0.0268 × 400,000
 });

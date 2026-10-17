@@ -1727,7 +1727,12 @@ async function main(): Promise<void> {
     const layerSets: [string, OfficeLayer[]][] = [["none", []], ...OFFICE_LAYERS.map((l) => [`${l}_alone`, [l]] as [string, OfficeLayer[]]),
       ["fed_htc", ["fed_htc"]], ["fed_htc+pa_htc", ["fed_htc", "pa_htc"]], ["fed_htc+pa_htc+lihtc", ["fed_htc", "pa_htc", "lihtc"]], ["all", [...OFFICE_LAYERS]]];
     const layerRuns = new Map<string, ReturnType<typeof run>>();
-    for (const [name, ls] of layerSets) if (!layerRuns.has(name)) layerRuns.set(name, ls.join() === OCL.join() && OCV === "full_gap" ? r : run("full_gap", op, ls));
+    const byKey = new Map<string, ReturnType<typeof run>>();
+    for (const [name, ls] of layerSets) {
+      const k = ls.join();
+      if (!byKey.has(k)) byKey.set(k, k === OCL.join() && OCV === "full_gap" ? r : run("full_gap", op, ls));
+      layerRuns.set(name, byKey.get(k)!);
+    }
     const allLayers = layerRuns.get("all")!;
     const checks = {
       non_negative: Object.values(all).every((x) => [x.market, x.layered, x.added].every((s0) => s0.countyYearDraws!.every((cy) => cy.every((yd) => yd.every((u) => u >= 0)))) && x.spendDraws.every((u) => u >= 0) && x.layerCostDraws.every((u) => u >= 0)),
@@ -2039,7 +2044,7 @@ async function main(): Promise<void> {
           homes_with_layers_only: { ...scenarioJson(r.layered), note: "pencil with the chosen layers and no programme grant; the same in every variant" },
           homes_from_office_conversion_total: rr(addDraws(addDraws(r.market.stateTotalDraws, r.layered.stateTotalDraws), r.added.stateTotalDraws)),
           programme_grant_per_added_home: fr(r.subsidyPerAddedHomeDraws),
-          all_public_money_per_home_needing_it: { ...fr(r.publicCostPerHomeDraws), definition: "(programme grant + the layers' public cost on every converted home: credits at face value, abatement as taxes forgone in present value) ÷ homes that need some public money (layered + programme-added)" },
+          public_money_per_home_induced: { ...fr(r.publicCostPerHomeDraws), definition: "(programme grant + the layers' public cost on every converted home, including homes that would pencil without them: credits as claimed and LERTA's forgone taxes, in present value at the 10-year Treasury) ÷ homes that need some public money (layered + programme-added)" },
           programme_cost_five_year_usd: rr(r.spendDraws),
           layers_public_cost_five_year_usd: rr(r.layerCostDraws),
           pa_historic_credit_check: { statewide_limit_per_fiscal_year_usd: LAYER_TERMS.paHtcStatewidePerYear, modeled_per_year_p50_usd: (() => { const t = new Float64Array(draws); for (const m of r.markets) for (let d = 0; d < draws; d++) t[d]! += m.layerCostBy.pa_htc[d]! / years.length; return Math.round(range(t).p50); })(), note: "reported, not enforced: other projects statewide compete for the same limit" },
@@ -2061,7 +2066,7 @@ async function main(): Promise<void> {
           },
           other_variants: (Object.keys(OFFICE_CONVERSION_VARIANTS) as OfficeConversionVariant[]).filter((v) => v !== oc.variant).map((v) => {
             const x = oc.all[v], s0 = finiteRange(x.subsidyPerAddedHomeDraws), s1 = finiteRange(x.publicCostPerHomeDraws);
-            return { variant: v, homes_added_by_programme: roundRange(x.added.state.total), programme_cost_five_year_usd: rr(x.spendDraws), programme_grant_per_added_home_p50: s0 ? Math.round(s0.p50) : null, all_public_money_per_home_p50: s1 ? Math.round(s1.p50) : null };
+            return { variant: v, homes_added_by_programme: roundRange(x.added.state.total), programme_cost_five_year_usd: rr(x.spendDraws), programme_grant_per_added_home_p50: s0 ? Math.round(s0.p50) : null, public_money_per_home_induced_p50: s1 ? Math.round(s1.p50) : null };
           }),
           cross_check: {
             pittsburgh_programme_homes_modeled: Object.fromEntries((Object.keys(OFFICE_CONVERSION_VARIANTS) as OfficeConversionVariant[]).map((v) => [v, roundRange(range(oc.all[v].markets.find((x) => x.key === "pittsburgh")!.addedHomes))])),
@@ -2076,7 +2081,7 @@ async function main(): Promise<void> {
           plausibility_checks_by_draw: oc.checks,
           checks_note: "consistency checks: regression guards on the formulas (the subsidy-per-home direction check is conditional on nothing penciling without the grant), not evidence of plausibility",
           method: "E-091, E-092 (off by default; levers/adaptive_reuse.yaml). Feasibility method of Gupta, Martinez and Van Nieuwerburgh (The Hamilton Project, 2023), none of its figures used: per market and draw, value per home V = monthly rent (ACS B25111 downtown new-vintage medians) × 12 × (1 − opex_vacancy_share) ÷ (10-year Treasury + risk_premium_small_builder + oc_conversion_premium); each building's cost per home = (distressed acquisition + its conversion cost) per sq ft × (1 + oc_carry_share) × gross sq ft per home (JCHS); gap = cost − V, less the chosen layers' net value (federal 20% credit and Pennsylvania 25% credit on QREs of certified historic buildings, × credit prices; 4% LIHTC on 40% of homes at 60% AMI, net of the rent lost; Pittsburgh's Downtown LERTA, 10 years of taxes on the improvement up to 250,000 USD a year per taxing body, net of 10% of homes at 50% AMI). The programme closes the remaining gaps (cap, budget smallest-first, or all). Homes = stock × share taken ÷ gross sq ft per home × the year's pace share (cumulative ≤ 1) × county demand absorption.",
-          limits: "Not modeled: other Pennsylvania downtowns and every other state (not estimated); Philadelphia's own tax abatement; the 30% Pennsylvania credit for workforce housing; the LIHTC bond-financing test and the historic credit's basis reduction of LIHTC basis (IRC 50(c); bias over on layers); the 4% acquisition credit; whether each downtown tract is a QCT or DDA (judgment boost); per-building historic listing (judgment share); the statewide Pennsylvania credit limit (reported, not enforced); LERTA's 60%-at-80%-AMI and jobs options; programme windfalls (programmes pay exactly the remaining gap: grant per added home is a lower bound); office- and apartment-market feedback beyond county absorption; time to complete (homes counted when conversion starts). Rents are 2020-2024 ACS medians of new-vintage downtown homes (few tracts; Pittsburgh three values); acquisition is per office sq ft read as per gross sq ft. Convertible stock and pace are judgment.",
+          limits: "Not modeled: other Pennsylvania downtowns and every other state (not estimated); Philadelphia's own tax abatement; the 30% Pennsylvania credit for workforce housing; the LIHTC bond-financing test and the historic credit's basis reduction of LIHTC basis (IRC 50(c); bias over on layers); the 4% acquisition credit; whether each downtown tract is a QCT or DDA (judgment boost); per-building historic listing (judgment share); the statewide Pennsylvania credit limit (reported, not enforced); LERTA's 60%-at-80%-AMI and jobs options; programme windfalls (programmes pay exactly the remaining gap: grant per added home is a lower bound); office- and apartment-market feedback beyond county absorption; time to complete (homes counted when conversion starts). Rents are 2020-2024 ACS medians of new-vintage downtown homes (few tracts; Pittsburgh three values); acquisition is per office sq ft read as per gross sq ft. Convertible stock and pace are judgment. Review of E-092: the ACS rent medians cover all unit sizes while the LIHTC and LERTA limits used are for two-bedroom (3-person) homes, so rent lost on set-asides is understated (layers look better); LERTA assesses the improvement at market value even when LIHTC restricts rents, and its 250,000 USD cap is pooled over the three taxing bodies (small bias toward the layers); set-aside rent losses are capitalised without end although LERTA's term is 10 years (small bias against).",
         };
       })() } : {}),
     ...(mfd ? { manufactured_housing_scenario: { ...scenarioJson(mfd), variant: mfd.variant, label: mfd.terms.label, register_ids: mfd.terms.register, parameters_file: MHL_PARAMS,
@@ -2274,7 +2279,7 @@ async function main(): Promise<void> {
     else {
       const sub = finiteRange(oc.r.subsidyPerAddedHomeDraws), pub = finiteRange(oc.r.publicCostPerHomeDraws);
       console.log(`Office-to-residential conversion (${oc.r.terms.label}; layers: ${oc.r.layers.length ? oc.r.layers.join(", ") : "none"}; off by default, E-091/E-092; homes from office conversion, NOT new-construction permits):`);
-      console.log(`  added by the programme about ${fmtRange(oc.r.added.state.total)} homes; grant per added home ${sub ? `$${fmt(sub.p50)} ($${fmt(sub.p10)}–$${fmt(sub.p90)})` : "n/a (no homes added)"}; programme cost $${fmt(range(oc.r.spendDraws).p50)} over five years; all public money per home that needs it ${pub ? `$${fmt(pub.p50)}` : "n/a"}.`);
+      console.log(`  added by the programme about ${fmtRange(oc.r.added.state.total)} homes; grant per added home ${sub ? `$${fmt(sub.p50)} ($${fmt(sub.p10)}–$${fmt(sub.p90)})` : "n/a (no homes added)"}; programme cost $${fmt(range(oc.r.spendDraws).p50)} over five years; public money per home it induces ${pub ? `$${fmt(pub.p50)}` : "n/a"}.`);
       console.log(`  without public money about ${fmtRange(oc.r.market.state.total)} homes; with the layers alone ${fmtRange(oc.r.layered.state.total)}; other variants: ${(Object.keys(OFFICE_CONVERSION_VARIANTS) as OfficeConversionVariant[]).filter((v) => v !== oc.variant).map((v) => `${v} ${fmt(oc.all[v].added.state.total.p50)}`).join(", ")}.`);
       for (const m of oc.layerTable) console.log(`  ${m.label} gap per home (p50) by layer: ${Object.entries(m.gap_per_home_after).map(([k, v]) => `${k} $${fmt(v.p50)}`).join("; ")}.`);
     }
