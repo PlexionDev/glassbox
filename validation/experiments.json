@@ -2184,6 +2184,20 @@
    },
    "note": "PASS under the registered rule: production and every existing run unchanged (goldens byte-identical in both modes); the same-county reduction, zero-share, delay, yield-direction, no-mutation and per-county-share tests pass. Kept as an OFF-by-default capability used only through --lot-size with ls_* parameters from a case overlay; not a production change. Review (code-reviewer) found the reference's lot-room ratio broke the same-county pass-through (~17% shading); fixed before pre-registration by leaving the reference room share unset, with a test. Notes for reuse (Pittsburgh): hazards use the 'middle' prototype (cancels only when the reference is the county itself); a borrowed rate needs a reference outside the run's state to be loadable.",
    "closed": "2026-10-17"
+  },
+  {
+   "id": "E-072",
+   "date": "2026-10-17",
+   "stage": "D re-tune (W1 follow-up)",
+   "title": "yield_dispersion (sigma): widen the lower end from 0.35 to 0.29 toward the long-run literature (W1 K1; report-and-adopt with disclosure, Paul)",
+   "hypothesis": "The model's output response per 1% cost cut (phi(z)/(sigma p)) sits below the long-run flow price elasticities of construction (W1 K1: 2.2-9.5, median 3.85, n 4; D-106 deviation 1). Paul approved moving sigma's lower end toward the literature (about 0.29, the sigma at which the response at share_penciling_now's centre, 0.45, reaches about 3.0; D-106 put it 'near 0.29'). This is a literature-based widening, not a fit to data: the California ADU fit (0.57) stays the central value (mode), the upper end (2.0) is unchanged, so the range widens only on the side the literature supports.",
+   "role": "tuning",
+   "change": "assumptions/scenarios.yaml yield_dispersion: distribution triangular min 0.35 -> 0.29 (mode 0.57 and max 2.0 unchanged; value 0.57 unchanged); source, citation, rationale and evidence fields updated to cite W1 K1 and E-072. Recompute validation/evidence/k01_output_response.json and docs/EVIDENCE-BASE.md (pipeline.evidence); update D-106 and the K1 action text. No code change. Retrocast overlays set their own sigma, so scored retrocasts are untouched.",
+   "decisions": "D-113, D-106",
+   "expected": "Computed from the assumption alone before registration (no outcome involved): sigma's median falls from about 0.91 to 0.89 and its 10th percentile from 0.54 to 0.51; the K1 band (5th-95th percentile of the implied response, pipeline.evidence) moves from 0.49-1.93 to about 0.49-2.08, central 1.54 unchanged. So the protocol rule will STILL flag K1 long run (central 1.54 outside the estimates' min-max 2.20-9.50; the band excludes the median 3.85; band width below the IQR): the deviation narrows but is not resolved by this change alone, and the doc will say so. Scenario outputs: baseline unchanged; fee and parking increments (the cost-only scenarios, where sigma is the top Sobol driver) rise a little at the median (+2 to +8%) and more at P90 (+5 to +25%); P10 (high-sigma draws) about unchanged; missing middle, TOD and ADU move slightly (sigma enters their pro forma shift). At sigma = 0.29 itself the fee and parking increments are about double those at 0.57 (the 'low end').",
+   "rule": "Report-and-adopt with disclosure (Paul approved adopting this literature move; it is not judged on fit). ADOPT only if ALL hold: (1) make test passes; (2) make golden and make golden-ci: every difference is explained (only sigma-dependent outputs move; baseline headline numbers unchanged) and accepted under E-072; (3) direction: in PA and NH (full production runs, default draws, seed unchanged) the fee and parking P90 increments do not fall and the medians do not fall; (4) the Rules Gate passes; (5) the evidence table is recomputed by pipeline.evidence and its verdict is reported as computed, never overridden by hand. If any fails: revert, do not adopt, report. Before/after reported: PA and NH fee, parking, ADU and missing-middle medians (P10/P50/P90), and the K1 band.",
+   "registered": "2026-10-17",
+   "decision": "pending"
   }
  ]
 }
