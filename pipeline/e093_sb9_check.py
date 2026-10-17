@@ -20,7 +20,9 @@ Why:    Paul's ruling of 2026-10-17 requires a non-Houston check of the W9 fix; 
 Limits: applications are not permits (Los Angeles approved none of its 28 by November 2022), so the observed count
         is an upper bound on permitted splits; SB 9 requires an owner-occupancy affidavit for lot splits, which the
         mechanism does not carry (biases the mechanism high); one year, 13 cities, no interval on the count.
-Usage:  uv run --frozen python -m pipeline.e093_sb9_check --out validation/experiments/e093/sb9_check.json
+Usage:  E-095: uv run --frozen python -m pipeline.e093_sb9_check --before e093 --experiment E-095 --out validation/experiments/e095/sb9_check.json
+        (validation/experiments/e093/sb9_check.json is frozen: it was written at commit d2cf088, when the yaml held E-093's
+        values and the keys were before_E093 / after_E093; re-running now would read E-095's yaml.)
 """
 
 from __future__ import annotations
@@ -129,7 +131,7 @@ def main() -> None:
         "mechanism_year_1_splits_per_1000_lots": {"before": before, "after": aft, "after_distributions": after, "before_distributions": before_d, "before_basis": a.before,
                                                   "draws": N, "seed": SEED,
                                                   "assumptions": "share of lots >= 2,400 sq ft = 1; absorption 1; M2 shift 1; ramp year 1 = 2022"},
-        "limits": "applications are not permits (an upper bound on permitted splits); SB 9's owner-occupancy affidavit and absorption are not in the mechanism (bias high); Danville and Saratoga hold 41 of the 100 applications; one year, 13 cities; the 80% range spans about 6x, so the check is crude",
+        "limits": f"applications are not permits (an upper bound on permitted splits); SB 9's owner-occupancy affidavit and absorption are not in the mechanism (bias high); Danville and Saratoga hold 41 of the 100 applications; one year, 13 cities; the 80% range spans about {aft['p90'] / aft['p10']:.1f}x, so the check is crude",
         "rule": "PASS if the observed 13-city rate lies inside the after mechanism's 80% range (p10-p90); before is reported",
         "result": {"observed_inside_after_80pct": inside(aft), "observed_inside_before_80pct": inside(before),
                    "abs_log_error_median_before": round(logerr(before), 3), "abs_log_error_median_after": round(logerr(aft), 3),

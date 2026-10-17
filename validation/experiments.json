@@ -2946,7 +2946,21 @@
     "lever2_PA_me_ld1829_5y": "1,229 (559-2,557): splits 698",
     "lever2_NH_ks_sb418_5y": "202 (92-410): splits 110",
     "lever2_NH_me_ld1829_5y": "153 (68-326): splits 76"
-   }
+   },
+   "decision": "keep",
+   "after": {
+    "T5_in_sample_tuning": "gross 1,647 (80% 912-2,727), ratio 9.04 to 182 (was 3.63); like-for-like (116) 14.2 (was 5.68); net of substitution 1,281 (698-2,129); net of demolitions and substitution 942 (509-1,574), 5.17; the paper's count is below every p10. Run 579ec1e0ec69. Expected direction; not offset.",
+    "sb9_check": "PASS: observed 0.0737 inside the after range 0.0538-0.1019-0.1939 (p10-p50-p90; median 1.38x observed); before (E-093) 0.0156-0.0414-0.0948 (0.56x)",
+    "lever2_PA_ks_sb418_5y": "3,374 (1,688-6,037), 2.47% of baseline: splits 2,732 (was 1,723; splits 1,078)",
+    "lever2_PA_me_ld1829_5y": "2,309 (1,160-4,186), 1.69%: splits 1,756 (was 1,229)",
+    "lever2_NH_ks_sb418_5y": "373 (183-675), 1.39%: splits 279 (was 202)",
+    "lever2_NH_me_ld1829_5y": "272 (135-508), 1.02%: splits 194 (was 153)",
+    "lever2_unchanged": "PA id_s1352 876, tx_sb15 44; NH id_s1352 118, tx_sb15 0 (no split channel)",
+    "plausibility_checks": "true for every variant in PA and NH",
+    "files": "validation/experiments/e095/rate_basis.json, result.json, sb9_check.json"
+   },
+   "note": "ADOPTED under the registered rule (goldens, tests, levers.validate, Rules Gate, SB 9 PASS, lever 2 inside E-079's band). A correctness fix: the rate now has the unit the model applies it in, and its minimum no longer uses T5. T5 moves away from the benchmark as expected (gross 9.0x, like-for-like 14x): on the same eligible-lot basis Houston's periphery split at about a fifteenth to a twentieth of the citywide mean (0.14-0.20 per 1,000 eligible lot-years, central 0.17, against 3.11; about a twelfth to a sixteenth of the 2015-2020 average 2.35), the land-value gradient that a deferred market-strength factor would carry. SB 9 now sits below the mechanism's median (0.72 of it) rather than above it.",
+   "closed": "2026-10-17"
   }
  ]
 }

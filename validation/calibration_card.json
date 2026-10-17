@@ -472,7 +472,13 @@
      "experiment": "E-093",
      "decision": "D-129",
      "note": "T5's paper set the lot-split rate and homes per split (E-093); the scored forecast above is unchanged. In-sample after E-093: 661 (80% 260-1,398) gross, ratio 3.63; net of demolitions and substitution 378 (147-808), which contains 182. Not an out-of-sample test any more.",
-     "result_file": "validation/experiments/e093/result.json"
+     "result_file": "validation/experiments/e093/result.json",
+     "followup": {
+      "experiment": "E-095",
+      "decision": "D-131",
+      "note": "Rate restated on the eligible-lot basis (no T5 input): in-sample 1,647 (80% 912-2,727) gross, ratio 9.04; the paper's count is below p10. Expected; not offset.",
+      "result_file": "validation/experiments/e095/result.json"
+     }
     }
    },
    {

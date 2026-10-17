@@ -1,0 +1,165 @@
+{
+ "experiment": "E-095",
+ "check": "non-Houston cross-validation: California SB 9 lot splits, first year (2022)",
+ "source": {
+  "citation": "Garcia, D. and Alameldin, M. (2023-01-18). SB 9 Turns One: Applications. Terner Center for Housing Innovation, UC Berkeley. Table 1, SB 9 Applications Received and Approved through November, 2022",
+  "url": "https://ternercenter.berkeley.edu/research-and-policy/sb-9-turns-one-applications/",
+  "use": "published counts cited as an outcome benchmark (no data file downloaded)"
+ },
+ "denominator": {
+  "table": "data/processed/acs5_place_housing.parquet",
+  "field": "units_1_detached",
+  "vintage": [
+   2024
+  ],
+  "gazetteer": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_gaz_place_06.txt"
+ },
+ "observed": {
+  "applications_13_cities": 100,
+  "months": 11,
+  "sf_detached_13_cities": 1481024.0,
+  "lot_split_applications_per_1000_sf_lots_year": 0.0737,
+  "per_city": {
+   "Anaheim city": {
+    "applications": 2,
+    "sf_detached": 44838.0,
+    "per_1000_year": 0.0487
+   },
+   "Bakersfield city": {
+    "applications": 0,
+    "sf_detached": 97479.0,
+    "per_1000_year": 0.0
+   },
+   "Berkeley city": {
+    "applications": 1,
+    "sf_detached": 21465.0,
+    "per_1000_year": 0.0508
+   },
+   "Burbank city": {
+    "applications": 1,
+    "sf_detached": 20432.0,
+    "per_1000_year": 0.0534
+   },
+   "Danville town": {
+    "applications": 20,
+    "sf_detached": 12390.0,
+    "per_1000_year": 1.761
+   },
+   "Long Beach city": {
+    "applications": 1,
+    "sf_detached": 73466.0,
+    "per_1000_year": 0.0148
+   },
+   "Los Angeles city": {
+    "applications": 28,
+    "sf_detached": 560632.0,
+    "per_1000_year": 0.0545
+   },
+   "Sacramento city": {
+    "applications": 9,
+    "sf_detached": 125664.0,
+    "per_1000_year": 0.0781
+   },
+   "San Diego city": {
+    "applications": 3,
+    "sf_detached": 245168.0,
+    "per_1000_year": 0.0133
+   },
+   "San Francisco city": {
+    "applications": 4,
+    "sf_detached": 74473.0,
+    "per_1000_year": 0.0586
+   },
+   "San Jose city": {
+    "applications": 10,
+    "sf_detached": 176932.0,
+    "per_1000_year": 0.0617
+   },
+   "Santa Maria city": {
+    "applications": 0,
+    "sf_detached": 18366.0,
+    "per_1000_year": 0.0
+   },
+   "Saratoga city": {
+    "applications": 21,
+    "sf_detached": 9719.0,
+    "per_1000_year": 2.3571
+   }
+  }
+ },
+ "mechanism_year_1_splits_per_1000_lots": {
+  "before": {
+   "p10": 0.0156,
+   "p50": 0.0414,
+   "p90": 0.0948
+  },
+  "after": {
+   "p10": 0.0538,
+   "p50": 0.1019,
+   "p90": 0.1939
+  },
+  "after_distributions": {
+   "lsc_split_rate_per_1000_houston": {
+    "type": "triangular",
+    "min": 1.75,
+    "mode": 3.73,
+    "max": 3.85
+   },
+   "lsc_houston_homes_per_split_lot": {
+    "type": "triangular",
+    "min": 3,
+    "mode": 3.85,
+    "max": 4.49
+   },
+   "lsc_ramp_years": {
+    "type": "uniform",
+    "min": 2,
+    "max": 6
+   },
+   "lsc_binding_share": {
+    "type": "uniform",
+    "min": 0.25,
+    "max": 0.75
+   }
+  },
+  "before_distributions": {
+   "lsc_split_rate_per_1000_houston": {
+    "type": "triangular",
+    "min": 0.05,
+    "mode": 1.0,
+    "max": 3.0
+   },
+   "lsc_houston_homes_per_split_lot": {
+    "type": "triangular",
+    "min": 3,
+    "mode": 3.85,
+    "max": 4.49
+   },
+   "lsc_ramp_years": {
+    "type": "uniform",
+    "min": 2,
+    "max": 6
+   },
+   "lsc_binding_share": {
+    "type": "uniform",
+    "min": 0.25,
+    "max": 0.75
+   }
+  },
+  "before_basis": "e093",
+  "draws": 20000,
+  "seed": 93,
+  "assumptions": "share of lots >= 2,400 sq ft = 1; absorption 1; M2 shift 1; ramp year 1 = 2022"
+ },
+ "limits": "applications are not permits (an upper bound on permitted splits); SB 9's owner-occupancy affidavit and absorption are not in the mechanism (bias high); Danville and Saratoga hold 41 of the 100 applications; one year, 13 cities; the 80% range spans about 3.6x, so the check is crude",
+ "rule": "PASS if the observed 13-city rate lies inside the after mechanism's 80% range (p10-p90); before is reported",
+ "result": {
+  "observed_inside_after_80pct": true,
+  "observed_inside_before_80pct": true,
+  "abs_log_error_median_before": 0.576,
+  "abs_log_error_median_after": 0.325,
+  "ratio_median_to_observed_before": 0.56,
+  "ratio_median_to_observed_after": 1.38,
+  "verdict": "PASS"
+ }
+}
