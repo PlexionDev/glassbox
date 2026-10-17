@@ -312,6 +312,8 @@ def synthesize(ev: dict, params: dict[str, dict]) -> dict:
         members = [studies[i] for i in syn["studies"]]
         method, scale = syn["method"], syn.get("scale", "linear")
         if method == "random_effects_dl":
+            if len(members) < 3:
+                raise ValueError(f"{ev['key']}/{syn['group']}: the protocol pools only three or more estimates")
             ys, ses = [], []
             for s in members:
                 se = study_se(s, scale)

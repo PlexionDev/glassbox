@@ -331,7 +331,7 @@
     "seattle_opcd_adu_2022_2024_avg_ratio",
     "portland_rip_year1_adu_ratio"
    ],
-   "why": "Three city-years from two cities, no sampling error (administrative counts); pooling is not meaningful.",
+   "why": "Three city-years from two cities, no sampling error (administrative counts); pooling is not meaningful. Weak evidence: n = 3 from two cities, and the two Seattle figures overlap (2024 is inside 2022-24).",
    "glassbox": {
     "id": "adu_transfer_factor_outside_ca"
    },

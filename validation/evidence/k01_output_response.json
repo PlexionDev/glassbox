@@ -643,21 +643,20 @@
     "topel_rosen_1988_lr",
     "aaa_2019_boom1_lr",
     "aaa_2019_boom2_lr",
-    "paciorek_2013",
     "malpezzi_maclennan_2001_us_post"
    ],
-   "why": "Only Aastveit et al. report standard errors (short run), so a random-effects pool is not possible; the five US estimates differ in method (structural, IV panel, national time series). Paciorek's myopic-model elasticity enters here as his single levels estimate (the structural model implies about 2.4).",
+   "why": "Only Aastveit et al. report standard errors (short run), so a random-effects pool is not possible; the four US estimates differ in method (structural, IV panel, national time series). Malpezzi and Maclennan's 9.5 is the midpoint of a 6-13 specification range and was checked against the abstract only. Paciorek's single levels estimate is placed in the short-run group only. This group is the closer match to the model, whose response ramps in over years.",
    "glassbox": {
     "derived": "implied_output_response"
    },
    "action": "justified (D-106)",
-   "action_note": "The model's response per 1% cost cut sits at the low end: its 90% band (0.49-1.93) overlaps the short-run estimates but not the long-run median 3.0. Kept, for three stated reasons (D-106): part of a fee or parking saving is capitalised into land rather than passed to builders (Burge 2014: -$0.16 to -$0.50 per $1 of fee in Florida land prices; Ihlanfeldt and Shaughnessy 2004: about -$1, secondary), so the builder's effective cost cut is smaller than the fee; elasticities are lowest in regulated, slow-growing places (Aastveit et al. 2012-17 lower than 1996-2006; Goodman 2005 Northeast 0.89 vs 1.86 elsewhere), which describes Pennsylvania and New Hampshire; and the direct fee evidence on quantity is weak (Mayer and Somerville 2000: fee dummy not significant). Widening sigma's lower end to reach the long-run median would roughly double the fee and parking results; that is a question for Paul, not a change made here.",
+   "action_note": "The model's response per 1% cost cut sits at the low end: its 90% band (0.49-1.93) overlaps the short-run estimates but not the long-run estimates (median 3.85). Kept for now, with reasons stated in D-106 (none of them settles it): part of a fee saving is capitalised into land (Burge 2014: -$0.16 to -$0.50 per $1 of fee; Ihlanfeldt and Shaughnessy 2004 about -$1, secondary), which makes the cost cut builders see smaller than the fee but does not lower the response per 1% of cut; elasticities are lowest in regulated, slow-growing places (Aastveit et al. 2012-17 lower than 1996-2006; Goodman 2005 Northeast 0.89 vs 1.86 elsewhere), which describes Pennsylvania and New Hampshire; and the direct fee evidence on quantity is weak (Mayer and Somerville 2000: fee dummy not significant). Widening sigma's lower end to reach the long-run median would roughly double the fee and parking results; that is a question for Paul, not a change made here.",
    "result": {
-    "n": 5,
-    "min": 1.69,
-    "q1": 2.2,
-    "median": 3.0,
-    "q3": 4.7,
+    "n": 4,
+    "min": 2.2,
+    "q1": 2.8,
+    "median": 3.85,
+    "q3": 5.9,
     "max": 9.5
    },
    "glassbox_range": {
@@ -669,9 +668,9 @@
    "comparison": {
     "deviates": true,
     "flags": [
-     "central value 1.54 outside the min-max of the estimates [1.69, 9.50]",
-     "range [0.491, 1.93] excludes the literature centre 3.00",
-     "range width 1.44 narrower than the interquartile range of the estimates width 2.50"
+     "central value 1.54 outside the min-max of the estimates [2.20, 9.50]",
+     "range [0.491, 1.93] excludes the literature centre 3.85",
+     "range width 1.44 narrower than the interquartile range of the estimates width 3.10"
     ],
     "glassbox_central_vs_literature": "below"
    }
@@ -686,12 +685,12 @@
     "aaa_2019_boom2",
     "paciorek_2013"
    ],
-   "why": "Two of four estimates report SEs; range synthesis. Short run = within the first year (Topel-Rosen: one quarter; Aastveit et al.: contemporaneous quarter).",
+   "why": "Two of four estimates report SEs; range synthesis. Short run = within the first year (Topel-Rosen: one quarter; Aastveit et al.: contemporaneous quarter; Paciorek: levels estimate).",
    "glassbox": {
     "derived": "implied_output_response"
    },
    "action": "consistent",
-   "action_note": "The model's central 1.54 is near the short-run median.",
+   "action_note": "The model's central 1.54 is near the short-run median, but the model's response builds over years, so the long-run group is the closer comparison.",
    "result": {
     "n": 4,
     "min": 1.0,

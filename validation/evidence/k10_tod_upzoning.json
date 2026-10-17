@@ -371,27 +371,26 @@
    "method": "range",
    "scale": "linear",
    "studies": [
-    "gmp2023_auckland",
     "liao2023_nyc",
     "peng2023_nyc",
     "buchler_lutz2024_zurich",
     "freemark2020_chicago",
     "kestelman2025_la_toc"
    ],
-   "why": "Only Liao reports an SE; the others are set-identified (Auckland), read from figures (Peng), abstract-only (Zurich) or reported nulls coded 0 (Chicago, Los Angeles: both transit-specific). Auckland's figure is citywide (the affected-area share is higher, about 5.5% if stock follows land). Peng and Liao study the same New York reforms (not independent). Citywide effects of mixed reforms (Stacy et al. 0.8%) are a different quantity and are listed only.",
+   "why": "Affected-area estimates only. Only Liao reports an SE; Peng is read from figures, Zurich is abstract-only, Chicago and Los Angeles (both transit-specific) are reported nulls coded 0. Peng and Liao study the same New York reforms (not independent). Auckland (4.11% of citywide stock in five years; about 5.5% of the upzoned area if stock follows land, a crude conversion) and citywide mixed reforms (Stacy et al. 0.8%) are listed but not counted, because their denominators differ.",
    "glassbox": {
     "id": "tod_five_year_share_of_stock",
     "multiply": 100,
     "multiply_why": "share to percent"
    },
    "action": "consistent",
-   "action_note": "Range 0-5% with mode 3.3% spans the two transit-specific nulls and the broad upzonings (2.4-4.5%). Citation note for Paul: the parameter quotes Auckland's earlier working-paper figure (26,903 dwellings, 5.07% over six years); the published JUE version reports 21,808 (4.11% over five years). Both lie inside the range; the mode is not changed here.",
+   "action_note": "Range 0-5% (mode 3.3%) spans the transit-specific nulls and the affected-area upzoning effects (2.4-4.5%); Auckland's crude affected-area 5.5% sits just above the top. Citation note for Paul: the parameter quotes Auckland's earlier working-paper figure (26,903 dwellings, 5.07% over six years); the published JUE version reports 21,808 (4.11% of citywide stock over five years). The mode is not changed here.",
    "result": {
-    "n": 6,
+    "n": 5,
     "min": 0,
-    "q1": 0.6,
-    "median": 3.25,
-    "q3": 4.1075,
+    "q1": 0.0,
+    "median": 2.4,
+    "q3": 4.1,
     "max": 4.5
    },
    "glassbox_range": {
