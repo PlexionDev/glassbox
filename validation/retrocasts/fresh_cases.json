@@ -41,7 +41,10 @@
    "as_of": "before the 2021-07-06 adoption (e.g. 2021-07-01: BPS through 2020, ACS 2015–2019); scored as the 2021–2022 bundle, not TC-5-20 alone",
    "open_before_prereg": [
     "Raleigh lies in two counties: the harness scales one county's increment, so the Durham share of the city's homes (2020 Census place-by-county counts) must be checked and either accepted with a note or handled before pre-registration",
-    "the 2021–2022 bundle (missing middle, parking, frequent-transit option) must be mapped to the model's scenarios in the case file"
+    "the 2021–2022 bundle (missing middle, parking, frequent-transit option) must be mapped to the model's scenarios in the case file",
+    "the fourth pass/fail condition (D-083 amendment) needs the model's no-reform baseline 80% range on the same quantity in the pre-registration: `prereg` saves it as benchmarks.no_reform_baseline_distribution; confirm the case's run produces it before pre-registering",
+    "signing (Paul): configure a git signing key (user.signingkey, with gpg.format ssh or the default gpg) and, for ssh keys, an allowed-signers file, before running `timestamp`; otherwise the prereg/<case> tag is created unsigned and recorded as unsigned",
+    "after the prereg commit is pushed: run `uv run python -m pipeline.retrocast timestamp <case>` (tag + prereg.json.ots + prereg_timestamp.json), commit and push the proof and record; a few hours later run `timestamp-verify` and commit the upgraded proof. `score` refuses a fresh case without the tag on the prereg commit and a proof matching prereg.json's SHA-256 (a pending proof is allowed)"
    ],
    "status": "scored fresh case; not pre-registered; outcomes unopened",
    "exposure": {
@@ -107,8 +110,11 @@
     "reading": "each county is one row among about 3,100 in national pools; the inherited values are structural (damping, range independence, demand response), not fitted to Raleigh"
    },
    "external_timestamp": {
-    "reference": null,
-    "status": "pending Paul's choice (D-083)"
+    "route": "D-083 amendment (2026-10-16): (a) an annotated tag prereg/<case> on the pre-registration commit, signed when a signing key is configured (otherwise unsigned, recorded as such), pushed to the private remote; (b) an OpenTimestamps proof prereg.json.ots of prereg.json's SHA-256 (only the digest goes to the public calendar servers). No Zenodo or OSF deposit before release.",
+    "tag": "prereg/raleigh_missing_middle_2021",
+    "ots_proof": "prereg.json.ots",
+    "status": "not yet created: made by `uv run python -m pipeline.retrocast timestamp <case>` after the pre-registration is committed and pushed; the prereg's external_timestamp field names the tag and the proof",
+    "folder": "validation/retrocasts/raleigh_missing_middle_2021/"
    }
   },
   {
@@ -121,6 +127,11 @@
     "The law-text research agent reported that its web search results showed snippets of Grand Rapids housing-unit charts (and Durham outcome statements); it ignored them and recorded none, and nothing was read here.",
     "The Midwest BPS place file for 2018 (holding Grand Rapids's 2018 row) was downloaded on 2026-10-16 for the Minneapolis refit, before Grand Rapids was chosen; the row was not read, and Grand Rapids is not in the Minneapolis back-test pool (checked).",
     "The Clerk-records research agent saw a dollar and unit figure on the city's Housing NOW! page while extracting links; it excluded it from its report, and nothing was read here."
+   ],
+   "open_before_prereg": [
+    "the fourth pass/fail condition (D-083 amendment) needs the model's no-reform baseline 80% range on the same quantity in the pre-registration: `prereg` saves it as benchmarks.no_reform_baseline_distribution; confirm the case's run produces it before pre-registering",
+    "signing (Paul): configure a git signing key (user.signingkey, with gpg.format ssh or the default gpg) and, for ssh keys, an allowed-signers file, before running `timestamp`; otherwise the prereg/<case> tag is created unsigned and recorded as unsigned",
+    "after the prereg commit is pushed: run `uv run python -m pipeline.retrocast timestamp <case>` (tag + prereg.json.ots + prereg_timestamp.json), commit and push the proof and record; a few hours later run `timestamp-verify` and commit the upgraded proof. `score` refuses a fresh case without the tag on the prereg commit and a proof matching prereg.json's SHA-256 (a pending proof is allowed)"
    ],
    "status": "scored fresh case; not pre-registered; outcomes sealed",
    "legal_record": {
@@ -231,8 +242,11 @@
     "reading": "as for Raleigh: one county among about 3,100 in national pools"
    },
    "external_timestamp": {
-    "reference": null,
-    "status": "pending Paul's choice (D-083)"
+    "route": "D-083 amendment (2026-10-16): (a) an annotated tag prereg/<case> on the pre-registration commit, signed when a signing key is configured (otherwise unsigned, recorded as such), pushed to the private remote; (b) an OpenTimestamps proof prereg.json.ots of prereg.json's SHA-256 (only the digest goes to the public calendar servers). No Zenodo or OSF deposit before release.",
+    "tag": "prereg/grand_rapids_housing_now_2018",
+    "ots_proof": "prereg.json.ots",
+    "status": "not yet created: made by `uv run python -m pipeline.retrocast timestamp <case>` after the pre-registration is committed and pushed; the prereg's external_timestamp field names the tag and the proof",
+    "folder": "validation/retrocasts/grand_rapids_housing_now_2018/"
    },
    "deviation_note": {
     "commit": "53313aba0d6cfd0f313d60d218898da3c3437eac",
@@ -352,7 +366,7 @@
  ],
  "stage_e_rule": "Paul (2026-10-16, D-078): fresh cases (Raleigh, Grand Rapids) stay sealed and are pre-registered from the frozen model in Stage E.",
  "pass_fail_rule": {
-  "decision": "D-083 (proposed 2026-10-16, fixed before either fresh case is pre-registered; Paul to confirm the threshold)",
+  "decision": "D-083 (proposed 2026-10-16; confirmed by Paul 2026-10-16 with a fourth condition added; fixed before either fresh case is pre-registered)",
   "applies_to": [
    "raleigh_missing_middle_2021",
    "grand_rapids_housing_now_2018"
@@ -365,12 +379,16 @@
    "last5_average_x_years"
   ],
   "interval_score_note": "the model's 80% interval score (Gneiting & Raftery 2007, alpha 0.2) must be strictly lower than each benchmark's, each benchmark scored as a zero-width 80% range on the same quantity: (1) the model's no-reform baseline median; (2) the pooled average of the last five as-of years × the number of forecast years",
+  "interval_score_80_better_than_distribution": [
+   "no_reform_baseline_distribution"
+  ],
+  "distribution_note": "added by Paul 2026-10-16 (D-083 amendment): the model's 80% interval score must also be strictly lower than that of the model's FULL no-reform baseline forecast range on the same quantity (its own p10–p90, same draws, saved in the pre-registration), so a wide range cannot pass while the reform layer adds no skill. Illustration only: tuning case Minneapolis would have failed this condition (1,186 vs 940).",
   "pit_range": [
    0.1,
    0.9
   ],
   "pit_note": "the actual's percentile in the forecast, from the saved p10/p50/p90 (piecewise linear in log(x + 1) on the normal-quantile scale; pipeline/retrocast.py pit)",
-  "verdict": "pass only if all three hold; each case is reported pass or fail separately, with the count (0, 1 or 2 of 2)",
+  "verdict": "pass only if all four hold; each case is reported pass or fail separately, with the count (0, 1 or 2 of 2)",
   "also_reported": "pinball loss at p10/p50/p90, width ratio p90/p10, and each benchmark's scores",
   "limits": "Two cases test whether the model can fail on reforms it has never seen; they do not calibrate ranges (two PIT values cannot test coverage) and a pass is not evidence of accuracy elsewhere."
  }

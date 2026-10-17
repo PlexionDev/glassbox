@@ -20,6 +20,13 @@ What:   One case = validation/retrocasts/cases/<id>.json (reform and its date, a
                          the scoring rule, the run ID, the as-of leaks, the input-table checksums, the code commit.
                          Refuses with uncommitted code, assumption, validation, lockfile or case changes, or if a
                          prereg exists.
+          timestamp <case>  after prereg.json is committed and pushed (D-083 amendment): an annotated tag
+                         prereg/<case> on that commit (`git tag -s` when user.signingkey is configured, otherwise an
+                         unsigned annotated tag with a warning, recorded as unsigned), pushed to the remote; then
+                         prereg.json.ots, an OpenTimestamps proof of the file's SHA-256 (only the digest goes to the
+                         public calendars), and the record prereg_timestamp.json. Commit and push both.
+          timestamp-verify <case>  later (Bitcoin confirmation takes hours): upgrades prereg.json.ots in place and
+                         verifies it; reports the tag's signature. Commit the upgraded proof.
           score <case>   refuses unless prereg.json is well formed, committed, unchanged, on a remote branch, made
                          from a commit HEAD descends from, and the case file is the one registered; then (only then)
                          loads the outcome through the case's loader and writes score.json once (never re-scored,
@@ -28,12 +35,14 @@ What:   One case = validation/retrocasts/cases/<id>.json (reform and its date, a
                          ratio). FRESH cases (D-083): the pre-registration must hold the numeric pass/fail rule of
                          fresh_cases.json, both simple benchmarks, the exposure table and an external-timestamp field,
                          and its code commit must be the commit of an annotated model-freeze-* tag (prereg and score
-                         both refuse otherwise); the score applies the rule and records pass or fail.
+                         both refuse otherwise); the tag prereg/<case> must name the prereg commit and prereg.json.ots
+                         must exist and commit to the file's SHA-256 (a pending proof and an unsigned tag are allowed
+                         and recorded); the score applies the rule (four conditions) and records pass or fail.
 Why:    A retrocast is only a test if the forecast is fixed before the outcome is seen (program §0.2). This is a
         procedural guard, not a vault: today's national tables in data/processed already hold every county's later
         years (processed in bulk, cut by `build`); `may_load_outcomes` is the gate every outcome loader calls, and the
         pushed commit of prereg.json is the timestamp.
-Usage:  uv run python -m pipeline.retrocast {build|refit|prereg|score} <case>
+Usage:  uv run python -m pipeline.retrocast {build|refit|prereg|timestamp|timestamp-verify|score} <case>
 """
 
 from __future__ import annotations
@@ -95,6 +104,17 @@ PREREG_KEYS = ("case_id", "forecast_80pct", "scoring_rule", "run_id", "code_comm
 # field for an external timestamp reference.
 FRESH_PREREG_KEYS = ("pass_fail_rule", "benchmarks", "freeze_tag", "exposure", "external_timestamp")
 FREEZE_TAG_PREFIX = "model-freeze-"
+# External timestamp of each pre-registration (D-083 amendment, 2026-10-16): an annotated tag prereg/<case> on the
+# prereg commit (signed when a key is configured) and an OpenTimestamps proof prereg.json.ots of the file's SHA-256.
+PREREG_TAG_PREFIX = "prereg/"
+OTS_SUFFIX = ".ots"
+TIMESTAMP_RECORD = "prereg_timestamp.json"
+# The OpenTimestamps client (opentimestamps-client on PyPI, LGPL-3.0) runs as a separate program through uvx, like
+# git or gpg: it is not imported, not in pyproject.toml or uv.lock, and not shipped. Pinned for reproducibility.
+OTS_CLIENT = "opentimestamps-client==0.7.2"
+OTS_CMD = ("uvx", "--from", OTS_CLIENT, "ots")
+# Detached .ots header: magic, major version 1, hash-op tag 0x08 (SHA-256), then the 32-byte file digest.
+OTS_MAGIC = b"\x00OpenTimestamps\x00\x00Proof\x00\xbf\x89\xe2\xe8\x84\xe8\x92\x94"
 ALPHA = 0.2  # 80% central range
 Z90 = 1.2815515655446004  # standard normal quantile at 0.9
 
@@ -402,8 +422,8 @@ def may_load_outcomes(case_id: str) -> bool:
     except json.JSONDecodeError:
         return False
     ok = all(k in pre for k in PREREG_KEYS) and pre["case_id"] == case_id and {"p10", "p50", "p90"} <= set(pre["forecast_80pct"])
-    if pre.get("label") == "fresh":  # D-083: a fresh pre-registration must be able to fail
-        ok = ok and _fresh_inputs_ok(pre)
+    if pre.get("label") == "fresh":  # D-083: a fresh pre-registration must be able to fail, and carry its timestamp proof
+        ok = ok and _fresh_inputs_ok(pre) and ots_digest(p.with_name(p.name + OTS_SUFFIX)) == hashlib.sha256(p.read_bytes()).hexdigest()
     return ok
 
 
@@ -411,11 +431,17 @@ def _fresh_inputs_ok(pre: dict) -> bool:
     """Everything the fresh rule needs, checked before any outcome is loaded (a bad rule must not surface after)."""
     if not all(k in pre for k in FRESH_PREREG_KEYS):
         return False
-    rule, bench = pre["pass_fail_rule"], pre["benchmarks"]
-    if not (isinstance(rule, dict) and isinstance(bench, dict) and all(k in rule for k in ("abs_log_error_max", "pit_range", "interval_score_80_better_than"))):
+    rule, bench, ts = pre["pass_fail_rule"], pre["benchmarks"], pre["external_timestamp"]
+    if not (isinstance(ts, dict) and ts.get("tag") == PREREG_TAG_PREFIX + str(pre.get("case_id")) and ts.get("ots_proof") == "prereg.json" + OTS_SUFFIX):
         return False
-    return set(rule["interval_score_80_better_than"]) <= set(bench) and all(
-        isinstance(bench[k], dict) and isinstance(bench[k].get("value"), (int, float)) for k in rule["interval_score_80_better_than"])
+    keys = ("abs_log_error_max", "pit_range", "interval_score_80_better_than", "interval_score_80_better_than_distribution")
+    if not (isinstance(rule, dict) and isinstance(bench, dict) and all(k in rule for k in keys)):
+        return False
+    points, dists = rule["interval_score_80_better_than"], rule["interval_score_80_better_than_distribution"]
+    return (bool(dists) and set(points) | set(dists) <= set(bench)
+            and all(isinstance(bench[k], dict) and isinstance(bench[k].get("value"), (int, float)) for k in points)
+            and all(isinstance(bench[k], dict) and isinstance(bench[k].get("quantiles"), dict)
+                    and all(isinstance(bench[k]["quantiles"].get(x), (int, float)) for x in ("p10", "p90")) for k in dists))
 
 
 def freeze_tag_of(commit: str, root: Path | None = None) -> str | None:
@@ -480,17 +506,27 @@ def proper_scores(q: dict, y: float) -> dict:
 
 
 def apply_fresh_rule(rule: dict, q: dict, benchmarks: dict, y: float) -> dict:
-    """The D-083 rule: every condition must hold for a pass."""
+    """The D-083 rule: every condition must hold for a pass. (1) |log error of the median| within the limit; (2) the
+    80% interval score strictly below each simple point benchmark's (scored as a zero-width range); (3) PIT inside the
+    range; (4, amendment 2026-10-16) the 80% interval score strictly below that of the full no-reform baseline
+    forecast range on the same quantity (its saved p10/p90), so a wide range cannot pass while the reform layer adds no skill."""
     s = proper_scores(q, y)
-    bench = {k: round(point_interval_score(b["value"], y), 3) for k, b in benchmarks.items() if k in rule["interval_score_80_better_than"]}
-    if set(bench) != set(rule["interval_score_80_better_than"]):
-        raise SystemExit(f"benchmarks missing from the pre-registration: {sorted(set(rule['interval_score_80_better_than']) - set(bench))}")
+    points, dists = rule["interval_score_80_better_than"], rule.get("interval_score_80_better_than_distribution")
+    if not dists:
+        raise SystemExit("the fresh rule must name the no-reform baseline distribution it is scored against (D-083 amendment)")
+    bench = {k: round(point_interval_score(b["value"], y), 3) for k, b in benchmarks.items() if k in points}
+    dist = {k: round(interval_score(b["quantiles"], y), 3) for k, b in benchmarks.items() if k in dists and isinstance(b.get("quantiles"), dict)}
+    missing = (set(points) - set(bench)) | (set(dists) - set(dist))
+    if missing:
+        raise SystemExit(f"benchmarks missing from the pre-registration: {sorted(missing)}")
     checks = {
         "abs_log_error_at_most": abs(s["log_error"]) <= rule["abs_log_error_max"],
         "interval_score_beats_both_benchmarks": all(s["interval_score_80"] < v for v in bench.values()),
         "pit_inside": rule["pit_range"][0] <= s["pit"] <= rule["pit_range"][1],
+        "interval_score_beats_no_reform_distribution": all(s["interval_score_80"] < v for v in dist.values()),
     }
-    return {**s, "benchmark_interval_scores_80": bench, "checks": checks, "verdict": "pass" if all(checks.values()) else "fail"}
+    return {**s, "benchmark_interval_scores_80": bench, "distribution_benchmark_interval_scores_80": dist, "checks": checks,
+            "verdict": "pass" if all(checks.values()) else "fail"}
 
 
 def last5_average(case: dict, data: Path, years: int) -> dict:
@@ -569,7 +605,11 @@ def prereg(case_id: str) -> None:
         if not entry or "exposure" not in entry:
             raise SystemExit(f"{case_id}: fresh_cases.json needs this case with its exposure table (D-083)")
         fresh = {"pass_fail_rule": fc["pass_fail_rule"], "freeze_tag": require_freeze(_git("rev-parse", "HEAD")), "exposure": entry["exposure"],
-                 "external_timestamp": entry.get("external_timestamp", {"reference": None, "status": "pending (D-083)"})}
+                 "external_timestamp": {
+                     "route": "D-083 amendment (2026-10-16): an annotated tag on the commit of this file (signed when a key is configured) "
+                              "and an OpenTimestamps proof of this file's SHA-256; no public deposit before release",
+                     "tag": PREREG_TAG_PREFIX + case_id, "ots_proof": "prereg.json" + OTS_SUFFIX, "record": TIMESTAMP_RECORD,
+                     "created_by": f"uv run python -m pipeline.retrocast timestamp {case_id} (after this file is committed and pushed)"}}
     _check_overlay(case_id)  # version and baseline-settings checks, again after any edit since the refit
     data = ASOF_ROOT / case_id
     man = json.loads((data / "asof_manifest.json").read_text())
@@ -621,7 +661,8 @@ def prereg(case_id: str) -> None:
         base_q = (run["place"]["structure_2_4"]["baseline_five_year_total"] if f.get("measure") == "with_reform_2_4"
                   else extract(run, {**f, "measure": "baseline"}))
         fresh["benchmarks"] = {"no_reform_baseline_median": {"value": base_q["p50"], "what": "the model's no-reform baseline median, same quantity", "quantiles": base_q},
-                               "last5_average_x_years": last5_average(case, data, len(run["forecast_years"]))}
+                               "last5_average_x_years": last5_average(case, data, len(run["forecast_years"])),
+                               "no_reform_baseline_distribution": {"quantiles": base_q, "what": "the model's full no-reform baseline 80% range (p10–p90), same quantity and draws, scored as a range"}}
     result = {
         **({"disclosure": case["disclosure"]} if case.get("disclosure") else {}),
         **(fresh or {}),
@@ -640,6 +681,219 @@ def prereg(case_id: str) -> None:
     print(json.dumps(result, indent=1, ensure_ascii=False))
 
 
+# --- External timestamp of a pre-registration (D-083 amendment, 2026-10-16) ------------------------------------
+OTS_TIMEOUT = 180  # seconds per client call (uvx may fetch the client; upgrade asks the calendars)
+
+
+def _run(cmd: list[str], cwd: Path, timeout: float | None = None) -> subprocess.CompletedProcess:
+    return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout)
+
+
+def _ots(*args: str, cwd: Path) -> subprocess.CompletedProcess:
+    """The only call to the OpenTimestamps client (tests replace it: no network in tests, R17). `stamp` and `upgrade`
+    send the file's SHA-256 digest (never the file) to the public calendar servers."""
+    try:
+        return _run([*OTS_CMD, *args], cwd, timeout=OTS_TIMEOUT)
+    except FileNotFoundError as e:
+        return subprocess.CompletedProcess([*OTS_CMD, *args], 127, "", f"OpenTimestamps client not runnable: {e}")
+    except subprocess.TimeoutExpired:
+        return subprocess.CompletedProcess([*OTS_CMD, *args], 124, "", f"OpenTimestamps client timed out after {OTS_TIMEOUT} s")
+
+
+def ots_digest(ots_path: Path) -> str | None:
+    """The SHA-256 digest a detached .ots proof commits to, read from its header without the client (None if the
+    file is missing or not a SHA-256 OpenTimestamps proof)."""
+    if not ots_path.exists():
+        return None
+    b = ots_path.read_bytes()
+    n = len(OTS_MAGIC)
+    if b[:n] != OTS_MAGIC or b[n:n + 2] != b"\x01\x08" or len(b) < n + 34:
+        return None
+    return b[n + 2:n + 34].hex()
+
+
+def signing_key_configured(root: Path | None = None) -> bool:
+    """True when git has a signing key (user.signingkey; gpg, ssh or x509 by gpg.format). Read only: never set here."""
+    return bool(_run(["git", "config", "--get", "user.signingkey"], root or ROOT).stdout.strip())
+
+
+def tag_state(tag: str, root: Path | None = None) -> dict:
+    """Whether the tag exists, is annotated, which commit it names, whether it carries a signature and whether that
+    signature verifies with this machine's keys (git verify-tag)."""
+    root = root or ROOT
+    kind = _run(["git", "cat-file", "-t", f"refs/tags/{tag}"], root).stdout.strip()
+    if not kind:
+        return {"tag": tag, "exists": False}
+    commit = _run(["git", "rev-parse", "--verify", "--quiet", f"refs/tags/{tag}^{{commit}}"], root).stdout.strip()
+    body = _run(["git", "cat-file", "tag", f"refs/tags/{tag}"], root).stdout if kind == "tag" else ""
+    signed = any(m in body for m in ("-----BEGIN PGP SIGNATURE-----", "-----BEGIN SSH SIGNATURE-----", "-----BEGIN SIGNED MESSAGE-----"))
+    if kind == "tag":  # the signature block git appends after the message, not text inside the message
+        sig = _run(["git", "for-each-ref", f"refs/tags/{tag}", "--format=%(contents:signature)"], root)
+        if sig.returncode == 0:
+            signed = bool(sig.stdout.strip())
+    out = {"tag": tag, "exists": True, "annotated": kind == "tag", "commit": commit, "signature": "signed" if signed else "unsigned"}
+    if signed:
+        v = _run(["git", "verify-tag", f"refs/tags/{tag}"], root)
+        out["signature_verifies"] = v.returncode == 0
+        out["verify_output"] = (v.stderr or v.stdout).strip()[-400:]
+    else:
+        out["signature_verifies"] = None
+    return out
+
+
+def ots_state(target: Path, upgrade: bool = False) -> dict:
+    """State of target's OpenTimestamps proof (target + '.ots'): missing, mismatch (the proof commits to another
+    digest), verified (a Bitcoin block attests it), bitcoin_attested_unchecked (a Bitcoin attestation is present but
+    no Bitcoin node was reachable to check it; the manual check is recorded), pending (only calendar promises yet;
+    Bitcoin confirmation takes hours) or client_unavailable. With upgrade=True a temporary copy is upgraded from the
+    calendars first; the committed proof is never rewritten here."""
+    import tempfile
+    proof = target.with_name(target.name + OTS_SUFFIX)
+    sha = hashlib.sha256(target.read_bytes()).hexdigest()
+    out = {"proof": proof.name, "target_sha256": sha}
+    digest = ots_digest(proof)
+    if not proof.exists():
+        return {**out, "status": "missing"}
+    if digest != sha:
+        return {**out, "proof_digest": digest, "status": "mismatch"}
+    with tempfile.TemporaryDirectory() as tmp:
+        t = Path(tmp)
+        shutil.copy2(target, t / target.name)
+        shutil.copy2(proof, t / proof.name)
+        if upgrade:
+            u = _ots("upgrade", proof.name, cwd=t)
+            out["upgrade_output"] = (u.stderr + u.stdout).strip()[-400:]
+        v = _ots("verify", proof.name, cwd=t)
+        info = _ots("info", proof.name, cwd=t)
+    text = v.stderr + v.stdout
+    out["verify_output"] = text.strip()[-600:]
+    if info.returncode != 0 or v.returncode in (124, 127):  # nothing was checked: never reported as pending
+        out["info_output"] = (info.stderr + info.stdout).strip()[-400:]
+        return {**out, "proof_digest": digest, "status": "client_unavailable"}
+    if v.returncode == 0 and "Success! Bitcoin block" in text:
+        status = "verified"
+    elif "BitcoinBlockHeaderAttestation" in info.stdout:
+        status = "bitcoin_attested_unchecked"
+    else:
+        status = "pending"
+    return {**out, "proof_digest": digest, "status": status}
+
+
+def _ots_commands(case_id: str, rel_proof: str) -> dict:
+    client = " ".join(OTS_CMD)
+    return {"upgrade_and_verify": f"uv run python -m pipeline.retrocast timestamp-verify {case_id}",
+            "upgrade": f"{client} upgrade {rel_proof}", "verify": f"{client} verify {rel_proof}", "info": f"{client} info {rel_proof}"}
+
+
+def _prereg_pushed_commit(case_id: str) -> tuple[Path, str]:
+    """prereg.json, committed unchanged, and the commit that last touched it, which must be on a remote branch."""
+    p = CASE_OUT / case_id / "prereg.json"
+    if not (p.exists() and _committed_unchanged(p)):
+        raise SystemExit(f"{case_id}: prereg.json must be committed and unchanged before it is timestamped")
+    commit = _git("log", "-1", "--format=%H", "--", str(p.relative_to(ROOT)))
+    if not _git("branch", "-r", "--contains", commit):
+        raise SystemExit(f"{case_id}: push the pre-registration commit {commit[:8]} before timestamping it")
+    return p, commit
+
+
+def timestamp(case_id: str, remote: str = "origin") -> None:
+    """After prereg.json is committed and pushed: (1) an annotated tag prereg/<case> on that commit — signed with
+    `git tag -s` when a signing key is configured, otherwise unsigned with a warning, recorded as such — pushed to
+    the remote; (2) prereg.json.ots, an OpenTimestamps proof of prereg.json's SHA-256 (pending until a Bitcoin
+    block confirms it; upgrade later with `timestamp-verify`); (3) prereg_timestamp.json, the record. Re-running
+    after a failure reuses a tag already on the right commit and an existing proof that matches."""
+    p, commit = _prereg_pushed_commit(case_id)
+    sha = hashlib.sha256(p.read_bytes()).hexdigest()
+    tag = PREREG_TAG_PREFIX + case_id
+    st = tag_state(tag)
+    if st["exists"] and not (st["annotated"] and st["commit"] == commit):
+        raise SystemExit(f"{tag} exists but is not an annotated tag on the pre-registration commit {commit[:8]}; resolve by hand")
+    if not st["exists"]:
+        signed = signing_key_configured()
+        msg = f"Pre-registration {case_id}\n\nprereg.json sha256 {sha}\nprereg commit {commit}\nD-083 (external timestamp)\n"
+        r = _run(["git", "tag", *(["-s"] if signed else ["-a", "--no-sign"]), "-m", msg, tag, commit], ROOT)
+        if r.returncode != 0:
+            raise SystemExit(f"git tag failed: {r.stderr.strip()}")
+        if not signed:
+            print(f"WARNING: no signing key configured (git config user.signingkey); {tag} is an UNSIGNED annotated tag "
+                  "and is recorded as unsigned", file=sys.stderr)
+        st = tag_state(tag)
+    push = _run(["git", "push", remote, f"refs/tags/{tag}"], ROOT)
+    if push.returncode != 0:
+        raise SystemExit(f"pushing {tag} to {remote} failed: {push.stderr.strip()}")
+    proof = p.with_name(p.name + OTS_SUFFIX)
+    if proof.exists():
+        if ots_digest(proof) != sha:
+            raise SystemExit(f"{proof.relative_to(ROOT)} exists but does not commit to prereg.json's SHA-256; resolve by hand")
+    else:
+        s = _ots("stamp", p.name, cwd=p.parent)
+        if s.returncode != 0 or ots_digest(proof) != sha:
+            raise SystemExit(f"ots stamp failed (the tag {tag} is in place; re-run this command):\n{(s.stderr or s.stdout).strip()}")
+    rel_proof = str(proof.relative_to(ROOT))
+    rec_path = p.parent / TIMESTAMP_RECORD
+    if rec_path.exists():
+        old = json.loads(rec_path.read_text())
+        if old.get("prereg_sha256") == sha and old.get("prereg_commit") == commit and old.get("tag", {}).get("name") == tag:
+            print(f"{rec_path.relative_to(ROOT)} already records this tag and proof; left unchanged")
+            return
+        raise SystemExit(f"{rec_path.relative_to(ROOT)} exists for another tag, commit or digest; resolve by hand")
+    record = {
+        "case_id": case_id, "decision": "D-083 amendment (2026-10-16)", "prereg_file": str(p.relative_to(ROOT)), "prereg_sha256": sha,
+        "prereg_commit": commit,
+        "tag": {"name": tag, "signature": st["signature"], "signature_verifies": st["signature_verifies"], "commit": st["commit"],
+                "tag_object": _git("rev-parse", f"refs/tags/{tag}"), "pushed_to": remote},
+        "ots": {"proof": rel_proof, "client": OTS_CLIENT, "status_at_creation": "pending",
+                "sent": "only the SHA-256 digest of prereg.json, to the public OpenTimestamps calendar servers", **_ots_commands(case_id, rel_proof)},
+        "created_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+        "next": f"commit and push {rel_proof} and this record; after a few hours run `uv run python -m pipeline.retrocast timestamp-verify {case_id}` "
+                "and commit the upgraded proof",
+    }
+    rec_path.write_text(json.dumps(record, indent=1) + "\n")
+    print(json.dumps(record, indent=1))
+
+
+def timestamp_verify(case_id: str) -> None:
+    """Later: upgrade prereg.json.ots in place from the calendars (adds the Bitcoin path once confirmed) and verify
+    it; also reports the tag's signature. Commit the upgraded proof afterwards."""
+    p = CASE_OUT / case_id / "prereg.json"
+    proof = p.with_name(p.name + OTS_SUFFIX)
+    if ots_digest(proof) != hashlib.sha256(p.read_bytes()).hexdigest():
+        raise SystemExit(f"{case_id}: {proof.name} is missing or does not commit to prereg.json's SHA-256")
+    bak = proof.with_name(proof.name + ".bak")
+    had_bak = bak.exists()
+    u = _ots("upgrade", proof.name, cwd=p.parent)
+    if bak.exists() and not had_bak and ots_digest(proof) == ots_digest(bak):
+        bak.unlink()  # the client's backup of the pre-upgrade proof; the old version stays in git history
+    print((u.stderr + u.stdout).strip())
+    print(json.dumps({"tag": tag_state(PREREG_TAG_PREFIX + case_id), "ots": ots_state(p)}, indent=1))
+
+
+def timestamp_check(case_id: str, prereg_commit: str, required: bool) -> dict | None:
+    """Recorded in score.json. For a fresh case (required) the tag must name the pre-registration commit and the
+    proof must exist and commit to prereg.json's digest; a pending proof and an unsigned tag are allowed and recorded."""
+    p = CASE_OUT / case_id / "prereg.json"
+    proof = p.with_name(p.name + OTS_SUFFIX)
+    tag = PREREG_TAG_PREFIX + case_id
+    if not required and not proof.exists() and not tag_state(tag)["exists"]:
+        return None
+    st, ots = tag_state(tag), ots_state(p, upgrade=True)
+    if required:
+        if not (st["exists"] and st.get("annotated") and st.get("commit") == prereg_commit):
+            raise SystemExit(f"{case_id}: fresh case needs the annotated tag {tag} on the pre-registration commit {prereg_commit[:8]} "
+                             f"(run `uv run python -m pipeline.retrocast timestamp {case_id}`)")
+        if ots["status"] in ("missing", "mismatch"):
+            raise SystemExit(f"{case_id}: fresh case needs {proof.name} committing to prereg.json's SHA-256 (status: {ots['status']})")
+        if not _committed_unchanged(proof):
+            raise SystemExit(f"{case_id}: commit {proof.relative_to(ROOT)} (unchanged since) before scoring")
+        pc = _git("log", "-1", "--format=%H", "--", str(proof.relative_to(ROOT)))
+        if not _git("branch", "-r", "--contains", pc):
+            raise SystemExit(f"{case_id}: push the commit {pc[:8]} holding {proof.name} before scoring")
+        ots["committed_in"] = pc
+    if st.get("signature") == "signed" and st.get("signature_verifies") is False:
+        print(f"WARNING: {tag} is signed but its signature does not verify with this machine's keys (recorded)", file=sys.stderr)
+    return {"tag": st, "ots": ots}
+
+
 def score(case_id: str) -> None:
     case = load_case(case_id)
     if case["label"] == "smoke":
@@ -655,13 +909,15 @@ def score(case_id: str) -> None:
         raise SystemExit(f"{case_id}: the case file changed after pre-registration")
     if subprocess.run(["git", "merge-base", "--is-ancestor", pre["code_commit"], "HEAD"], cwd=ROOT).returncode != 0:
         raise SystemExit(f"{case_id}: the pre-registration's code commit {pre['code_commit'][:8]} is not in this history")
-    if case["label"] == "fresh" or pre.get("label") == "fresh":
+    is_fresh = case["label"] == "fresh" or pre.get("label") == "fresh"
+    if is_fresh:
         require_freeze(pre["code_commit"])  # D-083: only a pre-registration made from the frozen model is scored
     rel = str(pre_path.relative_to(ROOT))
     commit = _git("log", "-1", "--format=%H", "--", rel)
     remotes = _git("branch", "-r", "--contains", commit)
     if not remotes:
         raise SystemExit(f"{case_id}: push the pre-registration commit {commit[:8]} before scoring (the remote copy is the timestamp)")
+    ext = timestamp_check(case_id, commit, required=is_fresh)  # before any outcome is loaded
     mod, fn = case["outcome"]["loader"].split(":")
     loaded = getattr(importlib.import_module(mod), fn)(case)  # the loader calls may_load_outcomes itself, too
     actual, outcome_notes = (loaded["value"], {k: v for k, v in loaded.items() if k != "value"}) if isinstance(loaded, dict) else (loaded, {})
@@ -670,6 +926,7 @@ def score(case_id: str) -> None:
            "log_error": round(math.log((actual + 1) / (f["p50"] + 1)), 4),
            "proper_scores": proper_scores(f, actual),
            **({"fresh_rule": apply_fresh_rule(pre["pass_fail_rule"], f, pre["benchmarks"], actual)} if pre.get("label") == "fresh" else {}),
+           **({"external_timestamp": ext} if ext else {}),
            "prereg_commit": _git("log", "-1", "--format=%H %cI", "--", rel), "prereg_on_remote": remotes.split()[0],
            "scored_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
     score_path.write_text(json.dumps(res, indent=1) + "\n")
@@ -678,10 +935,14 @@ def score(case_id: str) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("command", choices=["build", "refit", "prereg", "score"])
+    ap.add_argument("command", choices=["build", "refit", "prereg", "timestamp", "timestamp-verify", "score"])
     ap.add_argument("case")
+    ap.add_argument("--remote", default="origin", help="timestamp: the remote the prereg/<case> tag is pushed to")
     a = ap.parse_args()
-    {"build": build, "refit": refit, "prereg": prereg, "score": score}[a.command](a.case)
+    if a.command == "timestamp":
+        timestamp(a.case, a.remote)
+        return 0
+    {"build": build, "refit": refit, "prereg": prereg, "timestamp-verify": timestamp_verify, "score": score}[a.command](a.case)
     return 0
 
 
