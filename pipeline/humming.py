@@ -1,0 +1,744 @@
+"""Humming report (docs/TUNING-PROGRAM.md, "Humming" criteria; D-143): `make humming`.
+
+What:   Reports each of Paul's eight "humming" criteria as met, not met (with the number and the gap to the target) or
+        not yet measurable (with the reason), from committed validation outputs only. Criterion 1 (calibration) is a
+        full coverage table (Paul, 2026-10-17): 80% and 50% coverage with state-clustered bootstrap intervals, by level
+        (county, state, city), county type, start year, forecast horizon and scenario, with widths, observation counts
+        and independent-case counts; plus a calibration plot (stated vs observed coverage, 10-90%) and a PIT histogram.
+Why:    Every progress update reports against these criteria from one scripted source, so a criterion cannot be
+        called met without its number, and an unmeasured one is never dropped.
+Inputs: validation/baseline_humming_rows.json (calibration cells and state rows from the production back-test draws;
+        written by cli/baseline-backtest.ts --humming-rows with the E-058 benchmark-table command, whose main output is
+        byte-identical to validation/baseline_benchmarks.json), validation/baseline_benchmarks.json,
+        validation/eligible_lots_validation.json, validation/release_validation_states.json,
+        validation/e056_city_range_bins.json, validation/sigma_calibration.json, validation/calibration_card.json,
+        validation/retrocasts/<case>/effect_estimation.json, validation/retrocasts/fresh_cases.json (status text only),
+        validation/sensitivity_sobol.json, validation/stress_tests.json, validation/locked_test_set.json (the list of
+        locked units only; no outcome is read), levers/*.yaml.
+        Sealed county-years (D-087) were dropped by the back-test at load; no Raleigh, Grand Rapids, Spokane or Montana
+        outcome and no locked-test outcome is read here (for the fresh cases only the existence of a score.json is checked).
+Output: validation/humming.json, docs/HUMMING.md, docs/humming/calibration.svg, docs/humming/pit.svg.
+        Deterministic: no timestamp; bootstraps are seeded.
+Method: Central L% range = the draws' quantiles (1 - L)/2 and (1 + L)/2 (as p10/p90 for 80%). PIT = (draws below the
+        actual + half the draws equal to it) / draws. Coverage intervals: state-cluster bootstrap, 2,000 replicates
+        (states drawn with replacement, every county, origin and year of a state kept together), 2.5th-97.5th
+        percentiles. Independent cases = distinct state x start-year folds (back-test) or distinct cases (retrocasts).
+        Skill: mean absolute log error of five-year totals, model minus benchmark (negative = model better); SE by the
+        same state-cluster bootstrap at state level and as published (clustered by state) at county level.
+Usage:  uv run python -m pipeline.humming [--out-dir DIR]
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import random
+from pathlib import Path
+from statistics import median
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+V = ROOT / "validation"
+REPS = 2000
+SEED = 143
+LEVELS = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
+I50, I80 = LEVELS.index(0.5), LEVELS.index(0.8)
+BAND = {"80": (0.70, 0.90), "50": (0.40, 0.60)}
+BIAS_LO, BIAS_HI = math.log(0.9), math.log(1.1)  # "within ±10%": actual between 0.9x and 1.1x the model (log error -0.105 to +0.095)
+in_bias = lambda v: BIAS_LO <= v <= BIAS_HI
+bias_gap = lambda v: None if in_bias(v) else r3(v - BIAS_HI if v > BIAS_HI else v - BIAS_LO)
+MET, NOT_MET, NYM, REPORTED = "met", "not met", "not yet measurable", "reported"
+
+INPUTS = [
+    "validation/baseline_humming_rows.json", "validation/baseline_benchmarks.json", "validation/eligible_lots_validation.json",
+    "validation/release_validation_states.json", "validation/e056_city_range_bins.json", "validation/sigma_calibration.json",
+    "validation/calibration_card.json", "validation/retrocasts/fresh_cases.json", "validation/sensitivity_sobol.json",
+    "validation/stress_tests.json", "validation/locked_test_set.json",
+]
+RETRO = {  # case: (state FIPS, level, scenario)
+    "ca_adu_2017": ("06", "state", "ADU"),
+    "mpls_2040_2019": ("27", "city", "missing middle"),
+    "nh_adu_2017": ("33", "city (two towns)", "ADU"),
+    "portland_rip_2020": ("41", "city", "missing middle"),
+    "houston_lot_size_2013": ("48", "city", "minimum lot size"),
+    "austin_home_2023": ("48", "city", "missing middle"),
+}
+# The model's no-reform reference for each retrocast (descriptive direction only; from the calibration card and the
+# pre-registrations): value and what it is.
+NO_REFORM = {
+    "ca_adu_2017": (2600, "pre-2017 statewide ADU flow x 2 years (pre-registered comparator)"),
+    "mpls_2040_2019": (111, "model's no-reform city 2-4 unit baseline median"),
+    "nh_adu_2017": (28, "the towns' 2016 permits x 2 years (pre-registered comparator)"),
+    "portland_rip_2020": (707, "model's no-reform city 2-4 unit baseline median"),
+    "houston_lot_size_2013": (14111, "model's no-reform city 1-unit baseline median"),
+    "austin_home_2023": (402, "model's no-reform city 2-4 unit baseline median"),
+}
+# P1 levers named by Paul (freeze criterion 6 and lever 6): lever -> yaml files. Out-of-sample status is read from each
+# file's cross_check text and recorded here with its source. A lever whose cross_check.retrocast is set (none today) is
+# reported as needing review (not met) until this table is updated.
+P1_LEVERS = {
+    "commercial land by right": ["commercial_land_by_right"],
+    "lot-size caps": ["min_lot_size_caps"],
+    "shot clocks with third-party review": ["permit_shot_clocks", "third_party_review"],
+    "single-stair": ["single_stair"],
+    "manufactured / modular": ["manufactured_housing"],
+    "office conversion (adaptive reuse)": ["adaptive_reuse"],
+}
+OUT_OF_SAMPLE = {
+    "commercial_land_by_right": ("none", "in-sample Florida check only (82% of the count the rate is calibrated on); no Texas SB 840 counts yet"),
+    "min_lot_size_caps": ("within-pool leave-one-out (not out-of-sample)", "E-099/E-103 SB 9 leave-one-out gate passes (observed 100 applications >= estimated p10), but the held-out cities are among the 15 pooled places; no check outside them (D-139, D-140)"),
+    "permit_shot_clocks": ("none", "consistency check against a cross-city slope only (inside its 0.25x-4x band); no before/after data for any encoded clock"),
+    "third_party_review": ("none", "no after-period data for Arizona or Kansas; pre-law comparison only"),
+    "single_stair": ("not confirmed", "pre-registered crude sign check not confirmed (1 of 3 single-stair places below the peer median; expected 2 of 3)"),
+    "manufactured_housing": ("none", "no post-reform data (laws in force 2026-07-01); placement logic check (E-088) is not an outcome check"),
+    "adaptive_reuse": ("none", "Pittsburgh PDCP is information only (not tuned, not an outcome check)"),
+}
+
+
+def _load(rel: str) -> dict:
+    return json.loads((ROOT / rel).read_text())
+
+
+def _sha(rel: str) -> str:
+    return hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()
+
+
+def r3(x):
+    return None if x is None or (isinstance(x, float) and math.isnan(x)) else round(x, 3)
+
+
+def _q(sorted_xs: list[float], p: float) -> float:
+    k = (len(sorted_xs) - 1) * p
+    lo, hi = math.floor(k), math.ceil(k)
+    return sorted_xs[lo] + (sorted_xs[hi] - sorted_xs[lo]) * (k - lo)
+
+
+def band_status(value, lo, hi) -> tuple[str, float | None]:
+    """Met if inside [lo, hi]; else not met with the signed gap to the nearest edge."""
+    if value is None:
+        return NYM, None
+    if value < lo:
+        return NOT_MET, r3(value - lo)
+    if value > hi:
+        return NOT_MET, r3(value - hi)
+    return MET, 0.0
+
+
+def roll_up(statuses: list[str]) -> str:
+    s = [x for x in statuses if x != REPORTED]
+    if NOT_MET in s:
+        return NOT_MET
+    if NYM in s or not s:
+        return NYM
+    return MET
+
+
+# --------------------------------------------------------------------------- bootstraps
+
+
+def cluster_ci(clusters: list[list[float]], cols: list[int], key: str, reps: int = REPS) -> list[list[float]]:
+    """State-cluster bootstrap 95% interval of sum(col) / sum(n) for each col; vectors are [n, ...]."""
+    rng = random.Random(f"{SEED}|{key}")
+    k = len(clusters)
+    if k < 2:
+        return [[None, None] for _ in cols]
+    draws = [[] for _ in cols]
+    for _ in range(reps):
+        tot = [0.0] * (1 + len(cols))
+        for _j in range(k):
+            v = clusters[rng.randrange(k)]
+            tot[0] += v[0]
+            for i, c in enumerate(cols):
+                tot[1 + i] += v[c]
+        for i in range(len(cols)):
+            draws[i].append(tot[1 + i] / tot[0] if tot[0] else 0.0)
+    return [[r3(_q(sorted(d), 0.025)), r3(_q(sorted(d), 0.975))] for d in draws]
+
+
+def cluster_mean_se(values: list[float], groups: list[str], key: str, reps: int = REPS) -> dict:
+    """Mean of values with a state-cluster bootstrap SE and 95% interval."""
+    by: dict[str, list[float]] = {}
+    for v, g in zip(values, groups):
+        by.setdefault(g, []).append(v)
+    cl = [(sum(v), len(v)) for v in by.values()]
+    rng = random.Random(f"{SEED}|{key}")
+    ms = []
+    for _ in range(reps):
+        s = n = 0.0
+        for _j in range(len(cl)):
+            a, b = cl[rng.randrange(len(cl))]
+            s += a
+            n += b
+        ms.append(s / n)
+    m = sum(values) / len(values)
+    mu = sum(ms) / len(ms)
+    se = math.sqrt(sum((x - mu) ** 2 for x in ms) / (len(ms) - 1))
+    s = sorted(ms)
+    return {"mean": round(m, 4), "se": round(se, 4), "ci95": [round(_q(s, 0.025), 4), round(_q(s, 0.975), 4)], "states": len(cl), "n": len(values)}
+
+
+# --------------------------------------------------------------------------- criterion 1: calibration
+
+
+def _row(level, horizon, by, source, n, cases, cov80, cov50, ci80=None, ci50=None, w_abs=None, w_rel=None, gating=False, note=None,
+         status80=None, status50=None, folds=None):
+    row = {"level": level, "horizon": horizon, "breakdown": by, "source": source, "n_obs": n, "n_independent_cases": cases, "n_folds": folds,
+           "coverage_80": r3(cov80), "ci95_80": ci80, "coverage_50": r3(cov50), "ci95_50": ci50,
+           "median_width_abs": w_abs, "median_width_rel": w_rel, "gating": gating, "note": note}
+    s80, g80 = band_status(r3(cov80), *BAND["80"])
+    s50, g50 = band_status(r3(cov50), *BAND["50"])
+    row["status_80"], row["gap_80"] = status80 or s80, g80
+    row["status_50"], row["gap_50"] = status50 or s50, g50
+    return row
+
+
+def backtest_rows(hr: dict) -> tuple[list[dict], dict]:
+    rows, plot = [], {}
+    labels = {"total": "five-year total"} | {f"h{h}": f"year {h}" for h in range(1, 6)}
+    src = "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)"
+    for key, c in hr["cells"].items():
+        level, horizon, by = key.split("|")
+        cl = list(c["clusters"].values())
+        ci = cluster_ci(cl, [1 + I80, 1 + I50], key)
+        gating = horizon == "total" and by == "all"
+        rows.append(_row(level, labels[horizon], by.replace("=", ": "), src, c["n"], len(cl), c["coverage"][I80], c["coverage"][I50],
+                         ci[0], ci[1], c["median_width_abs"], c["median_width_rel"], gating=gating, folds=c["folds"]))
+        if gating:
+            cols = list(range(1, 1 + len(LEVELS)))
+            hist_cols = list(range(1 + len(LEVELS), 1 + len(LEVELS) + 10))
+            plot[level] = {"n": c["n"], "folds": c["folds"], "states": len(cl), "coverage": c["coverage"], "ci95": cluster_ci(cl, cols, key + "|plot"),
+                           "pit_hist": c["pit_hist"], "pit_ci95": cluster_ci(cl, hist_cols, key + "|pit")}
+    order = {"county": 0, "state": 1}
+    rows.sort(key=lambda r: (order[r["level"]], r["horizon"] != "five-year total", r["horizon"], r["breakdown"] != "all", r["breakdown"]))
+    return rows, plot
+
+
+def loo_rows(lots: dict) -> list[dict]:
+    """Eligible lots and lot room: coverage of each held-out unit's error by the other units' error range (same class)."""
+    out = []
+
+    def cov(errs: list[dict], hold: str, key: str, log_scale: bool):
+        hits = {0.8: [], 0.5: []}
+        rel = {0.8: [], 0.5: []}
+        clusters: dict[str, list[float]] = {}
+        for e in errs:
+            pool = sorted(x["error"] for x in errs if x["class"] == e["class"] and x[hold] != e[hold])
+            if len(pool) < 5:
+                continue
+            v = clusters.setdefault(e["state"], [0, 0, 0])
+            v[0] += 1
+            for i, L in enumerate((0.8, 0.5)):
+                lo, hi = _q(pool, (1 - L) / 2), _q(pool, (1 + L) / 2)
+                h = 1 if lo <= e["error"] <= hi else 0
+                hits[L].append(h)
+                v[1 + i] += h
+                rel[L].append(math.exp(hi) - math.exp(lo) if log_scale else hi - lo)
+        n = len(hits[0.8])
+        ci = cluster_ci(list(clusters.values()), [1, 2], key)
+        return n, len(clusters), sum(hits[0.8]) / n, sum(hits[0.5]) / n, ci, {"50": r3(median(rel[0.5])), "80": r3(median(rel[0.8]))}
+
+    specs = [
+        ("county", "eligible lots, hide-one-county", lots["lot_count"]["errors"], "geoid", True),
+        ("county", "lot room, hide-one-county (share points)", lots["lot_room"]["errors"], "geoid", False),
+        ("held-out state", "eligible lots, hide-one-state", lots["lot_count"]["errors_hide_one_state"], "state", True),
+    ]
+    for level, name, errs, hold, log_scale in specs:
+        n, states, c80, c50, ci, w = cov(errs, hold, name, log_scale)
+        held = "other states' hide-one-state errors" if hold == "state" else "other counties' errors"
+        out.append(_row(level, "current", name, "validation/eligible_lots_validation.json (training counties; locked counties excluded)",
+                        n, states, c80, c50, ci[0], ci[1], None, w, gating=True,
+                        note=f"range = 10th-90th (25th-75th) percentile of the {held} in the same density class, "
+                             "the distribution the model draws from; independent cases = states"
+                             + ("; relative width = exp(hi) - exp(lo)" if log_scale else "; width in share points")))
+    return out
+
+
+def release_rows(rel: dict) -> list[dict]:
+    out = []
+    for name, co in rel["cohorts"].items():
+        if name == "55_64_to_65_74":
+            continue  # placeholder pre-65 rate, not used by the model (as the scorecard)
+        bys = co["by_state"]
+        out.append(_row("held-out state", "2010 to 2020", f"releases, owners {name.replace('_to_', ' -> ').replace('_', '-')}",
+                        "validation/release_validation_states.json (FL, OH, MN, AZ: not used to set any rate)",
+                        co["counties"], len(bys), co["share_of_counties_within_model_range"], None, gating=True,
+                        status50=NYM, note="one published model range (its level is not stated as 80%; compared with the 80% band as the "
+                                           "scorecard does); no 50% range and no draws saved, so 50% is not yet measurable; no per-county "
+                                           "rows, so no cluster interval"))
+    return out
+
+
+def city_backtest_row(e056: dict) -> dict:
+    p = e056["all"]["pooled"]
+    n = e056["all"]["binned_vs_pooled"]["rows"]
+    return _row("city", "five-year total", "2-4 unit permits, hide-one-city (32 Midwest cities, production pooled ranges)",
+                "validation/e056_city_range_bins.json", n, e056["all"]["binned_vs_pooled"]["cities"], p["coverage_80"], None,
+                gating=True, status50=NYM, w_rel={"80 (log width)": p["median_width_log"]},
+                note="cases = cities; shared origins 2008-2013 make the figure somewhat optimistic (E-056); no rows or draws saved, "
+                     "so no 50% coverage and no state-cluster interval: needs the city back-test re-run with draws saved")
+
+
+def retro_rows(card: dict) -> tuple[list[dict], list[dict]]:
+    cases = []
+    for r in card["retrocasts"]:
+        st, level, scen = RETRO[r["case"]]
+        f = r["forecast_80pct"]
+        pit = r.get("proper_scores", {}).get("pit")
+        cases.append({"case": r["case"], "state": st, "level": level, "scenario": scen, "label": r["label"], "pit": pit,
+                      "inside_80": r["inside_80pct"], "inside_50_from_pit": None if pit is None else 0.25 <= pit <= 0.75,
+                      "width_abs_80": f["p90"] - f["p10"], "width_rel_80": r3((f["p90"] - f["p10"]) / max(1, f["p50"]))})
+
+    def agg(sub: list[dict], by: str, gating=False):
+        n = len(sub)
+        c80 = sum(c["inside_80"] for c in sub) / n
+        c50 = sum(bool(c["inside_50_from_pit"]) for c in sub) / n
+        cl: dict[str, list[float]] = {}
+        for c in sub:
+            v = cl.setdefault(c["state"], [0, 0, 0])
+            v[0] += 1
+            v[1] += c["inside_80"]
+            v[2] += bool(c["inside_50_from_pit"])
+        ci = cluster_ci(list(cl.values()), [1, 2], "retro|" + by)
+        return _row("retrocast (tuning)", "case window", by, "validation/calibration_card.json", n, n, c80, None, ci[0], None,
+                    {"80": median(c["width_abs_80"] for c in sub)}, {"80": r3(median(c["width_rel_80"] for c in sub))},
+                    gating=gating, status50=NYM,
+                    note="tuning cases (in-sample: designers saw outcomes); only p10/p50/p90 saved, no draws, so 50% coverage is not "
+                         f"yet measurable; indicative 50% from the interpolated PIT: {r3(c50)}; cluster interval by state over cases")
+
+    rows = [agg(cases, "all")]  # reported, not gating: tuning cases are in-sample (Paul: tuning and fresh kept separate)
+    for key in ("scenario", "level"):
+        for v in sorted({c[key] for c in cases}):
+            rows.append(agg([c for c in cases if c[key] == v], f"{key}: {v}"))
+    return rows, cases
+
+
+def criterion_1(hr, lots, rel, e056, card, fresh, locked) -> dict:
+    bt_rows, plot = backtest_rows(hr)
+    retro, cases = retro_rows(card)
+    fresh_ids = [c["id"] for c in fresh["cases"]]
+    scored = [i for i in fresh_ids if (V / f"retrocasts/{i}/score.json").exists()]
+    fresh_row = _row("retrocast (fresh)", "case window", "Raleigh, Grand Rapids", "validation/retrocasts/fresh_cases.json", len(scored),
+                     len(scored), None, None, gating=True, status80=NYM, status50=NYM,
+                     note="not yet scored: pre-registered from the freeze candidate in Stage E (D-078); outcomes sealed")
+    locked_row = _row("locked test set", "-", "locked test set: not yet scored (D-057, D-082)", "validation/locked_test_set.json", None, None,
+                      None, None, gating=True, status80=NYM, status50=NYM,
+                      note=f"{sum(len(v) for v in locked['locked'].values())} locked units listed; outcomes never read; scored once by make final-accuracy")
+    rows = bt_rows + [city_backtest_row(e056)] + loo_rows(lots) + release_rows(rel) + retro + [fresh_row, locked_row]
+    gating = [r for r in rows if r["gating"]]
+    st = roll_up([r["status_80"] for r in gating] + [r["status_50"] for r in gating])
+    misses = [f"{r['level']} {r['breakdown']}: {k} {r['coverage_' + k]} (gap {r['gap_' + k]:+})" for r in gating for k in ("80", "50")
+              if r["status_" + k] == NOT_MET]
+    unmeasured = sorted({f"{r['level']} {r['breakdown']} {k}%" for r in gating for k in ("80", "50") if r["status_" + k] == NYM})
+    return {
+        "id": 1, "name": "Calibration", "target": "80% ranges cover 70-90% and 50% ranges cover 40-60% on held-out counties, held-out states and retrocasts",
+        "status": st, "summary": "; ".join(misses) if misses else "all gating rows inside their bands",
+        "not_yet_measurable": unmeasured,
+        "definitions": {
+            "central_range": "L% range = draws' quantiles (1 - L)/2 and (1 + L)/2; 80% = p10-p90 as published, 50% = p25-p75 from the same draws",
+            "pit": "(draws below the actual + half the draws equal to it) / draws; retrocasts: the published interpolated PIT from p10/p50/p90",
+            "ci": f"state-cluster bootstrap, {REPS} replicates, seed {SEED}, 2.5th-97.5th percentiles",
+            "independent_cases": "distinct states (back-test and lot checks; the bootstrap clusters), distinct cities (city back-test) or distinct cases (retrocasts); back-test rows also give the state x start-year folds, which are not independent (origins 2010-2014 have overlapping five-year windows)",
+            "width": "median of p90 - p10 (80%) and p75 - p25 (50%) in units; relative = width / max(1, p50)",
+            "gating": "rows marked gating set the status; the rest are breakdowns, each shown against the same bands",
+            "held_out_only": "back-test origins scored with ranges fitted only on origins whose outcome windows do not overlap; lot checks hold out the unit; releases are fresh states; the tuning retrocasts are in-sample (designers saw their outcomes), so they are shown separately and do not set the status; the fresh retrocasts set it once scored",
+        },
+        "rows": rows, "retrocast_cases": cases, "plot": plot,
+    }
+
+
+# --------------------------------------------------------------------------- criteria 2-8
+
+
+def criterion_2(bb, hr, card) -> dict:
+    parts = []
+    verdicts = []
+    m = bb["all"]["forecasters"]["model"]["interval_score_80"]
+    for b, x in bb["all"]["vs_model"].items():
+        isc = x["interval_score_80"]
+        st = MET if isc["verdict"] == "beats" else NOT_MET
+        verdicts.append(f"{isc['verdict']} {b}")
+        parts.append({"part": f"county interval score (80%, log units) vs {b}", "status": st, "model": m,
+                      "benchmark": bb["all"]["forecasters"][b]["interval_score_80"], "model_minus_benchmark": round(-isc["benchmark_minus_model"], 4),
+                      "se_clustered_by_state": isc["se_clustered_by_state"], "verdict_E058": isc["verdict"],
+                      "gap": None if st == MET else f"needs a difference beyond 1.96 SE ({isc['se_clustered_by_state']}) in the model's favour"})
+    S = [dict(zip(hr["state_columns"], r)) for r in hr["state_rows"]]
+
+    def isl(a, lo, hi, alpha=0.2):
+        a, lo, hi = math.log1p(a), math.log1p(lo), math.log1p(hi)
+        return (hi - lo) + 2 / alpha * max(0, lo - a) + 2 / alpha * max(0, a - hi)
+    parts.append({"part": "state interval score vs benchmarks", "status": NYM, "model": r3(sum(isl(r["a"], r["p10"], r["p90"]) for r in S) / len(S)),
+                  "reason": "the benchmarks have county ranges only; a state range for them needs a dependence assumption between counties that is not defined"})
+    beat = 0
+    tested = []
+    for r in card["retrocasts"]:
+        nr = r.get("no_reform_comparator", {})
+        bench = (nr.get("last5_average_x_years") or {}).get("interval_score_80_as_point") if isinstance(nr.get("last5_average_x_years"), dict) else None
+        bench = bench or nr.get("interval_score_80_last5_average_x2") or nr.get("interval_score_80")
+        mod = r["proper_scores"]["interval_score_80"]
+        if bench is None:
+            raise SystemExit(f"{r['case']}: no simple-benchmark interval score in validation/calibration_card.json")
+        tested.append({"case": r["case"], "model": mod, "simple_benchmark": bench, "model_better": mod < bench})
+        beat += mod < bench
+    parts.append({"part": "retrocast interval score vs the case's simple benchmark (tuning cases)", "status": MET if beat == len(tested) else NOT_MET,
+                  "value": f"{beat} of {len(tested)}", "cases": tested, "gap": None if beat == len(tested) else f"{len(tested) - beat} cases lose"})
+    widths = {k: {"median_width_abs": c["median_width_abs"], "median_width_rel": c["median_width_rel"], "n": c["n"]}
+              for k, c in hr["cells"].items() if k.endswith("|all") or "type=" in k}
+    parts.append({"part": "range widths by level", "status": REPORTED, "widths": widths,
+                  "retrocast_width_ratio_p90_p10": {r["case"]: r["proper_scores"]["width_ratio_p90_p10"] for r in card["retrocasts"]}})
+    return {"id": 2, "name": "Sharpness", "target": "proper interval scores beat the simple benchmarks; widths reported by level",
+            "status": roll_up([p["status"] for p in parts]), "parts": parts,
+            "summary": "county 80% interval score " + ", ".join(verdicts)
+                       + f"; retrocasts beat their simple benchmark in {beat} of {len(tested)}"}
+
+
+def criterion_3(bb, hr) -> dict:
+    fc = bb["all"]["forecasters"]
+    bench = {k: v["mean_abs_log_error"] for k, v in fc.items() if k != "model"}
+    county_best = min(bench, key=bench.get)
+    named = "last3"
+    x = bb["all"]["vs_model"][named]["mean_abs_log_error"]
+    diff = -x["benchmark_minus_model"]
+    se = x["se_clustered_by_state"]
+    c_status = MET if diff <= 1.96 * se else NOT_MET  # "at least tie": not worse beyond the E-058 tie band
+    county = {"part": "county level, model minus last3 (mean absolute log error)", "status": c_status, "model": fc["model"]["mean_abs_log_error"],
+              "benchmark": fc[named]["mean_abs_log_error"], "model_minus_benchmark": round(diff, 4), "se_clustered_by_state": se,
+              "bootstrap_ci95_benchmark_minus_model": x["bootstrap_ci95"], "verdict_E058": x["verdict"],
+              "best_benchmark_by_data": county_best,
+              "gap": None if c_status == MET else f"model worse by {round(diff / se, 1)} SE; needs at most a tie (|difference| within 1.96 SE)"}
+    S = [dict(zip(hr["state_columns"], r)) for r in hr["state_rows"]]
+    le = lambda a, e: abs(math.log((a + 1) / (e + 1)))
+    groups = [r["s"] for r in S]
+    mae = {f: sum(le(r["a"], r[f]) for r in S) / len(S) for f in ["p50", "avg5", "last3", "last1", "drift", "trend10"]}
+    state_best = min((k for k in mae if k != "p50"), key=mae.get)
+    vs = {}
+    for b in sorted({named, state_best}):
+        d = [le(r["a"], r["p50"]) - le(r["a"], r[b]) for r in S]
+        vs[b] = cluster_mean_se(d, groups, f"skill|{b}")
+    s = vs[named]
+    s_status = MET if -s["mean"] > s["se"] else NOT_MET
+    state = {"part": "state level, model minus last3 (mean absolute log error, state five-year totals)", "status": s_status,
+             "model": round(mae["p50"], 4), "benchmark": round(mae[named], 4), "model_minus_benchmark": s["mean"], "se_state_bootstrap": s["se"],
+             "ci95": s["ci95"], "n_state_origins": s["n"], "states": s["states"], "best_benchmark_by_data": state_best,
+             "vs_best_by_data": {"benchmark": state_best, "model_minus_benchmark": vs[state_best]["mean"], "se": vs[state_best]["se"]},
+             "gap": None if s_status == MET else "needs the model better by more than one SE"}
+    return {"id": 3, "name": "Skill", "target": "beat the best simple benchmark (the 3-year average) by more than one SE at state level; at least tie it at county level",
+            "status": roll_up([county["status"], state["status"]]), "best_benchmark": named, "parts": [state, county],
+            "summary": f"state: model - last3 = {s['mean']:+.4f} (SE {s['se']}); county: {diff:+.4f} (SE {se}, {x['verdict']})"}
+
+
+def criterion_4(bb, lots, sigma) -> dict:
+    parts = []
+    m = bb["all"]["forecasters"]["model"]["bias_median_signed"]
+    bt = {"overall": m} | {k: v["forecasters"]["model"]["bias_median_signed"] for k, v in bb["by_type"].items()}
+    for k, v in bt.items():
+        st = MET if in_bias(v) else NOT_MET
+        parts.append({"part": f"baseline five-year county totals, {k}", "status": st, "median_signed_log_error": v,
+                      "actual_above_model_pct": round(100 * (math.exp(v) - 1), 1), "model_below_actual_pct": round(100 * (1 - math.exp(-v)), 1), "gap": bias_gap(v)})
+    parts.append({"part": "baseline state five-year totals (reported)", "status": REPORTED, "median_signed_log_error": bb["statewide"]["bias_median_signed"]})
+    for cls in ("rural", "suburban", "urban"):
+        v = median(e["error"] for e in lots["lot_count"]["errors"] if e["class"] == cls)
+        parts.append({"part": f"eligible lots (hide-one-county), {cls}", "status": MET if in_bias(v) else NOT_MET, "median_signed_log_error": r3(v),
+                      "gap": bias_gap(v)})
+    for k, x in sigma["hide_one_county"]["by_class"].items():
+        v = x["median_log_error"]
+        parts.append({"part": f"ADU uptake (California, hide-one-county), {k}", "status": MET if in_bias(v) else NOT_MET,
+                      "median_signed_log_error": v, "gap": bias_gap(v)})
+    return {"id": 4, "name": "Bias", "target": "median signed error within ±10% (log error from ln 0.9 = -0.105 to ln 1.1 = +0.095; + = model too low) overall and for every county type (rural / suburban / urban density classes)",
+            "status": roll_up([p["status"] for p in parts]), "parts": parts,
+            "summary": "baseline " + ", ".join(f"{k} {v:+.3f}" for k, v in bt.items()) + " (+ = model too low)"}
+
+
+def criterion_5(card) -> dict:
+    rows = []
+    for r in card["retrocasts"]:
+        ref, what = NO_REFORM[r["case"]]
+        ee = r.get("effect_estimation")
+        label = ee.get("label") if isinstance(ee, dict) else str(ee).split(" (")[0].split(":")[0].split(" —")[0]
+        rows.append({"case": r["case"], "model_direction": "up (reform adds homes)",
+                     "descriptive_direction": "up" if r["actual"] > ref else "down", "actual": r["actual"], "no_reform_reference": ref, "reference": what,
+                     "effect_gate_D084": label, "conclusive": False,
+                     "agrees_descriptively": r["actual"] > ref})
+    lit = []
+    for t in card["literature_benchmarks"]["scored"]:
+        ci = (t.get("paper") or {}).get("ci95")
+        inside = t.get("inside_ci") if ci else None
+        lit.append({"test": t["test"], "direction": t.get("direction"), "published_interval": ci, "inside": inside if ci else None,
+                    "note": t.get("summary")})
+    with_ci = [x for x in lit if x["published_interval"] and not (x["published_interval"][0] <= 0 <= x["published_interval"][1])]
+    null_ci = [x["test"] for x in lit if x["published_interval"] and x not in with_ci]
+    inside = sum(bool(x["inside"]) for x in with_ci)
+    dis = [x["case"] for x in rows if not x["agrees_descriptively"]]
+    parts = [
+        {"part": "direction in every scored retrocast", "status": NYM,
+         "reason": "no retrocast effect estimate passes the D-084 gate (all inconclusive; New Hampshire not run), so the true direction cannot be attributed",
+         "descriptive": f"actual vs the no-reform reference agrees with the model's direction in {len(rows) - len(dis)} of {len(rows)} (unattributed); against: {', '.join(dis) or 'none'}"},
+        {"part": "inside every conclusive causal estimate", "status": MET if with_ci and inside == len(with_ci) else NYM,
+         "value": f"{inside} of {len(with_ci)} conclusive estimates (retrocasts: 0 pass the D-084 gate; literature intervals that contain zero are not conclusive: {', '.join(null_ci) or 'none'})",
+         "reason": None if with_ci else "no conclusive causal estimate exists yet",
+         "note": "T2 (Chicago TOD): the model's median lies inside the paper's null interval, which is about 130 times the median: consistent, but not a conclusive estimate"},
+    ]
+    return {"id": 5, "name": "Reform effects", "target": "correct direction in every scored case, and inside the interval of every conclusive causal estimate",
+            "status": roll_up([p["status"] for p in parts]), "parts": parts, "retrocasts": rows, "literature": lit,
+            "summary": parts[0]["descriptive"] + "; " + parts[1]["value"]}
+
+
+def criterion_6(fresh) -> dict:
+    cases = []
+    for c in fresh["cases"]:
+        folder = V / f"retrocasts/{c['id']}"
+        cases.append({"case": c["id"], "status_text": c.get("status"), "prereg_exists": (folder / "prereg.json").exists(),
+                      "score_exists": (folder / "score.json").exists()})
+    if any(c["score_exists"] for c in cases):
+        raise SystemExit("a fresh case has a score.json: read its D-083 verdict into criterion 6 before reporting (pipeline/humming.py)")
+    st = NYM
+    return {"id": 6, "name": "Blind tests", "target": "Raleigh and Grand Rapids pass their pre-registered rules (D-083)", "status": st, "cases": cases,
+            "reason": "not yet scored: pre-registration from the freeze candidate pending (Stage E, D-078); outcomes sealed",
+            "summary": "Raleigh and Grand Rapids not pre-registered or scored"}
+
+
+def criterion_7(sobol, stress) -> dict:
+    plac = []
+    for case in RETRO:
+        f = V / f"retrocasts/{case}/effect_estimation.json"
+        if not f.exists():
+            plac.append({"case": case, "status": "not run", "reason": "no untreated comparison exists (statewide law)"})
+            continue
+        d = json.loads(f.read_text())
+        ps = {vn: {"synthetic_p": v["conditions"]["c_placebo_rank"]["synthetic_p"], "did_p": v["conditions"]["c_placebo_rank"]["did_p"]}
+              for vn, v in d["variants"].items()}
+        t = d.get("synthetic_placebo_time")
+        plac.append({"case": case, "placebo_rank_p": ps, "passes_D084_c": all(v["conditions"]["c_placebo_rank"]["pass"] for v in d["variants"].values()),
+                     "fake_date": None if not t else {"year": t["fake_reform"], "exceeds_treated": t["exceeds_treated"]}})
+    run = [p for p in plac if "passes_D084_c" in p]
+    ok = sum(p["passes_D084_c"] for p in run)
+    seeds = []
+    for s, v in sobol["states"].items():
+        for sc, c in v["scenarios"].items():
+            for k, a in c["configurations"].items():
+                seeds.append({"state": s, "scenario": sc, "configuration": k, "top3_stable": a["top3_stable_across_seeds"], "same_order": a["top3_same_order"]})
+    stable = sum(x["top3_stable"] for x in seeds)
+    parts = [
+        {"part": "placebos (fake dates, untreated places)", "status": (MET if ok == len(run) else NOT_MET) if run else NYM,
+         "value": f"placebo effects as large as the real one in {len(run) - ok} of {len(run)} cases (D-084 (c) needs rank p <= 0.10); "
+                  f"fake-date placebo exceeds the treated in {sum(bool(p['fake_date'] and p['fake_date']['exceeds_treated']) for p in run)}",
+         "cases": plac, "gap": f"{len(run) - ok} cases fail the placebo rank" if ok < len(run) else None},
+        {"part": "top-3 drivers stable across two seeds (Sobol, parking and fees, PA and NH)", "status": MET if stable == len(seeds) else NOT_MET,
+         "value": f"{stable} of {len(seeds)} state x scenario x configuration panels", "panels": seeds},
+        {"part": "driver stability for the baseline, ADU, missing middle, TOD and the levers", "status": NYM,
+         "reason": "only parking and fees have a two-seed Sobol panel; the tornado panel for the other scenarios is run at one seed. Needs the "
+                   "tornado (or Sobol) panel at a second seed for each scenario"},
+        {"part": "stress tests (reported)", "status": REPORTED, "value": f"{stress['passed']} of {stress['total']}"},
+    ]
+    return {"id": 7, "name": "Robustness", "target": "placebos near zero, and the top drivers stable across seeds",
+            "status": roll_up([p["status"] for p in parts]), "parts": parts, "summary": parts[0]["value"] + "; seeds " + parts[1]["value"]}
+
+
+def criterion_8() -> dict:
+    rows = []
+    for lever, files in P1_LEVERS.items():
+        for f in files:
+            d = yaml.safe_load((ROOT / f"levers/{f}.yaml").read_text())
+            oos, why = OUT_OF_SAMPLE[f]
+            grade = d["evidence"]["grade"]
+            bias = d["bias"]["direction"]
+            if d.get("cross_check", {}).get("retrocast"):
+                oos, why = "review needed", "cross_check.retrocast is now set; update OUT_OF_SAMPLE in pipeline/humming.py"
+            ok = oos == "passed" or (grade == "limited" and bias in ("over", "under"))
+            gap = None if ok else ("no passed out-of-sample check and the bias direction is stated as unknown" if bias == "unknown"
+                                   else "no passed out-of-sample check and not graded limited")
+            rows.append({"lever": lever, "file": f"levers/{f}.yaml", "priority": d.get("priority"), "evidence_grade": grade, "bias_direction": bias,
+                         "out_of_sample": oos, "out_of_sample_source": why, "retrocast_field": d.get("cross_check", {}).get("retrocast"),
+                         "status": MET if ok else NOT_MET, "gap": gap})
+    bad = [r["file"].split("/")[-1][:-5] for r in rows if r["status"] == NOT_MET]
+    return {"id": 8, "name": "Levers", "target": "every P1 lever passes an out-of-sample check, or is graded limited with its bias direction stated (over or under; 'unknown' is not a direction). Levers: Paul's six (freeze criterion 6 levers 1-5 plus office conversion)",
+            "other_p1_files_not_scored_here": sorted(f.stem for f in (ROOT / "levers").glob("*.yaml") if (yaml.safe_load(f.read_text()) or {}).get("priority") == "P1"
+                                                     and f.stem not in {x for fs in P1_LEVERS.values() for x in fs}),
+            "status": roll_up([r["status"] for r in rows]), "levers": rows,
+            "summary": f"{len(rows) - len(bad)} of {len(rows)} pass; bias direction unknown and no passed check: {', '.join(bad) or 'none'}"}
+
+
+# --------------------------------------------------------------------------- plots
+
+
+def calibration_svg(plot: dict) -> str:
+    W, H, L, T, PW, PH = 520, 440, 60, 30, 400, 340
+    x = lambda v: L + v * PW
+    y = lambda v: T + (1 - v) * PH
+    col = {"county": "#1f6f8b", "state": "#c0612b"}
+    o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="sans-serif" font-size="11">',
+         '<title>Calibration: stated vs observed coverage (baseline back-test, held-out origins)</title>',
+         f'<rect x="0" y="0" width="{W}" height="{H}" fill="#ffffff"/>',
+         f'<rect x="{x(0)}" y="{y(1)}" width="{PW}" height="{PH}" fill="none" stroke="#999"/>']
+    for t in range(0, 11, 2):
+        v = t / 10
+        o.append(f'<line x1="{x(v):.1f}" y1="{y(0)}" x2="{x(v):.1f}" y2="{y(1)}" stroke="#eee"/><text x="{x(v):.1f}" y="{y(0) + 14}" text-anchor="middle">{t * 10}%</text>')
+        o.append(f'<line x1="{x(0)}" y1="{y(v):.1f}" x2="{x(1)}" y2="{y(v):.1f}" stroke="#eee"/><text x="{x(0) - 6}" y="{y(v) + 4:.1f}" text-anchor="end">{t * 10}%</text>')
+    o.append(f'<line x1="{x(0)}" y1="{y(0)}" x2="{x(1)}" y2="{y(1)}" stroke="#555" stroke-dasharray="4 3"/>')
+    for k, (level, p) in enumerate(sorted(plot.items())):
+        pts = []
+        for L_, c, ci in zip(LEVELS, p["coverage"], p["ci95"]):
+            dx = (k - 0.5) * 4
+            o.append(f'<line x1="{x(L_) + dx:.1f}" y1="{y(ci[0]):.1f}" x2="{x(L_) + dx:.1f}" y2="{y(ci[1]):.1f}" stroke="{col[level]}"/>')
+            o.append(f'<circle cx="{x(L_) + dx:.1f}" cy="{y(c):.1f}" r="3" fill="{col[level]}"/>')
+            pts.append(f"{x(L_) + dx:.1f},{y(c):.1f}")
+        o.append(f'<polyline points="{" ".join(pts)}" fill="none" stroke="{col[level]}"/>')
+        o.append(f'<text x="{x(0.04)}" y="{y(0.95) + 16 * k:.1f}" fill="{col[level]}">{level}: n {p["n"]:,}, {p["states"]} states, {p["folds"]} state x start-year folds</text>')
+    o.append(f'<text x="{x(0.5)}" y="{H - 8}" text-anchor="middle">stated coverage of the central range</text>')
+    o.append(f'<text x="14" y="{y(0.5)}" text-anchor="middle" transform="rotate(-90 14 {y(0.5)})">observed coverage</text>')
+    o.append(f'<text x="{x(0.5)}" y="16" text-anchor="middle">Bars: 95% state-cluster bootstrap ({REPS} replicates). Dashed: perfect calibration.</text>')
+    o.append("</svg>")
+    return "\n".join(o) + "\n"
+
+
+def pit_svg(plot: dict) -> str:
+    W, PH, PW, L = 520, 170, 420, 60
+    levels = sorted(plot)
+    H = 40 + len(levels) * (PH + 50)
+    o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="sans-serif" font-size="11">',
+         '<title>PIT histogram (baseline back-test, held-out origins)</title>',
+         f'<rect x="0" y="0" width="{W}" height="{H}" fill="#ffffff"/>',
+         f'<text x="{W / 2}" y="16" text-anchor="middle">PIT, 10 bins. Grey band: uniform 95% binomial band (ignores clustering, so too narrow). Bars: 95% state-cluster bootstrap.</text>']
+    for k, level in enumerate(levels):
+        p = plot[level]
+        n = p["n"]
+        share = [h / n for h in p["pit_hist"]]
+        top = max(0.25, max(c[1] for c in p["pit_ci95"]) * 1.1)
+        T = 40 + k * (PH + 50)
+        y = lambda v: T + (1 - v / top) * PH
+        half = 1.96 * math.sqrt(0.1 * 0.9 / n)
+        o.append(f'<rect x="{L}" y="{y(0.1 + half):.1f}" width="{PW}" height="{y(0.1 - half) - y(0.1 + half):.1f}" fill="#ddd"/>')
+        o.append(f'<line x1="{L}" y1="{y(0.1):.1f}" x2="{L + PW}" y2="{y(0.1):.1f}" stroke="#555" stroke-dasharray="4 3"/>')
+        bw = PW / 10
+        for b in range(10):
+            o.append(f'<rect x="{L + b * bw + 3:.1f}" y="{y(share[b]):.1f}" width="{bw - 6:.1f}" height="{y(0) - y(share[b]):.1f}" fill="#1f6f8b" fill-opacity="0.7"/>')
+            lo, hi = p["pit_ci95"][b]
+            o.append(f'<line x1="{L + (b + 0.5) * bw:.1f}" y1="{y(lo):.1f}" x2="{L + (b + 0.5) * bw:.1f}" y2="{y(hi):.1f}" stroke="#222"/>')
+            o.append(f'<text x="{L + b * bw:.1f}" y="{y(0) + 13}" text-anchor="middle">{b / 10:.1f}</text>')
+        o.append(f'<text x="{L + PW}" y="{y(0) + 13}" text-anchor="middle">1.0</text>')
+        o.append(f'<line x1="{L}" y1="{y(0)}" x2="{L + PW}" y2="{y(0)}" stroke="#999"/>')
+        for t in (0, 0.1, 0.2):
+            o.append(f'<text x="{L - 6}" y="{y(t) + 4:.1f}" text-anchor="end">{t:.1f}</text>')
+        o.append(f'<text x="{L + 6}" y="{T + 10}">{level} five-year totals: n {n:,}, {p["folds"]} folds (share of observations per bin)</text>')
+    o.append("</svg>")
+    return "\n".join(o) + "\n"
+
+
+# --------------------------------------------------------------------------- report
+
+
+def fmt(v):
+    if v is None:
+        return "-"
+    if isinstance(v, list):
+        return "-" if v[0] is None else f"{v[0]:.3f} to {v[1]:.3f}"
+    if isinstance(v, dict):
+        return " / ".join(f"{k}: {fmt(x)}" for k, x in v.items())
+    if isinstance(v, float):
+        return f"{v:.3f}" if abs(v) < 1000 else f"{v:,.0f}"
+    if isinstance(v, int):
+        return f"{v:,}"
+    return str(v)
+
+
+def markdown(doc: dict) -> str:
+    c = doc["criteria"]
+    o = ["# Humming report", "",
+         "Generated by `make humming` (pipeline/humming.py, D-143) from committed validation outputs; do not edit by hand. "
+         "Criteria: docs/TUNING-PROGRAM.md, \"Humming\" criteria (Paul, 2026-10-17). Machine-readable: validation/humming.json.", "",
+         "| # | Criterion | Status | Key numbers |", "|---|---|---|---|"]
+    for x in c:
+        o.append(f"| {x['id']} | {x['name']} | **{x['status']}** | {x['summary']} |")
+    s = doc["summary"]
+    o += ["", f"Summary: {s[MET]} met, {s[NOT_MET]} not met, {s[NYM]} not yet measurable.", ""]
+    c1 = c[0]
+    o += ["## 1. Calibration", "", c1["target"] + ".", "", "Definitions:", ""]
+    o += [f"- **{k.replace('_', ' ')}**: {v}." for k, v in c1["definitions"].items()]
+    o += ["", "![Calibration plot](humming/calibration.svg)", "", "![PIT histogram](humming/pit.svg)", "",
+          "| Level | Horizon | Breakdown | 80% | 95% CI | 50% | 95% CI | Median width (units) | Median width (relative) | n obs | n cases | Status 80 / 50 |",
+          "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for r in c1["rows"]:
+        tag = " (gating)" if r["gating"] else ""
+        o.append(f"| {r['level']} | {r['horizon']} | {r['breakdown']}{tag} | {fmt(r['coverage_80'])} | {fmt(r['ci95_80'])} | {fmt(r['coverage_50'])} | "
+                 f"{fmt(r['ci95_50'])} | {fmt(r['median_width_abs'])} | {fmt(r['median_width_rel'])} | {fmt(r['n_obs'])} | "
+                 f"{fmt(r['n_independent_cases'])} | {r['status_80']} / {r['status_50']} |")
+    o += ["", "Notes on rows:", ""]
+    o += [f"- {r['level']}, {r['breakdown']}: {r['note']}" for r in c1["rows"] if r["note"]]
+    o += ["", "Not yet measurable: " + "; ".join(c1["not_yet_measurable"]) + ".", ""]
+    for x in c[1:]:
+        o += [f"## {x['id']}. {x['name']}", "", f"Target: {x['target']}. Status: **{x['status']}**.", ""]
+        for p in x.get("parts", []):
+            extra = {k: v for k, v in p.items() if k not in ("part", "status", "cases", "panels", "widths") and v is not None}
+            o.append(f"- {p['part']}: **{p['status']}**. " + "; ".join(f"{k.replace('_', ' ')} {fmt(v)}" for k, v in extra.items()))
+        if x["id"] == 5:
+            o += ["", "| Case | Model direction | Actual vs no-reform reference | D-084 effect gate |", "|---|---|---|---|"]
+            o += [f"| {r['case']} | {r['model_direction']} | {r['descriptive_direction']} ({fmt(r['actual'])} vs {fmt(r['no_reform_reference'])}, {r['reference']}) | {r['effect_gate_D084']} |" for r in x["retrocasts"]]
+            o += ["", "| Literature benchmark | Direction | Published interval | Inside |", "|---|---|---|---|"]
+            o += [f"| {t['test']} | {t['direction']} | {fmt(t['published_interval'])} | {t['inside'] if t['inside'] is not None else '-'} |" for t in x["literature"]]
+        if x["id"] == 6:
+            o += [f"- {k['case']}: prereg {k['prereg_exists']}, score {k['score_exists']} ({k['status_text']})" for k in x["cases"]]
+            o.append(f"- Reason: {x['reason']}.")
+        if x["id"] == 7:
+            o += ["", "| Case | Placebo rank p (synthetic / DiD, each variant) | Passes D-084 (c) | Fake-date placebo exceeds treated |", "|---|---|---|---|"]
+            for p in x["parts"][0]["cases"]:
+                if "placebo_rank_p" in p:
+                    ps = "; ".join(f"{v['synthetic_p']} / {v['did_p']}" for v in p["placebo_rank_p"].values())
+                    o.append(f"| {p['case']} | {ps} | {p['passes_D084_c']} | {p['fake_date']['exceeds_treated'] if p['fake_date'] else '-'} |")
+                else:
+                    o.append(f"| {p['case']} | not run ({p['reason']}) | - | - |")
+        if x["id"] == 8:
+            o += ["", "| Lever | File | Grade | Bias direction | Out-of-sample check | Status |", "|---|---|---|---|---|---|"]
+            o += [f"| {r['lever']} | {r['file']} | {r['evidence_grade']} | {r['bias_direction']} | {r['out_of_sample']}: {r['out_of_sample_source']} | {r['status']} |" for r in x["levers"]]
+        o.append("")
+    o += ["## Inputs", "", "| File | SHA-256 |", "|---|---|"] + [f"| {k} | `{v[:16]}...` |" for k, v in doc["inputs"].items()] + [""]
+    return "\n".join(o)
+
+
+def build() -> dict:
+    hr = _load(INPUTS[0])
+    bb = _load("validation/baseline_benchmarks.json")
+    if hr["main_output_sha256"] != _sha("validation/baseline_benchmarks.json"):
+        raise SystemExit("validation/baseline_humming_rows.json was not written with the committed validation/baseline_benchmarks.json: "
+                         "re-run the benchmark-table command with --humming-rows (cli/baseline-backtest.ts header)")
+    lots = _load("validation/eligible_lots_validation.json")
+    card = _load("validation/calibration_card.json")
+    fresh = _load("validation/retrocasts/fresh_cases.json")
+    crits = [
+        criterion_1(hr, lots, _load("validation/release_validation_states.json"), _load("validation/e056_city_range_bins.json"), card, fresh,
+                    _load("validation/locked_test_set.json")),
+        criterion_2(bb, hr, card), criterion_3(bb, hr), criterion_4(bb, lots, _load("validation/sigma_calibration.json")),
+        criterion_5(card), criterion_6(fresh), criterion_7(_load("validation/sensitivity_sobol.json"), _load("validation/stress_tests.json")),
+        criterion_8(),
+    ]
+    files = INPUTS + sorted(f"levers/{f}.yaml" for fs in P1_LEVERS.values() for f in fs)
+    return {"description": "Humming criteria report (docs/TUNING-PROGRAM.md; D-143): each criterion met, not met (with the number and gap) or not yet measurable (with the reason).",
+            "decision": "D-143", "statuses": [MET, NOT_MET, NYM], "criteria": crits,
+            "summary": {k: sum(c["status"] == k for c in crits) for k in (MET, NOT_MET, NYM)},
+            "inputs": {f: _sha(f) for f in files}}
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out-dir", help="write humming.json, HUMMING.md and humming/*.svg here instead of validation/ and docs/")
+    a = ap.parse_args()
+    doc = build()
+    plot = doc["criteria"][0].pop("plot")
+    jdir = Path(a.out_dir) if a.out_dir else V
+    ddir = Path(a.out_dir) if a.out_dir else ROOT / "docs"
+    (ddir / "humming").mkdir(parents=True, exist_ok=True)
+    jdir.mkdir(parents=True, exist_ok=True)
+    doc["criteria"][0]["plot_files"] = ["docs/humming/calibration.svg", "docs/humming/pit.svg"]
+    doc["criteria"][0]["plot_data"] = plot
+    (jdir / "humming.json").write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
+    (ddir / "HUMMING.md").write_text(markdown(doc))
+    (ddir / "humming/calibration.svg").write_text(calibration_svg(plot))
+    (ddir / "humming/pit.svg").write_text(pit_svg(plot))
+    for c in doc["criteria"]:
+        print(f"{c['id']}. {c['name']}: {c['status']} - {c['summary']}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
