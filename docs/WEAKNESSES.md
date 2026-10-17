@@ -26,6 +26,7 @@ Each item: what is wrong today, the likely objection, severity, the fix, and whe
 **Likely objection:** "Half these towns never implemented the law. Your forecast treats them as if they did."
 **Fix:** a local implementation tracker: for each relevant reform, record whether and when each municipality adopted it and the local fees, rules and permit timelines that apply (from sources whose terms allow use). Feed it into uptake town by town. Start with Pennsylvania.
 **Fixed when:** Pennsylvania municipalities carry an implementation status used by the model; the retrocast cities' local adoption dates are verified.
+**Status (2026-10-17, D-109, E-077):** first version in place — 73 Pennsylvania municipalities (23.7% of single-family detached homes) carry an ADU status used by the model (known for 37, 14.2% of homes; the rest keeps the county default with a wider range — that range, a judgment, gives most of the 13% reduction in the PA ADU result); retrocast adoption dates verified (validation/local_implementation/retrocast_adoption_dates.json). Open: 36 tracked towns unknown (codes only on commercial hosts), duplex status not yet used.
 
 ## W5. Our builder and lender assumptions are mostly judgment — HIGH
 **Today:** required returns, risk premiums, construction timelines and several cost splits rest on one expert's input and secondary sources.

@@ -302,6 +302,44 @@ parameters:
     evidence: derived
     last_reviewed: 2026-10-15
 
+  - id: local_adu_partial_credit
+    label: "Local ADU rules (W4): share of the benchmark's ADUs a 'partial' town already allows"
+    value: 0.35
+    distribution: { type: uniform, min: 0.1, max: 0.6 }
+    units: share of the benchmark's ADU output on that town's lots
+    source: Modeling judgment on the local implementation tracker (assumptions/local_implementation/42.json, D-109)
+    citation: —
+    rationale: >-
+      A 'partial' town allows ADUs, but only after a zoning hearing (special
+      exception or conditional use), only for relatives or carers, only
+      attached or internal, or only in some districts. Each of these lets some
+      of the benchmark's ADUs be built already, and blocks or delays the rest:
+      a hearing adds months and an uncertain outcome; a family-only rule rules
+      out the rental ADU the benchmark prices. No study measures these shares,
+      so the range is wide; the low end stands for family-only rules, the
+      high end for by-right units held back only by a hearing. The town's own
+      owner-occupancy and parking rules apply on top.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: local_adu_unknown_in_force
+    label: "Local ADU rules (W4): share of the benchmark's ADUs already allowed where a town's rules are unknown"
+    value: 0
+    distribution: { type: triangular, min: 0, mode: 0, max: 0.3 }
+    units: share of the benchmark's ADU output on those lots
+    source: Local implementation tracker (assumptions/local_implementation/42.json, D-109)
+    citation: —
+    rationale: >-
+      Most Pennsylvania lots are in towns whose rules were not read (the
+      tracker covers the towns with the most single-family homes). Before W4
+      every town was treated as allowing nothing, and that stays the most
+      likely value; the range now reaches the share the tracked towns' rules
+      already allow on their lots (about 0.3 at central values), because
+      untracked towns may allow ADUs too. Tracked towns tend to be larger and
+      more suburban, so the top of the range is generous for rural townships.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
   - id: soft_cost_share
     label: Soft costs (design, permits, insurance, overhead) as a share of construction cost
     value: 0.215

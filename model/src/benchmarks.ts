@@ -120,6 +120,65 @@ export interface AduCurrentLaw {
   parkingSpaceCost: Float64Array;
 }
 
+/**
+ * One municipality's ADU rules today, from the local implementation tracker (W4, D-109). Pennsylvania has no state
+ * ADU law, so the tracker records each town's own zoning; the benchmark then adds only what that town's rules do not
+ * already allow (the D-052 logic, town by town).
+ */
+export interface LocalAduTown {
+  /** The municipality's share of its county's single-family detached homes (ACS B25024_002, same release). */
+  weight: number;
+  /** adopted = a rentable ADU by right in the main single-family districts; partial = allowed with a hearing, only
+   *  attached/internal, only family occupancy or only in some districts; not_adopted = the ordinance allows none. */
+  status: "adopted" | "partial" | "not_adopted";
+  /** The town requires the owner to live on site. */
+  ownerRequired: boolean;
+  /** Off-street spaces the town requires for the ADU (0 = none). */
+  parkingSpaces: number;
+  /** Renter-occupied share of the town's occupied single-family detached homes (ACS B25032). */
+  renterShareDetached: number;
+}
+
+/**
+ * Local ADU rules already in force, town by town (W4, D-109). Per county: the tracked towns with a known status;
+ * every other lot in the county (untracked towns, and tracked towns whose status is unknown) takes `unknownInForce`.
+ * Per-draw values.
+ */
+export interface LocalAduLaw {
+  label: string;
+  /** County GEOID → its tracked towns with a known status (weights sum to at most 1). */
+  towns: ReadonlyMap<string, readonly LocalAduTown[]>;
+  /** Share of the benchmark's output a 'partial' town's rules already produce (before its own modifiers). */
+  partialCredit: Float64Array;
+  /** Share of the benchmark's output already produced on lots whose town's rules are unknown. */
+  unknownInForce: Float64Array;
+  /** Share of renter-occupied lots, in towns with an owner-occupancy rule, where the rule stops an ADU. */
+  ownerRuleBlocks: Float64Array;
+  /** Cost of one surface parking space for an ADU, USD. */
+  parkingSpaceCost: Float64Array;
+}
+
+/**
+ * Share of a county's benchmark ADU output that its towns' current rules already produce, for draw d (D-109):
+ * Σ_towns weight × credit × parking factor × owner factor + (1 − Σ weight) × unknownInForce, where credit is 1
+ * (adopted), partialCredit (partial) or 0 (not adopted); the parking factor is P_pencil with the required spaces ÷
+ * P_pencil without (`parkingFactor`, from the county's pro forma); the owner factor is 1 − the town's renter share ×
+ * ownerRuleBlocks. The same terms as a state law (D-052), applied to each town with its own rules.
+ */
+export function localLawShare(towns: readonly LocalAduTown[] | undefined, law: LocalAduLaw, d: number, parkingFactor: (spaces: number) => number): number {
+  let covered = 0, s = 0;
+  for (const t of towns ?? []) {
+    if (!(t.weight >= 0)) throw new Error("local ADU law: a town weight must be non-negative");
+    covered += t.weight;
+    if (t.status === "not_adopted") continue;
+    const credit = t.status === "adopted" ? 1 : law.partialCredit[d]!;
+    const owner = t.ownerRequired ? 1 - t.renterShareDetached * law.ownerRuleBlocks[d]! : 1;
+    s += t.weight * credit * (t.parkingSpaces > 0 ? parkingFactor(t.parkingSpaces) : 1) * owner;
+  }
+  if (covered > 1 + 1e-9) throw new Error(`local ADU law: town weights in one county sum to ${covered.toFixed(4)} (> 1)`);
+  return s + Math.max(0, 1 - covered) * law.unknownInForce[d]!;
+}
+
 export interface ReferenceContext {
   name: string;
   medianGrossRent: number;
@@ -216,6 +275,8 @@ export function runAduBenchmark(args: {
   params: Draws;
   minSqft: number;
   currentLaw?: AduCurrentLaw;
+  /** Local ADU rules town by town (W4, D-109), for a state with no state ADU law; not combined with `currentLaw`. */
+  localLaw?: LocalAduLaw;
   /**
    * California county ADU permits (tuning counties and years only, D-051/D-057). Annual uptake among
    * lots where an ADU pencils is fitted per county type, draw by draw with that draw's σ and costs:
@@ -251,7 +312,8 @@ export function runAduBenchmark(args: {
    *  the gross is also summed per year and draw with these weights. Omitted = not computed (production). */
   countyWeights?: ReadonlyMap<string, number>;
 }): ScenarioResult & { currentLawAlone?: Range; uptakeLevels: Record<string, Range>; grossStateYearDraws: Float64Array[]; grossBeforeAbsorptionStateYearDraws: Float64Array[]; grossWeightedYearDraws?: Float64Array[] } {
-  const { counties, reference, treasury10y, years, draws: D, params, currentLaw: law } = args;
+  const { counties, reference, treasury10y, years, draws: D, params, currentLaw: law, localLaw: local } = args;
+  if (law && local) throw new Error("runAduBenchmark: a state ADU law and local ADU rules are not combined");
   const proto = aduPrototype(args.minSqft);
   const rampY = get(params, "adu_ramp_years");
   const subst = get(params, "adu_substitution_share");
@@ -356,6 +418,10 @@ export function runAduBenchmark(args: {
         const parking = p0 > 0 ? 1 - law.parkingShare[d]! * (1 - pPark / p0) : 1;
         const owner = 1 - law.ownerOccupancyShare[d]! * (c.renterShareDetached ?? 0) * law.ownerRuleBlocks[d]!;
         lawShare = parking * owner;
+      } else if (local) {
+        const p0 = pencil(d, c.medianGrossRent, scalerOf(c, d), 0, insOf(c, d));
+        const parkingFactor = (spaces: number) => (p0 > 0 ? pencil(d, c.medianGrossRent, scalerOf(c, d), local.parkingSpaceCost[d]! * spaces, insOf(c, d)) / p0 : 1);
+        lawShare = localLawShare(local.towns.get(c.geoid), local, d, parkingFactor);
       }
       // Uptake among penciling lots: California's level for this county type (D-057), scaled by home value relative
       // to the same county type (E-018), within its own state outside California (E-017).
@@ -396,9 +462,10 @@ export function runAduBenchmark(args: {
     if (missing.length) throw new Error(`county weights for counties not in the run: ${missing.join(", ")}`);
   }
   const weighted = grossWeighted ? { grossWeightedYearDraws: grossWeighted } : {};
-  if (!law) return { ...summarize(v?.name ?? "adu_benchmark", years, counties, countyYear, D, notes), uptakeLevels, grossStateYearDraws: grossStateYear, grossBeforeAbsorptionStateYearDraws: grossNoAbsStateYear, ...weighted };
+  const lawLabel = law?.label ?? local?.label;
+  if (!lawLabel) return { ...summarize(v?.name ?? "adu_benchmark", years, counties, countyYear, D, notes), uptakeLevels, grossStateYearDraws: grossStateYear, grossBeforeAbsorptionStateYearDraws: grossNoAbsStateYear, ...weighted };
   const alone = range(lawAlone);
-  notes.push(`${law.label}: increment over current law only; current law alone ≈ ${Math.round(alone.p50).toLocaleString("en-US")} ADUs over five years (not added to the baseline)`);
+  notes.push(`${lawLabel}: increment over current law only; current law alone ≈ ${Math.round(alone.p50).toLocaleString("en-US")} ADUs over five years (not added to the baseline)`);
   return { ...summarize(v?.name ?? "adu_benchmark", years, counties, countyYear, D, notes), currentLawAlone: alone, uptakeLevels, grossStateYearDraws: grossStateYear, grossBeforeAbsorptionStateYearDraws: grossNoAbsStateYear, ...weighted };
 }
 
