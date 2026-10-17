@@ -5,8 +5,8 @@
  *         and counties. For each county-origin in both, the paired difference candidate − production of the absolute
  *         log error of the five-year median, the 80% interval score on log(units + 1) (Gneiting & Raftery 2007) and
  *         the inside-the-80%-range indicator; mean with an SE clustered by state over all origins (as E-058) and a
- *         state-block bootstrap 95% CI. Rows store medians and ranges rounded to whole units, so these differences
- *         can differ from the files' own summaries in the fourth decimal.
+ *         state-block bootstrap 95% CI. Run both back-tests with --row-decimals 3: rows rounded to whole units move
+ *         small counties' coverage and interval score (by about 0.02 in coverage pooled).
  * Why:    E-062's rule asks whether the re-centred baseline worsens the interval score or coverage beyond one SE.
  * Usage:  node cli/compare-backtests.ts --production <file> --candidate <file> [--out <file>]
  */

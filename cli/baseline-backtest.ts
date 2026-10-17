@@ -40,8 +40,7 @@
  *                              --calibrate-origins 2014,2016 --rows no --out validation/baseline_backtest_calibrated.json
  *         E-063 production range widths (validation/baseline_range_errors.json; the E-036 command, sealed rows dropped):
  *                            --origins 2014,2016,2018,2019 --out outputs/e063_backtest.json --write-range-errors validation/baseline_range_errors.json
- *         E-062 (re-centred median, rejected unless it passes; --centre median): the calibration input and benchmark
- *                            table above with --centre median and their own files (validation/experiments/e062_*.json).
+ *         E-062 (re-centred median; REJECTED, production stays --centre mean): commands in validation/experiments/e062_result.json.
  *         Changed in E-058: --independence defaults to range_independence in assumptions/baseline.yaml (was 0; it only
  *         matters with --calibrate-from), and --calibrate-from must be a file under validation/.
  */
@@ -93,6 +92,9 @@ const { values } = parseArgs({ options: {
   centre: { type: "string", default: "mean" },
   // Per-county rows in the output: auto = only when --out is not the default (as before), yes, no.
   rows: { type: "string", default: "auto" },
+  // Decimals kept in per-county rows' estimates (default 0, whole units, as in the calibration inputs). E-062's paired
+  // comparison (cli/compare-backtests.ts) uses 3: rounding small counties' p10/p90 to whole units moves coverage.
+  "row-decimals": { type: "string", default: "0" },
   bootstrap: { type: "string", default: "2000" },
 } });
 const DRAWS = Number(values.draws);
@@ -353,7 +355,8 @@ async function main(): Promise<void> {
     },
   };
   const withRows = values.rows === "yes" || (values.rows === "auto" && values.out !== "validation/baseline_backtest.json");
-  const extra: { rows?: OutRow[] } = withRows ? { rows: rows.map((r): OutRow => ({ o: r.origin, g: r.geoid, s: r.state, t: r.type, a: r.actual, m: Math.round(r.pt.model), p10: Math.round(r.lo.model!), p90: Math.round(r.hi.model!), avg5: Math.round(r.pt.avg5), last3: Math.round(r.pt.last3), last1: Math.round(r.pt.last1), drift: Math.round(r.pt.drift), trend10: Math.round(r.pt.trend10) })) } : {};
+  const RD = 10 ** Number(values["row-decimals"]), rd = (x: number) => Math.round(x * RD) / RD;
+  const extra: { rows?: OutRow[] } = withRows ? { rows: rows.map((r): OutRow => ({ o: r.origin, g: r.geoid, s: r.state, t: r.type, a: r.actual, m: rd(r.pt.model), p10: rd(r.lo.model!), p90: rd(r.hi.model!), avg5: rd(r.pt.avg5), last3: rd(r.pt.last3), last1: rd(r.pt.last1), drift: rd(r.pt.drift), trend10: rd(r.pt.trend10) })) } : {};
   if (values["write-range-errors"]) {
     const byType = Object.fromEntries([...Map.groupBy(rows, (r) => r.type)].map(([t, rs]) => {
       const e = rs.map((r) => logError(r.actual, r.pt.model)).sort((a, b) => a - b);

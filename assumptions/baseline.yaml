@@ -64,8 +64,10 @@ parameters:
     citation: >-
       Gardner & McKenzie (1985), "Forecasting Trends in Time Series", Management Science 31(10). Back-test, all
       states, five-year county totals: on origins 2014 and 2016 (tuning) φ = 0 cut the mean absolute log error
-      from 0.595 to 0.572 (0.024 ± 0.002, state-clustered) and was the simplest setting within one SE of the best;
-      on origins 2018 and 2019 (validation) 0.551 → 0.525 (0.029 ± 0.003), level with the last-5-year average (0.525).
+      from 0.595 to 0.572 (0.024 ± 0.003, SE clustered by state, E-058; first reported ± 0.002 with origin × state clusters)
+      and was the simplest setting within one SE of the best;
+      on origins 2018 and 2019 (validation) 0.551 → 0.525 (0.029 ± 0.003; E-058, SE clustered by state on today's data:
+      0.026 ± 0.003), level with the last-5-year average (0.525).
     rationale: >-
       Year h of the forecast adds the county's historical trend times φ^h, so
       the trend fades over the horizon unless φ is near 1. Extrapolating past

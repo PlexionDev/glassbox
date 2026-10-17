@@ -1763,7 +1763,45 @@
    "expected": "By construction, with start level 3 years and phi = 0 the re-centred median IS the last-3-year average x 5 (up to draw noise), so its mean absolute log error equals the benchmark's (0.534): it beats the last-5-year average (about +0.018, several SE), last year x 5 and drift, but its difference from the last-3-year average is about 0, so it cannot beat that benchmark by more than one SE. Expected verdict: REJECT. Pooled median signed bias falls by about 0.04 (+0.23 to about +0.19), similarly in every type and horizon year; 80% interval score and coverage about unchanged (widths re-fitted to the new centre).",
    "rule": "Paul's rule, verbatim: 'accepted only if it beats the simple benchmarks out of sample on start years the fit didn't use.' Operationalised before running: pooled over the eight E-058 origins (2010, 2011, 2012, 2013, 2014, 2016, 2018, 2019), with range widths leave-one-origin-out (the centre itself has no fitted parameter, so no origin sets anything in the change): ACCEPT only if (1) for EACH of the last-5-year average x 5, the last-3-year average x 5, last year x 5 and drift, benchmark minus re-centred model mean absolute log error > 1 x its state-clustered SE (paired by county and origin, clusters = states over all origins); and (2) the re-centred model's mean 80% interval score is not worse than production's by more than one state-clustered SE (paired), and its pooled leave-one-origin-out county coverage is not lower than production's by more than one state-clustered SE (paired difference of inside-range indicators). Otherwise REJECT: production unchanged, result disclosed. Reported either way: the benchmark table before and after (MAE, interval score, coverage, verdicts) and the median signed bias before and after by county type and horizon year. The 10-year trend is reported but not part of the rule (Paul named four benchmarks). If ACCEPTED: add the setting to assumptions/baseline.yaml, regenerate the production range widths with it, golden tests in both modes with every change explained.",
    "registered": "2026-10-16",
-   "decision": "pending"
+   "decision": "reject",
+   "before": {
+    "model_mae": 0.551,
+    "vs_avg5_mae": "+0.0006 ± 0.0045 ties",
+    "vs_last3_mae": "−0.0169 ± 0.0039 loses",
+    "vs_last1_mae": "+0.037 ± 0.011 beats",
+    "vs_drift_mae": "+0.471 ± 0.035 beats",
+    "vs_trend10_mae": "+1.141 ± 0.103 beats",
+    "interval_score_80": 2.933,
+    "coverage_loo_county": 0.721,
+    "coverage_statewide": 0.709,
+    "statewide_median_abs_error": 0.173,
+    "bias_pooled": 0.231,
+    "bias_by_horizon_year": "+0.06, +0.16, +0.22, +0.25, +0.29",
+    "bias_by_type_horizon_year": "rural +0.04/+0.12/+0.18/+0.21/+0.25; suburban +0.14/+0.26/+0.32/+0.36/+0.40; urban +0.18/+0.30/+0.41/+0.41/+0.48",
+    "bias_by_type_five_year": "rural 0.207, suburban 0.299, urban 0.384"
+   },
+   "after": {
+    "model_mae": 0.535,
+    "vs_avg5_mae": "+0.0172 ± 0.0058 beats (> 1 SE)",
+    "vs_last3_mae": "−0.0003 ± 0.0002 (not > 1 SE: FAILS)",
+    "vs_last1_mae": "+0.054 ± 0.008 beats (> 1 SE)",
+    "vs_drift_mae": "+0.488 ± 0.036 beats (> 1 SE)",
+    "vs_trend10_mae": "+1.158 ± 0.106 (reported only)",
+    "interval_score_80": 2.981,
+    "paired_interval_score_vs_production": "+0.049 ± 0.032 worse (> 1 SE: FAILS)",
+    "paired_coverage_vs_production": "+0.019 ± 0.003 (0.721 → 0.740; passes)",
+    "paired_mae_vs_production": "−0.0166 ± 0.0040",
+    "vs_last3_interval_score": "−0.007 ± 0.001 loses",
+    "coverage_statewide": 0.749,
+    "statewide_median_abs_error": 0.157,
+    "bias_pooled": 0.183,
+    "bias_by_horizon_year": "+0.01, +0.11, +0.17, +0.20, +0.24",
+    "bias_by_type_horizon_year": "rural 0.00/+0.07/+0.13/+0.15/+0.20; suburban +0.10/+0.23/+0.29/+0.32/+0.36; urban +0.13/+0.23/+0.36/+0.37/+0.43",
+    "bias_by_type_five_year": "rural 0.153, suburban 0.256, urban 0.315",
+    "bias_by_origin": "2010 −0.04; 2011–2019 +0.18 to +0.24"
+   },
+   "closed": "2026-10-16",
+   "note": "Rule failed on two counts, as expected before the run. (1) Against the last-3-year average × 5 the re-centred median is that benchmark (start level 3 years, φ = 0), so the MAE difference is −0.0003 ± 0.0002: it cannot beat it by more than one SE (it now beats the 5-year average, last year × 5 and drift by more than one SE). (2) Its 80% interval score is worse than production's by 0.049 ± 0.032 (paired, SE by state; > 1 SE), although coverage rises 0.721 → 0.740. Bias falls by about 0.05 everywhere (pooled +0.23 → +0.18; year 5 +0.29 → +0.24; urban +0.38 → +0.32) but stays far outside ±0.10: re-centring on the recent level does not fix the under-forecast in an expansion. Production unchanged (centre = mean); the option stays in code, off, for reproduction. Disclosed in D-087 and on D-068. Results: validation/experiments/e062_result.json; calibration input validation/experiments/e062_backtest_median.json. Paired figures use rows kept to 3 decimals (--row-decimals 3); production regenerated this way reproduces validation/baseline_benchmarks.json exactly."
   },
   {
    "id": "E-063",
@@ -1777,7 +1815,34 @@
    "expected": "Pools rural/suburban/urban about 9,370/2,170/318 (from 9,429/2,181/318); medians removed move by < 0.01; golden: county medians unchanged (width only), statewide p10/p50/p90 move < 1% in the live states (Michigan and North Carolina are not golden states; widths are national, so every state moves slightly); fixtures mode unchanged or moved by the same width change only. Evidence files: headline estimates move within one SE; no adopted parameter's evidence flips; baseline_benchmarks.json numbers identical.",
    "rule": "Report-and-adopt (Paul, 2026-10-16): adopt the regenerated files whatever the size of the change, provided (a) the difference is the sealing alone: the same command with --include-sealed (written to outputs/, never validation/) reproduces the committed range-error file exactly; (b) golden changes are confined to range widths: every county p50 unchanged in both modes; (c) no assumptions/*.yaml value changes (only files are regenerated); if a regenerated evidence file would move an adopted parameter's estimate by more than one SE or flip its sign, stop and report instead of changing the parameter. If (a) or (b) fails, stop and report what else changed. Every golden change is listed in the close.",
    "registered": "2026-10-16",
-   "decision": "pending"
+   "decision": "pending",
+   "before": {
+    "pools_rural_suburban_urban": [
+     9429,
+     2181,
+     318
+    ],
+    "median_removed": "0.2595 / 0.2457 / 0.1781",
+    "p10_p90_rural": "−0.840 / +0.822",
+    "p10_p90_suburban": "−0.404 / +0.485"
+   },
+   "after": {
+    "pools_rural_suburban_urban": [
+     9384,
+     2169,
+     318
+    ],
+    "county_years_dropped_at_load": 114,
+    "median_removed": "0.2595 / 0.2458 / 0.1781",
+    "p10_p90_rural": "−0.838 / +0.823",
+    "p10_p90_suburban": "−0.404 / +0.486",
+    "check_a_include_sealed_reproduces_committed": "yes, exactly",
+    "golden_statewide_p50": "live: CA +0.02%, FL +0.06%, NH +0.04%, OH +0.01%, PA +0.05% (136,056 → 136,120), TX +0.04%, WA +0.03%; p10 −0.02% to +0.04%; p90 +0.03% to +0.07%; fixtures: PA, NH as live, RI +0.04%",
+    "check_b_county_p50": "NOT met as worded: 152 of 548 live counties and 22 of 82 fixture counties moved by 1 unit (max 118 → 119, 0.85%; fixtures ≤ 0.08%), because the calibrated median is the simulated median × exp(Q(u)) at the median draw's rank, and Q near the centre shifts when rows leave the pool; the simulated (pre-calibration) medians are unchanged by construction",
+    "evidence_files_sealing_only": "demand E-033: labour-force slope 7.139 → 7.133, hide-one-state MAE −0.0001; channels E-044: coefficients unchanged at 4 decimals, train rows 28,141 → 28,139, 2020–24 test rows 10,060 → 10,031, MAEs ±0.0002; cost-labour E-031: slope −0.0445 → −0.0446, MAE −0.0002; cost calibration/σ check: 10 candidate counties out (Kent, Wake, Durham, Spokane, 6 Montana), tuning hide-one MAE +0.001, PA steady-county estimates +2 to +3 a year; no adopted parameter moves",
+    "evidence_files_data_drift": "the committed cost-labour, cost-calibration, σ-check and attribution-row files predate D-070 (Connecticut planning regions): regenerating them also adds 9 CT regions, so their regenerated files are not sealing-only"
+   },
+   "note": "Held for Paul. Condition (a) holds exactly (the difference is the sealing alone) and (c) holds (no assumptions value changes; no estimate moves by a tenth of an SE), but (b) as pre-registered ('every county p50 unchanged') is not met: county medians move by at most one unit through the width mapping (the mechanism is width only, but the wording was stricter), so under the rule nothing was adopted. Candidate files: validation/experiments/e063/ (baseline_range_errors.json and the regenerated evidence files); to adopt, copy them over the committed files and accept golden with --accept E-063 (both modes). The committed production range widths still pool 57 sealed back-test rows; the code now drops them in every fit by default."
   }
  ]
 }
