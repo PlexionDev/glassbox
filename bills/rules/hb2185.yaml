@@ -213,7 +213,7 @@ clauses:
     values: {park_fees_allowed: false, transportation_impact_analysis_allowed: false}
     model:
       kind: not_modeled
-      reason: fees_per_unit_pa_now is an all-in fee level with no park or impact-fee split, so the saving is not counted (understates).
+      reason: the county fee level (E-101 pooled-then-local) is an all-in total with no park or impact-fee split, so the saving is not counted (understates).
 
   - id: general_regulations_kept
     topic: general_regulations_kept

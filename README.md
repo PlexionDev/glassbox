@@ -14,7 +14,7 @@ The code in this repository builds every input table from public sources (`pipel
 
 - **Outcome measure:** housing units authorized by building permits (Census Building Permits Survey), by county, summed to the state, annually for five years (2027–2031).
 - **Baseline:** what is likely to be permitted under current law, with an 80% range (P10–P90).
-- **Scenarios:** the five challenge benchmarks — ADUs, missing middle, transit-oriented density, parking-requirement reduction, development-fee reduction — plus a Pennsylvania fee companion; Pennsylvania bills follow in Phase 4.
+- **Scenarios:** the five challenge benchmarks — ADUs, missing middle, transit-oriented density, parking-requirement reduction, development-fee reduction — plus a fee companion on documented local fees (Pennsylvania and Texas today, E-101); Pennsylvania bills follow in Phase 4.
 
 ## Data availability and provenance statements
 

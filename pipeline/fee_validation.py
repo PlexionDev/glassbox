@@ -7,9 +7,10 @@ What:   The fee companion gives each county a fee level by county type (urban /
         a PARTIAL total (a lower bound) check that the estimate is not below
         what is already known to be charged. Locked municipalities (~20%) are
         scored once with --final.
-Caveat: the fee parameters (assumptions/scenarios.yaml fees_now_pa_*) were set
-        from all 16 rows before the lock existed (D-054); the locked rows are
-        therefore not fully independent of the parameters — stated in D-057.
+Caveat: the D-054 fee parameters (fees_now_pa_*) were set from all 16 rows
+        before the lock existed (D-054, D-057). Since E-101 (D-138) the model's
+        fee levels come from the pooled prior in pipeline/fee_pool.py, which
+        excludes locked rows; its own cross-validation is pipeline/fee_pool.py cv.
 Usage:  uv run python -m pipeline.fee_validation [--final]
 """
 

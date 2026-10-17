@@ -1,6 +1,6 @@
 # Model scorecard
 
-Generated 2026-10-17T13:40:21 by `make scorecard`. State runs: 42 ef9fd7a0ed31, 33 ab99079b3ad3. Targets are aims, not promises (docs/TUNING-PROGRAM.md §2); every metric is listed, measured or not.
+Generated 2026-10-17T19:16:56 by `make scorecard`. State runs: 42 f787ea9fc60a, 33 43355381fd76. Targets are aims, not promises (docs/TUNING-PROGRAM.md §2); every metric is listed, measured or not.
 
 | Area | Metric | Target | Value | Status | Source |
 |---|---|---|---|---|---|
@@ -27,10 +27,10 @@ Generated 2026-10-17T13:40:21 by `make scorecard`. State runs: 42 ef9fd7a0ed31, 
 | Internal consistency | Golden runs reproduce exactly (same seed = same result) | 100% pass | 10/10 | meets | validation/golden/status_<mode>.json |
 | Internal consistency | Invariants and Σ counties = state (draw level) | 100% pass | see `make test` | reported | tests/model (economic invariants, aggregation tests) |
 | Internal consistency | Σ districts = state | 100% pass | — | not yet measured | Phase 4 (district crosswalks) |
-| Speed | Full state build, command line (production draws, sensitivity panel computed) | PA build < 2 min (Paul, D-064 amendment) | 29.7 | meets | outputs/profile/profile_<fips>.json (`make profile`) |
-| Speed | Live state run (1,000 draws, cached sensitivity panel) | ≤ 5 s | 3.9 | meets | outputs/live/profile_<fips>.json (`node cli/run.ts --live`) |
-| Speed | Slider recompute: one scenario after moving one assumption (live draws, caches warm) | ≤ 300 ms (stretch ≤ 100 ms) | 51 | meets | outputs/live/profile_<fips>.json |
+| Speed | Full state build, command line (production draws, sensitivity panel computed) | PA build < 2 min (Paul, D-064 amendment) | 25 | meets | outputs/profile/profile_<fips>.json (`make profile`) |
+| Speed | Live state run (1,000 draws, cached sensitivity panel) | ≤ 5 s | 7.9 | misses | outputs/live/profile_<fips>.json (`node cli/run.ts --live`) |
+| Speed | Slider recompute: one scenario after moving one assumption (live draws, caches warm) | ≤ 300 ms (stretch ≤ 100 ms) | 72 | meets | outputs/live/profile_<fips>.json |
 | Internal consistency | Stress tests: outputs move the right way and stay plausible (PA, NH) | 100% pass | 14/14 | meets | validation/stress_tests.md |
 | All-states health | Every scenario × every state runs with no impossible values (live draws) | 51/51 | 51/51 | meets | validation/all_states_health.json (`make all-states`) |
 
-Summary: 15 meets, 5 misses, 5 reported, 3 not yet measured.
+Summary: 14 meets, 6 misses, 5 reported, 3 not yet measured.

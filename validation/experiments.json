@@ -3257,7 +3257,38 @@
    "rule": "ADOPT only if all hold: (1) CV GATE (pipeline/fee_pool.py cv, leave-one-county-out on the fee tuning rows: the prior refitted without every row of the held-out row's county; estimate = the prior median for its state and class; flat comparison = $10,000): on the Pennsylvania rows, the mean absolute log error on complete totals is lower than the flat value's, AND the mean floor shortfall on partial totals, mean of max(0, log floor - log estimate), is no more than 0.10 above the flat value's; rows outside PA, leave-one-town-out and P10-P90 coverage reported, not gating; (2) make test passes; (3) levers.validate and the Rules Gate pass; (4) goldens accepted under E-101 only after a field diff listing every moved field by scenario (fees, value gap, missing middle, parking); (5) PA and NH production runs complete with plausibility checks unchanged. FAIL: E-101 not adopted; today's fee paths kept with the disclosure.",
    "disclosures": "Registered before the pool was fitted on the real rows, before the CV and before any after run; the code was tested on synthetic rows only. Judgments fixed here: K0 = 2, tau floor 0.25, the density-class similarity rule, coverage weights by single-family detached homes, the uncovered share at the prior median-of-towns basis (a lognormal town draw, so the county remainder is a typical town, not the mean over towns, which would be about exp(s^2/2) higher), one z per class shared by counties. Texas survey: a state agency's public report cited as facts (no licence stated), nominal 2021-22 dollars, a 200-home subdivision model (subdivision review fees included), midpoint of min-max fee sets. E-039 partial rows (validation only before) now enter the prior as lower bounds. Locked units' own recorded totals are applied to their own counties (application, not a fit). The value-gap calibration (cli/calibrate-cost.ts) was fitted with the flat $10,000 and is not refitted. Multi-unit buildings (missing middle, parking) use the single-family per-home fee, as before. Restricted sources (RULES-GATE R12) not used; the Duncan Associates national survey is excluded (terms unread). The ADU transfer factor is pooled on another branch (stageD/adupool); no ADU code is touched here.",
    "registered": "2026-10-17",
-   "decisions": "D-138"
+   "decisions": "D-138",
+   "before": {
+    "basis": "base 8e66dbc (runs f9b3b5ff7242 PA, 8159dfdc742d NH)",
+    "PA_fee_companion": "1,545 (827-3,099); saving per home urban 1,854 / suburban 6,491 / rural 3,803",
+    "PA_missing_middle": "6,758 (3,797-10,988)",
+    "PA_parking": "2,189 (780-5,832)",
+    "PA_labels": "value gap 44, demand 2",
+    "NH_missing_middle": "940 (476-1,638)",
+    "NH_parking": "308 (113-883)",
+    "fee_benchmark": "PA 7,284, NH 1,175",
+    "net_homes": "PA 164,702, NH 26,062",
+    "lot_split_ks_sb418": "PA 2,036, NH 243",
+    "flat_range_cv": "PA MALE 0.737 (flat $10,000)"
+   },
+   "after": {
+    "cv_gate": "PASS: PA leave-one-county-out MALE 0.645 (pooled) < 0.737 (flat $10,000), n = 5 complete rows; floor shortfall 0.059 vs 0.060 (n = 18 partial rows); 3 of 5 inside P10-P90 (Philadelphia and Pittsburgh below P10). Outside PA (Texas, reported): MALE 0.357 vs flat 0.199 (the flat $10,000 happens to sit at Texas's median), 10 of 11 inside P10-P90",
+    "fit": "34 tuning rows (16 complete, 18 partial; urban 6, suburban 26, rural 2 by county class): town spread s 0.52 (log), state effects PA +0.001, TX -0.001, tau at its 0.25 floor; prior medians urban $5,970, suburban $12,440, rural $13,370",
+    "PA_fee_companion": "1,615 (740-3,784); saving per home urban 2,494 / suburban 6,183 / rural 6,569",
+    "PA_missing_middle": "6,621 (3,647-10,776)",
+    "PA_parking": "2,222 (780-5,874)",
+    "PA_labels": "value gap 45, demand 1 (Fulton County)",
+    "NH_missing_middle": "912 (451-1,607)",
+    "NH_parking": "301 (110-864)",
+    "fee_benchmark": "unchanged",
+    "net_homes": "unchanged",
+    "lot_split_ks_sb418": "PA 2,038, NH 244",
+    "goldens": "accepted under E-101 after the field diff (validation/experiments/e101/golden_field_diff_*.json, result.json); TX gains a companion (18,883 p50, golden draws)",
+    "runs": "f787ea9fc60a (PA), 43355381fd76 (NH)"
+   },
+   "decision": "keep",
+   "note": "ADOPTED under the registered rule. One mechanism in every state: no state branch remains for fees. The CV gain is modest and rests on 5 complete PA rows; it comes from Philadelphia and Pittsburgh, whose totals the flat $10,000 overstates most, while the pooled urban prior still overstates them (Texas cities and Hampton's floor pull it up) and suburban Brighton is overstated more than by the flat value. The data cannot separate Pennsylvania from Texas (state effect about 0, tau at its floor). Rural rests on two partial rows and pooling, so PA rural counties move from a $6,000 mode to about $13,000 at the median: the largest single change, flagged. Missing middle and parking move 1-3% in every state, value-gap labels shift in a few counties (6 of 254 in TX), ADU, TOD, the $50,000 fee benchmark, baselines and net homes do not move. The live-run speed miss on the rebuilt scorecard (7.9 s vs 5 s) comes from the long-range block (E-094), added after the scorecard was last built, not from E-101.",
+   "closed": "2026-10-17"
   }
  ]
 }

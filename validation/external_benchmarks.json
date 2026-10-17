@@ -69,7 +69,7 @@
     "p10": 119061,
     "p50": 136542,
     "p90": 167130,
-    "run_id": "ef9fd7a0ed31",
+    "run_id": "f787ea9fc60a",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [
@@ -126,7 +126,7 @@
     "p10": 146800,
     "p50": 164702,
     "p90": 195597,
-    "run_id": "ef9fd7a0ed31",
+    "run_id": "f787ea9fc60a",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [
@@ -159,7 +159,7 @@
     "p10": 2314,
     "p50": 4314,
     "p90": 7515,
-    "run_id": "ef9fd7a0ed31",
+    "run_id": "f787ea9fc60a",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -190,10 +190,10 @@
    "glassbox": {
     "label": "Missing-middle benchmark (2-6 homes on single-family lots)",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 3797,
-    "p50": 6758,
-    "p90": 10988,
-    "run_id": "ef9fd7a0ed31",
+    "p10": 3647,
+    "p50": 6621,
+    "p90": 10776,
+    "run_id": "f787ea9fc60a",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -211,10 +211,10 @@
    "limit_23": null,
    "context": {
     "plan_added_production_five_year": 92500,
-    "share_of_plan_gap": 0.073,
+    "share_of_plan_gap": 0.072,
     "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year (92,500 per five years)."
    },
-   "golden_live_p50_at_build": 6798
+   "golden_live_p50_at_build": 6733
   },
   {
    "id": "PA-parking_benchmark",
@@ -225,9 +225,9 @@
     "label": "Parking benchmark (minimums removed for 2+ home buildings)",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
     "p10": 780,
-    "p50": 2189,
-    "p90": 5832,
-    "run_id": "ef9fd7a0ed31",
+    "p50": 2222,
+    "p90": 5874,
+    "run_id": "f787ea9fc60a",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -248,7 +248,7 @@
     "share_of_plan_gap": 0.024,
     "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year (92,500 per five years)."
    },
-   "golden_live_p50_at_build": 2254
+   "golden_live_p50_at_build": 2261
   },
   {
    "id": "PA-tod_benchmark",
@@ -261,7 +261,7 @@
     "p10": 4504,
     "p50": 12118,
     "p90": 21203,
-    "run_id": "ef9fd7a0ed31",
+    "run_id": "f787ea9fc60a",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -295,7 +295,7 @@
     "p10": 3947,
     "p50": 7284,
     "p90": 14440,
-    "run_id": "ef9fd7a0ed31",
+    "run_id": "f787ea9fc60a",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -324,12 +324,12 @@
    "headline": "fee_companion_documented_fees",
    "bill": null,
    "glassbox": {
-    "label": "Fee companion (50% cut of documented Pennsylvania fees)",
+    "label": "Fee companion (50% cut of documented-or-pooled county fees, E-101)",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 827,
-    "p50": 1545,
-    "p90": 3099,
-    "run_id": "ef9fd7a0ed31",
+    "p10": 740,
+    "p50": 1615,
+    "p90": 3784,
+    "run_id": "f787ea9fc60a",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -350,7 +350,7 @@
     "share_of_plan_gap": 0.017,
     "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year (92,500 per five years)."
    },
-   "golden_live_p50_at_build": 1527
+   "golden_live_p50_at_build": 1664
   },
   {
    "id": "PA-HB2186",
@@ -363,7 +363,7 @@
     "p10": 2314,
     "p50": 4314,
     "p90": 7515,
-    "run_id": "ef9fd7a0ed31",
+    "run_id": "f787ea9fc60a",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [
@@ -410,7 +410,7 @@
     "p10": 2258,
     "p50": 4211,
     "p90": 7330,
-    "run_id": "f81e08167faf",
+    "run_id": "21c6c340f412",
     "command": "make setup && make data && node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003"
    },
    "comparisons": [],
@@ -441,10 +441,10 @@
    "glassbox": {
     "label": "HB 2185 (duplex to quadplex by right, no parking minimums for them)",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 4334,
-    "p50": 7288,
-    "p90": 11572,
-    "run_id": "bea270366e1d",
+    "p10": 4196,
+    "p50": 7146,
+    "p90": 11364,
+    "run_id": "f78477abee3b",
     "command": "make setup && make data && node cli/run.ts --state 42 --set middle_max_units=4 --middle-parking market"
    },
    "comparisons": [],
@@ -462,10 +462,10 @@
    "limit_23": null,
    "context": {
     "plan_added_production_five_year": 92500,
-    "share_of_plan_gap": 0.079,
+    "share_of_plan_gap": 0.077,
     "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year."
    },
-   "golden_live_p50_at_build": 6798
+   "golden_live_p50_at_build": 6733
   },
   {
    "id": "PA-HB2155",
@@ -476,9 +476,9 @@
     "label": "HB 2155 (no municipal parking minimums): parking benchmark unchanged",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
     "p10": 780,
-    "p50": 2189,
-    "p90": 5832,
-    "run_id": "ef9fd7a0ed31",
+    "p50": 2222,
+    "p90": 5874,
+    "run_id": "f787ea9fc60a",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -499,7 +499,7 @@
     "share_of_plan_gap": 0.024,
     "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year."
    },
-   "golden_live_p50_at_build": 2254
+   "golden_live_p50_at_build": 2261
   },
   {
    "id": "NH-baseline",
@@ -512,7 +512,7 @@
     "p10": 21279,
     "p50": 26790,
     "p90": 37520,
-    "run_id": "ab99079b3ad3",
+    "run_id": "43355381fd76",
     "command": "make setup && make data && node cli/run.ts --state 33"
    },
    "comparisons": [
@@ -584,7 +584,7 @@
     "p10": 20528,
     "p50": 26062,
     "p90": 36733,
-    "run_id": "ab99079b3ad3",
+    "run_id": "43355381fd76",
     "command": "make setup && make data && node cli/run.ts --state 33"
    },
    "comparisons": [
@@ -617,7 +617,7 @@
     "p10": 12,
     "p50": 24,
     "p90": 48,
-    "run_id": "ab99079b3ad3",
+    "run_id": "43355381fd76",
     "command": "make setup && make data && node cli/run.ts --state 33"
    },
    "comparisons": [],
@@ -641,10 +641,10 @@
    "glassbox": {
     "label": "Missing-middle benchmark (2-6 homes on single-family lots)",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 476,
-    "p50": 940,
-    "p90": 1638,
-    "run_id": "ab99079b3ad3",
+    "p10": 451,
+    "p50": 912,
+    "p90": 1607,
+    "run_id": "43355381fd76",
     "command": "make setup && make data && node cli/run.ts --state 33"
    },
    "comparisons": [],
@@ -658,7 +658,7 @@
    ],
    "limit_23": null,
    "context": null,
-   "golden_live_p50_at_build": 948
+   "golden_live_p50_at_build": 920
   },
   {
    "id": "NH-parking_benchmark",
@@ -668,10 +668,10 @@
    "glassbox": {
     "label": "Parking benchmark (minimums removed for 2+ home buildings)",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 113,
-    "p50": 308,
-    "p90": 883,
-    "run_id": "ab99079b3ad3",
+    "p10": 110,
+    "p50": 301,
+    "p90": 864,
+    "run_id": "43355381fd76",
     "command": "make setup && make data && node cli/run.ts --state 33"
    },
    "comparisons": [],
@@ -685,7 +685,7 @@
    ],
    "limit_23": "Limit 23 applies: this increment is computed on baseline homes and inherits the baseline's low bias, so it is likely understated by a similar share (about a fifth).",
    "context": null,
-   "golden_live_p50_at_build": 334
+   "golden_live_p50_at_build": 322
   },
   {
    "id": "NH-tod_benchmark",
@@ -698,7 +698,7 @@
     "p10": 26,
     "p50": 70,
     "p90": 123,
-    "run_id": "ab99079b3ad3",
+    "run_id": "43355381fd76",
     "command": "make setup && make data && node cli/run.ts --state 33"
    },
    "comparisons": [],
@@ -725,7 +725,7 @@
     "p10": 613,
     "p50": 1175,
     "p90": 2427,
-    "run_id": "ab99079b3ad3",
+    "run_id": "43355381fd76",
     "command": "make setup && make data && node cli/run.ts --state 33"
    },
    "comparisons": [],

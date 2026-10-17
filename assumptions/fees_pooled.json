@@ -1,0 +1,975 @@
+{
+ "experiment": "E-101",
+ "decision": "D-138",
+ "built_by": "uv run --frozen python -m pipeline.fee_pool build --b25024 <acsdt5y2024-b25024.dat>",
+ "what": "Fees per new single-family home (total of development, connection and permit fees). Prior: log fee = mu + class effect + state effect + town spread, fitted to the admissible fee rows (censored for partial totals). A county's fee = its towns with recorded fees, weighted by their share of the county's single-family detached homes, + the uncovered share at the prior for its state and class.",
+ "similarity_rule": "county density class by homes per square mile of land: rural < 75 <= suburban < 750 <= urban (assumptions/eligibility.yaml)",
+ "weights": "a county moves toward its recorded towns in proportion to the share of its single-family detached homes they hold (ACS 2020-2024 B25024_002, county subdivisions in Pennsylvania, places elsewhere, primary county); complete totals as recorded, partial totals drawn from the prior above their floor",
+ "settings": {
+  "K0_class_pseudo_rows": 2.0,
+  "tau_floor": 0.25
+ },
+ "fit": {
+  "mu": 9.206688,
+  "class_effect": {
+   "urban": -0.513706,
+   "suburban": 0.221034,
+   "rural": 0.292672
+  },
+  "state_effect": {
+   "42": 0.001259,
+   "48": -0.001259
+  },
+  "s_town_spread_log": 0.522914,
+  "tau_between_states_log": 0.25,
+  "n_rows": 34,
+  "n_complete": 16,
+  "n_partial": 18,
+  "rows_by_class": {
+   "urban": 6,
+   "suburban": 26,
+   "rural": 2
+  }
+ },
+ "level_prior": {
+  "42": {
+   "urban": {
+    "mean_log": 8.694241,
+    "sd_log": 0.572823
+   },
+   "suburban": {
+    "mean_log": 9.428981,
+    "sd_log": 0.55272
+   },
+   "rural": {
+    "mean_log": 9.500619,
+    "sd_log": 0.649694
+   }
+  },
+  "48": {
+   "urban": {
+    "mean_log": 8.691723,
+    "sd_log": 0.569065
+   },
+   "suburban": {
+    "mean_log": 9.426462,
+    "sd_log": 0.546945
+   },
+   "rural": {
+    "mean_log": 9.4981,
+    "sd_log": 0.655195
+   }
+  },
+  "other": {
+   "urban": {
+    "mean_log": 8.692982,
+    "sd_log": 0.640161
+   },
+   "suburban": {
+    "mean_log": 9.427722,
+    "sd_log": 0.621409
+   },
+   "rural": {
+    "mean_log": 9.499359,
+    "sd_log": 0.713804
+   }
+  }
+ },
+ "level_prior_note": "mean_log, sd_log of a municipality's log fee; 'other' = a state with no fee rows (pooled class prior, between-state spread added). Draw: exp(mean_log + sd_log z), z = fees_pool_z_<class>.",
+ "fit_rows": [
+  {
+   "unit": "Philadelphia",
+   "state": "42",
+   "county": "42101",
+   "class": "urban",
+   "total": 1931.5,
+   "partial": false
+  },
+  {
+   "unit": "Pittsburgh",
+   "state": "42",
+   "county": "42003",
+   "class": "urban",
+   "total": 2078.58,
+   "partial": false
+  },
+  {
+   "unit": "Cranberry Township",
+   "state": "42",
+   "county": "42019",
+   "class": "suburban",
+   "total": 11039.5,
+   "partial": false
+  },
+  {
+   "unit": "Lower Macungie Township",
+   "state": "42",
+   "county": "42077",
+   "class": "suburban",
+   "total": 12416.97,
+   "partial": false
+  },
+  {
+   "unit": "Peters Township",
+   "state": "42",
+   "county": "42125",
+   "class": "suburban",
+   "total": 5839.5,
+   "partial": true
+  },
+  {
+   "unit": "Lower Paxton Township",
+   "state": "42",
+   "county": "42043",
+   "class": "suburban",
+   "total": 8573.12,
+   "partial": true
+  },
+  {
+   "unit": "Lower Makefield Township",
+   "state": "42",
+   "county": "42017",
+   "class": "suburban",
+   "total": 8326.5,
+   "partial": true
+  },
+  {
+   "unit": "Upper Macungie Township",
+   "state": "42",
+   "county": "42077",
+   "class": "suburban",
+   "total": 4700.47,
+   "partial": true
+  },
+  {
+   "unit": "Manheim Township",
+   "state": "42",
+   "county": "42071",
+   "class": "suburban",
+   "total": 1524.5,
+   "partial": true
+  },
+  {
+   "unit": "East Stroudsburg Borough",
+   "state": "42",
+   "county": "42089",
+   "class": "suburban",
+   "total": 15419.4,
+   "partial": true
+  },
+  {
+   "unit": "Brighton Township",
+   "state": "42",
+   "county": "42007",
+   "class": "suburban",
+   "total": 8570.5,
+   "partial": false
+  },
+  {
+   "unit": "College Township",
+   "state": "42",
+   "county": "42027",
+   "class": "rural",
+   "total": 17087.94,
+   "partial": true
+  },
+  {
+   "unit": "Mansfield Borough",
+   "state": "42",
+   "county": "42117",
+   "class": "rural",
+   "total": 2000.0,
+   "partial": true
+  },
+  {
+   "unit": "Hampton Township",
+   "state": "42",
+   "county": "42003",
+   "class": "urban",
+   "total": 3824.0,
+   "partial": true
+  },
+  {
+   "unit": "East Goshen Township",
+   "state": "42",
+   "county": "42029",
+   "class": "suburban",
+   "total": 11204.5,
+   "partial": true
+  },
+  {
+   "unit": "Upper Providence Township",
+   "state": "42",
+   "county": "42091",
+   "class": "suburban",
+   "total": 3146.5,
+   "partial": true
+  },
+  {
+   "unit": "Hilltown Township",
+   "state": "42",
+   "county": "42017",
+   "class": "suburban",
+   "total": 1969.5,
+   "partial": true
+  },
+  {
+   "unit": "Worcester Township",
+   "state": "42",
+   "county": "42091",
+   "class": "suburban",
+   "total": 4982.5,
+   "partial": true
+  },
+  {
+   "unit": "Easttown Township",
+   "state": "42",
+   "county": "42029",
+   "class": "suburban",
+   "total": 10009.5,
+   "partial": true
+  },
+  {
+   "unit": "Warrington Township",
+   "state": "42",
+   "county": "42133",
+   "class": "suburban",
+   "total": 3204.5,
+   "partial": true
+  },
+  {
+   "unit": "Conestoga Township",
+   "state": "42",
+   "county": "42071",
+   "class": "suburban",
+   "total": 1099.5,
+   "partial": true
+  },
+  {
+   "unit": "City of Harrisburg",
+   "state": "42",
+   "county": "42043",
+   "class": "suburban",
+   "total": 5963.0,
+   "partial": true
+  },
+  {
+   "unit": "City of Erie",
+   "state": "42",
+   "county": "42049",
+   "class": "suburban",
+   "total": 4696.0,
+   "partial": true
+  },
+  {
+   "unit": "Houston, TX",
+   "state": "48",
+   "county": "48201",
+   "class": "urban",
+   "total": 4854.0,
+   "partial": false
+  },
+  {
+   "unit": "Dallas, TX",
+   "state": "48",
+   "county": "48113",
+   "class": "urban",
+   "total": 11320.0,
+   "partial": false
+  },
+  {
+   "unit": "Fort Worth, TX",
+   "state": "48",
+   "county": "48439",
+   "class": "urban",
+   "total": 10178.0,
+   "partial": false
+  },
+  {
+   "unit": "Liberty Hill, TX",
+   "state": "48",
+   "county": "48491",
+   "class": "suburban",
+   "total": 20388.0,
+   "partial": false
+  },
+  {
+   "unit": "Manor, TX",
+   "state": "48",
+   "county": "48453",
+   "class": "suburban",
+   "total": 9149.0,
+   "partial": false
+  },
+  {
+   "unit": "Pflugerville, TX",
+   "state": "48",
+   "county": "48453",
+   "class": "suburban",
+   "total": 10151.5,
+   "partial": false
+  },
+  {
+   "unit": "Round Rock, TX",
+   "state": "48",
+   "county": "48491",
+   "class": "suburban",
+   "total": 10891.0,
+   "partial": false
+  },
+  {
+   "unit": "San Marcos, TX",
+   "state": "48",
+   "county": "48209",
+   "class": "suburban",
+   "total": 8212.0,
+   "partial": false
+  },
+  {
+   "unit": "San Antonio, TX",
+   "state": "48",
+   "county": "48029",
+   "class": "suburban",
+   "total": 10516.0,
+   "partial": false
+  },
+  {
+   "unit": "Kyle, TX",
+   "state": "48",
+   "county": "48209",
+   "class": "suburban",
+   "total": 11320.0,
+   "partial": false
+  },
+  {
+   "unit": "Leander, TX",
+   "state": "48",
+   "county": "48491",
+   "class": "suburban",
+   "total": 10488.0,
+   "partial": false
+  }
+ ],
+ "local": {
+  "42003": {
+   "state": "42",
+   "class": "urban",
+   "county_sf_detached": 373731.0,
+   "towns": [
+    {
+     "unit": "Pittsburgh",
+     "geoid": "4200361000",
+     "sf_detached": 70572,
+     "share": 0.1888,
+     "total": 2078.58,
+     "partial": false,
+     "locked_fee_unit": false,
+     "source": "validation/pa_fee_sample.json"
+    },
+    {
+     "unit": "Hampton Township",
+     "geoid": "4200332328",
+     "sf_detached": 5644,
+     "share": 0.0151,
+     "total": 3824.0,
+     "partial": true,
+     "locked_fee_unit": false,
+     "source": "validation/pa_fee_sample.json"
+    }
+   ],
+   "covered_share": 0.2039
+  },
+  "42007": {
+   "state": "42",
+   "class": "suburban",
+   "county_sf_detached": 60638.0,
+   "towns": [
+    {
+     "unit": "Brighton Township",
+     "geoid": "4200708680",
+     "sf_detached": 3074,
+     "share": 0.0507,
+     "total": 8570.5,
+     "partial": false,
+     "locked_fee_unit": false,
+     "source": "validation/pa_fee_sample.json"
+    }
+   ],
+   "covered_share": 0.0507
+  },
+  "42017": {
+   "state": "42",
+   "class": "suburban",
+   "county_sf_detached": 163200.0,
+   "towns": [
+    {
+     "unit": "Lower Makefield Township",
+     "geoid": "4201744968",
+     "sf_detached": 9249,
+     "share": 0.0567,
+     "total": 8326.5,
+     "partial": true,
+     "locked_fee_unit": false,
+     "source": "validation/pa_fee_sample.json"
+    },
+    {
+     "unit": "Hilltown Township",
+     "geoid": "4201734952",
+     "sf_detached": 4147,
+     "share": 0.0254,
+     "total": 1969.5,
+     "partial": true,
+     "locked_fee_unit": false,
+     "source": "validation/pa_fee_sample.json"
+    }
+   ],
+   "covered_share": 0.0821
+  },
+  "42019": {
+   "state": "42",
+   "class": "suburban",
+   "county_sf_detached": 60740.0,
+   "towns": [
+    {
+     "unit": "Cranberry Township",
+     "geoid": "4201916920",
+     "sf_detached": 8984,
+     "share": 0.1479,
+     "total": 11039.5,
+     "partial": false,
+     "locked_fee_unit": false,
+     "source": "validation/pa_fee_sample.json"
+    }
+   ],
+   "covered_share": 0.1479
+  },
+  "42025": {
+   "state": "42",
+   "class": "suburban",
+   "county_sf_detached": 23666.0,
+   "towns": [
+    {
+     "unit": "Weatherly Borough",
+     "geoid": "4202581856",
+     "sf_detached": 771,
+     "share": 0.0326,
+     "total": 1614.5,
+     "partial": true,
+     "locked_fee_unit": true,
+     "source": "validation/pa_fee_sample.json"
+    }
+   ],
+   "covered_share": 0.0326
+  },
+  "42027": {
+   "state": "42",
+   "class": "rural",
+   "county_sf_detached": 37951.0,
+   "towns": [
+    {
+     "unit": "College Township",
+     "geoid": "4202715136",
+     "sf_detached": 3148,
+     "share": 0.0829,
+     "total": 17087.94,
+     "partial": true,
+     "locked_fee_unit": false,
+     "source": "validation/pa_fee_sample.json"
+    },
+    {
+     "unit": "Bellefonte Borough",
+     "geoid": "4202705256",
+     "sf_detached": 1623,
+     "share": 0.0428,
+     "total": 3642.05,
+     "partial": false,
+     "locked_fee_unit": true,
+     "source": "validation/pa_fee_sample.json"
+    }
+   ],
+   "covered_share": 0.1257
+  },
+  "42029": {
+   "state": "42",
+   "class": "suburban",
+   "county_sf_detached": 127481.0,
+   "towns": [
+    {
+     "unit": "East Goshen Township",
+     "geoid": "4202921192",
+     "sf_detached": 3809,
+     "share": 0.0299,
+     "total": 11204.5,
+     "partial": true,
+     "locked_fee_unit": false,
+     "source": "validation/pa_fee_sample.json"
+    },
+    {
+     "unit": "Easttown Township",
+     "geoid": "4202921928",
+     "sf_detached": 3188,
+     "share": 0.025,
+     "total": 10009.5,
+     "partial": true,
+     "locked_fee_unit": false,
+     "source": "validation/pa_fee_sample.json"
+    }
+   ],
+   "covered_share": 0.0549
+  },
+  "42043": {
+   "state": "42",
+   "class": "suburban",
+   "county_sf_detached": 63327.0,
+   "towns": [
+    {
+     "unit": "Lower Paxton Township",
+     "geoid": "4204345056",
+     "sf_detached": 13294,
+     "share": 0.2099,
+     "total": 8573.12,
+     "partial": true,
+     "locked_fee_unit": false,
+     "source": "validation/pa_fee_sample.json"
+    },
+    {
+     "unit": "City of Harrisburg",
+     "geoid": "4204332800",
+     "sf_detached": 3390,
+     "share": 0.0535,
+     "total": 5963.0,
+     "partial": true,
+     "locked_fee_unit": false,
+     "source": "validation/pa_fee_sample.json"
+    }
+   ],
+   "covered_share": 0.2634
+  },
+  "42049": {
+   "state": "42",
+   "class": "suburban",
+   "county_sf_detached": 82017.0,
+   "towns": [
+    {
+     "unit": "City of Erie",
+     "geoid": "4204924000",
+     "sf_detached": 26529,
+     "share": 0.3235,
+     "total": 4696.0,
+     "partial": true,
+     "locked_fee_unit": false,
+     "source": "validation/pa_fee_sample.json"
+    }
+   ],
+   "covered_share": 0.3235
+  },
+  "42071": {
+   "state": "42",
+   "class": "suburban",
+   "county_sf_detached": 121493.0,
+   "towns": [
+    {
+     "unit": "Manheim Township",
+     "geoid": "4207146896",
+     "sf_detached": 10938,
+     "share": 0.09,
+     "total": 1524.5,
+     "partial": true,
+     "locked_fee_unit": false,
+     "source": "validation/pa_fee_sample.json"
+    },
+    {
+     "unit": "Conestoga Township",
+     "geoid": "4207115592",
+     "sf_detached": 1468,
+     "share": 0.0121,
+     "total": 1099.5,
+     "partial": true,
+     "locked_fee_unit": false,
+     "source": "validation/pa_fee_sample.json"
+    },
+    {
+     "unit": "City of Lancaster",
+     "geoid": "4207141216",
+     "sf_detached": 2676,
+     "share": 0.022,
+     "total": 904.5,
+     "partial": true,
+     "locked_fee_unit": true,
+     "source": "validation/pa_fee_sample.json"
+    }
+   ],
+   "covered_share": 0.1241
+  },
+  "42077": {
+   "state": "42",
+   "class": "suburban",
+   "county_sf_detached": 75046.0,
+   "towns": [
+    {
+     "unit": "Allentown",
+     "geoid": "4207702000",
+     "sf_detached": 12820,
+     "share": 0.1708,
+     "total": 4537.43,
+     "partial": true,
+     "locked_fee_unit": true,
+     "source": "validation/pa_fee_sample.json"
+    },
+    {
+     "unit": "Lower Macungie Township",
+     "geoid": "4207744952",
+     "sf_detached": 7777,
+     "share": 0.1036,
+     "total": 12416.97,
+     "partial": false,
+     "locked_fee_unit": false,
+     "source": "validation/pa_fee_sample.json"
+    },
+    {
+     "unit": "Upper Macungie Township",
+     "geoid": "4207779104",
+     "sf_detached": 5677,
+     "share": 0.0756,
+     "total": 4700.47,
+     "partial": true,
+     "locked_fee_unit": false,
+     "source": "validation/pa_fee_sample.json"
+    }
+   ],
+   "covered_share": 0.35
+  },
+  "42089": {
+   "state": "42",
+   "class": "suburban",
+   "county_sf_detached": 66553.0,
+   "towns": [
+    {
+     "unit": "East Stroudsburg Borough",
+     "geoid": "4208921872",
+     "sf_detached": 1639,
+     "share": 0.0246,
+     "total": 15419.4,
+     "partial": true,
+     "locked_fee_unit": false,
+     "source": "validation/pa_fee_sample.json"
+    }
+   ],
+   "covered_share": 0.0246
+  },
+  "42091": {
+   "state": "42",
+   "class": "suburban",
+   "county_sf_detached": 185742.0,
+   "towns": [
+    {
+     "unit": "Upper Providence Township",
+     "geoid": "4209179256",
+     "sf_detached": 5534,
+     "share": 0.0298,
+     "total": 3146.5,
+     "partial": true,
+     "locked_fee_unit": false,
+     "source": "validation/pa_fee_sample.json"
+    },
+    {
+     "unit": "Worcester Township",
+     "geoid": "4209186496",
+     "sf_detached": 2651,
+     "share": 0.0143,
+     "total": 4982.5,
+     "partial": true,
+     "locked_fee_unit": false,
+     "source": "validation/pa_fee_sample.json"
+    }
+   ],
+   "covered_share": 0.0441
+  },
+  "42095": {
+   "state": "42",
+   "class": "suburban",
+   "county_sf_detached": 75171.0,
+   "towns": [
+    {
+     "unit": "Palmer Township",
+     "geoid": "4209557672",
+     "sf_detached": 6647,
+     "share": 0.0884,
+     "total": 9086.5,
+     "partial": true,
+     "locked_fee_unit": true,
+     "source": "validation/pa_fee_sample.json"
+    }
+   ],
+   "covered_share": 0.0884
+  },
+  "42101": {
+   "state": "42",
+   "class": "urban",
+   "county_sf_detached": 63292.0,
+   "towns": [
+    {
+     "unit": "Philadelphia",
+     "geoid": "4210160000",
+     "sf_detached": 63292,
+     "share": 1.0,
+     "total": 1931.5,
+     "partial": false,
+     "locked_fee_unit": false,
+     "source": "validation/pa_fee_sample.json"
+    }
+   ],
+   "covered_share": 1.0
+  },
+  "42117": {
+   "state": "42",
+   "class": "rural",
+   "county_sf_detached": 15537.0,
+   "towns": [
+    {
+     "unit": "Mansfield Borough",
+     "geoid": "4211747080",
+     "sf_detached": 644,
+     "share": 0.0414,
+     "total": 2000.0,
+     "partial": true,
+     "locked_fee_unit": false,
+     "source": "validation/pa_fee_sample.json"
+    }
+   ],
+   "covered_share": 0.0414
+  },
+  "42125": {
+   "state": "42",
+   "class": "suburban",
+   "county_sf_detached": 72027.0,
+   "towns": [
+    {
+     "unit": "Peters Township",
+     "geoid": "4212559608",
+     "sf_detached": 7641,
+     "share": 0.1061,
+     "total": 5839.5,
+     "partial": true,
+     "locked_fee_unit": false,
+     "source": "validation/pa_fee_sample.json"
+    }
+   ],
+   "covered_share": 0.1061
+  },
+  "42133": {
+   "state": "42",
+   "class": "suburban",
+   "county_sf_detached": 122089.0,
+   "towns": [
+    {
+     "unit": "Warrington Township",
+     "geoid": "4213381056",
+     "sf_detached": 1485,
+     "share": 0.0122,
+     "total": 3204.5,
+     "partial": true,
+     "locked_fee_unit": false,
+     "source": "validation/pa_fee_sample.json"
+    }
+   ],
+   "covered_share": 0.0122
+  },
+  "48029": {
+   "state": "48",
+   "class": "suburban",
+   "county_sf_detached": 526582.0,
+   "towns": [
+    {
+     "unit": "San Antonio, TX",
+     "geoid": "4865000",
+     "sf_detached": 359573.0,
+     "share": 0.6828,
+     "total": 10516.0,
+     "partial": false,
+     "locked_fee_unit": false,
+     "source": "validation/fee_survey_rows.json"
+    }
+   ],
+   "covered_share": 0.6828
+  },
+  "48113": {
+   "state": "48",
+   "class": "urban",
+   "county_sf_detached": 549804.0,
+   "towns": [
+    {
+     "unit": "Dallas, TX",
+     "geoid": "4819000",
+     "sf_detached": 244060.0,
+     "share": 0.4439,
+     "total": 11320.0,
+     "partial": false,
+     "locked_fee_unit": false,
+     "source": "validation/fee_survey_rows.json"
+    }
+   ],
+   "covered_share": 0.4439
+  },
+  "48201": {
+   "state": "48",
+   "class": "urban",
+   "county_sf_detached": 1084157.0,
+   "towns": [
+    {
+     "unit": "Houston, TX",
+     "geoid": "4835000",
+     "sf_detached": 444742.0,
+     "share": 0.4102,
+     "total": 4854.0,
+     "partial": false,
+     "locked_fee_unit": false,
+     "source": "validation/fee_survey_rows.json"
+    }
+   ],
+   "covered_share": 0.4102
+  },
+  "48209": {
+   "state": "48",
+   "class": "suburban",
+   "county_sf_detached": 69375.0,
+   "towns": [
+    {
+     "unit": "San Marcos, TX",
+     "geoid": "4865600",
+     "sf_detached": 10628.0,
+     "share": 0.1532,
+     "total": 8212.0,
+     "partial": false,
+     "locked_fee_unit": false,
+     "source": "validation/fee_survey_rows.json"
+    },
+    {
+     "unit": "Kyle, TX",
+     "geoid": "4839952",
+     "sf_detached": 15981.0,
+     "share": 0.2304,
+     "total": 11320.0,
+     "partial": false,
+     "locked_fee_unit": false,
+     "source": "validation/fee_survey_rows.json"
+    },
+    {
+     "unit": "Buda, TX",
+     "geoid": "4811080",
+     "sf_detached": 5353.0,
+     "share": 0.0772,
+     "total": 10214.0,
+     "partial": false,
+     "locked_fee_unit": true,
+     "source": "validation/fee_survey_rows.json"
+    }
+   ],
+   "covered_share": 0.4608
+  },
+  "48439": {
+   "state": "48",
+   "class": "urban",
+   "county_sf_detached": 551025.0,
+   "towns": [
+    {
+     "unit": "Fort Worth, TX",
+     "geoid": "4827000",
+     "sf_detached": 242351.0,
+     "share": 0.4398,
+     "total": 10178.0,
+     "partial": false,
+     "locked_fee_unit": false,
+     "source": "validation/fee_survey_rows.json"
+    }
+   ],
+   "covered_share": 0.4398
+  },
+  "48453": {
+   "state": "48",
+   "class": "suburban",
+   "county_sf_detached": 318589.0,
+   "towns": [
+    {
+     "unit": "Manor, TX",
+     "geoid": "4846440",
+     "sf_detached": 5503.0,
+     "share": 0.0173,
+     "total": 9149.0,
+     "partial": false,
+     "locked_fee_unit": false,
+     "source": "validation/fee_survey_rows.json"
+    },
+    {
+     "unit": "Pflugerville, TX",
+     "geoid": "4857176",
+     "sf_detached": 18866.0,
+     "share": 0.0592,
+     "total": 10151.5,
+     "partial": false,
+     "locked_fee_unit": false,
+     "source": "validation/fee_survey_rows.json"
+    },
+    {
+     "unit": "Austin, TX",
+     "geoid": "4805000",
+     "sf_detached": 209772.0,
+     "share": 0.6584,
+     "total": 18168.0,
+     "partial": false,
+     "locked_fee_unit": true,
+     "source": "validation/fee_survey_rows.json"
+    }
+   ],
+   "covered_share": 0.7349
+  },
+  "48491": {
+   "state": "48",
+   "class": "suburban",
+   "county_sf_detached": 190525.0,
+   "towns": [
+    {
+     "unit": "Liberty Hill, TX",
+     "geoid": "4842664",
+     "sf_detached": 1758.0,
+     "share": 0.0092,
+     "total": 20388.0,
+     "partial": false,
+     "locked_fee_unit": false,
+     "source": "validation/fee_survey_rows.json"
+    },
+    {
+     "unit": "Round Rock, TX",
+     "geoid": "4863500",
+     "sf_detached": 32923.0,
+     "share": 0.1728,
+     "total": 10891.0,
+     "partial": false,
+     "locked_fee_unit": false,
+     "source": "validation/fee_survey_rows.json"
+    },
+    {
+     "unit": "Georgetown, TX",
+     "geoid": "4829336",
+     "sf_detached": 27335.0,
+     "share": 0.1435,
+     "total": 11170.0,
+     "partial": false,
+     "locked_fee_unit": true,
+     "source": "validation/fee_survey_rows.json"
+    },
+    {
+     "unit": "Leander, TX",
+     "geoid": "4842016",
+     "sf_detached": 22267.0,
+     "share": 0.1169,
+     "total": 10488.0,
+     "partial": false,
+     "locked_fee_unit": false,
+     "source": "validation/fee_survey_rows.json"
+    }
+   ],
+   "covered_share": 0.4424
+  }
+ }
+}
