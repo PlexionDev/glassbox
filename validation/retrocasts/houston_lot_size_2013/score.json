@@ -1,0 +1,62 @@
+{
+ "case_id": "houston_lot_size_2013",
+ "label": "tuning",
+ "actual": 25422,
+ "outcome_notes": {
+  "by_year": {
+   "2014": 5398,
+   "2015": 5112,
+   "2016": 4169,
+   "2017": 5326,
+   "2018": 5417
+  },
+  "files_sha256": [
+   "6e6799341a2b909079d9f6ee861908982262022b908042e1122b79991a1bae4e",
+   "3385af4c7e1ce13999561a9da3aae37c61cca88cf27834eee93eb5509b3a85a9",
+   "76271e0707d5a4d132e93f4e69d16c6217070ae361ca3a2f5f3215846a7f1734",
+   "c55785e245b34ddb0dd53acb9cb1763a9d0f8bab42db2051b5a6afed835b00f3",
+   "7ee6395cdc33a09ca5edf07fee8d31ce1348a2c8b893e13e5a224f72b2a4acf2"
+  ]
+ },
+ "forecast_80pct": {
+  "p10": 7891,
+  "p50": 15653,
+  "p90": 33908
+ },
+ "inside_80pct": true,
+ "log_error": 0.4849,
+ "proper_scores": {
+  "interval_score_80": 26017.0,
+  "pinball": {
+   "p10": 1753.1,
+   "p50": 4884.5,
+   "p90": 848.6,
+   "mean": 2495.4
+  },
+  "pit": 0.789,
+  "width_ratio_p90_p10": 4.297,
+  "log_error": 0.4849,
+  "pit_method": "three saved quantiles, piecewise linear in log(x + 1) on the normal-quantile scale, extended beyond p10/p90 (split log-normal)"
+ },
+ "external_timestamp": {
+  "tag": {
+   "tag": "prereg/houston_lot_size_2013",
+   "exists": true,
+   "annotated": true,
+   "commit": "a819f275183ad4504817b12a5155ff154671f0db",
+   "signature": "unsigned",
+   "signature_verifies": null
+  },
+  "ots": {
+   "proof": "prereg.json.ots",
+   "target_sha256": "fde7dc67eef450e02ef7204e6a5b9bc4bcc7c8a5b848f4dfddf13e75af84e97d",
+   "upgrade_output": " https://finney.calendar.eternitywall.com: Pending confirmation in Bitcoin blockchain\nCalendar https://btc.calendar.catallaxy.com: Pending confirmation in Bitcoin blockchain\nCalendar https://bob.btc.calendar.opentimestamps.org: Pending confirmation in Bitcoin blockchain\nCalendar https://alice.btc.calendar.opentimestamps.org: Pending confirmation in Bitcoin blockchain\nFailed! Timestamp not complete",
+   "verify_output": "Assuming target filename is 'prereg.json'\nCalendar https://finney.calendar.eternitywall.com: Pending confirmation in Bitcoin blockchain\nCalendar https://btc.calendar.catallaxy.com: Pending confirmation in Bitcoin blockchain\nCalendar https://bob.btc.calendar.opentimestamps.org: Pending confirmation in Bitcoin blockchain\nCalendar https://alice.btc.calendar.opentimestamps.org: Pending confirmation in Bitcoin blockchain",
+   "proof_digest": "fde7dc67eef450e02ef7204e6a5b9bc4bcc7c8a5b848f4dfddf13e75af84e97d",
+   "status": "pending"
+  }
+ },
+ "prereg_commit": "a819f275183ad4504817b12a5155ff154671f0db 2026-10-17T10:58:18-04:00",
+ "prereg_on_remote": "origin/stageD/houston",
+ "scored_at": "2026-10-17T14:58:42+00:00"
+}

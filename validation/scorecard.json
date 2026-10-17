@@ -1,5 +1,5 @@
 {
- "generated": "2026-10-17T11:23:25",
+ "generated": "2026-10-17T11:24:58",
  "run_ids": {
   "42": "2751e69ffcee",
   "42_counties": 67,
@@ -490,7 +490,7 @@
    "area": "Retrocasts",
    "metric": "Actual inside the 80% range (cases)",
    "target": "most cases; direction right in all",
-   "value": "3/4",
+   "value": "4/5",
    "status": "reported",
    "source": "validation/calibration_card.json",
    "detail": [
@@ -517,6 +517,12 @@
      "label": "tuning",
      "inside_80pct": false,
      "log_error": -2.0719
+    },
+    {
+     "case": "houston_lot_size_2013",
+     "label": "design-informed retrocast (tuning, in-sample)",
+     "inside_80pct": true,
+     "log_error": 0.485
     }
    ]
   },

@@ -97,13 +97,23 @@ def _filtered_place_rows(data: bytes, state_fips: str, fips_place: str) -> list[
             continue  # another place's row: discarded unread
         y = int(rec[0])
         vals = [int(x) for x in rec[-24:-12]]
-        out.append({"year": y, "units_2": vals[4], "units_34": vals[7]})
+        out.append({"year": y, "units_1": vals[1], "units_2": vals[4], "units_34": vals[7]})
     return out
 
 
 def place_units_2_4(case: dict) -> dict:
     """Units in 2–4 unit buildings permitted in the case's place over the outcome years (Census BPS annual place
     files), downloaded only now, after the gate."""
+    return _place_units(case, ("units_2", "units_34"))
+
+
+def place_units_1(case: dict) -> dict:
+    """Units in 1-unit buildings permitted in the case's place over the outcome years (Census BPS annual place files;
+    E-071, Houston), downloaded only now, after the gate."""
+    return _place_units(case, ("units_1",))
+
+
+def _place_units(case: dict, measures: tuple[str, ...]) -> dict:
     _gate(case)
     from adapters.national import census_bps_place as bp
     from pipeline.retrocast import _fetch, sealed_places, unscored_seals
@@ -129,7 +139,7 @@ def place_units_2_4(case: dict) -> dict:
                 raise SystemExit(f"{case['id']}: no {y} row for place {geoid}")
             if SEALING_EXCEPTIONS[case["id"]] != "D-078":  # the D-078 record keeps its shape
                 files[-1].update({"year": y, "storage": "memory only", "rows_kept": len(rows)})
-            by_year[y] = sum(r["units_2"] + r["units_34"] for r in rows)
+            by_year[y] = sum(sum(r[m] for m in measures) for r in rows)
         if SEALING_EXCEPTIONS[case["id"]] != "D-078":  # D-102 reads are logged (the D-078 score predates the log)
             from pipeline.retrocast import log_sealed_read
             log_sealed_read(case["id"], SEALING_EXCEPTIONS[case["id"]], "score: the case place's own outcome rows", region[0], files)
@@ -140,5 +150,5 @@ def place_units_2_4(case: dict) -> dict:
     df = bp.clean(raw, src).filter(pl.col("geoid") == geoid)
     if df["year"].n_unique() != y1 - y0 + 1:
         raise SystemExit(f"{case['id']}: BPS place rows missing for some of {y0}–{y1}")
-    by_year = {int(r["year"]): int(r["units_2"] + r["units_34"]) for r in df.iter_rows(named=True)}
+    by_year = {int(r["year"]): int(sum(r[m] for m in measures)) for r in df.iter_rows(named=True)}
     return {"value": sum(by_year.values()), "by_year": dict(sorted(by_year.items())), "files_sha256": [r["sha256"] for r in recs]}

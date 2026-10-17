@@ -50,6 +50,9 @@ import {
   runBaseline,
   runFeeBenchmark,
   runMissingMiddleBenchmark,
+  runMinLotSizeScenario,
+  LOT_SIZE_ALIASES,
+  LOT_SIZE_OWN_IDS,
   runParkingBenchmark,
   runTodBenchmark,
   stationAreas,
@@ -143,6 +146,9 @@ const { values } = parseArgs({ options: {
   // Parking for missing-middle buildings (D-093): "required" (default, today's minimums) or "market" (minimums removed,
   // e.g. HB 2185: builders provide the parking scenario's spaces built anyway).
   "middle-parking": { type: "string", default: "required" },
+  // Minimum-lot-size scenario (E-071, off unless given): the 5-digit FIPS of the reference county whose small-lot rate
+  // the scenario borrows; every ls_* parameter must come from the refit overlay (none is in assumptions/*.yaml).
+  "lot-size": { type: "string" },
 } });
 const stateFips = values.state!.padStart(2, "0");
 const REFERENCE_FIPS = "06"; // California: sibling evidence for the ADU scenario
@@ -195,7 +201,10 @@ const EXCLUDE = (values["exclude-places"] ?? "").split(",").filter(Boolean).map(
   if (!place || !county || !/^\d{7}$/.test(place) || !/^\d{5}$/.test(county)) throw new Error(`--exclude-places ${x}: use <7-digit place>:<5-digit county>`);
   return { place, county };
 }).sort((a, b) => a.place.localeCompare(b.place)); // canonical order: the same set gives the same run ID
-if (values["place-structure"] && (values["place-structure"] !== "2-4" || !values.place)) throw new Error("--place-structure: only 2-4, with --place");
+if (values["place-structure"] && (!["2-4", "1"].includes(values["place-structure"]) || !values.place)) throw new Error("--place-structure: 2-4 or 1, with --place");
+if (values["lot-size"] !== undefined && !/^\d{5}$/.test(values["lot-size"])) throw new Error(`--lot-size ${values["lot-size"]}: the 5-digit FIPS of the reference county`);
+if (values["place-structure"] === "1" && values["place-components"] !== "lot_size") throw new Error("--place-structure 1: only --place-components lot_size (with --lot-size)");
+if (values["place-components"] === "lot_size" && (values["place-structure"] !== "1" || !values["lot-size"])) throw new Error("--place-components lot_size: with --place-structure 1 and --lot-size");
 if (values.overlay !== "overlay.yaml" && (!values.refit || !/^[\w.-]+\.yaml$/.test(values.overlay!) || values.overlay!.includes(".."))) throw new Error(`--overlay ${values.overlay}: a plain .yaml file name inside --refit`);
 const REFIT = values.refit;
 const RANGE_ERRORS_PATH = REFIT ? `${REFIT}/baseline_range_errors.json` : "validation/baseline_range_errors.json";
@@ -888,6 +897,33 @@ async function main(): Promise<void> {
     console.log(`Sobol panel for ${stateFips} written to ${values.sobol} (${result.seconds_total} s)`);
     return;
   }
+  // Minimum-lot-size scenario (E-071): missing middle's mechanism with the ls_* parameters, priced against a reference
+  // county (it must be a county of this run); hazard costs and insurance relative to that reference.
+  const runLotSize = (refGeoid: string) => {
+    const missing = [...Object.values(LOT_SIZE_ALIASES), ...LOT_SIZE_OWN_IDS, "ls_eligible_share"].filter((id) => !params.has(id));
+    if (missing.length) throw new Error(`--lot-size: parameters missing (set them in the refit overlay): ${missing.join(", ")}`);
+    const rc = contexts.find((c) => c.geoid === refGeoid);
+    const ra = acs.get(refGeoid);
+    if (!rc || !ra?.median_gross_rent_usd || !ra.median_value_usd) throw new Error(`--lot-size ${refGeoid}: the reference county must be a county of this run with ACS rent and value`);
+    const units = get(params, "ls_homes_per_split_lot"), maxH = get(params, "ls_max_homes_per_split_lot")[0]!;
+    const u = (d: number) => Math.min(maxH, Math.max(2, Math.round(units[d]!)));
+    const prof = (g: string) => hazardProfiles.get(g) ?? unknownProfile(g);
+    const refAdd = Float64Array.from({ length: draws }, (_, d) => hazardAddOns(prof(refGeoid), "middle", params, d).total);
+    const counties = contexts.map((c) => ({ ...c, hazard: {
+      costMultiplier: { adu: new Float64Array(0), midrise: new Float64Array(0), own: new Float64Array(0),
+        middle: Float64Array.from({ length: draws }, (_, d) => hazardCostMultiplier(hazardAddOns(prof(c.geoid), "middle", params, d).total, refAdd[d]!, params, d)) },
+      insurancePerHome: { adu: new Float64Array(0), midrise: new Float64Array(0),
+        middle: Float64Array.from({ length: draws }, (_, d) => extraInsurancePerHome(prof(c.geoid), "middle", params, d, u(d)).total) } } }));
+    // No roomShare: the reference rate is per eligible single-family lot, not per lot with yard room, so eligible lots
+    // are not rescaled by room (review of E-071). Hazards use the "middle" prototype for every split-lot project; this
+    // cancels with the reference equal to the county, but a borrowed rate (Pittsburgh) needs a 1-unit hazard prototype first.
+    const reference: ReferenceContext = { name: `${rc.name} (lot-size reference)`, medianGrossRent: ra.median_gross_rent_usd, medianValue: ra.median_value_usd, costScaler: rc.costScaler,
+      insurancePerHome: Float64Array.from({ length: draws }, (_, d) => extraInsurancePerHome(prof(refGeoid), "middle", params, d, u(d)).total) };
+    const byCounty = values["place-county"] && params.has("ls_place_eligible_share") ? new Map([[values["place-county"], get(params, "ls_place_eligible_share")]]) : undefined;
+    const r = runMinLotSizeScenario({ counties, reference, treasury10y: treasuryForProjects, years, draws, params, eligibleShare: get(params, "ls_eligible_share"),
+      eligibleShareByCounty: byCounty, rateShift: shift0 / 100, costFactor: costFactorMid, premiumShift });
+    return { ...r, reference: { geoid: refGeoid, name: rc.name } };
+  };
   const main = scenarios(params, draws, baseline.countyYearDraws!);
   // Per-scenario timing: a slider move recomputes one scenario at the live draw count with every input cached.
   const scenarioMs: Record<string, number> = {};
@@ -909,6 +945,8 @@ async function main(): Promise<void> {
   const parking = timed("parking", main.parking);
   const tod = timed("tod", () => main.tod());
   const fees = timed("fees", main.fees);
+  // Minimum-lot-size scenario (E-071): off unless --lot-size names the reference county.
+  const lotSize = values["lot-size"] ? timed("lot size", () => runLotSize(values["lot-size"]!)) : undefined;
   // A second ADU run with one assumption moved, as a slider would (hazard and context caches warm).
   const sliderParams: Draws = new Map(params);
   sliderParams.set("adu_ramp_years", new Float64Array(draws).fill(get(params, "adu_ramp_years")[0]! + 0.5));
@@ -948,7 +986,7 @@ async function main(): Promise<void> {
     const pg = values.place, cg = values["place-county"]!;
     const ci = contexts.findIndex((c) => c.geoid === cg);
     if (ci < 0) throw new Error(`--place-county ${cg}: not a county of state ${stateFips} with a full permit record`);
-    const prows = (await read<PermitRow & { place_name: string }>("permits_place_annual", ["geoid", "place_name", "year", "units_total", "units_2", "units_34"])).filter((r) => r.geoid === pg);
+    const prows = (await read<PermitRow & { place_name: string }>("permits_place_annual", ["geoid", "place_name", "year", "units_total", "units_1", "units_2", "units_34"])).filter((r) => r.geoid === pg);
     if (prows.length === 0) throw new Error(`--place ${pg}: no rows in ${DATA}/permits_place_annual.parquet`);
     const pin = alignCounties(prows.map((r) => ({ geoid: pg, name: r.place_name, year: Number(r.year), units: num(r.units_total) })), fit0);
     if (pin.input.counties.length === 0) throw new Error(`--place ${pg}: permit history has missing years ${pin.excluded[0]?.missingYears.join(", ")}`);
@@ -965,7 +1003,29 @@ async function main(): Promise<void> {
     // 2–4 unit buildings (--place-structure 2-4): the place's own 2–4 unit series as baseline; missing middle's gross
     // new-building units × the share; parking's uplift ratio in the county applied to the place's 2–4 unit baseline.
     let structureOut: Record<string, unknown> | undefined;
-    if (values["place-structure"]) {
+    if (values["place-structure"] === "1") {
+      // 1-unit buildings (--place-structure 1, E-071): the place's own 1-unit series as baseline (BPS units_1: detached
+      // homes and townhouses on their own lots); the lot-size scenario's gross new homes (net of substitution) × the share.
+      const sin = alignCounties(prows.map((r) => ({ geoid: pg, name: r.place_name, year: Number(r.year), units: num(r.units_1) })), fit0);
+      if (sin.input.counties.length === 0) throw new Error(`--place ${pg}: 1-unit series has missing years`);
+      const p1Path = REFIT ? `${REFIT}/place_1_range_errors.json` : undefined;
+      const p1 = p1Path && existsSync(p1Path) ? Float64Array.from((JSON.parse(readFileSync(p1Path, "utf8")) as { by_type: { place_1: { errors: number[] } } }).by_type.place_1.errors) : undefined;
+      if (asOf && !p1) throw new Error(`--place-structure 1 as of a past date needs ${p1Path} (python -m pipeline.retrocast refit <case>)`);
+      const sb = runBase(sin.input, draws, params, p1 ? { rangeErrors: () => p1 } : {});
+      const lsGross = Float64Array.from(lotSize!.grossNetOfSubstitutionCountyTotalDraws[ci]!, (x) => x * share);
+      const lsGrossAll = Float64Array.from(lotSize!.grossCountyTotalDraws[ci]!, (x) => x * share);
+      const withReform = Float64Array.from({ length: draws }, (_, d) => sb.stateTotalDraws[d]! + lsGross[d]!);
+      structureOut = {
+        structure: "units in 1-unit buildings (BPS units_1: detached homes and attached homes on their own lots)",
+        baseline_range_basis: p1 ? "back-test errors of other cities' 1-unit series (refit)" : "county-type errors (no city back-test in this run)",
+        note: "BPS counts new buildings only; a small-lot home (detached, or a townhouse separated by a ground-to-roof wall) is a 1-unit building. The house each split lot replaces is a demolition, not netted from permits.",
+        baseline_five_year_total: roundRange(sb.state.total),
+        min_lot_size_gross_homes_added: { ...roundRange(range(lsGross)), note: "homes in the new small-lot buildings, less those built anyway (already in the baseline); this enters the with-reform total" },
+        min_lot_size_gross_homes_all: roundRange(range(lsGrossAll)),
+        components_in_with_reform: ["lot_size"],
+        with_reform_five_year_total: roundRange(range(withReform)),
+      };
+    } else if (values["place-structure"]) {
       const sin = alignCounties(prows.map((r) => ({ geoid: pg, name: r.place_name, year: Number(r.year), units: (num(r.units_2) ?? 0) + (num(r.units_34) ?? 0) })), fit0);
       // Range width from other cities' 2–4 unit back-tests when the refit has them (place_2_4_range_errors.json).
       const p24Path = REFIT ? `${REFIT}/place_2_4_range_errors.json` : undefined;
@@ -1026,7 +1086,7 @@ async function main(): Promise<void> {
       };
     }
     placeOut = {
-      ...(structureOut ? { structure_2_4: structureOut } : {}),
+      ...(structureOut ? { [values["place-structure"] === "1" ? "structure_1" : "structure_2_4"]: structureOut } : {}),
       geoid: pg, name: prows[0]!.place_name, county: cg,
       ...(PLACE_OTHER_COUNTIES.length ? { counties: { primary: cg, other: PLACE_OTHER_COUNTIES, primary_county_home_share: PLACE_PRIMARY_SHARE,
         note: "The city spans counties (case file: place.primary_county, D-102). Only the primary county's increment is scaled, by the whole city's share of that county's single-family detached homes, so the city's homes in the other counties take the primary county's per-home increment; the baseline is the whole city's own permit series." } } : {}),
@@ -1034,7 +1094,7 @@ async function main(): Promise<void> {
       share_of_county_sf_detached: Number(share.toFixed(4)),
       history_years: [pin.input.years[0], lastYear],
       baseline: { recent_annual_mean: Math.round(pb.state.recentAnnualMean), by_year: pb.state.byYear.map(roundRange), five_year_total: roundRange(pb.state.total) },
-      scenarios: { adu_benchmark: lotBased(adu), missing_middle_benchmark: lotBased(middle) },
+      scenarios: { adu_benchmark: lotBased(adu), missing_middle_benchmark: lotBased(middle), ...(lotSize ? { min_lot_size: lotBased(lotSize) } : {}) },
     };
   }
   mark("scenarios (main draws)");
@@ -1246,7 +1306,7 @@ async function main(): Promise<void> {
   const drawFlags = (values.draws ? ` --draws ${draws}` : "") + (values["sensitivity-draws"] ? ` --sensitivity-draws ${SENSITIVITY_DRAWS}` : "") + pins.map(([id, x]) => ` --set ${id}=${x}`).join("") + (values["demand-shock"] ? ` --demand-shock ${values["demand-shock"]}` : "") + (values["credit-shock"] ? ` --credit-shock ${values["credit-shock"]}` : "")
     + (asOf ? ` --as-of ${asOf.as_of_date} --data-dir ${relative(process.cwd(), resolve(DATA))} --refit ${relative(process.cwd(), resolve(REFIT!))}` : REFIT ? ` --refit ${relative(process.cwd(), resolve(REFIT))}` : "") + (values.place ? ` --place ${values.place} --place-county ${values["place-county"]}` : "") + (PLACE_OTHER_COUNTIES.length ? ` --place-other-counties ${PLACE_OTHER_COUNTIES.join(",")} --place-primary-share ${values["place-primary-share"]}` : "")
     + (values["place-structure"] ? ` --place-structure ${values["place-structure"]}` : "") + (values["place-components"] !== "missing_middle,parking" ? ` --place-components ${values["place-components"]}` : "") + (values["score-years"] ? ` --score-years ${values["score-years"]}` : "") + (values["score-weights"] ? ` --score-weights ${values["score-weights"]}` : "") + (values.overlay !== "overlay.yaml" ? ` --overlay ${values.overlay}` : "")
-    + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "");
+    + (values["lot-size"] ? ` --lot-size ${values["lot-size"]}` : "") + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "");
   runId.update(drawFlags);
   const command = asOf
     ? `make setup && uv run python -m pipeline.retrocast build ${asOf.case_id} && node cli/run.ts --state ${stateFips}${drawFlags}`
@@ -1258,6 +1318,7 @@ async function main(): Promise<void> {
   if (asOf) for (const t of ASOF_TABLES) if (existsSync(`${DATA}/${t}.parquet`)) runId.update(`${t}:`).update(readFileSync(`${DATA}/${t}.parquet`));
   if (existsSync(RANGE_ERRORS_PATH)) runId.update(readFileSync(RANGE_ERRORS_PATH)); // shapes the baseline ranges (E-036)
   if (REFIT && existsSync(`${REFIT}/place_2_4_range_errors.json`)) runId.update(readFileSync(`${REFIT}/place_2_4_range_errors.json`));
+  if (REFIT && values["place-structure"] === "1" && existsSync(`${REFIT}/place_1_range_errors.json`)) runId.update(readFileSync(`${REFIT}/place_1_range_errors.json`));
   const id = runId.digest("hex").slice(0, 12);
 
   const out = {
@@ -1295,6 +1356,9 @@ async function main(): Promise<void> {
       all_types_five_year_total: { ...roundRange(range(allTypesDraws)), note: "detached benchmark + other types, summed draw by draw" },
     } } : { adu_types_variant: { status: "not run as of a past date: the type shares are post-2017 evidence (set them in the case overlay to run it)" } }),
     ...(exclusionOut ? { excluded_places: exclusionOut } : {}),
+    ...(lotSize ? { min_lot_size_scenario: { ...scenarioJson(lotSize), reference_county: lotSize.reference,
+      method: "E-071 (off by default): missing middle's adoption mechanism and pro forma with the lot-size inputs (ls_* from the refit overlay): an owner or builder buys a house at the county median value × a land factor, splits the lot and builds u small-lot homes (net u − 1); the reference county's small-lot rate per 1,000 eligible lots, anchored to its share that pencils and shifted by this county's yield relative to the reference; eligible lots × ls_eligible_share (the place's county: ls_place_eligible_share when given); hazard costs and insurance relative to the reference; eligible lots not rescaled by lot room (the rate is per eligible lot); no homes in the first ls_delay_years reported years. With the reference equal to the county, today's rates and the default cost drift, the anchor and pro forma cancel and the rate passes through.",
+      gross_homes_net_of_substitution_five_year: roundRange(range(Float64Array.from({ length: draws }, (_, d) => lotSize.grossNetOfSubstitutionCountyTotalDraws.reduce((t, c) => t + c[d]!, 0)))) } } : {}),
     ...(MARKET_PARKING ? { middle_parking: "market: parking minimums removed for missing-middle buildings; builders provide required × (1 − parking_share_dropped) spaces" } : {}),
     outcome: "housing units authorized by building permits (Census BPS); scenarios are relative to current law",
     history_years: [input.years[0], lastYear],

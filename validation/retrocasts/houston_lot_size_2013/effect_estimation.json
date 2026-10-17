@@ -1,0 +1,3813 @@
+{
+ "case": "houston_lot_size_2013",
+ "outcome": "units in 1-unit buildings, City of Houston, BPS place files",
+ "rows_used": "Houston 1992–2011 from the as-of build; 2014–2018 from score.json (D-098); 2012–2013 not used (reform year and the year before it, outside both fits); South-region donor cities 1992–2018 (no sealed year in that span)",
+ "donors": 505,
+ "donor_rule": "South-region cities with full 1992–2018 records averaging ≥ 200 1-unit permits a year over 1992–2011; Houston and every listed sealed place left out",
+ "actual_2014_2018": 25422.0,
+ "result_label": "inconclusive — no attribution",
+ "gate": {
+  "label": "inconclusive — no attribution",
+  "failed_conditions": {
+   "main_base_2009_2011": [
+    "b_did_pretrend",
+    "c_placebo_rank"
+   ],
+   "anticipation_free_base_2006_2008": [
+    "b_did_pretrend",
+    "c_placebo_rank"
+   ]
+  },
+  "thresholds": {
+   "sc_rmspe_pre_max": 0.1,
+   "did_pre_over_post_max": 0.5,
+   "placebo_p_max": 0.1,
+   "placebo_prefit_mult": 2.0,
+   "placebo_min_eligible": 9
+  },
+  "decision": "D-084",
+  "independence": "The synthetic control and the difference-in-differences use the same donors and the same series, so they are not independent: agreement between them is one piece of evidence, not two.",
+  "wording": "Inconclusive means the data cannot attribute an effect; it does not mean zero effect, and it does not mean the model is consistent with the outcome."
+ },
+ "variants": {
+  "main_base_2009_2011": {
+   "synthetic_control": {
+    "fit_years": [
+     1997,
+     2011
+    ],
+    "evaluation_years": [
+     2014,
+     2015,
+     2016,
+     2017,
+     2018
+    ],
+    "rmspe_pre_index": 0.0,
+    "post_pre_ratio": 447250.051,
+    "convergence": {
+     "iterations": 692,
+     "duality_gap": 9.42e-07,
+     "converged": true,
+     "tolerance": 1e-06
+    },
+    "weights": {
+     "12075000": 0.0434,
+     "12155000": 0.0063,
+     "12755000": 0.0566,
+     "12893000": 0.0118,
+     "13541000": 0.0059,
+     "21313000": 0.1117,
+     "24253000": 0.0185,
+     "24633000": 0.0059,
+     "37289000": 0.0081,
+     "37398000": 0.0187,
+     "37641000": 0.0578,
+     "48147500": 0.021,
+     "48484500": 0.0218
+    },
+    "counterfactual_scored_units": 20801.8,
+    "effect_scored_units": 4620.2,
+    "placebo_space": {
+     "n_run": 505,
+     "n_dropped": {
+      "error": 0,
+      "no_ratio": 0,
+      "not_converged": 14
+     },
+     "n_kept": 491,
+     "n_eligible_prefit": 76,
+     "prefit_cut_rmspe": 0.0,
+     "p_restricted": 0.351,
+     "p_unrestricted": 0.055
+    },
+    "leave_one_donor_out": {
+     "donors": {
+      "01005000": {
+       "weight": 0.002,
+       "effect_scored_units": 4662.8,
+       "converged": true
+      },
+      "01034000": {
+       "weight": 0.002,
+       "effect_scored_units": 4650.1,
+       "converged": true
+      },
+      "01141000": {
+       "weight": 0.002,
+       "effect_scored_units": 4644.2,
+       "converged": true
+      },
+      "01168000": {
+       "weight": 0.002,
+       "effect_scored_units": 4617.4,
+       "converged": true
+      },
+      "01259000": {
+       "weight": 0.002,
+       "effect_scored_units": 4640.0,
+       "converged": true
+      },
+      "01334000": {
+       "weight": 0.002,
+       "effect_scored_units": 4681.3,
+       "converged": true
+      },
+      "01335000": {
+       "weight": 0.002,
+       "effect_scored_units": 4592.4,
+       "converged": true
+      },
+      "01388000": {
+       "weight": 0.0011,
+       "effect_scored_units": 4668.3,
+       "converged": true
+      },
+      "01409000": {
+       "weight": 0.002,
+       "effect_scored_units": 4609.8,
+       "converged": true
+      },
+      "01494000": {
+       "weight": 0.002,
+       "effect_scored_units": 4682.8,
+       "converged": true
+      },
+      "01495000": {
+       "weight": 0.002,
+       "effect_scored_units": 4586.4,
+       "converged": true
+      },
+      "05039000": {
+       "weight": 0.002,
+       "effect_scored_units": 4561.1,
+       "converged": true
+      },
+      "05173000": {
+       "weight": 0.002,
+       "effect_scored_units": 4607.2,
+       "converged": true
+      },
+      "05282000": {
+       "weight": 0.002,
+       "effect_scored_units": 4548.9,
+       "converged": true
+      },
+      "05315000": {
+       "weight": 0.002,
+       "effect_scored_units": 4631.8,
+       "converged": true
+      },
+      "05344000": {
+       "weight": 0.002,
+       "effect_scored_units": 4511.9,
+       "converged": true
+      },
+      "05492000": {
+       "weight": 0.002,
+       "effect_scored_units": 4580.1,
+       "converged": true
+      },
+      "10121000": {
+       "weight": 0.002,
+       "effect_scored_units": 4581.5,
+       "converged": true
+      },
+      "10225000": {
+       "weight": 0.0017,
+       "effect_scored_units": 4591.4,
+       "converged": true
+      },
+      "12003000": {
+       "weight": 0.002,
+       "effect_scored_units": 4689.8,
+       "converged": true
+      },
+      "12015000": {
+       "weight": 0.002,
+       "effect_scored_units": 4535.6,
+       "converged": true
+      },
+      "12041000": {
+       "weight": 0.0013,
+       "effect_scored_units": 4658.9,
+       "converged": true
+      },
+      "12075000": {
+       "weight": 0.0434,
+       "effect_scored_units": 3000.1,
+       "converged": true
+      },
+      "12139000": {
+       "weight": 0.002,
+       "effect_scored_units": 4760.2,
+       "converged": true
+      },
+      "12141000": {
+       "weight": 0.002,
+       "effect_scored_units": 4569.3,
+       "converged": true
+      },
+      "12155000": {
+       "weight": 0.0063,
+       "effect_scored_units": 4622.0,
+       "converged": true
+      },
+      "12159000": {
+       "weight": 0.002,
+       "effect_scored_units": 4656.2,
+       "converged": true
+      },
+      "12161000": {
+       "weight": 0.002,
+       "effect_scored_units": 4565.5,
+       "converged": true
+      },
+      "12187000": {
+       "weight": 0.0019,
+       "effect_scored_units": 4596.5,
+       "converged": true
+      },
+      "12195000": {
+       "weight": 0.002,
+       "effect_scored_units": 4619.6,
+       "converged": true
+      },
+      "12333000": {
+       "weight": 0.002,
+       "effect_scored_units": 4710.6,
+       "converged": true
+      },
+      "12353000": {
+       "weight": 0.002,
+       "effect_scored_units": 4663.9,
+       "converged": true
+      },
+      "12363000": {
+       "weight": 0.0048,
+       "effect_scored_units": 4208.7,
+       "converged": true
+      },
+      "12377000": {
+       "weight": 0.002,
+       "effect_scored_units": 4765.3,
+       "converged": true
+      },
+      "12395000": {
+       "weight": 0.002,
+       "effect_scored_units": 4678.4,
+       "converged": true
+      },
+      "12445000": {
+       "weight": 0.002,
+       "effect_scored_units": 4674.8,
+       "converged": true
+      },
+      "12487000": {
+       "weight": 0.0043,
+       "effect_scored_units": 4630.7,
+       "converged": true
+      },
+      "12521000": {
+       "weight": 0.002,
+       "effect_scored_units": 4602.5,
+       "converged": true
+      },
+      "12535000": {
+       "weight": 0.002,
+       "effect_scored_units": 4537.9,
+       "converged": true
+      },
+      "12547000": {
+       "weight": 0.002,
+       "effect_scored_units": 4671.0,
+       "converged": true
+      },
+      "12587000": {
+       "weight": 0.002,
+       "effect_scored_units": 4605.3,
+       "converged": true
+      },
+      "12621000": {
+       "weight": 0.0021,
+       "effect_scored_units": 4601.0,
+       "converged": true
+      },
+      "12651000": {
+       "weight": 0.002,
+       "effect_scored_units": 4601.4,
+       "converged": true
+      },
+      "12661000": {
+       "weight": 0.002,
+       "effect_scored_units": 4781.8,
+       "converged": true
+      },
+      "12685000": {
+       "weight": 0.002,
+       "effect_scored_units": 4616.6,
+       "converged": true
+      },
+      "12713000": {
+       "weight": 0.002,
+       "effect_scored_units": 4589.3,
+       "converged": true
+      },
+      "12729000": {
+       "weight": 0.002,
+       "effect_scored_units": 4564.8,
+       "converged": true
+      },
+      "12755000": {
+       "weight": 0.0566,
+       "effect_scored_units": 4595.1,
+       "converged": true
+      },
+      "12759000": {
+       "weight": 0.002,
+       "effect_scored_units": 4571.8,
+       "converged": true
+      },
+      "12769000": {
+       "weight": 0.002,
+       "effect_scored_units": 4733.4,
+       "converged": true
+      },
+      "12775000": {
+       "weight": 0.0017,
+       "effect_scored_units": 4704.0,
+       "converged": true
+      },
+      "12803000": {
+       "weight": 0.002,
+       "effect_scored_units": 4630.0,
+       "converged": true
+      },
+      "12807000": {
+       "weight": 0.002,
+       "effect_scored_units": 4649.4,
+       "converged": true
+      },
+      "12813000": {
+       "weight": 0.002,
+       "effect_scored_units": 4750.8,
+       "converged": true
+      },
+      "12821000": {
+       "weight": 0.002,
+       "effect_scored_units": 4515.0,
+       "converged": true
+      },
+      "12831000": {
+       "weight": 0.001,
+       "effect_scored_units": 4730.3,
+       "converged": true
+      },
+      "12835000": {
+       "weight": 0.002,
+       "effect_scored_units": 4645.4,
+       "converged": true
+      },
+      "12869000": {
+       "weight": 0.002,
+       "effect_scored_units": 4626.8,
+       "converged": true
+      },
+      "12871000": {
+       "weight": 0.002,
+       "effect_scored_units": 4545.6,
+       "converged": true
+      },
+      "12875000": {
+       "weight": 0.002,
+       "effect_scored_units": 4749.7,
+       "converged": true
+      },
+      "12893000": {
+       "weight": 0.0118,
+       "effect_scored_units": 4667.5,
+       "converged": true
+      },
+      "12909000": {
+       "weight": 0.002,
+       "effect_scored_units": 4618.1,
+       "converged": true
+      },
+      "13035000": {
+       "weight": 0.002,
+       "effect_scored_units": 4605.7,
+       "converged": true
+      },
+      "13038000": {
+       "weight": 0.002,
+       "effect_scored_units": 4605.5,
+       "converged": true
+      },
+      "13058000": {
+       "weight": 0.002,
+       "effect_scored_units": 4529.3,
+       "converged": true
+      },
+      "13059000": {
+       "weight": 0.002,
+       "effect_scored_units": 4533.8,
+       "converged": true
+      },
+      "13110000": {
+       "weight": 0.002,
+       "effect_scored_units": 4665.9,
+       "converged": true
+      },
+      "13141000": {
+       "weight": 0.002,
+       "effect_scored_units": 4710.2,
+       "converged": true
+      },
+      "13156000": {
+       "weight": 0.0017,
+       "effect_scored_units": 4586.5,
+       "converged": true
+      },
+      "13174000": {
+       "weight": 0.002,
+       "effect_scored_units": 4631.1,
+       "converged": true
+      },
+      "13186000": {
+       "weight": 0.002,
+       "effect_scored_units": 4634.7,
+       "converged": true
+      },
+      "13228000": {
+       "weight": 0.002,
+       "effect_scored_units": 4536.5,
+       "converged": true
+      },
+      "13229000": {
+       "weight": 0.0017,
+       "effect_scored_units": 4587.9,
+       "converged": true
+      },
+      "13258000": {
+       "weight": 0.002,
+       "effect_scored_units": 4777.4,
+       "converged": true
+      },
+      "13270000": {
+       "weight": 0.002,
+       "effect_scored_units": 4679.0,
+       "converged": true
+      },
+      "13289000": {
+       "weight": 0.002,
+       "effect_scored_units": 4568.1,
+       "converged": true
+      },
+      "13294000": {
+       "weight": 0.0012,
+       "effect_scored_units": 4562.1,
+       "converged": true
+      },
+      "13297000": {
+       "weight": 0.002,
+       "effect_scored_units": 4549.9,
+       "converged": true
+      },
+      "13310000": {
+       "weight": 0.002,
+       "effect_scored_units": 4575.9,
+       "converged": true
+      },
+      "13322000": {
+       "weight": 0.002,
+       "effect_scored_units": 4679.0,
+       "converged": true
+      },
+      "13332000": {
+       "weight": 0.002,
+       "effect_scored_units": 4593.6,
+       "converged": true
+      },
+      "13346000": {
+       "weight": 0.002,
+       "effect_scored_units": 4675.9,
+       "converged": true
+      },
+      "13355000": {
+       "weight": 0.002,
+       "effect_scored_units": 4592.0,
+       "converged": true
+      },
+      "13390000": {
+       "weight": 0.002,
+       "effect_scored_units": 4586.9,
+       "converged": true
+      },
+      "13410000": {
+       "weight": 0.002,
+       "effect_scored_units": 4651.9,
+       "converged": true
+      },
+      "13416000": {
+       "weight": 0.002,
+       "effect_scored_units": 4723.2,
+       "converged": true
+      },
+      "13518000": {
+       "weight": 0.002,
+       "effect_scored_units": 4581.2,
+       "converged": true
+      },
+      "13541000": {
+       "weight": 0.0059,
+       "effect_scored_units": 4612.8,
+       "converged": true
+      },
+      "13553000": {
+       "weight": 0.002,
+       "effect_scored_units": 4579.6,
+       "converged": true
+      },
+      "13585000": {
+       "weight": 0.002,
+       "effect_scored_units": 4708.0,
+       "converged": true
+      },
+      "13596000": {
+       "weight": 0.0022,
+       "effect_scored_units": 4561.0,
+       "converged": true
+      },
+      "13688000": {
+       "weight": 0.002,
+       "effect_scored_units": 4537.5,
+       "converged": true
+      },
+      "13692000": {
+       "weight": 0.002,
+       "effect_scored_units": 4625.3,
+       "converged": true
+      },
+      "13703000": {
+       "weight": 0.002,
+       "effect_scored_units": 4525.5,
+       "converged": true
+      },
+      "13706000": {
+       "weight": 0.002,
+       "effect_scored_units": 4626.7,
+       "converged": true
+      },
+      "13709000": {
+       "weight": 0.002,
+       "effect_scored_units": 4657.7,
+       "converged": true
+      },
+      "13727000": {
+       "weight": 0.002,
+       "effect_scored_units": 4591.1,
+       "converged": true
+      },
+      "13731000": {
+       "weight": 0.002,
+       "effect_scored_units": 4561.5,
+       "converged": true
+      },
+      "13742000": {
+       "weight": 0.002,
+       "effect_scored_units": 4494.5,
+       "converged": true
+      },
+      "21045000": {
+       "weight": 0.0019,
+       "effect_scored_units": 4610.2,
+       "converged": true
+      },
+      "21063000": {
+       "weight": 0.002,
+       "effect_scored_units": 4653.7,
+       "converged": true
+      },
+      "21301000": {
+       "weight": 0.002,
+       "effect_scored_units": 4523.2,
+       "converged": true
+      },
+      "21313000": {
+       "weight": 0.1117,
+       "effect_scored_units": 5573.1,
+       "converged": true
+      },
+      "21377000": {
+       "weight": 0.002,
+       "effect_scored_units": 4640.0,
+       "converged": true
+      },
+      "21392000": {
+       "weight": 0.0019,
+       "effect_scored_units": 4533.4,
+       "converged": true
+      },
+      "21396000": {
+       "weight": 0.0021,
+       "effect_scored_units": 4654.1,
+       "converged": true
+      },
+      "21461000": {
+       "weight": 0.002,
+       "effect_scored_units": 4648.0,
+       "converged": true
+      },
+      "21466000": {
+       "weight": 0.002,
+       "effect_scored_units": 4530.2,
+       "converged": true
+      },
+      "21525000": {
+       "weight": 0.002,
+       "effect_scored_units": 4561.4,
+       "converged": true
+      },
+      "22073000": {
+       "weight": 0.0019,
+       "effect_scored_units": 4661.1,
+       "converged": true
+      },
+      "22091000": {
+       "weight": 0.0045,
+       "effect_scored_units": 4603.7,
+       "converged": true
+      },
+      "22339000": {
+       "weight": 0.002,
+       "effect_scored_units": 4584.9,
+       "converged": true
+      },
+      "22373000": {
+       "weight": 0.002,
+       "effect_scored_units": 4593.2,
+       "converged": true
+      },
+      "22375000": {
+       "weight": 0.002,
+       "effect_scored_units": 4601.6,
+       "converged": true
+      },
+      "22483000": {
+       "weight": 0.002,
+       "effect_scored_units": 4646.5,
+       "converged": true
+      },
+      "22601000": {
+       "weight": 0.002,
+       "effect_scored_units": 4692.9,
+       "converged": true
+      },
+      "22651000": {
+       "weight": 0.002,
+       "effect_scored_units": 4564.8,
+       "converged": true
+      },
+      "22675000": {
+       "weight": 0.002,
+       "effect_scored_units": 4620.8,
+       "converged": true
+      },
+      "24017000": {
+       "weight": 0.002,
+       "effect_scored_units": 4604.6,
+       "converged": true
+      },
+      "24025000": {
+       "weight": 0.002,
+       "effect_scored_units": 4578.4,
+       "converged": true
+      },
+      "24253000": {
+       "weight": 0.0185,
+       "effect_scored_units": 4574.3,
+       "converged": true
+      },
+      "24257000": {
+       "weight": 0.002,
+       "effect_scored_units": 4690.8,
+       "converged": true
+      },
+      "24289000": {
+       "weight": 0.002,
+       "effect_scored_units": 4540.8,
+       "converged": true
+      },
+      "24549000": {
+       "weight": 0.002,
+       "effect_scored_units": 4625.2,
+       "converged": true
+      },
+      "24633000": {
+       "weight": 0.0059,
+       "effect_scored_units": 4709.8,
+       "converged": true
+      },
+      "24717000": {
+       "weight": 0.002,
+       "effect_scored_units": 4564.9,
+       "converged": true
+      },
+      "28285000": {
+       "weight": 0.002,
+       "effect_scored_units": 4645.1,
+       "converged": true
+      },
+      "28405000": {
+       "weight": 0.002,
+       "effect_scored_units": 4602.7,
+       "converged": true
+      },
+      "28529000": {
+       "weight": 0.002,
+       "effect_scored_units": 4643.7,
+       "converged": true
+      },
+      "28577000": {
+       "weight": 0.002,
+       "effect_scored_units": 4571.2,
+       "converged": true
+      },
+      "37003000": {
+       "weight": 0.002,
+       "effect_scored_units": 4547.2,
+       "converged": true
+      },
+      "37019000": {
+       "weight": 0.002,
+       "effect_scored_units": 4597.6,
+       "converged": true
+      },
+      "37021000": {
+       "weight": 0.002,
+       "effect_scored_units": 4726.2,
+       "converged": true
+      },
+      "37072000": {
+       "weight": 0.002,
+       "effect_scored_units": 4622.2,
+       "converged": true
+      },
+      "37075000": {
+       "weight": 0.002,
+       "effect_scored_units": 4524.5,
+       "converged": true
+      },
+      "37078000": {
+       "weight": 0.002,
+       "effect_scored_units": 4714.8,
+       "converged": true
+      },
+      "37079000": {
+       "weight": 0.0019,
+       "effect_scored_units": 4564.3,
+       "converged": true
+      },
+      "37081000": {
+       "weight": 0.002,
+       "effect_scored_units": 4597.2,
+       "converged": true
+      },
+      "37084000": {
+       "weight": 0.002,
+       "effect_scored_units": 4551.3,
+       "converged": true
+      },
+      "37100000": {
+       "weight": 0.002,
+       "effect_scored_units": 4587.6,
+       "converged": true
+      },
+      "37109000": {
+       "weight": 0.002,
+       "effect_scored_units": 4618.7,
+       "converged": true
+      },
+      "37110000": {
+       "weight": 0.002,
+       "effect_scored_units": 4483.3,
+       "converged": true
+      },
+      "37120000": {
+       "weight": 0.002,
+       "effect_scored_units": 4584.5,
+       "converged": true
+      },
+      "37140000": {
+       "weight": 0.002,
+       "effect_scored_units": 4519.6,
+       "converged": true
+      },
+      "37145000": {
+       "weight": 0.002,
+       "effect_scored_units": 4560.7,
+       "converged": true
+      },
+      "37149000": {
+       "weight": 0.0018,
+       "effect_scored_units": 4606.0,
+       "converged": true
+      },
+      "37152000": {
+       "weight": 0.002,
+       "effect_scored_units": 4530.3,
+       "converged": true
+      },
+      "37164000": {
+       "weight": 0.002,
+       "effect_scored_units": 4698.5,
+       "converged": true
+      },
+      "37202000": {
+       "weight": 0.002,
+       "effect_scored_units": 4626.3,
+       "converged": true
+      },
+      "37206000": {
+       "weight": 0.002,
+       "effect_scored_units": 4579.0,
+       "converged": true
+      },
+      "37211000": {
+       "weight": 0.002,
+       "effect_scored_units": 4680.6,
+       "converged": true
+      },
+      "37216000": {
+       "weight": 0.002,
+       "effect_scored_units": 4573.2,
+       "converged": true
+      },
+      "37218000": {
+       "weight": 0.002,
+       "effect_scored_units": 4584.3,
+       "converged": true
+      },
+      "37233000": {
+       "weight": 0.002,
+       "effect_scored_units": 4620.4,
+       "converged": true
+      },
+      "37236000": {
+       "weight": 0.002,
+       "effect_scored_units": 4592.5,
+       "converged": true
+      },
+      "37237000": {
+       "weight": 0.002,
+       "effect_scored_units": 4608.3,
+       "converged": true
+      },
+      "37242000": {
+       "weight": 0.002,
+       "effect_scored_units": 4575.8,
+       "converged": true
+      },
+      "37248000": {
+       "weight": 0.002,
+       "effect_scored_units": 4581.4,
+       "converged": true
+      },
+      "37257000": {
+       "weight": 0.002,
+       "effect_scored_units": 4580.7,
+       "converged": true
+      },
+      "37260000": {
+       "weight": 0.002,
+       "effect_scored_units": 4631.0,
+       "converged": true
+      },
+      "37277000": {
+       "weight": 0.002,
+       "effect_scored_units": 4624.2,
+       "converged": true
+      },
+      "37280000": {
+       "weight": 0.002,
+       "effect_scored_units": 4631.2,
+       "converged": true
+      },
+      "37289000": {
+       "weight": 0.0081,
+       "effect_scored_units": 4626.0,
+       "converged": true
+      },
+      "37290000": {
+       "weight": 0.002,
+       "effect_scored_units": 4596.4,
+       "converged": true
+      },
+      "37338000": {
+       "weight": 0.002,
+       "effect_scored_units": 4669.0,
+       "converged": true
+      },
+      "37353000": {
+       "weight": 0.002,
+       "effect_scored_units": 4599.6,
+       "converged": true
+      },
+      "37398000": {
+       "weight": 0.0187,
+       "effect_scored_units": 4612.2,
+       "converged": true
+      },
+      "37409000": {
+       "weight": 0.002,
+       "effect_scored_units": 4626.9,
+       "converged": true
+      },
+      "37413000": {
+       "weight": 0.002,
+       "effect_scored_units": 4593.9,
+       "converged": true
+      },
+      "37430000": {
+       "weight": 0.002,
+       "effect_scored_units": 4625.9,
+       "converged": true
+      },
+      "37442000": {
+       "weight": 0.002,
+       "effect_scored_units": 4670.5,
+       "converged": true
+      },
+      "37469000": {
+       "weight": 0.002,
+       "effect_scored_units": 4570.5,
+       "converged": true
+      },
+      "37482000": {
+       "weight": 0.002,
+       "effect_scored_units": 4607.0,
+       "converged": true
+      },
+      "37490000": {
+       "weight": 0.002,
+       "effect_scored_units": 4612.9,
+       "converged": true
+      },
+      "37500000": {
+       "weight": 0.002,
+       "effect_scored_units": 4643.9,
+       "converged": true
+      },
+      "37507000": {
+       "weight": 0.002,
+       "effect_scored_units": 4644.6,
+       "converged": true
+      },
+      "37555000": {
+       "weight": 0.002,
+       "effect_scored_units": 4594.7,
+       "converged": true
+      },
+      "37601000": {
+       "weight": 0.002,
+       "effect_scored_units": 4593.5,
+       "converged": true
+      },
+      "37615000": {
+       "weight": 0.002,
+       "effect_scored_units": 4614.2,
+       "converged": true
+      },
+      "37618000": {
+       "weight": 0.002,
+       "effect_scored_units": 4590.9,
+       "converged": true
+      },
+      "37636000": {
+       "weight": 0.0017,
+       "effect_scored_units": 4575.3,
+       "converged": true
+      },
+      "37641000": {
+       "weight": 0.0578,
+       "effect_scored_units": 4639.4,
+       "converged": true
+      },
+      "40051000": {
+       "weight": 0.002,
+       "effect_scored_units": 4620.0,
+       "converged": true
+      },
+      "40132000": {
+       "weight": 0.002,
+       "effect_scored_units": 4654.0,
+       "converged": true
+      },
+      "40323000": {
+       "weight": 0.002,
+       "effect_scored_units": 4613.9,
+       "converged": true
+      },
+      "40429000": {
+       "weight": 0.002,
+       "effect_scored_units": 4497.9,
+       "converged": true
+      },
+      "40455000": {
+       "weight": 0.002,
+       "effect_scored_units": 4578.0,
+       "converged": true
+      },
+      "40489000": {
+       "weight": 0.002,
+       "effect_scored_units": 4592.1,
+       "converged": true
+      },
+      "40638000": {
+       "weight": 0.002,
+       "effect_scored_units": 4663.2,
+       "converged": true
+      },
+      "40655000": {
+       "weight": 0.002,
+       "effect_scored_units": 4652.2,
+       "converged": true
+      },
+      "45007000": {
+       "weight": 0.0014,
+       "effect_scored_units": 4655.8,
+       "converged": true
+      },
+      "45015000": {
+       "weight": 0.002,
+       "effect_scored_units": 4674.2,
+       "converged": true
+      },
+      "45041000": {
+       "weight": 0.002,
+       "effect_scored_units": 4499.5,
+       "converged": true
+      },
+      "45047000": {
+       "weight": 0.002,
+       "effect_scored_units": 4741.4,
+       "converged": true
+      },
+      "45097000": {
+       "weight": 0.002,
+       "effect_scored_units": 4627.7,
+       "converged": true
+      },
+      "45099000": {
+       "weight": 0.002,
+       "effect_scored_units": 4707.4,
+       "converged": true
+      },
+      "45133000": {
+       "weight": 0.002,
+       "effect_scored_units": 4643.8,
+       "converged": true
+      },
+      "45163000": {
+       "weight": 0.002,
+       "effect_scored_units": 4644.8,
+       "converged": true
+      },
+      "45199000": {
+       "weight": 0.0022,
+       "effect_scored_units": 4634.1,
+       "converged": true
+      },
+      "45227000": {
+       "weight": 0.002,
+       "effect_scored_units": 4592.3,
+       "converged": true
+      },
+      "45245000": {
+       "weight": 0.002,
+       "effect_scored_units": 4641.2,
+       "converged": true
+      },
+      "45283000": {
+       "weight": 0.002,
+       "effect_scored_units": 4587.8,
+       "converged": true
+      },
+      "45311000": {
+       "weight": 0.002,
+       "effect_scored_units": 4583.8,
+       "converged": true
+      },
+      "45329000": {
+       "weight": 0.002,
+       "effect_scored_units": 4734.3,
+       "converged": true
+      },
+      "45345000": {
+       "weight": 0.002,
+       "effect_scored_units": 4617.8,
+       "converged": true
+      },
+      "45347000": {
+       "weight": 0.0011,
+       "effect_scored_units": 4609.7,
+       "converged": true
+      },
+      "45437000": {
+       "weight": 0.0029,
+       "effect_scored_units": 4498.8,
+       "converged": true
+      },
+      "45441000": {
+       "weight": 0.002,
+       "effect_scored_units": 4559.9,
+       "converged": true
+      },
+      "45447000": {
+       "weight": 0.002,
+       "effect_scored_units": 4591.6,
+       "converged": true
+      },
+      "45483000": {
+       "weight": 0.002,
+       "effect_scored_units": 4681.0,
+       "converged": true
+      },
+      "45507000": {
+       "weight": 0.002,
+       "effect_scored_units": 4496.9,
+       "converged": true
+      },
+      "45517000": {
+       "weight": 0.002,
+       "effect_scored_units": 4533.4,
+       "converged": true
+      },
+      "45565000": {
+       "weight": 0.002,
+       "effect_scored_units": 4651.3,
+       "converged": true
+      },
+      "45597000": {
+       "weight": 0.0016,
+       "effect_scored_units": 4664.0,
+       "converged": true
+      },
+      "45685000": {
+       "weight": 0.002,
+       "effect_scored_units": 4633.8,
+       "converged": true
+      },
+      "47077000": {
+       "weight": 0.002,
+       "effect_scored_units": 4632.9,
+       "converged": true
+      },
+      "47127000": {
+       "weight": 0.002,
+       "effect_scored_units": 4581.6,
+       "converged": true
+      },
+      "47283000": {
+       "weight": 0.002,
+       "effect_scored_units": 4706.2,
+       "converged": true
+      },
+      "47419000": {
+       "weight": 0.002,
+       "effect_scored_units": 4609.8,
+       "converged": true
+      },
+      "47439000": {
+       "weight": 0.002,
+       "effect_scored_units": 4585.9,
+       "converged": true
+      },
+      "47441000": {
+       "weight": 0.002,
+       "effect_scored_units": 4594.1,
+       "converged": true
+      },
+      "47447000": {
+       "weight": 0.002,
+       "effect_scored_units": 4574.7,
+       "converged": true
+      },
+      "47505000": {
+       "weight": 0.002,
+       "effect_scored_units": 4727.8,
+       "converged": true
+      },
+      "47523000": {
+       "weight": 0.002,
+       "effect_scored_units": 4597.7,
+       "converged": true
+      },
+      "47595000": {
+       "weight": 0.002,
+       "effect_scored_units": 4699.8,
+       "converged": true
+      },
+      "47603000": {
+       "weight": 0.002,
+       "effect_scored_units": 4529.1,
+       "converged": true
+      },
+      "47605000": {
+       "weight": 0.002,
+       "effect_scored_units": 4712.5,
+       "converged": true
+      },
+      "47729000": {
+       "weight": 0.0019,
+       "effect_scored_units": 4597.7,
+       "converged": true
+      },
+      "47777000": {
+       "weight": 0.0014,
+       "effect_scored_units": 4623.7,
+       "converged": true
+      },
+      "47797000": {
+       "weight": 0.002,
+       "effect_scored_units": 4562.0,
+       "converged": true
+      },
+      "47813000": {
+       "weight": 0.002,
+       "effect_scored_units": 4559.2,
+       "converged": true
+      },
+      "47907000": {
+       "weight": 0.002,
+       "effect_scored_units": 4635.0,
+       "converged": true
+      },
+      "48009500": {
+       "weight": 0.002,
+       "effect_scored_units": 4659.8,
+       "converged": true
+      },
+      "48013500": {
+       "weight": 0.0016,
+       "effect_scored_units": 4604.6,
+       "converged": true
+      },
+      "48033000": {
+       "weight": 0.002,
+       "effect_scored_units": 4628.4,
+       "converged": true
+      },
+      "48088000": {
+       "weight": 0.002,
+       "effect_scored_units": 4576.8,
+       "converged": true
+      },
+      "48096000": {
+       "weight": 0.002,
+       "effect_scored_units": 4564.9,
+       "converged": true
+      },
+      "48104500": {
+       "weight": 0.002,
+       "effect_scored_units": 4516.8,
+       "converged": true
+      },
+      "48115000": {
+       "weight": 0.0021,
+       "effect_scored_units": 4606.7,
+       "converged": true
+      },
+      "48116500": {
+       "weight": 0.002,
+       "effect_scored_units": 4566.8,
+       "converged": true
+      },
+      "48119000": {
+       "weight": 0.0036,
+       "effect_scored_units": 4581.5,
+       "converged": true
+      },
+      "48127000": {
+       "weight": 0.002,
+       "effect_scored_units": 4469.4,
+       "converged": true
+      },
+      "48138500": {
+       "weight": 0.002,
+       "effect_scored_units": 4603.0,
+       "converged": true
+      },
+      "48143000": {
+       "weight": 0.002,
+       "effect_scored_units": 4606.0,
+       "converged": true
+      },
+      "48147500": {
+       "weight": 0.021,
+       "effect_scored_units": 5393.0,
+       "converged": true
+      },
+      "48154000": {
+       "weight": 0.002,
+       "effect_scored_units": 4540.9,
+       "converged": true
+      },
+      "48174000": {
+       "weight": 0.002,
+       "effect_scored_units": 4597.1,
+       "converged": true
+      },
+      "48181000": {
+       "weight": 0.002,
+       "effect_scored_units": 4619.3,
+       "converged": true
+      },
+      "48186000": {
+       "weight": 0.002,
+       "effect_scored_units": 4669.8,
+       "converged": true
+      },
+      "48208500": {
+       "weight": 0.002,
+       "effect_scored_units": 4567.3,
+       "converged": true
+      },
+      "48212500": {
+       "weight": 0.0017,
+       "effect_scored_units": 4607.9,
+       "converged": true
+      },
+      "48240500": {
+       "weight": 0.002,
+       "effect_scored_units": 4539.1,
+       "converged": true
+      },
+      "48244500": {
+       "weight": 0.0036,
+       "effect_scored_units": 4690.1,
+       "converged": true
+      },
+      "48246500": {
+       "weight": 0.002,
+       "effect_scored_units": 4575.4,
+       "converged": true
+      },
+      "48259000": {
+       "weight": 0.002,
+       "effect_scored_units": 4635.9,
+       "converged": true
+      },
+      "48273000": {
+       "weight": 0.002,
+       "effect_scored_units": 4508.6,
+       "converged": true
+      },
+      "48297000": {
+       "weight": 0.002,
+       "effect_scored_units": 4535.0,
+       "converged": true
+      },
+      "48297500": {
+       "weight": 0.002,
+       "effect_scored_units": 4573.8,
+       "converged": true
+      },
+      "48298000": {
+       "weight": 0.002,
+       "effect_scored_units": 4547.7,
+       "converged": true
+      },
+      "48312500": {
+       "weight": 0.002,
+       "effect_scored_units": 4595.6,
+       "converged": true
+      },
+      "48322500": {
+       "weight": 0.0023,
+       "effect_scored_units": 4470.2,
+       "converged": true
+      },
+      "48339500": {
+       "weight": 0.002,
+       "effect_scored_units": 4709.0,
+       "converged": true
+      },
+      "48368000": {
+       "weight": 0.002,
+       "effect_scored_units": 4747.4,
+       "converged": true
+      },
+      "48394500": {
+       "weight": 0.002,
+       "effect_scored_units": 4552.0,
+       "converged": true
+      },
+      "48397000": {
+       "weight": 0.002,
+       "effect_scored_units": 4555.7,
+       "converged": true
+      },
+      "48399000": {
+       "weight": 0.002,
+       "effect_scored_units": 4698.1,
+       "converged": true
+      },
+      "48410000": {
+       "weight": 0.002,
+       "effect_scored_units": 4558.1,
+       "converged": true
+      },
+      "48423000": {
+       "weight": 0.002,
+       "effect_scored_units": 4660.6,
+       "converged": true
+      },
+      "48435000": {
+       "weight": 0.002,
+       "effect_scored_units": 4516.6,
+       "converged": true
+      },
+      "48446000": {
+       "weight": 0.002,
+       "effect_scored_units": 4548.8,
+       "converged": true
+      },
+      "48448000": {
+       "weight": 0.002,
+       "effect_scored_units": 4560.6,
+       "converged": true
+      },
+      "48460000": {
+       "weight": 0.003,
+       "effect_scored_units": 4800.3,
+       "converged": true
+      },
+      "48468000": {
+       "weight": 0.002,
+       "effect_scored_units": 4646.0,
+       "converged": true
+      },
+      "48473500": {
+       "weight": 0.002,
+       "effect_scored_units": 4606.9,
+       "converged": true
+      },
+      "48484500": {
+       "weight": 0.0218,
+       "effect_scored_units": 4536.2,
+       "converged": true
+      },
+      "48495000": {
+       "weight": 0.002,
+       "effect_scored_units": 4617.0,
+       "converged": true
+      },
+      "48540000": {
+       "weight": 0.002,
+       "effect_scored_units": 4632.3,
+       "converged": true
+      },
+      "48548000": {
+       "weight": 0.002,
+       "effect_scored_units": 4707.2,
+       "converged": true
+      },
+      "48599500": {
+       "weight": 0.002,
+       "effect_scored_units": 4646.3,
+       "converged": true
+      },
+      "48609000": {
+       "weight": 0.002,
+       "effect_scored_units": 4639.5,
+       "converged": true
+      },
+      "48618000": {
+       "weight": 0.0011,
+       "effect_scored_units": 4623.8,
+       "converged": true
+      },
+      "48618500": {
+       "weight": 0.002,
+       "effect_scored_units": 4763.2,
+       "converged": true
+      },
+      "48632500": {
+       "weight": 0.002,
+       "effect_scored_units": 4629.4,
+       "converged": true
+      },
+      "48678500": {
+       "weight": 0.0013,
+       "effect_scored_units": 4666.7,
+       "converged": true
+      },
+      "48690500": {
+       "weight": 0.002,
+       "effect_scored_units": 4572.4,
+       "converged": true
+      },
+      "48708000": {
+       "weight": 0.002,
+       "effect_scored_units": 4662.4,
+       "converged": true
+      },
+      "48715500": {
+       "weight": 0.002,
+       "effect_scored_units": 4580.8,
+       "converged": true
+      },
+      "48730000": {
+       "weight": 0.002,
+       "effect_scored_units": 4666.2,
+       "converged": true
+      },
+      "48774500": {
+       "weight": 0.002,
+       "effect_scored_units": 4608.4,
+       "converged": true
+      },
+      "51033000": {
+       "weight": 0.002,
+       "effect_scored_units": 4609.8,
+       "converged": true
+      },
+      "51041000": {
+       "weight": 0.002,
+       "effect_scored_units": 4708.0,
+       "converged": true
+      },
+      "51051000": {
+       "weight": 0.002,
+       "effect_scored_units": 4689.0,
+       "converged": true
+      },
+      "51063000": {
+       "weight": 0.0032,
+       "effect_scored_units": 4551.5,
+       "converged": true
+      },
+      "51089000": {
+       "weight": 0.002,
+       "effect_scored_units": 4501.6,
+       "converged": true
+      },
+      "51113000": {
+       "weight": 0.002,
+       "effect_scored_units": 4711.1,
+       "converged": true
+      },
+      "51117000": {
+       "weight": 0.002,
+       "effect_scored_units": 4652.7,
+       "converged": true
+      },
+      "51171000": {
+       "weight": 0.002,
+       "effect_scored_units": 4568.5,
+       "converged": true
+      },
+      "51177000": {
+       "weight": 0.002,
+       "effect_scored_units": 4539.8,
+       "converged": true
+      },
+      "51287000": {
+       "weight": 0.002,
+       "effect_scored_units": 4631.9,
+       "converged": true
+      },
+      "51289000": {
+       "weight": 0.002,
+       "effect_scored_units": 4709.9,
+       "converged": true
+      },
+      "51305000": {
+       "weight": 0.002,
+       "effect_scored_units": 4641.1,
+       "converged": true
+      },
+      "51307000": {
+       "weight": 0.002,
+       "effect_scored_units": 4537.2,
+       "converged": true
+      },
+      "51341000": {
+       "weight": 0.0013,
+       "effect_scored_units": 4534.5,
+       "converged": true
+      },
+      "51363000": {
+       "weight": 0.002,
+       "effect_scored_units": 4557.6,
+       "converged": true
+      },
+      "51367000": {
+       "weight": 0.002,
+       "effect_scored_units": 4486.0,
+       "converged": true
+      },
+      "51403000": {
+       "weight": 0.002,
+       "effect_scored_units": 4625.7,
+       "converged": true
+      },
+      "51405000": {
+       "weight": 0.002,
+       "effect_scored_units": 4557.8,
+       "converged": true
+      },
+      "51475000": {
+       "weight": 0.002,
+       "effect_scored_units": 4592.9,
+       "converged": true
+      },
+      "51499000": {
+       "weight": 0.002,
+       "effect_scored_units": 4641.5,
+       "converged": true
+      },
+      "51507000": {
+       "weight": 0.002,
+       "effect_scored_units": 4668.1,
+       "converged": true
+      },
+      "51513000": {
+       "weight": 0.002,
+       "effect_scored_units": 4538.8,
+       "converged": true
+      },
+      "51535000": {
+       "weight": 0.002,
+       "effect_scored_units": 4585.6,
+       "converged": true
+      },
+      "51539000": {
+       "weight": 0.0019,
+       "effect_scored_units": 4553.8,
+       "converged": true
+      },
+      "51563000": {
+       "weight": 0.002,
+       "effect_scored_units": 4581.1,
+       "converged": true
+      },
+      "51635000": {
+       "weight": 0.002,
+       "effect_scored_units": 4604.8,
+       "converged": true
+      },
+      "51641000": {
+       "weight": 0.002,
+       "effect_scored_units": 4591.6,
+       "converged": true
+      },
+      "51667000": {
+       "weight": 0.002,
+       "effect_scored_units": 4578.3,
+       "converged": true
+      },
+      "54043000": {
+       "weight": 0.002,
+       "effect_scored_units": 4601.0,
+       "converged": true
+      },
+      "54247000": {
+       "weight": 0.002,
+       "effect_scored_units": 4669.0,
+       "converged": true
+      }
+     },
+     "effect_range": [
+      3000.1,
+      5573.1
+     ],
+     "sign_stable": true
+    }
+   },
+   "did": {
+    "base": [
+     2009,
+     2011
+    ],
+    "att_log_by_year": {
+     "1992": -1.2606,
+     "1993": -1.2411,
+     "1994": -0.9937,
+     "1995": -0.8228,
+     "1996": -0.7825,
+     "1997": -0.517,
+     "1998": -0.5467,
+     "1999": -0.5751,
+     "2000": -0.3953,
+     "2001": -0.5289,
+     "2002": -0.5685,
+     "2003": -0.4365,
+     "2004": -0.4172,
+     "2005": -0.3174,
+     "2006": -0.1637,
+     "2007": -0.0153,
+     "2008": 0.0295,
+     "2014": 0.3696,
+     "2015": 0.2248,
+     "2016": -0.0611,
+     "2017": 0.0989,
+     "2018": 0.102
+    },
+    "pre_trend_years": [
+     1992,
+     2008
+    ],
+    "max_abs_pre_trend": 1.2606,
+    "pre_trend_rms": 0.6667,
+    "pre_trend_sd": 0.3698,
+    "post_att_scored": {
+     "2014": 0.3696,
+     "2015": 0.2248,
+     "2016": -0.0611,
+     "2017": 0.0989,
+     "2018": 0.102
+    },
+    "min_abs_post_att": 0.0611,
+    "post_att_same_sign": false,
+    "counterfactual_scored_units": 21960.0,
+    "effect_scored_units": 3462.0,
+    "placebo": {
+     "unit": "donor group treated in turn",
+     "statistic": "mean_post_att",
+     "treated_statistic": 0.1468,
+     "n_run": 505,
+     "n_dropped": 0,
+     "n_eligible_prefit": 439,
+     "prefit_cut_rms": 1.3333,
+     "p_restricted": 0.777,
+     "p_unrestricted": 0.8
+    },
+    "leave_one_donor_out": {
+     "n": 505,
+     "effect_range": [
+      3328.8,
+      3553.8
+     ],
+     "sign_stable": true
+    }
+   },
+   "conditions": {
+    "a_synthetic_prefit": {
+     "pass": true,
+     "value": 0.0,
+     "threshold": 0.1,
+     "converged": true
+    },
+    "b_did_pretrend": {
+     "pass": false,
+     "value": 1.2606,
+     "threshold": 0.0306,
+     "post_same_sign": false
+    },
+    "c_placebo_rank": {
+     "pass": false,
+     "synthetic_p": 0.351,
+     "synthetic_eligible": 76,
+     "did_p": 0.777,
+     "did_eligible": 439,
+     "threshold": 0.1
+    },
+    "d_leave_one_out": {
+     "pass": true,
+     "synthetic_sign_stable": true,
+     "did_sign_stable": true
+    }
+   },
+   "estimators_agree_in_sign": true
+  },
+  "anticipation_free_base_2006_2008": {
+   "synthetic_control": {
+    "fit_years": [
+     1997,
+     2008
+    ],
+    "evaluation_years": [
+     2014,
+     2015,
+     2016,
+     2017,
+     2018
+    ],
+    "rmspe_pre_index": 0.0,
+    "post_pre_ratio": 330111.926,
+    "convergence": {
+     "iterations": 399,
+     "duality_gap": 9.9e-07,
+     "converged": true,
+     "tolerance": 1e-06
+    },
+    "weights": {
+     "12075000": 0.0527,
+     "12363000": 0.0203,
+     "12755000": 0.0371,
+     "21313000": 0.1027,
+     "21396000": 0.0305,
+     "24253000": 0.0267,
+     "24633000": 0.0093,
+     "37398000": 0.0382,
+     "48147500": 0.0253
+    },
+    "counterfactual_scored_units": 22115.6,
+    "effect_scored_units": 3306.4,
+    "placebo_space": {
+     "n_run": 505,
+     "n_dropped": {
+      "error": 0,
+      "no_ratio": 0,
+      "not_converged": 11
+     },
+     "n_kept": 494,
+     "n_eligible_prefit": 179,
+     "prefit_cut_rmspe": 0.0,
+     "p_restricted": 0.556,
+     "p_unrestricted": 0.216
+    },
+    "leave_one_donor_out": {
+     "donors": {
+      "01005000": {
+       "weight": 0.002,
+       "effect_scored_units": 3308.6,
+       "converged": true
+      },
+      "01028000": {
+       "weight": 0.002,
+       "effect_scored_units": 3129.8,
+       "converged": true
+      },
+      "01034000": {
+       "weight": 0.002,
+       "effect_scored_units": 3216.0,
+       "converged": true
+      },
+      "01072000": {
+       "weight": 0.002,
+       "effect_scored_units": 3273.4,
+       "converged": true
+      },
+      "01141000": {
+       "weight": 0.002,
+       "effect_scored_units": 3239.3,
+       "converged": true
+      },
+      "01168000": {
+       "weight": 0.002,
+       "effect_scored_units": 3192.2,
+       "converged": true
+      },
+      "01254000": {
+       "weight": 0.002,
+       "effect_scored_units": 3371.9,
+       "converged": true
+      },
+      "01259000": {
+       "weight": 0.002,
+       "effect_scored_units": 3267.1,
+       "converged": true
+      },
+      "01334000": {
+       "weight": 0.002,
+       "effect_scored_units": 3247.4,
+       "converged": true
+      },
+      "01335000": {
+       "weight": 0.002,
+       "effect_scored_units": 3210.9,
+       "converged": true
+      },
+      "01339000": {
+       "weight": 0.0019,
+       "effect_scored_units": 3467.2,
+       "converged": true
+      },
+      "01409000": {
+       "weight": 0.002,
+       "effect_scored_units": 3237.5,
+       "converged": true
+      },
+      "01494000": {
+       "weight": 0.002,
+       "effect_scored_units": 3184.3,
+       "converged": true
+      },
+      "01495000": {
+       "weight": 0.002,
+       "effect_scored_units": 3240.2,
+       "converged": true
+      },
+      "05039000": {
+       "weight": 0.002,
+       "effect_scored_units": 3147.7,
+       "converged": true
+      },
+      "05041000": {
+       "weight": 0.002,
+       "effect_scored_units": 3235.1,
+       "converged": true
+      },
+      "05112000": {
+       "weight": 0.002,
+       "effect_scored_units": 3355.1,
+       "converged": true
+      },
+      "05173000": {
+       "weight": 0.002,
+       "effect_scored_units": 3284.0,
+       "converged": true
+      },
+      "05181000": {
+       "weight": 0.002,
+       "effect_scored_units": 3277.6,
+       "converged": true
+      },
+      "05282000": {
+       "weight": 0.002,
+       "effect_scored_units": 3264.7,
+       "converged": true
+      },
+      "05315000": {
+       "weight": 0.002,
+       "effect_scored_units": 3274.6,
+       "converged": true
+      },
+      "05344000": {
+       "weight": 0.002,
+       "effect_scored_units": 3245.6,
+       "converged": true
+      },
+      "05492000": {
+       "weight": 0.002,
+       "effect_scored_units": 3346.4,
+       "converged": true
+      },
+      "10121000": {
+       "weight": 0.002,
+       "effect_scored_units": 3144.3,
+       "converged": true
+      },
+      "10225000": {
+       "weight": 0.002,
+       "effect_scored_units": 3171.3,
+       "converged": true
+      },
+      "12003000": {
+       "weight": 0.002,
+       "effect_scored_units": 3240.8,
+       "converged": true
+      },
+      "12015000": {
+       "weight": 0.002,
+       "effect_scored_units": 3313.6,
+       "converged": true
+      },
+      "12041000": {
+       "weight": 0.002,
+       "effect_scored_units": 3113.4,
+       "converged": true
+      },
+      "12075000": {
+       "weight": 0.0527,
+       "effect_scored_units": 2859.7,
+       "converged": true
+      },
+      "12139000": {
+       "weight": 0.002,
+       "effect_scored_units": 3060.3,
+       "converged": true
+      },
+      "12141000": {
+       "weight": 0.002,
+       "effect_scored_units": 3220.7,
+       "converged": true
+      },
+      "12155000": {
+       "weight": 0.0045,
+       "effect_scored_units": 3170.3,
+       "converged": true
+      },
+      "12159000": {
+       "weight": 0.002,
+       "effect_scored_units": 3223.0,
+       "converged": true
+      },
+      "12161000": {
+       "weight": 0.002,
+       "effect_scored_units": 3243.4,
+       "converged": true
+      },
+      "12187000": {
+       "weight": 0.002,
+       "effect_scored_units": 3305.4,
+       "converged": true
+      },
+      "12195000": {
+       "weight": 0.002,
+       "effect_scored_units": 3303.0,
+       "converged": true
+      },
+      "12227000": {
+       "weight": 0.002,
+       "effect_scored_units": 3126.0,
+       "converged": true
+      },
+      "12333000": {
+       "weight": 0.002,
+       "effect_scored_units": 3265.5,
+       "converged": true
+      },
+      "12353000": {
+       "weight": 0.002,
+       "effect_scored_units": 3203.9,
+       "converged": true
+      },
+      "12363000": {
+       "weight": 0.0203,
+       "effect_scored_units": 2939.7,
+       "converged": true
+      },
+      "12395000": {
+       "weight": 0.002,
+       "effect_scored_units": 3287.7,
+       "converged": true
+      },
+      "12445000": {
+       "weight": 0.002,
+       "effect_scored_units": 3072.1,
+       "converged": true
+      },
+      "12487000": {
+       "weight": 0.002,
+       "effect_scored_units": 3288.3,
+       "converged": true
+      },
+      "12521000": {
+       "weight": 0.002,
+       "effect_scored_units": 3176.0,
+       "converged": true
+      },
+      "12535000": {
+       "weight": 0.002,
+       "effect_scored_units": 3165.2,
+       "converged": true
+      },
+      "12587000": {
+       "weight": 0.002,
+       "effect_scored_units": 3141.5,
+       "converged": true
+      },
+      "12627000": {
+       "weight": 0.002,
+       "effect_scored_units": 3162.6,
+       "converged": true
+      },
+      "12651000": {
+       "weight": 0.002,
+       "effect_scored_units": 3220.2,
+       "converged": true
+      },
+      "12663000": {
+       "weight": 0.0017,
+       "effect_scored_units": 3262.6,
+       "converged": true
+      },
+      "12685000": {
+       "weight": 0.002,
+       "effect_scored_units": 3186.5,
+       "converged": true
+      },
+      "12713000": {
+       "weight": 0.002,
+       "effect_scored_units": 3198.5,
+       "converged": true
+      },
+      "12723000": {
+       "weight": 0.002,
+       "effect_scored_units": 3180.2,
+       "converged": true
+      },
+      "12729000": {
+       "weight": 0.0019,
+       "effect_scored_units": 3182.3,
+       "converged": true
+      },
+      "12755000": {
+       "weight": 0.0371,
+       "effect_scored_units": 2779.7,
+       "converged": true
+      },
+      "12759000": {
+       "weight": 0.002,
+       "effect_scored_units": 3375.0,
+       "converged": true
+      },
+      "12769000": {
+       "weight": 0.002,
+       "effect_scored_units": 3294.4,
+       "converged": true
+      },
+      "12803000": {
+       "weight": 0.002,
+       "effect_scored_units": 3151.7,
+       "converged": true
+      },
+      "12807000": {
+       "weight": 0.002,
+       "effect_scored_units": 3234.3,
+       "converged": true
+      },
+      "12821000": {
+       "weight": 0.002,
+       "effect_scored_units": 3246.5,
+       "converged": true
+      },
+      "12831000": {
+       "weight": 0.002,
+       "effect_scored_units": 3266.9,
+       "converged": true
+      },
+      "12835000": {
+       "weight": 0.002,
+       "effect_scored_units": 3224.9,
+       "converged": true
+      },
+      "12869000": {
+       "weight": 0.002,
+       "effect_scored_units": 3192.8,
+       "converged": true
+      },
+      "12871000": {
+       "weight": 0.002,
+       "effect_scored_units": 3352.4,
+       "converged": true
+      },
+      "12875000": {
+       "weight": 0.002,
+       "effect_scored_units": 3159.1,
+       "converged": true
+      },
+      "12893000": {
+       "weight": 0.0032,
+       "effect_scored_units": 3194.7,
+       "converged": true
+      },
+      "12909000": {
+       "weight": 0.002,
+       "effect_scored_units": 3183.6,
+       "converged": true
+      },
+      "13035000": {
+       "weight": 0.002,
+       "effect_scored_units": 3166.4,
+       "converged": true
+      },
+      "13038000": {
+       "weight": 0.002,
+       "effect_scored_units": 3272.9,
+       "converged": true
+      },
+      "13058000": {
+       "weight": 0.002,
+       "effect_scored_units": 3274.1,
+       "converged": true
+      },
+      "13059000": {
+       "weight": 0.002,
+       "effect_scored_units": 3285.6,
+       "converged": true
+      },
+      "13110000": {
+       "weight": 0.002,
+       "effect_scored_units": 3189.0,
+       "converged": true
+      },
+      "13130000": {
+       "weight": 0.002,
+       "effect_scored_units": 3256.7,
+       "converged": true
+      },
+      "13141000": {
+       "weight": 0.002,
+       "effect_scored_units": 3199.8,
+       "converged": true
+      },
+      "13156000": {
+       "weight": 0.0012,
+       "effect_scored_units": 3157.7,
+       "converged": true
+      },
+      "13173000": {
+       "weight": 0.002,
+       "effect_scored_units": 3275.9,
+       "converged": true
+      },
+      "13174000": {
+       "weight": 0.002,
+       "effect_scored_units": 3319.0,
+       "converged": true
+      },
+      "13186000": {
+       "weight": 0.002,
+       "effect_scored_units": 3358.7,
+       "converged": true
+      },
+      "13228000": {
+       "weight": 0.002,
+       "effect_scored_units": 3062.2,
+       "converged": true
+      },
+      "13229000": {
+       "weight": 0.0019,
+       "effect_scored_units": 3231.6,
+       "converged": true
+      },
+      "13258000": {
+       "weight": 0.002,
+       "effect_scored_units": 3180.5,
+       "converged": true
+      },
+      "13270000": {
+       "weight": 0.002,
+       "effect_scored_units": 3403.7,
+       "converged": true
+      },
+      "13289000": {
+       "weight": 0.002,
+       "effect_scored_units": 3279.9,
+       "converged": true
+      },
+      "13297000": {
+       "weight": 0.002,
+       "effect_scored_units": 3314.3,
+       "converged": true
+      },
+      "13309000": {
+       "weight": 0.0015,
+       "effect_scored_units": 3228.4,
+       "converged": true
+      },
+      "13310000": {
+       "weight": 0.002,
+       "effect_scored_units": 3289.7,
+       "converged": true
+      },
+      "13322000": {
+       "weight": 0.002,
+       "effect_scored_units": 3221.3,
+       "converged": true
+      },
+      "13332000": {
+       "weight": 0.002,
+       "effect_scored_units": 3311.9,
+       "converged": true
+      },
+      "13346000": {
+       "weight": 0.002,
+       "effect_scored_units": 3276.1,
+       "converged": true
+      },
+      "13355000": {
+       "weight": 0.002,
+       "effect_scored_units": 3165.3,
+       "converged": true
+      },
+      "13390000": {
+       "weight": 0.002,
+       "effect_scored_units": 3303.0,
+       "converged": true
+      },
+      "13410000": {
+       "weight": 0.002,
+       "effect_scored_units": 3349.8,
+       "converged": true
+      },
+      "13416000": {
+       "weight": 0.002,
+       "effect_scored_units": 3367.5,
+       "converged": true
+      },
+      "13518000": {
+       "weight": 0.002,
+       "effect_scored_units": 3181.2,
+       "converged": true
+      },
+      "13541000": {
+       "weight": 0.002,
+       "effect_scored_units": 3284.9,
+       "converged": true
+      },
+      "13553000": {
+       "weight": 0.002,
+       "effect_scored_units": 3189.7,
+       "converged": true
+      },
+      "13579000": {
+       "weight": 0.002,
+       "effect_scored_units": 3273.5,
+       "converged": true
+      },
+      "13585000": {
+       "weight": 0.002,
+       "effect_scored_units": 3252.3,
+       "converged": true
+      },
+      "13596000": {
+       "weight": 0.0016,
+       "effect_scored_units": 3160.2,
+       "converged": true
+      },
+      "13618000": {
+       "weight": 0.0016,
+       "effect_scored_units": 3181.7,
+       "converged": true
+      },
+      "13688000": {
+       "weight": 0.002,
+       "effect_scored_units": 3299.5,
+       "converged": true
+      },
+      "13692000": {
+       "weight": 0.002,
+       "effect_scored_units": 3184.5,
+       "converged": true
+      },
+      "13703000": {
+       "weight": 0.002,
+       "effect_scored_units": 3182.9,
+       "converged": true
+      },
+      "13706000": {
+       "weight": 0.002,
+       "effect_scored_units": 3274.2,
+       "converged": true
+      },
+      "13731000": {
+       "weight": 0.002,
+       "effect_scored_units": 3200.3,
+       "converged": true
+      },
+      "13742000": {
+       "weight": 0.002,
+       "effect_scored_units": 3124.5,
+       "converged": true
+      },
+      "21045000": {
+       "weight": 0.002,
+       "effect_scored_units": 3196.5,
+       "converged": true
+      },
+      "21063000": {
+       "weight": 0.002,
+       "effect_scored_units": 3221.3,
+       "converged": true
+      },
+      "21218000": {
+       "weight": 0.002,
+       "effect_scored_units": 3154.8,
+       "converged": true
+      },
+      "21301000": {
+       "weight": 0.002,
+       "effect_scored_units": 3277.1,
+       "converged": true
+      },
+      "21313000": {
+       "weight": 0.1027,
+       "effect_scored_units": 5196.4,
+       "converged": true
+      },
+      "21377000": {
+       "weight": 0.002,
+       "effect_scored_units": 3216.2,
+       "converged": true
+      },
+      "21392000": {
+       "weight": 0.002,
+       "effect_scored_units": 3222.2,
+       "converged": true
+      },
+      "21396000": {
+       "weight": 0.0305,
+       "effect_scored_units": 3144.2,
+       "converged": true
+      },
+      "21461000": {
+       "weight": 0.002,
+       "effect_scored_units": 3100.2,
+       "converged": true
+      },
+      "21466000": {
+       "weight": 0.002,
+       "effect_scored_units": 3022.2,
+       "converged": true
+      },
+      "21525000": {
+       "weight": 0.002,
+       "effect_scored_units": 3231.5,
+       "converged": true
+      },
+      "22073000": {
+       "weight": 0.002,
+       "effect_scored_units": 3204.8,
+       "converged": true
+      },
+      "22075000": {
+       "weight": 0.002,
+       "effect_scored_units": 3324.5,
+       "converged": true
+      },
+      "22339000": {
+       "weight": 0.002,
+       "effect_scored_units": 3281.6,
+       "converged": true
+      },
+      "22373000": {
+       "weight": 0.002,
+       "effect_scored_units": 3176.8,
+       "converged": true
+      },
+      "22375000": {
+       "weight": 0.002,
+       "effect_scored_units": 3276.9,
+       "converged": true
+      },
+      "22395000": {
+       "weight": 0.002,
+       "effect_scored_units": 3289.5,
+       "converged": true
+      },
+      "22483000": {
+       "weight": 0.002,
+       "effect_scored_units": 3341.7,
+       "converged": true
+      },
+      "22513000": {
+       "weight": 0.002,
+       "effect_scored_units": 3409.7,
+       "converged": true
+      },
+      "22601000": {
+       "weight": 0.002,
+       "effect_scored_units": 3249.4,
+       "converged": true
+      },
+      "22651000": {
+       "weight": 0.002,
+       "effect_scored_units": 3134.2,
+       "converged": true
+      },
+      "22669000": {
+       "weight": 0.002,
+       "effect_scored_units": 3270.3,
+       "converged": true
+      },
+      "22675000": {
+       "weight": 0.002,
+       "effect_scored_units": 3267.6,
+       "converged": true
+      },
+      "24017000": {
+       "weight": 0.002,
+       "effect_scored_units": 3361.8,
+       "converged": true
+      },
+      "24025000": {
+       "weight": 0.002,
+       "effect_scored_units": 3339.1,
+       "converged": true
+      },
+      "24109000": {
+       "weight": 0.002,
+       "effect_scored_units": 3218.1,
+       "converged": true
+      },
+      "24253000": {
+       "weight": 0.0267,
+       "effect_scored_units": 3564.0,
+       "converged": true
+      },
+      "24257000": {
+       "weight": 0.002,
+       "effect_scored_units": 3374.2,
+       "converged": true
+      },
+      "24289000": {
+       "weight": 0.002,
+       "effect_scored_units": 3225.9,
+       "converged": true
+      },
+      "24361000": {
+       "weight": 0.002,
+       "effect_scored_units": 3266.8,
+       "converged": true
+      },
+      "24549000": {
+       "weight": 0.002,
+       "effect_scored_units": 3379.4,
+       "converged": true
+      },
+      "24633000": {
+       "weight": 0.0093,
+       "effect_scored_units": 3302.9,
+       "converged": true
+      },
+      "24733000": {
+       "weight": 0.002,
+       "effect_scored_units": 3050.6,
+       "converged": true
+      },
+      "28259000": {
+       "weight": 0.002,
+       "effect_scored_units": 3234.7,
+       "converged": true
+      },
+      "28267000": {
+       "weight": 0.002,
+       "effect_scored_units": 3338.5,
+       "converged": true
+      },
+      "28285000": {
+       "weight": 0.002,
+       "effect_scored_units": 3256.6,
+       "converged": true
+      },
+      "28405000": {
+       "weight": 0.002,
+       "effect_scored_units": 3225.7,
+       "converged": true
+      },
+      "28529000": {
+       "weight": 0.002,
+       "effect_scored_units": 3394.1,
+       "converged": true
+      },
+      "28577000": {
+       "weight": 0.002,
+       "effect_scored_units": 3268.5,
+       "converged": true
+      },
+      "37003000": {
+       "weight": 0.002,
+       "effect_scored_units": 3231.5,
+       "converged": true
+      },
+      "37019000": {
+       "weight": 0.002,
+       "effect_scored_units": 3307.3,
+       "converged": true
+      },
+      "37072000": {
+       "weight": 0.002,
+       "effect_scored_units": 3156.8,
+       "converged": true
+      },
+      "37075000": {
+       "weight": 0.002,
+       "effect_scored_units": 3350.0,
+       "converged": true
+      },
+      "37078000": {
+       "weight": 0.002,
+       "effect_scored_units": 3343.0,
+       "converged": true
+      },
+      "37079000": {
+       "weight": 0.002,
+       "effect_scored_units": 3316.8,
+       "converged": true
+      },
+      "37081000": {
+       "weight": 0.002,
+       "effect_scored_units": 3275.8,
+       "converged": true
+      },
+      "37084000": {
+       "weight": 0.002,
+       "effect_scored_units": 3273.9,
+       "converged": true
+      },
+      "37095000": {
+       "weight": 0.0019,
+       "effect_scored_units": 3315.6,
+       "converged": true
+      },
+      "37100000": {
+       "weight": 0.002,
+       "effect_scored_units": 3290.8,
+       "converged": true
+      },
+      "37109000": {
+       "weight": 0.002,
+       "effect_scored_units": 3455.1,
+       "converged": true
+      },
+      "37110000": {
+       "weight": 0.002,
+       "effect_scored_units": 3218.3,
+       "converged": true
+      },
+      "37120000": {
+       "weight": 0.002,
+       "effect_scored_units": 3382.3,
+       "converged": true
+      },
+      "37140000": {
+       "weight": 0.002,
+       "effect_scored_units": 3333.3,
+       "converged": true
+      },
+      "37145000": {
+       "weight": 0.002,
+       "effect_scored_units": 3191.0,
+       "converged": true
+      },
+      "37152000": {
+       "weight": 0.002,
+       "effect_scored_units": 3254.8,
+       "converged": true
+      },
+      "37164000": {
+       "weight": 0.002,
+       "effect_scored_units": 3213.1,
+       "converged": true
+      },
+      "37199000": {
+       "weight": 0.002,
+       "effect_scored_units": 3306.3,
+       "converged": true
+      },
+      "37202000": {
+       "weight": 0.002,
+       "effect_scored_units": 3300.7,
+       "converged": true
+      },
+      "37211000": {
+       "weight": 0.002,
+       "effect_scored_units": 3433.3,
+       "converged": true
+      },
+      "37216000": {
+       "weight": 0.002,
+       "effect_scored_units": 3389.7,
+       "converged": true
+      },
+      "37218000": {
+       "weight": 0.002,
+       "effect_scored_units": 3301.4,
+       "converged": true
+      },
+      "37233000": {
+       "weight": 0.002,
+       "effect_scored_units": 3308.8,
+       "converged": true
+      },
+      "37236000": {
+       "weight": 0.002,
+       "effect_scored_units": 3217.2,
+       "converged": true
+      },
+      "37237000": {
+       "weight": 0.002,
+       "effect_scored_units": 3290.5,
+       "converged": true
+      },
+      "37242000": {
+       "weight": 0.002,
+       "effect_scored_units": 3301.2,
+       "converged": true
+      },
+      "37248000": {
+       "weight": 0.002,
+       "effect_scored_units": 3267.3,
+       "converged": true
+      },
+      "37257000": {
+       "weight": 0.002,
+       "effect_scored_units": 3258.4,
+       "converged": true
+      },
+      "37260000": {
+       "weight": 0.002,
+       "effect_scored_units": 3356.1,
+       "converged": true
+      },
+      "37277000": {
+       "weight": 0.002,
+       "effect_scored_units": 3212.5,
+       "converged": true
+      },
+      "37280000": {
+       "weight": 0.002,
+       "effect_scored_units": 3411.0,
+       "converged": true
+      },
+      "37289000": {
+       "weight": 0.002,
+       "effect_scored_units": 3322.7,
+       "converged": true
+      },
+      "37290000": {
+       "weight": 0.002,
+       "effect_scored_units": 3332.9,
+       "converged": true
+      },
+      "37338000": {
+       "weight": 0.002,
+       "effect_scored_units": 3316.3,
+       "converged": true
+      },
+      "37353000": {
+       "weight": 0.0019,
+       "effect_scored_units": 3347.2,
+       "converged": true
+      },
+      "37398000": {
+       "weight": 0.0382,
+       "effect_scored_units": 3450.6,
+       "converged": true
+      },
+      "37409000": {
+       "weight": 0.002,
+       "effect_scored_units": 3278.8,
+       "converged": true
+      },
+      "37413000": {
+       "weight": 0.002,
+       "effect_scored_units": 3194.6,
+       "converged": true
+      },
+      "37429000": {
+       "weight": 0.002,
+       "effect_scored_units": 3226.8,
+       "converged": true
+      },
+      "37430000": {
+       "weight": 0.002,
+       "effect_scored_units": 3242.9,
+       "converged": true
+      },
+      "37442000": {
+       "weight": 0.002,
+       "effect_scored_units": 3031.1,
+       "converged": true
+      },
+      "37469000": {
+       "weight": 0.002,
+       "effect_scored_units": 3333.0,
+       "converged": true
+      },
+      "37490000": {
+       "weight": 0.002,
+       "effect_scored_units": 3375.9,
+       "converged": true
+      },
+      "37500000": {
+       "weight": 0.002,
+       "effect_scored_units": 3297.1,
+       "converged": true
+      },
+      "37507000": {
+       "weight": 0.002,
+       "effect_scored_units": 3377.6,
+       "converged": true
+      },
+      "37555000": {
+       "weight": 0.002,
+       "effect_scored_units": 3307.2,
+       "converged": true
+      },
+      "37590000": {
+       "weight": 0.002,
+       "effect_scored_units": 3231.0,
+       "converged": true
+      },
+      "37601000": {
+       "weight": 0.002,
+       "effect_scored_units": 3360.3,
+       "converged": true
+      },
+      "37602000": {
+       "weight": 0.002,
+       "effect_scored_units": 3238.5,
+       "converged": true
+      },
+      "37615000": {
+       "weight": 0.002,
+       "effect_scored_units": 3243.2,
+       "converged": true
+      },
+      "37618000": {
+       "weight": 0.002,
+       "effect_scored_units": 3178.8,
+       "converged": true
+      },
+      "37636000": {
+       "weight": 0.0014,
+       "effect_scored_units": 3325.7,
+       "converged": true
+      },
+      "37641000": {
+       "weight": 0.002,
+       "effect_scored_units": 3219.9,
+       "converged": true
+      },
+      "40051000": {
+       "weight": 0.002,
+       "effect_scored_units": 3270.0,
+       "converged": true
+      },
+      "40074000": {
+       "weight": 0.002,
+       "effect_scored_units": 3331.7,
+       "converged": true
+      },
+      "40132000": {
+       "weight": 0.002,
+       "effect_scored_units": 3318.2,
+       "converged": true
+      },
+      "40201000": {
+       "weight": 0.002,
+       "effect_scored_units": 3273.8,
+       "converged": true
+      },
+      "40323000": {
+       "weight": 0.002,
+       "effect_scored_units": 3154.4,
+       "converged": true
+      },
+      "40429000": {
+       "weight": 0.002,
+       "effect_scored_units": 3195.6,
+       "converged": true
+      },
+      "40489000": {
+       "weight": 0.002,
+       "effect_scored_units": 3251.2,
+       "converged": true
+      },
+      "40638000": {
+       "weight": 0.002,
+       "effect_scored_units": 3220.3,
+       "converged": true
+      },
+      "40655000": {
+       "weight": 0.002,
+       "effect_scored_units": 3229.9,
+       "converged": true
+      },
+      "45007000": {
+       "weight": 0.002,
+       "effect_scored_units": 3291.7,
+       "converged": true
+      },
+      "45015000": {
+       "weight": 0.002,
+       "effect_scored_units": 3340.1,
+       "converged": true
+      },
+      "45041000": {
+       "weight": 0.002,
+       "effect_scored_units": 3167.1,
+       "converged": true
+      },
+      "45047000": {
+       "weight": 0.002,
+       "effect_scored_units": 3295.0,
+       "converged": true
+      },
+      "45097000": {
+       "weight": 0.002,
+       "effect_scored_units": 3340.4,
+       "converged": true
+      },
+      "45099000": {
+       "weight": 0.002,
+       "effect_scored_units": 3274.8,
+       "converged": true
+      },
+      "45133000": {
+       "weight": 0.002,
+       "effect_scored_units": 3340.2,
+       "converged": true
+      },
+      "45163000": {
+       "weight": 0.002,
+       "effect_scored_units": 3261.1,
+       "converged": true
+      },
+      "45199000": {
+       "weight": 0.0049,
+       "effect_scored_units": 3427.5,
+       "converged": true
+      },
+      "45227000": {
+       "weight": 0.0017,
+       "effect_scored_units": 3311.9,
+       "converged": true
+      },
+      "45283000": {
+       "weight": 0.002,
+       "effect_scored_units": 3175.4,
+       "converged": true
+      },
+      "45311000": {
+       "weight": 0.002,
+       "effect_scored_units": 3161.8,
+       "converged": true
+      },
+      "45329000": {
+       "weight": 0.002,
+       "effect_scored_units": 3383.7,
+       "converged": true
+      },
+      "45345000": {
+       "weight": 0.002,
+       "effect_scored_units": 3340.5,
+       "converged": true
+      },
+      "45347000": {
+       "weight": 0.002,
+       "effect_scored_units": 3383.7,
+       "converged": true
+      },
+      "45437000": {
+       "weight": 0.002,
+       "effect_scored_units": 3197.4,
+       "converged": true
+      },
+      "45441000": {
+       "weight": 0.002,
+       "effect_scored_units": 3188.8,
+       "converged": true
+      },
+      "45447000": {
+       "weight": 0.002,
+       "effect_scored_units": 3269.8,
+       "converged": true
+      },
+      "45483000": {
+       "weight": 0.002,
+       "effect_scored_units": 3229.6,
+       "converged": true
+      },
+      "45507000": {
+       "weight": 0.002,
+       "effect_scored_units": 3241.0,
+       "converged": true
+      },
+      "45517000": {
+       "weight": 0.002,
+       "effect_scored_units": 3224.2,
+       "converged": true
+      },
+      "45565000": {
+       "weight": 0.002,
+       "effect_scored_units": 3260.2,
+       "converged": true
+      },
+      "45603000": {
+       "weight": 0.002,
+       "effect_scored_units": 3238.1,
+       "converged": true
+      },
+      "45685000": {
+       "weight": 0.002,
+       "effect_scored_units": 3128.8,
+       "converged": true
+      },
+      "47077000": {
+       "weight": 0.002,
+       "effect_scored_units": 3229.5,
+       "converged": true
+      },
+      "47127000": {
+       "weight": 0.002,
+       "effect_scored_units": 3184.0,
+       "converged": true
+      },
+      "47419000": {
+       "weight": 0.002,
+       "effect_scored_units": 3282.5,
+       "converged": true
+      },
+      "47439000": {
+       "weight": 0.002,
+       "effect_scored_units": 3274.3,
+       "converged": true
+      },
+      "47441000": {
+       "weight": 0.002,
+       "effect_scored_units": 3304.3,
+       "converged": true
+      },
+      "47447000": {
+       "weight": 0.0013,
+       "effect_scored_units": 3186.5,
+       "converged": true
+      },
+      "47581000": {
+       "weight": 0.002,
+       "effect_scored_units": 3296.9,
+       "converged": true
+      },
+      "47595000": {
+       "weight": 0.002,
+       "effect_scored_units": 3288.2,
+       "converged": true
+      },
+      "47603000": {
+       "weight": 0.002,
+       "effect_scored_units": 3142.5,
+       "converged": true
+      },
+      "47605000": {
+       "weight": 0.002,
+       "effect_scored_units": 3289.4,
+       "converged": true
+      },
+      "47729000": {
+       "weight": 0.0018,
+       "effect_scored_units": 3335.6,
+       "converged": true
+      },
+      "47761000": {
+       "weight": 0.002,
+       "effect_scored_units": 3241.1,
+       "converged": true
+      },
+      "47777000": {
+       "weight": 0.002,
+       "effect_scored_units": 3230.5,
+       "converged": true
+      },
+      "47797000": {
+       "weight": 0.002,
+       "effect_scored_units": 3147.1,
+       "converged": true
+      },
+      "47907000": {
+       "weight": 0.002,
+       "effect_scored_units": 3286.5,
+       "converged": true
+      },
+      "48003000": {
+       "weight": 0.002,
+       "effect_scored_units": 3365.5,
+       "converged": true
+      },
+      "48009500": {
+       "weight": 0.002,
+       "effect_scored_units": 3377.6,
+       "converged": true
+      },
+      "48013500": {
+       "weight": 0.002,
+       "effect_scored_units": 3270.2,
+       "converged": true
+      },
+      "48033000": {
+       "weight": 0.002,
+       "effect_scored_units": 3432.0,
+       "converged": true
+      },
+      "48051000": {
+       "weight": 0.002,
+       "effect_scored_units": 3313.3,
+       "converged": true
+      },
+      "48061000": {
+       "weight": 0.0018,
+       "effect_scored_units": 3252.0,
+       "converged": true
+      },
+      "48088000": {
+       "weight": 0.002,
+       "effect_scored_units": 3204.4,
+       "converged": true
+      },
+      "48090000": {
+       "weight": 0.002,
+       "effect_scored_units": 3299.4,
+       "converged": true
+      },
+      "48096000": {
+       "weight": 0.002,
+       "effect_scored_units": 3193.9,
+       "converged": true
+      },
+      "48104500": {
+       "weight": 0.002,
+       "effect_scored_units": 3181.3,
+       "converged": true
+      },
+      "48115000": {
+       "weight": 0.002,
+       "effect_scored_units": 3236.9,
+       "converged": true
+      },
+      "48116500": {
+       "weight": 0.002,
+       "effect_scored_units": 3119.0,
+       "converged": true
+      },
+      "48119000": {
+       "weight": 0.002,
+       "effect_scored_units": 3197.6,
+       "converged": true
+      },
+      "48127000": {
+       "weight": 0.002,
+       "effect_scored_units": 3213.3,
+       "converged": true
+      },
+      "48138500": {
+       "weight": 0.002,
+       "effect_scored_units": 3314.6,
+       "converged": true
+      },
+      "48143000": {
+       "weight": 0.002,
+       "effect_scored_units": 3358.3,
+       "converged": true
+      },
+      "48147500": {
+       "weight": 0.0253,
+       "effect_scored_units": 4012.5,
+       "converged": true
+      },
+      "48154000": {
+       "weight": 0.002,
+       "effect_scored_units": 3263.8,
+       "converged": true
+      },
+      "48174000": {
+       "weight": 0.002,
+       "effect_scored_units": 3039.8,
+       "converged": true
+      },
+      "48186000": {
+       "weight": 0.0017,
+       "effect_scored_units": 3294.1,
+       "converged": true
+      },
+      "48208500": {
+       "weight": 0.002,
+       "effect_scored_units": 3226.6,
+       "converged": true
+      },
+      "48212500": {
+       "weight": 0.002,
+       "effect_scored_units": 3367.0,
+       "converged": true
+      },
+      "48240500": {
+       "weight": 0.002,
+       "effect_scored_units": 3203.1,
+       "converged": true
+      },
+      "48244500": {
+       "weight": 0.0015,
+       "effect_scored_units": 3285.1,
+       "converged": true
+      },
+      "48246500": {
+       "weight": 0.002,
+       "effect_scored_units": 3111.2,
+       "converged": true
+      },
+      "48253000": {
+       "weight": 0.002,
+       "effect_scored_units": 3118.9,
+       "converged": true
+      },
+      "48259000": {
+       "weight": 0.002,
+       "effect_scored_units": 3462.8,
+       "converged": true
+      },
+      "48273000": {
+       "weight": 0.002,
+       "effect_scored_units": 3144.0,
+       "converged": true
+      },
+      "48297000": {
+       "weight": 0.002,
+       "effect_scored_units": 3041.9,
+       "converged": true
+      },
+      "48297500": {
+       "weight": 0.002,
+       "effect_scored_units": 3344.0,
+       "converged": true
+      },
+      "48298000": {
+       "weight": 0.002,
+       "effect_scored_units": 3279.8,
+       "converged": true
+      },
+      "48312500": {
+       "weight": 0.002,
+       "effect_scored_units": 3315.4,
+       "converged": true
+      },
+      "48322500": {
+       "weight": 0.0039,
+       "effect_scored_units": 3188.4,
+       "converged": true
+      },
+      "48339500": {
+       "weight": 0.002,
+       "effect_scored_units": 3332.7,
+       "converged": true
+      },
+      "48368000": {
+       "weight": 0.002,
+       "effect_scored_units": 3370.3,
+       "converged": true
+      },
+      "48394000": {
+       "weight": 0.002,
+       "effect_scored_units": 3212.3,
+       "converged": true
+      },
+      "48394500": {
+       "weight": 0.002,
+       "effect_scored_units": 3200.6,
+       "converged": true
+      },
+      "48397000": {
+       "weight": 0.002,
+       "effect_scored_units": 3275.4,
+       "converged": true
+      },
+      "48399000": {
+       "weight": 0.002,
+       "effect_scored_units": 3359.8,
+       "converged": true
+      },
+      "48423000": {
+       "weight": 0.002,
+       "effect_scored_units": 3256.5,
+       "converged": true
+      },
+      "48446000": {
+       "weight": 0.002,
+       "effect_scored_units": 3277.7,
+       "converged": true
+      },
+      "48448000": {
+       "weight": 0.002,
+       "effect_scored_units": 3254.5,
+       "converged": true
+      },
+      "48458000": {
+       "weight": 0.002,
+       "effect_scored_units": 3373.4,
+       "converged": true
+      },
+      "48460000": {
+       "weight": 0.002,
+       "effect_scored_units": 3406.9,
+       "converged": true
+      },
+      "48468000": {
+       "weight": 0.002,
+       "effect_scored_units": 3235.7,
+       "converged": true
+      },
+      "48473500": {
+       "weight": 0.002,
+       "effect_scored_units": 3296.6,
+       "converged": true
+      },
+      "48484500": {
+       "weight": 0.002,
+       "effect_scored_units": 3326.0,
+       "converged": true
+      },
+      "48495000": {
+       "weight": 0.002,
+       "effect_scored_units": 3317.4,
+       "converged": true
+      },
+      "48509000": {
+       "weight": 0.002,
+       "effect_scored_units": 3114.2,
+       "converged": true
+      },
+      "48540000": {
+       "weight": 0.002,
+       "effect_scored_units": 3197.4,
+       "converged": true
+      },
+      "48548000": {
+       "weight": 0.002,
+       "effect_scored_units": 3222.3,
+       "converged": true
+      },
+      "48609000": {
+       "weight": 0.002,
+       "effect_scored_units": 3322.9,
+       "converged": true
+      },
+      "48618000": {
+       "weight": 0.0014,
+       "effect_scored_units": 3314.5,
+       "converged": true
+      },
+      "48618500": {
+       "weight": 0.002,
+       "effect_scored_units": 3192.2,
+       "converged": true
+      },
+      "48623000": {
+       "weight": 0.002,
+       "effect_scored_units": 3160.3,
+       "converged": true
+      },
+      "48632500": {
+       "weight": 0.002,
+       "effect_scored_units": 3312.0,
+       "converged": true
+      },
+      "48678500": {
+       "weight": 0.002,
+       "effect_scored_units": 3365.2,
+       "converged": true
+      },
+      "48690500": {
+       "weight": 0.002,
+       "effect_scored_units": 3344.4,
+       "converged": true
+      },
+      "48708000": {
+       "weight": 0.002,
+       "effect_scored_units": 3320.2,
+       "converged": true
+      },
+      "48715500": {
+       "weight": 0.002,
+       "effect_scored_units": 3234.5,
+       "converged": true
+      },
+      "48730000": {
+       "weight": 0.002,
+       "effect_scored_units": 3311.4,
+       "converged": true
+      },
+      "48774500": {
+       "weight": 0.002,
+       "effect_scored_units": 3130.1,
+       "converged": true
+      },
+      "51033000": {
+       "weight": 0.0019,
+       "effect_scored_units": 3297.1,
+       "converged": true
+      },
+      "51041000": {
+       "weight": 0.002,
+       "effect_scored_units": 3146.9,
+       "converged": true
+      },
+      "51051000": {
+       "weight": 0.002,
+       "effect_scored_units": 3292.4,
+       "converged": true
+      },
+      "51063000": {
+       "weight": 0.002,
+       "effect_scored_units": 3207.0,
+       "converged": true
+      },
+      "51089000": {
+       "weight": 0.002,
+       "effect_scored_units": 3318.3,
+       "converged": true
+      },
+      "51113000": {
+       "weight": 0.002,
+       "effect_scored_units": 3262.2,
+       "converged": true
+      },
+      "51117000": {
+       "weight": 0.002,
+       "effect_scored_units": 3128.9,
+       "converged": true
+      },
+      "51171000": {
+       "weight": 0.002,
+       "effect_scored_units": 3390.7,
+       "converged": true
+      },
+      "51177000": {
+       "weight": 0.002,
+       "effect_scored_units": 3168.0,
+       "converged": true
+      },
+      "51277000": {
+       "weight": 0.002,
+       "effect_scored_units": 3260.3,
+       "converged": true
+      },
+      "51287000": {
+       "weight": 0.002,
+       "effect_scored_units": 3327.2,
+       "converged": true
+      },
+      "51289000": {
+       "weight": 0.002,
+       "effect_scored_units": 3201.2,
+       "converged": true
+      },
+      "51305000": {
+       "weight": 0.002,
+       "effect_scored_units": 3254.7,
+       "converged": true
+      },
+      "51307000": {
+       "weight": 0.002,
+       "effect_scored_units": 3201.3,
+       "converged": true
+      },
+      "51363000": {
+       "weight": 0.002,
+       "effect_scored_units": 3238.4,
+       "converged": true
+      },
+      "51367000": {
+       "weight": 0.002,
+       "effect_scored_units": 3132.0,
+       "converged": true
+      },
+      "51403000": {
+       "weight": 0.002,
+       "effect_scored_units": 3300.9,
+       "converged": true
+      },
+      "51405000": {
+       "weight": 0.002,
+       "effect_scored_units": 3115.4,
+       "converged": true
+      },
+      "51475000": {
+       "weight": 0.002,
+       "effect_scored_units": 3124.9,
+       "converged": true
+      },
+      "51499000": {
+       "weight": 0.002,
+       "effect_scored_units": 3373.8,
+       "converged": true
+      },
+      "51507000": {
+       "weight": 0.002,
+       "effect_scored_units": 3334.1,
+       "converged": true
+      },
+      "51513000": {
+       "weight": 0.002,
+       "effect_scored_units": 3231.5,
+       "converged": true
+      },
+      "51535000": {
+       "weight": 0.002,
+       "effect_scored_units": 3367.4,
+       "converged": true
+      },
+      "51539000": {
+       "weight": 0.002,
+       "effect_scored_units": 3235.5,
+       "converged": true
+      },
+      "51563000": {
+       "weight": 0.002,
+       "effect_scored_units": 3172.8,
+       "converged": true
+      },
+      "51641000": {
+       "weight": 0.002,
+       "effect_scored_units": 3272.3,
+       "converged": true
+      },
+      "51667000": {
+       "weight": 0.002,
+       "effect_scored_units": 3254.0,
+       "converged": true
+      },
+      "54043000": {
+       "weight": 0.002,
+       "effect_scored_units": 3098.7,
+       "converged": true
+      },
+      "54247000": {
+       "weight": 0.002,
+       "effect_scored_units": 3280.7,
+       "converged": true
+      }
+     },
+     "effect_range": [
+      2779.7,
+      5196.4
+     ],
+     "sign_stable": true
+    }
+   },
+   "did": {
+    "base": [
+     2006,
+     2008
+    ],
+    "att_log_by_year": {
+     "1992": -1.2108,
+     "1993": -1.1912,
+     "1994": -0.9439,
+     "1995": -0.7729,
+     "1996": -0.7326,
+     "1997": -0.4672,
+     "1998": -0.4969,
+     "1999": -0.5252,
+     "2000": -0.3455,
+     "2001": -0.4791,
+     "2002": -0.5187,
+     "2003": -0.3867,
+     "2004": -0.3674,
+     "2005": -0.2675,
+     "2009": 0.0763,
+     "2010": -0.0096,
+     "2011": 0.0829,
+     "2014": 0.4195,
+     "2015": 0.2747,
+     "2016": -0.0113,
+     "2017": 0.1487,
+     "2018": 0.1519
+    },
+    "pre_trend_years": [
+     1992,
+     2011
+    ],
+    "max_abs_pre_trend": 1.2108,
+    "pre_trend_rms": 0.6249,
+    "pre_trend_sd": 0.3817,
+    "post_att_scored": {
+     "2014": 0.4195,
+     "2015": 0.2747,
+     "2016": -0.0113,
+     "2017": 0.1487,
+     "2018": 0.1519
+    },
+    "min_abs_post_att": 0.0113,
+    "post_att_same_sign": false,
+    "counterfactual_scored_units": 20891.9,
+    "effect_scored_units": 4530.1,
+    "placebo": {
+     "unit": "donor group treated in turn",
+     "statistic": "mean_post_att",
+     "treated_statistic": 0.1967,
+     "n_run": 505,
+     "n_dropped": 0,
+     "n_eligible_prefit": 464,
+     "prefit_cut_rms": 1.2497,
+     "p_restricted": 0.684,
+     "p_unrestricted": 0.7
+    },
+    "leave_one_donor_out": {
+     "n": 505,
+     "effect_range": [
+      4441.4,
+      4655.9
+     ],
+     "sign_stable": true
+    }
+   },
+   "conditions": {
+    "a_synthetic_prefit": {
+     "pass": true,
+     "value": 0.0,
+     "threshold": 0.1,
+     "converged": true
+    },
+    "b_did_pretrend": {
+     "pass": false,
+     "value": 1.2108,
+     "threshold": 0.0056,
+     "post_same_sign": false
+    },
+    "c_placebo_rank": {
+     "pass": false,
+     "synthetic_p": 0.556,
+     "synthetic_eligible": 179,
+     "did_p": 0.684,
+     "did_eligible": 464,
+     "threshold": 0.1
+    },
+    "d_leave_one_out": {
+     "pass": true,
+     "synthetic_sign_stable": true,
+     "did_sign_stable": true
+    }
+   },
+   "estimators_agree_in_sign": true
+  }
+ },
+ "base_year_sensitivity": {
+  "by_variant": {
+   "main_base_2009_2011": {
+    "did_effect_units": 3462.0,
+    "synthetic_effect_units": 4620.2
+   },
+   "anticipation_free_base_2006_2008": {
+    "did_effect_units": 4530.1,
+    "synthetic_effect_units": 3306.4
+   }
+  },
+  "effect_range_units": [
+   3306.4,
+   4620.2
+  ]
+ },
+ "synthetic_control_main_detail": {
+  "weights": {
+   "12075000": 0.0434,
+   "12155000": 0.0063,
+   "12755000": 0.0566,
+   "12893000": 0.0118,
+   "13541000": 0.0059,
+   "21313000": 0.1117,
+   "24253000": 0.0185,
+   "24633000": 0.0059,
+   "37289000": 0.0081,
+   "37398000": 0.0187,
+   "37641000": 0.0578,
+   "48147500": 0.021,
+   "48484500": 0.0218
+  },
+  "donors_weight_above_0.001": 319,
+  "effective_donors": 41.51,
+  "counterfactual_units": {
+   "2014": 3589.7,
+   "2015": 3681.8,
+   "2016": 3912.5,
+   "2017": 4698.2,
+   "2018": 4919.5
+  },
+  "actual_units": {
+   "2014": 5398.0,
+   "2015": 5112.0,
+   "2016": 4169.0,
+   "2017": 5326.0,
+   "2018": 5417.0
+  },
+  "effect_units": 4620.2,
+  "counterfactual_total": 20801.8,
+  "rmspe_pre_index": 0.0,
+  "rmspe_post_index": 0.2389,
+  "post_pre_ratio": 447250.051,
+  "convergence": {
+   "iterations": 692,
+   "duality_gap": 9.42e-07,
+   "converged": true,
+   "tolerance": 1e-06
+  },
+  "path_index": {
+   "1997": [
+    0.781,
+    0.781
+   ],
+   "1998": [
+    0.866,
+    0.866
+   ],
+   "1999": [
+    0.89,
+    0.89
+   ],
+   "2000": [
+    1.019,
+    1.019
+   ],
+   "2001": [
+    0.95,
+    0.95
+   ],
+   "2002": [
+    0.99,
+    0.99
+   ],
+   "2003": [
+    1.209,
+    1.209
+   ],
+   "2004": [
+    1.324,
+    1.324
+   ],
+   "2005": [
+    1.566,
+    1.566
+   ],
+   "2006": [
+    1.633,
+    1.633
+   ],
+   "2007": [
+    1.314,
+    1.314
+   ],
+   "2008": [
+    0.802,
+    0.802
+   ],
+   "2009": [
+    0.561,
+    0.561
+   ],
+   "2010": [
+    0.534,
+    0.534
+   ],
+   "2011": [
+    0.561,
+    0.561
+   ],
+   "2014": [
+    1.175,
+    0.781
+   ],
+   "2015": [
+    1.113,
+    0.801
+   ],
+   "2016": [
+    0.908,
+    0.852
+   ],
+   "2017": [
+    1.159,
+    1.023
+   ],
+   "2018": [
+    1.179,
+    1.071
+   ]
+  }
+ },
+ "synthetic_placebo_time": {
+  "fake_reform": 2006,
+  "post_pre_ratio": 519886.822,
+  "effect_units_2006_2011": 6477.1,
+  "treated_post_pre_ratio": 447250.051,
+  "exceeds_treated": true
+ },
+ "fit_window": "synthetic control fitted on 1997–2011 (main) or 1997–2008, evaluated on 2014–2018; 2012–2013 gap years; DiD base = mean of 2009–2011 (main) or 2006–2008",
+ "model": {
+  "baseline_2014_2018": {
+   "p10": 6268,
+   "p50": 14111,
+   "p90": 32616
+  },
+  "min_lot_size_added": {
+   "p10": 452,
+   "p50": 1247,
+   "p90": 2929,
+   "note": "homes in the new small-lot buildings, less those built anyway (already in the baseline); this enters the with-reform total"
+  },
+  "with_reform": {
+   "p10": 7891,
+   "p50": 15653,
+   "p90": 33908
+  }
+ },
+ "attribution": {
+  "label": "inconclusive",
+  "note": "No model-vs-effect comparison is drawn: the effect estimate did not pass the D-084 gate, so the scored miss cannot be split between the city baseline and the lot-size increment.",
+  "point_values_not_attributed": {
+   "main_base_2009_2011": {
+    "synthetic_control": {
+     "counterfactual_units": 20801.8,
+     "actual_minus_counterfactual": 4620.2
+    },
+    "did": {
+     "counterfactual_units": 21960.0,
+     "actual_minus_counterfactual": 3462.0
+    }
+   },
+   "anticipation_free_base_2006_2008": {
+    "synthetic_control": {
+     "counterfactual_units": 22115.6,
+     "actual_minus_counterfactual": 3306.4
+    },
+    "did": {
+     "counterfactual_units": 20891.9,
+     "actual_minus_counterfactual": 4530.1
+    }
+   }
+  }
+ }
+}

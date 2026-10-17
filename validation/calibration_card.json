@@ -253,6 +253,76 @@
    "pushed": "2026-10-17T14:34:59Z",
    "decisions": "D-099, D-102",
    "effect_estimation": "Inconclusive — no attribution (D-084 gate): fails (b) the DiD pre-trend (1.17 against 0.38 main; 0.92 against 0.26 anticipation-free) and (c) placebo rank (synthetic p 0.80 and 0.60 with only 4 eligible placebos; DiD p 0.46 and 0.75 with 10 and 3 eligible); (a) passes (pre-RMSPE about 0.00 with 102 West-region donors — an interpolating fit with near-uniform weights, so its RMSPE-ratio placebos are not meaningful; not evidence) and (d) passes. Actual minus counterfactual over 2021–25 runs from −904 to −358 units across estimators and bases; unattributed point values."
+  },
+  {
+   "case": "houston_lot_size_2013",
+   "reform": "Houston Chapter 42 amendments (Ordinance No. 2013-343, passed 2013-04-24): the inner-Loop small-lot rules (lots down to an average of 1,400 sq ft) extended city-wide; small plats outside Loop 610 under the old rules until about May 2015",
+   "label": "design-informed retrocast (tuning, in-sample)",
+   "proper_scores": {
+    "interval_score_80": 26017.0,
+    "pinball": {
+     "p10": 1753.1,
+     "p50": 4884.5,
+     "p90": 848.6,
+     "mean": 2495.4
+    },
+    "pit": 0.789,
+    "width_ratio_p90_p10": 4.297,
+    "pit_method": "three saved quantiles, piecewise linear in log(x + 1) on the normal-quantile scale, extended beyond p10/p90 (split log-normal)",
+    "source": "computed from the committed prereg.json quantiles and the score.json actual only (no outcome re-read); pipeline/retrocast.py proper_scores (D-083)"
+   },
+   "no_reform_comparator": {
+    "what": "the model's no-reform city 1-unit baseline, same quantity and draws (6,268 / 14,111 / 32,616; pre-registered as reported_not_scored.baseline_1_place)",
+    "baseline_distribution": {
+     "interval_score_80": 26348.0,
+     "pinball": {
+      "p10": 1915.4,
+      "p50": 5655.5,
+      "p90": 719.4,
+      "mean": 2763.433
+     },
+     "pit": 0.816
+    },
+    "baseline_median_as_point_interval_score_80": 113110.0,
+    "last5_average_x_years": {
+     "value": 17325.0,
+     "what": "mean units in 1-unit buildings 2007–2011 (as-of data) × 5 forecast years",
+     "interval_score_80_as_point": 80970.0
+    },
+    "reading": "the with-reform range (interval score 26,017, mean pinball 2,495) beats both point benchmarks (113,110 and 80,970) and, narrowly, the full no-reform baseline distribution (26,348, mean pinball 2,763): the lot-size increment moved the forecast toward the actual, but by far less than the miss; in-sample, not a fresh test"
+   },
+   "label_note": "Stage C case named in docs/TUNING-PROGRAM.md; judgment values may reflect general knowledge of Houston's small-lot reputation (disclosed, including post-cutoff search figures seen and not used and a pre-registration dry run); outcome data unseen before scoring",
+   "scored_years": [
+    2014,
+    2018
+   ],
+   "quantity": "units in 1-unit buildings, City of Houston (Census BPS place files, South region); small-lot homes count as 1-unit buildings, detached or attached",
+   "forecast_80pct": {
+    "p10": 7891,
+    "p50": 15653,
+    "p90": 33908
+   },
+   "actual": 25422,
+   "actual_by_year": {
+    "2014": 5398,
+    "2015": 5112,
+    "2016": 4169,
+    "2017": 5326,
+    "2018": 5417
+   },
+   "inside_80pct": true,
+   "log_error": 0.485,
+   "headline_score": "log error (the city range is wide)",
+   "summary": "The median underpredicted by about 1.6× (log error +0.48); the outcome fell inside the 80% range (PIT 0.79).",
+   "components_p50": {
+    "city_baseline": 14111,
+    "min_lot_size_added": 1247
+   },
+   "reading": "The actual (25,422) is far above both the no-reform baseline median (14,111) and the with-reform median (15,653): the lot-size increment (median 1,247) is small against the miss of about 9,800. The as-of history ended in the 2009–2011 trough (about 2,500 a year) while 2014–2018 ran at 4,200–5,400 a year, so most of the miss sits in the city baseline's start level (the disclosed low bias of the no-reform baseline, limit 23, in a recovery year), not demonstrably in the reform increment; the effect estimate cannot attribute it (below).",
+   "prereg_commit": "a819f275183ad4504817b12a5155ff154671f0db",
+   "pushed": "2026-10-17T14:58:19Z",
+   "decisions": "D-098, E-071",
+   "effect_estimation": "Inconclusive — no attribution (D-084 gate): no model-vs-effect comparison is drawn. Donors: 505 South-region cities with ≥ 200 1-unit permits a year (1992–2011) and full 1992–2018 records. The synthetic control fits Houston's pre-period almost exactly (pre-RMSPE about 0.00 on the index scale — with far more donors than fit years this is overfitting, not evidence) but does not stand out from its placebos (p 0.35 and 0.56); the difference-in-differences fails its pre-trend check (max |pre ATT| 1.26 and 1.21 log points against limits of 0.03 and 0.01; post ATTs change sign) and sits mid-placebo (p 0.78 and 0.68). Leave-one-donor-out signs are stable. Actual minus counterfactual over 2014–18 runs from +3,300 to +4,600 across estimators and bases; these are unattributed point values. The estimators share donors and series, so they are not independent checks."
   }
  ],
  "fresh_cases_pending": [

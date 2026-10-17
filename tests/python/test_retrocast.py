@@ -115,6 +115,34 @@ def test_acs_sequence_lookup_checks_line_meanings():
         seq._lookup_cells(_lookup().replace("built 1939 or earlier", "Built 1940 to 1949"), 2015)
 
 
+def _lookup_2011():
+    """The 2007–2011 release's lookup layout (E-071): other header names, '.' placeholders, quoted fields, and
+    B25034 with one band fewer (oldest band on line 10)."""
+    rows = ['"fileid","Table ID","seq","Line Number Decimal M Lines","position","cells","total","Long Table Title","subject_area"']
+    pos = 7
+    for t, cols in seq.COLUMNS.items():
+        n = max(int(x) for x in cols) - (1 if t == "b25034" else 0)
+        rows.append(f'"ACSSF","{t.upper()}","0001",".","{pos}","{n} CELLS",".","TITLE","Housing"')
+        rows.append(f'"ACSSF","{t.upper()}","0001",".",".","",".","Universe:  Housing units",""')
+        for ln in range(1, n + 1):
+            key = (t, f"{ln:03d}")
+            label = ("Built 1939 or earlier" if t == "b25034" and ln == n else "Built 1940 to 1949" if t == "b25034" and ln == n - 1
+                     else seq.LABELS.get(key, "something").replace("{newest}", "Built 2005 or later"))
+            rows.append(f'"ACSSF","{t.upper()}","0001","{ln}",".","",".","{label}",""')
+        pos += n
+    return "\n".join(rows)
+
+
+def test_acs_2011_release_lookup_layout_and_moved_line():
+    text = _lookup_2011()
+    assert seq.newest_year(text) == 2005
+    cells = seq._lookup_cells(text, 2011)
+    start = cells["b25034"]["001"]
+    assert cells["b25034"]["011"] == start + 9  # "built 1939 or earlier" found on line 10 by its label
+    assert seq.requests({"fetch": {"vintage": 2011}})[0][0].endswith("2011/documentation/5_year/user_tools/Sequence_Number_and_Table_Number_Lookup.txt")
+    assert seq.requests({"fetch": {"vintage": 2015}})[0][0].endswith("2015/documentation/user_tools/ACS_5yr_Seq_Table_Number_Lookup.txt")
+
+
 def test_bps_place_regions():
     assert bpsp._region("42") == ("Northeast", "ne") and bpsp._region("53") == ("West", "we") and bpsp._region("48") == ("South", "so")
 
@@ -250,6 +278,32 @@ def test_extract_city_2_4_quantity():
         R.extract({"place": {"baseline": {}, "scenarios": {}}}, {"geography": "place", "measure": "with_reform_2_4"})
 
 
+def test_extract_city_1_unit_quantities():
+    """E-071: the city 1-unit series with the lot-size scenario (with-reform and its no-reform baseline)."""
+    run = {"place": {"structure_1": {"with_reform_five_year_total": {"p50": 11}, "baseline_five_year_total": {"p50": 9}}, "baseline": {}, "scenarios": {}}}
+    assert R.extract(run, {"geography": "place", "measure": "with_reform_1"})["p50"] == 11
+    assert R.extract(run, {"geography": "place", "measure": "baseline_1"})["p50"] == 9
+    with pytest.raises(SystemExit):
+        R.extract({"place": {"structure_2_4": {}, "baseline": {}, "scenarios": {}}}, {"geography": "place", "measure": "with_reform_1"})
+
+
+def test_place_structures_cover_2_4_and_1_unit():
+    assert R.PLACE_STRUCTURES["2-4"][:2] == (("units_2", "units_34"), "place_2_4")  # Minneapolis's files keep their names
+    assert R.PLACE_STRUCTURES["1"][:2] == (("units_1",), "place_1")
+
+
+def test_1_unit_loader_refuses_sealed_regions_too(monkeypatch):
+    from pipeline import retrocast_outcomes as O
+    monkeypatch.setattr(O, "may_load_outcomes", lambda c: True)
+    monkeypatch.setattr(R, "sealed_places", lambda: [{"case_id": "other", "geoid": "3755000", "first_sealed_year": 2021}])
+    case = {"id": "not_excepted", "outcome": {"years": [2020, 2024]}, "place": {"geoid": "4835000"}}
+    with pytest.raises(SystemExit, match="sealed outcome years"):
+        O.place_units_1(case)
+    monkeypatch.setattr(O, "may_load_outcomes", lambda c: False)
+    with pytest.raises(SystemExit, match="sealed until"):
+        O.place_units_1({**case, "outcome": {"years": [2014, 2018]}})
+
+
 def test_1990s_bps_place_survey_dates(tmp_path):
     f = tmp_path / "mw1994a.txt"
     nums = ",".join(["1", "2", "100", "0", "0", "0", "0", "0", "0", "0", "0", "0"] * 2)
@@ -264,7 +318,7 @@ def test_filtered_place_rows_keep_only_the_case_place():
     row = lambda st, fips, name, u2, u34: f"2021,{st},000001,053,0070,{fips} ,00000 ,1 ,1,1, , ,1,2,4,12,{name}," + ",".join(str(x) for x in [1, 1, 1, 1, u2, 1, 1, u34, 1, 0, 0, 0] * 2)
     data = (head + "\n".join([row("27", "43000", "Minneapolis", 4, 9), row("26", "34000", "Grand Rapids", 99, 99), row("27", "58000", "St Paul", 7, 7)]) + "\n").encode("latin-1")
     rows = O._filtered_place_rows(data, "27", "43000")
-    assert rows == [{"year": 2021, "units_2": 4, "units_34": 9}]
+    assert rows == [{"year": 2021, "units_1": 1, "units_2": 4, "units_34": 9}]
 
 
 def test_loader_refuses_sealed_regions_without_an_exception(monkeypatch):

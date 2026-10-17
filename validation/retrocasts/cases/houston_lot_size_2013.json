@@ -1,0 +1,64 @@
+{
+ "id": "houston_lot_size_2013",
+ "label": "tuning",
+ "disclosure": "GENERAL-KNOWLEDGE DISCLOSURE: Houston's small-lot reforms are widely cited as a success, and the people who set this refit's judgment values (the reference rate, the eligible share, the ramp) know that reputation. While the case was being defined, web-search summaries showed two post-cutoff aggregate figures for small-lot homes (roughly 25,000 homes on lots under 5,000 sq ft over 1999–2016, and a similar figure as of 2018); neither is used, and they mix the 1998 and 2013 reforms and include the outcome years. The scored Houston permit counts for 2014–2018 have not been looked at. The case is labelled tuning. The model was dry-run on the as-of inputs before pre-registration, to check the new code path (with-reform 7,363 / 15,197 / 33,500, then 7,891 / 15,653 / 33,908 after the review's lot-room fix); afterwards the reference rate's maximum was widened from 12 to 15 because the review dropped a source not shown to be public before the cutoff, not because of the forecast's level. The pre-registered run is a fresh run from the committed files.",
+ "headline_score": "log error ln((actual+1)/(median+1)) is the headline score for this case; 'inside the 80% range' is reported but the city baseline range comes from other cities' back-tests and is wide, so it is easy to hit and says little.",
+ "label_reason": "Stage C tuning case named in docs/TUNING-PROGRAM.md (Houston minimum lot size, 'new lot-size scenario (reused for Pittsburgh)'); like every Stage C case it feeds Stage D afterwards.",
+ "reform": "Houston: City of Houston Ordinance No. 2013-343 (passed 2013-04-24), amending Chapters 10 and 42 of the Code of Ordinances: the 'urban area' standards that since 1998 allowed single-family lots down to 1,400 sq ft (performance standards) inside Interstate 610 now apply city-wide — a standard minimum of 3,500 sq ft in the city (5,000 sq ft in the extraterritorial jurisdiction) and lots under 3,500 sq ft, down to an average of 1,400 sq ft per subdivision or block face, under optional performance standards or compensating open space; special minimum lot size blocks and areas extended city-wide; outside Loop 610, plats under one acre submitted within two years of the effective date (one year for one acre or more) are still treated under the old rules (Section 5).",
+ "reform_date": "2013-04-24",
+ "effective_date_note": "Section 8 of the ordinance: effective at 12:01 a.m. on the thirtieth day after passage and the Mayor's approval, i.e. about 2013-05-24 if approved on the day of passage (the approval date is not verified); Section 5 delays the new rules outside Loop 610 to about 2014-05-24 for plats of one acre or more and about 2015-05-24 for plats under one acre (the lot splits this scenario models).",
+ "as_of_date": "2013-04-23",
+ "state": "48",
+ "place": {
+  "geoid": "4835000",
+  "county": "48201",
+  "name": "Houston city",
+  "single_county": true,
+  "single_county_note": "Not strictly single-county: 2010 Census (PL 94-171, Texas, summary level 155) puts 877,428 of Houston's 892,646 homes (98.3%) in Harris County, 12,569 in Fort Bend and 2,649 in Montgomery. Accepted with this note (the option fresh_cases.json names for Raleigh): the city's increment is Harris County's increment × Houston's share of Harris's single-family detached homes, so the Fort Bend and Montgomery parts are priced as Harris.",
+  "history_from": 1990,
+  "structure": "1",
+  "components": [
+   "lot_size"
+  ]
+ },
+ "lot_size_reference_county": "48201",
+ "horizon_start_year": 2014,
+ "scoring_choice": "The 2013 city-wide extension is scored, not the 1998 inner-Loop change: post-2013 Census BPS place files cover 2014–2018 and the as-of inputs (BPS place files from 2000, the 2007–2011 ACS, 2010 Census counts) exist for a 2013 cutoff. Scoring 1998 would need 1990s as-of data (the harness's ACS path starts with the 5-year sequence files, 2005–2009 on) and pre-1998 sources for every judgment value; it remains an alternative case (and its inner-Loop experience is pre-cutoff evidence used here, as a ranged judgment).",
+ "scenario_mapping": "E-071 minimum-lot-size scenario (off by default; --lot-size 48201): missing middle's adoption mechanism with the ls_* inputs of this case's overlay. On single-family lots outside Loop 610 not protected by deed restrictions or special minimum lot sizes (ls_place_eligible_share), an owner or builder buys the house, splits the lot and builds 2–3 small-lot homes; the reference rate (small-lot homes per 1,000 eligible lots a year at maturity) is a ranged judgment informed by the inner-Loop experience since 1999; the reference is Harris County itself, so at today's rates and the default cost drift the anchor and pro forma cancel and the rate passes through; eligible lots are not rescaled by lot room (the rate is per eligible lot); no homes in 2014 (Section 5 keeps the old rules for small plats until about May 2015), then the ramp. City figures: the city's own BPS 1-unit series as baseline (range widths from other South-region cities' 1-unit back-tests), plus the scenario's small-lot homes in new buildings net of substitution × Houston's share of Harris County's single-family detached homes (ACS 2007–2011).",
+ "forecast": {
+  "geography": "place",
+  "measure": "with_reform_1"
+ },
+ "report_also": [
+  {
+   "geography": "place",
+   "measure": "baseline_1"
+  }
+ ],
+ "scoring_rule": "Scored quantity: units in 1-unit buildings permitted in the City of Houston, 2014–2018 (Census BPS annual place files, South region), against the pre-registered with-reform forecast for the same quantity. Report: inside the pre-registered 80% range (yes/no) and log error ln((actual+1)/(median+1)), with the D-083 proper scores (interval score, pinball loss, PIT, width ratio) and the no-reform comparator (the city 1-unit baseline, reported_not_scored.baseline_1, scored the same way); informational for a tuning case. Known before scoring: (1) What BPS captures: new privately owned residential buildings authorised by permit, by structure size; a 1-unit building is a single-family home, detached or attached (a townhouse separated from its neighbours by a ground-to-roof wall with no shared systems, on its own lot), so small-lot homes count as 1-unit whether detached or attached; units inside or added onto existing buildings and the demolished house a split lot replaces are not counted or netted. BPS place figures include imputation for non-reporting months. (2) The baseline is fitted on 1-unit permits that already include the inner-Loop small-lot homes since 1999 and small lots outside the Loop built with compensating open space before 2013; the scenario adds only lots newly opened outside the Loop. (3) The as-of history ends in 2011 (BPS 2012 annual files were released after the cutoff); 2012–2013 are simulated bridge years. (4) Houston grew fast after 2011 (oil-price boom to 2014, bust 2015–2016; Hurricane Harvey in August 2017): large swings in single-family building that the model's baseline does not know; they act on the whole 1-unit series, which the reform increment is small against, so the score mostly tests the city baseline. (5) Greenfield single-family subdivisions inside the city dominate Houston's 1-unit permits and are in the baseline; the scenario does not model a change in greenfield lot sizes. (6) The reference rate, eligible share, ramp and substitution share are judgments (no pre-2013 rate of small-lot homes per eligible lot was found in an admissible source); the reference is Harris County itself, so pro forma inputs cancel. A City Planning Department page on inner-Loop permits (credited 2013, first archived July 2013) was read while the rate range was first drafted; it is not used, and the range's maximum was widened from 12 to 15 when it was dropped. (7) Not strictly single-county (98.3% of the city's homes in Harris County). (8) The refit's judgment values were set by people who know the reform's reputation; the outcome data have not been looked at. The case is labelled tuning.",
+ "outcome": {
+  "loader": "pipeline.retrocast_outcomes:place_units_1",
+  "years": [
+   2014,
+   2018
+  ],
+  "source": "Census BPS annual place files (South region), downloaded only after pre-registration (no sealed South-region place-year in 2014–2018: Raleigh is sealed from 2021)"
+ },
+ "sources_pre_cutoff": [
+  "City of Houston, Ordinance No. 2013-________ (redline draft; PDF created 2013-03-18): https://www.houstontx.gov/planning/DevelopRegs/docs_pdfs/chapter_42_redline_03_18_2013.pdf (Sections 5 and 8; secs. 42-181, 42-182, 42-184; definition of urban area)",
+  "City of Houston Planning and Development Department, Summary of Proposed Chapter 42 Amendments, 2012-11-29 (PDF created the same day): https://houstontx.gov/planning/DevelopRegs/docs_pdfs/summary_of_amendments.pdf",
+  "City of Houston Planning and Development Department, Proposed Amendments to Chapter 42 — FAQ (Word file created 2012-03-08 per its metadata): https://www.houstontx.gov/planning/DevelopRegs/docs_pdfs/chapter42-faq-v2.doc",
+  "Houston Agent Magazine, 'Houston City Council Proposes Expansion of Urban Area', 2011-12-08: https://houstonagentmagazine.com/2011/12/08/houston-city-council-proposes-expansion-of-urban-area/",
+  "Bernard Siegan, Land Use Without Zoning (1972): deed-restricted land at most about a quarter of the city (as reported in secondary sources; search summary only)",
+  "2010 Census Redistricting Data (PL 94-171), Texas: county parts of Houston (summary level 155) and block housing counts (summary level 750) inside an approximate Loop 610 polygon — pipeline/houston_loop610_share.py, validation/retrocasts/houston_lot_size_2013/loop610_share.json",
+  "Census BPS annual place files 1990–2011 and county files to 2011, ACS 2007–2011 5-year (released December 2012), via the as-of build"
+ ],
+ "sources_on_or_after_reform_date": [
+  "City of Houston press release 'City approves changes to land platting subdivision ordinance known as Chapter 42', 2013-04-24: https://houstontx.gov/planning/AboutPD/news_releases13/chapter42.pdf (adoption date only)",
+  "Chapter 42: Summary of Changes, 2013-04-24: https://houstontx.gov/planning/DevelopRegs/docs_pdfs/summary_amendments_overview.pdf (adopted content only)",
+  "Ordinance number 2013-343 and passage date 4-24-2013 from the history notes of today's Code of Ordinances (Municode, Chapter 42, e.g. sec. 42-150 and the Division 4 editor's note on Section 5): https://library.municode.com/tx/houston/codes/code_of_ordinances — used only to verify the number and date"
+ ],
+ "sources_read_not_used": [
+  "City of Houston Planning and Development Department, Loop 610 pages (credited 2013; first Wayback capture of the site 2013-07-31): https://www.houstontx.gov/planning/Demographics/Loop%20610%20Website/housing.html — not shown to be public before the cutoff, so not used (review)"
+ ]
+}

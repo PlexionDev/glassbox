@@ -483,7 +483,7 @@ export function runMissingMiddleBenchmark(args: {
    * requirement. Default false = today's minimums.
    */
   marketParking?: boolean;
-}): ScenarioResult & { grossCountyTotalDraws: Float64Array[]; grossNetOfSubstitutionCountyTotalDraws: Float64Array[] } {
+}): ScenarioResult & { grossCountyTotalDraws: Float64Array[]; grossNetOfSubstitutionCountyTotalDraws: Float64Array[]; countyYearDraws: Float64Array[][] } {
   const { counties, reference, treasury10y, years, draws: D, params } = args;
   const rate = get(params, "mm_portland_rate_per_1000");
   const units = get(params, "mm_units_per_project");
@@ -555,7 +555,7 @@ export function runMissingMiddleBenchmark(args: {
     }
     return yd;
   });
-  return { ...summarize("missing_middle_benchmark", years, counties, countyYear, D), grossCountyTotalDraws: grossCountyTotal, grossNetOfSubstitutionCountyTotalDraws: grossNetSubCountyTotal };
+  return { ...summarize("missing_middle_benchmark", years, counties, countyYear, D), grossCountyTotalDraws: grossCountyTotal, grossNetOfSubstitutionCountyTotalDraws: grossNetSubCountyTotal, countyYearDraws: countyYear };
 }
 
 export function runParkingBenchmark(args: {
@@ -686,4 +686,78 @@ export function normalizedAduShares(p: Draws): Record<(typeof ADU_SHARE_IDS)[num
     raw.forEach((r, i) => { out[i]![d] = t > 0 ? r[d]! / t : 0; });
   }
   return Object.fromEntries(ADU_SHARE_IDS.map((id, i) => [id, out[i]!])) as Record<(typeof ADU_SHARE_IDS)[number], Float64Array>;
+}
+
+/**
+ * Minimum-lot-size scenario (E-071, off by default; Houston 2013 retrocast, D-098; to be reused for Pittsburgh).
+ *
+ * A reform that lowers the minimum single-family lot size lets an owner or builder buy an existing house, split its
+ * lot and build several small-lot homes (fee-simple townhouses or small detached homes; Census BPS counts each as a
+ * 1-unit building). That is the missing-middle prototype and adoption mechanism with other inputs, so this wrapper
+ * runs runMissingMiddleBenchmark unchanged with:
+ *   - its own parameters (ls_*), aliased onto the missing-middle ids (LOT_SIZE_ALIASES): the reference place's rate of
+ *     small-lot homes per 1,000 eligible lots a year and its share of lots where a split pencils (anchor), homes per
+ *     split lot, ramp, substitution, cost per home, rent and land factors, fees, parking per home;
+ *   - its own eligible share (`eligibleShare`, per draw) in place of the single-family-only zoning share: the share of
+ *     single-family lots where the reform newly allows the smaller lots (e.g. outside an area that already allowed
+ *     them, and not barred by private deed restrictions);
+ *   - counties whose hazard costs and insurance are already expressed relative to the lot-size reference (the caller
+ *     builds them; see cli/run.ts --lot-size);
+ *   - an optional delay: the first `delayYears` reported years get no homes (a phase-in that keeps the old rules in
+ *     force), and the adoption ramp starts after them.
+ * With the reference equal to the county itself (and no rate shift or cost drift: rateShift 0, costFactor 1) the anchor
+ * and the pro forma cancel and the increment reduces to eligible lots × share × rate / 1,000 / u × ramp × absorption ×
+ * (1 − substitution) × (u − 1); elsewhere the county's yield relative to the reference shifts the borrowed rate, as in
+ * missing middle. The caller leaves `reference.roomShare` unset so eligible lots are not rescaled by lot room (the
+ * rate is per eligible lot).
+ */
+export const LOT_SIZE_ALIASES: Record<string, string> = {
+  mm_portland_rate_per_1000: "ls_reference_rate_per_1000",
+  mm_share_penciling_portland: "ls_share_penciling_reference",
+  mm_units_per_project: "ls_homes_per_split_lot",
+  mm_ramp_years: "ls_ramp_years",
+  mm_substitution_share: "ls_substitution_share",
+  mm_hard_cost_per_unit_portland: "ls_hard_cost_per_home_reference",
+  mm_rent_to_median_ratio: "ls_rent_to_median_ratio",
+  mm_land_to_median_value: "ls_land_to_median_value",
+  mm_construction_months: "ls_construction_months",
+  parking_spaces_required_per_unit: "ls_parking_spaces_per_home",
+  fees_per_unit_pa_now: "ls_fees_per_home",
+  fees_per_unit_portland: "ls_fees_per_home_reference",
+};
+/** Lot-size parameters read directly (not through an alias). */
+export const LOT_SIZE_OWN_IDS = ["ls_max_homes_per_split_lot", "ls_delay_years"] as const;
+
+export function runMinLotSizeScenario(args: {
+  counties: CountyContext[];
+  reference: ReferenceContext;
+  treasury10y: number;
+  years: number[];
+  draws: number;
+  params: Draws;
+  /** Share of each county's single-family lots where the reform newly allows smaller lots, per draw (one for all counties). */
+  eligibleShare: Float64Array;
+  /** Per county (geoid), a share replacing `eligibleShare` (e.g. the city of a retrocast). */
+  eligibleShareByCounty?: Map<string, Float64Array>;
+  rateShift?: number;
+  costFactor?: number;
+  premiumShift?: number;
+}): ScenarioResult & { grossCountyTotalDraws: Float64Array[]; grossNetOfSubstitutionCountyTotalDraws: Float64Array[] } {
+  const { counties, years, draws: D } = args;
+  const p: Draws = new Map(args.params);
+  for (const [mm, ls] of Object.entries(LOT_SIZE_ALIASES)) p.set(mm, get(args.params, ls));
+  for (const id of LOT_SIZE_OWN_IDS) if (get(args.params, id).some((x) => x !== get(args.params, id)[0])) throw new Error(`${id} must be fixed (one value in every draw)`);
+  const maxHomes = get(args.params, "ls_max_homes_per_split_lot")[0]!;
+  const delay = Math.round(get(args.params, "ls_delay_years")[0]!);
+  if (!(delay >= 0 && delay < years.length)) throw new Error(`ls_delay_years ${delay}: must leave at least one reported year`);
+  const cs = counties.map((c) => ({ ...c, sfOnlyShareDraws: args.eligibleShareByCounty?.get(c.geoid) ?? args.eligibleShare }));
+  const active = years.slice(delay);
+  const r = runMissingMiddleBenchmark({ counties: cs, reference: args.reference, treasury10y: args.treasury10y, years: active, draws: D, params: p,
+    minUnits: 2, maxUnits: maxHomes, rateShift: args.rateShift, costFactor: args.costFactor, premiumShift: args.premiumShift });
+  if (delay === 0) return { ...summarize("min_lot_size", years, counties, r.countyYearDraws, D), grossCountyTotalDraws: r.grossCountyTotalDraws, grossNetOfSubstitutionCountyTotalDraws: r.grossNetOfSubstitutionCountyTotalDraws };
+  // Re-summarise on the full reported years, with zeros in the delayed ones (totals are unchanged by the zeros).
+  const zero = new Float64Array(D);
+  const countyYear = r.countyYearDraws.map((cy) => [...years.slice(0, delay).map(() => zero), ...cy]);
+  const out = summarize("min_lot_size", years, counties, countyYear, D, [`no homes in the first ${delay} reported year(s): the reform's phase-in keeps the old rules in force`]);
+  return { ...out, grossCountyTotalDraws: r.grossCountyTotalDraws, grossNetOfSubstitutionCountyTotalDraws: r.grossNetOfSubstitutionCountyTotalDraws };
 }
