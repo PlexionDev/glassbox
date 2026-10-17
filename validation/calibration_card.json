@@ -451,7 +451,7 @@
    {
     "test": "t5_houston_lot_size",
     "label": "literature benchmark; designers knew the published conclusion",
-    "tuning_label": "tuning case (informed E-093)",
+    "tuning_label": "tuning case, calibrated E-099",
     "tuning_case": true,
     "quantity": "townhouse/small-lot homes on split residential lots beyond Houston's Inner Loop (paper 2007-2020 completions; Glassbox 2014-2020 permits)",
     "paper": {
@@ -478,6 +478,12 @@
       "decision": "D-131",
       "note": "Rate restated on the eligible-lot basis (no T5 input): in-sample 1,647 (80% 912-2,727) gross, ratio 9.04; the paper's count is below p10. Expected; not offset.",
       "result_file": "validation/experiments/e095/result.json"
+     },
+     "calibrated_e099": {
+      "experiment": "E-099",
+      "decision": "D-135",
+      "note": "Partial pooling: T5's like-for-like count is the Houston beyond-Loop place's local evidence (weight 1.00). In-sample 98 (80% 53-166) vs like-for-like 116; not a test of the mechanism. Out-of-sample: SB 9 first-year gate (leave-one-out) PASS on no overshoot, median 2.5x observed.",
+      "result_file": "validation/experiments/e099/result.json"
      }
     }
    },

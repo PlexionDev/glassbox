@@ -3187,7 +3187,22 @@
     "PA_me_ld1829": "2,309 (1,160-4,186): splits 1,756",
     "NH_ks_sb418": "373 (183-675): splits 279",
     "NH_me_ld1829": "272 (135-508): splits 194"
-   }
+   },
+   "decision": "keep",
+   "after": {
+    "T5_in_sample_tuning": "98 (80% 53-166) gross, 0.84x the like-for-like 116 (inside the range) and 0.54x the raw 182; was 1,647 (14.2x like-for-like). Run 0987163becc3.",
+    "sb9_gate": "PASS: observed 100 applications >= the estimated total's p10 51.9 (p50 247, 2.47x; p90 1,173)",
+    "lever2_PA_ks_sb418_5y": "2,036 (675-8,126), 1.49% of baseline (was 3,374)",
+    "lever2_PA_me_ld1829_5y": "1,485 (486-5,579) (was 2,309)",
+    "lever2_NH_ks_sb418_5y": "243 (82-887) (was 373)",
+    "lever2_NH_me_ld1829_5y": "185 (60-648) (was 272)",
+    "pa_counties": "uniform: every county borrows the lower-value prior; split homes fall to about 0.48 of E-095 at the median everywhere, but the mean rate is about E-095's and the upper range is higher (lognormal sigma 1.26)",
+    "plausibility_checks": "true; PA inside 0.1%-10%; NH tx_sb15 0",
+    "files": "validation/experiments/e099/attribution.json, pool.json, sb9_gate.json, result.json",
+    "review_disclosures": "Review disclosures (E-099; text only, registered code and values unchanged): (1) PA and NH borrow the lower-value prior, whose MEAN (0.88 splits per 1,000 lot-years) is about the same as E-095's (about 0.83 = 3.11 / 3.85) and is driven by Houston's inner Loop (1,345 of the band's 1,375 splits); only the median falls (lognormal median 0.40) and the top of the range rises (PA ks_sb418 p90 8,126, was 6,037), so the lever's bias for weaker markets is not resolved. (2) The SB 9 gate tests the higher-value prior only (12 of 13 cities; Bakersfield falls back to the full pool); the lower-value prior PA and NH use is never tested, and each city's leave-one-out prior is set by the other SB 9 cities, so the aggregate comparison is close to in-sample; with a shared z and sigma 1.13 the no-overshoot rule fails only if the median exceeds about 4.25 times the observed, so it has little power. (3) The lognormal matched to a Gamma with alpha below 1 keeps the mean but not the quantiles (lower band: Gamma p10/p50/p90 0.0003/0.16/2.63 vs lognormal 0.079/0.40/2.00); the PA median and the gate quantiles depend on it. (4) The higher-value prior mean (2.63) is about 4.5 times the exposure-weighted rate (0.59), driven by Danville and Saratoga. (5) The 1.5 threshold puts Houston's inner Loop (1.18) in the lower band with its periphery, PA and NH; with three places alpha is barely identified and the plug-in ignores its uncertainty. (6) Exposure bases differ (Houston: unprotected parcels less deed-restricted ones; SB 9: detached homes x binding share) and the lever applies the rate to lots at least twice the cap x coverage x binding share, so the lever likely runs low by the splittable share (about 0.65-0.89). (7) T5's posterior uses only the central like-for-like count (116.3; source range 102-223), so its range (53-166) is too narrow. Follow-ups (new experiments, not E-099): Gamma inverse-CDF draws; a covariate or core/periphery term for the bands; one common exposure base; a two-sided gate."
+   },
+   "note": "ADOPTED under the registered rule. One mechanism with place-specific inputs: places with split counts move to them (Houston beyond the Loop, weight 1.00), places without borrow their value band's pooled prior. T5 now sits inside its range, but by construction (its own count is the place's local evidence; a tuning case). The SB 9 gate passes on the no-overshoot rule, yet the leave-one-out median is 2.5x the observed applications, so the higher-value prior is not tightly confirmed. PA and NH borrow the lower-value prior (Houston's two areas and Bakersfield): its mean is about E-095's (set by Houston's inner Loop), only the median falls, and the SB 9 gate does not test it, so the lever bias for weaker markets is unresolved (review disclosures).",
+   "closed": "2026-10-17"
   }
  ]
 }

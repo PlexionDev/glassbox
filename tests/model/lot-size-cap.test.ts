@@ -161,3 +161,14 @@ test("E-099: one pooled mechanism; the value band picks the prior; z moves every
   const base = run("ks_sb418", [county()], params({ lsc_split_rate_z: 0, lsc_pool_sigma_lower: 0.5 }));
   for (let d = 0; d < D; d++) assert.ok(up.split.stateTotalDraws[d]! > base.split.stateTotalDraws[d]!);
 });
+
+test("E-099: z is shared: two counties in different bands move together with z", () => {
+  const p0 = params({ lsc_split_rate_z: 0, lsc_pool_sigma_lower: 0.5, lsc_pool_sigma_higher: 0.8 });
+  const p1 = params({ lsc_split_rate_z: 1, lsc_pool_sigma_lower: 0.5, lsc_pool_sigma_higher: 0.8 });
+  const cs = [county({ medianValue: 200000 }), county({ geoid: "48003", medianValue: 700000 })];
+  const a = run("ks_sb418", cs, p0), b = run("ks_sb418", cs, p1);
+  for (let d = 0; d < D; d++) for (let i = 0; i < 2; i++) {
+    const ra = a.split.counties[i]!.total.p50, rb = b.split.counties[i]!.total.p50;
+    assert.ok(rb > ra);
+  }
+});

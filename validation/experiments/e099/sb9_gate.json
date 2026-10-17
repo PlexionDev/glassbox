@@ -1,0 +1,29 @@
+{
+ "experiment": "E-099",
+ "decision": "D-135",
+ "check": "SB 9 first-year lot splits, 13 cities, leave-one-out pooled rates (gating)",
+ "observed_applications": 100.0,
+ "estimated_total": {
+  "p10": 51.9,
+  "p50": 247.1,
+  "p90": 1172.8
+ },
+ "ratio_p50_to_observed": 2.47,
+ "per_city_loo_prior_mean_per_1000": {
+  "Anaheim city": 2.8077,
+  "Bakersfield city": 2.3747,
+  "Berkeley city": 2.7849,
+  "Burbank city": 2.7837,
+  "Danville town": 1.6568,
+  "Long Beach city": 2.8973,
+  "Los Angeles city": 2.901,
+  "Sacramento city": 2.7791,
+  "San Diego city": 2.8252,
+  "San Francisco city": 2.9138,
+  "San Jose city": 2.8651,
+  "Santa Maria city": 2.8081,
+  "Saratoga city": 1.3368
+ },
+ "rule": "PASS if observed total >= estimated p10 (no overshoot)",
+ "verdict": "PASS"
+}

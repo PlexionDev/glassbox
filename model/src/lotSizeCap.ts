@@ -9,8 +9,8 @@
  *           M1 eligible lots × the share large enough to split (at least twice the cap; parcel lot-size bins by
  *              density class) × coverage (sewer, growth areas: density-class shares) × the share where the cap
  *              binds (local minimum above it, no covenant barring a split);
- *           M5 Houston's rate of homes on split house lots per 1,000 eligible lots a year (E-093: Wegmann, Baqai and
- *              Conrad 2023's citywide counts; T5 is its TUNING case), ramped;
+ *           M5 the partially pooled split rate (E-099: splits per 1,000 eligible lot-years from places with published
+ *              split counts, by home-value band; a county borrows its band's prior), ramped;
  *           M2 more homes per split lot spread the land cost: the county's own split pro forma at this cap's homes per
  *              lot vs at Houston's shifts the share of lots where a split pencils (pencilAfterCostRatio, σ).
  *              Homes per split lot is one parameter for every cap (the lot bins show about 3 homes per splittable
@@ -101,8 +101,9 @@ export const roundHomes = (x: number, max = 4) => Math.min(max, Math.max(2, Math
 /**
  * E-099 (Paul's principle: one mechanism everywhere, place-specific inputs, partial pooling). The split rate is a
  * lognormal draw matched to an empirical-Bayes Gamma (pipeline/e099_pool.py): splits per 1,000 eligible lot-years at
- * maturity = exp(mu + sigma z). A place with local split counts uses its posterior (mu, sigma); a place without them
- * borrows the prior of similar places (home value relative to the U.S. median, lower or higher band).
+ * maturity = exp(mu + sigma z). In the lever every county borrows its value band's prior (no county has county-level
+ * split counts); a place with local counts uses its posterior through the same transform (the case path, via its
+ * overlay). Bands: home value relative to the U.S. median, lower or higher.
  */
 export function pooledSplitsPer1000(mu: number, sigma: number, z: number): number {
   return Math.exp(mu + sigma * z);

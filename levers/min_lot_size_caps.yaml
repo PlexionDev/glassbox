@@ -10,7 +10,7 @@ status: partial
 summary: >-
   A state caps the minimum single-family lot size local rules may require. Runs as an off-by-default scenario with
   four statute variants and two channels: existing lots split into small lots (the E-071 Houston mechanism, each county
-  its own reference: M1 lots at least twice the cap, M5 Houston's split rate (E-093), M2 more homes per lot spread the land
+  its own reference: M1 lots at least twice the cap, M5 the partially pooled split rate (E-099; Houston and SB 9 evidence, by home-value band), M2 more homes per lot spread the land
   cost) and new subdivisions laid out on smaller lots (M2 lower land cost per home, as a cost cut on new 1-unit homes).
 jurisdictions:
   - place: Houston, TX
@@ -98,24 +98,25 @@ mechanisms:
       - {kind: parameter, id: lsc_ks_share_under_2500, file: assumptions/levers/lot_size_caps.yaml}
     range:
       basis: derived
-      value: 3.11
-      distribution: {type: triangular, min: 1.75, mode: 3.73, max: 3.85}
-      units: homes on split lots per 1,000 eligible lots per year at maturity (lots not deed-restricted, years of eligibility; Houston's homes per split, 3.85)
-      source: Wegmann, Baqai and Conrad (2023), Cityscape 25(2), pp. 176, 183-187 (HCAD tieback tables, 2007-2020); E-093 (D-129), restated on the eligible-lot basis by E-095 (D-131)
-      citation: "5,359 homes from 1,392 splits; 282,770 unprotected parcels, about a quarter deed-restricted; inner Loop eligible 14 years, beyond it 6-7: mean 3.11 (2.82-3.51); slowest and busiest all-eligible years 1.75 (2017) and 3.85 (2015); validation/experiments/e095/rate_basis.json"
+      value: -0.918
+      distribution: {type: normal, mean: -0.918, sd: 1.257}
+      units: "log of splits per 1,000 eligible lot-years at maturity, lower-value band (mean rate 0.88; higher-value band mu 0.330, sigma 1.130, mean 2.63); homes = splits x Houston's homes per split, 3.85"
+      source: E-099 (D-135) partial pooling, pipeline/e099_pool.py, validation/experiments/e099/pool.json
+      citation: "Empirical-Bayes Gamma across places with published split counts: Houston inner Loop and beyond the Inner Loop (Wegmann, Baqai and Conrad 2023; the beyond-Loop count is T5's, a tuning input) and 13 California cities' SB 9 first-year applications (Terner Center 2023); bands by home value / U.S. median (lower below 1.5)"
       rationale: >-
-        Replaces E-071's judgment 3 (0.25-15 in the lever), which was set from total 1-unit permits and so counted
-        small-lot homes on vacant and commercial land as splits (diagnosis: validation/experiments/e093/diagnosis.json),
-        and E-093's 1.35 (0.05-3.0), whose denominator included deed-restricted parcels and years before the periphery
-        was eligible. T5 is not used (it is this rate's tuning case). The county's market strength relative to Houston
-        is still not applied (deferred), so counties without a high-value core are biased high.
+        One mechanism everywhere with place-specific inputs (Paul, 2026-10-17): a place with split counts moves toward
+        them in proportion to their strength (weight E / (beta + E)); a place without them borrows its value band's
+        prior. Every PA and NH county is lower-value and borrows the prior of Houston's two areas and Bakersfield. It
+        replaces E-095's single citywide rate (mean 3.11 homes), which the T5 attribution showed inflated about 17 times
+        for an area like Houston's periphery.
 evidence:
   grade: limited
-  reason: The split rate and homes per split come from one city's published split counts (Houston 2007-2020, T5 the tuning case) and pass one out-of-sample check (California SB 9's first-year lot splits, E-093, re-run under E-095); coverage, binding share, market strength and the new-subdivision response are judgment or not applied; the lot-size shares are measured.
+  reason: "The split rate is partially pooled across 15 places with published split counts (Houston's two areas, T5 among them as a tuning input, and 13 SB 9 cities); the SB 9 first-year gate passes on its no-overshoot rule with each city held out (median 2.5 times the observed; it tests the higher-value prior only, so the lower-value prior PA and NH borrow is untested); coverage, binding share, the value-band rule and the new-subdivision response are judgment; the lot-size shares are measured."
   provisional: false
 limits:
-  - The Houston split rate is a citywide average and is not adjusted for market strength (no out-of-state reference county; deferred to after the freeze, D-098 amendment). Splits concentrate where land is worth far more than the house; per eligible lot-year, Houston's area beyond the Inner Loop split at about a fifteenth to a twentieth of the citywide mean, so on T5 the lever's mechanism is about 9 times the paper's count (E-095, in-sample). Counties without a high-value core are biased high.
-  - "The rate's denominator now matches the eligible lots (E-095: deed-restricted parcels removed, years of eligibility only); the deed-restricted share is the paper's single figure (about one-fourth), and the 14-year mean weights the inner Loop's early years (the 2015-2020 average alone would be 2.35). The mean (3.11, homes over eligible lot-years 2007-2020) is above five of the six all-eligible years that set the bounds (their average is 2.35), and the mode (3.73) is solved from the mean, not observed: lot-year weighting gives the inner Loop, which split at about 8 per 1,000, about 37% of the denominator against its roughly 21.5% share of lots, so the basis mix likely biases the rate high, on top of the market-strength bias. Eligible years beyond the Loop (6-7) ignore the completion lag after the 2015 phase-in (likely one year high, which would raise the mean slightly); 2015, which sets the maximum, may hold pent-up demand; the one-fourth deed-restricted share is applied uniformly, although restrictions likely cluster beyond the Loop."
+  - "E-099: split rates are partially pooled (empirical-Bayes Gamma, lognormal-matched) across 15 places with split counts, in two home-value bands. PA and NH counties have no local counts and borrow the lower-value prior, built from only three places (Houston inner Loop, Houston beyond the Inner Loop, Bakersfield), so their rate is uncertain (lognormal sigma 1.26; PA ks_sb418 80% range 675-8,126) and does not vary between counties except through the band. T5 fits by construction (its count is the place's local evidence). The SB 9 gate passes the no-overshoot rule, but its leave-one-out median is 2.5 times the observed applications. Within-county gradients and market strength within a band are not carried. Exposure uses the model's binding share, first-year ramp and absorption."
+  - "Review disclosures (E-099; text only, registered code and values unchanged): (1) PA and NH borrow the lower-value prior, whose MEAN (0.88 splits per 1,000 lot-years) is about the same as E-095's (about 0.83 = 3.11 / 3.85) and is driven by Houston's inner Loop (1,345 of the band's 1,375 splits); only the median falls (lognormal median 0.40) and the top of the range rises (PA ks_sb418 p90 8,126, was 6,037), so the lever's bias for weaker markets is not resolved. (2) The SB 9 gate tests the higher-value prior only (12 of 13 cities; Bakersfield falls back to the full pool); the lower-value prior PA and NH use is never tested, and each city's leave-one-out prior is set by the other SB 9 cities, so the aggregate comparison is close to in-sample; with a shared z and sigma 1.13 the no-overshoot rule fails only if the median exceeds about 4.25 times the observed, so it has little power. (3) The lognormal matched to a Gamma with alpha below 1 keeps the mean but not the quantiles (lower band: Gamma p10/p50/p90 0.0003/0.16/2.63 vs lognormal 0.079/0.40/2.00); the PA median and the gate quantiles depend on it. (4) The higher-value prior mean (2.63) is about 4.5 times the exposure-weighted rate (0.59), driven by Danville and Saratoga. (5) The 1.5 threshold puts Houston's inner Loop (1.18) in the lower band with its periphery, PA and NH; with three places alpha is barely identified and the plug-in ignores its uncertainty. (6) Exposure bases differ (Houston: unprotected parcels less deed-restricted ones; SB 9: detached homes x binding share) and the lever applies the rate to lots at least twice the cap x coverage x binding share, so the lever likely runs low by the splittable share (about 0.65-0.89). (7) T5's posterior uses only the central like-for-like count (116.3; source range 102-223), so its range (53-166) is too narrow. Follow-ups (new experiments, not E-099): Gamma inverse-CDF draws; a covariate or core/periphery term for the bands; one common exposure base; a two-sided gate."
+  - "Evidence basis (E-095 restatement, kept in the pooled places): deed-restricted parcels removed (the paper's single figure, about one-fourth, applied uniformly) and years of eligibility only; no eligible-lot filter for unsplittable lots (E-099 attribution: lots are not inflated, and the rate is per lot on the same basis)."
   - Small-lot homes on vacant, commercial or new-subdivision land are not splits (more than four-fifths of Houston's townhouses); the split channel no longer stands for them, and the new-subdivision channel covers only new subdivisions laid out on smaller lots.
   - Local minimum lot sizes are not measured; the share where a cap binds and covenants (deed restrictions, HOAs) are one judgment.
   - Sewer service and Maine growth areas are density-class judgments, not maps; Idaho's city coverage likewise.
@@ -123,20 +124,22 @@ limits:
   - County and state results only (no city results); not with --place or the case-only --lot-size.
   - Do not add to the missing-middle benchmark's result where both split the same lots.
 bias:
-  direction: over
+  direction: unknown
   case: for Pennsylvania and New Hampshire what-if runs
   reason: >-
-    Houston's citywide split rate (a fast-growing city without zoning, with a high-value core) is applied to slower
-    markets and to counties without such a core, without a market-strength adjustment; partly offset by the binding-share
-    and coverage judgments and by the rate's low minimum. SB 9 (California, first year) sits inside the range, in its
-    upper half (median about 0.56 of the observed application rate, which is itself an upper bound on permitted splits).
+    Unknown in sign: the lower-value prior mixes Houston's core (fast) and periphery (slow) with Bakersfield, so
+    a PA county's rate is a wide average; the median is below E-095's and the upper range above it. The SB 9
+    leave-one-out median is 2.5 times the observed applications (the higher-value prior may run high).
 not_modeled_reason: >-
   Off by default (E-079). A what-if scenario: the variants' terms are applied to the run's state, with coverage mapped
   to density classes, and the split rate is transferred from Houston without a market-strength adjustment.
 cross_check:
   implementation: Houston city-wide small-lot rules (2013); California SB 9 (2021, lot splits from 2022); Texas SB 15 (2025)
   data: >-
-    Out-of-sample (E-093, pre-registered): California SB 9 lot-split applications in the 13 cities of the Terner
+    E-099 gate (pre-registered, leave-one-out): the 13 cities' SB 9 first-year applications (100) against the pooled
+    rates with each city held out: estimated total p10 52, p50 247, p90 1,173; PASS (no overshoot at p10). In-sample
+    (T5, its own count is the place's local evidence): 98 (53-166) against the like-for-like 116.
+    Before E-099 (E-093, pre-registered): California SB 9 lot-split applications in the 13 cities of the Terner
     Center's count (Garcia and Alameldin 2023, Table 1; January-November 2022), annualised, 0.074 per 1,000 ACS
     single-family detached homes a year, inside the mechanism's first-year 80% range 0.054-0.194 (median 0.102, 1.4 times
     the observed; E-095); E-093 gave 0.016-0.095 (0.56 times) and E-079 0.086-0.638 (3.4 times). Applications are not permits and SB 9 adds
@@ -150,5 +153,5 @@ cross_check:
     baseline. No out-of-sample check is possible yet: SB 15 took effect 2025-09-01, it covers tracts not yet platted,
     the latest permit year is 2025, and building permits do not record lot size.
   retrocast: houston_lot_size_2013
-records: [D-098, D-114, D-129, D-131, E-071, E-079, E-093, E-095]
+records: [D-098, D-114, D-129, D-131, D-135, E-071, E-079, E-093, E-095, E-099]
 last_reviewed: "2026-10-17"
