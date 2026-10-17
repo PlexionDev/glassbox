@@ -108,7 +108,7 @@ test("statute terms: register ids exist with verdict verified; the ROAD Act is n
     for (const id of t.register) {
       const v = verdicts.get(id);
       assert.ok(v, `${k}: ${id} not in the register`);
-      assert.ok([...v].every((x) => x === "verified" || x === "corrected"), `${k}: ${id} verdicts ${[...v]}`);
+      assert.ok([...v].every((x) => x === "verified"), `${k}: ${id} verdicts ${[...v]}`);
     }
   }
   assert.ok(!Object.values(SINGLE_STAIR_VARIANTS).some((t) => t.register.some((id) => id.startsWith("US-"))), "federal guidelines are not law to encode");
@@ -122,4 +122,26 @@ test("statute terms: register ids exist with verdict verified; the ROAD Act is n
   assert.ok(p.get("ss_share_4_stories")!.distribution.type === "uniform");
   const max = (id: string) => (p.get(id)!.distribution as { max: number }).max;
   assert.ok(max("ss_share_4_stories") + max("ss_share_5_stories") <= 1, "story shares never exceed one");
+});
+
+test("closed form per coverage rule: NH (reach s4, floors 1/3), CO (urban × noncombustible; rural 0; no class throws), local option, reform reach", () => {
+  const p = params();
+  const g = (id: string, d: number) => p.get(id)![d]!;
+  const one = (v: SingleStairVariant, c: CountyContext, cov: (d: number) => number, reach: (d: number) => number, floors: number) => {
+    const r = run(v, [c], p);
+    for (let d = 0; d < D; d++) {
+      const cut = g("ss_cost_saving_share", d) * (1 - g("land_share_of_cost", d));
+      const up = pencilAfterCostRatio(g("share_penciling_now", d), 1 / (1 - cut), g("yield_dispersion", d)) / g("share_penciling_now", d) - 1;
+      const flow = c.shareMultiUnit * g("ss_small_building_share", d) * cov(d);
+      const want = 1000 * flow * (g("ss_midrise_share", d) * reach(d) * up + g("ss_small_lot_gain", d) * floors) * ramp(1, g("ss_ramp_years", d))
+        * c.absorptionDraws![d]! * (c.reformReach?.units ?? 1);
+      assert.ok(Math.abs(r.countyYearDraws![0]![0]![d]! - want) <= 1e-9 * Math.max(1, want), `${v} draw ${d}`);
+    }
+  };
+  one("nh_sb282", county(), () => 1, (d) => g("ss_share_4_stories", d), 1 / 3);
+  one("co_hb1273", county(), (d) => 0.5 * g("ss_noncombustible_share", d), (d) => g("ss_share_4_stories", d) + g("ss_share_5_stories", d), 2 / 3);
+  one("co_hb1273", county({ densityClass: "suburban" }), (d) => 0.1 * g("ss_noncombustible_share", d), (d) => g("ss_share_4_stories", d) + g("ss_share_5_stories", d), 2 / 3);
+  one("tx_sb2835", county(), (d) => g("ss_local_option_adoption_share", d), () => 1, 1);
+  one("mt_sb213", county({ reformReach: { lots: 1, units: 0.5 } }), () => 1, () => 1, 1);
+  assert.throws(() => run("co_hb1273", [county({ densityClass: undefined })]), /density class/);
 });

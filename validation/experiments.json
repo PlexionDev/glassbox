@@ -2547,19 +2547,19 @@
    "after": {
     "golden_fixtures": "3/3 match, no --accept",
     "golden_live": "7/7 match, no --accept",
-    "make_test": "pass (7 new TS tests)",
+    "make_test": "pass (8 new TS tests)",
     "rules_gate": "pass",
     "levers_validate": "pass",
     "statute_register_check": "pass",
-    "PA_mt_sb213_5y": "723 (362-1,365), 0.53% of baseline p50 136,128; cost channel 170, small-lot channel 530",
-    "PA_other_variants_5y_p50": "nh_sb282 268 (138-500), tx_sb2835 205 (81-465), id_h706 205 (81-465), tn_sb2834 142 (56-321), co_hb1273 37 (14-93)",
-    "NH_nh_sb282_5y": "51 (26-97), 0.19% of baseline p50 26,729 (NH's own law); cost 15, small lots 34",
-    "NH_other_variants_5y_p50": "mt_sb213 139 (68-265), tx_sb2835 39, id_h706 39, tn_sb2834 27, co_hb1273 2",
+    "PA_mt_sb213_5y": "737 (372-1,379), 0.54% of baseline p50 136,128; cost channel 172, small-lot channel 540 (before the share correction: 723 (362-1,365), cost 170, small lots 530)",
+    "PA_other_variants_5y_p50": "nh_sb282 272 (141-507), tx_sb2835 210 (83-472), id_h706 210 (83-472), tn_sb2834 145 (57-326), co_hb1273 38 (14-94)",
+    "NH_nh_sb282_5y": "52 (26-98), 0.19% of baseline p50 26,729 (NH's own law); cost 15, small lots 34 (before the share correction: 51 (26-97))",
+    "NH_other_variants_5y_p50": "mt_sb213 142 (69-267), tx_sb2835 40, id_h706 40, tn_sb2834 27, co_hb1273 2",
     "effect": "cost cut 0.076 of total development cost (0.053-0.100); pencil uplift 0.077 (0.040-0.152)",
     "plausibility_checks": "non_negative, lower_story_limit_not_higher, no_saving_no_homes, within_ranges and mt_sb213 not below each other variant: true draw by draw for all six variants in PA and NH",
     "cross_check": "homes per 5+ unit building permitted 2015-2024 (BPS): Seattle (King) 54.8, New York City 51.5, Honolulu 37.6 vs peer median 43.1 (15 counties); 1 of 3 below (expected at least 2): sign not confirmed; reported, not gating"
    },
-   "note": "Pass on rules (1)-(5) as registered; no model code changed after registration. The cost channel (sourced saving) is about a quarter of the result; the small-lot channel (judgment ss_small_lot_gain) about three quarters, so the size rests mostly on judgment. The pre-registered cross-check did not show the expected sign (only Honolulu below the peer median); it is heavily confounded and was not gating, and is disclosed in the lever entry (bias unknown, grade limited). The pre-registered expectation of a cost uplift near 10% came out at 7.7%. Not a production change (off by default).",
+   "note": "Pass on rules (1)-(5). Deviation after registration: the independent review found the registered ss_small_building_share mode (0.128) and maximum (0.235) came from mis-summed Census SOC totals (456 and 2,908 thousand instead of 406 and 3,008); corrected to 0.143 and 0.227 (a data-entry fix, not a tuning move) and every variant re-run; results moved about 2% and every rule clause still holds (before: PA mt_sb213 723, NH nh_sb282 51). Other review fixes changed no model math (what_if wording, storyReach robustness for non-integer limits, cross-check seal guard, tests, disclosures). The cost channel (sourced saving) is about a quarter of the result; the small-lot channel (judgment ss_small_lot_gain) about three quarters, so the size rests mostly on judgment. The pre-registered cross-check did not show the expected sign (only Honolulu below the peer median); heavily confounded, not gating, disclosed (bias unknown, grade limited). The pre-registered cost uplift near 10% came out at 7.7%. Default run IDs change (new model file hashed) while every number is byte-identical. Not a production change (off by default).",
    "closed": "2026-10-17"
   }
  ]

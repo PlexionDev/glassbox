@@ -9,7 +9,8 @@ Why:    No before/after data exist for the encoded statutes (2024-2026 laws; BPS
         If a single stair makes small 4-6 story buildings feasible, places that allow it should permit, on average,
         somewhat smaller 5+ unit buildings. A sign check of the mechanism, not of the lever's size.
 Method: Per county group, sum units_5p and bldgs_5p over 2015-2024; mean = units ÷ buildings. The peer list was fixed
-        at pre-registration (E-086). Sealed counties (Wake, Durham, Spokane, Kent MI) are never read.
+        at pre-registration (E-086). Sealed county-years (validation/sealed_county_years.json) are never read: the table
+        is loaded through sealed.read_county_permits, and every group is checked against the seal rules.
 Limits: Building size reflects land prices, zoning, the lot pattern and the market far more than stairs; Seattle's
         rule has floor-area limits; New York's housing is dominated by large buildings. Crude by design.
 Usage:  uv run python -m pipeline.single_stair_crosscheck
@@ -41,11 +42,10 @@ PEERS = {
     "Chicago (Cook, IL)": ["17031"], "Austin (Travis, TX)": ["48453"], "Atlanta (Fulton, GA)": ["13121"],
     "Pittsburgh (Allegheny, PA)": ["42003"], "Baltimore city (MD)": ["24510"], "San Diego (CA)": ["06073"],
 }
-SEALED = {"37183", "37063", "53063", "26081"}
 
 
 def group_mean(df: pl.DataFrame, geoids: list[str]) -> dict:
-    assert not SEALED & set(geoids), "sealed county in a cross-check group"
+    assert not any(sealed.is_sealed(g, y) for g in geoids for y in range(YEARS[0], YEARS[1] + 1)), "sealed county-year in a cross-check group"
     sub = df.filter(pl.col("geoid").is_in(geoids))
     units, bldgs = int(sub["units_5p"].sum()), int(sub["bldgs_5p"].sum())
     return {"geoids": geoids, "units_5p": units, "bldgs_5p": bldgs, "homes_per_building": round(units / bldgs, 1) if bldgs else None}

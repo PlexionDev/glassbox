@@ -82,8 +82,8 @@ export const SINGLE_STAIR_VARIANTS: Record<SingleStairVariant, SingleStairTerms>
 export function storyReach(maxStories: number, s4: number, s5: number): number {
   const a = Math.max(0, s4), b = Math.max(0, s5);
   if (maxStories <= IBC_SINGLE_EXIT_STORIES) return 0;
-  if (maxStories === 4) return Math.min(1, a);
-  if (maxStories === 5) return Math.min(1, a + b);
+  if (maxStories < 5) return Math.min(1, a);
+  if (maxStories < 6) return Math.min(1, a + b);
   return 1;
 }
 

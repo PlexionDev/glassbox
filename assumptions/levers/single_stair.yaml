@@ -33,16 +33,17 @@ parameters:
   # ---------------------------------------------------------------- the flow the rule can reach
   - id: ss_small_building_share
     label: "Share of new homes in 2+ unit buildings that are in small apartment buildings (10-29 homes)"
-    value: 0.128
-    distribution: { type: triangular, min: 0.08, mode: 0.128, max: 0.235 }
+    value: 0.143
+    distribution: { type: triangular, min: 0.08, mode: 0.143, max: 0.227 }
     units: share of multi-unit homes
     source: >-
       US Census Bureau, Survey of Construction, Characteristics of New Housing: Number of Multifamily Units Completed by
       Number of Units Per Building (census.gov/construction/chars/xls/mfu_unitsperbldg_cust.xls, SHA-256 050d012b…30b4,
       retrieved 2026-10-17; public domain).
     citation: >-
-      2019-2025 completions, buildings of 10-19 and 20-29 units: Northeast 24 + 34 of 456 thousand (12.8%); United
-      States 214 + 469 of 2,908 thousand (23.5%).
+      2019-2025 completions, buildings of 10-19 and 20-29 units: Northeast 24 + 34 of 406 thousand (14.3%); United
+      States 214 + 469 of 3,008 thousand (22.7%). Corrected after registration (E-086): the registered mode 0.128 and
+      maximum 0.235 came from mis-summed totals (456 and 2,908 thousand).
     rationale: >-
       A single stair serves at most 4 homes a floor, so a 4-6 story single-stair building holds about 13-24 homes: the
       10-29 band. Mode at the Northeast (PA and NH's region), maximum at the US share, minimum below both for counties
@@ -51,7 +52,7 @@ parameters:
     last_reviewed: 2026-10-17
 
   - id: ss_midrise_share
-    label: "Share of homes in small apartment buildings that would be built at 4-6 stories where one stair is allowed (cost channel)"
+    label: "Share of today's small-apartment flow on lots and in markets where a 4-6 story building is the form that pencils (cost channel; disjoint from the small-lot channel)"
     value: 0.4
     distribution: { type: triangular, min: 0.2, mode: 0.4, max: 0.7 }
     units: share

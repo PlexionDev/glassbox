@@ -20,7 +20,7 @@ jurisdictions:
   - place: New Hampshire
     measure: SB 282 (2025, ch. 257), RSA 155-A:2, XII; residential buildings up to 4 floors above grade plane may have only one stairway, under conditions set by the state building code review board; statewide; effective 2025-07-15
     primary_text: {status: verified, register_id: NH-SB282-2025, verified_by: null}
-    note: "Variant nh_sb282: 4 stories, coverage 1. New Hampshire's own law: its run is an increment over a baseline fitted to permits through 2025. The board's conditions are not encoded (they could narrow it)."
+    note: "Variant nh_sb282: 4 stories, coverage 1. New Hampshire's own law: its run is an increment over a baseline fitted to permits through 2025. The board's conditions are not encoded, and whether the board has adopted any (without which the law may not yet operate) is not checked; the ramp starts in 2027, so 2025-26 uptake is left out."
   - place: Colorado
     measure: HB25-1273 (2025), C.R.S. 31-15-605; municipalities of 100,000+ with a CFAI-accredited fire service must allow one exit for up to 5 stories (occupiable roof included), 4 units per story, 4,000 sq ft floors (6,000 with a wider stair), Type I, II or IV construction, by 2027-12-01; repealed 2037-07-01
     primary_text: {status: verified, register_id: CO-HB25-1273-2025, verified_by: null}
@@ -90,7 +90,7 @@ mechanisms:
   - mechanism: M5
     change: >-
       Flow = baseline × share in 2+ unit buildings (BPS) × homes in 10-29 unit buildings (Census SOC 2019-2025:
-      Northeast 12.8%, US 23.5%) × coverage (statewide 1; local option 0.05-0.6; CO large-city share × Type I/II/IV
+      Northeast 14.3%, US 22.7%) × coverage (statewide 1; local option 0.05-0.6; CO large-city share × Type I/II/IV
       share, judgment); ramped over 2-5 years (judgment), × demand absorption.
     direction: raises
     inputs:
@@ -100,11 +100,11 @@ mechanisms:
       - {kind: parameter, id: ss_ramp_years, file: assumptions/levers/single_stair.yaml}
     range:
       basis: derived
-      value: 0.128
-      distribution: {type: triangular, min: 0.08, mode: 0.128, max: 0.235}
+      value: 0.143
+      distribution: {type: triangular, min: 0.08, mode: 0.143, max: 0.227}
       units: share of new multi-unit homes in buildings of 10-29 homes
       source: US Census Bureau, Survey of Construction, Number of Multifamily Units Completed by Number of Units Per Building (public domain)
-      citation: "2019-2025 completions: Northeast 58 of 456 thousand (12.8%); United States 683 of 2,908 thousand (23.5%)"
+      citation: "2019-2025 completions: Northeast 58 of 406 thousand (14.3%); United States 683 of 3,008 thousand (22.7%); corrected after registration from mis-summed totals"
       rationale: A single stair serves at most 4 homes a floor, so a 4-6 story single-stair building holds about 13-24 homes.
 evidence:
   grade: limited
@@ -115,16 +115,21 @@ evidence:
     sign in 2 of 3 single-stair places.
   provisional: false
 limits:
-  - The small-lot channel (M1) is judgment and is about three quarters of the result; at its minimum (0) only the cost channel remains (Pennsylvania mt_sb213 about 170 homes instead of 720).
+  - The small-lot channel (M1) is judgment and is about three quarters of the result; at its minimum (0) only the cost channel remains (Pennsylvania mt_sb213 about 170 homes instead of 740).
   - Zoning height and density limits on small lots are not modeled; they are folded into the midrise share and the small-lot gain (judgment).
   - "Not modeled: NH's review-board conditions; CO's 4,000 sq ft floor cap, annual reports and 2037 sunset; TN/TX/ID travel-distance, floor-area and stair-width conditions; elevator rules (separate disclosed lever); the rent premium for family-sized, dual-aspect units; which towns adopt a local option (one judgment share)."
   - One regional range for the small-building share; no county measure (BPS records only 5+ unit buildings).
-  - "New Hampshire's own law (in force since 2025-07-15): its run is an increment over a baseline fitted through 2025, in which the law could barely show."
+  - "New Hampshire's own law (in force since 2025-07-15): its run is an increment over a baseline fitted through 2025, in which the law could barely show; the ramp starts in 2027 (2025-26 uptake left out, under), and whether the review board has adopted conditions is not checked (coverage 1 could be too high)."
+  - CO's 5 stories and ID's 5-with-a-roof count an occupiable roof as a story; a design with a roof deck gets one occupied floor less (CO and ID slightly overstated).
+  - The 6-13% saving is quoted for 4-6 story buildings and applied unscaled at NH's 4-floor limit; a shorter building likely saves less per home (NH slightly overstated).
+  - "The small-building share was corrected after registration (mode 0.128 → 0.143, maximum 0.235 → 0.227: the registered figures came from mis-summed SOC totals); results moved about 2%."
+  - Every file in model/src is hashed into the run ID, so default run IDs change with this lever's code; no default number changes.
 bias:
   direction: unknown
   case: for Pennsylvania and New Hampshire runs
   reason: >-
-    Under on the cost side (no rent premium for better units, no elevator saving, floor-area gain not counted), but the
+    Under on the cost side (no rent premium for better units, no elevator saving; the freed floor area is taken as part
+    of the cost-share figure, not added), but the
     judgment small-lot channel could be too high where height limits bind, and the cross-section did not confirm
     smaller buildings where one stair is allowed.
 not_modeled_reason: >-

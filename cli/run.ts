@@ -199,6 +199,7 @@ const RP_PARAMS = "assumptions/reporting/rent_price.yaml"; // W6 rent-and-price 
 const FMR_CROSSCHECK = "validation/w6/hud_fmr_county.json"; // HUD FMR at county internal points (cross-check only)
 const ACL_PARAMS = "assumptions/levers/approval_clocks.yaml"; // P1 lever 3 (E-080): read only with --approval-clock
 const SST_PARAMS = "assumptions/levers/single_stair.yaml"; // P1 lever 4 (E-086): read only with --single-stair
+const SINGLE_STAIR_STATE_FIPS: Record<string, string> = { MT: "30", NH: "33", CO: "08", TN: "47", TX: "48", ID: "16" }; // register id prefix → state
 const TOD_ANCHOR_GEOID = "24031"; // Montgomery County, MD: strong-market anchor for the TOD market factor (D-053)
 const SENSITIVITY_DRAWS = values["sensitivity-draws"] ? Number(values["sensitivity-draws"]) : 1000; // tornado re-runs use fewer draws; same seed
 const OUT_DIR = values["out-dir"]!;
@@ -1759,9 +1760,9 @@ async function main(): Promise<void> {
         five_year: roundRange(stair.counties[i]!.total) })),
       other_variants: stair.others, plausibility_checks_by_draw: stair.checks,
       checks_note: "consistency checks: true by construction of the formulas (regression guards), not evidence of plausibility",
-      what_if: stateFips === "33" && stair.variant === "nh_sb282"
-        ? "New Hampshire's own law (RSA 155-A:2, XII, in force since 2025-07-15): an increment over the fitted baseline, which ends before the law could show in permits; the review board's conditions are not encoded"
-        : "a what-if run: the variant's terms are applied to this state; Montana, New Hampshire, Colorado, Tennessee, Texas and Idaho law is not this state's law",
+      what_if: SINGLE_STAIR_STATE_FIPS[SINGLE_STAIR_VARIANTS[stair.variant].register[0]!.slice(0, 2)] === stateFips
+        ? `this state's own law (${SINGLE_STAIR_VARIANTS[stair.variant].register[0]}): an increment over a baseline fitted to permits through the last data year, in which the law could barely show; conditions left to rule-making (e.g. NH's review board) are not encoded, and whether they are adopted is not checked`
+        : `a what-if run: the ${SINGLE_STAIR_VARIANTS[stair.variant].register[0]!.slice(0, 2)} statute's terms are applied to this state; this state's own single-stair law, if any, is not applied`,
       method: "E-086 (off by default; levers/single_stair.yaml): flow = baseline × share in 2+ unit buildings × ss_small_building_share (10-29 homes, Census SOC) × coverage (statewide 1; local option ss_local_option_adoption_share; CO ss_co_scope_share_<density class> × ss_noncombustible_share). Channel A (M2): cost cut = ss_cost_saving_share (Pew 2025: 6-13% of construction) × (1 − land_share_of_cost); share_penciling_now shifted by 1 ÷ (1 − cut) (σ), uplift × ss_midrise_share × the story limit's reach (ss_share_4_stories, ss_share_5_stories). Channel B (M1): ss_small_lot_gain × (stories − 3) ÷ 3. Both ramped over ss_ramp_years, × demand absorption.",
       limits: "Not modeled: zoning height and density limits on small lots (in ss_midrise_share and ss_small_lot_gain, judgment); the rent premium for family-sized, dual-aspect units; elevator rules (disclosed lever); NH's review-board conditions; CO's 4,000 sq ft floor cap, reporting and 2037 sunset; TN/TX/ID travel-distance, floor-area and stair-width conditions (taken as met by small-lot designs); which towns adopt a local option (one judgment share); the federal ROAD Act's HUD guidelines (non-binding); county differences in building-size mix (one national/regional range)." } } : {}),
     ...(MARKET_PARKING ? { middle_parking: "market: parking minimums removed for missing-middle buildings; builders provide required × (1 − parking_share_dropped) spaces" } : {}),
