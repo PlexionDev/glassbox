@@ -490,7 +490,7 @@
    "area": "Retrocasts",
    "metric": "Actual inside the 80% range (cases)",
    "target": "most cases; direction right in all",
-   "value": "3/3",
+   "value": "3/4",
    "status": "reported",
    "source": "validation/calibration_card.json",
    "detail": [
@@ -511,6 +511,12 @@
      "label": "tuning (in-sample, directional only; high exposure)",
      "inside_80pct": true,
      "log_error": 0.7577
+    },
+    {
+     "case": "portland_rip_2020",
+     "label": "tuning",
+     "inside_80pct": false,
+     "log_error": -2.0719
     }
    ]
   },

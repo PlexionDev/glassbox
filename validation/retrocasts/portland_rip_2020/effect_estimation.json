@@ -1,0 +1,1779 @@
+{
+ "case": "portland_rip_2020",
+ "outcome": "units in 2–4 unit buildings, Portland, BPS place files (2020 left out as the adoption/gap year)",
+ "rows_used": "Portland 2000–2019 from the as-of build; 2021–2025 from score.json (D-099); West-region donor cities 2000–2025 through the D-102 loader (sealed places' sealed years dropped at parse time, never returned)",
+ "donor_read": {
+  "decision": "D-102",
+  "region": "West",
+  "files": [
+   {
+    "year": 2000,
+    "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2000a.txt",
+    "sha256": "6654746a8d4fabe6d270eff240e8b8b2d77d0598815858d0f9e12f899c0352ef",
+    "storage": "cache data/raw_asof/bps_place_effect_we",
+    "rows_kept": 2058,
+    "sealed_rows_dropped": {}
+   },
+   {
+    "year": 2001,
+    "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2001a.txt",
+    "sha256": "ba172c23fd9b4e17ca9887b0fbcef2b1d16b0a4d698d4d34df18b05c12028f7b",
+    "storage": "cache data/raw_asof/bps_place_effect_we",
+    "rows_kept": 2065,
+    "sealed_rows_dropped": {}
+   },
+   {
+    "year": 2002,
+    "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2002a.txt",
+    "sha256": "59598368aa69251815e94be28afc1d1d5564b01011519c563e2893bc0f5d49b0",
+    "storage": "cache data/raw_asof/bps_place_effect_we",
+    "rows_kept": 2090,
+    "sealed_rows_dropped": {}
+   },
+   {
+    "year": 2003,
+    "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2003a.txt",
+    "sha256": "8bc950fea68edb46b9e16752b1d388c9584ffd89773218e561be3a1b1f11a581",
+    "storage": "cache data/raw_asof/bps_place_effect_we",
+    "rows_kept": 2142,
+    "sealed_rows_dropped": {}
+   },
+   {
+    "year": 2004,
+    "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2004a.txt",
+    "sha256": "00aa7a8bf452865bdb1b6f27a9e2fbf02f0b872cf22cdfa08426df2193ac1ed2",
+    "storage": "cache data/raw_asof/bps_place_effect_we",
+    "rows_kept": 2130,
+    "sealed_rows_dropped": {}
+   },
+   {
+    "year": 2005,
+    "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2005a.txt",
+    "sha256": "8e09a0f7eec0c93fa6cea7a90df62529602d74f2f4d443076fc820231d0815b2",
+    "storage": "cache data/raw_asof/bps_place_effect_we",
+    "rows_kept": 2076,
+    "sealed_rows_dropped": {}
+   },
+   {
+    "year": 2006,
+    "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2006a.txt",
+    "sha256": "0ed3aa5c48e729ba9d1600121886cc24889f3aa46bdafddecd13556895b4b5fa",
+    "storage": "cache data/raw_asof/bps_place_effect_we",
+    "rows_kept": 2071,
+    "sealed_rows_dropped": {}
+   },
+   {
+    "year": 2007,
+    "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2007a.txt",
+    "sha256": "21929d3214f23127e21e4af191170d63785aa18707db9a76ab2bcd6839779593",
+    "storage": "cache data/raw_asof/bps_place_effect_we",
+    "rows_kept": 2067,
+    "sealed_rows_dropped": {}
+   },
+   {
+    "year": 2008,
+    "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2008a.txt",
+    "sha256": "6498d02f0b8769636dbabb15d3d2391dacc44589635502896f3775b3a98c8363",
+    "storage": "cache data/raw_asof/bps_place_effect_we",
+    "rows_kept": 2078,
+    "sealed_rows_dropped": {}
+   },
+   {
+    "year": 2009,
+    "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2009a.txt",
+    "sha256": "f2b6246d2c064a56eaa00885a7ccdbb553699214bb5c3c4e95c6cfd41433c3b3",
+    "storage": "cache data/raw_asof/bps_place_effect_we",
+    "rows_kept": 2078,
+    "sealed_rows_dropped": {}
+   },
+   {
+    "year": 2010,
+    "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2010a.txt",
+    "sha256": "4d072c05ac0d53df0fef43874e8760e618840aaead511ca29b628410bac32476",
+    "storage": "cache data/raw_asof/bps_place_effect_we",
+    "rows_kept": 2083,
+    "sealed_rows_dropped": {}
+   },
+   {
+    "year": 2011,
+    "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2011a.txt",
+    "sha256": "1090ad802a0d3262f94b7adaed9ea8aa53e1a5d8d3af3a35ae2ec1305ab78e1a",
+    "storage": "cache data/raw_asof/bps_place_effect_we",
+    "rows_kept": 2095,
+    "sealed_rows_dropped": {}
+   },
+   {
+    "year": 2012,
+    "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2012a.txt",
+    "sha256": "f6eed3864b2dc5ceed58f62861fb5954d5cfdbb8a992f472dc79424ff9e5d120",
+    "storage": "cache data/raw_asof/bps_place_effect_we",
+    "rows_kept": 2106,
+    "sealed_rows_dropped": {}
+   },
+   {
+    "year": 2013,
+    "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2013a.txt",
+    "sha256": "ac76746cbcbca583f90b656069d1f6407bec3ac7905715735051729fbb8bb97c",
+    "storage": "cache data/raw_asof/bps_place_effect_we",
+    "rows_kept": 2171,
+    "sealed_rows_dropped": {}
+   },
+   {
+    "year": 2014,
+    "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2014a.txt",
+    "sha256": "562f1a5b23dad005a6ca731c1b5c4e5b33a8ff7c7e2223fc91fb9313f5325ae1",
+    "storage": "cache data/raw_asof/bps_place_effect_we",
+    "rows_kept": 2167,
+    "sealed_rows_dropped": {}
+   },
+   {
+    "year": 2015,
+    "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2015a.txt",
+    "sha256": "dea64da02bd9586d76315bffb88220e9197593b00ca29d8c81bde60e357f432e",
+    "storage": "cache data/raw_asof/bps_place_effect_we",
+    "rows_kept": 2063,
+    "sealed_rows_dropped": {}
+   },
+   {
+    "year": 2016,
+    "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2016a.txt",
+    "sha256": "ff6934aba507bb4986ef6dedd8747fa4fbffcc966b8a07a6592eb747fe97695a",
+    "storage": "cache data/raw_asof/bps_place_effect_we",
+    "rows_kept": 2061,
+    "sealed_rows_dropped": {}
+   },
+   {
+    "year": 2017,
+    "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2017a.txt",
+    "sha256": "840ecc89b7504407ed8b6fbf3a3bfe97c11ecffcb7e9fe44af8d5bfb26c21495",
+    "storage": "cache data/raw_asof/bps_place_effect_we",
+    "rows_kept": 2060,
+    "sealed_rows_dropped": {}
+   },
+   {
+    "year": 2018,
+    "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2018a.txt",
+    "sha256": "0560f24e51197bc5bad07d0e2434ec42ac15a215e322cb8888a6781e432732b3",
+    "storage": "cache data/raw_asof/bps_place_effect_we",
+    "rows_kept": 2062,
+    "sealed_rows_dropped": {}
+   },
+   {
+    "year": 2019,
+    "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2019a.txt",
+    "sha256": "e3e3dcffb655dd3300203528fcd2913032d65f8118d724add27b9c76c651d4bb",
+    "storage": "cache data/raw_asof/bps_place_effect_we",
+    "rows_kept": 2047,
+    "sealed_rows_dropped": {}
+   },
+   {
+    "year": 2020,
+    "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2020a.txt",
+    "sha256": "86fdb0ef030a681126d6581ac2c7984d73f9505da471c56b5059117c4ae98848",
+    "storage": "cache data/raw_asof/bps_place_effect_we",
+    "rows_kept": 2044,
+    "sealed_rows_dropped": {}
+   },
+   {
+    "year": 2021,
+    "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2021a.txt",
+    "sha256": "893ce2c9393cff2dd005baf43ed692ef3e1d039b8d483f2780094afd50b369fe",
+    "storage": "cache data/raw_asof/bps_place_effect_we",
+    "rows_kept": 2034,
+    "sealed_rows_dropped": {}
+   },
+   {
+    "year": 2022,
+    "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2022a.txt",
+    "sha256": "ed5114263009d8fd2dbb95a22676f3de2cce980ca045b764fdecd761b8e013fe",
+    "storage": "memory only (holds sealed outcome years)",
+    "rows_kept": 2014,
+    "sealed_rows_dropped": {
+     "spokane_boca_2022": 1
+    }
+   },
+   {
+    "year": 2023,
+    "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2023a.txt",
+    "sha256": "c5bcdabe0f3c960dfaa143d8c23873264614b9025eff6a385b406bf8bbd3f576",
+    "storage": "memory only (holds sealed outcome years)",
+    "rows_kept": 2006,
+    "sealed_rows_dropped": {
+     "spokane_boca_2022": 1
+    }
+   },
+   {
+    "year": 2024,
+    "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2024a.txt",
+    "sha256": "52ab04745122f7383e4ce274af3b4166a42f8c2556788f839306071b8117d864",
+    "storage": "memory only (holds sealed outcome years)",
+    "rows_kept": 1921,
+    "sealed_rows_dropped": {
+     "montana_sb323_duplexes_2023+montana_sb528_adu_2023": 88,
+     "spokane_boca_2022": 1
+    }
+   },
+   {
+    "year": 2025,
+    "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2025a.txt",
+    "sha256": "c8208d2708ad75003c7c890e201dd522816e503a5fc1150f85b272b725f9d8c5",
+    "storage": "memory only (holds sealed outcome years)",
+    "rows_kept": 1920,
+    "sealed_rows_dropped": {
+     "montana_sb323_duplexes_2023+montana_sb528_adu_2023": 88,
+     "spokane_boca_2022": 1
+    }
+   }
+  ]
+ },
+ "donors": 102,
+ "actual_2021_2025": 315.0,
+ "result_label": "inconclusive — no attribution",
+ "gate": {
+  "label": "inconclusive — no attribution",
+  "failed_conditions": {
+   "main_base_2017_2019": [
+    "b_did_pretrend",
+    "c_placebo_rank"
+   ],
+   "anticipation_free_base_2015_2017": [
+    "b_did_pretrend",
+    "c_placebo_rank"
+   ]
+  },
+  "thresholds": {
+   "sc_rmspe_pre_max": 0.1,
+   "did_pre_over_post_max": 0.5,
+   "placebo_p_max": 0.1,
+   "placebo_prefit_mult": 2.0,
+   "placebo_min_eligible": 9
+  },
+  "decision": "D-084",
+  "independence": "The synthetic control and the difference-in-differences use the same donors and the same series, so they are not independent: agreement between them is one piece of evidence, not two.",
+  "wording": "Inconclusive means the data cannot attribute an effect; it does not mean zero effect, and it does not mean the model is consistent with the outcome."
+ },
+ "variants": {
+  "main_base_2017_2019": {
+   "synthetic_control": {
+    "fit_years": [
+     2005,
+     2019
+    ],
+    "evaluation_years": [
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "rmspe_pre_index": 0.0,
+    "post_pre_ratio": 3514633.824,
+    "convergence": {
+     "iterations": 1233,
+     "duality_gap": 9.93e-07,
+     "converged": true,
+     "tolerance": 1e-06
+    },
+    "weights": {
+     "02253000": 0.0092,
+     "02645000": 0.0093,
+     "04049000": 0.0098,
+     "04105000": 0.0098,
+     "04113000": 0.01,
+     "04141000": 0.1041,
+     "04189000": 0.0098,
+     "04209000": 0.0051,
+     "04253000": 0.0126,
+     "04257000": 0.0098,
+     "04281000": 0.0098,
+     "04305000": 0.0098,
+     "04357000": 0.0197,
+     "04373000": 0.0098,
+     "08023000": 0.0098,
+     "08031000": 0.0098,
+     "08193000": 0.0098,
+     "08201000": 0.0098,
+     "08231000": 0.0098,
+     "08365000": 0.0098,
+     "08373000": 0.0202,
+     "08425000": 0.0098,
+     "08443000": 0.0098,
+     "15001000": 0.0098,
+     "15005000": 0.0062,
+     "16025000": 0.0059,
+     "16077000": 0.0113,
+     "16093000": 0.0092,
+     "16141000": 0.0119,
+     "16205000": 0.0057,
+     "16449000": 0.0103,
+     "16549000": 0.0095,
+     "16597000": 0.0098,
+     "16625000": 0.0098,
+     "16629000": 0.0105,
+     "16765000": 0.0098,
+     "16793000": 0.0098,
+     "16921000": 0.0723,
+     "32069000": 0.0124,
+     "32085000": 0.0086,
+     "32093000": 0.0108,
+     "35053000": 0.0174,
+     "35097000": 0.0098,
+     "35269000": 0.0133,
+     "35397000": 0.0098,
+     "49011000": 0.0098,
+     "49055000": 0.0098,
+     "49093000": 0.0098,
+     "49183000": 0.0264,
+     "49321000": 0.0098,
+     "49327000": 0.0098,
+     "49357000": 0.0098,
+     "49359000": 0.0098,
+     "49369000": 0.0102,
+     "49385000": 0.0098,
+     "49401000": 0.0105,
+     "49405000": 0.0052,
+     "49441000": 0.0098,
+     "49447000": 0.0247,
+     "49465000": 0.0098,
+     "49481000": 0.0167,
+     "49513000": 0.0098,
+     "56069000": 0.0098,
+     "56217000": 0.1415,
+     "56249000": 0.0098
+    },
+    "counterfactual_scored_units": 1067.0,
+    "effect_scored_units": -752.0,
+    "placebo_space": {
+     "n_run": 102,
+     "n_dropped": {
+      "error": 0,
+      "no_ratio": 0,
+      "not_converged": 2
+     },
+     "n_kept": 100,
+     "n_eligible_prefit": 4,
+     "prefit_cut_rmspe": 0.0,
+     "p_restricted": 0.8,
+     "p_unrestricted": 0.04
+    },
+    "leave_one_donor_out": {
+     "donors": {
+      "02253000": {
+       "weight": 0.0092,
+       "effect_scored_units": -806.7,
+       "converged": true
+      },
+      "02645000": {
+       "weight": 0.0093,
+       "effect_scored_units": -769.8,
+       "converged": true
+      },
+      "04049000": {
+       "weight": 0.0098,
+       "effect_scored_units": -811.7,
+       "converged": true
+      },
+      "04105000": {
+       "weight": 0.0098,
+       "effect_scored_units": -705.6,
+       "converged": true
+      },
+      "04113000": {
+       "weight": 0.01,
+       "effect_scored_units": -810.9,
+       "converged": true
+      },
+      "04129000": {
+       "weight": 0.0021,
+       "effect_scored_units": -774.3,
+       "converged": true
+      },
+      "04141000": {
+       "weight": 0.1041,
+       "effect_scored_units": -852.7,
+       "converged": true
+      },
+      "04189000": {
+       "weight": 0.0098,
+       "effect_scored_units": -753.7,
+       "converged": true
+      },
+      "04205000": {
+       "weight": 0.0049,
+       "effect_scored_units": -734.6,
+       "converged": true
+      },
+      "04209000": {
+       "weight": 0.0051,
+       "effect_scored_units": -774.4,
+       "converged": true
+      },
+      "04253000": {
+       "weight": 0.0126,
+       "effect_scored_units": -807.5,
+       "converged": true
+      },
+      "04257000": {
+       "weight": 0.0098,
+       "effect_scored_units": -749.6,
+       "converged": true
+      },
+      "04281000": {
+       "weight": 0.0098,
+       "effect_scored_units": -743.8,
+       "converged": true
+      },
+      "04305000": {
+       "weight": 0.0098,
+       "effect_scored_units": -801.6,
+       "converged": true
+      },
+      "04357000": {
+       "weight": 0.0197,
+       "effect_scored_units": -837.1,
+       "converged": true
+      },
+      "04373000": {
+       "weight": 0.0098,
+       "effect_scored_units": -782.8,
+       "converged": true
+      },
+      "08023000": {
+       "weight": 0.0098,
+       "effect_scored_units": -806.2,
+       "converged": true
+      },
+      "08031000": {
+       "weight": 0.0098,
+       "effect_scored_units": -818.1,
+       "converged": true
+      },
+      "08193000": {
+       "weight": 0.0098,
+       "effect_scored_units": -809.2,
+       "converged": true
+      },
+      "08201000": {
+       "weight": 0.0098,
+       "effect_scored_units": -799.1,
+       "converged": true
+      },
+      "08215000": {
+       "weight": 0.003,
+       "effect_scored_units": -806.6,
+       "converged": true
+      },
+      "08231000": {
+       "weight": 0.0098,
+       "effect_scored_units": -783.8,
+       "converged": true
+      },
+      "08365000": {
+       "weight": 0.0098,
+       "effect_scored_units": -830.7,
+       "converged": true
+      },
+      "08373000": {
+       "weight": 0.0202,
+       "effect_scored_units": -802.0,
+       "converged": true
+      },
+      "08425000": {
+       "weight": 0.0098,
+       "effect_scored_units": -774.9,
+       "converged": true
+      },
+      "08443000": {
+       "weight": 0.0098,
+       "effect_scored_units": -773.3,
+       "converged": true
+      },
+      "15001000": {
+       "weight": 0.0098,
+       "effect_scored_units": -786.5,
+       "converged": true
+      },
+      "15005000": {
+       "weight": 0.0062,
+       "effect_scored_units": -789.2,
+       "converged": true
+      },
+      "16025000": {
+       "weight": 0.0059,
+       "effect_scored_units": -792.1,
+       "converged": true
+      },
+      "16077000": {
+       "weight": 0.0113,
+       "effect_scored_units": -782.8,
+       "converged": true
+      },
+      "16093000": {
+       "weight": 0.0092,
+       "effect_scored_units": -828.1,
+       "converged": true
+      },
+      "16141000": {
+       "weight": 0.0119,
+       "effect_scored_units": -829.6,
+       "converged": true
+      },
+      "16205000": {
+       "weight": 0.0057,
+       "effect_scored_units": -803.0,
+       "converged": true
+      },
+      "16449000": {
+       "weight": 0.0103,
+       "effect_scored_units": -750.0,
+       "converged": true
+      },
+      "16549000": {
+       "weight": 0.0095,
+       "effect_scored_units": -777.7,
+       "converged": true
+      },
+      "16597000": {
+       "weight": 0.0098,
+       "effect_scored_units": -835.5,
+       "converged": true
+      },
+      "16625000": {
+       "weight": 0.0098,
+       "effect_scored_units": -795.5,
+       "converged": true
+      },
+      "16629000": {
+       "weight": 0.0105,
+       "effect_scored_units": -773.1,
+       "converged": true
+      },
+      "16765000": {
+       "weight": 0.0098,
+       "effect_scored_units": -750.3,
+       "converged": true
+      },
+      "16793000": {
+       "weight": 0.0098,
+       "effect_scored_units": -728.7,
+       "converged": true
+      },
+      "16921000": {
+       "weight": 0.0723,
+       "effect_scored_units": -769.5,
+       "converged": true
+      },
+      "32069000": {
+       "weight": 0.0124,
+       "effect_scored_units": -732.5,
+       "converged": true
+      },
+      "32085000": {
+       "weight": 0.0086,
+       "effect_scored_units": -808.2,
+       "converged": true
+      },
+      "32093000": {
+       "weight": 0.0108,
+       "effect_scored_units": -795.7,
+       "converged": true
+      },
+      "35053000": {
+       "weight": 0.0174,
+       "effect_scored_units": -891.0,
+       "converged": true
+      },
+      "35097000": {
+       "weight": 0.0098,
+       "effect_scored_units": -761.0,
+       "converged": true
+      },
+      "35241000": {
+       "weight": 0.0033,
+       "effect_scored_units": -760.0,
+       "converged": true
+      },
+      "35269000": {
+       "weight": 0.0133,
+       "effect_scored_units": -796.3,
+       "converged": true
+      },
+      "35397000": {
+       "weight": 0.0098,
+       "effect_scored_units": -791.3,
+       "converged": true
+      },
+      "49011000": {
+       "weight": 0.0098,
+       "effect_scored_units": -775.2,
+       "converged": true
+      },
+      "49055000": {
+       "weight": 0.0098,
+       "effect_scored_units": -767.6,
+       "converged": true
+      },
+      "49093000": {
+       "weight": 0.0098,
+       "effect_scored_units": -791.1,
+       "converged": true
+      },
+      "49100900": {
+       "weight": 0.0013,
+       "effect_scored_units": -789.8,
+       "converged": true
+      },
+      "49183000": {
+       "weight": 0.0264,
+       "effect_scored_units": -952.7,
+       "converged": true
+      },
+      "49321000": {
+       "weight": 0.0098,
+       "effect_scored_units": -905.9,
+       "converged": true
+      },
+      "49327000": {
+       "weight": 0.0098,
+       "effect_scored_units": -733.5,
+       "converged": true
+      },
+      "49357000": {
+       "weight": 0.0098,
+       "effect_scored_units": -814.8,
+       "converged": true
+      },
+      "49359000": {
+       "weight": 0.0098,
+       "effect_scored_units": -789.7,
+       "converged": true
+      },
+      "49369000": {
+       "weight": 0.0102,
+       "effect_scored_units": -767.1,
+       "converged": true
+      },
+      "49385000": {
+       "weight": 0.0098,
+       "effect_scored_units": -842.5,
+       "converged": true
+      },
+      "49401000": {
+       "weight": 0.0105,
+       "effect_scored_units": -792.9,
+       "converged": true
+      },
+      "49405000": {
+       "weight": 0.0052,
+       "effect_scored_units": -775.8,
+       "converged": true
+      },
+      "49441000": {
+       "weight": 0.0098,
+       "effect_scored_units": -814.4,
+       "converged": true
+      },
+      "49447000": {
+       "weight": 0.0247,
+       "effect_scored_units": -822.2,
+       "converged": true
+      },
+      "49465000": {
+       "weight": 0.0098,
+       "effect_scored_units": -784.8,
+       "converged": true
+      },
+      "49481000": {
+       "weight": 0.0167,
+       "effect_scored_units": -746.9,
+       "converged": true
+      },
+      "49513000": {
+       "weight": 0.0098,
+       "effect_scored_units": -720.9,
+       "converged": true
+      },
+      "56069000": {
+       "weight": 0.0098,
+       "effect_scored_units": -772.0,
+       "converged": true
+      },
+      "56217000": {
+       "weight": 0.1415,
+       "effect_scored_units": -1045.6,
+       "converged": true
+      },
+      "56249000": {
+       "weight": 0.0098,
+       "effect_scored_units": -820.3,
+       "converged": true
+      }
+     },
+     "effect_range": [
+      -1045.6,
+      -705.6
+     ],
+     "sign_stable": true
+    }
+   },
+   "did": {
+    "base": [
+     2017,
+     2019
+    ],
+    "att_log_by_year": {
+     "2000": -0.4906,
+     "2001": -0.5166,
+     "2002": -0.4791,
+     "2003": -0.1617,
+     "2004": -0.5891,
+     "2005": -0.4353,
+     "2006": -0.1984,
+     "2007": -0.0376,
+     "2008": -0.4751,
+     "2009": -1.1661,
+     "2010": -0.3857,
+     "2011": -0.0696,
+     "2012": -0.6439,
+     "2013": -0.2838,
+     "2014": -0.247,
+     "2015": 0.1632,
+     "2016": -0.7882,
+     "2021": -0.767,
+     "2022": -1.2718,
+     "2023": -0.9473,
+     "2024": -0.8274,
+     "2025": -1.4448
+    },
+    "pre_trend_years": [
+     2000,
+     2016
+    ],
+    "max_abs_pre_trend": 1.1661,
+    "pre_trend_rms": 0.502,
+    "pre_trend_sd": 0.3123,
+    "post_att_scored": {
+     "2021": -0.767,
+     "2022": -1.2718,
+     "2023": -0.9473,
+     "2024": -0.8274,
+     "2025": -1.4448
+    },
+    "min_abs_post_att": 0.767,
+    "post_att_same_sign": true,
+    "counterfactual_scored_units": 866.9,
+    "effect_scored_units": -551.9,
+    "placebo": {
+     "unit": "donor group treated in turn",
+     "statistic": "mean_post_att",
+     "treated_statistic": -1.0517,
+     "n_run": 102,
+     "n_dropped": 0,
+     "n_eligible_prefit": 10,
+     "prefit_cut_rms": 1.004,
+     "p_restricted": 0.455,
+     "p_unrestricted": 0.573
+    },
+    "leave_one_donor_out": {
+     "n": 102,
+     "effect_range": [
+      -588.5,
+      -521.0
+     ],
+     "sign_stable": true
+    }
+   },
+   "conditions": {
+    "a_synthetic_prefit": {
+     "pass": true,
+     "value": 0.0,
+     "threshold": 0.1,
+     "converged": true
+    },
+    "b_did_pretrend": {
+     "pass": false,
+     "value": 1.1661,
+     "threshold": 0.3835,
+     "post_same_sign": true
+    },
+    "c_placebo_rank": {
+     "pass": false,
+     "synthetic_p": 0.8,
+     "synthetic_eligible": 4,
+     "did_p": 0.455,
+     "did_eligible": 10,
+     "threshold": 0.1
+    },
+    "d_leave_one_out": {
+     "pass": true,
+     "synthetic_sign_stable": true,
+     "did_sign_stable": true
+    }
+   },
+   "estimators_agree_in_sign": true
+  },
+  "anticipation_free_base_2015_2017": {
+   "synthetic_control": {
+    "fit_years": [
+     2005,
+     2017
+    ],
+    "evaluation_years": [
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "rmspe_pre_index": 0.0,
+    "post_pre_ratio": 6085277.096,
+    "convergence": {
+     "iterations": 781,
+     "duality_gap": 8.83e-07,
+     "converged": true,
+     "tolerance": 1e-06
+    },
+    "weights": {
+     "02041000": 0.0096,
+     "02253000": 0.0098,
+     "02645000": 0.0098,
+     "04029000": 0.0119,
+     "04049000": 0.0098,
+     "04105000": 0.0098,
+     "04141000": 0.0814,
+     "04189000": 0.0098,
+     "04205000": 0.0098,
+     "04209000": 0.0139,
+     "04253000": 0.0052,
+     "04257000": 0.0098,
+     "04281000": 0.0098,
+     "04305000": 0.0098,
+     "04357000": 0.04,
+     "04373000": 0.0098,
+     "08023000": 0.0098,
+     "08031000": 0.0334,
+     "08083000": 0.0098,
+     "08173000": 0.0097,
+     "08193000": 0.0098,
+     "08201000": 0.0098,
+     "08215000": 0.0098,
+     "08231000": 0.0098,
+     "08333000": 0.0098,
+     "08365000": 0.0098,
+     "08373000": 0.0091,
+     "08425000": 0.0098,
+     "08443000": 0.0101,
+     "08533000": 0.0095,
+     "08559000": 0.0155,
+     "08629000": 0.0055,
+     "08661000": 0.0098,
+     "15001000": 0.0098,
+     "16077000": 0.0098,
+     "16093000": 0.0098,
+     "16141000": 0.016,
+     "16205000": 0.0091,
+     "16449000": 0.0098,
+     "16549000": 0.0098,
+     "16597000": 0.0098,
+     "16625000": 0.0098,
+     "16629000": 0.0098,
+     "16765000": 0.0098,
+     "16793000": 0.0098,
+     "16921000": 0.0096,
+     "32069000": 0.0102,
+     "32085000": 0.0101,
+     "32093000": 0.0098,
+     "35053000": 0.0204,
+     "35097000": 0.0098,
+     "35269000": 0.0098,
+     "35397000": 0.0098,
+     "49011000": 0.0098,
+     "49055000": 0.0098,
+     "49093000": 0.0098,
+     "49183000": 0.0101,
+     "49275000": 0.0775,
+     "49321000": 0.0098,
+     "49327000": 0.0098,
+     "49357000": 0.0098,
+     "49359000": 0.008,
+     "49369000": 0.0098,
+     "49385000": 0.0098,
+     "49389000": 0.0092,
+     "49401000": 0.0099,
+     "49405000": 0.0343,
+     "49441000": 0.0098,
+     "49447000": 0.0174,
+     "49465000": 0.0098,
+     "49481000": 0.0196,
+     "49509000": 0.0051,
+     "49513000": 0.0098,
+     "56069000": 0.0098,
+     "56217000": 0.0098,
+     "56249000": 0.0098
+    },
+    "counterfactual_scored_units": 1218.5,
+    "effect_scored_units": -903.5,
+    "placebo_space": {
+     "n_run": 102,
+     "n_dropped": {
+      "error": 0,
+      "no_ratio": 0,
+      "not_converged": 6
+     },
+     "n_kept": 96,
+     "n_eligible_prefit": 4,
+     "prefit_cut_rmspe": 0.0,
+     "p_restricted": 0.6,
+     "p_unrestricted": 0.031
+    },
+    "leave_one_donor_out": {
+     "donors": {
+      "02041000": {
+       "weight": 0.0096,
+       "effect_scored_units": -863.7,
+       "converged": true
+      },
+      "02253000": {
+       "weight": 0.0098,
+       "effect_scored_units": -912.4,
+       "converged": true
+      },
+      "02645000": {
+       "weight": 0.0098,
+       "effect_scored_units": -878.2,
+       "converged": true
+      },
+      "04029000": {
+       "weight": 0.0119,
+       "effect_scored_units": -895.7,
+       "converged": true
+      },
+      "04049000": {
+       "weight": 0.0098,
+       "effect_scored_units": -895.8,
+       "converged": true
+      },
+      "04105000": {
+       "weight": 0.0098,
+       "effect_scored_units": -896.1,
+       "converged": true
+      },
+      "04141000": {
+       "weight": 0.0814,
+       "effect_scored_units": -925.4,
+       "converged": true
+      },
+      "04189000": {
+       "weight": 0.0098,
+       "effect_scored_units": -837.0,
+       "converged": true
+      },
+      "04205000": {
+       "weight": 0.0098,
+       "effect_scored_units": -803.5,
+       "converged": true
+      },
+      "04209000": {
+       "weight": 0.0139,
+       "effect_scored_units": -876.3,
+       "converged": true
+      },
+      "04253000": {
+       "weight": 0.0052,
+       "effect_scored_units": -895.4,
+       "converged": true
+      },
+      "04257000": {
+       "weight": 0.0098,
+       "effect_scored_units": -870.8,
+       "converged": true
+      },
+      "04281000": {
+       "weight": 0.0098,
+       "effect_scored_units": -800.4,
+       "converged": true
+      },
+      "04305000": {
+       "weight": 0.0098,
+       "effect_scored_units": -912.3,
+       "converged": true
+      },
+      "04357000": {
+       "weight": 0.04,
+       "effect_scored_units": -1079.4,
+       "converged": true
+      },
+      "04373000": {
+       "weight": 0.0098,
+       "effect_scored_units": -886.4,
+       "converged": true
+      },
+      "08023000": {
+       "weight": 0.0098,
+       "effect_scored_units": -920.4,
+       "converged": true
+      },
+      "08031000": {
+       "weight": 0.0334,
+       "effect_scored_units": -920.3,
+       "converged": true
+      },
+      "08083000": {
+       "weight": 0.0098,
+       "effect_scored_units": -890.0,
+       "converged": true
+      },
+      "08173000": {
+       "weight": 0.0097,
+       "effect_scored_units": -890.2,
+       "converged": true
+      },
+      "08193000": {
+       "weight": 0.0098,
+       "effect_scored_units": -828.4,
+       "converged": true
+      },
+      "08201000": {
+       "weight": 0.0098,
+       "effect_scored_units": -841.5,
+       "converged": true
+      },
+      "08215000": {
+       "weight": 0.0098,
+       "effect_scored_units": -837.3,
+       "converged": true
+      },
+      "08231000": {
+       "weight": 0.0098,
+       "effect_scored_units": -922.5,
+       "converged": true
+      },
+      "08333000": {
+       "weight": 0.0098,
+       "effect_scored_units": -860.4,
+       "converged": true
+      },
+      "08365000": {
+       "weight": 0.0098,
+       "effect_scored_units": -892.7,
+       "converged": true
+      },
+      "08373000": {
+       "weight": 0.0091,
+       "effect_scored_units": -852.2,
+       "converged": true
+      },
+      "08425000": {
+       "weight": 0.0098,
+       "effect_scored_units": -864.5,
+       "converged": true
+      },
+      "08443000": {
+       "weight": 0.0101,
+       "effect_scored_units": -905.6,
+       "converged": true
+      },
+      "08533000": {
+       "weight": 0.0095,
+       "effect_scored_units": -913.0,
+       "converged": true
+      },
+      "08559000": {
+       "weight": 0.0155,
+       "effect_scored_units": -892.1,
+       "converged": true
+      },
+      "08629000": {
+       "weight": 0.0055,
+       "effect_scored_units": -845.6,
+       "converged": true
+      },
+      "08661000": {
+       "weight": 0.0098,
+       "effect_scored_units": -881.0,
+       "converged": true
+      },
+      "15001000": {
+       "weight": 0.0098,
+       "effect_scored_units": -884.8,
+       "converged": true
+      },
+      "15005000": {
+       "weight": 0.0031,
+       "effect_scored_units": -881.9,
+       "converged": true
+      },
+      "16025000": {
+       "weight": 0.0046,
+       "effect_scored_units": -872.6,
+       "converged": true
+      },
+      "16077000": {
+       "weight": 0.0098,
+       "effect_scored_units": -913.1,
+       "converged": true
+      },
+      "16093000": {
+       "weight": 0.0098,
+       "effect_scored_units": -874.6,
+       "converged": true
+      },
+      "16141000": {
+       "weight": 0.016,
+       "effect_scored_units": -875.8,
+       "converged": true
+      },
+      "16205000": {
+       "weight": 0.0091,
+       "effect_scored_units": -905.2,
+       "converged": true
+      },
+      "16449000": {
+       "weight": 0.0098,
+       "effect_scored_units": -901.0,
+       "converged": true
+      },
+      "16549000": {
+       "weight": 0.0098,
+       "effect_scored_units": -858.4,
+       "converged": true
+      },
+      "16597000": {
+       "weight": 0.0098,
+       "effect_scored_units": -860.3,
+       "converged": true
+      },
+      "16625000": {
+       "weight": 0.0098,
+       "effect_scored_units": -875.8,
+       "converged": true
+      },
+      "16629000": {
+       "weight": 0.0098,
+       "effect_scored_units": -886.7,
+       "converged": true
+      },
+      "16765000": {
+       "weight": 0.0098,
+       "effect_scored_units": -895.9,
+       "converged": true
+      },
+      "16793000": {
+       "weight": 0.0098,
+       "effect_scored_units": -860.0,
+       "converged": true
+      },
+      "16921000": {
+       "weight": 0.0096,
+       "effect_scored_units": -883.5,
+       "converged": true
+      },
+      "32069000": {
+       "weight": 0.0102,
+       "effect_scored_units": -792.9,
+       "converged": true
+      },
+      "32085000": {
+       "weight": 0.0101,
+       "effect_scored_units": -875.7,
+       "converged": true
+      },
+      "32093000": {
+       "weight": 0.0098,
+       "effect_scored_units": -908.8,
+       "converged": true
+      },
+      "35053000": {
+       "weight": 0.0204,
+       "effect_scored_units": -876.4,
+       "converged": true
+      },
+      "35097000": {
+       "weight": 0.0098,
+       "effect_scored_units": -840.7,
+       "converged": true
+      },
+      "35269000": {
+       "weight": 0.0098,
+       "effect_scored_units": -866.7,
+       "converged": true
+      },
+      "35397000": {
+       "weight": 0.0098,
+       "effect_scored_units": -931.8,
+       "converged": true
+      },
+      "49011000": {
+       "weight": 0.0098,
+       "effect_scored_units": -858.4,
+       "converged": true
+      },
+      "49055000": {
+       "weight": 0.0098,
+       "effect_scored_units": -899.0,
+       "converged": true
+      },
+      "49093000": {
+       "weight": 0.0098,
+       "effect_scored_units": -898.1,
+       "converged": true
+      },
+      "49183000": {
+       "weight": 0.0101,
+       "effect_scored_units": -958.4,
+       "converged": true
+      },
+      "49275000": {
+       "weight": 0.0775,
+       "effect_scored_units": -763.7,
+       "converged": true
+      },
+      "49321000": {
+       "weight": 0.0098,
+       "effect_scored_units": -895.9,
+       "converged": true
+      },
+      "49327000": {
+       "weight": 0.0098,
+       "effect_scored_units": -866.4,
+       "converged": true
+      },
+      "49357000": {
+       "weight": 0.0098,
+       "effect_scored_units": -877.4,
+       "converged": true
+      },
+      "49359000": {
+       "weight": 0.008,
+       "effect_scored_units": -901.6,
+       "converged": true
+      },
+      "49369000": {
+       "weight": 0.0098,
+       "effect_scored_units": -902.2,
+       "converged": true
+      },
+      "49385000": {
+       "weight": 0.0098,
+       "effect_scored_units": -869.4,
+       "converged": true
+      },
+      "49389000": {
+       "weight": 0.0092,
+       "effect_scored_units": -921.4,
+       "converged": true
+      },
+      "49401000": {
+       "weight": 0.0099,
+       "effect_scored_units": -881.2,
+       "converged": true
+      },
+      "49405000": {
+       "weight": 0.0343,
+       "effect_scored_units": -833.2,
+       "converged": true
+      },
+      "49441000": {
+       "weight": 0.0098,
+       "effect_scored_units": -891.3,
+       "converged": true
+      },
+      "49447000": {
+       "weight": 0.0174,
+       "effect_scored_units": -866.2,
+       "converged": true
+      },
+      "49465000": {
+       "weight": 0.0098,
+       "effect_scored_units": -923.1,
+       "converged": true
+      },
+      "49481000": {
+       "weight": 0.0196,
+       "effect_scored_units": -852.2,
+       "converged": true
+      },
+      "49509000": {
+       "weight": 0.0051,
+       "effect_scored_units": -895.7,
+       "converged": true
+      },
+      "49513000": {
+       "weight": 0.0098,
+       "effect_scored_units": -858.4,
+       "converged": true
+      },
+      "56069000": {
+       "weight": 0.0098,
+       "effect_scored_units": -915.8,
+       "converged": true
+      },
+      "56217000": {
+       "weight": 0.0098,
+       "effect_scored_units": -876.2,
+       "converged": true
+      },
+      "56249000": {
+       "weight": 0.0098,
+       "effect_scored_units": -920.7,
+       "converged": true
+      }
+     },
+     "effect_range": [
+      -1079.4,
+      -763.7
+     ],
+     "sign_stable": true
+    }
+   },
+   "did": {
+    "base": [
+     2015,
+     2017
+    ],
+    "att_log_by_year": {
+     "2000": -0.2395,
+     "2001": -0.2655,
+     "2002": -0.228,
+     "2003": 0.0894,
+     "2004": -0.338,
+     "2005": -0.1842,
+     "2006": 0.0527,
+     "2007": 0.2136,
+     "2008": -0.224,
+     "2009": -0.915,
+     "2010": -0.1346,
+     "2011": 0.1815,
+     "2012": -0.3928,
+     "2013": -0.0327,
+     "2014": 0.0041,
+     "2018": 0.025,
+     "2019": 0.6054,
+     "2021": -0.5159,
+     "2022": -1.0207,
+     "2023": -0.6962,
+     "2024": -0.5763,
+     "2025": -1.1937
+    },
+    "pre_trend_years": [
+     2000,
+     2019
+    ],
+    "max_abs_pre_trend": 0.915,
+    "pre_trend_rms": 0.3295,
+    "pre_trend_sd": 0.322,
+    "post_att_scored": {
+     "2021": -0.5159,
+     "2022": -1.0207,
+     "2023": -0.6962,
+     "2024": -0.5763,
+     "2025": -1.1937
+    },
+    "min_abs_post_att": 0.5159,
+    "post_att_same_sign": true,
+    "counterfactual_scored_units": 673.3,
+    "effect_scored_units": -358.3,
+    "placebo": {
+     "unit": "donor group treated in turn",
+     "statistic": "mean_post_att",
+     "treated_statistic": -0.8006,
+     "n_run": 102,
+     "n_dropped": 0,
+     "n_eligible_prefit": 3,
+     "prefit_cut_rms": 0.6589,
+     "p_restricted": 0.75,
+     "p_unrestricted": 0.592
+    },
+    "leave_one_donor_out": {
+     "n": 102,
+     "effect_range": [
+      -387.5,
+      -328.2
+     ],
+     "sign_stable": true
+    }
+   },
+   "conditions": {
+    "a_synthetic_prefit": {
+     "pass": true,
+     "value": 0.0,
+     "threshold": 0.1,
+     "converged": true
+    },
+    "b_did_pretrend": {
+     "pass": false,
+     "value": 0.915,
+     "threshold": 0.258,
+     "post_same_sign": true
+    },
+    "c_placebo_rank": {
+     "pass": false,
+     "synthetic_p": 0.6,
+     "synthetic_eligible": 4,
+     "did_p": 0.75,
+     "did_eligible": 3,
+     "threshold": 0.1
+    },
+    "d_leave_one_out": {
+     "pass": true,
+     "synthetic_sign_stable": true,
+     "did_sign_stable": true
+    }
+   },
+   "estimators_agree_in_sign": true
+  }
+ },
+ "count_scale_did": {
+  "main_base_2017_2019": {
+   "rate_ratio": 0.276,
+   "log_rate_ratio": -1.2891,
+   "poisson_90pct_rate_ratio": [
+    0.245,
+    0.31
+   ],
+   "counterfactual_units": {
+    "2021": 294.0,
+    "2022": 237.4,
+    "2023": 223.9,
+    "2024": 193.0,
+    "2025": 195.0
+   },
+   "counterfactual_total": 1143.3,
+   "effect_units": -828.3,
+   "pre_period_actual_over_counterfactual": {
+    "2000": 0.649,
+    "2001": 0.632,
+    "2002": 0.696,
+    "2003": 0.948,
+    "2004": 0.644,
+    "2005": 0.76,
+    "2006": 0.776,
+    "2007": 0.954,
+    "2008": 0.675,
+    "2009": 0.317,
+    "2010": 0.801,
+    "2011": 0.908,
+    "2012": 0.513,
+    "2013": 0.866,
+    "2014": 0.81,
+    "2015": 1.239,
+    "2016": 0.444
+   },
+   "placebo": {
+    "n_kept": 87,
+    "n_dropped": 15,
+    "p_log_rate_ratio": 0.42
+   }
+  },
+  "anticipation_free_base_2015_2017": {
+   "rate_ratio": 0.336,
+   "log_rate_ratio": -1.091,
+   "poisson_90pct_rate_ratio": [
+    0.296,
+    0.382
+   ],
+   "counterfactual_units": {
+    "2021": 241.2,
+    "2022": 194.7,
+    "2023": 183.7,
+    "2024": 158.3,
+    "2025": 159.9
+   },
+   "counterfactual_total": 937.8,
+   "effect_units": -622.8,
+   "pre_period_actual_over_counterfactual": {
+    "2000": 0.791,
+    "2001": 0.77,
+    "2002": 0.848,
+    "2003": 1.155,
+    "2004": 0.785,
+    "2005": 0.927,
+    "2006": 0.946,
+    "2007": 1.162,
+    "2008": 0.822,
+    "2009": 0.387,
+    "2010": 0.976,
+    "2011": 1.107,
+    "2012": 0.625,
+    "2013": 1.056,
+    "2014": 0.988,
+    "2018": 1.042,
+    "2019": 1.603
+   },
+   "placebo": {
+    "n_kept": 88,
+    "n_dropped": 14,
+    "p_log_rate_ratio": 0.517
+   }
+  },
+  "note": "Ratio of pooled counts (two-period Poisson DiD); robustness line only, not part of the gate."
+ },
+ "base_year_sensitivity": {
+  "by_variant": {
+   "main_base_2017_2019": {
+    "did_effect_units": -551.9,
+    "synthetic_effect_units": -752.0,
+    "count_ratio_effect_units": -828.3
+   },
+   "anticipation_free_base_2015_2017": {
+    "did_effect_units": -358.3,
+    "synthetic_effect_units": -903.5,
+    "count_ratio_effect_units": -622.8
+   }
+  },
+  "effect_range_units": [
+   -903.5,
+   -358.3
+  ],
+  "note": "Main base 2017–19 includes the RIP drafts (Proposed Draft 2018-04-02, Recommended Draft 2019-08-02: anticipation); the anticipation-free variant uses 2015–17 and fits the synthetic control through 2017."
+ },
+ "synthetic_control_main_detail": {
+  "weights": {
+   "02253000": 0.0092,
+   "02645000": 0.0093,
+   "04049000": 0.0098,
+   "04105000": 0.0098,
+   "04113000": 0.01,
+   "04141000": 0.1041,
+   "04189000": 0.0098,
+   "04209000": 0.0051,
+   "04253000": 0.0126,
+   "04257000": 0.0098,
+   "04281000": 0.0098,
+   "04305000": 0.0098,
+   "04357000": 0.0197,
+   "04373000": 0.0098,
+   "08023000": 0.0098,
+   "08031000": 0.0098,
+   "08193000": 0.0098,
+   "08201000": 0.0098,
+   "08231000": 0.0098,
+   "08365000": 0.0098,
+   "08373000": 0.0202,
+   "08425000": 0.0098,
+   "08443000": 0.0098,
+   "15001000": 0.0098,
+   "15005000": 0.0062,
+   "16025000": 0.0059,
+   "16077000": 0.0113,
+   "16093000": 0.0092,
+   "16141000": 0.0119,
+   "16205000": 0.0057,
+   "16449000": 0.0103,
+   "16549000": 0.0095,
+   "16597000": 0.0098,
+   "16625000": 0.0098,
+   "16629000": 0.0105,
+   "16765000": 0.0098,
+   "16793000": 0.0098,
+   "16921000": 0.0723,
+   "32069000": 0.0124,
+   "32085000": 0.0086,
+   "32093000": 0.0108,
+   "35053000": 0.0174,
+   "35097000": 0.0098,
+   "35269000": 0.0133,
+   "35397000": 0.0098,
+   "49011000": 0.0098,
+   "49055000": 0.0098,
+   "49093000": 0.0098,
+   "49183000": 0.0264,
+   "49321000": 0.0098,
+   "49327000": 0.0098,
+   "49357000": 0.0098,
+   "49359000": 0.0098,
+   "49369000": 0.0102,
+   "49385000": 0.0098,
+   "49401000": 0.0105,
+   "49405000": 0.0052,
+   "49441000": 0.0098,
+   "49447000": 0.0247,
+   "49465000": 0.0098,
+   "49481000": 0.0167,
+   "49513000": 0.0098,
+   "56069000": 0.0098,
+   "56217000": 0.1415,
+   "56249000": 0.0098
+  },
+  "donors_weight_above_0.001": 70,
+  "effective_donors": 22.64,
+  "counterfactual_units": {
+   "2021": 300.6,
+   "2022": 172.3,
+   "2023": 218.8,
+   "2024": 196.9,
+   "2025": 178.4
+  },
+  "actual_units": {
+   "2021": 97.0,
+   "2022": 49.0,
+   "2023": 70.0,
+   "2024": 65.0,
+   "2025": 34.0
+  },
+  "effect_units": -752.0,
+  "counterfactual_total": 1067.0,
+  "rmspe_pre_index": 0.0,
+  "rmspe_post_index": 1.1168,
+  "post_pre_ratio": 3514633.824,
+  "convergence": {
+   "iterations": 1233,
+   "duality_gap": 9.93e-07,
+   "converged": true,
+   "tolerance": 1e-06
+  },
+  "path_index": {
+   "2005": [
+    2.109,
+    2.109
+   ],
+   "2006": [
+    1.876,
+    1.876
+   ],
+   "2007": [
+    2.088,
+    2.088
+   ],
+   "2008": [
+    0.657,
+    0.657
+   ],
+   "2009": [
+    0.153,
+    0.153
+   ],
+   "2010": [
+    0.314,
+    0.314
+   ],
+   "2011": [
+    0.445,
+    0.445
+   ],
+   "2012": [
+    0.387,
+    0.387
+   ],
+   "2013": [
+    0.737,
+    0.737
+   ],
+   "2014": [
+    0.759,
+    0.759
+   ],
+   "2015": [
+    1.146,
+    1.146
+   ],
+   "2016": [
+    0.482,
+    0.482
+   ],
+   "2017": [
+    1.124,
+    1.124
+   ],
+   "2018": [
+    1.058,
+    1.058
+   ],
+   "2019": [
+    1.664,
+    1.664
+   ],
+   "2021": [
+    0.708,
+    2.194
+   ],
+   "2022": [
+    0.358,
+    1.258
+   ],
+   "2023": [
+    0.511,
+    1.597
+   ],
+   "2024": [
+    0.474,
+    1.437
+   ],
+   "2025": [
+    0.248,
+    1.302
+   ]
+  }
+ },
+ "synthetic_placebo_time": {
+  "fake_reform": 2015,
+  "post_pre_ratio": 1609704.683,
+  "effect_units_2015_2019": -190.9,
+  "treated_post_pre_ratio": 3514633.824,
+  "exceeds_treated": false
+ },
+ "excluded_donor_states": {
+  "41": "Oregon HB 2001 (2019; middle housing in every city over 10,000 by 2021–22) — Portland's own state",
+  "53": "Washington HB 1110 (2023, middle housing) and sealed Spokane",
+  "06": "California SB 9 (2022, two homes and lot splits) and ADU laws",
+  "30": "Montana SB 323 / SB 528 (2023; sealed from 2024)"
+ },
+ "fit_window": "synthetic control fitted on 2005–2019 (main) or 2005–2017 and evaluated on 2021–2025; 2020 is a gap year (adoption 2020-08-12, effective 2021-08-01); difference-in-differences base = mean of 2017–2019 (main) or 2015–2017",
+ "model": {
+  "baseline_2021_2025": {
+   "p10": 91,
+   "p50": 707,
+   "p90": 11192
+  },
+  "missing_middle_added": {
+   "p10": 450,
+   "p50": 1259,
+   "p90": 2749,
+   "note": "units in the new buildings, less those built anyway (already in the baseline); this enters the with-reform total"
+  },
+  "parking": {
+   "p10": 3,
+   "p50": 32,
+   "p90": 452
+  },
+  "with_reform": {
+   "p10": 992,
+   "p50": 2508,
+   "p90": 13533
+  }
+ },
+ "attribution": {
+  "label": "inconclusive",
+  "note": "No model-vs-effect comparison is drawn: the effect estimate did not pass the D-084 gate. Separately (forecast arithmetic, no estimate involved): the no-reform baseline median alone (707) exceeds the actual (315), and the missing-middle increment median (1259) is about 4.0× the actual.",
+  "point_values_not_attributed": {
+   "main_base_2017_2019": {
+    "synthetic_control": {
+     "counterfactual_units": 1067.0,
+     "actual_minus_counterfactual": -752.0
+    },
+    "did": {
+     "counterfactual_units": 866.9,
+     "actual_minus_counterfactual": -551.9
+    },
+    "count_ratio": {
+     "counterfactual_units": 1143.3,
+     "actual_minus_counterfactual": -828.3
+    }
+   },
+   "anticipation_free_base_2015_2017": {
+    "synthetic_control": {
+     "counterfactual_units": 1218.5,
+     "actual_minus_counterfactual": -903.5
+    },
+    "did": {
+     "counterfactual_units": 673.3,
+     "actual_minus_counterfactual": -358.3
+    },
+    "count_ratio": {
+     "counterfactual_units": 937.8,
+     "actual_minus_counterfactual": -622.8
+    }
+   }
+  }
+ }
+}

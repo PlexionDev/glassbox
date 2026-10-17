@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="464" viewBox="0 0 760 464" font-family="sans-serif" font-size="11">
+<rect width="760" height="464" fill="#fff"/>
+<text x="58" y="20" font-size="13" font-weight="bold">Portland RIP: units in 2–4 unit buildings vs West-region cities (base 2017–19)</text>
+<rect x="503.9" y="34" width="26.2" height="260" fill="#e8f0e0"/>
+<rect x="530.2" y="34" width="26.2" height="260" fill="#e8f0e0"/>
+<rect x="556.4" y="34" width="26.2" height="260" fill="#e8f0e0"/>
+<text x="543.3" y="46" text-anchor="middle" fill="#4a6b2a">base years</text>
+<rect x="582.6" y="34" width="26.2" height="260" fill="#f3e3e3"/>
+<text x="595.7" y="58" text-anchor="middle" fill="#8a3030">2020: no data</text>
+<line x1="58" y1="34" x2="58" y2="294" stroke="#333"/>
+<line x1="58" y1="294.0" x2="740" y2="294.0" stroke="#eee"/>
+<line x1="54" y1="294.0" x2="58" y2="294.0" stroke="#333"/>
+<text x="52" y="298.0" text-anchor="end">-6</text>
+<line x1="58" y1="242.0" x2="740" y2="242.0" stroke="#eee"/>
+<line x1="54" y1="242.0" x2="58" y2="242.0" stroke="#333"/>
+<text x="52" y="246.0" text-anchor="end">-4</text>
+<line x1="58" y1="190.0" x2="740" y2="190.0" stroke="#eee"/>
+<line x1="54" y1="190.0" x2="58" y2="190.0" stroke="#333"/>
+<text x="52" y="194.0" text-anchor="end">-2</text>
+<line x1="54" y1="138.0" x2="58" y2="138.0" stroke="#333"/>
+<text x="52" y="142.0" text-anchor="end">0</text>
+<line x1="58" y1="86.0" x2="740" y2="86.0" stroke="#eee"/>
+<line x1="54" y1="86.0" x2="58" y2="86.0" stroke="#333"/>
+<text x="52" y="90.0" text-anchor="end">2</text>
+<line x1="58" y1="34.0" x2="740" y2="34.0" stroke="#eee"/>
+<line x1="54" y1="34.0" x2="58" y2="34.0" stroke="#333"/>
+<text x="52" y="38.0" text-anchor="end">4</text>
+<text x="14" y="164.0" transform="rotate(-90 14 164.0)" text-anchor="middle">ATT, log(1 + units)</text>
+<line x1="58" y1="138.0" x2="740" y2="138.0" stroke="#555"/>
+<text x="543.3" y="134.0" text-anchor="middle" fill="#333" font-size="10">0 = donors</text>
+<line x1="608.8" y1="34" x2="608.8" y2="294" stroke="#888" stroke-dasharray="4 3"/>
+<text x="611.8" y="290" fill="#555">reform</text>
+<text x="71.1" y="309" text-anchor="middle">2000</text>
+<rect x="67.1" y="55.7" width="8" height="187.1" fill="#cfcfcf"/>
+<circle cx="71.1" cy="150.8" r="3.5" fill="#1f4e79"/>
+<rect x="93.3" y="55.0" width="8" height="179.4" fill="#cfcfcf"/>
+<circle cx="97.3" cy="151.4" r="3.5" fill="#1f4e79"/>
+<text x="123.6" y="309" text-anchor="middle">2002</text>
+<rect x="119.6" y="73.0" width="8" height="167.1" fill="#cfcfcf"/>
+<circle cx="123.6" cy="150.5" r="3.5" fill="#1f4e79"/>
+<rect x="145.8" y="63.2" width="8" height="182.4" fill="#cfcfcf"/>
+<circle cx="149.8" cy="142.2" r="3.5" fill="#1f4e79"/>
+<text x="176.0" y="309" text-anchor="middle">2004</text>
+<rect x="172.0" y="59.9" width="8" height="183.9" fill="#cfcfcf"/>
+<circle cx="176.0" cy="153.3" r="3.5" fill="#1f4e79"/>
+<rect x="198.3" y="57.4" width="8" height="180.1" fill="#cfcfcf"/>
+<circle cx="202.3" cy="149.3" r="3.5" fill="#1f4e79"/>
+<text x="228.5" y="309" text-anchor="middle">2006</text>
+<rect x="224.5" y="57.8" width="8" height="188.5" fill="#cfcfcf"/>
+<circle cx="228.5" cy="143.2" r="3.5" fill="#1f4e79"/>
+<rect x="250.7" y="49.2" width="8" height="193.0" fill="#cfcfcf"/>
+<circle cx="254.7" cy="139.0" r="3.5" fill="#1f4e79"/>
+<text x="281.0" y="309" text-anchor="middle">2008</text>
+<rect x="277.0" y="52.4" width="8" height="171.1" fill="#cfcfcf"/>
+<circle cx="281.0" cy="150.4" r="3.5" fill="#1f4e79"/>
+<rect x="303.2" y="41.7" width="8" height="179.4" fill="#cfcfcf"/>
+<circle cx="307.2" cy="168.3" r="3.5" fill="#1f4e79"/>
+<text x="333.4" y="309" text-anchor="middle">2010</text>
+<rect x="329.4" y="58.2" width="8" height="156.2" fill="#cfcfcf"/>
+<circle cx="333.4" cy="148.0" r="3.5" fill="#1f4e79"/>
+<rect x="355.7" y="55.2" width="8" height="163.7" fill="#cfcfcf"/>
+<circle cx="359.7" cy="139.8" r="3.5" fill="#1f4e79"/>
+<text x="385.9" y="309" text-anchor="middle">2012</text>
+<rect x="381.9" y="55.3" width="8" height="170.5" fill="#cfcfcf"/>
+<circle cx="385.9" cy="154.7" r="3.5" fill="#1f4e79"/>
+<rect x="408.1" y="64.2" width="8" height="149.7" fill="#cfcfcf"/>
+<circle cx="412.1" cy="145.4" r="3.5" fill="#1f4e79"/>
+<text x="438.3" y="309" text-anchor="middle">2014</text>
+<rect x="434.3" y="64.0" width="8" height="142.9" fill="#cfcfcf"/>
+<circle cx="438.3" cy="144.4" r="3.5" fill="#1f4e79"/>
+<rect x="460.6" y="80.5" width="8" height="122.6" fill="#cfcfcf"/>
+<circle cx="464.6" cy="133.8" r="3.5" fill="#1f4e79"/>
+<text x="490.8" y="309" text-anchor="middle">2016</text>
+<rect x="486.8" y="70.8" width="8" height="134.8" fill="#cfcfcf"/>
+<circle cx="490.8" cy="158.5" r="3.5" fill="#1f4e79"/>
+<text x="543.3" y="309" text-anchor="middle">2018</text>
+<text x="595.7" y="309" text-anchor="middle">2020</text>
+<rect x="618.0" y="54.8" width="8" height="177.6" fill="#cfcfcf"/>
+<circle cx="622.0" cy="157.9" r="3.5" fill="#1f4e79"/>
+<text x="648.2" y="309" text-anchor="middle">2022</text>
+<rect x="644.2" y="58.9" width="8" height="159.6" fill="#cfcfcf"/>
+<circle cx="648.2" cy="171.1" r="3.5" fill="#1f4e79"/>
+<rect x="670.4" y="52.9" width="8" height="170.4" fill="#cfcfcf"/>
+<circle cx="674.4" cy="162.6" r="3.5" fill="#1f4e79"/>
+<text x="700.7" y="309" text-anchor="middle">2024</text>
+<rect x="696.7" y="55.6" width="8" height="161.1" fill="#cfcfcf"/>
+<circle cx="700.7" cy="159.5" r="3.5" fill="#1f4e79"/>
+<rect x="722.9" y="51.0" width="8" height="166.8" fill="#cfcfcf"/>
+<circle cx="726.9" cy="175.6" r="3.5" fill="#1f4e79"/>
+<text x="58" y="328">Dots: DiD ATT on log(1 + units), every DiD year shown; solid line at 0 = the same change as the donors; grey</text>
+<text x="58" y="342">bars: middle 90% of 102 placebo (donor) estimates per year.</text>
+<text x="58" y="356">Pre-period spread (years 2000–2016 outside the base): max |ATT| 1.17, SD 0.31; smallest scored post ATT 0.77.</text>
+<text x="58" y="370">D-084 gate: inconclusive — no attribution (failed conditions by variant — main_base_2017_2019: b, c;</text>
+<text x="58" y="384">anticipation_free_base_2015_2017: b, c).</text>
+<text x="58" y="398" font-size="10" fill="#666">log(1 + y) on small counts bends this scale; see count_scale_did in effect_estimation.json.</text>
+<text x="58" y="412" font-size="10" fill="#666">Source: Census BPS place files; Portland 2000–2019 as-of build, 2021–2025 D-099 score rows, 2020 left out. n = 1 treated</text>
+<text x="58" y="426" font-size="10" fill="#666">city, 102 West-region donor cities (OR, WA, CA, MT left out).</text>
+<text x="58" y="440" font-size="10" fill="#666">Glassbox pipeline/effect_estimation.py, code 89ba924 (uncommitted changes), run 2026-10-17.</text>
+</svg>
