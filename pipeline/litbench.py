@@ -311,17 +311,14 @@ def t9_data() -> tuple[Path, int]:
     """Today's processed tables with the sealed county-years dropped from the county permit table at load (D-087): every
     other file is a link to data/processed (read only), the permit table a filtered copy. Only row counts of sealed rows
     are taken."""
-    from pipeline.sealed import drop_sealed, sealed_expr
+    from pipeline.sealed import PERMITS, read_county_permits, sealed_expr
     T9_DATA.mkdir(parents=True, exist_ok=True)
     for f in PROCESSED.iterdir():
         dest = T9_DATA / f.name
-        if f.name == "permits_county_annual.parquet":
-            continue
-        if not dest.exists() and not dest.is_symlink():
+        if f.name != PERMITS.name and not dest.exists() and not dest.is_symlink():
             dest.symlink_to(f.resolve())
-    full = pl.read_parquet(PROCESSED / "permits_county_annual.parquet")
-    n_sealed = full.select(sealed_expr().sum()).item()
-    drop_sealed(full).write_parquet(T9_DATA / "permits_county_annual.parquet", compression="snappy")
+    n_sealed = pl.read_parquet(PERMITS, columns=["geoid", "year"]).select(sealed_expr().sum()).item()  # identifiers only
+    read_county_permits().write_parquet(T9_DATA / PERMITS.name, compression="snappy")
     return T9_DATA, n_sealed
 
 
@@ -356,7 +353,10 @@ def t9() -> None:
             runs.append(r)
             for c in r["baseline"]["counties"]:
                 med[kind][c["geoid"]] = c["five_year_total"]["p50"]
-            excluded[st] = [e.get("geoid") if isinstance(e, dict) else e for e in r.get("excluded_counties", [])]
+            ex = [e.get("geoid") if isinstance(e, dict) else e for e in r.get("excluded_counties", [])]
+            if kind == "shock" and ex != excluded[st]:
+                raise SystemExit(f"T9 state {st}: base and shock runs exclude different counties")
+            excluded[st] = ex
         print(f"T9 state {st}: {len(med['base'])} counties so far", flush=True)
     hu = dict(pl.read_parquet(PROCESSED / "decennial_occupancy_county.parquet").filter(pl.col("year") == 2020).select("geoid", "housing_units").iter_rows())
     rows = []
