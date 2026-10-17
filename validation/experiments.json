@@ -2184,6 +2184,24 @@
    },
    "note": "PASS under the registered rule: production and every existing run unchanged (goldens byte-identical in both modes); the same-county reduction, zero-share, delay, yield-direction, no-mutation and per-county-share tests pass. Kept as an OFF-by-default capability used only through --lot-size with ls_* parameters from a case overlay; not a production change. Review (code-reviewer) found the reference's lot-room ratio broke the same-county pass-through (~17% shading); fixed before pre-registration by leaving the reference room share unset, with a test. Notes for reuse (Pittsburgh): hazards use the 'middle' prototype (cancels only when the reference is the county itself); a borrowed rate needs a reference outside the run's state to be loadable.",
    "closed": "2026-10-17"
+  },
+  {
+   "id": "E-077",
+   "date": "2026-10-17",
+   "stage": "D (W4)",
+   "role": "tuning",
+   "title": "Local implementation tracker: Pennsylvania towns' own ADU rules subtracted as current law, town by town (W4)",
+   "hypothesis": "Pennsylvania has no state ADU law, so the ADU benchmark treated every Pennsylvania lot as allowing nothing today. Some towns already allow ADUs (by right, by hearing, or for relatives only). Recording each large town's rules (assumptions/local_implementation/42.json: status adopted / partial / not adopted / unknown, owner occupancy, parking, from official municipal sources) and subtracting what they already allow as current law (the D-052 formula per town: weight x credit x parking factor x owner factor; untracked or unknown lots take local_adu_unknown_in_force, triangular 0/0/0.3, mode = the old assumption) makes the Pennsylvania ADU increment an increment over today's local law.",
+   "change": "model/src/benchmarks.ts localLawShare + LocalAduLaw (runAduBenchmark localLaw, never combined with a state law); cli/run.ts reads assumptions/local_implementation/<state>.json for state runs of today's data (not as-of runs), drops towns a run excludes (--exclude-places) and renormalises to the reached lots, adds a local_implementation output block, and keys the sensitivity cache to the tracker; assumptions/scenarios.yaml local_adu_partial_credit (uniform 0.1-0.6) and local_adu_unknown_in_force (triangular 0/0/0.3); pipeline/local_tracker.py (assemble, ACS 2020-2024 county-subdivision weights, check); tests.",
+   "expected": "Only Pennsylvania's ADU outputs move: the ADU benchmark (and the ADU other-types companions, which share the current-law term) fall, five-year p50 by between 3% and 30%, with a new 'current law alone' note; the decrease in the p50 is close to the lot-weighted mean share in force implied by the tracker at the parameters' means (within 5 percentage points); Pennsylvania baseline, missing middle, parking, fees, TOD and value gap unchanged; every other state (fixtures NH, RI; live NH, CA, TX, FL, OH, WA) byte-identical in both golden modes.",
+   "rule": "ADOPT only if all hold: (1) make golden and make golden-ci: every non-Pennsylvania state matches with no --accept; (2) in Pennsylvania only ADU-scenario numbers (adu_benchmark, ADU types, their notes and the new local_implementation block) change; (3) the Pennsylvania ADU benchmark five-year p50 falls by 3-30% and the fall is within 5 points of the tracker's implied mean share in force; (4) make test and the Rules Gate pass. Otherwise do not adopt and report.",
+   "registered": "2026-10-17",
+   "decision": "",
+   "decisions": "D-109",
+   "before": "",
+   "after": "",
+   "note": "",
+   "closed": ""
   }
  ]
 }
