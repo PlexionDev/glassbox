@@ -90,7 +90,7 @@ mechanisms:
     change: Houston's homes on split house lots per 1,000 eligible lots a year (E-093; T5 is its tuning case), ramped over 2-6 years; × demand absorption; less substitution.
     direction: raises
     inputs:
-      - {kind: parameter, id: lsc_sim_weight_value, file: assumptions/levers/lot_size_caps.yaml, note: "E-102/E-103 similarity-weighted split-rate prior (per-place shrunk rates, log scale; validation/split_rate_evidence.json); with lsc_sim_weight_density, lsc_sim_bandwidth, lsc_split_rate_z and lsc_us_median_value"}
+      - {kind: parameter, id: lsc_sim_weight_value, file: assumptions/levers/lot_size_caps.yaml, note: "E-102 to E-104 similarity-weighted split-rate prior (per-place shrunk rates, log scale, land price since E-104; validation/split_rate_evidence.json); with lsc_sim_weight_density, lsc_sim_bandwidth, lsc_split_rate_z and lsc_us_median_value"}
       - {kind: parameter, id: lsc_ramp_years, file: assumptions/levers/lot_size_caps.yaml}
       - {kind: parameter, id: lsc_substitution_share, file: assumptions/levers/lot_size_caps.yaml}
       - {kind: scenario, id: min_lot_size}
@@ -98,19 +98,20 @@ mechanisms:
       - {kind: parameter, id: lsc_ks_share_under_2500, file: assumptions/levers/lot_size_caps.yaml}
     range:
       basis: derived
-      value: -1.06
-      distribution: {type: normal, mean: -1.06, sd: 1.79}
-      units: "log of splits per 1,000 eligible lot-years at maturity for the median PA county (median rate 0.345; PA county medians weighted 0.246; log spread about 1.5-1.8 in PA and 1.7-1.8 in NH); homes = splits x Houston's homes per split, 3.85"
-      source: E-103 (D-140), pipeline/e103_evidence.py, validation/split_rate_evidence.json
-      citation: "Per-place shrunk rates (Gamma alpha 0.333, beta 148.7 lot-years) of the 15 places with published split counts (Houston inner Loop and beyond the Inner Loop, Wegmann, Baqai and Conrad 2023, the latter T5's count, a tuning input; 13 California cities' SB 9 first-year applications), pooled on the log scale with Cauchy similarity weights (log home value / U.S. median, log density of the median home's tract; h = 0.5 SD)"
+      value: -1.12
+      distribution: {type: normal, mean: -1.12, sd: 1.79}
+      units: "log of splits per 1,000 eligible lot-years at maturity for the median PA county (median rate 0.327 since E-104, 0.345 under E-103; PA county medians weighted 0.234; log spread about 1.5-1.8 in PA and 1.7-1.8 in NH); homes = splits x Houston's homes per split, 3.85"
+      source: E-103 (D-140) and E-104 (D-141), pipeline/e104_evidence.py, validation/split_rate_evidence.json
+      citation: "Per-place shrunk rates (Gamma alpha 0.333, beta 148.7 lot-years) of the 15 places with published split counts (Houston inner Loop and beyond the Inner Loop, Wegmann, Baqai and Conrad 2023, the latter T5's count, a tuning input; 13 California cities' SB 9 first-year applications), pooled on the log scale with Cauchy similarity weights (log home value / U.S. median, log density of the median home's tract and, since E-104, log FHFA land price; h = 0.5 SD)"
       rationale: >-
         One mechanism everywhere with place-specific inputs; no exposure weight, so no single place sets a county's prior
-        (largest share 37% in PA and NH). Far from the evidence the priors approach the log-mean of all 15 places.
+        (largest share 40% in PA and NH since E-104; 37% under E-103). Far from the evidence the priors approach the log-mean of all 15 places.
 evidence:
   grade: limited
-  reason: "The split rate is partially pooled across 15 places with published split counts (Houston's two areas, T5 among them as a tuning input, and 13 SB 9 cities): per-place shrunk rates on the log scale with similarity weights only (E-103); no place supplies more than 37% of any PA or NH county's prior; the SB 9 leave-one-out gate passes (median 0.73 times the observed) but reuses the pooled cities, and no check outside the 15 places exists; coverage, binding share, the similarity settings and the new-subdivision response are judgment; the lot-size shares are measured."
+  reason: "The split rate is partially pooled across 15 places with published split counts (Houston's two areas, T5 among them as a tuning input, and 13 SB 9 cities): per-place shrunk rates on the log scale with similarity weights only (E-103); no place supplies more than 40% of any PA or NH county's prior (E-104); the SB 9 leave-one-out gate passes (median 0.79 times the observed) but reuses the pooled cities, and no check outside the 15 places exists; coverage, binding share, the similarity settings and the new-subdivision response are judgment; the lot-size shares are measured."
   provisional: false
 limits:
+  - "E-104 (D-141): FHFA land price (standardized quarter-acre value; no explicit terms of use posted, treated as a U.S. federal agency publication, Paul 2026-10-17) joins value and density at 1/3 each; PA and NH counties still borrow from about 13 effective places at the median, so the effect is 1-5%; 781 U.S. counties (incl. 78 Puerto Rico municipios and 9 Connecticut planning regions; 3 in PA) without an FHFA value take the mean of their 5 most similar FHFA counties."
   - "E-103 (D-140): exposure weighting is removed (per-place shrunk rates, similarity weights only, log scale, Cauchy kernel h = 0.5 SD); the largest single-place share of any PA or NH county's prior is 37% (Allegheny), Houston beyond the Loop's median share 9%. Bakersfield (no splits; shrunk rate 0.027 per 1,000, the lowest of the 15) is the largest-weight place for 72 of 77 PA and NH counties (about 9-30%), within the 50% limit. Far from the evidence the priors approach the log-mean of all 15 places, and the log spread (1.5-1.8 in PA, 1.7-1.8 in NH) widens the upper ranges."
   - "(E-102, superseded by E-103) Review disclosure: exposure weighting lets Houston's two areas (528k and 616k lot-years) swamp the SB 9 cities (1k-69k): for low-density PA and NH counties Houston beyond the Loop carries 83-90% of the kernel x exposure weight and 86-96% of the borrowed splits (Bakersfield adds weight but no splits); Philadelphia's prior takes 98% of its splits from Houston's inner Loop; the SB 9 leave-one-out priors are mostly Houston's inner Loop. So the lever in practice interpolates between Houston's core and periphery by density, its low-density end is T5's own tuning count (tuning information reaches the PA and NH lever), and the gate mostly tests Houston's inner-Loop rate moved to California. The leave-one-out keeps the 15-place feature scales (the held-out city's features still shape them; small). The all-places fallback (1.11 per 1,000, driven by the inner Loop) is above almost every PA and NH county's prior (no county uses it now). A change of weighting (unweighted or per-place shrunk rates) would be a new experiment."
   - "(E-102, superseded by E-103) E-102 (D-139): the band prior is replaced by a similarity-weighted prior (log home value / U.S. median and log density of the median home's tract, equal weights, bandwidth 1 SD; exposure-weighted kernel mean of the 15 places with split counts). Most PA and NH counties are less dense than every evidence place, so their prior extrapolates from the nearest places (in weight, mostly Houston beyond the Loop): PA county means 0.044-1.865 splits per 1,000 eligible lot-years (weighted 0.41), NH 0.048-0.574. Land prices are not used (FHFA data state no terms of use). No check outside the 15 pooled places exists yet."
@@ -128,7 +129,7 @@ bias:
   case: for Pennsylvania and New Hampshire what-if runs
   reason: >-
     Unknown in sign: most PA and NH counties lie outside the evidence places' density range, so their prior is close
-    to the log-mean of all 15 places' rates (a wide spread); the SB 9 leave-one-out median is 0.73 times the observed.
+    to the log-mean of all 15 places' rates (a wide spread); the SB 9 leave-one-out median is 0.79 times the observed (E-104).
 not_modeled_reason: >-
   Off by default (E-079). A what-if scenario: the variants' terms are applied to the run's state, with coverage mapped
   to density classes, and the split rate is transferred from Houston without a market-strength adjustment.
@@ -152,5 +153,5 @@ cross_check:
     baseline. No out-of-sample check is possible yet: SB 15 took effect 2025-09-01, it covers tracts not yet platted,
     the latest permit year is 2025, and building permits do not record lot size.
   retrocast: houston_lot_size_2013
-records: [D-098, D-114, D-129, D-131, D-135, D-139, D-140, E-071, E-079, E-093, E-095, E-099, E-102, E-103]
+records: [D-098, D-114, D-129, D-131, D-135, D-139, D-140, D-141, E-071, E-079, E-093, E-095, E-099, E-102, E-103, E-104]
 last_reviewed: "2026-10-17"

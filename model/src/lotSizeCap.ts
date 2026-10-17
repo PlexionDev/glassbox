@@ -110,7 +110,7 @@ export function pooledSplitsPer1000(mu: number, sigma: number, z: number): numbe
 }
 
 /**
- * E-102/E-103 similarity-weighted pooling of split rates (pipeline/e103_evidence.py, validation/split_rate_evidence.json).
+ * E-102 to E-104 similarity-weighted pooling of split rates (pipeline/e104_evidence.py, validation/split_rate_evidence.json).
  * E-103 (D-140): each evidence place enters with its own partially pooled rate r_i = (alpha + y_i) / (beta + E_i) and a
  * similarity weight only (no exposure weight), on the log scale (place-level random effects): mu = sum k ln(1000 r) /
  * sum k, sigma^2 = sum k (ln(1000 r) - mu)^2 / sum k, with a heavy-tailed kernel k = 1 / (1 + d^2 / h^2) and

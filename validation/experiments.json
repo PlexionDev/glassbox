@@ -3367,7 +3367,25 @@
     "T5": "98 (53-165)",
     "sb9_gate": "PASS: p10 12.0, p50 73.1 (0.73x)",
     "dominance": "largest 37.4% (Allegheny)"
-   }
+   },
+   "decision": "keep",
+   "after": {
+    "PA_NH_prior": "PA median rate: median county 0.345 -> 0.327, weighted 0.246 -> 0.234 per 1,000 eligible lot-years; NH 0.361 -> 0.353 (weighted 0.304 -> 0.305)",
+    "effective_places": "PA median 13.66 -> 13.22 (minimum 5.32 -> 4.67): slightly less even; NH 13.83 -> 13.65 (minimum 7.83 -> 8.24)",
+    "dominance": "PASS: largest 39.7% (Allegheny, Houston beyond the Loop; was 37.4%)",
+    "sb9_gate": "primary PASS (observed 100 >= p10 11.9; p50 78.6 = 0.79x); secondary two-sided PASS (p90 525)",
+    "T5_in_sample_tuning": "98 (53-165), unchanged (run caf4bae10c95)",
+    "lever2_PA_ks_sb418_5y": "1,480 (444-8,420), 1.08% (was 1,512)",
+    "lever2_PA_me_ld1829_5y": "1,129 (331-5,772) (was 1,155)",
+    "lever2_NH_ks_sb418_5y": "211 (63-1,201) (was 209)",
+    "lever2_NH_me_ld1829_5y": "166 (47-859) (was 165)",
+    "pa_counties": "lot-split channel, gross net of substitution: Montgomery 50 -> 59, Bucks 50 -> 56 up; Allegheny 85 -> 75, Delaware 44 -> 39, Westmoreland and York 59 -> 54 down; others within a few homes",
+    "plausibility_checks": "true; PA inside 0.1%-10%; NH tx_sb15 0",
+    "files": "validation/experiments/e104/evidence.json, shares.json, sb9_gate.json, result.json",
+    "review_disclosures": "Review disclosure (E-104): FHFA tracts are 2010 tracts and the model's tract table is on 2020 tracts; matching by ID alone keeps only unchanged tracts (378 of 1,115 in Harris, 36% of homes; inner Loop 54 of 159, 36%). The inner-Loop land value is $177,200 as built; mapping 2020 tracts to their 2010 parents would give about $336,100 (+0.64 log, about 0.6 SD); beyond the Loop is unaffected. Effect on results is small (PA county median 0.327 -> about 0.324, largest share about 40.6%; all gates would still pass). A Census 2010-2020 tract relationship file would fix it in a pre-registered follow-up. The 781 counties without an FHFA value include 78 Puerto Rico municipios and Connecticut's 9 planning regions (FHFA covers Connecticut under its 8 old counties, which do not join); PA and NH are unaffected."
+   },
+   "note": "ADOPTED under the registered rule. Land price adds little: PA and NH counties still borrow from 13-14 effective places at the median (far from all 15 evidence places, the Cauchy weights stay nearly even), so priors and lever 2 move by 1-5%. Its largest effect is in the denser Philadelphia suburbs (Montgomery, Bucks up) and Allegheny (down). W9 stays partly fixed. Review disclosure (E-104): FHFA tracts are 2010 tracts and the model's tract table is on 2020 tracts; matching by ID alone keeps only unchanged tracts (378 of 1,115 in Harris, 36% of homes; inner Loop 54 of 159, 36%). The inner-Loop land value is $177,200 as built; mapping 2020 tracts to their 2010 parents would give about $336,100 (+0.64 log, about 0.6 SD); beyond the Loop is unaffected. Effect on results is small (PA county median 0.327 -> about 0.324, largest share about 40.6%; all gates would still pass). A Census 2010-2020 tract relationship file would fix it in a pre-registered follow-up. The 781 counties without an FHFA value include 78 Puerto Rico municipios and Connecticut's 9 planning regions (FHFA covers Connecticut under its 8 old counties, which do not join); PA and NH are unaffected.",
+   "closed": "2026-10-17"
   }
  ]
 }

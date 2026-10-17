@@ -184,3 +184,18 @@ def test_fhfa_land_county_and_tract_tables():
     assert (c.drop_nulls("land_value_quarter_acre_std")["land_value_quarter_acre_std"] > 0).all()
     t = fhfa_land.clean(SAMPLE / "fhfa_land_tract", SOURCES["fhfa_land_tract"])
     assert t.height == 40 and t["geoid"].str.starts_with("48201").all() and t["geoid"].str.len_chars().unique().to_list() == [11]
+
+
+def test_fhfa_land_pads_fips_and_reads_missing_values(tmp_path):
+    import openpyxl
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.title = "Cross-Section Counties "
+    ws.append([None, None, None, "All Single-Family Parcels"])
+    ws.append(["State", "County", "FIPS", "Land Value", "Per Acre", "Share", "Lot", "Sqft", "Std", "As-is"])
+    ws.append(["Alabama", "Autauga County", 1001, 23400, ".", 0.163, 24560, 1770, 150300, 150300])
+    wb.save(tmp_path / fhfa_land.FILENAME)
+    df = fhfa_land.clean(tmp_path, {"table": "fhfa_land_county"})
+    row = df.row(0, named=True)
+    assert row["geoid"] == "01001" and row["state_fips"] == "01"
+    assert row["land_value_per_acre"] is None and row["land_value_quarter_acre_std"] == 23400

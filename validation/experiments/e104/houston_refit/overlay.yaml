@@ -245,7 +245,7 @@ parameters:
     units: log of splits per 1,000 eligible lot-years
     source: E-104 similarity-weighted log-scale pooling (land price added) (validation/split_rate_evidence.json); the place's local evidence is T5's like-for-like count (tuning input, disclosed); E-099's shrinkage weight was 1.000
     citation: validation/split_rate_evidence.json
-    rationale: The place's E-103 prior (itself excluded) moment-matched to a Gamma(a0, b0), updated to Gamma(a0 + y, b0 + E) with its count and matched back to a lognormal.
+    rationale: The place's E-104 prior (itself excluded) moment-matched to a Gamma(a0, b0), updated to Gamma(a0 + y, b0 + E) with its count and matched back to a lognormal.
     evidence: derived
     last_reviewed: 2026-10-17
   - id: ls_split_rate_sigma_place

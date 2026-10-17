@@ -10,8 +10,9 @@ What:   E-103's prior (per-place shrunk rates, log scale, similarity weights onl
                     feature's SD across the 15 places.
 Mapping (finest FHFA geography available):
         Houston inner Loop / beyond the Loop: tracts (FHFA tract tab, 2010 tracts) of Harris County inside / outside the
-          Loop 610 polygon, the land value of the tract holding the area's median home (2010 homes; as the density
-          feature); Houston beyond the Loop includes Harris suburbs (as E-102).
+          Loop 610 polygon, the land value of the tract holding the area's median home (homes from the model's tract
+          table, ACS 2020-2024 on 2020 tracts; FHFA tracts are 2010's and are matched by ID, so only unchanged tracts
+          count: 36% of Harris homes - disclosed, E-104 review); Houston beyond the Loop includes Harris suburbs (as E-102).
         California cities: their county's value (no tract-to-place table; as the density feature).
         Counties (every county of the national tables, for the lever): the FHFA county value; a county FHFA does not
           cover takes the mean log land value of its 5 most similar FHFA counties on standardized log home value and log
@@ -46,7 +47,7 @@ US_MEDIAN_LIVE = 332700  # lsc_us_median_value (ACS 2020-2024), as the lever
 
 
 def median_home_land(tracts: list[dict], land: dict[str, float]) -> float:
-    """Land value of the tract holding the median home (2010 homes), among tracts with an FHFA value."""
+    """Land value of the tract holding the median home (model tract table homes), among tracts whose ID has an FHFA value."""
     ts = sorted(((t["housing_units"], land[t["tract"]]) for t in tracts if (t["housing_units"] or 0) > 0 and t["tract"] in land), key=lambda x: x[1])
     total, cum = sum(h for h, _ in ts), 0.0
     for h, v in ts:
