@@ -1,0 +1,27 @@
+{
+ "case_id": "nh_adu_2017",
+ "decision": "D-083 amendment (2026-10-16)",
+ "prereg_file": "validation/retrocasts/nh_adu_2017/prereg.json",
+ "prereg_sha256": "225210953f790e2794b3532297ce0c13fb1d15b649037afe94875db15e7ca86c",
+ "prereg_commit": "5338df082c83df472194ff458c0311d92f216315",
+ "tag": {
+  "name": "prereg/nh_adu_2017",
+  "signature": "unsigned",
+  "signature_verifies": null,
+  "commit": "5338df082c83df472194ff458c0311d92f216315",
+  "tag_object": "186f720b8a79a351fc1575edc980db16fd1db516",
+  "pushed_to": "origin"
+ },
+ "ots": {
+  "proof": "validation/retrocasts/nh_adu_2017/prereg.json.ots",
+  "client": "opentimestamps-client==0.7.2",
+  "status_at_creation": "pending",
+  "sent": "only the SHA-256 digest of prereg.json, to the public OpenTimestamps calendar servers",
+  "upgrade_and_verify": "uv run python -m pipeline.retrocast timestamp-verify nh_adu_2017",
+  "upgrade": "uvx --from opentimestamps-client==0.7.2 ots upgrade validation/retrocasts/nh_adu_2017/prereg.json.ots",
+  "verify": "uvx --from opentimestamps-client==0.7.2 ots verify validation/retrocasts/nh_adu_2017/prereg.json.ots",
+  "info": "uvx --from opentimestamps-client==0.7.2 ots info validation/retrocasts/nh_adu_2017/prereg.json.ots"
+ },
+ "created_at": "2026-10-17T14:37:33+00:00",
+ "next": "commit and push validation/retrocasts/nh_adu_2017/prereg.json.ots and this record; after a few hours run `uv run python -m pipeline.retrocast timestamp-verify nh_adu_2017` and commit the upgraded proof"
+}

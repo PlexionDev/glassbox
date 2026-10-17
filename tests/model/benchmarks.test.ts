@@ -330,3 +330,19 @@ test("Missing middle gross units (Minneapolis case, D-072): increment × u ÷ ((
   assert.ok(r.grossCountyTotalDraws[0]![0]! >= net);
   assert.ok(Math.abs(r.grossNetOfSubstitutionCountyTotalDraws[0]![0]! - (net * u) / (u - 1)) < 1e-9);
 });
+
+test("ADU county weights (D-101): weighted gross = Σ weight × county gross draw by draw; absent unless asked; results unchanged", () => {
+  const cs = [county(), county({ geoid: "2", sfDetached: 50000 })];
+  const plain = adu(cs);
+  assert.equal(plain.grossWeightedYearDraws, undefined);
+  const run = (w: [string, number][]) => runAduBenchmark({ counties: cs, reference: ref, treasury10y: 0.043, years, draws: D, params, minSqft: 600, calibration, countyWeights: new Map(w) });
+  const one = run([["1", 1]]), both = run([["1", 1], ["2", 1]]), part = run([["2", 0.25]]);
+  assert.deepEqual(both.stateTotalDraws, plain.stateTotalDraws); // weights change no other output
+  const a = run([["2", 1]]);
+  for (let h = 0; h < years.length; h++) for (let d = 0; d < D; d += 89) {
+    assert.ok(Math.abs(both.grossWeightedYearDraws![h]![d]! - plain.grossStateYearDraws[h]![d]!) < 1e-9); // all weights 1 = the state
+    assert.ok(Math.abs(one.grossWeightedYearDraws![h]![d]! + a.grossWeightedYearDraws![h]![d]! - plain.grossStateYearDraws[h]![d]!) < 1e-9);
+    assert.ok(Math.abs(part.grossWeightedYearDraws![h]![d]! - 0.25 * a.grossWeightedYearDraws![h]![d]!) < 1e-9);
+  }
+  assert.throws(() => run([["9", 0.5]]), /not in the run/);
+});

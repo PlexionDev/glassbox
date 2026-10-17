@@ -125,6 +125,61 @@
    "pushed": "2026-10-16T19:50:21Z",
    "decisions": "D-072, D-078",
    "effect_estimation": "Inconclusive — no attribution (D-084 gate; D-080 amended): the miss cannot be split between the city baseline and the reform increment, and no model-vs-effect comparison is drawn. The synthetic control (99 Northeast cities; Maine and Vermont left out) fits Minneapolis's pre-period poorly (pre-RMSPE 0.24, limit 0.10); the difference-in-differences fails its pre-trend check (up to 3.1 log points against a limit of 0.34); neither stands out from its placebos (p 0.51 and 0.32), and a count-scale check shows the same pre-trend. Actual minus counterfactual over 2020–24 runs from 134 to 201 depending on estimator and base years; these are unattributed point values. The estimators share donors and series, so they are not independent checks. Separately, from the forecast alone: the components' medians sum to 291 while the with-reform median is 378, so part of the scored gap is the forecast distribution's skew."
+  },
+  {
+   "case": "nh_adu_2017",
+   "reform": "New Hampshire 2016 SB 146 (RSA 674:71–73, effective 2017-06-01): one ADU per single-family home in every single-family district, by right or by conditional use / special exception",
+   "label": "tuning (in-sample, directional only; high exposure)",
+   "proper_scores": {
+    "interval_score_80": 35.0,
+    "pinball": {
+     "p10": 2.7,
+     "p50": 8.5,
+     "p90": 0.8,
+     "mean": 4.0
+    },
+    "pit": 0.839,
+    "width_ratio_p90_p10": 9.75,
+    "log_error": 0.7577,
+    "pit_method": "three saved quantiles, piecewise linear in log(x + 1) on the normal-quantile scale, extended beyond p10/p90 (split log-normal)",
+    "source": "score.json (pipeline/retrocast.py proper_scores, D-083); informational for a tuning case"
+   },
+   "no_reform_comparator": {
+    "what": "the same towns' permits_issued in 2016 (before the law) × 2 years = 28, scored as a zero-width 80% range (pre-registered)",
+    "interval_score_80": 30.0,
+    "pinball": {
+     "p10": 0.3,
+     "p50": 1.5,
+     "p90": 2.7,
+     "mean": 1.5
+    },
+    "reading": "the pre-law flow scores better than the model's range (30 vs 35): over 2018–2019 these two towns permitted about what they did before the law"
+   },
+   "label_note": "New Hampshire town ADU permits 2020–2022 (14 town-years, including both scored towns) set the production transfer factor and its range (E-017–E-022) and entered E-060/E-065; the scored years 2018–2019 entered no fit. The as-of run replaced the transfer factor with a judgment set by someone who knew those ratios.",
+   "scored_years": [
+    2018,
+    2019
+   ],
+   "strength": "directional only: two towns, two years, 31 permits",
+   "quantity": "ADU permits issued, Londonderry + Pelham (town annual reports); forecast = county gross × the towns' share of county single-family detached homes (ACS 2011–2015)",
+   "forecast_80pct": {
+    "p10": 4,
+    "p50": 14,
+    "p90": 39
+   },
+   "actual": 31,
+   "actual_by_year": {
+    "2018": 15,
+    "2019": 16
+   },
+   "inside_80pct": true,
+   "log_error": 0.7577,
+   "summary": "Inside the 80% range, near its top (PIT 0.84); the median underpredicted by about 2.1× (14 vs 31).",
+   "reading": "The model forecasts ADUs added by the reform from a ramp starting at zero; these towns already permitted about 14 a year before the law (2016) and about 15.5 a year in 2018–2019, so the miss sits mostly in the pre-existing flow, the known gap (3) stated before scoring. Statewide the same run gives 151 / 471 / 1,145 gross ADUs for 2018–2019 (reported, not scored; no statewide count exists).",
+   "prereg_commit": "5338df082c83df472194ff458c0311d92f216315",
+   "pushed": "2026-10-17T14:37:27Z",
+   "decisions": "D-101, D-052",
+   "effect_estimation": "Not run (D-084 gate not reachable): the law is statewide, so there are no untreated New Hampshire towns; no comparison series of town ADU permits for 2014–2019 exists in the data; BPS permits do not separate ADUs. Descriptively (no attribution): the two towns' permits were 14 in 2016 and 15 and 16 in 2018 and 2019."
   }
  ],
  "fresh_cases_pending": [
