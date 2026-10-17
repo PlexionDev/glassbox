@@ -80,6 +80,12 @@ import {
   addDraws,
   type PlacementBaseline,
   type ManufacturedVariant,
+  runOfficeConversion,
+  OFFICE_CONVERSION_VARIANTS,
+  PA_OFFICE_MARKETS,
+  pooledRange,
+  finiteRange,
+  type OfficeConversionVariant,
   stationAreas,
   tornado,
   varianceShares,
@@ -205,6 +211,13 @@ const { values } = parseArgs({ options: {
   // never in permit counts. This flag drops the line; it exists for the test that permit fields are byte-identical with
   // and without it (tests/python/test_mh_placements.py).
   "without-placements-line": { type: "boolean", default: false },
+  // Office-to-residential conversion with public gap funding (P1 lever 7, E-091, D-127; off unless given): market (no
+  // public money), cap_pdcp (gap grant capped at the Pittsburgh programme's average award), budget_pdcp (a five-year
+  // budget the size of its committed awards) or full_gap (every gap closed: upper bound). Pennsylvania only (downtown
+  // Pittsburgh and Center City Philadelphia); other states get a "not estimated" block. Its parameters are in
+  // assumptions/levers/office_conversion.yaml, read only with this flag. Adds an office_conversion_scenario block and a
+  // separate net-homes line, "homes from office conversion (not new-construction permits)"; no other output changes.
+  "office-conversion": { type: "string" },
 } });
 const stateFips = values.state!.padStart(2, "0");
 const REFERENCE_FIPS = "06"; // California: sibling evidence for the ADU scenario
@@ -220,6 +233,8 @@ const SINGLE_STAIR_STATE_FIPS: Record<string, string> = { MT: "30", NH: "33", CO
 const MHL_PARAMS = "assumptions/levers/manufactured_housing.yaml"; // P1 lever 5 (E-087): read only with --manufactured
 const MH_SHIPMENTS = "validation/manufactured_shipments.json"; // Census MHS shipments to states (pipeline/mh_shipments.py)
 const MH_PLACEMENTS = "validation/manufactured_placements.json"; // Census MHS placements line (pipeline/mh_placements.py; E-088)
+const OC_PARAMS = "assumptions/levers/office_conversion.yaml"; // P1 lever 7 (E-091): read only with --office-conversion
+const OC_STOCK = "validation/office_stock.json"; // count queries behind the Pittsburgh stock judgment (pipeline/office_stock.py)
 const TOD_ANCHOR_GEOID = "24031"; // Montgomery County, MD: strong-market anchor for the TOD market factor (D-053)
 const SENSITIVITY_DRAWS = values["sensitivity-draws"] ? Number(values["sensitivity-draws"]) : 1000; // tornado re-runs use fewer draws; same seed
 const OUT_DIR = values["out-dir"]!;
@@ -297,6 +312,8 @@ if (values.manufactured !== undefined && (values.place || values["as-of"])) thro
 // In its own state a variant would add a law the baseline history already reflects (Utah's code since 2024-05-01; Idaho's
 // siting rule predates H 800): refused rather than double-counted.
 if ((values.manufactured === "ut_sb168" && stateFips === "49") || (values.manufactured === "id_h800" && stateFips === "16")) throw new Error(`--manufactured ${values.manufactured}: already in force in this state's baseline history; not run in its own state`);
+if (values["office-conversion"] !== undefined && !Object.keys(OFFICE_CONVERSION_VARIANTS).includes(values["office-conversion"])) throw new Error(`--office-conversion ${values["office-conversion"]}: ${Object.keys(OFFICE_CONVERSION_VARIANTS).join(", ")}`);
+if (values["office-conversion"] !== undefined && (values.place || values["as-of"])) throw new Error("--office-conversion: state runs only (not with --place or --as-of)");
 if (values["lot-size"] !== undefined && !/^\d{5}$/.test(values["lot-size"])) throw new Error(`--lot-size ${values["lot-size"]}: the 5-digit FIPS of the reference county`);
 if (values["place-structure"] === "1" && values["place-components"] !== "lot_size") throw new Error("--place-structure 1: only --place-components lot_size (with --lot-size)");
 if (values["place-components"] === "lot_size" && (values["place-structure"] !== "1" || !values["lot-size"])) throw new Error("--place-components lot_size: with --place-structure 1 and --lot-size");
@@ -495,12 +512,20 @@ async function main(): Promise<void> {
     if (errors.length) throw new Error(errors.join("\n"));
     return f;
   })() : undefined;
-  const known = (id: string) => [...files, ...(cbrFile ? [cbrFile] : []), ...(lscFile ? [lscFile] : []), ...(aclFile ? [aclFile] : []), ...(sstFile ? [sstFile] : []), ...(mhlFile ? [mhlFile] : [])].some((f) => f.parameters.some((q) => q.id === id));
+  const known = (id: string) => [...files, ...(cbrFile ? [cbrFile] : []), ...(lscFile ? [lscFile] : []), ...(aclFile ? [aclFile] : []), ...(sstFile ? [sstFile] : []), ...(mhlFile ? [mhlFile] : []), ...(ocFile ? [ocFile] : [])].some((f) => f.parameters.some((q) => q.id === id));
   // P1 lever 5 (E-087): the same pattern.
   const MHL = values.manufactured as ManufacturedVariant | undefined;
   const mhlFile = MHL ? (() => {
     const f = parseYaml(readFileSync(MHL_PARAMS, "utf8")) as AssumptionFile;
     const errors = validateAssumptions(f, MHL_PARAMS);
+    if (errors.length) throw new Error(errors.join("\n"));
+    return f;
+  })() : undefined;
+  // P1 lever 7 (E-091): the same pattern.
+  const OCV = values["office-conversion"] as OfficeConversionVariant | undefined;
+  const ocFile = OCV ? (() => {
+    const f = parseYaml(readFileSync(OC_PARAMS, "utf8")) as AssumptionFile;
+    const errors = validateAssumptions(f, OC_PARAMS);
     if (errors.length) throw new Error(errors.join("\n"));
     return f;
   })() : undefined;
@@ -1664,6 +1689,48 @@ async function main(): Promise<void> {
     return { state, county: splitByShare(state, mobileShare), row, pl, b };
   })() : undefined;
   if (placed) mark("manufactured homes placed");
+  // Office-to-residential conversion (E-091, D-127): off unless --office-conversion names a variant. Pennsylvania only;
+  // other states get a "not estimated" block. Its own parameter draws (per-parameter streams), so no other draw changes.
+  const officeConv = OCV ? (() => {
+    if (stateFips !== "42") return { estimated: false as const, variant: OCV };
+    const op: Draws = applyPins(new Map([...params, ...drawParameters([ocFile!], ocFile!.parameters.map((q) => q.id), draws, seed)]));
+    const markets = PA_OFFICE_MARKETS.map((m) => {
+      const c = contexts.find((x) => x.geoid === m.geoid);
+      if (!c) throw new Error(`--office-conversion: county ${m.geoid} (${m.countyName}) missing from the run`);
+      return { ...m, absorption: c.absorptionDraws };
+    });
+    const run = (v: OfficeConversionVariant, p: Draws = op) => runOfficeConversion({ markets, variant: v, treasury10y: treasuryForProjects, years, draws, params: p });
+    const r = run(OCV);
+    const all = Object.fromEntries((Object.keys(OFFICE_CONVERSION_VARIANTS) as OfficeConversionVariant[]).map((v) => [v, v === OCV ? r : run(v)])) as Record<OfficeConversionVariant, ReturnType<typeof run>>;
+    const every = (f: (d: number) => boolean) => Array.from({ length: draws }, (_, d) => d).every(f);
+    const total = (x: ReturnType<typeof run>, k: "market" | "added") => x[k].stateTotalDraws;
+    const zero = (ids: string[]) => { const q: Draws = new Map(op); for (const id of ids) q.set(id, new Float64Array(draws)); return q; };
+    const plus = (ids: string[], dx: number) => { const q: Draws = new Map(op); for (const id of ids) q.set(id, Float64Array.from(get(op, id), (x) => x + dx)); return q; };
+    const noStock = run("full_gap", zero(PA_OFFICE_MARKETS.map((m) => m.stockParam)));
+    const costIds = ["oc_cost_body_min", "oc_cost_body_mode", "oc_cost_body_max", "oc_cost_deep_min", "oc_cost_deep_mode", "oc_cost_deep_max"];
+    const dearer = { market: run("market", plus(costIds, 50)), full: run("full_gap", plus(costIds, 50)) };
+    const budget = get(op, "oc_budget_usd");
+    const checks = {
+      non_negative: (Object.values(all)).every((x) => [x.market, x.added].every((s0) => s0.countyYearDraws!.every((cy) => cy.every((yd) => yd.every((u) => u >= 0)))) && x.spendDraws.every((u) => u >= 0)),
+      no_stock_no_homes: every((d) => noStock.market.stateTotalDraws[d]! === 0 && noStock.added.stateTotalDraws[d]! === 0),
+      same_market_homes_every_variant: every((d) => (Object.values(all)).every((x) => Math.abs(total(x, "market")[d]! - total(all.market, "market")[d]!) < 1e-9)),
+      market_variant_adds_none: every((d) => total(all.market, "added")[d]! === 0 && all.market.spendDraws[d]! === 0),
+      cap_not_above_full_gap: every((d) => total(all.cap_pdcp, "added")[d]! <= total(all.full_gap, "added")[d]! + 1e-9),
+      budget_not_above_full_gap: every((d) => total(all.budget_pdcp, "added")[d]! <= total(all.full_gap, "added")[d]! + 1e-9),
+      budget_spend_within_budget: every((d) => all.budget_pdcp.spendDraws[d]! <= budget[d]! * (1 + 1e-9) + 1e-6),
+      cap_subsidy_per_home_within_cap: every((d) => !Number.isFinite(all.cap_pdcp.subsidyPerAddedHomeDraws[d]!) || all.cap_pdcp.subsidyPerAddedHomeDraws[d]! <= get(op, "oc_grant_cap_usd")[d]! + 1e-6),
+      higher_cost_not_more_market_homes: every((d) => dearer.market.market.stateTotalDraws[d]! <= total(all.market, "market")[d]! + 1e-9),
+      higher_cost_not_lower_full_gap_subsidy_per_home: every((d) => !Number.isFinite(dearer.full.subsidyPerAddedHomeDraws[d]!) || !Number.isFinite(all.full_gap.subsidyPerAddedHomeDraws[d]!) || dearer.full.subsidyPerAddedHomeDraws[d]! >= all.full_gap.subsidyPerAddedHomeDraws[d]! - 1e-6),
+    };
+    // Building-level cost per gross sq ft pooled over draws (the documented shape), and per home for the cross-check.
+    const grids = r.markets[0]!;
+    const costPsf = pooledRange(grids.costPerHome.map((a, d) => Float64Array.from(a, (x) => x * get(op, "oc_efficiency")[d]! / get(op, "oc_unit_net_sqft")[d]!)), grids.weights);
+    const stock = JSON.parse(readFileSync(OC_STOCK, "utf8")) as Record<string, unknown>;
+    return { estimated: true as const, variant: OCV, r, all, checks, costPsf, op, stock };
+  })() : undefined;
+  const oc = officeConv?.estimated ? officeConv : undefined;
+  const ocHomes = oc ? addDraws(oc.r.market.stateTotalDraws, oc.r.added.stateTotalDraws) : undefined;
+  if (OCV) mark("office conversion");
   // Demographics (D-062): households formed, homes released by older owners, county balance 2027–2031.
   // Not run as of a past date (D-072): the projection inputs (Vintage 2025 estimates, ACS 2020–24) postdate any cutoff,
   // and retrocasts score permits, not households.
@@ -1782,6 +1849,7 @@ async function main(): Promise<void> {
   if (ACL) runId.update(readFileSync(ACL_PARAMS)); // E-080: likewise
   if (SST) runId.update(readFileSync(SST_PARAMS)); // E-086: likewise
   if (MHL) { runId.update(readFileSync(MHL_PARAMS)); runId.update(readFileSync(MH_SHIPMENTS)); } // E-087: likewise, with its shipments file
+  if (OCV) { runId.update(readFileSync(OC_PARAMS)); runId.update(readFileSync(OC_STOCK)); } // E-091: likewise, with its count-query file
   const codeHash = createHash("sha256");
   for (const f of readdirSync("model/src").filter((n) => n.endsWith(".ts")).sort()) {
     const src = readFileSync(`model/src/${f}`);
@@ -1797,7 +1865,7 @@ async function main(): Promise<void> {
   const drawFlags = (values.draws ? ` --draws ${draws}` : "") + (values["sensitivity-draws"] ? ` --sensitivity-draws ${SENSITIVITY_DRAWS}` : "") + pins.map(([id, x]) => ` --set ${id}=${x}`).join("") + (values["demand-shock"] ? ` --demand-shock ${values["demand-shock"]}` : "") + (values["credit-shock"] ? ` --credit-shock ${values["credit-shock"]}` : "")
     + (asOf ? ` --as-of ${asOf.as_of_date} --data-dir ${relative(process.cwd(), resolve(DATA))} --refit ${relative(process.cwd(), resolve(REFIT!))}` : REFIT ? ` --refit ${relative(process.cwd(), resolve(REFIT))}` : "") + (values.place ? ` --place ${values.place} --place-county ${values["place-county"]}` : "") + (PLACE_OTHER_COUNTIES.length ? ` --place-other-counties ${PLACE_OTHER_COUNTIES.join(",")} --place-primary-share ${values["place-primary-share"]}` : "")
     + (values["place-structure"] ? ` --place-structure ${values["place-structure"]}` : "") + (values["place-components"] !== "missing_middle,parking" ? ` --place-components ${values["place-components"]}` : "") + (values["score-years"] ? ` --score-years ${values["score-years"]}` : "") + (values["score-weights"] ? ` --score-weights ${values["score-weights"]}` : "") + (values.overlay !== "overlay.yaml" ? ` --overlay ${values.overlay}` : "")
-    + (values["lot-size"] ? ` --lot-size ${values["lot-size"]}` : "") + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "") + (CBR ? ` --commercial-by-right ${CBR}` : "") + (LSC ? ` --lot-size-cap ${LSC}` : "") + (ACL ? ` --approval-clock ${ACL}` : "") + (SST ? ` --single-stair ${SST}` : "") + (MHL ? ` --manufactured ${MHL}` : "") + (values["without-placements-line"] ? " --without-placements-line" : "");
+    + (values["lot-size"] ? ` --lot-size ${values["lot-size"]}` : "") + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "") + (CBR ? ` --commercial-by-right ${CBR}` : "") + (LSC ? ` --lot-size-cap ${LSC}` : "") + (ACL ? ` --approval-clock ${ACL}` : "") + (SST ? ` --single-stair ${SST}` : "") + (MHL ? ` --manufactured ${MHL}` : "") + (values["without-placements-line"] ? " --without-placements-line" : "") + (OCV ? ` --office-conversion ${OCV}` : "");
   runId.update(drawFlags);
   const command = asOf
     ? `make setup && uv run python -m pipeline.retrocast build ${asOf.case_id} && node cli/run.ts --state ${stateFips}${drawFlags}`
@@ -1931,6 +1999,58 @@ async function main(): Promise<void> {
         : `a what-if run: the ${SINGLE_STAIR_VARIANTS[stair.variant].register[0]!.slice(0, 2)} statute's terms are applied to this state; this state's own single-stair law, if any, is not applied`,
       method: "E-086 (off by default; levers/single_stair.yaml): flow = baseline × share in 2+ unit buildings × ss_small_building_share (10-29 homes, Census SOC) × coverage (statewide 1; local option ss_local_option_adoption_share; CO ss_co_scope_share_<density class> × ss_noncombustible_share). Channel A (M2): cost cut = ss_cost_saving_share (Pew 2025: 6-13% of construction) × (1 − land_share_of_cost); share_penciling_now shifted by 1 ÷ (1 − cut) (σ), uplift × ss_midrise_share × the story limit's reach (ss_share_4_stories, ss_share_5_stories). Channel B (M1): ss_small_lot_gain × (stories − 3) ÷ 3. Both ramped over ss_ramp_years, × demand absorption.",
       limits: "Not modeled: zoning height and density limits on small lots (in ss_midrise_share and ss_small_lot_gain, judgment); the rent premium for family-sized, dual-aspect units; elevator rules (disclosed lever); NH's review-board conditions; CO's 4,000 sq ft floor cap, reporting and 2037 sunset; TN/TX/ID travel-distance, floor-area and stair-width conditions (taken as met by small-lot designs); which towns adopt a local option (one judgment share); the federal ROAD Act's HUD guidelines (non-binding); county differences in building-size mix (one national/regional range)." } } : {}),
+    ...(officeConv ? { office_conversion_scenario: !oc
+      ? { variant: officeConv.variant, estimated: false, not_estimated: "office-to-residential conversion is estimated for Pennsylvania only (downtown Pittsburgh and Center City Philadelphia); this state has no sourced office value, rent or convertible stock in the lever's parameter file, so it is not estimated (E-091)", parameters_file: OC_PARAMS }
+      : (() => {
+        const r = oc.r, rr = (x: Float64Array) => roundRange(range(x));
+        const sub = finiteRange(r.subsidyPerAddedHomeDraws);
+        return {
+          variant: oc.variant, estimated: true, label: r.terms.label, register_ids: r.terms.register, parameters_file: OC_PARAMS,
+          measure: "homes from office conversion: homes in conversions started over the run's years; NOT new-construction permits (Census building-permit counts cover new buildings), so never added to permit totals",
+          headline_basis: "homes the programme adds (buildings whose gap it closes); conversions that pencil without public money are reported apart, not as the programme's effect",
+          homes_added_by_programme: { ...scenarioJson(r.added) },
+          homes_without_public_money: { ...scenarioJson(r.market), note: "conversions that pencil on their own at the required return; the same in every variant" },
+          homes_from_office_conversion_total: rr(addDraws(r.market.stateTotalDraws, r.added.stateTotalDraws)),
+          public_subsidy_per_added_home: sub ? { p10: Math.round(sub.p10), p50: Math.round(sub.p50), p90: Math.round(sub.p90), draws_with_added_homes: sub.draws, of_draws: draws } : null,
+          programme_cost_five_year_usd: rr(r.spendDraws),
+          programme_scenario: r.terms.programme === "budget" ? `budget ${Math.round(get(oc.op, "oc_budget_usd")[0]!).toLocaleString("en-US")} USD over the five years, statewide` : r.terms.programme === "cap" ? "grant per home up to oc_grant_cap_usd, every building whose gap is within the cap" : r.terms.programme === "full" ? "every convertible building's gap closed" : "none",
+          by_market: r.markets.map((m) => {
+            const nonPencil = pooledRange(m.gapPerHome.map((a) => Float64Array.from(a, (x) => (x > 0 ? x : 0))), m.gapPerHome.map((a, d) => Float64Array.from(a, (x, j) => (x > 0 ? m.weights[d]![j]! : 0))));
+            const ms = finiteRange(Float64Array.from(m.spend, (x, d) => (m.addedHomes[d]! > 0 ? x / m.addedHomes[d]! : NaN)));
+            return {
+              key: m.key, label: m.label, geoid: m.geoid,
+              homes_without_public_money: rr(m.marketHomes), homes_added_by_programme: rr(m.addedHomes), programme_cost_usd: rr(m.spend),
+              public_subsidy_per_added_home: ms ? { p10: Math.round(ms.p10), p50: Math.round(ms.p50), p90: Math.round(ms.p90), draws_with_added_homes: ms.draws } : null,
+              homes_the_stock_could_make: rr(m.stockHomes),
+              share_of_stock_penciling_without_public_money: roundTo3(range(m.marketShare)), share_of_stock_added_by_programme: roundTo3(range(m.addedShare)),
+              finished_value_per_gross_sqft: rr(m.valuePerGsf),
+              gap_per_home_all_buildings: roundRange(pooledRange(m.gapPerHome, m.weights)),
+              gap_per_home_buildings_that_do_not_pencil: roundRange(nonPencil),
+              conversion_cost_per_home: roundRange(pooledRange(m.costPerHome, m.weights)),
+            };
+          }),
+          conversion_cost_distribution: {
+            shape: "mixture across buildings: triangular body 150 / mode 185-215 (per draw) / 300 USD per gross sq ft with weight 1 − w, deep-floor tail triangular 250 / 300 / 400 with weight w = oc_deep_floor_share (0.10-0.35); evaluated on a fixed quantile grid (COST_GRID points per component), pooled over draws below",
+            per_gross_sqft_pooled: roundRange(oc.costPsf),
+          },
+          other_variants: (Object.keys(OFFICE_CONVERSION_VARIANTS) as OfficeConversionVariant[]).filter((v) => v !== oc.variant).map((v) => {
+            const x = oc.all[v], s0 = finiteRange(x.subsidyPerAddedHomeDraws);
+            return { variant: v, homes_added_by_programme: roundRange(x.added.state.total), programme_cost_five_year_usd: rr(x.spendDraws), public_subsidy_per_added_home_p50: s0 ? Math.round(s0.p50) : null };
+          }),
+          cross_check: {
+            pittsburgh_programme: "URA Pittsburgh Downtown Conversion Program (statute register PGH-URA-PDCP-2023, verified): 16.475 million USD for 325 homes in five projects (2024: 45,139 a home; 2025: 53,456 a home). One subsidy layer among several (tax credits, abatements); compare with the modeled Pittsburgh subsidy per added home under full_gap, which is the whole gap.",
+            pittsburgh_full_gap_subsidy_per_added_home: (() => { const m = oc.all.full_gap.markets.find((x) => x.key === "pittsburgh")!; const f = finiteRange(Float64Array.from(m.spend, (x, d) => (m.addedHomes[d]! > 0 ? x / m.addedHomes[d]! : NaN))); return f ? roundRange(f) : null; })(),
+            per_unit_cost: "conversion cost per home (excluding acquisition and financing) vs the Urban Land Institute's 2023 median of 21 case studies, 255,000 USD (half between 210,000 and 300,000), as quoted by the Hamilton Project; Paul's JCHS lead (201,000-243,000 USD a unit; 199-205 USD per gross sq ft) is NOT verified (the JCHS July 2026 item is an event slide deck not read) and is shown for reference only",
+            uli_median_per_unit_usd: 255000, uli_interquartile_per_unit_usd: [210000, 300000], jchs_lead_per_unit_usd_unverified: [201000, 243000],
+            modeled_conversion_cost_per_home: roundRange(pooledRange(oc.r.markets.flatMap((m) => m.costPerHome), oc.r.markets.flatMap((m) => m.weights.map((w) => Float64Array.from(w, (x) => x / oc.r.markets.length))))),
+          },
+          stock_count_query: oc.stock,
+          plausibility_checks_by_draw: oc.checks,
+          checks_note: "consistency checks: true by construction of the formulas (regression guards), not evidence of plausibility; the E-091 magnitude bands and the cross-check are the substantive checks",
+          method: "E-091 (off by default; levers/adaptive_reuse.yaml). Hamilton Project feasibility (Gupta, Martinez and Van Nieuwerburgh 2023): per market and draw, value per gross sq ft V = rent per net sq ft × efficiency × (1 − opex_vacancy_share) ÷ (10-year Treasury + risk_premium_small_builder + oc_conversion_premium); each building's all-in cost = (acquisition + its conversion cost) × (1 + oc_carry_share); gap per home = (cost − V) × net unit size ÷ efficiency. Buildings with gap ≤ 0 convert without public money; the programme closes gaps (cap: gap ≤ oc_grant_cap_usd; budget: smallest gap per home first until oc_budget_usd is spent, both markets; full: every gap). Homes = stock gross sq ft × share taken ÷ gross sq ft per home × the year's share of oc_pace_per_year (cumulative ≤ 1) × county demand absorption. Subsidy per added home = programme spend ÷ homes it adds.",
+          limits: "Not modeled: other Pennsylvania downtowns (Harrisburg, Allentown, Erie, Scranton, Reading, Lancaster: no sourced office values, rents or stock; bias under); New Hampshire and other states (not estimated); affordability set-asides (PDCP requires 80% AMI units; they lower rent and raise the gap); tax-credit and abatement layers (LIHTC, historic credits, LERTA) that real projects stack, which the model folds into one public gap; programme windfalls to buildings that would pencil anyway (programmes pay exactly the gap: subsidy per added home is a lower bound); building-level acquisition prices and rents (market-level only); deep floor plates' lower efficiency (the tail raises cost only); office-market feedback (conversions raising remaining office rents) and apartment-market feedback beyond county absorption; time to complete (homes counted when conversion starts). Rents: Pittsburgh's centre is a citywide average 2-bedroom rent (Allegheny Institute), likely below what new downtown units rent for, so its gap leans high. Convertible stock is judgment (county office inventories are commercial data, not used), anchored on assessment-record counts (Pittsburgh) and the Hamilton Project's metropolitan candidate total (Philadelphia).",
+        };
+      })() } : {}),
     ...(mfd ? { manufactured_housing_scenario: { ...scenarioJson(mfd), variant: mfd.variant, label: mfd.terms.label, register_ids: mfd.terms.register, parameters_file: MHL_PARAMS,
       channel: mfd.terms.channel, measure: mfd.terms.measure,
       not_in_permit_counts: mfd.terms.channel === "modular" ? undefined : "Census building permits (BPS) do not count manufactured homes; these added homes are manufactured-home placements, outside this run's outcome measure, and must not be added to permit totals or compared with permit data",
@@ -2036,6 +2156,11 @@ async function main(): Promise<void> {
             : { variant: mfd.variant, not_in_permit_counts: true, five_year: roundRange(mfd.state.total),
                 total_with_manufactured_homes_placed_and_lever: roundRange(range(addDraws(addDraws(netHomesDraws, placed.state), mfd.stateTotalDraws))) } } : {}),
         } : {}) },
+      ...(oc && ocHomes ? { homes_from_office_conversion_not_new_construction_permits: {
+        definition: "homes in office-to-residential conversions started (E-091, --office-conversion); not new-construction permits and never added to new_permitted or total",
+        variant: oc.variant, five_year: roundRange(range(ocHomes)), without_public_money: roundRange(oc.r.market.state.total), added_by_programme: roundRange(oc.r.added.state.total),
+        total_with_office_conversion: roundRange(range(addDraws(netHomesDraws, ocHomes))),
+      } } : {}),
       homes_reaching_market_five_year: { definition: "net homes + homes released by older owners that reach the market (turnover of existing homes, D-062) — compare with gross household formation, not net", total: roundRange(range(toMarketDraws)), released_by_older_owners: roundRange(range(releaseStateDraws)) },
       counties: valueGaps.map(({ c, r, constraint }, i) => ({
         geoid: c.geoid, name: c.name, binding_constraint: constraint,
@@ -2116,6 +2241,15 @@ async function main(): Promise<void> {
     console.log(`  about ${fmtRange(mfd.state.total)} added ${mfd.terms.channel === "modular" ? "modular homes" : "manufactured homes (NOT in building-permit counts)"} over five years; other variants: ${mfd.others.map((o) => `${o.variant} ${fmt(o.five_year_total.p50)}`).join(", ")}.`);
     if (mfd.lens) console.log(`  value-gap lens: ${mfd.lens.value_gap_counties_closed_at_median} of ${mfd.lens.value_gap_counties} value-gap counties close their median gap with a manufactured home.`);
   }
+  if (officeConv) {
+    if (!oc) console.log(`Office-to-residential conversion (--office-conversion ${officeConv.variant}; off by default, E-091): not estimated for this state (Pennsylvania only).`);
+    else {
+      const sub = finiteRange(oc.r.subsidyPerAddedHomeDraws);
+      console.log(`Office-to-residential conversion (${oc.r.terms.label}; off by default, E-091; homes from office conversion, NOT new-construction permits):`);
+      console.log(`  added by the programme about ${fmtRange(oc.r.added.state.total)} homes; public subsidy per added home ${sub ? `$${fmt(sub.p50)} ($${fmt(sub.p10)}–$${fmt(sub.p90)})` : "n/a (no homes added)"}; programme cost $${fmt(range(oc.r.spendDraws).p50)} over five years.`);
+      console.log(`  without public money about ${fmtRange(oc.r.market.state.total)} homes; other variants: ${(Object.keys(OFFICE_CONVERSION_VARIANTS) as OfficeConversionVariant[]).filter((v) => v !== oc.variant).map((v) => `${v} ${fmt(oc.all[v].added.state.total.p50)}`).join(", ")}.`);
+    }
+  }
   if (clock) {
     console.log(`Permit clock (${APPROVAL_CLOCK_VARIANTS[clock.variant].label}; off by default, E-080):`);
     console.log(`  about ${fmtRange(clock.state.total)} additional ${clock.target === "new 1-unit homes" ? "homes" : "ADUs"} (${pct(clock.state.total)} of baseline); months saved ${clock.effect.saved.length ? range(clock.effect.saved).p50.toFixed(2) : "0"}; other variants: ${clock.others.map((o) => `${o.variant} ${o.five_year_total ? fmt(o.five_year_total.p50) : "not run (needs exclusions)"}`).join(", ")}.`);
@@ -2151,6 +2285,7 @@ async function main(): Promise<void> {
       ? `    ${mfd.variant} adds modular homes, which are in permit counts: not added to this line.`
       : `    + ${mfd.variant} increment (manufactured homes, not in permit counts) ${fmtRange(mfd.state.total)}; with it = ${fmtRange(range(addDraws(addDraws(netHomesDraws, placed.state), mfd.stateTotalDraws)))}.`);
   }
+  if (oc && ocHomes) console.log(`  Homes from office conversion ${y0}–${y1} (not new-construction permits; ${oc.variant}) ${fmtRange(range(ocHomes))}; net homes with them = ${fmtRange(range(addDraws(netHomesDraws, ocHomes)))}.`);
   console.log(`  Homes reaching the market for new households (adds ${fmtRange(range(releaseStateDraws))} released by older owners — turnover, not net additions) = ${fmtRange(range(toMarketDraws))}.`);
   const short = demoCounties.filter((c) => c.balance_2027_2031.reading.startsWith("shortage")).length;
   console.log(asOf ? "Demographics: not run as of a past date (projection inputs postdate the cutoff)." : `Demographics (D-062): ${short} of ${demoCounties.length} counties short of homes 2027–2031 (net household growth > new homes + net vacant returns).`);

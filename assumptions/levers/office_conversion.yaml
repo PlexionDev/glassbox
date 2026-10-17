@@ -1,0 +1,298 @@
+version: lever-office-conversion-v1
+# P1 lever 7, office-to-residential conversion with public gap funding (E-091, D-127). Read ONLY when cli/run.ts gets
+# --office-conversion market|cap_pdcp|budget_pdcp|full_gap; this sub-folder is not loaded with assumptions/*.yaml, so
+# no other run changes. Pennsylvania only (downtown Pittsburgh and Center City Philadelphia); other states, New
+# Hampshire included, are not estimated (no sourced office value, rent or convertible stock).
+# Feasibility follows the Hamilton Project framework (Gupta, Martinez and Van Nieuwerburgh, Nov 2023): a building
+# converts when acquisition + conversion cost is covered by the value of the finished apartments at the required
+# return. Coded in model/src/officeConversion.ts.
+# Source terms (read 2026-10-17, recorded in docs/DATA_PROVENANCE.md): figures are cited with attribution only; no
+# report is stored in the repository; at most one short quotation per source.
+#   - Allegheny Institute for Public Policy: "All rights reserved"; the site's disclaimer page is a privacy notice and
+#     sets no terms on citation. Citing a few published figures with attribution.
+#   - The Hamilton Project / Brookings: site terms (hamiltonproject.org/terms-and-conditions) grant personal-use
+#     access, bar commercial reproduction, derivative use and data-mining tools without written consent; they do not
+#     address citation. Used here: a handful of published assumptions, cited with attribution, no reproduction.
+#   - Harvard JCHS (July 2026): the only July 2026 JCHS conversion item found is an event (2026-07-22, "Home from Work")
+#     whose figures are on a slide PDF that could not be read without a file download (not done); the per-square-foot
+#     and per-unit figures Paul quoted are NOT verified and are not used as inputs (cross-check only, labelled).
+parameters:
+  # ---------------------------------------------------------------- conversion cost per gross square foot (building level)
+  - id: oc_cost_body_min
+    label: "Conversion cost, typical (shallow-floor) buildings: lowest, USD per gross square foot (hard and soft, excluding acquisition and financing)"
+    value: 150
+    distribution: { type: fixed }
+    units: USD per gross sq ft
+    source: Judgment set by Paul (2026-10-17), checked against published figures
+    citation: >-
+      Paul's instruction: about 150-300 USD per sq ft centered near 200. The Allegheny Institute's Pittsburgh example
+      (Policy brief, 2024-10-10) assumes 150 USD per sq ft, which it calls low against national levels; the Hamilton
+      Project's market table puts Philadelphia at 275 USD per gross sq ft before its 40 USD energy upgrade.
+    rationale: >-
+      The lower end of the body of the building-level cost distribution. The distribution describes buildings within a
+      market, not uncertainty about one number: within a draw, each building's cost is a point on it.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: oc_cost_body_mode
+    label: "Conversion cost, typical buildings: most likely value, USD per gross square foot"
+    value: 200
+    distribution: { type: uniform, min: 185, max: 215 }
+    units: USD per gross sq ft
+    source: Judgment set by Paul (2026-10-17)
+    citation: "Paul: centered near 200 USD per sq ft. Uncertainty about the centre (185-215) is judgment."
+    rationale: >-
+      The mode of a right-skewed triangular body (150 / mode / 300). With mode 200 the body's median is about 210 and
+      its mean about 217.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: oc_cost_body_max
+    label: "Conversion cost, typical buildings: highest, USD per gross square foot"
+    value: 300
+    distribution: { type: fixed }
+    units: USD per gross sq ft
+    source: Judgment set by Paul (2026-10-17), checked against published figures
+    citation: >-
+      Paul: upper end about 300. The Hamilton Project's New York example is 320 USD per gross sq ft (a high-cost market),
+      Philadelphia 275 before the energy upgrade.
+    rationale: Upper end of typical buildings; deeper-floor buildings are the separate tail below.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: oc_cost_deep_min
+    label: "Conversion cost, deep-floor buildings (light well, re-planned cores): lowest, USD per gross square foot"
+    value: 250
+    distribution: { type: fixed }
+    units: USD per gross sq ft
+    source: Judgment set by Paul (2026-10-17)
+    citation: "Paul: a tail to about 400 USD per sq ft for deep-floor buildings. Shape (250 / 300 / 400) is judgment."
+    rationale: >-
+      The Hamilton Project names light wells and ventilation as the attributes that raise cost; deep floor plates need
+      them. The tail overlaps the body's upper end.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: oc_cost_deep_mode
+    label: "Conversion cost, deep-floor buildings: most likely value, USD per gross square foot"
+    value: 300
+    distribution: { type: fixed }
+    units: USD per gross sq ft
+    source: Judgment
+    citation: judgment
+    rationale: Shape of the tail component; its mean is about 317.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: oc_cost_deep_max
+    label: "Conversion cost, deep-floor buildings: highest, USD per gross square foot"
+    value: 400
+    distribution: { type: fixed }
+    units: USD per gross sq ft
+    source: Judgment set by Paul (2026-10-17)
+    citation: "Paul: tail to about 400 USD per sq ft."
+    rationale: Upper end of the tail.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: oc_deep_floor_share
+    label: "Share of the convertible stock (gross square feet) in deep-floor buildings that take the tail cost"
+    value: 0.2
+    distribution: { type: uniform, min: 0.1, max: 0.35 }
+    units: share of convertible gross sq ft
+    source: Judgment
+    citation: judgment; no public measure of floor-plate depth for Pennsylvania office stock was found (building inventories are commercial data)
+    rationale: >-
+      The mixture weight of the tail. At 0.2 the building-level distribution has its mode at 200, median about 220 and
+      90th percentile about 300.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  # ---------------------------------------------------------------- acquisition (market level, per draw)
+  - id: oc_acq_psf_pittsburgh
+    label: "Downtown Pittsburgh: price to acquire an office building for conversion, USD per gross square foot"
+    value: 110
+    distribution: { type: uniform, min: 95, max: 125 }
+    units: USD per gross sq ft
+    source: >-
+      Allegheny Institute for Public Policy, "Converting office space to residential poses significant challenges",
+      policy brief, 2024-10-10 (www.alleghenyinstitute.org/converting-office-space-to-residential-poses-significant-challenges/,
+      read 2026-10-17)
+    citation: >-
+      The brief gives Pittsburgh office space an average value of about 125 USD per sq ft, which it describes as the
+      pre-COVID average, and says recent class B sales fell to 95 USD per sq ft (not counting 2022 and 2023).
+    rationale: >-
+      The range spans the two figures the brief gives. Paul's lead (about 125) is the upper end: the brief's own
+      class B sale figure is lower (flagged in D-127).
+    evidence: sourced
+    last_reviewed: 2026-10-17
+
+  - id: oc_acq_psf_philadelphia
+    label: "Center City Philadelphia: price to acquire a class B office building for conversion, USD per gross square foot"
+    value: 54
+    distribution: { type: uniform, min: 31, max: 77 }
+    units: USD per gross sq ft
+    source: >-
+      Gupta, Martinez and Van Nieuwerburgh, "Converting brown offices to green apartments", The Hamilton Project
+      (Brookings), policy proposal, 2023-11-03, table 3 (www.hamiltonproject.org, read 2026-10-17)
+    citation: >-
+      Philadelphia-Camden-Wilmington class B office: 77 USD per sq ft before the pandemic (2019) and 31 after the
+      2019-2022 decline (the authors' calculation on commercial price indexes).
+    rationale: The range spans the authors' before and after prices; the metropolitan figure stands in for Center City.
+    evidence: sourced
+    last_reviewed: 2026-10-17
+
+  # ---------------------------------------------------------------- finished value (market level, per draw)
+  - id: oc_rent_psf_year_pittsburgh
+    label: "Downtown Pittsburgh: rent of a converted apartment, USD per net square foot per year"
+    value: 20
+    distribution: { type: triangular, min: 17, mode: 20, max: 23 }
+    units: USD per net rentable sq ft per year
+    source: Allegheny Institute for Public Policy, policy brief 2024-10-10 (as above)
+    citation: >-
+      The brief prices a two-bedroom, 1,000 sq ft apartment at 20 USD per sq ft a year (about 1,666 USD a month, which
+      it calls the current average). The same brief gives class B office rents of about 23 USD per sq ft.
+    rationale: >-
+      Centre from the brief; the 15% band each side is judgment. A citywide average likely understates what a newly
+      converted downtown unit rents for, so the gap per home leans high (bias over on subsidy).
+    evidence: derived
+    last_reviewed: 2026-10-17
+
+  - id: oc_rent_psf_year_philadelphia
+    label: "Center City Philadelphia: rent of a converted apartment, USD per net square foot per year"
+    value: 31
+    distribution: { type: uniform, min: 27.8, max: 34.8 }
+    units: USD per net rentable sq ft per year
+    source: The Hamilton Project (Brookings), 2023-11-03, table 3 (as above)
+    citation: >-
+      Philadelphia-Camden-Wilmington apartment rent 2.9 USD per sq ft per month (34.8 a year), the authors' scaling of
+      a New York luxury-rent anchor by metropolitan apartment values.
+    rationale: >-
+      Upper end is the authors' figure; the lower end (0.8 of it) is judgment, because class B conversions are unlikely
+      to rent at the luxury tier the figure is scaled from.
+    evidence: derived
+    last_reviewed: 2026-10-17
+
+  - id: oc_efficiency
+    label: "Net rentable ÷ gross square feet of the converted building (1 − loss factor)"
+    value: 0.70
+    distribution: { type: triangular, min: 0.55, mode: 0.70, max: 0.85 }
+    units: share
+    source: The Hamilton Project (Brookings), 2023-11-03 (as above)
+    citation: "Baseline loss factor 30% for apartments (70% efficiency); sensitivity cases 45% and 15%."
+    rationale: Mode and ends are the authors' baseline and sensitivity cases.
+    evidence: derived
+    last_reviewed: 2026-10-17
+
+  - id: oc_unit_net_sqft
+    label: "Average converted apartment, net square feet"
+    value: 900
+    distribution: { type: uniform, min: 875, max: 1000 }
+    units: net sq ft per home
+    source: The Hamilton Project (Brookings), 2023-11-03; Allegheny Institute, 2024-10-10 (as above)
+    citation: "Hamilton Project: 875 sq ft per apartment; Allegheny Institute: a 1,000 sq ft two-bedroom."
+    rationale: Spans the two sources' unit sizes. Gross square feet per home = net size ÷ efficiency.
+    evidence: sourced
+    last_reviewed: 2026-10-17
+
+  - id: oc_conversion_premium
+    label: "Return a conversion needs above the small-builder premium (longer build, lease-up and structural surprises)"
+    value: 0.01
+    distribution: { type: uniform, min: 0.0, max: 0.02 }
+    units: decimal per year
+    source: Judgment
+    citation: >-
+      judgment; the Hamilton Project's example earns an internal return of 16.8%, which it says exceeds the cost of
+      equity, over a 30-month conversion and 18-month lease-up
+    rationale: >-
+      Required yield on cost = 10-year Treasury (H.15, as every scenario) + risk_premium_small_builder + this premium;
+      the finished value per gross sq ft is net operating income ÷ that yield.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: oc_carry_share
+    label: "Financing and carrying cost during conversion and lease-up, as a share of acquisition + conversion cost"
+    value: 0.08
+    distribution: { type: uniform, min: 0.05, max: 0.12 }
+    units: share
+    source: Judgment
+    citation: judgment; the Hamilton Project's conversion cost excludes the cost of debt, and its schedule is 30 months of conversion plus 18 of lease-up
+    rationale: Interest on the money tied up before the building earns rent.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  # ---------------------------------------------------------------- convertible stock and pace
+  - id: oc_stock_gsf_pittsburgh
+    label: "Downtown Pittsburgh: physically convertible office floor area (older, mostly vacant class B and C buildings), gross square feet"
+    value: 2000000
+    distribution: { type: triangular, min: 1000000, mode: 2000000, max: 4000000 }
+    units: gross sq ft
+    source: Judgment anchored on a count query of Allegheny County property assessments (WPRDC, CC0)
+    citation: >-
+      125 parcels coded "OFFICE-ELEVATOR -3 + STORIES" in Pittsburgh wards 1 and 2 (downtown; 431 county-wide),
+      count queries on WPRDC resource 65855e14-549e-4992-b5be-d629afc676fa, 2026-10-17 (validation/office_stock.json);
+      the 2024 downtown plan's five conversion projects of about 600 homes are inside this range.
+    rationale: >-
+      The assessment data carry no commercial floor area or class, and county office inventories are commercial data
+      (not used), so the floor area is judgment: some 20-40% of the elevator office parcels as candidates at roughly
+      60,000-150,000 sq ft each.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: oc_stock_gsf_philadelphia
+    label: "Center City Philadelphia: physically convertible office floor area, gross square feet"
+    value: 3400000
+    distribution: { type: triangular, min: 2000000, mode: 3400000, max: 6000000 }
+    units: gross sq ft
+    source: The Hamilton Project (Brookings), 2023-11-03, table 2 (as above); range judgment
+    citation: "Philadelphia-Camden-Wilmington: 37 conversion candidates, 3.4 million gross sq ft (the authors' screen of a commercial lease database)."
+    rationale: >-
+      The authors' published metropolitan total is the mode; their screen requires complete records (they scale the
+      national total up for missing data), so the range leans up. Judgment.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: oc_pace_per_year
+    label: "Share of the convertible stock that would pencil which starts conversion each year"
+    value: 0.08
+    distribution: { type: uniform, min: 0.04, max: 0.12 }
+    units: share per year
+    source: Judgment anchored on Pittsburgh's programme record
+    citation: >-
+      URA's Downtown Conversion Program funded about 325 homes in five projects from its 2023 launch to September 2025
+      (statute register PGH-URA-PDCP-2023), about 120 homes a year, some 8% of the roughly 1,500 homes the central stock assumption would make.
+    rationale: Building owners, lenders and contractors limit how fast feasible buildings convert; capped so no more than the stock converts.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  # ---------------------------------------------------------------- programme variants
+  - id: oc_grant_cap_usd
+    label: "cap_pdcp variant: largest gap grant per home, USD (the Pittsburgh Downtown Conversion Program's average award)"
+    value: 50692
+    distribution: { type: triangular, min: 45139, mode: 50692, max: 53456 }
+    units: USD per home
+    source: >-
+      Urban Redevelopment Authority of Pittsburgh press releases 2024-04-09 and 2025-09-09 (statute register
+      PGH-URA-PDCP-2023, verified)
+    citation: >-
+      4.875 million USD for 108 homes (2024: 45,139 a home) and up to 11.6 million USD for 217 homes (2025: 53,456 a
+      home); pooled 16.475 million for 325 homes (50,692).
+    rationale: >-
+      The programme's own award per home, one layer among several (the projects also carry tax credits and abatements),
+      so the cap is a lower bound on what the public paid per home.
+    evidence: derived
+    last_reviewed: 2026-10-17
+
+  - id: oc_budget_usd
+    label: "budget_pdcp variant: public budget over the five reported years, USD (Pennsylvania)"
+    value: 16475000
+    distribution: { type: fixed }
+    units: USD over five years
+    source: URA press releases 2024-04-09 and 2025-09-09 (as above)
+    citation: >-
+      The PDCP's committed awards, 4.875 + 11.6 million USD; URA says they obligate all of its existing PDCP funding.
+      The state's 22 million of 62.6 million USD (2024) is NOT used: it funds five mixed-use projects, not conversions
+      only (D-105 correction).
+    rationale: A stated scenario, a programme the size of Pittsburgh's committed so far, run statewide (both markets compete for it).
+    evidence: derived
+    last_reviewed: 2026-10-17
