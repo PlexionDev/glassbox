@@ -17,7 +17,7 @@ mechanisms:
     change: Cost per home changes with the code cycle, usually upward for stricter cycles.
     direction: mixed
     inputs:
-      - {kind: parameter, id: hz_cold_cz5_middle, file: assumptions/hazards.yaml, note: "climate-zone cost add-ons at today's codes"}
+      - {kind: parameter, id: hz_cold_cz5_middle, file: assumptions/hazards.yaml, note: "climate-zone insulation cost add-ons priced on the 2021 IECC (PNNL)"}
       - {kind: parameter, id: hz_cold_cz6_middle, file: assumptions/hazards.yaml}
       - {kind: needs_capability, capability: "cost per home by code cycle, state and prototype"}
     range: {basis: not_quantified, note: "Cost differs by cycle, state and building type; no magnitude is used."}

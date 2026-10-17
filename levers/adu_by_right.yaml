@@ -71,7 +71,7 @@ evidence:
   provisional: false
 limits:
   - County and place ranges sit too high and are too narrow at the low end (limit 24, E-060, E-065).
-  - Detached ADUs only; garage, interior and attached conversions enter as type shares, not as separate reforms.
+  - Garage, interior and attached ADUs enter as type shares of one reform (adu_types_* parameters); a bill allowing only some types is not run separately.
   - Rents of the added homes and who lives in them are not estimated.
 bias:
   direction: over
