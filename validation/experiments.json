@@ -2082,7 +2082,24 @@
    "expected": "Uncertain direction. Lot room falls with density and pre-1940 share and urban land costs are higher, so the model ratio may be below 1; pre-reform 2-4 permits are concentrated in urban counties (more land already zoned for them), so E1/E2 are likely above 1. If so the model under- rather than over-exposes urban counties relative to evidence, and the over-exposure concern is not supported.",
    "rule": "Evidence range = the smallest interval containing E1's and E2's 90% bootstrap intervals and E3 (2.0). CONSISTENT if R_model (primary) is inside it: record and close. OUTSIDE: the smallest change using EXISTING parameters only. Stated in advance: no existing parameter moves urban missing-middle uptake relative to suburban (every mm_* value applies to all county types; the lot-room coefficients and density thresholds are validated against parcels in eligibility.yaml, not free to tune; E-041's lots x post-1940 exposure lives only in the value-gap building diagnostic, so using it for missing middle would be a new mechanism). So OUTSIDE means: no change adopted, stop and report as a judgment call for Paul, with the direction (over- or under-exposure), and add one limit to docs/MODEL_AND_ASSUMPTIONS.md. Caveat registered in advance: pre-reform 2-4 permits fall where zoning already allows them, which is more common in urban counties, so E1/E2 overstate the urban-to-suburban ratio of redevelopment intensity on single-family-only lots; the verdict states this. One PA production run was made before registration to learn the output format; no urban or suburban ratio was computed from it.",
    "registered": "2026-10-17",
-   "decision": "pending"
+   "decision": "keep",
+   "before": {
+    "model": "missing middle: every eligible lot with room (x room share / Portland 0.88, x single-family-only share) is a teardown candidate; no urban-specific exposure term"
+   },
+   "after": {
+    "R_model_per_lot": "0.989 (urban 0.789 vs suburban 0.798 homes per 1,000 eligible lots a year, medians; 72 urban, 359 suburban counties in 20 states; county bootstrap 90% 0.69-1.26)",
+    "R_model_per_sf_home": "1.032 (0.821 vs 0.796)",
+    "ordinary_counties_only": "0.989",
+    "lot_room_median": "urban 0.853, suburban 0.960, Portland 0.88",
+    "E1_observed_run_states": "1.189 (90% 0.66-1.86); 2-4 unit homes per 1,000 SF homes a year 2015-2019: urban 0.248, suburban 0.208",
+    "E2_observed_all_states": "1.185 (90% 0.73-1.67); 80 urban, 544 suburban",
+    "E3_portland_zone_gradient": "2.0",
+    "evidence_range": "0.66-2.0",
+    "portland_reference": "Multnomah urban (861 homes/sq mi), pre-1940 share 0.23, pre-reform 0.79 2-4 unit homes per 1,000 SF homes a year (about 3x the urban median)",
+    "verdict": "consistent"
+   },
+   "note": "CONSISTENT under the pre-registered rule: the model's urban-to-suburban ratio of missing-middle homes per eligible lot (0.99) lies inside the evidence range 0.66-2.0 (E1 and E2 90% intervals and Portland's zone gradient). The over-exposure concern from E-041 is not supported for missing middle: lot room (urban 0.85 vs suburban 0.96) and higher urban land cost already pull urban uptake per lot down to about the suburban level, while pre-reform 2-4 unit building runs about 1.2x higher per single-family home in urban counties. No change; production, assumptions and golden outputs unchanged. Caveats (registered): pre-reform 2-4 permits fall where zoning already allows them, which overstates the urban ratio for single-family-only lots; the evidence interval is wide, so the check rules out only large mis-exposure (urban per-lot uptake below about two-thirds or above about twice suburban). No published city-vs-suburb teardown rate from a permissive source was retrieved (HUD CINCH 2017-2019 withdrawn). The absolute level was not tested here (model about 0.8 per 1,000 lots a year after the reform vs observed 0.2-0.25 pre-reform; Portland's own pre-reform level 0.79). Script pipeline/e069_urban_exposure.py; result validation/experiments/e069/result.json; 20 production state runs in outputs/e069 (not committed).",
+   "closed": "2026-10-17"
   }
  ]
 }
