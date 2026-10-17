@@ -530,21 +530,22 @@ parameters:
     last_reviewed: 2026-10-14
 
   - id: fees_per_unit_pa_now
-    label: Development and connection fees per home in Pennsylvania today
+    label: "Flat fee level per home used before E-101 (now only the value-gap calibration's central fee and the E-101 comparison)"
     value: 10000
-    distribution: { type: uniform, min: 5000, max: 15000 }
-    units: USD per home
+    distribution: { type: fixed }
+    units: "USD per home (fixed since E-101: no scenario reads it, so it is not drawn; was uniform 5,000-15,000)"
     source: Modeling judgment informed by statute and municipal fee schedules
     citation: >-
       MPC Art. V-A (53 P.S. §10503-A): impact fees only for offsite
       transportation; tapping fees e.g. Palmer Twp up to $4,576/EDU (2023),
       Hanover Twp (Northampton) $1,256/EDU, Biglerville water $2,495
     rationale: >-
-      Pennsylvania limits impact fees, so typical totals (tap-in, permits,
-      transportation fees where adopted) are far below the challenge's $50,000
-      benchmark. No statewide survey exists; a sampled "PA reality" fee study is planned.
+      Before E-101 this flat range set fees outside Pennsylvania and in parking, missing middle and lot splits
+      everywhere. Scenarios now read the pooled-then-local fee level (fees_pool_z_*, assumptions/fees_pooled.json).
+      Kept for the value-gap calibration (cli/calibrate-cost.ts, fitted with it; not refitted) and as the flat
+      comparison in the E-101 cross-validation.
     evidence: judgment
-    last_reviewed: 2026-10-14
+    last_reviewed: 2026-10-17
 
   - id: fees_per_unit_portland
     label: System development charges per home in Portland (reference)
@@ -794,46 +795,47 @@ parameters:
     evidence: judgment
     last_reviewed: 2026-10-15
 
-  - id: fees_now_pa_urban
-    label: "Pennsylvania fees per new home today, urban counties (fee companion)"
-    value: 2100
-    distribution: { type: triangular, min: 1900, mode: 2100, max: 8000 }
-    units: USD per single-family home (sewer and water tapping/connection, transportation impact, park fee-in-lieu, building and zoning permits)
-    source: Official fee schedules, ordinances and tariffs of sampled municipalities (validation/pa_fee_sample.json)
-    citation: >-
-      Complete: Philadelphia $1,932; Pittsburgh $2,079. Partial (lower bound): Allentown ≥ $4,537 (permit, park and transportation fees not found);
-      Harrisburg ≥ $5,963 and Erie ≥ $4,696 (building permits not found), Lancaster ≥ $905 (E-039, collected 2026-10-16). Upper end raised to
-      $8,000 (E-039) because two of three newly sampled cities already exceed the central value before their permit fees.
+  # E-101 (D-138): fees per new home in every county come from one mechanism (model/src/fees.ts): the pooled prior of a
+  # municipality's fees by density class (and state, where the state has fee rows), fitted by pipeline/fee_pool.py to
+  # the Pennsylvania documented-fee sample and published fee surveys (assumptions/fees_pooled.json), shifted toward
+  # each county's towns with recorded fees by the share of its single-family detached homes they cover.
+  - id: fees_pool_z_urban
+    label: "Standard normal draw of the pooled fee prior, urban counties (shared by every urban county in a draw; E-101)"
+    value: 0
+    distribution: { type: normal, mean: 0, sd: 1 }
+    units: standard deviations
+    source: >-
+      E-101 pooling: a municipality's fee = exp(mean_log + sd_log z) for its state and class (assumptions/fees_pooled.json)
+    citation: validation/experiments/e101/fee_pool.json
     rationale: >-
-      The two largest cities charge no tapping or impact fees; permits dominate. Allentown, with water and sewer tapping fees, sets the upper end.
+      One draw per Monte Carlo draw for all urban counties, as the earlier class-level fee ranges were; partial town
+      totals are drawn above their recorded floor at the same quantile.
     evidence: derived
-    last_reviewed: 2026-10-15
+    last_reviewed: 2026-10-17
 
-  - id: fees_now_pa_suburban
-    label: "Pennsylvania fees per new home today, suburban counties (fee companion)"
-    value: 11700
-    distribution: { type: triangular, min: 8000, mode: 11700, max: 20000 }
-    units: USD per single-family home (sewer and water tapping/connection, transportation impact, park fee-in-lieu, building and zoning permits)
-    source: Official fee schedules, ordinances and tariffs of sampled municipalities (validation/pa_fee_sample.json)
-    citation: >-
-      Complete: Cranberry Twp $11,040; Lower Macungie Twp $12,417. Partial (lower bounds): College Twp ≥ $17,088, Lower Paxton ≥ $8,573, Lower Makefield ≥ $8,327, Peters ≥ $5,840, Upper Macungie ≥ $4,700, Manheim Twp ≥ $1,525.
-    rationale: >-
-      Growing townships charge sewer and water tapping fees plus transportation impact and park fees; partial rows are lower bounds, so the range starts above most of them and reaches College Township's partial total.
+  - id: fees_pool_z_suburban
+    label: "Standard normal draw of the pooled fee prior, suburban counties (shared by every suburban county in a draw; E-101)"
+    value: 0
+    distribution: { type: normal, mean: 0, sd: 1 }
+    units: standard deviations
+    source: >-
+      E-101 pooling: a municipality's fee = exp(mean_log + sd_log z) for its state and class (assumptions/fees_pooled.json)
+    citation: validation/experiments/e101/fee_pool.json
+    rationale: One draw per Monte Carlo draw for all suburban counties.
     evidence: derived
-    last_reviewed: 2026-10-15
+    last_reviewed: 2026-10-17
 
-  - id: fees_now_pa_rural
-    label: "Pennsylvania fees per new home today, rural counties (fee companion)"
-    value: 6000
-    distribution: { type: triangular, min: 2000, mode: 6000, max: 16000 }
-    units: USD per single-family home (sewer and water tapping/connection, transportation impact, park fee-in-lieu, building and zoning permits)
-    source: Official fee schedules, ordinances and tariffs of sampled municipalities (validation/pa_fee_sample.json)
-    citation: >-
-      Complete: Brighton Twp $8,571; Bellefonte Boro $3,642 (lower bound on water). Partial (lower bounds): East Stroudsburg ≥ $15,419, Mansfield ≥ $2,000, Weatherly ≥ $1,615.
-    rationale: >-
-      Small towns vary most: where a municipal authority charges full tapping fees totals reach $15,000; elsewhere a few thousand. Few complete rows, so the range is wide.
+  - id: fees_pool_z_rural
+    label: "Standard normal draw of the pooled fee prior, rural counties (shared by every rural county in a draw; E-101)"
+    value: 0
+    distribution: { type: normal, mean: 0, sd: 1 }
+    units: standard deviations
+    source: >-
+      E-101 pooling: a municipality's fee = exp(mean_log + sd_log z) for its state and class (assumptions/fees_pooled.json)
+    citation: validation/experiments/e101/fee_pool.json
+    rationale: One draw per Monte Carlo draw for all rural counties.
     evidence: derived
-    last_reviewed: 2026-10-15
+    last_reviewed: 2026-10-17
 
   - id: adu_types_share_garage
     label: Share of California ADU permits that are garage conversions (calibrates the garage conversion level)

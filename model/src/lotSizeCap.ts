@@ -153,6 +153,8 @@ export function runLotSizeCap(args: {
   treasury10y: number;
   /** Share of each county's single-family homes inside covered places (tx_sb15), by geoid; missing = 0. */
   placeShare?: Map<string, number>;
+  /** Fees per new home in each county, per draw (E-101: the same pooled-then-local level as every scenario; county order). */
+  feesPerHome: Float64Array[];
   /** E-102: each county's pooled split-rate prior (lognormal mu, sigma of splits per 1,000 eligible lot-years, per draw), by geoid. */
   splitPrior: Map<string, { mu: Float64Array; sigma: Float64Array }>;
   rateShift?: number;
@@ -191,12 +193,13 @@ export function runLotSizeCap(args: {
   const uVraw = g("lsc_homes_per_split_lot");
   const anchor = g("lsc_share_penciling_split");
   const binding = g("lsc_binding_share");
-  const hard = g("lsc_hard_cost_per_home"), rentRatio = g("lsc_rent_to_median_ratio"), landFactor = g("lsc_land_to_median_value"), fees = g("lsc_fees_per_home");
+  const hard = g("lsc_hard_cost_per_home"), rentRatio = g("lsc_rent_to_median_ratio"), landFactor = g("lsc_land_to_median_value");
+  if (args.feesPerHome.length !== counties.length) throw new Error("lot-size cap: feesPerHome needs one draw array per county");
   const soft = g("soft_cost_share"), opex = g("opex_vacancy_share"), premium = g("risk_premium_small_builder"), cSpread = g("construction_rate_spread"), sigma = g("yield_dispersion"), spaceCost = g("parking_cost_per_space");
   const MAX_HOMES = 4, MONTHS = 9;
   const fixed = (x: number) => new Float64Array(D).fill(x);
   // A split's yield in this county at u homes per lot (the E-071 pro forma: buy a house, split, build u homes).
-  const yieldAt = (c: CountyContext, u: number, d: number) => proForma(
+  const yieldAt = (c: CountyContext, fees: Float64Array, u: number, d: number) => proForma(
     { id: "middle", unitsPerProject: u, netNewUnits: u - 1, sqftPerUnit: 0, parkingSpaces: 0, needsLand: true, investor: "small_local" },
     { rentPerUnitMonthly: c.medianGrossRent * rentRatio[d]!, hardCostPerSqft: 0, hardCostPerUnit: hard[d]!, landCostPerProject: c.medianValue * landFactor[d]! },
     { softCostShare: soft[d]!, feesPerUnit: fees[d]!, costPerParkingSpace: spaceCost[d]!, opexAndVacancyShare: opex[d]! },
@@ -208,13 +211,14 @@ export function runLotSizeCap(args: {
   const splitCountyYear: Float64Array[][] = [];
   const splitGross: Float64Array[] = [];
   counties.forEach((c, i) => {
+    const fees = args.feesPerHome[i]!;
     const share = new Float64Array(D), rate = new Float64Array(D);
     for (let d = 0; d < D; d++) {
       const cls = classOf(c);
       share[d] = Math.min(1, terms.split.reduce((t, tier) => t + coverage(c, tier.coverage, d) * g(splitShareId(tier.capSqft, cls))[d]!, 0) * binding[d]!);
       const uV = roundHomes(uVraw[d]!, MAX_HOMES), uH = roundHomes(uHraw[d]!, MAX_HOMES);
-      const yV = c.medianValue > 0 && c.medianGrossRent > 0 ? yieldAt(c, uV, d) : 0;
-      const yH = c.medianValue > 0 && c.medianGrossRent > 0 ? yieldAt(c, uH, d) : 0;
+      const yV = c.medianValue > 0 && c.medianGrossRent > 0 ? yieldAt(c, fees, uV, d) : 0;
+      const yH = c.medianValue > 0 && c.medianGrossRent > 0 ? yieldAt(c, fees, uH, d) : 0;
       m2[i]![d] = yV > 0 && yH > 0 ? pencilAfterCostRatio(anchor[d]!, yV / yH, sigma[d]!) / anchor[d]! : 0;
       // Houston's rate is homes per lot at Houston's yield: projects per lot = rateH ÷ uH; here each project builds uV.
       // Homes per 1,000 eligible lots a year at Houston's homes per split = splits x uH (projects per lot = splits).
@@ -249,7 +253,7 @@ export function runLotSizeCap(args: {
     set("ls_delay_years", fixed(0));
     const self: CountyContext = { ...c, hazard: undefined };
     const r = runMinLotSizeScenario({ counties: [self], reference: { name: `${c.name} (own reference)`, medianGrossRent: c.medianGrossRent, medianValue: c.medianValue, costScaler: c.costScaler },
-      treasury10y: args.treasury10y, years, draws: D, params: p, eligibleShare: share, rateShift: args.rateShift, costFactor: args.costFactor, premiumShift: args.premiumShift });
+      treasury10y: args.treasury10y, years, draws: D, params: p, eligibleShare: share, feesPerHome: [fees], rateShift: args.rateShift, costFactor: args.costFactor, premiumShift: args.premiumShift });
     splitCountyYear.push(r.countyYearDraws![0]!);
     splitGross.push(r.grossNetOfSubstitutionCountyTotalDraws[0]!);
   });

@@ -1,210 +1,328 @@
 {
- "method": "D-057: hide-one-municipality; estimate = median of the other complete tuning rows of the same county type; partial totals are lower bounds",
+ "method": "E-101 (D-138): hide-one-county; estimate = median of the pooled fee prior (pipeline/fee_pool.py) for the row's state and county class, refitted without the row's county; partial totals are lower bounds",
  "complete_rows": {
   "summary": {
    "all": {
-    "n": 4,
-    "typical_abs": 1377,
-    "rmse": 979.2186,
-    "p10": -1377,
-    "p90": 1377
+    "n": 16,
+    "typical_abs": 3956,
+    "rmse": 4099.9898,
+    "p10": -4886,
+    "p90": 6158
    },
    "suburban": {
-    "n": 2,
-    "typical_abs": 1377,
-    "rmse": 1377.0,
-    "p10": -1377,
-    "p90": 1377
+    "n": 11,
+    "typical_abs": 2047,
+    "rmse": 3665.8703,
+    "p10": -4133,
+    "p90": 294
    },
    "urban": {
-    "n": 2,
-    "typical_abs": 147,
-    "rmse": 147.0,
-    "p10": -147,
-    "p90": 147
+    "n": 5,
+    "typical_abs": 5173,
+    "rmse": 4922.0729,
+    "p10": -5529,
+    "p90": 6158
    }
   },
   "errors": [
    {
     "municipality": "Philadelphia",
+    "state": "42",
     "class": "urban",
     "actual": 1931.5,
-    "estimate": 2079,
-    "error_usd": -147
+    "estimate": 7461,
+    "error_usd": -5529
    },
    {
     "municipality": "Pittsburgh",
+    "state": "42",
     "class": "urban",
     "actual": 2078.58,
-    "estimate": 1932,
-    "error_usd": 147
+    "estimate": 7251,
+    "error_usd": -5173
    },
    {
     "municipality": "Cranberry Township",
+    "state": "42",
     "class": "suburban",
     "actual": 11039.5,
-    "estimate": 12417,
-    "error_usd": -1377
+    "estimate": 12345,
+    "error_usd": -1306
    },
    {
     "municipality": "Lower Macungie Township",
+    "state": "42",
     "class": "suburban",
     "actual": 12416.97,
-    "estimate": 11040,
-    "error_usd": 1377
+    "estimate": 12123,
+    "error_usd": 294
+   },
+   {
+    "municipality": "Brighton Township",
+    "state": "42",
+    "class": "suburban",
+    "actual": 8570.5,
+    "estimate": 12703,
+    "error_usd": -4133
+   },
+   {
+    "municipality": "Houston, TX",
+    "state": "48",
+    "class": "urban",
+    "actual": 4854.0,
+    "estimate": 6251,
+    "error_usd": -1397
+   },
+   {
+    "municipality": "Dallas, TX",
+    "state": "48",
+    "class": "urban",
+    "actual": 11320.0,
+    "estimate": 5162,
+    "error_usd": 6158
+   },
+   {
+    "municipality": "Fort Worth, TX",
+    "state": "48",
+    "class": "urban",
+    "actual": 10178.0,
+    "estimate": 5286,
+    "error_usd": 4892
+   },
+   {
+    "municipality": "Liberty Hill, TX",
+    "state": "48",
+    "class": "suburban",
+    "actual": 20388.0,
+    "estimate": 12046,
+    "error_usd": 8342
+   },
+   {
+    "municipality": "Manor, TX",
+    "state": "48",
+    "class": "suburban",
+    "actual": 9149.0,
+    "estimate": 13105,
+    "error_usd": -3956
+   },
+   {
+    "municipality": "Pflugerville, TX",
+    "state": "48",
+    "class": "suburban",
+    "actual": 10151.5,
+    "estimate": 13105,
+    "error_usd": -2954
+   },
+   {
+    "municipality": "Round Rock, TX",
+    "state": "48",
+    "class": "suburban",
+    "actual": 10891.0,
+    "estimate": 12046,
+    "error_usd": -1155
+   },
+   {
+    "municipality": "San Marcos, TX",
+    "state": "48",
+    "class": "suburban",
+    "actual": 8212.0,
+    "estimate": 13098,
+    "error_usd": -4886
+   },
+   {
+    "municipality": "San Antonio, TX",
+    "state": "48",
+    "class": "suburban",
+    "actual": 10516.0,
+    "estimate": 12563,
+    "error_usd": -2047
+   },
+   {
+    "municipality": "Kyle, TX",
+    "state": "48",
+    "class": "suburban",
+    "actual": 11320.0,
+    "estimate": 13098,
+    "error_usd": -1778
+   },
+   {
+    "municipality": "Leander, TX",
+    "state": "48",
+    "class": "suburban",
+    "actual": 10488.0,
+    "estimate": 12046,
+    "error_usd": -1558
    }
   ]
  },
  "partial_rows": {
   "n": 18,
-  "estimate_below_known_lower_bound": 4,
+  "estimate_below_known_lower_bound": 3,
   "rows": [
    {
     "municipality": "Peters Township",
+    "state": "42",
     "class": "suburban",
     "actual": 5839.5,
-    "estimate": 11728,
-    "error_usd": -5889,
+    "estimate": 12004,
+    "error_usd": -6165,
     "estimate_below_known_lower_bound": false
    },
    {
     "municipality": "Lower Paxton Township",
+    "state": "42",
     "class": "suburban",
     "actual": 8573.12,
-    "estimate": 11728,
-    "error_usd": -3155,
+    "estimate": 11734,
+    "error_usd": -3161,
     "estimate_below_known_lower_bound": false
    },
    {
     "municipality": "Lower Makefield Township",
+    "state": "42",
     "class": "suburban",
     "actual": 8326.5,
-    "estimate": 11728,
-    "error_usd": -3402,
+    "estimate": 11841,
+    "error_usd": -3514,
     "estimate_below_known_lower_bound": false
    },
    {
     "municipality": "Upper Macungie Township",
+    "state": "42",
     "class": "suburban",
     "actual": 4700.47,
-    "estimate": 11728,
-    "error_usd": -7028,
+    "estimate": 12123,
+    "error_usd": -7422,
     "estimate_below_known_lower_bound": false
    },
    {
     "municipality": "Manheim Township",
+    "state": "42",
     "class": "suburban",
     "actual": 1524.5,
-    "estimate": 11728,
-    "error_usd": -10204,
+    "estimate": 12077,
+    "error_usd": -10552,
     "estimate_below_known_lower_bound": false
    },
    {
     "municipality": "East Stroudsburg Borough",
-    "class": "rural",
+    "state": "42",
+    "class": "suburban",
     "actual": 15419.4,
-    "estimate": 8570,
-    "error_usd": 6849,
+    "estimate": 11193,
+    "error_usd": 4226,
     "estimate_below_known_lower_bound": true
    },
    {
     "municipality": "College Township",
-    "class": "suburban",
+    "state": "42",
+    "class": "rural",
     "actual": 17087.94,
-    "estimate": 11728,
-    "error_usd": 5360,
+    "estimate": 7756,
+    "error_usd": 9332,
     "estimate_below_known_lower_bound": true
    },
    {
     "municipality": "Mansfield Borough",
+    "state": "42",
     "class": "rural",
-    "actual": 2000,
-    "estimate": 8570,
-    "error_usd": -6570,
+    "actual": 2000.0,
+    "estimate": 12939,
+    "error_usd": -10939,
     "estimate_below_known_lower_bound": false
    },
    {
     "municipality": "Hampton Township",
-    "class": "suburban",
+    "state": "42",
+    "class": "urban",
     "actual": 3824.0,
-    "estimate": 11728,
-    "error_usd": -7904,
+    "estimate": 7251,
+    "error_usd": -3427,
     "estimate_below_known_lower_bound": false
    },
    {
     "municipality": "East Goshen Township",
+    "state": "42",
     "class": "suburban",
     "actual": 11204.5,
-    "estimate": 11728,
-    "error_usd": -524,
-    "estimate_below_known_lower_bound": false
+    "estimate": 11180,
+    "error_usd": 25,
+    "estimate_below_known_lower_bound": true
    },
    {
     "municipality": "Upper Providence Township",
+    "state": "42",
     "class": "suburban",
     "actual": 3146.5,
-    "estimate": 11728,
-    "error_usd": -8582,
+    "estimate": 12036,
+    "error_usd": -8890,
     "estimate_below_known_lower_bound": false
    },
    {
     "municipality": "Hilltown Township",
+    "state": "42",
     "class": "suburban",
     "actual": 1969.5,
-    "estimate": 11728,
-    "error_usd": -9759,
+    "estimate": 11841,
+    "error_usd": -9871,
     "estimate_below_known_lower_bound": false
    },
    {
     "municipality": "Worcester Township",
+    "state": "42",
     "class": "suburban",
     "actual": 4982.5,
-    "estimate": 11728,
-    "error_usd": -6746,
+    "estimate": 12036,
+    "error_usd": -7054,
     "estimate_below_known_lower_bound": false
    },
    {
     "municipality": "Easttown Township",
+    "state": "42",
     "class": "suburban",
     "actual": 10009.5,
-    "estimate": 11728,
-    "error_usd": -1719,
+    "estimate": 11180,
+    "error_usd": -1170,
     "estimate_below_known_lower_bound": false
    },
    {
     "municipality": "Warrington Township",
-    "class": "rural",
+    "state": "42",
+    "class": "suburban",
     "actual": 3204.5,
-    "estimate": 8570,
-    "error_usd": -5366,
+    "estimate": 12073,
+    "error_usd": -8869,
     "estimate_below_known_lower_bound": false
    },
    {
     "municipality": "Conestoga Township",
-    "class": "rural",
+    "state": "42",
+    "class": "suburban",
     "actual": 1099.5,
-    "estimate": 8570,
-    "error_usd": -7471,
+    "estimate": 12077,
+    "error_usd": -10977,
     "estimate_below_known_lower_bound": false
    },
    {
     "municipality": "City of Harrisburg",
-    "class": "urban",
+    "state": "42",
+    "class": "suburban",
     "actual": 5963.0,
-    "estimate": 2005,
-    "error_usd": 3958,
-    "estimate_below_known_lower_bound": true
+    "estimate": 11734,
+    "error_usd": -5771,
+    "estimate_below_known_lower_bound": false
    },
    {
     "municipality": "City of Erie",
-    "class": "urban",
+    "state": "42",
+    "class": "suburban",
     "actual": 4696.0,
-    "estimate": 2005,
-    "error_usd": 2691,
-    "estimate_below_known_lower_bound": true
+    "estimate": 12048,
+    "error_usd": -7352,
+    "estimate_below_known_lower_bound": false
    }
   ]
  },
  "locked": "scored once with --final (D-057)",
- "note": "Only 6 complete rows (2 per type): errors are indicative, not a distribution"
+ "note": "Few complete rows (5 in Pennsylvania): errors are indicative, not a distribution. Superseded: the D-054 same-type median of complete rows."
 }

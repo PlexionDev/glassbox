@@ -556,6 +556,8 @@ export function runMissingMiddleBenchmark(args: {
   params: Draws;
   minUnits: number;
   maxUnits: number;
+  /** Fees per new home in each county, per draw (E-101: the pooled-then-local fee level, model/src/fees.ts; same order as counties). */
+  feesPerHome: Float64Array[];
   /** E-045: change in the 10-year Treasury from today (decimal) and the cost-over-value factor at mid-forecast; default 0 and 1 = today. */
   rateShift?: number;
   costFactor?: number;
@@ -578,7 +580,7 @@ export function runMissingMiddleBenchmark(args: {
   const landFactor = get(params, "mm_land_to_median_value");
   const reqSpaces = get(params, "parking_spaces_required_per_unit");
   const spaceCost = get(params, "parking_cost_per_space");
-  const feesPa = get(params, "fees_per_unit_pa_now");
+  if (args.feesPerHome.length !== counties.length) throw new Error("missing middle: feesPerHome needs one draw array per county");
   const feesRef = get(params, "fees_per_unit_portland");
   const months = get(params, "mm_construction_months");
   const soft = get(params, "soft_cost_share");
@@ -619,7 +621,7 @@ export function runMissingMiddleBenchmark(args: {
       // Portland's rate counts homes; projects per lot = homes per lot ÷ homes per project.
       const uptake = Math.min(1, rate[d]! / 1000 / u / anchor[d]!);
       const yC = c.medianValue > 0
-        ? yieldOf(d, c.medianGrossRent, (c.costScaler / refScaler) * (c.hazard?.costMultiplier.middle[d] ?? 1), c.medianValue, spacesPerHome(d), feesPa[d]!, c.hazard?.insurancePerHome.middle[d] ?? 0)
+        ? yieldOf(d, c.medianGrossRent, (c.costScaler / refScaler) * (c.hazard?.costMultiplier.middle[d] ?? 1), c.medianValue, spacesPerHome(d), args.feesPerHome[ci]![d]!, c.hazard?.insurancePerHome.middle[d] ?? 0)
         : 0;
       // E-045: the reference's own share that pencils moves with the required return and costs (absolute levels), so a
       // rate or cost change no longer cancels in the place-to-reference ratio; identical at today's rate and costs.
@@ -648,6 +650,8 @@ export function runParkingBenchmark(args: {
   years: number[];
   draws: number;
   params: Draws;
+  /** Fees per new home in each county, per draw (E-101: the pooled-then-local fee level, model/src/fees.ts). */
+  feesPerHome: Float64Array[];
 }): ScenarioResult & { spacesBuiltAnywayPerUnit: Range; spacesRequiredPerUnit: Range } {
   const { counties, baselineCountyYear, years, draws: D, params } = args;
   const soft = get(params, "soft_cost_share");
@@ -658,7 +662,7 @@ export function runParkingBenchmark(args: {
   const req = get(params, "parking_spaces_required_per_unit");
   const spaceCost = get(params, "parking_cost_per_space");
   const dropped = get(params, "parking_share_dropped");
-  const fees = get(params, "fees_per_unit_pa_now");
+  if (args.feesPerHome.length !== counties.length) throw new Error("parking: feesPerHome needs one draw array per county");
 
   const countyYear = counties.map((c, i) => {
     const yd = years.map(() => new Float64Array(D));
@@ -666,7 +670,7 @@ export function runParkingBenchmark(args: {
       // Permit valuation already includes the parking built with the structure;
       // the parking part is capped at half the valuation as a sanity bound.
       const parkingCost = Math.min(req[d]! * spaceCost[d]!, 0.5 * c.valuationMultiPerUnit);
-      const before = (c.valuationMultiPerUnit * (c.hazard?.costMultiplier.own[d] ?? 1) * (1 + soft[d]!) + fees[d]!) / (1 - land[d]!);
+      const before = (c.valuationMultiPerUnit * (c.hazard?.costMultiplier.own[d] ?? 1) * (1 + soft[d]!) + args.feesPerHome[i]![d]!) / (1 - land[d]!);
       const saving = parkingCost * dropped[d]! * (1 + soft[d]!);
       const pAfter = pencilAfterCostRatio(pBefore[d]!, before / (before - saving), sigma[d]!);
       const uplift = pAfter / pBefore[d]! - 1;
@@ -806,7 +810,6 @@ export const LOT_SIZE_ALIASES: Record<string, string> = {
   mm_land_to_median_value: "ls_land_to_median_value",
   mm_construction_months: "ls_construction_months",
   parking_spaces_required_per_unit: "ls_parking_spaces_per_home",
-  fees_per_unit_pa_now: "ls_fees_per_home",
   fees_per_unit_portland: "ls_fees_per_home_reference",
 };
 /** Lot-size parameters read directly (not through an alias). */
@@ -826,6 +829,8 @@ export function runMinLotSizeScenario(args: {
   rateShift?: number;
   costFactor?: number;
   premiumShift?: number;
+  /** Fees per new home in each county, per draw; default the case's own ls_fees_per_home (a case input, every county). */
+  feesPerHome?: Float64Array[];
 }): ScenarioResult & { grossCountyTotalDraws: Float64Array[]; grossNetOfSubstitutionCountyTotalDraws: Float64Array[] } {
   const { counties, years, draws: D } = args;
   const p: Draws = new Map(args.params);
@@ -837,7 +842,7 @@ export function runMinLotSizeScenario(args: {
   const cs = counties.map((c) => ({ ...c, sfOnlyShareDraws: args.eligibleShareByCounty?.get(c.geoid) ?? args.eligibleShare }));
   const active = years.slice(delay);
   const r = runMissingMiddleBenchmark({ counties: cs, reference: args.reference, treasury10y: args.treasury10y, years: active, draws: D, params: p,
-    minUnits: 2, maxUnits: maxHomes, rateShift: args.rateShift, costFactor: args.costFactor, premiumShift: args.premiumShift });
+    minUnits: 2, maxUnits: maxHomes, feesPerHome: args.feesPerHome ?? counties.map(() => get(args.params, "ls_fees_per_home")), rateShift: args.rateShift, costFactor: args.costFactor, premiumShift: args.premiumShift });
   if (delay === 0) return { ...summarize("min_lot_size", years, counties, r.countyYearDraws, D), grossCountyTotalDraws: r.grossCountyTotalDraws, grossNetOfSubstitutionCountyTotalDraws: r.grossNetOfSubstitutionCountyTotalDraws };
   // Re-summarise on the full reported years, with zeros in the delayed ones (totals are unchanged by the zeros).
   const zero = new Float64Array(D);

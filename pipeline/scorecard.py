@@ -165,7 +165,7 @@ def build() -> dict:
             t, "reported", "validation/zoning_validation.json", zoning["hide_one_state"])
     if fees:
         t = fees["complete_rows"]["summary"]["all"]["typical_abs"]
-        add("Component accuracy", "PA fees: typical hide-one-municipality error (USD per home)", "report with worst cases", t, "reported",
+        add("Component accuracy", "Fees: typical hide-one-county error of the pooled fee prior, PA and TX tuning rows (USD per home; E-101)", "report with worst cases", t, "reported",
             "validation/fee_validation.json", {"n": fees["complete_rows"]["summary"]["all"]["n"], "note": fees.get("note")})
 
     # --- ADU uptake

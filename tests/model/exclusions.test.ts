@@ -31,8 +31,8 @@ const portland = { name: "Ref", medianGrossRent: 1500, medianValue: 400000, cost
 
 const runs = (c: CountyContext, marketParking?: boolean) => ({
   adu: runAduBenchmark({ counties: [c], reference: { name: "R", medianGrossRent: 2000 }, treasury10y: 0.043, years, draws: D, params, minSqft: 600, calibration }),
-  middle: runMissingMiddleBenchmark({ counties: [c], reference: portland, treasury10y: 0.043, years, draws: D, params, minUnits: 2, maxUnits: 4, ...(marketParking === undefined ? {} : { marketParking }) }),
-  parking: runParkingBenchmark({ counties: [c], baselineCountyYear: baseline, years, draws: D, params }),
+  middle: runMissingMiddleBenchmark({ counties: [c], reference: portland, treasury10y: 0.043, years, draws: D, params, minUnits: 2, maxUnits: 4, feesPerHome: [params.get("fees_per_unit_pa_now")!], ...(marketParking === undefined ? {} : { marketParking }) }),
+  parking: runParkingBenchmark({ counties: [c], baselineCountyYear: baseline, years, draws: D, params, feesPerHome: [params.get("fees_per_unit_pa_now")!] }),
   fees: runFeeBenchmark({ counties: [c], baselineCountyYear: baseline, years, draws: D, params, feeBeforePerUnit: 50000, cutShare: 0.5 }),
 });
 const same = (a: Float64Array, b: Float64Array) => a.length === b.length && a.every((x, i) => Object.is(x, b[i]));
@@ -74,7 +74,7 @@ test("market parking for missing middle never lowers output, and equals the requ
   for (let d = 0; d < D; d++) assert.ok(mkt.stateTotalDraws[d]! >= req.stateTotalDraws[d]! - 1e-9);
   assert.ok(mkt.state.total.p50 > req.state.total.p50);
   const none = new Map(params); none.set("parking_share_dropped", new Float64Array(D));
-  const m0 = runMissingMiddleBenchmark({ counties: [county()], reference: portland, treasury10y: 0.043, years, draws: D, params: none, minUnits: 2, maxUnits: 4, marketParking: true });
-  const r0 = runMissingMiddleBenchmark({ counties: [county()], reference: portland, treasury10y: 0.043, years, draws: D, params: none, minUnits: 2, maxUnits: 4 });
+  const m0 = runMissingMiddleBenchmark({ counties: [county()], reference: portland, treasury10y: 0.043, years, draws: D, params: none, minUnits: 2, maxUnits: 4, feesPerHome: [params.get("fees_per_unit_pa_now")!], marketParking: true });
+  const r0 = runMissingMiddleBenchmark({ counties: [county()], reference: portland, treasury10y: 0.043, years, draws: D, params: none, minUnits: 2, maxUnits: 4, feesPerHome: [params.get("fees_per_unit_pa_now")!] });
   assert.ok(same(m0.stateTotalDraws, r0.stateTotalDraws));
 });
