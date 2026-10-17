@@ -302,3 +302,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-17 | Claude Code / Claude Opus 5.5 | Litbench model agent (D-115): pipeline/litbench.py driver; T2 as-of case file, refit range errors and overlay (σ and ADU priors copied from the Houston 2013 case) | Model code unchanged from 39a9551; dry run checked the station-area port against the run |
 | 2026-10-17 | Claude Code / Claude Opus 5.5 | Litbench T2 (D-115): per-district figures to 4 decimals | Output precision only |
 | 2026-10-17 | Claude Code / Claude Opus 5.5 | Litbench T2 (D-115): forecast.json for the Chicago 2013 TOD benchmark, written before unsealing | Run from committed code 0267c43; no sealed file read |
+| 2026-10-17 | Claude Code / Claude Opus 5.5 | Litbench T2 (D-115): OpenTimestamps proof of forecast.json (pending Bitcoin confirmation) | Proof digest checked against the file |
