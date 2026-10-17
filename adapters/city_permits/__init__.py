@@ -67,6 +67,7 @@ def socrata_pages(domain: str, dataset: str, select: str, where: str, order: str
                   page: int = 50000) -> list[Path]:
     """Download every page of a SoQL query (only the columns in `select`) to raw_dir/stem_<n>.json."""
     from pipeline.http import download
+    _clear(raw_dir, stem)
     paths, offset = [], 0
     while True:
         p = raw_dir / f"{stem}_{offset // page:03d}.json"
@@ -81,9 +82,11 @@ def arcgis_pages(layer_url: str, where: str, out_fields: list[str], raw_dir: Pat
                  order: str = "OBJECTID") -> list[Path]:
     """Download every page of an ArcGIS feature-layer query (attributes only, no geometry) to raw_dir/stem_<n>.json."""
     from pipeline.http import download
-    paths, offset = [], 0
+    _clear(raw_dir, stem)
+    paths, offset, n = [], 0, 0
     while True:
-        p = raw_dir / f"{stem}_{offset // page:03d}.json"
+        p = raw_dir / f"{stem}_{n:03d}.json"
+        n += 1
         q = {"where": where, "outFields": ",".join(out_fields), "returnGeometry": "false", "orderByFields": order,
              "resultOffset": offset, "resultRecordCount": page, "f": "json"}
         download(f"{layer_url}/query?" + urllib.parse.urlencode(q), p)
@@ -91,9 +94,16 @@ def arcgis_pages(layer_url: str, where: str, out_fields: list[str], raw_dir: Pat
         if "error" in d:
             raise RuntimeError(f"{layer_url}: {d['error']}")
         paths.append(p)
-        if not d.get("exceededTransferLimit") and len(d.get("features", [])) < page:
+        got = len(d.get("features", []))
+        if got == 0 or (not d.get("exceededTransferLimit") and got < page):
             return paths
-        offset += page
+        offset += got  # the layer may cap a page below `page` (maxRecordCount): advance by what came back
+
+
+def _clear(raw_dir: Path, stem: str) -> None:
+    """Drop earlier pages of the same query, so a shorter refetch never leaves stale pages to be read twice."""
+    for old in raw_dir.glob(f"{stem}_*.json"):
+        old.unlink()
 
 
 def read_json_pages(paths: list[Path]) -> list:

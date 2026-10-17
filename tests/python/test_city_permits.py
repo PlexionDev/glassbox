@@ -128,10 +128,10 @@ def test_outcome_window_needs_a_committed_score(monkeypatch):
         CP.check_allowed(fake_city(), 2018, 2020)
     import pipeline.retrocast as R
     monkeypatch.setattr(R, "may_load_outcomes", lambda c: True)
-    monkeypatch.setattr(CP, "prereg_names_permit_truth", lambda c: False)
+    monkeypatch.setattr(CP, "prereg_names_permit_truth", lambda c, city: False)
     with pytest.raises(SystemExit):  # at scoring, but the prereg did not name this source
         CP.check_allowed(fake_city(), 2020, 2024, at_scoring_case="c1")
-    monkeypatch.setattr(CP, "prereg_names_permit_truth", lambda c: True)
+    monkeypatch.setattr(CP, "prereg_names_permit_truth", lambda c, city: True)
     assert CP.check_allowed(fake_city(), 2020, 2024, at_scoring_case="c1")
     monkeypatch.setattr(CP, "case_scored", lambda cid: True)
     assert "c1 scored" in CP.check_allowed(fake_city(), 2020, 2024)
@@ -156,9 +156,10 @@ def test_prereg_flag_requires_primary_role(tmp_path, monkeypatch):
     monkeypatch.setattr(R, "CASE_OUT", tmp_path)
     (tmp_path / "c").mkdir()
     (tmp_path / "c" / "prereg.json").write_text(json.dumps({"permit_level_truth": {"source": "city_permits:austin", "role": "not used"}}))
-    assert not CP.prereg_names_permit_truth("c")
+    assert not CP.prereg_names_permit_truth("c", "austin")
     (tmp_path / "c" / "prereg.json").write_text(json.dumps({"permit_level_truth": {"source": "city_permits:austin", "role": "primary"}}))
-    assert CP.prereg_names_permit_truth("c")
+    assert CP.prereg_names_permit_truth("c", "austin")
+    assert not CP.prereg_names_permit_truth("c", "minneapolis")  # another city's source does not open this one
 
 
 # --- the D-107 scoring rule -----------------------------------------------------------------------------------------
@@ -208,3 +209,26 @@ def test_city_permit_sources_stay_out_of_make_data():
     from pathlib import Path
     ids = {s["id"] for s in yaml.safe_load(Path("pipeline/sources.yaml").read_text())["sources"] if s.get("city_permits_only")}
     assert ids == {CP.adapter(c).CITY["source_id"] for c in CP.ADAPTERS}
+
+
+def test_austin_caps_per_unit_permits_at_the_building():
+    base = {"work_class": "new_building", "structure": "2", "adu_type": "none", "status": "issued"}
+    rows = [{**base, "units_added": 2, "_master": "M1", "issue_date": "2024-01-01"},  # each side repeats the building's 2
+            {**base, "units_added": 2, "_master": "M1", "issue_date": "2024-01-02"},
+            {**base, "units_added": 1, "_master": "M2", "issue_date": "2024-01-01"},  # one permit per unit, 1 each
+            {**base, "units_added": 1, "_master": "M2", "issue_date": "2024-01-01"},
+            {**base, "units_added": 2, "_master": "M3", "issue_date": "2024-02-01"}]
+    assert sum(r["units_added"] for r in austin.cap_by_master(rows)) == 6
+
+
+def test_whole_file_sources_gate_every_year_they_hold(monkeypatch):
+    """Houston's spreadsheet holds 2004 on: asking for early years must still pass the gate for every later year."""
+    seen = []
+    monkeypatch.setattr(CP, "check_allowed", lambda city, a, b, s=None: seen.append((a, b)) or (_ for _ in ()).throw(SystemExit("stop")))
+    with pytest.raises(SystemExit):
+        CP.load("houston", 2005, 2006, "test")
+    assert seen == [(2004, 9999)]
+
+
+def test_minneapolis_adu_filter_skips_adult():
+    assert "'% ADU%'" not in minneapolis.ADU_WHERE and "'ADU%'" not in minneapolis.ADU_WHERE

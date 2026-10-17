@@ -21,7 +21,8 @@ import polars as pl
 from adapters.city_permits import canonical
 
 CITY = {"id": "houston", "name": "Houston city", "state": "48", "place_fips": "4835000", "county_fips": "48201",
-        "source_id": "city_permits_houston_summary", "summary_only": True}
+        "source_id": "city_permits_houston_summary", "summary_only": True,
+        "file_years": (2004, 9999)}  # one spreadsheet holding every year: the gate covers them all
 URL = ("https://data.houstontx.gov/dataset/525772a1-0b4b-4d55-9b43-4d3b589fe1b7/resource/"
        "c9cef716-4d81-4dac-9b05-d19acddf159f/download/summary_residential_permits.xlsx")
 FILENAME = "houston_summary_residential_permits.xlsx"
@@ -39,11 +40,14 @@ def _resolve(url: str) -> str:
         def redirect_request(self, *a, **k):
             return None
     try:
-        urllib.request.build_opener(NoRedirect).open(urllib.request.Request(url, headers={"User-Agent": user_agent()}), timeout=60)
-        return url
+        with urllib.request.build_opener(NoRedirect).open(urllib.request.Request(url, headers={"User-Agent": user_agent()}), timeout=60):
+            return url
     except urllib.error.HTTPError as e:
-        if e.code in (301, 302, 303, 307, 308) and e.headers.get("Location"):
-            return e.headers["Location"].replace("amazonaws.com:443/", "amazonaws.com/")
+        loc = e.headers.get("Location") or ""
+        if e.code in (301, 302, 303, 307, 308) and loc:
+            if not loc.startswith("https://s3.amazonaws.com"):
+                raise RuntimeError(f"houston summary: unexpected redirect target {loc.split('?')[0]}") from e
+            return loc.replace("amazonaws.com:443/", "amazonaws.com/")
         raise
 
 

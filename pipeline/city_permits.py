@@ -87,11 +87,12 @@ def case_scored(case_id: str) -> bool:
     return may_load_outcomes(case_id) and p.exists() and _committed_unchanged(p)
 
 
-def prereg_names_permit_truth(case_id: str) -> bool:
+def prereg_names_permit_truth(case_id: str, city_id: str) -> bool:
+    """The case's pre-registration names THIS city's permit source as its primary outcome."""
     from pipeline.retrocast import CASE_OUT
     p = CASE_OUT / case_id / "prereg.json"
     t = json.loads(p.read_text()).get("permit_level_truth") or {} if p.exists() else {}
-    return bool(t.get("source")) and t.get("role") == "primary"
+    return t.get("source") == f"city_permits:{city_id}" and t.get("role") == "primary"
 
 
 def outcome_years(case: dict) -> tuple[int, int]:
@@ -122,7 +123,7 @@ def check_allowed(city: dict, y0: int, y1: int, at_scoring_case: str | None = No
             continue
         if case_scored(c["id"]):
             passed.append(f"{c['id']} scored")
-        elif at_scoring_case == c["id"] and may_load_outcomes(c["id"]) and prereg_names_permit_truth(c["id"]):
+        elif at_scoring_case == c["id"] and may_load_outcomes(c["id"]) and prereg_names_permit_truth(c["id"], city["id"]):
             passed.append(f"{c['id']} scoring (prereg names permit-level truth)")
         else:
             raise SystemExit(f"{city['id']} {y0}–{y1}: outcome years of {c['id']} are sealed until its score.json is committed "
@@ -133,7 +134,10 @@ def check_allowed(city: dict, y0: int, y1: int, at_scoring_case: str | None = No
 def load(city_id: str, y0: int, y1: int, purpose: str, at_scoring_case: str | None = None, refetch: bool = False) -> pl.DataFrame:
     mod = adapter(city_id)
     city = mod.CITY
-    gates = check_allowed(city, y0, y1, at_scoring_case)  # before any request reaches the portal
+    # Whole-file sources (one spreadsheet or a fixed archive) download every year they hold whatever is asked for:
+    # the gate covers the years the fetch actually pulls, not only y0..y1.
+    f0, f1 = city.get("file_years", (y0, y1))
+    gates = check_allowed(city, min(y0, f0), max(y1, f1), at_scoring_case)  # before any request reaches the portal
     raw = RAW / city_id
     raw.mkdir(parents=True, exist_ok=True)
     marker = raw / f".fetched_{y0}_{y1}"
@@ -164,6 +168,7 @@ def measure(df: pl.DataFrame, name: str) -> dict:
         d = _issued(df).filter(pl.col("structure").is_in(["2", "3-4"]))
         by = {wc: int(d.filter(pl.col("work_class") == wc)["units_added"].sum()) for wc in sorted(set(d["work_class"]))}
         return {"value": int(d["units_added"].sum()), "by_work_class": by,
+                "by_structure": {st: int(d.filter(pl.col("structure") == st)["units_added"].sum()) for st in sorted(set(d["structure"]))},
                 "new_buildings_only": by.get("new_building", 0),
                 "adu_units_reported_separately": int(_issued(df).filter(pl.col("structure") == "adu")["units_added"].sum()),
                 "conversions_recorded_on_1_unit_occupancy": int(_issued(df).filter((pl.col("structure") == "1") & (pl.col("work_class") == "conversion"))["units_added"].sum()),
@@ -199,8 +204,8 @@ def truth_for_case(case: dict) -> dict | None:
     if not (is_adu or is_conv) or not place.get("geoid"):
         return None
     cid = city_for_place(place["geoid"])
-    if not cid or importlib.import_module(ADAPTERS[cid]).CITY.get("summary_only"):
-        return None
+    if not cid or importlib.import_module(ADAPTERS[cid]).CITY.get("summary_only") or sealed_reason(adapter(cid).CITY):
+        return None  # a sealed city's portal is never read, so it cannot be a case's truth
     return {"source": f"city_permits:{cid}", "measure": "adu_units" if is_adu else "units_2_4_incl_conversions",
             "rule": "D-107: ADU and conversion outcomes use permit-level truth where a usable city source exists; the BPS figure is reported beside it"}
 

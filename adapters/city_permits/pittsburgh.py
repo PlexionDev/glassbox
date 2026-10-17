@@ -31,10 +31,12 @@ import polars as pl
 from adapters.city_permits import canonical, polite_sleep
 
 CITY = {"id": "pittsburgh", "name": "Pittsburgh city", "state": "42", "place_fips": "4261000", "county_fips": "42003",
-        "source_id": "city_permits_pittsburgh"}
+        "source_id": "city_permits_pittsburgh",
+        "file_years": (2019, 2023)}  # the archive files listed in pittsburgh_files.json
 FILES = Path(__file__).with_name("pittsburgh_files.json")
 CRAWL_DELAY_S = 10
 ADU_RE = re.compile(r"ACCESSORY DWELLING|\bADU\b")
+NEW_RE = re.compile(r"\bNEW\b")
 CONV_RE = re.compile(r"CHANGE (IN|OF) USE|CONVERT|CONVERSION")
 
 
@@ -92,10 +94,10 @@ def classify(work: str, structure: str, desc: str) -> dict | None:
     struct = ("1" if "SINGLE" in s else "2" if "TWO" in s or "DUPLEX" in s else "3-4" if "THREE" in s or "FOUR" in s
               else "5+" if "MULTI" in s or "APART" in s else "unknown")
     if ADU_RE.search(d):
-        wc = "new_building" if "NEW" in w else "addition" if "ADDITION" in w and "ALTERATION" not in w else "conversion"
+        wc = "new_building" if NEW_RE.search(w) else "addition" if "ADDITION" in w and "ALTERATION" not in w else "conversion"
         return {"work_class": wc, "structure": "adu", "adu_type": {"new_building": "detached", "addition": "attached"}.get(wc, "conversion"),
                 "units_added": 1}
-    if "NEW" in w:
+    if NEW_RE.search(w):
         return {"work_class": "new_building", "structure": struct, "adu_type": "none", "units_added": {"1": 1, "2": 2}.get(struct, 0)}
     if CONV_RE.search(d) and struct in ("2", "3-4", "5+"):
         return {"work_class": "conversion", "structure": struct, "adu_type": "none", "units_added": 1 if struct == "2" else 0}

@@ -2205,18 +2205,18 @@
    },
    "after": {
     "rescores_informational": {
-     "mpls_2040_2019": "263 permit-level (2–3 family + 3–4 units incl. 38 conversion units) vs BPS 266; ADUs 137 separately; PIT 0.349 → 0.345",
-     "austin_home_2023": "733 vs BPS 507 (×1.45; PIT 0.103 → 0.239, inside the 80% range either way); secondary apartments 113 separately",
+     "mpls_2040_2019": "263 permit-level (2–3 family + 3–4 units incl. 38 conversion units) vs BPS 266; +14 units from conversions recorded on single-family occupancy (277 if counted); ADUs 134 separately; PIT 0.349 → 0.345",
+     "austin_home_2023": "538 vs BPS 507 (+6%; PIT 0.103 → 0.120); first run 733 counted per-unit permits that repeat the building's units (bug, fixed before push: capped per master permit); secondary apartments 113 separately",
      "houston_lot_size_2013": "25,720 city single-family summary vs BPS 25,422 (+1.2%)",
      "ca_adu_2017 (San Francisco only)": "840 DBI ADU units, all conversions, vs HCD San Francisco 755 (+11%)",
      "portland_rip_2020, Los Angeles": "not re-scored: no licence stated (pending terms)"
     },
     "calibration_rule": "not met: permit-level ADU-by-type truth covers 1 of 33 tuning counties (San Francisco); HCD counts stay",
     "golden": "fixtures 3/3 and live 7/7 match, no --accept",
-    "make_test": "pass (345 Python passed incl. 24 new in test_city_permits.py; TS suite pass)",
+    "make_test": "pass (Python incl. 27 tests in test_city_permits.py; TS suite pass)",
     "rules_gate": "pass"
    },
-   "note": "Wiring KEPT under the registered rule: (1) make test passes with the guard tests (unscored outcome window refused, sealed places and counties never contacted, California 2024–2025 and hold-out counties refused); (2) goldens match in both modes; (3) Rules Gate passes. Expected results vs outcome: (a) Minneapolis NOT above BPS as expected (263 vs 266: the city records fewer new 2–4 unit homes, 208, than BPS; conversions add 38 and alterations 15); (b) Austin outside the ±30% expectation (+45%); (c) Houston within ±15% (+1.2%); (d) San Francisco within ±30% (+11%), all conversions as expected; (e) as expected; (f) as expected (not adopted); (g) as expected. The misses in (a) and (b) are about the truth sources, not the wiring rule, and no score changes: the pre-registered scores stand. Pittsburgh (no case) parsed June 2019–2022 for coverage.",
+   "note": "Wiring KEPT under the registered rule: (1) make test passes with the guard tests (unscored outcome window refused, sealed places and counties never contacted, California 2024–2025 and hold-out counties refused); (2) goldens match in both modes; (3) Rules Gate passes. Expected results vs outcome: (a) Minneapolis not above BPS under the measure as coded (263 vs 266: the city records fewer new 2–4 unit homes, 208, than BPS; conversions add 38 and alterations 15); counting the 14 units from conversions recorded on single-family occupancy gives 277, above BPS — which reading matches the registered wording is a question for Paul; (b) Austin within ±30% (+6%) after the per-unit double count found in review was fixed (first run 733, +45%); (c) Houston within ±15% (+1.2%); (d) San Francisco within ±30% (+11%), all conversions as expected; (e) as expected; (f) as expected (not adopted); (g) as expected. The miss in (a), if any, is about the truth sources, not the wiring rule, and no score changes: the pre-registered scores stand. Pittsburgh (no case) parsed June 2019–2022 for coverage.",
    "closed": "2026-10-17"
   }
  ]

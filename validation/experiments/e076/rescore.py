@@ -29,9 +29,9 @@ OUT = Path(__file__).with_name("rescores.json")
 # (case, city, measure, years, what the permit-level measure is)
 PLAN = [
     ("mpls_2040_2019", "minneapolis", "units_2_4_incl_conversions", (2020, 2024),
-     "units added on permits for 2–3 family (TFD) and 3–4 unit buildings, new buildings and conversions; ADUs reported separately"),
+     "units added on permits for 2–3 family (TFD) and 3–4 unit buildings, new buildings and conversions; ADUs reported separately; conversions recorded on single-family occupancy (SFD) are reported beside it, not in the value"),
     ("austin_home_2023", "austin", "units_2_4_incl_conversions", (2024, 2025),
-     "units on building permits for two-family (R-103/C-103) and three-and-four-family (C-104) buildings; secondary apartments (ADUs) reported separately"),
+     "homes on new building permits for two-family (R-103/C-103) and three-and-four-family (C-104) buildings, capped per master permit at the building size; secondary apartments (ADUs) reported separately"),
     ("houston_lot_size_2013", "houston", "units_1_city_summary", (2014, 2018),
      "the city's own monthly single-family permit count (applied for; summary, not permit level)"),
     ("ca_adu_2017", "san_francisco", "adu_units", (2018, 2019),
@@ -77,10 +77,11 @@ def main() -> int:
                       "score_on_bps_as_registered": score_block(score["actual"], q),
                       "score_on_permit_level_informational": score_block(m["value"], q)}
         res["cases"][case_id] = entry
+    res["cases"]["houston_lot_size_2013"]["attribution"] = "Contains data from the City of Houston (ODC-BY 1.0)"
     res["not_rescored"] = NOT_RESCORED
     # The fit's tuning counties: every California county except the 21 hold-outs (production calibrates on 2022–2023).
-    names = pl.read_parquet(ROOT / "data/processed/ca_adu_county_year.parquet", columns=["county_name", "year"]).filter(
-        (pl.col("year") == 2022) & ~pl.col("county_name").str.replace(" County$", "").is_in(sorted(locked("adu_uptake"))))
+    names = pl.scan_parquet(ROOT / "data/processed/ca_adu_county_year.parquet").select("county_name", "year").filter(
+        (pl.col("year") == 2022) & ~pl.col("county_name").str.replace(" County$", "").is_in(sorted(locked("adu_uptake")))).collect()
     assert_adu_tuning_rows(names, "E-076 calibration rule (county names only)")
     tuning = sorted(set(names["county_name"]))
     res["calibration_rule"] = CP.calibration_rule(tuning)

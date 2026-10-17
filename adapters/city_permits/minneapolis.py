@@ -29,14 +29,16 @@ CITY = {"id": "minneapolis", "name": "Minneapolis city", "state": "27", "place_f
         "source_id": "city_permits_minneapolis"}
 LAYER = "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/CCS_Permits/FeatureServer/0"
 FIELDS = ["OBJECTID", "permitType", "occupancyType", "workType", "status", "issueDate", "dwellingUnitsNew", "dwellingUnitsEliminated"]
-ADU_WHERE = ("(UPPER(comments) LIKE '%ACCESSORY DWELLING%' OR UPPER(comments) LIKE '% ADU%' OR UPPER(comments) LIKE 'ADU%' "
-             "OR UPPER(comments) LIKE '%(ADU)%')")
+ADU_WHERE = ("(UPPER(comments) LIKE '%ACCESSORY DWELLING%' OR UPPER(comments) LIKE '% ADU %' OR UPPER(comments) LIKE '% ADU' "
+             "OR UPPER(comments) LIKE 'ADU %' OR UPPER(comments) LIKE '%(ADU)%' OR UPPER(comments) LIKE '% ADUS%' "
+             "OR UPPER(comments) LIKE '% ADU,%' OR UPPER(comments) LIKE '% ADU.%')")  # not 'ADULT'
 STRUCTURE = {"SFD": "1", "TH": "1", "TFD": "2", "3to4": "3-4", "MFD": "5+", "Mixed": "5+", "Comm": "5+", "Accessory": "adu"}
 TZ = ZoneInfo("America/Chicago")
 
 
 def _where(y0: int, y1: int, extra: str) -> str:
-    return (f"issueDate >= TIMESTAMP '{y0}-01-01 00:00:00' AND issueDate < TIMESTAMP '{y1 + 1}-01-01 00:00:00' "
+    # One day wider on each side (the layer stores UTC); `clean` keeps the local (Chicago) years y0..y1.
+    return (f"issueDate >= TIMESTAMP '{y0 - 1}-12-31 00:00:00' AND issueDate < TIMESTAMP '{y1 + 1}-01-02 00:00:00' "
             f"AND permitType IN ('Res','Commercial') AND {extra}")
 
 
@@ -71,9 +73,9 @@ def clean(raw_dir: Path, y0: int, y1: int) -> pl.DataFrame:
     adu = {r["OBJECTID"]: r for r in read_json_pages(sorted(raw_dir.glob(f"minneapolis_adu_{y0}_{y1}_*.json")))}
     rows = []
     for r in read_json_pages(sorted(raw_dir.glob(f"minneapolis_units_{y0}_{y1}_*.json"))):
-        if r["OBJECTID"] not in adu and r.get("issueDate"):
+        if r["OBJECTID"] not in adu and r.get("issueDate") and y0 <= _date(r["issueDate"]).year <= y1:
             rows.append({**classify(r, False), "issue_date": _date(r["issueDate"]), "permit_type": f"{r.get('permitType')}/{r.get('occupancyType')}/{r.get('workType')}"})
     for r in adu.values():
-        if r.get("issueDate"):
+        if r.get("issueDate") and y0 <= _date(r["issueDate"]).year <= y1:
             rows.append({**classify(r, True), "issue_date": _date(r["issueDate"]), "permit_type": f"{r.get('permitType')}/{r.get('occupancyType')}/{r.get('workType')}"})
     return canonical(rows, CITY)

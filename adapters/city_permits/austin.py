@@ -9,7 +9,8 @@ Why:    Austin's HOME retrocast (austin_home_2023) is scored on Census BPS 2–4
         secondary apartments (ADUs) and conversions.
 Source: data.austintexas.gov dataset 3syk-w9eu (Socrata). Licence: "Public Domain U.S. Government"
         (https://www.usa.gov/government-works), from the dataset's own metadata.
-Limits: secondary apartments are not split into detached and attached; conversions are recognised only from the
+Limits: units of one master permit and building class are capped at the building size (one permit per unit
+        repeats the building's units); secondary apartments are not split into detached and attached; conversions are recognised only from the
         description (garage or space converted to an ADU) or a remodel/addition permit on a multi-unit class; housing
         units on remodel permits count the building's homes, not homes added, so they are not used.
 Sealing: Austin's 2024–2025 outcome years were sealed until austin_home_2023 was scored (score.json on
@@ -30,7 +31,7 @@ DOMAIN, DATASET = "data.austintexas.gov", "3syk-w9eu"
 NEW_CLASSES = {"R- 101": "1", "C- 101": "1", "R- 102": "adu", "R- 103": "2", "C- 103": "2", "C- 104": "3-4",
                "C- 105": "5+", "C- 106": "5+"}
 ADU_TEXT = "upper(description) like '%ACCESSORY DWELLING%' OR upper(description) like '%ADU %' OR upper(description) like '% ADU'"
-SELECT = f"issue_date,permit_class,work_class,housing_units,status_current,case({ADU_TEXT}, 'Y', true, 'N') as adu_text"
+SELECT = f"masterpermitnum,issue_date,permit_class,work_class,housing_units,status_current,case({ADU_TEXT}, 'Y', true, 'N') as adu_text"
 
 
 def _stem(y0: int, y1: int) -> str:
@@ -66,10 +67,29 @@ def classify(r: dict) -> dict | None:
     return None  # a new-class row with another work class (repair, demolition): not a home added
 
 
+BUILDING_CAP = {"2": 2, "3-4": 4}
+
+
+def cap_by_master(rows: list[dict]) -> list[dict]:
+    """A two-family (or 3–4 family) building is often filed as one permit per unit under one master permit, each
+    permit carrying the BUILDING's housing units (E-076 review: 88 masters of two permits each recorded 2 + 2). The homes
+    of one master permit and class are therefore capped at the building size: the first permit keeps
+    min(cap, sum), the others 0."""
+    groups: dict[tuple, list[dict]] = {}
+    for r in rows:
+        if r["work_class"] == "new_building" and r["structure"] in BUILDING_CAP and r.get("_master"):
+            groups.setdefault((r["_master"], r["structure"]), []).append(r)
+    for (_, st), g in groups.items():
+        total = min(BUILDING_CAP[st], sum(x["units_added"] for x in g))
+        for i, x in enumerate(sorted(g, key=lambda x: str(x["issue_date"]))):
+            x["units_added"] = total if i == 0 else 0
+    return rows
+
+
 def clean(raw_dir: Path, y0: int, y1: int) -> pl.DataFrame:
     rows = []
     for r in read_json_pages(sorted(raw_dir.glob(_stem(y0, y1) + "_*.json"))):
         c = classify(r)
         if c:
-            rows.append({**c, "issue_date": r["issue_date"], "permit_type": r.get("permit_class")})
-    return canonical(rows, CITY)
+            rows.append({**c, "issue_date": r["issue_date"], "permit_type": r.get("permit_class"), "_master": r.get("masterpermitnum")})
+    return canonical(cap_by_master(rows), CITY)
