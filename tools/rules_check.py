@@ -201,34 +201,118 @@ def python_licenses() -> list[tuple[str, str, str]]:
     return [(p["Name"], p["Version"], p["License"]) for p in json.loads(proc.stdout)]
 
 
-def npm_licenses() -> list[tuple[str, str, str]]:
-    """Every package in package-lock.json (runtime, dev and optional) with its declared license."""
-    lock = json.loads((ROOT / "package-lock.json").read_text())
+COPYLEFT = re.compile(CONFIG.get("license_copyleft_pattern", r"GPL|MPL|EUPL|CC-BY|SSPL|CPAL|OSL|CDDL|EPL"), re.IGNORECASE)
+UNSUPPORTED_LOCKFILES = ("yarn.lock", "pnpm-lock.yaml", "bun.lockb", "bun.lock")
+
+
+def lockfiles() -> dict[str, list[str]]:
+    """Every dependency lockfile in the repository (tracked, staged or untracked and not ignored), by kind."""
+    names = git("ls-files", "--cached", "--others", "--exclude-standard").splitlines()
+    out: dict[str, list[str]] = {"npm": [], "uv": [], "unsupported": []}
+    for f in sorted(set(names)):
+        base = f.rsplit("/", 1)[-1]
+        if not (ROOT / f).is_file():
+            continue
+        if base == "package-lock.json":
+            out["npm"].append(f)
+        elif base == "uv.lock":
+            out["uv"].append(f)
+        elif base in UNSUPPORTED_LOCKFILES:
+            out["unsupported"].append(f)
+    return out
+
+
+def license_text(value: object) -> str:
+    """A package.json/lockfile license field as one string: str, {type}, or a list of either."""
+    if isinstance(value, str):
+        return value
+    if isinstance(value, dict):
+        return license_text(value.get("type", ""))
+    if isinstance(value, list):
+        parts = [license_text(v) for v in value]
+        return " OR ".join(p for p in parts if p) if all(parts) else ""
+    return ""
+
+
+def npm_lock_rows(lock: dict) -> list[tuple[str, str, str]]:
+    """Every package in an npm lockfile (runtime, dev, optional and platform-specific) with its declared license."""
     rows = []
-    for path, info in lock["packages"].items():
-        if not path:
-            continue  # the root project itself
+    for path, info in lock.get("packages", {}).items():
+        if not path or info.get("link"):
+            continue  # the root project itself, or a link to a folder in this repo
         name = path.rsplit("node_modules/", 1)[-1]
-        rows.append((name, info.get("version", "?"), info.get("license", "")))
+        rows.append((name, info.get("version", "?"), license_text(info.get("license", ""))))
     return rows
 
 
+def npm_licenses(lockfile: str = "package-lock.json") -> list[tuple[str, str, str]]:
+    return npm_lock_rows(json.loads((ROOT / lockfile).read_text()))
+
+
+def uv_lock_packages(text: str) -> list[tuple[str, str]]:
+    """(name, version) of every third-party package in a uv.lock (the project itself is left out)."""
+    import tomllib
+    out = []
+    for p in tomllib.loads(text).get("package", []):
+        src = p.get("source", {})
+        if "virtual" in src or "editable" in src:
+            continue
+        out.append((p["name"], str(p.get("version", "?"))))
+    return out
+
+
+def norm_py(name: str) -> str:
+    return re.sub(r"[-_.]+", "-", name).lower()
+
+
+def check_license(r: "Result", eco: str, where: str, name: str, version: str, lic: str) -> None:
+    if license_ok(lic) or excepted(eco, name, version):
+        return
+    if not lic.strip() or lic.strip().upper() in ("UNKNOWN", "NONE") or lic.upper().startswith("SEE LICENSE"):
+        why = "licence missing or unknown"
+    elif COPYLEFT.search(lic):
+        why = f"copyleft or share-alike licence '{lic}'"
+    else:
+        why = f"'{lic}' not on allowlist"
+    r.fail(f"{where}: {eco} {name}@{version}: {why}; ask Paul, and record approval in tools/rules/license-exceptions.yaml")
+
+
 def r2_licenses() -> Result:
+    """Licenses of every dependency in every lockfile: package-lock.json files, uv.lock, and the installed Python set."""
     r = Result("R2", "Dependency licenses permissive")
     checked = 0
-    for eco, fetch in (("python", python_licenses), ("npm", npm_licenses)):
+    locks = lockfiles()
+    for f in locks["unsupported"]:
+        r.fail(f"{f}: lockfile type not covered by the license check; use package-lock.json or uv.lock")
+    if not locks["npm"]:
+        r.fail("no package-lock.json found")
+    for f in locks["npm"]:
         try:
-            rows = fetch()
-        except (subprocess.CalledProcessError, FileNotFoundError) as exc:
-            r.fail(f"{eco}: could not list licenses ({exc}); run `make setup` first")
+            rows = npm_licenses(f)
+        except (OSError, ValueError) as exc:
+            r.fail(f"{f}: cannot read ({exc})")
             continue
         for name, version, lic in rows:
             checked += 1
-            if license_ok(lic) or excepted(eco, name, version):
-                continue
-            r.fail(f"{eco} {name}@{version}: '{lic}' not on allowlist — ask Paul; "
-                   "record approval in tools/rules/license-exceptions.yaml")
-    r.details.insert(0, f"{checked} packages checked")
+            check_license(r, "npm", f, name, version, lic)
+    try:
+        py_rows = python_licenses()
+    except (subprocess.CalledProcessError, FileNotFoundError) as exc:
+        r.fail(f"python: could not list licenses ({exc}); run `make setup` first")
+        py_rows = []
+    for name, version, lic in py_rows:
+        checked += 1
+        check_license(r, "python", "installed environment", name, version, lic)
+    installed = {norm_py(n) for n, _, _ in py_rows}
+    for f in locks["uv"]:
+        for name, version in uv_lock_packages((ROOT / f).read_text()):
+            if norm_py(name) in installed:
+                continue  # its license was read from the installed package above
+            checked += 1  # in the lockfile but not installed here (platform-specific): needs an explicit approval
+            if not excepted("python", name, version):
+                r.fail(f"{f}: python {name}@{version} is in the lockfile but not installed, so its licence cannot be read; "
+                       "record its licence in tools/rules/license-exceptions.yaml")
+    r.details.insert(0, f"{checked} packages checked across {len(locks['npm'])} npm lockfile(s) and {len(locks['uv'])} uv.lock")
     return r
 
 

@@ -124,3 +124,7 @@ copy_allow_phrases: ["Predicted statewide zoning", "DDOT/SMART", "SMART URL", "r
 
 # Paths never scanned (generated / vendored).
 skip_dirs: [".git", "node_modules", ".venv", "data/raw", "data/processed", "outputs", ".pytest_cache", "dist", "build", "out"]
+
+# R2 — licence families named in failure messages as "copyleft or share-alike".
+# The allowlist above is what decides pass or fail; this only labels the cause.
+license_copyleft_pattern: 'GPL|MPL|EUPL|CC-BY|SSPL|CPAL|OSL|CDDL|EPL'

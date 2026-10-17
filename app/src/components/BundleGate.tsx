@@ -1,4 +1,3 @@
-"use client";
 /**
  * Loads the frozen-run bundle in the browser and passes it to children.
  * Shows the fixture label above anything built from a fixture bundle, and the
@@ -8,8 +7,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import type { Bundle } from "../../lib/contract.ts";
 import { BundleError, fetchReader, loadBundle } from "../../lib/loader.ts";
 
-const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-export const BUNDLE_URL = `${BASE}/fixtures/frozen-run-fixture`;
+export const BUNDLE_URL = `${import.meta.env.BASE_URL}fixtures/frozen-run-fixture`;
 
 export function BundleGate({ children }: { children: (b: Bundle) => ReactNode }) {
   const [bundle, setBundle] = useState<Bundle | null>(null);

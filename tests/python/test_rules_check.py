@@ -161,3 +161,60 @@ def test_r5_reads_gzip_fixtures(monkeypatch):
     at = "@"
     monkeypatch.setattr(rules_check, "file_bytes", lambda p: gzip.compress(f"a,b\nx{at}gmail.com,1\n".encode()))
     assert "gmail.com" in rules_check.gzip_text("data/sample/x/y.csv.gz")
+
+
+# ---- R2 over lockfiles (every lockfile; copyleft and missing licenses fail) ----
+
+def _failures(lock: dict) -> list[str]:
+    r = rules_check.Result("R2", "t")
+    for name, version, lic in rules_check.npm_lock_rows(lock):
+        rules_check.check_license(r, "npm", "synthetic-lock.json", name, version, lic)
+    return r.details
+
+
+def test_synthetic_npm_lock_with_lgpl_entry_fails():
+    lock = {"packages": {"": {}, "node_modules/good": {"version": "1.0.0", "license": "MIT"},
+                         "node_modules/bad": {"version": "2.0.0", "license": "LGPL-3.0-or-later", "optional": True}}}
+    out = _failures(lock)
+    assert len(out) == 1 and "bad@2.0.0" in out[0] and "copyleft" in out[0]
+
+
+def test_synthetic_npm_lock_with_missing_license_fails():
+    lock = {"packages": {"node_modules/nolicense": {"version": "1.0.0"},
+                         "node_modules/unknown": {"version": "1.0.0", "license": "UNKNOWN"}}}
+    out = _failures(lock)
+    assert len(out) == 2 and all("missing or unknown" in o for o in out)
+
+
+def test_share_alike_and_platform_packages_count():
+    lock = {"packages": {"node_modules/@img/sharp-libvips-darwin-arm64": {"version": "1", "license": "LGPL-3.0-or-later", "optional": True},
+                         "node_modules/caniuse-lite": {"version": "1", "license": "CC-BY-4.0"},
+                         "node_modules/ok": {"version": "1", "license": "Apache-2.0"}}}
+    assert len(_failures(lock)) == 2
+
+
+def test_license_object_and_list_forms():
+    assert rules_check.license_text({"type": "MIT"}) == "MIT"
+    assert rules_check.license_text([{"type": "MIT"}, "Apache-2.0"]) == "MIT OR Apache-2.0"
+    assert rules_check.license_text(None) == ""
+
+
+def test_uv_lock_packages_skip_the_project_itself():
+    text = '''
+[[package]]
+name = "proj"
+version = "0.1.0"
+source = { virtual = "." }
+
+[[package]]
+name = "colorama"
+version = "0.4.6"
+source = { registry = "https://pypi.org/simple" }
+'''
+    assert rules_check.uv_lock_packages(text) == [("colorama", "0.4.6")]
+
+
+def test_repo_lockfiles_are_all_found():
+    locks = rules_check.lockfiles()
+    assert "package-lock.json" in locks["npm"] and "app/package-lock.json" in locks["npm"]
+    assert locks["uv"] == ["uv.lock"] and locks["unsupported"] == []

@@ -1,4 +1,3 @@
-"use client";
 /**
  * District map: polygons shaded by a chosen measure. MapLibre GL, no basemap
  * and no tile service; district polygons only. A table below carries the same
@@ -52,7 +51,7 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
     if (!el.current || !bundle.geometry) return;
     let dead = false;
     void import("maplibre-gl").then((maplibregl) => {
-      maplibregl.setWorkerUrl(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/vendor/maplibre-gl-worker.mjs`);
+      maplibregl.setWorkerUrl(`${import.meta.env.BASE_URL}vendor/maplibre-gl-worker.mjs`);
       if (dead || !el.current) return;
       const m = new maplibregl.Map({
         container: el.current,

@@ -1,4 +1,3 @@
-"use client";
 /**
  * Chamber view: districts of one chamber with each bill's median and 80%
  * range, House bill and Senate bill side by side.
