@@ -11,12 +11,12 @@ Why:    Every key range must be traceable to the whole credible literature, not 
 Method: DerSimonian-Laird random-effects pooling (DerSimonian & Laird 1986) where at least three estimates share
         quantity and units and each has a standard error (reported, or recovered from a 95% CI or a t statistic):
         Q = sum w(y - y_FE)^2, tau^2 = max(0, (Q - (k - 1)) / (sum w - sum w^2 / sum w)), weights 1/(v + tau^2);
-        95% CI with the normal quantile; 95% new-study interval mu +/- t_{k-2} sqrt(tau^2 + SE^2) (Higgins,
+        95% CI with the normal quantile; 95% prediction interval mu +/- t_{k-2} sqrt(tau^2 + SE^2) (Higgins,
         Thompson & Spiegelhalter 2009); I^2 = max(0, (Q - (k - 1)) / Q). On the log scale when the group says so
         (ratios, elasticities that are positive by construction), back-transformed for display. Otherwise a range
         synthesis: n, min, quartiles, median, max of the included estimates, with the reason pooling is not valid.
         Pure Python (no numpy): the t quantile comes from the regularized incomplete beta function by bisection.
-Compare: protocol rule. A Glassbox range DEVIATES if (a) its central value is outside the 95% new-study interval
+Compare: protocol rule. A Glassbox range DEVIATES if (a) its central value is outside the 95% prediction interval
         (pooled) or the min-max of included estimates (range), (b) it excludes the pooled estimate or the median, or
         (c) it is narrower than the pooled 95% CI or the interquartile range of the estimates.
 Usage:  uv run python -m pipeline.evidence          # recompute and render
