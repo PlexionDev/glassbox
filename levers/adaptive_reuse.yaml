@@ -1,5 +1,5 @@
 # Lever library entry (levers/README.md, D-103). Implemented as an off-by-default scenario (E-091, D-127):
-# node cli/run.ts --state 42 --office-conversion market|cap_pdcp|budget_pdcp|full_gap ; parameters in
+# node cli/run.ts --state 42 --office-conversion market|cap_pdcp|budget_pdcp|full_gap (E-092 layers, E-097 design); parameters in
 # assumptions/levers/office_conversion.yaml. Pennsylvania only; other states (New Hampshire included) are not estimated.
 schema_version: 1
 id: adaptive_reuse
@@ -54,8 +54,9 @@ mechanisms:
   - mechanism: M6
     change: >-
       Office floor area converted to homes: convertible stock (gross sq ft) × share of buildings that convert ÷ gross
-      sq ft per home × a yearly pace (cumulative ≤ 1) × county demand absorption; homes
-      counted when conversion starts, on their own line (not new-construction permits).
+      sq ft per home × a yearly pace (cumulative ≤ 1) × county demand absorption for homes that pencil without a grant;
+      programme-funded homes come from the whole convertible stock up to a programme capacity per downtown (E-097);
+      homes counted when conversion starts, on their own line (not new-construction permits).
     direction: raises
     inputs:
       - {kind: flag, id: office-conversion}
@@ -65,6 +66,7 @@ mechanisms:
       - {kind: parameter, id: oc_stock_share_philadelphia, file: assumptions/levers/office_conversion.yaml}
       - {kind: parameter, id: oc_gsf_per_home, file: assumptions/levers/office_conversion.yaml}
       - {kind: parameter, id: oc_pace_per_year, file: assumptions/levers/office_conversion.yaml}
+      - {kind: parameter, id: oc_programme_homes_per_year, file: assumptions/levers/office_conversion.yaml, note: "E-097 capacity: 108 / 121 / 217 homes a year per downtown, URA PDCP approvals (register PGH-URA-PDCP-2023)"}
     range:
       basis: judgment
       value: 0.35
@@ -74,8 +76,10 @@ mechanisms:
         County office inventories are commercial data (not used). Pittsburgh: the Allegheny Institute's downtown class
         B inventory (5.35 million sq ft, Q3 2025) × a judgment share 0.2-0.6; Philadelphia: Center City office floor area
         built before 1980 (29.5 million sq ft, City of Philadelphia OPA aggregate query) × a judgment share 0.05-0.20.
-        Gross sq ft per home 950-1,250 around Harvard JCHS's 1,012 and 1,185 (one project). Pace 4-12% a year
-        (Pittsburgh's programme funded about 120 homes a year). The Hamilton Project paper is the cited method only;
+        Gross sq ft per home 950-1,250 around Harvard JCHS's 1,012 and 1,185 (one project). Pace 4-12% a year for the
+        unfunded market (judgment); programme capacity 108 / 121 / 217 homes a year per downtown from the PDCP's
+        approval years 2024 and 2025 and its average since the January 2023 launch (a funding-limited record read as
+        capacity: judgment, bias low; Philadelphia given Pittsburgh's capacity: judgment). The Hamilton Project paper is the cited method only;
         none of its figures is used (D-128).
   - mechanism: M3
     change: >-
@@ -110,6 +114,9 @@ mechanisms:
       - {kind: parameter, id: oc_rent_limit60_philadelphia, file: assumptions/levers/office_conversion.yaml}
       - {kind: parameter, id: oc_lerta_mills, file: assumptions/levers/office_conversion.yaml}
       - {kind: parameter, id: oc_lerta_assessment_ratio, file: assumptions/levers/office_conversion.yaml}
+      - {kind: parameter, id: oc_mix_studio, file: assumptions/levers/office_conversion.yaml, note: "E-097 unit mix (judgment), with oc_mix_2br and oc_mix_3br; limits at IRC 42(g)(2)(C) occupancy"}
+      - {kind: parameter, id: oc_mix_2br, file: assumptions/levers/office_conversion.yaml}
+      - {kind: parameter, id: oc_mix_3br, file: assumptions/levers/office_conversion.yaml}
       - {kind: parameter, id: opex_vacancy_share, file: assumptions/scenarios.yaml}
       - {kind: parameter, id: risk_premium_small_builder, file: assumptions/scenarios.yaml}
     range:
@@ -127,8 +134,8 @@ mechanisms:
 evidence:
   grade: limited
   reason: >-
-    Values, rents, efficiency and unit size are published figures; the convertible stock, pace, deep-floor share and
-    required-return premium are judgment; the only programme with outcome data (Pittsburgh's PDCP) is small and stacks
+    Values, rents, efficiency and unit size are published figures; the programme capacity is the PDCP's approval
+    record; the convertible stock, pace, deep-floor share, unit mix and required-return premium are judgment; the only programme with outcome data (Pittsburgh's PDCP) is small and stacks
     other subsidies, so the subsidy per home cannot be checked one-for-one.
   provisional: false
 limits:
@@ -136,9 +143,10 @@ limits:
   - Pennsylvania only (downtown Pittsburgh and Center City Philadelphia). Other Pennsylvania downtowns and New Hampshire are not estimated (no sourced office value, rent or convertible stock).
   - Programmes pay exactly each building's remaining gap and nothing to buildings that pencil anyway, so the grant per added home is a lower bound for a real programme.
   - "Layers (E-092): historic eligibility is a judgment share, not a building list; the Pennsylvania credit's 20 million USD statewide limit is reported, not enforced; the LIHTC bond test, the historic credit's reduction of LIHTC basis (IRC 50(c)) and QCT/DDA status are not modeled (boost judgment 1.0-1.3); Philadelphia's own abatement and the 30% Pennsylvania workforce rate are not modeled; LERTA uses its 10%-at-50%-AMI option only."
-  - "The ACS rent medians cover all unit sizes while the LIHTC and LERTA limits are for two-bedroom (3-person) homes, so set-aside rent losses are understated (layers look better); LERTA assesses the improvement at market value even with LIHTC rents and pools its cap over the three taxing bodies; set-aside losses are capitalised without end (LERTA's term is 10 years). Public cost is the present value at the 10-year Treasury."
+  - "LIHTC and LERTA limits are weighted by a judgment unit mix (E-097; studio 0.10-0.30, 2-bedroom 0.20-0.40, 3-bedroom 0-0.10) at IRC 42(g)(2)(C) occupancy (applied to LERTA's limit by judgment) with HUD's household-size factors (not re-read from the FY2026 file; rounding ignored), against all-size ACS rent medians; LERTA assesses the improvement at market value even with LIHTC rents and pools its cap over the three taxing bodies; set-aside losses are capitalised without end (LERTA's term is 10 years). Public cost is the present value at the 10-year Treasury."
   - "Rents are ACS 2020-2024 medians of homes built 2010 or later in a few downtown tracts (Pittsburgh: min, median and max of three values; Philadelphia: 10th, 50th and 90th percentiles of ten); converted buildings keep their original year built in the ACS, so these are new-construction rents. Acquisition is per office sq ft read as per gross sq ft."
   - Acquisition price and rent are market-level, not building-level; deep floor plates raise cost but their lower efficiency is not modeled; no office-market or apartment-market feedback beyond county absorption.
+  - "Programme capacity (E-097) is the PDCP's funding-limited award pace from URA releases that precede the board votes (minutes not read; bias low), applied per downtown with Philadelphia given Pittsburgh's; funded homes are spread evenly over the years; the capacity binds full_gap, not the PDCP-sized budget. A building that pencils with the layers alone waits for the pace while one needing a small grant does not (layered homes P50 0)."
   - Not with --place or --as-of; homes are counted when conversion starts (about 30 months to complete).
 bias:
   direction: unknown
@@ -160,7 +168,12 @@ cross_check:
     not close the gap. Per-unit cost: modeled conversion cost per home 250,396 (196,149-351,604) vs Harvard JCHS slide
     10 (one project, two buildings): 201,368 and 243,028 USD a home at 199 and 205 USD per gross sq ft (verified).
     Pittsburgh-only budget (as the real programme): 227 homes (150-375) at 72,433 USD of grant a home with all
-    layers, 150 (109-227) at 109,687 without; lowest remaining gap first. Crude; no causal comparison.
+    layers, 150 (109-227) at 109,687 without; lowest remaining gap first. E-097 (D-133; funded buildings bypass
+    the pace up to the programme capacity; unit-mix limits): Pittsburgh-only 263 homes (166-507) at 62,695 USD of
+    grant and 136,456 public money a home with all layers (bypass alone 287 at 57,440; unit mix alone 213 at
+    77,287), 172 (120-286) at 96,041 without; statewide budget_pdcp with all layers 384 (219-779) at 42,923. The
+    capacity range comes from the same PDCP record, so this comparison is not independent of it. Crude; no causal
+    comparison.
   retrocast: null
-records: [D-105, D-127, D-128, E-091, E-092]
+records: [D-105, D-127, D-128, D-133, E-091, E-092, E-097]
 last_reviewed: "2026-10-17"

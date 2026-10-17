@@ -1,12 +1,12 @@
-/** Office-to-residential conversion (E-091, E-092): closed forms, mixture, programme order, budget, layers, register. */
+/** Office-to-residential conversion (E-091, E-092, E-097): closed forms, mixture, programme order, budget, layers, register, capacity, unit mix. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { parse } from "yaml";
 import {
-  COST_GRID, LAYER_TERMS, OFFICE_CONVERSION_VARIANTS, OFFICE_LAYERS, OFFICE_LAYER_REGISTER, PA_OFFICE_MARKETS, annuity, buildingCostGrid, layerValues,
+  COST_GRID, HUD_SIZE_FACTOR, LAYER_TERMS, bedroomLimitRatio, unitMixLimitRatio, OFFICE_CONVERSION_VARIANTS, OFFICE_LAYERS, OFFICE_LAYER_REGISTER, PA_OFFICE_MARKETS, annuity, buildingCostGrid, layerValues,
   parseOfficeLayers, pooledRange, runOfficeConversion, triangularQuantile, validateAssumptions,
-  type AssumptionFile, type Draws, type OfficeConversionVariant, type OfficeLayer,
+  type AssumptionFile, type Draws, type OfficeConversionVariant, type OfficeFundedPace, type OfficeLayer, type OfficeRentLimits,
 } from "../../model/index.ts";
 
 const D = 3;
@@ -21,15 +21,20 @@ function params(over: Record<string, number | number[]> = {}): Draws {
     oc_qre_share: [0.8, 0.875, 0.95], oc_fed_htc_price: [0.8, 0.875, 0.95], oc_pa_htc_price: [0.7, 0.8, 0.9], oc_homes_per_project: [65, 140, 225],
     oc_lihtc_price: [0.8, 0.875, 0.95], oc_lihtc_basis_boost: [1, 1.15, 1.3], oc_rent_limit60_pittsburgh: 1491, oc_rent_limit50_pittsburgh: 1242.5,
     oc_rent_limit60_philadelphia: 1657.5, oc_rent_limit50_philadelphia: 1381.25, oc_lerta_mills: [26.35, 26.8, 27.31], oc_lerta_assessment_ratio: [0.6, 0.8, 1],
-    oc_grant_cap_usd: [45139, 50692, 53456], oc_budget_usd: 16475000, opex_vacancy_share: [0.25, 0.32, 0.4], risk_premium_small_builder: [0.03, 0.035, 0.04],
+    oc_grant_cap_usd: [45139, 50692, 53456], oc_budget_usd: 16475000, oc_programme_homes_per_year: [108, 121, 217],
+    oc_mix_studio: [0.1, 0.2, 0.3], oc_mix_2br: [0.2, 0.3, 0.4], oc_mix_3br: [0, 0.05, 0.1], opex_vacancy_share: [0.25, 0.32, 0.4], risk_premium_small_builder: [0.03, 0.035, 0.04],
     ...over,
   };
   return new Map(Object.entries(base).map(([k, v]) => [k, Array.isArray(v) ? Float64Array.from(v) : fill(v)]));
 }
 const years = [2027, 2028, 2029, 2030, 2031];
 const markets = (absorb = 1) => PA_OFFICE_MARKETS.map((m) => ({ ...m, absorption: fill(absorb) }));
-const run = (v: OfficeConversionVariant, p = params(), layers: OfficeLayer[] = [], treasury = 0.043, absorb = 1) =>
-  runOfficeConversion({ markets: markets(absorb), variant: v, layers, treasury10y: treasury, years, draws: D, params: p });
+// The E-091/E-092 tests run under E-092's rules (funded buildings take the pace slice; two-bedroom limits); E-097's
+// defaults are tested below with `run97`.
+const run = (v: OfficeConversionVariant, p = params(), layers: OfficeLayer[] = [], treasury = 0.043, absorb = 1, fundedPace: OfficeFundedPace = "pace", rentLimits: OfficeRentLimits = "two_bedroom") =>
+  runOfficeConversion({ markets: markets(absorb), variant: v, layers, treasury10y: treasury, years, draws: D, params: p, fundedPace, rentLimits });
+const run97 = (v: OfficeConversionVariant, p = params(), layers: OfficeLayer[] = [], absorb = 1) =>
+  runOfficeConversion({ markets: markets(absorb), variant: v, layers, treasury10y: 0.043, years, draws: D, params: p });
 const one = { oc_cost_body_min: 200, oc_cost_body_mode: 200, oc_cost_body_max: 200.000001, oc_cost_deep_min: 200, oc_cost_deep_mode: 200, oc_cost_deep_max: 200.000001 };
 
 test("cost mixture: grid weights sum to 1; triangular quantiles hit min, mode and max; the tail raises the median", () => {
@@ -197,4 +202,87 @@ test("layered homes stay out of programme homes and spend; public cost is the pr
     opex: 0.32, r: 0.088, lertaApplies: true, qreShare: 0.9, fedPrice: 0.9, paPrice: 0.8, homesPerProject: 1000, lihtcPrice: 0.9, lihtcBoost: 1, mills: 26.8, assessRatio: 1, publicRate: 0.043 };
   const capped = layerValues(base);
   assert.ok(Math.abs(capped.publicCost.lerta - (750000 / 1000) * annuity(0.043, 10)) < 1e-6); // 750 a home a year < 0.0268 × 400,000
+});
+
+test("E-097 unit mix: bedroom limit ratios follow 42(g)(2)(C) occupancy and HUD's size factors; the mix lowers the limits and never raises a gap's layer value", () => {
+  assert.equal(HUD_SIZE_FACTOR[4], 1);
+  assert.ok(Math.abs(bedroomLimitRatio(0) - 0.7 / 0.9) < 1e-12);
+  assert.ok(Math.abs(bedroomLimitRatio(1) - 0.75 / 0.9) < 1e-12);
+  assert.equal(bedroomLimitRatio(2), 1);
+  assert.ok(Math.abs(bedroomLimitRatio(3) - 1.04 / 0.9) < 1e-12);
+  assert.equal(unitMixLimitRatio(0, 1, 0), 1);
+  // Pittsburgh 60%: studio 1,159.67, 1-bedroom 1,242.50, 3-bedroom 1,722.93 a month from the 3-person 1,491.
+  assert.ok(Math.abs(1491 * bedroomLimitRatio(1) - 1242.5) < 1e-9);
+  const centre = unitMixLimitRatio(0.2, 0.3, 0.05);
+  assert.ok(Math.abs(centre - (0.2 * 0.7 + 0.45 * 0.75 + 0.3 * 0.9 + 0.05 * 1.04) / 0.9) < 1e-12 && centre < 1);
+  // Lower limits mean more rent lost on set-asides: with LIHTC and LERTA, gaps after layers are no lower than with two-bedroom limits.
+  const two = run("full_gap", params(), ["lihtc", "lerta"]), mix = run("full_gap", params(), ["lihtc", "lerta"], 0.043, 1, "pace", "unit_mix");
+  for (const [i, m] of mix.markets.entries()) m.gapAfter.forEach((a, d) => a.forEach((x, k) => { assert.ok(x >= two.markets[i]!.gapAfter[d]![k]! - 1e-6); assert.ok(x <= m.gapBefore[d]![k]! + 1e-6); }));
+  for (const m of mix.markets) for (let d = 0; d < D; d++) assert.ok(m.limitRatio[d]! < 1 && m.limitRatio[d]! > 0.75);
+  // With no layers the mix changes nothing.
+  const a = run("full_gap"), b = run("full_gap", params(), [], 0.043, 1, "pace", "unit_mix");
+  for (let d = 0; d < D; d++) assert.equal(a.added.stateTotalDraws[d], b.added.stateTotalDraws[d]);
+});
+
+test("E-097 pace bypass: funded homes come from the whole stock, smallest gap first, within capacity, budget and stock; the unfunded market keeps the pace", () => {
+  for (const layers of [[], [...OFFICE_LAYERS]] as OfficeLayer[][]) {
+    const all = Object.fromEntries((Object.keys(OFFICE_CONVERSION_VARIANTS) as OfficeConversionVariant[]).map((v) => [v, run97(v, params(), layers)])) as Record<OfficeConversionVariant, ReturnType<typeof run97>>;
+    const legacy = run("full_gap", params(), layers, 0.043, 1, "pace", "unit_mix");
+    for (let d = 0; d < D; d++) {
+      for (const v of Object.keys(all) as OfficeConversionVariant[]) {
+        // Market and layered homes keep E-092's pace slice in every variant.
+        assert.ok(Math.abs(all[v].market.stateTotalDraws[d]! - legacy.market.stateTotalDraws[d]!) < 1e-9);
+        assert.ok(Math.abs(all[v].layered.stateTotalDraws[d]! - legacy.layered.stateTotalDraws[d]!) < 1e-9);
+        for (const m of all[v].markets) {
+          assert.ok(m.addedHomes[d]! <= m.capacityHomes[d]! + 1e-6, `${v} ${m.key} ${m.addedHomes[d]} > ${m.capacityHomes[d]}`);
+          assert.ok(m.addedHomes[d]! + m.marketHomes[d]! + m.layeredHomes[d]! <= m.stockHomes[d]! + 1e-6);
+        }
+      }
+      assert.equal(all.market.added.stateTotalDraws[d], 0);
+      assert.ok(all.market.markets.every((m) => m.capacityHomes[d] === Infinity));
+      assert.ok(all.cap_pdcp.added.stateTotalDraws[d]! <= all.full_gap.added.stateTotalDraws[d]! + 1e-9);
+      assert.ok(all.budget_pdcp.added.stateTotalDraws[d]! <= all.full_gap.added.stateTotalDraws[d]! + 1e-9);
+      assert.ok(all.budget_pdcp.spendDraws[d]! <= 16475000 * (1 + 1e-12));
+      const s = all.cap_pdcp.subsidyPerAddedHomeDraws[d]!;
+      assert.ok(!Number.isFinite(s) || s <= params().get("oc_grant_cap_usd")![d]! + 1e-6);
+      // Capacity per downtown = homes a year × years.
+      for (const m of all.full_gap.markets) assert.ok(Math.abs(m.capacityHomes[d]! - params().get("oc_programme_homes_per_year")![d]! * years.length) < 1e-9);
+    }
+  }
+  // A one-point grid that never pencils: full_gap funds min(capacity, whole stock × absorption), spread evenly over the years.
+  const p = params({ ...one, oc_rent_month_pittsburgh: 1581, oc_rent_month_philadelphia: 1770 });
+  const big = run97("full_gap", params({ ...one, oc_rent_month_pittsburgh: 1581, oc_rent_month_philadelphia: 1770, oc_programme_homes_per_year: 1e9 }), [], 0.5);
+  const capd = run97("full_gap", p, [], 0.5);
+  for (let d = 0; d < D; d++) {
+    for (const [i, m] of big.markets.entries()) {
+      assert.ok(Math.abs(m.addedHomes[d]! - 0.5 * m.stockHomes[d]!) < 1e-6 * m.stockHomes[d]!); // the whole stock, not the pace slice
+      const c = capd.markets[i]!;
+      assert.ok(Math.abs(c.addedHomes[d]! - Math.min(c.capacityHomes[d]!, 0.5 * c.stockHomes[d]!)) < 1e-6 * c.stockHomes[d]!);
+    }
+    const rows = capd.added.countyYearDraws![0]!.map((yd) => yd[d]!);
+    rows.forEach((x) => assert.ok(Math.abs(x - capd.markets[0]!.addedHomes[d]! / years.length) < 1e-9));
+  }
+  // Smallest gap first under capacity: the capped programme's grant per home is at most the unlimited one's.
+  const lim = run97("full_gap", params({ oc_programme_homes_per_year: 1e9 })), cap1 = run97("full_gap");
+  for (let d = 0; d < D; d++) {
+    const a = cap1.subsidyPerAddedHomeDraws[d]!, b = lim.subsidyPerAddedHomeDraws[d]!;
+    if (Number.isFinite(a) && Number.isFinite(b)) assert.ok(a <= b + 1e-6);
+  }
+  // A budget the bypass lets reach cheaper buildings funds at least as many homes as under the pace slice when capacity does not bind.
+  const bb = run97("budget_pdcp", params({ oc_programme_homes_per_year: 1e9 })), bp = run("budget_pdcp", params(), [], 0.043, 1, "pace", "unit_mix");
+  for (let d = 0; d < D; d++) assert.ok(bb.added.stateTotalDraws[d]! >= bp.added.stateTotalDraws[d]! - 1e-6);
+  // Review of E-097: the layers' public cost on homes that pencil without a grant does not depend on the variant or the
+  // bypass: a programme that funds nothing has the market variant's layer cost and public money per home.
+  for (const lay of [[...OFFICE_LAYERS], ["fed_htc", "pa_htc"]] as OfficeLayer[][]) {
+    const pen = params({ oc_rent_month_pittsburgh: 6000, oc_rent_month_philadelphia: 6000, oc_grant_cap_usd: 0 });
+    const mk = run97("market", pen, lay), none = run97("cap_pdcp", pen, lay), legacyMk = run("market", pen, lay, 0.043, 1, "pace", "unit_mix");
+    for (let d = 0; d < D; d++) {
+      assert.ok(mk.layerCostDraws[d]! > 0, `${lay} ${d} ${mk.layerCostDraws[d]} mkt ${mk.market.stateTotalDraws[d]} lay ${mk.layered.stateTotalDraws[d]}`);
+      assert.ok(Math.abs(none.layerCostDraws[d]! - mk.layerCostDraws[d]!) < 1e-6 * mk.layerCostDraws[d]!);
+      assert.ok(Math.abs(mk.layerCostDraws[d]! - legacyMk.layerCostDraws[d]!) < 1e-6 * mk.layerCostDraws[d]!);
+      const a = none.publicCostPerHomeDraws[d]!, b = mk.publicCostPerHomeDraws[d]!;
+      assert.ok((Number.isNaN(a) && Number.isNaN(b)) || Math.abs(a - b) < 1e-6 * Math.abs(b));
+    }
+  }
+  assert.throws(() => runOfficeConversion({ markets: markets(), variant: "full_gap", treasury10y: 0.043, years, draws: D, params: params(), fundedPace: "x" as OfficeFundedPace }));
 });

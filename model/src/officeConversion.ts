@@ -9,7 +9,7 @@
  *                        (URA, statute register PGH-URA-PDCP-2023);
  *           budget_pdcp  a fixed five-year budget the size of the PDCP's committed awards, smallest gap per home first,
  *                        both markets competing for it;
- *           full_gap     upper bound: the programme closes every remaining gap;
+ *           full_gap     upper bound: the programme closes every remaining gap (since E-097 up to its capacity);
  *         and four subsidy layers real conversions stack, each optional (E-092): the federal 20% rehabilitation credit
  *         (26 U.S.C. 47), Pennsylvania's historic preservation tax credit (72 P.S. Art. XVII-H), the 4% low-income
  *         housing tax credit on a 40% set-aside at 60% of area median income (26 U.S.C. 42), and Pittsburgh's Downtown
@@ -34,6 +34,15 @@
  *         demand absorption. "Market" homes pencil with no public money; "layered" homes pencil with the layers alone;
  *         the programme adds homes whose remaining gap it pays.
  *         Homes are counted when conversion starts. They are NOT new-construction permits.
+ *         E-097 (D-133), two design follow-ups:
+ *           pace and funding: the pace limits only the unfunded market. Programme-funded buildings are drawn from the
+ *             whole convertible stock (× absorption), smallest remaining gap first, up to the programme's capacity
+ *             (oc_programme_homes_per_year × years, per downtown; URA's PDCP approval record), spread evenly over the
+ *             years. fundedPace "pace" restores the E-092 rule (funded buildings take the same pace slice);
+ *           unit-mix rent limits: the LIHTC (60%) and LERTA (50%) limits are weighted over studio, 1-, 2- and
+ *             3-bedroom homes (oc_mix_*; judgment) at the imputed occupancy of 26 U.S.C. 42(g)(2)(C) (1 person with no
+ *             bedroom, 1.5 per bedroom) and HUD's household-size adjustments, from the lever's FY2026 3-person limits.
+ *             rentLimits "two_bedroom" restores E-092's two-bedroom limits.
  * Invariants (tested): outputs ≥ 0; no stock ⇒ no homes; programme ≤ full gap; budget spend ≤ the budget; each layer
  *         never raises a building's gap; a higher conversion cost never adds market homes.
  */
@@ -65,7 +74,7 @@ export const OFFICE_CONVERSION_VARIANTS: Record<OfficeConversionVariant, OfficeC
     label: "a five-year public budget the size of the Pittsburgh Downtown Conversion Program's committed awards (16.475 million USD), smallest gap per home first, statewide",
     programme: "budget", register: ["PGH-URA-PDCP-2023"],
   },
-  full_gap: { label: "upper bound: the programme closes every convertible building's remaining gap", programme: "full", register: [] },
+  full_gap: { label: "upper bound: the programme closes every convertible building's remaining gap, as fast as its capacity allows (E-097)", programme: "full", register: [] },
 };
 
 /** Statutory terms of the layers (register entries in OFFICE_LAYER_REGISTER). */
@@ -87,6 +96,29 @@ export const LAYER_TERMS = {
 export const OFFICE_LAYER_REGISTER: Record<OfficeLayer, string> = {
   fed_htc: "US-IRC47-2024", pa_htc: "PA-HPTC-1971-XVIIH", lihtc: "US-IRC42-2024", lerta: "PGH-DTLERTA-2024",
 };
+
+/** How programme-funded buildings meet the pace (E-097): "bypass" (default) or "pace" (E-092's rule). */
+export type OfficeFundedPace = "bypass" | "pace";
+/** Which LIHTC and LERTA rent limits apply (E-097): "unit_mix" (default) or "two_bedroom" (E-092's). */
+export type OfficeRentLimits = "unit_mix" | "two_bedroom";
+
+/**
+ * HUD's household-size adjustments to the four-person income limit (1 to 5 persons: 70%, 80%, 90%, 100%, 108%), used
+ * for the MTSP limits; fractional sizes (1.5 persons per bedroom, 26 U.S.C. 42(g)(2)(C)) take the average of the two
+ * neighbouring sizes. HUD's rounding to 50 USD steps is ignored (under 2 USD a month).
+ */
+export const HUD_SIZE_FACTOR: Record<number, number> = { 1: 0.7, 2: 0.8, 3: 0.9, 4: 1.0, 5: 1.08 };
+/** Rent limit of a home with `bedrooms` bedrooms (0 to 3) ÷ the three-person (two-bedroom) limit. */
+export function bedroomLimitRatio(bedrooms: number): number {
+  const persons = bedrooms === 0 ? 1 : 1.5 * bedrooms;
+  const lo = Math.floor(persons), hi = Math.ceil(persons);
+  return (HUD_SIZE_FACTOR[lo]! + HUD_SIZE_FACTOR[hi]!) / 2 / HUD_SIZE_FACTOR[3]!;
+}
+/** Unit-mix weight of the rent limits ÷ the two-bedroom limit: studio, 2- and 3-bedroom shares (1-bedroom = the rest). */
+export function unitMixLimitRatio(studio: number, twoBed: number, threeBed: number): number {
+  const s = Math.max(0, studio), t = Math.max(0, twoBed), h = Math.max(0, threeBed), one = Math.max(0, 1 - s - t - h), n = s + one + t + h;
+  return (s * bedroomLimitRatio(0) + one * bedroomLimitRatio(1) + t * bedroomLimitRatio(2) + h * bedroomLimitRatio(3)) / n;
+}
 
 /** A downtown office market: its county and the ids of its market-level parameters. */
 export interface OfficeMarket {
@@ -200,7 +232,8 @@ export function layerValues(a: {
 
 export interface OfficeMarketResult {
   key: string; label: string; geoid: string;
-  /** Per draw: shares of the stock that pencil with no public money, with the layers alone, and that the programme adds. */
+  /** Per draw: shares of the stock that pencil with no public money and with the layers alone (of the pace slice), and that
+   *  the programme adds (of the whole stock with the bypass, of the pace slice without it). */
   marketShare: Float64Array; layeredShare: Float64Array; addedShare: Float64Array;
   /** Per draw: value per home (V), USD. */
   valuePerHome: Float64Array;
@@ -214,6 +247,10 @@ export interface OfficeMarketResult {
   layerCostBy: Record<OfficeLayer, Float64Array>;
   /** Per draw: homes the stock could make in total (no pace or absorption). */
   stockHomes: Float64Array;
+  /** Per draw: the programme's capacity over the run's years, homes (Infinity under fundedPace "pace" or no programme). */
+  capacityHomes: Float64Array;
+  /** Per draw: unit-mix rent-limit ratio applied to the two-bedroom limits (1 under "two_bedroom" or with no layers). */
+  limitRatio: Float64Array;
 }
 
 export function runOfficeConversion(args: {
@@ -222,6 +259,10 @@ export function runOfficeConversion(args: {
   terms?: OfficeConversionTerms;
   /** Subsidy layers taken (E-092); default none. */
   layers?: OfficeLayer[];
+  /** E-097: funded buildings bypass the pace up to the programme capacity (default) or take the pace slice (E-092). */
+  fundedPace?: OfficeFundedPace;
+  /** E-097: unit-mix rent limits (default) or two-bedroom limits (E-092). */
+  rentLimits?: OfficeRentLimits;
   /** 10-year Treasury (with the run's rate shift), decimal. */
   treasury10y: number;
   years: number[];
@@ -249,6 +290,9 @@ export function runOfficeConversion(args: {
 } {
   const { markets, years, draws: D, params } = args;
   const layers = args.layers ?? [];
+  const fundedPace = args.fundedPace ?? "bypass", rentLimits = args.rentLimits ?? "unit_mix";
+  if (fundedPace !== "bypass" && fundedPace !== "pace") throw new Error(`unknown fundedPace '${fundedPace}'`);
+  if (rentLimits !== "unit_mix" && rentLimits !== "two_bedroom") throw new Error(`unknown rentLimits '${rentLimits}'`);
   const terms = args.terms ?? OFFICE_CONVERSION_VARIANTS[args.variant];
   if (!terms) throw new Error(`unknown office-conversion variant '${args.variant}'`);
   for (const l of layers) if (!OFFICE_LAYERS.includes(l)) throw new Error(`unknown office-conversion layer '${l}'`);
@@ -262,6 +306,8 @@ export function runOfficeConversion(args: {
     qre: g("oc_qre_share"), fed: g("oc_fed_htc_price"), pa: g("oc_pa_htc_price"), hpp: g("oc_homes_per_project"),
     lihtc: g("oc_lihtc_price"), boost: g("oc_lihtc_basis_boost"), mills: g("oc_lerta_mills"), assess: g("oc_lerta_assessment_ratio"),
   } : undefined;
+  const mix = lp && rentLimits === "unit_mix" ? { s: g("oc_mix_studio"), t: g("oc_mix_2br"), h: g("oc_mix_3br") } : undefined;
+  const progYear = terms.programme !== "none" && fundedPace === "bypass" ? g("oc_programme_homes_per_year") : undefined;
   const cap = terms.programme === "cap" ? g("oc_grant_cap_usd") : undefined;
   const budget = terms.programme === "budget" ? g("oc_budget_usd") : undefined;
   const yearShare = (d: number) => years.map((_, h) => Math.min(1, Math.max(0, pace[d]!) * (h + 1)) - Math.min(1, Math.max(0, pace[d]!) * h));
@@ -273,7 +319,7 @@ export function runOfficeConversion(args: {
     marketShare: new Float64Array(D), layeredShare: new Float64Array(D), addedShare: new Float64Array(D), valuePerHome: new Float64Array(D),
     gapBefore: [], gapAfter: [], weights: [], costPerHome: [],
     marketHomes: new Float64Array(D), layeredHomes: new Float64Array(D), addedHomes: new Float64Array(D), spend: new Float64Array(D), layerCost: new Float64Array(D),
-    layerCostBy: zeroLayers(), stockHomes: new Float64Array(D),
+    layerCostBy: zeroLayers(), stockHomes: new Float64Array(D), capacityHomes: new Float64Array(D).fill(Infinity), limitRatio: new Float64Array(D).fill(1),
   }));
   const marketYear = markets.map(() => years.map(() => new Float64Array(D)));
   const layeredYear = markets.map(() => years.map(() => new Float64Array(D)));
@@ -286,7 +332,9 @@ export function runOfficeConversion(args: {
     const r = Math.max(1e-4, args.treasury10y + premium[d]! + extra[d]!);
     const ys = yearShare(d), p5 = ys.reduce((t, x) => t + x, 0);
     const funded = markets.map(() => new Float64Array(P));
+    const ratio = mix ? unitMixLimitRatio(mix.s[d]!, mix.t[d]!, mix.h[d]!) : 1;
     const per = markets.map((m, i) => {
+      res[i]!.limitRatio[d] = ratio;
       const rent = Math.max(0, g(m.rentParam)[d]!);
       const V = (rent * 12 * (1 - opex[d]!)) / r;
       res[i]!.valuePerHome[d] = V;
@@ -301,7 +349,7 @@ export function runOfficeConversion(args: {
         cost[k] = cj * G;
         before[k] = (acq + cj) * c * G - V;
         if (lp) {
-          const lv = layerValues({ layers, historic: hist, convCostPerHome: cj * G, acqPerHome: acq * G, valuePerHome: V, rent, limit60: g(m.limit60Param)[d]!, limit50: g(m.limit50Param)[d]!,
+          const lv = layerValues({ layers, historic: hist, convCostPerHome: cj * G, acqPerHome: acq * G, valuePerHome: V, rent, limit60: g(m.limit60Param)[d]! * ratio, limit50: g(m.limit50Param)[d]! * ratio,
             opex: opex[d]!, r, lertaApplies: m.lerta, qreShare: lp.qre[d]!, fedPrice: lp.fed[d]!, paPrice: lp.pa[d]!, homesPerProject: lp.hpp[d]!,
             lihtcPrice: lp.lihtc[d]!, lihtcBoost: lp.boost[d]!, mills: lp.mills[d]!, assessRatio: lp.assess[d]!, publicRate: Math.max(1e-4, args.treasury10y) });
           after[k] = before[k]! - OFFICE_LAYERS.reduce((t, l) => t + lv.net[l], 0);
@@ -311,27 +359,34 @@ export function runOfficeConversion(args: {
       res[i]!.gapBefore.push(before); res[i]!.gapAfter.push(after); res[i]!.weights.push(w); res[i]!.costPerHome.push(cost);
       return { after, before, w, pub, pubBy };
     });
-    const homesPerWeight = markets.map((m) => (Math.max(0, g(m.stockBaseParam)[d]!) * Math.max(0, g(m.stockShareParam)[d]!)) / G * p5 * (m.absorption?.[d] ?? 1));
-    if (terms.programme === "cap") {
-      markets.forEach((_, i) => per[i]!.after.forEach((x, k) => { if (x > 0 && x <= cap![d]!) funded[i]![k] = 1; }));
-    } else if (terms.programme === "full") {
-      markets.forEach((_, i) => per[i]!.after.forEach((x, k) => { if (x > 0) funded[i]![k] = 1; }));
-    } else if (terms.programme === "budget") {
-      const cands: { i: number; k: number; G: number; cost: number }[] = [];
-      markets.forEach((_, i) => per[i]!.after.forEach((x, k) => { if (x > 0) cands.push({ i, k, G: x, cost: x * per[i]!.w[k]! * homesPerWeight[i]! }); }));
+    // Homes per unit of grid weight open to the programme: the pace slice (E-092) or, with the bypass (E-097), the whole
+    // convertible stock; both × county absorption.
+    const homesPerWeight = markets.map((m) => (Math.max(0, g(m.stockBaseParam)[d]!) * Math.max(0, g(m.stockShareParam)[d]!)) / G * (progYear ? 1 : p5) * (m.absorption?.[d] ?? 1));
+    const capLeft = markets.map(() => (progYear ? Math.max(0, progYear[d]!) * H : Infinity));
+    capLeft.forEach((c, i) => { res[i]!.capacityHomes[d] = c; });
+    if (terms.programme !== "none") {
+      // Smallest remaining gap per home first (both markets in one queue), each market up to its capacity; the budget
+      // variant also stops when the budget is spent, the cap variant takes only gaps within the cap.
+      const cands: { i: number; k: number; G: number; homes: number }[] = [];
+      markets.forEach((_, i) => per[i]!.after.forEach((x, k) => {
+        if (x > 0 && (terms.programme !== "cap" || x <= cap![d]!)) cands.push({ i, k, G: x, homes: per[i]!.w[k]! * homesPerWeight[i]! });
+      }));
       cands.sort((a, b) => a.G - b.G);
-      let left = Math.max(0, budget![d]!);
+      let left = terms.programme === "budget" ? Math.max(0, budget![d]!) : Infinity;
       for (const k of cands) {
         if (left <= 0) break;
-        if (!(k.cost > 0)) continue;
-        const f = Math.min(1, left / k.cost);
-        funded[k.i]![k.k] = f; left -= f * k.cost;
+        if (!(k.homes > 0) || !(capLeft[k.i]! > 0)) continue;
+        const f = Math.min(1, capLeft[k.i]! / k.homes, left / (k.G * k.homes));
+        funded[k.i]![k.k] = f; left -= f * k.G * k.homes;
+        if (Number.isFinite(capLeft[k.i]!)) capLeft[k.i]! -= f * k.homes;
       }
     }
     markets.forEach((m, i) => {
       const { after, before, w, pub, pubBy } = per[i]!;
-      let mS = 0, lS = 0, aS = 0, spendW = 0, pubW = 0;
-      const pubByW = OFFICE_LAYERS.map(() => 0);
+      // Layers' public cost is kept apart for homes that pencil (scaled by the pace slice, as their homes) and funded
+      // homes (scaled by the programme's pool); the two scales differ under the bypass (review of E-097).
+      let mS = 0, lS = 0, aS = 0, spendW = 0, pubW = 0, pubF = 0;
+      const pubByW = OFFICE_LAYERS.map(() => 0), pubByF = OFFICE_LAYERS.map(() => 0);
       for (let k = 0; k < P; k++) {
         const wk = w[k]!;
         // Share of point k converting: 1 if it pencils with the layers, else the funded share.
@@ -340,24 +395,32 @@ export function runOfficeConversion(args: {
         else if (after[k]! <= 0) lS += wk;
         else { aS += wk * conv; spendW += wk * conv * after[k]!; }
         // Layers' public cost on every converted home (homes that pencil anyway take the credits too).
-        pubW += wk * conv * pub[k]!;
-        OFFICE_LAYERS.forEach((_, li) => { pubByW[li]! += wk * conv * pubBy[li]![k]!; });
+        if (after[k]! <= 0) {
+          pubW += wk * pub[k]!;
+          OFFICE_LAYERS.forEach((_, li) => { pubByW[li]! += wk * pubBy[li]![k]!; });
+        } else {
+          pubF += wk * conv * pub[k]!;
+          OFFICE_LAYERS.forEach((_, li) => { pubByF[li]! += wk * conv * pubBy[li]![k]!; });
+        }
       }
       const r0 = res[i]!;
       r0.marketShare[d] = mS; r0.layeredShare[d] = lS; r0.addedShare[d] = aS;
       r0.stockHomes[d] = (Math.max(0, g(m.stockBaseParam)[d]!) * Math.max(0, g(m.stockShareParam)[d]!)) / G;
       const absorb = m.absorption?.[d] ?? 1;
+      // Funded homes: with the bypass, the funded share of the whole stock, spread evenly over the years (capacity is
+      // per year); otherwise the pace slice, as the unfunded market.
+      const kA = homesPerWeight[i]!;
       for (let h = 0; h < H; h++) {
         const base = r0.stockHomes[d]! * ys[h]! * absorb;
         marketYear[i]![h]![d] = Math.max(0, base * mS);
         layeredYear[i]![h]![d] = Math.max(0, base * lS);
-        addedYear[i]![h]![d] = Math.max(0, base * aS);
+        addedYear[i]![h]![d] = Math.max(0, progYear ? (kA * aS) / H : base * aS);
       }
       const k5 = r0.stockHomes[d]! * p5 * absorb;
-      r0.marketHomes[d] = k5 * mS; r0.layeredHomes[d] = k5 * lS; r0.addedHomes[d] = k5 * aS;
+      r0.marketHomes[d] = k5 * mS; r0.layeredHomes[d] = k5 * lS; r0.addedHomes[d] = kA * aS;
       r0.spend[d] = Math.max(0, homesPerWeight[i]! * spendW);
-      r0.layerCost[d] = Math.max(0, homesPerWeight[i]! * pubW);
-      OFFICE_LAYERS.forEach((l, li) => { r0.layerCostBy[l][d] = Math.max(0, homesPerWeight[i]! * pubByW[li]!); });
+      r0.layerCost[d] = Math.max(0, k5 * pubW + homesPerWeight[i]! * pubF);
+      OFFICE_LAYERS.forEach((l, li) => { r0.layerCostBy[l][d] = Math.max(0, k5 * pubByW[li]! + homesPerWeight[i]! * pubByF[li]!); });
       spendDraws[d]! += r0.spend[d]!; layerCostDraws[d]! += r0.layerCost[d]!;
     });
     const added = res.reduce((t, x) => t + x.addedHomes[d]!, 0), needed = res.reduce((t, x) => t + x.addedHomes[d]! + x.layeredHomes[d]!, 0);

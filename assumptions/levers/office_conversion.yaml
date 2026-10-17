@@ -1,6 +1,6 @@
-version: lever-office-conversion-v2
+version: lever-office-conversion-v3
 # P1 lever 7, office-to-residential conversion with public gap funding (E-091, D-127; inputs replaced and subsidy layers
-# added by E-092, D-128). Read ONLY when cli/run.ts gets --office-conversion market|cap_pdcp|budget_pdcp|full_gap
+# added by E-092, D-128; programme capacity and unit-mix rent limits added by E-097, D-133). Read ONLY when cli/run.ts gets --office-conversion market|cap_pdcp|budget_pdcp|full_gap
 # (optional --office-conversion-layers none|all|fed_htc,pa_htc,lihtc,lerta); this sub-folder is not loaded with
 # assumptions/*.yaml, so no other run changes. Pennsylvania only (downtown Pittsburgh and Center City Philadelphia);
 # other states, New Hampshire included, are not estimated.
@@ -249,8 +249,36 @@ parameters:
     citation: >-
       URA's Downtown Conversion Program funded about 325 homes in five projects from its 2023 launch to September 2025
       (statute register PGH-URA-PDCP-2023), about 120 homes a year.
-    rationale: Owners, lenders and contractors limit how fast feasible buildings convert; capped so no more than the stock converts.
+    rationale: >-
+      Owners, lenders and contractors limit how fast feasible buildings convert; capped so no more than the stock
+      converts. Since E-097 it limits only the unfunded market (homes that pencil with no grant); programme-funded
+      buildings are limited by oc_programme_homes_per_year instead.
     evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: oc_programme_homes_per_year
+    label: "Programme capacity: homes in conversion projects a downtown gap-grant programme can approve per year (underwriting and construction capacity)"
+    value: 121
+    distribution: { type: triangular, min: 108, mode: 121, max: 217 }
+    units: homes per year, per downtown programme
+    source: >-
+      Urban Redevelopment Authority of Pittsburgh: Downtown Revitalization page and press releases 2024-04-09 and
+      2025-09-09 (statute register PGH-URA-PDCP-2023, approval-pace claim verified, E-097); range ends are the two
+      approval years, the mode the average since launch
+    citation: >-
+      PDCP awards as announced by URA before each board vote (URA board minutes not read): April 2024, 2 projects and
+      108 homes recommended for board approval; September 2025, up to 11.6 million USD for 3 projects and 217 homes put
+      to the board; pilot launched January 2023. Min 108 = the 2024 approval year; max 217 = the 2025 approval year; mode 121 = 325 homes ÷
+      2.69 years (January 2023 to September 2025). No comparable programme's approval record was read (none in the
+      repository's sources); the evidence-thin parts are judgment: (a) both rounds obligated all of the programme's
+      money, so the record is the pace money allowed, a lower bound on what underwriting and contractors could carry;
+      (b) Philadelphia's capacity is set equal to Pittsburgh's (no Philadelphia programme record read).
+    rationale: >-
+      Grant-funded buildings bypass the market pace (E-097, D-133) but not this cap, so the bypass is never unlimited.
+      Applied per downtown over the run's years (five years: 540 / 605 / 1,085 homes), smallest remaining gap first.
+      Bias toward fewer programme homes (a funding-limited record read as capacity; Philadelphia's larger market given
+      Pittsburgh's capacity). The 325-home record is the source of the cap's range only, never a target for the result.
+    evidence: derived
     last_reviewed: 2026-10-17
 
   # ---------------------------------------------------------------- subsidy layers (E-092)
@@ -349,7 +377,7 @@ parameters:
     units: USD per month
     source: HUD, FY2026 Multifamily Tax Subsidy Project income limits (MTSP-Data-FY26.xlsx), Pittsburgh, PA HUD Metro FMR Area
     citation: "60% limit for 3 persons 59,640 USD; rent limit = 30% ÷ 12 (26 U.S.C. 42(g)(2)(A)) = 1,491."
-    rationale: Two-bedroom limit at 1.5 persons per bedroom.
+    rationale: Two-bedroom limit at 1.5 persons per bedroom (26 U.S.C. 42(g)(2)(C)); since E-097 weighted by the unit mix (oc_mix_*).
     evidence: derived
     last_reviewed: 2026-10-17
 
@@ -384,6 +412,48 @@ parameters:
     citation: "50% limit for 3 persons 55,250 USD; × 30% ÷ 12 = 1,381.25."
     rationale: Kept for symmetry; Philadelphia's own abatement is not modeled.
     evidence: derived
+    last_reviewed: 2026-10-17
+
+  # Unit mix of converted homes (E-097): weights the LIHTC and LERTA rent limits (for LERTA's 50% limit the LIHTC
+  # occupancy rule is applied by judgment; URA's LERTA terms were not checked for a bedroom rule). Each bedroom count's limit is the
+  # 3-person limit above × HUD's household-size adjustment at the imputed occupancy of 26 U.S.C. 42(g)(2)(C)
+  # (1 person with no bedroom, 1.5 per bedroom): studio 70%/90%, 1-bedroom 75%/90%, 2-bedroom 1, 3-bedroom
+  # 104%/90% (model/src/officeConversion.ts bedroomLimitRatio). 1-bedroom share = 1 − studio − 2-bedroom − 3-bedroom.
+  - id: oc_mix_studio
+    label: "Share of converted homes that are studios (no separate bedroom)"
+    value: 0.2
+    distribution: { type: uniform, min: 0.1, max: 0.3 }
+    units: share of homes
+    source: Judgment
+    citation: >-
+      judgment; no public unit-mix record of Pennsylvania conversions was found. Check (not the source): ACS PUMS
+      renter homes, Allegheny County 5% studios / 34% 1-bedroom / 38% 2-bedroom / 22% 3 or more; Philadelphia 10 / 29 /
+      29 / 32 (data/processed/pums_bedrooms_household_size, public domain). Conversions of deep office floors skew
+      smaller than a county's renter stock (much of it houses), so studios are set above the county shares.
+    rationale: With oc_gsf_per_home 950-1,250 gross sq ft a home, mostly 1- and 2-bedroom homes with some studios.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: oc_mix_2br
+    label: "Share of converted homes with two bedrooms"
+    value: 0.3
+    distribution: { type: uniform, min: 0.2, max: 0.4 }
+    units: share of homes
+    source: Judgment
+    citation: judgment; below the counties' renter shares (38% and 29%, ACS PUMS) at the upper end only
+    rationale: See oc_mix_studio.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: oc_mix_3br
+    label: "Share of converted homes with three bedrooms"
+    value: 0.05
+    distribution: { type: uniform, min: 0.0, max: 0.1 }
+    units: share of homes
+    source: Judgment
+    citation: judgment; far below the counties' renter shares of 3 or more bedrooms (22% and 32%, ACS PUMS), which are mostly houses
+    rationale: See oc_mix_studio. 1-bedroom share is the remainder (0.2-0.7, about 0.45 at the centre).
+    evidence: judgment
     last_reviewed: 2026-10-17
 
   - id: oc_lerta_mills
