@@ -4,73 +4,15 @@
  "total": 3,
  "states": {
   "33": {
-   "status": "accepted (E-063)",
-   "changed": {
-    "baseline_p50": [
-     27041,
-     27052
-    ],
-    "baseline_p10": [
-     21576,
-     21575
-    ],
-    "baseline_p90": [
-     40304,
-     40330
-    ],
-    "net_homes_p50": [
-     26317,
-     26335
-    ]
-   },
-   "seconds": 1.5
+   "status": "match",
+   "seconds": 1.4
   },
   "42": {
-   "status": "accepted (E-063)",
-   "changed": {
-    "baseline_p50": [
-     136056,
-     136120
-    ],
-    "baseline_p10": [
-     119982,
-     120021
-    ],
-    "baseline_p90": [
-     170622,
-     170691
-    ],
-    "fee_benchmark_five_year_p50": [
-     7107,
-     7110
-    ],
-    "net_homes_p50": [
-     164240,
-     164294
-    ]
-   },
+   "status": "match",
    "seconds": 3.6
   },
   "44": {
-   "status": "accepted (E-063)",
-   "changed": {
-    "baseline_p50": [
-     8088,
-     8091
-    ],
-    "baseline_p10": [
-     6265,
-     6263
-    ],
-    "baseline_p90": [
-     11138,
-     11146
-    ],
-    "net_homes_p50": [
-     14492,
-     14493
-    ]
-   },
+   "status": "match",
    "seconds": 1
   }
  }
