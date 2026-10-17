@@ -270,3 +270,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-17 | Claude Code / Claude Opus 5.5 | Merge review fix: _place_table docstring names the per-case start year | Independent code-reviewer approved the merge resolution; Rules Gate |
 | 2026-10-17 | Claude Code / Claude Opus 5.5 | Merged stageD/houston (D-098, E-071); effect_estimation rebuilt with both Portland and Houston runners; calibration card holds all five cases; scorecard regenerated | Branch reviewed; tests and golden green on the merge |
 | 2026-10-17 | Claude Code / Claude Opus 5.5 | docs/POLICY-LEVER-CATALOG.md added from Paul's catalog (purpose line neutralised; an estimate from a restricted source removed) | Paul's document; restricted-source and no-strategy rules |
+| 2026-10-17 | Claude Code / Claude Opus 5.5 | docs/WEAKNESSES.md added from Paul's defect list (objection wording neutralised for the no-strategy rule) | Paul's document |

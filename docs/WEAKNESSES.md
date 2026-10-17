@@ -1,0 +1,66 @@
+# Weaknesses — known gaps in Glassbox's accuracy (fix list)
+Each item: what is wrong today, the likely objection, severity, the fix, and when it counts as fixed. These are product defects, not nice-to-haves.
+
+---
+
+## W1. Our assumptions rest on a handful of hand-picked studies, not the whole evidence base — CRITICAL
+**Today:** key parameters (ADU and missing-middle uptake, supply elasticities, parking response, fee pass-through, demand absorption, required returns) cite one or a few sources found along the way.
+**Likely objection:** "Why this study and not the ten others? Your range ignores most of the literature." Selective citation undermines confidence in every range.
+**Fix:** a structured evidence base. For every key parameter, systematically collect every credible published estimate (estimate, uncertainty, sample, place, year, method), combine them in a documented meta-analysis, and set the range from it. Show where Glassbox deviates from the literature and why.
+**Fixed when:** every key parameter's range is traceable to a meta-analysis table; a "literature vs Glassbox" view exists in the documentation; deviations are justified in DECISIONS.
+
+## W2. Our ground truth is coarse and blind to whole categories of homes — CRITICAL
+**Today:** outcomes are scored mainly on Census permit counts, which miss conversions, junior ADUs and units created inside existing buildings, and don't separate ADUs. Los Angeles showed how badly this can distort a result.
+**Likely objection:** "You can't validate an ADU or conversion policy with data that can't see ADUs or conversions."
+**Fix:** add openly licensed city building-permit portals as a second, detailed truth source (permit type, ADU, conversion, units), used for calibration and retrocasts wherever available.
+**Fixed when:** at least the retrocast cities and the largest cities in each demo state have permit-level truth data; every ADU/conversion score uses it where it exists.
+
+## W3. We never compare ourselves with anyone else's forecast — HIGH
+**Today:** Glassbox is benchmarked only against simple statistical rules, not against published projections.
+**Likely objection:** "Your state's housing needs assessment says X; Terner says Y; you say Z. Why should I believe you?"
+**Fix:** an external benchmark panel placing Glassbox beside published projections (state housing needs assessments, Terner simulator outputs, Up for Growth, PA's Housing Action Plan figures) wherever citing them is permitted, with differences explained.
+**Fixed when:** every demo-state headline has a benchmark comparison and a one-line explanation of any gap.
+
+## W4. We assume towns implement state laws; we don't check — HIGH
+**Today:** uptake is a statewide parameter. Whether a town adopted, slow-walked, or undercut a reform (fees, design rules, permit delays) isn't recorded.
+**Likely objection:** "Half these towns never implemented the law. Your forecast treats them as if they did."
+**Fix:** a local implementation tracker: for each relevant reform, record whether and when each municipality adopted it and the local fees, rules and permit timelines that apply (from sources whose terms allow use). Feed it into uptake town by town. Start with Pennsylvania.
+**Fixed when:** Pennsylvania municipalities carry an implementation status used by the model; the retrocast cities' local adoption dates are verified.
+
+## W5. Our builder and lender assumptions are mostly judgment — HIGH
+**Today:** required returns, risk premiums, construction timelines and several cost splits rest on one expert's input and secondary sources.
+**Likely objection:** "Where does your 'required return' actually come from?"
+**Fix:** a structured expert-elicitation survey of builders and lenders (required returns, costs, timelines, financing terms), with methodology and anonymized aggregate results published; combined with the evidence base (W1).
+**Fixed when:** at least 15–20 responses are in, aggregated, and used to set or check the relevant ranges.
+
+## W6. We say nothing about whether homes get cheaper — HIGH
+**Today:** Glassbox estimates homes permitted, not effects on rents or prices.
+**Likely objection:** "Legislators care about affordability. Does this bill lower rents or not?"
+**Fix:** a cautious price-and-rent module using public data (HUD rents, ACS rents, FHFA prices) and literature-based supply-to-rent effects (from W1), clearly labeled as indirect and with wide ranges.
+**Fixed when:** every scenario shows a labeled, ranged rent/price effect with its evidence grade, or an explicit "not estimated" where evidence is too thin.
+
+## W7. No outside expert has checked our work — HIGH
+**Today:** all review is internal (our own reviewers and red-team agents).
+**Likely objection:** "Has anyone independent replicated this?"
+**Fix:** method review in mentor office hours, plus one outside economist attempting to replicate a published result from the repo before submission.
+**Fixed when:** a mentor review is documented and at least one independent replication attempt is recorded (successful or not, with what was learned).
+
+## W8. We can't independently verify that permitted homes were actually built — MEDIUM (stretch)
+**Today:** permits are treated as homes; there's no check on completions or unpermitted units.
+**Likely objection:** "Permits aren't homes. How many were built?"
+**Fix:** compare building footprints across years using public-domain aerial imagery for a few test areas, plus completion data where available, to estimate permit-to-completion rates.
+**Fixed when:** a documented check exists for at least one test area per demo state, with the permit-to-completion rate used in reporting.
+
+---
+
+## Order of attack
+1. W1 evidence base (it feeds W5 and W6)
+2. W2 detailed truth data
+3. W3 external benchmarks
+4. W4 local implementation tracker (Pennsylvania first)
+5. W5 expert elicitation (survey drafted for Paul to send)
+6. W6 price and rent module
+7. W7 outside review and replication
+8. W8 completion check (stretch)
+
+All fixes go through the normal experiment and review process, respect data licenses and sealing, and are added to the freeze criteria where they change the model.
