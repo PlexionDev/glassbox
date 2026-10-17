@@ -14,5 +14,5 @@ exceptions:
     version: "0.4.6"
     resolved_license: BSD-3-Clause
     reason: Windows-only dependency in uv.lock, never installed on macOS or Linux, so R2 cannot read its metadata; its published license is BSD-3-Clause.
-    approved_by: "pending Paul (added with the R2 lockfile extension)"
+    approved_by: Paul
     date: 2026-10-16

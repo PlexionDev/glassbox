@@ -225,14 +225,14 @@ def test_repo_lockfiles_are_all_found():
 import json as _json
 
 
-def _run_r2(monkeypatch, tmp_path, files: dict[str, str], py_rows=None):
+def _run_r2(monkeypatch, tmp_path, files: dict[str, str], py_rows=None, exceptions=None):
     for name, text in files.items():
         (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
         (tmp_path / name).write_text(text)
     monkeypatch.setattr(rules_check, "ROOT", tmp_path)
     monkeypatch.setattr(rules_check, "git", lambda *a: "\n".join(files))
     monkeypatch.setattr(rules_check, "python_licenses", lambda: py_rows or [])
-    monkeypatch.setattr(rules_check, "EXCEPTIONS", [])
+    monkeypatch.setattr(rules_check, "EXCEPTIONS", exceptions or [])
     return rules_check.r2_licenses()
 
 
@@ -275,3 +275,12 @@ def test_r2_uv_lock_package_not_installed_needs_an_exception(monkeypatch, tmp_pa
 def test_license_list_means_every_license_applies():
     assert rules_check.license_text(["MIT", "GPL-3.0"]) == "MIT AND GPL-3.0"
     assert not rules_check.license_ok(rules_check.license_text(["MIT", "GPL-3.0"]))
+
+
+def test_r2_exception_counts_only_once_approved(monkeypatch, tmp_path):
+    uv = '[[package]]\nname = "winonly"\nversion = "1.0"\nsource = { registry = "x" }\n'
+    ok = _lock({"node_modules/a": {"version": "1", "license": "MIT"}})
+    base = {"ecosystem": "python", "package": "winonly", "version": "1.0", "resolved_license": "BSD-3-Clause"}
+    for who, expected in (("pending Paul", "FAIL"), ("", "FAIL"), ("Paul", "PASS")):
+        r = _run_r2(monkeypatch, tmp_path, {"package-lock.json": ok, "uv.lock": uv}, exceptions=[{**base, "approved_by": who}])
+        assert r.status == expected, who

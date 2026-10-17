@@ -190,10 +190,16 @@ def license_ok(expr: str) -> bool:
     return result and pos == len(tokens)
 
 
+def _approved(e: dict) -> bool:
+    who = str(e.get("approved_by", "")).strip()
+    return bool(who) and not who.lower().startswith("pending")
+
+
 def excepted(ecosystem: str, name: str, version: str) -> bool:
-    """An approved exception whose stated license is itself on the allowlist (entries still pending Paul count, and are listed by R2)."""
+    """An APPROVED exception whose stated license is itself on the allowlist. Entries still pending Paul do not count,
+    so an unapproved exception fails R2 (Paul, 2026-10-16)."""
     return any(e["ecosystem"] == ecosystem and e["package"] == name and str(e["version"]) == version
-               and license_ok(str(e.get("resolved_license", "")))
+               and _approved(e) and license_ok(str(e.get("resolved_license", "")))
                for e in EXCEPTIONS)
 
 
