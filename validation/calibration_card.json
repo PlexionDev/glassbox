@@ -180,6 +180,78 @@
    "pushed": "2026-10-17T14:37:27Z",
    "decisions": "D-101, D-052",
    "effect_estimation": "Not run (D-084 gate not reachable): the law is statewide, so there are no untreated New Hampshire towns; no comparison series of town ADU permits for 2014–2019 exists in the data; BPS permits do not separate ADUs. Descriptively (no attribution): the two towns' permits were 14 in 2016 and 15 and 16 in 2018 and 2019."
+  },
+  {
+   "case": "portland_rip_2020",
+   "reform": "Portland Residential Infill Project part 1 (Ordinance 190093, passed 2020-08-12, in force 2021-08-01): up to four homes on R7/R5/R2.5 lots, residential parking minimums removed in RF–R2.5, one bundle",
+   "label": "tuning",
+   "label_note": "Labelled tuning in advance (D-099): Portland (Multnomah) is the missing-middle reference place and production's rate, anchor, homes per project and ramp were set from Portland's post-reform outcomes; the as-of overlay replaced them with pre-cutoff evidence or wide judgment ranges. In-sample check of the missing-middle layer at its own reference place, not out-of-sample skill.",
+   "proper_scores": {
+    "interval_score_80": 19311.0,
+    "pinball": {
+     "p10": 609.3,
+     "p50": 1096.5,
+     "p90": 1321.8,
+     "mean": 1009.2
+    },
+    "pit": 0.002,
+    "width_ratio_p90_p10": 13.642,
+    "pit_method": "three saved quantiles, piecewise linear in log(x + 1) on the normal-quantile scale, extended beyond p10/p90 (split log-normal)",
+    "source": "pipeline/retrocast.py score (D-083), from the committed prereg.json quantiles and the scored actual"
+   },
+   "no_reform_comparator": {
+    "what": "the model's no-reform city 2–4 unit baseline, same quantity and draws, from the pre-registered run 973c6ce0bbc5 (91 / 707 / 11,192)",
+    "baseline_distribution": {
+     "interval_score_80": 11101.0,
+     "pinball": {
+      "p10": 22.4,
+      "p50": 196.0,
+      "p90": 1087.7,
+      "mean": 435.367
+     },
+     "pit": 0.306
+    },
+    "baseline_median_as_point_interval_score_80": 3920.0,
+    "last5_average_x_years": {
+     "value": 750.0,
+     "what": "mean units in 2–4 unit buildings 2015–2019 (as-of data) × 5 forecast years",
+     "interval_score_80_as_point": 4350.0
+    },
+    "reading": "the with-reform range (interval score 19,311, mean pinball 1,009) is worse than the no-reform baseline distribution (11,101; mean pinball 435) and than both point benchmarks (3,920 and 4,350): on this case the reform layer subtracts skill; the baseline alone (median 707) was also above the actual"
+   },
+   "scored_years": [
+    2021,
+    2025
+   ],
+   "quantity": "units in 2–4 unit buildings, City of Portland (Census BPS place files)",
+   "forecast_80pct": {
+    "p10": 992,
+    "p50": 2508,
+    "p90": 13533
+   },
+   "actual": 315,
+   "actual_by_year": {
+    "2021": 97,
+    "2022": 49,
+    "2023": 70,
+    "2024": 65,
+    "2025": 34
+   },
+   "inside_80pct": false,
+   "log_error": -2.0719,
+   "headline_score": "log error (the city range is very wide)",
+   "summary": "The median overpredicted by about 8× (log error −2.07); the actual (315) fell below the 80% range (992–13,533), PIT 0.002.",
+   "components_p50": {
+    "city_baseline": 707,
+    "missing_middle_added": 1259,
+    "parking": 32
+   },
+   "reading": "A large overprediction at the model's own reference place. The missing-middle increment median alone (1,259) is four times the actual, and the no-reform baseline median (707) is twice it: 2–4 unit permits fell after 2021 (97, 49, 70, 65, 34). Known channels (case scoring notes): BPS counts new buildings only, so ADU configurations, conversions and detached cottage layouts are outside the measure; the 2021–2025 rate and construction-cost environment; the overlay's widened rate (mode 4 per 1,000 lots) and its use of every in-scope lot. Effect estimation is inconclusive, so the miss is not attributed between baseline and increment.",
+   "sealing_exception": "D-102: the outcome was read through the reviewed in-memory filter from West-region files that also hold sealed Spokane's and Montana's years; only Portland's rows kept",
+   "prereg_commit": "c577e63c7f3cc93e143734c85df18a3852fd331d",
+   "pushed": "2026-10-17T14:34:59Z",
+   "decisions": "D-099, D-102",
+   "effect_estimation": "Inconclusive — no attribution (D-084 gate): fails (b) the DiD pre-trend (1.17 against 0.38 main; 0.92 against 0.26 anticipation-free) and (c) placebo rank (synthetic p 0.80 and 0.60 with only 4 eligible placebos; DiD p 0.46 and 0.75); (a) passes (pre-RMSPE about 0.00 with 102 West-region donors — an interpolating fit, not evidence) and (d) passes. Actual minus counterfactual over 2021–25 runs from −904 to −358 units across estimators and bases; unattributed point values."
   }
  ],
  "fresh_cases_pending": [

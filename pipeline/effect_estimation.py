@@ -32,7 +32,9 @@ Why:    "Did the forecast contain what happened" (the score) does not say which 
         counterfactual and effect with the model's baseline and increment does (program §3 Stage C) — but only when
         the estimate passes the gate (D-084).
 Output: validation/retrocasts/<case>/effect_estimation.json and event_study.svg
-Usage:  uv run python -m pipeline.effect_estimation {ca_adu_2017|mpls_2040_2019}
+        portland_rip_2020 — Portland units in 2–4 unit buildings: 2000–2019 as-of build, 2021–2025 from the D-099 score record
+          (2020, the adoption year, left out); donors: West-region cities through the D-102 loader, OR/WA/CA/MT left out.
+Usage:  uv run python -m pipeline.effect_estimation {ca_adu_2017|mpls_2040_2019|portland_rip_2020}
 """
 
 from __future__ import annotations
@@ -624,9 +626,100 @@ def mpls_2040_2019() -> dict:
     return res
 
 
+def portland_rip_2020() -> dict:
+    """Portland RIP (D-099, tuning): units in 2–4 unit buildings, 2000–2019 from the as-of build, 2021–2025 from the score
+    record only; 2020 (adoption year, before the 2021-08-01 effective date) is a gap year left out of fit and evaluation.
+    Donors: West-region cities through the D-102 loader (sealed places' sealed years dropped at parse time, never
+    returned), full 2000–2025 records (2020 not required), pre mean >= 10, states with their own statewide 2–4 unit or
+    middle-housing laws in 2021–25 left out."""
+    from adapters.national import census_bps_place as bp
+    case_dir = CASE_OUT / "portland_rip_2020"
+    score = json.loads((case_dir / "score.json").read_text())
+    pre_years, post = list(range(2000, 2020)), list(range(2021, 2026))
+    reformed_states = {"41": "Oregon HB 2001 (2019; middle housing in every city over 10,000 by 2021–22) — Portland's own state",
+                       "53": "Washington HB 1110 (2023, middle housing) and sealed Spokane",
+                       "06": "California SB 9 (2022, two homes and lot splits) and ADU laws",
+                       "30": "Montana SB 323 / SB 528 (2023; sealed from 2024)"}
+    asof = pl.read_parquet(ROOT / "data/asof/portland_rip_2020/permits_place_annual.parquet").filter(pl.col("geoid") == "4159000")
+    pdx = {int(r["year"]): float(r["units_2"] + r["units_34"]) for r in asof.iter_rows(named=True) if r["year"] >= 2000}
+    pdx |= {int(y): float(v) for y, v in score["outcome_notes"]["by_year"].items()}  # D-099 score rows only
+    assert all(y in pdx for y in pre_years + post) and 2020 not in pdx
+    series, read = region_donor_series("portland_rip_2020", bp._region("41"), range(2000, 2026), cache_key="bps_place_effect_we")
+    yrs = pre_years + post
+    donors = {k: s for k, s in series.items() if k[:2] not in reformed_states and all(y in s for y in yrs)
+              and sum(s[y] for y in pre_years) / len(pre_years) >= 10}
+    donors = {k: {y: v for y, v in s.items() if y != 2020} for k, s in donors.items()}
+    pp = {y: pdx[y] for y in yrs}
+    # Variants: main (base 2017–19, synthetic control fitted 2005–2019) and anticipation-free (the Proposed Draft was
+    # released 2018-04-02: base 2015–17, fit 2005–2017, 2018–2019 left out of fit).
+    specs = {"main_base_2017_2019": ([2017, 2018, 2019], list(range(2005, 2020))),
+             "anticipation_free_base_2015_2017": ([2015, 2016, 2017], list(range(2005, 2018)))}
+    variants = {name: run_variant(sc_treated=pp, sc_donors=donors, sc_pre=sc_pre, sc_post=post, did_treated={"pdx": pdx},
+                                  did_controls=donors, did_groups={k: [k] for k in donors}, did_years=yrs, did_pre=pre_years,
+                                  base=b, scored=post, did_stat="mean_post_att")
+                for name, (b, sc_pre) in specs.items()}
+    g = gate(variants)
+    main = variants["main_base_2017_2019"]
+    base = [2017, 2018, 2019]
+    sc = synth(pp, donors, list(range(2005, 2020)), post)
+    fake = synth(pp, donors, list(range(2005, 2015)), list(range(2015, 2020)))
+    placebo_att = {y: [] for y in yrs if y not in base}
+    for k in sorted(donors):
+        r = did({k: donors[k]}, {j: v for j, v in donors.items() if j != k}, yrs, base, post)
+        for y, v in r["att_log_by_year"].items():
+            placebo_att[y].append(v)
+    counts = {}
+    for name, (b, _) in specs.items():
+        cr = count_ratio(pdx, donors, b, post, pre_years)
+        lrr = placebo_space(lambda t, rest, k: count_ratio(t, rest, b, post, pre_years)["log_rate_ratio"], donors, n_max=len(donors))
+        counts[name] = cr | {"placebo": {"n_kept": len(lrr), "n_dropped": len(donors) - len(lrr), "p_log_rate_ratio": pctile(lrr, cr["log_rate_ratio"])}}
+    run = json.loads((ROOT / "outputs/retrocasts/portland_rip_2020/run_41.json").read_text())
+    s24 = run["place"]["structure_2_4"]
+    model = {"baseline_2021_2025": s24["baseline_five_year_total"], "missing_middle_added": s24["missing_middle_gross_units_added"],
+             "parking": s24["parking_uplift_units"], "with_reform": s24["with_reform_five_year_total"]}
+    actual = sum(pdx[y] for y in post)
+    sens = {name: {"did_effect_units": v["did"]["effect_scored_units"], "synthetic_effect_units": v["synthetic_control"]["effect_scored_units"],
+                   "count_ratio_effect_units": counts[name]["effect_units"]} for name, v in variants.items()}
+    all_eff = [x for s in sens.values() for x in s.values()]
+    passed = g["label"] == EFFECT
+    unattributed = {name: {"synthetic_control": {"counterfactual_units": v["synthetic_control"]["counterfactual_scored_units"],
+                                                 "actual_minus_counterfactual": v["synthetic_control"]["effect_scored_units"]},
+                           "did": {"counterfactual_units": v["did"]["counterfactual_scored_units"],
+                                   "actual_minus_counterfactual": v["did"]["effect_scored_units"]},
+                           "count_ratio": {"counterfactual_units": counts[name]["counterfactual_total"],
+                                           "actual_minus_counterfactual": counts[name]["effect_units"]}}
+                    for name, v in variants.items()}
+    attribution = {"label": EFFECT if passed else "inconclusive",
+                   "note": ("" if passed else "No model-vs-effect comparison is drawn: the effect estimate did not pass the D-084 gate. ")
+                   + f"Separately (forecast arithmetic, no estimate involved): the no-reform baseline median alone ({model['baseline_2021_2025']['p50']}) "
+                     f"exceeds the actual ({actual:g}), and the missing-middle increment median ({model['missing_middle_added']['p50']}) is about "
+                     f"{model['missing_middle_added']['p50'] / max(actual, 1):.1f}× the actual.",
+                   "point_values_not_attributed": unattributed}
+    res = {"case": "portland_rip_2020", "outcome": "units in 2–4 unit buildings, Portland, BPS place files (2020 left out as the adoption/gap year)",
+           "rows_used": "Portland 2000–2019 from the as-of build; 2021–2025 from score.json (D-099); West-region donor cities 2000–2025 through the D-102 loader (sealed places' sealed years dropped at parse time, never returned)",
+           "donor_read": read, "donors": len(donors), "actual_2021_2025": actual,
+           "result_label": g["label"], "gate": g,
+           "variants": {k: _public(v) for k, v in variants.items()},
+           "count_scale_did": counts | {"note": "Ratio of pooled counts (two-period Poisson DiD); robustness line only, not part of the gate."},
+           "base_year_sensitivity": {"by_variant": sens, "effect_range_units": [min(all_eff), max(all_eff)],
+                                     "note": "Main base 2017–19 includes the RIP drafts (Proposed Draft 2018-04-02, Recommended Draft 2019-08-02: anticipation); the anticipation-free variant uses 2015–17 and fits the synthetic control through 2017."},
+           "synthetic_control_main_detail": sc,
+           "synthetic_placebo_time": _time_placebo(fake, sc, 2015, "effect_units_2015_2019"),
+           "excluded_donor_states": reformed_states,
+           "fit_window": "synthetic control fitted on 2005–2019 (main) or 2005–2017 and evaluated on 2021–2025; 2020 is a gap year (adoption 2020-08-12, effective 2021-08-01); difference-in-differences base = mean of 2017–2019 (main) or 2015–2017",
+           "model": model, "attribution": attribution}
+    svg_event_study("Portland RIP: units in 2–4 unit buildings vs West-region cities (base 2017–19)", main["_did_raw"]["att_log_by_year"],
+                    placebo_att, 2021, case_dir / "event_study.svg", base=base, gap_years=[2020], y_label="log(1 + units)",
+                    caption=_caption(main, placebo_att, g, "log(1 + units)"),
+                    footer=["log(1 + y) on small counts bends this scale; see count_scale_did in effect_estimation.json.",
+                            f"Source: Census BPS place files; Portland 2000–2019 as-of build, 2021–2025 D-099 score rows, 2020 left out. n = 1 treated city, {len(donors)} West-region donor cities (OR, WA, CA, MT left out).",
+                            f"Glassbox pipeline/effect_estimation.py, {_run_stamp()}."])
+    return res
+
+
 def main() -> int:
     case = sys.argv[1]
-    res = {"ca_adu_2017": ca_adu_2017, "mpls_2040_2019": mpls_2040_2019}[case]()
+    res = {"ca_adu_2017": ca_adu_2017, "mpls_2040_2019": mpls_2040_2019, "portland_rip_2020": portland_rip_2020}[case]()
     (CASE_OUT / case / "effect_estimation.json").write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
     print(json.dumps({"case": case, "gate": res["gate"]["failed_conditions"], "label": res["result_label"],
                       "sensitivity": res["base_year_sensitivity"]}, indent=1, ensure_ascii=False))
