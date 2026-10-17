@@ -86,7 +86,8 @@ evidence:
   reason: The price ratio is measured (Census MHS); where manufactured homes are barred, who takes them up, the value discount, site work and the chassis saving are judgment; no before/after outcome exists for any encoded law.
   provisional: false
 limits:
-  - Manufactured homes are not in Census building-permit counts; the added homes are placements, outside the model's outcome measure, and must not be added to permit totals.
+  - Manufactured homes are not in Census building-permit counts; the added homes are placements, outside the model's outcome measure, and must not be added to permit totals. Every run reports baseline placements on a separate net-homes line, "manufactured homes placed (not in permit counts)", with the lever's increment on its own sub-line (E-088, D-124).
+  - The chassis channel's base is shipments; since the Census survey's 2014 redesign, placements of homes sold for residential use run about 0.77 of shipments in the Northeast (2021-2025), while in 2009-2013 they were about equal (E-088), so the base may run high by up to about a quarter.
   - Current state manufactured-home law (PA MPC 604(4), NH RSA 674:32) is not in the statute register; the barred share carries it, so New Hampshire, whose law already requires reasonable siting opportunities, may be overstated.
   - "Not modeled: restrictive covenants and HOA rules (kept by both laws); communities and land-lease placements; Idaho's lower minimum sizes and multisection homes in multifamily zones; financing, titling and appraisal changes from chassis-free homes; Sec. 302; substitution for site-built homes that already pencil (which would lower permit counts)."
   - The response is not conditioned on the value gap (a wedge-conditional response is deferred); the value gap enters only through each county's structure share of cost, and the gap with a manufactured home is reported as a lens.
@@ -112,7 +113,10 @@ cross_check:
     July 2026; Sec. 301 awaits HUD standards. Magnitude check against Census MHS shipments: Pennsylvania va_hb655 adds
     about 116 homes a year at maturity (p50), about 6% of the state's 2021-2025 shipments (1,831 a year) and far below
     its 1994-1999 level (6,000-7,300 a year), so the increment fits within capacity the state has used before;
-    road301 adds about 1% of five-year shipments. Crude (state totals; no causal comparison).
+    road301 adds about 1% of five-year shipments. Crude (state totals; no causal comparison). Placement logic (E-088):
+    state placements implied from shipments × the region's placements ÷ shipments matched Census's last published state
+    placements (2009-2013) within a median 6.5%, Spearman 0.98 across 28 states (pre-registered pass); Pennsylvania
+    -1.1%; New Hampshire, too small to evaluate (rounded to 100 homes), +34%.
   retrocast: null
-records: [D-105, D-123, E-087]
+records: [D-105, D-123, D-124, E-087, E-088]
 last_reviewed: "2026-10-17"

@@ -12,7 +12,6 @@ Usage:  uv run python tools/golden_field_diff.py BEFORE_DIR AFTER_DIR [--allow '
 from __future__ import annotations
 
 import argparse
-import fnmatch
 import json
 import re
 import sys
@@ -58,7 +57,8 @@ def diff(before: dict, after: dict, allow: list[str]) -> dict:
     changed = sorted(k for k in b.keys() & a.keys() if b[k] != a[k])
     removed = sorted(b.keys() - a.keys())
     new = sorted(a.keys() - b.keys())
-    disallowed = [k for k in new if not any(fnmatch.fnmatchcase(re.sub(r"\[\d+\]", "[*]", k), g) for g in allow)]
+    pats = [re.compile(re.escape(g).replace(r"\*", ".*") + r"\Z") for g in allow]  # '*' is the only wildcard
+    disallowed = [k for k in new if not any(p.match(re.sub(r"\[\d+\]", "[*]", k)) for p in pats)]
     return {"existing_fields": len(b), "changed": changed, "removed": removed, "new": len(new),
             "new_examples": new[:6], "new_disallowed": disallowed}
 

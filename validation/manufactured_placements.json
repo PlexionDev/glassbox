@@ -1,0 +1,619 @@
+{
+ "what": "New manufactured homes placed for residential use per state and year, implied from 2021-2025 shipments and each region's placements \u00f7 shipments (the net-homes line, not in permit counts; E-088)",
+ "source": "U.S. Census Bureau, Manufactured Housing Survey (HUD-sponsored; shipments from the Institute for Building Technology & Safety); US government works, public domain",
+ "sources": {
+  "shipments": {
+   "url": "https://www2.census.gov/programs-surveys/mhs/tables/time-series/annual_shipmentstostates.xlsx",
+   "sha256": "6a755916707a181784bff2a4c2407290e6af597162ea30756f33e684aa3e72ec"
+  },
+  "state_placements": {
+   "url": "https://www2.census.gov/programs-surveys/mhs/tables/time-series/place_hist.xlsx",
+   "sha256": "aecefaf5add89b7883a1c24a7b81359467ce594cd407fc4c9a8bac0623f2c9fb"
+  },
+  "region_placements": {
+   "url": "https://www2.census.gov/programs-surveys/mhs/tables/time-series/Annual_Char.xlsx",
+   "sha256": "212dff30c5d5678a567023ebe71b72c70dcde7b1c68a4038ff478f4eb118ad85"
+  }
+ },
+ "retrieved": "2026-10-17",
+ "experiment": "E-088",
+ "decision": "D-124",
+ "years": [
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "method": "placements per year = mean 2021-2025 shipments \u00d7 ratio (triangular: the region's lowest yearly ratio, five-year pooled ratio, highest yearly ratio) \u00d7 exp(e), e ~ Normal(0, state_split_log_sd); state_split_log_sd = spread of the log error of this method across states, 2009-2013 (validation/manufactured_placements_check.json)",
+ "states": {
+  "01": {
+   "name": "Alabama",
+   "region": "South",
+   "shipments_per_year_2021_2025": 5804.0,
+   "ratio": {
+    "min": 0.4769,
+    "mode": 0.5945,
+    "max": 0.6714
+   },
+   "placements_per_year_central": 3450.7
+  },
+  "02": {
+   "name": "Alaska",
+   "region": "West",
+   "shipments_per_year_2021_2025": 21.4,
+   "ratio": {
+    "min": 0.6462,
+    "mode": 0.7028,
+    "max": 0.7349
+   },
+   "placements_per_year_central": 15.0
+  },
+  "04": {
+   "name": "Arizona",
+   "region": "West",
+   "shipments_per_year_2021_2025": 2365.0,
+   "ratio": {
+    "min": 0.6462,
+    "mode": 0.7028,
+    "max": 0.7349
+   },
+   "placements_per_year_central": 1662.2
+  },
+  "05": {
+   "name": "Arkansas",
+   "region": "South",
+   "shipments_per_year_2021_2025": 1819.4,
+   "ratio": {
+    "min": 0.4769,
+    "mode": 0.5945,
+    "max": 0.6714
+   },
+   "placements_per_year_central": 1081.7
+  },
+  "06": {
+   "name": "California",
+   "region": "West",
+   "shipments_per_year_2021_2025": 3239.0,
+   "ratio": {
+    "min": 0.6462,
+    "mode": 0.7028,
+    "max": 0.7349
+   },
+   "placements_per_year_central": 2276.5
+  },
+  "08": {
+   "name": "Colorado",
+   "region": "West",
+   "shipments_per_year_2021_2025": 892.2,
+   "ratio": {
+    "min": 0.6462,
+    "mode": 0.7028,
+    "max": 0.7349
+   },
+   "placements_per_year_central": 627.1
+  },
+  "09": {
+   "name": "Connecticut",
+   "region": "Northeast",
+   "shipments_per_year_2021_2025": 153.2,
+   "ratio": {
+    "min": 0.7027,
+    "mode": 0.7665,
+    "max": 0.8004
+   },
+   "placements_per_year_central": 117.4
+  },
+  "10": {
+   "name": "Delaware",
+   "region": "South",
+   "shipments_per_year_2021_2025": 371.6,
+   "ratio": {
+    "min": 0.4769,
+    "mode": 0.5945,
+    "max": 0.6714
+   },
+   "placements_per_year_central": 220.9
+  },
+  "12": {
+   "name": "Florida",
+   "region": "South",
+   "shipments_per_year_2021_2025": 7628.2,
+   "ratio": {
+    "min": 0.4769,
+    "mode": 0.5945,
+    "max": 0.6714
+   },
+   "placements_per_year_central": 4535.2
+  },
+  "13": {
+   "name": "Georgia",
+   "region": "South",
+   "shipments_per_year_2021_2025": 4351.4,
+   "ratio": {
+    "min": 0.4769,
+    "mode": 0.5945,
+    "max": 0.6714
+   },
+   "placements_per_year_central": 2587.0
+  },
+  "15": {
+   "name": "Hawaii",
+   "region": "West",
+   "shipments_per_year_2021_2025": 3.6,
+   "ratio": {
+    "min": 0.6462,
+    "mode": 0.7028,
+    "max": 0.7349
+   },
+   "placements_per_year_central": 2.5
+  },
+  "16": {
+   "name": "Idaho",
+   "region": "West",
+   "shipments_per_year_2021_2025": 500.6,
+   "ratio": {
+    "min": 0.6462,
+    "mode": 0.7028,
+    "max": 0.7349
+   },
+   "placements_per_year_central": 351.8
+  },
+  "17": {
+   "name": "Illinois",
+   "region": "Midwest",
+   "shipments_per_year_2021_2025": 1109.8,
+   "ratio": {
+    "min": 0.65,
+    "mode": 0.7515,
+    "max": 0.7954
+   },
+   "placements_per_year_central": 834.1
+  },
+  "18": {
+   "name": "Indiana",
+   "region": "Midwest",
+   "shipments_per_year_2021_2025": 1987.6,
+   "ratio": {
+    "min": 0.65,
+    "mode": 0.7515,
+    "max": 0.7954
+   },
+   "placements_per_year_central": 1493.8
+  },
+  "19": {
+   "name": "Iowa",
+   "region": "Midwest",
+   "shipments_per_year_2021_2025": 530.2,
+   "ratio": {
+    "min": 0.65,
+    "mode": 0.7515,
+    "max": 0.7954
+   },
+   "placements_per_year_central": 398.5
+  },
+  "20": {
+   "name": "Kansas",
+   "region": "Midwest",
+   "shipments_per_year_2021_2025": 586.6,
+   "ratio": {
+    "min": 0.65,
+    "mode": 0.7515,
+    "max": 0.7954
+   },
+   "placements_per_year_central": 440.9
+  },
+  "21": {
+   "name": "Kentucky",
+   "region": "South",
+   "shipments_per_year_2021_2025": 3684.6,
+   "ratio": {
+    "min": 0.4769,
+    "mode": 0.5945,
+    "max": 0.6714
+   },
+   "placements_per_year_central": 2190.6
+  },
+  "22": {
+   "name": "Louisiana",
+   "region": "South",
+   "shipments_per_year_2021_2025": 4809.6,
+   "ratio": {
+    "min": 0.4769,
+    "mode": 0.5945,
+    "max": 0.6714
+   },
+   "placements_per_year_central": 2859.5
+  },
+  "23": {
+   "name": "Maine",
+   "region": "Northeast",
+   "shipments_per_year_2021_2025": 880.0,
+   "ratio": {
+    "min": 0.7027,
+    "mode": 0.7665,
+    "max": 0.8004
+   },
+   "placements_per_year_central": 674.5
+  },
+  "24": {
+   "name": "Maryland",
+   "region": "South",
+   "shipments_per_year_2021_2025": 187.2,
+   "ratio": {
+    "min": 0.4769,
+    "mode": 0.5945,
+    "max": 0.6714
+   },
+   "placements_per_year_central": 111.3
+  },
+  "25": {
+   "name": "Massachusetts",
+   "region": "Northeast",
+   "shipments_per_year_2021_2025": 169.2,
+   "ratio": {
+    "min": 0.7027,
+    "mode": 0.7665,
+    "max": 0.8004
+   },
+   "placements_per_year_central": 129.7
+  },
+  "26": {
+   "name": "Michigan",
+   "region": "Midwest",
+   "shipments_per_year_2021_2025": 3799.0,
+   "ratio": {
+    "min": 0.65,
+    "mode": 0.7515,
+    "max": 0.7954
+   },
+   "placements_per_year_central": 2855.1
+  },
+  "27": {
+   "name": "Minnesota",
+   "region": "Midwest",
+   "shipments_per_year_2021_2025": 766.0,
+   "ratio": {
+    "min": 0.65,
+    "mode": 0.7515,
+    "max": 0.7954
+   },
+   "placements_per_year_central": 575.7
+  },
+  "28": {
+   "name": "Mississippi",
+   "region": "South",
+   "shipments_per_year_2021_2025": 3749.8,
+   "ratio": {
+    "min": 0.4769,
+    "mode": 0.5945,
+    "max": 0.6714
+   },
+   "placements_per_year_central": 2229.4
+  },
+  "29": {
+   "name": "Missouri",
+   "region": "Midwest",
+   "shipments_per_year_2021_2025": 1585.6,
+   "ratio": {
+    "min": 0.65,
+    "mode": 0.7515,
+    "max": 0.7954
+   },
+   "placements_per_year_central": 1191.6
+  },
+  "30": {
+   "name": "Montana",
+   "region": "West",
+   "shipments_per_year_2021_2025": 370.0,
+   "ratio": {
+    "min": 0.6462,
+    "mode": 0.7028,
+    "max": 0.7349
+   },
+   "placements_per_year_central": 260.1
+  },
+  "31": {
+   "name": "Nebraska",
+   "region": "Midwest",
+   "shipments_per_year_2021_2025": 258.0,
+   "ratio": {
+    "min": 0.65,
+    "mode": 0.7515,
+    "max": 0.7954
+   },
+   "placements_per_year_central": 193.9
+  },
+  "32": {
+   "name": "Nevada",
+   "region": "West",
+   "shipments_per_year_2021_2025": 542.4,
+   "ratio": {
+    "min": 0.6462,
+    "mode": 0.7028,
+    "max": 0.7349
+   },
+   "placements_per_year_central": 381.2
+  },
+  "33": {
+   "name": "New Hampshire",
+   "region": "Northeast",
+   "shipments_per_year_2021_2025": 321.4,
+   "ratio": {
+    "min": 0.7027,
+    "mode": 0.7665,
+    "max": 0.8004
+   },
+   "placements_per_year_central": 246.3
+  },
+  "34": {
+   "name": "New Jersey",
+   "region": "Northeast",
+   "shipments_per_year_2021_2025": 394.0,
+   "ratio": {
+    "min": 0.7027,
+    "mode": 0.7665,
+    "max": 0.8004
+   },
+   "placements_per_year_central": 302.0
+  },
+  "35": {
+   "name": "New Mexico",
+   "region": "West",
+   "shipments_per_year_2021_2025": 1540.8,
+   "ratio": {
+    "min": 0.6462,
+    "mode": 0.7028,
+    "max": 0.7349
+   },
+   "placements_per_year_central": 1082.9
+  },
+  "36": {
+   "name": "New York",
+   "region": "Northeast",
+   "shipments_per_year_2021_2025": 1716.6,
+   "ratio": {
+    "min": 0.7027,
+    "mode": 0.7665,
+    "max": 0.8004
+   },
+   "placements_per_year_central": 1315.8
+  },
+  "37": {
+   "name": "North Carolina",
+   "region": "South",
+   "shipments_per_year_2021_2025": 6106.6,
+   "ratio": {
+    "min": 0.4769,
+    "mode": 0.5945,
+    "max": 0.6714
+   },
+   "placements_per_year_central": 3630.6
+  },
+  "38": {
+   "name": "North Dakota",
+   "region": "Midwest",
+   "shipments_per_year_2021_2025": 317.8,
+   "ratio": {
+    "min": 0.65,
+    "mode": 0.7515,
+    "max": 0.7954
+   },
+   "placements_per_year_central": 238.8
+  },
+  "39": {
+   "name": "Ohio",
+   "region": "Midwest",
+   "shipments_per_year_2021_2025": 1947.6,
+   "ratio": {
+    "min": 0.65,
+    "mode": 0.7515,
+    "max": 0.7954
+   },
+   "placements_per_year_central": 1463.7
+  },
+  "40": {
+   "name": "Oklahoma",
+   "region": "South",
+   "shipments_per_year_2021_2025": 2480.4,
+   "ratio": {
+    "min": 0.4769,
+    "mode": 0.5945,
+    "max": 0.6714
+   },
+   "placements_per_year_central": 1474.7
+  },
+  "41": {
+   "name": "Oregon",
+   "region": "West",
+   "shipments_per_year_2021_2025": 1417.6,
+   "ratio": {
+    "min": 0.6462,
+    "mode": 0.7028,
+    "max": 0.7349
+   },
+   "placements_per_year_central": 996.4
+  },
+  "42": {
+   "name": "Pennsylvania",
+   "region": "Northeast",
+   "shipments_per_year_2021_2025": 1831.2,
+   "ratio": {
+    "min": 0.7027,
+    "mode": 0.7665,
+    "max": 0.8004
+   },
+   "placements_per_year_central": 1403.6
+  },
+  "44": {
+   "name": "Rhode Island",
+   "region": "Northeast",
+   "shipments_per_year_2021_2025": 20.8,
+   "ratio": {
+    "min": 0.7027,
+    "mode": 0.7665,
+    "max": 0.8004
+   },
+   "placements_per_year_central": 15.9
+  },
+  "45": {
+   "name": "South Carolina",
+   "region": "South",
+   "shipments_per_year_2021_2025": 4954.6,
+   "ratio": {
+    "min": 0.4769,
+    "mode": 0.5945,
+    "max": 0.6714
+   },
+   "placements_per_year_central": 2945.7
+  },
+  "46": {
+   "name": "South Dakota",
+   "region": "Midwest",
+   "shipments_per_year_2021_2025": 356.4,
+   "ratio": {
+    "min": 0.65,
+    "mode": 0.7515,
+    "max": 0.7954
+   },
+   "placements_per_year_central": 267.8
+  },
+  "47": {
+   "name": "Tennessee",
+   "region": "South",
+   "shipments_per_year_2021_2025": 3605.2,
+   "ratio": {
+    "min": 0.4769,
+    "mode": 0.5945,
+    "max": 0.6714
+   },
+   "placements_per_year_central": 2143.4
+  },
+  "48": {
+   "name": "Texas",
+   "region": "South",
+   "shipments_per_year_2021_2025": 17843.4,
+   "ratio": {
+    "min": 0.4769,
+    "mode": 0.5945,
+    "max": 0.6714
+   },
+   "placements_per_year_central": 10608.5
+  },
+  "49": {
+   "name": "Utah",
+   "region": "West",
+   "shipments_per_year_2021_2025": 279.8,
+   "ratio": {
+    "min": 0.6462,
+    "mode": 0.7028,
+    "max": 0.7349
+   },
+   "placements_per_year_central": 196.7
+  },
+  "50": {
+   "name": "Vermont",
+   "region": "Northeast",
+   "shipments_per_year_2021_2025": 175.8,
+   "ratio": {
+    "min": 0.7027,
+    "mode": 0.7665,
+    "max": 0.8004
+   },
+   "placements_per_year_central": 134.7
+  },
+  "51": {
+   "name": "Virginia",
+   "region": "South",
+   "shipments_per_year_2021_2025": 1355.0,
+   "ratio": {
+    "min": 0.4769,
+    "mode": 0.5945,
+    "max": 0.6714
+   },
+   "placements_per_year_central": 805.6
+  },
+  "53": {
+   "name": "Washington",
+   "region": "West",
+   "shipments_per_year_2021_2025": 1449.2,
+   "ratio": {
+    "min": 0.6462,
+    "mode": 0.7028,
+    "max": 0.7349
+   },
+   "placements_per_year_central": 1018.6
+  },
+  "54": {
+   "name": "West Virginia",
+   "region": "South",
+   "shipments_per_year_2021_2025": 1119.0,
+   "ratio": {
+    "min": 0.4769,
+    "mode": 0.5945,
+    "max": 0.6714
+   },
+   "placements_per_year_central": 665.3
+  },
+  "55": {
+   "name": "Wisconsin",
+   "region": "Midwest",
+   "shipments_per_year_2021_2025": 886.4,
+   "ratio": {
+    "min": 0.65,
+    "mode": 0.7515,
+    "max": 0.7954
+   },
+   "placements_per_year_central": 666.2
+  },
+  "56": {
+   "name": "Wyoming",
+   "region": "West",
+   "shipments_per_year_2021_2025": 268.8,
+   "ratio": {
+    "min": 0.6462,
+    "mode": 0.7028,
+    "max": 0.7349
+   },
+   "placements_per_year_central": 188.9
+  }
+ },
+ "region_ratio_by_year": {
+  "Northeast": {
+   "2021": 0.8004,
+   "2022": 0.7027,
+   "2023": 0.7762,
+   "2024": 0.7964,
+   "2025": 0.7707
+  },
+  "Midwest": {
+   "2021": 0.7841,
+   "2022": 0.65,
+   "2023": 0.7848,
+   "2024": 0.7655,
+   "2025": 0.7954
+  },
+  "South": {
+   "2021": 0.5725,
+   "2022": 0.4769,
+   "2023": 0.6714,
+   "2024": 0.6168,
+   "2025": 0.6526
+  },
+  "West": {
+   "2021": 0.7103,
+   "2022": 0.6462,
+   "2023": 0.7131,
+   "2024": 0.7245,
+   "2025": 0.7349
+  }
+ },
+ "national_ratio_by_year": {
+  "2021": 0.6319,
+  "2022": 0.5379,
+  "2023": 0.6988,
+  "2024": 0.6567,
+  "2025": 0.6903
+ },
+ "state_split_log_sd": 0.0969
+}

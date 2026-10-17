@@ -167,3 +167,22 @@ def test_permit_fields_byte_identical_with_and_without_placements_line(tmp_path)
     volatile = ("Glassbox run", "Reproduce run", "Full result")  # run ID and output path differ by construction
     keep = lambda t: [l for l in t.splitlines() if l not in extra_lines and not any(v in l for v in volatile)]  # noqa: E731
     assert keep(texts["with"]) == keep(texts["without"])
+
+
+def test_golden_field_diff_flags_changed_fields_and_unlisted_new_ones():
+    sys.path.insert(0, str(ROOT / "tools"))
+    import golden_field_diff as g
+
+    before = {"run_id": "a", "baseline": {"five_year_total": {"p50": 100}},
+              "value_gap": {"net_homes_five_year": {"total": {"p50": 90}}, "counties": [{"geoid": "1"}]}}
+    ok = json.loads(json.dumps(before))
+    ok["run_id"] = "b"
+    ok["value_gap"]["net_homes_five_year"]["manufactured_homes_placed_not_in_permit_counts"] = {"five_year": {"p50": 5}}
+    ok["value_gap"]["counties"][0]["manufactured_homes_placed_five_year_not_in_permit_counts"] = {"p50": 5}
+    d = g.diff(before, ok, g.E088_NEW)
+    assert not d["changed"] and not d["removed"] and not d["new_disallowed"] and d["new"] == 2
+    bad = json.loads(json.dumps(ok))
+    bad["value_gap"]["net_homes_five_year"]["total"]["p50"] = 95
+    bad["baseline"]["extra"] = 1
+    d = g.diff(before, bad, g.E088_NEW)
+    assert d["changed"] == ["value_gap.net_homes_five_year.total.p50"] and d["new_disallowed"] == ["baseline.extra"]
