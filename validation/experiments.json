@@ -2292,7 +2292,25 @@
    "expected": "Every fold picks a low rate (r 0.5-2), because all three cases ran high and lowering r narrows the range and lowers its median; L stays 3 (a 5-year start lowers Minneapolis and Austin, which ran low on their baselines) or the choice is mixed; a matters little (uptake = rate / u / anchor while the county's share that pencils moves with the anchor, so they largely cancel). Mean held-out interval score below C0's (C0 about 1,186 / 19,311 / 4,817, mean about 8,400), so the rule is likely to pass, with Portland still poorly served because its baseline alone (median 707) is above the actual (315). If adopted, production's missing-middle median falls roughly in proportion to r / 2.",
    "rule": "Leave-one-case-out (Paul: 'adopted only if it beats the current model leave-one-case-out'), operationalised before any candidate run: for each case, choose (r, a, L) on the OTHER two cases only by the lowest mean 80% interval score (ties to the value nearest production: r 2, a 1, L 3); score the held-out case at that choice with the 80% interval score and the log error ln((actual + 1) / (median + 1)). ADOPT only if the mean held-out interval score over the three cases is strictly below the current model's mean over the same three cases. Mean absolute log error, interval score / actual and 80% coverage are reported, not decisive. IF ADOPTED: production takes the choice fitted on all three cases: mm_portland_rate_per_1000 triangular r/2, r, 2r (production's shape: 1, 2, 4 at r 2), mm_share_penciling_portland bounds x a; start_level_years is NOT changed in production by this experiment if the all-case fit picks 5 (that needs the county back-tests re-run; held for Paul); the Austin SF-3 fix is a case mapping and stays in the E-074 files (no production analogue: Pennsylvania's single-family zones do not generally allow duplexes, covered by production's 0-10% substitution). Golden tests in both modes accepted under E-074, make test and the Rules Gate must pass. Disclosed with any adoption: the scored measure (BPS units in 2-4 unit buildings) misses detached multi-home lots, 5-6 home buildings and conversions, so a rate fitted to it may understate production's 'middle homes added'. IF NOT ADOPTED: production unchanged; report the table.",
    "registered": "2026-10-17",
-   "decision": "pending"
+   "decision": "pending",
+   "before": {
+    "current model (each committed overlay, today's code)": "Minneapolis 118 / 378 / 1,304 vs actual 266: interval score 1,186, log error -0.35; Portland 992 / 2,508 / 13,533 vs 315: 19,311, -2.07; Austin (2024-25) 472 / 1,129 / 5,270 vs 507: 4,798, -0.80 (its scored run 502 / 1,174 / 5,319, 4,817; the difference is E-073's parking cost)",
+    "mean interval score": 8431.7,
+    "mean |log error|": 1.074,
+    "inside 80%": "2 of 3"
+   },
+   "after": {
+    "leave-one-case-out (each case scored with the choice made on the other two)": "Minneapolis r 0.5, a 0.5, L 5: 38 / 117 / 811, interval score 773, log error +0.82; Portland r 0.5, a 2, L 5: 253 / 858 / 10,135, 9,882, -1.00; Austin r 0.5, a 0.5, L 5 (with the SF-3 fix): 82 / 379 / 3,918, 3,836, +0.29",
+    "mean interval score": 4830.3,
+    "mean |log error|": 0.702,
+    "inside 80%": "3 of 3",
+    "fit on all three": "r 0.5, a 0.5, L 5 (mean 4,829.3)",
+    "Austin SF-3 fix alone": "350 / 916 / 5,094, interval score 4,744, log error -0.59",
+    "post hoc (not the rule)": "with L fixed at 3 and a at 1 every fold picks r 0.5; mean held-out 5,793; a is noise (at most about 1%); r sits at the grid's lower edge",
+    "production what-if (uncommitted)": "missing middle PA 6,758 -> 1,690 median (r 0.5, a 1), NH 940 -> 235; nothing else moves"
+   },
+   "note": "The pre-registered rule PASSES: mean held-out interval score 4,830 vs 8,432 for the current model (log error and coverage also better on average; Minneapolis's log error worsens, -0.35 to +0.82, now 2.3x low). Production NOT changed here; adoption held for Paul (the rule is necessary, not sufficient: 'adopted only if'). Reasons: (1) every fold sits at the grid's lowest rate (0.5), so the fit says the 2-4 unit measure shows almost none of the modelled increment rather than pinning a rate; (2) that measure misses most middle housing as Portland counts it: Portland's own count is about 2 middle homes per 1,000 lots a year (K6), while its BPS 2-4 count, baseline included, is about 0.5; cutting production's rate to 0.5 would fit the measure, not the stage, and would create a new W1 deviation for K6 (0.25-1 vs Portland 1.87-2.05); (3) a quarter of the gain comes from the start level (L 5), which the registered rule keeps out of production, and the anchor choice is noise; (4) production's missing-middle median would fall about 75% (PA 6,758 to about 1,690). Golden tests unchanged (no production file changed). The Austin SF-3 fix is a case mapping kept in the E-074 files. Grand Rapids and Raleigh untouched; no literature-benchmark file read.",
+   "closed": "2026-10-17"
   }
  ]
 }
