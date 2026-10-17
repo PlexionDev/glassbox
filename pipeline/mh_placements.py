@@ -123,6 +123,10 @@ def parse_region_placements(raw: bytes, years: list[int] = BASE_YEARS) -> dict[s
             out[a] = vals
     if set(out) != set(REGIONS) | {"United States"}:
         raise SystemExit(f"Annual_Char: unexpected layout (rows {sorted(out)})")
+    for y in years:  # the four region rows must add up to the national row (rounding to 0.1 thousand)
+        tot = sum(out[r][str(y)] for r in REGIONS)
+        if abs(tot - out["United States"][str(y)]) > 0.01 * out["United States"][str(y)] + 200:
+            raise SystemExit(f"Annual_Char {y}: regions sum to {tot:.0f}, United States {out['United States'][str(y)]:.0f}")
     return out
 
 
@@ -169,16 +173,20 @@ def check(ship: dict[str, dict], states: dict[str, dict], regions: dict[str, dic
         reg = REGION_OF[f]
         published = None if any(place[str(y)] is None for y in CHECK_YEARS) else sum(place[str(y)] for y in CHECK_YEARS)
         shipped = sum(ship[f]["shipments"][str(y)] for y in CHECK_YEARS)
+        if any(ratio[reg][str(y)] is None for y in CHECK_YEARS):
+            raise SystemExit(f"{reg}: no placements ÷ shipments ratio in some of {CHECK_YEARS}")
         implied = sum(ship[f]["shipments"][str(y)] * ratio[reg][str(y)] for y in CHECK_YEARS)
         rows.append({"fips": f, "name": ship[f]["name"], "region": reg, "published_2009_2013": published,
                      "implied_2009_2013": round(implied), "shipments_2009_2013": shipped,
                      "log_error_implied": round(math.log(implied / published), 4) if published and implied > 0 else None,
                      "log_error_shipments_as_placements": round(math.log(shipped / published), 4) if published and shipped > 0 else None})
     floor = MIN_PER_YEAR
-    ev = [r for r in rows if r["published_2009_2013"] and r["published_2009_2013"] / len(CHECK_YEARS) >= floor]
+    def qualifies(r: dict, fl: int) -> bool:
+        return bool(r["published_2009_2013"]) and r["published_2009_2013"] / len(CHECK_YEARS) >= fl and r["log_error_implied"] is not None
+    ev = [r for r in rows if qualifies(r, floor)]
     if len(ev) < MIN_STATES:
         floor = MIN_PER_YEAR_FALLBACK
-        ev = [r for r in rows if r["published_2009_2013"] and r["published_2009_2013"] / len(CHECK_YEARS) >= floor]
+        ev = [r for r in rows if qualifies(r, floor)]
     for r in rows:
         r["evaluated"] = r in ev
     errs = [r["log_error_implied"] for r in ev]

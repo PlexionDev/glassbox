@@ -67,12 +67,15 @@ def test_parse_region_placements_reads_total_column_under_footnoted_year():
     head = [" ", None, None] + [x for y in years for x in (f"{y} 1", None, None)]
     sub = [None, None, None] + ["Total", "Single", "Multi-section"] * 5
     rows = [["Selected Characteristics"], ["(Thousands)"], [None], head, sub,
-            ["United States", None, None] + [x for v in [70.7, 67.7, 62.1, 60, 58] for x in (v, 1, 1)]]
+            ["United States", None, None] + [x for v in [70.6] * 5 for x in (v, 1, 1)]]
     for reg, v in zip(m.REGIONS, [4.4, 11.3, 45.5, 9.4]):
         rows += [[" Location:", None, None], [None, "Inside communities", None, 1, 1, 1], [reg, None, None] + [v, 1, 1] * 5]
     out = m.parse_region_placements(_book(rows, "Characteristics"))
-    assert out["Northeast"]["2025"] == pytest.approx(4400.0) and out["United States"]["2021"] == pytest.approx(58000.0)
+    assert out["Northeast"]["2025"] == pytest.approx(4400.0) and out["United States"]["2021"] == pytest.approx(70600.0)
     assert out["West"]["2022"] == pytest.approx(9400.0)
+    rows[5] = ["United States", None, None] + [x for v in [90.0] * 5 for x in (v, 1, 1)]  # regions no longer add up
+    with pytest.raises(SystemExit):
+        m.parse_region_placements(_book(rows, "Characteristics"))
 
 
 def test_spearman_handles_ties_and_order():
@@ -139,7 +142,8 @@ def _strip(run: dict) -> dict:
     return run
 
 
-def test_permit_fields_byte_identical_with_and_without_placements_line(tmp_path):
+@pytest.mark.parametrize("lever", [[], ["--manufactured", "road301"]], ids=["default", "road301"])
+def test_permit_fields_byte_identical_with_and_without_placements_line(tmp_path, lever):
     if not (ROOT / "validation/manufactured_placements.json").exists():
         pytest.skip("validation/manufactured_placements.json not built yet (E-088 pre-registration)")
     data = tmp_path / "fx"
@@ -148,7 +152,7 @@ def test_permit_fields_byte_identical_with_and_without_placements_line(tmp_path)
     for tag, extra in (("with", []), ("without", ["--without-placements-line"])):
         od = tmp_path / tag
         r = subprocess.run(["node", "cli/run.ts", "--state", "33", "--draws", "60", "--sensitivity", "skip", "--out-dir", str(od),
-                            "--data-dir", str(data / "processed"), *extra], cwd=ROOT, check=True, capture_output=True, text=True)
+                            "--data-dir", str(data / "processed"), *lever, *extra], cwd=ROOT, check=True, capture_output=True, text=True)
         outs[tag], texts[tag] = json.loads((od / "run_33.json").read_text()), r.stdout
     w, wo = outs["with"], outs["without"]
     nh_w, nh_wo = w["value_gap"]["net_homes_five_year"], wo["value_gap"]["net_homes_five_year"]
@@ -162,8 +166,12 @@ def test_permit_fields_byte_identical_with_and_without_placements_line(tmp_path)
     assert nh_w["new_permitted"] == wo["baseline"]["five_year_total"]
     assert nh_w["manufactured_homes_placed_not_in_permit_counts"]["five_year"]["p50"] >= 0
     # CLI text: identical except the added placements line(s).
-    extra_lines = [l for l in texts["with"].splitlines() if "Manufactured homes placed" in l]
-    assert len(extra_lines) == 1 and "not in permit counts" in extra_lines[0]
+    extra_lines = [l for l in texts["with"].splitlines() if "Manufactured homes placed" in l or "increment (manufactured homes" in l]
+    assert len(extra_lines) == (2 if lever else 1) and all("not in permit counts" in l for l in extra_lines)
+    if lever:  # the lever's increment is its own sub-line and its own key; its scenario block is identical either way
+        inc = nh_w["manufactured_lever_increment"]
+        assert inc["variant"] == "road301" and inc["five_year"] == w["manufactured_housing_scenario"]["increment_vs_baseline"]["five_year_total"]
+        assert json.dumps(w["manufactured_housing_scenario"]) == json.dumps(wo["manufactured_housing_scenario"])
     volatile = ("Glassbox run", "Reproduce run", "Full result")  # run ID and output path differ by construction
     keep = lambda t: [l for l in t.splitlines() if l not in extra_lines and not any(v in l for v in volatile)]  # noqa: E731
     assert keep(texts["with"]) == keep(texts["without"])
