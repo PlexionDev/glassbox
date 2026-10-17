@@ -1006,6 +1006,42 @@
      ],
      "verdict": "corrected",
      "correction": "30-day third-party review is opt-in only (applies to political subdivisions that elect it by ordinance/resolution); not mandatory statewide. Mandatory piece is a 30/60/90-day deemed-approval for by-right applications."
+    },
+    {
+     "claim": "KS SB 418 deemed approval of by-right housing applications (30/60/90 days; lever 3, D-119)",
+     "primary_text_says": "New Sec. 1(c)(2): a complete application for a by-right housing development that shows it meets the zoning code and land-use regulations is deemed approved unless the permitting or regulatory authority denies it within 30 days of receipt; 60 days if it needs subdivision plat approval under K.S.A. 12-752; 90 days if the plat has more than 40 single-family homes. A plat is never deemed approved unless it complies with the subdivision statutes and regulations. Scope (New Sec. 1(b)(2), (c)(1)): single-family homes (detached or semi-detached, i.e. duplexes), townhouses and ADUs that comply with established land-use regulations and (A) need no federal or state discharge permit or stormwater drainage study; (B) have at most 12 attached units in a townhouse project; (C) need no public infrastructure extension, or it is complete, or it is an agreed condition of approval; (D) do not add impervious surface that harms drainage into a special flood hazard area; (E) are not in a National Register district or otherwise subject to historic preservation review. Trigger: receipt of a complete application. Remedy: deemed approval; the clock stops only with a denial, which is appealable (K.S.A. 12-760, de novo review; the court may direct the permit be granted; attorney fees against a bad-faith authority). Statewide and mandatory (unlike New Sec. 2's opt-in third-party review). Covenants and HOA rules still apply (Sec. 1(e)).",
+     "quotes": [
+      {
+       "section": "New Sec. 1(c)(2)",
+       "text": "unless the application is denied within 30 days of receipt by the"
+      },
+      {
+       "section": "New Sec. 1(c)(2)",
+       "text": "permitting or regulatory authority, or within 60 days for an application"
+      },
+      {
+       "section": "New Sec. 1(c)(2)",
+       "text": "requires approval of a subdivision plat of more than 40 single-family"
+      },
+      {
+       "section": "New Sec. 1(c)(2)",
+       "text": "Notwithstanding the foregoing, a subdivision plat shall not be deemed"
+      },
+      {
+       "section": "New Sec. 1(b)(2)(A)",
+       "text": "Do not require federal or state discharge permits or"
+      },
+      {
+       "section": "New Sec. 1(b)(2)(B)",
+       "text": "have a maximum of 12 attached units as part of any"
+      },
+      {
+       "section": "New Sec. 1(b)(2)(E)",
+       "text": "of historic places or otherwise subject to historic preservation review"
+      }
+     ],
+     "verdict": "verified",
+     "clarification": "Which approval the clock covers is not stated: 'permitting or regulatory authority' and the release from planning commissions and zoning boards point to land-use (site, plat) approval as well as permits, so the stage the model's building-permit durations stand for is a reading, not a fact. No data on the share of new homes the by-right exclusions (stormwater studies, infrastructure, flood, historic) leave out. Not encoded in the ks_sb418 variant (D-119): encoding needs both judgments. The supplemental note on the House Committee of the Whole version described a 15-day clock; the enrolled text says 30/60/90 days."
     }
    ],
    "overall_verdict": "corrected",

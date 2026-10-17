@@ -1,0 +1,119 @@
+{
+ "experiment": "E-083",
+ "note": "Five-year (2027-2031) ADUs, p10/p50/p90, live data, default draws and seed, E-082 spread. PA = --state 42 --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 (the SB 1346 overlay); NH = --state 33 --approval-clock pa_sb1346 (a what-if applied statewide). E-082's PA figure (91) and NH figure (0) counted the newly allowed ADUs only; they reappear here as the newly_allowed part.",
+ "runs": {
+  "PA_overlay": {
+   "increment": {
+    "p10": 25,
+    "p50": 106,
+    "p90": 290
+   },
+   "split": {
+    "newly_allowed": {
+     "p10": 21,
+     "p50": 91,
+     "p90": 251
+    },
+    "already_allowed": {
+     "p10": 2,
+     "p50": 12,
+     "p90": 40
+    }
+   },
+   "adu_benchmark_five_year": {
+    "without_clock": {
+     "p10": 2258,
+     "p50": 4211,
+     "p90": 7330
+    },
+    "with_clock": {
+     "p10": 2332,
+     "p50": 4332,
+     "p90": 7456
+    }
+   },
+   "adu_covered_five_year": {
+    "without_clock": {
+     "p10": 2651,
+     "p50": 4870,
+     "p90": 8431
+    },
+    "with_clock": {
+     "p10": 2746,
+     "p50": 5005,
+     "p90": 8573
+    }
+   },
+   "checks": {
+    "non_negative": true,
+    "later_clock_not_higher": true,
+    "no_cut_no_homes": true,
+    "within_ranges": true,
+    "already_allowed_not_negative": true
+   },
+   "months_saved": {
+    "p10": 1.17,
+    "p50": 2.04,
+    "p90": 3.35
+   },
+   "reproduce": "make setup && make data && node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346"
+  },
+  "NH_statewide_what_if": {
+   "increment": {
+    "p10": 2,
+    "p50": 10,
+    "p90": 29
+   },
+   "split": {
+    "newly_allowed": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 1
+    },
+    "already_allowed": {
+     "p10": 2,
+     "p50": 9,
+     "p90": 28
+    }
+   },
+   "adu_benchmark_five_year": {
+    "without_clock": {
+     "p10": 12,
+     "p50": 24,
+     "p90": 48
+    },
+    "with_clock": {
+     "p10": 13,
+     "p50": 25,
+     "p90": 49
+    }
+   },
+   "adu_covered_five_year": {
+    "without_clock": {
+     "p10": 219,
+     "p50": 429,
+     "p90": 845
+    },
+    "with_clock": {
+     "p10": 226,
+     "p50": 441,
+     "p90": 866
+    }
+   },
+   "checks": {
+    "non_negative": true,
+    "later_clock_not_higher": true,
+    "no_cut_no_homes": true,
+    "within_ranges": true,
+    "already_allowed_not_negative": true
+   },
+   "months_saved": {
+    "p10": 1.17,
+    "p50": 2.04,
+    "p90": 3.35
+   },
+   "reproduce": "make setup && make data && node cli/run.ts --state 33 --approval-clock pa_sb1346"
+  }
+ },
+ "PA_without_exclusions": "refused (exit 1): \"--approval-clock pa_sb1346 in state 42: add --exclude-places 4260000:42101,4261000:42003 (\u00a7 603.2 amends the Municipalities Planning Code, which does not govern Philadelphia or Pittsburgh (bills/definitions/sb1346.json, clause jurisdiction))\""
+}

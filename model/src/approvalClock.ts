@@ -21,7 +21,9 @@
  *         × 1-unit share × coverage × uplift × ramp(fee_response_ramp_years) × absorption × reach.
  *         ADUs (SB 1346): the ADU benchmark's own pro forma, county rows only (California's calibration rows keep their
  *         conditions), with costs × (1 + carry(M − saved)) ÷ (1 + carry(M)) on predevelopment only (owner's lot, no
- *         land bought) and the premium cut; the increment is the ADU run with the clock minus the ADU run without.
+ *         land bought) and the premium cut; the increment is the ADU run with the clock minus the ADU run without, over
+ *         every ADU the clause covers on the reached lots (E-083: current-law ADUs included; E-080 counted only the
+ *         ADUs the bill newly allows).
  * Invariants (tested): outputs ≥ 0; no coverage or a zero time cut and certainty ⇒ no homes; a later clock never
  *         raises homes; months saved ≤ excess ≤ M; premium cut ≤ premium × permit-risk share.
  */
@@ -52,6 +54,17 @@ export interface ApprovalClockTerms {
   /** True: a third party's review time (ac_third_party_review_months) is added to the clock. */
   addThirdPartyMonths: boolean;
   coverage: ClockCoverage;
+  /**
+   * ADU variant only (E-083, D-119): which ADUs the increment counts. "covered" = every ADU permit the clause covers on
+   * the reached lots (the bill's newly allowed ADUs and those a current law already allows); "newly_allowed" = only the
+   * increment over current law (E-080). Default "newly_allowed".
+   */
+  aduScope?: "covered" | "newly_allowed";
+  /**
+   * Places the clause does not govern in its own state (E-083): a run of that state must carry them as
+   * --exclude-places ("<7-digit place>:<5-digit county>"); in any other state the variant is a what-if applied statewide.
+   */
+  ownStateExclusions?: { stateFips: string; places: string[]; reason: string };
 }
 
 /** Days per month (365.25 / 12). */
@@ -81,9 +94,10 @@ export const APPROVAL_CLOCK_VARIANTS: Record<ApprovalClockVariant, ApprovalClock
     clockDays: 45, addThirdPartyMonths: false, coverage: "ga_site_permits",
   },
   pa_sb1346: {
-    label: "PROPOSAL — Pennsylvania SB 1346 (PN 1747, pending, not law), § 603.2(b): ADU permit applications on lots with a single-family home deemed approved 14 days after a complete application",
+    label: "PROPOSAL — Pennsylvania SB 1346 (PN 1747, pending, not law), § 603.2(b): every ADU permit application on a lot with an existing single-family detached home deemed approved 14 days after a complete application (ADUs a current law already allows included); municipalities under the Planning Code",
     register: ["PA-SB1346-2025"], proposal: true, remedy: "deemed_approval", stage: "adu_permit",
-    clockDays: 14, addThirdPartyMonths: false, coverage: "adu",
+    clockDays: 14, addThirdPartyMonths: false, coverage: "adu", aduScope: "covered",
+    ownStateExclusions: { stateFips: "42", places: ["4260000:42101", "4261000:42003"], reason: "§ 603.2 amends the Municipalities Planning Code, which does not govern Philadelphia or Pittsburgh (bills/definitions/sb1346.json, clause jurisdiction)" },
   },
 };
 
@@ -194,4 +208,11 @@ export function runApprovalClock(args: {
   });
   const notes = [`${terms.label}; register ${terms.register.join(", ")}`];
   return { ...summarize(`approval_clock_${args.variant}`, years, counties, countyYear, D, notes), effect: eff, uplift: uplift.map(range), upliftDraws: uplift, coverage: cover.map(range) };
+}
+
+/** The clause's own-state exclusions missing from a run's --exclude-places (empty = in scope, or another state). */
+export function missingOwnStateExclusions(terms: ApprovalClockTerms, stateFips: string, excluded: readonly string[]): string[] {
+  const x = terms.ownStateExclusions;
+  if (!x || x.stateFips !== stateFips) return [];
+  return x.places.filter((p) => !excluded.includes(p));
 }

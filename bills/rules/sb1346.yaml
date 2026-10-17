@@ -19,8 +19,9 @@ overlay_note: >-
   SB 1346 runs as the Pennsylvania ADU benchmark without Philadelphia and Pittsburgh, which the
   Municipalities Planning Code does not govern (--exclude-places): Philadelphia County drops out, and
   Allegheny County's ADUs are scaled by its single-family detached homes outside Pittsburgh (ACS B25024).
-  The 14-day deemed-approval clause runs as --approval-clock pa_sb1346 (E-080, a proposal: the bill is pending); its
-  ADUs are reported as a separate increment (approval_clock_scenario), not inside adu_benchmark.
+  The 14-day deemed-approval clause runs as --approval-clock pa_sb1346 (E-080, a proposal: the bill is pending); it
+  covers every ADU permit on the reached lots, current-law ADUs included (E-083), and its ADUs are reported as a
+  separate increment (approval_clock_scenario), not inside adu_benchmark.
 
 clauses:
   - id: units_per_lot
@@ -125,10 +126,13 @@ clauses:
       flag: approval-clock
       value: pa_sb1346
       note: >-
-        A PROPOSAL (pending bill, not law). --approval-clock pa_sb1346 (P1 lever 3, E-080, D-116) applies the 14-day
-        deemed approval to the ADU benchmark's county pro formas: permit months beyond the clock carry interest on
-        predevelopment spending and a judgment share of the risk premium (assumptions/levers/approval_clocks.yaml).
-        Reported as its own increment (approval_clock_scenario), not added to adu_benchmark.
+        A PROPOSAL (pending bill, not law). --approval-clock pa_sb1346 (P1 lever 3, E-080, D-116; scope E-083, D-119)
+        applies the 14-day deemed approval to the ADU benchmark's county pro formas: permit months beyond the clock
+        carry interest on predevelopment spending and a judgment share of the risk premium
+        (assumptions/levers/approval_clocks.yaml). The clause covers every ADU permit application on a lot with an
+        existing single-family detached home, so the increment counts ADUs a current law already allows as well as
+        those the bill newly allows; in Pennsylvania only in Planning Code municipalities (a run needs the
+        --exclude-places above). Reported as its own increment (approval_clock_scenario), not added to adu_benchmark.
 
   - id: permit_fee
     topic: permit_fee

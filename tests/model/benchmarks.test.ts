@@ -400,3 +400,32 @@ test("ADU countyApproval (E-080): neutral values change nothing; a cost or premi
   // The uptake levels are fitted on the California rows only: the clock leaves them as they are.
   assert.deepEqual(cut.uptakeLevels, base.uptakeLevels);
 });
+
+test("ADU covered draws (E-083): absent unless asked; = the full benchmark (increment + current law alone); a clock never lowers them", () => {
+  const c = [county({ medianGrossRent: 1500, renterShareDetached: 0.2 })];
+  const full = adu(c);
+  assert.equal(full.coveredCountyYearDraws, undefined);
+  const law = { label: "test law", ownerOccupancyShare: new Float64Array(D).fill(0.8), ownerRuleBlocks: params.get("adu_owner_rule_blocks_share")!,
+    parkingShare: new Float64Array(D).fill(0.8), parkingSpaceCost: params.get("adu_surface_parking_cost")! };
+  const run = (extra: { countyApproval?: { costFactor: Float64Array; premiumCut: Float64Array }; reportCovered?: boolean } = {}) =>
+    runAduBenchmark({ counties: c, reference: ref, treasury10y: 0.043, years, draws: D, params, minSqft: 600, currentLaw: law, calibration, ...extra });
+  const plain = run(), withCov = run({ reportCovered: true });
+  assert.deepEqual(withCov.stateTotalDraws, plain.stateTotalDraws); // asking for them changes no other output
+  for (let h = 0; h < years.length; h++) for (let d = 0; d < D; d += 53) {
+    // Under a law the covered ADUs are the whole benchmark; the increment is the part the law does not already produce.
+    assert.ok(Math.abs(withCov.coveredCountyYearDraws![0]![h]![d]! - full.countyYearDraws![0]![h]![d]!) <= 1e-9 * Math.max(1, full.countyYearDraws![0]![h]![d]!));
+    assert.ok(withCov.coveredCountyYearDraws![0]![h]![d]! >= withCov.countyYearDraws![0]![h]![d]! - 1e-12);
+  }
+  const ca = { costFactor: new Float64Array(D).fill(0.995), premiumCut: new Float64Array(D).fill(0.002) };
+  const clock = run({ countyApproval: ca, reportCovered: true });
+  for (let d = 0; d < D; d++) {
+    let a = 0, b = 0, na = 0, nb = 0;
+    for (let h = 0; h < years.length; h++) {
+      a += clock.coveredCountyYearDraws![0]![h]![d]!; b += withCov.coveredCountyYearDraws![0]![h]![d]!;
+      na += clock.countyYearDraws![0]![h]![d]!; nb += withCov.countyYearDraws![0]![h]![d]!;
+    }
+    assert.ok(a >= b - 1e-9, "the clock never lowers the covered ADUs");
+    assert.ok(a - b >= na - nb - 1e-9, "covered increment ≥ newly-allowed increment: the clock also speeds current-law ADUs");
+  }
+  assert.deepEqual(clock.uptakeLevels, plain.uptakeLevels); // California calibration rows untouched
+});

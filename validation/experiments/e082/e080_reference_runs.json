@@ -1,0 +1,610 @@
+{
+ "33_az_sb1353": {
+  "main": {
+   "p10": 9,
+   "p50": 33,
+   "p90": 106
+  },
+  "baseline_p50": 26790,
+  "checks": {
+   "non_negative": true,
+   "later_clock_not_higher": true,
+   "no_cut_no_homes": true,
+   "within_ranges": true
+  },
+  "months_saved": {
+   "p10": 0.49,
+   "p50": 1.03,
+   "p90": 1.92
+  },
+  "excess": {
+   "p10": 1.09,
+   "p50": 2.14,
+   "p90": 3.62
+  },
+  "premium_cut_pp": {
+   "p10": 0.012,
+   "p50": 0.064,
+   "p90": 0.146
+  },
+  "others": {
+   "wy_hb2": {
+    "p10": 51,
+    "p50": 180,
+    "p90": 503
+   },
+   "ks_sb418": {
+    "p10": 7,
+    "p50": 28,
+    "p90": 99
+   },
+   "ga_sb447": {
+    "p10": 4,
+    "p50": 22,
+    "p90": 79
+   },
+   "pa_sb1346": {
+    "p10": 0,
+    "p50": 0,
+    "p90": 1
+   }
+  },
+  "adu_benchmark_p50": 24
+ },
+ "33_ga_sb447": {
+  "main": {
+   "p10": 4,
+   "p50": 22,
+   "p90": 79
+  },
+  "baseline_p50": 26790,
+  "checks": {
+   "non_negative": true,
+   "later_clock_not_higher": true,
+   "no_cut_no_homes": true,
+   "within_ranges": true
+  },
+  "months_saved": {
+   "p10": 0.05,
+   "p50": 0.26,
+   "p90": 0.6
+  },
+  "excess": {
+   "p10": 0.75,
+   "p50": 1.38,
+   "p90": 2.26
+  },
+  "premium_cut_pp": {
+   "p10": 0.002,
+   "p50": 0.017,
+   "p90": 0.055
+  },
+  "others": {
+   "wy_hb2": {
+    "p10": 51,
+    "p50": 180,
+    "p90": 503
+   },
+   "az_sb1353": {
+    "p10": 9,
+    "p50": 33,
+    "p90": 106
+   },
+   "ks_sb418": {
+    "p10": 7,
+    "p50": 28,
+    "p90": 99
+   },
+   "pa_sb1346": {
+    "p10": 0,
+    "p50": 0,
+    "p90": 1
+   }
+  },
+  "adu_benchmark_p50": 24
+ },
+ "33_ks_sb418": {
+  "main": {
+   "p10": 7,
+   "p50": 28,
+   "p90": 99
+  },
+  "baseline_p50": 26790,
+  "checks": {
+   "non_negative": true,
+   "later_clock_not_higher": true,
+   "no_cut_no_homes": true,
+   "within_ranges": true
+  },
+  "months_saved": {
+   "p10": 0.46,
+   "p50": 0.99,
+   "p90": 1.86
+  },
+  "excess": {
+   "p10": 1.04,
+   "p50": 2.06,
+   "p90": 3.52
+  },
+  "premium_cut_pp": {
+   "p10": 0.011,
+   "p50": 0.061,
+   "p90": 0.14
+  },
+  "others": {
+   "wy_hb2": {
+    "p10": 51,
+    "p50": 180,
+    "p90": 503
+   },
+   "az_sb1353": {
+    "p10": 9,
+    "p50": 33,
+    "p90": 106
+   },
+   "ga_sb447": {
+    "p10": 4,
+    "p50": 22,
+    "p90": 79
+   },
+   "pa_sb1346": {
+    "p10": 0,
+    "p50": 0,
+    "p90": 1
+   }
+  },
+  "adu_benchmark_p50": 24
+ },
+ "33_pa_sb1346": {
+  "main": {
+   "p10": 0,
+   "p50": 0,
+   "p90": 1
+  },
+  "baseline_p50": 26790,
+  "checks": {
+   "non_negative": true,
+   "later_clock_not_higher": true,
+   "no_cut_no_homes": true,
+   "within_ranges": true
+  },
+  "months_saved": {
+   "p10": 1.13,
+   "p50": 2.01,
+   "p90": 3.32
+  },
+  "excess": {
+   "p10": 1.53,
+   "p50": 2.65,
+   "p90": 4.23
+  },
+  "premium_cut_pp": {
+   "p10": 0.027,
+   "p50": 0.136,
+   "p90": 0.283
+  },
+  "others": {
+   "wy_hb2": {
+    "p10": 51,
+    "p50": 180,
+    "p90": 503
+   },
+   "az_sb1353": {
+    "p10": 9,
+    "p50": 33,
+    "p90": 106
+   },
+   "ks_sb418": {
+    "p10": 7,
+    "p50": 28,
+    "p90": 99
+   },
+   "ga_sb447": {
+    "p10": 4,
+    "p50": 22,
+    "p90": 79
+   }
+  },
+  "adu_benchmark_five_year": {
+   "without_clock": {
+    "p10": 12,
+    "p50": 24,
+    "p90": 48
+   },
+   "with_clock": {
+    "p10": 13,
+    "p50": 25,
+    "p90": 49
+   }
+  },
+  "adu_benchmark_p50": 24
+ },
+ "33_wy_hb2": {
+  "main": {
+   "p10": 51,
+   "p50": 180,
+   "p90": 503
+  },
+  "baseline_p50": 26790,
+  "checks": {
+   "non_negative": true,
+   "later_clock_not_higher": true,
+   "no_cut_no_homes": true,
+   "within_ranges": true
+  },
+  "months_saved": {
+   "p10": 0.79,
+   "p50": 1.57,
+   "p90": 2.8
+  },
+  "excess": {
+   "p10": 1.05,
+   "p50": 2.07,
+   "p90": 3.54
+  },
+  "premium_cut_pp": {
+   "p10": 0.02,
+   "p50": 0.103,
+   "p90": 0.223
+  },
+  "others": {
+   "az_sb1353": {
+    "p10": 9,
+    "p50": 33,
+    "p90": 106
+   },
+   "ks_sb418": {
+    "p10": 7,
+    "p50": 28,
+    "p90": 99
+   },
+   "ga_sb447": {
+    "p10": 4,
+    "p50": 22,
+    "p90": 79
+   },
+   "pa_sb1346": {
+    "p10": 0,
+    "p50": 0,
+    "p90": 1
+   }
+  },
+  "adu_benchmark_p50": 24
+ },
+ "42_az_sb1353": {
+  "main": {
+   "p10": 72,
+   "p50": 255,
+   "p90": 777
+  },
+  "baseline_p50": 136542,
+  "checks": {
+   "non_negative": true,
+   "later_clock_not_higher": true,
+   "no_cut_no_homes": true,
+   "within_ranges": true
+  },
+  "months_saved": {
+   "p10": 0.49,
+   "p50": 1.03,
+   "p90": 1.92
+  },
+  "excess": {
+   "p10": 1.09,
+   "p50": 2.14,
+   "p90": 3.62
+  },
+  "premium_cut_pp": {
+   "p10": 0.012,
+   "p50": 0.064,
+   "p90": 0.146
+  },
+  "others": {
+   "wy_hb2": {
+    "p10": 263,
+    "p50": 905,
+    "p90": 2388
+   },
+   "ks_sb418": {
+    "p10": 35,
+    "p50": 139,
+    "p90": 469
+   },
+   "ga_sb447": {
+    "p10": 22,
+    "p50": 106,
+    "p90": 381
+   },
+   "pa_sb1346": {
+    "p10": 21,
+    "p50": 92,
+    "p90": 253
+   }
+  },
+  "adu_benchmark_p50": 4314
+ },
+ "42_ga_sb447": {
+  "main": {
+   "p10": 22,
+   "p50": 106,
+   "p90": 381
+  },
+  "baseline_p50": 136542,
+  "checks": {
+   "non_negative": true,
+   "later_clock_not_higher": true,
+   "no_cut_no_homes": true,
+   "within_ranges": true
+  },
+  "months_saved": {
+   "p10": 0.05,
+   "p50": 0.26,
+   "p90": 0.6
+  },
+  "excess": {
+   "p10": 0.75,
+   "p50": 1.38,
+   "p90": 2.26
+  },
+  "premium_cut_pp": {
+   "p10": 0.002,
+   "p50": 0.017,
+   "p90": 0.055
+  },
+  "others": {
+   "wy_hb2": {
+    "p10": 263,
+    "p50": 905,
+    "p90": 2388
+   },
+   "az_sb1353": {
+    "p10": 72,
+    "p50": 255,
+    "p90": 777
+   },
+   "ks_sb418": {
+    "p10": 35,
+    "p50": 139,
+    "p90": 469
+   },
+   "pa_sb1346": {
+    "p10": 21,
+    "p50": 92,
+    "p90": 253
+   }
+  },
+  "adu_benchmark_p50": 4314
+ },
+ "42_ks_sb418": {
+  "main": {
+   "p10": 35,
+   "p50": 139,
+   "p90": 469
+  },
+  "baseline_p50": 136542,
+  "checks": {
+   "non_negative": true,
+   "later_clock_not_higher": true,
+   "no_cut_no_homes": true,
+   "within_ranges": true
+  },
+  "months_saved": {
+   "p10": 0.46,
+   "p50": 0.99,
+   "p90": 1.86
+  },
+  "excess": {
+   "p10": 1.04,
+   "p50": 2.06,
+   "p90": 3.52
+  },
+  "premium_cut_pp": {
+   "p10": 0.011,
+   "p50": 0.061,
+   "p90": 0.14
+  },
+  "others": {
+   "wy_hb2": {
+    "p10": 263,
+    "p50": 905,
+    "p90": 2388
+   },
+   "az_sb1353": {
+    "p10": 72,
+    "p50": 255,
+    "p90": 777
+   },
+   "ga_sb447": {
+    "p10": 22,
+    "p50": 106,
+    "p90": 381
+   },
+   "pa_sb1346": {
+    "p10": 21,
+    "p50": 92,
+    "p90": 253
+   }
+  },
+  "adu_benchmark_p50": 4314
+ },
+ "42_pa_sb1346": {
+  "main": {
+   "p10": 21,
+   "p50": 92,
+   "p90": 253
+  },
+  "baseline_p50": 136542,
+  "checks": {
+   "non_negative": true,
+   "later_clock_not_higher": true,
+   "no_cut_no_homes": true,
+   "within_ranges": true
+  },
+  "months_saved": {
+   "p10": 1.13,
+   "p50": 2.01,
+   "p90": 3.32
+  },
+  "excess": {
+   "p10": 1.53,
+   "p50": 2.65,
+   "p90": 4.23
+  },
+  "premium_cut_pp": {
+   "p10": 0.027,
+   "p50": 0.136,
+   "p90": 0.283
+  },
+  "others": {
+   "wy_hb2": {
+    "p10": 263,
+    "p50": 905,
+    "p90": 2388
+   },
+   "az_sb1353": {
+    "p10": 72,
+    "p50": 255,
+    "p90": 777
+   },
+   "ks_sb418": {
+    "p10": 35,
+    "p50": 139,
+    "p90": 469
+   },
+   "ga_sb447": {
+    "p10": 22,
+    "p50": 106,
+    "p90": 381
+   }
+  },
+  "adu_benchmark_five_year": {
+   "without_clock": {
+    "p10": 2314,
+    "p50": 4314,
+    "p90": 7515
+   },
+   "with_clock": {
+    "p10": 2395,
+    "p50": 4425,
+    "p90": 7666
+   }
+  },
+  "adu_benchmark_p50": 4314
+ },
+ "42_pa_sb1346_excl": {
+  "main": {
+   "p10": 21,
+   "p50": 89,
+   "p90": 247
+  },
+  "baseline_p50": 136542,
+  "checks": {
+   "non_negative": true,
+   "later_clock_not_higher": true,
+   "no_cut_no_homes": true,
+   "within_ranges": true
+  },
+  "months_saved": {
+   "p10": 1.13,
+   "p50": 2.01,
+   "p90": 3.32
+  },
+  "excess": {
+   "p10": 1.53,
+   "p50": 2.65,
+   "p90": 4.23
+  },
+  "premium_cut_pp": {
+   "p10": 0.027,
+   "p50": 0.136,
+   "p90": 0.283
+  },
+  "others": {
+   "wy_hb2": {
+    "p10": 252,
+    "p50": 867,
+    "p90": 2260
+   },
+   "az_sb1353": {
+    "p10": 66,
+    "p50": 234,
+    "p90": 718
+   },
+   "ks_sb418": {
+    "p10": 33,
+    "p50": 133,
+    "p90": 448
+   },
+   "ga_sb447": {
+    "p10": 21,
+    "p50": 102,
+    "p90": 363
+   }
+  },
+  "adu_benchmark_five_year": {
+   "without_clock": {
+    "p10": 2258,
+    "p50": 4211,
+    "p90": 7330
+   },
+   "with_clock": {
+    "p10": 2332,
+    "p50": 4330,
+    "p90": 7452
+   }
+  },
+  "adu_benchmark_p50": 4211
+ },
+ "42_wy_hb2": {
+  "main": {
+   "p10": 263,
+   "p50": 905,
+   "p90": 2388
+  },
+  "baseline_p50": 136542,
+  "checks": {
+   "non_negative": true,
+   "later_clock_not_higher": true,
+   "no_cut_no_homes": true,
+   "within_ranges": true
+  },
+  "months_saved": {
+   "p10": 0.79,
+   "p50": 1.57,
+   "p90": 2.8
+  },
+  "excess": {
+   "p10": 1.05,
+   "p50": 2.07,
+   "p90": 3.54
+  },
+  "premium_cut_pp": {
+   "p10": 0.02,
+   "p50": 0.103,
+   "p90": 0.223
+  },
+  "others": {
+   "az_sb1353": {
+    "p10": 72,
+    "p50": 255,
+    "p90": 777
+   },
+   "ks_sb418": {
+    "p10": 35,
+    "p50": 139,
+    "p90": 469
+   },
+   "ga_sb447": {
+    "p10": 22,
+    "p50": 106,
+    "p90": 381
+   },
+   "pa_sb1346": {
+    "p10": 21,
+    "p50": 92,
+    "p90": 253
+   }
+  },
+  "adu_benchmark_p50": 4314
+ }
+}
