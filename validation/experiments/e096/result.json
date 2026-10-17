@@ -1,0 +1,436 @@
+{
+ "experiment": "E-096",
+ "decision": "D-132",
+ "t5_in_sample_tuning": {
+  "label": "tuning (in-sample)",
+  "paper": 182.2,
+  "before_E095": {
+   "run_id": "ea2c2f474803",
+   "gross_homes_on_split_lots": {
+    "p10": 912,
+    "p50": 1647,
+    "p90": 2727
+   },
+   "gross_net_of_substitution": {
+    "p10": 698,
+    "p50": 1281,
+    "p90": 2129
+   },
+   "net_of_demolitions_and_substitution": {
+    "p10": 509,
+    "p50": 942,
+    "p90": 1574
+   },
+   "split_value_pencil_factor_place": null
+  },
+  "after_E096": {
+   "run_id": "ddf762a4092a",
+   "gross_homes_on_split_lots": {
+    "p10": 630,
+    "p50": 1203,
+    "p90": 2099
+   },
+   "gross_net_of_substitution": {
+    "p10": 488,
+    "p50": 941,
+    "p90": 1645
+   },
+   "net_of_demolitions_and_substitution": {
+    "p10": 356,
+    "p50": 690,
+    "p90": 1203
+   },
+   "split_value_pencil_factor_place": {
+    "p10": 0.563,
+    "p50": 0.768,
+    "p90": 0.872
+   }
+  },
+  "ratio_gross": {
+   "before": 9.04,
+   "after": 6.6
+  },
+  "ratio_net_of_demolitions_and_substitution": {
+   "before": 5.17,
+   "after": 3.79
+  },
+  "paper_below_p10": {
+   "gross": true,
+   "net": true
+  }
+ },
+ "lever2": {
+  "PA": {
+   "before_E095": {
+    "run_id": "5e56ee296ae6",
+    "ks_sb418_five_year": {
+     "p10": 1688,
+     "p50": 3374,
+     "p90": 6037
+    },
+    "share_of_baseline_p50": 0.0247,
+    "lot_splits": {
+     "p10": 1183,
+     "p50": 2732,
+     "p90": 5162
+    },
+    "new_subdivisions": {
+     "p10": 176,
+     "p50": 484,
+     "p90": 1309
+    },
+    "other_variants": {
+     "tx_sb15": {
+      "p10": 15,
+      "p50": 44,
+      "p90": 129
+     },
+     "me_ld1829": {
+      "p10": 1160,
+      "p50": 2309,
+      "p90": 4186
+     },
+     "id_s1352": {
+      "p10": 319,
+      "p50": 876,
+      "p90": 2413
+     }
+    },
+    "plausibility_checks_by_draw": {
+     "non_negative": true,
+     "m2_direction": true,
+     "smaller_cap_not_lower": true
+    },
+    "split_reference": null
+   },
+   "after_E096": {
+    "run_id": "c801fdb87008",
+    "ks_sb418_five_year": {
+     "p10": 1483,
+     "p50": 2964,
+     "p90": 5335
+    },
+    "share_of_baseline_p50": 0.0217,
+    "lot_splits": {
+     "p10": 995,
+     "p50": 2331,
+     "p90": 4466
+    },
+    "new_subdivisions": {
+     "p10": 176,
+     "p50": 484,
+     "p90": 1309
+    },
+    "other_variants": {
+     "tx_sb15": {
+      "p10": 15,
+      "p50": 44,
+      "p90": 129
+     },
+     "me_ld1829": {
+      "p10": 1034,
+      "p50": 2068,
+      "p90": 3759
+     },
+     "id_s1352": {
+      "p10": 319,
+      "p50": 876,
+      "p90": 2413
+     }
+    },
+    "plausibility_checks_by_draw": {
+     "non_negative": true,
+     "m2_direction": true,
+     "smaller_cap_not_lower": true
+    },
+    "split_reference": {
+     "name": "Houston citywide market (Harris County, TX)",
+     "medianValue": 276600,
+     "valuationPerHome": 273887.8313406153,
+     "method": "E-096: split rate x share of split projects that pencil here relative to Houston's citywide market (value of u new homes at the county median value vs buying the house, demolition, re-platting, building at the 1-unit permit valuation / BPS share, fees), pencilAfterCostRatio with the anchor and sigma; 1 at the reference"
+    }
+   }
+  },
+  "NH": {
+   "before_E095": {
+    "run_id": "10d93d73a11f",
+    "ks_sb418_five_year": {
+     "p10": 183,
+     "p50": 373,
+     "p90": 675
+    },
+    "share_of_baseline_p50": 0.0139,
+    "lot_splits": {
+     "p10": 116,
+     "p50": 279,
+     "p90": 550
+    },
+    "new_subdivisions": {
+     "p10": 25,
+     "p50": 70,
+     "p90": 202
+    },
+    "other_variants": {
+     "tx_sb15": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "me_ld1829": {
+      "p10": 135,
+      "p50": 272,
+      "p90": 508
+     },
+     "id_s1352": {
+      "p10": 41,
+      "p50": 118,
+      "p90": 337
+     }
+    },
+    "plausibility_checks_by_draw": {
+     "non_negative": true,
+     "m2_direction": true,
+     "smaller_cap_not_lower": true
+    },
+    "split_reference": null
+   },
+   "after_E096": {
+    "run_id": "b3028530afbd",
+    "ks_sb418_five_year": {
+     "p10": 237,
+     "p50": 485,
+     "p90": 903
+    },
+    "share_of_baseline_p50": 0.0181,
+    "lot_splits": {
+     "p10": 169,
+     "p50": 394,
+     "p90": 771
+    },
+    "new_subdivisions": {
+     "p10": 25,
+     "p50": 70,
+     "p90": 202
+    },
+    "other_variants": {
+     "tx_sb15": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "me_ld1829": {
+      "p10": 169,
+      "p50": 348,
+      "p90": 666
+     },
+     "id_s1352": {
+      "p10": 41,
+      "p50": 118,
+      "p90": 337
+     }
+    },
+    "plausibility_checks_by_draw": {
+     "non_negative": true,
+     "m2_direction": true,
+     "smaller_cap_not_lower": true
+    },
+    "split_reference": {
+     "name": "Houston citywide market (Harris County, TX)",
+     "medianValue": 276600,
+     "valuationPerHome": 273887.8313406153,
+     "method": "E-096: split rate x share of split projects that pencil here relative to Houston's citywide market (value of u new homes at the county median value vs buying the house, demolition, re-platting, building at the 1-unit permit valuation / BPS share, fees), pencilAfterCostRatio with the anchor and sigma; 1 at the reference"
+    }
+   }
+  }
+ },
+ "pa_counties": {
+  "gain": [
+   {
+    "geoid": "42017",
+    "county": "Bucks County",
+    "median_value": 445700,
+    "valuation_per_home": 300123,
+    "split_pencil_factor_p50": 1.477,
+    "market_factor_p50": 1.727,
+    "split_homes_before": 244,
+    "split_homes_after": 459
+   },
+   {
+    "geoid": "42029",
+    "county": "Chester County",
+    "median_value": 485600,
+    "valuation_per_home": 295696,
+    "split_pencil_factor_p50": 1.652,
+    "market_factor_p50": 1.944,
+    "split_homes_before": 183,
+    "split_homes_after": 394
+   },
+   {
+    "geoid": "42091",
+    "county": "Montgomery County",
+    "median_value": 436700,
+    "valuation_per_home": 330458,
+    "split_pencil_factor_p50": 1.298,
+    "market_factor_p50": 1.496,
+    "split_homes_before": 273,
+    "split_homes_after": 446
+   },
+   {
+    "geoid": "42095",
+    "county": "Northampton County",
+    "median_value": 308600,
+    "valuation_per_home": 272958,
+    "split_pencil_factor_p50": 1.045,
+    "market_factor_p50": 1.188,
+    "split_homes_before": 116,
+    "split_homes_after": 142
+   },
+   {
+    "geoid": "42045",
+    "county": "Delaware County",
+    "median_value": 332200,
+    "valuation_per_home": 317147,
+    "split_pencil_factor_p50": 0.948,
+    "market_factor_p50": 1.071,
+    "split_homes_before": 132,
+    "split_homes_after": 145
+   },
+   {
+    "geoid": "42077",
+    "county": "Lehigh County",
+    "median_value": 300400,
+    "valuation_per_home": 284959,
+    "split_pencil_factor_p50": 0.949,
+    "market_factor_p50": 1.073,
+    "split_homes_before": 117,
+    "split_homes_after": 126
+   },
+   {
+    "geoid": "42041",
+    "county": "Cumberland County",
+    "median_value": 277600,
+    "valuation_per_home": 271660,
+    "split_pencil_factor_p50": 0.898,
+    "market_factor_p50": 1.018,
+    "split_homes_before": 110,
+    "split_homes_after": 112
+   },
+   {
+    "geoid": "42027",
+    "county": "Centre County",
+    "median_value": 323500,
+    "valuation_per_home": 317962,
+    "split_pencil_factor_p50": 0.905,
+    "market_factor_p50": 1.024,
+    "split_homes_before": 15,
+    "split_homes_after": 16
+   }
+  ],
+  "largest_losses": [
+   {
+    "geoid": "42003",
+    "county": "Allegheny County",
+    "median_value": 227600,
+    "valuation_per_home": 328220,
+    "split_pencil_factor_p50": 0.462,
+    "market_factor_p50": 0.522,
+    "split_homes_before": 520,
+    "split_homes_after": 252
+   },
+   {
+    "geoid": "42129",
+    "county": "Westmoreland County",
+    "median_value": 203500,
+    "valuation_per_home": 316837,
+    "split_pencil_factor_p50": 0.394,
+    "market_factor_p50": 0.446,
+    "split_homes_before": 186,
+    "split_homes_after": 76
+   },
+   {
+    "geoid": "42079",
+    "county": "Luzerne County",
+    "median_value": 174100,
+    "valuation_per_home": 286858,
+    "split_pencil_factor_p50": 0.347,
+    "market_factor_p50": 0.393,
+    "split_homes_before": 158,
+    "split_homes_after": 55
+   },
+   {
+    "geoid": "42049",
+    "county": "Erie County",
+    "median_value": 177000,
+    "valuation_per_home": 331621,
+    "split_pencil_factor_p50": 0.268,
+    "market_factor_p50": 0.301,
+    "split_homes_before": 110,
+    "split_homes_after": 30
+   },
+   {
+    "geoid": "42069",
+    "county": "Lackawanna County",
+    "median_value": 201800,
+    "valuation_per_home": 365328,
+    "split_pencil_factor_p50": 0.292,
+    "market_factor_p50": 0.328,
+    "split_homes_before": 103,
+    "split_homes_after": 31
+   },
+   {
+    "geoid": "42125",
+    "county": "Washington County",
+    "median_value": 228500,
+    "valuation_per_home": 329623,
+    "split_pencil_factor_p50": 0.462,
+    "market_factor_p50": 0.522,
+    "split_homes_before": 111,
+    "split_homes_after": 54
+   },
+   {
+    "geoid": "42021",
+    "county": "Cambria County",
+    "median_value": 121000,
+    "valuation_per_home": 308937,
+    "split_pencil_factor_p50": 0.127,
+    "market_factor_p50": 0.14,
+    "split_homes_before": 64,
+    "split_homes_after": 8
+   },
+   {
+    "geoid": "42013",
+    "county": "Blair County",
+    "median_value": 161100,
+    "valuation_per_home": 311057,
+    "split_pencil_factor_p50": 0.249,
+    "market_factor_p50": 0.279,
+    "split_homes_before": 63,
+    "split_homes_after": 16
+   },
+   {
+    "geoid": "42051",
+    "county": "Fayette County",
+    "median_value": 143200,
+    "valuation_per_home": 260350,
+    "split_pencil_factor_p50": 0.277,
+    "market_factor_p50": 0.312,
+    "split_homes_before": 62,
+    "split_homes_after": 17
+   },
+   {
+    "geoid": "42107",
+    "county": "Schuylkill County",
+    "median_value": 153000,
+    "valuation_per_home": 271450,
+    "split_pencil_factor_p50": 0.294,
+    "market_factor_p50": 0.332,
+    "split_homes_before": 64,
+    "split_homes_after": 19
+   }
+  ],
+  "counties_with_factor_above_1": 4,
+  "counties": 67,
+  "note": "split homes = gross homes on split lots net of substitution, five-year p50 (ks_sb418)"
+ },
+ "sb9_counties": "validation/experiments/e096/sb9_counties.json"
+}

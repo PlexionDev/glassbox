@@ -1,0 +1,59 @@
+{
+ "experiment": "E-098",
+ "decision": "D-134",
+ "source": "Wegmann, J., Baqai, A. N. and Conrad, J. (2023). Here Come the Tall Skinny Houses. Cityscape 25(2): 171-200 (U.S. HUD)",
+ "basis": "inner-Loop split homes per 1,000 eligible lot-years / citywide, both on E-095's eligible-lot basis",
+ "grid": {
+  "beyond 0.72, years 6.0": {
+   "inner_rate": 6.227,
+   "citywide_rate": 3.067,
+   "ratio": 2.031
+  },
+  "beyond 0.72, years 6.5": {
+   "inner_rate": 6.227,
+   "citywide_rate": 2.938,
+   "ratio": 2.119
+  },
+  "beyond 0.72, years 7.0": {
+   "inner_rate": 6.227,
+   "citywide_rate": 2.82,
+   "ratio": 2.208
+  },
+  "beyond 0.785, years 6.0": {
+   "inner_rate": 8.11,
+   "citywide_rate": 3.273,
+   "ratio": 2.478
+  },
+  "beyond 0.785, years 6.5": {
+   "inner_rate": 8.11,
+   "citywide_rate": 3.115,
+   "ratio": 2.604
+  },
+  "beyond 0.785, years 7.0": {
+   "inner_rate": 8.11,
+   "citywide_rate": 2.971,
+   "ratio": 2.73
+  },
+  "beyond 0.85, years 6.0": {
+   "inner_rate": 11.624,
+   "citywide_rate": 3.51,
+   "ratio": 3.312
+  },
+  "beyond 0.85, years 6.5": {
+   "inner_rate": 11.624,
+   "citywide_rate": 3.314,
+   "ratio": 3.507
+  },
+  "beyond 0.85, years 7.0": {
+   "inner_rate": 11.624,
+   "citywide_rate": 3.139,
+   "ratio": 3.703
+  }
+ },
+ "triangular_cap": {
+  "min": 2.03,
+  "mode": 2.6,
+  "max": 3.7
+ },
+ "uses_check_outcomes": "no (no SB 9 count, no T5 count, no lever result)"
+}

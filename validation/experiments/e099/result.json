@@ -1,0 +1,73 @@
+{
+ "experiment": "E-099",
+ "decision": "D-135",
+ "verdict": "PASS on every gating rule (adopted, pending review)",
+ "attribution": "validation/experiments/e099/attribution.json: split share inflated about 17x like-for-like; eligible lots 0.86x; homes per split 0.99x",
+ "t5_in_sample_tuning": {
+  "label": "tuning case: T5's like-for-like count is the Houston beyond-Loop place's local evidence (shrinkage weight 1.00)",
+  "before_E095": {
+   "gross": {
+    "p10": 912,
+    "p50": 1647,
+    "p90": 2727
+   },
+   "ratio_raw": 9.04,
+   "ratio_like_for_like": 14.16,
+   "run_id": "d5c8fb2ecac8"
+  },
+  "after_E099": {
+   "gross": {
+    "p10": 53,
+    "p50": 98,
+    "p90": 166
+   },
+   "ratio_raw": 0.54,
+   "ratio_like_for_like": 0.84,
+   "net_of_demolitions_and_substitution": {
+    "p10": 29,
+    "p50": 56,
+    "p90": 98
+   },
+   "run_id": "0987163becc3"
+  },
+  "inside_80pct": {
+   "like_for_like_116": true,
+   "raw_182": false
+  }
+ },
+ "sb9_gate": {
+  "observed": 100,
+  "estimated_total": {
+   "p10": 51.9,
+   "p50": 247.1,
+   "p90": 1172.8
+  },
+  "ratio_p50_to_observed": 2.47,
+  "verdict": "PASS (observed >= p10)",
+  "file": "validation/experiments/e099/sb9_gate.json"
+ },
+ "lever2": {
+  "PA_ks_sb418": {
+   "before": "3,374 (1,688-6,037), 2.47%",
+   "after": "2,036 (675-8,126), 1.49%: splits 1,291 (218-7,428)",
+   "run_id": "9471c3e03bb5"
+  },
+  "PA_me_ld1829": {
+   "before": "2,309",
+   "after": "1,485 (486-5,579), 1.09%"
+  },
+  "PA_id_s1352_tx_sb15": "876, 44 (unchanged)",
+  "NH_ks_sb418": {
+   "before": "373 (183-675)",
+   "after": "243 (82-887), 0.91%"
+  },
+  "NH_me_ld1829": {
+   "before": "272",
+   "after": "185 (60-648)"
+  },
+  "NH_id_s1352_tx_sb15": "118, 0",
+  "PA_counties": "every PA county is lower-value, so all borrow the same prior: split homes fall by the same factor (0.48 of E-095 at the median) in every county; no county gains; largest absolute drops Allegheny 520 -> 248, Montgomery 273 -> 131, Bucks 244 -> 116, Lancaster 189 -> 91, Westmoreland 186 -> 90; the mean rate borrowed is about E-095's (only the median falls; p90 rises)",
+  "plausibility_checks": "true for every variant; PA within 0.1%-10%; NH tx_sb15 0"
+ },
+ "review_disclosures": "Review disclosures (E-099; text only, registered code and values unchanged): (1) PA and NH borrow the lower-value prior, whose MEAN (0.88 splits per 1,000 lot-years) is about the same as E-095's (about 0.83 = 3.11 / 3.85) and is driven by Houston's inner Loop (1,345 of the band's 1,375 splits); only the median falls (lognormal median 0.40) and the top of the range rises (PA ks_sb418 p90 8,126, was 6,037), so the lever's bias for weaker markets is not resolved. (2) The SB 9 gate tests the higher-value prior only (12 of 13 cities; Bakersfield falls back to the full pool); the lower-value prior PA and NH use is never tested, and each city's leave-one-out prior is set by the other SB 9 cities, so the aggregate comparison is close to in-sample; with a shared z and sigma 1.13 the no-overshoot rule fails only if the median exceeds about 4.25 times the observed, so it has little power. (3) The lognormal matched to a Gamma with alpha below 1 keeps the mean but not the quantiles (lower band: Gamma p10/p50/p90 0.0003/0.16/2.63 vs lognormal 0.079/0.40/2.00); the PA median and the gate quantiles depend on it. (4) The higher-value prior mean (2.63) is about 4.5 times the exposure-weighted rate (0.59), driven by Danville and Saratoga. (5) The 1.5 threshold puts Houston's inner Loop (1.18) in the lower band with its periphery, PA and NH; with three places alpha is barely identified and the plug-in ignores its uncertainty. (6) Exposure bases differ (Houston: unprotected parcels less deed-restricted ones; SB 9: detached homes x binding share) and the lever applies the rate to lots at least twice the cap x coverage x binding share, so the lever likely runs low by the splittable share (about 0.65-0.89). (7) T5's posterior uses only the central like-for-like count (116.3; source range 102-223), so its range (53-166) is too narrow. Follow-ups (new experiments, not E-099): Gamma inverse-CDF draws; a covariate or core/periphery term for the bands; one common exposure base; a two-sided gate."
+}

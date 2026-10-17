@@ -1,0 +1,68 @@
+{
+ "experiment": "E-099",
+ "decision": "D-135",
+ "basis": "E-095 (split rate 1.75/3.73/3.85, homes per split 3/3.85/4.49)",
+ "inputs": {
+  "run": "outputs/w9f/t5_before/run_48.json",
+  "run_id": "d5c8fb2ecac8",
+  "paper": "Wegmann, J., Baqai, A. N. and Conrad, J. (2023). Here Come the Tall Skinny Houses. Cityscape 25(2): 171-200 (U.S. HUD)",
+  "like_for_like_paper_count": {
+   "low": 101.6,
+   "central": 116.3,
+   "high": 223.2
+  },
+  "exhibit2_used_for_window": "validation/experiments/e093/diagnosis.json (completion lag corrected after the E-093 review)"
+ },
+ "totals": {
+  "glassbox_gross_2014_2020": {
+   "p10": 912,
+   "p50": 1647,
+   "p90": 2727
+  },
+  "closed_form_reproduction": {
+   "p10": 878,
+   "p50": 1577,
+   "p90": 2628
+  },
+  "paper_raw_2007_2020": 182.2,
+  "paper_like_for_like_2014_2020_permits_central": 116.3,
+  "ratio_raw": 9.04,
+  "ratio_like_for_like": 14.16
+ },
+ "stages": {
+  "eligible_lots": {
+   "model": 142364,
+   "paper_basis": 166481,
+   "factor": 0.855,
+   "reading": "not inflated: the model's lots beyond the Loop (ACS-based draws x city share x eligible share 0.18-0.55) match the paper's unprotected parcels beyond the Loop less deed-restricted ones; physically unsplittable lots are inside both counts, and the rate is per lot on the paper's basis, so filtering them would raise the rate per remaining lot by the same factor (no net change)"
+  },
+  "split_share_per_lot_year": {
+   "model_splits_per_1000_lot_years_2015_2020": 0.5189,
+   "observed_like_for_like": 0.0302,
+   "factor": 17.16,
+   "reading": "INFLATED: the model applies Houston's citywide split rate (on the eligible-lot basis, E-095) to the area beyond the Inner Loop, which split far less often per lot (the inner Loop split at 2.0-3.7 x the citywide rate, e098/factor_cap.json)"
+  },
+  "homes_per_split": {
+   "model_mean_rounded": 3.801,
+   "paper_citywide": 3.85,
+   "factor": 0.987,
+   "reading": "not inflated (beyond-Loop homes per split are not reported separately)"
+  },
+  "window_and_completion_lag": {
+   "factor_on_raw_ratio": 1.567,
+   "reading": "the raw 182 includes pre-reform years; like-for-like is smaller, so the gap widens"
+  },
+  "ramp_and_absorption": {
+   "model_effective_years_of_6": 4.47,
+   "absorption_p50": 0.828,
+   "reading": "inside the split-share comparison (the model's applied rate includes them)"
+  },
+  "demolitions_and_substitution": {
+   "reading": "not in the scored gross quantity (net variants are reported in the score files)"
+  },
+  "product_of_stage_factors": 14.48,
+  "residual_to_like_for_like_ratio": 0.978,
+  "residual_reading": "distribution shape (median of a product) and the closed-form approximation"
+ },
+ "finding": "the split-share stage is inflated about 17x; eligible lots (0.86x) and homes per split (0.99x) are not"
+}

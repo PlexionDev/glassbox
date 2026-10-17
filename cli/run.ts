@@ -59,6 +59,7 @@ import {
   COMMERCIAL_VARIANTS,
   type CommercialVariant,
   runLotSizeCap,
+  pooledSplitsPer1000,
   LOT_SIZE_CAP_VARIANTS,
   TX_SB15_COVERED_PLACES,
   roundHomes,
@@ -1143,7 +1144,16 @@ async function main(): Promise<void> {
     const reference: ReferenceContext = { name: `${rc.name} (lot-size reference)`, medianGrossRent: ra.median_gross_rent_usd, medianValue: ra.median_value_usd, costScaler: rc.costScaler,
       insurancePerHome: Float64Array.from({ length: draws }, (_, d) => extraInsurancePerHome(prof(refGeoid), "middle", params, d, u(d)).total) };
     const byCounty = values["place-county"] && params.has("ls_place_eligible_share") ? new Map([[values["place-county"], get(params, "ls_place_eligible_share")]]) : undefined;
-    const r = runMinLotSizeScenario({ counties, reference, treasury10y: treasuryForProjects, years, draws, params, eligibleShare: get(params, "ls_eligible_share"),
+    // E-099: when the overlay gives the place's pooled split rate (lognormal mu, sigma per 1,000 eligible lot-years and
+    // its z), the reference rate is that rate x the drawn homes per split (homes per 1,000 lots), the same transform the
+    // lever uses (pooledSplitsPer1000).
+    let lp: Draws = params;
+    if (params.has("ls_split_rate_mu_place")) {
+      const mu = get(params, "ls_split_rate_mu_place"), sg = get(params, "ls_split_rate_sigma_place"), z = get(params, "ls_split_rate_z");
+      lp = new Map(params);
+      lp.set("ls_reference_rate_per_1000", Float64Array.from({ length: draws }, (_, d) => pooledSplitsPer1000(mu[d]!, sg[d]!, z[d]!) * u(d)));
+    }
+    const r = runMinLotSizeScenario({ counties, reference, treasury10y: treasuryForProjects, years, draws, params: lp, eligibleShare: get(params, "ls_eligible_share"),
       eligibleShareByCounty: byCounty, rateShift: shift0 / 100, costFactor: costFactorMid, premiumShift });
     return { ...r, reference: { geoid: refGeoid, name: rc.name } };
   };
@@ -2169,11 +2179,11 @@ async function main(): Promise<void> {
       ...(lotCap.covered.length ? { covered_places: lotCap.covered } : {}),
       other_variants: lotCap.others, plausibility_checks_by_draw: lotCap.checks,
       checks_note: "consistency checks: true by construction of the formulas (regression guards), not evidence of plausibility; the E-079 magnitude band is the substantive check",
-      ...(asOf ? { as_of_note: "the lever's split rate is set from Houston's 2007-2020 split counts (Wegmann, Baqai and Conrad 2023; E-093), so an as-of run with this flag uses post-cutoff information (an in-sample check, not a retrocast)" } : {}),
+      ...(asOf ? { as_of_note: "the lever's split rates are pooled from Houston's 2007-2020 split counts and California SB 9 counts for 2022 (E-099), so an as-of run with this flag uses post-cutoff information (an in-sample check, not a retrocast)" } : {}),
       what_if: "a what-if run: the variant's terms are applied to this state; Texas, Maine, Kansas and Idaho law is not this state's law (UT HB 184 did not pass and is not encoded)",
-      anchor: "Houston's split counts 2007-2020 (Wegmann, Baqai and Conrad 2023; E-093, D-129; on the eligible-lot basis, E-095, D-131), a citywide rate with T5 as its TUNING case: not adjusted for this county's market strength (no out-of-state reference county; deferred), so counties without a high-value core are biased high (Houston's beyond-Loop rate was about a fifteenth to a twentieth of its citywide mean per eligible lot-year)",
-      method: "E-079 (off by default; levers/min_lot_size_caps.yaml): channel 1, lot splits — the E-071 scenario (missing middle's adoption mechanism and split pro forma) with each county as its own reference; M1 eligible lots × share of lots at least twice the cap (parcel lot-size bins by density class) × coverage (sewered; Maine growth areas) × share where the cap binds; M5 Houston's split rate (homes on split house lots per 1,000 eligible lots, E-093), ramped; M2 the county's split yield at this cap's homes per lot vs Houston's shifts the share that pencils (σ). Channel 2, new subdivisions — M2 land cost per home cut by land share × take × (1 − cap ÷ today's new lot), the share of new 1-unit homes that pencil rises (as the parking benchmark), on baseline 1-unit permits × share in new subdivisions × coverage (listed cities for TX; cities over 10,000 for ID; KS homes under 2,500 sq ft only); both ramped and × demand absorption.",
-      limits: "Not modeled: the Houston rate's transfer to weaker markets (range only); local minimum lot sizes (a binding-share judgment; no zoning-district data); deed restrictions and HOA covenants (in the binding share); Maine's 4 homes per sewered or growth-area lot (the missing-middle lever) and its unsewered growth-area 20,000 sq ft cap; TX SB 15's small-lot setback, parking and open-space caps and its airport and base exclusions; Idaho's infrastructure carve-outs; KS SB 418's deemed-approval clock; Maine's shoreland, Lewiston-Auburn watershed and coastal/flood-zone exceptions and its municipal application dates (July 2026 / 2027); a binding share for new subdivisions; lot size and sewer service treated as independent; place-level (city) results." } } : {}),
+      anchor: "E-099 (D-135): split rates partially pooled across places with published split counts (Houston's inner Loop and beyond the Inner Loop, Wegmann, Baqai and Conrad 2023, the latter T5's count, a TUNING input; 13 California cities' SB 9 first-year applications), by home-value band; a county without local counts borrows its band's prior",
+      method: "E-079 (off by default; levers/min_lot_size_caps.yaml): channel 1, lot splits — the E-071 scenario (missing middle's adoption mechanism and split pro forma) with each county as its own reference; M1 eligible lots × share of lots at least twice the cap (parcel lot-size bins by density class) × coverage (sewered; Maine growth areas) × share where the cap binds; M5 the partially pooled split rate (E-099: splits per 1,000 eligible lot-years by home-value band x Houston's homes per split), ramped; M2 the county's split yield at this cap's homes per lot vs Houston's shifts the share that pencils (σ). Channel 2, new subdivisions — M2 land cost per home cut by land share × take × (1 − cap ÷ today's new lot), the share of new 1-unit homes that pencil rises (as the parking benchmark), on baseline 1-unit permits × share in new subdivisions × coverage (listed cities for TX; cities over 10,000 for ID; KS homes under 2,500 sq ft only); both ramped and × demand absorption.",
+      limits: "Not modeled: market strength within a home-value band (a county without split counts borrows its band's pooled prior, E-099); local minimum lot sizes (a binding-share judgment; no zoning-district data); deed restrictions and HOA covenants (in the binding share); Maine's 4 homes per sewered or growth-area lot (the missing-middle lever) and its unsewered growth-area 20,000 sq ft cap; TX SB 15's small-lot setback, parking and open-space caps and its airport and base exclusions; Idaho's infrastructure carve-outs; KS SB 418's deemed-approval clock; Maine's shoreland, Lewiston-Auburn watershed and coastal/flood-zone exceptions and its municipal application dates (July 2026 / 2027); a binding share for new subdivisions; lot size and sewer service treated as independent; place-level (city) results." } } : {}),
     ...(clock ? { approval_clock_scenario: { ...scenarioJson(clock), variant: clock.variant, label: APPROVAL_CLOCK_VARIANTS[clock.variant].label,
       proposal: APPROVAL_CLOCK_VARIANTS[clock.variant].proposal, register_ids: APPROVAL_CLOCK_VARIANTS[clock.variant].register, parameters_file: ACL_PARAMS,
       remedy: APPROVAL_CLOCK_VARIANTS[clock.variant].remedy, stage: APPROVAL_CLOCK_VARIANTS[clock.variant].stage, target: clock.target,

@@ -1,0 +1,437 @@
+{
+ "experiment": "E-099",
+ "decision": "D-135",
+ "units": "splits per 1,000 eligible lot-years at maturity, before demand absorption (the lot-split mechanism's rate / homes per split)",
+ "similarity": "home value relative to the U.S. median of the same ACS vintage: lower-value < 1.5, higher-value >= 1.5; bands with fewer than 3 places borrow the full pool",
+ "us_median_2017_2021": 244900.0,
+ "houston_city_median_2017_2021": 200700.0,
+ "priors": {
+  "lower": {
+   "alpha": 0.25924,
+   "beta": 294.482122,
+   "mean_per_1000": 0.880326,
+   "loglik": -16.024884,
+   "places": [
+    "Houston inner Loop",
+    "Houston beyond the Inner Loop (T5)",
+    "Bakersfield city"
+   ],
+   "lognormal": {
+    "mu_ln_per_1000": -0.917717,
+    "sigma_ln": 1.257183
+   }
+  },
+  "higher": {
+   "alpha": 0.386741,
+   "beta": 146.778906,
+   "mean_per_1000": 2.634854,
+   "loglik": -42.694635,
+   "places": [
+    "Anaheim city",
+    "Berkeley city",
+    "Burbank city",
+    "Danville town",
+    "Long Beach city",
+    "Los Angeles city",
+    "Sacramento city",
+    "San Diego city",
+    "San Francisco city",
+    "San Jose city",
+    "Santa Maria city",
+    "Saratoga city"
+   ],
+   "lognormal": {
+    "mu_ln_per_1000": 0.33035,
+    "sigma_ln": 1.130025
+   }
+  }
+ },
+ "places": [
+  {
+   "name": "Houston inner Loop",
+   "kind": "houston",
+   "y": 1344.672,
+   "E": 528556.5117,
+   "value_ratio": 1.178467,
+   "band": "lower",
+   "raw_per_1000": 2.544046,
+   "shrinkage_weight": 0.999443,
+   "posterior_mean_per_1000": 2.543119,
+   "posterior_lognormal": {
+    "mu_ln_per_1000": 0.93302,
+    "sigma_ln": 0.027263
+   }
+  },
+  {
+   "name": "Houston beyond the Inner Loop (T5)",
+   "kind": "houston",
+   "y": 30.20892,
+   "E": 616172.216521,
+   "value_ratio": 0.715275,
+   "band": "lower",
+   "raw_per_1000": 0.049027,
+   "shrinkage_weight": 0.999522,
+   "posterior_mean_per_1000": 0.049424,
+   "posterior_lognormal": {
+    "mu_ln_per_1000": -3.023469,
+    "sigma_ln": 0.179705
+   }
+  },
+  {
+   "name": "Anaheim city",
+   "kind": "sb9",
+   "geoid": "0602000",
+   "y": 2.0,
+   "E": 5644.326623,
+   "value_ratio": 2.54512,
+   "sf_detached": 44838.0,
+   "absorption": 1,
+   "band": "higher",
+   "raw_per_1000": 0.354338,
+   "shrinkage_weight": 0.974654,
+   "posterior_mean_per_1000": 0.412139,
+   "posterior_lognormal": {
+    "mu_ln_per_1000": -1.061364,
+    "sigma_ln": 0.591557
+   },
+   "loo_prior": {
+    "alpha": 0.367879,
+    "beta": 131.024349,
+    "mean_per_1000": 2.807718,
+    "lognormal": {
+     "mu_ln_per_1000": 0.375741,
+     "sigma_ln": 1.145976
+    }
+   }
+  },
+  {
+   "name": "Bakersfield city",
+   "kind": "sb9",
+   "geoid": "0603526",
+   "y": 0.0,
+   "E": 12270.915627,
+   "value_ratio": 1.110657,
+   "sf_detached": 97479.0,
+   "absorption": 1,
+   "band": "lower",
+   "raw_per_1000": 0.0,
+   "shrinkage_weight": 0.976564,
+   "posterior_mean_per_1000": 0.020631,
+   "posterior_lognormal": {
+    "mu_ln_per_1000": -4.671201,
+    "sigma_ln": 1.257183
+   },
+   "loo_prior": {
+    "alpha": 0.386741,
+    "beta": 162.858011,
+    "mean_per_1000": 2.374713,
+    "lognormal": {
+     "mu_ln_per_1000": 0.226398,
+     "sigma_ln": 1.130025
+    },
+    "fallback": "full pool (band has fewer than 3 places)"
+   }
+  },
+  {
+   "name": "Berkeley city",
+   "kind": "sb9",
+   "geoid": "0606000",
+   "y": 1.0,
+   "E": 2602.094619,
+   "value_ratio": 4.536546,
+   "sf_detached": 21465.0,
+   "absorption": 0.963,
+   "band": "higher",
+   "raw_per_1000": 0.384306,
+   "shrinkage_weight": 0.946604,
+   "posterior_mean_per_1000": 0.504476,
+   "posterior_lognormal": {
+    "mu_ln_per_1000": -0.955721,
+    "sigma_ln": 0.736867
+   },
+   "loo_prior": {
+    "alpha": 0.367879,
+    "beta": 132.10029,
+    "mean_per_1000": 2.78485,
+    "lognormal": {
+     "mu_ln_per_1000": 0.367563,
+     "sigma_ln": 1.145976
+    }
+   }
+  },
+  {
+   "name": "Burbank city",
+   "kind": "sb9",
+   "geoid": "0608954",
+   "y": 1.0,
+   "E": 2530.881918,
+   "value_ratio": 3.421396,
+   "sf_detached": 20432.0,
+   "absorption": 0.984,
+   "band": "higher",
+   "raw_per_1000": 0.395119,
+   "shrinkage_weight": 0.945184,
+   "posterior_mean_per_1000": 0.517893,
+   "posterior_lognormal": {
+    "mu_ln_per_1000": -0.929473,
+    "sigma_ln": 0.736867
+   },
+   "loo_prior": {
+    "alpha": 0.367879,
+    "beta": 132.156456,
+    "mean_per_1000": 2.783666,
+    "lognormal": {
+     "mu_ln_per_1000": 0.367138,
+     "sigma_ln": 1.145976
+    }
+   }
+  },
+  {
+   "name": "Danville town",
+   "kind": "sb9",
+   "geoid": "0617988",
+   "y": 20.0,
+   "E": 1559.686134,
+   "value_ratio": 5.113924,
+   "sf_detached": 12390.0,
+   "absorption": 1,
+   "band": "higher",
+   "raw_per_1000": 12.823093,
+   "shrinkage_weight": 0.913987,
+   "posterior_mean_per_1000": 11.946767,
+   "posterior_lognormal": {
+    "mu_ln_per_1000": 2.456518,
+    "sigma_ln": 0.21883
+   },
+   "loo_prior": {
+    "alpha": 0.40657,
+    "beta": 245.392514,
+    "mean_per_1000": 1.656814,
+    "lognormal": {
+     "mu_ln_per_1000": -0.115681,
+     "sigma_ln": 1.114071
+    }
+   }
+  },
+  {
+   "name": "Long Beach city",
+   "kind": "sb9",
+   "geoid": "0643000",
+   "y": 1.0,
+   "E": 9100.125833,
+   "value_ratio": 2.510821,
+   "sf_detached": 73466.0,
+   "absorption": 0.984,
+   "band": "higher",
+   "raw_per_1000": 0.109889,
+   "shrinkage_weight": 0.984127,
+   "posterior_mean_per_1000": 0.149968,
+   "posterior_lognormal": {
+    "mu_ln_per_1000": -2.168819,
+    "sigma_ln": 0.736867
+   },
+   "loo_prior": {
+    "alpha": 0.386741,
+    "beta": 133.48543,
+    "mean_per_1000": 2.897253,
+    "lognormal": {
+     "mu_ln_per_1000": 0.425285,
+     "sigma_ln": 1.130025
+    }
+   }
+  },
+  {
+   "name": "Los Angeles city",
+   "kind": "sb9",
+   "geoid": "0644000",
+   "y": 28.0,
+   "E": 69444.664821,
+   "value_ratio": 2.882401,
+   "sf_detached": 560632.0,
+   "absorption": 0.984,
+   "band": "higher",
+   "raw_per_1000": 0.403199,
+   "shrinkage_weight": 0.997891,
+   "posterior_mean_per_1000": 0.407906,
+   "posterior_lognormal": {
+    "mu_ln_per_1000": -0.91403,
+    "sigma_ln": 0.186068
+   },
+   "loo_prior": {
+    "alpha": 0.367879,
+    "beta": 126.813392,
+    "mean_per_1000": 2.900951,
+    "lognormal": {
+     "mu_ln_per_1000": 0.408408,
+     "sigma_ln": 1.145976
+    }
+   }
+  },
+  {
+   "name": "Sacramento city",
+   "kind": "sb9",
+   "geoid": "0664000",
+   "y": 9.0,
+   "E": 15818.918345,
+   "value_ratio": 1.574112,
+   "sf_detached": 125664.0,
+   "absorption": 1,
+   "band": "higher",
+   "raw_per_1000": 0.568939,
+   "shrinkage_weight": 0.990807,
+   "posterior_mean_per_1000": 0.587932,
+   "posterior_lognormal": {
+    "mu_ln_per_1000": -0.58176,
+    "sigma_ln": 0.31817
+   },
+   "loo_prior": {
+    "alpha": 0.367879,
+    "beta": 132.372935,
+    "mean_per_1000": 2.779114,
+    "lognormal": {
+     "mu_ln_per_1000": 0.365501,
+     "sigma_ln": 1.145976
+    }
+   }
+  },
+  {
+   "name": "San Diego city",
+   "kind": "sb9",
+   "geoid": "0666000",
+   "y": 3.0,
+   "E": 30862.399515,
+   "value_ratio": 2.711311,
+   "sf_detached": 245168.0,
+   "absorption": 1,
+   "band": "higher",
+   "raw_per_1000": 0.097206,
+   "shrinkage_weight": 0.995267,
+   "posterior_mean_per_1000": 0.109217,
+   "posterior_lognormal": {
+    "mu_ln_per_1000": -2.343774,
+    "sigma_ln": 0.508644
+   },
+   "loo_prior": {
+    "alpha": 0.386741,
+    "beta": 136.889243,
+    "mean_per_1000": 2.825211,
+    "lognormal": {
+     "mu_ln_per_1000": 0.400105,
+     "sigma_ln": 1.130025
+    }
+   }
+  },
+  {
+   "name": "San Francisco city",
+   "kind": "sb9",
+   "geoid": "0667000",
+   "y": 4.0,
+   "E": 6909.271227,
+   "value_ratio": 4.877501,
+   "sf_detached": 74473.0,
+   "absorption": 0.737,
+   "band": "higher",
+   "raw_per_1000": 0.578932,
+   "shrinkage_weight": 0.979198,
+   "posterior_mean_per_1000": 0.621699,
+   "posterior_lognormal": {
+    "mu_ln_per_1000": -0.577976,
+    "sigma_ln": 0.45316
+   },
+   "loo_prior": {
+    "alpha": 0.367879,
+    "beta": 126.252096,
+    "mean_per_1000": 2.913848,
+    "lognormal": {
+     "mu_ln_per_1000": 0.412844,
+     "sigma_ln": 1.145976
+    }
+   }
+  },
+  {
+   "name": "San Jose city",
+   "kind": "sb9",
+   "geoid": "0668000",
+   "y": 10.0,
+   "E": 22094.489095,
+   "value_ratio": 4.028991,
+   "sf_detached": 176932.0,
+   "absorption": 0.992,
+   "band": "higher",
+   "raw_per_1000": 0.452602,
+   "shrinkage_weight": 0.993401,
+   "posterior_mean_per_1000": 0.467003,
+   "posterior_lognormal": {
+    "mu_ln_per_1000": -0.807379,
+    "sigma_ln": 0.303182
+   },
+   "loo_prior": {
+    "alpha": 0.367879,
+    "beta": 128.399223,
+    "mean_per_1000": 2.865122,
+    "lognormal": {
+     "mu_ln_per_1000": 0.39598,
+     "sigma_ln": 1.145976
+    }
+   }
+  },
+  {
+   "name": "Santa Maria city",
+   "kind": "sb9",
+   "geoid": "0669196",
+   "y": 0.0,
+   "E": 2311.960898,
+   "value_ratio": 1.535729,
+   "sf_detached": 18366.0,
+   "absorption": 1,
+   "band": "higher",
+   "raw_per_1000": 0.0,
+   "shrinkage_weight": 0.940303,
+   "posterior_mean_per_1000": 0.157292,
+   "posterior_lognormal": {
+    "mu_ln_per_1000": -2.488127,
+    "sigma_ln": 1.130025
+   },
+   "loo_prior": {
+    "alpha": 0.427415,
+    "beta": 152.207057,
+    "mean_per_1000": 2.808115,
+    "lognormal": {
+     "mu_ln_per_1000": 0.429581,
+     "sigma_ln": 1.098119
+    }
+   }
+  },
+  {
+   "name": "Saratoga city",
+   "kind": "sb9",
+   "geoid": "0670280",
+   "y": 21.0,
+   "E": 1213.665925,
+   "value_ratio": 8.166603,
+   "sf_detached": 9719.0,
+   "absorption": 0.992,
+   "band": "higher",
+   "raw_per_1000": 17.302949,
+   "shrinkage_weight": 0.89211,
+   "posterior_mean_per_1000": 15.720403,
+   "posterior_lognormal": {
+    "mu_ln_per_1000": 2.732111,
+    "sigma_ln": 0.21377
+   },
+   "loo_prior": {
+    "alpha": 0.496585,
+    "beta": 371.477701,
+    "mean_per_1000": 1.336784,
+    "lognormal": {
+     "mu_ln_per_1000": -0.261327,
+     "sigma_ln": 1.050327
+    }
+   }
+  }
+ ],
+ "disclosures": [
+  "T5's own count is the Houston beyond-Loop place's local evidence (tuning input); the SB 9 counts set the higher-value prior and are held out city by city in the gate (leave-one-out).",
+  "Exposure uses the model's own binding share, ramp and absorption; applications are an upper bound on permitted splits."
+ ]
+}
