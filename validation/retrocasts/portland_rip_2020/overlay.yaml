@@ -1,0 +1,169 @@
+# Pre-reform refit for the Portland Residential Infill Project retrocast (TUNING case, D-099; as of 2020-08-11, the day
+# before Council passed Ordinance 190093). Portland (Multnomah County) is the model's missing-middle REFERENCE PLACE, and
+# production's missing-middle values were fitted on Portland's post-reform outcomes (BPS progress report 2018-2024,
+# Jan 2025; Sightline 2025) or cite other post-cutoff sources (BAE 2024, 2020-21 parking studies, sigma fitted on
+# California ADU permits from 2018). Every such value on the forecast's path is replaced here. The first nine entries
+# are copied VERBATIM from the Minneapolis 2040 overlay (validation/retrocasts/mpls_2040_2019/overlay.yaml, committed
+# 2026-10-16; every source there predates 2019-11-07, so also this cutoff), on purpose not re-chosen for this case.
+# Two entries are new: mm_units_per_project (production cites Portland's post-reform fourplex count) and
+# place_sf_only_share (Portland's lots in scope, from the pre-cutoff July 2020 staff report).
+#
+# Replaced ids and why (production source -> overlay source):
+#   mm_portland_rate_per_1000      BPS progress report 2018-2024 (Portland post-reform outcome) -> Johnson Economics 2018 projection, widened judgment
+#   mm_share_penciling_portland    anchored to reproduce the progress report's rate (post-reform outcome) -> wide judgment
+#   mm_ramp_years                  Spokane 2022-25 and Portland's first three years (post-reform outcomes) -> ADU analogues, widened
+#   mm_units_per_project           Sightline 2025, Portland fourplexes 2021-24 (post-reform outcome) -> ordinance limit and 2018 prototypes, judgment
+#   mm_hard_cost_per_unit_portland BAE 2024 (post-cutoff) -> Johnson Economics Nov 2018 prototypes
+#   soft_cost_share                BAE 2024 (post-cutoff) -> widened judgment
+#   fees_per_unit_portland         BAE 2024 (post-cutoff) -> widened judgment
+#   parking_share_dropped          Hess & Rehler 2021; Gabbe et al. 2020 (post-cutoff) -> pre-2020 studies
+#   parking_cost_per_space         BAE 2024 (post-cutoff) -> Johnson Economics 2018; Shoup
+#   yield_dispersion               fitted on California ADU permits 2022-23 -> pre-calibration judgment, widened
+#   place_sf_only_share            (none: Oregon has no usable zoning sibling, so all single-family lots counted) -> 2020 staff report
+version: retrocast-refit-portland_rip_2020
+parameters:
+  - id: mm_portland_rate_per_1000
+    label: Middle homes per 1,000 single-family-only lots per year at maturity (pre-2020 evidence, widened)
+    value: 4
+    distribution: { type: triangular, min: 1, mode: 4, max: 12 }
+    units: homes per 1,000 lots per year
+    source: >-
+      Portland Residential Infill Project, Johnson Economics economic analysis of the revised proposal (City of
+      Portland BPS memo to the Planning and Sustainability Commission, 2018-12-05): +24,333 new units over 20 years
+      (about 1,220 a year) across about 118,500 evaluated parcels, about 10 per 1,000 a year — a projection, not an
+      observed rate; the April 2018 proposal projected far fewer (+1,713 over 20 years). City of Vancouver monthly
+      memos (2019, search summaries only): about 13% of applications in RS zones chose a duplex in the first year.
+    citation: https://efiles.portlandoregon.gov/Record/12497101/File/Document ; https://vancouver.ca/files/cov/2019-07-09-permit-applications-in-rs-zones-june-2019.pdf
+    rationale: >-
+      No observed by-right 2–4 home rate on single-family lots existed before 2020. The maximum covers Portland's
+      revised-proposal projection, widened; the mode is a judgment well below it (projections of this kind run
+      optimistic, and the earlier proposal projected under 1 per 1,000); the minimum is a judgment. Johnson's figure
+      counts new units added over the baseline and likely includes the project's ADU configurations, while the
+      model's rate counts every home in middle-housing projects; the wide range covers the difference.
+    evidence: judgment
+    last_reviewed: 2026-10-16
+  - id: mm_share_penciling_portland
+    label: Share of single-family-only lots where a middle-housing project pencils in the reference place (widened)
+    value: 0.05
+    distribution: { type: uniform, min: 0.01, max: 0.20 }
+    units: share of lots
+    source: No pre-2020 feasible-parcel share found (the Portland analysis reports residual land values, not shares); widened
+    citation: https://efiles.portlandoregon.gov/Record/12497101/File/Document
+    rationale: Production's anchor is tied to Portland's 2025 progress report, so it is replaced by a wide judgment range.
+    evidence: judgment
+    last_reviewed: 2026-10-16
+  - id: mm_ramp_years
+    label: Years for middle-housing production to reach its mature rate (pre-2020 evidence, widened)
+    value: 4
+    distribution: { type: uniform, min: 2, max: 7 }
+    units: years
+    source: >-
+      Portland ADUs after the 2010 fee waiver rose for about five to six years before levelling off near 600 a year in
+      2016–2018 (accessorydwellings.org, 2019-01-14); Vancouver's duplex share of RS applications was roughly flat in
+      the first year (search summaries only)
+    citation: https://accessorydwellings.org/2019/01/14/adu-permit-trends-in-portland-in-2017-and-2018/
+    rationale: Production's citation of Spokane (a later outcome) is dropped; the analogues are ADUs and applications, so widened.
+    evidence: judgment
+    last_reviewed: 2026-10-16
+  - id: mm_hard_cost_per_unit_portland
+    label: Hard construction cost per unit of a small middle-housing project, reference place (pre-2020 evidence)
+    value: 230000
+    distribution: { type: triangular, min: 146000, mode: 230000, max: 316000 }
+    units: USD per unit
+    source: >-
+      Johnson Economics prototypes for Portland (Nov 2018): $185–204 per sq ft; fourplex about $146,000 per unit
+      (788 sq ft units), duplex about $316,000 per unit (1,710 sq ft units); a triplex at the briefing's 1,166 sq ft
+      units and $185–204 per sq ft is about $215,000–238,000 per unit (mode)
+    citation: https://efiles.portlandoregon.gov/Record/12497101/File/Document ; https://efiles.portlandoregon.gov/Record/12524619/File/Document
+    rationale: Per-unit figures are divisions of the prototypes' totals; the range spans the duplex and fourplex prototypes.
+    evidence: derived
+    last_reviewed: 2026-10-16
+  - id: soft_cost_share
+    label: Soft costs as a share of construction cost (widened; no pre-2020 figure found)
+    value: 0.2
+    distribution: { type: uniform, min: 0.15, max: 0.30 }
+    units: share of hard cost
+    source: The Portland analysis lists soft costs as an input but gives no share; production's source (BAE 2024) postdates the cutoff
+    citation: https://efiles.portlandoregon.gov/Record/12497101/File/Document
+    rationale: Widened judgment range.
+    evidence: judgment
+    last_reviewed: 2026-10-16
+  - id: fees_per_unit_portland
+    label: Development fees per unit in the reference place (widened; no pre-2020 figure found)
+    value: 20000
+    distribution: { type: uniform, min: 10000, max: 35000 }
+    units: USD per unit
+    source: No pre-2020 per-unit fee figure found in the admissible sources; production's source (BAE 2024) postdates the cutoff
+    citation: judgment
+    rationale: Widened judgment range around production's span, which is informed by a post-cutoff source (BAE 2024).
+    evidence: judgment
+    last_reviewed: 2026-10-16
+  - id: parking_share_dropped
+    label: Share of required parking developers drop when minimums are removed (pre-2020 evidence)
+    value: 0.45
+    distribution: { type: triangular, min: 0.20, mode: 0.45, max: 0.70 }
+    units: share of required spaces
+    source: >-
+      Los Angeles Adaptive Reuse buildings supplied about 0.6 spaces per unit against typical requirements of 1–2
+      (Manville, JAPA 79(1), 2013; figures from the RePEc listing summary); developers usually supplied less than the
+      city would have required (Manville and Shoup, UCTC policy brief 2010); minimums bind in New York (McDonnell,
+      Madar and Been, Housing Policy Debate 21(1), 2011)
+    citation: https://ideas.repec.org/a/taf/rjpaxx/v79y2013i1p49-66.html ; https://escholarship.org/uc/item/3zz8k4k4 ; https://ideas.repec.org/a/taf/houspd/v21y2011i1p45-68.html
+    rationale: Production cites 2020–21 studies (post-cutoff); the pre-2020 evidence implies a larger drop, ranged widely.
+    evidence: derived
+    last_reviewed: 2026-10-16
+  - id: parking_cost_per_space
+    label: Cost per parking space for small projects (pre-2020 evidence)
+    value: 10000
+    distribution: { type: triangular, min: 4000, mode: 10000, max: 20000 }
+    units: USD per space
+    source: Johnson Economics (Nov 2018) $20,000 per structured space; about $4,000 per surface space (Shoup, as quoted in secondary sources — search summary only)
+    citation: https://efiles.portlandoregon.gov/Record/12497101/File/Document
+    rationale: Small 2–3 home projects mostly use surface spaces; structured cost as the upper bound.
+    evidence: derived
+    last_reviewed: 2026-10-16
+  - id: yield_dispersion
+    label: How much project returns vary within a county (σ) — pre-calibration judgment, widened (median about 0.8)
+    value: 0.35
+    distribution: { type: triangular, min: 0.25, mode: 0.35, max: 2.0 }
+    units: standard deviation of log(yield on cost)
+    source: No pre-2019 estimate; the model's original judgment (before calibration on California ADU permits from 2018) as the mode, widened
+    citation: assumptions/scenarios.yaml at commit 2ec036e (2026-10-14)
+    rationale: Same reset as the California 2017 case; the upper bound 2.0 is production's, itself chosen after later California data were seen.
+    evidence: judgment
+    last_reviewed: 2026-10-16
+  - id: mm_units_per_project
+    label: Homes per middle-housing project (pre-cutoff evidence; ordinance cap 4)
+    value: 3
+    distribution: { type: triangular, min: 2, mode: 3, max: 4 }
+    units: homes per project (rounded)
+    source: >-
+      Ordinance 190093 (Exhibit B, July 2020): houses, duplexes, triplexes and fourplexes on R7, R5 and R2.5 lots (six
+      only with the deeper-affordability bonus, left out); Johnson Economics revised analysis (BPS memo to the PSC,
+      2018-12-05) modelled duplex, triplex and fourplex prototypes (about 1,100 sq ft triplex and 875 sq ft fourplex
+      units) without reporting the mix
+    citation: https://efiles.portlandoregon.gov/Record/12497101/File/Document ; https://efiles.portlandoregon.gov/record/13932019/file/document
+    rationale: >-
+      Production's mode of 4 rests on Portland's post-reform fourplex count (Sightline 2025), i.e. on this case's
+      outcome period, so it is replaced. No pre-cutoff evidence on the mix existed; the mode is the middle of the
+      allowed 2-4 range (judgment).
+    evidence: judgment
+    last_reviewed: 2026-10-17
+  - id: place_sf_only_share
+    label: Portland single-family lots the reform reaches (R7, R5, R2.5 outside the 'z' overlay), share of the city's detached homes (pre-cutoff evidence, widened)
+    value: 0.7
+    distribution: { type: uniform, min: 0.55, max: 0.80 }
+    units: share of single-family detached homes (proxied by zoned lots and houses)
+    source: >-
+      Residential Infill Project As-Amended Draft, Vol. 1 Staff Report (July 2020): 132,554 lots in R7, R5 and R2.5, of
+      which 9,075 (7%) in the 'z' Constrained Sites overlay, leaving 123,479; existing houses by zone (tax assessor):
+      R2.5 13,279, R5 76,027, R7 27,669 (116,975; about 108,800 outside 'z' at 93%). City single-family detached homes:
+      155,171 (ACS 2014-2018 5-year, the as-of release). 108,800 / 155,171 = 0.70; 123,479 lots / 155,171 = 0.80.
+    citation: https://efiles.portlandoregon.gov/record/13932019/file/document
+    rationale: >-
+      Houses outside 'z' give the central value; lots (which include vacant lots) the upper bound. The lower bound
+      (judgment) allows for lots that fail the ordinance's other conditions (minimum lot sizes for 3-4 units, unpaved
+      streets) and for corner lots that already allowed a duplex. Detached homes in R10, R20 and multi-dwelling zones
+      are outside part 1. Assessor houses and ACS detached homes are different counts (the lots/houses ratio is a proxy).
+    evidence: derived
+    last_reviewed: 2026-10-17
