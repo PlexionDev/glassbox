@@ -945,13 +945,15 @@ async function main(): Promise<void> {
   };
   // Housing by right on commercial land (E-078): commercial parcels = homes × parcels per 1,000 homes (measured for
   // Pennsylvania and Florida; a judgment range elsewhere); Florida (Live Local) is the anchor whose observed rate is
-  // borrowed, priced with homes-weighted Florida hazard costs and insurance for the mid-rise prototype.
+  // borrowed, priced with Florida hazard costs and insurance weighted by recent multi-unit permits and insurance for the mid-rise prototype.
   const runCommercialLand = (variant: CommercialVariant) => {
     const cp: Draws = applyPins(new Map([...params, ...drawParameters([cbrFile!], cbrFile!.parameters.map((q) => q.id), draws, seed)]));
     ensureHazards(cp, draws, "midrise");
     const ratioId = stateFips === "42" ? "cbr_commercial_parcels_per_1000_homes_pa" : stateFips === FLORIDA_FIPS ? "cbr_commercial_parcels_per_1000_homes_fl" : "cbr_commercial_parcels_per_1000_homes_other";
     const ratio = get(cp, ratioId);
-    const parcels = contexts.map((c) => { const hu = acs.get(c.geoid)?.housing_units ?? 0; return Float64Array.from({ length: draws }, (_, d) => (hu * ratio[d]!) / 1000); });
+    const noAcs = contexts.filter((c) => !(acs.get(c.geoid)?.housing_units! > 0)).map((c) => c.name);
+    if (noAcs.length) throw new Error(`--commercial-by-right: ACS housing units missing for ${noAcs.join(", ")}`);
+    const parcels = contexts.map((c) => { const hu = acs.get(c.geoid)!.housing_units!; return Float64Array.from({ length: draws }, (_, d) => (hu * ratio[d]!) / 1000); });
     const flAcs = acs.get(FLORIDA_FIPS);
     const fl = permits.filter((r) => r.state_fips === FLORIDA_FIPS);
     const flValuation1 = valuation(fl, lastYear, "1");
@@ -959,6 +961,7 @@ async function main(): Promise<void> {
     const flW = [...Map.groupBy(fl.filter((r) => Number(r.year) >= lastYear - COST_YEARS + 1), (r) => r.geoid)]
       .map(([g, rows]) => ({ h: hazardProfiles.get(g), w: rows.reduce((a, r) => a + unitsOf(r, "multi"), 0) })).filter((x) => x.h && x.w > 0) as { h: HazardProfile; w: number }[];
     const flTotal = flW.reduce((a, x) => a + x.w, 0);
+    if (!(flTotal > 0)) throw new Error("Florida (commercial-land anchor): no recent multi-unit permits with hazard profiles to weight hazard costs — run `make data`");
     const flWeighted = (f: (h: HazardProfile) => number) => (flTotal > 0 ? flW.reduce((a, x) => a + f(x.h) * x.w, 0) / flTotal : 0);
     const mdRef = hazardProfiles.get(TOD_ANCHOR_GEOID);
     const perDraw = (f: (d: number) => number) => Float64Array.from({ length: draws }, (_, d) => f(d));
@@ -1347,6 +1350,7 @@ async function main(): Promise<void> {
   mark("sensitivity panel (tornado, fit window, variance shares)");
   // The run ID covers the model code too, so a code change always yields a new ID.
   const runId = createHash("sha256").update(BASELINE_METHOD).update(stateFips).update(texts);
+  if (CBR) runId.update(readFileSync(CBR_PARAMS)); // E-078: the lever's own parameter file, only when its flag is on
   const codeHash = createHash("sha256");
   for (const f of readdirSync("model/src").filter((n) => n.endsWith(".ts")).sort()) {
     const src = readFileSync(`model/src/${f}`);
@@ -1382,7 +1386,7 @@ async function main(): Promise<void> {
     reproduce: {
       command,
       model_code_sha256: codeHash.digest("hex").slice(0, 16),
-      assumptions_versions: files.map((f) => f.version),
+      assumptions_versions: [...files.map((f) => f.version), ...(cbrFile ? [cbrFile.version] : [])],
       data_mode: provenance.mode,
       data_versions: provenance.sources.map((s) => ({ source: s.id, version: s.version, fetched_at: s.fetched_at, table_sha256: s.output_sha256 })),
       note: "Live downloads can change when publishers revise data; the table checksums show whether yours match.",
@@ -1420,6 +1424,8 @@ async function main(): Promise<void> {
       commercial_parcels_total: roundRange(commercial.parcelsTotal), florida_rate_homes_per_commercial_parcel_per_year: { p10: Number(commercial.ratePerParcel.p10.toFixed(5)), p50: Number(commercial.ratePerParcel.p50.toFixed(5)), p90: Number(commercial.ratePerParcel.p90.toFixed(5)) },
       anchor: commercial.anchor, other_variants: commercial.others, plausibility_checks_by_draw: commercial.checks,
       market_factor_by_county: contexts.map((c, i) => ({ geoid: c.geoid, name: c.name, factor: roundTo2(commercial.marketFactor[i]!), factor_with_discretionary_approval: roundTo2(commercial.factorNoM4[i]!) })),
+      ...(stateFips !== FLORIDA_FIPS ? { what_if: `a what-if run: the variant's terms are applied statewide and this state's own law, if any, is not encoded (New Hampshire's HB 631 is secondary only in the statute register)` } : {}),
+      not_additive: "do not add to the TOD benchmark: commercial parcels near rail stops are in both",
       method: "E-078 (off by default; levers/commercial_land_by_right.yaml): M1 commercial parcels = ACS homes × commercial parcels per 1,000 homes (count queries; validation/commercial_parcels.json); M5 Florida's Live Local homes under construction in its first 2.75 years ÷ the ramp over those years ÷ Florida's commercial parcels = a mature yearly rate per parcel, ramped in over cbr_ramp_years; market factor as the TOD benchmark: the share of Florida's anchor projects that still pencil at this county's mid-rise yield (rent, opex, hazard costs and insurance) relative to Florida's, capped at 1; M3 the variant's set-aside lowers rent on the set-aside share (Florida's own 40% is in the anchor); M4 approval months (administrative when by right, vg_approval_months_sf otherwise) carry interest on land and predevelopment spending; × demand absorption × (1 − cbr_substitution_share).",
       limits: "Not modeled: which parcels owners redevelop; TX SB 840's coverage limits (cities > 150,000 in counties > 300,000) and exclusions (heavy industrial, airports); ME LD 997 (units within existing buildings, from 2027-07-01); parking terms; Florida's separate property-tax exemption (s. 196.1978, in the anchor's observed rate, not transferred); SB 6's labor standards and denial risk; office-to-residential conversion (a separate lever)." } } : {}),
     ...(MARKET_PARKING ? { middle_parking: "market: parking minimums removed for missing-middle buildings; builders provide required × (1 − parking_share_dropped) spaces" } : {}),

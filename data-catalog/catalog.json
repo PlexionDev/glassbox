@@ -2487,7 +2487,7 @@
   "scriptable": "yes",
   "useful_for": "statewide parcel geometry + DOR land-use code (DOR_UC); no year built/units in this subset",
   "tier_contribution": "T2",
-  "notes": "maxRecordCount 2000. Optimized subset only; full attributes in DOR NAL files. PII detail: OWN_NAME. Count note: 4.",
+  "notes": "maxRecordCount 2000. Optimized subset only; full attributes in DOR NAL files. PII detail: OWN_NAME. Count note: 4. Used for aggregate counts only (E-078, D-111): confirm terms before release.",
   "checked_at": "2026-10-15T00:11:49Z",
   "agent": "southeast"
  },

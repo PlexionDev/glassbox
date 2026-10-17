@@ -14,7 +14,7 @@ summary: >-
   (M4).
 jurisdictions:
   - place: Texas
-    measure: SB 840 (2025), by right in cities over 150,000 in counties over 300,000; no set-aside; 1 parking space per home at most
+    measure: SB 840 (2025), by right in cities over 150,000 in counties over 300,000; no set-aside; cities may require at most 1 parking space per home
     primary_text: {status: verified, register_id: TX-SB840-2025, verified_by: null}
   - place: Florida
     measure: Live Local Act, SB 102 (2023); 40% of homes affordable (≤ 120% AMI) for 30 years; administrative approval
@@ -29,6 +29,7 @@ jurisdictions:
   - place: California
     measure: AB 2011 (2022), use by right with ministerial review on office, retail and parking zones; set-asides by pathway
     primary_text: {status: verified, register_id: CA-AB2011-2022, verified_by: null}
+    note: "Not run: no AB 2011 variant (its pathways need commercial-corridor frontage and 100% or mixed-income set-asides with labor standards)."
   - place: California
     measure: SB 6 (2022), housing an allowed use but NOT by right (the sb6 variant)
     primary_text: {status: verified, register_id: CA-SB6-2022, verified_by: null}
@@ -38,7 +39,7 @@ jurisdictions:
     primary_text: {status: verified, register_id: ME-LD997-2025, verified_by: null}
     note: Register verdict "corrected"; not run (conversion of existing buildings, a different prototype).
   - place: Montana
-    measure: SB 245 (2023), multi-unit homes a permitted use in commercial zones of cities over 5,000 with water and sewer
+    measure: SB 245 (2023), multi-unit homes a permitted use on commercial-zone lots in municipalities of a census urban area over 5,000, with water and sewer will-serve letters
     primary_text: {status: verified, register_id: MT-SB245-2023, verified_by: null}
   - place: Arizona
     measure: HB 2297 (2024), adaptive reuse of up to 10% of obsolete commercial buildings in cities of 150,000+
@@ -83,7 +84,7 @@ mechanisms:
       units: new homes per commercial parcel per year once mature (Florida; p10 / p50 / p90 of the draws)
       source: Florida Housing Coalition Housing Action Lab LLA tracking dashboard (post of 2026-03-31; a later count reported by HousingWire); Florida DOR parcels
       citation: 6,899 homes in 18 projects under construction by 2026-03-31 (a stated undercount); about 9,400 in 24 projects later; ÷ the ramp over 2.75 years ÷ 339,670 commercial parcels
-      rationale: Homes started are the closest public count to permits. Texas has no public SB 840 project counts yet (law effective 2025-09-01), so Florida is the only rate source; the range carries the tracker's undercount (up to about twice) and the ramp.
+      rationale: The range shown is the p10 / p50 / p90 of the draws, not bounds. Homes started are the closest public count to permits. Texas has no public SB 840 project counts yet (law effective 2025-09-01), so Florida is the only rate source; the range carries the tracker's undercount (up to about twice) and the ramp.
   - mechanism: M3
     change: The fl variant holds 40% of homes affordable (≤ 120% AMI); their rent is market rent × a ratio ≤ 1. Florida's own set-aside is in the anchor, so the tx and sb6 variants (no set-aside) pencil slightly better.
     direction: lowers
@@ -109,11 +110,16 @@ limits:
   - Approval time enters only as carrying cost; denial risk under discretionary review (SB 6) and SB 6's labor standards are not modeled, so sb6 comes out close to tx.
   - Florida's separate property-tax exemption (s. 196.1978, projects with more than 70 affordable homes) is inside the observed Florida rate and is not transferred.
   - Parking terms (Texas cap, Florida's 2024 cuts) are not modeled; conversion of existing buildings (ME LD 997, AZ HB 2297, TX SB 840 Subch. C) belongs to another lever.
+  - Do not add this to the TOD benchmark's result, since commercial parcels near rail stops are in both.
   - New Hampshire's commercial base is judgment (no usable land-use code list); its law (HB 631) is secondary only in the register.
 bias:
   direction: over
   case: for Pennsylvania and New Hampshire what-if runs
-  reason: The rate comes from Florida (fast-growing, with a tax exemption and an active mid-rise industry) and the variants are applied statewide, while Texas-style coverage would reach only large cities; partly offset by the tracker's undercount.
+  reason: >-
+    The rate comes from Florida (fast-growing, with a tax exemption and an active mid-rise industry) and the variants
+    are applied statewide, while Texas-style coverage would reach only large cities. Partly offset by the tracker's
+    undercount and by a built-in calibration offset: the market-factor cap and demand absorption shade the rate, so the
+    fl variant run on Florida itself reproduces only about 82% of the count it was calibrated on.
 not_modeled_reason: >-
   Off by default (E-078). Run statewide only: Texas's city-size coverage, Maine's existing-building rule, parking terms,
   Florida's tax exemption and SB 6's denial risk and labor standards are not modeled.

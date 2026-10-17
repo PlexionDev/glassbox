@@ -82,7 +82,11 @@ export function runCommercialByRight(args: {
   years: number[];
   draws: number;
   params: Draws;
-  /** Today's 10-year Treasury (decimal), as the TOD benchmark; E-045 shifts below default to today. */
+  /**
+   * Today's 10-year Treasury (decimal), as the TOD benchmark; E-045 shifts below default to today. The approval carry
+   * (M4) uses today's Treasury + the construction spread: a rate shift moves the anchor's share that pencils but not
+   * the carry, a second-order term (carry is about 1-3% of cost).
+   */
   treasury10y: number;
   rateShift?: number;
   costFactor?: number;
@@ -108,6 +112,8 @@ export function runCommercialByRight(args: {
   const sigma = get(params, "yield_dispersion");
   const premium = get(params, "risk_premium_small_builder");
 
+  if (anchor.hazardCostMultiplier?.some((m) => !(m > 0))) throw new Error("commercial-land anchor: hazard cost multiplier must be > 0");
+  if (!(anchor.medianGrossRent > 0) || !(anchor.costScaler > 0)) throw new Error("commercial-land anchor: rent and cost scaler must be > 0");
   const rate = new Float64Array(D);
   for (let d = 0; d < D; d++) {
     const cum = cumulativeRamp(observed[d]!, rampY[d]!);

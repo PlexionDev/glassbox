@@ -77,3 +77,17 @@ test("a higher county rent never lowers the increment; a higher cost never raise
   }
   assert.ok(run("tx", [county(1000, 1.3)], parcels).state.total.p50 <= run("tx", [county(1000, 1)], parcels).state.total.p50 + 1e-9);
 });
+
+test("anchor guards: a hazard multiplier ≤ 0 or a zero rent is refused", () => {
+  const args = { counties: [county(1600)], parcels: [fill(100)], variant: "tx" as const, years, draws: D, params: params(), treasury10y: 0.043 };
+  assert.throws(() => runCommercialByRight({ ...args, anchor: { ...anchor, hazardCostMultiplier: fill(0) } }), /hazard cost multiplier/);
+  assert.throws(() => runCommercialByRight({ ...args, anchor: { ...anchor, medianGrossRent: 0 } }), /rent and cost scaler/);
+});
+
+test("market factor is capped at 1: a much stronger county gets exactly the borrowed rate (tx = fl when rent ratio is 1)", () => {
+  const p = params({ cbr_setaside_rent_ratio: 1 });
+  const strong = [county(6000, 0.5)], parcels = [fill(1000)];
+  const tx = run("tx", strong, parcels, p), fl = run("fl", strong, parcels, p);
+  for (let d = 0; d < D; d++) assert.equal(tx.stateTotalDraws[d], fl.stateTotalDraws[d]);
+  assert.equal(tx.marketFactor[0]!.p10, 1);
+});
