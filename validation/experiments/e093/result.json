@@ -1,0 +1,408 @@
+{
+ "experiment": "E-093",
+ "decision": "D-129",
+ "t5_in_sample_tuning": {
+  "label": "tuning (in-sample: the paper behind T5 sets the new rate; T5's own count sets its minimum)",
+  "paper_beyond_inner_loop_2007_2020": 182.2,
+  "like_for_like_2014_2020_permits": {
+   "low": 101.6,
+   "central": 116.3,
+   "high": 223.2
+  },
+  "before": {
+   "run_id": "f46123b8c9a6",
+   "gross_homes_on_split_lots": {
+    "p10": 1087,
+    "p50": 2905,
+    "p90": 6620
+   },
+   "gross_net_of_substitution": {
+    "p10": 843,
+    "p50": 2262,
+    "p90": 5169
+   },
+   "net_of_demolitions_and_substitution": {
+    "p10": 512,
+    "p50": 1399,
+    "p90": 3239
+   },
+   "with_reform_1_unit_total_2014_2020": {
+    "p10": 11492,
+    "p50": 22619,
+    "p90": 48627
+   }
+  },
+  "after": {
+   "run_id": "f62daef1c806",
+   "gross_homes_on_split_lots": {
+    "p10": 260,
+    "p50": 661,
+    "p90": 1398
+   },
+   "gross_net_of_substitution": {
+    "p10": 199,
+    "p50": 514,
+    "p90": 1092
+   },
+   "net_of_demolitions_and_substitution": {
+    "p10": 147,
+    "p50": 378,
+    "p90": 808
+   },
+   "with_reform_1_unit_total_2014_2020": {
+    "p10": 9472,
+    "p50": 20413,
+    "p90": 46039
+   }
+  },
+  "ratio_gross": {
+   "before": 15.94,
+   "after": 3.63
+  },
+  "ratio_net_of_substitution": {
+   "before": 12.41,
+   "after": 2.82
+  },
+  "ratio_net_of_demolitions_and_substitution": {
+   "before": 7.68,
+   "after": 2.07
+  },
+  "ratio_gross_like_for_like_central": {
+   "before": 24.97,
+   "after": 5.68
+  },
+  "paper_inside_80pct_gross": {
+   "before": false,
+   "after": false
+  },
+  "paper_inside_80pct_net_of_demolitions_and_substitution": {
+   "before": false,
+   "after": true
+  },
+  "commands": "node cli/run.ts --state 48 --sensitivity skip --out-dir outputs/w9/t5_<before|after> --as-of 2013-04-23 --data-dir data/asof/houston_lot_size_2013 --refit <validation/retrocasts/houston_lot_size_2013 | validation/experiments/e093/houston_refit> --set horizon_start_year=2014 --place 4835000 --place-county 48201 --place-structure 1 --place-components lot_size --lot-size 48201 --set horizon_years=7",
+  "primary_note": "the paper's count is gross homes; the gross ratio is the like-for-like result (net variants reported only)"
+ },
+ "lever2_E079": {
+  "PA_ks_sb418": {
+   "before": {
+    "run_id": "4c2abeeddec9",
+    "five_year": {
+     "p10": 2920,
+     "p50": 8353,
+     "p90": 21676
+    },
+    "lot_splits": {
+     "p10": 2343,
+     "p50": 7673,
+     "p90": 20648
+    },
+    "new_subdivisions": {
+     "p10": 176,
+     "p50": 484,
+     "p90": 1309
+    },
+    "share_of_baseline_p50": 0.0612,
+    "plausibility_checks_by_draw": {
+     "non_negative": true,
+     "m2_direction": true,
+     "smaller_cap_not_lower": true
+    },
+    "baseline_five_year_p50": 136542
+   },
+   "after": {
+    "run_id": "5add57eed3cd",
+    "five_year": {
+     "p10": 789,
+     "p50": 1723,
+     "p90": 3493
+    },
+    "lot_splits": {
+     "p10": 356,
+     "p50": 1078,
+     "p90": 2559
+    },
+    "new_subdivisions": {
+     "p10": 176,
+     "p50": 484,
+     "p90": 1309
+    },
+    "share_of_baseline_p50": 0.0126,
+    "plausibility_checks_by_draw": {
+     "non_negative": true,
+     "m2_direction": true,
+     "smaller_cap_not_lower": true
+    },
+    "baseline_five_year_p50": 136542
+   }
+  },
+  "PA_me_ld1829": {
+   "before": {
+    "run_id": "151cbafda008",
+    "five_year": {
+     "p10": 2004,
+     "p50": 5520,
+     "p90": 14367
+    },
+    "lot_splits": {
+     "p10": 1527,
+     "p50": 4973,
+     "p90": 13665
+    },
+    "new_subdivisions": {
+     "p10": 133,
+     "p50": 410,
+     "p90": 1210
+    },
+    "share_of_baseline_p50": 0.0404,
+    "plausibility_checks_by_draw": {
+     "non_negative": true,
+     "m2_direction": true,
+     "smaller_cap_not_lower": true
+    },
+    "baseline_five_year_p50": 136542
+   },
+   "after": {
+    "run_id": "8627d154d48a",
+    "five_year": {
+     "p10": 559,
+     "p50": 1229,
+     "p90": 2557
+    },
+    "lot_splits": {
+     "p10": 232,
+     "p50": 698,
+     "p90": 1675
+    },
+    "new_subdivisions": {
+     "p10": 133,
+     "p50": 410,
+     "p90": 1210
+    },
+    "share_of_baseline_p50": 0.009,
+    "plausibility_checks_by_draw": {
+     "non_negative": true,
+     "m2_direction": true,
+     "smaller_cap_not_lower": true
+    },
+    "baseline_five_year_p50": 136542
+   }
+  },
+  "PA_id_s1352": {
+   "before": "no split channel: unchanged by construction (other_variants in the before run: see validation/experiments.json E-093 before)",
+   "after": {
+    "run_id": "73bec82e3f9a",
+    "five_year": {
+     "p10": 319,
+     "p50": 876,
+     "p90": 2413
+    },
+    "lot_splits": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "new_subdivisions": {
+     "p10": 319,
+     "p50": 876,
+     "p90": 2413
+    },
+    "share_of_baseline_p50": 0.0064,
+    "plausibility_checks_by_draw": {
+     "non_negative": true,
+     "m2_direction": true,
+     "smaller_cap_not_lower": true
+    },
+    "baseline_five_year_p50": 136542
+   }
+  },
+  "PA_tx_sb15": {
+   "before": "no split channel: unchanged by construction (other_variants in the before run: see validation/experiments.json E-093 before)",
+   "after": {
+    "run_id": "1c038ae3c50e",
+    "five_year": {
+     "p10": 15,
+     "p50": 44,
+     "p90": 129
+    },
+    "lot_splits": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "new_subdivisions": {
+     "p10": 15,
+     "p50": 44,
+     "p90": 129
+    },
+    "share_of_baseline_p50": 0.0003,
+    "plausibility_checks_by_draw": {
+     "non_negative": true,
+     "m2_direction": true,
+     "smaller_cap_not_lower": true
+    },
+    "baseline_five_year_p50": 136542
+   }
+  },
+  "NH_ks_sb418": {
+   "before": {
+    "run_id": "398ad461964a",
+    "five_year": {
+     "p10": 326,
+     "p50": 930,
+     "p90": 2480
+    },
+    "lot_splits": {
+     "p10": 246,
+     "p50": 839,
+     "p90": 2357
+    },
+    "new_subdivisions": {
+     "p10": 25,
+     "p50": 70,
+     "p90": 202
+    },
+    "share_of_baseline_p50": 0.0347,
+    "plausibility_checks_by_draw": {
+     "non_negative": true,
+     "m2_direction": true,
+     "smaller_cap_not_lower": true
+    },
+    "baseline_five_year_p50": 26790
+   },
+   "after": {
+    "run_id": "62afff6f16ce",
+    "five_year": {
+     "p10": 92,
+     "p50": 202,
+     "p90": 410
+    },
+    "lot_splits": {
+     "p10": 35,
+     "p50": 110,
+     "p90": 268
+    },
+    "new_subdivisions": {
+     "p10": 25,
+     "p50": 70,
+     "p90": 202
+    },
+    "share_of_baseline_p50": 0.0075,
+    "plausibility_checks_by_draw": {
+     "non_negative": true,
+     "m2_direction": true,
+     "smaller_cap_not_lower": true
+    },
+    "baseline_five_year_p50": 26790
+   }
+  },
+  "NH_me_ld1829": {
+   "before": {
+    "run_id": "9896f312b0ef",
+    "five_year": {
+     "p10": 240,
+     "p50": 659,
+     "p90": 1756
+    },
+    "lot_splits": {
+     "p10": 170,
+     "p50": 577,
+     "p90": 1648
+    },
+    "new_subdivisions": {
+     "p10": 19,
+     "p50": 59,
+     "p90": 182
+    },
+    "share_of_baseline_p50": 0.0246,
+    "plausibility_checks_by_draw": {
+     "non_negative": true,
+     "m2_direction": true,
+     "smaller_cap_not_lower": true
+    },
+    "baseline_five_year_p50": 26790
+   },
+   "after": {
+    "run_id": "c889f2f0fcb9",
+    "five_year": {
+     "p10": 68,
+     "p50": 153,
+     "p90": 326
+    },
+    "lot_splits": {
+     "p10": 24,
+     "p50": 76,
+     "p90": 189
+    },
+    "new_subdivisions": {
+     "p10": 19,
+     "p50": 59,
+     "p90": 182
+    },
+    "share_of_baseline_p50": 0.0057,
+    "plausibility_checks_by_draw": {
+     "non_negative": true,
+     "m2_direction": true,
+     "smaller_cap_not_lower": true
+    },
+    "baseline_five_year_p50": 26790
+   }
+  },
+  "NH_id_s1352": {
+   "before": "no split channel: unchanged by construction (other_variants in the before run: see validation/experiments.json E-093 before)",
+   "after": {
+    "run_id": "9bfc3739ee01",
+    "five_year": {
+     "p10": 41,
+     "p50": 118,
+     "p90": 337
+    },
+    "lot_splits": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "new_subdivisions": {
+     "p10": 41,
+     "p50": 118,
+     "p90": 337
+    },
+    "share_of_baseline_p50": 0.0044,
+    "plausibility_checks_by_draw": {
+     "non_negative": true,
+     "m2_direction": true,
+     "smaller_cap_not_lower": true
+    },
+    "baseline_five_year_p50": 26790
+   }
+  },
+  "NH_tx_sb15": {
+   "before": "no split channel: unchanged by construction (other_variants in the before run: see validation/experiments.json E-093 before)",
+   "after": {
+    "run_id": "9dbe73f1069b",
+    "five_year": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "lot_splits": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "new_subdivisions": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "share_of_baseline_p50": 0.0,
+    "plausibility_checks_by_draw": {
+     "non_negative": true,
+     "m2_direction": true,
+     "smaller_cap_not_lower": true
+    },
+    "baseline_five_year_p50": 26790
+   }
+  }
+ },
+ "sb9_check": "validation/experiments/e093/sb9_check.json"
+}

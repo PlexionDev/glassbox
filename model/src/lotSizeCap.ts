@@ -9,7 +9,8 @@
  *           M1 eligible lots × the share large enough to split (at least twice the cap; parcel lot-size bins by
  *              density class) × coverage (sewer, growth areas: density-class shares) × the share where the cap
  *              binds (local minimum above it, no covenant barring a split);
- *           M5 Houston's rate of small-lot homes per 1,000 eligible lots a year (a TUNING case, D-098), ramped;
+ *           M5 Houston's rate of homes on split house lots per 1,000 eligible lots a year (E-093: Wegmann, Baqai and
+ *              Conrad 2023's citywide counts; T5 is its TUNING case), ramped;
  *           M2 more homes per split lot spread the land cost: the county's own split pro forma at this cap's homes per
  *              lot vs at Houston's shifts the share of lots where a split pencils (pencilAfterCostRatio, σ).
  *              Homes per split lot is one parameter for every cap (the lot bins show about 3 homes per splittable
