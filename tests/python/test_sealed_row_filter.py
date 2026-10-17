@@ -30,7 +30,7 @@ def _row(y, st, bid, fips, name, u2, u34, poison=None):
     vals = [1, 1, 1, 1, u2, 1, 1, u34, 1, 0, 0, 0] * 2
     m = ",".join([poison] * 24 if poison is not None else [str(x) for x in vals])
     pre = f"{y},{st},{bid},053,0070,{fips} ,00000 ,1 ,1,1, , ,1,2,4,12" if fips is not None else f"{y},{st},{bid},053,0070,00000 ,1 ,1,1, , ,1,2,4,12"
-    return f"{pre},{name},{m}"
+    return f"{pre},{'POISONNAME' if poison is not None else name},{m}"  # the name column is poisoned too
 
 
 def _file(y, places, poison):
@@ -104,7 +104,7 @@ def test_parse_drops_sealed_rows_from_their_identifiers_only():
     dropped: dict = {}
     drop = R._seal_drop([{"case_id": "raleigh_x", "state": "37", "fips_place": "55000", "from": 2021}])
     rows = bp.parse_rows(data, drop, dropped)  # int("POISON") would raise if a sealed row were parsed
-    assert {r["place_name"] for r in rows} == {"Austin", "Dallas", "Houston"}
+    assert {r["place_name"] for r in rows} == {"Austin", "Dallas", "Houston"}  # no POISONNAME
     assert dropped == {"raleigh_x": 2}  # Raleigh's row and its FIPS-less row (same BPS ID in the same file)
     with pytest.raises(ValueError):  # a sealed row without its own identifiers is never guessed at
         bp.parse_rows(_file(1995, SOUTH, None).decode("latin-1").splitlines(keepends=True), drop, {})
@@ -138,6 +138,7 @@ def test_austin_build_poison_never_changes_the_place_table(world, tmp_path):
     log = [json.loads(x) for x in (tmp_path / "validation/austin_home_2023" / R.SEALED_ROW_LOG).read_text().splitlines()]
     assert len(log) == 3 and all(e["decision"] == "D-102" and e["purpose"].startswith("as-of build") for e in log)
     assert "POISON" not in json.dumps(log) and "987654" not in json.dumps(log)
+    assert "POISON" not in str(dfs[0].to_dicts())
 
 
 def test_austin_refit_pool_poison_never_changes_and_leaves_out_sealed_and_own_city(world, tmp_path, monkeypatch):
@@ -148,6 +149,7 @@ def test_austin_refit_pool_poison_never_changes_and_leaves_out_sealed_and_own_ci
     assert all(p.equals(pools[0]) for p in pools)
     assert set(pools[0]["geoid"]) == {"48000300", "48000400"}  # Dallas and Houston only: not Austin, not Raleigh
     assert pools[0].filter(pl.col("year") >= 2021).height == 4
+    assert "POISON" not in str(pools[0].to_dicts())
 
 
 def test_scoring_reads_only_the_case_place_and_poison_never_changes_it(world, tmp_path, monkeypatch):
@@ -174,6 +176,7 @@ def test_portland_donors_keep_every_row_but_sealed_place_years(world, tmp_path):
     assert files[2023]["sealed_rows_dropped"] == {"spokane_x": 1} and files[2023]["storage"].startswith("memory")
     assert files[2025]["sealed_rows_dropped"] == {"spokane_x": 1, "montana_a+montana_b": 1}
     assert not any((tmp_path / "raw/bps_place_effect_we").glob("we202[2-5]a.txt"))
+    assert "POISON" not in json.dumps(runs[0])
 
 
 def test_a_seal_that_matches_no_row_refuses_the_file(world, tmp_path, monkeypatch):
@@ -236,3 +239,26 @@ def test_two_year_directional_place_extract():
     assert R.directional_label(f)["score_label"].startswith("directional: a city scored on 2024–2025")
     assert R.directional_label({"geography": "place", "measure": "with_reform_2_4"}) == {}
     assert R.directional_label({"geography": "state", "measure": "adu_gross", "years": [2018, 2019]}) == {}
+
+
+def test_a_registered_seal_on_the_cached_path_must_still_match_its_rows(world, tmp_path, monkeypatch):
+    """Once a seal is pre-registered its sealed-year files go through the cache, but the seal still applies to fits
+    (D-087): a seal matching no row refuses the file there too."""
+    monkeypatch.setattr(R, "may_load_outcomes", lambda c: c == "raleigh_x")
+    by_year, files = R.region_place_rows("austin_home_2023", ("South", "so"), [2022], cache_key="k", purpose="t")
+    assert files[0]["storage"].startswith("cache") and files[0]["sealed_rows_dropped"] == {"raleigh_x": 2}
+    assert {r["place_name"] for r in by_year[2022]} == {"Austin", "Dallas", "Houston"}
+    _wipe_cache(tmp_path)
+    (tmp_path / "fresh_cases.json").write_text(json.dumps({"sealed_places": [{"case_id": "raleigh_x", "geoid": "3700000", "first_sealed_year": 2021}]}))
+    with pytest.raises(SystemExit, match="no row matched"):
+        R.region_place_rows("austin_home_2023", ("South", "so"), [2022], cache_key="k", purpose="t")
+
+
+def test_filtered_files_must_hold_one_survey_year_and_seals_must_be_well_formed(world, tmp_path, monkeypatch):
+    two = (_file(2022, SOUTH, None).decode("latin-1") + _row(2020, "48", "000900", "11111", "Elsewhere", 20, 20) + "\n").splitlines(keepends=True)
+    drop = R._seal_drop([{"case_id": "raleigh_x", "state": "37", "fips_place": "55000", "from": 2021}])
+    with pytest.raises(ValueError, match="more than one survey year"):
+        bp.parse_rows(two, drop, {})
+    (tmp_path / "fresh_cases.json").write_text(json.dumps({"sealed_places": [{"case_id": "m", "geoid": "30", "first_sealed_year": 2024}]}))
+    with pytest.raises(SystemExit, match="7-digit"):
+        R.place_seals()

@@ -13,7 +13,7 @@ from pathlib import Path
 import polars as pl
 
 from pipeline.http import sha256_of
-from pipeline.retrocast import may_load_outcomes
+from pipeline.retrocast import _fetch_bytes, may_load_outcomes  # noqa: F401 (_fetch_bytes: one in-memory download, D-078/D-102)
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -81,14 +81,6 @@ def nh_adu_town_permits(case: dict) -> dict:
 SEALING_EXCEPTIONS = {"mpls_2040_2019": "D-078", "portland_rip_2020": "D-102", "austin_home_2023": "D-102"}
 
 
-def _fetch_bytes(url: str) -> bytes:
-    import urllib.request
-    from pipeline.http import user_agent
-    req = urllib.request.Request(url, headers={"User-Agent": user_agent()})
-    with urllib.request.urlopen(req, timeout=120) as r:
-        return r.read()
-
-
 def _filtered_place_rows(data: bytes, state_fips: str, fips_place: str) -> list[dict]:
     """The rows of one place (by state and FIPS place code) from a BPS region place file held in memory; every other
     row is skipped before it is parsed into fields beyond its identifiers."""
@@ -133,7 +125,8 @@ def place_units_2_4(case: dict) -> dict:
             del data  # the whole file, other places included, is dropped here; nothing was written or shown
             if not rows:
                 raise SystemExit(f"{case['id']}: no {y} row for place {geoid}")
-            files[-1].update({"year": y, "storage": "memory only", "rows_kept": len(rows)})
+            if SEALING_EXCEPTIONS[case["id"]] != "D-078":  # the D-078 record keeps its shape
+                files[-1].update({"year": y, "storage": "memory only", "rows_kept": len(rows)})
             by_year[y] = sum(r["units_2"] + r["units_34"] for r in rows)
         if SEALING_EXCEPTIONS[case["id"]] != "D-078":  # D-102 reads are logged (the D-078 score predates the log)
             from pipeline.retrocast import log_sealed_read

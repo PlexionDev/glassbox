@@ -45,9 +45,9 @@ def files(source: dict) -> list[tuple[str, str]]:
     return [(f"https://www2.census.gov/econ/bps/Place/{name}%20Region/{rr}{y}a.txt", f"{rr}{y}a.txt") for name, rr in regions for y in _years(source)]
 
 
-def _rows(path: Path, drop=None, dropped: dict | None = None) -> list[dict]:
+def _rows(path: Path, drop=None, dropped: dict | None = None, require: tuple[str, ...] = ()) -> list[dict]:
     with path.open(newline="", encoding="latin-1") as f:
-        return parse_rows(f, drop, dropped)
+        return parse_rows(f, drop, dropped, require)
 
 
 def parse_rows(lines, drop=None, dropped: dict | None = None, require: tuple[str, ...] = ()) -> list[dict]:
@@ -69,9 +69,12 @@ def parse_rows(lines, drop=None, dropped: dict | None = None, require: tuple[str
 
     def ident(rec: list[str]) -> tuple[int, str, str, str]:
         y = int(rec[0])  # 1990s files carry a survey date like "9499" (two-digit year + "99")
-        return (y if 1900 <= y <= 2100 else 1900 + y // 100, rec[1].strip().zfill(2), rec[2].strip(), rec[fips_col].strip() if fips_col is not None else "")
+        fp = rec[fips_col].strip() if fips_col is not None else ""
+        return (y if 1900 <= y <= 2100 else 1900 + y // 100, rec[1].strip().zfill(2), rec[2].strip(), fp.zfill(5) if fp and drop is not None else fp)
 
     sealed_ids: dict[tuple[str, str], str] = {}
+    if drop is not None and len({ident(rec)[0] for rec in recs}) > 1:  # one survey year per file; a garbled year could slip a seal
+        raise ValueError("BPS place file with more than one survey year: sealed rows cannot be dated, so it is not read (D-102)")
     if drop is not None:  # identifiers only: which BPS IDs carry a sealed place's rows in this file
         for rec in recs:
             y, st, bid, fp = ident(rec)

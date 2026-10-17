@@ -270,6 +270,8 @@ def place_seals() -> list[dict]:
     listed = json.loads(FRESH.read_text()).get("sealed_places", []) if FRESH.exists() else []
     out: dict[tuple, dict] = {}
     for x in [*listed, *sealed_places()]:
+        if not (x.get("state") and len(x["state"]) == 2 and not x.get("geoid")) and not (len(x.get("geoid") or "") == 7 and not x.get("state")):
+            raise SystemExit(f"fresh_cases.json sealed_places: {x.get('case_id')} must give either a 7-digit 'geoid' or a 2-digit 'state'")
         st = x.get("state") or x["geoid"][:2]
         fp = x["geoid"][2:] if x.get("geoid") else None
         s = out.setdefault((st, fp), {"ids": set(), "state": st, "fips_place": fp, "from": int(x["first_sealed_year"])})
@@ -319,11 +321,12 @@ def region_place_rows(case_id: str, region: tuple[str, str], years, *, cache_key
         dropped: dict[str, int] = {}
         # Years before every seal in the region (including 1990s files without a FIPS place column) need no filter.
         d = drop if any(y >= s["from"] for s in seals) else None
+        # Every seal in force must match its rows (on identifiers, before any value is parsed), on both paths.
+        in_force = tuple(sorted({s["case_id"] for s in seals if y >= s["from"]}))
         if any(r == region and y >= y0 for r, y0 in active):
             data = _fetch_bytes(url)
             sha = hashlib.sha256(data).hexdigest()
             import io
-            in_force = tuple(sorted({s["case_id"] for s in seals if y >= s["from"]}))
             try:  # a seal in force must match its rows (on identifiers, before any value is parsed)
                 rows = bp.parse_rows(io.StringIO(data.decode("latin-1"), newline=""), d, dropped, require=in_force)
             except ValueError as e:
@@ -334,7 +337,10 @@ def region_place_rows(case_id: str, region: tuple[str, str], years, *, cache_key
         else:
             raw, recs = _fetch(cache_key, [(url, name)])
             sha = recs[0]["sha256"]
-            rows = bp._rows(raw / name, d, dropped)
+            try:
+                rows = bp._rows(raw / name, d, dropped, require=in_force)
+            except ValueError as e:
+                raise SystemExit(f"{case_id}: {name}: {e}; refusing to use the file (D-102)") from None
             storage = f"cache data/raw_asof/{cache_key}"
         by_year[y] = rows
         files.append({"year": y, "url": url, "sha256": sha, "storage": storage, "rows_kept": len(rows), "sealed_rows_dropped": dict(sorted(dropped.items()))})

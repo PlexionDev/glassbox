@@ -998,6 +998,8 @@ async function main(): Promise<void> {
         const over = (f: (h: number, d: number) => number) => Float64Array.from({ length: draws }, (_, d) => idx.reduce((t, h) => t + f(h, d), 0));
         const sbS = over((h, d) => placeYear[h]![d]!);
         const mmNet = middle.countyTotalDraws![ci]!, mmNetSub = middle.grossNetOfSubstitutionCountyTotalDraws[ci]!;
+        // gross net of substitution = net × u ÷ (u − 1) per draw (0 when net is 0), and yearly net increments are
+        // non-negative, so the yearly split is exact: over the whole horizon it is the five-year figure.
         const mmS = over((h, d) => (mmNet[d]! !== 0 ? mmYear[h]![d]! * (mmNetSub[d]! / mmNet[d]!) : 0) * share);
         const cbS = over((h, d) => cbYear[h]![d]!), pkS = over((h, d) => pkYear[h]![d]!);
         const pkPlace = Float64Array.from({ length: draws }, (_, d) => { const denom = cbS[d]! * share2; return denom > 0 ? sbS[d]! * (pkS[d]! / denom) : 0; });
