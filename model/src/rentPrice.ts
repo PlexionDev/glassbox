@@ -73,6 +73,7 @@ function bounds(dist: Distribution, value: number): [number, number] {
 const r3 = (x: number) => Number(x.toFixed(3));
 const pctRange = (r: Range) => ({ p10: r3(r.p10), p50: r3(r.p50), p90: r3(r.p90) });
 const usdRange = (r: Range) => ({ p10: Math.round(r.p10), p50: Math.round(r.p50), p90: Math.round(r.p90) });
+const centsRange = (r: Range) => ({ p10: Number(r.p10.toFixed(2)), p50: Number(r.p50.toFixed(2)), p90: Number(r.p90.toFixed(2)) });
 
 interface AreaEffect {
   added_homes_share_of_stock_pct: { p10: number; p50: number; p90: number };
@@ -117,7 +118,7 @@ function areaEffect(added: Float64Array, area: RentPriceArea, rent: Float64Array
   return {
     added_homes_share_of_stock_pct: pctRange(range(share)),
     rent_change_pct: pctRange(range(rp)),
-    rent_change_usd_per_month: usdRange(range(ru)),
+    rent_change_usd_per_month: centsRange(range(ru)),
     value_change_pct: pctRange(range(vp)),
     value_change_usd: usdRange(range(vu)),
     base_median_gross_rent_usd: Math.round(area.medianGrossRent),

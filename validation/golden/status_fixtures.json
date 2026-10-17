@@ -5,14 +5,17 @@
  "states": {
   "33": {
    "status": "match",
-   "seconds": 2.2
+   "report": "created",
+   "seconds": 1.5
   },
   "42": {
    "status": "match",
-   "seconds": 5.2
+   "report": "created",
+   "seconds": 3.8
   },
   "44": {
    "status": "match",
+   "report": "created",
    "seconds": 1.1
   }
  }

@@ -34,7 +34,7 @@ This section says what Glassbox does not estimate, where its method is simpler t
 
 Glassbox estimates how many **homes are permitted** over five years (2027–2031) under current rules and under each reform (D-019; net homes, D-061). It does not estimate:
 
-- **Rents or prices** of the added homes, or of existing homes nearby.
+- **Rents or prices, as a measured effect.** A separate reporting block gives an indirect, literature-based range for county and state rents and home values (see "Indirect rent and price effects" below and limit 27; E-081, D-117). It is not measured, and nothing is estimated for a street, a neighbourhood or a district.
 - **Displacement** of current residents.
 - **Who lives in the added homes**, by income or by whether they own or rent.
 - **Neighborhood effects**, such as traffic, school enrollment or the look of a street.
@@ -87,6 +87,8 @@ Each numbered item below is a simplification in the current model, disclosed as 
 25. **Missing middle's sensitivity to interest rates is untested.** In the model, a one-point rise in the 10-year Treasury cuts five-year missing-middle output by about 28% and ADU output by about 15%, roughly twice as much (E-048, D-095). No published estimate of how 2–4 unit or ADU construction responds to rates was found to check this against, so the rate scenarios for missing middle rest on the model's own feasibility logic. *Likely bias: unknown*.
 26. **Urban redevelopment exposure is checked only loosely.** Missing middle treats every single-family lot with room as a possible teardown in urban and suburban counties alike; its urban-to-suburban uptake per lot (0.99) matches observed pre-reform 2–4 unit building and Portland's zone gradient (range 0.66–2.0, E-069, D-096), but that check is wide and uses building where zoning already allowed it, not a measured teardown rate. *Likely bias: unknown*; the available evidence does not indicate large over- or under-exposure of urban lots, and cannot detect small errors.
 
+27. **Rent and price effects are borrowed, not measured.** The rent-and-price block (E-081, D-117) multiplies each scenario's five-year added homes, as a share of the county's homes, by a published elasticity range (rent: −0.43 to 0, central −0.10; value: −0.43 to 0, central −0.26 per 1% more homes; K12 of docs/EVIDENCE-BASE.md; assumptions/reporting/rent_price.yaml). No Glassbox rent or price was fitted or checked against an outcome. The estimates come from New York City, São Paulo and model simulations, not from Pennsylvania or New Hampshire; permits are counted as if built; and effects that spread through chains of moves are reported only for counties and the state. ADUs are "not estimated" (no study of their market effect). Every estimate is graded **limited**. *Likely bias: unknown*: the ranges reach 0 because some studies find little rent effect, and the largest magnitudes come from city-wide models.
+
 ## Policy levers not modeled (limits register)
 
 The policy lever catalog (docs/POLICY-LEVER-CATALOG.md) lists levers to disclose rather than model (priority D). Each is described in the lever library (levers/, D-103) as changes to the model's mechanisms; none is run. The table gives the mechanism each would change, the likely bias of leaving it out — **over** (estimates too high), **under** (too low) or **unknown** — for the case stated, and why it is not modeled (D-104). Statute facts behind these levers are unverified until checked against primary text. The table is generated from the lever files (`uv run python -m levers.validate --limits-table`); a test checks that it matches them.
@@ -105,6 +107,17 @@ The policy lever catalog (docs/POLICY-LEVER-CATALOG.md) lists levers to disclose
 | Short-term rental limits and preemption (levers/short_term_rental_limits.yaml) | M6 existing stock, M3 value and subsidy: homes moved between short-term and long-term use; ADU and new-home income in visitor markets | **unknown** in places with short-term rental limits or preemption | no permissively licensed rental counts; homes changing use are not permits; sign depends on the law |
 | Vacancy taxes (levers/vacancy_taxes.yaml) | M6 existing stock, M3 value and subsidy: vacant homes returned to use; higher holding cost for empty homes | **unknown** in places with a vacancy tax | vacancy returns are a census trend in the model (limit 21); few implementations; no taxable-vacancy data |
 <!-- levers:limits-table:end -->
+
+## Indirect rent and price effects (reporting block, W6)
+
+Every run reports, in `rent_price_effects`, how much each scenario's added homes might lower county and state rents and home values (E-081, D-117; model/src/rentPrice.ts). It is a reporting block: it reads the scenario results and changes none of them.
+
+- **Equation.** Per draw: change (%) = elasticity × 100 × five-year added homes ÷ existing homes (ACS 2020–2024 total housing units). Dollars apply the change to the ACS median gross rent (per month) and median value.
+- **Elasticities.** These come from K12 of the evidence base, drawn on their own seeded streams. Rent: triangular −0.43 / −0.10 / 0. The central value is the two direct US estimates (Li 2022; Anenberg and Kung 2018), the low end is a city-wide model ratio (Peng 2023), and the high end is the edge of Anenberg and Kung's range. Value: triangular −0.43 / −0.26 / 0 (Anagol, Ferreira and Rexer 2021; Peng 2023; Li 2022 for condominiums). Both ranges reach 0 because of counter-evidence (Molloy, Nathanson and Paciorek 2020; Louie, Mondragon and Wieland 2025).
+- **Label and grade.** Every figure is marked "indirect, literature-based; not a measured effect", with the evidence grade **limited**. "Not estimated" is reported in four cases: the scenario type has no supply-to-rent evidence (the ADU benchmark); the scenario has no evidence mapping; an elasticity range reaches above zero by more than a quarter of its negative extent; or a county lacks ACS data.
+- **Geography and timing.** Results are given for counties and the state only. They are long-run level changes once the 2027–2031 homes are occupied, not a path over those years.
+- **Context, never in an estimate.** HUD Fair Market Rents (FY2026, two-bedroom) cross-check the ACS rent base. In PA and NH the ACS-to-FMR ratio is 0.59–0.97, as expected, because the FMR measures recent movers. The FHFA house price index change over 2020–2025 shows the scale of recent price movement.
+- **Size.** In PA and NH, five years of added homes are 0.01–0.4% of the existing stock statewide. Median state effects are therefore small: rent changes run from about −0.002% to −0.03%, which is under $1 a month, and value changes from about −0.002% to −0.045%. Recent price growth was 25–87% by county over 2020–2025.
 
 ## Optional lever scenarios (off by default)
 

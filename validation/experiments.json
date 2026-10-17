@@ -2339,7 +2339,25 @@
    "expected": "Every existing golden file byte-identical in both modes (fixtures 3/3, live 7/7 run hashes match without --accept); new report_<fips>.json files created. Live PA and NH: ADU not estimated; missing middle, parking, TOD, fees (and PA's documented-fee companion) estimated with grade limited. Five-year added homes are well under 1% of the stock in every scenario, so state rent and value changes are small: |P50| under about 0.1% and P10 above -0.5% for each; county figures larger where homes concentrate. Sign and range checks true by construction. ACS-to-FMR ratio mostly 0.6-1.2 (ACS covers all renters and unit sizes; FMR is a recent-mover 40th percentile).",
    "rule": "PASS only if all hold: (1) make golden and make golden-ci: every run_<fips>.json hash matches with no --accept (only report_<fips>.json files are new); (2) make test passes, including the new tests (closed form, sign, out-of-range flag, not-estimated rules, parameter file); (3) live PA and NH: every entry of the scenarios array has a rent_price_effects entry that is either 'estimated' with state and county P10/P50/P90 rent and value changes, the label 'indirect, literature-based; not a measured effect' and an evidence grade, or 'not estimated' with a reason; the ADU benchmark is 'not estimated'; (4) for every estimated scenario checks.sign_non_positive and checks.within_literature_range are true and state |P10| of the rent and value change is under 1% (the stock share times the largest K12 magnitude 0.43; above signals an error); (5) the Rules Gate passes. FAIL otherwise: not adopted, failure reported. The FMR ratio is reported, not gating.",
    "registered": "2026-10-17",
-   "decision": "pending"
+   "decision": "keep",
+   "before": {
+    "rent_price": "none: Glassbox reported homes permitted only (W6 open)",
+    "golden_fixtures": "3/3 match",
+    "golden_live": "7/7 match"
+   },
+   "after": {
+    "golden_fixtures": "3/3 run hashes match with no --accept; report_<fips>.json created under E-081",
+    "golden_live": "7/7 run hashes match with no --accept; report_<fips>.json created under E-081",
+    "make_test": "pass (6 new TS tests)",
+    "pa_state_p10_p50_p90_rent_pct": "MM -0.045/-0.020/-0.007; parking -0.013/-0.004/-0.001; TOD -0.081/-0.032/-0.009; fees -0.051/-0.020/-0.007; fees documented -0.011/-0.004/-0.001; ADU not estimated",
+    "pa_state_value_pct": "MM -0.053/-0.028/-0.011; parking -0.015/-0.006/-0.002; TOD -0.097/-0.045/-0.013; fees -0.060/-0.027/-0.011; fees documented -0.013/-0.006/-0.002",
+    "nh_state_rent_pct": "MM -0.058/-0.025/-0.008; parking -0.016/-0.005/-0.001; TOD -0.004/-0.002/-0.000; fees -0.073/-0.029/-0.009; ADU not estimated",
+    "nh_state_value_pct": "MM -0.071/-0.034/-0.013; parking -0.019/-0.007/-0.002; TOD -0.005/-0.002/-0.001; fees -0.089/-0.039/-0.015",
+    "checks": "sign_non_positive and within_literature_range true for every estimated scenario; every state |P10| < 0.1%",
+    "fmr_ratio": "ACS/FMR 2BR 0.59-0.97 (PA), 0.65-0.76 (NH); 1 PA county flagged below 0.6"
+   },
+   "note": "PASS on rules (1)-(5) as registered. Grades limited throughout. After registration, one presentation-only edit: the monthly rent change is rounded to cents instead of whole dollars (whole dollars showed 0 for every P50); no estimate changed. The report goldens were created after that edit with --accept E-081. Rules Gate result recorded at commit.",
+   "closed": "2026-10-17"
   }
  ]
 }

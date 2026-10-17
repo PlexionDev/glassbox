@@ -33,7 +33,7 @@ test("closed form: elasticity × 100 × added ÷ stock, applied to the ACS media
   const a = r.counties[0];
   assert.equal(a.added_homes_share_of_stock_pct.p50, 1);
   assert.equal(a.rent_change_pct.p50, -0.1);
-  assert.equal(a.rent_change_usd_per_month.p50, -1); // −0.1% of $1,200
+  assert.equal(a.rent_change_usd_per_month.p50, -1.2); // −0.1% of $1,200 (to the cent)
   assert.equal(a.value_change_pct.p50, -0.26);
   assert.equal(a.value_change_usd.p50, -780); // −0.26% of $300,000
   // State: 1,500 ÷ 150,000 = 1%.

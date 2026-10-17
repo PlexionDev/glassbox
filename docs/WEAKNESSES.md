@@ -40,6 +40,7 @@ Each item: what is wrong today, the likely objection, severity, the fix, and whe
 **Likely objection:** "Legislators care about affordability. Does this bill lower rents or not?"
 **Fix:** a cautious price-and-rent module using public data (HUD rents, ACS rents, FHFA prices) and literature-based supply-to-rent effects (from W1), clearly labeled as indirect and with wide ranges.
 **Fixed when:** every scenario shows a labeled, ranged rent/price effect with its evidence grade, or an explicit "not estimated" where evidence is too thin.
+**Status (2026-10-17, D-117, E-081): first version in place.** Every run has a `rent_price_effects` block. For each scenario, county and the state it gives P10/P50/P90 rent and value changes, labelled "indirect, literature-based; not a measured effect" and graded limited, from K12 elasticity ranges. The ADU benchmark is "not estimated". The block is reporting only: every existing golden output is byte-identical. Open: the elasticities are not Pennsylvania- or New Hampshire-specific; no local (district or neighbourhood) effects; optional lever scenarios are not covered.
 
 ## W7. No outside expert has checked our work — HIGH
 **Today:** all review is internal (our own reviewers and red-team agents).
