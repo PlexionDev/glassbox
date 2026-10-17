@@ -27,7 +27,7 @@ const DATA = "data/processed";
 const DIR = process.env.GLASSBOX_ADU_TRANSFER_DIR ?? "";
 const { values: opts } = parseArgs({ options: { draws: { type: "string", default: "2000" }, out: { type: "string", default: "validation/adu_low_tail.json" } } });
 const D = Number(opts.draws);
-const CANDIDATE_MINS = [0.25, 0.15, 0.1, 0.05, 0.0]; // transfer factor minimum: production first (pre-registered)
+const CANDIDATE_MINS = [0.25, 0.15, 0.1, 0.05, 0.0]; // transfer factor minimum: production first (pre-registered); mode and max fixed
 type Cls = "urban" | "not urban";
 
 async function read<T>(table: string, columns: string[]): Promise<T[]> {
@@ -51,7 +51,7 @@ function csv(path: string): Record<string, string>[] {
 }
 
 /** Unit: one place-year (or California county-year) with its model draws. */
-interface Unit { state: string; county: string; year: number; observed: number; value: number; absorptionP50: number; lfGrowth: number; draws: Float64Array; transferFree: Float64Array }
+interface Unit { state: string; county: string; year: number; observed: number; value: number; absorptionP50: number; lfGrowth: number; uptake: Float64Array; rest: Float64Array }
 
 async function main(): Promise<void> {
   if (!DIR) throw new Error("set GLASSBOX_ADU_TRANSFER_DIR to the folder with the Oregon and New Hampshire place CSVs");
@@ -64,7 +64,8 @@ async function main(): Promise<void> {
     "construction_rate_spread", "adu_construction_months", "yield_dispersion", "demand_healthy_vacancy", "demand_vacancy_response", "demand_job_decline_response",
     "demand_labour_force_decline_response", "demand_absorption_floor"];
   const P: Draws = drawParameters([scen], ids, D, seed);
-  // Transfer factor under each candidate minimum (same random stream as production: only the lower tail moves).
+  // Transfer factor under each candidate minimum (same random stream as production; with mode and max fixed, a lower
+  // minimum moves every quantile of the triangular distribution down, most in the lower tail).
   const transferFor = (min: number): Float64Array => {
     const f = structuredClone(scen);
     const p = f.parameters.find((x) => x.id === "adu_transfer_factor_outside_ca")!;
@@ -180,16 +181,19 @@ async function main(): Promise<void> {
   for (const r of rows.filter((x) => x.hu > 0)) {
     const a = acs.get(r.countyGeoid)!, k = county.get(r.countyGeoid)!, t = cls(r.countyGeoid), ref = stateLogRef(k.state, t), ab = absOf(r.countyGeoid);
     const sfd = r.hu * (a.units_1_detached ?? 0) / Math.max(1, a.housing_units ?? 1);
-    const free = Float64Array.from({ length: D }, (_, d) => Math.min(1, levels[t][d]! * vf(d, a.median_value_usd, ref)) * pencil(d, a.median_gross_rent_usd ?? 0, k.scaler, r.year) * sfd * ab[d]!);
-    units.push({ state: r.state, county: r.countyGeoid, year: r.year, observed: r.observed, value: a.median_value_usd ?? 0, absorptionP50: p50(ab), lfGrowth: growth(laus, r.countyGeoid), draws: free, transferFree: free });
+    // Uptake (level × value factor) is capped at 1 after the transfer factor, as in runAduBenchmark.
+    const uptake = Float64Array.from({ length: D }, (_, d) => levels[t][d]! * vf(d, a.median_value_usd, ref));
+    const rest = Float64Array.from({ length: D }, (_, d) => pencil(d, a.median_gross_rent_usd ?? 0, k.scaler, r.year) * sfd * ab[d]!);
+    units.push({ state: r.state, county: r.countyGeoid, year: r.year, observed: r.observed, value: a.median_value_usd ?? 0, absorptionP50: p50(ab), lfGrowth: growth(laus, r.countyGeoid), uptake, rest });
   }
   // California county-years, hide-one-county.
   for (const g of [...new Set(caRows.map((x) => x.k.geoid))]) {
     const t = cls(g), lv = levelDraws(t, g), ab = absOf(g);
     for (const [i, x] of caRows.entries()) {
       if (x.k.geoid !== g) continue;
-      const dr = Float64Array.from({ length: D }, (_, d) => Math.min(1, lv[d]! * vf(d, x.a.median_value_usd, caTypeRef(t))) * caDen[i]![d]! / vf(d, x.a.median_value_usd, caTypeRef(t)) * ab[d]!);
-      units.push({ state: "CA", county: g, year: Number(x.r.year), observed: num(x.r.adu_permits), value: x.a.median_value_usd ?? 0, absorptionP50: p50(ab), lfGrowth: growth(laus, g), draws: dr, transferFree: dr });
+      const uptake = Float64Array.from({ length: D }, (_, d) => lv[d]! * vf(d, x.a.median_value_usd, caTypeRef(t)));
+      const rest = Float64Array.from({ length: D }, (_, d) => caDen[i]![d]! / vf(d, x.a.median_value_usd, caTypeRef(t)) * ab[d]!); // pencil × homes × absorption
+      units.push({ state: "CA", county: g, year: Number(x.r.year), observed: num(x.r.adu_permits), value: x.a.median_value_usd ?? 0, absorptionP50: p50(ab), lfGrowth: growth(laus, g), uptake, rest });
     }
   }
 
@@ -201,7 +205,7 @@ async function main(): Promise<void> {
 
   const evaluate = (transfer: Float64Array) => {
     const rowsOut = units.map((u) => {
-      const xs = u.state === "CA" ? Float64Array.from(u.transferFree) : Float64Array.from(u.transferFree, (x, d) => x * transfer[d]!);
+      const xs = Float64Array.from(u.rest, (x, d) => Math.min(1, u.uptake[d]! * (u.state === "CA" ? 1 : transfer[d]!)) * x);
       xs.sort();
       const lo = quantile(xs, 0.1), mid = quantile(xs, 0.5), hi = quantile(xs, 0.9);
       const y = Math.log(u.observed + 1), l = Math.log(lo + 1), h = Math.log(hi + 1);

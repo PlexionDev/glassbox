@@ -62,18 +62,24 @@ parameters:
   - id: adu_substitution_share
     label: Share of these ADUs that would have been built under current law anyway
     value: 0.05
-    distribution: { type: uniform, min: 0.04, max: 0.11 }
+    distribution: { type: uniform, min: 0.04, max: 0.05 }
     units: share
-    source: HCD (California 2016); Mercatus New Hampshire brief (pre-reform Los Angeles)
+    source: HCD (California 2016); Terner Center for Housing Innovation, UC Berkeley, ADU Update (December 2017, published by HCD) for pre-reform Los Angeles
     citation: >-
-      HCD ADU Handbook (2016: 1,336 ADUs ≈ 0.16 per 1,000 SF homes);
-      Hamilton & Houseal, Mercatus (2023): pre-2017 Los Angeles ≈ 0.34 per 1,000
+      HCD ADU Handbook (2016: 1,336 ADUs ≈ 0.16 per 1,000 SF homes); Terner Center, "ADU Update: Early Lessons and
+      Impacts of California's State and Local Policy Changes" (Dec 2017,
+      https://www.hcd.ca.gov/policy-research/docs/accessory-dwelling-unit-update_terner-center_december-2017.pdf), p. 5
+      table, City of Los Angeles ADU construction permits from city planning staff: 90 (2015) and 80 (2016); over
+      565,981 one-unit detached homes in the City of Los Angeles (ACS 2024 1-year, B25024) ≈ 0.15 per 1,000 a year
+      (E-064; the 2024 denominator for 2015–2016 permits is a small approximation)
     rationale: >-
-      Before reform, ADUs were already permitted at 0.12–0.34 per 1,000
-      single-family homes a year (some towns allow them today) — 4–11% of the
-      mature 3.2. Those are already in the baseline, so they are subtracted.
+      Before reform, ADUs were already permitted at about 0.12–0.16 per 1,000
+      single-family homes a year (Los Angeles ≈ 0.15, California ≈ 0.16) —
+      4–5% of the mature 3.2. Those are already in the baseline, so they are
+      subtracted. (The upper bound was 0.11, from a secondary 0.34 figure
+      for Los Angeles, replaced by the city's own permit counts in E-064.)
     evidence: derived
-    last_reviewed: 2026-10-14
+    last_reviewed: 2026-10-16
 
   - id: adu_all_in_cost_per_sqft_ca
     label: All-in cost to build a detached ADU, per square foot (California reference)
