@@ -32,20 +32,23 @@ parameters:
 
   - id: ac_permit_months_log_sd
     label: "Spread of permit durations across applications (standard deviation of log months)"
-    value: 1.25
-    distribution: { type: uniform, min: 0.75, max: 2.0 }
+    value: 1.65
+    distribution: { type: triangular, min: 1.3, mode: 1.65, max: 2.15 }
     units: log months
-    source: Judgment informed by D'Amico, Soltas & Wang (2026)
+    source: >-
+      Derived from D'Amico, Soltas & Wang (2026), aggregate results only: Figure A18(a) (shares of single-family permits
+      issued within 2 weeks, 1, 2 and 4 months, by year), Figure 3(a.i) (mean permitting months by year) and the
+      introduction's text (E-082; validation/experiments/e082/spread_derivation.py, derivation.json)
     citation: >-
-      Single-family approval within two months fell from 88% (2000) to 70% (2025) while the mean rose from 1.6 to 4.9
-      months (2000, 2023): a log-normal with mean 4.9 and 70% under two months needs a log spread near 2.0; mean 1.6 with
-      88% under two months needs about 2.2. Both sit at or above this range's top (corrected in review, E-080).
+      Four-horizon fits give 1.33-1.61 (issued permits only, so a lower bound); the spread that reproduces the expected
+      months beyond a clock of 14 days to 2 months from the shares and the censoring-adjusted mean gives 1.54-1.85
+      (median 1.62) across 2000-2023; the text's 2000 pair (mean 1.6, 88% within two months) gives 0.21 or 2.14.
     rationale: >-
       Clocks bind only on the slow tail, so the tail matters more than the mean: E[(T - clock)+] grows with the spread.
-      The pre-registered range (centre 1.25) sits below what the paper's two summary pairs imply (about 2.0-2.2), so the
-      months beyond a clock, and the effect, are likely understated (central WY case: 1.52 months beyond the clock at
-      1.25 vs 1.91 at 2.0). Not changed after registration; a new experiment would be needed.
-    evidence: judgment
+      Minimum at the lowest four-horizon fit, mode at the spread matched at the clock, maximum at the text pair's upper
+      root. The triangular shape is judgment, and the figure values are read off the plots (about 1-2 points). E-080 used
+      0.75-2.0 (judgment, centre 1.25), below every derivation here (E-082).
+    evidence: derived
     last_reviewed: 2026-10-17
 
   - id: ac_site_permit_months_now

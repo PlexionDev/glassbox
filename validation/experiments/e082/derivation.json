@@ -1,0 +1,172 @@
+{
+ "experiment": "E-082",
+ "source": "D'Amico, Soltas & Wang (2026), Figure 3(a.i), Figure A18(a), introduction and Fact 3 text; aggregate results only",
+ "readings": {
+  "2000": {
+   "shares_within_2wk_1mo_2mo_4mo": [
+    0.59,
+    0.795,
+    0.9,
+    0.97
+   ],
+   "aft_mean_months": 1.65,
+   "ppml_mean_months": 1.4
+  },
+  "2005": {
+   "shares_within_2wk_1mo_2mo_4mo": [
+    0.535,
+    0.725,
+    0.855,
+    0.94
+   ],
+   "aft_mean_months": 1.75,
+   "ppml_mean_months": 1.3
+  },
+  "2010": {
+   "shares_within_2wk_1mo_2mo_4mo": [
+    0.53,
+    0.735,
+    0.85,
+    0.93
+   ],
+   "aft_mean_months": 1.9,
+   "ppml_mean_months": 1.45
+  },
+  "2015": {
+   "shares_within_2wk_1mo_2mo_4mo": [
+    0.45,
+    0.64,
+    0.775,
+    0.89
+   ],
+   "aft_mean_months": 2.25,
+   "ppml_mean_months": 1.65
+  },
+  "2019": {
+   "shares_within_2wk_1mo_2mo_4mo": [
+    0.37,
+    0.575,
+    0.74,
+    0.865
+   ],
+   "aft_mean_months": 3.3,
+   "ppml_mean_months": 2.2
+  },
+  "2023": {
+   "shares_within_2wk_1mo_2mo_4mo": [
+    0.24,
+    0.42,
+    0.64,
+    0.8
+   ],
+   "aft_mean_months": 4.9,
+   "ppml_mean_months": 2.45
+  }
+ },
+ "by_year": [
+  {
+   "year": 2000,
+   "quantile_fit_s": 1.326,
+   "median_months": 0.343,
+   "median_and_aft_mean_s": 1.773,
+   "median_and_ppml_mean_s": 1.678,
+   "effective_s_at_clock": {
+    "0.46": 1.579,
+    "1.00": 1.721,
+    "1.45": 1.792,
+    "2.00": 1.851
+   }
+  },
+  {
+   "year": 2005,
+   "quantile_fit_s": 1.478,
+   "median_months": 0.409,
+   "median_and_aft_mean_s": 1.705,
+   "median_and_ppml_mean_s": 1.52,
+   "effective_s_at_clock": {
+    "0.46": 1.539,
+    "1.00": 1.624,
+    "1.45": 1.656,
+    "2.00": 1.684
+   }
+  },
+  {
+   "year": 2010,
+   "quantile_fit_s": 1.556,
+   "median_months": 0.396,
+   "median_and_aft_mean_s": 1.77,
+   "median_and_ppml_mean_s": 1.611,
+   "effective_s_at_clock": {
+    "0.46": 1.572,
+    "1.00": 1.673,
+    "1.45": 1.718,
+    "2.00": 1.749
+   }
+  },
+  {
+   "year": 2015,
+   "quantile_fit_s": 1.613,
+   "median_months": 0.567,
+   "median_and_aft_mean_s": 1.66,
+   "median_and_ppml_mean_s": 1.462,
+   "effective_s_at_clock": {
+    "0.46": 1.549,
+    "1.00": 1.594,
+    "1.45": 1.604,
+    "2.00": 1.605
+   }
+  },
+  {
+   "year": 2019,
+   "quantile_fit_s": 1.509,
+   "median_months": 0.756,
+   "median_and_aft_mean_s": 1.716,
+   "median_and_ppml_mean_s": 1.461,
+   "effective_s_at_clock": {
+    "0.46": 1.609,
+    "1.00": 1.651,
+    "1.45": 1.671,
+    "2.00": 1.689
+   }
+  },
+  {
+   "year": 2023,
+   "quantile_fit_s": 1.381,
+   "median_months": 1.252,
+   "median_and_aft_mean_s": 1.652,
+   "median_and_ppml_mean_s": 1.159,
+   "effective_s_at_clock": {
+    "0.46": 1.575,
+    "1.00": 1.571,
+    "1.45": 1.578,
+    "2.00": 1.6
+   }
+  }
+ ],
+ "summary": {
+  "quantile_fit_s_range": [
+   1.326,
+   1.613
+  ],
+  "median_and_aft_mean_s_range": [
+   1.652,
+   1.773
+  ],
+  "effective_s_at_clock_range": [
+   1.539,
+   1.851
+  ],
+  "effective_s_at_clock_median": 1.616,
+  "effective_s_reading_error_range": [
+   1.485,
+   1.968
+  ],
+  "text_pair_2000_mean_1.6_share_0.88_roots": [
+   0.208,
+   2.142
+  ],
+  "text_pair_2023_mean_4.9_2025_share_0.70_roots": [
+   1.962
+  ]
+ }
+}
