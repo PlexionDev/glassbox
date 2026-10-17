@@ -112,8 +112,9 @@
    "external_timestamp": {
     "route": "D-083 amendment (2026-10-16): (a) an annotated tag prereg/<case> on the pre-registration commit, signed when a signing key is configured (otherwise unsigned, recorded as such), pushed to the private remote; (b) an OpenTimestamps proof prereg.json.ots of prereg.json's SHA-256 (only the digest goes to the public calendar servers). No Zenodo or OSF deposit before release.",
     "tag": "prereg/raleigh_missing_middle_2021",
-    "ots_proof": "validation/retrocasts/raleigh_missing_middle_2021/prereg.json.ots",
-    "status": "not yet created: made by `uv run python -m pipeline.retrocast timestamp <case>` after the pre-registration is committed and pushed; the prereg's external_timestamp field names the tag and the proof"
+    "ots_proof": "prereg.json.ots",
+    "status": "not yet created: made by `uv run python -m pipeline.retrocast timestamp <case>` after the pre-registration is committed and pushed; the prereg's external_timestamp field names the tag and the proof",
+    "folder": "validation/retrocasts/raleigh_missing_middle_2021/"
    }
   },
   {
@@ -243,8 +244,9 @@
    "external_timestamp": {
     "route": "D-083 amendment (2026-10-16): (a) an annotated tag prereg/<case> on the pre-registration commit, signed when a signing key is configured (otherwise unsigned, recorded as such), pushed to the private remote; (b) an OpenTimestamps proof prereg.json.ots of prereg.json's SHA-256 (only the digest goes to the public calendar servers). No Zenodo or OSF deposit before release.",
     "tag": "prereg/grand_rapids_housing_now_2018",
-    "ots_proof": "validation/retrocasts/grand_rapids_housing_now_2018/prereg.json.ots",
-    "status": "not yet created: made by `uv run python -m pipeline.retrocast timestamp <case>` after the pre-registration is committed and pushed; the prereg's external_timestamp field names the tag and the proof"
+    "ots_proof": "prereg.json.ots",
+    "status": "not yet created: made by `uv run python -m pipeline.retrocast timestamp <case>` after the pre-registration is committed and pushed; the prereg's external_timestamp field names the tag and the proof",
+    "folder": "validation/retrocasts/grand_rapids_housing_now_2018/"
    },
    "deviation_note": {
     "commit": "53313aba0d6cfd0f313d60d218898da3c3437eac",

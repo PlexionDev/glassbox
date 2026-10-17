@@ -682,17 +682,22 @@ def prereg(case_id: str) -> None:
 
 
 # --- External timestamp of a pre-registration (D-083 amendment, 2026-10-16) ------------------------------------
-def _run(cmd: list[str], cwd: Path) -> subprocess.CompletedProcess:
-    return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+OTS_TIMEOUT = 180  # seconds per client call (uvx may fetch the client; upgrade asks the calendars)
+
+
+def _run(cmd: list[str], cwd: Path, timeout: float | None = None) -> subprocess.CompletedProcess:
+    return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout)
 
 
 def _ots(*args: str, cwd: Path) -> subprocess.CompletedProcess:
     """The only call to the OpenTimestamps client (tests replace it: no network in tests, R17). `stamp` and `upgrade`
     send the file's SHA-256 digest (never the file) to the public calendar servers."""
     try:
-        return _run([*OTS_CMD, *args], cwd)
+        return _run([*OTS_CMD, *args], cwd, timeout=OTS_TIMEOUT)
     except FileNotFoundError as e:
         return subprocess.CompletedProcess([*OTS_CMD, *args], 127, "", f"OpenTimestamps client not runnable: {e}")
+    except subprocess.TimeoutExpired:
+        return subprocess.CompletedProcess([*OTS_CMD, *args], 124, "", f"OpenTimestamps client timed out after {OTS_TIMEOUT} s")
 
 
 def ots_digest(ots_path: Path) -> str | None:
@@ -722,6 +727,10 @@ def tag_state(tag: str, root: Path | None = None) -> dict:
     commit = _run(["git", "rev-parse", "--verify", "--quiet", f"refs/tags/{tag}^{{commit}}"], root).stdout.strip()
     body = _run(["git", "cat-file", "tag", f"refs/tags/{tag}"], root).stdout if kind == "tag" else ""
     signed = any(m in body for m in ("-----BEGIN PGP SIGNATURE-----", "-----BEGIN SSH SIGNATURE-----", "-----BEGIN SIGNED MESSAGE-----"))
+    if kind == "tag":  # the signature block git appends after the message, not text inside the message
+        sig = _run(["git", "for-each-ref", f"refs/tags/{tag}", "--format=%(contents:signature)"], root)
+        if sig.returncode == 0:
+            signed = bool(sig.stdout.strip())
     out = {"tag": tag, "exists": True, "annotated": kind == "tag", "commit": commit, "signature": "signed" if signed else "unsigned"}
     if signed:
         v = _run(["git", "verify-tag", f"refs/tags/{tag}"], root)
@@ -758,7 +767,8 @@ def ots_state(target: Path, upgrade: bool = False) -> dict:
         info = _ots("info", proof.name, cwd=t)
     text = v.stderr + v.stdout
     out["verify_output"] = text.strip()[-600:]
-    if v.returncode == 127 or info.returncode == 127:
+    if info.returncode != 0 or v.returncode in (124, 127):  # nothing was checked: never reported as pending
+        out["info_output"] = (info.stderr + info.stdout).strip()[-400:]
         return {**out, "proof_digest": digest, "status": "client_unavailable"}
     if v.returncode == 0 and "Success! Bitcoin block" in text:
         status = "verified"
@@ -801,7 +811,7 @@ def timestamp(case_id: str, remote: str = "origin") -> None:
     if not st["exists"]:
         signed = signing_key_configured()
         msg = f"Pre-registration {case_id}\n\nprereg.json sha256 {sha}\nprereg commit {commit}\nD-083 (external timestamp)\n"
-        r = _run(["git", "tag", "-s" if signed else "-a", "-m", msg, tag, commit], ROOT)
+        r = _run(["git", "tag", *(["-s"] if signed else ["-a", "--no-sign"]), "-m", msg, tag, commit], ROOT)
         if r.returncode != 0:
             raise SystemExit(f"git tag failed: {r.stderr.strip()}")
         if not signed:
@@ -820,6 +830,13 @@ def timestamp(case_id: str, remote: str = "origin") -> None:
         if s.returncode != 0 or ots_digest(proof) != sha:
             raise SystemExit(f"ots stamp failed (the tag {tag} is in place; re-run this command):\n{(s.stderr or s.stdout).strip()}")
     rel_proof = str(proof.relative_to(ROOT))
+    rec_path = p.parent / TIMESTAMP_RECORD
+    if rec_path.exists():
+        old = json.loads(rec_path.read_text())
+        if old.get("prereg_sha256") == sha and old.get("prereg_commit") == commit and old.get("tag", {}).get("name") == tag:
+            print(f"{rec_path.relative_to(ROOT)} already records this tag and proof; left unchanged")
+            return
+        raise SystemExit(f"{rec_path.relative_to(ROOT)} exists for another tag, commit or digest; resolve by hand")
     record = {
         "case_id": case_id, "decision": "D-083 amendment (2026-10-16)", "prereg_file": str(p.relative_to(ROOT)), "prereg_sha256": sha,
         "prereg_commit": commit,
@@ -831,7 +848,7 @@ def timestamp(case_id: str, remote: str = "origin") -> None:
         "next": f"commit and push {rel_proof} and this record; after a few hours run `uv run python -m pipeline.retrocast timestamp-verify {case_id}` "
                 "and commit the upgraded proof",
     }
-    (p.parent / TIMESTAMP_RECORD).write_text(json.dumps(record, indent=1) + "\n")
+    rec_path.write_text(json.dumps(record, indent=1) + "\n")
     print(json.dumps(record, indent=1))
 
 
@@ -842,7 +859,11 @@ def timestamp_verify(case_id: str) -> None:
     proof = p.with_name(p.name + OTS_SUFFIX)
     if ots_digest(proof) != hashlib.sha256(p.read_bytes()).hexdigest():
         raise SystemExit(f"{case_id}: {proof.name} is missing or does not commit to prereg.json's SHA-256")
+    bak = proof.with_name(proof.name + ".bak")
+    had_bak = bak.exists()
     u = _ots("upgrade", proof.name, cwd=p.parent)
+    if bak.exists() and not had_bak and ots_digest(proof) == ots_digest(bak):
+        bak.unlink()  # the client's backup of the pre-upgrade proof; the old version stays in git history
     print((u.stderr + u.stdout).strip())
     print(json.dumps({"tag": tag_state(PREREG_TAG_PREFIX + case_id), "ots": ots_state(p)}, indent=1))
 
@@ -862,6 +883,14 @@ def timestamp_check(case_id: str, prereg_commit: str, required: bool) -> dict | 
                              f"(run `uv run python -m pipeline.retrocast timestamp {case_id}`)")
         if ots["status"] in ("missing", "mismatch"):
             raise SystemExit(f"{case_id}: fresh case needs {proof.name} committing to prereg.json's SHA-256 (status: {ots['status']})")
+        if not _committed_unchanged(proof):
+            raise SystemExit(f"{case_id}: commit {proof.relative_to(ROOT)} (unchanged since) before scoring")
+        pc = _git("log", "-1", "--format=%H", "--", str(proof.relative_to(ROOT)))
+        if not _git("branch", "-r", "--contains", pc):
+            raise SystemExit(f"{case_id}: push the commit {pc[:8]} holding {proof.name} before scoring")
+        ots["committed_in"] = pc
+    if st.get("signature") == "signed" and st.get("signature_verifies") is False:
+        print(f"WARNING: {tag} is signed but its signature does not verify with this machine's keys (recorded)", file=sys.stderr)
     return {"tag": st, "ots": ots}
 
 

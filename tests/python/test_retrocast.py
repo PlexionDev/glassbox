@@ -402,6 +402,15 @@ def test_minneapolis_would_fail_the_fourth_condition_illustration_only():
 
 
 # --- External timestamp (D-083 amendment): temporary repos, the ots client mocked (no network, R17) -----------------
+@pytest.fixture(autouse=True)
+def _no_real_ots_client(monkeypatch):
+    """Safety net: no test may run the real OpenTimestamps client (it contacts public servers); tests that need it
+    replace R._ots with _fake_ots."""
+    def refuse(*a, **k):
+        raise AssertionError("the real ots client must not run in tests")
+    monkeypatch.setattr(R, "_ots", refuse)
+
+
 def _fake_proof(target, pending=True):
     """A minimal detached .ots proof: header, SHA-256 op, the target's digest, then a stand-in body."""
     import hashlib
@@ -418,6 +427,8 @@ def _fake_ots(calls, verify="pending"):
             return subprocess.CompletedProcess(args, 0, "", "Submitting to remote calendar")
         if verify == "missing_client":
             return subprocess.CompletedProcess(args, 127, "", "not runnable")
+        if verify == "broken_client":  # uvx present but the client cannot be fetched or crashes
+            return subprocess.CompletedProcess(args, 1, "", "error: failed to fetch")
         if cmd == "verify":
             ok = verify == "verified"
             return subprocess.CompletedProcess(args, 0 if ok else 1, "", "Success! Bitcoin block 900000 attests existence as of 2026-10-17 UTC" if ok
@@ -533,7 +544,7 @@ def test_tag_state_reports_signature_and_verification(monkeypatch):
 
 
 @pytest.mark.parametrize("mode,status", [("pending", "pending"), ("attested", "bitcoin_attested_unchecked"), ("verified", "verified"),
-                                         ("missing_client", "client_unavailable")])
+                                         ("missing_client", "client_unavailable"), ("broken_client", "client_unavailable")])
 def test_ots_state_statuses_and_the_committed_proof_is_untouched(tmp_path, monkeypatch, mode, status):
     t = tmp_path / "prereg.json"
     t.write_text("{}")
@@ -560,9 +571,36 @@ def test_score_timestamp_check_for_fresh_cases(tmp_path, monkeypatch):
     with pytest.raises(SystemExit, match="prereg.json.ots"):
         R.timestamp_check("c", commit, required=True)  # tag, but no proof
     _fake_proof(p)
+    with pytest.raises(SystemExit, match="commit"):
+        R.timestamp_check("c", commit, required=True)  # proof on disk only
+    git("add", ".")
+    git("commit", "-qm", "proof")
+    with pytest.raises(SystemExit, match="push"):
+        R.timestamp_check("c", commit, required=True)  # committed, not pushed
+    git("push", "-q", "origin", "HEAD:refs/heads/main")
+    git("fetch", "-q", "origin")
     ext = R.timestamp_check("c", commit, required=True)
     assert ext["ots"]["status"] == "pending" and ext["tag"]["signature"] == "unsigned"  # pending and unsigned: allowed, recorded
     git("tag", "-d", "prereg/c")
     git("tag", "-a", "-m", "x", "prereg/c", git("commit", "--allow-empty", "-qm", "later") or git("rev-parse", "HEAD"))
     with pytest.raises(SystemExit, match="prereg/c"):
         R.timestamp_check("c", commit, required=True)  # a tag on another commit does not count
+
+
+def test_score_refuses_a_fresh_case_without_its_timestamp_before_loading_outcomes(tmp_path, monkeypatch):
+    repo, remote, git, p = _pushed_prereg(tmp_path, monkeypatch, case_id="f")
+    cases = tmp_path / "cases"
+    cases.mkdir()
+    (cases / "f.json").write_text(json.dumps({"id": "f", "label": "fresh", "outcome": {"loader": "nowhere:never"}}))
+    monkeypatch.setattr(R, "CASES", cases)
+    monkeypatch.setattr(R, "load_case", lambda c: json.loads((cases / "f.json").read_text()))
+    p.write_text(json.dumps({"case_id": "f", "label": "fresh", "case_file_sha256": R._case_sha("f"), "code_commit": "HEAD", "forecast_80pct": {"p10": 1, "p50": 2, "p90": 3}}))
+    git("commit", "-qam", "prereg")
+    git("push", "-q", "origin", "HEAD:refs/heads/main")
+    git("fetch", "-q", "origin")
+    monkeypatch.setattr(R, "may_load_outcomes", lambda c: True)
+    monkeypatch.setattr(R, "require_freeze", lambda c, root=None: "model-freeze-x")
+    monkeypatch.setattr(R, "_ots", _fake_ots([]))
+    monkeypatch.setattr(R.importlib, "import_module", lambda m: (_ for _ in ()).throw(AssertionError("outcome loader reached")))
+    with pytest.raises(SystemExit, match="prereg/f"):
+        R.score("f")
