@@ -1,0 +1,71 @@
+# Lever library entry (levers/README.md, D-103). Disclosed only (priority D): listed in the limits register (D-104); no model run reads this file.
+schema_version: 1
+id: rent_stabilization
+name: Rent stabilization
+catalog: {section: "3. Value and subsidy: making projects pencil (M3)", row: "Rent stabilization"}
+priority: D
+status: disclosed_only
+summary: >-
+  Caps on annual rent increases for existing rental homes, with new construction exempt for a period (12-15
+  years in the laws the catalog names). Changes M3 for older stock and, through conversions, M6; new homes are
+  exempt within the five-year horizon. Disclosed, with a stress-scenario design not yet run.
+jurisdictions:
+  - place: California
+    measure: Statewide rent cap
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+  - place: Oregon
+    measure: Rent cap of 7% plus CPI; new buildings exempt for 15 years
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+  - place: Washington
+    measure: HB 1217 (2025); new construction exempt for 12 years
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+mechanisms:
+  - mechanism: M3
+    change: Expected rent growth on covered older homes falls; new homes are exempt for 12-15 years.
+    direction: lowers
+    inputs:
+      - {kind: needs_capability, capability: "rent path by building age (all rental prototypes are new construction, so exempt in the horizon)"}
+    range: {basis: not_quantified, note: "Within the five-year horizon new homes are exempt; no magnitude is used."}
+  - mechanism: M6
+    change: Owners of covered buildings may convert or redevelop rentals, reducing rental supply in existing stock.
+    direction: lowers
+    inputs:
+      - {kind: needs_capability, capability: "conversions out of the rental stock"}
+    range:
+      basis: not_quantified
+      note: >-
+        One quasi-experimental study (San Francisco, buildings covered by a 1994 expansion) found treated
+        landlords reduced rental housing supply by about 15%: Diamond, McQuade and Qian (2019), American Economic
+        Review 109(9): 3365-3394. One city, not transferred to other places.
+stress_scenario:
+  design: >-
+    Lower value growth for rental prototypes only after their exemption ends, and none for owner prototypes, to
+    show the lever acts on older stock and leaves new homes exempt within the horizon. Needs prototype-specific
+    value drift; the existing cost_to_value_drift_pct moves every prototype at once.
+  inputs:
+    - {kind: parameter, id: cost_to_value_drift_pct, file: assumptions/baseline.yaml}
+    - {kind: needs_capability, capability: "value drift by prototype and building age"}
+  run: false
+evidence:
+  grade: moderate
+  reason: Strong quasi-experimental evidence on covered existing stock; little evidence on new construction under multi-year exemptions.
+  provisional: false
+limits:
+  - Cannot say how investors price coverage after the exemption ends.
+  - Rents, displacement and who lives in the homes are not estimated (What this tool does not estimate).
+bias:
+  direction: unknown
+  case: where stabilization covers older stock and exempts new homes
+  reason: Expected coverage after the exemption pushes over; a shift of investment from covered to exempt new buildings pushes under. New homes are exempt within the horizon, so the direct effect on permits is small.
+not_modeled_reason: >-
+  New homes are exempt within the five-year horizon, so the direct effect on permits is small; the effects on
+  older stock (rents, conversions) are outside the permit outcome; prototype-specific value drift does not exist.
+register:
+  change: rent growth on older covered stock and conversions out of rental use; new homes exempt for 12-15 years
+  why_not_modeled: new homes exempt within the horizon; effects on older stock are outside the permit outcome; stress design needs prototype-specific value drift
+cross_check:
+  implementation: San Francisco 1994 expansion (study above); Oregon and Washington statewide caps
+  data: null
+  retrocast: null
+records: [D-104]
+last_reviewed: "2026-10-17"

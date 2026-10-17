@@ -1,0 +1,45 @@
+# Lever library entry (levers/README.md, D-103). Disclosed only (priority D): listed in the limits register (D-104); no model run reads this file.
+schema_version: 1
+id: energy_code_costs
+name: Energy and building code cost changes
+catalog: {section: "2. Cost: what it takes to build (M2)", row: "Energy/building code cost changes"}
+priority: D
+status: disclosed_only
+summary: >-
+  Adoption of a new energy or building code cycle, which can add or remove construction cost. The model
+  already adds climate-zone cost for cold zones (hazards), at today's codes.
+jurisdictions:
+  - place: Various states
+    measure: State adoption of IECC and IRC/IBC cycles
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+mechanisms:
+  - mechanism: M2
+    change: Cost per home changes with the code cycle, usually upward for stricter cycles.
+    direction: mixed
+    inputs:
+      - {kind: parameter, id: hz_cold_cz5_middle, file: assumptions/hazards.yaml, note: "climate-zone cost add-ons at today's codes"}
+      - {kind: parameter, id: hz_cold_cz6_middle, file: assumptions/hazards.yaml}
+      - {kind: needs_capability, capability: "cost per home by code cycle, state and prototype"}
+    range: {basis: not_quantified, note: "Cost differs by cycle, state and building type; no magnitude is used."}
+evidence:
+  grade: limited
+  reason: Cost estimates for code cycles come from technical cost analyses with wide spreads; adoption varies by state and year.
+  provisional: false
+limits:
+  - Cannot say which code cycle each state will adopt in the next five years.
+bias:
+  direction: over
+  case: for stricter code cycles adopted after the cost data's last year
+  reason: Costs in the data reflect codes in force then; a code that lowers cost would push the other way (under).
+not_modeled_reason: >-
+  Code adoption varies by state and year, and cost per home differs by cycle and building type; no permissively
+  licensed per-cycle cost table is in the repo.
+register:
+  change: cost per home, usually up for stricter cycles
+  why_not_modeled: adoption varies by state and year; no permissive per-cycle cost table; climate-zone add-ons held at today's codes
+cross_check:
+  implementation: null
+  data: null
+  retrocast: null
+records: [D-104]
+last_reviewed: "2026-10-17"

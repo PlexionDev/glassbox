@@ -1,0 +1,36 @@
+# Lever library entry (levers/README.md, D-103). Skeleton: mechanism map and status only; ranges are left to the helper who implements it.
+schema_version: 1
+id: lot_splits
+name: Lot splits
+catalog: {section: "1. Land: where homes are allowed (M1)", row: "Lot splits"}
+priority: P2
+status: not_modeled
+summary: >-
+  A single-family lot split into two, each allowed a home. The lot-split prototype is on the deferred list.
+jurisdictions:
+  - place: California, Rhode Island
+    measure: CA SB 9; RI attached single-family homes on their own parcel
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+mechanisms:
+  - mechanism: M1
+    change: A single-family lot may be split into two lots, each with a home.
+    direction: raises
+    inputs:
+      - {kind: needs_capability, capability: "lot-split prototype (on the deferred list; the case-only lot-size scenario overlaps it, D-098)"}
+    range: {basis: pending, note: "Split rate per eligible lot; source to be found (California SB 9 permit records)."}
+evidence:
+  grade: limited
+  reason: Early California SB 9 uptake reports are small and local.
+  provisional: true
+limits:
+  - Cannot say how many owners split, or whether splits replace ADUs.
+bias:
+  direction: under
+  case: where lot splits are enacted
+  reason: Homes on split lots are not counted, except through the case-only lot-size scenario.
+not_modeled_reason: The lot-split prototype is on the deferred list.
+cross_check:
+  implementation: null
+  data: null
+  retrocast: null
+last_reviewed: "2026-10-17"

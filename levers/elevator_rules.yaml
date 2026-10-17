@@ -1,0 +1,43 @@
+# Lever library entry (levers/README.md, D-103). Disclosed only (priority D): listed in the limits register (D-104); no model run reads this file.
+schema_version: 1
+id: elevator_rules
+name: Elevator rules for small buildings
+catalog: {section: "2. Cost: what it takes to build (M2)", row: "Elevator rules for small buildings"}
+priority: D
+status: disclosed_only
+summary: >-
+  Proposals to allow smaller or lower-cost elevators in small apartment buildings. Lowers cost for 4-6 story
+  buildings; mostly at the proposal stage.
+jurisdictions:
+  - place: Various
+    measure: Proposals named in the catalog
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+mechanisms:
+  - mechanism: M2
+    change: Lower elevator cost per home in small mid-rise buildings.
+    direction: lowers
+    inputs:
+      - {kind: needs_capability, capability: "4-6 story small-building prototype (shared with single_stair)"}
+    range: {basis: not_quantified, note: "Proposals only; no magnitude is used."}
+evidence:
+  grade: limited
+  reason: Mostly proposals; cost comparisons come from other countries' rules.
+  provisional: false
+limits:
+  - Missing middle is capped at three stories, where elevators are rarely required.
+bias:
+  direction: under
+  case: where elevator rules are eased
+  reason: The cost saving for small 4-6 story buildings is left out.
+not_modeled_reason: >-
+  Proposals only, and the model has no 4-6 story small-building prototype; missing middle stops at three
+  stories.
+register:
+  change: elevator cost per home in small 4-6 story buildings
+  why_not_modeled: proposals only; no 4-6 story small-building prototype
+cross_check:
+  implementation: null
+  data: null
+  retrocast: null
+records: [D-104]
+last_reviewed: "2026-10-17"

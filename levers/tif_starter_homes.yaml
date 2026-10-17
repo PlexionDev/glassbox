@@ -1,0 +1,36 @@
+# Lever library entry (levers/README.md, D-103). Skeleton: mechanism map and status only; ranges are left to the helper who implements it.
+schema_version: 1
+id: tif_starter_homes
+name: Tax increment for starter homes
+catalog: {section: "3. Value and subsidy: making projects pencil (M3)", row: "Tax increment for starter homes"}
+priority: P2
+status: not_modeled
+summary: >-
+  Tax-increment financing tied to starter homes.
+jurisdictions:
+  - place: Utah
+    measure: UT First Home Investment Zones (SB 268)
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+mechanisms:
+  - mechanism: M3
+    change: Tax increment pays for infrastructure or subsidy in starter-home zones.
+    direction: raises
+    inputs:
+      - {kind: needs_capability, capability: "tax-increment subsidy per home in designated zones"}
+    range: {basis: pending, note: "Increment per home; program records."}
+evidence:
+  grade: limited
+  reason: Programs are new.
+  provisional: true
+limits:
+  - Cannot say which zones are designated.
+bias:
+  direction: under
+  case: where zones are designated
+  reason: The subsidy is left out.
+not_modeled_reason: No designated-zone input.
+cross_check:
+  implementation: null
+  data: null
+  retrocast: null
+last_reviewed: "2026-10-17"

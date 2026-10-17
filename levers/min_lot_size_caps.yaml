@@ -1,0 +1,73 @@
+# Lever library entry (levers/README.md, D-103). Documentation and a validated mapping: no model run reads this file.
+schema_version: 1
+id: min_lot_size_caps
+name: Statewide minimum-lot-size caps and starter homes
+catalog: {section: "1. Land: where homes are allowed (M1)", row: "Statewide minimum-lot-size caps / starter homes"}
+priority: P1
+status: partial
+summary: >-
+  Smaller single-family lots allowed. A minimum-lot-size scenario exists off by default and case-only (E-071,
+  D-098): buy a house, split the lot, build 2-3 small-lot homes, reusing the missing-middle mechanics with ls_*
+  parameters that live only in the Houston retrocast overlay.
+jurisdictions:
+  - place: Houston, TX
+    measure: Ordinance No. 2013-343 (city-wide small-lot rules)
+    note: D-098 records the number and date from the Code's history notes and the text from a redline draft, not the final text.
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+  - place: Texas
+    measure: SB 15 (3,000 sq ft in large new subdivisions)
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+  - place: Maine
+    measure: LD 1829 (5,000 sq ft where sewered, 3 units per lot)
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+  - place: Kansas, Idaho, Utah
+    measure: KS SB 418 HOME Act (2026), ID SB 1352 (2026), UT HB 184
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+mechanisms:
+  - mechanism: M1
+    change: Single-family lots where smaller lots become newly allowed (an eligible share, not the zoning share).
+    direction: raises
+    inputs:
+      - {kind: flag, id: lot-size}
+      - {kind: scenario, id: min_lot_size}
+      - {kind: overlay_parameter, id: ls_eligible_share, file: validation/retrocasts/houston_lot_size_2013/overlay.yaml}
+      - {kind: overlay_parameter, id: ls_max_homes_per_split_lot, file: validation/retrocasts/houston_lot_size_2013/overlay.yaml}
+    range: {basis: parameter}
+  - mechanism: M2
+    change: Smaller lots lower land cost per home; cost and land factors relative to the reference county.
+    direction: lowers
+    inputs:
+      - {kind: overlay_parameter, id: ls_hard_cost_per_home_reference, file: validation/retrocasts/houston_lot_size_2013/overlay.yaml}
+      - {kind: overlay_parameter, id: ls_land_to_median_value, file: validation/retrocasts/houston_lot_size_2013/overlay.yaml}
+    range: {basis: parameter}
+  - mechanism: M5
+    change: Small-lot homes per 1,000 eligible lots a year, borrowed from a reference county, with a ramp and phase-in delay.
+    direction: raises
+    inputs:
+      - {kind: overlay_parameter, id: ls_reference_rate_per_1000, file: validation/retrocasts/houston_lot_size_2013/overlay.yaml}
+      - {kind: overlay_parameter, id: ls_ramp_years, file: validation/retrocasts/houston_lot_size_2013/overlay.yaml}
+      - {kind: overlay_parameter, id: ls_delay_years, file: validation/retrocasts/houston_lot_size_2013/overlay.yaml}
+    range:
+      basis: parameter
+      note: The Houston rate is a judgment, 3 (0.5-15) per 1,000 eligible lots a year (D-098); no production value exists.
+evidence:
+  grade: limited
+  reason: One tuning retrocast whose rate is a judgment value; effect estimation was inconclusive (D-098).
+  provisional: false
+limits:
+  - Case-only and off by default; no ls_* value in assumptions/*.yaml (D-098 amendment).
+  - Borrowing a rate outside Texas needs a 1-unit hazard prototype and an out-of-state reference county (deferred to after the freeze).
+  - Overlaps the deferred lot-split prototype; that item stays deferred.
+bias:
+  direction: unknown
+  case: for the lot-size increment
+  reason: The Houston miss sat mostly in the baseline start level, not demonstrably in the increment (D-098).
+not_modeled_reason: >-
+  Built for the Houston case only (E-071); a statewide production scenario needs production ls_* values and the
+  Pittsburgh prerequisites, deferred to after the freeze (D-098).
+cross_check:
+  implementation: Houston city-wide small-lot rules (2013)
+  data: City of Houston 1-unit permits (Census BPS place files)
+  retrocast: houston_lot_size_2013
+records: [D-098, E-071]
+last_reviewed: "2026-10-17"

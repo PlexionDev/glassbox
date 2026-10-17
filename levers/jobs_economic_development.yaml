@@ -1,0 +1,43 @@
+# Lever library entry (levers/README.md, D-103). Documentation and a validated mapping: no model run reads this file.
+schema_version: 1
+id: jobs_economic_development
+name: Jobs and economic development
+catalog: {section: "6. Demand and macro (M7)", row: "Jobs/economic development"}
+priority: none
+status: modeled
+summary: >-
+  Job growth or loss in a county. The demand layer cuts added homes in weak markets (absorption) and the
+  baseline responds to job growth; a demand shock can be applied to every county for stress tests and what-ifs.
+jurisdictions:
+  - place: Any state
+    measure: Economic development programs and announced plant openings or closures (optional shocks)
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+mechanisms:
+  - mechanism: M7
+    change: More jobs raise demand and absorption; job or labour-force decline lowers them.
+    direction: mixed
+    inputs:
+      - {kind: flag, id: demand-shock}
+      - {kind: stress_test, id: job_boom}
+      - {kind: parameter, id: baseline_job_growth_elasticity, file: assumptions/scenarios.yaml}
+      - {kind: parameter, id: demand_job_decline_response, file: assumptions/scenarios.yaml}
+      - {kind: parameter, id: demand_labour_force_decline_response, file: assumptions/scenarios.yaml}
+      - {kind: parameter, id: demand_absorption_floor, file: assumptions/scenarios.yaml}
+    range: {basis: parameter}
+evidence:
+  grade: moderate
+  reason: The demand terms were tested out of sample on the 2010 and 2020 censuses (E-033, E-038); the absorption floor is a judgment value (limit 8).
+  provisional: false
+limits:
+  - The demand floor is a judgment value (limit 8).
+  - The baseline's job channel is adopted for stress tests and what-ifs only (E-046).
+bias:
+  direction: over
+  case: in the weakest markets
+  reason: If real absorption is lower than the floor of about one half (limit 8).
+cross_check:
+  implementation: null
+  data: validation/demand_validation_decennial.json
+  retrocast: null
+records: [D-048, D-066, E-033, E-038, E-046]
+last_reviewed: "2026-10-17"

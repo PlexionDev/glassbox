@@ -1,0 +1,51 @@
+# Lever library entry (levers/README.md, D-103). Skeleton: mechanism map and status only; ranges are left to the helper who implements it.
+schema_version: 1
+id: permit_shot_clocks
+name: Permit shot clocks and deemed approval
+catalog: {section: "4. Time and risk: approvals (M4)", row: "Permit shot clocks / deemed approval"}
+priority: P1
+status: not_modeled
+summary: >-
+  A deadline for deciding a complete application, after which it is deemed approved. Shorter approval time
+  lowers carrying cost and risk. Approval months exist only in the value-gap lens (vg_approval_months_sf);
+  scenarios have no approval-time input, and SB 1346's 14-day clause is recorded as not modeled.
+jurisdictions:
+  - place: Pennsylvania
+    measure: SB 1346, PN 1747, clause approval_deadline (14 days, deemed approved)
+    primary_text: {status: verified, register_id: null, verified_by: bills/definitions/sb1346.json}
+  - place: Pennsylvania
+    measure: HB 2185, PN 2841, clause approval_deadline (60 days, deemed approved)
+    primary_text: {status: verified, register_id: null, verified_by: bills/definitions/hb2185.json}
+  - place: Wyoming
+    measure: Fast Track Permits Act (30 days)
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+  - place: Georgia
+    measure: SB 447 (60 days, 2026)
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+mechanisms:
+  - mechanism: M4
+    change: Months from application to approval fall; carrying cost and risk premium fall with them.
+    direction: lowers
+    inputs:
+      - {kind: parameter, id: vg_approval_months_sf, file: assumptions/value_gap.yaml, note: "value-gap lens only"}
+      - {kind: bill_definition, id: bills/definitions/sb1346.json}
+      - {kind: needs_capability, capability: "approval months and risk premium in scenario pro formas (deferred list: 'review regime')"}
+    range: {basis: pending, note: "Approval months before and after a shot clock; vg_approval_months_sf (2-12, central 5) is one national range (limit 20)."}
+evidence:
+  grade: limited
+  reason: Laws are recent; little measured evidence links deadlines to permits.
+  provisional: true
+limits:
+  - Cannot say whether municipalities meet deadlines or deny more applications to avoid deemed approval.
+bias:
+  direction: under
+  case: for bills with a deadline clause
+  reason: Shorter approval time is left out of every scenario run.
+not_modeled_reason: >-
+  Scenario pro formas have no approval-time input; the review-regime item is on the deferred list, so this
+  stays not modeled before the freeze.
+cross_check:
+  implementation: null
+  data: null
+  retrocast: null
+last_reviewed: "2026-10-17"

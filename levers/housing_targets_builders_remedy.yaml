@@ -1,0 +1,59 @@
+# Lever library entry (levers/README.md, D-103). Disclosed only (priority D): listed in the limits register (D-104); no model run reads this file.
+schema_version: 1
+id: housing_targets_builders_remedy
+name: Housing targets with enforcement and builder's remedy
+catalog:
+  section: "1. Land (M1) and 4. Time and risk (M4)"
+  row: "Housing targets with enforcement / builder's remedy"
+  note: Also covers the catalog row "Builder's remedy" in section 4 (D).
+priority: D
+status: disclosed_only
+summary: >-
+  State housing targets for each municipality, enforced by review of local plans and, in some states, a
+  builder's remedy that lets projects proceed where a municipality is out of compliance.
+jurisdictions:
+  - place: California
+    measure: Regional Housing Needs Allocation and builder's remedy
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+  - place: New Jersey
+    measure: Mount Laurel doctrine
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+  - place: Massachusetts
+    measure: MBTA Communities (compliance tied to state funding)
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+mechanisms:
+  - mechanism: M1
+    change: Projects can be allowed on land where local zoning would block them, in places out of compliance.
+    direction: raises
+    inputs:
+      - {kind: needs_capability, capability: "municipal compliance status and the land it opens"}
+    range: {basis: not_quantified, note: "Depends on which municipalities are out of compliance and on court outcomes; no magnitude is used."}
+  - mechanism: M4
+    change: Approval risk falls for qualifying projects where the remedy applies; litigation risk rises for others.
+    direction: mixed
+    inputs:
+      - {kind: needs_capability, capability: "review-procedure setting (deferred list: 'review regime')"}
+    range: {basis: not_quantified, note: "No approval-time or risk input exists in scenarios (limits 12, 20)."}
+evidence:
+  grade: limited
+  reason: Builder's-remedy use is episodic and litigated; outcomes of target enforcement are reported case by case.
+  provisional: false
+limits:
+  - Cannot say which municipalities will be out of compliance, or how courts rule.
+  - The reform scenarios carry their reference places' procedures inside observed rates (limit 12).
+bias:
+  direction: under
+  case: in states that enforce targets with a builder's remedy
+  reason: Homes approved through enforcement are absent from the scenarios; the baseline includes past enforcement only as it shows in the fitted years.
+not_modeled_reason: >-
+  The effect depends on each municipality's compliance status and on litigation. There is no compliance data
+  and no review-procedure setting; "review regime" is on the deferred list.
+register:
+  change: projects allowed where local zoning would block them, in places that miss their targets
+  why_not_modeled: needs municipal compliance status and a review-procedure setting (deferred); outcomes depend on litigation
+cross_check:
+  implementation: California builder's remedy; New Jersey Mount Laurel
+  data: null
+  retrocast: null
+records: [D-104]
+last_reviewed: "2026-10-17"

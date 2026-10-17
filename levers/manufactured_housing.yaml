@@ -1,0 +1,55 @@
+# Lever library entry (levers/README.md, D-103). Skeleton: mechanism map and status only; ranges are left to the helper who implements it.
+schema_version: 1
+id: manufactured_housing
+name: Manufactured and modular housing (zoning parity and the chassis rule)
+catalog:
+  section: "1. Land (M1) and 2. Cost (M2)"
+  row: "Manufactured housing allowed where single-family is"
+  note: >-
+    Also covers the catalog row "Manufactured/modular: chassis rule removed" (P1); the statewide modular code row is modular_building_code (P2).
+priority: P1
+status: not_modeled
+summary: >-
+  Manufactured homes allowed wherever single-family homes are, and the federal permanent-chassis requirement
+  removed. Acts on M1 (more lots for factory-built homes) and M2 (lower cost per home), most relevant where
+  nothing else pays off.
+jurisdictions:
+  - place: United States
+    measure: ROAD Act (catalog reports enactment July 11, 2026), chassis rule removal
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+  - place: Virginia
+    measure: Manufactured housing zoning parity (2026)
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+  - place: Idaho
+    measure: HB 800 (2026)
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+mechanisms:
+  - mechanism: M1
+    change: Lots that allow single-family homes also allow manufactured homes.
+    direction: raises
+    inputs:
+      - {kind: needs_capability, capability: "share of single-family lots that bar manufactured homes today (by county)"}
+    range: {basis: pending, note: "Share of lots barring manufactured homes; source to be found."}
+  - mechanism: M2
+    change: A manufactured or modular prototype at lower cost per home; removing the chassis requirement lowers it further.
+    direction: lowers
+    inputs:
+      - {kind: needs_capability, capability: "manufactured/modular cost prototype (Census Manufactured Housing Survey prices)"}
+      - {kind: parameter, id: hz_cost_in_valuation_share, file: assumptions/hazards.yaml, note: "hazard cost add-ons would need a manufactured-home row"}
+    range: {basis: pending, note: "Catalog lead (unverified, source not recorded): chassis adds 5,000-10,000 USD per home, up to about 9% of a single-section home."}
+evidence:
+  grade: limited
+  reason: Zoning-parity laws are recent; the chassis cost figure in the catalog has no recorded source yet.
+  provisional: true
+limits:
+  - Cannot say how many owners or lenders would choose manufactured homes, or how appraisals respond.
+bias:
+  direction: under
+  case: for low-value places where the law applies
+  reason: A cheaper home type is left out where site-built homes do not pay off.
+not_modeled_reason: No manufactured or modular prototype and no data on where manufactured homes are barred.
+cross_check:
+  implementation: null
+  data: null
+  retrocast: null
+last_reviewed: "2026-10-17"

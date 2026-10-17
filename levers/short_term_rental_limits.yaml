@@ -1,0 +1,56 @@
+# Lever library entry (levers/README.md, D-103). Disclosed only (priority D): listed in the limits register (D-104); no model run reads this file.
+schema_version: 1
+id: short_term_rental_limits
+name: Short-term rental limits and preemption
+catalog: {section: "5. Existing stock (M6)", row: "Short-term rental limits / preemption"}
+priority: D
+status: disclosed_only
+summary: >-
+  Local limits on short-term rentals, or state laws that limit what localities may regulate. Limits return
+  some homes to long-term use; preemption works the other way.
+jurisdictions:
+  - place: Idaho
+    measure: HB 583 (limits local short-term rental regulation, 2026)
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+  - place: New York City
+    measure: Short-term rental registration law
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+  - place: Pennsylvania
+    measure: HB 2186, PN 3373, clause short_term_rental (a municipality may bar ADU rentals under 30 days; not modeled)
+    primary_text: {status: verified, register_id: null, verified_by: bills/definitions/hb2186.json}
+mechanisms:
+  - mechanism: M6
+    change: Limits return some short-term rentals to long-term use; preemption keeps or adds them.
+    direction: mixed
+    inputs:
+      - {kind: needs_capability, capability: "short-term rental counts by county (no permissively licensed national source found)"}
+      - {kind: bill_definition, id: bills/definitions/hb2186.json}
+    range: {basis: not_quantified, note: "Sign depends on whether the law limits or preempts; no magnitude is used."}
+  - mechanism: M3
+    change: In visitor markets, limits lower the income a new home or ADU can earn; preemption raises it.
+    direction: mixed
+    inputs:
+      - {kind: parameter, id: adu_rent_to_median_ratio, file: assumptions/scenarios.yaml, note: "ADU income assumes long-term rent"}
+    range: {basis: not_quantified, note: "Direction only."}
+evidence:
+  grade: limited
+  reason: Studies are city-specific and rely on listing data that are not permissively licensed.
+  provisional: false
+limits:
+  - The outcome is permits; homes moving between short- and long-term use are not permits.
+bias:
+  direction: unknown
+  case: in places with short-term rental limits or preemption
+  reason: Limits and preemption push in opposite directions, and the effect on permits is indirect.
+not_modeled_reason: >-
+  No permissively licensed short-term rental counts; the permit outcome does not capture homes moving between
+  uses; the sign depends on whether a law limits or preempts.
+register:
+  change: homes moved between short-term and long-term use; ADU and new-home income in visitor markets
+  why_not_modeled: no permissively licensed rental counts; homes changing use are not permits; sign depends on the law
+cross_check:
+  implementation: null
+  data: null
+  retrocast: null
+records: [D-104]
+last_reviewed: "2026-10-17"

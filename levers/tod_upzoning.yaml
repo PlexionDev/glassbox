@@ -1,0 +1,55 @@
+# Lever library entry (levers/README.md, D-103). Documentation and a validated mapping: no model run reads this file.
+schema_version: 1
+id: tod_upzoning
+name: Transit-oriented upzoning
+catalog: {section: "1. Land: where homes are allowed (M1)", row: "Transit-oriented upzoning"}
+priority: none
+status: modeled
+summary: >-
+  More height and density within half a mile of a rail stop. Runs as the TOD benchmark: station areas from the
+  U.S. DOT National Transit Map, a five-year share of station-area homes added, and a market factor relative to
+  an anchor county.
+jurisdictions:
+  - place: California
+    measure: SB 79 (2025)
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+  - place: Massachusetts
+    measure: MBTA Communities law
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+  - place: Colorado
+    measure: HB24-1313
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+mechanisms:
+  - mechanism: M1
+    change: Land within the station radius gains height and density.
+    direction: raises
+    inputs:
+      - {kind: parameter, id: tod_radius_miles, file: assumptions/benchmarks.yaml}
+      - {kind: parameter, id: tod_exclude_tract_density_from, file: assumptions/scenarios.yaml}
+      - {kind: scenario, id: tod_benchmark}
+    range: {basis: parameter}
+  - mechanism: M5
+    change: A share of station-area homes is added over five years, scaled by a market factor against an anchor county.
+    direction: raises
+    inputs:
+      - {kind: parameter, id: tod_five_year_share_of_stock, file: assumptions/scenarios.yaml}
+      - {kind: parameter, id: tod_anchor_pencil_share, file: assumptions/scenarios.yaml}
+    range: {basis: parameter}
+evidence:
+  grade: limited
+  reason: The rate comes from one city's upzoning and a judgment market factor; no past reform has been run through the tool (limit 14).
+  provisional: false
+limits:
+  - No back-test; D-053 records the market factor as the decisive assumption (limit 14).
+  - Rail stops only; frequent bus waits on public-domain GTFS headways (D-050).
+bias:
+  direction: unknown
+  case: for station-area estimates
+  reason: No back-test exists to show the direction (limit 14).
+cross_check:
+  implementation: Massachusetts MBTA Communities (catalog reports gains as "real but modest")
+  data: null
+  retrocast: null
+  note: TOD back-test is on the deferred list.
+records: [D-050, D-053]
+last_reviewed: "2026-10-17"

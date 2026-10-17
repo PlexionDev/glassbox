@@ -1,0 +1,48 @@
+# Lever library entry (levers/README.md, D-103). Skeleton: mechanism map and status only; ranges are left to the helper who implements it.
+schema_version: 1
+id: infrastructure_funds
+name: Infrastructure-first funds (water, sewer, roads to lots)
+catalog: {section: "2. Cost: what it takes to build (M2)", row: "Infrastructure-first funds"}
+priority: P1
+status: not_modeled
+summary: >-
+  Public funds that extend water, sewer and roads to lots that cannot be built on today. The catalog marks an
+  infrastructure constraint label as partial; this branch has none (model/src/valueGap.ts: infrastructure is not
+  assessed, no national sewer or water capacity data). Tapping fees enter only inside sampled fees.
+jurisdictions:
+  - place: Utah
+    measure: State infrastructure bank / HB 68 (catalog cites about 200,000 "latent lots")
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+  - place: Pennsylvania
+    measure: Proposed 1 billion USD Critical Infrastructure Investment Fund
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+mechanisms:
+  - mechanism: M1
+    change: Lots without service become buildable.
+    direction: raises
+    inputs:
+      - {kind: needs_capability, capability: "infrastructure-limited lots by county (e.g. PA DEP Act 537 sewer limits)"}
+    range: {basis: pending, note: "Latent lots per county; source to be found."}
+  - mechanism: M2
+    change: Connection and extension costs paid publicly instead of per home.
+    direction: lowers
+    inputs:
+      - {kind: parameter, id: fees_now_pa_suburban, file: assumptions/scenarios.yaml, note: "includes sewer and water tapping fees"}
+      - {kind: needs_capability, capability: "line-extension cost per lot"}
+    range: {basis: pending, note: "Extension cost per lot; source to be found."}
+evidence:
+  grade: limited
+  reason: Program results are not yet published in a form the model can use.
+  provisional: true
+limits:
+  - Cannot say which lots lack service; undevelopable land is not removed either (limit 1).
+bias:
+  direction: under
+  case: where a fund extends service
+  reason: Newly served lots are not counted; elsewhere unserved lots counted as eligible push the other way (limit 1).
+not_modeled_reason: No infrastructure capacity data; the catalog's partial label is not present on this branch.
+cross_check:
+  implementation: null
+  data: null
+  retrocast: null
+last_reviewed: "2026-10-17"

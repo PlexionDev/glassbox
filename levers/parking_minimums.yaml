@@ -1,0 +1,48 @@
+# Lever library entry (levers/README.md, D-103). Documentation and a validated mapping: no model run reads this file.
+schema_version: 1
+id: parking_minimums
+name: Parking minimums removed
+catalog: {section: "2. Cost: what it takes to build (M2)", row: "Parking minimums"}
+priority: none
+status: modeled
+summary: >-
+  Municipal minimum parking requirements removed. Runs as the parking benchmark: the cost of required spaces
+  falls by the share builders stop providing; the spaces built anyway are reported with every run.
+jurisdictions:
+  - place: Pennsylvania
+    measure: HB 2155, PN 2789 (no municipal parking minimums)
+    primary_text: {status: verified, register_id: null, verified_by: bills/definitions/hb2155.json}
+  - place: Montana, Washington, Florida
+    measure: State parking laws named in the catalog (FL through the Live Local Act)
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+mechanisms:
+  - mechanism: M2
+    change: Required spaces per home fall to what builders provide anyway; the saving lowers cost per multi-home building.
+    direction: lowers
+    inputs:
+      - {kind: parameter, id: parking_spaces_required_per_unit, file: assumptions/scenarios.yaml}
+      - {kind: parameter, id: parking_cost_per_space, file: assumptions/scenarios.yaml}
+      - {kind: parameter, id: parking_share_dropped, file: assumptions/scenarios.yaml}
+      - {kind: parameter, id: parking_response_ramp_years, file: assumptions/scenarios.yaml}
+      - {kind: scenario, id: parking_benchmark}
+    range: {basis: parameter}
+evidence:
+  grade: moderate
+  reason: The share of spaces dropped comes from Buffalo and Seattle studies (sourced); today's required spaces are a judgment value.
+  provisional: false
+limits:
+  - The share dropped is flat; it does not vary with car ownership, transit or lender demands (limit 10).
+  - Required spaces per home are a judgment value (limit 11).
+  - Multi-home permits only; single-family and non-residential effects are not counted (HB 2155 clause scope_of_uses).
+  - The increment is applied to baseline homes and inherits the baseline's low bias (limit 23).
+bias:
+  direction: unknown
+  case: for state totals
+  reason: Over in car-dependent places and under where transit is strong (limit 10); the baseline gap pushes under (limit 23).
+cross_check:
+  implementation: Buffalo (2017) and Seattle parking reforms (studies behind parking_share_dropped); Minneapolis (2021)
+  data: Published studies of spaces built after reform
+  retrocast: mpls_2040_2019
+  note: Minneapolis is scored as a bundle with its three-home rule (tuning).
+records: [D-026, D-086]
+last_reviewed: "2026-10-17"

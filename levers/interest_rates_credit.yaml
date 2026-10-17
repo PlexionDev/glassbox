@@ -1,0 +1,46 @@
+# Lever library entry (levers/README.md, D-103). Documentation and a validated mapping: no model run reads this file.
+schema_version: 1
+id: interest_rates_credit
+name: Interest rates and credit
+catalog: {section: "6. Demand and macro (M7)", row: "Interest rates, credit"}
+priority: none
+status: modeled
+summary: >-
+  The 10-year Treasury path, builders' risk premium and bank lending standards. They set the required return
+  in every pro forma and, for stress tests and what-ifs, a lagged lending channel in the baseline.
+jurisdictions:
+  - place: United States
+    measure: Monetary and credit conditions (a setting, not a statute)
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+mechanisms:
+  - mechanism: M4
+    change: Higher rates or tighter credit raise the required return and financing cost; lower ones reduce them.
+    direction: mixed
+    inputs:
+      - {kind: parameter, id: treasury_10y_shift_pp, file: assumptions/baseline.yaml}
+      - {kind: parameter, id: risk_premium_small_builder, file: assumptions/scenarios.yaml}
+      - {kind: parameter, id: rate_passthrough, file: assumptions/scenarios.yaml}
+      - {kind: parameter, id: construction_rate_spread, file: assumptions/scenarios.yaml}
+      - {kind: parameter, id: baseline_lending_tightening_elasticity, file: assumptions/scenarios.yaml}
+      - {kind: flag, id: credit-shock}
+      - {kind: stress_test, id: rates_2pct}
+      - {kind: stress_test, id: rates_10pct}
+      - {kind: stress_test, id: recession}
+    range: {basis: parameter}
+evidence:
+  grade: moderate
+  reason: Stress tests pass their direction checks (D-071); the lending channel is adopted by Paul's override for stress tests only (E-046); rate sensitivity of missing middle is untested (limit 25).
+  provisional: false
+limits:
+  - Missing middle's rate sensitivity is about twice ADU's and has no published check (limit 25, D-095).
+  - The production baseline has no credit channel (D-071; E-046 applies to stress tests and what-ifs).
+bias:
+  direction: unknown
+  case: for rate what-ifs
+  reason: No published estimate of 2-4 unit or ADU rate response to check against (limit 25).
+cross_check:
+  implementation: null
+  data: validation/stress_tests.json
+  retrocast: null
+records: [D-071, D-095, E-044, E-046]
+last_reviewed: "2026-10-17"

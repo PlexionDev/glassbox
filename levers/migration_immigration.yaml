@@ -1,0 +1,51 @@
+# Lever library entry (levers/README.md, D-103). Disclosed only (priority D): listed in the limits register (D-104); no model run reads this file.
+schema_version: 1
+id: migration_immigration
+name: Migration and immigration
+catalog: {section: "6. Demand and macro (M7)", row: "Migration and immigration"}
+priority: D
+status: disclosed_only
+summary: >-
+  Changes in domestic migration or net international migration. Moves household growth (demand) and the
+  construction workforce (cost). The model carries migration as a demographic factor and a job-driven demand
+  layer, at rates from the fitted years.
+jurisdictions:
+  - place: United States
+    measure: Federal immigration policy and enforcement
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+mechanisms:
+  - mechanism: M7
+    change: Household growth rises or falls with net migration.
+    direction: mixed
+    inputs:
+      - {kind: parameter, id: dg_migration_factor, file: assumptions/demographics.yaml}
+      - {kind: flag, id: demand-shock, note: "job and labour-force shocks; migration is not a separate shock"}
+    range: {basis: not_quantified, note: "Future migration is a policy and macro path, not an estimate the tool makes."}
+  - mechanism: M2
+    change: Construction labour supply and cost move with migration (see construction_labor).
+    direction: mixed
+    inputs:
+      - {kind: parameter, id: cost_to_value_drift_pct, file: assumptions/baseline.yaml, note: "generic cost stress only"}
+    range: {basis: not_quantified, note: "Direction only."}
+evidence:
+  grade: limited
+  reason: Effects of migration on local housing demand are measured, but future migration paths depend on policy.
+  provisional: false
+limits:
+  - Cannot say what migration will be; household formation rates are held constant (limit 19).
+bias:
+  direction: unknown
+  case: "(lower net migration than in the fitted years: over; higher: under)"
+  reason: If net migration falls below the fitted years, demand and labour fall and estimates run high (over); if it rises, they run low (under).
+not_modeled_reason: >-
+  Future migration is a policy path, not something the tool estimates; migration enters only as a demographic
+  factor at fitted rates, with no separate shock.
+register:
+  change: household growth (demand) and construction labour (cost)
+  why_not_modeled: future migration is a policy path, not an estimate; enters only as a demographic factor at fitted rates
+cross_check:
+  implementation: null
+  data: null
+  retrocast: null
+records: [D-062, D-104]
+last_reviewed: "2026-10-17"

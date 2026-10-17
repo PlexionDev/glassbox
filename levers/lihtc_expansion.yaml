@@ -1,0 +1,43 @@
+# Lever library entry (levers/README.md, D-103). Skeleton: mechanism map and status only; ranges are left to the helper who implements it.
+schema_version: 1
+id: lihtc_expansion
+name: LIHTC expansion
+catalog: {section: "3. Value and subsidy: making projects pencil (M3)", row: "LIHTC expansion"}
+priority: P1
+status: not_modeled
+summary: >-
+  More Low-Income Housing Tax Credits: a larger 9% allocation and a lower bond-financing test for 4% credits.
+  Changes the national baseline of subsidized supply.
+jurisdictions:
+  - place: United States
+    measure: 2025 federal tax law (catalog reports permanent +12% 9% credits from 2026; 4% bond test 50% to 25%)
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+mechanisms:
+  - mechanism: M3
+    change: Subsidy per credit-financed home rises, and more projects can be financed.
+    direction: raises
+    inputs:
+      - {kind: needs_capability, capability: "subsidized-supply term (credit allocations to homes per state)"}
+    range: {basis: pending, note: "Catalog lead (unverified): a Novogradac estimate of about 1.14 million more homes 2026-2035; HUD LIHTC database for allocations."}
+  - mechanism: M5
+    change: Some credit-financed homes would have been built anyway (crowd-out).
+    direction: lowers
+    inputs:
+      - {kind: needs_capability, capability: "substitution share for subsidized homes"}
+    range: {basis: pending, note: "Crowd-out share; published estimates vary widely."}
+evidence:
+  grade: moderate
+  reason: Credit-financed homes are counted in HUD's database; how many are additional (crowd-out) is disputed.
+  provisional: true
+limits:
+  - Cannot say how many credit-financed homes are additional to market building.
+bias:
+  direction: under
+  case: for 2026 onward, if credit volume rises above the fitted years
+  reason: The baseline is fit on permits under earlier credit levels.
+not_modeled_reason: No subsidized-supply term in the baseline or scenarios.
+cross_check:
+  implementation: Federal LIHTC program
+  data: HUD LIHTC project database
+  retrocast: null
+last_reviewed: "2026-10-17"

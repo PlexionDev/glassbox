@@ -1,0 +1,36 @@
+# Lever library entry (levers/README.md, D-103). Skeleton: mechanism map and status only; ranges are left to the helper who implements it.
+schema_version: 1
+id: institutional_land
+name: "Institutional land (YIGBY): churches, colleges, school districts"
+catalog: {section: "1. Land: where homes are allowed (M1)", row: "Institutional land"}
+priority: P2
+status: not_modeled
+summary: >-
+  Homes allowed by right on land owned by religious institutions, colleges and school districts.
+jurisdictions:
+  - place: California, Colorado, Virginia, Florida, South Carolina
+    measure: CA SB 4 (2023), CO HB25-1169, VA (2026), FL (Live Local 4.0), SC school-district teacher housing bill
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+mechanisms:
+  - mechanism: M1
+    change: Land owned by religious institutions, colleges or school districts may hold homes by right.
+    direction: raises
+    inputs:
+      - {kind: needs_capability, capability: "institutional parcel counts by county (ownership class in parcel data)"}
+    range: {basis: pending, note: "Eligible institutional acreage; source to be found."}
+evidence:
+  grade: limited
+  reason: Laws are recent; few projects completed.
+  provisional: true
+limits:
+  - Cannot say which institutions would build or partner with builders.
+bias:
+  direction: under
+  case: where enacted
+  reason: Homes on institutional land are not counted.
+not_modeled_reason: No parcel-ownership class in the eligibility tiers.
+cross_check:
+  implementation: null
+  data: null
+  retrocast: null
+last_reviewed: "2026-10-17"

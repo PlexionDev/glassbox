@@ -1,0 +1,36 @@
+# Lever library entry (levers/README.md, D-103). Skeleton: mechanism map and status only; ranges are left to the helper who implements it.
+schema_version: 1
+id: split_rate_land_tax
+name: Split-rate or land value tax
+catalog: {section: "5. Existing stock (M6)", row: "Split-rate / land value tax"}
+priority: P2
+status: not_modeled
+summary: >-
+  Taxing land at a higher rate than buildings.
+jurisdictions:
+  - place: Pennsylvania cities
+    measure: Pittsburgh (1913-2000), Allentown, Scranton, Harrisburg; Detroit proposal
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+mechanisms:
+  - mechanism: M2
+    change: A higher tax on land than on buildings raises the cost of holding vacant or underused land.
+    direction: mixed
+    inputs:
+      - {kind: needs_capability, capability: "property tax on land and buildings in the pro forma and in holding costs"}
+    range: {basis: pending, note: "Tax rates on land and buildings; local tax records."}
+evidence:
+  grade: limited
+  reason: Pennsylvania studies exist but separating the tax from other local trends is hard.
+  provisional: true
+limits:
+  - Cannot say how land values or holding decisions respond.
+bias:
+  direction: unknown
+  case: where a split rate is adopted
+  reason: Building may rise on underused land while land values fall; the net direction for permits is not established.
+not_modeled_reason: No property-tax line in the pro formas; land is a fixed share (limit 2).
+cross_check:
+  implementation: null
+  data: null
+  retrocast: null
+last_reviewed: "2026-10-17"

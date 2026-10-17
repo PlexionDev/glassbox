@@ -1,0 +1,46 @@
+# Lever library entry (levers/README.md, D-103). Skeleton: mechanism map and status only; ranges are left to the helper who implements it.
+schema_version: 1
+id: single_stair
+name: Single-stair buildings
+catalog: {section: "2. Cost: what it takes to build (M2)", row: "Single-stair buildings"}
+priority: P1
+status: not_modeled
+summary: >-
+  Building codes allowing one stairway in small apartment buildings above three stories. Lowers cost and makes
+  4-6 story buildings feasible on small lots.
+jurisdictions:
+  - place: Tennessee, Colorado, Montana, New Hampshire, Texas, Idaho
+    measure: TN (2024), CO, MT, NH (to 4 stories), TX (2025), ID HB 706 (2026); catalog counts 19 states and DC with bills since 2022
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+  - place: United States
+    measure: ROAD Act directs HUD guidelines
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+mechanisms:
+  - mechanism: M2
+    change: Less stair and corridor area per home; more rentable area per building.
+    direction: lowers
+    inputs:
+      - {kind: needs_capability, capability: "4-6 story small-lot prototype with and without a second stair"}
+    range: {basis: pending, note: "Cost or area saving per home; source to be found (permissive study or code analysis)."}
+  - mechanism: M1
+    change: Small lots that could not fit a two-stair building become usable for 4-6 stories.
+    direction: raises
+    inputs:
+      - {kind: needs_capability, capability: "lot-size distribution for small multifamily lots"}
+    range: {basis: pending, note: "Share of lots newly usable; source to be found."}
+evidence:
+  grade: limited
+  reason: Few U.S. single-stair buildings above three stories exist to measure; evidence is mostly design and code analysis.
+  provisional: true
+limits:
+  - Cannot say how many builders adopt the design or how fire officials apply the rules locally.
+bias:
+  direction: under
+  case: for states that adopt it
+  reason: The cost saving and newly usable lots are left out.
+not_modeled_reason: No 4-6 story small-lot prototype exists in the model.
+cross_check:
+  implementation: null
+  data: null
+  retrocast: null
+last_reviewed: "2026-10-17"

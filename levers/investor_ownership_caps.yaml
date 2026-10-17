@@ -1,0 +1,50 @@
+# Lever library entry (levers/README.md, D-103). Disclosed only (priority D): listed in the limits register (D-104); no model run reads this file.
+schema_version: 1
+id: investor_ownership_caps
+name: Investor ownership caps
+catalog: {section: "5. Existing stock (M6)", row: "Investor ownership caps"}
+priority: D
+status: disclosed_only
+summary: >-
+  Limits on large investors buying existing single-family homes. Shifts who buys existing homes; any effect on
+  building runs through prices and build-to-rent demand.
+jurisdictions:
+  - place: United States
+    measure: ROAD Act (catalog reports no buying of existing homes above 350 properties)
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+mechanisms:
+  - mechanism: M7
+    change: Investor demand for existing homes falls; owner-occupant demand faces less competition.
+    direction: lowers
+    inputs:
+      - {kind: needs_capability, capability: "demand by buyer type and tenure (no tenure split, limit 18)"}
+    range: {basis: not_quantified, note: "Direction only; investor share of purchases by county is not an input."}
+  - mechanism: M3
+    change: Prices of existing homes may ease where investors were a large share of buyers, lowering values new homes compete with.
+    direction: lowers
+    inputs:
+      - {kind: needs_capability, capability: "price response to buyer mix"}
+    range: {basis: not_quantified, note: "Direction only."}
+evidence:
+  grade: limited
+  reason: Caps are new; evidence on investor purchases and prices is mixed and local.
+  provisional: false
+limits:
+  - No owner/renter split and no buyer types (limit 18).
+  - Whether build-to-rent is covered depends on statute text not yet verified.
+bias:
+  direction: unknown
+  case: where a cap applies
+  reason: Lower investor demand could lower values and permits, while owner-occupant demand could rise; the net is not established.
+not_modeled_reason: >-
+  The model has no buyer types or tenure split, and the outcome is permits, while the cap acts on purchases of
+  existing homes; statute details are unverified.
+register:
+  change: investor demand for existing homes, and through it home values
+  why_not_modeled: no buyer types or tenure split (limit 18); acts on purchases of existing homes, not permits
+cross_check:
+  implementation: null
+  data: null
+  retrocast: null
+records: [D-104]
+last_reviewed: "2026-10-17"

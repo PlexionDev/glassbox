@@ -1,0 +1,36 @@
+# Lever library entry (levers/README.md, D-103). Skeleton: mechanism map and status only; ranges are left to the helper who implements it.
+schema_version: 1
+id: public_land
+name: Public and state-owned land
+catalog: {section: "1. Land: where homes are allowed (M1)", row: "Public / state-owned land"}
+priority: P2
+status: not_modeled
+summary: >-
+  Surplus state or local land released for homes.
+jurisdictions:
+  - place: Utah
+    measure: UT State Land program
+    primary_text: {status: unverified, register_id: null, verified_by: null}
+mechanisms:
+  - mechanism: M1
+    change: Surplus public land is offered for homes.
+    direction: raises
+    inputs:
+      - {kind: needs_capability, capability: "public parcel inventory by county"}
+    range: {basis: pending, note: "Acres offered and homes per acre; program records."}
+evidence:
+  grade: limited
+  reason: Program outputs are reported case by case.
+  provisional: true
+limits:
+  - Cannot say how much public land is suitable or released.
+bias:
+  direction: under
+  case: where a program releases land
+  reason: Homes on released public land are not counted.
+not_modeled_reason: No public-land inventory input.
+cross_check:
+  implementation: null
+  data: null
+  retrocast: null
+last_reviewed: "2026-10-17"
