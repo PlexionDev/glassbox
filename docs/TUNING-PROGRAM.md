@@ -164,3 +164,21 @@ Hard stop: Model Freeze must leave enough time for documents, deck, video and th
 - **2026-10-16 — freeze criterion 1: county baseline bias disclosed, not fixed (Paul, D-090).** In criterion 1, "county baseline bias" now reads "bias disclosed". E-066 (household growth as a baseline driver) was not accepted: its as-of inputs are not in the repo for any back-test origin. Under Paul's instruction for a failure, the low bias found in E-058 is disclosed rather than fixed. It is pooled +0.23, rising from +0.06 in year 1 to +0.29 in year 5; rural +0.21, suburban +0.30, urban +0.38. It is disclosed in docs/MODEL_AND_ASSUMPTIONS.md (limit 23) and in D-085, D-087 and D-090. The criterion is met once that disclosure is in place. The criterion text above is kept as written. The amendment applies because the eligible version could not be run; its oracle (hindsight) version passed the rule, so Paul may revert this amendment if he chooses to fetch as-of population estimates and run the eligible version as a new experiment (D-090).
 - **2026-10-17 — Stage D open items closed (freeze criterion 1):** city-forecast skew diagnosed (E-055); missing middle's rate sensitivity closed as not testable (E-048, D-095; limit 25); urban redevelopment exposure consistent (E-069, D-096; limit 26); county baseline bias disclosed (E-058/E-062/E-066/E-067, D-085/D-087/D-090/D-091; limit 23); golden results re-checked after every adopted change since E-054.
 - **2026-10-17 — Stage F closed, no production change (freeze criterion 4; Paul):** the one County Business Patterns test (E-070, D-097) passed its one-SE rule narrowly but was held as a logged data-validity deviation (2006 NAICS reclassification artefact). **Post-freeze candidate:** rebuild the CBP builder signal with consistent industry definitions across the 2006 change, under a new pre-registration.
+- **2026-10-17 — Freeze criteria updated (Paul, approved).** Model Freeze happens as soon as all of these hold:
+  1. Stage D's open items are closed. *(done: E-055, E-048, E-069, bias disclosed)*
+  2. E-056 is decided. *(done)*
+  3. The tuning cases are scored: California, Minneapolis, New Hampshire, Houston, Portland, Austin. *(done)*
+  4. The County Business Patterns test is run. *(done: held, Stage F closed)*
+  5. The lever library is in place (D-103), and every D-priority lever is in the limits register with its bias direction (D-104). *(done)*
+  6. P1 levers 1–5 are implemented: commercial land, lot-size caps, shot clocks with third-party review, single-stair, manufactured/modular. Each is statute-verified (D-105), pre-registered, independently reviewed, evidence-graded with ranges and limits, cross-checked against a real implementation where data allow, and golden-checked.
+  7. The missing-middle re-tune on the scored tuning cases is run and decided. It is adopted only if it beats the current model leave-one-case-out, and it includes the Austin SF-3 double count.
+  8. The model-changing weakness fixes are done:
+     - W1: evidence base for the key parameters;
+     - W2: permit-level truth where available;
+     - W4: Pennsylvania implementation tracker;
+     - W6: rent and price module, or an explicit "not estimated".
+  9. Golden tests are re-run on the freeze candidate.
+  10. Raleigh and Grand Rapids are pre-registered from the freeze candidate, after items 5–9.
+  11. The locked test set is scored once.
+
+  Levers 6–10 and the stress scenarios go in before the freeze only if they are done; otherwise they are added afterwards as separate scenarios labelled as not covered by the calibration card. W3, W5 and W7 are reporting and process items, not freeze conditions. The 2026-12-15 submission is the only fixed date, and the release audit runs 8–15 December.
