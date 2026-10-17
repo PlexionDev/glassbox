@@ -1,46 +1,144 @@
-# Lever library entry (levers/README.md, D-103). Skeleton: mechanism map and status only; ranges are left to the helper who implements it.
+# Lever library entry (levers/README.md, D-103). Implemented as an off-by-default scenario (E-086, D-122):
+# node cli/run.ts --state <fips> --single-stair mt_sb213|nh_sb282|co_hb1273|tn_sb2834|tx_sb2835|id_h706;
+# parameters in assumptions/levers/single_stair.yaml, code in model/src/singleStair.ts.
 schema_version: 1
 id: single_stair
 name: Single-stair buildings
 catalog: {section: "2. Cost: what it takes to build (M2)", row: "Single-stair buildings"}
 priority: P1
-status: not_modeled
+status: partial
 summary: >-
-  Building codes allowing one stairway in small apartment buildings above three stories. Lowers cost and makes
-  4-6 story buildings feasible on small lots.
+  Building codes allowing one stairway in small apartment buildings above three stories. Runs as an off-by-default
+  scenario on small apartment buildings (10-29 homes): M2, a second stair and its corridor cost 6-13% of construction
+  (Pew 2025), so more projects pencil; M1, small lots too narrow for two stairs take a taller building (judgment). The
+  statute's story limit (4, 5 or 6) and reach (statewide, large cities, local option) set how much.
 jurisdictions:
-  - place: Tennessee, Colorado, Montana, New Hampshire, Texas, Idaho
-    measure: TN (2024), CO, MT, NH (to 4 stories), TX (2025), ID HB 706 (2026); catalog counts 19 states and DC with bills since 2022
-    primary_text: {status: unverified, register_id: null, verified_by: null}
+  - place: Montana
+    measure: SB 213 (2025, Ch. 368), MCA 50-60-203(10); the state building code shall permit R-2 buildings of up to 6 stories above grade plane with one stairway, 4 units per floor, sprinklered; statewide
+    primary_text: {status: verified, register_id: MT-SB213-2025, verified_by: null}
+    note: "Variant mt_sb213: 6 stories, coverage 1. Effective date inferred (2025-10-01, MCA default); whether the department's rule is adopted is not checked."
+  - place: New Hampshire
+    measure: SB 282 (2025, ch. 257), RSA 155-A:2, XII; residential buildings up to 4 floors above grade plane may have only one stairway, under conditions set by the state building code review board; statewide; effective 2025-07-15
+    primary_text: {status: verified, register_id: NH-SB282-2025, verified_by: null}
+    note: "Variant nh_sb282: 4 stories, coverage 1. New Hampshire's own law: its run is an increment over a baseline fitted to permits through 2025. The board's conditions are not encoded (they could narrow it)."
+  - place: Colorado
+    measure: HB25-1273 (2025), C.R.S. 31-15-605; municipalities of 100,000+ with a CFAI-accredited fire service must allow one exit for up to 5 stories (occupiable roof included), 4 units per story, 4,000 sq ft floors (6,000 with a wider stair), Type I, II or IV construction, by 2027-12-01; repealed 2037-07-01
+    primary_text: {status: verified, register_id: CO-HB25-1273-2025, verified_by: null}
+    note: "Variant co_hb1273: 5 stories; coverage = large-city share by density class (judgment) × share built in Type I, II or IV (judgment 0.1-0.4; the construction-type clause, C.R.S. 31-15-605(1)(a), read from the signed act)."
+  - place: Tennessee
+    measure: SB 2834 (2024, Pub. Ch. 820), TCA 68-120-101(a)(11); R-2 single-exit buildings, 4 units per floor, 20 ft to the stair, 125 ft travel; local option (in force only where a local government adopts it)
+    primary_text: {status: verified, register_id: TN-SB2834-2024, verified_by: null}
+    note: "Variant tn_sb2834: read as 5 stories (the lead-in says 'less than six', item (i) 'not more than six'; the narrower reading); coverage = local-option adoption share (judgment)."
+  - place: Texas
+    measure: SB 2835 (2025), Loc. Gov't Code 214.301; a municipality may authorize single-stair apartment buildings of up to 6 stories, 4 units per floor; local option; counties not covered
+    primary_text: {status: verified, register_id: TX-SB2835-2025, verified_by: null}
+    note: "Variant tx_sb2835: 6 stories; coverage = local-option adoption share (judgment)."
+  - place: Idaho
+    measure: H 706 (2026, ch. 320), Idaho Code 39-4109C; local governments may allow R-2 single-stair buildings of up to 6 stories (5 with an occupiable roof), 4 units and 6,000 sq ft per floor; local option; effective 2026-07-01
+    primary_text: {status: verified, register_id: ID-H0706-2026, verified_by: null}
+    note: "Variant id_h706: 6 stories; coverage = local-option adoption share (judgment)."
   - place: United States
-    measure: ROAD Act directs HUD guidelines
-    primary_text: {status: unverified, register_id: null, verified_by: null}
+    measure: 21st Century ROAD to Housing Act (Pub. L. 119-101, 2026), Sec. 102; HUD to issue guidelines and model code language for point-access block buildings up to 6 stories within 18 months; does not preempt state or local codes
+    primary_text: {status: verified, register_id: US-PL119-101-2026-SEC102, verified_by: null}
+    note: Guidelines only, non-binding; not encoded as law (no variant).
+  - place: 19 states and DC
+    measure: Bills to study or allow single-stair buildings, 2022-2025 (catalog count)
+    primary_text: {status: unverified, register_id: MULTI-19STATES-DC-2022, verified_by: null}
+    note: Secondary only (Pew via Stateline); not encoded.
 mechanisms:
   - mechanism: M2
-    change: Less stair and corridor area per home; more rentable area per building.
+    change: >-
+      Cost cut = stair-and-corridor saving (6-13% of construction) × (1 − land share); the share of small apartment
+      projects at 4-6 stories that pencil rises (σ), × the story limit's reach (4 stories 0.35-0.6, 5 stories adds
+      0.2-0.35, judgment). The 7% floor area the stair and corridor take is the same saving seen as space: not added.
     direction: lowers
     inputs:
-      - {kind: needs_capability, capability: "4-6 story small-lot prototype with and without a second stair"}
-    range: {basis: pending, note: "Cost or area saving per home; source to be found (permissive study or code analysis)."}
+      - {kind: flag, id: single-stair}
+      - {kind: parameter, id: ss_cost_saving_share, file: assumptions/levers/single_stair.yaml}
+      - {kind: parameter, id: ss_midrise_share, file: assumptions/levers/single_stair.yaml}
+      - {kind: parameter, id: ss_share_4_stories, file: assumptions/levers/single_stair.yaml}
+      - {kind: parameter, id: ss_share_5_stories, file: assumptions/levers/single_stair.yaml}
+      - {kind: parameter, id: land_share_of_cost, file: assumptions/scenarios.yaml}
+      - {kind: parameter, id: share_penciling_now, file: assumptions/scenarios.yaml}
+      - {kind: parameter, id: yield_dispersion, file: assumptions/scenarios.yaml}
+    range:
+      basis: sourced
+      value: 0.095
+      distribution: {type: uniform, min: 0.06, max: 0.13}
+      units: cost of a second stair and corridor, share of construction cost, 4-6 story building on a small lot
+      source: The Pew Charitable Trusts with the Center for Building in North America, "Small Single-Stairway Apartment Buildings Have Strong Safety Record" (report summary, February 2025; public)
+      citation: "Key findings: a second stairway and a central corridor on every level equal approximately 6%-13% of total construction costs; about 7% of floor area"
+      rationale: >-
+        Result: total development cost falls about 7.6% (5.3-10.0%), and the share of projects that pencil rises about
+        7.7% (4.0-15.2%).
   - mechanism: M1
-    change: Small lots that could not fit a two-stair building become usable for 4-6 stories.
+    change: >-
+      Small lots too narrow for two remote stairs take a 4-6 story building: extra homes = small-building flow × gain
+      (judgment 0-0.25 at a 6-story limit) × (stories − 3) ÷ 3.
     direction: raises
     inputs:
-      - {kind: needs_capability, capability: "lot-size distribution for small multifamily lots"}
-    range: {basis: pending, note: "Share of lots newly usable; source to be found."}
+      - {kind: parameter, id: ss_small_lot_gain, file: assumptions/levers/single_stair.yaml}
+      - {kind: parameter, id: ss_small_building_share, file: assumptions/levers/single_stair.yaml}
+    range:
+      basis: judgment
+      value: 0.08
+      distribution: {type: triangular, min: 0, mode: 0.08, max: 0.25}
+      units: extra homes per home now built in small apartment buildings, at maturity, 6-story limit
+      source: Judgment informed by Pew (2025) and Boston Indicators, Harvard JCHS and Utile (2024)
+      citation: judgment
+      rationale: No source gives a yearly flow of newly usable small lots; this channel is about three quarters of the result.
+  - mechanism: M5
+    change: >-
+      Flow = baseline × share in 2+ unit buildings (BPS) × homes in 10-29 unit buildings (Census SOC 2019-2025:
+      Northeast 12.8%, US 23.5%) × coverage (statewide 1; local option 0.05-0.6; CO large-city share × Type I/II/IV
+      share, judgment); ramped over 2-5 years (judgment), × demand absorption.
+    direction: raises
+    inputs:
+      - {kind: parameter, id: ss_local_option_adoption_share, file: assumptions/levers/single_stair.yaml}
+      - {kind: parameter, id: ss_co_scope_share_urban, file: assumptions/levers/single_stair.yaml, note: "and _suburban, _rural"}
+      - {kind: parameter, id: ss_noncombustible_share, file: assumptions/levers/single_stair.yaml}
+      - {kind: parameter, id: ss_ramp_years, file: assumptions/levers/single_stair.yaml}
+    range:
+      basis: derived
+      value: 0.128
+      distribution: {type: triangular, min: 0.08, mode: 0.128, max: 0.235}
+      units: share of new multi-unit homes in buildings of 10-29 homes
+      source: US Census Bureau, Survey of Construction, Number of Multifamily Units Completed by Number of Units Per Building (public domain)
+      citation: "2019-2025 completions: Northeast 58 of 456 thousand (12.8%); United States 683 of 2,908 thousand (23.5%)"
+      rationale: A single stair serves at most 4 homes a floor, so a 4-6 story single-stair building holds about 13-24 homes.
 evidence:
   grade: limited
-  reason: Few U.S. single-stair buildings above three stories exist to measure; evidence is mostly design and code analysis.
-  provisional: true
+  reason: >-
+    The cost saving comes from one public design-cost analysis (a range, not a measured average); no study measures
+    homes added; the newly-usable-lot channel that drives most of the result is judgment; the encoded laws are
+    2024-2026 with no outcome data; and the one crude cross-section (5+ unit building size) does not show the expected
+    sign in 2 of 3 single-stair places.
+  provisional: false
 limits:
-  - Cannot say how many builders adopt the design or how fire officials apply the rules locally.
+  - The small-lot channel (M1) is judgment and is about three quarters of the result; at its minimum (0) only the cost channel remains (Pennsylvania mt_sb213 about 170 homes instead of 720).
+  - Zoning height and density limits on small lots are not modeled; they are folded into the midrise share and the small-lot gain (judgment).
+  - "Not modeled: NH's review-board conditions; CO's 4,000 sq ft floor cap, annual reports and 2037 sunset; TN/TX/ID travel-distance, floor-area and stair-width conditions; elevator rules (separate disclosed lever); the rent premium for family-sized, dual-aspect units; which towns adopt a local option (one judgment share)."
+  - One regional range for the small-building share; no county measure (BPS records only 5+ unit buildings).
+  - "New Hampshire's own law (in force since 2025-07-15): its run is an increment over a baseline fitted through 2025, in which the law could barely show."
 bias:
-  direction: under
-  case: for states that adopt it
-  reason: The cost saving and newly usable lots are left out.
-not_modeled_reason: No 4-6 story small-lot prototype exists in the model.
+  direction: unknown
+  case: for Pennsylvania and New Hampshire runs
+  reason: >-
+    Under on the cost side (no rent premium for better units, no elevator saving, floor-area gain not counted), but the
+    judgment small-lot channel could be too high where height limits bind, and the cross-section did not confirm
+    smaller buildings where one stair is allowed.
+not_modeled_reason: >-
+  Off by default (E-086). A what-if scenario: the variants' terms are applied to the run's state (for New Hampshire,
+  nh_sb282 is its own law).
 cross_check:
-  implementation: null
-  data: null
+  implementation: Seattle, New York City and Honolulu (single stair up to six stories for decades; Pew 2025)
+  data: >-
+    No before/after data exist for any encoded statute (2024-2026 laws; Census BPS records neither stairs nor stories).
+    Crude sign check, pre-registered (pipeline/single_stair_crosscheck.py, validation/single_stair_crosscheck.json):
+    mean homes per 5+ unit building permitted 2015-2024 (BPS) were Seattle (King) 54.8, New York City 51.5 and Honolulu
+    37.6, against a median of 43.1 across 15 large core peer counties. Only Honolulu is below the median (expected at
+    least 2 of 3): the sign is not confirmed. Building size reflects land prices, zoning and lot patterns far more than
+    stairs, so the check is weak either way; reported, not gating.
   retrocast: null
+records: [D-103, D-105, D-122, E-086]
 last_reviewed: "2026-10-17"
