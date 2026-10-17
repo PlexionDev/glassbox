@@ -2197,7 +2197,44 @@
    "expected": "Computed from the assumption alone before registration (no outcome involved): sigma's median falls from about 0.91 to 0.89 and its 10th percentile from 0.54 to 0.51; the K1 band (5th-95th percentile of the implied response, pipeline.evidence) moves from 0.49-1.93 to about 0.49-2.08, central 1.54 unchanged. So the protocol rule will STILL flag K1 long run (central 1.54 outside the estimates' min-max 2.20-9.50; the band excludes the median 3.85; band width below the IQR): the deviation narrows but is not resolved by this change alone, and the doc will say so. Scenario outputs: baseline unchanged; fee and parking increments (the cost-only scenarios, where sigma is the top Sobol driver) rise a little at the median (+2 to +8%) and more at P90 (+5 to +25%); P10 (high-sigma draws) about unchanged; missing middle, TOD and ADU move slightly (sigma enters their pro forma shift). At sigma = 0.29 itself the fee and parking increments are about double those at 0.57 (the 'low end').",
    "rule": "Report-and-adopt with disclosure (Paul approved adopting this literature move; it is not judged on fit). ADOPT only if ALL hold: (1) make test passes; (2) make golden and make golden-ci: every difference is explained (only sigma-dependent outputs move; baseline headline numbers unchanged) and accepted under E-072; (3) direction: in PA and NH (full production runs, default draws, seed unchanged) the fee and parking P90 increments do not fall and the medians do not fall; (4) the Rules Gate passes; (5) the evidence table is recomputed by pipeline.evidence and its verdict is reported as computed, never overridden by hand. If any fails: revert, do not adopt, report. Before/after reported: PA and NH fee, parking, ADU and missing-middle medians (P10/P50/P90), and the K1 band.",
    "registered": "2026-10-17",
-   "decision": "pending"
+   "decision": "keep",
+   "before": {
+    "sigma": "triangular 0.35 / 0.57 / 2.0",
+    "K1 band (5th-95th pct of implied response)": "0.49-1.93, central 1.54",
+    "PA fee P10/P50/P90": "3,903 / 7,116 / 13,582",
+    "PA parking": "612 / 1,511 / 3,635",
+    "PA ADU": "2,796 / 5,066 / 8,691",
+    "PA missing middle": "4,486 / 7,431 / 11,658",
+    "PA TOD P50": "12,417",
+    "PA baseline P50": "136,607",
+    "NH fee": "607 / 1,146 / 2,279",
+    "NH parking": "89 / 211 / 527",
+    "NH ADU": "12 / 24 / 48",
+    "NH missing middle": "551 / 1,030 / 1,737",
+    "NH baseline P50": "26,795",
+    "PA fee P50 at sigma pins": "0.35: 18,483; 0.57: 11,319; 1.2: 5,363 approx"
+   },
+   "after": {
+    "sigma": "triangular 0.29 / 0.57 / 2.0",
+    "K1 band": "0.49-2.08, central 1.54 (a draw at sigma 0.29 gives about 3.0); protocol verdict still 'deviates' (central below the estimates' minimum 2.20; band below the median 3.85)",
+    "PA fee": "3,947 / 7,284 / 14,440 (+2.4% median, +6.3% P90)",
+    "PA parking": "621 / 1,551 / 3,812 (+2.6%, +4.9%)",
+    "PA ADU": "2,712 / 4,996 / 8,632 (-1.4%)",
+    "PA missing middle": "4,401 / 7,332 / 11,598 (-1.3%)",
+    "PA TOD P50": "12,118 (-2.4%)",
+    "PA baseline P50": "136,542 (-0.05%)",
+    "NH fee": "613 / 1,175 / 2,427 (+2.5%, +6.5%)",
+    "NH parking": "90 / 217 / 554 (+2.8%, +5.1%)",
+    "NH ADU": "12 / 24 / 48 (unchanged)",
+    "NH missing middle": "535 / 1,018 / 1,722 (-1.2%)",
+    "NH baseline P50": "26,790 (-0.02%)",
+    "fee and parking P50 at the low end": "PA fee 22,295 at sigma 0.29 vs 11,315 at 0.57 (1.97x); PA parking 4,699 vs 2,388 (1.97x); NH fee 3,620 vs 1,836; NH parking 656 vs 334",
+    "make test": "pass",
+    "golden": "live 7/7 and fixtures 3/3 changed, explained, accepted under E-072",
+    "rules gate": "pass"
+   },
+   "note": "Adopted (report-and-adopt with disclosure; Paul's literature-based approval). Rule conditions (1) tests, (3) direction, (4) Rules Gate, (5) evidence recomputed: pass. Condition (2): every golden change is explained, but its parenthetical expectation 'baseline headline numbers unchanged' was wrong: the baseline is conditioned on the rate path and cost drift through sigma (E-045, model/src/conditions.ts), so it moves by -0.02% to -0.08% in every state (PA -0.05%). Logged as a deviation from the registered wording and put to Paul in D-113. Why each output moves: lower sigma draws make output more responsive to cost, so the cost-cut scenarios (fee, parking) rise, most at P90 (the low-sigma draws); scenarios priced against a reference place (ADU from California, missing middle from Portland, TOD from Maryland) fall slightly because most counties sit below the reference's yield and a smaller sigma pushes a below-reference county further down; P10 (high-sigma draws, max 2.0 unchanged) barely moves. The decisive-assumption panel's low pin moved from 0.35 to 0.29 (cli/run.ts) so it shows the new low end. The K1 deviation is narrowed, not resolved: the protocol rule still flags it and D-106/D-113 keep the justification. Retrocast overlays set their own sigma, so no scored case changes. External benchmark panel (W3) rebuilt from the new production runs.",
+   "closed": "2026-10-17"
   }
  ]
 }

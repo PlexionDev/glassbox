@@ -225,27 +225,33 @@ parameters:
   - id: yield_dispersion
     label: How much project returns vary within a county (σ of log yield)
     value: 0.57
-    distribution: { type: triangular, min: 0.35, mode: 0.57, max: 2.0 }
+    distribution: { type: triangular, min: 0.29, mode: 0.57, max: 2.0 }
     units: standard deviation of log(yield on cost)
-    source: Fitted to California county ADU permits, tuning split (validation/sigma_calibration.json); range widened by D-057 and E-037
-    citation: California HCD Annual Progress Reports via data.ca.gov; D-051
+    source: Fitted to California county ADU permits, tuning split (validation/sigma_calibration.json); upper range widened by D-057 and E-037; lower end widened toward the long-run construction literature by E-072 (W1 K1, D-113)
+    citation: California HCD Annual Progress Reports via data.ca.gov; D-051; long-run flow price elasticities of construction in validation/evidence/k01_output_response.json (Topel and Rosen 1988; Malpezzi and Maclennan 2001; Aastveit, Albuquerque and Anundsen 2019/2023)
     rationale: >-
       Lots, owners and designs differ, so some projects pay and others do not
       even in the same county. Fitted to how ADU permit rates rise with the
       share of ADUs that pencil across 34 California counties (2022–2023);
       21 counties and 2024–2025 are held out for the Phase 3 test. Best fit
-      0.57; resampling counties puts the low end near 0.36, while the high end
-      is weakly pinned down: with the search range extended to 2.0 (E-037) the
-      90th percentile of resamples still reaches 2.0 (14% at the top), so the
-      upper end of this range is set at 2.0 rather than cut at 1.2. Cross-validation (D-057) adds a reason for caution: with a
-      separate uptake level per county type, the fit no longer pins σ at all,
-      so part of 0.57 may reflect urban/rural differences rather than
-      project-to-project spread. The range therefore runs to 1.2. Larger σ
-      means output responds less to cost changes — σ is named as the decisive
-      assumption in the fee and parking results.
+      0.57 (kept as the central value); resampling counties puts the low end
+      near 0.36, while the high end is weakly pinned down: with the search
+      range extended to 2.0 (E-037) the 90th percentile of resamples still
+      reaches 2.0 (14% at the top), so the upper end is 2.0. Cross-validation
+      (D-057) adds a reason for caution: with a separate uptake level per
+      county type, the fit no longer pins σ at all, so part of 0.57 may
+      reflect urban/rural differences rather than project-to-project spread.
+      The lower end is 0.29, not the fit's 0.36 (E-072, Paul's approval of a
+      literature-based widening, not a data fit): the implied output response
+      per 1% cost cut at 0.57 (about 1.5) sits below the long-run flow
+      elasticities of construction in the literature (2.2–9.5, median 3.85;
+      W1 K1), and at 0.29 it reaches about 3.0. Larger σ means output
+      responds less to cost changes — σ is named as the decisive assumption
+      in the fee and parking results; at σ = 0.29 those increments are about
+      double their value at 0.57.
     evidence: derived
     evidence_table: validation/evidence/k01_output_response.json
-    last_reviewed: 2026-10-15
+    last_reviewed: 2026-10-17
 
   - id: nh_adu_owner_occupancy_share
     label: "New Hampshire: share of towns requiring the owner to live on site (ADU)"

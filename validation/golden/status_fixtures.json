@@ -4,15 +4,125 @@
  "total": 3,
  "states": {
   "33": {
-   "status": "match",
+   "status": "accepted (E-072)",
+   "changed": {
+    "baseline_p50": [
+     27052,
+     27048
+    ],
+    "baseline_p10": [
+     21575,
+     21571
+    ],
+    "baseline_p90": [
+     40330,
+     40280
+    ],
+    "missing_middle_benchmark_five_year_p50": [
+     1016,
+     1010
+    ],
+    "parking_benchmark_five_year_p50": [
+     229,
+     237
+    ],
+    "tod_benchmark_five_year_p50": [
+     75,
+     73
+    ],
+    "fee_benchmark_five_year_p50": [
+     1210,
+     1249
+    ],
+    "net_homes_p50": [
+     26335,
+     26331
+    ]
+   },
    "seconds": 1.4
   },
   "42": {
-   "status": "match",
-   "seconds": 3.5
+   "status": "accepted (E-072)",
+   "changed": {
+    "baseline_p50": [
+     136120,
+     136080
+    ],
+    "baseline_p10": [
+     120021,
+     119996
+    ],
+    "baseline_p90": [
+     170691,
+     170676
+    ],
+    "adu_benchmark_five_year_p50": [
+     4975,
+     4898
+    ],
+    "missing_middle_benchmark_five_year_p50": [
+     7432,
+     7330
+    ],
+    "parking_benchmark_five_year_p50": [
+     1515,
+     1573
+    ],
+    "tod_benchmark_five_year_p50": [
+     12517,
+     12110
+    ],
+    "fee_benchmark_five_year_p50": [
+     7110,
+     7259
+    ],
+    "fee_companion_documented_fees_five_year_p50": [
+     1496,
+     1526
+    ],
+    "net_homes_p50": [
+     164294,
+     164247
+    ]
+   },
+   "seconds": 3.6
   },
   "44": {
-   "status": "match",
+   "status": "accepted (E-072)",
+   "changed": {
+    "baseline_p50": [
+     8091,
+     8086
+    ],
+    "baseline_p10": [
+     6263,
+     6260
+    ],
+    "baseline_p90": [
+     11146,
+     11141
+    ],
+    "adu_benchmark_five_year_p50": [
+     508,
+     502
+    ],
+    "missing_middle_benchmark_five_year_p50": [
+     1132,
+     1118
+    ],
+    "parking_benchmark_five_year_p50": [
+     120,
+     123
+    ],
+    "tod_benchmark_five_year_p50": [
+     489,
+     475
+    ],
+    "fee_benchmark_five_year_p50": [
+     455,
+     459
+    ]
+   },
    "seconds": 1
   }
  }
