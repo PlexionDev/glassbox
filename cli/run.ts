@@ -75,6 +75,10 @@ import {
   type SingleStairTerms,
   runManufactured,
   MANUFACTURED_VARIANTS,
+  placementDraws,
+  splitByShare,
+  addDraws,
+  type PlacementBaseline,
   type ManufacturedVariant,
   stationAreas,
   tornado,
@@ -197,6 +201,10 @@ const { values } = parseArgs({ options: {
   // modular code). Its parameters are in assumptions/levers/manufactured_housing.yaml, read only with this flag. Adds a
   // manufactured_housing_scenario block; no other output changes.
   "manufactured": { type: "string" },
+  // Manufactured homes placed (E-088, D-124): every run except --as-of reports them on their own line beside net homes,
+  // never in permit counts. This flag drops the line; it exists for the test that permit fields are byte-identical with
+  // and without it (tests/python/test_mh_placements.py).
+  "without-placements-line": { type: "boolean", default: false },
 } });
 const stateFips = values.state!.padStart(2, "0");
 const REFERENCE_FIPS = "06"; // California: sibling evidence for the ADU scenario
@@ -211,6 +219,7 @@ const SST_PARAMS = "assumptions/levers/single_stair.yaml"; // P1 lever 4 (E-086)
 const SINGLE_STAIR_STATE_FIPS: Record<string, string> = { MT: "30", NH: "33", CO: "08", TN: "47", TX: "48", ID: "16" }; // register id prefix → state
 const MHL_PARAMS = "assumptions/levers/manufactured_housing.yaml"; // P1 lever 5 (E-087): read only with --manufactured
 const MH_SHIPMENTS = "validation/manufactured_shipments.json"; // Census MHS shipments to states (pipeline/mh_shipments.py)
+const MH_PLACEMENTS = "validation/manufactured_placements.json"; // Census MHS placements line (pipeline/mh_placements.py; E-088)
 const TOD_ANCHOR_GEOID = "24031"; // Montgomery County, MD: strong-market anchor for the TOD market factor (D-053)
 const SENSITIVITY_DRAWS = values["sensitivity-draws"] ? Number(values["sensitivity-draws"]) : 1000; // tornado re-runs use fewer draws; same seed
 const OUT_DIR = values["out-dir"]!;
@@ -1568,14 +1577,18 @@ async function main(): Promise<void> {
   mark("value gap and net homes");
   // Manufactured and modular housing (E-087, D-123): off unless --manufactured names a variant. Runs after the value-gap
   // lens because the parity channel reads each county's cost floor, structure price and value ceiling from it (same draws).
+  // Each county's share of the state's mobile homes (ACS B25024): the chassis channel's and the placements line's key.
+  const PLACEMENTS_ON = !asOf && !values["without-placements-line"];
+  const mobileShare = MHL || PLACEMENTS_ON ? await (async () => {
+    const mobile = new Map((await read<{ geoid: string; units_mobile_home: number | null }>("acs5_housing", ["geoid", "units_mobile_home"])).map((r) => [r.geoid, r.units_mobile_home ?? 0]));
+    const mobileTotal = contexts.reduce((t, c) => t + (mobile.get(c.geoid) ?? 0), 0);
+    return contexts.map((c) => (mobileTotal > 0 ? (mobile.get(c.geoid) ?? 0) / mobileTotal : 0));
+  })() : [];
   const mfd = MHL ? await (async () => {
     const mp: Draws = applyPins(new Map([...params, ...drawParameters([mhlFile!], mhlFile!.parameters.map((q) => q.id), draws, seed)]));
     const ship = JSON.parse(readFileSync(MH_SHIPMENTS, "utf8")) as { years: number[]; url: string; retrieved: string; states: Record<string, { name: string; mean_2021_2025: number; shipments: Record<string, number> }> };
     if (!ship.states[stateFips] && stateFips !== "11") throw new Error(`${MH_SHIPMENTS}: no shipments row for state ${stateFips}`);
     const shipMean = ship.states[stateFips]?.mean_2021_2025 ?? 0; // DC is not in the table: it ships none
-    const mobile = new Map((await read<{ geoid: string; units_mobile_home: number | null }>("acs5_housing", ["geoid", "units_mobile_home"])).map((r) => [r.geoid, r.units_mobile_home ?? 0]));
-    const mobileTotal = contexts.reduce((t, c) => t + (mobile.get(c.geoid) ?? 0), 0);
-    const mobileShare = contexts.map((c) => (mobileTotal > 0 ? (mobile.get(c.geoid) ?? 0) / mobileTotal : 0));
     const cost = valueGaps.map(({ r }) => ({ costFloor: r.costFloor, structure: r.structure, valueCeiling: r.valueCeiling }));
     const every = (f: (d: number) => boolean) => Array.from({ length: draws }, (_, d) => d).every(f);
     const run = (variant: ManufacturedVariant, p: Draws = mp, terms = MANUFACTURED_VARIANTS[variant]) => runManufactured({ counties: contexts, baselineCountyYear: baseline.countyYearDraws!, cost, variant, terms, stateFips,
@@ -1618,6 +1631,18 @@ async function main(): Promise<void> {
     return { ...r, variant: MHL, checks, others, lens, shipMean, ship, mobileShare };
   })() : undefined;
   if (MHL) mark("manufactured housing");
+  // Manufactured homes placed (E-088, D-124): a separate line beside net homes, outside permit counts. Its own random
+  // stream; reads the permit draws only to report a separate total, never changes them.
+  const placed = PLACEMENTS_ON ? (() => {
+    const pl = JSON.parse(readFileSync(MH_PLACEMENTS, "utf8")) as { sources: Record<string, { url: string; sha256: string }>; retrieved: string; method: string; state_split_log_sd: number;
+      states: Record<string, { name: string; region: string; shipments_per_year_2021_2025: number; ratio: { min: number; mode: number; max: number }; placements_per_year_central: number }> };
+    const row = pl.states[stateFips];
+    if (!row && stateFips !== "11") throw new Error(`${MH_PLACEMENTS}: no placements row for state ${stateFips}`);
+    const b: PlacementBaseline = row ? { shipmentsPerYear: row.shipments_per_year_2021_2025, ratio: row.ratio, splitLogSd: pl.state_split_log_sd } : { shipmentsPerYear: 0, ratio: { min: 0, mode: 0, max: 0 }, splitLogSd: 0 };
+    const state = placementDraws(b, years.length, draws, seed);
+    return { state, county: splitByShare(state, mobileShare), row, pl };
+  })() : undefined;
+  if (placed) mark("manufactured homes placed");
   // Demographics (D-062): households formed, homes released by older owners, county balance 2027–2031.
   // Not run as of a past date (D-072): the projection inputs (Vintage 2025 estimates, ACS 2020–24) postdate any cutoff,
   // and retrocasts score permits, not households.
@@ -1751,7 +1776,7 @@ async function main(): Promise<void> {
   const drawFlags = (values.draws ? ` --draws ${draws}` : "") + (values["sensitivity-draws"] ? ` --sensitivity-draws ${SENSITIVITY_DRAWS}` : "") + pins.map(([id, x]) => ` --set ${id}=${x}`).join("") + (values["demand-shock"] ? ` --demand-shock ${values["demand-shock"]}` : "") + (values["credit-shock"] ? ` --credit-shock ${values["credit-shock"]}` : "")
     + (asOf ? ` --as-of ${asOf.as_of_date} --data-dir ${relative(process.cwd(), resolve(DATA))} --refit ${relative(process.cwd(), resolve(REFIT!))}` : REFIT ? ` --refit ${relative(process.cwd(), resolve(REFIT))}` : "") + (values.place ? ` --place ${values.place} --place-county ${values["place-county"]}` : "") + (PLACE_OTHER_COUNTIES.length ? ` --place-other-counties ${PLACE_OTHER_COUNTIES.join(",")} --place-primary-share ${values["place-primary-share"]}` : "")
     + (values["place-structure"] ? ` --place-structure ${values["place-structure"]}` : "") + (values["place-components"] !== "missing_middle,parking" ? ` --place-components ${values["place-components"]}` : "") + (values["score-years"] ? ` --score-years ${values["score-years"]}` : "") + (values["score-weights"] ? ` --score-weights ${values["score-weights"]}` : "") + (values.overlay !== "overlay.yaml" ? ` --overlay ${values.overlay}` : "")
-    + (values["lot-size"] ? ` --lot-size ${values["lot-size"]}` : "") + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "") + (CBR ? ` --commercial-by-right ${CBR}` : "") + (LSC ? ` --lot-size-cap ${LSC}` : "") + (ACL ? ` --approval-clock ${ACL}` : "") + (SST ? ` --single-stair ${SST}` : "") + (MHL ? ` --manufactured ${MHL}` : "");
+    + (values["lot-size"] ? ` --lot-size ${values["lot-size"]}` : "") + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "") + (CBR ? ` --commercial-by-right ${CBR}` : "") + (LSC ? ` --lot-size-cap ${LSC}` : "") + (ACL ? ` --approval-clock ${ACL}` : "") + (SST ? ` --single-stair ${SST}` : "") + (MHL ? ` --manufactured ${MHL}` : "") + (values["without-placements-line"] ? " --without-placements-line" : "");
   runId.update(drawFlags);
   const command = asOf
     ? `make setup && uv run python -m pipeline.retrocast build ${asOf.case_id} && node cli/run.ts --state ${stateFips}${drawFlags}`
@@ -1762,6 +1787,7 @@ async function main(): Promise<void> {
   for (const t of TABLES) if (!missingHazardTables.includes(t) && (!asOf || existsSync(`${DATA}/${t}.parquet`))) runId.update(readFileSync(`${DATA}/${t}.parquet`));
   if (asOf) for (const t of ASOF_TABLES) if (existsSync(`${DATA}/${t}.parquet`)) runId.update(`${t}:`).update(readFileSync(`${DATA}/${t}.parquet`));
   if (existsSync(RANGE_ERRORS_PATH)) runId.update(readFileSync(RANGE_ERRORS_PATH)); // shapes the baseline ranges (E-036)
+  if (placed) runId.update(readFileSync(MH_PLACEMENTS)); // the placements line (E-088)
   if (REFIT && existsSync(`${REFIT}/place_2_4_range_errors.json`)) runId.update(readFileSync(`${REFIT}/place_2_4_range_errors.json`));
   if (REFIT && values["place-structure"] === "1" && existsSync(`${REFIT}/place_1_range_errors.json`)) runId.update(readFileSync(`${REFIT}/place_1_range_errors.json`));
   const id = runId.digest("hex").slice(0, 12);
@@ -1963,9 +1989,26 @@ async function main(): Promise<void> {
     value_gap: {
       method: "Per county, new single-family home: cost floor = county 1-unit permit valuation per home × hazard multiplier ÷ the valuation's share of a builder's price excluding the lot (which already covers soft costs, construction financing, overhead and profit), + fees, + the lot from its share of the full price (× the land multiplier, fixed at 1), + interest on the lot and predevelopment during approval. Value ceiling = the ACS median value of homes built 2020 or later where the county has them; otherwise the county median value × the national new-home premium, capped by the price a typical new-home buyer (between the 60th and 80th household-income percentiles) can afford at the 10-year Treasury + mortgage spread, with local property tax and homeowners insurance. The prices affordable at that buyer's income and at the median income are reported as lenses, not used in the gap. Binding constraint: seasonal / second-home market where ≥ 15% of homes are held for seasonal use, else value gap if the median gap is positive, else demand if absorption is weak, else zoning if most single-family lots allow one home, else none dominant; infrastructure not yet assessed. Rehab lens: recoverable long-term vacant homes returned to use per year where buying and rehabbing costs less than a rehabbed home is worth (D-061).",
       constraint_counts: Object.fromEntries(["seasonal / second-home market", "value gap", "demand", "zoning", "none dominant"].map((k) => [k, valueGaps.filter((x) => x.constraint === k).length])),
-      net_homes_five_year: { definition: "net additions to homes in use: new homes permitted + long-term vacant homes returned to use, net of homes newly going vacant and of demolitions (observed ACS change 2017–21 → 2020–24, continued at its recent pace)", total: roundRange(range(netHomesDraws)), new_permitted: roundRange(baseline.state.total), vacant_returned_net: roundRange(range(rehabStateDraws)) },
+      net_homes_five_year: { definition: "net additions to homes in use: new homes permitted + long-term vacant homes returned to use, net of homes newly going vacant and of demolitions (observed ACS change 2017–21 → 2020–24, continued at its recent pace)", total: roundRange(range(netHomesDraws)), new_permitted: roundRange(baseline.state.total), vacant_returned_net: roundRange(range(rehabStateDraws)),
+        // E-088 (D-124): manufactured homes placed, a separate labelled line; "total" and "new_permitted" above never include them.
+        ...(placed ? {
+          manufactured_homes_placed_not_in_permit_counts: {
+            definition: "new manufactured homes placed for residential use, not in building-permit counts (Census BPS leaves them out) and never added to new_permitted or total; Census Manufactured Housing Survey shipments to the state (2021–2025 mean) × the region's placements ÷ shipments, held flat",
+            five_year: roundRange(range(placed.state)),
+            per_year_central: placed.row ? Math.round(placed.row.placements_per_year_central) : 0,
+            region: placed.row?.region ?? null, shipments_per_year_2021_2025: placed.row?.shipments_per_year_2021_2025 ?? 0, placements_to_shipments_ratio: placed.row?.ratio ?? null,
+            state_split_log_sd: placed.pl.state_split_log_sd,
+            method: placed.pl.method, source_file: MH_PLACEMENTS, sources: placed.pl.sources, retrieved: placed.pl.retrieved,
+            limits: "Held flat at the 2021–2025 level (no response to the run's demand or rates); independent of the permit draws (no correlation modeled); state placements are implied from shipments (MHS publishes placements by state only through 2013; validation/manufactured_placements_check.json); counties by ACS mobile-home stock; placements in communities and replacements of older homes count as placements (no netting of removals).",
+          },
+          total_with_manufactured_homes_placed: roundRange(range(addDraws(netHomesDraws, placed.state))),
+          ...(mfd ? { manufactured_lever_increment: mfd.terms.channel === "modular"
+            ? { variant: mfd.variant, note: "modular homes are in building-permit counts (Census BPS); not added to this line" }
+            : { variant: mfd.variant, not_in_permit_counts: true, five_year: roundRange(mfd.state.total),
+                total_with_manufactured_homes_placed_and_lever: roundRange(range(addDraws(addDraws(netHomesDraws, placed.state), mfd.stateTotalDraws))) } } : {}),
+        } : {}) },
       homes_reaching_market_five_year: { definition: "net homes + homes released by older owners that reach the market (turnover of existing homes, D-062) — compare with gross household formation, not net", total: roundRange(range(toMarketDraws)), released_by_older_owners: roundRange(range(releaseStateDraws)) },
-      counties: valueGaps.map(({ c, r, constraint }) => ({
+      counties: valueGaps.map(({ c, r, constraint }, i) => ({
         geoid: c.geoid, name: c.name, binding_constraint: constraint,
         cost_floor_per_home: roundRange(range(r.costFloor)), market_value_new_home: roundRange(range(r.marketValue)),
         affordable_price_new_home_buyer: roundRange(range(r.affordablePrice)), affordable_price_median_income: roundRange(range(r.affordableAtMedian)),
@@ -1973,6 +2016,7 @@ async function main(): Promise<void> {
         gap_per_home: roundRange(range(r.gap)), rehab_gap_per_home: roundRange(range(r.rehabGap)),
         long_term_vacant_change_per_year: Math.round(r.vacantChangePerYear), vacant_returned_per_year_net: roundRange(range(r.netVacantReturnsPerYear)),
         share_where_rehab_pays: roundTo2(range(r.rehabPaysShare)),
+        ...(placed ? { manufactured_homes_placed_five_year_not_in_permit_counts: roundRange(range(placed.county[i]!)) } : {}),
       })),
     },
     demographics: {
@@ -2071,6 +2115,12 @@ async function main(): Promise<void> {
   const vgCounts = ["seasonal / second-home market", "value gap", "demand", "zoning", "none dominant"].map((k) => `${k} ${valueGaps.filter((x) => x.constraint === k).length}`).join(", ");
   console.log(`\nValue gap (new single-family home; D-061): binding constraint by county — ${vgCounts}.`);
   console.log(`  Net homes ${y0}–${y1} = new permitted ${fmtRange(baseline.state.total)} + long-term vacant returned, net ${fmtRange(range(rehabStateDraws))} = ${fmtRange(range(netHomesDraws))}.`);
+  if (placed) {
+    console.log(`  Manufactured homes placed ${y0}–${y1} (not in permit counts; Census MHS shipments × the region's placement ratio) ${fmtRange(range(placed.state))}; net homes with them = ${fmtRange(range(addDraws(netHomesDraws, placed.state)))}.`);
+    if (mfd) console.log(mfd.terms.channel === "modular"
+      ? `    ${mfd.variant} adds modular homes, which are in permit counts: not added to this line.`
+      : `    + ${mfd.variant} increment (manufactured homes, not in permit counts) ${fmtRange(mfd.state.total)}; with it = ${fmtRange(range(addDraws(addDraws(netHomesDraws, placed.state), mfd.stateTotalDraws)))}.`);
+  }
   console.log(`  Homes reaching the market for new households (adds ${fmtRange(range(releaseStateDraws))} released by older owners — turnover, not net additions) = ${fmtRange(range(toMarketDraws))}.`);
   const short = demoCounties.filter((c) => c.balance_2027_2031.reading.startsWith("shortage")).length;
   console.log(asOf ? "Demographics: not run as of a past date (projection inputs postdate the cutoff)." : `Demographics (D-062): ${short} of ${demoCounties.length} counties short of homes 2027–2031 (net household growth > new homes + net vacant returns).`);
