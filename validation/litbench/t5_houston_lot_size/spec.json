@@ -1,0 +1,53 @@
+{
+ "test_id": "t5_houston_lot_size",
+ "decision": "D-112",
+ "protocol": "docs/LITERATURE-BENCHMARKS.md Part 2",
+ "label": "literature benchmark; designers knew the published conclusion",
+ "sealed_file": "/Users/paulmartinez/Projects/permit-private/litbench-sealed/t5_houston_lot_size.json (outside the repository; not readable by the model agent)",
+ "sealed_sha256": "71946121a4bfe4feacb6a94b01a095b690467152d0aa14ae43625c4d67d7718f",
+ "unseal_rule": "Unseal only after the model agent's forecast for this test is committed, pushed to origin and externally timestamped (tag + OpenTimestamps, as for retrocasts); the unsealing commit must cite that forecast commit and check this sealed_sha256 against the sealed file (D-112).",
+ "tuning_case": true,
+ "tuning_note": "Houston 2013 is a Stage C tuning case already scored on Census 1-unit permits (D-098, E-071); label every result 'tuning'.",
+ "status": "spec ready; model agent forecast pending",
+ "citation": {
+  "text": "Wegmann, J., Baqai, A. N. and Conrad, J. (2023). Here Come the Tall Skinny Houses: Assessing Single-Family to Townhouse Redevelopment in Houston, 2007-2020. Cityscape: A Journal of Policy Development and Research 25(2): 171ff. (U.S. HUD).",
+  "url": "https://www.huduser.gov/portal/periodicals/cityscape/vol25num2/ch8.pdf",
+  "copy_read": "Internet Archive capture of the HUD PDF",
+  "copy_sha256": "19d134efa04f93b237a67968dbfba8bfcea5f6d849ae1a23bbf38d1feeb9ab6a",
+  "source_policy": "academic, peer-reviewed journal; no Mercatus or other restricted source used (a Pew issue brief and Mercatus briefs on the same topic were not used)"
+ },
+ "place": "City of Houston, Texas (Harris County 48201; city 98.3% in Harris by 2010 homes, D-098)",
+ "reform": {
+  "scored_reform": {
+   "name": "Chapter 42 minimum-lot-size extension",
+   "number": "City of Houston Ordinance No. 2013-343",
+   "passed": "2013-04-24",
+   "verified_from": "D-098 case file validation/retrocasts/cases/houston_lot_size_2013.json (Code history notes; redline of 2013-03-18)",
+   "content_in_own_words": "Extended the inner-Loop small-lot rules (3,500 sq ft standard; average down to 1,400 sq ft with performance standards or open space) to the rest of the city, with old rules kept outside Loop 610 for small plats until about May 2015."
+  },
+  "earlier_reform": "1998 inner-Loop reform (not scored; Glassbox has no as-of 1998 build)"
+ },
+ "outcome_measure": "Townhouse units built on new lots under 5,000 sq ft created by subdividing a formerly residential parcel (single-family-to-townhouse, 'SF2TH'), identified in Harris Central Appraisal District tieback tables; counted outside the Inner Loop (Loop 610), where the 2013 extension applies.",
+ "study_window": "units built 2007-2020 (HCAD data 2005-2020)",
+ "geography": "City of Houston; the comparison uses the paper's split inside vs beyond the Inner Loop",
+ "method_mismatches": [
+  "The paper's beyond-the-Loop figure covers 2007-2020 and is not split by year in a table (Exhibit 2 is a chart of all events by year); Glassbox's increment starts in 2014. Pre-2014 beyond-Loop units (under the 1998 rules' limited reach) are inside the paper's count.",
+  "The paper counts completed units (HCAD year built); Glassbox counts permits. Units permitted in 2019-2020 and completed later are missed by the paper.",
+  "The paper counts only redevelopments of formerly residential parcels; Glassbox's E-071 scenario models exactly this path (buy a house, split the lot, build 2-3 homes) but not townhouses on vacant or commercial land, which the paper also excludes.",
+  "The paper notes an undercount (subdivisions before 2005 are missed)."
+ ],
+ "glassbox_quantity": {
+  "scenario": "E-071 minimum-lot-size scenario (`--lot-size 48201`, D-098 overlay unchanged), as of 2013-04-23, forecast years extended to 2014-2020",
+  "primary": "Gross small-lot homes added by the lot-size scenario (homes on split lots, u per split, not net of the demolished house), City of Houston, cumulative 2014-2020; median and 80% range. In D-098 the eligible share is the land outside an approximate Loop 610 polygon, so this is a beyond-the-Loop quantity by construction.",
+  "also_reported": "the same net of demolitions (u - 1 per split), and the D-098 with-reform 1-unit total for 2014-2020 (no paper comparator; reported only)",
+  "units": "housing units (count), cumulative"
+ },
+ "scoring": {
+  "comparator": "the sealed derived count of SF2TH units beyond the Inner Loop, 2007-2020 (total units x published share)",
+  "direction": "not applicable (the paper reports a level, not an effect)",
+  "inside_ci": "the paper reports no interval: instead, is the sealed count inside Glassbox's 80% range?",
+  "ratio": "Glassbox median (gross) / sealed count",
+  "reported_with": "Glassbox 80% range beside the paper's interval; no re-tuning on the result until every benchmark is scored (LITERATURE-BENCHMARKS Part 2.6)"
+ },
+ "exposure": "High: the paper's title (citation) characterises its subject; D-098 already scored Houston on Census 1-unit permits, a City planning page on inner-Loop permits was read for that case, and LITERATURE-BENCHMARKS S7 describes the reform's general effect."
+}

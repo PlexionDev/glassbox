@@ -1,0 +1,78 @@
+{
+ "test_id": "t2_freemark_chicago_tod",
+ "decision": "D-112",
+ "protocol": "docs/LITERATURE-BENCHMARKS.md Part 2",
+ "label": "literature benchmark; designers knew the published conclusion",
+ "sealed_file": "/Users/paulmartinez/Projects/permit-private/litbench-sealed/t2_freemark_chicago_tod.json (outside the repository; not readable by the model agent)",
+ "sealed_sha256": "1356533dcd4b2f1e40a14acfb98408da75915ef1786c299e6e233ee544617fd1",
+ "unseal_rule": "Unseal only after the model agent's forecast for this test is committed, pushed to origin and externally timestamped (tag + OpenTimestamps, as for retrocasts); the unsealing commit must cite that forecast commit and check this sealed_sha256 against the sealed file (D-112).",
+ "tuning_case": false,
+ "status": "spec ready; model agent forecast pending",
+ "citation": {
+  "text": "Freemark, Y. (2020). Upzoning Chicago: Impacts of a Zoning Reform on Property Values and Housing Construction. Urban Affairs Review 56(3): 758-789.",
+  "doi": "10.1177/1078087418824672",
+  "online_first": 2019,
+  "copy_read": "author's original manuscript as posted by the Oregon Legislature (OLIS 2019R1 committee document 158367), manuscript pp.1-32; publisher page returned 403",
+  "copy_sha256": "6bdb641e4425265b11e63afff1f2f98a704abcc1dd3d9864567ca91dce1ebc1b"
+ },
+ "place": "City of Chicago, Illinois (Cook County, FIPS 17031)",
+ "reform": {
+  "studied_reform": {
+   "name": "Transit-Served Location ordinance (2013 TOD ordinance)",
+   "number": "SO2013-5995 (record O2013-5995)",
+   "passed": "2013-09-11",
+   "referred": "2013-07-24",
+   "sponsor": "Mayor Rahm Emanuel",
+   "amends": "Municipal Code chapters 17-3, 17-4, 17-8, 17-10, 17-13",
+   "verified_from": "Chicago City Clerk legislation record via chicago.councilmatic.org (mirror of the Clerk's Legistar), and the paper's reference list (Legistar file 2622760)",
+   "effective_date": "not verified (the Clerk record gives passage only)"
+  },
+  "amendment": {
+   "name": "2015 TOD ordinance",
+   "number": "SO2015-5334 (record O2015-5334)",
+   "passed": "2015-09-24",
+   "referred": "2015-07-29",
+   "amends": "Municipal Code chapters 2-45, 17-3, 17-4, 17-8, 17-10, 17-13",
+   "verified_from": "as above (Legistar file 4047819)",
+   "role_in_study": "replaced the 2013 provisions and extended them to more parcels; the parcels it added serve as the comparison group for the 2013 reform"
+  },
+  "provisions_2013_in_own_words": "As-of-right overlay on existing zoning. Parcels in Business (B), Commercial (C), Downtown (D) or Manufacturing (M) districts within 600 ft of a CTA rail station entrance, or 1,200 ft on a designated Pedestrian Street, got reduced parking requirements; those in B, C or D districts at FAR 3 also got a density boost (higher FAR, lower minimum lot area per unit, somewhat taller buildings). Paper Table 1, p.7.",
+  "provisions_2015_in_own_words": "Distances widened to a quarter mile (half a mile on Pedestrian Streets) with larger density and parking benefits (Table 1, p.7). A separate May 2016 city change (outside the TOD ordinances) also widened density eligibility (p.22)."
+ },
+ "outcome_measure": "New residential dwelling units in City of Chicago new-construction building permits (renovations and additions excluded; duplicates removed; unit counts taken from permit notes), summed by treatment area and planning district (paper pp.9, 14, 22-23).",
+ "study_window": {
+  "primary_short_term": "2010-12-16 to 2015-09-24 (1,000 days before to about 744 days after the 2013 passage); treatment threshold September 2013",
+  "longer_term": "to mid-2018 (about 1,000 days after the 2015 passage), comparing 2015-affected parcels with an outside area"
+ },
+ "geography": {
+  "treated": "Parcels affected by the 2013 ordinance: 'density classes' (B/C/D at FAR 3, upzoned) about 0.53 sq mi and 'parking classes' (parking reduction only) about 4.51 sq mi citywide (Table 2, p.12), in 16 planning districts",
+  "comparison": "Parcels with the same underlying zoning first affected by the 2015 ordinance (slightly farther from stations); an outside area (would have qualified at a half mile without the Pedestrian Street condition) for the longer-term test",
+  "excluded": "residential-only zoned lots (most land within half a mile of stations) are not analysed",
+  "zoning_snapshot": "City of Chicago zoning, November 2012"
+ },
+ "method_mismatches": [
+  "Paper: difference-in-differences of 2013-treated vs 2015-treated parcels (both later treated), so its estimate is relative to a nearby comparison group, not to a no-reform counterfactual; Glassbox's TOD increment is relative to its own no-reform baseline.",
+  "Paper: parcels in B/C/D/M districts within 600/1,200 ft of station entrances; Glassbox TOD: census tracts approximated as disks around rail stops with a radius, tracts above a density cap left out (model/src/tod.ts), no zoning-district filter. Glassbox cannot select B/C/D/M parcels; the model agent must state how it approximates the 0.53 / 4.51 sq mi treated land (e.g. scale station-area homes to the treated land share) and record it.",
+  "Paper: City of Chicago permit records with units parsed from notes; Glassbox: Census BPS-calibrated county model (Cook County), permits.",
+  "Paper's unit of analysis is treatment area x planning district x period (equation 2 says year; the observation count fits quarters) - see glassbox_quantity for the conversion; the model agent reports both conversions if the period is unresolved.",
+  "Glassbox's TOD benchmark (D-050, D-053) was built for Pennsylvania-style station areas with a Montgomery County, MD anchor; Chicago's 2013 reform is narrower (600 ft) than the benchmark's default radius.",
+  "Rail stops in data/processed are today's; stations opened after 2013 must be removed for the as-of run (model agent documents which).",
+  "The TOD back-test is on the Stage D deferred list (docs/TUNING-PROGRAM.md); running T2 may need Paul's go-ahead (open question in D-112)."
+ ],
+ "glassbox_quantity": {
+  "scenario": "TOD benchmark, Cook County (17031), as of 2013-09-10 (the day before passage; real-time vintages: BPS to 2012, ACS 2007-2011 or 2008-2012 as available on that date)",
+  "reform_parameters": "2013 ordinance as passed: radius 600 ft (0.114 mi), 1,200 ft (0.227 mi) where on Pedestrian Streets if the model agent can identify them, else 600 ft with the gap disclosed; CTA rail stations open on 2013-09-11",
+  "primary": "Increment in new residential units permitted on the 2013-treated land attributable to the 2013 ordinance, summed over 2013-09-11 to 2015-09-24 (annual model years: 2014 + 2015 + the 2013 share after 11 September, pro rata), median and 80% range",
+  "comparable_units": "Primary / 16 planning districts / Q, where Q = window length in quarters = (2015-09-24 minus 2013-09-11 in days) / 91.3125 = 8.46, giving units per district-quarter (the paper's Table 5 unit if periods are quarters); also per district-year (/16 / (Q/4)) in case the period is annual. Ratio scoring uses the per-district-quarter figure unless the period is resolved as annual before unsealing.",
+  "comparator": "the sealed file's estimates.primary entry (hash-locked); no other model in the paper is scored",
+  "committed_choices": "the forecast file must state, before unsealing, how the treated land (0.53 / 4.51 sq mi) is approximated, whether Pedestrian Streets are modelled, and which stations are removed as post-2013",
+  "secondary_reported": "the same increment split into density-class and parking-class land if the model agent can separate them (paper reports both)"
+ },
+ "scoring": {
+  "direction": "same sign as the paper's central estimate? (a central estimate whose 95% interval contains zero is scored as 'no detectable effect'; Glassbox matches it only if its own 80% range contains zero or its median is within the paper's 95% interval)",
+  "inside_ci": "is Glassbox's median inside the paper's 95% interval (or, where the paper reports none, recorded as not applicable)?",
+  "ratio": "Glassbox median / paper central estimate, in the units stated under glassbox_quantity (not computed when the paper's central estimate's interval contains zero; recorded as not applicable)",
+  "reported_with": "Glassbox 80% range beside the paper's interval; no re-tuning on the result until every benchmark is scored (LITERATURE-BENCHMARKS Part 2.6)"
+ },
+ "exposure": "Not blind for anyone who has read docs/LITERATURE-BENCHMARKS.md Part 1 (S2), which states the paper's headline conclusion; the model agent must not read Part 1 before committing its forecast, and the calibration card records the exposure."
+}

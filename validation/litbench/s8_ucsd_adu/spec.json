@@ -1,0 +1,52 @@
+{
+ "test_id": "s8_ucsd_adu",
+ "decision": "D-112",
+ "protocol": "docs/LITERATURE-BENCHMARKS.md Part 2",
+ "label": "literature benchmark; study unpublished at pre-registration (designers know the Glassbox side's own score)",
+ "sealed_file": null,
+ "sealed_sha256": null,
+ "unseal_rule": null,
+ "tuning_case": true,
+ "tuning_note": "California 2017 is a scored Stage C tuning case (D-075); the Glassbox side is frozen.",
+ "status": "PRE-REGISTERED comparison; study not yet published (no sealed file until it is)",
+ "study_public_description": {
+  "funder": "Arnold Ventures, Building Evidence grants (announcement dated 2025-03-06)",
+  "institution": "University of California San Diego",
+  "question_in_own_words": "whether easing permit requirements for ADUs in California increased home construction",
+  "design": "not stated for this project; the grant round as a whole funds quasi-experimental studies",
+  "investigators": "not named in the announcement",
+  "source": "https://www.arnoldventures.org/stories/av-research-grants-build-evidence-for-policy-solutions-at-work-in-the-real-world"
+ },
+ "place": "California (statewide; counties where the study reports them)",
+ "reform": "SB 1069, AB 2299, AB 494 (2016 session), effective 2017-01-01 (D-075 case file); 2020 laws AB 68, AB 881, SB 13 effective 2020-01-01 are a different reform",
+ "glassbox_side_frozen": {
+  "record": "California 2017 ADU retrocast, pre-registered and scored once (D-075)",
+  "files_sha256": {
+   "validation/retrocasts/ca_adu_2017/prereg.json": "89254092c93cc355df8fff8237f56bd1780d6cfe0a0ffee76bf8f3efbb3f6df3",
+   "validation/retrocasts/ca_adu_2017/score.json": "e69b46505b7a19989bc27c7d80a670d500b46de3c8e14f9dfeae0bb8b5b264be",
+   "validation/retrocasts/ca_adu_2017/overlay.yaml": "451d8918d9889cb58a9a01ced9459efd0d94639d635b06e0b7896674e37c1f5e",
+   "validation/retrocasts/ca_adu_2017/effect_estimation.json": "487b157a281c067f1982a1771c15a11eac5a826b8606a607b7f68d2b836920ba"
+  },
+  "files_note": "prereg.json and score.json are the frozen record (commits d669f5d, ee0ec33); overlay.yaml is the case overlay; effect_estimation.json was added after scoring (6e87242, last changed 4cbae5b), is listed for context only and is not used by any S8 quantity",
+  "commits": {
+   "prereg": "d669f5d",
+   "score": "ee0ec33"
+  },
+  "run_id": "cd5c9b3c7578",
+  "quantities": {
+   "increment": "prereg.json reported_not_scored.increment_adu_benchmark_state_2018_2019 (p10/p50/p90)",
+   "gross": "prereg.json forecast_80pct (gross ADUs 2018-2019, after absorption) and adu_gross_before_absorption_adu_benchmark_state_2018_2019"
+  },
+  "rule": "No new Glassbox run is used for S8; the comparison reads only these frozen files."
+ },
+ "comparison_rules": {
+  "match": "Use the study's estimate for the 2016-session reforms over 2017-2019 if reported. If it reports only 2017-2019 per year, sum 2018-2019 to match Glassbox. If it pools in years from 2020 on, score direction only and record 'not comparable' for inside-CI and ratio.",
+  "units": "If the study reports a count of additional ADUs: compare with the frozen increment directly. If it reports a percentage effect: Glassbox's is increment p50 / (gross-before-absorption p50 - increment p50), flagged approximate (medians of different quantities). If it reports per-parcel or per-1,000-lot rates: convert Glassbox's increment with the 2016 count of single-family lots the study uses, stated in the study; otherwise not comparable.",
+  "geography": "Statewide first; if the study reports only some counties or cities, Glassbox's county-level increments from the same run are used only if they exist in committed files at the freeze, else not comparable.",
+  "direction": "same sign as the paper's central estimate? (a central estimate whose 95% interval contains zero is scored as 'no detectable effect'; Glassbox matches it only if its own 80% range contains zero or its median is within the paper's 95% interval)",
+  "inside_ci": "is Glassbox's median inside the paper's 95% interval (or, where the paper reports none, recorded as not applicable)?",
+  "ratio": "Glassbox increment p50 / study central estimate, in the units fixed by comparison_rules.units (not computed when the study's interval contains zero)",
+  "reported_with": "Glassbox 80% range beside the paper's interval; no re-tuning on the result until every benchmark is scored (LITERATURE-BENCHMARKS Part 2.6)"
+ },
+ "exposure": "The Glassbox side was already scored against HCD permit counts (D-075), so its designers have seen California's post-2017 ADU outcomes."
+}
