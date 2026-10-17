@@ -66,6 +66,90 @@ parameters:
     evidence: judgment
     last_reviewed: 2026-10-17
 
+  - id: lsc_split_factor_cap
+    label: "Upper bound on the value-based split pencil factor (E-098): how far a strong market's split rate may rise above Houston's citywide rate"
+    value: 2.6
+    distribution: { type: triangular, min: 2.03, mode: 2.6, max: 3.7 }
+    units: ratio to the citywide rate
+    source: >-
+      Wegmann, Baqai and Conrad (2023): Houston's inner Loop (the city's highest-value area, mean owner value 1.44 x the city's) split at 2.0-3.7 times the citywide rate per eligible lot-year, 2007-2020 (96.6% of 5,359 homes on its share of eligible lots; E-095's basis and ranges); validation/experiments/e098/factor_cap.json
+    citation: https://www.huduser.gov/portal/periodicals/cityscape/vol25num2/ch8.pdf ; validation/experiments/e098/factor_cap.json
+    rationale: No county is taken to split faster, relative to Houston's citywide market, than Houston's own core did. Not set from any check outcome.
+    evidence: derived
+    last_reviewed: 2026-10-17
+
+  - id: lsc_soc_avg_sqft_northeast
+    label: "Average floor area of new single-family homes completed, Northeast (E-098: turns a county's mean 1-unit permit valuation into a cost per sq ft)"
+    value: 2702
+    distribution: { type: fixed }
+    units: sq ft
+    source: >-
+      U.S. Census Bureau, Survey of Construction, Characteristics of New Housing: average square feet of floor area of new single-family houses completed, by region (squarefeet_cust.xls, sheet SFTotalMedAvgSqFt), mean of 2020-2024
+    citation: https://www.census.gov/construction/chars/xls/squarefeet_cust.xls
+    rationale: BPS 1-unit valuations are per average new home; the region's average size converts them to a cost per sq ft.
+    evidence: sourced
+    last_reviewed: 2026-10-17
+
+  - id: lsc_soc_avg_sqft_midwest
+    label: "Average floor area of new single-family homes completed, Midwest (E-098: turns a county's mean 1-unit permit valuation into a cost per sq ft)"
+    value: 2340
+    distribution: { type: fixed }
+    units: sq ft
+    source: >-
+      U.S. Census Bureau, Survey of Construction, Characteristics of New Housing: average square feet of floor area of new single-family houses completed, by region (squarefeet_cust.xls, sheet SFTotalMedAvgSqFt), mean of 2020-2024
+    citation: https://www.census.gov/construction/chars/xls/squarefeet_cust.xls
+    rationale: BPS 1-unit valuations are per average new home; the region's average size converts them to a cost per sq ft.
+    evidence: sourced
+    last_reviewed: 2026-10-17
+
+  - id: lsc_soc_avg_sqft_south
+    label: "Average floor area of new single-family homes completed, South (E-098: turns a county's mean 1-unit permit valuation into a cost per sq ft)"
+    value: 2482
+    distribution: { type: fixed }
+    units: sq ft
+    source: >-
+      U.S. Census Bureau, Survey of Construction, Characteristics of New Housing: average square feet of floor area of new single-family houses completed, by region (squarefeet_cust.xls, sheet SFTotalMedAvgSqFt), mean of 2020-2024
+    citation: https://www.census.gov/construction/chars/xls/squarefeet_cust.xls
+    rationale: BPS 1-unit valuations are per average new home; the region's average size converts them to a cost per sq ft.
+    evidence: sourced
+    last_reviewed: 2026-10-17
+
+  - id: lsc_soc_avg_sqft_west
+    label: "Average floor area of new single-family homes completed, West (E-098: turns a county's mean 1-unit permit valuation into a cost per sq ft)"
+    value: 2424
+    distribution: { type: fixed }
+    units: sq ft
+    source: >-
+      U.S. Census Bureau, Survey of Construction, Characteristics of New Housing: average square feet of floor area of new single-family houses completed, by region (squarefeet_cust.xls, sheet SFTotalMedAvgSqFt), mean of 2020-2024
+    citation: https://www.census.gov/construction/chars/xls/squarefeet_cust.xls
+    rationale: BPS 1-unit valuations are per average new home; the region's average size converts them to a cost per sq ft.
+    evidence: sourced
+    last_reviewed: 2026-10-17
+
+  - id: lsc_split_home_sqft
+    label: "Floor area of a home built on a split lot (E-098)"
+    value: 2483
+    distribution: { type: fixed }
+    units: sq ft
+    source: >-
+      Wegmann, Baqai and Conrad (2023), Exhibit 5: median built floor area of the newly created townhouse homes, 2,483 sq ft
+    citation: https://www.huduser.gov/portal/periodicals/cityscape/vol25num2/ch8.pdf
+    rationale: The only sourced size of homes built on split lots; it is Houston's (taller, three-story townhouses), so where split homes are smaller the build cost is overstated.
+    evidence: sourced
+    last_reviewed: 2026-10-17
+
+  - id: lsc_bps_share_northeast
+    label: "Census permit valuation as a share of a builder's price excluding the lot, Northeast (E-098; other regions use vg_bps_share_of_structure_price)"
+    value: 0.63
+    distribution: { type: triangular, min: 0.51, mode: 0.63, max: 0.76 }
+    units: ratio
+    source: >-
+      value_gap.yaml vg_bps_share_of_structure_price evidence: 0.63 in the Northeast in 2015 (Characteristics of New Housing 2015 and BPS; 0.88-0.90 elsewhere); 0.51-0.76 in Allegheny County, PA, against Survey of Construction Northeast contract prices (2024-25; validation/cost_floor_check.json)
+    citation: assumptions/value_gap.yaml (vg_bps_share_of_structure_price) ; validation/cost_floor_check.json
+    rationale: A region-varying share (no county-level share exists in an admissible source); used only by the split pencil test, so production is unchanged.
+    evidence: derived
+    last_reviewed: 2026-10-17
+
   - id: lsc_houston_homes_per_split_lot
     label: "Homes on one split lot in Houston (the rate's lot yield; rounded per draw, at most 4; E-093)"
     value: 3.85

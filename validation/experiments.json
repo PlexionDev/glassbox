@@ -3079,6 +3079,38 @@
    },
    "note": "ADOPTED under the registered rule (goldens, tests, levers.validate, Rules Gate, the SB 9 cross-county check, lever 2 inside E-079's band). California SB 9 activity is consistent with the value-based pencil test across counties (rises with county home values; follows the mechanism's county pattern, 0.60 vs E-095's 0.34), but weakly: see review_disclosures. On T5 it explains only part of the gradient: beyond-Loop homes are worth 0.87 of the city's, which cuts splits there to about 0.77 of the citywide rate, not to the twentieth observed; the rest follows distance to downtown and neighbourhood redevelopment, which county or area values do not carry (the paper's logit). The SB 9 counts are sparse free-text tags (18 of 47 counties).",
    "closed": "2026-10-17"
+  },
+  {
+   "id": "E-098",
+   "date": "2026-10-17",
+   "stage": "D fix (W9, E-096 defects)",
+   "role": "tuning",
+   "title": "W9: cap the value-based split pencil factor from evidence, size the build cost to the split home, region-varying BPS share; SB 9 checks re-run (first-year check now gating)",
+   "hypothesis": "E-096's factor could reach 1/anchor (5-50) and priced the split home at the county's average new-home valuation with one BPS share (0.88). (a) Cap: the only sourced observation of how far a strong submarket splits above the citywide rate is Houston's inner Loop (the city's highest-value area), at 2.03-3.7 times the citywide rate per eligible lot-year (mode 2.6; pipeline/e098_factor_cap.py, published counts on E-095's basis; no check outcome used). (b) Build cost = the county's 1-unit valuation per home / its region's average new-home size (SOC 2020-2024: Northeast 2,702, Midwest 2,340, South 2,482, West 2,424 sq ft) x the split home's size (Wegmann, Baqai and Conrad 2023: median 2,483 sq ft). (c) BPS share by region: Northeast triangular 0.51/0.63/0.76 (value_gap.yaml evidence: SOC 2015 Northeast 0.63; Allegheny 0.51-0.76), elsewhere vg_bps_share_of_structure_price; no county-level share exists in an admissible source, so within a region it stays uniform (disclosed). Expected: California factors are capped (they were 1.4-3.5 by county); PA build costs rise relative to Harris (Northeast share), so PA factors fall; the split home is close to the average new-home size in every region (0.92-1.06), so (b) moves little. The first-year SB 9 check failed under E-096 (about 3.7x); with the cap it is expected to stay high (the cap's mode, 2.6, is near the California cities' factors), so E-098 may FAIL it.",
+   "change": "model/src/lotSizeCap.ts: censusRegion, splitBuildPerHome, cap on the applied factor (Math.min(lsc_split_factor_cap, ...)); SplitReference.stateFips. cli/run.ts: reference stateFips 48; the case path sizes the build cost when the overlay has the size parameters. assumptions/levers/lot_size_caps.yaml: lsc_split_factor_cap, lsc_soc_avg_sqft_{northeast,midwest,south,west}, lsc_split_home_sqft, lsc_bps_share_northeast. validation/experiments/e098/houston_refit/ (E-096 copy + size parameters). Tests: cap never exceeded; Northeast share direction. Scripts: pipeline/e098_factor_cap.py (run before registration: published counts only), pipeline/e098_first_year_check.py.",
+   "commands": [
+    "uv run --frozen python -m pipeline.e098_factor_cap --out validation/experiments/e098/factor_cap.json",
+    "T5: node cli/run.ts --state 48 --sensitivity skip --out-dir outputs/w9e/t5_after --as-of 2013-04-23 --data-dir data/asof/houston_lot_size_2013 --refit validation/experiments/e098/houston_refit --set horizon_start_year=2014 --place 4835000 --place-county 48201 --place-structure 1 --place-components lot_size --lot-size 48201 --set horizon_years=7 (before: outputs/w9c/t5_after, E-096)",
+    "Lever 2: node cli/run.ts --state {42,33,06} --sensitivity skip --out-dir outputs/w9e/after_<state> --lot-size-cap ks_sb418 (before: outputs/w9c/after_<state>, E-096)",
+    "uv run --frozen python -m pipeline.e096_sb9_counties --raw <scratch apr dir, cached response> --after outputs/w9e/after_06/run_06.json --before outputs/w9c/before_06/run_06.json --out validation/experiments/e098/sb9_counties.json",
+    "uv run --frozen python -m pipeline.e098_first_year_check --ca-run outputs/w9e/after_06/run_06.json --out validation/experiments/e098/sb9_first_year.json",
+    "make golden; make golden-ci; make test; uv run python -m levers.validate; make rules-check"
+   ],
+   "expected": "Goldens byte-identical. SB 9 county check (E-096 rule) still passes (ranks barely move). SB 9 first-year check likely FAILS (scaled median still about 3x the observed). T5 essentially unchanged (factor below 1, same county both sides; the size ratio in the South is about 1.0). PA falls (Northeast BPS share), NH falls too; Philadelphia-suburb gains shrink.",
+   "rule": "ADOPT only if all hold: (1) make golden and make golden-ci match with no --accept; (2) make test passes; (3) levers.validate and the Rules Gate pass; (4) E-096's SB 9 county check, its rule unchanged (pipeline/e096_sb9_counties.py, same cached response): (a) Spearman(observed, median value) 90% interval above 0 and (b) Spearman(observed, E-098 mechanism) >= 0.3 with its 90% interval above 0; (5) GATING NOW: the E-093/E-095 SB 9 first-year check with the E-098 factor (pipeline/e098_first_year_check.py): the observed 13-city rate inside the scaled 80% range; (6) lever 2 on live PA and NH: plausibility checks true, NH tx_sb15 = 0, PA ks_sb418 and me_ld1829 within 0.1%-10% of baseline. T5 reported, not gating. FAIL on any: E-098 not adopted and reported; the coordinator decides between E-095-only behaviour and taking E-096+E-098 to Paul.",
+   "disclosures": "Before registration: the cap's derivation (published counts) and the SOC sizes were computed; the E-096 results (California factors 1.4-3.5, the first-year check failing at about 3.7x) were known, so the expected failure is stated above; the cap was not chosen to pass or fail any check (it is the inner-Loop ratio on E-095's basis). Split-home size is Houston's (the only sourced split-home size).",
+   "registered": "2026-10-17",
+   "decisions": "D-134",
+   "before": {
+    "source": "E-096 results (outputs/w9c/after_*, t5_after)",
+    "T5_gross": "1,203 (630-2,099), 6.60x",
+    "sb9_counties": "PASS (0.507 value; 0.602 mechanism)",
+    "sb9_first_year_with_E096_factor": "FAIL: 0.145-0.522 (median 0.274) vs 0.074 (non-gating then)",
+    "PA_ks_sb418": "2,964 (1,483-5,335), 2.17%",
+    "PA_me_ld1829": "2,068",
+    "NH_ks_sb418": "485 (237-903)",
+    "NH_me_ld1829": "348"
+   }
   }
  ]
 }

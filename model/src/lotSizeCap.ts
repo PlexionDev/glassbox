@@ -119,7 +119,32 @@ export function splitPencilFactor(yPlace: number, yRef: number, anchor: number, 
 }
 
 /** The citywide Houston market the split rate was counted in (E-096): Harris County's ACS median value and 1-unit permit valuation per home. */
-export interface SplitReference { name: string; medianValue: number; valuationPerHome: number }
+export interface SplitReference { name: string; medianValue: number; valuationPerHome: number; /** E-098: the reference's state FIPS (its Census region). */ stateFips?: string }
+
+/** Census regions by state FIPS (E-098: SOC new-home sizes and the BPS share of price differ by region). */
+export type CensusRegion = "northeast" | "midwest" | "south" | "west";
+const REGION_STATES: Record<CensusRegion, string[]> = {
+  northeast: ["09", "23", "25", "33", "34", "36", "42", "44", "50"],
+  midwest: ["17", "18", "19", "20", "26", "27", "29", "31", "38", "39", "46", "55"],
+  south: ["01", "05", "10", "11", "12", "13", "21", "22", "24", "28", "37", "40", "45", "47", "48", "51", "54"],
+  west: ["02", "04", "06", "08", "15", "16", "30", "32", "35", "41", "49", "53", "56"],
+};
+export function censusRegion(stateFips: string): CensusRegion {
+  for (const [r, list] of Object.entries(REGION_STATES)) if (list.includes(stateFips)) return r as CensusRegion;
+  throw new Error(`no Census region for state ${stateFips}`);
+}
+
+/**
+ * E-098: build cost of the home a split actually builds. The county's mean 1-unit permit valuation is for its average
+ * new single-family home, so it is turned into a cost per sq ft with the region's average new-home size (SOC
+ * 2020-2024) and multiplied by the split home's size (Wegmann, Baqai and Conrad 2023: median 2,483 sq ft), then grossed
+ * up to a builder's price with the region's BPS share of price (Northeast lower, value_gap.yaml evidence).
+ */
+export function splitBuildPerHome(valuationPerHome: number, region: CensusRegion, p: Draws, d: number): number {
+  const size = get(p, `lsc_soc_avg_sqft_${region}`)[d]!;
+  const share = region === "northeast" ? get(p, "lsc_bps_share_northeast")[d]! : get(p, "vg_bps_share_of_structure_price")[d]!;
+  return (valuationPerHome / size) * get(p, "lsc_split_home_sqft")[d]! / share;
+}
 
 export function runLotSizeCap(args: {
   counties: CountyContext[];
@@ -195,7 +220,8 @@ export function runLotSizeCap(args: {
   // E-096 value-based pencil test (only with a split reference).
   const ref = args.splitReference;
   if (ref && !(args.caValuationPerHome! > 0 && ref.medianValue > 0 && ref.valuationPerHome > 0)) throw new Error("lot-size cap: split reference needs a median value, a valuation per home and caValuationPerHome");
-  const bps = ref ? g("vg_bps_share_of_structure_price") : undefined;
+  const cap = ref ? g("lsc_split_factor_cap") : undefined;
+  const refRegion = ref ? censusRegion(ref.stateFips ?? "48") : undefined;
   const demo = ref ? g("lsc_demolition_per_split") : undefined, plat = ref ? g("lsc_subdivision_cost_per_split") : undefined;
   const mkt = counties.map(() => new Float64Array(D)), applied = counties.map(() => new Float64Array(D));
   const eligibleTotal = new Float64Array(D);
@@ -211,12 +237,14 @@ export function runLotSizeCap(args: {
         // E-096: one pencil test against Houston's citywide market at Houston's homes per split (calibrated there:
         // the factor is 1 at the reference's own values, so the citywide rate is unchanged); M2 (homes per lot) and the
         // market part are reported separately and multiply to about the applied factor.
-        const build = (c.costScaler * args.caValuationPerHome!) / bps![d]!, buildR = ref.valuationPerHome / bps![d]!;
+        // E-098: build cost sized to the split home, with the region's BPS share; the applied factor is capped.
+        const build = splitBuildPerHome(c.costScaler * args.caValuationPerHome!, censusRegion(c.geoid.slice(0, 2)), params, d);
+        const buildR = splitBuildPerHome(ref.valuationPerHome, refRegion!, params, d);
         const y = (v: number, b: number, u: number) => splitValueYield(v, b, u, landFactor[d]!, fees[d]!, demo![d]!, plat![d]!);
         const yCV = y(c.medianValue, build, uV), yCH = y(c.medianValue, build, uH), yRH = y(ref.medianValue, buildR, uH);
         m2[i]![d] = splitPencilFactor(yCV, yCH, anchor[d]!, sigma[d]!);
         mkt[i]![d] = splitPencilFactor(yCH, yRH, anchor[d]!, sigma[d]!);
-        applied[i]![d] = splitPencilFactor(yCV, yRH, anchor[d]!, sigma[d]!);
+        applied[i]![d] = Math.min(cap![d]!, splitPencilFactor(yCV, yRH, anchor[d]!, sigma[d]!));
         rate[d] = rateH[d]! * (uV / uH) * applied[i]![d]!;
       } else {
         const yV = c.medianValue > 0 && c.medianGrossRent > 0 ? yieldAt(c, uV, d) : 0;

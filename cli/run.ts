@@ -61,6 +61,8 @@ import {
   runLotSizeCap,
   splitValueYield,
   splitPencilFactor,
+  splitBuildPerHome,
+  censusRegion,
   LOT_SIZE_CAP_VARIANTS,
   TX_SB15_COVERED_PLACES,
   roundHomes,
@@ -1130,11 +1132,14 @@ async function main(): Promise<void> {
     let splitFactor: Float64Array | undefined;
     if (byCounty && params.has("ls_split_value_ratio_place")) {
       const ratio = get(params, "ls_split_value_ratio_place"), bps = get(params, "vg_bps_share_of_structure_price"), landF = get(params, "ls_land_to_median_value");
+      // E-098 (only when the overlay gives the split-home size): build cost sized to the split home (splitBuildPerHome).
+      const sized = params.has("lsc_split_home_sqft") && params.has("lsc_soc_avg_sqft_south");
       const fees = get(params, "ls_fees_per_home"), demo = get(params, "ls_demolition_per_split"), plat = get(params, "ls_subdivision_cost_per_split");
       const anchor = get(params, "ls_share_penciling_reference"), sigma = get(params, "yield_dispersion");
       const v = ra.median_value_usd, valuation1 = rc.costScaler * refValuation1;
       splitFactor = Float64Array.from({ length: draws }, (_, d) => {
-        const y = (val: number) => splitValueYield(val, valuation1 / bps[d]!, u(d), landF[d]!, fees[d]!, demo[d]!, plat[d]!);
+        const build = sized ? splitBuildPerHome(valuation1, censusRegion(refGeoid.slice(0, 2)), params, d) : valuation1 / bps[d]!;
+        const y = (val: number) => splitValueYield(val, build, u(d), landF[d]!, fees[d]!, demo[d]!, plat[d]!);
         return splitPencilFactor(y(v * ratio[d]!), y(v), anchor[d]!, sigma[d]!);
       });
       const g = values["place-county"]!, sh = byCounty.get(g)!;
@@ -1208,7 +1213,7 @@ async function main(): Promise<void> {
     // median value and 1-unit permit valuation per home; loaded from the national tables like the Portland reference).
     const hAcs = acs.get(SPLIT_REFERENCE_GEOID), hVal = valuation(permits.filter((r) => r.geoid === SPLIT_REFERENCE_GEOID), lastYear, "1");
     if (!hAcs?.median_value_usd || !Number.isFinite(hVal)) throw new Error(`--lot-size-cap: split reference ${SPLIT_REFERENCE_GEOID} (Harris County) data missing — run \`make data\``);
-    const splitReference = { name: "Houston citywide market (Harris County, TX)", medianValue: hAcs.median_value_usd, valuationPerHome: hVal };
+    const splitReference = { name: "Houston citywide market (Harris County, TX)", medianValue: hAcs.median_value_usd, valuationPerHome: hVal, stateFips: "48" };
     const run = (v: LotSizeCapVariant, t = LOT_SIZE_CAP_VARIANTS[v]) => runLotSizeCap({ counties: contexts, baselineCountyYear: baseline.countyYearDraws!, variant: v, terms: t, years, draws, params: lp, treasury10y: treasuryForProjects,
       placeShare, splitReference, caValuationPerHome: refValuation1, rateShift: shift0 / 100, costFactor: costFactorMid, premiumShift });
     const r = run(variant);

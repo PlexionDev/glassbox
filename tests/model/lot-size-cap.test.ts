@@ -22,7 +22,7 @@ function params(over: Record<string, number | number[]> = {}): Draws {
   return new Map(Object.entries(base).map(([k, v]) => [k, Array.isArray(v) ? Float64Array.from(v) : fill(v)]));
 }
 const county = (extra: Partial<CountyContext> = {}): CountyContext => ({
-  geoid: "00001", name: "Test", sfDetached: 100000, medianGrossRent: 1100, costScaler: 1, valuationPerUnit: 0, medianValue: 230000,
+  geoid: "48001", name: "Test", sfDetached: 100000, medianGrossRent: 1100, costScaler: 1, valuationPerUnit: 0, medianValue: 230000,
   valuationMultiPerUnit: 0, shareMultiUnit: 0.2, densityClass: "suburban", absorptionDraws: Float64Array.from([0.6, 0.8, 0.9, 1]), ...extra,
 });
 const years = [2027, 2028, 2029, 2030, 2031];
@@ -52,7 +52,7 @@ test("split channel closed form (KS): each county its own reference, same homes 
 test("no coverage ⇒ no homes: TX with no covered city, KS with no sewer, Idaho in a county with no city over 10,000", () => {
   assert.equal(run("tx_sb15", [county()]).state.total.p90, 0);
   assert.equal(run("tx_sb15", [county()], params(), new Map([["00002", 1]])).state.total.p90, 0);
-  assert.ok(run("tx_sb15", [county()], params(), new Map([["00001", 0.3]])).state.total.p50 > 0);
+  assert.ok(run("tx_sb15", [county()], params(), new Map([["48001", 0.3]])).state.total.p50 > 0);
   assert.equal(run("ks_sb418", [county()], params({ lsc_sewered_share_suburban: 0 })).state.total.p90, 0);
   assert.equal(run("id_s1352", [county({ densityClass: "rural" })], params({ lsc_id_city_share_rural: 0 })).state.total.p90, 0);
 });
@@ -60,7 +60,7 @@ test("no coverage ⇒ no homes: TX with no covered city, KS with no sewer, Idaho
 test("outputs never negative, for every variant and county type", () => {
   const cs = [county(), county({ geoid: "00002", densityClass: "urban", medianValue: 0 }), county({ geoid: "00003", densityClass: "rural", medianGrossRent: 500 })];
   for (const v of Object.keys(LOT_SIZE_CAP_VARIANTS) as LotSizeCapVariant[]) {
-    const r = run(v, cs, params(), new Map([["00001", 0.5]]));
+    const r = run(v, cs, params(), new Map([["48001", 0.5]]));
     for (const cy of r.countyYearDraws!) for (const yd of cy) for (const x of yd) assert.ok(x >= 0 && Number.isFinite(x));
   }
 });
@@ -150,7 +150,8 @@ test("new-subdivision closed form: baseline 1-unit × share × coverage × (penc
 });
 
 // ---------------------------------------------------------------- E-096: value-based split pencil test
-const vgParams = (over: Record<string, number | number[]> = {}) => params({ vg_bps_share_of_structure_price: 0.88, lsc_demolition_per_split: 15000, lsc_subdivision_cost_per_split: 10000, ...over });
+const vgParams = (over: Record<string, number | number[]> = {}) => params({ vg_bps_share_of_structure_price: 0.88, lsc_demolition_per_split: 15000, lsc_subdivision_cost_per_split: 10000,
+  lsc_split_factor_cap: 1000, lsc_soc_avg_sqft_northeast: 2700, lsc_soc_avg_sqft_midwest: 2340, lsc_soc_avg_sqft_south: 2480, lsc_soc_avg_sqft_west: 2420, lsc_split_home_sqft: 2480, lsc_bps_share_northeast: 0.63, ...over });
 const CA_VAL = 300000; // valuation per home at costScaler 1
 const runRef = (c: CountyContext[], ref: { medianValue: number; valuationPerHome: number }, p = vgParams()) =>
   runLotSizeCap({ counties: c, baselineCountyYear: baseline(c.length), variant: "ks_sb418", years, draws: D, params: p, treasury10y: 0.043,
@@ -186,4 +187,12 @@ test("E-096: higher build cost in the county (costScaler) lowers the splits; nev
   const ref = { medianValue: 230000, valuationPerHome: CA_VAL };
   const cheap = runRef([county({ costScaler: 0.8 })], ref), dear = runRef([county({ costScaler: 1.3 })], ref);
   for (let d = 0; d < D; d++) assert.ok(dear.split.stateTotalDraws[d]! < cheap.split.stateTotalDraws[d]! && dear.split.stateTotalDraws[d]! >= 0);
+});
+
+test("E-098: the split pencil factor never exceeds its cap, and a lower Northeast BPS share raises the build cost", () => {
+  const ref = { medianValue: 230000, valuationPerHome: CA_VAL };
+  const rich = runRef([county({ medianValue: 2000000 })], ref, vgParams({ lsc_split_factor_cap: 2.6 }));
+  for (let d = 0; d < D; d++) assert.ok(rich.splitPencilFactorDraws![0]![d]! <= 2.6 + 1e-12);
+  const south = runRef([county()], ref), ne = runRef([county({ geoid: "42001" })], ref, vgParams({ lsc_soc_avg_sqft_northeast: 2480 }));
+  for (let d = 0; d < D; d++) assert.ok(ne.split.stateTotalDraws[d]! < south.split.stateTotalDraws[d]!);
 });
