@@ -1734,6 +1734,18 @@ async function main(): Promise<void> {
       layerRuns.set(name, byKey.get(k)!);
     }
     const allLayers = layerRuns.get("all")!;
+    // Cross-check only (Paul, 2026-10-17; information, not tuning): the PDCP-sized budget restricted to Pittsburgh, as the
+    // real programme was, with no layers and with all four. Same allocation as budget_pdcp (smallest remaining gap per
+    // home first); changes no other output.
+    const pghOnly = (ls: OfficeLayer[]) => {
+      const x = runOfficeConversion({ markets: markets.filter((m) => m.key === "pittsburgh"), variant: "budget_pdcp", layers: ls, treasury10y: treasuryForProjects, years, draws, params: op });
+      const m = x.markets[0]!, f = (a: Float64Array) => { const g = finiteRange(a); return g ? { p10: Math.round(g.p10), p50: Math.round(g.p50), p90: Math.round(g.p90), draws: g.draws } : null; };
+      return { layers: ls, homes_funded_by_grant: roundRange(range(m.addedHomes)), homes_with_layers_only: roundRange(range(m.layeredHomes)),
+        grant_per_funded_home: f(x.subsidyPerAddedHomeDraws), public_money_per_home_induced: f(x.publicCostPerHomeDraws),
+        grant_spent_usd: roundRange(range(x.spendDraws)),
+        homes_with_gap_under_50000_after_layers: roundRange(range(Float64Array.from({ length: draws }, (_, d) => m.gapAfter[d]!.reduce((t, g, k) => t + (g > 0 && g <= 50000 ? m.weights[d]![k]! : 0), 0) * m.stockHomes[d]! * Math.min(1, get(op, "oc_pace_per_year")[d]! * years.length) * (markets[0]!.absorption?.[d] ?? 1)))) };
+    };
+    const pittsburghOnlyBudget = { note: "PDCP-sized budget (16.475 million USD over five years) restricted to Pittsburgh; smallest remaining gap per home first; information only, not tuned", none: pghOnly([]), all_layers: pghOnly([...OFFICE_LAYERS]) };
     const checks = {
       non_negative: Object.values(all).every((x) => [x.market, x.layered, x.added].every((s0) => s0.countyYearDraws!.every((cy) => cy.every((yd) => yd.every((u) => u >= 0)))) && x.spendDraws.every((u) => u >= 0) && x.layerCostDraws.every((u) => u >= 0)),
       no_stock_no_homes: every((d) => noStock.market.stateTotalDraws[d]! === 0 && noStock.layered.stateTotalDraws[d]! === 0 && noStock.added.stateTotalDraws[d]! === 0),
@@ -1756,7 +1768,7 @@ async function main(): Promise<void> {
     const grids = r.markets[0]!;
     const costPsf = pooledRange(sub(grids.costPerHome.map((a, d) => Float64Array.from(a, (x) => x / get(op, "oc_gsf_per_home")[d]!))), sub(grids.weights));
     const stock = JSON.parse(readFileSync(OC_STOCK, "utf8")) as Record<string, unknown>;
-    return { estimated: true as const, variant: OCV, r, all, checks, costPsf, op, stock, layerTable, layerRuns, sub };
+    return { estimated: true as const, variant: OCV, r, all, checks, costPsf, op, stock, layerTable, layerRuns, sub, pittsburghOnlyBudget };
   })() : undefined;
   const oc = officeConv?.estimated ? officeConv : undefined;
   const ocHomes = oc ? addDraws(addDraws(oc.r.market.stateTotalDraws, oc.r.layered.stateTotalDraws), oc.r.added.stateTotalDraws) : undefined;
@@ -2071,6 +2083,7 @@ async function main(): Promise<void> {
           cross_check: {
             pittsburgh_programme_homes_modeled: Object.fromEntries((Object.keys(OFFICE_CONVERSION_VARIANTS) as OfficeConversionVariant[]).map((v) => [v, roundRange(range(oc.all[v].markets.find((x) => x.key === "pittsburgh")!.addedHomes))])),
             pittsburgh_homes_with_layers_only: roundRange(range(r.markets.find((x) => x.key === "pittsburgh")!.layeredHomes)),
+            pittsburgh_only_budget: oc.pittsburghOnlyBudget,
             pittsburgh_programme: "URA Pittsburgh Downtown Conversion Program (statute register PGH-URA-PDCP-2023: the PDCP claim verified, the entry overall corrected): 16.475 million USD for 325 homes in five projects (2024: 45,139 a home; 2025: 53,456 a home), alongside tax credits and abatements. Information only: the model is not tuned to it (Paul, 2026-10-17).",
             pittsburgh_full_gap_grant_per_added_home: perMarket(oc.all.full_gap.markets.find((x) => x.key === "pittsburgh")!),
             per_unit_cost: "conversion cost per home (excluding acquisition and financing) vs Harvard JCHS slide 10 (2026-07-22, verified): 201,368 and 243,028 USD a home at 199 and 205 USD per gross sq ft, one conversion of two buildings",
