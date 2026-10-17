@@ -1,0 +1,498 @@
+{
+ "experiment": "E-074",
+ "rule": "adopt only if the mean held-out 80% interval score (three cases, each scored with (r, a, L) chosen on the other two) is below the current model's",
+ "actuals_from": {
+  "mpls_2040_2019": "validation/retrocasts/mpls_2040_2019/score.json",
+  "portland_rip_2020": "validation/retrocasts/portland_rip_2020/score.json",
+  "austin_home_2023": "validation/retrocasts/austin_home_2023/score.json"
+ },
+ "sealed_untouched": [
+  "grand_rapids_housing_now_2018",
+  "raleigh_missing_middle_2021",
+  "spokane_boca_2022"
+ ],
+ "leave_one_case_out": [
+  {
+   "held_out": "mpls_2040_2019",
+   "actual": 266.0,
+   "fit_on": [
+    "portland_rip_2020",
+    "austin_home_2023"
+   ],
+   "chosen": {
+    "r": 0.5,
+    "a": 0.5,
+    "L": 5
+   },
+   "train_mean_interval_score": 6857.5,
+   "current_model": {
+    "q": {
+     "p10": 118,
+     "p50": 378,
+     "p90": 1304
+    },
+    "interval_score": 1186.0,
+    "log_error": -0.3503,
+    "is_over_actual": 4.459,
+    "inside_80": true,
+    "run_id": "a21f322072a3"
+   },
+   "re_tuned": {
+    "q": {
+     "p10": 38,
+     "p50": 117,
+     "p90": 811
+    },
+    "interval_score": 773.0,
+    "log_error": 0.8166,
+    "is_over_actual": 2.906,
+    "inside_80": true,
+    "run_id": "45402af0f31c",
+    "baseline": {
+     "p10": 17,
+     "p50": 86,
+     "p90": 747
+    },
+    "missing_middle_added": {
+     "p10": 3,
+     "p50": 19,
+     "p90": 61,
+     "note": "units in the new buildings, less those built anyway (already in the baseline); this enters the with-reform total"
+    }
+   }
+  },
+  {
+   "held_out": "portland_rip_2020",
+   "actual": 315.0,
+   "fit_on": [
+    "mpls_2040_2019",
+    "austin_home_2023"
+   ],
+   "chosen": {
+    "r": 0.5,
+    "a": 2.0,
+    "L": 5
+   },
+   "train_mean_interval_score": 2303.0,
+   "current_model": {
+    "q": {
+     "p10": 992,
+     "p50": 2508,
+     "p90": 13533
+    },
+    "interval_score": 19311.0,
+    "log_error": -2.0719,
+    "is_over_actual": 61.305,
+    "inside_80": false,
+    "run_id": "9937032f899f"
+   },
+   "re_tuned": {
+    "q": {
+     "p10": 253,
+     "p50": 858,
+     "p90": 10135
+    },
+    "interval_score": 9882.0,
+    "log_error": -1.0,
+    "is_over_actual": 31.371,
+    "inside_80": true,
+    "run_id": "a262a8abab0e",
+    "baseline": {
+     "p10": 76,
+     "p50": 590,
+     "p90": 9418
+    },
+    "missing_middle_added": {
+     "p10": 57,
+     "p50": 160,
+     "p90": 348,
+     "note": "units in the new buildings, less those built anyway (already in the baseline); this enters the with-reform total"
+    }
+   }
+  },
+  {
+   "held_out": "austin_home_2023",
+   "actual": 507.0,
+   "fit_on": [
+    "mpls_2040_2019",
+    "portland_rip_2020"
+   ],
+   "chosen": {
+    "r": 0.5,
+    "a": 0.5,
+    "L": 5
+   },
+   "train_mean_interval_score": 5326.0,
+   "current_model": {
+    "q": {
+     "p10": 472,
+     "p50": 1129,
+     "p90": 5270
+    },
+    "interval_score": 4798.0,
+    "log_error": -0.7995,
+    "is_over_actual": 9.464,
+    "inside_80": true,
+    "run_id": "1fd115e8e293"
+   },
+   "re_tuned": {
+    "q": {
+     "p10": 82,
+     "p50": 379,
+     "p90": 3918
+    },
+    "interval_score": 3836.0,
+    "log_error": 0.2903,
+    "is_over_actual": 7.566,
+    "inside_80": true,
+    "run_id": "f6cfe574f756",
+    "baseline": {
+     "p10": 40,
+     "p50": 328,
+     "p90": 3876
+    },
+    "missing_middle_added": {
+     "p10": 16,
+     "p50": 37,
+     "p90": 85
+    }
+   }
+  }
+ ],
+ "summary": {
+  "mean_interval_score": {
+   "current_model": 8431.6667,
+   "leave_one_case_out": 4830.3333
+  },
+  "mean_abs_log_error": {
+   "current_model": 1.0739,
+   "leave_one_case_out": 0.7023
+  },
+  "mean_interval_score_over_actual": {
+   "current_model": 25.076,
+   "leave_one_case_out": 13.9477
+  },
+  "inside_80": {
+   "current_model": 2,
+   "leave_one_case_out": 3,
+   "of": 3
+  }
+ },
+ "adopt": true,
+ "fit_on_all_three": {
+  "r": 0.5,
+  "a": 0.5,
+  "L": 5,
+  "mean_interval_score": 4829.3,
+  "per_case": {
+   "mpls_2040_2019": {
+    "q": {
+     "p10": 38,
+     "p50": 117,
+     "p90": 811
+    },
+    "interval_score": 773.0,
+    "log_error": 0.8166,
+    "is_over_actual": 2.906,
+    "inside_80": true
+   },
+   "portland_rip_2020": {
+    "q": {
+     "p10": 250,
+     "p50": 853,
+     "p90": 10129
+    },
+    "interval_score": 9879.0,
+    "log_error": -0.9942,
+    "is_over_actual": 31.362,
+    "inside_80": true
+   },
+   "austin_home_2023": {
+    "q": {
+     "p10": 82,
+     "p50": 379,
+     "p90": 3918
+    },
+    "interval_score": 3836.0,
+    "log_error": 0.2903,
+    "is_over_actual": 7.566,
+    "inside_80": true
+   }
+  }
+ },
+ "austin_sf3_fix_only": {
+  "q": {
+   "p10": 350,
+   "p50": 916,
+   "p90": 5094
+  },
+  "interval_score": 4744.0,
+  "log_error": -0.5906,
+  "is_over_actual": 9.357,
+  "inside_80": true,
+  "run_id": "62ed35a6df5e"
+ },
+ "interval_score_surface": {
+  "r0.5_a0.5_L3": {
+   "mpls_2040_2019": 991.0,
+   "portland_rip_2020": 11723.0,
+   "austin_home_2023": 4664.0
+  },
+  "r0.5_a0.5_L5": {
+   "mpls_2040_2019": 773.0,
+   "portland_rip_2020": 9879.0,
+   "austin_home_2023": 3836.0
+  },
+  "r0.5_a1_L3": {
+   "mpls_2040_2019": 993.0,
+   "portland_rip_2020": 11721.0,
+   "austin_home_2023": 4665.0
+  },
+  "r0.5_a1_L5": {
+   "mpls_2040_2019": 772.0,
+   "portland_rip_2020": 9881.0,
+   "austin_home_2023": 3836.0
+  },
+  "r0.5_a2_L3": {
+   "mpls_2040_2019": 990.0,
+   "portland_rip_2020": 11721.0,
+   "austin_home_2023": 4666.0
+  },
+  "r0.5_a2_L5": {
+   "mpls_2040_2019": 770.0,
+   "portland_rip_2020": 9882.0,
+   "austin_home_2023": 3836.0
+  },
+  "r0.75_a0.5_L3": {
+   "mpls_2040_2019": 994.0,
+   "portland_rip_2020": 12034.0,
+   "austin_home_2023": 4671.0
+  },
+  "r0.75_a0.5_L5": {
+   "mpls_2040_2019": 770.0,
+   "portland_rip_2020": 9953.0,
+   "austin_home_2023": 3844.0
+  },
+  "r0.75_a1_L3": {
+   "mpls_2040_2019": 992.0,
+   "portland_rip_2020": 12056.0,
+   "austin_home_2023": 4671.0
+  },
+  "r0.75_a1_L5": {
+   "mpls_2040_2019": 770.0,
+   "portland_rip_2020": 9963.0,
+   "austin_home_2023": 3844.0
+  },
+  "r0.75_a2_L3": {
+   "mpls_2040_2019": 989.0,
+   "portland_rip_2020": 12088.0,
+   "austin_home_2023": 4672.0
+  },
+  "r0.75_a2_L5": {
+   "mpls_2040_2019": 770.0,
+   "portland_rip_2020": 9983.0,
+   "austin_home_2023": 3843.0
+  },
+  "r1_a0.5_L3": {
+   "mpls_2040_2019": 991.0,
+   "portland_rip_2020": 12802.0,
+   "austin_home_2023": 4675.0
+  },
+  "r1_a0.5_L5": {
+   "mpls_2040_2019": 777.0,
+   "portland_rip_2020": 10709.0,
+   "austin_home_2023": 3845.0
+  },
+  "r1_a1_L3": {
+   "mpls_2040_2019": 991.0,
+   "portland_rip_2020": 12837.0,
+   "austin_home_2023": 4678.0
+  },
+  "r1_a1_L5": {
+   "mpls_2040_2019": 778.0,
+   "portland_rip_2020": 10729.0,
+   "austin_home_2023": 3845.0
+  },
+  "r1_a2_L3": {
+   "mpls_2040_2019": 991.0,
+   "portland_rip_2020": 12893.0,
+   "austin_home_2023": 4682.0
+  },
+  "r1_a2_L5": {
+   "mpls_2040_2019": 786.0,
+   "portland_rip_2020": 10766.0,
+   "austin_home_2023": 3842.0
+  },
+  "r1.5_a0.5_L3": {
+   "mpls_2040_2019": 1001.0,
+   "portland_rip_2020": 14123.0,
+   "austin_home_2023": 4677.0
+  },
+  "r1.5_a0.5_L5": {
+   "mpls_2040_2019": 786.0,
+   "portland_rip_2020": 11877.0,
+   "austin_home_2023": 3858.0
+  },
+  "r1.5_a1_L3": {
+   "mpls_2040_2019": 1007.0,
+   "portland_rip_2020": 14158.0,
+   "austin_home_2023": 4681.0
+  },
+  "r1.5_a1_L5": {
+   "mpls_2040_2019": 796.0,
+   "portland_rip_2020": 11926.0,
+   "austin_home_2023": 3855.0
+  },
+  "r1.5_a2_L3": {
+   "mpls_2040_2019": 1015.0,
+   "portland_rip_2020": 14195.0,
+   "austin_home_2023": 4681.0
+  },
+  "r1.5_a2_L5": {
+   "mpls_2040_2019": 802.0,
+   "portland_rip_2020": 11975.0,
+   "austin_home_2023": 3853.0
+  },
+  "r2_a0.5_L3": {
+   "mpls_2040_2019": 1017.0,
+   "portland_rip_2020": 15253.0,
+   "austin_home_2023": 4679.0
+  },
+  "r2_a0.5_L5": {
+   "mpls_2040_2019": 811.0,
+   "portland_rip_2020": 12952.0,
+   "austin_home_2023": 3866.0
+  },
+  "r2_a1_L3": {
+   "mpls_2040_2019": 1031.0,
+   "portland_rip_2020": 15317.0,
+   "austin_home_2023": 4678.0
+  },
+  "r2_a1_L5": {
+   "mpls_2040_2019": 820.0,
+   "portland_rip_2020": 12995.0,
+   "austin_home_2023": 3865.0
+  },
+  "r2_a2_L3": {
+   "mpls_2040_2019": 1038.0,
+   "portland_rip_2020": 15355.0,
+   "austin_home_2023": 4679.0
+  },
+  "r2_a2_L5": {
+   "mpls_2040_2019": 842.0,
+   "portland_rip_2020": 13054.0,
+   "austin_home_2023": 3864.0
+  },
+  "r3_a0.5_L3": {
+   "mpls_2040_2019": 1068.0,
+   "portland_rip_2020": 17273.0,
+   "austin_home_2023": 4673.0
+  },
+  "r3_a0.5_L5": {
+   "mpls_2040_2019": 880.0,
+   "portland_rip_2020": 14871.0,
+   "austin_home_2023": 3891.0
+  },
+  "r3_a1_L3": {
+   "mpls_2040_2019": 1090.0,
+   "portland_rip_2020": 17334.0,
+   "austin_home_2023": 4674.0
+  },
+  "r3_a1_L5": {
+   "mpls_2040_2019": 911.0,
+   "portland_rip_2020": 14951.0,
+   "austin_home_2023": 3890.0
+  },
+  "r3_a2_L3": {
+   "mpls_2040_2019": 1130.0,
+   "portland_rip_2020": 17433.0,
+   "austin_home_2023": 4675.0
+  },
+  "r3_a2_L5": {
+   "mpls_2040_2019": 947.0,
+   "portland_rip_2020": 15051.0,
+   "austin_home_2023": 3890.0
+  },
+  "r4_a0.5_L3": {
+   "mpls_2040_2019": 1144.0,
+   "portland_rip_2020": 19234.0,
+   "austin_home_2023": 4702.0
+  },
+  "r4_a0.5_L5": {
+   "mpls_2040_2019": 965.0,
+   "portland_rip_2020": 16762.0,
+   "austin_home_2023": 3918.0
+  },
+  "r4_a1_L3": {
+   "mpls_2040_2019": 1186.0,
+   "portland_rip_2020": 19311.0,
+   "austin_home_2023": 4700.0
+  },
+  "r4_a1_L5": {
+   "mpls_2040_2019": 1000.0,
+   "portland_rip_2020": 16854.0,
+   "austin_home_2023": 3919.0
+  },
+  "r4_a2_L3": {
+   "mpls_2040_2019": 1233.0,
+   "portland_rip_2020": 19425.0,
+   "austin_home_2023": 4702.0
+  },
+  "r4_a2_L5": {
+   "mpls_2040_2019": 1071.0,
+   "portland_rip_2020": 16901.0,
+   "austin_home_2023": 3919.0
+  },
+  "r5_a0.5_L3": {
+   "mpls_2040_2019": 1234.0,
+   "portland_rip_2020": 21126.0,
+   "austin_home_2023": 4752.0
+  },
+  "r5_a0.5_L5": {
+   "mpls_2040_2019": 1069.0,
+   "portland_rip_2020": 18694.0,
+   "austin_home_2023": 3952.0
+  },
+  "r5_a1_L3": {
+   "mpls_2040_2019": 1263.0,
+   "portland_rip_2020": 21272.0,
+   "austin_home_2023": 4744.0
+  },
+  "r5_a1_L5": {
+   "mpls_2040_2019": 1119.0,
+   "portland_rip_2020": 18803.0,
+   "austin_home_2023": 3954.0
+  },
+  "r5_a2_L3": {
+   "mpls_2040_2019": 1348.0,
+   "portland_rip_2020": 21357.0,
+   "austin_home_2023": 4736.0
+  },
+  "r5_a2_L5": {
+   "mpls_2040_2019": 1228.0,
+   "portland_rip_2020": 18899.0,
+   "austin_home_2023": 3949.0
+  }
+ },
+ "grid": {
+  "r": [
+   0.5,
+   0.75,
+   1.0,
+   1.5,
+   2.0,
+   3.0,
+   4.0,
+   5.0
+  ],
+  "a": [
+   0.5,
+   1.0,
+   2.0
+  ],
+  "L": [
+   3,
+   5
+  ]
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "label": "post hoc: added after the result, not part of the registered rule",
+ "loco_with_L3_a1_fixed": {
+  "folds": {
+   "mpls_2040_2019": {
+    "chosen": "r0.5_a1_L3",
+    "held_out_interval_score": 993.0
+   },
+   "portland_rip_2020": {
+    "chosen": "r0.5_a1_L3",
+    "held_out_interval_score": 11721.0
+   },
+   "austin_home_2023": {
+    "chosen": "r0.5_a1_L3",
+    "held_out_interval_score": 4665.0
+   }
+  },
+  "mean": 5793.0,
+  "current_model_mean": 8431.6667
+ },
+ "anchor_spread_of_three_case_mean_by_r_L": {
+  "r0.5_L3": 0.7,
+  "r0.5_L5": 0.3,
+  "r0.75_L3": 16.7,
+  "r0.75_L5": 9.7,
+  "r1_L3": 32.7,
+  "r1_L5": 21.0,
+  "r1.5_L3": 30.0,
+  "r1.5_L5": 36.3,
+  "r2_L3": 41.0,
+  "r2_L5": 43.7,
+  "r3_L3": 74.7,
+  "r3_L5": 82.0,
+  "r4_L3": 93.3,
+  "r4_L5": 82.0,
+  "r5_L3": 109.7,
+  "r5_L5": 120.3
+ },
+ "anchor_spread_max": 120.3,
+ "start_level_share_of_gain_at_r0.5_a1": 0.267,
+ "production_what_if_missing_middle_p10_p50_p90": {
+  "PA_a1": [
+   950,
+   1690,
+   2749
+  ],
+  "NH_a1": [
+   119,
+   235,
+   410
+  ],
+  "PA_a05": [
+   876,
+   1602,
+   2646
+  ],
+  "NH_a05": [
+   109,
+   222,
+   392
+  ]
+ },
+ "c0_note": "Austin's current-model re-run differs from its pre-registered score only through E-073's parking cost, which its overlay does not set; Minneapolis and Portland reproduce their scores exactly."
+}

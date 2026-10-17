@@ -291,6 +291,7 @@ Glassbox is built for legislative staff, state housing agencies and analysts who
 1. **Counting votes or scoring legislators.** District figures are county and place estimates shared out by population (D-081). They say nothing about a member's position or record.
 2. **Single-number fiscal or budget scoring.** The tool does not estimate revenue, fees forgone or infrastructure costs, and its results are ranges, not point values.
 3. **Places, reform types or conditions outside the tested range.** The method has been checked on very few past reforms. Results for a reform type with no back-test (transit-oriented density, structural limit 14), for very small places, or under conditions unlike recent years have less support than their ranges suggest.
+4. **Missing middle runs high in the city retrocasts.** Minneapolis came in about 1.4× below the forecast median, Portland about 8× below (outside its range) and Austin about 2.3× below (E-074, D-113). Part of the gap is measurement: the scored outcome counts units in 2–4 unit buildings, which misses much of what the model counts as middle housing. A re-tune fitted to that count passed its test but was not adopted for that reason. *Likely bias: over* for missing-middle results.
 
 **How to read the ranges**
 

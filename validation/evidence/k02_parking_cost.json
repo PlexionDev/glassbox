@@ -353,8 +353,8 @@
    "glassbox": {
     "id": "parking_cost_per_space"
    },
-   "action": "justified (D-106)",
-   "action_note": "Glassbox's central $10,000 sits below every structured estimate on purpose: the parameter is a mix, and most new Pennsylvania multi-home buildings outside Philadelphia and Pittsburgh park on surface lots (about $5,000 a space, BAE 2024). Its top, $30,000, matches the current hard-cost medians for a precast above-ground garage (WGI $29,900 in 2024, $33,300 in 2026) and Shoup's 2012 figures in 2025 dollars ($33,600, Schwartz 2026 Table 1). It is below the RLB-based 2025 average ($52,000), which is driven by high-cost cities (Portland $99,000) and has no Pennsylvania city. Underground ($34,000-$73,000) is outside the range by design: Pennsylvania podium and underground garages are rare outside the two big cities.",
+   "action": "maximum raised by E-073; central value justified (D-106, D-113)",
+   "action_note": "E-073 (Paul's approval, literature-based, D-113) raised the maximum from $30,000 to $52,000, the 2025 RLB-based above-ground average (Schwartz 2026; only that published figure is cited, no RLB data is stored or read). The range now covers every structured estimate (24,000-52,000) and their median (27,324). The protocol rule still flags the group because the central value ($10,000) sits below every structured estimate; that is by design: the parameter is a mix, and most new Pennsylvania multi-home buildings outside Philadelphia and Pittsburgh park on surface lots (about $5,000 a space, BAE 2024). The $52,000 average is driven by high-cost cities (Portland $99,000) and has no Pennsylvania city, so it sets the maximum, not the mode. Underground ($34,000-$73,000) stays outside by design: Pennsylvania podium and underground garages are rare outside the two big cities.",
    "result": {
     "n": 4,
     "min": 24000,
@@ -366,7 +366,7 @@
    "glassbox_range": {
     "min": 5000.0,
     "central": 10000.0,
-    "max": 30000.0,
+    "max": 52000.0,
     "how": "assumptions/scenarios.yaml:parking_cost_per_space triangular distribution"
    },
    "comparison": {

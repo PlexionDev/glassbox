@@ -1387,7 +1387,7 @@ async function main(): Promise<void> {
   mark("scenarios (main draws)");
   // σ is the decisive assumption for cost-change scenarios (D-051, D-057): rerun with it pinned.
   const pinned = (id: string, value: number): Draws => new Map([...params].map(([k, a]) => [k, k === id ? new Float64Array(a.length).fill(value) : a]));
-  const sigmaPins = [0.35, 0.57, 1.2];
+  const sigmaPins = [0.29, 0.57, 1.2]; // E-072: the low pin follows the range's lower end
   const sigmaSensitivity = (name: "fees" | "parking") => ({
     assumption: "yield_dispersion (σ): how much project returns vary within a county",
     why_decisive: "fee and parking cuts work only through cost; σ sets how many more projects pencil per 1% of cost removed",
