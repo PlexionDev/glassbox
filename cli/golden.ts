@@ -56,6 +56,9 @@ function summary(r: Run): Record<string, number | string> {
   };
   for (const sc of r.scenarios) s[`${sc.scenario}_five_year_p50`] = sc.increment_vs_baseline.five_year_total.p50;
   if (r.value_gap?.net_homes_five_year?.total) s.net_homes_p50 = r.value_gap.net_homes_five_year.total.p50;
+  // E-088: manufactured homes placed, a separate line (not in permit counts); new keys, existing ones unchanged.
+  const mh = r.value_gap?.net_homes_five_year?.manufactured_homes_placed_not_in_permit_counts;
+  if (mh) { s.mh_placed_p50 = mh.five_year.p50; s.net_homes_with_mh_placed_p50 = r.value_gap.net_homes_five_year.total_with_manufactured_homes_placed.p50; }
   if (r.value_gap?.constraint_counts) for (const [k, v] of Object.entries(r.value_gap.constraint_counts)) s[`constraint_${k}`] = v as number;
   const dem = r.demographics?.counties as Run[] | undefined;
   if (dem?.length) s.demographic_counties = dem.length;

@@ -41,9 +41,10 @@ FIPS = {
 }
 
 
-def parse(raw: bytes) -> dict[str, dict]:
+def parse(raw: bytes, years: list[int] = YEARS) -> dict[str, dict]:
     """State FIPS -> {name, shipments {year: n}, mean}. Raises if the layout changed, a state other than DC is missing,
-    or a cell holds text other than a blank or a dash."""
+    or a cell holds text other than a blank or a dash. `years` defaults to 2021-2025 (the mean is over those years;
+    other years, read by pipeline/mh_placements.py for E-088, carry no mean)."""
     ws = openpyxl.load_workbook(BytesIO(raw), data_only=True, read_only=True).worksheets[0]
     header: list | None = None
     out: dict[str, dict] = {}
@@ -56,7 +57,7 @@ def parse(raw: bytes) -> dict[str, dict]:
         if header is None or first not in FIPS:
             continue
         values = {}
-        for y in YEARS:
+        for y in years:
             col = header.index(str(y))
             v = cells[col]
             if v is None or (isinstance(v, str) and v.strip() in ("", "-")):
@@ -64,7 +65,8 @@ def parse(raw: bytes) -> dict[str, dict]:
             elif not isinstance(v, (int, float)):
                 raise SystemExit(f"{first} {y}: unexpected cell {v!r} (a suppression mark would bias the mean)")
             values[str(y)] = int(v)
-        out[FIPS[first]] = {"name": first, "shipments": values, "mean_2021_2025": round(sum(values.values()) / len(YEARS), 1)}
+        out[FIPS[first]] = {"name": first, "shipments": values,
+                            **({"mean_2021_2025": round(sum(values.values()) / len(YEARS), 1)} if years == YEARS else {})}
     missing = sorted(set(FIPS) - {"District of Columbia"} - {s["name"] for s in out.values()})
     if header is None or missing:
         raise SystemExit(f"unexpected table layout: header found {header is not None}, missing states {missing}")

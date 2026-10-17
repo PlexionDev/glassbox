@@ -16,6 +16,7 @@ function params(over: Record<string, number | number[]> = {}): Draws {
     mh_value_discount: [0.05, 0.15, 0.2, 0.3], mh_barred_share_rural: 0.2, mh_barred_share_suburban: 0.5, mh_barred_share_urban: 0.5, mh_historic_share: 0.03,
     mh_take_share_rural: 0.5, mh_take_share_suburban: 0.25, mh_take_share_urban: 0.1, mh_ramp_years: [2, 3, 3, 5],
     mh_chassis_saving_usd: [0, 5000, 7000, 10000], mh_chassis_delay_years: [1, 2, 2.5, 4], mh_home_price_usd: 124300,
+    mh_chassis_adoption_share: [0.05, 0.2, 0.4, 0.6], mh_buyer_response_factor: [0.25, 0.6, 0.8, 1],
     mod_share_1unit_northeast: 0.04, mod_share_1unit_other: 0.01, mod_code_saving_share: [0, 0.02, 0.03, 0.05],
     share_penciling_now: 0.45, yield_dispersion: [0.29, 0.57, 1, 2], ...over,
   };
@@ -82,7 +83,7 @@ test("directions: a larger value discount never raises homes; Idaho's placement 
   for (let d = 0; d < D; d++) assert.ok(Math.abs(rural.stateTotalDraws[d]! - a.stateTotalDraws[d]! * (0.1 / 0.125)) < 1e-9);
 });
 
-test("chassis (federal Sec. 301): shipments × county share × uplift, nothing before HUD's standards", () => {
+test("chassis (federal Sec. 301): shipments × county share × adoption × buyer factor × uplift, nothing before HUD's standards", () => {
   const p = params(), c = [county({ geoid: "42001" }), county({ geoid: "42003", densityClass: "rural" })];
   const r = run("road301", c, p, [0.25, 0.75]);
   const g = (id: string, d: number) => p.get(id)![d]!;
@@ -92,7 +93,7 @@ test("chassis (federal Sec. 301): shipments × county share × uplift, nothing b
       const t = h + 1 - g("mh_chassis_delay_years", d);
       const ramp = t <= 0 ? 0 : Math.min(1, t / g("mh_ramp_years", d));
       for (let i = 0; i < 2; i++) {
-        const want = 1800 * [0.25, 0.75][i]! * up * ramp * c[i]!.absorptionDraws![d]!;
+        const want = 1800 * [0.25, 0.75][i]! * g("mh_chassis_adoption_share", d) * g("mh_buyer_response_factor", d) * up * ramp * c[i]!.absorptionDraws![d]!;
         assert.ok(Math.abs(r.countyYearDraws![i]![h]![d]! - want) < 1e-9);
       }
       if (t <= 0) assert.equal(r.stateYearDraws![h]![d], 0);
@@ -169,4 +170,20 @@ test("chassis delay counts calendar years from 2027, not the position in the yea
   assert.ok(late.stateYearDraws![0]!.every((x) => x > 0));
   const early = run("road301", [county()], p, [1]);
   assert.ok(early.stateYearDraws![0]!.every((x) => x === 0) && early.stateYearDraws![1]!.every((x) => x === 0));
+});
+
+test("chassis adoption and buyer factor (E-089): none adopting gives no homes; factors below 1 never raise homes; linear in each", () => {
+  const c = [county()];
+  assert.ok(run("road301", c, params({ mh_chassis_adoption_share: 0 }), [1]).stateTotalDraws.every((x) => x === 0));
+  assert.ok(run("road301", c, params({ mh_buyer_response_factor: 0 }), [1]).stateTotalDraws.every((x) => x === 0));
+  const full = run("road301", c, params({ mh_chassis_adoption_share: 1, mh_buyer_response_factor: 1 }), [1]);
+  const half = run("road301", c, params({ mh_chassis_adoption_share: 0.5, mh_buyer_response_factor: 1 }), [1]);
+  const base = run("road301", c, params(), [1]);
+  for (let d = 0; d < D; d++) {
+    assert.ok(Math.abs(half.stateTotalDraws[d]! - 0.5 * full.stateTotalDraws[d]!) < 1e-9);
+    assert.ok(base.stateTotalDraws[d]! <= full.stateTotalDraws[d]! + 1e-9);
+  }
+  // Out-of-range draws are clamped to [0, 1].
+  const over = run("road301", c, params({ mh_chassis_adoption_share: 1.5, mh_buyer_response_factor: 2 }), [1]);
+  assert.deepEqual(Array.from(over.stateTotalDraws), Array.from(full.stateTotalDraws));
 });

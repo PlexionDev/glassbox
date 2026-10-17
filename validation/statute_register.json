@@ -2080,6 +2080,102 @@
    "notes": "Extracted PDF text cannot show strike/underline markup. The struck items ('1,000 sq ft', 'shall be') were inferred from context and the Statement of Purpose. It is unconfirmed whether 'built on a permanent chassis' in 39-4105(8) was struck. Historic districts are exempt and restrictive covenants are preserved."
   },
   {
+   "id": "NH-RSA674-32",
+   "lever": "manufactured_modular",
+   "jurisdiction": "NH",
+   "bill": "RSA 674:32 Manufactured Housing",
+   "act_name": null,
+   "session": "1983 (as amended through 2024, 23:1)",
+   "chamber_of_origin": null,
+   "status": "in force",
+   "chapter_or_public_law": "1983, 447:1; 1986, 91:2; 1987, 378:1; 1993, 158:1; 2024, 23:1",
+   "date_signed": null,
+   "effective_date": "current text eff. 2024-07-19 (2024, 23:1)",
+   "codified_at": "N.H. Rev. Stat. Ann. § 674:32",
+   "sources": [
+    {
+     "url": "https://gc.nh.gov/rsa/html/LXIV/674/674-32.htm",
+     "kind": "official RSA text (New Hampshire General Court)",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/NH-RSA674-32.htm",
+     "sha256_raw": "f7d2e03b7a641d879d3e06234fd818dcfef951228f8a2d8bcdbcd67265229383",
+     "text_file": "outputs/statute_texts/NH-RSA674-32.txt",
+     "sha256_text": "3b450f0f13f7da410d3c852ab3baa56a99952b436765498d8116330959d1e130",
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "NH current law already requires reasonable siting opportunities for manufactured housing (RSA 674:32; lever 5 limits, E-087)",
+     "primary_text_says": "I(a): municipalities shall afford reasonable and realistic opportunities for siting manufactured housing and may not exclude it completely. I(b): a municipality with land use controls allows it, in its sole discretion, (1) on individual lots in most, but not necessarily all, residential land areas, or (2) in manufactured housing parks and in subdivisions for manufactured housing on individually owned lots in most residential areas, or (3) in all three. I(c): homes on individual lots meet the lot size, frontage and other reasonable controls that single-family homes in the district must meet, with no special exception unless single-family homes need one. I(e) (2024): reasonable opportunities to expand parks existing on 2024-07-01.",
+     "quotes": [
+      {
+       "section": "RSA 674:32, I(a)",
+       "text": "shall not exclude manufactured housing completely from the municipality"
+      },
+      {
+       "section": "RSA 674:32, I(b)(1)",
+       "text": "On individual lots in most, but not necessarily all, land areas and lots"
+      },
+      {
+       "section": "RSA 674:32, I(c)",
+       "text": "other reasonable controls that conventional single-family housing in the same district must meet"
+      }
+     ],
+     "verdict": "verified",
+     "clarification": "The municipality chooses: individual lots (option 1 or 3) or only parks and manufactured-housing subdivisions (option 2). A town that chose option 2 may still bar a manufactured home on an ordinary single-family lot, so the law does not by itself bound the share of single-family lots that bar them; which towns chose which option was not found in a public source."
+    }
+   ],
+   "overall_verdict": "verified",
+   "notes": "Current New Hampshire law used by lever 5 only to describe the barred-share range for New Hampshire (E-089); not encoded as a variant."
+  },
+  {
+   "id": "PA-MPC604-1968",
+   "lever": "manufactured_modular",
+   "jurisdiction": "PA",
+   "bill": "Pennsylvania Municipalities Planning Code, Act of July 31, 1968, P.L. 805, No. 247, § 604(4) (53 P.S. § 10604(4))",
+   "act_name": "Pennsylvania Municipalities Planning Code",
+   "session": "1968 (as amended)",
+   "chamber_of_origin": null,
+   "status": "in force",
+   "chapter_or_public_law": "Act 247 of 1968",
+   "date_signed": "1968-07-31",
+   "effective_date": "in force (current text read 2026-10-17)",
+   "codified_at": "53 P.S. § 10604(4)",
+   "sources": [
+    {
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?2&iFrame=true&txtType=HTM&SessYr=1968&SessInd=0&ActNum=0247.&chpt=6&subchpt=000.&sctn=4&subsctn=000.",
+     "kind": "unconsolidated statute (Pennsylvania General Assembly)",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/PA-MPC604-1968.htm",
+     "sha256_raw": "c49d37eec8047e735967c415c504e039ffb8397bee6d75030d424b9567cf66d0",
+     "text_file": "outputs/statute_texts/PA-MPC604-1968.txt",
+     "sha256_text": "aaf010d0aac547a6ea45fe0ba25b041c7d696cf23279970936ab9aa40839aa5c",
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "PA current law: zoning must provide for manufactured (mobile) homes (MPC 604(4); lever 5 limits, E-087)",
+     "primary_text_says": "Section 604 lists the purposes zoning ordinances shall be designed for. Paragraph (4): to provide for the use of land in the municipality for residential housing of various dwelling types encompassing all basic forms of housing, including single-family and two-family dwellings, a reasonable range of multifamily dwellings, mobile homes and mobile home parks; no ordinance is invalid for failing to provide for any other specific dwelling type.",
+     "quotes": [
+      {
+       "section": "§ 604(4)",
+       "text": "residential housing of various dwelling types encompassing all basic forms of housing"
+      },
+      {
+       "section": "§ 604(4)",
+       "text": "mobile homes and mobile home parks"
+      }
+     ],
+     "verdict": "verified",
+     "clarification": "A purpose clause: zoning must provide somewhere for mobile homes and mobile home parks; the text does not require them on every lot or in every single-family district, sets no siting standard (no parity with site-built homes) and does not say how much land must be provided."
+    }
+   ],
+   "overall_verdict": "verified",
+   "notes": "Current Pennsylvania law used by lever 5 only to describe the barred-share range for Pennsylvania (E-089); not encoded as a variant. The legacy legis.state.pa.us URL redirects to palegis.us, whose page loads the text in an iframe; the iframe URL was fetched directly."
+  },
+  {
    "id": "US-PL119-101-2026",
    "lever": "manufactured_modular",
    "jurisdiction": "US",

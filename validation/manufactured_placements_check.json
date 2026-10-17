@@ -1,0 +1,716 @@
+{
+ "what": "Check of implied state placements (shipments \u00d7 the region's placements \u00f7 shipments) against published MHS state placements, 2009-2013 (the last published years), and placements vs shipments (E-088)",
+ "source": "U.S. Census Bureau, Manufactured Housing Survey (HUD-sponsored; shipments from the Institute for Building Technology & Safety); US government works, public domain",
+ "sources": {
+  "shipments": {
+   "url": "https://www2.census.gov/programs-surveys/mhs/tables/time-series/annual_shipmentstostates.xlsx",
+   "sha256": "6a755916707a181784bff2a4c2407290e6af597162ea30756f33e684aa3e72ec"
+  },
+  "state_placements": {
+   "url": "https://www2.census.gov/programs-surveys/mhs/tables/time-series/place_hist.xlsx",
+   "sha256": "aecefaf5add89b7883a1c24a7b81359467ce594cd407fc4c9a8bac0623f2c9fb"
+  },
+  "region_placements": {
+   "url": "https://www2.census.gov/programs-surveys/mhs/tables/time-series/Annual_Char.xlsx",
+   "sha256": "212dff30c5d5678a567023ebe71b72c70dcde7b1c68a4038ff478f4eb118ad85"
+  }
+ },
+ "retrieved": "2026-10-17",
+ "experiment": "E-088",
+ "decision": "D-124",
+ "years": [
+  2009,
+  2010,
+  2011,
+  2012,
+  2013
+ ],
+ "note": "State placements were published through 2013 (MHS place_hist.xlsx; thousands, to 0.1); since 2014 MHS publishes placements by region only, so no later state check is possible. Shipments and placements of a year are not the same homes (a home may be placed in a later year).",
+ "placements_vs_shipments_2021_2025": {
+  "national": {
+   "2021": 0.6319,
+   "2022": 0.5379,
+   "2023": 0.6988,
+   "2024": 0.6567,
+   "2025": 0.6903
+  },
+  "by_region": {
+   "Northeast": {
+    "2021": 0.8004,
+    "2022": 0.7027,
+    "2023": 0.7762,
+    "2024": 0.7964,
+    "2025": 0.7707
+   },
+   "Midwest": {
+    "2021": 0.7841,
+    "2022": 0.65,
+    "2023": 0.7848,
+    "2024": 0.7655,
+    "2025": 0.7954
+   },
+   "South": {
+    "2021": 0.5725,
+    "2022": 0.4769,
+    "2023": 0.6714,
+    "2024": 0.6168,
+    "2025": 0.6526
+   },
+   "West": {
+    "2021": 0.7103,
+    "2022": 0.6462,
+    "2023": 0.7131,
+    "2024": 0.7245,
+    "2025": 0.7349
+   }
+  }
+ },
+ "pennsylvania_new_hampshire": {
+  "42": {
+   "fips": "42",
+   "name": "Pennsylvania",
+   "region": "Northeast",
+   "published_2009_2013": 6800.0,
+   "implied_2009_2013": 6728,
+   "shipments_2009_2013": 6747,
+   "log_error_implied": -0.0106,
+   "log_error_shipments_as_placements": -0.0078,
+   "evaluated": true
+  },
+  "33": {
+   "fips": "33",
+   "name": "New Hampshire",
+   "region": "Northeast",
+   "published_2009_2013": 700.0,
+   "implied_2009_2013": 985,
+   "shipments_2009_2013": 978,
+   "log_error_implied": 0.3414,
+   "log_error_shipments_as_placements": 0.3344,
+   "evaluated": false
+  }
+ },
+ "implied_now_pennsylvania_new_hampshire": {
+  "42": {
+   "name": "Pennsylvania",
+   "region": "Northeast",
+   "shipments_per_year_2021_2025": 1831.2,
+   "ratio": {
+    "min": 0.7027,
+    "mode": 0.7665,
+    "max": 0.8004
+   },
+   "placements_per_year_central": 1403.6
+  },
+  "33": {
+   "name": "New Hampshire",
+   "region": "Northeast",
+   "shipments_per_year_2021_2025": 321.4,
+   "ratio": {
+    "min": 0.7027,
+    "mode": 0.7665,
+    "max": 0.8004
+   },
+   "placements_per_year_central": 246.3
+  }
+ },
+ "rows": [
+  {
+   "fips": "01",
+   "name": "Alabama",
+   "region": "South",
+   "published_2009_2013": 11000.0,
+   "implied_2009_2013": 10931,
+   "shipments_2009_2013": 11097,
+   "log_error_implied": -0.0063,
+   "log_error_shipments_as_placements": 0.0088,
+   "evaluated": true
+  },
+  {
+   "fips": "02",
+   "name": "Alaska",
+   "region": "West",
+   "published_2009_2013": null,
+   "implied_2009_2013": 266,
+   "shipments_2009_2013": 256,
+   "log_error_implied": null,
+   "log_error_shipments_as_placements": null,
+   "evaluated": false
+  },
+  {
+   "fips": "04",
+   "name": "Arizona",
+   "region": "West",
+   "published_2009_2013": 4600.0,
+   "implied_2009_2013": 4661,
+   "shipments_2009_2013": 4456,
+   "log_error_implied": 0.0132,
+   "log_error_shipments_as_placements": -0.0318,
+   "evaluated": true
+  },
+  {
+   "fips": "05",
+   "name": "Arkansas",
+   "region": "South",
+   "published_2009_2013": 6900.0,
+   "implied_2009_2013": 6704,
+   "shipments_2009_2013": 6778,
+   "log_error_implied": -0.0288,
+   "log_error_shipments_as_placements": -0.0178,
+   "evaluated": true
+  },
+  {
+   "fips": "06",
+   "name": "California",
+   "region": "West",
+   "published_2009_2013": 9100.0,
+   "implied_2009_2013": 8427,
+   "shipments_2009_2013": 8098,
+   "log_error_implied": -0.0768,
+   "log_error_shipments_as_placements": -0.1167,
+   "evaluated": true
+  },
+  {
+   "fips": "08",
+   "name": "Colorado",
+   "region": "West",
+   "published_2009_2013": 3000.0,
+   "implied_2009_2013": 2993,
+   "shipments_2009_2013": 2900,
+   "log_error_implied": -0.0023,
+   "log_error_shipments_as_placements": -0.0339,
+   "evaluated": true
+  },
+  {
+   "fips": "09",
+   "name": "Connecticut",
+   "region": "Northeast",
+   "published_2009_2013": null,
+   "implied_2009_2013": 440,
+   "shipments_2009_2013": 436,
+   "log_error_implied": null,
+   "log_error_shipments_as_placements": null,
+   "evaluated": false
+  },
+  {
+   "fips": "10",
+   "name": "Delaware",
+   "region": "South",
+   "published_2009_2013": 1100.0,
+   "implied_2009_2013": 1203,
+   "shipments_2009_2013": 1219,
+   "log_error_implied": 0.0896,
+   "log_error_shipments_as_placements": 0.1027,
+   "evaluated": false
+  },
+  {
+   "fips": "12",
+   "name": "Florida",
+   "region": "South",
+   "published_2009_2013": 13000.0,
+   "implied_2009_2013": 12638,
+   "shipments_2009_2013": 12830,
+   "log_error_implied": -0.0283,
+   "log_error_shipments_as_placements": -0.0132,
+   "evaluated": true
+  },
+  {
+   "fips": "13",
+   "name": "Georgia",
+   "region": "South",
+   "published_2009_2013": 7400.0,
+   "implied_2009_2013": 6584,
+   "shipments_2009_2013": 6640,
+   "log_error_implied": -0.1169,
+   "log_error_shipments_as_placements": -0.1084,
+   "evaluated": true
+  },
+  {
+   "fips": "15",
+   "name": "Hawaii",
+   "region": "West",
+   "published_2009_2013": null,
+   "implied_2009_2013": 18,
+   "shipments_2009_2013": 18,
+   "log_error_implied": null,
+   "log_error_shipments_as_placements": null,
+   "evaluated": false
+  },
+  {
+   "fips": "16",
+   "name": "Idaho",
+   "region": "West",
+   "published_2009_2013": null,
+   "implied_2009_2013": 1371,
+   "shipments_2009_2013": 1307,
+   "log_error_implied": null,
+   "log_error_shipments_as_placements": null,
+   "evaluated": false
+  },
+  {
+   "fips": "17",
+   "name": "Illinois",
+   "region": "Midwest",
+   "published_2009_2013": 4900.0,
+   "implied_2009_2013": 4345,
+   "shipments_2009_2013": 4387,
+   "log_error_implied": -0.1201,
+   "log_error_shipments_as_placements": -0.1106,
+   "evaluated": true
+  },
+  {
+   "fips": "18",
+   "name": "Indiana",
+   "region": "Midwest",
+   "published_2009_2013": 2900.0,
+   "implied_2009_2013": 3537,
+   "shipments_2009_2013": 3627,
+   "log_error_implied": 0.1985,
+   "log_error_shipments_as_placements": 0.2237,
+   "evaluated": true
+  },
+  {
+   "fips": "19",
+   "name": "Iowa",
+   "region": "Midwest",
+   "published_2009_2013": 1200.0,
+   "implied_2009_2013": 1203,
+   "shipments_2009_2013": 1228,
+   "log_error_implied": 0.0029,
+   "log_error_shipments_as_placements": 0.0231,
+   "evaluated": false
+  },
+  {
+   "fips": "20",
+   "name": "Kansas",
+   "region": "Midwest",
+   "published_2009_2013": 1700.0,
+   "implied_2009_2013": 1768,
+   "shipments_2009_2013": 1795,
+   "log_error_implied": 0.0394,
+   "log_error_shipments_as_placements": 0.0544,
+   "evaluated": false
+  },
+  {
+   "fips": "21",
+   "name": "Kentucky",
+   "region": "South",
+   "published_2009_2013": 10800.0,
+   "implied_2009_2013": 10519,
+   "shipments_2009_2013": 10634,
+   "log_error_implied": -0.0264,
+   "log_error_shipments_as_placements": -0.0155,
+   "evaluated": true
+  },
+  {
+   "fips": "22",
+   "name": "Louisiana",
+   "region": "South",
+   "published_2009_2013": 20500.0,
+   "implied_2009_2013": 21368,
+   "shipments_2009_2013": 21561,
+   "log_error_implied": 0.0415,
+   "log_error_shipments_as_placements": 0.0505,
+   "evaluated": true
+  },
+  {
+   "fips": "23",
+   "name": "Maine",
+   "region": "Northeast",
+   "published_2009_2013": 1700.0,
+   "implied_2009_2013": 1773,
+   "shipments_2009_2013": 1762,
+   "log_error_implied": 0.0418,
+   "log_error_shipments_as_placements": 0.0358,
+   "evaluated": false
+  },
+  {
+   "fips": "24",
+   "name": "Maryland",
+   "region": "South",
+   "published_2009_2013": 900.0,
+   "implied_2009_2013": 2112,
+   "shipments_2009_2013": 2221,
+   "log_error_implied": 0.8529,
+   "log_error_shipments_as_placements": 0.9033,
+   "evaluated": false
+  },
+  {
+   "fips": "25",
+   "name": "Massachusetts",
+   "region": "Northeast",
+   "published_2009_2013": null,
+   "implied_2009_2013": 445,
+   "shipments_2009_2013": 444,
+   "log_error_implied": null,
+   "log_error_shipments_as_placements": null,
+   "evaluated": false
+  },
+  {
+   "fips": "26",
+   "name": "Michigan",
+   "region": "Midwest",
+   "published_2009_2013": 5300.0,
+   "implied_2009_2013": 4415,
+   "shipments_2009_2013": 4577,
+   "log_error_implied": -0.1826,
+   "log_error_shipments_as_placements": -0.1467,
+   "evaluated": true
+  },
+  {
+   "fips": "27",
+   "name": "Minnesota",
+   "region": "Midwest",
+   "published_2009_2013": 1400.0,
+   "implied_2009_2013": 1691,
+   "shipments_2009_2013": 1722,
+   "log_error_implied": 0.1886,
+   "log_error_shipments_as_placements": 0.207,
+   "evaluated": false
+  },
+  {
+   "fips": "28",
+   "name": "Mississippi",
+   "region": "South",
+   "published_2009_2013": 10400.0,
+   "implied_2009_2013": 10662,
+   "shipments_2009_2013": 10783,
+   "log_error_implied": 0.0248,
+   "log_error_shipments_as_placements": 0.0362,
+   "evaluated": true
+  },
+  {
+   "fips": "29",
+   "name": "Missouri",
+   "region": "Midwest",
+   "published_2009_2013": 4200.0,
+   "implied_2009_2013": 3712,
+   "shipments_2009_2013": 3764,
+   "log_error_implied": -0.1236,
+   "log_error_shipments_as_placements": -0.1096,
+   "evaluated": true
+  },
+  {
+   "fips": "30",
+   "name": "Montana",
+   "region": "West",
+   "published_2009_2013": 1900.0,
+   "implied_2009_2013": 1993,
+   "shipments_2009_2013": 1927,
+   "log_error_implied": 0.0479,
+   "log_error_shipments_as_placements": 0.0141,
+   "evaluated": false
+  },
+  {
+   "fips": "31",
+   "name": "Nebraska",
+   "region": "Midwest",
+   "published_2009_2013": null,
+   "implied_2009_2013": 697,
+   "shipments_2009_2013": 723,
+   "log_error_implied": null,
+   "log_error_shipments_as_placements": null,
+   "evaluated": false
+  },
+  {
+   "fips": "32",
+   "name": "Nevada",
+   "region": "West",
+   "published_2009_2013": 1100.0,
+   "implied_2009_2013": 827,
+   "shipments_2009_2013": 797,
+   "log_error_implied": -0.2849,
+   "log_error_shipments_as_placements": -0.3222,
+   "evaluated": false
+  },
+  {
+   "fips": "33",
+   "name": "New Hampshire",
+   "region": "Northeast",
+   "published_2009_2013": 700.0,
+   "implied_2009_2013": 985,
+   "shipments_2009_2013": 978,
+   "log_error_implied": 0.3414,
+   "log_error_shipments_as_placements": 0.3344,
+   "evaluated": false
+  },
+  {
+   "fips": "34",
+   "name": "New Jersey",
+   "region": "Northeast",
+   "published_2009_2013": 800.0,
+   "implied_2009_2013": 848,
+   "shipments_2009_2013": 844,
+   "log_error_implied": 0.058,
+   "log_error_shipments_as_placements": 0.0535,
+   "evaluated": false
+  },
+  {
+   "fips": "35",
+   "name": "New Mexico",
+   "region": "West",
+   "published_2009_2013": 5100.0,
+   "implied_2009_2013": 5655,
+   "shipments_2009_2013": 5415,
+   "log_error_implied": 0.1033,
+   "log_error_shipments_as_placements": 0.0599,
+   "evaluated": true
+  },
+  {
+   "fips": "36",
+   "name": "New York",
+   "region": "Northeast",
+   "published_2009_2013": 6600.0,
+   "implied_2009_2013": 6622,
+   "shipments_2009_2013": 6632,
+   "log_error_implied": 0.0033,
+   "log_error_shipments_as_placements": 0.0048,
+   "evaluated": true
+  },
+  {
+   "fips": "37",
+   "name": "North Carolina",
+   "region": "South",
+   "published_2009_2013": 12600.0,
+   "implied_2009_2013": 12087,
+   "shipments_2009_2013": 12216,
+   "log_error_implied": -0.0415,
+   "log_error_shipments_as_placements": -0.031,
+   "evaluated": true
+  },
+  {
+   "fips": "38",
+   "name": "North Dakota",
+   "region": "Midwest",
+   "published_2009_2013": 4200.0,
+   "implied_2009_2013": 4914,
+   "shipments_2009_2013": 5109,
+   "log_error_implied": 0.1571,
+   "log_error_shipments_as_placements": 0.1959,
+   "evaluated": true
+  },
+  {
+   "fips": "39",
+   "name": "Ohio",
+   "region": "Midwest",
+   "published_2009_2013": 3600.0,
+   "implied_2009_2013": 3549,
+   "shipments_2009_2013": 3625,
+   "log_error_implied": -0.0143,
+   "log_error_shipments_as_placements": 0.0069,
+   "evaluated": true
+  },
+  {
+   "fips": "40",
+   "name": "Oklahoma",
+   "region": "South",
+   "published_2009_2013": 9900.0,
+   "implied_2009_2013": 8249,
+   "shipments_2009_2013": 8352,
+   "log_error_implied": -0.1824,
+   "log_error_shipments_as_placements": -0.17,
+   "evaluated": true
+  },
+  {
+   "fips": "41",
+   "name": "Oregon",
+   "region": "West",
+   "published_2009_2013": 2700.0,
+   "implied_2009_2013": 3125,
+   "shipments_2009_2013": 2974,
+   "log_error_implied": 0.1461,
+   "log_error_shipments_as_placements": 0.0967,
+   "evaluated": true
+  },
+  {
+   "fips": "42",
+   "name": "Pennsylvania",
+   "region": "Northeast",
+   "published_2009_2013": 6800.0,
+   "implied_2009_2013": 6728,
+   "shipments_2009_2013": 6747,
+   "log_error_implied": -0.0106,
+   "log_error_shipments_as_placements": -0.0078,
+   "evaluated": true
+  },
+  {
+   "fips": "44",
+   "name": "Rhode Island",
+   "region": "Northeast",
+   "published_2009_2013": null,
+   "implied_2009_2013": 44,
+   "shipments_2009_2013": 44,
+   "log_error_implied": null,
+   "log_error_shipments_as_placements": null,
+   "evaluated": false
+  },
+  {
+   "fips": "45",
+   "name": "South Carolina",
+   "region": "South",
+   "published_2009_2013": 8000.0,
+   "implied_2009_2013": 8204,
+   "shipments_2009_2013": 8330,
+   "log_error_implied": 0.0251,
+   "log_error_shipments_as_placements": 0.0404,
+   "evaluated": true
+  },
+  {
+   "fips": "46",
+   "name": "South Dakota",
+   "region": "Midwest",
+   "published_2009_2013": 1700.0,
+   "implied_2009_2013": 1803,
+   "shipments_2009_2013": 1845,
+   "log_error_implied": 0.0586,
+   "log_error_shipments_as_placements": 0.0819,
+   "evaluated": false
+  },
+  {
+   "fips": "47",
+   "name": "Tennessee",
+   "region": "South",
+   "published_2009_2013": 9700.0,
+   "implied_2009_2013": 8499,
+   "shipments_2009_2013": 8583,
+   "log_error_implied": -0.1322,
+   "log_error_shipments_as_placements": -0.1223,
+   "evaluated": true
+  },
+  {
+   "fips": "48",
+   "name": "Texas",
+   "region": "South",
+   "published_2009_2013": 41900.0,
+   "implied_2009_2013": 45358,
+   "shipments_2009_2013": 46337,
+   "log_error_implied": 0.0793,
+   "log_error_shipments_as_placements": 0.1007,
+   "evaluated": true
+  },
+  {
+   "fips": "49",
+   "name": "Utah",
+   "region": "West",
+   "published_2009_2013": 800.0,
+   "implied_2009_2013": 1038,
+   "shipments_2009_2013": 980,
+   "log_error_implied": 0.26,
+   "log_error_shipments_as_placements": 0.2029,
+   "evaluated": false
+  },
+  {
+   "fips": "50",
+   "name": "Vermont",
+   "region": "Northeast",
+   "published_2009_2013": 900.0,
+   "implied_2009_2013": 616,
+   "shipments_2009_2013": 617,
+   "log_error_implied": -0.3792,
+   "log_error_shipments_as_placements": -0.3775,
+   "evaluated": false
+  },
+  {
+   "fips": "51",
+   "name": "Virginia",
+   "region": "South",
+   "published_2009_2013": 5700.0,
+   "implied_2009_2013": 5297,
+   "shipments_2009_2013": 5327,
+   "log_error_implied": -0.0732,
+   "log_error_shipments_as_placements": -0.0677,
+   "evaluated": true
+  },
+  {
+   "fips": "53",
+   "name": "Washington",
+   "region": "West",
+   "published_2009_2013": 3700.0,
+   "implied_2009_2013": 3510,
+   "shipments_2009_2013": 3324,
+   "log_error_implied": -0.0527,
+   "log_error_shipments_as_placements": -0.1072,
+   "evaluated": true
+  },
+  {
+   "fips": "54",
+   "name": "West Virginia",
+   "region": "South",
+   "published_2009_2013": 5900.0,
+   "implied_2009_2013": 5285,
+   "shipments_2009_2013": 5337,
+   "log_error_implied": -0.1101,
+   "log_error_shipments_as_placements": -0.1003,
+   "evaluated": true
+  },
+  {
+   "fips": "55",
+   "name": "Wisconsin",
+   "region": "Midwest",
+   "published_2009_2013": 1300.0,
+   "implied_2009_2013": 1166,
+   "shipments_2009_2013": 1191,
+   "log_error_implied": -0.109,
+   "log_error_shipments_as_placements": -0.0876,
+   "evaluated": false
+  },
+  {
+   "fips": "56",
+   "name": "Wyoming",
+   "region": "West",
+   "published_2009_2013": 1500.0,
+   "implied_2009_2013": 1215,
+   "shipments_2009_2013": 1160,
+   "log_error_implied": -0.2108,
+   "log_error_shipments_as_placements": -0.257,
+   "evaluated": false
+  }
+ ],
+ "evaluation": {
+  "floor_placements_per_year": 500,
+  "states_evaluated": 28,
+  "median_abs_log_error": 0.063,
+  "median_abs_error_pct": 6.5,
+  "median_log_error": -0.0204,
+  "spearman": 0.9793,
+  "share_within_25pct": 1.0,
+  "share_within_50pct": 1.0,
+  "log_error_sd": 0.0969,
+  "pass_rule": "median |ln(implied / published)| <= ln 1.25 (0.2231) and Spearman >= 0.9",
+  "passed": true,
+  "shipments_as_placements": {
+   "median_log_error": -0.0166,
+   "median_abs_log_error": 0.0638,
+   "spearman": 0.9832
+  }
+ },
+ "region_ratio_2009_2013": {
+  "Northeast": {
+   "2009": 1.0398,
+   "2010": 1.0188,
+   "2011": 0.9058,
+   "2012": 0.9888,
+   "2013": 1.0468
+  },
+  "Midwest": {
+   "2009": 1.0499,
+   "2010": 1.0313,
+   "2011": 0.9067,
+   "2012": 0.9979,
+   "2013": 0.931
+  },
+  "South": {
+   "2009": 1.1145,
+   "2010": 1.0214,
+   "2011": 0.9108,
+   "2012": 0.9556,
+   "2013": 0.9381
+  },
+  "West": {
+   "2009": 1.1791,
+   "2010": 1.0353,
+   "2011": 1.0635,
+   "2012": 0.9997,
+   "2013": 0.9587
+  }
+ }
+}

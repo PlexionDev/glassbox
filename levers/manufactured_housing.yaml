@@ -46,8 +46,10 @@ mechanisms:
       distribution: {type: triangular, min: 0.2, mode: 0.5, max: 0.8}
       units: share of suburban single-family lots that bar a manufactured home on its own lot today
       rationale: >-
-        No public map of local manufactured-home rules was found; current state law in the run's state (PA MPC 604(4),
-        NH RSA 674:32) is not in the register and is carried by this range. Rural 0.05-0.5 (mode 0.2); take-up rural
+        No public map of local manufactured-home rules was found. Current state law is in the register (PA-MPC604-1968,
+        NH-RSA674-32) but does not bound this share: Pennsylvania's MPC 604(4) only requires zoning to provide for
+        mobile homes somewhere, and New Hampshire's RSA 674:32 lets each town choose individual lots or only parks and
+        manufactured-housing subdivisions, so the range is kept (narrowing it for NH needs which towns chose which). Rural 0.05-0.5 (mode 0.2); take-up rural
         0.2-0.8, suburban 0.1-0.5, urban 0-0.3.
   - mechanism: M2
     change: >-
@@ -63,6 +65,8 @@ mechanisms:
       - {kind: parameter, id: mh_value_discount, file: assumptions/levers/manufactured_housing.yaml}
       - {kind: parameter, id: mh_chassis_saving_usd, file: assumptions/levers/manufactured_housing.yaml}
       - {kind: parameter, id: mh_chassis_delay_years, file: assumptions/levers/manufactured_housing.yaml}
+      - {kind: parameter, id: mh_chassis_adoption_share, file: assumptions/levers/manufactured_housing.yaml, note: "E-089, judgment 0.05-0.6"}
+      - {kind: parameter, id: mh_buyer_response_factor, file: assumptions/levers/manufactured_housing.yaml, note: "E-089, judgment 0.25-1"}
       - {kind: parameter, id: mh_home_price_usd, file: assumptions/levers/manufactured_housing.yaml}
       - {kind: parameter, id: mh_ramp_years, file: assumptions/levers/manufactured_housing.yaml}
       - {kind: parameter, id: vg_bps_share_of_structure_price, file: assumptions/value_gap.yaml, note: "the value-gap lens's structure price and cost floor, same draws"}
@@ -78,7 +82,9 @@ mechanisms:
       rationale: >-
         Measured; the rest of M2 is judgment: site work 0.10-0.35 of the structure price, value discount 0.05-0.30,
         Idaho placement standards 0-0.10, chassis saving 0-10,000 USD (the often-quoted 5,000-10,000 has no public
-        measure behind it) starting 1-4 years after 2027. Per county (PA, NH live runs) the parity pencil ratio is about
+        measure behind it) starting 1-4 years after 2027, taken by an adopting share of shipments (0.05-0.6, mode 0.2,
+        anchored on the 16-22% of placements on permanent foundations or titled as real estate) with buyers responding
+        at 0.25-1 times the builders' pencil response (E-089). Per county (PA, NH live runs) the parity pencil ratio is about
         0.95-1.19 (p10-p90, median 1.06-1.07) and the pencil uplift about 6% at the median: in some draws a manufactured
         home does not pencil better than a site-built one, so the 80% range starts at 0.
 evidence:
@@ -86,12 +92,13 @@ evidence:
   reason: The price ratio is measured (Census MHS); where manufactured homes are barred, who takes them up, the value discount, site work and the chassis saving are judgment; no before/after outcome exists for any encoded law.
   provisional: false
 limits:
-  - Manufactured homes are not in Census building-permit counts; the added homes are placements, outside the model's outcome measure, and must not be added to permit totals.
-  - Current state manufactured-home law (PA MPC 604(4), NH RSA 674:32) is not in the statute register; the barred share carries it, so New Hampshire, whose law already requires reasonable siting opportunities, may be overstated.
+  - Manufactured homes are not in Census building-permit counts; the added homes are placements, outside the model's outcome measure, and must not be added to permit totals. Every run reports baseline placements on a separate net-homes line, "manufactured homes placed (not in permit counts)", with the lever's increment on its own sub-line (E-088, D-124).
+  - The chassis channel's base is shipments; since the Census survey's 2014 redesign, placements of homes sold for residential use run about 0.77 of shipments in the Northeast (2021-2025), while in 2009-2013 they were about equal (E-088), so the base may run high by up to about a quarter.
+  - "Current state manufactured-home law (PA MPC 604(4), NH RSA 674:32) is in the statute register (verified) but not encoded: neither bounds the share of single-family lots that bar manufactured homes, so the barred share carries it; New Hampshire towns that chose individual lots may already allow them (overstated there), towns that chose parks and subdivisions only may not."
   - "Not modeled: restrictive covenants and HOA rules (kept by both laws); communities and land-lease placements; Idaho's lower minimum sizes and multisection homes in multifamily zones; financing, titling and appraisal changes from chassis-free homes; Sec. 302; substitution for site-built homes that already pencil (which would lower permit counts)."
   - The response is not conditioned on the value gap (a wedge-conditional response is deferred); the value gap enters only through each county's structure share of cost, and the gap with a manufactured home is reported as a lens.
   - Equal floor area is assumed; the Census price ratio compares smaller manufactured homes with larger site-built ones, and smaller homes usually cost more per foot, so the manufactured home's cost is likely a little overstated (direction not measured). Predevelopment carry is held fixed though it would fall with the structure (small bias under).
-  - The chassis channel borrows the builders' pencil distribution as a stand-in for how manufactured-home buyers respond to price, and assumes every shipment after HUD's standards takes the saving (no adoption share); both likely bias over.
+  - The chassis channel borrows the builders' pencil distribution as a stand-in for how manufactured-home buyers respond to price, scaled by a judgment buyer-response factor (0.25-1), and gives the saving only to an adopting share of shipments (judgment 0.05-0.6); both are judgment with no measured value (E-089). With them, Pennsylvania road301 falls from 93 to 14 homes over five years (p50), New Hampshire from 17 to 3.
   - In-state runs are refused where the law is already in the baseline history (ut_sb168 in Utah, id_h800 in Idaho); a Virginia run of va_hb655 does not lower the rural barred share for agricultural districts covered since 1990.
   - County and state results only (not with --place or --as-of).
 bias:
@@ -100,8 +107,8 @@ bias:
   reason: >-
     The response is the statewide pencil shift, not one conditioned on how far site-built homes fall short; where
     nothing site-built pencils, a cheaper home type likely adds more than this. Over in New Hampshire, whose current
-    law is not encoded, and in the chassis channel (saving taken against the home price without land, every shipment
-    assumed to take it, and builders' pencil response used for buyers).
+    law is not encoded, and in the chassis channel (saving taken against the home price without land and applied to
+    shipments, which run above current-survey placements; adoption and buyer response are judgment, E-089).
 not_modeled_reason: >-
   Off by default (E-087). Parity variants are what-ifs outside Virginia and Idaho; the chassis channel is federal law
   but waits for HUD standards, so its timing is judgment.
@@ -112,7 +119,10 @@ cross_check:
     July 2026; Sec. 301 awaits HUD standards. Magnitude check against Census MHS shipments: Pennsylvania va_hb655 adds
     about 116 homes a year at maturity (p50), about 6% of the state's 2021-2025 shipments (1,831 a year) and far below
     its 1994-1999 level (6,000-7,300 a year), so the increment fits within capacity the state has used before;
-    road301 adds about 1% of five-year shipments. Crude (state totals; no causal comparison).
+    road301 adds about 1% of five-year shipments. Crude (state totals; no causal comparison). Placement logic (E-088):
+    state placements implied from shipments × the region's placements ÷ shipments matched Census's last published state
+    placements (2009-2013) within a median 6.5%, Spearman 0.98 across 28 states (pre-registered pass); Pennsylvania
+    -1.1%; New Hampshire, too small to evaluate (rounded to 100 homes), implied 41% above published.
   retrocast: null
-records: [D-105, D-123, E-087]
+records: [D-105, D-123, D-124, E-087, E-088, E-089]
 last_reviewed: "2026-10-17"
