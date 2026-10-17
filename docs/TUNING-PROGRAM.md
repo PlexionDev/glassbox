@@ -182,3 +182,4 @@ Hard stop: Model Freeze must leave enough time for documents, deck, video and th
   11. The locked test set is scored once.
 
   Levers 6–10 and the stress scenarios go in before the freeze only if they are done; otherwise they are added afterwards as separate scenarios labelled as not covered by the calibration card. W3, W5 and W7 are reporting and process items, not freeze conditions. The 2026-12-15 submission is the only fixed date, and the release audit runs 8–15 December.
+- **2026-10-17 — post-freeze candidate (Paul):** map modelled missing-middle homes to the measured 2–4 unit count (E-074, D-113), then revisit the missing-middle rate under a new pre-registration.
