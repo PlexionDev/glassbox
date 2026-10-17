@@ -28,6 +28,14 @@ None. The tool does not use any pretrained model. (An optional, off-by-default a
 
 The tool needs no API key and no hosted service to run. `make data` downloads public files from the publishers listed in [DATA_PROVENANCE.md](DATA_PROVENANCE.md) (U.S. Census Bureau, FHFA, Federal Reserve Board, U.S. DOT). The model and the app run entirely on the user's machine.
 
+# External Timestamping Tool (pre-registration only)
+
+Forecast pre-registrations (D-083) are tagged in git and also timestamped with **OpenTimestamps**. Only the SHA-256 hash of each `prereg.json` is sent to the public OpenTimestamps calendar servers; the forecast itself is never sent. That hash is later anchored in the Bitcoin blockchain, so anyone can verify that the file existed before its outcome was released.
+
+- **Tool:** `opentimestamps-client` (PyPI, LGPL-3.0). It is run as an external command through `uvx`, the same way git and gpg are run. It is **not** a dependency of Glassbox: it is not in `pyproject.toml`, `uv.lock` or the SBOM, it is not shipped, and it is not needed to set up, build, test or run the model or the app.
+- **Who uses it:** only the project maintainer, at the moment of pre-registration (`python -m pipeline.retrocast timestamp <case>`). Scoring records whether the proof verifies. The test suite mocks the tool and makes no network calls.
+- **Verifying a proof:** see D-083 for the third-party steps (`ots verify prereg.json.ots`).
+
 # FEMA Data Terms (OpenFEMA and National Risk Index)
 
 This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA (NFIP policies, https://www.fema.gov/api/open/v3/NfipPolicies, v3). This product uses the Federal Emergency Management Agency's National Risk Index dataset API or downloadable datasets but is not endorsed by FEMA (NRI v1.20, county table, bulk download). FEMA's NRI terms say users "agree not to reverse engineer, decompile, or attempt to access or derive the underlying datasets, structures, or information from these datasets" and "will cease using the data and destroy any copy you may have if requested by FEMA"; OpenFEMA's terms ask users not to re-identify individuals or publish facts that could identify them (https://www.fema.gov/about/openfema/terms-conditions). How Glassbox complies (D-055):
