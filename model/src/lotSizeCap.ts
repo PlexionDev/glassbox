@@ -180,7 +180,7 @@ export function runLotSizeCap(args: {
   };
 
   // ---------------------------------------------------------------- channel 1: lot splits (E-071 mechanism)
-  // E-099: pooled split rates by value band (splits per 1,000 eligible lot-years); z shared by every county in a draw.
+  // E-099/E-102: pooled split rates (splits per 1,000 eligible lot-years), each county's similarity-weighted prior; z shared by every county in a draw.
   const zRate = g("lsc_split_rate_z");
   const uHraw = g("lsc_houston_homes_per_split_lot");
   const uVraw = g("lsc_homes_per_split_lot");

@@ -3266,7 +3266,23 @@
     "NH_ks_sb418": "243 (82-887)",
     "NH_me_ld1829": "185 (60-648)",
     "sb9_gate": "PASS: p10 52, p50 247 (2.47x)"
-   }
+   },
+   "decision": "keep",
+   "after": {
+    "PA_NH_prior": "PA county prior means 0.044-1.865 (county median 0.084; single-family-weighted 0.41) splits per 1,000 eligible lot-years; NH 0.048-0.574 (median 0.101; weighted 0.26); was 0.88 for every county (E-099); lognormal medians are half the means",
+    "T5_in_sample_tuning": "99 (53-167), unchanged (run 4cd8fcf0a021)",
+    "sb9_gate": "primary PASS: observed 100 >= p10 24.7; p50 122.5 (1.23x, was 2.47x); secondary two-sided PASS (p90 606); neither outside the pooled data",
+    "lever2_PA_ks_sb418_5y": "1,450 (529-4,677), 1.06% (was 2,036)",
+    "lever2_PA_me_ld1829_5y": "1,044 (374-3,099) (was 1,485)",
+    "lever2_NH_ks_sb418_5y": "152 (58-422) (was 243)",
+    "lever2_NH_me_ld1829_5y": "119 (42-326) (was 185)",
+    "pa_counties": "gains: Philadelphia 21 -> 50, Delaware 63 -> 87, Allegheny 248 -> 253; largest losses Westmoreland 90 -> 23, York 87 -> 24, Lancaster 91 -> 38, Chester 88 -> 42, Luzerne 76 -> 30",
+    "plausibility_checks": "true; PA inside 0.1%-10%; NH tx_sb15 0",
+    "files": "validation/experiments/e102/evidence.json, sb9_gate.json, result.json; validation/split_rate_evidence.json",
+    "review_disclosures": "Review disclosure (E-102): exposure weighting lets Houston's two areas (528k and 616k lot-years) swamp the SB 9 cities (1k-69k): for low-density PA and NH counties Houston beyond the Loop carries 83-90% of the kernel x exposure weight and 86-96% of the borrowed splits (Bakersfield adds weight but no splits); Philadelphia's prior takes 98% of its splits from Houston's inner Loop; the SB 9 leave-one-out priors are mostly Houston's inner Loop. So the lever in practice interpolates between Houston's core and periphery by density, its low-density end is T5's own tuning count (tuning information reaches the PA and NH lever), and the gate mostly tests Houston's inner-Loop rate moved to California. The leave-one-out keeps the 15-place feature scales (the held-out city's features still shape them; small). The all-places fallback (1.11 per 1,000, driven by the inner Loop) is above almost every PA and NH county's prior (no county uses it now). A change of weighting (unweighted or per-place shrunk rates) would be a new experiment."
+   },
+   "note": "ADOPTED under the registered rule. Sparse places now borrow from similar markets: most PA and NH counties are less dense than every evidence place and borrow mainly from the lowest-density, lowest-value ones (in weight mostly Houston beyond the Loop, T5's tuning count), so their rate falls (PA weighted mean 0.41 vs 0.88); Philadelphia, Delaware and Allegheny borrow more from denser places and rise. The SB 9 gate's median falls from 2.5x to 1.2x the observed. Most PA and NH counties lie outside the evidence range on density, so their prior is an extrapolation from the nearest places; W9 stays partly fixed. Review disclosure (E-102): exposure weighting lets Houston's two areas (528k and 616k lot-years) swamp the SB 9 cities (1k-69k): for low-density PA and NH counties Houston beyond the Loop carries 83-90% of the kernel x exposure weight and 86-96% of the borrowed splits (Bakersfield adds weight but no splits); Philadelphia's prior takes 98% of its splits from Houston's inner Loop; the SB 9 leave-one-out priors are mostly Houston's inner Loop. So the lever in practice interpolates between Houston's core and periphery by density, its low-density end is T5's own tuning count (tuning information reaches the PA and NH lever), and the gate mostly tests Houston's inner-Loop rate moved to California. The leave-one-out keeps the 15-place feature scales (the held-out city's features still shape them; small). The all-places fallback (1.11 per 1,000, driven by the inner Loop) is above almost every PA and NH county's prior (no county uses it now). A change of weighting (unweighted or per-place shrunk rates) would be a new experiment.",
+   "closed": "2026-10-17"
   }
  ]
 }

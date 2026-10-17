@@ -58,7 +58,7 @@ parameters:
     last_reviewed: 2026-10-17
 
   - id: lsc_us_median_value
-    label: "U.S. median home value, ACS 2020-2024 (the run's ACS vintage), for the value bands (E-099)"
+    label: "U.S. median home value, ACS 2020-2024 (the run's ACS vintage), for the value feature of the similarity prior (E-099, E-102)"
     value: 332700
     distribution: { type: fixed }
     units: USD
