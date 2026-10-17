@@ -332,18 +332,33 @@ def test_fresh_gate_needs_rule_benchmarks_freeze_exposure_and_timestamp_field(tm
     git("add", ".")
     git("-c", "user.name=t", "-c", "user.email=test", "commit", "-qm", "a")
     assert not R.may_load_outcomes("c")  # fresh without the D-083 fields
-    full = base | {"pass_fail_rule": {}, "freeze_tag": "model-freeze-x", "exposure": [], "external_timestamp": {"reference": None},
-                   "benchmarks": {"no_reform_baseline_median": {"value": 2}, "last5_average_x_years": {"value": 3.5}}}
-    p.write_text(json.dumps(full))
-    git("-c", "user.name=t", "-c", "user.email=test", "commit", "-qam", "b")
-    assert not R.may_load_outcomes("c")  # rule without its keys: refused before any outcome is loaded
-    rule = {"abs_log_error_max": 0.69, "pit_range": [0.1, 0.9], "interval_score_80_better_than": ["no_reform_baseline_median", "last5_average_x_years"]}
-    p.write_text(json.dumps(full | {"pass_fail_rule": rule}))
-    git("-c", "user.name=t", "-c", "user.email=test", "commit", "-qam", "c")
-    assert R.may_load_outcomes("c")
-    p.write_text(json.dumps(full | {"pass_fail_rule": rule, "benchmarks": {"no_reform_baseline_median": {"value": 2}}}))
-    git("-c", "user.name=t", "-c", "user.email=test", "commit", "-qam", "d")
-    assert not R.may_load_outcomes("c")  # a benchmark the rule names is missing
+    ts = {"tag": "prereg/c", "ots_proof": "prereg.json.ots"}
+    bench = {"no_reform_baseline_median": {"value": 2}, "last5_average_x_years": {"value": 3.5},
+             "no_reform_baseline_distribution": {"quantiles": {"p10": 1, "p50": 2, "p90": 4}}}
+    full = base | {"pass_fail_rule": {}, "freeze_tag": "model-freeze-x", "exposure": [], "external_timestamp": ts, "benchmarks": bench}
+
+    def put(d, msg, proof=True):
+        p.write_text(json.dumps(d))
+        if proof:
+            _fake_proof(p)
+        git("add", ".")
+        git("-c", "user.name=t", "-c", "user.email=test", "commit", "-qam", msg)
+        return R.may_load_outcomes("c")
+
+    assert not put(full, "b")  # rule without its keys: refused before any outcome is loaded
+    rule = {"abs_log_error_max": 0.69, "pit_range": [0.1, 0.9], "interval_score_80_better_than": ["no_reform_baseline_median", "last5_average_x_years"],
+            "interval_score_80_better_than_distribution": ["no_reform_baseline_distribution"]}
+    assert put(full | {"pass_fail_rule": rule}, "c")
+    old_rule = {k: v for k, v in rule.items() if k != "interval_score_80_better_than_distribution"}
+    assert not put(full | {"pass_fail_rule": old_rule}, "c2")  # the three-condition rule is no longer accepted
+    assert not put(full | {"pass_fail_rule": rule, "benchmarks": {k: v for k, v in bench.items() if k != "last5_average_x_years"}}, "d")
+    assert not put(full | {"pass_fail_rule": rule, "benchmarks": {k: v for k, v in bench.items() if k != "no_reform_baseline_distribution"}}, "e")
+    assert not put(full | {"pass_fail_rule": rule, "external_timestamp": {"reference": None}}, "f")  # no tag / proof named
+    assert put(full | {"pass_fail_rule": rule, "run_id": "y"}, "g")
+    (p.parent / "prereg.json.ots").unlink()
+    assert not R.may_load_outcomes("c")  # fresh: the OpenTimestamps proof must exist
+    p.with_name("prereg.json.ots").write_bytes(R.OTS_MAGIC + b"\x01\x08" + bytes(32) + b"\x00")
+    assert not R.may_load_outcomes("c")  # ...and commit to this file's SHA-256
 
 
 def test_proper_scores_and_the_fresh_rule():
@@ -355,9 +370,199 @@ def test_proper_scores_and_the_fresh_rule():
     assert R.pit(q, 50) < 0.1 < R.pit(q, 150) < 0.5 < R.pit(q, 300) < 0.9 < R.pit(q, 800)
     fc = json.loads(R.FRESH.read_text())
     rule = fc["pass_fail_rule"]
-    bench = {"no_reform_baseline_median": {"value": 120}, "last5_average_x_years": {"value": 150}}
-    assert R.apply_fresh_rule(rule, q, bench, 230)["verdict"] == "pass"
+    assert rule["interval_score_80_better_than_distribution"] == ["no_reform_baseline_distribution"]
+    wide = {"no_reform_baseline_distribution": {"quantiles": {"p10": 20, "p50": 120, "p90": 900}}}
+    bench = {"no_reform_baseline_median": {"value": 120}, "last5_average_x_years": {"value": 150}} | wide
+    r = R.apply_fresh_rule(rule, q, bench, 230)
+    assert r["verdict"] == "pass" and len(r["checks"]) == 4 and r["distribution_benchmark_interval_scores_80"] == {"no_reform_baseline_distribution": 880}
     assert R.apply_fresh_rule(rule, q, bench, 600)["verdict"] == "fail"  # outside the range, log error > ln 2
-    near = {"no_reform_baseline_median": {"value": 245}, "last5_average_x_years": {"value": 150}}
+    near = {"no_reform_baseline_median": {"value": 245}, "last5_average_x_years": {"value": 150}} | wide
     r = R.apply_fresh_rule(rule, q, near, 250)  # a point benchmark this close beats the range
     assert r["verdict"] == "fail" and not r["checks"]["interval_score_beats_both_benchmarks"]
+    tight = bench | {"no_reform_baseline_distribution": {"quantiles": {"p10": 150, "p50": 200, "p90": 300}}}
+    r = R.apply_fresh_rule(rule, q, tight, 230)  # the no-reform range scores 150 < the model's 300: fails condition 4 only
+    assert r["verdict"] == "fail" and [k for k, v in r["checks"].items() if not v] == ["interval_score_beats_no_reform_distribution"]
+    with pytest.raises(SystemExit, match="missing"):
+        R.apply_fresh_rule(rule, q, {k: v for k, v in bench.items() if k != "no_reform_baseline_distribution"}, 230)
+    with pytest.raises(SystemExit, match="distribution"):
+        R.apply_fresh_rule({k: v for k, v in rule.items() if k != "interval_score_80_better_than_distribution"}, q, bench, 230)
+
+
+def test_minneapolis_would_fail_the_fourth_condition_illustration_only():
+    """D-083 amendment: tuning case Minneapolis (calibration card) beats both point benchmarks but not its own
+    no-reform baseline range: 1,186 vs 940. Illustration only; Minneapolis is not a fresh case."""
+    card = next(c for c in json.loads((R.ROOT / "validation/calibration_card.json").read_text())["retrocasts"] if c["case"] == "mpls_2040_2019")
+    y, base = card["actual"], {"p10": 22, "p50": 111, "p90": 962}  # the comparator's quantiles as recorded on the card
+    bench = {"no_reform_baseline_median": {"value": 111}, "last5_average_x_years": {"value": card["no_reform_comparator"]["last5_average_x_years"]["value"]},
+             "no_reform_baseline_distribution": {"quantiles": base}}
+    r = R.apply_fresh_rule(json.loads(R.FRESH.read_text())["pass_fail_rule"], card["forecast_80pct"], bench, y)
+    assert r["interval_score_80"] == 1186 and r["distribution_benchmark_interval_scores_80"]["no_reform_baseline_distribution"] == 940
+    assert r["checks"]["interval_score_beats_both_benchmarks"] and not r["checks"]["interval_score_beats_no_reform_distribution"]
+    assert r["verdict"] == "fail"
+
+
+# --- External timestamp (D-083 amendment): temporary repos, the ots client mocked (no network, R17) -----------------
+def _fake_proof(target, pending=True):
+    """A minimal detached .ots proof: header, SHA-256 op, the target's digest, then a stand-in body."""
+    import hashlib
+    target.with_name(target.name + ".ots").write_bytes(R.OTS_MAGIC + b"\x01\x08" + hashlib.sha256(target.read_bytes()).digest() + b"\x00stub")
+
+
+def _fake_ots(calls, verify="pending"):
+    """Stand-in for R._ots: `stamp` writes a proof; `verify`/`info` answer as a pending, attested or verified proof."""
+    def run(*args, cwd):
+        calls.append(args)
+        cmd, name = args[0], args[-1]
+        if cmd == "stamp":
+            _fake_proof(Path(cwd) / name)
+            return subprocess.CompletedProcess(args, 0, "", "Submitting to remote calendar")
+        if verify == "missing_client":
+            return subprocess.CompletedProcess(args, 127, "", "not runnable")
+        if cmd == "verify":
+            ok = verify == "verified"
+            return subprocess.CompletedProcess(args, 0 if ok else 1, "", "Success! Bitcoin block 900000 attests existence as of 2026-10-17 UTC" if ok
+                                               else "Pending confirmation in Bitcoin blockchain")
+        if cmd == "info":
+            att = "verify BitcoinBlockHeaderAttestation(900000)" if verify in ("verified", "attested") else "verify PendingAttestation('https://a.pool.opentimestamps.org')"
+            return subprocess.CompletedProcess(args, 0, f"File sha256 hash: x\n{att}\n", "")
+        return subprocess.CompletedProcess(args, 0, "", "")
+    return run
+
+
+def _pushed_prereg(tmp_path, monkeypatch, case_id="c"):
+    """A temporary repo with prereg.json committed and pushed to a local bare remote; no global or system git config."""
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(tmp_path / "no-global-config"))
+    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+    for k, v in (("GIT_AUTHOR_NAME", "t"), ("GIT_AUTHOR_EMAIL", "test"), ("GIT_COMMITTER_NAME", "t"), ("GIT_COMMITTER_EMAIL", "test")):
+        monkeypatch.setenv(k, v)
+    remote, repo = tmp_path / "remote.git", tmp_path / "repo"
+    git = lambda *a, cwd=repo: subprocess.run(["git", *a], cwd=cwd, check=True, capture_output=True, text=True).stdout.strip()
+    subprocess.run(["git", "init", "-q", "--bare", str(remote)], check=True)
+    (repo / f"validation/retrocasts/{case_id}").mkdir(parents=True)
+    git("init", "-q")
+    git("remote", "add", "origin", str(remote))
+    p = repo / f"validation/retrocasts/{case_id}/prereg.json"
+    p.write_text(json.dumps({"case_id": case_id, "label": "fresh"}))
+    git("add", ".")
+    git("commit", "-qm", "prereg")
+    git("push", "-q", "origin", "HEAD:refs/heads/main")
+    git("fetch", "-q", "origin")
+    monkeypatch.setattr(R, "ROOT", repo)
+    monkeypatch.setattr(R, "CASE_OUT", repo / "validation/retrocasts")
+    return repo, remote, git, p
+
+
+def test_ots_digest_reads_the_proof_header(tmp_path):
+    t = tmp_path / "prereg.json"
+    t.write_text("{}")
+    assert R.ots_digest(tmp_path / "prereg.json.ots") is None
+    _fake_proof(t)
+    import hashlib
+    assert R.ots_digest(tmp_path / "prereg.json.ots") == hashlib.sha256(b"{}").hexdigest()
+    (tmp_path / "prereg.json.ots").write_bytes(b"not a proof")
+    assert R.ots_digest(tmp_path / "prereg.json.ots") is None
+
+
+def test_timestamp_refuses_an_unpushed_prereg(tmp_path, monkeypatch):
+    repo, remote, git, p = _pushed_prereg(tmp_path, monkeypatch)
+    p.write_text(json.dumps({"case_id": "c", "edited": True}))
+    git("commit", "-qam", "local only")
+    calls = []
+    monkeypatch.setattr(R, "_ots", _fake_ots(calls))
+    with pytest.raises(SystemExit, match="push the pre-registration"):
+        R.timestamp("c")
+    assert calls == []
+
+
+def test_timestamp_without_a_signing_key_makes_an_unsigned_annotated_tag_and_a_proof(tmp_path, monkeypatch, capsys):
+    repo, remote, git, p = _pushed_prereg(tmp_path, monkeypatch)
+    calls = []
+    monkeypatch.setattr(R, "_ots", _fake_ots(calls))
+    assert not R.signing_key_configured(repo)
+    R.timestamp("c")
+    assert "UNSIGNED" in capsys.readouterr().err
+    commit = git("rev-parse", "HEAD")
+    assert git("cat-file", "-t", "refs/tags/prereg/c") == "tag" and git("rev-parse", "prereg/c^{commit}") == commit
+    assert git("rev-parse", "refs/tags/prereg/c", cwd=remote) == git("rev-parse", "refs/tags/prereg/c")  # pushed
+    import hashlib
+    sha = hashlib.sha256(p.read_bytes()).hexdigest()
+    assert sha in git("cat-file", "tag", "prereg/c")  # the tag message carries the file's digest
+    assert calls == [("stamp", "prereg.json")]
+    assert R.ots_digest(p.with_name("prereg.json.ots")) == sha
+    rec = json.loads(p.with_name(R.TIMESTAMP_RECORD).read_text())
+    assert rec["tag"]["signature"] == "unsigned" and rec["tag"]["signature_verifies"] is None and rec["prereg_sha256"] == sha
+    assert rec["ots"]["status_at_creation"] == "pending" and "timestamp-verify c" in rec["ots"]["upgrade_and_verify"]
+    R.timestamp("c")  # re-running reuses the tag and the matching proof: no second stamp
+    assert calls == [("stamp", "prereg.json")]
+
+
+def test_timestamp_signs_the_tag_when_a_key_is_configured(tmp_path, monkeypatch):
+    repo, remote, git, p = _pushed_prereg(tmp_path, monkeypatch)
+    monkeypatch.setattr(R, "_ots", _fake_ots([]))
+    monkeypatch.setattr(R, "signing_key_configured", lambda root=None: True)
+    issued, real = [], R._run
+
+    def run(cmd, cwd):  # no key exists here: record the signing command, then make the tag unsigned
+        if cmd[:2] == ["git", "tag"]:
+            issued.append(cmd[2])
+            cmd = [*cmd[:2], "-a", *cmd[3:]]
+        return real(cmd, cwd)
+    monkeypatch.setattr(R, "_run", run)
+    R.timestamp("c")
+    assert issued == ["-s"]
+
+
+def test_tag_state_reports_signature_and_verification(monkeypatch):
+    def fake(verify_rc):
+        def run(cmd, cwd):
+            if cmd[1:3] == ["cat-file", "-t"]:
+                return subprocess.CompletedProcess(cmd, 0, "tag\n", "")
+            if cmd[1] == "rev-parse":
+                return subprocess.CompletedProcess(cmd, 0, "abc123\n", "")
+            if cmd[1:3] == ["cat-file", "tag"]:
+                return subprocess.CompletedProcess(cmd, 0, "object abc\n\nmsg\n-----BEGIN SSH SIGNATURE-----\nx\n-----END SSH SIGNATURE-----\n", "")
+            if cmd[1] == "verify-tag":
+                return subprocess.CompletedProcess(cmd, verify_rc, "", "Good signature" if verify_rc == 0 else "no allowed signers")
+            return subprocess.CompletedProcess(cmd, 1, "", "")
+        return run
+    monkeypatch.setattr(R, "_run", fake(0))
+    s = R.tag_state("prereg/c", Path("."))
+    assert s["signature"] == "signed" and s["signature_verifies"] is True and s["commit"] == "abc123"
+    monkeypatch.setattr(R, "_run", fake(1))
+    assert R.tag_state("prereg/c", Path("."))["signature_verifies"] is False
+
+
+@pytest.mark.parametrize("mode,status", [("pending", "pending"), ("attested", "bitcoin_attested_unchecked"), ("verified", "verified"),
+                                         ("missing_client", "client_unavailable")])
+def test_ots_state_statuses_and_the_committed_proof_is_untouched(tmp_path, monkeypatch, mode, status):
+    t = tmp_path / "prereg.json"
+    t.write_text("{}")
+    assert R.ots_state(t)["status"] == "missing"
+    _fake_proof(t)
+    before = (tmp_path / "prereg.json.ots").read_bytes()
+    calls = []
+    monkeypatch.setattr(R, "_ots", _fake_ots(calls, verify=mode))
+    assert R.ots_state(t, upgrade=True)["status"] == status
+    assert calls[0][0] == "upgrade" and all(Path(c[-1]).name == "prereg.json.ots" for c in calls)
+    assert (tmp_path / "prereg.json.ots").read_bytes() == before  # upgraded only in a temporary copy
+    t.write_text('{"changed": 1}')
+    assert R.ots_state(t)["status"] == "mismatch"
+
+
+def test_score_timestamp_check_for_fresh_cases(tmp_path, monkeypatch):
+    repo, remote, git, p = _pushed_prereg(tmp_path, monkeypatch)
+    commit = git("rev-parse", "HEAD")
+    monkeypatch.setattr(R, "_ots", _fake_ots([]))
+    assert R.timestamp_check("c", commit, required=False) is None  # tuning cases: nothing to record, nothing required
+    with pytest.raises(SystemExit, match="prereg/c"):
+        R.timestamp_check("c", commit, required=True)  # no tag
+    git("tag", "-a", "-m", "x", "prereg/c", commit)
+    with pytest.raises(SystemExit, match="prereg.json.ots"):
+        R.timestamp_check("c", commit, required=True)  # tag, but no proof
+    _fake_proof(p)
+    ext = R.timestamp_check("c", commit, required=True)
+    assert ext["ots"]["status"] == "pending" and ext["tag"]["signature"] == "unsigned"  # pending and unsigned: allowed, recorded
+    git("tag", "-d", "prereg/c")
+    git("tag", "-a", "-m", "x", "prereg/c", git("commit", "--allow-empty", "-qm", "later") or git("rev-parse", "HEAD"))
+    with pytest.raises(SystemExit, match="prereg/c"):
+        R.timestamp_check("c", commit, required=True)  # a tag on another commit does not count
