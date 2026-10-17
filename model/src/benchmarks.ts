@@ -154,6 +154,8 @@ export interface ScenarioResult {
   countyTotalDraws?: Float64Array[];
   /** State total per reported year, per draw: retrocasts sum the scored years draw by draw (D-072). */
   stateYearDraws?: Float64Array[];
+  /** Per county, per reported year, per draw (same order as `counties`): city retrocasts scored on a sub-window (D-102). */
+  countyYearDraws?: Float64Array[][];
   /** Diagnostics: e.g. how often a bound was hit. */
   notes: string[];
 }
@@ -183,7 +185,7 @@ export function summarize(
   });
   const stateTotalDraws = new Float64Array(draws);
   for (let h = 0; h < H; h++) for (let d = 0; d < draws; d++) stateTotalDraws[d]! += stateYear[h]![d]!;
-  return { scenario, years, counties: out, state: { byYear: stateYear.map(range), total: range(stateTotalDraws) }, stateTotalDraws, countyTotalDraws, stateYearDraws: stateYear, notes };
+  return { scenario, years, counties: out, state: { byYear: stateYear.map(range), total: range(stateTotalDraws) }, stateTotalDraws, countyTotalDraws, stateYearDraws: stateYear, countyYearDraws: countyYear, notes };
 }
 
 /** ADU prototype per the benchmark: one detached unit, no parking, owner's lot. */

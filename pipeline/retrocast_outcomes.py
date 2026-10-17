@@ -74,10 +74,11 @@ def nh_adu_town_permits(case: dict) -> dict:
             "file": path.name, "file_sha256": sha256_of(path)}
 
 
-# Sealing exceptions (D-078, Paul): cases whose outcome may be read from region files that also hold a sealed place's
-# outcome years, through `_filtered_place_rows` only — each file is held in memory, every row but the case place's is
-# discarded unread, and nothing is written to disk or displayed.
-SEALING_EXCEPTIONS = {"mpls_2040_2019": "D-078"}
+# Sealing exceptions (D-078, D-102; Paul): cases whose outcome may be read from region files that also hold a sealed
+# place's outcome years, through `_filtered_place_rows` only — each file is held in memory, every row but the case
+# place's is discarded unread, and nothing is written to disk or displayed. D-102 adds Portland (West files 2022–2025:
+# Spokane, Montana) and Austin (South files 2024–2025: Raleigh), both TUNING cases.
+SEALING_EXCEPTIONS = {"mpls_2040_2019": "D-078", "portland_rip_2020": "D-102", "austin_home_2023": "D-102"}
 
 
 def _fetch_bytes(url: str) -> bytes:
@@ -132,7 +133,11 @@ def place_units_2_4(case: dict) -> dict:
             del data  # the whole file, other places included, is dropped here; nothing was written or shown
             if not rows:
                 raise SystemExit(f"{case['id']}: no {y} row for place {geoid}")
+            files[-1].update({"year": y, "storage": "memory only", "rows_kept": len(rows)})
             by_year[y] = sum(r["units_2"] + r["units_34"] for r in rows)
+        if SEALING_EXCEPTIONS[case["id"]] != "D-078":  # D-102 reads are logged (the D-078 score predates the log)
+            from pipeline.retrocast import log_sealed_read
+            log_sealed_read(case["id"], SEALING_EXCEPTIONS[case["id"]], "score: the case place's own outcome rows", region[0], files)
         return {"value": sum(by_year.values()), "by_year": by_year, "files_sha256": files,
                 "sealing_exception": f"{SEALING_EXCEPTIONS[case['id']]}: region files held in memory only; rows of {', '.join(blocking)} and every other place discarded unread"}
     src = {"fetch": {"places": [geoid], "years": [y0, y1]}}
