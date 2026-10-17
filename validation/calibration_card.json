@@ -483,14 +483,36 @@
     "rule_outcome": "FLAG (interval includes zero)",
     "summary": "Uninformative by construction: Glassbox's metro responses are nearly uniform (0.046-0.055), so the rank test cannot test structure.",
     "score_file": "validation/litbench/t9_saiz_elasticities/score.json"
+   },
+   {
+    "test": "t3_pew_austin",
+    "label": "literature benchmark; designers knew the published conclusion",
+    "tuning_label": "tuning",
+    "tuning_case": true,
+    "quantity": "ADU permits, City of Austin, 2015-2024; secondary: annual rate over the 2010-2014 rate",
+    "paper": {
+     "count": 2850,
+     "rate_ratio": "about 4",
+     "interval": "none reported"
+    },
+    "glassbox": {
+     "p10": 1102,
+     "p50": 3438,
+     "p90": 9541
+    },
+    "glassbox_rate_ratio": {
+     "p10": 1.807,
+     "p50": 5.636,
+     "p90": 15.641
+    },
+    "direction": "rate ratio above 1 on both sides",
+    "inside_ci": "Pew's count is inside Glassbox's 80% range",
+    "ratio": 1.21,
+    "summary": "Consistent: Glassbox's median is 1.2 times Pew's count and its rate ratio 5.6 against about 4; a tuning case with a wide range.",
+    "score_file": "validation/litbench/t3_pew_austin/score.json"
    }
   ],
   "pending": [
-   {
-    "test": "t3_pew_austin",
-    "tuning_case": true,
-    "why": "ratio proof not yet Bitcoin-confirmed"
-   },
    {
     "test": "s8_ucsd_adu",
     "why": "study unpublished; no sealed file"

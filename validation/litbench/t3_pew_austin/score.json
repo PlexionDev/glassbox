@@ -1,0 +1,90 @@
+{
+ "test_id": "t3_pew_austin",
+ "decision": "D-112 (spec), D-115 (forecast, ratio, pre-unsealing notes, score)",
+ "label": "literature benchmark; designers knew the published conclusion",
+ "tuning_label": "tuning",
+ "tuning_case": true,
+ "tuning_note": "Austin is a tuning case (D-100)",
+ "forecast": {
+  "file": "validation/litbench/t3_pew_austin/forecast.json",
+  "commit": "c4b2e357af9e2b6042a88af7096ce9df647f4dea",
+  "tag": "litbench/t3",
+  "sha256": "6c8b4e0163c873e0cab895f0451fef589d3be614060840dee5b1b7ed692c1ea2",
+  "ots": {
+   "proof": "forecast.json.ots",
+   "bitcoin_block_height": 971892,
+   "upgraded_in_commit": "55a307346b602d7d454847e22d0bb41936b7cb88"
+  }
+ },
+ "ratio_forecast": {
+  "file": "validation/litbench/t3_pew_austin/ratio.json",
+  "commit": "cc261b07ca6aea78ede6efff03395dcc00af29a0",
+  "tag": "litbench/t3-ratio",
+  "sha256": "f261039aa4ba9abcfe72b776e702e1d377fc82cd3d4178c40134aa0120c0416c",
+  "ots": {
+   "proof": "ratio.json.ots",
+   "bitcoin_block_height": 971901,
+   "upgraded_in_commit": "ea29e214ca9c3ec141ce74e82a4b0e019fe97872"
+  }
+ },
+ "pre_unseal_amendment": {
+  "commits": [
+   "0a35360c56302f6e91e1cad5bb8bd463979b4149",
+   "a57eb93badde6240bdbe25e262d2a2df8b2c0185"
+  ],
+  "t3_note_pushed": "2026-10-17T16:52:57-04:00 (origin confirmed)"
+ },
+ "sealed": {
+  "sha256": "3facc8fff569f786e77a8af7e81b5c1710369269f08aba6a91ff50ad40706d19",
+  "hash_check": "match",
+  "sealed_at": "2026-10-17T16:31:52+00:00"
+ },
+ "paper_estimate": {
+  "source": "Pew Charitable Trusts (2026-03-18), Austin article, ADU section",
+  "adu_permits_2015_2024": 2850,
+  "per_year": "more than 250",
+  "ratio_to_2010_2014_rate": "nearly four times (about 4; not given to a decimal)",
+  "interval": "none reported (descriptive counts)"
+ },
+ "glassbox": {
+  "primary_count_2015_2024": {
+   "p10": 1102,
+   "p50": 3438,
+   "p90": 9541
+  },
+  "secondary_ratio_10yr": {
+   "p10": 1.807,
+   "p50": 5.636,
+   "p90": 15.641
+  },
+  "ratio_9yr_note_only": {
+   "p50": 6.262
+  }
+ },
+ "scoring_rule": "spec.json scoring (D-112): count: direction not applicable; Pew reports no interval, so is the sealed count inside Glassbox's 80% range?; ratio = Glassbox median / sealed count. Rate ratio: on the same side of 1 as the published ratio?",
+ "result": {
+  "count": {
+   "direction": "not applicable (a level)",
+   "pew_count_inside_glassbox_80pct": true,
+   "ratio": 1.21,
+   "reading": "Glassbox's median is about 1.2 times Pew's count; Pew's count sits inside the 80% range, in its lower part"
+  },
+  "rate_ratio": {
+   "same_side_of_1": true,
+   "pew_about_4_inside_glassbox_80pct": true,
+   "glassbox_over_pew": 1.41,
+   "informational": "Pew's count over the repository's 2010-2014 rate gives (2850/10)/61.0 = 4.67, so Pew's 'nearly four times' likely uses a different base or rounding; not scored"
+  },
+  "verdict": "consistent: Pew's count is inside Glassbox's 80% range (median 1.21x) and the rate ratio is above 1 on both sides (Glassbox 5.64 against about 4)",
+  "caveat": "tuning case and fully exposed (D-100; the spec's exposure note); the range is wide (p90/p10 = 8.7), so the range check is not demanding"
+ },
+ "method_mismatches": [
+  "Window: Glassbox's 2015 is zero (ordinance in effect 2015-11-30, 2015 a bridge year); Pew counts all of 2015.",
+  "Later reforms: Pew's window includes the 2023-2024 HOME phases, which also eased ADUs; an as-of-2015 forecast excludes them, which biases Glassbox low against Pew for 2023-2024.",
+  "Scope: Pew counts all ADU permits, including lots where ADUs were already allowed before 2015; Glassbox models a by-right reform as an increment (gross, before substitution) over a no-ADU-reform baseline.",
+  "Model: Glassbox's ADU benchmark is a county model calibrated on California (partly post-2017 data), scaled to the city by its share of Travis single-family detached homes (0.6881).",
+  "Descriptive, not causal: Pew bundles reforms and demand shifts."
+ ],
+ "re_tuning": "none made",
+ "scored_at": "2026-10-17"
+}
