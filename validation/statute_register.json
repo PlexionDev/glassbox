@@ -2467,6 +2467,116 @@
    "notes": "Statutory section heading: 'Permanent enhancement of low-income housing tax credit'. Enacted text has no short title (the 'One Big Beautiful Bill Act' name is not in the law). 12% uplift applies to state ceiling dollar amounts under 42(h)(3)(C)(ii) (per-capita and small-state minimum) and is permanent. The 25% test affects only the bond-financed 4% pipeline and depends on private activity bond volume cap. Novogradac unit estimate is secondary only."
   },
   {
+   "id": "PA-HPTC-1971-XVIIH",
+   "lever": "office_conversion",
+   "jurisdiction": "PA",
+   "bill": "Tax Reform Code of 1971, Article XVII-H (Historic Preservation Incentive Tax Credit)",
+   "act_name": "Tax Reform Code of 1971",
+   "session": "Article added 2012 (P.L. 751, No. 85); amended 2019 (No. 13) and 2024 (P.L. 674, No. 56)",
+   "chamber_of_origin": null,
+   "status": "in force",
+   "chapter_or_public_law": "Act 2 of 1971, Art. XVII-H",
+   "date_signed": null,
+   "effective_date": "in force; 20 million USD limit for fiscal years after 2024-06-30",
+   "codified_at": "72 P.S. 8701-H et seq.",
+   "sources": [
+    {
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?2&iFrame=true&txtType=HTM&SessYr=1971&SessInd=0&ActNum=0002.&chpt=17H&subchpt=000.&sctn=3&subsctn=000.",
+     "kind": "unconsolidated statute (Pennsylvania General Assembly)",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/PA-HPTC-1971-XVIIH-1703.htm",
+     "sha256_raw": "b1fcad86db2b40f4def6b6b99fedbf8a050e15979a59373b188e648a003f3b53",
+     "text_file": "outputs/statute_texts/PA-HPTC-1971-XVIIH-1703.txt",
+     "sha256_text": "da92032169263fe27727b742dff97b624e3722e53f3f850ea92a54673855334d",
+     "text_capture": "curl"
+    },
+    {
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?2&iFrame=true&txtType=HTM&SessYr=1971&SessInd=0&ActNum=0002.&chpt=17H&subchpt=000.&sctn=2&subsctn=000.",
+     "kind": "unconsolidated statute (Pennsylvania General Assembly)",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/PA-HPTC-1971-XVIIH-1702.htm",
+     "sha256_raw": "44ac5176338893af8c0dfed61f5447ba2abe6fb40fad31915f8e7a7e853b9b97",
+     "text_file": "outputs/statute_texts/PA-HPTC-1971-XVIIH-1702.txt",
+     "sha256_text": "a5c3fb6caa5856062dd9c225f4996a89b2c7fea54808e7dc997d97ba1952f2dc",
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Pennsylvania historic preservation tax credit: 25% of qualified expenditures (30% for workforce housing), 500,000 USD per taxpayer per fiscal year, 20 million USD statewide per fiscal year (lever 7 layer pa_htc, E-092)",
+     "primary_text_says": "1703-H(b)(4): a certificate may not exceed 25 percent of qualified expenditures, or 30 percent for a workforce housing project (at least 20% of units affordable at 80% AMI for seven years, 1702-H). 1703-H(b)(5): not more than 20,000,000 USD in a fiscal year (as amended 2024) and not more than 500,000 USD to a single qualified taxpayer in a fiscal year; equitable regional distribution. Qualified expenditures are QREs under IRC 47(c)(2) on a certified historic structure (1702-H).",
+     "quotes": [
+      {
+       "section": "72 P.S. 1703-H(b)(4)(i)",
+       "text": "twenty-five percent of qualified expenditures"
+      },
+      {
+       "section": "72 P.S. 1703-H(b)(5)(i)",
+       "text": "Shall not grant more than $20,000,000 in tax credit certificates"
+      },
+      {
+       "section": "72 P.S. 1703-H(b)(5)(ii)",
+       "text": "Shall not grant more than $500,000 in tax credit certificates"
+      }
+     ],
+     "verdict": "verified",
+     "correction": null
+    }
+   ],
+   "overall_verdict": "verified",
+   "notes": "The 30% workforce-housing rate is not used (its 80% AMI set-aside is not modeled). The statewide cap is reported as a check, not enforced in the allocation."
+  },
+  {
+   "id": "PGH-DTLERTA-2024",
+   "lever": "office_conversion",
+   "jurisdiction": "PA (Pittsburgh)",
+   "bill": "Downtown LERTA (Local Economic Revitalization Tax Assistance) program, City of Pittsburgh, Pittsburgh Public Schools and Allegheny County",
+   "act_name": "Downtown Tax Abatement Program",
+   "session": "2024 (County Council passage 2024-02-20)",
+   "chamber_of_origin": null,
+   "status": "enacted",
+   "chapter_or_public_law": null,
+   "date_signed": null,
+   "effective_date": "2024 (three-year application window)",
+   "codified_at": null,
+   "sources": [
+    {
+     "url": "https://www.ura.org/news/revitalizing-pittsburgh-downtown-lerta-program-passes-in-landmark-collaboration-among-pittsburgh-school-district-allegheny-county-and-city-of-pittsburgh",
+     "kind": "official agency press release (URA, 2024-02-21)",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/PGH-DTLERTA-2024.htm",
+     "sha256_raw": "efd8cb9e0a01f661c6ca4768eb3cb10f26b948a06dead980b534a89829bbe852",
+     "text_file": "outputs/statute_texts/PGH-DTLERTA-2024.txt",
+     "sha256_text": "c51a4a18519a4326aa8e59f8305f4556be18f6bd9c20e9e02f0d8e93288350d4",
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Downtown LERTA: 10-year abatement of taxes on the value of improvements, up to 250,000 USD a year per taxing body, for projects with at least 10% of homes at or below 50% AMI or 60% at or below 80% AMI (lever 7 layer lerta, E-092)",
+     "primary_text_says": "Three taxing bodies (City, Pittsburgh Public Schools, Allegheny County). Three-year application window; 10-year abatement once approved. Annual abatement up to 250,000 USD per taxing body; existing taxes not abated; abatement computed on the value of improvements. Eligibility: residential development with at least 10% of homes affordable to households at or below 50% AMI, or at least 60% at or below 80% AMI, or commercial/industrial development adding 50 net full-time jobs.",
+     "quotes": [
+      {
+       "section": "URA release 2024-02-21",
+       "text": "up to $250,000 per taxing body for each of the 10 years"
+      },
+      {
+       "section": "URA release 2024-02-21",
+       "text": "at least 10% of total residential units affordable to and occupied by households"
+      },
+      {
+       "section": "URA release 2024-02-21",
+       "text": "The existing taxes are not abated."
+      }
+     ],
+     "verdict": "verified",
+     "correction": null
+    }
+   ],
+   "overall_verdict": "verified",
+   "notes": "Read from the URA's official release; the three ordinances' texts were not read. The 60%-at-80%-AMI option is not modeled (the 10%-at-50% option is lighter for these rents)."
+  },
+  {
    "id": "PGH-URA-PDCP-2023",
    "lever": "office_conversion",
    "jurisdiction": "PA (Pittsburgh)",
@@ -2565,6 +2675,106 @@
    ],
    "overall_verdict": "corrected",
    "notes": "Program funds are exhausted as of Sept 2025 per URA (URA is seeking new funds). Affordability: PDCP targets units at or below 80% AMI. Pittsburgh-only; Downtown (Central Business District) only. Downtown LERTA 10-year tax abatement is a companion tool."
+  },
+  {
+   "id": "US-IRC42-2024",
+   "lever": "office_conversion",
+   "jurisdiction": "US",
+   "bill": "26 U.S.C. 42 (low-income housing credit)",
+   "act_name": "Internal Revenue Code",
+   "session": "U.S. Code, 2024 edition",
+   "chamber_of_origin": null,
+   "status": "in force",
+   "chapter_or_public_law": "as amended through 2024 (the 2025 bond-test change is US-PL119-21-2025)",
+   "date_signed": null,
+   "effective_date": "in force",
+   "codified_at": "26 U.S.C. 42",
+   "sources": [
+    {
+     "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partIV-subpartD-sec42.htm",
+     "kind": "U.S. Code (govinfo, 2024 edition)",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/US-IRC42-2024.htm",
+     "sha256_raw": "3ea5b2ba4449b09a3dc87836bdd0542edbca0291e73a7aeb8c4d8f2888df4849",
+     "text_file": "outputs/statute_texts/US-IRC42-2024.txt",
+     "sha256_text": "2d0e0858b51507840cec3199ce4920e06ebebb8c96972fec980c4f692bda90a8",
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "4% credit floor, 40-60 set-aside, rent restriction at 30% of the income limit, 130% basis in a QCT or DDA (lever 7 layer lihtc, E-092)",
+     "primary_text_says": "42(b)(3): for buildings outside 42(b)(2) placed in service after 2020 the applicable percentage is not less than 4 percent. 42(g)(1)(B): the 40-60 test, 40 percent or more of residential units rent-restricted and occupied by households at or below 60 percent of area median income. 42(g)(2)(A): a unit is rent-restricted if gross rent does not exceed 30 percent of the imputed income limitation. 42(d)(5)(B): in a designated qualified census tract or difficult development area, eligible basis (or rehabilitation expenditures for an existing building) is 130 percent.",
+     "quotes": [
+      {
+       "section": "26 U.S.C. 42(b)(3)",
+       "text": "the applicable percentage shall not be less than 4 percent"
+      },
+      {
+       "section": "26 U.S.C. 42(g)(1)(B)",
+       "text": "40 percent or more of the residential units in such project"
+      },
+      {
+       "section": "26 U.S.C. 42(g)(2)(A)",
+       "text": "does not exceed 30 percent of the imputed income limitation"
+      },
+      {
+       "section": "26 U.S.C. 42(d)(5)(B)(i)(II)",
+       "text": "shall be 130 percent of such expenditures"
+      }
+     ],
+     "verdict": "verified",
+     "correction": null
+    }
+   ],
+   "overall_verdict": "verified",
+   "notes": "Ten-year credit period (42(f)) is used; bond financing (42(h)(4)) and the compliance period are not encoded."
+  },
+  {
+   "id": "US-IRC47-2024",
+   "lever": "office_conversion",
+   "jurisdiction": "US",
+   "bill": "26 U.S.C. 47 (rehabilitation credit)",
+   "act_name": "Internal Revenue Code",
+   "session": "U.S. Code, 2024 edition",
+   "chamber_of_origin": null,
+   "status": "in force",
+   "chapter_or_public_law": "as amended by Pub. L. 115-97, sec. 13402",
+   "date_signed": null,
+   "effective_date": "in force",
+   "codified_at": "26 U.S.C. 47",
+   "sources": [
+    {
+     "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partIV-subpartE-sec47.htm",
+     "kind": "U.S. Code (govinfo, 2024 edition)",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/US-IRC47-2024.htm",
+     "sha256_raw": "ae4b87b4b5038df3b31f70493e093baaf177a7418f104ffabb2d1157e7591021",
+     "text_file": "outputs/statute_texts/US-IRC47-2024.txt",
+     "sha256_text": "441ff8c74a1a957159e0978c5e5becaecf8040383c77cf60f288289e4f2f763a",
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Federal historic tax credit: 20% of qualified rehabilitation expenditures on a certified historic structure, taken ratably over five years (lever 7 layer fed_htc, E-092)",
+     "primary_text_says": "47(a): for each year of the 5-year period beginning when a qualified rehabilitated building is placed in service, the credit is the ratable share, equal to 20 percent of qualified rehabilitation expenditures allocated ratably to each year. QREs are defined in 47(c)(2); certified historic structure in 47(c)(3).",
+     "quotes": [
+      {
+       "section": "26 U.S.C. 47(a)(2)",
+       "text": "20 percent of the qualified rehabilitation expenditures"
+      },
+      {
+       "section": "26 U.S.C. 47(a)(1)",
+       "text": "during the 5-year period beginning in the taxable year"
+      }
+     ],
+     "verdict": "verified",
+     "correction": null
+    }
+   ],
+   "overall_verdict": "verified",
+   "notes": "Read for the office-conversion layer only; the substantial-rehabilitation test and the IRC 50(c) basis reduction are not encoded."
   },
   {
    "id": "PA-HB2109-2025",

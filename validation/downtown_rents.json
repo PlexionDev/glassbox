@@ -1,0 +1,138 @@
+{
+ "what": "Median gross rent by year structure built (ACS 2020-2024 5-year, B25111), downtown Pittsburgh and Center City Philadelphia tracts (E-092)",
+ "source": "U.S. Census Bureau, American Community Survey 5-year table-based summary file; public domain",
+ "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25111.dat",
+ "sha256": "0f0e4329ef393ca5a2f0cbb8f52b6a25c3a6b97e5c8cfbc86bda7e1fa793476c",
+ "retrieved": "2026-10-17",
+ "note": "Monthly gross rent (contract rent plus tenant-paid utilities), 2024 dollars at the latest. Medians of renter homes in buildings built 2010-2019 and 2020 or later; suppressed cells dropped. Spread across tract-vintage medians feeds oc_rent_month_<market>.",
+ "markets": {
+  "pittsburgh": {
+   "label": "Downtown Pittsburgh: Allegheny County tracts 201 (Golden Triangle) and 203 (adjacent, east)",
+   "tracts": {
+    "42003020100": {
+     "all": 1678,
+     "built_2020_later": null,
+     "built_2010_2019": 1581
+    },
+    "42003020300": {
+     "all": 2312,
+     "built_2020_later": 2457,
+     "built_2010_2019": 2214
+    }
+   },
+   "new_vintage_medians": [
+    1581,
+    2214,
+    2457
+   ],
+   "n": 3,
+   "min": 1581,
+   "max": 2457,
+   "median": 2214,
+   "p10": null,
+   "p90": null
+  },
+  "philadelphia": {
+   "label": "Center City Philadelphia: Philadelphia County tracts 1 to 12",
+   "tracts": {
+    "42101000101": {
+     "all": 2058,
+     "built_2020_later": null,
+     "built_2010_2019": 2306
+    },
+    "42101000102": {
+     "all": 2316,
+     "built_2020_later": null,
+     "built_2010_2019": 2594
+    },
+    "42101000200": {
+     "all": 1803,
+     "built_2020_later": null,
+     "built_2010_2019": 2060
+    },
+    "42101000300": {
+     "all": 2053,
+     "built_2020_later": 2509,
+     "built_2010_2019": 2390
+    },
+    "42101000401": {
+     "all": 1293,
+     "built_2020_later": null,
+     "built_2010_2019": 1855
+    },
+    "42101000402": null,
+    "42101000500": {
+     "all": 1884,
+     "built_2020_later": null,
+     "built_2010_2019": 2138
+    },
+    "42101000600": {
+     "all": 2334,
+     "built_2020_later": null,
+     "built_2010_2019": 2784
+    },
+    "42101000700": null,
+    "42101000801": {
+     "all": 2276,
+     "built_2020_later": null,
+     "built_2010_2019": null
+    },
+    "42101000802": null,
+    "42101000901": {
+     "all": 1434,
+     "built_2020_later": null,
+     "built_2010_2019": 1004
+    },
+    "42101000902": {
+     "all": 1689,
+     "built_2020_later": null,
+     "built_2010_2019": null
+    },
+    "42101001001": {
+     "all": 2182,
+     "built_2020_later": null,
+     "built_2010_2019": null
+    },
+    "42101001002": {
+     "all": 1929,
+     "built_2020_later": null,
+     "built_2010_2019": null
+    },
+    "42101001101": {
+     "all": 1428,
+     "built_2020_later": null,
+     "built_2010_2019": null
+    },
+    "42101001102": {
+     "all": 1767,
+     "built_2020_later": null,
+     "built_2010_2019": 2750
+    },
+    "42101001201": {
+     "all": 1972,
+     "built_2020_later": null,
+     "built_2010_2019": null
+    },
+    "42101001202": null
+   },
+   "new_vintage_medians": [
+    1004,
+    1855,
+    2060,
+    2138,
+    2306,
+    2390,
+    2509,
+    2594,
+    2750,
+    2784
+   ],
+   "n": 10,
+   "min": 1004,
+   "max": 2784,
+   "median": 2348.0,
+   "p10": 1770,
+   "p90": 2753
+  }
+ }
+}

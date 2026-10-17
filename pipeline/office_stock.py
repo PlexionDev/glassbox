@@ -1,4 +1,4 @@
-"""Office parcel counts behind the office-conversion lever's Pittsburgh stock judgment (P1 lever 7; E-091, D-127).
+"""Office counts and aggregates behind the office-conversion lever (P1 lever 7; E-091, D-127; Philadelphia E-092, D-128).
 
 What:   Counts of Allegheny County parcels by office use code, in Pittsburgh wards 1 and 2 (downtown, municipality codes
         101 and 102) and county-wide, from the county's property assessment table on the Western Pennsylvania Regional
@@ -7,8 +7,12 @@ Why:    The lever needs the convertible office floor area of downtown Pittsburgh
         commercial data (not used). The assessment table has no commercial floor area or building class, so the floor
         area stays a labelled judgment (assumptions/levers/office_conversion.yaml, oc_stock_gsf_pittsburgh); these
         counts anchor it.
+        Philadelphia (E-092): aggregate SQL on the City of Philadelphia's OPA property table (phl.carto.com,
+        opa_properties_public; OpenDataPhilly, "City of Philadelphia License": as-is, public use): office building
+        floor area in Center City and the spread of office sale prices per square foot since 2022 (counts, sums and
+        percentiles only).
 Method: CKAN datastore_search with exact-match filters and limit=0, reading only the "total" the service returns: no
-        parcel record, address, owner or value is requested or kept.
+        parcel record, address, owner or value is requested or kept. Carto: one aggregate row per query.
 Usage:  uv run python -m pipeline.office_stock
 """
 
@@ -16,6 +20,7 @@ from __future__ import annotations
 
 import json
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import date
@@ -47,12 +52,48 @@ def total(payload: dict) -> int:
     return int(result["total"])
 
 
+def _get_json(url: str) -> dict:
+    """GET with a few retries on 5xx (the services return 502 under load)."""
+    for attempt in range(4):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": user_agent()})
+            with urllib.request.urlopen(req, timeout=60) as r:  # noqa: S310 (fixed https URLs)
+                payload = json.load(r)
+            time.sleep(1.0)
+            return payload
+        except urllib.error.HTTPError as e:
+            if e.code < 500 or attempt == 3:
+                raise
+            time.sleep(10 * (attempt + 1))
+    raise AssertionError("unreachable")
+
+
 def fetch(filters: dict[str, str]) -> int:
-    req = urllib.request.Request(query_url(filters), headers={"User-Agent": user_agent()})
-    with urllib.request.urlopen(req, timeout=60) as r:  # noqa: S310 (fixed https URL)
-        payload = json.load(r)
-    time.sleep(1.0)
-    return total(payload)
+    return total(_get_json(query_url(filters)))
+
+
+CARTO = "https://phl.carto.com/api/v2/sql"
+PHL_WHERE = ("zip_code IN ('19102','19103','19106','19107') AND building_code_description ILIKE 'OFF BLD%' "
+             "AND total_livable_area > 20000")
+PHL_QUERIES = {
+    "stock": f"SELECT count(*) n, sum(total_livable_area) sqft, sum(CASE WHEN year_built::int < 1980 THEN total_livable_area ELSE 0 END) sqft_pre1980 FROM opa_properties_public WHERE {PHL_WHERE}",
+    "sales_since_2022": ("SELECT count(*) n, percentile_cont(0.1) WITHIN GROUP (ORDER BY sale_price/total_livable_area) p10, "
+                         "percentile_cont(0.5) WITHIN GROUP (ORDER BY sale_price/total_livable_area) p50, "
+                         "percentile_cont(0.9) WITHIN GROUP (ORDER BY sale_price/total_livable_area) p90 "
+                         f"FROM opa_properties_public WHERE {PHL_WHERE} AND sale_date >= '2022-01-01' AND sale_price > 100000"),
+}
+
+
+def aggregate(payload: dict) -> dict:
+    """The single aggregate row of a Carto response; refuses anything else (no records kept)."""
+    rows = payload.get("rows")
+    if not isinstance(rows, list) or len(rows) != 1:
+        raise SystemExit(f"Carto query did not return one aggregate row: {str(payload)[:200]}")
+    return {k: (round(v, 2) if isinstance(v, float) else v) for k, v in rows[0].items()}
+
+
+def carto(sql: str) -> dict:
+    return aggregate(_get_json(CARTO + "?" + urllib.parse.urlencode({"q": sql})))
 
 
 def main() -> None:
@@ -68,8 +109,15 @@ def main() -> None:
         "retrieved": date.today().isoformat(),
         "method": "CKAN datastore_search, exact filters on MUNICODE and USEDESC, limit=0: the service's total only; no records kept",
         "rows": rows,
-        "use_in_model": "anchor for the judgment oc_stock_gsf_pittsburgh (1.0-4.0 million gross sq ft): parcels are not buildings "
-                        "and the table has no commercial floor area or class, so the floor area is not derived from these counts",
+        "use_in_model": "scale check only for Pittsburgh (parcels are not buildings; the table has no commercial floor area or class); "
+                        "the stock is the Allegheny Institute's class B inventory × a judgment share (E-092)",
+        "philadelphia": {
+            "source": "City of Philadelphia, Office of Property Assessment, opa_properties_public via phl.carto.com (OpenDataPhilly)",
+            "licence": "City of Philadelphia License (OpenDataPhilly): as-is, public use; aggregate queries only",
+            "filter": PHL_WHERE,
+            "queries": {k: {"sql": q, "result": carto(q)} for k, q in PHL_QUERIES.items()},
+            "use_in_model": "oc_stock_base_gsf_philadelphia (pre-1980 floor area) and oc_acq_psf_philadelphia (10th percentile to median sale price per sq ft)",
+        },
     }
     OUT.write_text(json.dumps(doc, indent=1) + "\n")
     print(f"wrote {OUT.relative_to(ROOT)}: " + ", ".join(f"{r['use']} {r['downtown_wards_1_2']} downtown / {r['county']} county" for r in rows))

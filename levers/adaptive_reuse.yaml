@@ -42,10 +42,11 @@ mechanisms:
     direction: raises
     inputs:
       - {kind: flag, id: office-conversion}
-      - {kind: parameter, id: oc_stock_gsf_pittsburgh, file: assumptions/levers/office_conversion.yaml}
-      - {kind: parameter, id: oc_stock_gsf_philadelphia, file: assumptions/levers/office_conversion.yaml}
-      - {kind: parameter, id: oc_efficiency, file: assumptions/levers/office_conversion.yaml}
-      - {kind: parameter, id: oc_unit_net_sqft, file: assumptions/levers/office_conversion.yaml}
+      - {kind: parameter, id: oc_stock_base_gsf_pittsburgh, file: assumptions/levers/office_conversion.yaml}
+      - {kind: parameter, id: oc_stock_share_pittsburgh, file: assumptions/levers/office_conversion.yaml}
+      - {kind: parameter, id: oc_stock_base_gsf_philadelphia, file: assumptions/levers/office_conversion.yaml}
+      - {kind: parameter, id: oc_stock_share_philadelphia, file: assumptions/levers/office_conversion.yaml}
+      - {kind: parameter, id: oc_gsf_per_home, file: assumptions/levers/office_conversion.yaml}
       - {kind: parameter, id: oc_pace_per_year, file: assumptions/levers/office_conversion.yaml}
     range:
       basis: judgment
@@ -53,11 +54,12 @@ mechanisms:
       distribution: {type: triangular, min: 1000000, mode: 2000000, max: 4000000}
       units: convertible gross sq ft, downtown Pittsburgh
       rationale: >-
-        County office inventories are commercial data (not used). Anchored on 125 elevator-office parcels in Pittsburgh
-        wards 1-2 (WPRDC assessment count queries, CC0; validation/office_stock.json). Philadelphia 2-6 million around
-        the Hamilton Project's 3.4 million (37 candidates, metropolitan). Pace 4-12% a year (Pittsburgh's programme
-        funded about 120 homes a year). Efficiency 0.55/0.70/0.85 and units of 875-1,000 sq ft are sourced (Hamilton
-        Project; Allegheny Institute).
+        County office inventories are commercial data (not used). Pittsburgh: the Allegheny Institute's downtown class
+        B inventory (5.35 million sq ft, Q3 2025) × a judgment share 0.2-0.6; Philadelphia: Center City office floor area
+        built before 1980 (29.5 million sq ft, City of Philadelphia OPA aggregate query) × a judgment share 0.05-0.20.
+        Gross sq ft per home 950-1,250 around Harvard JCHS's 1,012 and 1,185 (one project). Pace 4-12% a year
+        (Pittsburgh's programme funded about 120 homes a year). The Hamilton Project paper is the cited method only;
+        none of its figures is used (D-128).
   - mechanism: M3
     change: >-
       Gap per home = ((acquisition + conversion cost) × (1 + carry) − value) × gross sq ft per home, value = net
@@ -71,29 +73,40 @@ mechanisms:
       - {kind: parameter, id: oc_deep_floor_share, file: assumptions/levers/office_conversion.yaml}
       - {kind: parameter, id: oc_acq_psf_pittsburgh, file: assumptions/levers/office_conversion.yaml}
       - {kind: parameter, id: oc_acq_psf_philadelphia, file: assumptions/levers/office_conversion.yaml}
-      - {kind: parameter, id: oc_rent_psf_year_pittsburgh, file: assumptions/levers/office_conversion.yaml}
-      - {kind: parameter, id: oc_rent_psf_year_philadelphia, file: assumptions/levers/office_conversion.yaml}
+      - {kind: parameter, id: oc_rent_month_pittsburgh, file: assumptions/levers/office_conversion.yaml}
+      - {kind: parameter, id: oc_rent_month_philadelphia, file: assumptions/levers/office_conversion.yaml}
       - {kind: parameter, id: oc_conversion_premium, file: assumptions/levers/office_conversion.yaml}
       - {kind: parameter, id: oc_carry_share, file: assumptions/levers/office_conversion.yaml}
       - {kind: parameter, id: oc_grant_cap_usd, file: assumptions/levers/office_conversion.yaml}
       - {kind: parameter, id: oc_budget_usd, file: assumptions/levers/office_conversion.yaml}
+      - {kind: flag, id: office-conversion-layers, note: "E-092 subsidy layers: fed_htc, pa_htc, lihtc, lerta"}
+      - {kind: parameter, id: oc_historic_share_pittsburgh, file: assumptions/levers/office_conversion.yaml}
+      - {kind: parameter, id: oc_historic_share_philadelphia, file: assumptions/levers/office_conversion.yaml}
+      - {kind: parameter, id: oc_qre_share, file: assumptions/levers/office_conversion.yaml}
+      - {kind: parameter, id: oc_fed_htc_price, file: assumptions/levers/office_conversion.yaml}
+      - {kind: parameter, id: oc_pa_htc_price, file: assumptions/levers/office_conversion.yaml}
+      - {kind: parameter, id: oc_homes_per_project, file: assumptions/levers/office_conversion.yaml}
+      - {kind: parameter, id: oc_lihtc_price, file: assumptions/levers/office_conversion.yaml}
+      - {kind: parameter, id: oc_lihtc_basis_boost, file: assumptions/levers/office_conversion.yaml}
+      - {kind: parameter, id: oc_rent_limit60_pittsburgh, file: assumptions/levers/office_conversion.yaml}
+      - {kind: parameter, id: oc_rent_limit50_pittsburgh, file: assumptions/levers/office_conversion.yaml}
+      - {kind: parameter, id: oc_rent_limit60_philadelphia, file: assumptions/levers/office_conversion.yaml}
+      - {kind: parameter, id: oc_lerta_mills, file: assumptions/levers/office_conversion.yaml}
+      - {kind: parameter, id: oc_lerta_assessment_ratio, file: assumptions/levers/office_conversion.yaml}
       - {kind: parameter, id: opex_vacancy_share, file: assumptions/scenarios.yaml}
       - {kind: parameter, id: risk_premium_small_builder, file: assumptions/scenarios.yaml}
     range:
-      basis: sourced
-      value: 110
-      distribution: {type: uniform, min: 95, max: 125}
-      units: USD per gross sq ft, Pittsburgh office acquisition
-      source: Allegheny Institute for Public Policy, policy brief 2024-10-10 ("Converting office space to residential poses significant challenges")
-      citation: >-
-        About 125 USD per sq ft average office value (described as the pre-COVID level); recent class B sales 95 USD;
-        class B rent about 23 USD per sq ft; its example assumes 150 USD per sq ft conversion and a 1,000 sq ft unit
-        renting at 20 USD per sq ft a year.
+      basis: derived
+      value: 2214
+      distribution: {type: triangular, min: 1581, mode: 2214, max: 2457}
+      units: USD per month, gross rent of a converted downtown Pittsburgh home
+      source: U.S. Census Bureau, ACS 2020-2024 5-year, B25111 (median gross rent by year built), downtown tracts 201 and 203
+      citation: "Medians for homes built 2010-2019 and 2020 or later: 1,581, 2,214, 2,457 USD (validation/downtown_rents.json)."
       rationale: >-
-        Paul's ~125 is the brief's upper figure; its own recent class B sale price (95) is lower, so the range spans
-        both. Philadelphia (31-77 USD acquisition, 27.8-34.8 USD rent) from the Hamilton Project's table 3. Conversion
-        cost 150-300 centred near 200 with a tail to 400 is Paul's judgment range; pooled over buildings and draws it
-        gives 181 / 227 / 318 USD per gross sq ft (p10 / p50 / p90).
+        New-construction downtown rents replace the citywide average (D-128). Philadelphia 1,770 / 2,348 / 2,753 (tracts
+        1-12). Distressed acquisition 45-95 USD per sq ft in both cities (Allegheny Institute's recent class B 95;
+        Philadelphia OPA sales since 2022, 10th percentile to median). Conversion cost 150-300 centred near 200 with a
+        tail to 400 is Paul's judgment range, checked against JCHS's 199 and 205 USD per gross sq ft (one project).
 evidence:
   grade: limited
   reason: >-
@@ -126,10 +139,7 @@ cross_check:
     2024 downtown plan lists 48.3 million federal LIHTC, 11.9 million PHFA credits, 22 million state and 22.1 million
     City/URA money for about 1,000 homes (about 104,000 a home, mixed-use projects including new construction, D-105),
     still about a third of the modeled gap. The model's Pittsburgh gap looks high (rent input, see limits) or projects
-    carry layers not counted here (historic credits, abatements). Conversion cost per home (excluding acquisition)
-    306,897 USD (234,979-432,666) vs the ULI 2023 case-study median 255,000 (half 210,000-300,000, as quoted by the
-    Hamilton Project): above the median, just past the upper quartile. Paul's JCHS figures (201,000-243,000 a unit)
-    were not verified. Crude; no causal comparison.
+    carry layers not counted here (historic credits, abatements). E-091 figures; E-092 (D-128) results pending.
   retrocast: null
-records: [D-105, D-127, E-091]
+records: [D-105, D-127, D-128, E-091, E-092]
 last_reviewed: "2026-10-17"
