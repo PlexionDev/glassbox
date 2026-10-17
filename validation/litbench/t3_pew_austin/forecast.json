@@ -1,0 +1,106 @@
+{
+ "test_id": "t3_pew_austin",
+ "decision": "D-115",
+ "spec_decision": "D-112",
+ "spec_sha256": "2e555641095a422fb13a81b399b404a6f71c7ae3d2f29a4612a79699086025de",
+ "label": "tuning",
+ "written_at": "2026-10-17T17:19:32+00:00",
+ "code_commit": "205d00afcbd2324c1d758a5e4e4521f03a89ded6",
+ "pinned_model_commit": "39a9551",
+ "run_ids": [
+  "6ee8f77aaa5b"
+ ],
+ "inputs_sha256": "6cb30732494659ffab9c87a0eec0b22cf42611cd05c47eef2c6acf0c28fe52f0",
+ "blindness": "Written by the model agent (D-115) before any sealed estimate was opened; the sealed file, docs/LITERATURE-BENCHMARKS.md, docs/EVIDENCE-BASE.md, validation/evidence/ and the paper were not read.",
+ "headline": "Glassbox gross ADUs permitted in the City of Austin, 2015-2024 (as of 2015-11-18): median 3,438 (80% range 1,102-9,541)",
+ "forecast": {
+  "quantity": "gross ADUs permitted in the City of Austin, 2015-2024: the Travis County ADU benchmark (gross, before substitution, after demand absorption) x the city's share of the county's eligible single-family lots",
+  "primary_count": {
+   "p10": 1102,
+   "p50": 3438,
+   "p90": 9541
+  },
+  "year_2015": "zero: the ordinance took effect on 2015-11-30 and 2015 is the run's simulated bridge year (BPS to 2014); the benchmark's first year is 2016",
+  "ratio_secondary": {
+   "formula": "(primary / 10) / (City of Austin ADU permits 2010-2014 / 5)",
+   "status": "not computed: needs the 2010-2014 count from City of Austin open data qsf3-fhnv (see open question in D-115)",
+   "primary_over_10_per_year": {
+    "p10": 110.2,
+    "p50": 343.8,
+    "p90": 954.1
+   }
+  }
+ },
+ "method": {
+  "scenario": "ADU benchmark (detached ADUs; the other-types variant is off as of a past date unless the overlay sets the type shares, and it does not), Texas as-of run",
+  "as_of": {
+   "date": "2015-11-18",
+   "acs": "ACS 2009-2013 5-year (released December 2014; the 2010-2014 release came out in December 2015)",
+   "bps_last_year": 2014,
+   "build": "pipeline.retrocast build through pipeline/litbench.py (outputs redirected to outputs/litbench/asof/)",
+   "refit": "validation/litbench/refit/litbench_t3_austin_adu_2015/ (range errors from back-tests ending by 2014; overlay of pre-cutoff ADU evidence)"
+  },
+  "horizon": "--set horizon_start_year=2016 --set horizon_years=9 (forecast years 2016-2024)",
+  "city_share": {
+   "share": 0.6881,
+   "austin_sf_detached_acs_2009_2013": 171810.0,
+   "travis_sf_detached_acs_2009_2013": 238174.0,
+   "census_2010": {
+    "source": "https://www2.census.gov/census_2010/01-Redistricting_File--PL_94-171/Texas/tx2010.pl.zip",
+    "sha256": "bb7bfb6d6cde0415be961ab15976842824884cf4b422bca6a15d9aeca9549d71",
+    "homes_by_county_part": {
+     "48209": 2,
+     "48453": 337930,
+     "48491": 16309
+    },
+    "travis_share": 0.9539550757817418
+   },
+   "rule": "Austin single-family detached homes x Travis share of Austin's homes (2010) / Travis single-family detached homes; assumes the city's single-family homes split across counties like all its homes"
+  },
+  "travis_uptake_and_lots": {
+   "geoid": "48453",
+   "name": "Travis County",
+   "confidence": "medium",
+   "density_class": "suburban",
+   "basis": "national estimate",
+   "acs_detached": 238174,
+   "eligible_lots": {
+    "p10": 221556,
+    "p50": 236770,
+    "p90": 259167
+   },
+   "lot_room_basis": "model (density, housing age)",
+   "lot_room_share": {
+    "p10": 0.864,
+    "p50": 0.956,
+    "p90": 0.99
+   }
+  },
+  "gross_definition": "State totals over the scoring years, summed draw by draw. Scenario figures are increments over the baseline, net of substitution. adu_permits_gross: every ADU the benchmark adds, before substitution and after demand absorption, comparable with ADU permit counts; adu_permits_gross_before_absorption: the same before demand absorption (report only). The baseline's range is calibrated to five-year errors, not to totals over these years."
+ },
+ "also_reported": {
+  "travis_gross_adus_2016_2024_state_note": "state totals are all Texas counties; not the scored quantity",
+  "texas_gross_adus_2016_2024": {
+   "p10": 35220,
+   "p50": 73024,
+   "p90": 133329
+  },
+  "texas_increment_net_2016_2024": {
+   "p10": 33693,
+   "p50": 69657,
+   "p90": 127396
+  }
+ },
+ "disclosures": [
+  "Tuning case (Austin, D-100). The overlay values were set by a model agent who had read production values and the California and New Hampshire 2017 refits; no Austin ADU count was read.",
+  "No later reforms (HOME 2023-2024 and others in Pew's window) are in an as-of-2015 forecast.",
+  "Pew counts all ADU permits, including lots where ADUs were already allowed; Glassbox's benchmark models a by-right ADU reform over a no-reform baseline.",
+  "Horizon of nine years: ADU ranges are draws of the benchmark's parameters, not back-test calibrated."
+ ],
+ "runs": [
+  {
+   "run_id": "6ee8f77aaa5b",
+   "command": "node cli/run.ts --state 48 --sensitivity skip --out-dir outputs/litbench/runs/t3 --as-of 2015-11-18 --data-dir outputs/litbench/asof/litbench_t3_austin_adu_2015 --refit validation/litbench/refit/litbench_t3_austin_adu_2015 --set horizon_start_year=2016 --set horizon_years=9 --score-years 2016-2024 --score-weights 48453=0.6881"
+  }
+ ]
+}
