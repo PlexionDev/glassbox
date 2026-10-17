@@ -2,7 +2,7 @@
  "test_id": "t3_pew_austin",
  "decision": "D-115",
  "approval": "Paul, 2026-10-17: fetch Austin's ADU counts with the <=2014 filter applied in the query; confirm the license first",
- "status": "filter defined from metadata only; no rows fetched yet",
+ "status": "fetched 2026-10-17; filter applied by the server (no row issued after 2014-12-31 requested or returned; aggregates only, no individual records)",
  "source": {
   "dataset": "Accessory Dwelling Unit Building Permits Issued (City of Austin open data, Austin Development Services)",
   "id": "qsf3-fhnv",
@@ -17,5 +17,37 @@
   "unit": "permits: count(*) per calendar year of issue_date; count(distinct permit_number) also returned as a duplicate check",
   "rate": "2010-2014 total / 5 (the forecast's ratio_secondary formula)",
   "diagnostic_not_used_for_ratio": "same window grouped by year x permit_class_mapped x work_class x jurisdiction, with sum(housing_units), to show what the dataset holds; the ratio uses the primary count only"
+ },
+ "retrieved_at": "2026-10-17T18:17:42Z",
+ "queries": {
+  "primary": {
+   "url": "https://data.austintexas.gov/resource/qsf3-fhnv.json?$select=date_extract_y%28issue_date%29+as+yr%2c+count%28%2a%29+as+permits&$where=issue_date+%3e%3d+%272010-01-01T00%3a00%3a00%27+AND+issue_date+%3c%3d+%272014-12-31T23%3a59%3a59%27&$group=yr&$order=yr",
+   "saved_as": "data/asof/litbench_t3/counts_2010_2014.json",
+   "sha256": "5a4be730352d9f6edc3befeb5b8165ef2b187c1b497437484125526f2c21715b"
+  },
+  "duplicate_check": {
+   "url": "https://data.austintexas.gov/resource/qsf3-fhnv.json?$select=count%28%2a%29+as+n&$where=issue_date+%3e%3d+%272010-01-01T00%3a00%3a00%27+AND+issue_date+%3c%3d+%272014-12-31T23%3a59%3a59%27&$group=permit_number&$having=n+%3e+1",
+   "saved_as": "data/asof/litbench_t3/dupcheck_2010_2014.json",
+   "sha256": "5984eac0c5c6d947241e29dd5671b81a1546cedf77e08d38438ac47029969afa",
+   "result": "[] : no permit_number appears more than once in the window"
+  },
+  "diagnostic": {
+   "url": "https://data.austintexas.gov/resource/qsf3-fhnv.json?$select=date_extract_y%28issue_date%29+as+yr%2c+permit_class_mapped%2c+work_class%2c+jurisdiction%2c+count%28%2a%29+as+permits%2c+sum%28housing_units%29+as+housing_units&$where=issue_date+%3e%3d+%272010-01-01T00%3a00%3a00%27+AND+issue_date+%3c%3d+%272014-12-31T23%3a59%3a59%27&$group=yr%2c+permit_class_mapped%2c+work_class%2c+jurisdiction&$order=yr",
+   "saved_as": "data/asof/litbench_t3/diag_2010_2014.json",
+   "sha256": "86a33999dda395d51477b344f9f340a5e73157c4313218f9239dce4b6b5c664c",
+   "result": "all rows Residential, work_class New; jurisdiction AUSTIN FULL PURPOSE except 1 AUSTIN LTD permit in 2013; housing_units 28/24/28/102/143 (2010-2014)"
+  },
+  "failed_attempt": "a first primary query with count(distinct permit_number) returned an error ('Unknown operator count_distinct') and no data; replaced by the duplicate check"
+ },
+ "counts": {
+  "per_year": {
+   "2010": 22,
+   "2011": 19,
+   "2012": 27,
+   "2013": 97,
+   "2014": 140
+  },
+  "total_2010_2014": 305,
+  "annual_rate": 61.0
  }
 }
