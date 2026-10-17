@@ -2836,7 +2836,38 @@
    "decisions": "D-125",
    "expected": "Golden: only the placements line fields, its with-placements total and the per-county placements move (all 10 golden runs; RI and NH also by the wider spread); permit fields byte-identical. PA line five-year p50 from 6,932 to roughly 7,200-7,700, p10 about unchanged (about 6,100-6,300), p90 from 7,901 to roughly 8,800-9,800. NH (small) p50 roughly 1,200-1,400 from 1,217, 80% range roughly 850-1,950 (p90/p10 about 2-2.4, from 1.30). road301 PA p50 14 to roughly 11-13, NH 3 to roughly 2-3; parity and modular variants unchanged.",
    "rule": "PASS only if all hold: (1) tools/golden_field_diff.py --e090 on golden outputs before and after, both modes (fixtures 3, live 7): no existing field changed outside the E-090 list, none removed, new fields only inside the line block, so permit fields (baseline, scenarios, net homes total, new_permitted, vacant_returned_net) and every other field are byte-identical; only then re-accept with --accept E-090, and the golden summaries differ only in mh_placed_p50 and net_homes_with_mh_placed_p50; if anything else moves, FAIL, stop and report; (2) make test passes, including the new tests; (3) PA line p50 >= 6,932 (E-088) and <= its five-year shipments 9,156, p90 > 7,901, PA split spread unchanged at 0.0969; NH line p50 > 0 and <= 1.1 x its five-year shipments (1,768), NH p90/p10 >= 1.6; (4) the pipeline's small-state spread >= the evaluated spread (if not, small states keep the evaluated spread and that is reported); (5) live PA and NH --manufactured road301 (production draws): draws >= 0, every check true, p50 > 0 and <= the E-089 p50 (PA 14, NH 3), the other three variants' p50 unchanged (PA 444, 155, 44; NH 94, 35, 9); (6) levers.validate, statute_register --check and the Rules Gate pass. FAIL otherwise: not adopted, reported.",
-   "registered": "2026-10-17"
+   "registered": "2026-10-17",
+   "before": {
+    "ratio_northeast": "triangular 0.7027 / 0.7665 / 0.8004 (lowest, pooled, highest 2021-2025)",
+    "split_spread": "0.0969 for every state",
+    "chassis_base": "PA 1,831.2 and NH 321.4 shipments a year (2021-2025 mean)",
+    "PA_line_5y": "6,932 (6,086-7,901); with placements 171,776 (153,694-202,438)",
+    "NH_line_5y": "1,217 (1,068-1,387), p90/p10 1.30; with placements 27,285 (21,760-37,975)",
+    "PA_road301_5y": "14 (4-44); with placements and lever 171,784",
+    "NH_road301_5y": "3 (1-8); with placements and lever 27,289",
+    "net_homes": "PA 164,702, NH 26,062",
+    "golden_fixtures": "3/3 match",
+    "golden_live": "7/7 match"
+   },
+   "after": {
+    "ratio_northeast": "triangular 0.7027 / 0.7665 / 1.0 (every region: upper end 1.0; ratio_max_current_survey kept)",
+    "split_spread": "large states 0.0969 (unchanged); small states 0.2906 (15 states below 500 a year in 2009-2013, all years published; median signed +0.048, MAD-based 0.209) >= 0.0969: rule (4) met",
+    "small_states_today": "20: AK, CT, DE, HI, ID, IA, KS, MD, MA, MT, NE, NV, NH, NJ, ND, RI, SD, UT, VT, WY (golden: NH, RI)",
+    "chassis_base": "the line's per-year draws: PA 1,499 (1,283-1,776), NH 265 (179-392)",
+    "PA_line_5y": "7,496 (6,417-8,882), split spread 0.0969; with placements 172,393 (154,234-203,175): rule (3) met (p50 >= 6,932 and <= 9,156; p90 > 7,901)",
+    "NH_line_5y": "1,324 (896-1,959), p90/p10 2.19; with placements 27,457 (21,891-38,067): rule (3) met (p50 <= 1,768; p90/p10 >= 1.6)",
+    "PA_road301_5y": "12 (3-37), every check true; with placements and lever 172,430: rule (5) met",
+    "NH_road301_5y": "2 (1-7), every check true; with placements and lever 27,463: rule (5) met",
+    "other_variants": "unchanged: PA va_hb655 444, id_h800 155, ut_sb168 44; NH 94, 35, 9",
+    "net_homes": "unchanged: PA 164,702, NH 26,062",
+    "golden_field_diff_e090": "fixtures 3/3 and live 7/7: 0 fields changed outside the E-090 list (listed fields moved: 23-650 per run), 0 removed, 3 new per run (size_class, small_state_rule, ratio_upper_basis in the line block), 0 disallowed",
+    "permit_fields_raw": "baseline, scenarios, net homes total, new_permitted, vacant_returned_net and every other field (placement keys removed) byte-identical, raw JSON, all 10 golden runs",
+    "golden_accept": "--accept E-090 both modes; then 3/3 and 7/7 match; summaries differ only in mh_placed_p50 and net_homes_with_mh_placed_p50 (PA live 7,034 -> 7,556; NH live 1,235 -> 1,385)",
+    "check_file": "E-088 evaluation values unchanged (same three tables, same SHA-256); small_states block added"
+   },
+   "decision": "keep",
+   "note": "PASS on rules (1)-(6) (make test, levers.validate, statute_register --check and the Rules Gate run at the close of the branch). No model code changed after registration. The expected PA p10 (about 6,100-6,300) came out 6,417: raising the triangle's top moves mass upward across the range, not only at the top (expectation only, not a rule). The small-state spread was computed from the committed E-088 rows before registration (disclosed in the hypothesis). The centre is not shifted for the small-state lean toward over (median +5%, NH +41%). statute_register --check first failed for a missing git-ignored saved text (PA-MPC604-1968, NH-RSA674-32) in this worktree; the saved texts were copied from the lever5b worktree's outputs/ and the check passed (hashes are verified by the check).",
+   "closed": "2026-10-17"
   }
  ]
 }

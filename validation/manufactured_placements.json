@@ -16,8 +16,8 @@
   }
  },
  "retrieved": "2026-10-17",
- "experiment": "E-088",
- "decision": "D-124",
+ "experiment": "E-088; E-090",
+ "decision": "D-124; D-125",
  "years": [
   2021,
   2022,
@@ -25,7 +25,7 @@
   2024,
   2025
  ],
- "method": "placements per year = mean 2021-2025 shipments \u00d7 ratio (triangular: the region's lowest yearly ratio, five-year pooled ratio, highest yearly ratio) \u00d7 exp(e), e ~ Normal(0, state_split_log_sd); state_split_log_sd = spread of the log error of this method across states, 2009-2013 (validation/manufactured_placements_check.json)",
+ "method": "placements per year = mean 2021-2025 shipments \u00d7 ratio (triangular: the region's lowest yearly ratio, five-year pooled ratio, upper end 1.0, E-090) \u00d7 exp(e), e ~ Normal(0, the state's split_log_sd); split_log_sd = spread of the log error of this method across states of the same size class, 2009-2013 (validation/manufactured_placements_check.json; small states E-090)",
  "states": {
   "01": {
    "name": "Alabama",
@@ -34,9 +34,12 @@
    "ratio": {
     "min": 0.4769,
     "mode": 0.5945,
-    "max": 0.6714
+    "max": 1.0
    },
-   "placements_per_year_central": 3450.7
+   "ratio_max_current_survey": 0.6714,
+   "placements_per_year_central": 3450.7,
+   "size_class": "large",
+   "split_log_sd": 0.0969
   },
   "02": {
    "name": "Alaska",
@@ -45,9 +48,12 @@
    "ratio": {
     "min": 0.6462,
     "mode": 0.7028,
-    "max": 0.7349
+    "max": 1.0
    },
-   "placements_per_year_central": 15.0
+   "ratio_max_current_survey": 0.7349,
+   "placements_per_year_central": 15.0,
+   "size_class": "small",
+   "split_log_sd": 0.2906
   },
   "04": {
    "name": "Arizona",
@@ -56,9 +62,12 @@
    "ratio": {
     "min": 0.6462,
     "mode": 0.7028,
-    "max": 0.7349
+    "max": 1.0
    },
-   "placements_per_year_central": 1662.2
+   "ratio_max_current_survey": 0.7349,
+   "placements_per_year_central": 1662.2,
+   "size_class": "large",
+   "split_log_sd": 0.0969
   },
   "05": {
    "name": "Arkansas",
@@ -67,9 +76,12 @@
    "ratio": {
     "min": 0.4769,
     "mode": 0.5945,
-    "max": 0.6714
+    "max": 1.0
    },
-   "placements_per_year_central": 1081.7
+   "ratio_max_current_survey": 0.6714,
+   "placements_per_year_central": 1081.7,
+   "size_class": "large",
+   "split_log_sd": 0.0969
   },
   "06": {
    "name": "California",
@@ -78,9 +90,12 @@
    "ratio": {
     "min": 0.6462,
     "mode": 0.7028,
-    "max": 0.7349
+    "max": 1.0
    },
-   "placements_per_year_central": 2276.5
+   "ratio_max_current_survey": 0.7349,
+   "placements_per_year_central": 2276.5,
+   "size_class": "large",
+   "split_log_sd": 0.0969
   },
   "08": {
    "name": "Colorado",
@@ -89,9 +104,12 @@
    "ratio": {
     "min": 0.6462,
     "mode": 0.7028,
-    "max": 0.7349
+    "max": 1.0
    },
-   "placements_per_year_central": 627.1
+   "ratio_max_current_survey": 0.7349,
+   "placements_per_year_central": 627.1,
+   "size_class": "large",
+   "split_log_sd": 0.0969
   },
   "09": {
    "name": "Connecticut",
@@ -100,9 +118,12 @@
    "ratio": {
     "min": 0.7027,
     "mode": 0.7665,
-    "max": 0.8004
+    "max": 1.0
    },
-   "placements_per_year_central": 117.4
+   "ratio_max_current_survey": 0.8004,
+   "placements_per_year_central": 117.4,
+   "size_class": "small",
+   "split_log_sd": 0.2906
   },
   "10": {
    "name": "Delaware",
@@ -111,9 +132,12 @@
    "ratio": {
     "min": 0.4769,
     "mode": 0.5945,
-    "max": 0.6714
+    "max": 1.0
    },
-   "placements_per_year_central": 220.9
+   "ratio_max_current_survey": 0.6714,
+   "placements_per_year_central": 220.9,
+   "size_class": "small",
+   "split_log_sd": 0.2906
   },
   "12": {
    "name": "Florida",
@@ -122,9 +146,12 @@
    "ratio": {
     "min": 0.4769,
     "mode": 0.5945,
-    "max": 0.6714
+    "max": 1.0
    },
-   "placements_per_year_central": 4535.2
+   "ratio_max_current_survey": 0.6714,
+   "placements_per_year_central": 4535.2,
+   "size_class": "large",
+   "split_log_sd": 0.0969
   },
   "13": {
    "name": "Georgia",
@@ -133,9 +160,12 @@
    "ratio": {
     "min": 0.4769,
     "mode": 0.5945,
-    "max": 0.6714
+    "max": 1.0
    },
-   "placements_per_year_central": 2587.0
+   "ratio_max_current_survey": 0.6714,
+   "placements_per_year_central": 2587.0,
+   "size_class": "large",
+   "split_log_sd": 0.0969
   },
   "15": {
    "name": "Hawaii",
@@ -144,9 +174,12 @@
    "ratio": {
     "min": 0.6462,
     "mode": 0.7028,
-    "max": 0.7349
+    "max": 1.0
    },
-   "placements_per_year_central": 2.5
+   "ratio_max_current_survey": 0.7349,
+   "placements_per_year_central": 2.5,
+   "size_class": "small",
+   "split_log_sd": 0.2906
   },
   "16": {
    "name": "Idaho",
@@ -155,9 +188,12 @@
    "ratio": {
     "min": 0.6462,
     "mode": 0.7028,
-    "max": 0.7349
+    "max": 1.0
    },
-   "placements_per_year_central": 351.8
+   "ratio_max_current_survey": 0.7349,
+   "placements_per_year_central": 351.8,
+   "size_class": "small",
+   "split_log_sd": 0.2906
   },
   "17": {
    "name": "Illinois",
@@ -166,9 +202,12 @@
    "ratio": {
     "min": 0.65,
     "mode": 0.7515,
-    "max": 0.7954
+    "max": 1.0
    },
-   "placements_per_year_central": 834.1
+   "ratio_max_current_survey": 0.7954,
+   "placements_per_year_central": 834.1,
+   "size_class": "large",
+   "split_log_sd": 0.0969
   },
   "18": {
    "name": "Indiana",
@@ -177,9 +216,12 @@
    "ratio": {
     "min": 0.65,
     "mode": 0.7515,
-    "max": 0.7954
+    "max": 1.0
    },
-   "placements_per_year_central": 1493.8
+   "ratio_max_current_survey": 0.7954,
+   "placements_per_year_central": 1493.8,
+   "size_class": "large",
+   "split_log_sd": 0.0969
   },
   "19": {
    "name": "Iowa",
@@ -188,9 +230,12 @@
    "ratio": {
     "min": 0.65,
     "mode": 0.7515,
-    "max": 0.7954
+    "max": 1.0
    },
-   "placements_per_year_central": 398.5
+   "ratio_max_current_survey": 0.7954,
+   "placements_per_year_central": 398.5,
+   "size_class": "small",
+   "split_log_sd": 0.2906
   },
   "20": {
    "name": "Kansas",
@@ -199,9 +244,12 @@
    "ratio": {
     "min": 0.65,
     "mode": 0.7515,
-    "max": 0.7954
+    "max": 1.0
    },
-   "placements_per_year_central": 440.9
+   "ratio_max_current_survey": 0.7954,
+   "placements_per_year_central": 440.9,
+   "size_class": "small",
+   "split_log_sd": 0.2906
   },
   "21": {
    "name": "Kentucky",
@@ -210,9 +258,12 @@
    "ratio": {
     "min": 0.4769,
     "mode": 0.5945,
-    "max": 0.6714
+    "max": 1.0
    },
-   "placements_per_year_central": 2190.6
+   "ratio_max_current_survey": 0.6714,
+   "placements_per_year_central": 2190.6,
+   "size_class": "large",
+   "split_log_sd": 0.0969
   },
   "22": {
    "name": "Louisiana",
@@ -221,9 +272,12 @@
    "ratio": {
     "min": 0.4769,
     "mode": 0.5945,
-    "max": 0.6714
+    "max": 1.0
    },
-   "placements_per_year_central": 2859.5
+   "ratio_max_current_survey": 0.6714,
+   "placements_per_year_central": 2859.5,
+   "size_class": "large",
+   "split_log_sd": 0.0969
   },
   "23": {
    "name": "Maine",
@@ -232,9 +286,12 @@
    "ratio": {
     "min": 0.7027,
     "mode": 0.7665,
-    "max": 0.8004
+    "max": 1.0
    },
-   "placements_per_year_central": 674.5
+   "ratio_max_current_survey": 0.8004,
+   "placements_per_year_central": 674.5,
+   "size_class": "large",
+   "split_log_sd": 0.0969
   },
   "24": {
    "name": "Maryland",
@@ -243,9 +300,12 @@
    "ratio": {
     "min": 0.4769,
     "mode": 0.5945,
-    "max": 0.6714
+    "max": 1.0
    },
-   "placements_per_year_central": 111.3
+   "ratio_max_current_survey": 0.6714,
+   "placements_per_year_central": 111.3,
+   "size_class": "small",
+   "split_log_sd": 0.2906
   },
   "25": {
    "name": "Massachusetts",
@@ -254,9 +314,12 @@
    "ratio": {
     "min": 0.7027,
     "mode": 0.7665,
-    "max": 0.8004
+    "max": 1.0
    },
-   "placements_per_year_central": 129.7
+   "ratio_max_current_survey": 0.8004,
+   "placements_per_year_central": 129.7,
+   "size_class": "small",
+   "split_log_sd": 0.2906
   },
   "26": {
    "name": "Michigan",
@@ -265,9 +328,12 @@
    "ratio": {
     "min": 0.65,
     "mode": 0.7515,
-    "max": 0.7954
+    "max": 1.0
    },
-   "placements_per_year_central": 2855.1
+   "ratio_max_current_survey": 0.7954,
+   "placements_per_year_central": 2855.1,
+   "size_class": "large",
+   "split_log_sd": 0.0969
   },
   "27": {
    "name": "Minnesota",
@@ -276,9 +342,12 @@
    "ratio": {
     "min": 0.65,
     "mode": 0.7515,
-    "max": 0.7954
+    "max": 1.0
    },
-   "placements_per_year_central": 575.7
+   "ratio_max_current_survey": 0.7954,
+   "placements_per_year_central": 575.7,
+   "size_class": "large",
+   "split_log_sd": 0.0969
   },
   "28": {
    "name": "Mississippi",
@@ -287,9 +356,12 @@
    "ratio": {
     "min": 0.4769,
     "mode": 0.5945,
-    "max": 0.6714
+    "max": 1.0
    },
-   "placements_per_year_central": 2229.4
+   "ratio_max_current_survey": 0.6714,
+   "placements_per_year_central": 2229.4,
+   "size_class": "large",
+   "split_log_sd": 0.0969
   },
   "29": {
    "name": "Missouri",
@@ -298,9 +370,12 @@
    "ratio": {
     "min": 0.65,
     "mode": 0.7515,
-    "max": 0.7954
+    "max": 1.0
    },
-   "placements_per_year_central": 1191.6
+   "ratio_max_current_survey": 0.7954,
+   "placements_per_year_central": 1191.6,
+   "size_class": "large",
+   "split_log_sd": 0.0969
   },
   "30": {
    "name": "Montana",
@@ -309,9 +384,12 @@
    "ratio": {
     "min": 0.6462,
     "mode": 0.7028,
-    "max": 0.7349
+    "max": 1.0
    },
-   "placements_per_year_central": 260.1
+   "ratio_max_current_survey": 0.7349,
+   "placements_per_year_central": 260.1,
+   "size_class": "small",
+   "split_log_sd": 0.2906
   },
   "31": {
    "name": "Nebraska",
@@ -320,9 +398,12 @@
    "ratio": {
     "min": 0.65,
     "mode": 0.7515,
-    "max": 0.7954
+    "max": 1.0
    },
-   "placements_per_year_central": 193.9
+   "ratio_max_current_survey": 0.7954,
+   "placements_per_year_central": 193.9,
+   "size_class": "small",
+   "split_log_sd": 0.2906
   },
   "32": {
    "name": "Nevada",
@@ -331,9 +412,12 @@
    "ratio": {
     "min": 0.6462,
     "mode": 0.7028,
-    "max": 0.7349
+    "max": 1.0
    },
-   "placements_per_year_central": 381.2
+   "ratio_max_current_survey": 0.7349,
+   "placements_per_year_central": 381.2,
+   "size_class": "small",
+   "split_log_sd": 0.2906
   },
   "33": {
    "name": "New Hampshire",
@@ -342,9 +426,12 @@
    "ratio": {
     "min": 0.7027,
     "mode": 0.7665,
-    "max": 0.8004
+    "max": 1.0
    },
-   "placements_per_year_central": 246.3
+   "ratio_max_current_survey": 0.8004,
+   "placements_per_year_central": 246.3,
+   "size_class": "small",
+   "split_log_sd": 0.2906
   },
   "34": {
    "name": "New Jersey",
@@ -353,9 +440,12 @@
    "ratio": {
     "min": 0.7027,
     "mode": 0.7665,
-    "max": 0.8004
+    "max": 1.0
    },
-   "placements_per_year_central": 302.0
+   "ratio_max_current_survey": 0.8004,
+   "placements_per_year_central": 302.0,
+   "size_class": "small",
+   "split_log_sd": 0.2906
   },
   "35": {
    "name": "New Mexico",
@@ -364,9 +454,12 @@
    "ratio": {
     "min": 0.6462,
     "mode": 0.7028,
-    "max": 0.7349
+    "max": 1.0
    },
-   "placements_per_year_central": 1082.9
+   "ratio_max_current_survey": 0.7349,
+   "placements_per_year_central": 1082.9,
+   "size_class": "large",
+   "split_log_sd": 0.0969
   },
   "36": {
    "name": "New York",
@@ -375,9 +468,12 @@
    "ratio": {
     "min": 0.7027,
     "mode": 0.7665,
-    "max": 0.8004
+    "max": 1.0
    },
-   "placements_per_year_central": 1315.8
+   "ratio_max_current_survey": 0.8004,
+   "placements_per_year_central": 1315.8,
+   "size_class": "large",
+   "split_log_sd": 0.0969
   },
   "37": {
    "name": "North Carolina",
@@ -386,9 +482,12 @@
    "ratio": {
     "min": 0.4769,
     "mode": 0.5945,
-    "max": 0.6714
+    "max": 1.0
    },
-   "placements_per_year_central": 3630.6
+   "ratio_max_current_survey": 0.6714,
+   "placements_per_year_central": 3630.6,
+   "size_class": "large",
+   "split_log_sd": 0.0969
   },
   "38": {
    "name": "North Dakota",
@@ -397,9 +496,12 @@
    "ratio": {
     "min": 0.65,
     "mode": 0.7515,
-    "max": 0.7954
+    "max": 1.0
    },
-   "placements_per_year_central": 238.8
+   "ratio_max_current_survey": 0.7954,
+   "placements_per_year_central": 238.8,
+   "size_class": "small",
+   "split_log_sd": 0.2906
   },
   "39": {
    "name": "Ohio",
@@ -408,9 +510,12 @@
    "ratio": {
     "min": 0.65,
     "mode": 0.7515,
-    "max": 0.7954
+    "max": 1.0
    },
-   "placements_per_year_central": 1463.7
+   "ratio_max_current_survey": 0.7954,
+   "placements_per_year_central": 1463.7,
+   "size_class": "large",
+   "split_log_sd": 0.0969
   },
   "40": {
    "name": "Oklahoma",
@@ -419,9 +524,12 @@
    "ratio": {
     "min": 0.4769,
     "mode": 0.5945,
-    "max": 0.6714
+    "max": 1.0
    },
-   "placements_per_year_central": 1474.7
+   "ratio_max_current_survey": 0.6714,
+   "placements_per_year_central": 1474.7,
+   "size_class": "large",
+   "split_log_sd": 0.0969
   },
   "41": {
    "name": "Oregon",
@@ -430,9 +538,12 @@
    "ratio": {
     "min": 0.6462,
     "mode": 0.7028,
-    "max": 0.7349
+    "max": 1.0
    },
-   "placements_per_year_central": 996.4
+   "ratio_max_current_survey": 0.7349,
+   "placements_per_year_central": 996.4,
+   "size_class": "large",
+   "split_log_sd": 0.0969
   },
   "42": {
    "name": "Pennsylvania",
@@ -441,9 +552,12 @@
    "ratio": {
     "min": 0.7027,
     "mode": 0.7665,
-    "max": 0.8004
+    "max": 1.0
    },
-   "placements_per_year_central": 1403.6
+   "ratio_max_current_survey": 0.8004,
+   "placements_per_year_central": 1403.6,
+   "size_class": "large",
+   "split_log_sd": 0.0969
   },
   "44": {
    "name": "Rhode Island",
@@ -452,9 +566,12 @@
    "ratio": {
     "min": 0.7027,
     "mode": 0.7665,
-    "max": 0.8004
+    "max": 1.0
    },
-   "placements_per_year_central": 15.9
+   "ratio_max_current_survey": 0.8004,
+   "placements_per_year_central": 15.9,
+   "size_class": "small",
+   "split_log_sd": 0.2906
   },
   "45": {
    "name": "South Carolina",
@@ -463,9 +580,12 @@
    "ratio": {
     "min": 0.4769,
     "mode": 0.5945,
-    "max": 0.6714
+    "max": 1.0
    },
-   "placements_per_year_central": 2945.7
+   "ratio_max_current_survey": 0.6714,
+   "placements_per_year_central": 2945.7,
+   "size_class": "large",
+   "split_log_sd": 0.0969
   },
   "46": {
    "name": "South Dakota",
@@ -474,9 +594,12 @@
    "ratio": {
     "min": 0.65,
     "mode": 0.7515,
-    "max": 0.7954
+    "max": 1.0
    },
-   "placements_per_year_central": 267.8
+   "ratio_max_current_survey": 0.7954,
+   "placements_per_year_central": 267.8,
+   "size_class": "small",
+   "split_log_sd": 0.2906
   },
   "47": {
    "name": "Tennessee",
@@ -485,9 +608,12 @@
    "ratio": {
     "min": 0.4769,
     "mode": 0.5945,
-    "max": 0.6714
+    "max": 1.0
    },
-   "placements_per_year_central": 2143.4
+   "ratio_max_current_survey": 0.6714,
+   "placements_per_year_central": 2143.4,
+   "size_class": "large",
+   "split_log_sd": 0.0969
   },
   "48": {
    "name": "Texas",
@@ -496,9 +622,12 @@
    "ratio": {
     "min": 0.4769,
     "mode": 0.5945,
-    "max": 0.6714
+    "max": 1.0
    },
-   "placements_per_year_central": 10608.5
+   "ratio_max_current_survey": 0.6714,
+   "placements_per_year_central": 10608.5,
+   "size_class": "large",
+   "split_log_sd": 0.0969
   },
   "49": {
    "name": "Utah",
@@ -507,9 +636,12 @@
    "ratio": {
     "min": 0.6462,
     "mode": 0.7028,
-    "max": 0.7349
+    "max": 1.0
    },
-   "placements_per_year_central": 196.7
+   "ratio_max_current_survey": 0.7349,
+   "placements_per_year_central": 196.7,
+   "size_class": "small",
+   "split_log_sd": 0.2906
   },
   "50": {
    "name": "Vermont",
@@ -518,9 +650,12 @@
    "ratio": {
     "min": 0.7027,
     "mode": 0.7665,
-    "max": 0.8004
+    "max": 1.0
    },
-   "placements_per_year_central": 134.7
+   "ratio_max_current_survey": 0.8004,
+   "placements_per_year_central": 134.7,
+   "size_class": "small",
+   "split_log_sd": 0.2906
   },
   "51": {
    "name": "Virginia",
@@ -529,9 +664,12 @@
    "ratio": {
     "min": 0.4769,
     "mode": 0.5945,
-    "max": 0.6714
+    "max": 1.0
    },
-   "placements_per_year_central": 805.6
+   "ratio_max_current_survey": 0.6714,
+   "placements_per_year_central": 805.6,
+   "size_class": "large",
+   "split_log_sd": 0.0969
   },
   "53": {
    "name": "Washington",
@@ -540,9 +678,12 @@
    "ratio": {
     "min": 0.6462,
     "mode": 0.7028,
-    "max": 0.7349
+    "max": 1.0
    },
-   "placements_per_year_central": 1018.6
+   "ratio_max_current_survey": 0.7349,
+   "placements_per_year_central": 1018.6,
+   "size_class": "large",
+   "split_log_sd": 0.0969
   },
   "54": {
    "name": "West Virginia",
@@ -551,9 +692,12 @@
    "ratio": {
     "min": 0.4769,
     "mode": 0.5945,
-    "max": 0.6714
+    "max": 1.0
    },
-   "placements_per_year_central": 665.3
+   "ratio_max_current_survey": 0.6714,
+   "placements_per_year_central": 665.3,
+   "size_class": "large",
+   "split_log_sd": 0.0969
   },
   "55": {
    "name": "Wisconsin",
@@ -562,9 +706,12 @@
    "ratio": {
     "min": 0.65,
     "mode": 0.7515,
-    "max": 0.7954
+    "max": 1.0
    },
-   "placements_per_year_central": 666.2
+   "ratio_max_current_survey": 0.7954,
+   "placements_per_year_central": 666.2,
+   "size_class": "large",
+   "split_log_sd": 0.0969
   },
   "56": {
    "name": "Wyoming",
@@ -573,9 +720,12 @@
    "ratio": {
     "min": 0.6462,
     "mode": 0.7028,
-    "max": 0.7349
+    "max": 1.0
    },
-   "placements_per_year_central": 188.9
+   "ratio_max_current_survey": 0.7349,
+   "placements_per_year_central": 188.9,
+   "size_class": "small",
+   "split_log_sd": 0.2906
   }
  },
  "region_ratio_by_year": {
@@ -615,5 +765,9 @@
   "2024": 0.6567,
   "2025": 0.6903
  },
- "state_split_log_sd": 0.0969
+ "state_split_log_sd": 0.0969,
+ "state_split_log_sd_small": 0.2906,
+ "ratio_upper": 1.0,
+ "ratio_upper_basis": "E-090: every shipment placed, the 2009-2013 level (regional placements \u00f7 shipments 0.91-1.18 by year, about 1.0 pooled); homes shipped to dealer stock are placed later, so the current-survey ratios (0.48-0.80) likely run low; above the region's highest 2021-2025 ratio",
+ "small_state_rule": "E-090: central placements 2021-2025 below 500 a year (the floor of the 2009-2013 evaluated sample); these states take the log-error spread of the 2009-2013 states below that floor (state_split_log_sd_small), the others the evaluated states' spread"
 }

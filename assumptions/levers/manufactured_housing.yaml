@@ -5,7 +5,8 @@ version: lever-manufactured-housing-v1
 # applied) and are coded in model/src/manufactured.ts, not here.
 # Three channels: parity (manufactured homes allowed where single-family homes are: M1 + M2), the federal chassis rule
 # (M2) and a statewide modular code (M2). Manufactured homes are NOT in Census building-permit counts; modular homes are.
-# Base for the chassis channel: validation/manufactured_shipments.json (pipeline/mh_shipments.py; state totals only).
+# Base for the chassis channel (E-090): the net-homes line's placements per draw, validation/manufactured_placements.json
+# (pipeline/mh_placements.py; shipments from validation/manufactured_shipments.json × the region's placements ÷ shipments).
 parameters:
   # ---------------------------------------------------------------- parity: cost and value of a manufactured home (M2)
   - id: mh_cost_ratio_per_sqft

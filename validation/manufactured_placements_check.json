@@ -16,8 +16,8 @@
   }
  },
  "retrieved": "2026-10-17",
- "experiment": "E-088",
- "decision": "D-124",
+ "experiment": "E-088; E-090",
+ "decision": "D-124; D-125",
  "years": [
   2009,
   2010,
@@ -97,9 +97,12 @@
    "ratio": {
     "min": 0.7027,
     "mode": 0.7665,
-    "max": 0.8004
+    "max": 1.0
    },
-   "placements_per_year_central": 1403.6
+   "ratio_max_current_survey": 0.8004,
+   "placements_per_year_central": 1403.6,
+   "size_class": "large",
+   "split_log_sd": 0.0969
   },
   "33": {
    "name": "New Hampshire",
@@ -108,9 +111,12 @@
    "ratio": {
     "min": 0.7027,
     "mode": 0.7665,
-    "max": 0.8004
+    "max": 1.0
    },
-   "placements_per_year_central": 246.3
+   "ratio_max_current_survey": 0.8004,
+   "placements_per_year_central": 246.3,
+   "size_class": "small",
+   "split_log_sd": 0.2906
   }
  },
  "rows": [
@@ -677,6 +683,31 @@
   "log_error_sd": 0.0969,
   "pass_rule": "median |ln(implied / published)| <= ln 1.25 (0.2231) and Spearman >= 0.9",
   "passed": true,
+  "small_states": {
+   "rule": "all five years published and fewer than 500 placements a year (E-090)",
+   "states": 15,
+   "names": [
+    "Delaware",
+    "Iowa",
+    "Kansas",
+    "Maine",
+    "Maryland",
+    "Minnesota",
+    "Montana",
+    "Nevada",
+    "New Hampshire",
+    "New Jersey",
+    "South Dakota",
+    "Utah",
+    "Vermont",
+    "Wisconsin",
+    "Wyoming"
+   ],
+   "log_error_sd": 0.2906,
+   "median_log_error": 0.0479,
+   "median_abs_log_error": 0.109,
+   "mad_sd": 0.2086
+  },
   "shipments_as_placements": {
    "median_log_error": -0.0166,
    "median_abs_log_error": 0.0638,
