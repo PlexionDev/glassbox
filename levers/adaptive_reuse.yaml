@@ -20,14 +20,14 @@ jurisdictions:
     measure: URA Pittsburgh Downtown Conversion Program (PDCP, launched 2023; awards 2024 and 2025)
     primary_text: {status: verified, register_id: PGH-URA-PDCP-2023, verified_by: null}
     note: >-
-      Register claim on the PDCP verified (16.475 million USD committed for 325 homes; funds obligated as of 2025-09).
+      Register entry PGH-URA-PDCP-2023 (overall corrected): its PDCP claim verified (16.475 million USD committed for 325 homes; funds obligated as of 2025-09).
       Variants cap_pdcp (grant per home capped at its average award) and budget_pdcp (a five-year budget the size of
       its committed awards) use these figures. Its 80% AMI affordability terms are not encoded.
   - place: Pennsylvania
     measure: State funding in the 2024 downtown Pittsburgh plan (22 million of 62.6 million USD)
-    primary_text: {status: verified, register_id: PGH-URA-PDCP-2023, verified_by: null}
+    primary_text: {status: unverified, register_id: PGH-URA-PDCP-2023, verified_by: null}
     note: >-
-      Register verdict "corrected" (D-105): the 22 million USD funds five mixed-use projects (800 homes, some new
+      Register claim verdict "corrected" (D-105; status left unverified because the catalog's wording is wrong): the 22 million USD funds five mixed-use projects (800 homes, some new
       construction), not conversions only, and is separate from the PDCP. Not used as a conversion budget.
   - place: New York City
     measure: 467-m tax incentive
@@ -106,7 +106,7 @@ limits:
   - Pennsylvania only (downtown Pittsburgh and Center City Philadelphia). Other Pennsylvania downtowns and New Hampshire are not estimated (no sourced office value, rent or convertible stock).
   - Programmes pay exactly each building's gap and nothing to buildings that pencil anyway, so the subsidy per added home is a lower bound for a real programme.
   - The single public gap stands for every layer real projects stack (PDCP grants, LIHTC, historic credits, LERTA abatements); affordability set-asides (PDCP's 80% AMI units) are not modeled and would widen the gap.
-  - Pittsburgh's rent centre is a citywide two-bedroom average (Allegheny Institute), likely below what converted downtown units rent for, so Pittsburgh's gap per home leans high.
+  - "Pittsburgh: modeled value per gross sq ft (about 88-129 USD) is below acquisition alone, so no Pittsburgh building pencils and the capped and budgeted programmes fund none there, unlike the real PDCP (325 homes). Likely causes, none measured: the citywide-average rent centre, the required yield (Treasury + 3.5 + 0-2 points), and acquisition (an all-office average applied to mostly vacant class B/C buildings; per office sq ft treated as per gross sq ft, about 10%). Its gap leans high."
   - Acquisition price and rent are market-level, not building-level; deep floor plates raise cost but their lower efficiency is not modeled; no office-market or apartment-market feedback beyond county absorption.
   - Not with --place or --as-of; homes are counted when conversion starts (about 30 months to complete).
 bias:

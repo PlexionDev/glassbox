@@ -90,7 +90,8 @@ test("directions: no stock gives no homes; dearer conversion gives no more marke
     assert.ok(dear.market.stateTotalDraws[d]! <= base.market.stateTotalDraws[d]! + 1e-9);
     assert.ok(rich.market.stateTotalDraws[d]! >= base.market.stateTotalDraws[d]! - 1e-9);
     const a = base.subsidyPerAddedHomeDraws[d]!, b = dear.subsidyPerAddedHomeDraws[d]!;
-    if (Number.isFinite(a) && Number.isFinite(b)) assert.ok(b >= a - 1e-6);
+    // Conditional invariant: holds where no building pencils on its own (true for every base draw here).
+    if (base.markets.every((m) => m.marketShare[d] === 0) && Number.isFinite(a) && Number.isFinite(b)) assert.ok(b >= a - 1e-6);
   }
   // With rent this high some buildings pencil on their own.
   assert.ok(rich.market.state.total.p50 > 0);
@@ -126,4 +127,25 @@ test("parameter file validates, covers every parameter the code reads, and the p
   const budget = file.parameters.find((q) => q.id === "oc_budget_usd")!;
   assert.equal(budget.value, 16475000);
   assert.match(budget.citation, /NOT used/);
+});
+
+test("budget: smallest gaps first across markets, fully spent when gaps exceed it, marginal point part-funded; pace shares sum to min(1, pace × years)", () => {
+  // Philadelphia cheap (low acquisition, high rent), Pittsburgh dear: a small budget goes to Philadelphia only.
+  const p = params({ oc_acq_psf_philadelphia: 31, oc_rent_psf_year_philadelphia: 34.8, oc_acq_psf_pittsburgh: 125, oc_rent_psf_year_pittsburgh: 17, oc_budget_usd: 2e6 });
+  const r = run("budget_pdcp", p);
+  const pgh = r.markets.find((m) => m.key === "pittsburgh")!, phl = r.markets.find((m) => m.key === "philadelphia")!;
+  for (let d = 0; d < D; d++) {
+    assert.equal(pgh.addedHomes[d], 0);
+    assert.ok(phl.addedHomes[d]! > 0);
+    assert.ok(Math.abs(r.spendDraws[d]! - 2e6) < 1e-3, `budget fully spent: ${r.spendDraws[d]}`);
+    // Partial funding: homes added are fewer than the funded share would give at whole grid points only if part-funded.
+    assert.ok(phl.addedShare[d]! > 0 && phl.addedShare[d]! < 1);
+  }
+  // Pace: the five years' homes equal stock × min(1, pace × 5) × share.
+  const f = run("full_gap", params({ oc_pace_per_year: 0.3 }));
+  for (const m of f.markets) for (let d = 0; d < D; d++) assert.ok(Math.abs(m.addedHomes[d]! - m.stockHomes[d]! * 1 * m.addedShare[d]!) < 1e-6);
+  const yearSum = f.added.countyYearDraws![0]!.reduce((t, yd) => t + yd[0]!, 0);
+  assert.ok(Math.abs(yearSum - f.markets[0]!.addedHomes[0]!) < 1e-6);
+  // pooledRange: weighted median of {1, 2, 3} with weights {0.2, 0.2, 0.6} is 3.
+  assert.equal(pooledRange([Float64Array.from([1, 2, 3])], [Float64Array.from([0.2, 0.2, 0.6])]).p50, 3);
 });

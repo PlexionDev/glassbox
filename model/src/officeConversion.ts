@@ -31,7 +31,8 @@
  *         Homes are counted when conversion starts (as permits count authorizations). They are NOT new-construction
  *         permits: Census building-permit counts cover new buildings only, so conversions are reported on their own line.
  * Invariants (tested): outputs ≥ 0; no stock ⇒ no homes; market ≤ programme ≤ full gap draw by draw; budget spend ≤
- *         the budget; a higher conversion cost never adds market homes nor lowers the full-gap subsidy per home.
+ *         the budget; a higher conversion cost never adds market homes, and where no building pencils on its own it
+ *         never lowers the full-gap subsidy per home (otherwise newly non-penciling buildings with small gaps can).
  */
 
 import type { Draws } from "./params.ts";
