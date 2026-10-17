@@ -490,7 +490,7 @@
    "area": "Retrocasts",
    "metric": "Actual inside the 80% range (cases)",
    "target": "most cases; direction right in all",
-   "value": "3/3",
+   "value": "4/4",
    "status": "reported",
    "source": "validation/calibration_card.json",
    "detail": [
@@ -511,6 +511,12 @@
      "label": "tuning (in-sample, directional only; high exposure)",
      "inside_80pct": true,
      "log_error": 0.7577
+    },
+    {
+     "case": "austin_home_2023",
+     "label": "tuning (directional: 2 of 5 forecast years)",
+     "inside_80pct": true,
+     "log_error": -0.8385
     }
    ]
   },
