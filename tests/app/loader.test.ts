@@ -91,27 +91,120 @@ test("loader reports unreadable manifest and invalid manifest", async () => {
   await rejects(loadBundle(memReader(f)), "manifest_invalid");
 });
 
-test("summaries mode: accepted with a warning; ordering enforced", async () => {
+function summariesFiles(): Record<string, unknown> {
   const f = allFiles();
-  const m = f["manifest.json"] as any;
-  m.draws = null;
-  f["draws.json"] = { mode: "summaries", districts: { house: { "01": { hb2186: { p10: 1, p50: 2, p90: 3 }, sb1346: { p10: 1, p50: 2, p90: 3 } } } } };
+  (f["manifest.json"] as any).draws = null;
+  const sm = { hb2186: { p10: 1, p50: 2, p90: 3 }, sb1346: { p10: 1, p50: 2, p90: 3 } };
+  f["draws.json"] = { mode: "summaries", state_total: sm, districts: { house: { "01": sm }, senate: { "01": sm } } };
+  f["districts.json"] = [];
+  f["crosswalk.json"] = [];
+  f["districts-shapes.json"] = { type: "FeatureCollection", features: [] };
+  return f;
+}
+
+test("summaries mode: accepted with a warning when manifest.draws is null; ordering enforced", async () => {
+  const f = summariesFiles();
   const b = await loadBundle(memReader(f));
   assert.ok(b.warnings.some((w) => w.includes("summaries only")));
   (f["draws.json"] as any).districts.house["01"].hb2186 = { p10: 5, p50: 2, p90: 3 };
   await rejects(loadBundle(memReader(f)), "draws_invalid");
 });
 
+test("summaries bypass: summaries mode is rejected when the manifest declares draws", async () => {
+  const f = allFiles();
+  f["draws.json"] = summariesFiles()["draws.json"];
+  await rejects(loadBundle(memReader(f)), "draws_invalid");
+});
+
+test("summaries need a state_total and districts; empty districts rejected", async () => {
+  const a = summariesFiles();
+  delete (a["draws.json"] as any).state_total;
+  await rejects(loadBundle(memReader(a)), "draws_invalid");
+  const b = summariesFiles();
+  (b["draws.json"] as any).districts = {};
+  await rejects(loadBundle(memReader(b)), "draws_invalid");
+  const c = allFiles();
+  (c["draws.json"] as any).districts = {};
+  await rejects(loadBundle(memReader(c)), "draws_invalid");
+});
+
+test("a dropped district is rejected, with the state total lowered to match", async () => {
+  // Drop House district 07 and lower the state total by exactly its draws; the Senate then no longer sums
+  // (total_mismatch). Make the bundle unicameral to isolate the id rule: the table still lists "07".
+  const g = allFiles();
+  const dd = g["draws.json"] as any;
+  delete dd.districts.house["07"];
+  delete dd.districts.senate;
+  (g["manifest.json"] as any).unicameral = true;
+  for (const sid of ["hb2186", "sb1346"]) dd.state_total[sid] = dd.state_total[sid].map((_: number, i: number) => Object.values<any>(dd.districts.house).reduce((t, per) => t + per[sid][i], 0));
+  await rejects(loadBundle(memReader(g)), "district_mismatch");
+  // Same bundle with no district table: the geometry alone still catches it.
+  g["districts.json"] = [];
+  await rejects(loadBundle(memReader(g)), "district_mismatch");
+  // Both chambers kept: the dropped district makes the sums disagree.
+  const h = allFiles();
+  delete (h["draws.json"] as any).districts.house["07"];
+  await rejects(loadBundle(memReader(h)), "total_mismatch");
+});
+
+test("extra district in the table, a chamber only in the tables, null geometry properties, unknown chamber key", async () => {
+  const a = allFiles();
+  (a["districts.json"] as any[]).push({ district: "99", chamber: "house", name: "x" });
+  await rejects(loadBundle(memReader(a)), "district_mismatch");
+  const b = allFiles();
+  const bd = b["draws.json"] as any;
+  delete bd.districts.senate;
+  (b["manifest.json"] as any).unicameral = true;
+  for (const sid of ["hb2186", "sb1346"]) bd.state_total[sid] = bd.state_total[sid].map((_: number, i: number) => Object.values<any>(bd.districts.house).reduce((t, per) => t + per[sid][i], 0));
+  await rejects(loadBundle(memReader(b)), "district_mismatch"); // tables still list Senate rows
+  const c = allFiles();
+  (c["districts-shapes.json"] as any).features[0].properties = null;
+  await rejects(loadBundle(memReader(c)), "table_invalid");
+  const d = allFiles();
+  (d["draws.json"] as any).districts.assembly = {};
+  await rejects(loadBundle(memReader(d)), "draws_invalid");
+  const e = allFiles();
+  (e["districts-shapes.json"] as any).features[1].properties.chamber = "House";
+  await assert.doesNotReject(loadBundle(memReader(e))); // geometry chamber labels are normalised like the tables
+});
+
+test("a negative summary p10 is rejected", async () => {
+  const f = summariesFiles();
+  (f["draws.json"] as any).districts.house["01"].hb2186.p10 = -1;
+  await rejects(loadBundle(memReader(f)), "draws_invalid");
+});
+
+test("negative draws are rejected", async () => {
+  const f = allFiles();
+  (f["draws.json"] as any).districts.house["02"].hb2186[4] = -1;
+  await rejects(loadBundle(memReader(f)), "draws_invalid");
+});
+
+test("a missing chamber is rejected unless the manifest declares a unicameral state", async () => {
+  const f = allFiles();
+  delete (f["draws.json"] as any).districts.senate;
+  await rejects(loadBundle(memReader(f)), "missing_series");
+  (f["manifest.json"] as any).unicameral = true;
+  f["districts.json"] = (f["districts.json"] as any[]).filter((d) => d.chamber === "house");
+  f["crosswalk.json"] = (f["crosswalk.json"] as any[]).filter((d) => d.chamber === "house");
+  (f["districts-shapes.json"] as any).features = (f["districts-shapes.json"] as any).features.filter((x: any) => x.properties.chamber === "house");
+  const b = await loadBundle(memReader(f));
+  assert.equal(districtIds(b, "house").length, 12);
+});
+
 test("tolerates the district/crosswalk schema arriving later: aliases, extra columns, missing optionals", async () => {
   const f = allFiles();
-  f["districts.json"] = { rows: [{ district_id: 1, SLDTYPE: "lower", extra_col: "x" }] };
+  f["districts.json"] = { rows: [
+    ...Array.from({ length: 12 }, (_, i) => ({ district_id: String(i + 1).padStart(2, "0"), SLDTYPE: "lower", extra_col: "x" })),
+    ...Array.from({ length: 6 }, (_, i) => ({ district_id: String(i + 1).padStart(2, "0"), SLDTYPE: "upper" })),
+  ] };
   f["crosswalk.json"] = [
     { District: "01", Chamber: "House", Geography: "county:001", population_share: 0.4, method: "area x population", vintage: 2020 },
     { District: "01", Chamber: "House", Geography: "county:002", population_share: 0.6 },
     { District: "zz" }, // unusable row: skipped with a warning
   ];
   const b = await loadBundle(memReader(f));
-  assert.equal(b.districts[0]?.district, "1");
+  assert.equal(b.districts[0]?.district, "01");
   assert.equal(b.districts[0]?.chamber, "house");
   assert.equal(b.crosswalk.length, 2);
   assert.equal(b.crosswalk[0]?.weight_method, "area x population");

@@ -34,6 +34,7 @@ export type BundleErrorCode =
   | "draws_invalid"
   | "total_mismatch"
   | "missing_series"
+  | "district_mismatch"
   | "table_invalid"
   | "read_failed";
 
@@ -75,6 +76,7 @@ export function parseManifest(raw: unknown): Manifest {
   if (major !== SUPPORTED_SCHEMA_MAJOR) {
     throw new BundleError("schema_unsupported", `schema major ${major} is not supported (expected ${SUPPORTED_SCHEMA_MAJOR})`);
   }
+  if (raw.unicameral !== undefined && typeof raw.unicameral !== "boolean") fail('"unicameral" must be true or false');
   const draws = raw.draws;
   if (draws !== null && !(Number.isInteger(draws) && (draws as number) > 0)) fail('"draws" must be a positive integer or null');
   if (!Array.isArray(raw.scenarios) || raw.scenarios.length === 0) fail('"scenarios" must be a non-empty array');
@@ -97,6 +99,7 @@ function checkSummary(s: unknown, where: string): Summary {
   if (!isObj(s) || !isNum(s.p10) || !isNum(s.p50) || !isNum(s.p90)) {
     throw new BundleError("draws_invalid", `${where}: needs numeric p10, p50, p90`);
   }
+  if (s.p10 < 0) throw new BundleError("draws_invalid", `${where}: negative value`);
   if (!(s.p10 <= s.p50 && s.p50 <= s.p90)) throw new BundleError("draws_invalid", `${where}: p10 <= p50 <= p90 violated`);
   return s as unknown as Summary;
 }
@@ -114,11 +117,25 @@ export function validateDraws(m: Manifest, raw: unknown): { draws: DrawsFile | S
   if (!isObj(raw) || !isObj(raw.districts)) return bad("needs a districts object");
   const scenarioIds = m.scenarios.map((s) => s.id);
 
+  const unknown = Object.keys(raw.districts as Record<string, unknown>).filter((k) => !(CHAMBERS as readonly string[]).includes(k));
+  if (unknown.length > 0) return bad(`unknown chamber key(s) in districts: ${unknown.join(", ")}`);
+  const chambersIn = CHAMBERS.filter((c) => (raw.districts as Record<string, unknown>)[c] !== undefined);
+  const needChambers = (): void => {
+    if (chambersIn.length === 0) bad("no chamber has any districts");
+    if (m.unicameral) {
+      if (chambersIn.length !== 1) bad("a unicameral bundle needs exactly one chamber");
+    } else if (chambersIn.length !== CHAMBERS.length) {
+      throw new BundleError("missing_series", `missing chamber: ${CHAMBERS.filter((c) => !chambersIn.includes(c)).join(", ")} (declare "unicameral": true for a one-chamber state)`);
+    }
+  };
+
   if (raw.mode === "summaries") {
-    for (const ch of CHAMBERS) {
+    if (m.draws !== null) return bad('"summaries" mode needs manifest draws: null; this manifest has draws, so the draw-by-draw check cannot be skipped');
+    if (!isObj(raw.state_total)) return bad("summaries mode still needs state_total");
+    needChambers();
+    for (const ch of chambersIn) {
       const byD = (raw.districts as Record<string, unknown>)[ch];
-      if (byD === undefined) continue;
-      if (!isObj(byD)) return bad(`districts.${ch} must be an object`);
+      if (!isObj(byD) || Object.keys(byD).length === 0) return bad(`districts.${ch} must be a non-empty object`);
       for (const [d, per] of Object.entries(byD)) {
         if (!isObj(per)) return bad(`districts.${ch}.${d} must be an object`);
         for (const sid of scenarioIds) {
@@ -127,7 +144,10 @@ export function validateDraws(m: Manifest, raw: unknown): { draws: DrawsFile | S
         }
       }
     }
-    if (isObj(raw.state_total)) for (const [sid, s] of Object.entries(raw.state_total)) checkSummary(s, `state_total/${sid}`);
+    for (const sid of scenarioIds) {
+      if (!isObj(raw.state_total) || raw.state_total[sid] === undefined) throw new BundleError("missing_series", `state_total/${sid}: missing summary`);
+      checkSummary(raw.state_total[sid], `state_total/${sid}`);
+    }
     warnings.push("summaries only: district totals cannot be checked against the state total draw by draw");
     return { draws: raw as unknown as SummariesFile, warnings };
   }
@@ -140,17 +160,17 @@ export function validateDraws(m: Manifest, raw: unknown): { draws: DrawsFile | S
     if (!Array.isArray(v)) throw new BundleError("missing_series", `${where}: missing series`);
     if (v.length !== n) bad(`${where}: ${v.length} draws, manifest says ${n}`);
     if (!v.every(isNum)) bad(`${where}: non-numeric or non-finite draw`);
+    if (v.some((x) => (x as number) < 0)) bad(`${where}: negative draw (counts of homes cannot be negative)`);
     return v as number[];
   };
   const total: Record<string, number[]> = {};
   for (const sid of scenarioIds) total[sid] = series((raw.state_total as Record<string, unknown>)[sid], `state_total/${sid}`);
 
-  let chambersSeen = 0;
+  needChambers();
   for (const ch of CHAMBERS) {
     const byD = (raw.districts as Record<string, unknown>)[ch];
     if (byD === undefined) continue;
     if (!isObj(byD) || Object.keys(byD).length === 0) return bad(`districts.${ch} must be a non-empty object`);
-    chambersSeen++;
     const sums: Record<string, number[]> = Object.fromEntries(scenarioIds.map((s) => [s, new Array<number>(n).fill(0)]));
     for (const [d, per] of Object.entries(byD)) {
       if (!isObj(per)) return bad(`districts.${ch}.${d} must be an object`);
@@ -174,7 +194,6 @@ export function validateDraws(m: Manifest, raw: unknown): { draws: DrawsFile | S
       }
     }
   }
-  if (chambersSeen === 0) return bad("no chamber has any districts");
   return { draws: raw as unknown as DrawsFile, warnings };
 }
 
@@ -282,6 +301,48 @@ async function readTable(reader: BundleReader, path: string, what: string, warni
   }
 }
 
+/**
+ * District ids in draws must match the district table and the geometry when
+ * those are present: same chambers, same ids, no duplicates. Ids compare as
+ * exact strings on purpose ("1" is not "01"): a silent mismatch would put a
+ * number on the wrong district.
+ */
+function checkDistrictIds(draws: DrawsFile | SummariesFile, districts: DistrictRow[], geometry: GeoFeatureCollection | null): void {
+  const sources: { what: string; rows: { chamber: Chamber; district: string }[] }[] = [];
+  if (districts.length > 0) sources.push({ what: "district table", rows: districts });
+  if (geometry && geometry.features.length > 0) {
+    sources.push({
+      what: "geometry",
+      rows: geometry.features.map((f) => {
+        const ch = normaliseChamber(f.properties?.chamber);
+        const d = f.properties?.district;
+        if (ch === null || d === undefined || d === null) {
+          throw new BundleError("table_invalid", "geometry: every feature needs properties.district and a known properties.chamber");
+        }
+        return { chamber: ch, district: String(d) };
+      }),
+    });
+  }
+  for (const { what, rows } of sources) {
+    for (const ch of CHAMBERS) {
+      const byD = draws.districts[ch];
+      const got = rows.filter((r) => r.chamber === ch).map((r) => r.district);
+      if (byD === undefined) {
+        if (got.length > 0) throw new BundleError("district_mismatch", `${what} lists ${ch} districts but the draws have none`);
+        continue;
+      }
+      const want = new Set(Object.keys(byD));
+      const gotSet = new Set(got);
+      if (gotSet.size !== got.length) throw new BundleError("district_mismatch", `${what} (${ch}) lists a district more than once`);
+      const missing = [...want].filter((x) => !gotSet.has(x));
+      const extra = got.filter((x) => !want.has(x));
+      if (missing.length || extra.length) {
+        throw new BundleError("district_mismatch", `${what} (${ch}) does not match the draws: in draws only ${missing.join(",") || "none"}; in ${what} only ${extra.join(",") || "none"}`);
+      }
+    }
+  }
+}
+
 /** Load and validate a bundle. `manifestPath` defaults to "manifest.json". */
 export async function loadBundle(reader: BundleReader, manifestPath = "manifest.json"): Promise<Bundle> {
   let rawManifest: unknown;
@@ -325,6 +386,7 @@ export async function loadBundle(reader: BundleReader, manifestPath = "manifest.
     }
   } else warnings.push("no geometry in the manifest; map unavailable");
 
+  checkDistrictIds(draws, districts, geometry);
   return { manifest, draws, districts, crosswalk, geometry, warnings };
 }
 

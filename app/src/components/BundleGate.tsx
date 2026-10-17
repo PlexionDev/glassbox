@@ -52,7 +52,11 @@ export function BundleGate({ children }: { children: (b: Bundle) => ReactNode })
           <dt>Freeze tag</dt><dd>{m.freeze_tag}</dd>
           <dt>Draws per series</dt><dd>{m.draws ?? "summaries only"}</dd>
           <dt>Checks on load</dt>
-          <dd>District numbers add to the state total in every draw, for each chamber and each bill.</dd>
+          <dd>
+            {bundle.draws.mode === "draws"
+              ? "District numbers add to the state total in every draw, for each chamber and each bill."
+              : "Summaries only: the draw-by-draw check against the state total did not run."}
+          </dd>
         </dl>
         {bundle.warnings.length > 0 && (
           <>

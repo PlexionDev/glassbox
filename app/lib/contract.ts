@@ -58,6 +58,8 @@ export interface Manifest {
   draws: number | null;
   scenarios: ScenarioDef[];
   files: BundleFiles;
+  /** True only for a one-chamber legislature (Nebraska): then exactly one chamber is required. */
+  unicameral?: boolean;
   /** Free-text note shown beside the numbers. */
   note?: string;
 }
