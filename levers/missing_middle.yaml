@@ -55,7 +55,7 @@ mechanisms:
     range: {basis: parameter}
 evidence:
   grade: limited
-  reason: The rate comes from one city's multi-rule package; the Portland retrocast's median overpredicted about 8x (D-099, tuning).
+  reason: The rate comes from one city's multi-rule package; the Portland retrocast's median ran high about 8x (D-099, tuning).
   provisional: false
 limits:
   - Portland's rate comes as a package; a narrower bill borrows the whole package's rate (limit 13).
