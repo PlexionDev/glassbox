@@ -1,0 +1,411 @@
+{
+ "key": "K10",
+ "title": "Transit-oriented upzoning effect (tod_five_year_share_of_stock)",
+ "glassbox_ids": [
+  "tod_five_year_share_of_stock"
+ ],
+ "literature_quantity": "Added homes over about five years caused by an upzoning, as a percentage of the affected area's existing housing stock (transit-specific where flagged). Glassbox's parameter is a share (0.033 = 3.3%); it is multiplied by 100 to compare.",
+ "protocol": "validation/evidence/protocol.json",
+ "searched": "2026-10-17",
+ "searches": [
+  {
+   "index": "Google/web (WebSearch)",
+   "terms": "Greenaway-McGrevy Phillips upzoning Auckland additional dwellings % stock",
+   "date": "2026-10-17",
+   "hits_screened": 10
+  },
+  {
+   "index": "Google/web",
+   "terms": "Freemark 2020 Upzoning Chicago Urban Affairs Review",
+   "date": "2026-10-17",
+   "hits_screened": 10
+  },
+  {
+   "index": "Google/web + JCHS",
+   "terms": "Kestelman Los Angeles Transit Oriented Communities TOC permits",
+   "date": "2026-10-17",
+   "hits_screened": 10
+  },
+  {
+   "index": "Google/web + RePEc",
+   "terms": "Büchler Lutz upzoning Zurich housing supply rents",
+   "date": "2026-10-17",
+   "hits_screened": 9
+  },
+  {
+   "index": "Crossref API (title/DOI lookups)",
+   "terms": "Dong 2021 Portland; Atkinson-Palombo 2010; Anagol Ferreira Rexer; Stacy et al 2023; Peng NYC; Kim & Lee 2024; Greenaway-McGrevy & Jones 2025; Liao 2024",
+   "date": "2026-10-17",
+   "hits_screened": 16
+  },
+  {
+   "index": "Google/web",
+   "terms": "Peng 2023 Dynamics of Urban Development NYC land use reform",
+   "date": "2026-10-17",
+   "hits_screened": 10
+  },
+  {
+   "index": "Google/web",
+   "terms": "Minneapolis 2040 housing stock 12% Pew",
+   "date": "2026-10-17",
+   "hits_screened": 9
+  },
+  {
+   "index": "Google/web + urban.org",
+   "terms": "Urban Institute How Big Upzonings Affect Housing Supply NYC Philadelphia",
+   "date": "2026-10-17",
+   "hits_screened": 19
+  },
+  {
+   "index": "Google/web",
+   "terms": "Liao rezoning NYC housing supply",
+   "date": "2026-10-17",
+   "hits_screened": 18
+  },
+  {
+   "index": "Google/web + HUD Cityscape + Furman",
+   "terms": "Seattle MHA upzoning permits Krimmel Wang",
+   "date": "2026-10-17",
+   "hits_screened": 10
+  },
+  {
+   "index": "Google/web",
+   "terms": "MBTA Communities Act effect on permits",
+   "date": "2026-10-17",
+   "hits_screened": 10
+  },
+  {
+   "index": "Crossref/EconPapers/NBER/FEDS (direct DOI/handle lookups)",
+   "terms": "Asquith Mast Reed; Li 2022; Mast 2023; Bratu et al 2023; Saiz 2010; Green Malpezzi Mayo 2005; Ermisch Findlay Gibb 1996; Been Ellen O'Regan 2019; Glaeser Gyourko 2018; Albouy Ehrlich Liu w22816; Louie Mondragon Wieland w33576; Gorback Keys w27370; Anenberg Kung FEDS 2018-035; Molloy Nathanson Paciorek FEDS 2020-044",
+   "date": "2026-10-17",
+   "hits_screened": 16
+  }
+ ],
+ "studies": [
+  {
+   "id": "gmp2023_auckland",
+   "authors": "Greenaway-McGrevy, R.; Phillips, P.C.B.",
+   "year": 2023,
+   "title": "The impact of upzoning on housing construction in Auckland",
+   "venue": "Journal of Urban Economics 136:103555 (EPC WP 006, May 2023 = accepted version)",
+   "url": "https://cdn.auckland.ac.nz/assets/business/about/our-research/research-institutes-and-centres/Economic-Policy-Centre--EPC-/006WP%20-%204.pdf",
+   "place": "Auckland, New Zealand (high-income)",
+   "data_years": "permits 2010-2021; reform 2016",
+   "sample": "479 statistical areas; upzoned vs non-upzoned residential zones (about 3/4 of residential land upzoned)",
+   "method": "DiD with set identification for displacement (Rambachan-Roth style); point estimate uses extrapolated control trend (M=0)",
+   "quantity": "additional dwelling permits caused by upzoning over the 5 years after the reform, as a share of the city's 2016 dwelling stock",
+   "estimate": 4.11,
+   "units": "% of citywide dwelling stock (permits, gross)",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "Set-identified; effects stay significant even if control-area counterfactual trend were 4x the extrapolated one. No SE on the point total.",
+   "conversion": "21,808 = 45.53 cumulative spillover-adjusted permits per SA x 479 SAs; 21,808 / 530,300 dwellings (StatsNZ end-2016) = 4.11%. Upzoned area held a subset of the stock, so the share of affected-area stock is higher (roughly 4.11/0.75 = 5.5% if stock is proportional to land; crude).",
+   "location_in_source": "WP 006 Sec 5.4 p.17-18, fn 19; Intro p.3",
+   "verified": "fulltext",
+   "comparable_group": "upzoning_added_units_share_stock_5yr_citywide_broad",
+   "notes": "Not transit-specific (broad upzoning, though concentrated near transport access). Gross permits, not net of demolitions (completions 20,718-21,590). Earlier CARE WP 009 / Cowles d2330 version (26,903 consents = 5.07%) is superseded; excluded as duplicate."
+  },
+  {
+   "id": "liao2023_nyc",
+   "authors": "Liao, Hsi-Ling",
+   "year": 2023,
+   "title": "The Effect of Rezoning on Local Housing Supply and Demand: Evidence from New York City",
+   "venue": "Job market paper / SSRN 4886140 (cited as Liao 2026 by Urban Institute)",
+   "url": "https://papers.hsilingliao.com/Upzoning_Liao_JMP.pdf",
+   "place": "New York City",
+   "data_years": "Bloomberg-era upzonings 2004-2013; PLUTO parcels",
+   "sample": "365,378 parcel-years; upzoned parcels vs parcels within 1,000 ft outside boundary",
+   "method": "Parcel-level boundary DiD / event study",
+   "quantity": "% change in residential units on upzoned parcels vs nearby controls, 4-7 years after upzoning",
+   "estimate": 4.1,
+   "units": "log points x100 (about % of existing units in affected area)",
+   "se": 1.5,
+   "ci_low": 1.2,
+   "ci_high": 7.0,
+   "uncertainty_note": "Coef 0.041 (SE 0.015), clustered by upzoning district; CI = +/-1.96 SE. By intensity: >50% capacity increase 0.079 (0.035); <=50% 0.026 (0.011); no capacity increase 0.011 (0.012).",
+   "conversion": "exp(0.041)-1 = 4.2% over 4-7 yrs (midpoint ~5.5 yrs), so about 4% per 5 years",
+   "location_in_source": "Table 4 col 1-2; Sec 5.1",
+   "verified": "fulltext",
+   "comparable_group": "upzoning_added_units_share_stock_5yr_affected_area",
+   "notes": "Not transit-specific. Boundary controls may absorb displacement (could bias either way). Barr blog quotes the same 4%/8%."
+  },
+  {
+   "id": "peng2023_nyc",
+   "authors": "Peng, Xuequan Elsie",
+   "year": 2023,
+   "title": "The Dynamics of Urban Development: Evidence from Land Use Reform in New York",
+   "venue": "Job market paper (Penn), Jan 2023",
+   "url": "https://www.dropbox.com/s/3ojjh5vs8q9vchg/Peng_JMP.pdf?dl=0",
+   "place": "New York City",
+   "data_years": "reform 2002-2013; outcomes to 2020",
+   "sample": "census blocks; treated vs ring controls (~650 m)",
+   "method": "Spatial ring-method DiD + dynamic spatial model",
+   "quantity": "% increase in block housing floorspace after upzoning (avg 23% FAR increase)",
+   "estimate": 2.4,
+   "units": "% of floorspace in treated blocks at ~5 years (interpolated)",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "Point estimates read from text; CIs only in Figure 2",
+   "conversion": "Reported +1.7% at year 4 and +4.6% at year 8; linear interpolation to year 5 = 1.7 + (4.6-1.7)/4 = 2.4%. Units responded more than floorspace (Fig 2B; Barr blog says about 4% at 6 yrs, secondary). Citywide model: +0.5% supply by 2020, +0.7% long run.",
+   "location_in_source": "p.11-12 (Fig 2 discussion); abstract; Intro p.4-5",
+   "verified": "fulltext",
+   "comparable_group": "upzoning_added_units_share_stock_5yr_affected_area",
+   "notes": "Not transit-specific. Same reform as Liao, so not independent; pool one or the other."
+  },
+  {
+   "id": "freemark2020_chicago",
+   "authors": "Freemark, Y.",
+   "year": 2020,
+   "title": "Upzoning Chicago: Impacts of a Zoning Reform on Property Values and Housing Construction",
+   "venue": "Urban Affairs Review 56(3):758-789",
+   "url": "https://doi.org/10.1177/1078087418824672",
+   "place": "Chicago",
+   "data_years": "2010-2018; reforms 2013, 2015",
+   "sample": "parcels near transit (~6% of city land; 17-50% density increases plus parking cuts)",
+   "method": "DiD on permits and transaction prices",
+   "quantity": "effect of TOD upzoning on newly permitted dwellings over five years",
+   "estimate": 0,
+   "units": "null effect (no significant change); point estimate not extracted",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "Abstract reports no impacts; coefficients and SEs in paywalled text not accessed",
+   "conversion": "Coded 0 = reported null, not a measured point estimate",
+   "location_in_source": "abstract; Freemark 2023 review p.17",
+   "verified": "abstract",
+   "comparable_group": "upzoning_added_units_share_stock_5yr_affected_area",
+   "notes": "TRANSIT-SPECIFIC. Land/condo values rose. Small, spot-style upzoning."
+  },
+  {
+   "id": "kestelman2025_la_toc",
+   "authors": "Kestelman, S.",
+   "year": 2025,
+   "title": "Effects of Transit-Oriented Incentive Programs: Evidence from Los Angeles",
+   "venue": "Harvard JCHS working paper / slides (Nov 7, 2025)",
+   "url": "https://www.jchs.harvard.edu/sites/default/files/media-files/2025-11/kestelman_transit-oriented_incentives_slides_jchs.pdf",
+   "place": "Los Angeles",
+   "data_years": "permits 2009-2024; entitlements 2004-2023; TOC from Sept 2017",
+   "sample": "parcels near Major Transit Area borders (2-mile segments)",
+   "method": "Border DiD around half-mile TOC eligibility line",
+   "quantity": "effect of TOC density bonus/streamlining on units permitted",
+   "estimate": 0,
+   "units": "null ('no economically significant impact'); point estimate not stated in slides",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "95% CIs only in event-study figures (slide 24)",
+   "conversion": "Coded 0 = reported null",
+   "location_in_source": "slides 4, 24",
+   "verified": "fulltext (slides; working-paper page blocked by Cloudflare)",
+   "comparable_group": "upzoning_added_units_share_stock_5yr_affected_area",
+   "notes": "TRANSIT-SPECIFIC; an incentive program, not a formal rezoning. Applications rose; more income-restricted units. Contrasts with descriptive Lusk/USC evidence of high TOC take-up (shift in project type, not volume)."
+  },
+  {
+   "id": "buchler_lutz2024_zurich",
+   "authors": "Büchler, S.; Lutz, E.",
+   "year": 2024,
+   "title": "Making housing affordable? The local effects of relaxing land-use regulation",
+   "venue": "Journal of Urban Economics 143:103689",
+   "url": "https://econpapers.repec.org/RePEc:eee:juecon:v:143:y:2024:i:c:s0094119024000597",
+   "place": "Canton of Zurich, Switzerland",
+   "data_years": "1995-2020",
+   "sample": "raster cells; upzoned vs later-upzoned",
+   "method": "Staggered DiD using zoning-plan reform timing",
+   "quantity": "% increase in housing units / living space in upzoned rasters",
+   "estimate": 4.5,
+   "units": "% of units in upzoned areas, five years",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "Abstract says about 9%; SE in paper (not accessed)",
+   "conversion": "9% over 5-10 years; pro-rated to 5 years at the 10-year end = 4.5% (lower bound; 9% if the effect is reached in 5)",
+   "location_in_source": "abstract",
+   "verified": "abstract",
+   "comparable_group": "upzoning_added_units_share_stock_5yr_affected_area",
+   "notes": "Not transit-specific. Larger for bigger or binding upzonings and high-rent areas. No hedonic rent difference vs later-upzoned rasters (relevant to K12). Freemark (2023) review cites the 2021 WP: up to 15% for >=20% upzonings; regionwide +1.2% per 10% zoning increase."
+  },
+  {
+   "id": "gm2023_auckland_update",
+   "authors": "Greenaway-McGrevy, R.",
+   "year": 2023,
+   "title": "The Impact of Upzoning on Housing Construction in Auckland: Extensions and Updated Results",
+   "venue": "Economic Policy Centre WP 015, Univ. of Auckland",
+   "url": "https://cdn.auckland.ac.nz/assets/business/about/our-research/research-institutes-and-centres/Economic-Policy-Centre--EPC-/WP015.pdf",
+   "place": "Auckland, NZ",
+   "data_years": "2000-2022",
+   "sample": "Expanded control group (adds rural and business zones)",
+   "method": "Same set-identified DiD; extrapolated pre-trend counterfactual",
+   "quantity": "additional dwellings permitted by 2022 due to upzoning, share of stock",
+   "estimate": 5.11,
+   "units": "% of dwelling stock, about 6 years after reform (2016-2022)",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "Author calls it a lower bound under expanded controls; significant unless counterfactual permits are about 2.5x trend",
+   "conversion": ">=27,000 dwellings = 5.11% of stock over ~6 years; pro-rated to 5 years about 4.3% (5.11 x 5/6; crude, effect is rising over time)",
+   "location_in_source": "p.2-3 incl. fn 2",
+   "verified": "fulltext",
+   "comparable_group": "sensitivity (same author and data as gmp2023_auckland)",
+   "notes": "Same author/data as gmp2023; not independent. Use as a sensitivity check, not a separate draw."
+  },
+  {
+   "id": "stacy2023_landuse_reforms",
+   "authors": "Stacy, C.; Davis, C.; Freemark, Y.S.; Lo, L.; MacDonald, G.; Zheng, V.; Pendall, R.",
+   "year": 2023,
+   "title": "Land-use reforms and housing costs: Does allowing for increased density lead to greater affordability?",
+   "venue": "Urban Studies 60(14):2919-2940",
+   "url": "https://doi.org/10.1177/00420980231159500",
+   "place": "US cities (cross-city panel)",
+   "data_years": "reforms 2000-2019",
+   "sample": "cities with newspaper-coded reforms; USPS address counts",
+   "method": "FE panel with city-specific trends",
+   "quantity": "% change in city housing supply (addresses) after loosening reforms",
+   "estimate": 0.8,
+   "units": "% of citywide stock within 3-9 years",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "Statistically significant per abstract; SE not extracted",
+   "conversion": "No pro-rating; window 3-9 yrs brackets 5",
+   "location_in_source": "abstract",
+   "verified": "abstract",
+   "comparable_group": "upzoning_added_units_share_stock_5yr_citywide_mixed_reforms",
+   "notes": "Mixed reform types, often small in scope; citywide denominator. Not transit-specific. Effect mostly at the high end of rents."
+  },
+  {
+   "id": "anagol2021_saopaulo",
+   "authors": "Anagol, S.; Ferreira, F.; Rexer, J.",
+   "year": 2021,
+   "title": "Estimating the Economic Value of Zoning Reform",
+   "venue": "NBER WP 29440",
+   "url": "https://www.nber.org/papers/w29440",
+   "place": "São Paulo, Brazil (NOT high-income)",
+   "data_years": "2014 reform; permits after",
+   "sample": "city blocks",
+   "method": "Spatial RD + equilibrium model",
+   "quantity": "long-run increase in citywide housing stock due to reform",
+   "estimate": 1.9,
+   "units": "% of citywide stock, long run (model)",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "Model-based; no SE in abstract",
+   "conversion": "Not a 5-yr figure; long-run equilibrium",
+   "location_in_source": "abstract",
+   "verified": "abstract",
+   "comparable_group": "upzoning_added_units_share_stock_longrun_citywide_model",
+   "notes": "Flag: non-high-income. Freemark (2023) review reports 1.4% (earlier version). Same paper: prices -0.5% (see K12 entry)."
+  },
+  {
+   "id": "urban2026_nyc_philly",
+   "authors": "Su, Y.; Curran-Groome, W.; Freemark, Y.",
+   "year": 2026,
+   "title": "How Big Upzonings Affect Housing Supply",
+   "venue": "Urban Institute report (April 2026)",
+   "url": "https://www.urban.org/sites/default/files/2026-04/How%20Big%20Upzonings%20Affect%20Housing%20Supply.pdf",
+   "place": "New York City (7 de Blasio-era rezonings); Philadelphia (2012 rewrite)",
+   "data_years": "NYC 2010-2023; Philadelphia permits to 2024",
+   "sample": "NYC ~3,600 upzoned parcels with PSM controls; Philadelphia 24,056 upzoned block faces",
+   "method": "Matched DiD / event study",
+   "quantity": "additional units 4 years after upzoning (NYC); additional permits per block face per year (Phila)",
+   "estimate": 4100,
+   "units": "units (NYC, 4 yrs; about 1.1 units per upzoned parcel)",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "95% CI bands in figures only; Gowanus drives most of the effect (~15 units per parcel)",
+   "conversion": "Cannot convert to a stock share: baseline unit count of upzoned parcels not given in the parts read. Philadelphia: 0.17 units per block face per year by 2021, about 4,000 permits/yr max (effects null 2013-2017).",
+   "location_in_source": "p.11 (NYC), p.16 (Philadelphia), Table B1",
+   "verified": "fulltext",
+   "comparable_group": "upzoning_added_units_count_unconverted",
+   "notes": "Not transit-specific. Effects were paired with Mandatory Inclusionary Housing. Pool only if baseline stock is obtained."
+  }
+ ],
+ "excluded": [
+  {
+   "citation": "Greenaway-McGrevy & Phillips 2022, CARE WP 009 / Cowles DP 2330 (26,903 consents = 5.07%)",
+   "reason": "duplicate; superseded by JUE 2023 version (21,808 = 4.11%)"
+  },
+  {
+   "citation": "Atkinson-Palombo 2010, Urban Studies 47:2409 (Phoenix LRT overlay zoning)",
+   "reason": "different quantity: price capitalization (condos +37% from overlay), no construction quantity"
+  },
+  {
+   "citation": "Kuhlmann 2021, JAPA (Minneapolis upzoning and single-family prices)",
+   "reason": "different quantity: prices (+3-5%), not construction"
+  },
+  {
+   "citation": "Dong 2021, JPER 44:403 (Portland)",
+   "reason": "not convertible: 240 vs 80 units on upzoned vs matched parcels over ~15 yrs (5.1% vs 2.6% of parcels developed), no stock base; seen only via Freemark 2023 review"
+  },
+  {
+   "citation": "Krimmel & Wang 2023, Cityscape 25(2) (Seattle MHA)",
+   "reason": "number not verified (PDF inaccessible). Direction: construction fell in MHA-upzoned blocks with affordability mandates"
+  },
+  {
+   "citation": "Kim & Lee 2024, Urban Studies (NYC upzoning and gentrification)",
+   "reason": "abstract gives no magnitude; full text not accessed"
+  },
+  {
+   "citation": "Greenaway-McGrevy & Jones 2025, Urban Studies",
+   "reason": "descriptive spatial patterns; no causal stock share"
+  },
+  {
+   "citation": "Pew 2024, Minneapolis land-use reforms (12% stock growth 2017-22 vs 4% statewide)",
+   "reason": "descriptive comparison without a causal method; not verified at source"
+  },
+  {
+   "citation": "Boston Indicators 2026, MBTA Communities pipeline (~7,000 units)",
+   "reason": "pipeline count, no counterfactual; act too recent for 5-yr causal estimates"
+  },
+  {
+   "citation": "Gabbe 2019 JAPA; Gabbe et al. 2021 (San Jose urban villages)",
+   "reason": "no convertible stock-share number (San Jose: no construction difference 2012-19 per Freemark review)"
+  }
+ ],
+ "syntheses": [
+  {
+   "group": "Added homes in five years, % of affected-area stock (upzonings, high-income)",
+   "method": "range",
+   "scale": "linear",
+   "studies": [
+    "gmp2023_auckland",
+    "liao2023_nyc",
+    "peng2023_nyc",
+    "buchler_lutz2024_zurich",
+    "freemark2020_chicago",
+    "kestelman2025_la_toc"
+   ],
+   "why": "Only Liao reports an SE; the others are set-identified (Auckland), read from figures (Peng), abstract-only (Zurich) or reported nulls coded 0 (Chicago, Los Angeles: both transit-specific). Auckland's figure is citywide (the affected-area share is higher, about 5.5% if stock follows land). Peng and Liao study the same New York reforms (not independent). Citywide effects of mixed reforms (Stacy et al. 0.8%) are a different quantity and are listed only.",
+   "glassbox": {
+    "id": "tod_five_year_share_of_stock",
+    "multiply": 100,
+    "multiply_why": "share to percent"
+   },
+   "action": "consistent",
+   "action_note": "Range 0-5% with mode 3.3% spans the two transit-specific nulls and the broad upzonings (2.4-4.5%). Citation note for Paul: the parameter quotes Auckland's earlier working-paper figure (26,903 dwellings, 5.07% over six years); the published JUE version reports 21,808 (4.11% over five years). Both lie inside the range; the mode is not changed here.",
+   "result": {
+    "n": 6,
+    "min": 0,
+    "q1": 0.6,
+    "median": 3.25,
+    "q3": 4.1075,
+    "max": 4.5
+   },
+   "glassbox_range": {
+    "min": 0.0,
+    "central": 3.3,
+    "max": 5.0,
+    "how": "assumptions/scenarios.yaml:tod_five_year_share_of_stock triangular distribution, times 100 (share to percent)"
+   },
+   "comparison": {
+    "deviates": false,
+    "flags": [],
+    "glassbox_central_vs_literature": "inside"
+   }
+  }
+ ],
+ "gaps": "Could not verify: Saiz (2010) mean elasticities; Green-Malpezzi-Mayo (2005); Baum-Snow & Han (2024 JPE; DOI not found); Aastveit-Albuquerque-Anundsen (2023); Wang-Chan-Xu (China); Ermisch et al. (1996); Pennington (2021, SSRN 403); Damiano & Frenier (2020); Singh / Baldomero-Quintana & Singh; Mense (Germany); Been-Ellen-O'Regan 'Supply Skepticism Revisited'; Mayer/Infranca; Seattle MHA magnitudes; MBTA Communities causal estimates (none exist yet); Gabbe LA. The session's shared web-search budget (200 calls) ran out midway through K12, so these were not searched further. A follow-up turn could target them, Saiz and Baum-Snow & Han first. For K10, the Urban Institute NYC estimate needs the baseline units on upzoned parcels before it can be converted."
+}

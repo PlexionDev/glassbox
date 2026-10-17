@@ -1,0 +1,178 @@
+{
+ "key": "K6",
+ "title": "Missing-middle uptake (mm_portland_rate_per_1000, mm_share_penciling_portland)",
+ "glassbox_ids": [
+  "mm_portland_rate_per_1000",
+  "mm_share_penciling_portland"
+ ],
+ "literature_quantity": "Middle-housing (2-6 home) homes permitted per 1,000 eligible single-family lots per year after a reform that allowed them. The anchor share that pencils has no literature counterpart: it is set so the model reproduces this rate (a calibration identity).",
+ "protocol": "validation/evidence/protocol.json",
+ "searched": "2026-10-17",
+ "searches": [
+  {
+   "index": "Web (gov reports: Seattle OPCD)",
+   "terms": "Seattle ADU annual report 2023 permits issued DADU AADU OPCD",
+   "date": "2026-10-17",
+   "hits_screened": 9
+  },
+  {
+   "index": "Web (gov reports: Portland BPS)",
+   "terms": "Portland ADU permits per year single-family lots Bureau of Planning ADU report",
+   "date": "2026-10-17",
+   "hits_screened": 10
+  },
+  {
+   "index": "Web (gov reports: Portland BPS)",
+   "terms": "Portland Residential Infill Project monitoring report middle housing units permitted duplex triplex fourplex",
+   "date": "2026-10-17",
+   "hits_screened": 10
+  },
+  {
+   "index": "Web (gov: Seattle ADU FEIS)",
+   "terms": "Seattle ADU final EIS number of lots in single-family zones",
+   "date": "2026-10-17",
+   "hits_screened": 10
+  },
+  {
+   "index": "Web (City of Vancouver)",
+   "terms": "Vancouver laneway house permits per year annual number single-family lots RS zones report",
+   "date": "2026-10-17",
+   "hits_screened": 10
+  },
+  {
+   "index": "Web (Terner Center / university centres)",
+   "terms": "Terner Center ADU production California per single-family parcel 2018 2022 rate permits per 1,000 single family homes",
+   "date": "2026-10-17",
+   "hits_screened": 9
+  },
+  {
+   "index": "Web (Portland BPS)",
+   "terms": "Portland Residential Infill Project 2025 progress report Cascadia Partners middle housing units per year single-dwelling zones PDF",
+   "date": "2026-10-17",
+   "hits_screened": 10
+  },
+  {
+   "index": "data.ca.gov (HCD APR Table A2 metadata only)",
+   "terms": "housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year",
+   "date": "2026-10-17",
+   "hits_screened": 1
+  }
+ ],
+ "studies": [
+  {
+   "id": "portland_rip_year1_mh",
+   "authors": "City of Portland BPS",
+   "year": 2023,
+   "title": "Residential Infill Project Year-One results (news release)",
+   "venue": "City government report",
+   "url": "https://www.portland.gov/bps/planning/rip/news/2023/7/5/new-study-shows-promising-housing-production-results-residential",
+   "place": "Portland, OR (R2.5, R5, R7)",
+   "data_years": "Aug 2021 - Jul 2022 (first year of RIP1)",
+   "sample": "271 middle-housing units on 81 lots (76% fourplex units, 13% duplex, 10% triplex, 1% sixplex) vs 102 houses",
+   "method": "Administrative permit counts",
+   "quantity": "Middle-housing (2-6 unit plex) units permitted per 1,000 eligible SD lots, first year after reform",
+   "estimate": 2.05,
+   "units": "MH units per 1,000 eligible lots per year",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "Small sample, during COVID. Equals 0.61 MH projects (lots) per 1,000 lots per year (81/132,000)",
+   "conversion": "271 / 132,000 lots (R2.5 26K + R5 74K + R7 32K; 2025 BPS report p.25) x 1000 = 2.05",
+   "location_in_source": "News release text",
+   "verified": "fulltext (release); denominator from 2025 report",
+   "comparable_group": "K6_middle_housing_per_1000_eligible_lots",
+   "notes": "Plexes only (no townhouses or cottage clusters), so it fits the brief's 2-6-unit definition best."
+  },
+  {
+   "id": "portland_bps_middle_housing_2025_zone_avg",
+   "authors": "City of Portland BPS / Cascadia Partners",
+   "year": 2025,
+   "title": "Middle Housing in the Single-Dwelling Zones: Progress Report 2018-2024",
+   "venue": "City government report (Jan 2025)",
+   "url": "https://www.sightline.org/wp-content/uploads/2025/06/Monitoring-reports-Middle-Housing-in-the-Single-Dwelling-Zones-Progress-Report-2018-2024-January-2025.pdf",
+   "place": "Portland, OR (R2.5-R20 single-dwelling zones, about 148K lots)",
+   "data_years": "Jan 2018 - Jun 2024 (RIP1 Aug 2021, RIP2 Jul 2022)",
+   "sample": "Cleaned permit records. Lots by zone: R2.5 26K, R5 74K, R7 32K, R10 13K, R20 3K",
+   "method": "Administrative permit counts / lots",
+   "quantity": "Middle-housing units (attached houses, duplex, triplex, fourplex, affordable sixplex, cottage cluster; excluding ADUs) permitted per 1,000 SD lots per year, annual average",
+   "estimate": 1.87,
+   "units": "MH units per 1,000 SD lots per year",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "The averaging window for the chart is not stated; it is probably 2018-mid-2024, so it includes 3.5 pre-RIP years and the post-reform rate is higher (see the next entry). By zone: R2.5 4.3, R5 2.0, R7 0.5, R10 0.1, R20 0.0",
+   "conversion": "Lot-weighted mean = (4.3x26 + 2.0x74 + 0.5x32 + 0.1x13 + 0x3)/148 = 277.1/148 = 1.87",
+   "location_in_source": "p.25 chart 'Middle housing units permitted per 1,000 lots, annual average'",
+   "verified": "fulltext",
+   "comparable_group": "K6_middle_housing_per_1000_eligible_lots",
+   "notes": "Includes attached houses/townhomes, which the brief's 2-6-unit definition may not cover. Hosted on sightline.org; the original is on efiles.portlandoregon.gov."
+  },
+  {
+   "id": "portland_bps_middle_housing_2025_by_area_2023",
+   "authors": "City of Portland BPS / Cascadia Partners",
+   "year": 2025,
+   "title": "Middle Housing in the Single-Dwelling Zones: Progress Report 2018-2024",
+   "venue": "City government report",
+   "url": "https://www.sightline.org/wp-content/uploads/2025/06/Monitoring-reports-Middle-Housing-in-the-Single-Dwelling-Zones-Progress-Report-2018-2024-January-2025.pdf",
+   "place": "Portland, OR, Inner Neighborhoods pattern area (SD zones)",
+   "data_years": "2023 (about 1.5 years after RIP1)",
+   "sample": "Permits in SD zones by pattern area",
+   "method": "Administrative permit counts / lots",
+   "quantity": "Middle-housing units permitted per 1,000 SD lots in 2023, Inner Neighborhoods",
+   "estimate": 4.28,
+   "units": "MH units per 1,000 SD lots per year",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "uncertainty_note": "Other areas in 2023: Eastern 0.91, Western 0.77. Jan-Jun 2024 (likely not annualized): Inner 3.63, Eastern 3.48, Western 0.51. Pre-RIP 2019-2021 Inner: 0.47-0.70",
+   "conversion": null,
+   "location_in_source": "p.24 chart 'Middle housing units permitted per 1,000 lots in SD zones by year'",
+   "verified": "fulltext",
+   "comparable_group": "K6_middle_housing_per_1000_eligible_lots",
+   "notes": "Lot counts by pattern area are not given, so no citywide 2023 figure can be computed from this chart. From p.13 (approximate bar reading), SD-zone totals were 742 units in 2023 vs 518 in 2021."
+  }
+ ],
+ "excluded": [
+  {
+   "citation": "Terner Center (2023), 'California HOME Act Turns One: SB 9 applications' (ternercenter.berkeley.edu/research-and-policy/sb-9-turns-one-applications/)",
+   "reason": "Reports SB 9 lot-split and unit applications/approvals for 13 cities through Nov 2022 (e.g., LA 211 unit applications, 38 approved), but no eligible-parcel denominator, so it cannot be converted without an unverified parcel count. Recorded as a gap."
+  }
+ ],
+ "syntheses": [
+  {
+   "group": "Middle-housing homes per 1,000 eligible lots per year (citywide)",
+   "method": "range",
+   "scale": "linear",
+   "studies": [
+    "portland_rip_year1_mh",
+    "portland_bps_middle_housing_2025_zone_avg"
+   ],
+   "why": "Both from Portland (the only reform with a published per-lot rate found); the Inner Neighborhoods 2023 figure (4.28) is a sub-area and is listed, not counted.",
+   "glassbox": {
+    "id": "mm_portland_rate_per_1000"
+   },
+   "action": "consistent",
+   "action_note": "The range 1-4 (mode 2) covers both citywide Portland figures and reaches the densest zone and best sub-area (R2.5 4.3; Inner 4.28). Only one city: Minneapolis, Spokane, Oregon HB 2001 cities and California SB 9 per-lot rates were not found (open).",
+   "result": {
+    "n": 2,
+    "min": 1.87,
+    "q1": 1.915,
+    "median": 1.96,
+    "q3": 2.005,
+    "max": 2.05
+   },
+   "glassbox_range": {
+    "min": 1.0,
+    "central": 2.0,
+    "max": 4.0,
+    "how": "assumptions/scenarios.yaml:mm_portland_rate_per_1000 triangular distribution"
+   },
+   "comparison": {
+    "deviates": false,
+    "flags": [],
+    "glassbox_central_vs_literature": "inside"
+   }
+  }
+ ],
+ "gaps": "The web-search budget for this turn ran out after 8 searches, so coverage outside Seattle, Portland and the California Furman sample is missing. Not found or verified: Minneapolis 2040 triplex/duplex permits per lot; Spokane, Walla Walla, Sacramento, Arlington EHO; Oregon HB 2001 cities and DLCD; Washington Commerce; Vancouver BC laneway rate with an RS-lot denominator; Austin (2015 ADU / 2023-24 HOME); Montana, NH, VT, ME, MA; Auckland (Greenaway-McGrevy & Phillips are causal-effect papers, not per-lot rates, and were not opened). Statewide California and City of LA ADU rates per 1,000 SF homes could not be computed: the Census API and CA DOF E-5 were unreachable (blocked/403), and the HCD APR data on data.ca.gov is raw parcel data, not a published rate. For K5, only one convertible estimate was found (Marantz/Elmendorf/Kim). Chapple et al. (Terner/UDP 'Implementing the Backyard Revolution'), Volker/Handy, Gabbe, Wegmann and Auckland determinants papers were not retrieved (the UDP PDF link returned HTML). For K6, the SB 9 per-eligible-parcel rate is missing for lack of an eligible-parcel denominator."
+}
