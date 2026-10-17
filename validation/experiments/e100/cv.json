@@ -67,23 +67,23 @@
  "posterior": {
   "33": {
    "not urban": {
-    "factor_geometric_centre": 0.941,
-    "ln_mean": -0.061,
+    "factor_geometric_centre": 0.94,
+    "ln_mean": -0.062,
     "ln_sd": 0.206,
-    "factor_80pct": [
+    "factor_80pct_normal_approx": [
      0.722,
-     1.225
+     1.224
     ],
     "weight_on_own_cell": 0.38,
     "source": "own"
    },
    "urban": {
-    "factor_geometric_centre": 0.457,
-    "ln_mean": -0.784,
+    "factor_geometric_centre": 0.458,
+    "ln_mean": -0.782,
     "ln_sd": 0.228,
-    "factor_80pct": [
-     0.341,
-     0.612
+    "factor_80pct_normal_approx": [
+     0.342,
+     0.613
     ],
     "weight_on_own_cell": 0.241,
     "source": "own"
@@ -94,7 +94,7 @@
     "factor_geometric_centre": 1.054,
     "ln_mean": 0.053,
     "ln_sd": 0.109,
-    "factor_80pct": [
+    "factor_80pct_normal_approx": [
      0.917,
      1.212
     ],
@@ -105,7 +105,7 @@
     "factor_geometric_centre": 0.313,
     "ln_mean": -1.163,
     "ln_sd": 0.11,
-    "factor_80pct": [
+    "factor_80pct_normal_approx": [
      0.272,
      0.36
     ],
@@ -118,8 +118,8 @@
     "factor_geometric_centre": 0.873,
     "ln_mean": -0.136,
     "ln_sd": 0.255,
-    "factor_80pct": [
-     0.63,
+    "factor_80pct_normal_approx": [
+     0.629,
      1.211
     ],
     "weight_on_own_cell": 0,
@@ -127,9 +127,9 @@
    },
    "urban": {
     "factor_geometric_centre": 0.458,
-    "ln_mean": -0.782,
+    "ln_mean": -0.781,
     "ln_sd": 0.258,
-    "factor_80pct": [
+    "factor_80pct_normal_approx": [
      0.329,
      0.637
     ],
@@ -145,20 +145,20 @@
      "factor_geometric_centre": 0.895,
      "ln_mean": -0.111,
      "ln_sd": 0.218,
-     "factor_80pct": [
+     "factor_80pct_normal_approx": [
       0.677,
-      1.184
+      1.183
      ],
      "weight_on_own_cell": 0.425,
      "source": "own"
     },
     "urban": {
-     "factor_geometric_centre": 0.524,
-     "ln_mean": -0.646,
+     "factor_geometric_centre": 0.525,
+     "ln_mean": -0.644,
      "ln_sd": 0.245,
-     "factor_80pct": [
-      0.383,
-      0.717
+     "factor_80pct_normal_approx": [
+      0.384,
+      0.719
      ],
      "weight_on_own_cell": 0.277,
      "source": "own"
@@ -169,7 +169,7 @@
      "factor_geometric_centre": 1.05,
      "ln_mean": 0.049,
      "ln_sd": 0.109,
-     "factor_80pct": [
+     "factor_80pct_normal_approx": [
       0.913,
       1.208
      ],
@@ -180,7 +180,7 @@
      "factor_geometric_centre": 0.312,
      "ln_mean": -1.165,
      "ln_sd": 0.11,
-     "factor_80pct": [
+     "factor_80pct_normal_approx": [
       0.271,
       0.359
      ],
@@ -193,7 +193,7 @@
      "factor_geometric_centre": 0.778,
      "ln_mean": -0.251,
      "ln_sd": 0.285,
-     "factor_80pct": [
+     "factor_80pct_normal_approx": [
       0.54,
       1.121
      ],
@@ -201,10 +201,10 @@
      "source": "borrowed"
     },
     "urban": {
-     "factor_geometric_centre": 0.548,
+     "factor_geometric_centre": 0.549,
      "ln_mean": -0.601,
      "ln_sd": 0.286,
-     "factor_80pct": [
+     "factor_80pct_normal_approx": [
       0.38,
       0.791
      ],
@@ -216,25 +216,25 @@
   "type_share_0_75": {
    "33": {
     "not urban": {
-     "factor_geometric_centre": 0.989,
-     "ln_mean": -0.011,
+     "factor_geometric_centre": 0.988,
+     "ln_mean": -0.012,
      "ln_sd": 0.179,
-     "factor_80pct": [
+     "factor_80pct_normal_approx": [
       0.786,
-      1.244
+      1.243
      ],
      "weight_on_own_cell": 0.287,
      "source": "own"
     },
     "urban": {
-     "factor_geometric_centre": 0.39,
-     "ln_mean": -0.941,
+     "factor_geometric_centre": 0.391,
+     "ln_mean": -0.939,
      "ln_sd": 0.193,
-     "factor_80pct": [
+     "factor_80pct_normal_approx": [
       0.305,
-      0.5
+      0.501
      ],
-     "weight_on_own_cell": 0.172,
+     "weight_on_own_cell": 0.173,
      "source": "own"
     }
    },
@@ -243,7 +243,7 @@
      "factor_geometric_centre": 1.055,
      "ln_mean": 0.054,
      "ln_sd": 0.107,
-     "factor_80pct": [
+     "factor_80pct_normal_approx": [
       0.92,
       1.211
      ],
@@ -252,9 +252,9 @@
     },
     "urban": {
      "factor_geometric_centre": 0.315,
-     "ln_mean": -1.157,
+     "ln_mean": -1.156,
      "ln_sd": 0.109,
-     "factor_80pct": [
+     "factor_80pct_normal_approx": [
       0.274,
       0.362
      ],
@@ -267,7 +267,7 @@
      "factor_geometric_centre": 0.962,
      "ln_mean": -0.039,
      "ln_sd": 0.204,
-     "factor_80pct": [
+     "factor_80pct_normal_approx": [
       0.741,
       1.249
      ],
@@ -276,9 +276,9 @@
     },
     "urban": {
      "factor_geometric_centre": 0.385,
-     "ln_mean": -0.956,
+     "ln_mean": -0.955,
      "ln_sd": 0.207,
-     "factor_80pct": [
+     "factor_80pct_normal_approx": [
       0.295,
       0.502
      ],
@@ -293,20 +293,20 @@
      "factor_geometric_centre": 0.933,
      "ln_mean": -0.069,
      "ln_sd": 0.207,
-     "factor_80pct": [
-      0.716,
+     "factor_80pct_normal_approx": [
+      0.715,
       1.217
      ],
-     "weight_on_own_cell": 0.384,
+     "weight_on_own_cell": 0.385,
      "source": "own"
     },
     "urban": {
-     "factor_geometric_centre": 0.516,
-     "ln_mean": -0.662,
+     "factor_geometric_centre": 0.517,
+     "ln_mean": -0.66,
      "ln_sd": 0.252,
-     "factor_80pct": [
-      0.373,
-      0.713
+     "factor_80pct_normal_approx": [
+      0.374,
+      0.714
      ],
      "weight_on_own_cell": 0.158,
      "source": "own"
@@ -317,9 +317,9 @@
      "factor_geometric_centre": 1.029,
      "ln_mean": 0.028,
      "ln_sd": 0.129,
-     "factor_80pct": [
+     "factor_80pct_normal_approx": [
       0.872,
-      1.214
+      1.213
      ],
      "weight_on_own_cell": 0.787,
      "source": "own"
@@ -328,7 +328,7 @@
      "factor_geometric_centre": 0.414,
      "ln_mean": -0.882,
      "ln_sd": 0.199,
-     "factor_80pct": [
+     "factor_80pct_normal_approx": [
       0.321,
       0.534
      ],
@@ -341,7 +341,7 @@
      "factor_geometric_centre": 0.864,
      "ln_mean": -0.146,
      "ln_sd": 0.257,
-     "factor_80pct": [
+     "factor_80pct_normal_approx": [
       0.621,
       1.201
      ],
@@ -349,10 +349,10 @@
      "source": "borrowed"
     },
     "urban": {
-     "factor_geometric_centre": 0.523,
+     "factor_geometric_centre": 0.524,
      "ln_mean": -0.647,
      "ln_sd": 0.271,
-     "factor_80pct": [
+     "factor_80pct_normal_approx": [
       0.37,
       0.741
      ],
@@ -364,25 +364,25 @@
   "washington_included": {
    "33": {
     "not urban": {
-     "factor_geometric_centre": 0.941,
-     "ln_mean": -0.061,
+     "factor_geometric_centre": 0.94,
+     "ln_mean": -0.062,
      "ln_sd": 0.206,
-     "factor_80pct": [
+     "factor_80pct_normal_approx": [
       0.722,
-      1.225
+      1.224
      ],
      "weight_on_own_cell": 0.38,
      "source": "own"
     },
     "urban": {
-     "factor_geometric_centre": 0.498,
-     "ln_mean": -0.696,
+     "factor_geometric_centre": 0.499,
+     "ln_mean": -0.694,
      "ln_sd": 0.225,
-     "factor_80pct": [
+     "factor_80pct_normal_approx": [
       0.374,
-      0.665
+      0.666
      ],
-     "weight_on_own_cell": 0.234,
+     "weight_on_own_cell": 0.235,
      "source": "own"
     }
    },
@@ -391,7 +391,7 @@
      "factor_geometric_centre": 1.054,
      "ln_mean": 0.053,
      "ln_sd": 0.109,
-     "factor_80pct": [
+     "factor_80pct_normal_approx": [
       0.917,
       1.212
      ],
@@ -402,7 +402,7 @@
      "factor_geometric_centre": 0.321,
      "ln_mean": -1.137,
      "ln_sd": 0.109,
-     "factor_80pct": [
+     "factor_80pct_normal_approx": [
       0.279,
       0.369
      ],
@@ -415,20 +415,20 @@
      "factor_geometric_centre": 0.873,
      "ln_mean": -0.136,
      "ln_sd": 0.255,
-     "factor_80pct": [
-      0.63,
+     "factor_80pct_normal_approx": [
+      0.629,
       1.211
      ],
      "weight_on_own_cell": 0,
      "source": "borrowed"
     },
     "urban": {
-     "factor_geometric_centre": 0.622,
-     "ln_mean": -0.475,
+     "factor_geometric_centre": 0.623,
+     "ln_mean": -0.474,
      "ln_sd": 0.221,
-     "factor_80pct": [
+     "factor_80pct_normal_approx": [
       0.469,
-      0.826
+      0.827
      ],
      "weight_on_own_cell": 0.263,
      "source": "own"
@@ -439,18 +439,18 @@
      "factor_geometric_centre": 0.873,
      "ln_mean": -0.136,
      "ln_sd": 0.255,
-     "factor_80pct": [
-      0.63,
+     "factor_80pct_normal_approx": [
+      0.629,
       1.211
      ],
      "weight_on_own_cell": 0,
      "source": "borrowed"
     },
     "urban": {
-     "factor_geometric_centre": 0.508,
-     "ln_mean": -0.677,
+     "factor_geometric_centre": 0.509,
+     "ln_mean": -0.676,
      "ln_sd": 0.254,
-     "factor_80pct": [
+     "factor_80pct_normal_approx": [
       0.367,
       0.704
      ],
@@ -471,17 +471,17 @@
     "pooled_loso_factor": 0.754,
     "abs_log_error_pooled": 0.395,
     "abs_log_error_flat_centre": 0.511,
-    "abs_log_error_flat_mode": 0.544
+    "abs_log_error_flat_mode": 0.543
    },
    {
     "state": "OR",
     "type": "urban",
     "place_years": 82,
     "ratio": 0.276,
-    "pooled_loso_factor": 0.634,
-    "abs_log_error_pooled": 0.831,
+    "pooled_loso_factor": 0.635,
+    "abs_log_error_pooled": 0.832,
     "abs_log_error_flat_centre": 0.888,
-    "abs_log_error_flat_mode": 0.856
+    "abs_log_error_flat_mode": 0.855
    },
    {
     "state": "NH",
@@ -489,9 +489,9 @@
     "place_years": 8,
     "ratio": 1.138,
     "pooled_loso_factor": 0.837,
-    "abs_log_error_pooled": 0.307,
-    "abs_log_error_flat_centre": 0.527,
-    "abs_log_error_flat_mode": 0.56
+    "abs_log_error_pooled": 0.306,
+    "abs_log_error_flat_centre": 0.526,
+    "abs_log_error_flat_mode": 0.558
    },
    {
     "state": "NH",
@@ -499,20 +499,20 @@
     "place_years": 6,
     "ratio": 0.452,
     "pooled_loso_factor": 0.458,
-    "abs_log_error_pooled": 0.013,
-    "abs_log_error_flat_centre": 0.395,
-    "abs_log_error_flat_mode": 0.362
+    "abs_log_error_pooled": 0.005,
+    "abs_log_error_flat_centre": 0.387,
+    "abs_log_error_flat_mode": 0.354
    }
   ],
   "mean_abs_log_error": {
-   "pooled_loso": 0.386,
-   "flat_centre": 0.58,
-   "flat_mode": 0.581
+   "pooled_loso": 0.384,
+   "flat_centre": 0.578,
+   "flat_mode": 0.578
   },
   "mean_abs_log_error_place_year_weighted": {
    "pooled_loso": 0.581,
    "flat_centre": 0.683,
-   "flat_mode": 0.684
+   "flat_mode": 0.683
   },
   "pass": true
  }

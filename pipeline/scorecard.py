@@ -192,7 +192,7 @@ def build() -> dict:
         # The scenario applies a transfer factor outside California, so observed ÷ modeled includes it. Since E-100
         # (D-137) each state's factor is pooled by county type; the row uses each state's LEAVE-ONE-STATE-OUT factor
         # (estimated without the state's own cells, validation/experiments/e100/cv.json), so the check stays out of
-        # sample; the flat prior's centre is used if the E-100 file is absent.
+        # sample; the flat factor's mode (its yaml value) is used for any cell the E-100 file lacks.
         cv = _load(ROOT / "validation/experiments/e100/cv.json")
         loso = {(c["state"], c["type"]): c["pooled_loso_factor"] for c in (cv or {}).get("cv", {}).get("cells", [])}
         import yaml

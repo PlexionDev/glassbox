@@ -224,22 +224,42 @@ async function main(): Promise<void> {
     const y0 = caRows.filter((x) => Number(x.r.year) === 2022), y1 = caRows.filter((x) => Number(x.r.year) === 2023);
     const lv: Record<string, { n: number; d: number }> = {};
     for (const x of y0) { const t = cls(x.k.geoid); lv[t] ??= { n: 0, d: 0 }; lv[t]!.n += num(x.r.adu_permits); lv[t]!.d += denOf(x); }
-    const cmp = y1.flatMap((x) => {
+    const rowsCmp = y1.flatMap((x) => {
       const t = cls(x.k.geoid), prev = y0.find((z) => z.k.geoid === x.k.geoid), L = lv[t] && lv[t]!.d > 0 ? lv[t]!.n / lv[t]!.d : 0;
-      if (!prev) return [];
-      const P = num(prev.r.adu_permits), w = (P + 0.5) / (P + 0.5 + 1 / s ** 2), dev = w * Math.log((P + 0.5) / (L * denOf(prev) + 0.5));
-      const pooledEst = L * denOf(x), obs = num(x.r.adu_permits);
-      const err = (e: number) => Math.abs(Math.log((obs + 0.5) / (e + 0.5)));
-      return [{ type: t, w, pooled: err(pooledEst), shrunk: err(pooledEst * Math.exp(dev)) }];
+      if (!prev) return []; // a county without a 2022 row (or its ACS inputs) is not scored
+      const P = num(prev.r.adu_permits), r = Math.log((P + 0.5) / (L * denOf(prev) + 0.5));
+      return [{ type: t, P, r, pooledEst: L * denOf(x), obs: num(x.r.adu_permits) }];
     });
-    const m = (k: "pooled" | "shrunk", xs = cmp) => Number((xs.reduce((a, x) => a + x[k], 0) / Math.max(1, xs.length)).toFixed(3));
+    const err = (o: number, e: number) => Math.abs(Math.log((o + 0.5) / (e + 0.5)));
+    const score = (tau2: number) => rowsCmp.map((x) => {
+      // Registered form (tau2 = 0): w = s² ÷ (s² + 1/(P + 0.5)); review fix: one year's rows also carry year-to-year
+      // variance tau2, so w = s² ÷ (s² + 1/(P + 0.5) + tau2) and the remaining spread is s²(1 − w) + tau2.
+      const w = s ** 2 / (s ** 2 + 1 / (x.P + 0.5) + tau2), shrunk = x.pooledEst * Math.exp(w * x.r);
+      const sd = Math.sqrt(s ** 2 * (1 - w) + tau2 + 1 / (shrunk + 0.5)), z = Math.log((x.obs + 0.5) / (shrunk + 0.5)) / sd;
+      return { type: x.type, w, pooled: err(x.obs, x.pooledEst), shrunk: err(x.obs, shrunk), resid: Math.log((x.obs + 0.5) / (shrunk + 0.5)), inside80: Math.abs(z) <= 1.2816, P: x.P };
+    });
+    const reg = score(0);
+    // Year-to-year variance beyond count noise, from the registered residuals (method of moments, central parameters):
+    // mean residual² − mean 2023 count noise − mean propagated 2022 count noise w²/(P + 0.5).
+    const tau2 = Math.max(0, reg.reduce((a, x) => a + x.resid ** 2, 0) / reg.length
+      - rowsCmp.reduce((a, x) => a + 1 / (x.obs + 0.5), 0) / reg.length - reg.reduce((a, x) => a + x.w ** 2 / (x.P + 0.5), 0) / reg.length);
+    const fix = score(tau2);
+    const m = (k: "pooled" | "shrunk", xs: { pooled: number; shrunk: number }[]) => Number((xs.reduce((a, x) => a + x[k], 0) / Math.max(1, xs.length)).toFixed(3));
+    const cov = (xs: { inside80: boolean }[]) => Number((xs.filter((x) => x.inside80).length / Math.max(1, xs.length)).toFixed(3));
     writeFileSync(opts["ca-year-check"], JSON.stringify({
-      experiment: "E-100", check: "California year-ahead: 2022 rows fit, 2023 scored (tuning counties, central parameters)",
+      experiment: "E-100", check: "California year-ahead: 2022 rows fit, 2023 scored (tuning counties with a 2022 row and ACS inputs, central parameters)",
       rule: "PASS if the mean absolute log error ln((observed + 0.5) ÷ (estimate + 0.5)) over the tuning counties is lower shrunk than pooled",
-      counties: cmp.length, weight_range: [Number(Math.min(...cmp.map((x) => x.w)).toFixed(3)), Number(Math.max(...cmp.map((x) => x.w)).toFixed(3))],
-      mean_abs_log_error: { pooled: m("pooled"), shrunk: m("shrunk") },
-      by_type: Object.fromEntries((["not urban", "urban"] as Cls[]).map((t) => [t, { counties: cmp.filter((x) => x.type === t).length, pooled: m("pooled", cmp.filter((x) => x.type === t)), shrunk: m("shrunk", cmp.filter((x) => x.type === t)) }])),
-      pass: m("shrunk") < m("pooled"),
+      counties: reg.length, weight_range: [Number(Math.min(...reg.map((x) => x.w)).toFixed(3)), Number(Math.max(...reg.map((x) => x.w)).toFixed(3))],
+      mean_abs_log_error: { pooled: m("pooled", reg), shrunk: m("shrunk", reg) },
+      by_type: Object.fromEntries((["not urban", "urban"] as Cls[]).map((t) => [t, { counties: reg.filter((x) => x.type === t).length, pooled: m("pooled", reg.filter((x) => x.type === t)), shrunk: m("shrunk", reg.filter((x) => x.type === t)) }])),
+      pass: m("shrunk", reg) < m("pooled", reg),
+      review_fix_year_noise: {
+        note: "Logged deviation (E-100 review): the registered weight ignores year-to-year variance, so shrunk county ranges were too narrow. tau = adu_county_year_noise_sd is fitted here from the registered residuals and is IN SAMPLE for the coverage below.",
+        tau: Number(Math.sqrt(tau2).toFixed(3)),
+        coverage_80_registered_form: cov(reg), coverage_80_with_tau: cov(fix),
+        mean_abs_log_error_with_tau: { pooled: m("pooled", fix), shrunk: m("shrunk", fix) },
+        weight_range_with_tau: [Number(Math.min(...fix.map((x) => x.w)).toFixed(3)), Number(Math.max(...fix.map((x) => x.w)).toFixed(3))],
+      },
     }, null, 1) + "\n");
   }
   console.log(JSON.stringify({ levels: result.levels_per_1000_penciling_lots, oregon: result.oregon_2021_2023, nh: result.new_hampshire_2020_2022 }, null, 1));

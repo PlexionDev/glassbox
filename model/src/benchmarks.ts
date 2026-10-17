@@ -359,7 +359,12 @@ export function runAduBenchmark(args: {
 
   if (args.transferByType && !args.outsideCalibrationState) throw new Error("runAduBenchmark: transferByType applies outside the calibration state only");
   const transfer = args.outsideCalibrationState && !args.transferByType ? get(params, "adu_transfer_factor_outside_ca") : undefined;
-  const transferFor = (t: string | undefined, d: number) => (args.transferByType ? (t && args.transferByType[t] ? args.transferByType[t]![d]! : get(params, "adu_transfer_factor_outside_ca")[d]!) : transfer ? transfer[d]! : 1);
+  const transferFor = (t: string | undefined, d: number) => {
+    if (!args.transferByType) return transfer ? transfer[d]! : 1;
+    const f = t ? args.transferByType[t] : undefined;
+    if (!f) throw new Error(`runAduBenchmark: no pooled transfer factor for uptake type '${t ?? "(none)"}' (E-100)`);
+    return f[d]!;
+  };
   // Uptake also scales with home value (E-011, D-064): (value ÷ California reference)^β, the reference being the
   // exposure-weighted geometric mean of the calibration counties' values, so levels stay California-scaled.
   const beta = get(params, "adu_uptake_home_value_elasticity");
@@ -391,16 +396,20 @@ export function runAduBenchmark(args: {
   // E-100 (D-137): a run county with its own tuning rows (California tuning counties; never a D-082 hold-out, whose rows
   // never reach the calibration) shrinks from its type's pooled level toward its own rows: ln deviation
   // r = ln((P + 0.5) ÷ (Ê + 0.5)), P its permits and Ê what the pooled level gives on its rows, with weight
-  // w = (P + 0.5) ÷ (P + 0.5 + 1/s²) (count noise 1/(P + 0.5) against the county variance s², E-065); its noise then
-  // keeps only the remaining variance s²(1 − w). Not with prior rates (as-of refits: no observed permits).
+  // w = s² ÷ (s² + 1/(P + 0.5) + τ²/Y) (count noise 1/(P + 0.5) and year-to-year variance τ² over its Y years of rows,
+  // against the county variance s², E-065; τ = adu_county_year_noise_sd, an E-100 review fix; τ = 0 is the registered
+  // w = (P + 0.5) ÷ (P + 0.5 + 1/s²)); its noise then keeps the remaining variance s²(1 − w) + τ² (a future year's own
+  // deviation). Not with prior rates (as-of refits: no observed permits). Ê uses the type level including the county's
+  // own rows (not leave-one-out), which pulls large counties' r slightly toward 0 (conservative).
   const shrinkRows = args.priorRate ? new Map<string, AduCalibration[]>() : Map.groupBy(args.calibration.filter((o) => o.geoid && counties.some((c) => c.geoid === o.geoid)), (o) => o.geoid!);
   const ownDev = new Map<string, Float64Array>(), ownWeight = new Map<string, Float64Array>();
-  const noiseSdAll = params.get("adu_place_noise_sd");
+  const noiseSdAll = params.get("adu_place_noise_sd"), yearSdAll = params.get("adu_county_year_noise_sd");
   for (const [g, rows] of shrinkRows) {
     const t = typeOfCal(rows[0]!);
     if (rows.some((o) => typeOfCal(o) !== t)) throw new Error(`ADU calibration rows of county ${g} have more than one uptake type`);
     ownDev.set(g, new Float64Array(D));
-    ownWeight.set(g, Float64Array.from({ length: D }, (_, d) => { const s = noiseSdAll?.[d] ?? 0, P = rows.reduce((a, o) => a + o.permits, 0); return s > 0 ? (P + 0.5) / (P + 0.5 + 1 / s ** 2) : 0; }));
+    const P = rows.reduce((a, o) => a + o.permits, 0); // one row per county-year, so Y = rows.length
+    ownWeight.set(g, Float64Array.from({ length: D }, (_, d) => { const s = noiseSdAll?.[d] ?? 0, tau = yearSdAll?.[d] ?? 0; return s > 0 ? s ** 2 / (s ** 2 + 1 / (P + 0.5) + tau ** 2 / Math.max(1, rows.length)) : 0; }));
   }
   for (let d = 0; d < D; d++) {
     const num: Record<string, number> = {}, den: Record<string, number> = {};
@@ -436,9 +445,9 @@ export function runAduBenchmark(args: {
   const countyNoise = (geoid: string): Float64Array | undefined => {
     if (!noiseSd || noiseSd.every((x) => x === 0)) return undefined;
     const rng = makeRng(((args.seed ?? 0) ^ fnv1a(`adu_place_noise|${geoid}`)) >>> 0);
-    // E-100: a county shrunk toward its own rows keeps only the remaining variance s²(1 − w) (w = 0 elsewhere).
+    // E-100: a county shrunk toward its own rows keeps the remaining variance s²(1 − w) + τ² (w = 0 and no τ elsewhere).
     const w = ownWeight.get(geoid);
-    return Float64Array.from({ length: D }, (_, d) => { const sd = noiseSd[d]! * Math.sqrt(1 - (w?.[d] ?? 0)); return Math.exp(sd * sample(STD_NORMAL, 0, rng) - (meanOne?.[d] ? sd ** 2 / 2 : 0)); });
+    return Float64Array.from({ length: D }, (_, d) => { const sd = Math.sqrt(noiseSd[d]! ** 2 * (1 - (w?.[d] ?? 0)) + (w ? (yearSdAll?.[d] ?? 0) ** 2 : 0)); return Math.exp(sd * sample(STD_NORMAL, 0, rng) - (meanOne?.[d] ? sd ** 2 / 2 : 0)); });
   };
 
   let capped = 0;

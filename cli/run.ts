@@ -114,6 +114,7 @@ import {
   type HazardPrototype,
   type AduCalibration,
   type AduTransferCell,
+  admissibleCells,
   logMoments,
   pooledAduTransfer,
   transferDraws,
@@ -910,18 +911,19 @@ async function main(): Promise<void> {
   };
   // E-100 (D-137): the ADU transfer factor per uptake type by partial pooling (model/src/aduPool.ts), replacing one flat
   // factor for every non-California state. Evidence cells: validation/adu_transfer.json `cells` (Oregon and New Hampshire
-  // aggregates; cli/adu-transfer.ts). As of a past date only cells whose window ended before the as-of year are used
-  // (none today: the cells are 2020–2023), so retrocasts keep their overlay's flat factor exactly. California is the
+  // aggregates; cli/adu-transfer.ts). As of a past date no cell is used (aduPool.ts admissibleCells: the cells' estimates
+  // rest on today's calibration and ACS), so retrocasts keep their overlay's flat factor exactly. California is the
   // reference (factor 1); its tuning counties shrink toward their own rows instead (benchmarks.ts).
   const transferEntry = files.flatMap((f) => f.parameters).find((q) => q.id === "adu_transfer_factor_outside_ca");
   if (!transferEntry) throw new Error("assumption adu_transfer_factor_outside_ca not found");
   const transferPrior = logMoments(transferEntry.distribution, transferEntry.value);
-  const asOfYear = asOf ? Number(asOf.as_of_date.slice(0, 4)) : Infinity;
-  const transferCells: AduTransferCell[] = ((JSON.parse(readFileSync(ADU_TRANSFER_CELLS, "utf8")) as { cells?: { state_fips: string; type: string; places: number; observed: number; estimated: number; last_year: number; used: boolean }[] }).cells ?? [])
-    .filter((c) => c.used && c.last_year < asOfYear)
+  const transferCells: AduTransferCell[] = admissibleCells(((JSON.parse(readFileSync(ADU_TRANSFER_CELLS, "utf8")) as { cells?: { state_fips: string; type: string; places: number; observed: number; estimated: number; last_year: number; used: boolean }[] }).cells ?? [])
+    .filter((c) => c.used), !!asOf)
     .map((c) => ({ state: c.state_fips, type: c.type, places: c.places, observed: c.observed, estimated: c.estimated, lastYear: c.last_year }));
+  // The pooling settings are fixed values; a drawn one would make the posterior depend on an arbitrary draw.
+  const fixedSetting = (p: Draws, id: string) => { const a = get(p, id); if (a.some((x) => x !== a[0])) throw new Error(`${id}: E-100 pooling needs a fixed value`); return a[0]!; };
   const transferPosterior = (p: Draws) => stateFips === REFERENCE_FIPS ? undefined
-    : Object.fromEntries(["not urban", "urban"].map((t) => [t, pooledAduTransfer(stateFips, t, transferCells, transferPrior, get(p, "adu_transfer_type_share")[0]!, get(p, "adu_place_noise_sd")[0]!)]));
+    : Object.fromEntries(["not urban", "urban"].map((t) => [t, pooledAduTransfer(stateFips, t, transferCells, transferPrior, fixedSetting(p, "adu_transfer_type_share"), fixedSetting(p, "adu_place_noise_sd"))]));
   const transferByTypeFor = (p: Draws) => {
     const post = transferPosterior(p);
     return post && Object.fromEntries(Object.entries(post).map(([t, q]) => [t, transferDraws(q, get(p, "adu_transfer_factor_outside_ca"), transferPrior)]));
@@ -1608,7 +1610,7 @@ async function main(): Promise<void> {
     pins_note: "factor_v pins the prior's draw at v; each type's pooled factor then moves by (its sd ÷ the prior's sd) on the log scale (E-100)",
     transfer_by_type: Object.fromEntries(Object.entries(transferPost ?? {}).map(([t, q]) => [t, {
       factor_geometric_centre: Number(Math.exp(q.mean).toFixed(3)),
-      factor_80pct: [Number(Math.exp(q.mean - 1.2816 * q.sd).toFixed(3)), Number(Math.exp(q.mean + 1.2816 * q.sd).toFixed(3))],
+      factor_80pct_normal_approx: [Number(Math.exp(q.mean - 1.2816 * q.sd).toFixed(3)), Number(Math.exp(q.mean + 1.2816 * q.sd).toFixed(3))],
       weight_on_own_evidence: Number(q.weight.toFixed(3)), source: q.source }])),
     prior_geometric_centre: Number(Math.exp(transferPrior.mean).toFixed(3)),
     evidence_cells_used: transferCells.map((c) => `${c.state} ${c.type}: ${c.places} places, ${c.observed} observed / ${c.estimated} estimated`),

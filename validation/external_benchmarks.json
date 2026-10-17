@@ -69,7 +69,7 @@
     "p10": 119061,
     "p50": 136542,
     "p90": 167130,
-    "run_id": "023d8e4ac85d",
+    "run_id": "a38ea727d8da",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [
@@ -126,7 +126,7 @@
     "p10": 146800,
     "p50": 164702,
     "p90": 195597,
-    "run_id": "023d8e4ac85d",
+    "run_id": "a38ea727d8da",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [
@@ -156,10 +156,10 @@
    "glassbox": {
     "label": "ADU benchmark (one detached ADU per single-family lot, no parking)",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 2095,
-    "p50": 3711,
-    "p90": 6213,
-    "run_id": "023d8e4ac85d",
+    "p10": 2096,
+    "p50": 3713,
+    "p90": 6215,
+    "run_id": "a38ea727d8da",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -180,7 +180,7 @@
     "share_of_plan_gap": 0.04,
     "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year (92,500 per five years)."
    },
-   "golden_live_p50_at_build": 3650
+   "golden_live_p50_at_build": 3651
   },
   {
    "id": "PA-missing_middle_benchmark",
@@ -193,7 +193,7 @@
     "p10": 3797,
     "p50": 6758,
     "p90": 10988,
-    "run_id": "023d8e4ac85d",
+    "run_id": "a38ea727d8da",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -227,7 +227,7 @@
     "p10": 780,
     "p50": 2189,
     "p90": 5832,
-    "run_id": "023d8e4ac85d",
+    "run_id": "a38ea727d8da",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -261,7 +261,7 @@
     "p10": 4504,
     "p50": 12118,
     "p90": 21203,
-    "run_id": "023d8e4ac85d",
+    "run_id": "a38ea727d8da",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -295,7 +295,7 @@
     "p10": 3947,
     "p50": 7284,
     "p90": 14440,
-    "run_id": "023d8e4ac85d",
+    "run_id": "a38ea727d8da",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -329,7 +329,7 @@
     "p10": 827,
     "p50": 1545,
     "p90": 3099,
-    "run_id": "023d8e4ac85d",
+    "run_id": "a38ea727d8da",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -360,10 +360,10 @@
    "glassbox": {
     "label": "HB 2186 (ADU by right, all municipalities): ADU benchmark unchanged",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 2095,
-    "p50": 3711,
-    "p90": 6213,
-    "run_id": "023d8e4ac85d",
+    "p10": 2096,
+    "p50": 3713,
+    "p90": 6215,
+    "run_id": "a38ea727d8da",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [
@@ -397,7 +397,7 @@
     "share_of_plan_gap": 0.04,
     "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year."
    },
-   "golden_live_p50_at_build": 3650
+   "golden_live_p50_at_build": 3651
   },
   {
    "id": "PA-SB1346",
@@ -407,10 +407,10 @@
    "glassbox": {
     "label": "SB 1346 (ADU by right, Philadelphia and Pittsburgh excluded)",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 2061,
-    "p50": 3642,
-    "p90": 6086,
-    "run_id": "4f3c869c62b1",
+    "p10": 2062,
+    "p50": 3644,
+    "p90": 6089,
+    "run_id": "f7f55aa328ce",
     "command": "make setup && make data && node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003"
    },
    "comparisons": [],
@@ -431,7 +431,7 @@
     "share_of_plan_gap": 0.039,
     "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year."
    },
-   "golden_live_p50_at_build": 3650
+   "golden_live_p50_at_build": 3651
   },
   {
    "id": "PA-HB2185",
@@ -444,7 +444,7 @@
     "p10": 4334,
     "p50": 7288,
     "p90": 11572,
-    "run_id": "490bb5e87ffd",
+    "run_id": "5f1e023cd279",
     "command": "make setup && make data && node cli/run.ts --state 42 --set middle_max_units=4 --middle-parking market"
    },
    "comparisons": [],
@@ -478,7 +478,7 @@
     "p10": 780,
     "p50": 2189,
     "p90": 5832,
-    "run_id": "023d8e4ac85d",
+    "run_id": "a38ea727d8da",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -512,7 +512,7 @@
     "p10": 21279,
     "p50": 26790,
     "p90": 37520,
-    "run_id": "6534c87e60b8",
+    "run_id": "c74b7a8a5f8d",
     "command": "make setup && make data && node cli/run.ts --state 33"
    },
    "comparisons": [
@@ -584,7 +584,7 @@
     "p10": 20528,
     "p50": 26062,
     "p90": 36733,
-    "run_id": "6534c87e60b8",
+    "run_id": "c74b7a8a5f8d",
     "command": "make setup && make data && node cli/run.ts --state 33"
    },
    "comparisons": [
@@ -617,7 +617,7 @@
     "p10": 14,
     "p50": 26,
     "p90": 47,
-    "run_id": "6534c87e60b8",
+    "run_id": "c74b7a8a5f8d",
     "command": "make setup && make data && node cli/run.ts --state 33"
    },
    "comparisons": [],
@@ -644,7 +644,7 @@
     "p10": 476,
     "p50": 940,
     "p90": 1638,
-    "run_id": "6534c87e60b8",
+    "run_id": "c74b7a8a5f8d",
     "command": "make setup && make data && node cli/run.ts --state 33"
    },
    "comparisons": [],
@@ -671,7 +671,7 @@
     "p10": 113,
     "p50": 308,
     "p90": 883,
-    "run_id": "6534c87e60b8",
+    "run_id": "c74b7a8a5f8d",
     "command": "make setup && make data && node cli/run.ts --state 33"
    },
    "comparisons": [],
@@ -698,7 +698,7 @@
     "p10": 26,
     "p50": 70,
     "p90": 123,
-    "run_id": "6534c87e60b8",
+    "run_id": "c74b7a8a5f8d",
     "command": "make setup && make data && node cli/run.ts --state 33"
    },
    "comparisons": [],
@@ -725,7 +725,7 @@
     "p10": 613,
     "p50": 1175,
     "p90": 2427,
-    "run_id": "6534c87e60b8",
+    "run_id": "c74b7a8a5f8d",
     "command": "make setup && make data && node cli/run.ts --state 33"
    },
    "comparisons": [],

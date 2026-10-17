@@ -6,7 +6,8 @@
  *           log τ_type          ~ N(μ0, φ σ0²)            pooled factor of the type (prior = today's flat factor)
  *           log τ_state,type    ~ N(log τ_type, (1 − φ) σ0²)  each state around its type's pooled factor
  *           r_state,type        ~ N(log τ_state,type, u)   evidence cell: r = ln(observed ÷ California-estimated)
- *         with u = s² ÷ places + 1 ÷ observed (place noise s, E-065, over the cell's distinct places, plus count noise).
+ *         with r = ln((observed + 0.5) ÷ (estimated + 0.5)) and u = s² ÷ places + 1 ÷ (observed + 0.5) (place noise s,
+ *         E-065, over the cell's distinct places, plus count noise; the 0.5 keeps a cell with no ADUs usable).
  *         μ0 and σ0² are the mean and variance of ln(factor) under the flat factor's own distribution
  *         (adu_transfer_factor_outside_ca), so with no evidence anywhere every state keeps exactly today's factor.
  *         A state WITH evidence shrinks its own ratio toward the pool of the other states with weight
@@ -15,7 +16,10 @@
  *         prior spread. A state WITHOUT evidence borrows its type's pooled factor (similarity rule, fixed in E-100 before
  *         any result: states are similar when their counties are of the same uptake type; no region or value class).
  * Draws:  per draw, ln τ = mean + (sd ÷ σ0) × (ln flat_d − μ0), so the flat factor's draw carries the shared uncertainty
- *         (pinning the flat factor pins the quantile) and w = 0 reproduces the flat factor exactly.
+ *         (pinning the flat factor pins the quantile) and w = 0 reproduces the flat factor exactly. Both types use the
+ *         same flat draw, so a state's urban and not-urban factors move together in every draw (disclosed in E-100).
+ * As of:  retrocasts (as-of runs) use no evidence cell (`admissibleCells`): the cells' estimates rest on today's California
+ *         calibration and today's ACS, so none is pre-cutoff evidence; as-of runs keep their overlay's flat factor.
  * Why:    Paul's instruction (2026-10-17) under D-136: replace the one transfer factor for every non-California state with
  *         evidence-weighted state factors; the Oregon and New Hampshire cells differ by type (not urban about 1.1,
  *         urban 0.28–0.45) where the flat factor applies 0.65 to both.
@@ -47,6 +51,10 @@ export interface AduTransferPosterior {
 
 /** Mean and variance of ln X under an assumption distribution (midpoint rule over its quantiles; deterministic). */
 export function logMoments(dist: Distribution, value: number, n = 20000): { mean: number; variance: number } {
+  if (dist.type === "fixed") {
+    if (!(value > 0)) throw new Error("logMoments: the value must be positive");
+    return { mean: Math.log(value), variance: 0 };
+  }
   let s = 0, s2 = 0;
   for (let i = 0; i < n; i++) {
     const x = inverseCdf(dist, value, (i + 0.5) / n);
@@ -61,8 +69,18 @@ export function logMoments(dist: Distribution, value: number, n = 20000): { mean
 
 /** Variance of one cell's log ratio: place noise over its distinct places plus count noise. */
 export function cellVariance(c: AduTransferCell, placeNoiseSd: number): number {
-  if (!(c.places > 0) || !(c.observed > 0) || !(c.estimated > 0)) throw new Error(`ADU transfer cell ${c.state} ${c.type}: places, observed and estimated must be positive`);
-  return placeNoiseSd ** 2 / c.places + 1 / c.observed;
+  if (!(c.places > 0) || !(c.observed >= 0) || !(c.estimated > 0)) throw new Error(`ADU transfer cell ${c.state} ${c.type}: places and estimated must be positive, observed non-negative`);
+  return placeNoiseSd ** 2 / c.places + 1 / (c.observed + 0.5);
+}
+
+/** One cell's log ratio ln((observed + 0.5) ÷ (estimated + 0.5)). */
+export function cellLogRatio(c: AduTransferCell): number {
+  return Math.log((c.observed + 0.5) / (c.estimated + 0.5));
+}
+
+/** Evidence cells a run may use: every used cell in production; none as of a past date (see header). */
+export function admissibleCells<T>(cells: T[], asOfRun: boolean): T[] {
+  return asOfRun ? [] : cells;
 }
 
 /** Posterior of a type's pooled ln τ from the given cells (all of that type). */
@@ -72,7 +90,7 @@ function typePool(cells: AduTransferCell[], mu0: number, typeVar: number, stateV
   for (const c of cells) {
     const v = stateVar + cellVariance(c, s);
     prec += 1 / v;
-    acc += Math.log(c.observed / c.estimated) / v;
+    acc += cellLogRatio(c) / v;
   }
   return { mean: acc / prec, variance: 1 / prec };
 }
@@ -96,7 +114,7 @@ export function pooledAduTransfer(state: string, type: string, cells: AduTransfe
   const others = typePool(same.filter((x) => x.state !== state), prior.mean, typeVar, stateVar, placeNoiseSd);
   const priorVar = others.variance + stateVar, u = cellVariance(c, placeNoiseSd);
   const w = priorVar / (priorVar + u);
-  return { mean: w * Math.log(c.observed / c.estimated) + (1 - w) * others.mean, sd: Math.sqrt(w * u), weight: w, source: "own" };
+  return { mean: w * cellLogRatio(c) + (1 - w) * others.mean, sd: Math.sqrt(w * u), weight: w, source: "own" };
 }
 
 /** Per-draw factors: ln τ_d = mean + (sd ÷ σ0)(ln flat_d − μ0); σ0 = 0 (a fixed flat factor) gives exp(mean). */

@@ -15,7 +15,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { parseArgs } from "node:util";
 import { parse as parseYaml } from "yaml";
-import { logMoments, param, pooledAduTransfer, type AduTransferCell, type AssumptionFile } from "../model/index.ts";
+import { cellLogRatio, logMoments, param, pooledAduTransfer, type AduTransferCell, type AssumptionFile } from "../model/index.ts";
 
 const { values: opts } = parseArgs({ options: { cv: { type: "boolean", default: false }, out: { type: "string" } } });
 const out = opts.out ?? (opts.cv ? "validation/experiments/e100/cv.json" : "validation/experiments/e100/pool.json");
@@ -29,7 +29,7 @@ const prior = logMoments(flat.distribution, flat.value);
 const phi = param(scen, "adu_transfer_type_share").value, s = param(scen, "adu_place_noise_sd").value;
 const TYPES = ["not urban", "urban"];
 const r3 = (x: number) => Number(x.toFixed(3));
-const show = (p: ReturnType<typeof pooledAduTransfer>) => ({ factor_geometric_centre: r3(Math.exp(p.mean)), ln_mean: r3(p.mean), ln_sd: r3(p.sd), factor_80pct: [r3(Math.exp(p.mean - 1.2816 * p.sd)), r3(Math.exp(p.mean + 1.2816 * p.sd))], weight_on_own_cell: r3(p.weight), source: p.source });
+const show = (p: ReturnType<typeof pooledAduTransfer>) => ({ factor_geometric_centre: r3(Math.exp(p.mean)), ln_mean: r3(p.mean), ln_sd: r3(p.sd), factor_80pct_normal_approx: [r3(Math.exp(p.mean - 1.2816 * p.sd)), r3(Math.exp(p.mean + 1.2816 * p.sd))], weight_on_own_cell: r3(p.weight), source: p.source });
 
 function table(cells: AduTransferCell[], typeShare: number) {
   const states = [...new Set(cells.map((c) => c.state))].sort();
@@ -57,7 +57,7 @@ if (opts.cv) {
   // Leave one state out (pre-registered rule, E-100): each evidence state's cells from the other states' evidence only.
   const cells = used.map((c) => toCell(c));
   const per = used.map((c) => {
-    const r = Math.log(c.observed / c.estimated);
+    const r = cellLogRatio(toCell(c));
     const loso = pooledAduTransfer(c.state_fips, c.type, cells.filter((x) => x.state !== c.state_fips), prior, phi, s);
     return { state: c.state, type: c.type, place_years: c.place_years, ratio: r3(c.observed / c.estimated), pooled_loso_factor: r3(Math.exp(loso.mean)),
       abs_log_error_pooled: r3(Math.abs(r - loso.mean)), abs_log_error_flat_centre: r3(Math.abs(r - prior.mean)), abs_log_error_flat_mode: r3(Math.abs(r - Math.log(flat.value))) };

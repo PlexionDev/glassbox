@@ -86,6 +86,24 @@ parameters:
     evidence: derived
     last_reviewed: 2026-10-16
 
+  - id: adu_county_year_noise_sd
+    label: Year-to-year variation in a California county's ADU permits beyond count noise (log scale, standard deviation)
+    value: 0.353
+    distribution: { type: fixed }
+    units: standard deviation of log permits, one year
+    source: Glassbox California year-ahead check (validation/experiments/e100/ca_year_check.json, E-100 review fix, D-137)
+    citation: >-
+      32 California tuning counties, levels and shrinkage fitted on 2022 rows, 2023 scored (D-082 guard; central
+      parameters): mean squared log residual of the shrunk estimate minus 2023 count noise and the 2022 count noise
+      carried through the weight (method of moments), tau = 0.353.
+    rationale: >-
+      A county's own 2022–2023 permits are not a perfect guide to its later years. Without this term the county
+      shrinkage (E-100) treated their deviation as fully persistent and county ranges were too narrow (2023 inside
+      the 80% range 34%); with it 84% (in sample: tau is fitted on the same residuals). It lowers each county's weight
+      on its own rows and adds tau² to the spread it keeps. Applies only to counties with their own tuning rows.
+    evidence: derived
+    last_reviewed: 2026-10-17
+
   - id: adu_place_noise_mean_one
     label: ADU county variation centred on mean 1 (1) or median 1 (0)
     value: 1
