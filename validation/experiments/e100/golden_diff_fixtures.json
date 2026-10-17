@@ -1,0 +1,572 @@
+{
+ "experiment": "E-100",
+ "before": "/private/tmp/claude-501/-Users-paulmartinez-Documents-Permit/d03e7cc6-a13f-4eda-adc7-caf8026001d0/scratchpad/adupool_before/golden/fixtures",
+ "after": "outputs/golden/fixtures",
+ "states": {
+  "run_33": {
+   "changed": 855,
+   "by_class": {
+    "adu_path": 822,
+    "bookkeeping": 33,
+    "other": 0
+   },
+   "other": [],
+   "bookkeeping": [
+    {
+     "path": "reproduce.data_versions[0].fetched_at",
+     "before": "2026-10-17T22:58:15+00:00",
+     "after": "2026-10-17T23:10:08+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[10].fetched_at",
+     "before": "2026-10-17T22:58:15+00:00",
+     "after": "2026-10-17T23:10:09+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[11].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:09+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[12].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:09+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[13].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:09+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[14].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:09+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[15].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:10+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[16].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:10+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[17].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:10+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[18].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:10+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[19].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:10+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[1].fetched_at",
+     "before": "2026-10-17T22:58:15+00:00",
+     "after": "2026-10-17T23:10:08+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[20].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:10+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[21].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:10+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[22].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:10+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[23].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:10+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[24].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:10+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[25].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:10+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[26].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:10+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[27].fetched_at",
+     "before": "2026-10-17T22:58:17+00:00",
+     "after": "2026-10-17T23:10:10+00:00"
+    }
+   ],
+   "adu_path_examples": [
+    {
+     "path": "adu_types_variant.all_types_five_year_total.p10",
+     "before": 26,
+     "after": 30
+    },
+    {
+     "path": "adu_types_variant.all_types_five_year_total.p50",
+     "before": 49,
+     "after": 52
+    },
+    {
+     "path": "adu_types_variant.all_types_five_year_total.p90",
+     "before": 103,
+     "after": 96
+    },
+    {
+     "path": "adu_types_variant.components.attached_addition.five_year_total.p10",
+     "before": 3,
+     "after": 4
+    },
+    {
+     "path": "adu_types_variant.components.attached_addition.five_year_total.p50",
+     "before": 6,
+     "after": 7
+    },
+    {
+     "path": "adu_types_variant.components.garage_conversion.five_year_total.p10",
+     "before": 7,
+     "after": 8
+    },
+    {
+     "path": "adu_types_variant.components.garage_conversion.five_year_total.p50",
+     "before": 14,
+     "after": 15
+    },
+    {
+     "path": "adu_types_variant.components.garage_conversion.five_year_total.p90",
+     "before": 31,
+     "after": 28
+    },
+    {
+     "path": "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total.p50",
+     "before": 5,
+     "after": 6
+    },
+    {
+     "path": "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total.p90",
+     "before": 12,
+     "after": 11
+    },
+    {
+     "path": "adu_types_variant.other_types_five_year_total.p10",
+     "before": 14,
+     "after": 15
+    },
+    {
+     "path": "adu_types_variant.other_types_five_year_total.p50",
+     "before": 26,
+     "after": 27
+    },
+    {
+     "path": "adu_types_variant.other_types_five_year_total.p90",
+     "before": 54,
+     "after": 51
+    },
+    {
+     "path": "long_range_context.counties[0].adu_benchmark.balance_2027_2031.p50",
+     "before": 1071,
+     "after": 1072
+    },
+    {
+     "path": "long_range_context.counties[0].adu_benchmark.balance_2027_2036.p10",
+     "before": 579,
+     "after": 580
+    }
+   ]
+  },
+  "run_42": {
+   "changed": 3450,
+   "by_class": {
+    "adu_path": 3417,
+    "bookkeeping": 33,
+    "other": 0
+   },
+   "other": [],
+   "bookkeeping": [
+    {
+     "path": "reproduce.data_versions[0].fetched_at",
+     "before": "2026-10-17T22:58:15+00:00",
+     "after": "2026-10-17T23:10:08+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[10].fetched_at",
+     "before": "2026-10-17T22:58:15+00:00",
+     "after": "2026-10-17T23:10:09+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[11].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:09+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[12].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:09+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[13].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:09+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[14].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:09+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[15].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:10+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[16].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:10+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[17].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:10+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[18].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:10+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[19].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:10+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[1].fetched_at",
+     "before": "2026-10-17T22:58:15+00:00",
+     "after": "2026-10-17T23:10:08+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[20].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:10+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[21].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:10+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[22].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:10+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[23].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:10+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[24].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:10+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[25].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:10+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[26].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:10+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[27].fetched_at",
+     "before": "2026-10-17T22:58:17+00:00",
+     "after": "2026-10-17T23:10:10+00:00"
+    }
+   ],
+   "adu_path_examples": [
+    {
+     "path": "adu_types_variant.all_types_five_year_total.p10",
+     "before": 5419,
+     "after": 4844
+    },
+    {
+     "path": "adu_types_variant.all_types_five_year_total.p50",
+     "before": 8930,
+     "after": 7696
+    },
+    {
+     "path": "adu_types_variant.all_types_five_year_total.p90",
+     "before": 15619,
+     "after": 12798
+    },
+    {
+     "path": "adu_types_variant.components.attached_addition.five_year_total.p10",
+     "before": 592,
+     "after": 545
+    },
+    {
+     "path": "adu_types_variant.components.attached_addition.five_year_total.p50",
+     "before": 1130,
+     "after": 963
+    },
+    {
+     "path": "adu_types_variant.components.attached_addition.five_year_total.p90",
+     "before": 2020,
+     "after": 1707
+    },
+    {
+     "path": "adu_types_variant.components.garage_conversion.five_year_total.p10",
+     "before": 1479,
+     "after": 1305
+    },
+    {
+     "path": "adu_types_variant.components.garage_conversion.five_year_total.p50",
+     "before": 2499,
+     "after": 2130
+    },
+    {
+     "path": "adu_types_variant.components.garage_conversion.five_year_total.p90",
+     "before": 4357,
+     "after": 3503
+    },
+    {
+     "path": "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total.p10",
+     "before": 551,
+     "after": 484
+    },
+    {
+     "path": "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total.p50",
+     "before": 1038,
+     "after": 883
+    },
+    {
+     "path": "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total.p90",
+     "before": 1898,
+     "after": 1527
+    },
+    {
+     "path": "adu_types_variant.other_types_five_year_total.p10",
+     "before": 2915,
+     "after": 2509
+    },
+    {
+     "path": "adu_types_variant.other_types_five_year_total.p50",
+     "before": 4673,
+     "after": 4015
+    },
+    {
+     "path": "adu_types_variant.other_types_five_year_total.p90",
+     "before": 8020,
+     "after": 6571
+    }
+   ]
+  },
+  "run_44": {
+   "changed": 447,
+   "by_class": {
+    "adu_path": 414,
+    "bookkeeping": 33,
+    "other": 0
+   },
+   "other": [],
+   "bookkeeping": [
+    {
+     "path": "reproduce.data_versions[0].fetched_at",
+     "before": "2026-10-17T22:58:15+00:00",
+     "after": "2026-10-17T23:10:08+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[10].fetched_at",
+     "before": "2026-10-17T22:58:15+00:00",
+     "after": "2026-10-17T23:10:09+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[11].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:09+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[12].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:09+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[13].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:09+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[14].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:09+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[15].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:10+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[16].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:10+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[17].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:10+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[18].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:10+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[19].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:10+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[1].fetched_at",
+     "before": "2026-10-17T22:58:15+00:00",
+     "after": "2026-10-17T23:10:08+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[20].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:10+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[21].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:10+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[22].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:10+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[23].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:10+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[24].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:10+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[25].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:10+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[26].fetched_at",
+     "before": "2026-10-17T22:58:16+00:00",
+     "after": "2026-10-17T23:10:10+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[27].fetched_at",
+     "before": "2026-10-17T22:58:17+00:00",
+     "after": "2026-10-17T23:10:10+00:00"
+    }
+   ],
+   "adu_path_examples": [
+    {
+     "path": "adu_types_variant.all_types_five_year_total.p10",
+     "before": 553,
+     "after": 420
+    },
+    {
+     "path": "adu_types_variant.all_types_five_year_total.p50",
+     "before": 1092,
+     "after": 785
+    },
+    {
+     "path": "adu_types_variant.all_types_five_year_total.p90",
+     "before": 2031,
+     "after": 1424
+    },
+    {
+     "path": "adu_types_variant.components.attached_addition.five_year_total.p10",
+     "before": 55,
+     "after": 44
+    },
+    {
+     "path": "adu_types_variant.components.attached_addition.five_year_total.p50",
+     "before": 128,
+     "after": 94
+    },
+    {
+     "path": "adu_types_variant.components.attached_addition.five_year_total.p90",
+     "before": 266,
+     "after": 186
+    },
+    {
+     "path": "adu_types_variant.components.garage_conversion.five_year_total.p10",
+     "before": 148,
+     "after": 113
+    },
+    {
+     "path": "adu_types_variant.components.garage_conversion.five_year_total.p50",
+     "before": 312,
+     "after": 228
+    },
+    {
+     "path": "adu_types_variant.components.garage_conversion.five_year_total.p90",
+     "before": 619,
+     "after": 424
+    },
+    {
+     "path": "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total.p10",
+     "before": 57,
+     "after": 44
+    },
+    {
+     "path": "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total.p50",
+     "before": 127,
+     "after": 91
+    },
+    {
+     "path": "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total.p90",
+     "before": 260,
+     "after": 183
+    },
+    {
+     "path": "adu_types_variant.other_types_five_year_total.p10",
+     "before": 283,
+     "after": 215
+    },
+    {
+     "path": "adu_types_variant.other_types_five_year_total.p50",
+     "before": 579,
+     "after": 425
+    },
+    {
+     "path": "adu_types_variant.other_types_five_year_total.p90",
+     "before": 1118,
+     "after": 766
+    }
+   ]
+  }
+ },
+ "other_total": 0
+}

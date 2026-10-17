@@ -1,0 +1,694 @@
+{
+ "experiment": "E-100",
+ "before": "/private/tmp/claude-501/-Users-paulmartinez-Documents-Permit/d03e7cc6-a13f-4eda-adc7-caf8026001d0/scratchpad/adupool_before/golden/live",
+ "after": "outputs/golden/live",
+ "states": {
+  "run_06": {
+   "changed": 1762,
+   "by_class": {
+    "adu_path": 1760,
+    "bookkeeping": 2,
+    "other": 0
+   },
+   "other": [],
+   "bookkeeping": [
+    {
+     "path": "reproduce.model_code_sha256",
+     "before": "4a5a95f6416e05d8",
+     "after": "b0e5f5cdea48606a"
+    },
+    {
+     "path": "run_id",
+     "before": "d15e96412e33",
+     "after": "ef4a1ff62af9"
+    }
+   ],
+   "adu_path_examples": [
+    {
+     "path": "adu_types_variant.all_types_five_year_total.p10",
+     "before": 62574,
+     "after": 68304
+    },
+    {
+     "path": "adu_types_variant.all_types_five_year_total.p50",
+     "before": 87045,
+     "after": 88445
+    },
+    {
+     "path": "adu_types_variant.all_types_five_year_total.p90",
+     "before": 124471,
+     "after": 120560
+    },
+    {
+     "path": "adu_types_variant.components.attached_addition.five_year_total.p10",
+     "before": 7429,
+     "after": 7872
+    },
+    {
+     "path": "adu_types_variant.components.attached_addition.five_year_total.p50",
+     "before": 11043,
+     "after": 11143
+    },
+    {
+     "path": "adu_types_variant.components.attached_addition.five_year_total.p90",
+     "before": 17003,
+     "after": 15794
+    },
+    {
+     "path": "adu_types_variant.components.garage_conversion.five_year_total.p10",
+     "before": 15181,
+     "after": 16489
+    },
+    {
+     "path": "adu_types_variant.components.garage_conversion.five_year_total.p50",
+     "before": 22821,
+     "after": 23886
+    },
+    {
+     "path": "adu_types_variant.components.garage_conversion.five_year_total.p90",
+     "before": 34998,
+     "after": 33352
+    },
+    {
+     "path": "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total.p10",
+     "before": 5917,
+     "after": 6569
+    },
+    {
+     "path": "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total.p50",
+     "before": 8685,
+     "after": 9094
+    },
+    {
+     "path": "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total.p90",
+     "before": 14507,
+     "after": 13952
+    },
+    {
+     "path": "adu_types_variant.other_types_five_year_total.p10",
+     "before": 30667,
+     "after": 33714
+    },
+    {
+     "path": "adu_types_variant.other_types_five_year_total.p50",
+     "before": 42851,
+     "after": 43973
+    },
+    {
+     "path": "adu_types_variant.other_types_five_year_total.p90",
+     "before": 64553,
+     "after": 60517
+    }
+   ]
+  },
+  "run_12": {
+   "changed": 2714,
+   "by_class": {
+    "adu_path": 2712,
+    "bookkeeping": 2,
+    "other": 0
+   },
+   "other": [],
+   "bookkeeping": [
+    {
+     "path": "reproduce.model_code_sha256",
+     "before": "4a5a95f6416e05d8",
+     "after": "b0e5f5cdea48606a"
+    },
+    {
+     "path": "run_id",
+     "before": "31bc984946f8",
+     "after": "917669d91597"
+    }
+   ],
+   "adu_path_examples": [
+    {
+     "path": "adu_types_variant.all_types_five_year_total.p10",
+     "before": 12846,
+     "after": 10188
+    },
+    {
+     "path": "adu_types_variant.all_types_five_year_total.p50",
+     "before": 21795,
+     "after": 16184
+    },
+    {
+     "path": "adu_types_variant.all_types_five_year_total.p90",
+     "before": 38413,
+     "after": 27077
+    },
+    {
+     "path": "adu_types_variant.components.attached_addition.five_year_total.p10",
+     "before": 1348,
+     "after": 1051
+    },
+    {
+     "path": "adu_types_variant.components.attached_addition.five_year_total.p50",
+     "before": 2684,
+     "after": 2004
+    },
+    {
+     "path": "adu_types_variant.components.attached_addition.five_year_total.p90",
+     "before": 4790,
+     "after": 3461
+    },
+    {
+     "path": "adu_types_variant.components.garage_conversion.five_year_total.p10",
+     "before": 3400,
+     "after": 2567
+    },
+    {
+     "path": "adu_types_variant.components.garage_conversion.five_year_total.p50",
+     "before": 6191,
+     "after": 4492
+    },
+    {
+     "path": "adu_types_variant.components.garage_conversion.five_year_total.p90",
+     "before": 10666,
+     "after": 7535
+    },
+    {
+     "path": "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total.p10",
+     "before": 1408,
+     "after": 1097
+    },
+    {
+     "path": "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total.p50",
+     "before": 2568,
+     "after": 1905
+    },
+    {
+     "path": "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total.p90",
+     "before": 4600,
+     "after": 3211
+    },
+    {
+     "path": "adu_types_variant.other_types_five_year_total.p10",
+     "before": 6756,
+     "after": 5231
+    },
+    {
+     "path": "adu_types_variant.other_types_five_year_total.p50",
+     "before": 11493,
+     "after": 8550
+    },
+    {
+     "path": "adu_types_variant.other_types_five_year_total.p90",
+     "before": 19102,
+     "after": 13497
+    }
+   ]
+  },
+  "run_33": {
+   "changed": 826,
+   "by_class": {
+    "adu_path": 824,
+    "bookkeeping": 2,
+    "other": 0
+   },
+   "other": [],
+   "bookkeeping": [
+    {
+     "path": "reproduce.model_code_sha256",
+     "before": "4a5a95f6416e05d8",
+     "after": "b0e5f5cdea48606a"
+    },
+    {
+     "path": "run_id",
+     "before": "37001ebefc5c",
+     "after": "9eef5d7f99e5"
+    }
+   ],
+   "adu_path_examples": [
+    {
+     "path": "adu_types_variant.all_types_five_year_total.p10",
+     "before": 26,
+     "after": 30
+    },
+    {
+     "path": "adu_types_variant.all_types_five_year_total.p50",
+     "before": 49,
+     "after": 52
+    },
+    {
+     "path": "adu_types_variant.all_types_five_year_total.p90",
+     "before": 103,
+     "after": 96
+    },
+    {
+     "path": "adu_types_variant.components.attached_addition.five_year_total.p10",
+     "before": 3,
+     "after": 4
+    },
+    {
+     "path": "adu_types_variant.components.attached_addition.five_year_total.p50",
+     "before": 6,
+     "after": 7
+    },
+    {
+     "path": "adu_types_variant.components.garage_conversion.five_year_total.p10",
+     "before": 7,
+     "after": 8
+    },
+    {
+     "path": "adu_types_variant.components.garage_conversion.five_year_total.p50",
+     "before": 14,
+     "after": 15
+    },
+    {
+     "path": "adu_types_variant.components.garage_conversion.five_year_total.p90",
+     "before": 31,
+     "after": 28
+    },
+    {
+     "path": "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total.p50",
+     "before": 5,
+     "after": 6
+    },
+    {
+     "path": "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total.p90",
+     "before": 12,
+     "after": 11
+    },
+    {
+     "path": "adu_types_variant.other_types_five_year_total.p10",
+     "before": 14,
+     "after": 15
+    },
+    {
+     "path": "adu_types_variant.other_types_five_year_total.p50",
+     "before": 26,
+     "after": 27
+    },
+    {
+     "path": "adu_types_variant.other_types_five_year_total.p90",
+     "before": 54,
+     "after": 51
+    },
+    {
+     "path": "long_range_context.counties[0].adu_benchmark.balance_2027_2031.p50",
+     "before": 1071,
+     "after": 1072
+    },
+    {
+     "path": "long_range_context.counties[0].adu_benchmark.balance_2027_2036.p10",
+     "before": 579,
+     "after": 580
+    }
+   ]
+  },
+  "run_39": {
+   "changed": 2603,
+   "by_class": {
+    "adu_path": 2601,
+    "bookkeeping": 2,
+    "other": 0
+   },
+   "other": [],
+   "bookkeeping": [
+    {
+     "path": "reproduce.model_code_sha256",
+     "before": "4a5a95f6416e05d8",
+     "after": "b0e5f5cdea48606a"
+    },
+    {
+     "path": "run_id",
+     "before": "b493cd2b8106",
+     "after": "7c3b0735fc98"
+    }
+   ],
+   "adu_path_examples": [
+    {
+     "path": "adu_types_variant.all_types_five_year_total.p10",
+     "before": 4050,
+     "after": 3717
+    },
+    {
+     "path": "adu_types_variant.all_types_five_year_total.p50",
+     "before": 8090,
+     "after": 6808
+    },
+    {
+     "path": "adu_types_variant.all_types_five_year_total.p90",
+     "before": 14781,
+     "after": 11634
+    },
+    {
+     "path": "adu_types_variant.components.attached_addition.five_year_total.p10",
+     "before": 384,
+     "after": 360
+    },
+    {
+     "path": "adu_types_variant.components.attached_addition.five_year_total.p50",
+     "before": 870,
+     "after": 747
+    },
+    {
+     "path": "adu_types_variant.components.attached_addition.five_year_total.p90",
+     "before": 1849,
+     "after": 1495
+    },
+    {
+     "path": "adu_types_variant.components.garage_conversion.five_year_total.p10",
+     "before": 1303,
+     "after": 1184
+    },
+    {
+     "path": "adu_types_variant.components.garage_conversion.five_year_total.p50",
+     "before": 2482,
+     "after": 2065
+    },
+    {
+     "path": "adu_types_variant.components.garage_conversion.five_year_total.p90",
+     "before": 4413,
+     "after": 3479
+    },
+    {
+     "path": "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total.p10",
+     "before": 501,
+     "after": 431
+    },
+    {
+     "path": "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total.p50",
+     "before": 1032,
+     "after": 861
+    },
+    {
+     "path": "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total.p90",
+     "before": 1857,
+     "after": 1494
+    },
+    {
+     "path": "adu_types_variant.other_types_five_year_total.p10",
+     "before": 2309,
+     "after": 2130
+    },
+    {
+     "path": "adu_types_variant.other_types_five_year_total.p50",
+     "before": 4562,
+     "after": 3857
+    },
+    {
+     "path": "adu_types_variant.other_types_five_year_total.p90",
+     "before": 7647,
+     "after": 6133
+    }
+   ]
+  },
+  "run_42": {
+   "changed": 3411,
+   "by_class": {
+    "adu_path": 3409,
+    "bookkeeping": 2,
+    "other": 0
+   },
+   "other": [],
+   "bookkeeping": [
+    {
+     "path": "reproduce.model_code_sha256",
+     "before": "4a5a95f6416e05d8",
+     "after": "b0e5f5cdea48606a"
+    },
+    {
+     "path": "run_id",
+     "before": "9ba9800bd920",
+     "after": "f873ae34e069"
+    }
+   ],
+   "adu_path_examples": [
+    {
+     "path": "adu_types_variant.all_types_five_year_total.p10",
+     "before": 5370,
+     "after": 4821
+    },
+    {
+     "path": "adu_types_variant.all_types_five_year_total.p50",
+     "before": 8868,
+     "after": 7639
+    },
+    {
+     "path": "adu_types_variant.all_types_five_year_total.p90",
+     "before": 15571,
+     "after": 12738
+    },
+    {
+     "path": "adu_types_variant.components.attached_addition.five_year_total.p10",
+     "before": 588,
+     "after": 537
+    },
+    {
+     "path": "adu_types_variant.components.attached_addition.five_year_total.p50",
+     "before": 1119,
+     "after": 954
+    },
+    {
+     "path": "adu_types_variant.components.attached_addition.five_year_total.p90",
+     "before": 2003,
+     "after": 1687
+    },
+    {
+     "path": "adu_types_variant.components.garage_conversion.five_year_total.p10",
+     "before": 1464,
+     "after": 1282
+    },
+    {
+     "path": "adu_types_variant.components.garage_conversion.five_year_total.p50",
+     "before": 2488,
+     "after": 2120
+    },
+    {
+     "path": "adu_types_variant.components.garage_conversion.five_year_total.p90",
+     "before": 4344,
+     "after": 3487
+    },
+    {
+     "path": "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total.p10",
+     "before": 550,
+     "after": 483
+    },
+    {
+     "path": "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total.p50",
+     "before": 1035,
+     "after": 880
+    },
+    {
+     "path": "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total.p90",
+     "before": 1893,
+     "after": 1518
+    },
+    {
+     "path": "adu_types_variant.other_types_five_year_total.p10",
+     "before": 2878,
+     "after": 2473
+    },
+    {
+     "path": "adu_types_variant.other_types_five_year_total.p50",
+     "before": 4652,
+     "after": 3998
+    },
+    {
+     "path": "adu_types_variant.other_types_five_year_total.p90",
+     "before": 7985,
+     "after": 6540
+    }
+   ]
+  },
+  "run_48": {
+   "changed": 4096,
+   "by_class": {
+    "adu_path": 4094,
+    "bookkeeping": 2,
+    "other": 0
+   },
+   "other": [],
+   "bookkeeping": [
+    {
+     "path": "reproduce.model_code_sha256",
+     "before": "4a5a95f6416e05d8",
+     "after": "b0e5f5cdea48606a"
+    },
+    {
+     "path": "run_id",
+     "before": "0a714e06abab",
+     "after": "141728b0ccda"
+    }
+   ],
+   "adu_path_examples": [
+    {
+     "path": "adu_types_variant.all_types_five_year_total.p10",
+     "before": 24663,
+     "after": 19240
+    },
+    {
+     "path": "adu_types_variant.all_types_five_year_total.p50",
+     "before": 39658,
+     "after": 29777
+    },
+    {
+     "path": "adu_types_variant.all_types_five_year_total.p90",
+     "before": 64567,
+     "after": 46713
+    },
+    {
+     "path": "adu_types_variant.components.attached_addition.five_year_total.p10",
+     "before": 2790,
+     "after": 2163
+    },
+    {
+     "path": "adu_types_variant.components.attached_addition.five_year_total.p50",
+     "before": 4858,
+     "after": 3692
+    },
+    {
+     "path": "adu_types_variant.components.attached_addition.five_year_total.p90",
+     "before": 8411,
+     "after": 6066
+    },
+    {
+     "path": "adu_types_variant.components.garage_conversion.five_year_total.p10",
+     "before": 6307,
+     "after": 5005
+    },
+    {
+     "path": "adu_types_variant.components.garage_conversion.five_year_total.p50",
+     "before": 11117,
+     "after": 8279
+    },
+    {
+     "path": "adu_types_variant.components.garage_conversion.five_year_total.p90",
+     "before": 18266,
+     "after": 13164
+    },
+    {
+     "path": "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total.p10",
+     "before": 2408,
+     "after": 1875
+    },
+    {
+     "path": "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total.p50",
+     "before": 4412,
+     "after": 3330
+    },
+    {
+     "path": "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total.p90",
+     "before": 7596,
+     "after": 5483
+    },
+    {
+     "path": "adu_types_variant.other_types_five_year_total.p10",
+     "before": 12069,
+     "after": 9431
+    },
+    {
+     "path": "adu_types_variant.other_types_five_year_total.p50",
+     "before": 20366,
+     "after": 15231
+    },
+    {
+     "path": "adu_types_variant.other_types_five_year_total.p90",
+     "before": 33238,
+     "after": 24307
+    }
+   ]
+  },
+  "run_53": {
+   "changed": 1927,
+   "by_class": {
+    "adu_path": 1925,
+    "bookkeeping": 2,
+    "other": 0
+   },
+   "other": [],
+   "bookkeeping": [
+    {
+     "path": "reproduce.model_code_sha256",
+     "before": "4a5a95f6416e05d8",
+     "after": "b0e5f5cdea48606a"
+    },
+    {
+     "path": "run_id",
+     "before": "40714fbb510f",
+     "after": "b596c1c365b1"
+    }
+   ],
+   "adu_path_examples": [
+    {
+     "path": "adu_types_variant.all_types_five_year_total.p10",
+     "before": 5273,
+     "after": 4357
+    },
+    {
+     "path": "adu_types_variant.all_types_five_year_total.p50",
+     "before": 9176,
+     "after": 7096
+    },
+    {
+     "path": "adu_types_variant.all_types_five_year_total.p90",
+     "before": 16563,
+     "after": 11996
+    },
+    {
+     "path": "adu_types_variant.components.attached_addition.five_year_total.p10",
+     "before": 569,
+     "after": 465
+    },
+    {
+     "path": "adu_types_variant.components.attached_addition.five_year_total.p50",
+     "before": 1074,
+     "after": 839
+    },
+    {
+     "path": "adu_types_variant.components.attached_addition.five_year_total.p90",
+     "before": 2130,
+     "after": 1600
+    },
+    {
+     "path": "adu_types_variant.components.garage_conversion.five_year_total.p10",
+     "before": 1424,
+     "after": 1136
+    },
+    {
+     "path": "adu_types_variant.components.garage_conversion.five_year_total.p50",
+     "before": 2580,
+     "after": 1988
+    },
+    {
+     "path": "adu_types_variant.components.garage_conversion.five_year_total.p90",
+     "before": 4496,
+     "after": 3348
+    },
+    {
+     "path": "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total.p10",
+     "before": 557,
+     "after": 445
+    },
+    {
+     "path": "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total.p50",
+     "before": 1087,
+     "after": 824
+    },
+    {
+     "path": "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total.p90",
+     "before": 1999,
+     "after": 1452
+    },
+    {
+     "path": "adu_types_variant.other_types_five_year_total.p10",
+     "before": 2768,
+     "after": 2235
+    },
+    {
+     "path": "adu_types_variant.other_types_five_year_total.p50",
+     "before": 4924,
+     "after": 3756
+    },
+    {
+     "path": "adu_types_variant.other_types_five_year_total.p90",
+     "before": 8421,
+     "after": 6171
+    }
+   ]
+  }
+ },
+ "other_total": 0
+}

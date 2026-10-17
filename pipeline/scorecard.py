@@ -189,16 +189,23 @@ def build() -> dict:
 
     # --- Transfer
     if transfer:
-        # The scenario applies the transfer factor outside California, so observed ÷ modeled includes it (central value).
+        # The scenario applies a transfer factor outside California, so observed ÷ modeled includes it. Since E-100
+        # (D-137) each state's factor is pooled by county type; the row uses each state's LEAVE-ONE-STATE-OUT factor
+        # (estimated without the state's own cells, validation/experiments/e100/cv.json), so the check stays out of
+        # sample; the flat prior's centre is used if the E-100 file is absent.
+        cv = _load(ROOT / "validation/experiments/e100/cv.json")
+        loso = {(c["state"], c["type"]): c["pooled_loso_factor"] for c in (cv or {}).get("cv", {}).get("cells", [])}
         import yaml
         scen = yaml.safe_load((ROOT / "assumptions/scenarios.yaml").read_text())["parameters"]
-        factor = next(x["value"] for x in scen if x["id"] == "adu_transfer_factor_outside_ca")
-        ratios = {f"{place} {cls} ({v['place_years']} place-years)": round(v["ratio_observed_over_estimated"] / factor, 2)
+        flat = next(x["value"] for x in scen if x["id"] == "adu_transfer_factor_outside_ca")
+        code = {"oregon_2021_2023": "OR", "new_hampshire_2020_2022": "NH"}
+        ratios = {f"{place} {cls} ({v['place_years']} place-years)": round(v["ratio_observed_over_estimated"] / loso.get((code[place], cls), flat), 2)
                   for place in ("oregon_2021_2023", "new_hampshire_2020_2022")
                   for cls, v in transfer[place].items() if v.get("ratio_observed_over_estimated") is not None}
         inside = sum(0.5 <= r <= 2.0 for r in ratios.values())
-        add("Transfer", f"ADU out-of-state ratio (observed ÷ modeled, with the {factor} transfer factor) within 0.5–2.0", "most cases, exceptions stated",
-            f"{inside}/{len(ratios)}", "meets" if inside > len(ratios) / 2 else "misses", "validation/adu_transfer.json", ratios)
+        what = "each state's leave-one-state-out pooled factor (E-100)" if loso else f"the {flat} transfer factor"
+        add("Transfer", f"ADU out-of-state ratio (observed ÷ modeled, with {what}) within 0.5–2.0", "most cases, exceptions stated",
+            f"{inside}/{len(ratios)}", "meets" if inside > len(ratios) / 2 else "misses", "validation/adu_transfer.json; validation/experiments/e100/cv.json", ratios)
 
     # --- Internal consistency, napkin checks, speed (from the state runs)
     run_ids, napkin, speed = {}, {}, {}

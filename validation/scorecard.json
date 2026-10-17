@@ -1,9 +1,9 @@
 {
- "generated": "2026-10-17T13:40:21",
+ "generated": "2026-10-17T19:19:09",
  "run_ids": {
-  "42": "ef9fd7a0ed31",
+  "42": "023d8e4ac85d",
   "42_counties": 67,
-  "33": "ab99079b3ad3",
+  "33": "6534c87e60b8",
   "33_counties": 10
  },
  "rows": [
@@ -543,16 +543,16 @@
   },
   {
    "area": "Transfer",
-   "metric": "ADU out-of-state ratio (observed ÷ modeled, with the 0.65 transfer factor) within 0.5–2.0",
+   "metric": "ADU out-of-state ratio (observed ÷ modeled, with each state's leave-one-state-out pooled factor (E-100)) within 0.5–2.0",
    "target": "most cases, exceptions stated",
    "value": "3/4",
    "status": "meets",
-   "source": "validation/adu_transfer.json",
+   "source": "validation/adu_transfer.json; validation/experiments/e100/cv.json",
    "detail": {
-    "oregon_2021_2023 not urban (80 place-years)": 1.72,
-    "oregon_2021_2023 urban (82 place-years)": 0.43,
-    "new_hampshire_2020_2022 not urban (8 place-years)": 1.75,
-    "new_hampshire_2020_2022 urban (6 place-years)": 0.69
+    "oregon_2021_2023 not urban (80 place-years)": 1.49,
+    "oregon_2021_2023 urban (82 place-years)": 0.44,
+    "new_hampshire_2020_2022 not urban (8 place-years)": 1.36,
+    "new_hampshire_2020_2022 urban (6 place-years)": 0.98
    }
   },
   {
@@ -607,28 +607,28 @@
    "area": "Speed",
    "metric": "Full state build, command line (production draws, sensitivity panel computed)",
    "target": "PA build < 2 min (Paul, D-064 amendment)",
-   "value": 29.7,
+   "value": 24.4,
    "status": "meets",
    "source": "outputs/profile/profile_<fips>.json (`make profile`)",
    "detail": {
     "42": {
-     "total_s": 29.7,
+     "total_s": 24.4,
      "draws": 5000,
-     "peak_rss_mb": 1063,
+     "peak_rss_mb": 1436,
      "slowest_phase": {
-      "phase": "sensitivity panel (tornado, fit window, variance shares)",
-      "ms": 20439,
-      "heap_mb": 78
+      "phase": "long-range context",
+      "ms": 13102,
+      "heap_mb": 87
      }
     },
     "33": {
-     "total_s": 10.7,
+     "total_s": 8.9,
      "draws": 5000,
-     "peak_rss_mb": 766,
+     "peak_rss_mb": 891,
      "slowest_phase": {
-      "phase": "sensitivity panel (tornado, fit window, variance shares)",
-      "ms": 7439,
-      "heap_mb": 104
+      "phase": "long-range context",
+      "ms": 5019,
+      "heap_mb": 80
      }
     }
    }
@@ -637,8 +637,8 @@
    "area": "Speed",
    "metric": "Live state run (1,000 draws, cached sensitivity panel)",
    "target": "≤ 5 s",
-   "value": 3.9,
-   "status": "meets",
+   "value": 7.6,
+   "status": "misses",
    "source": "outputs/live/profile_<fips>.json (`node cli/run.ts --live`)",
    "detail": null
   },
@@ -646,25 +646,27 @@
    "area": "Speed",
    "metric": "Slider recompute: one scenario after moving one assumption (live draws, caches warm)",
    "target": "≤ 300 ms (stretch ≤ 100 ms)",
-   "value": 51,
+   "value": 71,
    "status": "meets",
    "source": "outputs/live/profile_<fips>.json",
    "detail": {
     "42": {
-     "adu": 201,
-     "middle": 116,
-     "parking": 71,
-     "tod": 114,
+     "adu": 240,
+     "adu other types": 235,
+     "middle": 117,
+     "parking": 68,
+     "tod": 116,
      "fees": 29,
-     "slider: ADU after moving one assumption": 51
+     "slider: ADU after moving one assumption": 71
     },
     "33": {
-     "adu": 118,
+     "adu": 131,
+     "adu other types": 83,
      "middle": 26,
      "parking": 16,
-     "tod": 23,
+     "tod": 24,
      "fees": 6,
-     "slider: ADU after moving one assumption": 25
+     "slider: ADU after moving one assumption": 22
     }
    }
   },

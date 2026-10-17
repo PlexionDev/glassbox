@@ -3268,7 +3268,30 @@
    "disclosures": "Before registration: the evidence aggregates (the transfer test's cells, known since E-022 and cited in the audit), the pool fit from them (pool.json), a unit-test run and two smoke runs of the new code (exit status only; no output read), and the before runs (PA, NH, the two retrocasts, both golden modes) on the base commit. Not computed before registration: the leave-one-state-out check, the California year-ahead check, any after run. The leave-one-state-out check is not blind: the cell ratios were known when the design was chosen, and the prior (the flat factor) was itself set from these cells (E-022), so the evidence is used twice for the evidence states (prior and cell); the borrowers' factor uses each cell once in the pool, and the prior's centre (0.65) is Paul's earlier choice. The type share 0.5, the use of places as n, county type as the similarity rule and the exclusions are judgments fixed here. New Hampshire's production factor now uses its 2020-2022 town reports, as its flat factor already did through E-022; the NH 2017 retrocast is a tuning case already exposed to them.",
    "registered": "2026-10-17",
    "decisions": "D-137",
-   "decision": "pending"
+   "decision": "keep",
+   "before": {
+    "basis": "base commit 8e66dbc (E-099 merged); flat factor triangular 0.25 / 0.65 / 1.2 in every non-California state; one pooled California level per type",
+    "PA_adu_benchmark_5y": "4,314 (80% 2,314-7,515); all ADU types 9,142; current law alone 595 (production draws)",
+    "NH_adu_benchmark_5y": "24 (12-48) increment over the state law; current law alone 402 (204-801)",
+    "CA_golden_live_p50": "43,927 (31,392-62,798)",
+    "golden_live_adu_p50": "FL 10,299; NH 23; OH 3,384; PA 4,203; TX 19,157; WA 4,364; CA 43,927 (fixtures: PA 4,224; RI 502)",
+    "retrocasts": "CA 2017 forecast 2018-2019 gross 6,848 / 12,618 / 22,442 (registered), actual 21,618, log error 0.538; NH 2017 4 / 14 / 39, actual 31, log error 0.758 (tuning cases; scores as registered)"
+   },
+   "after": {
+    "loso_cv": "PASS: mean absolute log error over the four cells 0.386 pooled (leave one state out) vs 0.580 flat centre (0.581 mode 0.65); place-year weighted 0.581 vs 0.683. Per cell (pooled vs flat centre): OR not urban 0.395 vs 0.511, OR urban 0.831 vs 0.888, NH not urban 0.307 vs 0.527, NH urban 0.013 vs 0.395 (validation/experiments/e100/cv.json)",
+    "ca_year_ahead": "PASS: 32 tuning counties, 2022 fit, 2023 scored: mean absolute log error 0.395 shrunk vs 0.614 pooled (not urban 0.501 vs 0.753, urban 0.303 vs 0.492; weights 0.48-1.00) (ca_year_check.json)",
+    "pooled_factors": "OR 1.054 (w 0.85) / 0.313 (w 0.85); NH 0.941 (w 0.38) / 0.457 (w 0.24); states without evidence 0.873 (80% 0.63-1.21) / 0.458 (0.33-0.64) (not urban / urban); prior centre 0.672",
+    "PA_adu_benchmark_5y": "3,711 (2,095-6,213), -14%: PA's ADU output sits mostly in urban counties, whose factor falls to 0.458 (x0.68), while not-urban counties rise x1.30; all ADU types 7,789; current law alone 499",
+    "NH_adu_benchmark_5y": "26 (14-47) increment; current law alone 421 (232-763)",
+    "CA_golden_live_p50": "43,684 (32,571-61,696), -0.6%; 34 tuning counties shrink (weights 0.57-1.00), their median 80% width (log) 1.74 -> 0.73; 24 other counties pooled-only and unchanged",
+    "golden_live_adu_p50": "FL 7,657; NH 25; OH 2,984; PA 3,650; TX 14,391; WA 3,411; CA 43,684 (fixtures: PA 3,681; RI 363)",
+    "golden_field_diff": "pipeline/e100_golden_diff.py, both modes: every changed path is in the ADU path (adu_benchmark scenario incl. decisive assumption, notes and counties; adu_types_variant; sensitivity.scenarios.adu tornado and variance shares; long_range_context and rent_price_effects ADU entries, which are computed from ADU results) or bookkeeping (run_id, model code hash; fixture fetch timestamps); 0 other paths. Baseline, value gap, demographics and the missing-middle, parking, TOD and fee scenarios unchanged. Accepted under E-100 (golden_diff_live.json, golden_diff_fixtures.json)",
+    "retrocasts": "CA 2017 and NH 2017 as-of reruns identical to before (no cell ends before 2016, so the overlay's flat factor applies unchanged; CA uses prior rates, so no county shrinks); scores unchanged (tuning, not gating)",
+    "guard": "assertAduTuningRows unchanged and passing (run.ts, cli/adu-transfer.ts; tests)",
+    "panels": "external benchmark panel and scorecard rebuilt: ADU rows move with the headlines (PA share of plan gap 0.047 -> 0.040); scorecard transfer row now uses each state's leave-one-state-out factor (3/4 in band: OR urban 0.44 below)"
+   },
+   "closed": "2026-10-17",
+   "note": "ADOPTED under the registered rule: both checks pass, the guard holds, the retrocasts are unchanged and the golden diff stays in the ADU path. One mechanism everywhere: every state's factor is the same pooled model with its own evidence (Oregon, New Hampshire) or its county type's pool (all others); California is the reference and its tuning counties move to their own permits. The headline effect is driven by the type split the flat factor ignored (not urban about 1.1x California, urban 0.28-0.45x): states whose ADU output sits in urban counties fall (PA -14%, TX -25%, FL -26%, WA -22%, OH -12%), NH rises slightly. Limits: the evidence is two states; the prior was itself set from these cells (E-022), so the evidence states use them twice; the leave-one-state-out check is not blind (cell ratios known at design); with two states the type share (0.5) and the similarity rule cannot be tested; Oregon's urban cell is still 0.44x its leave-one-out factor."
   }
  ]
 }

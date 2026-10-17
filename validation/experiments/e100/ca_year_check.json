@@ -1,0 +1,27 @@
+{
+ "experiment": "E-100",
+ "check": "California year-ahead: 2022 rows fit, 2023 scored (tuning counties, central parameters)",
+ "rule": "PASS if the mean absolute log error ln((observed + 0.5) ÷ (estimate + 0.5)) over the tuning counties is lower shrunk than pooled",
+ "counties": 32,
+ "weight_range": [
+  0.482,
+  1
+ ],
+ "mean_abs_log_error": {
+  "pooled": 0.614,
+  "shrunk": 0.395
+ },
+ "by_type": {
+  "not urban": {
+   "counties": 15,
+   "pooled": 0.753,
+   "shrunk": 0.501
+  },
+  "urban": {
+   "counties": 17,
+   "pooled": 0.492,
+   "shrunk": 0.303
+  }
+ },
+ "pass": true
+}
