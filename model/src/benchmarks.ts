@@ -47,7 +47,16 @@ import { get } from "./params.ts";
 import { normalCdf, normalInv } from "./normal.ts";
 import { proForma, type Prototype } from "./proforma.ts";
 import { adoptionIncrement, ramp } from "./scenario.ts";
+import { makeRng, sample } from "./rng.ts";
 import { range, type Range } from "./stats.ts";
+
+const STD_NORMAL = { type: "normal" as const, mean: 0, sd: 1 };
+/** FNV-1a 32-bit string hash (as model/src/params.ts), for per-county random streams. */
+function fnv1a(s: string): number {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 0x01000193);
+  return h >>> 0;
+}
 
 export interface CountyContext {
   geoid: string;
@@ -228,6 +237,8 @@ export function runAduBenchmark(args: {
    *  post-cutoff evidence). Ignored when `variant` is set (it has its own share). */
   calibrationShare?: Float64Array;
   variant?: { name: string; sqft: Float64Array; costRatio: Float64Array; rentRatio: Float64Array; lotShare: Float64Array; permitShare: Float64Array; needsYardRoom: boolean };
+  /** E-065 (D-089): seed for the county noise streams (the run's seed); the streams also depend on each county's FIPS. */
+  seed?: number;
 }): ScenarioResult & { currentLawAlone?: Range; uptakeLevels: Record<string, Range>; grossStateYearDraws: Float64Array[]; grossBeforeAbsorptionStateYearDraws: Float64Array[] } {
   const { counties, reference, treasury10y, years, draws: D, params, currentLaw: law } = args;
   const proto = aduPrototype(args.minSqft);
@@ -297,6 +308,20 @@ export function runAduBenchmark(args: {
   const scalerOf = (c: CountyContext, d: number) => c.costScaler * (c.hazard?.costMultiplier.adu[d] ?? 1);
   const insOf = (c: CountyContext, d: number) => c.hazard?.insurancePerHome.adu[d] ?? 0;
 
+  // County-level noise on uptake (E-065, D-089): exp(s × z), z standard normal per county per draw (median 1), the same
+  // in every year of the run and for every ADU type (one stream per county, from the run's seed and the county FIPS).
+  // s (adu_place_noise_sd) is fitted on California's hide-one-county residuals beyond parameter spread and count noise.
+  // Counties draw independently, so state totals widen far less than county ranges. Absent parameter = no noise.
+  // adu_place_noise_mean_one = 1 centres the term on mean 1 instead (exp(s × z − s²/2)): the uptake level is a ratio of
+  // sums over California counties, i.e. a mean, so a mean-1 term keeps totals where the fit puts them (E-065 secondary).
+  const noiseSd = params.get("adu_place_noise_sd");
+  const meanOne = params.get("adu_place_noise_mean_one");
+  const countyNoise = (geoid: string): Float64Array | undefined => {
+    if (!noiseSd || noiseSd.every((x) => x === 0)) return undefined;
+    const rng = makeRng(((args.seed ?? 0) ^ fnv1a(`adu_place_noise|${geoid}`)) >>> 0);
+    return Float64Array.from({ length: D }, (_, d) => Math.exp(noiseSd[d]! * sample(STD_NORMAL, 0, rng) - (meanOne?.[d] ? noiseSd[d]! ** 2 / 2 : 0)));
+  };
+
   let capped = 0;
   const lawAlone = new Float64Array(D);
   // Gross ADUs permitted (before substitution), state total per year and draw: what permit counts record (D-072).
@@ -306,6 +331,7 @@ export function runAduBenchmark(args: {
   const grossNoAbsStateYear = years.map(() => new Float64Array(D));
   const countyYear = counties.map((c) => {
     const yd = years.map(() => new Float64Array(D));
+    const noise = countyNoise(c.geoid);
     for (let d = 0; d < D; d++) {
       // Share of benchmark output the current law already produces: owner-occupancy
       // rules block some renter-occupied lots; a parking space raises the cost.
@@ -320,7 +346,7 @@ export function runAduBenchmark(args: {
       // Uptake among penciling lots: California's level for this county type (D-057), scaled by home value relative
       // to the same county type (E-018), within its own state outside California (E-017).
       const ut = typeOf(c);
-      let uptake = (ut && levels[ut] ? levels[ut] : pooled)[d]! * valueFactor(c.medianValue, d, refFor(ut, !!args.outsideCalibrationState)) * (transfer ? transfer[d]! : 1);
+      let uptake = (ut && levels[ut] ? levels[ut] : pooled)[d]! * valueFactor(c.medianValue, d, refFor(ut, !!args.outsideCalibrationState)) * (transfer ? transfer[d]! : 1) * (noise ? noise[d]! : 1);
       if (uptake > 1) {
         uptake = 1;
         capped++;

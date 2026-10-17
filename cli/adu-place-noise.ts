@@ -70,8 +70,10 @@ async function main(): Promise<void> {
   const sLeaveOut = new Map(caCounties.map((g) => [g, fitS(ca.filter((p) => p.u.county !== g)).s]));
 
   // Score one unit's range with noise sd s.
-  const score = (p: P, s: number) => {
-    const xs = s > 0 ? Float64Array.from(p.up, (x, d) => Math.min(1, x * Math.exp(s * p.z[d]!)) * p.u.rest[d]!) : Float64Array.from(p.base);
+  // `meanOne` centres the term on mean 1 (exp(s × z − s²/2)) instead of median 1: a secondary, added after the run.
+  const score = (p: P, s: number, meanOne = false) => {
+    const c = meanOne ? s * s / 2 : 0;
+    const xs = s > 0 ? Float64Array.from(p.up, (x, d) => Math.min(1, x * Math.exp(s * p.z[d]! - c)) * p.u.rest[d]!) : Float64Array.from(p.base);
     xs.sort();
     const lo = quantile(xs, 0.1), mid = quantile(xs, 0.5), hi = quantile(xs, 0.9);
     const y = Math.log(p.u.observed + 1), l = Math.log(lo + 1), h = Math.log(hi + 1);
@@ -99,7 +101,7 @@ async function main(): Promise<void> {
     return { units: n, clusters: g, before: agg(before), after: agg(after),
       interval_score_change: { mean: r4(mean), se_clustered: r4(Math.sqrt(v)) }, median_p50_ratio_after_over_before: r4(ratio) };
   };
-  const run = (ps: P[], sOf: (p: P) => number) => summary(ps, ps.map((p) => score(p, 0)), ps.map((p) => score(p, sOf(p))));
+  const run = (ps: P[], sOf: (p: P) => number, meanOne = false) => summary(ps, ps.map((p) => score(p, 0)), ps.map((p) => score(p, sOf(p), meanOne)));
   const of = (...st: string[]) => prep.filter((p) => st.includes(p.u.state));
 
   const orNh = run(of("OR", "NH"), () => fit.s);
@@ -123,6 +125,14 @@ async function main(): Promise<void> {
     all_out_of_state_sensitivity: run(of("OR", "NH", "WA"), () => fit.s),
     california_nested: caNested,
     rule,
+    secondary_mean_one_post_registration: {
+      why: "Added after the registered run: the uptake level is a ratio of sums over California counties (a mean), so a median-1 term raises expected totals by exp(s²/2); a mean-1 term keeps them. Same s, same z; not part of the registered rule.",
+      primary_or_nh: run(of("OR", "NH"), () => fit.s, true),
+      oregon: run(of("OR"), () => fit.s, true),
+      new_hampshire: run(of("NH"), () => fit.s, true),
+      washington: run(of("WA"), () => fit.s, true),
+      california_nested: run(ca, (p) => sLeaveOut.get(p.u.county)!, true),
+    },
     adopt: rule.a_coverage_closer_to_080 && rule.b_or_nh_interval_score_not_worse_than_1se && rule.c_ca_nested_interval_score_not_worse_than_1se,
     note: "Aggregates only; place rows stay outside the repo while their terms are confirmed.",
   };

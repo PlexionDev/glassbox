@@ -80,6 +80,7 @@ Each numbered item below is a simplification in the current model, disclosed as 
 21. **Vacant homes returned to use are a trend, not a reform effect.** "Net homes" adds long-term vacant homes returned to use (D-061). That term carries forward the change between two census survey releases (model/src/valueGap.ts; assumptions/value_gap.yaml:vg_loss_share_of_vacant_exits) and is the same with or without a reform. It should not be read as an effect of any bill.
 
 22. **City ranges are too narrow for low-volume cities.** In the city back-test, about 63% of outcomes for low-volume cities fell inside the 80% range, short of 80%; a fix that set ranges by city volume was tested and rejected (E-056). *Likely bias: ranges too narrow* for small cities. The same pooled errors also make a city's combined median exceed the sum of its component medians (E-055).
+23. **County and place ADU ranges are too narrow and sit too high.** They carry parameter uncertainty only. In out-of-state place checks, 18% of outcomes fell inside the 80% range, and 58% fell below it (E-060, E-065). A county-level variation term passed its test but is not yet in the model (D-089); it would widen county ranges but leave about half of outcomes below the range. *Likely bias: over*, with ranges too narrow at county and place level.
 
 ## Bill provisions and what the model runs
 

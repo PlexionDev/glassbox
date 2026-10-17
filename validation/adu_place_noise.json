@@ -163,6 +163,124 @@
   "b_or_nh_interval_score_not_worse_than_1se": true,
   "c_ca_nested_interval_score_not_worse_than_1se": true
  },
+ "secondary_mean_one_post_registration": {
+  "why": "Added after the registered run: the uptake level is a ratio of sums over California counties (a mean), so a median-1 term raises expected totals by exp(s²/2); a mean-1 term keeps them. Same s, same z; not part of the registered rule.",
+  "primary_or_nh": {
+   "units": 176,
+   "clusters": 64,
+   "before": {
+    "coverage_80": 0.1818,
+    "below_p10": 0.5795,
+    "above_p90": 0.2386,
+    "mean_interval_score": 9.2102,
+    "median_log_width": 0.6927
+   },
+   "after": {
+    "coverage_80": 0.3523,
+    "below_p10": 0.483,
+    "above_p90": 0.1648,
+    "mean_interval_score": 6.9949,
+    "median_log_width": 1.4551
+   },
+   "interval_score_change": {
+    "mean": -2.2152,
+    "se_clustered": 0.2327
+   },
+   "median_p50_ratio_after_over_before": 0.8345
+  },
+  "oregon": {
+   "units": 162,
+   "clusters": 58,
+   "before": {
+    "coverage_80": 0.1728,
+    "below_p10": 0.6111,
+    "above_p90": 0.216,
+    "mean_interval_score": 9.5778,
+    "median_log_width": 0.6959
+   },
+   "after": {
+    "coverage_80": 0.3272,
+    "below_p10": 0.5123,
+    "above_p90": 0.1605,
+    "mean_interval_score": 7.2565,
+    "median_log_width": 1.4588
+   },
+   "interval_score_change": {
+    "mean": -2.3213,
+    "se_clustered": 0.2405
+   },
+   "median_p50_ratio_after_over_before": 0.8346
+  },
+  "new_hampshire": {
+   "units": 14,
+   "clusters": 6,
+   "before": {
+    "coverage_80": 0.2857,
+    "below_p10": 0.2143,
+    "above_p90": 0.5,
+    "mean_interval_score": 4.9557,
+    "median_log_width": 0.6692
+   },
+   "after": {
+    "coverage_80": 0.6429,
+    "below_p10": 0.1429,
+    "above_p90": 0.2143,
+    "mean_interval_score": 3.9682,
+    "median_log_width": 1.4333
+   },
+   "interval_score_change": {
+    "mean": -0.9875,
+    "se_clustered": 0.755
+   },
+   "median_p50_ratio_after_over_before": 0.8285
+  },
+  "washington": {
+   "units": 6,
+   "clusters": 2,
+   "before": {
+    "coverage_80": 0,
+    "below_p10": 0.5,
+    "above_p90": 0.5,
+    "mean_interval_score": 10.1749,
+    "median_log_width": 0.948
+   },
+   "after": {
+    "coverage_80": 0.5,
+    "below_p10": 0.5,
+    "above_p90": 0,
+    "mean_interval_score": 7.6207,
+    "median_log_width": 1.7707
+   },
+   "interval_score_change": {
+    "mean": -2.5543,
+    "se_clustered": 2.2765
+   },
+   "median_p50_ratio_after_over_before": 0.8112
+  },
+  "california_nested": {
+   "units": 66,
+   "clusters": 34,
+   "before": {
+    "coverage_80": 0.2424,
+    "below_p10": 0.5455,
+    "above_p90": 0.2121,
+    "mean_interval_score": 4.445,
+    "median_log_width": 0.428
+   },
+   "after": {
+    "coverage_80": 0.7727,
+    "below_p10": 0.1061,
+    "above_p90": 0.1212,
+    "mean_interval_score": 2.4859,
+    "median_log_width": 1.5496
+   },
+   "interval_score_change": {
+    "mean": -1.9591,
+    "se_clustered": 0.4233
+   },
+   "median_p50_ratio_after_over_before": 0.8235
+  }
+ },
  "adopt": true,
  "note": "Aggregates only; place rows stay outside the repo while their terms are confirmed."
 }

@@ -1948,7 +1948,29 @@
    "expected": "s about 0.5-0.8 (hide-one-county typical abs log error 0.51, p90 1.17; parameter spread smaller); OR+NH coverage up from about 0.18 toward 0.35-0.5 but still well short of 0.80, because the miss is mostly bias (about 57% below P10, OR 61%), which symmetric noise cannot fix: below-P10 share falls only partly, above-P90 share falls more; interval score improves (misses are penalised 10x their distance); California nested interval score improves or holds; county ranges widen by roughly 2x on the log scale, state total range widens a few percent to ~25% in many-county states, more in few-county states (NH, 10 counties); medians move little (median-1 noise; state medians rise slightly because sums of right-skewed terms rise)",
    "rule": "Paul's rule, fixed before fitting or running: ADOPT only if all three hold: (a) OR+NH pooled 80% coverage (inside [P10, P90]) moves closer to 0.80: |cov_after - 0.80| < |cov_before - 0.80|; (b) the OR+NH mean interval score does not worsen by more than one place-clustered SE: mean(after - before) <= +1 SE; (c) the California hide-one-county interval score on tuning county-years (s refit without the held-out county) does not worsen by more than one county-clustered SE. Below-P10 and above-P90 shares are reported separately for OR, NH and CA, and the remaining bias (most misses below P10) is disclosed as not fixed by symmetric noise. If adopted: golden in both modes, every change explained (ADU county and state ranges widen; medians roughly unchanged), accepted under E-065; README ADU paragraph updated if its quoted figures change. If rejected: production unchanged, disclosed in D-089 and the limits list of docs/MODEL_AND_ASSUMPTIONS.md. WA and per-state rows are reported, never used to override the rule",
    "registered": "2026-10-16",
-   "decision": "pending"
+   "decision": "pending",
+   "before": {
+    "ranges": "ADU unit ranges carry parameter uncertainty only (E-060)",
+    "OR_NH_176_place_years": "inside 0.182, below P10 0.580, above P90 0.239, interval score 9.21",
+    "OR_162": "inside 0.173, below 0.611, above 0.216, IS 9.58",
+    "NH_14": "inside 0.286, below 0.214, above 0.500, IS 4.96",
+    "CA_66_county_years": "inside 0.242, below 0.545, above 0.212, IS 4.45",
+    "WA_6": "inside 0.0, below 0.5, above 0.5, IS 10.17"
+   },
+   "after": {
+    "fit_s": "0.607 (90% county bootstrap 0.41-0.74; leave-one-county-out 0.53-0.63); residual var 0.487 - parameter 0.041 - count 0.077; mean residual -0.27 (model high)",
+    "registered_median1_OR_NH": "inside 0.369, below 0.500, above 0.131, IS 7.48; IS change -1.73 +/- 0.16 (place-clustered, 64 places)",
+    "registered_median1_OR": "inside 0.346, below 0.531, above 0.124, IS 7.79",
+    "registered_median1_NH": "inside 0.643, below 0.143, above 0.214, IS 3.99 (-0.97 +/- 0.58)",
+    "registered_median1_CA_nested": "inside 0.667, below 0.227, above 0.106, IS 2.61; change -1.84 +/- 0.38 (34 counties)",
+    "registered_median1_WA": "inside 0.5, below 0.5, above 0.0, IS 8.49",
+    "rule": "(a) yes 0.182 -> 0.369; (b) yes; (c) yes: registered form PASSES",
+    "secondary_mean1_post_registration": "OR+NH inside 0.352, below 0.483, above 0.165, IS 6.99 (-2.22 +/- 0.23); OR 0.327 / 0.512 / 0.160; NH 0.643 / 0.143 / 0.214; CA nested inside 0.773, below 0.106, above 0.121, IS 2.49 (-1.96 +/- 0.42)",
+    "state_effect_golden_live_300_draws": "median1: state P50 x1.04-1.23 (PA 5,124 -> 5,913; CA 45,673 -> 52,960; TX x1.17), state P90-P10 width x1.11-1.59, county log-width x1.46-2.19, county P50 unchanged; mean1: state P50 x0.85-1.02 (PA 4,911; CA 44,008), state width x0.92-1.33, county log-width x1.45-2.16, county P50 x0.82",
+    "production": "unchanged: noise code is off unless adu_place_noise_sd is in the assumptions; golden 7/7 live and 3/3 fixtures match"
+   },
+   "note": "Registered rule passes, but adoption held for Paul (D-089). The registered median-1 term raises state ADU medians 4-23% (PA +15%, CA +16%, TX +17%, WA +23%; NH +4%), not the roughly unchanged medians expected: independent right-skewed county terms add up (mean exp(s^2/2) = 1.20), and the uptake level is a ratio of sums over California counties, i.e. a mean, so a median-1 term pushes expected totals 20% above what the California fit supports. A mean-1 form (exp(s z - s^2/2)), added after the run and outside the registered rule, keeps state medians within about -15% to +2% and scores better everywhere (OR+NH interval score -2.22 vs -1.73; CA nested coverage 0.77 vs 0.67), with county medians 17% lower; that move is consistent with the hide-one-county bias (mean residual -0.27, i.e. the typical county sits below the fitted mean). Either form leaves the bias: about half of out-of-state place-years still fall below P10 (symmetric noise cannot fix a level that runs high); disclosed. Candidates: validation/experiments/e065/ (two YAML stanzas, golden live comparison); adopting is one step: insert one stanza, run golden in both modes, accept under E-065. WA (6 place-years, 2 places) reported, not in the rule. No sealed case read; California fit rows pass the D-082 guard (tuning counties 2022-2023 only).",
+   "closed": "2026-10-16"
   }
  ]
 }
