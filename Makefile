@@ -8,7 +8,7 @@
 #   make validate     cross-validation on the tuning sets: hide-one-county / hide-one-state errors, maps of misses (D-057)
 #   make final-accuracy   score the locked ~20% test set once and publish the accuracy figure (D-057)
 #   make rules-check  the Rules Gate (RULES-GATE.md §4a)
-#   make replicate    outside replication of the E-058 baseline benchmark table from public data (docs/REPLICATION.md; about 4 min)
+#   make replicate    outside replication of the E-058 baseline benchmark table from public data (docs/REPLICATION.md; about 4 min on a laptop, mostly download; about 0.47 GB)
 #   make data-flood-national   optional: NFIP flood-insurance aggregates for all 50 states + DC (~550 API pages, ~70 min);
 #                              by default only the demo states (PA, NH) are fetched
 #   make sensitivity-sobol  Sobol indices for the parking and fee scenarios (precomputed, E-061)
@@ -92,7 +92,7 @@ sensitivity-sobol:
 REPL_ORIGINS := 2010,2011,2012,2013,2014,2016,2018,2019
 REPL_EARLY := outputs/replication/early_permits_1990s.parquet
 replicate:
-	@if [ -L data/processed ]; then echo "data/processed is a symlink to shared data: run make replicate in a fresh clone"; exit 1; fi
+	@for d in data/processed data/cache data/asof; do if [ -L $$d ]; then echo "$$d is a symlink to shared data: run make replicate in a fresh clone"; exit 1; fi; done
 	uv run --frozen python -m pipeline.run --only census_bps_county census_acs5_county census_gazetteer_counties
 	uv run --frozen python -m pipeline.replicate early
 	node cli/baseline-backtest.ts --origins $(REPL_ORIGINS) --early-permits $(REPL_EARLY) --rows yes > outputs/replication/step1.log
