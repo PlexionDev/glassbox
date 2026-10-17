@@ -323,6 +323,73 @@
    "pushed": "2026-10-17T14:58:19Z",
    "decisions": "D-098, E-071",
    "effect_estimation": "Inconclusive — no attribution (D-084 gate): no model-vs-effect comparison is drawn. Donors: 505 South-region cities with ≥ 200 1-unit permits a year (1992–2011) and full 1992–2018 records. The synthetic control fits Houston's pre-period almost exactly (pre-RMSPE about 0.00 on the index scale — with far more donors than fit years this is overfitting, not evidence) but does not stand out from its placebos (p 0.35 and 0.56); the difference-in-differences fails its pre-trend check (max |pre ATT| 1.26 and 1.21 log points against limits of 0.03 and 0.01; post ATTs change sign) and sits mid-placebo (p 0.78 and 0.68). Leave-one-donor-out signs are stable. Actual minus counterfactual over 2014–18 runs from +3,300 to +4,600 across estimators and bases; these are unattributed point values. The estimators share donors and series, so they are not independent checks."
+  },
+  {
+   "case": "austin_home_2023",
+   "reform": "Austin HOME Phase 1 (Ordinance 20231207-001, passed 2023-12-07, applications from 2024-02-05): up to three homes on SF-1/SF-2/SF-3 lots; Phase 2 (Ordinance 20240516-006, small lots) not modeled",
+   "label": "tuning (directional: 2 of 5 forecast years)",
+   "proper_scores": {
+    "interval_score_80": 4817.0,
+    "pinball": {
+     "p10": 0.5,
+     "p50": 333.5,
+     "p90": 481.2,
+     "mean": 271.733
+    },
+    "pit": 0.103,
+    "width_ratio_p90_p10": 10.596,
+    "log_error": -0.8385,
+    "pit_method": "three saved quantiles, piecewise linear in log(x + 1) on the normal-quantile scale, extended beyond p10/p90 (split log-normal)",
+    "source": "score.json (pipeline/retrocast.py proper_scores, D-083); informational for a tuning case"
+   },
+   "no_reform_comparator": {
+    "what": "the model's own no-reform city baseline over 2024–2025 (50 / 402 / 4,735, pre-registered as reported_not_scored), scored as a range; and the last-5-as-of-years average (2018–2022) × 2 = 444, scored as a zero-width range",
+    "interval_score_80_baseline_distribution": 4685.0,
+    "interval_score_80_last5_average_x2": 626.0,
+    "interval_score_80_baseline_median_point": 1050.0,
+    "reading": "the with-reform range (4,817) scores worse than the no-reform baseline range (4,685) and far worse than the last-5-year average (626): over 2024–2025 the reform layer added no skill on this measure"
+   },
+   "scored_years": [
+    2024,
+    2025
+   ],
+   "strength": "directional only: two years, the first a partial ramp year; ranges calibrated to five-year totals (D-102)",
+   "quantity": "units in 2–4 unit buildings, Austin city (BPS South-region place files, read in memory through the D-102 filter); primary county Travis (93.8% of the city's homes)",
+   "forecast_80pct": {
+    "p10": 502,
+    "p50": 1174,
+    "p90": 5319
+   },
+   "actual": 507,
+   "actual_by_year": {
+    "2024": 152,
+    "2025": 355
+   },
+   "inside_80pct": true,
+   "log_error": -0.8385,
+   "summary": "Inside the 80% range at its very bottom (PIT 0.10); the median overpredicted by about 2.3× (1,174 vs 507).",
+   "reading": "The actual (507) sits near the no-reform baseline median (402) and the 2018–2022 average × 2 (444); the model's missing-middle increment (median 583 over two years) is not visible in the 2–4 unit count. Biases stated before scoring all point the same way (detached HOME homes counted as 1-unit, SF-3 duplex double count, full-year ramp in 2024). Effect estimation: inconclusive — no attribution (D-084 gate fails in both variants).",
+   "prereg_commit": "6f3ad1543990d45cf4ee88a68a1be467345a45cc",
+   "pushed": "2026-10-17T15:27:24Z",
+   "decisions": "D-100, D-102",
+   "label_note": "Austin outcomes entered no fit before scoring; two post-cutoff web-search summaries of HOME application counts surfaced unprompted during ordinance verification (disclosed in the case file). The overlay's uptake rate uses Portland's year-one report (2023-07-05), which also lies in the unscored Portland case's outcome window.",
+   "effect_estimation": {
+    "label": "inconclusive — no attribution",
+    "failed": {
+     "main_base_2021_2023": [
+      "a",
+      "b",
+      "c"
+     ],
+     "anticipation_free_base_2020_2022": [
+      "b",
+      "c",
+      "d"
+     ]
+    },
+    "donors": "287 South-region cities, sealed rows dropped unread (D-102)",
+    "file": "validation/retrocasts/austin_home_2023/effect_estimation.json"
+   }
   }
  ],
  "fresh_cases_pending": [

@@ -1,0 +1,1041 @@
+{
+ "case": "austin_home_2023",
+ "outcome": "units in 2–4 unit buildings, Austin city, BPS place files, 2024–2025 (directional)",
+ "rows_used": "Austin 2000–2022 from the as-of build, 2023 from the South-region read (pre-reform year), 2024–2025 from score.json; South-region donor cities 2000–2025 through the D-102 filter (sealed places' sealed-year rows dropped at parse time, counted only)",
+ "sealed_row_read": {
+  "decision": "D-102",
+  "region": "South",
+  "files": [
+   {
+    "year": 2000,
+    "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2000a.txt",
+    "sha256": "ab07f8a0324933710147ef3297c00ec36f1eaf77b33dcf6ed3484b9d6cc9744b",
+    "storage": "cache data/raw_asof/bps_place_austin_home_2023",
+    "rows_kept": 4183,
+    "sealed_rows_dropped": {}
+   },
+   {
+    "year": 2001,
+    "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2001a.txt",
+    "sha256": "610a4372c37b3e605e48570a1a3889acb7330051e8ddfe128b2e9a38a3e0886d",
+    "storage": "cache data/raw_asof/bps_place_austin_home_2023",
+    "rows_kept": 4171,
+    "sealed_rows_dropped": {}
+   },
+   {
+    "year": 2002,
+    "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2002a.txt",
+    "sha256": "3250d386390e90f07e47f6f95e57d8632e457a128f1cb98d606bd90a67e49ecc",
+    "storage": "cache data/raw_asof/bps_place_austin_home_2023",
+    "rows_kept": 4336,
+    "sealed_rows_dropped": {}
+   },
+   {
+    "year": 2003,
+    "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2003a.txt",
+    "sha256": "1ce51cc517d742daecfb75dc10f3b2f6a9a8bea25126e604ed4e83048b35ed24",
+    "storage": "cache data/raw_asof/bps_place_austin_home_2023",
+    "rows_kept": 4488,
+    "sealed_rows_dropped": {}
+   },
+   {
+    "year": 2004,
+    "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2004a.txt",
+    "sha256": "dba9945dd4bb7e88e3064d0d70b01f8bd3954535b15457b6223acc38bdb42a1a",
+    "storage": "cache data/raw_asof/bps_place_austin_home_2023",
+    "rows_kept": 4474,
+    "sealed_rows_dropped": {}
+   },
+   {
+    "year": 2005,
+    "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2005a.txt",
+    "sha256": "aab0e0b049d76189d41de5adcb546597c4e0c9eb89875115c8696a394b3a3246",
+    "storage": "cache data/raw_asof/bps_place_austin_home_2023",
+    "rows_kept": 4345,
+    "sealed_rows_dropped": {}
+   },
+   {
+    "year": 2006,
+    "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2006a.txt",
+    "sha256": "759347716793987e47484253cc8108094b397dfe0167e818c0ab29d97d721855",
+    "storage": "cache data/raw_asof/bps_place_austin_home_2023",
+    "rows_kept": 4328,
+    "sealed_rows_dropped": {}
+   },
+   {
+    "year": 2007,
+    "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2007a.txt",
+    "sha256": "832d4ead1ef7aca1fd71b6ac9d702544d4cc350f73b6fa64a2b59a5465e131d6",
+    "storage": "cache data/raw_asof/bps_place_austin_home_2023",
+    "rows_kept": 4343,
+    "sealed_rows_dropped": {}
+   },
+   {
+    "year": 2008,
+    "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2008a.txt",
+    "sha256": "3664bc86dc606b4e83c210e36c62d3c5500057b5f2334ce6d696d1b2aee2bd8a",
+    "storage": "cache data/raw_asof/bps_place_austin_home_2023",
+    "rows_kept": 4346,
+    "sealed_rows_dropped": {}
+   },
+   {
+    "year": 2009,
+    "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2009a.txt",
+    "sha256": "e09d9227840f37d972bf96a6e3ccbfda36470edd52dba69d60ca8d67db0926be",
+    "storage": "cache data/raw_asof/bps_place_austin_home_2023",
+    "rows_kept": 4305,
+    "sealed_rows_dropped": {}
+   },
+   {
+    "year": 2010,
+    "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2010a.txt",
+    "sha256": "dcbf131080248471656ebb43061f3a0363ffd81a0b6555290e7dd723c9610dec",
+    "storage": "cache data/raw_asof/bps_place_austin_home_2023",
+    "rows_kept": 4296,
+    "sealed_rows_dropped": {}
+   },
+   {
+    "year": 2011,
+    "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2011a.txt",
+    "sha256": "e0366791ab515e30174e4600a43901d5eb7d0bd08f834dc2bb8cdf400e68c359",
+    "storage": "cache data/raw_asof/bps_place_austin_home_2023",
+    "rows_kept": 4346,
+    "sealed_rows_dropped": {}
+   },
+   {
+    "year": 2012,
+    "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2012a.txt",
+    "sha256": "847793d47a403943fcf53ae579a25087c5a3583bad64dff846355ae162c94227",
+    "storage": "cache data/raw_asof/bps_place_austin_home_2023",
+    "rows_kept": 4447,
+    "sealed_rows_dropped": {}
+   },
+   {
+    "year": 2013,
+    "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2013a.txt",
+    "sha256": "669291f459e8ecd77733fc7bc1ac8805a94cb3c20c9baa11afd295492b0e3ed2",
+    "storage": "cache data/raw_asof/bps_place_austin_home_2023",
+    "rows_kept": 4573,
+    "sealed_rows_dropped": {}
+   },
+   {
+    "year": 2014,
+    "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2014a.txt",
+    "sha256": "6e6799341a2b909079d9f6ee861908982262022b908042e1122b79991a1bae4e",
+    "storage": "cache data/raw_asof/bps_place_austin_home_2023",
+    "rows_kept": 4562,
+    "sealed_rows_dropped": {}
+   },
+   {
+    "year": 2015,
+    "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2015a.txt",
+    "sha256": "3385af4c7e1ce13999561a9da3aae37c61cca88cf27834eee93eb5509b3a85a9",
+    "storage": "cache data/raw_asof/bps_place_austin_home_2023",
+    "rows_kept": 4468,
+    "sealed_rows_dropped": {}
+   },
+   {
+    "year": 2016,
+    "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2016a.txt",
+    "sha256": "76271e0707d5a4d132e93f4e69d16c6217070ae361ca3a2f5f3215846a7f1734",
+    "storage": "cache data/raw_asof/bps_place_austin_home_2023",
+    "rows_kept": 4459,
+    "sealed_rows_dropped": {}
+   },
+   {
+    "year": 2017,
+    "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2017a.txt",
+    "sha256": "c55785e245b34ddb0dd53acb9cb1763a9d0f8bab42db2051b5a6afed835b00f3",
+    "storage": "cache data/raw_asof/bps_place_austin_home_2023",
+    "rows_kept": 4472,
+    "sealed_rows_dropped": {}
+   },
+   {
+    "year": 2018,
+    "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2018a.txt",
+    "sha256": "7ee6395cdc33a09ca5edf07fee8d31ce1348a2c8b893e13e5a224f72b2a4acf2",
+    "storage": "cache data/raw_asof/bps_place_austin_home_2023",
+    "rows_kept": 4477,
+    "sealed_rows_dropped": {}
+   },
+   {
+    "year": 2019,
+    "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2019a.txt",
+    "sha256": "50f14888a3740c90eab5e0448a5c4c02b6c211154e42bc83a7f6d6b95aff6b6e",
+    "storage": "cache data/raw_asof/bps_place_austin_home_2023",
+    "rows_kept": 4465,
+    "sealed_rows_dropped": {}
+   },
+   {
+    "year": 2020,
+    "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2020a.txt",
+    "sha256": "2f9648ab3295261b129f1095d169b5c4caee5cd7dbfb1516f098f06d6ff4d5f5",
+    "storage": "cache data/raw_asof/bps_place_austin_home_2023",
+    "rows_kept": 4465,
+    "sealed_rows_dropped": {}
+   },
+   {
+    "year": 2021,
+    "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2021a.txt",
+    "sha256": "ff626f0f20a5b350cb2b9b9646bda778bd27093bf285cb233d9e0bb59764a9f8",
+    "storage": "memory only (holds sealed outcome years)",
+    "rows_kept": 4459,
+    "sealed_rows_dropped": {
+     "raleigh_missing_middle_2021": 1
+    }
+   },
+   {
+    "year": 2022,
+    "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2022a.txt",
+    "sha256": "43d7978cbdc0f7c5ecd86175b0a1cb149018df14b537f34983f31e6e0da54d82",
+    "storage": "memory only (holds sealed outcome years)",
+    "rows_kept": 4464,
+    "sealed_rows_dropped": {
+     "raleigh_missing_middle_2021": 1
+    }
+   },
+   {
+    "year": 2023,
+    "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2023a.txt",
+    "sha256": "2b60d9faa53d307c9678c4d1295480d3da8f57843c8ca44431dafaa3cb972d13",
+    "storage": "memory only (holds sealed outcome years)",
+    "rows_kept": 4407,
+    "sealed_rows_dropped": {
+     "raleigh_missing_middle_2021": 1
+    }
+   },
+   {
+    "year": 2024,
+    "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2024a.txt",
+    "sha256": "8eee1221765d3ff8b3830514eee7a7c3eefc3cbdc2425fb3ce2ededbd6c79465",
+    "storage": "memory only (holds sealed outcome years)",
+    "rows_kept": 4429,
+    "sealed_rows_dropped": {
+     "raleigh_missing_middle_2021": 1
+    }
+   },
+   {
+    "year": 2025,
+    "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2025a.txt",
+    "sha256": "6987bd46cbd0a984b2237f03b1afca554262c1159ea4fccbfdb3d9938fab2ab6",
+    "storage": "memory only (holds sealed outcome years)",
+    "rows_kept": 4457,
+    "sealed_rows_dropped": {
+     "raleigh_missing_middle_2021": 1
+    }
+   }
+  ]
+ },
+ "donors": 287,
+ "actual_2024_2025": 507.0,
+ "result_label": "inconclusive — no attribution",
+ "gate": {
+  "label": "inconclusive — no attribution",
+  "failed_conditions": {
+   "main_base_2021_2023": [
+    "a_synthetic_prefit",
+    "b_did_pretrend",
+    "c_placebo_rank"
+   ],
+   "anticipation_free_base_2020_2022": [
+    "b_did_pretrend",
+    "c_placebo_rank",
+    "d_leave_one_out"
+   ]
+  },
+  "thresholds": {
+   "sc_rmspe_pre_max": 0.1,
+   "did_pre_over_post_max": 0.5,
+   "placebo_p_max": 0.1,
+   "placebo_prefit_mult": 2.0,
+   "placebo_min_eligible": 9
+  },
+  "decision": "D-084",
+  "independence": "The synthetic control and the difference-in-differences use the same donors and the same series, so they are not independent: agreement between them is one piece of evidence, not two.",
+  "wording": "Inconclusive means the data cannot attribute an effect; it does not mean zero effect, and it does not mean the model is consistent with the outcome."
+ },
+ "variants": {
+  "main_base_2021_2023": {
+   "synthetic_control": {
+    "fit_years": [
+     2005,
+     2023
+    ],
+    "evaluation_years": [
+     2024,
+     2025
+    ],
+    "rmspe_pre_index": 0.0022,
+    "post_pre_ratio": 3333.275,
+    "convergence": {
+     "iterations": 50000,
+     "duality_gap": 0.000136,
+     "converged": false,
+     "tolerance": 1e-06
+    },
+    "weights": {
+     "01224000": 0.2068,
+     "12003000": 0.0856,
+     "13518000": 0.0762,
+     "21466000": 0.0224,
+     "24633000": 0.03,
+     "37236000": 0.0065,
+     "37292000": 0.0051,
+     "37296000": 0.0119,
+     "37500000": 0.0605,
+     "45565000": 0.0832,
+     "47777000": 0.0109,
+     "48181000": 0.0435,
+     "48331500": 0.069,
+     "48404500": 0.1105,
+     "48569000": 0.034,
+     "48624500": 0.0621,
+     "48657000": 0.029,
+     "51073000": 0.0149,
+     "54043000": 0.0251
+    },
+    "counterfactual_scored_units": 3022.5,
+    "effect_scored_units": -2515.5,
+    "placebo_space": {
+     "n_run": 287,
+     "n_dropped": {
+      "error": 2,
+      "no_ratio": 0,
+      "not_converged": 14
+     },
+     "n_kept": 271,
+     "n_eligible_prefit": 29,
+     "prefit_cut_rmspe": 0.0043,
+     "p_restricted": 0.967,
+     "p_unrestricted": 0.107
+    },
+    "leave_one_donor_out": {
+     "donors": {
+      "01224000": {
+       "weight": 0.2068,
+       "effect_scored_units": -2900.9,
+       "converged": false
+      },
+      "12003000": {
+       "weight": 0.0856,
+       "effect_scored_units": -2469.1,
+       "converged": true
+      },
+      "13141000": {
+       "weight": 0.0049,
+       "effect_scored_units": -2510.4,
+       "converged": false
+      },
+      "13462000": {
+       "weight": 0.0015,
+       "effect_scored_units": -2517.7,
+       "converged": false
+      },
+      "13518000": {
+       "weight": 0.0762,
+       "effect_scored_units": -2550.5,
+       "converged": false
+      },
+      "21466000": {
+       "weight": 0.0224,
+       "effect_scored_units": -2521.9,
+       "converged": false
+      },
+      "24633000": {
+       "weight": 0.03,
+       "effect_scored_units": -2441.5,
+       "converged": false
+      },
+      "28377000": {
+       "weight": 0.0017,
+       "effect_scored_units": -2513.5,
+       "converged": false
+      },
+      "37236000": {
+       "weight": 0.0065,
+       "effect_scored_units": -2516.3,
+       "converged": false
+      },
+      "37292000": {
+       "weight": 0.0051,
+       "effect_scored_units": -2511.6,
+       "converged": false
+      },
+      "37296000": {
+       "weight": 0.0119,
+       "effect_scored_units": -2516.9,
+       "converged": false
+      },
+      "37500000": {
+       "weight": 0.0605,
+       "effect_scored_units": -2382.6,
+       "converged": false
+      },
+      "45565000": {
+       "weight": 0.0832,
+       "effect_scored_units": -2845.8,
+       "converged": true
+      },
+      "47163000": {
+       "weight": 0.0048,
+       "effect_scored_units": -2521.4,
+       "converged": false
+      },
+      "47777000": {
+       "weight": 0.0109,
+       "effect_scored_units": -2530.7,
+       "converged": false
+      },
+      "48181000": {
+       "weight": 0.0435,
+       "effect_scored_units": -2408.4,
+       "converged": false
+      },
+      "48331500": {
+       "weight": 0.069,
+       "effect_scored_units": -2127.4,
+       "converged": true
+      },
+      "48404500": {
+       "weight": 0.1105,
+       "effect_scored_units": -2612.6,
+       "converged": true
+      },
+      "48569000": {
+       "weight": 0.034,
+       "effect_scored_units": -2615.4,
+       "converged": false
+      },
+      "48624500": {
+       "weight": 0.0621,
+       "effect_scored_units": -11.1,
+       "converged": true
+      },
+      "48657000": {
+       "weight": 0.029,
+       "effect_scored_units": -2588.9,
+       "converged": false
+      },
+      "51073000": {
+       "weight": 0.0149,
+       "effect_scored_units": -2491.7,
+       "converged": false
+      },
+      "54043000": {
+       "weight": 0.0251,
+       "effect_scored_units": -2577.4,
+       "converged": false
+      }
+     },
+     "effect_range": [
+      -2900.9,
+      -11.1
+     ],
+     "sign_stable": true
+    }
+   },
+   "did": {
+    "base": [
+     2021,
+     2023
+    ],
+    "att_log_by_year": {
+     "2000": 0.4877,
+     "2001": -1.278,
+     "2002": 0.1487,
+     "2003": 0.5224,
+     "2004": 0.2506,
+     "2005": 0.5106,
+     "2006": 0.8695,
+     "2007": 0.8162,
+     "2008": 0.4071,
+     "2009": -1.3698,
+     "2010": 0.8807,
+     "2011": -0.727,
+     "2012": -1.7166,
+     "2013": 1.0134,
+     "2014": 0.9216,
+     "2015": 0.9227,
+     "2016": -2.3974,
+     "2017": -0.8214,
+     "2018": -1.2543,
+     "2019": 0.0264,
+     "2020": 0.0781,
+     "2024": -0.4755,
+     "2025": 0.5284
+    },
+    "pre_trend_years": [
+     2000,
+     2020
+    ],
+    "max_abs_pre_trend": 2.3974,
+    "pre_trend_rms": 0.9984,
+    "pre_trend_sd": 1.0197,
+    "post_att_scored": {
+     "2024": -0.4755,
+     "2025": 0.5284
+    },
+    "min_abs_post_att": 0.4755,
+    "post_att_same_sign": false,
+    "counterfactual_scored_units": 454.0,
+    "effect_scored_units": 53.0,
+    "placebo": {
+     "unit": "donor group treated in turn",
+     "statistic": "mean_post_att",
+     "treated_statistic": 0.0265,
+     "n_run": 287,
+     "n_dropped": 0,
+     "n_eligible_prefit": 176,
+     "prefit_cut_rms": 1.9969,
+     "p_restricted": 0.977,
+     "p_unrestricted": 0.983
+    },
+    "leave_one_donor_out": {
+     "n": 287,
+     "effect_range": [
+      46.5,
+      57.9
+     ],
+     "sign_stable": true
+    }
+   },
+   "conditions": {
+    "a_synthetic_prefit": {
+     "pass": false,
+     "value": 0.0022,
+     "threshold": 0.1,
+     "converged": false
+    },
+    "b_did_pretrend": {
+     "pass": false,
+     "value": 2.3974,
+     "threshold": 0.2377,
+     "post_same_sign": false
+    },
+    "c_placebo_rank": {
+     "pass": false,
+     "synthetic_p": 0.967,
+     "synthetic_eligible": 29,
+     "did_p": 0.977,
+     "did_eligible": 176,
+     "threshold": 0.1
+    },
+    "d_leave_one_out": {
+     "pass": true,
+     "synthetic_sign_stable": true,
+     "did_sign_stable": true
+    }
+   },
+   "estimators_agree_in_sign": false
+  },
+  "anticipation_free_base_2020_2022": {
+   "synthetic_control": {
+    "fit_years": [
+     2005,
+     2022
+    ],
+    "evaluation_years": [
+     2024,
+     2025
+    ],
+    "rmspe_pre_index": 0.0,
+    "post_pre_ratio": 8212640.657,
+    "convergence": {
+     "iterations": 10932,
+     "duality_gap": 9.41e-07,
+     "converged": true,
+     "tolerance": 1e-06
+    },
+    "weights": {
+     "01224000": 0.187,
+     "12003000": 0.05,
+     "13518000": 0.0559,
+     "24633000": 0.0394,
+     "28265000": 0.006,
+     "37107000": 0.0412,
+     "37236000": 0.0067,
+     "37296000": 0.0427,
+     "37500000": 0.0175,
+     "45133000": 0.0435,
+     "45565000": 0.0551,
+     "47469000": 0.0076,
+     "47777000": 0.0053,
+     "48181000": 0.0305,
+     "48331500": 0.0629,
+     "48404500": 0.0712,
+     "48624500": 0.066,
+     "48727000": 0.0224,
+     "48728000": 0.0505
+    },
+    "counterfactual_scored_units": 3486.5,
+    "effect_scored_units": -2979.5,
+    "placebo_space": {
+     "n_run": 287,
+     "n_dropped": {
+      "error": 2,
+      "no_ratio": 0,
+      "not_converged": 15
+     },
+     "n_kept": 270,
+     "n_eligible_prefit": 32,
+     "prefit_cut_rmspe": 0.0,
+     "p_restricted": 0.364,
+     "p_unrestricted": 0.044
+    },
+    "leave_one_donor_out": {
+     "donors": {
+      "01224000": {
+       "weight": 0.187,
+       "effect_scored_units": -3093.7,
+       "converged": false
+      },
+      "01259000": {
+       "weight": 0.0034,
+       "effect_scored_units": -3007.9,
+       "converged": true
+      },
+      "05173000": {
+       "weight": 0.0035,
+       "effect_scored_units": -2990.1,
+       "converged": true
+      },
+      "05492000": {
+       "weight": 0.0035,
+       "effect_scored_units": -3002.2,
+       "converged": true
+      },
+      "12003000": {
+       "weight": 0.05,
+       "effect_scored_units": -3026.9,
+       "converged": true
+      },
+      "12129000": {
+       "weight": 0.0034,
+       "effect_scored_units": -2964.3,
+       "converged": true
+      },
+      "12141000": {
+       "weight": 0.0035,
+       "effect_scored_units": -2971.3,
+       "converged": true
+      },
+      "12187000": {
+       "weight": 0.0035,
+       "effect_scored_units": -3003.9,
+       "converged": true
+      },
+      "12333000": {
+       "weight": 0.0013,
+       "effect_scored_units": -2997.7,
+       "converged": true
+      },
+      "12353000": {
+       "weight": 0.002,
+       "effect_scored_units": -3022.3,
+       "converged": true
+      },
+      "12665000": {
+       "weight": 0.0035,
+       "effect_scored_units": -2999.3,
+       "converged": true
+      },
+      "12713000": {
+       "weight": 0.0036,
+       "effect_scored_units": -2984.5,
+       "converged": true
+      },
+      "12807000": {
+       "weight": 0.0027,
+       "effect_scored_units": -2963.6,
+       "converged": true
+      },
+      "13059000": {
+       "weight": 0.0035,
+       "effect_scored_units": -2970.5,
+       "converged": true
+      },
+      "13118000": {
+       "weight": 0.0035,
+       "effect_scored_units": -2990.2,
+       "converged": true
+      },
+      "13133000": {
+       "weight": 0.0022,
+       "effect_scored_units": -3036.8,
+       "converged": true
+      },
+      "13141000": {
+       "weight": 0.0035,
+       "effect_scored_units": -2980.7,
+       "converged": true
+      },
+      "13294000": {
+       "weight": 0.0037,
+       "effect_scored_units": -2963.0,
+       "converged": true
+      },
+      "13518000": {
+       "weight": 0.0559,
+       "effect_scored_units": -3054.5,
+       "converged": true
+      },
+      "21042000": {
+       "weight": 0.0035,
+       "effect_scored_units": -3004.2,
+       "converged": true
+      },
+      "21347000": {
+       "weight": 0.0024,
+       "effect_scored_units": -3009.3,
+       "converged": true
+      },
+      "21396000": {
+       "weight": 0.0034,
+       "effect_scored_units": -3022.9,
+       "converged": true
+      },
+      "21466000": {
+       "weight": 0.0035,
+       "effect_scored_units": -2992.3,
+       "converged": true
+      },
+      "21471000": {
+       "weight": 0.0032,
+       "effect_scored_units": -2997.9,
+       "converged": true
+      },
+      "21520000": {
+       "weight": 0.0035,
+       "effect_scored_units": -3019.0,
+       "converged": true
+      },
+      "22669000": {
+       "weight": 0.0036,
+       "effect_scored_units": -2975.7,
+       "converged": true
+      },
+      "24513000": {
+       "weight": 0.0035,
+       "effect_scored_units": -2997.1,
+       "converged": true
+      },
+      "24633000": {
+       "weight": 0.0394,
+       "effect_scored_units": -2891.2,
+       "converged": true
+      },
+      "28265000": {
+       "weight": 0.006,
+       "effect_scored_units": -3022.5,
+       "converged": true
+      },
+      "37021000": {
+       "weight": 0.0035,
+       "effect_scored_units": -2997.4,
+       "converged": true
+      },
+      "37081000": {
+       "weight": 0.0032,
+       "effect_scored_units": -3006.3,
+       "converged": true
+      },
+      "37107000": {
+       "weight": 0.0412,
+       "effect_scored_units": -2958.0,
+       "converged": true
+      },
+      "37236000": {
+       "weight": 0.0067,
+       "effect_scored_units": -2956.5,
+       "converged": true
+      },
+      "37242000": {
+       "weight": 0.0035,
+       "effect_scored_units": -3013.7,
+       "converged": true
+      },
+      "37260000": {
+       "weight": 0.0045,
+       "effect_scored_units": -3006.8,
+       "converged": true
+      },
+      "37296000": {
+       "weight": 0.0427,
+       "effect_scored_units": -2957.3,
+       "converged": true
+      },
+      "37413000": {
+       "weight": 0.0035,
+       "effect_scored_units": -2996.0,
+       "converged": true
+      },
+      "37500000": {
+       "weight": 0.0175,
+       "effect_scored_units": -2984.2,
+       "converged": true
+      },
+      "40074000": {
+       "weight": 0.0035,
+       "effect_scored_units": -2978.7,
+       "converged": true
+      },
+      "45133000": {
+       "weight": 0.0435,
+       "effect_scored_units": -2617.3,
+       "converged": true
+      },
+      "45565000": {
+       "weight": 0.0551,
+       "effect_scored_units": -3196.7,
+       "converged": true
+      },
+      "45685000": {
+       "weight": 0.0032,
+       "effect_scored_units": -2975.0,
+       "converged": true
+      },
+      "47419000": {
+       "weight": 0.0035,
+       "effect_scored_units": -3010.4,
+       "converged": true
+      },
+      "47469000": {
+       "weight": 0.0076,
+       "effect_scored_units": -3008.0,
+       "converged": true
+      },
+      "47777000": {
+       "weight": 0.0053,
+       "effect_scored_units": -3007.2,
+       "converged": true
+      },
+      "48181000": {
+       "weight": 0.0305,
+       "effect_scored_units": -3048.8,
+       "converged": true
+      },
+      "48298000": {
+       "weight": 0.0035,
+       "effect_scored_units": -2995.8,
+       "converged": true
+      },
+      "48331500": {
+       "weight": 0.0629,
+       "effect_scored_units": -2145.2,
+       "converged": true
+      },
+      "48404500": {
+       "weight": 0.0712,
+       "effect_scored_units": -2938.7,
+       "converged": true
+      },
+      "48455500": {
+       "weight": 0.0035,
+       "effect_scored_units": -2990.7,
+       "converged": true
+      },
+      "48468000": {
+       "weight": 0.0035,
+       "effect_scored_units": -2977.3,
+       "converged": true
+      },
+      "48624500": {
+       "weight": 0.066,
+       "effect_scored_units": 66.6,
+       "converged": true
+      },
+      "48640000": {
+       "weight": 0.0035,
+       "effect_scored_units": -2971.4,
+       "converged": true
+      },
+      "48727000": {
+       "weight": 0.0224,
+       "effect_scored_units": -2969.6,
+       "converged": true
+      },
+      "48728000": {
+       "weight": 0.0505,
+       "effect_scored_units": -2743.9,
+       "converged": true
+      },
+      "48732500": {
+       "weight": 0.0035,
+       "effect_scored_units": -2990.5,
+       "converged": true
+      },
+      "51035000": {
+       "weight": 0.0035,
+       "effect_scored_units": -2993.9,
+       "converged": true
+      },
+      "51073000": {
+       "weight": 0.0027,
+       "effect_scored_units": -3013.8,
+       "converged": true
+      },
+      "51075000": {
+       "weight": 0.0035,
+       "effect_scored_units": -2985.4,
+       "converged": true
+      },
+      "51201000": {
+       "weight": 0.0035,
+       "effect_scored_units": -3003.8,
+       "converged": true
+      }
+     },
+     "effect_range": [
+      -3196.7,
+      66.6
+     ],
+     "sign_stable": false
+    }
+   },
+   "did": {
+    "base": [
+     2020,
+     2022
+    ],
+    "att_log_by_year": {
+     "2000": 0.2649,
+     "2001": -1.5008,
+     "2002": -0.0741,
+     "2003": 0.2996,
+     "2004": 0.0278,
+     "2005": 0.2878,
+     "2006": 0.6467,
+     "2007": 0.5934,
+     "2008": 0.1843,
+     "2009": -1.5926,
+     "2010": 0.6579,
+     "2011": -0.9498,
+     "2012": -1.9394,
+     "2013": 0.7906,
+     "2014": 0.6988,
+     "2015": 0.6999,
+     "2016": -2.6201,
+     "2017": -1.0442,
+     "2018": -1.4771,
+     "2019": -0.1964,
+     "2023": -0.8131,
+     "2024": -0.6983,
+     "2025": 0.3056
+    },
+    "pre_trend_years": [
+     2000,
+     2023
+    ],
+    "max_abs_pre_trend": 2.6201,
+    "pre_trend_rms": 1.0551,
+    "pre_trend_sd": 1.0249,
+    "post_att_scored": {
+     "2024": -0.6983,
+     "2025": 0.3056
+    },
+    "min_abs_post_att": 0.3056,
+    "post_att_same_sign": false,
+    "counterfactual_scored_units": 567.8,
+    "effect_scored_units": -60.8,
+    "placebo": {
+     "unit": "donor group treated in turn",
+     "statistic": "mean_post_att",
+     "treated_statistic": -0.1964,
+     "n_run": 287,
+     "n_dropped": 0,
+     "n_eligible_prefit": 203,
+     "prefit_cut_rms": 2.1102,
+     "p_restricted": 0.858,
+     "p_unrestricted": 0.809
+    },
+    "leave_one_donor_out": {
+     "n": 287,
+     "effect_range": [
+      -69.9,
+      -52.3
+     ],
+     "sign_stable": true
+    }
+   },
+   "conditions": {
+    "a_synthetic_prefit": {
+     "pass": true,
+     "value": 0.0,
+     "threshold": 0.1,
+     "converged": true
+    },
+    "b_did_pretrend": {
+     "pass": false,
+     "value": 2.6201,
+     "threshold": 0.1528,
+     "post_same_sign": false
+    },
+    "c_placebo_rank": {
+     "pass": false,
+     "synthetic_p": 0.364,
+     "synthetic_eligible": 32,
+     "did_p": 0.858,
+     "did_eligible": 203,
+     "threshold": 0.1
+    },
+    "d_leave_one_out": {
+     "pass": false,
+     "synthetic_sign_stable": false,
+     "did_sign_stable": true
+    }
+   },
+   "estimators_agree_in_sign": true
+  }
+ },
+ "base_year_sensitivity": {
+  "effect_range_units": [
+   -2979.5,
+   53.0
+  ],
+  "note": "Main base 2021–23 includes 2023 (HOME drafted and debated; anticipation); the anticipation-free variant uses 2020–22 and fits the synthetic control through 2022."
+ },
+ "not_separated": "Phase 2 (applications from 2024-08-16) and the 2023-11 parking change act in the same years; no donor state exclusions were made (no statewide 2–4 unit reform in the South region in 2024–25 was identified; not verified city by city).",
+ "model": {
+  "baseline_2024_2025": {
+   "p10": 50,
+   "p50": 402,
+   "p90": 4735
+  },
+  "missing_middle_added": {
+   "p10": 283,
+   "p50": 583,
+   "p90": 1218
+  },
+  "with_reform": {
+   "p10": 502,
+   "p50": 1174,
+   "p90": 5319
+  }
+ },
+ "attribution": {
+  "label": "inconclusive",
+  "note": "No model-vs-effect comparison is drawn: the effect estimate did not pass the D-084 gate.",
+  "point_values_not_attributed": {
+   "main_base_2021_2023": {
+    "synthetic_control": {
+     "counterfactual_units": 3022.5,
+     "actual_minus_counterfactual": -2515.5
+    },
+    "did": {
+     "counterfactual_units": 454.0,
+     "actual_minus_counterfactual": 53.0
+    }
+   },
+   "anticipation_free_base_2020_2022": {
+    "synthetic_control": {
+     "counterfactual_units": 3486.5,
+     "actual_minus_counterfactual": -2979.5
+    },
+    "did": {
+     "counterfactual_units": 567.8,
+     "actual_minus_counterfactual": -60.8
+    }
+   }
+  }
+ }
+}

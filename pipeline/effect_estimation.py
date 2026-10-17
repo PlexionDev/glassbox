@@ -36,7 +36,7 @@ Output: validation/retrocasts/<case>/effect_estimation.json and event_study.svg
           (2020, the adoption year, left out); donors: West-region cities through the D-102 loader, OR/WA/CA/MT left out.
         houston_lot_size_2013 — Houston units in 1-unit buildings (D-098): 1992–2011 from the as-of build, 2014–2018 from the
           score record; donors: South-region cities with ≥ 200 1-unit permits a year (no sealed year in 1992–2018).
-Usage:  uv run python -m pipeline.effect_estimation {ca_adu_2017|mpls_2040_2019|portland_rip_2020|houston_lot_size_2013}
+Usage:  uv run python -m pipeline.effect_estimation {ca_adu_2017|mpls_2040_2019|portland_rip_2020|houston_lot_size_2013|austin_home_2023}
 """
 
 from __future__ import annotations
@@ -813,9 +813,84 @@ def houston_lot_size_2013() -> dict:
     return res
 
 
+def austin_home_2023() -> dict:
+    """Austin HOME Phase 1 (D-100): units in 2–4 unit buildings, Austin 2000–2022 from the as-of build, 2023 from the
+    South-region donor read (a pre-reform year; Austin's own row, not sealed), 2024–2025 from the score record only;
+    donors: South-region cities through the D-102 filter (sealed Raleigh's rows dropped at parse time, never returned),
+    full 2000–2025 records, pre-period mean ≥ 10. Scored years 2024–2025 (directional)."""
+    case_dir = CASE_OUT / "austin_home_2023"
+    score = json.loads((case_dir / "score.json").read_text())
+    pre_years, post = list(range(2000, 2024)), [2024, 2025]
+    yrs = pre_years + post
+    series, read = region_donor_series("austin_home_2023", ("South", "so"), range(2000, 2026), cache_key="bps_place_austin_home_2023")
+    asof = pl.read_parquet(ROOT / "data/asof/austin_home_2023/permits_place_annual.parquet").filter(pl.col("geoid") == "4805000")
+    aus = {int(r["year"]): float(r["units_2"] + r["units_34"]) for r in asof.iter_rows(named=True) if r["year"] >= 2000}
+    aus |= {int(y): float(v) for y, v in score["outcome_notes"]["by_year"].items()}
+    # Austin's BPS keys: every key whose rows carry FIPS place 05000 in Texas (2007 on); its 2023 row from the read.
+    keys = {k for k, v in series.items() if k.startswith("48")} & set(_austin_keys(read))
+    if not keys:
+        raise SystemExit("austin_home_2023: Austin's BPS key not found in the donor read")
+    aus[2023] = sum(series[k].get(2023, 0.0) for k in keys)
+    assert all(y in aus for y in yrs)
+    donors = {k: v for k, v in series.items() if k not in keys and all(y in v for y in yrs) and sum(v[y] for y in pre_years) / len(pre_years) >= 10}
+    specs = {"main_base_2021_2023": ([2021, 2022, 2023], list(range(2005, 2024))),
+             "anticipation_free_base_2020_2022": ([2020, 2021, 2022], list(range(2005, 2023)))}
+    tr = {y: aus[y] for y in yrs}
+    variants = {name: run_variant(sc_treated=tr, sc_donors=donors, sc_pre=sc_pre, sc_post=post, did_treated={"austin": aus},
+                                  did_controls=donors, did_groups={k: [k] for k in donors}, did_years=yrs, did_pre=pre_years,
+                                  base=b, scored=post, did_stat="mean_post_att")
+                for name, (b, sc_pre) in specs.items()}
+    g = gate(variants)
+    main = variants["main_base_2021_2023"]
+    base = specs["main_base_2021_2023"][0]
+    placebo_att = {y: [] for y in yrs if y not in base}
+    for k in sorted(donors):
+        r = did({k: donors[k]}, {j: v for j, v in donors.items() if j != k}, yrs, base, post)
+        for y, v in r["att_log_by_year"].items():
+            placebo_att[y].append(v)
+    run = json.loads((ROOT / "outputs/retrocasts/austin_home_2023/run_48.json").read_text())
+    sy = run["place"]["structure_2_4"]["score_years"]
+    model = {"baseline_2024_2025": sy["baseline"], "missing_middle_added": sy["missing_middle_gross_units_added"],
+             "with_reform": sy["with_reform_total"]}
+    actual = sum(aus[y] for y in post)
+    passed = g["label"] == EFFECT
+    unattributed = {name: {"synthetic_control": {"counterfactual_units": v["synthetic_control"]["counterfactual_scored_units"],
+                                                 "actual_minus_counterfactual": v["synthetic_control"]["effect_scored_units"]},
+                           "did": {"counterfactual_units": v["did"]["counterfactual_scored_units"],
+                                   "actual_minus_counterfactual": v["did"]["effect_scored_units"]}}
+                    for name, v in variants.items()}
+    all_eff = [x for v in unattributed.values() for e in v.values() for x in [e["actual_minus_counterfactual"]]]
+    res = {"case": "austin_home_2023", "outcome": "units in 2–4 unit buildings, Austin city, BPS place files, 2024–2025 (directional)",
+           "rows_used": "Austin 2000–2022 from the as-of build, 2023 from the South-region read (pre-reform year), 2024–2025 from score.json; "
+                        "South-region donor cities 2000–2025 through the D-102 filter (sealed places' sealed-year rows dropped at parse time, counted only)",
+           "sealed_row_read": read, "donors": len(donors), "actual_2024_2025": actual, "result_label": g["label"], "gate": g,
+           "variants": {k: _public(v) for k, v in variants.items()},
+           "base_year_sensitivity": {"effect_range_units": [min(all_eff), max(all_eff)],
+                                     "note": "Main base 2021–23 includes 2023 (HOME drafted and debated; anticipation); the anticipation-free variant uses 2020–22 and fits the synthetic control through 2022."},
+           "not_separated": "Phase 2 (applications from 2024-08-16) and the 2023-11 parking change act in the same years; no donor state exclusions were made (no statewide 2–4 unit reform in the South region in 2024–25 was identified; not verified city by city).",
+           "model": model,
+           "attribution": {"label": EFFECT if passed else "inconclusive",
+                           "note": "" if passed else "No model-vs-effect comparison is drawn: the effect estimate did not pass the D-084 gate.",
+                           "point_values_not_attributed": unattributed}}
+    svg_event_study("Austin HOME: units in 2–4 unit buildings vs South-region cities (base 2021–23)", main["_did_raw"]["att_log_by_year"],
+                    placebo_att, 2024, case_dir / "event_study.svg", base=base, y_label="log(1 + units)",
+                    caption=_caption(main, placebo_att, g, "log(1 + units)"),
+                    footer=[f"Source: Census BPS place files; Austin 2000–2022 as-of build, 2023 region read, 2024–2025 score rows. n = 1 treated city, {len(donors)} South-region donor cities (sealed rows dropped unread, D-102).",
+                            f"Glassbox pipeline/effect_estimation.py, {_run_stamp()}."])
+    return res
+
+
+def _austin_keys(read: dict) -> list[str]:
+    """Austin's BPS keys (state + BPS ID) from the D-102 read: rows of Texas with FIPS place 05000 (files 2007 on)."""
+    from pipeline.retrocast import region_place_rows
+    by_year, _ = region_place_rows("austin_home_2023", ("South", "so"), [2022], cache_key="bps_place_austin_home_2023",
+                                   purpose="effect estimation: Austin's BPS key")
+    return sorted({r["state_fips"] + r["bps_id"] for r in by_year[2022] if r["state_fips"] == "48" and r["fips_place"].zfill(5) == "05000"})
+
+
 def main() -> int:
     case = sys.argv[1]
-    res = {"ca_adu_2017": ca_adu_2017, "mpls_2040_2019": mpls_2040_2019, "portland_rip_2020": portland_rip_2020, "houston_lot_size_2013": houston_lot_size_2013}[case]()
+    res = {"ca_adu_2017": ca_adu_2017, "mpls_2040_2019": mpls_2040_2019, "portland_rip_2020": portland_rip_2020, "houston_lot_size_2013": houston_lot_size_2013, "austin_home_2023": austin_home_2023}[case]()
     (CASE_OUT / case / "effect_estimation.json").write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
     print(json.dumps({"case": case, "gate": res["gate"]["failed_conditions"], "label": res["result_label"],
                       "sensitivity": res["base_year_sensitivity"]}, indent=1, ensure_ascii=False))

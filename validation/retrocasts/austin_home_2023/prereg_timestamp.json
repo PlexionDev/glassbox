@@ -1,0 +1,27 @@
+{
+ "case_id": "austin_home_2023",
+ "decision": "D-083 amendment (2026-10-16)",
+ "prereg_file": "validation/retrocasts/austin_home_2023/prereg.json",
+ "prereg_sha256": "d2108d1bef96e54ad006deac38e8e745ebbb18ebc5a91aa3a64389c09f0f4288",
+ "prereg_commit": "6f3ad1543990d45cf4ee88a68a1be467345a45cc",
+ "tag": {
+  "name": "prereg/austin_home_2023",
+  "signature": "unsigned",
+  "signature_verifies": null,
+  "commit": "6f3ad1543990d45cf4ee88a68a1be467345a45cc",
+  "tag_object": "a0aceacd45a686e639adb07243767fed01fe8cfc",
+  "pushed_to": "origin"
+ },
+ "ots": {
+  "proof": "validation/retrocasts/austin_home_2023/prereg.json.ots",
+  "client": "opentimestamps-client==0.7.2",
+  "status_at_creation": "pending",
+  "sent": "only the SHA-256 digest of prereg.json, to the public OpenTimestamps calendar servers",
+  "upgrade_and_verify": "uv run python -m pipeline.retrocast timestamp-verify austin_home_2023",
+  "upgrade": "uvx --from opentimestamps-client==0.7.2 ots upgrade validation/retrocasts/austin_home_2023/prereg.json.ots",
+  "verify": "uvx --from opentimestamps-client==0.7.2 ots verify validation/retrocasts/austin_home_2023/prereg.json.ots",
+  "info": "uvx --from opentimestamps-client==0.7.2 ots info validation/retrocasts/austin_home_2023/prereg.json.ots"
+ },
+ "created_at": "2026-10-17T15:27:30+00:00",
+ "next": "commit and push validation/retrocasts/austin_home_2023/prereg.json.ots and this record; after a few hours run `uv run python -m pipeline.retrocast timestamp-verify austin_home_2023` and commit the upgraded proof"
+}

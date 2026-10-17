@@ -1,0 +1,80 @@
+{
+ "id": "austin_home_2023",
+ "label": "tuning",
+ "label_reason": "Stage C case (TUNING-PROGRAM §3, case 4): its outcome data have not been opened, but like every Stage C case it feeds Stage D afterwards; Austin was named a Stage C case, not a fresh one (D-074, 2026-10-16 amendment).",
+ "disclosure": "GENERAL-KNOWLEDGE DISCLOSURE: Austin HOME's early results have been widely reported. While verifying the ordinances (2026-10-17), two web-search summaries surfaced unprompted with post-cutoff figures on HOME applications and approvals (city application and approval counts for 2024–2025, not BPS counts of units in 2–4 unit buildings); they were not opened further and are used for nothing here. The people setting the overlay's judgment values may also know Portland's later reported rates. The BPS outcome data themselves have not been opened. The case is labelled tuning.",
+ "headline_score": "log error ln((actual+1)/(median+1)) on 2024–2025 is the headline; the score is DIRECTIONAL: two of five forecast years, the first a ramp year, with ranges calibrated to five-year totals (D-102). 'Inside the 80% range' is reported but says little.",
+ "reform": "Austin HOME Phase 1: up to three homes on lots zoned SF-1, SF-2 and SF-3 (tiny homes included), relaxed two-unit rules (Ordinance No. 20231207-001, passed 2023-12-07; Part 21: takes effect 2023-12-18 and applies only to applications filed on or after 2024-02-05). Phase 2 (Ordinance No. 20240516-006, passed 2024-05-16; Part 12: takes effect 2024-05-27; Part 10: applies to applications filed on or after 2024-08-16, or 2024-11-16 in the wildland-urban interface and some other areas) cut the minimum lot for one home from 5,750 to 1,800 sq ft: NOT MODELED (no lot-size scenario is used; E-071 is not a dependency).",
+ "reform_date": "2023-12-07",
+ "reform_record": {
+  "phase_1": {
+   "ordinance": "20231207-001",
+   "passed": "2023-12-07",
+   "takes_effect": "2023-12-18",
+   "applications_from": "2024-02-05",
+   "source": "https://services.austintexas.gov/edims/document.cfm?id=421611",
+   "sha256": "47b6982d86ece3e03c6d72c3aef2509011deb17ba6018999ced0e9d0739c98aa",
+   "council_page": "https://www.austintexas.gov/council/2023/20231207-spec"
+  },
+  "phase_2": {
+   "ordinance": "20240516-006",
+   "passed": "2024-05-16",
+   "takes_effect": "2024-05-27",
+   "applications_from": "2024-08-16 (2024-11-16 in listed areas)",
+   "source": "https://services.austintexas.gov/edims/document.cfm?id=430451",
+   "sha256": "58db33e695ccdd33339810ecd89753b315524b0adc4468b04ffd9d651955067e",
+   "council_page": "https://www.austintexas.gov/council/2024/20240516-reg"
+  },
+  "summary_page": "https://www.austintexas.gov/page/home-amendments"
+ },
+ "as_of_date": "2023-12-06",
+ "as_of_reason": "the day before Phase 1 was passed; BPS place and county files through 2022 and the ACS 2017–2021 5-year release were public then",
+ "state": "48",
+ "place": {
+  "geoid": "4805000",
+  "name": "Austin city",
+  "primary_county": "48453",
+  "other_counties": [
+   "48491",
+   "48209"
+  ],
+  "primary_county_home_share": 0.9376,
+  "primary_county_share_source": "2020 Census P.L. 94-171 redistricting file, Texas geographic header (tx2020.pl.zip, www2.census.gov, sha256 6fee8ca5759eb4942db25a59b8cbd3439ad4188279fccff87dac70a89ceca6ff), summary level 155 (place within county), HU100: Austin city in Travis County 416,699 of 444,426 homes (93.76%); Williamson County part 27,389; Hays County part 338; a Bastrop County part with 0 homes and 0 people is not listed. Legacy-format files released 2021-08-12 (the harness dates the 2020 counts from 2021-09-16; both before the cutoff). The share is of all homes, not single-family detached homes.",
+  "structure": "2-4",
+  "components": [
+   "missing_middle"
+  ]
+ },
+ "horizon_start_year": 2024,
+ "pins": {
+  "middle_max_units": 3
+ },
+ "scenario_mapping": "Missing-middle benchmark capped at 3 homes per lot (Phase 1's limit) on the city's single-family lots in the eligible share (overlay place_sf_only_share); city figures: the city's own BPS 2–4 unit series as baseline, plus missing middle's gross new-building units × the whole city's share of Travis County's single-family detached homes (D-102 primary-county form: the city's homes in Williamson and Hays take Travis's per-home increment). Parking is not part of the bundle: Austin's council voted on 2023-11-02 to remove parking minimums citywide (pre-cutoff news reports, e.g. https://archive.strongtowns.org/journal/2023/11/21/the-latest-cities-to-repeal-costly-parking-minimums; ordinance number and effective date not verified: judgment that it took effect before HOME applications opened), so the parking response is neither in the as-of baseline nor modeled; the missing-middle pro forma still prices required parking (understates). Phase 2 (small lots) is not modeled.",
+ "forecast": {
+  "geography": "place",
+  "measure": "with_reform_2_4",
+  "years": [
+   2024,
+   2025
+  ]
+ },
+ "report_also": [
+  {
+   "geography": "place",
+   "measure": "baseline_2_4",
+   "years": [
+    2024,
+    2025
+   ]
+  }
+ ],
+ "scoring_rule": "Scored quantity: units in 2–4 unit buildings permitted in the City of Austin (Census BPS annual place files, South region), 2024 and 2025 summed, against the pre-registered with-reform forecast for the same two years. Report: log error ln((actual+1)/(median+1)) (headline), inside the 80% range (yes/no), and the D-083 proper scores (informational). DIRECTIONAL: two of five forecast years (the latest annual release is 2025), ranges calibrated to five-year totals. Known before scoring: (1) BPS counts new buildings by structure type: three homes built as separate detached structures on one lot, house-plus-ADU projects and Phase 2 small-lot homes count as 1-unit buildings, not 2–4, and units added inside or onto existing houses are not counted; so the measure sees only HOME projects built as duplex or triplex buildings, and the actual would fall below the forecast if most HOME homes are detached. The borrowed Portland count (271 middle-housing units permitted in year one) may also include conversions of or additions to existing houses, which BPS would not count in Austin; that too pushes the forecast high. (2) Phase 2 (applications from 2024-08-16) and the 2023-11 parking change both act in 2024–2025 and cannot be separated from Phase 1 with permit counts; Phase 2 mostly adds 1-unit homes, which the measure does not see. (3) Applications under Phase 1 opened 2024-02-05 and permits lag applications, while the model's first year assumes a full year at 1/ramp of the mature rate: the 2024 forecast runs high. (4) The 80% range takes its width from other South-region cities' back-tests (D-072) and is wide. (5) The eligible share is a judgment range (no pre-cutoff count of lots by zone or of deed-restricted lots was found). (6) Austin lies in Travis, Williamson and Hays counties; Travis is the primary county (93.8% of the city's homes, 2020 Census). (7) The pre-cutoff evidence on uptake is Portland's first-year report (2023-07-05), a ramp-year reading. (8) Austin's 2022–2023 market (rising rates, cooling prices) is in the as-of data only through 2022. (9) Double count, biasing the forecast HIGH: the model adds missing middle's GROSS units (every home in 2–3 home projects) on eligible lots on top of the city's own 2–4 unit baseline; SF-3 lots could already hold two homes (duplexes) before HOME, so duplexes the baseline already carries are counted again on those lots. The eligible share (overlay place_sf_only_share) is the share of single-family lots treated as newly eligible for middle housing, gross, including SF-3 lots where duplexes were already allowed; the actual would come in below the forecast for this reason alone, unrelated to HOME's effect.",
+ "outcome": {
+  "loader": "pipeline.retrocast_outcomes:place_units_2_4",
+  "years": [
+   2024,
+   2025
+  ],
+  "source": "Census BPS annual place files (South region), read only after pre-registration through the D-102 in-memory filter (sealed Raleigh rows discarded unread)"
+ }
+}

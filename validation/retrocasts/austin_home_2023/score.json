@@ -1,0 +1,70 @@
+{
+ "case_id": "austin_home_2023",
+ "label": "tuning",
+ "score_label": "directional: a city scored on 2024\u20132025, a sub-window of its five-year forecast; the ranges are calibrated to five-year totals, not to totals over these years, so the score shows direction and rough size only (D-102)",
+ "actual": 507,
+ "outcome_notes": {
+  "by_year": {
+   "2024": 152,
+   "2025": 355
+  },
+  "files_sha256": [
+   {
+    "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2024a.txt",
+    "sha256": "8eee1221765d3ff8b3830514eee7a7c3eefc3cbdc2425fb3ce2ededbd6c79465",
+    "year": 2024,
+    "storage": "memory only",
+    "rows_kept": 1
+   },
+   {
+    "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2025a.txt",
+    "sha256": "6987bd46cbd0a984b2237f03b1afca554262c1159ea4fccbfdb3d9938fab2ab6",
+    "year": 2025,
+    "storage": "memory only",
+    "rows_kept": 1
+   }
+  ],
+  "sealing_exception": "D-102: region files held in memory only; rows of raleigh_missing_middle_2021 and every other place discarded unread"
+ },
+ "forecast_80pct": {
+  "p10": 502,
+  "p50": 1174,
+  "p90": 5319
+ },
+ "inside_80pct": true,
+ "log_error": -0.8385,
+ "proper_scores": {
+  "interval_score_80": 4817.0,
+  "pinball": {
+   "p10": 0.5,
+   "p50": 333.5,
+   "p90": 481.2,
+   "mean": 271.733
+  },
+  "pit": 0.103,
+  "width_ratio_p90_p10": 10.596,
+  "log_error": -0.8385,
+  "pit_method": "three saved quantiles, piecewise linear in log(x + 1) on the normal-quantile scale, extended beyond p10/p90 (split log-normal)"
+ },
+ "external_timestamp": {
+  "tag": {
+   "tag": "prereg/austin_home_2023",
+   "exists": true,
+   "annotated": true,
+   "commit": "6f3ad1543990d45cf4ee88a68a1be467345a45cc",
+   "signature": "unsigned",
+   "signature_verifies": null
+  },
+  "ots": {
+   "proof": "prereg.json.ots",
+   "target_sha256": "d2108d1bef96e54ad006deac38e8e745ebbb18ebc5a91aa3a64389c09f0f4288",
+   "upgrade_output": " https://bob.btc.calendar.opentimestamps.org: Pending confirmation in Bitcoin blockchain\nCalendar https://finney.calendar.eternitywall.com: Pending confirmation in Bitcoin blockchain\nCalendar https://alice.btc.calendar.opentimestamps.org: Pending confirmation in Bitcoin blockchain\nCalendar https://btc.calendar.catallaxy.com: Pending confirmation in Bitcoin blockchain\nFailed! Timestamp not complete",
+   "verify_output": "Assuming target filename is 'prereg.json'\nCalendar https://bob.btc.calendar.opentimestamps.org: Pending confirmation in Bitcoin blockchain\nCalendar https://finney.calendar.eternitywall.com: Pending confirmation in Bitcoin blockchain\nCalendar https://alice.btc.calendar.opentimestamps.org: Pending confirmation in Bitcoin blockchain\nCalendar https://btc.calendar.catallaxy.com: Pending confirmation in Bitcoin blockchain",
+   "proof_digest": "d2108d1bef96e54ad006deac38e8e745ebbb18ebc5a91aa3a64389c09f0f4288",
+   "status": "pending"
+  }
+ },
+ "prereg_commit": "6f3ad1543990d45cf4ee88a68a1be467345a45cc 2026-10-17T11:27:22-04:00",
+ "prereg_on_remote": "origin/stageD/austin",
+ "scored_at": "2026-10-17T15:27:46+00:00"
+}
