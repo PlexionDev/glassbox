@@ -282,10 +282,12 @@ def place_seals() -> list[dict]:
 
 
 def unscored_seals() -> list[dict]:
-    """Seal entries (fresh_cases.json sealed_places, plus `sealed_places`) whose case has no score.json yet: a file
-    holding any of their sealed years is read in memory only (D-102, stricter rule: not merely pre-registered)."""
+    """Seal entries whose case is not yet scored: every `sealed_places` entry (not pre-registered), and each listed
+    fresh_cases.json entry without a score.json from a pre-registered case. A file holding any of their sealed years is
+    read in memory only (D-102, stricter rule: pre-registration alone is not enough)."""
     listed = json.loads(FRESH.read_text()).get("sealed_places", []) if FRESH.exists() else []
-    return [x for x in [*listed, *sealed_places()] if not (CASE_OUT / x["case_id"] / "score.json").exists()]
+    scored = lambda c: may_load_outcomes(c) and (CASE_OUT / c / "score.json").exists()
+    return [*[x for x in listed if not scored(x["case_id"])], *sealed_places()]
 
 
 def _seal_drop(seals: list[dict]):
@@ -458,10 +460,12 @@ def build(case_id: str) -> Path:
 
 def _place_table(case: dict, region: tuple[str, str], y: int, src: dict) -> tuple[pl.DataFrame, list[dict], str]:
     """The case place's BPS rows 2000–y. Refuses a region-year holding a not-yet-registered seal, unless the case is
-    in SEALED_ROW_FILTER (D-102): then those files are read in memory with sealed rows dropped at parse time."""
+    in SEALED_ROW_FILTER (D-102): then any region-year holding a seal not yet scored is read in memory with sealed
+    rows dropped at parse time."""
     from adapters.national import census_bps_place as bp
     blocking = []
-    for s in sealed_places():  # an entry seals one place ("geoid") or every place in a state ("state")
+    # an entry seals one place ("geoid") or every place in a state ("state")
+    for s in (unscored_seals() if case["id"] in SEALED_ROW_FILTER else sealed_places()):
         st = s.get("state") or s["geoid"][:2]
         if s["case_id"] != case["id"] and bp._region(st) == region and y >= s["first_sealed_year"]:
             blocking.append(s)

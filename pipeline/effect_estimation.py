@@ -515,7 +515,7 @@ def region_donor_series(case_id: str, region: tuple[str, str], years, *, cache_k
     """Donor cities for a city case whose donors come from BPS region place files that also hold sealed places
     (D-102; SEALED_ROW_FILTER cases only — any other case refuses). Every row is kept EXCEPT a sealed place's rows in
     its sealed years (fresh_cases.json sealed_places), which are dropped at parse time, counted and never returned;
-    files holding a not-yet-registered seal are read in memory only. Returns units in 2–4 unit buildings by city
+    files holding a seal whose case is not yet scored are read in memory only. Returns units in 2–4 unit buildings by city
     (state + BPS ID) and year — the treated city included, for the caller to set apart — and the read record (files,
     checksums, rows dropped), which is also logged. A sealed place's series lacks its sealed years, so a full-record
     donor rule leaves it out."""

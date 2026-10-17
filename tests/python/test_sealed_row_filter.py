@@ -266,3 +266,26 @@ def test_filtered_files_must_hold_one_survey_year_and_seals_must_be_well_formed(
     (tmp_path / "fresh_cases.json").write_text(json.dumps({"sealed_places": [{"case_id": "m", "geoid": "30", "first_sealed_year": 2024}]}))
     with pytest.raises(SystemExit, match="7-digit"):
         R.place_seals()
+
+
+def test_build_and_score_keep_a_preregistered_unscored_seal_off_disk(world, tmp_path, monkeypatch):
+    monkeypatch.setattr(R, "may_load_outcomes", lambda c: c == "raleigh_x")  # pre-registered, not scored
+    case = {"id": "austin_home_2023", "place": {"geoid": "4805000"}, "outcome": {"years": [2024, 2025]}}
+    _, files, note = R._place_table(case, ("South", "so"), 2022, {"fetch": {"places": ["4805000"], "years": [2000, 2022]}})
+    assert [f["year"] for f in files if f["storage"].startswith("memory")] == [2021, 2022] and "D-102" in note
+    assert not any(u.endswith(("so2021a.txt", "so2022a.txt")) for u in world["disk"])
+    monkeypatch.setattr(O, "may_load_outcomes", lambda c: True)
+    world["disk"].clear()
+    assert O.place_units_2_4(case)["sealing_exception"].startswith("D-102") and world["disk"] == []
+
+
+def test_merged_montana_seals_stay_in_memory_until_both_cases_are_scored(world, tmp_path, monkeypatch):
+    monkeypatch.setattr(R, "may_load_outcomes", lambda c: True)  # every seal pre-registered
+    score = lambda c: ((tmp_path / "validation" / c).mkdir(parents=True, exist_ok=True), (tmp_path / "validation" / c / "score.json").write_text("{}"))
+    score("spokane_x")
+    score("montana_a")
+    read = lambda: R.region_place_rows("portland_rip_2020", ("West", "we"), [2024], cache_key="k", purpose="t")[1][0]
+    f = read()
+    assert f["storage"].startswith("memory") and f["sealed_rows_dropped"] == {"montana_a+montana_b": 1, "spokane_x": 1}
+    score("montana_b")
+    assert read()["storage"].startswith("cache")

@@ -106,11 +106,13 @@ def place_units_2_4(case: dict) -> dict:
     files), downloaded only now, after the gate."""
     _gate(case)
     from adapters.national import census_bps_place as bp
-    from pipeline.retrocast import _fetch, sealed_places
+    from pipeline.retrocast import _fetch, sealed_places, unscored_seals
     y0, y1 = case["outcome"]["years"]
     geoid = case["place"]["geoid"]
     region = bp._region(geoid[:2])
-    blocking = [s["case_id"] for s in sealed_places()  # region files hold every place
+    # D-102 cases: files holding any seal not yet scored are read in memory only; others refuse on unregistered seals.
+    seals = unscored_seals() if SEALING_EXCEPTIONS.get(case["id"]) == "D-102" else sealed_places()
+    blocking = [s["case_id"] for s in seals  # region files hold every place
                 if s["case_id"] != case["id"] and bp._region(s.get("state") or s["geoid"][:2]) == region and y1 >= s["first_sealed_year"]]
     if blocking and case["id"] not in SEALING_EXCEPTIONS:
         raise SystemExit(f"{case['id']}: {region[0]} region place files for {y0}–{y1} hold sealed outcome years of {', '.join(blocking)}")
@@ -132,7 +134,7 @@ def place_units_2_4(case: dict) -> dict:
             from pipeline.retrocast import log_sealed_read
             log_sealed_read(case["id"], SEALING_EXCEPTIONS[case["id"]], "score: the case place's own outcome rows", region[0], files)
         return {"value": sum(by_year.values()), "by_year": by_year, "files_sha256": files,
-                "sealing_exception": f"{SEALING_EXCEPTIONS[case['id']]}: region files held in memory only; rows of {', '.join(blocking)} and every other place discarded unread"}
+                "sealing_exception": f"{SEALING_EXCEPTIONS[case['id']]}: region files held in memory only; rows of {', '.join(sorted(set(blocking)))} and every other place discarded unread"}
     src = {"fetch": {"places": [geoid], "years": [y0, y1]}}
     raw, recs = _fetch(f"bps_place_{case['id']}_outcome", bp.files(src))
     df = bp.clean(raw, src).filter(pl.col("geoid") == geoid)
