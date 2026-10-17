@@ -41,6 +41,12 @@
  *         E-063 production range widths (validation/baseline_range_errors.json; the E-036 command, sealed rows dropped):
  *                            --origins 2014,2016,2018,2019 --out outputs/e063_backtest.json --write-range-errors validation/baseline_range_errors.json
  *         E-062 (re-centred median; REJECTED, production stays --centre mean): commands in validation/experiments/e062_result.json.
+ *         D-143 humming cells (`make humming` reads them): the benchmark-table command plus
+ *                            --humming-rows validation/baseline_humming_rows.json. Reporting only: the main output is unchanged.
+ *                            From the same draws: central ranges at 10–90% (quantiles (1 − L)/2 and (1 + L)/2, as p10/p90),
+ *                            a mid-rank PIT ((draws below + ½ draws equal) ÷ draws), widths, per cell (level county/state;
+ *                            five-year total or horizon year; all, county type, start year) with per-state counts for
+ *                            cluster bootstraps; plus the state-origin rows with every benchmark point.
  *         Changed in E-058: --independence defaults to range_independence in assumptions/baseline.yaml (was 0; it only
  *         matters with --calibrate-from), and --calibrate-from must be a file under validation/.
  */
@@ -55,7 +61,7 @@ import { parse as parseYaml } from "yaml";
 import { dropSealed, SEALED_FILE, sealedRules } from "./sealed.ts";
 import {
   alignCounties, centredSorted, clusterBootstrapCI, clusteredMean, countyTypeLookup, estimatePersistence, intervalScoreLog, logError,
-  naiveScale, param, pinballLog, range, runBaseline, sortedQuantile, verdict, type AssumptionFile, type PermitRecord,
+  naiveScale, param, pinballLog, quantile, range, runBaseline, sortedQuantile, verdict, type AssumptionFile, type PermitRecord,
 } from "../model/index.ts";
 
 const { values } = parseArgs({ options: {
@@ -99,6 +105,8 @@ const { values } = parseArgs({ options: {
   // bias by horizon year. Off by default (rows unchanged).
   "annual-rows": { type: "boolean", default: false },
   bootstrap: { type: "string", default: "2000" },
+  // D-143 (`make humming`): calibration cells from the same draws, written to this file (see the header). Reporting only.
+  "humming-rows": { type: "string" },
 } });
 const DRAWS = Number(values.draws);
 const ORIGINS = values.origins!.split(",").map(Number);
@@ -228,6 +236,33 @@ async function main(): Promise<void> {
 
   const rows: Row[] = [];
   const stateRows: { origin: number; state: string; actual: number; model: number; p10: number; p90: number; pt: Record<F, number> }[] = [];
+  // D-143 humming cells: coverage at central range levels 10–90%, mid-rank PIT and widths, accumulated per cell and per state.
+  const HUMMING = values["humming-rows"];
+  const LEVELS = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9];
+  type Cell = { n: number; hits: number[]; hist: number[]; w80: number[]; w50: number[]; r80: number[]; r50: number[]; folds: Set<string>; clusters: Map<string, number[]> };
+  const cells = new Map<string, Cell>();
+  const evalDraws = (a: number, draws: ArrayLike<number>) => {
+    const s = Float64Array.from(draws).sort();
+    let below = 0, equal = 0;
+    for (const x of s) { if (x < a) below++; else if (x === a) equal++; }
+    const q = (u: number) => quantile(s, u);
+    const p50 = Math.max(1, q(0.5));
+    return {
+      hits: LEVELS.map((L) => (a >= q((1 - L) / 2) && a <= q((1 + L) / 2) ? 1 : 0)),
+      pit: (below + 0.5 * equal) / s.length,
+      w80: q(0.9) - q(0.1), w50: q(0.75) - q(0.25), r80: (q(0.9) - q(0.1)) / p50, r50: (q(0.75) - q(0.25)) / p50,
+    };
+  };
+  const addCell = (key: string, state: string, origin: number, e: ReturnType<typeof evalDraws>) => {
+    const c = cells.get(key) ?? cells.set(key, { n: 0, hits: LEVELS.map(() => 0), hist: Array(10).fill(0), w80: [], w50: [], r80: [], r50: [], folds: new Set(), clusters: new Map() }).get(key)!;
+    const bin = Math.min(9, Math.floor(e.pit * 10));
+    const cl = c.clusters.get(state) ?? c.clusters.set(state, Array(1 + LEVELS.length + 10).fill(0)).get(state)!;
+    c.n++; cl[0]!++;
+    e.hits.forEach((h, k) => { c.hits[k]! += h; cl[1 + k]! += h; });
+    c.hist[bin]!++; cl[1 + LEVELS.length + bin]!++;
+    c.w80.push(e.w80); c.w50.push(e.w50); c.r80.push(e.r80); c.r50.push(e.r50);
+    c.folds.add(`${state}|${origin}`);
+  };
   const skippedStates: Record<number, string[]> = {};
   const statewidePartial: Record<number, string[]> = {};
   for (const origin of ORIGINS) {
@@ -249,7 +284,7 @@ async function main(): Promise<void> {
         shockCapLog: v("shock_cap_log"), shockScale: values["shock-scale"] ? Number(values["shock-scale"]) : 1, rangeErrors, rangeIndependence: independence,
         persistence: hw > 0 ? { value: rho, distribution: { type: "uniform", min: Math.max(0, rho - hw), max: Math.min(1, rho + hw) } } : { value: rho, distribution: { type: "fixed" } },
         draws: DRAWS, seed: v("seed"), centre: values.centre as "mean" | "median",
-      }, { keepCountyDraws: true });
+      }, { keepCountyDraws: true, keepCountyYearDraws: Boolean(HUMMING) });
       const scored: number[] = [];
       const ssum = Object.fromEntries(FORECASTERS.map((f) => [f, 0])) as Record<F, number>;
       let sa = 0;
@@ -276,6 +311,11 @@ async function main(): Promise<void> {
         }
         const act = fut.reduce((a, b) => a + b, 0);
         rows.push({ origin, geoid: c.geoid, state: st, type: t, actual: act, scale: naiveScale(win), pt, lo, hi, yearsActual: fut, yearsModel: c.byYear.map((y) => y.p50) });
+        if (HUMMING) {
+          const e = evalDraws(act, res.countyTotalDraws![i]!);
+          for (const k of ["county|total|all", `county|total|type=${t}`, `county|total|origin=${origin}`]) addCell(k, st, origin, e);
+          for (let h = 0; h < H; h++) addCell(`county|h${h + 1}|all`, st, origin, evalDraws(fut[h]!, res.countyYearDraws![i]![h]!));
+        }
         sa += act;
         scored.push(i);
         for (const f of FORECASTERS) if (f !== "model") ssum[f] += pt[f];
@@ -285,6 +325,20 @@ async function main(): Promise<void> {
       const sd = new Float64Array(DRAWS);
       for (const i of scored) { const td = res.countyTotalDraws![i]!; for (let k = 0; k < DRAWS; k++) sd[k]! += td[k]!; }
       const sr = range(sd);
+      if (HUMMING && scored.length) {
+        const e = evalDraws(sa, sd);
+        for (const k of ["state|total|all", `state|total|origin=${origin}`]) addCell(k, st, origin, e);
+        for (let h = 0; h < H; h++) {
+          const yd = new Float64Array(DRAWS);
+          let ya = 0;
+          for (const i of scored) {
+            const cy = res.countyYearDraws![i]![h]!;
+            for (let k = 0; k < DRAWS; k++) yd[k]! += cy[k]!;
+            ya += actual.get(`${res.counties[i]!.geoid}|${origin + 1 + h}`)!;
+          }
+          addCell(`state|h${h + 1}|all`, st, origin, evalDraws(ya, yd));
+        }
+      }
       if (scored.length < res.counties.length) (statewidePartial[origin] ??= []).push(`${st} (${scored.length}/${res.counties.length})`);
       ssum.model = sr.p50;
       if (scored.length) stateRows.push({ origin, state: st, actual: sa, model: sr.p50, p10: sr.p10, p90: sr.p90, pt: ssum });
@@ -381,6 +435,22 @@ async function main(): Promise<void> {
   // Rows one per line (the file stays small enough to commit as a calibration input).
   const head = JSON.stringify({ settings, ...out }, null, 1);
   writeFileSync(values.out!, (extra.rows ? `${head.slice(0, -2)},\n "rows": [\n${extra.rows.map((r) => JSON.stringify(r)).join(",\n")}\n ]\n}` : head) + "\n");
+  if (HUMMING) {
+    const r3h = (x: number) => Math.round(x * 1000) / 1000;
+    const medOf = (xs: number[]) => r3h(quantile(Float64Array.from(xs).sort(), 0.5));
+    const doc = {
+      description: "Baseline back-test calibration cells for the humming report (D-143), from the production draws of the benchmark-table run (leave-one-origin-out ranges, sealed county-years dropped). Coverage of central ranges at 10-90%, mid-rank PIT histogram (10 bins), median widths (absolute units; relative = width / max(1, p50)), observations, folds (distinct state x start-year) and per-state counts [n, hits at each level, PIT bins] for cluster bootstraps; and state-origin rows with the benchmark points.",
+      settings, main_output: values.out, main_output_sha256: sha256(values.out!), levels: LEVELS,
+      cells: Object.fromEntries([...cells].sort((a, b) => a[0].localeCompare(b[0])).map(([k, c]) => [k, {
+        n: c.n, folds: c.folds.size, coverage: c.hits.map((h) => r3h(h / c.n)), pit_hist: c.hist,
+        median_width_abs: { 50: medOf(c.w50), 80: medOf(c.w80) }, median_width_rel: { 50: medOf(c.r50), 80: medOf(c.r80) },
+        clusters: Object.fromEntries([...c.clusters].sort((a, b) => a[0].localeCompare(b[0]))),
+      }])),
+      state_columns: ["o", "s", "a", "p10", "p50", "p90", ...BENCHMARKS],
+      state_rows: stateRows.map((r) => [r.origin, r.state, r.actual, r3h(r.p10), r3h(r.model), r3h(r.p90), ...BENCHMARKS.map((b) => r3h(r.pt[b]))]),
+    };
+    writeFileSync(HUMMING, JSON.stringify(doc) + "\n");
+  }
   console.log(JSON.stringify({ all: out.all.forecasters, vs_model: out.all.vs_model }, null, 1));
 }
 

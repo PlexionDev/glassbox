@@ -1,0 +1,2640 @@
+{
+ "description": "Humming criteria report (docs/TUNING-PROGRAM.md; D-143): each criterion met, not met (with the number and gap) or not yet measurable (with the reason).",
+ "decision": "D-143",
+ "statuses": [
+  "met",
+  "not met",
+  "not yet measurable"
+ ],
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Calibration",
+   "target": "80% ranges cover 70-90% and 50% ranges cover 40-60% on held-out counties, held-out states and retrocasts",
+   "status": "not met",
+   "summary": "state all: 50 0.382 (gap -0.018); held-out state eligible lots, hide-one-state: 80 0.611 (gap -0.089); held-out state eligible lots, hide-one-state: 50 0.337 (gap -0.063); held-out state releases, owners 65-74 -> 75-84: 80 0.514 (gap -0.186); held-out state releases, owners 75-plus -> 85-plus: 80 0.996 (gap +0.096)",
+   "not_yet_measurable": [
+    "city 2-4 unit permits, hide-one-city (32 Midwest cities, production pooled ranges) 50%",
+    "held-out state releases, owners 65-74 -> 75-84 50%",
+    "held-out state releases, owners 75-plus -> 85-plus 50%",
+    "locked test set locked test set: not yet scored (D-057, D-082) 50%",
+    "locked test set locked test set: not yet scored (D-057, D-082) 80%",
+    "retrocast (fresh) Raleigh, Grand Rapids 50%",
+    "retrocast (fresh) Raleigh, Grand Rapids 80%"
+   ],
+   "definitions": {
+    "central_range": "L% range = draws' quantiles (1 - L)/2 and (1 + L)/2; 80% = p10-p90 as published, 50% = p25-p75 from the same draws",
+    "pit": "(draws below the actual + half the draws equal to it) / draws; retrocasts: the published interpolated PIT from p10/p50/p90",
+    "ci": "state-cluster bootstrap, 2000 replicates, seed 143, 2.5th-97.5th percentiles",
+    "independent_cases": "distinct states (back-test and lot checks; the bootstrap clusters), distinct cities (city back-test) or distinct cases (retrocasts); back-test rows also give the state x start-year folds, which are not independent (origins 2010-2014 have overlapping five-year windows)",
+    "width": "median of p90 - p10 (80%) and p75 - p25 (50%) in units; relative = width / max(1, p50)",
+    "gating": "rows marked gating set the status; the rest are breakdowns, each shown against the same bands",
+    "held_out_only": "back-test origins scored with ranges fitted only on origins whose outcome windows do not overlap; lot checks hold out the unit; releases are fresh states; the tuning retrocasts are in-sample (designers saw their outcomes), so they are shown separately and do not set the status; the fresh retrocasts set it once scored"
+   },
+   "rows": [
+    {
+     "level": "county",
+     "horizon": "five-year total",
+     "breakdown": "all",
+     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
+     "n_obs": 23732,
+     "n_independent_cases": 50,
+     "n_folds": 395,
+     "coverage_80": 0.721,
+     "ci95_80": [
+      0.69,
+      0.755
+     ],
+     "coverage_50": 0.405,
+     "ci95_50": [
+      0.374,
+      0.439
+     ],
+     "median_width_abs": {
+      "50": 134.581,
+      "80": 337.988
+     },
+     "median_width_rel": {
+      "50": 0.694,
+      "80": 1.787
+     },
+     "gating": true,
+     "note": null,
+     "status_80": "met",
+     "gap_80": 0.0,
+     "status_50": "met",
+     "gap_50": 0.0
+    },
+    {
+     "level": "county",
+     "horizon": "five-year total",
+     "breakdown": "origin: 2010",
+     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
+     "n_obs": 2966,
+     "n_independent_cases": 49,
+     "n_folds": 49,
+     "coverage_80": 0.752,
+     "ci95_80": [
+      0.72,
+      0.786
+     ],
+     "coverage_50": 0.443,
+     "ci95_50": [
+      0.412,
+      0.477
+     ],
+     "median_width_abs": {
+      "50": 140.976,
+      "80": 360.039
+     },
+     "median_width_rel": {
+      "50": 0.684,
+      "80": 1.775
+     },
+     "gating": false,
+     "note": null,
+     "status_80": "met",
+     "gap_80": 0.0,
+     "status_50": "met",
+     "gap_50": 0.0
+    },
+    {
+     "level": "county",
+     "horizon": "five-year total",
+     "breakdown": "origin: 2011",
+     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
+     "n_obs": 2966,
+     "n_independent_cases": 49,
+     "n_folds": 49,
+     "coverage_80": 0.707,
+     "ci95_80": [
+      0.673,
+      0.742
+     ],
+     "coverage_50": 0.395,
+     "ci95_50": [
+      0.362,
+      0.429
+     ],
+     "median_width_abs": {
+      "50": 117.622,
+      "80": 303.453
+     },
+     "median_width_rel": {
+      "50": 0.684,
+      "80": 1.772
+     },
+     "gating": false,
+     "note": null,
+     "status_80": "met",
+     "gap_80": 0.0,
+     "status_50": "not met",
+     "gap_50": -0.005
+    },
+    {
+     "level": "county",
+     "horizon": "five-year total",
+     "breakdown": "origin: 2012",
+     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
+     "n_obs": 2965,
+     "n_independent_cases": 49,
+     "n_folds": 49,
+     "coverage_80": 0.66,
+     "ci95_80": [
+      0.622,
+      0.697
+     ],
+     "coverage_50": 0.348,
+     "ci95_50": [
+      0.316,
+      0.38
+     ],
+     "median_width_abs": {
+      "50": 112.264,
+      "80": 284.203
+     },
+     "median_width_rel": {
+      "50": 0.673,
+      "80": 1.759
+     },
+     "gating": false,
+     "note": null,
+     "status_80": "not met",
+     "gap_80": -0.04,
+     "status_50": "not met",
+     "gap_50": -0.052
+    },
+    {
+     "level": "county",
+     "horizon": "five-year total",
+     "breakdown": "origin: 2013",
+     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
+     "n_obs": 2964,
+     "n_independent_cases": 49,
+     "n_folds": 49,
+     "coverage_80": 0.668,
+     "ci95_80": [
+      0.629,
+      0.706
+     ],
+     "coverage_50": 0.342,
+     "ci95_50": [
+      0.304,
+      0.379
+     ],
+     "median_width_abs": {
+      "50": 114.026,
+      "80": 288.778
+     },
+     "median_width_rel": {
+      "50": 0.673,
+      "80": 1.758
+     },
+     "gating": false,
+     "note": null,
+     "status_80": "not met",
+     "gap_80": -0.032,
+     "status_50": "not met",
+     "gap_50": -0.058
+    },
+    {
+     "level": "county",
+     "horizon": "five-year total",
+     "breakdown": "origin: 2014",
+     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
+     "n_obs": 2971,
+     "n_independent_cases": 50,
+     "n_folds": 50,
+     "coverage_80": 0.688,
+     "ci95_80": [
+      0.644,
+      0.732
+     ],
+     "coverage_50": 0.366,
+     "ci95_50": [
+      0.325,
+      0.409
+     ],
+     "median_width_abs": {
+      "50": 119.869,
+      "80": 301.829
+     },
+     "median_width_rel": {
+      "50": 0.672,
+      "80": 1.756
+     },
+     "gating": false,
+     "note": null,
+     "status_80": "not met",
+     "gap_80": -0.012,
+     "status_50": "not met",
+     "gap_50": -0.034
+    },
+    {
+     "level": "county",
+     "horizon": "five-year total",
+     "breakdown": "origin: 2016",
+     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
+     "n_obs": 2967,
+     "n_independent_cases": 50,
+     "n_folds": 50,
+     "coverage_80": 0.741,
+     "ci95_80": [
+      0.702,
+      0.781
+     ],
+     "coverage_50": 0.423,
+     "ci95_50": [
+      0.379,
+      0.467
+     ],
+     "median_width_abs": {
+      "50": 144.278,
+      "80": 364.667
+     },
+     "median_width_rel": {
+      "50": 0.721,
+      "80": 1.823
+     },
+     "gating": false,
+     "note": null,
+     "status_80": "met",
+     "gap_80": 0.0,
+     "status_50": "met",
+     "gap_50": 0.0
+    },
+    {
+     "level": "county",
+     "horizon": "five-year total",
+     "breakdown": "origin: 2018",
+     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
+     "n_obs": 2989,
+     "n_independent_cases": 50,
+     "n_folds": 50,
+     "coverage_80": 0.775,
+     "ci95_80": [
+      0.734,
+      0.818
+     ],
+     "coverage_50": 0.457,
+     "ci95_50": [
+      0.411,
+      0.507
+     ],
+     "median_width_abs": {
+      "50": 167.614,
+      "80": 404.98
+     },
+     "median_width_rel": {
+      "50": 0.767,
+      "80": 1.852
+     },
+     "gating": false,
+     "note": null,
+     "status_80": "met",
+     "gap_80": 0.0,
+     "status_50": "met",
+     "gap_50": 0.0
+    },
+    {
+     "level": "county",
+     "horizon": "five-year total",
+     "breakdown": "origin: 2019",
+     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
+     "n_obs": 2944,
+     "n_independent_cases": 49,
+     "n_folds": 49,
+     "coverage_80": 0.78,
+     "ci95_80": [
+      0.746,
+      0.815
+     ],
+     "coverage_50": 0.467,
+     "ci95_50": [
+      0.425,
+      0.511
+     ],
+     "median_width_abs": {
+      "50": 183.418,
+      "80": 445.909
+     },
+     "median_width_rel": {
+      "50": 0.768,
+      "80": 1.858
+     },
+     "gating": false,
+     "note": null,
+     "status_80": "met",
+     "gap_80": 0.0,
+     "status_50": "met",
+     "gap_50": 0.0
+    },
+    {
+     "level": "county",
+     "horizon": "five-year total",
+     "breakdown": "type: rural",
+     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
+     "n_obs": 18781,
+     "n_independent_cases": 47,
+     "n_folds": 371,
+     "coverage_80": 0.743,
+     "ci95_80": [
+      0.701,
+      0.789
+     ],
+     "coverage_50": 0.417,
+     "ci95_50": [
+      0.38,
+      0.46
+     ],
+     "median_width_abs": {
+      "50": 81.107,
+      "80": 206.456
+     },
+     "median_width_rel": {
+      "50": 0.712,
+      "80": 1.822
+     },
+     "gating": false,
+     "note": null,
+     "status_80": "met",
+     "gap_80": 0.0,
+     "status_50": "met",
+     "gap_50": 0.0
+    },
+    {
+     "level": "county",
+     "horizon": "five-year total",
+     "breakdown": "type: suburban",
+     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
+     "n_obs": 4321,
+     "n_independent_cases": 46,
+     "n_folds": 364,
+     "coverage_80": 0.646,
+     "ci95_80": [
+      0.59,
+      0.702
+     ],
+     "coverage_50": 0.367,
+     "ci95_50": [
+      0.317,
+      0.42
+     ],
+     "median_width_abs": {
+      "50": 1146.02,
+      "80": 2391.949
+     },
+     "median_width_rel": {
+      "50": 0.438,
+      "80": 0.926
+     },
+     "gating": false,
+     "note": null,
+     "status_80": "not met",
+     "gap_80": -0.054,
+     "status_50": "not met",
+     "gap_50": -0.033
+    },
+    {
+     "level": "county",
+     "horizon": "five-year total",
+     "breakdown": "type: urban",
+     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
+     "n_obs": 630,
+     "n_independent_cases": 25,
+     "n_folds": 196,
+     "coverage_80": 0.6,
+     "ci95_80": [
+      0.563,
+      0.637
+     ],
+     "coverage_50": 0.322,
+     "ci95_50": [
+      0.29,
+      0.377
+     ],
+     "median_width_abs": {
+      "50": 2886.601,
+      "80": 5979.409
+     },
+     "median_width_rel": {
+      "50": 0.585,
+      "80": 1.275
+     },
+     "gating": false,
+     "note": null,
+     "status_80": "not met",
+     "gap_80": -0.1,
+     "status_50": "not met",
+     "gap_50": -0.078
+    },
+    {
+     "level": "county",
+     "horizon": "year 1",
+     "breakdown": "all",
+     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
+     "n_obs": 23732,
+     "n_independent_cases": 50,
+     "n_folds": 395,
+     "coverage_80": 0.854,
+     "ci95_80": [
+      0.835,
+      0.875
+     ],
+     "coverage_50": 0.611,
+     "ci95_50": [
+      0.588,
+      0.637
+     ],
+     "median_width_abs": {
+      "50": 35.124,
+      "80": 80.607
+     },
+     "median_width_rel": {
+      "50": 0.908,
+      "80": 2.092
+     },
+     "gating": false,
+     "note": null,
+     "status_80": "met",
+     "gap_80": 0.0,
+     "status_50": "not met",
+     "gap_50": 0.011
+    },
+    {
+     "level": "county",
+     "horizon": "year 2",
+     "breakdown": "all",
+     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
+     "n_obs": 23732,
+     "n_independent_cases": 50,
+     "n_folds": 395,
+     "coverage_80": 0.791,
+     "ci95_80": [
+      0.77,
+      0.814
+     ],
+     "coverage_50": 0.503,
+     "ci95_50": [
+      0.479,
+      0.527
+     ],
+     "median_width_abs": {
+      "50": 32.272,
+      "80": 74.788
+     },
+     "median_width_rel": {
+      "50": 0.863,
+      "80": 2.012
+     },
+     "gating": false,
+     "note": null,
+     "status_80": "met",
+     "gap_80": 0.0,
+     "status_50": "met",
+     "gap_50": 0.0
+    },
+    {
+     "level": "county",
+     "horizon": "year 3",
+     "breakdown": "all",
+     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
+     "n_obs": 23732,
+     "n_independent_cases": 50,
+     "n_folds": 395,
+     "coverage_80": 0.741,
+     "ci95_80": [
+      0.717,
+      0.768
+     ],
+     "coverage_50": 0.453,
+     "ci95_50": [
+      0.424,
+      0.481
+     ],
+     "median_width_abs": {
+      "50": 31.29,
+      "80": 72.546
+     },
+     "median_width_rel": {
+      "50": 0.854,
+      "80": 1.995
+     },
+     "gating": false,
+     "note": null,
+     "status_80": "met",
+     "gap_80": 0.0,
+     "status_50": "met",
+     "gap_50": 0.0
+    },
+    {
+     "level": "county",
+     "horizon": "year 4",
+     "breakdown": "all",
+     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
+     "n_obs": 23732,
+     "n_independent_cases": 50,
+     "n_folds": 395,
+     "coverage_80": 0.715,
+     "ci95_80": [
+      0.688,
+      0.743
+     ],
+     "coverage_50": 0.423,
+     "ci95_50": [
+      0.397,
+      0.45
+     ],
+     "median_width_abs": {
+      "50": 31.437,
+      "80": 72.533
+     },
+     "median_width_rel": {
+      "50": 0.869,
+      "80": 2.016
+     },
+     "gating": false,
+     "note": null,
+     "status_80": "met",
+     "gap_80": 0.0,
+     "status_50": "met",
+     "gap_50": 0.0
+    },
+    {
+     "level": "county",
+     "horizon": "year 5",
+     "breakdown": "all",
+     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
+     "n_obs": 23732,
+     "n_independent_cases": 50,
+     "n_folds": 395,
+     "coverage_80": 0.699,
+     "ci95_80": [
+      0.67,
+      0.727
+     ],
+     "coverage_50": 0.414,
+     "ci95_50": [
+      0.388,
+      0.44
+     ],
+     "median_width_abs": {
+      "50": 33.403,
+      "80": 76.148
+     },
+     "median_width_rel": {
+      "50": 0.927,
+      "80": 2.114
+     },
+     "gating": false,
+     "note": null,
+     "status_80": "not met",
+     "gap_80": -0.001,
+     "status_50": "met",
+     "gap_50": 0.0
+    },
+    {
+     "level": "state",
+     "horizon": "five-year total",
+     "breakdown": "all",
+     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
+     "n_obs": 395,
+     "n_independent_cases": 50,
+     "n_folds": 395,
+     "coverage_80": 0.709,
+     "ci95_80": [
+      0.645,
+      0.774
+     ],
+     "coverage_50": 0.382,
+     "ci95_50": [
+      0.319,
+      0.452
+     ],
+     "median_width_abs": {
+      "50": 14193.674,
+      "80": 32184.739
+     },
+     "median_width_rel": {
+      "50": 0.234,
+      "80": 0.53
+     },
+     "gating": true,
+     "note": null,
+     "status_80": "met",
+     "gap_80": 0.0,
+     "status_50": "not met",
+     "gap_50": -0.018
+    },
+    {
+     "level": "state",
+     "horizon": "five-year total",
+     "breakdown": "origin: 2010",
+     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
+     "n_obs": 49,
+     "n_independent_cases": 49,
+     "n_folds": 49,
+     "coverage_80": 0.653,
+     "ci95_80": [
+      0.531,
+      0.776
+     ],
+     "coverage_50": 0.388,
+     "ci95_50": [
+      0.265,
+      0.531
+     ],
+     "median_width_abs": {
+      "50": 12215.242,
+      "80": 26250.046
+     },
+     "median_width_rel": {
+      "50": 0.213,
+      "80": 0.492
+     },
+     "gating": false,
+     "note": null,
+     "status_80": "not met",
+     "gap_80": -0.047,
+     "status_50": "not met",
+     "gap_50": -0.012
+    },
+    {
+     "level": "state",
+     "horizon": "five-year total",
+     "breakdown": "origin: 2011",
+     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
+     "n_obs": 49,
+     "n_independent_cases": 49,
+     "n_folds": 49,
+     "coverage_80": 0.449,
+     "ci95_80": [
+      0.306,
+      0.592
+     ],
+     "coverage_50": 0.184,
+     "ci95_50": [
+      0.082,
+      0.306
+     ],
+     "median_width_abs": {
+      "50": 11218.026,
+      "80": 24717.89
+     },
+     "median_width_rel": {
+      "50": 0.227,
+      "80": 0.495
+     },
+     "gating": false,
+     "note": null,
+     "status_80": "not met",
+     "gap_80": -0.251,
+     "status_50": "not met",
+     "gap_50": -0.216
+    },
+    {
+     "level": "state",
+     "horizon": "five-year total",
+     "breakdown": "origin: 2012",
+     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
+     "n_obs": 49,
+     "n_independent_cases": 49,
+     "n_folds": 49,
+     "coverage_80": 0.469,
+     "ci95_80": [
+      0.347,
+      0.612
+     ],
+     "coverage_50": 0.184,
+     "ci95_50": [
+      0.082,
+      0.306
+     ],
+     "median_width_abs": {
+      "50": 11858.702,
+      "80": 27341.694
+     },
+     "median_width_rel": {
+      "50": 0.221,
+      "80": 0.528
+     },
+     "gating": false,
+     "note": null,
+     "status_80": "not met",
+     "gap_80": -0.231,
+     "status_50": "not met",
+     "gap_50": -0.216
+    },
+    {
+     "level": "state",
+     "horizon": "five-year total",
+     "breakdown": "origin: 2013",
+     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
+     "n_obs": 49,
+     "n_independent_cases": 49,
+     "n_folds": 49,
+     "coverage_80": 0.51,
+     "ci95_80": [
+      0.367,
+      0.653
+     ],
+     "coverage_50": 0.224,
+     "ci95_50": [
+      0.102,
+      0.347
+     ],
+     "median_width_abs": {
+      "50": 14066.379,
+      "80": 31877.159
+     },
+     "median_width_rel": {
+      "50": 0.224,
+      "80": 0.535
+     },
+     "gating": false,
+     "note": null,
+     "status_80": "not met",
+     "gap_80": -0.19,
+     "status_50": "not met",
+     "gap_50": -0.176
+    },
+    {
+     "level": "state",
+     "horizon": "five-year total",
+     "breakdown": "origin: 2014",
+     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
+     "n_obs": 50,
+     "n_independent_cases": 50,
+     "n_folds": 50,
+     "coverage_80": 0.76,
+     "ci95_80": [
+      0.64,
+      0.88
+     ],
+     "coverage_50": 0.32,
+     "ci95_50": [
+      0.2,
+      0.46
+     ],
+     "median_width_abs": {
+      "50": 14502.357,
+      "80": 34615.707
+     },
+     "median_width_rel": {
+      "50": 0.217,
+      "80": 0.513
+     },
+     "gating": false,
+     "note": null,
+     "status_80": "met",
+     "gap_80": 0.0,
+     "status_50": "not met",
+     "gap_50": -0.08
+    },
+    {
+     "level": "state",
+     "horizon": "five-year total",
+     "breakdown": "origin: 2016",
+     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
+     "n_obs": 50,
+     "n_independent_cases": 50,
+     "n_folds": 50,
+     "coverage_80": 0.92,
+     "ci95_80": [
+      0.84,
+      0.98
+     ],
+     "coverage_50": 0.58,
+     "ci95_50": [
+      0.46,
+      0.72
+     ],
+     "median_width_abs": {
+      "50": 21046.093,
+      "80": 45537.97
+     },
+     "median_width_rel": {
+      "50": 0.284,
+      "80": 0.601
+     },
+     "gating": false,
+     "note": null,
+     "status_80": "not met",
+     "gap_80": 0.02,
+     "status_50": "met",
+     "gap_50": 0.0
+    },
+    {
+     "level": "state",
+     "horizon": "five-year total",
+     "breakdown": "origin: 2018",
+     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
+     "n_obs": 50,
+     "n_independent_cases": 50,
+     "n_folds": 50,
+     "coverage_80": 0.94,
+     "ci95_80": [
+      0.86,
+      1.0
+     ],
+     "coverage_50": 0.6,
+     "ci95_50": [
+      0.46,
+      0.74
+     ],
+     "median_width_abs": {
+      "50": 22008.283,
+      "80": 44332.76
+     },
+     "median_width_rel": {
+      "50": 0.272,
+      "80": 0.579
+     },
+     "gating": false,
+     "note": null,
+     "status_80": "not met",
+     "gap_80": 0.04,
+     "status_50": "met",
+     "gap_50": 0.0
+    },
+    {
+     "level": "state",
+     "horizon": "five-year total",
+     "breakdown": "origin: 2019",
+     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
+     "n_obs": 49,
+     "n_independent_cases": 49,
+     "n_folds": 49,
+     "coverage_80": 0.959,
+     "ci95_80": [
+      0.898,
+      1.0
+     ],
+     "coverage_50": 0.571,
+     "ci95_50": [
+      0.429,
+      0.714
+     ],
+     "median_width_abs": {
+      "50": 23249.499,
+      "80": 45577.463
+     },
+     "median_width_rel": {
+      "50": 0.268,
+      "80": 0.557
+     },
+     "gating": false,
+     "note": null,
+     "status_80": "not met",
+     "gap_80": 0.059,
+     "status_50": "met",
+     "gap_50": 0.0
+    },
+    {
+     "level": "state",
+     "horizon": "year 1",
+     "breakdown": "all",
+     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
+     "n_obs": 395,
+     "n_independent_cases": 50,
+     "n_folds": 395,
+     "coverage_80": 0.916,
+     "ci95_80": [
+      0.889,
+      0.942
+     ],
+     "coverage_50": 0.643,
+     "ci95_50": [
+      0.602,
+      0.684
+     ],
+     "median_width_abs": {
+      "50": 4656.95,
+      "80": 9557.445
+     },
+     "median_width_rel": {
+      "50": 0.37,
+      "80": 0.761
+     },
+     "gating": false,
+     "note": null,
+     "status_80": "not met",
+     "gap_80": 0.016,
+     "status_50": "not met",
+     "gap_50": 0.043
+    },
+    {
+     "level": "state",
+     "horizon": "year 2",
+     "breakdown": "all",
+     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
+     "n_obs": 395,
+     "n_independent_cases": 50,
+     "n_folds": 395,
+     "coverage_80": 0.846,
+     "ci95_80": [
+      0.795,
+      0.89
+     ],
+     "coverage_50": 0.514,
+     "ci95_50": [
+      0.447,
+      0.578
+     ],
+     "median_width_abs": {
+      "50": 4124.28,
+      "80": 8580.872
+     },
+     "median_width_rel": {
+      "50": 0.341,
+      "80": 0.703
+     },
+     "gating": false,
+     "note": null,
+     "status_80": "met",
+     "gap_80": 0.0,
+     "status_50": "met",
+     "gap_50": 0.0
+    },
+    {
+     "level": "state",
+     "horizon": "year 3",
+     "breakdown": "all",
+     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
+     "n_obs": 395,
+     "n_independent_cases": 50,
+     "n_folds": 395,
+     "coverage_80": 0.711,
+     "ci95_80": [
+      0.64,
+      0.781
+     ],
+     "coverage_50": 0.425,
+     "ci95_50": [
+      0.352,
+      0.497
+     ],
+     "median_width_abs": {
+      "50": 3899.061,
+      "80": 8296.925
+     },
+     "median_width_rel": {
+      "50": 0.326,
+      "80": 0.681
+     },
+     "gating": false,
+     "note": null,
+     "status_80": "met",
+     "gap_80": 0.0,
+     "status_50": "met",
+     "gap_50": 0.0
+    },
+    {
+     "level": "state",
+     "horizon": "year 4",
+     "breakdown": "all",
+     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
+     "n_obs": 395,
+     "n_independent_cases": 50,
+     "n_folds": 395,
+     "coverage_80": 0.676,
+     "ci95_80": [
+      0.602,
+      0.749
+     ],
+     "coverage_50": 0.387,
+     "ci95_50": [
+      0.323,
+      0.453
+     ],
+     "median_width_abs": {
+      "50": 4058.736,
+      "80": 8493.579
+     },
+     "median_width_rel": {
+      "50": 0.339,
+      "80": 0.7
+     },
+     "gating": false,
+     "note": null,
+     "status_80": "not met",
+     "gap_80": -0.024,
+     "status_50": "not met",
+     "gap_50": -0.013
+    },
+    {
+     "level": "state",
+     "horizon": "year 5",
+     "breakdown": "all",
+     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
+     "n_obs": 395,
+     "n_independent_cases": 50,
+     "n_folds": 395,
+     "coverage_80": 0.668,
+     "ci95_80": [
+      0.595,
+      0.739
+     ],
+     "coverage_50": 0.342,
+     "ci95_50": [
+      0.284,
+      0.402
+     ],
+     "median_width_abs": {
+      "50": 4610.347,
+      "80": 9389.163
+     },
+     "median_width_rel": {
+      "50": 0.373,
+      "80": 0.777
+     },
+     "gating": false,
+     "note": null,
+     "status_80": "not met",
+     "gap_80": -0.032,
+     "status_50": "not met",
+     "gap_50": -0.058
+    },
+    {
+     "level": "city",
+     "horizon": "five-year total",
+     "breakdown": "2-4 unit permits, hide-one-city (32 Midwest cities, production pooled ranges)",
+     "source": "validation/e056_city_range_bins.json",
+     "n_obs": 128,
+     "n_independent_cases": 32,
+     "n_folds": null,
+     "coverage_80": 0.789,
+     "ci95_80": null,
+     "coverage_50": null,
+     "ci95_50": null,
+     "median_width_abs": null,
+     "median_width_rel": {
+      "80 (log width)": 3.789
+     },
+     "gating": true,
+     "note": "cases = cities; shared origins 2008-2013 make the figure somewhat optimistic (E-056); no rows or draws saved, so no 50% coverage and no state-cluster interval: needs the city back-test re-run with draws saved",
+     "status_80": "met",
+     "gap_80": 0.0,
+     "status_50": "not yet measurable",
+     "gap_50": null
+    },
+    {
+     "level": "county",
+     "horizon": "current",
+     "breakdown": "eligible lots, hide-one-county",
+     "source": "validation/eligible_lots_validation.json (training counties; locked counties excluded)",
+     "n_obs": 193,
+     "n_independent_cases": 9,
+     "n_folds": null,
+     "coverage_80": 0.777,
+     "ci95_80": [
+      0.685,
+      0.87
+     ],
+     "coverage_50": 0.487,
+     "ci95_50": [
+      0.368,
+      0.63
+     ],
+     "median_width_abs": null,
+     "median_width_rel": {
+      "50": 0.122,
+      "80": 0.271
+     },
+     "gating": true,
+     "note": "range = 10th-90th (25th-75th) percentile of the other counties' errors in the same density class, the distribution the model draws from; independent cases = states; relative width = exp(hi) - exp(lo)",
+     "status_80": "met",
+     "gap_80": 0.0,
+     "status_50": "met",
+     "gap_50": 0.0
+    },
+    {
+     "level": "county",
+     "horizon": "current",
+     "breakdown": "lot room, hide-one-county (share points)",
+     "source": "validation/eligible_lots_validation.json (training counties; locked counties excluded)",
+     "n_obs": 199,
+     "n_independent_cases": 9,
+     "n_folds": null,
+     "coverage_80": 0.774,
+     "ci95_80": [
+      0.624,
+      0.871
+     ],
+     "coverage_50": 0.487,
+     "ci95_50": [
+      0.356,
+      0.58
+     ],
+     "median_width_abs": null,
+     "median_width_rel": {
+      "50": 0.041,
+      "80": 0.084
+     },
+     "gating": true,
+     "note": "range = 10th-90th (25th-75th) percentile of the other counties' errors in the same density class, the distribution the model draws from; independent cases = states; width in share points",
+     "status_80": "met",
+     "gap_80": 0.0,
+     "status_50": "met",
+     "gap_50": 0.0
+    },
+    {
+     "level": "held-out state",
+     "horizon": "current",
+     "breakdown": "eligible lots, hide-one-state",
+     "source": "validation/eligible_lots_validation.json (training counties; locked counties excluded)",
+     "n_obs": 193,
+     "n_independent_cases": 9,
+     "n_folds": null,
+     "coverage_80": 0.611,
+     "ci95_80": [
+      0.428,
+      0.876
+     ],
+     "coverage_50": 0.337,
+     "ci95_50": [
+      0.182,
+      0.578
+     ],
+     "median_width_abs": null,
+     "median_width_rel": {
+      "50": 0.138,
+      "80": 0.237
+     },
+     "gating": true,
+     "note": "range = 10th-90th (25th-75th) percentile of the other states' hide-one-state errors in the same density class, the distribution the model draws from; independent cases = states; relative width = exp(hi) - exp(lo)",
+     "status_80": "not met",
+     "gap_80": -0.089,
+     "status_50": "not met",
+     "gap_50": -0.063
+    },
+    {
+     "level": "held-out state",
+     "horizon": "2010 to 2020",
+     "breakdown": "releases, owners 65-74 -> 75-84",
+     "source": "validation/release_validation_states.json (FL, OH, MN, AZ: not used to set any rate)",
+     "n_obs": 257,
+     "n_independent_cases": 4,
+     "n_folds": null,
+     "coverage_80": 0.514,
+     "ci95_80": null,
+     "coverage_50": null,
+     "ci95_50": null,
+     "median_width_abs": null,
+     "median_width_rel": null,
+     "gating": true,
+     "note": "one published model range (its level is not stated as 80%; compared with the 80% band as the scorecard does); no 50% range and no draws saved, so 50% is not yet measurable; no per-county rows, so no cluster interval",
+     "status_80": "not met",
+     "gap_80": -0.186,
+     "status_50": "not yet measurable",
+     "gap_50": null
+    },
+    {
+     "level": "held-out state",
+     "horizon": "2010 to 2020",
+     "breakdown": "releases, owners 75-plus -> 85-plus",
+     "source": "validation/release_validation_states.json (FL, OH, MN, AZ: not used to set any rate)",
+     "n_obs": 257,
+     "n_independent_cases": 4,
+     "n_folds": null,
+     "coverage_80": 0.996,
+     "ci95_80": null,
+     "coverage_50": null,
+     "ci95_50": null,
+     "median_width_abs": null,
+     "median_width_rel": null,
+     "gating": true,
+     "note": "one published model range (its level is not stated as 80%; compared with the 80% band as the scorecard does); no 50% range and no draws saved, so 50% is not yet measurable; no per-county rows, so no cluster interval",
+     "status_80": "not met",
+     "gap_80": 0.096,
+     "status_50": "not yet measurable",
+     "gap_50": null
+    },
+    {
+     "level": "retrocast (tuning)",
+     "horizon": "case window",
+     "breakdown": "all",
+     "source": "validation/calibration_card.json",
+     "n_obs": 6,
+     "n_independent_cases": 6,
+     "n_folds": null,
+     "coverage_80": 0.833,
+     "ci95_80": [
+      0.4,
+      1.0
+     ],
+     "coverage_50": null,
+     "ci95_50": null,
+     "median_width_abs": {
+      "80": 8679.0
+     },
+     "median_width_rel": {
+      "80": 2.819
+     },
+     "gating": false,
+     "note": "tuning cases (in-sample: designers saw outcomes); only p10/p50/p90 saved, no draws, so 50% coverage is not yet measurable; indicative 50% from the interpolated PIT: 0.167; cluster interval by state over cases",
+     "status_80": "met",
+     "gap_80": 0.0,
+     "status_50": "not yet measurable",
+     "gap_50": null
+    },
+    {
+     "level": "retrocast (tuning)",
+     "horizon": "case window",
+     "breakdown": "scenario: ADU",
+     "source": "validation/calibration_card.json",
+     "n_obs": 2,
+     "n_independent_cases": 2,
+     "n_folds": null,
+     "coverage_80": 1.0,
+     "ci95_80": [
+      1.0,
+      1.0
+     ],
+     "coverage_50": null,
+     "ci95_50": null,
+     "median_width_abs": {
+      "80": 7814.5
+     },
+     "median_width_rel": {
+      "80": 1.868
+     },
+     "gating": false,
+     "note": "tuning cases (in-sample: designers saw outcomes); only p10/p50/p90 saved, no draws, so 50% coverage is not yet measurable; indicative 50% from the interpolated PIT: 0.0; cluster interval by state over cases",
+     "status_80": "not met",
+     "gap_80": 0.1,
+     "status_50": "not yet measurable",
+     "gap_50": null
+    },
+    {
+     "level": "retrocast (tuning)",
+     "horizon": "case window",
+     "breakdown": "scenario: minimum lot size",
+     "source": "validation/calibration_card.json",
+     "n_obs": 1,
+     "n_independent_cases": 1,
+     "n_folds": null,
+     "coverage_80": 1.0,
+     "ci95_80": [
+      null,
+      null
+     ],
+     "coverage_50": null,
+     "ci95_50": null,
+     "median_width_abs": {
+      "80": 26017
+     },
+     "median_width_rel": {
+      "80": 1.662
+     },
+     "gating": false,
+     "note": "tuning cases (in-sample: designers saw outcomes); only p10/p50/p90 saved, no draws, so 50% coverage is not yet measurable; indicative 50% from the interpolated PIT: 0.0; cluster interval by state over cases",
+     "status_80": "not met",
+     "gap_80": 0.1,
+     "status_50": "not yet measurable",
+     "gap_50": null
+    },
+    {
+     "level": "retrocast (tuning)",
+     "horizon": "case window",
+     "breakdown": "scenario: missing middle",
+     "source": "validation/calibration_card.json",
+     "n_obs": 3,
+     "n_independent_cases": 3,
+     "n_folds": null,
+     "coverage_80": 0.667,
+     "ci95_80": [
+      0.0,
+      1.0
+     ],
+     "coverage_50": null,
+     "ci95_50": null,
+     "median_width_abs": {
+      "80": 4817
+     },
+     "median_width_rel": {
+      "80": 4.103
+     },
+     "gating": false,
+     "note": "tuning cases (in-sample: designers saw outcomes); only p10/p50/p90 saved, no draws, so 50% coverage is not yet measurable; indicative 50% from the interpolated PIT: 0.333; cluster interval by state over cases",
+     "status_80": "not met",
+     "gap_80": -0.033,
+     "status_50": "not yet measurable",
+     "gap_50": null
+    },
+    {
+     "level": "retrocast (tuning)",
+     "horizon": "case window",
+     "breakdown": "level: city",
+     "source": "validation/calibration_card.json",
+     "n_obs": 4,
+     "n_independent_cases": 4,
+     "n_folds": null,
+     "coverage_80": 0.75,
+     "ci95_80": [
+      0.0,
+      1.0
+     ],
+     "coverage_50": null,
+     "ci95_50": null,
+     "median_width_abs": {
+      "80": 8679.0
+     },
+     "median_width_rel": {
+      "80": 3.62
+     },
+     "gating": false,
+     "note": "tuning cases (in-sample: designers saw outcomes); only p10/p50/p90 saved, no draws, so 50% coverage is not yet measurable; indicative 50% from the interpolated PIT: 0.25; cluster interval by state over cases",
+     "status_80": "met",
+     "gap_80": 0.0,
+     "status_50": "not yet measurable",
+     "gap_50": null
+    },
+    {
+     "level": "retrocast (tuning)",
+     "horizon": "case window",
+     "breakdown": "level: city (two towns)",
+     "source": "validation/calibration_card.json",
+     "n_obs": 1,
+     "n_independent_cases": 1,
+     "n_folds": null,
+     "coverage_80": 1.0,
+     "ci95_80": [
+      null,
+      null
+     ],
+     "coverage_50": null,
+     "ci95_50": null,
+     "median_width_abs": {
+      "80": 35
+     },
+     "median_width_rel": {
+      "80": 2.5
+     },
+     "gating": false,
+     "note": "tuning cases (in-sample: designers saw outcomes); only p10/p50/p90 saved, no draws, so 50% coverage is not yet measurable; indicative 50% from the interpolated PIT: 0.0; cluster interval by state over cases",
+     "status_80": "not met",
+     "gap_80": 0.1,
+     "status_50": "not yet measurable",
+     "gap_50": null
+    },
+    {
+     "level": "retrocast (tuning)",
+     "horizon": "case window",
+     "breakdown": "level: state",
+     "source": "validation/calibration_card.json",
+     "n_obs": 1,
+     "n_independent_cases": 1,
+     "n_folds": null,
+     "coverage_80": 1.0,
+     "ci95_80": [
+      null,
+      null
+     ],
+     "coverage_50": null,
+     "ci95_50": null,
+     "median_width_abs": {
+      "80": 15594
+     },
+     "median_width_rel": {
+      "80": 1.236
+     },
+     "gating": false,
+     "note": "tuning cases (in-sample: designers saw outcomes); only p10/p50/p90 saved, no draws, so 50% coverage is not yet measurable; indicative 50% from the interpolated PIT: 0.0; cluster interval by state over cases",
+     "status_80": "not met",
+     "gap_80": 0.1,
+     "status_50": "not yet measurable",
+     "gap_50": null
+    },
+    {
+     "level": "retrocast (fresh)",
+     "horizon": "case window",
+     "breakdown": "Raleigh, Grand Rapids",
+     "source": "validation/retrocasts/fresh_cases.json",
+     "n_obs": 0,
+     "n_independent_cases": 0,
+     "n_folds": null,
+     "coverage_80": null,
+     "ci95_80": null,
+     "coverage_50": null,
+     "ci95_50": null,
+     "median_width_abs": null,
+     "median_width_rel": null,
+     "gating": true,
+     "note": "not yet scored: pre-registered from the freeze candidate in Stage E (D-078); outcomes sealed",
+     "status_80": "not yet measurable",
+     "gap_80": null,
+     "status_50": "not yet measurable",
+     "gap_50": null
+    },
+    {
+     "level": "locked test set",
+     "horizon": "-",
+     "breakdown": "locked test set: not yet scored (D-057, D-082)",
+     "source": "validation/locked_test_set.json",
+     "n_obs": null,
+     "n_independent_cases": null,
+     "n_folds": null,
+     "coverage_80": null,
+     "ci95_80": null,
+     "coverage_50": null,
+     "ci95_50": null,
+     "median_width_abs": null,
+     "median_width_rel": null,
+     "gating": true,
+     "note": "619 locked units listed; outcomes never read; scored once by make final-accuracy",
+     "status_80": "not yet measurable",
+     "gap_80": null,
+     "status_50": "not yet measurable",
+     "gap_50": null
+    }
+   ],
+   "retrocast_cases": [
+    {
+     "case": "ca_adu_2017",
+     "state": "06",
+     "level": "state",
+     "scenario": "ADU",
+     "label": "design-informed retrocast (tuning, in-sample)",
+     "pit": 0.885,
+     "inside_80": true,
+     "inside_50_from_pit": false,
+     "width_abs_80": 15594,
+     "width_rel_80": 1.236
+    },
+    {
+     "case": "mpls_2040_2019",
+     "state": "27",
+     "level": "city",
+     "scenario": "missing middle",
+     "label": "design-informed retrocast (tuning, in-sample)",
+     "pit": 0.349,
+     "inside_80": true,
+     "inside_50_from_pit": true,
+     "width_abs_80": 1186,
+     "width_rel_80": 3.138
+    },
+    {
+     "case": "nh_adu_2017",
+     "state": "33",
+     "level": "city (two towns)",
+     "scenario": "ADU",
+     "label": "tuning (in-sample, directional only; high exposure)",
+     "pit": 0.839,
+     "inside_80": true,
+     "inside_50_from_pit": false,
+     "width_abs_80": 35,
+     "width_rel_80": 2.5
+    },
+    {
+     "case": "portland_rip_2020",
+     "state": "41",
+     "level": "city",
+     "scenario": "missing middle",
+     "label": "tuning",
+     "pit": 0.002,
+     "inside_80": false,
+     "inside_50_from_pit": false,
+     "width_abs_80": 12541,
+     "width_rel_80": 5.0
+    },
+    {
+     "case": "houston_lot_size_2013",
+     "state": "48",
+     "level": "city",
+     "scenario": "minimum lot size",
+     "label": "design-informed retrocast (tuning, in-sample)",
+     "pit": 0.789,
+     "inside_80": true,
+     "inside_50_from_pit": false,
+     "width_abs_80": 26017,
+     "width_rel_80": 1.662
+    },
+    {
+     "case": "austin_home_2023",
+     "state": "48",
+     "level": "city",
+     "scenario": "missing middle",
+     "label": "tuning (directional: 2 of 5 forecast years)",
+     "pit": 0.103,
+     "inside_80": true,
+     "inside_50_from_pit": false,
+     "width_abs_80": 4817,
+     "width_rel_80": 4.103
+    }
+   ],
+   "plot_files": [
+    "docs/humming/calibration.svg",
+    "docs/humming/pit.svg"
+   ],
+   "plot_data": {
+    "county": {
+     "n": 23732,
+     "folds": 395,
+     "states": 50,
+     "coverage": [
+      0.081,
+      0.16,
+      0.241,
+      0.327,
+      0.405,
+      0.501,
+      0.608,
+      0.721,
+      0.83
+     ],
+     "ci95": [
+      [
+       0.073,
+       0.089
+      ],
+      [
+       0.146,
+       0.176
+      ],
+      [
+       0.22,
+       0.264
+      ],
+      [
+       0.3,
+       0.356
+      ],
+      [
+       0.373,
+       0.438
+      ],
+      [
+       0.465,
+       0.537
+      ],
+      [
+       0.573,
+       0.644
+      ],
+      [
+       0.689,
+       0.755
+      ],
+      [
+       0.804,
+       0.856
+      ]
+     ],
+     "pit_hist": [
+      2040,
+      1382,
+      1079,
+      1407,
+      1625,
+      2182,
+      2552,
+      3042,
+      3856,
+      4567
+     ],
+     "pit_ci95": [
+      [
+       0.066,
+       0.106
+      ],
+      [
+       0.052,
+       0.065
+      ],
+      [
+       0.04,
+       0.051
+      ],
+      [
+       0.052,
+       0.067
+      ],
+      [
+       0.062,
+       0.076
+      ],
+      [
+       0.083,
+       0.101
+      ],
+      [
+       0.098,
+       0.118
+      ],
+      [
+       0.119,
+       0.138
+      ],
+      [
+       0.148,
+       0.177
+      ],
+      [
+       0.167,
+       0.217
+      ]
+     ]
+    },
+    "state": {
+     "n": 395,
+     "folds": 395,
+     "states": 50,
+     "coverage": [
+      0.071,
+      0.144,
+      0.215,
+      0.291,
+      0.382,
+      0.481,
+      0.577,
+      0.709,
+      0.871
+     ],
+     "ci95": [
+      [
+       0.046,
+       0.098
+      ],
+      [
+       0.104,
+       0.188
+      ],
+      [
+       0.165,
+       0.269
+      ],
+      [
+       0.228,
+       0.361
+      ],
+      [
+       0.317,
+       0.454
+      ],
+      [
+       0.41,
+       0.556
+      ],
+      [
+       0.503,
+       0.657
+      ],
+      [
+       0.645,
+       0.777
+      ],
+      [
+       0.813,
+       0.919
+      ]
+     ],
+     "pit_hist": [
+      14,
+      10,
+      16,
+      28,
+      23,
+      35,
+      30,
+      58,
+      80,
+      101
+     ],
+     "pit_ci95": [
+      [
+       0.015,
+       0.065
+      ],
+      [
+       0.01,
+       0.043
+      ],
+      [
+       0.022,
+       0.063
+      ],
+      [
+       0.043,
+       0.104
+      ],
+      [
+       0.038,
+       0.081
+      ],
+      [
+       0.059,
+       0.12
+      ],
+      [
+       0.051,
+       0.102
+      ],
+      [
+       0.106,
+       0.194
+      ],
+      [
+       0.159,
+       0.246
+      ],
+      [
+       0.19,
+       0.324
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": 2,
+   "name": "Sharpness",
+   "target": "proper interval scores beat the simple benchmarks; widths reported by level",
+   "status": "not met",
+   "parts": [
+    {
+     "part": "county interval score (80%, log units) vs avg5",
+     "status": "not met",
+     "model": 2.933,
+     "benchmark": 2.91,
+     "model_minus_benchmark": 0.0228,
+     "se_clustered_by_state": 0.0269,
+     "verdict_E058": "ties",
+     "gap": "needs a difference beyond 1.96 SE (0.0269) in the model's favour"
+    },
+    {
+     "part": "county interval score (80%, log units) vs last3",
+     "status": "not met",
+     "model": 2.933,
+     "benchmark": 2.974,
+     "model_minus_benchmark": -0.0416,
+     "se_clustered_by_state": 0.032,
+     "verdict_E058": "ties",
+     "gap": "needs a difference beyond 1.96 SE (0.032) in the model's favour"
+    },
+    {
+     "part": "county interval score (80%, log units) vs last1",
+     "status": "met",
+     "model": 2.933,
+     "benchmark": 3.615,
+     "model_minus_benchmark": -0.6829,
+     "se_clustered_by_state": 0.1083,
+     "verdict_E058": "beats",
+     "gap": null
+    },
+    {
+     "part": "county interval score (80%, log units) vs drift",
+     "status": "met",
+     "model": 2.933,
+     "benchmark": 5.877,
+     "model_minus_benchmark": -2.9443,
+     "se_clustered_by_state": 0.1947,
+     "verdict_E058": "beats",
+     "gap": null
+    },
+    {
+     "part": "county interval score (80%, log units) vs trend10",
+     "status": "met",
+     "model": 2.933,
+     "benchmark": 13.693,
+     "model_minus_benchmark": -10.76,
+     "se_clustered_by_state": 1.033,
+     "verdict_E058": "beats",
+     "gap": null
+    },
+    {
+     "part": "state interval score vs benchmarks",
+     "status": "not yet measurable",
+     "model": 1.069,
+     "reason": "the benchmarks have county ranges only; a state range for them needs a dependence assumption between counties that is not defined"
+    },
+    {
+     "part": "retrocast interval score vs the case's simple benchmark (tuning cases)",
+     "status": "not met",
+     "value": "3 of 6",
+     "cases": [
+      {
+       "case": "ca_adu_2017",
+       "model": 15594.0,
+       "simple_benchmark": 190180.0,
+       "model_better": true
+      },
+      {
+       "case": "mpls_2040_2019",
+       "model": 1186.0,
+       "simple_benchmark": 1530.0,
+       "model_better": true
+      },
+      {
+       "case": "nh_adu_2017",
+       "model": 35.0,
+       "simple_benchmark": 30.0,
+       "model_better": false
+      },
+      {
+       "case": "portland_rip_2020",
+       "model": 19311.0,
+       "simple_benchmark": 4350.0,
+       "model_better": false
+      },
+      {
+       "case": "houston_lot_size_2013",
+       "model": 26017.0,
+       "simple_benchmark": 80970.0,
+       "model_better": true
+      },
+      {
+       "case": "austin_home_2023",
+       "model": 4817.0,
+       "simple_benchmark": 626.0,
+       "model_better": false
+      }
+     ],
+     "gap": "3 cases lose"
+    },
+    {
+     "part": "range widths by level",
+     "status": "reported",
+     "widths": {
+      "county|h1|all": {
+       "median_width_abs": {
+        "50": 35.124,
+        "80": 80.607
+       },
+       "median_width_rel": {
+        "50": 0.908,
+        "80": 2.092
+       },
+       "n": 23732
+      },
+      "county|h2|all": {
+       "median_width_abs": {
+        "50": 32.272,
+        "80": 74.788
+       },
+       "median_width_rel": {
+        "50": 0.863,
+        "80": 2.012
+       },
+       "n": 23732
+      },
+      "county|h3|all": {
+       "median_width_abs": {
+        "50": 31.29,
+        "80": 72.546
+       },
+       "median_width_rel": {
+        "50": 0.854,
+        "80": 1.995
+       },
+       "n": 23732
+      },
+      "county|h4|all": {
+       "median_width_abs": {
+        "50": 31.437,
+        "80": 72.533
+       },
+       "median_width_rel": {
+        "50": 0.869,
+        "80": 2.016
+       },
+       "n": 23732
+      },
+      "county|h5|all": {
+       "median_width_abs": {
+        "50": 33.403,
+        "80": 76.148
+       },
+       "median_width_rel": {
+        "50": 0.927,
+        "80": 2.114
+       },
+       "n": 23732
+      },
+      "county|total|all": {
+       "median_width_abs": {
+        "50": 134.581,
+        "80": 337.988
+       },
+       "median_width_rel": {
+        "50": 0.694,
+        "80": 1.787
+       },
+       "n": 23732
+      },
+      "county|total|type=rural": {
+       "median_width_abs": {
+        "50": 81.107,
+        "80": 206.456
+       },
+       "median_width_rel": {
+        "50": 0.712,
+        "80": 1.822
+       },
+       "n": 18781
+      },
+      "county|total|type=suburban": {
+       "median_width_abs": {
+        "50": 1146.02,
+        "80": 2391.949
+       },
+       "median_width_rel": {
+        "50": 0.438,
+        "80": 0.926
+       },
+       "n": 4321
+      },
+      "county|total|type=urban": {
+       "median_width_abs": {
+        "50": 2886.601,
+        "80": 5979.409
+       },
+       "median_width_rel": {
+        "50": 0.585,
+        "80": 1.275
+       },
+       "n": 630
+      },
+      "state|h1|all": {
+       "median_width_abs": {
+        "50": 4656.95,
+        "80": 9557.445
+       },
+       "median_width_rel": {
+        "50": 0.37,
+        "80": 0.761
+       },
+       "n": 395
+      },
+      "state|h2|all": {
+       "median_width_abs": {
+        "50": 4124.28,
+        "80": 8580.872
+       },
+       "median_width_rel": {
+        "50": 0.341,
+        "80": 0.703
+       },
+       "n": 395
+      },
+      "state|h3|all": {
+       "median_width_abs": {
+        "50": 3899.061,
+        "80": 8296.925
+       },
+       "median_width_rel": {
+        "50": 0.326,
+        "80": 0.681
+       },
+       "n": 395
+      },
+      "state|h4|all": {
+       "median_width_abs": {
+        "50": 4058.736,
+        "80": 8493.579
+       },
+       "median_width_rel": {
+        "50": 0.339,
+        "80": 0.7
+       },
+       "n": 395
+      },
+      "state|h5|all": {
+       "median_width_abs": {
+        "50": 4610.347,
+        "80": 9389.163
+       },
+       "median_width_rel": {
+        "50": 0.373,
+        "80": 0.777
+       },
+       "n": 395
+      },
+      "state|total|all": {
+       "median_width_abs": {
+        "50": 14193.674,
+        "80": 32184.739
+       },
+       "median_width_rel": {
+        "50": 0.234,
+        "80": 0.53
+       },
+       "n": 395
+      }
+     },
+     "retrocast_width_ratio_p90_p10": {
+      "ca_adu_2017": 3.277,
+      "mpls_2040_2019": 11.051,
+      "nh_adu_2017": 9.75,
+      "portland_rip_2020": 13.642,
+      "houston_lot_size_2013": 4.297,
+      "austin_home_2023": 10.596
+     }
+    }
+   ],
+   "summary": "county 80% interval score ties avg5, ties last3, beats last1, beats drift, beats trend10; retrocasts beat their simple benchmark in 3 of 6"
+  },
+  {
+   "id": 3,
+   "name": "Skill",
+   "target": "beat the best simple benchmark (the 3-year average) by more than one SE at state level; at least tie it at county level",
+   "status": "not met",
+   "best_benchmark": "last3",
+   "parts": [
+    {
+     "part": "state level, model minus last3 (mean absolute log error, state five-year totals)",
+     "status": "met",
+     "model": 0.2312,
+     "benchmark": 0.2914,
+     "model_minus_benchmark": -0.0602,
+     "se_state_bootstrap": 0.0058,
+     "ci95": [
+      -0.0715,
+      -0.0483
+     ],
+     "n_state_origins": 395,
+     "states": 50,
+     "best_benchmark_by_data": "last1",
+     "vs_best_by_data": {
+      "benchmark": "last1",
+      "model_minus_benchmark": -0.0159,
+      "se": 0.0072
+     },
+     "gap": null
+    },
+    {
+     "part": "county level, model minus last3 (mean absolute log error)",
+     "status": "not met",
+     "model": 0.551,
+     "benchmark": 0.534,
+     "model_minus_benchmark": 0.0169,
+     "se_clustered_by_state": 0.0039,
+     "bootstrap_ci95_benchmark_minus_model": [
+      -0.0254,
+      -0.0097
+     ],
+     "verdict_E058": "loses",
+     "best_benchmark_by_data": "last3",
+     "gap": "model worse by 4.3 SE; needs at most a tie (|difference| within 1.96 SE)"
+    }
+   ],
+   "summary": "state: model - last3 = -0.0602 (SE 0.0058); county: +0.0169 (SE 0.0039, loses)"
+  },
+  {
+   "id": 4,
+   "name": "Bias",
+   "target": "median signed error within ±10% (log error from ln 0.9 = -0.105 to ln 1.1 = +0.095; + = model too low) overall and for every county type (rural / suburban / urban density classes)",
+   "status": "not met",
+   "parts": [
+    {
+     "part": "baseline five-year county totals, overall",
+     "status": "not met",
+     "median_signed_log_error": 0.231,
+     "actual_above_model_pct": 26.0,
+     "model_below_actual_pct": 20.6,
+     "gap": 0.136
+    },
+    {
+     "part": "baseline five-year county totals, rural",
+     "status": "not met",
+     "median_signed_log_error": 0.207,
+     "actual_above_model_pct": 23.0,
+     "model_below_actual_pct": 18.7,
+     "gap": 0.112
+    },
+    {
+     "part": "baseline five-year county totals, suburban",
+     "status": "not met",
+     "median_signed_log_error": 0.299,
+     "actual_above_model_pct": 34.9,
+     "model_below_actual_pct": 25.8,
+     "gap": 0.204
+    },
+    {
+     "part": "baseline five-year county totals, urban",
+     "status": "not met",
+     "median_signed_log_error": 0.384,
+     "actual_above_model_pct": 46.8,
+     "model_below_actual_pct": 31.9,
+     "gap": 0.289
+    },
+    {
+     "part": "baseline state five-year totals (reported)",
+     "status": "reported",
+     "median_signed_log_error": 0.152
+    },
+    {
+     "part": "eligible lots (hide-one-county), rural",
+     "status": "met",
+     "median_signed_log_error": 0.005,
+     "gap": null
+    },
+    {
+     "part": "eligible lots (hide-one-county), suburban",
+     "status": "met",
+     "median_signed_log_error": -0.003,
+     "gap": null
+    },
+    {
+     "part": "eligible lots (hide-one-county), urban",
+     "status": "met",
+     "median_signed_log_error": 0.057,
+     "gap": null
+    },
+    {
+     "part": "ADU uptake (California, hide-one-county), urban",
+     "status": "not met",
+     "median_signed_log_error": -0.268,
+     "gap": -0.163
+    },
+    {
+     "part": "ADU uptake (California, hide-one-county), not urban",
+     "status": "not met",
+     "median_signed_log_error": -0.192,
+     "gap": -0.087
+    }
+   ],
+   "summary": "baseline overall +0.231, rural +0.207, suburban +0.299, urban +0.384 (+ = model too low)"
+  },
+  {
+   "id": 5,
+   "name": "Reform effects",
+   "target": "correct direction in every scored case, and inside the interval of every conclusive causal estimate",
+   "status": "not yet measurable",
+   "parts": [
+    {
+     "part": "direction in every scored retrocast",
+     "status": "not yet measurable",
+     "reason": "no retrocast effect estimate passes the D-084 gate (all inconclusive; New Hampshire not run), so the true direction cannot be attributed",
+     "descriptive": "actual vs the no-reform reference agrees with the model's direction in 5 of 6 (unattributed); against: portland_rip_2020"
+    },
+    {
+     "part": "inside every conclusive causal estimate",
+     "status": "not yet measurable",
+     "value": "0 of 0 conclusive estimates (retrocasts: 0 pass the D-084 gate; literature intervals that contain zero are not conclusive: t2_freemark_chicago_tod)",
+     "reason": "no conclusive causal estimate exists yet",
+     "note": "T2 (Chicago TOD): the model's median lies inside the paper's null interval, which is about 130 times the median: consistent, but not a conclusive estimate"
+    }
+   ],
+   "retrocasts": [
+    {
+     "case": "ca_adu_2017",
+     "model_direction": "up (reform adds homes)",
+     "descriptive_direction": "up",
+     "actual": 21618,
+     "no_reform_reference": 2600,
+     "reference": "pre-2017 statewide ADU flow x 2 years (pre-registered comparator)",
+     "effect_gate_D084": "Inconclusive",
+     "conclusive": false,
+     "agrees_descriptively": true
+    },
+    {
+     "case": "mpls_2040_2019",
+     "model_direction": "up (reform adds homes)",
+     "descriptive_direction": "up",
+     "actual": 266,
+     "no_reform_reference": 111,
+     "reference": "model's no-reform city 2-4 unit baseline median",
+     "effect_gate_D084": "Inconclusive",
+     "conclusive": false,
+     "agrees_descriptively": true
+    },
+    {
+     "case": "nh_adu_2017",
+     "model_direction": "up (reform adds homes)",
+     "descriptive_direction": "up",
+     "actual": 31,
+     "no_reform_reference": 28,
+     "reference": "the towns' 2016 permits x 2 years (pre-registered comparator)",
+     "effect_gate_D084": "Not run",
+     "conclusive": false,
+     "agrees_descriptively": true
+    },
+    {
+     "case": "portland_rip_2020",
+     "model_direction": "up (reform adds homes)",
+     "descriptive_direction": "down",
+     "actual": 315,
+     "no_reform_reference": 707,
+     "reference": "model's no-reform city 2-4 unit baseline median",
+     "effect_gate_D084": "Inconclusive",
+     "conclusive": false,
+     "agrees_descriptively": false
+    },
+    {
+     "case": "houston_lot_size_2013",
+     "model_direction": "up (reform adds homes)",
+     "descriptive_direction": "up",
+     "actual": 25422,
+     "no_reform_reference": 14111,
+     "reference": "model's no-reform city 1-unit baseline median",
+     "effect_gate_D084": "Inconclusive",
+     "conclusive": false,
+     "agrees_descriptively": true
+    },
+    {
+     "case": "austin_home_2023",
+     "model_direction": "up (reform adds homes)",
+     "descriptive_direction": "up",
+     "actual": 507,
+     "no_reform_reference": 402,
+     "reference": "model's no-reform city 2-4 unit baseline median",
+     "effect_gate_D084": "inconclusive — no attribution",
+     "conclusive": false,
+     "agrees_descriptively": true
+    }
+   ],
+   "literature": [
+    {
+     "test": "t2_freemark_chicago_tod",
+     "direction": "matches 'no detectable effect' (median inside the paper's interval)",
+     "published_interval": [
+      -13.005,
+      13.663
+     ],
+     "inside": true,
+     "note": "Consistent with the paper's null, but a weak test: the paper's interval is about 130 times Glassbox's median."
+    },
+    {
+     "test": "t5_houston_lot_size",
+     "direction": "not applicable",
+     "published_interval": null,
+     "inside": null,
+     "note": "Miss: Glassbox is about 16 times the paper's count (7.7 times on its lowest, net variant)."
+    },
+    {
+     "test": "t9_saiz_elasticities",
+     "direction": null,
+     "published_interval": null,
+     "inside": null,
+     "note": "Uninformative by construction: Glassbox's metro responses are nearly uniform (0.046-0.055), so the rank test cannot test structure."
+    },
+    {
+     "test": "t3_pew_austin",
+     "direction": "rate ratio above 1 on both sides",
+     "published_interval": null,
+     "inside": null,
+     "note": "Consistent: Glassbox's median is 1.2 times Pew's count and its rate ratio 5.6 against about 4; a tuning case with a wide range."
+    }
+   ],
+   "summary": "actual vs the no-reform reference agrees with the model's direction in 5 of 6 (unattributed); against: portland_rip_2020; 0 of 0 conclusive estimates (retrocasts: 0 pass the D-084 gate; literature intervals that contain zero are not conclusive: t2_freemark_chicago_tod)"
+  },
+  {
+   "id": 6,
+   "name": "Blind tests",
+   "target": "Raleigh and Grand Rapids pass their pre-registered rules (D-083)",
+   "status": "not yet measurable",
+   "cases": [
+    {
+     "case": "raleigh_missing_middle_2021",
+     "status_text": "scored fresh case; not pre-registered; outcomes unopened",
+     "prereg_exists": false,
+     "score_exists": false
+    },
+    {
+     "case": "grand_rapids_housing_now_2018",
+     "status_text": "scored fresh case; not pre-registered; outcomes sealed",
+     "prereg_exists": false,
+     "score_exists": false
+    }
+   ],
+   "reason": "not yet scored: pre-registration from the freeze candidate pending (Stage E, D-078); outcomes sealed",
+   "summary": "Raleigh and Grand Rapids not pre-registered or scored"
+  },
+  {
+   "id": 7,
+   "name": "Robustness",
+   "target": "placebos near zero, and the top drivers stable across seeds",
+   "status": "not met",
+   "parts": [
+    {
+     "part": "placebos (fake dates, untreated places)",
+     "status": "not met",
+     "value": "placebo effects as large as the real one in 5 of 5 cases (D-084 (c) needs rank p <= 0.10); fake-date placebo exceeds the treated in 2",
+     "cases": [
+      {
+       "case": "ca_adu_2017",
+       "placebo_rank_p": {
+        "main_base_2014_2016": {
+         "synthetic_p": 0.844,
+         "did_p": 0.522
+        },
+        "anticipation_free_base_2013_2015": {
+         "synthetic_p": 0.833,
+         "did_p": 0.457
+        }
+       },
+       "passes_D084_c": false,
+       "fake_date": {
+        "year": 2013,
+        "exceeds_treated": true
+       }
+      },
+      {
+       "case": "mpls_2040_2019",
+       "placebo_rank_p": {
+        "main_base_2016_2018": {
+         "synthetic_p": 0.507,
+         "did_p": 0.319
+        },
+        "anticipation_free_base_2015_2017": {
+         "synthetic_p": 0.463,
+         "did_p": 0.202
+        }
+       },
+       "passes_D084_c": false,
+       "fake_date": {
+        "year": 2014,
+        "exceeds_treated": false
+       }
+      },
+      {
+       "case": "nh_adu_2017",
+       "status": "not run",
+       "reason": "no untreated comparison exists (statewide law)"
+      },
+      {
+       "case": "portland_rip_2020",
+       "placebo_rank_p": {
+        "main_base_2017_2019": {
+         "synthetic_p": 0.8,
+         "did_p": 0.455
+        },
+        "anticipation_free_base_2015_2017": {
+         "synthetic_p": 0.6,
+         "did_p": 0.75
+        }
+       },
+       "passes_D084_c": false,
+       "fake_date": {
+        "year": 2015,
+        "exceeds_treated": false
+       }
+      },
+      {
+       "case": "houston_lot_size_2013",
+       "placebo_rank_p": {
+        "main_base_2009_2011": {
+         "synthetic_p": 0.351,
+         "did_p": 0.777
+        },
+        "anticipation_free_base_2006_2008": {
+         "synthetic_p": 0.556,
+         "did_p": 0.684
+        }
+       },
+       "passes_D084_c": false,
+       "fake_date": {
+        "year": 2006,
+        "exceeds_treated": true
+       }
+      },
+      {
+       "case": "austin_home_2023",
+       "placebo_rank_p": {
+        "main_base_2021_2023": {
+         "synthetic_p": 0.967,
+         "did_p": 0.977
+        },
+        "anticipation_free_base_2020_2022": {
+         "synthetic_p": 0.364,
+         "did_p": 0.858
+        }
+       },
+       "passes_D084_c": false,
+       "fake_date": null
+      }
+     ],
+     "gap": "5 cases fail the placebo rank"
+    },
+    {
+     "part": "top-3 drivers stable across two seeds (Sobol, parking and fees, PA and NH)",
+     "status": "met",
+     "value": "12 of 12 state x scenario x configuration panels",
+     "panels": [
+      {
+       "state": "33",
+       "scenario": "parking",
+       "configuration": "A",
+       "top3_stable": true,
+       "same_order": true
+      },
+      {
+       "state": "33",
+       "scenario": "parking",
+       "configuration": "B",
+       "top3_stable": true,
+       "same_order": true
+      },
+      {
+       "state": "33",
+       "scenario": "parking",
+       "configuration": "C",
+       "top3_stable": true,
+       "same_order": false
+      },
+      {
+       "state": "33",
+       "scenario": "fees",
+       "configuration": "A",
+       "top3_stable": true,
+       "same_order": true
+      },
+      {
+       "state": "33",
+       "scenario": "fees",
+       "configuration": "B",
+       "top3_stable": true,
+       "same_order": true
+      },
+      {
+       "state": "33",
+       "scenario": "fees",
+       "configuration": "C",
+       "top3_stable": true,
+       "same_order": true
+      },
+      {
+       "state": "42",
+       "scenario": "parking",
+       "configuration": "A",
+       "top3_stable": true,
+       "same_order": true
+      },
+      {
+       "state": "42",
+       "scenario": "parking",
+       "configuration": "B",
+       "top3_stable": true,
+       "same_order": true
+      },
+      {
+       "state": "42",
+       "scenario": "parking",
+       "configuration": "C",
+       "top3_stable": true,
+       "same_order": false
+      },
+      {
+       "state": "42",
+       "scenario": "fees",
+       "configuration": "A",
+       "top3_stable": true,
+       "same_order": true
+      },
+      {
+       "state": "42",
+       "scenario": "fees",
+       "configuration": "B",
+       "top3_stable": true,
+       "same_order": true
+      },
+      {
+       "state": "42",
+       "scenario": "fees",
+       "configuration": "C",
+       "top3_stable": true,
+       "same_order": true
+      }
+     ]
+    },
+    {
+     "part": "driver stability for the baseline, ADU, missing middle, TOD and the levers",
+     "status": "not yet measurable",
+     "reason": "only parking and fees have a two-seed Sobol panel; the tornado panel for the other scenarios is run at one seed. Needs the tornado (or Sobol) panel at a second seed for each scenario"
+    },
+    {
+     "part": "stress tests (reported)",
+     "status": "reported",
+     "value": "14 of 14"
+    }
+   ],
+   "summary": "placebo effects as large as the real one in 5 of 5 cases (D-084 (c) needs rank p <= 0.10); fake-date placebo exceeds the treated in 2; seeds 12 of 12 state x scenario x configuration panels"
+  },
+  {
+   "id": 8,
+   "name": "Levers",
+   "target": "every P1 lever passes an out-of-sample check, or is graded limited with its bias direction stated (over or under; 'unknown' is not a direction). Levers: Paul's six (freeze criterion 6 levers 1-5 plus office conversion)",
+   "other_p1_files_not_scored_here": [
+    "construction_labor",
+    "infrastructure_funds",
+    "lihtc_expansion",
+    "occupancy_coliving",
+    "tariffs_materials"
+   ],
+   "status": "not met",
+   "levers": [
+    {
+     "lever": "commercial land by right",
+     "file": "levers/commercial_land_by_right.yaml",
+     "priority": "P1",
+     "evidence_grade": "limited",
+     "bias_direction": "over",
+     "out_of_sample": "none",
+     "out_of_sample_source": "in-sample Florida check only (82% of the count the rate is calibrated on); no Texas SB 840 counts yet",
+     "retrocast_field": null,
+     "status": "met",
+     "gap": null
+    },
+    {
+     "lever": "lot-size caps",
+     "file": "levers/min_lot_size_caps.yaml",
+     "priority": "P1",
+     "evidence_grade": "limited",
+     "bias_direction": "unknown",
+     "out_of_sample": "review needed",
+     "out_of_sample_source": "cross_check.retrocast is now set; update OUT_OF_SAMPLE in pipeline/humming.py",
+     "retrocast_field": "houston_lot_size_2013",
+     "status": "not met",
+     "gap": "no passed out-of-sample check and the bias direction is stated as unknown"
+    },
+    {
+     "lever": "shot clocks with third-party review",
+     "file": "levers/permit_shot_clocks.yaml",
+     "priority": "P1",
+     "evidence_grade": "limited",
+     "bias_direction": "under",
+     "out_of_sample": "none",
+     "out_of_sample_source": "consistency check against a cross-city slope only (inside its 0.25x-4x band); no before/after data for any encoded clock",
+     "retrocast_field": null,
+     "status": "met",
+     "gap": null
+    },
+    {
+     "lever": "shot clocks with third-party review",
+     "file": "levers/third_party_review.yaml",
+     "priority": "P1",
+     "evidence_grade": "limited",
+     "bias_direction": "unknown",
+     "out_of_sample": "none",
+     "out_of_sample_source": "no after-period data for Arizona or Kansas; pre-law comparison only",
+     "retrocast_field": null,
+     "status": "not met",
+     "gap": "no passed out-of-sample check and the bias direction is stated as unknown"
+    },
+    {
+     "lever": "single-stair",
+     "file": "levers/single_stair.yaml",
+     "priority": "P1",
+     "evidence_grade": "limited",
+     "bias_direction": "unknown",
+     "out_of_sample": "not confirmed",
+     "out_of_sample_source": "pre-registered crude sign check not confirmed (1 of 3 single-stair places below the peer median; expected 2 of 3)",
+     "retrocast_field": null,
+     "status": "not met",
+     "gap": "no passed out-of-sample check and the bias direction is stated as unknown"
+    },
+    {
+     "lever": "manufactured / modular",
+     "file": "levers/manufactured_housing.yaml",
+     "priority": "P1",
+     "evidence_grade": "limited",
+     "bias_direction": "under",
+     "out_of_sample": "none",
+     "out_of_sample_source": "no post-reform data (laws in force 2026-07-01); placement logic check (E-088) is not an outcome check",
+     "retrocast_field": null,
+     "status": "met",
+     "gap": null
+    },
+    {
+     "lever": "office conversion (adaptive reuse)",
+     "file": "levers/adaptive_reuse.yaml",
+     "priority": "P1",
+     "evidence_grade": "limited",
+     "bias_direction": "unknown",
+     "out_of_sample": "none",
+     "out_of_sample_source": "Pittsburgh PDCP is information only (not tuned, not an outcome check)",
+     "retrocast_field": null,
+     "status": "not met",
+     "gap": "no passed out-of-sample check and the bias direction is stated as unknown"
+    }
+   ],
+   "summary": "3 of 7 pass; bias direction unknown and no passed check: min_lot_size_caps, third_party_review, single_stair, adaptive_reuse"
+  }
+ ],
+ "summary": {
+  "met": 0,
+  "not met": 6,
+  "not yet measurable": 2
+ },
+ "inputs": {
+  "validation/baseline_humming_rows.json": "c68aa37efcfad42dd003d02e35e3634ddaf262c25f700eb82fb77386807384d0",
+  "validation/baseline_benchmarks.json": "6857003491a70dc311a7f0e44bf6bacdd7679863d9d96f8b0a714364da7e977e",
+  "validation/eligible_lots_validation.json": "157d40136e577621476c540c0c8c56abe516f20c98f47c21ae27a1db15adc0ee",
+  "validation/release_validation_states.json": "3e496ea28bad907f9e005d507b192c0a16b6cc921752d7d0878a95e09e875603",
+  "validation/e056_city_range_bins.json": "71369f916a66585c69f84b50e0689ba06968754593cc6e3982596ff37db0bf4f",
+  "validation/sigma_calibration.json": "147d221cb07f9b655accce93af50f740d5ebcc7efc168b063c4cb2e48c688cfd",
+  "validation/calibration_card.json": "7b9d6d5c1d94552923acee33d5a8e074baf1e55dd28b9da2d6a72422cb39dad8",
+  "validation/retrocasts/fresh_cases.json": "f9901dca3b019bed64e3625a33d55fdad3397c31da9705031885b2cd68a5219f",
+  "validation/sensitivity_sobol.json": "13490f23cf9a2e50a63ca5c9c358f0a7a6960b651c2547d1989c3109216eaad7",
+  "validation/stress_tests.json": "255fe352a024949d73d1dbf9d8759fcdca9c66a4b5197223719873a7803f17fb",
+  "validation/locked_test_set.json": "7b8bc8d2accd288273771615da7757400d1df31ea83be0eff4d074ac55a1da12",
+  "levers/adaptive_reuse.yaml": "91695623c74b7ff77d8e6efb541f4ee61b2fcd80b44543521cf117d09ad4f1d1",
+  "levers/commercial_land_by_right.yaml": "5a007968268b7862a45013c091e7a70ebe53ae1e68a35b65764ba94e510281a9",
+  "levers/manufactured_housing.yaml": "f749e71c12bdb9873d172e71a2b44ea633f8133dea6fa0394d4cc92219f856cc",
+  "levers/min_lot_size_caps.yaml": "490fce60d5270ffd1839332f153610026b55c8c0d256379694a22db477b1f30e",
+  "levers/permit_shot_clocks.yaml": "7d6e5c35373e28b4f80b5c4a27b80618f5c9a8e0a82133910d168e872967fe27",
+  "levers/single_stair.yaml": "45e9dcedeab4f665112fa5f597fbdbc39e1abc915c3b636156701523929e86ae",
+  "levers/third_party_review.yaml": "9f5c5f4d8edff67db8728ecddf908d8e5f0bbc2be2a34896b546b2c718dbed18"
+ }
+}
