@@ -1,0 +1,324 @@
+{
+ "description": "E-066 ORACLE diagnostic (never eligible for adoption): production leave-one-origin-out rows scaled by exp(k x H), H = half the 2010->2020 census log change in occupied units; k fitted leave-one-origin-out. Uses census counts unknown at every origin.",
+ "rows_file": "outputs/e066/prod_loo_annual.json",
+ "rows_settings_calibration": {
+  "file": "validation/baseline_backtest.json",
+  "sha256": "74933d3444ebec027fa7e3329f785767d8d2f66bd2aeebe72999a18c7fee0cd6",
+  "committed_unchanged": true,
+  "origins_in_pool": [
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2016,
+   2018,
+   2019
+  ],
+  "mode": "leave-one-origin-out (outcome windows not overlapping the scored origin)"
+ },
+ "sealed_excluded": {
+  "county_years_dropped": 114,
+  "file": "validation/sealed_county_years.json",
+  "geography": "county",
+  "rules": [
+   "Wake County NC (Raleigh, TC-5-20 effective 2021-08-05): 37183* from 2021",
+   "Durham County NC (part of Raleigh): 37063* from 2021",
+   "Kent County MI (Grand Rapids; sealed from 2018 as in sealed_places): 26081* from 2018",
+   "Spokane County WA (Spokane, reform year 2022): 53063* from 2022",
+   "Montana, every county (reserve cases SB 323 and SB 528; place files sealed from 2024): 30* from 2024"
+  ]
+ },
+ "counties_with_H": 3139,
+ "rows": 23732,
+ "rows_without_H_set_to_0": 74,
+ "H_quantiles_p10_p50_p90": [
+  -0.0366,
+  0.0068,
+  0.063
+ ],
+ "k_by_scored_origin": {
+  "2010": {
+   "k": 3.33,
+   "fit_origins": [
+    2016,
+    2018,
+    2019
+   ]
+  },
+  "2011": {
+   "k": 3.33,
+   "fit_origins": [
+    2016,
+    2018,
+    2019
+   ]
+  },
+  "2012": {
+   "k": 2.86,
+   "fit_origins": [
+    2018,
+    2019
+   ]
+  },
+  "2013": {
+   "k": 2.86,
+   "fit_origins": [
+    2018,
+    2019
+   ]
+  },
+  "2014": {
+   "k": 2.5,
+   "fit_origins": [
+    2019
+   ]
+  },
+  "2016": {
+   "k": 5.0,
+   "fit_origins": [
+    2010,
+    2011
+   ]
+  },
+  "2018": {
+   "k": 5.66,
+   "fit_origins": [
+    2010,
+    2011,
+    2012,
+    2013
+   ]
+  },
+  "2019": {
+   "k": 5.59,
+   "fit_origins": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014
+   ]
+  }
+ },
+ "k_in_sample_all_origins_reported_only": 4.76,
+ "production": {
+  "mean_abs_log_error": 0.5513,
+  "bias_median_signed": 0.2314,
+  "interval_score_80": 2.9325,
+  "coverage_80": 0.7214
+ },
+ "oracle": {
+  "mean_abs_log_error": 0.5265,
+  "bias_median_signed": 0.1633,
+  "interval_score_80": 2.8519,
+  "coverage_80": 0.7421
+ },
+ "benchmarks_mean_abs_log_error": {
+  "avg5": 0.5519,
+  "last3": 0.5344,
+  "last1": 0.5884,
+  "drift": 1.0226
+ },
+ "benchmark_minus_forecaster_mae": {
+  "production": {
+   "avg5": {
+    "mean": 0.0006,
+    "se_clustered_by_state": 0.0045,
+    "states": 50,
+    "n": 23732,
+    "beats_by_more_than_one_se": false
+   },
+   "last3": {
+    "mean": -0.0169,
+    "se_clustered_by_state": 0.0039,
+    "states": 50,
+    "n": 23732,
+    "beats_by_more_than_one_se": false
+   },
+   "last1": {
+    "mean": 0.0371,
+    "se_clustered_by_state": 0.0113,
+    "states": 50,
+    "n": 23732,
+    "beats_by_more_than_one_se": true
+   },
+   "drift": {
+    "mean": 0.4713,
+    "se_clustered_by_state": 0.0345,
+    "states": 50,
+    "n": 23732,
+    "beats_by_more_than_one_se": true
+   }
+  },
+  "oracle": {
+   "avg5": {
+    "mean": 0.0254,
+    "se_clustered_by_state": 0.0055,
+    "states": 50,
+    "n": 23732,
+    "beats_by_more_than_one_se": true
+   },
+   "last3": {
+    "mean": 0.0079,
+    "se_clustered_by_state": 0.0032,
+    "states": 50,
+    "n": 23732,
+    "beats_by_more_than_one_se": true
+   },
+   "last1": {
+    "mean": 0.0619,
+    "se_clustered_by_state": 0.0091,
+    "states": 50,
+    "n": 23732,
+    "beats_by_more_than_one_se": true
+   },
+   "drift": {
+    "mean": 0.4961,
+    "se_clustered_by_state": 0.0352,
+    "states": 50,
+    "n": 23732,
+    "beats_by_more_than_one_se": true
+   }
+  }
+ },
+ "paired_oracle_minus_production": {
+  "abs_log_error": {
+   "mean": -0.0248,
+   "se_clustered_by_state": 0.0046,
+   "states": 50,
+   "n": 23732
+  },
+  "interval_score_80": {
+   "mean": -0.0807,
+   "se_clustered_by_state": 0.0215,
+   "states": 50,
+   "n": 23732
+  },
+  "coverage_80": {
+   "mean": 0.0206,
+   "se_clustered_by_state": 0.0042,
+   "states": 50,
+   "n": 23732
+  }
+ },
+ "rule": {
+  "a_bias_reduction": {
+   "reduction": 0.0681,
+   "bootstrap_se": 0.0105,
+   "bootstrap_ci95": [
+    0.0475,
+    0.089
+   ],
+   "passes": true
+  },
+  "b_beats_each_benchmark_by_one_se": {
+   "avg5": true,
+   "last3": true,
+   "last1": true,
+   "drift": true
+  },
+  "c_interval_score_not_worse_than_one_se": {
+   "mean": -0.0807,
+   "se_clustered_by_state": 0.0215,
+   "states": 50,
+   "n": 23732,
+   "passes": true
+  },
+  "all_hold": true
+ },
+ "bias_production": {
+  "by_horizon_year_annual": {
+   "1": 0.063,
+   "2": 0.158,
+   "3": 0.217,
+   "4": 0.246,
+   "5": 0.29
+  },
+  "by_type_horizon_year_annual": {
+   "rural": {
+    "1": 0.036,
+    "2": 0.123,
+    "3": 0.176,
+    "4": 0.206,
+    "5": 0.251
+   },
+   "suburban": {
+    "1": 0.136,
+    "2": 0.264,
+    "3": 0.324,
+    "4": 0.358,
+    "5": 0.396
+   },
+   "urban": {
+    "1": 0.179,
+    "2": 0.297,
+    "3": 0.407,
+    "4": 0.411,
+    "5": 0.48
+   }
+  },
+  "by_type_five_year_total": {
+   "rural": 0.207,
+   "suburban": 0.299,
+   "urban": 0.384
+  },
+  "by_origin": {
+   "2010": 0.0,
+   "2011": 0.228,
+   "2012": 0.301,
+   "2013": 0.294,
+   "2014": 0.256,
+   "2016": 0.256,
+   "2018": 0.251,
+   "2019": 0.246
+  }
+ },
+ "bias_oracle": {
+  "by_horizon_year_annual": {
+   "1": -0.005,
+   "2": 0.081,
+   "3": 0.144,
+   "4": 0.175,
+   "5": 0.221
+  },
+  "by_type_horizon_year_annual": {
+   "rural": {
+    "1": 0.0,
+    "2": 0.084,
+    "3": 0.141,
+    "4": 0.172,
+    "5": 0.219
+   },
+   "suburban": {
+    "1": -0.055,
+    "2": 0.064,
+    "3": 0.14,
+    "4": 0.17,
+    "5": 0.218
+   },
+   "urban": {
+    "1": 0.028,
+    "2": 0.139,
+    "3": 0.258,
+    "4": 0.281,
+    "5": 0.32
+   }
+  },
+  "by_type_five_year_total": {
+   "rural": 0.176,
+   "suburban": 0.115,
+   "urban": 0.235
+  },
+  "by_origin": {
+   "2010": -0.051,
+   "2011": 0.175,
+   "2012": 0.253,
+   "2013": 0.242,
+   "2014": 0.207,
+   "2016": 0.175,
+   "2018": 0.145,
+   "2019": 0.155
+  }
+ }
+}

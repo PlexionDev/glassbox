@@ -1948,7 +1948,40 @@
    "expected": "Primary: the gate fails (no origin has as-of single-year-of-age population or migration residuals in the repo), so it is not run and not accepted; Paul's failure path applies (freeze criterion 1 'county baseline bias' amended to 'bias disclosed'; bias disclosed in docs/MODEL_AND_ASSUMPTIONS.md limits). Diagnostic: k > 0, but with no intercept a cross-sectional household-growth term cannot move the pooled level much (most counties grow households 0-1% a year, so exp(k x H) shifts the median county by a few percent): pooled bias falls by well under half (about +0.23 to +0.18-0.22); MAE gains of 0.005-0.02; it still fails (b) against the last-3-year average x 5, and the bias stays far outside +/-0.10. If even the oracle fails, fetching as-of population vintages is unlikely to pay off.",
    "rule": "Paul's rule, verbatim: 'accepted only if it reduces the low bias and beats the simple benchmarks out of sample'. Operationalised before running, pooled over held-out origins (each scored with k fitted only on other, non-overlapping origins), SEs clustered by state (every county and origin of a state in one cluster), paired by county and origin against production: (a) |pooled median signed log error| falls by more than one SE, where SE = the standard deviation of the reduction over 2,000 state-block bootstrap resamples (seed 66; 95% percentile CI reported); (b) for EACH of last-5-year average x 5, last-3-year average x 5, last year x 5 and drift, benchmark minus candidate mean absolute log error > 1 x its state-clustered SE (clusteredMean formula, model/src/forecastEval.ts); (c) candidate minus production mean 80% interval score (log(units + 1), alpha 0.2) <= 1 x its state-clustered SE. ACCEPT only if (a), (b) and (c) all hold; otherwise REJECT. A primary that cannot be run (gate fails) is not accepted. The diagnostic is scored with the same rule and reported, but can never be adopted (it uses 2020 census counts unknown at every origin). Reported either way: benchmark table before/after (MAE, interval score, coverage, verdicts) and median signed bias by horizon year and county type. If not accepted (Paul): add a dated amendment in docs/TUNING-PROGRAM.md changing freeze criterion 1's 'county baseline bias' to 'bias disclosed', and disclose the bias in docs/MODEL_AND_ASSUMPTIONS.md limits with E-058/E-062/E-066 figures.",
    "registered": "2026-10-16",
-   "decision": "pending"
+   "decision": "reject",
+   "before": {
+    "model_mae": "0.551",
+    "vs_avg5_mae": "+0.0006 ± 0.0045 (not > 1 SE)",
+    "vs_last3_mae": "−0.0169 ± 0.0039 (loses)",
+    "vs_last1_mae": "+0.037 ± 0.011",
+    "vs_drift_mae": "+0.471 ± 0.035",
+    "interval_score_80": "2.933",
+    "coverage_loo_county": "0.721",
+    "bias_pooled": "0.231",
+    "bias_by_horizon_year": "+0.06, +0.16, +0.22, +0.25, +0.29",
+    "bias_by_type_five_year": "rural 0.207, suburban 0.299, urban 0.384",
+    "bias_by_type_horizon_year": "rural +0.04/+0.12/+0.18/+0.21/+0.25; suburban +0.14/+0.26/+0.32/+0.36/+0.40; urban +0.18/+0.30/+0.41/+0.41/+0.48"
+   },
+   "after": {
+    "primary_gate": "FAILED: no back-test origin (2010-2014, 2016, 2018, 2019) has as-of county population by age, migration residuals or headship in the repo (population by age 2020-2025 only, Vintage 2025); primary not run",
+    "oracle_k_by_origin": "2010 3.33, 2011 3.33, 2012 2.86, 2013 2.86, 2014 2.50, 2016 5.00, 2018 5.66, 2019 5.59 (fitted on non-overlapping origins only)",
+    "oracle_H_p10_p50_p90": "−0.037 / +0.007 / +0.063 (five-year log household change); 74 of 23,732 rows without both census counts set to 0",
+    "oracle_model_mae": "0.527 (paired vs production −0.025 ± 0.005)",
+    "oracle_vs_avg5_mae": "+0.025 ± 0.006 (> 1 SE)",
+    "oracle_vs_last3_mae": "+0.008 ± 0.003 (> 1 SE)",
+    "oracle_vs_last1_mae": "+0.062 ± 0.009 (> 1 SE)",
+    "oracle_vs_drift_mae": "+0.496 ± 0.035 (> 1 SE)",
+    "oracle_interval_score_80": "2.852 (paired −0.081 ± 0.022; passes c)",
+    "oracle_coverage_loo_county": "0.742 (paired +0.021 ± 0.004)",
+    "oracle_bias_pooled": "0.163 (reduction 0.068, bootstrap SE 0.011, 95% CI 0.048-0.089; passes a)",
+    "oracle_bias_by_horizon_year": "−0.01, +0.08, +0.14, +0.18, +0.22",
+    "oracle_bias_by_type_five_year": "rural 0.176, suburban 0.115, urban 0.235",
+    "oracle_bias_by_type_horizon_year": "rural 0.00/+0.08/+0.14/+0.17/+0.22; suburban −0.06/+0.06/+0.14/+0.17/+0.22; urban +0.03/+0.14/+0.26/+0.28/+0.32",
+    "oracle_bias_by_origin": "2010 −0.05; 2011-2019 +0.15 to +0.25",
+    "oracle_rule_a_b_c": "all hold (oracle only; never eligible)"
+   },
+   "note": "Not accepted. The eligible (as-of) version could not be run: the D-062 machinery needs county population by single year of age and migration residuals ending at each origin, and the repo holds them for 2020-2025 only (Vintage 2025), after every back-test origin; using them, or the 2020 census, would be future information. Under the pre-registered gate a primary that cannot be run is not accepted, so Paul's failure path applies: freeze criterion 1's 'county baseline bias' amended to 'bias disclosed' (docs/TUNING-PROGRAM.md, 2026-10-16) and the bias disclosed in docs/MODEL_AND_ASSUMPTIONS.md limit 23. The ORACLE diagnostic (2010->2020 census household change, unknown at every origin; never adoptable) passes (a), (b) and (c), against the pre-registered expectation: MAE 0.551 -> 0.527, it beats the last-3-year average x 5 by 0.008 ± 0.003, interval score −0.081 ± 0.022, pooled bias +0.23 -> +0.16. It is an upper bound and overstated: census household growth over 2010-2020 partly reflects the homes these permits built, and it is known with hindsight. Even so the bias stays outside ±0.10 (year 5 +0.22, urban +0.24), because a constant factor cannot fix a level that falls further behind each year of an expansion. Whether as-of household growth would keep any of the gain needs as-of population vintages (Census county estimates by age, public domain, keyless) that are not in the repo: open for Paul. Production unchanged. Result: validation/experiments/e066/oracle_result.json (pipeline/e066_household_oracle.py; rows from cli/baseline-backtest.ts benchmark command with --rows yes --row-decimals 3 --annual-rows, written to outputs/; its summary reproduces validation/baseline_benchmarks.json exactly).",
+   "closed": "2026-10-16"
   }
  ]
 }

@@ -95,6 +95,9 @@ const { values } = parseArgs({ options: {
   // Decimals kept in per-county rows' estimates (default 0, whole units, as in the calibration inputs). E-062's paired
   // comparison (cli/compare-backtests.ts) uses 3: rounding small counties' p10/p90 to whole units moves coverage.
   "row-decimals": { type: "string", default: "0" },
+  // E-066: also write each row's annual actuals (ya) and annual model medians (ym), so a post-hoc candidate can report
+  // bias by horizon year. Off by default (rows unchanged).
+  "annual-rows": { type: "boolean", default: false },
   bootstrap: { type: "string", default: "2000" },
 } });
 const DRAWS = Number(values.draws);
@@ -151,7 +154,7 @@ const DEFINITIONS: Record<F, string> = {
   trend10: "10-year linear trend extrapolated, each year floored at 0, summed",
 };
 /** Compact row keys (as in the E-036 rows: o, g, s, t, a, m, p10, p90, avg5). */
-type OutRow = { o: number; g: string; s: string; t: string; a: number; m: number; p10: number; p90: number; avg5: number; last3?: number; last1?: number; drift?: number; trend10?: number };
+type OutRow = { o: number; g: string; s: string; t: string; a: number; m: number; p10: number; p90: number; avg5: number; last3?: number; last1?: number; drift?: number; trend10?: number; ya?: number[]; ym?: number[] };
 const KEY: Record<F, keyof OutRow> = { model: "m", avg5: "avg5", last3: "last3", last1: "last1", drift: "drift", trend10: "trend10" };
 
 type Row = {
@@ -358,7 +361,7 @@ async function main(): Promise<void> {
   };
   const withRows = values.rows === "yes" || (values.rows === "auto" && values.out !== "validation/baseline_backtest.json");
   const RD = 10 ** Number(values["row-decimals"]), rd = (x: number) => Math.round(x * RD) / RD;
-  const extra: { rows?: OutRow[] } = withRows ? { rows: rows.map((r): OutRow => ({ o: r.origin, g: r.geoid, s: r.state, t: r.type, a: r.actual, m: rd(r.pt.model), p10: rd(r.lo.model!), p90: rd(r.hi.model!), avg5: rd(r.pt.avg5), last3: rd(r.pt.last3), last1: rd(r.pt.last1), drift: rd(r.pt.drift), trend10: rd(r.pt.trend10) })) } : {};
+  const extra: { rows?: OutRow[] } = withRows ? { rows: rows.map((r): OutRow => ({ o: r.origin, g: r.geoid, s: r.state, t: r.type, a: r.actual, m: rd(r.pt.model), p10: rd(r.lo.model!), p90: rd(r.hi.model!), avg5: rd(r.pt.avg5), last3: rd(r.pt.last3), last1: rd(r.pt.last1), drift: rd(r.pt.drift), trend10: rd(r.pt.trend10), ...(values["annual-rows"] ? { ya: r.yearsActual, ym: r.yearsModel.map(rd) } : {}) })) } : {};
   if (values["write-range-errors"]) {
     const byType = Object.fromEntries([...Map.groupBy(rows, (r) => r.type)].map(([t, rs]) => {
       const e = rs.map((r) => logError(r.actual, r.pt.model)).sort((a, b) => a - b);
