@@ -48,5 +48,17 @@
   "ratio": "Glassbox increment p50 / study central estimate, in the units fixed by comparison_rules.units (not computed when the study's interval contains zero)",
   "reported_with": "Glassbox 80% range beside the paper's interval; no re-tuning on the result until every benchmark is scored (LITERATURE-BENCHMARKS Part 2.6)"
  },
- "exposure": "The Glassbox side was already scored against HCD permit counts (D-075), so its designers have seen California's post-2017 ADU outcomes."
+ "exposure": "The Glassbox side was already scored against HCD permit counts (D-075), so its designers have seen California's post-2017 ADU outcomes.",
+ "pre_unseal_notes": {
+  "decided": "Paul, 2026-10-17 (D-115 amendment, pre-unsealing); committed and pushed before any sealed file was opened",
+  "spec_hash_note": "forecast.json's spec_sha256 refers to this spec as it was before this field was added (commit 55a3073 and earlier); this field changes the file's hash and nothing else",
+  "all_tests": [
+   "Every result is labelled 'literature benchmark; designers knew the published conclusion'.",
+   "T3 and T5 are also tuning cases.",
+   "No re-tuning on any benchmark until all of them are scored."
+  ],
+  "this_test": [
+   "Not scored: the study is unpublished and there is no sealed file."
+  ]
+ }
 }

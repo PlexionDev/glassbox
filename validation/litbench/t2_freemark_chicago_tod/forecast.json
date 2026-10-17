@@ -1,0 +1,229 @@
+{
+ "test_id": "t2_freemark_chicago_tod",
+ "decision": "D-115",
+ "spec_decision": "D-112",
+ "spec_sha256": "033268baf8ce9d2c4c45707a76d7be06f3ec11e5076f3bb8946ba08422c5607e",
+ "label": "literature benchmark (not a tuning case)",
+ "written_at": "2026-10-17T17:02:55+00:00",
+ "code_commit": "0267c43b86e6e4a5e30addf3c701b804b2328007",
+ "pinned_model_commit": "39a9551",
+ "run_ids": [
+  "122b9a685b71",
+  "76eac8b1f84b"
+ ],
+ "inputs_sha256": "3baf249965c3597b1cfd31d35e58b04ce27a10c38d22c9e50c84cd6463166965",
+ "blindness": "Written by the model agent (D-115) before any sealed estimate was opened; the sealed file, docs/LITERATURE-BENCHMARKS.md, docs/EVIDENCE-BASE.md, validation/evidence/ and the paper were not read.",
+ "headline": "Glassbox TOD increment on the 2013-treated land, 2013-09-11 to 2015-09-24: median 13 units (80% range 2-32); 0.10 units per planning district per quarter",
+ "forecast": {
+  "quantity": "increment in new residential units permitted on the 2013-treated land attributable to the 2013 ordinance, 2013-09-11 to 2015-09-24",
+  "primary_units": {
+   "p10": 2.0,
+   "p50": 13.3,
+   "p90": 32.0
+  },
+  "per_district_quarter": {
+   "p10": 0.0154,
+   "p50": 0.1022,
+   "p90": 0.2458,
+   "districts": 16,
+   "quarters": 8.1369,
+   "quarters_rule": "(2015-09-24 minus 2013-09-11 = 743 days) / 91.3125, the spec's formula"
+  },
+  "per_district_year": {
+   "p10": 0.0614,
+   "p50": 0.4086,
+   "p90": 0.9832,
+   "years": 2.0342
+  },
+  "per_district_quarter_at_spec_stated_Q_8_46": {
+   "p10": 0.0148,
+   "p50": 0.0983,
+   "p90": 0.2364,
+   "note": "the spec states Q = 8.46, but its own formula gives 8.137 (743 days); both are given, the formula's value is the committed one"
+  }
+ },
+ "method": {
+  "scenario": "TOD benchmark (model/src/benchmarks.ts runTodBenchmark), Illinois as-of run, Cook County the only county with station areas",
+  "as_of": {
+   "date": "2013-09-10",
+   "acs": "ACS 2007-2011 5-year (the 2008-2012 release came out in December 2013)",
+   "bps_last_year": 2012,
+   "build": "pipeline.retrocast build through pipeline/litbench.py (outputs redirected to outputs/litbench/asof/)",
+   "refit": "validation/litbench/refit/litbench_t2_chicago_tod_2013/ (range errors from back-tests ending by 2012; overlay: σ and ADU priors from the Houston 2013 case)"
+  },
+  "reform_parameters": {
+   "radius_miles": 0.113636,
+   "radius_note": "600 ft for every station",
+   "pedestrian_streets": "not modelled (no Pedestrian Street layer); the 1,200 ft reach on Pedestrian Streets enters only through the treated-land scaling below"
+  },
+  "stations": {
+   "cta_stops_in_table": 162,
+   "removed_outside_city": [
+    "54th/Cermak",
+    "Central-Purple",
+    "Davis",
+    "Dempster",
+    "Dempster-Skokie",
+    "Forest Park",
+    "Foster",
+    "Harlem-Forest Park",
+    "Harlem-Green",
+    "Harlem/Lake (Harlem Av entry)",
+    "Harlem/Lake (Marion St entry)",
+    "Linden",
+    "Main",
+    "Noyes",
+    "Oak Park-Blue",
+    "Oak Park-Green",
+    "Oakton-Skokie",
+    "Ridgeland",
+    "Rosemont",
+    "South Boulevard"
+   ],
+   "removed_opened_after_2013_09_11": {
+    "Cermak-McCormick Place": "2015-02-08",
+    "Washington/Wabash": "2017-08-31",
+    "Damen-Green": "2024-07-08"
+   },
+   "not_added_back": "Randolph/Wabash and Madison/Wabash (open in 2013, closed 2015/2017, absent from today's table)",
+   "stops_kept": 139,
+   "stations_after_merging_stops_within_miles": 0.06,
+   "stations": 127,
+   "merged_groups": [
+    [
+     "Sheridan",
+     "Sheridan"
+    ],
+    [
+     "Roosevelt (Elevated)",
+     "Roosevelt (Subway)",
+     "Roosevelt"
+    ],
+    [
+     "Wilson-North Inner",
+     "Wilson (Sunnyside Av entry)"
+    ],
+    [
+     "Damen-O'Hare",
+     "Damen (Blue)"
+    ],
+    [
+     "Granville",
+     "Granville"
+    ],
+    [
+     "Thorndale",
+     "Thorndale"
+    ],
+    [
+     "Logan Square",
+     "Logan Square"
+    ],
+    [
+     "Jarvis",
+     "Jarvis"
+    ],
+    [
+     "Fullerton",
+     "Fullerton"
+    ],
+    [
+     "Jefferson Park",
+     "Jefferson Park Transit Center"
+    ],
+    [
+     "Montrose-Blue",
+     "Montrose (Blue)"
+    ]
+   ]
+  },
+  "treated_land": {
+   "rule": "station-area homes scaled to the treated land: increment x (treated land / modelled station-area land without the density cap)",
+   "treated_sqmi": {
+    "density_class": 0.53,
+    "parking_class": 4.51
+   },
+   "treated_total_sqmi": 5.04,
+   "modelled_station_area": {
+    "capped": {
+     "homes": 66400.6005,
+     "land_sqmi": 9.2207,
+     "tracts": 168
+    },
+    "uncapped": {
+     "homes": 116130.8046,
+     "land_sqmi": 11.0521,
+     "tracts": 201
+    }
+   },
+   "factor": 0.456,
+   "why": "the model's tract-disk approximation counts every tract within reach of a station, so its station-area land (all tracts, no density cap) is the denominator consistent with its homes; tracts above the density cap stay at zero increment (D-053), as the model treats them; no zoning-district filter is possible (B/C/D/M parcels cannot be selected)"
+  },
+  "window": {
+   "model_years": [
+    2014,
+    2015,
+    2016,
+    2017,
+    2018
+   ],
+   "rule": "2013 share after 11 September (model year 2013 is a simulated bridge year, not a forecast year, and the TOD ramp's first year is zero) + 2014 (zero: first ramp year) + 2015 pro rata to 2015-09-24",
+   "share_2013": 0.3068,
+   "share_2013_used": 0,
+   "share_2015": 0.7315
+  },
+  "model_2015_increment_cook": {
+   "p10": 6,
+   "p50": 40,
+   "p90": 96
+  },
+  "rounding": "run outputs are whole units before scaling (±0.5 unit)"
+ },
+ "secondary_by_class": {
+  "rule": "proportional to land (the TOD scenario prices a mid-rise upzoning and cannot separate density from parking effects)",
+  "density_class": {
+   "p10": 0.2,
+   "p50": 1.4,
+   "p90": 3.4
+  },
+  "parking_class": {
+   "p10": 1.8,
+   "p50": 11.9,
+   "p90": 28.6
+  }
+ },
+ "variants_reported_not_committed": {
+  "full_2015_literal_reading": {
+   "p10": 2.7,
+   "p50": 18.2,
+   "p90": 43.8
+  },
+  "treated_land_over_capped_land": {
+   "p10": 2.4,
+   "p50": 16.0,
+   "p90": 38.4
+  },
+  "density_class_land_only": {
+   "p10": 0.2,
+   "p50": 1.4,
+   "p90": 3.4
+  }
+ },
+ "disclosures": [
+  "Comparison group: the paper's estimate is relative to 2015-treated parcels; Glassbox's increment is relative to its own no-reform baseline.",
+  "TOD parameters (five-year share of stock, anchor pencil share, density cap) are production values; their evidence includes post-2013 studies.",
+  "rail_stops is today's National Transit Map table cut to 2013 CTA stations; tract and county homes are 2010 Census.",
+  "Market factor relative to Montgomery County, MD (as-of ACS 2007-2011 for both).",
+  "The TOD back-test is on the Stage D deferred list; this run uses the existing TOD scenario unchanged (no model change)."
+ ],
+ "runs": [
+  {
+   "run_id": "76eac8b1f84b",
+   "command": "node cli/run.ts --state 17 --sensitivity skip --out-dir outputs/litbench/runs/t2/y2015 --as-of 2013-09-10 --data-dir outputs/litbench/asof/litbench_t2_chicago_tod_2013 --refit validation/litbench/refit/litbench_t2_chicago_tod_2013 --set horizon_start_year=2014 --set tod_radius_miles=0.113636 --score-years 2015-2015"
+  },
+  {
+   "run_id": "122b9a685b71",
+   "command": "node cli/run.ts --state 17 --sensitivity skip --out-dir outputs/litbench/runs/t2/y2014_2015 --as-of 2013-09-10 --data-dir outputs/litbench/asof/litbench_t2_chicago_tod_2013 --refit validation/litbench/refit/litbench_t2_chicago_tod_2013 --set horizon_start_year=2014 --set tod_radius_miles=0.113636 --score-years 2014-2015"
+  }
+ ]
+}

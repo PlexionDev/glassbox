@@ -413,5 +413,88 @@
    },
    "disclosure": "Logged deviation (D-089 amendment): the registered median-1 form was mis-specified; the mean-1 form was chosen after seeing results; part of the gain comes from shifting estimates toward the known tendency to run high. About half of out-of-state place-years still fall below P10."
   }
- ]
+ ],
+ "literature_benchmarks": {
+  "description": "Literature benchmarks (docs/LITERATURE-BENCHMARKS.md Part 2; D-112 specs, D-115 forecasts and scores). Kept apart from the retrocasts: the designers knew each paper's published conclusion, so these are not sealed tests. No re-tuning on any of them until all are scored.",
+  "label": "literature benchmark; designers knew the published conclusion",
+  "scored": [
+   {
+    "test": "t2_freemark_chicago_tod",
+    "label": "literature benchmark; designers knew the published conclusion",
+    "test_label": "the transit-upzoning scenario's first test",
+    "tuning_case": false,
+    "quantity": "new dwelling units per planning district per quarter (Chicago 2013 TOD ordinance, 2013-09-11 to 2015-09-24)",
+    "paper": {
+     "estimate": 0.329,
+     "ci95": [
+      -13.005,
+      13.663
+     ],
+     "reading": "no detectable effect"
+    },
+    "glassbox_div16": {
+     "p10": 0.0154,
+     "p50": 0.1022,
+     "p90": 0.2458
+    },
+    "glassbox_div32_sensitivity": {
+     "p10": 0.0077,
+     "p50": 0.0511,
+     "p90": 0.1229
+    },
+    "direction": "matches 'no detectable effect' (median inside the paper's interval)",
+    "inside_ci": true,
+    "ratio": "not applicable (paper's interval contains zero)",
+    "summary": "Consistent with the paper's null, but a weak test: the paper's interval is about 130 times Glassbox's median.",
+    "score_file": "validation/litbench/t2_freemark_chicago_tod/score.json"
+   },
+   {
+    "test": "t5_houston_lot_size",
+    "label": "literature benchmark; designers knew the published conclusion",
+    "tuning_label": "tuning",
+    "tuning_case": true,
+    "quantity": "townhouse/small-lot homes on split residential lots beyond Houston's Inner Loop (paper 2007-2020 completions; Glassbox 2014-2020 permits)",
+    "paper": {
+     "count": 182.2,
+     "interval": "none reported"
+    },
+    "glassbox": {
+     "p10": 1087,
+     "p50": 2905,
+     "p90": 6620
+    },
+    "direction": "not applicable",
+    "inside_ci": "paper's count is not inside Glassbox's 80% range (below p10)",
+    "ratio": 15.94,
+    "summary": "Miss: Glassbox is about 16 times the paper's count (7.7 times on its lowest, net variant).",
+    "score_file": "validation/litbench/t5_houston_lot_size/score.json"
+   },
+   {
+    "test": "t9_saiz_elasticities",
+    "label": "literature benchmark; designers knew the published conclusion",
+    "test_label": "uninformative by construction",
+    "tuning_case": false,
+    "quantity": "Spearman rank correlation, Glassbox demand-shock response R_m vs Saiz (2010) supply elasticity, 93 metros",
+    "spearman": 0.117,
+    "ci90_bootstrap": [
+     -0.053,
+     0.279
+    ],
+    "rule_outcome": "FLAG (interval includes zero)",
+    "summary": "Uninformative by construction: Glassbox's metro responses are nearly uniform (0.046-0.055), so the rank test cannot test structure.",
+    "score_file": "validation/litbench/t9_saiz_elasticities/score.json"
+   }
+  ],
+  "pending": [
+   {
+    "test": "t3_pew_austin",
+    "tuning_case": true,
+    "why": "ratio proof not yet Bitcoin-confirmed"
+   },
+   {
+    "test": "s8_ucsd_adu",
+    "why": "study unpublished; no sealed file"
+   }
+  ]
+ }
 }

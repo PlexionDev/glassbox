@@ -1,0 +1,52 @@
+{
+ "test_id": "t3_pew_austin",
+ "decision": "D-115",
+ "quantity": "secondary rate ratio: Glassbox annual ADU rate for the benchmark window over Austin's actual 2010-2014 annual ADU permit rate",
+ "formula": "(primary / 10) / (City of Austin ADU permits 2010-2014 / 5)",
+ "forecast": {
+  "path": "validation/litbench/t3_pew_austin/forecast.json",
+  "commit": "c4b2e35",
+  "tag": "litbench/t3",
+  "sha256": "6c8b4e0163c873e0cab895f0451fef589d3be614060840dee5b1b7ed692c1ea2",
+  "unchanged": true,
+  "primary_count": {
+   "p10": 1102,
+   "p50": 3438,
+   "p90": 9541
+  },
+  "primary_over_10_per_year": {
+   "p10": 110.2,
+   "p50": 343.8,
+   "p90": 954.1
+  }
+ },
+ "pre_period": {
+  "path": "validation/litbench/t3_pew_austin/pre_period_counts.json",
+  "per_year": {
+   "2010": 22,
+   "2011": 19,
+   "2012": 27,
+   "2013": 97,
+   "2014": 140
+  },
+  "total_2010_2014": 305,
+  "annual_rate": 61.0
+ },
+ "ratio": {
+  "p10": 1.807,
+  "p50": 5.636,
+  "p90": 15.641
+ },
+ "derivation": {
+  "p10": "(1102 / 10) / (305 / 5) = 110.2 / 61.0 = 1.8066",
+  "p50": "(3438 / 10) / (305 / 5) = 343.8 / 61.0 = 5.6361",
+  "p90": "(9541 / 10) / (305 / 5) = 954.1 / 61.0 = 15.6410"
+ },
+ "notes": [
+  "The denominator is an observed count, so the ratio's range is the forecast's range divided by one number; it carries no uncertainty from the pre-period.",
+  "The formula divides by 10 years (2015-2024) as committed in forecast.json; 2015 is zero in the forecast, so the rate over the nine forecast years 2016-2024 would be 10/9 of these values (p50 6.262). The committed formula is the one reported.",
+  "Tuning case (D-100): see forecast.json disclosures."
+ ],
+ "written_at": "2026-10-17",
+ "blindness": "Written by the model agent before any sealed estimate, the paper or any Austin ADU study was opened; the only Austin ADU data read are the 2010-2014 aggregates above."
+}

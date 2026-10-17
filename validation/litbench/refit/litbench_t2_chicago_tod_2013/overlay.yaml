@@ -1,0 +1,45 @@
+# Pre-reform refit for the Chicago 2013 TOD literature benchmark (D-115; spec validation/litbench/t2_freemark_chicago_tod).
+# The three entries below are the Houston 2013 case's (validation/retrocasts/houston_lot_size_2013/overlay.yaml, as of
+# 2013-04-23) copied unchanged: their sources predate that cutoff and so this one (2013-09-10). σ replaces production's
+# value fitted on post-2017 California permits (it acts on the TOD market factor and the baseline's rate response). The
+# ADU priors are needed only so the run's ADU benchmark runs (it is not part of T2). The TOD benchmark's own parameters
+# (tod_five_year_share_of_stock, tod_anchor_pencil_share, tod_exclude_tract_density_from) are production values: their
+# evidence includes post-2013 studies (Auckland's 2016 upzoning); no pre-2013 replacement was attempted (disclosed in
+# forecast.json). The radius is set on the command line (--set tod_radius_miles), not here.
+version: retrocast-refit-litbench_t2_chicago_tod_2013
+parameters:
+  - id: yield_dispersion
+    label: How much project returns vary within a county (σ) — pre-calibration judgment, widened (median about 0.8)
+    value: 0.35
+    distribution: { type: triangular, min: 0.25, mode: 0.35, max: 2.0 }
+    units: standard deviation of log(yield on cost)
+    source: No pre-2013 estimate; the model's original judgment (before calibration on California ADU permits from 2018) as the mode, widened (same reset as the California 2017 and Minneapolis cases)
+    citation: assumptions/scenarios.yaml at commit 2ec036e (2026-10-14)
+    rationale: Production's σ is fitted on post-cutoff California permits; here it acts on the baseline's rate response and the E-045 anchor shift.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+  - id: adu_prior_mature_rate_urban
+    label: ADU permits per single-family home per year at maturity, urban (needed for the ADU benchmark to run; not scored here)
+    value: 0.00187
+    distribution: { type: triangular, min: 0.00025, mode: 0.00187, max: 0.0035 }
+    units: ADU permits per single-family detached home per year (mature)
+    source: >-
+      As in the California 2017 case, using only its pre-2013 sources: Portland after its 2010 fee waiver, 12.8 permits a
+      month in 2012 (Spevak, accessorydwellings.org, 2012-12-05), about 1.02 per 1,000 homes in year 3 of its ramp, a
+      mature 1.87 at the ramp's centre; Santa Cruz about 2.48 per 1,000 some six years after its 2002 program
+      (Institute for Local Government case story, 2009-04-09). The floor is a judgment (that case's 2016 Seattle source
+      postdates this cutoff).
+    citation: https://accessorydwellings.org/2012/12/05/ ; Institute for Local Government, Santa Cruz ADU case story (2009-04-09)
+    rationale: The ADU benchmark is not part of this case's scored quantity (structure 1 with the lot-size scenario only); it must run.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+  - id: adu_prior_mature_rate_not_urban
+    label: ADU permits per single-family home per year at maturity, not urban (needed for the ADU benchmark to run; not scored here)
+    value: 0.00094
+    distribution: { type: triangular, min: 0.00005, mode: 0.00094, max: 0.0035 }
+    units: ADU permits per single-family detached home per year (mature)
+    source: No pre-2013 source separates urban from other places; the California 2017 case's widened judgment
+    citation: judgment
+    rationale: Not scored here; must run.
+    evidence: judgment
+    last_reviewed: 2026-10-17

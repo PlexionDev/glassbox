@@ -74,5 +74,23 @@
   "ratio": "Glassbox median / paper central estimate, in the units stated under glassbox_quantity (not computed when the paper's central estimate's interval contains zero; recorded as not applicable)",
   "reported_with": "Glassbox 80% range beside the paper's interval; no re-tuning on the result until every benchmark is scored (LITERATURE-BENCHMARKS Part 2.6)"
  },
- "exposure": "Not blind for anyone who has read docs/LITERATURE-BENCHMARKS.md Part 1 (S2), which states the paper's headline conclusion; the model agent must not read Part 1 before committing its forecast, and the calibration card records the exposure."
+ "exposure": "Not blind for anyone who has read docs/LITERATURE-BENCHMARKS.md Part 1 (S2), which states the paper's headline conclusion; the model agent must not read Part 1 before committing its forecast, and the calibration card records the exposure.",
+ "pre_unseal_notes": {
+  "decided": "Paul, 2026-10-17 (D-115 amendment, pre-unsealing); committed and pushed before any sealed file was opened",
+  "spec_hash_note": "forecast.json's spec_sha256 refers to this spec as it was before this field was added (commit 55a3073 and earlier); this field changes the file's hash and nothing else",
+  "test_label": "the transit-upzoning scenario's first test (Paul)",
+  "all_tests": [
+   "Every result is labelled 'literature benchmark; designers knew the published conclusion'.",
+   "T3 and T5 are also tuning cases.",
+   "No re-tuning on any benchmark until all of them are scored."
+  ],
+  "this_test": [
+   "Q = 8.137 is kept (the forecast's committed value).",
+   "The literature agent found that the paper supports 8.137: 2013-09-11 to 2015-09-24 is 743 days; the paper says 744, counting both end days (+0.13%).",
+   "Logged discrepancy: the spec's 8.46 matches no date or count in the paper or the spec (8.46 x 91.3125 = 772.5 days); a likely slip when the spec was drafted.",
+   "Like-for-like comparison unit: new dwelling units per planning district per quarter, as a plain level: the forecast's 0.1022 (median; 80% range 0.0154-0.2458).",
+   "Pre-committed: the PRIMARY comparison divides by 16 districts, as in the spec. A SENSITIVITY divides by 32 cells (0.0511; 80% range 0.0077-0.1229), in case density and parking land are separate cells per district.",
+   "Source note (private, outside the repository): permit-private/litbench-sealed/t2_q_check.md; no estimate from it is copied here."
+  ]
+ }
 }

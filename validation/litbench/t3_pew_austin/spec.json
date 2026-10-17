@@ -90,5 +90,17 @@
   "ratio": "Glassbox median count / sealed count",
   "reported_with": "Glassbox 80% range beside the paper's interval; no re-tuning on the result until every benchmark is scored (LITERATURE-BENCHMARKS Part 2.6)"
  },
- "exposure": "Not blind: docs/LITERATURE-BENCHMARKS.md S5 quotes the Pew figures this test scores against; the article's title and URL (citation) state its headline conclusion; the scored count can be computed from the public dataset qsf3-fhnv, so only the filter-at-load rule keeps the model agent from post-2014 rows; Austin is already a tuning case (D-100). The model agent must not read S5 or the article before committing; the result is reported as tuning and exposed."
+ "exposure": "Not blind: docs/LITERATURE-BENCHMARKS.md S5 quotes the Pew figures this test scores against; the article's title and URL (citation) state its headline conclusion; the scored count can be computed from the public dataset qsf3-fhnv, so only the filter-at-load rule keeps the model agent from post-2014 rows; Austin is already a tuning case (D-100). The model agent must not read S5 or the article before committing; the result is reported as tuning and exposed.",
+ "pre_unseal_notes": {
+  "decided": "Paul, 2026-10-17 (D-115 amendment, pre-unsealing); committed and pushed before any sealed file was opened",
+  "spec_hash_note": "forecast.json's spec_sha256 refers to this spec as it was before this field was added (commit 55a3073 and earlier); this field changes the file's hash and nothing else",
+  "all_tests": [
+   "Every result is labelled 'literature benchmark; designers knew the published conclusion'.",
+   "T3 and T5 are also tuning cases.",
+   "No re-tuning on any benchmark until all of them are scored."
+  ],
+  "this_test": [
+   "Not scored yet: waits for the Bitcoin confirmation of the ratio.json proof."
+  ]
+ }
 }

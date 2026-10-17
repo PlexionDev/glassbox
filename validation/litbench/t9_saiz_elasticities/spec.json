@@ -1252,5 +1252,20 @@
   "rule": "CONSISTENT if the correlation is above zero and its 90% interval excludes zero; FLAG (possible structural problem, per LITERATURE-BENCHMARKS S9) otherwise. Direction/inside-CI/ratio rules do not apply to a rank test.",
   "reported_with": "scatter of ranks; the 10 largest rank differences listed by name"
  },
- "exposure": "Designers know the paper's published findings in general terms; the per-metro values are sealed."
+ "exposure": "Designers know the paper's published findings in general terms; the per-metro values are sealed.",
+ "pre_unseal_notes": {
+  "decided": "Paul, 2026-10-17 (D-115 amendment, pre-unsealing); committed and pushed before any sealed file was opened",
+  "spec_hash_note": "forecast.json's spec_sha256 refers to this spec as it was before this field was added (commit 55a3073 and earlier); this field changes the file's hash and nothing else",
+  "test_label": "uninformative by construction",
+  "all_tests": [
+   "Every result is labelled 'literature benchmark; designers knew the published conclusion'.",
+   "T3 and T5 are also tuning cases.",
+   "No re-tuning on any benchmark until all of them are scored."
+  ],
+  "this_test": [
+   "Reason: Glassbox's implied responsiveness is nearly uniform across the 93 metros (R_m 0.046-0.055), so a rank comparison cannot test structure (see D-115 reading note 1).",
+   "The spec's Spearman rule is still computed and reported, but a CONSISTENT or FLAG result says nothing about structure.",
+   "Non-circular alternative for later: compare against an outcome Glassbox does not take as an input, e.g. observed permit growth after price shocks by metro."
+  ]
+ }
 }

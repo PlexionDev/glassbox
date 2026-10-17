@@ -1,0 +1,12 @@
+{
+ "id": "litbench_t3_austin_adu_2015",
+ "label": "tuning",
+ "label_note": "Harness label only. Not a retrocast: never pre-registered or scored through pipeline.retrocast; the litbench spec (validation/litbench/t3_pew_austin/spec.json) governs. Austin is a Stage C tuning case (D-100).",
+ "reform": "City of Austin Ordinance No. 20151119-080 (passed 2015-11-19, effective 2015-11-30): accessory dwelling unit amendments to City Code chapters 25-2 and 25-6.",
+ "reform_date": "2015-11-19",
+ "as_of_date": "2015-11-18",
+ "state": "48",
+ "horizon_start_year": 2016,
+ "forecast": {"geography": "county_weights", "measure": "adu_gross", "scenario": "adu_benchmark", "years": [2016, 2024]},
+ "scoring_rule": "Not scored by the retrocast harness. Litbench spec D-112 glassbox_quantity and scoring apply (pipeline/litbench.py t3)."
+}

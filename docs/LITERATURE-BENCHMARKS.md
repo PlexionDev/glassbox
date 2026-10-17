@@ -79,3 +79,20 @@ Purpose: compare Glassbox with the most cited, best-funded research on the quest
 | S3 | Asquith–Mast–Reed rents | After W6 |
 | S8 | UC San Diego ADU study | When published (pre-register comparison now) |
 | S1, S4 | Auckland, moving chains | Evidence base / limits only |
+
+## Part 4 — Results (scored 2026-10-17)
+Every result here is a **literature benchmark; designers knew the published conclusion**. T3 and T5 are also tuning cases. No re-tuning on any benchmark until all of them are scored (Part 2.6). The forecasts were committed, tagged and Bitcoin-timestamped before unsealing; Paul's pre-unsealing decisions were committed and pushed first (D-115 amendment, commit 0a35360). Details are in `validation/litbench/<test>/score.json`; the calibration card lists them under `literature_benchmarks`.
+
+| Test | Paper | Glassbox (median, 80% range) | Result |
+|---|---|---|---|
+| T2 Chicago TOD — the transit-upzoning scenario's first test | 0.33 units per district-quarter, 95% interval −13.0 to 13.7 (no detectable effect) | 0.102 (0.015–0.246) per district-quarter, /16 districts; sensitivity /32: 0.051 (0.008–0.123) | Consistent with the null; weak test |
+| T5 Houston lot size (tuning) | 182 townhouse units beyond the Inner Loop, 2007–2020 completions; no interval | 2,905 (1,087–6,620) homes on split lots, 2014–2020 permits | Miss: about 16× too high |
+| T9 Saiz elasticities — uninformative by construction | per-metro elasticities, 0.60–5.45 | R_m 0.046–0.055 across 93 metros | Spearman 0.12, 90% interval −0.05 to 0.28: FLAG under the rule, but uninformative |
+
+**T2.** The paper finds no detectable change in new homes permitted on land upzoned in 2013, compared with land upzoned in 2015. Glassbox's increment is small and positive. Its median and its whole 80% range sit inside the paper's 95% interval, on both the /16 and the /32 count, so it matches the "no detectable effect" rule; no ratio is scored because the paper's interval contains zero. This is a weak test: the paper's interval is about 130 times Glassbox's median, so it cannot tell a small positive effect from zero. Gaps in method: the paper compares with parcels treated two years later, Glassbox with its own no-reform baseline; parcels by zoning district against tract disks; city permit notes against a county model; Glassbox's increment falls entirely in 2015. The spec's Q of 8.46 was a slip; 8.137 (743 days) was kept before unsealing.
+
+**T5 (tuning).** The paper counts 182 townhouse units built beyond the Inner Loop from 2007 to 2020 on lots split from homes. Glassbox's lot-size scenario gives 2,905 homes on split lots for 2014–2020, about 16 times as many; its lowest reported variant (net of demolitions and of homes built anyway) is still about 8 times as many, and every p10 is above the paper's count. The longer paper window makes the gap larger, not smaller. The paper counts completions and misses subdivisions before 2005, and it leaves out small-lot homes on vacant land; these may explain part of the gap but not a factor of 16 on their own. The same run fitted Houston's total single-family permits (D-098), so this is a miss on the mechanism, not on the total. Reported as a miss; any change waits until every benchmark is scored and then goes through the normal experiment process.
+
+**T9.** The rank correlation between Glassbox's response to a demand shock and Saiz's supply elasticities is 0.12, with a 90% interval from −0.05 to 0.28. Under the spec's rule that is a FLAG. It says nothing about structure, though: in the current model the shock works through one multiplier shared by every county, so metro responses barely differ (0.046–0.055). A better check for later would use an outcome Glassbox does not take as an input, such as observed permit growth after price shocks by metro.
+
+**Still to score:** T3 (Austin, tuning) waits for the Bitcoin confirmation of its ratio proof; S8 (UC San Diego ADU study) waits for publication.
