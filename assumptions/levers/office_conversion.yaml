@@ -1,0 +1,439 @@
+version: lever-office-conversion-v2
+# P1 lever 7, office-to-residential conversion with public gap funding (E-091, D-127; inputs replaced and subsidy layers
+# added by E-092, D-128). Read ONLY when cli/run.ts gets --office-conversion market|cap_pdcp|budget_pdcp|full_gap
+# (optional --office-conversion-layers none|all|fed_htc,pa_htc,lihtc,lerta); this sub-folder is not loaded with
+# assumptions/*.yaml, so no other run changes. Pennsylvania only (downtown Pittsburgh and Center City Philadelphia);
+# other states, New Hampshire included, are not estimated.
+# Method cited: Gupta, Martinez and Van Nieuwerburgh, "Converting brown offices to green apartments" (The Hamilton
+# Project, 2023): a building converts when acquisition + conversion cost is covered by the finished apartments' value at
+# the required return. Paul (2026-10-17): the paper is cited for this method only; none of its figures is used (D-128).
+# Source terms (read 2026-10-17; docs/DATA_PROVENANCE.md). No report is stored in the repository.
+#   - Allegheny Institute for Public Policy: "All rights reserved"; no citation terms on the site. Figures cited.
+#   - Harvard JCHS: no site terms page; its copyright permission form covers reprinting or extracting text, charts or
+#     tables. Reading the public slide deck and citing two figures with attribution is not reprinting; the slide PDF
+#     was fetched to a temporary folder, read, and deleted (D-128).
+#   - U.S. Census Bureau (ACS), HUD (MTSP income limits), U.S. Code (govinfo), Pennsylvania General Assembly and URA:
+#     public government works or official pages.
+#   - City of Philadelphia OPA property data (OpenDataPhilly, "City of Philadelphia License": as-is, public use):
+#     aggregate queries only.
+parameters:
+  # ---------------------------------------------------------------- conversion cost per gross square foot (building level)
+  - id: oc_cost_body_min
+    label: "Conversion cost, typical (shallow-floor) buildings: lowest, USD per gross square foot (hard and soft, excluding acquisition and financing)"
+    value: 150
+    distribution: { type: fixed }
+    units: USD per gross sq ft
+    source: Judgment set by Paul (2026-10-17), checked against published figures
+    citation: >-
+      Paul's instruction: about 150-300 USD per sq ft centred near 200. The Allegheny Institute's Pittsburgh example
+      (policy brief, 2024-10-10) assumes 150 USD per sq ft, which it calls low against national levels.
+    rationale: >-
+      The lower end of the body of the building-level cost distribution. The distribution describes buildings within a
+      market: within a draw, each building's cost is a point on it.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: oc_cost_body_mode
+    label: "Conversion cost, typical buildings: most likely value, USD per gross square foot"
+    value: 200
+    distribution: { type: uniform, min: 185, max: 215 }
+    units: USD per gross sq ft
+    source: Judgment set by Paul (2026-10-17); checked against Harvard JCHS (2026-07-22 slides, slide 10)
+    citation: >-
+      Paul: centred near 200. JCHS event slides "Home from Work" (2026-07-22), slide 10, one conversion of two buildings
+      (Park + Ford): 199 and 205 USD per gross sq ft (verified D-128). Uncertainty about the centre (185-215) is judgment.
+    rationale: The mode of a right-skewed triangular body (150 / mode / 300); body median about 210.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: oc_cost_body_max
+    label: "Conversion cost, typical buildings: highest, USD per gross square foot"
+    value: 300
+    distribution: { type: fixed }
+    units: USD per gross sq ft
+    source: Judgment set by Paul (2026-10-17)
+    citation: "Paul: upper end about 300 USD per sq ft."
+    rationale: Upper end of typical buildings; deeper-floor buildings are the separate tail below.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: oc_cost_deep_min
+    label: "Conversion cost, deep-floor buildings (light wells, re-planned cores): lowest, USD per gross square foot"
+    value: 250
+    distribution: { type: fixed }
+    units: USD per gross sq ft
+    source: Judgment set by Paul (2026-10-17)
+    citation: "Paul: a tail to about 400 USD per sq ft for deep-floor buildings. Shape (250 / 300 / 400) is judgment."
+    rationale: Deep floor plates need light wells or re-planned cores; the tail overlaps the body's upper end.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: oc_cost_deep_mode
+    label: "Conversion cost, deep-floor buildings: most likely value, USD per gross square foot"
+    value: 300
+    distribution: { type: fixed }
+    units: USD per gross sq ft
+    source: Judgment
+    citation: judgment
+    rationale: Shape of the tail component; its mean is about 317.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: oc_cost_deep_max
+    label: "Conversion cost, deep-floor buildings: highest, USD per gross square foot"
+    value: 400
+    distribution: { type: fixed }
+    units: USD per gross sq ft
+    source: Judgment set by Paul (2026-10-17)
+    citation: "Paul: tail to about 400 USD per sq ft."
+    rationale: Upper end of the tail.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: oc_deep_floor_share
+    label: "Share of the convertible stock (gross square feet) in deep-floor buildings that take the tail cost"
+    value: 0.2
+    distribution: { type: uniform, min: 0.1, max: 0.35 }
+    units: share of convertible gross sq ft
+    source: Judgment
+    citation: judgment; no public measure of floor-plate depth for Pennsylvania office stock was found
+    rationale: At 0.2 the building-level distribution has its mode at 200, median about 225 and 90th percentile about 313.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: oc_gsf_per_home
+    label: "Gross square feet of converted building per home"
+    value: 1100
+    distribution: { type: triangular, min: 950, mode: 1100, max: 1250 }
+    units: gross sq ft per home
+    source: Harvard Joint Center for Housing Studies, "Home from Work" event slides (2026-07-22), slide 10; range judgment
+    citation: >-
+      One conversion of two buildings: cost per home 243,028 and 201,368 USD at 205 and 199 USD per gross sq ft, i.e.
+      about 1,185 and 1,012 gross sq ft per home (our division). Widened by judgment (one project).
+    rationale: Replaces the earlier net-unit-size and efficiency inputs (D-128).
+    evidence: derived
+    last_reviewed: 2026-10-17
+
+  # ---------------------------------------------------------------- acquisition (market level, per draw)
+  - id: oc_acq_psf_pittsburgh
+    label: "Downtown Pittsburgh: price to acquire a distressed office building for conversion, USD per square foot"
+    value: 70
+    distribution: { type: uniform, min: 45, max: 95 }
+    units: USD per sq ft
+    source: >-
+      Allegheny Institute for Public Policy, "Converting office space to residential poses significant challenges",
+      policy brief, 2024-10-10 (upper end); lower end derived from Philadelphia public sales (oc_acq_psf_philadelphia)
+    citation: >-
+      The brief: recent class B sales (not counting 2022 and 2023) about 95 USD per sq ft, against about 125 before
+      COVID. Lower end 45 = 95 × the Philadelphia ratio of the 10th percentile to the median of 2022-2026 Center City
+      office sales (45 ÷ 95).
+    rationale: >-
+      Distressed buildings, the conversion candidates, sell below the recent class B average. Per office sq ft treated
+      as per gross sq ft (a small bias over on cost).
+    evidence: derived
+    last_reviewed: 2026-10-17
+
+  - id: oc_acq_psf_philadelphia
+    label: "Center City Philadelphia: price to acquire a distressed office building for conversion, USD per square foot"
+    value: 70
+    distribution: { type: uniform, min: 45, max: 95 }
+    units: USD per sq ft of building area
+    source: >-
+      City of Philadelphia, Office of Property Assessment property data (OpenDataPhilly; phl.carto.com table
+      opa_properties_public), aggregate query 2026-10-17 (validation/office_stock.json)
+    citation: >-
+      13 sales of office buildings (building codes 'OFF BLD', over 20,000 sq ft) in ZIP 19102, 19103, 19106 and 19107 since
+      2022-01-01 above 100,000 USD: sale price per sq ft of building area 10th percentile 45, median 95, 90th 210.
+    rationale: Distressed candidates take the lower half (10th percentile to median); the upper tail is occupied buildings.
+    evidence: derived
+    last_reviewed: 2026-10-17
+
+  # ---------------------------------------------------------------- finished value (market level, per draw)
+  - id: oc_rent_month_pittsburgh
+    label: "Downtown Pittsburgh: monthly gross rent of a converted home (new-construction downtown rents)"
+    value: 2214
+    distribution: { type: triangular, min: 1581, mode: 2214, max: 2457 }
+    units: USD per home per month (gross rent)
+    source: U.S. Census Bureau, ACS 2020-2024 5-year, B25111 median gross rent by year structure built (validation/downtown_rents.json; pipeline/downtown_rents.py)
+    citation: "Allegheny County tracts 201 and 203: medians for homes built 2010-2019 and 2020 or later: 1,581, 2,214, 2,457 USD."
+    rationale: Replaces the citywide two-bedroom average (Paul, 2026-10-17). Three tract medians only; 2020-2024 dollars.
+    evidence: derived
+    last_reviewed: 2026-10-17
+
+  - id: oc_rent_month_philadelphia
+    label: "Center City Philadelphia: monthly gross rent of a converted home (new-construction Center City rents)"
+    value: 2348
+    distribution: { type: triangular, min: 1770, mode: 2348, max: 2753 }
+    units: USD per home per month (gross rent)
+    source: U.S. Census Bureau, ACS 2020-2024 5-year, B25111 (as above)
+    citation: "Philadelphia County tracts 1-12: ten unsuppressed medians for homes built 2010 or later; 10th percentile 1,770, median 2,348, 90th 2,753 USD."
+    rationale: Replaces the earlier figure (D-128).
+    evidence: derived
+    last_reviewed: 2026-10-17
+
+  - id: oc_conversion_premium
+    label: "Return a conversion needs above the small-builder premium (longer build, lease-up and structural surprises)"
+    value: 0.01
+    distribution: { type: uniform, min: 0.0, max: 0.02 }
+    units: decimal per year
+    source: Judgment
+    citation: judgment
+    rationale: >-
+      Required yield on cost = 10-year Treasury (H.15, as every scenario) + risk_premium_small_builder + this premium;
+      the finished value per home is net operating income ÷ that yield.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: oc_carry_share
+    label: "Financing and carrying cost during conversion and lease-up, as a share of acquisition + conversion cost"
+    value: 0.08
+    distribution: { type: uniform, min: 0.05, max: 0.12 }
+    units: share
+    source: Judgment
+    citation: judgment
+    rationale: Interest on the money tied up before the building earns rent (about two to four years).
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  # ---------------------------------------------------------------- convertible stock and pace
+  - id: oc_stock_base_gsf_pittsburgh
+    label: "Downtown Pittsburgh: class B office inventory, square feet (Q3 2025)"
+    value: 5350000
+    distribution: { type: fixed }
+    units: sq ft
+    source: Allegheny Institute for Public Policy, "Downtown office vacancy rates remain stubbornly high", 2026-01-14
+    citation: "Downtown class B inventory 6.0 million sq ft (Q3 2024) and 5.35 million (Q3 2025); class B vacancy 34.5%."
+    rationale: The pool conversions come from; 125 elevator-office parcels in wards 1-2 (WPRDC count queries, validation/office_stock.json) for scale.
+    evidence: sourced
+    last_reviewed: 2026-10-17
+
+  - id: oc_stock_share_pittsburgh
+    label: "Downtown Pittsburgh: share of the class B inventory that is physically convertible"
+    value: 0.35
+    distribution: { type: triangular, min: 0.2, mode: 0.35, max: 0.6 }
+    units: share
+    source: Judgment
+    citation: judgment; the 2024 downtown plan's five conversion projects and the PDCP's 325 homes sit inside the resulting range
+    rationale: About 1.1-3.2 million sq ft.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: oc_stock_base_gsf_philadelphia
+    label: "Center City Philadelphia: office buildings built before 1980, square feet of building area"
+    value: 29487515
+    distribution: { type: fixed }
+    units: sq ft
+    source: City of Philadelphia OPA property data, aggregate query 2026-10-17 (validation/office_stock.json)
+    citation: "140 office buildings (codes 'OFF BLD', over 20,000 sq ft) in ZIP 19102, 19103, 19106, 19107: 46.7 million sq ft, 29.5 million built before 1980."
+    rationale: Older buildings are the usual conversion candidates.
+    evidence: derived
+    last_reviewed: 2026-10-17
+
+  - id: oc_stock_share_philadelphia
+    label: "Center City Philadelphia: share of pre-1980 office floor area that is physically convertible"
+    value: 0.1
+    distribution: { type: triangular, min: 0.05, mode: 0.1, max: 0.2 }
+    units: share
+    source: Judgment
+    citation: judgment
+    rationale: About 1.5-5.9 million sq ft.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: oc_pace_per_year
+    label: "Share of the convertible stock that would pencil which starts conversion each year"
+    value: 0.08
+    distribution: { type: uniform, min: 0.04, max: 0.12 }
+    units: share per year
+    source: Judgment anchored on Pittsburgh's programme record
+    citation: >-
+      URA's Downtown Conversion Program funded about 325 homes in five projects from its 2023 launch to September 2025
+      (statute register PGH-URA-PDCP-2023), about 120 homes a year.
+    rationale: Owners, lenders and contractors limit how fast feasible buildings convert; capped so no more than the stock converts.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  # ---------------------------------------------------------------- subsidy layers (E-092)
+  - id: oc_historic_share_pittsburgh
+    label: "Downtown Pittsburgh: share of convertible floor area in certified historic structures (eligible for the historic credits)"
+    value: 0.5
+    distribution: { type: uniform, min: 0.3, max: 0.7 }
+    units: share
+    source: Judgment
+    citation: judgment; the National Park Service and PHMC listings were not counted building by building
+    rationale: Much of the older downtown stock lies in National Register districts; eligibility needs listing or a contributing status.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: oc_historic_share_philadelphia
+    label: "Center City Philadelphia: share of convertible floor area in certified historic structures"
+    value: 0.5
+    distribution: { type: uniform, min: 0.3, max: 0.7 }
+    units: share
+    source: Judgment
+    citation: judgment
+    rationale: As Pittsburgh.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: oc_qre_share
+    label: "Qualified rehabilitation expenditures as a share of conversion cost (acquisition excluded)"
+    value: 0.875
+    distribution: { type: uniform, min: 0.8, max: 0.95 }
+    units: share
+    source: Judgment on 26 U.S.C. 47(c)(2) (register US-IRC47-2024)
+    citation: judgment; QREs exclude acquisition and enlargement, and some site and furnishing costs
+    rationale: Applies to both historic credits (72 P.S. 1702-H defines Pennsylvania's qualified expenditures by 47(c)(2)).
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: oc_fed_htc_price
+    label: "Equity raised per dollar of federal historic credit"
+    value: 0.875
+    distribution: { type: uniform, min: 0.8, max: 0.95 }
+    units: USD per credit dollar
+    source: Judgment
+    citation: judgment; credits are taken over five years (47(a)) and sold to investors below face
+    rationale: Public cost counts the face value; the developer receives this share.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: oc_pa_htc_price
+    label: "Equity raised per dollar of Pennsylvania historic preservation tax credit"
+    value: 0.8
+    distribution: { type: uniform, min: 0.7, max: 0.9 }
+    units: USD per credit dollar
+    source: Judgment
+    citation: judgment
+    rationale: State credits are sold or passed through (1705-H, 1706-H).
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: oc_homes_per_project
+    label: "Homes per conversion project (spreads per-project caps: Pennsylvania's 500,000 USD a year per taxpayer, LERTA's 250,000 a year per taxing body)"
+    value: 140
+    distribution: { type: triangular, min: 65, mode: 140, max: 225 }
+    units: homes per project
+    source: URA (PDCP awards) and Allegheny Institute (2024-12-11 brief on the downtown plan)
+    citation: "PDCP: 325 homes in five projects (65 each); the 2024 plan: about 1,000 homes in seven projects (about 140); Gulf Tower 225 apartments."
+    rationale: One taxpayer per project; the Pennsylvania credit cap per project-year is assumed binding once.
+    evidence: derived
+    last_reviewed: 2026-10-17
+
+  - id: oc_lihtc_price
+    label: "Equity raised per dollar of 4% low-income housing tax credit"
+    value: 0.875
+    distribution: { type: uniform, min: 0.8, max: 0.95 }
+    units: USD per credit dollar
+    source: Judgment
+    citation: judgment
+    rationale: Credits run ten years; public cost counts the face value.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: oc_lihtc_basis_boost
+    label: "LIHTC eligible-basis boost for a qualified census tract or difficult development area (1 = none, 1.3 = full)"
+    value: 1.15
+    distribution: { type: uniform, min: 1.0, max: 1.3 }
+    units: multiplier
+    source: 26 U.S.C. 42(d)(5)(B) (register US-IRC42-2024) for the 1.3 ceiling; whether each building's tract qualifies is judgment
+    citation: "Statute: 130% in a designated QCT or DDA. The downtown tracts' designations were not checked."
+    rationale: Uniform between no boost and the full boost.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: oc_rent_limit60_pittsburgh
+    label: "Pittsburgh: LIHTC rent limit at 60% AMI for a two-bedroom home (3 persons), monthly gross rent"
+    value: 1491
+    distribution: { type: fixed }
+    units: USD per month
+    source: HUD, FY2026 Multifamily Tax Subsidy Project income limits (MTSP-Data-FY26.xlsx), Pittsburgh, PA HUD Metro FMR Area
+    citation: "60% limit for 3 persons 59,640 USD; rent limit = 30% ÷ 12 (26 U.S.C. 42(g)(2)(A)) = 1,491."
+    rationale: Two-bedroom limit at 1.5 persons per bedroom.
+    evidence: derived
+    last_reviewed: 2026-10-17
+
+  - id: oc_rent_limit50_pittsburgh
+    label: "Pittsburgh: rent limit at 50% AMI for a two-bedroom home (3 persons), monthly (LERTA set-aside)"
+    value: 1242.5
+    distribution: { type: fixed }
+    units: USD per month
+    source: HUD FY2026 MTSP income limits (as above)
+    citation: "50% limit for 3 persons 49,700 USD; × 30% ÷ 12 = 1,242.50."
+    rationale: LERTA's lighter housing option (10% of homes at or below 50% AMI).
+    evidence: derived
+    last_reviewed: 2026-10-17
+
+  - id: oc_rent_limit60_philadelphia
+    label: "Philadelphia: LIHTC rent limit at 60% AMI for a two-bedroom home (3 persons), monthly gross rent"
+    value: 1657.5
+    distribution: { type: fixed }
+    units: USD per month
+    source: HUD FY2026 MTSP income limits, Philadelphia-Camden-Wilmington, PA-NJ-DE-MD MSA
+    citation: "60% limit for 3 persons 66,300 USD; × 30% ÷ 12 = 1,657.50."
+    rationale: As Pittsburgh.
+    evidence: derived
+    last_reviewed: 2026-10-17
+
+  - id: oc_rent_limit50_philadelphia
+    label: "Philadelphia: rent limit at 50% AMI for a two-bedroom home (3 persons), monthly (not used: LERTA is Pittsburgh's)"
+    value: 1381.25
+    distribution: { type: fixed }
+    units: USD per month
+    source: HUD FY2026 MTSP income limits (as above)
+    citation: "50% limit for 3 persons 55,250 USD; × 30% ÷ 12 = 1,381.25."
+    rationale: Kept for symmetry; Philadelphia's own abatement is not modeled.
+    evidence: derived
+    last_reviewed: 2026-10-17
+
+  - id: oc_lerta_mills
+    label: "Pittsburgh: combined real estate tax rate the Downtown LERTA abates (City, Pittsburgh Public Schools, Allegheny County), mills"
+    value: 26.8
+    distribution: { type: uniform, min: 26.35, max: 27.31 }
+    units: mills (USD per 1,000 USD of assessed value)
+    source: City of Pittsburgh Property Tax Worksheet (City 9.67, updated 2026-01-28); Allegheny County municipal profiles (County 6.43, 2026); school district 10.25-10.457 (2025 and 2026, as reported by WESA; not read on an official page)
+    citation: "9.67 + 6.43 + 10.25 = 26.35; upper end adds the 2026 school rate (10.457) and the city's parks and library levies (0.75)."
+    rationale: The school rate is secondary only; the spread is small.
+    evidence: derived
+    last_reviewed: 2026-10-17
+
+  - id: oc_lerta_assessment_ratio
+    label: "Assessed value added by a conversion ÷ (finished value − acquisition price)"
+    value: 0.8
+    distribution: { type: uniform, min: 0.6, max: 1.0 }
+    units: ratio
+    source: Judgment
+    citation: judgment; Allegheny County assesses at a 2012 base year, so new improvements may be entered below market value
+    rationale: "The abated amount is the tax on the improvement only (URA, 2024-02-21: existing taxes are not abated)."
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  # ---------------------------------------------------------------- programme variants
+  - id: oc_grant_cap_usd
+    label: "cap_pdcp variant: largest gap grant per home, USD (the Pittsburgh Downtown Conversion Program's average award)"
+    value: 50692
+    distribution: { type: triangular, min: 45139, mode: 50692, max: 53456 }
+    units: USD per home
+    source: >-
+      Urban Redevelopment Authority of Pittsburgh press releases 2024-04-09 and 2025-09-09 (statute register
+      PGH-URA-PDCP-2023: PDCP claim verified, entry overall corrected)
+    citation: >-
+      4.875 million USD for 108 homes (2024: 45,139 a home) and up to 11.6 million USD for 217 homes (2025: 53,456 a
+      home); pooled 16.475 million for 325 homes (50,692).
+    rationale: The programme's own award per home, one layer among several.
+    evidence: derived
+    last_reviewed: 2026-10-17
+
+  - id: oc_budget_usd
+    label: "budget_pdcp variant: public budget over the five reported years, USD (Pennsylvania)"
+    value: 16475000
+    distribution: { type: fixed }
+    units: USD over five years
+    source: URA press releases 2024-04-09 and 2025-09-09 (as above)
+    citation: >-
+      The PDCP's committed awards, 4.875 + 11.6 million USD; URA says they obligate all of its existing PDCP funding.
+      The state's 22 million of 62.6 million USD (2024) is NOT used: it funds five mixed-use projects, not conversions
+      only (D-105 correction).
+    rationale: A stated scenario, a programme the size of Pittsburgh's committed so far, run statewide (both markets compete for it).
+    evidence: derived
+    last_reviewed: 2026-10-17

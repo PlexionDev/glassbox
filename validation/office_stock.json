@@ -1,0 +1,73 @@
+{
+ "what": "Allegheny County parcels by office use code: downtown Pittsburgh (wards 1 and 2) and county-wide (E-091)",
+ "source": "Allegheny County Office of Property Assessments via WPRDC, 'Allegheny County Property Assessments' (API resource); dataset licence Creative Commons CCZero",
+ "dataset": "https://data.wprdc.org/dataset/property-assessments",
+ "resource_id": "65855e14-549e-4992-b5be-d629afc676fa",
+ "licence": "CC0 (Creative Commons CCZero, per the dataset's CKAN metadata)",
+ "retrieved": "2026-10-17",
+ "method": "CKAN datastore_search, exact filters on MUNICODE and USEDESC, limit=0: the service's total only; no records kept",
+ "rows": [
+  {
+   "use": "OFFICE-ELEVATOR -3 + STORIES",
+   "downtown_wards_1_2": 125,
+   "by_ward": {
+    "101": 61,
+    "102": 64
+   },
+   "county": 431
+  },
+  {
+   "use": "OFFICE-WALKUP -3 + STORIES",
+   "downtown_wards_1_2": 24,
+   "by_ward": {
+    "101": 20,
+    "102": 4
+   },
+   "county": 156
+  },
+  {
+   "use": "OFFICE - 1-2 STORIES",
+   "downtown_wards_1_2": 33,
+   "by_ward": {
+    "101": 22,
+    "102": 11
+   },
+   "county": 1623
+  },
+  {
+   "use": "CONDOMINIUM OFFICE BUILDING",
+   "downtown_wards_1_2": 42,
+   "by_ward": {
+    "101": 4,
+    "102": 38
+   },
+   "county": 147
+  }
+ ],
+ "use_in_model": "scale check only for Pittsburgh (parcels are not buildings; the table has no commercial floor area or class); the stock is the Allegheny Institute's class B inventory \u00d7 a judgment share (E-092)",
+ "philadelphia": {
+  "source": "City of Philadelphia, Office of Property Assessment, opa_properties_public via phl.carto.com (OpenDataPhilly)",
+  "licence": "City of Philadelphia License (OpenDataPhilly): as-is, public use; aggregate queries only",
+  "filter": "zip_code IN ('19102','19103','19106','19107') AND building_code_description ILIKE 'OFF BLD%' AND total_livable_area > 20000",
+  "queries": {
+   "stock": {
+    "sql": "SELECT count(*) n, sum(total_livable_area) sqft, sum(CASE WHEN year_built::int < 1980 THEN total_livable_area ELSE 0 END) sqft_pre1980 FROM opa_properties_public WHERE zip_code IN ('19102','19103','19106','19107') AND building_code_description ILIKE 'OFF BLD%' AND total_livable_area > 20000",
+    "result": {
+     "n": 140,
+     "sqft": 46701070,
+     "sqft_pre1980": 29487515
+    }
+   },
+   "sales_since_2022": {
+    "sql": "SELECT count(*) n, percentile_cont(0.1) WITHIN GROUP (ORDER BY sale_price/total_livable_area) p10, percentile_cont(0.5) WITHIN GROUP (ORDER BY sale_price/total_livable_area) p50, percentile_cont(0.9) WITHIN GROUP (ORDER BY sale_price/total_livable_area) p90 FROM opa_properties_public WHERE zip_code IN ('19102','19103','19106','19107') AND building_code_description ILIKE 'OFF BLD%' AND total_livable_area > 20000 AND sale_date >= '2022-01-01' AND sale_price > 100000",
+    "result": {
+     "n": 13,
+     "p10": 45.16,
+     "p50": 95.37,
+     "p90": 209.55
+    }
+   }
+  },
+  "use_in_model": "oc_stock_base_gsf_philadelphia (pre-1980 floor area) and oc_acq_psf_philadelphia (10th percentile to median sale price per sq ft)"
+ }
+}
