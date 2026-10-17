@@ -10,7 +10,7 @@
  *              density class) × coverage (sewer, growth areas: density-class shares) × the share where the cap
  *              binds (local minimum above it, no covenant barring a split);
  *           M5 the partially pooled split rate (E-099: splits per 1,000 eligible lot-years from places with published
- *              split counts, by home-value band; a county borrows its band's prior), ramped;
+ *              split counts, similarity-weighted by home value and density, E-102), ramped;
  *           M2 more homes per split lot spread the land cost: the county's own split pro forma at this cap's homes per
  *              lot vs at Houston's shifts the share of lots where a split pencils (pencilAfterCostRatio, σ).
  *              Homes per split lot is one parameter for every cap (the lot bins show about 3 homes per splittable
@@ -101,16 +101,37 @@ export const roundHomes = (x: number, max = 4) => Math.min(max, Math.max(2, Math
 /**
  * E-099 (Paul's principle: one mechanism everywhere, place-specific inputs, partial pooling). The split rate is a
  * lognormal draw matched to an empirical-Bayes Gamma (pipeline/e099_pool.py): splits per 1,000 eligible lot-years at
- * maturity = exp(mu + sigma z). In the lever every county borrows its value band's prior (no county has county-level
- * split counts); a place with local counts uses its posterior through the same transform (the case path, via its
- * overlay). Bands: home value relative to the U.S. median, lower or higher.
+ * maturity = exp(mu + sigma z). In the lever every county takes its similarity-weighted prior (E-102; no county has
+ * county-level split counts); a place with local counts uses its posterior through the same transform (the case path,
+ * via its overlay).
  */
 export function pooledSplitsPer1000(mu: number, sigma: number, z: number): number {
   return Math.exp(mu + sigma * z);
 }
-export type ValueBand = "lower" | "higher";
-export function valueBand(medianValue: number, usMedian: number, ratio: number): ValueBand {
-  return medianValue / usMedian >= ratio ? "higher" : "lower";
+
+/**
+ * E-102 (Paul, 2026-10-17): similarity-weighted pooling replaces E-099's value bands. A place's prior mean is the
+ * exposure-weighted kernel average of the places with split counts: m = sum k y / sum k E, k = exp(-d^2 / (2 h^2)),
+ * d^2 = sum_f w_f ((x_f - x_f,i) / s_f)^2 over the features (log home value / U.S. median; log density of the tract
+ * holding the median home); the prior is Gamma(alpha, alpha / m), matched to a lognormal for drawing. Same formulas
+ * as pipeline/e102_evidence.py (validation/split_rate_evidence.json).
+ */
+export type SplitFeature = "log_value_ratio" | "log_density";
+export interface SplitEvidencePlace { name: string; y: number; E: number; log_value_ratio: number; log_density: number }
+export interface SplitSimilaritySettings { weights: Record<SplitFeature, number>; scales: Record<SplitFeature, number>; bandwidth: number; alpha: number }
+export function similarityPrior(places: SplitEvidencePlace[], x: Record<SplitFeature, number>, s: SplitSimilaritySettings, exclude?: string): { meanPer1000: number; mu: number; sigma: number } {
+  let num = 0, den = 0;
+  for (const p of places) {
+    if (p.name === exclude) continue;
+    let d2 = 0;
+    for (const f of Object.keys(s.weights) as SplitFeature[]) d2 += s.weights[f] * ((x[f] - p[f]) / s.scales[f]) ** 2;
+    const k = Math.exp(-d2 / (2 * s.bandwidth ** 2));
+    num += k * p.y;
+    den += k * p.E;
+  }
+  if (!(den > 0) || !(num > 0)) throw new Error("similarityPrior: no weight on places with splits");
+  const m = num / den, s2 = Math.log(1 + 1 / s.alpha);
+  return { meanPer1000: m * 1000, mu: Math.log(m * 1000) - s2 / 2, sigma: Math.sqrt(s2) };
 }
 
 export function runLotSizeCap(args: {
@@ -127,6 +148,8 @@ export function runLotSizeCap(args: {
   treasury10y: number;
   /** Share of each county's single-family homes inside covered places (tx_sb15), by geoid; missing = 0. */
   placeShare?: Map<string, number>;
+  /** E-102: each county's pooled split-rate prior (lognormal mu, sigma of splits per 1,000 eligible lot-years, per draw), by geoid. */
+  splitPrior: Map<string, { mu: Float64Array; sigma: Float64Array }>;
   rateShift?: number;
   costFactor?: number;
   premiumShift?: number;
@@ -157,9 +180,8 @@ export function runLotSizeCap(args: {
   };
 
   // ---------------------------------------------------------------- channel 1: lot splits (E-071 mechanism)
-  // E-099: pooled split rates by value band (splits per 1,000 eligible lot-years); z shared by every county in a draw.
-  const zRate = g("lsc_split_rate_z"), usMedian = g("lsc_us_median_value"), bandRatio = g("lsc_value_band_ratio");
-  const bandMu = { lower: g("lsc_pool_mu_lower"), higher: g("lsc_pool_mu_higher") }, bandSigma = { lower: g("lsc_pool_sigma_lower"), higher: g("lsc_pool_sigma_higher") };
+  // E-099/E-102: pooled split rates (splits per 1,000 eligible lot-years), each county's similarity-weighted prior; z shared by every county in a draw.
+  const zRate = g("lsc_split_rate_z");
   const uHraw = g("lsc_houston_homes_per_split_lot");
   const uVraw = g("lsc_homes_per_split_lot");
   const anchor = g("lsc_share_penciling_split");
@@ -191,8 +213,9 @@ export function runLotSizeCap(args: {
       m2[i]![d] = yV > 0 && yH > 0 ? pencilAfterCostRatio(anchor[d]!, yV / yH, sigma[d]!) / anchor[d]! : 0;
       // Houston's rate is homes per lot at Houston's yield: projects per lot = rateH ÷ uH; here each project builds uV.
       // Homes per 1,000 eligible lots a year at Houston's homes per split = splits x uH (projects per lot = splits).
-      const band = valueBand(c.medianValue, usMedian[d]!, bandRatio[d]!);
-      const rateH = pooledSplitsPer1000(bandMu[band][d]!, bandSigma[band][d]!, zRate[d]!) * uH;
+      const prior = args.splitPrior.get(c.geoid);
+      if (!prior) throw new Error(`lot-size cap: no pooled split-rate prior for ${c.geoid}`);
+      const rateH = pooledSplitsPer1000(prior.mu[d]!, prior.sigma[d]!, zRate[d]!) * uH;
       rate[d] = rateH * (uV / uH) * m2[i]![d]!;
       if (c.medianValue > 0 && c.medianGrossRent > 0) eligibleTotal[d]! += (c.eligibleLotsDraws?.[d] ?? c.sfDetached) * share[d]! * (c.reformReach?.lots ?? 1);
     }

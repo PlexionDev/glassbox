@@ -484,6 +484,13 @@
       "decision": "D-135",
       "note": "Partial pooling: T5's like-for-like count is the Houston beyond-Loop place's local evidence (weight 1.00). In-sample 98 (80% 53-166) vs like-for-like 116; not a test of the mechanism. Out-of-sample: SB 9 first-year gate (leave-one-out) PASS on no overshoot, median 2.5x observed.",
       "result_file": "validation/experiments/e099/result.json"
+     },
+     "e102": {
+      "experiment": "E-102",
+      "decision": "D-139",
+      "note": "Similarity-weighted pooling replaces the value bands; T5 unchanged at 99 (53-167); still a tuning case, calibrated E-099.",
+      "result_file": "validation/experiments/e102/result.json",
+      "sb9_gate": "leave-one-out no-overshoot PASS (p10 24.7, p50 122.5 vs 100)"
      }
     }
    },

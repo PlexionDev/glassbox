@@ -1,0 +1,31 @@
+{
+ "experiment": "E-102",
+ "decision": "D-139",
+ "check": "SB 9 first-year lot splits, 13 cities, leave-one-out similarity-weighted rates",
+ "observed_applications": 100.0,
+ "estimated_total": {
+  "p10": 24.7,
+  "p50": 122.5,
+  "p90": 605.7
+ },
+ "ratio_p50_to_observed": 1.23,
+ "per_city_loo_prior_mean_per_1000": {
+  "Anaheim city": 1.3735,
+  "Bakersfield city": 0.7832,
+  "Berkeley city": 1.4617,
+  "Burbank city": 1.5206,
+  "Danville town": 1.1402,
+  "Long Beach city": 1.55,
+  "Los Angeles city": 1.6705,
+  "Sacramento city": 1.1998,
+  "San Diego city": 1.3345,
+  "San Francisco city": 1.6751,
+  "San Jose city": 1.4614,
+  "Santa Maria city": 0.9847,
+  "Saratoga city": 1.2405
+ },
+ "primary_rule": "PASS if observed >= p10 (no overshoot; gating)",
+ "primary": "PASS",
+ "secondary_rule": "two-sided: p10 <= observed <= p90 (reported only; not outside the pooled data)",
+ "secondary": "PASS"
+}

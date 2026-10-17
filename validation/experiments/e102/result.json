@@ -1,0 +1,84 @@
+{
+ "experiment": "E-102",
+ "decision": "D-139",
+ "verdict": "PASS on every gating rule (adopted, pending review)",
+ "pa_nh_prior": {
+  "units": "splits per 1,000 eligible lot-years at maturity; lognormal median = 0.50 x mean (alpha 0.333)",
+  "before_E099": {
+   "every_county": {
+    "mean": 0.88,
+    "median": 0.4
+   }
+  },
+  "after_E102": {
+   "PA": {
+    "county_mean_median": 0.084,
+    "county_mean_range": [
+     0.044,
+     1.865
+    ],
+    "sf_weighted_mean": 0.414,
+    "sf_weighted_median": 0.207
+   },
+   "NH": {
+    "county_mean_median": 0.101,
+    "county_mean_range": [
+     0.048,
+     0.574
+    ],
+    "sf_weighted_mean": 0.256,
+    "sf_weighted_median": 0.128
+   }
+  }
+ },
+ "t5_in_sample_tuning": {
+  "before_E099": "98 (53-166)",
+  "after_E102": {
+   "gross": {
+    "p10": 53,
+    "p50": 99,
+    "p90": 167
+   },
+   "run_id": "4cd8fcf0a021"
+  }
+ },
+ "sb9_gate": {
+  "observed": 100,
+  "estimated_total": {
+   "p10": 24.7,
+   "p50": 122.5,
+   "p90": 605.7
+  },
+  "ratio_p50_to_observed": 1.23,
+  "primary_no_overshoot": "PASS",
+  "secondary_two_sided": "PASS",
+  "note": "neither is a check outside the pooled data"
+ },
+ "lever2": {
+  "PA_ks_sb418": {
+   "before": "2,036 (675-8,126)",
+   "after": "1,450 (529-4,677), 1.06%: splits 720",
+   "run_id": "42f9f273e26e"
+  },
+  "PA_me_ld1829": {
+   "before": "1,485",
+   "after": "1,044 (374-3,099)"
+  },
+  "PA_id_s1352_tx_sb15": "876, 44 (unchanged)",
+  "NH_ks_sb418": {
+   "before": "243 (82-887)",
+   "after": "152 (58-422)"
+  },
+  "NH_me_ld1829": {
+   "before": "185",
+   "after": "119 (42-326)"
+  },
+  "NH_id_s1352_tx_sb15": "118, 0",
+  "PA_counties": {
+   "gain": "Philadelphia 21 -> 50, Delaware 63 -> 87, Allegheny 248 -> 253 (dense, higher-value counties borrow from the denser evidence places)",
+   "largest_losses": "Westmoreland 90 -> 23, York 87 -> 24, Lancaster 91 -> 38, Chester 88 -> 42, Luzerne 76 -> 30",
+   "note": "split homes, gross net of substitution, five-year p50, ks_sb418"
+  },
+  "plausibility_checks": "true; PA inside 0.1%-10%; NH tx_sb15 0"
+ }
+}

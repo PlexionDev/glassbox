@@ -3236,6 +3236,53 @@
    },
    "note": "ADOPTED under the registered rule. One mechanism with place-specific inputs: places with split counts move to them (Houston beyond the Loop, weight 1.00), places without borrow their value band's pooled prior. T5 now sits inside its range, but by construction (its own count is the place's local evidence; a tuning case). The SB 9 gate passes on the no-overshoot rule, yet the leave-one-out median is 2.5x the observed applications, so the higher-value prior is not tightly confirmed. PA and NH borrow the lower-value prior (Houston's two areas and Bakersfield): its mean is about E-095's (set by Houston's inner Loop), only the median falls, and the SB 9 gate does not test it, so the lever bias for weaker markets is unresolved (review disclosures).",
    "closed": "2026-10-17"
+  },
+  {
+   "id": "E-102",
+   "date": "2026-10-17",
+   "stage": "D fix (W9, similarity pooling)",
+   "role": "tuning",
+   "title": "W9 follow-up to E-099: similarity-weighted pooling of split rates (home values, density as the lot-size measure) replaces the two value bands",
+   "hypothesis": "Paul (2026-10-17): sparse places should borrow mostly from similar markets, not from a band dominated by Houston's inner Loop. Each place's prior mean is the exposure-weighted Gaussian-kernel average of the places with split counts (the 15 of E-099; a place is never in its own prior): features x1 = log(median home value / U.S. median of the same ACS vintage), x2 = log(density of the tract holding the place's median home, the model's own medianHomeDensity measure; lot size enters as land per home, inverted); distance d^2 = sum w_k ((x_k - x_k,i) / s_k)^2 with w = (0.5, 0.5) (no evidence either matters more), s_k = each feature's SD across the 15 places (0.671, 0.557); kernel exp(-d^2 / 2), bandwidth 1 SD; prior Gamma(alpha, alpha / m) with alpha from E-099's full-pool fit (0.333), lognormal-matched as in E-099; posterior with own counts as in E-099. Land prices: the FHFA residential land-price data (county and tract land value per acre, land share, lot size) state no terms of use, so they are not used (a question for Paul). Expected: most PA and NH counties lie below the evidence places' density range (their median tracts are 7-1,100 homes per sq mi; the evidence places 1,300-13,600), so they borrow mostly from the lowest-density, lowest-value places (Houston beyond the Loop, Bakersfield), and their prior mean falls well below E-099's 0.88.",
+   "change": "model/src/lotSizeCap.ts: similarityPrior (exposure-weighted kernel mean, lognormal match); runLotSizeCap takes splitPrior per county (the band path removed). cli/run.ts: builds each county's prior from validation/split_rate_evidence.json and its own value and tract density (weights and bandwidth from the yaml; a county without a value or tracts takes the all-places mean); the evidence file enters the run ID. assumptions/levers/lot_size_caps.yaml: lsc_sim_weight_value 0.5, lsc_sim_weight_density 0.5, lsc_sim_bandwidth 1 (judgment); band parameters removed. validation/experiments/e102/houston_refit/ (E-099 copy with the place posterior from the similarity prior). Tests updated (per-county priors) and the similarity prior checked against the evidence file. Scripts: pipeline/e102_evidence.py (run before registration: evidence inputs only), pipeline/e102_sb9_gate.py.",
+   "commands": [
+    "uv run --frozen python -m pipeline.e102_evidence --out validation/experiments/e102/evidence.json (also writes validation/split_rate_evidence.json)",
+    "T5: node cli/run.ts --state 48 --sensitivity skip --out-dir outputs/w9g/t5_after --as-of 2013-04-23 --data-dir data/asof/houston_lot_size_2013 --refit validation/experiments/e102/houston_refit --set horizon_start_year=2014 --place 4835000 --place-county 48201 --place-structure 1 --place-components lot_size --lot-size 48201 --set horizon_years=7 (before: outputs/w9f/t5_after, E-099)",
+    "Lever 2: node cli/run.ts --state {42,33} --sensitivity skip --out-dir outputs/w9g/after_<variant>_<state> --lot-size-cap {ks_sb418,me_ld1829} (before: outputs/w9f/after_*, E-099)",
+    "uv run --frozen python -m pipeline.e102_sb9_gate --out validation/experiments/e102/sb9_gate.json",
+    "make golden; make golden-ci; make test; uv run python -m levers.validate; make rules-check"
+   ],
+   "expected": "Goldens byte-identical. T5 essentially unchanged (its own count dominates its posterior). PA and NH split rates fall well below E-099 (prior means near the Houston periphery's rate), so lever 2 falls; denser, higher-value PA counties (Philadelphia and its suburbs) keep more. SB 9 gate: each city now borrows from similar cities rather than the whole higher band, so the median may move toward the observed; no overshoot expected.",
+   "rule": "ADOPT only if all hold: (1) make golden and make golden-ci match with no --accept; (2) make test passes; (3) levers.validate and the Rules Gate pass; (4) GATE (pipeline/e102_sb9_gate.py), primary: observed 100 >= the leave-one-out estimated total's p10 (no overshoot; 20,000 draws, seed 93); secondary, reported only: two-sided p10 <= observed <= p90; neither is a check outside the pooled data; (5) lever 2 on live PA and NH: plausibility checks true, NH tx_sb15 = 0, PA ks_sb418 and me_ld1829 five-year p50 within 0.1%-10% of baseline. T5 reported (tuning). W9 stays 'partly fixed' whatever the result. FAIL: not adopted; E-099 behaviour kept.",
+   "disclosures": "Before registration: the evidence file (features, scales, alpha, priors and posteriors) was computed from evidence inputs and the E-099 before runs exist; no T5, gate or lever result for E-102 was computed. Weights, bandwidth and features are judgments fixed here. CA cities' density uses their county's tracts and the Houston beyond-Loop area includes Harris County suburbs (no tract-to-place table). Alpha is not refitted around the similarity mean (conservative, wide).",
+   "registered": "2026-10-17",
+   "decisions": "D-139",
+   "before": {
+    "basis": "E-099 (merged 1381aae)",
+    "PA_NH_prior": "lower-value band for every county: mean 0.88 splits per 1,000 eligible lot-years, lognormal median 0.40",
+    "T5": "98 (53-166)",
+    "PA_ks_sb418": "2,036 (675-8,126)",
+    "PA_me_ld1829": "1,485 (486-5,579)",
+    "NH_ks_sb418": "243 (82-887)",
+    "NH_me_ld1829": "185 (60-648)",
+    "sb9_gate": "PASS: p10 52, p50 247 (2.47x)"
+   },
+   "decision": "keep",
+   "after": {
+    "PA_NH_prior": "PA county prior means 0.044-1.865 (county median 0.084; single-family-weighted 0.41) splits per 1,000 eligible lot-years; NH 0.048-0.574 (median 0.101; weighted 0.26); was 0.88 for every county (E-099); lognormal medians are half the means",
+    "T5_in_sample_tuning": "99 (53-167), unchanged (run 4cd8fcf0a021)",
+    "sb9_gate": "primary PASS: observed 100 >= p10 24.7; p50 122.5 (1.23x, was 2.47x); secondary two-sided PASS (p90 606); neither outside the pooled data",
+    "lever2_PA_ks_sb418_5y": "1,450 (529-4,677), 1.06% (was 2,036)",
+    "lever2_PA_me_ld1829_5y": "1,044 (374-3,099) (was 1,485)",
+    "lever2_NH_ks_sb418_5y": "152 (58-422) (was 243)",
+    "lever2_NH_me_ld1829_5y": "119 (42-326) (was 185)",
+    "pa_counties": "gains: Philadelphia 21 -> 50, Delaware 63 -> 87, Allegheny 248 -> 253; largest losses Westmoreland 90 -> 23, York 87 -> 24, Lancaster 91 -> 38, Chester 88 -> 42, Luzerne 76 -> 30",
+    "plausibility_checks": "true; PA inside 0.1%-10%; NH tx_sb15 0",
+    "files": "validation/experiments/e102/evidence.json, sb9_gate.json, result.json; validation/split_rate_evidence.json",
+    "review_disclosures": "Review disclosure (E-102): exposure weighting lets Houston's two areas (528k and 616k lot-years) swamp the SB 9 cities (1k-69k): for low-density PA and NH counties Houston beyond the Loop carries 83-90% of the kernel x exposure weight and 86-96% of the borrowed splits (Bakersfield adds weight but no splits); Philadelphia's prior takes 98% of its splits from Houston's inner Loop; the SB 9 leave-one-out priors are mostly Houston's inner Loop. So the lever in practice interpolates between Houston's core and periphery by density, its low-density end is T5's own tuning count (tuning information reaches the PA and NH lever), and the gate mostly tests Houston's inner-Loop rate moved to California. The leave-one-out keeps the 15-place feature scales (the held-out city's features still shape them; small). The all-places fallback (1.11 per 1,000, driven by the inner Loop) is above almost every PA and NH county's prior (no county uses it now). A change of weighting (unweighted or per-place shrunk rates) would be a new experiment."
+   },
+   "note": "ADOPTED under the registered rule. Sparse places now borrow from similar markets: most PA and NH counties are less dense than every evidence place and borrow mainly from the lowest-density, lowest-value ones (in weight mostly Houston beyond the Loop, T5's tuning count), so their rate falls (PA weighted mean 0.41 vs 0.88); Philadelphia, Delaware and Allegheny borrow more from denser places and rise. The SB 9 gate's median falls from 2.5x to 1.2x the observed. Most PA and NH counties lie outside the evidence range on density, so their prior is an extrapolation from the nearest places; W9 stays partly fixed. Review disclosure (E-102): exposure weighting lets Houston's two areas (528k and 616k lot-years) swamp the SB 9 cities (1k-69k): for low-density PA and NH counties Houston beyond the Loop carries 83-90% of the kernel x exposure weight and 86-96% of the borrowed splits (Bakersfield adds weight but no splits); Philadelphia's prior takes 98% of its splits from Houston's inner Loop; the SB 9 leave-one-out priors are mostly Houston's inner Loop. So the lever in practice interpolates between Houston's core and periphery by density, its low-density end is T5's own tuning count (tuning information reaches the PA and NH lever), and the gate mostly tests Houston's inner-Loop rate moved to California. The leave-one-out keeps the 15-place feature scales (the held-out city's features still shape them; small). The all-places fallback (1.11 per 1,000, driven by the inner Loop) is above almost every PA and NH county's prior (no county uses it now). A change of weighting (unweighted or per-place shrunk rates) would be a new experiment.",
+   "closed": "2026-10-17"
   }
  ]
 }

@@ -1,0 +1,456 @@
+{
+ "experiment": "E-102",
+ "decision": "D-139",
+ "units": "splits per 1,000 eligible lot-years at maturity, before demand absorption (as E-099)",
+ "settings": {
+  "features": [
+   "log_value_ratio",
+   "log_density"
+  ],
+  "weights": {
+   "log_value_ratio": 0.5,
+   "log_density": 0.5
+  },
+  "scales": {
+   "log_value_ratio": 0.6706732078559626,
+   "log_density": 0.5570289599893725
+  },
+  "bandwidth": 1.0,
+  "kernel": "gaussian exp(-d^2/(2h^2))",
+  "alpha": 0.3328710836980796,
+  "alpha_source": "E-099 full-pool negative-binomial fit (all 15 places)",
+  "prior_mean": "exposure-weighted kernel mean, own place excluded"
+ },
+ "land_prices": "not used: FHFA residential land-price data state no terms of use (question for Paul)",
+ "places": [
+  {
+   "name": "Houston inner Loop",
+   "kind": "houston",
+   "y": 1344.672,
+   "E": 528556.5117,
+   "log_value_ratio": 0.1642144413049213,
+   "log_density": 8.208545990499411,
+   "prior_excluding_self": {
+    "mean_per_1000": 0.1266897783970908,
+    "alpha": 0.3328710836980796,
+    "beta": 2627.450200873691,
+    "kernel_weight_sum": 6.683834654583668,
+    "lognormal": {
+     "mu_ln_per_1000": -2.7596815331018556,
+     "sigma_ln": 1.1778519962692386
+    }
+   },
+   "shrinkage_weight": 0.9950535965139625,
+   "posterior": {
+    "mean_per_1000": 2.5320886313482007,
+    "lognormal": {
+     "mu_ln_per_1000": 0.9286729004121556,
+     "sigma_ln": 0.02726197861650762
+    }
+   }
+  },
+  {
+   "name": "Houston beyond the Inner Loop (T5)",
+   "kind": "houston",
+   "y": 30.20892,
+   "E": 616172.216521,
+   "log_value_ratio": -0.3350881948490513,
+   "log_density": 7.489880580332994,
+   "prior_excluding_self": {
+    "mean_per_1000": 2.1983652191962277,
+    "alpha": 0.3328710836980796,
+    "beta": 151.41755373103328,
+    "kernel_weight_sum": 4.51468269520298,
+    "lognormal": {
+     "mu_ln_per_1000": 0.09404633940061047,
+     "sigma_ln": 1.1778519962692386
+    }
+   },
+   "shrinkage_weight": 0.9997543213575473,
+   "posterior": {
+    "mean_per_1000": 0.049554794583773494,
+    "lognormal": {
+     "mu_ln_per_1000": -3.020784971548478,
+     "sigma_ln": 0.17949212350106075
+    }
+   }
+  },
+  {
+   "name": "Anaheim city",
+   "kind": "sb9",
+   "y": 2.0,
+   "E": 5644.326623,
+   "log_value_ratio": 0.9341778001679132,
+   "log_density": 7.926545294233086,
+   "geoid": "0602000",
+   "sf_detached": 44838.0,
+   "absorption": 1,
+   "prior_excluding_self": {
+    "mean_per_1000": 1.3735201875865308,
+    "alpha": 0.3328710836980796,
+    "beta": 242.34888333383813,
+    "kernel_weight_sum": 9.518171799486943,
+    "lognormal": {
+     "mu_ln_per_1000": -0.37629073819733444,
+     "sigma_ln": 1.1778519962692386
+    }
+   },
+   "shrinkage_weight": 0.9588309423420606,
+   "posterior": {
+    "mean_per_1000": 0.3962968709907654,
+    "lognormal": {
+     "mu_ln_per_1000": -1.103958867396018,
+     "sigma_ln": 0.5972724554541445
+    }
+   }
+  },
+  {
+   "name": "Bakersfield city",
+   "kind": "sb9",
+   "y": 0.0,
+   "E": 12270.915627,
+   "log_value_ratio": 0.1049517321172185,
+   "log_density": 7.177975524270256,
+   "geoid": "0603526",
+   "sf_detached": 97479.0,
+   "absorption": 1,
+   "prior_excluding_self": {
+    "mean_per_1000": 0.783204602562878,
+    "alpha": 0.3328710836980796,
+    "beta": 425.0116541818403,
+    "kernel_weight_sum": 5.1790947464930985,
+    "lognormal": {
+     "mu_ln_per_1000": -0.9380289737283597,
+     "sigma_ln": 1.1778519962692386
+    }
+   },
+   "shrinkage_weight": 0.9665237800462356,
+   "posterior": {
+    "mean_per_1000": 0.02621872954419547,
+    "lognormal": {
+     "mu_ln_per_1000": -4.334948918070228,
+     "sigma_ln": 1.1778519962692386
+    }
+   }
+  },
+  {
+   "name": "Berkeley city",
+   "kind": "sb9",
+   "y": 1.0,
+   "E": 2602.094619,
+   "log_value_ratio": 1.5121659295518897,
+   "log_density": 8.184835555128211,
+   "geoid": "0606000",
+   "sf_detached": 21465.0,
+   "absorption": 0.963,
+   "prior_excluding_self": {
+    "mean_per_1000": 1.4616778500904868,
+    "alpha": 0.3328710836980796,
+    "beta": 227.73218030051757,
+    "kernel_weight_sum": 8.233186615644163,
+    "lognormal": {
+     "mu_ln_per_1000": -0.31408267428580355,
+     "sigma_ln": 1.1778519962692386
+    }
+   },
+   "shrinkage_weight": 0.9195243396674281,
+   "posterior": {
+    "mean_per_1000": 0.4710080079909984,
+    "lognormal": {
+     "mu_ln_per_1000": -1.03276238733595,
+     "sigma_ln": 0.7481740497099952
+    }
+   }
+  },
+  {
+   "name": "Burbank city",
+   "kind": "sb9",
+   "y": 1.0,
+   "E": 2530.881918,
+   "log_value_ratio": 1.2300486549233116,
+   "log_density": 8.282620944278404,
+   "geoid": "0608954",
+   "sf_detached": 20432.0,
+   "absorption": 0.984,
+   "prior_excluding_self": {
+    "mean_per_1000": 1.5206157137404905,
+    "alpha": 0.3328710836980796,
+    "beta": 218.90546091968616,
+    "kernel_weight_sum": 8.675917012532441,
+    "lognormal": {
+     "mu_ln_per_1000": -0.2745523348909199,
+     "sigma_ln": 1.1778519962692386
+    }
+   },
+   "shrinkage_weight": 0.9203918591677849,
+   "posterior": {
+    "mean_per_1000": 0.48471787088561263,
+    "lognormal": {
+     "mu_ln_per_1000": -1.004070471147204,
+     "sigma_ln": 0.7481740497099952
+    }
+   }
+  },
+  {
+   "name": "Danville town",
+   "kind": "sb9",
+   "y": 20.0,
+   "E": 1559.686134,
+   "log_value_ratio": 1.6319670155931385,
+   "log_density": 7.463580152137949,
+   "geoid": "0617988",
+   "sf_detached": 12390.0,
+   "absorption": 1,
+   "prior_excluding_self": {
+    "mean_per_1000": 1.1402267771128218,
+    "alpha": 0.3328710836980796,
+    "beta": 291.9341050215865,
+    "kernel_weight_sum": 6.4206985528374165,
+    "lognormal": {
+     "mu_ln_per_1000": -0.5624404926427724,
+     "sigma_ln": 1.1778519962692386
+    }
+   },
+   "shrinkage_weight": 0.8423358640884985,
+   "posterior": {
+    "mean_per_1000": 10.98112380454545,
+    "lognormal": {
+     "mu_ln_per_1000": 2.3721726385612247,
+     "sigma_ln": 0.21911249358944715
+    }
+   }
+  },
+  {
+   "name": "Long Beach city",
+   "kind": "sb9",
+   "y": 1.0,
+   "E": 9100.125833,
+   "log_value_ratio": 0.9206097912943525,
+   "log_density": 8.282620944278404,
+   "geoid": "0643000",
+   "sf_detached": 73466.0,
+   "absorption": 0.984,
+   "prior_excluding_self": {
+    "mean_per_1000": 1.5499956175931937,
+    "alpha": 0.3328710836980796,
+    "beta": 214.75614506249767,
+    "kernel_weight_sum": 8.786729498085801,
+    "lognormal": {
+     "mu_ln_per_1000": -0.2554155589897869,
+     "sigma_ln": 1.1778519962692386
+    }
+   },
+   "shrinkage_weight": 0.97694483455955,
+   "posterior": {
+    "mean_per_1000": 0.1430904961369481,
+    "lognormal": {
+     "mu_ln_per_1000": -2.2241602130923055,
+     "sigma_ln": 0.7481740497099952
+    }
+   }
+  },
+  {
+   "name": "Los Angeles city",
+   "kind": "sb9",
+   "y": 28.0,
+   "E": 69444.664821,
+   "log_value_ratio": 1.0586236273847975,
+   "log_density": 8.282620944278404,
+   "geoid": "0644000",
+   "sf_detached": 560632.0,
+   "absorption": 0.984,
+   "prior_excluding_self": {
+    "mean_per_1000": 1.6704679952796473,
+    "alpha": 0.3328710836980796,
+    "beta": 199.26815996397156,
+    "kernel_weight_sum": 8.82726528413446,
+    "lognormal": {
+     "mu_ln_per_1000": -0.18056383869362014,
+     "sigma_ln": 1.1778519962692386
+    }
+   },
+   "shrinkage_weight": 0.9971387578007916,
+   "posterior": {
+    "mean_per_1000": 0.4068246848069652,
+    "lognormal": {
+     "mu_ln_per_1000": -0.916715993288712,
+     "sigma_ln": 0.18624208487752072
+    }
+   }
+  },
+  {
+   "name": "Sacramento city",
+   "kind": "sb9",
+   "y": 9.0,
+   "E": 15818.918345,
+   "log_value_ratio": 0.45369130375343053,
+   "log_density": 7.73558103595652,
+   "geoid": "0664000",
+   "sf_detached": 125664.0,
+   "absorption": 1,
+   "prior_excluding_self": {
+    "mean_per_1000": 1.1998331894424026,
+    "alpha": 0.3328710836980796,
+    "beta": 277.4311351170195,
+    "kernel_weight_sum": 8.423881155641327,
+    "lognormal": {
+     "mu_ln_per_1000": -0.511485124224377,
+     "sigma_ln": 1.1778519962692386
+    }
+   },
+   "shrinkage_weight": 0.9827643444583682,
+   "posterior": {
+    "mean_per_1000": 0.5798129007590503,
+    "lognormal": {
+     "mu_ln_per_1000": -0.5959435561049661,
+     "sigma_ln": 0.31904151367307826
+    }
+   }
+  },
+  {
+   "name": "San Diego city",
+   "kind": "sb9",
+   "y": 3.0,
+   "E": 30862.399515,
+   "log_value_ratio": 0.9974322817532468,
+   "log_density": 7.741040766242346,
+   "geoid": "0666000",
+   "sf_detached": 245168.0,
+   "absorption": 1,
+   "prior_excluding_self": {
+    "mean_per_1000": 1.3344766337939258,
+    "alpha": 0.3328710836980796,
+    "beta": 249.439424616769,
+    "kernel_weight_sum": 9.231906903087175,
+    "lognormal": {
+     "mu_ln_per_1000": -0.4051284821824522,
+     "sigma_ln": 1.1778519962692386
+    }
+   },
+   "shrinkage_weight": 0.9919824917742441,
+   "posterior": {
+    "mean_per_1000": 0.10712549297284107,
+    "lognormal": {
+     "mu_ln_per_1000": -2.3649524353737568,
+     "sigma_ln": 0.5122462984654937
+    }
+   }
+  },
+  {
+   "name": "San Francisco city",
+   "kind": "sb9",
+   "y": 4.0,
+   "E": 6909.271227,
+   "log_value_ratio": 1.5846329985381733,
+   "log_density": 9.519371862442442,
+   "geoid": "0667000",
+   "sf_detached": 74473.0,
+   "absorption": 0.737,
+   "prior_excluding_self": {
+    "mean_per_1000": 1.6750836155051616,
+    "alpha": 0.3328710836980796,
+    "beta": 198.7190851948572,
+    "kernel_weight_sum": 1.6337658528802144,
+    "lognormal": {
+     "mu_ln_per_1000": -0.17780457882205847,
+     "sigma_ln": 1.1778519962692386
+    }
+   },
+   "shrinkage_weight": 0.972042859308077,
+   "posterior": {
+    "mean_per_1000": 0.609577516765093,
+    "lognormal": {
+     "mu_ln_per_1000": -0.5988188411859501,
+     "sigma_ln": 0.4556965743761255
+    }
+   }
+  },
+  {
+   "name": "San Jose city",
+   "kind": "sb9",
+   "y": 10.0,
+   "E": 22094.489095,
+   "log_value_ratio": 1.393515972401801,
+   "log_density": 8.02588038187383,
+   "geoid": "0668000",
+   "sf_detached": 176932.0,
+   "absorption": 0.992,
+   "prior_excluding_self": {
+    "mean_per_1000": 1.4613946995165932,
+    "alpha": 0.3328710836980796,
+    "beta": 227.7763042442868,
+    "kernel_weight_sum": 8.849190345056865,
+    "lognormal": {
+     "mu_ln_per_1000": -0.31427640917946353,
+     "sigma_ln": 1.1778519962692386
+    }
+   },
+   "shrinkage_weight": 0.9897960041164999,
+   "posterior": {
+    "mean_per_1000": 0.46289527065868036,
+    "lognormal": {
+     "mu_ln_per_1000": -0.816443081465309,
+     "sigma_ln": 0.3039362883943755
+    }
+   }
+  },
+  {
+   "name": "Santa Maria city",
+   "kind": "sb9",
+   "y": 0.0,
+   "E": 2311.960898,
+   "log_value_ratio": 0.429005186867806,
+   "log_density": 7.404275613370512,
+   "geoid": "0669196",
+   "sf_detached": 18366.0,
+   "absorption": 1,
+   "prior_excluding_self": {
+    "mean_per_1000": 0.9847254123118787,
+    "alpha": 0.3328710836980796,
+    "beta": 338.0344200893374,
+    "kernel_weight_sum": 7.21545827597712,
+    "lognormal": {
+     "mu_ln_per_1000": -0.7090601084576461,
+     "sigma_ln": 1.1778519962692386
+    }
+   },
+   "shrinkage_weight": 0.8724396161072986,
+   "posterior": {
+    "mean_per_1000": 0.125611951623402,
+    "lognormal": {
+     "mu_ln_per_1000": -2.7682255357955445,
+     "sigma_ln": 1.1778519962692386
+    }
+   }
+  },
+  {
+   "name": "Saratoga city",
+   "kind": "sb9",
+   "y": 21.0,
+   "E": 1213.665925,
+   "log_value_ratio": 2.100053032933816,
+   "log_density": 8.02588038187383,
+   "geoid": "0670280",
+   "sf_detached": 9719.0,
+   "absorption": 0.992,
+   "prior_excluding_self": {
+    "mean_per_1000": 1.240483959916766,
+    "alpha": 0.3328710836980796,
+    "beta": 268.3396919702328,
+    "kernel_weight_sum": 5.491759509664474,
+    "lognormal": {
+     "mu_ln_per_1000": -0.47816606882874363,
+     "sigma_ln": 1.1778519962692386
+    }
+   },
+   "shrinkage_weight": 0.8189347672522197,
+   "posterior": {
+    "mean_per_1000": 14.39459529668339,
+    "lognormal": {
+     "mu_ln_per_1000": 2.6439475563807626,
+     "sigma_ln": 0.2140338904440997
+    }
+   }
+  }
+ ]
+}
