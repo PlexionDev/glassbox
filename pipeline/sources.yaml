@@ -1237,3 +1237,109 @@ sources:
       2020 counts; total population is held invariant at state level only, and block counts carry the Census
       Bureau's disclosure-avoidance noise, so small-area shares are approximate. Place code 99999 means outside any
       incorporated place or census-designated place.
+
+  # --- City permit-level truth (W2, D-107). `city_permits_only`: fetched by `python -m pipeline.city_permits <city>`
+  # into outputs/city_permits/ (git-ignored) after the sealing, D-082 and outcome-gate guards; never by `make data`.
+  # Portals checked and NOT used (no licence stated, licence reserving rights, robots.txt, sealed) are listed in
+  # data-catalog (catalog.json rows with "D-107" in notes) and in D-107.
+  - id: city_permits_san_francisco
+    name: San Francisco DBI Building Permits — permit level (new construction, ADU flag, units existing/proposed)
+    publisher: City and County of San Francisco, Department of Building Inspection
+    adapter: adapters.city_permits.san_francisco
+    city_permits_only: true
+    url: https://data.sfgov.org/d/i98e-djp9
+    files: "SoQL query on /resource/i98e-djp9.json: permit_number, permit_type, issued_date, status, adu, existing_units, proposed_units"
+    license: Open Data Commons Public Domain Dedication and License (PDDL) 1.0
+    license_status: ok
+    terms_url: https://opendatacommons.org/licenses/pddl/1-0/
+    version: "Dataset i98e-djp9 as accessed (issue years 2018–2023 only; 2024–2025 refused, D-082)"
+    access_date: 2026-10-17
+    access_method: api_no_key
+    cleaning: >-
+      Duplicate rows of one permit (one per address) dropped on the permit number, which is then discarded. New
+      construction (types 1–2) by proposed units; ADU flag on new construction = detached ADU, on an alteration =
+      conversion; units added = proposed − existing (never negative). No address, block/lot or description requested.
+    limitations: >-
+      Junior ADUs not identified; ADU type inferred from the permit type; status 'complete' = finaled.
+
+  - id: city_permits_minneapolis
+    name: Minneapolis CCS Permits — permit level (dwelling units new/eliminated, occupancy, work type, ADU flag)
+    publisher: City of Minneapolis
+    adapter: adapters.city_permits.minneapolis
+    city_permits_only: true
+    url: https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/CCS_Permits/FeatureServer/0
+    files: "Feature-layer queries (attributes only): OBJECTID, permitType, occupancyType, workType, status, issueDate, dwellingUnitsNew, dwellingUnitsEliminated"
+    license: "City of Minneapolis rights waiver ('has waived all copyright and related or neighboring rights'), CC0-style, with an as-is disclaimer"
+    license_status: ok
+    terms_url: https://www.arcgis.com/home/item.html?id=df4bfccbe60b42a6a93fb7bc1fd84cc0
+    version: "Layer CCS_Permits as accessed (records from December 2016)"
+    access_date: 2026-10-17
+    access_method: api_no_key
+    cleaning: >-
+      Residential and commercial permits that add or remove dwelling units, plus residential permits whose comments
+      name an ADU (server-side filter; comments never requested). Structure from occupancy (SFD/TH 1, TFD 2,
+      3to4 3–4, MFD/Mixed/Comm 5+, Accessory ADU); work class from work type; units added = new − eliminated.
+    limitations: >-
+      TFD covers two- and three-family dwellings; ADUs carry no unit count in the source (counted as one each); the
+      ADU flag rests on the comments.
+
+  - id: city_permits_austin
+    name: Austin Issued Construction Permits — building permits, permit level (Census building class, units, ADU flag)
+    publisher: City of Austin, Development Services Department
+    adapter: adapters.city_permits.austin
+    city_permits_only: true
+    url: https://data.austintexas.gov/d/3syk-w9eu
+    files: "SoQL query on /resource/3syk-w9eu.json: issue_date, permit_class, work_class, housing_units, status_current and a server-side ADU flag"
+    license: Public Domain U.S. Government (dataset metadata)
+    license_status: ok
+    terms_url: https://www.usa.gov/government-works
+    version: "Dataset 3syk-w9eu as accessed"
+    access_date: 2026-10-17
+    access_method: api_no_key
+    cleaning: >-
+      Building permits (BP) for new residential classes R-101/C-101 (1), R-102 secondary apartment (ADU), R-103/C-103
+      (2), C-104 (3–4), C-105/C-106 (5+), and remodel/addition permits whose description names an ADU (conversion).
+      Description, addresses, names and phone numbers are never requested.
+    limitations: >-
+      Secondary apartments are not split into detached and attached; housing units on remodel permits count the
+      building's homes and are not used; after HOME (2023) some second units may be filed under other classes.
+
+  - id: city_permits_houston_summary
+    name: City of Houston Residential Building Permits by Month (city summary; not permit level)
+    publisher: City of Houston
+    adapter: adapters.city_permits.houston
+    city_permits_only: true
+    url: https://data.houstontx.gov/dataset/residential-building-permits
+    files: "summary_residential_permits.xlsx (Year, Month, Single Family, Multi-Family, Residential)"
+    license: Open Data Commons Attribution License (ODC-BY 1.0); attribution "City of Houston"
+    license_status: ok
+    terms_url: https://opendatacommons.org/licenses/by/1-0/
+    version: "Spreadsheet as accessed (2004 on; resource modified 2026-05-01)"
+    access_date: 2026-10-17
+    access_method: http_download
+    cleaning: >-
+      Monthly single-family and multi-family permit counts; each single-family permit taken as one home.
+    limitations: >-
+      Permits applied for, not issued; no permit-level records, no ADU or conversion field; multi-family has no unit
+      count. Houston publishes no open permit-level dataset (checked 2026-10-17).
+
+  - id: city_permits_pittsburgh
+    name: City of Pittsburgh PLI building permit summaries (monthly archive; parsed June 2019–April 2023), permit level
+    publisher: City of Pittsburgh, Department of Permits, Licenses and Inspections (via WPRDC)
+    adapter: adapters.city_permits.pittsburgh
+    city_permits_only: true
+    url: https://data.wprdc.org/dataset/city-of-pittsburgh-building-permit-summary
+    files: "99 monthly .xlsx resources listed in adapters/city_permits/pittsburgh_files.json (resource download paths, 10 s crawl delay)"
+    license: Creative Commons CCZero (CC0 1.0)
+    license_status: ok
+    terms_url: https://creativecommons.org/publicdomain/zero/1.0/
+    version: "WPRDC archive as accessed (historical; superseded by PLI Permits, 2019 on)"
+    access_date: 2026-10-17
+    access_method: http_download
+    cleaning: >-
+      Issue date, type of work and type of structure kept; ADU and conversion flags from the work description, which
+      is then dropped with owner and contractor names, addresses and parcel numbers. One- and two-family new
+      buildings count 1 and 2 homes; larger buildings and conversions carry permits without units.
+    limitations: >-
+      No unit field; only the structured layouts (June 2019 – April 2023) are parsed (2013 – May 2019 are print-report
+      layouts; .xls months not read); flags rest on free-text descriptions.

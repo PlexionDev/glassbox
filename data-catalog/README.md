@@ -15,6 +15,7 @@ What housing-relevant data exists for every state, how it can be fetched, and un
 | `official-list-audit.md` | Link-by-link audit of the organizers' Official Data List (11 states) |
 | `pa-counties.md` | Pennsylvania: all 67 counties (parcels, zoning, land use, license class) |
 | `licensing-flags.md` | Every dataset whose license is restricted, unknown or not usable, with the reason |
+| `city-permits.md` | City building-permit portals checked for permit-level truth (W2, D-107): licence, ADU/conversion/unit fields, usable or not and why |
 | `not-usable.md` | Sources rejected as core inputs (paid, login, form, or terms forbid our use) |
 | `states/XX.md` | One card per state and DC |
 

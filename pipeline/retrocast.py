@@ -852,6 +852,24 @@ def extract(run: dict, forecast: dict) -> dict:
 PREREG_CLEAN = ["model", "cli", "adapters", "pipeline", "assumptions", "validation", "package.json", "package-lock.json", "pyproject.toml", "uv.lock"]
 
 
+PERMIT_TRUTH_LOADER = "pipeline.retrocast_outcomes:city_permit_truth"
+
+
+def permit_truth_plan(case: dict) -> dict:
+    """D-107: an ADU or conversion-sensitive place case is scored on the city's permit-level truth where a usable
+    source exists (pipeline.city_permits.truth_for_case). Such a case must name the permit-truth loader as its outcome,
+    or give `outcome.permit_truth_waiver` (a reason, recorded in the pre-registration)."""
+    from pipeline.city_permits import truth_for_case
+    truth = truth_for_case(case)
+    if not truth:
+        return {"source": None, "why": "not an ADU or conversion-sensitive place case, or no usable city permit source (D-107)"}
+    waiver = (case.get("outcome") or {}).get("permit_truth_waiver")
+    if case["outcome"]["loader"] != PERMIT_TRUTH_LOADER and not waiver:
+        raise SystemExit(f"{case['id']}: permit-level truth exists ({truth['source']}); set outcome.loader to {PERMIT_TRUTH_LOADER} "
+                         "(BPS beside it through outcome.bps_loader) or give outcome.permit_truth_waiver (D-107)")
+    return {**truth, "role": "primary" if not waiver else "not used", **({"waiver": waiver} if waiver else {})}
+
+
 def prereg(case_id: str) -> None:
     case = load_case(case_id)
     if case["label"] == "smoke":
@@ -876,6 +894,7 @@ def prereg(case_id: str) -> None:
                      "tag": PREREG_TAG_PREFIX + case_id, "ots_proof": "prereg.json" + OTS_SUFFIX, "record": TIMESTAMP_RECORD,
                      "created_by": f"uv run python -m pipeline.retrocast timestamp {case_id} (after this file is committed and pushed)"}}
     _check_overlay(case_id)  # version and baseline-settings checks, again after any edit since the refit
+    permit_truth = permit_truth_plan(case)  # D-107: before the model runs, so a case on the wrong outcome refuses early
     data = ASOF_ROOT / case_id
     man = json.loads((data / "asof_manifest.json").read_text())
     run_dir = ROOT / "outputs/retrocasts" / case_id
@@ -926,6 +945,7 @@ def prereg(case_id: str) -> None:
         **({"place_counties": {k: case["place"][k] for k in ("primary_county", "other_counties", "primary_county_home_share", "primary_county_share_source")}}
            if (case.get("place") or {}).get("primary_county") else {}),
         "forecast_quantity": case["forecast"], "forecast_years": run["forecast_years"], "forecast_80pct": extract(run, case["forecast"]),
+        "permit_level_truth": permit_truth,
         "reported_not_scored": also, "scoring_rule": case["scoring_rule"], "run_id": run["run_id"],
         **({"diagnostic_not_scored": diagnostic} if diagnostic else {}), "reproduce": f"uv run python -m pipeline.retrocast build {case_id} && " + " ".join(cmd),
         "napkin_check": run["napkin_check"]["ok"], "as_of_not_real_time": run["as_of"]["tables_not_real_time"], "fits_used_as_is": run["as_of"]["fits_used_as_is"],

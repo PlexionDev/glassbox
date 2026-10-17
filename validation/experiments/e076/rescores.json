@@ -1,0 +1,192 @@
+{
+ "experiment": "E-076",
+ "decision": "D-107",
+ "label": "informational re-scores; the pre-registered scores stand",
+ "cases": {
+  "mpls_2040_2019": {
+   "city": "minneapolis",
+   "years": [
+    2020,
+    2024
+   ],
+   "permit_level_measure": "units_2_4_incl_conversions",
+   "what": "units added on permits for 2–3 family (TFD) and 3–4 unit buildings, new buildings and conversions; ADUs reported separately",
+   "permit_level": {
+    "value": 263,
+    "by_work_class": {
+     "addition": 2,
+     "alteration": 15,
+     "conversion": 38,
+     "new_building": 208
+    },
+    "new_buildings_only": 208,
+    "adu_units_reported_separately": 137,
+    "conversions_recorded_on_1_unit_occupancy": 14,
+    "by_year": {
+     "2020": 51,
+     "2021": 60,
+     "2022": 60,
+     "2023": 67,
+     "2024": 25
+    }
+   },
+   "registered_actual": 266,
+   "registered_actual_source": "Census BPS place files",
+   "forecast_80pct": {
+    "p10": 118,
+    "p50": 378,
+    "p90": 1304
+   },
+   "difference_vs_bps": -3,
+   "ratio_vs_bps": 0.989,
+   "score_on_bps_as_registered": {
+    "actual": 266,
+    "inside_80pct": true,
+    "log_error": -0.3503,
+    "interval_score_80": 1186.0,
+    "pit": 0.349
+   },
+   "score_on_permit_level_informational": {
+    "actual": 263,
+    "inside_80pct": true,
+    "log_error": -0.3616,
+    "interval_score_80": 1186.0,
+    "pit": 0.345
+   }
+  },
+  "austin_home_2023": {
+   "city": "austin",
+   "years": [
+    2024,
+    2025
+   ],
+   "permit_level_measure": "units_2_4_incl_conversions",
+   "what": "units on building permits for two-family (R-103/C-103) and three-and-four-family (C-104) buildings; secondary apartments (ADUs) reported separately",
+   "permit_level": {
+    "value": 733,
+    "by_work_class": {
+     "conversion": 0,
+     "new_building": 733
+    },
+    "new_buildings_only": 733,
+    "adu_units_reported_separately": 113,
+    "conversions_recorded_on_1_unit_occupancy": 0,
+    "by_year": {
+     "2024": 186,
+     "2025": 547
+    }
+   },
+   "registered_actual": 507,
+   "registered_actual_source": "Census BPS place files",
+   "forecast_80pct": {
+    "p10": 502,
+    "p50": 1174,
+    "p90": 5319
+   },
+   "difference_vs_bps": 226,
+   "ratio_vs_bps": 1.446,
+   "score_on_bps_as_registered": {
+    "actual": 507,
+    "inside_80pct": true,
+    "log_error": -0.8385,
+    "interval_score_80": 4817.0,
+    "pit": 0.103
+   },
+   "score_on_permit_level_informational": {
+    "actual": 733,
+    "inside_80pct": true,
+    "log_error": -0.4705,
+    "interval_score_80": 4817.0,
+    "pit": 0.239
+   }
+  },
+  "houston_lot_size_2013": {
+   "city": "houston",
+   "years": [
+    2014,
+    2018
+   ],
+   "permit_level_measure": "units_1_city_summary",
+   "what": "the city's own monthly single-family permit count (applied for; summary, not permit level)",
+   "permit_level": {
+    "value": 25720,
+    "what": "single-family permits applied for (city monthly summary)",
+    "by_year": {
+     "2014": 5752,
+     "2015": 5160,
+     "2016": 4223,
+     "2017": 5426,
+     "2018": 5159
+    }
+   },
+   "registered_actual": 25422,
+   "registered_actual_source": "Census BPS place files",
+   "forecast_80pct": {
+    "p10": 7891,
+    "p50": 15653,
+    "p90": 33908
+   },
+   "difference_vs_bps": 298,
+   "ratio_vs_bps": 1.012,
+   "score_on_bps_as_registered": {
+    "actual": 25422,
+    "inside_80pct": true,
+    "log_error": 0.4849,
+    "interval_score_80": 26017.0,
+    "pit": 0.789
+   },
+   "score_on_permit_level_informational": {
+    "actual": 25720,
+    "inside_80pct": true,
+    "log_error": 0.4966,
+    "interval_score_80": 26017.0,
+    "pit": 0.795
+   }
+  },
+  "ca_adu_2017": {
+   "city": "san_francisco",
+   "years": [
+    2018,
+    2019
+   ],
+   "permit_level_measure": "adu_units",
+   "what": "San Francisco only (one county of the statewide case): DBI ADU units by type, against HCD's San Francisco count",
+   "permit_level": {
+    "value": 840,
+    "permits": 493,
+    "by_type": {
+     "conversion": 840
+    },
+    "by_year": {
+     "2018": 321,
+     "2019": 519
+    }
+   },
+   "registered_actual": 21618,
+   "registered_actual_source": "HCD county counts, statewide",
+   "forecast_80pct": {
+    "p10": 6848,
+    "p50": 12618,
+    "p90": 22442
+   },
+   "hcd_san_francisco": 755,
+   "difference_vs_hcd": 85,
+   "ratio_vs_hcd": 1.113,
+   "statewide_note": "the statewide forecast is not re-scored: permit-level truth covers one of 58 counties"
+  }
+ },
+ "not_rescored": {
+  "portland_rip_2020": "Portland's permit layer (IS_ADU, NEW_UNITS) states no licence (City Data Distribution Policy text not found): pending terms, not read",
+  "ca_adu_2017 (Los Angeles)": "LADBS permit datasets state no licence: pending terms, not read; the statewide case is re-scored for San Francisco only",
+  "nh_adu_2017": "Londonderry and Pelham publish no open permit dataset; the case already uses town reports"
+ },
+ "calibration_rule": {
+  "adopt": false,
+  "tuning_counties": 33,
+  "covered_by_permit_level_truth": [
+   "San Francisco"
+  ],
+  "hold_out_counties_in_list": [],
+  "why": "permit-level ADU-by-type truth covers 1 of 33 tuning counties"
+ }
+}

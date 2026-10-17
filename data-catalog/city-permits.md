@@ -1,0 +1,23 @@
+# City permit portals: permit-level truth inventory (W2, D-107)
+
+Checked 2026-10-17 (portal metadata, licence fields and terms pages; aggregates only for cities whose retrocast was already scored). Rows are in `catalog.json` (notes carry "D-107"). **Usable** = an open licence (public domain, PDDL, CC0 or a CC0-style waiver, CC-BY, ODC-BY), scriptable without a key, and fields that identify ADUs, conversions or units. Adapters: `adapters/city_permits/`; loader with guards: `pipeline/city_permits.py`.
+
+| City | Portal / dataset | Licence (terms URL) | ADU | Conversion | Units | Usable | Why not / notes |
+|---|---|---|---|---|---|---|---|
+| Los Angeles, CA | data.lacity.org LADBS "Building Permits Issued from 2020 to Present" (pi9x-tg5x), "2010–2019" (dyxf-7hc4) | none stated in dataset metadata; no portal terms page found | yes (adu_changed, junior_adu) | yes (du_changed) | yes | **no (pending terms)** | Paul: ask the City for terms. Community views of the same data carry CC BY 4.0 set by non-city owners, which does not license the source. |
+| San Francisco, CA | data.sfgov.org DBI Building Permits (i98e-djp9) | ODC-PDDL 1.0 (opendatacommons.org/licenses/pddl/1-0/) | yes (ADU flag) | yes (existing → proposed units) | yes | **yes** | Issue years to 2023 only (2024–2025 are the D-082 ADU final test set). JADU not identified. |
+| San Diego, CA | data.sandiego.gov Development Permits set 2 | ODC-PDDL (dataset page) | undocumented column | undocumented | undocumented | catalogued | No adapter yet: ADU/unit columns are not in the data dictionary. |
+| San Jose, CA | data.sanjoseca.gov | not checked | — | — | — | **not contacted** | Santa Clara County is a D-051/D-082 ADU hold-out county. |
+| Minneapolis, MN | CCS_Permits (ArcGIS item df4bfccbe60b42a6a93fb7bc1fd84cc0) | City waives all copyright and related rights (CC0-style), as-is disclaimer | yes (comments filter; occupancy "Accessory") | yes (work type Conversion/UnitCon) | yes (dwelling units new/eliminated) | **yes** | Records from Dec 2016. TFD = two- and three-family. |
+| Portland, OR | PortlandMaps "Residential Building Permits" (MapServer/89) | none: "City of Portland Data Distribution Policy" (text not found); Hub licence "none" | yes (IS_ADU) | partly (NEWCLASS) | yes (NEW_UNITS) | **no (pending terms)** | Paul: ask for the policy text or terms. |
+| Houston, TX | data.houstontx.gov "Residential Building Permits" (monthly summary) | ODC-BY 1.0 (opendatacommons.org/licenses/by/1-0/) | no | no | single-family count only | **yes (summary only)** | Permits applied for; no open permit-level dataset found. |
+| Austin, TX | data.austintexas.gov Issued Construction Permits (3syk-w9eu) | Public Domain U.S. Government (usa.gov/government-works) | yes (R-102 secondary apartment; description flag) | partly (description) | yes (class, housing units) | **yes** | Read only after austin_home_2023 was scored. |
+| Philadelphia, PA | OpenDataPhilly L&I permits (Carto / ArcGIS) | City of Philadelphia License: City reserves all rights, as-is, hold-harmless and indemnity; redistribution not expressly granted | no field | typeofwork | numberofunits | **no (pending terms)** | Paul: decide whether the City licence is acceptable. |
+| Pittsburgh, PA | WPRDC "City of Pittsburgh Building Permit Summary" (monthly archive; parsed June 2019–Apr 2023) | CC0 1.0 | description flag | description flag | structure type only | **yes** | Structured layouts June 2019–Apr 2023 only (2013–May 2019 are print-report layouts; 38 .xls months not read). No ADU named in any parsed description. |
+| Pittsburgh, PA | WPRDC "PLI Permits" (2019 on) | CC-BY | description | work_type | none | **no (access)** | robots.txt disallows /api/ and /datastore/dump/, the only bulk paths. |
+| Allentown, PA | Right-to-Know Data Hub | none found | — | — | — | **no** | Per-property lookup only; no bulk download or licence. |
+| Manchester, NH | — | — | — | — | — | **no** | No open permit dataset found. |
+| Nashua, NH | ArcGIS "Building Permits for AGOL" | none stated | no | no | no | **no** | No licence; rolling three-year window; no unit field. |
+| Raleigh, Spokane, Grand Rapids, Montana places | — | — | — | — | — | **not contacted** | Sealed (fresh_cases.json sealed_places, sealed_county_years.json): portals never read. |
+
+**"Fixed when" status (W2):** permit-level truth exists for three of the retrocast cities (Minneapolis, Austin, and San Francisco within the California case) and a city summary for Houston; Los Angeles and Portland are blocked on licence terms. In Pennsylvania, Pittsburgh is covered (archive, no unit field) and Philadelphia is pending terms; in New Hampshire neither Manchester nor Nashua publishes a usable source. W2 is therefore **partly** fixed.

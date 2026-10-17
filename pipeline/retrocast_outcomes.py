@@ -152,3 +152,27 @@ def _place_units(case: dict, measures: tuple[str, ...]) -> dict:
         raise SystemExit(f"{case['id']}: BPS place rows missing for some of {y0}–{y1}")
     by_year = {int(r["year"]): int(sum(r[m] for m in measures)) for r in df.iter_rows(named=True)}
     return {"value": sum(by_year.values()), "by_year": dict(sorted(by_year.items())), "files_sha256": [r["sha256"] for r in recs]}
+
+
+def city_permit_truth(case: dict) -> dict:
+    """Permit-level truth for an ADU or conversion-sensitive place case (D-107): the city's own permit records through
+    pipeline.city_permits, read only after the gate and only at scoring of a case whose pre-registration named this
+    source (or, for an informational re-score, once the case's score.json is committed). When the case file gives
+    `outcome.bps_loader`, the Census BPS figure is loaded too and reported beside it (not scored)."""
+    _gate(case)
+    from pipeline import city_permits as CP
+    truth = CP.truth_for_case(case)
+    if not truth:
+        raise SystemExit(f"{case['id']}: no usable permit-level source for this case (D-107)")
+    y0, y1 = case["outcome"]["years"]
+    city = truth["source"].split(":", 1)[1]
+    df = CP.load(city, y0, y1, purpose=f"retrocast score {case['id']}", at_scoring_case=case["id"])
+    m = CP.measure(df, truth["measure"])
+    notes = {k: v for k, v in m.items() if k != "value"}
+    out = {"value": m["value"], "permit_level_truth": {**truth, **notes}}
+    if case["outcome"].get("bps_loader"):
+        mod, fn = case["outcome"]["bps_loader"].split(":")
+        import importlib
+        bps = getattr(importlib.import_module(mod), fn)(case)
+        out["bps_beside_not_scored"] = bps if isinstance(bps, dict) else {"value": bps}
+    return out
