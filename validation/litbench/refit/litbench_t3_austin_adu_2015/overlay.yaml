@@ -1,0 +1,106 @@
+# Pre-reform refit for the Austin 2015 ADU literature benchmark (D-115; spec validation/litbench/t3_pew_austin), as of
+# 2015-11-18. Starting point: the California 2017 case's pre-2017 ADU refit (validation/retrocasts/ca_adu_2017/overlay.yaml,
+# approved by Paul for that case on 2026-10-16), re-dated to this earlier cutoff: sources published after 2015-11-18 are
+# dropped (Seattle OPCD Director's Report, May 2016) and the denominators and cost index are recomputed from this case's
+# own as-of build (ACS 2009-2013 5-year, released December 2014; Census BPS county files to 2014). The transfer factor
+# outside California, fitted in production on New Hampshire and Oregon permits from 2020 on, is replaced by a judgment.
+# Exposure: the model agent who set these values had read the production values and the California 2017 and New
+# Hampshire 2017 refits; it had not read any Austin ADU count, the Pew article or docs/LITERATURE-BENCHMARKS.md. Tuning case.
+version: retrocast-refit-litbench_t3_austin_adu_2015
+parameters:
+  - id: adu_prior_mature_rate_urban
+    label: ADU permits per single-family home per year at maturity after by-right reform, urban counties (pre-2015-11-18 evidence)
+    value: 0.001875
+    distribution: { type: triangular, min: 0.00025, mode: 0.001875, max: 0.0035 }
+    units: ADU permits per single-family detached home per year (mature, i.e. after the ramp)
+    source: >-
+      Portland after its 2010 fee waiver: 12.8 permits a month in 2012 (Spevak, accessorydwellings.org, 2012-12-05)
+      = 154 a year / 150,601 single-family detached homes (Portland city, ACS 2009-2013) = 1.02 per 1,000 in about year 3
+      of its ramp; at the ramp's centre (5.5 years) the mature rate is 1.02 x 5.5 / 3 = 1.875 per 1,000 (mode). Max 3.5:
+      Portland's year-3 rate under the slowest ramp (1.02 x 8 / 3 = 2.7) and Santa Cruz about six years after its 2002
+      program, about 32 a year (Institute for Local Government case story, 2009-04-09) / 13,262 homes (ACS 2009-2013)
+      = 2.41 per 1,000, widened. Min 0.25 per 1,000: judgment (the California case's Seattle floor is dated May 2016,
+      after this cutoff, and is not used).
+    citation: >-
+      https://accessorydwellings.org/2012/12/05/portland-extends-waiver-of-sdcs-on-accessory-dwelling-units/ ;
+      https://www.ca-ilg.org/case-story/santa-cruz-implements-granny-flat-program ; ACS 2009-2013 B25024 (places, as-of build)
+    rationale: >-
+      The California case's sources and arithmetic with this cutoff's ACS release; readings taken during a ramp are
+      converted to mature rates with the model's own ramp.
+    evidence: sourced
+    last_reviewed: 2026-10-17
+  - id: adu_prior_mature_rate_not_urban
+    label: ADU permits per single-family home per year at maturity, not-urban counties (widened; no pre-2015 source)
+    value: 0.00094
+    distribution: { type: triangular, min: 0.00005, mode: 0.00094, max: 0.0035 }
+    units: ADU permits per single-family detached home per year (mature)
+    source: No pre-2015 source separates urban from suburban or rural places; the California 2017 case's widened judgment
+    citation: judgment (validation/retrocasts/ca_adu_2017/overlay.yaml)
+    rationale: Acts on counties of the not-urban uptake type (E-021); unsourced, so wide.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+  - id: adu_ramp_years
+    label: Years for ADU production to reach its mature rate after the reform (pre-2015 evidence, widened)
+    value: 5
+    distribution: { type: uniform, min: 3, max: 8 }
+    units: years
+    source: >-
+      Portland's monthly permits rose from 2.6 (before the 2010 waiver) to 8.7 (2011) and 12.8 (2012) and were still
+      rising (Spevak 2012); Santa Cruz went from under 8 a year to about 32 within about six years of its 2002
+      program (Institute for Local Government 2009)
+    citation: https://accessorydwellings.org/2012/12/05/portland-extends-waiver-of-sdcs-on-accessory-dwelling-units/ ; https://www.ca-ilg.org/case-story/santa-cruz-implements-granny-flat-program
+    rationale: As the California 2017 case (both sources predate this cutoff).
+    evidence: sourced
+    last_reviewed: 2026-10-17
+  - id: adu_all_in_cost_per_sqft_ca
+    label: All-in cost per square foot of a detached ADU, California, 2014 dollars (pre-2015 evidence and the as-of cost index)
+    value: 169
+    distribution: { type: triangular, min: 127, mode: 169, max: 253 }
+    units: USD per square foot (2014)
+    source: >-
+      Portland ADU owner survey (Oregon DEQ / Metro / PSU Survey Research Lab, 2013): median detached ADU cost $90,000
+      (Brown, accessorydwellings.org, 2014-06-25), mean ADU size 665 sq ft = $135 per sq ft (2013, Portland). To
+      California: x 1.200, California's average permit valuation per single-family home 2010-2014 over Multnomah
+      County's (Census BPS county files in the as-of build); to 2014: x 1.041, the national BPS valuation per
+      single-family home 2014 over 2013 (the as-of build's last year is 2014).
+    citation: >-
+      http://accessorydwellings.org/wp-content/uploads/2013/10/adureportfrev.pdf (Tables 37, 41) ;
+      https://accessorydwellings.org/2014/06/25/how-much-do-adus-cost-to-build/ ; Census BPS county files 2010-2014
+    rationale: One owner-reported survey; widened to 0.75x and 1.5x of the central value, as the California case.
+    evidence: derived
+    last_reviewed: 2026-10-17
+  - id: yield_dispersion
+    label: How much project returns vary within a county (σ of log yield) — mode at the pre-calibration judgment, widened (median about 0.8)
+    value: 0.35
+    distribution: { type: triangular, min: 0.25, mode: 0.35, max: 2.0 }
+    units: standard deviation of log(yield on cost)
+    source: No pre-2015 estimate; the model's original judgment (before calibration on California ADU permits from 2018) as the mode, widened (the California 2017 case's reset)
+    citation: assumptions/scenarios.yaml at commit 2ec036e (2026-10-14), before D-051 and E-037
+    rationale: Production's σ is fitted on post-cutoff California permits, so it is replaced.
+    evidence: judgment
+    last_reviewed: 2026-10-17
+  - id: adu_uptake_home_value_elasticity
+    label: How ADU uptake scales with home values (β) — widened; no pre-2015 estimate
+    value: 1.0
+    distribution: { type: triangular, min: 0.0, mode: 1.0, max: 2.5 }
+    units: elasticity
+    source: No pre-2015 estimate of how ADU uptake varies with home values; the California 2017 case's judgment
+    citation: Today's value (E-011) was fitted on California ADU permits from 2018 on, so it is replaced
+    rationale: From no effect (0) past today's upper value; proportional scaling (1) as the mode (judgment).
+    evidence: judgment
+    last_reviewed: 2026-10-17
+  - id: adu_transfer_factor_outside_ca
+    label: Cross-state factor on ADU uptake outside California — judgment, no pre-2015 evidence for Texas
+    value: 1.0
+    distribution: { type: triangular, min: 0.25, mode: 1.0, max: 2.0 }
+    units: multiplier on the uptake level
+    source: No pre-2015 evidence on ADU production after a by-right reform in Texas; judgment
+    citation: Production value (E-022) was fitted on New Hampshire towns 2020-2022 and Oregon cities 2021-2023, so it is replaced
+    rationale: >-
+      Mode 1 (no cross-state adjustment): the priors above are already cross-state analog rates (Portland, Santa Cruz)
+      and the model's own pencil term carries Texas rents and costs. Widened to a factor of 4 below (the ordinance kept
+      lot-size, height and short-term-rental limits the benchmark does not model) and 2 above (Austin already allowed
+      secondary units on larger lots before 2015). Same range as the New Hampshire 2017 case's judgment, which the
+      model agent had read.
+    evidence: judgment
+    last_reviewed: 2026-10-17

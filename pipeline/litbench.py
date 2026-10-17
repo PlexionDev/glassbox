@@ -403,6 +403,191 @@ def t9() -> None:
     (LB / SPEC_DIRS["t9"] / "glassbox_forecast.json").write_bytes(src.read_bytes())
 
 
+# --- T3: Austin ADUs --------------------------------------------------------------------------------------------
+T3_PLACE, T3_COUNTY = "4805000", "48453"
+T3_YEARS = (2016, 2024)
+PL2010_TX = ROOT / "data/raw_asof/pl2010_tx/tx2010.pl.zip"
+
+
+def austin_travis_share_2010() -> dict:
+    """Austin city's homes by county part, 2010 Census PL 94-171 (summary level 155), parsed as
+    pipeline/houston_loop610_share.py does."""
+    import zipfile
+    from pipeline.houston_loop610_share import H001001, URL
+    parts: dict[str, str] = {}
+    with zipfile.ZipFile(PL2010_TX) as z:
+        with z.open("txgeo2010.pl") as f:
+            for raw in f:
+                line = raw.decode("latin-1")
+                if line[45:50] == T3_PLACE[2:] and line[11:13] == "00" and line[8:11] == "155":
+                    parts[line[18:25]] = line[29:32]
+        by_county: dict[str, int] = {}
+        with z.open("tx000022010.pl") as f:
+            for raw in f:
+                r = raw.decode("latin-1").split(",")
+                if r[4] in parts:
+                    by_county["48" + parts[r[4]]] = int(r[H001001])
+    return {"source": URL, "sha256": sha256(PL2010_TX), "homes_by_county_part": dict(sorted(by_county.items())),
+            "travis_share": by_county[T3_COUNTY] / sum(by_county.values())}
+
+
+def t3_city_share(data: Path) -> dict:
+    """The city's share of Travis County's eligible single-family lots: Austin's single-family detached homes (ACS
+    2009-2013, as-of build) x the share of the city's homes in Travis (2010 Census) / Travis's single-family detached homes."""
+    acs = pl.read_parquet(data / "acs5_housing.parquet")
+    sfd = {g: acs.filter(pl.col("geoid") == g)["units_1_detached"].item() for g in (T3_PLACE, T3_COUNTY)}
+    pl10 = austin_travis_share_2010()
+    share = sfd[T3_PLACE] * pl10["travis_share"] / sfd[T3_COUNTY]
+    return {"share": round(share, 4), "austin_sf_detached_acs_2009_2013": sfd[T3_PLACE], "travis_sf_detached_acs_2009_2013": sfd[T3_COUNTY],
+            "census_2010": pl10, "rule": "Austin single-family detached homes x Travis share of Austin's homes (2010) / Travis single-family detached homes; "
+            "assumes the city's single-family homes split across counties like all its homes"}
+
+
+def t3() -> None:
+    code = check_pinned()
+    cid = CASE_IDS["t3"]
+    case = json.loads((CASES / f"{cid}.json").read_text())
+    data, refit_dir = ASOF / cid, REFIT / cid
+    share = t3_city_share(data)
+    n = T3_YEARS[1] - T3_YEARS[0] + 1
+    args = ["--as-of", case["as_of_date"], "--data-dir", str(data.relative_to(ROOT)), "--refit", str(refit_dir.relative_to(ROOT)),
+            "--set", f"horizon_start_year={case['horizon_start_year']}", "--set", f"horizon_years={n}",
+            "--score-years", f"{T3_YEARS[0]}-{T3_YEARS[1]}", "--score-weights", f"{T3_COUNTY}={share['share']}"]
+    r = run_model(args, RUNS / "t3", "48")
+    if r["forecast_years"] != list(range(T3_YEARS[0], T3_YEARS[1] + 1)):
+        raise SystemExit(f"T3: forecast years {r['forecast_years']}")
+    adu = r["score_years"]["scenarios"]["adu_benchmark"]
+    w = adu["adu_permits_gross_weighted"]
+    if {k: float(v) for k, v in w["weights"].items()} != {T3_COUNTY: share["share"]}:
+        raise SystemExit(f"T3: run weights {w['weights']}")
+    primary = {k: w[k] for k in ("p10", "p50", "p90")}
+    uptake = next((x for x in r.get("eligible_lots", {}).get("counties", []) if x.get("geoid") == T3_COUNTY), None)
+    body = {
+        "headline": f"Glassbox gross ADUs permitted in the City of Austin, 2015-2024 (as of 2015-11-18): median {primary['p50']:,} (80% range {primary['p10']:,}-{primary['p90']:,})",
+        "forecast": {"quantity": "gross ADUs permitted in the City of Austin, 2015-2024: the Travis County ADU benchmark (gross, before substitution, after demand absorption) x the city's share of the county's eligible single-family lots",
+                     "primary_count": primary,
+                     "year_2015": "zero: the ordinance took effect on 2015-11-30 and 2015 is the run's simulated bridge year (BPS to 2014); the benchmark's first year is 2016",
+                     "ratio_secondary": {"formula": "(primary / 10) / (City of Austin ADU permits 2010-2014 / 5)", "status": "not computed: needs the 2010-2014 count from City of Austin open data qsf3-fhnv (see open question in D-115)",
+                                         "primary_over_10_per_year": {k: round(v / 10, 1) for k, v in primary.items()}}},
+        "method": {
+            "scenario": "ADU benchmark (detached ADUs; the other-types variant is off as of a past date unless the overlay sets the type shares, and it does not), Texas as-of run",
+            "as_of": {"date": case["as_of_date"], "acs": "ACS 2009-2013 5-year (released December 2014; the 2010-2014 release came out in December 2015)", "bps_last_year": 2014,
+                      "build": "pipeline.retrocast build through pipeline/litbench.py (outputs redirected to outputs/litbench/asof/)",
+                      "refit": f"validation/litbench/refit/{cid}/ (range errors from back-tests ending by 2014; overlay of pre-cutoff ADU evidence)"},
+            "horizon": f"--set horizon_start_year={case['horizon_start_year']} --set horizon_years={n} (forecast years {T3_YEARS[0]}-{T3_YEARS[1]})",
+            "city_share": share,
+            "travis_uptake_and_lots": uptake,
+            "gross_definition": adu.get("note") or r["score_years"]["note"],
+        },
+        "also_reported": {"travis_gross_adus_2016_2024_state_note": "state totals are all Texas counties; not the scored quantity",
+                          "texas_gross_adus_2016_2024": adu["adu_permits_gross"], "texas_increment_net_2016_2024": adu["increment_net"]},
+        "disclosures": [
+            "Tuning case (Austin, D-100). The overlay values were set by a model agent who had read production values and the California and New Hampshire 2017 refits; no Austin ADU count was read.",
+            "No later reforms (HOME 2023-2024 and others in Pew's window) are in an as-of-2015 forecast.",
+            "Pew counts all ADU permits, including lots where ADUs were already allowed; Glassbox's benchmark models a by-right ADU reform over a no-reform baseline.",
+            "Horizon of nine years: ADU ranges are draws of the benchmark's parameters, not back-test calibrated.",
+        ],
+        "runs": [{"run_id": r["run_id"], "command": r["_command"]}],
+    }
+    write_forecast("t3", body, [r], code)
+
+
+# --- T5: Houston minimum lot size --------------------------------------------------------------------------------
+T5_CASE = "houston_lot_size_2013"
+T5_YEARS = (2014, 2020)
+
+
+def t5() -> None:
+    """The D-098 pre-registered run (as-of build and refit unchanged, read only) with the horizon extended to 2014–2020."""
+    code = check_pinned()
+    import pipeline.retrocast as rc
+    case = rc.load_case(T5_CASE)
+    data, dest = ROOT / "data/asof" / T5_CASE, ROOT / "validation/retrocasts" / T5_CASE
+    pre = json.loads((dest / "prereg.json").read_text())
+    bad = {t: s for t, s in pre["input_tables_sha256"].items() if sha256(data / f"{t}.parquet") != s}
+    if bad:
+        raise SystemExit(f"T5: as-of tables differ from the D-098 pre-registration: {sorted(bad)}")
+    run_dir = RUNS / "t5"
+    cmd = rc.run_command(case, data, run_dir, dest)[2:]  # drop "node cli/run.ts"
+    i = cmd.index("--state")
+    st = cmd[i + 1]
+    cmd = cmd[:i] + cmd[i + 2:]
+    for flag in ("--sensitivity", "--out-dir"):
+        j = cmd.index(flag)
+        cmd = cmd[:j] + cmd[j + 2:]
+    n = T5_YEARS[1] - T5_YEARS[0] + 1
+    r = run_model([*cmd, "--set", f"horizon_years={n}"], run_dir, st)
+    if r["forecast_years"] != list(range(T5_YEARS[0], T5_YEARS[1] + 1)):
+        raise SystemExit(f"T5: forecast years {r['forecast_years']}")
+    s1 = r["place"]["structure_1"]
+    gross_all = s1["min_lot_size_gross_homes_all"]
+    gross_added = {k: s1["min_lot_size_gross_homes_added"][k] for k in ("p10", "p50", "p90")}
+    net = r["place"]["scenarios"]["min_lot_size"]["increment_vs_baseline_five_year"]
+    body = {
+        "headline": f"Glassbox gross small-lot homes on split lots, City of Houston (outside Loop 610 by construction), 2014-2020: median {gross_all['p50']:,} "
+                    f"(80% range {gross_all['p10']:,}-{gross_all['p90']:,})",
+        "forecast": {"quantity": "gross small-lot homes added by the lot-size scenario (homes on split lots, u per split, not net of the demolished house), "
+                                 "City of Houston, cumulative 2014-2020", "primary_units": gross_all,
+                     "primary_basis": "structure_1.min_lot_size_gross_homes_all: every home in the new small-lot buildings, before substitution "
+                                      "(homes on split lots, u per split, the spec's definition)"},
+        "also_reported": {
+            "gross_net_of_substitution": {**gross_added, "basis": "structure_1.min_lot_size_gross_homes_added: less homes built anyway (already in the baseline); the part that enters the with-reform total"},
+            "net_of_demolitions_and_substitution": {**net, "basis": "place.scenarios.min_lot_size.increment_vs_baseline_five_year (horizon 2014-2020 despite the key's name): (u - 1) per split, net of substitution; the run does not report a figure net of demolitions only"},
+            "with_reform_1_unit_total_2014_2020": {**s1["with_reform_five_year_total"], "basis": "the D-098 with-reform City 1-unit permits over 2014-2020 (no paper comparator)"},
+            "baseline_1_unit_total_2014_2020": s1["baseline_five_year_total"],
+        },
+        "method": {
+            "scenario": "E-071 minimum-lot-size scenario (--lot-size 48201), the D-098 case unchanged: as-of build data/asof/houston_lot_size_2013 (checked against the "
+                        "pre-registration's input checksums), refit and overlay validation/retrocasts/houston_lot_size_2013/ (read only)",
+            "change_from_d098": f"--set horizon_years={n} (forecast years {T5_YEARS[0]}-{T5_YEARS[1]} instead of 2014-2018); nothing else",
+            "d098_prereg": {"run_id": pre["run_id"], "code_commit": pre["code_commit"]},
+            "geography": "City of Houston = Harris County increment x Houston's share of Harris's single-family detached homes (ACS 2007-2011); the eligible share is the land outside an approximate Loop 610 polygon (D-098), so a beyond-the-Loop quantity by construction",
+            "ranges": "city baseline ranges come from five-year back-test errors; over seven years they are not recalibrated (affects the with-reform total only)",
+        },
+        "disclosures": [
+            "Tuning case (D-098): the D-098 judgment values were set by people who know the reform's reputation; the case file discloses post-cutoff aggregate figures seen in search summaries, not used.",
+            "The paper counts completed units 2007-2020 (HCAD year built) beyond the Inner Loop; Glassbox counts permitted homes from 2014 (no homes in 2014 under the phase-in).",
+        ],
+        "runs": [{"run_id": r["run_id"], "command": r["_command"]}],
+    }
+    write_forecast("t5", body, [r], code)
+
+
+# --- S8: California 2017 (frozen side only) ---------------------------------------------------------------------
+def s8() -> None:
+    code = check_pinned()
+    sp, _ = spec("s8")
+    frozen = sp["glassbox_side_frozen"]
+    checks = {f: {"expected": e, "actual": sha256(ROOT / f)} for f, e in frozen["files_sha256"].items()}
+    for c in checks.values():
+        c["match"] = c["expected"] == c["actual"]
+    if not all(c["match"] for c in checks.values()):
+        raise SystemExit(f"S8: frozen files changed: {[f for f, c in checks.items() if not c['match']]}")
+    commits = {k: git("log", "--format=%h", "-1", v) for k, v in frozen["commits"].items()}
+    pre = json.loads((ROOT / "validation/retrocasts/ca_adu_2017/prereg.json").read_text())
+    if pre["run_id"] != frozen["run_id"]:
+        raise SystemExit(f"S8: prereg run_id {pre['run_id']} != spec {frozen['run_id']}")
+    rns = pre["reported_not_scored"]
+    body = {
+        "headline": f"Frozen California 2017 side: ADU benchmark increment 2018-2019 median {rns['increment_adu_benchmark_state_2018_2019']['p50']:,} (statewide); files match the spec's SHA-256",
+        "frozen_files": checks, "frozen_commits_resolved": commits, "run_id": pre["run_id"], "prereg_code_commit": pre["code_commit"],
+        "extract": {
+            "increment_adu_benchmark_state_2018_2019": rns["increment_adu_benchmark_state_2018_2019"],
+            "forecast_80pct_gross_adus_2018_2019_after_absorption": pre["forecast_80pct"],
+            "adu_gross_before_absorption_adu_benchmark_state_2018_2019": rns["adu_gross_before_absorption_adu_benchmark_state_2018_2019"],
+            "percent_effect_if_needed": {"rule": "increment p50 / (gross-before-absorption p50 - increment p50), approximate (medians of different quantities)",
+                                         "value": round(rns["increment_adu_benchmark_state_2018_2019"]["p50"] / (rns["adu_gross_before_absorption_adu_benchmark_state_2018_2019"]["p50"] - rns["increment_adu_benchmark_state_2018_2019"]["p50"]), 4)},
+        },
+        "county_year_increments": {
+            "available_at_freeze": False,
+            "note": "The frozen prereg.json and score.json hold statewide quantities only; no committed file at the freeze holds the run's county-level "
+                    "increments. The spec forbids a new Glassbox run for S8, so none was made: a county- or city-level comparison is 'not comparable' "
+                    "under comparison_rules.geography. (score.json was hashed, not read.)",
+        },
+    }
+    write_forecast("s8", body, [], code, name="frozen_extract.json")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("command", choices=["build", "refit", "t2", "t9", "t3", "t5", "s8"])
