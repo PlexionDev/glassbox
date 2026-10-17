@@ -1,4 +1,6 @@
-# Lever library entry (levers/README.md, D-103). Documentation and a validated mapping: no model run reads this file.
+# Lever library entry (levers/README.md, D-103). Implemented as an off-by-default scenario (E-079, D-114):
+# node cli/run.ts --state <fips> --lot-size-cap tx_sb15|me_ld1829|ks_sb418|id_s1352 ; parameters in
+# assumptions/levers/lot_size_caps.yaml. The case-only Houston scenario (--lot-size, E-071, D-098) is unchanged.
 schema_version: 1
 id: min_lot_size_caps
 name: Statewide minimum-lot-size caps and starter homes
@@ -6,68 +8,133 @@ catalog: {section: "1. Land: where homes are allowed (M1)", row: "Statewide mini
 priority: P1
 status: partial
 summary: >-
-  Smaller single-family lots allowed. A minimum-lot-size scenario exists off by default and case-only (E-071,
-  D-098): buy a house, split the lot, build 2-3 small-lot homes, reusing the missing-middle mechanics with ls_*
-  parameters that live only in the Houston retrocast overlay.
+  A state caps the minimum single-family lot size local rules may require. Runs as an off-by-default scenario with
+  four statute variants and two channels: existing lots split into small lots (the E-071 Houston mechanism, each county
+  its own reference: M1 lots at least twice the cap, M5 Houston's small-lot rate, M2 more homes per lot spread the land
+  cost) and new subdivisions laid out on smaller lots (M2 lower land cost per home, as a cost cut on new 1-unit homes).
 jurisdictions:
   - place: Houston, TX
-    measure: Ordinance No. 2013-343 (city-wide small-lot rules)
-    note: D-098 records the number and date from the Code's history notes and the text from a redline draft, not the final text.
+    measure: Ordinance No. 2013-343 (city-wide small-lot rules); the rate anchor, a tuning case
+    note: D-098 records the number and date from the Code's history notes and the text from a redline draft, not the final text. A city ordinance, not a statute; not in the register.
     primary_text: {status: unverified, register_id: null, verified_by: null}
   - place: Texas
-    measure: SB 15 (3,000 sq ft in large new subdivisions)
-    primary_text: {status: unverified, register_id: null, verified_by: null}
+    measure: SB 15 (2025), lots up to 3,000 sq ft (30 ft wide, 75 ft deep) on unplatted tracts of 5+ acres zoned single-family, in cities over 150,000 in counties over 300,000; effective 2025-09-01
+    primary_text: {status: verified, register_id: TX-SB15-2025, verified_by: null}
+    note: "Variant tx_sb15: new subdivisions only, in listed covered cities (Pennsylvania: Philadelphia, Pittsburgh; New Hampshire: none). The text has no home-size condition (that is Kansas)."
   - place: Maine
-    measure: LD 1829 (5,000 sq ft where sewered, 3 units per lot)
-    primary_text: {status: unverified, register_id: null, verified_by: null}
-  - place: Kansas, Idaho, Utah
-    measure: KS SB 418 HOME Act (2026), ID SB 1352 (2026), UT HB 184
-    primary_text: {status: unverified, register_id: null, verified_by: null}
+    measure: LD 1829, P.L. 2025 c. 385, as amended by P.L. 2026 c. 733 (retroactive to 2025-09-24); 5,000 sq ft on sewered lots in growth areas, 10,000 sq ft on sewered lots outside them
+    primary_text: {status: verified, register_id: ME-LD1829-2025, verified_by: null}
+    note: Register verdict "corrected"; the c. 733 version is used. Its 4 homes per sewered or growth-area lot belongs to the missing-middle lever and is not added here; the unsewered growth-area cap (20,000 sq ft) is not run.
+  - place: Kansas
+    measure: SB 418 (2026), the by-right housing development act, New Sec. 3; 3,000 sq ft lots for new single-family homes under 2,500 sq ft of livable floor area, all political subdivisions
+    primary_text: {status: verified, register_id: KS-SB418-2026, verified_by: null}
+    note: Register verdict "corrected" (no "HOME Act" title; the cap applies only to homes under 2,500 sq ft). Sewer is applied as a physical limit, not a statutory one.
+  - place: Idaho
+    measure: S 1352 (2026), Idaho Code 67-6541; lots up to 1,500 sq ft in starter-home subdivisions of 4+ acres, cities over 10,000, plans amended by 2027-02-01
+    primary_text: {status: verified, register_id: ID-S1352-2026, verified_by: null}
+    note: Variant id_s1352, new subdivisions only; the infrastructure carve-outs are not modeled.
+  - place: Utah
+    measure: HB 184 (2026), not enacted (filed 2026-03-06)
+    primary_text: {status: unverified, register_id: UT-HB184-2026, verified_by: null}
+    note: Register "not enacted"; not encoded.
 mechanisms:
   - mechanism: M1
-    change: Single-family lots where smaller lots become newly allowed (an eligible share, not the zoning share).
+    change: >-
+      Existing single-family lots that can be split under the cap: eligible lots × share at least twice the cap (by
+      density class) × coverage (sewered lots; Maine growth areas) × share where the cap binds (local minimum above it,
+      no covenant barring a split). New subdivisions: coverage of covered cities (TX, ID) or sewered lots (ME, KS).
     direction: raises
     inputs:
-      - {kind: flag, id: lot-size}
-      - {kind: scenario, id: min_lot_size}
-      - {kind: overlay_parameter, id: ls_eligible_share, file: validation/retrocasts/houston_lot_size_2013/overlay.yaml}
-      - {kind: overlay_parameter, id: ls_max_homes_per_split_lot, file: validation/retrocasts/houston_lot_size_2013/overlay.yaml}
-    range: {basis: parameter}
+      - {kind: flag, id: lot-size-cap}
+      - {kind: parameter, id: lsc_share_ge_6000_suburban, file: assumptions/levers/lot_size_caps.yaml, note: "and the 6,000 / 10,000 / 20,000 sq ft shares for rural, suburban and urban counties"}
+      - {kind: parameter, id: lsc_binding_share, file: assumptions/levers/lot_size_caps.yaml}
+      - {kind: parameter, id: lsc_sewered_share_suburban, file: assumptions/levers/lot_size_caps.yaml, note: "and the urban and rural shares"}
+      - {kind: parameter, id: lsc_me_growth_area_share, file: assumptions/levers/lot_size_caps.yaml}
+      - {kind: parameter, id: lsc_id_city_share_suburban, file: assumptions/levers/lot_size_caps.yaml, note: "and the urban and rural shares"}
+    range:
+      basis: derived
+      value: 0.859
+      distribution: {type: triangular, min: 0.765, mode: 0.859, max: 0.934}
+      units: share of single-family lots at least 6,000 sq ft (suburban counties; the KS / TX cap of 3,000 sq ft)
+      source: Parcel lot-size bins of the D-046 truth counties, training split only, ordinary counties with acreage on 80%+ of parcels (validation/lot_size_cap_bins.json, pipeline/lot_size_cap_bins.py)
+      citation: "p10 / p50 / p90 across 77 suburban counties; rural 0.81 / 0.89 / 0.95 (113); urban 0.25 / 0.69 / 0.86 (9, low confidence); at 10,000 and 20,000 sq ft see the file"
+      rationale: The lot-size part of M1 is measured; coverage (sewer 0.5-0.9 suburban), growth areas (0.4-0.9) and the binding share (0.25-0.75) are judgment and dominate its range.
   - mechanism: M2
-    change: Smaller lots lower land cost per home; cost and land factors relative to the reference county.
+    change: >-
+      Splits: more homes per split lot spread the land cost; the county's own split pro forma (E-071) at this cap's
+      homes per lot vs Houston's shifts the share of lots where a split pencils. New subdivisions: land cost per home
+      falls by land share × take × (1 − cap ÷ today's new lot); the share of new 1-unit homes that pencil rises.
     direction: lowers
     inputs:
-      - {kind: overlay_parameter, id: ls_hard_cost_per_home_reference, file: validation/retrocasts/houston_lot_size_2013/overlay.yaml}
-      - {kind: overlay_parameter, id: ls_land_to_median_value, file: validation/retrocasts/houston_lot_size_2013/overlay.yaml}
-    range: {basis: parameter}
+      - {kind: parameter, id: lsc_homes_per_split_lot, file: assumptions/levers/lot_size_caps.yaml}
+      - {kind: parameter, id: lsc_houston_homes_per_split_lot, file: assumptions/levers/lot_size_caps.yaml}
+      - {kind: parameter, id: lsc_share_penciling_split, file: assumptions/levers/lot_size_caps.yaml}
+      - {kind: parameter, id: lsc_hard_cost_per_home, file: assumptions/levers/lot_size_caps.yaml}
+      - {kind: parameter, id: lsc_land_to_median_value, file: assumptions/levers/lot_size_caps.yaml}
+      - {kind: parameter, id: lsc_new_lot_sqft_now, file: assumptions/levers/lot_size_caps.yaml}
+      - {kind: parameter, id: lsc_lot_shrink_take, file: assumptions/levers/lot_size_caps.yaml}
+      - {kind: parameter, id: land_share_of_cost, file: assumptions/scenarios.yaml}
+      - {kind: parameter, id: share_penciling_now, file: assumptions/scenarios.yaml}
+      - {kind: parameter, id: yield_dispersion, file: assumptions/scenarios.yaml}
+    range:
+      basis: judgment
+      value: 0.35
+      distribution: {type: uniform, min: 0.15, max: 0.6}
+      units: share of the possible lot shrink builders take in covered new subdivisions
+      rationale: >-
+        The new-subdivision land saving rests on judgment (today's new lot 6,000-15,000 sq ft, take 0.15-0.6, share of
+        1-unit homes in new subdivisions 0.3-0.7); homes per split lot (2-3.49, mode 3) are derived from the lot bins.
+        Result: split M2 factor about 0.9-1.2 per county (p10-p90), subdivision uplift about 0.5-5% of covered new homes.
   - mechanism: M5
-    change: Small-lot homes per 1,000 eligible lots a year, borrowed from a reference county, with a ramp and phase-in delay.
+    change: Houston's small-lot homes per 1,000 eligible lots a year (a tuning case), ramped over 2-6 years; × demand absorption; less substitution.
     direction: raises
     inputs:
-      - {kind: overlay_parameter, id: ls_reference_rate_per_1000, file: validation/retrocasts/houston_lot_size_2013/overlay.yaml}
-      - {kind: overlay_parameter, id: ls_ramp_years, file: validation/retrocasts/houston_lot_size_2013/overlay.yaml}
-      - {kind: overlay_parameter, id: ls_delay_years, file: validation/retrocasts/houston_lot_size_2013/overlay.yaml}
+      - {kind: parameter, id: lsc_split_rate_per_1000_houston, file: assumptions/levers/lot_size_caps.yaml}
+      - {kind: parameter, id: lsc_ramp_years, file: assumptions/levers/lot_size_caps.yaml}
+      - {kind: parameter, id: lsc_substitution_share, file: assumptions/levers/lot_size_caps.yaml}
+      - {kind: scenario, id: min_lot_size}
+      - {kind: parameter, id: lsc_greenfield_share_of_1unit, file: assumptions/levers/lot_size_caps.yaml}
+      - {kind: parameter, id: lsc_ks_share_under_2500, file: assumptions/levers/lot_size_caps.yaml}
     range:
-      basis: parameter
-      note: The Houston rate is a judgment, 3 (0.5-15) per 1,000 eligible lots a year (D-098); no production value exists.
+      basis: derived
+      value: 3
+      distribution: {type: triangular, min: 0.25, mode: 3, max: 15}
+      units: small-lot homes per 1,000 eligible lots per year at maturity (Houston's homes per lot)
+      source: Houston 2013 retrocast (E-071, D-098) and its effect estimation (validation/retrocasts/houston_lot_size_2013/effect_estimation.json)
+      citation: "Pre-registered judgment 3 (0.5-15); Houston 2014-2018 1-unit permits above the counterfactuals by 3,300-4,600 (unattributed) vs a modeled 1,247 at rate 3, so full attribution implies about 8-11"
+      rationale: >-
+        A TUNING case: the rate is calibrated in Houston, so the Houston cross-check is in-sample. Widened (minimum
+        0.25) for transfer to weaker markets because the county's market strength relative to Houston is not applied
+        (no out-of-state reference county, deferred).
 evidence:
   grade: limited
-  reason: One tuning retrocast whose rate is a judgment value; effect estimation was inconclusive (D-098).
+  reason: One tuning city sets the split rate (its effect estimation was inconclusive); coverage, binding share and the new-subdivision response are judgment; only the lot-size shares are measured.
   provisional: false
 limits:
-  - Case-only and off by default; no ls_* value in assumptions/*.yaml (D-098 amendment).
-  - Borrowing a rate outside Texas needs a 1-unit hazard prototype and an out-of-state reference county (deferred to after the freeze).
-  - Overlaps the deferred lot-split prototype; that item stays deferred.
+  - The Houston rate is not adjusted for market strength (no out-of-state reference county; deferred to after the freeze, D-098 amendment); weak-market counties carry Houston's rate inside a wide range.
+  - Local minimum lot sizes are not measured; the share where a cap binds and covenants (deed restrictions, HOAs) are one judgment.
+  - Sewer service and Maine growth areas are density-class judgments, not maps; Idaho's city coverage likewise.
+  - "Not modeled: Maine's 4 homes per sewered or growth-area lot (missing-middle lever), its unsewered growth-area cap, TX SB 15's setback, parking and open-space caps and exclusions near airports and bases, Idaho's infrastructure carve-outs, KS SB 418's deemed-approval clock."
+  - County and state results only (no city results); not with --place or the case-only --lot-size.
+  - Do not add to the missing-middle benchmark's result where both split the same lots.
 bias:
-  direction: unknown
-  case: for the lot-size increment
-  reason: The Houston miss sat mostly in the baseline start level, not demonstrably in the increment (D-098).
+  direction: over
+  case: for Pennsylvania and New Hampshire what-if runs
+  reason: >-
+    Houston's rate comes from a fast-growing city without zoning, applied to slower markets without a market-strength
+    adjustment; partly offset by the binding-share and coverage judgments and by the rate's widened lower end.
 not_modeled_reason: >-
-  Built for the Houston case only (E-071); a statewide production scenario needs production ls_* values and the
-  Pittsburgh prerequisites, deferred to after the freeze (D-098).
+  Off by default (E-079). A what-if scenario: the variants' terms are applied to the run's state, with coverage mapped
+  to density classes, and the split rate is transferred from Houston without a market-strength adjustment.
 cross_check:
-  implementation: Houston city-wide small-lot rules (2013)
-  data: City of Houston 1-unit permits (Census BPS place files)
+  implementation: Houston city-wide small-lot rules (2013); Texas SB 15 (2025)
+  data: >-
+    In-sample (the rate is calibrated there): the ks_sb418 variant run for Texas as of 2013-04-23, Harris County ×
+    Houston's share of its single-family homes (0.4517), 2014-2018: lot splits 1,404 (437-3,726) gross homes net of
+    substitution plus new subdivisions 175 (51-611), against E-071's 1,247 (452-2,929) and the unattributed excess of
+    3,300-4,600 (D-098). The lever sits at E-071's level and below the excess, as D-098 placed most of the miss in the
+    baseline. No out-of-sample check is possible yet: SB 15 took effect 2025-09-01, it covers tracts not yet platted,
+    the latest permit year is 2025, and building permits do not record lot size.
   retrocast: houston_lot_size_2013
-records: [D-098, E-071]
+records: [D-098, D-114, E-071, E-079]
 last_reviewed: "2026-10-17"

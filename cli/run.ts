@@ -1002,7 +1002,7 @@ async function main(): Promise<void> {
   };
   // Statewide minimum-lot-size caps (E-079): lot splits (the E-071 mechanism, each county its own reference) and new
   // subdivisions on smaller lots (a land-cost cut on new 1-unit homes); statute variants from the register.
-  const placeRows = LSC ? await read<{ geoid: string; units_1_detached: number | null }>("acs5_place_housing", ["geoid", "units_1_detached"]) : [];
+  const placeRows = LSC && TX_SB15_COVERED_PLACES[stateFips] ? await read<{ geoid: string; units_1_detached: number | null }>("acs5_place_housing", ["geoid", "units_1_detached"]) : [];
   const runLotSizeCapLever = (variant: LotSizeCapVariant) => {
     const lp: Draws = applyPins(new Map([...params, ...drawParameters([lscFile!], lscFile!.parameters.map((q) => q.id), draws, seed)]));
     const terms = LOT_SIZE_CAP_VARIANTS[variant];
@@ -1495,7 +1495,8 @@ async function main(): Promise<void> {
       channels: { lot_splits_five_year: roundRange(lotCap.split.state.total), new_subdivisions_five_year: roundRange(lotCap.subdivision.state.total),
         lot_splits_gross_homes_net_of_substitution_five_year: roundRange(range(Float64Array.from({ length: draws }, (_, d) => lotCap.splitGrossNetOfSubstitutionCountyTotalDraws.reduce((t, c) => t + c[d]!, 0)))) },
       eligible_lots_for_splits: roundRange(lotCap.eligibleLotsTotal),
-      by_county_factors: contexts.map((c, i) => ({ geoid: c.geoid, name: c.name, density_class: c.densityClass, m2_split_factor: roundTo2(lotCap.m2Factor[i]!), subdivision_uplift: roundTo3(lotCap.subdivisionUplift[i]!) })),
+      by_county_factors: contexts.map((c, i) => ({ geoid: c.geoid, name: c.name, density_class: c.densityClass, m2_split_factor: roundTo2(lotCap.m2Factor[i]!), subdivision_uplift: roundTo3(lotCap.subdivisionUplift[i]!),
+        lot_splits_gross_homes_net_of_substitution_five_year: roundRange(range(lotCap.splitGrossNetOfSubstitutionCountyTotalDraws[i]!)), new_subdivisions_five_year: roundRange(lotCap.subdivision.counties[i]!.total) })),
       ...(lotCap.covered.length ? { covered_places: lotCap.covered } : {}),
       other_variants: lotCap.others, plausibility_checks_by_draw: lotCap.checks,
       what_if: "a what-if run: the variant's terms are applied to this state; Texas, Maine, Kansas and Idaho law is not this state's law (UT HB 184 did not pass and is not encoded)",
