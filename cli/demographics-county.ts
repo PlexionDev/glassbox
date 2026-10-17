@@ -61,6 +61,11 @@ export interface CountyDemographics {
   /** Homes released by older owners reaching the market, per year, per demographic draw. */
   releases: Float64Array[];
   population: Float64Array[];
+  /** Owner households by release band per year, per demographic draw: [band][year][draw] (E-094 long-range block). */
+  owners: Record<"65_74" | "75_84" | "85_plus", Float64Array[]>;
+  /** The release rates and share reaching the market used in each demographic draw (E-094 release-speed stress test). */
+  releaseRates: Record<"65_74" | "75_84" | "85_plus", Float64Array>;
+  shareToMarket: Float64Array;
   /** Central-path population by 5-year age band and sex for pyramid years. */
   pyramid: Record<number, { band: string; male: number; female: number }[]>;
 }
@@ -124,7 +129,10 @@ export async function countyDemographics(dir: string, stateFips: string, geoids:
       geoid: g, households: Array.from({ length: years + 1 }, () => new Float64Array(DEMO_DRAWS)),
       releases: Array.from({ length: years + 1 }, () => new Float64Array(DEMO_DRAWS)),
       population: Array.from({ length: years + 1 }, () => new Float64Array(DEMO_DRAWS)), pyramid: {},
+      owners: { "65_74": [], "75_84": [], "85_plus": [] }, shareToMarket: new Float64Array(DEMO_DRAWS),
+      releaseRates: { "65_74": new Float64Array(DEMO_DRAWS), "75_84": new Float64Array(DEMO_DRAWS), "85_plus": new Float64Array(DEMO_DRAWS) },
     };
+    for (const b of ["65_74", "75_84", "85_plus"] as const) out.owners[b] = Array.from({ length: years + 1 }, () => new Float64Array(DEMO_DRAWS));
     for (let d = 0; d < DEMO_DRAWS; d++) {
       const path = project(inputs, { migrationFactor: mig[d]!, fertilityFactor: fer[d]!, mortalityImprovement: mort[d]! }, years);
       const rates = { "65_74": rel["65_74"][d]!, "75_84": rel["75_84"][d]!, "85_plus": rel["85_plus"][d]! };
@@ -132,7 +140,10 @@ export async function countyDemographics(dir: string, stateFips: string, geoids:
         out.population[y]![d] = total(pp);
         out.households[y]![d] = householdsOf(pp, headship);
         out.releases[y]![d] = releases(pp, ownerHead, rates, toMarket[d]!);
+        for (const b of ["65_74", "75_84", "85_plus"] as const) out.owners[b][y]![d] = sum(pp, BANDS[b]!) * ownerHead[b]!;
       });
+      for (const b of ["65_74", "75_84", "85_plus"] as const) out.releaseRates[b][d] = rates[b];
+      out.shareToMarket[d] = toMarket[d]!;
     }
     // Central path for pyramids (all factors at their central values).
     const median = (a: Float64Array) => Float64Array.from(a).sort()[Math.floor(a.length / 2)]!;
@@ -225,6 +236,29 @@ export async function districtPyramids(dir: string, stateFips: string, counties:
     }
     out[chamber] = [...districts.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([district, pyr]) => ({
       district, pyramid: Object.fromEntries(Object.entries(pyr).map(([y, bands]) => [y, bands.map((x) => ({ band: x.band, male: Math.round(x.male), female: Math.round(x.female) }))])),
+    }));
+  }
+  return out;
+}
+
+/**
+ * District shares of each county (E-094 long-range block): each state legislative district's ACS 2020–2024 population
+ * (B01001 total) in each of its county parts (summary levels 612 upper / 622 lower), divided by the sum over that
+ * county's parts in the same chamber, so a county's shares add to 1 and districts add to the state. Census "ZZZ" areas
+ * (not in any district) are left out, as in districtPyramids. The same county parts as the district pyramids.
+ */
+export async function districtCountyShares(dir: string, stateFips: string): Promise<Record<"upper" | "lower", { district: string; parts: { county: string; share: number }[] }[]>> {
+  const rows = (await readGeoidRange<{ geoid: string; sumlev: string; table: string; label: string; estimate: number | null }>(dir, "acs5_households_age", ["geoid", "sumlev", "table", "label", "estimate"], "612", "622~"))
+    .filter((r) => r.table === "b01001" && r.label === "total" && (r.sumlev === "612" || r.sumlev === "622") && r.geoid.slice(9, 11) === stateFips);
+  const out = { upper: [], lower: [] } as Record<"upper" | "lower", { district: string; parts: { county: string; share: number }[] }[]>;
+  for (const [chamber, sumlev] of [["upper", "612"], ["lower", "622"]] as const) {
+    const parts = rows.filter((r) => r.sumlev === sumlev && r.geoid.slice(11, 14) !== "ZZZ")
+      .map((r) => ({ district: r.geoid.slice(11, 14), county: stateFips + r.geoid.slice(14, 17), pop: Number(r.estimate ?? 0) }));
+    const countyPop = new Map<string, number>();
+    for (const p of parts) countyPop.set(p.county, (countyPop.get(p.county) ?? 0) + p.pop);
+    const byDistrict = Map.groupBy(parts, (p) => p.district);
+    out[chamber] = [...byDistrict.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([district, ps]) => ({
+      district, parts: ps.map((p) => ({ county: p.county, share: countyPop.get(p.county)! > 0 ? p.pop / countyPop.get(p.county)! : 0 })),
     }));
   }
   return out;

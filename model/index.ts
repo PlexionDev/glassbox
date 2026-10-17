@@ -26,3 +26,4 @@ export * from "./src/approvalClock.ts";
 export * from "./src/singleStair.ts";
 export * from "./src/manufactured.ts";
 export * from "./src/placements.ts";
+export * from "./src/longRange.ts";
