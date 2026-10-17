@@ -33,6 +33,22 @@ def test_parse_reads_2021_2025_and_skips_other_rows():
     assert len(out) == len(m.FIPS)
 
 
+def test_parse_blank_and_dash_are_zero_other_text_refused():
+    rows = {name: [9, 5, 4, 3, 2, 1, 99] for name in m.FIPS if name != "District of Columbia"}
+    rows["Hawaii"] = [8, 4, None, "-", 9, 5, 11]
+    out = m.parse(_table(rows))
+    assert out["15"]["shipments"] == {"2021": 5, "2022": 9, "2023": 0, "2024": 0, "2025": 4}
+    rows["Hawaii"] = [8, 4, "(S)", 0, 9, 5, 11]
+    with pytest.raises(SystemExit):
+        m.parse(_table(rows))
+
+
+def test_parse_refuses_a_missing_state():
+    rows = {name: [9, 5, 4, 3, 2, 1, 99] for name in m.FIPS if name not in ("District of Columbia", "Wyoming")}
+    with pytest.raises(SystemExit):
+        m.parse(_table(rows))
+
+
 def test_parse_refuses_a_changed_layout():
     with pytest.raises(SystemExit):
         m.parse(_table({"Pennsylvania": [1, 2, 3, 4, 5, 6, 7]}))

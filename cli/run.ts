@@ -266,6 +266,9 @@ if (values["approval-clock"] !== undefined && !Object.keys(APPROVAL_CLOCK_VARIAN
 if (values["approval-clock"] !== undefined && (values.place || values["as-of"])) throw new Error("--approval-clock: county and state results only (not with --place or --as-of)");
 if (values.manufactured !== undefined && !Object.keys(MANUFACTURED_VARIANTS).includes(values.manufactured)) throw new Error(`--manufactured ${values.manufactured}: ${Object.keys(MANUFACTURED_VARIANTS).join(", ")}`);
 if (values.manufactured !== undefined && (values.place || values["as-of"])) throw new Error("--manufactured: county and state results only (not with --place or --as-of)");
+// In its own state a variant would add a law the baseline history already reflects (Utah's code since 2024-05-01; Idaho's
+// siting rule predates H 800): refused rather than double-counted.
+if ((values.manufactured === "ut_sb168" && stateFips === "49") || (values.manufactured === "id_h800" && stateFips === "16")) throw new Error(`--manufactured ${values.manufactured}: already in force in this state's baseline history; not run in its own state`);
 if (values["lot-size"] !== undefined && !/^\d{5}$/.test(values["lot-size"])) throw new Error(`--lot-size ${values["lot-size"]}: the 5-digit FIPS of the reference county`);
 if (values["place-structure"] === "1" && values["place-components"] !== "lot_size") throw new Error("--place-structure 1: only --place-components lot_size (with --lot-size)");
 if (values["place-components"] === "lot_size" && (values["place-structure"] !== "1" || !values["lot-size"])) throw new Error("--place-components lot_size: with --place-structure 1 and --lot-size");
@@ -1490,7 +1493,8 @@ async function main(): Promise<void> {
   const mfd = MHL ? await (async () => {
     const mp: Draws = applyPins(new Map([...params, ...drawParameters([mhlFile!], mhlFile!.parameters.map((q) => q.id), draws, seed)]));
     const ship = JSON.parse(readFileSync(MH_SHIPMENTS, "utf8")) as { years: number[]; url: string; retrieved: string; states: Record<string, { name: string; mean_2021_2025: number; shipments: Record<string, number> }> };
-    const shipMean = ship.states[stateFips]?.mean_2021_2025 ?? 0; // a state not in the table (DC) ships none
+    if (!ship.states[stateFips] && stateFips !== "11") throw new Error(`${MH_SHIPMENTS}: no shipments row for state ${stateFips}`);
+    const shipMean = ship.states[stateFips]?.mean_2021_2025 ?? 0; // DC is not in the table: it ships none
     const mobile = new Map((await read<{ geoid: string; units_mobile_home: number | null }>("acs5_housing", ["geoid", "units_mobile_home"])).map((r) => [r.geoid, r.units_mobile_home ?? 0]));
     const mobileTotal = contexts.reduce((t, c) => t + (mobile.get(c.geoid) ?? 0), 0);
     const mobileShare = contexts.map((c) => (mobileTotal > 0 ? (mobile.get(c.geoid) ?? 0) / mobileTotal : 0));
@@ -1510,6 +1514,8 @@ async function main(): Promise<void> {
     const checks = {
       non_negative: r.countyYearDraws!.every((cy) => cy.every((yd) => yd.every((u) => u >= 0))),
       no_reach_no_homes: every((d) => none.stateTotalDraws[d]! === 0),
+      // Can fail on data: county mobile-home shares must cover the state (a missing ACS column or county gives < 1).
+      ...(r.terms.channel === "chassis" ? { mobile_shares_sum_to_one: Math.abs(mobileShare.reduce((t, x) => t + x, 0) - 1) < 1e-9 } : {}),
       ...(disc ? { larger_discount_not_higher: every((d) => disc.stateTotalDraws[d]! <= r.stateTotalDraws[d]! + 1e-9) } : {}),
       ...(va && id ? { idaho_standards_not_above_virginia: every((d) => id.stateTotalDraws[d]! <= va.stateTotalDraws[d]! + 1e-9) } : {}),
     };
@@ -1771,16 +1777,18 @@ async function main(): Promise<void> {
     ...(mfd ? { manufactured_housing_scenario: { ...scenarioJson(mfd), variant: mfd.variant, label: mfd.terms.label, register_ids: mfd.terms.register, parameters_file: MHL_PARAMS,
       channel: mfd.terms.channel, measure: mfd.terms.measure,
       not_in_permit_counts: mfd.terms.channel === "modular" ? undefined : "Census building permits (BPS) do not count manufactured homes; these added homes are manufactured-home placements, outside this run's outcome measure, and must not be added to permit totals or compared with permit data",
-      what_if: mfd.terms.federalLaw ? "federal law in force in every state (Pub. L. 119-101 Sec. 301); chassis-free homes wait for HUD standards" : "a what-if run: the variant's terms are applied to this state; Virginia, Idaho and Utah law is not this state's law",
+      what_if: mfd.terms.federalLaw ? "federal law in force in every state (Pub. L. 119-101 Sec. 301); chassis-free homes wait for HUD standards"
+        : stateFips === "51" && mfd.variant === "va_hb655" ? "Virginia's own law (effective 2026-07-01, after the baseline history); its agricultural districts were already covered (15.2-2290(A), 1990) but the rural barred share is not adjusted for that"
+        : "a what-if run: the variant's terms are applied to this state; Virginia, Idaho and Utah law is not this state's law",
       ...(mfd.terms.channel === "modular" ? {} : { state_shipments_per_year_2021_2025: mfd.shipMean, shipments_source: `${mfd.ship.url} (Census MHS; retrieved ${mfd.ship.retrieved})`,
-        five_year_share_of_shipments: roundTo3({ p10: mfd.state.total.p10 / (5 * mfd.shipMean || 1), p50: mfd.state.total.p50 / (5 * mfd.shipMean || 1), p90: mfd.state.total.p90 / (5 * mfd.shipMean || 1) }) }),
+        ...(mfd.shipMean > 0 ? { five_year_share_of_shipments: roundTo3({ p10: mfd.state.total.p10 / (5 * mfd.shipMean), p50: mfd.state.total.p50 / (5 * mfd.shipMean), p90: mfd.state.total.p90 / (5 * mfd.shipMean) }) } : {}) }),
       by_county: contexts.map((c, i) => ({ geoid: c.geoid, name: c.name, density_class: c.densityClass, ratio: roundTo3(mfd.ratio[i]!), pencil_uplift: roundTo3(mfd.uplift[i]!),
         ...(mfd.terms.channel === "chassis" ? { mobile_home_share: Number(mfd.mobileShare[i]!.toFixed(4)) } : {}) })),
       ...(mfd.lens ? { value_gap_lens: mfd.lens } : {}),
       other_variants: mfd.others, plausibility_checks_by_draw: mfd.checks,
       checks_note: "consistency checks: true by construction of the formulas (regression guards), not evidence of plausibility; the E-087 magnitude band is the substantive check",
       method: "E-087 (off by default; levers/manufactured_housing.yaml, levers/modular_building_code.yaml). Parity (va_hb655, id_h800): M2 — per county, a manufactured home of the same floor area costs the value-gap lens's structure price × (Census price-per-sq-ft ratio + site work [+ Idaho placement standards]); lot, fees and carry unchanged; value × (1 − discount); pencil ratio R = (1 − discount) × floor ÷ manufactured floor shifts share_penciling_now (σ), uplift = P(R) ÷ P − 1; M1 — on baseline 1-unit permits × share of single-family lots that bar manufactured homes today (density class) × (1 − historic districts) × take-up share (density class), ramped over mh_ramp_years, × demand absorption. Chassis (road301): cost ratio = home price ÷ (home price − saving) on the state's 2021–2025 mean manufactured-home shipments split by each county's share of mobile homes (ACS), starting after HUD's standards (mh_chassis_delay_years), ramped, × absorption. Modular (ut_sb168): structure saving × structure ÷ floor on baseline 1-unit permits × the modular share of new single-family homes (Census CHARS, Northeast or other), ramped, × absorption.",
-      limits: "Not modeled: current state manufactured-home law in the run's state (PA MPC 604(4), NH RSA 674:32 are not in the statute register; the barred share carries it); restrictive covenants and HOA rules (both laws keep them); manufactured-home communities and land-lease placements (parity covers individual lots); Idaho's lower minimum sizes (400 / 800 sq ft) and multisection homes in multifamily zones; Virginia's 5-year-age and real-property conditions beyond the foundation in site work; chassis-free homes' effect on financing, titling or appraisal; Sec. 302 (Modular Housing Production Act, not reviewed); a switch from site-built to modular under Utah's code; substitution of manufactured homes for site-built homes that already pencil (they would lower permit counts); a response conditioned on the value gap (deferred). The barred and take-up shares, site work, value discount, chassis saving and its timing, and the modular saving are judgment." } } : {}),
+      limits: "Not modeled: current state manufactured-home law in the run's state (PA MPC 604(4), NH RSA 674:32 are not in the statute register; the barred share carries it); restrictive covenants and HOA rules (both laws keep them); manufactured-home communities and land-lease placements (parity covers individual lots); Idaho's lower minimum sizes (400 / 800 sq ft) and multisection homes in multifamily zones; Virginia's 5-year-age and real-property conditions beyond the foundation in site work; chassis-free homes' effect on financing, titling or appraisal; Sec. 302 (Modular Housing Production Act, not reviewed); a switch from site-built to modular under Utah's code; substitution of manufactured homes for site-built homes that already pencil (they would lower permit counts); a response conditioned on the value gap (deferred); predevelopment carry that would fall with the cheaper structure (held fixed: a small bias under). The chassis channel borrows the builders' pencil distribution (share_penciling_now, σ) as a stand-in for how manufactured-home buyers respond to price, and assumes every shipment after HUD's standards takes the saving (no adoption share): both likely bias over. The barred and take-up shares, site work, value discount, chassis saving and its timing, and the modular saving are judgment." } } : {}),
     ...(MARKET_PARKING ? { middle_parking: "market: parking minimums removed for missing-middle buildings; builders provide required × (1 − parking_share_dropped) spaces" } : {}),
     outcome: "housing units authorized by building permits (Census BPS); scenarios are relative to current law",
     history_years: [input.years[0], lastYear],

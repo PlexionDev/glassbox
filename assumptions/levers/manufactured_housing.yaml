@@ -25,13 +25,14 @@ parameters:
     rationale: >-
       The structure part of the value-gap lens's cost floor (permit valuation ÷ its share of the builder's price
       excluding the lot) is the same concept as the site-built price per square foot excluding land. Equal floor area
-      is assumed; the survey's site-built homes are larger (2,404 vs 1,460 sq ft in 2024), which flatters the
-      manufactured home's per-foot price a little (carried in mh_site_cost_share).
+      is assumed; the survey's site-built homes are larger (2,404 vs 1,460 sq ft in 2024). Smaller homes usually cost
+      more per foot, so the measured ratio likely overstates a same-size manufactured home's cost a little (a small
+      bias under); the direction is not measured.
     evidence: derived
     last_reviewed: 2026-10-17
 
   - id: mh_site_cost_share
-    label: "Site work the survey price leaves out (permanent foundation, utility connections, site preparation, transport beyond dealer set-up, permits), and the per-foot penalty of a smaller home, as a share of the site-built structure price"
+    label: "Site work the survey price leaves out (permanent foundation, utility connections, site preparation, transport beyond dealer set-up, permits), as a share of the site-built structure price"
     value: 0.20
     distribution: { type: triangular, min: 0.10, mode: 0.20, max: 0.35 }
     units: share of the site-built structure price
@@ -62,7 +63,7 @@ parameters:
     source: Judgment
     citation: judgment (no public-domain hedonic estimate was found for new homes on owned land)
     rationale: >-
-      Most new manufactured homes are titled as personal property (78% in 2024, Census MHS) and financed as chattel at
+      Most new manufactured homes are titled as personal property (78% in 2024: Census MHS cost and size comparison table, "Titled as Personal Property") and financed as chattel at
       higher rates; homes converted to real property on owned land (the Virginia condition) sit at the low end.
     evidence: judgment
     last_reviewed: 2026-10-17
@@ -215,7 +216,7 @@ parameters:
   - id: mod_share_1unit_other
     label: "Other regions: modular share of new single-family homes completed"
     value: 0.01
-    distribution: { type: triangular, min: 0.009, mode: 0.01, max: 0.0115 }
+    distribution: { type: triangular, min: 0.009, mode: 0.01, max: 0.012 }
     units: share of new single-family homes
     source: Census Characteristics of New Housing, as mod_share_1unit_northeast; Glassbox calculation
     citation: "United States less the Northeast, 2021-2025 (thousands): (10-2)/(970-61) = 0.9%, 0.9%, 1.0%, 1.2%, 1.1%; US percent modular 1% each year"

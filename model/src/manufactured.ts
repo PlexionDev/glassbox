@@ -9,11 +9,13 @@
  *                     real property, on individual lots, treated no more restrictively than site-built single-family
  *                     homes in the same district; historic districts carved out; design standards only if they apply
  *                     to every residential structure;
- *           id_h800   Idaho's parity (Idaho Code 67-6509A as amended by H 800): single-section and multisection homes
- *                     on lots where single-family homes are allowed; historic districts carved out; local placement
- *                     standards (foundation, roof pitch up to 3:12, siding, garage parity) still allowed;
- *           ut_sb168  Utah's statewide modular code (SB 168, 2024): ICC/MBI 1200 and 1205 in the state code, state
- *                     approval and third-party inspection; zoning still applies (no M1 change).
+ *           id_h800   Idaho Code 67-6509A as amended by H 800: single-dwelling-unit homes on lots where single-family
+ *                     homes are allowed (this siting rule predates H 800; H 800's lower minimum sizes, multidwelling
+ *                     homes in multifamily zones and clear-and-objective standards are not modeled); historic districts
+ *                     carved out; local placement standards (foundation, roof pitch up to 3:12, siding, garage parity)
+ *                     still allowed;
+ *           ut_sb168  Utah's statewide modular code (SB 168, 2024): ICC/MBI 1200 and 1205 in the state code, a state
+ *                     framework for modular manufacturers, decals and third-party inspection; zoning still applies.
  *         Run outside VA, ID and UT, the parity and modular variants are what-ifs; road301 is federal law everywhere.
  * Why:    Mechanisms M1 (where homes are allowed) and M2 (cost), on existing inputs (levers/manufactured_housing.yaml,
  *         levers/modular_building_code.yaml):
@@ -75,14 +77,17 @@ export const MANUFACTURED_VARIANTS: Record<ManufacturedVariant, ManufacturedTerm
     register: ["VA-HB655-2026"], channel: "parity", federalLaw: false, designStandards: false, measure: MH,
   },
   id_h800: {
-    label: "Idaho H 800 (2026, Idaho Code 67-6509A): single-dwelling manufactured homes on lots where single-family homes are allowed; historic districts carved out; local placement standards (foundation, roof pitch up to 3:12, siding, garage parity) allowed",
+    label: "Idaho Code 67-6509A as amended by H 800 (2026): single-dwelling manufactured homes on lots where single-family homes are allowed (a rule that predates H 800; H 800's lower minimum sizes and clear-and-objective standards are not modeled); historic districts carved out; local placement standards (foundation, roof pitch up to 3:12, siding, garage parity) allowed",
     register: ["ID-H800-2026"], channel: "parity", federalLaw: false, designStandards: true, measure: MH,
   },
   ut_sb168: {
-    label: "Utah SB 168 (2024): statewide modular building code (ICC/MBI 1200 and 1205), state approval and third-party inspection; zoning still applies",
+    label: "Utah SB 168 (2024): statewide modular building code (ICC/MBI 1200 and 1205), a state framework for modular manufacturers, decals and third-party inspection; zoning still applies",
     register: ["UT-SB168-2024"], channel: "modular", federalLaw: false, designStandards: false, measure: "modular homes (in Census building-permit counts)",
   },
 };
+
+/** The chassis delay counts years after the start of this calendar year (the first reported year of production runs). */
+export const CHASSIS_CLOCK_START = 2027;
 
 /** Census regions: the Northeast's modular share of new single-family homes differs from the rest of the country. */
 export const NORTHEAST_FIPS = new Set(["09", "23", "25", "33", "34", "36", "42", "44", "50"]);
@@ -152,7 +157,7 @@ export function runManufactured(args: {
         floorMh[i]![d] = Fm;
         gapMh[i]![d] = Fm - V * (1 - disc);
         ratio[i]![d] = F > 0 && Fm > 0 ? ((1 - disc) * F) / Fm : 0;
-        reach = g(`mh_barred_share_${cls(c)}`)[d]! * (1 - g("mh_historic_share")[d]!) * g(`mh_take_share_${cls(c)}`)[d]! * (c.reformReach?.lots ?? 1);
+        reach = g(`mh_barred_share_${cls(c)}`)[d]! * (1 - g("mh_historic_share")[d]!) * g(`mh_take_share_${cls(c)}`)[d]! * (c.reformReach?.units ?? 1); // a permit base, as the fee and clock levers
         base = 1 - c.shareMultiUnit; // × baseline permits
       } else if (terms.channel === "chassis") {
         const H = g("mh_home_price_usd")[d]!, s = Math.max(0, g("mh_chassis_saving_usd")[d]!);
@@ -169,7 +174,7 @@ export function runManufactured(args: {
       const absorb = c.absorptionDraws?.[d] ?? 1;
       for (let h = 0; h < years.length; h++) {
         const level = terms.channel === "chassis" ? args.stateShipmentsPerYear : args.baselineCountyYear[i]![h]![d]! * base;
-        yd[h]![d] = Math.max(0, level * reach * uplift[i]![d]! * delayedRamp(h + 1 - start, rampY[d]!) * absorb);
+        yd[h]![d] = Math.max(0, level * reach * uplift[i]![d]! * delayedRamp(years[h]! - CHASSIS_CLOCK_START + 1 - start, rampY[d]!) * absorb);
       }
     }
     return yd;

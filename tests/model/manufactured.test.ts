@@ -130,3 +130,43 @@ test("statute terms: register ids exist with verdict verified or corrected; para
   const ship = JSON.parse(readFileSync("validation/manufactured_shipments.json", "utf8")) as { states: Record<string, { mean_2021_2025: number }> };
   assert.ok(ship.states["42"]!.mean_2021_2025 > 1000 && ship.states["33"]!.mean_2021_2025 > 100);
 });
+
+test("parity ratio never exceeds the cost ratio F ÷ F_m; Idaho closed form adds its placement standards to k", () => {
+  const p = params();
+  const va = run("va_hb655", [county()], p), id = run("id_h800", [county()], p);
+  const g = (k: string, d: number) => p.get(k)![d]!;
+  for (let d = 0; d < D; d++) {
+    assert.ok(va.ratio[0]!.p90 <= 400000 / va.costFloorManufactured[0]!.reduce((a, b) => Math.min(a, b), Infinity) + 1e-12);
+    const k = g("mh_cost_ratio_per_sqft", d) + g("mh_site_cost_share", d) + g("mh_design_standard_share", d);
+    const Fm = 400000 - 280000 * (1 - k);
+    assert.ok(Math.abs(id.costFloorManufactured[0]![d]! - Fm) < 1e-6);
+    assert.ok((1 - g("mh_value_discount", d)) * 400000 / Fm <= 400000 / Fm);
+  }
+});
+
+test("modular closed form: baseline × 1-unit share × modular share × uplift(saving × S/F) × ramp × absorption × reach", () => {
+  const p = params(), c = county({ reformReach: { lots: 0.5, units: 0.7 } });
+  const r = run("ut_sb168", [c], p, [1], "42");
+  const g = (k: string, d: number) => p.get(k)![d]!;
+  for (let d = 0; d < D; d++) {
+    const save = g("mod_code_saving_share", d) * (280000 / 400000);
+    const up = save > 0 ? pencilAfterCostRatio(0.45, 1 / (1 - save), g("yield_dispersion", d)) / 0.45 - 1 : 0;
+    for (let h = 0; h < years.length; h++) {
+      const want = 1000 * 0.8 * 0.04 * 0.7 * up * Math.min(1, (h + 1) / g("mh_ramp_years", d)) * c.absorptionDraws![d]!;
+      assert.ok(Math.abs(r.countyYearDraws![0]![h]![d]! - want) < 1e-9);
+    }
+  }
+  // Parity scales its permit base by reach.units too (as the fee and clock levers).
+  const full = run("va_hb655", [county()], p), part = run("va_hb655", [c], p);
+  for (let d = 0; d < D; d++) assert.ok(Math.abs(part.stateTotalDraws[d]! - 0.7 * full.stateTotalDraws[d]!) < 1e-9);
+});
+
+test("chassis delay counts calendar years from 2027, not the position in the year list", () => {
+  const p = params({ mh_chassis_delay_years: 2, mh_ramp_years: 1, mh_chassis_saving_usd: 5000 });
+  const late = runManufactured({ counties: [county()], baselineCountyYear: [[2029, 2030].map(() => fill(1000))], cost: [cost()], variant: "road301", stateFips: "42",
+    stateShipmentsPerYear: 1800, mobileHomeShare: [1], years: [2029, 2030], draws: D, params: p });
+  // 2029 is the third year after the start of 2027: past a 2-year delay, so homes already arrive in the first listed year.
+  assert.ok(late.stateYearDraws![0]!.every((x) => x > 0));
+  const early = run("road301", [county()], p, [1]);
+  assert.ok(early.stateYearDraws![0]!.every((x) => x === 0) && early.stateYearDraws![1]!.every((x) => x === 0));
+});

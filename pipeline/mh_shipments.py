@@ -42,7 +42,8 @@ FIPS = {
 
 
 def parse(raw: bytes) -> dict[str, dict]:
-    """State FIPS -> {name, shipments {year: n}, mean}. Raises if the layout changed."""
+    """State FIPS -> {name, shipments {year: n}, mean}. Raises if the layout changed, a state other than DC is missing,
+    or a cell holds text other than a blank or a dash."""
     ws = openpyxl.load_workbook(BytesIO(raw), data_only=True, read_only=True).worksheets[0]
     header: list | None = None
     out: dict[str, dict] = {}
@@ -58,12 +59,15 @@ def parse(raw: bytes) -> dict[str, dict]:
         for y in YEARS:
             col = header.index(str(y))
             v = cells[col]
-            if v is None or not isinstance(v, (int, float)):
-                v = 0  # a state with no shipments in a year is left blank or marked; count it as 0
+            if v is None or (isinstance(v, str) and v.strip() in ("", "-")):
+                v = 0  # a blank or dash cell: no shipments that year
+            elif not isinstance(v, (int, float)):
+                raise SystemExit(f"{first} {y}: unexpected cell {v!r} (a suppression mark would bias the mean)")
             values[str(y)] = int(v)
         out[FIPS[first]] = {"name": first, "shipments": values, "mean_2021_2025": round(sum(values.values()) / len(YEARS), 1)}
-    if header is None or len(out) < 45:
-        raise SystemExit(f"unexpected table layout: header found {header is not None}, {len(out)} states")
+    missing = sorted(set(FIPS) - {"District of Columbia"} - {s["name"] for s in out.values()})
+    if header is None or missing:
+        raise SystemExit(f"unexpected table layout: header found {header is not None}, missing states {missing}")
     return out
 
 

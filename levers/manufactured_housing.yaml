@@ -28,7 +28,7 @@ jurisdictions:
   - place: Idaho
     measure: H 800 (2026, Sess. Laws ch. 171), Idaho Code 67-6509A
     primary_text: {status: verified, register_id: ID-H800-2026, verified_by: null}
-    note: The single-family siting mandate predates H 800 (which lowered minimum sizes and required clear standards); variant id_h800 applies the section as amended as a what-if, with local placement standards as a cost add-on. Lower minimum sizes and multisection homes in multifamily zones are not modeled.
+    note: "Variant id_h800 is Idaho Code 67-6509A as amended by H 800, run as a what-if: its single-family siting rule predates H 800; what H 800 changed (minimum sizes down to 400 / 800 sq ft, multidwelling homes in multifamily zones, clear and objective standards) is not modeled. Local placement standards enter as a cost add-on."
 mechanisms:
   - mechanism: M1
     change: >-
@@ -90,7 +90,9 @@ limits:
   - Current state manufactured-home law (PA MPC 604(4), NH RSA 674:32) is not in the statute register; the barred share carries it, so New Hampshire, whose law already requires reasonable siting opportunities, may be overstated.
   - "Not modeled: restrictive covenants and HOA rules (kept by both laws); communities and land-lease placements; Idaho's lower minimum sizes and multisection homes in multifamily zones; financing, titling and appraisal changes from chassis-free homes; Sec. 302; substitution for site-built homes that already pencil (which would lower permit counts)."
   - The response is not conditioned on the value gap (a wedge-conditional response is deferred); the value gap enters only through each county's structure share of cost, and the gap with a manufactured home is reported as a lens.
-  - Equal floor area is assumed; manufactured homes are smaller on average, so land per square foot is understated for them.
+  - Equal floor area is assumed; the Census price ratio compares smaller manufactured homes with larger site-built ones, and smaller homes usually cost more per foot, so the manufactured home's cost is likely a little overstated (direction not measured). Predevelopment carry is held fixed though it would fall with the structure (small bias under).
+  - The chassis channel borrows the builders' pencil distribution as a stand-in for how manufactured-home buyers respond to price, and assumes every shipment after HUD's standards takes the saving (no adoption share); both likely bias over.
+  - In-state runs are refused where the law is already in the baseline history (ut_sb168 in Utah, id_h800 in Idaho); a Virginia run of va_hb655 does not lower the rural barred share for agricultural districts covered since 1990.
   - County and state results only (not with --place or --as-of).
 bias:
   direction: under
@@ -98,7 +100,8 @@ bias:
   reason: >-
     The response is the statewide pencil shift, not one conditioned on how far site-built homes fall short; where
     nothing site-built pencils, a cheaper home type likely adds more than this. Over in New Hampshire, whose current
-    law is not encoded, and in the chassis channel, whose saving is taken against the home price without land.
+    law is not encoded, and in the chassis channel (saving taken against the home price without land, every shipment
+    assumed to take it, and builders' pencil response used for buyers).
 not_modeled_reason: >-
   Off by default (E-087). Parity variants are what-ifs outside Virginia and Idaho; the chassis channel is federal law
   but waits for HUD standards, so its timing is judgment.
