@@ -51,7 +51,22 @@
  "E1_observed_run_states": {
   "n": {
    "urban": 72,
-   "suburban": 359
+   "suburban": 360
+  },
+  "median_O": {
+   "urban": 0.248,
+   "suburban": 0.208
+  },
+  "R": 1.191,
+  "R_90": [
+   0.664,
+   1.828
+  ]
+ },
+ "E2_observed_all_states": {
+  "n": {
+   "urban": 80,
+   "suburban": 545
   },
   "median_O": {
    "urban": 0.248,
@@ -59,23 +74,8 @@
   },
   "R": 1.189,
   "R_90": [
-   0.66,
-   1.858
-  ]
- },
- "E2_observed_all_states": {
-  "n": {
-   "urban": 80,
-   "suburban": 544
-  },
-  "median_O": {
-   "urban": 0.248,
-   "suburban": 0.209
-  },
-  "R": 1.185,
-  "R_90": [
-   0.728,
-   1.673
+   0.731,
+   1.734
   ]
  },
  "E3_portland_zone_gradient": 2.0,
@@ -86,7 +86,7 @@
   "pre1940": 0.229
  },
  "evidence_range": [
-  0.66,
+  0.664,
   2.0
  ],
  "verdict": "consistent",

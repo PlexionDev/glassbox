@@ -11,7 +11,7 @@ What:   Compares the model's urban-to-suburban ratio of missing-middle homes per
         E3       Portland's own zone gradient (R2.5 just over 4 vs R5 about 2 per 1,000 lots a year): 2.0.
 Why:    E-041 noted that the single-family lots exposure, ~3x too high for urban new single-family building, also
         feeds missing-middle redevelopment in urban counties; the rule is pre-registered in E-069.
-Usage:  uv run python -m pipeline.e069_urban_exposure --runs outputs/e069 --out validation/experiments/e069/result.json
+Usage:  uv run --frozen python -m pipeline.e069_urban_exposure --runs outputs/e069 --out validation/experiments/e069/result.json
 """
 
 from __future__ import annotations
@@ -50,6 +50,8 @@ def boot(xs: dict[str, list[float]], n: int = 2000, seed: int = 69) -> list[floa
         ms = st.median(s)
         if ms > 0:
             out.append(st.median(u) / ms)
+    if len(out) != n:
+        raise SystemExit(f"bootstrap: {n - len(out)} resamples had a zero suburban median")
     out.sort()
     return [round(out[int(0.05 * len(out))], 3), round(out[int(0.95 * len(out)) - 1], 3)]
 
@@ -82,6 +84,8 @@ def model_side(runs: Path) -> dict:
             room[k].append(e["lot_room_share"]["p50"])
             if "rowhouse" not in e["basis"]:
                 m_ord[k].append(per_lot)
+    if len(states_used) != len(RUN_STATES):
+        raise SystemExit(f"expected {len(RUN_STATES)} run files in {runs}, found {len(states_used)}")
     return {"states": states_used, "n": {k: len(v) for k, v in m.items()},
             "median_per_1000_lots_yr": {k: round(st.median(v), 3) for k, v in m.items()},
             "median_per_1000_sf_homes_yr": {k: round(st.median(v), 3) for k, v in h.items()},
@@ -94,7 +98,9 @@ def model_side(runs: Path) -> dict:
 
 def observed(states: list[str] | None) -> tuple[dict, dict]:
     p = read_county_permits(columns=["geoid", "year", "units_2", "units_34"]).filter(pl.col("year").is_between(2015, 2019))
-    p = p.group_by("geoid").agg(pl.len().alias("n"), ((pl.col("units_2") + pl.col("units_34")).mean()).alias("u24")).filter(pl.col("n") == 5)
+    # A few county-years appear twice (county_name spelling only): keep one row per (geoid, year).
+    p = p.unique(subset=["geoid", "year"], keep="first")
+    p = p.group_by("geoid").agg(pl.col("year").n_unique().alias("n"), ((pl.col("units_2") + pl.col("units_34")).mean()).alias("u24")).filter(pl.col("n") == 5)
     a = pl.read_parquet(ROOT / "data/processed/acs5_housing.parquet", columns=["geoid", "summary_level", "units_1_detached", "housing_units", "built_1939_earlier", "year_built_total"]).filter(pl.col("summary_level") == "050")
     land = pl.read_parquet(ROOT / "data/processed/county_land_area.parquet", columns=["geoid", "land_sqmi"])
     d = p.join(a, on="geoid").join(land, on="geoid").filter((pl.col("units_1_detached") > 0) & (pl.col("land_sqmi") > 0))
