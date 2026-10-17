@@ -1,0 +1,27 @@
+{
+ "case_id": "portland_rip_2020",
+ "decision": "D-083 amendment (2026-10-16)",
+ "prereg_file": "validation/retrocasts/portland_rip_2020/prereg.json",
+ "prereg_sha256": "448da9b08e3ea175ac25cc89b29c1e3a8c3bb7ece8b491ec60f7aef55061f26d",
+ "prereg_commit": "c577e63c7f3cc93e143734c85df18a3852fd331d",
+ "tag": {
+  "name": "prereg/portland_rip_2020",
+  "signature": "unsigned",
+  "signature_verifies": null,
+  "commit": "c577e63c7f3cc93e143734c85df18a3852fd331d",
+  "tag_object": "8c2822ef03ff6c24115dd228fd33f891d502be1b",
+  "pushed_to": "origin"
+ },
+ "ots": {
+  "proof": "validation/retrocasts/portland_rip_2020/prereg.json.ots",
+  "client": "opentimestamps-client==0.7.2",
+  "status_at_creation": "pending",
+  "sent": "only the SHA-256 digest of prereg.json, to the public OpenTimestamps calendar servers",
+  "upgrade_and_verify": "uv run python -m pipeline.retrocast timestamp-verify portland_rip_2020",
+  "upgrade": "uvx --from opentimestamps-client==0.7.2 ots upgrade validation/retrocasts/portland_rip_2020/prereg.json.ots",
+  "verify": "uvx --from opentimestamps-client==0.7.2 ots verify validation/retrocasts/portland_rip_2020/prereg.json.ots",
+  "info": "uvx --from opentimestamps-client==0.7.2 ots info validation/retrocasts/portland_rip_2020/prereg.json.ots"
+ },
+ "created_at": "2026-10-17T14:35:06+00:00",
+ "next": "commit and push validation/retrocasts/portland_rip_2020/prereg.json.ots and this record; after a few hours run `uv run python -m pipeline.retrocast timestamp-verify portland_rip_2020` and commit the upgraded proof"
+}
