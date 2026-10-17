@@ -1,0 +1,78 @@
+{
+ "case_id": "nh_adu_2017",
+ "label": "tuning",
+ "actual": 31,
+ "outcome_notes": {
+  "by_year_over_towns": {
+   "2018": 15,
+   "2019": 16
+  },
+  "towns": [
+   "Londonderry",
+   "Pelham"
+  ],
+  "measure": "permits_issued",
+  "no_reform_comparator": {
+   "what": "the same towns' permits_issued in 2016 (before the law) \u00d7 2 years",
+   "value": 28
+  },
+  "file": "nh_towns_se.csv",
+  "file_sha256": "9281615c21db652abec27a31a5bdfda17db28cfdd99dd6a85df50764338bdcb2"
+ },
+ "forecast_80pct": {
+  "p10": 4,
+  "p50": 14,
+  "p90": 39
+ },
+ "inside_80pct": true,
+ "log_error": 0.7577,
+ "proper_scores": {
+  "interval_score_80": 35.0,
+  "pinball": {
+   "p10": 2.7,
+   "p50": 8.5,
+   "p90": 0.8,
+   "mean": 4.0
+  },
+  "pit": 0.839,
+  "width_ratio_p90_p10": 9.75,
+  "log_error": 0.7577,
+  "pit_method": "three saved quantiles, piecewise linear in log(x + 1) on the normal-quantile scale, extended beyond p10/p90 (split log-normal)"
+ },
+ "no_reform_comparator_scores": {
+  "what": "the same towns' permits_issued in 2016 (before the law) \u00d7 2 years",
+  "value": 28,
+  "interval_score_80": 30.0,
+  "pinball": {
+   "p10": 0.3,
+   "p50": 1.5,
+   "p90": 2.7,
+   "mean": 1.5
+  },
+  "pit": 1.0,
+  "width_ratio_p90_p10": 1.0,
+  "log_error": 0.0984,
+  "pit_method": "three saved quantiles, piecewise linear in log(x + 1) on the normal-quantile scale, extended beyond p10/p90 (split log-normal)"
+ },
+ "external_timestamp": {
+  "tag": {
+   "tag": "prereg/nh_adu_2017",
+   "exists": true,
+   "annotated": true,
+   "commit": "5338df082c83df472194ff458c0311d92f216315",
+   "signature": "unsigned",
+   "signature_verifies": null
+  },
+  "ots": {
+   "proof": "prereg.json.ots",
+   "target_sha256": "225210953f790e2794b3532297ce0c13fb1d15b649037afe94875db15e7ca86c",
+   "upgrade_output": " https://btc.calendar.catallaxy.com: Pending confirmation in Bitcoin blockchain\nCalendar https://finney.calendar.eternitywall.com: Pending confirmation in Bitcoin blockchain\nCalendar https://bob.btc.calendar.opentimestamps.org: Pending confirmation in Bitcoin blockchain\nCalendar https://alice.btc.calendar.opentimestamps.org: Pending confirmation in Bitcoin blockchain\nFailed! Timestamp not complete",
+   "verify_output": "Assuming target filename is 'prereg.json'\nCalendar https://btc.calendar.catallaxy.com: Pending confirmation in Bitcoin blockchain\nCalendar https://finney.calendar.eternitywall.com: Pending confirmation in Bitcoin blockchain\nCalendar https://bob.btc.calendar.opentimestamps.org: Pending confirmation in Bitcoin blockchain\nCalendar https://alice.btc.calendar.opentimestamps.org: Pending confirmation in Bitcoin blockchain",
+   "proof_digest": "225210953f790e2794b3532297ce0c13fb1d15b649037afe94875db15e7ca86c",
+   "status": "pending"
+  }
+ },
+ "prereg_commit": "5338df082c83df472194ff458c0311d92f216315 2026-10-17T10:37:25-04:00",
+ "prereg_on_remote": "origin/stageD/nh",
+ "scored_at": "2026-10-17T14:37:49+00:00"
+}

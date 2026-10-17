@@ -154,6 +154,8 @@ export interface ScenarioResult {
   countyTotalDraws?: Float64Array[];
   /** State total per reported year, per draw: retrocasts sum the scored years draw by draw (D-072). */
   stateYearDraws?: Float64Array[];
+  /** Per county, per reported year, per draw (same order as `counties`): city retrocasts scored on a sub-window (D-102). */
+  countyYearDraws?: Float64Array[][];
   /** Diagnostics: e.g. how often a bound was hit. */
   notes: string[];
 }
@@ -183,7 +185,7 @@ export function summarize(
   });
   const stateTotalDraws = new Float64Array(draws);
   for (let h = 0; h < H; h++) for (let d = 0; d < draws; d++) stateTotalDraws[d]! += stateYear[h]![d]!;
-  return { scenario, years, counties: out, state: { byYear: stateYear.map(range), total: range(stateTotalDraws) }, stateTotalDraws, countyTotalDraws, stateYearDraws: stateYear, notes };
+  return { scenario, years, counties: out, state: { byYear: stateYear.map(range), total: range(stateTotalDraws) }, stateTotalDraws, countyTotalDraws, stateYearDraws: stateYear, countyYearDraws: countyYear, notes };
 }
 
 /** ADU prototype per the benchmark: one detached unit, no parking, owner's lot. */
@@ -245,7 +247,10 @@ export function runAduBenchmark(args: {
   variant?: { name: string; sqft: Float64Array; costRatio: Float64Array; rentRatio: Float64Array; lotShare: Float64Array; permitShare: Float64Array; needsYardRoom: boolean };
   /** E-065 (D-089): seed for the county noise streams (the run's seed); the streams also depend on each county's FIPS. */
   seed?: number;
-}): ScenarioResult & { currentLawAlone?: Range; uptakeLevels: Record<string, Range>; grossStateYearDraws: Float64Array[]; grossBeforeAbsorptionStateYearDraws: Float64Array[] } {
+  /** Retrocasts scored on towns (D-101): county FIPS → weight (the towns' share of the county's single-family homes);
+   *  the gross is also summed per year and draw with these weights. Omitted = not computed (production). */
+  countyWeights?: ReadonlyMap<string, number>;
+}): ScenarioResult & { currentLawAlone?: Range; uptakeLevels: Record<string, Range>; grossStateYearDraws: Float64Array[]; grossBeforeAbsorptionStateYearDraws: Float64Array[]; grossWeightedYearDraws?: Float64Array[] } {
   const { counties, reference, treasury10y, years, draws: D, params, currentLaw: law } = args;
   const proto = aduPrototype(args.minSqft);
   const rampY = get(params, "adu_ramp_years");
@@ -335,9 +340,12 @@ export function runAduBenchmark(args: {
   // The same before demand absorption (gross ÷ the county's absorption): a report-only companion, since observed
   // permit rates already reflect local demand (D-075).
   const grossNoAbsStateYear = years.map(() => new Float64Array(D));
+  // D-101: the same gross weighted by county (towns scored as shares of their counties); only when weights are given.
+  const grossWeighted = args.countyWeights ? years.map(() => new Float64Array(D)) : undefined;
   const countyYear = counties.map((c) => {
     const yd = years.map(() => new Float64Array(D));
     const noise = countyNoise(c.geoid);
+    const w = args.countyWeights?.get(c.geoid) ?? 0;
     for (let d = 0; d < D; d++) {
       // Share of benchmark output the current law already produces: owner-occupancy
       // rules block some renter-occupied lots; a parking space raises the cost.
@@ -376,16 +384,22 @@ export function runAduBenchmark(args: {
         const g = subst[d]! < 1 ? yd[h]![d]! / (1 - subst[d]!) : 0, a = c.absorptionDraws?.[d] ?? 1;
         grossStateYear[h]![d]! += g;
         grossNoAbsStateYear[h]![d]! += a > 0 ? g / a : 0;
+        if (grossWeighted && w) grossWeighted[h]![d]! += w * g;
       }
     }
     return yd;
   });
   const notes = capped ? [`uptake capped at 100% in ${capped} county-draws`] : [];
   const uptakeLevels = Object.fromEntries(TYPES.map((t) => [t, range(levels[t]!)]));
-  if (!law) return { ...summarize(v?.name ?? "adu_benchmark", years, counties, countyYear, D, notes), uptakeLevels, grossStateYearDraws: grossStateYear, grossBeforeAbsorptionStateYearDraws: grossNoAbsStateYear };
+  if (args.countyWeights) {
+    const missing = [...args.countyWeights.keys()].filter((g) => !counties.some((c) => c.geoid === g));
+    if (missing.length) throw new Error(`county weights for counties not in the run: ${missing.join(", ")}`);
+  }
+  const weighted = grossWeighted ? { grossWeightedYearDraws: grossWeighted } : {};
+  if (!law) return { ...summarize(v?.name ?? "adu_benchmark", years, counties, countyYear, D, notes), uptakeLevels, grossStateYearDraws: grossStateYear, grossBeforeAbsorptionStateYearDraws: grossNoAbsStateYear, ...weighted };
   const alone = range(lawAlone);
   notes.push(`${law.label}: increment over current law only; current law alone ≈ ${Math.round(alone.p50).toLocaleString("en-US")} ADUs over five years (not added to the baseline)`);
-  return { ...summarize(v?.name ?? "adu_benchmark", years, counties, countyYear, D, notes), currentLawAlone: alone, uptakeLevels, grossStateYearDraws: grossStateYear, grossBeforeAbsorptionStateYearDraws: grossNoAbsStateYear };
+  return { ...summarize(v?.name ?? "adu_benchmark", years, counties, countyYear, D, notes), currentLawAlone: alone, uptakeLevels, grossStateYearDraws: grossStateYear, grossBeforeAbsorptionStateYearDraws: grossNoAbsStateYear, ...weighted };
 }
 
 /**

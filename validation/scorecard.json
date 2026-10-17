@@ -1,5 +1,5 @@
 {
- "generated": "2026-10-16T14:32:54",
+ "generated": "2026-10-17T10:39:57",
  "run_ids": {
   "42": "2751e69ffcee",
   "42_counties": 67,
@@ -121,22 +121,43 @@
   },
   {
    "area": "Range honesty",
-   "metric": "Baseline: actual five-year county permits inside the 80% range (calibrated ranges, validation origins 2018–19)",
+   "metric": "Baseline: actual five-year county permits inside the 80% range (production ranges fitted without the scored origin or any overlapping one; origins 2010, 2011, 2012, 2013, 2014, 2016, 2018, 2019)",
    "target": "70–90%",
-   "value": 0.765,
+   "value": 0.721,
    "status": "meets",
-   "source": "validation/baseline_backtest_calibrated.json",
+   "source": "validation/baseline_benchmarks.json",
    "detail": {
-    "by_type": {
-     "rural": 0.755,
-     "suburban": 0.802,
-     "urban": 0.797
+    "se_by_state": 0.018,
+    "by_origin": {
+     "2010": 0.752,
+     "2011": 0.707,
+     "2012": 0.66,
+     "2013": 0.668,
+     "2014": 0.688,
+     "2016": 0.741,
+     "2018": 0.775,
+     "2019": 0.78
     },
-    "statewide": 0.88,
-    "statewide_bias": 0.051,
-    "statewide_median_error": {
-     "model": 0.104,
-     "avg5": 0.2
+    "by_type": {
+     "rural": 0.743,
+     "suburban": 0.646,
+     "urban": 0.6
+    },
+    "by_size_band": {
+     "under_20": 0.448,
+     "20_to_100": 0.726,
+     "over_100": 0.783
+    },
+    "statewide": 0.709,
+    "statewide_by_origin": {
+     "2010": 0.653,
+     "2011": 0.449,
+     "2012": 0.469,
+     "2013": 0.51,
+     "2014": 0.76,
+     "2016": 0.92,
+     "2018": 0.94,
+     "2019": 0.959
     }
    }
   },
@@ -195,28 +216,163 @@
    "area": "Bias",
    "metric": "Baseline: median signed log error by county type (back-test; + = model too low)",
    "target": "within ±10% every type",
-   "value": 0.259,
+   "value": 0.384,
    "status": "misses",
-   "source": "validation/baseline_backtest.json",
+   "source": "validation/baseline_benchmarks.json",
    "detail": {
-    "rural": 0.259,
-    "suburban": 0.247,
-    "urban": 0.178
+    "by_type": {
+     "rural": 0.207,
+     "suburban": 0.299,
+     "urban": 0.384
+    },
+    "by_origin": {
+     "2010": 0,
+     "2011": 0.228,
+     "2012": 0.301,
+     "2013": 0.294,
+     "2014": 0.256,
+     "2016": 0.256,
+     "2018": 0.251,
+     "2019": 0.246
+    },
+    "by_horizon_year": {
+     "1": 0.063,
+     "2": 0.158,
+     "3": 0.217,
+     "4": 0.246,
+     "5": 0.29
+    }
    }
   },
   {
    "area": "Component accuracy",
-   "metric": "Baseline vs last-5-year average: mean absolute log error, five-year county totals (back-test)",
-   "target": "model must beat it or say so",
-   "value": "0.549 vs 0.55",
-   "status": "reported",
-   "source": "validation/baseline_backtest.json",
+   "metric": "Baseline vs simple benchmarks: mean absolute log error, five-year county totals (back-test, SE clustered by state)",
+   "target": "beats or ties every benchmark (else say so)",
+   "value": "ties avg5, loses last3, beats last1, beats drift, beats trend10",
+   "status": "misses",
+   "source": "validation/baseline_benchmarks.json",
    "detail": {
-    "improvement": 0.0029,
-    "se": 0.0038,
+    "model": 0.551,
+    "avg5": 0.552,
+    "last3": 0.534,
+    "last1": 0.588,
+    "drift": 1.023,
+    "trend10": 1.693,
+    "benchmark_minus_model": {
+     "avg5": [
+      0.0006,
+      0.0045,
+      [
+       -0.008,
+       0.0096
+      ]
+     ],
+     "last3": [
+      -0.0169,
+      0.0039,
+      [
+       -0.0254,
+       -0.0097
+      ]
+     ],
+     "last1": [
+      0.0371,
+      0.0113,
+      [
+       0.0131,
+       0.0569
+      ]
+     ],
+     "drift": [
+      0.4713,
+      0.0345,
+      [
+       0.4082,
+       0.5379
+      ]
+     ],
+     "trend10": [
+      1.1412,
+      0.1028,
+      [
+       0.9551,
+       1.3676
+      ]
+     ]
+    },
     "statewide_median_error": {
-     "model": 0.203,
-     "avg5": 0.25
+     "model": 0.173,
+     "avg5": 0.27,
+     "last3": 0.254,
+     "last1": 0.213,
+     "drift": 0.374,
+     "trend10": 0.665
+    }
+   }
+  },
+  {
+   "area": "Component accuracy",
+   "metric": "Baseline vs simple benchmarks: 80% interval score, five-year county totals (back-test, SE clustered by state)",
+   "target": "beats or ties every benchmark (else say so)",
+   "value": "ties avg5, ties last3, beats last1, beats drift, beats trend10",
+   "status": "meets",
+   "source": "validation/baseline_benchmarks.json",
+   "detail": {
+    "model": 2.933,
+    "avg5": 2.91,
+    "last3": 2.974,
+    "last1": 3.615,
+    "drift": 5.877,
+    "trend10": 13.693,
+    "benchmark_minus_model": {
+     "avg5": [
+      -0.0228,
+      0.0269,
+      [
+       -0.0724,
+       0.0308
+      ]
+     ],
+     "last3": [
+      0.0416,
+      0.032,
+      [
+       -0.0225,
+       0.1027
+      ]
+     ],
+     "last1": [
+      0.6829,
+      0.1083,
+      [
+       0.4541,
+       0.8855
+      ]
+     ],
+     "drift": [
+      2.9443,
+      0.1947,
+      [
+       2.578,
+       3.2975
+      ]
+     ],
+     "trend10": [
+      10.76,
+      1.033,
+      [
+       8.9446,
+       13.0702
+      ]
+     ]
+    },
+    "statewide_median_error": {
+     "model": 0.173,
+     "avg5": 0.27,
+     "last3": 0.254,
+     "last1": 0.213,
+     "drift": 0.374,
+     "trend10": 0.665
     }
    }
   },
@@ -334,7 +490,7 @@
    "area": "Retrocasts",
    "metric": "Actual inside the 80% range (cases)",
    "target": "most cases; direction right in all",
-   "value": "2/2",
+   "value": "3/3",
    "status": "reported",
    "source": "validation/calibration_card.json",
    "detail": [
@@ -349,6 +505,12 @@
      "label": "design-informed retrocast (tuning, in-sample)",
      "inside_80pct": true,
      "log_error": -0.35
+    },
+    {
+     "case": "nh_adu_2017",
+     "label": "tuning (in-sample, directional only; high exposure)",
+     "inside_80pct": true,
+     "log_error": 0.7577
     }
    ]
   },

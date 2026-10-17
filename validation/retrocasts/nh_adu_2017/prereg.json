@@ -1,0 +1,107 @@
+{
+ "disclosure": "EXPOSURE (high): the people who set this case know New Hampshire's 2020–2022 out-of-state ratios (not urban 1.14, urban 0.45, validation/adu_transfer.json), the production transfer factor 0.25 / 0.65 / 1.2 fitted on them, and E-060/E-065's New Hampshire coverage; the helper who wrote this case read those aggregates, and the list of towns and years in the outcome files (town names, years and measure only, no counts), before choosing the scored towns and years. The 2016–2019 counts in those files were compiled by a research agent on 2026-10-15 and have not been read by any fit or by this helper. The transfer factor is replaced by a pre-2017 judgment; every other value the as-of run uses unchanged is listed in the prereg's fits_used_as_is. GENERAL KNOWLEDGE: the people setting the overlay may know published commentary on New Hampshire ADU uptake after 2017 (none of it consulted for this case). INHERITED from the California case: the ADU priors, ramp, cost, σ and β are that case's pre-2017 values, approved by Paul for California; applying them to New Hampshire is this case's choice; the not-urban prior's mode (0.94 per 1,000) is a 2026 judgment made after California's post-2017 permits were seen. The transfer factor's judgment (mode 1.0) was set by a helper who knew the not-urban ratio 1.14 and urban 0.45.",
+ "headline_score": "log error ln((actual+1)/(median+1)) and inside the 80% range are both reported; the score is IN-SAMPLE, DIRECTIONAL ONLY: two towns, two years, a small count, in towns whose later years tuned the factor this run replaces.",
+ "case_id": "nh_adu_2017",
+ "label": "tuning",
+ "reform": "New Hampshire 2016 SB 146 (Laws of 2016, chapter 6; RSA 674:71–73): every municipality that zones must allow one accessory dwelling unit with each single-family home in every district that permits single-family homes — by right, or by conditional use permit or special exception at the town's choice; attached units required, detached units optional for the town; towns may require owner occupancy, may set a size cap no lower than 750 sq ft, and keep parking and other standards",
+ "reform_date": "2017-06-01",
+ "as_of_date": "2016-12-31",
+ "forecast_quantity": {
+  "geography": "county_weights",
+  "measure": "adu_gross",
+  "scenario": "adu_benchmark",
+  "years": [
+   2018,
+   2019
+  ],
+  "weights": {
+   "33015": 0.073288,
+   "33011": 0.040103
+  }
+ },
+ "forecast_years": [
+  2017,
+  2018,
+  2019,
+  2020,
+  2021
+ ],
+ "forecast_80pct": {
+  "p10": 4,
+  "p50": 14,
+  "p90": 39
+ },
+ "reported_not_scored": {
+  "adu_gross_adu_benchmark_state_2018_2019": {
+   "p10": 151,
+   "p50": 471,
+   "p90": 1145
+  },
+  "adu_gross_before_absorption_adu_benchmark_state_2018_2019": {
+   "p10": 152,
+   "p50": 478,
+   "p90": 1157
+  },
+  "baseline_state_2018_2019": {
+   "p10": 5180,
+   "p50": 7550,
+   "p90": 11581
+  }
+ },
+ "scoring_rule": "IN-SAMPLE, DIRECTIONAL ONLY (tuning case, high exposure; see label_reason and disclosure). No statewide count of ADU permits exists for 2017–2019 (D-052: the Office of Planning and Development's housing-supply estimates do not separate ADUs; no New Hampshire Housing Finance Authority statewide ADU count for those years was found or used), so the case is scored on town annual reports. Scored quantity: ADU (accessory dwelling unit / accessory apartment) building permits issued in 2018 and 2019 in Londonderry (Rockingham County) and Pelham (Hillsborough County), summed over both towns and both years. Why these: the only towns in the compiled town-report files with permits-issued counts for both 2018 and 2019 (chosen from the files' list of towns, years and measures, without reading any count); Swanzey has 2019 only and is not scored; 2017 is a part year under the law and is not scored; 2020–2022 were used in tuning (transfer factor E-017–E-022, E-060, E-065) and 2023 on are after the window. Forecast: the model's gross ADUs permitted under the benchmark in 2018 and 2019 (before substitution, after demand absorption, as in the California case) in Rockingham × 0.073288 plus Hillsborough × 0.040103, summed draw by draw — each weight the town's share of its county's single-family detached homes (ACS 2011–2015 B25024; town_weights.py). Report: inside the pre-registered 80% range (yes/no) and log error ln((actual+1)/(median+1)), both directional; plus the D-083 proper scores (interval score, pinball loss, PIT, width ratio), informational. No-reform comparator (informational, defined now, read at scoring): the same two towns' permits issued in 2016 (the year before the law, same files) × 2 years, scored as a zero-width 80% range by `score` (no_reform_comparator_scores); Londonderry and Pelham both have a 2016 permits-issued row in the file list. Known before scoring: (1) the town forecast carries each county's uptake noise (E-065) but no extra town-level variation, and the counts are small, so the 80% range is too narrow for two towns (count noise alone is about ±√n); (2) the benchmark is more permissive than SB 146 (conditional use or special exception allowed, detached optional, owner occupancy and parking allowed), so the model should run high; (3) towns with pre-2017 accessory-apartment ordinances had an existing flow the ramp from zero understates, so the model should run low; (4) the law took effect mid-2017 while the model's ramp year 1 is all of 2017; (5) each town's weight is its share of the county's single-family detached homes, but the benchmark's base is lots with yard room priced at county median rents and values; Londonderry and Pelham are large-lot suburbs in counties holding Manchester, Nashua and Portsmouth, so their share of eligible lots is probably above their share of homes (the forecast may run LOW on this account); (6) town reports count every ADU type (mostly attached accessory apartments), the model's priors are all-type rates (as in the California case), and no detached-only outcome exists (D-076: all-types comparison stated before pre-registration). Effect estimation (D-084): not feasible — the law is statewide (no untreated New Hampshire towns), no comparison town series of ADU permits for 2014–2019 exists in the data, and BPS permits do not separate ADUs; the score is forecast-vs-outcome only. Outcome vintage: the compiled CSV's sha256 is recorded with the score.",
+ "run_id": "6b42f8fe7b00",
+ "reproduce": "uv run python -m pipeline.retrocast build nh_adu_2017 && node cli/run.ts --state 33 --as-of 2016-12-31 --data-dir data/asof/nh_adu_2017 --refit validation/retrocasts/nh_adu_2017 --sensitivity skip --out-dir outputs/retrocasts/nh_adu_2017 --set horizon_start_year=2017 --score-years 2018-2019 --score-weights 33011=0.040103,33015=0.073288",
+ "napkin_check": true,
+ "as_of_not_real_time": {
+  "qcew_county_annual": "truncated_current: QCEW annual averages (released about September) as published today, cut at the cutoff (small revisions after release); years ≤ 2015",
+  "laus_county_annual": "truncated_current: LAUS annual averages (released about April) as published today, cut at the cutoff: annual re-benchmarking and the 2015 redesign revise past years; years ≤ 2015",
+  "ppi_residential_inputs_annual": "truncated_current: PPI as published today (revised for four months after release, then fixed); years ≤ 2015",
+  "ca_adu_county_year": "truncated_current: HCD Annual Progress Reports (filed by 1 April, published later), only years public before the cutoff; years ≤ 2015",
+  "county_land_area": "static: Gazetteer 2024 county land areas (land areas barely change)",
+  "rail_stops": "static: today's National Transit Map stops: stations opened after the cutoff are included (TOD only)",
+  "hazard_flood_county": "static: today's FEMA flood maps",
+  "hazard_seismic_county": "static: today's USGS seismic design values",
+  "climate_zone_county": "static: IECC climate zones (2021 map)",
+  "hud_zones_county": "static: HUD wind and snow zones",
+  "nri_county": "static: today's FEMA National Risk Index",
+  "wildfire_county": "static: today's USFS wildfire hazard",
+  "flood_insurance_county": "stand_in: today's NFIP premiums (post-cutoff stand-in; hazard insurance in scenario pro formas)",
+  "homeowners_insurance_county": "stand_in: 2022 Treasury FIO premiums (post-cutoff stand-in; value gap and hazard insurance)",
+  "acs5_housing_2021": "stand_in: no earlier ACS release built: a copy of the as-of release, so the long-term-vacant change is zero (rehab lens off)"
+ },
+ "fits_used_as_is": [
+  "assumptions/*.yaml apart from the overlay's ids: tuned through Stage B, partly on data after the cutoff",
+  "validation/eligible_lots_validation.json and eligible_lots_truth.json: today's parcel counts",
+  "validation/zoning_siblings.json and zoning_validation.json: today's zoning layers",
+  "today's dollar costs (e.g. adu_all_in_cost_per_sqft_ca, builder cost floor) against the as-of release's rents and values; ratio calibrations cancel part of this",
+  "ins_premium_growth_since_2022 and 2022 insurance premiums",
+  "state ADU law (New Hampshire RSA 674:71–73 (2016 law as amended by HB 577, 2025)) not applied: it took effect 2017-06-01, after the as-of date (D-101)"
+ ],
+ "input_tables_sha256": {
+  "permits_county_annual": "3d0d9ae5e0d365ac51d9800dd6674374caf99cb5483ad72db2a81c7ee7023feb",
+  "treasury_yields_annual": "bf640adf7f9029a4519e733b103548d2e8add629bf7a6738fbc7f7546aae4450",
+  "credit_tightening_annual": "f138395cda68c0f10a76b612eb5cef99b3bf795ea7a3ccab8b025b1e15e90bbc",
+  "qcew_county_annual": "2eaab909e4f0501ef5de852f5099cf2be81531e4d84234176b5157208148e030",
+  "laus_county_annual": "3ae3680fc9b8b33246d5ea86015d8bfe7a38df4dfcb96f7f908181de376a7d79",
+  "ppi_residential_inputs_annual": "dcb3ac9ec9e4ca948206e846ded1c89a940e668e0312599675205aff3f1eb506",
+  "ca_adu_county_year": "388b04f4ba9289cde5984cb62e038a27d87d5fa79dc43325189b212105874205",
+  "county_land_area": "49fc08164d647bc4fd8d791e220fb05626f417852f11edb7f2111e67937b0fd9",
+  "rail_stops": "d8d2df974e35d625f022fd03ce894b4a73dc121d3a1ab96d2c891cae09bece30",
+  "hazard_flood_county": "8cf7903ec8e9d69cfa17808c4c1acd2045301f9b9bdcf7dd3d0fd438c0eda4ec",
+  "hazard_seismic_county": "a9c331e66beaca9761506135e52bbb3c17781f9ccd49ba24c3f6f0451c56d1ac",
+  "climate_zone_county": "fa68cd53c6bb74fbb2b740fe897114f310e437fba612206aa98a107ea91a1de9",
+  "hud_zones_county": "93eb8fcb0123bc57eaeade64815859c8bc4a85b98bc987ee4e7a3e3f7c4120a3",
+  "nri_county": "1341b763d76b6c6b5d49d37735875ee84b9380216238297774e9a49ded05d01a",
+  "wildfire_county": "51888bd1e6b2a8fe70f001f7f2e4452eb3f86ad8c43bebe0fc62e3c516144f3e",
+  "flood_insurance_county": "e5651ed90a32abf7aaf109b4d88eec14963ab397a2259bcc8163dfcd8ebfcb08",
+  "homeowners_insurance_county": "dbfc5420f6eee433c29e81c98115a8d9ff7714703c10e5b3176b134548d17f59",
+  "acs5_housing": "8e121aa9d9680d3fbb23637a80e62feb5aa537196df65a173ad938b64f632c01",
+  "acs5_housing_2021": "8e121aa9d9680d3fbb23637a80e62feb5aa537196df65a173ad938b64f632c01",
+  "tract_housing": "2a14335b57859dda2308d846554656ba0e99da66350174f2846ab789fcd3823e",
+  "county_housing_units": "1f5ab0003788b4c2ba10165e019401311856bd47337d924817be55576ca18640"
+ },
+ "code_commit": "a6089fa9a945291295f76831de0635d0f4639b0d",
+ "case_file_sha256": "067f6545c98c71b6",
+ "created_at": "2026-10-17T14:37:21+00:00",
+ "next": "commit and push this file; only then may `python -m pipeline.retrocast score` load outcomes"
+}

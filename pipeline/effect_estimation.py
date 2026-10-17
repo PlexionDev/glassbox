@@ -47,7 +47,7 @@ from pathlib import Path
 
 import polars as pl
 
-from pipeline.retrocast import CASE_OUT, ROOT, _fetch, sealed_places
+from pipeline.retrocast import CASE_OUT, ROOT, SEALED_ROW_FILTER, _fetch, region_place_rows, sealed_places
 from pipeline.sealed import assert_no_sealed
 
 ITER = 50_000          # Frank–Wolfe iteration cap
@@ -509,6 +509,24 @@ def ca_adu_2017() -> dict:
                     footer=[f"Source: Census BPS county annual permits (1-unit), 2007–2019. n = {len(treated)} CA counties; donors {len(controls)} counties in {len(by_state)} states.",
                             f"Glassbox pipeline/effect_estimation.py, {_run_stamp()}."])
     return res
+
+
+def region_donor_series(case_id: str, region: tuple[str, str], years, *, cache_key: str) -> tuple[dict[str, dict[int, float]], dict]:
+    """Donor cities for a city case whose donors come from BPS region place files that also hold sealed places
+    (D-102; SEALED_ROW_FILTER cases only — any other case refuses). Every row is kept EXCEPT a sealed place's rows in
+    its sealed years (fresh_cases.json sealed_places), which are dropped at parse time, counted and never returned;
+    files holding a seal whose case is not yet scored are read in memory only. Returns units in 2–4 unit buildings by city
+    (state + BPS ID) and year — the treated city included, for the caller to set apart — and the read record (files,
+    checksums, rows dropped), which is also logged. A sealed place's series lacks its sealed years, so a full-record
+    donor rule leaves it out."""
+    by_year, files = region_place_rows(case_id, region, years, cache_key=cache_key, purpose="effect estimation: donor cities (D-084)")
+    series: dict[str, dict[int, float]] = {}
+    for y, rows in by_year.items():
+        for r in rows:
+            k = r["state_fips"] + r["bps_id"]
+            series.setdefault(k, {}).setdefault(y, 0.0)
+            series[k][y] += r["units_2"] + r["units_34"]
+    return series, {"decision": SEALED_ROW_FILTER[case_id], "region": region[0], "files": files}
 
 
 def mpls_2040_2019() -> dict:

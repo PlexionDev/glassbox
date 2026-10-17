@@ -1,6 +1,6 @@
 # Model scorecard
 
-Generated 2026-10-16T14:32:54 by `make scorecard`. State runs: 42 2751e69ffcee, 33 ddf4f5cacd80. Retrocast row refreshed from validation/calibration_card.json on 2026-10-16 (E-057; state-run outputs not rebuilt). Targets are aims, not promises (docs/TUNING-PROGRAM.md §2); every metric is listed, measured or not.
+Generated 2026-10-17T10:39:57 by `make scorecard`. State runs: 42 2751e69ffcee, 33 ddf4f5cacd80. Targets are aims, not promises (docs/TUNING-PROGRAM.md §2); every metric is listed, measured or not.
 
 | Area | Metric | Target | Value | Status | Source |
 |---|---|---|---|---|---|
@@ -8,18 +8,19 @@ Generated 2026-10-16T14:32:54 by `make scorecard`. State runs: 42 2751e69ffcee, 
 | Range honesty | Lot room: held-out counties inside their 80% range | 70–90% | 0.774 | meets | validation/eligible_lots_validation.json |
 | Range honesty | Releases, owners 65–74 → 75–84: fresh-state counties inside the model range (FL, OH, MN, AZ) | 70–90% | 0.514 | misses | validation/release_validation_states.json |
 | Range honesty | Releases, owners 75+ → 85+: fresh-state counties inside the model range (FL, OH, MN, AZ) | 70–90% | 0.996 | misses | validation/release_validation_states.json |
-| Range honesty | Baseline: actual five-year county permits inside the 80% range (calibrated ranges, validation origins 2018–19) | 70–90% | 0.765 | meets | validation/baseline_backtest_calibrated.json |
+| Range honesty | Baseline: actual five-year county permits inside the 80% range (production ranges fitted without the scored origin or any overlapping one; origins 2010, 2011, 2012, 2013, 2014, 2016, 2018, 2019) | 70–90% | 0.721 | meets | validation/baseline_benchmarks.json |
 | Range honesty | ADU uptake: held-out counties inside the 80% range | 70–90% | — | not yet measured | Stage A item 1 (uptake ranges per county) |
 | Bias | Eligible lots: median signed log error by county type | within ±10% every type | 0.057 | meets | validation/eligible_lots_validation.json |
 | Bias | ADU uptake (California, hide-one-county): median signed log error by county type | within ±10% every type | 0.268 | misses | validation/sigma_calibration.json |
-| Bias | Baseline: median signed log error by county type (back-test; + = model too low) | within ±10% every type | 0.259 | misses | validation/baseline_backtest.json |
-| Component accuracy | Baseline vs last-5-year average: mean absolute log error, five-year county totals (back-test) | model must beat it or say so | 0.549 vs 0.55 | reported | validation/baseline_backtest.json |
+| Bias | Baseline: median signed log error by county type (back-test; + = model too low) | within ±10% every type | 0.384 | misses | validation/baseline_benchmarks.json |
+| Component accuracy | Baseline vs simple benchmarks: mean absolute log error, five-year county totals (back-test, SE clustered by state) | beats or ties every benchmark (else say so) | ties avg5, loses last3, beats last1, beats drift, beats trend10 | misses | validation/baseline_benchmarks.json |
+| Component accuracy | Baseline vs simple benchmarks: 80% interval score, five-year county totals (back-test, SE clustered by state) | beats or ties every benchmark (else say so) | ties avg5, ties last3, beats last1, beats drift, beats trend10 | meets | validation/baseline_benchmarks.json |
 | Component accuracy | Eligible lots: typical (median absolute) hide-one-county error | ≤ 6% | 0.049 | meets | validation/eligible_lots_validation.json |
 | Component accuracy | Lot room: typical hide-one-county error (share points) | report with worst cases | 0.023 | reported | validation/eligible_lots_validation.json |
 | Component accuracy | Zoning share (borrowed from siblings): typical hide-one-state error (share points) | report with worst cases | 0.239 | reported | validation/zoning_validation.json |
 | Component accuracy | PA fees: typical hide-one-municipality error (USD per home) | report with worst cases | 1377 | reported | validation/fee_validation.json |
 | ADU uptake | Typical miss factor, hide-one-county (California tuning counties) | ≤ 1.8× (from ~2.4×) | 1.67 | meets | validation/sigma_calibration.json |
-| Retrocasts | Actual inside the 80% range (cases) | most cases; direction right in all | 2/2 | reported | validation/calibration_card.json |
+| Retrocasts | Actual inside the 80% range (cases) | most cases; direction right in all | 3/3 | reported | validation/calibration_card.json |
 | Placebos | Effect at fake dates / untreated places | near zero, inside noise | — | not yet measured | Stage C |
 | Transfer | ADU out-of-state ratio (observed ÷ modeled, with the 0.65 transfer factor) within 0.5–2.0 | most cases, exceptions stated | 3/4 | meets | validation/adu_transfer.json |
 | Napkin checks | Headlines within arithmetic bounds and past reform ranges | 100% pass | 2/2 states | meets | outputs/run_<fips>.json |
@@ -32,4 +33,4 @@ Generated 2026-10-16T14:32:54 by `make scorecard`. State runs: 42 2751e69ffcee, 
 | Internal consistency | Stress tests: outputs move the right way and stay plausible (PA, NH) | 100% pass | 14/14 | meets | validation/stress_tests.md |
 | All-states health | Every scenario × every state runs with no impossible values (live draws) | 51/51 | 51/51 | meets | validation/all_states_health.json (`make all-states`) |
 
-Summary: 14 meets, 4 misses, 6 reported, 3 not yet measured.
+Summary: 15 meets, 5 misses, 5 reported, 3 not yet measured.

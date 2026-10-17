@@ -1,0 +1,94 @@
+{
+ "experiment": "E-069",
+ "model": {
+  "states": [
+   "42",
+   "39",
+   "36",
+   "34",
+   "24",
+   "25",
+   "09",
+   "17",
+   "06",
+   "48",
+   "12",
+   "51",
+   "13",
+   "27",
+   "55",
+   "29",
+   "08",
+   "04",
+   "18",
+   "47"
+  ],
+  "n": {
+   "urban": 72,
+   "suburban": 359
+  },
+  "median_per_1000_lots_yr": {
+   "urban": 0.789,
+   "suburban": 0.798
+  },
+  "median_per_1000_sf_homes_yr": {
+   "urban": 0.821,
+   "suburban": 0.796
+  },
+  "median_lot_room_share": {
+   "urban": 0.853,
+   "suburban": 0.96
+  },
+  "portland_reference_lot_room": 0.88,
+  "R_model_per_lot": 0.989,
+  "R_model_per_lot_90": [
+   0.693,
+   1.262
+  ],
+  "R_model_per_sf_home": 1.032,
+  "R_model_per_lot_ordinary_counties_only": 0.989
+ },
+ "E1_observed_run_states": {
+  "n": {
+   "urban": 72,
+   "suburban": 360
+  },
+  "median_O": {
+   "urban": 0.248,
+   "suburban": 0.208
+  },
+  "R": 1.191,
+  "R_90": [
+   0.664,
+   1.828
+  ]
+ },
+ "E2_observed_all_states": {
+  "n": {
+   "urban": 80,
+   "suburban": 545
+  },
+  "median_O": {
+   "urban": 0.248,
+   "suburban": 0.208
+  },
+  "R": 1.189,
+  "R_90": [
+   0.731,
+   1.734
+  ]
+ },
+ "E3_portland_zone_gradient": 2.0,
+ "portland_reference_county": {
+  "class": "urban",
+  "density": 861,
+  "O": 0.794,
+  "pre1940": 0.229
+ },
+ "evidence_range": [
+  0.664,
+  2.0
+ ],
+ "verdict": "consistent",
+ "sealed": "permits read through pipeline.sealed.read_county_permits (sealed county-years dropped at load); counties without all five years 2015-2019 dropped"
+}
