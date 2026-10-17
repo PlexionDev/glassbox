@@ -1,52 +1,135 @@
-# Lever library entry (levers/README.md, D-103). Skeleton: mechanism map and status only; ranges are left to the helper who implements it.
+# Lever library entry (levers/README.md, D-103). Implemented as an off-by-default scenario (E-091, D-127):
+# node cli/run.ts --state 42 --office-conversion market|cap_pdcp|budget_pdcp|full_gap ; parameters in
+# assumptions/levers/office_conversion.yaml. Pennsylvania only; other states (New Hampshire included) are not estimated.
 schema_version: 1
 id: adaptive_reuse
 name: Gap funding for adaptive reuse (office to residential)
 catalog:
   section: "3. Value and subsidy (M3) and 5. Existing stock (M6)"
   row: "Gap funding / adaptive reuse (office → residential)"
-  note: Also covers the catalog row "Office conversions" (P1); outcome to be reported with public cost per added home.
+  note: Also covers the catalog row "Office conversions" (P1); outcome reported with the public subsidy per added home.
 priority: P1
-status: not_modeled
+status: partial
 summary: >-
-  Public gap funding or tax abatements for converting offices to homes. Adds homes from existing buildings (M6)
-  through a subsidy (M3); reported with the public cost per added home.
+  Public gap funding for converting offices to homes in downtown Pittsburgh and Center City Philadelphia. A building
+  converts when acquisition + conversion cost is covered by the finished apartments' value at the required return
+  (Hamilton Project framework); the programme closes the gap. Homes from office conversion are reported on their own
+  line, not as new-construction permits, with the public subsidy per added home and the programme's total cost.
 jurisdictions:
   - place: Pittsburgh, PA
-    measure: URA Downtown Conversion Program
-    primary_text: {status: unverified, register_id: null, verified_by: null}
+    measure: URA Pittsburgh Downtown Conversion Program (PDCP, launched 2023; awards 2024 and 2025)
+    primary_text: {status: verified, register_id: PGH-URA-PDCP-2023, verified_by: null}
+    note: >-
+      Register claim on the PDCP verified (16.475 million USD committed for 325 homes; funds obligated as of 2025-09).
+      Variants cap_pdcp (grant per home capped at its average award) and budget_pdcp (a five-year budget the size of
+      its committed awards) use these figures. Its 80% AMI affordability terms are not encoded.
   - place: Pennsylvania
-    measure: State funding for conversions (catalog reports 22 million of 62.6 million USD)
-    primary_text: {status: unverified, register_id: null, verified_by: null}
+    measure: State funding in the 2024 downtown Pittsburgh plan (22 million of 62.6 million USD)
+    primary_text: {status: verified, register_id: PGH-URA-PDCP-2023, verified_by: null}
+    note: >-
+      Register verdict "corrected" (D-105): the 22 million USD funds five mixed-use projects (800 homes, some new
+      construction), not conversions only, and is separate from the PDCP. Not used as a conversion budget.
   - place: New York City
     measure: 467-m tax incentive
     primary_text: {status: unverified, register_id: null, verified_by: null}
+    note: Not in the statute register and not encoded.
 mechanisms:
   - mechanism: M6
-    change: Office floor area converted to homes.
+    change: >-
+      Office floor area converted to homes: convertible stock (gross sq ft) × share of buildings that convert ÷ gross
+      sq ft per home (net unit size ÷ efficiency) × a yearly pace (cumulative ≤ 1) × county demand absorption; homes
+      counted when conversion starts, on their own line (not new-construction permits).
     direction: raises
     inputs:
-      - {kind: needs_capability, capability: "conversion prototype and convertible office stock by county"}
-    range: {basis: pending, note: "Convertible share of office stock and homes per square foot; source to be found."}
+      - {kind: flag, id: office-conversion}
+      - {kind: parameter, id: oc_stock_gsf_pittsburgh, file: assumptions/levers/office_conversion.yaml}
+      - {kind: parameter, id: oc_stock_gsf_philadelphia, file: assumptions/levers/office_conversion.yaml}
+      - {kind: parameter, id: oc_efficiency, file: assumptions/levers/office_conversion.yaml}
+      - {kind: parameter, id: oc_unit_net_sqft, file: assumptions/levers/office_conversion.yaml}
+      - {kind: parameter, id: oc_pace_per_year, file: assumptions/levers/office_conversion.yaml}
+    range:
+      basis: judgment
+      value: 2000000
+      distribution: {type: triangular, min: 1000000, mode: 2000000, max: 4000000}
+      units: convertible gross sq ft, downtown Pittsburgh
+      rationale: >-
+        County office inventories are commercial data (not used). Anchored on 125 elevator-office parcels in Pittsburgh
+        wards 1-2 (WPRDC assessment count queries, CC0; validation/office_stock.json). Philadelphia 2-6 million around
+        the Hamilton Project's 3.4 million (37 candidates, metropolitan). Pace 4-12% a year (Pittsburgh's programme
+        funded about 120 homes a year). Efficiency 0.55/0.70/0.85 and units of 875-1,000 sq ft are sourced (Hamilton
+        Project; Allegheny Institute).
   - mechanism: M3
-    change: Subsidy per home closes the gap between conversion cost and value.
+    change: >-
+      Gap per home = ((acquisition + conversion cost) × (1 + carry) − value) × gross sq ft per home, value = net
+      operating income ÷ (10-year Treasury + risk_premium_small_builder + oc_conversion_premium). Conversion cost
+      varies across buildings: a triangular body 150 / about 200 / 300 USD per gross sq ft and a deep-floor tail 250 /
+      300 / 400 (weight 0.10-0.35). The programme pays the gap (capped, budgeted or in full); subsidy per added home =
+      spend ÷ homes added.
     direction: raises
     inputs:
-      - {kind: needs_capability, capability: "subsidy per home input and public cost per added home output"}
-    range: {basis: pending, note: "Program award per home from program records."}
+      - {kind: parameter, id: oc_cost_body_mode, file: assumptions/levers/office_conversion.yaml, note: "and the fixed body and tail ends"}
+      - {kind: parameter, id: oc_deep_floor_share, file: assumptions/levers/office_conversion.yaml}
+      - {kind: parameter, id: oc_acq_psf_pittsburgh, file: assumptions/levers/office_conversion.yaml}
+      - {kind: parameter, id: oc_acq_psf_philadelphia, file: assumptions/levers/office_conversion.yaml}
+      - {kind: parameter, id: oc_rent_psf_year_pittsburgh, file: assumptions/levers/office_conversion.yaml}
+      - {kind: parameter, id: oc_rent_psf_year_philadelphia, file: assumptions/levers/office_conversion.yaml}
+      - {kind: parameter, id: oc_conversion_premium, file: assumptions/levers/office_conversion.yaml}
+      - {kind: parameter, id: oc_carry_share, file: assumptions/levers/office_conversion.yaml}
+      - {kind: parameter, id: oc_grant_cap_usd, file: assumptions/levers/office_conversion.yaml}
+      - {kind: parameter, id: oc_budget_usd, file: assumptions/levers/office_conversion.yaml}
+      - {kind: parameter, id: opex_vacancy_share, file: assumptions/scenarios.yaml}
+      - {kind: parameter, id: risk_premium_small_builder, file: assumptions/scenarios.yaml}
+    range:
+      basis: sourced
+      value: 110
+      distribution: {type: uniform, min: 95, max: 125}
+      units: USD per gross sq ft, Pittsburgh office acquisition
+      source: Allegheny Institute for Public Policy, policy brief 2024-10-10 ("Converting office space to residential poses significant challenges")
+      citation: >-
+        About 125 USD per sq ft average office value (described as the pre-COVID level); recent class B sales 95 USD;
+        class B rent about 23 USD per sq ft; its example assumes 150 USD per sq ft conversion and a 1,000 sq ft unit
+        renting at 20 USD per sq ft a year.
+      rationale: >-
+        Paul's ~125 is the brief's upper figure; its own recent class B sale price (95) is lower, so the range spans
+        both. Philadelphia (31-77 USD acquisition, 27.8-34.8 USD rent) from the Hamilton Project's table 3. Conversion
+        cost 150-300 centred near 200 with a tail to 400 is Paul's judgment range; pooled over buildings and draws it
+        gives 181 / 227 / 318 USD per gross sq ft (p10 / p50 / p90).
 evidence:
   grade: limited
-  reason: Few completed programs with published per-home costs; building suitability varies widely.
-  provisional: true
+  reason: >-
+    Values, rents, efficiency and unit size are published figures; the convertible stock, pace, deep-floor share and
+    required-return premium are judgment; the only programme with outcome data (Pittsburgh's PDCP) is small and stacks
+    other subsidies, so the subsidy per home cannot be checked one-for-one.
+  provisional: false
 limits:
-  - Cannot say which buildings are physically suitable without building-level data.
+  - Homes from office conversion are not new-construction permits (Census building-permit counts cover new buildings); they are reported on a separate net-homes line, "homes from office conversion (not new-construction permits)", never in permit totals.
+  - Pennsylvania only (downtown Pittsburgh and Center City Philadelphia). Other Pennsylvania downtowns and New Hampshire are not estimated (no sourced office value, rent or convertible stock).
+  - Programmes pay exactly each building's gap and nothing to buildings that pencil anyway, so the subsidy per added home is a lower bound for a real programme.
+  - The single public gap stands for every layer real projects stack (PDCP grants, LIHTC, historic credits, LERTA abatements); affordability set-asides (PDCP's 80% AMI units) are not modeled and would widen the gap.
+  - Pittsburgh's rent centre is a citywide two-bedroom average (Allegheny Institute), likely below what converted downtown units rent for, so Pittsburgh's gap per home leans high.
+  - Acquisition price and rent are market-level, not building-level; deep floor plates raise cost but their lower efficiency is not modeled; no office-market or apartment-market feedback beyond county absorption.
+  - Not with --place or --as-of; homes are counted when conversion starts (about 30 months to complete).
 bias:
-  direction: under
-  case: where a conversion program is funded
-  reason: Homes from conversions are not counted; where a conversion needs a new-unit permit it may already appear in permit data, so the size of the gap is unclear.
-not_modeled_reason: No conversion prototype or office-stock data.
+  direction: unknown
+  case: subsidy per added home and homes added
+  reason: >-
+    Over on the gap where converted units rent above the citywide average (Pittsburgh) and from treating every layer
+    as one public cost; under where programmes pay windfalls or require affordable units. Homes are under statewide
+    (two downtowns only).
+not_modeled_reason: >-
+  Off by default (E-091). Pennsylvania's two large downtowns only; New Hampshire and other states not estimated.
 cross_check:
-  implementation: Pittsburgh URA Downtown Conversion Program
-  data: null
+  implementation: Pittsburgh Downtown Conversion Program (URA), 2023-2025
+  data: >-
+    PDCP awards 45,139 (2024) and 53,456 (2025) USD a home, 16.475 million for 325 homes. Modeled Pittsburgh full-gap
+    subsidy per added home 360,730 USD (299,507-440,028), about 7 times the PDCP award; the PDCP is one layer: the
+    2024 downtown plan lists 48.3 million federal LIHTC, 11.9 million PHFA credits, 22 million state and 22.1 million
+    City/URA money for about 1,000 homes (about 104,000 a home, mixed-use projects including new construction, D-105),
+    still about a third of the modeled gap. The model's Pittsburgh gap looks high (rent input, see limits) or projects
+    carry layers not counted here (historic credits, abatements). Conversion cost per home (excluding acquisition)
+    306,897 USD (234,979-432,666) vs the ULI 2023 case-study median 255,000 (half 210,000-300,000, as quoted by the
+    Hamilton Project): above the median, just past the upper quartile. Paul's JCHS figures (201,000-243,000 a unit)
+    were not verified. Crude; no causal comparison.
   retrocast: null
+records: [D-105, D-127, E-091]
 last_reviewed: "2026-10-17"
