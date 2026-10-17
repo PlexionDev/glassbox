@@ -2562,7 +2562,7 @@
     "rules": "(1)-(6) all hold: every variant's p10, p50, p90 >= its E-080 reference in PA and NH; all plausibility checks true; PA wy 0.73% of baseline; wy >= ks and wy >= ga in PA and NH; SB 1346 2.2% of the overlay",
     "results": "validation/experiments/e082/results.json"
    },
-   "note": "Pass on rules (1)-(6) as registered; no code change after registration. Not gating and missed: the expected PA wy_hb2 p50 (about 1,000-1,400) came in at 998 and months saved (about 1.8-2.0) at 1.70 - the spread raises the excess beyond the clock less than the rough expectation assumed. Increases are about +10% (new-home variants) and +2% (SB 1346, whose 14-day clock already sat deep in the body of the distribution). The source supports a spread centre of about 1.65, not the 2.0 named in the follow-up; 2.0 sits near the top of the range and is reported as a pinned sensitivity (about +7% above E-082). The derivation reads figure values by eye (+/-1-2 points). NH pa_sb1346 stays 0 here: E-082 does not change the SB 1346 scope (E-083 does). Kept in the lever file; still off by default, not a production change.",
+   "note": "Pass on rules (1)-(6) as registered; no code change after registration. Not gating and missed: the expected PA wy_hb2 p50 (about 1,000-1,400) came in at 998 and months saved (about 1.8-2.0) at 1.70 - the spread raises the excess beyond the clock less than the rough expectation assumed. Increases are about +10% (new-home variants) and +2% (SB 1346, whose 14-day clock already sat deep in the body of the distribution). The source supports a spread centre of about 1.65, not the 2.0 named in the follow-up; 2.0 sits near the top of the range and is reported as a pinned sensitivity (about +7% above E-082). The derivation reads figure values by eye (+/-1-2 points). NH pa_sb1346 stays 0 here: E-082 does not change the SB 1346 scope (E-083 does). Kept in the lever file; still off by default, not a production change. Review correction (text only, value unchanged): the hypothesis's 'mode at the spread matched at the clock' is loose - that value is 1.62; 1.65 lies between it and the median-and-mean range (1.65-1.77), rounded up (judgment); the derivation's reading-error check shifts all shares together, not independently; the direction of the remaining bias is unclear (issued-only shares push the matched spread up, within-city adjustment pushes it down).",
    "closed": "2026-10-17"
   },
   {
@@ -2590,8 +2590,8 @@
     "golden_fixtures": "3/3 match, no --accept",
     "golden_live": "7/7 match, no --accept",
     "make_test": "pass (486 Python, 200 TS; 2 new TS tests)",
-    "PA_overlay_5y": "106 (25-290): newly allowed 91 (21-251) + already allowed 12 (2-40); 2.2% of the overlay's covered ADUs without the clock 4,870 (2,651-8,431; benchmark increment 4,211 + current law alone)",
-    "NH_statewide_what_if_5y": "10 (2-29): newly allowed 0 (0-1) + already allowed 9 (2-28); 2.3% of NH's covered ADUs 429 (219-845)",
+    "PA_overlay_5y": "106 (25-290), of which newly allowed 91 (21-251) and already allowed 12 (2-40) (p50s, not additive); 2.2% of the overlay's covered ADUs without the clock 4,870 (2,651-8,431; benchmark increment 4,211 + current law alone)",
+    "NH_statewide_what_if_5y": "10 (2-29), of which newly allowed 0 (0-1) and already allowed 9 (2-28); 2.3% of NH's covered ADUs 429 (219-845)",
     "plausibility_checks": "non_negative, later_clock_not_higher, no_cut_no_homes, within_ranges, already_allowed_not_negative true in PA and NH",
     "PA_without_exclusions": "refused with the exclusions to add; as an 'other variant' in a PA run without them: not run",
     "bills": "sb1346 approval_deadline note and overlay note updated through bills/reader.py read; check passes; adu_hb2186_vs_sb1346 note regenerated (one sentence)",

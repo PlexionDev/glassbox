@@ -45,8 +45,10 @@ parameters:
       (median 1.62) across 2000-2023; the text's 2000 pair (mean 1.6, 88% within two months) gives 0.21 or 2.14.
     rationale: >-
       Clocks bind only on the slow tail, so the tail matters more than the mean: E[(T - clock)+] grows with the spread.
-      Minimum at the lowest four-horizon fit, mode at the spread matched at the clock, maximum at the text pair's upper
-      root. The triangular shape is judgment, and the figure values are read off the plots (about 1-2 points). E-080 used
+      Minimum at the lowest four-horizon fit; mode 1.65, between the spread matched at the clock (median 1.62) and the
+      median-and-mean value (1.65-1.77), rounded up (judgment); maximum at the text pair's upper root. The triangular shape is judgment, and the figure values are read off the plots (about 1-2 points). Direction of
+      the remaining bias is unclear: shares among issued permits push the matched spread up, adjustment within cities
+      pushes it down. E-080 used
       0.75-2.0 (judgment, centre 1.25), below every derivation here (E-082).
     evidence: derived
     last_reviewed: 2026-10-17

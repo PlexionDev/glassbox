@@ -22,7 +22,7 @@ Run: uv run --frozen python validation/experiments/e082/spread_derivation.py  (w
 import json
 import math
 from pathlib import Path
-from statistics import NormalDist
+from statistics import NormalDist, median
 
 N = NormalDist()
 DPM = 365.25 / 12
@@ -106,7 +106,8 @@ def rounded(v):
 def main():
     rows = derive(READINGS)
     eff = sorted(v for r in rows for v in r["effective_s_at_clock"].values() if v is not None)
-    # Reading error: every share +/- 2 points (capped inside (0, 1)) and every mean +/- 0.1 month, worst cases.
+    # Reading error: all shares shifted together by +/- 2 points (capped inside (0, 1)) and all means by +/- 0.1 month
+    # (a joint shift, not independent errors per reading).
     shifted = []
     for ds in (-0.02, 0.02):
         for dm in (-0.1, 0.1):
@@ -121,7 +122,7 @@ def main():
             "quantile_fit_s_range": [min(r["quantile_fit_s"] for r in rows), max(r["quantile_fit_s"] for r in rows)],
             "median_and_aft_mean_s_range": [min(r["median_and_aft_mean_s"] for r in rows), max(r["median_and_aft_mean_s"] for r in rows)],
             "effective_s_at_clock_range": [eff[0], eff[-1]],
-            "effective_s_at_clock_median": eff[len(eff) // 2 - 1] / 2 + eff[len(eff) // 2] / 2,
+            "effective_s_at_clock_median": median(eff),
             "effective_s_reading_error_range": [min(shifted), max(shifted)],
             "text_pair_2000_mean_1.6_share_0.88_roots": pair(1.6, 2, 0.88),
             "text_pair_2023_mean_4.9_2025_share_0.70_roots": pair(4.9, 2, 0.70),

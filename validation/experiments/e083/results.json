@@ -115,5 +115,5 @@
    "reproduce": "make setup && make data && node cli/run.ts --state 33 --approval-clock pa_sb1346"
   }
  },
- "PA_without_exclusions": "refused: --approval-clock pa_sb1346 in state 42 needs --exclude-places 4260000:42101,4261000:42003"
+ "PA_without_exclusions": "refused (exit 1): \"--approval-clock pa_sb1346 in state 42: add --exclude-places 4260000:42101,4261000:42003 (\u00a7 603.2 amends the Municipalities Planning Code, which does not govern Philadelphia or Pittsburgh (bills/definitions/sb1346.json, clause jurisdiction))\""
 }

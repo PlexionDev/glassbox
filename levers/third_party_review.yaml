@@ -20,7 +20,7 @@ jurisdictions:
   - place: Kansas
     measure: SB 418 (2026, by-right housing development act) New Sec. 2; if a political subdivision that elects the section by ordinance or resolution does not act within 30 days, a licensed professional (PE), ICC-certified inspector or other approved person may review; results within 15 days; no extra fee
     primary_text: {status: verified, register_id: KS-SB418-2026, verified_by: null}
-    note: 'Register verdict "corrected" (opt-in only; not the "HOME Act"). Variant ks_sb418: clock 30 + 15 days; coverage = opt-in share (judgment 0.05-0.4). The act''s separate New Sec. 1(c)(2) deemed approval (by-right applications: 30 days, 60 with a plat, 90 with a plat of 40+ homes; exclusions for discharge permits or stormwater studies, 12+ attached townhouses, unfinished infrastructure, flood-hazard drainage, historic review) is now in the register (verified, D-119) but not encoded: which approval stage it covers and the share of homes its exclusions remove need judgment beyond the register.'
+    note: 'Register verdict "corrected" (opt-in only; not the "HOME Act"). Variant ks_sb418: clock 30 + 15 days; coverage = opt-in share (judgment 0.05-0.4). The act''s separate New Sec. 1(c)(2) deemed approval (by-right applications: 30 days, 60 with a plat, 90 with a plat of 40+ homes; exclusions for discharge permits or stormwater studies, townhouse projects of 13 or more attached units, unfinished infrastructure, flood-hazard drainage, historic review) is now in the register (verified, D-119) but not encoded: which approval stage it covers and the share of homes its exclusions remove need judgment beyond the register.'
 mechanisms:
   - mechanism: M4
     change: >-
