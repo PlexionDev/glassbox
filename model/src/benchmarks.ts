@@ -94,6 +94,12 @@ export interface CountyContext {
     costMultiplier: { adu: Float64Array; middle: Float64Array; midrise: Float64Array; own: Float64Array };
     insurancePerHome: { adu: Float64Array; middle: Float64Array; midrise: Float64Array };
   };
+  /**
+   * Share of the county a reform reaches when it excludes named municipalities (exclusions.ts, D-082): `lots` scales
+   * the lot-based scenarios (ADU, missing middle), `units` the cost-change scenarios (parking, fees). Omitted = the
+   * whole county. The TOD scenario ignores it (its base is station-area homes, which a county share does not split).
+   */
+  reformReach?: { lots: number; units: number };
 }
 
 /**
@@ -353,7 +359,7 @@ export function runAduBenchmark(args: {
       }
       const inc = adoptionIncrement(
         {
-          eligibleLots: (v && !v.needsYardRoom ? c.eligibleLotsDraws?.[d] ?? c.sfDetached : lotsWithRoom(c, reference, d)) * (v ? v.lotShare[d]! : 1),
+          eligibleLots: (v && !v.needsYardRoom ? c.eligibleLotsDraws?.[d] ?? c.sfDetached : lotsWithRoom(c, reference, d)) * (v ? v.lotShare[d]! : 1) * (c.reformReach?.lots ?? 1),
           pPencil: pencil(d, c.medianGrossRent, scalerOf(c, d), 0, insOf(c, d)),
           matureAnnualUptake: uptake,
           rampYears: rampY[d]!,
@@ -435,7 +441,7 @@ export function runFeeBenchmark(args: {
       const pAfter = pencilAfterCostRatio(pBefore[d]!, before / after, sigma[d]!);
       const uplift = pAfter / pBefore[d]! - 1;
       for (let h = 0; h < years.length; h++) {
-        yd[h]![d] = baselineCountyYear[i]![h]![d]! * uplift * ramp(h + 1, rampY[d]!) * (c.absorptionDraws?.[d] ?? 1);
+        yd[h]![d] = baselineCountyYear[i]![h]![d]! * uplift * ramp(h + 1, rampY[d]!) * (c.absorptionDraws?.[d] ?? 1) * (c.reformReach?.units ?? 1);
       }
     }
     return yd;
@@ -457,6 +463,12 @@ export function runMissingMiddleBenchmark(args: {
   costFactor?: number;
   /** E-047: change in the small-builder risk premium from today entered by a stress (decimal); default 0. */
   premiumShift?: number;
+  /**
+   * Parking minimums removed for these buildings (a bill clause, e.g. HB 2185 § 603(a)(7); D-082): builders then
+   * provide the parking scenario's market parking, required × (1 − parking_share_dropped), instead of the
+   * requirement. Default false = today's minimums.
+   */
+  marketParking?: boolean;
 }): ScenarioResult & { grossCountyTotalDraws: Float64Array[]; grossNetOfSubstitutionCountyTotalDraws: Float64Array[] } {
   const { counties, reference, treasury10y, years, draws: D, params } = args;
   const rate = get(params, "mm_portland_rate_per_1000");
@@ -480,6 +492,9 @@ export function runMissingMiddleBenchmark(args: {
   if (!(reference.medianValue! > 0)) throw new Error("missing-middle reference needs a median home value");
 
   const anchor = get(params, "mm_share_penciling_portland");
+  // Spaces per home in the county pro forma: the requirement, or what builders provide without one (parking scenario).
+  const dropped = args.marketParking ? get(params, "parking_share_dropped") : undefined;
+  const spacesPerHome = (d: number) => (dropped ? reqSpaces[d]! * (1 - dropped[d]!) : reqSpaces[d]!);
   const yieldOf = (d: number, rent: number, scaler: number, value: number, parkingPerUnit: number, fees: number, insurance = 0) => {
     const u = Math.min(args.maxUnits, Math.max(args.minUnits, Math.round(units[d]!)));
     return proForma(
@@ -506,7 +521,7 @@ export function runMissingMiddleBenchmark(args: {
       // Portland's rate counts homes; projects per lot = homes per lot ÷ homes per project.
       const uptake = Math.min(1, rate[d]! / 1000 / u / anchor[d]!);
       const yC = c.medianValue > 0
-        ? yieldOf(d, c.medianGrossRent, (c.costScaler / refScaler) * (c.hazard?.costMultiplier.middle[d] ?? 1), c.medianValue, reqSpaces[d]!, feesPa[d]!, c.hazard?.insurancePerHome.middle[d] ?? 0)
+        ? yieldOf(d, c.medianGrossRent, (c.costScaler / refScaler) * (c.hazard?.costMultiplier.middle[d] ?? 1), c.medianValue, spacesPerHome(d), feesPa[d]!, c.hazard?.insurancePerHome.middle[d] ?? 0)
         : 0;
       // E-045: the reference's own share that pencils moves with the required return and costs (absolute levels), so a
       // rate or cost change no longer cancels in the place-to-reference ratio; identical at today's rate and costs.
@@ -516,7 +531,7 @@ export function runMissingMiddleBenchmark(args: {
       const inc = adoptionIncrement({
         // Missing middle targets lots now restricted to one home: Portland's rate
         // is per single-dwelling-zoned lot, so the base is lots in single-family-only zones.
-        eligibleLots: lotsWithRoom(c, reference, d) * (c.sfOnlyShareDraws?.[d] ?? 1), pPencil: pCounty, matureAnnualUptake: uptake, rampYears: rampY[d]!,
+        eligibleLots: lotsWithRoom(c, reference, d) * (c.sfOnlyShareDraws?.[d] ?? 1) * (c.reformReach?.lots ?? 1), pPencil: pCounty, matureAnnualUptake: uptake, rampYears: rampY[d]!,
         demandAbsorption: c.absorptionDraws?.[d] ?? 1, capacityLimiter: 1, substitutionShare: subst[d]!, netNewUnits: u - 1,
       }, years.length);
       for (let h = 0; h < years.length; h++) yd[h]![d] = inc[h]!;
@@ -558,7 +573,7 @@ export function runParkingBenchmark(args: {
       const pAfter = pencilAfterCostRatio(pBefore[d]!, before / (before - saving), sigma[d]!);
       const uplift = pAfter / pBefore[d]! - 1;
       for (let h = 0; h < years.length; h++) {
-        yd[h]![d] = baselineCountyYear[i]![h]![d]! * c.shareMultiUnit * uplift * ramp(h + 1, rampY[d]!) * (c.absorptionDraws?.[d] ?? 1);
+        yd[h]![d] = baselineCountyYear[i]![h]![d]! * c.shareMultiUnit * uplift * ramp(h + 1, rampY[d]!) * (c.absorptionDraws?.[d] ?? 1) * (c.reformReach?.units ?? 1);
       }
     }
     return yd;

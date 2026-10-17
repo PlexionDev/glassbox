@@ -1,0 +1,868 @@
+{
+  "schema_version": 1,
+  "bills": [
+    "HB 2186",
+    "SB 1346"
+  ],
+  "printers_numbers": {
+    "HB 2186": 3373,
+    "SB 1346": 1747
+  },
+  "overlay_set_diff": {},
+  "overlay_flags_diff": {
+    "exclude-places": {
+      "HB 2186": null,
+      "SB 1346": "4260000:42101,4261000:42003"
+    }
+  },
+  "commands": {
+    "HB 2186": "node cli/run.ts --state 42",
+    "SB 1346": "node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003"
+  },
+  "scenario": {
+    "HB 2186": "adu_benchmark",
+    "SB 1346": "adu_benchmark"
+  },
+  "excluded_only_by": {
+    "HB 2186": [],
+    "SB 1346": [
+      {
+        "name": "Philadelphia city",
+        "municipal_class": "city of the first class",
+        "state_fips": "42",
+        "county_fips": "42101",
+        "county_name": "Philadelphia County",
+        "place_fips": "4260000",
+        "mcd_fips": "4210160000",
+        "share_of_county": "whole county",
+        "basis_clause": "jurisdiction",
+        "codes_source": "https://www2.census.gov/geo/docs/reference/codes2020/place/st42_pa_place2020.txt"
+      },
+      {
+        "name": "Pittsburgh city",
+        "municipal_class": "city of the second class",
+        "state_fips": "42",
+        "county_fips": "42003",
+        "county_name": "Allegheny County",
+        "place_fips": "4261000",
+        "mcd_fips": "4200361000",
+        "share_of_county": "part of the county",
+        "basis_clause": "jurisdiction",
+        "codes_source": "https://www2.census.gov/geo/docs/reference/codes2020/cousub/st42_pa_cousub2020.txt"
+      }
+    ]
+  },
+  "reach": {
+    "HB 2186": [
+      {
+        "document": "HB 2186 PN 3373",
+        "page": 2,
+        "line": 18,
+        "quote": "\"Municipality.\" A city, borough, incorporated town,"
+      }
+    ],
+    "SB 1346": [
+      {
+        "document": "SB 1346 PN 1747",
+        "page": 1,
+        "line": 2,
+        "quote": "\"An act to empower cities of the second class A, and third"
+      },
+      {
+        "document": "Pennsylvania Municipalities Planning Code (Act of July 31, 1968, P.L.805, No.247), official text, section 107 (page 6)",
+        "page": 6,
+        "line": 13,
+        "quote": "\"Municipality,\" any city of the second class A or third",
+        "reading": "The Planning Code's definition of the municipalities it governs (section 107)."
+      }
+    ]
+  },
+  "topics": [
+    {
+      "topic": "approval_deadline",
+      "differs": true,
+      "HB 2186": {
+        "clauses": [],
+        "values": {},
+        "model": [],
+        "parameters": []
+      },
+      "SB 1346": {
+        "clauses": [
+          "§ 603.2(b) (p4 l12)"
+        ],
+        "values": {
+          "deadline_days": 14,
+          "deemed_approved": true
+        },
+        "model": [
+          "not_modeled"
+        ],
+        "parameters": []
+      }
+    },
+    {
+      "topic": "approval_process",
+      "differs": true,
+      "HB 2186": {
+        "clauses": [
+          "§ 6303 (p3 l7)"
+        ],
+        "values": {
+          "deadline_days": "none"
+        },
+        "model": [
+          "not_modeled"
+        ],
+        "parameters": []
+      },
+      "SB 1346": {
+        "clauses": [
+          "§ 603.2(b) (p3 l27)"
+        ],
+        "values": {
+          "ministerial": true
+        },
+        "model": [
+          "not_modeled"
+        ],
+        "parameters": []
+      }
+    },
+    {
+      "topic": "attached_or_detached",
+      "differs": false,
+      "HB 2186": {
+        "clauses": [
+          "§ 6304 (p3 l12)"
+        ],
+        "values": {
+          "attached": true,
+          "interior": true,
+          "detached": true
+        },
+        "model": [
+          "structural"
+        ],
+        "parameters": []
+      },
+      "SB 1346": {
+        "clauses": [
+          "§ 603.2(d) (p4 l22)"
+        ],
+        "values": {
+          "attached": true,
+          "interior": true,
+          "detached": true
+        },
+        "model": [
+          "structural"
+        ],
+        "parameters": []
+      }
+    },
+    {
+      "topic": "by_right",
+      "differs": false,
+      "HB 2186": {
+        "clauses": [
+          "§ 6302 (p2 l30)"
+        ],
+        "values": {
+          "by_right": true
+        },
+        "model": [
+          "structural"
+        ],
+        "parameters": []
+      },
+      "SB 1346": {
+        "clauses": [
+          "§ 603(m) (p3 l15)"
+        ],
+        "values": {
+          "by_right": true
+        },
+        "model": [
+          "structural"
+        ],
+        "parameters": []
+      }
+    },
+    {
+      "topic": "denial_comments",
+      "differs": true,
+      "HB 2186": {
+        "clauses": [],
+        "values": {},
+        "model": [],
+        "parameters": []
+      },
+      "SB 1346": {
+        "clauses": [
+          "§ 603.2(c) (p4 l18)"
+        ],
+        "values": {
+          "written_denial_reasons": true
+        },
+        "model": [
+          "not_modeled"
+        ],
+        "parameters": []
+      }
+    },
+    {
+      "topic": "density_conformity",
+      "differs": false,
+      "HB 2186": {
+        "clauses": [
+          "§ 6306 (p5 l26)"
+        ],
+        "values": {
+          "counts_toward_density": false
+        },
+        "model": [
+          "structural"
+        ],
+        "parameters": []
+      },
+      "SB 1346": {
+        "clauses": [
+          "§ 603.2(o) (p6 l20)"
+        ],
+        "values": {
+          "counts_toward_density": false
+        },
+        "model": [
+          "structural"
+        ],
+        "parameters": []
+      }
+    },
+    {
+      "topic": "design_standards",
+      "differs": true,
+      "HB 2186": {
+        "clauses": [
+          "§ 6305(7) (p4 l19)"
+        ],
+        "values": {
+          "design_parity": true
+        },
+        "model": [
+          "not_modeled"
+        ],
+        "parameters": []
+      },
+      "SB 1346": {
+        "clauses": [],
+        "values": {},
+        "model": [],
+        "parameters": []
+      }
+    },
+    {
+      "topic": "effective_date",
+      "differs": false,
+      "HB 2186": {
+        "clauses": [
+          "Section 2 (p5 l30)"
+        ],
+        "values": {
+          "effective_days_after_enactment": 60
+        },
+        "model": [
+          "not_modeled"
+        ],
+        "parameters": []
+      },
+      "SB 1346": {
+        "clauses": [
+          "Section 5 (p6 l24)"
+        ],
+        "values": {
+          "effective_days_after_enactment": 60
+        },
+        "model": [
+          "not_modeled"
+        ],
+        "parameters": []
+      }
+    },
+    {
+      "topic": "eligible_lots",
+      "differs": true,
+      "HB 2186": {
+        "clauses": [
+          "§ 6302 (p3 l1)"
+        ],
+        "values": {
+          "lot_type": "any lot where a residential building is permitted",
+          "zoned_municipalities_only": true
+        },
+        "model": [
+          "default"
+        ],
+        "parameters": [
+          "lot_room_min_acres"
+        ]
+      },
+      "SB 1346": {
+        "clauses": [
+          "§ 107(a) \"Accessory dwelling unit\" (p2 l7)"
+        ],
+        "values": {
+          "lot_type": "single-family detached lots"
+        },
+        "model": [
+          "default"
+        ],
+        "parameters": [
+          "lot_room_min_acres"
+        ]
+      }
+    },
+    {
+      "topic": "familial_relationship",
+      "differs": true,
+      "HB 2186": {
+        "clauses": [
+          "§ 6305(11) (p5 l5)"
+        ],
+        "values": {
+          "familial_relationship_allowed": false
+        },
+        "model": [
+          "structural"
+        ],
+        "parameters": []
+      },
+      "SB 1346": {
+        "clauses": [],
+        "values": {},
+        "model": [],
+        "parameters": []
+      }
+    },
+    {
+      "topic": "height_cap_floor",
+      "differs": false,
+      "HB 2186": {
+        "clauses": [
+          "§ 6305(3) (p3 l30)"
+        ],
+        "values": {
+          "height_floor_ft": 25
+        },
+        "model": [
+          "not_modeled"
+        ],
+        "parameters": []
+      },
+      "SB 1346": {
+        "clauses": [
+          "§ 603.2(g) (p5 l5)"
+        ],
+        "values": {
+          "height_floor_ft": 25
+        },
+        "model": [
+          "not_modeled"
+        ],
+        "parameters": []
+      }
+    },
+    {
+      "topic": "impervious_cover",
+      "differs": true,
+      "HB 2186": {
+        "clauses": [
+          "§ 6305(4) (p4 l3)"
+        ],
+        "values": {
+          "min_cover_allowance_sqft": 200
+        },
+        "model": [
+          "not_modeled"
+        ],
+        "parameters": []
+      },
+      "SB 1346": {
+        "clauses": [],
+        "values": {},
+        "model": [],
+        "parameters": []
+      }
+    },
+    {
+      "topic": "jurisdiction",
+      "differs": true,
+      "HB 2186": {
+        "clauses": [
+          "§ 6301 \"Municipality\" (p2 l18)"
+        ],
+        "values": {
+          "cities_of_all_classes": true,
+          "municipalities_excluded": "none"
+        },
+        "model": [
+          "structural"
+        ],
+        "parameters": []
+      },
+      "SB 1346": {
+        "clauses": [
+          "Title of Act 247 (the act amended); MPC § 107 \"Municipality\" (p1 l2)"
+        ],
+        "values": {
+          "cities_of_first_class": false,
+          "cities_of_second_class": false,
+          "municipalities_excluded": "Philadelphia and Pittsburgh (see municipal_exclusions)"
+        },
+        "model": [
+          "flag"
+        ],
+        "parameters": []
+      }
+    },
+    {
+      "topic": "max_size_cap_floor",
+      "differs": true,
+      "HB 2186": {
+        "clauses": [
+          "§ 6305(2) (p3 l26)"
+        ],
+        "values": {
+          "cap_floor_sqft": 850,
+          "cap_floor_share_of_house": 0.5
+        },
+        "model": [
+          "default"
+        ],
+        "parameters": [
+          "adu_min_size_sqft"
+        ]
+      },
+      "SB 1346": {
+        "clauses": [
+          "§ 603.2(f) (p5 l2)"
+        ],
+        "values": {
+          "cap_floor_sqft": 1250,
+          "cap_floor_share_of_house": 0.5
+        },
+        "model": [
+          "default"
+        ],
+        "parameters": [
+          "adu_min_size_sqft"
+        ]
+      }
+    },
+    {
+      "topic": "min_size_cap",
+      "differs": true,
+      "HB 2186": {
+        "clauses": [
+          "§ 6305(1) (p3 l22)"
+        ],
+        "values": {
+          "min_floor_area_limit_sqft": 200
+        },
+        "model": [
+          "not_modeled"
+        ],
+        "parameters": []
+      },
+      "SB 1346": {
+        "clauses": [
+          "§ 603.2(e) (p4 l28)"
+        ],
+        "values": {
+          "min_floor_area_limit_sqft": 150
+        },
+        "model": [
+          "not_modeled"
+        ],
+        "parameters": []
+      }
+    },
+    {
+      "topic": "nonconforming_and_sprinklers",
+      "differs": false,
+      "HB 2186": {
+        "clauses": [
+          "§ 6305(9) (p4 l27)"
+        ],
+        "values": {
+          "nonconforming_fix_required": false,
+          "sprinklers_beyond_house": false
+        },
+        "model": [
+          "not_modeled"
+        ],
+        "parameters": []
+      },
+      "SB 1346": {
+        "clauses": [
+          "§ 603.2(j) (p5 l21)"
+        ],
+        "values": {
+          "nonconforming_fix_required": false,
+          "sprinklers_beyond_house": false
+        },
+        "model": [
+          "not_modeled"
+        ],
+        "parameters": []
+      }
+    },
+    {
+      "topic": "owner_occupancy",
+      "differs": false,
+      "HB 2186": {
+        "clauses": [
+          "§ 6305(10) (p5 l2)"
+        ],
+        "values": {
+          "owner_occupancy_allowed": false
+        },
+        "model": [
+          "structural"
+        ],
+        "parameters": []
+      },
+      "SB 1346": {
+        "clauses": [
+          "§ 603.2(l) (p6 l5)"
+        ],
+        "values": {
+          "owner_occupancy_allowed": false
+        },
+        "model": [
+          "structural"
+        ],
+        "parameters": []
+      }
+    },
+    {
+      "topic": "parking",
+      "differs": false,
+      "HB 2186": {
+        "clauses": [
+          "§ 6305(13) (p5 l12)"
+        ],
+        "values": {
+          "added_parking_required": false,
+          "replacement_parking_required": false
+        },
+        "model": [
+          "structural"
+        ],
+        "parameters": []
+      },
+      "SB 1346": {
+        "clauses": [
+          "§ 603.2(n) (p6 l12)"
+        ],
+        "values": {
+          "added_parking_required": false,
+          "replacement_parking_required": false
+        },
+        "model": [
+          "structural"
+        ],
+        "parameters": []
+      }
+    },
+    {
+      "topic": "passageway",
+      "differs": false,
+      "HB 2186": {
+        "clauses": [
+          "§ 6305(8) (p4 l23)"
+        ],
+        "values": {
+          "passageway_required": false
+        },
+        "model": [
+          "not_modeled"
+        ],
+        "parameters": []
+      },
+      "SB 1346": {
+        "clauses": [
+          "§ 603.2(i) (p5 l16)"
+        ],
+        "values": {
+          "passageway_required": false
+        },
+        "model": [
+          "not_modeled"
+        ],
+        "parameters": []
+      }
+    },
+    {
+      "topic": "permit_fee",
+      "differs": true,
+      "HB 2186": {
+        "clauses": [],
+        "values": {},
+        "model": [],
+        "parameters": []
+      },
+      "SB 1346": {
+        "clauses": [
+          "§ 603.2(b) (p4 l13)"
+        ],
+        "values": {
+          "fee_limited_to_review_cost": true
+        },
+        "model": [
+          "not_modeled"
+        ],
+        "parameters": []
+      }
+    },
+    {
+      "topic": "private_covenants",
+      "differs": false,
+      "HB 2186": {
+        "clauses": [
+          "§ 6302 (p3 l2)"
+        ],
+        "values": {
+          "covenants_prevail": true
+        },
+        "model": [
+          "not_modeled"
+        ],
+        "parameters": []
+      },
+      "SB 1346": {
+        "clauses": [
+          "§ 603(m) (p3 l17)"
+        ],
+        "values": {
+          "covenants_prevail": true
+        },
+        "model": [
+          "not_modeled"
+        ],
+        "parameters": []
+      }
+    },
+    {
+      "topic": "rental",
+      "differs": false,
+      "HB 2186": {
+        "clauses": [
+          "§ 6305(12) (p5 l9)"
+        ],
+        "values": {
+          "separate_rental_allowed": true
+        },
+        "model": [
+          "default"
+        ],
+        "parameters": [
+          "adu_rent_to_median_ratio"
+        ]
+      },
+      "SB 1346": {
+        "clauses": [
+          "§ 603.2(m) (p6 l8)"
+        ],
+        "values": {
+          "separate_rental_allowed": true
+        },
+        "model": [
+          "default"
+        ],
+        "parameters": [
+          "adu_rent_to_median_ratio"
+        ]
+      }
+    },
+    {
+      "topic": "separate_sale",
+      "differs": true,
+      "HB 2186": {
+        "clauses": [
+          "§ 6305(12) (p5 l10)"
+        ],
+        "values": {
+          "separate_sale": "municipality may prohibit"
+        },
+        "model": [
+          "not_modeled"
+        ],
+        "parameters": []
+      },
+      "SB 1346": {
+        "clauses": [
+          "§ 603.2(m) (p6 l9)"
+        ],
+        "values": {
+          "separate_sale": "prohibited"
+        },
+        "model": [
+          "not_modeled"
+        ],
+        "parameters": []
+      }
+    },
+    {
+      "topic": "setbacks",
+      "differs": false,
+      "HB 2186": {
+        "clauses": [
+          "§ 6305(6) (p4 l13)"
+        ],
+        "values": {
+          "max_side_rear_setback_ft": 4
+        },
+        "model": [
+          "not_modeled"
+        ],
+        "parameters": []
+      },
+      "SB 1346": {
+        "clauses": [
+          "§ 603.2(h) (p5 l12)"
+        ],
+        "values": {
+          "max_side_rear_setback_ft": 4
+        },
+        "model": [
+          "not_modeled"
+        ],
+        "parameters": []
+      }
+    },
+    {
+      "topic": "short_term_rental",
+      "differs": true,
+      "HB 2186": {
+        "clauses": [
+          "§ 6305(14) (p5 l20)"
+        ],
+        "values": {
+          "min_rental_days_municipality_may_require": 30
+        },
+        "model": [
+          "not_modeled"
+        ],
+        "parameters": []
+      },
+      "SB 1346": {
+        "clauses": [],
+        "values": {},
+        "model": [],
+        "parameters": []
+      }
+    },
+    {
+      "topic": "stormwater",
+      "differs": true,
+      "HB 2186": {
+        "clauses": [
+          "§ 6305(5) (p4 l6)"
+        ],
+        "values": {
+          "stormwater_parity": true
+        },
+        "model": [
+          "not_modeled"
+        ],
+        "parameters": []
+      },
+      "SB 1346": {
+        "clauses": [],
+        "values": {},
+        "model": [],
+        "parameters": []
+      }
+    },
+    {
+      "topic": "units_per_lot",
+      "differs": true,
+      "HB 2186": {
+        "clauses": [
+          "§ 6302 (p2 l29)"
+        ],
+        "values": {
+          "adus_per_lot": 1
+        },
+        "model": [
+          "default"
+        ],
+        "parameters": [
+          "adu_per_parcel"
+        ]
+      },
+      "SB 1346": {
+        "clauses": [
+          "§ 603.2(a) (p3 l24)"
+        ],
+        "values": {
+          "adus_per_lot": 1,
+          "more_than_one_may_be_allowed": true
+        },
+        "model": [
+          "default"
+        ],
+        "parameters": [
+          "adu_per_parcel"
+        ]
+      }
+    },
+    {
+      "topic": "unzoned_municipalities",
+      "differs": true,
+      "HB 2186": {
+        "clauses": [],
+        "values": {},
+        "model": [],
+        "parameters": []
+      },
+      "SB 1346": {
+        "clauses": [
+          "§ 503(4.2) (p2 l30)"
+        ],
+        "values": {
+          "applies_without_zoning": true
+        },
+        "model": [
+          "not_modeled"
+        ],
+        "parameters": []
+      }
+    },
+    {
+      "topic": "utility_connection_fees",
+      "differs": true,
+      "HB 2186": {
+        "clauses": [],
+        "values": {},
+        "model": [],
+        "parameters": []
+      },
+      "SB 1346": {
+        "clauses": [
+          "§ 603.2(k) (p5 l27)"
+        ],
+        "values": {
+          "connection_fees_allowed": false,
+          "separate_connection_required": false
+        },
+        "model": [
+          "not_modeled"
+        ],
+        "parameters": []
+      }
+    }
+  ],
+  "note": "Topic values are what each bill's clauses say (read from the quoted text). Model mapping per topic: set = a --set pin; flag = a scenario input (--exclude-places); default / structural = the model already matches; not_modeled = no model input. The difference that matters most for homes is reach: HB 2186 amends Title 53, whose 'Municipality' includes every city, so it reaches Philadelphia and Pittsburgh; SB 1346 amends the Municipalities Planning Code, whose 'Municipality' (section 107) covers cities of the second class A and third class, so it excludes Philadelphia (first class) and Pittsburgh (second class). The SB 1346 run applies the exclusion: Philadelphia County drops out and Allegheny County's increment is scaled by the share of its homes outside Pittsburgh."
+}

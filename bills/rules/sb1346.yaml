@@ -1,0 +1,327 @@
+# SB 1346 (Senate ADU bill, amends the Municipalities Planning Code) — clause → model rules for bills/reader.py.
+# Quotes: exactly once in bills/sources/SB1346_PN1747.txt, under 15 words. Topics match hb2186.yaml so the
+# House-vs-Senate comparison lines them up.
+bill: SB 1346
+source: SB1346_PN1747
+title: "Amends the Pennsylvania Municipalities Planning Code (Act 247 of 1968): definitions, subdivision ordinances, zoning; adds section 603.2, Accessory Dwelling Units"
+chamber: Senate
+prime_sponsor: "Sen. Greg Rothman (R, Senate District 34)"
+status:
+  as_of: "2026-10-16"
+  source_url: https://www.palegis.us/legislation/bills/2025/sb1346
+  last_action: "First consideration, July 12, 2026"
+  history:
+    - "PN 1747: referred to Senate Urban Affairs and Housing, May 26, 2026"
+    - "Reported as committed, July 12, 2026"
+    - "First consideration, July 12, 2026"
+scenario: adu_benchmark
+overlay_note: >-
+  SB 1346 runs as the Pennsylvania ADU benchmark without Philadelphia and Pittsburgh, which the
+  Municipalities Planning Code does not govern (--exclude-places): Philadelphia County drops out, and
+  Allegheny County's ADUs are scaled by its single-family detached homes outside Pittsburgh (ACS B25024).
+
+clauses:
+  - id: units_per_lot
+    topic: units_per_lot
+    section: "§ 603.2(a)"
+    quote: "of at least one accessory dwelling unit for each single-family"
+    reading: Municipalities must permit at least one ADU per single-family detached home, subject to reasonable regulation.
+    values: {adus_per_lot: {extract: 'at least (\w+) accessory', type: word_number}, more_than_one_may_be_allowed: true}
+    model: {kind: default, parameter: adu_per_parcel, value_from: adus_per_lot}
+
+  - id: by_right
+    topic: by_right
+    section: "§ 603(m)"
+    quote: "permitted use by right in all zoning districts in every"
+    reading: ADUs are a permitted use by right in every zoning district where single-family detached homes are permitted.
+    values: {by_right: true}
+    model:
+      kind: structural
+      model_element: {file: assumptions/benchmarks.yaml, contains: "one per single-family parcel"}
+      note: The ADU benchmark assumes every eligible lot may add one ADU without discretionary approval.
+
+  - id: eligible_lots
+    topic: eligible_lots
+    section: "§ 107(a) \"Accessory dwelling unit\""
+    quote: "same parcel or lot on which a single-family dwelling is present"
+    reading: Applies to lots with (or able to hold) a single-family dwelling; section 603.2 ties it to single-family detached homes.
+    values: {lot_type: single-family detached lots}
+    model:
+      kind: default
+      parameter: lot_room_min_acres
+      gap: >-
+        Matches the model's base (single-family detached lots with room for a detached ADU,
+        model/src/eligibility.ts).
+
+  - id: jurisdiction
+    topic: jurisdiction
+    section: "Title of Act 247 (the act amended); MPC § 107 \"Municipality\""
+    quote: "\"An act to empower cities of the second class A, and third"
+    reading: >-
+      The bill amends the Municipalities Planning Code, which governs cities of the second class A and
+      third class, boroughs, incorporated towns, townships and counties of the second through eighth
+      classes. It excludes Philadelphia (a city of the first class) and Pittsburgh (a city of the second
+      class), which the Planning Code does not govern.
+    also_cites:
+      - source: MPC_ACT247_P6
+        quote: "\"Municipality,\" any city of the second class A or third"
+        reading: The Planning Code's definition of the municipalities it governs (section 107).
+      - source: MPC_ACT247_P6
+        quote: "home rule municipality, or any similar general purpose unit of"
+        caveat: true
+        reading: >-
+          Caveat: section 107 also lists "home rule municipality", and Philadelphia and Pittsburgh both have
+          home rule charters. The exclusion follows the standard reading that the Planning Code does not govern
+          cities of the first and second class; Rep. Inglis's office has been asked to confirm.
+    values: {cities_of_first_class: false, cities_of_second_class: false, municipalities_excluded: Philadelphia and Pittsburgh (see municipal_exclusions)}
+    model:
+      kind: flag
+      flag: exclude-places
+      value_from: municipal_exclusions
+      note: >-
+        Philadelphia is all of Philadelphia County (42101), which drops out; Pittsburgh is part of Allegheny
+        County (42003), whose increment is scaled by the share of its homes outside the city.
+
+  - id: unzoned_municipalities
+    topic: unzoned_municipalities
+    section: "§ 503(4.2)"
+    quote: "family detached dwelling units are regulated uniformly"
+    reading: Municipalities without zoning may use subdivision ordinances to regulate all single-family detached forms (ADUs included) uniformly.
+    values: {applies_without_zoning: true}
+    model:
+      kind: not_modeled
+      reason: The model does not separate municipalities with and without zoning.
+
+  - id: private_covenants
+    topic: private_covenants
+    section: "§ 603(m)"
+    quote: "permitted uses, except that the permission may not supersede any"
+    reading: Deed restrictions, covenants and planned-community documents still apply.
+    values: {covenants_prevail: true}
+    model:
+      kind: not_modeled
+      reason: No data on lots bound by covenants or HOA rules; the run counts such lots as eligible (overstates).
+
+  - id: approval_process
+    topic: approval_process
+    section: "§ 603.2(b)"
+    quote: "shall be considered and approved ministerially without"
+    reading: Ministerial approval, no discretionary review or hearing.
+    values: {ministerial: true}
+    model:
+      kind: not_modeled
+      reason: The ADU benchmark has no approval-process parameter.
+
+  - id: approval_deadline
+    topic: approval_deadline
+    section: "§ 603.2(b)"
+    quote: "application within 14 days, the application shall be deemed"
+    reading: Decision within 14 days of a complete application, or it is deemed approved.
+    values: {deadline_days: {extract: 'within (\d+) days', type: int}, deemed_approved: true}
+    model:
+      kind: not_modeled
+      reason: The ADU benchmark has no approval-time parameter (vg_approval_months_sf is the value-gap lens for new houses, not the ADU run).
+
+  - id: permit_fee
+    topic: permit_fee
+    section: "§ 603.2(b)"
+    quote: "A municipality may charge a fee to reimburse it for"
+    reading: Review fees limited to cost reimbursement; no permit renewals.
+    values: {fee_limited_to_review_cost: true}
+    model:
+      kind: not_modeled
+      reason: ADU costs are all-in survey costs with no separate fee input.
+
+  - id: denial_comments
+    topic: denial_comments
+    section: "§ 603.2(c)"
+    quote: "the municipality shall return in writing a full"
+    reading: A denial must list the defects and how to fix them.
+    values: {written_denial_reasons: true}
+    model:
+      kind: not_modeled
+      reason: Procedural; no input.
+
+  - id: attached_or_detached
+    topic: attached_or_detached
+    section: "§ 603.2(d)"
+    quote: "(d) Accessory dwelling units may be either attached to or"
+    reading: Attached, within the house, or detached on the same lot.
+    values: {attached: true, interior: true, detached: true}
+    model:
+      kind: structural
+      model_element: {file: model/src/benchmarks.ts, contains: "id: \"adu_detached\""}
+      gap: >-
+        The benchmark prices detached ADUs only. Attached and interior types run only in the separate
+        ADU-types variant (D-076), which is not part of the scenario.
+
+  - id: min_size_cap
+    topic: min_size_cap
+    section: "§ 603.2(e)"
+    quote: "area for an accessory dwelling unit of more than 150 square"
+    reading: A municipality may not require an ADU larger than 150 sq ft.
+    values: {min_floor_area_limit_sqft: {extract: 'more than (\d+) square', type: int}}
+    model:
+      kind: not_modeled
+      reason: The benchmark prototype is fixed at 600 sq ft (the challenge's ADU definition); smaller ADUs the bill allows are not priced.
+
+  - id: max_size_cap_floor
+    topic: max_size_cap_floor
+    section: "§ 603.2(f)"
+    quote: "dwelling unit or 1,250"
+    reading: A municipality may cap ADU size, but not below 50% of the house's floor area or 1,250 sq ft, whichever is less.
+    values:
+      cap_floor_sqft: {extract: 'unit or ([\d,]+)', type: int}
+      cap_floor_share_of_house: {extract: 'less than (\d+)%', type: percent, quote: "for an accessory dwelling unit of not less than 50% of the net"}
+    model:
+      kind: default
+      parameter: adu_min_size_sqft
+      value: 600
+      gap: >-
+        A 600 sq ft ADU is always allowed where the house has at least 1,200 sq ft; where it is smaller a
+        municipality may cap the ADU below 600 sq ft. House sizes are not in the model, so this is not applied.
+
+  - id: height_cap_floor
+    topic: height_cap_floor
+    section: "§ 603.2(g)"
+    quote: "accessory dwelling unit of no less than 25 feet or the height of"
+    reading: A height limit may not be lower than 25 feet or the house's height, whichever is less.
+    values: {height_floor_ft: {extract: 'no less than (\d+) feet', type: int}}
+    model:
+      kind: not_modeled
+      reason: The ADU prototype has no height input.
+
+  - id: setbacks
+    topic: setbacks
+    section: "§ 603.2(h)"
+    quote: "than four feet from the side and rear lot lines may be required"
+    reading: No setback for conversions; at most four feet from side and rear lines for new ADUs.
+    values: {max_side_rear_setback_ft: {extract: 'than (\w+) feet', type: word_number}}
+    model:
+      kind: not_modeled
+      reason: Setbacks are not an input; lot room uses a minimum lot size only, so small lots this clause opens up are not counted (understates).
+
+  - id: passageway
+    topic: passageway
+    section: "§ 603.2(i)"
+    quote: "(i) A municipality may not require a passageway between an"
+    reading: No passageway between ADU and house beyond building or fire code.
+    values: {passageway_required: false}
+    model:
+      kind: not_modeled
+      reason: No input for this design requirement.
+
+  - id: nonconforming_and_sprinklers
+    topic: nonconforming_and_sprinklers
+    section: "§ 603.2(j)"
+    quote: "accessory dwelling unit on the correction of a nonconforming"
+    reading: Approval may not depend on fixing a nonconforming lot or use; no sprinklers unless the house needs them.
+    values: {nonconforming_fix_required: false, sprinklers_beyond_house: false}
+    model:
+      kind: not_modeled
+      reason: Nonconforming lots and sprinkler costs are not inputs.
+
+  - id: utility_connection_fees
+    topic: utility_connection_fees
+    section: "§ 603.2(k)"
+    quote: "may not consider an accessory dwelling unit to be a new"
+    reading: >-
+      Municipalities, authorities and utilities may not treat an ADU as a new residential use for
+      connection fees or capacity charges, or require a separate connection (unless built with a new house).
+    values: {connection_fees_allowed: false, separate_connection_required: false}
+    model:
+      kind: not_modeled
+      reason: ADU costs are all-in survey costs with no separate utility-fee input; the saving is not counted (understates).
+
+  - id: owner_occupancy
+    topic: owner_occupancy
+    section: "§ 603.2(l)"
+    quote: "(l) A municipality may not require owner-occupancy"
+    reading: No owner-occupancy requirement for the house or the ADU.
+    values: {owner_occupancy_allowed: false}
+    model:
+      kind: structural
+      model_element: {file: cli/run.ts, contains: "const ADU_CURRENT_LAW"}
+      note: >-
+        Owner-occupancy rules enter the ADU run only through a state's current-law entry
+        (ADU_CURRENT_LAW, today New Hampshire only); Pennsylvania runs apply none, which matches this clause.
+
+  - id: rental
+    topic: rental
+    section: "§ 603.2(m)"
+    quote: "(m) An accessory dwelling unit may be rented separate from"
+    reading: The ADU may be rented separately from the house.
+    values: {separate_rental_allowed: true}
+    model:
+      kind: default
+      parameter: adu_rent_to_median_ratio
+      note: The pro forma values the ADU by its rent.
+
+  - id: separate_sale
+    topic: separate_sale
+    section: "§ 603.2(m)"
+    quote: "but may not be sold or"
+    reading: The ADU may not be sold or conveyed separately from the house (statewide rule).
+    values: {separate_sale: prohibited}
+    model:
+      kind: not_modeled
+      reason: The model values ADUs as rentals only; sale rules have no input.
+
+  - id: parking
+    topic: parking
+    section: "§ 603.2(n)"
+    quote: "(n) No additional off-street parking shall be required for"
+    reading: No added parking; spaces lost to a garage conversion need not be replaced.
+    values: {added_parking_required: false, replacement_parking_required: false}
+    model:
+      kind: structural
+      model_element: {file: model/src/benchmarks.ts, contains: "parkingSpaces: 0"}
+      note: The ADU prototype has no parking space (benchmark definition).
+
+  - id: density_conformity
+    topic: density_conformity
+    section: "§ 603.2(o)"
+    quote: "and shall not be considered to exceed the allowable density for"
+    reading: A conforming ADU does not count against density limits and is consistent with the plan and zoning.
+    values: {counts_toward_density: false}
+    model:
+      kind: structural
+      model_element: {file: assumptions/benchmarks.yaml, contains: "one per single-family parcel"}
+      note: The benchmark adds the ADU to every eligible single-family lot regardless of density limits.
+
+  - id: effective_date
+    topic: effective_date
+    section: "Section 5"
+    quote: "This act shall take effect in 60 days."
+    reading: Effective 60 days after enactment.
+    values: {effective_days_after_enactment: {extract: 'effect in (\d+) days', type: int}}
+    model:
+      kind: not_modeled
+      reason: Scenarios start at the first horizon year (horizon_start_year); no flag delays a scenario. Sixty days is under one model year.
+
+municipal_exclusions:
+  - name: Philadelphia city
+    municipal_class: city of the first class
+    state_fips: "42"
+    county_fips: "42101"
+    county_name: Philadelphia County
+    place_fips: "4260000"
+    mcd_fips: "4210160000"
+    share_of_county: whole county
+    basis_clause: jurisdiction
+    codes_source: https://www2.census.gov/geo/docs/reference/codes2020/place/st42_pa_place2020.txt
+  - name: Pittsburgh city
+    municipal_class: city of the second class
+    state_fips: "42"
+    county_fips: "42003"
+    county_name: Allegheny County
+    place_fips: "4261000"
+    mcd_fips: "4200361000"
+    share_of_county: part of the county
+    basis_clause: jurisdiction
+    codes_source: https://www2.census.gov/geo/docs/reference/codes2020/cousub/st42_pa_cousub2020.txt
+
+absence_checks:
+  - topic: opt_outs
+    patterns: ["opt out", "opt-out", "opt in", "exempt", "waive", "sunset", "expire"]
+    reading: No municipal opt-out, exemption or sunset clause; the reader searched the full text for these words.

@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "bill": "HB 2155",
+  "title": "Amends Title 53 (Municipalities Generally): Chapter 5 retitled Municipal Prohibitions; adds § 511, Parking minimums",
+  "session": "2025-2026 Regular Session",
+  "chamber": "House",
+  "prime_sponsor": "Rep. Greg Scott (D, House District 54)",
+  "printers_number": 2789,
+  "source": {
+    "pdf_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2155/PN2789",
+    "bill_page_url": "https://www.palegis.us/legislation/bills/2025/hb2155",
+    "retrieved": "2026-10-16",
+    "pdf_sha256": "26a966bfef807776f697d92a2b352bbb204e2b8c9d46febc5ad55687e3f59fc1",
+    "pdf_bytes": 65763,
+    "text_path": "bills/sources/HB2155_PN2789.txt",
+    "text_sha256": "1baed41cc1e6d090aa5e03cb12a9908fdfe5d9b37205c2ebf63cf0dd88f05358",
+    "extraction": "pypdf 6.20.1 layout mode; numbered lines kept as 'p<page> l<line>: text', whitespace collapsed"
+  },
+  "status": {
+    "as_of": "2026-10-16",
+    "source_url": "https://www.palegis.us/legislation/bills/2025/hb2155",
+    "last_action": "Referred to House Housing and Community Development, Jan. 26, 2026",
+    "history": [
+      "PN 2789: referred to Housing and Community Development, Jan. 26, 2026"
+    ]
+  },
+  "overlay": {
+    "state_fips": "42",
+    "scenario": "parking_benchmark",
+    "set": {},
+    "flags": {},
+    "command": "node cli/run.ts --state 42",
+    "note": "HB 2155 runs as the parking benchmark unchanged: minimums removed statewide, with the share of spaces builders drop (parking_share_dropped) and the spaces built anyway reported with every run. The benchmark applies the saving to multi-home construction only; the bill also covers houses and non-residential uses."
+  },
+  "clauses": [
+    {
+      "id": "parking_minimums",
+      "topic": "parking",
+      "section": "§ 511",
+      "citation": {
+        "page": 2,
+        "line": 9,
+        "page_end": 2,
+        "line_end": 9,
+        "quote": "this Commonwealth may not require a minimum number of vehicular"
+      },
+      "reading": "No municipality or county may require a minimum number of parking spaces.",
+      "values": {
+        "parking_minimum_allowed": false
+      },
+      "model": {
+        "kind": "default",
+        "parameter": "parking_spaces_required_per_unit",
+        "note": "The parking benchmark removes the minimum (parking_spaces_required_per_unit, today's typical requirement) and keeps the spaces builders provide anyway (1 − parking_share_dropped).",
+        "parameter_file": "assumptions/scenarios.yaml",
+        "current_value": 1.5
+      }
+    },
+    {
+      "id": "scope_of_uses",
+      "topic": "scope_of_uses",
+      "section": "§ 511",
+      "citation": {
+        "page": 2,
+        "line": 13,
+        "page_end": 2,
+        "line_end": 13,
+        "quote": "regardless of occupancy or use."
+      },
+      "reading": "Applies to every land development or structure, whatever its use.",
+      "values": {
+        "all_uses": true
+      },
+      "model": {
+        "kind": "not_modeled",
+        "reason": "The parking benchmark scales multi-home permits only (shareMultiUnit); single-family and non-residential effects are not counted (understates)."
+      }
+    },
+    {
+      "id": "ada_exception",
+      "topic": "ada_exception",
+      "section": "§ 511",
+      "citation": {
+        "page": 2,
+        "line": 5,
+        "page_end": 2,
+        "line_end": 5,
+        "quote": "Except as required by the Americans with Disabilities Act of"
+      },
+      "reading": "Accessible spaces required by the ADA still apply.",
+      "values": {
+        "ada_spaces_still_required": true
+      },
+      "model": {
+        "kind": "not_modeled",
+        "reason": "Accessible spaces are a small share of required parking and have no input; the run slightly overstates the saving."
+      }
+    },
+    {
+      "id": "jurisdiction",
+      "topic": "jurisdiction",
+      "section": "§ 511",
+      "citation": {
+        "page": 2,
+        "line": 6,
+        "page_end": 2,
+        "line_end": 6,
+        "quote": "a county, city,"
+      },
+      "reading": "Counties, cities (all classes), boroughs, incorporated towns, townships, home rule and optional plan municipalities.",
+      "values": {
+        "cities_of_all_classes": true,
+        "counties": true,
+        "municipalities_excluded": "none"
+      },
+      "model": {
+        "kind": "structural",
+        "model_element": {
+          "file": "cli/run.ts",
+          "contains": "state: { type: \"string\", default: \"42\" }"
+        },
+        "note": "A state run covers every county."
+      }
+    },
+    {
+      "id": "effective_date",
+      "topic": "effective_date",
+      "section": "Section 4",
+      "citation": {
+        "page": 2,
+        "line": 14,
+        "page_end": 2,
+        "line_end": 14,
+        "quote": "This act shall take effect in one year."
+      },
+      "reading": "Effective one year after enactment.",
+      "values": {
+        "effective_years_after_enactment": 1
+      },
+      "model": {
+        "kind": "not_modeled",
+        "reason": "Scenarios start at the first horizon year (horizon_start_year); no flag delays a scenario. The run overstates the first year (parking_response_ramp_years already phases the response in)."
+      }
+    }
+  ],
+  "municipal_exclusions": [],
+  "absence_checks": [
+    {
+      "topic": "opt_outs",
+      "patterns": [
+        "opt out",
+        "opt-out",
+        "opt in",
+        "exempt",
+        "waive",
+        "sunset",
+        "expire"
+      ],
+      "matches": [],
+      "reading": "No municipal opt-out, exemption or sunset clause; the reader searched the full text for these words."
+    }
+  ],
+  "summary": {
+    "clauses": 5,
+    "encoded": 2,
+    "set": 0,
+    "default": 1,
+    "structural": 1,
+    "flag": 0,
+    "not_modeled": 3
+  }
+}

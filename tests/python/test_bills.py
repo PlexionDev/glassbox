@@ -1,0 +1,219 @@
+"""Bill definitions (bills/): schema, receipts, hashed sources, and the House-vs-Senate ADU comparison.
+
+- Every definition validates against bills/schema/bill_definition.schema.json (a small standard-library
+  validator covering the keywords the schema uses).
+- Every clause has a citation; every cited span is under 15 words and lies in the cited lines of the bill
+  text whose SHA-256 the manifest records; every number a clause sets is read from a quoted span.
+- Every `set` / `default` mapping names a parameter that exists in assumptions/*.yaml; every structural
+  mapping's code element still exists; the committed definitions match what the reader builds now.
+No network: the reader works from the committed text files.
+"""
+
+import json
+import re
+from pathlib import Path
+
+import pytest
+import yaml
+
+from bills import reader
+
+DEFS = Path("bills/definitions")
+SCHEMA = json.loads(Path("bills/schema/bill_definition.schema.json").read_text())
+BILLS = ["hb2186", "sb1346", "hb2185", "hb2155"]
+MANIFEST = {e["id"]: e for e in json.loads(Path("bills/sources/manifest.json").read_text())["sources"]}
+TYPES = {"object": dict, "array": list, "string": str, "boolean": bool, "null": type(None)}
+
+
+def type_ok(value, t) -> bool:
+    if isinstance(t, list):
+        return any(type_ok(value, x) for x in t)
+    if t == "integer":
+        return isinstance(value, int) and not isinstance(value, bool)
+    if t == "number":
+        return isinstance(value, (int, float)) and not isinstance(value, bool)
+    return isinstance(value, TYPES[t])
+
+
+def validate(value, schema: dict, path: str = "$") -> list[str]:
+    if "$ref" in schema:
+        schema = SCHEMA["$defs"][schema["$ref"].split("/")[-1]]
+    errors = []
+    if "type" in schema and not type_ok(value, schema["type"]):
+        return [f"{path}: expected {schema['type']}"]
+    if "enum" in schema and value not in schema["enum"]:
+        errors.append(f"{path}: {value!r} not in {schema['enum']}")
+    if isinstance(value, str):
+        if len(value) < schema.get("minLength", 0):
+            errors.append(f"{path}: empty")
+        if "pattern" in schema and not re.search(schema["pattern"], value):
+            errors.append(f"{path}: {value!r} does not match {schema['pattern']}")
+    if isinstance(value, (int, float)) and not isinstance(value, bool) and value < schema.get("minimum", float("-inf")):
+        errors.append(f"{path}: below minimum")
+    if isinstance(value, list):
+        if len(value) < schema.get("minItems", 0):
+            errors.append(f"{path}: too few items")
+        for i, item in enumerate(value):
+            errors += validate(item, schema.get("items", {}), f"{path}[{i}]")
+    if isinstance(value, dict):
+        errors += [f"{path}: missing '{k}'" for k in schema.get("required", []) if k not in value]
+        props = schema.get("properties", {})
+        extra = schema.get("additionalProperties", True)
+        for k, v in value.items():
+            if k in props:
+                errors += validate(v, props[k], f"{path}.{k}")
+            elif extra is False:
+                errors.append(f"{path}: unexpected '{k}'")
+            elif isinstance(extra, dict):
+                errors += validate(v, extra, f"{path}.{k}")
+    return errors
+
+
+def load(name: str) -> dict:
+    return json.loads((DEFS / f"{name}.json").read_text())
+
+
+@pytest.mark.parametrize("name", BILLS)
+def test_definition_matches_schema(name):
+    assert validate(load(name), SCHEMA) == []
+
+
+def test_validator_catches_problems():
+    bad = load("hb2186")
+    bad["clauses"][0]["model"]["kind"] = "guess"
+    del bad["clauses"][1]["citation"]
+    bad["overlay"]["set"] = {"x": "four"}
+    errors = validate(bad, SCHEMA)
+    assert any("guess" in e for e in errors) and any("citation" in e for e in errors) and any("set.x" in e for e in errors)
+
+
+@pytest.mark.parametrize("name", BILLS)
+def test_source_text_matches_its_hash(name):
+    d = load(name)
+    text = Path(d["source"]["text_path"]).read_text()
+    assert reader.sha256_text(text) == d["source"]["text_sha256"]
+    entry = next(e for e in MANIFEST.values() if e["text_path"] == d["source"]["text_path"])
+    assert entry["pdf_sha256"] == d["source"]["pdf_sha256"] and entry["printers_number"] == d["printers_number"]
+    assert f"PN{d['printers_number']}" in d["source"]["pdf_url"]
+
+
+@pytest.mark.parametrize("name", BILLS)
+def test_every_cited_span_is_in_the_hashed_text(name):
+    d = load(name)
+    bt = reader.BillText(Path(d["source"]["text_path"]).read_text())
+    cites = [c["citation"] for c in d["clauses"]] + [v for c in d["clauses"] for v in c.get("value_citations", {}).values()]
+    for c in d["clauses"]:
+        for sc in c.get("supporting_citations", []):  # quotes from a statute the bill amends, checked in its own hashed excerpt
+            other = reader.load_text(MANIFEST[sc["source"]])
+            assert len(sc["quote"].split()) < 15 and sc["quote"] in other.span(sc) and len(other.find_all(sc["quote"])) == 1
+    assert len(cites) >= len(d["clauses"])
+    for c in cites:
+        assert len(c["quote"].split()) < 15, c["quote"]
+        assert c["quote"] in bt.span(c), c  # inside the cited page/line range
+        assert len(bt.find_all(c["quote"])) == 1, c["quote"]
+
+
+@pytest.mark.parametrize("name", BILLS)
+def test_every_parameter_has_a_citation_and_exists(name):
+    d = load(name)
+    params = reader.load_assumptions()
+    for c in d["clauses"]:
+        m = c["model"]
+        assert c["citation"]["quote"], c["id"]
+        if m["kind"] in ("set", "default"):
+            assert m["parameter"] in params, f"{c['id']}: {m['parameter']} is not an existing parameter"
+        if m["kind"] == "structural":
+            assert m["model_element"]["contains"] in Path(m["model_element"]["file"]).read_text()
+        if m["kind"] == "not_modeled":
+            assert m["reason"]
+    for k, v in d["overlay"]["flags"].items():
+        owner = [c for c in d["clauses"] if c["model"]["kind"] == "flag" and c["model"]["flag"] == k]
+        assert owner and owner[0]["model"]["value"] == v and f"--{k} {v}" in d["overlay"]["command"]
+        assert f'"{k}": {{' in Path("cli/run.ts").read_text()
+    for k, v in d["overlay"]["set"].items():
+        owner = [c for c in d["clauses"] if c["model"]["kind"] == "set" and c["model"]["parameter"] == k]
+        assert owner and owner[0]["model"]["value"] == v
+        assert f"--set {k}={v}" in d["overlay"]["command"]
+
+
+@pytest.mark.parametrize("name", BILLS)
+def test_numbers_come_from_quotes(name):
+    """Each numeric value appears (as digits or a number word) in the quote it was read from."""
+    d = load(name)
+    words = {v: k for k, v in reader.WORD_NUMBERS.items()}
+    for c in d["clauses"]:
+        for k, v in c["values"].items():
+            if isinstance(v, bool) or not isinstance(v, (int, float)):
+                continue
+            q = c.get("value_citations", {}).get(k, c["citation"])["quote"].lower()
+            forms = {f"{v:g}", f"{v:,.0f}", f"{v * 100:g}%", words.get(v, "\0")}
+            assert any(f in q for f in forms), (c["id"], k, v, q)
+
+
+def test_committed_definitions_are_current():
+    assert reader.cmd_check() == 0
+
+
+def test_rules_never_type_numbers():
+    with pytest.raises(ValueError, match="numeric literal"):
+        reader.extract_value(850, "x", "test")
+    assert reader.extract_value({"extract": r"or ([\d,]+) square", "type": "int"}, "unit or 1,250 square", "t") == 1250
+
+
+def test_unknown_parameter_is_refused():
+    rules = yaml.safe_load(Path("bills/rules/hb2185.yaml").read_text())
+    rules["clauses"] = [dict(rules["clauses"][2], model={"kind": "set", "parameter": "middle_max_homes_invented", "value_from": "max_units_per_building"})]
+    with pytest.raises(ValueError, match="never invented"):
+        reader.read_bill(rules, MANIFEST, reader.load_assumptions())
+
+
+def test_quote_must_be_unique():
+    bt = reader.BillText("p1 l1: shall take effect\np1 l2: shall take effect\n")
+    with pytest.raises(ValueError, match="exactly once"):
+        bt.cite("shall take effect")
+
+
+def test_sb1346_home_rule_caveat_sits_in_its_own_definition():
+    sb = load("sb1346")
+    j = next(c for c in sb["clauses"] if c["id"] == "jurisdiction")
+    cav = [x for x in j["supporting_citations"] if x.get("caveat")]
+    assert len(cav) == 1 and "home rule municipality" in cav[0]["quote"] and "Inglis" in cav[0]["reading"]
+    for name in ["hb2186", "hb2185", "hb2155"]:
+        assert "caveat" not in json.dumps(load(name)).lower()
+
+
+def test_mpc_excerpt_is_hashed():
+    e = MANIFEST["MPC_ACT247_P6"]
+    assert reader.sha256_text(Path(e["text_path"]).read_text()) == e["text_sha256"] and e["excerpt_pages"] == [6]
+
+
+def test_owner_occupancy_mapping_still_holds():
+    """The ADU bills' owner-occupancy clauses map to 'Pennsylvania has no current-law ADU entry'. If one is
+    added to cli/run.ts, these mappings must be revisited."""
+    src = Path("cli/run.ts").read_text()
+    block = src[src.index("const ADU_CURRENT_LAW"):]
+    block = block[: block.index("};")]
+    assert '"42"' not in block
+
+
+def test_house_vs_senate_adu_comparison():
+    d = json.loads((DEFS / "adu_hb2186_vs_sb1346.json").read_text())
+    assert d["printers_numbers"] == {"HB 2186": 3373, "SB 1346": 1747}
+    excl = {m["name"]: m for m in d["excluded_only_by"]["SB 1346"]}
+    assert set(excl) == {"Philadelphia city", "Pittsburgh city"} and d["excluded_only_by"]["HB 2186"] == []
+    assert excl["Philadelphia city"]["place_fips"] == "4260000" and excl["Philadelphia city"]["mcd_fips"] == "4210160000"
+    assert excl["Pittsburgh city"]["place_fips"] == "4261000" and excl["Pittsburgh city"]["mcd_fips"] == "4200361000"
+    topics = {r["topic"]: r for r in d["topics"]}
+    assert topics["max_size_cap_floor"]["HB 2186"]["values"]["cap_floor_sqft"] == 850
+    assert topics["max_size_cap_floor"]["SB 1346"]["values"]["cap_floor_sqft"] == 1250
+    assert topics["min_size_cap"]["SB 1346"]["values"]["min_floor_area_limit_sqft"] == 150
+    assert topics["jurisdiction"]["differs"] and topics["jurisdiction"]["SB 1346"]["model"] == ["flag"]
+    assert d["overlay_flags_diff"] == {"exclude-places": {"HB 2186": None, "SB 1346": "4260000:42101,4261000:42003"}}
+    # Both reach quotes, and no caveat outside SB 1346's own definition.
+    quotes = {r["quote"] for rows in d["reach"].values() for r in rows}
+    assert '"Municipality." A city, borough, incorporated town,' in quotes
+    assert '"Municipality," any city of the second class A or third' in quotes
+    assert "caveat" not in json.dumps(d).lower()
+    for m in excl.values():
+        sb = load("sb1346")
+        assert m["basis_clause"] in {c["id"] for c in sb["clauses"]}

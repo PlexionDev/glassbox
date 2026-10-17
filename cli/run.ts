@@ -44,6 +44,7 @@ import {
   estimatePersistence,
   get,
   pencilAfterCostRatio,
+  reformReach,
   range,
   runAduBenchmark,
   runBaseline,
@@ -127,6 +128,13 @@ const { values } = parseArgs({ options: {
   "score-years": { type: "string" },
   // Overlay file name inside --refit (default overlay.yaml); retrocasts use a second one for a diagnostic run.
   overlay: { type: "string", default: "overlay.yaml" },
+  // Bill overlays (bills/, D-093). Municipalities a reform excludes, as <7-digit place>:<5-digit county>, comma-separated
+  // (e.g. SB 1346: 4260000:42101,4261000:42003): each county's lot-based and cost-change increments are scaled by the
+  // share of its homes outside them (ACS, table acs5_place_housing). Omitted = every municipality.
+  "exclude-places": { type: "string" },
+  // Parking for missing-middle buildings (D-093): "required" (default, today's minimums) or "market" (minimums removed,
+  // e.g. HB 2185: builders provide the parking scenario's spaces built anyway).
+  "middle-parking": { type: "string", default: "required" },
 } });
 const stateFips = values.state!.padStart(2, "0");
 const REFERENCE_FIPS = "06"; // California: sibling evidence for the ADU scenario
@@ -155,6 +163,15 @@ if (asOf && asOf.as_of_date !== values["as-of"]) throw new Error(`--as-of ${valu
 if (!asOf && existsSync(ASOF_MANIFEST)) throw new Error(`${DATA} is an as-of build (${ASOF_MANIFEST}); pass --as-of`);
 if (asOf && !values.refit) throw new Error("--as-of needs --refit <folder>: production fits (range errors, uptake levels) use data after the cutoff");
 if (!!values.place !== !!values["place-county"]) throw new Error("--place and --place-county go together");
+if (values["exclude-places"] && values.place) throw new Error("--exclude-places applies to state runs, not --place city runs");
+if (values["exclude-places"] && values["as-of"]) throw new Error("--exclude-places is not supported with --as-of (its place counts are today's ACS release)");
+if (!["required", "market"].includes(values["middle-parking"]!)) throw new Error(`--middle-parking ${values["middle-parking"]}: use required or market`);
+const MARKET_PARKING = values["middle-parking"] === "market";
+const EXCLUDE = (values["exclude-places"] ?? "").split(",").filter(Boolean).map((x) => {
+  const [place, county] = x.split(":");
+  if (!place || !county || !/^\d{7}$/.test(place) || !/^\d{5}$/.test(county)) throw new Error(`--exclude-places ${x}: use <7-digit place>:<5-digit county>`);
+  return { place, county };
+}).sort((a, b) => a.place.localeCompare(b.place)); // canonical order: the same set gives the same run ID
 if (values["place-structure"] && (values["place-structure"] !== "2-4" || !values.place)) throw new Error("--place-structure: only 2-4, with --place");
 if (values.overlay !== "overlay.yaml" && (!values.refit || !/^[\w.-]+\.yaml$/.test(values.overlay!) || values.overlay!.includes(".."))) throw new Error(`--overlay ${values.overlay}: a plain .yaml file name inside --refit`);
 const REFIT = values.refit;
@@ -426,6 +443,31 @@ async function main(): Promise<void> {
     };
   });
 
+  // --- municipal exclusions (bill overlays, D-093): the share of each county the reform reaches
+  let exclusionOut: Record<string, unknown> | undefined;
+  if (EXCLUDE.length) {
+    const rows = new Map((await read<{ geoid: string; units_1_detached: number | null; units_in_structure_total: number | null; vintage: number }>("acs5_place_housing", ["geoid", "units_1_detached", "units_in_structure_total", "vintage"])).map((r) => [r.geoid, r]));
+    const need = (g: string) => {
+      const r = rows.get(g);
+      if (r?.units_1_detached == null || r.units_in_structure_total == null) throw new Error(`--exclude-places: ACS counts missing for ${g} in ${DATA}/acs5_place_housing.parquet`);
+      return r;
+    };
+    const reach = reformReach(EXCLUDE.map(({ place, county }) => {
+      if (county.slice(0, 2) !== stateFips) throw new Error(`--exclude-places: county ${county} is not in state ${stateFips}`);
+      if (!contexts.some((c) => c.geoid === county)) throw new Error(`--exclude-places: county ${county} is not a county of this run`);
+      const p = need(place), c = need(county);
+      return { place, county, placeSfDetached: p.units_1_detached!, countySfDetached: c.units_1_detached!, placeHousingUnits: p.units_in_structure_total!, countyHousingUnits: c.units_in_structure_total! };
+    }));
+    for (const c of contexts) { const r = reach.get(c.geoid); if (r) c.reformReach = { lots: r.lots, units: r.units }; }
+    exclusionOut = {
+      places: EXCLUDE.map((e) => `${e.place}:${e.county}`),
+      counties: Object.fromEntries([...reach].map(([g, r]) => [g, { places: r.places, lots_reached: Number(r.lots.toFixed(4)), homes_reached: Number(r.units.toFixed(4)) }])),
+      applies_to: ["adu_benchmark (and ADU types)", "missing_middle_benchmark", "parking_benchmark", "fee_benchmark", "fee_companion_documented_fees"],
+      not_applied: { tod_benchmark: "station-area homes are not split by place", value_gap: "describes counties, not a reform" },
+      method: `Each county's increment × the share of its single-family detached homes (lot-based scenarios) or of all its homes (parking, fees) outside the excluded places; ACS ${Number(rows.get(EXCLUDE[0]!.county)!.vintage) - 4}–${rows.get(EXCLUDE[0]!.county)!.vintage} 5-year B25024, places and counties of the same release. In a state with an ADU law in force, its 'current law alone' note covers the reformed area only.`,
+    };
+  }
+
   // --- eligible lots and lot room (D-042, D-046): parcel counts where usable, else validated national estimates
   const elig = file("eligibility");
   type ErrRow = { class: "rural" | "suburban" | "urban"; error: number };
@@ -691,7 +733,7 @@ async function main(): Promise<void> {
     ? { riskPremium: get(unpinned, "risk_premium_small_builder"), constructionSpread: get(unpinned, "construction_rate_spread") } : undefined;
   const scenarios = (p: Draws, D: number, baseCY: Float64Array[][]) => ({
     adu: () => (ensureHazards(p, D, "adu"), runAduBenchmark({ counties: contexts, reference: aduRef, treasury10y: treasuryForProjects, years, draws: D, params: p, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(p), calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS, calibrationCredit: calibrationCreditFor(D), priorRate: usePrior ? { urban: get(p, priorIds.urban), "not urban": get(p, priorIds["not urban"]) } : undefined, calibrationShare: detachedShareFor(p), seed })),
-    middle: () => (ensureHazards(p, D, "middle"), runMissingMiddleBenchmark({ counties: contexts, reference: mmRef, treasury10y: treasuryForProjects, years, draws: D, params: p, minUnits: v(bench, "middle_min_units"), maxUnits: v(bench, "middle_max_units"), rateShift: shift0 / 100, costFactor: costFactorMid, premiumShift })),
+    middle: () => (ensureHazards(p, D, "middle"), runMissingMiddleBenchmark({ counties: contexts, reference: mmRef, treasury10y: treasuryForProjects, years, draws: D, params: p, minUnits: v(bench, "middle_min_units"), maxUnits: v(bench, "middle_max_units"), rateShift: shift0 / 100, costFactor: costFactorMid, premiumShift, ...(MARKET_PARKING ? { marketParking: true } : {}) })),
     parking: () => (ensureHazards(p, D, "own"), runParkingBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p })),
     tod: (homes = todHomes, market = true) => (ensureHazards(p, D, "midrise"), runTodBenchmark({ counties: contexts, stationAreaHomes: homes, years, draws: D, params: p, anchor: market ? todAnchor : undefined, treasury10y, rateShift: shift0 / 100, costFactor: costFactorMid, premiumShift })),
     fees: () => (ensureHazards(p, D, "own"), runFeeBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p, feeBeforePerUnit: feeBefore, cutShare: cut })),
@@ -1148,7 +1190,8 @@ async function main(): Promise<void> {
   // Non-default draw counts change the numbers, so they are part of the command and the run ID.
   const drawFlags = (values.draws ? ` --draws ${draws}` : "") + (values["sensitivity-draws"] ? ` --sensitivity-draws ${SENSITIVITY_DRAWS}` : "") + pins.map(([id, x]) => ` --set ${id}=${x}`).join("") + (values["demand-shock"] ? ` --demand-shock ${values["demand-shock"]}` : "") + (values["credit-shock"] ? ` --credit-shock ${values["credit-shock"]}` : "")
     + (asOf ? ` --as-of ${asOf.as_of_date} --data-dir ${relative(process.cwd(), resolve(DATA))} --refit ${relative(process.cwd(), resolve(REFIT!))}` : REFIT ? ` --refit ${relative(process.cwd(), resolve(REFIT))}` : "") + (values.place ? ` --place ${values.place} --place-county ${values["place-county"]}` : "")
-    + (values["place-structure"] ? ` --place-structure ${values["place-structure"]}` : "") + (values["place-components"] !== "missing_middle,parking" ? ` --place-components ${values["place-components"]}` : "") + (values["score-years"] ? ` --score-years ${values["score-years"]}` : "") + (values.overlay !== "overlay.yaml" ? ` --overlay ${values.overlay}` : "");
+    + (values["place-structure"] ? ` --place-structure ${values["place-structure"]}` : "") + (values["place-components"] !== "missing_middle,parking" ? ` --place-components ${values["place-components"]}` : "") + (values["score-years"] ? ` --score-years ${values["score-years"]}` : "") + (values.overlay !== "overlay.yaml" ? ` --overlay ${values.overlay}` : "")
+    + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "");
   runId.update(drawFlags);
   const command = asOf
     ? `make setup && uv run python -m pipeline.retrocast build ${asOf.case_id} && node cli/run.ts --state ${stateFips}${drawFlags}`
@@ -1195,6 +1238,8 @@ async function main(): Promise<void> {
       other_types_five_year_total: roundRange(range(otherTypesDraws)),
       all_types_five_year_total: { ...roundRange(range(allTypesDraws)), note: "detached benchmark + other types, summed draw by draw" },
     } } : { adu_types_variant: { status: "not run as of a past date: the type shares are post-2017 evidence (set them in the case overlay to run it)" } }),
+    ...(exclusionOut ? { excluded_places: exclusionOut } : {}),
+    ...(MARKET_PARKING ? { middle_parking: "market: parking minimums removed for missing-middle buildings; builders provide required × (1 − parking_share_dropped) spaces" } : {}),
     outcome: "housing units authorized by building permits (Census BPS); scenarios are relative to current law",
     history_years: [input.years[0], lastYear],
     forecast_years: baseline.years,

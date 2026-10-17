@@ -1,0 +1,649 @@
+{
+  "schema_version": 1,
+  "bill": "SB 1346",
+  "title": "Amends the Pennsylvania Municipalities Planning Code (Act 247 of 1968): definitions, subdivision ordinances, zoning; adds section 603.2, Accessory Dwelling Units",
+  "session": "2025-2026 Regular Session",
+  "chamber": "Senate",
+  "prime_sponsor": "Sen. Greg Rothman (R, Senate District 34)",
+  "printers_number": 1747,
+  "source": {
+    "pdf_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1346/PN1747",
+    "bill_page_url": "https://www.palegis.us/legislation/bills/2025/sb1346",
+    "retrieved": "2026-10-16",
+    "pdf_sha256": "c7124ab0958b3366a49a0a5c17ca300d6bf0cd26d0967b57f85babe8b71f9e76",
+    "pdf_bytes": 77929,
+    "text_path": "bills/sources/SB1346_PN1747.txt",
+    "text_sha256": "678284ec3b86da8b4c228243870acadb7514ca5d6bf51b1c9cfdaa0fcd70e5e4",
+    "extraction": "pypdf 6.20.1 layout mode; numbered lines kept as 'p<page> l<line>: text', whitespace collapsed"
+  },
+  "status": {
+    "as_of": "2026-10-16",
+    "source_url": "https://www.palegis.us/legislation/bills/2025/sb1346",
+    "last_action": "First consideration, July 12, 2026",
+    "history": [
+      "PN 1747: referred to Senate Urban Affairs and Housing, May 26, 2026",
+      "Reported as committed, July 12, 2026",
+      "First consideration, July 12, 2026"
+    ]
+  },
+  "overlay": {
+    "state_fips": "42",
+    "scenario": "adu_benchmark",
+    "set": {},
+    "flags": {
+      "exclude-places": "4260000:42101,4261000:42003"
+    },
+    "command": "node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003",
+    "note": "SB 1346 runs as the Pennsylvania ADU benchmark without Philadelphia and Pittsburgh, which the Municipalities Planning Code does not govern (--exclude-places): Philadelphia County drops out, and Allegheny County's ADUs are scaled by its single-family detached homes outside Pittsburgh (ACS B25024)."
+  },
+  "clauses": [
+    {
+      "id": "units_per_lot",
+      "topic": "units_per_lot",
+      "section": "§ 603.2(a)",
+      "citation": {
+        "page": 3,
+        "line": 24,
+        "page_end": 3,
+        "line_end": 24,
+        "quote": "of at least one accessory dwelling unit for each single-family"
+      },
+      "reading": "Municipalities must permit at least one ADU per single-family detached home, subject to reasonable regulation.",
+      "values": {
+        "adus_per_lot": 1,
+        "more_than_one_may_be_allowed": true
+      },
+      "model": {
+        "kind": "default",
+        "parameter": "adu_per_parcel",
+        "parameter_file": "assumptions/benchmarks.yaml",
+        "current_value": 1,
+        "value": 1
+      }
+    },
+    {
+      "id": "by_right",
+      "topic": "by_right",
+      "section": "§ 603(m)",
+      "citation": {
+        "page": 3,
+        "line": 15,
+        "page_end": 3,
+        "line_end": 15,
+        "quote": "permitted use by right in all zoning districts in every"
+      },
+      "reading": "ADUs are a permitted use by right in every zoning district where single-family detached homes are permitted.",
+      "values": {
+        "by_right": true
+      },
+      "model": {
+        "kind": "structural",
+        "model_element": {
+          "file": "assumptions/benchmarks.yaml",
+          "contains": "one per single-family parcel"
+        },
+        "note": "The ADU benchmark assumes every eligible lot may add one ADU without discretionary approval."
+      }
+    },
+    {
+      "id": "eligible_lots",
+      "topic": "eligible_lots",
+      "section": "§ 107(a) \"Accessory dwelling unit\"",
+      "citation": {
+        "page": 2,
+        "line": 7,
+        "page_end": 2,
+        "line_end": 7,
+        "quote": "same parcel or lot on which a single-family dwelling is present"
+      },
+      "reading": "Applies to lots with (or able to hold) a single-family dwelling; section 603.2 ties it to single-family detached homes.",
+      "values": {
+        "lot_type": "single-family detached lots"
+      },
+      "model": {
+        "kind": "default",
+        "parameter": "lot_room_min_acres",
+        "gap": "Matches the model's base (single-family detached lots with room for a detached ADU, model/src/eligibility.ts).",
+        "parameter_file": "assumptions/eligibility.yaml",
+        "current_value": 0.115
+      }
+    },
+    {
+      "id": "jurisdiction",
+      "topic": "jurisdiction",
+      "section": "Title of Act 247 (the act amended); MPC § 107 \"Municipality\"",
+      "citation": {
+        "page": 1,
+        "line": 2,
+        "page_end": 1,
+        "line_end": 2,
+        "quote": "\"An act to empower cities of the second class A, and third"
+      },
+      "reading": "The bill amends the Municipalities Planning Code, which governs cities of the second class A and third class, boroughs, incorporated towns, townships and counties of the second through eighth classes. It excludes Philadelphia (a city of the first class) and Pittsburgh (a city of the second class), which the Planning Code does not govern.",
+      "values": {
+        "cities_of_first_class": false,
+        "cities_of_second_class": false,
+        "municipalities_excluded": "Philadelphia and Pittsburgh (see municipal_exclusions)"
+      },
+      "supporting_citations": [
+        {
+          "source": "MPC_ACT247_P6",
+          "document": "Pennsylvania Municipalities Planning Code (Act of July 31, 1968, P.L.805, No.247), official text, section 107 (page 6)",
+          "page": 6,
+          "line": 13,
+          "page_end": 6,
+          "line_end": 13,
+          "quote": "\"Municipality,\" any city of the second class A or third",
+          "reading": "The Planning Code's definition of the municipalities it governs (section 107)."
+        },
+        {
+          "source": "MPC_ACT247_P6",
+          "document": "Pennsylvania Municipalities Planning Code (Act of July 31, 1968, P.L.805, No.247), official text, section 107 (page 6)",
+          "page": 6,
+          "line": 16,
+          "page_end": 6,
+          "line_end": 16,
+          "quote": "home rule municipality, or any similar general purpose unit of",
+          "reading": "Caveat: section 107 also lists \"home rule municipality\", and Philadelphia and Pittsburgh both have home rule charters. The exclusion follows the standard reading that the Planning Code does not govern cities of the first and second class; Rep. Inglis's office has been asked to confirm.",
+          "caveat": true
+        }
+      ],
+      "model": {
+        "kind": "flag",
+        "flag": "exclude-places",
+        "note": "Philadelphia is all of Philadelphia County (42101), which drops out; Pittsburgh is part of Allegheny County (42003), whose increment is scaled by the share of its homes outside the city.",
+        "value": "4260000:42101,4261000:42003"
+      }
+    },
+    {
+      "id": "unzoned_municipalities",
+      "topic": "unzoned_municipalities",
+      "section": "§ 503(4.2)",
+      "citation": {
+        "page": 2,
+        "line": 30,
+        "page_end": 2,
+        "line_end": 30,
+        "quote": "family detached dwelling units are regulated uniformly"
+      },
+      "reading": "Municipalities without zoning may use subdivision ordinances to regulate all single-family detached forms (ADUs included) uniformly.",
+      "values": {
+        "applies_without_zoning": true
+      },
+      "model": {
+        "kind": "not_modeled",
+        "reason": "The model does not separate municipalities with and without zoning."
+      }
+    },
+    {
+      "id": "private_covenants",
+      "topic": "private_covenants",
+      "section": "§ 603(m)",
+      "citation": {
+        "page": 3,
+        "line": 17,
+        "page_end": 3,
+        "line_end": 17,
+        "quote": "permitted uses, except that the permission may not supersede any"
+      },
+      "reading": "Deed restrictions, covenants and planned-community documents still apply.",
+      "values": {
+        "covenants_prevail": true
+      },
+      "model": {
+        "kind": "not_modeled",
+        "reason": "No data on lots bound by covenants or HOA rules; the run counts such lots as eligible (overstates)."
+      }
+    },
+    {
+      "id": "approval_process",
+      "topic": "approval_process",
+      "section": "§ 603.2(b)",
+      "citation": {
+        "page": 3,
+        "line": 27,
+        "page_end": 3,
+        "line_end": 27,
+        "quote": "shall be considered and approved ministerially without"
+      },
+      "reading": "Ministerial approval, no discretionary review or hearing.",
+      "values": {
+        "ministerial": true
+      },
+      "model": {
+        "kind": "not_modeled",
+        "reason": "The ADU benchmark has no approval-process parameter."
+      }
+    },
+    {
+      "id": "approval_deadline",
+      "topic": "approval_deadline",
+      "section": "§ 603.2(b)",
+      "citation": {
+        "page": 4,
+        "line": 12,
+        "page_end": 4,
+        "line_end": 12,
+        "quote": "application within 14 days, the application shall be deemed"
+      },
+      "reading": "Decision within 14 days of a complete application, or it is deemed approved.",
+      "values": {
+        "deadline_days": 14,
+        "deemed_approved": true
+      },
+      "model": {
+        "kind": "not_modeled",
+        "reason": "The ADU benchmark has no approval-time parameter (vg_approval_months_sf is the value-gap lens for new houses, not the ADU run)."
+      }
+    },
+    {
+      "id": "permit_fee",
+      "topic": "permit_fee",
+      "section": "§ 603.2(b)",
+      "citation": {
+        "page": 4,
+        "line": 13,
+        "page_end": 4,
+        "line_end": 13,
+        "quote": "A municipality may charge a fee to reimburse it for"
+      },
+      "reading": "Review fees limited to cost reimbursement; no permit renewals.",
+      "values": {
+        "fee_limited_to_review_cost": true
+      },
+      "model": {
+        "kind": "not_modeled",
+        "reason": "ADU costs are all-in survey costs with no separate fee input."
+      }
+    },
+    {
+      "id": "denial_comments",
+      "topic": "denial_comments",
+      "section": "§ 603.2(c)",
+      "citation": {
+        "page": 4,
+        "line": 18,
+        "page_end": 4,
+        "line_end": 18,
+        "quote": "the municipality shall return in writing a full"
+      },
+      "reading": "A denial must list the defects and how to fix them.",
+      "values": {
+        "written_denial_reasons": true
+      },
+      "model": {
+        "kind": "not_modeled",
+        "reason": "Procedural; no input."
+      }
+    },
+    {
+      "id": "attached_or_detached",
+      "topic": "attached_or_detached",
+      "section": "§ 603.2(d)",
+      "citation": {
+        "page": 4,
+        "line": 22,
+        "page_end": 4,
+        "line_end": 22,
+        "quote": "(d) Accessory dwelling units may be either attached to or"
+      },
+      "reading": "Attached, within the house, or detached on the same lot.",
+      "values": {
+        "attached": true,
+        "interior": true,
+        "detached": true
+      },
+      "model": {
+        "kind": "structural",
+        "model_element": {
+          "file": "model/src/benchmarks.ts",
+          "contains": "id: \"adu_detached\""
+        },
+        "gap": "The benchmark prices detached ADUs only. Attached and interior types run only in the separate ADU-types variant (D-076), which is not part of the scenario."
+      }
+    },
+    {
+      "id": "min_size_cap",
+      "topic": "min_size_cap",
+      "section": "§ 603.2(e)",
+      "citation": {
+        "page": 4,
+        "line": 28,
+        "page_end": 4,
+        "line_end": 28,
+        "quote": "area for an accessory dwelling unit of more than 150 square"
+      },
+      "reading": "A municipality may not require an ADU larger than 150 sq ft.",
+      "values": {
+        "min_floor_area_limit_sqft": 150
+      },
+      "model": {
+        "kind": "not_modeled",
+        "reason": "The benchmark prototype is fixed at 600 sq ft (the challenge's ADU definition); smaller ADUs the bill allows are not priced."
+      }
+    },
+    {
+      "id": "max_size_cap_floor",
+      "topic": "max_size_cap_floor",
+      "section": "§ 603.2(f)",
+      "citation": {
+        "page": 5,
+        "line": 2,
+        "page_end": 5,
+        "line_end": 2,
+        "quote": "dwelling unit or 1,250"
+      },
+      "reading": "A municipality may cap ADU size, but not below 50% of the house's floor area or 1,250 sq ft, whichever is less.",
+      "values": {
+        "cap_floor_sqft": 1250,
+        "cap_floor_share_of_house": 0.5
+      },
+      "value_citations": {
+        "cap_floor_share_of_house": {
+          "page": 5,
+          "line": 1,
+          "page_end": 5,
+          "line_end": 1,
+          "quote": "for an accessory dwelling unit of not less than 50% of the net"
+        }
+      },
+      "model": {
+        "kind": "default",
+        "parameter": "adu_min_size_sqft",
+        "value": 600,
+        "gap": "A 600 sq ft ADU is always allowed where the house has at least 1,200 sq ft; where it is smaller a municipality may cap the ADU below 600 sq ft. House sizes are not in the model, so this is not applied.",
+        "parameter_file": "assumptions/benchmarks.yaml",
+        "current_value": 600
+      }
+    },
+    {
+      "id": "height_cap_floor",
+      "topic": "height_cap_floor",
+      "section": "§ 603.2(g)",
+      "citation": {
+        "page": 5,
+        "line": 5,
+        "page_end": 5,
+        "line_end": 5,
+        "quote": "accessory dwelling unit of no less than 25 feet or the height of"
+      },
+      "reading": "A height limit may not be lower than 25 feet or the house's height, whichever is less.",
+      "values": {
+        "height_floor_ft": 25
+      },
+      "model": {
+        "kind": "not_modeled",
+        "reason": "The ADU prototype has no height input."
+      }
+    },
+    {
+      "id": "setbacks",
+      "topic": "setbacks",
+      "section": "§ 603.2(h)",
+      "citation": {
+        "page": 5,
+        "line": 12,
+        "page_end": 5,
+        "line_end": 12,
+        "quote": "than four feet from the side and rear lot lines may be required"
+      },
+      "reading": "No setback for conversions; at most four feet from side and rear lines for new ADUs.",
+      "values": {
+        "max_side_rear_setback_ft": 4
+      },
+      "model": {
+        "kind": "not_modeled",
+        "reason": "Setbacks are not an input; lot room uses a minimum lot size only, so small lots this clause opens up are not counted (understates)."
+      }
+    },
+    {
+      "id": "passageway",
+      "topic": "passageway",
+      "section": "§ 603.2(i)",
+      "citation": {
+        "page": 5,
+        "line": 16,
+        "page_end": 5,
+        "line_end": 16,
+        "quote": "(i) A municipality may not require a passageway between an"
+      },
+      "reading": "No passageway between ADU and house beyond building or fire code.",
+      "values": {
+        "passageway_required": false
+      },
+      "model": {
+        "kind": "not_modeled",
+        "reason": "No input for this design requirement."
+      }
+    },
+    {
+      "id": "nonconforming_and_sprinklers",
+      "topic": "nonconforming_and_sprinklers",
+      "section": "§ 603.2(j)",
+      "citation": {
+        "page": 5,
+        "line": 21,
+        "page_end": 5,
+        "line_end": 21,
+        "quote": "accessory dwelling unit on the correction of a nonconforming"
+      },
+      "reading": "Approval may not depend on fixing a nonconforming lot or use; no sprinklers unless the house needs them.",
+      "values": {
+        "nonconforming_fix_required": false,
+        "sprinklers_beyond_house": false
+      },
+      "model": {
+        "kind": "not_modeled",
+        "reason": "Nonconforming lots and sprinkler costs are not inputs."
+      }
+    },
+    {
+      "id": "utility_connection_fees",
+      "topic": "utility_connection_fees",
+      "section": "§ 603.2(k)",
+      "citation": {
+        "page": 5,
+        "line": 27,
+        "page_end": 5,
+        "line_end": 27,
+        "quote": "may not consider an accessory dwelling unit to be a new"
+      },
+      "reading": "Municipalities, authorities and utilities may not treat an ADU as a new residential use for connection fees or capacity charges, or require a separate connection (unless built with a new house).",
+      "values": {
+        "connection_fees_allowed": false,
+        "separate_connection_required": false
+      },
+      "model": {
+        "kind": "not_modeled",
+        "reason": "ADU costs are all-in survey costs with no separate utility-fee input; the saving is not counted (understates)."
+      }
+    },
+    {
+      "id": "owner_occupancy",
+      "topic": "owner_occupancy",
+      "section": "§ 603.2(l)",
+      "citation": {
+        "page": 6,
+        "line": 5,
+        "page_end": 6,
+        "line_end": 5,
+        "quote": "(l) A municipality may not require owner-occupancy"
+      },
+      "reading": "No owner-occupancy requirement for the house or the ADU.",
+      "values": {
+        "owner_occupancy_allowed": false
+      },
+      "model": {
+        "kind": "structural",
+        "model_element": {
+          "file": "cli/run.ts",
+          "contains": "const ADU_CURRENT_LAW"
+        },
+        "note": "Owner-occupancy rules enter the ADU run only through a state's current-law entry (ADU_CURRENT_LAW, today New Hampshire only); Pennsylvania runs apply none, which matches this clause."
+      }
+    },
+    {
+      "id": "rental",
+      "topic": "rental",
+      "section": "§ 603.2(m)",
+      "citation": {
+        "page": 6,
+        "line": 8,
+        "page_end": 6,
+        "line_end": 8,
+        "quote": "(m) An accessory dwelling unit may be rented separate from"
+      },
+      "reading": "The ADU may be rented separately from the house.",
+      "values": {
+        "separate_rental_allowed": true
+      },
+      "model": {
+        "kind": "default",
+        "parameter": "adu_rent_to_median_ratio",
+        "note": "The pro forma values the ADU by its rent.",
+        "parameter_file": "assumptions/scenarios.yaml",
+        "current_value": 0.85
+      }
+    },
+    {
+      "id": "separate_sale",
+      "topic": "separate_sale",
+      "section": "§ 603.2(m)",
+      "citation": {
+        "page": 6,
+        "line": 9,
+        "page_end": 6,
+        "line_end": 9,
+        "quote": "but may not be sold or"
+      },
+      "reading": "The ADU may not be sold or conveyed separately from the house (statewide rule).",
+      "values": {
+        "separate_sale": "prohibited"
+      },
+      "model": {
+        "kind": "not_modeled",
+        "reason": "The model values ADUs as rentals only; sale rules have no input."
+      }
+    },
+    {
+      "id": "parking",
+      "topic": "parking",
+      "section": "§ 603.2(n)",
+      "citation": {
+        "page": 6,
+        "line": 12,
+        "page_end": 6,
+        "line_end": 12,
+        "quote": "(n) No additional off-street parking shall be required for"
+      },
+      "reading": "No added parking; spaces lost to a garage conversion need not be replaced.",
+      "values": {
+        "added_parking_required": false,
+        "replacement_parking_required": false
+      },
+      "model": {
+        "kind": "structural",
+        "model_element": {
+          "file": "model/src/benchmarks.ts",
+          "contains": "parkingSpaces: 0"
+        },
+        "note": "The ADU prototype has no parking space (benchmark definition)."
+      }
+    },
+    {
+      "id": "density_conformity",
+      "topic": "density_conformity",
+      "section": "§ 603.2(o)",
+      "citation": {
+        "page": 6,
+        "line": 20,
+        "page_end": 6,
+        "line_end": 20,
+        "quote": "and shall not be considered to exceed the allowable density for"
+      },
+      "reading": "A conforming ADU does not count against density limits and is consistent with the plan and zoning.",
+      "values": {
+        "counts_toward_density": false
+      },
+      "model": {
+        "kind": "structural",
+        "model_element": {
+          "file": "assumptions/benchmarks.yaml",
+          "contains": "one per single-family parcel"
+        },
+        "note": "The benchmark adds the ADU to every eligible single-family lot regardless of density limits."
+      }
+    },
+    {
+      "id": "effective_date",
+      "topic": "effective_date",
+      "section": "Section 5",
+      "citation": {
+        "page": 6,
+        "line": 24,
+        "page_end": 6,
+        "line_end": 24,
+        "quote": "This act shall take effect in 60 days."
+      },
+      "reading": "Effective 60 days after enactment.",
+      "values": {
+        "effective_days_after_enactment": 60
+      },
+      "model": {
+        "kind": "not_modeled",
+        "reason": "Scenarios start at the first horizon year (horizon_start_year); no flag delays a scenario. Sixty days is under one model year."
+      }
+    }
+  ],
+  "municipal_exclusions": [
+    {
+      "name": "Philadelphia city",
+      "municipal_class": "city of the first class",
+      "state_fips": "42",
+      "county_fips": "42101",
+      "county_name": "Philadelphia County",
+      "place_fips": "4260000",
+      "mcd_fips": "4210160000",
+      "share_of_county": "whole county",
+      "basis_clause": "jurisdiction",
+      "codes_source": "https://www2.census.gov/geo/docs/reference/codes2020/place/st42_pa_place2020.txt"
+    },
+    {
+      "name": "Pittsburgh city",
+      "municipal_class": "city of the second class",
+      "state_fips": "42",
+      "county_fips": "42003",
+      "county_name": "Allegheny County",
+      "place_fips": "4261000",
+      "mcd_fips": "4200361000",
+      "share_of_county": "part of the county",
+      "basis_clause": "jurisdiction",
+      "codes_source": "https://www2.census.gov/geo/docs/reference/codes2020/cousub/st42_pa_cousub2020.txt"
+    }
+  ],
+  "absence_checks": [
+    {
+      "topic": "opt_outs",
+      "patterns": [
+        "opt out",
+        "opt-out",
+        "opt in",
+        "exempt",
+        "waive",
+        "sunset",
+        "expire"
+      ],
+      "matches": [],
+      "reading": "No municipal opt-out, exemption or sunset clause; the reader searched the full text for these words."
+    }
+  ],
+  "summary": {
+    "clauses": 24,
+    "encoded": 10,
+    "set": 0,
+    "default": 4,
+    "structural": 5,
+    "flag": 1,
+    "not_modeled": 14
+  }
+}
