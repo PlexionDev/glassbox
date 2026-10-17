@@ -100,7 +100,11 @@
    "No re-tuning on any benchmark until all of them are scored."
   ],
   "this_test": [
-   "Not scored yet: waits for the Bitcoin confirmation of the ratio.json proof."
+   "Not scored yet: waits for the Bitcoin confirmation of the ratio.json proof.",
+   "Pre-committed (2026-10-17, before the sealed file is opened): the primary count compared is the committed 3,438 (80% 1,102-9,541) for 2015-2024, unadjusted.",
+   "The secondary ratio scored is the committed 10-year ratio, median 5.64 (80% 1.81-15.64), ratio.json as tagged litbench/t3-ratio. The 9-year figure (median 6.26) is a note only and is not scored.",
+   "Glassbox's 2015 is zero (ordinance in effect 2015-11-30) and it excludes the 2023-2024 HOME phases; these are recorded as mismatches, and no adjustment is made to either side.",
+   "The sealed figures are used as given (the ratio is 'approximate as published')."
   ]
  }
 }
