@@ -260,6 +260,8 @@ export interface AduCalibration {
   medianValue: number;
   costScaler: number;
   treasury10y: number;
+  /** County GEOID (E-100): a run county with its own tuning rows shrinks toward them (n ÷ (n + 1/s²), n = its permits). */
+  geoid?: string;
 }
 
 export function aduPrototype(minSqft: number): Prototype {
@@ -283,8 +285,11 @@ export function runAduBenchmark(args: {
    * A_type = Σ permits / Σ (P_pencil × single-family homes × (value ÷ reference)^β) over that type's California counties.
    */
   calibration: AduCalibration[];
-  /** True outside California: uptake × the cross-state transfer factor (D-051). */
+  /** True outside California: uptake × the cross-state transfer factor (D-051): the flat factor, or `transferByType`. */
   outsideCalibrationState?: boolean;
+  /** E-100 (D-137): the state's transfer factor per uptake type, per draw (aduPool.ts: partial pooling of the
+   *  out-of-state evidence); replaces the flat adu_transfer_factor_outside_ca when given (outside California only). */
+  transferByType?: Record<string, Float64Array>;
   /** E-047: risk premium and construction spread for the California calibration rows when a stress changes today's
    *  conditions (the historical permits were built under the unstressed values); default = the run's own draws. */
   calibrationCredit?: { riskPremium: Float64Array; constructionSpread: Float64Array };
@@ -352,7 +357,9 @@ export function runAduBenchmark(args: {
   const pencilC = (d: number, rent: number, scaler: number, parkingCost = 0, insurance = 0) =>
     ca ? pencil(d, rent, scaler * ca.costFactor[d]!, parkingCost, insurance, treasury10y, countyPremium) : pencil(d, rent, scaler, parkingCost, insurance);
 
-  const transfer = args.outsideCalibrationState ? get(params, "adu_transfer_factor_outside_ca") : undefined;
+  if (args.transferByType && !args.outsideCalibrationState) throw new Error("runAduBenchmark: transferByType applies outside the calibration state only");
+  const transfer = args.outsideCalibrationState && !args.transferByType ? get(params, "adu_transfer_factor_outside_ca") : undefined;
+  const transferFor = (t: string | undefined, d: number) => (args.transferByType ? (t && args.transferByType[t] ? args.transferByType[t]![d]! : get(params, "adu_transfer_factor_outside_ca")[d]!) : transfer ? transfer[d]! : 1);
   // Uptake also scales with home value (E-011, D-064): (value ÷ California reference)^β, the reference being the
   // exposure-weighted geometric mean of the calibration counties' values, so levels stay California-scaled.
   const beta = get(params, "adu_uptake_home_value_elasticity");
@@ -381,16 +388,38 @@ export function runAduBenchmark(args: {
   // Uptake level per county type, per draw (D-057): California's observed permits over its penciling lots.
   const levels: Record<string, Float64Array> = Object.fromEntries(TYPES.map((t) => [t, new Float64Array(D)]));
   const pooled = new Float64Array(D);
+  // E-100 (D-137): a run county with its own tuning rows (California tuning counties; never a D-082 hold-out, whose rows
+  // never reach the calibration) shrinks from its type's pooled level toward its own rows: ln deviation
+  // r = ln((P + 0.5) ÷ (Ê + 0.5)), P its permits and Ê what the pooled level gives on its rows, with weight
+  // w = (P + 0.5) ÷ (P + 0.5 + 1/s²) (count noise 1/(P + 0.5) against the county variance s², E-065); its noise then
+  // keeps only the remaining variance s²(1 − w). Not with prior rates (as-of refits: no observed permits).
+  const shrinkRows = args.priorRate ? new Map<string, AduCalibration[]>() : Map.groupBy(args.calibration.filter((o) => o.geoid && counties.some((c) => c.geoid === o.geoid)), (o) => o.geoid!);
+  const ownDev = new Map<string, Float64Array>(), ownWeight = new Map<string, Float64Array>();
+  const noiseSdAll = params.get("adu_place_noise_sd");
+  for (const [g, rows] of shrinkRows) {
+    const t = typeOfCal(rows[0]!);
+    if (rows.some((o) => typeOfCal(o) !== t)) throw new Error(`ADU calibration rows of county ${g} have more than one uptake type`);
+    ownDev.set(g, new Float64Array(D));
+    ownWeight.set(g, Float64Array.from({ length: D }, (_, d) => { const s = noiseSdAll?.[d] ?? 0, P = rows.reduce((a, o) => a + o.permits, 0); return s > 0 ? (P + 0.5) / (P + 0.5 + 1 / s ** 2) : 0; }));
+  }
   for (let d = 0; d < D; d++) {
     const num: Record<string, number> = {}, den: Record<string, number> = {};
+    const ownDen = new Map<string, number>();
     for (const o of args.calibration) {
       const k = typeOfCal(o);
       num[k] = (num[k] ?? 0) + (args.priorRate ? args.priorRate[k]![d]! * o.sfDetached : o.permits) * (v ? v.permitShare[d]! : args.calibrationShare ? args.calibrationShare[d]! : 1);
-      den[k] = (den[k] ?? 0) + pencil(d, o.medianGrossRent, o.costScaler, 0, 0, o.treasury10y, calPremium, calSpread) * o.sfDetached * valueFactor(o.medianValue, d, calRef[k]!) * (v ? v.lotShare[d]! : 1); // a type's level is per lot where it is possible
+      const dd = pencil(d, o.medianGrossRent, o.costScaler, 0, 0, o.treasury10y, calPremium, calSpread) * o.sfDetached * valueFactor(o.medianValue, d, calRef[k]!) * (v ? v.lotShare[d]! : 1); // a type's level is per lot where it is possible
+      den[k] = (den[k] ?? 0) + dd;
+      if (o.geoid && shrinkRows.has(o.geoid)) ownDen.set(o.geoid, (ownDen.get(o.geoid) ?? 0) + dd);
     }
     const allNum = Object.values(num).reduce((a, b) => a + b, 0), allDen = Object.values(den).reduce((a, b) => a + b, 0);
     pooled[d] = allDen > 0 ? allNum / allDen : 0;
     for (const t of TYPES) levels[t]![d] = den[t] ? num[t]! / den[t]! : pooled[d]!;
+    const share = v ? v.permitShare[d]! : args.calibrationShare ? args.calibrationShare[d]! : 1;
+    for (const [g, rows] of shrinkRows) {
+      const P = rows.reduce((a, o) => a + o.permits, 0), est = share > 0 ? (levels[typeOfCal(rows[0]!)]![d]! * (ownDen.get(g) ?? 0)) / share : 0;
+      ownDev.get(g)![d] = ownWeight.get(g)![d]! * Math.log((P + 0.5) / (est + 0.5));
+    }
   }
   // County scaler × hazard multiplier (relative to California), plus local extra insurance.
   const scalerOf = (c: CountyContext, d: number) => c.costScaler * (c.hazard?.costMultiplier.adu[d] ?? 1);
@@ -407,7 +436,9 @@ export function runAduBenchmark(args: {
   const countyNoise = (geoid: string): Float64Array | undefined => {
     if (!noiseSd || noiseSd.every((x) => x === 0)) return undefined;
     const rng = makeRng(((args.seed ?? 0) ^ fnv1a(`adu_place_noise|${geoid}`)) >>> 0);
-    return Float64Array.from({ length: D }, (_, d) => Math.exp(noiseSd[d]! * sample(STD_NORMAL, 0, rng) - (meanOne?.[d] ? noiseSd[d]! ** 2 / 2 : 0)));
+    // E-100: a county shrunk toward its own rows keeps only the remaining variance s²(1 − w) (w = 0 elsewhere).
+    const w = ownWeight.get(geoid);
+    return Float64Array.from({ length: D }, (_, d) => { const sd = noiseSd[d]! * Math.sqrt(1 - (w?.[d] ?? 0)); return Math.exp(sd * sample(STD_NORMAL, 0, rng) - (meanOne?.[d] ? sd ** 2 / 2 : 0)); });
   };
 
   let capped = 0;
@@ -442,7 +473,8 @@ export function runAduBenchmark(args: {
       // Uptake among penciling lots: California's level for this county type (D-057), scaled by home value relative
       // to the same county type (E-018), within its own state outside California (E-017).
       const ut = typeOf(c);
-      let uptake = (ut && levels[ut] ? levels[ut] : pooled)[d]! * valueFactor(c.medianValue, d, refFor(ut, !!args.outsideCalibrationState)) * (transfer ? transfer[d]! : 1) * (noise ? noise[d]! : 1);
+      const own = ownDev.get(c.geoid);
+      let uptake = (ut && levels[ut] ? levels[ut] : pooled)[d]! * valueFactor(c.medianValue, d, refFor(ut, !!args.outsideCalibrationState)) * transferFor(ut, d) * (own ? Math.exp(own[d]!) : 1) * (noise ? noise[d]! : 1);
       if (uptake > 1) {
         uptake = 1;
         capped++;
@@ -473,6 +505,10 @@ export function runAduBenchmark(args: {
     return yd;
   });
   const notes = capped ? [`uptake capped at 100% in ${capped} county-draws`] : [];
+  if (shrinkRows.size) {
+    const ws = [...ownWeight.values()].map((w) => w[0]!).sort((a, b) => a - b);
+    notes.push(`E-100: ${shrinkRows.size} counties with their own tuning rows shrink toward them (weight ${ws[0]!.toFixed(2)}–${ws[ws.length - 1]!.toFixed(2)}); ${counties.length - shrinkRows.size} other counties use their type's pooled level`);
+  }
   const uptakeLevels = Object.fromEntries(TYPES.map((t) => [t, range(levels[t]!)]));
   if (args.countyWeights) {
     const missing = [...args.countyWeights.keys()].filter((g) => !counties.some((c) => c.geoid === g));

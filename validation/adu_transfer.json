@@ -56,5 +56,75 @@
    "transfers": false
   }
  },
- "sources": "Oregon DLCD HB 4006 permitted-and-produced reports (cities of 10,000+); New Hampshire town annual reports (permits issued). Place-level rows are not committed while their terms are confirmed."
+ "cells": [
+  {
+   "state": "OR",
+   "state_fips": "41",
+   "type": "not urban",
+   "places": 30,
+   "counties": 19,
+   "place_years": 80,
+   "observed": 654,
+   "estimated": 584.28,
+   "first_year": 2021,
+   "last_year": 2023,
+   "used": true
+  },
+  {
+   "state": "OR",
+   "state_fips": "41",
+   "type": "urban",
+   "places": 28,
+   "counties": 5,
+   "place_years": 82,
+   "observed": 1201,
+   "estimated": 4346.86,
+   "first_year": 2021,
+   "last_year": 2023,
+   "used": true
+  },
+  {
+   "state": "NH",
+   "state_fips": "33",
+   "type": "not urban",
+   "places": 4,
+   "counties": 4,
+   "place_years": 8,
+   "observed": 53,
+   "estimated": 46.59,
+   "first_year": 2020,
+   "last_year": 2022,
+   "used": true
+  },
+  {
+   "state": "NH",
+   "state_fips": "33",
+   "type": "urban",
+   "places": 2,
+   "counties": 1,
+   "place_years": 6,
+   "observed": 33,
+   "estimated": 72.95,
+   "first_year": 2020,
+   "last_year": 2022,
+   "used": true
+  },
+  {
+   "state": "WA",
+   "state_fips": "53",
+   "type": "urban",
+   "places": 2,
+   "counties": 1,
+   "place_years": 6,
+   "observed": 2671,
+   "estimated": 1813.41,
+   "first_year": 2022,
+   "last_year": 2024,
+   "used": false,
+   "why_not_used": "mixed measures (new attached and detached units), two places in one county; outside the E-065 primary set too"
+  }
+ ],
+ "sealed_place_rows_dropped": 0,
+ "sources": "Oregon DLCD HB 4006 permitted-and-produced reports (cities of 10,000+); New Hampshire town annual reports (permits issued). Place-level rows are not committed while their terms are confirmed.",
+ "beta": 1.2
 }

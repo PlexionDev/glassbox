@@ -12,13 +12,18 @@
  *         (Oregon SB 1051 → 2021–2023; New Hampshire SB 146 (2017) → 2020–2022).
  * Inputs: data/processed tables (permits, ACS, land area, CA ADU), plus the place CSVs collected for
  *         this test (path in GLASSBOX_ADU_TRANSFER_DIR; terms under review, so not committed).
- * Output: validation/adu_transfer.json (aggregates by county type only).
+ * Output: validation/adu_transfer.json (aggregates by county type only), with `cells`: per state and county type the
+ *         distinct places, place-years, observed and estimated permits and the window — the evidence the production
+ *         run pools into each state's transfer factor (E-100, D-137; model/src/aduPool.ts). Oregon and New Hampshire
+ *         cells are used; Washington (mixed measures, two places; E-065) is listed as not used. Sealed county-years
+ *         (D-087) are dropped from the permit table and from the place rows before anything is computed.
  */
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { asyncBufferFromFile, parquetReadObjects } from "hyparquet";
 import { assertAduTuningRows } from "./adu-lock.ts";
+import { dropSealed, isSealed, sealedRules } from "./sealed.ts";
 import { parse as parseYaml } from "yaml";
 import { aduPrototype, medianHomeDensity, param, proForma, type AssumptionFile } from "../model/index.ts";
 
@@ -26,7 +31,8 @@ const DATA = "data/processed";
 const DIR = process.env.GLASSBOX_ADU_TRANSFER_DIR ?? "";
 // E-051: --beta pins the home-value elasticity; --out writes the summary elsewhere; --details writes place-year and
 // California hide-one-county rows (place rows stay outside the repo while their terms are confirmed).
-const { values: opts } = parseArgs({ options: { beta: { type: "string" }, out: { type: "string", default: "validation/adu_transfer.json" }, details: { type: "string" } } });
+// E-100: --ca-year-check writes the California year-ahead check of the county shrinkage (aggregates only).
+const { values: opts } = parseArgs({ options: { beta: { type: "string" }, out: { type: "string", default: "validation/adu_transfer.json" }, details: { type: "string" }, "ca-year-check": { type: "string" } } });
 const BAND: [number, number] = [0.5, 2.0];
 type Cls = "urban" | "not urban"; // two uptake types (E-021)
 
@@ -58,8 +64,9 @@ async function main(): Promise<void> {
   const sigmaCal = JSON.parse(readFileSync("validation/sigma_calibration.json", "utf8")) as { sigma: number; split: { tuning_counties: string[] } };
   const sigma = sigmaCal.sigma;
 
-  const permits = await read<{ state_fips: string; geoid: string; county_name: string; year: number; units_1: unknown; value_1: unknown }>(
-    "permits_county_annual", ["state_fips", "geoid", "county_name", "year", "units_1", "value_1"]);
+  const SEALED = sealedRules();
+  const permits = dropSealed(await read<{ state_fips: string; geoid: string; county_name: string; year: number; units_1: unknown; value_1: unknown }>(
+    "permits_county_annual", ["state_fips", "geoid", "county_name", "year", "units_1", "value_1"]), SEALED).rows;
   const acs = new Map((await read<{ geoid: string; units_1_detached: number | null; housing_units: number | null; median_gross_rent_usd: number | null; median_value_usd: number | null }>(
     "acs5_housing", ["geoid", "units_1_detached", "housing_units", "median_gross_rent_usd", "median_value_usd"])).map((r) => [r.geoid, r]));
   // Home-value term, as in the scenario (E-011, E-015): uptake × (value ÷ California reference)^β at β's central value.
@@ -151,7 +158,8 @@ async function main(): Promise<void> {
     const rows = [...acs].filter(([g]) => g.startsWith(st)).map(([g, a]) => ({ g, w: a.units_1_detached ?? 0, v: a.median_value_usd }));
     return wMeanLog(rows.filter((r) => cls(r.g) === t)) ?? wMeanLog(rows) ?? logRef;
   };
-  const est = rows.map((r) => {
+  const sealedPlaceRows = rows.filter((r) => isSealed(r.countyGeoid, r.year, SEALED)).length; // a count only (D-087)
+  const est = rows.filter((r) => !isSealed(r.countyGeoid, r.year, SEALED)).map((r) => {
     const a = acs.get(r.countyGeoid)!, k = county.get(r.countyGeoid)!;
     const hu = r.state === "OR" ? orHU.get(r.place) ?? 0 : r.state === "WA" ? waHU.get(r.place) ?? 0 : placeHU.get(`NH|${r.place} town`) ?? placeHU.get(`NH|${r.place}`) ?? 0;
     const sfd = hu * (a.units_1_detached ?? 0) / Math.max(1, a.housing_units ?? 1);
@@ -175,6 +183,17 @@ async function main(): Promise<void> {
     levels_per_1000_penciling_lots: Object.fromEntries((["not urban", "urban"] as Cls[]).map((t) => [t, Number((1000 * level(t)).toFixed(2))])),
     oregon_2021_2023: Object.fromEntries((["not urban", "urban"] as Cls[]).map((t) => [t, summarize(est.filter((r) => r.state === "OR" && r.type === t))])),
     new_hampshire_2020_2022: Object.fromEntries((["not urban", "urban"] as Cls[]).map((t) => [t, summarize(est.filter((r) => r.state === "NH" && r.type === t))])),
+    // E-100 (D-137): evidence cells for the pooled transfer factor (aggregates; place rows stay outside the repo).
+    cells: (["OR", "NH", "WA"] as const).flatMap((st) => (["not urban", "urban"] as Cls[]).flatMap((t) => {
+      const xs = est.filter((r) => r.state === st && r.type === t);
+      if (!xs.length) return [];
+      const ys = xs.map((r) => r.year);
+      return [{ state: st, state_fips: { OR: "41", NH: "33", WA: "53" }[st], type: t, places: new Set(xs.map((r) => r.place)).size, counties: new Set(xs.map((r) => r.countyGeoid)).size,
+        place_years: xs.length, observed: xs.reduce((s, r) => s + r.observed, 0), estimated: Number(xs.reduce((s, r) => s + r.estimated, 0).toFixed(2)),
+        first_year: Math.min(...ys), last_year: Math.max(...ys), used: st !== "WA",
+        ...(st === "WA" ? { why_not_used: "mixed measures (new attached and detached units), two places in one county; outside the E-065 primary set too" } : {}) }];
+    })),
+    sealed_place_rows_dropped: sealedPlaceRows,
     sources: "Oregon DLCD HB 4006 permitted-and-produced reports (cities of 10,000+); New Hampshire town annual reports (permits issued). Place-level rows are not committed while their terms are confirmed.",
   };
   writeFileSync(opts.out!, JSON.stringify({ ...result, beta }, null, 1) + "\n");
@@ -195,6 +214,33 @@ async function main(): Promise<void> {
       return { geoid: g, type: t, value: mine[0]!.a.median_value_usd, observed: obs, estimated: estd };
     });
     writeFileSync(opts.details, JSON.stringify({ beta, places: est.map((r) => ({ state: r.state, place: r.place, county: r.countyGeoid, year: r.year, type: r.type, observed: r.observed, estimated: r.estimated, value: acs.get(r.countyGeoid)?.median_value_usd })), california_hide_one_county: caHide }) + "\n");
+  }
+  if (opts["ca-year-check"]) {
+    // E-100 California year-ahead check (pre-registered): levels and each tuning county's shrinkage from its 2022 row
+    // only, w = (P + 0.5) ÷ (P + 0.5 + 1/s²); 2023 estimated at the county's 2023 conditions, pooled vs shrunk. Both
+    // years are tuning years (D-082: the final test is 2024–2025 and the hold-out counties, never read here).
+    const s = c("adu_place_noise_sd");
+    const denOf = (x: (typeof caRows)[number]) => pencil(x.a.median_gross_rent_usd!, x.k.scaler, Number(x.r.year)) * x.a.units_1_detached! * vf(x.a.median_value_usd, caTypeRef(cls(x.k.geoid)));
+    const y0 = caRows.filter((x) => Number(x.r.year) === 2022), y1 = caRows.filter((x) => Number(x.r.year) === 2023);
+    const lv: Record<string, { n: number; d: number }> = {};
+    for (const x of y0) { const t = cls(x.k.geoid); lv[t] ??= { n: 0, d: 0 }; lv[t]!.n += num(x.r.adu_permits); lv[t]!.d += denOf(x); }
+    const cmp = y1.flatMap((x) => {
+      const t = cls(x.k.geoid), prev = y0.find((z) => z.k.geoid === x.k.geoid), L = lv[t] && lv[t]!.d > 0 ? lv[t]!.n / lv[t]!.d : 0;
+      if (!prev) return [];
+      const P = num(prev.r.adu_permits), w = (P + 0.5) / (P + 0.5 + 1 / s ** 2), dev = w * Math.log((P + 0.5) / (L * denOf(prev) + 0.5));
+      const pooledEst = L * denOf(x), obs = num(x.r.adu_permits);
+      const err = (e: number) => Math.abs(Math.log((obs + 0.5) / (e + 0.5)));
+      return [{ type: t, w, pooled: err(pooledEst), shrunk: err(pooledEst * Math.exp(dev)) }];
+    });
+    const m = (k: "pooled" | "shrunk", xs = cmp) => Number((xs.reduce((a, x) => a + x[k], 0) / Math.max(1, xs.length)).toFixed(3));
+    writeFileSync(opts["ca-year-check"], JSON.stringify({
+      experiment: "E-100", check: "California year-ahead: 2022 rows fit, 2023 scored (tuning counties, central parameters)",
+      rule: "PASS if the mean absolute log error ln((observed + 0.5) ÷ (estimate + 0.5)) over the tuning counties is lower shrunk than pooled",
+      counties: cmp.length, weight_range: [Number(Math.min(...cmp.map((x) => x.w)).toFixed(3)), Number(Math.max(...cmp.map((x) => x.w)).toFixed(3))],
+      mean_abs_log_error: { pooled: m("pooled"), shrunk: m("shrunk") },
+      by_type: Object.fromEntries((["not urban", "urban"] as Cls[]).map((t) => [t, { counties: cmp.filter((x) => x.type === t).length, pooled: m("pooled", cmp.filter((x) => x.type === t)), shrunk: m("shrunk", cmp.filter((x) => x.type === t)) }])),
+      pass: m("shrunk") < m("pooled"),
+    }, null, 1) + "\n");
   }
   console.log(JSON.stringify({ levels: result.levels_per_1000_penciling_lots, oregon: result.oregon_2021_2023, nh: result.new_hampshire_2020_2022 }, null, 1));
 }
