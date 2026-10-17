@@ -38,7 +38,7 @@ parameters:
     units: share of eligible lots
     source: Houston 2013 retrocast overlay (ls_share_penciling_reference), a judgment
     citation: validation/retrocasts/houston_lot_size_2013/overlay.yaml
-    rationale: Enters only through the M2 shift (homes per lot here vs Houston's) and the E-045 rate and cost shift.
+    rationale: Since E-096 it also sets how far the value-based split pencil factor can move (up to 1 / anchor); before, it entered only through the M2 shift (homes per lot here vs Houston's) and the E-045 rate and cost shift.
     evidence: judgment
     last_reviewed: 2026-10-17
 

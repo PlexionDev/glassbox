@@ -11,7 +11,8 @@
  *              binds (local minimum above it, no covenant barring a split);
  *           M5 Houston's rate of homes on split house lots per 1,000 eligible lots a year (E-093: Wegmann, Baqai and
  *              Conrad 2023's citywide counts; T5 is its TUNING case), ramped;
- *           M2 more homes per split lot spread the land cost: the county's own split pro forma at this cap's homes per
+ *           M2 (E-079 path; with a split reference it is the value-based homes-per-lot part of the E-096 pencil test)
+ *              more homes per split lot spread the land cost: the county's own split pro forma at this cap's homes per
  *              lot vs at Houston's shifts the share of lots where a split pencils (pencilAfterCostRatio, σ).
  *              Homes per split lot is one parameter for every cap (the lot bins show about 3 homes per splittable
  *              lot at all three caps), so this factor carries homes-per-lot uncertainty, not a difference between

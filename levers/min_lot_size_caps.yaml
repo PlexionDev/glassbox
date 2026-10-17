@@ -9,8 +9,7 @@ priority: P1
 status: partial
 summary: >-
   A state caps the minimum single-family lot size local rules may require. Runs as an off-by-default scenario with
-  four statute variants and two channels: existing lots split into small lots (the E-071 Houston mechanism, each county
-  its own reference: M1 lots at least twice the cap, M5 Houston's split rate (E-093, E-095) scaled by the share of split projects that pencil in the county relative to Houston's citywide market (E-096), M2 more homes per lot spread the land
+  four statute variants and two channels: existing lots split into small lots (the E-071 Houston mechanism; since E-096 priced against Houston's citywide market: M1 lots at least twice the cap, M5 Houston's split rate (E-093, E-095) scaled by the share of split projects that pencil in the county relative to Houston's citywide market (E-096), M2 more homes per lot spread the land
   cost) and new subdivisions laid out on smaller lots (M2 lower land cost per home, as a cost cut on new 1-unit homes).
 jurisdictions:
   - place: Houston, TX
@@ -110,7 +109,7 @@ mechanisms:
         was eligible. T5 is not used (it is this rate's tuning case). E-096 scales it by a value-based pencil test against Houston's citywide market (county values and build costs); within-county gradients are not carried, so counties without a high-value core are still biased high.
 evidence:
   grade: limited
-  reason: The split rate and homes per split come from one city's published split counts (Houston 2007-2020, T5 the tuning case) and pass two out-of-sample checks in California (SB 9 first-year lot splits, E-093/E-095; the cross-county pattern against home values with the value-based pencil test, E-096); coverage, binding share, demolition and re-platting costs, within-county gradients and the new-subdivision response are judgment or not carried; the lot-size shares are measured.
+  reason: "The split rate and homes per split come from one city's published split counts (Houston 2007-2020, T5 the tuning case) and are checked out of sample in California: consistent with the cross-county pattern against home values (E-096, weakly), but the first-year level of SB 9 lot splits is about 3.7 times high in high-value cities after E-096 (it passed under E-093/E-095); coverage, binding share, demolition and re-platting costs, within-county gradients and the new-subdivision response are judgment or not carried; the lot-size shares are measured."
   provisional: false
 limits:
   - "E-096: the split rate is scaled by a value-based pencil test against Houston's citywide market (Harris County: value of the new homes vs buying, demolishing, re-platting and building; demolition and re-platting costs are judgment). Home values explain the cross-county pattern in California (SB 9) but little of Houston's within-city gradient: beyond the Inner Loop values are 0.87 of the city's, so the test cuts splits there to about 0.77 of the citywide rate, against the roughly fifteen-to-twenty-fold gap observed; distance to downtown and neighbourhood redevelopment are not carried. On T5 the mechanism stays about 6.6 times the paper's count (in-sample). Counties without a high-value core are still biased high, less than before E-096."
