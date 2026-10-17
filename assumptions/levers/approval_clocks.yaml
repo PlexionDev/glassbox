@@ -33,7 +33,7 @@ parameters:
   - id: ac_permit_months_log_sd
     label: "Spread of permit durations across applications (standard deviation of log months)"
     value: 1.65
-    distribution: { type: triangular, min: 1.3, mode: 1.65, max: 2.15 }
+    distribution: { type: triangular, min: 1.3, mode: 1.65, max: 2.0 }
     units: log months
     source: >-
       Derived from D'Amico, Soltas & Wang (2026), aggregate results only: Figure A18(a) (shares of single-family permits
@@ -46,10 +46,12 @@ parameters:
     rationale: >-
       Clocks bind only on the slow tail, so the tail matters more than the mean: E[(T - clock)+] grows with the spread.
       Minimum at the lowest four-horizon fit; mode 1.65, between the spread matched at the clock (median 1.62) and the
-      median-and-mean value (1.65-1.77), rounded up (judgment); maximum at the text pair's upper root. The triangular shape is judgment, and the figure values are read off the plots (about 1-2 points). Direction of
-      the remaining bias is unclear: shares among issued permits push the matched spread up, adjustment within cities
-      pushes it down. E-080 used
-      0.75-2.0 (judgment, centre 1.25), below every derivation here (E-082).
+      median-and-mean value (1.65-1.77), rounded up (judgment). Maximum 2.0: a decision by Paul (2026-10-17; E-085,
+      D-121) on top of E-082's derivation, "keep the source-based center of 1.65, with 2.0 as the upper end"; E-082
+      had the text pair's upper root, 2.15 (the matched spread with reading error reaches 1.97). The triangular shape
+      is judgment, and the figure values are read off the plots (about 1-2 points). Direction of the remaining bias is
+      unclear: shares among issued permits push the matched spread up, adjustment within cities pushes it down. E-080
+      used 0.75-2.0 (judgment, centre 1.25), below every derivation here (E-082).
     evidence: derived
     last_reviewed: 2026-10-17
 
