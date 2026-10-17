@@ -326,6 +326,7 @@ def refit(case_id: str) -> None:
         raise SystemExit(f"refit origins {origins}: five-year windows must end by {last}")
     dest = CASE_OUT / case_id
     dest.mkdir(parents=True, exist_ok=True)
+    # Sealed county-years (validation/sealed_county_years.json) are dropped by the back-test at load (its default, D-087).
     subprocess.run(["node", "cli/baseline-backtest.ts", "--data-dir", str(data.relative_to(ROOT)), "--origins", ",".join(map(str, origins)),
                     # The full back-test (every county row) is regenerable and large: outputs/, not the repo.
                     "--out", str(_mkdir(ROOT / "outputs/retrocasts" / case_id) / "baseline_backtest_refit.json"),
@@ -350,8 +351,13 @@ def place_2_4_refit(case: dict, data: Path, origins: list[int], dest: Path) -> N
     # 1990–1999 files too, so origins have full 15-year fit windows (all before the cutoff).
     early, _ = _fetch(f"bps_place_{case['id']}", [(f"https://www2.census.gov/econ/bps/Place/{region[0]}%20Region/{region[1]}{y}a.txt", f"{region[1]}{y}a.txt") for y in range(1990, 2000)])
     rows = [r for y in range(1990, last + 1) for r in bp._rows(raw / f"{region[1]}{y}a.txt")]
-    # The case's own city and every sealed city stay out of the pool (their later years are outcomes).
-    exclude = {case["place"]["geoid"]} | {x["geoid"] for x in sealed_places() if x.get("geoid")}
+    # The case's own city and every sealed city stay out of the pool (their later years are outcomes). D-087: every
+    # place listed in fresh_cases.json sealed_places, pre-registered or not (the seal is permanent for fits), and
+    # state-wide seals (Montana from 2024) drop those state-years.
+    listed = json.loads(FRESH.read_text()).get("sealed_places", []) if FRESH.exists() else []
+    exclude = {case["place"]["geoid"]} | {x["geoid"] for x in [*listed, *sealed_places()] if x.get("geoid")}
+    state_seals = [(x["state"], x["first_sealed_year"]) for x in listed if x.get("state")]
+    rows = [r for r in rows if not any(r["state_fips"] == st and r["year"] >= y0 for st, y0 in state_seals)]
     own = {r["state_fips"] + r["bps_id"] for r in rows if r["state_fips"] + r["fips_place"] in exclude}
     df = (pl.DataFrame([{"geoid": r["state_fips"] + r["bps_id"], "state_fips": r["state_fips"], "county_name": r["place_name"], "year": r["year"],
                          "units_total": r["units_2"] + r["units_34"]} for r in rows])
@@ -365,7 +371,7 @@ def place_2_4_refit(case: dict, data: Path, origins: list[int], dest: Path) -> N
         shutil.copyfile(data / f"{t}.parquet", tmp / f"{t}.parquet")
     out = dest / "place_2_4_range_errors.json"
     subprocess.run(["node", "cli/baseline-backtest.ts", "--data-dir", str(tmp.relative_to(ROOT)), "--origins", ",".join(map(str, origins)),
-                    "--out", str(tmp / "backtest.json"), "--write-range-errors", str(out)], cwd=ROOT, check=True, capture_output=True)
+                    "--geography", "place", "--out", str(tmp / "backtest.json"), "--write-range-errors", str(out)], cwd=ROOT, check=True, capture_output=True)
     j = json.loads(out.read_text())
     errs = [e for v in j["by_type"].values() for e in v["errors"]]
     errs.sort()

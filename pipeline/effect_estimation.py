@@ -48,6 +48,7 @@ from pathlib import Path
 import polars as pl
 
 from pipeline.retrocast import CASE_OUT, ROOT, _fetch, sealed_places
+from pipeline.sealed import assert_no_sealed
 
 ITER = 50_000          # Frank–Wolfe iteration cap
 FW_TOL = 1e-6          # convergence: duality gap (an upper bound on the objective's distance from its minimum)
@@ -447,6 +448,7 @@ def ca_adu_2017() -> dict:
     p = pl.read_parquet(ROOT / "data/processed/permits_county_annual.parquet").filter(pl.col("year").is_between(2007, 2019))
     excl_states, excl_counties = {"41", "33", "26"}, _sealed_counties()
     p = p.filter(~pl.col("state_fips").is_in(list(excl_states)) & ~pl.col("geoid").is_in(list(excl_counties)))
+    assert_no_sealed(p, "ca_adu_2017 effect estimation")  # D-087: every sealed county-year is already out (whole counties)
     full = p.group_by("geoid").agg(n=pl.len(), m=pl.col("units_1").mean()).filter((pl.col("n") == len(years)) & (pl.col("m") >= 20))
     p = p.filter(pl.col("geoid").is_in(full["geoid"].to_list()))
     series: dict[str, dict[int, float]] = {}

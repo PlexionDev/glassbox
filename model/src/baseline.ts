@@ -83,6 +83,13 @@ export interface BaselineSettings {
   rangeIndependence?: number;
   /** ρ: share of a year's deviation from trend that carries into the next (default 1 = random walk). */
   persistence?: { value: number; distribution: Distribution };
+  /**
+   * Centre of each county's simulated futures (E-062). "mean" (default, production): shocks are centred so the
+   * draws average out in homes. "median": after simulation, each county's draws are scaled by one factor so the
+   * median five-year total equals the no-shock path (start level carried by the trend at φ's stated value; with
+   * φ = 0, the recent level × the horizon). Applied before range calibration, which keeps the median.
+   */
+  centre?: "mean" | "median";
   draws: number;
   seed: number;
 }
@@ -352,6 +359,21 @@ export function runBaseline(
         const units = Math.max(0, Math.expm1(level));
         yearDraws[h]![d] = units;
         total[d]! += units;
+      }
+    }
+    if (s.centre === "median") {
+      // No-shock path over the reported years at φ's stated value (E-062).
+      let path = start, phiPow = 1, target = 0;
+      for (let t = 0; t < S; t++) {
+        phiPow *= s.trendDamping.value;
+        path += phiPow * trendLog;
+        if (t >= B) target += Math.max(0, Math.expm1(path));
+      }
+      const m = Float64Array.from(total).sort()[Math.floor(D / 2)]!;
+      if (m > 0) {
+        const f = target / m;
+        for (let d = 0; d < D; d++) total[d]! *= f;
+        for (const yd of yearDraws) for (let d = 0; d < D; d++) yd[d]! *= f;
       }
     }
     const errs = s.rangeErrors?.(c.geoid);

@@ -169,3 +169,18 @@ test("county review flags catch a county far from its recent pace", () => {
   const odd = { ...r, counties: r.counties.map((c, i) => (i === 0 ? { ...c, recentAnnualMean: c.recentAnnualMean * 10 } : c)) };
   assert.deepEqual(countyFlags(odd).map((f) => f.geoid), ["99001"]);
 });
+
+test("centre median (E-062): each county's median five-year total equals the recent level × horizon at φ = 0; widths kept", () => {
+  const s: BaselineSettings = { ...settings, trendDamping: { value: 0, distribution: { type: "fixed" } }, persistence: { value: 0.6, distribution: { type: "fixed" } } };
+  const mean = runBaseline(input, s, { keepCountyDraws: true });
+  const med = runBaseline(input, { ...s, centre: "median" }, { keepCountyDraws: true });
+  for (const [i, c] of med.counties.entries()) {
+    const target = c.recentAnnualMean * s.horizonYears;
+    const m = Float64Array.from(med.countyTotalDraws![i]!).sort()[Math.floor(s.draws / 2)]!;
+    assert.ok(Math.abs(m - target) <= 1e-9 * Math.max(1, target), `${c.geoid}: median ${m} vs ${target}`);
+    // One factor per county: the p90/p10 ratio is unchanged.
+    const a = mean.counties[i]!.total, b = c.total;
+    if (a.p10 > 0) assert.ok(Math.abs(b.p90 / b.p10 - a.p90 / a.p10) < 1e-9 * (a.p90 / a.p10));
+    if (target > 0) assert.ok(mean.counties[i]!.total.p50 < target, "mean-centred median sits below the recent level");
+  }
+});

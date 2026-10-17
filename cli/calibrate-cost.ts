@@ -18,6 +18,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { asyncBufferFromFile, parquetReadObjects } from "hyparquet";
 import { parse as parseYaml } from "yaml";
 import { normalCdf, valueGap, type AssumptionFile, type Draws, type ValueGapCounty } from "../model/index.ts";
+import { dropSealed } from "./sealed.ts";
 
 const DATA = "data/processed";
 const FINAL_FILE = "validation/final_value_gap_calibration.json";
@@ -44,7 +45,9 @@ async function main(): Promise<void> {
   const rates = await read<{ year: number; ust_10y_pct: number | null; partial_year: boolean }>("treasury_yields_annual", ["year", "ust_10y_pct", "partial_year"]);
   const treasury = (rates.filter((r) => !r.partial_year && r.ust_10y_pct != null).sort((a, b) => Number(b.year) - Number(a.year))[0]!.ust_10y_pct ?? 4) / 100;
 
-  const permits = await read<{ geoid: string; year: number; units_1: unknown; value_1: unknown }>("permits_county_annual", ["geoid", "year", "units_1", "value_1"]);
+  // D-087: sealed county-years (validation/sealed_county_years.json) are dropped at load; a county missing any year
+  // of 2020–2024 is not "steady" (as before, when a missing year counted as 0), so sealed counties leave the fit whole.
+  const permits = dropSealed(await read<{ geoid: string; year: number; units_1: unknown; value_1: unknown }>("permits_county_annual", ["geoid", "year", "units_1", "value_1"])).rows;
   type Acs = { geoid: string; units_1_detached: number | null; housing_units: number | null; median_value_usd: number | null; median_value_built_2020_later_usd: number | null;
     median_household_income_usd: number | null; household_income_p60_usd: number | null; household_income_p80_usd: number | null; median_real_estate_taxes_usd: number | null; occupied: number | null };
   const acs = new Map((await read<Acs>("acs5_housing", ["geoid", "units_1_detached", "housing_units", "median_value_usd", "median_value_built_2020_later_usd",
@@ -57,6 +60,7 @@ async function main(): Promise<void> {
   type Obs = { geoid: string; observed: number; lots: number; households: number; county: ValueGapCounty };
   const obs: Obs[] = [];
   for (const [g, rows] of Map.groupBy(permits.filter((r) => YEARS.includes(Number(r.year))), (r) => r.geoid)) {
+    if (YEARS.some((y) => !rows.some((r) => Number(r.year) === y))) continue;
     const units = YEARS.map((y) => num(rows.find((r) => Number(r.year) === y)?.units_1));
     const mean = units.reduce((a, b) => a + b, 0) / units.length;
     const a = acs.get(g), l = land.get(g) ?? 0;
