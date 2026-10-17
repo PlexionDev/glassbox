@@ -266,8 +266,9 @@ parameters:
       2025-09-09 (statute register PGH-URA-PDCP-2023, approval-pace claim verified, E-097); range ends are the two
       approval years, the mode the average since launch
     citation: >-
-      PDCP approvals: April 2024 board, 2 projects and 108 homes; September 2025 board, 3 projects and 217 homes; pilot
-      launched January 2023. Min 108 = the 2024 approval year; max 217 = the 2025 approval year; mode 121 = 325 homes ÷
+      PDCP awards as announced by URA before each board vote (URA board minutes not read): April 2024, 2 projects and
+      108 homes recommended for board approval; September 2025, up to 11.6 million USD for 3 projects and 217 homes put
+      to the board; pilot launched January 2023. Min 108 = the 2024 approval year; max 217 = the 2025 approval year; mode 121 = 325 homes ÷
       2.69 years (January 2023 to September 2025). No comparable programme's approval record was read (none in the
       repository's sources); the evidence-thin parts are judgment: (a) both rounds obligated all of the programme's
       money, so the record is the pace money allowed, a lower bound on what underwriting and contractors could carry;
@@ -413,7 +414,8 @@ parameters:
     evidence: derived
     last_reviewed: 2026-10-17
 
-  # Unit mix of converted homes (E-097): weights the LIHTC and LERTA rent limits. Each bedroom count's limit is the
+  # Unit mix of converted homes (E-097): weights the LIHTC and LERTA rent limits (for LERTA's 50% limit the LIHTC
+  # occupancy rule is applied by judgment; URA's LERTA terms were not checked for a bedroom rule). Each bedroom count's limit is the
   # 3-person limit above × HUD's household-size adjustment at the imputed occupancy of 26 U.S.C. 42(g)(2)(C)
   # (1 person with no bedroom, 1.5 per bedroom): studio 70%/90%, 1-bedroom 75%/90%, 2-bedroom 1, 3-bedroom
   # 104%/90% (model/src/officeConversion.ts bedroomLimitRatio). 1-bedroom share = 1 − studio − 2-bedroom − 3-bedroom.

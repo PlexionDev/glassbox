@@ -271,5 +271,18 @@ test("E-097 pace bypass: funded homes come from the whole stock, smallest gap fi
   // A budget the bypass lets reach cheaper buildings funds at least as many homes as under the pace slice when capacity does not bind.
   const bb = run97("budget_pdcp", params({ oc_programme_homes_per_year: 1e9 })), bp = run("budget_pdcp", params(), [], 0.043, 1, "pace", "unit_mix");
   for (let d = 0; d < D; d++) assert.ok(bb.added.stateTotalDraws[d]! >= bp.added.stateTotalDraws[d]! - 1e-6);
+  // Review of E-097: the layers' public cost on homes that pencil without a grant does not depend on the variant or the
+  // bypass: a programme that funds nothing has the market variant's layer cost and public money per home.
+  for (const lay of [[...OFFICE_LAYERS], ["fed_htc", "pa_htc"]] as OfficeLayer[][]) {
+    const pen = params({ oc_rent_month_pittsburgh: 6000, oc_rent_month_philadelphia: 6000, oc_grant_cap_usd: 0 });
+    const mk = run97("market", pen, lay), none = run97("cap_pdcp", pen, lay), legacyMk = run("market", pen, lay, 0.043, 1, "pace", "unit_mix");
+    for (let d = 0; d < D; d++) {
+      assert.ok(mk.layerCostDraws[d]! > 0, `${lay} ${d} ${mk.layerCostDraws[d]} mkt ${mk.market.stateTotalDraws[d]} lay ${mk.layered.stateTotalDraws[d]}`);
+      assert.ok(Math.abs(none.layerCostDraws[d]! - mk.layerCostDraws[d]!) < 1e-6 * mk.layerCostDraws[d]!);
+      assert.ok(Math.abs(mk.layerCostDraws[d]! - legacyMk.layerCostDraws[d]!) < 1e-6 * mk.layerCostDraws[d]!);
+      const a = none.publicCostPerHomeDraws[d]!, b = mk.publicCostPerHomeDraws[d]!;
+      assert.ok((Number.isNaN(a) && Number.isNaN(b)) || Math.abs(a - b) < 1e-6 * Math.abs(b));
+    }
+  }
   assert.throws(() => runOfficeConversion({ markets: markets(), variant: "full_gap", treasury10y: 0.043, years, draws: D, params: params(), fundedPace: "x" as OfficeFundedPace }));
 });

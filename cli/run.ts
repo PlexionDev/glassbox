@@ -1771,7 +1771,7 @@ async function main(): Promise<void> {
       layers_never_raise_a_gap: allLayers.markets.every((m) => m.gapAfter.every((a, d) => a.every((x, k) => x <= m.gapBefore[d]![k]! + 1e-6))),
       // E-097: programme homes never exceed the programme capacity (per downtown) or the convertible stock.
       programme_homes_within_capacity_and_stock: Object.values(all).every((x) => x.markets.every((m) => every((d) => m.addedHomes[d]! <= m.capacityHomes[d]! * (1 + 1e-9) + 1e-6 && m.addedHomes[d]! + m.marketHomes[d]! + m.layeredHomes[d]! <= m.stockHomes[d]! * (markets.find((y) => y.key === m.key)!.absorption?.[d] ?? 1) * (1 + 1e-9) + 1e-6))),
-      unit_mix_limits_not_above_two_bedroom: allLayers.markets.every((m) => every((d) => m.limitRatio[d]! <= 1 + 1e-12 && m.limitRatio[d]! > 0)),
+      unit_mix_limits_not_above_two_bedroom_with_current_mix_ranges: allLayers.markets.every((m) => every((d) => m.limitRatio[d]! <= 1 + 1e-12 && m.limitRatio[d]! > 0)),
     };
     const layerTable = PA_OFFICE_MARKETS.map((m) => ({ key: m.key, label: m.label,
       gap_per_home_after: Object.fromEntries(layerSets.map(([name]) => { const x = layerRuns.get(name)!.markets.find((y) => y.key === m.key)!; return [name, roundRange(pooledRange(sub(x.gapAfter), sub(x.weights)))]; })),
@@ -2074,7 +2074,7 @@ async function main(): Promise<void> {
           pa_historic_credit_check: { statewide_limit_per_fiscal_year_usd: LAYER_TERMS.paHtcStatewidePerYear, modeled_per_year_p50_usd: (() => { const t = new Float64Array(draws); for (const m of r.markets) for (let d = 0; d < draws; d++) t[d]! += m.layerCostBy.pa_htc[d]! / years.length; return Math.round(range(t).p50); })(), note: "reported, not enforced: other projects statewide compete for the same limit" },
           design_e097: { funded_pace: "bypass: programme-funded buildings come from the whole convertible stock (× absorption), smallest remaining gap first, up to oc_programme_homes_per_year × years per downtown (URA PDCP approval record), spread evenly over the years; the pace (oc_pace_per_year) limits only homes that pencil without a grant",
             rent_limits: "unit_mix: LIHTC and LERTA limits weighted over studio, 1-, 2- and 3-bedroom homes (oc_mix_*, judgment) at 26 U.S.C. 42(g)(2)(C) imputed occupancy and HUD's household-size adjustments",
-            capacity_homes_per_downtown: rr(r.markets[0]!.capacityHomes.map((x) => (Number.isFinite(x) ? x : 0))),
+            capacity_homes_per_downtown: r.terms.programme === "none" ? null : rr(r.markets[0]!.capacityHomes),
             limit_ratio_to_two_bedroom: r.layers.length ? roundTo3(range(r.markets[0]!.limitRatio)) : null },
           programme_scenario: r.terms.programme === "budget" ? `budget ${Math.round(get(oc.op, "oc_budget_usd")[0]!).toLocaleString("en-US")} USD over the five years, statewide` : r.terms.programme === "cap" ? "grant per home up to oc_grant_cap_usd, every building whose remaining gap is within the cap" : r.terms.programme === "full" ? "every remaining gap closed" : "none",
           by_market: r.markets.map((m) => ({

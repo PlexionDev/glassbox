@@ -383,8 +383,10 @@ export function runOfficeConversion(args: {
     }
     markets.forEach((m, i) => {
       const { after, before, w, pub, pubBy } = per[i]!;
-      let mS = 0, lS = 0, aS = 0, spendW = 0, pubW = 0;
-      const pubByW = OFFICE_LAYERS.map(() => 0);
+      // Layers' public cost is kept apart for homes that pencil (scaled by the pace slice, as their homes) and funded
+      // homes (scaled by the programme's pool); the two scales differ under the bypass (review of E-097).
+      let mS = 0, lS = 0, aS = 0, spendW = 0, pubW = 0, pubF = 0;
+      const pubByW = OFFICE_LAYERS.map(() => 0), pubByF = OFFICE_LAYERS.map(() => 0);
       for (let k = 0; k < P; k++) {
         const wk = w[k]!;
         // Share of point k converting: 1 if it pencils with the layers, else the funded share.
@@ -393,8 +395,13 @@ export function runOfficeConversion(args: {
         else if (after[k]! <= 0) lS += wk;
         else { aS += wk * conv; spendW += wk * conv * after[k]!; }
         // Layers' public cost on every converted home (homes that pencil anyway take the credits too).
-        pubW += wk * conv * pub[k]!;
-        OFFICE_LAYERS.forEach((_, li) => { pubByW[li]! += wk * conv * pubBy[li]![k]!; });
+        if (after[k]! <= 0) {
+          pubW += wk * pub[k]!;
+          OFFICE_LAYERS.forEach((_, li) => { pubByW[li]! += wk * pubBy[li]![k]!; });
+        } else {
+          pubF += wk * conv * pub[k]!;
+          OFFICE_LAYERS.forEach((_, li) => { pubByF[li]! += wk * conv * pubBy[li]![k]!; });
+        }
       }
       const r0 = res[i]!;
       r0.marketShare[d] = mS; r0.layeredShare[d] = lS; r0.addedShare[d] = aS;
@@ -412,8 +419,8 @@ export function runOfficeConversion(args: {
       const k5 = r0.stockHomes[d]! * p5 * absorb;
       r0.marketHomes[d] = k5 * mS; r0.layeredHomes[d] = k5 * lS; r0.addedHomes[d] = kA * aS;
       r0.spend[d] = Math.max(0, homesPerWeight[i]! * spendW);
-      r0.layerCost[d] = Math.max(0, homesPerWeight[i]! * pubW);
-      OFFICE_LAYERS.forEach((l, li) => { r0.layerCostBy[l][d] = Math.max(0, homesPerWeight[i]! * pubByW[li]!); });
+      r0.layerCost[d] = Math.max(0, k5 * pubW + homesPerWeight[i]! * pubF);
+      OFFICE_LAYERS.forEach((l, li) => { r0.layerCostBy[l][d] = Math.max(0, k5 * pubByW[li]! + homesPerWeight[i]! * pubByF[li]!); });
       spendDraws[d]! += r0.spend[d]!; layerCostDraws[d]! += r0.layerCost[d]!;
     });
     const added = res.reduce((t, x) => t + x.addedHomes[d]!, 0), needed = res.reduce((t, x) => t + x.addedHomes[d]! + x.layeredHomes[d]!, 0);

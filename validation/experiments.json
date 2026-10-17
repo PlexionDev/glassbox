@@ -3001,7 +3001,14 @@
    "disclosures": "The PDCP record serves twice: as the source of the capacity range and as the information-only comparison; the comparison is therefore not independent of the capacity. The Hamilton Project report is cited for the feasibility method only; it was not read and none of its figures is used. No CoStar or other restricted source. Sealed cases untouched (Pennsylvania and New Hampshire only).",
    "registered": "2026-10-17",
    "decisions": "D-133",
-   "decision": "pending"
+   "decision": "pending",
+   "before": {
+    "rules": "E-092 (funded buildings take the pace slice; two-bedroom limits); PA live, 5,000 draws, run before the code change",
+    "no_layers": "market 0; cap_pdcp 0 (0-228) at 40,290; budget_pdcp 209 (142-378) at 78,767; full_gap 1,839 (1,079-2,807) at 163,538",
+    "all_layers": "market 0, layered 0 (0-68); cap_pdcp 139 (0-601) at 35,907 grant, public 100,208; budget_pdcp 328 (202-575) at 50,286, public 116,057; full_gap 1,818 (1,059-2,785) at 117,792, public 184,670",
+    "pittsburgh_only_budget": "no layers 150 (109-227) at 109,687; all layers 227 (150-375) at 72,433 grant, 150,507 public"
+   },
+   "note": "LOGGED DEVIATION (2026-10-17, after the first live runs, before adoption): the independent review found an accounting bug in the pre-registered code: under the bypass, the layers' public cost on homes that pencil without a grant was scaled by the whole stock instead of the pace slice (overstated by 1/(5 x pace)). Homes, grant spend and grant per added home were unaffected. Fixed (cost on penciling homes scaled as those homes; regression test added); the capacity cap, unit mix and all other pre-registered terms are unchanged; the eight PA runs and the NH run are repeated with the fix and only the repeated figures are reported. Smaller review items: capacity shown as null where there is none; the unit-mix check renamed for the current mix ranges; wording (URA releases precede the board votes; LERTA's bedroom rule is judgment)."
   }
  ]
 }
