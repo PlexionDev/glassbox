@@ -33,7 +33,7 @@ parameters:
   - id: ac_permit_months_log_sd
     label: "Spread of permit durations across applications (standard deviation of log months)"
     value: 1.65
-    distribution: { type: triangular, min: 1.3, mode: 1.65, max: 2.15 }
+    distribution: { type: triangular, min: 1.3, mode: 1.65, max: 2.0 }
     units: log months
     source: >-
       Derived from D'Amico, Soltas & Wang (2026), aggregate results only: Figure A18(a) (shares of single-family permits
@@ -46,10 +46,12 @@ parameters:
     rationale: >-
       Clocks bind only on the slow tail, so the tail matters more than the mean: E[(T - clock)+] grows with the spread.
       Minimum at the lowest four-horizon fit; mode 1.65, between the spread matched at the clock (median 1.62) and the
-      median-and-mean value (1.65-1.77), rounded up (judgment); maximum at the text pair's upper root. The triangular shape is judgment, and the figure values are read off the plots (about 1-2 points). Direction of
-      the remaining bias is unclear: shares among issued permits push the matched spread up, adjustment within cities
-      pushes it down. E-080 used
-      0.75-2.0 (judgment, centre 1.25), below every derivation here (E-082).
+      median-and-mean value (1.65-1.77), rounded up (judgment). Maximum 2.0: a decision by Paul (2026-10-17; E-085,
+      D-121) on top of E-082's derivation, "keep the source-based center of 1.65, with 2.0 as the upper end"; E-082
+      had the text pair's upper root, 2.15 (the matched spread with reading error reaches 1.97). The triangular shape
+      is judgment, and the figure values are read off the plots (about 1-2 points). Direction of the remaining bias is
+      unclear: shares among issued permits push the matched spread up, adjustment within cities pushes it down. E-080
+      used 0.75-2.0 (judgment, centre 1.25), below every derivation here (E-082).
     evidence: derived
     last_reviewed: 2026-10-17
 
@@ -228,6 +230,47 @@ parameters:
     rationale: >-
       KS SB 418 New Sec. 2 applies only where a political subdivision elects it by ordinance or resolution; no count
       of opt-ins exists yet (2026 law).
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: ac_ks_by_right_excluded_share
+    label: "Share of new 1-unit homes in Kansas that the by-right definition's exclusions A-E remove from the deemed approval (KS variant, New Sec. 1(b)(2))"
+    value: 0.6
+    distribution: { type: uniform, min: 0.3, max: 0.9 }
+    units: share
+    source: Judgment
+    citation: judgment
+    rationale: >-
+      WIDE JUDGMENT (E-084, D-121); no data count homes against the exclusions. Exclusion (A), a federal or state discharge permit or a
+      stormwater drainage study, is the large one: construction stormwater permits cover sites disturbing an acre or
+      more, or part of a larger common plan, which takes in most homes in new subdivisions, and cities often require a
+      drainage study for a subdivision. The register does not settle whether a lot covered by its developer's permit
+      "requires" one; the narrower reading (it does) is taken, so the deemed approval reaches mainly homes on existing,
+      scattered or infill lots. (B) townhouse projects of 13 or more attached units, (C) unfinished public
+      infrastructure not agreed as a condition, (D) added impervious surface that harms drainage into a flood hazard
+      area and (E) National Register districts or other historic review each remove a few percent more. Homes that do
+      not comply with established land-use rules (needing a variance, rezoning or other discretionary approval) are
+      outside the by-right definition too; they are inside this range (judgment). Minimum 0.3
+      (the wider reading of A, with B-E); maximum 0.9 (the narrower reading of A for almost every subdivision home).
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: ac_ks_deemed_permit_stage_share
+    label: "Share of building-permit-stage review that Kansas's deemed approval reaches (KS variant; which approval stage the clock covers)"
+    value: 0.5
+    distribution: { type: uniform, min: 0.0, max: 1.0 }
+    units: share
+    source: Judgment
+    citation: judgment
+    rationale: >-
+      WIDE JUDGMENT (E-084, D-121), the full range. New Sec. 1(c)(2) deems approved an application that meets "the zoning code and
+      land use regulations", decided by the "permitting or regulatory authority", and (c)(1) frees by-right projects
+      from planning commissions and zoning boards: a land-use (zoning, site, plat) approval. But (f) speaks of a
+      "denied permit application" and lets a court direct that "the permit" be granted, which points to permits too.
+      The act does not say which. 1 = the clock binds on the building permit (the stage the model's durations
+      measure); 0 = it binds only on land-use approval, which the model does not shorten (no credit, as for every
+      encoded clock). Plat applications (60 or 90 days; a plat is never deemed approved unless it complies) are a
+      subdivision stage and get no credit either.
     evidence: judgment
     last_reviewed: 2026-10-17
 

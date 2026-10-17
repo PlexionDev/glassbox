@@ -15,7 +15,7 @@ function params(over: Record<string, number | number[]> = {}): Draws {
     ac_permit_months_now: [1, 2.5, 4, 6], ac_permit_months_log_sd: [0.75, 1.25, 1.5, 2], ac_site_permit_months_now: [1, 2, 3, 4], ac_third_party_review_months: 0.6,
     ac_time_cut_deemed: 0.8, ac_time_cut_third_party: 0.5, ac_time_cut_fee_refund: 0.2, ac_certainty_deemed: 0.65, ac_certainty_third_party: 0.4, ac_certainty_fee_refund: 0.15,
     ac_permit_risk_share: [0, 0.05, 0.1, 0.15], ac_share_under_3000_sqft: 0.78, ac_az_scope_share_urban: 0.6, ac_az_scope_share_suburban: 0.35, ac_az_scope_share_rural: 0.05,
-    ac_ks_opt_in_share: 0.2, ac_ga_site_permit_share: 0.55,
+    ac_ks_opt_in_share: 0.2, ac_ga_site_permit_share: 0.55, ac_ks_by_right_excluded_share: [0.3, 0.6, 0.9, 0.5], ac_ks_deemed_permit_stage_share: [0, 0.5, 1, 0.25],
     risk_premium_small_builder: 0.035, construction_rate_spread: 0.03, land_share_of_cost: 0.2, vg_predevelopment_share_of_direct: 0.1,
     share_penciling_now: 0.45, yield_dispersion: [0.35, 0.57, 1, 2], fee_response_ramp_years: [1, 2, 2, 3], ...over,
   };
@@ -88,7 +88,8 @@ test("outputs never negative and effects inside their ranges, every variant and 
 test("no coverage, or no time cut and no certainty ⇒ no homes", () => {
   assert.equal(run("wy_hb2", [county()], params({ ac_share_under_3000_sqft: 0 })).state.total.p90, 0);
   assert.equal(run("az_sb1353", [county({ densityClass: "rural" })], params({ ac_az_scope_share_rural: 0 })).state.total.p90, 0);
-  assert.equal(run("ks_sb418", [county()], params({ ac_ks_opt_in_share: 0 })).state.total.p90, 0);
+  assert.equal(run("ks_sb418", [county()], params({ ac_ks_opt_in_share: 0, ac_ks_by_right_excluded_share: 1 })).state.total.p90, 0);
+  assert.equal(run("ks_sb418", [county()], params({ ac_ks_opt_in_share: 0, ac_ks_deemed_permit_stage_share: 0 })).state.total.p90, 0);
   assert.equal(run("ga_sb447", [county()], params({ ac_ga_site_permit_share: 0 })).state.total.p90, 0);
   const none = params({ ac_time_cut_deemed: 0, ac_certainty_deemed: 0 });
   assert.equal(run("wy_hb2", [county()], none).state.total.p90, 0);
@@ -97,7 +98,7 @@ test("no coverage, or no time cut and no certainty ⇒ no homes", () => {
 test("direction: a later clock never raises homes; more months today never lowers them; deemed approval beats a fee refund on the same terms", () => {
   for (const v of NEW_HOME) {
     const t = APPROVAL_CLOCK_VARIANTS[v];
-    const a = run(v, [county()]), b = run(v, [county()], params(), { ...t, clockDays: t.clockDays * 2 });
+    const a = run(v, [county()]), b = run(v, [county()], params(), { ...t, clockDays: t.clockDays * 2, ...(t.fallback ? { fallback: { ...t.fallback, clockDays: t.fallback.clockDays * 2 } } : {}) });
     for (let d = 0; d < D; d++) assert.ok(b.stateTotalDraws[d]! <= a.stateTotalDraws[d]! + 1e-9, v);
     const slow = run(v, [county()], params({ ac_permit_months_now: [2, 3.5, 5, 7], ac_site_permit_months_now: [2, 3, 4, 5] }));
     for (let d = 0; d < D; d++) assert.ok(slow.stateTotalDraws[d]! >= a.stateTotalDraws[d]! - 1e-9, v);
@@ -140,4 +141,61 @@ test("SB 1346 scope (E-083): every ADU permit the clause covers; Planning Code m
   // The exclusions match the bill definition's jurisdiction clause.
   const bill = JSON.parse(readFileSync("bills/definitions/sb1346.json", "utf8")) as { overlay: { flags: Record<string, string> } };
   assert.deepEqual(bill.overlay.flags["exclude-places"]!.split(",").sort(), [...t.ownStateExclusions!.places].sort());
+});
+
+test("KS SB 418 (E-084): deemed approval on the by-right, permit-stage share; opt-in third-party review on the rest", () => {
+  const t = APPROVAL_CLOCK_VARIANTS.ks_sb418, f = t.fallback!;
+  assert.equal(t.remedy, "deemed_approval");
+  assert.equal(t.clockDays, 30);
+  assert.equal(t.coverage, "ks_by_right");
+  assert.equal(f.remedy, "third_party_review");
+  assert.equal(f.clockDays, 45);
+  assert.equal(f.coverage, "ks_opt_in");
+  // Closed form, draw by draw: baseline × 1-unit share × (c1 u1 + (1 − c1) c2 u2) × ramp × absorption.
+  const p = params(), c = county();
+  const r = run("ks_sb418", [c], p);
+  const g = (id: string, d: number) => p.get(id)![d]!;
+  const up = (cut: number, cert: number, days: number, d: number) => {
+    const M = g("ac_permit_months_now", d), ex = expectedExcess(M, days / DAYS_PER_MONTH, g("ac_permit_months_log_sd", d)), rate = T10 + 0.03;
+    const cost = (1 + approvalCarry(M, 0.2, 0.1, rate)) / (1 + approvalCarry(M - cut * ex, 0.2, 0.1, rate));
+    const pc = 0.035 * g("ac_permit_risk_share", d) * cert * ex / M;
+    const ret = pc > 0 ? (T10 + 0.035) / (T10 + 0.035 - pc) : 1;
+    return pencilAfterCostRatio(0.45, cost * ret, g("yield_dispersion", d)) / 0.45 - 1;
+  };
+  let own = 0, rest = 0;
+  for (let d = 0; d < D; d++) {
+    const c1 = (1 - g("ac_ks_by_right_excluded_share", d)) * g("ac_ks_deemed_permit_stage_share", d), c2 = 0.2;
+    const mix = c1 * up(0.8, 0.65, 30, d) + (1 - c1) * c2 * up(0.5, 0.4, 45, d);
+    for (let h = 0; h < years.length; h++) {
+      const want = 1000 * 0.8 * mix * ramp(h + 1, g("fee_response_ramp_years", d)) * c.absorptionDraws![d]!;
+      const got = r.countyYearDraws![0]![h]![d]!;
+      assert.ok(Math.abs(got - want) <= 1e-9 * Math.max(1, want), `draw ${d} year ${h}: ${got} vs ${want}`);
+    }
+    own += r.fallback!.ownStateTotalDraws[d]!; rest += r.fallback!.stateTotalDraws[d]!;
+    assert.ok(Math.abs(r.fallback!.ownStateTotalDraws[d]! + r.fallback!.stateTotalDraws[d]! - r.stateTotalDraws[d]!) <= 1e-9 * Math.max(1, r.stateTotalDraws[d]!));
+  }
+  assert.ok(own > 0 && rest > 0);
+  // No reach by the deemed approval (stage share 0, or every home excluded) gives the third-party clause alone (E-082's ks_sb418).
+  for (const over of [{ ac_ks_deemed_permit_stage_share: 0 }, { ac_ks_by_right_excluded_share: 1 }] as Record<string, number>[]) {
+    const a = run("ks_sb418", [c], params(over)), b = run("ks_sb418", [c], params(over), f);
+    for (let d = 0; d < D; d++) assert.ok(Math.abs(a.stateTotalDraws[d]! - b.stateTotalDraws[d]!) <= 1e-9 * Math.max(1, b.stateTotalDraws[d]!), JSON.stringify(over));
+  }
+  // More reach by the deemed approval never lowers homes when its uplift is at least the third party's (same draws).
+  const lo = run("ks_sb418", [c], params({ ac_ks_deemed_permit_stage_share: 0.2 })), hi = run("ks_sb418", [c], params({ ac_ks_deemed_permit_stage_share: 0.8 }));
+  for (let d = 0; d < D; d++) assert.ok(hi.stateTotalDraws[d]! >= lo.stateTotalDraws[d]! - 1e-9);
+  // Single-clause variants carry no fallback block, and their draws are exactly the E-080 expression (bit for bit).
+  assert.equal(run("wy_hb2", [c]).fallback, undefined);
+  for (const v of ["wy_hb2", "az_sb1353", "ga_sb447"] as ApprovalClockVariant[]) {
+    const t1 = APPROVAL_CLOCK_VARIANTS[v], r1 = run(v, [c], p), e1 = clockEffect(t1, p, T10, D);
+    for (let d = 0; d < D; d++) {
+      const after = pencilAfterCostRatio(p.get("share_penciling_now")![d]!, e1.costRatio[d]! * e1.returnRatio[d]!, g("yield_dispersion", d));
+      const u = Math.max(0, after / p.get("share_penciling_now")![d]! - 1), cov = r1.coverage[0]!.p50;
+      for (let h = 0; h < years.length; h++) {
+        const want = 1000 * (1 - c.shareMultiUnit) * cov * u * ramp(h + 1, g("fee_response_ramp_years", d)) * c.absorptionDraws![d]! * 1;
+        assert.equal(r1.countyYearDraws![0]![h]![d]!, want, `${v} draw ${d} year ${h}`);
+      }
+    }
+  }
+  const file = parse(readFileSync("assumptions/levers/approval_clocks.yaml", "utf8")) as { parameters: { id: string; evidence: string }[] };
+  for (const id of ["ac_ks_by_right_excluded_share", "ac_ks_deemed_permit_stage_share"]) assert.equal(file.parameters.find((q) => q.id === id)?.evidence, "judgment");
 });

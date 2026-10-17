@@ -1,5 +1,6 @@
 # Lever library entry (levers/README.md, D-103). Implemented as an off-by-default scenario (E-080, D-116):
-# node cli/run.ts --state <fips> --approval-clock wy_hb2|ga_sb447|pa_sb1346 (az_sb1353 and ks_sb418: third_party_review.yaml);
+# node cli/run.ts --state <fips> --approval-clock wy_hb2|ga_sb447|pa_sb1346|ks_sb418 (ks_sb418's New Sec. 1 deemed approval,
+# E-084; its New Sec. 2 and az_sb1353: third_party_review.yaml);
 # parameters in assumptions/levers/approval_clocks.yaml, code in model/src/approvalClock.ts.
 schema_version: 1
 id: permit_shot_clocks
@@ -11,7 +12,8 @@ summary: >-
   A deadline for deciding a complete permit application. Runs as an off-by-default scenario on mechanism M4: permit
   durations are log-normal and a clock shortens only the tail beyond it; the months saved carry less interest on land
   and predevelopment spending, and a judgment share of the small builder's risk premium falls with certainty. The
-  remedy sets how much: deemed approval (WY; PA SB 1346, a proposal) cuts more time and risk than a fee refund (GA).
+  remedy sets how much: deemed approval (WY; KS by-right applications, E-084; PA SB 1346, a proposal) cuts more time
+  and risk than a fee refund (GA).
   New-home variants shift the share of new 1-unit homes that pencil (as the fee benchmark); SB 1346's 14-day clause
   acts on the ADU benchmark's county pro formas.
 jurisdictions:
@@ -19,6 +21,10 @@ jurisdictions:
     measure: HB 2 (2026 Budget Session, Fast Track Permits Act), W.S. 16-13-102; residential building permits for 1-2 unit homes and townhouses up to 3 stories and 3,000 sq ft per unit deemed approved 30 calendar days after a complete application; completeness notice within 10 business days; effective 2026-07-01
     primary_text: {status: verified, register_id: WY-HB2-2026, verified_by: null}
     note: "Variant wy_hb2: clock 30 days + 10 business days = 1.45 months; coverage = new single-family homes under 3,000 sq ft (Census SOC). Not modeled: 2-unit homes, the 10% fee cut for requirements added after approval, the clock's suspensions."
+  - place: Kansas
+    measure: SB 418 (2026, by-right housing development act) New Sec. 1(c)(2); a complete by-right application deemed approved unless denied within 30 days of receipt (60 with a subdivision plat, 90 with a plat of more than 40 homes; a plat never deemed approved unless it complies); single-family homes incl. duplexes, townhouses and ADUs, excluding (A) discharge permits or stormwater studies, (B) townhouse projects over 12 units, (C) unfinished infrastructure, (D) flood-hazard drainage, (E) historic review; statewide and mandatory
+    primary_text: {status: verified, register_id: KS-SB418-2026, verified_by: null}
+    note: 'Variant ks_sb418, clause 1 (E-084, D-121): 30-day deemed approval on the building-permit stage, reaching (1 - ac_ks_by_right_excluded_share, judgment 0.3-0.9) x ac_ks_deemed_permit_stage_share (judgment 0-1: the act does not say which approval stage the clock covers) of new 1-unit homes; New Sec. 2 (third_party_review.yaml) on the opt-in share of the rest. Narrower readings: a subdivision lot under its developer''s stormwater permit counts as requiring one; the 60/90-day plat clocks (subdivision stage) get no credit; ADUs and duplexes not run. PA 369 (93-1,184), NH 75 (19-250) over five years (E-084; New Sec. 2 alone: 152, 30).'
   - place: Georgia
     measure: SB 447 (2026), O.C.G.A. 12-7-9(c), 12-7-11(a); 45-day land-disturbance permit clock (resubmissions 20 and 14 days) with a fee refund and mandamus, not deemed approval; private-provider inspection reports deemed approved after 2 business days
     primary_text: {status: verified, register_id: GA-SB447-2026, verified_by: null}
@@ -42,7 +48,7 @@ mechanisms:
     inputs:
       - {kind: flag, id: approval-clock}
       - {kind: parameter, id: ac_permit_months_now, file: assumptions/levers/approval_clocks.yaml}
-      - {kind: parameter, id: ac_permit_months_log_sd, file: assumptions/levers/approval_clocks.yaml, note: "derived, E-082"}
+      - {kind: parameter, id: ac_permit_months_log_sd, file: assumptions/levers/approval_clocks.yaml, note: "derived, E-082; upper end 2.0 by decision, E-085"}
       - {kind: parameter, id: ac_site_permit_months_now, file: assumptions/levers/approval_clocks.yaml}
       - {kind: parameter, id: ac_time_cut_deemed, file: assumptions/levers/approval_clocks.yaml, note: "and ac_time_cut_fee_refund"}
       - {kind: parameter, id: ac_certainty_deemed, file: assumptions/levers/approval_clocks.yaml, note: "and ac_certainty_fee_refund"}
@@ -72,6 +78,8 @@ mechanisms:
     inputs:
       - {kind: parameter, id: ac_share_under_3000_sqft, file: assumptions/levers/approval_clocks.yaml}
       - {kind: parameter, id: ac_ga_site_permit_share, file: assumptions/levers/approval_clocks.yaml}
+      - {kind: parameter, id: ac_ks_by_right_excluded_share, file: assumptions/levers/approval_clocks.yaml, note: "judgment 0.3-0.9, E-084"}
+      - {kind: parameter, id: ac_ks_deemed_permit_stage_share, file: assumptions/levers/approval_clocks.yaml, note: "judgment 0-1, E-084"}
       - {kind: parameter, id: share_penciling_now, file: assumptions/scenarios.yaml}
       - {kind: parameter, id: yield_dispersion, file: assumptions/scenarios.yaml}
       - {kind: parameter, id: fee_response_ramp_years, file: assumptions/scenarios.yaml}
@@ -92,10 +100,11 @@ evidence:
   provisional: false
 limits:
   - The permit-risk share of the risk premium is judgment; at its minimum (0) only the carry channel remains (about a third of a percent of cost) and homes added fall to a small fraction.
-  - Entitlement (zoning, subdivision) time is not shortened; none of the encoded clocks covers it, and vg_approval_months_sf stays the value-gap lens.
+  - Entitlement (zoning, subdivision) time is not shortened; none of the encoded clocks covers it, and vg_approval_months_sf stays the value-gap lens. KS SB 418's deemed approval may cover land-use and plat approval too; that part gets no credit (E-084).
+  - "KS SB 418 (E-084): which approval stage the deemed approval covers (0-1) and the share of homes its by-right exclusions remove (0.3-0.9) are wide judgment ranges; their ends alone move the Pennsylvania p50 from 152 to 629 and from 539 to 218. Duplexes and ADUs, which the clause also covers, are not run (bias under)."
   - Cannot say whether municipalities meet deadlines, deny more applications or demand more resubmissions to avoid deemed approval (in the time cut, judgment).
   - "Not modeled: WY's 2-unit homes and its fee cut, GA's 2-business-day inspection rule and permit-status website, HB 2185's 60-day middle-housing clock, missing middle and TOD pro formas, ADU types other than detached."
-  - The permit-duration spread (log sd 1.3-2.15, centre 1.65; E-082) is read off the source's plots (about 1-2 points); its four-horizon shares are among issued permits (pushing the matched spread up) and adjusted within cities (pushing it down), so the net direction of any remaining error is unclear. The source supports a centre of about 1.65, not 2; a pinned 2.0 adds about 7% (E-082 sensitivity). E-080 used 0.75-2.0 (centre 1.25).
+  - The permit-duration spread (log sd 1.3-2.0, centre 1.65) is read off the source's plots (about 1-2 points; E-082); its four-horizon shares are among issued permits (pushing the matched spread up) and adjusted within cities (pushing it down), so the net direction of any remaining error is unclear. The source supports a centre of about 1.65; the upper end 2.0 is Paul's decision (E-085, D-121; E-082 had 2.15), which lowers every variant about 1%. A pinned 2.0 adds about 7% over E-082's range (E-082 sensitivity; about 8-9% over E-085's). E-080 used 0.75-2.0 (centre 1.25).
   - "SB 1346 run (E-083): the clock covers every ADU permit on the reached lots, current-law ADUs included; in Pennsylvania only Planning Code municipalities (the run needs the overlay's --exclude-places). Other ADU types (conversions, junior and attached ADUs), which the clause also covers, are not run (bias under)."
   - One national range for today's permit times; no county measure. The SB 1346 effect is measured against that range, while the ADU benchmark's California calibration absorbs California's own review times.
 bias:
@@ -113,12 +122,13 @@ cross_check:
   data: >-
     No before/after permit timelines or permit counts exist yet for any encoded clock. Consistency check against the
     cross-city slope in D'Amico, Soltas & Wang (2026; about 3.8 fewer homes per 10,000 residents a year per year of
-    permitting, about 0.32 per month, Figure 2, not robust to all controls): with E-082's spread, Pennsylvania wy_hb2 at
-    maturity adds about 224 homes a year (p50) for 1.70 months saved (p50), and with 13.0 million residents (2020
-    Census) that is about 0.10 per 10,000 residents per month (0.32x the slope, near the band's lower edge); New
-    Hampshire 44 homes a year, 1.38 million residents, about 0.19 (0.59x). (E-080: 0.30x and 0.57x.) Inside the
+    permitting, about 0.32 per month, Figure 2, not robust to all controls): with E-085's spread, Pennsylvania wy_hb2 at
+    maturity adds about 221 homes a year (p50) for 1.68 months saved (p50; E-085 spread), and with 13.0 million
+    residents (2020 Census) that is about 0.10 per 10,000 residents per month (0.32x the slope, near the band's lower
+    edge); New Hampshire 44 homes a year, 1.38 million residents, about 0.19 (0.59x). (E-080: 0.30x and 0.57x.) No
+    before/after data for Kansas either (2026 law). Inside the
     pre-registered 0.25x-4x band; below the slope, as expected for a
     lever that leaves zoning and subdivision time alone. A ratio of medians, crude. A cross-sectional association, not an implementation outcome.
   retrocast: null
-records: [D-103, D-105, D-116, D-119, E-080, E-082, E-083]
+records: [D-103, D-105, D-116, D-119, D-121, E-080, E-082, E-083, E-084, E-085]
 last_reviewed: "2026-10-17"

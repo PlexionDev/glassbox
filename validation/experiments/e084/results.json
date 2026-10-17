@@ -1,0 +1,364 @@
+{
+ "experiment": "E-084",
+ "note": "Five-year (2027-2031) homes added, p10/p50/p90, live data, default draws and seed, E-085 spread; each key run as the main variant (validation/experiments/e085/collect_runs.py). before = E-085 (validation/experiments/e085/e085_runs.json, ks_sb418 = New Sec. 2 opt-in third-party review alone); after = E-084 at 78af41c (e084_runs.json: ks_sb418 = New Sec. 1(c)(2) deemed approval with New Sec. 2 behind it). Clause totals are each part's own p10/p50/p90, not additive. pinned = ks_sb418 with one judgment parameter pinned (--set; secondary, not gating).",
+ "rules": {
+  "ks_at_or_above_e085": true,
+  "ks_p50_le_wy": true,
+  "others_identical_to_e085": true,
+  "checks_true": true
+ },
+ "runs": {
+  "42_wy_hb2": {
+   "before": {
+    "p10": 291,
+    "p50": 986,
+    "p90": 2560
+   },
+   "after": {
+    "p10": 291,
+    "p50": 986,
+    "p90": 2560
+   },
+   "checks_after": {
+    "non_negative": true,
+    "later_clock_not_higher": true,
+    "no_cut_no_homes": true,
+    "within_ranges": true
+   },
+   "baseline_p50": 136542
+  },
+  "42_az_sb1353": {
+   "before": {
+    "p10": 79,
+    "p50": 274,
+    "p90": 819
+   },
+   "after": {
+    "p10": 79,
+    "p50": 274,
+    "p90": 819
+   },
+   "checks_after": {
+    "non_negative": true,
+    "later_clock_not_higher": true,
+    "no_cut_no_homes": true,
+    "within_ranges": true
+   },
+   "baseline_p50": 136542
+  },
+  "42_ks_sb418": {
+   "before": {
+    "p10": 39,
+    "p50": 152,
+    "p90": 503
+   },
+   "after": {
+    "p10": 93,
+    "p50": 369,
+    "p90": 1184
+   },
+   "checks_after": {
+    "non_negative": true,
+    "later_clock_not_higher": true,
+    "no_cut_no_homes": true,
+    "within_ranges": true
+   },
+   "baseline_p50": 136542,
+   "clauses_after": [
+    {
+     "clause": "New Sec. 1(c)(2) deemed approval (by-right applications, 30 days)",
+     "remedy": "deemed_approval",
+     "five_year_total": {
+      "p10": 28,
+      "p50": 204,
+      "p90": 881
+     },
+     "effect": {
+      "clock_months": {
+       "p10": 0.99,
+       "p50": 0.99,
+       "p90": 0.99
+      },
+      "months_saved": {
+       "p10": 1.01,
+       "p50": 1.82,
+       "p90": 3.08
+      },
+      "premium_cut_pp": {
+       "p10": 0.024,
+       "p50": 0.123,
+       "p90": 0.257
+      }
+     }
+    },
+    {
+     "clause": "New Sec. 2 opt-in third-party review (30 + 15 days)",
+     "remedy": "third_party_review",
+     "five_year_total": {
+      "p10": 30,
+      "p50": 118,
+      "p90": 407
+     },
+     "effect": {
+      "clock_months": {
+       "p10": 1.48,
+       "p50": 1.48,
+       "p90": 1.48
+      },
+      "months_saved": {
+       "p10": 0.54,
+       "p50": 1.06,
+       "p90": 1.94
+      },
+      "premium_cut_pp": {
+       "p10": 0.012,
+       "p50": 0.067,
+       "p90": 0.149
+      }
+     }
+    }
+   ],
+   "months_saved_p50_clause1": 1.82
+  },
+  "42_ga_sb447": {
+   "before": {
+    "p10": 26,
+    "p50": 120,
+    "p90": 421
+   },
+   "after": {
+    "p10": 26,
+    "p50": 120,
+    "p90": 421
+   },
+   "checks_after": {
+    "non_negative": true,
+    "later_clock_not_higher": true,
+    "no_cut_no_homes": true,
+    "within_ranges": true
+   },
+   "baseline_p50": 136542
+  },
+  "42_pa_sb1346_excl": {
+   "before": {
+    "p10": 24,
+    "p50": 105,
+    "p90": 288
+   },
+   "after": {
+    "p10": 24,
+    "p50": 105,
+    "p90": 288
+   },
+   "checks_after": {
+    "non_negative": true,
+    "later_clock_not_higher": true,
+    "no_cut_no_homes": true,
+    "within_ranges": true,
+    "already_allowed_not_negative": true
+   },
+   "baseline_p50": 136542
+  },
+  "33_wy_hb2": {
+   "before": {
+    "p10": 57,
+    "p50": 195,
+    "p90": 540
+   },
+   "after": {
+    "p10": 57,
+    "p50": 195,
+    "p90": 540
+   },
+   "checks_after": {
+    "non_negative": true,
+    "later_clock_not_higher": true,
+    "no_cut_no_homes": true,
+    "within_ranges": true
+   },
+   "baseline_p50": 26790
+  },
+  "33_az_sb1353": {
+   "before": {
+    "p10": 10,
+    "p50": 36,
+    "p90": 112
+   },
+   "after": {
+    "p10": 10,
+    "p50": 36,
+    "p90": 112
+   },
+   "checks_after": {
+    "non_negative": true,
+    "later_clock_not_higher": true,
+    "no_cut_no_homes": true,
+    "within_ranges": true
+   },
+   "baseline_p50": 26790
+  },
+  "33_ks_sb418": {
+   "before": {
+    "p10": 8,
+    "p50": 30,
+    "p90": 107
+   },
+   "after": {
+    "p10": 19,
+    "p50": 75,
+    "p90": 250
+   },
+   "checks_after": {
+    "non_negative": true,
+    "later_clock_not_higher": true,
+    "no_cut_no_homes": true,
+    "within_ranges": true
+   },
+   "baseline_p50": 26790,
+   "clauses_after": [
+    {
+     "clause": "New Sec. 1(c)(2) deemed approval (by-right applications, 30 days)",
+     "remedy": "deemed_approval",
+     "five_year_total": {
+      "p10": 6,
+      "p50": 41,
+      "p90": 186
+     },
+     "effect": {
+      "clock_months": {
+       "p10": 0.99,
+       "p50": 0.99,
+       "p90": 0.99
+      },
+      "months_saved": {
+       "p10": 1.01,
+       "p50": 1.82,
+       "p90": 3.08
+      },
+      "premium_cut_pp": {
+       "p10": 0.024,
+       "p50": 0.123,
+       "p90": 0.257
+      }
+     }
+    },
+    {
+     "clause": "New Sec. 2 opt-in third-party review (30 + 15 days)",
+     "remedy": "third_party_review",
+     "five_year_total": {
+      "p10": 6,
+      "p50": 23,
+      "p90": 85
+     },
+     "effect": {
+      "clock_months": {
+       "p10": 1.48,
+       "p50": 1.48,
+       "p90": 1.48
+      },
+      "months_saved": {
+       "p10": 0.54,
+       "p50": 1.06,
+       "p90": 1.94
+      },
+      "premium_cut_pp": {
+       "p10": 0.012,
+       "p50": 0.067,
+       "p90": 0.149
+      }
+     }
+    }
+   ],
+   "months_saved_p50_clause1": 1.82
+  },
+  "33_ga_sb447": {
+   "before": {
+    "p10": 5,
+    "p50": 24,
+    "p90": 88
+   },
+   "after": {
+    "p10": 5,
+    "p50": 24,
+    "p90": 88
+   },
+   "checks_after": {
+    "non_negative": true,
+    "later_clock_not_higher": true,
+    "no_cut_no_homes": true,
+    "within_ranges": true
+   },
+   "baseline_p50": 26790
+  },
+  "33_pa_sb1346": {
+   "before": {
+    "p10": 2,
+    "p50": 10,
+    "p90": 29
+   },
+   "after": {
+    "p10": 2,
+    "p50": 10,
+    "p90": 29
+   },
+   "checks_after": {
+    "non_negative": true,
+    "later_clock_not_higher": true,
+    "no_cut_no_homes": true,
+    "within_ranges": true,
+    "already_allowed_not_negative": true
+   },
+   "baseline_p50": 26790
+  }
+ },
+ "pinned": {
+  "ac_ks_by_right_excluded_share=0.3": {
+   "42_ks_sb418": {
+    "p10": 137,
+    "p50": 539,
+    "p90": 1703
+   },
+   "33_ks_sb418": {
+    "p10": 27,
+    "p50": 109,
+    "p90": 361
+   }
+  },
+  "ac_ks_by_right_excluded_share=0.9": {
+   "42_ks_sb418": {
+    "p10": 60,
+    "p50": 218,
+    "p90": 659
+   },
+   "33_ks_sb418": {
+    "p10": 12,
+    "p50": 44,
+    "p90": 138
+   }
+  },
+  "ac_ks_deemed_permit_stage_share=0": {
+   "42_ks_sb418": {
+    "p10": 39,
+    "p50": 152,
+    "p90": 503
+   },
+   "33_ks_sb418": {
+    "p10": 8,
+    "p50": 30,
+    "p90": 107
+   }
+  },
+  "ac_ks_deemed_permit_stage_share=1": {
+   "42_ks_sb418": {
+    "p10": 171,
+    "p50": 629,
+    "p90": 1785
+   },
+   "33_ks_sb418": {
+    "p10": 34,
+    "p50": 125,
+    "p90": 386
+   }
+  }
+ }
+}
