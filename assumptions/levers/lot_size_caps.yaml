@@ -10,24 +10,25 @@ version: lever-lot-size-caps-v1
 parameters:
   # ---------------------------------------------------------------- channel 1: lot splits (M1, M2, M5)
   - id: lsc_split_rate_per_1000_houston
-    label: "Small-lot homes per 1,000 newly eligible single-family lots a year at maturity, Houston anchor (tuning case)"
-    value: 3
-    distribution: { type: triangular, min: 0.25, mode: 3, max: 15 }
+    label: "Homes built on split single-family lots per 1,000 eligible lots a year at maturity, at Houston's homes per split (E-093; T5 is its tuning case)"
+    value: 1.0
+    distribution: { type: triangular, min: 0.05, mode: 1.0, max: 3.0 }
     units: homes per 1,000 eligible lots per year (at Houston's homes per split lot)
     source: >-
-      Houston 2013 retrocast (E-071, D-098; a TUNING case). Pre-registered judgment 3 (0.5-15). Houston's own
-      post-2013 outcome: the 2014-2018 City 1-unit permits exceed the effect estimation's counterfactuals by 3,300-4,600
-      (unattributed: the difference-in-differences failed its pre-trend check and neither estimator beat its
-      placebos), against a modeled increment of 1,247 homes at rate 3, so attributing ALL of the excess to the reform
-      implies about 8-11; D-098 places most of the forecast miss in the baseline's start level, not the increment,
-      which supports the mode.
-    citation: validation/retrocasts/houston_lot_size_2013/overlay.yaml (ls_reference_rate_per_1000); validation/retrocasts/houston_lot_size_2013/effect_estimation.json; docs/DECISIONS.md D-098
+      Wegmann, Baqai and Conrad (2023), Here Come the Tall Skinny Houses, Cityscape 25(2), pp. 183-184 (HCAD tieback
+      tables): 5,359 homes on lots split from formerly single-family parcels, 2007-2020, out of 282,770 single-family
+      parcels not in a block-vote district in 2007 = 1.35 per 1,000 parcels a year citywide; the busiest year (2015,
+      Exhibit 2) about 2.5; beyond the Inner Loop, where the 2013 extension applied, 3.4% of the homes = about 0.06 per
+      1,000 parcels a year. Replaces E-071's judgment 3 (0.25-15), which was set from total 1-unit permits and so held
+      small-lot homes on vacant and commercial land (more than four-fifths of Houston's townhouses) as if they were splits.
+    citation: https://www.huduser.gov/portal/periodicals/cityscape/vol25num2/ch8.pdf ; validation/experiments/e093/diagnosis.json ; docs/DECISIONS.md D-129
     rationale: >-
-      Widened at both ends for a transfer out of Houston (no zoning, deed restrictions instead, a fast-growing market):
-      the minimum halved (0.25) for weak markets; the maximum (15) stays above the full-attribution 8-11. The county's
-      own market strength relative to Houston is NOT applied (that needs an out-of-state reference county, deferred
-      by the D-098 amendment), so the range must carry it.
-    evidence: judgment
+      Mean 1.35 = Houston's citywide rate, a strong market with a mature urban core where splits concentrate; maximum
+      3.0 = its peak year rounded up; minimum 0.05 = the beyond-Loop rate, which is the T5 count itself (T5 informs the
+      minimum only, disclosed; T5 is now the tuning case of this rate). A county's own market strength relative to
+      Houston is still NOT applied (deferred, D-098 amendment): counties without a high-value core sit nearer the
+      minimum, so the rate is biased high there.
+    evidence: derived
     last_reviewed: 2026-10-17
 
   - id: lsc_share_penciling_split
@@ -42,14 +43,17 @@ parameters:
     last_reviewed: 2026-10-17
 
   - id: lsc_houston_homes_per_split_lot
-    label: "Homes on one split lot in Houston (the anchor's lot yield; rounded per draw)"
-    value: 2.6
-    distribution: { type: triangular, min: 2, mode: 2.6, max: 3.49 }
+    label: "Homes on one split lot in Houston (the rate's lot yield; rounded per draw, at most 4; E-093)"
+    value: 3.85
+    distribution: { type: triangular, min: 3, mode: 3.85, max: 4.49 }
     units: homes per lot
-    source: Ordinance 2013-343 (draft of 2013-03-18), secs. 42-181 and 42-184(3), as recorded for the Houston case
-    citation: validation/retrocasts/houston_lot_size_2013/overlay.yaml (ls_homes_per_split_lot)
-    rationale: The rate above is per lot at this yield; projects per lot = rate ÷ this.
-    evidence: judgment
+    source: >-
+      Wegmann, Baqai and Conrad (2023), pp. 183 and 186: 1,392 redevelopments yielded 5,359 homes (mean 3.85; most
+      common 2, median 4); median original lot 6,500 sq ft, new lots median 2,105 sq ft (Exhibit 5). Replaces the
+      Houston case's judgment 2-3.49 (mode 2.6).
+    citation: https://www.huduser.gov/portal/periodicals/cityscape/vol25num2/ch8.pdf
+    rationale: The rate above is homes per lot at this yield, so projects per lot = rate / this; one value per draw stands for the average over all splits, so it is centred on the mean (rounds to 3 or 4).
+    evidence: derived
     last_reviewed: 2026-10-17
 
   - id: lsc_homes_per_split_lot

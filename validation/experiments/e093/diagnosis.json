@@ -1,0 +1,157 @@
+{
+ "experiment": "E-093",
+ "decision": "D-129",
+ "label": "diagnosis before any change; T5 is a tuning case (D-098) and becomes the tuning case for the lot-split mechanism (D-115 amendment)",
+ "inputs": {
+  "run": "outputs/w9/t5_before/run_48.json",
+  "run_id": "f46123b8c9a6",
+  "paper": {
+   "citation": "Wegmann, J., Baqai, A. N. and Conrad, J. (2023). Here Come the Tall Skinny Houses. Cityscape 25(2): 171-200 (U.S. HUD)",
+   "url": "https://www.huduser.gov/portal/periodicals/cityscape/vol25num2/ch8.pdf",
+   "copy_sha256": "19d134efa04f93b237a67968dbfba8bfcea5f6d849ae1a23bbf38d1feeb9ab6a",
+   "sf2th_units_2007_2020": 5359,
+   "sf2th_events_2007_2020": 1392,
+   "unprotected_sf_parcels_2007": 282770,
+   "share_parcels_redeveloped_2007_2020": 0.005,
+   "block_vote_parcels_2007_2020": 13302,
+   "share_units_beyond_inner_loop": 0.034,
+   "deed_restricted_share_of_parcels": 0.25,
+   "median_parent_lot_sqft": 6500,
+   "median_new_lot_sqft": 2105,
+   "homes_per_event_most_common": 2,
+   "homes_per_event_median": 4,
+   "inner_loop_share_of_all_townhouses_1999_2015": 0.53,
+   "sf2th_share_of_all_townhouses": "less than one-fifth"
+  },
+  "exhibit2_events_by_year_read_from_vector_chart": {
+   "2007": 4.1,
+   "2008": 60.5,
+   "2009": 55.4,
+   "2010": 28.6,
+   "2011": 50.8,
+   "2012": 51.3,
+   "2013": 113.6,
+   "2014": 175.8,
+   "2015": 186.0,
+   "2016": 131.6,
+   "2017": 84.5,
+   "2018": 96.8,
+   "2019": 86.0,
+   "2020": 95.3
+  },
+  "model_closed_form": "gross homes on split lots = eligible lots (Harris draws x city share) x ls_place_eligible_share x ls_reference_rate_per_1000 / 1,000 x sum of ramp(t, R) over the 6 active years (2015-2020; 2014 delayed) x absorption; reference = the county, so pencil and homes per split cancel for gross homes",
+  "monte_carlo": "20000 draws, seed 93; eligible lots and absorption drawn piecewise-linearly through the run's p10/p50/p90"
+ },
+ "totals": {
+  "glassbox_gross_2014_2020": {
+   "p10": 1087,
+   "p50": 2905,
+   "p90": 6620
+  },
+  "closed_form_reproduction": {
+   "p10": 1037,
+   "p50": 2776,
+   "p90": 6374
+  },
+  "paper_beyond_inner_loop_2007_2020": 182.2,
+  "ratio_as_scored": 15.94
+ },
+ "counting_differences": {
+  "window": {
+   "paper_2014_2020_share_of_2007_2020_events_citywide": 0.701,
+   "effect": "the paper's 2007-2020 count holds pre-reform years; like-for-like 2014-2020 is smaller, so the gap widens",
+   "assumption": "beyond-Loop units follow the citywide timing; upper bound: all 182 in 2014-2020 (the 1998 rules applied inside the Loop only)"
+  },
+  "completions_vs_permits": {
+   "factor": {
+    "low": 1.0,
+    "central": 1.143,
+    "high": 1.286
+   },
+   "effect": "permits 2014-2020 complete about a year later; the paper stops at 2020, so the like-for-like count is about 1/7 higher (high: 2/7)"
+  },
+  "pre_2005_undercount": {
+   "factor": {
+    "low": 1.0,
+    "central": 1.0,
+    "high": 1.05
+   },
+   "effect": "affects 2007-2008 completions only (Exhibit 2 note); negligible for 2014-2020"
+  },
+  "vacant_or_nonresidential_land": {
+   "effect_on_score": "none: both quantities exclude it (the paper by definition, E-071 by mechanism)",
+   "effect_on_the_rate": "large: SF2TH is less than one-fifth of Houston townhouses and 3.4% of SF2TH units are beyond the Inner Loop, against about 47% of all townhouses (1999-2015); beyond the Loop, homes on split house lots are of the order of 1-2% of small-lot homes. E-071's rate judgment was set from total 1-unit permits, which hold all small-lot building",
+   "sf2th_share_of_small_lot_homes_beyond_loop_rough": 0.014
+  },
+  "area_beyond_inner_loop": {
+   "effect": "same split by construction (outside an approximate Loop 610 polygon vs HCAD inside/beyond the Inner Loop); the paper drops the city's small Fort Bend and Montgomery parts, which the model's Harris-share method also leaves out",
+   "factor": 1.0
+  },
+  "like_for_like_paper_count_2014_2020_permits": {
+   "low": 127.8,
+   "central": 146.1,
+   "high": 246.0
+  },
+  "ratio_like_for_like_central": 19.89,
+  "counting_factor_on_ratio": 1.247,
+  "reading": "the counting differences do not explain the gap: on balance they widen it (the window effect outweighs the completion lag)"
+ },
+ "mechanism_components": {
+  "eligible_lots": {
+   "model": 160147,
+   "paper_basis": 166481,
+   "paper_basis_formula": "282,770 unprotected single-family parcels (2007) x 0.785 beyond the Loop (the model's own range 0.72-0.85) x (1 - 0.25 deed-restricted)",
+   "factor": 0.962,
+   "reading": "about right: the model's larger lot base (ACS-based draws, 1.6x HCAD single-family parcels) is offset by its lower unprotected share (0.25-0.65 vs about 0.75)"
+  },
+  "split_rate": {
+   "model_median_draw_per_1000_lots_year": 5.67,
+   "model_distribution": "triangular 0.5 / 3 / 15 (judgment set from total 1-unit permits)",
+   "observed_beyond_loop_per_active_year": 0.146,
+   "observed_beyond_loop_mature_equivalent": 0.237,
+   "houston_citywide_2007_2020": 1.354,
+   "houston_citywide_peak_year_2015": 2.532,
+   "houston_inner_loop_2007_2020": {
+    "low": 4.67,
+    "central": 6.08,
+    "high": 8.72
+   },
+   "factor": 23.93,
+   "reading": "the whole gap: the model's rate is about 4x Houston's citywide split rate and about 24x the rate beyond the Loop (mature-equivalent); splits concentrate where land is worth far more than the house (median improvement-to-land ratio 0.14 before redevelopment; the logit's distance-to-CBD odds fall by about 42% a mile)"
+  },
+  "builder_response_homes_per_split": {
+   "model": "triangular 2 / 2.6 / 3.49, rounded (mean about 2.6)",
+   "paper_mean": 3.85,
+   "paper_most_common": 2,
+   "paper_median": 4,
+   "factor_on_gross": 1.0,
+   "reading": "no effect on gross homes (the rate counts homes); the model's homes per split are low, so its net homes per split ((u-1)/u, 0.6) understate the paper's (0.74)"
+  },
+  "ramp_and_phase_in": {
+   "model_effective_years_of_6": 4.47,
+   "factor": 1.0,
+   "reading": "no beyond-Loop timing in the paper; citywide events peak in 2014-2015 and are steady 2016-2020, which does not contradict a 2-6 year ramp after a 2015 start. Not identified"
+  },
+  "demand_absorption": {
+   "model_p50": 0.828,
+   "factor": 1.0,
+   "reading": "applied on both sides of the comparison above (mature-equivalent rate)"
+  },
+  "substitution_and_demolition": {
+   "factor_on_scored_quantity": 1.0,
+   "reading": "the scored quantity is gross (before substitution and demolitions); the net variants are 0.78x (substitution) and 0.48x (both)"
+  },
+  "residual_after_eligible_and_rate": {
+   "factor": 0.864,
+   "reading": "distribution shape: the median of a product of skewed draws is below the product of their central values"
+  }
+ },
+ "summary": {
+  "ratio_as_scored": 15.9,
+  "counting": "x1.25 (widens: window 0.70, completion lag 1.14)",
+  "eligible_lots": "x0.96",
+  "split_rate": "x23.9",
+  "builder_response, ramp, absorption, substitution": "x1.0 on the scored quantity",
+  "finding": "the miss is the split rate: E-071's rate stands for all small-lot building measured in total permits and for an urban-core market, applied to periphery house lots; eligible lots and counting differences do not explain it"
+ }
+}
