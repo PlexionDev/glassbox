@@ -121,7 +121,7 @@ if (!EXCLUDE && (inValidation(values.out) || inValidation(values["write-range-er
   throw new Error("--include-sealed output may not be written under validation/ (D-087: sealed county-years never reach a committed fit)");
 }
 // validation/baseline_backtest.json is the committed calibration input (E-058): only the E-058 command may rewrite it.
-if (values.out === "validation/baseline_backtest.json" && !(values["early-permits"] && EXCLUDE && values.centre === "mean" && values.rows === "yes")) {
+if (values.out === "validation/baseline_backtest.json" && !(values["early-permits"] && EXCLUDE && values.centre === "mean" && values.rows === "yes" && !values.anchor && !values["anchor-rows"])) {
   throw new Error("validation/baseline_backtest.json is the committed calibration input; regenerate it only with the E-058 command (see the header) or pass --out");
 }
 

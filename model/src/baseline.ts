@@ -95,8 +95,8 @@ export interface BaselineSettings {
    * E-105 (D-142) recent-level anchor, applied after simulation and before range calibration; absent = production.
    * Each county's draws (every year) are multiplied by exp(λ·d + w·gap) × exp(g·s):
    *   gap = log((no-shock five-year path + 1) ÷ (simulated five-year median + 1)), the centring gap (the median sits
-   *         below the recent level because shocks are centred on the mean); w = weight (0 = production, 1 = median on
-   *         the recent level, as E-062);
+   *         below the recent level because shocks are centred on the mean); w = weight (0 = production, 1 ≈ the median on
+   *         the recent level as E-062, with +1 offsets: m·(T+1)/(m+1));
    *   d   = log((long-run + 1) ÷ (recent + 1)) − log(state long-run ÷ state recent): the county's 15-year (fit window)
    *         annual mean against its recent (start-level) mean, relative to the same ratio for all the state's
    *         counties (share reversion; leaves the state level);

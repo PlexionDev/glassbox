@@ -14,8 +14,8 @@ What:   Two candidates of one mechanism (model/src/baseline.ts BaselineSettings.
         Fitting (out of sample): for each scored origin, parameters minimise pooled county mean absolute log error on
         the E-058 origins whose five-year outcome windows do not overlap it (the E-058 leave-one-origin-out pools),
         from production rows (fit-window and state sums written by cli/baseline-backtest.ts --anchor-rows; the
-        candidate median is m x exp(lambda d + w gap) x the drift's year-weighted factor, exact for C1 and the
-        drift factor approximate for C2). Ties go to the smaller w, k, |g|. Downturn origins 2005-2009 are fitted on
+        candidate median is m x exp(lambda d + w gap) x the drift's year-weighted factor, approximate: rows carry the
+        median after range calibration, the model scales the one before it; the drift factor is approximate too). Ties go to the smaller w, k, |g|. Downturn origins 2005-2009 are fitted on
         E-058 origins only, so they are fully out of sample. Production values = the fit on all eight E-058 origins.
         Scoring: the candidates RUN in cli/baseline-backtest.ts (--anchor with per-origin settings; range widths
         leave-one-origin-out from the committed production calibration input, as E-058), never the post-hoc rows.
@@ -298,6 +298,13 @@ def cmd_gates() -> None:
                   "gates": gates, "passes_all": passed, "partial_fix_all_but_bias_with_bias_reduced_by_1se": partial}
         verdicts[c] = (passed, me["county_mae"])
     ok = [c for c, (p, _) in verdicts.items() if p]
+    res["headlines_pa_nh_five_year"] = {}  # PA and NH production runs (5,000 draws): before and each candidate's all-origin settings
+    for n in ["before", "C1", "C2"]:
+        for s in ["42", "33"]:
+            run = json.loads((OUT / f"headline_{n}/run_{s}.json").read_text())
+            b, v = run["baseline"]["five_year_total"], (run.get("value_gap", {}).get("net_homes_five_year", {}) or {}).get("total")
+            res["headlines_pa_nh_five_year"][f"{n}_{s}"] = {"run_id": run["run_id"], "baseline": {k: round(b[k]) for k in ("p10", "p50", "p90")},
+                                                           "net_homes": {k: round(v[k]) for k in ("p10", "p50", "p90")} if v else None}
     res["decision"] = (f"ADOPT {min(ok, key=lambda c: verdicts[c][1])}" if ok else "REJECT: production unchanged")
     (VAL / "result.json").write_text(json.dumps(res, indent=1, default=str) + "\n")
     print(json.dumps({c: {"gates": res[c]["gates"], "e058": {k: res[c]["e058"][k] for k in ["county_mae", "county_vs_last3", "bias_pooled", "bias_by_type", "county_coverage_80", "statewide_mae", "statewide_vs_last3", "statewide_coverage_80"]}} for c in ["C1", "C2"]}, indent=1))

@@ -165,7 +165,7 @@ Hard stop: Model Freeze must leave enough time for documents, deck, video and th
 - **2026-10-17 — Stage D open items closed (freeze criterion 1):** city-forecast skew diagnosed (E-055); missing middle's rate sensitivity closed as not testable (E-048, D-095; limit 25); urban redevelopment exposure consistent (E-069, D-096; limit 26); county baseline bias disclosed (E-058/E-062/E-066/E-067, D-085/D-087/D-090/D-091; limit 23); golden results re-checked after every adopted change since E-054.
 - **2026-10-17 — Stage F closed, no production change (freeze criterion 4; Paul):** the one County Business Patterns test (E-070, D-097) passed its one-SE rule narrowly but was held as a logged data-validity deviation (2006 NAICS reclassification artefact). **Post-freeze candidate:** rebuild the CBP builder signal with consistent industry definitions across the 2006 change, under a new pre-registration.
 - **2026-10-17 — Freeze criteria updated (Paul, approved).** Model Freeze happens as soon as all of these hold:
-  1. Stage D's open items are closed. *(done: E-055, E-048, E-069, bias disclosed)*
+  1. Stage D's open items are closed. *(done: E-055, E-048, E-069, bias disclosed; E-105 diagnosed it and was not adopted under its gates, D-142)*
   2. E-056 is decided. *(done)*
   3. The tuning cases are scored: California, Minneapolis, New Hampshire, Houston, Portland, Austin. *(done)*
   4. The County Business Patterns test is run. *(done: held, Stage F closed)*
@@ -182,6 +182,7 @@ Hard stop: Model Freeze must leave enough time for documents, deck, video and th
   11. The locked test set is scored once.
 
   Levers 6–10 and the stress scenarios go in before the freeze only if they are done; otherwise they are added afterwards as separate scenarios labelled as not covered by the calibration card. W3, W5 and W7 are reporting and process items, not freeze conditions. The 2026-12-15 submission is the only fixed date, and the release audit runs 8–15 December.
+- **2026-10-17 — E-105 (D-142): baseline bias diagnosed, fix not adopted under its gates; freeze criterion 1 stays "bias disclosed".** Of the +0.23 bias, +0.05 is the centring gap (median below the recent level, every start year 2005–2020; the whole loss to the last-3-year average) and +0.18 is the flat level through the 2011–2024 expansion (reverses in 2005–2009). C1 (centring gap removed, share reversion with partial pooling) beat the last-3-year average out of sample at county (0.040 ± 0.006) and state level (0.083 ± 0.008) and cut the bias to +0.12, but failed the bias-by-type gate (suburban +0.23, urban +0.30) and the retrocast tolerance (1.16 × against 1.10). C2 (C1 plus a drift by county type) failed four gates. Limit 23 updated; whether to adopt C1 as a logged deviation is Paul's call.
 - **2026-10-17 — post-freeze candidate (Paul):** map modelled missing-middle homes to the measured 2–4 unit count (E-074, D-113), then revisit the missing-middle rate under a new pre-registration.
 
 ## "Humming" criteria (Paul, 2026-10-17)
@@ -195,4 +196,4 @@ Every progress update reports against these eight criteria, from the scripted re
 7. **Robustness.** Placebos near zero, and the top drivers stable across seeds.
 8. **Levers.** Every P1 lever passes an out-of-sample check, or is graded limited with its bias direction stated.
 
-**Priority (Paul):** the baseline's low bias and its loss to the 3-year average are the same problem; fix them first (E-105, D-142). This supersedes the 2026-10-16 "county baseline bias disclosed, not fixed" wording in freeze criterion 1 (D-090): the bias is now to be fixed where the evidence allows, and disclosed for whatever remains.
+**Priority (Paul):** the baseline's low bias and its loss to the 3-year average are the same problem; fix them first (E-105, D-142). This supersedes the 2026-10-16 "county baseline bias disclosed, not fixed" wording in freeze criterion 1 (D-090): the bias is now to be fixed where the evidence allows, and disclosed for whatever remains. *(E-105 run 2026-10-17: neither candidate passed every gate; production unchanged; see the dated entry above and D-142.)*

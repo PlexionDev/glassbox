@@ -3356,7 +3356,45 @@
    "disclosures": "The diagnosis read the production back-test's outcomes at all 16 origins 2005-2020 before this registration, and C1's share-reversion term was chosen after seeing its within-origin correlation there; the out-of-sample protection is the fold fitting (no scored origin's outcomes set its settings), not blindness. No candidate setting was fitted and no candidate score computed before this commit (one mechanical check only: --anchor with w 0, k 0 reproduces production's 2019 rows exactly). G4 uses the all-origin settings, fitted on outcomes up to 2024, for cases as of 2013-2023: a no-harm check on tuning cases, not an as-of forecast. G5 is an addition to Paul's gates, stated before any result. Sealed county-years are dropped at load in every run (D-087), so no fold reads one; Raleigh, Grand Rapids, Spokane and Montana outcomes and the locked test set are not used (none of the six cases is sealed; the locked set has no baseline family). Retrocast refit folders and their range widths are read as committed, never regenerated. Seal slip fixed before this registration: the diagnosis as first committed (a39ed92) read the county table without the seal helper, so Kent County MI's 2018-2020 permits (sealed from 2018) entered Michigan's state sums in one diagnostic (share reversion, origins 2018-2020); never printed and used in no fit; the diagnosis now loads through pipeline/sealed.py (one correlation moved by 0.001) and pipeline/e105_anchor.py only passes the table to the back-test, which drops sealed rows at load (listed in tests/python/test_sealed.py).",
    "registered": "2026-10-17",
    "decisions": "D-142",
-   "decision": "pending"
+   "decision": "reject",
+   "before": {
+    "basis": "production baseline, eight E-058 origins (23,732 county forecasts), widths leave-one-origin-out",
+    "county_mae": "0.551 (last-3-year average x 5: 0.534; model loses by 0.017 +/- 0.004)",
+    "statewide_mae": "0.231 vs last-3 0.291 (beats by 0.060 +/- 0.006, SE clustered by state, 395 state-origins)",
+    "bias": "pooled +0.231; rural +0.207, suburban +0.299, urban +0.384; by horizon year +0.06/+0.16/+0.22/+0.25/+0.29",
+    "coverage_80": "county 0.721, statewide 0.709",
+    "interval_score_80": "2.933",
+    "downturn_2005_2009": "county MAE 0.723, bias -0.559",
+    "retrocasts_C0": "mean interval score / actual over six tuning cases 13.02; 5 of 6 inside the 80% range (Portland outside)",
+    "PA": "baseline five-year 136,542 (119,061-167,130); net homes 164,702",
+    "NH": "baseline 26,790 (21,279-37,520); net homes 26,062"
+   },
+   "after": {
+    "fits": "C1 w = 1.0 in every fold; k = 200 in 9 of 13 folds (20 at origin 2016, 100 at 2018, 500 at 2007 and 2008) and 200 on all eight origins; C2 drift (all origins, pooled by type) rural 0.024, suburban 0.061, urban 0.052 a year (validation/experiments/e105/fits.json)",
+    "C1": {
+     "county_mae": "0.494; beats last-3 by 0.040 +/- 0.006 (G1b pass)",
+     "statewide_mae": "0.209; beats last-3 by 0.083 +/- 0.008 (G1a pass)",
+     "bias": "pooled +0.122 (reduction 0.109, bootstrap SE 0.009); rural +0.084, suburban +0.228, urban +0.296 (G2 FAIL); by year -0.03/+0.05/+0.11/+0.14/+0.19; statewide +0.109",
+     "coverage_80": "county 0.761, statewide 0.739 (G3 pass)",
+     "interval_score_80": "2.675",
+     "retrocasts": "mean IS/actual 15.10 = 1.160 x C0 (G4 FAIL; Portland 61.3 -> 73.0, Minneapolis 4.46 -> 5.06; none leaves its range; CA and NH ADU unchanged)",
+     "downturn": "county MAE +0.045 +/- 0.009 vs production (G5 pass, limit 0.05)",
+     "PA": "139,557 (121,631-170,860), +2.2%; net homes 167,675",
+     "NH": "26,780 (21,270-37,464), -0.04%; net homes 26,051"
+    },
+    "C2": {
+     "county_mae": "0.482; beats last-3 by 0.052 +/- 0.008",
+     "statewide_mae": "0.200; beats last-3 by 0.092 +/- 0.014",
+     "bias": "pooled +0.035; rural +0.015, suburban +0.086, urban +0.186 (G2 FAIL, urban)",
+     "coverage_80": "county 0.773, statewide 0.689 (G3 FAIL)",
+     "retrocasts": "1.350 x C0 (G4 FAIL)",
+     "downturn": "county MAE +0.111 +/- 0.009 (G5 FAIL)",
+     "PA": "174,359 (151,830-213,017), +27.7%",
+     "NH": "32,550 (26,084-45,473), +21.5%"
+    }
+   },
+   "note": "Neither candidate passes every pre-registered gate, so production is unchanged and the bias stays disclosed (limit 23). C1 (centring gap removed, w = 1; share reversion with partial pooling, k = 200) is the first baseline change that beats the last-3-year average out of sample at county level (0.040 +/- 0.006) and widens the statewide lead (0.083 +/- 0.008); it halves the bias (+0.23 -> +0.12; rural +0.08 inside +/-10%) and lifts coverage (0.721 -> 0.761), but fails G2 (suburban +0.23, urban +0.30) and G4 (retrocast interval score / actual 1.16 x, over the 1.10 tolerance, driven by Portland, whose baseline was already far above its outcome). C2's drift meets the bias target only for rural and suburban counties, under-covers states (0.689) and worsens the downturn origins by 0.11, as the diagnosis said: the remaining bias is the 2011-2024 expansion, which the anchor's own history cannot forecast. Open for Paul: adopt C1 as a logged deviation (it misses G4 on one case-dominated mean and G2), or keep the rule's verdict. D-142. Review notes (after the result, no registered code or value changed): result.json now also carries the PA and NH headline runs (gates script, reporting only); the post-hoc fit used the median after range calibration (selection only; scoring ran the model); for single-series place runs the share term reduces to a small +1-offset artefact (d about log((L+1)/(R+1)) - log(L/R)), not true share reversion; C2's drift compounds over the bridge year in retrocasts and production (s = years since the last data year), so part of its G4 and headline rise is extrapolation; as in E-058, a fold's fit origins can have input windows that contain the scored origin's outcome years (outcomes of the scored origin never set its settings as fit targets); if C1 were adopted, the back-test must be run with --anchor (it does not read anchor_* from assumptions/baseline.yaml), and the back-test now refuses --anchor or --anchor-rows when writing the committed calibration input.",
+   "closed": "2026-10-17"
   }
  ]
 }

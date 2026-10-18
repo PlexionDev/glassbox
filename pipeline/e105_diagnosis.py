@@ -258,7 +258,7 @@ def main() -> None:
         "sitting below its own anchor because shocks are centred on the mean (log-scale retransformation), positive at all 16 "
         "origins 2005-2020 (+0.02 to +0.05) and the whole of the loss to the last-3-year average x 5 (MAE +0.017). The other "
         "+0.18 is a flat level held through the 2011-2024 expansion: common to every county of a state-origin, of opposite sign "
-        "(-0.34 to -0.78) at the 2005-2009 origins, and not predictable from each county's own permit history. Anchor age, "
+        "(-0.34 to -0.78) at the 2005-2009 origins, and not signalled by each county's own permit history. Anchor age, "
         "trends, damping and mean reversion add nothing (or make it worse); the rate channel is neutral in the back-test and "
         "about -1% in production. Pooled over all 16 origins (one downturn and one expansion) the flat level's bias is 0.00 and the model's "
         "+0.04, the centring gap alone. Separately, within every origin counties revert toward their own long-run share of the "

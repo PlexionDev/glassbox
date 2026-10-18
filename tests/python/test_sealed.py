@@ -25,7 +25,7 @@ NOT_A_FIT = {
     "pipeline/value_gap_check.py": "descriptive check for the run states given on the command line (PA, NH in use); not a fit",
     "pipeline/retrocast.py": "as-of builds copy the table; refits call the back-test, which drops sealed rows",
     "cli/golden.ts": "golden outputs (production runs)",
-    "pipeline/e105_anchor.py": "passes the table's path to the back-test, which drops sealed rows; fits read its rows only",
+    "pipeline/e105_anchor.py": "passes the table's path to the back-test, which drops sealed rows; fits read its rows only; its cli/run.ts runs are the six unsealed tuning cases (SEALED_NEVER guard) and PA/NH production",
 }
 SEAL_CALLS = re.compile(r"read_county_permits|drop_sealed|assert_no_sealed|dropSealed")
 
