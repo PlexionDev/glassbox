@@ -75,13 +75,13 @@ export interface ShareRow {
   groupActual: number;
 }
 
-/** Share-allocation log errors log((a + 1) ÷ (s·A + 1)) of rows at pooling strength k (rows grouped by `group`). */
+/** Share-allocation log errors log((a + 1) ÷ (s·A + 1)) of rows at pooling strength k, in the order of `rows` (shares within `group`). */
 export function shareErrors(rows: ShareRow[], startLevelYears: number, k: number): number[] {
-  const by = Map.groupBy(rows, (r) => r.group);
-  const out: number[] = [];
-  for (const rs of by.values()) {
-    const s = allocationShares(rs.map((r) => r.recent), rs.map((r) => r.longRun), startLevelYears, k);
-    rs.forEach((r, i) => out.push(Math.log((r.actual + 1) / (s[i]! * r.groupActual + 1))));
+  const out = new Array<number>(rows.length);
+  const by = Map.groupBy(rows.map((r, i) => ({ r, i })), (x) => x.r.group);
+  for (const xs of by.values()) {
+    const s = allocationShares(xs.map((x) => x.r.recent), xs.map((x) => x.r.longRun), startLevelYears, k);
+    xs.forEach((x, j) => { out[x.i] = Math.log((x.r.actual + 1) / (s[j]! * x.r.groupActual + 1)); });
   }
   return out;
 }

@@ -685,9 +685,10 @@ async function main(): Promise<void> {
   })();
   // E-120 metro-first (--baseline-metro): pools and the delineation in force at the last data year (real time).
   const metro = values["baseline-metro"] ? ((): { k: number; share: Map<number, Float64Array>; group: Map<number, Float64Array>; shareBands: number[]; groupBands: number[]; cbsa: Record<string, string>; vintage: string } => {
-    const pf = JSON.parse(readFileSync(values["baseline-metro"]!, "utf8")) as { k: number; share_bands: number[]; group_bands: number[]; share_errors: Record<string, number[]>; group_errors: Record<string, number[]>; delineations: string };
+    const pf = JSON.parse(readFileSync(values["baseline-metro"]!, "utf8")) as { k: number; share_bands: number[]; group_bands: number[]; share_errors: Record<string, number[]>; group_errors: Record<string, number[]>; delineations: string; sealed_excluded?: { county_years_dropped: number } };
+    if (!pf.sealed_excluded?.county_years_dropped) throw new Error(`--baseline-metro ${values["baseline-metro"]}: pools not built with sealed county-years dropped (D-087)`);
     const del = JSON.parse(readFileSync(pf.delineations, "utf8")) as { origin_vintage: Record<string, string>; vintages: Record<string, Record<string, string>> };
-    const vintage = del.origin_vintage[String(lastDataYear)];
+    const vintage = del.origin_vintage[String(lastDataYear)] ?? (lastDataYear > 2025 ? del.origin_vintage["2025"] : undefined); // a newer bulletin needs a new delineations file
     if (!vintage) throw new Error(`--baseline-metro: no delineation vintage for data ending ${lastDataYear}`);
     const m = (o: Record<string, number[]>) => new Map(Object.entries(o).map(([b, e]) => [Number(b), Float64Array.from(e)]));
     return { k: pf.k, share: m(pf.share_errors), group: m(pf.group_errors), shareBands: pf.share_bands, groupBands: pf.group_bands, cbsa: del.vintages[vintage]!, vintage };
@@ -715,6 +716,7 @@ async function main(): Promise<void> {
     const raw = groups
       ? allocateToCounties(inp, groups, runBaseline(groups.input, {
         ...settings, persistence: rhoDist(estimatePersistence(groups.input, fit).rho),
+        ...(settings.anchor ? { anchor: { ...settings.anchor, drift: undefined } } : {}), // aggregates are not counties (no drift in production)
         rangeErrors: (gid: string) => metro!.group.get(bandOf(groupN3!.get(gid)!, metro!.groupBands)),
       }, { keepCountyYearDraws: true }), settings, { poolingK: metro!.k, shareErrors: (_g, n) => metro!.share.get(bandOf(n, metro!.shareBands)) })
       : runBaseline(inp, settings, { keepCountyYearDraws: true });

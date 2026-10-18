@@ -94,3 +94,15 @@ test("share errors and the k fit: the fit picks the k with the smallest mean abs
   assert.ok(mae(ek) < mae(e0));
   assert.equal(e0.length, rows.length);
 });
+
+test("share errors come back in the order of the rows, even with groups interleaved", () => {
+  const rows: ShareRow[] = [
+    { group: "a", recent: 10, longRun: 10, actual: 50, groupActual: 100 },
+    { group: "b", recent: 1, longRun: 1, actual: 9, groupActual: 10 },
+    { group: "a", recent: 10, longRun: 10, actual: 50, groupActual: 100 },
+    { group: "b", recent: 1, longRun: 1, actual: 1, groupActual: 10 },
+  ];
+  const e = shareErrors(rows, 3, 0);
+  assert.ok(Math.abs(e[0]!) < 1e-12 && Math.abs(e[2]!) < 1e-12, "group a: shares exact");
+  assert.ok(Math.abs(e[1]! - Math.log(10 / 6)) < 1e-12 && Math.abs(e[3]! - Math.log(2 / 6)) < 1e-12, "group b rows keep their own errors");
+});

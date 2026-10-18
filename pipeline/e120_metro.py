@@ -435,7 +435,17 @@ def cmd_humming() -> None:
         p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
         if p.returncode:
             raise SystemExit(p.stderr[-3000:])
+    import signal
     saved = {f: (ROOT / f).read_bytes() for f in SWAP}
+    backup = OUT / "swap_backup"
+    backup.mkdir(parents=True, exist_ok=True)
+    for f, b in saved.items():
+        (backup / Path(f).name).write_bytes(b)  # restore by hand from here if the process is killed
+    def restore(*_a) -> None:
+        for f, b in saved.items():
+            (ROOT / f).write_bytes(b)
+        raise SystemExit("humming: interrupted; committed validation files restored")
+    prev = signal.signal(signal.SIGTERM, restore)
     try:
         (ROOT / SWAP[0]).write_bytes(bench.read_bytes())
         h = json.loads(hrows.read_text())
@@ -448,8 +458,11 @@ def cmd_humming() -> None:
         for f in SWAP:
             (OUT / "humming_after" / Path(f).name).write_bytes((ROOT / f).read_bytes())
     finally:
+        signal.signal(signal.SIGTERM, prev)
         for f, b in saved.items():
             (ROOT / f).write_bytes(b)
+    if subprocess.run(["git", "diff", "--quiet", "--", *SWAP], cwd=ROOT).returncode:
+        raise SystemExit(f"humming: {SWAP} differ from the commit after the swap; restore from {backup}")
 
 
 def clustered(d: list[float], g: list[str]) -> tuple[float, float]:
@@ -475,7 +488,8 @@ def bias_reduction(prod: list[dict], new: list[dict], reps: int = 2000, seed: in
     rng = random.Random(seed)
     boots = sorted(red([p for s in (rng.choice(states) for _ in states) for p in by_s[s]]) for _ in range(reps))
     return {"production": round(st.median(p[0] for p in pairs), 4), "candidate": round(st.median(p[1] for p in pairs), 4),
-            "reduction": round(red(pairs), 4), "bootstrap_se": round(st.pstdev(boots), 4), "n": len(pairs)}
+            "reduction": round(red(pairs), 4), "bootstrap_se": round(st.pstdev(boots), 4), "n": len(pairs),
+            "_raw": (red(pairs), st.pstdev(boots))}
 
 
 def _paired(prod: list[dict], new: list[dict], f) -> dict:
@@ -484,7 +498,7 @@ def _paired(prod: list[dict], new: list[dict], f) -> dict:
     nb = {key(r): r for r in new}
     ps = [(f(r) - f(nb[key(r)]), r["s"]) for r in prod if key(r) in nb]
     m, se = clustered([p[0] for p in ps], [p[1] for p in ps])
-    return {"production_minus_candidate": round(m, 4), "se_clustered_by_state": round(se, 4), "n": len(ps)}
+    return {"production_minus_candidate": round(m, 4), "se_clustered_by_state": round(se, 4), "n": len(ps), "_raw": (m, se)}
 
 
 def _state_rows(h: dict) -> list[dict]:
@@ -518,6 +532,10 @@ def _metrics(bt: dict, h: dict) -> dict:
 
 
 def cmd_gates() -> None:
+    if not all((OUT / d / "humming.json").exists() for d in ("humming_before", "humming_after")):
+        raise SystemExit("run `humming` first: the rule reports the humming scorecard before and after")
+    if bc_meta := json.loads((OUT / f"bt_{NAME}.json").read_text())["settings"].get("metro_first", {}).get("band_fallbacks_without_pool_errors"):
+        print("band fallbacks (no pool errors in a band):", bc_meta)
     load = lambda f: json.loads((OUT / f).read_text())
     bp, bc, hp, hc = load("bt_prod.json"), load(f"bt_{NAME}.json"), load("hum_prod.json"), load(f"hum_{NAME}.json")
     for b in (bp, bc):
@@ -541,17 +559,20 @@ def cmd_gates() -> None:
     left = [k for k in CASES if c0[k]["inside_80"] and not cr[k]["inside_80"]]
     cov = lambda m, k, c: abs(m["coverage"][k] - c)
     gates = {
-        "T1_pooled_bias_reduced_by_1se": br["pooled_2005_2019"]["reduction"] > br["pooled_2005_2019"]["bootstrap_se"],
-        "T2_bust_bias_reduced_by_1se": br["bust_2005_2009"]["reduction"] > br["bust_2005_2009"]["bootstrap_se"],
-        "T3_expansion_bias_reduced_by_1se": br["expansion_2010_2019"]["reduction"] > br["expansion_2010_2019"]["bootstrap_se"],
-        "T4_county_skill_vs_last3_improves_by_1se": county["production_minus_candidate"] > county["se_clustered_by_state"],
+        # Gates compare unrounded values; the report rounds.
+        "T1_pooled_bias_reduced_by_1se": br["pooled_2005_2019"]["_raw"][0] > br["pooled_2005_2019"]["_raw"][1],
+        "T2_bust_bias_reduced_by_1se": br["bust_2005_2009"]["_raw"][0] > br["bust_2005_2009"]["_raw"][1],
+        "T3_expansion_bias_reduced_by_1se": br["expansion_2010_2019"]["_raw"][0] > br["expansion_2010_2019"]["_raw"][1],
+        "T4_county_skill_vs_last3_improves_by_1se": county["_raw"][0] > county["_raw"][1],
         "T5_state_skill_vs_last1_improves_by_1se": sd > sse,
         "N1_coverage_80_no_worse_than_production_plus_0_02": all(cov(mc, k, 0.8) <= cov(mp, k, 0.8) + TOL_COVERAGE for k in ("county_80", "statewide_80")),
         "N2_coverage_50_no_worse_than_production_plus_0_02": all(cov(mc, k, 0.5) <= cov(mp, k, 0.5) + TOL_COVERAGE for k in ("county_50", "statewide_50")),
         "N3_bias_by_type_no_worse_than_production_plus_0_02": all(abs(mc["bias"]["by_type"][t]) <= abs(mp["bias"]["by_type"][t]) + TOL_BIAS_TYPE for t in TYPES),
         "N4_retrocasts_within_1_05x_none_leaves_range": is1 <= TOL_RETRO * is0 and not left,
-        "N5_downturn_county_mae_not_worse_than_0_05": -down["production_minus_candidate"] <= TOL_DOWNTURN,
+        "N5_downturn_county_mae_not_worse_than_0_05": -down["_raw"][0] <= TOL_DOWNTURN,
     }
+    for x in [*br.values(), county, down]:
+        x.pop("_raw")
     heads = {}
     for n in ["before", NAME]:
         for s_ in ["42", "33"]:
@@ -565,12 +586,13 @@ def cmd_gates() -> None:
     res = {"id": "E-120", "decision_record": "D-154", "candidate": "metro-first: aggregates (metro area inside a state; non-metro remainder) by the baseline's method, allocated by pooled shares with out-of-sample share noise",
            "pools": json.loads((ROOT / POOLS).read_text()) | {"share_errors": "(in pools.json)", "group_errors": "(in pools.json)"},
            "fold_k": bc["settings"].get("metro_first", {}).get("k_by_origin"),
+           "band_fallbacks_without_pool_errors": bc["settings"].get("metro_first", {}).get("band_fallbacks_without_pool_errors"),
            "production": mp, "candidate": mc, "bias_reduction": br, "county_mae_change": county,
            "statewide_mae_change": {"production_minus_candidate": round(sd, 4), "se_clustered_by_state": round(sse, 4), "n": len(ks)},
            "downturn_2005_2009_county_mae_change": down,
            "retrocasts": {"C0": list(c0.values()), NAME: list(cr.values()), "mean_is_over_actual": {"C0": round(is0, 4), NAME: round(is1, 4), "ratio": round(is1 / is0, 4), "left_80_range": left}},
            "headlines_pa_nh_five_year": heads,
-           "humming": {"before": hum("humming_before"), "after": hum("humming_after")} if (OUT / "humming_after/humming.json").exists() else None,
+           "humming": {"before": hum("humming_before"), "after": hum("humming_after")},
            "gates": gates, "passes_all": all(gates.values())}
     res["decision"] = "ADOPT" if res["passes_all"] else "REJECT: production unchanged"
     VAL.mkdir(parents=True, exist_ok=True)

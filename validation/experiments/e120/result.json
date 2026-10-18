@@ -1,0 +1,804 @@
+{
+ "id": "E-120",
+ "decision_record": "D-154",
+ "candidate": {
+  "bias": {
+   "pooled_2005_2019": -0.0017,
+   "bust_2005_2009": -0.5924,
+   "expansion_2010_2019": 0.2111,
+   "by_type": {
+    "rural": -0.0235,
+    "suburban": 0.0632,
+    "urban": 0.058
+   }
+  },
+  "county_mae": 0.6074,
+  "county_mae_last3": 0.6028,
+  "county_skill_vs_last3": {
+   "benchmark_minus_model": -0.0046,
+   "se_clustered_by_state": 0.0037,
+   "states": 50,
+   "n": 44548,
+   "bootstrap_ci95": [
+    -0.0122,
+    0.0022
+   ],
+   "verdict": "ties"
+  },
+  "statewide_mae": 0.378,
+  "statewide_mae_last1": 0.3181,
+  "statewide_skill_vs_last1": {
+   "benchmark_minus_model": -0.06,
+   "se_clustered_by_state": 0.0043,
+   "states": 50,
+   "n": 740,
+   "bootstrap_ci95": [
+    -0.068,
+    -0.0519
+   ],
+   "verdict": "loses"
+  },
+  "coverage": {
+   "county_80": 0.666,
+   "county_50": 0.391,
+   "statewide_80": 0.415,
+   "statewide_50": 0.255
+  },
+  "county_interval_score_80": 3.086,
+  "rows": 44548,
+  "state_rows": 740
+ },
+ "pools": {
+  "description": "E-120 metro-first pools on all pool origins and all states (production values if adopted): pooling k, share-allocation errors by county recent-permit band, aggregate range widths by aggregate recent-permit band (centred, sorted log errors).",
+  "pool_origins": [
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2016,
+   2018,
+   2019
+  ],
+  "k": 50,
+  "k_fit_mean_abs_share_error": 0.43591,
+  "share_bands": [
+   30,
+   300
+  ],
+  "group_bands": [
+   300,
+   3000
+  ],
+  "n_share_rows": 19858,
+  "n_group_rows": 3722,
+  "sealed_excluded": {
+   "county_years_dropped": 114,
+   "file": "validation/sealed_county_years.json"
+  },
+  "delineations": "validation/experiments/e120/delineations.json",
+  "delineations_sha256": "8c3f411fb9df6c5b7e0d021d92bc79adc5136ae7084376fd77ef30fa9c7bd786",
+  "share_errors": "(in pools.json)",
+  "group_errors": "(in pools.json)"
+ },
+ "fold_k": {
+  "2005": {
+   "50": 49
+  },
+  "2006": {
+   "50": 49
+  },
+  "2007": {
+   "50": 49
+  },
+  "2008": {
+   "50": 49
+  },
+  "2009": {
+   "20": 40,
+   "50": 9
+  },
+  "2010": {
+   "5": 2,
+   "10": 46,
+   "20": 1
+  },
+  "2011": {
+   "5": 2,
+   "10": 46,
+   "20": 1
+  },
+  "2012": {
+   "2": 12,
+   "5": 36,
+   "10": 1
+  },
+  "2013": {
+   "2": 12,
+   "5": 36,
+   "10": 1
+  },
+  "2014": {
+   "1": 43,
+   "2": 6,
+   "5": 1
+  },
+  "2015": {
+   "0": 49,
+   "20": 1
+  },
+  "2016": {
+   "0": 50
+  },
+  "2017": {
+   "0": 49,
+   "50": 1
+  },
+  "2018": {
+   "50": 50
+  },
+  "2019": {
+   "50": 46,
+   "100": 4
+  }
+ },
+ "band_fallbacks_without_pool_errors": {
+  "group": 0,
+  "share": 0
+ },
+ "production": {
+  "bias": {
+   "pooled_2005_2019": -0.0165,
+   "bust_2005_2009": -0.5814,
+   "expansion_2010_2019": 0.1878,
+   "by_type": {
+    "rural": -0.0416,
+    "suburban": 0.0511,
+    "urban": 0.0546
+   }
+  },
+  "county_mae": 0.6013,
+  "county_mae_last3": 0.6028,
+  "county_skill_vs_last3": {
+   "benchmark_minus_model": 0.0015,
+   "se_clustered_by_state": 0.0007,
+   "states": 50,
+   "n": 44548,
+   "bootstrap_ci95": [
+    0.0003,
+    0.0029
+   ],
+   "verdict": "beats"
+  },
+  "statewide_mae": 0.3839,
+  "statewide_mae_last1": 0.3181,
+  "statewide_skill_vs_last1": {
+   "benchmark_minus_model": -0.0658,
+   "se_clustered_by_state": 0.0052,
+   "states": 50,
+   "n": 740,
+   "bootstrap_ci95": [
+    -0.0756,
+    -0.0562
+   ],
+   "verdict": "loses"
+  },
+  "coverage": {
+   "county_80": 0.674,
+   "county_50": 0.355,
+   "statewide_80": 0.545,
+   "statewide_50": 0.305
+  },
+  "county_interval_score_80": 3.153,
+  "rows": 44548,
+  "state_rows": 740
+ },
+ "bias_reduction": {
+  "pooled_2005_2019": {
+   "production": -0.0165,
+   "candidate": -0.0017,
+   "reduction": 0.0148,
+   "bootstrap_se": 0.0115,
+   "n": 44548
+  },
+  "bust_2005_2009": {
+   "production": -0.5814,
+   "candidate": -0.5924,
+   "reduction": -0.011,
+   "bootstrap_se": 0.0097,
+   "n": 14877
+  },
+  "expansion_2010_2019": {
+   "production": 0.1878,
+   "candidate": 0.2111,
+   "reduction": -0.0234,
+   "bootstrap_se": 0.0062,
+   "n": 29671
+  }
+ },
+ "county_mae_change": {
+  "production_minus_candidate": -0.0061,
+  "se_clustered_by_state": 0.0034,
+  "n": 44548
+ },
+ "statewide_mae_change": {
+  "production_minus_candidate": 0.0059,
+  "se_clustered_by_state": 0.0041,
+  "n": 740
+ },
+ "downturn_2005_2009_county_mae_change": {
+  "production_minus_candidate": -0.0069,
+  "se_clustered_by_state": 0.0059,
+  "n": 14877
+ },
+ "retrocasts": {
+  "C0": [
+   {
+    "case": "ca_adu_2017",
+    "candidate": "C0",
+    "q": {
+     "p10": 6477,
+     "p50": 12298,
+     "p90": 23083
+    },
+    "actual": 21618.0,
+    "interval_score": 16606.0,
+    "is_over_actual": 0.7682,
+    "log_error": 0.5641,
+    "inside_80": true,
+    "run_id": "9600c5cff482"
+   },
+   {
+    "case": "mpls_2040_2019",
+    "candidate": "C0",
+    "q": {
+     "p10": 120,
+     "p50": 382,
+     "p90": 1311
+    },
+    "actual": 266.0,
+    "interval_score": 1191.0,
+    "is_over_actual": 4.4774,
+    "log_error": -0.3608,
+    "inside_80": true,
+    "run_id": "0311ba08042c"
+   },
+   {
+    "case": "nh_adu_2017",
+    "candidate": "C0",
+    "q": {
+     "p10": 4,
+     "p50": 14,
+     "p90": 39
+    },
+    "actual": 31.0,
+    "interval_score": 35.0,
+    "is_over_actual": 1.129,
+    "log_error": 0.7577,
+    "inside_80": true,
+    "run_id": "2ee8e8d41e9a"
+   },
+   {
+    "case": "houston_lot_size_2013",
+    "candidate": "C0",
+    "q": {
+     "p10": 7891,
+     "p50": 15653,
+     "p90": 33908
+    },
+    "actual": 25422.0,
+    "interval_score": 26017.0,
+    "is_over_actual": 1.0234,
+    "log_error": 0.4849,
+    "inside_80": true,
+    "run_id": "687707695e03"
+   },
+   {
+    "case": "portland_rip_2020",
+    "candidate": "C0",
+    "q": {
+     "p10": 1001,
+     "p50": 2542,
+     "p90": 13535
+    },
+    "actual": 315.0,
+    "interval_score": 19394.0,
+    "is_over_actual": 61.5683,
+    "log_error": -2.0854,
+    "inside_80": false,
+    "run_id": "38a355595a1d"
+   },
+   {
+    "case": "austin_home_2023",
+    "candidate": "C0",
+    "q": {
+     "p10": 462,
+     "p50": 1103,
+     "p90": 5261
+    },
+    "actual": 507.0,
+    "interval_score": 4799.0,
+    "is_over_actual": 9.4655,
+    "log_error": -0.7762,
+    "inside_80": true,
+    "run_id": "2963022fc2ca"
+   }
+  ],
+  "E120": [
+   {
+    "case": "ca_adu_2017",
+    "candidate": "E120",
+    "q": {
+     "p10": 6477,
+     "p50": 12298,
+     "p90": 23083
+    },
+    "actual": 21618.0,
+    "interval_score": 16606.0,
+    "is_over_actual": 0.7682,
+    "log_error": 0.5641,
+    "inside_80": true,
+    "run_id": "784b67d53536"
+   },
+   {
+    "case": "mpls_2040_2019",
+    "candidate": "E120",
+    "q": {
+     "p10": 120,
+     "p50": 382,
+     "p90": 1310
+    },
+    "actual": 266.0,
+    "interval_score": 1190.0,
+    "is_over_actual": 4.4737,
+    "log_error": -0.3608,
+    "inside_80": true,
+    "run_id": "07f2f9b9a60f"
+   },
+   {
+    "case": "nh_adu_2017",
+    "candidate": "E120",
+    "q": {
+     "p10": 4,
+     "p50": 14,
+     "p90": 39
+    },
+    "actual": 31.0,
+    "interval_score": 35.0,
+    "is_over_actual": 1.129,
+    "log_error": 0.7577,
+    "inside_80": true,
+    "run_id": "95b82d0f87a8"
+   },
+   {
+    "case": "houston_lot_size_2013",
+    "candidate": "E120",
+    "q": {
+     "p10": 7891,
+     "p50": 15653,
+     "p90": 33908
+    },
+    "actual": 25422.0,
+    "interval_score": 26017.0,
+    "is_over_actual": 1.0234,
+    "log_error": 0.4849,
+    "inside_80": true,
+    "run_id": "8b4838064ac0"
+   },
+   {
+    "case": "portland_rip_2020",
+    "candidate": "E120",
+    "q": {
+     "p10": 1001,
+     "p50": 2542,
+     "p90": 13536
+    },
+    "actual": 315.0,
+    "interval_score": 19395.0,
+    "is_over_actual": 61.5714,
+    "log_error": -2.0854,
+    "inside_80": false,
+    "run_id": "f0143e6741ff"
+   },
+   {
+    "case": "austin_home_2023",
+    "candidate": "E120",
+    "q": {
+     "p10": 462,
+     "p50": 1103,
+     "p90": 5261
+    },
+    "actual": 507.0,
+    "interval_score": 4799.0,
+    "is_over_actual": 9.4655,
+    "log_error": -0.7762,
+    "inside_80": true,
+    "run_id": "570b8cb5e31c"
+   }
+  ],
+  "mean_is_over_actual": {
+   "C0": 13.072,
+   "E120": 13.0719,
+   "ratio": 1.0,
+   "left_80_range": []
+  }
+ },
+ "headlines_pa_nh_five_year": {
+  "before_42": {
+   "run_id": "a8b9f28e0c52",
+   "baseline": {
+    "p10": 120694,
+    "p50": 138620,
+    "p90": 169533
+   }
+  },
+  "before_33": {
+   "run_id": "b6afe432fbab",
+   "baseline": {
+    "p10": 21278,
+    "p50": 26678,
+    "p90": 37232
+   }
+  },
+  "E120_42": {
+   "run_id": "0149ccbd50cd",
+   "baseline": {
+    "p10": 111754,
+    "p50": 131035,
+    "p90": 159152
+   }
+  },
+  "E120_33": {
+   "run_id": "4e26cec02431",
+   "baseline": {
+    "p10": 19593,
+    "p50": 25000,
+    "p90": 32860
+   }
+  }
+ },
+ "humming": {
+  "before": {
+   "summary": {
+    "met": 2,
+    "not met": 4,
+    "not yet measurable": 2
+   },
+   "1": {
+    "status": "not met",
+    "parts": []
+   },
+   "2": {
+    "status": "not met",
+    "parts": [
+     [
+      "county interval score (80%, log units) vs avg5",
+      "not met"
+     ],
+     [
+      "county interval score (80%, log units) vs last3",
+      "met"
+     ],
+     [
+      "county interval score (80%, log units) vs last1",
+      "met"
+     ],
+     [
+      "county interval score (80%, log units) vs drift",
+      "met"
+     ],
+     [
+      "county interval score (80%, log units) vs trend10",
+      "met"
+     ],
+     [
+      "state interval score vs benchmarks",
+      "not yet measurable"
+     ],
+     [
+      "retrocast interval score vs the case's simple benchmark (tuning cases)",
+      "not met"
+     ],
+     [
+      "range widths by level",
+      "reported"
+     ]
+    ]
+   },
+   "3": {
+    "status": "met",
+    "parts": [
+     [
+      "state level, model minus last1 (mean absolute log error, state five-year totals)",
+      "met"
+     ],
+     [
+      "county level, model minus last3 (mean absolute log error)",
+      "met"
+     ]
+    ]
+   },
+   "4": {
+    "status": "not met",
+    "parts": [
+     [
+      "baseline five-year county totals, overall",
+      "not met"
+     ],
+     [
+      "baseline five-year county totals, rural",
+      "not met"
+     ],
+     [
+      "baseline five-year county totals, suburban",
+      "not met"
+     ],
+     [
+      "baseline five-year county totals, urban",
+      "not met"
+     ],
+     [
+      "baseline state five-year totals (reported)",
+      "reported"
+     ],
+     [
+      "eligible lots (hide-one-county), rural",
+      "met"
+     ],
+     [
+      "eligible lots (hide-one-county), suburban",
+      "met"
+     ],
+     [
+      "eligible lots (hide-one-county), urban",
+      "met"
+     ],
+     [
+      "ADU uptake (California, hide-one-county), urban",
+      "not met"
+     ],
+     [
+      "ADU uptake (California, hide-one-county), not urban",
+      "not met"
+     ]
+    ]
+   },
+   "5": {
+    "status": "not yet measurable",
+    "parts": [
+     [
+      "direction in every scored retrocast",
+      "not yet measurable"
+     ],
+     [
+      "inside every conclusive causal estimate",
+      "not yet measurable"
+     ]
+    ]
+   },
+   "6": {
+    "status": "not yet measurable",
+    "parts": []
+   },
+   "7": {
+    "status": "not met",
+    "parts": [
+     [
+      "(a) no spurious effects: placebo effects centred near zero (E-108c)",
+      "not met"
+     ],
+     [
+      "(b) minimum detectable effect reported for every pool and case (E-108c)",
+      "reported"
+     ],
+     [
+      "(c) separation where powered (expected effect >= MDE)",
+      "not met"
+     ],
+     [
+      "original rule (D-143, D-147): placebos separate in every pool and case (reported, superseded by E-108c)",
+      "reported"
+     ],
+     [
+      "single-case placebos, D-084 (c) (reported; superseded by E-107)",
+      "reported"
+     ],
+     [
+      "top-3 drivers stable across two seeds (Sobol, parking and fees, PA and NH)",
+      "met"
+     ],
+     [
+      "driver stability for the baseline, ADU, missing middle, TOD and the levers",
+      "not yet measurable"
+     ],
+     [
+      "stress tests (reported)",
+      "reported"
+     ]
+    ]
+   },
+   "8": {
+    "status": "met",
+    "parts": []
+   }
+  },
+  "after": {
+   "summary": {
+    "met": 1,
+    "not met": 5,
+    "not yet measurable": 2
+   },
+   "1": {
+    "status": "not met",
+    "parts": []
+   },
+   "2": {
+    "status": "not met",
+    "parts": [
+     [
+      "county interval score (80%, log units) vs avg5",
+      "met"
+     ],
+     [
+      "county interval score (80%, log units) vs last3",
+      "met"
+     ],
+     [
+      "county interval score (80%, log units) vs last1",
+      "met"
+     ],
+     [
+      "county interval score (80%, log units) vs drift",
+      "met"
+     ],
+     [
+      "county interval score (80%, log units) vs trend10",
+      "met"
+     ],
+     [
+      "state interval score vs benchmarks",
+      "not yet measurable"
+     ],
+     [
+      "retrocast interval score vs the case's simple benchmark (tuning cases)",
+      "not met"
+     ],
+     [
+      "range widths by level",
+      "reported"
+     ]
+    ]
+   },
+   "3": {
+    "status": "not met",
+    "parts": [
+     [
+      "state level, model minus last1 (mean absolute log error, state five-year totals)",
+      "not met"
+     ],
+     [
+      "county level, model minus last3 (mean absolute log error)",
+      "met"
+     ]
+    ]
+   },
+   "4": {
+    "status": "not met",
+    "parts": [
+     [
+      "baseline five-year county totals, overall",
+      "not met"
+     ],
+     [
+      "baseline five-year county totals, rural",
+      "not met"
+     ],
+     [
+      "baseline five-year county totals, suburban",
+      "not met"
+     ],
+     [
+      "baseline five-year county totals, urban",
+      "not met"
+     ],
+     [
+      "baseline state five-year totals (reported)",
+      "reported"
+     ],
+     [
+      "eligible lots (hide-one-county), rural",
+      "met"
+     ],
+     [
+      "eligible lots (hide-one-county), suburban",
+      "met"
+     ],
+     [
+      "eligible lots (hide-one-county), urban",
+      "met"
+     ],
+     [
+      "ADU uptake (California, hide-one-county), urban",
+      "not met"
+     ],
+     [
+      "ADU uptake (California, hide-one-county), not urban",
+      "not met"
+     ]
+    ]
+   },
+   "5": {
+    "status": "not yet measurable",
+    "parts": [
+     [
+      "direction in every scored retrocast",
+      "not yet measurable"
+     ],
+     [
+      "inside every conclusive causal estimate",
+      "not yet measurable"
+     ]
+    ]
+   },
+   "6": {
+    "status": "not yet measurable",
+    "parts": []
+   },
+   "7": {
+    "status": "not met",
+    "parts": [
+     [
+      "(a) no spurious effects: placebo effects centred near zero (E-108c)",
+      "not met"
+     ],
+     [
+      "(b) minimum detectable effect reported for every pool and case (E-108c)",
+      "reported"
+     ],
+     [
+      "(c) separation where powered (expected effect >= MDE)",
+      "not met"
+     ],
+     [
+      "original rule (D-143, D-147): placebos separate in every pool and case (reported, superseded by E-108c)",
+      "reported"
+     ],
+     [
+      "single-case placebos, D-084 (c) (reported; superseded by E-107)",
+      "reported"
+     ],
+     [
+      "top-3 drivers stable across two seeds (Sobol, parking and fees, PA and NH)",
+      "met"
+     ],
+     [
+      "driver stability for the baseline, ADU, missing middle, TOD and the levers",
+      "not yet measurable"
+     ],
+     [
+      "stress tests (reported)",
+      "reported"
+     ]
+    ]
+   },
+   "8": {
+    "status": "met",
+    "parts": []
+   }
+  }
+ },
+ "gates": {
+  "T1_pooled_bias_reduced_by_1se": true,
+  "T2_bust_bias_reduced_by_1se": false,
+  "T3_expansion_bias_reduced_by_1se": false,
+  "T4_county_skill_vs_last3_improves_by_1se": false,
+  "T5_state_skill_vs_last1_improves_by_1se": true,
+  "N1_coverage_80_no_worse_than_production_plus_0_02": false,
+  "N2_coverage_50_no_worse_than_production_plus_0_02": false,
+  "N3_bias_by_type_no_worse_than_production_plus_0_02": true,
+  "N4_retrocasts_within_1_05x_none_leaves_range": true,
+  "N5_downturn_county_mae_not_worse_than_0_05": true
+ },
+ "passes_all": false,
+ "decision": "REJECT: production unchanged"
+}
