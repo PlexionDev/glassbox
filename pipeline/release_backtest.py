@@ -360,11 +360,11 @@ def main() -> int:
             "observed_p10_p90": [round(sorted(obs)[int(0.1 * (len(obs) - 1))], 3), round(sorted(obs)[int(0.9 * (len(obs) - 1))], 3)],
             "share_of_counties_within_model_range": round(within, 3),
             "median_log_error_observed_vs_model": round(sorted(errs)[len(errs) // 2], 3),
-            "statewide": {st: round(float(j.filter(pl.col("geoid").str.starts_with(st))["h2020"].sum() / j.filter(pl.col("geoid").str.starts_with(st))["h2010"].sum()), 3)
-                          for st in sorted({g[:2] for g in j["geoid"]})},
-            "by_state": {st: {"counties": len(idx), "median_log_error": round(sorted(errs[i] for i in idx)[len(idx) // 2], 3),
+            "statewide": {sf: round(float(j.filter(pl.col("geoid").str.starts_with(sf))["h2020"].sum() / j.filter(pl.col("geoid").str.starts_with(sf))["h2010"].sum()), 3)
+                          for sf in sorted({g[:2] for g in j["geoid"]})},
+            "by_state": {sf: {"counties": len(idx), "median_log_error": round(sorted(errs[i] for i in idx)[len(idx) // 2], 3),
                               "share_within_range": round(sum(lo_i <= obs[i] <= hi_i for i, lo_i, hi_i in ((i, *bounds(i)) for i in idx)) / len(idx), 3)}
-                         for st in sorted({g[:2] for g in j["geoid"]}) for idx in [[i for i, g in enumerate(j["geoid"].to_list()) if g.startswith(st)]]},
+                         for sf in sorted({g[:2] for g in j["geoid"]}) for idx in [[i for i, g in enumerate(j["geoid"].to_list()) if g.startswith(sf)]]},
         }
     if val and args.holdout:
         dists, sd = production_ranges()

@@ -546,7 +546,7 @@ def cmd_fielddiff(before: str, after: str) -> None:
                 groups[g] = groups.get(g, 0) + 1
             ok &= not bad
             if fips in MASKED:
-                out["modes"][mode][fips] = {"pass": not bad, "only_sensitivity_variance_shares_outside_allowed": all(".variance." in g for g in groups)}
+                out["modes"][mode][fips] = {"pass": not bad}
             else:
                 out["modes"][mode][fips] = {"pass": not bad, "fields_moved": len(moved), "outside_allowed": len(bad), "groups_outside_allowed": dict(sorted(groups.items()))}
     out["N5_only_release_related_fields_move"] = ok
@@ -565,13 +565,15 @@ def main() -> int:
     ap.add_argument("--before-dir", default="outputs/e128/golden_before")
     ap.add_argument("--after-dir", default="outputs/golden")
     ap.add_argument("--label", choices=["before", "after"])
-    ap.add_argument("--before-ref", default="HEAD", help="git revision whose validation/humming.json is the 'before' report")
+    ap.add_argument("--before-ref", help="git revision whose validation/humming.json is the 'before' report (required for gates; E-128 used ad89829)")
     a = ap.parse_args()
     if a.cmd == "headlines":
         if not a.label:
             ap.error("headlines needs --label")
         cmd_headlines(a.label)
     elif a.cmd == "gates":
+        if not a.before_ref:
+            ap.error("gates needs --before-ref (the registration commit)")
         cmd_gates(a.before_ref)
     elif a.cmd == "fielddiff":
         cmd_fielddiff(a.before_dir, a.after_dir)
