@@ -63,7 +63,11 @@ def turning_points(series: dict[int, float], start: int) -> list[tuple[int, str]
 
 
 def complete_cycles(pts: list[tuple[int, str]], first: int, last: int) -> int:
-    troughs = [y for y, k in pts if k == "trough" and first <= y <= last]
+    inside = [(y, k) for y, k in pts if first <= y <= last]
+    assert all(a[1] != b[1] for a, b in zip(inside, inside[1:])), "turning points must alternate"
+    if inside and inside[0][1] == "trough" and inside[0][0] == first and (len(inside) < 2 or inside[1][1] != "peak"):
+        inside = inside[1:]  # E-151: a trough at F counts only if the next turning point is a peak
+    troughs = [y for y, k in inside if k == "trough"]
     # a trough at `first` counts only if the next turning point is a peak (rule); troughs alternate with peaks by construction
     return max(0, len(troughs) - 1)
 

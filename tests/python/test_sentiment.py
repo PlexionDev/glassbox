@@ -17,7 +17,7 @@ from pipeline.sentiment import tracka as T
 
 
 class FakeGate:
-    """Stands in for pipeline.law.access.Gate: records calls, serves bytes from a dict, 404 for unknown URLs."""
+    """Stands in for pipeline.sentiment.access.Gate (a copy of the law corpus gate): records calls, serves bytes from a dict, 404 for unknown URLs."""
 
     def __init__(self, pages: dict[str, bytes]):
         self.pages, self.checked, self.fetched = pages, [], []
@@ -94,7 +94,7 @@ def test_acquire_pulse_plan_reads_listings(tmp_path, monkeypatch):
 def test_robots_redirect_same_site_only(monkeypatch):
     import urllib.error
     from email.message import Message
-    from pipeline.law import access
+    from pipeline.sentiment import access
 
     calls = []
 

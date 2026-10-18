@@ -34,6 +34,7 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from pipeline.e121_price_cost import CAL, EP  # the E-058 back-test inputs (early permits, calibration rows); sealed rows dropped by the back-test
 from pipeline.http import sha256_of
 from pipeline.sentiment import signals as G
 
@@ -41,8 +42,6 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "outputs" / "sentiment"
 VAL = ROOT / "validation" / "sentiment"
 TOLF = ROOT / "validation" / "noise_tolerances.json"
-EP = "data/asof/ca_adu_2017/permits_county_annual.parquet"
-CAL = "validation/baseline_backtest.json"
 K = 2
 LAST_ORIGIN = 2024  # year-1 outcome 2025 is the last annual BPS year
 PROD_ORIGINS = list(range(2014, LAST_ORIGIN + 1))

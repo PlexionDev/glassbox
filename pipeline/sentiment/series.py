@@ -150,7 +150,7 @@ MONTHS = {m: i for i, m in enumerate(["January", "February", "March", "April", "
 
 def pulse_dates(raw: Path) -> dict[str, tuple[str, str]]:
     """'week52' / 'cycle09' -> (collection start, end) ISO dates, from the HPS year pages."""
-    from pipeline.law.access import visible_text
+    from pipeline.sentiment.access import visible_text
     out = {}
     for p in sorted(raw.glob("tables.*.html")):
         v = visible_text(p.read_text(encoding="utf-8", errors="replace"))

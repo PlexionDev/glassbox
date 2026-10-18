@@ -1,0 +1,158 @@
+{
+ "id": "E-148",
+ "description": "Fits per scored origin over held-out states (pooled summaries only, D-157).",
+ "grid": [
+  -1.0,
+  1.0,
+  0.005
+ ],
+ "shape": {
+  "kind": "level",
+  "max_years": 2
+ },
+ "covered_origins": [
+  2014,
+  2015,
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024
+ ],
+ "scored_origins": [
+  2015,
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024
+ ],
+ "folds": {
+  "2015": {
+   "gamma_min_median_max": [
+    0.02,
+    0.02,
+    0.025
+   ],
+   "n_fit_rows_median": 49.0,
+   "any_at_grid_edge": false,
+   "states_without_signal": 0,
+   "mean_abs_level": 0.0242
+  },
+  "2016": {
+   "gamma_min_median_max": [
+    0.025,
+    0.03,
+    0.04
+   ],
+   "n_fit_rows_median": 147.0,
+   "any_at_grid_edge": false,
+   "states_without_signal": 0,
+   "mean_abs_level": 0.02739
+  },
+  "2017": {
+   "gamma_min_median_max": [
+    0.03,
+    0.035,
+    0.045
+   ],
+   "n_fit_rows_median": 245.0,
+   "any_at_grid_edge": false,
+   "states_without_signal": 0,
+   "mean_abs_level": 0.02734
+  },
+  "2018": {
+   "gamma_min_median_max": [
+    0.03,
+    0.035,
+    0.04
+   ],
+   "n_fit_rows_median": 343.0,
+   "any_at_grid_edge": false,
+   "states_without_signal": 0,
+   "mean_abs_level": 0.00865
+  },
+  "2019": {
+   "gamma_min_median_max": [
+    0.03,
+    0.035,
+    0.04
+   ],
+   "n_fit_rows_median": 441.0,
+   "any_at_grid_edge": false,
+   "states_without_signal": 0,
+   "mean_abs_level": 0.04594
+  },
+  "2020": {
+   "gamma_min_median_max": [
+    0.03,
+    0.035,
+    0.035
+   ],
+   "n_fit_rows_median": 539.0,
+   "any_at_grid_edge": false,
+   "states_without_signal": 0,
+   "mean_abs_level": 0.08911
+  },
+  "2021": {
+   "gamma_min_median_max": [
+    0.005,
+    0.01,
+    0.015
+   ],
+   "n_fit_rows_median": 637.0,
+   "any_at_grid_edge": false,
+   "states_without_signal": 0,
+   "mean_abs_level": 0.04894
+  },
+  "2022": {
+   "gamma_min_median_max": [
+    -0.015,
+    -0.015,
+    -0.01
+   ],
+   "n_fit_rows_median": 735.0,
+   "any_at_grid_edge": false,
+   "states_without_signal": 0,
+   "mean_abs_level": 0.01154
+  },
+  "2023": {
+   "gamma_min_median_max": [
+    -0.03,
+    -0.03,
+    -0.03
+   ],
+   "n_fit_rows_median": 833.0,
+   "any_at_grid_edge": false,
+   "states_without_signal": 0,
+   "mean_abs_level": 0.03635
+  },
+  "2024": {
+   "gamma_min_median_max": [
+    -0.02,
+    -0.02,
+    -0.015
+   ],
+   "n_fit_rows_median": 929.0,
+   "any_at_grid_edge": false,
+   "states_without_signal": 0,
+   "mean_abs_level": 0.00746
+  }
+ },
+ "production_setting": {
+  "gamma": -0.01,
+  "a_discarded": -0.086335,
+  "xbar": 3.377294,
+  "sd": 0.860787,
+  "n": 1046,
+  "at_grid_edge": false
+ }
+}

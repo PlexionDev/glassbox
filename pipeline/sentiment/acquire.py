@@ -1,7 +1,7 @@
 """Acquisition of the sentiment and intentions sources (D-193), archived as dated, checksummed as-published vintages.
 
 What:   For each requested source in pipeline/sentiment/sources.json (access "automated" only): check robots and the
-        reviewed terms excerpt through pipeline.law.access.Gate (a changed excerpt stops the run for a re-review), plan
+        reviewed terms excerpt through pipeline.sentiment.access.Gate (a copy of the law corpus gate) (a changed excerpt stops the run for a re-review), plan
         the source's URLs, download each one through the Gate (pipeline.http: project User-Agent, no email, bandwidth
         limits of pipeline/bandwidth.yaml; at least 1 s between requests to a host, redirects refused, hosts limited to
         the source's own), and write data/sentiment/<source>/<YYYY-MM-DD>[-n]/: raw/<files>, manifest.json (terms and
@@ -29,7 +29,7 @@ import urllib.error
 from pathlib import Path
 from urllib.parse import quote, urlparse
 
-from pipeline.law import access
+from pipeline.sentiment import access
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
@@ -48,7 +48,7 @@ HHP_TABLE = re.compile(r"^housing1[ab]_(?:week|cycle)\d+\.xlsx$")
 
 
 class Gate(access.Gate):
-    """The law corpus Gate, plus one rule for robots.txt only: a redirect is followed (up to 5 hops, RFC 9309 §2.3.1.2)
+    """The terms-and-robots Gate, plus one rule for robots.txt only: a redirect is followed (up to 5 hops, RFC 9309 §2.3.1.2)
     when it stays on https and on the same registered site (wikimedia.org/robots.txt -> www.wikimedia.org/robots.txt,
     which answers 404 = no rules). Data downloads still refuse every redirect."""
 

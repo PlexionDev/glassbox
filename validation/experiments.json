@@ -5180,7 +5180,47 @@
    "disclosures": "Current-vintage series, not real time: Indeed revised its history with a new seasonal adjustment in November 2024. Data: CC BY 4.0, Indeed's own repository (not the FRED copy). Signal values were computed (coverage checked) before registration; no outcome, fit or score was run or viewed.",
    "registered": "2026-10-18",
    "decisions": "D-193",
-   "decision": "pending"
+   "decision": "reject",
+   "before": {
+    "basis": "production (69d1e12, E-117 baseline), forecast years 1-2, scored origins 2022,2023,2024",
+    "state_annual_mae": 0.23571,
+    "county_annual_mae": 0.41961,
+    "county_abs_bias": 0.01504
+   },
+   "after": {
+    "T1_state_mae_change": "-0.0121 (SE 0.0022)",
+    "N1_county_mae_change": "+0.0034 (SE 0.0008)",
+    "N2_abs_bias_change": "-0.0135 (SE 0.0061)",
+    "N3": {
+     "rural": "-0.0017 (SE 0.0099)",
+     "suburban": "-0.0097 (SE 0.0049)",
+     "urban": "-0.0106 (SE 0.0125)"
+    },
+    "N4": {
+     "county_80": "-0.0048 (SE 0.0012)",
+     "county_50": "-0.0029 (SE 0.0021)",
+     "state_80": "-0.0203 (SE 0.0249)",
+     "state_50": "-0.0813 (SE 0.0264)"
+    },
+    "N5": "+0.0986 (SE 0.0721), ratio 1.0075, left 80%: []",
+    "gates_failed": [
+     "N1_county_annual_mae",
+     "N5_retrocasts"
+    ],
+    "counts": {
+     "scored_origins": [
+      2022,
+      2023,
+      2024
+     ],
+     "independent_origin_years": 3,
+     "states": 50,
+     "state_rows": 246,
+     "county_rows": 14765
+    },
+    "result_file": "validation/sentiment/E146_result.json"
+   },
+   "note": "REJECT: production unchanged, goldens byte-identical. Failed: N1_county_annual_mae, N5_retrocasts. Scored once, alone, 2026-10-18, after the registration push (52030c3). Results pooled only (D-157: masked states pass/fail inside the pooled figures). Review notes (code-reviewer, after scoring): no N5 SE was NaN (the code's 0.0 fallback was never used); gates compare values rounded to 5 decimals - the only item within rounding of its tolerance is E-150 N4 county 80% (+0.00031 vs 0.00033), which does not change E-150's verdict (T1 fails). EP/CAL now imported from pipeline.e121_price_cost (same values; refactor after registration). Placebo values shown, not gating (D-191)."
   },
   {
    "id": "E-147",
@@ -5205,7 +5245,47 @@
    "disclosures": "Published tables as released (experimental data product); the 2024 cycles cover about four weeks each, earlier weeks about two. Signal values were computed (coverage checked) before registration; no outcome, fit or score was run or viewed.",
    "registered": "2026-10-18",
    "decisions": "D-193",
-   "decision": "pending"
+   "decision": "reject",
+   "before": {
+    "basis": "production (69d1e12, E-117 baseline), forecast years 1-2, scored origins 2021,2022,2023,2024",
+    "state_annual_mae": 0.21778,
+    "county_annual_mae": 0.4211,
+    "county_abs_bias": 0.002
+   },
+   "after": {
+    "T1_state_mae_change": "-0.0238 (SE 0.0032)",
+    "N1_county_mae_change": "+0.0006 (SE 0.0010)",
+    "N2_abs_bias_change": "+0.0080 (SE 0.0146)",
+    "N3": {
+     "rural": "+0.0244 (SE 0.0124)",
+     "suburban": "-0.0194 (SE 0.0060)",
+     "urban": "-0.0099 (SE 0.0112)"
+    },
+    "N4": {
+     "county_80": "-0.0014 (SE 0.0011)",
+     "county_50": "+0.0000 (SE 0.0017)",
+     "state_80": "-0.0520 (SE 0.0198)",
+     "state_50": "-0.0694 (SE 0.0227)"
+    },
+    "N5": "-0.0072 (SE 0.0053), ratio 0.9994, left 80%: []",
+    "gates_failed": [
+     "N3_bias_by_type"
+    ],
+    "counts": {
+     "scored_origins": [
+      2021,
+      2022,
+      2023,
+      2024
+     ],
+     "independent_origin_years": 4,
+     "states": 50,
+     "state_rows": 346,
+     "county_rows": 20747
+    },
+    "result_file": "validation/sentiment/E147_result.json"
+   },
+   "note": "REJECT: production unchanged, goldens byte-identical. Failed: N3_bias_by_type. Scored once, alone, 2026-10-18, after the registration push (52030c3). Results pooled only (D-157: masked states pass/fail inside the pooled figures). Review notes (code-reviewer, after scoring): no N5 SE was NaN (the code's 0.0 fallback was never used); gates compare values rounded to 5 decimals - the only item within rounding of its tolerance is E-150 N4 county 80% (+0.00031 vs 0.00033), which does not change E-150's verdict (T1 fails). EP/CAL now imported from pipeline.e121_price_cost (same values; refactor after registration). Placebo values shown, not gating (D-191)."
   },
   {
    "id": "E-148",
@@ -5230,7 +5310,56 @@
    "disclosures": "Current vintage (SCE revised derived series in June 2016); SCE attribution and disclaimer carried in sources.json and the panel. Signal values were computed (coverage checked) before registration; no outcome, fit or score was run or viewed.",
    "registered": "2026-10-18",
    "decisions": "D-193",
-   "decision": "pending"
+   "decision": "reject",
+   "before": {
+    "basis": "production (69d1e12, E-117 baseline), forecast years 1-2, scored origins 2015,2016,2017,2018,2019,2020,2021,2022,2023,2024",
+    "state_annual_mae": 0.16435,
+    "county_annual_mae": 0.43631,
+    "county_abs_bias": 0.05984
+   },
+   "after": {
+    "T1_state_mae_change": "+0.0092 (SE 0.0017)",
+    "N1_county_mae_change": "+0.0060 (SE 0.0006)",
+    "N2_abs_bias_change": "+0.0104 (SE 0.0010)",
+    "N3": {
+     "rural": "+0.0094 (SE 0.0011)",
+     "suburban": "+0.0133 (SE 0.0021)",
+     "urban": "+0.0063 (SE 0.0104)"
+    },
+    "N4": {
+     "county_80": "-0.0025 (SE 0.0005)",
+     "county_50": "-0.0094 (SE 0.0008)",
+     "state_80": "-0.0116 (SE 0.0053)",
+     "state_50": "-0.0211 (SE 0.0102)"
+    },
+    "N5": "-0.1007 (SE 0.0514), ratio 0.9923, left 80%: []",
+    "gates_failed": [
+     "T1_target_improves_by_more_than_1se",
+     "N1_county_annual_mae",
+     "N2_pooled_bias",
+     "N3_bias_by_type"
+    ],
+    "counts": {
+     "scored_origins": [
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+     ],
+     "independent_origin_years": 10,
+     "states": 50,
+     "state_rows": 946,
+     "county_rows": 56579
+    },
+    "result_file": "validation/sentiment/E148_result.json"
+   },
+   "note": "REJECT: production unchanged, goldens byte-identical. Failed: T1_target_improves_by_more_than_1se, N1_county_annual_mae, N2_pooled_bias, N3_bias_by_type. Scored once, alone, 2026-10-18, after the registration push (52030c3). Results pooled only (D-157: masked states pass/fail inside the pooled figures). Review notes (code-reviewer, after scoring): no N5 SE was NaN (the code's 0.0 fallback was never used); gates compare values rounded to 5 decimals - the only item within rounding of its tolerance is E-150 N4 county 80% (+0.00031 vs 0.00033), which does not change E-150's verdict (T1 fails). EP/CAL now imported from pipeline.e121_price_cost (same values; refactor after registration). Placebo values shown, not gating (D-191)."
   },
   {
    "id": "E-149",
@@ -5255,7 +5384,53 @@
    "disclosures": "Page views reflect platform-wide traffic trends (e.g. mobile and search changes), not only housing attention; CC0 data. Signal values were computed (coverage checked) before registration; no outcome, fit or score was run or viewed.",
    "registered": "2026-10-18",
    "decisions": "D-193",
-   "decision": "pending"
+   "decision": "reject",
+   "before": {
+    "basis": "production (69d1e12, E-117 baseline), forecast years 1-2, scored origins 2018,2019,2020,2021,2022,2023,2024",
+    "state_annual_mae": 0.17545,
+    "county_annual_mae": 0.43141,
+    "county_abs_bias": 0.04875
+   },
+   "after": {
+    "T1_state_mae_change": "+0.0021 (SE 0.0008)",
+    "N1_county_mae_change": "+0.0016 (SE 0.0002)",
+    "N2_abs_bias_change": "+0.0021 (SE 0.0008)",
+    "N3": {
+     "rural": "+0.0019 (SE 0.0009)",
+     "suburban": "+0.0023 (SE 0.0016)",
+     "urban": "-0.0020 (SE 0.0057)"
+    },
+    "N4": {
+     "county_80": "-0.0008 (SE 0.0003)",
+     "county_50": "-0.0019 (SE 0.0007)",
+     "state_80": "-0.0062 (SE 0.0065)",
+     "state_50": "+0.0015 (SE 0.0074)"
+    },
+    "N5": "-0.0181 (SE 0.0132), ratio 0.9986, left 80%: []",
+    "gates_failed": [
+     "T1_target_improves_by_more_than_1se",
+     "N1_county_annual_mae",
+     "N2_pooled_bias",
+     "N3_bias_by_type"
+    ],
+    "counts": {
+     "scored_origins": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+     ],
+     "independent_origin_years": 7,
+     "states": 50,
+     "state_rows": 646,
+     "county_rows": 38724
+    },
+    "result_file": "validation/sentiment/E149_result.json"
+   },
+   "note": "REJECT: production unchanged, goldens byte-identical. Failed: T1_target_improves_by_more_than_1se, N1_county_annual_mae, N2_pooled_bias, N3_bias_by_type. Scored once, alone, 2026-10-18, after the registration push (52030c3). Results pooled only (D-157: masked states pass/fail inside the pooled figures). Review notes (code-reviewer, after scoring): no N5 SE was NaN (the code's 0.0 fallback was never used); gates compare values rounded to 5 decimals - the only item within rounding of its tolerance is E-150 N4 county 80% (+0.00031 vs 0.00033), which does not change E-150's verdict (T1 fails). EP/CAL now imported from pipeline.e121_price_cost (same values; refactor after registration). Placebo values shown, not gating (D-191)."
   },
   {
    "id": "E-150",
@@ -5280,7 +5455,50 @@
    "disclosures": "Article views include news-driven spikes; CC0 data. Masked-state articles are inputs here (scored pass/fail only) and never shown on the panel. Signal values were computed (coverage checked) before registration; no outcome, fit or score was run or viewed.",
    "registered": "2026-10-18",
    "decisions": "D-193",
-   "decision": "pending"
+   "decision": "reject",
+   "before": {
+    "basis": "production (69d1e12, E-117 baseline), forecast years 1-2, scored origins 2018,2019,2020,2021,2022,2023,2024",
+    "state_annual_mae": 0.17545,
+    "county_annual_mae": 0.43141,
+    "county_abs_bias": 0.04875
+   },
+   "after": {
+    "T1_state_mae_change": "+0.0004 (SE 0.0005)",
+    "N1_county_mae_change": "-0.0001 (SE 0.0002)",
+    "N2_abs_bias_change": "-0.0002 (SE 0.0008)",
+    "N3": {
+     "rural": "+0.0001 (SE 0.0008)",
+     "suburban": "-0.0004 (SE 0.0015)",
+     "urban": "-0.0003 (SE 0.0052)"
+    },
+    "N4": {
+     "county_80": "+0.0003 (SE 0.0003)",
+     "county_50": "+0.0001 (SE 0.0006)",
+     "state_80": "+0.0015 (SE 0.0020)",
+     "state_50": "+0.0000 (SE 0.0031)"
+    },
+    "N5": "-0.0256 (SE 0.0316), ratio 0.998, left 80%: []",
+    "gates_failed": [
+     "T1_target_improves_by_more_than_1se"
+    ],
+    "counts": {
+     "scored_origins": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+     ],
+     "independent_origin_years": 7,
+     "states": 50,
+     "state_rows": 646,
+     "county_rows": 38724
+    },
+    "result_file": "validation/sentiment/E150_result.json"
+   },
+   "note": "REJECT: production unchanged, goldens byte-identical. Failed: T1_target_improves_by_more_than_1se. Scored once, alone, 2026-10-18, after the registration push (52030c3). Results pooled only (D-157: masked states pass/fail inside the pooled figures). Review notes (code-reviewer, after scoring): no N5 SE was NaN (the code's 0.0 fallback was never used); gates compare values rounded to 5 decimals - the only item within rounding of its tolerance is E-150 N4 county 80% (+0.00031 vs 0.00033), which does not change E-150's verdict (T1 fails). EP/CAL now imported from pipeline.e121_price_cost (same values; refactor after registration). Placebo values shown, not gating (D-191)."
   },
   {
    "id": "E-151",
@@ -5298,8 +5516,13 @@
    "disclosures": "National totals of raw BPS permits are inputs, not production outputs (D-157 does not apply); the count prints national figures only.",
    "registered": "2026-10-18",
    "decisions": "D-193",
-   "decision": "pending",
-   "amendment_d191": "Recorded 2026-10-18 after D-191: E-151 is a counting rule with no no-worse tolerance; any cycle test it allowed would take D-191's tolerance rule (one state-clustered SE of the candidate's own paired change, placebo value shown, not gating)."
+   "decision": "reject",
+   "amendment_d191": "Recorded 2026-10-18 after D-191: E-151 is a counting rule with no no-worse tolerance; any cycle test it allowed would take D-191's tolerance rule (one state-clustered SE of the candidate's own paired change, placebo value shown, not gating).",
+   "after": {
+    "result": "No source feasible: SCE, Wikipedia, Indeed and Household Pulse each C1 0/3 bust start years and C2 0/2 complete cycles (national turning points from 2000: trough 2000, peak 2005, trough 2009, peak 2021; no trough since). No cycle test designed or run.",
+    "result_file": "validation/sentiment/track_c.json"
+   },
+   "note": "Feasibility step closed: cycle tests skipped for all four sources (too few cycles in their coverage). Review fix after the count: the 'trough at F' clause is now applied explicitly (count unchanged)."
   }
  ]
 }

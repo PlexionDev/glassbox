@@ -1,0 +1,8017 @@
+{
+ "label": "Context only — not used in the forecast",
+ "decision_record": "D-193",
+ "about": "Current readings from four open sources, shown for context. None of them changes any estimate in Glassbox unless a pre-registered test adopts it (track A, E-146 to E-150). Readings are as published, except changes over a year and shares computed here (labelled).",
+ "masked_states_excluded": [
+  "MI",
+  "MT",
+  "NC",
+  "WA"
+ ],
+ "units": {
+  "job_postings": "Indeed Job Postings Index, seasonally adjusted, 1 Feb 2020 = 100; change in index points over about one year",
+  "expected_home_price_change": "median expected change in home prices over the next 12 months, percent (SCE, monthly)",
+  "behind_on_housing_payments": "percent of adults in renter or mortgaged-owner households not caught up on last month's payment (computed from HPS Housing Tables 1a and 1b)",
+  "article_views": "English Wikipedia page views of the article, last 12 complete months; change versus the 12 months before, percent",
+  "probability_of_buying_3y": "median reported percent chance of buying a home within three years (SCE Housing Survey)"
+ },
+ "national": {
+  "job_postings": {
+   "value": 104.2,
+   "change_1y_points": 2.9,
+   "date": "2026-10-09",
+   "source": "indeed_hiring_lab"
+  },
+  "expected_home_price_change": {
+   "value": 3.0,
+   "date": "2026-09",
+   "source": "nyfed_sce"
+  },
+  "probability_of_buying_3y": {
+   "value": 50.0,
+   "date": "SCE Housing Survey 2026",
+   "source": "nyfed_sce"
+  },
+  "stress_article_views": {
+   "value": 211989,
+   "change_pct": -21.0,
+   "date": "12 months to 2026-09",
+   "source": "wikimedia_pageviews",
+   "articles": [
+    "Foreclosure",
+    "Eviction",
+    "Short sale (real estate)",
+    "Deed in lieu of foreclosure",
+    "Negative equity",
+    "Strategic default",
+    "Homelessness in the United States",
+    "Loan modification in the United States"
+   ]
+  },
+  "demand_article_views": {
+   "value": 163416,
+   "change_pct": -59.1,
+   "date": "12 months to 2026-09",
+   "source": "wikimedia_pageviews",
+   "articles": [
+    "Mortgage loan",
+    "Down payment",
+    "Closing costs",
+    "Home inspection",
+    "Real estate broker",
+    "Adjustable-rate mortgage",
+    "Fixed-rate mortgage",
+    "Refinancing"
+   ]
+  },
+  "behind_on_housing_payments": {
+   "value": 9.5,
+   "date": "2024-08-20 to 2024-09-16",
+   "note": "survey ended September 2024",
+   "source": "census_household_pulse"
+  }
+ },
+ "states": [
+  {
+   "fips": "01",
+   "abbr": "AL",
+   "name": "Alabama",
+   "region": "South",
+   "readings": {
+    "job_postings": {
+     "value": 133.4,
+     "change_1y_points": 8.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.0,
+     "date": "2026-09",
+     "scope": "Census region (South)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 11.1,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 869714,
+     "change_pct": -59.6,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "02",
+   "abbr": "AK",
+   "name": "Alaska",
+   "region": "West",
+   "readings": {
+    "job_postings": {
+     "value": 160.7,
+     "change_1y_points": 6.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.8,
+     "date": "2026-09",
+     "scope": "Census region (West)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 8.9,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 1779540,
+     "change_pct": -33.9,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "04",
+   "abbr": "AZ",
+   "name": "Arizona",
+   "region": "West",
+   "readings": {
+    "job_postings": {
+     "value": 114.4,
+     "change_1y_points": 5.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.8,
+     "date": "2026-09",
+     "scope": "Census region (West)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 6.4,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 937142,
+     "change_pct": -19.4,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "05",
+   "abbr": "AR",
+   "name": "Arkansas",
+   "region": "South",
+   "readings": {
+    "job_postings": {
+     "value": 116.5,
+     "change_1y_points": -2.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.0,
+     "date": "2026-09",
+     "scope": "Census region (South)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 8.2,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 710430,
+     "change_pct": -20.2,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "06",
+   "abbr": "CA",
+   "name": "California",
+   "region": "West",
+   "readings": {
+    "job_postings": {
+     "value": 86.3,
+     "change_1y_points": 2.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.8,
+     "date": "2026-09",
+     "scope": "Census region (West)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 9.7,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 2658306,
+     "change_pct": -22.0,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "08",
+   "abbr": "CO",
+   "name": "Colorado",
+   "region": "West",
+   "readings": {
+    "job_postings": {
+     "value": 90.7,
+     "change_1y_points": 3.7,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.8,
+     "date": "2026-09",
+     "scope": "Census region (West)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 8.3,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 965967,
+     "change_pct": -15.8,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "09",
+   "abbr": "CT",
+   "name": "Connecticut",
+   "region": "Northeast",
+   "readings": {
+    "job_postings": {
+     "value": 110.4,
+     "change_1y_points": 2.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.0,
+     "date": "2026-09",
+     "scope": "Census region (Northeast)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 7.8,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 930278,
+     "change_pct": -15.2,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "10",
+   "abbr": "DE",
+   "name": "Delaware",
+   "region": "South",
+   "readings": {
+    "job_postings": {
+     "value": 102.0,
+     "change_1y_points": 1.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.0,
+     "date": "2026-09",
+     "scope": "Census region (South)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 13.4,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 708071,
+     "change_pct": -16.9,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "11",
+   "abbr": "DC",
+   "name": "Washington, D.C.",
+   "region": "South",
+   "readings": {
+    "job_postings": {
+     "value": 72.3,
+     "change_1y_points": 6.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.0,
+     "date": "2026-09",
+     "scope": "Census region (South)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 4.8,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 2530071,
+     "change_pct": -25.2,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "12",
+   "abbr": "FL",
+   "name": "Florida",
+   "region": "South",
+   "readings": {
+    "job_postings": {
+     "value": 107.6,
+     "change_1y_points": -0.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.0,
+     "date": "2026-09",
+     "scope": "Census region (South)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 11.9,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 1458093,
+     "change_pct": -22.2,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "13",
+   "abbr": "GA",
+   "name": "Georgia",
+   "region": "South",
+   "readings": {
+    "job_postings": {
+     "value": 119.0,
+     "change_1y_points": 2.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.0,
+     "date": "2026-09",
+     "scope": "Census region (South)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 12.0,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 1123523,
+     "change_pct": -19.7,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "15",
+   "abbr": "HI",
+   "name": "Hawaii",
+   "region": "West",
+   "readings": {
+    "job_postings": {
+     "value": 107.7,
+     "change_1y_points": -6.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.8,
+     "date": "2026-09",
+     "scope": "Census region (West)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 9.6,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 2854707,
+     "change_pct": -11.2,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "16",
+   "abbr": "ID",
+   "name": "Idaho",
+   "region": "West",
+   "readings": {
+    "job_postings": {
+     "value": 129.8,
+     "change_1y_points": 6.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.8,
+     "date": "2026-09",
+     "scope": "Census region (West)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 4.1,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 666928,
+     "change_pct": -13.1,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "17",
+   "abbr": "IL",
+   "name": "Illinois",
+   "region": "Midwest",
+   "readings": {
+    "job_postings": {
+     "value": 89.9,
+     "change_1y_points": 1.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.4,
+     "date": "2026-09",
+     "scope": "Census region (Midwest)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 11.8,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 938447,
+     "change_pct": -18.9,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "18",
+   "abbr": "IN",
+   "name": "Indiana",
+   "region": "Midwest",
+   "readings": {
+    "job_postings": {
+     "value": 96.0,
+     "change_1y_points": 2.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.4,
+     "date": "2026-09",
+     "scope": "Census region (Midwest)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 9.9,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 824496,
+     "change_pct": -12.9,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "19",
+   "abbr": "IA",
+   "name": "Iowa",
+   "region": "Midwest",
+   "readings": {
+    "job_postings": {
+     "value": 115.0,
+     "change_1y_points": 8.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.4,
+     "date": "2026-09",
+     "scope": "Census region (Midwest)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 6.1,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 680257,
+     "change_pct": -17.1,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "20",
+   "abbr": "KS",
+   "name": "Kansas",
+   "region": "Midwest",
+   "readings": {
+    "job_postings": {
+     "value": 116.4,
+     "change_1y_points": 7.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.4,
+     "date": "2026-09",
+     "scope": "Census region (Midwest)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 5.1,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 781419,
+     "change_pct": -9.1,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "21",
+   "abbr": "KY",
+   "name": "Kentucky",
+   "region": "South",
+   "readings": {
+    "job_postings": {
+     "value": 102.9,
+     "change_1y_points": 1.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.0,
+     "date": "2026-09",
+     "scope": "Census region (South)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 5.4,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 796219,
+     "change_pct": -14.0,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "22",
+   "abbr": "LA",
+   "name": "Louisiana",
+   "region": "South",
+   "readings": {
+    "job_postings": {
+     "value": 118.3,
+     "change_1y_points": 3.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.0,
+     "date": "2026-09",
+     "scope": "Census region (South)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 8.4,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 890932,
+     "change_pct": -17.5,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "23",
+   "abbr": "ME",
+   "name": "Maine",
+   "region": "Northeast",
+   "readings": {
+    "job_postings": {
+     "value": 116.3,
+     "change_1y_points": -3.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.0,
+     "date": "2026-09",
+     "scope": "Census region (Northeast)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 9.5,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 933097,
+     "change_pct": -17.0,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "24",
+   "abbr": "MD",
+   "name": "Maryland",
+   "region": "South",
+   "readings": {
+    "job_postings": {
+     "value": 88.1,
+     "change_1y_points": 2.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.0,
+     "date": "2026-09",
+     "scope": "Census region (South)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 9.7,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 932199,
+     "change_pct": -16.3,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "25",
+   "abbr": "MA",
+   "name": "Massachusetts",
+   "region": "Northeast",
+   "readings": {
+    "job_postings": {
+     "value": 87.5,
+     "change_1y_points": 1.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.0,
+     "date": "2026-09",
+     "scope": "Census region (Northeast)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 7.8,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 1276744,
+     "change_pct": -16.2,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "27",
+   "abbr": "MN",
+   "name": "Minnesota",
+   "region": "Midwest",
+   "readings": {
+    "job_postings": {
+     "value": 91.5,
+     "change_1y_points": 6.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.4,
+     "date": "2026-09",
+     "scope": "Census region (Midwest)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 5.9,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 1422133,
+     "change_pct": -6.6,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "28",
+   "abbr": "MS",
+   "name": "Mississippi",
+   "region": "South",
+   "readings": {
+    "job_postings": {
+     "value": 123.9,
+     "change_1y_points": 4.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.0,
+     "date": "2026-09",
+     "scope": "Census region (South)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 17.7,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 774311,
+     "change_pct": -17.0,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "29",
+   "abbr": "MO",
+   "name": "Missouri",
+   "region": "Midwest",
+   "readings": {
+    "job_postings": {
+     "value": 110.5,
+     "change_1y_points": 3.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.4,
+     "date": "2026-09",
+     "scope": "Census region (Midwest)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 4.7,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 980879,
+     "change_pct": -22.0,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "31",
+   "abbr": "NE",
+   "name": "Nebraska",
+   "region": "Midwest",
+   "readings": {
+    "job_postings": {
+     "value": 121.8,
+     "change_1y_points": 11.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.4,
+     "date": "2026-09",
+     "scope": "Census region (Midwest)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 7.1,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 647953,
+     "change_pct": -20.9,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "32",
+   "abbr": "NV",
+   "name": "Nevada",
+   "region": "West",
+   "readings": {
+    "job_postings": {
+     "value": 121.6,
+     "change_1y_points": 6.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.8,
+     "date": "2026-09",
+     "scope": "Census region (West)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 7.1,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 704037,
+     "change_pct": -21.1,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "33",
+   "abbr": "NH",
+   "name": "New Hampshire",
+   "region": "Northeast",
+   "readings": {
+    "job_postings": {
+     "value": 112.7,
+     "change_1y_points": 1.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.0,
+     "date": "2026-09",
+     "scope": "Census region (Northeast)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 6.8,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 785603,
+     "change_pct": -7.8,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "34",
+   "abbr": "NJ",
+   "name": "New Jersey",
+   "region": "Northeast",
+   "readings": {
+    "job_postings": {
+     "value": 91.8,
+     "change_1y_points": -2.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.0,
+     "date": "2026-09",
+     "scope": "Census region (Northeast)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 12.8,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 1233534,
+     "change_pct": -10.5,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "35",
+   "abbr": "NM",
+   "name": "New Mexico",
+   "region": "West",
+   "readings": {
+    "job_postings": {
+     "value": 112.1,
+     "change_1y_points": -6.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.8,
+     "date": "2026-09",
+     "scope": "Census region (West)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 8.6,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 1010041,
+     "change_pct": -16.1,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "36",
+   "abbr": "NY",
+   "name": "New York",
+   "region": "Northeast",
+   "readings": {
+    "job_postings": {
+     "value": 89.8,
+     "change_1y_points": 1.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.0,
+     "date": "2026-09",
+     "scope": "Census region (Northeast)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 12.9,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 1482230,
+     "change_pct": -9.4,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "38",
+   "abbr": "ND",
+   "name": "North Dakota",
+   "region": "Midwest",
+   "readings": {
+    "job_postings": {
+     "value": 131.6,
+     "change_1y_points": -2.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.4,
+     "date": "2026-09",
+     "scope": "Census region (Midwest)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 6.3,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 492767,
+     "change_pct": -18.9,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "39",
+   "abbr": "OH",
+   "name": "Ohio",
+   "region": "Midwest",
+   "readings": {
+    "job_postings": {
+     "value": 108.8,
+     "change_1y_points": 5.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.4,
+     "date": "2026-09",
+     "scope": "Census region (Midwest)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 7.4,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 1101341,
+     "change_pct": -23.0,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "40",
+   "abbr": "OK",
+   "name": "Oklahoma",
+   "region": "South",
+   "readings": {
+    "job_postings": {
+     "value": 115.1,
+     "change_1y_points": 2.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.0,
+     "date": "2026-09",
+     "scope": "Census region (South)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 7.4,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 892169,
+     "change_pct": -17.7,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "41",
+   "abbr": "OR",
+   "name": "Oregon",
+   "region": "West",
+   "readings": {
+    "job_postings": {
+     "value": 91.5,
+     "change_1y_points": -0.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.8,
+     "date": "2026-09",
+     "scope": "Census region (West)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 6.8,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 838989,
+     "change_pct": -18.3,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "42",
+   "abbr": "PA",
+   "name": "Pennsylvania",
+   "region": "Northeast",
+   "readings": {
+    "job_postings": {
+     "value": 99.9,
+     "change_1y_points": 2.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.0,
+     "date": "2026-09",
+     "scope": "Census region (Northeast)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 10.5,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 1399778,
+     "change_pct": -26.2,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "44",
+   "abbr": "RI",
+   "name": "Rhode Island",
+   "region": "Northeast",
+   "readings": {
+    "job_postings": {
+     "value": 111.1,
+     "change_1y_points": -0.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.0,
+     "date": "2026-09",
+     "scope": "Census region (Northeast)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 11.0,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 927573,
+     "change_pct": -13.4,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "45",
+   "abbr": "SC",
+   "name": "South Carolina",
+   "region": "South",
+   "readings": {
+    "job_postings": {
+     "value": 124.5,
+     "change_1y_points": -2.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.0,
+     "date": "2026-09",
+     "scope": "Census region (South)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 8.2,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 748926,
+     "change_pct": -6.7,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "46",
+   "abbr": "SD",
+   "name": "South Dakota",
+   "region": "Midwest",
+   "readings": {
+    "job_postings": {
+     "value": 144.5,
+     "change_1y_points": 5.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.4,
+     "date": "2026-09",
+     "scope": "Census region (Midwest)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 7.2,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 523606,
+     "change_pct": -18.4,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "47",
+   "abbr": "TN",
+   "name": "Tennessee",
+   "region": "South",
+   "readings": {
+    "job_postings": {
+     "value": 117.3,
+     "change_1y_points": 3.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.0,
+     "date": "2026-09",
+     "scope": "Census region (South)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 11.2,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 937624,
+     "change_pct": -10.1,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "48",
+   "abbr": "TX",
+   "name": "Texas",
+   "region": "South",
+   "readings": {
+    "job_postings": {
+     "value": 118.3,
+     "change_1y_points": 8.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.0,
+     "date": "2026-09",
+     "scope": "Census region (South)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 12.4,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 1885538,
+     "change_pct": -22.1,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "49",
+   "abbr": "UT",
+   "name": "Utah",
+   "region": "West",
+   "readings": {
+    "job_postings": {
+     "value": 102.3,
+     "change_1y_points": 8.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.8,
+     "date": "2026-09",
+     "scope": "Census region (West)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 8.0,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 954550,
+     "change_pct": -32.6,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "50",
+   "abbr": "VT",
+   "name": "Vermont",
+   "region": "Northeast",
+   "readings": {
+    "job_postings": {
+     "value": 106.8,
+     "change_1y_points": -4.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.0,
+     "date": "2026-09",
+     "scope": "Census region (Northeast)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 6.7,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 759690,
+     "change_pct": -21.0,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "51",
+   "abbr": "VA",
+   "name": "Virginia",
+   "region": "South",
+   "readings": {
+    "job_postings": {
+     "value": 101.5,
+     "change_1y_points": 3.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.0,
+     "date": "2026-09",
+     "scope": "Census region (South)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 10.9,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 1153466,
+     "change_pct": -9.1,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "54",
+   "abbr": "WV",
+   "name": "West Virginia",
+   "region": "South",
+   "readings": {
+    "job_postings": {
+     "value": 134.5,
+     "change_1y_points": -1.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.0,
+     "date": "2026-09",
+     "scope": "Census region (South)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 7.8,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 763257,
+     "change_pct": -17.5,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "55",
+   "abbr": "WI",
+   "name": "Wisconsin",
+   "region": "Midwest",
+   "readings": {
+    "job_postings": {
+     "value": 106.1,
+     "change_1y_points": 4.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.4,
+     "date": "2026-09",
+     "scope": "Census region (Midwest)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 6.4,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 936849,
+     "change_pct": -13.1,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  },
+  {
+   "fips": "56",
+   "abbr": "WY",
+   "name": "Wyoming",
+   "region": "West",
+   "readings": {
+    "job_postings": {
+     "value": 123.6,
+     "change_1y_points": 1.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "expected_home_price_change": {
+     "value": 3.8,
+     "date": "2026-09",
+     "scope": "Census region (West)",
+     "source": "nyfed_sce"
+    },
+    "behind_on_housing_payments": {
+     "value": 7.9,
+     "date": "2024-08-20 to 2024-09-16",
+     "note": "survey ended September 2024",
+     "source": "census_household_pulse"
+    },
+    "article_views": {
+     "value": 974592,
+     "change_pct": -20.2,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews"
+    }
+   }
+  }
+ ],
+ "metros": [
+  {
+   "cbsa": "10180",
+   "name": "Abilene, TX",
+   "readings": {
+    "job_postings": {
+     "value": 153.2,
+     "change_1y_points": 27.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "10420",
+   "name": "Akron, OH",
+   "readings": {
+    "job_postings": {
+     "value": 103.4,
+     "change_1y_points": 2.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "10460",
+   "name": "Alamogordo, NM",
+   "readings": {
+    "job_postings": {
+     "value": 90.6,
+     "change_1y_points": -4.7,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "10500",
+   "name": "Albany, GA",
+   "readings": {
+    "job_postings": {
+     "value": 122.2,
+     "change_1y_points": 0.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "10540",
+   "name": "Albany-Lebanon, OR",
+   "readings": {
+    "job_postings": {
+     "value": 113.6,
+     "change_1y_points": -2.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "10580",
+   "name": "Albany-Schenectady-Troy, NY",
+   "readings": {
+    "job_postings": {
+     "value": 98.4,
+     "change_1y_points": 2.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "10700",
+   "name": "Albertville, AL",
+   "readings": {
+    "job_postings": {
+     "value": 149.1,
+     "change_1y_points": 7.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "10740",
+   "name": "Albuquerque, NM",
+   "readings": {
+    "job_postings": {
+     "value": 115.9,
+     "change_1y_points": -10.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "10780",
+   "name": "Alexandria, LA",
+   "readings": {
+    "job_postings": {
+     "value": 119.6,
+     "change_1y_points": -1.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "10900",
+   "name": "Allentown-Bethlehem-Easton, PA-NJ",
+   "readings": {
+    "job_postings": {
+     "value": 103.0,
+     "change_1y_points": 6.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "article_views": {
+     "value": 97486,
+     "change_pct": -26.3,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews",
+     "article": "Lehigh Valley"
+    }
+   }
+  },
+  {
+   "cbsa": "11020",
+   "name": "Altoona, PA",
+   "readings": {
+    "job_postings": {
+     "value": 111.2,
+     "change_1y_points": -8.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "11100",
+   "name": "Amarillo, TX",
+   "readings": {
+    "job_postings": {
+     "value": 122.9,
+     "change_1y_points": 9.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "11180",
+   "name": "Ames, IA",
+   "readings": {
+    "job_postings": {
+     "value": 99.7,
+     "change_1y_points": 8.7,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "11260",
+   "name": "Anchorage, AK",
+   "readings": {
+    "job_postings": {
+     "value": 176.5,
+     "change_1y_points": 10.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "11500",
+   "name": "Anniston-Oxford, AL",
+   "readings": {
+    "job_postings": {
+     "value": 98.4,
+     "change_1y_points": 5.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "11540",
+   "name": "Appleton, WI",
+   "readings": {
+    "job_postings": {
+     "value": 101.2,
+     "change_1y_points": -2.7,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "11620",
+   "name": "Ardmore, OK",
+   "readings": {
+    "job_postings": {
+     "value": 82.2,
+     "change_1y_points": -0.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "11780",
+   "name": "Ashtabula, OH",
+   "readings": {
+    "job_postings": {
+     "value": 125.8,
+     "change_1y_points": -0.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "11820",
+   "name": "Astoria, OR",
+   "readings": {
+    "job_postings": {
+     "value": 116.5,
+     "change_1y_points": -4.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "11900",
+   "name": "Athens, OH",
+   "readings": {
+    "job_postings": {
+     "value": 121.0,
+     "change_1y_points": -2.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "12020",
+   "name": "Athens-Clarke County, GA",
+   "readings": {
+    "job_postings": {
+     "value": 121.8,
+     "change_1y_points": 0.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "12060",
+   "name": "Atlanta-Sandy Springs-Alpharetta, GA",
+   "readings": {
+    "job_postings": {
+     "value": 113.3,
+     "change_1y_points": 2.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "article_views": {
+     "value": 47485,
+     "change_pct": -38.6,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews",
+     "article": "Atlanta metropolitan area"
+    }
+   }
+  },
+  {
+   "cbsa": "12100",
+   "name": "Atlantic City-Hammonton, NJ",
+   "readings": {
+    "job_postings": {
+     "value": 91.5,
+     "change_1y_points": -2.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "12180",
+   "name": "Auburn, NY",
+   "readings": {
+    "job_postings": {
+     "value": 129.9,
+     "change_1y_points": 8.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "12220",
+   "name": "Auburn-Opelika, AL",
+   "readings": {
+    "job_postings": {
+     "value": 129.7,
+     "change_1y_points": -6.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "12260",
+   "name": "Augusta-Richmond County, GA-SC",
+   "readings": {
+    "job_postings": {
+     "value": 141.8,
+     "change_1y_points": 17.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "12300",
+   "name": "Augusta-Waterville, ME",
+   "readings": {
+    "job_postings": {
+     "value": 125.3,
+     "change_1y_points": -1.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "12420",
+   "name": "Austin-Round Rock-Georgetown, TX",
+   "readings": {
+    "job_postings": {
+     "value": 117.6,
+     "change_1y_points": 15.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "article_views": {
+     "value": 63491,
+     "change_pct": -11.3,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews",
+     "article": "Greater Austin"
+    }
+   }
+  },
+  {
+   "cbsa": "12540",
+   "name": "Bakersfield, CA",
+   "readings": {
+    "job_postings": {
+     "value": 96.5,
+     "change_1y_points": -0.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "12580",
+   "name": "Baltimore-Columbia-Towson, MD",
+   "readings": {
+    "job_postings": {
+     "value": 86.1,
+     "change_1y_points": 1.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "article_views": {
+     "value": 43793,
+     "change_pct": -11.9,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews",
+     "article": "Baltimore metropolitan area"
+    }
+   }
+  },
+  {
+   "cbsa": "12620",
+   "name": "Bangor, ME",
+   "readings": {
+    "job_postings": {
+     "value": 119.3,
+     "change_1y_points": 0.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "12660",
+   "name": "Baraboo, WI",
+   "readings": {
+    "job_postings": {
+     "value": 108.8,
+     "change_1y_points": 7.7,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "12700",
+   "name": "Barnstable Town, MA",
+   "readings": {
+    "job_postings": {
+     "value": 101.0,
+     "change_1y_points": -10.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "12740",
+   "name": "Barre, VT",
+   "readings": {
+    "job_postings": {
+     "value": 111.6,
+     "change_1y_points": -7.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "12860",
+   "name": "Batavia, NY",
+   "readings": {
+    "job_postings": {
+     "value": 47.4,
+     "change_1y_points": 2.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "12940",
+   "name": "Baton Rouge, LA",
+   "readings": {
+    "job_postings": {
+     "value": 121.1,
+     "change_1y_points": 3.7,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "13140",
+   "name": "Beaumont-Port Arthur, TX",
+   "readings": {
+    "job_postings": {
+     "value": 105.7,
+     "change_1y_points": 0.7,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "13180",
+   "name": "Beaver Dam, WI",
+   "readings": {
+    "job_postings": {
+     "value": 192.7,
+     "change_1y_points": -5.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "13220",
+   "name": "Beckley, WV",
+   "readings": {
+    "job_postings": {
+     "value": 163.0,
+     "change_1y_points": 10.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "13420",
+   "name": "Bemidji, MN",
+   "readings": {
+    "job_postings": {
+     "value": 129.2,
+     "change_1y_points": -2.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "13460",
+   "name": "Bend, OR",
+   "readings": {
+    "job_postings": {
+     "value": 119.0,
+     "change_1y_points": 0.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "13540",
+   "name": "Bennington, VT",
+   "readings": {
+    "job_postings": {
+     "value": 127.5,
+     "change_1y_points": -8.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "13780",
+   "name": "Binghamton, NY",
+   "readings": {
+    "job_postings": {
+     "value": 99.7,
+     "change_1y_points": 5.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "13820",
+   "name": "Birmingham-Hoover, AL",
+   "readings": {
+    "job_postings": {
+     "value": 116.4,
+     "change_1y_points": 7.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "13900",
+   "name": "Bismarck, ND",
+   "readings": {
+    "job_postings": {
+     "value": 146.6,
+     "change_1y_points": -7.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "13980",
+   "name": "Blacksburg-Christiansburg, VA",
+   "readings": {
+    "job_postings": {
+     "value": 110.8,
+     "change_1y_points": -3.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "14010",
+   "name": "Bloomington, IL",
+   "readings": {
+    "job_postings": {
+     "value": 98.8,
+     "change_1y_points": 11.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "14020",
+   "name": "Bloomington, IN",
+   "readings": {
+    "job_postings": {
+     "value": 97.8,
+     "change_1y_points": -1.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "14100",
+   "name": "Bloomsburg-Berwick, PA",
+   "readings": {
+    "job_postings": {
+     "value": 123.6,
+     "change_1y_points": 31.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "14140",
+   "name": "Bluefield, WV-VA",
+   "readings": {
+    "job_postings": {
+     "value": 130.9,
+     "change_1y_points": 8.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "14260",
+   "name": "Boise City, ID",
+   "readings": {
+    "job_postings": {
+     "value": 136.4,
+     "change_1y_points": 16.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "14460",
+   "name": "Boston-Cambridge-Newton, MA-NH",
+   "readings": {
+    "job_postings": {
+     "value": 83.8,
+     "change_1y_points": 3.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "article_views": {
+     "value": 253193,
+     "change_pct": -4.7,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews",
+     "article": "Greater Boston"
+    }
+   }
+  },
+  {
+   "cbsa": "14500",
+   "name": "Boulder, CO",
+   "readings": {
+    "job_postings": {
+     "value": 78.5,
+     "change_1y_points": 7.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "14540",
+   "name": "Bowling Green, KY",
+   "readings": {
+    "job_postings": {
+     "value": 104.3,
+     "change_1y_points": -4.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "14660",
+   "name": "Brainerd, MN",
+   "readings": {
+    "job_postings": {
+     "value": 131.5,
+     "change_1y_points": 14.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "14700",
+   "name": "Branson, MO",
+   "readings": {
+    "job_postings": {
+     "value": 106.0,
+     "change_1y_points": 5.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "14720",
+   "name": "Breckenridge, CO",
+   "readings": {
+    "job_postings": {
+     "value": 73.7,
+     "change_1y_points": 5.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "14780",
+   "name": "Brenham, TX",
+   "readings": {
+    "job_postings": {
+     "value": 116.1,
+     "change_1y_points": 8.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "14860",
+   "name": "Bridgeport-Stamford-Norwalk, CT",
+   "readings": {
+    "job_postings": {
+     "value": 105.0,
+     "change_1y_points": -1.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "15180",
+   "name": "Brownsville-Harlingen, TX",
+   "readings": {
+    "job_postings": {
+     "value": 116.0,
+     "change_1y_points": 1.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "15260",
+   "name": "Brunswick, GA",
+   "readings": {
+    "job_postings": {
+     "value": 123.1,
+     "change_1y_points": 9.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "15380",
+   "name": "Buffalo-Cheektowaga, NY",
+   "readings": {
+    "job_postings": {
+     "value": 96.6,
+     "change_1y_points": 3.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "15540",
+   "name": "Burlington-South Burlington, VT",
+   "readings": {
+    "job_postings": {
+     "value": 105.0,
+     "change_1y_points": -7.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "15660",
+   "name": "Calhoun, GA",
+   "readings": {
+    "job_postings": {
+     "value": 119.0,
+     "change_1y_points": 8.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "15680",
+   "name": "California-Lexington Park, MD",
+   "readings": {
+    "job_postings": {
+     "value": 90.0,
+     "change_1y_points": 12.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "15940",
+   "name": "Canton-Massillon, OH",
+   "readings": {
+    "job_postings": {
+     "value": 110.0,
+     "change_1y_points": -1.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "15980",
+   "name": "Cape Coral-Fort Myers, FL",
+   "readings": {
+    "job_postings": {
+     "value": 100.5,
+     "change_1y_points": -10.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "16020",
+   "name": "Cape Girardeau, MO-IL",
+   "readings": {
+    "job_postings": {
+     "value": 141.8,
+     "change_1y_points": 20.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "16060",
+   "name": "Carbondale-Marion, IL",
+   "readings": {
+    "job_postings": {
+     "value": 92.6,
+     "change_1y_points": -4.7,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "16100",
+   "name": "Carlsbad-Artesia, NM",
+   "readings": {
+    "job_postings": {
+     "value": 120.5,
+     "change_1y_points": 0.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "16180",
+   "name": "Carson City, NV",
+   "readings": {
+    "job_postings": {
+     "value": 139.6,
+     "change_1y_points": 14.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "16220",
+   "name": "Casper, WY",
+   "readings": {
+    "job_postings": {
+     "value": 137.5,
+     "change_1y_points": 17.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "16300",
+   "name": "Cedar Rapids, IA",
+   "readings": {
+    "job_postings": {
+     "value": 115.8,
+     "change_1y_points": 13.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "16540",
+   "name": "Chambersburg-Waynesboro, PA",
+   "readings": {
+    "job_postings": {
+     "value": 122.8,
+     "change_1y_points": 10.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "16580",
+   "name": "Champaign-Urbana, IL",
+   "readings": {
+    "job_postings": {
+     "value": 89.8,
+     "change_1y_points": -5.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "16620",
+   "name": "Charleston, WV",
+   "readings": {
+    "job_postings": {
+     "value": 146.4,
+     "change_1y_points": -26.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "16660",
+   "name": "Charleston-Mattoon, IL",
+   "readings": {
+    "job_postings": {
+     "value": 121.3,
+     "change_1y_points": -0.7,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "16700",
+   "name": "Charleston-North Charleston, SC",
+   "readings": {
+    "job_postings": {
+     "value": 119.4,
+     "change_1y_points": -6.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "16820",
+   "name": "Charlottesville, VA",
+   "readings": {
+    "job_postings": {
+     "value": 116.8,
+     "change_1y_points": 18.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "16860",
+   "name": "Chattanooga, TN-GA",
+   "readings": {
+    "job_postings": {
+     "value": 122.7,
+     "change_1y_points": 3.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "16940",
+   "name": "Cheyenne, WY",
+   "readings": {
+    "job_postings": {
+     "value": 121.0,
+     "change_1y_points": -0.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "16980",
+   "name": "Chicago-Naperville-Elgin, IL-IN-WI",
+   "readings": {
+    "job_postings": {
+     "value": 86.5,
+     "change_1y_points": 2.7,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "article_views": {
+     "value": 309328,
+     "change_pct": -17.0,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews",
+     "article": "Chicago metropolitan area"
+    }
+   }
+  },
+  {
+   "cbsa": "17020",
+   "name": "Chico, CA",
+   "readings": {
+    "job_postings": {
+     "value": 83.7,
+     "change_1y_points": -3.7,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "17060",
+   "name": "Chillicothe, OH",
+   "readings": {
+    "job_postings": {
+     "value": 127.3,
+     "change_1y_points": 19.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "17140",
+   "name": "Cincinnati, OH-KY-IN",
+   "readings": {
+    "job_postings": {
+     "value": 97.0,
+     "change_1y_points": 2.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "17220",
+   "name": "Clarksburg, WV",
+   "readings": {
+    "job_postings": {
+     "value": 132.8,
+     "change_1y_points": 5.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "17300",
+   "name": "Clarksville, TN-KY",
+   "readings": {
+    "job_postings": {
+     "value": 101.8,
+     "change_1y_points": 5.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "17420",
+   "name": "Cleveland, TN",
+   "readings": {
+    "job_postings": {
+     "value": 136.4,
+     "change_1y_points": 4.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "17460",
+   "name": "Cleveland-Elyria, OH",
+   "readings": {
+    "job_postings": {
+     "value": 105.3,
+     "change_1y_points": 3.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "article_views": {
+     "value": 69416,
+     "change_pct": -20.0,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews",
+     "article": "Greater Cleveland"
+    }
+   }
+  },
+  {
+   "cbsa": "17540",
+   "name": "Clinton, IA",
+   "readings": {
+    "job_postings": {
+     "value": 110.2,
+     "change_1y_points": 6.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "17580",
+   "name": "Clovis, NM",
+   "readings": {
+    "job_postings": {
+     "value": 90.3,
+     "change_1y_points": -6.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "17660",
+   "name": "Coeur d'Alene, ID",
+   "readings": {
+    "job_postings": {
+     "value": 108.8,
+     "change_1y_points": -16.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "17780",
+   "name": "College Station-Bryan, TX",
+   "readings": {
+    "job_postings": {
+     "value": 121.2,
+     "change_1y_points": 2.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "17820",
+   "name": "Colorado Springs, CO",
+   "readings": {
+    "job_postings": {
+     "value": 99.8,
+     "change_1y_points": -1.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "17860",
+   "name": "Columbia, MO",
+   "readings": {
+    "job_postings": {
+     "value": 122.0,
+     "change_1y_points": 7.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "17900",
+   "name": "Columbia, SC",
+   "readings": {
+    "job_postings": {
+     "value": 128.4,
+     "change_1y_points": -6.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "17980",
+   "name": "Columbus, GA-AL",
+   "readings": {
+    "job_postings": {
+     "value": 130.7,
+     "change_1y_points": -4.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "18020",
+   "name": "Columbus, IN",
+   "readings": {
+    "job_postings": {
+     "value": 90.0,
+     "change_1y_points": -3.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "18060",
+   "name": "Columbus, MS",
+   "readings": {
+    "job_postings": {
+     "value": 105.3,
+     "change_1y_points": 5.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "18140",
+   "name": "Columbus, OH",
+   "readings": {
+    "job_postings": {
+     "value": 113.3,
+     "change_1y_points": 10.7,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "18180",
+   "name": "Concord, NH",
+   "readings": {
+    "job_postings": {
+     "value": 120.9,
+     "change_1y_points": 0.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "18260",
+   "name": "Cookeville, TN",
+   "readings": {
+    "job_postings": {
+     "value": 117.0,
+     "change_1y_points": 4.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "18300",
+   "name": "Coos Bay, OR",
+   "readings": {
+    "job_postings": {
+     "value": 119.5,
+     "change_1y_points": -15.7,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "18500",
+   "name": "Corning, NY",
+   "readings": {
+    "job_postings": {
+     "value": 108.0,
+     "change_1y_points": 7.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "18580",
+   "name": "Corpus Christi, TX",
+   "readings": {
+    "job_postings": {
+     "value": 126.4,
+     "change_1y_points": 6.7,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "18660",
+   "name": "Cortland, NY",
+   "readings": {
+    "job_postings": {
+     "value": 88.3,
+     "change_1y_points": -4.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "18700",
+   "name": "Corvallis, OR",
+   "readings": {
+    "job_postings": {
+     "value": 73.5,
+     "change_1y_points": -5.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "18880",
+   "name": "Crestview-Fort Walton Beach-Destin, FL",
+   "readings": {
+    "job_postings": {
+     "value": 104.8,
+     "change_1y_points": 7.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "18980",
+   "name": "Cullman, AL",
+   "readings": {
+    "job_postings": {
+     "value": 196.6,
+     "change_1y_points": 13.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "19060",
+   "name": "Cumberland, MD-WV",
+   "readings": {
+    "job_postings": {
+     "value": 98.6,
+     "change_1y_points": -5.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "19100",
+   "name": "Dallas-Fort Worth-Arlington, TX",
+   "readings": {
+    "job_postings": {
+     "value": 113.8,
+     "change_1y_points": 9.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "article_views": {
+     "value": 436699,
+     "change_pct": -7.2,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews",
+     "article": "Dallas–Fort Worth metroplex"
+    }
+   }
+  },
+  {
+   "cbsa": "19140",
+   "name": "Dalton, GA",
+   "readings": {
+    "job_postings": {
+     "value": 117.1,
+     "change_1y_points": 8.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "19180",
+   "name": "Danville, IL",
+   "readings": {
+    "job_postings": {
+     "value": 91.8,
+     "change_1y_points": 5.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "19220",
+   "name": "Danville, KY",
+   "readings": {
+    "job_postings": {
+     "value": 94.6,
+     "change_1y_points": -2.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "19260",
+   "name": "Danville, VA",
+   "readings": {
+    "job_postings": {
+     "value": 122.2,
+     "change_1y_points": -8.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "19300",
+   "name": "Daphne-Fairhope-Foley, AL",
+   "readings": {
+    "job_postings": {
+     "value": 128.5,
+     "change_1y_points": 2.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "19340",
+   "name": "Davenport-Moline-Rock Island, IA-IL",
+   "readings": {
+    "job_postings": {
+     "value": 111.9,
+     "change_1y_points": -0.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "19430",
+   "name": "Dayton-Kettering, OH",
+   "readings": {
+    "job_postings": {
+     "value": 100.3,
+     "change_1y_points": 3.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "19460",
+   "name": "Decatur, AL",
+   "readings": {
+    "job_postings": {
+     "value": 153.5,
+     "change_1y_points": 5.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "19500",
+   "name": "Decatur, IL",
+   "readings": {
+    "job_postings": {
+     "value": 99.3,
+     "change_1y_points": -31.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "19660",
+   "name": "Deltona-Daytona Beach-Ormond Beach, FL",
+   "readings": {
+    "job_postings": {
+     "value": 108.8,
+     "change_1y_points": 0.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "19740",
+   "name": "Denver-Aurora-Lakewood, CO",
+   "readings": {
+    "job_postings": {
+     "value": 85.8,
+     "change_1y_points": 5.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "article_views": {
+     "value": 90182,
+     "change_pct": -12.5,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews",
+     "article": "Denver metropolitan area"
+    }
+   }
+  },
+  {
+   "cbsa": "19780",
+   "name": "Des Moines-West Des Moines, IA",
+   "readings": {
+    "job_postings": {
+     "value": 118.3,
+     "change_1y_points": 14.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "19860",
+   "name": "Dickinson, ND",
+   "readings": {
+    "job_postings": {
+     "value": 178.1,
+     "change_1y_points": 9.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "20020",
+   "name": "Dothan, AL",
+   "readings": {
+    "job_postings": {
+     "value": 136.2,
+     "change_1y_points": 11.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "20100",
+   "name": "Dover, DE",
+   "readings": {
+    "job_postings": {
+     "value": 111.7,
+     "change_1y_points": -3.7,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "20180",
+   "name": "DuBois, PA",
+   "readings": {
+    "job_postings": {
+     "value": 133.1,
+     "change_1y_points": 21.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "20140",
+   "name": "Dublin, GA",
+   "readings": {
+    "job_postings": {
+     "value": 157.9,
+     "change_1y_points": 0.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "20220",
+   "name": "Dubuque, IA",
+   "readings": {
+    "job_postings": {
+     "value": 107.2,
+     "change_1y_points": 7.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "20260",
+   "name": "Duluth, MN-WI",
+   "readings": {
+    "job_postings": {
+     "value": 114.2,
+     "change_1y_points": 0.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "20420",
+   "name": "Durango, CO",
+   "readings": {
+    "job_postings": {
+     "value": 104.5,
+     "change_1y_points": -5.7,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "20700",
+   "name": "East Stroudsburg, PA",
+   "readings": {
+    "job_postings": {
+     "value": 100.2,
+     "change_1y_points": -22.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "20660",
+   "name": "Easton, MD",
+   "readings": {
+    "job_postings": {
+     "value": 102.8,
+     "change_1y_points": 5.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "20740",
+   "name": "Eau Claire, WI",
+   "readings": {
+    "job_postings": {
+     "value": 95.2,
+     "change_1y_points": -1.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "20780",
+   "name": "Edwards, CO",
+   "readings": {
+    "job_postings": {
+     "value": 84.8,
+     "change_1y_points": 3.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "20820",
+   "name": "Effingham, IL",
+   "readings": {
+    "job_postings": {
+     "value": 94.8,
+     "change_1y_points": -1.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "20940",
+   "name": "El Centro, CA",
+   "readings": {
+    "job_postings": {
+     "value": 97.3,
+     "change_1y_points": -15.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "21340",
+   "name": "El Paso, TX",
+   "readings": {
+    "job_postings": {
+     "value": 122.3,
+     "change_1y_points": 8.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "21060",
+   "name": "Elizabethtown-Fort Knox, KY",
+   "readings": {
+    "job_postings": {
+     "value": 114.5,
+     "change_1y_points": 2.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "21140",
+   "name": "Elkhart-Goshen, IN",
+   "readings": {
+    "job_postings": {
+     "value": 113.7,
+     "change_1y_points": -12.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "21220",
+   "name": "Elko, NV",
+   "readings": {
+    "job_postings": {
+     "value": 189.1,
+     "change_1y_points": 48.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "21300",
+   "name": "Elmira, NY",
+   "readings": {
+    "job_postings": {
+     "value": 90.3,
+     "change_1y_points": 2.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "21420",
+   "name": "Enid, OK",
+   "readings": {
+    "job_postings": {
+     "value": 110.4,
+     "change_1y_points": 1.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "21500",
+   "name": "Erie, PA",
+   "readings": {
+    "job_postings": {
+     "value": 133.8,
+     "change_1y_points": 11.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "21580",
+   "name": "Española, NM",
+   "readings": {
+    "job_postings": {
+     "value": 107.2,
+     "change_1y_points": -1.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "21660",
+   "name": "Eugene-Springfield, OR",
+   "readings": {
+    "job_postings": {
+     "value": 94.4,
+     "change_1y_points": -11.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "21700",
+   "name": "Eureka-Arcata, CA",
+   "readings": {
+    "job_postings": {
+     "value": 84.8,
+     "change_1y_points": -10.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "21780",
+   "name": "Evansville, IN-KY",
+   "readings": {
+    "job_postings": {
+     "value": 107.8,
+     "change_1y_points": 0.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "21820",
+   "name": "Fairbanks, AK",
+   "readings": {
+    "job_postings": {
+     "value": 118.6,
+     "change_1y_points": -0.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "22020",
+   "name": "Fargo, ND-MN",
+   "readings": {
+    "job_postings": {
+     "value": 115.0,
+     "change_1y_points": 1.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "22060",
+   "name": "Faribault-Northfield, MN",
+   "readings": {
+    "job_postings": {
+     "value": 94.3,
+     "change_1y_points": 4.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "22100",
+   "name": "Farmington, MO",
+   "readings": {
+    "job_postings": {
+     "value": 124.7,
+     "change_1y_points": 1.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "22140",
+   "name": "Farmington, NM",
+   "readings": {
+    "job_postings": {
+     "value": 126.3,
+     "change_1y_points": -11.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "22220",
+   "name": "Fayetteville-Springdale-Rogers, AR",
+   "readings": {
+    "job_postings": {
+     "value": 118.0,
+     "change_1y_points": 3.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "22300",
+   "name": "Findlay, OH",
+   "readings": {
+    "job_postings": {
+     "value": 119.7,
+     "change_1y_points": 13.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "22380",
+   "name": "Flagstaff, AZ",
+   "readings": {
+    "job_postings": {
+     "value": 83.4,
+     "change_1y_points": -7.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "22500",
+   "name": "Florence, SC",
+   "readings": {
+    "job_postings": {
+     "value": 110.5,
+     "change_1y_points": -15.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "22520",
+   "name": "Florence-Muscle Shoals, AL",
+   "readings": {
+    "job_postings": {
+     "value": 150.8,
+     "change_1y_points": 12.7,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "22540",
+   "name": "Fond du Lac, WI",
+   "readings": {
+    "job_postings": {
+     "value": 123.0,
+     "change_1y_points": 2.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "22660",
+   "name": "Fort Collins, CO",
+   "readings": {
+    "job_postings": {
+     "value": 86.8,
+     "change_1y_points": 1.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "22700",
+   "name": "Fort Dodge, IA",
+   "readings": {
+    "job_postings": {
+     "value": 113.2,
+     "change_1y_points": -11.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "22900",
+   "name": "Fort Smith, AR-OK",
+   "readings": {
+    "job_postings": {
+     "value": 97.6,
+     "change_1y_points": -1.7,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "23060",
+   "name": "Fort Wayne, IN",
+   "readings": {
+    "job_postings": {
+     "value": 113.8,
+     "change_1y_points": 6.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "23180",
+   "name": "Frankfort, KY",
+   "readings": {
+    "job_postings": {
+     "value": 121.9,
+     "change_1y_points": 4.7,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "23380",
+   "name": "Fremont, OH",
+   "readings": {
+    "job_postings": {
+     "value": 137.0,
+     "change_1y_points": 19.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "23420",
+   "name": "Fresno, CA",
+   "readings": {
+    "job_postings": {
+     "value": 100.5,
+     "change_1y_points": -6.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "23460",
+   "name": "Gadsden, AL",
+   "readings": {
+    "job_postings": {
+     "value": 119.4,
+     "change_1y_points": 5.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "23500",
+   "name": "Gaffney, SC",
+   "readings": {
+    "job_postings": {
+     "value": 94.9,
+     "change_1y_points": 3.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "23540",
+   "name": "Gainesville, FL",
+   "readings": {
+    "job_postings": {
+     "value": 103.2,
+     "change_1y_points": 1.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "23580",
+   "name": "Gainesville, GA",
+   "readings": {
+    "job_postings": {
+     "value": 112.8,
+     "change_1y_points": 2.7,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "23700",
+   "name": "Gallup, NM",
+   "readings": {
+    "job_postings": {
+     "value": 83.1,
+     "change_1y_points": -11.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "23780",
+   "name": "Garden City, KS",
+   "readings": {
+    "job_postings": {
+     "value": 109.1,
+     "change_1y_points": -7.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "23820",
+   "name": "Gardnerville Ranchos, NV",
+   "readings": {
+    "job_postings": {
+     "value": 101.0,
+     "change_1y_points": -20.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "23860",
+   "name": "Georgetown, SC",
+   "readings": {
+    "job_postings": {
+     "value": 88.8,
+     "change_1y_points": -18.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "23900",
+   "name": "Gettysburg, PA",
+   "readings": {
+    "job_postings": {
+     "value": 98.3,
+     "change_1y_points": -4.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "23940",
+   "name": "Gillette, WY",
+   "readings": {
+    "job_postings": {
+     "value": 118.4,
+     "change_1y_points": -18.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "23980",
+   "name": "Glasgow, KY",
+   "readings": {
+    "job_postings": {
+     "value": 96.3,
+     "change_1y_points": -12.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "24020",
+   "name": "Glens Falls, NY",
+   "readings": {
+    "job_postings": {
+     "value": 104.9,
+     "change_1y_points": 6.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "24060",
+   "name": "Glenwood Springs, CO",
+   "readings": {
+    "job_postings": {
+     "value": 117.9,
+     "change_1y_points": -14.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "24180",
+   "name": "Granbury, TX",
+   "readings": {
+    "job_postings": {
+     "value": 150.6,
+     "change_1y_points": 28.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "24220",
+   "name": "Grand Forks, ND-MN",
+   "readings": {
+    "job_postings": {
+     "value": 130.9,
+     "change_1y_points": 5.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "24260",
+   "name": "Grand Island, NE",
+   "readings": {
+    "job_postings": {
+     "value": 128.3,
+     "change_1y_points": -8.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "24300",
+   "name": "Grand Junction, CO",
+   "readings": {
+    "job_postings": {
+     "value": 121.3,
+     "change_1y_points": 3.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "24420",
+   "name": "Grants Pass, OR",
+   "readings": {
+    "job_postings": {
+     "value": 103.2,
+     "change_1y_points": -18.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "24540",
+   "name": "Greeley, CO",
+   "readings": {
+    "job_postings": {
+     "value": 117.7,
+     "change_1y_points": 13.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "24580",
+   "name": "Green Bay, WI",
+   "readings": {
+    "job_postings": {
+     "value": 113.9,
+     "change_1y_points": 5.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "24620",
+   "name": "Greeneville, TN",
+   "readings": {
+    "job_postings": {
+     "value": 133.9,
+     "change_1y_points": 8.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "24860",
+   "name": "Greenville-Anderson, SC",
+   "readings": {
+    "job_postings": {
+     "value": 129.1,
+     "change_1y_points": 6.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "24940",
+   "name": "Greenwood, SC",
+   "readings": {
+    "job_postings": {
+     "value": 145.0,
+     "change_1y_points": 12.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "25060",
+   "name": "Gulfport-Biloxi, MS",
+   "readings": {
+    "job_postings": {
+     "value": 124.5,
+     "change_1y_points": 12.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "25180",
+   "name": "Hagerstown-Martinsburg, MD-WV",
+   "readings": {
+    "job_postings": {
+     "value": 122.5,
+     "change_1y_points": 9.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "25220",
+   "name": "Hammond, LA",
+   "readings": {
+    "job_postings": {
+     "value": 132.4,
+     "change_1y_points": -7.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "25260",
+   "name": "Hanford-Corcoran, CA",
+   "readings": {
+    "job_postings": {
+     "value": 104.9,
+     "change_1y_points": -15.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "25420",
+   "name": "Harrisburg-Carlisle, PA",
+   "readings": {
+    "job_postings": {
+     "value": 99.9,
+     "change_1y_points": 1.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "article_views": {
+     "value": 11492,
+     "change_pct": -40.7,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews",
+     "article": "Harrisburg–Carlisle metropolitan statistical area"
+    }
+   }
+  },
+  {
+   "cbsa": "25500",
+   "name": "Harrisonburg, VA",
+   "readings": {
+    "job_postings": {
+     "value": 118.4,
+     "change_1y_points": 2.7,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "25540",
+   "name": "Hartford-East Hartford-Middletown, CT",
+   "readings": {
+    "job_postings": {
+     "value": 106.8,
+     "change_1y_points": 3.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "25620",
+   "name": "Hattiesburg, MS",
+   "readings": {
+    "job_postings": {
+     "value": 115.9,
+     "change_1y_points": -2.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "25720",
+   "name": "Heber, UT",
+   "readings": {
+    "job_postings": {
+     "value": 99.4,
+     "change_1y_points": 7.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "25840",
+   "name": "Hermiston-Pendleton, OR",
+   "readings": {
+    "job_postings": {
+     "value": 186.7,
+     "change_1y_points": 58.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "25900",
+   "name": "Hilo, HI",
+   "readings": {
+    "job_postings": {
+     "value": 153.7,
+     "change_1y_points": -10.7,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "25940",
+   "name": "Hilton Head Island-Bluffton, SC",
+   "readings": {
+    "job_postings": {
+     "value": 117.0,
+     "change_1y_points": -6.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "25980",
+   "name": "Hinesville, GA",
+   "readings": {
+    "job_postings": {
+     "value": 161.6,
+     "change_1y_points": 6.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "26020",
+   "name": "Hobbs, NM",
+   "readings": {
+    "job_postings": {
+     "value": 111.4,
+     "change_1y_points": 0.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "26140",
+   "name": "Homosassa Springs, FL",
+   "readings": {
+    "job_postings": {
+     "value": 107.7,
+     "change_1y_points": -5.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "26300",
+   "name": "Hot Springs, AR",
+   "readings": {
+    "job_postings": {
+     "value": 115.4,
+     "change_1y_points": 3.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "26380",
+   "name": "Houma-Thibodaux, LA",
+   "readings": {
+    "job_postings": {
+     "value": 148.2,
+     "change_1y_points": 15.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "26420",
+   "name": "Houston-The Woodlands-Sugar Land, TX",
+   "readings": {
+    "job_postings": {
+     "value": 116.2,
+     "change_1y_points": 5.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "article_views": {
+     "value": 163540,
+     "change_pct": -11.6,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews",
+     "article": "Greater Houston"
+    }
+   }
+  },
+  {
+   "cbsa": "26460",
+   "name": "Hudson, NY",
+   "readings": {
+    "job_postings": {
+     "value": 77.5,
+     "change_1y_points": -3.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "26580",
+   "name": "Huntington-Ashland, WV-KY-OH",
+   "readings": {
+    "job_postings": {
+     "value": 149.1,
+     "change_1y_points": -1.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "26620",
+   "name": "Huntsville, AL",
+   "readings": {
+    "job_postings": {
+     "value": 156.6,
+     "change_1y_points": 22.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "26660",
+   "name": "Huntsville, TX",
+   "readings": {
+    "job_postings": {
+     "value": 132.3,
+     "change_1y_points": 6.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "26740",
+   "name": "Hutchinson, KS",
+   "readings": {
+    "job_postings": {
+     "value": 112.3,
+     "change_1y_points": 9.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "26820",
+   "name": "Idaho Falls, ID",
+   "readings": {
+    "job_postings": {
+     "value": 115.6,
+     "change_1y_points": -0.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "26860",
+   "name": "Indiana, PA",
+   "readings": {
+    "job_postings": {
+     "value": 114.0,
+     "change_1y_points": -10.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "26900",
+   "name": "Indianapolis-Carmel-Anderson, IN",
+   "readings": {
+    "job_postings": {
+     "value": 106.9,
+     "change_1y_points": 4.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "26980",
+   "name": "Iowa City, IA",
+   "readings": {
+    "job_postings": {
+     "value": 120.4,
+     "change_1y_points": -2.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "27060",
+   "name": "Ithaca, NY",
+   "readings": {
+    "job_postings": {
+     "value": 92.3,
+     "change_1y_points": 7.7,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "27140",
+   "name": "Jackson, MS",
+   "readings": {
+    "job_postings": {
+     "value": 136.7,
+     "change_1y_points": -0.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "27180",
+   "name": "Jackson, TN",
+   "readings": {
+    "job_postings": {
+     "value": 121.9,
+     "change_1y_points": -5.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "27220",
+   "name": "Jackson, WY-ID",
+   "readings": {
+    "job_postings": {
+     "value": 88.5,
+     "change_1y_points": -4.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "27260",
+   "name": "Jacksonville, FL",
+   "readings": {
+    "job_postings": {
+     "value": 104.4,
+     "change_1y_points": -0.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "27460",
+   "name": "Jamestown-Dunkirk-Fredonia, NY",
+   "readings": {
+    "job_postings": {
+     "value": 108.2,
+     "change_1y_points": -7.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "27500",
+   "name": "Janesville-Beloit, WI",
+   "readings": {
+    "job_postings": {
+     "value": 115.0,
+     "change_1y_points": 9.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "27540",
+   "name": "Jasper, IN",
+   "readings": {
+    "job_postings": {
+     "value": 115.5,
+     "change_1y_points": -2.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "27620",
+   "name": "Jefferson City, MO",
+   "readings": {
+    "job_postings": {
+     "value": 132.5,
+     "change_1y_points": -0.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "27600",
+   "name": "Jefferson, GA",
+   "readings": {
+    "job_postings": {
+     "value": 131.6,
+     "change_1y_points": 3.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "27740",
+   "name": "Johnson City, TN",
+   "readings": {
+    "job_postings": {
+     "value": 115.7,
+     "change_1y_points": 2.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "27780",
+   "name": "Johnstown, PA",
+   "readings": {
+    "job_postings": {
+     "value": 117.4,
+     "change_1y_points": 3.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "27860",
+   "name": "Jonesboro, AR",
+   "readings": {
+    "job_postings": {
+     "value": 98.8,
+     "change_1y_points": 0.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "27900",
+   "name": "Joplin, MO",
+   "readings": {
+    "job_postings": {
+     "value": 102.4,
+     "change_1y_points": 5.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "27940",
+   "name": "Juneau, AK",
+   "readings": {
+    "job_postings": {
+     "value": 197.8,
+     "change_1y_points": -10.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "27980",
+   "name": "Kahului-Wailuku-Lahaina, HI",
+   "readings": {
+    "job_postings": {
+     "value": 104.1,
+     "change_1y_points": -12.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "28100",
+   "name": "Kankakee, IL",
+   "readings": {
+    "job_postings": {
+     "value": 111.2,
+     "change_1y_points": 20.7,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "28140",
+   "name": "Kansas City, MO-KS",
+   "readings": {
+    "job_postings": {
+     "value": 107.2,
+     "change_1y_points": 7.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "28180",
+   "name": "Kapaa, HI",
+   "readings": {
+    "job_postings": {
+     "value": 124.5,
+     "change_1y_points": -14.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "28260",
+   "name": "Kearney, NE",
+   "readings": {
+    "job_postings": {
+     "value": 126.9,
+     "change_1y_points": 1.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "28300",
+   "name": "Keene, NH",
+   "readings": {
+    "job_postings": {
+     "value": 118.8,
+     "change_1y_points": -6.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "28500",
+   "name": "Kerrville, TX",
+   "readings": {
+    "job_postings": {
+     "value": 138.5,
+     "change_1y_points": -2.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "28580",
+   "name": "Key West, FL",
+   "readings": {
+    "job_postings": {
+     "value": 95.0,
+     "change_1y_points": -1.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "28660",
+   "name": "Killeen-Temple, TX",
+   "readings": {
+    "job_postings": {
+     "value": 136.3,
+     "change_1y_points": 9.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "28700",
+   "name": "Kingsport-Bristol, TN-VA",
+   "readings": {
+    "job_postings": {
+     "value": 128.4,
+     "change_1y_points": 8.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "28740",
+   "name": "Kingston, NY",
+   "readings": {
+    "job_postings": {
+     "value": 98.7,
+     "change_1y_points": 2.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "28900",
+   "name": "Klamath Falls, OR",
+   "readings": {
+    "job_postings": {
+     "value": 115.8,
+     "change_1y_points": -8.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "28940",
+   "name": "Knoxville, TN",
+   "readings": {
+    "job_postings": {
+     "value": 123.9,
+     "change_1y_points": 3.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "29020",
+   "name": "Kokomo, IN",
+   "readings": {
+    "job_postings": {
+     "value": 101.4,
+     "change_1y_points": -0.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "29100",
+   "name": "La Crosse-Onalaska, WI-MN",
+   "readings": {
+    "job_postings": {
+     "value": 110.6,
+     "change_1y_points": 0.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "29300",
+   "name": "LaGrange, GA-AL",
+   "readings": {
+    "job_postings": {
+     "value": 156.6,
+     "change_1y_points": 5.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "29060",
+   "name": "Laconia, NH",
+   "readings": {
+    "job_postings": {
+     "value": 122.0,
+     "change_1y_points": 4.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "29180",
+   "name": "Lafayette, LA",
+   "readings": {
+    "job_postings": {
+     "value": 123.5,
+     "change_1y_points": 4.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "29200",
+   "name": "Lafayette-West Lafayette, IN",
+   "readings": {
+    "job_postings": {
+     "value": 97.8,
+     "change_1y_points": 4.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "29340",
+   "name": "Lake Charles, LA",
+   "readings": {
+    "job_postings": {
+     "value": 128.5,
+     "change_1y_points": 18.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "29380",
+   "name": "Lake City, FL",
+   "readings": {
+    "job_postings": {
+     "value": 120.0,
+     "change_1y_points": -8.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "29420",
+   "name": "Lake Havasu City-Kingman, AZ",
+   "readings": {
+    "job_postings": {
+     "value": 136.6,
+     "change_1y_points": 6.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "29460",
+   "name": "Lakeland-Winter Haven, FL",
+   "readings": {
+    "job_postings": {
+     "value": 118.5,
+     "change_1y_points": -8.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "29540",
+   "name": "Lancaster, PA",
+   "readings": {
+    "job_postings": {
+     "value": 107.5,
+     "change_1y_points": 2.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "29660",
+   "name": "Laramie, WY",
+   "readings": {
+    "job_postings": {
+     "value": 103.5,
+     "change_1y_points": 2.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "29700",
+   "name": "Laredo, TX",
+   "readings": {
+    "job_postings": {
+     "value": 118.0,
+     "change_1y_points": -1.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "29740",
+   "name": "Las Cruces, NM",
+   "readings": {
+    "job_postings": {
+     "value": 120.4,
+     "change_1y_points": 0.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "29820",
+   "name": "Las Vegas-Henderson-Paradise, NV",
+   "readings": {
+    "job_postings": {
+     "value": 112.9,
+     "change_1y_points": 0.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "article_views": {
+     "value": 147071,
+     "change_pct": -12.9,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews",
+     "article": "Las Vegas Valley"
+    }
+   }
+  },
+  {
+   "cbsa": "29860",
+   "name": "Laurel, MS",
+   "readings": {
+    "job_postings": {
+     "value": 111.0,
+     "change_1y_points": -13.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "29940",
+   "name": "Lawrence, KS",
+   "readings": {
+    "job_postings": {
+     "value": 111.1,
+     "change_1y_points": -5.7,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "30020",
+   "name": "Lawton, OK",
+   "readings": {
+    "job_postings": {
+     "value": 126.7,
+     "change_1y_points": -7.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "30100",
+   "name": "Lebanon, NH-VT",
+   "readings": {
+    "job_postings": {
+     "value": 110.6,
+     "change_1y_points": -3.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "30140",
+   "name": "Lebanon, PA",
+   "readings": {
+    "job_postings": {
+     "value": 121.9,
+     "change_1y_points": 1.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "30340",
+   "name": "Lewiston-Auburn, ME",
+   "readings": {
+    "job_postings": {
+     "value": 109.1,
+     "change_1y_points": -6.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "30460",
+   "name": "Lexington-Fayette, KY",
+   "readings": {
+    "job_postings": {
+     "value": 109.7,
+     "change_1y_points": 1.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "30620",
+   "name": "Lima, OH",
+   "readings": {
+    "job_postings": {
+     "value": 104.0,
+     "change_1y_points": -2.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "30700",
+   "name": "Lincoln, NE",
+   "readings": {
+    "job_postings": {
+     "value": 118.6,
+     "change_1y_points": 9.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "30780",
+   "name": "Little Rock-North Little Rock-Conway, AR",
+   "readings": {
+    "job_postings": {
+     "value": 119.2,
+     "change_1y_points": -4.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "30860",
+   "name": "Logan, UT-ID",
+   "readings": {
+    "job_postings": {
+     "value": 92.0,
+     "change_1y_points": 1.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "30940",
+   "name": "London, KY",
+   "readings": {
+    "job_postings": {
+     "value": 107.8,
+     "change_1y_points": 8.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "30980",
+   "name": "Longview, TX",
+   "readings": {
+    "job_postings": {
+     "value": 149.6,
+     "change_1y_points": 6.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "31060",
+   "name": "Los Alamos, NM",
+   "readings": {
+    "job_postings": {
+     "value": 126.6,
+     "change_1y_points": 8.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "31080",
+   "name": "Los Angeles-Long Beach-Anaheim, CA",
+   "readings": {
+    "job_postings": {
+     "value": 84.8,
+     "change_1y_points": -1.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "article_views": {
+     "value": 425260,
+     "change_pct": -29.0,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews",
+     "article": "Greater Los Angeles"
+    }
+   }
+  },
+  {
+   "cbsa": "31140",
+   "name": "Louisville/Jefferson County, KY-IN",
+   "readings": {
+    "job_postings": {
+     "value": 89.0,
+     "change_1y_points": -2.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "31180",
+   "name": "Lubbock, TX",
+   "readings": {
+    "job_postings": {
+     "value": 101.4,
+     "change_1y_points": 5.7,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "31260",
+   "name": "Lufkin, TX",
+   "readings": {
+    "job_postings": {
+     "value": 112.7,
+     "change_1y_points": 3.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "31340",
+   "name": "Lynchburg, VA",
+   "readings": {
+    "job_postings": {
+     "value": 137.2,
+     "change_1y_points": 2.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "31420",
+   "name": "Macon-Bibb County, GA",
+   "readings": {
+    "job_postings": {
+     "value": 145.2,
+     "change_1y_points": 5.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "31460",
+   "name": "Madera, CA",
+   "readings": {
+    "job_postings": {
+     "value": 103.1,
+     "change_1y_points": -12.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "31540",
+   "name": "Madison, WI",
+   "readings": {
+    "job_postings": {
+     "value": 93.7,
+     "change_1y_points": 7.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "31580",
+   "name": "Madisonville, KY",
+   "readings": {
+    "job_postings": {
+     "value": 92.7,
+     "change_1y_points": -4.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "31700",
+   "name": "Manchester-Nashua, NH",
+   "readings": {
+    "job_postings": {
+     "value": 108.6,
+     "change_1y_points": 1.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "31740",
+   "name": "Manhattan, KS",
+   "readings": {
+    "job_postings": {
+     "value": 107.0,
+     "change_1y_points": 14.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "31820",
+   "name": "Manitowoc, WI",
+   "readings": {
+    "job_postings": {
+     "value": 121.4,
+     "change_1y_points": 11.7,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "31860",
+   "name": "Mankato, MN",
+   "readings": {
+    "job_postings": {
+     "value": 111.0,
+     "change_1y_points": 10.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "31900",
+   "name": "Mansfield, OH",
+   "readings": {
+    "job_postings": {
+     "value": 129.1,
+     "change_1y_points": 2.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "31930",
+   "name": "Marietta, OH",
+   "readings": {
+    "job_postings": {
+     "value": 124.2,
+     "change_1y_points": -1.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "31980",
+   "name": "Marion, IN",
+   "readings": {
+    "job_postings": {
+     "value": 106.2,
+     "change_1y_points": 3.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "32020",
+   "name": "Marion, OH",
+   "readings": {
+    "job_postings": {
+     "value": 125.4,
+     "change_1y_points": 5.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "32300",
+   "name": "Martinsville, VA",
+   "readings": {
+    "job_postings": {
+     "value": 101.6,
+     "change_1y_points": -10.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "32380",
+   "name": "Mason City, IA",
+   "readings": {
+    "job_postings": {
+     "value": 103.7,
+     "change_1y_points": 10.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "32580",
+   "name": "McAllen-Edinburg-Mission, TX",
+   "readings": {
+    "job_postings": {
+     "value": 135.2,
+     "change_1y_points": -0.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "32740",
+   "name": "Meadville, PA",
+   "readings": {
+    "job_postings": {
+     "value": 138.5,
+     "change_1y_points": 5.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "32780",
+   "name": "Medford, OR",
+   "readings": {
+    "job_postings": {
+     "value": 98.2,
+     "change_1y_points": -1.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "32820",
+   "name": "Memphis, TN-MS-AR",
+   "readings": {
+    "job_postings": {
+     "value": 108.1,
+     "change_1y_points": 3.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "32900",
+   "name": "Merced, CA",
+   "readings": {
+    "job_postings": {
+     "value": 106.3,
+     "change_1y_points": 4.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "32940",
+   "name": "Meridian, MS",
+   "readings": {
+    "job_postings": {
+     "value": 139.6,
+     "change_1y_points": 0.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "33100",
+   "name": "Miami-Fort Lauderdale-Pompano Beach, FL",
+   "readings": {
+    "job_postings": {
+     "value": 109.3,
+     "change_1y_points": 0.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "article_views": {
+     "value": 229967,
+     "change_pct": -16.9,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews",
+     "article": "Miami metropolitan area"
+    }
+   }
+  },
+  {
+   "cbsa": "33140",
+   "name": "Michigan City-La Porte, IN",
+   "readings": {
+    "job_postings": {
+     "value": 122.2,
+     "change_1y_points": 6.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "33260",
+   "name": "Midland, TX",
+   "readings": {
+    "job_postings": {
+     "value": 117.6,
+     "change_1y_points": 14.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "33300",
+   "name": "Milledgeville, GA",
+   "readings": {
+    "job_postings": {
+     "value": 98.2,
+     "change_1y_points": -14.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "33340",
+   "name": "Milwaukee-Waukesha, WI",
+   "readings": {
+    "job_postings": {
+     "value": 102.5,
+     "change_1y_points": 8.7,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "33460",
+   "name": "Minneapolis-St. Paul-Bloomington, MN-WI",
+   "readings": {
+    "job_postings": {
+     "value": 83.0,
+     "change_1y_points": 6.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "article_views": {
+     "value": 317464,
+     "change_pct": -12.5,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews",
+     "article": "Minneapolis–Saint Paul"
+    }
+   }
+  },
+  {
+   "cbsa": "33500",
+   "name": "Minot, ND",
+   "readings": {
+    "job_postings": {
+     "value": 117.2,
+     "change_1y_points": -5.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "33660",
+   "name": "Mobile, AL",
+   "readings": {
+    "job_postings": {
+     "value": 122.6,
+     "change_1y_points": -0.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "33700",
+   "name": "Modesto, CA",
+   "readings": {
+    "job_postings": {
+     "value": 96.5,
+     "change_1y_points": -3.7,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "33740",
+   "name": "Monroe, LA",
+   "readings": {
+    "job_postings": {
+     "value": 137.6,
+     "change_1y_points": 5.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "33860",
+   "name": "Montgomery, AL",
+   "readings": {
+    "job_postings": {
+     "value": 131.7,
+     "change_1y_points": 9.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "34060",
+   "name": "Morgantown, WV",
+   "readings": {
+    "job_postings": {
+     "value": 120.8,
+     "change_1y_points": 3.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "34100",
+   "name": "Morristown, TN",
+   "readings": {
+    "job_postings": {
+     "value": 147.3,
+     "change_1y_points": 15.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "34420",
+   "name": "Mount Pleasant, TX",
+   "readings": {
+    "job_postings": {
+     "value": 133.5,
+     "change_1y_points": -14.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "34500",
+   "name": "Mount Vernon, IL",
+   "readings": {
+    "job_postings": {
+     "value": 86.8,
+     "change_1y_points": -4.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "34620",
+   "name": "Muncie, IN",
+   "readings": {
+    "job_postings": {
+     "value": 93.8,
+     "change_1y_points": -5.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "34780",
+   "name": "Muskogee, OK",
+   "readings": {
+    "job_postings": {
+     "value": 115.0,
+     "change_1y_points": 12.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "34860",
+   "name": "Nacogdoches, TX",
+   "readings": {
+    "job_postings": {
+     "value": 100.8,
+     "change_1y_points": -9.7,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "34900",
+   "name": "Napa, CA",
+   "readings": {
+    "job_postings": {
+     "value": 82.0,
+     "change_1y_points": 9.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "34940",
+   "name": "Naples-Marco Island, FL",
+   "readings": {
+    "job_postings": {
+     "value": 112.2,
+     "change_1y_points": -1.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "34980",
+   "name": "Nashville-Davidson--Murfreesboro--Franklin, TN",
+   "readings": {
+    "job_postings": {
+     "value": 117.3,
+     "change_1y_points": 5.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "35260",
+   "name": "New Castle, PA",
+   "readings": {
+    "job_postings": {
+     "value": 120.8,
+     "change_1y_points": 0.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "35300",
+   "name": "New Haven-Milford, CT",
+   "readings": {
+    "job_postings": {
+     "value": 113.0,
+     "change_1y_points": -1.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "35380",
+   "name": "New Orleans-Metairie, LA",
+   "readings": {
+    "job_postings": {
+     "value": 102.1,
+     "change_1y_points": -1.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "35420",
+   "name": "New Philadelphia-Dover, OH",
+   "readings": {
+    "job_postings": {
+     "value": 114.5,
+     "change_1y_points": -0.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "35620",
+   "name": "New York-Newark-Jersey City, NY-NJ-PA",
+   "readings": {
+    "job_postings": {
+     "value": 85.3,
+     "change_1y_points": -0.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "article_views": {
+     "value": 681174,
+     "change_pct": -11.2,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews",
+     "article": "New York metropolitan area"
+    }
+   }
+  },
+  {
+   "cbsa": "35440",
+   "name": "Newport, OR",
+   "readings": {
+    "job_postings": {
+     "value": 108.8,
+     "change_1y_points": -1.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "35740",
+   "name": "Norfolk, NE",
+   "readings": {
+    "job_postings": {
+     "value": 150.2,
+     "change_1y_points": 12.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "35820",
+   "name": "North Platte, NE",
+   "readings": {
+    "job_postings": {
+     "value": 152.2,
+     "change_1y_points": -2.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "35840",
+   "name": "North Port-Sarasota-Bradenton, FL",
+   "readings": {
+    "job_postings": {
+     "value": 108.8,
+     "change_1y_points": -8.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "35940",
+   "name": "Norwalk, OH",
+   "readings": {
+    "job_postings": {
+     "value": 109.6,
+     "change_1y_points": -2.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "35980",
+   "name": "Norwich-New London, CT",
+   "readings": {
+    "job_postings": {
+     "value": 139.2,
+     "change_1y_points": 8.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "36100",
+   "name": "Ocala, FL",
+   "readings": {
+    "job_postings": {
+     "value": 119.4,
+     "change_1y_points": -2.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "36140",
+   "name": "Ocean City, NJ",
+   "readings": {
+    "job_postings": {
+     "value": 102.3,
+     "change_1y_points": -15.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "36220",
+   "name": "Odessa, TX",
+   "readings": {
+    "job_postings": {
+     "value": 116.1,
+     "change_1y_points": 11.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "36260",
+   "name": "Ogden-Clearfield, UT",
+   "readings": {
+    "job_postings": {
+     "value": 111.5,
+     "change_1y_points": 10.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "36300",
+   "name": "Ogdensburg-Massena, NY",
+   "readings": {
+    "job_postings": {
+     "value": 99.7,
+     "change_1y_points": -6.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "36420",
+   "name": "Oklahoma City, OK",
+   "readings": {
+    "job_postings": {
+     "value": 109.1,
+     "change_1y_points": 2.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "36460",
+   "name": "Olean, NY",
+   "readings": {
+    "job_postings": {
+     "value": 138.2,
+     "change_1y_points": 40.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "36540",
+   "name": "Omaha-Council Bluffs, NE-IA",
+   "readings": {
+    "job_postings": {
+     "value": 111.8,
+     "change_1y_points": 11.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "36580",
+   "name": "Oneonta, NY",
+   "readings": {
+    "job_postings": {
+     "value": 115.3,
+     "change_1y_points": -2.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "36660",
+   "name": "Opelousas, LA",
+   "readings": {
+    "job_postings": {
+     "value": 119.6,
+     "change_1y_points": -11.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "36700",
+   "name": "Orangeburg, SC",
+   "readings": {
+    "job_postings": {
+     "value": 111.2,
+     "change_1y_points": -32.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "36740",
+   "name": "Orlando-Kissimmee-Sanford, FL",
+   "readings": {
+    "job_postings": {
+     "value": 101.0,
+     "change_1y_points": -0.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "article_views": {
+     "value": 69357,
+     "change_pct": -13.5,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews",
+     "article": "Greater Orlando"
+    }
+   }
+  },
+  {
+   "cbsa": "36780",
+   "name": "Oshkosh-Neenah, WI",
+   "readings": {
+    "job_postings": {
+     "value": 104.0,
+     "change_1y_points": -0.7,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "36837",
+   "name": "Ottawa, IL",
+   "readings": {
+    "job_postings": {
+     "value": 105.7,
+     "change_1y_points": 2.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "36940",
+   "name": "Owatonna, MN",
+   "readings": {
+    "job_postings": {
+     "value": 98.9,
+     "change_1y_points": 13.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "36980",
+   "name": "Owensboro, KY",
+   "readings": {
+    "job_postings": {
+     "value": 124.7,
+     "change_1y_points": 1.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "37060",
+   "name": "Oxford, MS",
+   "readings": {
+    "job_postings": {
+     "value": 125.8,
+     "change_1y_points": 3.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "37100",
+   "name": "Oxnard-Thousand Oaks-Ventura, CA",
+   "readings": {
+    "job_postings": {
+     "value": 83.1,
+     "change_1y_points": 0.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "37140",
+   "name": "Paducah, KY-IL",
+   "readings": {
+    "job_postings": {
+     "value": 116.7,
+     "change_1y_points": 10.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "37260",
+   "name": "Palatka, FL",
+   "readings": {
+    "job_postings": {
+     "value": 133.8,
+     "change_1y_points": -11.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "37340",
+   "name": "Palm Bay-Melbourne-Titusville, FL",
+   "readings": {
+    "job_postings": {
+     "value": 108.9,
+     "change_1y_points": 5.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "37460",
+   "name": "Panama City, FL",
+   "readings": {
+    "job_postings": {
+     "value": 107.3,
+     "change_1y_points": 5.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "37580",
+   "name": "Paris, TX",
+   "readings": {
+    "job_postings": {
+     "value": 140.8,
+     "change_1y_points": 3.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "37620",
+   "name": "Parkersburg-Vienna, WV",
+   "readings": {
+    "job_postings": {
+     "value": 140.2,
+     "change_1y_points": 12.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "37860",
+   "name": "Pensacola-Ferry Pass-Brent, FL",
+   "readings": {
+    "job_postings": {
+     "value": 105.6,
+     "change_1y_points": -5.7,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "37900",
+   "name": "Peoria, IL",
+   "readings": {
+    "job_postings": {
+     "value": 109.1,
+     "change_1y_points": 5.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "37980",
+   "name": "Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",
+   "readings": {
+    "job_postings": {
+     "value": 88.6,
+     "change_1y_points": -1.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "article_views": {
+     "value": 51296,
+     "change_pct": -72.0,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews",
+     "article": "Delaware Valley"
+    }
+   }
+  },
+  {
+   "cbsa": "38060",
+   "name": "Phoenix-Mesa-Chandler, AZ",
+   "readings": {
+    "job_postings": {
+     "value": 113.1,
+     "change_1y_points": 7.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "article_views": {
+     "value": 124353,
+     "change_pct": -32.0,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews",
+     "article": "Phoenix metropolitan area"
+    }
+   }
+  },
+  {
+   "cbsa": "38220",
+   "name": "Pine Bluff, AR",
+   "readings": {
+    "job_postings": {
+     "value": 119.8,
+     "change_1y_points": -8.7,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "38300",
+   "name": "Pittsburgh, PA",
+   "readings": {
+    "job_postings": {
+     "value": 100.6,
+     "change_1y_points": 3.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "article_views": {
+     "value": 17241,
+     "change_pct": 2.7,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews",
+     "article": "Pittsburgh metropolitan area"
+    }
+   }
+  },
+  {
+   "cbsa": "38340",
+   "name": "Pittsfield, MA",
+   "readings": {
+    "job_postings": {
+     "value": 122.3,
+     "change_1y_points": -2.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "38460",
+   "name": "Plattsburgh, NY",
+   "readings": {
+    "job_postings": {
+     "value": 101.3,
+     "change_1y_points": -5.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "38500",
+   "name": "Plymouth, IN",
+   "readings": {
+    "job_postings": {
+     "value": 121.8,
+     "change_1y_points": -4.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "38540",
+   "name": "Pocatello, ID",
+   "readings": {
+    "job_postings": {
+     "value": 98.7,
+     "change_1y_points": -3.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "38620",
+   "name": "Ponca City, OK",
+   "readings": {
+    "job_postings": {
+     "value": 123.4,
+     "change_1y_points": 7.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "38740",
+   "name": "Poplar Bluff, MO",
+   "readings": {
+    "job_postings": {
+     "value": 121.1,
+     "change_1y_points": 3.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "38940",
+   "name": "Port St. Lucie, FL",
+   "readings": {
+    "job_postings": {
+     "value": 112.9,
+     "change_1y_points": -0.7,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "38860",
+   "name": "Portland-South Portland, ME",
+   "readings": {
+    "job_postings": {
+     "value": 106.5,
+     "change_1y_points": -1.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "39020",
+   "name": "Portsmouth, OH",
+   "readings": {
+    "job_postings": {
+     "value": 151.3,
+     "change_1y_points": 9.7,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "39060",
+   "name": "Pottsville, PA",
+   "readings": {
+    "job_postings": {
+     "value": 110.8,
+     "change_1y_points": 1.7,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "39100",
+   "name": "Poughkeepsie-Newburgh-Middletown, NY",
+   "readings": {
+    "job_postings": {
+     "value": 98.7,
+     "change_1y_points": 7.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "39150",
+   "name": "Prescott Valley-Prescott, AZ",
+   "readings": {
+    "job_postings": {
+     "value": 124.6,
+     "change_1y_points": -5.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "39300",
+   "name": "Providence-Warwick, RI-MA",
+   "readings": {
+    "job_postings": {
+     "value": 108.1,
+     "change_1y_points": -1.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "39340",
+   "name": "Provo-Orem, UT",
+   "readings": {
+    "job_postings": {
+     "value": 101.6,
+     "change_1y_points": 5.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "39380",
+   "name": "Pueblo, CO",
+   "readings": {
+    "job_postings": {
+     "value": 117.5,
+     "change_1y_points": 1.7,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "39460",
+   "name": "Punta Gorda, FL",
+   "readings": {
+    "job_postings": {
+     "value": 104.2,
+     "change_1y_points": -3.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "39500",
+   "name": "Quincy, IL-MO",
+   "readings": {
+    "job_postings": {
+     "value": 109.1,
+     "change_1y_points": 3.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "39540",
+   "name": "Racine, WI",
+   "readings": {
+    "job_postings": {
+     "value": 114.1,
+     "change_1y_points": 1.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "39660",
+   "name": "Rapid City, SD",
+   "readings": {
+    "job_postings": {
+     "value": 162.1,
+     "change_1y_points": 12.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "39740",
+   "name": "Reading, PA",
+   "readings": {
+    "job_postings": {
+     "value": 101.8,
+     "change_1y_points": -1.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "39860",
+   "name": "Red Wing, MN",
+   "readings": {
+    "job_postings": {
+     "value": 96.6,
+     "change_1y_points": 11.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "39820",
+   "name": "Redding, CA",
+   "readings": {
+    "job_postings": {
+     "value": 108.5,
+     "change_1y_points": -4.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "39900",
+   "name": "Reno, NV",
+   "readings": {
+    "job_postings": {
+     "value": 133.0,
+     "change_1y_points": 18.7,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "39980",
+   "name": "Richmond, IN",
+   "readings": {
+    "job_postings": {
+     "value": 89.6,
+     "change_1y_points": 2.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "40060",
+   "name": "Richmond, VA",
+   "readings": {
+    "job_postings": {
+     "value": 117.1,
+     "change_1y_points": 0.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "40080",
+   "name": "Richmond-Berea, KY",
+   "readings": {
+    "job_postings": {
+     "value": 104.6,
+     "change_1y_points": 9.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "40140",
+   "name": "Riverside-San Bernardino-Ontario, CA",
+   "readings": {
+    "job_postings": {
+     "value": 102.6,
+     "change_1y_points": -2.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "article_views": {
+     "value": 359251,
+     "change_pct": -12.7,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews",
+     "article": "Inland Empire"
+    }
+   }
+  },
+  {
+   "cbsa": "40220",
+   "name": "Roanoke, VA",
+   "readings": {
+    "job_postings": {
+     "value": 120.5,
+     "change_1y_points": -9.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "40340",
+   "name": "Rochester, MN",
+   "readings": {
+    "job_postings": {
+     "value": 91.7,
+     "change_1y_points": 11.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "40380",
+   "name": "Rochester, NY",
+   "readings": {
+    "job_postings": {
+     "value": 122.3,
+     "change_1y_points": 6.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "40420",
+   "name": "Rockford, IL",
+   "readings": {
+    "job_postings": {
+     "value": 105.0,
+     "change_1y_points": 3.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "40620",
+   "name": "Rolla, MO",
+   "readings": {
+    "job_postings": {
+     "value": 120.6,
+     "change_1y_points": 7.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "40660",
+   "name": "Rome, GA",
+   "readings": {
+    "job_postings": {
+     "value": 123.1,
+     "change_1y_points": 5.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "40700",
+   "name": "Roseburg, OR",
+   "readings": {
+    "job_postings": {
+     "value": 116.6,
+     "change_1y_points": -8.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "40740",
+   "name": "Roswell, NM",
+   "readings": {
+    "job_postings": {
+     "value": 97.0,
+     "change_1y_points": -10.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "40780",
+   "name": "Russellville, AR",
+   "readings": {
+    "job_postings": {
+     "value": 105.7,
+     "change_1y_points": -5.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "40860",
+   "name": "Rutland, VT",
+   "readings": {
+    "job_postings": {
+     "value": 115.3,
+     "change_1y_points": 3.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "40900",
+   "name": "Sacramento-Roseville-Folsom, CA",
+   "readings": {
+    "job_postings": {
+     "value": 98.5,
+     "change_1y_points": -0.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "article_views": {
+     "value": 44333,
+     "change_pct": -11.7,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews",
+     "article": "Sacramento metropolitan area"
+    }
+   }
+  },
+  {
+   "cbsa": "41400",
+   "name": "Salem, OH",
+   "readings": {
+    "job_postings": {
+     "value": 137.2,
+     "change_1y_points": 1.7,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "41420",
+   "name": "Salem, OR",
+   "readings": {
+    "job_postings": {
+     "value": 100.4,
+     "change_1y_points": -4.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "41460",
+   "name": "Salina, KS",
+   "readings": {
+    "job_postings": {
+     "value": 132.0,
+     "change_1y_points": 1.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "41500",
+   "name": "Salinas, CA",
+   "readings": {
+    "job_postings": {
+     "value": 89.7,
+     "change_1y_points": -5.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "41540",
+   "name": "Salisbury, MD-DE",
+   "readings": {
+    "job_postings": {
+     "value": 111.8,
+     "change_1y_points": -6.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "41620",
+   "name": "Salt Lake City, UT",
+   "readings": {
+    "job_postings": {
+     "value": 94.1,
+     "change_1y_points": 10.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "41660",
+   "name": "San Angelo, TX",
+   "readings": {
+    "job_postings": {
+     "value": 157.4,
+     "change_1y_points": 24.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "41700",
+   "name": "San Antonio-New Braunfels, TX",
+   "readings": {
+    "job_postings": {
+     "value": 112.3,
+     "change_1y_points": 3.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "article_views": {
+     "value": 43450,
+     "change_pct": -12.8,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews",
+     "article": "Greater San Antonio"
+    }
+   }
+  },
+  {
+   "cbsa": "41740",
+   "name": "San Diego-Chula Vista-Carlsbad, CA",
+   "readings": {
+    "job_postings": {
+     "value": 92.2,
+     "change_1y_points": 4.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "article_views": {
+     "value": 179468,
+     "change_pct": -22.9,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews",
+     "article": "San Diego County, California"
+    }
+   }
+  },
+  {
+   "cbsa": "41860",
+   "name": "San Francisco-Oakland-Berkeley, CA",
+   "readings": {
+    "job_postings": {
+     "value": 71.7,
+     "change_1y_points": 9.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "article_views": {
+     "value": 592676,
+     "change_pct": -11.6,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews",
+     "article": "San Francisco Bay Area"
+    }
+   }
+  },
+  {
+   "cbsa": "41940",
+   "name": "San Jose-Sunnyvale-Santa Clara, CA",
+   "readings": {
+    "job_postings": {
+     "value": 80.8,
+     "change_1y_points": 7.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "42020",
+   "name": "San Luis Obispo-Paso Robles, CA",
+   "readings": {
+    "job_postings": {
+     "value": 110.1,
+     "change_1y_points": -1.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "41780",
+   "name": "Sandusky, OH",
+   "readings": {
+    "job_postings": {
+     "value": 93.0,
+     "change_1y_points": 4.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "42100",
+   "name": "Santa Cruz-Watsonville, CA",
+   "readings": {
+    "job_postings": {
+     "value": 81.0,
+     "change_1y_points": -4.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "42140",
+   "name": "Santa Fe, NM",
+   "readings": {
+    "job_postings": {
+     "value": 117.8,
+     "change_1y_points": -5.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "42200",
+   "name": "Santa Maria-Santa Barbara, CA",
+   "readings": {
+    "job_postings": {
+     "value": 79.9,
+     "change_1y_points": -5.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "42220",
+   "name": "Santa Rosa-Petaluma, CA",
+   "readings": {
+    "job_postings": {
+     "value": 73.3,
+     "change_1y_points": 3.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "42340",
+   "name": "Savannah, GA",
+   "readings": {
+    "job_postings": {
+     "value": 124.7,
+     "change_1y_points": 1.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "42380",
+   "name": "Sayre, PA",
+   "readings": {
+    "job_postings": {
+     "value": 128.8,
+     "change_1y_points": -28.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "42540",
+   "name": "Scranton--Wilkes-Barre, PA",
+   "readings": {
+    "job_postings": {
+     "value": 119.9,
+     "change_1y_points": 19.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "42620",
+   "name": "Searcy, AR",
+   "readings": {
+    "job_postings": {
+     "value": 137.4,
+     "change_1y_points": -35.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "42680",
+   "name": "Sebastian-Vero Beach, FL",
+   "readings": {
+    "job_postings": {
+     "value": 95.6,
+     "change_1y_points": -4.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "42700",
+   "name": "Sebring-Avon Park, FL",
+   "readings": {
+    "job_postings": {
+     "value": 114.5,
+     "change_1y_points": 17.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "42740",
+   "name": "Sedalia, MO",
+   "readings": {
+    "job_postings": {
+     "value": 126.5,
+     "change_1y_points": 5.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "42860",
+   "name": "Seneca, SC",
+   "readings": {
+    "job_postings": {
+     "value": 128.3,
+     "change_1y_points": 3.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "42940",
+   "name": "Sevierville, TN",
+   "readings": {
+    "job_postings": {
+     "value": 107.7,
+     "change_1y_points": -0.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "42980",
+   "name": "Seymour, IN",
+   "readings": {
+    "job_postings": {
+     "value": 87.1,
+     "change_1y_points": -2.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "43060",
+   "name": "Shawnee, OK",
+   "readings": {
+    "job_postings": {
+     "value": 126.5,
+     "change_1y_points": 5.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "43100",
+   "name": "Sheboygan, WI",
+   "readings": {
+    "job_postings": {
+     "value": 114.5,
+     "change_1y_points": 3.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "43300",
+   "name": "Sherman-Denison, TX",
+   "readings": {
+    "job_postings": {
+     "value": 133.6,
+     "change_1y_points": 7.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "43320",
+   "name": "Show Low, AZ",
+   "readings": {
+    "job_postings": {
+     "value": 103.1,
+     "change_1y_points": -4.7,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "43340",
+   "name": "Shreveport-Bossier City, LA",
+   "readings": {
+    "job_postings": {
+     "value": 137.3,
+     "change_1y_points": 6.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "43380",
+   "name": "Sidney, OH",
+   "readings": {
+    "job_postings": {
+     "value": 138.3,
+     "change_1y_points": 12.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "43420",
+   "name": "Sierra Vista-Douglas, AZ",
+   "readings": {
+    "job_postings": {
+     "value": 98.0,
+     "change_1y_points": -7.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "43580",
+   "name": "Sioux City, IA-NE-SD",
+   "readings": {
+    "job_postings": {
+     "value": 109.3,
+     "change_1y_points": 7.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "43620",
+   "name": "Sioux Falls, SD",
+   "readings": {
+    "job_postings": {
+     "value": 130.9,
+     "change_1y_points": 5.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "43700",
+   "name": "Somerset, KY",
+   "readings": {
+    "job_postings": {
+     "value": 130.3,
+     "change_1y_points": -1.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "43740",
+   "name": "Somerset, PA",
+   "readings": {
+    "job_postings": {
+     "value": 124.6,
+     "change_1y_points": -16.7,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "43760",
+   "name": "Sonora, CA",
+   "readings": {
+    "job_postings": {
+     "value": 110.0,
+     "change_1y_points": 9.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "43900",
+   "name": "Spartanburg, SC",
+   "readings": {
+    "job_postings": {
+     "value": 120.8,
+     "change_1y_points": 2.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "44100",
+   "name": "Springfield, IL",
+   "readings": {
+    "job_postings": {
+     "value": 103.5,
+     "change_1y_points": -19.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "44140",
+   "name": "Springfield, MA",
+   "readings": {
+    "job_postings": {
+     "value": 98.0,
+     "change_1y_points": -7.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "44180",
+   "name": "Springfield, MO",
+   "readings": {
+    "job_postings": {
+     "value": 106.5,
+     "change_1y_points": 5.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "44220",
+   "name": "Springfield, OH",
+   "readings": {
+    "job_postings": {
+     "value": 92.9,
+     "change_1y_points": 5.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "41060",
+   "name": "St. Cloud, MN",
+   "readings": {
+    "job_postings": {
+     "value": 90.3,
+     "change_1y_points": 8.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "41100",
+   "name": "St. George, UT",
+   "readings": {
+    "job_postings": {
+     "value": 151.6,
+     "change_1y_points": -5.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "41140",
+   "name": "St. Joseph, MO-KS",
+   "readings": {
+    "job_postings": {
+     "value": 161.8,
+     "change_1y_points": -11.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "41180",
+   "name": "St. Louis, MO-IL",
+   "readings": {
+    "job_postings": {
+     "value": 105.3,
+     "change_1y_points": 3.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "article_views": {
+     "value": 89132,
+     "change_pct": -11.6,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews",
+     "article": "Greater St. Louis"
+    }
+   }
+  },
+  {
+   "cbsa": "41220",
+   "name": "St. Marys, GA",
+   "readings": {
+    "job_postings": {
+     "value": 101.5,
+     "change_1y_points": -15.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "44300",
+   "name": "State College, PA",
+   "readings": {
+    "job_postings": {
+     "value": 103.6,
+     "change_1y_points": 3.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "44340",
+   "name": "Statesboro, GA",
+   "readings": {
+    "job_postings": {
+     "value": 158.7,
+     "change_1y_points": -15.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "44420",
+   "name": "Staunton, VA",
+   "readings": {
+    "job_postings": {
+     "value": 113.5,
+     "change_1y_points": -1.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "44580",
+   "name": "Sterling, IL",
+   "readings": {
+    "job_postings": {
+     "value": 104.1,
+     "change_1y_points": -7.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "44620",
+   "name": "Stevens Point, WI",
+   "readings": {
+    "job_postings": {
+     "value": 101.2,
+     "change_1y_points": -11.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "44660",
+   "name": "Stillwater, OK",
+   "readings": {
+    "job_postings": {
+     "value": 130.0,
+     "change_1y_points": 1.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "44700",
+   "name": "Stockton, CA",
+   "readings": {
+    "job_postings": {
+     "value": 100.1,
+     "change_1y_points": 1.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "44940",
+   "name": "Sumter, SC",
+   "readings": {
+    "job_postings": {
+     "value": 119.5,
+     "change_1y_points": 5.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "44980",
+   "name": "Sunbury, PA",
+   "readings": {
+    "job_postings": {
+     "value": 127.4,
+     "change_1y_points": 8.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "45060",
+   "name": "Syracuse, NY",
+   "readings": {
+    "job_postings": {
+     "value": 102.0,
+     "change_1y_points": -0.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "45180",
+   "name": "Talladega-Sylacauga, AL",
+   "readings": {
+    "job_postings": {
+     "value": 153.8,
+     "change_1y_points": 3.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "45220",
+   "name": "Tallahassee, FL",
+   "readings": {
+    "job_postings": {
+     "value": 128.4,
+     "change_1y_points": -6.7,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "45300",
+   "name": "Tampa-St. Petersburg-Clearwater, FL",
+   "readings": {
+    "job_postings": {
+     "value": 108.3,
+     "change_1y_points": -0.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "article_views": {
+     "value": 109539,
+     "change_pct": -24.9,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews",
+     "article": "Tampa Bay area"
+    }
+   }
+  },
+  {
+   "cbsa": "45460",
+   "name": "Terre Haute, IN",
+   "readings": {
+    "job_postings": {
+     "value": 125.7,
+     "change_1y_points": 1.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "45500",
+   "name": "Texarkana, TX-AR",
+   "readings": {
+    "job_postings": {
+     "value": 119.8,
+     "change_1y_points": -9.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "45540",
+   "name": "The Villages, FL",
+   "readings": {
+    "job_postings": {
+     "value": 92.5,
+     "change_1y_points": -3.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "45620",
+   "name": "Thomasville, GA",
+   "readings": {
+    "job_postings": {
+     "value": 148.3,
+     "change_1y_points": 9.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "45660",
+   "name": "Tiffin, OH",
+   "readings": {
+    "job_postings": {
+     "value": 103.6,
+     "change_1y_points": -19.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "45700",
+   "name": "Tifton, GA",
+   "readings": {
+    "job_postings": {
+     "value": 105.1,
+     "change_1y_points": -19.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "45780",
+   "name": "Toledo, OH",
+   "readings": {
+    "job_postings": {
+     "value": 113.8,
+     "change_1y_points": 7.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "45820",
+   "name": "Topeka, KS",
+   "readings": {
+    "job_postings": {
+     "value": 115.3,
+     "change_1y_points": 13.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "45860",
+   "name": "Torrington, CT",
+   "readings": {
+    "job_postings": {
+     "value": 149.4,
+     "change_1y_points": 8.7,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "45940",
+   "name": "Trenton-Princeton, NJ",
+   "readings": {
+    "job_postings": {
+     "value": 84.4,
+     "change_1y_points": -4.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "46020",
+   "name": "Truckee-Grass Valley, CA",
+   "readings": {
+    "job_postings": {
+     "value": 74.8,
+     "change_1y_points": 1.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "46060",
+   "name": "Tucson, AZ",
+   "readings": {
+    "job_postings": {
+     "value": 119.0,
+     "change_1y_points": 6.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "46100",
+   "name": "Tullahoma-Manchester, TN",
+   "readings": {
+    "job_postings": {
+     "value": 139.0,
+     "change_1y_points": 7.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "46140",
+   "name": "Tulsa, OK",
+   "readings": {
+    "job_postings": {
+     "value": 126.1,
+     "change_1y_points": 5.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "46180",
+   "name": "Tupelo, MS",
+   "readings": {
+    "job_postings": {
+     "value": 116.3,
+     "change_1y_points": -4.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "46220",
+   "name": "Tuscaloosa, AL",
+   "readings": {
+    "job_postings": {
+     "value": 128.4,
+     "change_1y_points": 10.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "46300",
+   "name": "Twin Falls, ID",
+   "readings": {
+    "job_postings": {
+     "value": 133.9,
+     "change_1y_points": -3.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "46340",
+   "name": "Tyler, TX",
+   "readings": {
+    "job_postings": {
+     "value": 143.9,
+     "change_1y_points": 0.7,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "46380",
+   "name": "Ukiah, CA",
+   "readings": {
+    "job_postings": {
+     "value": 115.2,
+     "change_1y_points": 16.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "46520",
+   "name": "Urban Honolulu, HI",
+   "readings": {
+    "job_postings": {
+     "value": 102.5,
+     "change_1y_points": -3.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "46540",
+   "name": "Utica-Rome, NY",
+   "readings": {
+    "job_postings": {
+     "value": 106.8,
+     "change_1y_points": -6.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "46660",
+   "name": "Valdosta, GA",
+   "readings": {
+    "job_postings": {
+     "value": 134.3,
+     "change_1y_points": 2.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "46700",
+   "name": "Vallejo, CA",
+   "readings": {
+    "job_postings": {
+     "value": 84.2,
+     "change_1y_points": -0.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "46980",
+   "name": "Vicksburg, MS",
+   "readings": {
+    "job_postings": {
+     "value": 123.8,
+     "change_1y_points": 6.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "47020",
+   "name": "Victoria, TX",
+   "readings": {
+    "job_postings": {
+     "value": 122.4,
+     "change_1y_points": 6.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "47220",
+   "name": "Vineland-Bridgeton, NJ",
+   "readings": {
+    "job_postings": {
+     "value": 107.3,
+     "change_1y_points": 2.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "47300",
+   "name": "Visalia, CA",
+   "readings": {
+    "job_postings": {
+     "value": 112.1,
+     "change_1y_points": -0.4,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "47380",
+   "name": "Waco, TX",
+   "readings": {
+    "job_postings": {
+     "value": 127.9,
+     "change_1y_points": 0.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "47580",
+   "name": "Warner Robins, GA",
+   "readings": {
+    "job_postings": {
+     "value": 143.3,
+     "change_1y_points": 3.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "47660",
+   "name": "Warrensburg, MO",
+   "readings": {
+    "job_postings": {
+     "value": 113.5,
+     "change_1y_points": 11.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "47700",
+   "name": "Warsaw, IN",
+   "readings": {
+    "job_postings": {
+     "value": 110.0,
+     "change_1y_points": 12.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "47920",
+   "name": "Washington Court House, OH",
+   "readings": {
+    "job_postings": {
+     "value": 118.3,
+     "change_1y_points": 19.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "47900",
+   "name": "Washington-Arlington-Alexandria, DC-VA-MD-WV",
+   "readings": {
+    "job_postings": {
+     "value": 83.2,
+     "change_1y_points": 5.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    },
+    "article_views": {
+     "value": 277287,
+     "change_pct": -24.3,
+     "date": "12 months to 2026-09",
+     "source": "wikimedia_pageviews",
+     "article": "Washington metropolitan area"
+    }
+   }
+  },
+  {
+   "cbsa": "47940",
+   "name": "Waterloo-Cedar Falls, IA",
+   "readings": {
+    "job_postings": {
+     "value": 103.4,
+     "change_1y_points": 1.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "48020",
+   "name": "Watertown-Fort Atkinson, WI",
+   "readings": {
+    "job_postings": {
+     "value": 108.7,
+     "change_1y_points": 11.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "48060",
+   "name": "Watertown-Fort Drum, NY",
+   "readings": {
+    "job_postings": {
+     "value": 90.5,
+     "change_1y_points": 3.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "48140",
+   "name": "Wausau-Weston, WI",
+   "readings": {
+    "job_postings": {
+     "value": 117.4,
+     "change_1y_points": 5.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "48180",
+   "name": "Waycross, GA",
+   "readings": {
+    "job_postings": {
+     "value": 128.4,
+     "change_1y_points": 5.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "48260",
+   "name": "Weirton-Steubenville, WV-OH",
+   "readings": {
+    "job_postings": {
+     "value": 115.3,
+     "change_1y_points": 21.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "48540",
+   "name": "Wheeling, WV-OH",
+   "readings": {
+    "job_postings": {
+     "value": 122.2,
+     "change_1y_points": 8.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "48580",
+   "name": "Whitewater, WI",
+   "readings": {
+    "job_postings": {
+     "value": 115.6,
+     "change_1y_points": -4.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "48660",
+   "name": "Wichita Falls, TX",
+   "readings": {
+    "job_postings": {
+     "value": 111.4,
+     "change_1y_points": -0.2,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "48620",
+   "name": "Wichita, KS",
+   "readings": {
+    "job_postings": {
+     "value": 135.8,
+     "change_1y_points": 8.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "48700",
+   "name": "Williamsport, PA",
+   "readings": {
+    "job_postings": {
+     "value": 176.0,
+     "change_1y_points": 65.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "48780",
+   "name": "Williston, ND",
+   "readings": {
+    "job_postings": {
+     "value": 124.0,
+     "change_1y_points": 3.7,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "48820",
+   "name": "Willmar, MN",
+   "readings": {
+    "job_postings": {
+     "value": 107.9,
+     "change_1y_points": -2.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "48940",
+   "name": "Wilmington, OH",
+   "readings": {
+    "job_postings": {
+     "value": 106.0,
+     "change_1y_points": 8.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "49020",
+   "name": "Winchester, VA-WV",
+   "readings": {
+    "job_postings": {
+     "value": 96.2,
+     "change_1y_points": -0.9,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "49100",
+   "name": "Winona, MN",
+   "readings": {
+    "job_postings": {
+     "value": 115.5,
+     "change_1y_points": 4.6,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "49220",
+   "name": "Wisconsin Rapids-Marshfield, WI",
+   "readings": {
+    "job_postings": {
+     "value": 116.7,
+     "change_1y_points": -9.8,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "49300",
+   "name": "Wooster, OH",
+   "readings": {
+    "job_postings": {
+     "value": 123.9,
+     "change_1y_points": 4.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "49340",
+   "name": "Worcester, MA-CT",
+   "readings": {
+    "job_postings": {
+     "value": 104.2,
+     "change_1y_points": 2.3,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "49620",
+   "name": "York-Hanover, PA",
+   "readings": {
+    "job_postings": {
+     "value": 109.9,
+     "change_1y_points": -2.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "49660",
+   "name": "Youngstown-Warren-Boardman, OH-PA",
+   "readings": {
+    "job_postings": {
+     "value": 120.9,
+     "change_1y_points": 5.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "49700",
+   "name": "Yuba City, CA",
+   "readings": {
+    "job_postings": {
+     "value": 121.1,
+     "change_1y_points": 12.0,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "49740",
+   "name": "Yuma, AZ",
+   "readings": {
+    "job_postings": {
+     "value": 104.8,
+     "change_1y_points": -7.1,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  },
+  {
+   "cbsa": "49780",
+   "name": "Zanesville, OH",
+   "readings": {
+    "job_postings": {
+     "value": 118.5,
+     "change_1y_points": 4.5,
+     "date": "2026-10-09",
+     "source": "indeed_hiring_lab"
+    }
+   }
+  }
+ ],
+ "sources": {
+  "indeed_hiring_lab": {
+   "publisher": "Indeed Hiring Lab, job postings tracker on GitHub (github.com/hiring-lab/job_postings_tracker), files served from raw.githubusercontent.com",
+   "attribution": "Indeed Hiring Lab, Job Postings Index (github.com/hiring-lab/job_postings_tracker), CC BY 4.0. Values are shown as published or summarised (changes noted where computed).",
+   "terms": "https://raw.githubusercontent.com/hiring-lab/job_postings_tracker/master/README.md",
+   "vintage": "2026-10-18",
+   "manifest_sha256": "38c2deca079cde103519c4e130768cabd0d29d3f62c9e65b5386a9288129e0e0",
+   "used_in_forecast": false
+  },
+  "nyfed_sce": {
+   "publisher": "Federal Reserve Bank of New York, Survey of Consumer Expectations (SCE), www.newyorkfed.org",
+   "attribution": "Source: Survey of Consumer Expectations, ©2013-2020 Federal Reserve Bank of New York. The SCE data are available without charge at https://www.newyorkfed.org/microeconomics/sce and may be used subject to license terms posted there. The New York Fed disclaims any responsibility for this analysis and interpretation of Survey of Consumer Expectations data.",
+   "terms": "https://www.newyorkfed.org/privacy/termsofuse",
+   "vintage": "2026-10-18",
+   "manifest_sha256": "6a86c16f3bb484303b9c10d4fd9d6ec535afa00ef65009dc7eb56e755d102388",
+   "used_in_forecast": false,
+   "attribution_in_file": "Source: Survey of Consumer Expectations, © 2013-26 Federal Reserve Bank of New York (FRBNY). The SCE data are available without charge at www.newyorkfed.org and may be used subject to license terms posted there. FRBNY disclaims any responsibility or legal liability for this analysis and interpretation of Survey of Consumer Expectations data."
+  },
+  "census_household_pulse": {
+   "publisher": "U.S. Census Bureau, Household Pulse Survey (HPS) published data tables, www2.census.gov/programs-surveys/demo/tables/hhp/",
+   "attribution": "U.S. Census Bureau, Household Pulse Survey, housing tables (2020-2024), www.census.gov/householdpulse. Calculations are Glassbox's own.",
+   "terms": "https://www.census.gov/about/policies/citation.html",
+   "vintage": "2026-10-18-2",
+   "manifest_sha256": "dc101ec8aaca3b177bbe297f5beb42b0f0172ec658a2bfd23af9762991f6103f",
+   "used_in_forecast": false
+  },
+  "wikimedia_pageviews": {
+   "publisher": "Wikimedia Foundation, Analytics API (AQS) per-article page views, wikimedia.org/api/rest_v1",
+   "attribution": "Page view data: Wikimedia Foundation Analytics API (CC0 1.0).",
+   "terms": "https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/documentation/access-policy.html",
+   "vintage": "2026-10-18",
+   "manifest_sha256": "e87cf30948b76357d9fcf6bee6c3f5da624c0404eb20fd75a4e635372c140ca4",
+   "used_in_forecast": false
+  }
+ }
+}
