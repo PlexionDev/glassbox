@@ -1196,90 +1196,90 @@
    "bookkeeping": [
     {
      "path": "reproduce.model_code_sha256",
-     "before": "a361a5b6335a3e44",
-     "after": "dbe54f83341a97a4"
+     "before": "withheld under D-157 (no-inspection rule); value hashed: masked:f5c19c2d88f5cf39",
+     "after": "withheld under D-157 (no-inspection rule); value hashed: masked:dba2da983a1aadb3"
     },
     {
      "path": "run_id",
-     "before": "459407e597c8",
-     "after": "c3a2277f25f4"
+     "before": "withheld under D-157 (no-inspection rule); value hashed: masked:1b40bb1d14ec3961",
+     "after": "withheld under D-157 (no-inspection rule); value hashed: masked:3be4ffd43fa37747"
     }
    ],
    "adu_path_examples": [
     {
      "path": "adu_types_variant.all_types_five_year_total.p10",
-     "before": 5273,
-     "after": 4360
+     "before": "withheld under D-157 (no-inspection rule); value hashed: masked:03b03de1adbf0c8b",
+     "after": "withheld under D-157 (no-inspection rule); value hashed: masked:0c4a2d05ecd43ff9"
     },
     {
      "path": "adu_types_variant.all_types_five_year_total.p50",
-     "before": 9176,
-     "after": 7101
+     "before": "withheld under D-157 (no-inspection rule); value hashed: masked:5cec38b878cbd630",
+     "after": "withheld under D-157 (no-inspection rule); value hashed: masked:5d72443f35939fa6"
     },
     {
      "path": "adu_types_variant.all_types_five_year_total.p90",
-     "before": 16563,
-     "after": 12004
+     "before": "withheld under D-157 (no-inspection rule); value hashed: masked:2836f8d29e0599f5",
+     "after": "withheld under D-157 (no-inspection rule); value hashed: masked:33d8e4a728b72f42"
     },
     {
      "path": "adu_types_variant.components.attached_addition.five_year_total.p10",
-     "before": 569,
-     "after": 466
+     "before": "withheld under D-157 (no-inspection rule); value hashed: masked:6b9feb4969478ea6",
+     "after": "withheld under D-157 (no-inspection rule); value hashed: masked:ed0ccefdebabc902"
     },
     {
      "path": "adu_types_variant.components.attached_addition.five_year_total.p50",
-     "before": 1074,
-     "after": 840
+     "before": "withheld under D-157 (no-inspection rule); value hashed: masked:5198af771f05c949",
+     "after": "withheld under D-157 (no-inspection rule); value hashed: masked:439ffcfabd40509e"
     },
     {
      "path": "adu_types_variant.components.attached_addition.five_year_total.p90",
-     "before": 2130,
-     "after": 1601
+     "before": "withheld under D-157 (no-inspection rule); value hashed: masked:31f1b0733847fc79",
+     "after": "withheld under D-157 (no-inspection rule); value hashed: masked:cc6699e39a6d5cf0"
     },
     {
      "path": "adu_types_variant.components.garage_conversion.five_year_total.p10",
-     "before": 1424,
-     "after": 1136
+     "before": "withheld under D-157 (no-inspection rule); value hashed: masked:283d10d6009f0902",
+     "after": "withheld under D-157 (no-inspection rule); value hashed: masked:fc0d42106040d7d1"
     },
     {
      "path": "adu_types_variant.components.garage_conversion.five_year_total.p50",
-     "before": 2580,
-     "after": 1989
+     "before": "withheld under D-157 (no-inspection rule); value hashed: masked:08e922551c668e4f",
+     "after": "withheld under D-157 (no-inspection rule); value hashed: masked:903d08d066e05c29"
     },
     {
      "path": "adu_types_variant.components.garage_conversion.five_year_total.p90",
-     "before": 4496,
-     "after": 3350
+     "before": "withheld under D-157 (no-inspection rule); value hashed: masked:cf88ddbe595f268f",
+     "after": "withheld under D-157 (no-inspection rule); value hashed: masked:81c9025250161f8d"
     },
     {
      "path": "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total.p10",
-     "before": 557,
-     "after": 445
+     "before": "withheld under D-157 (no-inspection rule); value hashed: masked:6244862eb3bde8c4",
+     "after": "withheld under D-157 (no-inspection rule); value hashed: masked:a4273801d630d14d"
     },
     {
      "path": "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total.p50",
-     "before": 1087,
-     "after": 824
+     "before": "withheld under D-157 (no-inspection rule); value hashed: masked:dc0e176debc432d2",
+     "after": "withheld under D-157 (no-inspection rule); value hashed: masked:d03a280bccfa9456"
     },
     {
      "path": "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total.p90",
-     "before": 1999,
-     "after": 1452
+     "before": "withheld under D-157 (no-inspection rule); value hashed: masked:ba2c8236c606a768",
+     "after": "withheld under D-157 (no-inspection rule); value hashed: masked:e641b553197f602d"
     },
     {
      "path": "adu_types_variant.other_types_five_year_total.p10",
-     "before": 2768,
-     "after": 2236
+     "before": "withheld under D-157 (no-inspection rule); value hashed: masked:9908029963b5df7d",
+     "after": "withheld under D-157 (no-inspection rule); value hashed: masked:eb671782842e8f33"
     },
     {
      "path": "adu_types_variant.other_types_five_year_total.p50",
-     "before": 4924,
-     "after": 3758
+     "before": "withheld under D-157 (no-inspection rule); value hashed: masked:eec316176d61e5f4",
+     "after": "withheld under D-157 (no-inspection rule); value hashed: masked:fdc2dab507579ff0"
     },
     {
      "path": "adu_types_variant.other_types_five_year_total.p90",
-     "before": 8421,
-     "after": 6174
+     "before": "withheld under D-157 (no-inspection rule); value hashed: masked:fefdc451b0e9e707",
+     "after": "withheld under D-157 (no-inspection rule); value hashed: masked:600e6c765521602f"
     }
    ]
   }

@@ -315,11 +315,8 @@ def _seal_drop(seals: list[dict]):
 
 def _fetch_bytes(url: str) -> bytes:
     """One file into memory; nothing is written to disk."""
-    import urllib.request
-    from pipeline.http import user_agent
-    req = urllib.request.Request(url, headers={"User-Agent": user_agent()})
-    with urllib.request.urlopen(req, timeout=120) as r:
-        return r.read()
+    from pipeline.http import fetch_bytes
+    return fetch_bytes(url, timeout=120)
 
 
 def region_place_rows(case_id: str, region: tuple[str, str], years, *, cache_key: str, purpose: str) -> tuple[dict[int, list[dict]], list[dict]]:

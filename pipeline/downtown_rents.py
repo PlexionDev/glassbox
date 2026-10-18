@@ -18,11 +18,10 @@ import argparse
 import hashlib
 import json
 import statistics
-import urllib.request
 from datetime import date
 from pathlib import Path
 
-from pipeline.http import user_agent
+from pipeline.http import fetch_bytes
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "validation/downtown_rents.json"
@@ -73,9 +72,7 @@ def main() -> None:
     if a.dat:
         raw = Path(a.dat).read_bytes()
     else:
-        req = urllib.request.Request(URL, headers={"User-Agent": user_agent()})
-        with urllib.request.urlopen(req, timeout=300) as r:  # noqa: S310 (fixed https URL)
-            raw = r.read()
+        raw = fetch_bytes(URL, timeout=300)
     doc = {
         "what": "Median gross rent by year structure built (ACS 2020-2024 5-year, B25111), downtown Pittsburgh and Center City Philadelphia tracts (E-092)",
         "source": "U.S. Census Bureau, American Community Survey 5-year table-based summary file; public domain",

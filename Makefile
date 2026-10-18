@@ -7,7 +7,7 @@
 #   make all          setup + data + test + app
 #   make validate     cross-validation on the tuning sets: hide-one-county / hide-one-state errors, maps of misses (D-057)
 #   make final-accuracy   score the locked ~20% test set once and publish the accuracy figure (D-057)
-#   make rules-check  the Rules Gate (RULES-GATE.md §4a)
+#   make rules-check  the Rules Gate (RULES-GATE.md §4a) and the D-157 no-inspection scan of the records
 #   make humming      the eight "humming" criteria from committed validation outputs -> validation/humming.json, docs/HUMMING.md (D-143)
 #   make replicate    outside replication of the E-058 baseline benchmark table from public data (docs/REPLICATION.md; about 4 min on a laptop, mostly download; about 0.47 GB)
 #   make data-flood-national   optional: NFIP flood-insurance aggregates for all 50 states + DC (~550 API pages, ~70 min);
@@ -124,6 +124,7 @@ experiments:
 
 rules-check:
 	uv run --frozen python tools/rules_check.py
+	uv run --frozen python tools/no_inspection_scan.py
 
 data-flood-national:
 	GLASSBOX_NFIP_NATIONAL=1 uv run --frozen python -m pipeline.run --only openfema_nfip_policies

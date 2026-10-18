@@ -22,11 +22,10 @@ import json
 import time
 import urllib.error
 import urllib.parse
-import urllib.request
 from datetime import date
 from pathlib import Path
 
-from pipeline.http import user_agent
+from pipeline.http import open_url
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "validation/office_stock.json"
@@ -56,8 +55,7 @@ def _get_json(url: str) -> dict:
     """GET with a few retries on 5xx (the services return 502 under load)."""
     for attempt in range(4):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": user_agent()})
-            with urllib.request.urlopen(req, timeout=60) as r:  # noqa: S310 (fixed https URLs)
+            with open_url(url, timeout=60) as r:
                 payload = json.load(r)
             time.sleep(1.0)
             return payload

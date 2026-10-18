@@ -5,6 +5,7 @@ What:   For each run_<fips>.json in BEFORE and AFTER (outputs/golden/<mode>/ cop
         cli/golden.ts does (numbers to 6 significant digits; run_id and reproduce dropped) and lists every field path
         that changed, was removed, or is new. Exit 1 if any existing field changed or was removed, or a new field is
         outside the allowed patterns.
+        No-inspection states (D-157): OK/FAIL and counts only (it never prints values for any state).
 Why:    A golden re-accept that adds a line must show that every number already there is unchanged.
 Usage:  uv run python tools/golden_field_diff.py BEFORE_DIR AFTER_DIR [--allow 'glob' ...] [--allow-changed 'glob' ...]
         default allowed new fields: the E-088 manufactured-placements line; no existing field may change unless it
@@ -18,6 +19,9 @@ import json
 import re
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from pipeline.no_inspection import is_masked  # noqa: E402
 
 DROP = {"run_id", "reproduce"}
 E088_NEW = [
@@ -108,6 +112,9 @@ def main() -> int:
         bad += not ok
         print(f"{f.name}: {d['existing_fields']} existing fields, changed {len(d['changed'])} (listed fields moved {d['changed_allowed']}), removed {len(d['removed'])}, "
               f"new {d['new']} (disallowed {len(d['new_disallowed'])}) -> {'OK' if ok else 'FAIL'}")
+        if is_masked(f.stem.removeprefix("run_")):  # D-157: pass/fail and counts only, no field list
+            print("    (no-inspection state, D-157: field list not shown)")
+            continue
         for k in (d["changed"] + d["removed"] + d["new_disallowed"])[:20]:
             print(f"    {k}")
     print(json.dumps({"files": len(report), "all_ok": bad == 0}))
