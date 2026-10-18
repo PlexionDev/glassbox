@@ -116,7 +116,7 @@ banned_copy_patterns:
   - '\bsmart\w*'
 # Where user-facing copy lives: docs, assumptions (shown in the app), the data
 # catalog, CLI output, model module headers (shown in "Show the math"), the app.
-copy_scan_globs: ["*.md", "docs/**/*.md", "data-catalog/**/*.md", "data-catalog/*.json", "assumptions/*.yaml", "cli/**/*.ts", "model/**/*.ts", "app/**/*"]
+copy_scan_globs: ["*.md", "docs/**/*.md", "docs/generated/**/*.html", "data-catalog/**/*.md", "data-catalog/*.json", "assumptions/*.yaml", "cli/**/*.ts", "model/**/*.ts", "app/**/*"]
 # Files that state the rule, and organizer template text we keep verbatim.
 copy_exempt: ["CLAUDE.md", "RULES-GATE.md", "SUBMISSION_CHECKLIST.md", "SECURITY.md", "docs/CHALLENGE_SPEC.md", "docs/REPO_SETUP_GUIDE.md", "docs/PRESENTATION_GUIDE.md", "data/DATA_SOURCES.md", "data/README.md", "tools/rules/config.yaml", "app/package-lock.json"]
 # Exact third-party names we must quote as published (dataset titles, agency names).
@@ -126,6 +126,9 @@ copy_allow_phrases: ["Predicted statewide zoning", "DDOT/SMART", "SMART URL", "r
 copy_technical_globs: ["docs/**/*.md", "assumptions/**/*.yaml", "data-catalog/**/*.md", "data-catalog/*.json"]
 copy_plain_english: ["docs/POLICY_SCENARIO_COMPARISON.md", "docs/generated/**"]
 copy_allow_technical_patterns: ['\bprediction intervals?\b']
+
+# R16 — page limits for generated brief PDFs (docs/generated/<brief>/; D-170): the Brief is one page by definition.
+generated_pdf_page_limits: {"brief.pdf": 1, "full.pdf": 10}
 
 # Paths never scanned (generated / vendored).
 skip_dirs: [".git", "node_modules", ".venv", "data/raw", "data/processed", "outputs", ".pytest_cache", "dist", "build", "out"]

@@ -74,6 +74,9 @@ VARIABLE_CMD = {
     "districts/profile.py": "python -c timing wrapper (resource + subprocess.run(argv)) around python -m districts.build, which fetches through pipeline.http",
     "validation/experiments/e085/collect_runs.py": "args = node cli/run.ts (offline)",
     "tools/rules_check.py": "cmd = gitleaks git/dir scan of the checkout (local)",
+    "pipeline/brief_runs.py": "cmd = node cli/run.ts for the brief runs and lever pins (offline model runs, D-170)",
+    "pipeline/briefs.py": "cmd = a local Chromium build printing a local HTML file to PDF, with background networking, "
+                          "component updates and sync disabled (D-170)",
 }
 # Shell, Makefile and CI: third-party tools that reach the network, and what they send (not ours to modify).
 SHELL_THIRD_PARTY = {

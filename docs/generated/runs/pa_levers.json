@@ -1,0 +1,3805 @@
+{
+ "approval_clock_scenario": {
+  "counties": [
+   {
+    "geoid": "42001",
+    "name": "Adams County",
+    "five_year_total": {
+     "p10": 5,
+     "p50": 19,
+     "p90": 54
+    }
+   },
+   {
+    "geoid": "42003",
+    "name": "Allegheny County",
+    "five_year_total": {
+     "p10": 17,
+     "p50": 65,
+     "p90": 205
+    }
+   },
+   {
+    "geoid": "42005",
+    "name": "Armstrong County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 1,
+     "p90": 5
+    }
+   },
+   {
+    "geoid": "42007",
+    "name": "Beaver County",
+    "five_year_total": {
+     "p10": 2,
+     "p50": 7,
+     "p90": 20
+    }
+   },
+   {
+    "geoid": "42009",
+    "name": "Bedford County",
+    "five_year_total": {
+     "p10": 1,
+     "p50": 4,
+     "p90": 13
+    }
+   },
+   {
+    "geoid": "42011",
+    "name": "Berks County",
+    "five_year_total": {
+     "p10": 5,
+     "p50": 17,
+     "p90": 47
+    }
+   },
+   {
+    "geoid": "42013",
+    "name": "Blair County",
+    "five_year_total": {
+     "p10": 1,
+     "p50": 4,
+     "p90": 10
+    }
+   },
+   {
+    "geoid": "42015",
+    "name": "Bradford County",
+    "five_year_total": {
+     "p10": 1,
+     "p50": 3,
+     "p90": 12
+    }
+   },
+   {
+    "geoid": "42017",
+    "name": "Bucks County",
+    "five_year_total": {
+     "p10": 9,
+     "p50": 33,
+     "p90": 95
+    }
+   },
+   {
+    "geoid": "42019",
+    "name": "Butler County",
+    "five_year_total": {
+     "p10": 15,
+     "p50": 52,
+     "p90": 150
+    }
+   },
+   {
+    "geoid": "42021",
+    "name": "Cambria County",
+    "five_year_total": {
+     "p10": 1,
+     "p50": 2,
+     "p90": 7
+    }
+   },
+   {
+    "geoid": "42023",
+    "name": "Cameron County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42025",
+    "name": "Carbon County",
+    "five_year_total": {
+     "p10": 3,
+     "p50": 9,
+     "p90": 26
+    }
+   },
+   {
+    "geoid": "42027",
+    "name": "Centre County",
+    "five_year_total": {
+     "p10": 2,
+     "p50": 11,
+     "p90": 40
+    }
+   },
+   {
+    "geoid": "42029",
+    "name": "Chester County",
+    "five_year_total": {
+     "p10": 17,
+     "p50": 60,
+     "p90": 169
+    }
+   },
+   {
+    "geoid": "42031",
+    "name": "Clarion County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 1,
+     "p90": 4
+    }
+   },
+   {
+    "geoid": "42033",
+    "name": "Clearfield County",
+    "five_year_total": {
+     "p10": 1,
+     "p50": 4,
+     "p90": 13
+    }
+   },
+   {
+    "geoid": "42035",
+    "name": "Clinton County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 2,
+     "p90": 6
+    }
+   },
+   {
+    "geoid": "42037",
+    "name": "Columbia County",
+    "five_year_total": {
+     "p10": 1,
+     "p50": 4,
+     "p90": 13
+    }
+   },
+   {
+    "geoid": "42039",
+    "name": "Crawford County",
+    "five_year_total": {
+     "p10": 1,
+     "p50": 4,
+     "p90": 15
+    }
+   },
+   {
+    "geoid": "42041",
+    "name": "Cumberland County",
+    "five_year_total": {
+     "p10": 10,
+     "p50": 37,
+     "p90": 106
+    }
+   },
+   {
+    "geoid": "42043",
+    "name": "Dauphin County",
+    "five_year_total": {
+     "p10": 5,
+     "p50": 19,
+     "p90": 54
+    }
+   },
+   {
+    "geoid": "42045",
+    "name": "Delaware County",
+    "five_year_total": {
+     "p10": 3,
+     "p50": 11,
+     "p90": 35
+    }
+   },
+   {
+    "geoid": "42047",
+    "name": "Elk County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 1,
+     "p90": 5
+    }
+   },
+   {
+    "geoid": "42049",
+    "name": "Erie County",
+    "five_year_total": {
+     "p10": 3,
+     "p50": 9,
+     "p90": 25
+    }
+   },
+   {
+    "geoid": "42051",
+    "name": "Fayette County",
+    "five_year_total": {
+     "p10": 2,
+     "p50": 8,
+     "p90": 23
+    }
+   },
+   {
+    "geoid": "42053",
+    "name": "Forest County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 1
+    }
+   },
+   {
+    "geoid": "42055",
+    "name": "Franklin County",
+    "five_year_total": {
+     "p10": 9,
+     "p50": 33,
+     "p90": 90
+    }
+   },
+   {
+    "geoid": "42057",
+    "name": "Fulton County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 1,
+     "p90": 3
+    }
+   },
+   {
+    "geoid": "42059",
+    "name": "Greene County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 1,
+     "p90": 4
+    }
+   },
+   {
+    "geoid": "42061",
+    "name": "Huntingdon County",
+    "five_year_total": {
+     "p10": 1,
+     "p50": 3,
+     "p90": 11
+    }
+   },
+   {
+    "geoid": "42063",
+    "name": "Indiana County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 1,
+     "p90": 4
+    }
+   },
+   {
+    "geoid": "42065",
+    "name": "Jefferson County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 1,
+     "p90": 2
+    }
+   },
+   {
+    "geoid": "42067",
+    "name": "Juniata County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 1,
+     "p90": 5
+    }
+   },
+   {
+    "geoid": "42069",
+    "name": "Lackawanna County",
+    "five_year_total": {
+     "p10": 3,
+     "p50": 11,
+     "p90": 32
+    }
+   },
+   {
+    "geoid": "42071",
+    "name": "Lancaster County",
+    "five_year_total": {
+     "p10": 15,
+     "p50": 53,
+     "p90": 150
+    }
+   },
+   {
+    "geoid": "42073",
+    "name": "Lawrence County",
+    "five_year_total": {
+     "p10": 1,
+     "p50": 3,
+     "p90": 7
+    }
+   },
+   {
+    "geoid": "42075",
+    "name": "Lebanon County",
+    "five_year_total": {
+     "p10": 4,
+     "p50": 14,
+     "p90": 40
+    }
+   },
+   {
+    "geoid": "42077",
+    "name": "Lehigh County",
+    "five_year_total": {
+     "p10": 7,
+     "p50": 26,
+     "p90": 75
+    }
+   },
+   {
+    "geoid": "42079",
+    "name": "Luzerne County",
+    "five_year_total": {
+     "p10": 4,
+     "p50": 15,
+     "p90": 44
+    }
+   },
+   {
+    "geoid": "42081",
+    "name": "Lycoming County",
+    "five_year_total": {
+     "p10": 1,
+     "p50": 3,
+     "p90": 10
+    }
+   },
+   {
+    "geoid": "42083",
+    "name": "McKean County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 1,
+     "p90": 4
+    }
+   },
+   {
+    "geoid": "42085",
+    "name": "Mercer County",
+    "five_year_total": {
+     "p10": 1,
+     "p50": 3,
+     "p90": 9
+    }
+   },
+   {
+    "geoid": "42087",
+    "name": "Mifflin County",
+    "five_year_total": {
+     "p10": 1,
+     "p50": 3,
+     "p90": 12
+    }
+   },
+   {
+    "geoid": "42089",
+    "name": "Monroe County",
+    "five_year_total": {
+     "p10": 4,
+     "p50": 12,
+     "p90": 35
+    }
+   },
+   {
+    "geoid": "42091",
+    "name": "Montgomery County",
+    "five_year_total": {
+     "p10": 23,
+     "p50": 86,
+     "p90": 248
+    }
+   },
+   {
+    "geoid": "42093",
+    "name": "Montour County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 1,
+     "p90": 5
+    }
+   },
+   {
+    "geoid": "42095",
+    "name": "Northampton County",
+    "five_year_total": {
+     "p10": 6,
+     "p50": 23,
+     "p90": 64
+    }
+   },
+   {
+    "geoid": "42097",
+    "name": "Northumberland County",
+    "five_year_total": {
+     "p10": 1,
+     "p50": 3,
+     "p90": 8
+    }
+   },
+   {
+    "geoid": "42099",
+    "name": "Perry County",
+    "five_year_total": {
+     "p10": 1,
+     "p50": 6,
+     "p90": 21
+    }
+   },
+   {
+    "geoid": "42101",
+    "name": "Philadelphia County",
+    "five_year_total": {
+     "p10": 4,
+     "p50": 18,
+     "p90": 55
+    }
+   },
+   {
+    "geoid": "42103",
+    "name": "Pike County",
+    "five_year_total": {
+     "p10": 2,
+     "p50": 7,
+     "p90": 25
+    }
+   },
+   {
+    "geoid": "42105",
+    "name": "Potter County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 1,
+     "p90": 2
+    }
+   },
+   {
+    "geoid": "42107",
+    "name": "Schuylkill County",
+    "five_year_total": {
+     "p10": 3,
+     "p50": 10,
+     "p90": 27
+    }
+   },
+   {
+    "geoid": "42109",
+    "name": "Snyder County",
+    "five_year_total": {
+     "p10": 1,
+     "p50": 3,
+     "p90": 10
+    }
+   },
+   {
+    "geoid": "42111",
+    "name": "Somerset County",
+    "five_year_total": {
+     "p10": 1,
+     "p50": 3,
+     "p90": 11
+    }
+   },
+   {
+    "geoid": "42113",
+    "name": "Sullivan County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 1,
+     "p90": 3
+    }
+   },
+   {
+    "geoid": "42115",
+    "name": "Susquehanna County",
+    "five_year_total": {
+     "p10": 1,
+     "p50": 3,
+     "p90": 12
+    }
+   },
+   {
+    "geoid": "42117",
+    "name": "Tioga County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 2,
+     "p90": 8
+    }
+   },
+   {
+    "geoid": "42119",
+    "name": "Union County",
+    "five_year_total": {
+     "p10": 1,
+     "p50": 3,
+     "p90": 11
+    }
+   },
+   {
+    "geoid": "42121",
+    "name": "Venango County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 1,
+     "p90": 5
+    }
+   },
+   {
+    "geoid": "42123",
+    "name": "Warren County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 1,
+     "p90": 5
+    }
+   },
+   {
+    "geoid": "42125",
+    "name": "Washington County",
+    "five_year_total": {
+     "p10": 6,
+     "p50": 20,
+     "p90": 58
+    }
+   },
+   {
+    "geoid": "42127",
+    "name": "Wayne County",
+    "five_year_total": {
+     "p10": 2,
+     "p50": 9,
+     "p90": 31
+    }
+   },
+   {
+    "geoid": "42129",
+    "name": "Westmoreland County",
+    "five_year_total": {
+     "p10": 4,
+     "p50": 16,
+     "p90": 45
+    }
+   },
+   {
+    "geoid": "42131",
+    "name": "Wyoming County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 2,
+     "p90": 5
+    }
+   },
+   {
+    "geoid": "42133",
+    "name": "York County",
+    "five_year_total": {
+     "p10": 16,
+     "p50": 58,
+     "p90": 169
+    }
+   }
+  ],
+  "increment_vs_baseline": {
+   "by_year": [
+    {
+     "p10": 33,
+     "p50": 114,
+     "p90": 329
+    },
+    {
+     "p10": 58,
+     "p50": 200,
+     "p90": 532
+    },
+    {
+     "p10": 65,
+     "p50": 221,
+     "p90": 577
+    },
+    {
+     "p10": 66,
+     "p50": 223,
+     "p90": 584
+    },
+    {
+     "p10": 67,
+     "p50": 224,
+     "p90": 581
+    }
+   ],
+   "five_year_total": {
+    "p10": 293,
+    "p50": 1001,
+    "p90": 2596,
+    "quantiles": {
+     "p05": 202,
+     "p95": 3316
+    }
+   }
+  },
+  "label": "Wyoming HB 2 (2026, Fast Track Permits Act): residential building permits for 1-2 unit homes and townhouses up to 3,000 sq ft per unit deemed approved 30 days after a complete application (completeness notice within 10 business days)",
+  "limits": "Not modeled: entitlement (zoning, subdivision) time, which none of the encoded clocks covers (vg_approval_months_sf stays the value-gap lens); for KS SB 418 (E-084), the deemed approval's 60- and 90-day plat clocks (subdivision stage), its ADUs and duplexes, and any land-use time it cuts (the share of permit-stage review it reaches and the share of homes its by-right exclusions remove are wide judgment ranges; the narrower reading of the stormwater exclusion is taken); GA SB 447's 2-business-day private-provider inspection rule and its permit-status website; WY's 10% fee cut for later requirements; denials or added conditions used to beat a clock; applicant fees for third-party review; time spent before an application is ruled complete (no completeness deadline in KS SB 418; WY's 10 business days are added); missing middle, TOD and other ADU types (no clock applied); 2-unit homes (WY covers them); for SB 1346, ADU types other than detached, which its clause also covers (bias under). The SB 1346 increment counts every ADU on the reached lots, current-law ADUs included (E-083); outside Pennsylvania it is a what-if applied statewide. The permit-risk share of the premium, the time cuts and the certainty factors are judgment.",
+  "method": "E-080 (off by default; levers/permit_shot_clocks.yaml, levers/third_party_review.yaml): M4 only. Permit durations log-normal (mean ac_permit_months_now or ac_site_permit_months_now, log spread ac_permit_months_log_sd, derived in E-082); the clock (statutory days, plus a third party's review time for AZ) can only shorten the tail: months saved = time cut (by remedy) × E[(T − clock)+]; carry = interest (10-year Treasury + construction spread) on land and predevelopment spending (land_share_of_cost, vg_predevelopment_share_of_direct; ADUs: predevelopment only) for those months; required return cut = risk_premium_small_builder × ac_permit_risk_share × certainty (by remedy) × E[(T − clock)+] ÷ mean. New 1-unit homes (WY, AZ, KS, GA): share_penciling_now shifted by cost ratio × required-return ratio (σ), uplift on baseline 1-unit permits × coverage, ramped over fee_response_ramp_years, × demand absorption. KS (E-084): New Sec. 1(c)(2)'s 30-day deemed approval reaches (1 − ac_ks_by_right_excluded_share) × ac_ks_deemed_permit_stage_share of new 1-unit homes (both wide judgment); New Sec. 2's opt-in third-party review (30 + 15 days) reaches ac_ks_opt_in_share of the rest; homes = baseline 1-unit × (c1 u1 + (1 − c1) c2 u2), ramped, × absorption. ADUs (SB 1346 proposal): the ADU benchmark's county pro formas with costs and premium changed (California calibration rows unchanged); increment = with clock − without, over every ADU the clause covers on the reached lots (the benchmark's increment plus what the current law alone produces; E-083).",
+  "other_variants": [
+   {
+    "variant": "az_sb1353",
+    "five_year_total": {
+     "p10": 79,
+     "p50": 277,
+     "p90": 824
+    }
+   },
+   {
+    "variant": "ks_sb418",
+    "five_year_total": {
+     "p10": 94,
+     "p50": 372,
+     "p90": 1197
+    }
+   },
+   {
+    "variant": "ga_sb447",
+    "five_year_total": {
+     "p10": 26,
+     "p50": 121,
+     "p90": 427
+    }
+   },
+   {
+    "variant": "pa_sb1346",
+    "five_year_total": null,
+    "note": "not run: in this state the clause needs --exclude-places 4260000:42101,4261000:42003"
+   }
+  ],
+  "what_if": "a what-if run: the variant's terms are applied to this state; Wyoming, Arizona, Kansas and Georgia law is not this state's law"
+ },
+ "assumptions_versions": [
+  "baseline-v1",
+  "benchmarks-v0",
+  "demographics-v1",
+  "eligibility-v3",
+  "hazards-v1",
+  "scenarios-v1",
+  "value-gap-v1"
+ ],
+ "baseline": {
+  "five_year_total": {
+   "p10": 120694,
+   "p50": 138620,
+   "p90": 169533
+  }
+ },
+ "commercial_by_right_scenario": {
+  "counties": [
+   {
+    "geoid": "42001",
+    "name": "Adams County",
+    "five_year_total": {
+     "p10": 40,
+     "p50": 68,
+     "p90": 110
+    }
+   },
+   {
+    "geoid": "42003",
+    "name": "Allegheny County",
+    "five_year_total": {
+     "p10": 553,
+     "p50": 956,
+     "p90": 1537
+    }
+   },
+   {
+    "geoid": "42005",
+    "name": "Armstrong County",
+    "five_year_total": {
+     "p10": 15,
+     "p50": 35,
+     "p90": 63
+    }
+   },
+   {
+    "geoid": "42007",
+    "name": "Beaver County",
+    "five_year_total": {
+     "p10": 42,
+     "p50": 83,
+     "p90": 140
+    }
+   },
+   {
+    "geoid": "42009",
+    "name": "Bedford County",
+    "five_year_total": {
+     "p10": 14,
+     "p50": 32,
+     "p90": 56
+    }
+   },
+   {
+    "geoid": "42011",
+    "name": "Berks County",
+    "five_year_total": {
+     "p10": 246,
+     "p50": 390,
+     "p90": 596
+    }
+   },
+   {
+    "geoid": "42013",
+    "name": "Blair County",
+    "five_year_total": {
+     "p10": 34,
+     "p50": 75,
+     "p90": 130
+    }
+   },
+   {
+    "geoid": "42015",
+    "name": "Bradford County",
+    "five_year_total": {
+     "p10": 22,
+     "p50": 43,
+     "p90": 71
+    }
+   },
+   {
+    "geoid": "42017",
+    "name": "Bucks County",
+    "five_year_total": {
+     "p10": 449,
+     "p50": 697,
+     "p90": 1057
+    }
+   },
+   {
+    "geoid": "42019",
+    "name": "Butler County",
+    "five_year_total": {
+     "p10": 72,
+     "p50": 139,
+     "p90": 231
+    }
+   },
+   {
+    "geoid": "42021",
+    "name": "Cambria County",
+    "five_year_total": {
+     "p10": 19,
+     "p50": 56,
+     "p90": 106
+    }
+   },
+   {
+    "geoid": "42023",
+    "name": "Cameron County",
+    "five_year_total": {
+     "p10": 1,
+     "p50": 2,
+     "p90": 4
+    }
+   },
+   {
+    "geoid": "42025",
+    "name": "Carbon County",
+    "five_year_total": {
+     "p10": 35,
+     "p50": 60,
+     "p90": 98
+    }
+   },
+   {
+    "geoid": "42027",
+    "name": "Centre County",
+    "five_year_total": {
+     "p10": 78,
+     "p50": 130,
+     "p90": 205
+    }
+   },
+   {
+    "geoid": "42029",
+    "name": "Chester County",
+    "five_year_total": {
+     "p10": 367,
+     "p50": 568,
+     "p90": 864
+    }
+   },
+   {
+    "geoid": "42031",
+    "name": "Clarion County",
+    "five_year_total": {
+     "p10": 9,
+     "p50": 21,
+     "p90": 37
+    }
+   },
+   {
+    "geoid": "42033",
+    "name": "Clearfield County",
+    "five_year_total": {
+     "p10": 23,
+     "p50": 49,
+     "p90": 84
+    }
+   },
+   {
+    "geoid": "42035",
+    "name": "Clinton County",
+    "five_year_total": {
+     "p10": 15,
+     "p50": 27,
+     "p90": 44
+    }
+   },
+   {
+    "geoid": "42037",
+    "name": "Columbia County",
+    "five_year_total": {
+     "p10": 27,
+     "p50": 49,
+     "p90": 80
+    }
+   },
+   {
+    "geoid": "42039",
+    "name": "Crawford County",
+    "five_year_total": {
+     "p10": 35,
+     "p50": 62,
+     "p90": 102
+    }
+   },
+   {
+    "geoid": "42041",
+    "name": "Cumberland County",
+    "five_year_total": {
+     "p10": 180,
+     "p50": 280,
+     "p90": 428
+    }
+   },
+   {
+    "geoid": "42043",
+    "name": "Dauphin County",
+    "five_year_total": {
+     "p10": 223,
+     "p50": 346,
+     "p90": 525
+    }
+   },
+   {
+    "geoid": "42045",
+    "name": "Delaware County",
+    "five_year_total": {
+     "p10": 310,
+     "p50": 493,
+     "p90": 755
+    }
+   },
+   {
+    "geoid": "42047",
+    "name": "Elk County",
+    "five_year_total": {
+     "p10": 8,
+     "p50": 17,
+     "p90": 30
+    }
+   },
+   {
+    "geoid": "42049",
+    "name": "Erie County",
+    "five_year_total": {
+     "p10": 61,
+     "p50": 145,
+     "p90": 257
+    }
+   },
+   {
+    "geoid": "42051",
+    "name": "Fayette County",
+    "five_year_total": {
+     "p10": 39,
+     "p50": 78,
+     "p90": 131
+    }
+   },
+   {
+    "geoid": "42053",
+    "name": "Forest County",
+    "five_year_total": {
+     "p10": 9,
+     "p50": 15,
+     "p90": 22
+    }
+   },
+   {
+    "geoid": "42055",
+    "name": "Franklin County",
+    "five_year_total": {
+     "p10": 73,
+     "p50": 125,
+     "p90": 202
+    }
+   },
+   {
+    "geoid": "42057",
+    "name": "Fulton County",
+    "five_year_total": {
+     "p10": 5,
+     "p50": 9,
+     "p90": 14
+    }
+   },
+   {
+    "geoid": "42059",
+    "name": "Greene County",
+    "five_year_total": {
+     "p10": 10,
+     "p50": 19,
+     "p90": 31
+    }
+   },
+   {
+    "geoid": "42061",
+    "name": "Huntingdon County",
+    "five_year_total": {
+     "p10": 12,
+     "p50": 27,
+     "p90": 48
+    }
+   },
+   {
+    "geoid": "42063",
+    "name": "Indiana County",
+    "five_year_total": {
+     "p10": 13,
+     "p50": 34,
+     "p90": 62
+    }
+   },
+   {
+    "geoid": "42065",
+    "name": "Jefferson County",
+    "five_year_total": {
+     "p10": 21,
+     "p50": 35,
+     "p90": 54
+    }
+   },
+   {
+    "geoid": "42067",
+    "name": "Juniata County",
+    "five_year_total": {
+     "p10": 5,
+     "p50": 12,
+     "p90": 22
+    }
+   },
+   {
+    "geoid": "42069",
+    "name": "Lackawanna County",
+    "five_year_total": {
+     "p10": 55,
+     "p50": 131,
+     "p90": 231
+    }
+   },
+   {
+    "geoid": "42071",
+    "name": "Lancaster County",
+    "five_year_total": {
+     "p10": 338,
+     "p50": 530,
+     "p90": 810
+    }
+   },
+   {
+    "geoid": "42073",
+    "name": "Lawrence County",
+    "five_year_total": {
+     "p10": 16,
+     "p50": 40,
+     "p90": 73
+    }
+   },
+   {
+    "geoid": "42075",
+    "name": "Lebanon County",
+    "five_year_total": {
+     "p10": 95,
+     "p50": 149,
+     "p90": 227
+    }
+   },
+   {
+    "geoid": "42077",
+    "name": "Lehigh County",
+    "five_year_total": {
+     "p10": 257,
+     "p50": 399,
+     "p90": 608
+    }
+   },
+   {
+    "geoid": "42079",
+    "name": "Luzerne County",
+    "five_year_total": {
+     "p10": 157,
+     "p50": 274,
+     "p90": 441
+    }
+   },
+   {
+    "geoid": "42081",
+    "name": "Lycoming County",
+    "five_year_total": {
+     "p10": 30,
+     "p50": 66,
+     "p90": 114
+    }
+   },
+   {
+    "geoid": "42083",
+    "name": "McKean County",
+    "five_year_total": {
+     "p10": 17,
+     "p50": 29,
+     "p90": 47
+    }
+   },
+   {
+    "geoid": "42085",
+    "name": "Mercer County",
+    "five_year_total": {
+     "p10": 29,
+     "p50": 61,
+     "p90": 103
+    }
+   },
+   {
+    "geoid": "42087",
+    "name": "Mifflin County",
+    "five_year_total": {
+     "p10": 18,
+     "p50": 35,
+     "p90": 58
+    }
+   },
+   {
+    "geoid": "42089",
+    "name": "Monroe County",
+    "five_year_total": {
+     "p10": 110,
+     "p50": 175,
+     "p90": 268
+    }
+   },
+   {
+    "geoid": "42091",
+    "name": "Montgomery County",
+    "five_year_total": {
+     "p10": 611,
+     "p50": 945,
+     "p90": 1438
+    }
+   },
+   {
+    "geoid": "42093",
+    "name": "Montour County",
+    "five_year_total": {
+     "p10": 7,
+     "p50": 14,
+     "p90": 22
+    }
+   },
+   {
+    "geoid": "42095",
+    "name": "Northampton County",
+    "five_year_total": {
+     "p10": 226,
+     "p50": 350,
+     "p90": 531
+    }
+   },
+   {
+    "geoid": "42097",
+    "name": "Northumberland County",
+    "five_year_total": {
+     "p10": 21,
+     "p50": 52,
+     "p90": 92
+    }
+   },
+   {
+    "geoid": "42099",
+    "name": "Perry County",
+    "five_year_total": {
+     "p10": 15,
+     "p50": 30,
+     "p90": 51
+    }
+   },
+   {
+    "geoid": "42101",
+    "name": "Philadelphia County",
+    "five_year_total": {
+     "p10": 1201,
+     "p50": 1873,
+     "p90": 2861
+    }
+   },
+   {
+    "geoid": "42103",
+    "name": "Pike County",
+    "five_year_total": {
+     "p10": 53,
+     "p50": 85,
+     "p90": 133
+    }
+   },
+   {
+    "geoid": "42105",
+    "name": "Potter County",
+    "five_year_total": {
+     "p10": 10,
+     "p50": 17,
+     "p90": 27
+    }
+   },
+   {
+    "geoid": "42107",
+    "name": "Schuylkill County",
+    "five_year_total": {
+     "p10": 60,
+     "p50": 111,
+     "p90": 182
+    }
+   },
+   {
+    "geoid": "42109",
+    "name": "Snyder County",
+    "five_year_total": {
+     "p10": 13,
+     "p50": 24,
+     "p90": 40
+    }
+   },
+   {
+    "geoid": "42111",
+    "name": "Somerset County",
+    "five_year_total": {
+     "p10": 15,
+     "p50": 39,
+     "p90": 70
+    }
+   },
+   {
+    "geoid": "42113",
+    "name": "Sullivan County",
+    "five_year_total": {
+     "p10": 2,
+     "p50": 6,
+     "p90": 11
+    }
+   },
+   {
+    "geoid": "42115",
+    "name": "Susquehanna County",
+    "five_year_total": {
+     "p10": 17,
+     "p50": 31,
+     "p90": 52
+    }
+   },
+   {
+    "geoid": "42117",
+    "name": "Tioga County",
+    "five_year_total": {
+     "p10": 17,
+     "p50": 32,
+     "p90": 52
+    }
+   },
+   {
+    "geoid": "42119",
+    "name": "Union County",
+    "five_year_total": {
+     "p10": 6,
+     "p50": 18,
+     "p90": 33
+    }
+   },
+   {
+    "geoid": "42121",
+    "name": "Venango County",
+    "five_year_total": {
+     "p10": 12,
+     "p50": 26,
+     "p90": 45
+    }
+   },
+   {
+    "geoid": "42123",
+    "name": "Warren County",
+    "five_year_total": {
+     "p10": 15,
+     "p50": 26,
+     "p90": 43
+    }
+   },
+   {
+    "geoid": "42125",
+    "name": "Washington County",
+    "five_year_total": {
+     "p10": 61,
+     "p50": 133,
+     "p90": 229
+    }
+   },
+   {
+    "geoid": "42127",
+    "name": "Wayne County",
+    "five_year_total": {
+     "p10": 28,
+     "p50": 52,
+     "p90": 86
+    }
+   },
+   {
+    "geoid": "42129",
+    "name": "Westmoreland County",
+    "five_year_total": {
+     "p10": 86,
+     "p50": 199,
+     "p90": 351
+    }
+   },
+   {
+    "geoid": "42131",
+    "name": "Wyoming County",
+    "five_year_total": {
+     "p10": 11,
+     "p50": 20,
+     "p90": 33
+    }
+   },
+   {
+    "geoid": "42133",
+    "name": "York County",
+    "five_year_total": {
+     "p10": 294,
+     "p50": 460,
+     "p90": 703
+    }
+   }
+  ],
+  "increment_vs_baseline": {
+   "by_year": [
+    {
+     "p10": 590,
+     "p50": 929,
+     "p90": 1437
+    },
+    {
+     "p10": 1180,
+     "p50": 1859,
+     "p90": 2873
+    },
+    {
+     "p10": 1689,
+     "p50": 2695,
+     "p90": 4119
+    },
+    {
+     "p10": 1841,
+     "p50": 2999,
+     "p90": 4833
+    },
+    {
+     "p10": 1845,
+     "p50": 3040,
+     "p90": 4935
+    }
+   ],
+   "five_year_total": {
+    "p10": 7239,
+    "p50": 11626,
+    "p90": 17989,
+    "quantiles": {
+     "p05": 6306,
+     "p95": 20252
+    }
+   }
+  },
+  "label": "Texas SB 840-style: by right, administrative approval, no set-aside",
+  "limits": "Not modeled: which parcels owners redevelop; TX SB 840's coverage limits (cities > 150,000 in counties > 300,000) and exclusions (heavy industrial, airports); ME LD 997 (units within existing buildings, from 2027-07-01); parking terms; Florida's separate property-tax exemption (s. 196.1978, in the anchor's observed rate, not transferred); SB 6's labor standards and denial risk; office-to-residential conversion (a separate lever).",
+  "method": "E-078 (off by default; levers/commercial_land_by_right.yaml): M1 commercial parcels = ACS homes × commercial parcels per 1,000 homes (count queries; validation/commercial_parcels.json); M5 Florida's Live Local homes under construction in its first 2.75 years ÷ the ramp over those years ÷ Florida's commercial parcels = a mature yearly rate per parcel, ramped in over cbr_ramp_years; market factor as the TOD benchmark: the share of Florida's anchor projects that still pencil at this county's mid-rise yield (rent, opex, hazard costs and insurance) relative to Florida's, capped at 1; M3 the variant's set-aside lowers rent on the set-aside share (Florida's own 40% is in the anchor); M4 approval months (administrative when by right, vg_approval_months_sf otherwise) carry interest on land and predevelopment spending; × demand absorption × (1 − cbr_substitution_share).",
+  "not_additive": "do not add to the TOD benchmark: commercial parcels near rail stops are in both",
+  "other_variants": [
+   {
+    "variant": "fl",
+    "label": "Florida Live Local-style: by right, administrative approval, 40% of homes affordable (≤ 120% AMI) for 30 years",
+    "five_year_total": {
+     "p10": 6985,
+     "p50": 11236,
+     "p90": 17550
+    }
+   },
+   {
+    "variant": "sb6",
+    "label": "California SB 6-style: housing an allowed use, but not by right (discretionary review remains)",
+    "five_year_total": {
+     "p10": 7190,
+     "p50": 11537,
+     "p90": 17916
+    }
+   }
+  ],
+  "what_if": "a what-if run: the variant's terms are applied statewide and this state's own law, if any, is not encoded (New Hampshire's HB 631 is secondary only in the statute register)"
+ },
+ "conditions": {
+  "cost_to_value_drift_pct": 0,
+  "treasury_10y_path_pct": [
+   4.293,
+   4.293,
+   4.293,
+   4.293,
+   4.293
+  ]
+ },
+ "forecast_years": [
+  2027,
+  2028,
+  2029,
+  2030,
+  2031
+ ],
+ "lot_size_cap_scenario": {
+  "counties": [
+   {
+    "geoid": "42001",
+    "name": "Adams County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42003",
+    "name": "Allegheny County",
+    "five_year_total": {
+     "p10": 6,
+     "p50": 17,
+     "p90": 54
+    }
+   },
+   {
+    "geoid": "42005",
+    "name": "Armstrong County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42007",
+    "name": "Beaver County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42009",
+    "name": "Bedford County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42011",
+    "name": "Berks County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42013",
+    "name": "Blair County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42015",
+    "name": "Bradford County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42017",
+    "name": "Bucks County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42019",
+    "name": "Butler County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42021",
+    "name": "Cambria County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42023",
+    "name": "Cameron County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42025",
+    "name": "Carbon County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42027",
+    "name": "Centre County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42029",
+    "name": "Chester County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42031",
+    "name": "Clarion County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42033",
+    "name": "Clearfield County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42035",
+    "name": "Clinton County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42037",
+    "name": "Columbia County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42039",
+    "name": "Crawford County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42041",
+    "name": "Cumberland County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42043",
+    "name": "Dauphin County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42045",
+    "name": "Delaware County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42047",
+    "name": "Elk County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42049",
+    "name": "Erie County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42051",
+    "name": "Fayette County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42053",
+    "name": "Forest County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42055",
+    "name": "Franklin County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42057",
+    "name": "Fulton County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42059",
+    "name": "Greene County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42061",
+    "name": "Huntingdon County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42063",
+    "name": "Indiana County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42065",
+    "name": "Jefferson County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42067",
+    "name": "Juniata County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42069",
+    "name": "Lackawanna County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42071",
+    "name": "Lancaster County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42073",
+    "name": "Lawrence County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42075",
+    "name": "Lebanon County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42077",
+    "name": "Lehigh County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42079",
+    "name": "Luzerne County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42081",
+    "name": "Lycoming County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42083",
+    "name": "McKean County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42085",
+    "name": "Mercer County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42087",
+    "name": "Mifflin County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42089",
+    "name": "Monroe County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42091",
+    "name": "Montgomery County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42093",
+    "name": "Montour County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42095",
+    "name": "Northampton County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42097",
+    "name": "Northumberland County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42099",
+    "name": "Perry County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42101",
+    "name": "Philadelphia County",
+    "five_year_total": {
+     "p10": 8,
+     "p50": 25,
+     "p90": 76
+    }
+   },
+   {
+    "geoid": "42103",
+    "name": "Pike County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42105",
+    "name": "Potter County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42107",
+    "name": "Schuylkill County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42109",
+    "name": "Snyder County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42111",
+    "name": "Somerset County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42113",
+    "name": "Sullivan County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42115",
+    "name": "Susquehanna County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42117",
+    "name": "Tioga County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42119",
+    "name": "Union County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42121",
+    "name": "Venango County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42123",
+    "name": "Warren County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42125",
+    "name": "Washington County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42127",
+    "name": "Wayne County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42129",
+    "name": "Westmoreland County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42131",
+    "name": "Wyoming County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42133",
+    "name": "York County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   }
+  ],
+  "increment_vs_baseline": {
+   "by_year": [
+    {
+     "p10": 1,
+     "p50": 3,
+     "p90": 11
+    },
+    {
+     "p10": 2,
+     "p50": 7,
+     "p90": 21
+    },
+    {
+     "p10": 3,
+     "p50": 10,
+     "p90": 30
+    },
+    {
+     "p10": 4,
+     "p50": 12,
+     "p90": 35
+    },
+    {
+     "p10": 4,
+     "p50": 13,
+     "p90": 37
+    }
+   ],
+   "five_year_total": {
+    "p10": 16,
+    "p50": 45,
+    "p90": 133,
+    "quantiles": {
+     "p05": 11,
+     "p95": 191
+    }
+   }
+  },
+  "label": "Texas SB 15-style: lots up to 3,000 sq ft on new unplatted tracts of 5+ acres zoned single-family, in cities over 150,000 in counties over 300,000",
+  "limits": "Not modeled: within-county land-price gradients (county FHFA land values; 781 counties without one, incl. Puerto Rico and Connecticut's planning regions, borrow from similar counties); counties far from the evidence places' range borrow broadly (priors near the log-mean of all 15 places, E-103); local minimum lot sizes (a binding-share judgment; no zoning-district data); deed restrictions and HOA covenants (in the binding share); Maine's 4 homes per sewered or growth-area lot (the missing-middle lever) and its unsewered growth-area 20,000 sq ft cap; TX SB 15's small-lot setback, parking and open-space caps and its airport and base exclusions; Idaho's infrastructure carve-outs; KS SB 418's deemed-approval clock; Maine's shoreland, Lewiston-Auburn watershed and coastal/flood-zone exceptions and its municipal application dates (July 2026 / 2027); a binding share for new subdivisions; lot size and sewer service treated as independent; place-level (city) results.",
+  "method": "E-079 (off by default; levers/min_lot_size_caps.yaml): channel 1, lot splits — the E-071 scenario (missing middle's adoption mechanism and split pro forma) with each county as its own reference; M1 eligible lots × share of lots at least twice the cap (parcel lot-size bins by density class) × coverage (sewered; Maine growth areas) × share where the cap binds; M5 the partially pooled split rate (E-099: splits per 1,000 eligible lot-years, similarity-weighted by home value, density and land price with per-place shrunk rates (E-102 to E-104), x Houston's homes per split), ramped; M2 the county's split yield at this cap's homes per lot vs Houston's shifts the share that pencils (σ). Channel 2, new subdivisions — M2 land cost per home cut by land share × take × (1 − cap ÷ today's new lot), the share of new 1-unit homes that pencil rises (as the parking benchmark), on baseline 1-unit permits × share in new subdivisions × coverage (listed cities for TX; cities over 10,000 for ID; KS homes under 2,500 sq ft only); both ramped and × demand absorption.",
+  "other_variants": [
+   {
+    "variant": "me_ld1829",
+    "five_year_total": {
+     "p10": 331,
+     "p50": 1129,
+     "p90": 5760
+    }
+   },
+   {
+    "variant": "ks_sb418",
+    "five_year_total": {
+     "p10": 443,
+     "p50": 1478,
+     "p90": 8408
+    }
+   },
+   {
+    "variant": "id_s1352",
+    "five_year_total": {
+     "p10": 322,
+     "p50": 884,
+     "p90": 2445
+    }
+   }
+  ],
+  "what_if": "a what-if run: the variant's terms are applied to this state; Texas, Maine, Kansas and Idaho law is not this state's law (UT HB 184 did not pass and is not encoded)"
+ },
+ "manufactured_housing_scenario": {
+  "counties": [
+   {
+    "geoid": "42001",
+    "name": "Adams County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42003",
+    "name": "Allegheny County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 1
+    }
+   },
+   {
+    "geoid": "42005",
+    "name": "Armstrong County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 1
+    }
+   },
+   {
+    "geoid": "42007",
+    "name": "Beaver County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42009",
+    "name": "Bedford County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 1
+    }
+   },
+   {
+    "geoid": "42011",
+    "name": "Berks County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 1
+    }
+   },
+   {
+    "geoid": "42013",
+    "name": "Blair County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 1
+    }
+   },
+   {
+    "geoid": "42015",
+    "name": "Bradford County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 1
+    }
+   },
+   {
+    "geoid": "42017",
+    "name": "Bucks County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 1
+    }
+   },
+   {
+    "geoid": "42019",
+    "name": "Butler County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 1
+    }
+   },
+   {
+    "geoid": "42021",
+    "name": "Cambria County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42023",
+    "name": "Cameron County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42025",
+    "name": "Carbon County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42027",
+    "name": "Centre County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 1
+    }
+   },
+   {
+    "geoid": "42029",
+    "name": "Chester County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 1
+    }
+   },
+   {
+    "geoid": "42031",
+    "name": "Clarion County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42033",
+    "name": "Clearfield County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 1
+    }
+   },
+   {
+    "geoid": "42035",
+    "name": "Clinton County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42037",
+    "name": "Columbia County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42039",
+    "name": "Crawford County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 1
+    }
+   },
+   {
+    "geoid": "42041",
+    "name": "Cumberland County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 1
+    }
+   },
+   {
+    "geoid": "42043",
+    "name": "Dauphin County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 1
+    }
+   },
+   {
+    "geoid": "42045",
+    "name": "Delaware County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42047",
+    "name": "Elk County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42049",
+    "name": "Erie County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 1
+    }
+   },
+   {
+    "geoid": "42051",
+    "name": "Fayette County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 1
+    }
+   },
+   {
+    "geoid": "42053",
+    "name": "Forest County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42055",
+    "name": "Franklin County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 1
+    }
+   },
+   {
+    "geoid": "42057",
+    "name": "Fulton County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42059",
+    "name": "Greene County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42061",
+    "name": "Huntingdon County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42063",
+    "name": "Indiana County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42065",
+    "name": "Jefferson County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42067",
+    "name": "Juniata County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42069",
+    "name": "Lackawanna County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42071",
+    "name": "Lancaster County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 2
+    }
+   },
+   {
+    "geoid": "42073",
+    "name": "Lawrence County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42075",
+    "name": "Lebanon County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 1
+    }
+   },
+   {
+    "geoid": "42077",
+    "name": "Lehigh County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 1
+    }
+   },
+   {
+    "geoid": "42079",
+    "name": "Luzerne County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 1
+    }
+   },
+   {
+    "geoid": "42081",
+    "name": "Lycoming County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 1
+    }
+   },
+   {
+    "geoid": "42083",
+    "name": "McKean County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42085",
+    "name": "Mercer County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 1
+    }
+   },
+   {
+    "geoid": "42087",
+    "name": "Mifflin County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42089",
+    "name": "Monroe County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 1
+    }
+   },
+   {
+    "geoid": "42091",
+    "name": "Montgomery County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 1
+    }
+   },
+   {
+    "geoid": "42093",
+    "name": "Montour County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42095",
+    "name": "Northampton County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 1
+    }
+   },
+   {
+    "geoid": "42097",
+    "name": "Northumberland County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42099",
+    "name": "Perry County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42101",
+    "name": "Philadelphia County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 1
+    }
+   },
+   {
+    "geoid": "42103",
+    "name": "Pike County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42105",
+    "name": "Potter County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42107",
+    "name": "Schuylkill County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42109",
+    "name": "Snyder County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42111",
+    "name": "Somerset County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 1
+    }
+   },
+   {
+    "geoid": "42113",
+    "name": "Sullivan County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42115",
+    "name": "Susquehanna County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42117",
+    "name": "Tioga County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 1
+    }
+   },
+   {
+    "geoid": "42119",
+    "name": "Union County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42121",
+    "name": "Venango County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42123",
+    "name": "Warren County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42125",
+    "name": "Washington County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 1
+    }
+   },
+   {
+    "geoid": "42127",
+    "name": "Wayne County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 1
+    }
+   },
+   {
+    "geoid": "42129",
+    "name": "Westmoreland County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 2
+    }
+   },
+   {
+    "geoid": "42131",
+    "name": "Wyoming County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42133",
+    "name": "York County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 2
+    }
+   }
+  ],
+  "increment_vs_baseline": {
+   "by_year": [
+    {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    {
+     "p10": 0,
+     "p50": 0,
+     "p90": 1
+    },
+    {
+     "p10": 0,
+     "p50": 1,
+     "p90": 6
+    },
+    {
+     "p10": 1,
+     "p50": 4,
+     "p90": 12
+    },
+    {
+     "p10": 2,
+     "p50": 6,
+     "p90": 18
+    }
+   ],
+   "five_year_total": {
+    "p10": 3,
+    "p50": 12,
+    "p90": 37,
+    "quantiles": {
+     "p05": 2,
+     "p95": 49
+    }
+   }
+  },
+  "label": "21st Century ROAD to Housing Act (Pub. L. 119-101, law 2026-07-11) Sec. 301: HUD-code homes 'with or without a permanent chassis'; chassis-free homes wait for HUD standards (42 U.S.C. 5403(a)(7))",
+  "limits": "Not modeled: current state manufactured-home law in the run's state (PA MPC 604(4) and NH RSA 674:32 are in the statute register but not encoded: neither bounds the share of single-family lots that bar manufactured homes, so the barred share carries them); restrictive covenants and HOA rules (both laws keep them); manufactured-home communities and land-lease placements (parity covers individual lots); Idaho's lower minimum sizes (400 / 800 sq ft) and multisection homes in multifamily zones; Virginia's 5-year-age and real-property conditions beyond the foundation in site work; chassis-free homes' effect on financing, titling or appraisal; Sec. 302 (Modular Housing Production Act, not reviewed); a switch from site-built to modular under Utah's code; substitution of manufactured homes for site-built homes that already pencil (they would lower permit counts); a response conditioned on the value gap (deferred); predevelopment carry that would fall with the cheaper structure (held fixed: a small bias under). The chassis channel borrows the builders' pencil distribution (share_penciling_now, σ) as a stand-in for how manufactured-home buyers respond to price, scaled by a judgment buyer-response factor (0.25–1), and applies the saving only to an adopting share of shipments (judgment 0.05–0.6, anchored on MHS foundation and titling shares; E-089); its base is the placements line's per-year draws (E-090; it was shipments, which run above current-survey placements), so it carries that line's ratio range and state-split error. The barred and take-up shares, site work, value discount, chassis saving and its timing, and the modular saving are judgment.",
+  "measure": "manufactured homes (shipments / placements; not in Census building-permit counts)",
+  "method": "E-087 (off by default; levers/manufactured_housing.yaml, levers/modular_building_code.yaml). Parity (va_hb655, id_h800): M2 — per county, a manufactured home of the same floor area costs the value-gap lens's structure price × (Census price-per-sq-ft ratio + site work [+ Idaho placement standards]); lot, fees and carry unchanged; value × (1 − discount); pencil ratio R = (1 − discount) × floor ÷ manufactured floor shifts share_penciling_now (σ), uplift = P(R) ÷ P − 1; M1 — on baseline 1-unit permits × share of single-family lots that bar manufactured homes today (density class) × (1 − historic districts) × take-up share (density class), ramped over mh_ramp_years, × demand absorption. Chassis (road301): cost ratio = home price ÷ (home price − saving) on the state's manufactured-home placements per year (the placements line's draws: 2021–2025 mean shipments × the region's placements ÷ shipments; E-090) split by each county's share of mobile homes (ACS), × the share of shipments that take the chassis-free option (mh_chassis_adoption_share) × the buyer-response factor (mh_buyer_response_factor; E-089), starting after HUD's standards (mh_chassis_delay_years), ramped, × absorption. Modular (ut_sb168): structure saving × structure ÷ floor on baseline 1-unit permits × the modular share of new single-family homes (Census CHARS, Northeast or other), ramped, × absorption.",
+  "other_variants": [
+   {
+    "variant": "va_hb655",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 437,
+     "p90": 1725
+    },
+    "measure": "manufactured homes (shipments / placements; not in Census building-permit counts)"
+   },
+   {
+    "variant": "id_h800",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 148,
+     "p90": 1193
+    },
+    "measure": "manufactured homes (shipments / placements; not in Census building-permit counts)"
+   },
+   {
+    "variant": "ut_sb168",
+    "five_year_total": {
+     "p10": 16,
+     "p50": 44,
+     "p90": 106
+    },
+    "measure": "modular homes (in Census building-permit counts)"
+   }
+  ],
+  "what_if": "federal law in force in every state (Pub. L. 119-101 Sec. 301); chassis-free homes wait for HUD standards"
+ },
+ "office_conversion_scenario": {
+  "homes_added_by_programme": {
+   "counties": [
+    {
+     "geoid": "42003",
+     "name": "Allegheny County",
+     "five_year_total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 69
+     }
+    },
+    {
+     "geoid": "42101",
+     "name": "Philadelphia County",
+     "five_year_total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 515
+     }
+    }
+   ],
+   "increment_vs_baseline": {
+    "by_year": [
+     {
+      "p10": 0,
+      "p50": 0,
+      "p90": 115
+     },
+     {
+      "p10": 0,
+      "p50": 0,
+      "p90": 115
+     },
+     {
+      "p10": 0,
+      "p50": 0,
+      "p90": 115
+     },
+     {
+      "p10": 0,
+      "p50": 0,
+      "p90": 115
+     },
+     {
+      "p10": 0,
+      "p50": 0,
+      "p90": 115
+     }
+    ],
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 576,
+     "quantiles": {
+      "p05": 0,
+      "p10": 0,
+      "p15": 0,
+      "p20": 0,
+      "p25": 0,
+      "p30": 0,
+      "p35": 0,
+      "p40": 0,
+      "p45": 0,
+      "p50": 0,
+      "p95": 741
+     }
+    }
+   }
+  },
+  "label": "gap grant per home capped at the Pittsburgh Downtown Conversion Program's average award (URA 2024-2025, about 50,700 USD a home)",
+  "limits": "Not modeled: other Pennsylvania downtowns and every other state (not estimated); Philadelphia's own tax abatement; the 30% Pennsylvania credit for workforce housing; the LIHTC bond-financing test and the historic credit's basis reduction of LIHTC basis (IRC 50(c); bias over on layers); the 4% acquisition credit; whether each downtown tract is a QCT or DDA (judgment boost); per-building historic listing (judgment share); the statewide Pennsylvania credit limit (reported, not enforced); LERTA's 60%-at-80%-AMI and jobs options; programme windfalls (programmes pay exactly the remaining gap: grant per added home is a lower bound); office- and apartment-market feedback beyond county absorption; time to complete (homes counted when conversion starts). Rents are 2020-2024 ACS medians of new-vintage downtown homes (few tracts; Pittsburgh three values); acquisition is per office sq ft read as per gross sq ft. Convertible stock and pace are judgment; programme capacity is URA's funding-limited approval record (a lower bound on capacity; Philadelphia given Pittsburgh's), so programme homes lean low. Review of E-092: the rent limits are now weighted by a judgment unit mix (E-097) against all-size ACS rent medians, so the set-aside rent loss rests on that mix; LERTA assesses the improvement at market value even when LIHTC restricts rents, and its 250,000 USD cap is pooled over the three taxing bodies (small bias toward the layers); set-aside rent losses are capitalised without end although LERTA's term is 10 years (small bias against).",
+  "measure": "homes from office conversion: homes in conversions started over the run's years; NOT new-construction permits (Census building-permit counts cover new buildings), so never added to permit totals",
+  "method": "E-091, E-092 (off by default; levers/adaptive_reuse.yaml). Feasibility method of Gupta, Martinez and Van Nieuwerburgh (The Hamilton Project, 2023), none of its figures used: per market and draw, value per home V = monthly rent (ACS B25111 downtown new-vintage medians) × 12 × (1 − opex_vacancy_share) ÷ (10-year Treasury + risk_premium_small_builder + oc_conversion_premium); each building's cost per home = (distressed acquisition + its conversion cost) per sq ft × (1 + oc_carry_share) × gross sq ft per home (JCHS); gap = cost − V, less the chosen layers' net value (federal 20% credit and Pennsylvania 25% credit on QREs of certified historic buildings, × credit prices; 4% LIHTC on 40% of homes at 60% AMI, net of the rent lost; Pittsburgh's Downtown LERTA, 10 years of taxes on the improvement up to 250,000 USD a year per taxing body, net of 10% of homes at 50% AMI). The programme closes the remaining gaps (cap, budget or all), smallest first, from the whole convertible stock up to its capacity (E-097: oc_programme_homes_per_year × years per downtown, from URA's PDCP approvals). Unfunded homes = stock × share taken ÷ gross sq ft per home × the year's pace share (cumulative ≤ 1) × county demand absorption; LIHTC and LERTA rent limits weighted by unit mix (E-097).",
+  "other_variants": [
+   {
+    "variant": "market",
+    "homes_added_by_programme": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "programme_cost_five_year_usd": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "programme_grant_per_added_home_p50": null,
+    "public_money_per_home_induced_p50": null
+   },
+   {
+    "variant": "budget_pdcp",
+    "homes_added_by_programme": {
+     "p10": 156,
+     "p50": 242,
+     "p90": 506
+    },
+    "programme_cost_five_year_usd": {
+     "p10": 16475000,
+     "p50": 16475000,
+     "p90": 16475000
+    },
+    "programme_grant_per_added_home_p50": 68008,
+    "public_money_per_home_induced_p50": 68008
+   },
+   {
+    "variant": "full_gap",
+    "homes_added_by_programme": {
+     "p10": 1199,
+     "p50": 1446,
+     "p90": 1858
+    },
+    "programme_cost_five_year_usd": {
+     "p10": 91047118,
+     "p50": 156217061,
+     "p90": 244420109
+    },
+    "programme_grant_per_added_home_p50": 108156,
+    "public_money_per_home_induced_p50": 108156
+   }
+  ],
+  "programme_grant_per_added_home": {
+   "p10": 28326,
+   "p50": 40290,
+   "p90": 46960
+  }
+ },
+ "outcome": "housing units authorized by building permits (Census BPS); scenarios are relative to current law",
+ "reproduce": {
+  "command": "make setup && make data && node cli/run.ts --state 42 --commercial-by-right tx --lot-size-cap tx_sb15 --approval-clock wy_hb2 --single-stair mt_sb213 --manufactured road301 --office-conversion cap_pdcp",
+  "model_code_sha256": "f6da0674e802548a",
+  "assumptions_versions": [
+   "baseline-v1",
+   "benchmarks-v0",
+   "demographics-v1",
+   "eligibility-v3",
+   "hazards-v1",
+   "scenarios-v1",
+   "value-gap-v1",
+   "lever-commercial-by-right-v1",
+   "lever-lot-size-caps-v1"
+  ],
+  "data_mode": "mixed",
+  "data_versions": [
+   {
+    "source": "bls_laus_county",
+    "version": "Annual averages 2000–2025 as published in the May 2026 release (2025 = 11-month average)",
+    "fetched_at": "2026-10-16T12:31:02+00:00",
+    "table_sha256": "dc13d4e2e328f66721432776c74aa58e3507d4f89ac9a5504d4dbb335935f5f8"
+   },
+   {
+    "source": "bls_ppi_residential_inputs",
+    "version": "Monthly from December 2014 (= 100); averaged to years; partial years flagged",
+    "fetched_at": "2026-10-15T14:00:37+00:00",
+    "table_sha256": "5c645684feda0e3190e78ad4fb976af742dc3f4eaf732f180cfd03044bfa16d1"
+   },
+   {
+    "source": "bls_qcew_county",
+    "version": "Annual averages 2005–2024 (2024 = latest full year)",
+    "fetched_at": "2026-10-16T13:45:13+00:00",
+    "table_sha256": "48d439384d93f2c94e3a7a0a328e43f49a45bd809497c8427a057de0007e75a3"
+   },
+   {
+    "source": "bts_ntm_rail_stops",
+    "version": "Compiled 2026-03-09 (quarterly maintenance); stop download_date recorded per row",
+    "fetched_at": "2026-10-16T03:03:10+00:00",
+    "table_sha256": "d8d2df974e35d625f022fd03ce894b4a73dc121d3a1ab96d2c891cae09bece30"
+   },
+   {
+    "source": "census_acs5_county",
+    "version": "ACS 2020–2024 5-year estimates, table-based Summary File",
+    "fetched_at": "2026-10-15T17:47:37+00:00",
+    "table_sha256": "c0cff9663fb5d48040566ccc7261c5c97ef58c1e0a7befe481030c0c52d00321"
+   },
+   {
+    "source": "census_acs5_county_2021",
+    "version": "ACS 2020–2024 5-year estimates, table-based Summary File",
+    "fetched_at": "2026-10-15T19:51:43+00:00",
+    "table_sha256": "f9dbeffc93273201857a3216e816724fb0bd0ca7e9e5854fcb0eb46770fc35bc"
+   },
+   {
+    "source": "census_acs5_households",
+    "version": "ACS 2020–2024 5-year estimates, table-based Summary File",
+    "fetched_at": "2026-10-15T20:07:33+00:00",
+    "table_sha256": "3408d1f4c2a6db4ed65411ac58c5d6274ed93624ac4562048494848d4e8782f4"
+   },
+   {
+    "source": "census_acs5_place",
+    "version": "ACS 2020–2024 5-year estimates, table-based Summary File",
+    "fetched_at": "2026-10-17T15:55:46+00:00",
+    "table_sha256": "ab7cedf4cf654413699858021a8077c8144260e313ae2693acc04aa28ce01e8c"
+   },
+   {
+    "source": "census_bps_county",
+    "version": "Annual county files, survey years 2000–2025 (2025 = latest annual release)",
+    "fetched_at": "2026-10-16T14:24:36+00:00",
+    "table_sha256": "94ed0d88d2034f8b03e625432ce63dc7a48e2c6e0e80206a10c48f87d98439ce"
+   },
+   {
+    "source": "census_cb_counties",
+    "version": "2024 cartographic boundary file, 1:20,000,000",
+    "fetched_at": "2026-10-15T14:47:24+00:00",
+    "table_sha256": "dcbe10aa8960d762105200e9bb9c7a11765a6d29eb058eeb4524a10b5c12e190"
+   },
+   {
+    "source": "census_gazetteer_counties",
+    "version": "2024 Gazetteer (county-equivalents incl. Connecticut planning regions), matching ACS 2024",
+    "fetched_at": "2026-10-15T14:44:19+00:00",
+    "table_sha256": "49fc08164d647bc4fd8d791e220fb05626f417852f11edb7f2111e67937b0fd9"
+   },
+   {
+    "source": "census_pl_occupancy",
+    "version": "2010 Census and 2020 Census Redistricting Data (PL 94-171) table H1, Occupancy Status",
+    "fetched_at": "2026-10-16T13:42:52+00:00",
+    "table_sha256": "6e474e1e0ac5514bc2b6da22d932ac15869cd1152d21ffcfa679af1f5b643938"
+   },
+   {
+    "source": "census_popest_county",
+    "version": "Vintage 2025 (released 2026); July 1 2020 to July 1 2025",
+    "fetched_at": "2026-10-15T20:07:58+00:00",
+    "table_sha256": "5cc20b4f9feaaf81dfa2158dd74b7f4847aa3812d586651ee2db98a643a4c74f"
+   },
+   {
+    "source": "census_popproj_national",
+    "version": "2023 National Population Projections (release November 2023), 2023-2045 kept",
+    "fetched_at": "2026-10-15T20:08:04+00:00",
+    "table_sha256": "8bcbb93748272b2a15715088b01b5c5ae6b97f2852420a764618de23631d4984"
+   },
+   {
+    "source": "census_pums_bedrooms",
+    "version": "ACS 2020–2024 5-year PUMS (housing records); Census 2020 tract-to-PUMA relationship file; ACS 2020–2024 B25003",
+    "fetched_at": "2026-10-15T20:07:43+00:00",
+    "table_sha256": "e9192f4087261ce9490b074bae93045e46d40715a0e9f023eca9703f2255ab4e"
+   },
+   {
+    "source": "census_tract_housing",
+    "version": "2024 Gazetteer tracts; ACS 2020–2024 5-year",
+    "fetched_at": "2026-10-16T03:03:13+00:00",
+    "table_sha256": "68c441979f401cceb8e2489901fba9f65d496229f57a7d38416dadd3b4ad4d60"
+   },
+   {
+    "source": "dot_ntd_agency_service",
+    "version": "NTD Annual Data View — Service (by Agency), report years 2022 onward",
+    "fetched_at": "2026-10-16T03:02:31+00:00",
+    "table_sha256": "4680f0160bc64eae14b61cbd41eac0669340ad38da44a123945d7f0c3543eb12"
+   },
+   {
+    "source": "fed_h15_treasury",
+    "version": "Daily series from 1962; refreshed each business day",
+    "fetched_at": "2026-10-15T14:00:37+00:00",
+    "table_sha256": "76d253f0c3c1126cf31581ebb1b8b0a2b69f8169b5c353cf6dc66a1a1605e91a"
+   },
+   {
+    "source": "fed_sloos_credit",
+    "version": "Quarterly survey, 1990 Q2 onward; downloaded 2026-10-16 (latest quarter 2026 Q3)",
+    "fetched_at": "2026-10-16T14:43:44+00:00",
+    "table_sha256": "3d0aace77db97c555962fe8d760866d0ec7c408fe722d1fb7d35516201439267"
+   },
+   {
+    "source": "fhfa_hpi_county",
+    "version": "Annual county indexes, last updated 2026-03-31 (through 2025)",
+    "fetched_at": "2026-10-16T03:02:30+00:00",
+    "table_sha256": "4737e6b412a5245a6a40ce0161a09a2770b61cd8d1adae1f5d1e758a7b404ff5"
+   },
+   {
+    "source": "hcd_apr_adu_county",
+    "version": "Report years 2018–2025 (resource last modified 2026-10-13)",
+    "fetched_at": "2026-10-15T14:00:38+00:00",
+    "table_sha256": "598486c0ec6ad0eebc3a5c1909c17482d403a0be7e8a1564e9ab7507b6b00874"
+   },
+   {
+    "source": "hud_mh_zones_county",
+    "version": "24 CFR 3280.305 as in force on 2026-09-28 (eCFR); wind zones on the ANSI/ASCE 7-88 basis",
+    "fetched_at": "2026-10-15T14:23:11+00:00",
+    "table_sha256": "93eb8fcb0123bc57eaeade64815859c8bc4a85b98bc987ee4e7a3e3f7c4120a3"
+   },
+   {
+    "source": "nchs_state_life_tables",
+    "version": "NVSR 74-12 (state, 2022) and NVSR 75-05 (U.S., 2024)",
+    "fetched_at": "2026-10-15T20:16:20+00:00",
+    "table_sha256": "30b032404e983b5211bf55903353cf05ae861b36a8244a58581e295210a231ed"
+   },
+   {
+    "source": "openfema_nfip_policies",
+    "version": "OpenFEMA NfipPolicies v3 (v2 retired 2026-10-15); data set refreshed 2026-09-09 (monthly); policy terms effective 2025-09-01 to 2026-08-31",
+    "fetched_at": "2026-10-15T18:31:48+00:00",
+    "table_sha256": "e5651ed90a32abf7aaf109b4d88eec14963ab397a2259bcc8163dfcd8ebfcb08"
+   },
+   {
+    "source": "pnnl_climate_zones_county",
+    "version": "PNNL-33270, September 2022 (IECC 2021 zones; Building America zones)",
+    "fetched_at": "2026-10-15T23:59:53+00:00",
+    "table_sha256": "fa68cd53c6bb74fbb2b740fe897114f310e437fba612206aa98a107ea91a1de9"
+   },
+   {
+    "source": "treasury_daily_yields",
+    "version": "Daily par yield curve rates, 1990 onward; refreshed each business day",
+    "fetched_at": "2026-10-16T00:49:36+00:00",
+    "table_sha256": "c9711d5be5497e77f17ebba2b58f7cb0e6c165cb8d6027b8c13e4f06a387f9f3"
+   },
+   {
+    "source": "treasury_fio_homeowners_zip",
+    "version": "FIO Analyses of U.S. Homeowners Insurance Markets 2018-2022 (released 2025-01-16); 2022 rows; Census 2020 relationship file",
+    "fetched_at": "2026-10-15T14:32:37+00:00",
+    "table_sha256": "dbfc5420f6eee433c29e81c98115a8d9ff7714703c10e5b3176b134548d17f59"
+   },
+   {
+    "source": "usfs_wildfire_county",
+    "version": "Scott et al. 2024, doi:10.2737/RDS-2020-0016-2 (BP, RPS, Exposure Type; burn probability as of end-2020, fire intensity as of end-2022) and Jaffe et al. 2024, doi:10.2737/RDS-2020-0060-2 (HUCount; 2020 Census housing units placed on 2022 building footprints); county boundaries Census TIGER/Line 2024",
+    "fetched_at": "2026-10-16T01:32:01+00:00",
+    "table_sha256": "51888bd1e6b2a8fe70f001f7f2e4452eb3f86ad8c43bebe0fc62e3c516144f3e"
+   },
+   {
+    "source": "usgs_seismic_county",
+    "version": "ASCE7-22 web service (erp-design-ws 1.2.2, model v5.0.x), queried 2026-10-15; Census 2020 centers of population",
+    "fetched_at": "2026-10-16T01:04:11+00:00",
+    "table_sha256": "a9c331e66beaca9761506135e52bbb3c17781f9ccd49ba24c3f6f0451c56d1ac"
+   }
+  ],
+  "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
+ },
+ "run_id": "e575f580cdcb",
+ "single_stair_scenario": {
+  "channels_five_year": {
+   "cost": {
+    "p10": 78,
+    "p90": 427
+   },
+   "small_lots": {
+    "p10": 232,
+    "p90": 1126
+   }
+  },
+  "counties": [
+   {
+    "geoid": "42001",
+    "name": "Adams County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42003",
+    "name": "Allegheny County",
+    "five_year_total": {
+     "p10": 11,
+     "p50": 30,
+     "p90": 82
+    }
+   },
+   {
+    "geoid": "42005",
+    "name": "Armstrong County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 1
+    }
+   },
+   {
+    "geoid": "42007",
+    "name": "Beaver County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 1,
+     "p90": 2
+    }
+   },
+   {
+    "geoid": "42009",
+    "name": "Bedford County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42011",
+    "name": "Berks County",
+    "five_year_total": {
+     "p10": 1,
+     "p50": 2,
+     "p90": 6
+    }
+   },
+   {
+    "geoid": "42013",
+    "name": "Blair County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 1
+    }
+   },
+   {
+    "geoid": "42015",
+    "name": "Bradford County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42017",
+    "name": "Bucks County",
+    "five_year_total": {
+     "p10": 1,
+     "p50": 3,
+     "p90": 8
+    }
+   },
+   {
+    "geoid": "42019",
+    "name": "Butler County",
+    "five_year_total": {
+     "p10": 1,
+     "p50": 3,
+     "p90": 7
+    }
+   },
+   {
+    "geoid": "42021",
+    "name": "Cambria County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42023",
+    "name": "Cameron County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42025",
+    "name": "Carbon County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42027",
+    "name": "Centre County",
+    "five_year_total": {
+     "p10": 1,
+     "p50": 2,
+     "p90": 7
+    }
+   },
+   {
+    "geoid": "42029",
+    "name": "Chester County",
+    "five_year_total": {
+     "p10": 2,
+     "p50": 6,
+     "p90": 15
+    }
+   },
+   {
+    "geoid": "42031",
+    "name": "Clarion County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42033",
+    "name": "Clearfield County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42035",
+    "name": "Clinton County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42037",
+    "name": "Columbia County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 1
+    }
+   },
+   {
+    "geoid": "42039",
+    "name": "Crawford County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42041",
+    "name": "Cumberland County",
+    "five_year_total": {
+     "p10": 2,
+     "p50": 5,
+     "p90": 13
+    }
+   },
+   {
+    "geoid": "42043",
+    "name": "Dauphin County",
+    "five_year_total": {
+     "p10": 1,
+     "p50": 3,
+     "p90": 8
+    }
+   },
+   {
+    "geoid": "42045",
+    "name": "Delaware County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 1,
+     "p90": 2
+    }
+   },
+   {
+    "geoid": "42047",
+    "name": "Elk County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42049",
+    "name": "Erie County",
+    "five_year_total": {
+     "p10": 1,
+     "p50": 2,
+     "p90": 4
+    }
+   },
+   {
+    "geoid": "42051",
+    "name": "Fayette County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 1
+    }
+   },
+   {
+    "geoid": "42053",
+    "name": "Forest County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42055",
+    "name": "Franklin County",
+    "five_year_total": {
+     "p10": 2,
+     "p50": 4,
+     "p90": 9
+    }
+   },
+   {
+    "geoid": "42057",
+    "name": "Fulton County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42059",
+    "name": "Greene County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42061",
+    "name": "Huntingdon County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42063",
+    "name": "Indiana County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42065",
+    "name": "Jefferson County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42067",
+    "name": "Juniata County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42069",
+    "name": "Lackawanna County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 1,
+     "p90": 2
+    }
+   },
+   {
+    "geoid": "42071",
+    "name": "Lancaster County",
+    "five_year_total": {
+     "p10": 4,
+     "p50": 9,
+     "p90": 22
+    }
+   },
+   {
+    "geoid": "42073",
+    "name": "Lawrence County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42075",
+    "name": "Lebanon County",
+    "five_year_total": {
+     "p10": 1,
+     "p50": 2,
+     "p90": 6
+    }
+   },
+   {
+    "geoid": "42077",
+    "name": "Lehigh County",
+    "five_year_total": {
+     "p10": 1,
+     "p50": 3,
+     "p90": 8
+    }
+   },
+   {
+    "geoid": "42079",
+    "name": "Luzerne County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 1
+    }
+   },
+   {
+    "geoid": "42081",
+    "name": "Lycoming County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42083",
+    "name": "McKean County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42085",
+    "name": "Mercer County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42087",
+    "name": "Mifflin County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42089",
+    "name": "Monroe County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 1
+    }
+   },
+   {
+    "geoid": "42091",
+    "name": "Montgomery County",
+    "five_year_total": {
+     "p10": 4,
+     "p50": 9,
+     "p90": 23
+    }
+   },
+   {
+    "geoid": "42093",
+    "name": "Montour County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42095",
+    "name": "Northampton County",
+    "five_year_total": {
+     "p10": 3,
+     "p50": 6,
+     "p90": 16
+    }
+   },
+   {
+    "geoid": "42097",
+    "name": "Northumberland County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42099",
+    "name": "Perry County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42101",
+    "name": "Philadelphia County",
+    "five_year_total": {
+     "p10": 20,
+     "p50": 55,
+     "p90": 149
+    }
+   },
+   {
+    "geoid": "42103",
+    "name": "Pike County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 1,
+     "p90": 3
+    }
+   },
+   {
+    "geoid": "42105",
+    "name": "Potter County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42107",
+    "name": "Schuylkill County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 1
+    }
+   },
+   {
+    "geoid": "42109",
+    "name": "Snyder County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42111",
+    "name": "Somerset County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42113",
+    "name": "Sullivan County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42115",
+    "name": "Susquehanna County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42117",
+    "name": "Tioga County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42119",
+    "name": "Union County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 1
+    }
+   },
+   {
+    "geoid": "42121",
+    "name": "Venango County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42123",
+    "name": "Warren County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 1
+    }
+   },
+   {
+    "geoid": "42125",
+    "name": "Washington County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 1,
+     "p90": 2
+    }
+   },
+   {
+    "geoid": "42127",
+    "name": "Wayne County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   {
+    "geoid": "42129",
+    "name": "Westmoreland County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 1,
+     "p90": 3
+    }
+   },
+   {
+    "geoid": "42131",
+    "name": "Wyoming County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 1
+    }
+   },
+   {
+    "geoid": "42133",
+    "name": "York County",
+    "five_year_total": {
+     "p10": 2,
+     "p50": 6,
+     "p90": 14
+    }
+   }
+  ],
+  "increment_vs_baseline": {
+   "by_year": [
+    {
+     "p10": 6,
+     "p50": 14,
+     "p90": 36
+    },
+    {
+     "p10": 12,
+     "p50": 28,
+     "p90": 71
+    },
+    {
+     "p10": 17,
+     "p50": 40,
+     "p90": 101
+    },
+    {
+     "p10": 20,
+     "p50": 46,
+     "p90": 110
+    },
+    {
+     "p10": 20,
+     "p50": 46,
+     "p90": 113
+    }
+   ],
+   "five_year_total": {
+    "p10": 78,
+    "p50": 176,
+    "p90": 427,
+    "quantiles": {
+     "p05": 62,
+     "p95": 573
+    }
+   }
+  },
+  "label": "Montana SB 213 (2025, MCA 50-60-203(10)): the state building code shall permit R-2 buildings of up to 6 stories above grade plane with one stairway, no more than 4 units per floor, sprinklered; statewide",
+  "limits": "Not modeled: zoning height and density limits on small lots (in ss_midrise_share and ss_small_lot_gain, judgment); the rent premium for family-sized, dual-aspect units; elevator rules (disclosed lever); NH's review-board conditions; CO's 4,000 sq ft floor cap, reporting and 2037 sunset; TN/TX/ID travel-distance, floor-area and stair-width conditions (taken as met by small-lot designs); which towns adopt a local option (one judgment share); the federal ROAD Act's HUD guidelines (non-binding); county differences in building-size mix (one national/regional range).",
+  "method": "E-086 (off by default; levers/single_stair.yaml): flow = baseline × share in 2+ unit buildings × ss_small_building_share (10-29 homes, Census SOC) × coverage (statewide 1; local option ss_local_option_adoption_share; CO ss_co_scope_share_<density class> × ss_noncombustible_share). Channel A (M2): cost cut = ss_cost_saving_share (Pew 2025: 6-13% of construction) × (1 − land_share_of_cost); share_penciling_now shifted by 1 ÷ (1 − cut) (σ), uplift × ss_midrise_share × the story limit's reach (ss_share_4_stories, ss_share_5_stories). Channel B (M1): ss_small_lot_gain × (stories − 3) ÷ 3. Both ramped over ss_ramp_years, × demand absorption.",
+  "other_variants": [
+   {
+    "variant": "nh_sb282",
+    "five_year_total": {
+     "p10": 36,
+     "p50": 83,
+     "p90": 207
+    },
+    "possible_additional_small_lots": {
+     "p10": 77,
+     "p50": 184,
+     "p90": 375
+    }
+   },
+   {
+    "variant": "co_hb1273",
+    "five_year_total": {
+     "p10": 3,
+     "p50": 10,
+     "p90": 30
+    },
+    "possible_additional_small_lots": {
+     "p10": 9,
+     "p50": 27,
+     "p90": 73
+    }
+   },
+   {
+    "variant": "tn_sb2834",
+    "five_year_total": {
+     "p10": 13,
+     "p50": 38,
+     "p90": 106
+    },
+    "possible_additional_small_lots": {
+     "p10": 34,
+     "p50": 103,
+     "p90": 251
+    }
+   },
+   {
+    "variant": "tx_sb2835",
+    "five_year_total": {
+     "p10": 18,
+     "p50": 51,
+     "p90": 141
+    },
+    "possible_additional_small_lots": {
+     "p10": 50,
+     "p50": 155,
+     "p90": 376
+    }
+   },
+   {
+    "variant": "id_h706",
+    "five_year_total": {
+     "p10": 18,
+     "p50": 51,
+     "p90": 141
+    },
+    "possible_additional_small_lots": {
+     "p10": 50,
+     "p50": 155,
+     "p90": 376
+    }
+   }
+  ],
+  "possible_additional_effect": {
+   "five_year": {
+    "p10": 232,
+    "p50": 551,
+    "p90": 1126
+   }
+  },
+  "what_if": "a what-if run: the MT statute's terms are applied to this state; this state's own single-stair law, if any, is not applied"
+ },
+ "state_fips": "42",
+ "treasury_10y_used": {
+  "pct": 4.293,
+  "year": 2025
+ },
+ "_extract": {
+  "what": "fields of the full run that the generated briefs read (pipeline/briefs.py --extract); same JSON Pointers as the full run",
+  "full_run_bytes": 8679051,
+  "full_run_sha256": "2d154dfb3c5d71f54ccf2d4ad377736e307a594f1fff786c82f03a75674dc21e",
+  "remake": "make briefs-runs"
+ }
+}

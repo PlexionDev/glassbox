@@ -1,0 +1,202 @@
+"""Brief generator and number validator (D-170; Rules Gate R14).
+
+- The validator passes a correct brief and fails a deliberately wrong number, a number without an anchor, a
+  literal outside its listed kind, a missing JSON path, too many significant figures, a source outside the
+  committed run files, and a title that differs from the heading.
+- The committed docs/generated/ tree passes the validator, and rendering again from the committed run files
+  reproduces it byte for byte (text, tables and run files cannot drift apart).
+- Tampering one number in a committed brief fails the validator.
+- The generator refuses no-inspection states before opening any run file, and rejects digits in template text.
+No network; reads committed files only.
+"""
+
+import importlib.util
+import json
+import shutil
+from pathlib import Path
+
+import pytest
+
+from pipeline import briefs
+
+ROOT = Path(__file__).resolve().parents[2]
+_spec = importlib.util.spec_from_file_location("brief_check", ROOT / "tools/brief_check.py")
+bc = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(bc)
+
+RUN = {
+    "run_id": "abc123def456",
+    "scenarios": [{"increment_vs_baseline": {"five_year_total": {"p10": 2077, "p50": 3655, "p90": 6192,
+                                                                 "quantiles": {"p05": 1754, "p95": 6985}}}}],
+    "baseline": {"five_year_total": {"p50": 138620}},
+    "pins": {"factor_0.65": 3554},
+    "key/with slash": 0.4293,
+    "model_code_sha256": "f6da0674e802548a",
+    "pins_note": "factor 0.65",
+}
+SRC = '{"run": "docs/generated/runs/t.json"}'
+
+
+def span(path: str, text: str, rule: str = "sig2", **extra) -> str:
+    more = "".join(f' data-{k.replace("_", "-")}="{v}"' for k, v in extra.items())
+    return f'<span class="n" data-src="run" data-path="{path}" data-rule="{rule}"{more}>{text}</span>'
+
+
+def html_doc(body: str, title: str = "T") -> str:
+    return (f"<!doctype html><html><head><meta name=\"glassbox-sources\" content='{SRC}'><title>{title}</title></head>"
+            f"<body><main><h1>{title}</h1>{body}</main></body></html>")
+
+
+GOOD = (f"<p>An estimated {span('/scenarios/0/increment_vs_baseline/five_year_total/p10', '2,100')}–"
+        f"{span('/scenarios/0/increment_vs_baseline/five_year_total/p90', '6,200')} homes "
+        f"(<span class=\"k\" data-lit=\"interval\">80%</span> range; central "
+        f"{span('/scenarios/0/increment_vs_baseline/five_year_total/p50', '3,700')}), "
+        f"{span('/scenarios/0/increment_vs_baseline/five_year_total/p50', '2.6%', 'pct_of', path2='/baseline/five_year_total/p50', dp=1)} of current law. "
+        f"Odds: {span('/scenarios/0/increment_vs_baseline/five_year_total/quantiles/p05', '19 in 20', 'odds_q')}. "
+        f"Factor {span('/pins/factor_0.65', '0.65', 'keynum')} gives {span('/pins/factor_0.65', '3,600')}; "
+        f"rate {span('/key~1with slash', '0.43', 'dp2')}; run <code>{span('/run_id', 'abc123def456', 'str')}</code>, "
+        f"code {span('/model_code_sha256', 'f6da0674e8', 'prefix')}.</p>")
+
+
+def tree(tmp_path: Path, body: str, title: str = "T", name: str = "brief.html") -> Path:
+    (tmp_path / "docs/generated/runs").mkdir(parents=True)
+    (tmp_path / "docs/generated/runs/t.json").write_text(json.dumps(RUN))
+    (tmp_path / "docs/generated/x").mkdir()
+    (tmp_path / f"docs/generated/x/{name}").write_text(html_doc(body, title) if name.endswith(".html") else body)
+    return tmp_path
+
+
+def problems(root: Path) -> list[str]:
+    return bc.check_tree(root)[0]
+
+
+def test_correct_brief_passes(tmp_path):
+    root = tree(tmp_path, GOOD)
+    assert problems(root) == []
+    assert bc.check_tree(root)[1]["numbers"] == 10
+
+
+def test_deliberately_wrong_number_fails(tmp_path):
+    root = tree(tmp_path, GOOD.replace(">3,700<", ">3,800<", 1))
+    found = problems(root)
+    assert len(found) == 1 and "is not 3655" in found[0]
+
+
+@pytest.mark.parametrize("bad, why", [
+    (GOOD + "<p>About 12,000 more.</p>", "number without an anchor"),
+    (GOOD.replace('data-lit="interval">80%', 'data-lit="interval">90%'), "not an allowed 'interval' literal"),
+    (GOOD.replace("/pins/factor_0.65", "/pins/factor_0.7", 1), "path not in the source"),
+    (GOOD.replace(">3,700<", ">3,655<", 1), "more than 2 significant figures"),
+    (GOOD.replace(">19 in 20<", ">9 in 10<"), "odds"),
+    (GOOD.replace(">2.6%<", ">2.7%<"), "%"),
+    (GOOD.replace(">abc123def456<", ">abc123def457<"), "!= value"),
+    (GOOD.replace(">0.65<", ">0.6<"), "key number"),
+    (GOOD + span("/pins_note", "factor 0.65", "str"), "not a listed quote field"),
+    (GOOD + span("/run_id", "abc123de", "prefix"), "checksums and timestamps only"),
+    (GOOD.replace(">3,700<", ">3,700%<", 1), "unit signs"),
+])
+def test_validator_failures(tmp_path, bad, why):
+    found = problems(tree(tmp_path, bad))
+    assert found and any(why in p for p in found), found
+
+
+def test_source_outside_committed_runs_fails(tmp_path):
+    root = tree(tmp_path, GOOD)
+    page = root / "docs/generated/x/brief.html"
+    page.write_text(page.read_text().replace("docs/generated/runs/t.json", "outputs/run_42.json"))
+    assert any("not a committed run extract" in p for p in problems(root))
+
+
+def test_title_must_match_heading(tmp_path):
+    root = tree(tmp_path, GOOD)
+    page = root / "docs/generated/x/brief.html"
+    page.write_text(page.read_text().replace("<title>T</title>", "<title>Other</title>"))
+    assert any("differs from the h1" in p for p in problems(root))
+
+
+def test_markdown_link_targets_are_not_numbers(tmp_path):
+    body = GOOD.removeprefix("<p>").removesuffix("</p>")
+    md = f"<!-- glassbox-sources: {SRC} -->\n# T\n\n{body}\n\nSee [the bill](https://example.org/bills/2025/sb1346).\n"
+    assert problems(tree(tmp_path, md, name="brief.md")) == []
+    md_bad = md + "\nAbout 3,700 homes.\n"
+    assert any("without an anchor" in p for p in problems(tree(tmp_path / "b", md_bad, name="brief.md")))
+
+
+def test_markdown_raw_tags_fail(tmp_path):
+    md = f"<!-- glassbox-sources: {SRC} -->\n# T\n\nUse --set <id>=<value>.\n"
+    assert any("tag <id>" in p for p in problems(tree(tmp_path, md, name="brief.md")))
+
+
+def test_rules():
+    assert bc.check_rule("sig2", "1,000", 995) is None
+    assert bc.check_rule("sig2", "990", 995) is None          # within half a unit of the second figure
+    assert bc.check_rule("sig2", "1,100", 995) is not None
+    assert bc.check_rule("sig2", "0", 0) is None
+    assert bc.check_rule("sig2", "0.45", 0.4523) is None
+    assert bc.check_rule("int", "67", 67) is None and bc.check_rule("int", "67.0", 67) is not None
+    assert bc.check_rule("exact", "2027", 2027) is None and bc.check_rule("exact", "2,027", 2027) is None
+    assert bc.check_rule("dp1", "4.3", 4.293) is None and bc.check_rule("dp1", "4.29", 4.293) is not None
+    assert bc.check_rule("pct", "17%", 0.17) is None
+    assert bc.check_rule("odds_qle", "1 in 2", 0, pointer="/q/p50") is None
+    assert bc.check_rule("str", "x", 5) is not None
+
+
+# --------------------------------------------------------------------------- the committed tree
+
+
+def test_committed_briefs_pass_r14():
+    found, stats = bc.check_tree(ROOT)
+    assert found == [], found[:10]
+    assert stats["files"] >= 30 and stats["numbers"] > 1000
+
+
+def test_committed_briefs_match_a_fresh_render():
+    out, _ = briefs.render_all(lambda name, rel: json.loads((ROOT / rel).read_text()))
+    stale = [rel for rel, text in out.items() if (ROOT / rel).read_text() != text]
+    assert stale == [], f"docs/generated is stale; run make briefs: {stale[:5]}"
+
+
+def test_tampered_committed_brief_fails(tmp_path):
+    root = tmp_path / "repo"
+    shutil.copytree(ROOT / "docs/generated", root / "docs/generated", ignore=shutil.ignore_patterns("*.pdf", "pdf_sources.json"))
+    shutil.copytree(ROOT / "bills/definitions", root / "bills/definitions")
+    page = root / "docs/generated/pa-sb1346/brief.md"
+    text = page.read_text()
+    marker = 'data-rule="sig2">'
+    k = text.index(marker) + len(marker)
+    end = text.index("<", k)
+    shown = text[k:end]
+    wrong = "9" + shown[1:] if shown[0] != "9" else "8" + shown[1:]
+    page.write_text(text[:k] + wrong + text[end:])
+    assert any("pa-sb1346/brief.md" in p for p in problems(root))
+
+
+def test_masked_states_are_refused_before_any_file_is_read(monkeypatch):
+    with pytest.raises(SystemExit, match="no-inspection"):
+        briefs.refuse_masked("53")
+    monkeypatch.setattr(briefs, "specs", lambda: [briefs.Spec("wa-current-law", "state", "wa", "53")])
+
+    def load(name, rel):
+        raise AssertionError(f"read {rel} for a masked state")
+
+    for fips in ("53", "37", "26", "30"):
+        monkeypatch.setattr(briefs, "specs", lambda f=fips: [briefs.Spec("x", "state", "x", f)])
+        with pytest.raises(SystemExit, match="no-inspection"):
+            briefs.render_all(load)
+
+
+def test_template_text_may_not_hold_digits_or_banned_words():
+    with pytest.raises(briefs.BriefError, match="digit"):
+        briefs.check_template_text("about 12 homes", "t")
+    with pytest.raises(briefs.BriefError, match="style-banned"):
+        briefs.check_template_text("the bill will build homes", "t")
+    with pytest.raises(briefs.BriefError, match="R19"):
+        briefs.check_template_text("the model predicts", "t")
+
+
+def test_prune_keeps_pointers_and_list_positions():
+    data = {"a": [{"x": 1, "y": 2}, {"x": 3}], "b": {"c": 4, "d": 5}, "e~f/g": 6}
+    out = briefs.prune(data, {"/a/1/x", "/b/c", "/e~0f~1g"})
+    assert out == {"a": [None, {"x": 3}], "b": {"c": 4}, "e~f/g": 6}
+    for p in ("/a/1/x", "/b/c", "/e~0f~1g"):
+        assert bc.pointer_get(out, p) == bc.pointer_get(data, p)

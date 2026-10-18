@@ -76,3 +76,7 @@ node_modules
 # E-116 (not adopted, D-149): locally built LIHTC line inputs; the audit copy is validation/experiments/e116/
 validation/lihtc_expansion.json
 validation/lihtc_expansion_check.json
+
+# Brief PDFs (D-170): printed by `make briefs-pdf` for the release build, not committed; R14/R16 check them where present.
+docs/generated/**/*.pdf
+docs/generated/pdf_sources.json

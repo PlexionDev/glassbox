@@ -578,3 +578,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-17 | Claude Code / Claude Opus 5.5 | Merged stageD/e133 (E-133 rejected; D-167) | Branch reviewed; tests and golden green on the merge |
 | 2026-10-18 | Claude Code / Claude Opus 5.5 | make humming regenerated on the merged head (stale calibration-card input hash) | make humming; Rules Gate |
 | 2026-10-18 | Claude Code / Claude Opus 5.5 | D-168: cycle series stopped; runway plan (tuning stop Oct 25, freeze Nov 8); post-freeze list | Rules Gate |
+| 2026-10-18 | Claude Code / Claude Opus 5.5 | D-170: brief generator (pipeline/briefs.py, pipeline/brief_runs.py), number validator (tools/brief_check.py; R14 and R16 wired into the Rules Gate), generated briefs in docs/generated/, tests | tests/python/test_briefs.py (validator rejects a deliberately wrong number); make test; golden both modes; make rules-check; independent code review |

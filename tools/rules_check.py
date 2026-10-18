@@ -679,22 +679,58 @@ def r19_copy(files: list[str]) -> Result:
     return r
 
 
-# --------------------------------------------------------------------------- R14 / R16 (not yet applicable)
+# --------------------------------------------------------------------------- R14 / R16
+
+
+def _brief_check():
+    """tools/brief_check.py (the R14 number validator), loaded by path: tools/ is not a package."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("brief_check", ROOT / "tools/brief_check.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
 
 
 def r14_numbers() -> Result:
+    """Every number in docs/generated/ matches the run JSON it cites, or the check fails (D-170)."""
     r = Result("R14", "Generated numbers match model run")
     if not (ROOT / "docs/generated").exists():
         r.status = "SKIP"
         r.details.append("no generated briefs yet (validator lands with the brief generator)")
+        return r
+    problems, stats = _brief_check().check_tree(ROOT)
+    for p in problems:
+        r.fail(p)
+    if stats["files"] == 0:
+        r.fail("docs/generated/ holds no briefs")
+    if r.status == "PASS":
+        r.details.append(f"{stats['numbers']:,} anchored numbers in {stats['files']} files and {stats['pdfs']} PDFs match their run files")
     return r
 
 
 def r16_limits() -> Result:
     r = Result("R16", "Deliverable page/slide limits")
-    if not list((ROOT / "docs").glob("deliverables/*.pdf")):
+    deliverables = list((ROOT / "docs").glob("deliverables/*.pdf"))
+    generated = sorted((ROOT / "docs/generated").rglob("*.pdf")) if (ROOT / "docs/generated").exists() else []
+    if not deliverables and not generated:
         r.status = "SKIP"
         r.details.append("no exported PDFs yet")
+        return r
+    if generated:
+        limits = CONFIG.get("generated_pdf_page_limits", {})
+        pages = _brief_check().pdf_pages
+        for pdf in generated:
+            limit = limits.get(pdf.name)
+            if limit is None:
+                r.fail(f"{pdf.relative_to(ROOT)}: no page limit configured for '{pdf.name}' (tools/rules/config.yaml)")
+                continue
+            n = pages(pdf)
+            if n > limit:
+                r.fail(f"{pdf.relative_to(ROOT)}: {n} pages > {limit}")
+        if r.status == "PASS":
+            r.details.append(f"{len(generated)} generated PDFs within their page limits")
+    if deliverables:
+        r.details.append(f"{len(deliverables)} deliverable PDFs: limits checked at submission (SUBMISSION_CHECKLIST)")
     return r
 
 

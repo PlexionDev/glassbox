@@ -8,6 +8,9 @@
 #   make validate     cross-validation on the tuning sets: hide-one-county / hide-one-state errors, maps of misses (D-057)
 #   make final-accuracy   score the locked ~20% test set once and publish the accuracy figure (D-057)
 #   make rules-check  the Rules Gate (RULES-GATE.md §4a) and the D-157 no-inspection scan of the records
+#   make briefs       one-page and full briefs (PA reforms, bills, levers; NH) from the committed run files -> docs/generated/ (D-170)
+#   make briefs-pdf   print the briefs to PDF with a local Chromium (release build; PDFs are not committed)
+#   make briefs-runs  remake the runs behind the briefs (about 15 min) and refresh docs/generated/runs/, then make briefs
 #   make humming      the eight "humming" criteria from committed validation outputs -> validation/humming.json, docs/HUMMING.md (D-143)
 #   make replicate    outside replication of the E-058 baseline benchmark table from public data (docs/REPLICATION.md; about 4 min on a laptop, mostly download; about 0.47 GB)
 #   make data-flood-national   optional: NFIP flood-insurance aggregates for all 50 states + DC (~550 API pages, ~70 min);
@@ -20,7 +23,7 @@
 #   make purge-fema   delete every cached FEMA file and every table built from one (D-055)
 # No API keys are needed for any target.
 
-.PHONY: setup data data-live test app all rules-check validate final-accuracy clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming
+.PHONY: setup data data-live test app all rules-check validate final-accuracy clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming briefs briefs-runs briefs-pdf
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -121,6 +124,21 @@ humming:
 
 experiments:
 	uv run --frozen python -m pipeline.experiments render
+
+# Briefs (D-170): render from the committed run files; every number is checked by R14 (tools/brief_check.py).
+briefs:
+	uv run --frozen python -m pipeline.briefs --no-pdf
+	uv run --frozen python tools/brief_check.py
+
+# PDFs of the briefs (release build; git-ignored): needs a local permissive Chromium; R14 and R16 then check them.
+briefs-pdf:
+	uv run --frozen python -m pipeline.briefs
+	uv run --frozen python tools/brief_check.py
+
+briefs-runs:
+	uv run --frozen python -m pipeline.brief_runs
+	uv run --frozen python -m pipeline.briefs --extract --no-pdf
+	uv run --frozen python tools/brief_check.py
 
 rules-check:
 	uv run --frozen python tools/rules_check.py
