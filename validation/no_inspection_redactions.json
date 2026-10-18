@@ -1,0 +1,553 @@
+{
+ "decision": "D-157",
+ "note": "Hash map of values withheld under the no-inspection rule. No values are stored here: each value is in git at source_commit, at the file and location given; the hash (cli/no-inspection.ts / pipeline/no_inspection.py scheme, salted with the state and 'file:location') verifies a restored value. Restore only after the fresh cases are scored.",
+ "counts": {
+  "validation/experiments.json": 15,
+  "docs/DECISIONS.md": 4,
+  "validation/experiments/e063/golden_comparison.json": 3,
+  "validation/experiments/e065/golden_live_comparison.json": 17,
+  "validation/experiments/e100/golden_diff_live.json": 34
+ },
+ "total": 73,
+ "redactions": [
+  {
+   "hash": "masked:19646ff9a317db40",
+   "state_fips": "53",
+   "file": "validation/experiments.json",
+   "location": "experiments/16/after/tod_golden#0",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:df99399140b72e2c",
+   "state_fips": "53",
+   "file": "validation/experiments.json",
+   "location": "experiments/22/after/golden_adu_p50_change#0",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:52ea30cadbc6bfad",
+   "state_fips": "53",
+   "file": "validation/experiments.json",
+   "location": "experiments/36/after/golden_statewide_p50#0",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:0be7f010f0a1e78a",
+   "state_fips": "53",
+   "file": "validation/experiments.json",
+   "location": "experiments/52/after/golden_adu_p50_changes/WA",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:e7867a9d94592425",
+   "state_fips": "53",
+   "file": "validation/experiments.json",
+   "location": "experiments/54/before/adu_benchmark_p50_production_draws/WA",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:9a90c075052223c1",
+   "state_fips": "53",
+   "file": "validation/experiments.json",
+   "location": "experiments/54/after/adu_benchmark_p50_production_draws/WA",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:45f2867e697ada6a",
+   "state_fips": "53",
+   "file": "validation/experiments.json",
+   "location": "experiments/54/after/after_normalisation_benchmark_p50/WA",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:7ac742ddbcbe23cc",
+   "state_fips": "53",
+   "file": "validation/experiments.json",
+   "location": "experiments/54/after/all_types_over_old_benchmark/WA",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:cf6b3abe6a206851",
+   "state_fips": "53",
+   "file": "validation/experiments.json",
+   "location": "experiments/63/after/golden_statewide_p50#0",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:24608588b12293ef",
+   "state_fips": "53",
+   "file": "validation/experiments.json",
+   "location": "experiments/64/after/golden_adu_benchmark_p50#0",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:fbda1212255f9976",
+   "state_fips": "53",
+   "file": "validation/experiments.json",
+   "location": "experiments/64/after/golden_adu_benchmark_p50#0%",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:24b0d59e010435cd",
+   "state_fips": "53",
+   "file": "validation/experiments.json",
+   "location": "experiments/65/note#0",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:3ec69b0f8b7d1fda",
+   "state_fips": "53",
+   "file": "validation/experiments.json",
+   "location": "experiments/98/before/golden_live_adu_p50#0",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:f590129378fc7784",
+   "state_fips": "53",
+   "file": "validation/experiments.json",
+   "location": "experiments/98/after/golden_live_adu_p50#0",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:c1031b3a6327a892",
+   "state_fips": "53",
+   "file": "validation/experiments.json",
+   "location": "experiments/98/note#0",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:6b290de548824d8e",
+   "state_fips": "53",
+   "file": "validation/experiments.json",
+   "location": "experiments/111/after/golden#0",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:558f5bca0eb9e0a8",
+   "state_fips": "53",
+   "file": "docs/DECISIONS.md",
+   "location": "text#3",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:8aa58ff15fea1147",
+   "state_fips": "53",
+   "file": "docs/DECISIONS.md",
+   "location": "text#4",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:0115fac33ba672a0",
+   "state_fips": "53",
+   "file": "docs/DECISIONS.md",
+   "location": "text#4%",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:99ea15bd9db77ae4",
+   "state_fips": "37",
+   "file": "docs/DECISIONS.md",
+   "location": "text#5",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:b0d094d31e5fcf15",
+   "state_fips": "37",
+   "file": "docs/DECISIONS.md",
+   "location": "text#5%",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:fe2a8636a25399e7",
+   "state_fips": "26",
+   "file": "docs/DECISIONS.md",
+   "location": "text#6",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:32be3663b3733740",
+   "state_fips": "26",
+   "file": "docs/DECISIONS.md",
+   "location": "text#6%",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:42ba2770d8c540ea",
+   "state_fips": "53",
+   "file": "validation/experiments/e063/golden_comparison.json",
+   "location": "modes/live/statewide_five_year_p10_p50_p90_before_after/53/p10",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:fa68fa39eed7d15f",
+   "state_fips": "53",
+   "file": "validation/experiments/e063/golden_comparison.json",
+   "location": "modes/live/statewide_five_year_p10_p50_p90_before_after/53/p50",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:5fb9b4b48c34c38d",
+   "state_fips": "53",
+   "file": "validation/experiments/e063/golden_comparison.json",
+   "location": "modes/live/statewide_five_year_p10_p50_p90_before_after/53/p90",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:68f126932def3b63",
+   "state_fips": "53",
+   "file": "validation/experiments/e065/golden_live_comparison.json",
+   "location": "states/53/before/p10",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:683f83f9128f07b4",
+   "state_fips": "53",
+   "file": "validation/experiments/e065/golden_live_comparison.json",
+   "location": "states/53/before/p50",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:fbdc93c6f8c64b60",
+   "state_fips": "53",
+   "file": "validation/experiments/e065/golden_live_comparison.json",
+   "location": "states/53/before/p90",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:6ceb47155568a837",
+   "state_fips": "53",
+   "file": "validation/experiments/e065/golden_live_comparison.json",
+   "location": "states/53/median1/p10",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:4cd751d9f6181703",
+   "state_fips": "53",
+   "file": "validation/experiments/e065/golden_live_comparison.json",
+   "location": "states/53/median1/p50",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:ca602872c5b00fdc",
+   "state_fips": "53",
+   "file": "validation/experiments/e065/golden_live_comparison.json",
+   "location": "states/53/median1/p90",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:181887b934de0637",
+   "state_fips": "53",
+   "file": "validation/experiments/e065/golden_live_comparison.json",
+   "location": "states/53/median1/state_width_ratio",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:ffe6ec20d20a2a62",
+   "state_fips": "53",
+   "file": "validation/experiments/e065/golden_live_comparison.json",
+   "location": "states/53/median1/state_p50_ratio",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:fe7d25c724f96f32",
+   "state_fips": "53",
+   "file": "validation/experiments/e065/golden_live_comparison.json",
+   "location": "states/53/median1/county_logwidth_ratio_median",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:6bc3101682c849ce",
+   "state_fips": "53",
+   "file": "validation/experiments/e065/golden_live_comparison.json",
+   "location": "states/53/median1/county_p50_ratio_median",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:bfc5baaac52055f4",
+   "state_fips": "53",
+   "file": "validation/experiments/e065/golden_live_comparison.json",
+   "location": "states/53/mean1/p10",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:aaed18bf545b98f3",
+   "state_fips": "53",
+   "file": "validation/experiments/e065/golden_live_comparison.json",
+   "location": "states/53/mean1/p50",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:c95b10b95fdd99a9",
+   "state_fips": "53",
+   "file": "validation/experiments/e065/golden_live_comparison.json",
+   "location": "states/53/mean1/p90",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:31c1f11494364e16",
+   "state_fips": "53",
+   "file": "validation/experiments/e065/golden_live_comparison.json",
+   "location": "states/53/mean1/state_width_ratio",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:2f4d7db84d900350",
+   "state_fips": "53",
+   "file": "validation/experiments/e065/golden_live_comparison.json",
+   "location": "states/53/mean1/state_p50_ratio",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:98546f4896d94e55",
+   "state_fips": "53",
+   "file": "validation/experiments/e065/golden_live_comparison.json",
+   "location": "states/53/mean1/county_logwidth_ratio_median",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:29d728be9798d386",
+   "state_fips": "53",
+   "file": "validation/experiments/e065/golden_live_comparison.json",
+   "location": "states/53/mean1/county_p50_ratio_median",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:f5c19c2d88f5cf39",
+   "state_fips": "53",
+   "file": "validation/experiments/e100/golden_diff_live.json",
+   "location": "states/run_53/bookkeeping[0]/before",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:dba2da983a1aadb3",
+   "state_fips": "53",
+   "file": "validation/experiments/e100/golden_diff_live.json",
+   "location": "states/run_53/bookkeeping[0]/after",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:1b40bb1d14ec3961",
+   "state_fips": "53",
+   "file": "validation/experiments/e100/golden_diff_live.json",
+   "location": "states/run_53/bookkeeping[1]/before",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:3be4ffd43fa37747",
+   "state_fips": "53",
+   "file": "validation/experiments/e100/golden_diff_live.json",
+   "location": "states/run_53/bookkeeping[1]/after",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:03b03de1adbf0c8b",
+   "state_fips": "53",
+   "file": "validation/experiments/e100/golden_diff_live.json",
+   "location": "states/run_53/adu_path_examples[0]/before",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:0c4a2d05ecd43ff9",
+   "state_fips": "53",
+   "file": "validation/experiments/e100/golden_diff_live.json",
+   "location": "states/run_53/adu_path_examples[0]/after",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:5cec38b878cbd630",
+   "state_fips": "53",
+   "file": "validation/experiments/e100/golden_diff_live.json",
+   "location": "states/run_53/adu_path_examples[1]/before",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:5d72443f35939fa6",
+   "state_fips": "53",
+   "file": "validation/experiments/e100/golden_diff_live.json",
+   "location": "states/run_53/adu_path_examples[1]/after",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:2836f8d29e0599f5",
+   "state_fips": "53",
+   "file": "validation/experiments/e100/golden_diff_live.json",
+   "location": "states/run_53/adu_path_examples[2]/before",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:33d8e4a728b72f42",
+   "state_fips": "53",
+   "file": "validation/experiments/e100/golden_diff_live.json",
+   "location": "states/run_53/adu_path_examples[2]/after",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:6b9feb4969478ea6",
+   "state_fips": "53",
+   "file": "validation/experiments/e100/golden_diff_live.json",
+   "location": "states/run_53/adu_path_examples[3]/before",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:ed0ccefdebabc902",
+   "state_fips": "53",
+   "file": "validation/experiments/e100/golden_diff_live.json",
+   "location": "states/run_53/adu_path_examples[3]/after",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:5198af771f05c949",
+   "state_fips": "53",
+   "file": "validation/experiments/e100/golden_diff_live.json",
+   "location": "states/run_53/adu_path_examples[4]/before",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:439ffcfabd40509e",
+   "state_fips": "53",
+   "file": "validation/experiments/e100/golden_diff_live.json",
+   "location": "states/run_53/adu_path_examples[4]/after",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:31f1b0733847fc79",
+   "state_fips": "53",
+   "file": "validation/experiments/e100/golden_diff_live.json",
+   "location": "states/run_53/adu_path_examples[5]/before",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:cc6699e39a6d5cf0",
+   "state_fips": "53",
+   "file": "validation/experiments/e100/golden_diff_live.json",
+   "location": "states/run_53/adu_path_examples[5]/after",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:283d10d6009f0902",
+   "state_fips": "53",
+   "file": "validation/experiments/e100/golden_diff_live.json",
+   "location": "states/run_53/adu_path_examples[6]/before",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:fc0d42106040d7d1",
+   "state_fips": "53",
+   "file": "validation/experiments/e100/golden_diff_live.json",
+   "location": "states/run_53/adu_path_examples[6]/after",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:08e922551c668e4f",
+   "state_fips": "53",
+   "file": "validation/experiments/e100/golden_diff_live.json",
+   "location": "states/run_53/adu_path_examples[7]/before",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:903d08d066e05c29",
+   "state_fips": "53",
+   "file": "validation/experiments/e100/golden_diff_live.json",
+   "location": "states/run_53/adu_path_examples[7]/after",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:cf88ddbe595f268f",
+   "state_fips": "53",
+   "file": "validation/experiments/e100/golden_diff_live.json",
+   "location": "states/run_53/adu_path_examples[8]/before",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:81c9025250161f8d",
+   "state_fips": "53",
+   "file": "validation/experiments/e100/golden_diff_live.json",
+   "location": "states/run_53/adu_path_examples[8]/after",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:6244862eb3bde8c4",
+   "state_fips": "53",
+   "file": "validation/experiments/e100/golden_diff_live.json",
+   "location": "states/run_53/adu_path_examples[9]/before",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:a4273801d630d14d",
+   "state_fips": "53",
+   "file": "validation/experiments/e100/golden_diff_live.json",
+   "location": "states/run_53/adu_path_examples[9]/after",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:dc0e176debc432d2",
+   "state_fips": "53",
+   "file": "validation/experiments/e100/golden_diff_live.json",
+   "location": "states/run_53/adu_path_examples[10]/before",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:d03a280bccfa9456",
+   "state_fips": "53",
+   "file": "validation/experiments/e100/golden_diff_live.json",
+   "location": "states/run_53/adu_path_examples[10]/after",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:ba2c8236c606a768",
+   "state_fips": "53",
+   "file": "validation/experiments/e100/golden_diff_live.json",
+   "location": "states/run_53/adu_path_examples[11]/before",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:e641b553197f602d",
+   "state_fips": "53",
+   "file": "validation/experiments/e100/golden_diff_live.json",
+   "location": "states/run_53/adu_path_examples[11]/after",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:9908029963b5df7d",
+   "state_fips": "53",
+   "file": "validation/experiments/e100/golden_diff_live.json",
+   "location": "states/run_53/adu_path_examples[12]/before",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:eb671782842e8f33",
+   "state_fips": "53",
+   "file": "validation/experiments/e100/golden_diff_live.json",
+   "location": "states/run_53/adu_path_examples[12]/after",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:eec316176d61e5f4",
+   "state_fips": "53",
+   "file": "validation/experiments/e100/golden_diff_live.json",
+   "location": "states/run_53/adu_path_examples[13]/before",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:fdc2dab507579ff0",
+   "state_fips": "53",
+   "file": "validation/experiments/e100/golden_diff_live.json",
+   "location": "states/run_53/adu_path_examples[13]/after",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:fefdc451b0e9e707",
+   "state_fips": "53",
+   "file": "validation/experiments/e100/golden_diff_live.json",
+   "location": "states/run_53/adu_path_examples[14]/before",
+   "source_commit": "c3387dd"
+  },
+  {
+   "hash": "masked:600e6c765521602f",
+   "state_fips": "53",
+   "file": "validation/experiments/e100/golden_diff_live.json",
+   "location": "states/run_53/adu_path_examples[14]/after",
+   "source_commit": "c3387dd"
+  }
+ ]
+}

@@ -118,3 +118,29 @@ def test_other_report_generators_read_no_masked_production_runs():
     assert not any(no_inspection.is_masked(s) for s in scorecard.STATES)
     from pipeline import external_benchmarks
     assert not any(no_inspection.is_masked(Path(v).stem.removeprefix("run_")) for v in external_benchmarks.RUNS.values())
+
+
+def test_committed_records_attach_no_number_to_a_masked_state():
+    # tools/no_inspection_scan.py: every masked-state-plus-number hit in the records is a listed non-production use.
+    from tools import no_inspection_scan as scan
+    allowed = set(json.loads(scan.ALLOWED_FILE.read_text())["allowed"])
+    unlisted = [h for h in scan.hits() if h not in allowed]  # signatures are digit-masked: no value can print
+    assert not unlisted, f"{len(unlisted)} unlisted masked-state number(s); run tools/no_inspection_scan.py"
+
+
+def test_scan_catches_new_production_values():
+    from tools import no_inspection_scan as scan
+    allowed = set(json.loads(scan.ALLOWED_FILE.read_text())["allowed"])
+    for text in ("golden live baseline p50: WA 917,253 -> 917,260", "Washington 917,253 (−9.3%)", "North Carolina: 917253",
+                 "Michigan +12.5%", "\"MT\": 917253"):
+        sig = scan._text_hits("validation/experiments.json", text)
+        assert sig and not (set(sig) & allowed) and not any(_leaks(s) for s in sig)
+
+
+def test_redaction_map_holds_hashes_not_values():
+    doc = json.loads((ROOT / "validation/no_inspection_redactions.json").read_text())
+    assert doc["decision"] == "D-157" and doc["total"] == sum(doc["counts"].values())
+    for r in doc["redactions"]:
+        assert set(r) == {"hash", "state_fips", "file", "location", "source_commit"}
+        assert r["hash"].startswith(no_inspection.MASK_PREFIX) and len(r["hash"]) == len(no_inspection.MASK_PREFIX) + 16
+        assert r["hash"] in (ROOT / r["file"]).read_text()

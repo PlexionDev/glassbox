@@ -1,0 +1,20 @@
+{
+ "decision": "D-157",
+ "note": "Known non-production uses of a masked state next to a number (court citations, bill numbers, back-test, cross-validation and data counts), as digit-masked signatures from tools/no_inspection_scan.py --list. Add a line only after checking, without reading any value, that the number is not a production output.",
+ "allowed": [
+  "docs/DECISIONS.md | ##-## (#### MT ###), and #### MT ##",
+  "docs/DECISIONS.md | date:** truth widened again — WA ##",
+  "docs/DECISIONS.md | versed it on ####-##-## (#### MT ###",
+  "docs/EXPERIMENTS.md | #, MA #.##, MD #.##, NY #.##, WA #.##",
+  "docs/EXPERIMENTS.md | h #.###; Indiana #.## / #.##, Washington #.##",
+  "docs/EXPERIMENTS.md | n ## places, New Hampshire #, Washington #",
+  "docs/EXPERIMENTS.md | s ###; tod_golden_CA_TX_FL_OH_WA #",
+  "docs/EXPERIMENTS.md | wn-years in # counties, OR #, WA #",
+  "docs/POLICY-LEVER-CATALOG.md | nes | OR HB ####, WA HB ####, MT ####",
+  "validation/experiments.json | #, MA #.##, MD #.##, NY #.##, WA #.##",
+  "validation/experiments.json | h #.###; Indiana #.## / #.##, Washington #.##",
+  "validation/experiments.json | key E-###/after/same_state_typical_abs/WA",
+  "validation/experiments.json | n ## places, New Hampshire #, Washington #",
+  "validation/experiments.json | wn-years in # counties, OR #, WA #"
+ ]
+}
