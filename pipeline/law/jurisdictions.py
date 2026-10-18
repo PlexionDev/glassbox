@@ -268,7 +268,7 @@ def split_sections(lines: list[str], doc: dict) -> list[dict]:
             continue
         if doc.get("after_history"):
             # Every section of the format ends with its history note (NRS '(Added to NRS ...)'): lines after the last
-            # history line that hold no digit or period are the next part's subheadings, not statute text.
+            # history line that hold no period are the next part's subheadings, not statute text.
             hist = [i for i, l in enumerate(s["lines"]) if re.search(doc["after_history"], l)]
             if hist and hist[-1] < len(s["lines"]) - 1 and not any(re.search(r"[.]", l) for l in s["lines"][hist[-1] + 1:]):
                 s["lines"] = s["lines"][:hist[-1] + 1]

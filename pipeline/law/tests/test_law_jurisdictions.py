@@ -109,13 +109,9 @@ def test_no_editorial_note_or_site_text_in_any_stored_snapshot():
         # a heading that starts lowercase or with ',' is a wrapped cross-reference taken for a section ('(a) ...' headings are
         # Maryland's first text line, kept)
         bad += [f"{s['id']}: heading {s['heading'][:30]!r}" for s in snap["records"]["statute_section"] if re.match(r"[a-z,]", s.get("heading") or "") and not re.match(r"through .* reserved", s.get("heading") or "")]
-        # an NRS section ends with its history note: nothing but statute text before it, and nothing after it
+        # an NRS section ends with its history note, '(Added to NRS ...)' or '[...]': nothing may follow it
         if snap["jurisdiction"]["abbr"] == "NV":
-            for s in snap["records"]["statute_section"]:
-                tail = s["text"].split("\n")
-                hist = [i for i, l in enumerate(tail) if l.rstrip().endswith(")")]
-                if hist and hist[-1] < len(tail) - 1 and not any(re.search(r"[.]", l) for l in tail[hist[-1] + 1:]):
-                    bad.append(f"{s['id']}: subheading after the history note")
+            bad += [f"{s['id']}: text after the history note" for s in snap["records"]["statute_section"] if not re.search(r"[)\]]\s*$", s["text"])]
     assert bad == [], bad[:10]
 
 
