@@ -1,4 +1,5 @@
 #!/usr/bin/env sh
-# Rules Gate on staged files (RULES-GATE.md §4a). Installed by `make setup`.
+# Rules Gate on staged files (RULES-GATE.md §4a), then the D-157 no-inspection scan of the records. Installed by `make setup`.
 set -eu
-exec uv run --frozen python tools/rules_check.py --staged
+uv run --frozen python tools/rules_check.py --staged
+exec uv run --frozen python tools/no_inspection_scan.py

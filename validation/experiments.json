@@ -456,7 +456,7 @@
     "qcew_states": 53,
     "hpi_states": 51,
     "rail_stops": 6718,
-    "tod_golden": "CA 52,297; TX 8,109; WA 3,279; FL 2,433; OH 323",
+    "tod_golden": "CA 52,297; TX 8,109; WA [withheld under D-157 (no-inspection rule); value hashed: masked:19646ff9a317db40]; FL 2,433; OH 323",
     "PA_tod": "10,093 → 10,480 (+3.8%)",
     "PA_NH_rows_tracts_qcew_hpi_ntd": "identical"
    },
@@ -626,7 +626,7 @@
    },
    "after": {
     "transfer_factor": "triangular 0.25 / 0.65 / 1.2",
-    "golden_adu_p50_change": "PA 8,177 → 8,363 (+2%), NH 48 → 52, TX 31,017 → 33,742, WA 7,053 → 7,347"
+    "golden_adu_p50_change": "PA 8,177 → 8,363 (+2%), NH 48 → 52, TX 31,017 → 33,742, WA [withheld under D-157 (no-inspection rule); value hashed: masked:df99399140b72e2c]"
    },
    "note": "Paul's instruction: range covers every observed cell (0.28–1.14 before the factor); medians move a few percent because the triangle's upper side lengthened; ranges widen",
    "closed": "2026-10-16"
@@ -995,7 +995,7 @@
     "statewide_median_error": 0.104,
     "statewide_bias": 0.051,
     "county_medians": "unchanged",
-    "golden_statewide_p50": "PA 125,107 → 136,108; NH 24,145 → 27,053; CA 526,531 → 595,047; TX 1,109,320 → 1,210,780; FL 907,809 → 990,354; OH 153,220 → 172,638; WA 180,358 → 206,246"
+    "golden_statewide_p50": "PA 125,107 → 136,108; NH 24,145 → 27,053; CA 526,531 → 595,047; TX 1,109,320 → 1,210,780; FL 907,809 → 990,354; OH 153,220 → 172,638; WA [withheld under D-157 (no-inspection rule); value hashed: masked:52ea30cadbc6bfad]"
    },
    "note": "Rule met (county and statewide coverage inside 70–90% on the validation origins). Tied together (w = 0) statewide coverage was 96–98%. Statewide medians rise 9–14% because right-skewed county errors add up when counties move independently; on the validation origins this cut statewide median error from 0.177 to 0.104 and bias from +0.15 to +0.05. Production errors use all four origins (validation/baseline_range_errors.json).",
    "closed": "2026-10-16"
@@ -1502,7 +1502,7 @@
      "TX": "36,600 -> 36,985",
      "FL": "20,551 -> 20,271",
      "OH": "6,587 -> 6,603",
-     "WA": "8,256 -> 8,253",
+     "WA": "withheld under D-157 (no-inspection rule); value hashed: masked:0be7f010f0a1e78a",
      "RI_fixture": "1,040 -> 1,023"
     },
     "baseline_and_other_scenarios": "unchanged"
@@ -1563,7 +1563,7 @@
      "TX": 37230,
      "FL": 20306,
      "OH": 6645,
-     "WA": 8183
+     "WA": "withheld under D-157 (no-inspection rule); value hashed: masked:e7867a9d94592425"
     }
    },
    "after": {
@@ -1574,7 +1574,7 @@
      "TX": 19587,
      "FL": 10681,
      "OH": 3480,
-     "WA": 4318
+     "WA": "withheld under D-157 (no-inspection rule); value hashed: masked:9a90c075052223c1"
     },
     "ratio": "0.52-0.53x in every state",
     "pa_80pct": "5,592-15,042 -> 2,895-8,030",
@@ -1589,7 +1589,7 @@
      "TX": 19547,
      "FL": 10664,
      "OH": 3465,
-     "WA": 4279
+     "WA": "withheld under D-157 (no-inspection rule); value hashed: masked:45f2867e697ada6a"
     },
     "all_types_over_old_benchmark": {
      "CA": 1.06,
@@ -1597,7 +1597,7 @@
      "TX": 1.087,
      "FL": 1.1,
      "OH": 1.213,
-     "WA": 1.128
+     "WA": "withheld under D-157 (no-inspection rule); value hashed: masked:7ac742ddbcbe23cc"
     }
    },
    "note": "Measured, not assumed: fitting the detached benchmark on the detached share (UC Berkeley CCI 2021, 53%, ranged 0.40-0.65) lowers every state's ADU benchmark to about 0.53x; the other-types variant and all non-ADU results are unchanged, and California's all-types total (89,150) is now close to the old all-type level (84,500), so the double count is gone and the all-types total is unblocked for pre-registration. The survey share is post-2017 evidence and is never applied in as-of runs (nor is the variant) unless a case overlay sets pre-cutoff values. Golden accepted under E-054. Review follow-up (same experiment): as of a past date the four type shares (detached and the three other types) apply all together or not at all — some but not all is refused, since it would fit the benchmark on all-type permits while adding the other types; the four shares are divided by their sum in each draw so they make one whole (without this an all-types range would carry spread that does not exist). After normalisation: benchmark PA 5,040, CA 44,616; all types ÷ the old all-type benchmark = 1.06 in California (lot depletion, the uptake cap and value weighting differ by type) and 1.09–1.21 elsewhere (cheaper types pencil on more lots where rents are lower). The out-of-state transfer factor was fitted on all-type counts (Oregon city reports, New Hampshire towns), so applying it to the detached benchmark assumes those states' detached share equals California's; recorded in its rationale. Golden re-accepted under E-054. Presentation (Paul): run outputs show the detached benchmark and the all-types total side by side with a one-line explanation (ADU scenario side_by_side block and the printed summary); earlier ADU figures in the decision and experiment logs, stage scorecards and a private research note are tagged as superseded. Golden hashes re-accepted under E-054 (no summary value changed).",
@@ -1918,7 +1918,7 @@
     "p10_p90_rural": "−0.838 / +0.823",
     "p10_p90_suburban": "−0.404 / +0.486",
     "check_a_include_sealed_reproduces_committed": "yes, exactly",
-    "golden_statewide_p50": "live: CA +0.02%, FL +0.06%, NH +0.04%, OH +0.01%, PA +0.05% (136,056 → 136,120), TX +0.04%, WA +0.03%; p10 −0.02% to +0.04%; p90 +0.03% to +0.07%; fixtures: PA, NH as live, RI +0.04%",
+    "golden_statewide_p50": "live: CA +0.02%, FL +0.06%, NH +0.04%, OH +0.01%, PA +0.05% (136,056 → 136,120), TX +0.04%, WA [withheld under D-157 (no-inspection rule); value hashed: masked:cf6b3abe6a206851]; p10 −0.02% to +0.04%; p90 +0.03% to +0.07%; fixtures: PA, NH as live, RI +0.04%",
     "check_b_county_p50": "NOT met as worded: 152 of 548 live counties moved (66 by more than one unit; largest 59,080 → 59,112, +0.05%; largest relative 118 → 119, +0.85%) and 22 of 82 fixture counties (at most 2 units), because the calibrated median is the simulated median × exp(Q(u)) at the median draw's rank and Q near the centre shifts when rows leave the pool; the simulated (pre-calibration) medians are unchanged by construction. Comparison: validation/experiments/e063/golden_comparison.json",
     "evidence_files_sealing_only": "demand E-033: labour-force slope 7.139 → 7.133, hide-one-state MAE −0.0001; channels E-044: coefficients unchanged at 4 decimals, train rows 28,141 → 28,139, 2020–24 test rows 10,060 → 10,031, MAEs ±0.0002 (both files: old code on today's data reproduces the committed file, so the candidates are sealing-only); cost-labour E-031 (vs old code on today's data): slope −0.0445 → −0.0446, MAE 0.1710 → 0.1708; cost calibration/σ check (same pairing): 10 candidate counties out (Kent, Wake, Durham, Spokane, 6 Montana), tuning hide-one MAE +0.001, PA steady-county estimates +2 to +3 a year; no adopted parameter moves",
     "evidence_files_data_drift": "the committed cost-labour, cost-calibration, σ-check and attribution-row files predate D-070 (Connecticut planning regions): regenerating them also adds 9 CT regions, so no candidate is kept for them (a D-070 refresh is separate work)"
@@ -1946,7 +1946,7 @@
     "adu_substitution_share": "uniform 0.04-0.05, value 0.05",
     "los_angeles_rate": "(90 + 80) / 2 = 85 ADU construction permits a year / 565,981 one-unit detached homes = 0.150 per 1,000 (2015 and 2016 both read on the p. 5 table image; the text layer reads 2016 as Bo, and the text says 2017 (1,980) is nearly 25 times 2016, consistent with 80)",
     "formula": "0.12 / 3.2 = 0.0375 -> 0.04; max(0.15, 0.16) / 3.2 = 0.05",
-    "golden_adu_benchmark_p50": "live: PA 5,008 -> 5,124 (+2.3%), NH 26 -> 27, CA 44,299 -> 45,673 (+3.1%), TX 19,423 -> 19,976 (+2.8%), FL 10,510 -> 10,882 (+3.5%), OH 3,419 -> 3,517 (+2.9%), WA 4,230 -> 4,379 (+3.5%); fixtures: PA 5,047 -> 5,155, NH 26 -> 27, RI 530 -> 548",
+    "golden_adu_benchmark_p50": "live: PA 5,008 -> 5,124 (+2.3%), NH 26 -> 27, CA 44,299 -> 45,673 (+3.1%), TX 19,423 -> 19,976 (+2.8%), FL 10,510 -> 10,882 (+3.5%), OH 3,419 -> 3,517 (+2.9%), WA [withheld under D-157 (no-inspection rule); value hashed: masked:24608588b12293ef] ([withheld under D-157 (no-inspection rule); value hashed: masked:fbda1212255f9976]); fixtures: PA 5,047 -> 5,155, NH 26 -> 27, RI 530 -> 548",
     "outside_ADU": "unchanged: PA run diffed section by section; only the ADU benchmark, the ADU other-types variant and the ADU sensitivity panel move; other scenarios tornado and shares identical to 6 decimals; parking and fees Sobol inputs do not include this parameter"
    },
    "note": "Adopted: the range follows the entry's own formula from primary/independent figures (HCD statewide, City of Los Angeles permits via Terner Center/HCD). ADU increments rise 2-4% as expected (mean share 0.075 -> 0.045). Approximations disclosed: the denominator is ACS 2024 1-year one-unit detached homes for 2015-2016 permits (small approximation), and it was supplied by the coordinator, not re-derived here (no Census API); the lower rate 0.12 is kept from the previous entry, whose source is not stated (it matches New Hampshire's lowest post-law town rate in D-020, not a pre-reform rate) - open question for Paul. Golden accepted under E-064 in both modes.",
@@ -1985,7 +1985,7 @@
     "state_effect_golden_live_300_draws": "median1: state P50 x1.04-1.23 (PA 5,124 -> 5,913; CA 45,673 -> 52,960; TX x1.17), state P90-P10 width x1.11-1.59, county log-width x1.46-2.19, county P50 unchanged; mean1: state P50 x0.85-1.02 (PA 4,911; CA 44,008), state width x0.92-1.33, county log-width x1.45-2.16, county P50 x0.82",
     "production": "unchanged: noise code is off unless adu_place_noise_sd is in the assumptions; golden 7/7 live and 3/3 fixtures match"
    },
-   "note": "ADOPTED (mean-1 form, logged deviation; see DEVIATION below). Original note when held: Registered rule passes, but adoption held for Paul (D-089). The registered median-1 term raises state ADU medians 4-23% (PA +15%, CA +16%, TX +17%, WA +23%; NH +4%), not the roughly unchanged medians expected: independent right-skewed county terms add up (mean exp(s^2/2) = 1.20), and the uptake level is a ratio of sums over California counties, i.e. a mean, so a median-1 term pushes expected totals 20% above what the California fit supports. A mean-1 form (exp(s z - s^2/2)), added after the run and outside the registered rule, keeps state medians within about -15% to +2% and has a lower interval score everywhere (OR+NH -2.22 vs -1.73; CA nested coverage 0.77 vs 0.67) but slightly lower OR+NH coverage (0.35 vs 0.37), with county medians 17% lower; that shift (s^2/2 = 0.18) partly offsets the hide-one-county bias (mean residual -0.27), so its gain mixes a level shift with the spread. Review notes: s mixes persistent and year-to-year variation but the model holds one draw per county for five years (five-year county ranges may be somewhat too wide); the CA nested check reuses levels fitted with the held-out county for the other counties' residuals; OR/NH SEs clustered by place (as registered) may be understated. Either form leaves the bias: about half of out-of-state place-years still fall below P10 (symmetric noise cannot fix a level that runs high); disclosed. Candidates: validation/experiments/e065/ (two YAML stanzas, golden live comparison); adopting is one step: insert one stanza, run golden in both modes, accept under E-065. WA (6 place-years, 2 places) reported, not in the rule. No sealed case read; California fit rows pass the D-082 guard (tuning counties 2022-2023 only). | DEVIATION (Paul, 2026-10-16): adopted in the MEAN-1 form exp(s·z − s²/2), not the registered median-1 form. (1) The registered median-1 form was mis-specified for an average-calibrated uptake level: California's uptake is a ratio of sums (a mean), so a median-1 term raises expected totals by about 20% and state ADU medians by 4–23%. (2) The mean-1 form was chosen AFTER seeing results. (3) Part of its score gain comes from shifting estimates down toward the model's known tendency to run high, not only from a better spread. Its out-of-sample scores are therefore EXPLORATORY, not confirmatory: OR+NH inside 0.352, below P10 0.483, above P90 0.165, interval score 6.99 (−2.22 ± 0.23); CA nested inside 0.773, interval score 2.49. Low-side under-coverage remains (about half of out-of-state place-years below P10) and stays disclosed (limit 24). Golden accepted under E-065 in both modes.",
+   "note": "ADOPTED (mean-1 form, logged deviation; see DEVIATION below). Original note when held: Registered rule passes, but adoption held for Paul (D-089). The registered median-1 term raises state ADU medians 4-23% (PA +15%, CA +16%, TX +17%, WA [withheld under D-157 (no-inspection rule); value hashed: masked:24b0d59e010435cd]; NH +4%), not the roughly unchanged medians expected: independent right-skewed county terms add up (mean exp(s^2/2) = 1.20), and the uptake level is a ratio of sums over California counties, i.e. a mean, so a median-1 term pushes expected totals 20% above what the California fit supports. A mean-1 form (exp(s z - s^2/2)), added after the run and outside the registered rule, keeps state medians within about -15% to +2% and has a lower interval score everywhere (OR+NH -2.22 vs -1.73; CA nested coverage 0.77 vs 0.67) but slightly lower OR+NH coverage (0.35 vs 0.37), with county medians 17% lower; that shift (s^2/2 = 0.18) partly offsets the hide-one-county bias (mean residual -0.27), so its gain mixes a level shift with the spread. Review notes: s mixes persistent and year-to-year variation but the model holds one draw per county for five years (five-year county ranges may be somewhat too wide); the CA nested check reuses levels fitted with the held-out county for the other counties' residuals; OR/NH SEs clustered by place (as registered) may be understated. Either form leaves the bias: about half of out-of-state place-years still fall below P10 (symmetric noise cannot fix a level that runs high); disclosed. Candidates: validation/experiments/e065/ (two YAML stanzas, golden live comparison); adopting is one step: insert one stanza, run golden in both modes, accept under E-065. WA (6 place-years, 2 places) reported, not in the rule. No sealed case read; California fit rows pass the D-082 guard (tuning counties 2022-2023 only). | DEVIATION (Paul, 2026-10-16): adopted in the MEAN-1 form exp(s·z − s²/2), not the registered median-1 form. (1) The registered median-1 form was mis-specified for an average-calibrated uptake level: California's uptake is a ratio of sums (a mean), so a median-1 term raises expected totals by about 20% and state ADU medians by 4–23%. (2) The mean-1 form was chosen AFTER seeing results. (3) Part of its score gain comes from shifting estimates down toward the model's known tendency to run high, not only from a better spread. Its out-of-sample scores are therefore EXPLORATORY, not confirmatory: OR+NH inside 0.352, below P10 0.483, above P90 0.165, interval score 6.99 (−2.22 ± 0.23); CA nested inside 0.773, interval score 2.49. Low-side under-coverage remains (about half of out-of-state place-years below P10) and stays disclosed (limit 24). Golden accepted under E-065 in both modes.",
    "closed": "2026-10-16"
   },
   {
@@ -3274,7 +3274,7 @@
     "PA_adu_benchmark_5y": "4,314 (80% 2,314-7,515); all ADU types 9,142; current law alone 595 (production draws)",
     "NH_adu_benchmark_5y": "24 (12-48) increment over the state law; current law alone 402 (204-801)",
     "CA_golden_live_p50": "43,927 (31,392-62,798)",
-    "golden_live_adu_p50": "FL 10,299; NH 23; OH 3,384; PA 4,203; TX 19,157; WA 4,364; CA 43,927 (fixtures: PA 4,224; RI 502)",
+    "golden_live_adu_p50": "FL 10,299; NH 23; OH 3,384; PA 4,203; TX 19,157; WA [withheld under D-157 (no-inspection rule); value hashed: masked:3ec69b0f8b7d1fda]; CA 43,927 (fixtures: PA 4,224; RI 502)",
     "retrocasts": "CA 2017 forecast 2018-2019 gross 6,848 / 12,618 / 22,442 (registered), actual 21,618, log error 0.538; NH 2017 4 / 14 / 39, actual 31, log error 0.758 (tuning cases; scores as registered)"
    },
    "after": {
@@ -3284,7 +3284,7 @@
     "PA_adu_benchmark_5y": "3,713 (2,096-6,215), -14%: PA's ADU output sits mostly in urban counties, whose factor falls to 0.458 (x0.68), while not-urban counties rise x1.30; all ADU types 7,793; current law alone 499",
     "NH_adu_benchmark_5y": "26 (14-47) increment; current law alone 422 (232-764)",
     "CA_golden_live_p50": "43,684 (32,571-61,696), -0.6%; 34 tuning counties shrink (weights 0.57-1.00, as registered), their median 80% log width 1.74 -> 0.73; 24 other counties pooled-only and unchanged",
-    "golden_live_adu_p50": "FL 7,662; NH 25; OH 2,985; PA 3,651; TX 14,400; WA 3,413; CA 43,684 (fixtures: PA 3,682; RI 363); after merging the integration head fb33acb (E-101 pooled fees, E-102/E-103) the field diff against fb33acb has 0 paths outside the ADU path and its long-range ADU entries (golden_diff_live.json, golden_diff_fixtures.json, base fb33acb)",
+    "golden_live_adu_p50": "FL 7,662; NH 25; OH 2,985; PA 3,651; TX 14,400; WA [withheld under D-157 (no-inspection rule); value hashed: masked:f590129378fc7784]; CA 43,684 (fixtures: PA 3,682; RI 363); after merging the integration head fb33acb (E-101 pooled fees, E-102/E-103) the field diff against fb33acb has 0 paths outside the ADU path and its long-range ADU entries (golden_diff_live.json, golden_diff_fixtures.json, base fb33acb)",
     "golden_field_diff": "pipeline/e100_golden_diff.py (classifier narrowed to explicit ADU path prefixes after review; missing files fail; repeated list keys kept apart), both modes, base 8e66dbc: every changed path is in the ADU path (adu_benchmark scenario incl. decisive assumption, notes and counties; adu_types_variant; sensitivity.scenarios.adu; the long_range_context ADU entries, computed from ADU results) or bookkeeping (run_id, model code hash; fixture fetch timestamps); 0 other paths. Baseline, value gap, demographics, rent and price effects and the missing-middle, parking, TOD and fee scenarios unchanged. Accepted under E-100 (golden_diff_live.json, golden_diff_fixtures.json, counts per path group)",
     "retrocasts": "CA 2017 and NH 2017 as-of reruns identical to before (no cell ends before 2016, so the overlay's flat factor applies unchanged; CA uses prior rates, so no county shrinks); scores unchanged (tuning, not gating)",
     "guard": "assertAduTuningRows unchanged and passing (run.ts, cli/adu-transfer.ts; tests)",
@@ -3292,7 +3292,7 @@
     "review": "Independent code-reviewer agent: approve with fixes; independent joint-normal solve matches pool.json. Applied: (1) a year-to-year term tau (0.353, chosen after seeing in-sample coverage 34% -> 84%) was added at review and then WITHDRAWN per Paul, 2026-10-17, to be tested separately (E-106); the model uses the registered California form; tau stays only as a diagnostic in ca_year_check.json; (2) limit 31 bias direction corrected; (3) as-of runs use no evidence cell at all (admissibleCells; the cells' estimates rest on today's calibration); (4) pooling settings must be fixed (throws otherwise); (5) a county type missing from the pooled factors throws instead of falling back; (6) cells use ln((obs+0.5)/(est+0.5)) and 1/(obs+0.5), so a zero cell is usable; (7) reported factor ranges labelled normal approximations; (8) golden-diff classifier hardened; (9) scorecard comment; (10) cli/adu-units.ts noted as flat-factor; (11) tests: closed-form posterior, fixed prior, zero cell, one-type borrowing, as-of cells, missing type. Disclosed, not changed: the county deviation uses the type level including the county (not leave-one-out; conservative); both types share one flat draw."
    },
    "closed": "2026-10-17",
-   "note": "ADOPTED under the registered rule: both checks pass, the guard holds, the retrocasts are unchanged and the golden diff stays in the ADU path. A review-stage California year-to-year term was withdrawn per Paul, 2026-10-17 (to be tested separately, E-106): E-100 stands exactly as registered plus the non-tau review fixes, and California county ranges are disclosed as too narrow (in-sample 2023 coverage 34%). One mechanism everywhere: every state's factor is the same pooled model with its own evidence (Oregon, New Hampshire) or its county type's pool (all others); California is the reference and its tuning counties move to their own permits. The headline effect comes from the type split the flat factor ignored (not urban about 1.1x California, urban 0.28-0.45x): states whose ADU output sits in urban counties fall (PA -14%, TX -25%, FL -26%, WA -22%, OH -12%), NH rises slightly. Limits: the evidence is two states; the prior was set from these cells (E-022), so the evidence states use them twice; the leave-one-state-out check is not blind; with two states the type share (0.5) and the similarity rule cannot be tested; Oregon's urban cell is still 0.44x its leave-one-out factor; Washington's cell (1.47, mixed measures) is not used."
+   "note": "ADOPTED under the registered rule: both checks pass, the guard holds, the retrocasts are unchanged and the golden diff stays in the ADU path. A review-stage California year-to-year term was withdrawn per Paul, 2026-10-17 (to be tested separately, E-106): E-100 stands exactly as registered plus the non-tau review fixes, and California county ranges are disclosed as too narrow (in-sample 2023 coverage 34%). One mechanism everywhere: every state's factor is the same pooled model with its own evidence (Oregon, New Hampshire) or its county type's pool (all others); California is the reference and its tuning counties move to their own permits. The headline effect comes from the type split the flat factor ignored (not urban about 1.1x California, urban 0.28-0.45x): states whose ADU output sits in urban counties fall (PA -14%, TX -25%, FL -26%, WA [withheld under D-157 (no-inspection rule); value hashed: masked:c1031b3a6327a892], OH -12%), NH rises slightly. Limits: the evidence is two states; the prior was set from these cells (E-022), so the evidence states use them twice; the leave-one-state-out check is not blind; with two states the type share (0.5) and the similarity rule cannot be tested; Oregon's urban cell is still 0.44x its leave-one-out factor; Washington's cell (1.47, mixed measures) is not used."
   },
   {
    "id": "E-101",
@@ -3880,9 +3880,9 @@
     "N5": "downturn MAE +0.018 +/- 0.001 (pass)",
     "N6": "city pools MAE 1.351 -> 1.351 (pass)",
     "scored_headlines_old_widths": "PA 139,253; NH 26,918 (candidate scored with the pre-adoption range widths)",
-    "production_after_adoption": "PA 138,620 (120,694-169,533), +1.5%; net homes 164,702 -> 166,725. NH 26,678 (21,278-37,232), -0.4%; net homes 26,062 -> 25,942. County medians rise about 5%; the regenerated range widths (validation/baseline_range_errors.json, E-063 command under the adopted setting) narrow the upper tail, so statewide medians, sums of right-skewed county draws, rise less and in New Hampshire, Ohio, Florida, Texas and Washington slightly fall (live goldens, 300 draws)",
+    "production_after_adoption": "PA 138,620 (120,694-169,533), +1.5%; net homes 164,702 -> 166,725. NH 26,678 (21,278-37,232), -0.4%; net homes 26,062 -> 25,942. County medians rise about 5%; the regenerated range widths (validation/baseline_range_errors.json, E-063 command under the adopted setting) narrow the upper tail, so statewide medians, sums of right-skewed county draws, rise less and in New Hampshire, Ohio, Florida and Texas slightly fall (Washington withheld, D-157) (live goldens, 300 draws)",
     "regenerated_benchmarks": "validation/baseline_benchmarks.json: county MAE 0.533 (beats last-5 by 0.019 +/- 0.005; ties last-3 +0.0014 +/- 0.0008; interval score beats last-3), bias +0.184 (rural +0.154, suburban +0.256, urban +0.315), coverage county 0.727, statewide 0.749; humming criterion 3 (skill) now met",
-    "golden": "accepted under E-117 in both modes after a field diff (validation/experiments/e117/golden_field_diff_{live,fixtures}.json): only the baseline and the blocks computed from it move (baseline, parking, fee and documented-fee companion increments, value gap net homes, napkin check, demographics, long-range context, rent-price report, sensitivity); ADU, missing-middle and TOD increments unchanged. Live five-year baseline p50 (300 draws): PA 136,080 -> 137,478, NH 27,048 -> 26,898, OH 172,721 -> 172,573, TX 1,211,310 -> 1,208,890, WA 206,277 -> 205,690, CA 595,640 -> 596,138, FL 989,908 -> 989,016"
+    "golden": "accepted under E-117 in both modes after a field diff (validation/experiments/e117/golden_field_diff_{live,fixtures}.json): only the baseline and the blocks computed from it move (baseline, parking, fee and documented-fee companion increments, value gap net homes, napkin check, demographics, long-range context, rent-price report, sensitivity); ADU, missing-middle and TOD increments unchanged. Live five-year baseline p50 (300 draws): PA 136,080 -> 137,478, NH 27,048 -> 26,898, OH 172,721 -> 172,573, TX 1,211,310 -> 1,208,890, WA [withheld under D-157 (no-inspection rule); value hashed: masked:6b290de548824d8e], CA 595,640 -> 596,138, FL 989,908 -> 989,016"
    },
    "note": "Adopted: every target and no-worse gate passes. assumptions/baseline.yaml anchor_weight 1, anchor_pooling_k 0, anchor_weight_place 0; calibration input, benchmark table with humming rows, calibrated back-test and range widths regenerated; goldens accepted in both modes; external benchmark panel, scorecard and all-states health rebuilt; bills runs (SB 1346, HB 2185) re-run for the panel. Gate N4 is weak evidence about the county change (every baseline-sensitive tuning case is a city series, which keeps weight 0), as registered. Remaining bias (+0.18, the expansion) stays disclosed in limit 23. D-150. Review notes: the tuning cases' committed refit widths (validation/retrocasts/<case>/baseline_range_errors.json) are unanchored (mean-centred) while production county medians are now median-matched, as in N4's scoring; regenerate them if a case is rescored. After adoption, the scripts' production and C0 arms pass an explicit zero anchor (pre-E-117 production); an exact rerun of E-105, E-115 or E-117 as scored also needs the pre-adoption calibration input (validation/baseline_backtest.json at a67dd3c), since the adopted one sets slightly different range widths (medians within 3%). Merge with bd8097a (E-108 quantiles, criterion 8, LIHTC): goldens re-accepted under E-117 after a field diff against bd8097a (validation/experiments/e117/golden_field_diff_merge_bd8097a_{live,fixtures}.json): the same baseline-derived blocks move, plus the new p05-p95 quantile fields of the baseline and of the parking, fee and fee-companion increments; all 63 changed quantile sets are monotone and equal their range's p10/p50/p90; ADU, missing-middle and TOD unchanged. E-108b cycle bias regenerated under E-117: full cycle +0.040 -> 0.000, bust -0.559 -> -0.581, expansion +0.235 -> +0.188 (pipeline/cycle_bias.py's E-058 window now uses the back-test's upper-middle median so it equals the published figure, which the urban subset's 630 rows needed; tests/python/test_external_benchmarks.py compares p10/p50/p90 only, since runs now carry quantiles).",
    "closed": "2026-10-17"
@@ -3921,7 +3921,7 @@
     "NH": "as registered: ADU 26 (14-47) unchanged; missing middle 913 (455-1,612). Amended: ADU 25 (14-47), -3.8% (one home; the run reports whole homes, so 2% of 26 cannot be resolved); missing middle 914 (450-1,606), 0.0%; baseline unchanged; widths 1.00x",
     "components": "between-state variance 0.0065, within-state 0.0111 (log scale); weights CT/PA 0.78, UT 0.70, MA 0.85, MD 0.92, NY 0.93, WA 0.93, OH 0.95, IN 0.98; PA shift -0.014; a state with no validation county: shift 0, variance 0.0065",
     "retrocasts_report_only": "six tuning cases re-run as of their dates with the amended mechanism (added after the gates; not a gate): every 80% inside/outside status unchanged, medians within 2% (validation/experiments/e119/retro.json)",
-    "goldens_as_registered_300_draws": "medians (independent draws, not committed): PA ADU -1.9%, MM -1.4%; NH ADU 25 -> 24; CA MM +3.1%; FL, OH, TX, WA within 2%; baselines, parking, fees and TOD unchanged",
+    "goldens_as_registered_300_draws": "medians (independent draws, not committed): PA ADU -1.9%, MM -1.4%; NH ADU 25 -> 24; CA MM +3.1%; FL, OH, TX within 2%; WA withheld (D-157); baselines, parking, fees and TOD unchanged",
     "gates_as_registered": "all six pass (validation/experiments/e119/result_independent_draws.json)",
     "gates_amended": "T1, T2, N1, N2, N4 pass; N3 FAILS: NH ADU median 26 -> 25 (validation/experiments/e119/result.json)"
    },

@@ -19,6 +19,8 @@ import json
 import re
 from pathlib import Path
 
+from pipeline.no_inspection import is_masked, mask_value
+
 BOOKKEEPING = ("run_id", "reproduce", "assumptions_versions")
 # Explicit ADU-path prefixes (review fix: no substring rule). Regexes on the flattened path; [..] holds a list key.
 ADU_PREFIXES = (
@@ -93,8 +95,10 @@ def main() -> None:
         f = dict(flatten(json.loads(fa.read_text())))
         changed = [p for p in sorted(set(b) | set(f)) if not same(b.get(p), f.get(p))]
         classes: dict[str, list] = {"adu_path": [], "bookkeeping": [], "other": []}
+        masked = is_masked(fb.stem.removeprefix("run_"))  # D-157: hashes, never values, for no-inspection states
         for p in changed:
-            classes[classify(p)].append({"path": p, "before": b.get(p), "after": f.get(p)})
+            bv, av = (mask_value(fb.stem.removeprefix("run_"), p, b.get(p)), mask_value(fb.stem.removeprefix("run_"), p, f.get(p))) if masked else (b.get(p), f.get(p))
+            classes[classify(p)].append({"path": p, "before": bv, "after": av})
         groups: dict[str, int] = {}
         for p in changed:
             groups[group(p)] = groups.get(group(p), 0) + 1
