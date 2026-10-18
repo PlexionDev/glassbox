@@ -4862,7 +4862,38 @@
    "disclosures": "Designed after E-140 (no lot series) and E-141 (monthly permits, rejected on T1 only), whose results were known. Before registration: the NRS stage and for-sale tables were downloaded and their layout and values read (the national not-started series 1973-2025 and the regional for-sale totals), and the signal values by start year were computed and seen (no back-test or fit run with them). The tolerances were measured on E-141's scored pair before any E-142 run. The regional split Paul's setup named does not exist for the stage series; using the national figure is the as-published geography, not a substitute measure. NRS figures are the current vintage (revised for a few months after release and in annual benchmarking), disclosed; one extra year of lag. The fit rows are E-137's current-vintage state rows (as E-141).",
    "registered": "2026-10-18",
    "decisions": "D-182",
-   "decision": "pending"
+   "decision": "reject",
+   "closed": "2026-10-18",
+   "before": {
+    "basis": "production at 718c760, start years 2005-2019",
+    "pooled_bias": -0.0165,
+    "bust_bias": -0.5814,
+    "expansion_bias": 0.1878,
+    "county_mae": 0.6013,
+    "statewide_mae": 0.3839,
+    "coverage_county_80_50": "0.6744 / 0.3552",
+    "coverage_state_80_50": "0.5446 / 0.3054",
+    "bias_by_type": "rural -0.042, suburban +0.051, urban +0.055",
+    "retro_is_over_actual": 13.155,
+    "PA_NH_p50": "138,620 / 26,678"
+   },
+   "after": {
+    "production_setting": "beta 0.025 a year per unit ln months' supply (xbar -0.190; all states 1990-2020)",
+    "fold_betas": "median -0.035 (2014) to +0.04 (2010); sign changes",
+    "T1": "pooled -0.0266 (reduction -0.010, SE 0.004): FAIL",
+    "T2": "bust -0.5906 (worse), expansion +0.1818 (reduction 0.006, SE 0.0008): FAIL",
+    "T3": "county MAE 0.6033 (gain -0.0020, SE 0.0003): FAIL",
+    "T4": "statewide MAE 0.3859 (gain -0.0020, SE 0.0006): FAIL",
+    "N1": "80% county 0.6724, statewide 0.5432 (tolerances 0.0031, 0.0142): pass",
+    "N2": "50% county 0.3538, statewide 0.3068 (0.0033, 0.0156): pass",
+    "N3": "rural -0.050 vs -0.042 + 0.0044: FAIL; suburban +0.044, urban +0.046 pass",
+    "N4": "13.32 vs 13.15 + 0.41, none leaves its range: pass",
+    "N5": "+0.0070 vs tolerance 0.0070: pass",
+    "PA_NH_p50": "148,503 / 28,691",
+    "humming": "statuses unchanged",
+    "result": "validation/experiments/e142/result.json"
+   },
+   "note": "REJECTED: fails T1, T2, T3, T4 and N3. The national not-started months' supply has no stable relation to later state permits (fold slopes change sign). Production unchanged; goldens byte-identical. Masked states: pooled figures only."
   }
  ]
 }
