@@ -1,0 +1,56 @@
+{
+ "mode": "fixtures",
+ "before": "production at acfb919, outputs/golden/fixtures of an export (node cli/golden.ts --mode fixtures)",
+ "after": "stageD/taxins, outputs/golden/fixtures",
+ "states": {
+  "run_33": {
+   "changed": 4071,
+   "expected": 4036,
+   "bookkeeping": 35,
+   "other": [],
+   "other_count": 0,
+   "other_only_rent_price_effects": false,
+   "expected_groups": [
+    "adu_types_variant",
+    "hazards",
+    "long_range_context",
+    "rent_price_effects",
+    "scenarios[]",
+    "sensitivity",
+    "value_gap"
+   ]
+  },
+  "run_42": {
+   "changed": 11050,
+   "expected": 11015,
+   "bookkeeping": 35,
+   "other": [],
+   "other_count": 0,
+   "other_only_rent_price_effects": false,
+   "expected_groups": [
+    "adu_types_variant",
+    "hazards",
+    "long_range_context",
+    "rent_price_effects",
+    "scenarios[]",
+    "sensitivity",
+    "value_gap"
+   ]
+  },
+  "run_44": {
+   "changed": 1509,
+   "expected": 1474,
+   "bookkeeping": 35,
+   "other": [],
+   "other_count": 0,
+   "other_only_rent_price_effects": false,
+   "expected_groups": [
+    "adu_types_variant",
+    "rent_price_effects",
+    "scenarios[]",
+    "sensitivity",
+    "value_gap"
+   ]
+  }
+ }
+}

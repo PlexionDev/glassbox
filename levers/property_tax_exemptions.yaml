@@ -16,7 +16,7 @@ mechanisms:
     change: Lower property tax raises net operating income for qualifying homes.
     direction: raises
     inputs:
-      - {kind: needs_capability, capability: "property tax in the rental pro forma (opex) with an exemption share"}
+      - {kind: needs_capability, capability: "an exemption share on the rental pro forma's county property tax (the tax line exists since E-136, D-176)"}
     range: {basis: pending, note: "Exemption share and qualifying share of homes; statute and program records."}
 evidence:
   grade: moderate

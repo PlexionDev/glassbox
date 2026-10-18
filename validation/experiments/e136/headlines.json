@@ -1,0 +1,260 @@
+{
+ "42": {
+  "before": {
+   "baseline": {
+    "p10": 120694,
+    "p50": 138620,
+    "p90": 169533
+   },
+   "adu_benchmark": {
+    "p10": 2077,
+    "p50": 3655,
+    "p90": 6192
+   },
+   "missing_middle_benchmark": {
+    "p10": 3636,
+    "p50": 6536,
+    "p90": 10673
+   },
+   "parking_benchmark": {
+    "p10": 802,
+    "p50": 2272,
+    "p90": 5999
+   },
+   "tod_benchmark": {
+    "p10": 4504,
+    "p50": 12118,
+    "p90": 21203
+   },
+   "fee_benchmark": {
+    "p10": 4004,
+    "p50": 7392,
+    "p90": 14666
+   },
+   "fee_companion_documented_fees": {
+    "p10": 738,
+    "p50": 1583,
+    "p90": 3579
+   },
+   "net_homes": {
+    "p10": 148542,
+    "p50": 166725,
+    "p90": 198078
+   },
+   "labels": {
+    "seasonal / second-home market": 9,
+    "value gap": 45,
+    "demand": 1,
+    "zoning": 12,
+    "none dominant": 0
+   }
+  },
+  "after": {
+   "baseline": {
+    "p10": 120694,
+    "p50": 138620,
+    "p90": 169533
+   },
+   "adu_benchmark": {
+    "p10": 1819,
+    "p50": 3311,
+    "p90": 5730
+   },
+   "missing_middle_benchmark": {
+    "p10": 2957,
+    "p50": 5747,
+    "p90": 9705
+   },
+   "parking_benchmark": {
+    "p10": 802,
+    "p50": 2272,
+    "p90": 5999
+   },
+   "tod_benchmark": {
+    "p10": 4126,
+    "p50": 11427,
+    "p90": 20532
+   },
+   "fee_benchmark": {
+    "p10": 4004,
+    "p50": 7392,
+    "p90": 14666
+   },
+   "fee_companion_documented_fees": {
+    "p10": 738,
+    "p50": 1583,
+    "p90": 3579
+   },
+   "net_homes": {
+    "p10": 148542,
+    "p50": 166725,
+    "p90": 198078
+   },
+   "labels": {
+    "seasonal / second-home market": 9,
+    "value gap": 45,
+    "demand": 1,
+    "zoning": 12,
+    "none dominant": 0
+   }
+  },
+  "local_costs": {
+   "reference_rate": 0.0105,
+   "between_county_variance_log": 0.04142,
+   "insurance_trend": {
+    "from_year": 2022,
+    "to_year": 2024,
+    "state": {
+     "mean_2022": 1110.5,
+     "mean_2024": 1362.9,
+     "n_2022": 30540,
+     "n_2024": 31353,
+     "log_growth": 0.2048,
+     "se": 0.0092,
+     "weight": 0.9596,
+     "mean": 0.2065,
+     "sd": 0.009
+    },
+    "national": {
+     "mean_2022": 1547.8,
+     "mean_2024": 2012.6,
+     "n_2022": 718109,
+     "n_2024": 737386,
+     "log_growth": 0.2626,
+     "se": 0.0016,
+     "mean": 0.2626,
+     "sd": 0.0016
+    },
+    "growth": {
+     "p10": 1.215,
+     "p50": 1.229,
+     "p90": 1.243
+    }
+   }
+  }
+ },
+ "33": {
+  "before": {
+   "baseline": {
+    "p10": 21278,
+    "p50": 26678,
+    "p90": 37232
+   },
+   "adu_benchmark": {
+    "p10": 14,
+    "p50": 25,
+    "p90": 47
+   },
+   "missing_middle_benchmark": {
+    "p10": 450,
+    "p50": 914,
+    "p90": 1606
+   },
+   "parking_benchmark": {
+    "p10": 110,
+    "p50": 301,
+    "p90": 859
+   },
+   "tod_benchmark": {
+    "p10": 26,
+    "p50": 70,
+    "p90": 123
+   },
+   "fee_benchmark": {
+    "p10": 611,
+    "p50": 1167,
+    "p90": 2421
+   },
+   "net_homes": {
+    "p10": 20526,
+    "p50": 25942,
+    "p90": 36487
+   },
+   "labels": {
+    "seasonal / second-home market": 5,
+    "value gap": 1,
+    "demand": 0,
+    "zoning": 4,
+    "none dominant": 0
+   }
+  },
+  "after": {
+   "baseline": {
+    "p10": 21278,
+    "p50": 26678,
+    "p90": 37232
+   },
+   "adu_benchmark": {
+    "p10": 12,
+    "p50": 22,
+    "p90": 41
+   },
+   "missing_middle_benchmark": {
+    "p10": 319,
+    "p50": 721,
+    "p90": 1351
+   },
+   "parking_benchmark": {
+    "p10": 110,
+    "p50": 301,
+    "p90": 859
+   },
+   "tod_benchmark": {
+    "p10": 19,
+    "p50": 58,
+    "p90": 111
+   },
+   "fee_benchmark": {
+    "p10": 611,
+    "p50": 1167,
+    "p90": 2421
+   },
+   "net_homes": {
+    "p10": 20526,
+    "p50": 25942,
+    "p90": 36487
+   },
+   "labels": {
+    "seasonal / second-home market": 5,
+    "value gap": 1,
+    "demand": 0,
+    "zoning": 4,
+    "none dominant": 0
+   }
+  },
+  "local_costs": {
+   "reference_rate": 0.0105,
+   "between_county_variance_log": 0.04142,
+   "insurance_trend": {
+    "from_year": 2022,
+    "to_year": 2024,
+    "state": {
+     "mean_2022": 1206.5,
+     "mean_2024": 1466.9,
+     "n_2022": 3557,
+     "n_2024": 3702,
+     "log_growth": 0.1955,
+     "se": 0.0258,
+     "weight": 0.7523,
+     "mean": 0.2079,
+     "sd": 0.0224
+    },
+    "national": {
+     "mean_2022": 1547.8,
+     "mean_2024": 2012.6,
+     "n_2022": 718109,
+     "n_2024": 737386,
+     "log_growth": 0.2626,
+     "se": 0.0016,
+     "mean": 0.2626,
+     "sd": 0.0016
+    },
+    "growth": {
+     "p10": 1.196,
+     "p50": 1.231,
+     "p90": 1.266
+    }
+   }
+  }
+ }
+}

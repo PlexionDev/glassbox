@@ -208,7 +208,7 @@ export function runLotSizeCap(args: {
   const yieldAt = (c: CountyContext, fees: Float64Array, u: number, d: number) => proForma(
     { id: "middle", unitsPerProject: u, netNewUnits: u - 1, sqftPerUnit: 0, parkingSpaces: 0, needsLand: true, investor: "small_local" },
     { rentPerUnitMonthly: c.medianGrossRent * rentRatio[d]!, hardCostPerSqft: 0, hardCostPerUnit: hard[d]!, landCostPerProject: c.medianValue * landFactor[d]! },
-    { softCostShare: soft[d]!, feesPerUnit: fees[d]!, costPerParkingSpace: spaceCost[d]!, opexAndVacancyShare: opex[d]! },
+    { softCostShare: soft[d]!, feesPerUnit: fees[d]!, costPerParkingSpace: spaceCost[d]!, opexAndVacancyShare: opex[d]!, propertyTaxExcess: c.propertyTaxExcess ?? 0 },
     { treasury10y: args.treasury10y, riskPremium: premium[d]!, constructionRate: args.treasury10y + cSpread[d]!, constructionMonths: MONTHS, yieldDispersion: sigma[d]! },
   ).yieldOnCost;
 
@@ -258,7 +258,7 @@ export function runLotSizeCap(args: {
     set("ls_max_homes_per_split_lot", fixed(MAX_HOMES));
     set("ls_delay_years", fixed(0));
     const self: CountyContext = { ...c, hazard: undefined };
-    const r = runMinLotSizeScenario({ counties: [self], reference: { name: `${c.name} (own reference)`, medianGrossRent: c.medianGrossRent, medianValue: c.medianValue, costScaler: c.costScaler },
+    const r = runMinLotSizeScenario({ counties: [self], reference: { name: `${c.name} (own reference)`, medianGrossRent: c.medianGrossRent, medianValue: c.medianValue, costScaler: c.costScaler, propertyTaxExcess: c.propertyTaxExcess ?? 0 },
       treasury10y: args.treasury10y, years, draws: D, params: p, eligibleShare: share, feesPerHome: [fees], rateShift: args.rateShift, costFactor: args.costFactor, premiumShift: args.premiumShift });
     splitCountyYear.push(r.countyYearDraws![0]!);
     splitGross.push(r.grossNetOfSubstitutionCountyTotalDraws[0]!);

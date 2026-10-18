@@ -1,0 +1,114 @@
+{
+ "mode": "live",
+ "before": "production at acfb919, outputs/golden/live of an export (node cli/golden.ts --mode live)",
+ "after": "stageD/taxins, outputs/golden/live",
+ "states": {
+  "run_06": {
+   "changed": 8470,
+   "expected": 8468,
+   "bookkeeping": 2,
+   "other": [],
+   "other_count": 0,
+   "other_only_rent_price_effects": false,
+   "expected_groups": [
+    "adu_types_variant",
+    "hazards",
+    "long_range_context",
+    "rent_price_effects",
+    "scenarios[]",
+    "sensitivity",
+    "value_gap"
+   ]
+  },
+  "run_12": {
+   "changed": 9403,
+   "expected": 9401,
+   "bookkeeping": 2,
+   "other": [],
+   "other_count": 0,
+   "other_only_rent_price_effects": false,
+   "expected_groups": [
+    "adu_types_variant",
+    "hazards",
+    "long_range_context",
+    "rent_price_effects",
+    "scenarios[]",
+    "sensitivity",
+    "value_gap"
+   ]
+  },
+  "run_33": {
+   "changed": 4004,
+   "expected": 4002,
+   "bookkeeping": 2,
+   "other": [],
+   "other_count": 0,
+   "other_only_rent_price_effects": false,
+   "expected_groups": [
+    "adu_types_variant",
+    "hazards",
+    "long_range_context",
+    "rent_price_effects",
+    "scenarios[]",
+    "sensitivity",
+    "value_gap"
+   ]
+  },
+  "run_39": {
+   "changed": 8899,
+   "expected": 8897,
+   "bookkeeping": 2,
+   "other": [],
+   "other_count": 0,
+   "other_only_rent_price_effects": false,
+   "expected_groups": [
+    "adu_types_variant",
+    "hazards",
+    "long_range_context",
+    "rent_price_effects",
+    "scenarios[]",
+    "sensitivity",
+    "value_gap"
+   ]
+  },
+  "run_42": {
+   "changed": 10932,
+   "expected": 10930,
+   "bookkeeping": 2,
+   "other": [],
+   "other_count": 0,
+   "other_only_rent_price_effects": false,
+   "expected_groups": [
+    "adu_types_variant",
+    "hazards",
+    "long_range_context",
+    "rent_price_effects",
+    "scenarios[]",
+    "sensitivity",
+    "value_gap"
+   ]
+  },
+  "run_48": {
+   "changed": 18512,
+   "expected": 18510,
+   "bookkeeping": 2,
+   "other": [],
+   "other_count": 0,
+   "other_only_rent_price_effects": false,
+   "expected_groups": [
+    "adu_types_variant",
+    "hazards",
+    "long_range_context",
+    "rent_price_effects",
+    "scenarios[]",
+    "sensitivity",
+    "value_gap"
+   ]
+  },
+  "run_53": {
+   "masked": true,
+   "pass": true,
+   "other_only_rent_price_effects": false
+  }
+ }
+}

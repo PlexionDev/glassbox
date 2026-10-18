@@ -1,0 +1,148 @@
+{
+ "42": {
+  "spearman_before": -0.30573070476494535,
+  "spearman_after": -0.30573070476494535,
+  "n": 67,
+  "by_label_before": {
+   "demand": {
+    "n": 1,
+    "median": 2.35
+   },
+   "seasonal / second-home market": {
+    "n": 9,
+    "median": 3.91
+   },
+   "value gap": {
+    "n": 45,
+    "median": 2.44
+   },
+   "zoning": {
+    "n": 12,
+    "median": 3.83
+   }
+  },
+  "by_label_after": {
+   "demand": {
+    "n": 1,
+    "median": 2.35
+   },
+   "seasonal / second-home market": {
+    "n": 9,
+    "median": 3.91
+   },
+   "value gap": {
+    "n": 45,
+    "median": 2.44
+   },
+   "zoning": {
+    "n": 12,
+    "median": 3.83
+   }
+  },
+  "counties_label_changed": [],
+  "largest_gap_p50_moves": [
+   {
+    "geoid": "42119",
+    "change": -67
+   },
+   {
+    "geoid": "42001",
+    "change": 0
+   },
+   {
+    "geoid": "42003",
+    "change": 0
+   },
+   {
+    "geoid": "42005",
+    "change": 0
+   },
+   {
+    "geoid": "42007",
+    "change": 0
+   },
+   {
+    "geoid": "42009",
+    "change": 0
+   },
+   {
+    "geoid": "42011",
+    "change": 0
+   },
+   {
+    "geoid": "42013",
+    "change": 0
+   }
+  ],
+  "counties_gap_p50_moved": 1
+ },
+ "33": {
+  "spearman_before": 0.09090909090909094,
+  "spearman_after": 0.09090909090909094,
+  "n": 10,
+  "by_label_before": {
+   "seasonal / second-home market": {
+    "n": 5,
+    "median": 7.96
+   },
+   "value gap": {
+    "n": 1,
+    "median": 4.81
+   },
+   "zoning": {
+    "n": 4,
+    "median": 5.38
+   }
+  },
+  "by_label_after": {
+   "seasonal / second-home market": {
+    "n": 5,
+    "median": 7.96
+   },
+   "value gap": {
+    "n": 1,
+    "median": 4.81
+   },
+   "zoning": {
+    "n": 4,
+    "median": 5.38
+   }
+  },
+  "counties_label_changed": [],
+  "largest_gap_p50_moves": [
+   {
+    "geoid": "33001",
+    "change": 0
+   },
+   {
+    "geoid": "33003",
+    "change": 0
+   },
+   {
+    "geoid": "33005",
+    "change": 0
+   },
+   {
+    "geoid": "33007",
+    "change": 0
+   },
+   {
+    "geoid": "33009",
+    "change": 0
+   },
+   {
+    "geoid": "33011",
+    "change": 0
+   },
+   {
+    "geoid": "33013",
+    "change": 0
+   },
+   {
+    "geoid": "33015",
+    "change": 0
+   }
+  ],
+  "counties_gap_p50_moved": 0
+ }
+}

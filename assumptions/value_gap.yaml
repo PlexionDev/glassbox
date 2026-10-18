@@ -235,3 +235,54 @@ parameters:
     evidence: judgment
     last_reviewed: 2026-10-15
 
+  - id: ptax_reference_rate
+    label: "Property-tax rate the rental operating share already covers (reference for local differences; E-136)"
+    value: 0.0105
+    distribution: { type: fixed }
+    units: share of home value per year
+    source: "ACS 2020–2024 5-year B25103 ÷ B25077, county rates pooled as in model/src/localCosts.ts; owner-occupied-weighted mean over U.S. counties (B25003); Glassbox calculation"
+    citation: >-
+      Effective rate = median real estate taxes paid ÷ median home value, owner-occupied homes; weighted by owner-occupied homes; computed once (cli/e136-taxins.ts reference) and fixed here
+    rationale: >-
+      opex_vacancy_share (judgment) covers property tax, insurance, maintenance and vacancy for an average rental; a county's
+      rental pro formas add only its tax rate above or below this average, charged on the capitalised value. As of a past
+      date the same reference applies (a model constant, disclosed).
+    evidence: derived
+    last_reviewed: 2026-10-18
+
+  - id: ptax_pool_k0
+    label: "Pseudo-counties pulling a state-and-class cell's tax rate toward its state, and a state toward the nation (E-136)"
+    value: 2
+    distribution: { type: fixed }
+    units: counties
+    source: "Modeling judgment, fixed before any result (E-136; the same pseudo-row count as the pooled fee prior, E-101)"
+    citation: —
+    rationale: >-
+      A cell with few counties borrows from its state; a state with one county (DC) borrows from the nation.
+    evidence: judgment
+    last_reviewed: 2026-10-18
+
+  - id: ptax_tau2_floor
+    label: "Smallest between-county variance of log effective tax rates within a state and class (E-136)"
+    value: 0.0025
+    distribution: { type: fixed }
+    units: (log rate)²
+    source: "Modeling judgment, fixed before any result (E-136)"
+    citation: —
+    rationale: >-
+      A floor of sd 0.05 on the log scale keeps counties from being pulled entirely to their cell when the
+      method-of-moments estimate is small; the estimate itself is reported.
+    evidence: judgment
+    last_reviewed: 2026-10-18
+
+  - id: ptax_top_code
+    label: "ACS top-code of median real estate taxes paid (the published '10,000+' is stored as 10,001; E-136)"
+    value: 10001
+    distribution: { type: fixed }
+    units: USD
+    source: "Census ACS table shells, B25103 (median real estate taxes paid, top-coded at $10,000+)"
+    citation: —
+    rationale: >-
+      A top-coded county's own rate is a lower bound: it takes the larger of its shrunk rate and its prior.
+    evidence: sourced
+    last_reviewed: 2026-10-18

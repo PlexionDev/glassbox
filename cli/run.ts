@@ -24,7 +24,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { asyncBufferFromFile, parquetReadObjects } from "hyparquet";
+import { asyncBufferFromFile, parquetMetadataAsync, parquetReadObjects } from "hyparquet";
 import { assertAduTuningRows } from "./adu-lock.ts";
 import { parse as parseYaml } from "yaml";
 import { BASE_YEAR as DEMO_BASE_YEAR, DEMO_DRAWS, bedroomMismatch, countyDemographics, districtCountyShares, districtPyramids } from "./demographics-county.ts";
@@ -143,6 +143,12 @@ import {
   valueGap,
   bindingConstraint,
   extraInsurancePerHome,
+  poolTaxRates,
+  stateTrend,
+  statePremiums,
+  trendDraws,
+  type InsuranceTrend,
+  type TaxRow,
   hazardAddOns,
   hazardCostMultiplier,
   type PermitRecord,
@@ -320,6 +326,7 @@ const FLORIDA_FIPS = "12"; // Live Local: the commercial-land lever's anchor (E-
 const LSC_PARAMS = "assumptions/levers/lot_size_caps.yaml"; // P1 lever 2 (E-079): read only with --lot-size-cap
 const SPLIT_EVIDENCE = "validation/split_rate_evidence.json"; // E-102: places with split counts and the similarity settings (read only with --lot-size-cap)
 const FEE_POOL = "assumptions/fees_pooled.json"; // E-101 (D-138): pooled fee prior by density class + local fee evidence
+const INSURANCE_TREND = "assumptions/insurance_trend.json"; // E-136 (D-176): 2022→2024 homeowners-premium growth by state (pipeline/insurance_trend.py)
 const RP_PARAMS = "assumptions/reporting/rent_price.yaml"; // W6 rent-and-price block (E-081): reporting only, own draws
 const LR_PARAMS = "assumptions/reporting/long_range.yaml"; // long-range context block (E-094): reporting only, own draws
 const SLK_PARAMS = "assumptions/reporting/stress_lockin.yaml"; // D-165 high lock-in stress scenario: read only with --stress-lockin
@@ -1025,6 +1032,27 @@ async function main(): Promise<void> {
     return { geoid: c.geoid, name: c.name, confidence: e.confidence, density_class: e.densityClass, basis: e.basis, acs_detached: pr.acsDetached,
              eligible_lots: roundRange(range(e.draws)), lot_room_basis: usableRoom.has(c.geoid) ? "county parcel lot areas" : "model (density, housing age)", lot_room_share: { p10: Number(rr.p10.toFixed(3)), p50: Number(rr.p50.toFixed(3)), p90: Number(rr.p90.toFixed(3)) } };
   });
+  // E-136 (D-176): county effective property-tax rates (ACS median taxes ÷ median value), pooled toward state and density
+  // class (model/src/localCosts.ts) over every county in the data; rental pro formas charge each county's rate above the
+  // operating share's reference on the capitalised value, and the value gap's carrying cost uses the full rate. A past-date
+  // run pools its own (real-time) ACS release.
+  type TaxAcs = { geoid: string; housing_units: number | null; median_real_estate_taxes_usd: number | null; median_real_estate_taxes_usd_moe: number | null; median_value_usd: number | null; median_value_usd_moe: number | null };
+  // As-of builds keep estimates only (no margins): every county then has no sampling variance, so it keeps its own rate
+  // (weight 1) and the pooling only fills counties without taxes or value and bounds top-coded ones (disclosed, E-136).
+  const acsCols = new Set((await parquetMetadataAsync(await asyncBufferFromFile(`${DATA}/acs5_housing.parquet`))).schema.map((c) => c.name));
+  const taxCols = ["geoid", "housing_units", "median_real_estate_taxes_usd", "median_real_estate_taxes_usd_moe", "median_value_usd", "median_value_usd_moe"].filter((c) => acsCols.has(c));
+  const taxRows: TaxRow[] = (await read<TaxAcs>("acs5_housing", taxCols))
+    .filter((r) => r.geoid.length === 5 && r.geoid !== "00000" && !r.geoid.startsWith("72"))
+    .map((r) => { const l = land.get(r.geoid) ?? 0; return { geoid: r.geoid, cls: densityClass(l > 0 ? (r.housing_units ?? 0) / l : 0, eligSettings),
+      taxes: r.median_real_estate_taxes_usd, taxesMoe: r.median_real_estate_taxes_usd_moe ?? null, value: r.median_value_usd, valueMoe: r.median_value_usd_moe ?? null }; });
+  const taxPool = poolTaxRates(taxRows, { k0: v(vg, "ptax_pool_k0"), tau2Floor: v(vg, "ptax_tau2_floor"), topCode: v(vg, "ptax_top_code") });
+  const ptaxRef = v(vg, "ptax_reference_rate");
+  const taxRateOf = (geoid: string) => taxPool.rates.get(geoid)?.rate ?? ptaxRef; // a county outside the ACS table: the reference
+  const taxExcessOf = (geoid: string) => taxRateOf(geoid) - ptaxRef;
+  for (const c of contexts) c.propertyTaxExcess = taxExcessOf(c.geoid);
+  // E-136: homeowners insurance brought from 2022 to 2024 (state trend, pooled); a past-date run applies none.
+  const insTrend: InsuranceTrend | undefined = asOf ? undefined : JSON.parse(readFileSync(INSURANCE_TREND, "utf8")) as InsuranceTrend;
+
   // Demand layer v1 (D-048): share of added supply absorbed within five years.
   const jobs = await read<JobsRow>("qcew_county_annual", ["geoid", "year", "employment"]);
   const emp = (g: string, y: number) => jobs.find((r) => r.geoid === g && Number(r.year) === y)?.employment ?? null;
@@ -1146,17 +1174,21 @@ async function main(): Promise<void> {
   const feeBefore = v(bench, "fee_baseline_per_unit_usd");
   const cut = v(bench, "fee_cut_share");
   const aduRef: ReferenceContext = { name: "California", medianGrossRent: refAcs.median_gross_rent_usd, roomShare: aduRefRoom };
-  const mmRef: ReferenceContext = { name: "Portland (Multnomah County, OR)", medianGrossRent: mmRefAcs.median_gross_rent_usd, medianValue: mmRefAcs.median_value_usd, costScaler: mmRefValuation1 / refValuation1, roomShare: mmRefRoom };
+  const mmRef: ReferenceContext = { name: "Portland (Multnomah County, OR)", medianGrossRent: mmRefAcs.median_gross_rent_usd, medianValue: mmRefAcs.median_value_usd, costScaler: mmRefValuation1 / refValuation1, roomShare: mmRefRoom,
+    propertyTaxExcess: taxExcessOf(MM_REFERENCE_GEOID) };
+  // E-136: California calibration rows price their own local tax (insurance is set with the hazards, per draw).
+  for (const o of aduCalibration) if (o.geoid) o.propertyTaxExcess = taxExcessOf(o.geoid);
   // Hazard profiles for every county with data; California's reference is weighted by recent single-family permits.
   const hzv = (id: string) => param(hz, id).value;
-  const hazardProfiles: ProfileMap = await loadHazardProfiles(DATA, { windUpgradePercentile: hzv("hz_nri_wind_upgrade_percentile"), snowBumpPercentile: hzv("hz_nri_snow_bump_percentile") });
+  const hazardProfiles: ProfileMap = await loadHazardProfiles(DATA, { windUpgradePercentile: hzv("hz_nri_wind_upgrade_percentile"), snowBumpPercentile: hzv("hz_nri_snow_bump_percentile") }, insTrend);
   const caWeights = [...Map.groupBy(ref.filter((r) => Number(r.year) >= lastYear - COST_YEARS + 1), (r) => r.geoid)]
     .map(([g, rows]) => ({ h: hazardProfiles.get(g), w: rows.reduce((a, r) => a + Number(r.units_1 ?? 0), 0) }))
     .filter((x) => x.h && x.w > 0) as { h: HazardProfile; w: number }[];
   const caW = caWeights.reduce((a, x) => a + x.w, 0);
   const caWeighted = (f: (h: HazardProfile) => number) => (caW > 0 ? caWeights.reduce((a, x) => a + f(x.h) * x.w, 0) / caW : 0);
   const years = baseline.years;
-  const todAnchor: { medianGrossRent: number; costScaler: number; insurancePerHome?: Float64Array } = { medianGrossRent: todAnchorAcs.median_gross_rent_usd, costScaler: todAnchorValuation1 / refValuation1 };
+  const todAnchor: { medianGrossRent: number; costScaler: number; insurancePerHome?: Float64Array; propertyTaxExcess?: number } = { medianGrossRent: todAnchorAcs.median_gross_rent_usd, costScaler: todAnchorValuation1 / refValuation1,
+    propertyTaxExcess: taxExcessOf(TOD_ANCHOR_GEOID) };
   // State ADU laws already in force (D-052): the ADU scenario then reports only the benchmark's increment.
   const aduLaw = (p: Draws): AduCurrentLaw | undefined => {
     const law = aduLawInForce(stateFips) ? ADU_CURRENT_LAW[stateFips] : undefined;
@@ -1229,6 +1261,9 @@ async function main(): Promise<void> {
         c.hazard!.insurancePerHome.adu = perDraw((d) => extraInsurancePerHome(h, "adu", tp, d).total);
       }
       aduRef.insurancePerHome = perDraw((d) => caWeighted((h) => extraInsurancePerHome(h, "adu", tp, d).total));
+      // E-136: the California calibration rows' own extra insurance, priced as every county's is.
+      const calIns = new Map<string, Float64Array>();
+      for (const o of aduCalibration) if (o.geoid) o.insurancePerHome = calIns.get(o.geoid) ?? calIns.set(o.geoid, perDraw((d) => extraInsurancePerHome(profileOf(o.geoid!), "adu", tp, d).total)).get(o.geoid)!;
     } else if (part === "middle") {
       const rh = hazardProfiles.get(MM_REFERENCE_GEOID);
       const ref = perDraw((d) => (rh ? hazardAddOns(rh, "middle", tp, d).total : 0));
@@ -1452,6 +1487,7 @@ async function main(): Promise<void> {
     // are not rescaled by room (review of E-071). Hazards use the "middle" prototype for every split-lot project; this
     // cancels with the reference equal to the county, but a borrowed rate (Pittsburgh) needs a 1-unit hazard prototype first.
     const reference: ReferenceContext = { name: `${rc.name} (lot-size reference)`, medianGrossRent: ra.median_gross_rent_usd, medianValue: ra.median_value_usd, costScaler: rc.costScaler,
+      propertyTaxExcess: rc.propertyTaxExcess ?? 0,
       insurancePerHome: Float64Array.from({ length: draws }, (_, d) => extraInsurancePerHome(prof(refGeoid), "middle", params, d, u(d)).total) };
     const byCounty = values["place-county"] && params.has("ls_place_eligible_share") ? new Map([[values["place-county"], get(params, "ls_place_eligible_share")]]) : undefined;
     // E-099: when the overlay gives the place's pooled split rate (lognormal mu, sigma per 1,000 eligible lot-years and
@@ -1495,7 +1531,8 @@ async function main(): Promise<void> {
     const perDraw = (f: (d: number) => number) => Float64Array.from({ length: draws }, (_, d) => f(d));
     const anchor = { name: "Florida (Live Local)", medianGrossRent: flAcs.median_gross_rent_usd, costScaler: flValuation1 / refValuation1,
       hazardCostMultiplier: perDraw((d) => flWeighted((h) => hazardCostMultiplier(hazardAddOns(h, "midrise", cp, d).total, mdRef ? hazardAddOns(mdRef, "midrise", cp, d).total : 0, cp, d))),
-      insurancePerHome: perDraw((d) => flWeighted((h) => extraInsurancePerHome(h, "midrise", cp, d).total)) };
+      insurancePerHome: perDraw((d) => flWeighted((h) => extraInsurancePerHome(h, "midrise", cp, d).total)),
+      propertyTaxExcess: flWeighted((h) => taxExcessOf(h.geoid)) };
     const run = (v: CommercialVariant) => runCommercialByRight({ counties: contexts, parcels, variant: v, anchor, years, draws, params: cp, treasury10y,
       rateShift: SC_ENV?.rateShift ?? shift0 / 100, costFactor: SC_ENV?.costFactor ?? costFactorMid, premiumShift: SC_ENV?.premiumShift ?? premiumShift });
     const all = { tx: run("tx"), fl: run("fl"), sb6: run("sb6") };
@@ -2018,15 +2055,19 @@ async function main(): Promise<void> {
   mark("hazard show-the-math");
   // Value gap, binding constraint and rehab lens (D-061), on the main draws (hazards applied above).
   const acs2021 = new Map((await read<{ geoid: string; vacant_other: number | null }>("acs5_housing_2021", ["geoid", "vacant_other"])).map((r) => [r.geoid, r.vacant_other ?? 0]));
-  const homeowners = new Map((await read<{ geoid: string; premium_per_policy_2022: number | null }>("homeowners_insurance_county", ["geoid", "premium_per_policy_2022"]))
-    .map((r) => [r.geoid, r.premium_per_policy_2022]));
-  const nationalPremium = homeowners.get("00000") ?? 1900;
-  const insGrowth = get(params, "ins_premium_growth_since_2022");
+  const hoRows = await read<{ geoid: string; premium_per_policy_2022: number | null; owner_homes_weight: number | null }>("homeowners_insurance_county", ["geoid", "premium_per_policy_2022", "owner_homes_weight"]);
+  const homeowners = new Map(hoRows.map((r) => [r.geoid, r.premium_per_policy_2022]));
+  // E-136: a county Treasury lacks takes its state's owner-weighted mean (D-136), then the national mean; the 2022
+  // premiums are brought to 2024 with the state's sourced trend (none as of a past date).
+  const statePremium = statePremiums(hoRows.map((r) => ({ geoid: r.geoid, premium: r.premium_per_policy_2022, weight: r.owner_homes_weight })));
+  const nationalPremium = homeowners.get("00000");
+  if (nationalPremium == null) throw new Error(`${DATA}/homeowners_insurance_county.parquet has no national row (00000) — run \`make data\``);
+  const insGrowth = insTrend ? trendDraws(stateTrend(insTrend, stateFips), get(params, "ins_trend_z")) : new Float64Array(draws).fill(1);
   const feesNow = countyFees(params);
   const valueGaps = contexts.map((c, i) => {
     const a = acs.get(c.geoid);
     const v1 = valuation(byCounty.get(c.geoid) ?? [], lastYear, "1");
-    const premium = homeowners.get(c.geoid) ?? nationalPremium;
+    const premium = homeowners.get(c.geoid) ?? statePremium.get(stateFips) ?? nationalPremium;
     const county: ValueGapCounty = {
       hardCostPerHome: Number.isFinite(v1) && v1 > 0 ? v1 : stateValuation1,
       hazardMultiplier: c.hazard?.costMultiplier.own,
@@ -2036,7 +2077,7 @@ async function main(): Promise<void> {
       medianHouseholdIncome: a?.median_household_income_usd ?? 0,
       incomeP60: a?.household_income_p60_usd ?? 0,
       incomeP80: a?.household_income_p80_usd ?? 0,
-      propertyTaxRate: a?.median_real_estate_taxes_usd && a.median_value_usd ? a.median_real_estate_taxes_usd / a.median_value_usd : 0.012,
+      propertyTaxRate: taxRateOf(c.geoid),
       homeownersInsurance: Float64Array.from(insGrowth, (g) => premium * g),
       vacantOther: a?.vacant_other ?? 0,
       vacantOtherEarlier: acs2021.get(c.geoid) ?? a?.vacant_other ?? 0,
@@ -2047,7 +2088,7 @@ async function main(): Promise<void> {
       seasonalShare: a?.vacant_seasonal && a.housing_units ? a.vacant_seasonal / a.housing_units : 0,
     };
     const r = valueGap(county, params, treasuryForProjects, draws);
-    return { c, r, constraint: bindingConstraint(r, county, params) };
+    return { c, r, constraint: bindingConstraint(r, county, params), insurance: county.homeownersInsurance };
   });
   // Net homes (D-061): new homes permitted + long-term vacant homes returned to use − homes newly going long-term vacant.
   const rehabStateDraws = new Float64Array(draws);
@@ -2530,6 +2571,7 @@ async function main(): Promise<void> {
   if (SST) runId.update(readFileSync(SST_PARAMS)); // E-086: likewise
   if (MHL) { runId.update(readFileSync(MHL_PARAMS)); runId.update(readFileSync(MH_SHIPMENTS)); } // E-087: likewise, with its shipments file
   if (OCV) { runId.update(readFileSync(OC_PARAMS)); runId.update(readFileSync(OC_STOCK)); runId.update(readFileSync(OC_RENTS)); } // E-091/E-092: likewise, with its query and rent files
+  if (insTrend) runId.update(readFileSync(INSURANCE_TREND)); // E-136: the insurance trend (not read as of a past date)
   const codeHash = createHash("sha256");
   for (const f of readdirSync("model/src").filter((n) => n.endsWith(".ts")).sort()) {
     const src = readFileSync(`model/src/${f}`);
@@ -2591,7 +2633,7 @@ async function main(): Promise<void> {
         "validation/eligible_lots_validation.json and eligible_lots_truth.json: today's parcel counts",
         "validation/zoning_siblings.json and zoning_validation.json: today's zoning layers",
         "today's dollar costs (e.g. adu_all_in_cost_per_sqft_ca, builder cost floor) against the as-of release's rents and values; ratio calibrations cancel part of this",
-        "ins_premium_growth_since_2022 and 2022 insurance premiums",
+        "Treasury FIO 2022 insurance premiums (no 2022→2024 trend applied as of a past date; E-136)",
         ...(aduLawInForce(stateFips) ? [`state ADU law in force today (${ADU_CURRENT_LAW[stateFips]!.label}), not the law on the as-of date`] : []),
         ...(ADU_CURRENT_LAW[stateFips] && !aduLawInForce(stateFips) ? [`state ADU law (${ADU_CURRENT_LAW[stateFips]!.label}) not applied: it took effect ${ADU_CURRENT_LAW[stateFips]!.inForceFrom}, after the as-of date (D-101)`] : []),
       ] } } : {}),
@@ -2848,6 +2890,12 @@ async function main(): Promise<void> {
     value_gap: {
       method: "Per county, new single-family home: cost floor = county 1-unit permit valuation per home × hazard multiplier ÷ the valuation's share of a builder's price excluding the lot (which already covers soft costs, construction financing, overhead and profit), + fees, + the lot from its share of the full price (× the land multiplier, fixed at 1), + interest on the lot and predevelopment during approval. Value ceiling = the ACS median value of homes built 2020 or later where the county has them; otherwise the county median value × the national new-home premium, capped by the price a typical new-home buyer (between the 60th and 80th household-income percentiles) can afford at the 10-year Treasury + mortgage spread, with local property tax and homeowners insurance. The prices affordable at that buyer's income and at the median income are reported as lenses, not used in the gap. Binding constraint: seasonal / second-home market where ≥ 15% of homes are held for seasonal use, else value gap if the median gap is positive, else demand if absorption is weak, else zoning if most single-family lots allow one home, else none dominant; infrastructure not yet assessed. Rehab lens: recoverable long-term vacant homes returned to use per year where buying and rehabbing costs less than a rehabbed home is worth (D-061).",
       constraint_counts: Object.fromEntries(["seasonal / second-home market", "value gap", "demand", "zoning", "none dominant"].map((k) => [k, valueGaps.filter((x) => x.constraint === k).length])),
+      local_costs: {
+        method: "E-136 (D-176): effective property-tax rate = ACS median real estate taxes paid ÷ median home value (owner-occupied, B25103 ÷ B25077), pooled on the log scale toward the county's state and density class with weight τ² ÷ (τ² + sampling variance from the ACS margins) (model/src/localCosts.ts); the full rate enters the buyer's monthly carrying cost here, and every rental pro forma charges the rate above the reference on the capitalised value. Homeowners insurance = Treasury FIO 2022 premium per policy (a county Treasury lacks: its state's owner-weighted mean) × the state's 2022→2024 growth in owners' insurance (ACS 1-year PUMS, pooled across states; assumptions/insurance_trend.json).",
+        reference_rate: ptaxRef, between_county_variance_log: Number(taxPool.tau2.toFixed(5)), counties_pooled: taxPool.counties,
+        insurance_trend: insTrend ? { from_year: insTrend.from_year, to_year: insTrend.to_year, state: stateTrend(insTrend, stateFips), national: insTrend.national, growth: roundTo3(range(insGrowth)) }
+          : "not applied as of a past date (Treasury's 2022 premiums are a post-cutoff stand-in)",
+      },
       net_homes_five_year: { definition: "net additions to homes in use: new homes permitted + long-term vacant homes returned to use, net of homes newly going vacant and of demolitions (observed ACS change 2017–21 → 2020–24, continued at its recent pace)", total: roundRange(range(netHomesDraws)), new_permitted: roundRange(baseline.state.total), vacant_returned_net: roundRange(range(rehabStateDraws)),
         // E-088 (D-124): manufactured homes placed, a separate labelled line; "total" and "new_permitted" above never include them.
         ...(placed ? {
@@ -2899,6 +2947,8 @@ async function main(): Promise<void> {
         gap_per_home: roundRange(range(r.gap)), rehab_gap_per_home: roundRange(range(r.rehabGap)),
         long_term_vacant_change_per_year: Math.round(r.vacantChangePerYear), vacant_returned_per_year_net: roundRange(range(r.netVacantReturnsPerYear)),
         share_where_rehab_pays: roundTo2(range(r.rehabPaysShare)),
+        ...(() => { const t = taxPool.rates.get(c.geoid); return { property_tax_rate: { pooled: Number(taxRateOf(c.geoid).toFixed(5)), own: t?.own == null ? null : Number(t.own.toFixed(5)), weight_on_own: t ? Number(t.weight.toFixed(3)) : 0, top_coded: t?.topCoded ?? false } }; })(),
+        homeowners_insurance_per_year: roundRange(range(valueGaps[i]!.insurance)),
         ...(placed ? { manufactured_homes_placed_five_year_not_in_permit_counts: roundRange(range(placed.county[i]!)) } : {}),
         ...(lihtc ? { federal_lihtc_expansion_five_year_not_in_permit_baseline: roundRange(range(lihtc.county[i]!)) } : {}),
       })),

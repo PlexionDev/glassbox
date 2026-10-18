@@ -1,0 +1,110 @@
+[
+ {
+  "case": "ca_adu_2017",
+  "before": {
+   "p10": 6352,
+   "p50": 12407,
+   "p90": 23257,
+   "inside_80": true,
+   "interval_score_over_actual": 0.7819872328615043
+  },
+  "after": {
+   "p10": 6321,
+   "p50": 12335,
+   "p90": 23146,
+   "inside_80": true,
+   "interval_score_over_actual": 0.7782866130076788
+  },
+  "is_ratio": 0.9952676722863059
+ },
+ {
+  "case": "mpls_2040_2019",
+  "before": {
+   "p10": 121,
+   "p50": 386,
+   "p90": 1321,
+   "inside_80": true,
+   "interval_score_over_actual": 4.511278195488722
+  },
+  "after": {
+   "p10": 117,
+   "p50": 376,
+   "p90": 1309,
+   "inside_80": true,
+   "interval_score_over_actual": 4.481203007518797
+  },
+  "is_ratio": 0.9933333333333333
+ },
+ {
+  "case": "nh_adu_2017",
+  "before": {
+   "p10": 4,
+   "p50": 14,
+   "p90": 38,
+   "inside_80": true,
+   "interval_score_over_actual": 1.096774193548387
+  },
+  "after": {
+   "p10": 3,
+   "p50": 12,
+   "p90": 33,
+   "inside_80": true,
+   "interval_score_over_actual": 0.967741935483871
+  },
+  "is_ratio": 0.8823529411764707
+ },
+ {
+  "case": "houston_lot_size_2013",
+  "before": {
+   "p10": 7952,
+   "p50": 15706,
+   "p90": 33913,
+   "inside_80": true,
+   "interval_score_over_actual": 1.0212021084100384
+  },
+  "after": {
+   "p10": 7952,
+   "p50": 15706,
+   "p90": 33913,
+   "inside_80": true,
+   "interval_score_over_actual": 1.0212021084100384
+  },
+  "is_ratio": 1.0
+ },
+ {
+  "case": "portland_rip_2020",
+  "before": {
+   "p10": 1011,
+   "p50": 2574,
+   "p90": 13610,
+   "inside_80": false,
+   "interval_score_over_actual": 62.092063492063495
+  },
+  "after": {
+   "p10": 1011,
+   "p50": 2574,
+   "p90": 13610,
+   "inside_80": false,
+   "interval_score_over_actual": 62.092063492063495
+  },
+  "is_ratio": 1.0
+ },
+ {
+  "case": "austin_home_2023",
+  "before": {
+   "p10": 460,
+   "p50": 1098,
+   "p90": 5239,
+   "inside_80": true,
+   "interval_score_over_actual": 9.42603550295858
+  },
+  "after": {
+   "p10": 372,
+   "p50": 944,
+   "p90": 5109,
+   "inside_80": true,
+   "interval_score_over_actual": 9.34319526627219
+  },
+  "is_ratio": 0.9912115505335845
+ }
+]

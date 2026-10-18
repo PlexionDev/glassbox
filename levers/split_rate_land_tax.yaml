@@ -28,7 +28,7 @@ bias:
   direction: unknown
   case: where a split rate is adopted
   reason: Building may rise on underused land while land values fall; the net direction for permits is not established.
-not_modeled_reason: No property-tax line in the pro formas; land is a fixed share (limit 2).
+not_modeled_reason: The pro formas carry one county property-tax rate on the whole value (E-136, D-176) but no separate land and building rates; land is a fixed share (limit 2).
 cross_check:
   implementation: null
   data: null

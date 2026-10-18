@@ -26,6 +26,7 @@
 import type { Draws } from "./params.ts";
 import { get } from "./params.ts";
 import { pencilAfterCostRatio, shiftForConditions, summarize, type CountyContext, type ScenarioResult } from "./benchmarks.ts";
+import { taxCapitalisationFactor } from "./localCosts.ts";
 import { ramp } from "./scenario.ts";
 import { range, type Range } from "./stats.ts";
 
@@ -71,6 +72,8 @@ export interface CommercialAnchor {
   hazardCostMultiplier?: Float64Array;
   /** Extra insurance per home per year (per draw); default 0. */
   insurancePerHome?: Float64Array;
+  /** Property-tax rate above the operating share's (E-136), owner-weighted over the anchor's counties; default 0. */
+  propertyTaxExcess?: number;
 }
 
 export function runCommercialByRight(args: {
@@ -129,13 +132,15 @@ export function runCommercialByRight(args: {
       const r = args.treasury10y + cSpread[d]!;
       // Discretionary review never takes less time than administrative approval (the two ranges overlap).
       const carry = (byRight: boolean) => approvalCarry(byRight ? monthsByRight[d]! : Math.max(monthsByRight[d]!, monthsDiscretionary[d]!), landShare[d]!, predev[d]!, r);
-      const net = (rent: number, ins: number) => Math.max(1e-9, rent * 12 * (1 - opex[d]!) - ins);
+      // Net rent after extra insurance (D-055) and local property tax on the capitalised value (E-136).
+      const k = args.treasury10y + (args.rateShift ?? 0) + premium[d]!; // the run's required return (premium shift nets out, as in shiftForConditions)
+      const net = (rent: number, ins: number, tax: number) => Math.max(1e-9, (rent * 12 * (1 - opex[d]!) - ins) * taxCapitalisationFactor(tax, k));
       const ps = args.premiumShift ?? 0;
       const paNow = shiftForConditions(pAnchor[d]!, args.treasury10y, (args.rateShift ?? 0) + ps, premium[d]! - ps, args.costFactor ?? 1, sigma[d]!);
       const factorFor = (byRight: boolean) => {
         if (!(c.medianGrossRent > 0)) return 0;
-        const revenue = (net(c.medianGrossRent, c.hazard?.insurancePerHome.midrise[d] ?? 0) * setAside(terms.setAsideShare, d))
-          / (net(anchor.medianGrossRent, anchor.insurancePerHome?.[d] ?? 0) * setAside(FLORIDA_ANCHOR_TERMS.setAsideShare, d));
+        const revenue = (net(c.medianGrossRent, c.hazard?.insurancePerHome.midrise[d] ?? 0, c.propertyTaxExcess ?? 0) * setAside(terms.setAsideShare, d))
+          / (net(anchor.medianGrossRent, anchor.insurancePerHome?.[d] ?? 0, anchor.propertyTaxExcess ?? 0) * setAside(FLORIDA_ANCHOR_TERMS.setAsideShare, d));
         const cost = (c.costScaler * (c.hazard?.costMultiplier.midrise[d] ?? 1) * (1 + carry(byRight)))
           / (anchor.costScaler * (anchor.hazardCostMultiplier?.[d] ?? 1) * (1 + carry(FLORIDA_ANCHOR_TERMS.byRight)));
         return Math.min(1, pencilAfterCostRatio(paNow, revenue / cost, sigma[d]!) / pAnchor[d]!);

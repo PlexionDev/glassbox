@@ -9,12 +9,14 @@
  *         stays pure.
  * Inputs: data/processed/{hazard_flood_county, hazard_seismic_county,
  *         climate_zone_county, hud_zones_county, flood_insurance_county,
- *         homeowners_insurance_county}.parquet.
+ *         homeowners_insurance_county}.parquet; optionally the E-136 insurance trend
+ *         (assumptions/insurance_trend.json), attached to every profile as its
+ *         state's and the nation's 2022→2024 growth.
  */
 
 import { existsSync } from "node:fs";
 import { asyncBufferFromFile, parquetReadObjects } from "hyparquet";
-import type { HazardProfile } from "../model/index.ts";
+import { stateTrend, statePremiums, type HazardProfile, type InsuranceTrend } from "../model/index.ts";
 
 export const HAZARD_TABLES = [
   "hazard_flood_county",
@@ -59,7 +61,7 @@ const quantile = (xs: number[], q: number) => {
   return s.length ? s[Math.min(s.length - 1, Math.max(0, Math.round(q * (s.length - 1))))]! : Infinity;
 };
 
-export async function loadHazardProfiles(dir: string, settings: ProfileSettings): Promise<ProfileMap> {
+export async function loadHazardProfiles(dir: string, settings: ProfileSettings, trend?: InsuranceTrend): Promise<ProfileMap> {
   const out: ProfileMap = new Map();
   const get = (g: string) => out.get(g) ?? out.set(g, unknownProfile(g)).get(g)!;
 
@@ -106,9 +108,17 @@ export async function loadHazardProfiles(dir: string, settings: ProfileSettings)
     h.wildfireExposedShare = num(r.hu_share_direct_or_high);
   }
 
-  const ho = await read<{ geoid: string; premium_per_policy_2022: unknown }>(dir, "homeowners_insurance_county");
+  const ho = await read<{ geoid: string; premium_per_policy_2022: unknown; owner_homes_weight: unknown }>(dir, "homeowners_insurance_county");
   const national = num(ho.find((r) => r.geoid === "00000")?.premium_per_policy_2022);
   if (national) for (const r of ho) if (r.geoid !== "00000" && num(r.premium_per_policy_2022)) get(r.geoid).premiumIndex = num(r.premium_per_policy_2022)! / national;
+  // E-136: a county missing from Treasury's table takes its state's owner-weighted mean premium (pooled toward the state,
+  // D-136), not the national mean; every profile carries its state's and the nation's 2022→2024 trend when one is given.
+  const byState = statePremiums(ho.map((r) => ({ geoid: r.geoid, premium: num(r.premium_per_policy_2022), weight: num(r.owner_homes_weight) })));
+  for (const h of out.values()) {
+    const st = byState.get(h.geoid.slice(0, 2));
+    if (national && h.premiumIndex == null && st) { h.premiumIndex = st / national; h.notes.push("homeowners premium: state average (county not in Treasury FIO 2022 data)"); }
+    if (trend) h.premiumTrend = { state: stateTrend(trend, h.geoid.slice(0, 2)), national: trend.national };
+  }
 
   // Flood policy costs: county cells with enough policies, else the state's row ("SS000").
   type FloodRow = { geoid: string; occupancy: string; zone_group: string; n_policies: unknown; median_policy_cost: unknown };

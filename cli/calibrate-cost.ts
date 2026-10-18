@@ -17,7 +17,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { asyncBufferFromFile, parquetReadObjects } from "hyparquet";
 import { parse as parseYaml } from "yaml";
-import { normalCdf, valueGap, type AssumptionFile, type Draws, type ValueGapCounty } from "../model/index.ts";
+import { COUNTY_TYPE_THRESHOLDS, densityClass, normalCdf, poolTaxRates, stateTrend, statePremiums, valueGap, type AssumptionFile, type Draws, type InsuranceTrend, type ValueGapCounty } from "../model/index.ts";
 import { dropSealed } from "./sealed.ts";
 
 const DATA = "data/processed";
@@ -49,12 +49,24 @@ async function main(): Promise<void> {
   // of 2020–2024 is not "steady" (as before, when a missing year counted as 0), so sealed counties leave the fit whole.
   const permits = dropSealed(await read<{ geoid: string; year: number; units_1: unknown; value_1: unknown }>("permits_county_annual", ["geoid", "year", "units_1", "value_1"])).rows;
   type Acs = { geoid: string; units_1_detached: number | null; housing_units: number | null; median_value_usd: number | null; median_value_built_2020_later_usd: number | null;
-    median_household_income_usd: number | null; household_income_p60_usd: number | null; household_income_p80_usd: number | null; median_real_estate_taxes_usd: number | null; occupied: number | null };
-  const acs = new Map((await read<Acs>("acs5_housing", ["geoid", "units_1_detached", "housing_units", "median_value_usd", "median_value_built_2020_later_usd",
-    "median_household_income_usd", "household_income_p60_usd", "household_income_p80_usd", "median_real_estate_taxes_usd", "occupied"])).map((r) => [r.geoid, r]));
+    median_household_income_usd: number | null; household_income_p60_usd: number | null; household_income_p80_usd: number | null; median_real_estate_taxes_usd: number | null; occupied: number | null;
+    median_real_estate_taxes_usd_moe: number | null; median_value_usd_moe: number | null };
+  const acsRows = await read<Acs>("acs5_housing", ["geoid", "units_1_detached", "housing_units", "median_value_usd", "median_value_built_2020_later_usd",
+    "median_household_income_usd", "household_income_p60_usd", "household_income_p80_usd", "median_real_estate_taxes_usd", "occupied", "median_real_estate_taxes_usd_moe", "median_value_usd_moe"]);
+  const acs = new Map(acsRows.map((r) => [r.geoid, r]));
   const land = new Map((await read<{ geoid: string; land_sqmi: number }>("county_land_area", ["geoid", "land_sqmi"])).map((r) => [r.geoid, r.land_sqmi]));
-  const ho = new Map((await read<{ geoid: string; premium_per_policy_2022: number | null }>("homeowners_insurance_county", ["geoid", "premium_per_policy_2022"])).map((r) => [r.geoid, r.premium_per_policy_2022]));
-  const natPremium = ho.get("00000") ?? 1900;
+  const classOf = (g: string) => { const l = land.get(g) ?? 0; return densityClass(l > 0 ? (acs.get(g)?.housing_units ?? 0) / l : 0, COUNTY_TYPE_THRESHOLDS); };
+  // E-136 (D-176): the same pooled tax rates and brought-forward insurance as the production value gap (central values).
+  const fixedVg = (id: string) => central.get(id)![0]!;
+  const taxPool = poolTaxRates(acsRows.filter((r) => r.geoid.length === 5 && !r.geoid.startsWith("72")).map((r) => ({ geoid: r.geoid, cls: classOf(r.geoid),
+    taxes: r.median_real_estate_taxes_usd, taxesMoe: r.median_real_estate_taxes_usd_moe, value: r.median_value_usd, valueMoe: r.median_value_usd_moe })),
+    { k0: fixedVg("ptax_pool_k0"), tau2Floor: fixedVg("ptax_tau2_floor"), topCode: fixedVg("ptax_top_code") });
+  const hoRows = await read<{ geoid: string; premium_per_policy_2022: number | null; owner_homes_weight: number | null }>("homeowners_insurance_county", ["geoid", "premium_per_policy_2022", "owner_homes_weight"]);
+  const ho = new Map(hoRows.map((r) => [r.geoid, r.premium_per_policy_2022]));
+  const statePremium = statePremiums(hoRows.map((r) => ({ geoid: r.geoid, premium: r.premium_per_policy_2022, weight: r.owner_homes_weight })));
+  const natPremium = ho.get("00000");
+  if (natPremium == null) throw new Error("homeowners_insurance_county has no national row (00000)");
+  const trend = JSON.parse(readFileSync("assumptions/insurance_trend.json", "utf8")) as InsuranceTrend;
 
   // Counties that build steadily: single-family permits every year 2020–2024, none below 60% of their mean, mean ≥ 30.
   type Obs = { geoid: string; observed: number; lots: number; households: number; county: ValueGapCounty };
@@ -74,8 +86,8 @@ async function main(): Promise<void> {
         hardCostPerHome: val, feesPerHome: Float64Array.of(central.get("fees_per_unit_pa_now")![0]!),
         medianValue: a.median_value_usd, newHomeValue: a.median_value_built_2020_later_usd, medianHouseholdIncome: a.median_household_income_usd ?? 0,
         incomeP60: a.household_income_p60_usd ?? 0, incomeP80: a.household_income_p80_usd ?? 0,
-        propertyTaxRate: a.median_real_estate_taxes_usd ? a.median_real_estate_taxes_usd / a.median_value_usd : 0.012,
-        homeownersInsurance: Float64Array.of((ho.get(g) ?? natPremium) * central.get("ins_premium_growth_since_2022")![0]!),
+        propertyTaxRate: taxPool.rates.get(g)?.rate ?? fixedVg("ptax_reference_rate"),
+        homeownersInsurance: Float64Array.of((ho.get(g) ?? statePremium.get(g.slice(0, 2)) ?? natPremium) * Math.exp(stateTrend(trend, g.slice(0, 2)).mean)),
         vacantOther: 0, vacantOtherEarlier: 0, yearsBetweenVintages: 0, pre1940: 0,
       },
     });
