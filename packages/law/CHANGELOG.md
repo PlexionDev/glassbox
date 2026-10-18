@@ -4,9 +4,28 @@ The law package has its own version, independent of the forecasting model (LAW-M
 
 ## Pending
 
-- Rerun the two biased-low loophole estimates (HB 2186 slow review; SB 1346 coverage gap) once the all-ADU-types
+- Rerun the biased-low loophole estimates (HB 2186 slow review; SB 1346 coverage gap; since L7 the New Hampshire ADU
+  starter bill's slow review, which uses the same clock) once the all-ADU-types
   approval clock and the rowhouse/attached-lot eligibility inputs land (docs/TUNING-PROGRAM.md queue;
   `data/pending_inputs.json`). Until then both are marked "biased low, pending rerun", and a test keeps them so.
+
+## 0.7.0 — 2026-10-18
+
+- L7 New Hampshire (D-197):
+  - corpus adapter `pipeline/law/nh.py`, with Full coverage;
+  - starter bills in New Hampshire's form (`src/starter_nh.ts`, `data/nh_starter.json`);
+  - scan and estimate of the starter bills (`scanStarter`, `starterEstimates`, `starterReportHtml`);
+  - reach and conflict check (`data/nh_conflicts.json`, no class excluded);
+  - `--state nh` on starter, loopholes, reach and snapshot;
+  - Make targets `law-starter-nh` and `law-loopholes-nh`.
+- The reach map counts as present when a cited row says the state excludes no class (`no_excluded_class`).
+- Reach wording guard (`src/reach_wording.ts`, `data/reach_wording.json`, `tests/reach_wording.test.ts`): generated
+  reach text must agree with the reach records.
+- Scan:
+  - an item of a "may not:" list closes a category (`closed_item_if`);
+  - Maine's "even if the owner ... does not reside" closes owner occupancy;
+  - an item after "; or" is located correctly.
+- New Hampshire moves out of the reference states (its RSA sections are now collected with the whole title).
 
 ## 0.6.1 — 2026-10-18
 

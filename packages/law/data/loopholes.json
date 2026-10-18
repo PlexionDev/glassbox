@@ -1,5 +1,5 @@
 {
- "note": "Loophole library (LAW-MOTOR-BUILD.md §5a; D-194). Eight categories. Each documented case cites an official record held in the law snapshots (an enacted prohibition in another state, or a Pennsylvania statute), located by a short quote (under 15 words) that the library check finds in the cited clause or section. Closing clauses are official enacted text from the clause library. Nothing is copied from annotations, headnotes, research summaries or advocacy text. A category without a documented case says so. Evidence grades: strong = the official text itself establishes the gap; limited = an enacted prohibition shows a legislature acted against the practice, but not how often towns used it.",
+ "note": "Loophole library (LAW-MOTOR-BUILD.md §5a; D-194). Eight categories. Each documented case cites an official record held in the law snapshots (an enacted prohibition in another state, or a Pennsylvania statute), located by a short quote (under 15 words) that the library check finds in the cited clause or section. Closing clauses are official enacted text from the clause library. Nothing is copied from annotations, headnotes, research summaries or advocacy text. A category without a documented case says so. Evidence grades: strong = the official text itself establishes the gap; limited = an enacted prohibition shows a legislature acted against the practice, but not how often towns used it. A scan's closed_item_if matches an item of a list headed by a prohibition ('A municipality may not: (a) ...'), which closes the category as a prohibiting sentence would.",
  "categories": [
   {
    "id": "fees",
@@ -12,7 +12,8 @@
    "scan": {
     "closed_if": "(may not|shall not)[^.]{0,80}(assess|impose|charge|levy)[^.]{0,40}impact fees?",
     "partly_if": "connection fees?|capacity charges?|fee to reimburse",
-    "partly_note": "connection fees or review-fee limits addressed; impact fees not capped"
+    "partly_note": "connection fees or review-fee limits addressed; impact fees not capped",
+    "closed_item_if": "impact fees?"
    },
    "model": null,
    "bias": "over",
@@ -94,7 +95,8 @@
     "adu_by_right"
    ],
    "scan": {
-    "closed_if": "(may not|shall not)[^.]{0,80}(owner-occupancy|occupied by the owner|reside in or occupy)"
+    "closed_if": "(may not|shall not)[^.]{0,80}(owner-occupancy|occupied by the owner|reside in or occupy)|even if the owner[^.]{0,120}does not reside",
+    "closed_item_if": "owner[^;]{0,60}(reside|occup)|occupied by the owner"
    },
    "model": null,
    "bias": "over",
@@ -133,7 +135,8 @@
     "parking_minimums"
    ],
    "scan": {
-    "closed_if": "(shall not|may not|no additional|not be required)[^.]{0,80}off-street parking|off-street parking[^.]{0,40}(shall not|may not) be required"
+    "closed_if": "(shall not|may not|no additional|not be required)[^.]{0,80}off-street parking|off-street parking[^.]{0,40}(shall not|may not) be required",
+    "closed_item_if": "parking"
    },
    "model": null,
    "bias": "over",
@@ -235,7 +238,8 @@
    "scan": {
     "closed_if": "restrictive covenant[^.]{0,80}(may not|shall not)|(may not|shall not)[^.]{0,80}restrictive covenant",
     "note_if": "may not supersede any deed restriction",
-    "note_if_text": "The bill keeps private deed restrictions and covenants in force (the permission may not supersede them)."
+    "note_if_text": "The bill keeps private deed restrictions and covenants in force (the permission may not supersede them).",
+    "closed_item_if": "restrictive covenant"
    },
    "model": null,
    "bias": "over",

@@ -11,7 +11,9 @@
 #   make law-data     the Pennsylvania law corpus for the law package (official texts, about 5 MB; D-186)
 #   make law-starter  Pennsylvania ADU and missing-middle starter bills: Word, PDF with an impact appendix from one run each (D-192)
 #   make law-loopholes  Pennsylvania durability report: loopholes in HB 2186 and SB 1346, homes at stake from two runs (D-194)
-#   make law-reach    Pennsylvania reach, conflict and preemption check for HB 2186, SB 1346 and the starter bills (D-195)
+#   make law-reach    reach, conflict and preemption check: PA's HB 2186, SB 1346 and starter bills (D-195); NH's starter bills (D-197)
+#   make law-starter-nh  New Hampshire ADU and missing-middle starter bills, Word and PDF with impact appendix (D-197)
+#   make law-loopholes-nh  New Hampshire durability report for the two starter bills, homes at stake from one run (D-197)
 #   make test-law     the law package alone (packages/law: typecheck, tests, rules; part of make test)
 #   make briefs       one-page and full briefs (PA reforms, bills, levers; NH) from the committed run files -> docs/generated/ (D-170)
 #   make briefs-pdf   print the briefs to PDF with a local Chromium (release build; PDFs are not committed)
@@ -31,7 +33,7 @@
 #                       -> outputs/bulk/ (for bulk downloads when the site is deployed; D-190). BULK_SETS= picks sets
 # No API keys are needed for any target.
 
-.PHONY: bandwidth bulk-archives setup data data-live test test-law law-data law-starter law-loopholes law-reach app all rules-check validate final-accuracy clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming briefs briefs-runs briefs-pdf
+.PHONY: bandwidth bulk-archives setup data data-live test test-law law-data law-starter law-starter-nh law-loopholes law-loopholes-nh law-reach app all rules-check validate final-accuracy clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming briefs briefs-runs briefs-pdf
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -60,11 +62,14 @@ test:
 	$(MAKE) test-law
 
 # Pennsylvania law corpus (packages/law, L2; D-186): terms and robots checked first, then official texts from palegis.us
-# -> data/law/pa/<date>/; L3 enacted reforms of WA, OR, MT, ME, NH (TX, CA limited) -> data/law/<st>/<date>/ (about 7 MB, not committed). No API keys.
+# -> data/law/pa/<date>/; L3 enacted reforms of WA, OR, MT, ME (TX, CA limited) -> data/law/<st>/<date>/; L7 the New
+# Hampshire corpus from gc.nh.gov (one request per 11 s, about 20 min) -> data/law/nh/<date>/ (about 9 MB in all, not committed). No API keys.
 law-data:
 	uv run --frozen python -m pipeline.law.pa acquire
 	uv run --frozen python -m pipeline.law.states acquire
+	uv run --frozen python -m pipeline.law.nh acquire
 	node packages/law/src/cli.ts snapshot
+	node packages/law/src/cli.ts snapshot --state nh
 
 # Pennsylvania starter bills (packages/law, L4; D-192): bill and lever settings from the law snapshot, ONE model run each
 # through the documented interface (about 1 min each), the impact appendix checked by the R14 validator, Word and PDF
@@ -79,6 +84,17 @@ law-starter:
 	done
 	uv run --frozen python -m pipeline.law.pdfcheck outputs/law/starter/adu outputs/law/starter/missing_middle
 
+# New Hampshire starter bills (packages/law, L7; D-197): the same, in New Hampshire's bill form -> outputs/law/starter/nh/<kind>/.
+law-starter-nh:
+	@for k in adu missing_middle; do \
+	  node packages/law/src/cli.ts starter $$k --state nh || exit 1; \
+	  node packages/law/src/cli.ts run-model outputs/law/starter/nh/$$k || exit 1; \
+	  node packages/law/src/cli.ts starter $$k --state nh --run outputs/law/starter/nh/$$k/run/run_33.json || exit 1; \
+	  node packages/law/src/cli.ts pdf outputs/law/starter/nh/$$k || exit 1; \
+	  uv run --frozen python tools/brief_check.py --root outputs/law/starter/nh/$$k/r14 || exit 1; \
+	done
+	uv run --frozen python -m pipeline.law.pdfcheck outputs/law/starter/nh/adu outputs/law/starter/nh/missing_middle
+
 # Pennsylvania durability report (packages/law, L5; D-194): loophole library, scan of HB 2186 and SB 1346, two model runs
 # through the documented interface (about 1 min each), homes at stake checked by the R14 validator -> outputs/law/loopholes/.
 law-loopholes:
@@ -88,10 +104,19 @@ law-loopholes:
 	node packages/law/src/cli.ts loopholes --run-hb outputs/law/loopholes/hb2186/run/run_42.json --run-sb outputs/law/loopholes/sb1346/run/run_42.json --export-durability
 	uv run --frozen python tools/brief_check.py --root outputs/law/loopholes/r14
 
-# Pennsylvania reach and conflict check (packages/law, L6; D-195): HB 2186, SB 1346 and the two starter bills, from the
-# law snapshot only (no model run) -> outputs/law/reach/.
+# New Hampshire durability report (packages/law, L7; D-197): scan of the two starter bills, one model run (the ADU starter
+# bill with the model's ADU approval clock as a what-if), homes at stake checked by the R14 validator -> outputs/law/loopholes/nh/.
+law-loopholes-nh:
+	node packages/law/src/cli.ts loopholes --state nh
+	node packages/law/src/cli.ts run-model outputs/law/loopholes/nh/adu
+	node packages/law/src/cli.ts loopholes --state nh --run outputs/law/loopholes/nh/adu/run/run_33.json
+	uv run --frozen python tools/brief_check.py --root outputs/law/loopholes/nh/r14
+
+# Reach and conflict check (packages/law, L6, D-195; L7, D-197): Pennsylvania's HB 2186, SB 1346 and two starter bills ->
+# outputs/law/reach/; New Hampshire's two starter bills -> outputs/law/reach/nh/. From the law snapshots only (no model run).
 law-reach:
 	node packages/law/src/cli.ts reach
+	node packages/law/src/cli.ts reach --state nh
 
 # The law package (packages/law, LAW-MOTOR-BUILD.md; D-186): its own typecheck, tests and rules. Needs no model run.
 test-law:

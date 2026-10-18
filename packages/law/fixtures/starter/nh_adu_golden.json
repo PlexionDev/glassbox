@@ -1,0 +1,268 @@
+{
+ "bill": {
+  "schema_version": 1,
+  "kind": "glassbox.starter_bill",
+  "law_package_version": "0.7.0",
+  "bill": "adu",
+  "name": "Accessory dwelling units",
+  "jurisdiction": {
+   "state_fips": "33",
+   "abbr": "NH",
+   "name": "New Hampshire"
+  },
+  "snapshot_date": "2026-10-18",
+  "settings": {
+   "include_no_added_parking": true,
+   "include_owner_occupancy_ban": true,
+   "include_impact_fee_ban": true,
+   "include_covenant_ban": true,
+   "effective_days": 60
+  },
+  "title": "relative to accessory dwelling units.",
+  "parts": [
+   {
+    "id": "parking",
+    "label": "1",
+    "lead": "Accessory Dwelling Units; Parking. Amend RSA 674:72, IV to read as follows:",
+    "paras": [
+     {
+      "text": "IV. Any municipal regulation applicable to single-family dwellings shall also apply to the combination of a principal dwelling unit and an accessory dwelling unit, including but not limited to lot coverage standards and standards for maximum occupancy per bedroom consistent with policy adopted by the United States Department of Housing and Urban Development, provided that such municipal regulations shall not be more restrictive for accessory dwelling units than for any single-family use in the same zoning district.",
+      "clause": "NH:RSA:674:72:RSA 674:72 IV",
+      "new": true,
+      "marks": [
+       {
+        "text": "IV. ",
+        "mark": "kept"
+       },
+       {
+        "text": "Any municipal regulation applicable to single-family dwellings shall also apply to the combination of a principal dwelling unit and an accessory dwelling unit, including but not limited to lot coverage standards and standards for maximum occupancy per bedroom consistent with policy adopted by the United States Department of Housing and Urban Development, provided that such municipal regulations shall not be more restrictive for accessory dwelling units than for any single-family use in the same zoning district.",
+        "mark": "kept"
+       },
+       {
+        "text": " If a municipality has established regulations requiring parking for the principal dwelling unit, it may require up to one additional parking space for each accessory dwelling unit.",
+        "mark": "removed"
+       },
+       {
+        "text": " Required parking spaces may be provided either on-site or at a legally dedicated off-site location, at the property owner's discretion.",
+        "mark": "removed"
+       }
+      ]
+     }
+    ],
+    "target": "RSA 674:72",
+    "kind": "amend"
+   },
+   {
+    "id": "owner",
+    "label": "2",
+    "lead": "Accessory Dwelling Units; Owner Occupancy. Amend RSA 674:72, VI to read as follows:",
+    "paras": [
+     {
+      "text": "VI. A municipality shall allow the construction or occupancy of an accessory dwelling unit on a lot even if the owner of the lot where the accessory dwelling unit is located does not reside in a dwelling unit on that lot.",
+      "clause": "ME:2025:LD1829:Sec. 17",
+      "new": true,
+      "marks": [
+       {
+        "text": "VI. ",
+        "mark": "kept"
+       },
+       {
+        "text": "A municipality may require owner occupancy of one of the dwelling units, but it shall not specify which unit the owner must occupy. A municipality may require that the owner demonstrate that one of the units is his or her principal place of residence, and the municipality may establish reasonable regulations to enforce such a requirement.",
+        "mark": "removed"
+       },
+       {
+        "text": " A municipality shall allow the construction or occupancy of an accessory dwelling unit on a lot even if the owner of the lot where the accessory dwelling unit is located does not reside in a dwelling unit on that lot.",
+        "mark": "added"
+       }
+      ]
+     }
+    ],
+    "target": "RSA 674:72",
+    "kind": "amend"
+   },
+   {
+    "id": "limits",
+    "label": "3",
+    "lead": "New Paragraph; Accessory Dwelling Units; Local Requirements. Amend RSA 674:72 by inserting after paragraph XII the following new paragraph:",
+    "paras": [
+     {
+      "text": "XIII. A municipality may not: (a) require that a lot or parcel have additional parking to accommodate an accessory dwelling unit or require fees in lieu of additional parking; (b) assess impact fees on the construction of an accessory dwelling unit; or (c) require a restrictive covenant concerning an accessory dwelling unit on a parcel zoned for residential use by a single-family dwelling. This subparagraph (c) may not be construed to prohibit restrictive covenants concerning accessory dwelling units entered into between private parties, but the municipality may not condition a permit, license, or use of an accessory dwelling unit on the adoption or implementation of a restrictive covenant entered into between private parties.",
+      "clause": "MT:MCA:76-2-345:MCA 76-2-345 (2)",
+      "new": true
+     }
+    ],
+    "target": "RSA 674:72",
+    "kind": "amend"
+   },
+   {
+    "id": "effective",
+    "label": "4",
+    "kind": "effective",
+    "target": "",
+    "lead": "Effective Date. This act shall take effect 60 days after its passage.",
+    "paras": []
+   }
+  ],
+  "provenance": [
+   {
+    "provision": "no_added_parking",
+    "clause": "NH:RSA:674:72:RSA 674:72 IV",
+    "source": "NH:RSA:674:72",
+    "state": "NH",
+    "year": 2026,
+    "enacted": true,
+    "tier": "same state, enacted",
+    "adaptations": [
+     {
+      "rule": "sentences_removed_from_current_paragraph",
+      "before": "Any municipal regulation applicable to single-family dwellings shall also apply to the combination of a principal dwelling unit and an accessory dwelling unit, including but not limited to lot coverage standards and standards for maximum occupancy per bedroom consistent with policy adopted by the United States Department of Housing and Urban Development, provided that such municipal regulations shall not be more restrictive for accessory dwelling units than for any single-family use in the same zoning district. If a municipality has established regulations requiring parking for the principal dwelling unit, it may require up to one additional parking space for each accessory dwelling unit. Required parking spaces may be provided either on-site or at a legally dedicated off-site location, at the property owner's discretion.",
+      "after": "Any municipal regulation applicable to single-family dwellings shall also apply to the combination of a principal dwelling unit and an accessory dwelling unit, including but not limited to lot coverage standards and standards for maximum occupancy per bedroom consistent with policy adopted by the United States Department of Housing and Urban Development, provided that such municipal regulations shall not be more restrictive for accessory dwelling units than for any single-family use in the same zoning district."
+     }
+    ],
+    "fills": []
+   },
+   {
+    "provision": "owner_occupancy_ban",
+    "clause": "ME:2025:LD1829:Sec. 17",
+    "source": "ME:2025:LD1829",
+    "state": "ME",
+    "year": 2025,
+    "enacted": true,
+    "tier": "other state, enacted",
+    "adaptations": [
+     {
+      "rule": "source_amending_line_and_label_removed",
+      "before": "Sec. 17. 30-A MRSA §4364-B, sub-§4, ¶E is enacted to read: E. A municipality shall allow the construction or occupancy of an accessory dwelling unit on a lot even if the owner of the lot where the accessory dwelling unit is located does not reside in a dwelling unit on that lot.",
+      "after": "A municipality shall allow the construction or occupancy of an accessory dwelling unit on a lot even if the owner of the lot where the accessory dwelling unit is located does not reside in a dwelling unit on that lot."
+     }
+    ],
+    "fills": []
+   },
+   {
+    "provision": "local_limits",
+    "clause": "MT:MCA:76-2-345:MCA 76-2-345 (2)",
+    "source": "MT:MCA:76-2-345",
+    "state": "MT",
+    "year": 2023,
+    "enacted": true,
+    "tier": "other state, enacted",
+    "adaptations": [
+     {
+      "rule": "nh_paragraph_label",
+      "before": "(2) A municipality may not: (a) require ",
+      "after": "XIII. A municipality may not: (a) requir"
+     },
+     {
+      "rule": "reference_to_new_place",
+      "before": "This subsection (2)(i)",
+      "after": "This subparagraph (c)"
+     },
+     {
+      "rule": "lettered_items_kept_and_relettered",
+      "before": "XIII. A municipality may not: (a) require that a lot or parcel have additional parking to accommodate an accessory dwelling unit or require fees in lieu of additional parking; (b) require that an accessory dwelling unit match the exterior design, roof pitch, or finishing materials of the single-family dwelling; (c) require that the single-family dwelling or the accessory dwelling unit be occupied by the owner; (d) require a familial, marital, or employment relationship between the occupants of the single-family dwelling and the occupants of the accessory dwelling unit; (e) assess impact fees on the construction of an accessory dwelling unit; (f) require improvements to public streets as a condition of permitting an accessory dwelling unit, except as necessary to reconstruct or repair a public street that is disturbed as a result of the construction of the accessory dwelling unit; (g) set maximum building heights, minimum setback requirements, minimum lot sizes, maximum lot coverages, or minimum building frontages for accessory dwelling units that are more restrictive than those for the single-family dwelling on the lot; (h) impose more onerous development standards on an accessory dwelling unit beyond those set forth in this section; or (i) require a restrictive covenant concerning an accessory dwelling unit on a parcel zoned for residential use by a single-family dwelling. This subsection (2)(i) may not be construed to prohibit restrictive covenants concerning accessory dwelling units entered into between private parties, but the municipality may not condition a permit, license, or use of an accessory dwelling unit on the adoption or implementation of a restrictive covenant entered into between private parties.",
+      "after": "XIII. A municipality may not: (a) require that a lot or parcel have additional parking to accommodate an accessory dwelling unit or require fees in lieu of additional parking; (b) assess impact fees on the construction of an accessory dwelling unit; or (c) require a restrictive covenant concerning an accessory dwelling unit on a parcel zoned for residential use by a single-family dwelling. This subparagraph (c) may not be construed to prohibit restrictive covenants concerning accessory dwelling units entered into between private parties, but the municipality may not condition a permit, license, or use of an accessory dwelling unit on the adoption or implementation of a restrictive covenant entered into between private parties."
+     }
+    ],
+    "fills": []
+   }
+  ],
+  "lever_settings": {
+   "schema_version": 1,
+   "kind": "glassbox.lever_settings",
+   "law_package_version": "0.7.0",
+   "jurisdiction": {
+    "state_fips": "33",
+    "name": "New Hampshire"
+   },
+   "source": {
+    "kind": "manual",
+    "snapshot_date": "2026-10-18"
+   },
+   "provisions": [
+    {
+     "id": "no_added_parking",
+     "lever": "parking_minimums",
+     "mapping": "structural",
+     "description": "New Hampshire's ADU run reports the benchmark beyond current law, which removes towns' option to require one added space (nh_adu_parking_required_share, D-052)."
+    },
+    {
+     "id": "owner_occupancy_ban",
+     "lever": "adu_by_right",
+     "mapping": "structural",
+     "description": "The ADU run beyond current law removes towns' option to require owner occupancy (nh_adu_owner_occupancy_share, D-052)."
+    },
+    {
+     "id": "local_limits",
+     "lever": "impact_fees",
+     "mapping": "not_modeled",
+     "bias": "under",
+     "reason": "Limits on impact fees and recorded covenants are not model inputs; the ADU cost is all-in, so lower fees are not credited."
+    },
+    {
+     "id": "adu_types",
+     "lever": "adu_by_right",
+     "mapping": "option",
+     "description": "Attached and detached ADUs and conversions (RSA 674:71-72): the run is headlined on all ADU types (--adu-headline all_types, D-175)."
+    },
+    {
+     "id": "nh_reach",
+     "lever": "adu_by_right",
+     "mapping": "structural",
+     "description": "The planning and zoning title reaches every municipality: no place is excluded from the run."
+    }
+   ],
+   "model_inputs": {
+    "set": [],
+    "options": {
+     "adu-headline": "all_types"
+    }
+   },
+   "model_pin": {
+    "model_code_sha256": "99eac08e40e383d7",
+    "integration_commit": "85ee157"
+   }
+  },
+  "ai_use": "Template fill only: no AI adapted any wording. Every operative provision is official text of a library clause; the only changes are the listed rule-based adaptations and the filled settings.",
+  "edited": false,
+  "header_footer": "Starter draft generated by Glassbox. Not legal advice. Requires review by legislative counsel / the state's bill-drafting office before introduction."
+ },
+ "checks": [
+  {
+   "check": "cited sections exist in the snapshot",
+   "status": "pass",
+   "detail": "amends RSA 674:72, IV; RSA 674:72, VI; RSA 674:72 (in the 2026-10-18 snapshot); adds none (not in it)"
+  },
+  {
+   "check": "defined terms defined once and used",
+   "status": "pass",
+   "detail": "0 terms"
+  },
+  {
+   "check": "effective date present; severability per convention",
+   "status": "pass",
+   "detail": "Effective Date. This act shall take effect 60 days after its passage. Severability: no clause, by convention NH:nh_no_severability (observed in 1 enacted bills)."
+  },
+  {
+   "check": "each provision maps to a lever or is not modeled with a bias",
+   "status": "pass",
+   "detail": "5 provisions; not modeled: local_limits (bias under)"
+  },
+  {
+   "check": "reach check run",
+   "status": "pass",
+   "detail": "An amendment of the planning and zoning title reaches city; town; village district; county with unincorporated towns or unorganized places; city or town with a home rule charter (RSA 49-B). No class of local government is outside the zoning title: RSA 672:10 lists cities, towns, village districts and counties with unincorporated places, and RSA 49-B:1 gives charter municipalities no power beyond their form of government. New Hampshire is not a home-rule state for land use."
+  },
+  {
+   "check": "banned words and neutrality (generated wording)",
+   "status": "pass",
+   "detail": "none found"
+  },
+  {
+   "check": "number validator (appendix numbers match the run bundle)",
+   "status": "pending",
+   "detail": "runs at PDF export (Rules Gate R14 validator, tools/brief_check.py)"
+  }
+ ],
+ "docx_sha256": "7c2ac236c24ae3d90dcbfbcac56894956b454f3993c62644f9f227ddf249c119",
+ "html_sha256": "111d6da17ae7e7ec1b32b6e1df85652a441572f4dd59b15c105dab838c99e59c"
+}

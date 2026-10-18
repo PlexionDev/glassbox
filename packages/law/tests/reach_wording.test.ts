@@ -1,0 +1,105 @@
+/**
+ * Reach wording guard (Paul, 2026-10-18; D-197): every generated text that describes a bill's reach (the reach check,
+ * the bill briefs, the starter-bill flags and appendix, the durability report and comparison) agrees with the reach
+ * records: SB 1346 / the MPC excludes Philadelphia and Pittsburgh; HB 2186 / Title 53 covers both. Wording that says
+ * an MPC amendment "extends" to or "covers" first- or second-class cities fails. New Hampshire's reach records plug
+ * into the same check.
+ */
+
+import { strict as assert } from "node:assert";
+import { readFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+import { loadSnapshots, reachResults, reachResultsNH, starterFor } from "../src/cli.ts";
+import { library, scan, scanStarter, type BillNo } from "../src/loopholes.ts";
+import { reportHtml, starterReportHtml } from "../src/loophole_report.ts";
+import { reachHtml } from "../src/reach.ts";
+import { subjects, wordingErrors, type Subject } from "../src/reach_wording.ts";
+import { appendixHtml, billHtml } from "../src/render.ts";
+import { NH_TEMPLATES } from "../src/starter_nh.ts";
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
+const PA = loadSnapshots(true, "PA");
+const NH = loadSnapshots(true, "NH");
+const SUBS_PA = subjects(PA[0]);
+const SUBS_NH = subjects(NH[0]);
+const MPC = "SB 1346 / the MPC", T53 = "HB 2186 / Title 53";
+const fallbackFor = (subs: Subject[], name: string) => subs.find((s) => new RegExp(s.names.source).test(name))?.id ?? null;
+
+/** A run file with every field the appendix reads (numbers only matter as anchors). */
+function run(kind: "adu" | "missing_middle") {
+  const r = { p10: 1, p50: 2, p90: 3 };
+  const counts = { central: Object.fromEntries(["lower_districts", "upper_districts", "counties"].map((k) => [k, { short_term_shortage: 1, areas: 2 }])) };
+  return { run_id: "abcdefabcdef", reproduce: { model_code_sha256: "0123456789abcdef", command: "node cli/run.ts" }, law: { as_of: "2026-10-18" }, baseline: { five_year_total: r },
+    adu_all_types_scenario: { increment_vs_baseline: { five_year_total: r } }, scenarios: [{ scenario: "adu_benchmark" }, { scenario: "missing_middle_benchmark", increment_vs_baseline: { five_year_total: r } }],
+    long_range_context: { counts: { baseline: counts, adu_benchmark: counts, missing_middle_benchmark: counts } }, _kind: kind };
+}
+
+test("the reach records say what the briefs must: SB 1346 excludes both cities, HB 2186 covers both", () => {
+  const mpc = SUBS_PA.find((s) => s.id === MPC)!, t53 = SUBS_PA.find((s) => s.id === T53)!;
+  for (const city of ["Philadelphia", "Pittsburgh"]) {
+    assert.ok(mpc.notReached.some((n) => n.label === city) && !mpc.reached.some((n) => n.label === city), `MPC record: ${city} excluded`);
+    assert.ok(t53.reached.some((n) => n.label === city) && !t53.notReached.some((n) => n.label === city), `Title 53 record: ${city} covered`);
+  }
+  const sb = reachResults(PA).find((r) => r.target.startsWith("SB 1346"))!;
+  assert.deepEqual(sb.reach.excluded.filter((x) => /Philadelphia|Pittsburgh/.test(x)).length >= 2, true);
+});
+
+test("the guard fails on wording that contradicts a reach record (and passes the correct wording)", () => {
+  const bad = ["An MPC amendment extends its reach to first- and second-class cities.", "SB 1346 covers Philadelphia and Pittsburgh.",
+    "The Municipalities Planning Code covers cities of the first class.", "HB 2186 excludes Pittsburgh.", "Under Title 53 the bill leaves out Philadelphia.",
+    "SB 1346 is not limited: it covers Philadelphia.", "Philadelphia and Pittsburgh would gain the most homes under SB 1346.", "SB 1346 covers 1st-class cities.",
+    "HB 2186 omits Philadelphia.", "HB 2186 leaves Pittsburgh outside its reach."];
+  for (const b of bad) assert.ok(wordingErrors(b, SUBS_PA, null).length > 0, `not caught: ${b}`);
+  assert.ok(wordingErrors("Attached lots are not counted, so the estimate is likely low, most in Philadelphia and Pittsburgh.", SUBS_PA, MPC).length > 0, "a brief about SB 1346 placing its estimate in an excluded city");
+  const good = ["SB 1346 amends the Municipalities Planning Code, which does not govern Philadelphia or Pittsburgh.", "HB 2186 covers Philadelphia and Pittsburgh (Title 53 reading).",
+    "It excludes Philadelphia (a city of the first class) and Pittsburgh (a city of the second class), which the Planning Code does not govern.",
+    "The Senate version, SB 1346, amends the Municipalities Planning Code, which leaves out Philadelphia and Pittsburgh.",
+    "The MPC governs cities of the second class A and third class.", "SB 1346 covers boroughs and townships but not Philadelphia or Pittsburgh.",
+    "SB 1346 covers all municipalities other than Philadelphia and Pittsburgh."];
+  for (const g of good) assert.deepEqual(wordingErrors(g, SUBS_PA, null), [], g);
+});
+
+test("PA bill briefs: every reach sentence agrees with the bill's reach record", () => {
+  for (const [bill, fb] of [["hb2186", T53], ["sb1346", MPC]] as const) for (const f of ["brief.html", "full.html"]) {
+    const p = join(ROOT, "docs/generated", `pa-${bill}`, f);
+    assert.deepEqual(wordingErrors(readFileSync(p, "utf8"), SUBS_PA, fb, `pa-${bill}/${f}`), []);
+  }
+  const dur = JSON.parse(readFileSync(join(ROOT, "docs/generated/runs/pa_durability.json"), "utf8"));
+  assert.deepEqual(wordingErrors(JSON.stringify(dur.differences.map((d: any) => [d.label, d.caveat ?? ""]).flat().join(". ")), SUBS_PA, null, "pa_durability.json"), []);
+});
+
+test("PA reach check, starter-bill flags and appendix, durability report: wording agrees with the reach records", () => {
+  for (const r of reachResults(PA)) assert.deepEqual(wordingErrors(reachHtml([r], PA[0].snapshot_date), SUBS_PA, fallbackFor(SUBS_PA, `${r.target} ${r.statute}`), r.target), []);
+  for (const kind of ["adu", "missing_middle"] as const) {
+    const { bill, checks } = starterFor("PA", kind, {}, PA);
+    assert.deepEqual(wordingErrors(checks.map((c) => c.detail).join("\n"), SUBS_PA, MPC, `PA ${kind} checks`), []);
+    assert.deepEqual(wordingErrors(appendixHtml(bill, run(kind), "docs/generated/runs/x.json").html, SUBS_PA, MPC, `PA ${kind} appendix`), []);
+    assert.deepEqual(wordingErrors(billHtml(bill, checks, "", null), SUBS_PA, MPC, `PA ${kind} bill`), []);
+  }
+  const lib = library(PA);
+  const findings = { "HB 2186": scan("HB 2186", PA, lib), "SB 1346": scan("SB 1346", PA, lib) } as Record<BillNo, ReturnType<typeof scan>>;
+  for (const b of ["HB 2186", "SB 1346"] as BillNo[]) assert.deepEqual(wordingErrors(findings[b].map((f) => f.detail).join("\n"), SUBS_PA, b === "HB 2186" ? T53 : MPC, `${b} scan`), []);
+  assert.deepEqual(wordingErrors(reportHtml(lib, findings, null, [], PA[0].snapshot_date).replace(/<h2>SB 1346[\s\S]*$/, ""), SUBS_PA, T53, "report (HB 2186)"), []);
+  assert.deepEqual(wordingErrors(reportHtml(lib, findings, null, [], PA[0].snapshot_date).replace(/^[\s\S]*<h2>SB 1346/, "<h2>SB 1346"), SUBS_PA, MPC, "report (SB 1346)"), []);
+});
+
+test("New Hampshire plugs in: its reach records, starter bills, reach check and durability report pass the same guard", () => {
+  const nh = SUBS_NH[0]!;
+  assert.equal(nh.notReached.length, 0, "the planning and zoning title excludes no class");
+  assert.ok(nh.reached.some((n) => /county with unincorporated towns/.test(n.label)));
+  for (const r of reachResultsNH(NH)) assert.deepEqual(wordingErrors(reachHtml([r], NH[0].snapshot_date, "New Hampshire"), SUBS_NH, nh.id, r.target), []);
+  const lib = library(NH);
+  for (const kind of ["adu", "missing_middle"] as const) {
+    const { bill, checks, reachLimit } = starterFor("NH", kind, {}, NH);
+    assert.deepEqual(wordingErrors([checks.map((c) => c.detail).join("\n"), appendixHtml(bill, run(kind), "docs/generated/runs/x.json", reachLimit).html].join("\n"), SUBS_NH, nh.id, `NH ${kind}`), []);
+    assert.deepEqual(wordingErrors(scanStarter(bill, NH, lib, NH_TEMPLATES.act.reach_statute).map((f) => f.detail).join("\n"), SUBS_NH, nh.id, `NH ${kind} scan`), []);
+  }
+  assert.ok(starterReportHtml);
+  // A New Hampshire record that excluded a class would be enforced the same way.
+  const fake = structuredClone(NH[0]);
+  fake.records.reach.push({ ...fake.records.reach[0], id: "NH:test", local_government_class: "city of the first class", examples: ["Testville"], covered: "n" });
+  const subs = subjects(fake);
+  assert.ok(wordingErrors("An amendment of RSA 674 extends to Testville.", subs, null).length > 0);
+});

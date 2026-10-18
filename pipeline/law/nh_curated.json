@@ -1,0 +1,356 @@
+{
+ "note": "Hand-written New Hampshire inputs to the law snapshot (L7, D-197): which RSA chapters and bills to collect, the reach map, statute-stated drafting rules and the drafting conventions to look for in enacted bills. Every quote is under 15 words and is checked against the snapshot by the law package (packages/law/src/corpus.ts). Official text from gc.nh.gov only.",
+ "jurisdiction": {
+  "state_fips": "33",
+  "abbr": "NH",
+  "name": "New Hampshire"
+ },
+ "statutes": [
+  {
+   "chapter": "672",
+   "title": "RSA Title LXIV (Planning and Zoning), ch. 672 General Provisions",
+   "url": "https://gc.nh.gov/rsa/html/LXIV/672/672-mrg.htm",
+   "zoning_enabling": true,
+   "min_sections": 10
+  },
+  {
+   "chapter": "673",
+   "title": "RSA Title LXIV, ch. 673 Local Land Use Boards",
+   "url": "https://gc.nh.gov/rsa/html/LXIV/673/673-mrg.htm",
+   "zoning_enabling": true,
+   "min_sections": 10
+  },
+  {
+   "chapter": "674",
+   "title": "RSA Title LXIV, ch. 674 Local Land Use Planning and Regulatory Powers",
+   "url": "https://gc.nh.gov/rsa/html/LXIV/674/674-mrg.htm",
+   "zoning_enabling": true,
+   "min_sections": 60
+  },
+  {
+   "chapter": "675",
+   "title": "RSA Title LXIV, ch. 675 Enactment and Adoption Procedures",
+   "url": "https://gc.nh.gov/rsa/html/LXIV/675/675-mrg.htm",
+   "zoning_enabling": true,
+   "min_sections": 5
+  },
+  {
+   "chapter": "676",
+   "title": "RSA Title LXIV, ch. 676 Administrative and Enforcement Procedures",
+   "url": "https://gc.nh.gov/rsa/html/LXIV/676/676-mrg.htm",
+   "zoning_enabling": true,
+   "min_sections": 10
+  },
+  {
+   "chapter": "677",
+   "title": "RSA Title LXIV, ch. 677 Rehearing and Appeal Procedures",
+   "url": "https://gc.nh.gov/rsa/html/LXIV/677/677-mrg.htm",
+   "zoning_enabling": true,
+   "min_sections": 5
+  },
+  {
+   "chapter": "49-B",
+   "title": "RSA ch. 49-B Home Rule - Municipal Charters",
+   "url": "https://gc.nh.gov/rsa/html/III/49-B/49-B-mrg.htm",
+   "sections": [
+    "49-B:1",
+    "49-B:2"
+   ],
+   "why": "home-rule status (reach map)"
+  },
+  {
+   "chapter": "14",
+   "title": "RSA ch. 14 Legislature",
+   "url": "https://gc.nh.gov/rsa/html/I/14/14-mrg.htm",
+   "sections": [
+    "14:9-a"
+   ],
+   "why": "effective dates (drafting rules)"
+  },
+  {
+   "chapter": "21",
+   "title": "RSA ch. 21 Statutory Construction",
+   "url": "https://gc.nh.gov/rsa/html/I/21/21-mrg.htm",
+   "why": "rules of construction (drafting rules)"
+  }
+ ],
+ "bill_table": {
+  "url": "https://gc.nh.gov/dynamicdatadump/LSRs.txt",
+  "what": "the General Court's bill table (one row per LSR of the current session, with retained bills of 2025), refreshed on access"
+ },
+ "bills_scope": "housing and zoning bills of the 2025-2026 session (2026 bill table, with bills retained from 2025) chosen by title; bills of the 2025 session that were not retained are not in the official bill table, and their enacted changes are read from the current RSA text and its source notes",
+ "bills": [
+  {
+   "number": "HB 1136",
+   "tags": [
+    "adu"
+   ]
+  },
+  {
+   "number": "HB 1006",
+   "tags": [
+    "adu",
+    "parking"
+   ]
+  },
+  {
+   "number": "HB 1017",
+   "tags": [
+    "adu"
+   ]
+  },
+  {
+   "number": "HB 1012",
+   "tags": [
+    "adu"
+   ]
+  },
+  {
+   "number": "HB 1079",
+   "tags": [
+    "adu"
+   ]
+  },
+  {
+   "number": "HB 1540",
+   "tags": [
+    "adu"
+   ]
+  },
+  {
+   "number": "HB 1625",
+   "tags": [
+    "adu"
+   ]
+  },
+  {
+   "number": "HB 1011",
+   "tags": [
+    "missing_middle"
+   ]
+  },
+  {
+   "number": "HB 410",
+   "tags": [
+    "missing_middle"
+   ]
+  },
+  {
+   "number": "HB 459",
+   "tags": [
+    "lot_size"
+   ]
+  },
+  {
+   "number": "SB 84",
+   "tags": [
+    "missing_middle"
+   ]
+  },
+  {
+   "number": "HB 1009",
+   "tags": [
+    "parking"
+   ]
+  },
+  {
+   "number": "HB 1010",
+   "tags": [
+    "commercial_to_residential"
+   ]
+  },
+  {
+   "number": "HB 1065",
+   "tags": [
+    "commercial_to_residential"
+   ]
+  },
+  {
+   "number": "HB 1251",
+   "tags": [
+    "missing_middle"
+   ]
+  },
+  {
+   "number": "HB 1349",
+   "tags": [
+    "missing_middle"
+   ]
+  },
+  {
+   "number": "HB 1525",
+   "tags": [
+    "occupancy_limits"
+   ]
+  },
+  {
+   "number": "HB 1588",
+   "tags": [
+    "parking",
+    "commercial_to_residential"
+   ]
+  },
+  {
+   "number": "HB 1713",
+   "tags": [
+    "other"
+   ]
+  },
+  {
+   "number": "HB 1681",
+   "tags": [
+    "manufactured_modular"
+   ]
+  },
+  {
+   "number": "HB 1271",
+   "tags": [
+    "third_party_review"
+   ]
+  },
+  {
+   "number": "HB 1652",
+   "tags": [
+    "permit_deadlines",
+    "third_party_review"
+   ]
+  },
+  {
+   "number": "SB 90",
+   "tags": [
+    "commercial_to_residential"
+   ]
+  }
+ ],
+ "drafting_rules": [
+  {
+   "id": "nh_effective_date_default",
+   "rule_type": "effective_date",
+   "value": "A law takes effect 60 calendar days after passage unless the bill says otherwise; Legislative Services includes an effective-date section in each bill, and laws not listed in RSA 14:9-a, II(a)-(f) take effect 60 days after passage.",
+   "citation": {
+    "code": "RSA",
+    "section": "14:9-a",
+    "quote": "All other laws shall take effect 60 days after the bill's passage."
+   }
+  },
+  {
+   "id": "nh_definitions_form",
+   "rule_type": "definitions",
+   "value": "Definitions open the subdivision they serve ('As used in this subdivision:'), each term in quotation marks followed by 'means'.",
+   "citation": {
+    "code": "RSA",
+    "section": "674:71",
+    "quote": "As used in this subdivision:"
+   }
+  }
+ ],
+ "drafting_conventions": [
+  {
+   "id": "nh_title_form",
+   "rule_type": "title",
+   "pattern": "AN ACT [a-z]",
+   "quote": "AN ACT",
+   "value": "The title reads 'AN ACT' followed by a lower-case phrase that states the subject (for example 'relative to accessory dwelling units.')."
+  },
+  {
+   "id": "nh_enacting_clause",
+   "rule_type": "format",
+   "pattern": "Be it Enacted by the Senate and House of Representatives in General Court convened:",
+   "quote": "Be it Enacted by the Senate and House of Representatives in General Court convened:",
+   "value": "The enacting clause 'Be it Enacted by the Senate and House of Representatives in General Court convened:' precedes the numbered sections; each section starts with its number and a short heading ('1 Accessory Dwelling Units.')."
+  },
+  {
+   "id": "nh_amending_line",
+   "rule_type": "format",
+   "pattern": "\\bAmend RSA \\d",
+   "quote": "Amend RSA",
+   "value": "Each amending section says what it changes in one line: 'Amend RSA <section>, <paragraph> to read as follows:' or 'Amend RSA <section> by inserting after paragraph <n> the following new paragraph:'."
+  },
+  {
+   "id": "nh_amendment_marking",
+   "rule_type": "amendment_marking",
+   "pattern": "Matter added to current law appears in bold italics",
+   "quote": "Matter added to current law appears in bold italics.",
+   "value": "Added words appear in bold italics; removed words appear in brackets and struck through; all-new or repealed-and-reenacted matter appears in regular type (the explanation printed with each bill)."
+  },
+  {
+   "id": "nh_effective_date_section",
+   "rule_type": "effective_date",
+   "pattern": "Effective Date\\. This act shall take effect",
+   "quote": "This act shall take effect 60 days after its passage.",
+   "value": "The last section is headed 'Effective Date.' and reads 'This act shall take effect 60 days after its passage.' (or another date the sponsor names)."
+  },
+  {
+   "id": "nh_no_severability",
+   "rule_type": "severability",
+   "pattern": "[Ss]everab|If any provision of this act",
+   "expect": "absent",
+   "value": "Enacted bills carry no severability clause (none of the enacted bills collected has one)."
+  }
+ ],
+ "drafting_manual": "no drafting manual is published on gc.nh.gov (home page, downloads and data pages, and the site's links checked 2026-10-18); the member-portal reader guides ('How to Read a NH Bill Draft') are not drafting rules and were not used",
+ "coverage_ruling": "Coordinator, 2026-10-18 (L7): New Hampshire drafting conventions come from statute plus enacted bills when no permissible manual exists, the fallback Paul approved for Pennsylvania (D-186); the tier is Full only when zoning-enabling statutes, enacted reforms, drafting rules and the reach map are all present.",
+ "reach": [
+  {
+   "id": "rsa_city",
+   "statute": "RSA 672-677 (planning and zoning title)",
+   "local_government_class": "city",
+   "covered": "y",
+   "basis": "RSA 674:16, I grants the zoning power to the local legislative body of any city, town, or county with unincorporated places; RSA 672:10 defines 'municipality' to include cities.",
+   "citation": {
+    "code": "RSA",
+    "section": "674:16",
+    "quote": "the local legislative body of any city, town, or county in which"
+   }
+  },
+  {
+   "id": "rsa_town",
+   "statute": "RSA 672-677 (planning and zoning title)",
+   "local_government_class": "town",
+   "covered": "y",
+   "basis": "RSA 674:16, I names towns; RSA 672:10 defines 'municipality' to include towns.",
+   "citation": {
+    "code": "RSA",
+    "section": "672:10",
+    "quote": "means, includes and relates to cities, towns, village districts, and counties"
+   }
+  },
+  {
+   "id": "rsa_village_district",
+   "statute": "RSA 672-677 (planning and zoning title)",
+   "local_government_class": "village district",
+   "covered": "y",
+   "basis": "RSA 672:10 defines 'municipality' to include village districts, and RSA 674:18-a lets a village district adopt zoning by the alternative procedure.",
+   "citation": {
+    "code": "RSA",
+    "section": "674:18-a",
+    "quote": "Any non-charter town, village district, or county in which are located unincorporated places"
+   }
+  },
+  {
+   "id": "rsa_county_unincorporated",
+   "statute": "RSA 672-677 (planning and zoning title)",
+   "local_government_class": "county with unincorporated towns or unorganized places",
+   "covered": "y",
+   "basis": "RSA 674:16, I and RSA 672:10: a county zones its unincorporated towns and unorganized places.",
+   "citation": {
+    "code": "RSA",
+    "section": "672:10",
+    "quote": "counties in which there are located unincorporated towns or unorganized places"
+   }
+  },
+  {
+   "id": "rsa_charter_municipality",
+   "statute": "RSA 672-677 (planning and zoning title)",
+   "local_government_class": "city or town with a home rule charter (RSA 49-B)",
+   "covered": "y",
+   "basis": "Home rule in New Hampshire covers the form of government only: RSA 49-B:1 says the charter chapter creates no power beyond amending a charter and that the general laws remain in force, so a charter city or town is governed by the zoning title like any other.",
+   "citation": {
+    "code": "RSA",
+    "section": "49-B:1",
+    "quote": "this chapter is intended only to provide a procedural framework"
+   },
+   "no_excluded_class": "No class of local government is outside the zoning title: RSA 672:10 lists cities, towns, village districts and counties with unincorporated places, and RSA 49-B:1 gives charter municipalities no power beyond their form of government. New Hampshire is not a home-rule state for land use."
+  }
+ ]
+}

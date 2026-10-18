@@ -17,9 +17,13 @@
  *                                                  two starter bills -> reach.json, reach.html
  *         run-model <out>/<kind>                   one model run from the bill's lever-settings document (subprocess)
  *         pdf <out>/<kind>                         print bill.html and the appendix with a local permissive Chromium
- *         snapshot [<snapshot.json>]               check a law snapshot (schema, citations, provenance, coverage tier) and
- *                                                  print its coverage; default: the latest Pennsylvania snapshot
- *                                                  (data/law/pa/latest.json), else the committed fixture
+ *         snapshot [<snapshot.json>] [--state nh]  check a law snapshot (schema, citations, provenance, coverage tier) and
+ *                                                  print its coverage; default: the state's latest snapshot
+ *                                                  (data/law/<st>/latest.json), else the committed fixture
+ *         --state nh                               (starter, loopholes, reach, snapshot) New Hampshire (L7) in place of
+ *                                                  Pennsylvania: starter bills in New Hampshire's form, the durability
+ *                                                  report of the two starter bills (--run: its one estimate run), the
+ *                                                  reach and conflict check of the starter bills
  * Why:    The law package works standalone (LAW-MOTOR-BUILD.md §1.2); the model is reached only through documents.
  * Usage:  node packages/law/src/cli.ts <command> ...
  */
@@ -33,9 +37,10 @@ import { checkSnapshot } from "./corpus.ts";
 import { validate } from "./jsonschema.ts";
 import { docx } from "./docx.ts";
 import { appendixHtml, billBlocks, billHtml } from "./render.ts";
-import { applyEdits, buildStarterBill, checkStarterBill, type Kind } from "./starter.ts";
-import { estimates, library, loopholeRecords, runSettings, scan, type BillNo, type Finding } from "./loopholes.ts";
-import { durabilityDocument, estimatesExtract, estimatesHtml, reportHtml, verifyExtract } from "./loophole_report.ts";
+import { applyEdits, buildStarterBill, checkStarterBill, type Kind, type StarterBill } from "./starter.ts";
+import { buildNHStarterBill, checkNHStarterBill, NH_TEMPLATES } from "./starter_nh.ts";
+import { estimates, library, loopholeRecords, runSettings, scan, scanStarter, starterEstimates, starterRunSettings, type BillNo, type Finding } from "./loopholes.ts";
+import { durabilityDocument, estimatesExtract, estimatesHtml, reportHtml, starterEstimatesExtract, starterEstimatesHtml, starterReportHtml, verifyExtract, verifyStarterExtract } from "./loophole_report.ts";
 import { textFailures } from "../tools/rules.ts";
 import { checkTarget, reachHtml, type CheckResult } from "./reach.ts";
 import { execFileSync, spawn } from "node:child_process";
@@ -58,7 +63,7 @@ export function main(argv: string[]): number {
   const [cmd, ...rest] = argv;
   const { values, positionals } = parseArgs({ args: rest, allowPositionals: true, options: { levers: { type: "string" }, out: { type: "string" }, root: { type: "string" },
     settings: { type: "string" }, edits: { type: "string" }, fixture: { type: "boolean", default: false }, run: { type: "string" },
-    "run-hb": { type: "string" }, "run-sb": { type: "string" }, "export-durability": { type: "boolean", default: false } } });
+    "run-hb": { type: "string" }, "run-sb": { type: "string" }, "export-durability": { type: "boolean", default: false }, state: { type: "string", default: "pa" } } });
   const USAGE = "usage: node packages/law/src/cli.ts levers <doc.json> | bundle <run.json> [--levers <doc.json>] [--out <file>] | impact [<bundle.json>] | status [--root <repo>] | snapshot [<snapshot.json>] | starter <adu|missing_middle> [...] | pdf <dir>";
   if ((cmd === "levers" || cmd === "bundle") && !positionals[0]) { console.error(USAGE); return 2; }
   for (const f of [["levers", "bundle", "impact", "snapshot"].includes(cmd ?? "") ? positionals[0] : undefined, values.levers, values.settings, values.edits, values.run, values["run-hb"], values["run-sb"]]) if (f && !existsSync(f)) { console.error(`no such file: ${f}`); return 2; }
@@ -81,9 +86,10 @@ export function main(argv: string[]): number {
   }
   if (cmd === "snapshot") {
     const root = resolve(values.root ?? fileURLToPath(new URL("../../../", import.meta.url)));
-    const latest = join(root, "data/law/pa/latest.json");
-    const path = positionals[0] ?? (existsSync(latest) ? join(root, "data/law/pa", (readJson(latest) as { snapshot: string }).snapshot)
-      : fileURLToPath(new URL("../fixtures/pa/snapshot_fixture.json", import.meta.url)));
+    const st = homeOf(values).toLowerCase();
+    const latest = join(root, `data/law/${st}/latest.json`);
+    const path = positionals[0] ?? (existsSync(latest) ? join(root, `data/law/${st}`, (readJson(latest) as { snapshot: string }).snapshot)
+      : fileURLToPath(new URL(`../fixtures/${st}/snapshot_fixture.json`, import.meta.url)));
     const snap = readJson(path) as { jurisdiction: { name: string }; snapshot_date: string; fixture?: boolean; coverage: { tier: string; items: Record<string, { status: string; note: string }> }; records: Record<string, unknown[]> };
     const errs = checkSnapshot(snap);
     console.log(`${snap.jurisdiction.name} law snapshot ${snap.snapshot_date}${snap.fixture ? " (FIXTURE)" : ""}: ${Object.entries(snap.records).map(([k, v]) => `${v.length} ${k}`).join(", ")}`);
@@ -120,32 +126,56 @@ export function main(argv: string[]): number {
 
 const PKG_ROOT = fileURLToPath(new URL("../", import.meta.url));
 const REPO = resolve(PKG_ROOT, "../..");
-const STATES = ["pa", "wa", "or", "mt", "me", "nh", "tx", "ca"];
+const STATES = ["pa", "nh", "wa", "or", "mt", "me", "tx", "ca"];
+/** States with a full corpus adapter (home of starter bills, scans and reach checks). */
+export const HOMES = ["PA", "NH"] as const;
+export type Home = typeof HOMES[number];
 
-/** Pennsylvania first, then the reference states: the acquired snapshots (data/law/<st>/latest.json), or with
- *  --fixture the committed fixture snapshots. */
-export function loadSnapshots(fixture: boolean): any[] {
+/** The home state's snapshot first, then the others: the acquired snapshots (data/law/<st>/latest.json), or with
+ *  --fixture the committed fixture snapshots (Pennsylvania, New Hampshire, the reference states). */
+export function loadSnapshots(fixture: boolean, home: Home = "PA"): any[] {
+  let out: any[] = [];
   if (fixture) {
     const ref = join(PKG_ROOT, "fixtures/reference");
-    return [readJson(join(PKG_ROOT, "fixtures/pa/snapshot_fixture.json")),
+    out = [readJson(join(PKG_ROOT, "fixtures/pa/snapshot_fixture.json")), readJson(join(PKG_ROOT, "fixtures/nh/snapshot_fixture.json")),
       ...readdirSync(ref).filter((f) => f.endsWith(".json")).sort().map((f) => readJson(join(ref, f)))];
+  } else {
+    for (const st of STATES) {
+      const latest = join(REPO, "data/law", st, "latest.json");
+      if (existsSync(latest)) out.push(readJson(join(REPO, "data/law", st, (readJson(latest) as { snapshot: string }).snapshot)));
+    }
   }
-  const out: any[] = [];
-  for (const st of STATES) {
-    const latest = join(REPO, "data/law", st, "latest.json");
-    if (existsSync(latest)) out.push(readJson(join(REPO, "data/law", st, (readJson(latest) as { snapshot: string }).snapshot)));
-  }
-  if (!out.length || out[0].jurisdiction.abbr !== "PA") throw new Error("no Pennsylvania law snapshot: run make law-data, or pass --fixture");
-  return out;
+  const i = out.findIndex((s) => s.jurisdiction.abbr === home);
+  if (i < 0) throw new Error(`no ${home} law snapshot: run make law-data, or pass --fixture`);
+  return [out[i], ...out.filter((_, k) => k !== i)];
 }
+
+function homeOf(v: Record<string, any>): Home {
+  const st = String(v.state ?? "pa").toUpperCase();
+  if (!(HOMES as readonly string[]).includes(st)) throw new Error(`--state ${v.state}: one of ${HOMES.join(", ").toLowerCase()}`);
+  return st as Home;
+}
+
+/** A starter bill for the home state (§4): Pennsylvania (L4) or New Hampshire (L7). */
+export function starterFor(home: Home, kind: Kind, settings: Record<string, number | boolean>, snaps: any[]): { bill: StarterBill; checks: ReturnType<typeof checkStarterBill>; reachLimit?: string; notes?: string[] } {
+  if (home === "NH") { const bill = buildNHStarterBill(kind, settings, snaps); return { bill, checks: checkNHStarterBill(bill, snaps[0]), reachLimit: NH_TEMPLATES.act.appendix_reach_limit, notes: NH_TEMPLATES.act.appendix_notes?.[kind] ? [NH_TEMPLATES.act.appendix_notes[kind]] : [] }; }
+  const bill = buildStarterBill(kind, settings, snaps);
+  return { bill, checks: checkStarterBill(bill, snaps[0]) };
+}
+
+/** Output folder of a starter bill: outputs/law/starter/<kind> (Pennsylvania, as since L4) or .../nh/<kind>. */
+const starterDir = (home: Home, kind: Kind, out?: string) => join(out ?? join(REPO, "outputs/law/starter"), ...(home === "PA" ? [] : [home.toLowerCase()]), kind);
 
 function starter(kind: Kind, v: Record<string, any>): number {
   if (kind !== "adu" && kind !== "missing_middle") { console.error("starter: kind is adu or missing_middle"); return 2; }
-  const snaps = loadSnapshots(!!v.fixture);
-  let bill = buildStarterBill(kind, v.settings ? readJson(v.settings) as Record<string, number | boolean> : {}, snaps);
+  const home = homeOf(v);
+  const st = home.toLowerCase();
+  const snaps = loadSnapshots(!!v.fixture, home);
+  const built = starterFor(home, kind, v.settings ? readJson(v.settings) as Record<string, number | boolean> : {}, snaps);
+  let bill = built.bill;
   if (v.edits) bill = applyEdits(bill, readJson(v.edits) as { part: string; find: string; replace: string }[]);
-  const checks = checkStarterBill(bill, snaps[0]);
-  const dir = join(v.out ?? join(REPO, "outputs/law/starter"), kind);
+  const checks = home === "NH" ? checkNHStarterBill(bill, snaps[0]) : checkStarterBill(bill, snaps[0]);
+  const dir = starterDir(home, kind, v.out);
   mkdirSync(dir, { recursive: true });
   const command = toModelCommand(bill.lever_settings);
   writeFileSync(join(dir, "lever_settings.json"), JSON.stringify(bill.lever_settings, null, 1) + "\n");
@@ -158,26 +188,89 @@ function starter(kind: Kind, v: Record<string, any>): number {
     const ran = String(run.reproduce?.command ?? "").split("node cli/run.ts ").pop();
     if (`node cli/run.ts ${ran}` !== command) throw new Error(`run file was not made by this bill's command: ${command}`);
     const r14 = join(dir, "r14");
-    mkdirSync(join(r14, "docs/generated/runs"), { recursive: true }); mkdirSync(join(r14, "docs/generated", `pa-starter-${kind}`), { recursive: true });
-    const runRel = `docs/generated/runs/pa_starter_${kind}.json`;
+    mkdirSync(join(r14, "docs/generated/runs"), { recursive: true }); mkdirSync(join(r14, "docs/generated", `${st}-starter-${kind}`), { recursive: true });
+    const runRel = `docs/generated/runs/${st}_starter_${kind}.json`;
     writeFileSync(join(r14, runRel), JSON.stringify({ ...run, law: { as_of: bill.snapshot_date, bill: kind } }) + "\n");
-    const app = appendixHtml(bill, { ...run, law: { as_of: bill.snapshot_date } }, runRel);
-    writeFileSync(join(r14, "docs/generated", `pa-starter-${kind}`, "appendix.html"), app.html);
+    const app = appendixHtml(bill, { ...run, law: { as_of: bill.snapshot_date } }, runRel, built.reachLimit, built.notes);
+    writeFileSync(join(r14, "docs/generated", `${st}-starter-${kind}`, "appendix.html"), app.html);
     writeFileSync(join(dir, "bundle.json"), JSON.stringify(ref, null, 1) + "\n");
     note = `Impact: from model run ${ref.run_id} (PDF appendix).`;
     writeFileSync(join(dir, "bill.html"), billHtml(bill, checks, note, app.body));
   } else {
     writeFileSync(join(dir, "bill.html"), billHtml(bill, checks, note, null));
   }
-  writeFileSync(join(dir, `pa_${kind}_starter.docx`), docx(billBlocks(bill, checks, note), bill.header_footer));
+  writeFileSync(join(dir, `${st}_${kind}_starter.docx`), docx(billBlocks(bill, checks, note), bill.header_footer));
   writeFileSync(join(dir, "bill.json"), JSON.stringify({ bill, checks }, null, 1) + "\n");
   const fails = checks.filter((c) => c.status === "fail");
-  console.log(`${kind}: ${bill.parts.length} sections, ${bill.provenance.length} provisions; checks: ${checks.map((c) => c.status).join(", ")}; model command: ${command}`);
+  console.log(`${bill.jurisdiction.abbr} ${kind}: ${bill.parts.length} sections, ${bill.provenance.length} provisions; checks: ${checks.map((c) => c.status).join(", ")}; model command: ${command}`);
   if (fails.length) { console.error(fails.map((c) => `FAIL ${c.check}: ${c.detail}`).join("\n")); return 1; }
   return 0;
 }
 
+/** ADU bills of a state in bills/definitions (overlay state FIPS and the ADU scenario). */
+export function aduBillDefinitions(fips: string): string[] {
+  const dir = join(REPO, "bills/definitions");
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).filter((f) => f.endsWith(".json")).sort().filter((f) => {
+    const d = readJson(join(dir, f)) as any;
+    return d.overlay?.state_fips === fips && d.overlay?.scenario === "adu_benchmark";
+  });
+}
+
+/** New Hampshire's scan targets (L7): the two starter bills (default settings); New Hampshire ADU bills in
+ *  bills/definitions would be added here (none exist). */
+export function nhTargets(snaps: any[], lib: ReturnType<typeof library>) {
+  return (["adu", "missing_middle"] as Kind[]).map((kind) => {
+    const bill = buildNHStarterBill(kind, {}, snaps);
+    return { kind, bill, name: `Starter bill: ${bill.name}`, findings: scanStarter(bill, snaps, lib, NH_TEMPLATES.act.reach_statute),
+      ...(kind === "missing_middle" ? { notModeled: { slow_review: "the model's approval clock covers ADU pro formas only, not middle housing." } } : {}) };
+  });
+}
+
+function loopholesNH(v: Record<string, any>): number {
+  const snaps = loadSnapshots(!!v.fixture, "NH");
+  const home = snaps[0];
+  const lib = library(snaps);
+  const defs = aduBillDefinitions(home.jurisdiction.state_fips);
+  if (defs.length) throw new Error(`New Hampshire ADU bills in bills/definitions (${defs.join(", ")}): add them to the scan targets`);
+  const targets = nhTargets(snaps, lib);
+  const out = v.out ?? join(REPO, "outputs/law/loopholes/nh");
+  const ls = starterRunSettings(targets[0]!.bill);
+  mkdirSync(join(out, "adu"), { recursive: true });
+  writeFileSync(join(out, "adu", "lever_settings.json"), JSON.stringify(ls, null, 1) + "\n");
+  let ests: ReturnType<typeof starterEstimates> = [];
+  let body: string | null = null;
+  if (v.run) {
+    const run = readJson(v.run) as any;
+    const want = toModelCommand(ls);
+    if (`node cli/run.ts ${String(run.reproduce?.command ?? "").split("node cli/run.ts ").pop()}` !== want) throw new Error(`run file was not made by ${want}`);
+    if (MASKED.includes(String(run.state_fips))) throw new Error("masked state (D-157)");
+    ests = starterEstimates(targets, run, lib);
+    const ext = starterEstimatesExtract(ests, { nh_adu: run }, home.snapshot_date);
+    const bad = verifyStarterExtract(ext, { nh_adu: run });
+    if (bad.length) throw new Error(bad.join("; "));
+    const r14 = join(out, "r14/docs/generated");
+    mkdirSync(join(r14, "runs"), { recursive: true }); mkdirSync(join(r14, "nh-loopholes"), { recursive: true });
+    writeFileSync(join(r14, "runs/nh_loopholes.json"), JSON.stringify(ext, null, 1) + "\n");
+    const page = starterEstimatesHtml(ext, lib, "docs/generated/runs/nh_loopholes.json", "New Hampshire",
+      "Slow review: the ADU starter bill sets no decision deadline. Its estimate is the homes the model's ADU deemed-approval clock adds in the run shown below; the clock is the variant named in the run's command (a Pennsylvania Senate bill's clause), which the model applies statewide in New Hampshire as a what-if and to detached ADUs only, so the estimate is biased low. The missing-middle starter bill has a deemed-approval deadline, and the clock covers ADU pro formas only, so middle housing has no modeled loophole.");
+    writeFileSync(join(r14, "nh-loopholes/estimates.html"), page.html);
+    body = page.body;
+  }
+  const html = starterReportHtml(lib, targets, body, ests, home.snapshot_date, "New Hampshire",
+    `Scanned: the two New Hampshire starter bills (default settings). New Hampshire ADU bills in bills/definitions: none.`);
+  const words = textFailures(html.replace(/"[^"]*"/g, " ").replace(/<[^>]+>/g, " "), "durability report", true);
+  if (words.length) throw new Error(words.join("; "));
+  writeFileSync(join(out, "report.html"), html);
+  writeFileSync(join(out, "loopholes.json"), JSON.stringify({ law_package_version: PACKAGE_VERSION, snapshot_date: home.snapshot_date, library: lib,
+    targets: targets.map((t) => ({ name: t.name, findings: t.findings })), bill_definitions: defs, estimates: ests }, null, 1) + "\n");
+  for (const t of targets) console.log(`${t.name}: ${t.findings.map((f) => `${f.category} ${f.status}`).join("; ")}`);
+  console.log(ests.length ? ests.map((e) => `${e.bill} ${e.category}: ${e.p50} (${e.p10} to ${e.p90}) homes at stake; ${e.status}`).join("\n") : "homes at stake: no run loaded (impact not computed)");
+  return 0;
+}
+
 function loopholes(v: Record<string, any>): number {
+  if (homeOf(v) === "NH") return loopholesNH(v);
   const snaps = loadSnapshots(!!v.fixture);
   const pa = snaps[0];
   const lib = library(snaps);
@@ -234,15 +327,21 @@ export function reachResults(snaps: any[]): CheckResult[] {
     checkTarget({ kind: "starter", bill: buildStarterBill("adu", {}, snaps) }, snaps), checkTarget({ kind: "starter", bill: buildStarterBill("missing_middle", {}, snaps) }, snaps)];
 }
 
+/** Reach and conflict results for New Hampshire's two starter bills (default settings). */
+export function reachResultsNH(snaps: any[]): CheckResult[] {
+  return (["adu", "missing_middle"] as Kind[]).map((k) => checkTarget({ kind: "starter", bill: buildNHStarterBill(k, {}, snaps) }, snaps));
+}
+
 function reach(v: Record<string, any>): number {
-  const snaps = loadSnapshots(!!v.fixture);
-  const results = reachResults(snaps);
-  const html = reachHtml(results, snaps[0].snapshot_date);
+  const home = homeOf(v);
+  const snaps = loadSnapshots(!!v.fixture, home);
+  const results = home === "NH" ? reachResultsNH(snaps) : reachResults(snaps);
+  const html = reachHtml(results, snaps[0].snapshot_date, snaps[0].jurisdiction.name);
   // Generated wording only: every field except the official-text quotes.
   const generated = JSON.stringify(results, (k, v) => (k === "quote" || k === "qualifier" ? undefined : v));
   const words = textFailures(generated, "reach report", true);
   if (words.length) throw new Error(words.join("; "));
-  const out = v.out ?? join(REPO, "outputs/law/reach");
+  const out = v.out ?? join(REPO, "outputs/law/reach", ...(home === "PA" ? [] : [home.toLowerCase()]));
   mkdirSync(out, { recursive: true });
   writeFileSync(join(out, "reach.json"), JSON.stringify({ law_package_version: PACKAGE_VERSION, snapshot_date: snaps[0].snapshot_date, results }, null, 1) + "\n");
   writeFileSync(join(out, "reach.html"), html);
@@ -294,14 +393,15 @@ function printPdfs(dir: string): number | Promise<number> {
   const exe = chromium();
   if (!exe) { console.error("pdf: no permissive local Chromium found (Playwright cache); Word file only"); return 2; }
   const kind = dir.replace(/\/$/, "").split("/").pop()!;
-  if (kind !== "adu" && kind !== "missing_middle") { console.error("pdf: the directory must be outputs/law/starter/<adu|missing_middle>"); return 2; }
-  const app = join(dir, "r14/docs/generated", `pa-starter-${kind}`, "appendix.html");
-  if (!existsSync(app)) { console.error("pdf: no appendix; run starter with --run first"); return 2; }
-  const jobs: [string, string][] = [[join(dir, "bill.html"), join(dir, `pa_${kind}_starter.pdf`)], [app, app.replace(/\.html$/, ".pdf")]];
+  if (kind !== "adu" && kind !== "missing_middle") { console.error("pdf: the directory must be outputs/law/starter/[nh/]<adu|missing_middle>"); return 2; }
+  const st = HOMES.map((x) => x.toLowerCase()).find((x) => existsSync(join(dir, "r14/docs/generated", `${x}-starter-${kind}`, "appendix.html")));
+  if (!st) { console.error("pdf: no appendix; run starter with --run first"); return 2; }
+  const app = join(dir, "r14/docs/generated", `${st}-starter-${kind}`, "appendix.html");
+  const jobs: [string, string][] = [[join(dir, "bill.html"), join(dir, `${st}_${kind}_starter.pdf`)], [app, app.replace(/\.html$/, ".pdf")]];
   return (async (): Promise<number> => {
     for (const [h, p] of jobs) { rmSync(p, { force: true }); await printOne(exe, h, p); }
     const rec = join(dir, "r14/docs/generated/pdf_sources.json");
-    const rel = `docs/generated/pa-starter-${kind}/appendix.pdf`;
+    const rel = `docs/generated/${st}-starter-${kind}/appendix.pdf`;
     writeFileSync(rec, JSON.stringify({ [rel]: createHash("sha256").update(readFileSync(app)).digest("hex") }, null, 1) + "\n");
     console.log(`printed ${jobs.map(([, p]) => p).join(", ")}`);
     return 0;

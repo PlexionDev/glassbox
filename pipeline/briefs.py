@@ -718,8 +718,10 @@ def limits_for(c: Ctx, spec: Spec, r: str, full: bool) -> list[list[Seg]]:
                     "by a similar share (Model and Assumptions ", Lit("ref", "limit 23"),
                     "). The ADU, missing-middle and transit-oriented increments do not depend on the baseline level."])
     if spec.headline_block == "adu_all_types_scenario":
+        # Where those lots are most common depends on the bill's reach: SB 1346's Planning Code leaves out both cities.
+        where = (" where such lots are common" if spec.bill == "sb1346" else ", most of all in Philadelphia and Pittsburgh, where such lots are most common")
         out.append(["Not counted: rowhouse, twin and other attached single-family lots, which the bill also covers (the model counts "
-                    "detached lots only; most in Philadelphia and Pittsburgh), so the estimate is likely low there. House floor areas "
+                    f"detached lots only), so the estimate is likely low{where}. House floor areas "
                     "are not in the model, so a size cap tied to the house is not applied, which overstates on small houses."])
         if full:
             out.append(["The decisive-assumption panel and the district results are the detached ADUs' (no panel or district split "

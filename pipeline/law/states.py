@@ -2,10 +2,11 @@
 
 What:   acquire  for each state in pipeline/law/reference_curated.json whose source is automated: terms and robots
                  first (pipeline/law/access.py), then each document from the legislature's own site (session or
-                 chaptered law PDFs; for Montana and New Hampshire the current code section pages with their history
+                 chaptered law PDFs; for Montana the current code section pages with their history
                  notes). Splits each into clauses (pipeline/law/clauses.py) and writes one snapshot per state,
                  data/law/<st>/<date>/ (raw files, snapshot.json, provenance.json) and data/law/<st>/latest.json.
                  States whose source is limited get a snapshot with no records and tier "limited".
+                 (New Hampshire has its own adapter since L7: pipeline/law/nh.py.)
         fixture  the same from tiny extracts in pipeline/law/tests/fixtures/reference/ (offline) ->
                  packages/law/fixtures/reference/snapshot_<st>_fixture.json.
 Why:    Clauses from enacted reforms in other states are the second and third choice of the starter-bill generator

@@ -66,20 +66,25 @@ ${body}
   return { html, body };
 }
 
+/** One finding with its library entry: what it is, the official records, homes at stake or "not modeled", closing clauses. */
+function findingHtml(lib: LibraryEntry[], f: Finding, est: Estimate | undefined, notModeledHere?: string): string {
+  const e = lib.find((x) => x.id === f.category)!;
+  const impact = f.status === "closed" ? "Closed in this bill." : e.model && !notModeledHere ? (est ? "Homes at stake: see the table above (estimated from the model run)." : "Homes at stake: not estimated (no run loaded).")
+    : notModeledHere ? `Homes at stake: not modeled; ${h(notModeledHere)}`
+    : `Homes at stake: not modeled; bias of the bill's estimate if the loophole is used: ${h(e.bias ?? "unknown")}. ${h(e.bias_reason ?? "")}`;
+  const ev = e.cases.length ? `<ul>${e.cases.map((c) => `<li>${h(c.state)}, ${c.year}: ${h(c.source)}, "${h(c.quote)}"${c.note ? ` (${h(c.note)})` : ""}</li>`).join("")}</ul><p>Evidence grade: ${h(e.grade ?? "")}. ${h(e.grade_reason)}</p>`
+    : `<p>${h(e.no_case ?? "No documented case found.")}</p>`;
+  const cl = e.closing.length ? `<ul>${e.closing.map((c) => `<li>${h(c.state)} ${c.year} (enacted): ${h(c.source)}, "${h(c.quote)}"</li>`).join("")}</ul>` : `<p>${h(e.no_closing ?? "No enacted closing clause in the collected texts.")}</p>`;
+  return `<h3>${h(e.label)}: ${h(f.status)}</h3><p>${h(f.detail)}</p><p>How it can be used: ${h(e.tactic)} ${h(e.mechanism)}</p><p>${impact}</p><p>Official records:</p>${ev}<p>Closing clauses (official enacted text, clause library):</p>${cl}`;
+}
+
+const STYLE = "<style>body{font:11pt/1.45 Georgia,serif;max-width:46em;margin:2em auto;color:#111;background:#fff}table{border-collapse:collapse;font-size:9pt}td,th{border:1px solid #999;padding:2pt 4pt}</style>";
+
 /** The full durability report (citations included); embeds the R14-checked estimates body verbatim. */
 export function reportHtml(lib: LibraryEntry[], findings: Record<BillNo, Finding[]>, estimatesBody: string | null, ests: Estimate[], asOf: string): string {
-  const per = (bill: BillNo) => findings[bill].map((f) => {
-    const e = lib.find((x) => x.id === f.category)!;
-    const est = ests.find((x) => x.bill === bill && x.category === f.category);
-    const impact = f.status === "closed" ? "Closed in this bill." : e.model ? (est ? "Homes at stake: see the table above (estimated from the model run)." : "Homes at stake: not estimated (no run loaded).")
-      : `Homes at stake: not modeled; bias of the bill's estimate if the loophole is used: ${h(e.bias ?? "unknown")}. ${h(e.bias_reason ?? "")}`;
-    const ev = e.cases.length ? `<ul>${e.cases.map((c) => `<li>${h(c.state)}, ${c.year}: ${h(c.source)}, "${h(c.quote)}"${c.note ? ` (${h(c.note)})` : ""}</li>`).join("")}</ul><p>Evidence grade: ${h(e.grade ?? "")}. ${h(e.grade_reason)}</p>`
-      : `<p>${h(e.no_case ?? "No documented case found.")}</p>`;
-    const cl = e.closing.length ? `<ul>${e.closing.map((c) => `<li>${h(c.state)} ${c.year} (enacted): ${h(c.source)}, "${h(c.quote)}"</li>`).join("")}</ul>` : `<p>${h(e.no_closing ?? "No enacted closing clause in the collected texts.")}</p>`;
-    return `<h3>${h(e.label)}: ${h(f.status)}</h3><p>${h(f.detail)}</p><p>How it can be used: ${h(e.tactic)} ${h(e.mechanism)}</p><p>${impact}</p><p>Official records:</p>${ev}<p>Closing clauses (official enacted text, clause library):</p>${cl}`;
-  }).join("\n");
+  const per = (bill: BillNo) => findings[bill].map((f) => findingHtml(lib, f, ests.find((x) => x.bill === bill && x.category === f.category))).join("\n");
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Durability report: Pennsylvania ADU bills</title>
-<style>body{font:11pt/1.45 Georgia,serif;max-width:46em;margin:2em auto;color:#111;background:#fff}table{border-collapse:collapse;font-size:9pt}td,th{border:1px solid #999;padding:2pt 4pt}</style></head><body>
+${STYLE}</head><body>
 <h1>Durability report: Pennsylvania ADU bills</h1>
 <p>${h(DISCLAIMER)} Law snapshot ${h(asOf)}.</p>
 ${estimatesBody ? `<section>${estimatesBody}</section>` : "<p>Homes at stake: impact not computed (no model run loaded).</p>"}
@@ -89,6 +94,60 @@ ${per("HB 2186")}
 ${per("SB 1346")}
 </body></html>
 `;
+}
+
+/** The durability report for starter bills (New Hampshire, L7): one section per target, each finding as above. A
+ *  modeled loophole the model cannot estimate for the target's housing type says so (`notModeled`). */
+export function starterReportHtml(lib: LibraryEntry[], targets: { name: string; findings: Finding[]; notModeled?: Record<string, string> }[], estimatesBody: string | null,
+  ests: Estimate[], asOf: string, state: string, note: string): string {
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${h(`Durability report: ${state} starter bills`)}</title>
+${STYLE}</head><body>
+<h1>${h(`Durability report: ${state} starter bills`)}</h1>
+<p>${h(DISCLAIMER)} Law snapshot ${h(asOf)}.</p>
+<p>${h(note)}</p>
+${estimatesBody ? `<section>${estimatesBody}</section>` : "<p>Homes at stake: impact not computed (no model run loaded).</p>"}
+${targets.map((t) => `<h2>${h(t.name)}</h2>\n${t.findings.map((f) => findingHtml(lib, f, ests.find((x) => x.bill === t.name && x.category === f.category), t.notModeled?.[f.category])).join("\n")}`).join("\n")}
+</body></html>
+`;
+}
+
+/** Numbers file of the starter-bill estimates (one run per target that has any): R14 checks the page against it. */
+export function starterEstimatesExtract(ests: Estimate[], runs: Record<string, any>, asOf: string): any {
+  return { as_of: asOf, runs: Object.fromEntries(Object.entries(runs).map(([k, r]) => [k, { run_id: r.run_id, command: r.reproduce.command, model_code_sha256: r.reproduce.model_code_sha256,
+    all_types: pick(get(r, ALL_TYPES)), ...(get(r, CLOCK) ? { clock: pick(get(r, CLOCK)) } : {}) }])),
+    estimates: ests.map((e) => ({ bill: e.bill, label: e.category, status: e.status, runs: e.run_ids.map((id) => ({ run_id: id })), p10: e.p10, p50: e.p50, p90: e.p90 })) };
+}
+
+/** Errors if a starter extract's numbers do not follow from its runs (clock increments copied exactly). */
+export function verifyStarterExtract(ext: any, runs: Record<string, any>): string[] {
+  const errs: string[] = [];
+  const byId = new Map(Object.values(runs).map((r: any) => [r.run_id, r]));
+  for (const e of ext.estimates) for (const q of ["p10", "p50", "p90"] as const) {
+    const r = byId.get(e.runs[0]?.run_id);
+    if (!r || e.runs.length !== 1) { errs.push(`${e.bill} ${e.label}: needs exactly one loaded run`); break; }
+    if (e[q] !== get(r, CLOCK)?.[q]) errs.push(`${e.bill} ${e.label} ${q}: ${e[q]} != ${get(r, CLOCK)?.[q]}`);
+  }
+  return errs;
+}
+
+/** The starter-bill estimates page (R14-checked): no digit outside an anchor. */
+export function starterEstimatesHtml(ext: any, lib: LibraryEntry[], extRel: string, state: string, explain: string): { html: string; body: string } {
+  const title = `Homes at stake: open loopholes in the ${state} starter bills`;
+  const label = (id: string) => lib.find((e) => e.id === id)!.label;
+  const rows = ext.estimates.map((e: any, i: number) => `<tr><td>${s("est", `/estimates/${i}/bill`, e.bill)}</td><td>${h(label(e.label))}</td>`
+    + `<td>${n("est", `/estimates/${i}/p50`, e.p50)} (<span class="k" data-lit="interval">80%</span> range ${n("est", `/estimates/${i}/p10`, e.p10)} to ${n("est", `/estimates/${i}/p90`, e.p90)})</td>`
+    + `<td>${s("est", `/estimates/${i}/status`, e.status)}</td><td>${e.runs.map((r: any, j: number) => s("est", `/estimates/${i}/runs/${j}/run_id`, r.run_id)).join(" and ")}</td></tr>`).join("");
+  const runs = Object.keys(ext.runs).map((k) => `<li>Run ${s("est", `/runs/${k}/run_id`, ext.runs[k].run_id)}: all ADU types ${n("est", `/runs/${k}/all_types/p50`, ext.runs[k].all_types.p50)} more homes than current law (<span class="k" data-lit="interval">80%</span> range ${n("est", `/runs/${k}/all_types/p10`, ext.runs[k].all_types.p10)} to ${n("est", `/runs/${k}/all_types/p90`, ext.runs[k].all_types.p90)})${ext.runs[k].clock ? `; the deemed-approval clock adds ${n("est", `/runs/${k}/clock/p50`, ext.runs[k].clock.p50)} (<span class="k" data-lit="interval">80%</span> range ${n("est", `/runs/${k}/clock/p10`, ext.runs[k].clock.p10)} to ${n("est", `/runs/${k}/clock/p90`, ext.runs[k].clock.p90)})` : ""}; reproduce: ${s("est", `/runs/${k}/command`, ext.runs[k].command)}</li>`).join("");
+  const body = `<h1>${h(title)}</h1>
+<p>${h(DISCLAIMER)} Law snapshot ${s("est", "/as_of", ext.as_of)}.</p>
+<table><thead><tr><th>Bill</th><th>Loophole</th><th>Homes at stake over five years</th><th>Status</th><th>Runs</th></tr></thead><tbody>${rows}</tbody></table>
+<p>${h(explain)}</p>
+<ul>${runs}</ul>`;
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="glassbox-sources" content='${JSON.stringify({ est: extRel })}'><title>${h(title)}</title></head><body>
+${body}
+</body></html>
+`;
+  return { html, body };
 }
 
 /** Durability comparison for the bill briefs (a law-to-briefs document: schemas/durability-comparison.schema.json,

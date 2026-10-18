@@ -141,7 +141,7 @@ Districts and counties where net household growth over the five years exceeds ne
 
 - The estimate counts homes likely to be permitted, not homes completed or capacity on paper.
 - County and place ADU ranges are still too narrow on the low side; the county-to-county variation term (<span class="k" data-lit="ref">E-065</span>) was adopted after seeing results, so its scores are exploratory, not confirmatory.
-- Not counted: rowhouse, twin and other attached single-family lots, which the bill also covers (the model counts detached lots only; most in Philadelphia and Pittsburgh), so the estimate is likely low there. House floor areas are not in the model, so a size cap tied to the house is not applied, which overstates on small houses.
+- Not counted: rowhouse, twin and other attached single-family lots, which the bill also covers (the model counts detached lots only), so the estimate is likely low where such lots are common. House floor areas are not in the model, so a size cap tied to the house is not applied, which overstates on small houses.
 - The decisive-assumption panel and the district results are the detached ADUs' (no panel or district split is computed for the all-types total).
 - <span class="n" data-src="bill" data-path="/bill" data-rule="str">SB 1346</span> amends the Municipalities Planning Code, which does not govern Philadelphia or Pittsburgh, so the estimate excludes both cities (the standard reading of the Planning Code, confirmed against the official text).
 - Supply alone is not an affordability policy: the tool counts homes, not who can afford them.

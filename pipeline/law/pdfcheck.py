@@ -4,7 +4,7 @@ What:   every page of the bill PDF carries the §4d header and footer text (twic
         numbers, which the Rules Gate's R14 validator (tools/brief_check.py) checks against the run file, appear on the
         bill PDF's appendix pages as the same number tokens in the same order; the PDF says which run it used.
 Why:    The PDF is the shared document; its header/footer and its impact numbers must be the checked ones.
-Usage:  uv run python -m pipeline.law.pdfcheck outputs/law/starter/<kind>
+Usage:  uv run python -m pipeline.law.pdfcheck outputs/law/starter/[nh/]<kind>
 """
 
 from __future__ import annotations
@@ -26,8 +26,9 @@ def check(out: Path) -> list[str]:
     from pypdf import PdfReader
 
     kind = out.name
-    bill_pdf = out / f"pa_{kind}_starter.pdf"
-    app_pdf = out / "r14/docs/generated" / f"pa-starter-{kind}" / "appendix.pdf"
+    st = next((x for x in ("pa", "nh") if (out / "r14/docs/generated" / f"{x}-starter-{kind}").exists()), "pa")  # PA (L4) or NH (L7)
+    bill_pdf = out / f"{st}_{kind}_starter.pdf"
+    app_pdf = out / "r14/docs/generated" / f"{st}-starter-{kind}" / "appendix.pdf"
     problems = []
     pages = [p.extract_text() or "" for p in PdfReader(str(bill_pdf)).pages]
     want = flat(HEADER_FOOTER)

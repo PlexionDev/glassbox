@@ -96,7 +96,7 @@ test("reach map encodes the rulings: SB 1346 excludes Philadelphia and Pittsburg
   }
 });
 
-for (const st of ["wa", "or", "mt", "me", "nh", "tx", "ca"]) {
+for (const st of ["wa", "or", "mt", "me", "tx", "ca"]) {
   const latest = join(ROOT, "data/law", st, "latest.json");
   test(`acquired ${st.toUpperCase()} snapshot passes every check`, { skip: !existsSync(latest) && "not acquired (uv run python -m pipeline.law.states acquire)" }, () => {
     const snap = JSON.parse(readFileSync(join(ROOT, "data/law", st, JSON.parse(readFileSync(latest, "utf8")).snapshot), "utf8"));
@@ -104,6 +104,30 @@ for (const st of ["wa", "or", "mt", "me", "nh", "tx", "ca"]) {
     assert.equal(snap.coverage.tier, ["tx", "ca"].includes(st) ? "limited" : "partial");
   });
 }
+
+test("New Hampshire fixture snapshot (L7): schema, citations, provenance; reach map with no class excluded and home rule procedural", () => {
+  const snap = JSON.parse(readFileSync(join(ROOT, "packages/law/fixtures/nh/snapshot_fixture.json"), "utf8"));
+  assert.deepEqual(checkSnapshot(snap), []);
+  assert.equal(snap.coverage.tier, "partial", "the fixture holds a few sections only");
+  assert.ok(snap.records.reach.every((r: any) => r.covered === "y") && snap.records.reach.some((r: any) => /49-B/.test(r.local_government_class) && r.no_excluded_class));
+  assert.equal(snap.coverage.items.reach_map.status, "present");
+  const types = new Set(snap.records.drafting_rule.filter((r: any) => r.status === "present").map((r: any) => r.rule_type));
+  for (const t of ["effective_date", "severability", "definitions", "amendment_marking", "title", "format"]) assert.ok(types.has(t), t);
+  const noReach = structuredClone(snap); for (const r of noReach.records.reach) delete r.no_excluded_class;
+  assert.ok(checkSnapshot(noReach).some((e) => /reach_map claims present/.test(e)), "a reach map that excludes nothing must say so with a citation");
+});
+
+test("acquired New Hampshire snapshot passes every check (L7: Full)", { skip: !existsSync(join(ROOT, "data/law/nh/latest.json")) && "not acquired (uv run python -m pipeline.law.nh acquire)" }, () => {
+  const latest = JSON.parse(readFileSync(join(ROOT, "data/law/nh/latest.json"), "utf8"));
+  const snap = JSON.parse(readFileSync(join(ROOT, "data/law/nh", latest.snapshot), "utf8"));
+  assert.deepEqual(checkSnapshot(snap), []);
+  const chapters = new Set(snap.records.statute_section.map((s: any) => s.chapter));
+  for (const c of ["672", "673", "674", "675", "676", "677"]) assert.ok(chapters.has(c), c);
+  assert.ok(snap.records.bill.some((b: any) => b.enacted) && snap.records.bill.some((b: any) => !b.enacted));
+  for (const b of snap.records.bill.filter((x: any) => x.enacted && /\bAmend RSA \d/.test(x.versions.at(-1).text)))
+    assert.ok(snap.records.clause.some((c: any) => c.source === b.id), `${b.number}: an enacted bill that amends the RSA yields no clause`);
+  assert.equal(snap.coverage.tier, "full", "statute plus enacted-bill conventions (coordinator, L7), reach map, enacted reforms");
+});
 
 test("acquired Pennsylvania snapshot passes every check", { skip: !existsSync(LATEST) && "no acquired snapshot (uv run python -m pipeline.law.pa acquire)" }, () => {
   const latest = JSON.parse(readFileSync(LATEST, "utf8"));

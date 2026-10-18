@@ -7,7 +7,7 @@
   "name": "Pennsylvania"
  },
  "snapshot_date": "2026-10-18",
- "law_package_version": "0.6.1",
+ "law_package_version": "0.7.0",
  "fixture": true,
  "note": "FIXTURE: built from tiny extracts of the official texts; not the corpus.",
  "sources": [
@@ -75,7 +75,7 @@
    "terms_url": "none",
    "terms_checked": "2026-10-18",
    "terms_page_sha256": null,
-   "robots_result": "'*' group: Crawl-delay 11, no Disallow: allowed, one request per 11 s."
+   "robots_result": "Re-checked 2026-10-18 for L7: 'User-agent: AhrefsBot' / 'Disallow: /' and 'User-agent: *' / 'Crawl-delay: 11', no Disallow for other agents: every path used here is allowed for the project User-Agent, one request per 11 s."
   },
   {
    "id": "tx_tlo",

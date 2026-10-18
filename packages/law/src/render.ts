@@ -16,6 +16,8 @@ import type { Block, Run } from "./docx.ts";
 import type { Check, StarterBill } from "./starter.ts";
 import { IMPACT_NOT_COMPUTED, MODEL_PIN } from "./contract.ts";
 
+const NH_ENACTING = "Be it Enacted by the Senate and House of Representatives in General Court convened:";
+
 const h = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 export function billBlocks(bill: StarterBill, checks: Check[], impactNote: string): Block[] {
@@ -26,12 +28,25 @@ export function billBlocks(bill: StarterBill, checks: Check[], impactNote: strin
   if (bill.disclaimer) p([{ text: bill.disclaimer, bold: true }]);
   p("AN ACT", "center");
   p(bill.title);
-  p("The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:");
-  for (const part of bill.parts) {
-    p([{ text: `${part.label} `, bold: true }, { text: part.lead }]);
-    for (const para of part.paras) p([{ text: para.text, underline: para.new && para.text !== "* * *", highlight: !!para.edited }]);
+  if (bill.jurisdiction.abbr === "NH") {
+    // New Hampshire form: enacting clause, numbered sections; in a paragraph that replaces current law, added words in
+    // bold italics and removed words in brackets struck through; all-new matter in regular type.
+    p(NH_ENACTING);
+    for (const part of bill.parts) {
+      p([{ text: `${part.label} `, bold: true }, { text: part.lead }]);
+      for (const para of part.paras) p(para.marks && !para.edited
+        ? para.marks.map((m): Run => m.mark === "added" ? { text: m.text, bold: true, italic: true } : m.mark === "removed" ? { text: `[${m.text}]`, strike: true } : { text: m.text })
+        : [{ text: para.text, highlight: !!para.edited }]);
+    }
+    p("Added words appear in bold italics; removed words appear in brackets and struck through; all-new matter appears in regular type (New Hampshire convention); highlighted text was edited after generation.", "small");
+  } else {
+    p("The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:");
+    for (const part of bill.parts) {
+      p([{ text: `${part.label} `, bold: true }, { text: part.lead }]);
+      for (const para of part.paras) p([{ text: para.text, underline: para.new && para.text !== "* * *", highlight: !!para.edited }]);
+    }
+    p("Underlined text is new (Pennsylvania convention for added words); highlighted text was edited after generation.", "small");
   }
-  p("Underlined text is new (Pennsylvania convention for added words); highlighted text was edited after generation.", "small");
   p("Pre-export checks (§4e)", "heading");
   B.push({ kind: "table", head: ["Check", "Result", "Detail"], rows: checks.map((c) => [c.check, c.status, c.detail]) });
   p("Provenance", "heading");
@@ -48,7 +63,7 @@ export function billBlocks(bill: StarterBill, checks: Check[], impactNote: strin
 function blocksHtml(blocks: Block[]): string {
   return blocks.map((b) => {
     if (b.kind === "table") return `<table><thead><tr>${b.head.map((x) => `<th>${h(x)}</th>`).join("")}</tr></thead><tbody>${b.rows.map((r) => `<tr>${r.map((c) => `<td>${h(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
-    const inner = b.runs.map((r) => { let t = h(r.text); if (r.underline) t = `<u>${t}</u>`; if (r.highlight) t = `<mark>${t}</mark>`; if (r.bold) t = `<b>${t}</b>`; return t; }).join("");
+    const inner = b.runs.map((r) => { let t = h(r.text); if (r.underline) t = `<u>${t}</u>`; if (r.strike) t = `<s>${t}</s>`; if (r.italic) t = `<i>${t}</i>`; if (r.highlight) t = `<mark>${t}</mark>`; if (r.bold) t = `<b>${t}</b>`; return t; }).join("");
     return b.style === "title" ? `<h1>${inner}</h1>` : b.style === "heading" ? `<h2>${inner}</h2>` : `<p class="${b.style ?? ""}">${inner}</p>`;
   }).join("\n");
 }
@@ -82,7 +97,10 @@ export const APPENDIX_SCENARIO = { adu: { headline: "/adu_all_types_scenario/inc
   missing_middle: { headline: "/scenarios/1/increment_vs_baseline/five_year_total", counts: "missing_middle_benchmark", countsLabel: "the missing-middle benchmark" } } as const;
 
 /** The appendix page (its own HTML document, checked by R14) and its body (inserted into the bill's PDF). */
-export function appendixHtml(bill: StarterBill, run: any, runRel: string): { html: string; body: string } {
+const PA_REACH_LIMIT = "Philadelphia and Pittsburgh are excluded: an amendment of the Municipalities Planning Code does not reach cities of the first and second class (reach check; home-rule question for counsel).";
+
+/** `reachLimit`: the appendix's reach line (the state's template); Pennsylvania's MPC line by default. */
+export function appendixHtml(bill: StarterBill, run: any, runRel: string, reachLimit: string = PA_REACH_LIMIT, notes: string[] = []): { html: string; body: string } {
   const sc = APPENDIX_SCENARIO[bill.bill];
   if (bill.bill === "missing_middle" && run.scenarios?.[1]?.scenario !== "missing_middle_benchmark") throw new Error("run file: scenarios/1 is not the missing-middle benchmark");
   const title = `Impact appendix: ${bill.name} starter bill (${bill.jurisdiction.name})`;
@@ -103,7 +121,7 @@ export function appendixHtml(bill: StarterBill, run: any, runRel: string): { htm
 <p>Chamber summary: State House, ${c("baseline", "lower_districts", "short_term_shortage")} of ${c("baseline", "lower_districts", "areas")} districts short of homes under current law and ${c(sc.counts, "lower_districts", "short_term_shortage")} with ${h(sc.countsLabel)}; State Senate, ${c("baseline", "upper_districts", "short_term_shortage")} of ${c("baseline", "upper_districts", "areas")} and ${c(sc.counts, "upper_districts", "short_term_shortage")}. A district is short of homes when its net household growth over the five years exceeds new homes plus vacant homes returned to use (central release speed; county balances shared out to districts by population).</p>
 <h2>Limits</h2>
 <ul><li>Per-district increments are not in the run file: the district table uses the run's district balance for ${h(sc.countsLabel)}.</li>
-<li>Philadelphia and Pittsburgh are excluded: an amendment of the Municipalities Planning Code does not reach cities of the first and second class (reach check; home-rule question for counsel).</li>
+<li>${h(reachLimit)}</li>${notes.map((x) => `\n<li>${h(x)}</li>`).join("")}
 <li>Provisions not modeled, with the direction of the bias that leaves: ${nm.map((p) => `${h(p.id.replace(/_/g, " "))} (${p.bias})`).join("; ") || "none"}.</li>
 ${run.reproduce?.model_code_sha256 !== MODEL_PIN.model_code_sha256 ? "<li>The run's model code differs from the model version this law package was tested against.</li>" : ""}
 <li>${h(bill.edited ? "Impact figures reflect the provisions as generated; edited language has not been re-analyzed." : "The figures reflect the provisions as generated.")}</li></ul>

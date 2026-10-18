@@ -1,0 +1,198 @@
+{
+ "note": "New Hampshire starter-bill templates (LAW-MOTOR-BUILD.md §4; L7; D-197). Template wording is limited to the bill's own framing, each part following a convention recorded in the snapshot's drafting rules: the title ('AN ACT relative to ...', NH:nh_title_form), the enacting clause and numbered section headings (NH:nh_enacting_clause), the amending lines (NH:nh_amending_line), the amendment marking (NH:nh_amendment_marking: added words in bold italics, removed words in brackets struck through, all-new matter in regular type) and the effective-date section (NH:nh_effective_date_section, RSA 14:9-a) and the opening of a definitions section (NH:nh_definitions_form, RSA 674:71). Every operative provision is official text of a clause in the snapshot's clause library, chosen by the preference order of §4b (New Hampshire's enacted text, then its introduced bills, then other states' enacted text, then other states' bills), with only the listed adaptations and slot fills applied. The missing-middle template takes Pennsylvania HB 2185's text (an introduced bill, the lowest tier) because no New Hampshire text allows duplexes to quadplexes on single-family lots and the enacted texts that do (Oregon HB 2001, Montana MCA 76-2-304) are tied to their own states' city sizes and planning districts, which no listed adaptation can remove.",
+ "act": {
+  "code": "RSA",
+  "enacting": "Be it Enacted by the Senate and House of Representatives in General Court convened:",
+  "marking": "New Hampshire marking: added words in bold italics; removed words in brackets and struck through; all-new matter in regular type.",
+  "reach_statute": "RSA 672-677 (planning and zoning title)",
+  "appendix_reach_limit": "No municipality is excluded: the planning and zoning title reaches every city, town, village district and county with unincorporated places, and home rule charters do not take a municipality out of it (reach check); a town that has adopted no zoning ordinance has no local rule for the bill to change.",
+  "appendix_notes": {
+   "adu": "New Hampshire already allows one accessory dwelling unit by right; the run reports only the homes added by removing towns' options to require owner occupancy and an added parking space (the model's current-law adjustment for New Hampshire)."
+  }
+ },
+ "bills": {
+  "adu": {
+   "name": "Accessory dwelling units",
+   "title": "relative to accessory dwelling units.",
+   "defaults": {
+    "include_no_added_parking": true,
+    "include_owner_occupancy_ban": true,
+    "include_impact_fee_ban": true,
+    "include_covenant_ban": true,
+    "effective_days": 60
+   },
+   "sections": [
+    {
+     "id": "parking",
+     "heading": "Accessory Dwelling Units; Parking.",
+     "kind": "amend_paragraph",
+     "target": "674:72",
+     "paragraph": "IV",
+     "include_if": "include_no_added_parking",
+     "provision": {
+      "id": "no_added_parking",
+      "match": {
+       "reform_type": "adu",
+       "text": "^IV\\. Any municipal regulation applicable to single-family dwellings"
+      },
+      "drop_sentences": "parking"
+     }
+    },
+    {
+     "id": "owner",
+     "heading": "Accessory Dwelling Units; Owner Occupancy.",
+     "kind": "amend_paragraph",
+     "target": "674:72",
+     "paragraph": "VI",
+     "include_if": "include_owner_occupancy_ban",
+     "provision": {
+      "id": "owner_occupancy_ban",
+      "match": {
+       "reform_type": "adu",
+       "text": "shall allow the construction or occupancy of an accessory dwelling unit on a lot even if the owner"
+      },
+      "from": "\\b[A-Z]\\. (?=A municipality shall allow)"
+     }
+    },
+    {
+     "id": "limits",
+     "heading": "New Paragraph; Accessory Dwelling Units; Local Requirements.",
+     "kind": "insert_paragraph",
+     "target": "674:72",
+     "after": "XII",
+     "paragraph": "XIII",
+     "provision": {
+      "id": "local_limits",
+      "match": {
+       "reform_type": "adu",
+       "text": "^\\(2\\) A municipality may not: \\(a\\) require that a lot or parcel have additional parking"
+      },
+      "label": "(2)",
+      "letter_items": {
+       "a": "include_no_added_parking",
+       "e": "include_impact_fee_ban",
+       "i": "include_covenant_ban"
+      }
+     }
+    }
+   ]
+  },
+  "missing_middle": {
+   "name": "Duplex, triplex and quadplex housing",
+   "title": "relative to {types_title}.",
+   "defaults": {
+    "max_units": 4,
+    "include_population_thresholds": false,
+    "min_unit_floor_area_sqft": 500,
+    "include_owner_residency_ban": true,
+    "include_no_parking_minimums": true,
+    "decision_days": 60,
+    "effective_days": 60
+   },
+   "sections": [
+    {
+     "id": "subdivision",
+     "heading": "New Subdivision; {types_heading}.",
+     "kind": "add_subdivision",
+     "target": "674",
+     "after": "84",
+     "subdivision": "{types_heading}",
+     "new_sections": [
+      {
+       "section": "674:85",
+       "heading": "Definitions.",
+       "intro": "As used in this subdivision:",
+       "provisions": [
+        {
+         "id": "definitions",
+         "match": {
+          "reform_type": "missing_middle",
+          "function": "define",
+          "text": "^§ 601\\. Definitions"
+         },
+         "definitions": [
+          "Duplex housing",
+          "Triplex housing",
+          "Quadplex housing",
+          "Single-family residence"
+         ],
+         "max_units_terms": {
+          "Triplex housing": 3,
+          "Quadplex housing": 4
+         }
+        }
+       ]
+      },
+      {
+       "section": "674:86",
+       "heading": "{types_heading}.",
+       "provisions": [
+        {
+         "id": "by_right_use",
+         "match": {
+          "reform_type": "missing_middle",
+          "text": "^§ 602\\. Duplex"
+         },
+         "part": "a",
+         "types_slot": true
+        },
+        {
+         "id": "population_thresholds",
+         "match": {
+          "reform_type": "missing_middle",
+          "text": "^§ 602\\. Duplex"
+         },
+         "part": "d",
+         "include_if": "include_population_thresholds",
+         "types_items": true
+        },
+        {
+         "id": "prohibited_regulations",
+         "match": {
+          "reform_type": "missing_middle",
+          "text": "^§ 603\\. Limitations"
+         },
+         "part": "a",
+         "types_slot": true,
+         "items": {
+          "5": {
+           "slots": [
+            {
+             "find": "500 square feet",
+             "key": "min_unit_floor_area_sqft",
+             "fmt": "{v} square feet"
+            }
+           ]
+          },
+          "6": {
+           "include_if": "include_owner_residency_ban"
+          },
+          "7": {
+           "include_if": "include_no_parking_minimums"
+          }
+         }
+        },
+        {
+         "id": "decision_deadline",
+         "match": {
+          "reform_type": "missing_middle",
+          "text": "^§ 603\\. Limitations"
+         },
+         "part": "e",
+         "types_slot": true,
+         "slots": [
+          {
+           "find": "within 60 days",
+           "key": "decision_days",
+           "fmt": "within {v} days"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
