@@ -10,7 +10,7 @@
  *         9% credits (statute): the added credits a year are 0.12 / 1.12 of the state's 2026 per-capita or small-state
  *           amount (26 U.S.C. 42(h)(3)(C)(ii), (I); Rev. Proc. 2025-32: $3.416 per person, $3,953,600 minimum), held
  *           at the 2026 amount. Homes allocated in year y >= 2026 = added credits ÷ c_d(y), where c_d(y) = the state's
- *           ceiling credits per new-construction 9% home (HUD LIHTC database, allocation years 2012-2019, with the
+ *           ceiling credits per new-construction 9% home (HUD LIHTC database, allocation years 2011-2016, with the
  *           state's partially pooled level) carried to 2025 by the multifamily input-price index, × exp(z1 × sd) and
  *           grown after 2025 at g_d = g + z2 × g_sd a year. Homes placed in service in year t = Σ_y homes(y) × p9[t − y],
  *           p9 = the database's allocation-to-placed-in-service lag shares (lag 6 holds 6 years or more, placed at 6).

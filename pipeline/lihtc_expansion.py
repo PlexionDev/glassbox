@@ -13,13 +13,15 @@ Why:    Pub. L. 119-21 sec. 70422 (statute register US-PL119-21-2025) raises eve
         2025. It is current law, but the permit baseline is fit on years with the earlier amounts. The run shows the
         added homes on their own labelled line, never in permit counts or the baseline number.
 Method: Ceiling (26 U.S.C. 42(h)(3)(C)(ii); register US-IRC42-H3-2024): state s, year y = max(pc_y × pop_s, min_y),
-        pop_s = Census July 1 estimate of year y-1 (Vintage 2019 for 2011-2018; Vintage 2025 for 2025); pc, min from
-        the IRS revenue procedures (registers US-RP-LIHTC-2012-2019, US-RP2025-32), × 1.125 for 2018 (42(h)(3)(I));
+        pop_s = Census July 1 estimate of year y-1 (Vintage 2019 for 2010-2018; Vintage 2025 for 2025); pc, min from
+        the IRS revenue procedures (registers US-RP-LIHTC-2011-2019, US-RP2025-32), × 1.125 for 2018 (42(h)(3)(I));
         the 2019 amounts already include it. 50 states and DC. Only component (ii) (no carryovers, returns or pool).
         HUD records (one per project): 9% = CREDIT 2 (70% present value) and BOND not 1 (no tax-exempt bond);
         bond-financed 4% = BOND 1; new construction = TYPE 1; homes = N_UNITS (else LI_UNITS); years 1987-2030 valid.
-        homes3(y) = new-construction 9% homes allocated in y and placed in service within 0-3 years (the database
-        ends at placed-in-service 2022, so allocation years through 2019 are complete to lag 3).
+        homes3(y) = new-construction 9% homes allocated in y and placed in service within 0-3 years. AMENDMENT (E-116,
+        before any comparison): the reachable extract is complete only through placed-in-service 2019, so the line is
+        fit on allocation years 2011-2016, lags come from allocation years 2009-2013, bond homes from placed-in-service
+        2015-2019 and county shares from 2007-2019; the check below is not evaluable unless 2019 + 3 is covered.
         c(y) = national ceiling(y) ÷ homes3(y): ceiling credits per new home.
         Check (2018 increase; fit before it): OLS ln c(y) = a + g (y - 2015), y = 2012-2017; estimate 2018 and 2019
         by Monte Carlo (20,000 draws, seed 116: (a, g) bivariate normal from the OLS covariance, plus a residual
@@ -27,19 +29,18 @@ Method: Ceiling (26 U.S.C. 42(h)(3)(C)(ii); register US-IRC42-H3-2024): state s,
         PASS only if observed homes3(2018) + homes3(2019) is within the with-increase P10-P90 AND closer in log to the
         with-increase median than to the without-increase median. Not evaluable if any year 2012-2019 has fewer than
         100 qualifying projects.
-        Line (fit on 2012-2019, the complete allocation years): ln c_2019 from the same OLS on 2012-2019; all-lag
-        credits per home = c × f3, f3 = the share of homes placed within 0-3 years (allocation years 2012-2016, lags
-        0-6 observed); carried to 2025 by the BLS multifamily residential-inputs PPI ratio 2025/2019
+        Line (fit on the complete allocation years): ln c at the last fit year from the same OLS; all-lag
+        credits per home = c × f3, f3 = the share of homes placed within 0-3 years (lags 0-6 observed); carried to
+        2025 by the BLS multifamily residential-inputs PPI ratio 2025 / last fit year
         (data/processed/ppi_residential_inputs_annual.parquet); state level ln r_s = w_s ln R_s, R_s = the state's
-        pooled 2012-2019 ceiling per homes3 ÷ the national one, w_s = n_s ÷ (n_s + 20), n_s its qualifying projects
-        (partial pooling, D-136); spread sd = sqrt(se(ln c_2019)² + s² + 0.10² + sd_s²), 0.10 a judgment term for labour
+        pooled fit-years ceiling per homes3 ÷ the national one, w_s = n_s ÷ (n_s + 20), n_s its qualifying projects
+        (partial pooling, D-136); spread sd = sqrt(se(ln c)² + s² + 0.10² + sd_s²), 0.10 a judgment term for labour
         and land costs the materials index leaves out, sd_s = w_s × the year-to-year SD of ln R_s,y ÷ sqrt(years);
-        growth after 2025 = g with its standard error. Lags (homes-weighted, allocation years 2012-2016, lag 6 = 6 or
-        more): 9% new construction and 4% new construction. Added credits a year = (0.12 ÷ 1.12) × the state's 2026
+        growth after 2025 = g with its standard error. Lags (homes-weighted, lag 6 = 6 or more): 9% new construction and 4% new construction. Added credits a year = (0.12 ÷ 1.12) × the state's 2026
         amount ($3.416 per person, $3,953,600 minimum, Vintage 2025 population), held at the 2026 amount. 4% component:
-        the state's bond-financed new-construction homes placed in service a year, mean 2018-2022, × u, u ~
+        the state's bond-financed new-construction homes placed in service a year (mean over the bond window), × u, u ~
         triangular(0, 0.15, 0.5) (judgment: no published estimate the repo may use). Counties: each county's share of
-        the state's LIHTC new-construction homes (TYPE 1 or 3) placed in service 2010-2022 (2010 county codes).
+        the state's LIHTC new-construction homes (TYPE 1 or 3) placed in service in the county window (2010 county codes).
 Sources (US government works, public domain):
         HUD LIHTC database, HUD eGIS map service "Low_Income_Housing_Tax_Credit_Properties"
           https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/LIHTC/FeatureServer/0 (selected fields only:
@@ -76,16 +77,22 @@ PPI = ROOT / "data/processed/ppi_residential_inputs_annual.parquet"
 
 # 42(h)(3)(C)(ii) amounts by calendar year (per person, minimum), from the IRS revenue procedures in the statute
 # register; 2018 × 1.125 by 42(h)(3)(I) (Rev. Proc. 2017-58 predates the 2018 law); 2019 already includes it.
-AMOUNTS = {2012: (2.20, 2_525_000), 2013: (2.25, 2_590_000), 2014: (2.30, 2_635_000), 2015: (2.30, 2_680_000),
+AMOUNTS = {2011: (2.15, 2_465_000), 2012: (2.20, 2_525_000), 2013: (2.25, 2_590_000), 2014: (2.30, 2_635_000), 2015: (2.30, 2_680_000),
            2016: (2.35, 2_690_000), 2017: (2.35, 2_710_000), 2018: (2.40 * 1.125, 2_765_000 * 1.125),
            2019: (2.75625, 3_166_875)}
 AMOUNT_2026 = (3.416, 3_953_600)  # Rev. Proc. 2025-32 sec. 4.08: indexed amounts × 1.12 (Pub. L. 119-21 sec. 70422(a))
 ADDED_SHARE = 0.12 / 1.12  # the added part of each 2026 amount
-FIT_CHECK, CHECK_YEARS, FIT_LINE = list(range(2012, 2018)), [2018, 2019], list(range(2012, 2020))
-LAG_YEARS = list(range(2012, 2017))  # lags 0-6 observable (placed in service through 2022)
-MAX_LAG3, LAST_PIS = 3, 2022
-BOND_PIS = list(range(2018, 2023))
-COUNTY_PIS = list(range(2010, 2023))
+FIT_CHECK, CHECK_YEARS = list(range(2012, 2018)), [2018, 2019]
+# E-116 amendment (registered before any comparison was computed): the reachable HUD extract (eGIS layer, last edited
+# 2024-12-09) is complete through placed-in-service 2019 (2020 partial: 593 projects against 905-1,274 a year in
+# 2013-2019; 2021-2022 a handful), not 2022 as first assumed. So every window ends at placed-in-service 2019:
+COMPLETE_PIS = 2019
+FIT_LINE = list(range(2011, 2017))  # allocation years complete to lag 3 (2016 + 3 = 2019)
+LAG_YEARS = list(range(2009, 2014))  # lags 0-6 observable (2013 + 6 = 2019)
+MAX_LAG3 = 3
+BOND_PIS = list(range(2015, 2020))
+COUNTY_PIS = list(range(2007, 2020))
+DIAG_FIT, DIAG_YEAR, DIAG_LAG = list(range(2011, 2018)), 2018, 1  # reported, not gating: lag 0-1, complete for 2018
 POOL_K = 20  # partial-pooling constant (projects), D-136
 SD_COST = 0.10  # judgment: labour and land costs outside the materials PPI, 2019-2025
 BOND_UPTAKE = {"min": 0.0, "mode": 0.15, "max": 0.5, "basis": "judgment"}
@@ -199,11 +206,12 @@ def simulate(fit: dict, ceilings: dict[int, float], t0: int = 2015, draws: int =
 
 # --------------------------------------------------------------------------- computations
 
-def series(recs: list[dict], pops: dict[str, dict[int, int]], years: list[int], state: str | None = None) -> dict[int, dict]:
-    """Per allocation year: ceiling (national or one state's), homes3, projects, and allocated credits (reported)."""
+def series(recs: list[dict], pops: dict[str, dict[int, int]], years: list[int], state: str | None = None, max_lag: int = MAX_LAG3) -> dict[int, dict]:
+    """Per allocation year: ceiling (national or one state's), homes placed within 0..max_lag years (homes3 by default),
+    projects, and allocated credits (reported)."""
     out = {}
     for y in years:
-        sel = [r for r in recs if r["nine"] and r["new"] and r["alloc"] == y and r["pis"] is not None and 0 <= r["pis"] - y <= MAX_LAG3
+        sel = [r for r in recs if r["nine"] and r["new"] and r["alloc"] == y and r["pis"] is not None and 0 <= r["pis"] - y <= max_lag
                and (state is None or r["state"] == state)]
         ceil = sum(ceiling(y, pops[s][y - 1]) for s in ([state] if state else STATES))
         out[y] = {"ceiling": ceil, "homes3": sum(r["homes"] for r in sel), "projects": len(sel),
@@ -224,18 +232,22 @@ def lags(recs: list[dict], kind: str) -> list[float]:
     return [x / t for x in w]
 
 
-def run_check(recs: list[dict], pops: dict[str, dict[int, int]]) -> dict:
+def run_check(recs: list[dict], pops: dict[str, dict[int, int]], complete_pis: int = COMPLETE_PIS) -> dict:
     nat = series(recs, pops, FIT_CHECK + CHECK_YEARS)
-    evaluable = all(nat[y]["projects"] >= MIN_PROJECTS for y in FIT_CHECK + CHECK_YEARS)
+    complete = max(CHECK_YEARS) + MAX_LAG3 <= complete_pis
+    evaluable = complete and all(nat[y]["projects"] >= MIN_PROJECTS for y in FIT_CHECK + CHECK_YEARS)
     fit = ols([y - 2015 for y in FIT_CHECK], [math.log(nat[y]["ceiling"] / nat[y]["homes3"]) for y in FIT_CHECK]) if evaluable else None
     obs = sum(nat[y]["homes3"] for y in CHECK_YEARS)
-    out = {"years_fit": FIT_CHECK, "years_check": CHECK_YEARS, "evaluable": evaluable, "min_projects_rule": MIN_PROJECTS,
+    out = {"years_fit": FIT_CHECK, "years_check": CHECK_YEARS, "evaluable": evaluable, "min_projects_rule": MIN_PROJECTS, "complete_placed_in_service_through": complete_pis,
            "national_by_allocation_year": {str(y): {k: round(v, 1) if isinstance(v, float) else v for k, v in nat[y].items()} | {
                "ceiling_per_home3": round(nat[y]["ceiling"] / nat[y]["homes3"], 1) if nat[y]["homes3"] else None,
                "reported_allocamt_per_home": round(nat[y]["allocamt_reported"] / nat[y]["homes_with_allocamt"], 1) if nat[y]["homes_with_allocamt"] else None}
                for y in nat}, "observed_homes3_2018_2019": obs}
     if not evaluable:
-        out.update(result="not evaluable", reason=f"a year in 2012-2019 has fewer than {MIN_PROJECTS} qualifying projects")
+        out.update(result="not evaluable", reason=(f"the HUD extract is complete only through placed-in-service {complete_pis}, so allocation years "
+                   f"{CHECK_YEARS[0]}-{CHECK_YEARS[-1]} are not complete to lag {MAX_LAG3} (E-116 amendment)") if not complete
+                   else f"a year in 2012-2019 has fewer than {MIN_PROJECTS} qualifying projects")
+        out["diagnostic_lag_0_1_reported_not_gating"] = diagnostic(recs, pops, complete_pis)
         return out
     ceil = {y: nat[y]["ceiling"] for y in CHECK_YEARS}
     w, wo = quantiles(simulate(fit, ceil)), quantiles(simulate(fit, ceil, divisor=1.125))
@@ -261,10 +273,30 @@ def run_check(recs: list[dict], pops: dict[str, dict[int, int]]) -> dict:
     return out
 
 
+def diagnostic(recs: list[dict], pops: dict[str, dict[int, int]], complete_pis: int) -> dict:
+    """Reported, not gating (E-116 amendment): the same comparison for homes placed within 0-1 years, fit on allocation
+    years 2011-2017 and compared on 2018 (complete when placed-in-service 2019 is). Low power: one year, short lags."""
+    if DIAG_YEAR + DIAG_LAG > complete_pis:
+        return {"status": "not run: data incomplete"}
+    nat = series(recs, pops, DIAG_FIT + [DIAG_YEAR], max_lag=DIAG_LAG)
+    if any(nat[y]["homes3"] <= 0 for y in DIAG_FIT + [DIAG_YEAR]):
+        return {"status": "not run: a year has no homes"}
+    fit = ols([y - 2015 for y in DIAG_FIT], [math.log(nat[y]["ceiling"] / nat[y]["homes3"]) for y in DIAG_FIT])
+    obs = nat[DIAG_YEAR]["homes3"]
+    ceil = {DIAG_YEAR: nat[DIAG_YEAR]["ceiling"]}
+    w, wo = quantiles(simulate(fit, ceil)), quantiles(simulate(fit, ceil, divisor=1.125))
+    return {"years_fit": DIAG_FIT, "year_check": DIAG_YEAR, "max_lag": DIAG_LAG,
+            "by_allocation_year": {str(y): {"ceiling": round(nat[y]["ceiling"]), "homes_lag_0_1": nat[y]["homes3"], "projects": nat[y]["projects"]} for y in nat},
+            "fit": {k: (round(v, 6) if isinstance(v, float) else v) for k, v in fit.items()}, "observed": obs,
+            "estimated_with_increase": w, "estimated_without_increase": wo,
+            "inside_p10_p90": w["p10"] <= obs <= w["p90"], "closer_to_with_increase": abs(math.log(obs / w["p50"])) < abs(math.log(obs / wo["p50"]))}
+
+
 def build_line(recs: list[dict], pops: dict[str, dict[int, int]], pop2025: dict[str, int], ppi_ratio: float) -> dict:
     nat = series(recs, pops, FIT_LINE)
     fit = ols([y - 2015 for y in FIT_LINE], [math.log(nat[y]["ceiling"] / nat[y]["homes3"]) for y in FIT_LINE])
-    ln_c2019, se2019 = fit["a"] + fit["g"] * 4, pred_sd(fit, 4)
+    t_last = FIT_LINE[-1] - 2015
+    ln_c2019, se2019 = fit["a"] + fit["g"] * t_last, pred_sd(fit, t_last)  # at the last fit year (2016 after the amendment)
     lag9, lag4 = lags(recs, "nine"), lags(recs, "bond")
     f3 = sum(lag9[: MAX_LAG3 + 1])
     nat_c = sum(nat[y]["ceiling"] for y in FIT_LINE) / sum(nat[y]["homes3"] for y in FIT_LINE)
@@ -301,16 +333,17 @@ def build_line(recs: list[dict], pops: dict[str, dict[int, int]], pop2025: dict[
         for k in ("lag9", "lag4"):
             s[k][0] = round(1 - sum(s[k][1:]), 6)
     return {"fit": {k: (round(v, 6) if isinstance(v, float) else v) for k, v in fit.items()}, "years_fit": FIT_LINE,
-            "ln_c2019": round(ln_c2019, 6), "se_ln_c2019": round(se2019, 6), "f3": round(f3, 6), "ppi_multifamily_2025_over_2019": round(ppi_ratio, 6),
+            "last_fit_year": FIT_LINE[-1], "ln_c_last_fit_year": round(ln_c2019, 6), "se_ln_c_last_fit_year": round(se2019, 6), "f3": round(f3, 6),
+            f"ppi_multifamily_2025_over_{FIT_LINE[-1]}": round(ppi_ratio, 6), "complete_placed_in_service_through": COMPLETE_PIS,
             "national_ceiling_per_home3_pooled": round(nat_c, 1), "states": states}
 
 
-def load_ppi(path: Path) -> float:
+def load_ppi(path: Path, base: int = FIT_LINE[-1]) -> float:
     import polars as pl
 
     d = pl.read_parquet(path).filter(~pl.col("partial_year"))
     v = {int(r["year"]): float(r["ppi_res_inputs_multifamily"]) for r in d.iter_rows(named=True)}
-    return v[2025] / v[2019]
+    return v[2025] / v[base]
 
 
 def fetch_hud(cache: Path) -> tuple[Path, dict]:
@@ -366,12 +399,12 @@ def main(argv: list[str] | None = None) -> int:
             paths[k] = CACHE / url.rsplit("/", 1)[1]
             http.download(url, paths[k])
     recs = [r for r in (clean(x) for x in json.loads(hud.read_text())) if r]
-    pops = parse_nst(paths["nst2019"].read_bytes(), list(range(2011, 2019)))
+    pops = parse_nst(paths["nst2019"].read_bytes(), list(range(2010, 2019)))
     pop2025 = {s: v[2025] for s, v in parse_nst(paths["nst2025"].read_bytes(), [2025]).items()}
     sources = {"hud_lihtc": {"url": LAYER, "sha256": sha(hud), "fields": FIELDS, **meta},
                "census_nst_2019": {"url": NST2019, "sha256": sha(paths["nst2019"])},
                "census_nst_2025": {"url": NST2025, "sha256": sha(paths["nst2025"])},
-               "irs_amounts": {"register": ["US-IRC42-H3-2024", "US-RP-LIHTC-2012-2019", "US-RP2025-32", "US-PL119-21-2025"],
+               "irs_amounts": {"register": ["US-IRC42-H3-2024", "US-RP-LIHTC-2011-2019", "US-RP2025-32", "US-PL119-21-2025"],
                                "per_year": {str(y): list(v) for y, v in AMOUNTS.items()}, "2026": list(AMOUNT_2026)}}
     chk = run_check(recs, pops)
     CHECK.write_text(json.dumps({"experiment": "E-116", "retrieved": date.today().isoformat(), "sources": sources,
@@ -381,10 +414,10 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     ppi_ratio = load_ppi(Path(a.ppi))
     line = build_line(recs, pops, pop2025, ppi_ratio)
-    sources["bls_ppi"] = {"file": str(Path(a.ppi).relative_to(ROOT)) if Path(a.ppi).is_relative_to(ROOT) else a.ppi, "series": "ppi_res_inputs_multifamily", "years": [2019, 2025]}
+    sources["bls_ppi"] = {"file": str(Path(a.ppi).relative_to(ROOT)) if Path(a.ppi).is_relative_to(ROOT) else a.ppi, "series": "ppi_res_inputs_multifamily", "years": [FIT_LINE[-1], 2025]}
     OUT.write_text(json.dumps({"experiment": "E-116", "decision": "D-149", "label": "federal LIHTC expansion (current law from 2026)",
                                "retrieved": date.today().isoformat(), "sources": sources,
-                               "method": "Added 9% credits (0.12/1.12 of each state's 2026 per-capita or small-state amount) ÷ ceiling credits per new-construction 9% home (HUD LIHTC database, allocation years 2012-2019, partially pooled by state, carried to 2025 by the multifamily input-price index, grown after at the fitted rate), placed in service by the database's allocation-to-placed-in-service lags; plus a judgment-ranged 4% bond-test component (recent bond-financed new-construction homes × triangular(0, 0.15, 0.5)). Gross of crowd-out.",
+                               "method": "Added 9% credits (0.12/1.12 of each state's 2026 per-capita or small-state amount) ÷ ceiling credits per new-construction 9% home (HUD LIHTC database, allocation years 2011-2016 (complete through placed-in-service 2019), partially pooled by state, carried to 2025 by the multifamily input-price index, grown after at the fitted rate), placed in service by the database's allocation-to-placed-in-service lags; plus a judgment-ranged 4% bond-test component (recent bond-financed new-construction homes × triangular(0, 0.15, 0.5)). Gross of crowd-out.",
                                **line}, indent=1) + "\n")
     for st in ("42", "33"):
         s = line["states"][st]

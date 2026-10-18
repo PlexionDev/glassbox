@@ -17,7 +17,7 @@ ABBR = {v: k for k, v in m.POSTAL.items()}
 
 
 def _pops() -> dict[str, dict[int, int]]:
-    return {s: {y: 500_000 + 200_000 * i + 1_000 * (y - 2011) for y in range(2011, 2019)} for i, s in enumerate(m.STATES)}
+    return {s: {y: 500_000 + 200_000 * i + 1_000 * (y - 2011) for y in range(2010, 2019)} for i, s in enumerate(m.STATES)}
 
 
 def _rec(st: str, alloc: int, homes: int, lag: int = 2, credit: int = 2, bond: int = 2, typ: int = 1, county: int = 1) -> dict:
@@ -25,16 +25,16 @@ def _rec(st: str, alloc: int, homes: int, lag: int = 2, credit: int = 2, bond: i
             "N_UNITS": homes, "LI_UNITS": homes, "YR_PIS": alloc + lag, "YR_ALLOC": alloc, "BOND": bond, "CREDIT": credit, "TYPE": typ}
 
 
-def _records(pops, respond: bool, per: int = 50, c0: float = 60_000.0) -> list[dict]:
+def _records(pops, respond: bool, per: int = 50, c0: float = 60_000.0, lag: int = 2) -> list[dict]:
     """National new-construction 9% homes = ceiling(y) / c(y), c growing 3% a year with a small alternating wobble;
     without `respond`, 2018-2019 homes stay at the level the ceiling would give without the 1.125."""
     recs = []
-    for y in range(2012, 2020):
+    for y in range(2011, 2020):
         ceil = sum(m.ceiling(y, pops[s][y - 1]) for s in m.STATES) / (1.125 if (y >= 2018 and not respond) else 1.0)
         homes = ceil / (c0 * math.exp(0.03 * (y - 2015) + (0.02 if y % 2 else -0.02)))
         n = round(homes / per)
         for k in range(n):
-            recs.append(_rec(m.STATES[k % len(m.STATES)], y, per))
+            recs.append(_rec(m.STATES[k % len(m.STATES)], y, per, lag=lag))
     return [r for r in (m.clean(x) for x in recs) if r]
 
 
@@ -71,24 +71,34 @@ def test_ols_recovers_a_line():
 
 def test_check_passes_when_homes_respond_and_fails_when_they_do_not():
     pops = _pops()
-    ok = m.run_check(_records(pops, respond=True), pops)
+    ok = m.run_check(_records(pops, respond=True), pops, complete_pis=2022)
     assert ok["evaluable"] and ok["result"] == "PASS" and ok["closer_to_with_increase"]
-    flat = m.run_check(_records(pops, respond=False), pops)
+    flat = m.run_check(_records(pops, respond=False), pops, complete_pis=2022)
     assert flat["result"] == "FAIL" and not flat["closer_to_with_increase"]
     assert ok["estimated_with_increase"]["p50"] > ok["estimated_without_increase"]["p50"] * 1.1
 
 
 def test_check_not_evaluable_with_few_projects():
     pops = _pops()
-    few = m.run_check(_records(pops, respond=True, per=5000), pops)
-    assert not few["evaluable"] and few["result"] == "not evaluable"
+    few = m.run_check(_records(pops, respond=True, per=5000), pops, complete_pis=2022)
+    assert not few["evaluable"] and few["result"] == "not evaluable" and "fewer than" in few["reason"]
+
+
+def test_check_not_evaluable_when_the_extract_ends_before_lag_3_and_reports_the_diagnostic():
+    # E-116 amendment: the reachable extract is complete through placed-in-service 2019 only.
+    pops = _pops()
+    r = m.run_check(_records(pops, respond=True, lag=1), pops)
+    assert r["result"] == "not evaluable" and "complete only through placed-in-service 2019" in r["reason"]
+    d = r["diagnostic_lag_0_1_reported_not_gating"]
+    assert d["year_check"] == 2018 and d["max_lag"] == 1 and "estimated_with_increase" in d
 
 
 def test_build_line_inputs():
     pops = _pops()
     recs = _records(pops, respond=True)
-    recs += [m.clean(_rec("42", 2014, 120, lag=l, bond=1, credit=1)) for l in (0, 1, 2)]
-    recs += [m.clean({**_rec("42", 2016, 30, bond=1, credit=1), "YR_PIS": 2020})]
+    recs += [m.clean(_rec("42", 2012, 120, lag=l, bond=1, credit=1)) for l in (0, 1, 2)]  # placed 2012-2014: lags only
+    recs += [m.clean(_rec("42", 2015, 30, lag=2, bond=1, credit=1))]  # placed 2017, inside the 2015-2019 bond window
+    recs += [m.clean({**_rec("42", 2016, 30, bond=1, credit=1), "YR_PIS": 2020})]  # placed 2020: outside it
     pop25 = {s: v[2018] for s, v in pops.items()}
     line = m.build_line(recs, pops, pop25, 1.4)
     for st, row in line["states"].items():
@@ -96,7 +106,8 @@ def test_build_line_inputs():
         assert row["added_credits_per_year"] == pytest.approx(m.ADDED_SHARE * max(m.AMOUNT_2026[0] * pop25[st], m.AMOUNT_2026[1]), rel=1e-6)
         assert row["ln_credits_per_home_sd"] >= m.SD_COST and 0 <= row["pooling"]["weight"] < 1
         assert row["bond_uptake"] == m.BOND_UPTAKE
-    assert line["states"]["42"]["bond_homes_per_year"] == pytest.approx(30 / 5)  # placed in service 2020, inside 2018-2022
+    assert line["states"]["42"]["bond_homes_per_year"] == pytest.approx(30 / 5)
+    assert line["last_fit_year"] == 2016 and line["complete_placed_in_service_through"] == 2019
     assert line["states"]["42"]["county_share"] == {"42001": 1.0}
     assert 0 < line["f3"] <= 1
 

@@ -2533,19 +2533,29 @@
    "notes": "Statutory section heading: 'Permanent enhancement of low-income housing tax credit'. Enacted text has no short title (the 'One Big Beautiful Bill Act' name is not in the law). 12% uplift applies to state ceiling dollar amounts under 42(h)(3)(C)(ii) (per-capita and small-state minimum) and is permanent. The 25% test affects only the bond-financed 4% pipeline and depends on private activity bond volume cap. Novogradac unit estimate is secondary only. E-116 (D-149) encodes sec. 70422(a) in the current-law baseline as a separate line; sec. 70422(b) as a judgment-ranged component."
   },
   {
-   "id": "US-RP-LIHTC-2012-2019",
+   "id": "US-RP-LIHTC-2011-2019",
    "lever": "lihtc",
    "jurisdiction": "US",
-   "bill": "IRS revenue procedures for calendar years 2012-2019 (low-income housing credit amounts)",
+   "bill": "IRS revenue procedures for calendar years 2011-2019 (low-income housing credit amounts)",
    "act_name": "IRS revenue procedures (annual inflation adjustments)",
-   "session": "2012-2019 tax years",
+   "session": "2011-2019 tax years",
    "chamber_of_origin": null,
    "status": "in force (historical)",
-   "chapter_or_public_law": "Rev. Procs. 2011-52, 2012-41 (IRB 2012-45), 2013-35, 2014-61, 2015-53, 2016-55, 2017-58, 2018-57",
+   "chapter_or_public_law": "Rev. Procs. 2010-40, 2011-52, 2012-41 (IRB 2012-45), 2013-35, 2014-61, 2015-53, 2016-55, 2017-58, 2018-57",
    "date_signed": null,
-   "effective_date": "calendar years 2012-2019",
+   "effective_date": "calendar years 2011-2019",
    "codified_at": "26 U.S.C. 42(h)(3)(C)(ii)",
    "sources": [
+    {
+     "url": "https://www.irs.gov/pub/irs-drop/rp-10-40.pdf",
+     "kind": "IRS revenue procedure",
+     "retrieved": "2026-10-17",
+     "file": "outputs/statute_texts/US-RP2010-40.pdf",
+     "sha256_raw": "86d60de881513aee123a9fe7c2b92e1dbe1df1b724046c15b603c66810c6f0b9",
+     "text_file": "outputs/statute_texts/US-RP2010-40.txt",
+     "sha256_text": "388e0bd31707f6f2048a48dfb41c951b39b2ae91066ede86a041d4be8d8cfbcd",
+     "text_capture": "curl + pdftotext"
+    },
     {
      "url": "https://www.irs.gov/pub/irs-drop/rp-11-52.pdf",
      "kind": "IRS revenue procedure",
@@ -2628,6 +2638,18 @@
     }
    ],
    "claims": [
+    {
+     "claim": "2011 amounts: $2.15 per person, $2,465,000 minimum (E-116 line fit)",
+     "primary_text_says": "For calendar year 2011 the amount under 42(h)(3)(C)(ii) is the greater of $2.15 times the State population or $2,465,000.",
+     "quotes": [
+      {
+       "section": "Rev. Proc. 2010-40 (calendar year 2011)",
+       "text": "$2.15 multiplied by the State population, or (2) $2,465,000"
+      }
+     ],
+     "verdict": "verified",
+     "correction": null
+    },
     {
      "claim": "2012 amounts: $2.20 per person, $2,525,000 minimum (E-116 HUD check)",
      "primary_text_says": "For calendar year 2012 the amount under 42(h)(3)(C)(ii) is the greater of $2.20 times the State population or $2,525,000.",
@@ -2726,7 +2748,7 @@
     }
    ],
    "overall_verdict": "verified",
-   "notes": "Used only for the E-116 check against HUD's LIHTC database (the 2018-2021 12.5% increase)."
+   "notes": "Used for the E-116 line fit (2011-2016) and its check against HUD's LIHTC database (the 2018-2021 12.5% increase)."
   },
   {
    "id": "US-RP2025-32",

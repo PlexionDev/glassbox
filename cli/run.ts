@@ -1859,7 +1859,7 @@ async function main(): Promise<void> {
       growth: row.growth, growthSd: row.growth_sd, lag9: row.lag9, lag4: row.lag4, bondHomesPerYear: row.bond_homes_per_year,
       bondUptake: { min: row.bond_uptake.min, mode: row.bond_uptake.mode, max: row.bond_uptake.max } };
     const r = lihtcDraws(st, years, draws, seed);
-    // Counties by their share of the state's LIHTC new-construction homes 2010-2022 (HUD, 2010 county codes); if no run
+    // Counties by their share of the state's LIHTC new-construction homes placed in service 2007-2019 (HUD, 2010 county codes); if no run
     // county matches (e.g. Connecticut's planning regions), by the counties' baseline medians.
     let shares = contexts.map((c) => row.county_share[c.geoid] ?? 0);
     const matched = shares.reduce((a, x) => a + x, 0);
