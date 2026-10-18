@@ -76,13 +76,14 @@ def state_means(path: Path) -> pl.DataFrame:
             st = "STATE" if "STATE" in header else "ST"
             cols = [st, "TYPEHUGQ", "TEN", "BLD", "INSP", "ADJHSG", "WGTP", *reps]
             with z.open(name) as f:
-                df = pl.read_csv(f, columns=cols, schema_overrides={st: pl.Utf8, "BLD": pl.Utf8, "TEN": pl.Utf8, "TYPEHUGQ": pl.Utf8})
+                df = pl.read_csv(f, columns=cols, schema_overrides={st: pl.Utf8, "BLD": pl.Utf8, "TEN": pl.Utf8, "TYPEHUGQ": pl.Utf8,
+                                                                     **{c: pl.Float64 for c in ("INSP", "ADJHSG", "WGTP", *reps)}})
             frames.append(df.rename({st: "state"}))
     df = pl.concat(frames)
     df = df.filter(pl.col("TYPEHUGQ") == "1", pl.col("TEN").is_in(["1", "2"]), pl.col("BLD").cast(pl.Int32, strict=False) == 2,
                    pl.col("INSP") > 0, pl.col("WGTP") > 0)
     adj = df["ADJHSG"].unique().to_list()
-    if adj != [1000000]:
+    if adj != [1000000.0]:
         raise SystemExit(f"{path.name}: ADJHSG {adj}; a 1-year file should carry 1000000 (nominal dollars)")
     df = df.with_columns(pl.col("state").str.zfill(2)).filter(~pl.col("state").is_in(list(STATE_NAMES_SKIP)))
     agg = [pl.len().alias("n"), (pl.col("INSP") * pl.col("WGTP")).sum().alias("s0"), pl.col("WGTP").sum().alias("w0")]

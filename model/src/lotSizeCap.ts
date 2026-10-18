@@ -258,7 +258,7 @@ export function runLotSizeCap(args: {
     set("ls_max_homes_per_split_lot", fixed(MAX_HOMES));
     set("ls_delay_years", fixed(0));
     const self: CountyContext = { ...c, hazard: undefined };
-    const r = runMinLotSizeScenario({ counties: [self], reference: { name: `${c.name} (own reference)`, medianGrossRent: c.medianGrossRent, medianValue: c.medianValue, costScaler: c.costScaler },
+    const r = runMinLotSizeScenario({ counties: [self], reference: { name: `${c.name} (own reference)`, medianGrossRent: c.medianGrossRent, medianValue: c.medianValue, costScaler: c.costScaler, propertyTaxExcess: c.propertyTaxExcess ?? 0 },
       treasury10y: args.treasury10y, years, draws: D, params: p, eligibleShare: share, feesPerHome: [fees], rateShift: args.rateShift, costFactor: args.costFactor, premiumShift: args.premiumShift });
     splitCountyYear.push(r.countyYearDraws![0]!);
     splitGross.push(r.grossNetOfSubstitutionCountyTotalDraws[0]!);

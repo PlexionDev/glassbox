@@ -1,0 +1,451 @@
+{
+ "T1_calibration": {
+  "before": 0.675,
+  "after": 0.681,
+  "not_worse": false,
+  "improves": false,
+  "reported_base_rerun_same_data": 0.681,
+  "candidates_registered_before_rerun_after": [
+   1365,
+   1364,
+   1364
+  ]
+ },
+ "T2_label_check_PA": {
+  "before": -0.30573070476494535,
+  "after": -0.30573070476494535,
+  "not_worse": true,
+  "improves": false,
+  "NH_reported": {
+   "before": 0.09090909090909094,
+   "after": 0.09090909090909094,
+   "n": 10
+  }
+ },
+ "T3_retrocasts_mean_log_is_ratio": {
+  "value": -0.024237164564711127,
+  "not_worse": true,
+  "improves": true
+ },
+ "N1_retrocasts": {
+  "rows": [
+   {
+    "case": "ca_adu_2017",
+    "is_ratio": 0.9952676722863059,
+    "inside_before": true,
+    "inside_after": true
+   },
+   {
+    "case": "mpls_2040_2019",
+    "is_ratio": 0.9933333333333333,
+    "inside_before": true,
+    "inside_after": true
+   },
+   {
+    "case": "nh_adu_2017",
+    "is_ratio": 0.8823529411764707,
+    "inside_before": true,
+    "inside_after": true
+   },
+   {
+    "case": "houston_lot_size_2013",
+    "is_ratio": 1.0,
+    "inside_before": true,
+    "inside_after": true
+   },
+   {
+    "case": "portland_rip_2020",
+    "is_ratio": 1.0,
+    "inside_before": false,
+    "inside_after": false
+   },
+   {
+    "case": "austin_home_2023",
+    "is_ratio": 0.9912115505335845,
+    "inside_before": true,
+    "inside_after": true
+   }
+  ],
+  "pass": true
+ },
+ "N2_label_counts": {
+  "rows": [
+   {
+    "state": "42",
+    "label": "demand",
+    "before": 1,
+    "after": 1,
+    "ok": true
+   },
+   {
+    "state": "42",
+    "label": "none dominant",
+    "before": 0,
+    "after": 0,
+    "ok": true
+   },
+   {
+    "state": "42",
+    "label": "seasonal / second-home market",
+    "before": 9,
+    "after": 9,
+    "ok": true
+   },
+   {
+    "state": "42",
+    "label": "value gap",
+    "before": 45,
+    "after": 45,
+    "ok": true
+   },
+   {
+    "state": "42",
+    "label": "zoning",
+    "before": 12,
+    "after": 12,
+    "ok": true
+   },
+   {
+    "state": "33",
+    "label": "demand",
+    "before": 0,
+    "after": 0,
+    "ok": true
+   },
+   {
+    "state": "33",
+    "label": "none dominant",
+    "before": 0,
+    "after": 0,
+    "ok": true
+   },
+   {
+    "state": "33",
+    "label": "seasonal / second-home market",
+    "before": 5,
+    "after": 5,
+    "ok": true
+   },
+   {
+    "state": "33",
+    "label": "value gap",
+    "before": 1,
+    "after": 1,
+    "ok": true
+   },
+   {
+    "state": "33",
+    "label": "zoning",
+    "before": 4,
+    "after": 4,
+    "ok": true
+   }
+  ],
+  "pass": true
+ },
+ "N3_results": {
+  "rows": [
+   {
+    "state": "42",
+    "result": "adu_benchmark",
+    "before": {
+     "p10": 2077,
+     "p50": 3655,
+     "p90": 6192
+    },
+    "after": {
+     "p10": 1819,
+     "p50": 3311,
+     "p90": 5730
+    },
+    "p50_ratio": 0.9058823529411765,
+    "width_ratio": 1.0504379250361873,
+    "ok": true
+   },
+   {
+    "state": "42",
+    "result": "missing_middle_benchmark",
+    "before": {
+     "p10": 3636,
+     "p50": 6536,
+     "p90": 10673
+    },
+    "after": {
+     "p10": 2957,
+     "p50": 5747,
+     "p90": 9705
+    },
+    "p50_ratio": 0.8792839657282742,
+    "width_ratio": 1.1036678509386044,
+    "ok": true
+   },
+   {
+    "state": "42",
+    "result": "tod_benchmark",
+    "before": {
+     "p10": 4504,
+     "p50": 12118,
+     "p90": 21203
+    },
+    "after": {
+     "p10": 4126,
+     "p50": 11427,
+     "p90": 20532
+    },
+    "p50_ratio": 0.9429773890080871,
+    "width_ratio": 1.03582511701363,
+    "ok": true
+   },
+   {
+    "state": "42",
+    "result": "parking_benchmark",
+    "before": {
+     "p10": 802,
+     "p50": 2272,
+     "p90": 5999
+    },
+    "after": {
+     "p10": 802,
+     "p50": 2272,
+     "p90": 5999
+    },
+    "ok": true
+   },
+   {
+    "state": "42",
+    "result": "fee_benchmark",
+    "before": {
+     "p10": 4004,
+     "p50": 7392,
+     "p90": 14666
+    },
+    "after": {
+     "p10": 4004,
+     "p50": 7392,
+     "p90": 14666
+    },
+    "ok": true
+   },
+   {
+    "state": "42",
+    "result": "fee_companion_documented_fees",
+    "before": {
+     "p10": 738,
+     "p50": 1583,
+     "p90": 3579
+    },
+    "after": {
+     "p10": 738,
+     "p50": 1583,
+     "p90": 3579
+    },
+    "ok": true
+   },
+   {
+    "state": "42",
+    "result": "baseline",
+    "before": {
+     "p10": 120694,
+     "p50": 138620,
+     "p90": 169533
+    },
+    "after": {
+     "p10": 120694,
+     "p50": 138620,
+     "p90": 169533
+    },
+    "ok": true
+   },
+   {
+    "state": "42",
+    "result": "net_homes",
+    "before": {
+     "p10": 148542,
+     "p50": 166725,
+     "p90": 198078
+    },
+    "after": {
+     "p10": 148542,
+     "p50": 166725,
+     "p90": 198078
+    },
+    "ok": true
+   },
+   {
+    "state": "33",
+    "result": "adu_benchmark",
+    "before": {
+     "p10": 14,
+     "p50": 25,
+     "p90": 47
+    },
+    "after": {
+     "p10": 12,
+     "p50": 22,
+     "p90": 41
+    },
+    "p50_ratio": 0.88,
+    "width_ratio": 1.014511837165621,
+    "ok": true
+   },
+   {
+    "state": "33",
+    "result": "missing_middle_benchmark",
+    "before": {
+     "p10": 450,
+     "p50": 914,
+     "p90": 1606
+    },
+    "after": {
+     "p10": 319,
+     "p50": 721,
+     "p90": 1351
+    },
+    "p50_ratio": 0.7888402625820569,
+    "width_ratio": 1.1345288609779733,
+    "ok": true
+   },
+   {
+    "state": "33",
+    "result": "tod_benchmark",
+    "before": {
+     "p10": 26,
+     "p50": 70,
+     "p90": 123
+    },
+    "after": {
+     "p10": 19,
+     "p50": 58,
+     "p90": 111
+    },
+    "p50_ratio": 0.8285714285714286,
+    "width_ratio": 1.1357731541545897,
+    "ok": true
+   },
+   {
+    "state": "33",
+    "result": "parking_benchmark",
+    "before": {
+     "p10": 110,
+     "p50": 301,
+     "p90": 859
+    },
+    "after": {
+     "p10": 110,
+     "p50": 301,
+     "p90": 859
+    },
+    "ok": true
+   },
+   {
+    "state": "33",
+    "result": "fee_benchmark",
+    "before": {
+     "p10": 611,
+     "p50": 1167,
+     "p90": 2421
+    },
+    "after": {
+     "p10": 611,
+     "p50": 1167,
+     "p90": 2421
+    },
+    "ok": true
+   },
+   {
+    "state": "33",
+    "result": "baseline",
+    "before": {
+     "p10": 21278,
+     "p50": 26678,
+     "p90": 37232
+    },
+    "after": {
+     "p10": 21278,
+     "p50": 26678,
+     "p90": 37232
+    },
+    "ok": true
+   },
+   {
+    "state": "33",
+    "result": "net_homes",
+    "before": {
+     "p10": 20526,
+     "p50": 25942,
+     "p90": 36487
+    },
+    "after": {
+     "p10": 20526,
+     "p50": 25942,
+     "p90": 36487
+    },
+    "ok": true
+   }
+  ],
+  "pass": true
+ },
+ "N4_humming": {
+  "before": {
+   "1": "not met",
+   "2": "not met",
+   "3": "met",
+   "4": "not met",
+   "5": "not yet measurable",
+   "6": "not yet measurable",
+   "7": "not met",
+   "8": "met"
+  },
+  "after": {
+   "1": "not met",
+   "2": "not met",
+   "3": "met",
+   "4": "not met",
+   "5": "not yet measurable",
+   "6": "not yet measurable",
+   "7": "not met",
+   "8": "met"
+  },
+  "worse": [],
+  "pass": true
+ },
+ "N5_golden_field_diff": {
+  "by_mode": {
+   "live": {
+    "run_06": false,
+    "run_12": false,
+    "run_33": false,
+    "run_39": false,
+    "run_42": false,
+    "run_48": false,
+    "run_53": false
+   },
+   "fixtures": {
+    "run_33": false,
+    "run_42": false,
+    "run_44": false
+   }
+  },
+  "pass": false,
+  "unexpected_paths_only_rent_price_effects": {
+   "live": {
+    "run_06": true,
+    "run_12": true,
+    "run_33": true,
+    "run_39": true,
+    "run_42": true,
+    "run_48": true,
+    "run_53": true
+   },
+   "fixtures": {
+    "run_33": true,
+    "run_42": true,
+    "run_44": true
+   }
+  }
+ },
+ "manual_checks": "make test, make golden, make golden-ci, make humming, make rules-check: run by hand, recorded in the close",
+ "decision": "REJECT",
+ "targets_pass": false,
+ "no_worse_pass": false
+}

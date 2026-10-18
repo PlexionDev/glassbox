@@ -130,6 +130,12 @@ test("split closed form with more homes per lot than Houston (uV = 3, uH = 2): p
   }
 });
 
+test("each county is its own reference: a local property tax (E-136) changes nothing", () => {
+  const p = params({ lsc_homes_per_split_lot: 3, lsc_houston_homes_per_split_lot: 2, lsc_pool_mu_lower: [0.5, 3, 8, 15].map((r) => Math.log(r / 2)) });
+  const a = run("me_ld1829", [county()], p), b = run("me_ld1829", [county({ propertyTaxExcess: 0.012 })], p);
+  for (let d = 0; d < D; d++) assert.ok(Math.abs(a.stateTotalDraws[d]! - b.stateTotalDraws[d]!) < 1e-9 * Math.max(1, a.stateTotalDraws[d]!));
+});
+
 test("each county is its own reference: hazards and a different cost scaler change nothing", () => {
   const z = new Float64Array(D);
   const hazard = { costMultiplier: { adu: z, middle: fill(1.3), midrise: z, own: fill(1.2) }, insurancePerHome: { adu: z, middle: fill(900), midrise: z } };

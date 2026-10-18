@@ -133,7 +133,7 @@ export function runCommercialByRight(args: {
       // Discretionary review never takes less time than administrative approval (the two ranges overlap).
       const carry = (byRight: boolean) => approvalCarry(byRight ? monthsByRight[d]! : Math.max(monthsByRight[d]!, monthsDiscretionary[d]!), landShare[d]!, predev[d]!, r);
       // Net rent after extra insurance (D-055) and local property tax on the capitalised value (E-136).
-      const k = args.treasury10y + premium[d]!;
+      const k = args.treasury10y + (args.rateShift ?? 0) + premium[d]!; // the run's required return (premium shift nets out, as in shiftForConditions)
       const net = (rent: number, ins: number, tax: number) => Math.max(1e-9, (rent * 12 * (1 - opex[d]!) - ins) * taxCapitalisationFactor(tax, k));
       const ps = args.premiumShift ?? 0;
       const paNow = shiftForConditions(pAnchor[d]!, args.treasury10y, (args.rateShift ?? 0) + ps, premium[d]! - ps, args.costFactor ?? 1, sigma[d]!);

@@ -105,8 +105,8 @@ export function proForma(p: Prototype, m: CountyMarket, c: CostTerms, f: Finance
   const totalCost = hardCost + parkingCost + softCost + fees + land + financing;
   const requiredReturn = f.treasury10y + f.riskPremium;
   // E-136: local property tax above the operating share's average, on the capitalised value NOI ÷ required return.
-  const noi = (m.rentPerUnitMonthly * 12 * (1 - c.opexAndVacancyShare) - (c.extraInsurancePerUnit ?? 0)) * p.unitsPerProject
-    * taxCapitalisationFactor(c.propertyTaxExcess ?? 0, requiredReturn);
+  const noiBeforeTax = (m.rentPerUnitMonthly * 12 * (1 - c.opexAndVacancyShare) - (c.extraInsurancePerUnit ?? 0)) * p.unitsPerProject;
+  const noi = noiBeforeTax > 0 ? noiBeforeTax * taxCapitalisationFactor(c.propertyTaxExcess ?? 0, requiredReturn) : noiBeforeTax; // no tax on a negative value
   const yieldOnCost = totalCost > 0 ? noi / totalCost : 0;
   const pPencil = pencilProbability(yieldOnCost, requiredReturn, f.yieldDispersion);
   return { hardCost, parkingCost, softCost, fees, land, financing, totalCost, noi, yieldOnCost, requiredReturn, pPencil };

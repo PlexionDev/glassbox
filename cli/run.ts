@@ -24,7 +24,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { asyncBufferFromFile, parquetReadObjects } from "hyparquet";
+import { asyncBufferFromFile, parquetMetadataAsync, parquetReadObjects } from "hyparquet";
 import { assertAduTuningRows } from "./adu-lock.ts";
 import { parse as parseYaml } from "yaml";
 import { BASE_YEAR as DEMO_BASE_YEAR, DEMO_DRAWS, bedroomMismatch, countyDemographics, districtCountyShares, districtPyramids } from "./demographics-county.ts";
@@ -1009,10 +1009,14 @@ async function main(): Promise<void> {
   // operating share's reference on the capitalised value, and the value gap's carrying cost uses the full rate. A past-date
   // run pools its own (real-time) ACS release.
   type TaxAcs = { geoid: string; housing_units: number | null; median_real_estate_taxes_usd: number | null; median_real_estate_taxes_usd_moe: number | null; median_value_usd: number | null; median_value_usd_moe: number | null };
-  const taxRows: TaxRow[] = (await read<TaxAcs>("acs5_housing", ["geoid", "housing_units", "median_real_estate_taxes_usd", "median_real_estate_taxes_usd_moe", "median_value_usd", "median_value_usd_moe"]))
+  // As-of builds keep estimates only (no margins): every county then has no sampling variance, so it keeps its own rate
+  // (weight 1) and the pooling only fills counties without taxes or value and bounds top-coded ones (disclosed, E-136).
+  const acsCols = new Set((await parquetMetadataAsync(await asyncBufferFromFile(`${DATA}/acs5_housing.parquet`))).schema.map((c) => c.name));
+  const taxCols = ["geoid", "housing_units", "median_real_estate_taxes_usd", "median_real_estate_taxes_usd_moe", "median_value_usd", "median_value_usd_moe"].filter((c) => acsCols.has(c));
+  const taxRows: TaxRow[] = (await read<TaxAcs>("acs5_housing", taxCols))
     .filter((r) => r.geoid.length === 5 && r.geoid !== "00000" && !r.geoid.startsWith("72"))
     .map((r) => { const l = land.get(r.geoid) ?? 0; return { geoid: r.geoid, cls: densityClass(l > 0 ? (r.housing_units ?? 0) / l : 0, eligSettings),
-      taxes: r.median_real_estate_taxes_usd, taxesMoe: r.median_real_estate_taxes_usd_moe, value: r.median_value_usd, valueMoe: r.median_value_usd_moe }; });
+      taxes: r.median_real_estate_taxes_usd, taxesMoe: r.median_real_estate_taxes_usd_moe ?? null, value: r.median_value_usd, valueMoe: r.median_value_usd_moe ?? null }; });
   const taxPool = poolTaxRates(taxRows, { k0: v(vg, "ptax_pool_k0"), tau2Floor: v(vg, "ptax_tau2_floor"), topCode: v(vg, "ptax_top_code") });
   const ptaxRef = v(vg, "ptax_reference_rate");
   const taxRateOf = (geoid: string) => taxPool.rates.get(geoid)?.rate ?? ptaxRef; // a county outside the ACS table: the reference
@@ -2536,7 +2540,7 @@ async function main(): Promise<void> {
         "validation/eligible_lots_validation.json and eligible_lots_truth.json: today's parcel counts",
         "validation/zoning_siblings.json and zoning_validation.json: today's zoning layers",
         "today's dollar costs (e.g. adu_all_in_cost_per_sqft_ca, builder cost floor) against the as-of release's rents and values; ratio calibrations cancel part of this",
-        "ins_premium_growth_since_2022 and 2022 insurance premiums",
+        "Treasury FIO 2022 insurance premiums (no 2022→2024 trend applied as of a past date; E-136)",
         ...(aduLawInForce(stateFips) ? [`state ADU law in force today (${ADU_CURRENT_LAW[stateFips]!.label}), not the law on the as-of date`] : []),
         ...(ADU_CURRENT_LAW[stateFips] && !aduLawInForce(stateFips) ? [`state ADU law (${ADU_CURRENT_LAW[stateFips]!.label}) not applied: it took effect ${ADU_CURRENT_LAW[stateFips]!.inForceFrom}, after the as-of date (D-101)`] : []),
       ] } } : {}),

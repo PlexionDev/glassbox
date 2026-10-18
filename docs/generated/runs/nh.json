@@ -98,7 +98,7 @@
  },
  "reproduce": {
   "command": "make setup && make data && node cli/run.ts --state 33",
-  "model_code_sha256": "f6da0674e802548a",
+  "model_code_sha256": "aac8aaa82d7e09bb",
   "assumptions_versions": [
    "baseline-v1",
    "benchmarks-v0",
@@ -287,14 +287,14 @@
   ],
   "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
  },
- "run_id": "9171e7d56aad",
+ "run_id": "1041ebb90e0a",
  "scenarios": [
   {
    "increment_vs_baseline": {
     "five_year_total": {
-     "p10": 14,
-     "p50": 25,
-     "p90": 47
+     "p10": 12,
+     "p50": 22,
+     "p90": 41
     }
    },
    "scenario": "adu_benchmark"
@@ -302,9 +302,9 @@
   {
    "increment_vs_baseline": {
     "five_year_total": {
-     "p10": 450,
-     "p50": 914,
-     "p90": 1606
+     "p10": 319,
+     "p50": 721,
+     "p90": 1351
     }
    },
    "scenario": "missing_middle_benchmark"
@@ -322,9 +322,9 @@
   {
    "increment_vs_baseline": {
     "five_year_total": {
-     "p10": 26,
-     "p50": 70,
-     "p90": 123
+     "p10": 19,
+     "p50": 58,
+     "p90": 111
     }
    },
    "scenario": "tod_benchmark"
@@ -419,8 +419,8 @@
  },
  "_extract": {
   "what": "fields of the full run that the generated briefs read (pipeline/briefs.py --extract); same JSON Pointers as the full run",
-  "full_run_bytes": 4364087,
-  "full_run_sha256": "a4c62bffc39ab302ff5daf59a4b0aae55e7b56076cf40786df41971e3e783122",
+  "full_run_bytes": 4369174,
+  "full_run_sha256": "fda76681b45544201845f432c436bbda88da513524fd922278ba3bd289c3610c",
   "remake": "make briefs-runs"
  }
 }

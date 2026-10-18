@@ -183,11 +183,12 @@ def cmd_goldendiff(a: argparse.Namespace) -> None:
         for p in changed:
             bv, av = (mask_value(st, p, b.get(p)), mask_value(st, p, f.get(p))) if masked else (b.get(p), f.get(p))
             cls[classify(p)].append({"path": p, "before": bv, "after": av})
+        only_rpe = bool(cls["other"]) and all(x["path"].startswith("rent_price_effects") for x in cls["other"])
         if masked:  # D-157: pass/fail only
-            rep["states"][fa.stem] = {"masked": True, "changed": len(changed), "other_paths": len(cls["other"]), "pass": len(cls["other"]) == 0}
+            rep["states"][fa.stem] = {"masked": True, "pass": len(cls["other"]) == 0, "other_only_rent_price_effects": only_rpe}
             continue
         rep["states"][fa.stem] = {"changed": len(changed), "expected": len(cls["expected"]), "bookkeeping": len(cls["bookkeeping"]),
-                                  "other": cls["other"][:300], "other_count": len(cls["other"]),
+                                  "other": cls["other"][:300], "other_count": len(cls["other"]), "other_only_rent_price_effects": only_rpe,
                                   "expected_groups": sorted({re.sub(r"\[[^\]]*\]", "[]", p["path"]).split(".")[0] for p in cls["expected"]})}
     dest = OUT / f"golden_diff_{a.mode}.json"
     dest.write_text(json.dumps(rep, indent=1, ensure_ascii=False, default=str) + "\n")
@@ -201,13 +202,21 @@ def within(b: float, a: float, rel: float, abs_: float) -> bool:
 
 def cmd_gates(_: argparse.Namespace) -> None:
     import subprocess as sp
-    cal_after = load(ROOT / "validation/value_gap_calibration.json")
+    # T1 like for like: both fits on today's data (the committed validation/value_gap_calibration.json predates the current
+    # permit table and seal filter: 1,365 candidates, 0.675). Before = base db14329 re-run; after = this code.
+    # T1 as registered: before = the committed file (0.675). The committed file predates today's permit table and seal
+    # filter (1,365 candidates vs 1,364), so the base db14329 re-run on today's data is reported beside it (not gating;
+    # review of E-136: a like-for-like before chosen after results would be a deviation).
+    cal_after = load(AFTER / "value_gap_calibration_after.json")
+    cal_rerun = load(BEFORE / "value_gap_calibration_base_rerun.json")
     cal_before = json.loads(sp.run(["git", "show", "db14329:validation/value_gap_calibration.json"], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
     lab, ret, hl = load(OUT / "labels.json"), load(OUT / "retro.json"), load(OUT / "headlines.json")
     g = {}
     # Targets.
     t1b, t1a = cal_before["tuning_hide_one_mae"]["after"], cal_after["tuning_hide_one_mae"]["after"]
-    g["T1_calibration"] = {"before": t1b, "after": t1a, "not_worse": t1a <= t1b, "improves": t1a < t1b}
+    g["T1_calibration"] = {"before": t1b, "after": t1a, "not_worse": t1a <= t1b, "improves": t1a < t1b,
+                           "reported_base_rerun_same_data": cal_rerun["tuning_hide_one_mae"]["after"],
+                           "candidates_registered_before_rerun_after": [cal_before["counties"]["candidates"], cal_rerun["counties"]["candidates"], cal_after["counties"]["candidates"]]}
     t2b, t2a = lab["42"]["spearman_before"], lab["42"]["spearman_after"]
     g["T2_label_check_PA"] = {"before": t2b, "after": t2a, "not_worse": t2a <= t2b, "improves": t2a < t2b,
                               "NH_reported": {"before": lab["33"]["spearman_before"], "after": lab["33"]["spearman_after"], "n": lab["33"]["n"]}}
@@ -245,12 +254,18 @@ def cmd_gates(_: argparse.Namespace) -> None:
     hb = json.loads(sp.run(["git", "show", "db14329:validation/humming.json"], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
     ha = load(ROOT / "validation/humming.json")
     order = {s: i for i, s in enumerate(["met", "not yet measurable", "not met"])}
-    worse = [c["id"] for c, d in zip(hb["criteria"], ha["criteria"]) if order.get(d["status"], 9) > order.get(c["status"], 9)]
+    sb, sa = {c["id"]: c["status"] for c in hb["criteria"]}, {c["id"]: c["status"] for c in ha["criteria"]}
+    worse = [k for k in sb if order.get(sa.get(k), 9) > order.get(sb[k], 9)]
     g["N4_humming"] = {"before": {c["id"]: c["status"] for c in hb["criteria"]}, "after": {c["id"]: c["status"] for c in ha["criteria"]}, "worse": worse, "pass": not worse}
     gd = {m: load(OUT / f"golden_diff_{m}.json") for m in ("live", "fixtures")}
     n5 = {m: {k: (v["pass"] if v.get("masked") else v["other_count"] == 0) for k, v in d["states"].items()} for m, d in gd.items()}
-    g["N5_golden_field_diff"] = {"by_mode": n5, "pass": all(all(x.values()) for x in n5.values())}
+    # Reported beside the registered rule (not gating): are the unexpected paths only the report-only rent and price block,
+    # which reads the ADU, missing-middle and TOD increments (left off the registered list)?
+    rpe = {m: {k: v.get("other_only_rent_price_effects") for k, v in d["states"].items()} for m, d in gd.items()}
+    g["N5_golden_field_diff"] = {"by_mode": n5, "pass": all(all(x.values()) for x in n5.values()),
+                                 "unexpected_paths_only_rent_price_effects": rpe}
     nw = all(g[k]["pass"] for k in ("N1_retrocasts", "N2_label_counts", "N3_results", "N4_humming", "N5_golden_field_diff"))
+    g["manual_checks"] = "make test, make golden, make golden-ci, make humming, make rules-check: run by hand, recorded in the close"
     g["decision"] = "ADOPT" if target_ok and nw else "REJECT"
     g["targets_pass"], g["no_worse_pass"] = target_ok, nw
     (OUT / "result.json").write_text(json.dumps(g, indent=1, default=str) + "\n")

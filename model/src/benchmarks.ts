@@ -787,7 +787,8 @@ export function runTodBenchmark(args: {
       if (anchor && pAnchor && c.medianGrossRent > 0) {
         // Net rent after local extra insurance (D-055) and local property tax on the capitalised value (E-136), over cost
         // incl. hazard construction costs.
-        const k = (args.treasury10y ?? 0.04) + get(params, "risk_premium_small_builder")[d]!;
+        // k = the run's required return (today's Treasury + shifts, as shiftForConditions applies them).
+        const k = (args.treasury10y ?? 0.04) + (args.rateShift ?? 0) + get(params, "risk_premium_small_builder")[d]!; // the premium shift nets out, as in shiftForConditions
         const net = (rent: number, ins: number, tax: number) => Math.max(1e-9, (rent * 12 * (1 - opex[d]!) - ins) * taxCapitalisationFactor(tax, k));
         const yieldRatio = (net(c.medianGrossRent, c.hazard?.insurancePerHome.midrise[d] ?? 0, c.propertyTaxExcess ?? 0) / net(anchor.medianGrossRent, anchor.insurancePerHome?.[d] ?? 0, anchor.propertyTaxExcess ?? 0))
           / ((c.costScaler * (c.hazard?.costMultiplier.midrise[d] ?? 1)) / anchor.costScaler);

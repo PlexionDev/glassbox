@@ -57,6 +57,7 @@ VARIABLE_CMD = {
     "pipeline/economy_conditions.py": "args = node cli/run.ts --economy ... (offline headline and masked-state checks, E-134)",
     "pipeline/e117_family.py": "cmd = retrocast.run_command() or node cli/run.ts headlines (offline)",
     "pipeline/e119_lots.py": "cmd = node cli/run.ts headlines or retrocast.run_command() + --lot-state-pooling (offline)",
+    "pipeline/e136_taxins.py": "cmd = retrocast.run_command() (the six tuning retrocasts as of their dates; offline)",
     "pipeline/e120_metro.py": "cmd = node cli/baseline-backtest.ts, retrocast.run_command() + --baseline-metro or node cli/run.ts "
                               "(offline); its OMB/Census CBSA delineation fetch uses pipeline.http.download",
     "pipeline/e121_price_cost.py": "cmd = node cli/baseline-backtest.ts, retrocast.run_command() + --baseline-cycle-drift or node "

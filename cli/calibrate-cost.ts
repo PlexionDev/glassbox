@@ -17,7 +17,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { asyncBufferFromFile, parquetReadObjects } from "hyparquet";
 import { parse as parseYaml } from "yaml";
-import { normalCdf, poolTaxRates, stateTrend, statePremiums, valueGap, type AssumptionFile, type Draws, type InsuranceTrend, type ValueGapCounty } from "../model/index.ts";
+import { COUNTY_TYPE_THRESHOLDS, densityClass, normalCdf, poolTaxRates, stateTrend, statePremiums, valueGap, type AssumptionFile, type Draws, type InsuranceTrend, type ValueGapCounty } from "../model/index.ts";
 import { dropSealed } from "./sealed.ts";
 
 const DATA = "data/processed";
@@ -55,7 +55,7 @@ async function main(): Promise<void> {
     "median_household_income_usd", "household_income_p60_usd", "household_income_p80_usd", "median_real_estate_taxes_usd", "occupied", "median_real_estate_taxes_usd_moe", "median_value_usd_moe"]);
   const acs = new Map(acsRows.map((r) => [r.geoid, r]));
   const land = new Map((await read<{ geoid: string; land_sqmi: number }>("county_land_area", ["geoid", "land_sqmi"])).map((r) => [r.geoid, r.land_sqmi]));
-  const classOf = (g: string) => { const l = land.get(g) ?? 0, d = l > 0 ? (acs.get(g)?.housing_units ?? 0) / l : 0; return d >= 750 ? "urban" : d >= 75 ? "suburban" : "rural"; };
+  const classOf = (g: string) => { const l = land.get(g) ?? 0; return densityClass(l > 0 ? (acs.get(g)?.housing_units ?? 0) / l : 0, COUNTY_TYPE_THRESHOLDS); };
   // E-136 (D-176): the same pooled tax rates and brought-forward insurance as the production value gap (central values).
   const fixedVg = (id: string) => central.get(id)![0]!;
   const taxPool = poolTaxRates(acsRows.filter((r) => r.geoid.length === 5 && !r.geoid.startsWith("72")).map((r) => ({ geoid: r.geoid, cls: classOf(r.geoid),

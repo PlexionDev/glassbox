@@ -90,7 +90,7 @@ export function poolTaxRates(rows: readonly TaxRow[], s: TaxSettings): TaxPool {
     const self = o.y != null && !o.top ? 1 : 0;
     const mNation = nation.n - self > 0 ? (nation.s - self * o.y!) / (nation.n - self) : nation.s / nation.n;
     const st = byState.get(o.state) ?? { n: 0, s: 0 }, ce = byCell.get(`${o.state}|${o.r.cls}`) ?? { n: 0, s: 0 };
-    const mState = (st.s - self * (o.y ?? 0) + s.k0 * mNation) / (st.n - self + s.k0 || 1);
+    const mState = st.n - self + s.k0 > 0 ? (st.s - self * (o.y ?? 0) + s.k0 * mNation) / (st.n - self + s.k0) : mNation;
     const nCell = ce.n - self;
     return nCell + s.k0 > 0 ? (ce.s - self * (o.y ?? 0) + s.k0 * mState) / (nCell + s.k0) : mState;
   };
