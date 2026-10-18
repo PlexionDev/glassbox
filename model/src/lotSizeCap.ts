@@ -208,7 +208,7 @@ export function runLotSizeCap(args: {
   const yieldAt = (c: CountyContext, fees: Float64Array, u: number, d: number) => proForma(
     { id: "middle", unitsPerProject: u, netNewUnits: u - 1, sqftPerUnit: 0, parkingSpaces: 0, needsLand: true, investor: "small_local" },
     { rentPerUnitMonthly: c.medianGrossRent * rentRatio[d]!, hardCostPerSqft: 0, hardCostPerUnit: hard[d]!, landCostPerProject: c.medianValue * landFactor[d]! },
-    { softCostShare: soft[d]!, feesPerUnit: fees[d]!, costPerParkingSpace: spaceCost[d]!, opexAndVacancyShare: opex[d]! },
+    { softCostShare: soft[d]!, feesPerUnit: fees[d]!, costPerParkingSpace: spaceCost[d]!, opexAndVacancyShare: opex[d]!, propertyTaxExcess: c.propertyTaxExcess ?? 0 },
     { treasury10y: args.treasury10y, riskPremium: premium[d]!, constructionRate: args.treasury10y + cSpread[d]!, constructionMonths: MONTHS, yieldDispersion: sigma[d]! },
   ).yieldOnCost;
 

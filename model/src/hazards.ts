@@ -20,14 +20,20 @@
  *         cost comes from; none when the county's own valuations are used).
  *         Insurance: the operating-cost share already covers average
  *         insurance, so only the local difference is added — national median
- *         premium per home × (county homeowners premium ÷ national − 1) ×
- *         premium growth since 2022 — plus expected flood insurance for
- *         buildings in A and V zones (flood is not in the average).
+ *         rental premium per home (RHFS, 2023) brought to 2024 × (county
+ *         homeowners premium ÷ national, both brought from 2022 to 2024 with
+ *         their sourced trends, − 1) — plus expected flood insurance for
+ *         buildings in A and V zones (flood is not in the average). Trends
+ *         (E-136, localCosts.ts): the county's state and the nation's 2022→2024
+ *         growth in owners' insurance (ACS 1-year PUMS, pooled across states),
+ *         exp(mean + sd × ins_trend_z); the RHFS median takes half the national
+ *         log growth (2023 → 2024). No trend (as-of runs): premiums as of 2022.
  *         Unknown hazards (no data for a county) count as none and are listed.
  */
 
 import type { Draws } from "./params.ts";
 import { get } from "./params.ts";
+import type { TrendCell } from "./localCosts.ts";
 
 export type HazardPrototype = "adu" | "middle" | "midrise";
 
@@ -47,8 +53,12 @@ export interface HazardProfile {
   /** Wildfire tier and share of homes directly exposed (USFS Wildfire Risk to Communities rasters). */
   wildfire: "none" | "moderate" | "high" | null;
   wildfireExposedShare: number | null;
-  /** County homeowners premium per policy ÷ national (Treasury FIO 2022); null = unknown. */
+  /** County homeowners premium per policy ÷ national (Treasury FIO 2022; a county Treasury lacks takes its state's
+   *  owner-weighted mean, E-136); null = unknown. */
   premiumIndex: number | null;
+  /** E-136: 2022→2024 log growth of homeowners premiums in the county's state and the nation (localCosts.ts);
+   *  absent = no trend (premiums as of 2022, as-of runs). */
+  premiumTrend?: { state: TrendCell; national: TrendCell };
   /** Median flood policy cost, A and V zones, by occupancy (OpenFEMA v3; county, else state). */
   flood: { sfA?: number; sfV?: number; twoToFourA?: number; twoToFourV?: number; fivePlusA?: number; fivePlusV?: number };
   /** How a tier was set where it differs from the primary source (shown in the math). */
@@ -93,13 +103,16 @@ export function hazardCostMultiplier(addOnHere: number, addOnReference: number, 
 
 /** Extra insurance per home per year (USD) beyond what the operating-cost share already covers. */
 export function extraInsurancePerHome(h: HazardProfile, proto: HazardPrototype, p: Draws, d: number, unitsPerBuilding = 1): { total: number; base: number; flood: number } {
-  const growth = get(p, "ins_premium_growth_since_2022")[d]!;
+  // E-136: premiums brought from 2022 to 2024 with the sourced trends (one standard normal per draw, shared by all states).
+  const t = h.premiumTrend, z = t ? get(p, "ins_trend_z")[d]! : 0;
+  const gState = t ? Math.exp(t.state.mean + t.state.sd * z) : 1, gNation = t ? Math.exp(t.national.mean + t.national.sd * z) : 1;
+  const rhfsTo2024 = Math.sqrt(gNation); // the RHFS medians are 2023 premiums: half the 2022→2024 log growth
   const national =
     proto === "adu" ? get(p, "ins_per_unit_1unit")[d]! * get(p, "ins_adu_incremental_share")[d]!
     : proto === "middle" ? get(p, "ins_per_unit_2_4")[d]!
     : get(p, "ins_per_unit_50plus")[d]!;
   const gradient = proto === "midrise" ? get(p, "ins_midrise_gradient_share")[d]! : 1;
-  const base = h.premiumIndex == null ? 0 : national * (h.premiumIndex - 1) * gradient * growth;
+  const base = h.premiumIndex == null ? 0 : national * rhfsTo2024 * ((h.premiumIndex * gState) / gNation - 1) * gradient;
   // Expected flood insurance per home: share of new buildings in A / V zones × policy cost per home.
   const avoid = get(p, "hz_flood_new_building_share")[d]!;
   const fallbackA = get(p, "ins_flood_premium_sf_a")[d]!;

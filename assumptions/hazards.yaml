@@ -573,18 +573,22 @@ parameters:
     evidence: judgment
     last_reviewed: 2026-10-15
 
-  - id: ins_premium_growth_since_2022
-    label: "Growth in property insurance premiums from 2022 to the forecast years"
-    value: 1.35
-    distribution: { type: triangular, min: 1.15, mode: 1.35, max: 1.6 }
-    units: ratio
-    source: "Modeling judgment informed by ACS 2024 owner insurance (INSP) vs Treasury FIO 2022"
-    citation: >-
-      Treasury FIO 2022 national median $1,551 per policy; ACS 2024 PUMS owner insurance medians (e.g., PA single-family $1,100, FL $2,900)
+  - id: ins_trend_z
+    label: "Standard normal draw of the sourced 2022→2024 homeowners-premium trend (shared by every state in a draw; E-136)"
+    value: 0
+    distribution: { type: normal, mean: 0, sd: 1 }
+    units: standard deviations
+    source: >-
+      E-136 trend: each state's growth in owners' yearly insurance (ACS 1-year PUMS INSP, 2022 and 2024), partially pooled
+      across states (assumptions/insurance_trend.json, pipeline/insurance_trend.py)
+    citation: assumptions/insurance_trend.json
     rationale: >-
-      Treasury's ZIP data end in 2022 and premiums have risen since; applied to the local difference from the national median, not to the level (the opex share already covers average insurance).
-    evidence: judgment
-    last_reviewed: 2026-10-15
+      Replaces the judgment growth factor (ins_premium_growth_since_2022, 1.15-1.6) that carried Treasury FIO's 2022
+      premiums to the forecast years. Premiums are now stated in 2024 dollars, like the ACS 2020-2024 rents, values and
+      taxes they are compared with; growth after 2024 relative to rents is not modelled (disclosed). One draw per Monte
+      Carlo draw: growth = exp(mean + sd z) for the state and for the nation.
+    evidence: derived
+    last_reviewed: 2026-10-18
 
   - id: ins_flood_premium_sf_a
     label: "Flood insurance per single-family policy in A zones when local data are thin (fallback)"

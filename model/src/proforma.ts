@@ -14,11 +14,16 @@
  *         Projects within a county differ (lot, design, owner); their yields
  *         are treated as log-normal around the prototype's yield with spread σ,
  *         so P_pencil = 1 − Φ((ln required − ln yield) / σ).
- *         Monotone by construction: higher cost, fees, parking or Treasury
- *         yields never raise P_pencil; higher rents never lower it.
+ *         NOI = rent × (1 − operating share) − extra local insurance, times
+ *         k ÷ (k + Δτ) for a local property-tax rate Δτ above the operating
+ *         share's average, charged on the capitalised value at k = the required
+ *         return (E-136, localCosts.ts).
+ *         Monotone by construction: higher cost, fees, parking, local tax or
+ *         Treasury yields never raise P_pencil; higher rents never lower it.
  */
 
 import { normalCdf } from "./normal.ts";
+import { taxCapitalisationFactor } from "./localCosts.ts";
 
 export interface Prototype {
   id: string;
@@ -56,6 +61,9 @@ export interface CostTerms {
   opexAndVacancyShare: number;
   /** Insurance per home per year beyond what the operating share covers (local hazards, flood; D-055). */
   extraInsurancePerUnit?: number;
+  /** County effective property-tax rate minus the reference rate the operating share covers (E-136; localCosts.ts), charged
+   *  on the capitalised value at the required return; default 0. */
+  propertyTaxExcess?: number;
 }
 
 export interface FinanceTerms {
@@ -95,9 +103,11 @@ export function proForma(p: Prototype, m: CountyMarket, c: CostTerms, f: Finance
   // Interest on a loan drawn evenly over construction: average balance ≈ half the cost.
   const financing = 0.5 * (hardCost + parkingCost + softCost + fees) * f.constructionRate * (f.constructionMonths / 12);
   const totalCost = hardCost + parkingCost + softCost + fees + land + financing;
-  const noi = (m.rentPerUnitMonthly * 12 * (1 - c.opexAndVacancyShare) - (c.extraInsurancePerUnit ?? 0)) * p.unitsPerProject;
-  const yieldOnCost = totalCost > 0 ? noi / totalCost : 0;
   const requiredReturn = f.treasury10y + f.riskPremium;
+  // E-136: local property tax above the operating share's average, on the capitalised value NOI ÷ required return.
+  const noi = (m.rentPerUnitMonthly * 12 * (1 - c.opexAndVacancyShare) - (c.extraInsurancePerUnit ?? 0)) * p.unitsPerProject
+    * taxCapitalisationFactor(c.propertyTaxExcess ?? 0, requiredReturn);
+  const yieldOnCost = totalCost > 0 ? noi / totalCost : 0;
   const pPencil = pencilProbability(yieldOnCost, requiredReturn, f.yieldDispersion);
   return { hardCost, parkingCost, softCost, fees, land, financing, totalCost, noi, yieldOnCost, requiredReturn, pPencil };
 }
