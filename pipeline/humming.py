@@ -382,11 +382,13 @@ def release_rows(rel: dict) -> list[dict]:
             ci = cluster_ci(list(cl.values()), [1, 2], f"releases|{name}")
             n = len(rows)
             w = {"50 (log width)": r3(median(r["hi50"] - r["lo50"] for r in rows)), "80 (log width)": r3(median(r["hi80"] - r["lo80"] for r in rows))}
+            by += f" [as published, full-support range: {co['share_of_counties_within_model_range']} at 80%]"
             out.append(_row("held-out state", "2010 to 2020", by, src + " holdout", n, len(cl), sum(v[1] for v in cl.values()) / n,
                             sum(v[2] for v in cl.values()) / n, ci[0], ci[1], None, w, gating=True,
-                            note=f"range = the one production draws (E-128): each band's rate from its own triangular, times a county term; "
-                                 f"{ho['mechanism']}; the published full-support range (all bands at one end, not an 80% range) covered "
-                                 f"{co['share_of_counties_within_model_range']}; width in log units of the share still owning; independent cases = states"))
+                            note=f"range = the one production draws, per county (D-158 amendment: measurement corrected, production unchanged): "
+                                 f"each band's rate from its own triangular, drawn independently as production does (times a county term if one is set); "
+                                 f"{ho['mechanism']}; 'as published' = the earlier figure, the triangulars' full support with every band at one end "
+                                 f"(not an 80% range): {co['share_of_counties_within_model_range']}; width in log units of the share still owning; independent cases = states"))
             continue
         out.append(_row("held-out state", "2010 to 2020", by, src,
                         co["counties"], len(co["by_state"]), co["share_of_counties_within_model_range"], None, gating=True,
