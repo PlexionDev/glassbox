@@ -123,3 +123,24 @@ def test_a_failed_acquisition_exits_non_zero_and_is_recorded(tmp_path, monkeypat
     assert J.cmd_acquire("2026-10-19", {"AK"}) == 1
     st = json.loads((tmp_path / "acquire_status.json").read_text())["jurisdictions"]["AK"]
     assert st["ok"] is False and st["attempt_date"] == "2026-10-19" and "HTTP 503" in st["detail"]
+
+
+def test_a_note_in_the_middle_of_a_section_is_excised_not_the_text_after_it():
+    import pytest
+    from pipeline.law import guard
+    t = "4364-B. Accessory dwelling units\n1-A. First rule.\nRevisor's Note:\n(Subsection 1-A ... REALLOCATED)\n1-B. Second rule stays.\n2. Third rule stays."
+    assert guard.clean(t) == "4364-B. Accessory dwelling units\n1-A. First rule.\n1-B. Second rule stays.\n2. Third rule stays."
+    wi = "62.23(3)(b) (b) The commission may adopt.\nEffective date note NOTE: Par. (b) is amended.\nEffective date text (b) Future text.\n62.23(4) (4) Miscellaneous powers."
+    assert guard.clean(wi) == "62.23(3)(b) (b) The commission may adopt.\n62.23(4) (4) Miscellaneous powers."
+    with pytest.raises(guard.TextLoss):
+        guard.clean("1. A rule.\nCompiler's Note: x\n" + "unlabelled statute text " * 400, "test")
+
+
+def test_every_cut_marker_is_also_forbidden():
+    import re
+    from pipeline.law import guard
+    for alt in ["NOTES:", "Reviser's note", "Reviser’s note", "Revisor's Note", "Compiler’s Note", "Cross references:", "Cross References", "Effective date note",
+                "Referred to in §", "Similar provisions, see", "Similar provision on fireworks, see", "See Code editor", "See Preface to Oregon Revised Statutes", "PDF RCW",
+                "Iowa Code 2026, Chapter 414", "Effective date text"]:
+        assert guard.forbidden(f"text {alt} more"), alt
+    assert guard.CUT_MARKER.pattern in guard.FORBID_SOURCE

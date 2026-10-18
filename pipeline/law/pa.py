@@ -176,7 +176,7 @@ def build_snapshot(date: str, statutes: dict[str, dict], bills: list[dict], sour
         for s in parsed:
             if not in_scope(s, st["scope"]):
                 continue
-            body = guard.clean(s["text"])  # editorial notes (Compiler's Note, Cross References) are not statute text
+            body = guard.clean(s["text"], f"{st['code']} {s['section']}")  # editorial notes (Compiler's Note, Cross References) are not statute text
             if (bad := guard.forbidden(body)):
                 raise ValueError(f"{st['code']} {s['section']}: {bad!r} left in the statute text")
             sections.append({"id": f"{jur}:{st['code']}:{s['section']}", "jurisdiction": jur, "code": st["code"], "title": st["title"],
@@ -418,6 +418,18 @@ def cmd_acquire(date: str) -> int:
     return 0
 
 
+def main_acquire(date: str) -> int:
+    """cmd_acquire with its outcome recorded for law-health (a failure shows the stored snapshot as stale)."""
+    from pipeline.law.jurisdictions import record_status
+    try:
+        rc = cmd_acquire(date)
+    except Exception as exc:
+        record_status("PA", date, False, f"acquire failed: {type(exc).__name__}: {exc}")
+        raise
+    record_status("PA", date, rc == 0, "acquire")
+    return rc
+
+
 def cmd_fixture() -> int:
     """The committed fixture snapshot, from tiny extracts (offline). Date fixed so the file is byte-stable."""
     sources_doc = json.loads(SOURCES.read_text())
@@ -443,7 +455,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("command", choices=["acquire", "fixture"])
     ap.add_argument("--date", default=dt.date.today().isoformat())
     a = ap.parse_args(argv)
-    return cmd_acquire(a.date) if a.command == "acquire" else cmd_fixture()
+    return main_acquire(a.date) if a.command == "acquire" else cmd_fixture()
 
 
 if __name__ == "__main__":

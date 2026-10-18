@@ -281,7 +281,7 @@ def split_sections(lines: list[str], doc: dict) -> list[dict]:
             s["lines"] = s["lines"][:k]
         if scope and not scope.search(s["section"]):
             continue
-        s["lines"] = guard.clean("\n".join(s["lines"])).split("\n")  # editorial notes and site text are not statute text
+        s["lines"] = guard.clean("\n".join(s["lines"]), f"{doc['id']} {s['section']}").split("\n")  # editorial notes and site text are not statute text
         if CHROME.search("\n".join(s["lines"])):
             raise ValueError(f"{doc['id']} {s['section']}: site text or annotations inside the section ({CHROME.search(chr(10).join(s['lines'])).group(0)!r}); add an 'end' pattern")
         t = "\n".join(s["lines"]).strip()

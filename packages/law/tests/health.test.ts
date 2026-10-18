@@ -4,7 +4,7 @@
  */
 
 import { strict as assert } from "node:assert";
-import { existsSync, mkdtempSync, readFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { test } from "node:test";
@@ -34,4 +34,18 @@ test("health check fails when snapshots are missing", { skip: !CFG && "no pipeli
 test("health check passes on the acquired corpus", { skip: !existsSync(join(ROOT, "data/law/wy/latest.json")) && "corpus not acquired (make law-data)" }, () => {
   const log = console.log; const out: string[] = []; console.log = (s: string) => out.push(s);
   try { assert.equal(health(ROOT), 0, out.join("\n")); } finally { console.log = log; }
+});
+
+test("health check reports a stale snapshot after a failed or newer acquisition attempt", { skip: !existsSync(join(ROOT, "data/law/wy/latest.json")) && "corpus not acquired (make law-data)" }, () => {
+  const tmp = mkdtempSync(join(tmpdir(), "glassbox-law-stale-"));
+  cpSync(join(ROOT, "data/law"), join(tmp, "data/law"), { recursive: true });
+  mkdirSync(join(tmp, "data/law/_review"), { recursive: true });
+  const statusPath = join(tmp, "data/law/_review/acquire_status.json");
+  const st = existsSync(statusPath) ? JSON.parse(readFileSync(statusPath, "utf8")) : { jurisdictions: {} };
+  st.jurisdictions.WY = { attempt_date: "2099-01-01", ok: false, detail: "acquire failed: HTTP 503" };
+  writeFileSync(statusPath, JSON.stringify(st));
+  const log = console.log, err = console.error; const out: string[] = [];
+  console.log = (x: string) => out.push(x); console.error = (x: string) => out.push(x);
+  try { assert.equal(health(tmp, CFG_PATH), 1); } finally { console.log = log; console.error = err; }
+  assert.ok(out.join("\n").includes("FAIL WY: stored snapshot 2026-10-18 is stale"));
 });

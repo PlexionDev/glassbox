@@ -167,7 +167,12 @@ function homeOf(v: Record<string, any>): Home {
  *  snapshot checks (schema, citations, provenance, tier), a limited jurisdiction has no recorded reason or a tier
  *  other than limited, or an adapter that downloads collected nothing. */
 /** What may never be stored as statute text: pipeline/law/text_guard.json, the list the acquisition applies too. */
-const guard = (): RegExp | null => { const p = join(REPO, "pipeline/law/text_guard.json"); return existsSync(p) ? new RegExp((readJson(p) as { forbid: string }).forbid, "im") : null; };
+const guard = (root = REPO): RegExp | null => {
+  const p = join(root, "pipeline/law/text_guard.json");
+  if (!existsSync(p)) return null;
+  const g = readJson(p) as { cut_marker: string; forbid_extra: string };
+  return new RegExp(`${g.cut_marker.replace("(?m:^Note: )", "^Note: ")}|${g.forbid_extra}`, "im");  // as pipeline/law/guard.py FORBID
+};
 
 export function health(root: string, config = join(root, "pipeline/law/jurisdictions.json")): number {
   const JURISDICTIONS = jurisdictions(config);
@@ -175,7 +180,7 @@ export function health(root: string, config = join(root, "pipeline/law/jurisdict
   // The AI-agent rule (D-198): every downloading jurisdiction needs a recorded pass (data/law/_review/ai_rule.json).
   const aiPath = join(root, "data/law/_review/ai_rule.json");
   const ai = existsSync(aiPath) ? (readJson(aiPath) as { date: string; jurisdictions: Record<string, { status: string; reasons: string[]; snapshot_date?: string; provenance_sha256?: string }> }) : null;
-  const CHROME = guard();
+  const CHROME = guard(existsSync(join(root, "pipeline/law/text_guard.json")) ? root : REPO);
   // The last acquisition attempt per jurisdiction (pipeline.law.jurisdictions): a failed attempt, or one newer than
   // the stored snapshot, makes that snapshot stale.
   const stPath = join(root, "data/law/_review/acquire_status.json");
