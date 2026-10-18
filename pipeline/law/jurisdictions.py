@@ -78,24 +78,8 @@ def robots_quote(txt: str) -> list[str]:
 # jurisdiction is limited for an item when a host's robots.txt disallows the paths it needs for any AI agent or AI
 # crawler named below, or signals that content may not be used by AI (ai-train=no, ai-input=no), even though the
 # project's own User-Agent is not named.
-AI_AGENT_NAMES = ["ClaudeBot", "Claude-User", "Claude-SearchBot", "Claude-Web", "anthropic-ai", "ChatGPT-User", "GPTBot", "OAI-SearchBot", "CCBot",
-                  "Google-Extended", "PerplexityBot", "Perplexity-User", "Bytespider", "Applebot-Extended", "cohere-ai", "Meta-ExternalAgent",
-                  "Meta-ExternalFetcher", "FacebookBot", "Amazonbot", "MistralAI-User", "YouBot", "Diffbot", "AI2Bot"]
+AI_AGENT_NAMES, CONTENT_SIGNAL_NO, ai_agent_block = access.AI_AGENT_NAMES, access.CONTENT_SIGNAL_NO, access.ai_agent_block
 AI_AGENTS = re.compile(r"^user-agent:\s*(\*|.*(" + "|".join(re.escape(n) for n in AI_AGENT_NAMES) + r"|claude|anthropic|openai|gpt).*)$", re.I)
-CONTENT_SIGNAL_NO = re.compile(r"^content-signal:.*\b(ai-train|ai-input)\s*=\s*no\b", re.I | re.M)
-
-
-def ai_agent_block(robots_txt: str, urls: list[str]) -> list[str]:
-    """Reasons the AI-agent rule blocks these URLs on one host (empty = not blocked)."""
-    rp = access.parse_robots(robots_txt)
-    out = []
-    for agent in AI_AGENT_NAMES:
-        bad = [u for u in urls if not rp.can_fetch(agent, u)]
-        if bad:
-            out.append(f"robots disallow {agent} for {len(bad)} of {len(urls)} needed paths (e.g. {urlparse(bad[0]).path})")
-    for m in CONTENT_SIGNAL_NO.finditer(robots_txt):
-        out.append(f"robots content signal '{m.group(0).strip()[:80]}'")
-    return out
 
 
 def cmd_ai_check(date: str) -> int:

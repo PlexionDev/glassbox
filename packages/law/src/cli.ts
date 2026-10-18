@@ -204,6 +204,7 @@ export function health(root: string, config = join(root, "pipeline/law/jurisdict
     const demoted = snap.coverage.demoted as { date: string; reason: string; from_tier: string } | undefined;
     if (j.adapter !== "limited" && tier === "limited" && !demoted) fails.push(`${j.abbr}: adapter ${j.adapter} collected nothing`);
     if (demoted) demotions.push(`${j.abbr}: demoted on ${demoted.date} from ${demoted.from_tier}: ${demoted.reason}`);
+    if (demoted && (tier !== "limited" || Object.values(r).some((v: any) => v.length))) fails.push(`${j.abbr}: a demoted snapshot must be tier limited with no records`);
     if (snap.jurisdiction.abbr !== j.abbr || snap.jurisdiction.state_fips !== j.fips) fails.push(`${j.abbr}: snapshot jurisdiction ${snap.jurisdiction.abbr}/${snap.jurisdiction.state_fips} differs from the config`);
     const at = attempts[j.abbr];
     if (at && (!at.ok || at.attempt_date > snap.snapshot_date)) fails.push(`${j.abbr}: stored snapshot ${snap.snapshot_date} is stale (last attempt ${at.attempt_date}: ${at.ok ? "newer" : at.detail})`);

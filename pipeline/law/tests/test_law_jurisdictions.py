@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 from pipeline.law import jurisdictions as J
@@ -103,6 +104,8 @@ def test_no_editorial_note_or_site_text_in_any_stored_snapshot():
     for latest in snaps:
         snap = json.loads((latest.parent / json.loads(latest.read_text())["snapshot"]).read_text())
         bad += [f"{s['id']}: {guard.forbidden(s['text'])!r}" for s in snap["records"]["statute_section"] if guard.forbidden(s["text"])]
+        # a section cut mid-sentence (its closing cross-reference lost) ends on a dangling phrase
+        bad += [f"{s['id']}: ends mid-sentence" for s in snap["records"]["statute_section"] if re.search(r"(pursuant to|ascribed to it in)\s*$", s["text"])]
     assert bad == [], bad[:10]
 
 

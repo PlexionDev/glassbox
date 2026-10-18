@@ -98,3 +98,61 @@ def test_a_demoted_snapshot_is_limited_with_its_reason_and_passes_the_snapshot_c
     root = HERE.parents[2]
     out = subprocess.run(["node", str(root / "packages/law/src/cli.ts"), "snapshot", str(p)], capture_output=True, text=True)
     assert out.returncode == 0, out.stderr + out.stdout
+
+
+def test_recheck_fails_closed_and_separates_failures_from_changes():
+    from pipeline import bandwidth
+    j = {"abbr": "NH", "adapter": "nh"}
+    no_hash = {"id": "nh_gc", "hosts": ["gc.nh.gov", "new.gc.nh.gov"], "robots_reviewed": [{"host": "gc.nh.gov", "sha256": access.sha256_text("")}]}
+    r = repull.recheck(j, {"sources": [no_hash]}, _Gate({}), [])
+    assert any("new.gc.nh.gov has no reviewed hash" in x for x in r), "a host with no reviewed hash demotes (fail closed)"
+
+    class Boom(_Gate):
+        def __init__(self, exc):
+            super().__init__({})
+            self.exc = exc
+
+        def check(self, src):
+            raise self.exc
+    src = {"id": "nh_gc", "hosts": ["gc.nh.gov"], "robots_reviewed": []}
+    with pytest.raises(bandwidth.BandwidthStop):
+        repull.recheck(j, {"sources": [src]}, Boom(bandwidth.AcquisitionPaused("budget reached")), [])
+    with pytest.raises(repull.RecheckFailed):
+        repull.recheck(j, {"sources": [src]}, Boom(RuntimeError("robots.txt: HTTP 503")), [])
+    with pytest.raises(repull.RecheckFailed):
+        repull.recheck(j, {"sources": [src]}, Boom(OSError("timed out")), [])
+
+
+def test_history_is_never_overwritten_and_repeated_demotions_keep_the_original_tier(tmp_path, monkeypatch):
+    monkeypatch.setattr(repull, "LAW", tmp_path)
+    repull.write_snapshot("nh", "2026-10-18", _snap("2026-10-18"))
+    with pytest.raises(FileExistsError):
+        repull.write_snapshot("nh", "2026-10-18", _snap("2026-10-18"))
+    prev = _snap("2026-10-18")
+    d1 = repull.demoted_snapshot({"abbr": "NH"}, prev, "2026-11-18", ["terms changed"])
+    d2 = repull.demoted_snapshot({"abbr": "NH"}, d1, "2026-12-18", ["terms changed"])
+    assert d2["coverage"]["demoted"]["from_tier"] == prev["coverage"]["tier"] and d2["coverage"]["demoted"]["previous_snapshot"] == "2026-10-18"
+    assert repull.diff(prev, d1)["sections"]["removed"] == [] and "Demotion" in repull.diff_markdown(repull.diff(prev, d1))
+
+
+def test_diff_reports_removed_versions_status_fields_headings_rules_and_reach():
+    old, new = _snap("2026-10-18"), _snap("2026-11-18")
+    b = old["records"]["bill"][0]
+    b["versions"].append({**b["versions"][0], "version": "Old version"})
+    b["status_history"].append({"version": None, "action": "an entry later withdrawn"})
+    new["records"]["bill"][0]["title"] = "a new title"
+    new["records"]["statute_section"][0]["heading"] = "Renamed"
+    new["records"]["drafting_rule"][0]["value"] = "changed"
+    new["records"]["reach"].pop()
+    d = repull.diff(old, new)
+    c = d["bills"]["changed"][0]
+    assert c["versions_removed"] == ["Old version"] and c["status_removed"] and c["fields_changed"] == ["title"]
+    assert d["sections"]["heading_changed"] == [old["records"]["statute_section"][0]["id"]]
+    assert d["drafting_rules"]["changed"] == [old["records"]["drafting_rule"][0]["id"]] and d["reach"]["removed"] == [old["records"]["reach"][-1]["id"]]
+
+
+def test_trailing_heading_keeps_closing_cross_references():
+    from pipeline.law import guard
+    assert guard.clean("(e) Filing a certificate of amendment pursuant to\nNRS 278.473 .").endswith("NRS 278.473 .")
+    assert guard.clean("A term has the meaning ascribed to it in\nKRS 100.111.").endswith("KRS 100.111.")
+    assert guard.clean("197.065 Matters.\n(1) Text here.\nADVISORY COMMITTEES") == "197.065 Matters.\n(1) Text here."

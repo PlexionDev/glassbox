@@ -70,28 +70,50 @@ def history(st: str) -> dict:
 # --------------------------------------------------------------------------- diff
 
 
+BILL_FIELDS = ("title", "number", "session", "sponsors", "tags", "enacted")
+
+
+def _by_id(snap: dict, kind: str) -> dict:
+    return {r["id"]: r for r in snap["records"].get(kind, [])}
+
+
+def _records_diff(o: dict, n: dict) -> dict:
+    """Records compared whole, by id (drafting rules, reach rows): provenance dates aside."""
+    strip = lambda r: {k: v for k, v in r.items() if k != "provenance"}  # noqa: E731
+    return {"added": sorted(n.keys() - o.keys()), "removed": sorted(o.keys() - n.keys()), "changed": sorted(k for k in o.keys() & n.keys() if strip(o[k]) != strip(n[k]))}
+
+
 def diff(old: dict, new: dict) -> dict:
-    """What changed between two snapshots of one jurisdiction."""
-    def by_id(snap, kind):
-        return {r["id"]: r for r in snap["records"].get(kind, [])}
-    so, sn = by_id(old, "statute_section"), by_id(new, "statute_section")
-    bo, bn = by_id(old, "bill"), by_id(new, "bill")
-    co, cn = set(by_id(old, "clause")), set(by_id(new, "clause"))
-    changed = sorted(k for k in so.keys() & sn.keys() if so[k]["text_sha256"] != sn[k]["text_sha256"])
+    """What changed between two snapshots of one jurisdiction. A demotion is labelled as such (its empty records
+    are not reported as removals)."""
+    if new["coverage"].get("demoted"):
+        return {"jurisdiction": new["jurisdiction"]["abbr"], "from": old["snapshot_date"], "to": new["snapshot_date"], "tier": [old["coverage"]["tier"], new["coverage"]["tier"]],
+                "demoted": new["coverage"]["demoted"], "sections": {"added": [], "removed": [], "changed": [], "heading_changed": []},
+                "bills": {"added": [], "removed": [], "changed": []}, "clauses": {"added": 0, "removed": 0},
+                "drafting_rules": {"added": [], "removed": [], "changed": []}, "reach": {"added": [], "removed": [], "changed": []}}
+    so, sn = _by_id(old, "statute_section"), _by_id(new, "statute_section")
+    bo, bn = _by_id(old, "bill"), _by_id(new, "bill")
+    co, cn = set(_by_id(old, "clause")), set(_by_id(new, "clause"))
+    common = so.keys() & sn.keys()
     bills = []
     for k in sorted(bo.keys() & bn.keys()):
         vo, vn = {v["version"]: v for v in bo[k]["versions"]}, {v["version"]: v for v in bn[k]["versions"]}
-        added_v = sorted(set(vn) - set(vo))
-        changed_v = sorted(v for v in set(vo) & set(vn) if vo[v]["text_sha256"] != vn[v]["text_sha256"])
-        hist = [h for h in bn[k]["status_history"] if h not in bo[k]["status_history"]]
-        if added_v or changed_v or hist or bo[k].get("enacted") != bn[k].get("enacted"):
-            bills.append({"id": k, "number": bn[k]["number"], "versions_added": added_v, "versions_changed": changed_v, "status_added": hist,
-                          "enacted": [bo[k].get("enacted"), bn[k].get("enacted")]})
+        ch = {"id": k, "number": bn[k]["number"], "versions_added": sorted(set(vn) - set(vo)), "versions_removed": sorted(set(vo) - set(vn)),
+              "versions_changed": sorted(v for v in set(vo) & set(vn) if vo[v]["text_sha256"] != vn[v]["text_sha256"]),
+              "status_added": [h for h in bn[k]["status_history"] if h not in bo[k]["status_history"]],
+              "status_removed": [h for h in bo[k]["status_history"] if h not in bn[k]["status_history"]],
+              "fields_changed": [f for f in BILL_FIELDS if bo[k].get(f) != bn[k].get(f)]}
+        if any(ch[x] for x in ch if x not in ("id", "number")):
+            bills.append(ch)
     return {"jurisdiction": new["jurisdiction"]["abbr"], "from": old["snapshot_date"], "to": new["snapshot_date"],
-            "tier": [old["coverage"]["tier"], new["coverage"]["tier"]], "demoted": new["coverage"].get("demoted"),
-            "sections": {"added": sorted(sn.keys() - so.keys()), "removed": sorted(so.keys() - sn.keys()), "changed": changed},
+            "tier": [old["coverage"]["tier"], new["coverage"]["tier"]], "demoted": None,
+            "sections": {"added": sorted(sn.keys() - so.keys()), "removed": sorted(so.keys() - sn.keys()),
+                         "changed": sorted(k for k in common if so[k]["text_sha256"] != sn[k]["text_sha256"]),
+                         "heading_changed": sorted(k for k in common if (so[k].get("heading"), so[k].get("effective")) != (sn[k].get("heading"), sn[k].get("effective")))},
             "bills": {"added": sorted(bn.keys() - bo.keys()), "removed": sorted(bo.keys() - bn.keys()), "changed": bills},
-            "clauses": {"added": len(cn - co), "removed": len(co - cn)}}
+            "clauses": {"added": len(cn - co), "removed": len(co - cn)},
+            "drafting_rules": _records_diff(_by_id(old, "drafting_rule"), _by_id(new, "drafting_rule")),
+            "reach": _records_diff(_by_id(old, "reach"), _by_id(new, "reach"))}
 
 
 def diff_markdown(d: dict) -> str:
@@ -101,12 +123,18 @@ def diff_markdown(d: dict) -> str:
              f"Statute sections: {len(s['added'])} added, {len(s['removed'])} removed, {len(s['changed'])} changed.",
              f"Bills: {len(b['added'])} added, {len(b['removed'])} removed, {len(b['changed'])} changed.",
              f"Clauses: {d['clauses']['added']} added, {d['clauses']['removed']} removed.", ""]
-    for title, ids in (("Sections added", s["added"]), ("Sections removed", s["removed"]), ("Sections changed", s["changed"]), ("Bills added", b["added"]), ("Bills removed", b["removed"])):
+    if d.get("demoted"):
+        lines += ["Demotion: nothing was downloaded; the previous snapshot stays in history until the source is re-reviewed.", ""]
+    lines += [f"Drafting rules: {len(d['drafting_rules']['added'])} added, {len(d['drafting_rules']['removed'])} removed, {len(d['drafting_rules']['changed'])} changed. "
+              f"Reach rows: {len(d['reach']['added'])} added, {len(d['reach']['removed'])} removed, {len(d['reach']['changed'])} changed.", ""]
+    for title, ids in (("Sections added", s["added"]), ("Sections removed", s["removed"]), ("Sections changed", s["changed"]), ("Section headings or history notes changed", s["heading_changed"]),
+                       ("Bills added", b["added"]), ("Bills removed", b["removed"])):
         if ids:
             lines += [f"## {title}", ""] + [f"- {x}" for x in ids] + [""]
     if b["changed"]:
-        lines += ["## Bills changed", ""] + [f"- {x['number']}: versions added {', '.join(x['versions_added']) or 'none'}; versions changed {', '.join(x['versions_changed']) or 'none'}; "
-                                            f"{len(x['status_added'])} status entries added" for x in b["changed"]] + [""]
+        lines += ["## Bills changed", ""] + [f"- {x['number']}: versions added {', '.join(x['versions_added']) or 'none'}; removed {', '.join(x['versions_removed']) or 'none'}; "
+                                            f"changed {', '.join(x['versions_changed']) or 'none'}; status entries +{len(x['status_added'])} -{len(x['status_removed'])}; "
+                                            f"fields changed {', '.join(x['fields_changed']) or 'none'}" for x in b["changed"]] + [""]
     return "\n".join(lines)
 
 
@@ -132,43 +160,70 @@ def sources_of(j: dict, sources_doc: dict) -> list[dict]:
     return [s for s in sources_doc["sources"] if s["id"] in ids]
 
 
-def recheck(j: dict, sources_doc: dict, gate: access.Gate, last_urls: list[str]) -> list[str]:
-    """Reasons to demote (empty = the source may be re-pulled): a robots file that differs from the reviewed one
-    (sources.json robots_reviewed: host and SHA-256), a terms excerpt that changed (access.TermsChanged), robots unreadable, or
-    the AI-agent rule blocking any URL the last acquisition fetched."""
+class RecheckFailed(RuntimeError):
+    """The re-check could not be completed (robots or terms unreadable, network error): not a change, so nothing is
+    demoted and the current snapshot stays; the pass records the failure and exits non-zero."""
+
+
+def recheck(j: dict, sources_doc: dict, gate: access.Gate, urls: list[str]) -> list[str]:
+    """Reasons to demote (empty = the source may be re-pulled), checked before any download:
+      - a robots file that differs from the reviewed one, or a host with no reviewed hash (fail closed);
+      - a terms excerpt that changed (access.TermsChanged);
+      - the AI-agent rule blocking any URL the re-pull will fetch (the last acquisition's URLs and the planned ones).
+    Raises RecheckFailed when the files cannot be read, and lets bandwidth stops through (the pass is deferred)."""
     reasons = []
     for src in sources_of(j, sources_doc):
         try:
             gate.check(src)  # robots and terms, as at every acquisition
+        except bandwidth.BandwidthStop:
+            raise
         except access.TermsChanged as exc:
             reasons.append(f"terms changed: {exc}")
             continue
-        except (RuntimeError, PermissionError, ValueError) as exc:
-            reasons.append(f"robots or terms unreadable for {src['id']}: {exc}")
-            continue
-        for host, want in ((r["host"], r["sha256"]) for r in src.get("robots_reviewed") or []):
-            got = access.sha256_text(gate.robots_text.get(host, ""))
-            if got != want:
-                reasons.append(f"robots.txt of {host} changed since review (SHA-256 {got[:12]} vs reviewed {want[:12]})")
+        except Exception as exc:  # unreadable robots or terms, or the network: a failure, not a change
+            raise RecheckFailed(f"{src['id']}: {type(exc).__name__}: {exc}") from exc
+        reviewed = {r["host"]: r["sha256"] for r in src.get("robots_reviewed") or []}
         for host in src["hosts"]:
-            us = [u for u in last_urls if urlparse(u).netloc == host]
-            reasons += [f"{host}: AI-agent rule: {x}" for x in J.ai_agent_block(gate.robots_text.get(host, ""), us)] if us else []
+            got = access.sha256_text(gate.robots_text.get(host, ""))
+            if host not in reviewed:
+                reasons.append(f"robots.txt of {host} has no reviewed hash in pipeline/law/sources.json (fail closed)")
+            elif got != reviewed[host]:
+                reasons.append(f"robots.txt of {host} changed since review (SHA-256 {got[:12]} vs reviewed {reviewed[host][:12]})")
+            us = [u for u in urls if urlparse(u).netloc == host]
+            reasons += [f"{host}: AI-agent rule: {x}" for x in access.ai_agent_block(gate.robots_text.get(host, ""), us)] if us else []
     return reasons
+
+
+def planned_urls(j: dict) -> list[str]:
+    """URLs the jurisdiction's config names (generic adapters; PA and NH name theirs in their curated files)."""
+    out = [u for doc in j.get("statutes", []) for u in (doc.get("urls") or [doc["url"]])]
+    if j["adapter"] == "pa":
+        cur = json.loads((HERE / "pa_curated.json").read_text())
+        out += [st["url"] for st in cur["statutes"]] + [a["url"] for a in cur.get("enacted_acts", {}).get("acts", [])]
+    if j["adapter"] == "nh":
+        cur = json.loads((HERE / "nh_curated.json").read_text())
+        out += [st["url"] for st in cur["statutes"]] + [cur["bill_table"]["url"]]
+    return out
 
 
 def demoted_snapshot(j: dict, prev: dict, date: str, reasons: list[str]) -> dict:
     """The jurisdiction's snapshot for `date` after a demotion: no records carried over as current, every item
-    limited with the reason, the previous snapshot kept in history."""
+    limited with the reason, the previous snapshot kept in history. A repeated demotion keeps the original tier and
+    the last snapshot before the first demotion."""
     why = "; ".join(reasons)
     items = {k: {"status": "limited", "note": f"demoted on {date}: {why}; re-review the source in pipeline/law/sources.json"}
              for k in ("zoning_enabling_statutes", "enacted_reforms", "introduced_bills", "drafting_rules", "reach_map")}
+    before = prev["coverage"].get("demoted")
     return {"schema_version": 1, "kind": "glassbox.law_snapshot", "jurisdiction": prev["jurisdiction"], "snapshot_date": date, "law_package_version": law_version(),
             "sources": prev["sources"], "records": {k: [] for k in prev["records"]},
-            "coverage": {"tier": coverage_tier(items), "items": items, "demoted": {"date": date, "from_tier": prev["coverage"]["tier"], "previous_snapshot": prev["snapshot_date"], "reason": why}}}
+            "coverage": {"tier": coverage_tier(items), "items": items, "demoted": {"date": date, "from_tier": before["from_tier"] if before else prev["coverage"]["tier"],
+                                                                                  "previous_snapshot": before["previous_snapshot"] if before else prev["snapshot_date"], "reason": why}}}
 
 
 def write_snapshot(st: str, date: str, snap: dict, prov: dict | None = None) -> None:
     out = LAW / st / date
+    if (out / "snapshot.json").exists():
+        raise FileExistsError(f"{out}/snapshot.json exists: a dated snapshot is never overwritten")
     out.mkdir(parents=True, exist_ok=True)
     body = dumps(snap)
     (out / "snapshot.json").write_text(body)
@@ -213,20 +268,27 @@ def cmd_run(date: str, only: set[str] | None, dry: bool) -> int:
     report = {"date": date, "config": cfg, "jurisdictions": {}}
     gate = access.Gate()
     rc = 0
+    demotions = 0
     for j in J.load_config()["jurisdictions"]:
         st = j["abbr"].lower()
         if (only and j["abbr"] not in only) or j["adapter"] == "limited" or not due(j, cfg, date):
             continue
         prev_date = json.loads((LAW / st / "latest.json").read_text())["snapshot_date"] if (LAW / st / "latest.json").exists() else None
-        if prev_date == date:
-            continue
+        if prev_date == date or (LAW / st / date / "snapshot.json").exists():
+            continue  # this date's snapshot exists: history is never overwritten
         prov = json.loads((LAW / st / prev_date / "provenance.json").read_text()) if prev_date else {"downloads": []}
         try:
-            reasons = recheck(j, sources_doc, gate, [d["url"] for d in prov["downloads"]])
+            reasons = recheck(j, sources_doc, gate, [d["url"] for d in prov["downloads"]] + planned_urls(j))
         except bandwidth.BandwidthStop as exc:
             report["jurisdictions"][j["abbr"]] = {"result": "deferred", "detail": str(exc)[:300]}
             print(f"{j['abbr']}: deferred ({exc})")
             break
+        except RecheckFailed as exc:
+            J.record_status(j["abbr"], date, False, f"re-check failed: {exc}")
+            report["jurisdictions"][j["abbr"]] = {"result": "failed", "detail": str(exc)[:300]}
+            print(f"{j['abbr']}: re-check FAILED (kept the current snapshot): {exc}")
+            rc = 1
+            continue
         if dry:
             report["jurisdictions"][j["abbr"]] = {"result": "due", "recheck": reasons or "pass"}
             print(f"{j['abbr']}: due; re-check {'pass' if not reasons else 'DEMOTE: ' + '; '.join(reasons)}")
@@ -237,6 +299,7 @@ def cmd_run(date: str, only: set[str] | None, dry: bool) -> int:
                            {"snapshot_date": date, "user_agent": access.http.USER_AGENT, "demoted": True, "reasons": reasons, "downloads": []})
             J.record_status(j["abbr"], date, True, "demoted: " + "; ".join(reasons))
             result = {"result": "demoted", "reasons": reasons}
+            demotions += 1
         else:
             try:
                 acquire(j, sources_doc, gate, date)
@@ -263,6 +326,9 @@ def cmd_run(date: str, only: set[str] | None, dry: bool) -> int:
     rep = LAW / "_review" / "repull"
     rep.mkdir(parents=True, exist_ok=True)
     (rep / f"{date}.json").write_text(dumps(report))
+    if rc == 0 and demotions:
+        print(f"law-repull: {demotions} jurisdiction(s) demoted; re-review their sources (exit 3)")
+        return 3  # a scheduled run alerts on a demotion
     return rc
 
 

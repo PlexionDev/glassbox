@@ -513,7 +513,7 @@
      "id": "NRS-278",
      "code": "NRS",
      "url": "https://www.leg.state.nv.us/NRS/NRS-278.html",
-     "split": "^NRS (278\\.\\d+)\\s+(.+)$"
+     "split": "^NRS (278\\.\\d+)\\s+([A-Z“\\\"].+)$"
     }
    ]
   },
