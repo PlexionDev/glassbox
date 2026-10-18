@@ -578,3 +578,5 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-17 | Claude Code / Claude Opus 5.5 | Merged stageD/e133 (E-133 rejected; D-167) | Branch reviewed; tests and golden green on the merge |
 | 2026-10-18 | Claude Code / Claude Opus 5.5 | make humming regenerated on the merged head (stale calibration-card input hash) | make humming; Rules Gate |
 | 2026-10-18 | Claude Code / Claude Opus 5.5 | D-168: cycle series stopped; runway plan (tuning stop Oct 25, freeze Nov 8); post-freeze list | Rules Gate |
+| 2026-10-18 | Claude Code / Claude Opus 5.5 | D-171: Model & Assumptions Overview drafted (docs/MODEL_ASSUMPTIONS_OVERVIEW.md) from committed sources; D-171 row | Numbers checked against cited files; banned-word scan; make test; make rules-check |
+| 2026-10-18 | Claude Code / Claude Opus 5.5 | D-171 review fixes (code-reviewer, read-only, no-inspection rule respected): Sobol order claim, district-sum claim removed, bill run IDs, HB 2185 parking flag, HCD terms, freeze markers extended, restricted-tool name removed | Re-scan of banned words; make test; make rules-check |
