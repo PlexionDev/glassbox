@@ -213,7 +213,10 @@ def one_way(errs: list[dict]) -> dict:
     gm = sum(sum(v) for v in g.values()) / N
     ssb = sum(len(v) * (mean[s] - gm) ** 2 for s, v in g.items())
     ssw = sum(sum((x - mean[s]) ** 2 for x in v) for s, v in g.items())
-    msb, msw = ssb / (K - 1), ssw / (N - K)
+    msw = ssw / (N - K) if N > K else 0.0
+    if K < 2:  # one state: no between-state information
+        return {"states": K, "n": N, "tau2": 0.0, "sigma2": msw, "n0": float(N), "state_means": mean}
+    msb = ssb / (K - 1)
     n0 = (N - sum(len(v) ** 2 for v in g.values()) / N) / (K - 1)
     return {"states": K, "n": N, "tau2": max(0.0, (msb - msw) / n0), "sigma2": msw, "n0": n0, "state_means": mean}
 
@@ -259,7 +262,7 @@ def pooled_quantile(shift: float, variance: float, pool: list[float], p: float) 
     """Quantile p of shift + sqrt(variance) z + w, w uniform over `pool` (a normal mixture), by bisection.
     With zero variance, the pool's own quantile (linear interpolation, as humming._q) plus the shift."""
     xs = sorted(pool)
-    if variance <= 0:
+    if variance <= 1e-12:  # sd below 1e-6: treat as zero (the bisection would return a step quantile)
         k = (len(xs) - 1) * p
         lo, hi = math.floor(k), math.ceil(k)
         return shift + xs[lo] + (xs[hi] - xs[lo]) * (k - lo)
@@ -282,8 +285,9 @@ def pooling_adopted() -> bool:
 
 
 def pooled_holdout_ranges(train: list[dict], feats) -> dict:
-    """The state-pooled ranges scored the way criterion 1 scores the current ones (E-119): every component is refitted
-    without the held-out unit. Hide-one-state: fit and components on the other states; the county's state has no
+    """The state-pooled ranges scored the way criterion 1 scores the current ones (E-119): every range component (the
+    ratio fit, P, the within variance, the shift and the within pool) is refitted without the held-out unit; the model
+    choice and the density-class cutoffs come from all training counties, as before E-119. Hide-one-state: fit and components on the other states; the county's state has no
     evidence (shift 0, variance P). Hide-one-county: fit and components without the county; its state keeps its
     other counties as evidence (shift and variance from them). y = the county's error from that fit minus the shift;
     a unit is scored only when its class pool has at least 5 within-state errors (as humming.loo_rows)."""

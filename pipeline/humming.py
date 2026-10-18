@@ -309,6 +309,8 @@ def loo_rows(lots: dict) -> list[dict]:
                 v[1 + i] += 1 if lo <= r["y"] <= hi else 0
                 rel[L].append(math.exp(hi) - math.exp(lo))
         n = len(rows)
+        if not n:
+            raise ValueError(f"{key}: production_ranges has no rows")
         ci = cluster_ci(list(clusters.values()), [1, 2], key)
         return (n, len(clusters), sum(v[1] for v in clusters.values()) / n, sum(v[2] for v in clusters.values()) / n, ci,
                 {"50": r3(median(rel[0.5])), "80": r3(median(rel[0.8]))})

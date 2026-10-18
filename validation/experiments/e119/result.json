@@ -468,7 +468,7 @@
  },
  "headlines_pa_nh_five_year": {
   "PA_off": {
-   "run_id": "367785cc1da5",
+   "run_id": "e2489639e45c",
    "baseline": {
     "p10": 119061,
     "p50": 136542,
@@ -488,27 +488,27 @@
    "eligible_lots_sum_of_county_p50": 3269960
   },
   "PA_on": {
-   "run_id": "d018b96c2843",
+   "run_id": "c12ee6cd63f3",
    "baseline": {
     "p10": 119061,
     "p50": 136542,
     "p90": 167130
    },
    "adu_benchmark": {
-    "p10": 2080,
-    "p50": 3665,
-    "p90": 6163
+    "p10": 2077,
+    "p50": 3655,
+    "p90": 6192
    },
    "missing_middle_benchmark": {
-    "p10": 3634,
-    "p50": 6549,
-    "p90": 10706
+    "p10": 3636,
+    "p50": 6536,
+    "p90": 10673
    },
    "eligible_lots_national_estimate_counties": 59,
-   "eligible_lots_sum_of_county_p50": 3231303
+   "eligible_lots_sum_of_county_p50": 3231606
   },
   "NH_off": {
-   "run_id": "b3e660ca27ac",
+   "run_id": "7a9a1406b4aa",
    "baseline": {
     "p10": 21279,
     "p50": 26790,
@@ -528,7 +528,7 @@
    "eligible_lots_sum_of_county_p50": 409951
   },
   "NH_on": {
-   "run_id": "780bd5b3ef81",
+   "run_id": "fa76ff571028",
    "baseline": {
     "p10": 21279,
     "p50": 26790,
@@ -536,31 +536,31 @@
    },
    "adu_benchmark": {
     "p10": 14,
-    "p50": 26,
+    "p50": 25,
     "p90": 47
    },
    "missing_middle_benchmark": {
-    "p10": 455,
-    "p50": 913,
-    "p90": 1612
+    "p10": 450,
+    "p50": 914,
+    "p90": 1606
    },
    "eligible_lots_national_estimate_counties": 10,
-   "eligible_lots_sum_of_county_p50": 409296
+   "eligible_lots_sum_of_county_p50": 409578
   }
  },
  "median_moves": {
-  "PA_adu_benchmark_p50": -0.0129,
-  "PA_missing_middle_benchmark_p50": -0.0144,
+  "PA_adu_benchmark_p50": -0.0156,
+  "PA_missing_middle_benchmark_p50": -0.0164,
   "PA_baseline_p50": 0.0,
-  "NH_adu_benchmark_p50": 0.0,
-  "NH_missing_middle_benchmark_p50": -0.0011,
+  "NH_adu_benchmark_p50": -0.0385,
+  "NH_missing_middle_benchmark_p50": 0.0,
   "NH_baseline_p50": 0.0
  },
  "width_ratios": {
-  "PA_adu_benchmark_p10_p90": 0.9913,
-  "PA_missing_middle_benchmark_p10_p90": 0.991,
+  "PA_adu_benchmark_p10_p90": 0.999,
+  "PA_missing_middle_benchmark_p10_p90": 0.9861,
   "NH_adu_benchmark_p10_p90": 1.0,
-  "NH_missing_middle_benchmark_p10_p90": 1.0017
+  "NH_missing_middle_benchmark_p10_p90": 1.0009
  },
  "tolerances": {
   "county_nominal": 0.03,
@@ -574,9 +574,9 @@
   "T2_state_interval_scores_improve": true,
   "N1_county_coverage_in_band_and_within_0_03": true,
   "N2_county_interval_scores_within_5pct": true,
-  "N3_pa_nh_medians_within_2pct_baseline_unchanged": true,
+  "N3_pa_nh_medians_within_2pct_baseline_unchanged": false,
   "N4_widths_not_inflated": true
  },
- "passes_all": true,
- "decision": "ADOPT"
+ "passes_all": false,
+ "decision": "REJECT: production unchanged"
 }

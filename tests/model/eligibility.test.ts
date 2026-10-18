@@ -110,3 +110,15 @@ test("E-119 state pooling: the shift moves the median and the between-state vari
   assert.ok(Math.abs(Math.log(r.p90 / r.p10) - 0.2563) < 0.02, String(Math.log(r.p90 / r.p10)));
   assert.ok(Math.abs(Math.log(r.p50 / 100000)) < 0.01);
 });
+
+test("E-119 amendment: a shared state draw moves every county together", () => {
+  const within = { rural: [0], suburban: [0], urban: [0] };
+  const z = new Float64Array([1, -1, 0.5]);
+  const sp = { shift: 0, variance: 0.04, withinErrorsByClass: within, z };
+  const a = eligibleLots(county({ density: 30 }), { ...s, statePooling: sp }, 3, 9);
+  const b = eligibleLots(county({ density: 30, acsDetached: 50000 }), { ...s, statePooling: sp }, 3, 10);
+  for (let d = 0; d < 3; d++) {
+    assert.ok(Math.abs(a.draws[d]! - 100000 * Math.exp(0.2 * z[d]!)) < 1e-6);
+    assert.ok(Math.abs(b.draws[d]! / a.draws[d]! - 0.5) < 1e-9);
+  }
+});

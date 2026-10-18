@@ -64,7 +64,10 @@ export interface EligibilitySettings {
   /** E-119 (D-153, D-136): when set, a national estimate's log error is shift + sqrt(variance)·z + w — the run
    *  state's partially pooled shift and its remaining variance (a state with no validation county: shift 0 and the
    *  between-state variance), z standard normal, w from the class's within-state errors — instead of lotErrorsByClass. */
-  statePooling?: { shift: number; variance: number; withinErrorsByClass: Record<DensityClass, number[]> };
+  statePooling?: { shift: number; variance: number; withinErrorsByClass: Record<DensityClass, number[]>;
+    /** One standard-normal draw per draw index, shared by every county of the run state (the shift is common to a
+     *  state's counties, so it must not average out of state totals; E-119 amendment). Drawn per county if absent. */
+    z?: Float64Array };
 }
 
 export interface EligibleLots {
@@ -151,7 +154,8 @@ export function eligibleLots(inp: EligibilityInput, s: EligibilitySettings, draw
     const sd = Math.sqrt(Math.max(0, sp.variance));
     for (let d = 0; d < draws; d++) {
       const w = errs[randInt(rng, errs.length)]!;
-      lots[d] = inp.acsDetached * Math.exp(sp.shift + sample({ type: "normal", mean: 0, sd }, 0, rng) + w);
+      const z = sp.z ? sp.z[d]! : sample({ type: "normal", mean: 0, sd: 1 }, 0, rng);
+      lots[d] = inp.acsDetached * Math.exp(sp.shift + sd * z + w);
     }
   } else for (let d = 0; d < draws; d++) lots[d] = inp.acsDetached * Math.exp(errs[randInt(rng, errs.length)]!);
   return { draws: lots, roomShare: room, confidence: cls === "urban" ? "low" : "medium", densityClass: cls, basis: "national estimate" };

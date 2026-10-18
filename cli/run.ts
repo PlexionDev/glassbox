@@ -40,6 +40,8 @@ import {
   conditionMultipliers,
   eligibleLots,
   type EligibilitySettings,
+  makeRng,
+  sample,
   roomShareCentral,
   zoningShare,
   estimatePersistence,
@@ -781,7 +783,11 @@ async function main(): Promise<void> {
     const sp = validation.lot_count.state_pooling;
     if (!sp) throw new Error("validation/eligible_lots_validation.json has no lot_count.state_pooling — run `make validate`");
     const own = Object.values(sp.states).find((x) => x.fips === stateFips);
-    return { shift: own?.shift ?? 0, variance: own?.variance ?? sp.between_state_variance, withinErrorsByClass: byClass(sp.within_errors) };
+    // One state-shift draw per draw index, shared by all the state's counties (E-119 amendment, D-153).
+    const zRng = makeRng((seed + 104729) >>> 0);
+    const z = new Float64Array(draws);
+    for (let d = 0; d < draws; d++) z[d] = sample({ type: "normal", mean: 0, sd: 1 }, 0, zRng);
+    return { shift: own?.shift ?? 0, variance: own?.variance ?? sp.between_state_variance, withinErrorsByClass: byClass(sp.within_errors), z };
   })();
   const special = param(elig, "eligible_special_case_factor").distribution as { type: "uniform"; min: number; max: number };
   // Lot-room model: intercept, ln(density) and, when the chosen model has it, the pre-1940 share (else 0).
