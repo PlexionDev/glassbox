@@ -109,6 +109,7 @@ Add the leading-indicator layer; keep only signals that improve held-out forecas
 
 ### Stage G — Final test and freeze
 - Score the **locked county test set once** (`make final-accuracy`).
+- **Then, and only then, score E-106** (D-144): the California ADU year-to-year term on the locked 2024–2025 county-years (`GLASSBOX_ADU_TRANSFER_DIR=… node cli/adu-transfer.ts --e106-locked-test validation/experiments/e106/locked_test.json`, which refuses before `validation/final_accuracy.json` exists). Its result never changes the frozen model or the published locked-set score; a pass only allows proposing the term for a post-freeze release.
 - Publish the **calibration card:** coverage, bias by county type, retrocast table (tuning vs fresh cases marked), placebo results, case count stated plainly, known weaknesses (e.g., ADU uptake) with their tested errors.
 - **MODEL FREEZE (3F):** tag the run IDs; from here, bug fixes only, each logged with before/after; Phases 4–8 use frozen outputs.
 

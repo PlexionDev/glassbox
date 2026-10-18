@@ -1,0 +1,254 @@
+{
+ "experiment": "E-106",
+ "decision": "D-144",
+ "question": "Is a general year-to-year ADU variation term testable on Oregon and New Hampshire place-years after E-100's evidence windows, outside every locked and sealed set?",
+ "values_read": "none: counts of rows by state, year and measure only; place names only to count distinct places",
+ "minimum_fixed_before_counting": {
+  "states": 2,
+  "later_years_per_state": 1,
+  "place_years_per_state": 10,
+  "places_per_state": 5
+ },
+ "locked_set": "validation/locked_test_set.json holds California ADU rows only (adu_uptake, demand, eligible_lots, fees, lot_room, sibling_zoning; adu_uptake_final_test: California hold-out counties and every California county in [2024, 2025]); no Oregon or New Hampshire row is locked",
+ "sealed_set": "validation/sealed_county_years.json: Wake and Durham (NC), Kent (MI), Spokane (WA), Montana; no Oregon or New Hampshire county",
+ "used_by_earlier_experiments": {
+  "OR": {
+   "2021-2023": "E-100 cells and leave-one-state-out check; E-017-E-022 transfer test; E-060/E-065 place checks"
+  },
+  "NH": {
+   "2018-2019": "NH 2017 retrocast outcome (scored, tuning)",
+   "2020-2022": "E-100 cells and check; E-017-E-022; E-060/E-065"
+  }
+ },
+ "rows_by_state_year_measure": [
+  {
+   "state": "NH",
+   "year": 2016,
+   "measure": "completed",
+   "rows": 1
+  },
+  {
+   "state": "NH",
+   "year": 2016,
+   "measure": "permits_issued",
+   "rows": 3
+  },
+  {
+   "state": "NH",
+   "year": 2017,
+   "measure": "permits_issued",
+   "rows": 5
+  },
+  {
+   "state": "NH",
+   "year": 2018,
+   "measure": "permits_issued",
+   "rows": 2
+  },
+  {
+   "state": "NH",
+   "year": 2019,
+   "measure": "permits_issued",
+   "rows": 3
+  },
+  {
+   "state": "NH",
+   "year": 2020,
+   "measure": "permits_issued",
+   "rows": 4
+  },
+  {
+   "state": "NH",
+   "year": 2021,
+   "measure": "approved_by_ZBA",
+   "rows": 1
+  },
+  {
+   "state": "NH",
+   "year": 2021,
+   "measure": "other",
+   "rows": 1
+  },
+  {
+   "state": "NH",
+   "year": 2021,
+   "measure": "permits_issued",
+   "rows": 4
+  },
+  {
+   "state": "NH",
+   "year": 2022,
+   "measure": "completed",
+   "rows": 1
+  },
+  {
+   "state": "NH",
+   "year": 2022,
+   "measure": "other",
+   "rows": 1
+  },
+  {
+   "state": "NH",
+   "year": 2022,
+   "measure": "permits_issued",
+   "rows": 6
+  },
+  {
+   "state": "NH",
+   "year": 2023,
+   "measure": "completed",
+   "rows": 1
+  },
+  {
+   "state": "NH",
+   "year": 2023,
+   "measure": "other",
+   "rows": 2
+  },
+  {
+   "state": "NH",
+   "year": 2023,
+   "measure": "permits_issued",
+   "rows": 5
+  },
+  {
+   "state": "NH",
+   "year": 2024,
+   "measure": "completed",
+   "rows": 1
+  },
+  {
+   "state": "NH",
+   "year": 2024,
+   "measure": "other",
+   "rows": 1
+  },
+  {
+   "state": "NH",
+   "year": 2024,
+   "measure": "permits_issued",
+   "rows": 5
+  },
+  {
+   "state": "NH",
+   "year": 2025,
+   "measure": "completed",
+   "rows": 1
+  },
+  {
+   "state": "NH",
+   "year": 2025,
+   "measure": "permits_issued",
+   "rows": 4
+  },
+  {
+   "state": "OR",
+   "year": 2018,
+   "measure": "reported",
+   "rows": 49
+  },
+  {
+   "state": "OR",
+   "year": 2019,
+   "measure": "reported",
+   "rows": 49
+  },
+  {
+   "state": "OR",
+   "year": 2020,
+   "measure": "reported",
+   "rows": 49
+  },
+  {
+   "state": "OR",
+   "year": 2021,
+   "measure": "no_data",
+   "rows": 5
+  },
+  {
+   "state": "OR",
+   "year": 2021,
+   "measure": "reported",
+   "rows": 52
+  },
+  {
+   "state": "OR",
+   "year": 2022,
+   "measure": "no_data",
+   "rows": 5
+  },
+  {
+   "state": "OR",
+   "year": 2022,
+   "measure": "reported",
+   "rows": 53
+  },
+  {
+   "state": "OR",
+   "year": 2023,
+   "measure": "reported",
+   "rows": 57
+  }
+ ],
+ "later_than_e100": {
+  "OR": {
+   "e100_window": [
+    2021,
+    2023
+   ],
+   "years_in_files": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+   ],
+   "later_place_years_all_measures": 0,
+   "later_sealed": 0,
+   "later_locked": 0,
+   "eligible_place_years": 0,
+   "eligible_places": 0,
+   "eligible_years": [],
+   "eligible_by_year": {}
+  },
+  "NH": {
+   "e100_window": [
+    2020,
+    2022
+   ],
+   "years_in_files": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "later_place_years_all_measures": 20,
+   "later_sealed": 0,
+   "later_locked": 0,
+   "eligible_place_years": 14,
+   "eligible_places": 7,
+   "eligible_years": [
+    2023,
+    2024,
+    2025
+   ],
+   "eligible_by_year": {
+    "2023": 5,
+    "2024": 5,
+    "2025": 4
+   }
+  }
+ },
+ "states_meeting_minimum": [
+  "NH"
+ ],
+ "feasible": false,
+ "conclusion": "NOT FEASIBLE: OR: 0 eligible later place-years from 0 places in no years; NH: 14 eligible later place-years from 7 places in [2023, 2024, 2025] (minimum 2 states with 10 place-years from 5 places each). Oregon's DLCD file ends in 2023, the last year E-100 used."
+}
