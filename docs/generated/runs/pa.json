@@ -2,7 +2,7 @@
  "assumptions_versions": [
   "baseline-v1",
   "benchmarks-v0",
-  "demographics-v1",
+  "demographics-v2",
   "eligibility-v3",
   "hazards-v1",
   "scenarios-v1",
@@ -178,11 +178,11 @@
  },
  "reproduce": {
   "command": "make setup && make data && node cli/run.ts --state 42",
-  "model_code_sha256": "2043660522184ebc",
+  "model_code_sha256": "99eac08e40e383d7",
   "assumptions_versions": [
    "baseline-v1",
    "benchmarks-v0",
-   "demographics-v1",
+   "demographics-v2",
    "eligibility-v3",
    "hazards-v1",
    "scenarios-v1",
@@ -367,7 +367,7 @@
   ],
   "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
  },
- "run_id": "85c657ee06a7",
+ "run_id": "19a32886c102",
  "scenarios": [
   {
    "counties": [
@@ -4863,8 +4863,8 @@
  },
  "_extract": {
   "what": "fields of the full run that the generated briefs read (pipeline/briefs.py --extract); same JSON Pointers as the full run",
-  "full_run_bytes": 8419587,
-  "full_run_sha256": "db533bc083ab10628ef04b2a14acf56d04204372a50b33cbcea01e103249e7d0",
+  "full_run_bytes": 8419554,
+  "full_run_sha256": "47f7eb5dde34184df20236aa0cd8fd68e8a45f5c294ff1876a005ca431229401",
   "remake": "make briefs-runs"
  }
 }

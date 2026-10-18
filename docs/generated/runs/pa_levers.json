@@ -682,7 +682,7 @@
  "assumptions_versions": [
   "baseline-v1",
   "benchmarks-v0",
-  "demographics-v1",
+  "demographics-v2",
   "eligibility-v3",
   "hazards-v1",
   "scenarios-v1",
@@ -2866,11 +2866,11 @@
  "outcome": "housing units authorized by building permits (Census BPS); scenarios are relative to current law",
  "reproduce": {
   "command": "make setup && make data && node cli/run.ts --state 42 --commercial-by-right tx --lot-size-cap tx_sb15 --approval-clock wy_hb2 --single-stair mt_sb213 --manufactured road301 --office-conversion cap_pdcp",
-  "model_code_sha256": "2043660522184ebc",
+  "model_code_sha256": "99eac08e40e383d7",
   "assumptions_versions": [
    "baseline-v1",
    "benchmarks-v0",
-   "demographics-v1",
+   "demographics-v2",
    "eligibility-v3",
    "hazards-v1",
    "scenarios-v1",
@@ -3057,7 +3057,7 @@
   ],
   "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
  },
- "run_id": "1aca7cf5ddae",
+ "run_id": "6d5bff191751",
  "single_stair_scenario": {
   "channels_five_year": {
    "cost": {
@@ -3798,8 +3798,8 @@
  },
  "_extract": {
   "what": "fields of the full run that the generated briefs read (pipeline/briefs.py --extract); same JSON Pointers as the full run",
-  "full_run_bytes": 8700250,
-  "full_run_sha256": "2da87b38de3c062bf7c230aaeab58baf70c087855bbb5c35e00312288c609302",
+  "full_run_bytes": 8700217,
+  "full_run_sha256": "da73afa6ffbad40cf10e233242e1fb610220b9393047106948dbcb97e02fbccb",
   "remake": "make briefs-runs"
  }
 }

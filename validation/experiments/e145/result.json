@@ -1,0 +1,208 @@
+{
+ "id": "E-145",
+ "gates": {
+  "T_fresh_65_74_80_in_70_90_or_up_by_1se": true,
+  "NW1_75plus_80_no_worse_than_placebo_se": true,
+  "NW2_50pct_both_rows_no_worse_than_placebo_se": true,
+  "NW3_interval_score_both_rows_both_levels_no_worse_than_placebo_se": true,
+  "NW4_other_calibration_rows_unchanged": true,
+  "NW5_net_homes_and_long_range_medians_within_2pct_or_2": true,
+  "NW6_D062_county_balances_within_2pct_or_2": true,
+  "NW7_goldens_only_release_fields_and_top_drivers_unchanged": true
+ },
+ "adopt": true,
+ "failures": {
+  "NW4": [],
+  "NW5": [],
+  "NW6": []
+ },
+ "reported_not_gating": {
+  "long_range_flag_counts_outside_10pct_or_2": [
+   "PA fee_companion_documented_fees.faster.lower_districts.short_term_shortage: 29 -> 33"
+  ],
+  "speed_multipliers_before_after": {
+   "PA": [
+    {
+     "slower": {
+      "65_74": 0.8,
+      "75_84": 0.8,
+      "85_plus": 0.774
+     },
+     "faster": {
+      "65_74": 1.4,
+      "75_84": 1.3,
+      "85_plus": 1.29
+     }
+    },
+    {
+     "slower": {
+      "65_74": 0.799,
+      "75_84": 0.799,
+      "85_plus": 0.774
+     },
+     "faster": {
+      "65_74": 1.402,
+      "75_84": 1.299,
+      "85_plus": 1.29
+     }
+    }
+   ],
+   "NH": [
+    {
+     "slower": {
+      "65_74": 0.8,
+      "75_84": 0.8,
+      "85_plus": 0.774
+     },
+     "faster": {
+      "65_74": 1.4,
+      "75_84": 1.3,
+      "85_plus": 1.29
+     }
+    },
+    {
+     "slower": {
+      "65_74": 0.799,
+      "75_84": 0.799,
+      "85_plus": 0.774
+     },
+     "faster": {
+      "65_74": 1.402,
+      "75_84": 1.299,
+      "85_plus": 1.29
+     }
+    }
+   ]
+  },
+  "N5_strict_E128_version": false
+ },
+ "primary_rows": {
+  "65_74_to_75_84": {
+   "before": {
+    "coverage_80": 0.2765,
+    "ci95_80": [
+     0.133,
+     0.392
+    ],
+    "coverage_50": 0.1382,
+    "ci95_50": [
+     0.065,
+     0.209
+    ],
+    "interval_score_80": 0.5703,
+    "interval_score_50": 0.2995
+   },
+   "candidate": {
+    "coverage_80": 0.7604,
+    "ci95_80": [
+     0.708,
+     0.852
+    ],
+    "coverage_50": 0.4378,
+    "ci95_50": [
+     0.3,
+     0.579
+    ],
+    "interval_score_80": 0.3698,
+    "interval_score_50": 0.28
+   },
+   "coverage_change_se": {
+    "80": 0.0957,
+    "50": 0.1205
+   },
+   "unrounded_interval_score": {
+    "before": {
+     "80": 0.5703108405875897,
+     "50": 0.2994966602521732
+    },
+    "candidate": {
+     "80": 0.36984095394207117,
+     "50": 0.2800279410137912
+    }
+   }
+  },
+  "75_plus_to_85_plus": {
+   "before": {
+    "coverage_80": 0.765,
+    "ci95_80": [
+     0.746,
+     0.787
+    ],
+    "coverage_50": 0.4793,
+    "ci95_50": [
+     0.395,
+     0.516
+    ],
+    "interval_score_80": 0.6165,
+    "interval_score_50": 0.3985
+   },
+   "candidate": {
+    "coverage_80": 0.7834,
+    "ci95_80": [
+     0.759,
+     0.815
+    ],
+    "coverage_50": 0.4931,
+    "ci95_50": [
+     0.412,
+     0.524
+    ],
+    "interval_score_80": 0.6121,
+    "interval_score_50": 0.3969
+   },
+   "coverage_change_se": {
+    "80": 0.0071,
+    "50": 0.0078
+   },
+   "unrounded_interval_score": {
+    "before": {
+     "80": 0.616541004656193,
+     "50": 0.39845146760320904
+    },
+    "candidate": {
+     "80": 0.6121247306688663,
+     "50": 0.39693223041628095
+    }
+   }
+  }
+ },
+ "placebo_tolerances": {
+  "65_74_to_75_84": {
+   "coverage_80": 0.182,
+   "coverage_50": 0.1325,
+   "interval_score_80": 0.1427,
+   "interval_score_50": 0.1049,
+   "counties": 334
+  },
+  "75_plus_to_85_plus": {
+   "coverage_80": 0.0119,
+   "coverage_50": 0.0197,
+   "interval_score_80": 0.0102,
+   "interval_score_50": 0.0076,
+   "counties": 334
+  }
+ },
+ "headlines": {
+  "PA": {
+   "net_homes_p50": [
+    166725,
+    166725
+   ],
+   "state_releases_sum_county_p50": [
+    227488,
+    201439
+   ]
+  },
+  "NH": {
+   "net_homes_p50": [
+    25942,
+    25942
+   ],
+   "state_releases_sum_county_p50": [
+    24004,
+    20931
+   ]
+  }
+ },
+ "before_ref_for_humming": "0197efa"
+}

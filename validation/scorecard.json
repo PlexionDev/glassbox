@@ -1,9 +1,9 @@
 {
- "generated": "2026-10-18T11:25:20",
+ "generated": "2026-10-18T12:54:37",
  "run_ids": {
-  "42": "85c657ee06a7",
+  "42": "19a32886c102",
   "42_counties": 67,
-  "33": "ab650774f29e",
+  "33": "97f48db70537",
   "33_counties": 10
  },
  "rows": [
@@ -61,29 +61,29 @@
   },
   {
    "area": "Range honesty",
-   "metric": "Releases, owners 65–74 → 75–84: fresh-state counties inside the 80% range production draws (FL, OH, MN, AZ; E-128)",
+   "metric": "Releases, owners 65–74 → 75–84: held-out counties inside the 80% range production draws (FL, OH, MN, AZ, leave-one-state-out; in the production fit since E-145; fresh-state test VT, NE, OK, NM in validation/experiments/e145)",
    "target": "70–90%",
-   "value": 0.206,
-   "status": "misses",
+   "value": 0.786,
+   "status": "meets",
    "source": "validation/release_validation_states.json",
    "detail": {
-    "04": 0.067,
-    "12": 0.149,
-    "27": 0.253,
-    "39": 0.227
+    "04": 0.467,
+    "12": 0.493,
+    "27": 0.897,
+    "39": 0.955
    }
   },
   {
    "area": "Range honesty",
-   "metric": "Releases, owners 75+ → 85+: fresh-state counties inside the 80% range production draws (FL, OH, MN, AZ; E-128)",
+   "metric": "Releases, owners 75+ → 85+: held-out counties inside the 80% range production draws (FL, OH, MN, AZ, leave-one-state-out; in the production fit since E-145; fresh-state test VT, NE, OK, NM in validation/experiments/e145)",
    "target": "70–90%",
-   "value": 0.879,
+   "value": 0.883,
    "status": "meets",
    "source": "validation/release_validation_states.json",
    "detail": {
     "04": 0.8,
     "12": 0.866,
-    "27": 0.816,
+    "27": 0.828,
     "39": 0.966
    }
   },
@@ -575,28 +575,28 @@
    "area": "Speed",
    "metric": "Full state build, command line (production draws, sensitivity panel computed)",
    "target": "PA build < 2 min (Paul, D-064 amendment)",
-   "value": 27.2,
+   "value": 50.2,
    "status": "meets",
    "source": "outputs/profile/profile_<fips>.json (`make profile`)",
    "detail": {
     "42": {
-     "total_s": 27.2,
+     "total_s": 50.2,
      "draws": 5000,
-     "peak_rss_mb": 1593,
+     "peak_rss_mb": 1487,
      "slowest_phase": {
-      "phase": "long-range context",
-      "ms": 13312,
-      "heap_mb": 89
+      "phase": "sensitivity panel (tornado, fit window, variance shares)",
+      "ms": 24691,
+      "heap_mb": 159
      }
     },
     "33": {
-     "total_s": 9.3,
+     "total_s": 17.6,
      "draws": 5000,
-     "peak_rss_mb": 984,
+     "peak_rss_mb": 982,
      "slowest_phase": {
-      "phase": "long-range context",
-      "ms": 5103,
-      "heap_mb": 82
+      "phase": "sensitivity panel (tornado, fit window, variance shares)",
+      "ms": 8562,
+      "heap_mb": 88
      }
     }
    }

@@ -391,7 +391,7 @@ def release_rows(rel: dict) -> list[dict]:
             by += f" [80% as published (full-support range): {co['share_of_counties_within_model_range']}]"
             out.append(_row("held-out state", "2010 to 2020", by, src + " holdout", n, len(cl), sum(v[1] for v in cl.values()) / n,
                             sum(v[2] for v in cl.values()) / n, ci[0], ci[1], None, w, gating=True,
-                            note=f"range = the one production draws, per county (D-158 amendment: measurement corrected, production unchanged): "
+                            note=f"range = the one production draws, per county (D-158 amendment: measurement corrected; production ranges since E-145, D-187): "
                                  f"each band's rate from its own triangular, drawn independently as production does (times a county term if one is set); "
                                  f"{ho['mechanism']}; 'as published' = the earlier figure, the triangulars' full support with every band at one end "
                                  f"(not an 80% range): {co['share_of_counties_within_model_range']}; width in log units of the share still owning; independent cases = states"))

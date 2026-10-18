@@ -48,5 +48,45 @@
    "coverage_50": 0.016
   },
   "retrocasts_is_over_actual": 0.4303
+ },
+ "release_rows": {
+  "placebo": "production vs production plus a null perturbation through the same release-range path: E-144's six-state scale factors with each state's log k sign drawn at random (balanced, seeded) and E-144's county spreads; same size as the candidate, no link to the state's outcomes",
+  "states": [
+   "AZ",
+   "FL",
+   "MN",
+   "NH",
+   "OH",
+   "PA"
+  ],
+  "signs": {
+   "AZ": 1,
+   "FL": -1,
+   "MN": -1,
+   "NH": 1,
+   "OH": 1,
+   "PA": -1
+  },
+  "seed": 145,
+  "commit": "run from the uncommitted tree on 85ee157; code committed in 0197efa (deterministic)",
+  "se": "one state-clustered SE (CR1, six clusters: weak) of the paired county change, per row and metric",
+  "scope": "valid for re-scalings and county terms of E-144's size on the release ranges; other mechanisms need their own placebo",
+  "tolerances": {
+   "65_74_to_75_84": {
+    "coverage_80": 0.182,
+    "coverage_50": 0.1325,
+    "interval_score_80": 0.1427,
+    "interval_score_50": 0.1049,
+    "counties": 334
+   },
+   "75_plus_to_85_plus": {
+    "coverage_80": 0.0119,
+    "coverage_50": 0.0197,
+    "interval_score_80": 0.0102,
+    "interval_score_50": 0.0076,
+    "counties": 334
+   }
+  },
+  "caveat": "not a true null: sign +1 states get E-144's fitted scale (tuned on these states), sign -1 its mirror, so the 65-74 values mix effect size with noise (wide); E-145's 65-74 spread (0.657) exceeds this placebo's scope (E-144's 0.244)"
  }
 }
