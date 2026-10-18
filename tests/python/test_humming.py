@@ -164,3 +164,48 @@ def test_provisional_levers_count_and_need_a_direction():
     r = humming.lever_row("x", "occupancy_coliving", _lever(provisional=True, direction="unknown"))
     assert r["provisional"] and r["status"] == "not met" and "unknown" in r["gap"]
     assert humming.lever_row("x", "occupancy_coliving", _lever(provisional=True))["status"] == "met"
+
+
+def test_cycle_bias_rows_are_reported_not_gating(made):
+    """E-108b (D-146): bias over the cycle (full, bust, expansion) beside the unchanged E-058 figure; status on E-058 only."""
+    c4 = json.loads((made / "humming.json").read_text())["criteria"][3]
+    cy = c4["cycle"]
+    assert cy["gating"] is False and "does not anticipate turns in the housing cycle" in c4["statement"]
+    windows = {r["window"] for r in cy["rows"]}
+    assert windows == {"full_cycle", "bust", "expansion", "e058_existing"}
+    e058 = {r["breakdown"]: r["median_signed_log_error"] for r in cy["rows"] if r["window"] == "e058_existing"}
+    parts = {p["part"].split(", ")[-1]: p["median_signed_log_error"] for p in c4["parts"] if p["part"].startswith("baseline five-year county totals")}
+    assert e058 == parts
+    for r in cy["rows"]:
+        lo, hi = r["ci95_state_cluster"]
+        assert lo <= r["median_signed_log_error"] <= hi and r["n_independent_cases_states"] > 0
+    bust = next(r for r in cy["rows"] if r["window"] == "bust" and r["breakdown"] == "overall")
+    assert set(bust["start_years"]) == set(range(2005, 2010))
+
+
+def test_cycle_statement_is_the_generated_one_everywhere():
+    """E-108b: the plain statement in the card and the model doc is the generated one, and X is the full-cycle figure."""
+    cyc = json.loads((ROOT / "validation/baseline_cycle_bias.json").read_text())
+    st = cyc["statement"]
+    full = cyc["windows"]["full_cycle"]["overall"]["median_signed_log_error"]
+    assert f"over the full cycle the bias is {full:+.3f}" in st
+    card = json.loads((ROOT / "validation/calibration_card.json").read_text())["baseline_cycle_statement"]
+    assert card["text"] == st and card["full_cycle"] == cyc["windows"]["full_cycle"]["overall"] and card["bust"] == cyc["windows"]["bust"]["overall"]
+    assert st in (ROOT / "docs/MODEL_AND_ASSUMPTIONS.md").read_text()
+
+
+def test_cycle_bias_sign_and_refusal(tmp_path):
+    from pipeline import cycle_bias
+    assert cycle_bias.le(110, 99) > 0 and cycle_bias.le(90, 99) < 0  # + = model too low
+    ci = cycle_bias.cluster_median_ci([0.1, 0.2, 0.3, 0.4], ["a", "a", "b", "b"], "t")
+    assert 0.1 <= ci[0] <= ci[1] <= 0.4
+    bad = tmp_path / "bt.json"
+    bad.write_text(json.dumps({"settings": {"origins": [2010]}, "rows": []}))
+    import sys
+    old = sys.argv
+    sys.argv = ["cycle_bias", "--rows", str(bad)]
+    try:
+        with pytest.raises(SystemExit):
+            cycle_bias.main()
+    finally:
+        sys.argv = old

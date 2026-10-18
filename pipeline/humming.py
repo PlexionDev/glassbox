@@ -62,6 +62,7 @@ INPUTS = [
     "validation/release_validation_states.json", "validation/e056_city_range_bins.json", "validation/sigma_calibration.json",
     "validation/calibration_card.json", "validation/retrocasts/fresh_cases.json", "validation/sensitivity_sobol.json",
     "validation/stress_tests.json", "validation/locked_test_set.json", "validation/e056_city_quantiles.json",
+    "validation/baseline_cycle_bias.json",
 ]
 COUNTY_BENCHMARK = "last3"  # D-146: the 3-year average at county level (Paul, 2026-10-17)
 STATE_RULING = "last1"  # D-146: "last year at state level" (Paul's ruling names it; the best by data is checked against it)
@@ -551,7 +552,20 @@ def criterion_3(bb, hr) -> dict:
                        + f"; county: model - {named} = {diff:+.4f} (SE {se}, {x['verdict']})"}
 
 
-def criterion_4(bb, lots, sigma) -> dict:
+def cycle_rows(cyc: dict) -> list[dict]:
+    """E-108b (D-146): bias by phase of the housing cycle (reported, not gating; the status stays on the E-058 basis)."""
+    out = []
+    for w, x in cyc["windows"].items():
+        for k in ("overall", "rural", "suburban", "urban"):
+            v = x[k]
+            out.append({"window": w, "label": x["label"], "breakdown": k, "start_years": x["start_years"],
+                        "median_signed_log_error": v["median_signed_log_error"], "ci95_state_cluster": v["ci95_state_cluster"],
+                        "n_rows": v["n_rows"], "n_independent_cases_states": v["n_states"], "n_folds": v["n_folds"],
+                        "inside_10pct": in_bias(v["median_signed_log_error"])})
+    return out
+
+
+def criterion_4(bb, lots, sigma, cyc) -> dict:
     parts = []
     m = bb["all"]["forecasters"]["model"]["bias_median_signed"]
     bt = {"overall": m} | {k: v["forecasters"]["model"]["bias_median_signed"] for k, v in bb["by_type"].items()}
@@ -570,7 +584,11 @@ def criterion_4(bb, lots, sigma) -> dict:
                       "median_signed_log_error": v, "gap": bias_gap(v)})
     return {"id": 4, "name": "Bias", "target": "median signed error within ±10% (log error from ln 0.9 = -0.105 to ln 1.1 = +0.095; + = model too low) overall and for every county type (rural / suburban / urban density classes)",
             "status": roll_up([p["status"] for p in parts]), "parts": parts,
-            "summary": "baseline " + ", ".join(f"{k} {v:+.3f}" for k, v in bt.items()) + " (+ = model too low)"}
+            "cycle": {"source": "validation/baseline_cycle_bias.json", "gating": False, "phases": cyc["phases"], "phase_note": cyc["phase_note"],
+                      "error": cyc["error"], "rows": cycle_rows(cyc)},
+            "statement": cyc["statement"],
+            "summary": "baseline " + ", ".join(f"{k} {v:+.3f}" for k, v in bt.items()) + " (+ = model too low); over the cycle (reported): "
+                       + ", ".join(f"{w.replace('_', ' ')} {cyc['windows'][w]['overall']['median_signed_log_error']:+.3f}" for w in ("full_cycle", "bust", "expansion"))}
 
 
 def criterion_5(card) -> dict:
@@ -781,6 +799,13 @@ def markdown(doc: dict) -> str:
         for p in x.get("parts", []):
             extra = {k: v for k, v in p.items() if k not in ("part", "status", "cases", "panels", "widths") and v is not None}
             o.append(f"- {p['part']}: **{p['status']}**. " + "; ".join(f"{k.replace('_', ' ')} {fmt(v)}" for k, v in extra.items()))
+        if x["id"] == 4:
+            cy = x["cycle"]
+            o += ["", f"**Over the housing cycle** (reported, not gating; the status above stays on the existing E-058 basis). {x['statement']}", "",
+                  "Phases are set by start year (each start year's five-year outcome window follows it): " + "; ".join(cy["phases"].values()) + ". " + cy["phase_note"] + ".", "",
+                  "| Window | Breakdown | Median signed log error | 95% CI (state cluster) | Inside ±10% (not gating) | Rows | States (independent cases) | State x start-year folds |",
+                  "|---|---|---|---|---|---|---|---|"]
+            o += [f"| {r['label']} | {r['breakdown']} | {r['median_signed_log_error']:+.3f} | {fmt(r['ci95_state_cluster'])} | {'yes' if r['inside_10pct'] else 'no'} | {fmt(r['n_rows'])} | {r['n_independent_cases_states']} | {r['n_folds']} |" for r in cy["rows"]]
         if x["id"] == 5:
             o += ["", "| Case | Model direction | Actual vs no-reform reference | D-084 effect gate |", "|---|---|---|---|"]
             o += [f"| {r['case']} | {r['model_direction']} | {r['descriptive_direction']} ({fmt(r['actual'])} vs {fmt(r['no_reform_reference'])}, {r['reference']}) | {r['effect_gate_D084']} |" for r in x["retrocasts"]]
@@ -819,7 +844,7 @@ def build() -> dict:
     crits = [
         criterion_1(hr, lots, _load("validation/release_validation_states.json"), _load("validation/e056_city_range_bins.json"), card, fresh,
                     _load("validation/locked_test_set.json"), _load("validation/e056_city_quantiles.json")),
-        criterion_2(bb, hr, card), criterion_3(bb, hr), criterion_4(bb, lots, _load("validation/sigma_calibration.json")),
+        criterion_2(bb, hr, card), criterion_3(bb, hr), criterion_4(bb, lots, _load("validation/sigma_calibration.json"), _load("validation/baseline_cycle_bias.json")),
         criterion_5(card), criterion_6(fresh), criterion_7(_load("validation/sensitivity_sobol.json"), _load("validation/stress_tests.json")),
         criterion_8(),
     ]

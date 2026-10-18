@@ -2424,7 +2424,434 @@
      "gap": -0.087
     }
    ],
-   "summary": "baseline overall +0.231, rural +0.207, suburban +0.299, urban +0.384 (+ = model too low)"
+   "cycle": {
+    "source": "validation/baseline_cycle_bias.json",
+    "gating": false,
+    "phases": {
+     "full_cycle": "full cycle (start years 2005-2020)",
+     "bust": "bust phase (start years 2005-2009; outcomes 2006-2014)",
+     "expansion": "expansion phase (start years 2010-2019; outcomes 2011-2024)",
+     "e058_existing": "existing figure: E-058 start years 2010-2014, 2016, 2018, 2019 (unchanged; sets the status)"
+    },
+    "phase_note": "Start years define the phases: a start year's five-year outcome window follows it; 2020 is in the full cycle only. The phases' outcome windows overlap in 2011-2014 (2009 starts run 2010-2014, mostly recovery years). Range widths for every start year come from the E-058 rows whose outcome windows do not overlap it, so the 2005-2009 widths use later years' errors; the medians barely depend on them",
+    "error": "log((actual + 1) / (model median + 1)) on five-year county totals; + = model too low; median over county x start-year rows",
+    "rows": [
+     {
+      "window": "full_cycle",
+      "label": "full cycle (start years 2005-2020)",
+      "breakdown": "overall",
+      "start_years": [
+       2005,
+       2006,
+       2007,
+       2008,
+       2009,
+       2010,
+       2011,
+       2012,
+       2013,
+       2014,
+       2015,
+       2016,
+       2017,
+       2018,
+       2019,
+       2020
+      ],
+      "median_signed_log_error": 0.04,
+      "ci95_state_cluster": [
+       0.004,
+       0.073
+      ],
+      "n_rows": 47492,
+      "n_independent_cases_states": 50,
+      "n_folds": 789,
+      "inside_10pct": true
+     },
+     {
+      "window": "full_cycle",
+      "label": "full cycle (start years 2005-2020)",
+      "breakdown": "rural",
+      "start_years": [
+       2005,
+       2006,
+       2007,
+       2008,
+       2009,
+       2010,
+       2011,
+       2012,
+       2013,
+       2014,
+       2015,
+       2016,
+       2017,
+       2018,
+       2019,
+       2020
+      ],
+      "median_signed_log_error": 0.021,
+      "ci95_state_cluster": [
+       -0.002,
+       0.056
+      ],
+      "n_rows": 37596,
+      "n_independent_cases_states": 47,
+      "n_folds": 741,
+      "inside_10pct": true
+     },
+     {
+      "window": "full_cycle",
+      "label": "full cycle (start years 2005-2020)",
+      "breakdown": "suburban",
+      "start_years": [
+       2005,
+       2006,
+       2007,
+       2008,
+       2009,
+       2010,
+       2011,
+       2012,
+       2013,
+       2014,
+       2015,
+       2016,
+       2017,
+       2018,
+       2019,
+       2020
+      ],
+      "median_signed_log_error": 0.096,
+      "ci95_state_cluster": [
+       0.047,
+       0.145
+      ],
+      "n_rows": 8637,
+      "n_independent_cases_states": 46,
+      "n_folds": 727,
+      "inside_10pct": false
+     },
+     {
+      "window": "full_cycle",
+      "label": "full cycle (start years 2005-2020)",
+      "breakdown": "urban",
+      "start_years": [
+       2005,
+       2006,
+       2007,
+       2008,
+       2009,
+       2010,
+       2011,
+       2012,
+       2013,
+       2014,
+       2015,
+       2016,
+       2017,
+       2018,
+       2019,
+       2020
+      ],
+      "median_signed_log_error": 0.099,
+      "ci95_state_cluster": [
+       0.066,
+       0.157
+      ],
+      "n_rows": 1259,
+      "n_independent_cases_states": 25,
+      "n_folds": 391,
+      "inside_10pct": false
+     },
+     {
+      "window": "bust",
+      "label": "bust phase (start years 2005-2009; outcomes 2006-2014)",
+      "breakdown": "overall",
+      "start_years": [
+       2005,
+       2006,
+       2007,
+       2008,
+       2009
+      ],
+      "median_signed_log_error": -0.559,
+      "ci95_state_cluster": [
+       -0.629,
+       -0.491
+      ],
+      "n_rows": 14877,
+      "n_independent_cases_states": 49,
+      "n_folds": 245,
+      "inside_10pct": false
+     },
+     {
+      "window": "bust",
+      "label": "bust phase (start years 2005-2009; outcomes 2006-2014)",
+      "breakdown": "rural",
+      "start_years": [
+       2005,
+       2006,
+       2007,
+       2008,
+       2009
+      ],
+      "median_signed_log_error": -0.534,
+      "ci95_state_cluster": [
+       -0.6,
+       -0.46
+      ],
+      "n_rows": 11797,
+      "n_independent_cases_states": 46,
+      "n_folds": 230,
+      "inside_10pct": false
+     },
+     {
+      "window": "bust",
+      "label": "bust phase (start years 2005-2009; outcomes 2006-2014)",
+      "breakdown": "suburban",
+      "start_years": [
+       2005,
+       2006,
+       2007,
+       2008,
+       2009
+      ],
+      "median_signed_log_error": -0.654,
+      "ci95_state_cluster": [
+       -0.736,
+       -0.588
+      ],
+      "n_rows": 2690,
+      "n_independent_cases_states": 45,
+      "n_folds": 225,
+      "inside_10pct": false
+     },
+     {
+      "window": "bust",
+      "label": "bust phase (start years 2005-2009; outcomes 2006-2014)",
+      "breakdown": "urban",
+      "start_years": [
+       2005,
+       2006,
+       2007,
+       2008,
+       2009
+      ],
+      "median_signed_log_error": -0.494,
+      "ci95_state_cluster": [
+       -0.622,
+       -0.406
+      ],
+      "n_rows": 390,
+      "n_independent_cases_states": 24,
+      "n_folds": 120,
+      "inside_10pct": false
+     },
+     {
+      "window": "expansion",
+      "label": "expansion phase (start years 2010-2019; outcomes 2011-2024)",
+      "breakdown": "overall",
+      "start_years": [
+       2010,
+       2011,
+       2012,
+       2013,
+       2014,
+       2015,
+       2016,
+       2017,
+       2018,
+       2019
+      ],
+      "median_signed_log_error": 0.235,
+      "ci95_state_cluster": [
+       0.189,
+       0.282
+      ],
+      "n_rows": 29671,
+      "n_independent_cases_states": 50,
+      "n_folds": 495,
+      "inside_10pct": false
+     },
+     {
+      "window": "expansion",
+      "label": "expansion phase (start years 2010-2019; outcomes 2011-2024)",
+      "breakdown": "rural",
+      "start_years": [
+       2010,
+       2011,
+       2012,
+       2013,
+       2014,
+       2015,
+       2016,
+       2017,
+       2018,
+       2019
+      ],
+      "median_signed_log_error": 0.214,
+      "ci95_state_cluster": [
+       0.169,
+       0.262
+      ],
+      "n_rows": 23476,
+      "n_independent_cases_states": 47,
+      "n_folds": 465,
+      "inside_10pct": false
+     },
+     {
+      "window": "expansion",
+      "label": "expansion phase (start years 2010-2019; outcomes 2011-2024)",
+      "breakdown": "suburban",
+      "start_years": [
+       2010,
+       2011,
+       2012,
+       2013,
+       2014,
+       2015,
+       2016,
+       2017,
+       2018,
+       2019
+      ],
+      "median_signed_log_error": 0.288,
+      "ci95_state_cluster": [
+       0.221,
+       0.35
+      ],
+      "n_rows": 5406,
+      "n_independent_cases_states": 46,
+      "n_folds": 456,
+      "inside_10pct": false
+     },
+     {
+      "window": "expansion",
+      "label": "expansion phase (start years 2010-2019; outcomes 2011-2024)",
+      "breakdown": "urban",
+      "start_years": [
+       2010,
+       2011,
+       2012,
+       2013,
+       2014,
+       2015,
+       2016,
+       2017,
+       2018,
+       2019
+      ],
+      "median_signed_log_error": 0.32,
+      "ci95_state_cluster": [
+       0.265,
+       0.386
+      ],
+      "n_rows": 789,
+      "n_independent_cases_states": 25,
+      "n_folds": 246,
+      "inside_10pct": false
+     },
+     {
+      "window": "e058_existing",
+      "label": "existing figure: E-058 start years 2010-2014, 2016, 2018, 2019 (unchanged; sets the status)",
+      "breakdown": "overall",
+      "start_years": [
+       2010,
+       2011,
+       2012,
+       2013,
+       2014,
+       2016,
+       2018,
+       2019
+      ],
+      "median_signed_log_error": 0.231,
+      "ci95_state_cluster": [
+       0.19,
+       0.275
+      ],
+      "n_rows": 23732,
+      "n_independent_cases_states": 50,
+      "n_folds": 395,
+      "inside_10pct": false
+     },
+     {
+      "window": "e058_existing",
+      "label": "existing figure: E-058 start years 2010-2014, 2016, 2018, 2019 (unchanged; sets the status)",
+      "breakdown": "rural",
+      "start_years": [
+       2010,
+       2011,
+       2012,
+       2013,
+       2014,
+       2016,
+       2018,
+       2019
+      ],
+      "median_signed_log_error": 0.207,
+      "ci95_state_cluster": [
+       0.167,
+       0.247
+      ],
+      "n_rows": 18781,
+      "n_independent_cases_states": 47,
+      "n_folds": 371,
+      "inside_10pct": false
+     },
+     {
+      "window": "e058_existing",
+      "label": "existing figure: E-058 start years 2010-2014, 2016, 2018, 2019 (unchanged; sets the status)",
+      "breakdown": "suburban",
+      "start_years": [
+       2010,
+       2011,
+       2012,
+       2013,
+       2014,
+       2016,
+       2018,
+       2019
+      ],
+      "median_signed_log_error": 0.299,
+      "ci95_state_cluster": [
+       0.233,
+       0.363
+      ],
+      "n_rows": 4321,
+      "n_independent_cases_states": 46,
+      "n_folds": 364,
+      "inside_10pct": false
+     },
+     {
+      "window": "e058_existing",
+      "label": "existing figure: E-058 start years 2010-2014, 2016, 2018, 2019 (unchanged; sets the status)",
+      "breakdown": "urban",
+      "start_years": [
+       2010,
+       2011,
+       2012,
+       2013,
+       2014,
+       2016,
+       2018,
+       2019
+      ],
+      "median_signed_log_error": 0.384,
+      "ci95_state_cluster": [
+       0.32,
+       0.456
+      ],
+      "n_rows": 630,
+      "n_independent_cases_states": 25,
+      "n_folds": 196,
+      "inside_10pct": false
+     }
+    ]
+   },
+   "statement": "The baseline does not anticipate turns in the housing cycle: it ran high in the 2005–2009 bust and low in the 2010s expansion; over the full cycle the bias is +0.040 (median log error, + = model too low; bust -0.559, expansion +0.235).",
+   "summary": "baseline overall +0.231, rural +0.207, suburban +0.299, urban +0.384 (+ = model too low); over the cycle (reported): full cycle +0.040, bust -0.559, expansion +0.235"
   },
   {
    "id": 5,
@@ -2983,12 +3410,13 @@
   "validation/release_validation_states.json": "3e496ea28bad907f9e005d507b192c0a16b6cc921752d7d0878a95e09e875603",
   "validation/e056_city_range_bins.json": "71369f916a66585c69f84b50e0689ba06968754593cc6e3982596ff37db0bf4f",
   "validation/sigma_calibration.json": "147d221cb07f9b655accce93af50f740d5ebcc7efc168b063c4cb2e48c688cfd",
-  "validation/calibration_card.json": "9bd8d3c26c1ef5d06078b3bf9ba5f81f31687b7f7cbab6d6c4dd8110d105564a",
+  "validation/calibration_card.json": "503dfe3156a3c823d4148883305da9d99842c7abad4b21f6da32ce259f82f9b6",
   "validation/retrocasts/fresh_cases.json": "de9fb0db2ffae3d3af9f01ad17187ca0d130ad104db69a4e6b765567411fa781",
   "validation/sensitivity_sobol.json": "13490f23cf9a2e50a63ca5c9c358f0a7a6960b651c2547d1989c3109216eaad7",
   "validation/stress_tests.json": "255fe352a024949d73d1dbf9d8759fcdca9c66a4b5197223719873a7803f17fb",
   "validation/locked_test_set.json": "9bf9adc3abf94eccc5b0b34d9e24b3c903db0add6c207671abda994cdba01433",
   "validation/e056_city_quantiles.json": "8c939fee1b2fff81486f1d7c0eea0513e6a5ed4d1a2c90c8ef809d93643b5b8c",
+  "validation/baseline_cycle_bias.json": "fac417529bea7187bb57a3ce04791b139c2e2f3e243f0db45cf49638801e9932",
   "validation/retrocasts/ca_adu_2017/quantiles.json": "89d20e62de021a4de3f8f6b36733a6b3457974e2a1140ff8f8a846bb09843f00",
   "validation/retrocasts/mpls_2040_2019/quantiles.json": "ca1bd641c538dbe977a96e8954cef3b1651eb927b008b0e1bc201eef488d8b72",
   "validation/retrocasts/nh_adu_2017/quantiles.json": "4ef15099914aeb84ab8f8a7ecda2a49fe7bc193b95ea30f5ee08e30ba54e7926",

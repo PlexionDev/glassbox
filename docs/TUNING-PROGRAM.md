@@ -192,7 +192,7 @@ Every progress update reports against these eight criteria, from the scripted re
 1. **Calibration.** On held-out counties, held-out states and retrocasts, 80% ranges cover 70–90% of outcomes and 50% ranges cover 40–60%. City and retrocast outputs save full quantiles (p05–p95 in 5-point steps, E-108, D-146), so 50% coverage is measured for the city back-test and the tuning retrocasts too; those 50% figures are reported and do not gate.
 2. **Sharpness.** Proper interval scores beat the simple benchmarks; range widths are reported by level (county, state).
 3. **Skill.** Beat the best simple benchmark at each level: at state level, the simple benchmark that scores best there (currently "last year", last1; the report names it and shows every benchmark) by more than one standard error; at county level, at least tie the 3-year average (last3). (Paul, 2026-10-17: "use the best simple benchmark per level"; D-146, amending D-143.)
-4. **Bias.** Median signed error within ±10% overall and for every county type.
+4. **Bias.** Median signed error within ±10% overall and for every county type. The status uses the E-058 start years (2010–2014, 2016, 2018, 2019); bias over the full cycle (start years 2005–2020) and by phase (bust: 2005–2009 starts; expansion: 2010–2019 starts) is reported beside it, not gating (Paul, 2026-10-17; E-108b, D-146). The baseline does not anticipate turns in the housing cycle.
 5. **Reform effects.** Correct direction in every scored case, and inside the interval of every conclusive causal estimate.
 6. **Blind tests.** Raleigh and Grand Rapids pass their pre-registered rules.
 7. **Robustness.** Placebos near zero, and the top drivers stable across seeds.

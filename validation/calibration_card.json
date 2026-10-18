@@ -1,5 +1,39 @@
 {
  "description": "Calibration card source (docs/TUNING-PROGRAM.md Stage G): the retrocast table, tuning and fresh cases marked. Rows are added as cases are scored; the published card is rendered from this file at freeze.",
+ "baseline_cycle_statement": {
+  "text": "The baseline does not anticipate turns in the housing cycle: it ran high in the 2005–2009 bust and low in the 2010s expansion; over the full cycle the bias is +0.040 (median log error, + = model too low; bust -0.559, expansion +0.235).",
+  "source": "validation/baseline_cycle_bias.json (E-108b, D-146): held-out county back-test, start years 2005-2020; bust = 2005-2009 starts, expansion = 2010-2019 starts",
+  "full_cycle": {
+   "median_signed_log_error": 0.04,
+   "ci95_state_cluster": [
+    0.004,
+    0.073
+   ],
+   "n_rows": 47492,
+   "n_states": 50,
+   "n_folds": 789
+  },
+  "bust": {
+   "median_signed_log_error": -0.559,
+   "ci95_state_cluster": [
+    -0.629,
+    -0.491
+   ],
+   "n_rows": 14877,
+   "n_states": 49,
+   "n_folds": 245
+  },
+  "expansion": {
+   "median_signed_log_error": 0.235,
+   "ci95_state_cluster": [
+    0.189,
+    0.282
+   ],
+   "n_rows": 29671,
+   "n_states": 50,
+   "n_folds": 495
+  }
+ },
  "retrocasts": [
   {
    "case": "ca_adu_2017",

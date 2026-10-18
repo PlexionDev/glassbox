@@ -3683,7 +3683,37 @@
    "rule": "ADOPT the reporting rows only if: (1) the E-058 subset of the new rows reproduces validation/baseline_benchmarks.json's model bias overall and by county type to three decimals (else report, do not show the rows); (2) criterion 4's status is computed on the existing basis only; (3) goldens match with no --accept; (4) make test, make humming and make rules-check pass.",
    "registered": "2026-10-17",
    "decisions": "D-146",
-   "decision": "pending"
+   "decision": "keep",
+   "before": {
+    "criterion_4": "E-058 start years only: overall +0.231, rural +0.207, suburban +0.299, urban +0.384; not met"
+   },
+   "after": {
+    "check": "E-058 subset of the 2005-2020 rows reproduces validation/baseline_benchmarks.json overall and by type exactly",
+    "full_cycle_2005_2020": "+0.040 (0.004 to 0.073; 47492 rows, 50 states)",
+    "bust_2005_2009": "-0.559 (-0.629 to -0.491; 14877 rows, 49 states)",
+    "expansion_2010_2019": "+0.235 (0.189 to 0.282; 29671 rows, 50 states)",
+    "e058_existing": "+0.231 (0.19 to 0.275; 23732 rows, 50 states)",
+    "by_type_full_cycle": {
+     "rural": 0.021,
+     "suburban": 0.096,
+     "urban": 0.099
+    },
+    "by_type_bust": {
+     "rural": -0.534,
+     "suburban": -0.654,
+     "urban": -0.494
+    },
+    "by_type_expansion": {
+     "rural": 0.214,
+     "suburban": 0.288,
+     "urban": 0.32
+    },
+    "criterion_4_status": "not met (unchanged; computed on the E-058 basis only)",
+    "goldens": "match with no --accept",
+    "tests": "make test, make humming, make rules-check pass"
+   },
+   "closed": "2026-10-17",
+   "note": "ADOPTED (reporting rows) under the registered rule. Independent code-reviewer: approve; applied: tests that the statement in the card and the model doc is the generated one, a settings check on reused rows, the back-test's error shown on failure, overlap and width notes in the phase definitions, yes/no column labelled not gating, item 23 wording reconciled (+0.04 is mostly the centring gap), a seal-guard exemption entry with its reason, and unit tests of the sign, interval and refusal. The statement adds a parenthetical (units, bust and expansion figures) to Paul's sentence."
   }
  ]
 }
