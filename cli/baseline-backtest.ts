@@ -35,7 +35,10 @@
  *         E-058 commands (EP = data/asof/ca_adu_2017/permits_county_annual.parquet, O = 2010,2011,2012,2013,2014,2016,2018,2019):
  *           calibration input  --origins O --early-permits EP --exclude-sealed --rows yes   (writes validation/baseline_backtest.json)
  *           benchmark table    --origins O --early-permits EP --exclude-sealed --calibrate-from validation/baseline_backtest.json --loo
- *                              --rows no --out validation/baseline_benchmarks.json
+ *                              --rows no --out validation/baseline_benchmarks.json   (the pinned replication target, D-110)
+ *           builder table      the benchmark-table command plus --builder-rule validation/builder_rule.json
+ *                              --out validation/baseline_benchmarks_builder.json --humming-rows validation/baseline_humming_rows_builder.json
+ *                              (E-138, D-178; `make humming` adds its builder entries to criteria 2 and 3)
  *           E-036 re-run       --origins 2018,2019 --early-permits EP --exclude-sealed --calibrate-from validation/baseline_backtest.json
  *                              --calibrate-origins 2014,2016 --rows no --out validation/baseline_backtest_calibrated.json
  *         E-063 production range widths (validation/baseline_range_errors.json; the E-036 command, sealed rows dropped):
@@ -47,6 +50,13 @@
  *                            a mid-rank PIT ((draws below + ½ draws equal) ÷ draws), widths, per cell (level county/state;
  *                            five-year total or horizon year; all, county type, start year) with per-state counts for
  *                            cluster bootstraps; plus the state-origin rows with every benchmark point.
+ *         E-138 (D-178): --builder-rule validation/builder_rule.json adds the builder-rule benchmark ("builder": last year × 5,
+ *                            cut by the rule's fixed share when the national mortgage rate rose by at least its threshold in
+ *                            the start year; pipeline/e138_builder_rule.py) to every table, the paired comparisons and the
+ *                            humming state rows (last column), written to separate files (the builder table, above), so the
+ *                            pinned E-058 table is unchanged (D-178, D-110); without the flag every output is as before. Its 80% range comes from the pool rows' last1 × the factor.
+ *                            The rule file has factors for start years 1964-2019 only (MIRS ends in 2019): a later
+ *                            origin, or a pool row from one, stops the run with an error rather than guessing a factor.
  *         E-108 (D-146): --row-quantiles adds each written row's five-year-total draw quantiles p05-p95 (q); reporting only.
  *         Changed in E-058: --independence defaults to range_independence in assumptions/baseline.yaml (was 0; it only
  *         matters with --calibrate-from), and --calibrate-from must be a file under validation/.
@@ -63,7 +73,7 @@ import { dropSealed, SEALED_FILE, sealedRules } from "./sealed.ts";
 import {
   alignCounties, centredSorted, clusterBootstrapCI, clusteredMean, countyTypeLookup, estimatePersistence, intervalScoreLog, logError,
   naiveScale, param, pinballLog, quantile, quantiles, range, runBaseline, sortedQuantile, verdict, type AssumptionFile, type PermitRecord,
-  allocateToCounties, buildGroups, fitPoolingK, shareErrors, type BaselineInput, type BaselineSettings, type ShareRow,
+  allocateToCounties, buildGroups, fitPoolingK, scaleGroupDraws, shareErrors, type BaselineInput, type BaselineSettings, type ShareRow,
 } from "../model/index.ts";
 
 const { values } = parseArgs({ options: {
@@ -127,8 +137,11 @@ const { values } = parseArgs({ options: {
   // D-143 (`make humming`): calibration cells from the same draws, written to this file (see the header). Reporting only.
   "humming-rows": { type: "string" },
   // E-120 (D-154): metro-first candidate, a JSON config { delineations, pool_origins, k_grid, fixed_k?, share_bands,
-  // group_bands } (model/src/metroFirst.ts; see the header). Absent = production.
+  // group_bands } (model/src/metroFirst.ts; see the header). Absent = production. E-137 (D-177): groups "state" and
+  // state_cycle (the state-first cycle candidate; see the MF type below).
   "metro-first": { type: "string" },
+  // E-138 (D-178): add the builder-rule benchmark from this file (validation/builder_rule.json). Absent = the E-058 set only.
+  "builder-rule": { type: "string" },
   // E-120: write the all-origin, all-state pools (k, share errors, aggregate widths) for cli/run.ts --baseline-metro.
   "write-metro-pools": { type: "string" },
 } });
@@ -184,8 +197,22 @@ function committedUnchanged(f: string): boolean {
   } catch { return false; }
 }
 
-const FORECASTERS = ["model", "avg5", "last3", "last1", "drift", "trend10"] as const;
-type F = (typeof FORECASTERS)[number];
+const ALL_FORECASTERS = ["model", "avg5", "last3", "last1", "drift", "trend10", "builder"] as const;
+type F = (typeof ALL_FORECASTERS)[number];
+// E-138 (D-178): the builder-rule benchmark joins only with --builder-rule (validation/builder_rule.json, frozen by
+// pipeline/e138_builder_rule.py): last year x 5 x factor(start year), the factor < 1 after a large mortgage-rate rise.
+type BuilderRule = { id: string; definition: string; threshold_points: number; cut: number; factor_by_start_year: Record<string, number> };
+const BUILDER: BuilderRule | undefined = values["builder-rule"] ? JSON.parse(readFileSync(values["builder-rule"], "utf8")) as BuilderRule : undefined;
+if (BUILDER) {
+  if (BUILDER.id !== "builder" || !BUILDER.factor_by_start_year) throw new Error(`--builder-rule ${values["builder-rule"]}: not a builder-rule file (pipeline/e138_builder_rule.py fit)`);
+  for (const [o, x] of Object.entries(BUILDER.factor_by_start_year)) if (typeof x !== "number" || !(x > 0 && x <= 1)) throw new Error(`--builder-rule: factor for ${o} must be in (0, 1]`);
+}
+const builderFactor = (origin: number): number => {
+  const x = BUILDER?.factor_by_start_year[String(origin)];
+  if (x === undefined) throw new Error(`--builder-rule ${values["builder-rule"]}: no factor for start year ${origin}`);
+  return x;
+};
+const FORECASTERS: readonly F[] = ALL_FORECASTERS.filter((f) => f !== "builder" || BUILDER);
 const BENCHMARKS = FORECASTERS.filter((f) => f !== "model");
 const DEFINITIONS: Record<F, string> = {
   model: "production baseline: five-year median (p50); 80% range p10–p90",
@@ -194,10 +221,11 @@ const DEFINITIONS: Record<F, string> = {
   last1: "last year × 5",
   drift: "drift: last year + h × mean one-year change over the 15-year fit window, each year floored at 0, summed",
   trend10: "10-year linear trend extrapolated, each year floored at 0, summed",
+  builder: BUILDER?.definition ?? "",
 };
 /** Compact row keys (as in the E-036 rows: o, g, s, t, a, m, p10, p90, avg5). */
-type OutRow = { o: number; g: string; s: string; t: string; a: number; m: number; p10: number; p90: number; avg5: number; last3?: number; last1?: number; drift?: number; trend10?: number; ya?: number[]; ym?: number[]; lr?: number; rs?: number; lrs?: number; q?: Record<string, number> };
-const KEY: Record<F, keyof OutRow> = { model: "m", avg5: "avg5", last3: "last3", last1: "last1", drift: "drift", trend10: "trend10" };
+type OutRow = { o: number; g: string; s: string; t: string; a: number; m: number; p10: number; p90: number; avg5: number; last3?: number; last1?: number; drift?: number; trend10?: number; builder?: number; ya?: number[]; ym?: number[]; lr?: number; rs?: number; lrs?: number; q?: Record<string, number> };
+const KEY: Record<F, keyof OutRow> = { model: "m", avg5: "avg5", last3: "last3", last1: "last1", drift: "drift", trend10: "trend10", builder: "last1" };
 
 type Row = {
   origin: number; geoid: string; state: string; type: string; actual: number; scale: number;
@@ -262,7 +290,9 @@ async function main(): Promise<void> {
   /** Centred, sorted errors by county type for a forecaster from a pool. */
   const widths = (pool: CalRow[], f: F) => {
     const out = new Map<string, Float64Array>();
-    for (const [t, rs] of Map.groupBy(pool.filter((r) => r[KEY[f]] !== undefined), (r) => r.t)) out.set(t, centredSorted(rs.map((r) => logError(r.a, r[KEY[f]] as number))));
+    // E-138: the builder rule's pool errors from the pool rows' last-year benchmark times the rule's factor at their start year.
+    const est = (r: CalRow) => (r[KEY[f]] as number) * (f === "builder" ? builderFactor(r.o) : 1);
+    for (const [t, rs] of Map.groupBy(pool.filter((r) => r[KEY[f]] !== undefined), (r) => r.t)) out.set(t, centredSorted(rs.map((r) => logError(r.a, est(r)))));
     return out;
   };
   const pools: Record<string, unknown> = {};
@@ -357,7 +387,12 @@ async function main(): Promise<void> {
   // remainder) forecast by the baseline's method, then allocated to counties by pooled shares with share-allocation
   // noise. k, the share errors and the aggregate range widths are estimated out of sample for every scored state and
   // origin: rows of the pool origins whose five-year windows do not overlap the origin, from OTHER states only.
-  type MF = { delineations: string; pool_origins: number[]; k_grid: number[]; fixed_k?: number; share_bands: number[]; group_bands: number[] };
+  // E-137 (D-177): groups "state" = one aggregate per state (no delineation); state_cycle = a JSON file
+  // { by_origin: { "<origin>": { "<state FIPS>": { f, errors } } } }: the state cycle forecast as a log factor f on the state's
+  // recent level (five-year median = 5 x the aggregate's mean annual units over the start-level years x exp(f)) and its
+  // centred, sorted out-of-sample log errors (range widths); the state aggregate's draws are calibrated to those widths and
+  // scaled so their median equals that median, then allocated to counties by the E-120 shares.
+  type MF = { delineations?: string; groups?: "state"; state_cycle?: string; pool_origins: number[]; k_grid: number[]; fixed_k?: number; share_bands: number[]; group_bands: number[] };
   const MFC = values["metro-first"] ? JSON.parse(readFileSync(values["metro-first"], "utf8")) as MF : undefined;
   const SL = values["start-level"] ? Number(values["start-level"]) : v("start_level_years");
   const band = (x: number, cuts: number[]) => { let b = 0; while (b < cuts.length && x >= cuts[b]!) b++; return b; };
@@ -365,11 +400,16 @@ async function main(): Promise<void> {
     groupOf: (origin: number, st: string) => (g: string) => string;
     fold: (origin: number, st: string | null) => { k: number; fitMeanAbs: number; share: Map<number, Float64Array>; group: Map<number, Float64Array>; nShare: number; nGroup: number };
     folds: Map<string, { k: number }>; meta: Record<string, unknown>; fallbacks: { group: number; share: number };
+    stateCycle?: (origin: number, st: string) => { f: number; errors: Float64Array };
   };
   if (MFC) {
     if (values.geography !== "county") throw new Error("--metro-first: county geography only");
-    const del = JSON.parse(readFileSync(MFC.delineations, "utf8")) as { origin_vintage: Record<string, string>; vintages: Record<string, Record<string, string>> };
+    if (MFC.groups !== undefined && MFC.groups !== "state") throw new Error('--metro-first: groups must be "state" when given');
+    if (MFC.state_cycle && MFC.groups !== "state") throw new Error("--metro-first: state_cycle needs groups \"state\"");
+    if (!MFC.groups && !MFC.delineations) throw new Error("--metro-first: delineations needed unless groups is \"state\"");
+    const del = MFC.groups === "state" ? undefined : JSON.parse(readFileSync(MFC.delineations!, "utf8")) as { origin_vintage: Record<string, string>; vintages: Record<string, Record<string, string>> };
     const groupOf = (origin: number, st: string) => {
+      if (!del) return (_g: string) => `S|${st}`;
       const vin = del.origin_vintage[String(origin)] ?? (origin > 2025 ? del.origin_vintage["2025"] : undefined);
       const cb = vin ? del.vintages[vin] : undefined;
       if (!cb) throw new Error(`--metro-first: no delineation vintage for origin ${origin}`);
@@ -413,14 +453,25 @@ async function main(): Promise<void> {
       if (st !== null) folds.set(key, { k: fit.k });
       return out;
     };
-    mf = { groupOf, fold, folds, fallbacks: { group: 0, share: 0 }, meta: { config: values["metro-first"], sha256: sha256(values["metro-first"]!), settings: MFC, delineations_sha256: sha256(MFC.delineations), pool_group_rows: gRows.length, pool_share_rows: sRows.length } };
+    const sc = MFC.state_cycle ? JSON.parse(readFileSync(MFC.state_cycle, "utf8")) as { by_origin: Record<string, Record<string, { f: number; errors: number[] }>> } : undefined;
+    if (sc) for (const [o, m] of Object.entries(sc.by_origin)) for (const [st, x] of Object.entries(m)) {
+      if (!Number.isFinite(x.f) || !Array.isArray(x.errors) || x.errors.length < 2 || x.errors.some((e, i) => !Number.isFinite(e) || (i > 0 && e < x.errors[i - 1]!))) {
+        throw new Error(`--metro-first state_cycle: origin ${o}, state ${st}: f must be finite, errors sorted finite numbers (>= 2)`);
+      }
+    }
+    const stateCycle = sc ? (origin: number, st: string) => {
+      const x = sc.by_origin[String(origin)]?.[st];
+      if (!x) throw new Error(`--metro-first state_cycle: no entry for origin ${origin}, state ${st}`);
+      return { f: x.f, errors: Float64Array.from(x.errors) };
+    } : undefined;
+    mf = { groupOf, fold, folds, stateCycle, fallbacks: { group: 0, share: 0 }, meta: { config: values["metro-first"], sha256: sha256(values["metro-first"]!), settings: MFC, ...(MFC.delineations ? { delineations_sha256: sha256(MFC.delineations) } : {}), ...(MFC.state_cycle ? { state_cycle_sha256: sha256(MFC.state_cycle) } : {}), pool_group_rows: gRows.length, pool_share_rows: sRows.length } };
     if (values["write-metro-pools"]) {
       const all = fold(-1, null);
       const ser = (m: Map<number, Float64Array>) => Object.fromEntries([...m].sort((a, b) => a[0] - b[0]).map(([b, e]) => [b, Array.from(e, (x) => +x.toFixed(4))]));
       writeFileSync(values["write-metro-pools"], JSON.stringify({
         description: "E-120 metro-first pools on all pool origins and all states (production values if adopted): pooling k, share-allocation errors by county recent-permit band, aggregate range widths by aggregate recent-permit band (centred, sorted log errors).",
         pool_origins: MFC.pool_origins, k: all.k, k_fit_mean_abs_share_error: +all.fitMeanAbs.toFixed(5), share_bands: MFC.share_bands, group_bands: MFC.group_bands,
-        n_share_rows: all.nShare, n_group_rows: all.nGroup, sealed_excluded: { county_years_dropped: sealedDropped, file: SEALED_FILE }, delineations: MFC.delineations, delineations_sha256: sha256(MFC.delineations),
+        n_share_rows: all.nShare, n_group_rows: all.nGroup, sealed_excluded: { county_years_dropped: sealedDropped, file: SEALED_FILE }, delineations: MFC.delineations ?? null, delineations_sha256: MFC.delineations ? sha256(MFC.delineations) : null, ...(MFC.groups ? { groups: MFC.groups } : {}),
         share_errors: ser(all.share), group_errors: ser(all.group),
       }) + "\n");
     }
@@ -441,11 +492,15 @@ async function main(): Promise<void> {
         const gr = buildGroups(input, mf.groupOf(origin, st));
         const n3 = new Map(gr.input.counties.map((c) => [c.geoid, SL * meanOfArr(c.units.slice(-SL))]));
         const m = mf;
-        const gw = (gid: string) => { const e = f.group.get(band(n3.get(gid)!, MFC!.group_bands)); if (!e) m.fallbacks.group++; return e; };
+        const cyc = m.stateCycle?.(origin, st);
+        const gw = cyc ? (_gid: string) => cyc.errors
+          : (gid: string) => { const e = f.group.get(band(n3.get(gid)!, MFC!.group_bands)); if (!e) m.fallbacks.group++; return e; };
         const gs0 = settingsFor(origin, estimatePersistence(gr.input, W).rho, gw);
         // Aggregates are not counties: an anchor drift by county type would not apply to them (none in production).
         const gs: BaselineSettings = { ...gs0, ...(gs0.anchor ? { anchor: { ...gs0.anchor, drift: undefined } } : {}) };
         const run = runBaseline(gr.input, gs, { keepCountyYearDraws: true });
+        // E-137: one aggregate (the state); its median set to the state cycle forecast H x recent level x exp(f)
+        if (cyc) scaleGroupDraws(run, 0, H * meanOfArr(gr.input.counties[0]!.units.slice(-SL)) * Math.exp(cyc.f));
         res = allocateToCounties(input, gr, run, gs, { poolingK: f.k, shareErrors: (_g, n) => { const e = f.share.get(band(n, MFC!.share_bands)); if (!e) m.fallbacks.share++; return e; } });
       } else {
         const rho = estimatePersistence(input, W).rho;
@@ -472,6 +527,7 @@ async function main(): Promise<void> {
           last1: yT * H,
           drift: Array.from({ length: H }, (_, k) => Math.max(0, yT + (k + 1) * d)).reduce((a, b) => a + b, 0),
           trend10: Array.from({ length: H }, (_, k) => Math.max(0, ym + slope * (n - 1 - xm + 1 + k))).reduce((a, b) => a + b, 0),
+          builder: BUILDER ? yT * H * builderFactor(origin) : NaN,
         };
         const t = cls(c.geoid);
         const lo: Partial<Record<F, number>> = { model: c.total.p10 }, hi: Partial<Record<F, number>> = { model: c.total.p90 };
@@ -561,7 +617,7 @@ async function main(): Promise<void> {
   const out = {
     description: `Baseline back-test: five-year county permit totals from origins ${ORIGINS.join(", ")}; production baseline vs simple benchmarks (Stage A5; evaluation per E-058)`,
     draws: DRAWS,
-    definitions: { ...DEFINITIONS, errors: "log((actual + 1) ÷ (estimate + 1)); + = estimate too low", interval_score_80: "Gneiting & Raftery (2007) with alpha 0.2 on log(units + 1); lower is better", mase: "|actual − estimate| ÷ (5 × the county's mean absolute one-year change in annual units over its fit window)", vs_model: "paired benchmark − model score (> 0 = model better); SE clustered by state over all origins; state-block bootstrap 95% CI; verdict per E-058 (beats if > 1.96 SE and CI excludes 0)" },
+    definitions: { ...Object.fromEntries(FORECASTERS.map((f) => [f, DEFINITIONS[f]])), errors: "log((actual + 1) ÷ (estimate + 1)); + = estimate too low", interval_score_80: "Gneiting & Raftery (2007) with alpha 0.2 on log(units + 1); lower is better", mase: "|actual − estimate| ÷ (5 × the county's mean absolute one-year change in annual units over its fit window)", vs_model: "paired benchmark − model score (> 0 = model better); SE clustered by state over all origins; state-block bootstrap 95% CI; verdict per E-058 (beats if > 1.96 SE and CI excludes 0)" },
     all: summarize(rows),
     by_origin: by((r) => r.origin, ORIGINS),
     ...(four.every((o) => ORIGINS.includes(o)) && ORIGINS.length > 4 ? { original_four_origins: summarize(rows.filter((r) => four.includes(r.origin))) } : {}),
@@ -595,7 +651,7 @@ async function main(): Promise<void> {
   };
   const withRows = values.rows === "yes" || (values.rows === "auto" && values.out !== "validation/baseline_backtest.json");
   const RD = 10 ** Number(values["row-decimals"]), rd = (x: number) => Math.round(x * RD) / RD;
-  const extra: { rows?: OutRow[] } = withRows ? { rows: rows.map((r): OutRow => ({ o: r.origin, g: r.geoid, s: r.state, t: r.type, a: r.actual, m: rd(r.pt.model), p10: rd(r.lo.model!), p90: rd(r.hi.model!), avg5: rd(r.pt.avg5), last3: rd(r.pt.last3), last1: rd(r.pt.last1), drift: rd(r.pt.drift), trend10: rd(r.pt.trend10), ...(values["annual-rows"] ? { ya: r.yearsActual, ym: r.yearsModel.map(rd) } : {}), ...(values["anchor-rows"] ? { lr: r4(r.longRun)!, rs: r4(r.stateRecent)!, lrs: r4(r.stateLong)! } : {}), ...(r.q ? { q: Object.fromEntries(Object.entries(r.q).map(([k, x]) => [k, rd(x)])) } : {}) })) } : {};
+  const extra: { rows?: OutRow[] } = withRows ? { rows: rows.map((r): OutRow => ({ o: r.origin, g: r.geoid, s: r.state, t: r.type, a: r.actual, m: rd(r.pt.model), p10: rd(r.lo.model!), p90: rd(r.hi.model!), avg5: rd(r.pt.avg5), last3: rd(r.pt.last3), last1: rd(r.pt.last1), drift: rd(r.pt.drift), trend10: rd(r.pt.trend10), ...(BUILDER ? { builder: rd(r.pt.builder) } : {}), ...(values["annual-rows"] ? { ya: r.yearsActual, ym: r.yearsModel.map(rd) } : {}), ...(values["anchor-rows"] ? { lr: r4(r.longRun)!, rs: r4(r.stateRecent)!, lrs: r4(r.stateLong)! } : {}), ...(r.q ? { q: Object.fromEntries(Object.entries(r.q).map(([k, x]) => [k, rd(x)])) } : {}) })) } : {};
   if (values["write-range-errors"]) {
     const byType = Object.fromEntries([...Map.groupBy(rows, (r) => r.type)].map(([t, rs]) => {
       const e = rs.map((r) => logError(r.actual, r.pt.model)).sort((a, b) => a - b);
@@ -610,6 +666,7 @@ async function main(): Promise<void> {
     ...(CENTRE !== "mean" ? { centre: CENTRE } : {}),
     ...(anchorFile ? { anchor: values.anchor ? { file: values.anchor, sha256: sha256(values.anchor), settings: anchorFile } : { source: "assumptions/baseline.yaml anchor_* (production)", settings: anchorFile } } : {}),
     ...(cycleFile ? { cycle_drift: { file: values["cycle-drift"], sha256: sha256(values["cycle-drift"]!) } } : {}),
+    ...(BUILDER ? { builder_rule: { file: values["builder-rule"], sha256: sha256(values["builder-rule"]!), threshold_points: BUILDER.threshold_points, cut: BUILDER.cut } } : {}),
     calibration, ...(calibration ? { independence, pools } : {}),
     ...(mf ? { metro_first: { ...mf.meta, band_fallbacks_without_pool_errors: mf.fallbacks, k_by_fold_counts: Object.fromEntries([...Map.groupBy([...mf.folds.values()], (x) => x.k)].sort((a, b) => a[0] - b[0]).map(([k, xs]) => [k, xs.length])), k_by_origin: Object.fromEntries(ORIGINS.map((o) => [o, Object.fromEntries([...Map.groupBy([...mf!.folds].filter(([key]) => key.startsWith(`${o}|`)).map(([, x]) => x), (x) => x.k)].map(([k, xs]) => [k, xs.length]))])) } } : {}),
     early_permits: early, sealed_excluded: EXCLUDE ? { county_years_dropped: sealedDropped, file: SEALED_FILE, geography: values.geography, rules: SEALED.filter((s) => values.geography === "county" || s.prefix.length === 2).map((s) => `${s.why}: ${s.prefix}* from ${s.from}`) } : null,

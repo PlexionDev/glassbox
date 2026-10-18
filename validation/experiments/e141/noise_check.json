@@ -1,0 +1,65 @@
+{
+ "description": "Paul (2026-10-18): is the pooled-bias change within its noise? Signed change candidate minus production of the\npooled median signed log error (rows paired by county and start year), SE from a state-block bootstrap (2,000\nresamples, seed 141; the skill SEs' clustering), and the same for each phase and county type (median signed error\ncells only; coverage, retrocast and downturn-guard noise are not measured here). Pooled figures only. This SE is of\nthe SIGNED change; the gate's T1 SE (e121 bias_reduction) is of |production| - |candidate|, which is not smooth when\nproduction's median is near 0 and comes out larger (0.0062); both put the change well outside 1 SE.",
+ "n_pairs": 44548,
+ "states": 50,
+ "cells": {
+  "pooled": {
+   "production": -0.0165,
+   "candidate": -0.0363,
+   "change_candidate_minus_production": -0.0198,
+   "se_state_block_bootstrap": 0.0038,
+   "ratio": -5.19,
+   "placebo_pair_se": 0.007,
+   "ratio_to_placebo_se": -2.83
+  },
+  "bust_2005_2009": {
+   "production": -0.5814,
+   "candidate": -0.4843,
+   "change_candidate_minus_production": 0.0971,
+   "se_state_block_bootstrap": 0.0054,
+   "ratio": 17.99,
+   "placebo_pair_se": 0.0095,
+   "ratio_to_placebo_se": 10.22
+  },
+  "expansion_2010_2019": {
+   "production": 0.1878,
+   "candidate": 0.1418,
+   "change_candidate_minus_production": -0.0459,
+   "se_state_block_bootstrap": 0.0037,
+   "ratio": -12.47,
+   "placebo_pair_se": 0.0078,
+   "ratio_to_placebo_se": -5.88
+  },
+  "type_rural": {
+   "production": -0.0416,
+   "candidate": -0.0556,
+   "change_candidate_minus_production": -0.014,
+   "se_state_block_bootstrap": 0.0044,
+   "ratio": -3.21,
+   "placebo_pair_se": 0.0073,
+   "ratio_to_placebo_se": -1.92
+  },
+  "type_suburban": {
+   "production": 0.0511,
+   "candidate": 0.0231,
+   "change_candidate_minus_production": -0.028,
+   "se_state_block_bootstrap": 0.0056,
+   "ratio": -5.01,
+   "placebo_pair_se": 0.008,
+   "ratio_to_placebo_se": -3.5
+  },
+  "type_urban": {
+   "production": 0.0546,
+   "candidate": 0.0332,
+   "change_candidate_minus_production": -0.0214,
+   "se_state_block_bootstrap": 0.0136,
+   "ratio": -1.57,
+   "placebo_pair_se": 0.0178,
+   "ratio_to_placebo_se": -1.2
+  }
+ },
+ "noise_tolerances_sha256": "f46912b0a5fb7b127d6bae9aa2189e3236eb53931ab4caf09f9aa600fd153353",
+ "second_basis": "placebo_pair_se = one state-clustered SE of the change in a no-signal placebo pair (validation/noise_tolerances.json, pipeline/noise_placebo.py); the first basis (se_state_block_bootstrap) is E-141's own pair, as Paul asked",
+ "decision_rule": "Paul 2026-10-18: if |pooled change| <= 1 SE adopt E-141 as a logged deviation; else keep it rejected and draft a retest with noise-based tolerances",
+ "within_one_se": false
+}

@@ -32,10 +32,22 @@
     "set": {},
     "flags": {
       "exclude-places": "4260000:42101,4261000:42003",
-      "approval-clock": "pa_sb1346"
+      "approval-clock": "pa_sb1346",
+      "adu-headline": "all_types"
     },
-    "command": "node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346",
-    "note": "SB 1346 runs as the Pennsylvania ADU benchmark without Philadelphia and Pittsburgh, which the Municipalities Planning Code does not govern (--exclude-places): Philadelphia County drops out, and Allegheny County's ADUs are scaled by its single-family detached homes outside Pittsburgh (ACS B25024). The 14-day deemed-approval clause runs as --approval-clock pa_sb1346 (E-080, a proposal: the bill is pending); it covers every ADU permit on the reached lots, current-law ADUs included (E-083), and its ADUs are reported as a separate increment (approval_clock_scenario), not inside adu_benchmark."
+    "command": "node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types",
+    "note": "SB 1346 runs as the Pennsylvania ADU benchmark without Philadelphia and Pittsburgh, which the Municipalities Planning Code does not govern (--exclude-places): Philadelphia County drops out, and Allegheny County's ADUs are scaled by its single-family detached homes outside Pittsburgh (ACS B25024). The 14-day deemed-approval clause runs as --approval-clock pa_sb1346 (E-080, a proposal: the bill is pending); it covers every ADU permit on the reached lots, current-law ADUs included (E-083), and its ADUs are reported as a separate increment (approval_clock_scenario), not inside adu_benchmark. Headline: all ADU types the bill allows on the lots it reaches (--adu-headline all_types, adu_all_types_scenario; D-175), with detached ADUs as their own line.",
+    "result": {
+      "measure": "Added ADUs of every type the bill allows on the lots it reaches, five years, relative to current law (detached + garage conversions + interior conversions + attached additions, summed draw by draw); the 14-day clause is a separate line",
+      "total": "adu_all_types_scenario.increment_vs_baseline.five_year_total",
+      "parts": {
+        "detached": "scenarios[adu_benchmark].increment_vs_baseline.five_year_total",
+        "garage_conversion": "adu_types_variant.components.garage_conversion.five_year_total",
+        "interior_conversion_or_junior_adu": "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total",
+        "attached_addition": "adu_types_variant.components.attached_addition.five_year_total"
+      },
+      "note": "As for HB 2186 (D-175). The 14-day deemed-approval clause (approval_clock_scenario) covers detached ADU permits in the model and stays a separate line, never in this total."
+    }
   },
   "clauses": [
     {
@@ -297,12 +309,34 @@
         "detached": true
       },
       "model": {
+        "kind": "flag",
+        "flag": "adu-headline",
+        "value": "all_types",
+        "note": "Headline on all ADU types (D-175): --adu-headline all_types adds the ADU-types variant's garage conversions, interior conversions and attached additions to the detached benchmark on the reached lots (adu_all_types_scenario); detached ADUs are shown as their own line."
+      }
+    },
+    {
+      "id": "garage_and_accessory_structures",
+      "topic": "adu_types",
+      "section": "§ 107 \"Accessory dwelling unit\" (as added)",
+      "citation": {
+        "page": 2,
+        "line": 11,
+        "page_end": 2,
+        "line_end": 11,
+        "quote": "an accessory structure, including a detached garage, or a unit"
+      },
+      "reading": "An ADU may be a unit in an accessory structure, including a detached garage.",
+      "values": {
+        "garage_conversion": true
+      },
+      "model": {
         "kind": "structural",
         "model_element": {
-          "file": "model/src/benchmarks.ts",
-          "contains": "id: \"adu_detached\""
+          "file": "cli/run.ts",
+          "contains": "garage: \"garage_conversion\""
         },
-        "gap": "The benchmark prices detached ADUs only. Attached and interior types run only in the separate ADU-types variant (D-076), which is not part of the scenario."
+        "note": "The ADU-types variant's garage conversions, part of SB 1346's all-types headline (D-175)."
       }
     },
     {
@@ -641,12 +675,12 @@
     }
   ],
   "summary": {
-    "clauses": 24,
-    "encoded": 11,
+    "clauses": 25,
+    "encoded": 12,
     "set": 0,
     "default": 4,
     "structural": 5,
-    "flag": 2,
+    "flag": 3,
     "not_modeled": 13
   }
 }

@@ -1,0 +1,272 @@
+{
+ "description": "E-141 fits: per scored start year, over held-out states (each fitted on other states' rows of start years 1990..o-5): beta (min, median, max), median xbar and discarded intercept a; mean drift over states. Production setting = all states, 1990-2020.",
+ "grid": [
+  -0.5,
+  1.0,
+  0.005
+ ],
+ "production": {
+  "beta": 0.185,
+  "a": 0.096092,
+  "xbar": 0.013818,
+  "n": 1574,
+  "at_grid_edge": false
+ },
+ "folds": {
+  "2005": {
+   "training_start_years": [
+    1990,
+    2000
+   ],
+   "beta_min_median_max": [
+    0.13,
+    0.155,
+    0.165
+   ],
+   "xbar_median": 0.029712,
+   "a_median": 0.129279,
+   "n_median": 550,
+   "any_at_grid_edge": false,
+   "states_without_signal": 0,
+   "mean_drift_over_states": -0.0081
+  },
+  "2006": {
+   "training_start_years": [
+    1990,
+    2001
+   ],
+   "beta_min_median_max": [
+    0.13,
+    0.15,
+    0.155
+   ],
+   "xbar_median": 0.03171,
+   "a_median": 0.138059,
+   "n_median": 600,
+   "any_at_grid_edge": false,
+   "states_without_signal": 0,
+   "mean_drift_over_states": -0.04228
+  },
+  "2007": {
+   "training_start_years": [
+    1990,
+    2002
+   ],
+   "beta_min_median_max": [
+    0.145,
+    0.15,
+    0.155
+   ],
+   "xbar_median": 0.034602,
+   "a_median": 0.139852,
+   "n_median": 650,
+   "any_at_grid_edge": false,
+   "states_without_signal": 0,
+   "mean_drift_over_states": -0.06735
+  },
+  "2008": {
+   "training_start_years": [
+    1990,
+    2003
+   ],
+   "beta_min_median_max": [
+    0.125,
+    0.135,
+    0.145
+   ],
+   "xbar_median": 0.042878,
+   "a_median": 0.127167,
+   "n_median": 700,
+   "any_at_grid_edge": false,
+   "states_without_signal": 0,
+   "mean_drift_over_states": -0.08853
+  },
+  "2009": {
+   "training_start_years": [
+    1990,
+    2004
+   ],
+   "beta_min_median_max": [
+    0.13,
+    0.135,
+    0.145
+   ],
+   "xbar_median": 0.041659,
+   "a_median": 0.115923,
+   "n_median": 750,
+   "any_at_grid_edge": false,
+   "states_without_signal": 0,
+   "mean_drift_over_states": 0.02953
+  },
+  "2010": {
+   "training_start_years": [
+    1990,
+    2005
+   ],
+   "beta_min_median_max": [
+    0.14,
+    0.14,
+    0.14
+   ],
+   "xbar_median": 0.037769,
+   "a_median": 0.09854,
+   "n_median": 800,
+   "any_at_grid_edge": false,
+   "states_without_signal": 0,
+   "mean_drift_over_states": -0.03209
+  },
+  "2011": {
+   "training_start_years": [
+    1990,
+    2006
+   ],
+   "beta_min_median_max": [
+    0.16,
+    0.165,
+    0.175
+   ],
+   "xbar_median": 0.020823,
+   "a_median": 0.077697,
+   "n_median": 850,
+   "any_at_grid_edge": false,
+   "states_without_signal": 0,
+   "mean_drift_over_states": 0.03466
+  },
+  "2012": {
+   "training_start_years": [
+    1990,
+    2007
+   ],
+   "beta_min_median_max": [
+    0.215,
+    0.22,
+    0.235
+   ],
+   "xbar_median": -0.003493,
+   "a_median": 0.044751,
+   "n_median": 900,
+   "any_at_grid_edge": false,
+   "states_without_signal": 0,
+   "mean_drift_over_states": 0.05459
+  },
+  "2013": {
+   "training_start_years": [
+    1990,
+    2008
+   ],
+   "beta_min_median_max": [
+    0.26,
+    0.265,
+    0.29
+   ],
+   "xbar_median": -0.035308,
+   "a_median": 0.004246,
+   "n_median": 950,
+   "any_at_grid_edge": false,
+   "states_without_signal": 0,
+   "mean_drift_over_states": 0.01709
+  },
+  "2014": {
+   "training_start_years": [
+    1990,
+    2009
+   ],
+   "beta_min_median_max": [
+    0.225,
+    0.23,
+    0.27
+   ],
+   "xbar_median": -0.020671,
+   "a_median": 0.005614,
+   "n_median": 1000,
+   "any_at_grid_edge": false,
+   "states_without_signal": 0,
+   "mean_drift_over_states": 0.01822
+  },
+  "2015": {
+   "training_start_years": [
+    1990,
+    2010
+   ],
+   "beta_min_median_max": [
+    0.22,
+    0.22,
+    0.235
+   ],
+   "xbar_median": -0.028749,
+   "a_median": 0.016345,
+   "n_median": 1050,
+   "any_at_grid_edge": false,
+   "states_without_signal": 0,
+   "mean_drift_over_states": 0.02565
+  },
+  "2016": {
+   "training_start_years": [
+    1990,
+    2011
+   ],
+   "beta_min_median_max": [
+    0.225,
+    0.23,
+    0.25
+   ],
+   "xbar_median": -0.017115,
+   "a_median": 0.035162,
+   "n_median": 1100,
+   "any_at_grid_edge": false,
+   "states_without_signal": 0,
+   "mean_drift_over_states": 0.01435
+  },
+  "2017": {
+   "training_start_years": [
+    1990,
+    2012
+   ],
+   "beta_min_median_max": [
+    0.23,
+    0.235,
+    0.255
+   ],
+   "xbar_median": -0.005739,
+   "a_median": 0.049375,
+   "n_median": 1150,
+   "any_at_grid_edge": false,
+   "states_without_signal": 1,
+   "mean_drift_over_states": 0.01045
+  },
+  "2018": {
+   "training_start_years": [
+    1990,
+    2013
+   ],
+   "beta_min_median_max": [
+    0.22,
+    0.225,
+    0.255
+   ],
+   "xbar_median": -0.004297,
+   "a_median": 0.061158,
+   "n_median": 1200,
+   "any_at_grid_edge": false,
+   "states_without_signal": 1,
+   "mean_drift_over_states": -0.00333
+  },
+  "2019": {
+   "training_start_years": [
+    1990,
+    2014
+   ],
+   "beta_min_median_max": [
+    0.22,
+    0.22,
+    0.255
+   ],
+   "xbar_median": -0.00176,
+   "a_median": 0.075077,
+   "n_median": 1250,
+   "any_at_grid_edge": false,
+   "states_without_signal": 1,
+   "mean_drift_over_states": 0.00769
+  }
+ }
+}

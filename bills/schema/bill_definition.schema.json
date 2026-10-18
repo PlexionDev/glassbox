@@ -170,7 +170,7 @@
         },
         "command": {
           "type": "string",
-          "pattern": "^node cli/run\\.ts --state 42( --set [a-z0-9_]+=[0-9.eE+-]+)*( --exclude-places [0-9:,]+)?( --middle-parking market)?( --approval-clock pa_sb1346)?$"
+          "pattern": "^node cli/run\\.ts --state 42( --set [a-z0-9_]+=[0-9.eE+-]+)*( --exclude-places [0-9:,]+)?( --middle-parking market)?( --approval-clock pa_sb1346)?( --adu-headline all_types)?$"
         },
         "note": {
           "type": "string",
@@ -195,6 +195,43 @@
               "enum": [
                 "pa_sb1346"
               ]
+            },
+            "adu-headline": {
+              "type": "string",
+              "enum": [
+                "all_types"
+              ]
+            }
+          }
+        },
+        "result": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "measure",
+            "total",
+            "parts",
+            "note"
+          ],
+          "properties": {
+            "measure": {
+              "type": "string",
+              "minLength": 1
+            },
+            "total": {
+              "type": "string",
+              "minLength": 1
+            },
+            "parts": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1
             }
           }
         }
@@ -290,6 +327,59 @@
         "flag": {
           "type": "integer",
           "minimum": 0
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reading",
+        "basis_clauses",
+        "covers",
+        "status"
+      ],
+      "properties": {
+        "reading": {
+          "type": "string",
+          "minLength": 1
+        },
+        "basis_clauses": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          }
+        },
+        "covers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "narrower_reading": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "exclude_places",
+            "note"
+          ],
+          "properties": {
+            "exclude_places": {
+              "type": "string",
+              "pattern": "^\\d{7}:\\d{5}(,\\d{7}:\\d{5})*$"
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
         }
       }
     }
@@ -458,8 +548,74 @@
           "enum": [
             "exclude-places",
             "middle-parking",
-            "approval-clock"
+            "approval-clock",
+            "adu-headline"
           ]
+        },
+        "parameters": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          }
+        },
+        "parameter_ranges": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "file",
+              "range"
+            ],
+            "properties": {
+              "file": {
+                "type": "string",
+                "pattern": "^assumptions/.+\\.yaml$"
+              },
+              "range": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "number"
+                },
+                "maxItems": 2
+              }
+            }
+          }
+        },
+        "bound": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "side",
+            "value_from",
+            "value"
+          ],
+          "properties": {
+            "side": {
+              "type": "string",
+              "enum": [
+                "at_least",
+                "at_most"
+              ]
+            },
+            "value_from": {
+              "type": "string",
+              "pattern": "^[a-z0-9_]+$"
+            },
+            "value": {
+              "type": "number"
+            }
+          }
+        },
+        "parameter_files": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^assumptions/.+\\.yaml$"
+          }
         }
       }
     },

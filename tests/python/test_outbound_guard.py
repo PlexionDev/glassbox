@@ -67,6 +67,16 @@ VARIABLE_CMD = {
     "pipeline/stress_lockin.py": "cmd = node cli/run.ts with or without --stress-lockin (offline model runs, D-165)",
     "pipeline/e123_rental_vacancy.py": "cmd = node cli/baseline-backtest.ts (back-test and E-058 benchmark runs), retrocast.run_command() or node cli/run.ts headlines (offline); "
                                         "make humming and python -m pipeline.humming in a shadow tree (offline, local files); its HVS files are fetched through pipeline.http",
+    "pipeline/e139_h1b.py": "cmd = node cli/baseline-backtest.ts (back-test and E-058 benchmark runs) or retrocast.run_command() + --baseline-cycle-drift (offline); "
+                            "make humming and python -m pipeline.humming in a shadow tree (offline); its DOL and Census files are fetched through pipeline.http.download",
+    "pipeline/e137_cycle.py": "cmd = node cli/baseline-backtest.ts --metro-first (state-first back-test and E-058 benchmark runs) (offline); "
+                              "no download (reads the E-137 stage 1 files)",
+    "pipeline/e142_not_started.py": "cmd = node cli/baseline-backtest.ts --cycle-drift (back-test and E-058 benchmark runs), retrocast.run_command() "
+                                     "+ --baseline-cycle-drift or node cli/run.ts headlines (offline); its one Census file is fetched through pipeline.http.download",
+    "pipeline/noise_placebo.py": "cmd = retrocast.run_command() + --baseline-cycle-drift (placebo retrocasts, offline); back-tests via "
+                                 "e141_mom_drift.backtest; no download",
+    "pipeline/e141_mom_drift.py": "cmd = node cli/baseline-backtest.ts --cycle-drift (back-test and E-058 benchmark runs), retrocast.run_command() "
+                                  "+ --baseline-cycle-drift or node cli/run.ts headlines (offline); no download (reads E-137's committed signals)",
     "pipeline/e133_centred.py": "cmd = retrocast.run_command() + --baseline-cycle-drift, or node cli/run.ts headlines (offline); "
                                 "back-tests via e121_price_cost.backtest; no download (reuses the E-121 and E-123 signals)",
     "pipeline/e122_migration.py": "cmd = node cli/baseline-backtest.ts, retrocast.run_command() or node cli/run.ts (offline); its Census "

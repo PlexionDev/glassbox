@@ -1,6 +1,6 @@
 """Brief runs (D-170): the model runs behind the generated briefs, and the lever sensitivity panel.
 
-What:   Runs `node cli/run.ts` for every run the briefs cite (Pennsylvania and New Hampshire defaults, the two
+What:   Runs `node cli/run.ts` for every run the briefs cite (Pennsylvania and New Hampshire defaults, the three
         Pennsylvania bill overlays read from bills/definitions/*.json, and one Pennsylvania run with the six P1 lever
         flags), writing full run JSONs to outputs/briefs/runs/<key>/run_<fips>.json (not committed: about 8 MB each).
         Then the lever sensitivity panel: each P1 lever's parameters pinned one at a time at their 10th and 90th
@@ -75,7 +75,7 @@ def run_specs() -> dict[str, dict]:
         "nh": {"state": "33", "flags": []},
         "pa_levers": {"state": "42", "flags": lever},
     }
-    for bill in ("sb1346", "hb2185"):
+    for bill in ("hb2186", "sb1346", "hb2185"):
         state, flags = bill_flags(bill)
         specs[f"pa_{bill}"] = {"state": state, "flags": flags, "bill": bill}
     return specs

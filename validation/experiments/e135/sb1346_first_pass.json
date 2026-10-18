@@ -1,0 +1,357 @@
+{
+ "experiment": "E-135 amendment 1, first pass (SB 1346 clock stressed; not adopted)",
+ "patch": "validation/experiments/e135/sb1346_stress.patch (applied to 9f4c117's cli/run.ts reproduces the first-pass code)",
+ "note": "A2 here failed only on the economy block's limits text (no number); A4 failed for B (pa_sb1346 rose). Other lever figures equal the final levers.json.",
+ "states": {
+  "42": {
+   "checks": {
+    "L_A1_no_flag_unchanged": true,
+    "L_A2_typical_expansion_unchanged": false,
+    "L_A3_downturn_rest_unchanged": true,
+    "L_A4_stressed_down_or_flat_labelled": true,
+    "B_A1_no_flag_unchanged": true,
+    "B_A2_typical_expansion_unchanged": false,
+    "B_A3_downturn_rest_unchanged": true,
+    "B_A4_stressed_down_or_flat_labelled": false
+   },
+   "B:approval_clock_scenario": {
+    "applies_to": "this clause (ADU pro formas and the clock's effect at the stressed rates and credit), and every ADU-coverage clause in other_variants",
+    "before": {
+     "typical": {
+      "p10": 22,
+      "p50": 92,
+      "p90": 245,
+      "quantiles": {
+       "p05": 13,
+       "p10": 22,
+       "p15": 29,
+       "p20": 37,
+       "p25": 46,
+       "p30": 53,
+       "p35": 62,
+       "p40": 71,
+       "p45": 81,
+       "p50": 92,
+       "p55": 102,
+       "p60": 113,
+       "p65": 124,
+       "p70": 139,
+       "p75": 156,
+       "p80": 178,
+       "p85": 208,
+       "p90": 245,
+       "p95": 314
+      }
+     },
+     "expansion": {
+      "p10": 22,
+      "p50": 92,
+      "p90": 245,
+      "quantiles": {
+       "p05": 13,
+       "p10": 22,
+       "p15": 29,
+       "p20": 37,
+       "p25": 46,
+       "p30": 53,
+       "p35": 62,
+       "p40": 71,
+       "p45": 81,
+       "p50": 92,
+       "p55": 102,
+       "p60": 113,
+       "p65": 124,
+       "p70": 139,
+       "p75": 156,
+       "p80": 178,
+       "p85": 208,
+       "p90": 245,
+       "p95": 314
+      }
+     },
+     "downturn": {
+      "p10": 22,
+      "p50": 92,
+      "p90": 245,
+      "quantiles": {
+       "p05": 13,
+       "p10": 22,
+       "p15": 29,
+       "p20": 37,
+       "p25": 46,
+       "p30": 53,
+       "p35": 62,
+       "p40": 71,
+       "p45": 81,
+       "p50": 92,
+       "p55": 102,
+       "p60": 113,
+       "p65": 124,
+       "p70": 139,
+       "p75": 156,
+       "p80": 178,
+       "p85": 208,
+       "p90": 245,
+       "p95": 314
+      }
+     }
+    },
+    "after": {
+     "typical": {
+      "p10": 22,
+      "p50": 92,
+      "p90": 245,
+      "quantiles": {
+       "p05": 13,
+       "p10": 22,
+       "p15": 29,
+       "p20": 37,
+       "p25": 46,
+       "p30": 53,
+       "p35": 62,
+       "p40": 71,
+       "p45": 81,
+       "p50": 92,
+       "p55": 102,
+       "p60": 113,
+       "p65": 124,
+       "p70": 139,
+       "p75": 156,
+       "p80": 178,
+       "p85": 208,
+       "p90": 245,
+       "p95": 314
+      }
+     },
+     "expansion": {
+      "p10": 22,
+      "p50": 92,
+      "p90": 245,
+      "quantiles": {
+       "p05": 13,
+       "p10": 22,
+       "p15": 29,
+       "p20": 37,
+       "p25": 46,
+       "p30": 53,
+       "p35": 62,
+       "p40": 71,
+       "p45": 81,
+       "p50": 92,
+       "p55": 102,
+       "p60": 113,
+       "p65": 124,
+       "p70": 139,
+       "p75": 156,
+       "p80": 178,
+       "p85": 208,
+       "p90": 245,
+       "p95": 314
+      }
+     },
+     "downturn": {
+      "p10": 24,
+      "p50": 105,
+      "p90": 273,
+      "quantiles": {
+       "p05": 14,
+       "p10": 24,
+       "p15": 33,
+       "p20": 43,
+       "p25": 52,
+       "p30": 62,
+       "p35": 71,
+       "p40": 82,
+       "p45": 93,
+       "p50": 105,
+       "p55": 116,
+       "p60": 128,
+       "p65": 143,
+       "p70": 159,
+       "p75": 178,
+       "p80": 202,
+       "p85": 234,
+       "p90": 273,
+       "p95": 346
+      }
+     }
+    }
+   }
+  },
+  "33": {
+   "checks": {
+    "L_A1_no_flag_unchanged": true,
+    "L_A2_typical_expansion_unchanged": false,
+    "L_A3_downturn_rest_unchanged": true,
+    "L_A4_stressed_down_or_flat_labelled": true,
+    "B_A1_no_flag_unchanged": true,
+    "B_A2_typical_expansion_unchanged": false,
+    "B_A3_downturn_rest_unchanged": true,
+    "B_A4_stressed_down_or_flat_labelled": false
+   },
+   "B:approval_clock_scenario": {
+    "applies_to": "this clause (ADU pro formas and the clock's effect at the stressed rates and credit), and every ADU-coverage clause in other_variants",
+    "before": {
+     "typical": {
+      "p10": 2,
+      "p50": 10,
+      "p90": 29,
+      "quantiles": {
+       "p05": 1,
+       "p10": 2,
+       "p15": 3,
+       "p20": 4,
+       "p25": 5,
+       "p30": 6,
+       "p35": 7,
+       "p40": 8,
+       "p45": 9,
+       "p50": 10,
+       "p55": 11,
+       "p60": 13,
+       "p65": 14,
+       "p70": 16,
+       "p75": 18,
+       "p80": 21,
+       "p85": 24,
+       "p90": 29,
+       "p95": 38
+      }
+     },
+     "expansion": {
+      "p10": 2,
+      "p50": 10,
+      "p90": 29,
+      "quantiles": {
+       "p05": 1,
+       "p10": 2,
+       "p15": 3,
+       "p20": 4,
+       "p25": 5,
+       "p30": 6,
+       "p35": 7,
+       "p40": 8,
+       "p45": 9,
+       "p50": 10,
+       "p55": 11,
+       "p60": 13,
+       "p65": 14,
+       "p70": 16,
+       "p75": 18,
+       "p80": 21,
+       "p85": 24,
+       "p90": 29,
+       "p95": 38
+      }
+     },
+     "downturn": {
+      "p10": 2,
+      "p50": 10,
+      "p90": 29,
+      "quantiles": {
+       "p05": 1,
+       "p10": 2,
+       "p15": 3,
+       "p20": 4,
+       "p25": 5,
+       "p30": 6,
+       "p35": 7,
+       "p40": 8,
+       "p45": 9,
+       "p50": 10,
+       "p55": 11,
+       "p60": 13,
+       "p65": 14,
+       "p70": 16,
+       "p75": 18,
+       "p80": 21,
+       "p85": 24,
+       "p90": 29,
+       "p95": 38
+      }
+     }
+    },
+    "after": {
+     "typical": {
+      "p10": 2,
+      "p50": 10,
+      "p90": 29,
+      "quantiles": {
+       "p05": 1,
+       "p10": 2,
+       "p15": 3,
+       "p20": 4,
+       "p25": 5,
+       "p30": 6,
+       "p35": 7,
+       "p40": 8,
+       "p45": 9,
+       "p50": 10,
+       "p55": 11,
+       "p60": 13,
+       "p65": 14,
+       "p70": 16,
+       "p75": 18,
+       "p80": 21,
+       "p85": 24,
+       "p90": 29,
+       "p95": 38
+      }
+     },
+     "expansion": {
+      "p10": 2,
+      "p50": 10,
+      "p90": 29,
+      "quantiles": {
+       "p05": 1,
+       "p10": 2,
+       "p15": 3,
+       "p20": 4,
+       "p25": 5,
+       "p30": 6,
+       "p35": 7,
+       "p40": 8,
+       "p45": 9,
+       "p50": 10,
+       "p55": 11,
+       "p60": 13,
+       "p65": 14,
+       "p70": 16,
+       "p75": 18,
+       "p80": 21,
+       "p85": 24,
+       "p90": 29,
+       "p95": 38
+      }
+     },
+     "downturn": {
+      "p10": 2,
+      "p50": 11,
+      "p90": 32,
+      "quantiles": {
+       "p05": 1,
+       "p10": 2,
+       "p15": 4,
+       "p20": 5,
+       "p25": 6,
+       "p30": 7,
+       "p35": 8,
+       "p40": 9,
+       "p45": 10,
+       "p50": 11,
+       "p55": 13,
+       "p60": 14,
+       "p65": 16,
+       "p70": 18,
+       "p75": 20,
+       "p80": 23,
+       "p85": 26,
+       "p90": 32,
+       "p95": 41
+      }
+     }
+    }
+   }
+  }
+ }
+}

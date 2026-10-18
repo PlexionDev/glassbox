@@ -3781,6 +3781,170 @@
    ],
    "overall_verdict": "not enacted",
    "notes": null
+  },
+  {
+   "id": "PA-HB2186-2025",
+   "lever": "adu_bills",
+   "jurisdiction": "PA",
+   "bill": "HB 2186 (PN 3373)",
+   "act_name": null,
+   "session": "2025-2026 Regular Session",
+   "chamber_of_origin": "House",
+   "status": "pending",
+   "chapter_or_public_law": null,
+   "date_signed": null,
+   "effective_date": "would take effect 60 days after enactment (Section 2); not enacted",
+   "codified_at": "Proposed new 53 Pa.C.S. Chapter 63 (§§ 6301-6306), Accessory Dwelling Units",
+   "sources": [
+    {
+     "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2186/PN3373",
+     "kind": "bill text, PN 3373 (re-downloaded 2026-10-18; PDF hash identical to the repo copy)",
+     "retrieved": "2026-10-18",
+     "file": null,
+     "sha256_raw": "d883a1cced9a58176ac4ed0bf92ad6d1592d8eefed338e646cd1371c91bdab6a",
+     "text_file": "bills/sources/HB2186_PN3373.txt",
+     "sha256_text": "9e48fff9d2bdb7bfddbf51bb58fc771e5bd8ca4dfab0be52489f61b309170ad2",
+     "text_capture": "curl",
+     "raw_note": "sha256_raw is the PDF's hash (bills/sources/manifest.json; PDF kept under data/raw/bills/, not committed); the committed text is bills/sources/HB2186_PN3373.txt, re-extracted on 2026-10-18 with an identical SHA-256"
+    },
+    {
+     "url": "https://www.palegis.us/legislation/bills/2025/hb2186",
+     "kind": "bill history",
+     "retrieved": "2026-10-18",
+     "file": "outputs/statute_texts/PA-HB2186-2025_history.htm",
+     "sha256_raw": "4499899709e934493d9828ea723ee37a5964ef36860871395250d98b814783e3",
+     "text_file": "outputs/statute_texts/PA-HB2186-2025_history.txt",
+     "sha256_text": "9261788cbba71a66a232bbb7d6e0b0cc9317572be36cf4653e0a3fb4c39ac755",
+     "text_capture": "curl"
+    },
+    {
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=PDF&ttl=53&div=00.&chpt=29&sctn=62&subsctn=0",
+     "kind": "53 Pa.C.S. § 2962, official text (home rule limits; Pittsburgh)",
+     "retrieved": "2026-10-18",
+     "file": "outputs/statute_texts/PA-T53-2962.pdf",
+     "sha256_raw": "eb7f67c21ad0034f28529ab1a0f21d28e3340bac1490c3df94e83ddb92e8d696",
+     "text_file": "bills/sources/T53_2962_P1_2.txt",
+     "sha256_text": "8ca99b80e518d4d1f0a27d8cc298df9d656f2c3ea4528c16386016e8fc488920",
+     "text_capture": "curl"
+    },
+    {
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=1949&ActNum=0155.&SessInd=0",
+     "kind": "First Class City Home Rule Act (1949, No. 155), official text, section 18 (Philadelphia)",
+     "retrieved": "2026-10-18",
+     "file": "outputs/statute_texts/PA-FCCHRA-1949.pdf",
+     "sha256_raw": "6a852944e351fca4b3f81dd6adab46a544f1bad8f0e9340597b4a02397c9e45e",
+     "text_file": "bills/sources/FCCHRA_ACT155_P8_9.txt",
+     "sha256_text": "ceefee43135446f12e17e5484053d7852a7119763ea43262de73335b033e0489",
+     "text_capture": "curl"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "HB 2186: one ADU per residential lot by right, statewide; municipalities may set reasonable standards",
+     "primary_text_says": "§ 6302 (as amended in PN 3373): one ADU per lot or parcel is a permitted use by right in every municipality with zoning in which a residential building is a permitted use; deed restrictions, covenants and planned-community documents still prevail. § 6305 lists what a municipality may and may not require (not a general 'reasonable standards' clause). Passed the House 139-62 on 2026-06-01; referred to Senate Urban Affairs and Housing 2026-06-05; not law.",
+     "quotes": [
+      {
+       "section": "§ 6302 (p2 l29)",
+       "text": "ONE ACCESSORY DWELLING UNIT PER"
+      },
+      {
+       "section": "§ 6302 (p2 l30)",
+       "text": "shall be a permitted use by right in every"
+      }
+     ],
+     "verdict": "not enacted",
+     "correction": "The text says one ADU per lot or parcel by right wherever a residential building is permitted in a municipality with zoning (not only single-family lots), subject to private covenants; the bill is pending in the Senate."
+    },
+    {
+     "claim": "ADU types allowed (attached ADUs, conversions, detached ADUs)",
+     "primary_text_says": "§ 6304: an ADU may be attached to, or located within, a proposed or existing residential building, or detached on the same lot. § 6301 definition: includes an attached or detached unit and a unit in an accessory structure, including a detached garage; it must provide complete independent living facilities; recreational vehicles are excluded.",
+     "quotes": [
+      {
+       "section": "§ 6304(1) (p3 l13)",
+       "text": "(1) attached to, or located within, a proposed or"
+      },
+      {
+       "section": "§ 6301 (p2 l14)",
+       "text": "structure, including a detached garage; or"
+      }
+     ],
+     "verdict": "not enacted",
+     "correction": "Accurate as to the text; the bill is not law."
+    },
+    {
+     "claim": "Size limits",
+     "primary_text_says": "§ 6305(1): a municipality may not set a minimum ADU floor area above 200 sq ft. § 6305(2): a maximum may be set, but not below 50% of the house's net floor area or 850 sq ft, whichever is less, or the entire floor plate of a basement or attic. § 6305(3): a height limit may not be below 25 feet or the house's height, whichever is less.",
+     "quotes": [
+      {
+       "section": "§ 6305(1) (p3 l22)",
+       "text": "area for an accessory dwelling unit of more than 200 square"
+      },
+      {
+       "section": "§ 6305(2) (p3 l26)",
+       "text": "the net floor area of the residential building or 850 square"
+      }
+     ],
+     "verdict": "not enacted",
+     "correction": "Accurate as to the text; the bill is not law."
+    },
+    {
+     "claim": "Owner-occupancy",
+     "primary_text_says": "§ 6305(10): a municipality may not require owner-occupancy of either the house or the ADU; § 6305(11): no familial-relationship rule; § 6305(12): the ADU may be rented separately, and a municipality may bar its separate sale.",
+     "quotes": [
+      {
+       "section": "§ 6305(10) (p5 l2)",
+       "text": "(10) A municipality may not require owner-occupancy"
+      }
+     ],
+     "verdict": "not enacted",
+     "correction": "Accurate as to the text; the bill is not law."
+    },
+    {
+     "claim": "Parking",
+     "primary_text_says": "§ 6305(13): no additional off-street parking may be required for an ADU, and spaces lost when a garage, carport or covered parking is demolished or converted need not be replaced.",
+     "quotes": [
+      {
+       "section": "§ 6305(13) (p5 l12)",
+       "text": "Additional off-street parking shall not be required"
+      }
+     ],
+     "verdict": "not enacted",
+     "correction": "Accurate as to the text; the bill is not law."
+    },
+    {
+     "claim": "Fees",
+     "primary_text_says": "No fee clause: the text does not mention permit, impact, connection or tap-in fees (searched in full; bills/definitions/hb2186.json absence check 'fees'). Unlike SB 1346 (permit fee limited to review cost; no utility connection fee), HB 2186 leaves fees to existing law.",
+     "quotes": [],
+     "verdict": "not enacted",
+     "correction": "The bill has no fee provision; the bill is not law."
+    },
+    {
+     "claim": "Municipalities covered (Philadelphia and Pittsburgh)",
+     "primary_text_says": "§ 6301 'Municipality': a city, borough, incorporated town, township, home rule municipality, optional plan municipality or optional charter municipality in the Commonwealth; no city class is named, and the bill amends Title 53, not the Municipalities Planning Code, so the Planning Code's reach (which leaves out cities of the first and second class) does not apply. Both cities have home rule charters. Pittsburgh's home rule law bars powers contrary to statutes applicable in every part of the Commonwealth and says such statutes supersede local ordinances (53 Pa.C.S. § 2962(c)(2), (e)); Philadelphia's bars powers contrary to acts applicable in every part of the Commonwealth or to all cities (First Class City Home Rule Act § 18(b), (c)). Paul's decision (2026-10-18, D-175): HB 2186 covers Philadelphia and Pittsburgh (Title 53 reading). The narrower reading (both cities left out, as under SB 1346) is kept in bills/definitions/hb2186.json as the noted alternative; the point raised before the ruling was whether a statute applying in every municipality with zoning counts as one applying in every part of the Commonwealth.",
+     "quotes": [
+      {
+       "section": "§ 6301 'Municipality' (p2 l18)",
+       "text": "\"Municipality.\" A city, borough, incorporated town,"
+      },
+      {
+       "section": "§ 6301 'Municipality' (p2 l19)",
+       "text": "township, home rule municipality, optional plan municipality or"
+      },
+      {
+       "section": "53 Pa.C.S. § 2962(e) (p2 l13)",
+       "text": "uniform and applicable in every part of this Commonwealth shall"
+      },
+      {
+       "section": "First Class City Home Rule Act § 18(c) (p9 l2)",
+       "text": "(c) Applicable to all the cities of the Commonwealth,"
+      }
+     ],
+     "verdict": "not enacted",
+     "correction": "The text names every city and every home rule municipality, so it covers Philadelphia and Pittsburgh (Title 53 reading; Paul, 2026-10-18); the bill is not law."
+    }
+   ],
+   "overall_verdict": "not enacted",
+   "notes": "PN 3373 is the current printer's number (PN 2842 introduced; PN 3173 committee amendments; PN 3373 floor amendments, adding 'one ADU per lot or parcel' and the 30-day short-term rental option). Status: passed the House 139-62 on 2026-06-01; referred to Senate Urban Affairs and Housing on 2026-06-05; no later action as of 2026-10-18. Encoded in bills/rules/hb2186.yaml and bills/definitions/hb2186.json (D-175). Coverage decided by Paul on 2026-10-18: Philadelphia and Pittsburgh covered; both ADU bills headlined on all ADU types."
   }
  ]
 }

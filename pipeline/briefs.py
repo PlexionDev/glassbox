@@ -559,12 +559,17 @@ class Spec:
     bill: str | None = None
     block: str | None = None
     compare: str | None = None
+    # D-175 (Paul, 2026-10-18): an ADU bill is headlined on all ADU types, a block of its run (not a scenarios[] entry).
+    headline_block: str | None = None
 
 
 def specs() -> list[Spec]:
     out = [Spec("pa-current-law", "state", "pa", "42")]
     out += [Spec(f"pa-{k.replace('_benchmark', '').replace('_', '-')}", "reform", "pa", "42", scenario=k) for k in SCEN_ORDER]
-    out.append(Spec("pa-sb1346", "bill", "pa_sb1346", "42", scenario="adu_benchmark", bill="sb1346", compare="pa"))
+    out.append(Spec("pa-hb2186", "bill", "pa_hb2186", "42", scenario="adu_benchmark", bill="hb2186", compare="pa_sb1346",
+                    headline_block="adu_all_types_scenario"))
+    out.append(Spec("pa-sb1346", "bill", "pa_sb1346", "42", scenario="adu_benchmark", bill="sb1346", compare="pa_hb2186",
+                    headline_block="adu_all_types_scenario"))
     out.append(Spec("pa-hb2185", "bill", "pa_hb2185", "42", scenario="missing_middle_benchmark", bill="hb2185", compare="pa"))
     for block in LEVER_FLAGS:
         out.append(Spec("pa-lever-" + block.replace("_scenario", "").replace("_", "-"), "lever", "pa_levers", "42", block=block))
@@ -709,6 +714,15 @@ def limits_for(c: Ctx, spec: Spec, r: str, full: bool) -> list[list[Seg]]:
                     " under the actual since the centring correction, ", Lit("ref", "E-117"), "), so they are likely understated "
                     "by a similar share (Model and Assumptions ", Lit("ref", "limit 23"),
                     "). The ADU, missing-middle and transit-oriented increments do not depend on the baseline level."])
+    if spec.headline_block == "adu_all_types_scenario":
+        out.append(["Not counted: rowhouse, twin and other attached single-family lots, which the bill also covers (the model counts "
+                    "detached lots only; most in Philadelphia and Pittsburgh), so the estimate is likely low there. House floor areas "
+                    "are not in the model, so a size cap tied to the house is not applied, which overstates on small houses."])
+        if full:
+            out.append(["The decisive-assumption panel and the district results are the detached ADUs' (no panel or district split "
+                        "is computed for the all-types total)."])
+    if spec.bill == "hb2186":
+        out.append([c.text("bill", "/bill"), " covers Philadelphia and Pittsburgh (", Lit("ref", "Title 53"), " reading): its definition of a municipality names every city and every home rule municipality."])
     if spec.bill == "sb1346":
         out.append([c.text("bill", "/bill"), " amends the Municipalities Planning Code, which does not govern Philadelphia or Pittsburgh, so the "
                     "estimate excludes both cities (the standard reading of the Planning Code, confirmed against the official text)."])
@@ -828,7 +842,8 @@ def build(spec: Spec, sources: dict[str, Src], rels: dict[str, str]) -> tuple[Do
     r = "run"
     if spec.kind in ("reform", "bill"):
         i = scen_index(c, r, spec.scenario)
-        base = ptr("scenarios", i, "increment_vs_baseline", "five_year_total")
+        base = (f"/{spec.headline_block}/increment_vs_baseline/five_year_total" if spec.headline_block
+                else ptr("scenarios", i, "increment_vs_baseline", "five_year_total"))
         noun, measure = "additional homes are likely to be permitted", "addition"
     else:
         i = None
@@ -847,6 +862,11 @@ def build(spec: Spec, sources: dict[str, Src], rels: dict[str, str]) -> tuple[Do
     elif spec.kind == "bill":
         title = [st, " ", c.text("bill", "/bill"), ": homes likely to be permitted relative to current law, ", *years(c)]
         why = SCEN[spec.scenario]["why"]
+        if spec.headline_block == "adu_all_types_scenario":
+            why = ("Every ADU type the bill allows: detached backyard homes on single-family lots with room, plus garage "
+                   "conversions, interior conversions and attached additions, each with its own size, cost and rent, times the "
+                   "share where one pays off and an uptake rate borrowed from California; ADUs that local rules already allow, "
+                   "and homes that would have been built anyway, are subtracted.")
     else:
         ref = "no conversion programme" if spec.block == "office_conversion_scenario" else "current law"
         title = [st, ": ", LEVER[spec.block]["short"].capitalize(), f", estimated effect relative to {ref}, ", *years(c)]
@@ -894,7 +914,7 @@ def build(spec: Spec, sources: dict[str, Src], rels: dict[str, str]) -> tuple[Do
     full.add("h3", ["Year by year, additions over current law"])
     full.add("table", *by_year(c, r, base.rsplit("/", 1)[0]), {1, 2, 3})
     full.add("h3", ["Where the homes come from (largest five counties by central estimate)"])
-    counties_base = (ptr("scenarios", i, "counties") if i is not None else
+    counties_base = (f"/{spec.headline_block}/counties" if spec.headline_block else ptr("scenarios", i, "counties") if i is not None else
                      "/office_conversion_scenario/homes_added_by_programme/counties" if spec.block == "office_conversion_scenario"
                      else f"/{spec.block}/counties")
     full.add("table", *top_counties(c, r, counties_base), {1, 2})
@@ -945,15 +965,37 @@ def meta_line(c: Ctx, spec: Spec) -> list[Seg]:
     return segs
 
 
+def adu_parts_line(c: Ctx, r: str, i: int) -> list[Seg]:
+    """D-175: the parts of an all-types ADU headline, each its own line inside the figure."""
+    det = ptr("scenarios", i, "increment_vs_baseline", "five_year_total")
+    comp = "/adu_types_variant/components"
+    segs: list[Seg] = ["Included in the figure above: detached ADUs ", *c.rng(r, det), " (central ", c.n(r, det + "/p50"), ")"]
+    for key, name in (("garage_conversion", "garage conversions"), ("interior_conversion_or_junior_adu", "interior conversions"),
+                      ("attached_addition", "attached additions")):
+        t = f"{comp}/{key}/five_year_total"
+        segs += [f"; {name} ", *c.rng(r, t), " (central ", c.n(r, t + "/p50"), ")"]
+    return segs + [". Each part's range is its own; the parts are summed draw by draw, so the ranges do not add up."]
+
+
 def extra_brief_lines(c: Ctx, spec: Spec, doc: Doc) -> None:
-    if spec.bill == "sb1346":
-        ac = "/approval_clock_scenario/increment_vs_baseline/five_year_total"
-        k = next(j for j, cl in enumerate(c.s["bill"].v("/clauses")) if cl["id"] == "approval_deadline")
-        hb = ptr("scenarios", scen_index(c, "compare", "adu_benchmark"), "increment_vs_baseline", "five_year_total")
-        doc.add("p", ["The bill's ", c.n("bill", f"/clauses/{k}/values/deadline_days", "exact"), "-day deemed-approval clause adds a "
-                      "separate ", *c.rng("run", ac), " ADUs (central ", c.n("run", ac + "/p50"), "), not included above. "
-                      "The House version, ", c.text("bill2", "/bill"), ", reaches every municipality; its bill file runs it as "
-                      "the default ADU benchmark: ", *c.rng("compare", hb), " (central ", c.n("compare", hb + "/p50"), ")."])
+    if spec.headline_block == "adu_all_types_scenario":
+        doc.add("p", adu_parts_line(c, "run", scen_index(c, "run", "adu_benchmark")))
+        # The other ADU bill's own run is its overlay command exactly (D-175).
+        if c.s["compare"].v("/reproduce/command").removeprefix("make setup && make data && ") != c.s["bill2"].v("/overlay/command"):
+            raise BriefError("the comparison run is not the other ADU bill's own run (bills/definitions/<bill>.json overlay.command)")
+        other = "/adu_all_types_scenario/increment_vs_baseline/five_year_total"
+        if spec.bill == "sb1346":
+            ac = "/approval_clock_scenario/increment_vs_baseline/five_year_total"
+            k = next(j for j, cl in enumerate(c.s["bill"].v("/clauses")) if cl["id"] == "approval_deadline")
+            doc.add("p", ["The bill's ", c.n("bill", f"/clauses/{k}/values/deadline_days", "exact"), "-day deemed-approval clause adds a "
+                          "separate ", *c.rng("run", ac), " ADUs (central ", c.n("run", ac + "/p50"), "), not included above. "
+                          "The House version, ", c.text("bill2", "/bill"), ", covers Philadelphia and Pittsburgh (", Lit("ref", "Title 53"),
+                          " reading); its own bill run, on the same all-types measure: ", *c.rng("compare", other), " (central ",
+                          c.n("compare", other + "/p50"), ")."])
+        else:
+            doc.add("p", ["The Senate version, ", c.text("bill2", "/bill"), ", amends the Municipalities Planning Code, which leaves out "
+                          "Philadelphia and Pittsburgh; its own bill run, on the same all-types measure: ", *c.rng("compare", other),
+                          " (central ", c.n("compare", other + "/p50"), "), plus its deemed-approval clause on a separate line."])
     if spec.bill == "hb2185":
         mm = ptr("scenarios", scen_index(c, "compare", "missing_middle_benchmark"), "increment_vs_baseline", "five_year_total")
         doc.add("p", ["The run allows up to ", c.n("bill", "/overlay/set/middle_max_units", "exact"), " homes per building and "
@@ -1170,6 +1212,8 @@ def source_rels(spec: Spec) -> dict[str, str]:
         rels["bill"] = f"bills/definitions/{spec.bill}.json"
     if spec.bill == "sb1346":
         rels["bill2"] = "bills/definitions/hb2186.json"
+    if spec.bill == "hb2186":
+        rels["bill2"] = "bills/definitions/sb1346.json"
     if spec.kind == "lever":
         rels["pins"] = f"{RUNS}/{PINS}.json"
     if spec.kind == "state" or spec.scenario in ("parking_benchmark", "fee_benchmark"):

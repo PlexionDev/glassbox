@@ -1,9 +1,9 @@
 {
- "generated": "2026-10-18T03:20:08",
+ "generated": "2026-10-18T03:34:48",
  "run_ids": {
-  "42": "19c806b26451",
+  "42": "708d46c7dd99",
   "42_counties": 67,
-  "33": "1041ebb90e0a",
+  "33": "9171e7d56aad",
   "33_counties": 10
  },
  "rows": [
@@ -575,40 +575,66 @@
    "area": "Speed",
    "metric": "Full state build, command line (production draws, sensitivity panel computed)",
    "target": "PA build < 2 min (Paul, D-064 amendment)",
-   "value": 25.6,
+   "value": 29.7,
    "status": "meets",
    "source": "outputs/profile/profile_<fips>.json (`make profile`)",
    "detail": {
     "42": {
-     "total_s": 25.6,
+     "total_s": 29.7,
      "draws": 5000,
-     "peak_rss_mb": 1411,
+     "peak_rss_mb": 1063,
      "slowest_phase": {
-      "phase": "long-range context",
-      "ms": 13290,
-      "heap_mb": 89
+      "phase": "sensitivity panel (tornado, fit window, variance shares)",
+      "ms": 20439,
+      "heap_mb": 78
      }
     },
     "33": {
-     "total_s": 9.5,
+     "total_s": 10.7,
      "draws": 5000,
-     "peak_rss_mb": 916,
+     "peak_rss_mb": 766,
      "slowest_phase": {
-      "phase": "long-range context",
-      "ms": 5336,
-      "heap_mb": 85
+      "phase": "sensitivity panel (tornado, fit window, variance shares)",
+      "ms": 7439,
+      "heap_mb": 104
      }
     }
    }
   },
   {
    "area": "Speed",
-   "metric": "Slider recompute",
-   "target": "≤ 300 ms (stretch ≤ 100 ms)",
-   "value": null,
-   "status": "not yet measured",
-   "source": "node cli/run.ts --live",
+   "metric": "Live state run (1,000 draws, cached sensitivity panel)",
+   "target": "≤ 5 s",
+   "value": 3.9,
+   "status": "meets",
+   "source": "outputs/live/profile_<fips>.json (`node cli/run.ts --live`)",
    "detail": null
+  },
+  {
+   "area": "Speed",
+   "metric": "Slider recompute: one scenario after moving one assumption (live draws, caches warm)",
+   "target": "≤ 300 ms (stretch ≤ 100 ms)",
+   "value": 51,
+   "status": "meets",
+   "source": "outputs/live/profile_<fips>.json",
+   "detail": {
+    "42": {
+     "adu": 201,
+     "middle": 116,
+     "parking": 71,
+     "tod": 114,
+     "fees": 29,
+     "slider: ADU after moving one assumption": 51
+    },
+    "33": {
+     "adu": 118,
+     "middle": 26,
+     "parking": 16,
+     "tod": 23,
+     "fees": 6,
+     "slider: ADU after moving one assumption": 25
+    }
+   }
   },
   {
    "area": "Internal consistency",

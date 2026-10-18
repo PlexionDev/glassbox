@@ -69,7 +69,7 @@
     "p10": 120694,
     "p50": 138620,
     "p90": 169533,
-    "run_id": "19c806b26451",
+    "run_id": "708d46c7dd99",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [
@@ -126,7 +126,7 @@
     "p10": 148542,
     "p50": 166725,
     "p90": 198078,
-    "run_id": "19c806b26451",
+    "run_id": "708d46c7dd99",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [
@@ -156,10 +156,10 @@
    "glassbox": {
     "label": "ADU benchmark (one detached ADU per single-family lot, no parking)",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 1819,
-    "p50": 3311,
-    "p90": 5730,
-    "run_id": "19c806b26451",
+    "p10": 2077,
+    "p50": 3655,
+    "p90": 6192,
+    "run_id": "708d46c7dd99",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -177,10 +177,10 @@
    "limit_23": null,
    "context": {
     "plan_added_production_five_year": 92500,
-    "share_of_plan_gap": 0.036,
+    "share_of_plan_gap": 0.04,
     "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year (92,500 per five years)."
    },
-   "golden_live_p50_at_build": 3265
+   "golden_live_p50_at_build": 3604
   },
   {
    "id": "PA-missing_middle_benchmark",
@@ -190,10 +190,10 @@
    "glassbox": {
     "label": "Missing-middle benchmark (2-6 homes on single-family lots)",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 2957,
-    "p50": 5747,
-    "p90": 9705,
-    "run_id": "19c806b26451",
+    "p10": 3636,
+    "p50": 6536,
+    "p90": 10673,
+    "run_id": "708d46c7dd99",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -211,10 +211,10 @@
    "limit_23": null,
    "context": {
     "plan_added_production_five_year": 92500,
-    "share_of_plan_gap": 0.062,
+    "share_of_plan_gap": 0.071,
     "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year (92,500 per five years)."
    },
-   "golden_live_p50_at_build": 5869
+   "golden_live_p50_at_build": 6650
   },
   {
    "id": "PA-parking_benchmark",
@@ -227,7 +227,7 @@
     "p10": 802,
     "p50": 2272,
     "p90": 5999,
-    "run_id": "19c806b26451",
+    "run_id": "708d46c7dd99",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -258,10 +258,10 @@
    "glassbox": {
     "label": "TOD benchmark (density near major transit stops)",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 4126,
-    "p50": 11427,
-    "p90": 20532,
-    "run_id": "19c806b26451",
+    "p10": 4504,
+    "p50": 12118,
+    "p90": 21203,
+    "run_id": "708d46c7dd99",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -279,10 +279,10 @@
    "limit_23": null,
    "context": {
     "plan_added_production_five_year": 92500,
-    "share_of_plan_gap": 0.124,
+    "share_of_plan_gap": 0.131,
     "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year (92,500 per five years)."
    },
-   "golden_live_p50_at_build": 11921
+   "golden_live_p50_at_build": 12563
   },
   {
    "id": "PA-fee_benchmark",
@@ -295,7 +295,7 @@
     "p10": 4004,
     "p50": 7392,
     "p90": 14666,
-    "run_id": "19c806b26451",
+    "run_id": "708d46c7dd99",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -329,7 +329,7 @@
     "p10": 738,
     "p50": 1583,
     "p90": 3579,
-    "run_id": "19c806b26451",
+    "run_id": "708d46c7dd99",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -358,12 +358,12 @@
    "headline": "adu_benchmark",
    "bill": "HB 2186",
    "glassbox": {
-    "label": "HB 2186 (ADU by right, all municipalities): ADU benchmark unchanged",
+    "label": "HB 2186 (ADU by right, all municipalities): detached ADUs only (its headline counts all ADU types, D-175)",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 1819,
-    "p50": 3311,
-    "p90": 5730,
-    "run_id": "19c806b26451",
+    "p10": 2077,
+    "p50": 3655,
+    "p90": 6192,
+    "run_id": "708d46c7dd99",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [
@@ -394,10 +394,10 @@
    "limit_23": null,
    "context": {
     "plan_added_production_five_year": 92500,
-    "share_of_plan_gap": 0.036,
+    "share_of_plan_gap": 0.04,
     "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year."
    },
-   "golden_live_p50_at_build": 3265
+   "golden_live_p50_at_build": 3604
   },
   {
    "id": "PA-SB1346",
@@ -407,10 +407,10 @@
    "glassbox": {
     "label": "SB 1346 (ADU by right, Philadelphia and Pittsburgh excluded)",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 1781,
-    "p50": 3248,
-    "p90": 5612,
-    "run_id": "feef425e11f0",
+    "p10": 2034,
+    "p50": 3594,
+    "p90": 6087,
+    "run_id": "d3680ec506fe",
     "command": "make setup && make data && node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003"
    },
    "comparisons": [],
@@ -428,10 +428,10 @@
    "limit_23": null,
    "context": {
     "plan_added_production_five_year": 92500,
-    "share_of_plan_gap": 0.035,
+    "share_of_plan_gap": 0.039,
     "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year."
    },
-   "golden_live_p50_at_build": 3265
+   "golden_live_p50_at_build": 3604
   },
   {
    "id": "PA-HB2185",
@@ -441,10 +441,10 @@
    "glassbox": {
     "label": "HB 2185 (duplex to quadplex by right, no parking minimums for them)",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 3494,
-    "p50": 6182,
-    "p90": 10131,
-    "run_id": "db0c89c0c9db",
+    "p10": 4158,
+    "p50": 7080,
+    "p90": 11196,
+    "run_id": "5df0d6658038",
     "command": "make setup && make data && node cli/run.ts --state 42 --set middle_max_units=4 --middle-parking market"
    },
    "comparisons": [],
@@ -462,10 +462,10 @@
    "limit_23": null,
    "context": {
     "plan_added_production_five_year": 92500,
-    "share_of_plan_gap": 0.067,
+    "share_of_plan_gap": 0.077,
     "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year."
    },
-   "golden_live_p50_at_build": 5869
+   "golden_live_p50_at_build": 6650
   },
   {
    "id": "PA-HB2155",
@@ -478,7 +478,7 @@
     "p10": 802,
     "p50": 2272,
     "p90": 5999,
-    "run_id": "19c806b26451",
+    "run_id": "708d46c7dd99",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -512,7 +512,7 @@
     "p10": 21278,
     "p50": 26678,
     "p90": 37232,
-    "run_id": "1041ebb90e0a",
+    "run_id": "9171e7d56aad",
     "command": "make setup && make data && node cli/run.ts --state 33"
    },
    "comparisons": [
@@ -584,7 +584,7 @@
     "p10": 20526,
     "p50": 25942,
     "p90": 36487,
-    "run_id": "1041ebb90e0a",
+    "run_id": "9171e7d56aad",
     "command": "make setup && make data && node cli/run.ts --state 33"
    },
    "comparisons": [
@@ -614,10 +614,10 @@
    "glassbox": {
     "label": "ADU benchmark (increment over current law RSA 674:71-73)",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 12,
-    "p50": 22,
-    "p90": 41,
-    "run_id": "1041ebb90e0a",
+    "p10": 14,
+    "p50": 25,
+    "p90": 47,
+    "run_id": "9171e7d56aad",
     "command": "make setup && make data && node cli/run.ts --state 33"
    },
    "comparisons": [],
@@ -631,7 +631,7 @@
    ],
    "limit_23": null,
    "context": null,
-   "golden_live_p50_at_build": 21
+   "golden_live_p50_at_build": 24
   },
   {
    "id": "NH-missing_middle_benchmark",
@@ -641,10 +641,10 @@
    "glassbox": {
     "label": "Missing-middle benchmark (2-6 homes on single-family lots)",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 319,
-    "p50": 721,
-    "p90": 1351,
-    "run_id": "1041ebb90e0a",
+    "p10": 450,
+    "p50": 914,
+    "p90": 1606,
+    "run_id": "9171e7d56aad",
     "command": "make setup && make data && node cli/run.ts --state 33"
    },
    "comparisons": [],
@@ -658,7 +658,7 @@
    ],
    "limit_23": null,
    "context": null,
-   "golden_live_p50_at_build": 721
+   "golden_live_p50_at_build": 906
   },
   {
    "id": "NH-parking_benchmark",
@@ -671,7 +671,7 @@
     "p10": 110,
     "p50": 301,
     "p90": 859,
-    "run_id": "1041ebb90e0a",
+    "run_id": "9171e7d56aad",
     "command": "make setup && make data && node cli/run.ts --state 33"
    },
    "comparisons": [],
@@ -695,10 +695,10 @@
    "glassbox": {
     "label": "TOD benchmark (density near major transit stops)",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 19,
-    "p50": 58,
-    "p90": 111,
-    "run_id": "1041ebb90e0a",
+    "p10": 26,
+    "p50": 70,
+    "p90": 123,
+    "run_id": "9171e7d56aad",
     "command": "make setup && make data && node cli/run.ts --state 33"
    },
    "comparisons": [],
@@ -712,7 +712,7 @@
    ],
    "limit_23": null,
    "context": null,
-   "golden_live_p50_at_build": 63
+   "golden_live_p50_at_build": 73
   },
   {
    "id": "NH-fee_benchmark",
@@ -725,7 +725,7 @@
     "p10": 611,
     "p50": 1167,
     "p90": 2421,
-    "run_id": "1041ebb90e0a",
+    "run_id": "9171e7d56aad",
     "command": "make setup && make data && node cli/run.ts --state 33"
    },
    "comparisons": [],

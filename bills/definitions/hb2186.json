@@ -32,9 +32,22 @@
     "state_fips": "42",
     "scenario": "adu_benchmark",
     "set": {},
-    "flags": {},
-    "command": "node cli/run.ts --state 42",
-    "note": "With existing parameters HB 2186 runs as the ADU benchmark for Pennsylvania unchanged: one detached ADU per single-family lot, no added parking, no owner-occupancy rule (Pennsylvania has no current-law ADU hook in cli/run.ts). Clauses marked not_modeled are where the bill differs from that run."
+    "flags": {
+      "adu-headline": "all_types"
+    },
+    "command": "node cli/run.ts --state 42 --adu-headline all_types",
+    "note": "HB 2186's own bill run (D-175): the Pennsylvania ADU run with no municipality excluded (the bill covers Philadelphia and Pittsburgh: Title 53 reading; see coverage). The bill allows detached ADUs, attached ADUs and conversions (sections 6301 and 6304), so its headline is all ADU types (D-175), summed draw by draw per county and year (--adu-headline all_types, adu_all_types_scenario): detached ADUs (the ADU benchmark's 600 sq ft unit) plus garage conversions, interior conversions and attached additions (the ADU-types variant, D-076 and E-053); detached ADUs are shown as their own line. Every priced unit size lies within the bill's fixed size limits (200 sq ft minimum, 850 sq ft cap floor; section 6305(1) and (2)), so no size is pinned; the 50%-of-house part is not applied. No added parking and no owner-occupancy rule (Pennsylvania has no current-law ADU entry in cli/run.ts). Clauses marked not_modeled are where the bill differs from that run.",
+    "result": {
+      "measure": "Added ADUs of every type the bill allows, five years, relative to current law (detached + garage conversions + interior conversions + attached additions, summed draw by draw)",
+      "total": "adu_all_types_scenario.increment_vs_baseline.five_year_total",
+      "parts": {
+        "detached": "scenarios[adu_benchmark].increment_vs_baseline.five_year_total",
+        "garage_conversion": "adu_types_variant.components.garage_conversion.five_year_total",
+        "interior_conversion_or_junior_adu": "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total",
+        "attached_addition": "adu_types_variant.components.attached_addition.five_year_total"
+      },
+      "note": "The detached part is the ADU benchmark (the contest benchmark, fixed at one detached ADU of at least 600 sq ft per single-family lot); the other three are the ADU-types variant, never part of the benchmark. The detached benchmark is fitted on the detached share of California's ADU permits (E-054), so the sum counts each type once."
+    }
   },
   "clauses": [
     {
@@ -102,10 +115,18 @@
       },
       "model": {
         "kind": "default",
-        "parameter": "lot_room_min_acres",
-        "gap": "The model counts single-family detached lots with room for a detached ADU (model/src/eligibility.ts, ACS detached homes). Lots with attached or multi-home buildings, which the bill also covers, are not counted, so the run understates the bill on that margin.",
-        "parameter_file": "assumptions/eligibility.yaml",
-        "current_value": 0.115
+        "parameters": [
+          "lot_room_min_acres",
+          "adu_types_eligible_garage",
+          "adu_types_eligible_interior"
+        ],
+        "note": "Eligible lots per ADU type: detached ADUs on single-family detached lots with room for a separate building (lot_room_min_acres); garage and interior conversions on the shares of single-family detached homes with a convertible garage or interior space (adu_types_eligible_garage, adu_types_eligible_interior; no yard room needed, as the bill's no-setback rule for conversions allows); attached additions on lots with yard room.",
+        "gap": "The model counts single-family detached lots only (model/src/eligibility.ts, ACS detached homes). Lots with attached or multi-home buildings, which the bill also covers (rowhouses and twins: most of Philadelphia's homes), are not counted, so the run understates the bill on that margin, most in Philadelphia.",
+        "parameter_files": {
+          "lot_room_min_acres": "assumptions/eligibility.yaml",
+          "adu_types_eligible_garage": "assumptions/scenarios.yaml",
+          "adu_types_eligible_interior": "assumptions/scenarios.yaml"
+        }
       }
     },
     {
@@ -124,13 +145,35 @@
         "cities_of_all_classes": true,
         "municipalities_excluded": "none"
       },
+      "supporting_citations": [
+        {
+          "source": "T53_2962_P1_2",
+          "document": "53 Pa.C.S. § 2962 (Home Rule Charter and Optional Plans Law: limitation on municipal powers), official text, pages 1-2",
+          "page": 2,
+          "line": 13,
+          "page_end": 2,
+          "line_end": 13,
+          "quote": "uniform and applicable in every part of this Commonwealth shall",
+          "reading": "53 Pa.C.S. § 2962(e) (Pittsburgh's home rule law): statutes uniform and applicable in every part of the Commonwealth stay in effect and supersede municipal ordinances on the same subject; § 2962(c)(2) bars powers contrary to them."
+        },
+        {
+          "source": "FCCHRA_ACT155_P8_9",
+          "document": "First Class City Home Rule Act (Act of April 21, 1949, P.L.665, No.155), official text, section 18 (pages 8-9)",
+          "page": 9,
+          "line": 2,
+          "page_end": 9,
+          "line_end": 2,
+          "quote": "(c) Applicable to all the cities of the Commonwealth,",
+          "reading": "First Class City Home Rule Act § 18 (Philadelphia): no city may act contrary to acts of the General Assembly applicable in every part of the Commonwealth (b) or to all its cities (c)."
+        }
+      ],
       "model": {
         "kind": "structural",
         "model_element": {
           "file": "cli/run.ts",
           "contains": "state: { type: \"string\", default: \"42\" }"
         },
-        "note": "A state run covers every county, so no municipality is left out."
+        "note": "A state run with no --exclude-places covers every county, so no municipality is left out (coverage)."
       }
     },
     {
@@ -191,12 +234,36 @@
         "detached": true
       },
       "model": {
+        "kind": "flag",
+        "flag": "adu-headline",
+        "value": "all_types",
+        "note": "Headline on all ADU types (D-175): --adu-headline all_types adds the ADU-types variant's garage conversions, interior conversions and attached additions to the detached benchmark, county by county and draw by draw (adu_all_types_scenario; D-076, E-053), each type with its own size, cost, rent and eligible-lot share.",
+        "gap": "The interior type's California level includes junior ADUs, which may share a bathroom with the house; the bill requires complete independent living facilities (§ 6301), so this part may slightly overstate."
+      }
+    },
+    {
+      "id": "garage_and_accessory_structures",
+      "topic": "adu_types",
+      "section": "§ 6301 \"Accessory dwelling unit\" (1)(iii)(B)",
+      "citation": {
+        "page": 2,
+        "line": 14,
+        "page_end": 2,
+        "line_end": 14,
+        "quote": "structure, including a detached garage; or"
+      },
+      "reading": "An ADU may be a unit in an accessory structure, including a detached garage.",
+      "values": {
+        "garage_conversion": true
+      },
+      "model": {
         "kind": "structural",
         "model_element": {
-          "file": "model/src/benchmarks.ts",
-          "contains": "id: \"adu_detached\""
+          "file": "cli/run.ts",
+          "contains": "garage: \"garage_conversion\""
         },
-        "gap": "The benchmark prices detached ADUs only. Attached and interior types run only in the separate ADU-types variant (D-076), which is not part of the scenario."
+        "note": "The bill run's result includes the ADU-types variant's garage conversions (overlay.result).",
+        "gap": "The model's convertible-garage share is built from attached garages (EIA RECS 2020 counts no detached garages), so conversions of detached garages, which this clause names, are not counted (understates)."
       }
     },
     {
@@ -215,8 +282,50 @@
         "min_floor_area_limit_sqft": 200
       },
       "model": {
-        "kind": "not_modeled",
-        "reason": "The benchmark prototype is fixed at 600 sq ft (the challenge's ADU definition); smaller ADUs the bill allows are not priced."
+        "kind": "default",
+        "parameters": [
+          "adu_min_size_sqft",
+          "adu_types_sqft_garage",
+          "adu_types_sqft_interior",
+          "adu_types_sqft_attached"
+        ],
+        "note": "Every priced unit size, in every draw, is at least 200 sq ft (detached 600; garage 300-600; interior 300-700; attached 450-800), so no minimum size the bill lets a municipality set can rule one out.",
+        "gap": "ADUs smaller than the priced sizes (down to 200 sq ft), which the bill also allows, are not priced (understates slightly).",
+        "bound": {
+          "side": "at_least",
+          "value_from": "min_floor_area_limit_sqft",
+          "value": 200
+        },
+        "parameter_ranges": {
+          "adu_min_size_sqft": {
+            "file": "assumptions/benchmarks.yaml",
+            "range": [
+              600.0,
+              600.0
+            ]
+          },
+          "adu_types_sqft_garage": {
+            "file": "assumptions/scenarios.yaml",
+            "range": [
+              300.0,
+              600.0
+            ]
+          },
+          "adu_types_sqft_interior": {
+            "file": "assumptions/scenarios.yaml",
+            "range": [
+              300.0,
+              700.0
+            ]
+          },
+          "adu_types_sqft_attached": {
+            "file": "assumptions/scenarios.yaml",
+            "range": [
+              450.0,
+              800.0
+            ]
+          }
+        }
       }
     },
     {
@@ -246,11 +355,49 @@
       },
       "model": {
         "kind": "default",
-        "parameter": "adu_min_size_sqft",
-        "value": 600,
-        "gap": "A 600 sq ft ADU is always allowed where the house has at least 1,200 sq ft; where it is smaller a municipality may cap the ADU below 600 sq ft. House sizes are not in the model, so this is not applied.",
-        "parameter_file": "assumptions/benchmarks.yaml",
-        "current_value": 600
+        "parameters": [
+          "adu_min_size_sqft",
+          "adu_types_sqft_garage",
+          "adu_types_sqft_interior",
+          "adu_types_sqft_attached"
+        ],
+        "note": "Every priced unit size, in every draw, is at most 850 sq ft, so a municipality's size cap cannot rule one out on that count; interior conversions of a basement or attic may use the whole floor plate.",
+        "gap": "The 50%-of-house part is not applied: house floor areas are not in the model. Where the house has less than twice the unit's floor area (under 1,200 sq ft for the 600 sq ft detached unit), a municipality may cap the ADU below the priced size, so the run overstates on small houses (basement and attic conversions excepted).",
+        "bound": {
+          "side": "at_most",
+          "value_from": "cap_floor_sqft",
+          "value": 850
+        },
+        "parameter_ranges": {
+          "adu_min_size_sqft": {
+            "file": "assumptions/benchmarks.yaml",
+            "range": [
+              600.0,
+              600.0
+            ]
+          },
+          "adu_types_sqft_garage": {
+            "file": "assumptions/scenarios.yaml",
+            "range": [
+              300.0,
+              600.0
+            ]
+          },
+          "adu_types_sqft_interior": {
+            "file": "assumptions/scenarios.yaml",
+            "range": [
+              300.0,
+              700.0
+            ]
+          },
+          "adu_types_sqft_attached": {
+            "file": "assumptions/scenarios.yaml",
+            "range": [
+              450.0,
+              800.0
+            ]
+          }
+        }
       }
     },
     {
@@ -584,8 +731,38 @@
       }
     }
   ],
+  "coverage": {
+    "reading": "HB 2186 reaches every municipality with zoning in Pennsylvania, Philadelphia and Pittsburgh included, so its run excludes none. The bill amends Title 53, not the Municipalities Planning Code, and its own definition of \"Municipality\" lists every city (no class named) and every home rule municipality. Both cities have home rule charters; the home rule laws bar a charter city from acting contrary to statutes that apply in every part of the Commonwealth (Pittsburgh, 53 Pa.C.S. § 2962(c)(2) and (e)) or to all cities (Philadelphia, First Class City Home Rule Act § 18(b) and (c)).",
+    "basis_clauses": [
+      "jurisdiction",
+      "by_right"
+    ],
+    "covers": [
+      "Philadelphia city (first class",
+      "county 42101)",
+      "Pittsburgh city (second class",
+      "in county 42003)"
+    ],
+    "status": "Decided by Paul, 2026-10-18 (D-175): HB 2186 covers Philadelphia and Pittsburgh (Title 53 reading). The bill text names every city (no class) and every \"home rule municipality\" (p2 l19). The point raised before the ruling was general home rule law, mainly for Pittsburgh: whether a statute that applies \"in every municipality with zoning\" counts as one applying in every part of the Commonwealth (§ 2962(c)(2), (e)); for Philadelphia, § 18(c) also covers acts applicable to all cities.",
+    "narrower_reading": {
+      "exclude_places": "4260000:42101,4261000:42003",
+      "note": "Noted alternative, not taken: Philadelphia and Pittsburgh left out, as in SB 1346's run; that run's results give this reading's figures (bills/results/pa_adu_runs.json, SB 1346)."
+    }
+  },
   "municipal_exclusions": [],
   "absence_checks": [
+    {
+      "topic": "fees",
+      "patterns": [
+        "fee ",
+        "fees",
+        "impact",
+        "connection",
+        "tap-in"
+      ],
+      "matches": [],
+      "reading": "No fee clause: the bill neither limits nor adds permit, impact or utility-connection fees for ADUs (the reader searched the full text for these words). The run keeps the ADU benchmark's all-in costs."
+    },
     {
       "topic": "opt_outs",
       "patterns": [
@@ -602,12 +779,12 @@
     }
   ],
   "summary": {
-    "clauses": 24,
-    "encoded": 11,
+    "clauses": 25,
+    "encoded": 13,
     "set": 0,
-    "default": 4,
+    "default": 5,
     "structural": 7,
-    "flag": 0,
-    "not_modeled": 13
+    "flag": 1,
+    "not_modeled": 12
   }
 }

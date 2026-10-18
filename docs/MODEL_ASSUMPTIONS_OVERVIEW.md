@@ -191,8 +191,8 @@ Each operative clause of HB 2186, SB 1346, HB 2185 and HB 2155 is classified as 
 
 | Bill | What the run is | Pennsylvania: 80% range (middle) |
 | --- | --- | --- |
-| HB 2186: ADU by right in every municipality with zoning | ADU benchmark unchanged | 2,077–6,192 (3,655) |
-| SB 1346: ADU by right, Philadelphia and Pittsburgh excluded | ADU benchmark without the two cities | 2,034–6,087 (3,594) |
+| HB 2186: ADU by right in every municipality with zoning, Philadelphia and Pittsburgh included (Title 53 reading; Paul, 2026-10-18) | Its own bill run, all ADU types it allows (detached 2,077–6,192, middle 3,655, shown as its own line); bills/results/pa_adu_runs.json (D-175) | 4,546–12,484 (7,722) |
+| SB 1346: ADU by right, Philadelphia and Pittsburgh excluded | All ADU types on the lots it reaches (detached 2,034–6,087, middle 3,594); its 14-day clause a separate line | 4,443–12,204 (7,543) |
 | HB 2185: duplexes to quadplexes by right, no parking minimums for them | Missing middle capped at four homes, with market parking (`--middle-parking market`) | 4,158–11,196 (7,080) |
 | HB 2155: no municipal parking minimums | Parking benchmark unchanged | 802–5,999 (2,272) |
 

@@ -121,7 +121,10 @@ def test_every_parameter_has_a_citation_and_exists(name):
         m = c["model"]
         assert c["citation"]["quote"], c["id"]
         if m["kind"] in ("set", "default"):
-            assert m["parameter"] in params, f"{c['id']}: {m['parameter']} is not an existing parameter"
+            for pid in ([m["parameter"]] if "parameter" in m else m["parameters"]):
+                assert pid in params, f"{c['id']}: {pid} is not an existing parameter"
+            for pid, r in m.get("parameter_ranges", {}).items():  # recorded ranges are today's assumption bounds
+                assert r["range"] == list(reader.param_range(params[pid], pid)) and r["file"] == params[pid]["file"]
         if m["kind"] == "structural":
             assert m["model_element"]["contains"] in Path(m["model_element"]["file"]).read_text()
         if m["kind"] == "not_modeled":
@@ -221,3 +224,125 @@ def test_house_vs_senate_adu_comparison():
     for m in excl.values():
         sb = load("sb1346")
         assert m["basis_clause"] in {c["id"] for c in sb["clauses"]}
+
+
+# --------------------------------------------------------------------------- HB 2186's own bill run (D-175)
+
+
+def test_hb2186_size_limits_bound_every_priced_unit():
+    """§ 6305(1)-(2): every ADU size the run prices (detached benchmark and the three other types), in every draw,
+    lies between the largest minimum a town may set (200 sq ft) and the smallest cap it may set (850 sq ft)."""
+    hb = {c["id"]: c for c in load("hb2186")["clauses"]}
+    sizes = ["adu_min_size_sqft", "adu_types_sqft_garage", "adu_types_sqft_interior", "adu_types_sqft_attached"]
+    lo, hi = hb["min_size_cap"]["model"], hb["max_size_cap_floor"]["model"]
+    assert lo["parameters"] == sizes == hi["parameters"]
+    assert lo["bound"] == {"side": "at_least", "value_from": "min_floor_area_limit_sqft", "value": 200}
+    assert hi["bound"] == {"side": "at_most", "value_from": "cap_floor_sqft", "value": 850}
+    for pid in sizes:
+        a, b = lo["parameter_ranges"][pid]["range"]
+        assert 200 <= a <= b <= 850, pid
+
+
+def test_bound_outside_the_bill_is_refused():
+    rules = yaml.safe_load(Path("bills/rules/hb2186.yaml").read_text())
+    cap = next(c for c in rules["clauses"] if c["id"] == "max_size_cap_floor")
+    params = reader.load_assumptions()
+    params["adu_types_sqft_attached"] = {**params["adu_types_sqft_attached"], "distribution": {"type": "triangular", "min": 450, "mode": 600, "max": 900}}
+    with pytest.raises(ValueError, match="not at most"):
+        reader.read_bill({**rules, "clauses": [cap]}, MANIFEST, params)
+    params["adu_types_sqft_attached"] = {**params["adu_types_sqft_attached"], "distribution": {"type": "lognormal", "mu": 6, "sigma": 0.2}}
+    with pytest.raises(ValueError, match="no bounds"):
+        reader.read_bill({**rules, "clauses": [cap]}, MANIFEST, params)
+
+
+def test_hb2186_result_is_every_adu_type_it_allows():
+    d = load("hb2186")
+    res = d["overlay"]["result"]
+    assert res["total"] == "adu_all_types_scenario.increment_vs_baseline.five_year_total"
+    assert d["overlay"]["flags"] == {"adu-headline": "all_types"} and load("sb1346")["overlay"]["flags"]["adu-headline"] == "all_types"
+    assert load("sb1346")["overlay"]["result"]["total"] == res["total"]  # both ADU bills headline all types (Paul, 2026-10-18)
+    assert set(res["parts"]) == {"detached", "garage_conversion", "interior_conversion_or_junior_adu", "attached_addition"}
+    run_ts = Path("cli/run.ts").read_text()
+    for k, path in res["parts"].items():
+        assert path.endswith(".five_year_total") and (k == "detached" or f'"{k}"' in run_ts)
+    # The type clauses point at the run's own type names.
+    topics = {c["id"]: c for c in d["clauses"]}
+    assert topics["garage_and_accessory_structures"]["model"]["kind"] == "structural"
+    assert {k: topics["attached_or_detached"]["model"][k] for k in ("kind", "flag", "value")} == {"kind": "flag", "flag": "adu-headline", "value": "all_types"}
+    # A synthetic run resolves every path, scenarios picked by id.
+    q = lambda n: {"p10": n - 1, "p50": n, "p90": n + 1}
+    run = {"scenarios": [{"scenario": "missing_middle_benchmark"}, {"scenario": "adu_benchmark", "increment_vs_baseline": {"five_year_total": q(10)}}],
+           "adu_all_types_scenario": {"increment_vs_baseline": {"five_year_total": q(40)}},
+           "adu_types_variant": {"all_types_five_year_total": q(40),
+                                 "components": {k: {"five_year_total": q(10)} for k in res["parts"] if k != "detached"}}}
+    assert reader.resolve(run, res["parts"]["detached"]) == q(10) and reader.resolve(run, res["total"]) == q(40)
+    with pytest.raises(ValueError, match="not an ADU type"):
+        reader.check_result({**res, "parts": {**res["parts"], "x": "adu_types_variant.components.tiny_house.five_year_total"}}, "t")
+
+
+def test_hb2186_coverage_is_decided_with_the_narrower_reading_noted():
+    d = load("hb2186")
+    cov = d["coverage"]
+    assert "exclude-places" not in d["overlay"]["flags"] and d["municipal_exclusions"] == []
+    assert "Decided by Paul, 2026-10-18" in cov["status"] and "Title 53 reading" in cov["status"]
+    assert "not taken" in cov["narrower_reading"]["note"]
+    sb = load("sb1346")
+    assert cov["narrower_reading"]["exclude_places"] == sb["overlay"]["flags"]["exclude-places"]
+    j = next(c for c in d["clauses"] if c["id"] == "jurisdiction")
+    assert j["values"]["cities_of_all_classes"] is True and j["values"]["municipalities_excluded"] == "none"
+    assert "Pittsburgh" in cov["status"] and "home rule municipality" in cov["status"]
+    assert {x["source"] for x in j["supporting_citations"]} == {"T53_2962_P1_2", "FCCHRA_ACT155_P8_9"}
+    for sid in ("T53_2962_P1_2", "FCCHRA_ACT155_P8_9"):
+        e = MANIFEST[sid]
+        assert reader.sha256_text(Path(e["text_path"]).read_text()) == e["text_sha256"] and e["kind"] == "statute_excerpt"
+    with pytest.raises(ValueError, match="do not exist"):
+        reader.check_coverage({**cov, "basis_clauses": ["nope"]}, {"jurisdiction"}, "t")
+
+
+def test_hb2186_has_no_fee_clause():
+    fees = next(a for a in load("hb2186")["absence_checks"] if a["topic"] == "fees")
+    assert fees["matches"] == [] and "fee " in fees["patterns"]
+
+
+def test_committed_results_come_from_the_bills_overlay_commands():
+    res = json.loads(reader.RESULTS.read_text())
+    defs = {f"{b}.json": load(b) for b in ("hb2186", "sb1346")}
+    assert reader.check_results(res, defs) is res
+    for bill, r in res["runs"].items():
+        assert r["total"]["p10"] <= r["total"]["p50"] <= r["total"]["p90"]
+        assert set(r["parts"]) == set(defs["hb2186.json"]["overlay"]["result"]["parts"])
+        assert re.fullmatch(r"[0-9a-f]{64}", r["run_sha256"]) and bill in ("HB 2186", "SB 1346")
+    assert res["runs"]["SB 1346"]["detached_by_county"]["Philadelphia County"]["p90"] == 0  # excluded: drops out
+    assert res["runs"]["HB 2186"]["detached_by_county"]["Philadelphia County"]["p50"] > 0
+    bad = json.loads(json.dumps(res))
+    bad["runs"]["HB 2186"]["command"] = "make setup && make data && node cli/run.ts --state 42 --exclude-places 4260000:42101"
+    with pytest.raises(ValueError, match="re-run"):
+        reader.check_results(bad, defs)
+    comp = json.loads((DEFS / "adu_hb2186_vs_sb1346.json").read_text())
+    assert comp["results"] == res and set(comp["coverage"]) == {"HB 2186"}
+
+
+def test_result_and_bound_misuse_is_refused():
+    res = load("hb2186")["overlay"]["result"]
+    with pytest.raises(ValueError, match="points at component"):
+        reader.check_result({**res, "parts": {**res["parts"], "garage_conversion": "adu_types_variant.components.attached_addition.five_year_total"}}, "t")
+    with pytest.raises(ValueError, match="not in the run"):
+        reader.resolve({"scenarios": []}, "scenarios[adu_benchmark].increment_vs_baseline")
+    rules = yaml.safe_load(Path("bills/rules/hb2186.yaml").read_text())
+    cap = next(c for c in rules["clauses"] if c["id"] == "max_size_cap_floor")
+    for bad in ({"at_most": "cap_floor_sqft", "at_least": "cap_floor_sqft"}, {"below": "cap_floor_sqft"}, {"at_most": "no_such_value"}):
+        with pytest.raises(ValueError, match="bound"):
+            reader.read_bill({**rules, "clauses": [dict(cap, model={**cap["model"], "bound": bad})]}, MANIFEST, reader.load_assumptions())
+
+
+def test_results_check_is_exact_on_command_and_parts():
+    res = json.loads(reader.RESULTS.read_text())
+    defs = {f"{b}.json": load(b) for b in ("hb2186", "sb1346")}
+    reordered = json.loads(json.dumps(res))
+    reordered["runs"]["HB 2186"]["command"] = "make setup && make data && node cli/run.ts --exclude-places 4260000:42101 --state 42"
+    with pytest.raises(ValueError, match="re-run"):
+        reader.check_results(reordered, defs)
+    stale = json.loads(json.dumps(res))
+    stale["runs"]["SB 1346"]["parts"].pop("attached_addition")
+    with pytest.raises(ValueError, match="parts differ"):
+        reader.check_results(stale, defs)
