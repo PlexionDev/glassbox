@@ -1,0 +1,42 @@
+# CDN cache headers for the static app (D-188). A provider-neutral template: NOT applied anywhere; nothing is public.
+# At deploy time, translate each rule into the host's own format (deploy/README.md). First matching rule wins.
+# The app is a static Vite build (app/dist): hashed files under /assets/ never change; HTML names stay the same
+# across releases, so it must revalidate; data bundles change with each model run but keep their names.
+
+rules:
+  - match: "/assets/*"            # Vite output, content-hashed file names (index-3f9a1c2b.js)
+    cache_control: "public, max-age=31536000, immutable"
+    cdn_cache: "1y"
+
+  - match: "/vendor/*"            # MapLibre worker files copied at build time, names not hashed
+    cache_control: "public, max-age=86400, stale-while-revalidate=604800"
+    cdn_cache: "1d"
+
+  - match: ["/bundles/*", "/fixtures/*"]   # JSON / Parquet bundles read by the app; same name, new content per run
+    cache_control: "public, max-age=300, stale-while-revalidate=3600"
+    cdn_cache: "1h"               # purge the CDN on each release so a new run shows at once
+    vary: "Accept-Encoding"
+
+  - match: ["/bulk/*", "/downloads/*"]     # versioned archives (name carries the run ID) and their SHA256SUMS
+    cache_control: "public, max-age=604800, immutable"
+    cdn_cache: "30d"
+    note: "Archive names include the run ID, so a new run is a new URL; never overwrite a published archive."
+
+  - match: ["/briefs/*", "/generated/*", "/exports/*"]   # generated documents (briefs, PDFs, starter bills)
+    cache_control: "public, max-age=3600"
+    cdn_cache: "1d"
+    extra_headers: { X-Robots-Tag: "noindex, nofollow" }
+
+  - match: ["/robots.txt", "/favicon.ico", "/favicon.svg"]
+    cache_control: "public, max-age=86400"
+    cdn_cache: "1d"
+
+  - match: ["/", "/*.html", "/*/"]  # HTML pages: short, always revalidated
+    cache_control: "public, max-age=0, must-revalidate"
+    cdn_cache: "5m"
+
+compression:
+  # Serve text (HTML, JS, CSS, JSON, GeoJSON, SVG) with Brotli or gzip from the CDN; Parquet and archives are
+  # already compressed and are served as-is.
+  enable_for: ["text/html", "application/javascript", "text/css", "application/json", "application/geo+json", "image/svg+xml"]
+  skip_for: [".parquet", ".zip", ".gz", ".zst", ".pdf", ".png", ".jpg", ".webp"]

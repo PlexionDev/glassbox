@@ -1,0 +1,43 @@
+# Bandwidth protection for every download the pipeline makes (D-188; pipeline/bandwidth.py, pipeline/http.py).
+# One file holds every setting; each adapter, the law corpus included, inherits it through pipeline.http.
+# Sizes are in bytes. Set a cap or budget to null to switch it off. Override the file's location with
+# GLASSBOX_BANDWIDTH_CONFIG=<path>; an override of the schedule window and the monthly budget (never the caps) is
+# GLASSBOX_BANDWIDTH_OVERRIDE=<reason> or `python -m pipeline.run --bandwidth-override <reason>`, recorded in the run report.
+
+# Largest single file the pipeline fetches today is about 0.61 GB (a 2020 decennial summary file); 1 GiB leaves room.
+per_download_max_bytes: 1073741824
+
+# A full live acquisition (make data-live plus the retrocast as-of files) is about 7.8 GB; 10 GiB per process.
+per_run_max_bytes: 10737418240
+
+# Optional throughput cap across all downloads in one process (bytes per second); null = no cap.
+max_bytes_per_second: null
+
+# At most this many responses open at once in one process (threaded adapters wait for a slot).
+max_concurrent_downloads: 2
+# A waiting request gives up after this long (a slot held this long means a response was never closed).
+slot_wait_timeout_s: 1800
+
+# Politeness: at least this long between the starts of two requests to the same host.
+per_host_min_interval_s: 1.0
+
+# Send If-None-Match / If-Modified-Since from the stored ETag / Last-Modified and keep the file on 304; when the
+# server sends neither, the new file's SHA-256 is compared with the old one and an identical file is left in place.
+conditional_get: true
+
+# Resume an interrupted download from its .part file with an HTTP Range request (only when the server gave an ETag or
+# Last-Modified to send as If-Range); the finished file is checked against the expected size and any checksum known.
+resume: true
+
+# Optional acquisition window, local time, "HH:MM" (may wrap midnight, e.g. 22:00 to 06:00). Outside it, a request is
+# deferred with a message and nothing is fetched. null = any time.
+schedule:
+  start: null
+  end: null
+
+# Monthly data budget across all runs (calendar month, local time), kept in <state_dir>/ledger.json. When it is
+# reached, acquisition pauses before the next request. 50 GiB is about six full live acquisitions.
+monthly_budget_bytes: 53687091200
+
+# Ledger, validators (ETag, Last-Modified, SHA-256 per file) and per-run reports; git-ignored (data/*).
+state_dir: data/bandwidth

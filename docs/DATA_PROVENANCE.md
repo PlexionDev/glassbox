@@ -67,6 +67,8 @@ Every dataset the tool uses. The code license does **not** relicense data — ea
 
 All cleaning code is in `adapters/national/`, one module per source, each with a header stating its inputs and outputs and tests in `tests/python/test_adapters.py` that check parsed values against the published files.
 
+**Bandwidth protection and provenance (D-188).** Downloads go through `pipeline/http.py`. When a server answers a conditional GET with 304 (file unchanged since the stored ETag or Last-Modified), or a new file has the same SHA-256 as the one on disk, the file is kept as it was. Its provenance record (URL, bytes, SHA-256) is the same as for a fresh download. A resumed download is checked for size, and for SHA-256 where the server states one, before it replaces the file. Byte counts per source and host for each run are in `data/bandwidth/runs/` (not committed); limits are in `pipeline/bandwidth.yaml`.
+
 # Known Limitations
 
 - **Permits are not completions.** Some permitted units are never built and completion lags vary; the tool reports permits as its outcome and says so wherever a number appears.

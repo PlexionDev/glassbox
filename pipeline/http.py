@@ -16,10 +16,17 @@ Method: identifies itself, waits >= 1 s between requests to the same host,
         (any `pipeline` import does) also installs an audit hook that refuses, at run time,
         any urllib request in this process whose User-Agent is not the project's or whose
         headers hold an email-like value, so a path the static scan misses still fails.
+        Bandwidth protection (D-188, pipeline/bandwidth.py and pipeline/bandwidth.yaml) sits in open_url, so every
+        caller inherits it: schedule window, monthly budget and per-run cap checked before each request, a limit on
+        open responses with a per-host gap between request starts, per-download and per-run caps enforced on the
+        announced size and while reading, and bytes counted per source and host. download() adds conditional GET
+        (ETag / Last-Modified, SHA-256 fallback) and resumable .part files (Range + If-Range, size and checksum
+        checked on completion).
 """
 
 from __future__ import annotations
 
+import base64
 import hashlib
 import json
 import os
@@ -32,6 +39,8 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 from urllib.parse import urlparse
+
+from pipeline import bandwidth
 
 USER_AGENT = "Glassbox-pipeline/0.1 (open-source housing policy model; +https://glassbox.org)"  # BLS refuses the GitHub URL (403)
 
@@ -73,13 +82,109 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
 def open_url(url: str, *, timeout: float, extra_headers: dict[str, str] | None = None, data: bytes | None = None,
              follow_redirects: bool = True, context: ssl.SSLContext | None = None):
     """Open `url` with the project headers; returns the response (use as a context manager). With
-    follow_redirects=False a redirect raises urllib.error.HTTPError, whose headers carry its Location."""
+    follow_redirects=False a redirect raises urllib.error.HTTPError, whose headers carry its Location.
+    Bandwidth protection applies to every call (module docstring); a refusal raises bandwidth.BandwidthStop."""
     req = request(url, extra_headers=extra_headers, data=data)
     if not follow_redirects and context is not None:
         raise ValueError("open_url: context is only supported with follow_redirects=True")
-    if follow_redirects:
-        return urllib.request.urlopen(req, timeout=timeout, context=context)  # noqa: S310 (callers pass fixed https URLs)
-    return urllib.request.build_opener(_NoRedirect).open(req, timeout=timeout)
+    meter, src = bandwidth.meter(), bandwidth.current_source()
+    meter.gate(url, src)
+    release = meter.acquire(url)
+    try:
+        if follow_redirects:
+            resp = urllib.request.urlopen(req, timeout=timeout, context=context)  # noqa: S310 (callers pass fixed https URLs)
+        else:
+            resp = urllib.request.build_opener(_NoRedirect).open(req, timeout=timeout)
+        return _Metered(resp, url, src, meter, release)
+    except BaseException:
+        release()
+        raise
+
+
+def _content_length(resp) -> int | None:
+    """Bytes this response will carry (Content-Length; the slice, for a 206), or None when not announced."""
+    cl = (resp.headers.get("Content-Length") or "").strip()
+    return int(cl) if cl.isdigit() else None
+
+
+class _Metered:
+    """A response that counts what is read, stops at the caps and frees its slot when closed or at end of body."""
+
+    def __init__(self, resp, url: str, src: str, meter: bandwidth.Meter, release) -> None:
+        self._resp, self._url, self._src, self._meter, self._release = resp, url, src, meter, release
+        self._got, self._first, self._closed = 0, True, False
+        try:
+            meter.check_size(url, src, _content_length(resp))
+        except bandwidth.BandwidthStop:
+            self.close()
+            raise
+
+    def _count(self, n: int) -> None:
+        self._got += n
+        try:
+            self._meter.add(self._url, self._src, n, self._got, self._first)
+        except bandwidth.BandwidthStop:
+            self.close()
+            raise
+        self._first = False
+
+    def read(self, n: int | None = -1) -> bytes:
+        if n is None or n < 0:  # whole body, in chunks so a cap stops it part way
+            parts = []
+            while chunk := self.read(1 << 20):
+                parts.append(chunk)
+            return b"".join(parts)
+        data = self._resp.read(n)
+        self._count(len(data))
+        if not data and n:
+            self._finish()
+        return data
+
+    def readinto(self, b) -> int:
+        n = self._resp.readinto(b)
+        self._count(n)
+        if not n and len(b):
+            self._finish()
+        return n
+
+    def readline(self, limit: int = -1) -> bytes:
+        line = self._resp.readline(limit)
+        self._count(len(line))
+        if not line:
+            self._finish()
+        return line
+
+    def __iter__(self):
+        while line := self.readline():
+            yield line
+
+    def _finish(self) -> None:
+        if self._first:  # a body-less response (HEAD-like, empty file) is still a request
+            self._count(0)
+        self._release()
+        self._meter.flush()
+
+    def close(self) -> None:
+        if not self._closed:
+            self._closed = True
+            self._finish()
+            self._resp.close()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc) -> None:
+        self.close()
+
+    def __del__(self) -> None:  # a response dropped without close() still frees its slot
+        release = self.__dict__.get("_release")
+        if release is not None:
+            release()
+
+    def __getattr__(self, name: str):  # headers, status, geturl, getcode, getheader, ...
+        if name.startswith("_"):
+            raise AttributeError(name)
+        return getattr(self._resp, name)
 
 
 def fetch_bytes(url: str, *, timeout: float = 120) -> bytes:
@@ -106,10 +211,6 @@ if not getattr(sys, "_glassbox_http_audit", False):  # audit hooks cannot be rem
     sys._glassbox_http_audit = True
 
 
-MIN_INTERVAL_S = 1.0
-_last_request: dict[str, float] = {}
-
-
 def sha256_of(path: Path) -> str:
     h = hashlib.sha256()
     with path.open("rb") as f:
@@ -133,26 +234,101 @@ def _ssl_context() -> ssl.SSLContext | None:
     return None
 
 
+def _server_sha256(hdrs) -> str | None:
+    """SHA-256 of the whole file when the server states it (Repr-Digest, RFC 9530; or Digest, RFC 3230), as hex."""
+    for name in ("Repr-Digest", "Digest"):
+        for part in (hdrs.get(name) or "").split(","):
+            k, _, v = part.strip().partition("=")
+            if k.lower() == "sha-256" and v:
+                try:
+                    return base64.b64decode(v.strip().strip(":")).hex()
+                except ValueError:
+                    return None
+    return None
+
+
 def download(url: str, dest: Path, retries: int = 4, timeout_s: int = 120, post_json: dict | None = None) -> dict:
-    """Download `url` to `dest` (POSTing `post_json` if given). Returns {"url", "bytes", "sha256"}."""
+    """Download `url` to `dest` (POSTing `post_json` if given). Returns {"url", "bytes", "sha256"}.
+
+    GETs are conditional when `dest` is the file we last stored for this URL (If-None-Match / If-Modified-Since); a 304
+    keeps it. Without validators, a new file identical to `dest` (same SHA-256) leaves `dest` untouched. An interrupted
+    GET keeps its .part file and resumes with Range + If-Range when the server gave an ETag or Last-Modified; the
+    finished file must have the announced size and match any SHA-256 the server states or we stored for that ETag.
+    POSTs are never conditional or resumed. Every request goes through open_url (bandwidth protection, D-188)."""
     host = urlparse(url).netloc
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_suffix(dest.suffix + ".part")
+    meter, src = bandwidth.meter(), bandwidth.current_source()
+    cfg = meter.cfg
+    plain_get = post_json is None
+    stored = bandwidth.validators(dest) if plain_get else {}
+    if stored.get("url") != url:
+        stored = {}
+    old_sha = sha256_of(dest) if dest.exists() else None
+    cond: dict[str, str] = {}
+    if plain_get and cfg["conditional_get"] and old_sha and stored.get("sha256") == old_sha:
+        if stored.get("etag"):
+            cond["If-None-Match"] = stored["etag"]
+        if stored.get("last_modified"):
+            cond["If-Modified-Since"] = stored["last_modified"]
+    extra, body = None, None
+    if post_json is not None:
+        extra, body = {"Content-Type": "application/json"}, json.dumps(post_json).encode()
     for attempt in range(retries + 1):
-        wait = MIN_INTERVAL_S - (time.monotonic() - _last_request.get(host, 0.0))
-        if wait > 0:
-            time.sleep(wait)
-        _last_request[host] = time.monotonic()
-        extra, body = None, None
-        if post_json is not None:
-            extra, body = {"Content-Type": "application/json"}, json.dumps(post_json).encode()
+        partial = stored.get("partial") or {}
+        validator = partial.get("etag") or partial.get("last_modified")
+        offset = tmp.stat().st_size if tmp.exists() else 0
+        if offset and not (plain_get and cfg["resume"] and validator):
+            tmp.unlink()  # cannot prove the server's file is the one the .part began; start over
+            offset = 0
+        hdrs = {**(extra or {}), **cond}
+        if offset:
+            hdrs |= {"Range": f"bytes={offset}-", "If-Range": validator}
         context = _ssl_context() if attempt > 0 and _ssl_failed.get(host) else None
         try:
-            with open_url(url, timeout=timeout_s, extra_headers=extra, data=body, context=context) as resp, tmp.open("wb") as out:
-                while chunk := resp.read(1 << 20):
-                    out.write(chunk)
+            with open_url(url, timeout=timeout_s, extra_headers=hdrs or None, data=body, context=context) as resp:
+                rng = re.match(r"bytes (\d+)-\d+/(\d+)", resp.headers.get("Content-Range") or "")
+                resumed = resp.status == 206 and offset and rng and int(rng.group(1)) == offset
+                if resp.status == 206 and not resumed:  # not the range we asked for: drop the .part, start over
+                    tmp.unlink(missing_ok=True)
+                    stored.pop("partial", None)
+                    continue
+                if resumed:
+                    total = int(rng.group(2))
+                    meter.check_size(url, src, total, offset)
+                    meter.note("resumed", url, src, saved=offset)
+                else:
+                    offset, cl = 0, resp.headers.get("Content-Length")
+                    total = int(cl) if cl and cl.isdigit() else None
+                    partial = {"etag": resp.headers.get("ETag"), "last_modified": resp.headers.get("Last-Modified"), "total": total}
+                    if plain_get:
+                        stored = {**stored, "url": url, "partial": partial}
+                        bandwidth.set_validators(dest, stored)
+                expect_sha = _server_sha256(resp.headers) or (stored.get("sha256") if partial.get("etag") and
+                                                                 partial.get("etag") == stored.get("etag") else None)
+                with tmp.open("ab" if resumed else "wb") as out:
+                    while chunk := resp.read(1 << 20):
+                        out.write(chunk)
+            size = tmp.stat().st_size
+            if total is not None and size != total:
+                raise http.client.IncompleteRead(b"", total - size)
+            new_sha = sha256_of(tmp)
+            if expect_sha and new_sha != expect_sha:
+                tmp.unlink()
+                stored.pop("partial", None)
+                raise RuntimeError(f"{url}: SHA-256 {new_sha[:12]} does not match the expected {expect_sha[:12]}; .part discarded")
             break
         except urllib.error.HTTPError as exc:
+            if exc.code == 304 and cond:
+                tmp.unlink(missing_ok=True)
+                meter.note("skipped", url, src, saved=dest.stat().st_size)
+                bandwidth.set_validators(dest, {k: v for k, v in stored.items() if k != "partial"}
+                                         | {"checked_at": _now()})
+                return {"url": url, "bytes": dest.stat().st_size, "sha256": old_sha}
+            if exc.code == 416 and offset:
+                tmp.unlink(missing_ok=True)  # the .part no longer fits the server's file; start over
+                stored.pop("partial", None)
+                continue
             if exc.code in (429, 500, 502, 503, 504) and attempt < retries:
                 time.sleep(2 ** attempt * 2)
                 continue
@@ -164,5 +340,18 @@ def download(url: str, dest: Path, retries: int = 4, timeout_s: int = 120, post_
                 time.sleep(2 ** attempt * 2)
                 continue
             raise RuntimeError(f"{url}: {exc}") from exc
-    tmp.replace(dest)
-    return {"url": url, "bytes": dest.stat().st_size, "sha256": sha256_of(dest)}
+    else:
+        raise RuntimeError(f"{url}: no complete download after {retries + 1} attempts")
+    if new_sha == old_sha:
+        tmp.unlink()  # identical bytes: leave the file (and its timestamp) as it was
+        meter.note("unchanged", url, src)
+    else:
+        tmp.replace(dest)
+    if plain_get:
+        bandwidth.set_validators(dest, {"url": url, "etag": partial.get("etag"), "last_modified": partial.get("last_modified"),
+                                        "sha256": new_sha, "bytes": size, "checked_at": _now()})
+    return {"url": url, "bytes": size, "sha256": new_sha}
+
+
+def _now() -> str:
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())

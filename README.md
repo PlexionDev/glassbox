@@ -104,6 +104,33 @@ Apache License 2.0 ([LICENSE](LICENSE)); third-party data attributions in [NOTIC
 
 `make all` runs steps 1–4 offline. `scripts/setup.sh`, `scripts/run.sh` and `scripts/test.sh` are thin wrappers around the same targets.
 
+## Bandwidth protection
+
+Glassbox limits bandwidth in both directions (D-188).
+
+**Our downloads.** Every fetch the pipeline makes goes through `pipeline/http.py`, including the adapters, the retrocast as-of files and the law corpus, so each one inherits these limits with no code of its own. The settings are in one file, [`pipeline/bandwidth.yaml`](pipeline/bandwidth.yaml):
+
+| Protection | Default |
+| ---------- | ------- |
+| Per-download size cap | 1 GiB (the largest file today is about 0.61 GB) |
+| Per-run cap | 10 GiB (a full live acquisition is about 7.8 GB) |
+| Throughput cap | none |
+| Concurrent downloads | at most 2 responses open at once |
+| Politeness gap | at least 1 s between request starts to one host |
+| Unchanged files | skipped by conditional GET, using the stored ETag or Last-Modified (a 304 keeps the file). Without either, a new file with the same SHA-256 as the old one is left untouched |
+| Resumable downloads | an interrupted file resumes from its `.part` with Range + If-Range; the size and any known SHA-256 are checked when it finishes |
+| Schedule window | off. When set, a request outside the window is deferred with a message |
+| Monthly data budget | 50 GiB, kept in `data/bandwidth/ledger.json`. When it is reached, acquisition pauses with a message |
+
+`python -m pipeline.run --bandwidth-override <reason>`, or `GLASSBOX_BANDWIDTH_OVERRIDE=<reason>`, lifts the window and the budget for one run, and the run report records it. Each run that touches the network writes a report to `data/bandwidth/runs/` (bytes fetched, skipped and resumed, per source and per host) and prints a summary. `make bandwidth` shows the settings, this month's use and the latest report. The model's inputs do not change: a skipped file is the same bytes already on disk, and provenance records the same SHA-256.
+
+**The public site** (for when it is deployed; nothing is public now):
+
+- [`app/public/robots.txt`](app/public/robots.txt) keeps crawlers, and named AI crawlers in particular, off the data bundles, downloads and generated documents. The landing and explanatory pages stay crawlable.
+- [`deploy/`](deploy/README.md) holds provider-neutral templates, none of them applied: CDN cache headers (immutable hashed assets, short-lived HTML), per-client rate limits for downloads and the future generate/export endpoints, and hosting-layer bot filtering.
+- `make bulk-archives` builds checksummed `.tar.gz` / `.tar.zst` archives for bulk downloads.
+- The deploy checklist adds bandwidth alerts and a spending cap on the hosting account.
+
 ## List of results and programs
 
 | Result | Program | Output |

@@ -40,6 +40,10 @@ PY_ALLOW = {
     # this file's audit-hook test: urlopen is refused by the hook before any connection (and sockets are blocked)
     ("tests/python/test_outbound_guard.py", "urllib.request"),
     ("tests/python/test_outbound_guard.py", "urlopen"),
+    # bandwidth tests (D-188): replace urllib's opener with an in-memory fake server; http.client only for its
+    # IncompleteRead and HTTPMessage types. Nothing connects (and sockets are blocked)
+    ("tests/python/test_bandwidth.py", "urllib.request"),
+    ("tests/python/test_bandwidth.py", "http.client"),
 }
 # Third-party CLIs run by our Python code: (file, program) -> what it sends. Stated, not changed (not ours to modify).
 THIRD_PARTY = {
@@ -268,6 +272,10 @@ def test_the_helper_is_the_only_opener_and_always_sends_the_project_agent():
     src = (ROOT / HELPER).read_text()
     assert src.count("urllib.request.urlopen(") == 1 and src.count(".open(req") == 1  # open_url, the one place
     assert "def download(" in src and "open_url(url, timeout=timeout_s" in src  # download goes through open_url
+    # bandwidth protection (D-188) sits in open_url, before the one opener call, so every path inherits it
+    body = src[src.index("def open_url("):src.index("def _content_length(")]
+    assert body.index("meter.gate(url, src)") < body.index("meter.acquire(url)") < body.index("urllib.request.urlopen(")
+    assert "return _Metered(resp, url, src, meter, release)" in body
     h = http.headers({"Range": "bytes=0-0", "Content-Type": "application/json"})
     assert h["User-Agent"] == http.USER_AGENT and AT not in h["User-Agent"]
     req = http.request("https://example.org/x", extra_headers={"Range": "bytes=0-0"})
