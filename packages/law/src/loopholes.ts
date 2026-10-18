@@ -20,6 +20,7 @@ import { readFileSync } from "node:fs";
 import { MODEL_PIN, PACKAGE_VERSION, type LeverSettings } from "./contract.ts";
 
 const LIB = JSON.parse(readFileSync(new URL("../data/loopholes.json", import.meta.url), "utf8"));
+export const PENDING = JSON.parse(readFileSync(new URL("../data/pending_inputs.json", import.meta.url), "utf8"));
 type Snap = { jurisdiction: { abbr: string; state_fips: string; name: string }; snapshot_date: string; records: Record<string, any[]> };
 const norm = (s: string) => s.replace(/^p\d+ l\d+: /gm, "").replace(/(\w)- (?=[a-z])/g, "$1-").replace(/\s+/g, " ").trim();
 
@@ -69,7 +70,7 @@ export function loopholeRecords(lib: LibraryEntry[], date: string): any[] {
 export const BILLS = { "HB 2186": { version: "PN 3373", statute: "53 Pa.C.S. Chapter 63 as proposed by HB 2186 PN 3373" },
   "SB 1346": { version: "PN 1747", statute: "MPC as amended by SB 1346 PN 1747" } } as const;
 export type BillNo = keyof typeof BILLS;
-export interface Finding { category: string; status: "open" | "partly open" | "closed"; detail: string; bill_clause: string | null }
+export interface Finding { category: string; status: "open" | "partly open" | "closed"; detail: string; bill_clause: string | null; section?: string }
 
 export function scan(bill: BillNo, snaps: Snap[], lib: LibraryEntry[]): Finding[] {
   const pa = snaps[0]!;
@@ -80,12 +81,18 @@ export function scan(bill: BillNo, snaps: Snap[], lib: LibraryEntry[]): Finding[
   return lib.map((e) => {
     const spec = LIB.categories.find((c: any) => c.id === e.id).scan;
     if (spec.reach) {
-      const rows = (pa.records["reach"] ?? []).filter((r) => r.statute === BILLS[bill].statute && /city/.test(r.local_government_class));
+      const all = (pa.records["reach"] ?? []).filter((r) => r.statute === BILLS[bill].statute);
+      const rows = all.filter((r) => /city/.test(r.local_government_class));
       if (!rows.length) throw new Error(`${bill}: no reach rows for its statute`);
       const out = rows.filter((r) => r.covered !== "y");
-      return { category: e.id, status: out.length ? "open" : "closed", bill_clause: null,
-        detail: out.length ? `Not reached: ${out.map((r) => `${r.local_government_class} (${(r.examples ?? []).join(", ")})`).join("; ")}; home-rule question for counsel.`
-          : `Reaches every city class (${rows.map((r) => r.decision).filter(Boolean)[0] ?? "reach map"}); home-rule question for counsel.` };
+      const other = all.filter((r) => !/city/.test(r.local_government_class) && r.covered !== "y");
+      const def = clauses.find((c) => /"Municipality\.?"/.test(norm(c.text)));
+      if (out.length) return { category: e.id, status: "open", bill_clause: null,
+        detail: `Not reached: ${out.map((r) => `${r.local_government_class} (${(r.examples ?? []).join(", ")})`).join("; ")}; home-rule question for counsel.` };
+      return { category: e.id, status: other.length ? "partly open" : "closed", bill_clause: def?.id ?? null,
+        ...(def ? { section: `${def.section.replace(/^PN \d+ /, "")} (definition of municipality)` } : {}),
+        detail: `Reaches every city class (${rows.map((r) => r.decision).filter(Boolean)[0] ?? "reach map"}); home-rule question for counsel.`
+          + (other.length ? ` Not reached: ${other.map((r) => r.local_government_class).join("; ")}.` : "") };
     }
     const where = (c: any, rx: string) => { const t = norm(c.text); const i = t.search(new RegExp(rx, "i")); const sub = [...t.slice(0, i).matchAll(/(?:^|[.:;-]\s|--)\(([a-z0-9]+)\)\s/g)].pop(); return `${c.section}${sub && !c.section.endsWith(`(${sub[1]})`) ? `(${sub[1]})` : ""}`; };
     const hit = clauses.find((c) => new RegExp(spec.closed_if, "i").test(norm(c.text)));
@@ -93,10 +100,11 @@ export function scan(bill: BillNo, snaps: Snap[], lib: LibraryEntry[]): Finding[
     const extra = spec.note_if && clauses.some((c) => new RegExp(spec.note_if, "i").test(norm(c.text))) ? ` ${spec.note_if_text}` : "";
     // Where the bill both limits a practice and still allows caps of the same kind (design rules limited, size caps
     // allowed), the category is partly open, as for a bill that only allows the caps.
-    if (hit && part && spec.partly_overrides) return { category: e.id, status: "partly open", bill_clause: hit.id,
+    const sec = (c: any, rx: string) => ({ section: where(c, rx).replace(/^PN \d+ /, "") });
+    if (hit && part && spec.partly_overrides) return { category: e.id, status: "partly open", bill_clause: hit.id, ...sec(hit, spec.closed_if),
       detail: `Partly addressed: ${spec.closed_note} by ${where(hit, spec.closed_if)}; ${spec.partly_note} (${where(part, spec.partly_if)}).${extra}` };
-    if (hit) return { category: e.id, status: "closed", bill_clause: hit.id, detail: `Addressed by ${where(hit, spec.closed_if)}.${extra}` };
-    if (part) return { category: e.id, status: "partly open", bill_clause: part.id, detail: `Partly addressed by ${where(part, spec.partly_if)}: ${spec.partly_note}.${extra}` };
+    if (hit) return { category: e.id, status: "closed", bill_clause: hit.id, ...sec(hit, spec.closed_if), detail: `Addressed by ${where(hit, spec.closed_if)}.${extra}` };
+    if (part) return { category: e.id, status: "partly open", bill_clause: part.id, ...sec(part, spec.partly_if), detail: `Partly addressed by ${where(part, spec.partly_if)}: ${spec.partly_note}.${extra}` };
     return { category: e.id, status: "open", bill_clause: null, detail: `Not addressed in the bill's text.${extra}` };
   });
 }
@@ -127,25 +135,57 @@ export const ALL_TYPES = "/adu_all_types_scenario/increment_vs_baseline/five_yea
 export const CLOCK = "/approval_clock_scenario/increment_vs_baseline/five_year_total";
 const get = (o: any, ptr: string) => ptr.split("/").slice(1).reduce((a, k) => (a == null ? undefined : a[k]), o);
 
-export interface Estimate { bill: BillNo; category: string; kind: "clock_increment" | "difference_of_runs"; run_ids: string[]; p10: number; p50: number; p90: number; note: string }
+export interface Estimate { bill: BillNo; category: string; kind: "clock_increment" | "difference_of_runs"; run_ids: string[]; p10: number; p50: number; p90: number; note: string;
+  status: "biased low, pending rerun" | "current"; pending: string[] }
+
+/** Inputs an estimate still waits on (data/pending_inputs.json): while any has not landed, the estimate is marked
+ *  "biased low, pending rerun". */
+export function pendingFor(category: string, pending = PENDING): string[] {
+  return Object.entries(pending.inputs as Record<string, { landed: boolean; needed_by: string[] }>).filter(([, v]) => !v.landed && v.needed_by.includes(category)).map(([k]) => k);
+}
+/** An estimate is current only when its inputs have landed AND the runs it reads show them: the deemed-approval clock
+ *  applied beyond detached ADUs in a run without the MPC exclusions (slow review), and rowhouse and attached lots no
+ *  longer listed as a limit of the all-types runs (both estimates). A flag alone never relabels a number. */
+export function runsShowInputs(category: string, runs: { hb2186: any; sb1346: any }): string[] {
+  const missing: string[] = [];
+  // Only HB 2186's own run (its command checked against its lever settings by the caller) counts as its reach.
+  const clockRun = runs.hb2186?.approval_clock_scenario && !/--exclude-places/.test(runs.hb2186.reproduce?.command ?? "") ? runs.hb2186 : undefined;
+  if (category === "slow_review" && (!clockRun || /detached/i.test(String(clockRun.approval_clock_scenario.target ?? ""))))
+    missing.push("clock_all_adu_types (no run applies the deemed-approval clock to every ADU type under HB 2186's reach)");
+  // The run files carry no structured list of eligible lot types; the all-types limits text is the only record.
+  if ([runs.hb2186, runs.sb1346].some((r) => /rowhouse/i.test(String(r?.adu_all_types_scenario?.limits ?? ""))))
+    missing.push("rowhouse_attached_lots (the all-types runs still list rowhouse and attached lots as not counted)");
+  return missing;
+}
+const tag = (category: string, pending: any, runs: { hb2186: any; sb1346: any }) => {
+  const flagged = pendingFor(category, pending);
+  const p = flagged.length ? flagged : runsShowInputs(category, runs);  // inputs marked landed must also show in the runs
+  return { status: (p.length ? "biased low, pending rerun" : "current") as Estimate["status"], pending: p };
+};
 
 /** Homes at stake for the open, modeled loopholes; checks that each run file is the one its lever settings describe. */
-export function estimates(findings: Record<BillNo, Finding[]>, runs: { hb2186: any; sb1346: any }, lib: LibraryEntry[]): Estimate[] {
+export function estimates(findings: Record<BillNo, Finding[]>, runs: { hb2186: any; sb1346: any }, lib: LibraryEntry[], pending = PENDING): Estimate[] {
   const out: Estimate[] = [];
   for (const bill of Object.keys(findings) as BillNo[]) {
     for (const f of findings[bill]) {
       const m = lib.find((e) => e.id === f.category)!.model;
-      if (f.status === "closed" || !m) continue;
+      // Modeled only where the loophole is fully open (a partly open coverage row, such as counties, is not the
+      // cities' exclusion the run models).
+      if (f.status !== "open" || !m) continue;
       if (m.kind === "approval_clock") {
-        const r = get(runs.sb1346, CLOCK);
+        // The clock under the bill's own reach once a run applies it there; until then SB 1346's run (MPC reach).
+        const src = bill === "HB 2186" && get(runs.hb2186, CLOCK) ? runs.hb2186 : runs.sb1346;
+        const r = get(src, CLOCK);
         if (!r) throw new Error("run file has no approval_clock_scenario");
-        out.push({ bill, category: f.category, kind: "clock_increment", run_ids: [runs.sb1346.run_id], p10: r.p10, p50: r.p50, p90: r.p90,
-          note: "Homes a 14-day deemed approval adds (the clock's own increment, summed draw by draw): the homes at stake while review time stays open. Biased low for HB 2186 on two counts: the model applies the clock only where the MPC reaches (Philadelphia and Pittsburgh left out), and only to detached ADUs (the benchmark), not the other ADU types." });
+        out.push({ bill, category: f.category, kind: "clock_increment", run_ids: [src.run_id], p10: r.p10, p50: r.p50, p90: r.p90,
+          note: "Homes a 14-day deemed approval adds (the clock's own increment, summed draw by draw): the homes at stake while review time stays open. Biased low for HB 2186 on two counts: the model applies the clock only where the MPC reaches (Philadelphia and Pittsburgh left out), and only to detached ADUs (the benchmark), not the other ADU types.",
+          ...tag(f.category, pending, runs) });
       }
       if (m.kind === "exclusion") {
         const a = get(runs.hb2186, ALL_TYPES), b = get(runs.sb1346, ALL_TYPES);
         out.push({ bill, category: f.category, kind: "difference_of_runs", run_ids: [runs.hb2186.run_id, runs.sb1346.run_id], p10: a.p10 - b.p10, p50: a.p50 - b.p50, p90: a.p90 - b.p90,
-          note: "All-types ADU increment with every municipality reached minus the same with Philadelphia and Pittsburgh excluded. The middle value is the difference of the two medians; the range is the difference of the 10th and 90th percentiles of the two runs, which share their draws (an approximation: the run files hold quantiles, not draws). Rowhouse and twin lots are not eligible ADU lots in the model, so the figure understates, most in Philadelphia." });
+          note: "All-types ADU increment with every municipality reached minus the same with Philadelphia and Pittsburgh excluded. The middle value is the difference of the two medians; the range is the difference of the 10th and 90th percentiles of the two runs, which share their draws (an approximation: the run files hold quantiles, not draws). Rowhouse and twin lots are not eligible ADU lots in the model, so the figure understates, most in Philadelphia.",
+          ...tag(f.category, pending, runs) });
       }
     }
   }

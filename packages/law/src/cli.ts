@@ -30,11 +30,12 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { checkSnapshot } from "./corpus.ts";
+import { validate } from "./jsonschema.ts";
 import { docx } from "./docx.ts";
 import { appendixHtml, billBlocks, billHtml } from "./render.ts";
 import { applyEdits, buildStarterBill, checkStarterBill, type Kind } from "./starter.ts";
 import { estimates, library, loopholeRecords, runSettings, scan, type BillNo, type Finding } from "./loopholes.ts";
-import { estimatesExtract, estimatesHtml, reportHtml, verifyExtract } from "./loophole_report.ts";
+import { durabilityDocument, estimatesExtract, estimatesHtml, reportHtml, verifyExtract } from "./loophole_report.ts";
 import { textFailures } from "../tools/rules.ts";
 import { checkTarget, reachHtml, type CheckResult } from "./reach.ts";
 import { execFileSync, spawn } from "node:child_process";
@@ -57,7 +58,7 @@ export function main(argv: string[]): number {
   const [cmd, ...rest] = argv;
   const { values, positionals } = parseArgs({ args: rest, allowPositionals: true, options: { levers: { type: "string" }, out: { type: "string" }, root: { type: "string" },
     settings: { type: "string" }, edits: { type: "string" }, fixture: { type: "boolean", default: false }, run: { type: "string" },
-    "run-hb": { type: "string" }, "run-sb": { type: "string" } } });
+    "run-hb": { type: "string" }, "run-sb": { type: "string" }, "export-durability": { type: "boolean", default: false } } });
   const USAGE = "usage: node packages/law/src/cli.ts levers <doc.json> | bundle <run.json> [--levers <doc.json>] [--out <file>] | impact [<bundle.json>] | status [--root <repo>] | snapshot [<snapshot.json>] | starter <adu|missing_middle> [...] | pdf <dir>";
   if ((cmd === "levers" || cmd === "bundle") && !positionals[0]) { console.error(USAGE); return 2; }
   for (const f of [["levers", "bundle", "impact", "snapshot"].includes(cmd ?? "") ? positionals[0] : undefined, values.levers, values.settings, values.edits, values.run, values["run-hb"], values["run-sb"]]) if (f && !existsSync(f)) { console.error(`no such file: ${f}`); return 2; }
@@ -210,6 +211,14 @@ function loopholes(v: Record<string, any>): number {
   const words = textFailures(generated, "durability report", true);
   if (words.length) throw new Error(words.join("; "));
   writeFileSync(join(out, "report.html"), html);
+  if (v["export-durability"]) {
+    if (!ests.length) throw new Error("--export-durability needs both runs");
+    const doc = durabilityDocument(lib, findings, ests, pa.snapshot_date, PACKAGE_VERSION);
+    const errs = validate(readJson(join(PKG_ROOT, "schemas/durability-comparison.schema.json")) as never, doc);
+    if (errs.length) throw new Error(errs.join("; "));
+    writeFileSync(join(REPO, "docs/generated/runs/pa_durability.json"), JSON.stringify(doc, null, 1) + "\n");
+    console.log("wrote docs/generated/runs/pa_durability.json");
+  }
   writeFileSync(join(out, "loopholes.json"), JSON.stringify({ law_package_version: PACKAGE_VERSION, snapshot_date: pa.snapshot_date, library: lib,
     records: loopholeRecords(lib, pa.snapshot_date), findings, estimates: ests }, null, 1) + "\n");
   for (const b of Object.keys(findings) as BillNo[]) console.log(`${b}: ${findings[b].map((f) => `${f.category} ${f.status}`).join("; ")}`);

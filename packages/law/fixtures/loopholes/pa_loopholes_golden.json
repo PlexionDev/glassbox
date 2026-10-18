@@ -419,18 +419,21 @@
     "category": "design_size",
     "status": "partly open",
     "bill_clause": "PA:2025-2026:HB2186:PN 3373 § 6305(7)",
+    "section": "§ 6305(7)",
     "detail": "Partly addressed: design rules limited by PN 3373 § 6305(7); size, height and setback caps are allowed within the bill's limits (PN 3373 § 6305(1))."
    },
    {
     "category": "owner_occupancy",
     "status": "closed",
     "bill_clause": "PA:2025-2026:HB2186:PN 3373 § 6305(10)",
+    "section": "§ 6305(10)",
     "detail": "Addressed by PN 3373 § 6305(10)."
    },
    {
     "category": "parking",
     "status": "closed",
     "bill_clause": "PA:2025-2026:HB2186:PN 3373 § 6305(13)",
+    "section": "§ 6305(13)",
     "detail": "Addressed by PN 3373 § 6305(13)."
    },
    {
@@ -453,9 +456,10 @@
    },
    {
     "category": "coverage",
-    "status": "closed",
-    "bill_clause": null,
-    "detail": "Reaches every city class (D-175; Paul, 2026-10-18); home-rule question for counsel."
+    "status": "partly open",
+    "bill_clause": "PA:2025-2026:HB2186:PN 3373 § 6301",
+    "section": "§ 6301 (definition of municipality)",
+    "detail": "Reaches every city class (D-175; Paul, 2026-10-18); home-rule question for counsel. Not reached: county."
    }
   ],
   "SB 1346": [
@@ -463,37 +467,43 @@
     "category": "fees",
     "status": "partly open",
     "bill_clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+    "section": "Section 603.2(b)",
     "detail": "Partly addressed by PN 1747 Section 603.2(b): connection fees or review-fee limits addressed; impact fees not capped."
    },
    {
     "category": "design_size",
     "status": "partly open",
     "bill_clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+    "section": "Section 603.2(e)",
     "detail": "Partly addressed by PN 1747 Section 603.2(e): size, height and setback caps are allowed within the bill's limits."
    },
    {
     "category": "owner_occupancy",
     "status": "closed",
     "bill_clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+    "section": "Section 603.2(l)",
     "detail": "Addressed by PN 1747 Section 603.2(l)."
    },
    {
     "category": "parking",
     "status": "closed",
     "bill_clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+    "section": "Section 603.2(n)",
     "detail": "Addressed by PN 1747 Section 603.2(n)."
    },
    {
     "category": "slow_review",
     "status": "closed",
     "bill_clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+    "section": "Section 603.2(b)",
     "detail": "Addressed by PN 1747 Section 603.2(b)."
    },
    {
     "category": "utility",
-    "status": "closed",
+    "status": "partly open",
     "bill_clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
-    "detail": "Addressed by PN 1747 Section 603.2(k)."
+    "section": "Section 603.2(k)",
+    "detail": "Partly addressed by PN 1747 Section 603.2(k): connection fees and capacity charges addressed; moratoria not."
    },
    {
     "category": "str_deed",

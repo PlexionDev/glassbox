@@ -1,0 +1,238 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://glassbox.org/schemas/law/durability-comparison.schema.json",
+  "title": "Glassbox durability comparison (law -> briefs)",
+  "description": "Side-by-side loophole statuses of two bills, the other bill's closing sections, and homes at stake, written by the law package to docs/generated/runs/pa_durability.json for the bill briefs (D-196). The briefs read this file; no code is shared.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "law_package_version",
+    "as_of",
+    "note",
+    "bills",
+    "rows",
+    "differences",
+    "estimates"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "kind": {
+      "const": "glassbox.durability_comparison"
+    },
+    "law_package_version": {
+      "type": "string"
+    },
+    "as_of": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "note": {
+      "type": "string"
+    },
+    "bills": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/billref"
+      }
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label",
+          "hb2186",
+          "sb1346"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "hb2186": {
+            "$ref": "#/$defs/cell"
+          },
+          "sb1346": {
+            "$ref": "#/$defs/cell"
+          }
+        }
+      }
+    },
+    "differences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "wider",
+          "narrower_status",
+          "closing"
+        ],
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "narrower_status": {
+            "enum": [
+              "partly open",
+              "closed"
+            ]
+          },
+          "closing": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "bill",
+              "version"
+            ],
+            "properties": {
+              "bill": {
+                "type": "string"
+              },
+              "version": {
+                "type": "string"
+              },
+              "section": {
+                "type": "string"
+              }
+            }
+          },
+          "caveat": {
+            "type": "string"
+          },
+          "wider": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "bill",
+              "status"
+            ],
+            "properties": {
+              "bill": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "open",
+                  "partly open"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "estimates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "bill",
+          "label",
+          "status",
+          "p10",
+          "p50",
+          "p90",
+          "runs",
+          "interval",
+          "reason"
+        ],
+        "properties": {
+          "bill": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "biased low, pending rerun",
+              "current"
+            ]
+          },
+          "p10": {
+            "type": "number"
+          },
+          "p50": {
+            "type": "number"
+          },
+          "p90": {
+            "type": "number"
+          },
+          "runs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "run_id"
+              ],
+              "properties": {
+                "run_id": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{12}$"
+                }
+              }
+            }
+          },
+          "interval": {
+            "enum": [
+              "eighty_percent",
+              "approximate"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "billref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bill",
+        "version"
+      ],
+      "properties": {
+        "bill": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      }
+    },
+    "cell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "open",
+            "partly open",
+            "closed"
+          ]
+        },
+        "section": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

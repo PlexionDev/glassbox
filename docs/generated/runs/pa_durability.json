@@ -1,0 +1,199 @@
+{
+ "schema_version": 1,
+ "kind": "glassbox.durability_comparison",
+ "law_package_version": "0.6.1",
+ "as_of": "2026-10-18",
+ "note": "Written by the law package (loophole finder, D-194, D-196). Statuses come from the scan of each bill's own text; closing clauses are the other bill's sections. Homes at stake are model estimates from the bills' own runs, marked while they wait on pending inputs.",
+ "bills": [
+  {
+   "bill": "HB 2186",
+   "version": "PN 3373"
+  },
+  {
+   "bill": "SB 1346",
+   "version": "PN 1747"
+  }
+ ],
+ "rows": [
+  {
+   "id": "fees",
+   "label": "Fees set high enough to stop projects",
+   "hb2186": {
+    "status": "open"
+   },
+   "sb1346": {
+    "status": "partly open",
+    "section": "Section 603.2(b)"
+   }
+  },
+  {
+   "id": "design_size",
+   "label": "Design, size, setback or lot-coverage rules that negate the permission",
+   "hb2186": {
+    "status": "partly open",
+    "section": "§ 6305(7)"
+   },
+   "sb1346": {
+    "status": "partly open",
+    "section": "Section 603.2(e)"
+   }
+  },
+  {
+   "id": "owner_occupancy",
+   "label": "Owner-occupancy requirements",
+   "hb2186": {
+    "status": "closed",
+    "section": "§ 6305(10)"
+   },
+   "sb1346": {
+    "status": "closed",
+    "section": "Section 603.2(l)"
+   }
+  },
+  {
+   "id": "parking",
+   "label": "Parking requirements left in place",
+   "hb2186": {
+    "status": "closed",
+    "section": "§ 6305(13)"
+   },
+   "sb1346": {
+    "status": "closed",
+    "section": "Section 603.2(n)"
+   }
+  },
+  {
+   "id": "slow_review",
+   "label": "Discretionary or slow review (no deadline)",
+   "hb2186": {
+    "status": "open"
+   },
+   "sb1346": {
+    "status": "closed",
+    "section": "Section 603.2(b)"
+   }
+  },
+  {
+   "id": "utility",
+   "label": "Utility hookup charges or infrastructure moratoria",
+   "hb2186": {
+    "status": "open"
+   },
+   "sb1346": {
+    "status": "partly open",
+    "section": "Section 603.2(k)"
+   }
+  },
+  {
+   "id": "str_deed",
+   "label": "Short-term-rental or deed-restriction workarounds",
+   "hb2186": {
+    "status": "open"
+   },
+   "sb1346": {
+    "status": "open"
+   }
+  },
+  {
+   "id": "coverage",
+   "label": "Partial-coverage gaps (classes of municipalities not reached)",
+   "hb2186": {
+    "status": "partly open",
+    "section": "§ 6301 (definition of municipality)"
+   },
+   "sb1346": {
+    "status": "open"
+   }
+  }
+ ],
+ "differences": [
+  {
+   "label": "Fees set high enough to stop projects",
+   "wider": {
+    "bill": "HB 2186",
+    "status": "open"
+   },
+   "narrower_status": "partly open",
+   "closing": {
+    "bill": "SB 1346",
+    "version": "PN 1747",
+    "section": "Section 603.2(b)"
+   }
+  },
+  {
+   "label": "Discretionary or slow review (no deadline)",
+   "wider": {
+    "bill": "HB 2186",
+    "status": "open"
+   },
+   "narrower_status": "closed",
+   "closing": {
+    "bill": "SB 1346",
+    "version": "PN 1747",
+    "section": "Section 603.2(b)"
+   }
+  },
+  {
+   "label": "Utility hookup charges or infrastructure moratoria",
+   "wider": {
+    "bill": "HB 2186",
+    "status": "open"
+   },
+   "narrower_status": "partly open",
+   "closing": {
+    "bill": "SB 1346",
+    "version": "PN 1747",
+    "section": "Section 603.2(k)"
+   }
+  },
+  {
+   "label": "Partial-coverage gaps (classes of municipalities not reached)",
+   "wider": {
+    "bill": "SB 1346",
+    "status": "open"
+   },
+   "narrower_status": "partly open",
+   "closing": {
+    "bill": "HB 2186",
+    "version": "PN 3373",
+    "section": "§ 6301 (definition of municipality)"
+   },
+   "caveat": "home-rule question for counsel"
+  }
+ ],
+ "estimates": [
+  {
+   "bill": "HB 2186",
+   "label": "Discretionary or slow review (no deadline)",
+   "status": "biased low, pending rerun",
+   "interval": "eighty_percent",
+   "reason": "the deemed-approval clock is modeled only under the MPC's reach and for detached ADUs",
+   "p10": 20,
+   "p50": 82,
+   "p90": 214,
+   "runs": [
+    {
+     "run_id": "77606d47eecf"
+    }
+   ]
+  },
+  {
+   "bill": "SB 1346",
+   "label": "Partial-coverage gaps (classes of municipalities not reached)",
+   "status": "biased low, pending rerun",
+   "interval": "approximate",
+   "reason": "rowhouse and attached lots are not eligible ADU lots in the model",
+   "p10": 102,
+   "p50": 157,
+   "p90": 263,
+   "runs": [
+    {
+     "run_id": "97c804f56218"
+    },
+    {
+     "run_id": "77606d47eecf"
+    }
+   ]
+  }
+ ]
+}

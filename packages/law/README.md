@@ -124,6 +124,12 @@ finds in the snapshot) are in `pipeline/law/pa_curated.json`. Open States bulk f
 - **Output (§5d):** what each loophole is, the official records, homes at stake or "not modeled", closing clauses
   with provenance; neutral wording, banned-words check on the generated text.
 
+- **Pending rerun:** both estimates are marked "biased low, pending rerun" until the inputs in
+  `data/pending_inputs.json` land (all-ADU-types deemed-approval clock; rowhouse and attached lots).
+- **In the briefs:** `make law-loopholes` also writes `docs/generated/runs/pa_durability.json`, a document
+  (`schemas/durability-comparison.schema.json`) the HB 2186 and SB 1346 briefs read for their side-by-side durability
+  section; no code is shared with the briefs.
+
 ## Reach and conflict check (L6: Pennsylvania)
 
 `make law-reach` checks HB 2186, SB 1346 and the two starter bills from the law snapshot (no model run) and writes

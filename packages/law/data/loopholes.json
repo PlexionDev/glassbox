@@ -213,7 +213,9 @@
     "infrastructure_funds"
    ],
    "scan": {
-    "closed_if": "(may not|shall not|nor)[^.]{0,200}(connection fees?|capacity charges?)"
+    "closed_if": "(may not|shall not)[^.]{0,120}moratori",
+    "partly_if": "(may not|shall not|nor)[^.]{0,200}(connection fees?|capacity charges?)",
+    "partly_note": "connection fees and capacity charges addressed; moratoria not"
    },
    "model": null,
    "bias": "over",
