@@ -281,7 +281,7 @@ def split_sections(lines: list[str], doc: dict) -> list[dict]:
             m = re.search(doc["history_end"], body)
             if m and m.end() < len(body):
                 rest = body[m.end():].strip()
-                if len(rest) > 400 or re.search(r"\.(\s|$)", rest):
+                if len(rest) > 400 or re.search(r"\.(\s|$)|\d{2,4} Acts, ", rest):  # a second credit after the cut is body text
                     raise ValueError(f"{doc['id']} {s['section']}: {rest[:60]!r} ({len(rest)} characters) after the history note; check 'history_end'")
                 s["lines"] = body[:m.end()].rstrip().split("\n")
         if doc.get("trailing"):  # a format's own heading residue left at a section's end (e.g. DE's bare '§')
