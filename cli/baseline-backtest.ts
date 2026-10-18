@@ -95,7 +95,7 @@ const { values } = parseArgs({ options: {
   geography: { type: "string", default: "county" },
   // E-062: mean = production (shocks centred so the mean matches the recent level); median = each county's median
   // five-year total set to the no-shock path (the recent level when φ = 0).
-  centre: { type: "string", default: "mean" },
+  centre: { type: "string" }, // default: production (assumptions/baseline.yaml centre_on_median: 1 = median, else mean; E-115)
   // Per-county rows in the output: auto = only when --out is not the default (as before), yes, no.
   rows: { type: "string", default: "auto" },
   // Decimals kept in per-county rows' estimates (default 0, whole units, as in the calibration inputs). E-062's paired
@@ -126,13 +126,18 @@ const REPS = Number(values.bootstrap);
 const EXCLUDE = !values["include-sealed"];
 if (!/^[0-6]$/.test(values["row-decimals"]!)) throw new Error("--row-decimals must be an integer 0–6");
 if (!["county", "place"].includes(values.geography!)) throw new Error("--geography must be county or place");
-if (!["mean", "median"].includes(values.centre!)) throw new Error("--centre must be mean or median");
+const PROD_CENTRE = ((): "mean" | "median" => {
+  const q = (parseYaml(readFileSync("assumptions/baseline.yaml", "utf8")) as AssumptionFile).parameters.find((p) => p.id === "centre_on_median");
+  return q && q.value === 1 ? "median" : "mean";
+})();
+const CENTRE = (values.centre ?? PROD_CENTRE) as "mean" | "median";
+if (!["mean", "median"].includes(CENTRE)) throw new Error("--centre must be mean or median");
 const inValidation = (f?: string) => f !== undefined && resolve(f).startsWith(resolve("validation") + sep);
 if (!EXCLUDE && (inValidation(values.out) || inValidation(values["write-range-errors"]))) {
   throw new Error("--include-sealed output may not be written under validation/ (D-087: sealed county-years never reach a committed fit)");
 }
 // validation/baseline_backtest.json is the committed calibration input (E-058): only the E-058 command may rewrite it.
-if (values.out === "validation/baseline_backtest.json" && !(values["early-permits"] && EXCLUDE && values.centre === "mean" && values.rows === "yes" && !values.anchor && !values["anchor-rows"])) {
+if (values.out === "validation/baseline_backtest.json" && !(values["early-permits"] && EXCLUDE && CENTRE === PROD_CENTRE && values.rows === "yes" && !values.anchor && !values["anchor-rows"])) {
   throw new Error("validation/baseline_backtest.json is the committed calibration input; regenerate it only with the E-058 command (see the header) or pass --out");
 }
 
@@ -300,7 +305,7 @@ async function main(): Promise<void> {
           : values.damping !== undefined ? { value: Number(values.damping), distribution: { type: "fixed" } } : { value: damping.value, distribution: damping.distribution },
         shockCapLog: v("shock_cap_log"), shockScale: values["shock-scale"] ? Number(values["shock-scale"]) : 1, rangeErrors, rangeIndependence: independence,
         persistence: hw > 0 ? { value: rho, distribution: { type: "uniform", min: Math.max(0, rho - hw), max: Math.min(1, rho + hw) } } : { value: rho, distribution: { type: "fixed" } },
-        draws: DRAWS, seed: v("seed"), centre: values.centre as "mean" | "median", anchor: anchorFor(origin),
+        draws: DRAWS, seed: v("seed"), centre: CENTRE, anchor: anchorFor(origin),
       }, { keepCountyDraws: true, keepCountyYearDraws: Boolean(HUMMING) });
       const sl = v("start_level_years");
       const meanOf = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
@@ -454,11 +459,11 @@ async function main(): Promise<void> {
       return [t, { n: e.length, median_removed: +m.toFixed(4), errors: e.map((x) => +(x - m).toFixed(4)) }];
     }));
     const sealedNote = EXCLUDE ? `; sealed county-years dropped at load (${sealedDropped}; ${SEALED_FILE}, D-087)` : "; sealed county-years NOT dropped (--include-sealed)";
-    writeFileSync(values["write-range-errors"], JSON.stringify({ description: "Centred log errors of five-year county permit totals by county type, baseline back-test (origins " + ORIGINS.join(", ") + sealedNote + (values.centre !== "mean" ? `; centre ${values.centre}` : "") + "); used to set baseline range width (E-036). Medians removed: width only.", by_type: byType }) + "\n");
+    writeFileSync(values["write-range-errors"], JSON.stringify({ description: "Centred log errors of five-year county permit totals by county type, baseline back-test (origins " + ORIGINS.join(", ") + sealedNote + (CENTRE !== "mean" ? `; centre ${CENTRE}` : "") + "); used to set baseline range width (E-036). Medians removed: width only.", by_type: byType }) + "\n");
   }
   const settings = {
     start_level: values["start-level"] ?? "yaml", damping: values.damping ?? "yaml", shock_scale: values["shock-scale"] ?? 1, origins: ORIGINS,
-    ...(values.centre !== "mean" ? { centre: values.centre } : {}),
+    ...(CENTRE !== "mean" ? { centre: CENTRE } : {}),
     ...(anchorFile ? { anchor: { file: values.anchor, sha256: sha256(values.anchor!), settings: anchorFile } } : {}),
     calibration, ...(calibration ? { independence, pools } : {}),
     early_permits: early, sealed_excluded: EXCLUDE ? { county_years_dropped: sealedDropped, file: SEALED_FILE, geography: values.geography, rules: SEALED.filter((s) => values.geography === "county" || s.prefix.length === 2).map((s) => `${s.why}: ${s.prefix}* from ${s.from}`) } : null,

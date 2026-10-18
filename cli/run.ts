@@ -218,6 +218,10 @@ const { values } = parseArgs({ options: {
   // { "all": { weight, pooling_k, drift?: { rural, suburban, urban } } }; overrides assumptions/baseline.yaml's
   // anchor_* entries and enters the run ID. Absent (and no anchor_* entries) = no anchor.
   "baseline-anchor": { type: "string" },
+  // E-115 (D-148): centre of each county's simulated futures, mean (production) or median (shocks median-matched to the
+  // recent level, model/src/baseline.ts centre "median"); overrides assumptions/baseline.yaml's centre_on_median entry
+  // (1 = median) and enters the run ID. Absent (and no entry) = mean.
+  "baseline-centre": { type: "string" },
   // Overlay file name inside --refit (default overlay.yaml); retrocasts use a second one for a diagnostic run.
   overlay: { type: "string", default: "overlay.yaml" },
   // Bill overlays (bills/, D-093). Municipalities a reform excludes, as <7-digit place>:<5-digit county>, comma-separated
@@ -631,6 +635,11 @@ async function main(): Promise<void> {
   })();
   const anchorSetting = anchorParams ? { weight: anchorParams.weight, poolingK: anchorParams.pooling_k,
     drift: anchorParams.drift ? (g0: string) => anchorParams.drift![countyType(g0 === values.place ? values["place-county"]! : g0)] ?? 0 : undefined } : undefined;
+  const centreSetting = ((): "mean" | "median" => {
+    const c = values["baseline-centre"];
+    if (c !== undefined) { if (c !== "mean" && c !== "median") throw new Error("--baseline-centre must be mean or median"); return c; }
+    return base.parameters.some((q) => q.id === "centre_on_median") && v(base, "centre_on_median") === 1 ? "median" : "mean";
+  })();
   const runBase = (inp: BaselineInput, D: number, p: Draws, over: Over = {}) => {
     const fit = over.fit ?? fit0;
     const raw = runBaseline(inp, {
@@ -645,7 +654,7 @@ async function main(): Promise<void> {
       persistence: rhoDist(fit === fit0 ? persistence.rho : estimatePersistence(inp, fit).rho),
       draws: D,
       seed,
-      rangeErrors: over.rangeErrors ?? rangeErrors, rangeIndependence: v(base, "range_independence"), anchor: anchorSetting,
+      rangeErrors: over.rangeErrors ?? rangeErrors, rangeIndependence: v(base, "range_independence"), anchor: anchorSetting, centre: centreSetting,
     }, { keepCountyYearDraws: true });
     const mult = conditionMultipliers(conditionsFor(over.shift ?? shift0, over.drift ?? drift0), {
       shareNow: get(p, "share_penciling_now"), sigma: get(p, "yield_dispersion"), premium: get(p, "risk_premium_small_builder"),
@@ -2196,7 +2205,7 @@ async function main(): Promise<void> {
   const drawFlags = (values.draws ? ` --draws ${draws}` : "") + (values["sensitivity-draws"] ? ` --sensitivity-draws ${SENSITIVITY_DRAWS}` : "") + pins.map(([id, x]) => ` --set ${id}=${x}`).join("") + (values["demand-shock"] ? ` --demand-shock ${values["demand-shock"]}` : "") + (values["credit-shock"] ? ` --credit-shock ${values["credit-shock"]}` : "")
     + (asOf ? ` --as-of ${asOf.as_of_date} --data-dir ${relative(process.cwd(), resolve(DATA))} --refit ${relative(process.cwd(), resolve(REFIT!))}` : REFIT ? ` --refit ${relative(process.cwd(), resolve(REFIT))}` : "") + (values.place ? ` --place ${values.place} --place-county ${values["place-county"]}` : "") + (PLACE_OTHER_COUNTIES.length ? ` --place-other-counties ${PLACE_OTHER_COUNTIES.join(",")} --place-primary-share ${values["place-primary-share"]}` : "")
     + (values["place-structure"] ? ` --place-structure ${values["place-structure"]}` : "") + (values["place-components"] !== "missing_middle,parking" ? ` --place-components ${values["place-components"]}` : "") + (values["score-years"] ? ` --score-years ${values["score-years"]}` : "") + (values["score-weights"] ? ` --score-weights ${values["score-weights"]}` : "") + (values.overlay !== "overlay.yaml" ? ` --overlay ${values.overlay}` : "")
-    + (values["lot-size"] ? ` --lot-size ${values["lot-size"]}` : "") + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "") + (CBR ? ` --commercial-by-right ${CBR}` : "") + (LSC ? ` --lot-size-cap ${LSC}` : "") + (ACL ? ` --approval-clock ${ACL}` : "") + (SST ? ` --single-stair ${SST}` : "") + (MHL ? ` --manufactured ${MHL}` : "") + (values["without-placements-line"] ? " --without-placements-line" : "") + (OCV ? ` --office-conversion ${OCV}` : "") + (OCV && OCL.length ? ` --office-conversion-layers ${OCL.join(",")}` : "") + (values["baseline-anchor"] ? ` --baseline-anchor ${values["baseline-anchor"]}` : "");
+    + (values["lot-size"] ? ` --lot-size ${values["lot-size"]}` : "") + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "") + (CBR ? ` --commercial-by-right ${CBR}` : "") + (LSC ? ` --lot-size-cap ${LSC}` : "") + (ACL ? ` --approval-clock ${ACL}` : "") + (SST ? ` --single-stair ${SST}` : "") + (MHL ? ` --manufactured ${MHL}` : "") + (values["without-placements-line"] ? " --without-placements-line" : "") + (OCV ? ` --office-conversion ${OCV}` : "") + (OCV && OCL.length ? ` --office-conversion-layers ${OCL.join(",")}` : "") + (values["baseline-anchor"] ? ` --baseline-anchor ${values["baseline-anchor"]}` : "") + (values["baseline-centre"] ? ` --baseline-centre ${values["baseline-centre"]}` : "");
   runId.update(drawFlags);
   const command = asOf
     ? `make setup && uv run python -m pipeline.retrocast build ${asOf.case_id} && node cli/run.ts --state ${stateFips}${drawFlags}`
@@ -2208,6 +2217,7 @@ async function main(): Promise<void> {
   if (asOf) for (const t of ASOF_TABLES) if (existsSync(`${DATA}/${t}.parquet`)) runId.update(`${t}:`).update(readFileSync(`${DATA}/${t}.parquet`));
   if (existsSync(RANGE_ERRORS_PATH)) runId.update(readFileSync(RANGE_ERRORS_PATH)); // shapes the baseline ranges (E-036)
   if (values["baseline-anchor"]) runId.update(readFileSync(values["baseline-anchor"])); // E-105 what-if anchor settings
+  if (values["baseline-centre"]) runId.update(`centre:${values["baseline-centre"]}`); // E-115 centre what-if
   if (PLACEMENTS_ON || MHL === "road301") runId.update(readFileSync(MH_PLACEMENTS)); // the placements line (E-088) and the chassis base (E-090)
   if (REFIT && existsSync(`${REFIT}/place_2_4_range_errors.json`)) runId.update(readFileSync(`${REFIT}/place_2_4_range_errors.json`));
   if (REFIT && values["place-structure"] === "1" && existsSync(`${REFIT}/place_1_range_errors.json`)) runId.update(readFileSync(`${REFIT}/place_1_range_errors.json`));

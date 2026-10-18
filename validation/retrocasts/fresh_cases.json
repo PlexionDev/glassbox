@@ -272,7 +272,9 @@
       "permit_rows": "Kent 2018, 2019, 2020 (units_total) inside Michigan's state sums at origins 2018-2020; Kent itself was not a scored row (the back-test drops sealed county-years at load)",
       "verdict": "fixed before registration: the diagnosis now loads through pipeline/sealed.py and its state sums refuse any sealed county-year (pipeline/sealed.py assert_unsealed_years; tests/python/test_sealed.py). The only effect on any committed figure was 0.001 on one pooled figure (the 2018 origin's national correlation, 0.374 -> 0.375); no fitted setting, candidate or score used it",
       "used_in_as_of_run": "no",
-      "kent_rows_after_reform": "2018-2020 (summed in memory, never printed)"
+      "kent_rows_after_reform": "2018-2020 (summed in memory, never printed)",
+      "verification": "Checked 2026-10-17 before the ruling was recorded: (a) no Kent-specific value reached any fit or parameter written in E-105's commits: validation/experiments/e105/fits.json (C1 and C2 settings) was fitted from back-test rows (outputs/e105/rows_prod.json, 114 sealed county-years dropped at load) in which Kent is a scored row only at origins 2005-2012, outcome windows ending by 2017, and the back-test's state sums (rs, lrs) exclude Kent wherever its window reaches 2018 (poison-value test in tests/python/test_sealed.py); the diagnosis feeds no fit. (b) Diffing the diagnosis as first committed (a39ed92) against the corrected one, the only numeric change is that correlation, 0.374 -> 0.375 (the other two changed lines are the command note and one wording edit). The national annual totals printed in the same task (separate row) were not used in any fit.",
+      "ruling": "Paul, 2026-10-17: Grand Rapids stays a fresh case with full disclosure"
      },
      {
       "fitted_value": "none: E-105 exploration, national annual permit totals printed once",
