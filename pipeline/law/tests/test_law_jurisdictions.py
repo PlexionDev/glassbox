@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 from pipeline.law import jurisdictions as J
@@ -84,9 +85,9 @@ def test_ai_agent_rule_blocks_named_ai_crawlers_and_content_signals():
     g = J.access.Gate()
     g.robots_text["x.gov"] = txt
     import pytest
-    with pytest.raises(PermissionError, match="AI-agent rule"):
+    with pytest.raises(PermissionError, match="not checked"):  # the Gate itself refuses (test_the_gate_refuses_an_ai_blocked_url_itself)
         J.ai_guarded_download(g, "s", "https://x.gov/statutes/1", Path("/nonexistent"))
-    with pytest.raises(PermissionError, match="not read"):
+    with pytest.raises(PermissionError, match="not (read|checked)"):
         J.ai_guarded_download(J.access.Gate(), "s", "https://y.gov/a", Path("/nonexistent"))
 
 
@@ -103,6 +104,18 @@ def test_no_editorial_note_or_site_text_in_any_stored_snapshot():
     for latest in snaps:
         snap = json.loads((latest.parent / json.loads(latest.read_text())["snapshot"]).read_text())
         bad += [f"{s['id']}: {guard.forbidden(s['text'])!r}" for s in snap["records"]["statute_section"] if guard.forbidden(s["text"])]
+        # a section cut mid-sentence (its closing cross-reference lost) ends on a dangling phrase
+        bad += [f"{s['id']}: ends mid-sentence" for s in snap["records"]["statute_section"] if re.search(r"(pursuant to|ascribed to it in|\b(under|to|of|and|or|ORS|NRS)|,)\s*$", s["text"])]
+        # a heading that starts lowercase or with ',' is a wrapped cross-reference taken for a section ('(a) ...' headings are
+        # Maryland's first text line, kept)
+        bad += [f"{s['id']}: heading {s['heading'][:30]!r}" for s in snap["records"]["statute_section"] if re.match(r"[a-z,]", s.get("heading") or "") and not re.match(r"through .* reserved", s.get("heading") or "")]
+        # an NRS section ends with its history note, '(Added to NRS ...)' or '[...]': nothing may follow it
+        if snap["jurisdiction"]["abbr"] == "NV":
+            bad += [f"{s['id']}: text after the history note" for s in snap["records"]["statute_section"] if not re.search(r"[)\]]\s*$", s["text"])]
+        # an Iowa section ends with its source note or Acts credits (or a repeal line); nothing may follow them
+        if snap["jurisdiction"]["abbr"] == "IA":
+            bad += [f"{s['id']}: text after the history note" for s in snap["records"]["statute_section"]
+                    if not re.search(r"(\]|Acts, ch \d+, §[\d, A-Z–-]+?|Repealed by .+ \.)\s*$", s["text"])]
     assert bad == [], bad[:10]
 
 
@@ -157,3 +170,54 @@ def test_every_resumable_note_is_also_a_cut_marker():
     from pipeline.law import guard
     for alt in ["Revisor's Note", "Revisor’s Note", "Effective date note"]:
         assert guard.RESUMABLE.match(alt) and guard.CUT_MARKER.search(alt), alt
+
+
+def test_trailing_headings_one_word_and_with_numbers_are_removed():
+    from pipeline.law import guard
+    for tail in ("LAND", "APPEALS", "OR MORE BUT LESS THAN 700,000"):
+        assert guard.clean(f"278.0259 Rule.\n(1) Text here.\n{tail}") == "278.0259 Rule.\n(1) Text here.", tail
+    assert guard.clean("Text.\nLast updated October 1, 2026 at 3:12 PM") == "Text." and guard.clean("Text.\nPage No. 3") == "Text."
+
+
+def test_the_gate_refuses_an_ai_blocked_url_itself():
+    import pytest
+    g = J.access.Gate()
+    src = {"id": "s", "hosts": ["x.gov"]}
+    g.cleared["s"] = {"src": src, "entry": {}}
+    txt = "User-agent: *\nAllow: /\n\nUser-agent: ClaudeBot\nDisallow: /\n"
+    g.robots["x.gov"], g.robots_text["x.gov"] = J.access.parse_robots(txt), txt
+    with pytest.raises(PermissionError, match="AI-agent rule"):
+        g.allowed("s", "https://x.gov/statutes/1")
+
+
+def test_the_gate_fails_closed_when_the_robots_text_is_missing():
+    import pytest
+    g = J.access.Gate()
+    src = {"id": "s", "hosts": ["x.gov"]}
+    g.cleared["s"] = {"src": src, "entry": {}}
+    g.robots["x.gov"] = J.access.parse_robots("User-agent: *\nAllow: /\n")
+    with pytest.raises(PermissionError, match="robots text"):
+        g.allowed("s", "https://x.gov/statutes/1")
+
+
+def test_iowa_editorial_references_after_the_acts_credits_are_removed():
+    import pytest
+    doc = json.loads((Path(J.__file__).parent / "jurisdictions.json").read_text())
+    ia = next(d for j in doc["jurisdictions"] if j["abbr"] == "IA" for d in j["statutes"])
+    body = "1. The board shall act within thirty days."
+    for tail in ("Terms for additional members, see §414.25", "Nuisances in general, chapter 657", "Subsection 2 amended"):
+        for hist in ("[C24, 27, § 6459; C81, §414.8 ] 2005 Acts, ch 66, §1", "2024 Acts, ch 1106, §1 ; 2025 Acts, ch 30, §71", "[ C81, §414.25 ] 2005 Acts, ch 66, §3, 4"):
+            got = J.split_sections([f"414.8 Board of adjustment. {body} {hist} {tail}"], ia)
+            assert got[0]["text"].endswith(hist.split()[-1]) and tail not in got[0]["text"], (hist, tail)
+    with pytest.raises(ValueError, match="after the history note"):  # a long remainder is statute text: stop, do not drop it
+        J.split_sections([f"414.8 Board of adjustment. {body} 2005 Acts, ch 66, §1 " + "More statute text follows here. " * 20], ia)
+
+
+def test_nrs_subheadings_after_the_history_note_are_removed():
+    doc = {"id": "NRS-278", "split": r"^NRS (278\.\d+)\s+([A-Z“\"].+)$", "after_history": r"\)\s*$"}
+    for tail in (["DIVISIONS OF LAND", "Subdivision of Land: General Provisions"], ["Agency’s Powers"], ["Deed Restrictions in Unincorporated Areas", "of Certain Counties"],
+                 ["Vacation or Abandonment of Streets, Easements or Maps;"], ["700,000", "OR MORE", "General Provisions"],
+                 ["1973 NEVADA TAHOE REGIONAL PLANNING AGENCY", "Findings and Declaration of Policy"]):
+        lines = ["NRS 278.3195 Rule.", "1. A governing body may act under this section.", "(Added to NRS by 2019,", "2531 )"] + tail
+        got = J.split_sections(lines, doc)
+        assert got[0]["text"].endswith("2531 )"), tail

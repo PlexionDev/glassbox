@@ -116,7 +116,8 @@
       "https://delcode.delaware.gov/title22/c003/sc01/index.html",
       "https://delcode.delaware.gov/title22/c003/sc02/index.html"
      ],
-     "split": "^(3\\d\\d[A-Z]?)\\. (.+)$"
+     "split": "^(3\\d\\d[A-Z]?)\\. (.+)$",
+     "trailing": "^§$"
     }
    ]
   },
@@ -221,6 +222,7 @@
      "format": "pdf",
      "url": "https://www.legis.iowa.gov/docs/code/414.pdf",
      "running": "(?<![\\d.§])(414\\.\\d+[A-Z]?)\\s+([A-Z][^.]{3,200}?)\\.\\s",
+     "history_end": "(?:\\[ ?C\\d[^\\]]*\\]|(?<=\\. )(?=\\d{2,4} Acts, ch ))(?:\\s*;?\\s*\\d{2,4} Acts, ch \\d+, §\\s?\\d+[A-Z]?(?:\\s*[,–-]\\s*\\d+[A-Z]?)*)*",
      "normalize": [
       [
        "[A-Z] ?[a-z]{2} [A-Z][a-z]{2} \\d{2} \\d{2}:\\d{2}:\\d{2} \\d{4} Iowa Code \\d{4}, Chapter \\d+ \\(\\d+, \\d+\\)(?: (?:§[\\d.A-Z]+, [A-Z ]+? \\d+|\\d+ [A-Z ]+?, §[\\d.A-Z]+))? ?",
@@ -513,7 +515,8 @@
      "id": "NRS-278",
      "code": "NRS",
      "url": "https://www.leg.state.nv.us/NRS/NRS-278.html",
-     "split": "^NRS (278\\.\\d+)\\s+(.+)$"
+     "split": "^NRS (278\\.\\d+)\\s+([A-Z“\\\"].+)$",
+     "after_history": "\\)\\s*$"
     }
    ]
   },
@@ -625,7 +628,7 @@
      "id": "ORS-197",
      "code": "ORS",
      "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors197.html",
-     "split": "^(197\\.\\d+)(?:\\s+(.+))?$"
+     "split": "^(197\\.\\d+)(?:\\s+([A-Z\\[“\\\"].+))?$"
     }
    ]
   },

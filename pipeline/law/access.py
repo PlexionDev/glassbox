@@ -61,6 +61,29 @@ def robots_allows(rp: urllib.robotparser.RobotFileParser, url: str) -> bool:
     return rp.can_fetch(http.USER_AGENT, url)
 
 
+# The AI-agent rule (coordinator, 2026-10-18; D-198), enforced by Gate.allowed for every download: this corpus is
+# gathered by an AI-directed pipeline, so a URL is refused when the host's robots.txt disallows it for any AI agent or
+# AI crawler named below, or the robots file signals ai-train=no or ai-input=no, even if the project's own
+# User-Agent is not named.
+AI_AGENT_NAMES = ["ClaudeBot", "Claude-User", "Claude-SearchBot", "Claude-Web", "anthropic-ai", "ChatGPT-User", "GPTBot", "OAI-SearchBot", "CCBot",
+                  "Google-Extended", "PerplexityBot", "Perplexity-User", "Bytespider", "Applebot-Extended", "cohere-ai", "Meta-ExternalAgent",
+                  "Meta-ExternalFetcher", "FacebookBot", "Amazonbot", "MistralAI-User", "YouBot", "Diffbot", "AI2Bot"]
+CONTENT_SIGNAL_NO = re.compile(r"^content-signal:.*\b(ai-train|ai-input)\s*=\s*no\b", re.I | re.M)
+
+
+def ai_agent_block(robots_txt: str, urls: list[str]) -> list[str]:
+    """Reasons the AI-agent rule blocks these URLs on one host (empty = not blocked)."""
+    rp = parse_robots(robots_txt)
+    out = []
+    for agent in AI_AGENT_NAMES:
+        bad = [u for u in urls if not rp.can_fetch(agent, u)]
+        if bad:
+            out.append(f"robots disallow {agent} for {len(bad)} of {len(urls)} needed paths (e.g. {urlparse(bad[0]).path})")
+    for m in CONTENT_SIGNAL_NO.finditer(robots_txt):
+        out.append(f"robots content signal '{m.group(0).strip()[:80]}'")
+    return out
+
+
 class TermsChanged(RuntimeError):
     pass
 
@@ -159,6 +182,10 @@ class Gate:
             raise PermissionError(f"{url}: robots.txt of {host} not checked in this run")
         if not robots_allows(self.robots[host], url):
             raise PermissionError(f"{url}: disallowed by robots.txt for the project User-Agent")
+        if host not in self.robots_text:  # fail closed: the AI-agent rule needs the rules as read
+            raise PermissionError(f"{url}: robots text of {host} not kept in this run")
+        if block := ai_agent_block(self.robots_text[host], [url]):
+            raise PermissionError(f"{url}: AI-agent rule: {'; '.join(block)}")
 
     def download(self, src_id: str, url: str, dest: Path, retries: int = 3) -> dict:
         body = self.fetch(src_id, url, retries)

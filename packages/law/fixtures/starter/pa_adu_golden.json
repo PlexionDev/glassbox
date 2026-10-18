@@ -2,7 +2,7 @@
  "bill": {
   "schema_version": 1,
   "kind": "glassbox.starter_bill",
-  "law_package_version": "0.8.0",
+  "law_package_version": "0.9.0",
   "bill": "adu",
   "name": "Accessory dwelling units",
   "jurisdiction": {
@@ -507,7 +507,7 @@
   "lever_settings": {
    "schema_version": 1,
    "kind": "glassbox.lever_settings",
-   "law_package_version": "0.8.0",
+   "law_package_version": "0.9.0",
    "jurisdiction": {
     "state_fips": "42",
     "name": "Pennsylvania"
@@ -687,6 +687,6 @@
    "detail": "runs at PDF export (Rules Gate R14 validator, tools/brief_check.py)"
   }
  ],
- "docx_sha256": "d3eb16dd1287c46ed20f8fc102a8bd782bb7ed6fe45fe7995f6233167cb54f39",
- "html_sha256": "804614044a05e8e43e7f217824cc57382f47071154ad66870ef52495b05fae42"
+ "docx_sha256": "83f6befb3e8cfbd34146565fd1358b8384700b6964b2acc1b8c91cc5fadc8827",
+ "html_sha256": "bc2683213560a0da2b06b15be9b57f5e6885bf6b7ef130c52f0a996aaad7f751"
 }

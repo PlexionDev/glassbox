@@ -78,24 +78,8 @@ def robots_quote(txt: str) -> list[str]:
 # jurisdiction is limited for an item when a host's robots.txt disallows the paths it needs for any AI agent or AI
 # crawler named below, or signals that content may not be used by AI (ai-train=no, ai-input=no), even though the
 # project's own User-Agent is not named.
-AI_AGENT_NAMES = ["ClaudeBot", "Claude-User", "Claude-SearchBot", "Claude-Web", "anthropic-ai", "ChatGPT-User", "GPTBot", "OAI-SearchBot", "CCBot",
-                  "Google-Extended", "PerplexityBot", "Perplexity-User", "Bytespider", "Applebot-Extended", "cohere-ai", "Meta-ExternalAgent",
-                  "Meta-ExternalFetcher", "FacebookBot", "Amazonbot", "MistralAI-User", "YouBot", "Diffbot", "AI2Bot"]
+AI_AGENT_NAMES, CONTENT_SIGNAL_NO, ai_agent_block = access.AI_AGENT_NAMES, access.CONTENT_SIGNAL_NO, access.ai_agent_block
 AI_AGENTS = re.compile(r"^user-agent:\s*(\*|.*(" + "|".join(re.escape(n) for n in AI_AGENT_NAMES) + r"|claude|anthropic|openai|gpt).*)$", re.I)
-CONTENT_SIGNAL_NO = re.compile(r"^content-signal:.*\b(ai-train|ai-input)\s*=\s*no\b", re.I | re.M)
-
-
-def ai_agent_block(robots_txt: str, urls: list[str]) -> list[str]:
-    """Reasons the AI-agent rule blocks these URLs on one host (empty = not blocked)."""
-    rp = access.parse_robots(robots_txt)
-    out = []
-    for agent in AI_AGENT_NAMES:
-        bad = [u for u in urls if not rp.can_fetch(agent, u)]
-        if bad:
-            out.append(f"robots disallow {agent} for {len(bad)} of {len(urls)} needed paths (e.g. {urlparse(bad[0]).path})")
-    for m in CONTENT_SIGNAL_NO.finditer(robots_txt):
-        out.append(f"robots content signal '{m.group(0).strip()[:80]}'")
-    return out
 
 
 def cmd_ai_check(date: str) -> int:
@@ -158,13 +142,14 @@ def cmd_review(date: str, only: set[str] | None) -> int:
             try:
                 txt = gate.read_robots(host)
                 gate.robots[host] = access.parse_robots(txt)
+                gate.robots_text[host] = txt
                 rec["hosts"][host] = {"robots_sha256": access.sha256_text(txt), "robots_quote": robots_quote(txt),
                                       "allows_home": access.robots_allows(gate.robots[host], f"https://{host}/")}
             except Exception as exc:  # unreadable robots: nothing else is fetched from this host
                 rec["hosts"][host] = {"error": f"{type(exc).__name__}: {exc}"[:300]}
         home = src.get("home") or f"https://{src['hosts'][0]}/"
         h = urlparse(home).netloc
-        if h in gate.robots and access.robots_allows(gate.robots[h], home):
+        if h in gate.robots and access.robots_allows(gate.robots[h], home) and not access.ai_agent_block(gate.robots_text.get(h, ""), [home]):
             try:
                 try:
                     page = gate._get(home, None).decode("utf-8", "replace")
@@ -182,8 +167,8 @@ def cmd_review(date: str, only: set[str] | None) -> int:
                     if urlparse(u).netloc in src["hosts"] and urlparse(u).scheme == "https" and (TERMS_LINK.search(label) or (TERMS_LINK.search(urlparse(u).path) and not u.lower().endswith(".pdf"))) and u not in links:
                         links.append(u)
                 for u in links[:4]:
-                    if not access.robots_allows(gate.robots[urlparse(u).netloc], u):
-                        rec["terms_pages"].append({"url": u, "robots": "disallowed"})
+                    if not access.robots_allows(gate.robots[urlparse(u).netloc], u) or access.ai_agent_block(gate.robots_text.get(urlparse(u).netloc, ""), [u]):
+                        rec["terms_pages"].append({"url": u, "robots": "disallowed (project User-Agent or AI-agent rule)"})
                         continue
                     try:
                         t = access.visible_text(gate._get(u, None).decode("utf-8", "replace"))
@@ -281,6 +266,27 @@ def split_sections(lines: list[str], doc: dict) -> list[dict]:
             s["lines"] = s["lines"][:k]
         if scope and not scope.search(s["section"]):
             continue
+        if doc.get("after_history"):
+            # Every section of the format ends with its history note (NRS '(Added to NRS ...)'): lines after the last
+            # history line that hold no period are the next part's subheadings, not statute text.
+            hist = [i for i, l in enumerate(s["lines"]) if re.search(doc["after_history"], l)]
+            if hist and hist[-1] < len(s["lines"]) - 1 and not any(re.search(r"[.]", l) for l in s["lines"][hist[-1] + 1:]):
+                s["lines"] = s["lines"][:hist[-1] + 1]
+        if doc.get("history_end"):
+            # The format closes each section with its source note and Acts credits (Iowa '[C24, ... §414.8 ] 2005 Acts,
+            # ch 66, §1'); text after them is the publisher's editorial reference ('... see §414.25', 'Subsection 2
+            # amended'), not statute text. A long remainder is statute text the pattern missed: stop rather than drop it.
+            body = "\n".join(s["lines"])
+            m = re.search(doc["history_end"], body)
+            if m and m.end() < len(body):
+                rest = body[m.end():].strip()
+                if len(rest) > 400:
+                    raise ValueError(f"{doc['id']} {s['section']}: {len(rest)} characters after the history note; check 'history_end'")
+                s["lines"] = body[:m.end()].rstrip().split("\n")
+        if doc.get("trailing"):  # a format's own heading residue left at a section's end (e.g. DE's bare '§')
+            tr = re.compile(doc["trailing"])
+            while len(s["lines"]) > 1 and tr.match(s["lines"][-1]):
+                s["lines"] = s["lines"][:-1]
         s["lines"] = guard.clean("\n".join(s["lines"]), f"{doc['id']} {s['section']}").split("\n")  # editorial notes and site text are not statute text
         if CHROME.search("\n".join(s["lines"])):
             raise ValueError(f"{doc['id']} {s['section']}: site text or annotations inside the section ({CHROME.search(chr(10).join(s['lines'])).group(0)!r}); add an 'end' pattern")
@@ -371,13 +377,7 @@ def build_snapshot(j: dict, sources_doc: dict, date: str, fetched: dict, ref_fet
 
 
 def ai_guarded_download(gate: access.Gate, src_id: str, url: str, dest: Path) -> dict:
-    """gate.download, refused by the AI-agent rule for this URL (every download: planned, followed or reference)."""
-    host = urlparse(url).netloc
-    if host not in gate.robots_text:
-        raise PermissionError(f"{url}: robots of {host} not read in this run")
-    block = ai_agent_block(gate.robots_text[host], [url])
-    if block:
-        raise PermissionError(f"{url}: AI-agent rule: {'; '.join(block)}")
+    """gate.download: access.Gate.allowed applies the AI-agent rule to every download (planned, followed, reference)."""
     return gate.download(src_id, url, dest)
 
 

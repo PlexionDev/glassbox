@@ -9,6 +9,21 @@ The law package has its own version, independent of the forecasting model (LAW-M
   approval clock and the rowhouse/attached-lot eligibility inputs land (docs/TUNING-PROGRAM.md queue;
   `data/pending_inputs.json`). Until then both are marked "biased low, pending rerun", and a test keeps them so.
 
+## 0.9.0 — 2026-10-18
+
+- L9 keeping current (D-199):
+  - `pipeline/law/repull.py` with schedule config `repull.json`; `make law-repull` runs one pass, with no daemon.
+  - Every re-pull first re-checks robots (against the reviewed hashes), terms and the AI-agent rule. A change
+    demotes the jurisdiction to limited with the reason, recorded as `coverage.demoted`; `make law-health` lists it.
+  - Diff reports between snapshots (`make law-diff`) and `history.json` per jurisdiction.
+  - A test that every generated document states its snapshot date.
+- Guard:
+  - an "(Temporary provisions ...)" line ends a section;
+  - trailing all-caps subheadings are removed (ORS, NRS);
+  - a line-start note (ORS 'Note:') fails above 20,000 characters removed.
+  - NRS subheadings after a section's history note are removed;
+  - Iowa editorial references after a section's Acts credits ('... see §414.25', 'Subsection 2 amended') are removed (`history_end`); a remainder over 400 characters stops the build.
+
 ## 0.8.0 — 2026-10-18
 
 - L8 all 51 jurisdictions (D-198).

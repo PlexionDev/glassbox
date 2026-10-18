@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "kind": "glassbox.durability_comparison",
- "law_package_version": "0.8.0",
+ "law_package_version": "0.9.0",
  "as_of": "2026-10-18",
  "note": "Written by the law package (loophole finder, D-194, D-196). Statuses come from the scan of each bill's own text; closing clauses are the other bill's sections. Homes at stake are model estimates from the bills' own runs, marked while they wait on pending inputs.",
  "bills": [

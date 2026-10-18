@@ -25,6 +25,12 @@
         "53 Pa.C.S. (whole title PDF)",
         "1 Pa.C.S. (whole title PDF)",
         "Municipalities Planning Code PDF"
+      ],
+      "robots_reviewed": [
+        {
+          "host": "www.palegis.us",
+          "sha256": "7428b8dee10f5bd4168c00fd6b2537a5e8a8776e9474fcb407dc706eeed3e4ce"
+        }
       ]
     },
     {
@@ -86,7 +92,21 @@
         "session law PDFs"
       ],
       "masked_state_note": "Washington is a D-157 state for model outputs only; its law text is not a model output. Clauses carry no lever mapping until the rule is lifted.",
-      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
+      "robots_reviewed": [
+        {
+          "host": "app.leg.wa.gov",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "host": "lawfilesext.leg.wa.gov",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "host": "leg.wa.gov",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
     },
     {
       "id": "or_leg",
@@ -109,7 +129,17 @@
       "downloads": [
         "enrolled bill PDFs"
       ],
-      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
+      "robots_reviewed": [
+        {
+          "host": "olis.oregonlegislature.gov",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "host": "www.oregonlegislature.gov",
+          "sha256": "ae81dfa9a0b7b4bfaa4e094b504e712ad4fdfe2fb26e44485c85e4b165f2d3ec"
+        }
+      ]
     },
     {
       "id": "mt_leg",
@@ -133,7 +163,17 @@
         "MCA section pages"
       ],
       "masked_state_note": "Montana is a D-157 state for model outputs only; its law text is not a model output. Clauses carry no lever mapping until the rule is lifted.",
-      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
+      "robots_reviewed": [
+        {
+          "host": "mca.legmt.gov",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "host": "mt.gov",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
     },
     {
       "id": "me_leg",
@@ -153,7 +193,13 @@
       "downloads": [
         "chaptered law PDFs"
       ],
-      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
+      "robots_reviewed": [
+        {
+          "host": "legislature.maine.gov",
+          "sha256": "77b8e93a1e9a3052fa00422f121a650fa2a0c378ff632da0a89dd40ea537e62a"
+        }
+      ]
     },
     {
       "id": "nh_gc",
@@ -176,7 +222,13 @@
         "bill status pages, dockets and bill-text versions (bill_status/legacy/bs2016)",
         "RSA section pages (L3 reference clauses)"
       ],
-      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
+      "robots_reviewed": [
+        {
+          "host": "gc.nh.gov",
+          "sha256": "c38abbc80072afa48184bc5b243b2625babf61e3d329c1c2c9d1d95ecfc93177"
+        }
+      ]
     },
     {
       "id": "tx_tlo",
@@ -237,7 +289,17 @@
       "robots_quote": [
         "User-agent: *"
       ],
-      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
+      "robots_reviewed": [
+        {
+          "host": "www.akleg.gov",
+          "sha256": "1219dabfc4b84d06a9f44447b8d63b732be59f0dc017c516275360e034ad2d21"
+        },
+        {
+          "host": "w3.akleg.gov",
+          "sha256": "869ae369c12dd99e86ad728fd4c69af4dca4a7446361a559f1632df5fc6547d3"
+        }
+      ]
     },
     {
       "id": "az_leg",
@@ -262,7 +324,13 @@
         "User-agent: *",
         "Crawl-delay: 120"
       ],
-      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
+      "robots_reviewed": [
+        {
+          "host": "www.azleg.gov",
+          "sha256": "f9317ac9b6563e48e308f91ea5bd4011ed499ada1ba2896855e8203b99085c80"
+        }
+      ]
     },
     {
       "id": "co_leg",
@@ -288,7 +356,17 @@
         "User-agent: *",
         "User-agent: *"
       ],
-      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
+      "robots_reviewed": [
+        {
+          "host": "content.leg.colorado.gov",
+          "sha256": "8e8cb58d810473a52cce903be5ffb73d948eef981bbd101cffbf8dc2c02fcf4e"
+        },
+        {
+          "host": "leg.colorado.gov",
+          "sha256": "4193e9db31147814f2979ce79125b9386e0febb6bbe39fb7901aad9d84afd5b3"
+        }
+      ]
     },
     {
       "id": "de_leg",
@@ -310,7 +388,13 @@
       ],
       "terms_page_sha256": null,
       "robots_quote": [],
-      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
+      "robots_reviewed": [
+        {
+          "host": "delcode.delaware.gov",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
     },
     {
       "id": "dc_council",
@@ -369,7 +453,13 @@
       "robots_quote": [
         "User-agent: *"
       ],
-      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
+      "robots_reviewed": [
+        {
+          "host": "www.leg.state.fl.us",
+          "sha256": "3b05c51a4308d53e9960e87d40cfbffe1d3ca3a466414f4ca2bf64ccfcfb39b1"
+        }
+      ]
     },
     {
       "id": "hi_leg",
@@ -391,7 +481,13 @@
       ],
       "terms_page_sha256": null,
       "robots_quote": [],
-      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
+      "robots_reviewed": [
+        {
+          "host": "www.capitol.hawaii.gov",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
     },
     {
       "id": "id_leg",
@@ -449,7 +545,13 @@
         "User-agent: *"
       ],
       "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
-      "terms_whole_page": true
+      "terms_whole_page": true,
+      "robots_reviewed": [
+        {
+          "host": "www.legis.iowa.gov",
+          "sha256": "4b4f0471893df31aaa43cfc221f0a0ca66e61268c70b593505ba022c2a6bb488"
+        }
+      ]
     },
     {
       "id": "ks_leg",
@@ -473,7 +575,13 @@
       "robots_quote": [
         "User-agent: *"
       ],
-      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
+      "robots_reviewed": [
+        {
+          "host": "www.ksrevisor.gov",
+          "sha256": "2add2257a15f01d850e665c22c782bbe284805ce49c5050f88d8781ac883436b"
+        }
+      ]
     },
     {
       "id": "ky_leg",
@@ -495,7 +603,13 @@
       ],
       "terms_page_sha256": null,
       "robots_quote": [],
-      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
+      "robots_reviewed": [
+        {
+          "host": "apps.legislature.ky.gov",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
     },
     {
       "id": "la_leg",
@@ -517,7 +631,13 @@
       ],
       "terms_page_sha256": null,
       "robots_quote": [],
-      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
+      "robots_reviewed": [
+        {
+          "host": "legis.la.gov",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
     },
     {
       "id": "md_leg",
@@ -539,7 +659,13 @@
       ],
       "terms_page_sha256": null,
       "robots_quote": [],
-      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
+      "robots_reviewed": [
+        {
+          "host": "mgaleg.maryland.gov",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
     },
     {
       "id": "ma_leg",
@@ -570,7 +696,13 @@
       "robots_quote": [
         "User-agent: *"
       ],
-      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
+      "robots_reviewed": [
+        {
+          "host": "malegislature.gov",
+          "sha256": "4d7d7b87c0e85e9089c43d50160a21cd3d0b6fd3de11116e2133b75d6143c2ad"
+        }
+      ]
     },
     {
       "id": "mi_leg",
@@ -599,7 +731,13 @@
         "Resources Resources exist which may reduce the need to crawl the site: https://legislature.mi.gov/litwebservices/litwebservices.asmx The ..."
       ],
       "robots_quote": [],
-      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
+      "robots_reviewed": [
+        {
+          "host": "www.legislature.mi.gov",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
     },
     {
       "id": "mn_leg",
@@ -623,7 +761,13 @@
       "robots_quote": [
         "User-agent: *"
       ],
-      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
+      "robots_reviewed": [
+        {
+          "host": "www.revisor.mn.gov",
+          "sha256": "ab30559ef28003bb0a3d1a6bc79ee2e025771936aa5b55d83824995e4f841edd"
+        }
+      ]
     },
     {
       "id": "ne_leg",
@@ -652,7 +796,13 @@
         "Crawl-delay: 3"
       ],
       "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
-      "terms_whole_page": true
+      "terms_whole_page": true,
+      "robots_reviewed": [
+        {
+          "host": "nebraskalegislature.gov",
+          "sha256": "08d243c5384b0f1a3a31879f89391659d889c613b8ad83504549fbe1ad47a0e7"
+        }
+      ]
     },
     {
       "id": "nv_leg",
@@ -676,7 +826,13 @@
       "robots_quote": [
         "User-agent: *"
       ],
-      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
+      "robots_reviewed": [
+        {
+          "host": "www.leg.state.nv.us",
+          "sha256": "e88d8ef24ee56b3ab4f52427e032821996e4fd6379ddbeb87722e9bea492f7db"
+        }
+      ]
     },
     {
       "id": "nc_leg",
@@ -705,7 +861,13 @@
       ],
       "robots_quote": [],
       "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
-      "terms_whole_page": true
+      "terms_whole_page": true,
+      "robots_reviewed": [
+        {
+          "host": "www.ncleg.gov",
+          "sha256": "662de01afc6b1d472428678ba290a37cb2960f41322843f2657e0c0018606b20"
+        }
+      ]
     },
     {
       "id": "nd_leg",
@@ -735,7 +897,13 @@
       "robots_quote": [
         "User-agent: *"
       ],
-      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
+      "robots_reviewed": [
+        {
+          "host": "ndlegis.gov",
+          "sha256": "5385a5a071576d85a307432b28d129893ad4dc5ba14a01219de2863023956c7d"
+        }
+      ]
     },
     {
       "id": "oh_leg",
@@ -763,7 +931,13 @@
       ],
       "robots_quote": [],
       "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
-      "terms_whole_page": true
+      "terms_whole_page": true,
+      "robots_reviewed": [
+        {
+          "host": "codes.ohio.gov",
+          "sha256": "a71947fb70496190c01031170ef74a4f2ccd5aeaa65163ce5a3a3aaac011122e"
+        }
+      ]
     },
     {
       "id": "ri_leg",
@@ -785,7 +959,13 @@
       ],
       "terms_page_sha256": null,
       "robots_quote": [],
-      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
+      "robots_reviewed": [
+        {
+          "host": "webserver.rilegislature.gov",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
     },
     {
       "id": "sc_leg",
@@ -838,7 +1018,13 @@
       "robots_quote": [
         "User-agent: *"
       ],
-      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
+      "robots_reviewed": [
+        {
+          "host": "sdlegislature.gov",
+          "sha256": "3a694e62d7104765c277f4709b6aa29ce382112131c79efdf473b02c76ee1f66"
+        }
+      ]
     },
     {
       "id": "vt_leg",
@@ -869,7 +1055,13 @@
         "User-agent: *",
         "Crawl-delay: 30"
       ],
-      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
+      "robots_reviewed": [
+        {
+          "host": "legislature.vermont.gov",
+          "sha256": "2ba9caf3b2812a1b3cf9730942eab5cebaa6093150c6bbf63ae0e1e1c08b3c47"
+        }
+      ]
     },
     {
       "id": "va_leg",
@@ -914,7 +1106,13 @@
       "robots_quote": [
         "User-agent: *"
       ],
-      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
+      "robots_reviewed": [
+        {
+          "host": "code.wvlegislature.gov",
+          "sha256": "e57ad579a132691be7471b53c6d85e3314df679901d212840015fb203385829e"
+        }
+      ]
     },
     {
       "id": "wi_leg",
@@ -936,7 +1134,13 @@
       ],
       "terms_page_sha256": null,
       "robots_quote": [],
-      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
+      "robots_reviewed": [
+        {
+          "host": "docs.legis.wisconsin.gov",
+          "sha256": "4bace78f2c6a86665265015ac8d0bcdfde1620f2601401700e907b1286c80065"
+        }
+      ]
     },
     {
       "id": "wy_leg",
@@ -958,7 +1162,13 @@
       ],
       "terms_page_sha256": null,
       "robots_quote": [],
-      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
+      "robots_reviewed": [
+        {
+          "host": "wyoleg.gov",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
     }
   ]
 }

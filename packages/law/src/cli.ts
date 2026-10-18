@@ -177,6 +177,7 @@ const guard = (root = REPO): RegExp | null => {
 export function health(root: string, config = join(root, "pipeline/law/jurisdictions.json")): number {
   const JURISDICTIONS = jurisdictions(config);
   const fails: string[] = [];
+  const demotions: string[] = [];  // a changed robots or terms file (L9 re-pull): reported, the tier already limited
   // The AI-agent rule (D-198): every downloading jurisdiction needs a recorded pass (data/law/_review/ai_rule.json).
   const aiPath = join(root, "data/law/_review/ai_rule.json");
   const ai = existsSync(aiPath) ? (readJson(aiPath) as { date: string; jurisdictions: Record<string, { status: string; reasons: string[]; snapshot_date?: string; provenance_sha256?: string }> }) : null;
@@ -200,7 +201,10 @@ export function health(root: string, config = join(root, "pipeline/law/jurisdict
     tiers[tier] = (tiers[tier] ?? 0) + 1;
     const reason = j.adapter === "limited" ? j.limited?.reason ?? "" : Object.entries(snap.coverage.items as Record<string, { status: string; note: string }>).filter(([, v]) => v.status === "limited").map(([k, v]) => `${k}: ${v.note}`).join("; ");
     if (j.adapter === "limited" && (!j.limited?.reason || tier !== "limited")) fails.push(`${j.abbr}: limited without a reason, or tier ${tier}`);
-    if (j.adapter !== "limited" && tier === "limited") fails.push(`${j.abbr}: adapter ${j.adapter} collected nothing`);
+    const demoted = snap.coverage.demoted as { date: string; reason: string; from_tier: string } | undefined;
+    if (j.adapter !== "limited" && tier === "limited" && !demoted) fails.push(`${j.abbr}: adapter ${j.adapter} collected nothing`);
+    if (demoted) demotions.push(`${j.abbr}: demoted on ${demoted.date} from ${demoted.from_tier}: ${demoted.reason}`);
+    if (demoted && (tier !== "limited" || Object.values(r).some((v: any) => v.length))) fails.push(`${j.abbr}: a demoted snapshot must be tier limited with no records`);
     if (snap.jurisdiction.abbr !== j.abbr || snap.jurisdiction.state_fips !== j.fips) fails.push(`${j.abbr}: snapshot jurisdiction ${snap.jurisdiction.abbr}/${snap.jurisdiction.state_fips} differs from the config`);
     const at = attempts[j.abbr];
     if (at && (!at.ok || at.attempt_date > snap.snapshot_date)) fails.push(`${j.abbr}: stored snapshot ${snap.snapshot_date} is stale (last attempt ${at.attempt_date}: ${at.ok ? "newer" : at.detail})`);
@@ -210,14 +214,15 @@ export function health(root: string, config = join(root, "pipeline/law/jurisdict
     const rec = ai?.jurisdictions[j.abbr];
     const provPath = join(root, "data/law", st, snap.snapshot_date, "provenance.json");
     const provSha = existsSync(provPath) ? createHash("sha256").update(readFileSync(provPath)).digest("hex") : null;
-    const stale = j.adapter !== "limited" && rec && (rec.snapshot_date !== snap.snapshot_date || rec.provenance_sha256 !== provSha);
+    const stale = j.adapter !== "limited" && !demoted && rec && (rec.snapshot_date !== snap.snapshot_date || rec.provenance_sha256 !== provSha);
     if (stale) fails.push(`${j.abbr}: AI-agent rule record is for another acquisition (re-run pipeline.law.jurisdictions ai-check)`);
-    const rule = j.adapter === "limited" ? "n/a" : stale ? "stale" : rec?.status ?? "not checked";
-    if (j.adapter !== "limited" && rule !== "pass" && rule !== "stale") fails.push(`${j.abbr}: AI-agent rule ${rule}${ai?.jurisdictions[j.abbr]?.reasons.length ? `: ${ai.jurisdictions[j.abbr]!.reasons[0]}` : " (run pipeline.law.jurisdictions ai-check)"}`);
+    const rule = j.adapter === "limited" || demoted ? "n/a" : stale ? "stale" : rec?.status ?? "not checked";
+    if (j.adapter !== "limited" && !demoted && rule !== "pass" && rule !== "stale") fails.push(`${j.abbr}: AI-agent rule ${rule}${ai?.jurisdictions[j.abbr]?.reasons.length ? `: ${ai.jurisdictions[j.abbr]!.reasons[0]}` : " (run pipeline.law.jurisdictions ai-check)"}`);
     rows.push([j.abbr, j.adapter, snap.snapshot_date, String(r.statute_section.length), String(r.bill.length), String(r.clause.length), String(r.drafting_rule.length), String(r.reach.length), tier, rule, reason]);
   }
   console.log(["jur", "adapter", "snapshot", "sections", "bills", "clauses", "rules", "reach", "tier", "AI-agent rule", "limit reason"].join("\t"));
   for (const row of rows) console.log(row.join("\t"));
+  for (const d of demotions) console.log(`DEMOTED ${d}`);
   console.log(`tiers: ${Object.entries(tiers).sort().map(([k, v]) => `${k} ${v}`).join(", ")} (${rows.length} jurisdictions)`);
   if (fails.length) { console.error(fails.map((f) => "FAIL " + f).join("\n")); console.log(`law-health: ${fails.length} failure(s)`); return 1; }
   console.log(`law-health: PASS (51 jurisdictions; every snapshot checked; every limit explained; AI-agent rule passed by every downloading jurisdiction, checked ${ai?.date})`);

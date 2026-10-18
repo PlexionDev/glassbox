@@ -2,7 +2,7 @@
  "bill": {
   "schema_version": 1,
   "kind": "glassbox.starter_bill",
-  "law_package_version": "0.8.0",
+  "law_package_version": "0.9.0",
   "bill": "missing_middle",
   "name": "Duplex, triplex and quadplex housing",
   "jurisdiction": {
@@ -239,7 +239,7 @@
   "lever_settings": {
    "schema_version": 1,
    "kind": "glassbox.lever_settings",
-   "law_package_version": "0.8.0",
+   "law_package_version": "0.9.0",
    "jurisdiction": {
     "state_fips": "33",
     "name": "New Hampshire"
@@ -338,6 +338,6 @@
    "detail": "runs at PDF export (Rules Gate R14 validator, tools/brief_check.py)"
   }
  ],
- "docx_sha256": "9d91b06a5e34774156e71a5b4f9aa9d66f0810ec0281d085c3462b34374ab81a",
- "html_sha256": "a8e67e95c2234133b78c86d8975ce60c0088531143dccf0af18bab61620b434d"
+ "docx_sha256": "a75fcb76e881a152851ccc18849840929fa8340adf01852da91ac8dc8bd39171",
+ "html_sha256": "979130859e792e50181ae63fa92b5c9702327a40606af8999132d2b762889e6f"
 }
