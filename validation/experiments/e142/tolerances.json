@@ -1,0 +1,22 @@
+{
+ "rule": "Paul, 2026-10-18: every 'no worse' tolerance = one state-clustered SE of the metric's paired change (candidate minus production), measured before the run",
+ "reference_pair": "E-141 candidate vs production (same drift path, start years 2005-2019, same draws and LOO widths), files SHA-256-checked against validation/experiments/e141/result.json",
+ "methods": {
+  "coverage": "per-state counts from the humming cells (county-years, or state-years at state level), clustered SE of the mean paired change",
+  "bias_by_type": "state-block bootstrap SD (2,000 resamples, seed 142) of the change in the median signed log error",
+  "downturn_mae": "SE clustered by state of the paired county absolute-log-error change, start years 2005-2009",
+  "retro_is_over_actual": "SE clustered by the cases' states of the paired change in interval score / actual over the six tuning cases"
+ },
+ "replaces": "E-133 N1-N3 +0.02, N4 1.05x C0, N5 0.05",
+ "tolerances": {
+  "coverage_80_county": 0.0031,
+  "coverage_50_county": 0.0033,
+  "coverage_80_state": 0.0142,
+  "coverage_50_state": 0.0156,
+  "bias_rural": 0.0044,
+  "bias_suburban": 0.0057,
+  "bias_urban": 0.0133,
+  "downturn_mae": 0.007,
+  "retro_is_over_actual": 0.4114
+ }
+}

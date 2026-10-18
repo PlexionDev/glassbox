@@ -4836,6 +4836,65 @@
    },
    "note": "REJECTED: fails T1 only (pooled bias -0.017 -> -0.036; the registered alternative allows production + 0.01 = 0.026). Every other gate passes, including both phases (T2), county and state skill, coverage, county-type bias, retrocasts and the downturn guard. The pooled median moves toward over-forecast near the pooled median (bias down), where the expansion rows, two thirds of the pool, dominate; no diagnostic of the mechanism was run. Production, assumptions and goldens unchanged. A change to the T1 tolerance or the centring after this result would need a new registration (disclosed as designed after E-141). Review (code-reviewer, comment): wording fixed; F uses its series form near 0 (refit reproduces the scored drift file byte for byte); result.json hashes fits, signals, state rows and every drift file; humming file notes that criterion 4's cycle figures are production's.",
    "closed": "2026-10-18"
+  },
+  {
+   "id": "E-142",
+   "date": "2026-10-18",
+   "stage": "D supply-pipeline signal (Paul, 2026-10-18; substitute for E-140)",
+   "role": "tuning",
+   "title": "New homes for sale not yet started (Census New Residential Sales, months' supply, national) as a state drift on production's county paths, fitted on the long 1990-onward rows; tested alone; no-worse tolerances from measured noise",
+   "hypothesis": "Paul (2026-10-18) approved 'new homes for sale, not yet started' from Census NRS as the substitute for months of finished-lot supply (E-140: no permissive lot series). Homes sold before they are started are the builders' pre-sale pipeline; many months of unstarted homes for sale relative to the sales pace means a supply overhang, few means builders will start more. The lagged months' supply should move permits in the following years, which the baseline's recent level misses at cycle turns.",
+   "change": "pipeline/e142_not_started.py (new; no model or CLI change; method in its header). Signal: x(o) = ln(12 NS(o-1) / S(o-1)), NS = new houses for sale at year end not yet started, S = new houses sold in the year (NRS 'Houses Sold and For Sale by Stage of Construction', Annual sheet, stage_cust.xlsx, public domain). Geography: the stage table is published for the United States only (the regional NRS table gives houses for sale in total, not by stage), so the signal is national, the same for every state; no regional split is constructed. Coverage: not-started counts from 1973, so every start year 1990-2025 is informed. Lag: start year o uses year o-1 (no archived vintage; one extra year beyond the January release, conservative). Mechanism and fit: E-141's unchanged (state drift g = beta (x - xbar) on every county through cli/baseline-backtest.ts --cycle-drift / cli/run.ts --baseline-cycle-drift; xbar = mean of x over the fit rows, E-133's rule; long training on E-137 state rows, start years 1990..o-5, rolling origin and leave-state-out; intercept fitted and discarded; beta grid -0.50..+1.00 step 0.005). Retrocasts: rows 1990..o_c-5 without the case's state, x(o_c); headlines: all states 1990-2020, x(2025).",
+   "commands": [
+    "uv run python -m pipeline.e142_not_started fetch",
+    "uv run python -m pipeline.e142_not_started signal",
+    "uv run python -m pipeline.e142_not_started noise   # tolerances, committed with this registration",
+    "uv run python -m pipeline.e142_not_started score-prod",
+    "uv run python -m pipeline.e142_not_started fit",
+    "uv run python -m pipeline.e142_not_started score",
+    "uv run python -m pipeline.e142_not_started retro",
+    "uv run python -m pipeline.e142_not_started headlines",
+    "uv run python -m pipeline.e142_not_started gates",
+    "uv run python -m pipeline.e142_not_started humming"
+   ],
+   "expected": "A national signal moves every state together, so it can only act on the national cycle. Months' supply of unstarted homes rose before the bust (0.56 for start year 2004 to 0.87-1.07 for 2006-2009) and fell into the early 2010s (0.72 for 2013), then rose again from 2016 (to 1.28 for 2019) while permits kept growing, so the slope is weak or of mixed sign across folds. Expected: small bias changes; T2 likely fails in one phase; the tight no-worse tolerances make N-checks sensitive. Likely REJECT.",
+   "rule": "Fixed before any fit or score. E-133's gate (as applied in E-141), the arm alone against production (integration head 718c760; E-117 baseline; start years 2005-2019; same draws, seeds, LOO widths; bootstrap seed 142). TARGET (unchanged): T1 pooled bias: |median signed log error| falls by more than one state-block bootstrap SE (2,000 resamples), or the candidate's |bias| <= 0.05 and no more than production's + 0.01; T2 phase bias: falls by more than one bootstrap SE in the bust (2005-2009) AND in the expansion (2010-2019); T3 county skill: production minus candidate county mean absolute log error > 1 x SE clustered by state; T4 state skill: the same for statewide totals. NO WORSE, NEW RULE (Paul, 2026-10-18): every tolerance = one state-clustered SE of the metric's paired change (candidate minus production), measured before this run on the nearest completed pair on the same path (E-141 candidate vs production, files SHA-256-checked; validation/experiments/e142/tolerances.json): N1 |80% coverage - 0.80| no more than production's + 0.0031 (county) and + 0.0142 (statewide); N2 |50% coverage - 0.50| no more than production's + 0.0033 (county) and + 0.0156 (statewide); N3 |median signed error| no more than production's + 0.0044 rural, + 0.0057 suburban, + 0.0133 urban; N4 six tuning retrocasts: mean interval score / actual no more than C0's + 0.4114, and no case inside its C0 80% range falls outside; N5 downturn guard: 2005-2009 candidate minus production county mean absolute log error <= 0.0070. ADOPT only if ALL hold (out of sample); otherwise REJECT: production unchanged, goldens byte-identical. Masked states (WA, NC, MI, MT): pass/fail and pooled figures only. Reported either way: one comparison table, betas and xbar by fold, mean drift by start year, PA and NH headlines, humming before and after.",
+   "disclosures": "Designed after E-140 (no lot series) and E-141 (monthly permits, rejected on T1 only), whose results were known. Before registration: the NRS stage and for-sale tables were downloaded and their layout and values read (the national not-started series 1973-2025 and the regional for-sale totals), and the signal values by start year were computed and seen (no back-test or fit run with them). The tolerances were measured on E-141's scored pair before any E-142 run. The regional split Paul's setup named does not exist for the stage series; using the national figure is the as-published geography, not a substitute measure. NRS figures are the current vintage (revised for a few months after release and in annual benchmarking), disclosed; one extra year of lag. The fit rows are E-137's current-vintage state rows (as E-141).",
+   "registered": "2026-10-18",
+   "decisions": "D-182",
+   "decision": "reject",
+   "closed": "2026-10-18",
+   "before": {
+    "basis": "production at 718c760, start years 2005-2019",
+    "pooled_bias": -0.0165,
+    "bust_bias": -0.5814,
+    "expansion_bias": 0.1878,
+    "county_mae": 0.6013,
+    "statewide_mae": 0.3839,
+    "coverage_county_80_50": "0.6744 / 0.3552",
+    "coverage_state_80_50": "0.5446 / 0.3054",
+    "bias_by_type": "rural -0.042, suburban +0.051, urban +0.055",
+    "retro_is_over_actual": 13.155,
+    "PA_NH_p50": "138,620 / 26,678"
+   },
+   "after": {
+    "production_setting": "beta 0.025 a year per unit ln months' supply (xbar -0.190; all states 1990-2020)",
+    "fold_betas": "median -0.035 (2014) to +0.04 (2010); sign changes",
+    "T1": "pooled -0.0266 (reduction -0.010, SE 0.004): FAIL",
+    "T2": "FAIL on the bust half (bust -0.5814 -> -0.5906, worse); the expansion half passes (+0.1878 -> +0.1818, reduction 0.006, SE 0.0008)",
+    "T3": "county MAE 0.6033 (gain -0.0020, SE 0.0003): FAIL",
+    "T4": "statewide MAE 0.3859 (gain -0.0020, SE 0.0006): FAIL",
+    "N1": "80% county 0.6724, statewide 0.5432 (tolerances 0.0031, 0.0142): pass",
+    "N2": "50% county 0.3538, statewide 0.3068 (0.0033, 0.0156): pass",
+    "N3": "rural -0.050 vs -0.042 + 0.0044: FAIL; suburban +0.044, urban +0.046 pass",
+    "N4": "13.32 vs 13.15 + 0.41, none leaves its range: pass",
+    "N5": "+0.0070 vs tolerance 0.0070: pass",
+    "PA_NH_p50": "148,503 / 28,691",
+    "humming": "statuses unchanged",
+    "result": "validation/experiments/e142/result.json"
+   },
+   "note": "REJECTED: fails T1, T2, T3, T4 and N3. The national not-started months' supply has no stable relation to later state permits (fold slopes change sign). Production unchanged; goldens byte-identical. Masked states: pooled figures only.",
+   "amendments": "2026-10-18, review after the result, no gate re-evaluated: (1) the retrocast public-date rule differs from E-141's (year o_c - 1 figures public by 1 June o_c, matching the start-year lag); all six cases meet both rules, so no drift changes; (2) the N3 tolerances are the SE of the change in the signed median, not of |median| (on |median| they would be rural 0.0044, suburban 0.0103, urban 0.0130; rural, the failing type, is unchanged); (3) N5 passes exactly at its rounded tolerance (0.00695 vs 0.0070; unrounded SE 0.00701); T1's fixed +0.01 alternative fails by 0.0001 (|candidate| 0.02663 vs 0.02652); (4) the retrocast tolerance rests on 6 cases in 5 state clusters; (5) the measured SE reflects how unevenly the reference candidate's effect fell across states as well as noise, so tolerances depend on the reference pair chosen (a question for Paul). None changes the verdict: T2, T3 and T4 fail by wide margins."
   }
  ]
 }

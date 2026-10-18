@@ -1,0 +1,319 @@
+{
+ "id": "E-142",
+ "decision_record": "D-182",
+ "follows": "E-140 (D-180), E-141 (D-181)",
+ "production_setting": {
+  "beta": 0.025,
+  "a": 0.117385,
+  "xbar": -0.18973,
+  "n": 1579,
+  "at_grid_edge": false
+ },
+ "bias_pooled": {
+  "production": -0.0165,
+  "candidate": -0.0266,
+  "reduction": -0.0101,
+  "bootstrap_se": 0.0039,
+  "n": 44548
+ },
+ "bias_bust": {
+  "production": -0.5814,
+  "candidate": -0.5906,
+  "reduction": -0.0092,
+  "bootstrap_se": 0.0014,
+  "n": 14877
+ },
+ "bias_expansion": {
+  "production": 0.1878,
+  "candidate": 0.1818,
+  "reduction": 0.006,
+  "bootstrap_se": 0.0008,
+  "n": 29671
+ },
+ "county": {
+  "gain": -0.002,
+  "se": 0.0003,
+  "mae_production": 0.6013,
+  "mae_candidate": 0.6033,
+  "mae_last3": 0.6028,
+  "skill_vs_last3_production": 0.0015,
+  "skill_vs_last3_candidate": -0.0005,
+  "n": 44548
+ },
+ "state": {
+  "gain": -0.002,
+  "se": 0.0006,
+  "mae_production": 0.3839,
+  "mae_candidate": 0.3859,
+  "mae_last1": 0.3181,
+  "skill_vs_last1_production": -0.0658,
+  "skill_vs_last1_candidate": -0.0679,
+  "n": 740
+ },
+ "coverage": {
+  "county_80": {
+   "production": 0.6744,
+   "candidate": 0.6724
+  },
+  "county_50": {
+   "production": 0.3552,
+   "candidate": 0.3538
+  },
+  "state_80": {
+   "production": 0.5446,
+   "candidate": 0.5432
+  },
+  "state_50": {
+   "production": 0.3054,
+   "candidate": 0.3068
+  }
+ },
+ "bias_by_type": {
+  "production": {
+   "rural": -0.0416,
+   "suburban": 0.0511,
+   "urban": 0.0546
+  },
+  "candidate": {
+   "rural": -0.05,
+   "suburban": 0.044,
+   "urban": 0.0456
+  }
+ },
+ "downturn_mae_change": {
+  "mean": 0.007,
+  "se": 0.0005
+ },
+ "bias_by_start_year": {
+  "production": {
+   "2005": -0.4768,
+   "2006": -0.6867,
+   "2007": -0.7782,
+   "2008": -0.6353,
+   "2009": -0.3441,
+   "2010": -0.0552,
+   "2011": 0.1755,
+   "2012": 0.2405,
+   "2013": 0.2438,
+   "2014": 0.2137,
+   "2015": 0.2014,
+   "2016": 0.2197,
+   "2017": 0.2032,
+   "2018": 0.2046,
+   "2019": 0.205
+  },
+  "candidate": {
+   "2005": -0.4584,
+   "2006": -0.6926,
+   "2007": -0.7852,
+   "2008": -0.6603,
+   "2009": -0.376,
+   "2010": -0.0883,
+   "2011": 0.1535,
+   "2012": 0.2362,
+   "2013": 0.2391,
+   "2014": 0.222,
+   "2015": 0.212,
+   "2016": 0.221,
+   "2017": 0.2006,
+   "2018": 0.2008,
+   "2019": 0.1867
+  }
+ },
+ "retrocasts": {
+  "mean_is_over_actual": {
+   "C0": 13.1549,
+   "E142": 13.3226,
+   "ratio": 1.0128
+  },
+  "left_80_range": [],
+  "cases": [
+   {
+    "case": "ca_adu_2017",
+    "candidate": "C0",
+    "is_over_actual": 0.782,
+    "inside_80": true,
+    "drift_meta": null
+   },
+   {
+    "case": "mpls_2040_2019",
+    "candidate": "C0",
+    "is_over_actual": 4.5113,
+    "inside_80": true,
+    "drift_meta": null
+   },
+   {
+    "case": "nh_adu_2017",
+    "candidate": "C0",
+    "is_over_actual": 1.0968,
+    "inside_80": true,
+    "drift_meta": null
+   },
+   {
+    "case": "houston_lot_size_2013",
+    "candidate": "C0",
+    "is_over_actual": 1.0212,
+    "inside_80": true,
+    "drift_meta": null
+   },
+   {
+    "case": "portland_rip_2020",
+    "candidate": "C0",
+    "is_over_actual": 62.0921,
+    "inside_80": false,
+    "drift_meta": null
+   },
+   {
+    "case": "austin_home_2023",
+    "candidate": "C0",
+    "is_over_actual": 9.426,
+    "inside_80": true,
+    "drift_meta": null
+   },
+   {
+    "case": "ca_adu_2017",
+    "candidate": "E142",
+    "is_over_actual": 0.782,
+    "inside_80": true,
+    "drift_meta": {
+     "case": "ca_adu_2017",
+     "last_permit_year": 2015,
+     "beta": -0.02,
+     "signal_public_by_as_of": true,
+     "drift_is_zero": false
+    }
+   },
+   {
+    "case": "mpls_2040_2019",
+    "candidate": "E142",
+    "is_over_actual": 4.5564,
+    "inside_80": true,
+    "drift_meta": {
+     "case": "mpls_2040_2019",
+     "last_permit_year": 2018,
+     "beta": 0.01,
+     "signal_public_by_as_of": true,
+     "drift_is_zero": false
+    }
+   },
+   {
+    "case": "nh_adu_2017",
+    "candidate": "E142",
+    "is_over_actual": 1.0968,
+    "inside_80": true,
+    "drift_meta": {
+     "case": "nh_adu_2017",
+     "last_permit_year": 2015,
+     "beta": -0.025,
+     "signal_public_by_as_of": true,
+     "drift_is_zero": false
+    }
+   },
+   {
+    "case": "houston_lot_size_2013",
+    "candidate": "E142",
+    "is_over_actual": 1.0874,
+    "inside_80": true,
+    "drift_meta": {
+     "case": "houston_lot_size_2013",
+     "last_permit_year": 2011,
+     "beta": 0.025,
+     "signal_public_by_as_of": true,
+     "drift_is_zero": false
+    }
+   },
+   {
+    "case": "portland_rip_2020",
+    "candidate": "E142",
+    "is_over_actual": 62.6381,
+    "inside_80": false,
+    "drift_meta": {
+     "case": "portland_rip_2020",
+     "last_permit_year": 2019,
+     "beta": 0.015,
+     "signal_public_by_as_of": true,
+     "drift_is_zero": false
+    }
+   },
+   {
+    "case": "austin_home_2023",
+    "candidate": "E142",
+    "is_over_actual": 9.7751,
+    "inside_80": true,
+    "drift_meta": {
+     "case": "austin_home_2023",
+     "last_permit_year": 2022,
+     "beta": 0.025,
+     "signal_public_by_as_of": true,
+     "drift_is_zero": false
+    }
+   }
+  ]
+ },
+ "headlines_pa_nh_five_year": {
+  "before_42": {
+   "p10": 120694,
+   "p50": 138620,
+   "p90": 169533
+  },
+  "before_33": {
+   "p10": 21278,
+   "p50": 26678,
+   "p90": 37232
+  },
+  "E142_42": {
+   "p10": 129134,
+   "p50": 148503,
+   "p90": 182288
+  },
+  "E142_33": {
+   "p10": 22799,
+   "p50": 28691,
+   "p90": 39967
+  }
+ },
+ "tolerances": {
+  "coverage_80_county": 0.0031,
+  "coverage_50_county": 0.0033,
+  "coverage_80_state": 0.0142,
+  "coverage_50_state": 0.0156,
+  "bias_rural": 0.0044,
+  "bias_suburban": 0.0057,
+  "bias_urban": 0.0133,
+  "downturn_mae": 0.007,
+  "retro_is_over_actual": 0.4114
+ },
+ "gates": {
+  "T1_pooled_bias": false,
+  "T2_bias_bust_and_expansion_each_reduced_by_1se": false,
+  "T3_county_skill_vs_last3_up_by_1se": false,
+  "T4_state_skill_vs_last1_up_by_1se": false,
+  "N1_coverage_80_county_and_state": true,
+  "N2_coverage_50_county_and_state": true,
+  "N3_bias_by_county_type": false,
+  "N4_retrocasts_within_1se": true,
+  "N5_downturn_guard": true
+ },
+ "passes_all": false,
+ "inputs": {
+  "bt_prod.json": "8bcd815da29ba523eff7b8c4ce7f9ff47918d3981c9664d6b4e057e127e6f62e",
+  "hr_prod.json": "9f1517eb45ea9176b85d07b65e405f756d536fe9854a10a8bbaf97196c5e6ade",
+  "bt_E142.json": "69c11ed28f7f81ad0909d6983c1ec4bb348a2f9d73759c2f24e5a1eccdca1a44",
+  "hr_E142.json": "19b010ae915926ef31302c453afbd7d62c4963aa0fb4638e4506369613d1bf85",
+  "drift_E142.json": "a9c6381d52c4b0e855df2108cc42766c2dcb7228429035d4ddc9022c0ab552b2",
+  "retro.json": "6e0155593be3bed59635d7ae66c4335f38054b8a072e72c6646f8701d2ab4d1a",
+  "drift_case_ca_adu_2017.json": "bebb516a3944a5dc478f8f48876ac9576f9e017b499ff444a6e24387b62550a0",
+  "drift_case_mpls_2040_2019.json": "dbb55cdd9d5bbecb4e9af93520eec8fc078f6c05c701c8eaa75ef585584b9fcc",
+  "drift_case_nh_adu_2017.json": "9b3d98242468af1446d665636ee2080e679e9b26e3cb5aa1054cac1ab78a9c9b",
+  "drift_case_houston_lot_size_2013.json": "3fa0f41bf447b0ce130ef361097de4b18b7d22cee11408b2c51193ab73b4057c",
+  "drift_case_portland_rip_2020.json": "fb63379357b370b9c0a59a28b0e5fc07a56b237fd8474395ec0136bee9717f94",
+  "drift_case_austin_home_2023.json": "2e1620b744b18147e3cb457aa6400c7e47ab7c11c690288cdeec366f23906753",
+  "drift_headline_42.json": "fab0da97e2eb501df8d1db6770b0dc0e4fb62f0824d29a1b85c21a7e55ded7d8",
+  "drift_headline_33.json": "2bd0c4542f7555629716a9e58d0c5042d35ac046277165fc6138dee90f7c87ce",
+  "validation/experiments/e142/fits.json": "1914ffc299ff4ab5d41732793db7b8b44be09376a1dd641c2e89df517a9d7d4e",
+  "validation/experiments/e142/signal.json": "ac23d6835b28f8918c604a9066c3eab0b3e100ef6ea3aa8f7893997fddd089ee",
+  "validation/experiments/e142/tolerances.json": "e6341a31916539e10668a54281aca7673fd7f6cc924ddfa94553dc38f292831d",
+  "validation/experiments/e137/state_series.json": "ba96ddcecd4703515dda15b75a6b8b1da84520e3af5e9774bfcc34f392371eda"
+ },
+ "decision": "REJECT: production unchanged"
+}
