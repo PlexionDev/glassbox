@@ -1442,7 +1442,7 @@
      "median_width_abs": null,
      "median_width_rel": null,
      "gating": true,
-     "note": "619 locked units listed; outcomes never read; scored once by make final-accuracy",
+     "note": "622 locked units listed; outcomes never read; scored once by make final-accuracy",
      "status_80": "not yet measurable",
      "gap_80": null,
      "status_50": "not yet measurable",
@@ -2165,13 +2165,13 @@
     {
      "part": "direction in every scored retrocast",
      "status": "not yet measurable",
-     "reason": "no retrocast effect estimate passes the D-084 gate (all inconclusive; New Hampshire not run), so the true direction cannot be attributed",
+     "reason": "no retrocast effect estimate passes the D-084 gate (single-case estimates all inconclusive, New Hampshire not run; E-107 pooled and per-case county estimates: 0 of 10 pass), so the true direction cannot be attributed",
      "descriptive": "actual vs the no-reform reference agrees with the model's direction in 5 of 6 (unattributed); against: portland_rip_2020"
     },
     {
      "part": "inside every conclusive causal estimate",
      "status": "not yet measurable",
-     "value": "0 of 0 conclusive estimates (retrocasts: 0 pass the D-084 gate; literature intervals that contain zero are not conclusive: t2_freemark_chicago_tod)",
+     "value": "0 of 0 conclusive estimates (retrocasts: 0 pass the D-084 gate, single-case or E-107 pooled; literature intervals that contain zero are not conclusive: t2_freemark_chicago_tod)",
      "reason": "no conclusive causal estimate exists yet",
      "note": "T2 (Chicago TOD): the model's median lies inside the paper's null interval, which is about 130 times the median: consistent, but not a conclusive estimate"
     }
@@ -2277,7 +2277,7 @@
      "note": "Consistent: Glassbox's median is 1.2 times Pew's count and its rate ratio 5.6 against about 4; a tuning case with a wide range."
     }
    ],
-   "summary": "actual vs the no-reform reference agrees with the model's direction in 5 of 6 (unattributed); against: portland_rip_2020; 0 of 0 conclusive estimates (retrocasts: 0 pass the D-084 gate; literature intervals that contain zero are not conclusive: t2_freemark_chicago_tod)"
+   "summary": "actual vs the no-reform reference agrees with the model's direction in 5 of 6 (unattributed); against: portland_rip_2020; 0 of 0 conclusive estimates (retrocasts: 0 pass the D-084 gate, single-case or E-107 pooled; literature intervals that contain zero are not conclusive: t2_freemark_chicago_tod)"
   },
   {
    "id": 6,
@@ -2308,8 +2308,176 @@
    "status": "not met",
    "parts": [
     {
-     "part": "placebos (fake dates, untreated places)",
+     "part": "placebos (fake dates, untreated places): E-107 pooled placebo separation (D-147)",
      "status": "not met",
+     "value": "E-107: placebos separate from the real effect in 0 of 3 reform-type pools and 0 of 6 cases (two-sided permutation p <= 0.10 across placebo units and dates, outside the placebo 90% band, both variants)",
+     "e107": [
+      {
+       "kind": "pool",
+       "row": "adu",
+       "in_rule": true,
+       "cases": [
+        "ca_adu_2017",
+        "nh_adu_2017"
+       ],
+       "effect_share": -0.068,
+       "ci_90_share": [
+        -0.2234,
+        0.1055
+       ],
+       "p_main": 0.4469,
+       "p_anticipation_free": 0.2478,
+       "separates": false,
+       "label": "inconclusive — no attribution"
+      },
+      {
+       "kind": "pool",
+       "row": "missing_middle",
+       "in_rule": true,
+       "cases": [
+        "mpls_2040_2019",
+        "portland_rip_2020",
+        "austin_home_2023"
+       ],
+       "effect_share": -0.0687,
+       "ci_90_share": [
+        -1.1493,
+        0.9217
+       ],
+       "p_main": 0.8902,
+       "p_anticipation_free": 0.794,
+       "separates": false,
+       "label": "inconclusive — no attribution"
+      },
+      {
+       "kind": "pool",
+       "row": "lot_size",
+       "in_rule": true,
+       "cases": [
+        "houston_lot_size_2013"
+       ],
+       "effect_share": -0.2168,
+       "ci_90_share": [
+        -0.7455,
+        0.1269
+       ],
+       "p_main": 0.214,
+       "p_anticipation_free": 0.7115,
+       "separates": false,
+       "label": "inconclusive — no attribution"
+      },
+      {
+       "kind": "pool",
+       "row": "all_six",
+       "in_rule": false,
+       "cases": [
+        "ca_adu_2017",
+        "nh_adu_2017",
+        "mpls_2040_2019",
+        "portland_rip_2020",
+        "austin_home_2023",
+        "houston_lot_size_2013"
+       ],
+       "effect_share": -0.0932,
+       "ci_90_share": [
+        -0.6585,
+        0.3947
+       ],
+       "p_main": 0.7227,
+       "p_anticipation_free": 0.9836,
+       "separates": false,
+       "label": "inconclusive — no attribution"
+      },
+      {
+       "kind": "case",
+       "row": "ca_adu_2017",
+       "in_rule": true,
+       "effect_share": -0.019,
+       "ci_90_share": [
+        -0.194,
+        0.2137
+       ],
+       "p_main": 0.8261,
+       "p_anticipation_free": 0.1739,
+       "separates": false,
+       "label": "inconclusive — no attribution"
+      },
+      {
+       "kind": "case",
+       "row": "nh_adu_2017",
+       "in_rule": true,
+       "effect_share": -0.1169,
+       "ci_90_share": [
+        -0.338,
+        0.1025
+       ],
+       "p_main": 0.2987,
+       "p_anticipation_free": 0.6346,
+       "separates": false,
+       "label": "inconclusive — no attribution"
+      },
+      {
+       "kind": "case",
+       "row": "mpls_2040_2019",
+       "in_rule": true,
+       "effect_share": 1.5255,
+       "ci_90_share": [
+        -0.32,
+        3.2703
+       ],
+       "p_main": 0.1337,
+       "p_anticipation_free": 0.1765,
+       "separates": false,
+       "label": "inconclusive — no attribution"
+      },
+      {
+       "kind": "case",
+       "row": "portland_rip_2020",
+       "in_rule": true,
+       "effect_share": -0.616,
+       "ci_90_share": [
+        -2.4369,
+        0.7108
+       ],
+       "p_main": 0.3524,
+       "p_anticipation_free": 0.3889,
+       "separates": false,
+       "label": "inconclusive — no attribution"
+      },
+      {
+       "kind": "case",
+       "row": "austin_home_2023",
+       "in_rule": true,
+       "effect_share": -1.1157,
+       "ci_90_share": [
+        -2.9131,
+        0.1304
+       ],
+       "p_main": 0.1584,
+       "p_anticipation_free": 0.5931,
+       "separates": false,
+       "label": "inconclusive — no attribution"
+      },
+      {
+       "kind": "case",
+       "row": "houston_lot_size_2013",
+       "in_rule": true,
+       "effect_share": -0.2168,
+       "ci_90_share": [
+        -0.7511,
+        0.1077
+       ],
+       "p_main": 0.2185,
+       "p_anticipation_free": 0.7174,
+       "separates": false,
+       "label": "inconclusive — no attribution"
+      }
+     ],
+     "gap": "3 pools and 6 cases do not separate"
+    },
+    {
+     "part": "single-case placebos, D-084 (c) (reported; superseded by E-107)",
+     "status": "reported",
      "value": "placebo effects as large as the real one in 5 of 5 cases (D-084 (c) needs rank p <= 0.10); fake-date placebo exceeds the treated in 2",
      "cases": [
       {
@@ -2404,8 +2572,7 @@
        "passes_D084_c": false,
        "fake_date": null
       }
-     ],
-     "gap": "5 cases fail the placebo rank"
+     ]
     },
     {
      "part": "top-3 drivers stable across two seeds (Sobol, parking and fees, PA and NH)",
@@ -2509,7 +2676,7 @@
      "value": "14 of 14"
     }
    ],
-   "summary": "placebo effects as large as the real one in 5 of 5 cases (D-084 (c) needs rank p <= 0.10); fake-date placebo exceeds the treated in 2; seeds 12 of 12 state x scenario x configuration panels"
+   "summary": "E-107: placebos separate from the real effect in 0 of 3 reform-type pools and 0 of 6 cases (two-sided permutation p <= 0.10 across placebo units and dates, outside the placebo 90% band, both variants); seeds 12 of 12 state x scenario x configuration panels"
   },
   {
    "id": 8,
@@ -2624,15 +2791,16 @@
   "validation/release_validation_states.json": "3e496ea28bad907f9e005d507b192c0a16b6cc921752d7d0878a95e09e875603",
   "validation/e056_city_range_bins.json": "71369f916a66585c69f84b50e0689ba06968754593cc6e3982596ff37db0bf4f",
   "validation/sigma_calibration.json": "147d221cb07f9b655accce93af50f740d5ebcc7efc168b063c4cb2e48c688cfd",
-  "validation/calibration_card.json": "7b9d6d5c1d94552923acee33d5a8e074baf1e55dd28b9da2d6a72422cb39dad8",
+  "validation/calibration_card.json": "895323bc2d3fa1a6237b4cdb3e1c4243bcb321336fa37953624ea2feaba22710",
   "validation/retrocasts/fresh_cases.json": "f9901dca3b019bed64e3625a33d55fdad3397c31da9705031885b2cd68a5219f",
   "validation/sensitivity_sobol.json": "13490f23cf9a2e50a63ca5c9c358f0a7a6960b651c2547d1989c3109216eaad7",
   "validation/stress_tests.json": "255fe352a024949d73d1dbf9d8759fcdca9c66a4b5197223719873a7803f17fb",
-  "validation/locked_test_set.json": "7b8bc8d2accd288273771615da7757400d1df31ea83be0eff4d074ac55a1da12",
+  "validation/locked_test_set.json": "9bf9adc3abf94eccc5b0b34d9e24b3c903db0add6c207671abda994cdba01433",
+  "validation/experiments/e107/results.json": "30af080c445c2b2d6a2565558817ea0c2dac88a6a267679ce0491828e08725ef",
   "levers/adaptive_reuse.yaml": "91695623c74b7ff77d8e6efb541f4ee61b2fcd80b44543521cf117d09ad4f1d1",
   "levers/commercial_land_by_right.yaml": "5a007968268b7862a45013c091e7a70ebe53ae1e68a35b65764ba94e510281a9",
   "levers/manufactured_housing.yaml": "f749e71c12bdb9873d172e71a2b44ea633f8133dea6fa0394d4cc92219f856cc",
-  "levers/min_lot_size_caps.yaml": "490fce60d5270ffd1839332f153610026b55c8c0d256379694a22db477b1f30e",
+  "levers/min_lot_size_caps.yaml": "99cb69e84f5d39d50882f2dd0b0067b5d95e01ce392d2077371b815210e1b5b9",
   "levers/permit_shot_clocks.yaml": "7d6e5c35373e28b4f80b5c4a27b80618f5c9a8e0a82133910d168e872967fe27",
   "levers/single_stair.yaml": "45e9dcedeab4f665112fa5f597fbdbc39e1abc915c3b636156701523929e86ae",
   "levers/third_party_review.yaml": "9f5c5f4d8edff67db8728ecddf908d8e5f0bbc2be2a34896b546b2c718dbed18"

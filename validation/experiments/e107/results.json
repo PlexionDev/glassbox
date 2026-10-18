@@ -1,0 +1,3067 @@
+{
+ "experiment": "E-107",
+ "decision": "D-147",
+ "description": "Pooled effect estimation with placebo separation (stacked synthetic control and DiD on national county donors, longer windows); validation analysis, no model change.",
+ "settings": {
+  "M_DONORS": 25,
+  "NEIGHBOUR_KM": 100.0,
+  "MIN_PRE_MEAN": 10.0,
+  "BAND": [
+   0.2,
+   5.0
+  ],
+  "BAND_WIDEN": 1.5,
+  "MIN_PLACEBO_UNITS": 19,
+  "FAKE_MIN_FIT": 8,
+  "FAKE_MAX_LEN": 3,
+  "B_DRAWS": 5000,
+  "SEED": 107,
+  "separation": {
+   "p_max": 0.1,
+   "band": [
+    0.05,
+    0.95
+   ],
+   "min_eligible": 9,
+   "variants": "both"
+  },
+  "prefit_cut": "max(2 x treated pre-RMSPE, 0.10)",
+  "gate": {
+   "sc_rmspe_pre_max": 0.1,
+   "did_pre_over_post_max": 0.5,
+   "placebo_p_max": 0.1,
+   "placebo_prefit_mult": 2.0,
+   "placebo_min_eligible": 9
+  }
+ },
+ "reforms_excluded": [
+  {
+   "prefix": "06",
+   "year": 2017,
+   "what": "California ADU laws (SB 1069, AB 2299); SB 9 2022"
+  },
+  {
+   "prefix": "33",
+   "year": 2017,
+   "what": "New Hampshire SB 146 ADUs"
+  },
+  {
+   "prefix": "41",
+   "year": 2018,
+   "what": "Oregon SB 1051 ADUs (2018), HB 2001 middle housing (2019–22)"
+  },
+  {
+   "prefix": "53",
+   "year": 2019,
+   "what": "Washington: Seattle ADUs 2019, HB 1337/1110 2023"
+  },
+  {
+   "prefix": "30",
+   "year": 2023,
+   "what": "Montana SB 323 / SB 528 (also sealed)"
+  },
+  {
+   "prefix": "23",
+   "year": 2023,
+   "what": "Maine LD 2003"
+  },
+  {
+   "prefix": "50",
+   "year": 2020,
+   "what": "Vermont Act 179 ADUs (2020), HOME Act (2023)"
+  },
+  {
+   "prefix": "49",
+   "year": 2021,
+   "what": "Utah HB 82 internal ADUs"
+  },
+  {
+   "prefix": "09",
+   "year": 2021,
+   "what": "Connecticut PA 21-29 ADUs"
+  },
+  {
+   "prefix": "15",
+   "year": 2015,
+   "what": "Hawaii Act 2014 ADUs / Honolulu 2015"
+  },
+  {
+   "prefix": "44",
+   "year": 2024,
+   "what": "Rhode Island ADU law"
+  },
+  {
+   "prefix": "08",
+   "year": 2024,
+   "what": "Colorado HB24-1152 ADUs"
+  },
+  {
+   "prefix": "04",
+   "year": 2025,
+   "what": "Arizona HB 2720 ADUs"
+  },
+  {
+   "prefix": "25",
+   "year": 2025,
+   "what": "Massachusetts Affordable Homes Act ADUs"
+  },
+  {
+   "prefix": "27053",
+   "year": 2020,
+   "what": "Minneapolis 2040 (treated case)"
+  },
+  {
+   "prefix": "27123",
+   "year": 2024,
+   "what": "Saint Paul 1–4 units"
+  },
+  {
+   "prefix": "41051",
+   "year": 2021,
+   "what": "Portland RIP (treated case)"
+  },
+  {
+   "prefix": "48453",
+   "year": 2015,
+   "what": "Austin ADU changes 2015; HOME 2024 (treated case)"
+  },
+  {
+   "prefix": "48201",
+   "year": 2013,
+   "what": "Houston lot size (treated case)"
+  },
+  {
+   "prefix": "37119",
+   "year": 2023,
+   "what": "Charlotte UDO duplex/triplex"
+  },
+  {
+   "prefix": "51013",
+   "year": 2023,
+   "what": "Arlington VA expanded housing options"
+  },
+  {
+   "prefix": "51510",
+   "year": 2023,
+   "what": "Alexandria Zoning for Housing"
+  },
+  {
+   "prefix": "12001",
+   "year": 2022,
+   "what": "Gainesville neighborhood residential (repealed 2023)"
+  },
+  {
+   "prefix": "18105",
+   "year": 2021,
+   "what": "Bloomington IN plexes and ADUs"
+  },
+  {
+   "prefix": "36029",
+   "year": 2017,
+   "what": "Buffalo Green Code"
+  }
+ ],
+ "table": [
+  {
+   "row": "pool: adu",
+   "effect_share": -0.068,
+   "ci_90_share": [
+    -0.2234,
+    0.1055
+   ],
+   "placebo_p": 0.4469,
+   "placebo_p_anticipation_free": 0.2478,
+   "separates": false,
+   "pre_rmspe": 0.0109,
+   "donors": 3946,
+   "label": "inconclusive — no attribution",
+   "in_rule": true
+  },
+  {
+   "row": "pool: missing_middle",
+   "effect_share": -0.0687,
+   "ci_90_share": [
+    -1.1493,
+    0.9217
+   ],
+   "placebo_p": 0.8902,
+   "placebo_p_anticipation_free": 0.794,
+   "separates": false,
+   "pre_rmspe": 0.1273,
+   "donors": 1520,
+   "label": "inconclusive — no attribution",
+   "in_rule": true
+  },
+  {
+   "row": "pool: lot_size",
+   "effect_share": -0.2168,
+   "ci_90_share": [
+    -0.7455,
+    0.1269
+   ],
+   "placebo_p": 0.214,
+   "placebo_p_anticipation_free": 0.7115,
+   "separates": false,
+   "pre_rmspe": 0.0138,
+   "donors": 1964,
+   "label": "inconclusive — no attribution",
+   "in_rule": true
+  },
+  {
+   "row": "pool: all_six",
+   "effect_share": -0.0932,
+   "ci_90_share": [
+    -0.6585,
+    0.3947
+   ],
+   "placebo_p": 0.7227,
+   "placebo_p_anticipation_free": 0.9836,
+   "separates": false,
+   "pre_rmspe": 0.109,
+   "donors": 7430,
+   "label": "inconclusive — no attribution",
+   "in_rule": false
+  },
+  {
+   "row": "ca_adu_2017",
+   "effect_share": -0.019,
+   "effect_units": -6046.1,
+   "ci_90_share": [
+    -0.194,
+    0.2137
+   ],
+   "ci_90_units": [
+    -61662.9,
+    67924.5
+   ],
+   "placebo_p": 0.8261,
+   "placebo_p_anticipation_free": 0.1739,
+   "separates": false,
+   "pre_rmspe": 0.0153,
+   "donors": 2002,
+   "window": "fit 2005–2016, post 2018–2023",
+   "label": "inconclusive — no attribution"
+  },
+  {
+   "row": "nh_adu_2017",
+   "effect_share": -0.1169,
+   "effect_units": -2294.1,
+   "ci_90_share": [
+    -0.338,
+    0.1025
+   ],
+   "ci_90_units": [
+    -6630.9,
+    2010.9
+   ],
+   "placebo_p": 0.2987,
+   "placebo_p_anticipation_free": 0.6346,
+   "separates": false,
+   "pre_rmspe": 0.0111,
+   "donors": 1944,
+   "window": "fit 2005–2016, post 2018–2024",
+   "label": "inconclusive — no attribution"
+  },
+  {
+   "row": "mpls_2040_2019",
+   "effect_share": 1.5255,
+   "effect_units": 343.9,
+   "ci_90_share": [
+    -0.32,
+    3.2703
+   ],
+   "ci_90_units": [
+    -72.1,
+    737.2
+   ],
+   "placebo_p": 0.1337,
+   "placebo_p_anticipation_free": 0.1765,
+   "separates": false,
+   "pre_rmspe": 0.1088,
+   "donors": 493,
+   "window": "fit 2005–2018, post 2020–2025",
+   "label": "inconclusive — no attribution"
+  },
+  {
+   "row": "portland_rip_2020",
+   "effect_share": -0.616,
+   "effect_units": -474.7,
+   "ci_90_share": [
+    -2.4369,
+    0.7108
+   ],
+   "ci_90_units": [
+    -1878.0,
+    547.8
+   ],
+   "placebo_p": 0.3524,
+   "placebo_p_anticipation_free": 0.3889,
+   "separates": false,
+   "pre_rmspe": 0.1074,
+   "donors": 498,
+   "window": "fit 2005–2019, post 2021–2025",
+   "label": "inconclusive — no attribution"
+  },
+  {
+   "row": "austin_home_2023",
+   "effect_share": -1.1157,
+   "effect_units": -696.4,
+   "ci_90_share": [
+    -2.9131,
+    0.1304
+   ],
+   "ci_90_units": [
+    -1818.4,
+    81.4
+   ],
+   "placebo_p": 0.1584,
+   "placebo_p_anticipation_free": 0.5931,
+   "separates": false,
+   "pre_rmspe": 0.2112,
+   "donors": 529,
+   "window": "fit 2005–2023, post 2024–2025",
+   "label": "inconclusive — no attribution"
+  },
+  {
+   "row": "houston_lot_size_2013",
+   "effect_share": -0.2168,
+   "effect_units": -55051.0,
+   "ci_90_share": [
+    -0.7511,
+    0.1077
+   ],
+   "ci_90_units": [
+    -190733.6,
+    27349.2
+   ],
+   "placebo_p": 0.2185,
+   "placebo_p_anticipation_free": 0.7174,
+   "separates": false,
+   "pre_rmspe": 0.0138,
+   "donors": 1964,
+   "window": "fit 2000–2011, post 2014–2025",
+   "label": "inconclusive — no attribution"
+  }
+ ],
+ "pools": {
+  "adu": {
+   "cases": [
+    "ca_adu_2017",
+    "nh_adu_2017"
+   ],
+   "in_rule": true,
+   "verdict": {
+    "separates": false,
+    "label": "inconclusive — no attribution",
+    "failed_conditions": {
+     "main": [
+      "b_pretrend",
+      "c_placebo",
+      "d_leave_one_out"
+     ],
+     "anticipation_free": [
+      "b_pretrend",
+      "c_placebo"
+     ]
+    }
+   },
+   "variants": {
+    "main": {
+     "pool": "adu",
+     "variant": "main",
+     "cases": [
+      "ca_adu_2017",
+      "nh_adu_2017"
+     ],
+     "sc": {
+      "effect_share": -0.068,
+      "ci_90_share": [
+       -0.2234,
+       0.1055
+      ],
+      "rmspe_pre_event_time": 0.0109,
+      "placebo": {
+       "draws": 5000,
+       "min_eligible_per_case": 68,
+       "p": 0.4469,
+       "band_90": [
+        -0.1735,
+        0.1554
+       ],
+       "outside_band": false,
+       "n_eligible": 5000,
+       "ci_90": [
+        -0.2234,
+        0.1055
+       ],
+       "separates": false
+      }
+     },
+     "did": {
+      "effect_mean_post_att": 0.0431,
+      "max_abs_pre_att": 0.3278,
+      "min_abs_post_att": 0.0155,
+      "placebo": {
+       "draws": 5000,
+       "min_eligible_per_case": 40,
+       "p": 0.6975,
+       "band_90": [
+        -0.1947,
+        0.16
+       ],
+       "outside_band": false,
+       "n_eligible": 5000,
+       "ci_90": [
+        -0.1169,
+        0.2378
+       ],
+       "separates": false
+      }
+     },
+     "leave_one_case_out_sc": [
+      -0.1169,
+      -0.019
+     ],
+     "conditions": {
+      "a_prefit": true,
+      "b_pretrend": false,
+      "c_placebo": false,
+      "d_leave_one_out": false
+     },
+     "donors": 3946,
+     "treated_units": 65
+    },
+    "anticipation_free": {
+     "pool": "adu",
+     "variant": "anticipation_free",
+     "cases": [
+      "ca_adu_2017",
+      "nh_adu_2017"
+     ],
+     "sc": {
+      "effect_share": -0.1385,
+      "ci_90_share": [
+       -0.3288,
+       0.1182
+      ],
+      "rmspe_pre_event_time": 0.01,
+      "placebo": {
+       "draws": 5000,
+       "min_eligible_per_case": 45,
+       "p": 0.2478,
+       "band_90": [
+        -0.2567,
+        0.1903
+       ],
+       "outside_band": false,
+       "n_eligible": 5000,
+       "ci_90": [
+        -0.3288,
+        0.1182
+       ],
+       "separates": false
+      }
+     },
+     "did": {
+      "effect_mean_post_att": 0.1243,
+      "max_abs_pre_att": 0.4089,
+      "min_abs_post_att": 0.0639,
+      "placebo": {
+       "draws": 5000,
+       "min_eligible_per_case": 33,
+       "p": 0.3817,
+       "band_90": [
+        -0.2352,
+        0.2421
+       ],
+       "outside_band": false,
+       "n_eligible": 5000,
+       "ci_90": [
+        -0.1178,
+        0.3595
+       ],
+       "separates": false
+      }
+     },
+     "leave_one_case_out_sc": [
+      -0.066,
+      -0.211
+     ],
+     "conditions": {
+      "a_prefit": true,
+      "b_pretrend": false,
+      "c_placebo": false,
+      "d_leave_one_out": true
+     },
+     "donors": 3946,
+     "treated_units": 65
+    }
+   }
+  },
+  "missing_middle": {
+   "cases": [
+    "mpls_2040_2019",
+    "portland_rip_2020",
+    "austin_home_2023"
+   ],
+   "in_rule": true,
+   "verdict": {
+    "separates": false,
+    "label": "inconclusive — no attribution",
+    "failed_conditions": {
+     "main": [
+      "a_prefit",
+      "b_pretrend",
+      "c_placebo",
+      "d_leave_one_out"
+     ],
+     "anticipation_free": [
+      "a_prefit",
+      "b_pretrend",
+      "c_placebo",
+      "d_leave_one_out"
+     ]
+    }
+   },
+   "variants": {
+    "main": {
+     "pool": "missing_middle",
+     "variant": "main",
+     "cases": [
+      "mpls_2040_2019",
+      "portland_rip_2020",
+      "austin_home_2023"
+     ],
+     "sc": {
+      "effect_share": -0.0687,
+      "ci_90_share": [
+       -1.1493,
+       0.9217
+      ],
+      "rmspe_pre_event_time": 0.1273,
+      "placebo": {
+       "draws": 5000,
+       "min_eligible_per_case": 819,
+       "p": 0.8902,
+       "band_90": [
+        -0.9904,
+        1.0805
+       ],
+       "outside_band": false,
+       "n_eligible": 5000,
+       "ci_90": [
+        -1.1493,
+        0.9217
+       ],
+       "separates": false
+      }
+     },
+     "did": {
+      "effect_mean_post_att": -0.1233,
+      "max_abs_pre_att": 0.8407,
+      "min_abs_post_att": 0.14,
+      "placebo": {
+       "draws": 5000,
+       "min_eligible_per_case": 597,
+       "p": 0.7952,
+       "band_90": [
+        -0.7926,
+        0.8096
+       ],
+       "outside_band": false,
+       "n_eligible": 5000,
+       "ci_90": [
+        -0.9329,
+        0.6694
+       ],
+       "separates": false
+      }
+     },
+     "leave_one_case_out_sc": [
+      -0.8658,
+      0.2049,
+      0.4547
+     ],
+     "conditions": {
+      "a_prefit": false,
+      "b_pretrend": false,
+      "c_placebo": false,
+      "d_leave_one_out": false
+     },
+     "donors": 1520,
+     "treated_units": 3
+    },
+    "anticipation_free": {
+     "pool": "missing_middle",
+     "variant": "anticipation_free",
+     "cases": [
+      "mpls_2040_2019",
+      "portland_rip_2020",
+      "austin_home_2023"
+     ],
+     "sc": {
+      "effect_share": 0.135,
+      "ci_90_share": [
+       -0.9933,
+       1.2064
+      ],
+      "rmspe_pre_event_time": 0.1215,
+      "placebo": {
+       "draws": 5000,
+       "min_eligible_per_case": 575,
+       "p": 0.794,
+       "band_90": [
+        -1.0714,
+        1.1283
+       ],
+       "outside_band": false,
+       "n_eligible": 5000,
+       "ci_90": [
+        -0.9933,
+        1.2064
+       ],
+       "separates": false
+      }
+     },
+     "did": {
+      "effect_mean_post_att": 0.189,
+      "max_abs_pre_att": 0.7055,
+      "min_abs_post_att": 0.0806,
+      "placebo": {
+       "draws": 5000,
+       "min_eligible_per_case": 227,
+       "p": 0.6539,
+       "band_90": [
+        -0.856,
+        0.6249
+       ],
+       "outside_band": false,
+       "n_eligible": 5000,
+       "ci_90": [
+        -0.4359,
+        1.045
+       ],
+       "separates": false
+      }
+     },
+     "leave_one_case_out_sc": [
+      -0.462,
+      0.4973,
+      0.3697
+     ],
+     "conditions": {
+      "a_prefit": false,
+      "b_pretrend": false,
+      "c_placebo": false,
+      "d_leave_one_out": false
+     },
+     "donors": 1520,
+     "treated_units": 3
+    }
+   }
+  },
+  "lot_size": {
+   "cases": [
+    "houston_lot_size_2013"
+   ],
+   "in_rule": true,
+   "verdict": {
+    "separates": false,
+    "label": "inconclusive — no attribution",
+    "failed_conditions": {
+     "main": [
+      "b_pretrend",
+      "c_placebo"
+     ],
+     "anticipation_free": [
+      "b_pretrend",
+      "c_placebo"
+     ]
+    }
+   },
+   "variants": {
+    "main": {
+     "pool": "lot_size",
+     "variant": "main",
+     "cases": [
+      "houston_lot_size_2013"
+     ],
+     "sc": {
+      "effect_share": -0.2168,
+      "ci_90_share": [
+       -0.7455,
+       0.1269
+      ],
+      "rmspe_pre_event_time": 0.0138,
+      "placebo": {
+       "draws": 5000,
+       "min_eligible_per_case": 118,
+       "p": 0.214,
+       "band_90": [
+        -0.3437,
+        0.5287
+       ],
+       "outside_band": false,
+       "n_eligible": 5000,
+       "ci_90": [
+        -0.7455,
+        0.1269
+       ],
+       "separates": false
+      }
+     },
+     "did": {
+      "effect_mean_post_att": 0.1451,
+      "max_abs_pre_att": 0.3098,
+      "min_abs_post_att": 0.0123,
+      "placebo": {
+       "draws": 5000,
+       "min_eligible_per_case": 49,
+       "p": 0.7451,
+       "band_90": [
+        -1.1286,
+        0.7757
+       ],
+       "outside_band": false,
+       "n_eligible": 5000,
+       "ci_90": [
+        -0.6306,
+        1.2738
+       ],
+       "separates": false
+      }
+     },
+     "leave_one_case_out_sc": [],
+     "conditions": {
+      "a_prefit": true,
+      "b_pretrend": false,
+      "c_placebo": false,
+      "d_leave_one_out": true
+     },
+     "donors": 1964,
+     "treated_units": 1
+    },
+    "anticipation_free": {
+     "pool": "lot_size",
+     "variant": "anticipation_free",
+     "cases": [
+      "houston_lot_size_2013"
+     ],
+     "sc": {
+      "effect_share": -0.1001,
+      "ci_90_share": [
+       -0.7307,
+       0.214
+      ],
+      "rmspe_pre_event_time": 0.0106,
+      "placebo": {
+       "draws": 5000,
+       "min_eligible_per_case": 45,
+       "p": 0.7115,
+       "band_90": [
+        -0.3141,
+        0.6306
+       ],
+       "outside_band": false,
+       "n_eligible": 5000,
+       "ci_90": [
+        -0.7307,
+        0.214
+       ],
+       "separates": false
+      }
+     },
+     "did": {
+      "effect_mean_post_att": 0.1594,
+      "max_abs_pre_att": 0.2955,
+      "min_abs_post_att": 0.0266,
+      "placebo": {
+       "draws": 5000,
+       "min_eligible_per_case": 14,
+       "p": 0.7852,
+       "band_90": [
+        -0.0331,
+        0.7981
+       ],
+       "outside_band": false,
+       "n_eligible": 5000,
+       "ci_90": [
+        -0.6387,
+        0.1925
+       ],
+       "separates": false
+      }
+     },
+     "leave_one_case_out_sc": [],
+     "conditions": {
+      "a_prefit": true,
+      "b_pretrend": false,
+      "c_placebo": false,
+      "d_leave_one_out": true
+     },
+     "donors": 1964,
+     "treated_units": 1
+    }
+   }
+  },
+  "all_six": {
+   "cases": [
+    "ca_adu_2017",
+    "nh_adu_2017",
+    "mpls_2040_2019",
+    "portland_rip_2020",
+    "austin_home_2023",
+    "houston_lot_size_2013"
+   ],
+   "in_rule": false,
+   "verdict": {
+    "separates": false,
+    "label": "inconclusive — no attribution",
+    "failed_conditions": {
+     "main": [
+      "a_prefit",
+      "b_pretrend",
+      "c_placebo",
+      "d_leave_one_out"
+     ],
+     "anticipation_free": [
+      "a_prefit",
+      "b_pretrend",
+      "c_placebo",
+      "d_leave_one_out"
+     ]
+    }
+   },
+   "variants": {
+    "main": {
+     "pool": "all_six",
+     "variant": "main",
+     "cases": [
+      "ca_adu_2017",
+      "nh_adu_2017",
+      "mpls_2040_2019",
+      "portland_rip_2020",
+      "austin_home_2023",
+      "houston_lot_size_2013"
+     ],
+     "sc": {
+      "effect_share": -0.0932,
+      "ci_90_share": [
+       -0.6585,
+       0.3947
+      ],
+      "rmspe_pre_event_time": 0.109,
+      "placebo": {
+       "draws": 5000,
+       "min_eligible_per_case": 68,
+       "p": 0.7227,
+       "band_90": [
+        -0.4879,
+        0.5653
+       ],
+       "outside_band": false,
+       "n_eligible": 5000,
+       "ci_90": [
+        -0.6585,
+        0.3947
+       ],
+       "separates": false
+      }
+     },
+     "did": {
+      "effect_mean_post_att": -0.0231,
+      "max_abs_pre_att": 0.8407,
+      "min_abs_post_att": 0.0123,
+      "placebo": {
+       "draws": 5000,
+       "min_eligible_per_case": 40,
+       "p": 0.932,
+       "band_90": [
+        -0.4492,
+        0.4074
+       ],
+       "outside_band": false,
+       "n_eligible": 5000,
+       "ci_90": [
+        -0.4304,
+        0.4261
+       ],
+       "separates": false
+      }
+     },
+     "leave_one_case_out_sc": [
+      -0.108,
+      -0.0884,
+      -0.4169,
+      0.0114,
+      0.1113,
+      -0.0684
+     ],
+     "conditions": {
+      "a_prefit": false,
+      "b_pretrend": false,
+      "c_placebo": false,
+      "d_leave_one_out": false
+     },
+     "donors": 7430,
+     "treated_units": 69
+    },
+    "anticipation_free": {
+     "pool": "all_six",
+     "variant": "anticipation_free",
+     "cases": [
+      "ca_adu_2017",
+      "nh_adu_2017",
+      "mpls_2040_2019",
+      "portland_rip_2020",
+      "austin_home_2023",
+      "houston_lot_size_2013"
+     ],
+     "sc": {
+      "effect_share": 0.0047,
+      "ci_90_share": [
+       -0.564,
+       0.5403
+      ],
+      "rmspe_pre_event_time": 0.1025,
+      "placebo": {
+       "draws": 5000,
+       "min_eligible_per_case": 45,
+       "p": 0.9836,
+       "band_90": [
+        -0.5357,
+        0.5687
+       ],
+       "outside_band": false,
+       "n_eligible": 5000,
+       "ci_90": [
+        -0.564,
+        0.5403
+       ],
+       "separates": false
+      }
+     },
+     "did": {
+      "effect_mean_post_att": 0.1625,
+      "max_abs_pre_att": 0.7055,
+      "min_abs_post_att": 0.0266,
+      "placebo": {
+       "draws": 5000,
+       "min_eligible_per_case": 14,
+       "p": 0.4691,
+       "band_90": [
+        -0.3864,
+        0.3659
+       ],
+       "outside_band": false,
+       "n_eligible": 5000,
+       "ci_90": [
+        -0.2034,
+        0.5488
+       ],
+       "separates": false
+      }
+     },
+     "leave_one_case_out_sc": [
+      0.0478,
+      0.0188,
+      -0.2602,
+      0.1235,
+      0.0725,
+      0.0256
+     ],
+     "conditions": {
+      "a_prefit": false,
+      "b_pretrend": false,
+      "c_placebo": false,
+      "d_leave_one_out": false
+     },
+     "donors": 7430,
+     "treated_units": 69
+    }
+   }
+  }
+ },
+ "cases": {
+  "ca_adu_2017": {
+   "pool": "adu",
+   "window_note": "2017 transition year; 2024–25 not used (D-082 ADU final test); 2020 laws (AB 68, SB 13) act inside the window, so the effect is the cumulative ADU-reform path",
+   "verdict": {
+    "separates": false,
+    "label": "inconclusive — no attribution",
+    "failed_conditions": {
+     "main": [
+      "b_pretrend",
+      "c_placebo",
+      "d_leave_one_out"
+     ],
+     "anticipation_free": [
+      "b_pretrend",
+      "c_placebo"
+     ]
+    }
+   },
+   "variants": {
+    "main": {
+     "case": "ca_adu_2017",
+     "variant": "main",
+     "fit_years": [
+      2005,
+      2016
+     ],
+     "post_years": [
+      2018,
+      2023
+     ],
+     "base": [
+      2014,
+      2016
+     ],
+     "treated_units": 55,
+     "donors": 2002,
+     "donor_exclusions": {
+      "sealed": 61,
+      "no_centroid": 26,
+      "incomplete_record": 82,
+      "reform_in_window": 155,
+      "below_min_level": 699,
+      "neighbour": 5
+     },
+     "treated_pre_mean_units_per_year": 52975.0,
+     "sc": {
+      "effect_share": -0.019,
+      "effect_units": -6046.1,
+      "ci_90_share": [
+       -0.194,
+       0.2137
+      ],
+      "ci_90_units": [
+       -61662.9,
+       67924.5
+      ],
+      "rmspe_pre": 0.0153,
+      "converged": true,
+      "gap_by_year": {
+       "2005": 0.0238,
+       "2006": -0.0167,
+       "2007": 0.0145,
+       "2008": -0.0278,
+       "2009": 0.0086,
+       "2010": 0.0028,
+       "2011": -0.0112,
+       "2012": -0.0206,
+       "2013": -0.0002,
+       "2014": 0.0156,
+       "2015": 0.0002,
+       "2016": 0.011,
+       "2018": 0.033,
+       "2019": 0.051,
+       "2020": -0.0836,
+       "2021": -0.1328,
+       "2022": 0.0322,
+       "2023": -0.0138
+      },
+      "placebo": {
+       "n_placebo_units": 22,
+       "band_x_treated_level": [
+        0.2,
+        5.0
+       ],
+       "dates": [
+        "real",
+        "fake_2013",
+        "fake_2014"
+       ],
+       "n_elements": 68,
+       "n_dropped": {
+        "error": 0,
+        "not_converged": 0
+       },
+       "prefit_cut": 0.1,
+       "p": 0.8261,
+       "band_90": [
+        -0.2327,
+        0.175
+       ],
+       "outside_band": false,
+       "n_eligible": 68,
+       "ci_90": [
+        -0.194,
+        0.2137
+       ],
+       "separates": false,
+       "p_space_only": 0.9565,
+       "n_space": 22,
+       "p_treated_fake_dates": 1.0,
+       "n_treated_fake_dates": 2
+      }
+     },
+     "did": {
+      "effect_mean_post_att": 0.0057,
+      "pre_trend_rms": 0.2931,
+      "max_abs_pre_att": 0.4448,
+      "min_abs_post_att": 0.0229,
+      "post_same_sign": false,
+      "att_by_year": {
+       "2005": 0.4448,
+       "2006": 0.1681,
+       "2007": 0.0246,
+       "2008": -0.2793,
+       "2009": -0.324,
+       "2010": -0.2974,
+       "2011": -0.3264,
+       "2012": -0.339,
+       "2013": -0.2312,
+       "2018": 0.1197,
+       "2019": 0.1344,
+       "2020": -0.0352,
+       "2021": 0.0229,
+       "2022": -0.0707,
+       "2023": -0.1369
+      },
+      "placebo": {
+       "prefit_cut": 0.5862,
+       "p": 0.9706,
+       "band_90": [
+        -0.2315,
+        0.3263
+       ],
+       "outside_band": false,
+       "n_eligible": 67,
+       "ci_90": [
+        -0.3206,
+        0.2372
+       ],
+       "separates": false
+      }
+     },
+     "leave_one_out": {
+      "sc": {
+       "n": 131,
+       "range": [
+        -0.0757,
+        -0.0025
+       ],
+       "sign_stable": true
+      },
+      "did": {
+       "n": 40,
+       "range": [
+        -0.0085,
+        0.0257
+       ],
+       "sign_stable": false
+      }
+     },
+     "conditions": {
+      "a_prefit": true,
+      "b_pretrend": false,
+      "c_placebo": false,
+      "d_leave_one_out": false
+     }
+    },
+    "anticipation_free": {
+     "case": "ca_adu_2017",
+     "variant": "anticipation_free",
+     "fit_years": [
+      2005,
+      2015
+     ],
+     "post_years": [
+      2018,
+      2023
+     ],
+     "base": [
+      2013,
+      2015
+     ],
+     "treated_units": 55,
+     "donors": 2002,
+     "donor_exclusions": {
+      "sealed": 61,
+      "no_centroid": 26,
+      "incomplete_record": 82,
+      "reform_in_window": 155,
+      "below_min_level": 699,
+      "neighbour": 5
+     },
+     "treated_pre_mean_units_per_year": 53218.9,
+     "sc": {
+      "effect_share": -0.211,
+      "effect_units": -67368.6,
+      "ci_90_share": [
+       -0.4066,
+       0.0697
+      ],
+      "ci_90_units": [
+       -129832.9,
+       22256.1
+      ],
+      "rmspe_pre": 0.0151,
+      "converged": true,
+      "gap_by_year": {
+       "2005": 0.0233,
+       "2006": -0.0152,
+       "2007": 0.0153,
+       "2008": -0.0273,
+       "2009": 0.0098,
+       "2010": 0.0064,
+       "2011": -0.0176,
+       "2012": -0.0078,
+       "2013": -0.0056,
+       "2014": 0.0059,
+       "2015": 0.0129,
+       "2018": -0.0105,
+       "2019": -0.0824,
+       "2020": -0.2612,
+       "2021": -0.496,
+       "2022": -0.21,
+       "2023": -0.2056
+      },
+      "placebo": {
+       "n_placebo_units": 22,
+       "band_x_treated_level": [
+        0.2,
+        5.0
+       ],
+       "dates": [
+        "real",
+        "fake_2013"
+       ],
+       "n_elements": 45,
+       "n_dropped": {
+        "error": 0,
+        "not_converged": 0
+       },
+       "prefit_cut": 0.1,
+       "p": 0.1739,
+       "band_90": [
+        -0.2807,
+        0.1957
+       ],
+       "outside_band": false,
+       "n_eligible": 45,
+       "ci_90": [
+        -0.4066,
+        0.0697
+       ],
+       "separates": false,
+       "p_space_only": 0.3478,
+       "n_space": 22,
+       "p_treated_fake_dates": 0.5,
+       "n_treated_fake_dates": 1
+      }
+     },
+     "did": {
+      "effect_mean_post_att": 0.1257,
+      "pre_trend_rms": 0.2766,
+      "max_abs_pre_att": 0.5648,
+      "min_abs_post_att": 0.0168,
+      "post_same_sign": false,
+      "att_by_year": {
+       "2005": 0.5648,
+       "2006": 0.2881,
+       "2007": 0.1446,
+       "2008": -0.1593,
+       "2009": -0.204,
+       "2010": -0.1773,
+       "2011": -0.2063,
+       "2012": -0.219,
+       "2018": 0.2397,
+       "2019": 0.2545,
+       "2020": 0.0849,
+       "2021": 0.1429,
+       "2022": 0.0493,
+       "2023": -0.0168
+      },
+      "placebo": {
+       "prefit_cut": 0.5531,
+       "p": 0.6136,
+       "band_90": [
+        -0.2779,
+        0.5022
+       ],
+       "outside_band": false,
+       "n_eligible": 43,
+       "ci_90": [
+        -0.3764,
+        0.4036
+       ],
+       "separates": false
+      }
+     },
+     "leave_one_out": {
+      "sc": {
+       "n": 130,
+       "range": [
+        -0.2456,
+        -0.0755
+       ],
+       "sign_stable": true
+      },
+      "did": {
+       "n": 40,
+       "range": [
+        0.11,
+        0.151
+       ],
+       "sign_stable": true
+      }
+     },
+     "conditions": {
+      "a_prefit": true,
+      "b_pretrend": false,
+      "c_placebo": false,
+      "d_leave_one_out": true
+     }
+    }
+   }
+  },
+  "nh_adu_2017": {
+   "pool": "adu",
+   "window_note": "SB 146 in force 2017-06-01 (2017 transition); 2025 not used (HB 577)",
+   "verdict": {
+    "separates": false,
+    "label": "inconclusive — no attribution",
+    "failed_conditions": {
+     "main": [
+      "b_pretrend",
+      "c_placebo"
+     ],
+     "anticipation_free": [
+      "b_pretrend",
+      "c_placebo"
+     ]
+    }
+   },
+   "variants": {
+    "main": {
+     "case": "nh_adu_2017",
+     "variant": "main",
+     "fit_years": [
+      2005,
+      2016
+     ],
+     "post_years": [
+      2018,
+      2024
+     ],
+     "base": [
+      2014,
+      2016
+     ],
+     "treated_units": 10,
+     "donors": 1944,
+     "donor_exclusions": {
+      "sealed": 61,
+      "no_centroid": 26,
+      "incomplete_record": 140,
+      "reform_in_window": 215,
+      "below_min_level": 683,
+      "neighbour": 9
+     },
+     "treated_pre_mean_units_per_year": 2802.6,
+     "sc": {
+      "effect_share": -0.1169,
+      "effect_units": -2294.1,
+      "ci_90_share": [
+       -0.338,
+       0.1025
+      ],
+      "ci_90_units": [
+       -6630.9,
+       2010.9
+      ],
+      "rmspe_pre": 0.0111,
+      "converged": true,
+      "gap_by_year": {
+       "2005": 0.0088,
+       "2006": -0.0078,
+       "2007": -0.0045,
+       "2008": -0.0014,
+       "2009": -0.0137,
+       "2010": 0.0275,
+       "2011": -0.0062,
+       "2012": -0.0088,
+       "2013": -0.0091,
+       "2014": 0.0043,
+       "2015": -0.0013,
+       "2016": 0.0121,
+       "2018": -0.0548,
+       "2019": -0.0403,
+       "2020": -0.1666,
+       "2021": -0.124,
+       "2022": -0.1218,
+       "2023": -0.0966,
+       "2024": -0.2145
+      },
+      "placebo": {
+       "n_placebo_units": 25,
+       "band_x_treated_level": [
+        0.2,
+        5.0
+       ],
+       "dates": [
+        "real",
+        "fake_2013",
+        "fake_2014"
+       ],
+       "n_elements": 77,
+       "n_dropped": {
+        "error": 0,
+        "not_converged": 0
+       },
+       "prefit_cut": 0.1,
+       "p": 0.2987,
+       "band_90": [
+        -0.2194,
+        0.2211
+       ],
+       "outside_band": false,
+       "n_eligible": 76,
+       "ci_90": [
+        -0.338,
+        0.1025
+       ],
+       "separates": false,
+       "p_space_only": 0.6,
+       "n_space": 24,
+       "p_treated_fake_dates": 0.3333,
+       "n_treated_fake_dates": 2
+      }
+     },
+     "did": {
+      "effect_mean_post_att": 0.0805,
+      "pre_trend_rms": 0.105,
+      "max_abs_pre_att": 0.2108,
+      "min_abs_post_att": 0.0305,
+      "post_same_sign": true,
+      "att_by_year": {
+       "2005": 0.2108,
+       "2006": 0.0759,
+       "2007": 0.0429,
+       "2008": -0.0364,
+       "2009": -0.0884,
+       "2010": 0.0536,
+       "2011": -0.0526,
+       "2012": -0.1664,
+       "2013": -0.0685,
+       "2018": 0.0305,
+       "2019": 0.0473,
+       "2020": 0.0662,
+       "2021": 0.1308,
+       "2022": 0.1296,
+       "2023": 0.1023,
+       "2024": 0.0568
+      },
+      "placebo": {
+       "prefit_cut": 0.21,
+       "p": 0.6098,
+       "band_90": [
+        -0.2591,
+        0.1504
+       ],
+       "outside_band": false,
+       "n_eligible": 40,
+       "ci_90": [
+        -0.0698,
+        0.3396
+       ],
+       "separates": false
+      }
+     },
+     "leave_one_out": {
+      "sc": {
+       "n": 57,
+       "range": [
+        -0.1608,
+        -0.0949
+       ],
+       "sign_stable": true
+      },
+      "did": {
+       "n": 38,
+       "range": [
+        0.0654,
+        0.1023
+       ],
+       "sign_stable": true
+      }
+     },
+     "conditions": {
+      "a_prefit": true,
+      "b_pretrend": false,
+      "c_placebo": false,
+      "d_leave_one_out": true
+     }
+    },
+    "anticipation_free": {
+     "case": "nh_adu_2017",
+     "variant": "anticipation_free",
+     "fit_years": [
+      2005,
+      2015
+     ],
+     "post_years": [
+      2018,
+      2024
+     ],
+     "base": [
+      2013,
+      2015
+     ],
+     "treated_units": 10,
+     "donors": 1944,
+     "donor_exclusions": {
+      "sealed": 61,
+      "no_centroid": 26,
+      "incomplete_record": 140,
+      "reform_in_window": 215,
+      "below_min_level": 683,
+      "neighbour": 9
+     },
+     "treated_pre_mean_units_per_year": 2813.7,
+     "sc": {
+      "effect_share": -0.066,
+      "effect_units": -1299.8,
+      "ci_90_share": [
+       -0.3738,
+       0.2823
+      ],
+      "ci_90_units": [
+       -7362.4,
+       5560.2
+      ],
+      "rmspe_pre": 0.0091,
+      "converged": true,
+      "gap_by_year": {
+       "2005": 0.0075,
+       "2006": -0.0074,
+       "2007": 0.0049,
+       "2008": 0.0012,
+       "2009": -0.0172,
+       "2010": 0.0189,
+       "2011": -0.0058,
+       "2012": -0.0074,
+       "2013": -0.0009,
+       "2014": 0.0049,
+       "2015": 0.0015,
+       "2018": -0.0143,
+       "2019": -0.0006,
+       "2020": -0.0443,
+       "2021": -0.0411,
+       "2022": -0.0744,
+       "2023": -0.082,
+       "2024": -0.2052
+      },
+      "placebo": {
+       "n_placebo_units": 25,
+       "band_x_treated_level": [
+        0.2,
+        5.0
+       ],
+       "dates": [
+        "real",
+        "fake_2013"
+       ],
+       "n_elements": 51,
+       "n_dropped": {
+        "error": 0,
+        "not_converged": 0
+       },
+       "prefit_cut": 0.1,
+       "p": 0.6346,
+       "band_90": [
+        -0.3483,
+        0.3078
+       ],
+       "outside_band": false,
+       "n_eligible": 51,
+       "ci_90": [
+        -0.3738,
+        0.2823
+       ],
+       "separates": false,
+       "p_space_only": 0.7308,
+       "n_space": 25,
+       "p_treated_fake_dates": 0.5,
+       "n_treated_fake_dates": 1
+      }
+     },
+     "did": {
+      "effect_mean_post_att": 0.1228,
+      "pre_trend_rms": 0.1184,
+      "max_abs_pre_att": 0.253,
+      "min_abs_post_att": 0.0728,
+      "post_same_sign": true,
+      "att_by_year": {
+       "2005": 0.253,
+       "2006": 0.1182,
+       "2007": 0.0852,
+       "2008": 0.0059,
+       "2009": -0.0461,
+       "2010": 0.0958,
+       "2011": -0.0104,
+       "2012": -0.1242,
+       "2018": 0.0728,
+       "2019": 0.0895,
+       "2020": 0.1085,
+       "2021": 0.173,
+       "2022": 0.1719,
+       "2023": 0.1445,
+       "2024": 0.0991
+      },
+      "placebo": {
+       "prefit_cut": 0.2368,
+       "p": 0.5,
+       "band_90": [
+        -0.3027,
+        0.1646
+       ],
+       "outside_band": false,
+       "n_eligible": 33,
+       "ci_90": [
+        -0.0418,
+        0.4255
+       ],
+       "separates": false
+      }
+     },
+     "leave_one_out": {
+      "sc": {
+       "n": 64,
+       "range": [
+        -0.1962,
+        -0.053
+       ],
+       "sign_stable": true
+      },
+      "did": {
+       "n": 38,
+       "range": [
+        0.1061,
+        0.15
+       ],
+       "sign_stable": true
+      }
+     },
+     "conditions": {
+      "a_prefit": true,
+      "b_pretrend": false,
+      "c_placebo": false,
+      "d_leave_one_out": true
+     }
+    }
+   }
+  },
+  "mpls_2040_2019": {
+   "pool": "missing_middle",
+   "window_note": "Hennepin County (Minneapolis about a third of its homes); 2019 gap (adopted 2018-12, in force 2020-01-01); the 2022–24 court injunction acts inside the window",
+   "verdict": {
+    "separates": false,
+    "label": "inconclusive — no attribution",
+    "failed_conditions": {
+     "main": [
+      "a_prefit",
+      "b_pretrend",
+      "c_placebo"
+     ],
+     "anticipation_free": [
+      "a_prefit",
+      "b_pretrend",
+      "c_placebo"
+     ]
+    }
+   },
+   "variants": {
+    "main": {
+     "case": "mpls_2040_2019",
+     "variant": "main",
+     "fit_years": [
+      2005,
+      2018
+     ],
+     "post_years": [
+      2020,
+      2025
+     ],
+     "base": [
+      2016,
+      2018
+     ],
+     "treated_units": 1,
+     "donors": 493,
+     "donor_exclusions": {
+      "sealed": 61,
+      "no_centroid": 26,
+      "incomplete_record": 140,
+      "reform_in_window": 253,
+      "below_min_level": 2110,
+      "neighbour": 4
+     },
+     "treated_pre_mean_units_per_year": 37.6,
+     "sc": {
+      "effect_share": 1.5255,
+      "effect_units": 343.9,
+      "ci_90_share": [
+       -0.32,
+       3.2703
+      ],
+      "ci_90_units": [
+       -72.1,
+       737.2
+      ],
+      "rmspe_pre": 0.1088,
+      "converged": true,
+      "gap_by_year": {
+       "2005": -0.0603,
+       "2006": 0.107,
+       "2007": -0.1043,
+       "2008": 0.1886,
+       "2009": -0.0552,
+       "2010": 0.0695,
+       "2011": -0.1424,
+       "2012": -0.0116,
+       "2013": -0.0152,
+       "2014": 0.06,
+       "2015": -0.1973,
+       "2016": -0.0722,
+       "2017": 0.0992,
+       "2018": 0.1342,
+       "2020": 0.8549,
+       "2021": 0.5426,
+       "2022": 1.8308,
+       "2023": 1.1151,
+       "2024": 2.1215,
+       "2025": 2.6878
+      },
+      "placebo": {
+       "n_placebo_units": 470,
+       "band_x_treated_level": [
+        0.2,
+        5.0
+       ],
+       "dates": [
+        "real",
+        "fake_2013",
+        "fake_2014",
+        "fake_2015",
+        "fake_2016"
+       ],
+       "n_elements": 2354,
+       "n_dropped": {
+        "error": 0,
+        "not_converged": 0
+       },
+       "prefit_cut": 0.2176,
+       "p": 0.1337,
+       "band_90": [
+        -1.7448,
+        1.8454
+       ],
+       "outside_band": false,
+       "n_eligible": 1502,
+       "ci_90": [
+        -0.32,
+        3.2703
+       ],
+       "separates": false,
+       "p_space_only": 0.2013,
+       "n_space": 153,
+       "p_treated_fake_dates": 0.2,
+       "n_treated_fake_dates": 4
+      }
+     },
+     "did": {
+      "effect_mean_post_att": 0.6097,
+      "pre_trend_rms": 0.6786,
+      "max_abs_pre_att": 1.5236,
+      "min_abs_post_att": 0.3392,
+      "post_same_sign": true,
+      "att_by_year": {
+       "2005": -0.3781,
+       "2006": -0.3815,
+       "2007": -0.5493,
+       "2008": -0.007,
+       "2009": -0.1465,
+       "2010": -0.2746,
+       "2011": -1.5236,
+       "2012": -0.9382,
+       "2013": -0.4369,
+       "2014": -0.4542,
+       "2015": -0.8831,
+       "2020": 0.3392,
+       "2021": 0.4523,
+       "2022": 0.6729,
+       "2023": 0.4233,
+       "2024": 0.711,
+       "2025": 1.0598
+      },
+      "placebo": {
+       "prefit_cut": 1.3573,
+       "p": 0.5029,
+       "band_90": [
+        -1.741,
+        1.5405
+       ],
+       "outside_band": false,
+       "n_eligible": 1224,
+       "ci_90": [
+        -0.9308,
+        2.3508
+       ],
+       "separates": false
+      }
+     },
+     "leave_one_out": {
+      "sc": {
+       "n": 10,
+       "range": [
+        1.3072,
+        1.7853
+       ],
+       "sign_stable": true
+      },
+      "did": {
+       "n": 36,
+       "range": [
+        0.5789,
+        0.631
+       ],
+       "sign_stable": true
+      }
+     },
+     "conditions": {
+      "a_prefit": false,
+      "b_pretrend": false,
+      "c_placebo": false,
+      "d_leave_one_out": true
+     }
+    },
+    "anticipation_free": {
+     "case": "mpls_2040_2019",
+     "variant": "anticipation_free",
+     "fit_years": [
+      2005,
+      2017
+     ],
+     "post_years": [
+      2020,
+      2025
+     ],
+     "base": [
+      2015,
+      2017
+     ],
+     "treated_units": 1,
+     "donors": 493,
+     "donor_exclusions": {
+      "sealed": 61,
+      "no_centroid": 26,
+      "incomplete_record": 140,
+      "reform_in_window": 253,
+      "below_min_level": 2110,
+      "neighbour": 4
+     },
+     "treated_pre_mean_units_per_year": 34.2,
+     "sc": {
+      "effect_share": 1.329,
+      "effect_units": 272.3,
+      "ci_90_share": [
+       -0.5799,
+       3.3498
+      ],
+      "ci_90_units": [
+       -118.8,
+       686.5
+      ],
+      "rmspe_pre": 0.1239,
+      "converged": true,
+      "gap_by_year": {
+       "2005": -0.0528,
+       "2006": 0.0116,
+       "2007": -0.0588,
+       "2008": 0.2234,
+       "2009": 0.1246,
+       "2010": 0.0463,
+       "2011": -0.2044,
+       "2012": -0.0806,
+       "2013": -0.1309,
+       "2014": 0.1556,
+       "2015": -0.1194,
+       "2016": -0.0522,
+       "2017": 0.1375,
+       "2020": 0.5584,
+       "2021": 0.414,
+       "2022": 1.3941,
+       "2023": 0.3215,
+       "2024": 2.1133,
+       "2025": 3.1727
+      },
+      "placebo": {
+       "n_placebo_units": 467,
+       "band_x_treated_level": [
+        0.2,
+        5.0
+       ],
+       "dates": [
+        "real",
+        "fake_2013",
+        "fake_2014",
+        "fake_2015"
+       ],
+       "n_elements": 1871,
+       "n_dropped": {
+        "error": 0,
+        "not_converged": 0
+       },
+       "prefit_cut": 0.2477,
+       "p": 0.1765,
+       "band_90": [
+        -2.0208,
+        1.9089
+       ],
+       "outside_band": false,
+       "n_eligible": 1359,
+       "ci_90": [
+        -0.5799,
+        3.3498
+       ],
+       "separates": false,
+       "p_space_only": 0.2545,
+       "n_space": 223,
+       "p_treated_fake_dates": 0.25,
+       "n_treated_fake_dates": 3
+      }
+     },
+     "did": {
+      "effect_mean_post_att": 1.1185,
+      "pre_trend_rms": 0.4117,
+      "max_abs_pre_att": 1.0149,
+      "min_abs_post_att": 0.848,
+      "post_same_sign": true,
+      "att_by_year": {
+       "2005": 0.1307,
+       "2006": 0.1273,
+       "2007": -0.0406,
+       "2008": 0.5018,
+       "2009": 0.3623,
+       "2010": 0.2342,
+       "2011": -1.0149,
+       "2012": -0.4295,
+       "2013": 0.0718,
+       "2014": 0.0546,
+       "2020": 0.848,
+       "2021": 0.961,
+       "2022": 1.1816,
+       "2023": 0.9321,
+       "2024": 1.2198,
+       "2025": 1.5685
+      },
+      "placebo": {
+       "prefit_cut": 0.8235,
+       "p": 0.1887,
+       "band_90": [
+        -1.8013,
+        0.9245
+       ],
+       "outside_band": true,
+       "n_eligible": 407,
+       "ci_90": [
+        0.194,
+        2.9198
+       ],
+       "separates": false
+      }
+     },
+     "leave_one_out": {
+      "sc": {
+       "n": 9,
+       "range": [
+        1.1372,
+        1.4379
+       ],
+       "sign_stable": true
+      },
+      "did": {
+       "n": 36,
+       "range": [
+        1.0831,
+        1.1491
+       ],
+       "sign_stable": true
+      }
+     },
+     "conditions": {
+      "a_prefit": false,
+      "b_pretrend": false,
+      "c_placebo": false,
+      "d_leave_one_out": true
+     }
+    }
+   }
+  },
+  "portland_rip_2020": {
+   "pool": "missing_middle",
+   "window_note": "Multnomah County; 2020 gap (adopted 2020-08, in force 2021-08); Oregon HB 2001 acts in the same years statewide",
+   "verdict": {
+    "separates": false,
+    "label": "inconclusive — no attribution",
+    "failed_conditions": {
+     "main": [
+      "a_prefit",
+      "b_pretrend",
+      "c_placebo"
+     ],
+     "anticipation_free": [
+      "b_pretrend",
+      "c_placebo"
+     ]
+    }
+   },
+   "variants": {
+    "main": {
+     "case": "portland_rip_2020",
+     "variant": "main",
+     "fit_years": [
+      2005,
+      2019
+     ],
+     "post_years": [
+      2021,
+      2025
+     ],
+     "base": [
+      2017,
+      2019
+     ],
+     "treated_units": 1,
+     "donors": 498,
+     "donor_exclusions": {
+      "sealed": 61,
+      "no_centroid": 26,
+      "incomplete_record": 140,
+      "reform_in_window": 253,
+      "below_min_level": 2109,
+      "neighbour": 0
+     },
+     "treated_pre_mean_units_per_year": 154.1,
+     "sc": {
+      "effect_share": -0.616,
+      "effect_units": -474.7,
+      "ci_90_share": [
+       -2.4369,
+       0.7108
+      ],
+      "ci_90_units": [
+       -1878.0,
+       547.8
+      ],
+      "rmspe_pre": 0.1074,
+      "converged": true,
+      "gap_by_year": {
+       "2005": 0.0705,
+       "2006": -0.1337,
+       "2007": 0.2164,
+       "2008": 0.1694,
+       "2009": -0.0753,
+       "2010": -0.1373,
+       "2011": 0.0793,
+       "2012": -0.0842,
+       "2013": -0.0286,
+       "2014": -0.092,
+       "2015": 0.0187,
+       "2016": -0.1417,
+       "2017": 0.0372,
+       "2018": 0.0659,
+       "2019": 0.0353,
+       "2021": -0.8377,
+       "2022": -0.7872,
+       "2023": -0.4159,
+       "2024": -0.4499,
+       "2025": -0.5892
+      },
+      "placebo": {
+       "n_placebo_units": 180,
+       "band_x_treated_level": [
+        0.2,
+        5.0
+       ],
+       "dates": [
+        "real",
+        "fake_2013",
+        "fake_2014",
+        "fake_2015",
+        "fake_2016",
+        "fake_2017"
+       ],
+       "n_elements": 1085,
+       "n_dropped": {
+        "error": 0,
+        "not_converged": 0
+       },
+       "prefit_cut": 0.2148,
+       "p": 0.3524,
+       "band_90": [
+        -1.3268,
+        1.8209
+       ],
+       "outside_band": false,
+       "n_eligible": 819,
+       "ci_90": [
+        -2.4369,
+        0.7108
+       ],
+       "separates": false,
+       "p_space_only": 0.4731,
+       "n_space": 92,
+       "p_treated_fake_dates": 0.3333,
+       "n_treated_fake_dates": 5
+      }
+     },
+     "did": {
+      "effect_mean_post_att": -1.025,
+      "pre_trend_rms": 0.5906,
+      "max_abs_pre_att": 0.9819,
+      "min_abs_post_att": 0.7011,
+      "post_same_sign": true,
+      "att_by_year": {
+       "2005": -0.0285,
+       "2006": -0.3088,
+       "2007": -0.0397,
+       "2008": -0.4301,
+       "2009": -0.8349,
+       "2010": -0.9819,
+       "2011": -0.6224,
+       "2012": -0.9457,
+       "2013": -0.354,
+       "2014": -0.3397,
+       "2015": -0.0073,
+       "2016": -0.8484,
+       "2021": -0.7011,
+       "2022": -1.4041,
+       "2023": -0.9528,
+       "2024": -0.8511,
+       "2025": -1.2159
+      },
+      "placebo": {
+       "prefit_cut": 1.1812,
+       "p": 0.1622,
+       "band_90": [
+        -1.2829,
+        1.28
+       ],
+       "outside_band": false,
+       "n_eligible": 597,
+       "ci_90": [
+        -2.305,
+        0.2579
+       ],
+       "separates": false
+      }
+     },
+     "leave_one_out": {
+      "sc": {
+       "n": 8,
+       "range": [
+        -0.7859,
+        -0.4623
+       ],
+       "sign_stable": true
+      },
+      "did": {
+       "n": 36,
+       "range": [
+        -1.0457,
+        -1.0058
+       ],
+       "sign_stable": true
+      }
+     },
+     "conditions": {
+      "a_prefit": false,
+      "b_pretrend": false,
+      "c_placebo": false,
+      "d_leave_one_out": true
+     }
+    },
+    "anticipation_free": {
+     "case": "portland_rip_2020",
+     "variant": "anticipation_free",
+     "fit_years": [
+      2005,
+      2017
+     ],
+     "post_years": [
+      2021,
+      2025
+     ],
+     "base": [
+      2015,
+      2017
+     ],
+     "treated_units": 1,
+     "donors": 498,
+     "donor_exclusions": {
+      "sealed": 61,
+      "no_centroid": 26,
+      "incomplete_record": 140,
+      "reform_in_window": 253,
+      "below_min_level": 2109,
+      "neighbour": 0
+     },
+     "treated_pre_mean_units_per_year": 147.2,
+     "sc": {
+      "effect_share": -0.5896,
+      "effect_units": -434.1,
+      "ci_90_share": [
+       -2.3399,
+       0.9097
+      ],
+      "ci_90_units": [
+       -1722.5,
+       669.7
+      ],
+      "rmspe_pre": 0.0996,
+      "converged": true,
+      "gap_by_year": {
+       "2005": 0.0317,
+       "2006": -0.0688,
+       "2007": 0.0559,
+       "2008": 0.1307,
+       "2009": -0.0383,
+       "2010": -0.0871,
+       "2011": 0.0753,
+       "2012": -0.0148,
+       "2013": -0.0913,
+       "2014": -0.0869,
+       "2015": 0.0668,
+       "2016": -0.1702,
+       "2017": 0.1969,
+       "2021": -0.6456,
+       "2022": -0.7543,
+       "2023": -0.3951,
+       "2024": -0.516,
+       "2025": -0.6372
+      },
+      "placebo": {
+       "n_placebo_units": 185,
+       "band_x_treated_level": [
+        0.2,
+        5.0
+       ],
+       "dates": [
+        "real",
+        "fake_2013",
+        "fake_2014",
+        "fake_2015"
+       ],
+       "n_elements": 743,
+       "n_dropped": {
+        "error": 0,
+        "not_converged": 0
+       },
+       "prefit_cut": 0.1992,
+       "p": 0.3889,
+       "band_90": [
+        -1.4994,
+        1.7503
+       ],
+       "outside_band": false,
+       "n_eligible": 575,
+       "ci_90": [
+        -2.3399,
+        0.9097
+       ],
+       "separates": false,
+       "p_space_only": 0.5556,
+       "n_space": 107,
+       "p_treated_fake_dates": 0.25,
+       "n_treated_fake_dates": 3
+      }
+     },
+     "did": {
+      "effect_mean_post_att": -0.6946,
+      "pre_trend_rms": 0.3646,
+      "max_abs_pre_att": 0.6514,
+      "min_abs_post_att": 0.3707,
+      "post_same_sign": true,
+      "att_by_year": {
+       "2005": 0.302,
+       "2006": 0.0217,
+       "2007": 0.2907,
+       "2008": -0.0997,
+       "2009": -0.5044,
+       "2010": -0.6514,
+       "2011": -0.292,
+       "2012": -0.6152,
+       "2013": -0.0236,
+       "2014": -0.0092,
+       "2021": -0.3707,
+       "2022": -1.0737,
+       "2023": -0.6224,
+       "2024": -0.5206,
+       "2025": -0.8854
+      },
+      "placebo": {
+       "prefit_cut": 0.7292,
+       "p": 0.2368,
+       "band_90": [
+        -1.2852,
+        0.8473
+       ],
+       "outside_band": false,
+       "n_eligible": 227,
+       "ci_90": [
+        -1.5418,
+        0.5907
+       ],
+       "separates": false
+      }
+     },
+     "leave_one_out": {
+      "sc": {
+       "n": 8,
+       "range": [
+        -0.5802,
+        -0.3787
+       ],
+       "sign_stable": true
+      },
+      "did": {
+       "n": 36,
+       "range": [
+        -0.7283,
+        -0.6633
+       ],
+       "sign_stable": true
+      }
+     },
+     "conditions": {
+      "a_prefit": true,
+      "b_pretrend": false,
+      "c_placebo": false,
+      "d_leave_one_out": true
+     }
+    }
+   }
+  },
+  "austin_home_2023": {
+   "pool": "missing_middle",
+   "window_note": "Travis County; 2024–25 is every outcome year there is (no longer window possible); Phase 2 and the parking repeal act in the same years",
+   "verdict": {
+    "separates": false,
+    "label": "inconclusive — no attribution",
+    "failed_conditions": {
+     "main": [
+      "a_prefit",
+      "b_pretrend",
+      "c_placebo",
+      "d_leave_one_out"
+     ],
+     "anticipation_free": [
+      "a_prefit",
+      "b_pretrend",
+      "c_placebo",
+      "d_leave_one_out"
+     ]
+    }
+   },
+   "variants": {
+    "main": {
+     "case": "austin_home_2023",
+     "variant": "main",
+     "fit_years": [
+      2005,
+      2023
+     ],
+     "post_years": [
+      2024,
+      2025
+     ],
+     "base": [
+      2021,
+      2023
+     ],
+     "treated_units": 1,
+     "donors": 529,
+     "donor_exclusions": {
+      "sealed": 61,
+      "no_centroid": 26,
+      "incomplete_record": 140,
+      "reform_in_window": 253,
+      "below_min_level": 2073,
+      "neighbour": 5
+     },
+     "treated_pre_mean_units_per_year": 312.1,
+     "sc": {
+      "effect_share": -1.1157,
+      "effect_units": -696.4,
+      "ci_90_share": [
+       -2.9131,
+       0.1304
+      ],
+      "ci_90_units": [
+       -1818.4,
+       81.4
+      ],
+      "rmspe_pre": 0.2112,
+      "converged": true,
+      "gap_by_year": {
+       "2005": -0.1726,
+       "2006": 0.3348,
+       "2007": 0.1004,
+       "2008": -0.1661,
+       "2009": -0.207,
+       "2010": 0.4587,
+       "2011": -0.2224,
+       "2012": -0.2203,
+       "2013": 0.0827,
+       "2014": -0.0145,
+       "2015": 0.2689,
+       "2016": -0.2661,
+       "2017": -0.2115,
+       "2018": -0.2144,
+       "2019": 0.0329,
+       "2020": 0.0882,
+       "2021": 0.2457,
+       "2022": 0.0806,
+       "2023": 0.002,
+       "2024": -1.7962,
+       "2025": -0.4352
+      },
+      "placebo": {
+       "n_placebo_units": 91,
+       "band_x_treated_level": [
+        0.2,
+        5.0
+       ],
+       "dates": [
+        "real",
+        "fake_2013",
+        "fake_2014",
+        "fake_2015",
+        "fake_2016",
+        "fake_2017",
+        "fake_2018",
+        "fake_2019",
+        "fake_2020",
+        "fake_2021",
+        "fake_2022"
+       ],
+       "n_elements": 1011,
+       "n_dropped": {
+        "error": 0,
+        "not_converged": 0
+       },
+       "prefit_cut": 0.4224,
+       "p": 0.1584,
+       "band_90": [
+        -1.2461,
+        1.7974
+       ],
+       "outside_band": false,
+       "n_eligible": 965,
+       "ci_90": [
+        -2.9131,
+        0.1304
+       ],
+       "separates": false,
+       "p_space_only": 0.1566,
+       "n_space": 82,
+       "p_treated_fake_dates": 0.1818,
+       "n_treated_fake_dates": 10
+      }
+     },
+     "did": {
+      "effect_mean_post_att": 0.0454,
+      "pre_trend_rms": 0.8828,
+      "max_abs_pre_att": 1.8354,
+      "min_abs_post_att": 0.3332,
+      "post_same_sign": false,
+      "att_by_year": {
+       "2005": -0.0347,
+       "2006": 0.3612,
+       "2007": 0.6079,
+       "2008": -0.1266,
+       "2009": -1.8354,
+       "2010": 0.3136,
+       "2011": -1.2244,
+       "2012": -1.6045,
+       "2013": 0.5586,
+       "2014": 0.4804,
+       "2015": 0.4104,
+       "2016": -1.1683,
+       "2017": -1.0259,
+       "2018": -1.0464,
+       "2019": -0.2748,
+       "2020": -0.3352,
+       "2024": -0.3332,
+       "2025": 0.4241
+      },
+      "placebo": {
+       "prefit_cut": 1.7656,
+       "p": 0.9193,
+       "band_90": [
+        -1.1163,
+        1.3229
+       ],
+       "outside_band": false,
+       "n_eligible": 891,
+       "ci_90": [
+        -1.2774,
+        1.1617
+       ],
+       "separates": false
+      }
+     },
+     "leave_one_out": {
+      "sc": {
+       "n": 7,
+       "range": [
+        -2.4304,
+        0.5537
+       ],
+       "sign_stable": false
+      },
+      "did": {
+       "n": 36,
+       "range": [
+        0.016,
+        0.0627
+       ],
+       "sign_stable": true
+      }
+     },
+     "conditions": {
+      "a_prefit": false,
+      "b_pretrend": false,
+      "c_placebo": false,
+      "d_leave_one_out": false
+     }
+    },
+    "anticipation_free": {
+     "case": "austin_home_2023",
+     "variant": "anticipation_free",
+     "fit_years": [
+      2005,
+      2022
+     ],
+     "post_years": [
+      2024,
+      2025
+     ],
+     "base": [
+      2020,
+      2022
+     ],
+     "treated_units": 1,
+     "donors": 529,
+     "donor_exclusions": {
+      "sealed": 61,
+      "no_centroid": 26,
+      "incomplete_record": 140,
+      "reform_in_window": 253,
+      "below_min_level": 2073,
+      "neighbour": 5
+     },
+     "treated_pre_mean_units_per_year": 306.9,
+     "sc": {
+      "effect_share": -0.3343,
+      "effect_units": -205.2,
+      "ci_90_share": [
+       -1.9029,
+       0.9183
+      ],
+      "ci_90_units": [
+       -1168.2,
+       563.7
+      ],
+      "rmspe_pre": 0.2057,
+      "converged": true,
+      "gap_by_year": {
+       "2005": -0.1065,
+       "2006": 0.2827,
+       "2007": 0.1693,
+       "2008": -0.2093,
+       "2009": -0.2481,
+       "2010": 0.3899,
+       "2011": -0.2301,
+       "2012": -0.2595,
+       "2013": 0.0531,
+       "2014": 0.0978,
+       "2015": 0.2167,
+       "2016": -0.2145,
+       "2017": -0.122,
+       "2018": -0.1939,
+       "2019": 0.1268,
+       "2020": 0.0739,
+       "2021": 0.273,
+       "2022": -0.0994,
+       "2024": -0.919,
+       "2025": 0.2504
+      },
+      "placebo": {
+       "n_placebo_units": 90,
+       "band_x_treated_level": [
+        0.2,
+        5.0
+       ],
+       "dates": [
+        "real",
+        "fake_2013",
+        "fake_2014",
+        "fake_2015",
+        "fake_2016",
+        "fake_2017",
+        "fake_2018",
+        "fake_2019",
+        "fake_2020",
+        "fake_2021"
+       ],
+       "n_elements": 909,
+       "n_dropped": {
+        "error": 0,
+        "not_converged": 0
+       },
+       "prefit_cut": 0.4113,
+       "p": 0.5931,
+       "band_90": [
+        -1.2526,
+        1.5686
+       ],
+       "outside_band": false,
+       "n_eligible": 869,
+       "ci_90": [
+        -1.9029,
+        0.9183
+       ],
+       "separates": false,
+       "p_space_only": 0.6471,
+       "n_space": 84,
+       "p_treated_fake_dates": 0.5,
+       "n_treated_fake_dates": 9
+      }
+     },
+     "did": {
+      "effect_mean_post_att": 0.143,
+      "pre_trend_rms": 0.872,
+      "max_abs_pre_att": 1.7378,
+      "min_abs_post_att": 0.2356,
+      "post_same_sign": false,
+      "att_by_year": {
+       "2005": 0.0628,
+       "2006": 0.4588,
+       "2007": 0.7055,
+       "2008": -0.029,
+       "2009": -1.7378,
+       "2010": 0.4112,
+       "2011": -1.1268,
+       "2012": -1.5069,
+       "2013": 0.6561,
+       "2014": 0.578,
+       "2015": 0.508,
+       "2016": -1.0708,
+       "2017": -0.9283,
+       "2018": -0.9489,
+       "2019": -0.1772,
+       "2024": -0.2356,
+       "2025": 0.5216
+      },
+      "placebo": {
+       "prefit_cut": 1.744,
+       "p": 0.7935,
+       "band_90": [
+        -1.0809,
+        1.2588
+       ],
+       "outside_band": false,
+       "n_eligible": 793,
+       "ci_90": [
+        -1.1158,
+        1.2239
+       ],
+       "separates": false
+      }
+     },
+     "leave_one_out": {
+      "sc": {
+       "n": 10,
+       "range": [
+        -2.1802,
+        0.5683
+       ],
+       "sign_stable": false
+      },
+      "did": {
+       "n": 36,
+       "range": [
+        0.1118,
+        0.1598
+       ],
+       "sign_stable": true
+      }
+     },
+     "conditions": {
+      "a_prefit": false,
+      "b_pretrend": false,
+      "c_placebo": false,
+      "d_leave_one_out": false
+     }
+    }
+   }
+  },
+  "houston_lot_size_2013": {
+   "pool": "lot_size",
+   "window_note": "Harris County (Houston about half its 1-unit permits); 2012–13 gap; post window 2014–2025 (was 2014–2018); Hurricane Harvey 2017 inside the window",
+   "verdict": {
+    "separates": false,
+    "label": "inconclusive — no attribution",
+    "failed_conditions": {
+     "main": [
+      "b_pretrend",
+      "c_placebo"
+     ],
+     "anticipation_free": [
+      "b_pretrend",
+      "c_placebo"
+     ]
+    }
+   },
+   "variants": {
+    "main": {
+     "case": "houston_lot_size_2013",
+     "variant": "main",
+     "fit_years": [
+      2000,
+      2011
+     ],
+     "post_years": [
+      2014,
+      2025
+     ],
+     "base": [
+      2009,
+      2011
+     ],
+     "treated_units": 1,
+     "donors": 1964,
+     "donor_exclusions": {
+      "sealed": 61,
+      "no_centroid": 24,
+      "incomplete_record": 167,
+      "reform_in_window": 250,
+      "below_min_level": 611,
+      "neighbour": 10
+     },
+     "treated_pre_mean_units_per_year": 21161.6,
+     "sc": {
+      "effect_share": -0.2168,
+      "effect_units": -55051.0,
+      "ci_90_share": [
+       -0.7511,
+       0.1077
+      ],
+      "ci_90_units": [
+       -190733.6,
+       27349.2
+      ],
+      "rmspe_pre": 0.0138,
+      "converged": true,
+      "gap_by_year": {
+       "2000": -0.0247,
+       "2001": -0.003,
+       "2002": 0.0034,
+       "2003": 0.0191,
+       "2004": -0.0269,
+       "2005": 0.0038,
+       "2006": 0.0199,
+       "2007": -0.0072,
+       "2008": -0.0017,
+       "2009": 0.0068,
+       "2010": 0.0044,
+       "2011": 0.0061,
+       "2014": 0.137,
+       "2015": -0.0635,
+       "2016": -0.2249,
+       "2017": -0.2294,
+       "2018": -0.2583,
+       "2019": -0.2809,
+       "2020": -0.1945,
+       "2021": -0.4071,
+       "2022": -0.3737,
+       "2023": -0.1246,
+       "2024": -0.2809,
+       "2025": -0.3006
+      },
+      "placebo": {
+       "n_placebo_units": 39,
+       "band_x_treated_level": [
+        0.1333,
+        7.5
+       ],
+       "dates": [
+        "real",
+        "fake_2008",
+        "fake_2009"
+       ],
+       "n_elements": 119,
+       "n_dropped": {
+        "error": 0,
+        "not_converged": 0
+       },
+       "prefit_cut": 0.1,
+       "p": 0.2185,
+       "band_90": [
+        -0.3244,
+        0.5343
+       ],
+       "outside_band": false,
+       "n_eligible": 118,
+       "ci_90": [
+        -0.7511,
+        0.1077
+       ],
+       "separates": false,
+       "p_space_only": 0.5128,
+       "n_space": 38,
+       "p_treated_fake_dates": 0.3333,
+       "n_treated_fake_dates": 2
+      }
+     },
+     "did": {
+      "effect_mean_post_att": 0.1451,
+      "pre_trend_rms": 0.1676,
+      "max_abs_pre_att": 0.3098,
+      "min_abs_post_att": 0.0123,
+      "post_same_sign": false,
+      "att_by_year": {
+       "2000": -0.3098,
+       "2001": -0.2426,
+       "2002": -0.1947,
+       "2003": -0.0937,
+       "2004": -0.1779,
+       "2005": -0.051,
+       "2006": 0.0788,
+       "2007": -0.0184,
+       "2008": -0.1032,
+       "2014": 0.4186,
+       "2015": 0.2505,
+       "2016": 0.1136,
+       "2017": 0.1311,
+       "2018": 0.1702,
+       "2019": 0.1524,
+       "2020": 0.1966,
+       "2021": 0.1145,
+       "2022": 0.0123,
+       "2023": 0.1559,
+       "2024": 0.0943,
+       "2025": -0.0682
+      },
+      "placebo": {
+       "prefit_cut": 0.3353,
+       "p": 0.74,
+       "band_90": [
+        -1.0769,
+        0.7284
+       ],
+       "outside_band": false,
+       "n_eligible": 49,
+       "ci_90": [
+        -0.5833,
+        1.222
+       ],
+       "separates": false
+      }
+     },
+     "leave_one_out": {
+      "sc": {
+       "n": 6,
+       "range": [
+        -0.2832,
+        -0.181
+       ],
+       "sign_stable": true
+      },
+      "did": {
+       "n": 36,
+       "range": [
+        0.1254,
+        0.1726
+       ],
+       "sign_stable": true
+      }
+     },
+     "conditions": {
+      "a_prefit": true,
+      "b_pretrend": false,
+      "c_placebo": false,
+      "d_leave_one_out": true
+     }
+    },
+    "anticipation_free": {
+     "case": "houston_lot_size_2013",
+     "variant": "anticipation_free",
+     "fit_years": [
+      2000,
+      2008
+     ],
+     "post_years": [
+      2014,
+      2025
+     ],
+     "base": [
+      2006,
+      2008
+     ],
+     "treated_units": 1,
+     "donors": 1964,
+     "donor_exclusions": {
+      "sealed": 61,
+      "no_centroid": 24,
+      "incomplete_record": 167,
+      "reform_in_window": 250,
+      "below_min_level": 611,
+      "neighbour": 10
+     },
+     "treated_pre_mean_units_per_year": 24464.9,
+     "sc": {
+      "effect_share": -0.1001,
+      "effect_units": -29387.4,
+      "ci_90_share": [
+       -0.7273,
+       0.2114
+      ],
+      "ci_90_units": [
+       -213519.8,
+       62062.5
+      ],
+      "rmspe_pre": 0.0106,
+      "converged": true,
+      "gap_by_year": {
+       "2000": -0.0078,
+       "2001": 0.0061,
+       "2002": -0.0055,
+       "2003": 0.0118,
+       "2004": -0.0137,
+       "2005": -0.003,
+       "2006": 0.0212,
+       "2007": -0.0099,
+       "2008": 0.0008,
+       "2014": 0.1392,
+       "2015": -0.0074,
+       "2016": -0.1394,
+       "2017": -0.1434,
+       "2018": -0.1578,
+       "2019": -0.1222,
+       "2020": -0.0664,
+       "2021": -0.1998,
+       "2022": -0.1669,
+       "2023": 0.0112,
+       "2024": -0.1512,
+       "2025": -0.1971
+      },
+      "placebo": {
+       "n_placebo_units": 45,
+       "band_x_treated_level": [
+        0.1333,
+        7.5
+       ],
+       "dates": [
+        "real"
+       ],
+       "n_elements": 45,
+       "n_dropped": {
+        "error": 0,
+        "not_converged": 0
+       },
+       "prefit_cut": 0.1,
+       "p": 0.7174,
+       "band_90": [
+        -0.3115,
+        0.6272
+       ],
+       "outside_band": false,
+       "n_eligible": 45,
+       "ci_90": [
+        -0.7273,
+        0.2114
+       ],
+       "separates": false,
+       "p_space_only": 0.7174,
+       "n_space": 45,
+       "p_treated_fake_dates": 1.0,
+       "n_treated_fake_dates": 0
+      }
+     },
+     "did": {
+      "effect_mean_post_att": 0.1594,
+      "pre_trend_rms": 0.1855,
+      "max_abs_pre_att": 0.2955,
+      "min_abs_post_att": 0.0266,
+      "post_same_sign": false,
+      "att_by_year": {
+       "2000": -0.2955,
+       "2001": -0.2283,
+       "2002": -0.1804,
+       "2003": -0.0794,
+       "2004": -0.1636,
+       "2005": -0.0367,
+       "2014": 0.4329,
+       "2015": 0.2648,
+       "2016": 0.1279,
+       "2017": 0.1454,
+       "2018": 0.1845,
+       "2019": 0.1667,
+       "2020": 0.2109,
+       "2021": 0.1288,
+       "2022": 0.0266,
+       "2023": 0.1702,
+       "2024": 0.1086,
+       "2025": -0.0539
+      },
+      "placebo": {
+       "prefit_cut": 0.3709,
+       "p": 0.8,
+       "band_90": [
+        0.004,
+        0.7606
+       ],
+       "outside_band": false,
+       "n_eligible": 14,
+       "ci_90": [
+        -0.6012,
+        0.1554
+       ],
+       "separates": false
+      }
+     },
+     "leave_one_out": {
+      "sc": {
+       "n": 8,
+       "range": [
+        -0.1032,
+        -0.0045
+       ],
+       "sign_stable": true
+      },
+      "did": {
+       "n": 36,
+       "range": [
+        0.1363,
+        0.188
+       ],
+       "sign_stable": true
+      }
+     },
+     "conditions": {
+      "a_prefit": true,
+      "b_pretrend": false,
+      "c_placebo": false,
+      "d_leave_one_out": true
+     }
+    }
+   }
+  }
+ }
+}

@@ -3515,7 +3515,25 @@
    "expected": "Stated before any result: placebos still do not separate in at least two of the three rule pools. ADU pool: separation possible but not expected (diagnosis: expected / MDE about 1.1 at best after pooling and the longer California and New Hampshire windows; county 1-unit permits count ADUs only in part). Missing-middle pool: not expected (Austin cannot lengthen; Portland's measured change was negative; county totals dilute city reforms - Minneapolis is about a third of Hennepin's homes). Lot-size (Houston): not expected (expected / MDE 0.21 before the dilution to Harris County). The D-084 gate is expected to leave every pool and case inconclusive. National donors should end the interpolating fits (pre-RMSPE well above 0 but most cases at or under 0.10).",
    "rule": "Per pool (adu, missing_middle, lot_size) and per case, evaluated in BOTH variants (main, anticipation-free): SEPARATES = the synthetic-control effect's two-sided permutation p (units x dates; elements with converged fits and pre-RMSPE <= max(2 x the treated's, 0.10); D-084 2x rule floored at the (a) threshold) <= 0.10 AND the effect lies outside the central 90% (5th-95th percentile) of the eligible placebo effects, with >= 9 eligible elements (per case, also per case inside a pool). The D-084 gate applies its thresholds unchanged where they apply: (a) every treated fit converged and pre-RMSPE (pools: event-time aligned mean gap) <= 0.10; (b) DiD post ATTs one sign and max |pre ATT| <= 0.5 x min |post ATT|; (c) SEPARATES and the DiD permutation p <= 0.10 (pre-trend RMS <= 2x the treated's, >= 9 eligible); (d) sign kept leaving out each donor with case weight > 0.001 (synthetic), each donor state (DiD), each case (pools). 'Estimated effect' only if (a)-(d) hold in both variants, else 'inconclusive - no attribution'. 90% interval: [effect - q95, effect - q05] of the eligible placebo effects. Reading for Paul's question: placebos separate for a pool iff SEPARATES holds; HUMMING criterion 7's placebo part is met only if every rule pool and every case separates. This is a validation analysis: kept as criterion 7's input whatever the result; no model setting changes; goldens must stay byte-identical.",
    "registered": "2026-10-17",
-   "decision": "pending"
+   "decision": "keep",
+   "before": {
+    "criterion_7_input": "single-case D-084 placebos: as large as the real one in 5 of 5 cases (NH not run)",
+    "donors": "region cities or other states (31-505)",
+    "windows": "2-5 scored years",
+    "interpolating_fits": "Portland, Houston, Austin"
+   },
+   "after": {
+    "pools_separating": "0 of 3 (adu p 0.45 / 0.25; missing_middle 0.89 / 0.79; lot_size 0.21 / 0.71; all six, reported, 0.72 / 0.98)",
+    "cases_separating": "0 of 6 (CA 0.83 / 0.17; NH 0.30 / 0.63; Hennepin 0.13 / 0.18; Multnomah 0.35 / 0.39; Travis 0.16 / 0.59; Harris 0.22 / 0.72)",
+    "pool_effects_main": "adu -0.068 (90% -0.22 to +0.11); missing_middle -0.069 (-1.15 to +0.92); lot_size -0.217 (-0.75 to +0.13), share of pre-period level",
+    "prefit": "pre-RMSPE 0.011-0.015 (CA, NH, Harris), 0.107-0.109 (Multnomah, Hennepin), 0.211 (Travis); no interpolating fit",
+    "donors": "493-2,002 national counties per case",
+    "D084_label": "inconclusive - no attribution for every pool and case (all fail b and c)",
+    "criterion_7": "not met: 0 of 3 pools, 0 of 6 cases separate",
+    "criterion_5": "unchanged: not yet measurable (0 conclusive)",
+    "goldens": "byte-identical (make golden, make golden-ci)"
+   },
+   "note": "RESULT AS EXPECTED: placebos still do not separate from the real effects, in any pool or case, after pooling by reform type, longer windows (California 6, New Hampshire 7, Houston 12 post years) and national county donor pools; the interpolating fits are gone (the donor change worked), but the effects are small or negative against the placebo spread, as the diagnosis said. Every pool and case stays 'inconclusive - no attribution'. Kept as HUMMING criterion 7's placebo input (validation analysis; no model setting changed). Limits: county totals dilute city reforms; the reform list is not exhaustive; fake-date windows are at most 3 years (wider placebo spread than a long real window: works against separation)."
   }
  ]
 }
