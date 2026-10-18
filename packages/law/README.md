@@ -124,6 +124,22 @@ finds in the snapshot) are in `pipeline/law/pa_curated.json`. Open States bulk f
 - **Output (§5d):** what each loophole is, the official records, homes at stake or "not modeled", closing clauses
   with provenance; neutral wording, banned-words check on the generated text.
 
+## Reach and conflict check (L6: Pennsylvania)
+
+`make law-reach` checks HB 2186, SB 1346 and the two starter bills from the law snapshot (no model run) and writes
+`outputs/law/reach/`:
+
+- **Reach:** the local government classes the amended statute covers, from the reach map. SB 1346 and the starter
+  bills (MPC amendments) do not reach Philadelphia or Pittsburgh (D-093); HB 2186 reaches both under the Title 53
+  reading (D-175). Home-rule questions are listed for counsel.
+- **Conflicts:** statute sections in the snapshot that keep a rule in force which the bill may contradict, from
+  `data/pa_conflicts.json` (each quote found in the snapshot): the MPC's land development definition (a detached ADU
+  makes two residential buildings on a lot, unless the ordinance uses the section 503(1.1) accessory-building
+  exclusion), its 90-day plat deadline (all low confidence) and its zoning purposes on parking (context). A bill that addresses a rule is shown as such.
+- **Preemption language:** HB 2186 has none, while Title 53's preemption sections state it expressly; MPC amendments
+  are not expected to carry it by observed practice.
+- Every output says it is not legal advice; golden outputs for both bills are in `fixtures/reach/`.
+
 ## Commands
 
 ```sh
@@ -137,6 +153,7 @@ node packages/law/src/cli.ts snapshot [snapshot.json]     # check a law snapshot
 node packages/law/src/cli.ts starter adu [--settings s.json] [--edits e.json] [--run run.json]   # starter bill
 make law-starter                                          # both PA starter bills: Word + PDF with impact appendix
 make law-loopholes                                        # durability report for HB 2186 and SB 1346
+make law-reach                                            # reach, conflict and preemption check
 ```
 
 ## Files

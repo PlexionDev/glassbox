@@ -13,6 +13,8 @@
  *                                                  durability report for HB 2186 and SB 1346 (§5): library, scan,
  *                                                  lever settings of the two estimate runs; with both runs, homes at
  *                                                  stake (R14-checkable tree under <out>/r14) and report.html
+ *         reach [--fixture] [--out dir]           reach, conflict and preemption check (§6) for HB 2186, SB 1346 and the
+ *                                                  two starter bills -> reach.json, reach.html
  *         run-model <out>/<kind>                   one model run from the bill's lever-settings document (subprocess)
  *         pdf <out>/<kind>                         print bill.html and the appendix with a local permissive Chromium
  *         snapshot [<snapshot.json>]               check a law snapshot (schema, citations, provenance, coverage tier) and
@@ -34,6 +36,7 @@ import { applyEdits, buildStarterBill, checkStarterBill, type Kind } from "./sta
 import { estimates, library, loopholeRecords, runSettings, scan, type BillNo, type Finding } from "./loopholes.ts";
 import { estimatesExtract, estimatesHtml, reportHtml, verifyExtract } from "./loophole_report.ts";
 import { textFailures } from "../tools/rules.ts";
+import { checkTarget, reachHtml, type CheckResult } from "./reach.ts";
 import { execFileSync, spawn } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, statSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
@@ -94,6 +97,9 @@ export function main(argv: string[]): number {
   }
   if (cmd === "pdf") return printPdfs(positionals[0] ?? "") as number;
   if (cmd === "run-model") return runModel(positionals[0] ?? "");
+  if (cmd === "reach") {
+    try { return reach(values); } catch (e) { console.error(`reach: ${(e as Error).message}`); return 1; }
+  }
   if (cmd === "loopholes") {
     try { return loopholes(values); } catch (e) { console.error(`loopholes: ${(e as Error).message}`); return 1; }
   }
@@ -212,6 +218,28 @@ function loopholes(v: Record<string, any>): number {
 }
 
 const MASKED = ["53", "37", "26", "30"];
+
+/** Reach and conflict results for the two bills and the two starter bills (default settings). */
+export function reachResults(snaps: any[]): CheckResult[] {
+  return [checkTarget({ kind: "bill", number: "HB 2186" }, snaps), checkTarget({ kind: "bill", number: "SB 1346" }, snaps),
+    checkTarget({ kind: "starter", bill: buildStarterBill("adu", {}, snaps) }, snaps), checkTarget({ kind: "starter", bill: buildStarterBill("missing_middle", {}, snaps) }, snaps)];
+}
+
+function reach(v: Record<string, any>): number {
+  const snaps = loadSnapshots(!!v.fixture);
+  const results = reachResults(snaps);
+  const html = reachHtml(results, snaps[0].snapshot_date);
+  // Generated wording only: every field except the official-text quotes.
+  const generated = JSON.stringify(results, (k, v) => (k === "quote" || k === "qualifier" ? undefined : v));
+  const words = textFailures(generated, "reach report", true);
+  if (words.length) throw new Error(words.join("; "));
+  const out = v.out ?? join(REPO, "outputs/law/reach");
+  mkdirSync(out, { recursive: true });
+  writeFileSync(join(out, "reach.json"), JSON.stringify({ law_package_version: PACKAGE_VERSION, snapshot_date: snaps[0].snapshot_date, results }, null, 1) + "\n");
+  writeFileSync(join(out, "reach.html"), html);
+  for (const r of results) console.log(`${r.target}: reach ${r.reach.status} (not reached: ${r.reach.excluded.join("; ") || "none"}); conflicts ${r.conflicts.map((c) => `${c.id} ${c.status} (${c.confidence})`).join(", ") || "none"}; preemption ${r.preemption.status}`);
+  return 0;
+}
 
 /** One model run through the documented interface: the bill's lever-settings document becomes the arguments of the
  *  model's own command line (no import of model code), run in the repository with the run file written beside the bill. */

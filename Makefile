@@ -11,6 +11,7 @@
 #   make law-data     the Pennsylvania law corpus for the law package (official texts, about 5 MB; D-186)
 #   make law-starter  Pennsylvania ADU and missing-middle starter bills: Word, PDF with an impact appendix from one run each (D-192)
 #   make law-loopholes  Pennsylvania durability report: loopholes in HB 2186 and SB 1346, homes at stake from two runs (D-194)
+#   make law-reach    Pennsylvania reach, conflict and preemption check for HB 2186, SB 1346 and the starter bills (D-195)
 #   make test-law     the law package alone (packages/law: typecheck, tests, rules; part of make test)
 #   make briefs       one-page and full briefs (PA reforms, bills, levers; NH) from the committed run files -> docs/generated/ (D-170)
 #   make briefs-pdf   print the briefs to PDF with a local Chromium (release build; PDFs are not committed)
@@ -30,7 +31,7 @@
 #                       -> outputs/bulk/ (for bulk downloads when the site is deployed; D-190). BULK_SETS= picks sets
 # No API keys are needed for any target.
 
-.PHONY: bandwidth bulk-archives setup data data-live test test-law law-data law-starter law-loopholes app all rules-check validate final-accuracy clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming briefs briefs-runs briefs-pdf
+.PHONY: bandwidth bulk-archives setup data data-live test test-law law-data law-starter law-loopholes law-reach app all rules-check validate final-accuracy clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming briefs briefs-runs briefs-pdf
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -86,6 +87,11 @@ law-loopholes:
 	node packages/law/src/cli.ts run-model outputs/law/loopholes/sb1346
 	node packages/law/src/cli.ts loopholes --run-hb outputs/law/loopholes/hb2186/run/run_42.json --run-sb outputs/law/loopholes/sb1346/run/run_42.json
 	uv run --frozen python tools/brief_check.py --root outputs/law/loopholes/r14
+
+# Pennsylvania reach and conflict check (packages/law, L6; D-195): HB 2186, SB 1346 and the two starter bills, from the
+# law snapshot only (no model run) -> outputs/law/reach/.
+law-reach:
+	node packages/law/src/cli.ts reach
 
 # The law package (packages/law, LAW-MOTOR-BUILD.md; D-186): its own typecheck, tests and rules. Needs no model run.
 test-law:

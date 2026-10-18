@@ -1,0 +1,94 @@
+{
+ "target": "HB 2186 PN 3373",
+ "statute": "53 Pa.C.S. Chapter 63 as proposed by HB 2186 PN 3373",
+ "reading": "Title 53 reading (D-175)",
+ "reach": {
+  "rows": [
+   {
+    "local_government_class": "city of the first class",
+    "covered": "y",
+    "examples": [
+     "Philadelphia"
+    ],
+    "basis": "HB 2186 amends Title 53, not the MPC, and its \"Municipality\" lists every city (no class) and every home rule municipality (Title 53 reading).",
+    "caveat": "Philadelphia's charter may not act contrary to acts applicable in every part of the Commonwealth or to all cities (First Class City Home Rule Act § 18(b), (c)); whether a statute applying in every municipality with zoning meets that test is for counsel.",
+    "decision": "D-175; Paul, 2026-10-18",
+    "confidence": "ruling"
+   },
+   {
+    "local_government_class": "city of the second class",
+    "covered": "y",
+    "examples": [
+     "Pittsburgh"
+    ],
+    "basis": "HB 2186 amends Title 53, not the MPC, and its \"Municipality\" lists every city (no class) and every home rule municipality (Title 53 reading).",
+    "caveat": "Pittsburgh's charter may not exercise powers contrary to statutes applicable in every part of the Commonwealth (53 Pa.C.S. § 2962(c)(2), (e)); whether a statute applying in every municipality with zoning meets that test is for counsel.",
+    "decision": "D-175; Paul, 2026-10-18",
+    "confidence": "ruling"
+   },
+   {
+    "local_government_class": "cities of other classes, boroughs, incorporated towns, townships, home rule municipalities",
+    "covered": "y",
+    "basis": "Listed in HB 2186's \"Municipality\".",
+    "confidence": "derived_from_official_text"
+   },
+   {
+    "local_government_class": "county",
+    "covered": "n",
+    "basis": "HB 2186's \"Municipality\" lists no county.",
+    "confidence": "derived_from_official_text"
+   }
+  ],
+  "excluded": [
+   "county"
+  ],
+  "counsel": [
+   "Philadelphia's charter may not act contrary to acts applicable in every part of the Commonwealth or to all cities (First Class City Home Rule Act § 18(b), (c)); whether a statute applying in every municipality with zoning meets that test is for counsel.",
+   "Pittsburgh's charter may not exercise powers contrary to statutes applicable in every part of the Commonwealth (53 Pa.C.S. § 2962(c)(2), (e)); whether a statute applying in every municipality with zoning meets that test is for counsel."
+  ],
+  "status": "flag"
+ },
+ "conflicts": [
+  {
+   "id": "mpc_land_development",
+   "topic": "Subdivision and land development review",
+   "statute": "MPC 107",
+   "quote": "a group of two or more residential or nonresidential buildings",
+   "explanation": "The MPC defines land development to include improving a lot for two or more residential buildings, so a detached accessory dwelling unit beside a house can fall under it. Section 503(1.1) lets a subdivision and land development ordinance exclude the addition of an accessory building subordinate to an existing principal building, and the bill calls a conforming unit an accessory use or building; where a municipality has not adopted that exclusion, land development plan review may still apply, which the bill's by-right and ministerial approval language does not mention. These MPC provisions apply only in municipalities the MPC governs; under its Title 53 reading this bill also reaches Philadelphia and Pittsburgh, where they do not apply.",
+   "confidence": "low",
+   "status": "flagged",
+   "qualifier": "MPC 503: \"the addition of an accessory building, including farm buildings, on a lot\""
+  },
+  {
+   "id": "mpc_zoning_purposes_parking",
+   "topic": "Parking",
+   "statute": "MPC 604",
+   "quote": "vehicle parking and loading space",
+   "explanation": "The MPC's zoning purposes include providing for vehicle parking. This is a general purpose, not a mandate; a later, specific limit on parking requirements would ordinarily control, but counsel may confirm. These MPC provisions apply only in municipalities the MPC governs; under its Title 53 reading this bill also reaches Philadelphia and Pittsburgh, where they do not apply.",
+   "confidence": "low",
+   "status": "context"
+  }
+ ],
+ "not_triggered": [
+  "mpc_plat_timeline",
+  "mpc_land_development_leasehold"
+ ],
+ "topics_without_rule": [
+  {
+   "topic": "Owner occupancy",
+   "finding": "No section of the MPC or of 53 Pa.C.S. in the snapshot keeps a contrary rule (searched)."
+  },
+  {
+   "topic": "Familial relationship of occupants",
+   "finding": "No section of the MPC or of 53 Pa.C.S. in the snapshot keeps a contrary rule (searched)."
+  }
+ ],
+ "preemption": {
+  "present": false,
+  "expected": true,
+  "status": "absent",
+  "confidence": "low",
+  "detail": "No express preemption of local ordinances (the bill's 'may not supersede' refers to deed restrictions and covenants). Title 53 places express preemption of local ordinances in Chapter 3 (Preemptions), whose sections state it in their own text (observed in sections 301, 304 and 305); HB 2186 neither amends Chapter 3 nor states preemption in its own chapter. Whether its by-right rule displaces contrary ordinances without such language is a question for counsel."
+ },
+ "notice": "Reach and conflict check generated by Glassbox. Not legal advice: each flag is a question for legislative counsel, with a confidence label."
+}
