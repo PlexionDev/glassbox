@@ -1,21 +1,23 @@
 import type { ReactNode } from "react";
 
 const BASE = import.meta.env.BASE_URL;
+const LINKS: [string, string][] = [["", "Guided answer"], ["compare/", "Compare reforms"], ["chamber/", "Chamber view"], ["map/", "District map"]];
 
 export function Shell({ children }: { children: ReactNode }) {
   return (
     <>
-      <a className="skip" href="#main">Skip to content</a>
-      <header className="nav">
-        <a href={BASE} className="brand">Glassbox Housing</a>
-        <nav aria-label="Main">
-          <a href={`${BASE}chamber/`}>Chamber view</a>
-          <a href={`${BASE}map/`}>District map</a>
+      <a className="skip-link" href="#main">Skip to content</a>
+      <header className="site-nav">
+        <a href={BASE} className="site-brand">Glassbox Housing</a>
+        <nav aria-label="Main" className="site-nav-links">
+          {LINKS.map(([path, label]) => (
+            <a key={path} href={`${BASE}${path}`} aria-current={window.location.pathname === `${BASE}${path}` ? "page" : undefined}>{label}</a>
+          ))}
         </nav>
       </header>
-      <main id="main">{children}</main>
-      <footer>
-        <p>Glassbox Housing. An open, glass-box model of housing legislation. Every number traceable.</p>
+      <main id="main" className="page-main">{children}</main>
+      <footer className="site-footer">
+        <p>Glassbox Housing. An open, glass-box model of housing legislation. Every number traceable. No tracking: this page sends nothing anywhere and loads only its own files.</p>
       </footer>
     </>
   );

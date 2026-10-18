@@ -6,18 +6,9 @@ import { Fragment, useMemo, useState } from "react";
 import type { Bundle, Chamber } from "../../lib/contract.ts";
 import { chambersPresent, districtIds, districtName, statFor } from "../../lib/select.ts";
 import { formatCount, summarize } from "../../lib/stats.ts";
+import { RangeBar } from "./RangeBar.tsx";
 
 const CHAMBER_LABEL: Record<Chamber, string> = { house: "House", senate: "Senate" };
-
-function RangeBar({ lo, mid, hi, max }: { lo: number; mid: number; hi: number; max: number }) {
-  const x = (v: number) => (v / max) * 100;
-  return (
-    <svg viewBox="0 0 100 10" className="rangebar" role="img" aria-label={`80% range ${formatCount(lo)} to ${formatCount(hi)}, median ${formatCount(mid)}`}>
-      <line x1={x(lo)} x2={x(hi)} y1="5" y2="5" stroke="currentColor" strokeWidth="2" />
-      <circle cx={x(mid)} cy="5" r="3" fill="currentColor" />
-    </svg>
-  );
-}
 
 export function ChamberView({ bundle }: { bundle: Bundle }) {
   const chambers = chambersPresent(bundle);
@@ -47,16 +38,16 @@ export function ChamberView({ bundle }: { bundle: Bundle }) {
   return (
     <>
       <p>
-        Each cell gives the median and the 80% range (the 10th to the 90th percentile of the draws), in {scenarios[0]?.unit ?? "homes"}. Measure: {scenarios[0]?.measure}. {bundle.draws.mode === "draws" ? "Districts in a chamber add up to the state total in every draw." : "This bundle holds summaries only, so district numbers were not checked against the state total."}
+        Each cell gives the 80% range (the 10th to the 90th percentile of the simulated futures) and the median, in {scenarios[0]?.unit ?? "homes"}. Measure: {scenarios[0]?.measure}. {bundle.draws.mode === "draws" ? "Districts in a chamber add up to the state total in every draw." : "This bundle holds summaries only, so district numbers were not checked against the state total."}
       </p>
 
-      <section aria-label="State totals" className="grid2">
+      <section aria-label="State totals" className="grid-auto">
         {totals.map(({ s, sum }) => (
-          <div className="card" key={s.id}>
+          <div className="panel" key={s.id}>
             <h2>{s.bill}</h2>
-            <p className="small">{s.label}</p>
-            {sum ? <p className="big">{formatCount(sum.p50)} <span className="small">80% range {formatCount(sum.p10)} to {formatCount(sum.p90)}</span></p> : <p>State total not supplied.</p>}
-            <p className="small">State total, {s.measure.toLowerCase()}.</p>
+            <p className="text-small">{s.label}</p>
+            {sum ? <p className="figure-big">{formatCount(sum.p10)} to {formatCount(sum.p90)} <span className="text-small">80% range; median {formatCount(sum.p50)}</span></p> : <p>State total not supplied.</p>}
+            <p className="text-small">State total, {s.measure.toLowerCase()}.{s.run_id ? ` Run ${s.run_id}: ${s.command}` : ""}</p>
           </div>
         ))}
       </section>
@@ -79,9 +70,9 @@ export function ChamberView({ bundle }: { bundle: Bundle }) {
         </label>
       </div>
 
-      <div className="tablewrap">
-        <table>
-          <caption>{CHAMBER_LABEL[chamber]} districts: median and 80% range by bill</caption>
+      <div className="table-wrap">
+        <table className="data-table">
+          <caption>{CHAMBER_LABEL[chamber]} districts: 80% range and median by bill</caption>
           <thead>
             <tr>
               <th scope="col" rowSpan={2}>District</th>
@@ -91,9 +82,9 @@ export function ChamberView({ bundle }: { bundle: Bundle }) {
             <tr>
               {scenarios.map((s) => (
                 <Fragment key={s.id}>
-                  <th scope="col">Median</th>
                   <th scope="col">80% range</th>
-                  <th scope="col"><span className="vh">Range chart</span></th>
+                  <th scope="col">Median</th>
+                  <th scope="col"><span className="visually-hidden">Range chart</span></th>
                 </Fragment>
               ))}
             </tr>
@@ -106,8 +97,8 @@ export function ChamberView({ bundle }: { bundle: Bundle }) {
                   const st = r.stats[s.id]!;
                   return (
                     <Fragment key={s.id}>
-                      <td className="num">{formatCount(st.p50)}</td>
                       <td className="num">{formatCount(st.p10)} to {formatCount(st.p90)}</td>
+                      <td className="num">{formatCount(st.p50)}</td>
                       <td><RangeBar lo={st.p10} mid={st.p50} hi={st.p90} max={max} /></td>
                     </Fragment>
                   );
@@ -121,8 +112,8 @@ export function ChamberView({ bundle }: { bundle: Bundle }) {
           </tbody>
         </table>
       </div>
-      {bundle.manifest.note && <p className="note">{bundle.manifest.note}</p>}
-      <p className="note">Medians of different districts do not add to the state median; the draws do. Benefit is shown by district, not by party or vote.</p>
+      {bundle.manifest.note && <p className="text-note">{bundle.manifest.note}</p>}
+      <p className="text-note">Medians of different districts do not add to the state median. Benefit is shown by district, not by party or vote.</p>
     </>
   );
 }

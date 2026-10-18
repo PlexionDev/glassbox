@@ -1,4 +1,4 @@
-// Static multi-page build: /, /chamber/ and /map/. No server, no database.
+// Static multi-page build: /, /compare/, /chamber/ and /map/. No server, no database.
 import { copyFileSync, mkdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -43,6 +43,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         index: resolve(root, "index.html"),
+        compare: resolve(root, "compare/index.html"),
         chamber: resolve(root, "chamber/index.html"),
         map: resolve(root, "map/index.html"),
       },

@@ -31,6 +31,10 @@ export interface ScenarioDef {
   /** What is counted, e.g. "Homes likely to be permitted in five years". */
   measure: string;
   unit: string;
+  /** Run this scenario's numbers come from, when it differs from the manifest's run (bill overlays). */
+  run_id?: string;
+  /** Exact command that reproduces that run. */
+  command?: string;
 }
 
 export interface BundleFiles {
