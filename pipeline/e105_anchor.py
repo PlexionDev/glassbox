@@ -64,11 +64,19 @@ CASES = ["ca_adu_2017", "mpls_2040_2019", "nh_adu_2017", "houston_lot_size_2013"
 SEALED_NEVER = {"grand_rapids_housing_now_2018", "raleigh_missing_middle_2021", "spokane_boca_2022"}
 
 
+def zero_anchor() -> Path:
+    """Pre-E-117 production (mean centring, no anchor), stated explicitly: since E-117 (D-150) assumptions/baseline.yaml
+    carries an anchor, so the production / C0 arms of E-105, E-115 and E-117 pass this file to reproduce as scored."""
+    f = ROOT / "outputs/zero_anchor.json"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps({"all": {"weight": 0, "pooling_k": 0}, "place": {"weight": 0, "pooling_k": 0}}))
+    return f
+
+
 def backtest(origins: list[int], out: Path, anchor: Path | None = None, extra: list[str] | None = None) -> None:
     cmd = ["node", "cli/baseline-backtest.ts", "--origins", ",".join(map(str, origins)), "--early-permits", EP,
            "--calibrate-from", CAL, "--loo", "--rows", "yes", "--annual-rows", "--statewide-pairs", "--row-decimals", "3", "--out", str(out.relative_to(ROOT))]
-    if anchor:
-        cmd += ["--anchor", str(anchor.relative_to(ROOT))]
+    cmd += ["--anchor", str((anchor or zero_anchor()).relative_to(ROOT))]  # None = pre-E-117 production
     cmd += extra or []
     p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
     if p.returncode != 0:
@@ -155,7 +163,7 @@ def cmd_fit() -> None:
                                                "by_origin": folds, "all": allfit}, indent=1) + "\n")
     for c in ["C1", "C2"]:
         conv = lambda f: {"weight": f[c]["weight"], "pooling_k": f[c]["pooling_k"], **({"drift": f[c]["drift"]} if c == "C2" else {})}
-        (OUT / f"anchor_{c}.json").write_text(json.dumps({"by_origin": {o: conv(f) for o, f in folds.items()}, "all": conv(allfit)}, indent=1))
+        (OUT / f"anchor_{c}.json").write_text(json.dumps({"by_origin": {o: conv(f) for o, f in folds.items()}, "all": conv(allfit), "place": conv(allfit)}, indent=1))
     print(json.dumps({"all": allfit, "by_origin": {o: (f["C1"], f["C2"]["drift"]) for o, f in folds.items()}}, indent=1))
 
 
@@ -178,6 +186,8 @@ def retro_one(case_id: str, name: str) -> dict:
     cmd = run_command(case, ROOT / f"data/asof/{case_id}", run_dir, ROOT / f"validation/retrocasts/{case_id}")
     if name != "C0":
         cmd += ["--baseline-anchor", str((OUT / f"anchor_{name}.json").relative_to(ROOT))]
+    else:
+        cmd += ["--baseline-anchor", str(zero_anchor().relative_to(ROOT))]
     p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
     if p.returncode not in (0, 2):
         raise SystemExit(f"{case_id} {name}: run failed\n{p.stderr or p.stdout}")
@@ -204,6 +214,8 @@ def cmd_headlines() -> None:
         cmd = ["node", "cli/run.ts", "--state", s, "--sensitivity", "skip", "--out-dir", f"outputs/e105/headline_{name}"]
         if name != "before":
             cmd += ["--baseline-anchor", f"outputs/e105/anchor_{name}.json"]
+        else:
+            cmd += ["--baseline-anchor", str(zero_anchor().relative_to(ROOT))]
         p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
         if p.returncode not in (0, 2):
             raise SystemExit(p.stderr)

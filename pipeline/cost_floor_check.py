@@ -26,6 +26,8 @@ from statistics import median
 
 import polars as pl
 
+from pipeline.sealed import read_county_permits
+
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data/raw/census_soc_characteristics"
 SOC = "https://www.census.gov/construction/chars/xls/{}"
@@ -78,7 +80,7 @@ def builder_all_in(e: dict, draws: int = 20000, seed: int = 20261016) -> dict:
 def main() -> int:
     e = json.loads((ROOT / "validation/expert_elicitation/2026-10-16_allegheny_builder.json").read_text())
     soc = soc_northeast()
-    p = pl.read_parquet(ROOT / "data/processed/permits_county_annual.parquet").filter(
+    p = read_county_permits(ROOT / "data/processed/permits_county_annual.parquet").filter(  # D-151: sealed dropped
         pl.col("geoid").is_in(list(COUNTIES)), pl.col("year").is_in(list(YEARS)))
     val = {r["geoid"]: r["v"] / r["u"] for r in p.group_by("geoid").agg(u=pl.col("units_1").sum(), v=pl.col("value_1").sum()).iter_rows(named=True)}
     ne = soc[2024]

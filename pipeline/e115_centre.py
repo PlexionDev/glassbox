@@ -29,7 +29,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from pipeline.e105_anchor import CASES, DOWNTURN, E058, SEALED_NEVER, actual, backtest, bias_reduction, clustered, le, metrics
+from pipeline.e105_anchor import CASES, DOWNTURN, E058, SEALED_NEVER, actual, backtest, bias_reduction, clustered, le, metrics, zero_anchor
 from pipeline.retrocast import extract, interval_score, load_case, run_command
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -51,7 +51,7 @@ def retro_one(case_id: str, name: str) -> dict:
     run_dir = OUT / "retro" / name / case_id
     run_dir.mkdir(parents=True, exist_ok=True)
     cmd = run_command(case, ROOT / f"data/asof/{case_id}", run_dir, ROOT / f"validation/retrocasts/{case_id}")
-    cmd += ["--baseline-centre", "median" if name == NAME else "mean"]
+    cmd += ["--baseline-centre", "median" if name == NAME else "mean", "--baseline-anchor", str(zero_anchor().relative_to(ROOT))]
     p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
     if p.returncode not in (0, 2):
         raise SystemExit(f"{case_id} {name}: run failed\n{p.stderr or p.stdout}")
@@ -73,8 +73,7 @@ def cmd_headlines() -> None:
     def one(j):
         name, s = j
         cmd = ["node", "cli/run.ts", "--state", s, "--sensitivity", "skip", "--out-dir", f"outputs/e115/headline_{name}"]
-        if name == NAME:
-            cmd += ["--baseline-centre", "median"]
+        cmd += ["--baseline-anchor", str(zero_anchor().relative_to(ROOT))] + (["--baseline-centre", "median"] if name == NAME else [])
         p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
         if p.returncode not in (0, 2):
             raise SystemExit(p.stderr)

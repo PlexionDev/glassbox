@@ -69,10 +69,13 @@ def cluster_median_ci(errs: list[float], states: list[str], key: str) -> list[fl
     return [round(q(0.025), 3), round(q(0.975), 3)]
 
 
-def summarise(rows: list[dict], key: str) -> dict:
+def summarise(rows: list[dict], key: str, upper: bool = False) -> dict:
+    """upper: the back-test's median (upper middle of an even count, cli/baseline-backtest.ts), used for the E-058 window
+    so it equals the published figure exactly (E-117: the urban subset's 630 rows sit at a rounding edge)."""
     errs = [le(r["a"], r["m"]) for r in rows]
     states = [r["s"] for r in rows]
-    return {"median_signed_log_error": round(median(errs), 3), "ci95_state_cluster": cluster_median_ci(errs, states, key),
+    m = sorted(errs)[len(errs) // 2] if upper else median(errs)
+    return {"median_signed_log_error": round(m, 3), "ci95_state_cluster": cluster_median_ci(errs, states, key),
             "n_rows": len(rows), "n_states": len(set(states)), "n_folds": len({(r["s"], r["o"]) for r in rows})}
 
 
@@ -100,7 +103,7 @@ def main() -> int:
     for w, spec in WINDOWS.items():
         sub = [r for r in rows if r["o"] in spec["origins"]]
         windows[w] = {"label": spec["label"], "start_years": sorted({r["o"] for r in sub}),
-                      "overall": summarise(sub, f"{w}|all"), **{t: summarise([r for r in sub if r["t"] == t], f"{w}|{t}") for t in TYPES}}
+                      "overall": summarise(sub, f"{w}|all", w == "e058_existing"), **{t: summarise([r for r in sub if r["t"] == t], f"{w}|{t}", w == "e058_existing") for t in TYPES}}
     bb = json.loads((ROOT / "validation/baseline_benchmarks.json").read_text())
     want = {"overall": bb["all"]["forecasters"]["model"]["bias_median_signed"]} | {t: bb["by_type"][t]["forecasters"]["model"]["bias_median_signed"] for t in TYPES}
     have = {k: windows["e058_existing"][k]["median_signed_log_error"] for k in want}

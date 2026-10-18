@@ -109,11 +109,11 @@ NOT_USED = [
 INHERITS_LOW_BIAS = {"baseline", "net_homes", "parking_benchmark", "fee_benchmark", "fee_companion_documented_fees"}
 
 LIMIT23_BASELINE = (
-    "Limit 23 applies: in the back-test the baseline ran about a fifth low for the median county (worse by year 5), "
+    "Limit 23 applies: in the back-test the baseline runs about a sixth low for the median county after E-117 (worse by year 5), "
     "so actual permits are more likely above this figure than below it."
 )
 LIMIT23_NET = (
-    "Limit 23 applies to the permitted component: the baseline ran about a fifth low for the median county in the "
+    "Limit 23 applies to the permitted component: the baseline runs about a sixth low for the median county (after E-117) in the "
     "back-test, so actual net additions are more likely above this figure than below it."
 )
 LIMIT23_INCREMENT = (
@@ -169,11 +169,11 @@ def build() -> dict:
             _cmp("pa_hap_2026", "Shortfall of nearly 185,000 units by 2035 at the current build rate, against a need of 450,000; production must rise 18,500 a year (nearly 70%)",
                  "Housing units added to supply over the plan period 2026-2035 at the 'current build rate' (450,000 - 185,000 = 265,000; 26,500 a year, which the plan's +18,500 a year and 'nearly 70%' confirm). Whether permits or completions is not stated.",
                  "26,500 a year x 5", hap_current_5, b["p50"], "agreement",
-                 "Agree within about 3%, but not independently: both carry recent building forward (the plan's 26,500 a year; Glassbox's recent 25,280 permits a year, with its median about 8% above that pace). If limit 23's low bias holds, actual permits would run above the plan's current-rate path."),
+                 "Agree within about 5%, but not independently: both carry recent building forward (the plan's 26,500 a year; Glassbox's recent 25,280 permits a year, with its median about 10% above that pace since E-117 moved each county's median onto its recent level). If limit 23's low bias holds, actual permits would run above the plan's current-rate path."),
             _cmp("pa_hap_2026", "450,000 new housing units needed by 2035",
                  "Homes needed to meet projected demand and replace aging homes, 2026-2035 (a target, not a forecast)",
                  "450,000 / 10 years x 5", hap_need_5, b["p50"], "definition",
-                 "Definition: a need target, not a forecast; current law reaches about 61% of the needed pace, a five-year gap of about 88,000, close to the plan's own shortfall (about 92,500 per five years; this follows from the 1.03 ratio above)."),
+                 "Definition: a need target, not a forecast; current law reaches about 62% of the needed pace, a five-year gap of about 86,000, close to the plan's own shortfall (about 92,500 per five years; this follows from the 1.05 ratio above)."),
             _cmp("ufg_2024", "Pennsylvania underproduction 105K units (2022)",
                  "Stock gap in 2022: target units (households incl. missing households x 1.05) minus occupied stock; a level, not a five-year flow",
                  None, None, b["p50"], "definition",
@@ -189,7 +189,7 @@ def build() -> dict:
             _cmp("pa_hap_2026", "450,000 new housing units needed by 2035",
                  "Homes needed to meet projected demand and replace aging homes, 2026-2035",
                  "450,000 / 10 years x 5", hap_need_5, nhm["p50"], "definition",
-                 "Definition: net homes add vacant homes returned to use and subtract demolitions, which the plan's need counts as replacement; current law reaches about 73% of the needed pace (a target, not a forecast)."),
+                 "Definition: net homes add vacant homes returned to use and subtract demolitions, which the plan's need counts as replacement; current law reaches about 74% of the needed pace (a target, not a forecast)."),
         ],
         "no_comparable_published_projection": False, "searched": [], "limit_23": LIMIT23_NET,
     })
@@ -242,7 +242,7 @@ def build() -> dict:
             _cmp("nh_hna_2023", "Permits must rise 36% through 2030 from about 4,000 a year (2017-2021)",
                  "Required building-permit pace to meet year-round need through 2030 (about 5,440 a year)",
                  "4,000 x 1.36 x 5", hna_permit_5, b["p50"], "agreement",
-                 "Close (ratio about 0.98): recent permits (about 4,850 a year) are about 89% of the required pace; Glassbox's median (about 5,360 a year) sits about 10% above recent pace, which brings it near. Not an independent check: the published figure is a target. The requirement runs to 2030, Glassbox covers 2027-2031."),
+                 "Close (ratio about 0.98): recent permits (about 4,850 a year) are about 89% of the required pace; Glassbox's median (about 5,340 a year) sits about 10% above recent pace, which brings it near. Not an independent check: the published figure is a target. The requirement runs to 2030, Glassbox covers 2027-2031."),
             _cmp("nh_hna_2023", "59,934 year-round units needed 2020-2030 (includes part of the 2022 shortage of 23,670, smoothed over 2020-2040)",
                  "Year-round housing units needed, 2020-2030, shortage smoothed over 2020-2040; excludes seasonal and second homes",
                  "59,934 / 10 years x 5", hna_2030_5, b["p50"], "horizon",

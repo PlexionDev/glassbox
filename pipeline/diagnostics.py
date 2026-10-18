@@ -23,6 +23,8 @@ from statistics import median
 
 import polars as pl
 
+from pipeline.sealed import read_county_permits
+
 from pipeline import attribution, miss_maps
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -92,7 +94,7 @@ def main() -> int:
     (OUT / "attribution_adu_ca.md").write_text(attribution.render(att))
     s = json.loads((ROOT / "validation/sigma_calibration.json").read_text())
     units = s["hide_one_county"]["counties"]
-    perm = pl.read_parquet(ROOT / "data/processed/permits_county_annual.parquet").filter(pl.col("state_fips") == "06")
+    perm = read_county_permits(ROOT / "data/processed/permits_county_annual.parquet").filter(pl.col("state_fips") == "06")  # D-151: sealed dropped
     name_to_geoid = {r["county_name"].removesuffix(" County"): r["geoid"] for r in perm.select("county_name", "geoid").unique().iter_rows(named=True)}
     locked = json.loads((ROOT / "validation/locked_test_set.json").read_text())["locked"]["adu_uptake"]
     miss_maps.draw("adu_uptake_ca", {name_to_geoid[u["county"]]: u["log_error"] for u in units if u["county"] in name_to_geoid},
