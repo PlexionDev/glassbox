@@ -1,5 +1,5 @@
 {
-  "note": "Sentiment and intentions data family (D-192; Paul, 2026-10-18). Separate from the closed cycle series. Terms and robots for each usable source were re-read on 2026-10-18 BEFORE any data download and are recorded here; pipeline/sentiment/acquire.py re-checks both at run time through pipeline.law.access.Gate (robots per URL; the reviewed terms excerpt's SHA-256 must match terms_page_sha256, or the run stops for a re-review). Every request goes through pipeline.http (project User-Agent only, no email; bandwidth limits of pipeline/bandwidth.yaml, D-190). Sources marked not_used or limited are never downloaded. Quotes are under 15 words.",
+  "note": "Sentiment and intentions data family (D-193; Paul, 2026-10-18). Separate from the closed cycle series. Terms and robots for each usable source were re-read on 2026-10-18 BEFORE any data download and are recorded here; pipeline/sentiment/acquire.py re-checks both at run time through pipeline.law.access.Gate (robots per URL; the reviewed terms excerpt's SHA-256 must match terms_page_sha256, or the run stops for a re-review). Every request goes through pipeline.http (project User-Agent only, no email; bandwidth limits of pipeline/bandwidth.yaml, D-190). Sources marked not_used or limited are never downloaded. Quotes are under 15 words.",
   "sources": [
     {
       "id": "nyfed_sce",

@@ -1,7 +1,7 @@
 {
  "id": "sentiment_wikipedia_articles_v1",
  "registered": "2026-10-18",
- "decision_record": "D-192",
+ "decision_record": "D-193",
  "rule": "Pre-registered BEFORE any page-view data was requested or viewed (Paul, 2026-10-18). Exact English Wikipedia titles; the per-article API counts views of the exact title only (redirects are separate pages and are NOT added). A title that the API answers with HTTP 404 or with no data is recorded as missing in the vintage manifest and dropped; it is never replaced by another title after data are seen. Series: monthly views, en.wikipedia, all-access, agent=user, from 2015-07 to the last complete month. Changes to this list need a new version and a new registration.",
  "masked_states_note": "D-157: Washington, North Carolina, Michigan and Montana state articles are acquired as inputs (Track A scores every state; masked states appear as pass/fail only) but never appear in the market pulse panel while masking holds. No metro article is listed for a metro centred in a masked state.",
  "topics": {
