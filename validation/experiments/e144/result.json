@@ -1,0 +1,182 @@
+{
+ "id": "E-144",
+ "decision": "D-185",
+ "gates": {
+  "T_65_74_80_in_70_90_or_up_by_1se": true,
+  "NW1_75plus_80_in_70_90_or_within_0_03": true,
+  "NW2_50pct_both_rows_within_0_03": true,
+  "NW3_interval_score_both_rows_both_levels_within_3pct": false,
+  "NW4_other_calibration_rows_unchanged_within_0_005": true,
+  "NW5_net_homes_and_long_range_medians_within_2pct_or_2": true,
+  "NW6_D062_county_balances_within_2pct_or_2": true,
+  "NW7_goldens_only_release_fields_and_top_drivers_unchanged": true
+ },
+ "adopt": false,
+ "failures": {
+  "NW4": [],
+  "NW5": [],
+  "NW6": []
+ },
+ "reported_not_gating": {
+  "long_range_flag_counts_outside_10pct_or_2": [
+   "PA adu_benchmark.faster.lower_districts.short_term_shortage: 29 -> 33",
+   "PA fee_companion_documented_fees.faster.lower_districts.short_term_shortage: 29 -> 33",
+   "PA parking_benchmark.faster.lower_districts.short_term_shortage: 29 -> 33",
+   "NH fee_benchmark.slower.lower_districts.likely_surplus_before_2030: 65 -> 79",
+   "NH fee_benchmark.slower.lower_districts.no_likely_surplus_by_2040: 82 -> 68",
+   "NH missing_middle_benchmark.slower.lower_districts.likely_surplus_before_2030: 65 -> 79",
+   "NH missing_middle_benchmark.slower.lower_districts.no_likely_surplus_by_2040: 99 -> 61"
+  ],
+  "speed_multipliers_unchanged": false,
+  "speed_multipliers_before_after": {
+   "PA": [
+    {
+     "slower": {
+      "65_74": 0.8,
+      "75_84": 0.8,
+      "85_plus": 0.774
+     },
+     "faster": {
+      "65_74": 1.4,
+      "75_84": 1.3,
+      "85_plus": 1.29
+     }
+    },
+    {
+     "slower": {
+      "65_74": 0.8,
+      "75_84": 0.801,
+      "85_plus": 0.774
+     },
+     "faster": {
+      "65_74": 1.405,
+      "75_84": 1.299,
+      "85_plus": 1.29
+     }
+    }
+   ],
+   "NH": [
+    {
+     "slower": {
+      "65_74": 0.8,
+      "75_84": 0.8,
+      "85_plus": 0.774
+     },
+     "faster": {
+      "65_74": 1.4,
+      "75_84": 1.3,
+      "85_plus": 1.29
+     }
+    },
+    {
+     "slower": {
+      "65_74": 0.8,
+      "75_84": 0.801,
+      "85_plus": 0.774
+     },
+     "faster": {
+      "65_74": 1.405,
+      "75_84": 1.299,
+      "85_plus": 1.29
+     }
+    }
+   ]
+  },
+  "note_multipliers": "the fit keeps each range's ratios exactly; the yaml writer rounds rates to 4 decimals, so the written multipliers move by rounding only",
+  "N5_strict_E128_version": true
+ },
+ "rows": {
+  "65_74_to_75_84": {
+   "before": {
+    "coverage_80": 0.2062,
+    "ci95_80": [
+     0.134,
+     0.243
+    ],
+    "coverage_50": 0.1284,
+    "ci95_50": [
+     0.073,
+     0.168
+    ],
+    "interval_score_80": 0.78,
+    "interval_score_50": 0.3836
+   },
+   "candidate": {
+    "coverage_80": 0.8132,
+    "ci95_80": [
+     0.512,
+     0.954
+    ],
+    "coverage_50": 0.5681,
+    "ci95_50": [
+     0.28,
+     0.706
+    ],
+    "interval_score_80": 0.3851,
+    "interval_score_50": 0.2337
+   },
+   "coverage_change_se": {
+    "80": 0.0881,
+    "50": 0.0902
+   }
+  },
+  "75_plus_to_85_plus": {
+   "before": {
+    "coverage_80": 0.8794,
+    "ci95_80": [
+     0.814,
+     0.946
+    ],
+    "coverage_50": 0.6498,
+    "ci95_50": [
+     0.562,
+     0.767
+    ],
+    "interval_score_80": 0.3904,
+    "interval_score_50": 0.2565
+   },
+   "candidate": {
+    "coverage_80": 0.8949,
+    "ci95_80": [
+     0.833,
+     0.958
+    ],
+    "coverage_50": 0.6654,
+    "ci95_50": [
+     0.582,
+     0.777
+    ],
+    "interval_score_80": 0.4088,
+    "interval_score_50": 0.2676
+   },
+   "coverage_change_se": {
+    "80": 0.0031,
+    "50": 0.0084
+   }
+  }
+ },
+ "headlines": {
+  "PA": {
+   "net_homes_p50": [
+    166725,
+    166725
+   ],
+   "state_releases_sum_county_p50": [
+    227488,
+    199930
+   ]
+  },
+  "NH": {
+   "net_homes_p50": [
+    25942,
+    25942
+   ],
+   "state_releases_sum_county_p50": [
+    24004,
+    20789
+   ]
+  }
+ },
+ "before_ref_for_humming": "ec42297",
+ "note_rerun": "gates and fielddiff re-run after the revert (review fix) to keep the reported fields; at that re-run NW4's 'after' humming is production's; at the run, with the candidate applied, NW4 also passed (same rows unchanged)"
+}

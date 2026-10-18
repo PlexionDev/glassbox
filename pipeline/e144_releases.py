@@ -210,7 +210,9 @@ def cmd_gates(before_ref: str) -> None:
     res = {"id": "E-144", "decision": "D-185", "gates": g, "adopt": False,
            "failures": {"NW4": [" | ".join(k) for k in moved], "NW5": f3, "NW6": f4},
            "reported_not_gating": {"long_range_flag_counts_outside_10pct_or_2": flags,
-                                   "speed_multipliers_unchanged": all(hb[ab]["long_range_release_speed_multipliers"] == ha[ab]["long_range_release_speed_multipliers"] for ab in E.HEADLINE_STATES.values())},
+                                   "speed_multipliers_unchanged": all(hb[ab]["long_range_release_speed_multipliers"] == ha[ab]["long_range_release_speed_multipliers"] for ab in E.HEADLINE_STATES.values()),
+                                   "speed_multipliers_before_after": {ab: [hb[ab]["long_range_release_speed_multipliers"], ha[ab]["long_range_release_speed_multipliers"]] for ab in E.HEADLINE_STATES.values()},
+                                   "note_multipliers": "the fit keeps each range's ratios exactly; the yaml writer rounds rates to 4 decimals, so the written multipliers move by rounding only"},
            "rows": {c: {k: {x: sc["cohorts"][c][k][x] for x in ("coverage_80", "ci95_80", "coverage_50", "ci95_50", "interval_score_80", "interval_score_50")} for k in ("before", "candidate")}
                     | {"coverage_change_se": sc["cohorts"][c]["coverage_change_se_state_bootstrap"]} for c in E.COHORTS},
            "headlines": {ab: {"net_homes_p50": [hb[ab]["net_homes_five_year_total"]["p50"], ha[ab]["net_homes_five_year_total"]["p50"]],
@@ -225,6 +227,7 @@ def cmd_fielddiff(before: str, after: str) -> None:
     """Goldens (registered, E-132's definition): outside release-related paths only the sensitivity panels' variance
     shares may move, with every scenario's top-5 drivers unchanged in order, shares within 0.01, and no release-rate
     parameter in a top 5; masked states pass/fail only."""
+    keep_reported = json.loads((OUT_DIR / "result.json").read_text()).get("reported_not_gating", {})
     old = E2.OUT_DIR
     try:
         E2.OUT_DIR = OUT_DIR
@@ -232,6 +235,7 @@ def cmd_fielddiff(before: str, after: str) -> None:
     finally:
         E2.OUT_DIR = old
     res = json.loads((OUT_DIR / "result.json").read_text())
+    res["reported_not_gating"] = {**keep_reported, **res.get("reported_not_gating", {})}  # E-132's writer replaces the dict: merge back
     res["gates"]["NW7_goldens_only_release_fields_and_top_drivers_unchanged"] = res["gates"].pop("N5_top_drivers_unchanged")
     res["adopt"] = all(res["gates"].values())
     res.pop("note", None)

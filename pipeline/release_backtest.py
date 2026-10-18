@@ -316,13 +316,13 @@ def _target_width(comp: dict) -> float:
 
 
 def fit_scale(cohorts: dict[str, list[dict]], states: list[str], base: dict) -> dict:
-    """E-144 (D-183 follow-up, D-185) shape "scale1": production's triangulars keep their relative shape (so the
+    """E-144 (D-185; follows E-128/D-158 and E-132/D-166) shape "scale1": production's triangulars keep their relative shape (so the
     release-speed multipliers, low end / mode and high end / mode, do not change) and are scaled by one factor k per
     cohort, with a county term s; one estimator for every cohort, in age order, each fitting the bands no earlier cohort
     fixed (65-74 and 75-84 from the 65-74 cohort, 85+ from the 75+ cohort): from the cohort's log errors against the
     demographics-v1 modes, one-way random effects by state (partial pooling, `components`); s so the 10th-90th width of
-    the combined draws matches `_target_width` (0 if the scaled triangular alone is already as wide: the term never
-    narrows); k so the combined draws' median equals the pooled mean mu; two passes."""
+    the combined draws matches `_target_width` (0 if the scaled range plus any county term already fixed is as wide:
+    the term never narrows); k so the combined draws' median equals the pooled mean mu; two passes."""
     out: dict = {"states": sorted(states), "shape": "scale1", "components": {}}
     dists = {b: dict(base[b]) for b in BANDS}
     sd: dict = {b: 0.0 for b in BANDS}
@@ -354,6 +354,8 @@ def fit_scale(cohorts: dict[str, list[dict]], states: list[str], base: dict) -> 
                 mid = (lo + hi) / 2
                 lo, hi = (mid, hi) if med(mid, s) > comp["mu"] else (lo, mid)
             k = (lo + hi) / 2
+        if not bracketed:
+            raise SystemExit(f"fit_scale {cohort}: the scale k is not bracketed in [0.3, 3.0]")
         d, ss = trial(k, s)
         dists.update({b: d[b] for b in free})
         sd.update({b: ss[b] for b in free})
