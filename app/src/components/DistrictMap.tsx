@@ -9,6 +9,8 @@ import type { Bundle, Chamber } from "../../lib/contract.ts";
 import { MAP_MEASURES, chambersPresent, districtIds, districtName, longRangeFor, measureValue, statFor, type MapMeasure } from "../../lib/select.ts";
 import { formatCount } from "../../lib/stats.ts";
 import { mapColors } from "../theme/map-colors.ts";
+import { MarketContext, MarketContextError, hasMarketContext, usePulse } from "./MarketContext.tsx";
+import { Tabs } from "./Tabs.tsx";
 
 function boundsOf(g: Bundle["geometry"]): [[number, number], [number, number]] {
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
@@ -30,6 +32,8 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
   const [scenario, setScenario] = useState(scenarios[0]?.id ?? "");
   const [measure, setMeasure] = useState<MapMeasure>("p50");
   const [selected, setSelected] = useState<string | null>(null);
+  const [tab, setTab] = useState("estimate");
+  const pulse = usePulse();
   const el = useRef<HTMLDivElement>(null);
   const map = useRef<MlMap | null>(null);
   const [ready, setReady] = useState(false);
@@ -107,6 +111,7 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
   }, [ready, geo]);
 
   useEffect(() => setSelected(null), [chamber]);
+  useEffect(() => setTab("estimate"), [selected]);
 
   const sc = scenarios.find((s) => s.id === scenario);
   const unit = sc?.unit ?? "homes";
@@ -151,10 +156,10 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
         ) : (
           <p className="notice">District shapes are not in this bundle (they come from the districts build, <code>make districts</code>, which has not run here), so the map is not drawn. The table below holds every district; select one to see its range and long-range note.</p>
         )}
-        <aside className="panel" aria-live="polite">
-          {detail && selected ? (
-            <>
-              <h2>{districtName(bundle, chamber, selected)}</h2>
+        <aside className="panel">
+          {detail && selected ? (() => {
+            const estimate = (
+            <div aria-live="polite">
               {detail.map(({ s, st }) => (
                 <p key={s.id}><strong>{s.bill}</strong>{s.stand_in && <> <span className="badge badge-stand-in">{s.stand_in}</span></>}: likely to be permitted, 80% range {formatCount(st.p10)} to {formatCount(st.p90)} added {s.unit}, median {formatCount(st.p50)}, relative to current law.{s.run_id && <span className="text-small"> Run {s.run_id}: {s.command}</span>}</p>
               ))}
@@ -170,9 +175,24 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
                 </div>
               )}
               {bundle.manifest.fixture && <p className="text-small">Fixture numbers, not model output.</p>}
-            </>
-          ) : (
-            <p>Select a district on the map or in the table to see its range for each bill.</p>
+            </div>
+            );
+            const fips = bundle.manifest.state_fips;
+            // Market context (D-193): the district's state readings plus its metro where one maps cleanly; no tab for a
+            // state without readings (masked states, D-157) or for a fixture bundle.
+            return (
+              <>
+                <h2>{districtName(bundle, chamber, selected)}</h2>
+                {pulse.doc && !bundle.manifest.fixture && hasMarketContext(pulse.doc, fips)
+                  ? <Tabs label="District views" active={tab} onChange={setTab} tabs={[
+                      { id: "estimate", label: "Estimate", content: estimate },
+                      { id: "market", label: "Market context", content: <MarketContext doc={pulse.doc} stateFips={fips} chamber={chamber} district={selected} /> },
+                    ]} />
+                  : <>{estimate}{!bundle.manifest.fixture && <MarketContextError error={pulse.error} />}</>}
+              </>
+            );
+          })() : (
+            <p aria-live="polite">Select a district on the map or in the table to see its range for each bill.</p>
           )}
         </aside>
       </div>
