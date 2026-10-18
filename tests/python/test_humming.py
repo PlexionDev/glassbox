@@ -83,7 +83,25 @@ def test_levers_rule_reads_every_named_file():
     for r in c8["levers"]:
         parts = [(b["grade"], b["direction"]) for b in r["by_output"]] if r["by_output"] else [(r["evidence_grade"], r["bias_direction"])]
         ok = all(r["out_of_sample"] == "passed" or (g == "limited" and b in ("over", "under")) for g, b in parts)
-        assert (r["status"] == "met") == ok
+        if r["model_status"] == "not_modeled":
+            assert r["status"] == humming.EXEMPT and r["gap"] is None
+        else:
+            assert (r["status"] == "met") == ok
+
+
+def test_unmodeled_levers_are_listed_but_exempt():
+    # Paul, 2026-10-17: unmodeled levers are exempt from criterion 8; LIHTC stays listed with its direction and grade.
+    r = humming.lever_row("x", "lihtc_expansion", {**_lever(grade="moderate", direction="under"), "status": "not_modeled"})
+    assert r["status"] == humming.EXEMPT and r["gap"] is None and r["rule_if_scored"] == "not met"
+    assert r["evidence_grade"] == "moderate" and r["bias_direction"] == "under"
+    # The same entry, once modeled, is scored again (and fails: moderate, no passed check).
+    assert humming.lever_row("x", "lihtc_expansion", {**_lever(grade="moderate", direction="under"), "status": "partial"})["status"] == "not met"
+    assert humming.roll_up(["met", humming.EXEMPT]) == "met" and humming.roll_up([humming.EXEMPT]) == "not yet measurable"
+    assert humming.roll_up(["not met", humming.EXEMPT]) == "not met"
+    c8 = humming.criterion_8()
+    lihtc = [r for r in c8["levers"] if r["file"] == "levers/lihtc_expansion.yaml"]
+    assert lihtc and lihtc[0]["status"] == humming.EXEMPT and (lihtc[0]["bias_direction"], lihtc[0]["evidence_grade"]) == ("under", "moderate")
+    assert "levers/lihtc_expansion.yaml" in c8["exempt_not_modeled"]
 
 
 def test_unknown_bias_is_not_met():

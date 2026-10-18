@@ -196,6 +196,6 @@ Every progress update reports against these eight criteria, from the scripted re
 5. **Reform effects.** Correct direction in every scored case, and inside the interval of every conclusive causal estimate.
 6. **Blind tests.** Raleigh and Grand Rapids pass their pre-registered rules.
 7. **Robustness.** Placebos near zero, and the top drivers stable across seeds.
-8. **Levers.** Every P1 lever passes an out-of-sample check, or is graded limited with its bias direction stated.
+8. **Levers.** Every modeled P1 lever passes an out-of-sample check, or is graded limited with its bias direction stated. A P1 lever the model does not represent is listed with its bias direction and grade but is exempt from pass or fail (Paul, 2026-10-17; D-143, D-145 amended).
 
 **Priority (Paul):** the baseline's low bias and its loss to the 3-year average are the same problem; fix them first (E-105, D-142). This supersedes the 2026-10-16 "county baseline bias disclosed, not fixed" wording in freeze criterion 1 (D-090): the bias is now to be fixed where the evidence allows, and disclosed for whatever remains. *(E-105 run 2026-10-17: neither candidate passed every gate; production unchanged; see the dated entry above and D-142.)*

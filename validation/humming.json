@@ -2514,14 +2514,15 @@
   {
    "id": 8,
    "name": "Levers",
-   "target": "every P1 lever passes an out-of-sample check, or is graded limited with its bias direction stated (over or under; 'unknown' is not a direction). Levers: every P1 lever in the catalog (Paul's six, freeze criterion 6 levers 1-5 plus office conversion, and the other P1 entries; D-145)",
+   "target": "every modeled P1 lever passes an out-of-sample check, or is graded limited with its bias direction stated (over or under; 'unknown' is not a direction). Levers: every P1 lever in the catalog (Paul's six, freeze criterion 6 levers 1-5 plus office conversion, and the other P1 entries; D-145). A P1 lever the model does not represent (status not_modeled) is listed with its bias direction and grade but is exempt from pass or fail (Paul, 2026-10-17; D-143, D-145 amended)",
    "p1_files_not_scored_here": [],
-   "status": "not met",
+   "status": "met",
    "levers": [
     {
      "lever": "commercial land by right",
      "file": "levers/commercial_land_by_right.yaml",
      "priority": "P1",
+     "model_status": "partial",
      "evidence_grade": "limited",
      "provisional": false,
      "bias_direction": "over",
@@ -2530,12 +2531,14 @@
      "out_of_sample_source": "in-sample Florida check only (82% of the count the rate is calibrated on); no Texas SB 840 counts yet",
      "retrocast_field": null,
      "status": "met",
-     "gap": null
+     "gap": null,
+     "rule_if_scored": null
     },
     {
      "lever": "lot-size caps",
      "file": "levers/min_lot_size_caps.yaml",
      "priority": "P1",
+     "model_status": "partial",
      "evidence_grade": "limited",
      "provisional": false,
      "bias_direction": "over",
@@ -2544,12 +2547,14 @@
      "out_of_sample_source": "E-099/E-103 SB 9 leave-one-out gate passes (observed 100 applications >= estimated p10), but the held-out cities are among the 15 pooled places; no check outside them (D-139, D-140); retrocast houston_lot_size_2013 is a tuning case (in-sample)",
      "retrocast_field": "houston_lot_size_2013",
      "status": "met",
-     "gap": null
+     "gap": null,
+     "rule_if_scored": null
     },
     {
      "lever": "shot clocks with third-party review",
      "file": "levers/permit_shot_clocks.yaml",
      "priority": "P1",
+     "model_status": "partial",
      "evidence_grade": "limited",
      "provisional": false,
      "bias_direction": "under",
@@ -2558,12 +2563,14 @@
      "out_of_sample_source": "consistency check against a cross-city slope only (inside its 0.25x-4x band); no before/after data for any encoded clock",
      "retrocast_field": null,
      "status": "met",
-     "gap": null
+     "gap": null,
+     "rule_if_scored": null
     },
     {
      "lever": "shot clocks with third-party review",
      "file": "levers/third_party_review.yaml",
      "priority": "P1",
+     "model_status": "partial",
      "evidence_grade": "limited",
      "provisional": false,
      "bias_direction": "under",
@@ -2572,12 +2579,14 @@
      "out_of_sample_source": "no after-period data for Arizona or Kansas; pre-law comparison only",
      "retrocast_field": null,
      "status": "met",
-     "gap": null
+     "gap": null,
+     "rule_if_scored": null
     },
     {
      "lever": "single-stair",
      "file": "levers/single_stair.yaml",
      "priority": "P1",
+     "model_status": "partial",
      "evidence_grade": "limited",
      "provisional": false,
      "bias_direction": "under",
@@ -2586,12 +2595,14 @@
      "out_of_sample_source": "pre-registered crude sign check not confirmed (1 of 3 single-stair places below the peer median; expected 2 of 3)",
      "retrocast_field": null,
      "status": "met",
-     "gap": null
+     "gap": null,
+     "rule_if_scored": null
     },
     {
      "lever": "manufactured / modular",
      "file": "levers/manufactured_housing.yaml",
      "priority": "P1",
+     "model_status": "partial",
      "evidence_grade": "limited",
      "provisional": false,
      "bias_direction": "under",
@@ -2600,12 +2611,14 @@
      "out_of_sample_source": "no post-reform data (laws in force 2026-07-01); placement logic check (E-088) is not an outcome check",
      "retrocast_field": null,
      "status": "met",
-     "gap": null
+     "gap": null,
+     "rule_if_scored": null
     },
     {
      "lever": "office conversion (adaptive reuse)",
      "file": "levers/adaptive_reuse.yaml",
      "priority": "P1",
+     "model_status": "partial",
      "evidence_grade": "limited",
      "provisional": false,
      "bias_direction": "under",
@@ -2625,12 +2638,14 @@
      "out_of_sample_source": "Pittsburgh PDCP is information only (not tuned, not an outcome check)",
      "retrocast_field": null,
      "status": "met",
-     "gap": null
+     "gap": null,
+     "rule_if_scored": null
     },
     {
      "lever": "construction labour",
      "file": "levers/construction_labor.yaml",
      "priority": "P1",
+     "model_status": "partial",
      "evidence_grade": "limited",
      "provisional": true,
      "bias_direction": "over",
@@ -2639,12 +2654,14 @@
      "out_of_sample_source": "E-031 labour-tightness test not kept; no outcome check",
      "retrocast_field": null,
      "status": "met",
-     "gap": null
+     "gap": null,
+     "rule_if_scored": null
     },
     {
      "lever": "infrastructure funds",
      "file": "levers/infrastructure_funds.yaml",
      "priority": "P1",
+     "model_status": "not_modeled",
      "evidence_grade": "limited",
      "provisional": true,
      "bias_direction": "under",
@@ -2652,13 +2669,15 @@
      "out_of_sample": "none",
      "out_of_sample_source": "not modeled; no programme results in a usable form",
      "retrocast_field": null,
-     "status": "met",
-     "gap": null
+     "status": "exempt (not modeled)",
+     "gap": null,
+     "rule_if_scored": "met"
     },
     {
      "lever": "LIHTC expansion",
      "file": "levers/lihtc_expansion.yaml",
      "priority": "P1",
+     "model_status": "not_modeled",
      "evidence_grade": "moderate",
      "provisional": true,
      "bias_direction": "under",
@@ -2666,13 +2685,15 @@
      "out_of_sample": "none",
      "out_of_sample_source": "not modeled; no outcome check",
      "retrocast_field": null,
-     "status": "not met",
-     "gap": "no passed out-of-sample check and not graded limited"
+     "status": "exempt (not modeled)",
+     "gap": null,
+     "rule_if_scored": "not met"
     },
     {
      "lever": "occupancy limits and co-living",
      "file": "levers/occupancy_coliving.yaml",
      "priority": "P1",
+     "model_status": "not_modeled",
      "evidence_grade": "limited",
      "provisional": true,
      "bias_direction": "over",
@@ -2680,13 +2701,15 @@
      "out_of_sample": "none",
      "out_of_sample_source": "not modeled (skeleton); no outcome data",
      "retrocast_field": null,
-     "status": "met",
-     "gap": null
+     "status": "exempt (not modeled)",
+     "gap": null,
+     "rule_if_scored": "met"
     },
     {
      "lever": "tariffs on materials",
      "file": "levers/tariffs_materials.yaml",
      "priority": "P1",
+     "model_status": "partial",
      "evidence_grade": "limited",
      "provisional": true,
      "bias_direction": "over",
@@ -2695,15 +2718,21 @@
      "out_of_sample_source": "only a generic cost-drift stress; no outcome check",
      "retrocast_field": null,
      "status": "met",
-     "gap": null
+     "gap": null,
+     "rule_if_scored": null
     }
    ],
-   "summary": "11 of 12 pass; not met: lihtc_expansion (no passed out-of-sample check and not graded limited)"
+   "exempt_not_modeled": [
+    "levers/infrastructure_funds.yaml",
+    "levers/lihtc_expansion.yaml",
+    "levers/occupancy_coliving.yaml"
+   ],
+   "summary": "9 of 9 modeled pass; not met: none; listed, exempt (not modeled): infrastructure_funds (under, limited); lihtc_expansion (under, moderate); occupancy_coliving (over, limited)"
   }
  ],
  "summary": {
-  "met": 0,
-  "not met": 6,
+  "met": 1,
+  "not met": 5,
   "not yet measurable": 2
  },
  "inputs": {
