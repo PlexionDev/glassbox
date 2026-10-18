@@ -199,6 +199,117 @@ def robust_choice(loo_errors: dict[str, list[float]]) -> str:
     return next(k for k in loo_errors if mae[k] <= best + 1e-12)
 
 
+# --------------------------------------------------------------------------- state pooling (E-119, D-153; D-136)
+
+
+def one_way(errs: list[dict]) -> dict:
+    """Method-of-moments one-way random effects by state (unbalanced): between-state variance of the state means
+    (tau2, floored at 0), within-state mean square (sigma2) and n0, the effective group size."""
+    g: dict[str, list[float]] = {}
+    for e in errs:
+        g.setdefault(e["state"], []).append(e["error"])
+    N, K = sum(len(v) for v in g.values()), len(g)
+    mean = {s: sum(v) / len(v) for s, v in g.items()}
+    gm = sum(sum(v) for v in g.values()) / N
+    ssb = sum(len(v) * (mean[s] - gm) ** 2 for s, v in g.items())
+    ssw = sum(sum((x - mean[s]) ** 2 for x in v) for s, v in g.items())
+    msw = ssw / (N - K) if N > K else 0.0
+    if K < 2:  # one state: no between-state information
+        return {"states": K, "n": N, "tau2": 0.0, "sigma2": msw, "n0": float(N), "state_means": mean}
+    msb = ssb / (K - 1)
+    n0 = (N - sum(len(v) ** 2 for v in g.values()) / N) / (K - 1)
+    return {"states": K, "n": N, "tau2": max(0.0, (msb - msw) / n0), "sigma2": msw, "n0": n0, "state_means": mean}
+
+
+def state_pooling(train: list[dict], feats) -> dict:
+    """Eligible-lot range components with a between-state term and partial pooling (E-119; D-136).
+
+    A county's log error = (its state's shift from the national ratio) + (its own deviation within the state).
+      P       between-state variance of a state's shift when the state is ABSENT from the fit: the method-of-moments
+              between component of the hide-one-state errors (it includes the national centre's own noise);
+      sigma2  within-state variance: the within mean square of the hide-one-county errors;
+      state j with n_j training counties and mean hide-one-county error m_j: shrinkage weight
+              B_j = n_j P / (n_j P + sigma2), centre shift B_j m_j, remaining shift variance P (1 - B_j);
+              a state with no training county: B = 0, shift 0, variance P (it borrows entirely);
+      within  each county's hide-one-county error minus its state's mean, x sqrt(n_j / (n_j - 1)) (states with
+              n_j >= 2), by density class.
+    Draw (model/src/eligibility.ts): log error = shift_j + sqrt(V_j) z + w, z standard normal, w from the class pool."""
+    err = lambda p, pred: p["log_ratio"] - pred
+    r = errors_for(train, feats, LOT_Y, train, err, True)
+    h = errors_for(train, feats, LOT_Y, train, err, True, hide_state=True)
+    P = one_way(h)["tau2"]
+    wc = one_way(r)
+    sigma2 = wc["sigma2"]
+    n: dict[str, int] = {}
+    for e in r:
+        n[e["state"]] = n.get(e["state"], 0) + 1
+    fips = {p["state"]: p["geoid"][:2] for p in train}
+    states = {}
+    for s, m in sorted(wc["state_means"].items()):
+        B = n[s] * P / (n[s] * P + sigma2) if n[s] * P + sigma2 > 0 else 0.0
+        states[s] = {"fips": fips[s], "n": n[s], "mean_error": m, "weight": B, "shift": B * m, "variance": P * (1 - B)}
+    within = [{"geoid": e["geoid"], "state": e["state"], "class": e["class"],
+               "error": (e["error"] - wc["state_means"][e["state"]]) * math.sqrt(n[e["state"]] / (n[e["state"]] - 1))}
+              for e in r if n[e["state"]] >= 2]
+    return {"between_state_variance": P, "within_state_variance": sigma2, "states": states, "within": within}
+
+
+def _norm_cdf(x: float) -> float:
+    return 0.5 * (1 + math.erf(x / math.sqrt(2)))
+
+
+def pooled_quantile(shift: float, variance: float, pool: list[float], p: float) -> float:
+    """Quantile p of shift + sqrt(variance) z + w, w uniform over `pool` (a normal mixture), by bisection.
+    With zero variance, the pool's own quantile (linear interpolation, as humming._q) plus the shift."""
+    xs = sorted(pool)
+    if variance <= 1e-12:  # sd below 1e-6: treat as zero (the bisection would return a step quantile)
+        k = (len(xs) - 1) * p
+        lo, hi = math.floor(k), math.ceil(k)
+        return shift + xs[lo] + (xs[hi] - xs[lo]) * (k - lo)
+    sd = math.sqrt(variance)
+    cdf = lambda x: sum(_norm_cdf((x - shift - w) / sd) for w in xs) / len(xs)
+    a, b = shift + xs[0] - 8 * sd, shift + xs[-1] + 8 * sd
+    for _ in range(80):
+        m = (a + b) / 2
+        a, b = (m, b) if cdf(m) < p else (a, m)
+    return (a + b) / 2
+
+
+def pooling_adopted() -> bool:
+    """assumptions/eligibility.yaml eligible_lot_state_pooling = 1 (absent or 0: production draws the pooled
+    hide-one-county errors, as before E-119); the same entry cli/run.ts reads."""
+    import yaml
+
+    doc = yaml.safe_load((ROOT / "assumptions/eligibility.yaml").read_text())
+    return any(q["id"] == "eligible_lot_state_pooling" and q["value"] == 1 for q in doc["parameters"])
+
+
+def pooled_holdout_ranges(train: list[dict], feats) -> dict:
+    """The state-pooled ranges scored the way criterion 1 scores the current ones (E-119): every range component (the
+    ratio fit, P, the within variance, the shift and the within pool) is refitted without the held-out unit; the model
+    choice and the density-class cutoffs come from all training counties, as before E-119. Hide-one-state: fit and components on the other states; the county's state has no
+    evidence (shift 0, variance P). Hide-one-county: fit and components without the county; its state keeps its
+    other counties as evidence (shift and variance from them). y = the county's error from that fit minus the shift;
+    a unit is scored only when its class pool has at least 5 within-state errors (as humming.loo_rows)."""
+    err = lambda p, pred: p["log_ratio"] - pred
+    probs = {"q10": 0.1, "q25": 0.25, "q75": 0.75, "q90": 0.9}
+    out = {"hide_one_state": [], "hide_one_county": []}
+    for hold, key in (("state", "hide_one_state"), ("geoid", "hide_one_county")):
+        for unit in sorted({p[hold] for p in train}):
+            fit_on = [q for q in train if q[hold] != unit]
+            held = [q for q in train if q[hold] == unit]
+            comp = state_pooling(fit_on, feats)
+            for p, e in zip(held, errors_for(held, feats, LOT_Y, fit_on, err, False)):
+                s = comp["states"].get(p["state"]) if hold == "geoid" else None
+                shift, var = (s["shift"], s["variance"]) if s else (0.0, comp["between_state_variance"])
+                pool = [w["error"] for w in comp["within"] if w["class"] == p["class"]]
+                if len(pool) < 5:
+                    continue
+                out[key].append({"geoid": p["geoid"], "state": p["state"], "class": p["class"], "y": round(e["error"] - shift, 6),
+                                 **{k: round(pooled_quantile(0.0, var, pool, q), 6) for k, q in probs.items()}})
+    return out
+
+
 def validate(data_dir: Path, final: bool = False) -> dict:
     pts = load(data_dir)
     ordinary = [p for p in pts if p["group"] not in ("rowhouse", "dense_core")]
@@ -215,6 +326,8 @@ def validate(data_dir: Path, final: bool = False) -> dict:
     lot_train = errors_for(train, LOT_MODELS[best], lot_y, train, lot_err, True)
     lot_state = errors_for(train, LOT_MODELS[best], lot_y, train, lot_err, True, hide_state=True)
     lot_test = errors_for(test, LOT_MODELS[best], lot_y, train, lot_err, False) if final else []
+    pool = state_pooling(train, LOT_MODELS[best])
+    pooled_on = pooling_adopted()
     for e in lot_train + lot_test:
         e["ratio_actual_over_estimate"] = round(math.exp(e["error"]), 4)
 
@@ -259,6 +372,19 @@ def validate(data_dir: Path, final: bool = False) -> dict:
             "test": by_class(lot_test, "error") if final else "locked — scored once with --final (D-057)",
             "errors": sorted(lot_train + lot_test, key=lambda e: e["geoid"]),
             "errors_hide_one_state": sorted(lot_state, key=lambda e: e["geoid"]),
+            # E-119 (D-153): range components with a between-state term and partial pooling; production draws from
+            # them only when assumptions/eligibility.yaml has eligible_lot_state_pooling = 1 (or --lot-state-pooling on).
+            "state_pooling": {
+                "method": "log error = shift_j + sqrt(variance_j) z + within; between-state variance from hide-one-state "
+                          "errors (method of moments), within from hide-one-county errors minus their state mean; "
+                          "weight_j = n_j P / (n_j P + within variance); a state with no training county: shift 0, variance P (E-119, D-136)",
+                "between_state_variance": round(pool["between_state_variance"], 6),
+                "within_state_variance": round(pool["within_state_variance"], 6),
+                "states": {s: {k: (round(v, 6) if isinstance(v, float) else v) for k, v in d.items()} for s, d in pool["states"].items()},
+                "within_errors": [{"geoid": w["geoid"], "class": w["class"], "error": round(w["error"], 6)} for w in sorted(pool["within"], key=lambda w: w["geoid"])],
+            },
+            # The ranges production draws, held out (criterion 1 reads them when present): only once pooling is adopted.
+            **({"production_ranges": {"method": "state pooling (E-119)", **pooled_holdout_ranges(train, LOT_MODELS[best])}} if pooled_on else {}),
         },
         "lot_room": {
             "definition": "share of single-family detached lots of at least 0.115 acre (~5,000 sq ft)",

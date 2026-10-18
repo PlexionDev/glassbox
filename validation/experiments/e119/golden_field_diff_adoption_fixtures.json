@@ -1,0 +1,41 @@
+{
+ "run_33": {
+  "fields_moved": 2462,
+  "blocks": [
+   "adu_benchmark",
+   "adu_types_variant",
+   "assumptions_versions",
+   "eligible_lots",
+   "long_range_context",
+   "missing_middle_benchmark",
+   "rent_price_effects",
+   "sensitivity"
+  ]
+ },
+ "run_42": {
+  "fields_moved": 4932,
+  "blocks": [
+   "adu_benchmark",
+   "adu_types_variant",
+   "assumptions_versions",
+   "eligible_lots",
+   "long_range_context",
+   "missing_middle_benchmark",
+   "rent_price_effects",
+   "sensitivity"
+  ]
+ },
+ "run_44": {
+  "fields_moved": 1195,
+  "blocks": [
+   "adu_benchmark",
+   "adu_types_variant",
+   "assumptions_versions",
+   "eligible_lots",
+   "missing_middle_benchmark",
+   "rent_price_effects",
+   "sensitivity"
+  ]
+ },
+ "note": "E-119 adoption (logged deviation, Paul 2026-10-18): before = merge 0b0fb9a with pooling off; after = eligible_lot_state_pooling 1. Only eligible lots and the lot-based blocks move: ADU, ADU types, missing middle, their sensitivity (adu), long-range context and the report-only rent-price block (ADU, missing middle); assumptions_versions (eligibility-v3). Baseline, parking, fees, TOD unchanged."
+}

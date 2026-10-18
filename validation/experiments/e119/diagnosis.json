@@ -1,0 +1,426 @@
+{
+ "id": "E-119",
+ "decision": "D-153",
+ "what": "diagnosis of the eligible-lot ranges' under-coverage when a whole state is held out (before any pre-registration; no setting fitted or changed)",
+ "inputs": {
+  "validation": "validation/eligible_lots_validation.json (recomputed here from validation/eligible_lots_truth.json and ACS; identical errors asserted)",
+  "counties": 193,
+  "states": 9,
+  "by_state": {
+   "CT": 6,
+   "IN": 70,
+   "MA": 10,
+   "MD": 19,
+   "NY": 23,
+   "OH": 33,
+   "PA": 6,
+   "UT": 4,
+   "WA": 22
+  },
+  "locked_counties": "never read (split 'train' only; crossval.assert_untouched on every fit)",
+  "sealed_county_years": "not applicable: the lot-count family reads no permit table"
+ },
+ "definitions": {
+  "error": "log(parcels / estimate), estimate = ACS single-family detached homes x the density-class ratio fitted without the held-out unit",
+  "range_before": "humming.loo_rows: 10th-90th (25th-75th) percentile of the other states' hide-one-state errors in the same density class (pool >= 5)",
+  "independent_cases": "states (9); every coverage CI is the state-cluster bootstrap (humming.cluster_ci, 2,000 replicates)"
+ },
+ "before": {
+  "hide_one_state": {
+   "n_obs": 193,
+   "n_states": 9,
+   "coverage_80": 0.6114,
+   "ci95_80": [
+    0.429,
+    0.876
+   ],
+   "coverage_50": 0.3368,
+   "ci95_50": [
+    0.186,
+    0.602
+   ],
+   "coverage_80_state_weighted": 0.7024,
+   "coverage_50_state_weighted": 0.4284,
+   "interval_score_80": {
+    "mean": 0.6817,
+    "se": 0.1461,
+    "ci95": [
+     0.3495,
+     0.8905
+    ],
+    "states": 9,
+    "n": 193
+   },
+   "interval_score_50": {
+    "mean": 0.3982,
+    "se": 0.0797,
+    "ci95": [
+     0.2224,
+     0.5133
+    ],
+    "states": 9,
+    "n": 193
+   },
+   "median_width_rel_80": 0.2374,
+   "median_width_rel_50": 0.1379,
+   "by_state": {
+    "CT": {
+     "n": 6,
+     "coverage_80": 1.0,
+     "coverage_50": 0.8333
+    },
+    "IN": {
+     "n": 70,
+     "coverage_80": 0.3714,
+     "coverage_50": 0.1286
+    },
+    "MA": {
+     "n": 10,
+     "coverage_80": 0.9,
+     "coverage_50": 0.6
+    },
+    "MD": {
+     "n": 19,
+     "coverage_80": 0.8947,
+     "coverage_50": 0.4211
+    },
+    "NY": {
+     "n": 23,
+     "coverage_80": 0.913,
+     "coverage_50": 0.3043
+    },
+    "OH": {
+     "n": 33,
+     "coverage_80": 0.8485,
+     "coverage_50": 0.7273
+    },
+    "PA": {
+     "n": 6,
+     "coverage_80": 0.6667,
+     "coverage_50": 0.5
+    },
+    "UT": {
+     "n": 4,
+     "coverage_80": 0.5,
+     "coverage_50": 0.25
+    },
+    "WA": {
+     "n": 22,
+     "coverage_80": 0.2273,
+     "coverage_50": 0.0909
+    }
+   }
+  },
+  "hide_one_county": {
+   "n_obs": 193,
+   "n_states": 9,
+   "coverage_80": 0.7772,
+   "ci95_80": [
+    0.685,
+    0.871
+   ],
+   "coverage_50": 0.487,
+   "ci95_50": [
+    0.362,
+    0.633
+   ],
+   "coverage_80_state_weighted": 0.7873,
+   "coverage_50_state_weighted": 0.4996,
+   "interval_score_80": {
+    "mean": 0.4425,
+    "se": 0.0558,
+    "ci95": [
+     0.3127,
+     0.5373
+    ],
+    "states": 9,
+    "n": 193
+   },
+   "interval_score_50": {
+    "mean": 0.271,
+    "se": 0.0383,
+    "ci95": [
+     0.1901,
+     0.3432
+    ],
+    "states": 9,
+    "n": 193
+   },
+   "median_width_rel_80": 0.271,
+   "median_width_rel_50": 0.1224,
+   "by_state": {
+    "CT": {
+     "n": 6,
+     "coverage_80": 1.0,
+     "coverage_50": 0.8333
+    },
+    "IN": {
+     "n": 70,
+     "coverage_80": 0.7571,
+     "coverage_50": 0.4143
+    },
+    "MA": {
+     "n": 10,
+     "coverage_80": 0.9,
+     "coverage_50": 0.7
+    },
+    "MD": {
+     "n": 19,
+     "coverage_80": 0.8947,
+     "coverage_50": 0.4211
+    },
+    "NY": {
+     "n": 23,
+     "coverage_80": 0.913,
+     "coverage_50": 0.6957
+    },
+    "OH": {
+     "n": 33,
+     "coverage_80": 0.7879,
+     "coverage_50": 0.6667
+    },
+    "PA": {
+     "n": 6,
+     "coverage_80": 0.8333,
+     "coverage_50": 0.3333
+    },
+    "UT": {
+     "n": 4,
+     "coverage_80": 0.5,
+     "coverage_50": 0.25
+    },
+    "WA": {
+     "n": 22,
+     "coverage_80": 0.5,
+     "coverage_50": 0.1818
+    }
+   }
+  }
+ },
+ "cause_A_between_state_variance": {
+  "finding": "the hide-one-state error is largely a shift shared by a state's counties; the borrowed range carries other states' total spread but not the held-out state's own shift around a centre that leans on other states",
+  "components_hide_one_state": {
+   "states": 9,
+   "n": 193,
+   "tau2": 0.0065,
+   "sigma2": 0.012,
+   "n0": 19.23,
+   "between_share": 0.3506,
+   "state_means": {
+    "CT": -0.0158,
+    "IN": -0.0932,
+    "MA": -0.0452,
+    "MD": 0.0512,
+    "NY": -0.0086,
+    "OH": 0.0077,
+    "PA": -0.0187,
+    "UT": 0.0682,
+    "WA": 0.1396
+   }
+  },
+  "components_hide_one_county": {
+   "states": 9,
+   "n": 193,
+   "tau2": 0.0031,
+   "sigma2": 0.0111,
+   "n0": 19.23,
+   "between_share": 0.218,
+   "state_means": {
+    "CT": -0.0145,
+    "IN": -0.0466,
+    "MA": -0.0409,
+    "MD": 0.0475,
+    "NY": -0.0098,
+    "OH": 0.0066,
+    "PA": -0.0177,
+    "UT": 0.0676,
+    "WA": 0.1227
+   }
+  },
+  "oracle_state_shift_removed": {
+   "coverage_80": 0.7358,
+   "coverage_50": 0.4611,
+   "by_state": {
+    "CT": {
+     "n": 6,
+     "coverage_80": 1.0,
+     "coverage_50": 0.8333
+    },
+    "IN": {
+     "n": 70,
+     "coverage_80": 0.5286,
+     "coverage_50": 0.3
+    },
+    "MA": {
+     "n": 10,
+     "coverage_80": 0.9,
+     "coverage_50": 0.6
+    },
+    "MD": {
+     "n": 19,
+     "coverage_80": 1.0,
+     "coverage_50": 0.8421
+    },
+    "NY": {
+     "n": 23,
+     "coverage_80": 0.913,
+     "coverage_50": 0.3043
+    },
+    "OH": {
+     "n": 33,
+     "coverage_80": 0.8182,
+     "coverage_50": 0.697
+    },
+    "PA": {
+     "n": 6,
+     "coverage_80": 0.8333,
+     "coverage_50": 0.3333
+    },
+    "UT": {
+     "n": 4,
+     "coverage_80": 0.75,
+     "coverage_50": 0.0
+    },
+    "WA": {
+     "n": 22,
+     "coverage_80": 0.6818,
+     "coverage_50": 0.4091
+    }
+   }
+  },
+  "share_of_gap_80": 0.6596,
+  "share_of_gap_50": 0.7616,
+  "note": "share of gap = coverage gained by removing each held-out state's own mean error, over the distance to nominal (0.80 / 0.50); the remainder is within-state spread, mostly Indiana's (70 of 193 counties)"
+ },
+ "cause_B_borrowing_too_confident": {
+  "finding": "the national ratio and every borrowed pool lean on one or two states (Indiana is 36% of the fit); the empirical pool's spread is the spread among the borrowed states' counties, not the uncertainty of a new state's shift",
+  "fit_weights_by_state": {
+   "CT": 0.0311,
+   "IN": 0.3627,
+   "MA": 0.0518,
+   "MD": 0.0984,
+   "NY": 0.1192,
+   "OH": 0.171,
+   "PA": 0.0311,
+   "UT": 0.0207,
+   "WA": 0.114
+  },
+  "sum_of_squared_weights": 0.2027,
+  "centre_variance_factor": 1.2027,
+  "centre_variance_note": "a new state's shift from the count-weighted national centre has variance tau2 x (1 + sum w^2): the centre itself is a noisy average of few states",
+  "pool_composition_when_held_out": {
+   "CT": {
+    "pool_n": 187,
+    "largest_state": "IN",
+    "largest_share": 0.3743,
+    "effective_states": 4.65
+   },
+   "IN": {
+    "pool_n": 123,
+    "largest_state": "OH",
+    "largest_share": 0.2683,
+    "effective_states": 5.71
+   },
+   "MA": {
+    "pool_n": 183,
+    "largest_state": "IN",
+    "largest_share": 0.3825,
+    "effective_states": 4.49
+   },
+   "MD": {
+    "pool_n": 174,
+    "largest_state": "IN",
+    "largest_share": 0.4023,
+    "effective_states": 4.21
+   },
+   "NY": {
+    "pool_n": 170,
+    "largest_state": "IN",
+    "largest_share": 0.4118,
+    "effective_states": 4.12
+   },
+   "OH": {
+    "pool_n": 160,
+    "largest_state": "IN",
+    "largest_share": 0.4375,
+    "effective_states": 3.96
+   },
+   "PA": {
+    "pool_n": 187,
+    "largest_state": "IN",
+    "largest_share": 0.3743,
+    "effective_states": 4.65
+   },
+   "UT": {
+    "pool_n": 189,
+    "largest_state": "IN",
+    "largest_share": 0.3704,
+    "effective_states": 4.74
+   },
+   "WA": {
+    "pool_n": 171,
+    "largest_state": "IN",
+    "largest_share": 0.4094,
+    "effective_states": 4.14
+   }
+  },
+  "state_balanced_pool": {
+   "coverage_80": 0.6632,
+   "coverage_50": 0.3472,
+   "median_width_rel_80": 0.2414
+  },
+  "production_pool_other_states_hide_one_county": {
+   "coverage_80": 0.6062,
+   "coverage_50": 0.3316,
+   "median_width_rel_80": 0.2132,
+   "note": "the pool production actually draws from (hide-one-county errors), restricted to other states: what a state without parcel data gets today"
+  },
+  "refit_shift_when_state_hidden": {
+   "CT": -0.0012,
+   "IN": -0.0466,
+   "MA": -0.0044,
+   "MD": 0.0037,
+   "NY": 0.0012,
+   "OH": 0.0012,
+   "PA": -0.0009,
+   "UT": 0.0007,
+   "WA": 0.0169
+  }
+ },
+ "cause_C_state_level_input_differences": {
+  "finding": "richer county features do not remove the state shifts; zoning does not enter this row",
+  "components_hide_one_state_log_density_attached_pre1940": {
+   "states": 9,
+   "n": 193,
+   "tau2": 0.0077,
+   "sigma2": 0.0127,
+   "n0": 19.23,
+   "between_share": 0.3781,
+   "state_means": {
+    "CT": 0.0029,
+    "IN": -0.1034,
+    "MA": -0.0117,
+    "MD": 0.0644,
+    "NY": 0.0236,
+    "OH": 0.0141,
+    "PA": -0.0074,
+    "UT": 0.0548,
+    "WA": 0.1417
+   }
+  },
+  "tau2_change_vs_chosen": 0.0012,
+  "zoning": {
+   "enters_lot_count": false,
+   "note": "the lot count is ACS detached homes x a parcel ratio; zoning shares (D-045 siblings) enter only the missing-middle scenario after the lot count. Their own hide-one-state miss is large (context only, a different family with no criterion 1 row)",
+   "sibling_zoning_hide_one_state": {
+    "n": 40,
+    "typical_abs": 0.239,
+    "rmse": 0.394,
+    "p10": -0.726,
+    "p90": 0.239
+   }
+  },
+  "parcel_coding": "not measured: the shifts are shared by a state's counties, which points to state-wide parcel coding conventions (eligibility.yaml notes homes on farm parcels coded agricultural), but no county feature in the data measures coding, so this is a reading, not a test"
+ },
+ "conclusion": "Cause A dominates: removing each held-out state's own shift lifts 80% coverage from 0.6114 to 0.7358 and 50% from 0.3368 to 0.4611. Cause B compounds it: the centre and pools lean on Indiana and the empirical pool has no term for a new state's shift. Cause C does not explain it (richer features leave the between-state variance in place; zoning does not enter). Remedy class: a between-state variance component estimated from hide-one-state errors, with partial pooling (D-136) toward a state's own counties where they exist."
+}
