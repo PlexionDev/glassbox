@@ -9,15 +9,21 @@
  *         acs5_households_age}.parquet; assumptions/demographics.yaml (via the run's draws).
  * Draws:  the projection runs on DEMO_DRAWS draws (it is the costly part); result arrays are reused
  *         cyclically across the main run's draws (draw d uses demographic draw d mod DEMO_DRAWS).
+ * County release term (E-128, D-158): each county's release rates in draw d are the drawn rates × exp(s_b z), one
+ *         z ~ N(0, 1) per county and draw shared by the bands, from the county's own stream (run seed XOR hash of
+ *         "dg_release_county_term|<geoid>"); s_b = dg_release_county_sd_<band> (0 or absent = no term, no stream
+ *         drawn, so earlier outputs are unchanged); rates capped at RELEASE_RATE_CAP (pipeline/release_backtest.py).
  */
 
 import { asyncBufferFromFile, parquetMetadataAsync, parquetReadObjects } from "hyparquet";
 import { AGES, households as householdsOf, project, releases, residualMigration, type AgeBand, type CohortInputs, type Draws, type Population } from "../model/index.ts";
-import { get } from "../model/index.ts";
+import { get, makeRng, sample, streamSeed } from "../model/index.ts";
 
 export const DEMO_DRAWS = 500;
 export const BASE_YEAR = 2025;
 export const END_YEAR = 2040;
+export const RELEASE_RATE_CAP = 0.95;
+const RELEASE_BANDS = ["65_74", "75_84", "85_plus"] as const;
 
 async function read<T>(dir: string, table: string, columns: string[]): Promise<T[]> {
   return (await parquetReadObjects({ file: await asyncBufferFromFile(`${dir}/${table}.parquet`), columns })) as unknown as T[];
@@ -70,7 +76,27 @@ export interface CountyDemographics {
   pyramid: Record<number, { band: string; male: number; female: number }[]>;
 }
 
-export async function countyDemographics(dir: string, stateFips: string, geoids: string[], p: Draws): Promise<{ counties: CountyDemographics[]; missing: string[] }> {
+/** County release term scales per band and draw (E-128); zeros when the parameters are absent. */
+export function releaseCountySd(p: Draws): Record<(typeof RELEASE_BANDS)[number], Float64Array | undefined> {
+  return Object.fromEntries(RELEASE_BANDS.map((b) => [b, p.has(`dg_release_county_sd_${b}`) ? get(p, `dg_release_county_sd_${b}`) : undefined])) as Record<(typeof RELEASE_BANDS)[number], Float64Array | undefined>;
+}
+
+/** One county's release rates in each demographic draw: drawn rates × exp(s_b z) (E-128), capped; the drawn rates when s is 0. */
+export function countyReleaseRates(rel: Record<(typeof RELEASE_BANDS)[number], Float64Array>, sd: ReturnType<typeof releaseCountySd>, seed: number, geoid: string, draws: number): Record<(typeof RELEASE_BANDS)[number], Float64Array> {
+  const on = RELEASE_BANDS.some((b) => sd[b]?.some((x) => x !== 0));
+  const rng = on ? makeRng(streamSeed(seed, `dg_release_county_term|${geoid}`)) : undefined;
+  const out = Object.fromEntries(RELEASE_BANDS.map((b) => [b, new Float64Array(draws)])) as Record<(typeof RELEASE_BANDS)[number], Float64Array>;
+  for (let d = 0; d < draws; d++) {
+    const z = rng ? sample({ type: "normal", mean: 0, sd: 1 }, 0, rng) : 0;
+    for (const b of RELEASE_BANDS) {
+      const s = sd[b]?.[d] ?? 0;
+      out[b][d] = s === 0 ? rel[b][d]! : Math.min(RELEASE_RATE_CAP, rel[b][d]! * Math.exp(s * z));
+    }
+  }
+  return out;
+}
+
+export async function countyDemographics(dir: string, stateFips: string, geoids: string[], p: Draws, seed = 0): Promise<{ counties: CountyDemographics[]; missing: string[] }> {
   const missing: string[] = [];
   const pop = (await readGeoidRange<{ geoid: string; year: number; age: number; sex: string; population: unknown }>(dir, "population_county_age_sex", ["geoid", "year", "age", "sex", "population"], stateFips, `${stateFips}~`))
     .filter((r) => r.geoid.startsWith(stateFips) && (Number(r.year) === 2020 || Number(r.year) === BASE_YEAR));
@@ -106,6 +132,7 @@ export async function countyDemographics(dir: string, stateFips: string, geoids:
   const mig = get(p, "dg_migration_factor"), fer = get(p, "dg_fertility_factor"), mort = get(p, "dg_mortality_improvement");
   const rel = { "65_74": get(p, "dg_release_rate_65_74"), "75_84": get(p, "dg_release_rate_75_84"), "85_plus": get(p, "dg_release_rate_85_plus") };
   const toMarket = get(p, "dg_share_released_to_market");
+  const countySd = releaseCountySd(p);
   const years = END_YEAR - BASE_YEAR;
 
   const counties: CountyDemographics[] = [];
@@ -133,9 +160,10 @@ export async function countyDemographics(dir: string, stateFips: string, geoids:
       releaseRates: { "65_74": new Float64Array(DEMO_DRAWS), "75_84": new Float64Array(DEMO_DRAWS), "85_plus": new Float64Array(DEMO_DRAWS) },
     };
     for (const b of ["65_74", "75_84", "85_plus"] as const) out.owners[b] = Array.from({ length: years + 1 }, () => new Float64Array(DEMO_DRAWS));
+    const cRates = countyReleaseRates(rel, countySd, seed, g, DEMO_DRAWS);
     for (let d = 0; d < DEMO_DRAWS; d++) {
       const path = project(inputs, { migrationFactor: mig[d]!, fertilityFactor: fer[d]!, mortalityImprovement: mort[d]! }, years);
-      const rates = { "65_74": rel["65_74"][d]!, "75_84": rel["75_84"][d]!, "85_plus": rel["85_plus"][d]! };
+      const rates = { "65_74": cRates["65_74"][d]!, "75_84": cRates["75_84"][d]!, "85_plus": cRates["85_plus"][d]! };
       path.forEach((pp, y) => {
         out.population[y]![d] = total(pp);
         out.households[y]![d] = householdsOf(pp, headship);

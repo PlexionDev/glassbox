@@ -1,0 +1,473 @@
+{
+ "id": "E-128",
+ "decision": "D-158",
+ "what": "diagnosis of the older-owner release rows (criterion 1) on the four fresh states, before any pre-registration; no setting fitted or changed",
+ "inputs": {
+  "states": {
+   "AZ": 15,
+   "FL": 67,
+   "MN": 87,
+   "OH": 88
+  },
+  "data": "2010 SF1 H17 / 2020 DHC H13 owner and renter households by householder age (data/processed/decennial_tenure_by_age_validation.parquet)",
+  "locked_set": "no release family in validation/locked_test_set.json; nothing locked is read",
+  "sealed_county_years": "not applicable: no permit table is read",
+  "production_outputs": "none read",
+  "rates": {
+   "65_74": {
+    "min": 0.02,
+    "mode": 0.025,
+    "max": 0.035
+   },
+   "75_84": {
+    "min": 0.04,
+    "mode": 0.05,
+    "max": 0.065
+   },
+   "85_plus": {
+    "min": 0.12,
+    "mode": 0.155,
+    "max": 0.2
+   }
+  }
+ },
+ "definitions": {
+  "error": "e = log(observed owners at the end / owners at the start) - log(model share still owning at the D-062 modes); + = more owners still owning than the modes imply (model releases too many)",
+  "published_range": "release_backtest.py: every band at its high end to every band at its low end (the triangulars' full support, comonotone); compared with the 80% band by humming and the scorecard",
+  "draw_range": "10th-90th (25th-75th) percentile of log retention when each band is drawn independently from its triangular, as production draws them (model/src/params.ts)",
+  "interval_score": "Gneiting-Raftery interval score in log units, alpha 0.2 (80%) and 0.5 (50%); lower is better",
+  "ci": "state-cluster bootstrap, 2000 replicates, seed 128; 4 independent cases (states), so every interval is wide"
+ },
+ "cohorts": {
+  "65_74_to_75_84": {
+   "A_published_range": {
+    "coverage_80_as_humming": 0.5136,
+    "median_width_log": 0.2091,
+    "note": "full support with all bands at one end; the level of this range is not 80%"
+   },
+   "A_production_draws": {
+    "n_obs": 257,
+    "n_states": 4,
+    "coverage_80": 0.2062,
+    "ci95_80": [
+     0.134,
+     0.243
+    ],
+    "interval_score_80": 0.78,
+    "median_width_80_log": 0.0827,
+    "coverage_50": 0.1284,
+    "ci95_50": [
+     0.073,
+     0.168
+    ],
+    "interval_score_50": 0.3834,
+    "median_width_50_log": 0.0445,
+    "by_state": {
+     "AZ": {
+      "n": 15,
+      "coverage_80": 0.0667,
+      "coverage_50": 0.0
+     },
+     "FL": {
+      "n": 67,
+      "coverage_80": 0.1493,
+      "coverage_50": 0.0896
+     },
+     "MN": {
+      "n": 87,
+      "coverage_80": 0.2529,
+      "coverage_50": 0.1264
+     },
+     "OH": {
+      "n": 88,
+      "coverage_80": 0.2273,
+      "coverage_50": 0.1818
+     }
+    }
+   },
+   "B_centring": {
+    "median_error": 0.0723,
+    "mean_error": 0.0783,
+    "observed_p10_p90_error": [
+     -0.0251,
+     0.1878
+    ],
+    "draw_p10_p90_error_median_county": [
+     -0.0598,
+     0.0229
+    ],
+    "by_state_median": {
+     "AZ": 0.1083,
+     "FL": 0.1136,
+     "MN": 0.0677,
+     "OH": 0.051
+    }
+   },
+   "C_between_state": {
+    "tau2_between": 0.0013,
+    "sigma2_within": 0.0077,
+    "total_variance": 0.0088,
+    "between_share": 0.146,
+    "pooled_mu": 0.0805,
+    "state_means": {
+     "AZ": 0.0705,
+     "FL": 0.1374,
+     "MN": 0.0601,
+     "OH": 0.0526
+    },
+    "within_sd_by_state": {
+     "AZ": 0.158,
+     "FL": 0.1172,
+     "MN": 0.0702,
+     "OH": 0.0543
+    }
+   },
+   "C_oracles": {
+    "draw_range_recentred_on_pooled_mu": {
+     "n_obs": 257,
+     "n_states": 4,
+     "coverage_80": 0.4202,
+     "ci95_80": [
+      0.268,
+      0.524
+     ],
+     "interval_score_80": 0.4307,
+     "median_width_80_log": 0.0827,
+     "coverage_50": 0.2335,
+     "ci95_50": [
+      0.11,
+      0.333
+     ],
+     "interval_score_50": 0.2346,
+     "median_width_50_log": 0.0445,
+     "by_state": {
+      "AZ": {
+       "n": 15,
+       "coverage_80": 0.2,
+       "coverage_50": 0.0
+      },
+      "FL": {
+       "n": 67,
+       "coverage_80": 0.2836,
+       "coverage_50": 0.1343
+      },
+      "MN": {
+       "n": 87,
+       "coverage_80": 0.4253,
+       "coverage_50": 0.2069
+      },
+      "OH": {
+       "n": 88,
+       "coverage_80": 0.5568,
+       "coverage_50": 0.375
+      }
+     }
+    },
+    "draw_range_recentred_on_own_state_mean": {
+     "n_obs": 257,
+     "n_states": 4,
+     "coverage_80": 0.4163,
+     "ci95_80": [
+      0.341,
+      0.476
+     ],
+     "interval_score_80": 0.4144,
+     "median_width_80_log": 0.0827,
+     "coverage_50": 0.2296,
+     "ci95_50": [
+      0.161,
+      0.29
+     ],
+     "interval_score_50": 0.2273,
+     "median_width_50_log": 0.0445,
+     "by_state": {
+      "AZ": {
+       "n": 15,
+       "coverage_80": 0.2667,
+       "coverage_50": 0.0667
+      },
+      "FL": {
+       "n": 67,
+       "coverage_80": 0.3582,
+       "coverage_50": 0.2239
+      },
+      "MN": {
+       "n": 87,
+       "coverage_80": 0.4023,
+       "coverage_50": 0.1839
+      },
+      "OH": {
+       "n": 88,
+       "coverage_80": 0.5,
+       "coverage_50": 0.3068
+      }
+     }
+    },
+    "note": "oracles use the scored states' own errors: diagnostic only, never a candidate"
+   },
+   "D_cohort_size_noise": {
+    "mean_binomial_log_variance": 0.0003,
+    "within_state_variance": 0.0077,
+    "noise_share_of_within": 0.0408,
+    "owners_at_start_tercile_cuts": [
+     1317,
+     3887
+    ],
+    "draw_coverage_80_by_size": {
+     "small": 0.3372,
+     "middle": 0.2471,
+     "large": 0.0349
+    },
+    "error_sd_by_size": {
+     "small": 0.0755,
+     "middle": 0.0726,
+     "large": 0.0999
+    },
+    "note": "binomial noise only; 2020 differential-privacy noise adds to it in small counties"
+   },
+   "E_split": {
+    "definition": "observed owner retention O = T x S: T = cohort households (owners + renters) at the end / at the start (deaths, moves out of the county, moves in); S = owner share of the cohort at the end / at the start (tenure change in place)",
+    "variance_log_T": 0.009,
+    "variance_log_S": 0.0015,
+    "two_cov": -0.0017,
+    "share_of_error_variance_from_T": 0.9228,
+    "corr_error_logT": 0.9133,
+    "corr_error_logS": 0.1843,
+    "by_state_median": {
+     "AZ": {
+      "T": 0.7636,
+      "S": 0.9795
+     },
+     "FL": {
+      "T": 0.7881,
+      "S": 0.9814
+     },
+     "MN": {
+      "T": 0.7877,
+      "S": 0.925
+     },
+     "OH": {
+      "T": 0.7421,
+      "S": 0.9735
+     }
+    },
+    "note": "T carries net migration of the cohort; S near 1 everywhere means few owners in place switch to renting"
+   }
+  },
+  "75_plus_to_85_plus": {
+   "A_published_range": {
+    "coverage_80_as_humming": 0.9961,
+    "median_width_log": 0.6608,
+    "note": "full support with all bands at one end; the level of this range is not 80%"
+   },
+   "A_production_draws": {
+    "n_obs": 257,
+    "n_states": 4,
+    "coverage_80": 0.8794,
+    "ci95_80": [
+     0.814,
+     0.946
+    ],
+    "interval_score_80": 0.3904,
+    "median_width_80_log": 0.3078,
+    "coverage_50": 0.6498,
+    "ci95_50": [
+     0.562,
+     0.767
+    ],
+    "interval_score_50": 0.2566,
+    "median_width_50_log": 0.1639,
+    "by_state": {
+     "AZ": {
+      "n": 15,
+      "coverage_80": 0.8,
+      "coverage_50": 0.7333
+     },
+     "FL": {
+      "n": 67,
+      "coverage_80": 0.8657,
+      "coverage_50": 0.597
+     },
+     "MN": {
+      "n": 87,
+      "coverage_80": 0.8161,
+      "coverage_50": 0.5517
+     },
+     "OH": {
+      "n": 88,
+      "coverage_80": 0.9659,
+      "coverage_50": 0.7727
+     }
+    }
+   },
+   "B_centring": {
+    "median_error": -0.009,
+    "mean_error": -0.0261,
+    "observed_p10_p90_error": [
+     -0.1513,
+     0.0838
+    ],
+    "draw_p10_p90_error_median_county": [
+     -0.1887,
+     0.1191
+    ],
+    "by_state_median": {
+     "AZ": -0.0019,
+     "FL": 0.0035,
+     "MN": -0.05,
+     "OH": 0.0047
+    }
+   },
+   "C_between_state": {
+    "tau2_between": 0.0017,
+    "sigma2_within": 0.01,
+    "total_variance": 0.0111,
+    "between_share": 0.1478,
+    "pooled_mu": -0.0337,
+    "state_means": {
+     "AZ": -0.0815,
+     "FL": -0.003,
+     "MN": -0.0675,
+     "OH": 0.0066
+    },
+    "within_sd_by_state": {
+     "AZ": 0.1883,
+     "FL": 0.0958,
+     "MN": 0.1109,
+     "OH": 0.0647
+    }
+   },
+   "C_oracles": {
+    "draw_range_recentred_on_pooled_mu": {
+     "n_obs": 257,
+     "n_states": 4,
+     "coverage_80": 0.8521,
+     "ci95_80": [
+      0.817,
+      0.893
+     ],
+     "interval_score_80": 0.3932,
+     "median_width_80_log": 0.3078,
+     "coverage_50": 0.5564,
+     "ci95_50": [
+      0.51,
+      0.614
+     ],
+     "interval_score_50": 0.275,
+     "median_width_50_log": 0.1639,
+     "by_state": {
+      "AZ": {
+       "n": 15,
+       "coverage_80": 0.8,
+       "coverage_50": 0.7333
+      },
+      "FL": {
+       "n": 67,
+       "coverage_80": 0.8209,
+       "coverage_50": 0.4925
+      },
+      "MN": {
+       "n": 87,
+       "coverage_80": 0.8276,
+       "coverage_50": 0.5517
+      },
+      "OH": {
+       "n": 88,
+       "coverage_80": 0.9091,
+       "coverage_50": 0.5795
+      }
+     }
+    },
+    "draw_range_recentred_on_own_state_mean": {
+     "n_obs": 257,
+     "n_states": 4,
+     "coverage_80": 0.8872,
+     "ci95_80": [
+      0.824,
+      0.961
+     ],
+     "interval_score_80": 0.3803,
+     "median_width_80_log": 0.3078,
+     "coverage_50": 0.5992,
+     "ci95_50": [
+      0.417,
+      0.764
+     ],
+     "interval_score_50": 0.2588,
+     "median_width_50_log": 0.1639,
+     "by_state": {
+      "AZ": {
+       "n": 15,
+       "coverage_80": 0.8667,
+       "coverage_50": 0.3333
+      },
+      "FL": {
+       "n": 67,
+       "coverage_80": 0.8657,
+       "coverage_50": 0.5522
+      },
+      "MN": {
+       "n": 87,
+       "coverage_80": 0.8161,
+       "coverage_50": 0.4598
+      },
+      "OH": {
+       "n": 88,
+       "coverage_80": 0.9773,
+       "coverage_50": 0.8182
+      }
+     }
+    },
+    "note": "oracles use the scored states' own errors: diagnostic only, never a candidate"
+   },
+   "D_cohort_size_noise": {
+    "mean_binomial_log_variance": 0.0023,
+    "within_state_variance": 0.01,
+    "noise_share_of_within": 0.2276,
+    "owners_at_start_tercile_cuts": [
+     1041,
+     3152
+    ],
+    "draw_coverage_80_by_size": {
+     "small": 0.7791,
+     "middle": 0.9059,
+     "large": 0.9535
+    },
+    "error_sd_by_size": {
+     "small": 0.1194,
+     "middle": 0.106,
+     "large": 0.0689
+    },
+    "note": "binomial noise only; 2020 differential-privacy noise adds to it in small counties"
+   },
+   "E_split": {
+    "definition": "observed owner retention O = T x S: T = cohort households (owners + renters) at the end / at the start (deaths, moves out of the county, moves in); S = owner share of the cohort at the end / at the start (tenure change in place)",
+    "variance_log_T": 0.0143,
+    "variance_log_S": 0.0057,
+    "two_cov": -0.0088,
+    "share_of_error_variance_from_T": 0.8929,
+    "corr_error_logT": 0.7731,
+    "corr_error_logS": 0.1641,
+    "by_state_median": {
+     "AZ": {
+      "T": 0.3086,
+      "S": 0.9616
+     },
+     "FL": {
+      "T": 0.3124,
+      "S": 0.962
+     },
+     "MN": {
+      "T": 0.3076,
+      "S": 0.8847
+     },
+     "OH": {
+      "T": 0.3081,
+      "S": 0.9717
+     }
+    },
+    "note": "T carries net migration of the cohort; S near 1 everywhere means few owners in place switch to renting"
+   }
+  }
+ }
+}

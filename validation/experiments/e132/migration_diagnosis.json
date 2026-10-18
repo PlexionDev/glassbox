@@ -1,0 +1,65 @@
+{
+ "id": "E-132",
+ "decision": "D-166",
+ "what": "Does older-age in-migration explain the 65-74 -> 75-84 offset (+0.07 log) and its FL/AZ concentration?\n(1) Realized cohort migration 2010 -> 2020 (diagnostic only, not real-time): log of the cohort's household count\n    ratio (owners + renters, decennial) minus log person survival from the NCHS state life tables (ages 65-74 over\n    ten years, sexes averaged). Household and person survival differ (a household outlives one death of a couple),\n    so the level is not identified: it is read relative to the low-migration states (PA, NH, OH, MN).\n(2) The D-062 component as published (Vintage 2025): each county's 2020 -> 2025 residual net migration of ages\n    65-74 (annual log rate). Postdates the 2010-2020 window, so it fails the real-time rule as an input to that\n    back-test; shown only as a check that the realized measure ranks counties as the model's own component does.\nTerms: decennial census and Census population estimates are public domain; NCHS life tables public domain.",
+ "by_state": {
+  "NH": {
+   "counties": 10,
+   "mean_error": 0.0746,
+   "mean_lnM": 0.0332,
+   "mean_error_net_of_migration": 0.0848,
+   "mean_2020_2025_rate_65_74": 0.0018
+  },
+  "PA": {
+   "counties": 67,
+   "mean_error": 0.041,
+   "mean_lnM": 0.0313,
+   "mean_error_net_of_migration": 0.0531,
+   "mean_2020_2025_rate_65_74": -0.0009
+  },
+  "AZ": {
+   "counties": 15,
+   "mean_error": 0.0705,
+   "mean_lnM": 0.0211,
+   "mean_error_net_of_migration": 0.0928,
+   "mean_2020_2025_rate_65_74": 0.0093
+  },
+  "FL": {
+   "counties": 67,
+   "mean_error": 0.1374,
+   "mean_lnM": 0.0577,
+   "mean_error_net_of_migration": 0.123,
+   "mean_2020_2025_rate_65_74": 0.008
+  },
+  "MN": {
+   "counties": 87,
+   "mean_error": 0.0601,
+   "mean_lnM": 0.0357,
+   "mean_error_net_of_migration": 0.0678,
+   "mean_2020_2025_rate_65_74": -0.0036
+  },
+  "OH": {
+   "counties": 88,
+   "mean_error": 0.0526,
+   "mean_lnM": 0.0614,
+   "mean_error_net_of_migration": 0.0347,
+   "mean_2020_2025_rate_65_74": 0.0001
+  }
+ },
+ "fresh_counties": {
+  "n": 257,
+  "corr_error_lnM": 0.8826,
+  "slope_error_on_lnM": 0.915,
+  "within_state_slope": 0.9202,
+  "mean_error": 0.0783,
+  "mean_error_net_of_migration": 0.0723,
+  "share_of_offset_explained": 0.0766,
+  "gap_FL_AZ_minus_OH_MN": {
+   "error": 0.0688,
+   "lnM": 0.0024
+  },
+  "corr_error_2020_2025_rate": 0.6371,
+  "corr_lnM_2020_2025_rate": 0.5808
+ },
+ "reading": "Older-age migration does not explain the FL/AZ excess: FL/AZ exceed OH/MN by about 0.07 in error with almost no gap in realized cohort migration (0.002). The share of the common offset that migration explains is not identified (the measure's level depends on household vs person survival; 'share_of_offset_explained' uses PA, NH, OH and MN as the anchor, and OH has the highest measured value, so that figure is not a measured share). The within-state slope is largely mechanical (error and measure share the household-count ratio) and restates E-128's diagnosis (E). No migration term is added; the two-parameter shape goes ahead as planned. A real-time migration input for the 2010-2020 back-test (2000-2010 residuals) is not in the repository."
+}

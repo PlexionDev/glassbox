@@ -23,6 +23,11 @@ function hash(s: string): number {
   return h >>> 0;
 }
 
+/** Seed of a named random stream (E-128 county release terms): the run seed XOR the FNV-1a hash of the key, as each parameter's stream. */
+export function streamSeed(seed: number, key: string): number {
+  return (seed ^ hash(key)) >>> 0;
+}
+
 export function drawParameters(files: AssumptionFile[], ids: string[], draws: number, seed: number): Draws {
   const out: Draws = new Map();
   for (const id of ids) {

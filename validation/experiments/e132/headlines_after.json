@@ -1,0 +1,1877 @@
+{
+ "label": "after",
+ "states": {
+  "PA": {
+   "assumptions_versions": [
+    "baseline-v1",
+    "benchmarks-v0",
+    "demographics-v2",
+    "eligibility-v3",
+    "hazards-v1",
+    "scenarios-v1",
+    "value-gap-v1"
+   ],
+   "net_homes_five_year_total": {
+    "p10": 148542,
+    "p50": 166725,
+    "p90": 198078
+   },
+   "long_range_counts": {
+    "baseline": {
+     "central": {
+      "counties": {
+       "areas": 67,
+       "likely_tips_into_surplus_2030s": 4,
+       "short_term_shortage_long_term_surplus_risk": 1,
+       "likely_surplus_before_2030": 54,
+       "no_likely_surplus_by_2040": 9,
+       "short_term_shortage": 14
+      },
+      "upper_districts": {
+       "areas": 50,
+       "likely_tips_into_surplus_2030s": 3,
+       "short_term_shortage_long_term_surplus_risk": 1,
+       "likely_surplus_before_2030": 39,
+       "no_likely_surplus_by_2040": 8,
+       "short_term_shortage": 10
+      },
+      "lower_districts": {
+       "areas": 203,
+       "likely_tips_into_surplus_2030s": 24,
+       "short_term_shortage_long_term_surplus_risk": 3,
+       "likely_surplus_before_2030": 151,
+       "no_likely_surplus_by_2040": 28,
+       "short_term_shortage": 47
+      },
+      "state": {
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0
+      }
+     },
+     "slower": {
+      "counties": {
+       "areas": 67,
+       "likely_tips_into_surplus_2030s": 2,
+       "short_term_shortage_long_term_surplus_risk": 1,
+       "likely_surplus_before_2030": 52,
+       "no_likely_surplus_by_2040": 13,
+       "short_term_shortage": 17
+      },
+      "upper_districts": {
+       "areas": 50,
+       "likely_tips_into_surplus_2030s": 1,
+       "short_term_shortage_long_term_surplus_risk": 1,
+       "likely_surplus_before_2030": 34,
+       "no_likely_surplus_by_2040": 15,
+       "short_term_shortage": 15
+      },
+      "lower_districts": {
+       "areas": 203,
+       "likely_tips_into_surplus_2030s": 3,
+       "short_term_shortage_long_term_surplus_risk": 3,
+       "likely_surplus_before_2030": 145,
+       "no_likely_surplus_by_2040": 55,
+       "short_term_shortage": 49
+      },
+      "state": {
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0
+      }
+     },
+     "faster": {
+      "counties": {
+       "areas": 67,
+       "likely_tips_into_surplus_2030s": 1,
+       "short_term_shortage_long_term_surplus_risk": 1,
+       "likely_surplus_before_2030": 58,
+       "no_likely_surplus_by_2040": 8,
+       "short_term_shortage": 12
+      },
+      "upper_districts": {
+       "areas": 50,
+       "likely_tips_into_surplus_2030s": 1,
+       "short_term_shortage_long_term_surplus_risk": 1,
+       "likely_surplus_before_2030": 44,
+       "no_likely_surplus_by_2040": 5,
+       "short_term_shortage": 8
+      },
+      "lower_districts": {
+       "areas": 203,
+       "likely_tips_into_surplus_2030s": 3,
+       "short_term_shortage_long_term_surplus_risk": 3,
+       "likely_surplus_before_2030": 174,
+       "no_likely_surplus_by_2040": 26,
+       "short_term_shortage": 36
+      },
+      "state": {
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0
+      }
+     }
+    },
+    "adu_benchmark": {
+     "central": {
+      "counties": {
+       "areas": 67,
+       "likely_tips_into_surplus_2030s": 2,
+       "short_term_shortage_long_term_surplus_risk": 1,
+       "likely_surplus_before_2030": 56,
+       "no_likely_surplus_by_2040": 9,
+       "short_term_shortage": 14
+      },
+      "upper_districts": {
+       "areas": 50,
+       "likely_tips_into_surplus_2030s": 1,
+       "short_term_shortage_long_term_surplus_risk": 1,
+       "likely_surplus_before_2030": 41,
+       "no_likely_surplus_by_2040": 8,
+       "short_term_shortage": 10
+      },
+      "lower_districts": {
+       "areas": 203,
+       "likely_tips_into_surplus_2030s": 3,
+       "short_term_shortage_long_term_surplus_risk": 3,
+       "likely_surplus_before_2030": 172,
+       "no_likely_surplus_by_2040": 28,
+       "short_term_shortage": 47
+      },
+      "state": {
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0
+      }
+     },
+     "slower": {
+      "counties": {
+       "areas": 67,
+       "likely_tips_into_surplus_2030s": 2,
+       "short_term_shortage_long_term_surplus_risk": 1,
+       "likely_surplus_before_2030": 52,
+       "no_likely_surplus_by_2040": 13,
+       "short_term_shortage": 16
+      },
+      "upper_districts": {
+       "areas": 50,
+       "likely_tips_into_surplus_2030s": 1,
+       "short_term_shortage_long_term_surplus_risk": 1,
+       "likely_surplus_before_2030": 34,
+       "no_likely_surplus_by_2040": 15,
+       "short_term_shortage": 15
+      },
+      "lower_districts": {
+       "areas": 203,
+       "likely_tips_into_surplus_2030s": 3,
+       "short_term_shortage_long_term_surplus_risk": 3,
+       "likely_surplus_before_2030": 145,
+       "no_likely_surplus_by_2040": 54,
+       "short_term_shortage": 48
+      },
+      "state": {
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0
+      }
+     },
+     "faster": {
+      "counties": {
+       "areas": 67,
+       "likely_tips_into_surplus_2030s": 1,
+       "short_term_shortage_long_term_surplus_risk": 1,
+       "likely_surplus_before_2030": 58,
+       "no_likely_surplus_by_2040": 8,
+       "short_term_shortage": 12
+      },
+      "upper_districts": {
+       "areas": 50,
+       "likely_tips_into_surplus_2030s": 1,
+       "short_term_shortage_long_term_surplus_risk": 1,
+       "likely_surplus_before_2030": 44,
+       "no_likely_surplus_by_2040": 5,
+       "short_term_shortage": 7
+      },
+      "lower_districts": {
+       "areas": 203,
+       "likely_tips_into_surplus_2030s": 3,
+       "short_term_shortage_long_term_surplus_risk": 3,
+       "likely_surplus_before_2030": 174,
+       "no_likely_surplus_by_2040": 26,
+       "short_term_shortage": 35
+      },
+      "state": {
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0
+      }
+     }
+    },
+    "missing_middle_benchmark": {
+     "central": {
+      "counties": {
+       "areas": 67,
+       "likely_tips_into_surplus_2030s": 2,
+       "short_term_shortage_long_term_surplus_risk": 1,
+       "likely_surplus_before_2030": 56,
+       "no_likely_surplus_by_2040": 9,
+       "short_term_shortage": 14
+      },
+      "upper_districts": {
+       "areas": 50,
+       "likely_tips_into_surplus_2030s": 2,
+       "short_term_shortage_long_term_surplus_risk": 1,
+       "likely_surplus_before_2030": 41,
+       "no_likely_surplus_by_2040": 7,
+       "short_term_shortage": 9
+      },
+      "lower_districts": {
+       "areas": 203,
+       "likely_tips_into_surplus_2030s": 3,
+       "short_term_shortage_long_term_surplus_risk": 3,
+       "likely_surplus_before_2030": 173,
+       "no_likely_surplus_by_2040": 27,
+       "short_term_shortage": 46
+      },
+      "state": {
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0
+      }
+     },
+     "slower": {
+      "counties": {
+       "areas": 67,
+       "likely_tips_into_surplus_2030s": 2,
+       "short_term_shortage_long_term_surplus_risk": 1,
+       "likely_surplus_before_2030": 53,
+       "no_likely_surplus_by_2040": 12,
+       "short_term_shortage": 16
+      },
+      "upper_districts": {
+       "areas": 50,
+       "likely_tips_into_surplus_2030s": 1,
+       "short_term_shortage_long_term_surplus_risk": 1,
+       "likely_surplus_before_2030": 35,
+       "no_likely_surplus_by_2040": 14,
+       "short_term_shortage": 14
+      },
+      "lower_districts": {
+       "areas": 203,
+       "likely_tips_into_surplus_2030s": 5,
+       "short_term_shortage_long_term_surplus_risk": 4,
+       "likely_surplus_before_2030": 149,
+       "no_likely_surplus_by_2040": 49,
+       "short_term_shortage": 48
+      },
+      "state": {
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0
+      }
+     },
+     "faster": {
+      "counties": {
+       "areas": 67,
+       "likely_tips_into_surplus_2030s": 1,
+       "short_term_shortage_long_term_surplus_risk": 1,
+       "likely_surplus_before_2030": 58,
+       "no_likely_surplus_by_2040": 8,
+       "short_term_shortage": 12
+      },
+      "upper_districts": {
+       "areas": 50,
+       "likely_tips_into_surplus_2030s": 1,
+       "short_term_shortage_long_term_surplus_risk": 1,
+       "likely_surplus_before_2030": 44,
+       "no_likely_surplus_by_2040": 5,
+       "short_term_shortage": 7
+      },
+      "lower_districts": {
+       "areas": 203,
+       "likely_tips_into_surplus_2030s": 3,
+       "short_term_shortage_long_term_surplus_risk": 3,
+       "likely_surplus_before_2030": 174,
+       "no_likely_surplus_by_2040": 26,
+       "short_term_shortage": 33
+      },
+      "state": {
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0
+      }
+     }
+    },
+    "parking_benchmark": {
+     "central": {
+      "counties": {
+       "areas": 67,
+       "likely_tips_into_surplus_2030s": 3,
+       "short_term_shortage_long_term_surplus_risk": 1,
+       "likely_surplus_before_2030": 55,
+       "no_likely_surplus_by_2040": 9,
+       "short_term_shortage": 14
+      },
+      "upper_districts": {
+       "areas": 50,
+       "likely_tips_into_surplus_2030s": 2,
+       "short_term_shortage_long_term_surplus_risk": 1,
+       "likely_surplus_before_2030": 40,
+       "no_likely_surplus_by_2040": 8,
+       "short_term_shortage": 10
+      },
+      "lower_districts": {
+       "areas": 203,
+       "likely_tips_into_surplus_2030s": 17,
+       "short_term_shortage_long_term_surplus_risk": 3,
+       "likely_surplus_before_2030": 158,
+       "no_likely_surplus_by_2040": 28,
+       "short_term_shortage": 47
+      },
+      "state": {
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0
+      }
+     },
+     "slower": {
+      "counties": {
+       "areas": 67,
+       "likely_tips_into_surplus_2030s": 2,
+       "short_term_shortage_long_term_surplus_risk": 1,
+       "likely_surplus_before_2030": 52,
+       "no_likely_surplus_by_2040": 13,
+       "short_term_shortage": 17
+      },
+      "upper_districts": {
+       "areas": 50,
+       "likely_tips_into_surplus_2030s": 1,
+       "short_term_shortage_long_term_surplus_risk": 1,
+       "likely_surplus_before_2030": 34,
+       "no_likely_surplus_by_2040": 15,
+       "short_term_shortage": 15
+      },
+      "lower_districts": {
+       "areas": 203,
+       "likely_tips_into_surplus_2030s": 3,
+       "short_term_shortage_long_term_surplus_risk": 3,
+       "likely_surplus_before_2030": 145,
+       "no_likely_surplus_by_2040": 55,
+       "short_term_shortage": 49
+      },
+      "state": {
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0
+      }
+     },
+     "faster": {
+      "counties": {
+       "areas": 67,
+       "likely_tips_into_surplus_2030s": 1,
+       "short_term_shortage_long_term_surplus_risk": 1,
+       "likely_surplus_before_2030": 58,
+       "no_likely_surplus_by_2040": 8,
+       "short_term_shortage": 12
+      },
+      "upper_districts": {
+       "areas": 50,
+       "likely_tips_into_surplus_2030s": 1,
+       "short_term_shortage_long_term_surplus_risk": 1,
+       "likely_surplus_before_2030": 44,
+       "no_likely_surplus_by_2040": 5,
+       "short_term_shortage": 8
+      },
+      "lower_districts": {
+       "areas": 203,
+       "likely_tips_into_surplus_2030s": 3,
+       "short_term_shortage_long_term_surplus_risk": 3,
+       "likely_surplus_before_2030": 174,
+       "no_likely_surplus_by_2040": 26,
+       "short_term_shortage": 36
+      },
+      "state": {
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0
+      }
+     }
+    },
+    "tod_benchmark": {
+     "central": {
+      "counties": {
+       "areas": 67,
+       "likely_tips_into_surplus_2030s": 3,
+       "short_term_shortage_long_term_surplus_risk": 1,
+       "likely_surplus_before_2030": 55,
+       "no_likely_surplus_by_2040": 9,
+       "short_term_shortage": 13
+      },
+      "upper_districts": {
+       "areas": 50,
+       "likely_tips_into_surplus_2030s": 3,
+       "short_term_shortage_long_term_surplus_risk": 1,
+       "likely_surplus_before_2030": 40,
+       "no_likely_surplus_by_2040": 7,
+       "short_term_shortage": 8
+      },
+      "lower_districts": {
+       "areas": 203,
+       "likely_tips_into_surplus_2030s": 11,
+       "short_term_shortage_long_term_surplus_risk": 3,
+       "likely_surplus_before_2030": 164,
+       "no_likely_surplus_by_2040": 28,
+       "short_term_shortage": 38
+      },
+      "state": {
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0
+      }
+     },
+     "slower": {
+      "counties": {
+       "areas": 67,
+       "likely_tips_into_surplus_2030s": 3,
+       "short_term_shortage_long_term_surplus_risk": 1,
+       "likely_surplus_before_2030": 52,
+       "no_likely_surplus_by_2040": 12,
+       "short_term_shortage": 16
+      },
+      "upper_districts": {
+       "areas": 50,
+       "likely_tips_into_surplus_2030s": 3,
+       "short_term_shortage_long_term_surplus_risk": 1,
+       "likely_surplus_before_2030": 34,
+       "no_likely_surplus_by_2040": 13,
+       "short_term_shortage": 12
+      },
+      "lower_districts": {
+       "areas": 203,
+       "likely_tips_into_surplus_2030s": 16,
+       "short_term_shortage_long_term_surplus_risk": 3,
+       "likely_surplus_before_2030": 145,
+       "no_likely_surplus_by_2040": 42,
+       "short_term_shortage": 41
+      },
+      "state": {
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0
+      }
+     },
+     "faster": {
+      "counties": {
+       "areas": 67,
+       "likely_tips_into_surplus_2030s": 1,
+       "short_term_shortage_long_term_surplus_risk": 1,
+       "likely_surplus_before_2030": 58,
+       "no_likely_surplus_by_2040": 8,
+       "short_term_shortage": 12
+      },
+      "upper_districts": {
+       "areas": 50,
+       "likely_tips_into_surplus_2030s": 1,
+       "short_term_shortage_long_term_surplus_risk": 1,
+       "likely_surplus_before_2030": 44,
+       "no_likely_surplus_by_2040": 5,
+       "short_term_shortage": 6
+      },
+      "lower_districts": {
+       "areas": 203,
+       "likely_tips_into_surplus_2030s": 3,
+       "short_term_shortage_long_term_surplus_risk": 3,
+       "likely_surplus_before_2030": 174,
+       "no_likely_surplus_by_2040": 26,
+       "short_term_shortage": 35
+      },
+      "state": {
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0
+      }
+     }
+    },
+    "fee_benchmark": {
+     "central": {
+      "counties": {
+       "areas": 67,
+       "likely_tips_into_surplus_2030s": 2,
+       "short_term_shortage_long_term_surplus_risk": 1,
+       "likely_surplus_before_2030": 56,
+       "no_likely_surplus_by_2040": 9,
+       "short_term_shortage": 14
+      },
+      "upper_districts": {
+       "areas": 50,
+       "likely_tips_into_surplus_2030s": 1,
+       "short_term_shortage_long_term_surplus_risk": 1,
+       "likely_surplus_before_2030": 41,
+       "no_likely_surplus_by_2040": 8,
+       "short_term_shortage": 9
+      },
+      "lower_districts": {
+       "areas": 203,
+       "likely_tips_into_surplus_2030s": 3,
+       "short_term_shortage_long_term_surplus_risk": 3,
+       "likely_surplus_before_2030": 173,
+       "no_likely_surplus_by_2040": 27,
+       "short_term_shortage": 46
+      },
+      "state": {
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0
+      }
+     },
+     "slower": {
+      "counties": {
+       "areas": 67,
+       "likely_tips_into_surplus_2030s": 2,
+       "short_term_shortage_long_term_surplus_risk": 1,
+       "likely_surplus_before_2030": 53,
+       "no_likely_surplus_by_2040": 12,
+       "short_term_shortage": 16
+      },
+      "upper_districts": {
+       "areas": 50,
+       "likely_tips_into_surplus_2030s": 1,
+       "short_term_shortage_long_term_surplus_risk": 1,
+       "likely_surplus_before_2030": 35,
+       "no_likely_surplus_by_2040": 14,
+       "short_term_shortage": 14
+      },
+      "lower_districts": {
+       "areas": 203,
+       "likely_tips_into_surplus_2030s": 4,
+       "short_term_shortage_long_term_surplus_risk": 4,
+       "likely_surplus_before_2030": 149,
+       "no_likely_surplus_by_2040": 50,
+       "short_term_shortage": 48
+      },
+      "state": {
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0
+      }
+     },
+     "faster": {
+      "counties": {
+       "areas": 67,
+       "likely_tips_into_surplus_2030s": 1,
+       "short_term_shortage_long_term_surplus_risk": 1,
+       "likely_surplus_before_2030": 58,
+       "no_likely_surplus_by_2040": 8,
+       "short_term_shortage": 12
+      },
+      "upper_districts": {
+       "areas": 50,
+       "likely_tips_into_surplus_2030s": 1,
+       "short_term_shortage_long_term_surplus_risk": 1,
+       "likely_surplus_before_2030": 45,
+       "no_likely_surplus_by_2040": 4,
+       "short_term_shortage": 7
+      },
+      "lower_districts": {
+       "areas": 203,
+       "likely_tips_into_surplus_2030s": 3,
+       "short_term_shortage_long_term_surplus_risk": 3,
+       "likely_surplus_before_2030": 174,
+       "no_likely_surplus_by_2040": 26,
+       "short_term_shortage": 33
+      },
+      "state": {
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0
+      }
+     }
+    },
+    "fee_companion_documented_fees": {
+     "central": {
+      "counties": {
+       "areas": 67,
+       "likely_tips_into_surplus_2030s": 3,
+       "short_term_shortage_long_term_surplus_risk": 1,
+       "likely_surplus_before_2030": 55,
+       "no_likely_surplus_by_2040": 9,
+       "short_term_shortage": 14
+      },
+      "upper_districts": {
+       "areas": 50,
+       "likely_tips_into_surplus_2030s": 2,
+       "short_term_shortage_long_term_surplus_risk": 1,
+       "likely_surplus_before_2030": 40,
+       "no_likely_surplus_by_2040": 8,
+       "short_term_shortage": 10
+      },
+      "lower_districts": {
+       "areas": 203,
+       "likely_tips_into_surplus_2030s": 17,
+       "short_term_shortage_long_term_surplus_risk": 3,
+       "likely_surplus_before_2030": 158,
+       "no_likely_surplus_by_2040": 28,
+       "short_term_shortage": 47
+      },
+      "state": {
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0
+      }
+     },
+     "slower": {
+      "counties": {
+       "areas": 67,
+       "likely_tips_into_surplus_2030s": 2,
+       "short_term_shortage_long_term_surplus_risk": 1,
+       "likely_surplus_before_2030": 52,
+       "no_likely_surplus_by_2040": 13,
+       "short_term_shortage": 16
+      },
+      "upper_districts": {
+       "areas": 50,
+       "likely_tips_into_surplus_2030s": 1,
+       "short_term_shortage_long_term_surplus_risk": 1,
+       "likely_surplus_before_2030": 34,
+       "no_likely_surplus_by_2040": 15,
+       "short_term_shortage": 15
+      },
+      "lower_districts": {
+       "areas": 203,
+       "likely_tips_into_surplus_2030s": 3,
+       "short_term_shortage_long_term_surplus_risk": 3,
+       "likely_surplus_before_2030": 145,
+       "no_likely_surplus_by_2040": 55,
+       "short_term_shortage": 48
+      },
+      "state": {
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0
+      }
+     },
+     "faster": {
+      "counties": {
+       "areas": 67,
+       "likely_tips_into_surplus_2030s": 1,
+       "short_term_shortage_long_term_surplus_risk": 1,
+       "likely_surplus_before_2030": 58,
+       "no_likely_surplus_by_2040": 8,
+       "short_term_shortage": 12
+      },
+      "upper_districts": {
+       "areas": 50,
+       "likely_tips_into_surplus_2030s": 1,
+       "short_term_shortage_long_term_surplus_risk": 1,
+       "likely_surplus_before_2030": 44,
+       "no_likely_surplus_by_2040": 5,
+       "short_term_shortage": 7
+      },
+      "lower_districts": {
+       "areas": 203,
+       "likely_tips_into_surplus_2030s": 3,
+       "short_term_shortage_long_term_surplus_risk": 3,
+       "likely_surplus_before_2030": 174,
+       "no_likely_surplus_by_2040": 26,
+       "short_term_shortage": 36
+      },
+      "state": {
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0
+      }
+     }
+    }
+   },
+   "long_range_release_speed_multipliers": {
+    "slower": {
+     "65_74": 0.667,
+     "75_84": 0.667,
+     "85_plus": 0.944
+    },
+    "faster": {
+     "65_74": 1.333,
+     "75_84": 1.33,
+     "85_plus": 1.057
+    }
+   },
+   "long_range_state_balance": {
+    "baseline": {
+     "balance_2027_2031": {
+      "p10": 85155,
+      "p50": 108265,
+      "p90": 141053
+     },
+     "balance_2027_2036": {
+      "p10": 191140,
+      "p50": 245124,
+      "p90": 317775
+     },
+     "balance_2027_2040": {
+      "p10": 287209,
+      "p50": 368942,
+      "p90": 476632
+     }
+    },
+    "adu_benchmark": {
+     "balance_2027_2031": {
+      "p10": 89172,
+      "p50": 112396,
+      "p90": 145371
+     },
+     "balance_2027_2036": {
+      "p10": 199833,
+      "p50": 254347,
+      "p90": 326883
+     },
+     "balance_2027_2040": {
+      "p10": 300645,
+      "p50": 382351,
+      "p90": 490323
+     }
+    },
+    "missing_middle_benchmark": {
+     "balance_2027_2031": {
+      "p10": 91811,
+      "p50": 115234,
+      "p90": 148434
+     },
+     "balance_2027_2036": {
+      "p10": 205266,
+      "p50": 260784,
+      "p90": 333504
+     },
+     "balance_2027_2040": {
+      "p10": 307909,
+      "p50": 392199,
+      "p90": 499065
+     }
+    },
+    "parking_benchmark": {
+     "balance_2027_2031": {
+      "p10": 87486,
+      "p50": 111022,
+      "p90": 144594
+     },
+     "balance_2027_2036": {
+      "p10": 196132,
+      "p50": 250422,
+      "p90": 324823
+     },
+     "balance_2027_2040": {
+      "p10": 294435,
+      "p50": 376700,
+      "p90": 486937
+     }
+    },
+    "tod_benchmark": {
+     "balance_2027_2031": {
+      "p10": 96515,
+      "p50": 120658,
+      "p90": 154440
+     },
+     "balance_2027_2036": {
+      "p10": 222778,
+      "p50": 279684,
+      "p90": 355484
+     },
+     "balance_2027_2040": {
+      "p10": 333857,
+      "p50": 421435,
+      "p90": 535206
+     }
+    },
+    "fee_benchmark": {
+     "balance_2027_2031": {
+      "p10": 92079,
+      "p50": 116193,
+      "p90": 151202
+     },
+     "balance_2027_2036": {
+      "p10": 205130,
+      "p50": 261706,
+      "p90": 337060
+     },
+     "balance_2027_2040": {
+      "p10": 307204,
+      "p50": 391861,
+      "p90": 504736
+     }
+    },
+    "fee_companion_documented_fees": {
+     "balance_2027_2031": {
+      "p10": 86726,
+      "p50": 110067,
+      "p90": 143256
+     },
+     "balance_2027_2036": {
+      "p10": 194480,
+      "p50": 248724,
+      "p90": 322142
+     },
+     "balance_2027_2040": {
+      "p10": 291675,
+      "p50": 374018,
+      "p90": 482444
+     }
+    }
+   },
+   "county_balance_2027_2031": {
+    "42001": {
+     "p10": -561,
+     "p50": 284,
+     "p90": 1504
+    },
+    "42003": {
+     "p10": 16920,
+     "p50": 25209,
+     "p90": 37872
+    },
+    "42005": {
+     "p10": 1206,
+     "p50": 1351,
+     "p90": 1650
+    },
+    "42007": {
+     "p10": 1405,
+     "p50": 1900,
+     "p90": 2680
+    },
+    "42009": {
+     "p10": 128,
+     "p50": 345,
+     "p90": 762
+    },
+    "42011": {
+     "p10": -4165,
+     "p50": -3012,
+     "p90": -1460
+    },
+    "42013": {
+     "p10": 2701,
+     "p50": 2922,
+     "p90": 3217
+    },
+    "42015": {
+     "p10": 424,
+     "p50": 619,
+     "p90": 1039
+    },
+    "42017": {
+     "p10": 3082,
+     "p50": 4880,
+     "p90": 7215
+    },
+    "42019": {
+     "p10": -367,
+     "p50": 1653,
+     "p90": 4856
+    },
+    "42021": {
+     "p10": 1937,
+     "p50": 2182,
+     "p90": 2429
+    },
+    "42023": {
+     "p10": 178,
+     "p50": 191,
+     "p90": 204
+    },
+    "42025": {
+     "p10": 845,
+     "p50": 1258,
+     "p90": 1817
+    },
+    "42027": {
+     "p10": -7061,
+     "p50": -6031,
+     "p90": -4064
+    },
+    "42029": {
+     "p10": -6081,
+     "p50": -2635,
+     "p90": 1922
+    },
+    "42031": {
+     "p10": -489,
+     "p50": -395,
+     "p90": -234
+    },
+    "42033": {
+     "p10": 1612,
+     "p50": 1853,
+     "p90": 2378
+    },
+    "42035": {
+     "p10": -620,
+     "p50": -512,
+     "p90": -292
+    },
+    "42037": {
+     "p10": -1918,
+     "p50": -1645,
+     "p90": -1161
+    },
+    "42039": {
+     "p10": 1511,
+     "p50": 1758,
+     "p90": 2288
+    },
+    "42041": {
+     "p10": -5807,
+     "p50": -3476,
+     "p90": -379
+    },
+    "42043": {
+     "p10": 1661,
+     "p50": 2777,
+     "p90": 4408
+    },
+    "42045": {
+     "p10": -1159,
+     "p50": -518,
+     "p90": 426
+    },
+    "42047": {
+     "p10": 28,
+     "p50": 124,
+     "p90": 336
+    },
+    "42049": {
+     "p10": 3044,
+     "p50": 3681,
+     "p90": 4512
+    },
+    "42051": {
+     "p10": 3217,
+     "p50": 3624,
+     "p90": 4191
+    },
+    "42053": {
+     "p10": 149,
+     "p50": 160,
+     "p90": 182
+    },
+    "42055": {
+     "p10": 573,
+     "p50": 2103,
+     "p90": 4509
+    },
+    "42057": {
+     "p10": 179,
+     "p50": 244,
+     "p90": 380
+    },
+    "42059": {
+     "p10": 745,
+     "p50": 912,
+     "p90": 1123
+    },
+    "42061": {
+     "p10": 600,
+     "p50": 770,
+     "p90": 1138
+    },
+    "42063": {
+     "p10": -2766,
+     "p50": -2658,
+     "p90": -2441
+    },
+    "42065": {
+     "p10": 420,
+     "p50": 472,
+     "p90": 564
+    },
+    "42067": {
+     "p10": 110,
+     "p50": 201,
+     "p90": 394
+    },
+    "42069": {
+     "p10": 921,
+     "p50": 1373,
+     "p90": 2127
+    },
+    "42071": {
+     "p10": 1192,
+     "p50": 3922,
+     "p90": 8383
+    },
+    "42073": {
+     "p10": 892,
+     "p50": 1000,
+     "p90": 1175
+    },
+    "42075": {
+     "p10": 181,
+     "p50": 948,
+     "p90": 2093
+    },
+    "42077": {
+     "p10": -3369,
+     "p50": -1841,
+     "p90": 218
+    },
+    "42079": {
+     "p10": 531,
+     "p50": 1428,
+     "p90": 2507
+    },
+    "42081": {
+     "p10": 577,
+     "p50": 775,
+     "p90": 1140
+    },
+    "42083": {
+     "p10": 780,
+     "p50": 898,
+     "p90": 1084
+    },
+    "42085": {
+     "p10": 1922,
+     "p50": 2096,
+     "p90": 2334
+    },
+    "42087": {
+     "p10": -248,
+     "p50": -79,
+     "p90": 279
+    },
+    "42089": {
+     "p10": 1013,
+     "p50": 1466,
+     "p90": 2182
+    },
+    "42091": {
+     "p10": -2444,
+     "p50": 1971,
+     "p90": 8430
+    },
+    "42093": {
+     "p10": 527,
+     "p50": 611,
+     "p90": 777
+    },
+    "42095": {
+     "p10": -3088,
+     "p50": -1379,
+     "p90": 967
+    },
+    "42097": {
+     "p10": 1114,
+     "p50": 1216,
+     "p90": 1379
+    },
+    "42099": {
+     "p10": 34,
+     "p50": 368,
+     "p90": 1054
+    },
+    "42101": {
+     "p10": 16668,
+     "p50": 25339,
+     "p90": 38805
+    },
+    "42103": {
+     "p10": -1594,
+     "p50": -710,
+     "p90": 520
+    },
+    "42105": {
+     "p10": 240,
+     "p50": 299,
+     "p90": 414
+    },
+    "42107": {
+     "p10": 1232,
+     "p50": 1757,
+     "p90": 2433
+    },
+    "42109": {
+     "p10": -92,
+     "p50": 64,
+     "p90": 413
+    },
+    "42111": {
+     "p10": 820,
+     "p50": 997,
+     "p90": 1369
+    },
+    "42113": {
+     "p10": 104,
+     "p50": 162,
+     "p90": 252
+    },
+    "42115": {
+     "p10": -118,
+     "p50": 84,
+     "p90": 482
+    },
+    "42117": {
+     "p10": 190,
+     "p50": 322,
+     "p90": 599
+    },
+    "42119": {
+     "p10": -341,
+     "p50": -130,
+     "p90": 260
+    },
+    "42121": {
+     "p10": 1027,
+     "p50": 1152,
+     "p90": 1403
+    },
+    "42123": {
+     "p10": 480,
+     "p50": 640,
+     "p90": 985
+    },
+    "42125": {
+     "p10": 2060,
+     "p50": 2975,
+     "p90": 4313
+    },
+    "42127": {
+     "p10": 322,
+     "p50": 825,
+     "p90": 1773
+    },
+    "42129": {
+     "p10": 3503,
+     "p50": 4381,
+     "p90": 5657
+    },
+    "42131": {
+     "p10": 343,
+     "p50": 465,
+     "p90": 726
+    },
+    "42133": {
+     "p10": -1510,
+     "p50": 1496,
+     "p90": 5603
+    }
+   },
+   "state_releases_2027_2031_sum_of_county_p50": 198913
+  },
+  "NH": {
+   "assumptions_versions": [
+    "baseline-v1",
+    "benchmarks-v0",
+    "demographics-v2",
+    "eligibility-v3",
+    "hazards-v1",
+    "scenarios-v1",
+    "value-gap-v1"
+   ],
+   "net_homes_five_year_total": {
+    "p10": 20526,
+    "p50": 25942,
+    "p90": 36487
+   },
+   "long_range_counts": {
+    "baseline": {
+     "central": {
+      "counties": {
+       "areas": 10,
+       "likely_tips_into_surplus_2030s": 1,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 7,
+       "no_likely_surplus_by_2040": 2,
+       "short_term_shortage": 4
+      },
+      "upper_districts": {
+       "areas": 24,
+       "likely_tips_into_surplus_2030s": 1,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 16,
+       "no_likely_surplus_by_2040": 7,
+       "short_term_shortage": 10
+      },
+      "lower_districts": {
+       "areas": 164,
+       "likely_tips_into_surplus_2030s": 24,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 96,
+       "no_likely_surplus_by_2040": 44,
+       "short_term_shortage": 77
+      },
+      "state": {
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0
+      }
+     },
+     "slower": {
+      "counties": {
+       "areas": 10,
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 5,
+       "no_likely_surplus_by_2040": 5,
+       "short_term_shortage": 6
+      },
+      "upper_districts": {
+       "areas": 24,
+       "likely_tips_into_surplus_2030s": 3,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 11,
+       "no_likely_surplus_by_2040": 10,
+       "short_term_shortage": 12
+      },
+      "lower_districts": {
+       "areas": 164,
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 65,
+       "no_likely_surplus_by_2040": 99,
+       "short_term_shortage": 115
+      },
+      "state": {
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0
+      }
+     },
+     "faster": {
+      "counties": {
+       "areas": 10,
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 8,
+       "no_likely_surplus_by_2040": 1,
+       "short_term_shortage": 2
+      },
+      "upper_districts": {
+       "areas": 24,
+       "likely_tips_into_surplus_2030s": 1,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 18,
+       "no_likely_surplus_by_2040": 1,
+       "short_term_shortage": 3
+      },
+      "lower_districts": {
+       "areas": 164,
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 120,
+       "no_likely_surplus_by_2040": 6,
+       "short_term_shortage": 23
+      },
+      "state": {
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0
+      }
+     }
+    },
+    "adu_benchmark": {
+     "central": {
+      "counties": {
+       "areas": 10,
+       "likely_tips_into_surplus_2030s": 1,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 7,
+       "no_likely_surplus_by_2040": 2,
+       "short_term_shortage": 4
+      },
+      "upper_districts": {
+       "areas": 24,
+       "likely_tips_into_surplus_2030s": 1,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 16,
+       "no_likely_surplus_by_2040": 6,
+       "short_term_shortage": 10
+      },
+      "lower_districts": {
+       "areas": 164,
+       "likely_tips_into_surplus_2030s": 24,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 96,
+       "no_likely_surplus_by_2040": 44,
+       "short_term_shortage": 77
+      },
+      "state": {
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0
+      }
+     },
+     "slower": {
+      "counties": {
+       "areas": 10,
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 5,
+       "no_likely_surplus_by_2040": 5,
+       "short_term_shortage": 6
+      },
+      "upper_districts": {
+       "areas": 24,
+       "likely_tips_into_surplus_2030s": 3,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 11,
+       "no_likely_surplus_by_2040": 10,
+       "short_term_shortage": 12
+      },
+      "lower_districts": {
+       "areas": 164,
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 65,
+       "no_likely_surplus_by_2040": 99,
+       "short_term_shortage": 115
+      },
+      "state": {
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0
+      }
+     },
+     "faster": {
+      "counties": {
+       "areas": 10,
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 8,
+       "no_likely_surplus_by_2040": 1,
+       "short_term_shortage": 2
+      },
+      "upper_districts": {
+       "areas": 24,
+       "likely_tips_into_surplus_2030s": 1,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 18,
+       "no_likely_surplus_by_2040": 1,
+       "short_term_shortage": 3
+      },
+      "lower_districts": {
+       "areas": 164,
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 120,
+       "no_likely_surplus_by_2040": 6,
+       "short_term_shortage": 23
+      },
+      "state": {
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0
+      }
+     }
+    },
+    "missing_middle_benchmark": {
+     "central": {
+      "counties": {
+       "areas": 10,
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 8,
+       "no_likely_surplus_by_2040": 2,
+       "short_term_shortage": 3
+      },
+      "upper_districts": {
+       "areas": 24,
+       "likely_tips_into_surplus_2030s": 1,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 17,
+       "no_likely_surplus_by_2040": 6,
+       "short_term_shortage": 9
+      },
+      "lower_districts": {
+       "areas": 164,
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 120,
+       "no_likely_surplus_by_2040": 44,
+       "short_term_shortage": 61
+      },
+      "state": {
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0
+      }
+     },
+     "slower": {
+      "counties": {
+       "areas": 10,
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 6,
+       "no_likely_surplus_by_2040": 2,
+       "short_term_shortage": 6
+      },
+      "upper_districts": {
+       "areas": 24,
+       "likely_tips_into_surplus_2030s": 2,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 12,
+       "no_likely_surplus_by_2040": 8,
+       "short_term_shortage": 12
+      },
+      "lower_districts": {
+       "areas": 164,
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 79,
+       "no_likely_surplus_by_2040": 44,
+       "short_term_shortage": 115
+      },
+      "state": {
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0
+      }
+     },
+     "faster": {
+      "counties": {
+       "areas": 10,
+       "likely_tips_into_surplus_2030s": 1,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 8,
+       "no_likely_surplus_by_2040": 1,
+       "short_term_shortage": 2
+      },
+      "upper_districts": {
+       "areas": 24,
+       "likely_tips_into_surplus_2030s": 5,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 18,
+       "no_likely_surplus_by_2040": 1,
+       "short_term_shortage": 3
+      },
+      "lower_districts": {
+       "areas": 164,
+       "likely_tips_into_surplus_2030s": 38,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 120,
+       "no_likely_surplus_by_2040": 6,
+       "short_term_shortage": 23
+      },
+      "state": {
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0
+      }
+     }
+    },
+    "parking_benchmark": {
+     "central": {
+      "counties": {
+       "areas": 10,
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 8,
+       "no_likely_surplus_by_2040": 2,
+       "short_term_shortage": 4
+      },
+      "upper_districts": {
+       "areas": 24,
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 17,
+       "no_likely_surplus_by_2040": 6,
+       "short_term_shortage": 10
+      },
+      "lower_districts": {
+       "areas": 164,
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 120,
+       "no_likely_surplus_by_2040": 44,
+       "short_term_shortage": 77
+      },
+      "state": {
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0
+      }
+     },
+     "slower": {
+      "counties": {
+       "areas": 10,
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 5,
+       "no_likely_surplus_by_2040": 5,
+       "short_term_shortage": 6
+      },
+      "upper_districts": {
+       "areas": 24,
+       "likely_tips_into_surplus_2030s": 2,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 12,
+       "no_likely_surplus_by_2040": 10,
+       "short_term_shortage": 12
+      },
+      "lower_districts": {
+       "areas": 164,
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 65,
+       "no_likely_surplus_by_2040": 99,
+       "short_term_shortage": 115
+      },
+      "state": {
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0
+      }
+     },
+     "faster": {
+      "counties": {
+       "areas": 10,
+       "likely_tips_into_surplus_2030s": 1,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 8,
+       "no_likely_surplus_by_2040": 1,
+       "short_term_shortage": 2
+      },
+      "upper_districts": {
+       "areas": 24,
+       "likely_tips_into_surplus_2030s": 5,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 18,
+       "no_likely_surplus_by_2040": 1,
+       "short_term_shortage": 3
+      },
+      "lower_districts": {
+       "areas": 164,
+       "likely_tips_into_surplus_2030s": 38,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 120,
+       "no_likely_surplus_by_2040": 6,
+       "short_term_shortage": 23
+      },
+      "state": {
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0
+      }
+     }
+    },
+    "tod_benchmark": {
+     "central": {
+      "counties": {
+       "areas": 10,
+       "likely_tips_into_surplus_2030s": 1,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 7,
+       "no_likely_surplus_by_2040": 2,
+       "short_term_shortage": 4
+      },
+      "upper_districts": {
+       "areas": 24,
+       "likely_tips_into_surplus_2030s": 1,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 16,
+       "no_likely_surplus_by_2040": 7,
+       "short_term_shortage": 10
+      },
+      "lower_districts": {
+       "areas": 164,
+       "likely_tips_into_surplus_2030s": 24,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 96,
+       "no_likely_surplus_by_2040": 44,
+       "short_term_shortage": 77
+      },
+      "state": {
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0
+      }
+     },
+     "slower": {
+      "counties": {
+       "areas": 10,
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 5,
+       "no_likely_surplus_by_2040": 4,
+       "short_term_shortage": 6
+      },
+      "upper_districts": {
+       "areas": 24,
+       "likely_tips_into_surplus_2030s": 3,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 11,
+       "no_likely_surplus_by_2040": 9,
+       "short_term_shortage": 12
+      },
+      "lower_districts": {
+       "areas": 164,
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 65,
+       "no_likely_surplus_by_2040": 82,
+       "short_term_shortage": 115
+      },
+      "state": {
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0
+      }
+     },
+     "faster": {
+      "counties": {
+       "areas": 10,
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 8,
+       "no_likely_surplus_by_2040": 1,
+       "short_term_shortage": 2
+      },
+      "upper_districts": {
+       "areas": 24,
+       "likely_tips_into_surplus_2030s": 1,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 18,
+       "no_likely_surplus_by_2040": 1,
+       "short_term_shortage": 3
+      },
+      "lower_districts": {
+       "areas": 164,
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 120,
+       "no_likely_surplus_by_2040": 6,
+       "short_term_shortage": 23
+      },
+      "state": {
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0
+      }
+     }
+    },
+    "fee_benchmark": {
+     "central": {
+      "counties": {
+       "areas": 10,
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 8,
+       "no_likely_surplus_by_2040": 2,
+       "short_term_shortage": 3
+      },
+      "upper_districts": {
+       "areas": 24,
+       "likely_tips_into_surplus_2030s": 1,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 17,
+       "no_likely_surplus_by_2040": 6,
+       "short_term_shortage": 9
+      },
+      "lower_districts": {
+       "areas": 164,
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 120,
+       "no_likely_surplus_by_2040": 44,
+       "short_term_shortage": 61
+      },
+      "state": {
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0
+      }
+     },
+     "slower": {
+      "counties": {
+       "areas": 10,
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 5,
+       "no_likely_surplus_by_2040": 4,
+       "short_term_shortage": 6
+      },
+      "upper_districts": {
+       "areas": 24,
+       "likely_tips_into_surplus_2030s": 1,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 13,
+       "no_likely_surplus_by_2040": 9,
+       "short_term_shortage": 12
+      },
+      "lower_districts": {
+       "areas": 164,
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 65,
+       "no_likely_surplus_by_2040": 82,
+       "short_term_shortage": 115
+      },
+      "state": {
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0
+      }
+     },
+     "faster": {
+      "counties": {
+       "areas": 10,
+       "likely_tips_into_surplus_2030s": 1,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 8,
+       "no_likely_surplus_by_2040": 1,
+       "short_term_shortage": 2
+      },
+      "upper_districts": {
+       "areas": 24,
+       "likely_tips_into_surplus_2030s": 5,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 18,
+       "no_likely_surplus_by_2040": 1,
+       "short_term_shortage": 3
+      },
+      "lower_districts": {
+       "areas": 164,
+       "likely_tips_into_surplus_2030s": 38,
+       "short_term_shortage_long_term_surplus_risk": 0,
+       "likely_surplus_before_2030": 120,
+       "no_likely_surplus_by_2040": 6,
+       "short_term_shortage": 23
+      },
+      "state": {
+       "likely_tips_into_surplus_2030s": 0,
+       "short_term_shortage_long_term_surplus_risk": 0
+      }
+     }
+    }
+   },
+   "long_range_release_speed_multipliers": {
+    "slower": {
+     "65_74": 0.667,
+     "75_84": 0.667,
+     "85_plus": 0.944
+    },
+    "faster": {
+     "65_74": 1.333,
+     "75_84": 1.33,
+     "85_plus": 1.057
+    }
+   },
+   "long_range_state_balance": {
+    "baseline": {
+     "balance_2027_2031": {
+      "p10": -321,
+      "p50": 7581,
+      "p90": 19350
+     },
+     "balance_2027_2036": {
+      "p10": 5602,
+      "p50": 22051,
+      "p90": 45737
+     },
+     "balance_2027_2040": {
+      "p10": 13061,
+      "p50": 36605,
+      "p90": 70645
+     }
+    },
+    "adu_benchmark": {
+     "balance_2027_2031": {
+      "p10": -287,
+      "p50": 7616,
+      "p90": 19374
+     },
+     "balance_2027_2036": {
+      "p10": 5655,
+      "p50": 22092,
+      "p90": 45776
+     },
+     "balance_2027_2040": {
+      "p10": 13159,
+      "p50": 36711,
+      "p90": 70820
+     }
+    },
+    "missing_middle_benchmark": {
+     "balance_2027_2031": {
+      "p10": 669,
+      "p50": 8583,
+      "p90": 20269
+     },
+     "balance_2027_2036": {
+      "p10": 7814,
+      "p50": 24237,
+      "p90": 48191
+     },
+     "balance_2027_2040": {
+      "p10": 16073,
+      "p50": 39770,
+      "p90": 73683
+     }
+    },
+    "parking_benchmark": {
+     "balance_2027_2031": {
+      "p10": 30,
+      "p50": 7973,
+      "p90": 19908
+     },
+     "balance_2027_2036": {
+      "p10": 6383,
+      "p50": 22772,
+      "p90": 46817
+     },
+     "balance_2027_2040": {
+      "p10": 14238,
+      "p50": 37851,
+      "p90": 72444
+     }
+    },
+    "tod_benchmark": {
+     "balance_2027_2031": {
+      "p10": -234,
+      "p50": 7667,
+      "p90": 19446
+     },
+     "balance_2027_2036": {
+      "p10": 5757,
+      "p50": 22225,
+      "p90": 45905
+     },
+     "balance_2027_2040": {
+      "p10": 13380,
+      "p50": 36935,
+      "p90": 70891
+     }
+    },
+    "fee_benchmark": {
+     "balance_2027_2031": {
+      "p10": 776,
+      "p50": 8807,
+      "p90": 21268
+     },
+     "balance_2027_2036": {
+      "p10": 7893,
+      "p50": 24514,
+      "p90": 49634
+     },
+     "balance_2027_2040": {
+      "p10": 16356,
+      "p50": 40314,
+      "p90": 76466
+     }
+    }
+   },
+   "county_balance_2027_2031": {
+    "33001": {
+     "p10": 366,
+     "p50": 1085,
+     "p90": 2166
+    },
+    "33003": {
+     "p10": 271,
+     "p50": 1594,
+     "p90": 4134
+    },
+    "33005": {
+     "p10": -461,
+     "p50": 69,
+     "p90": 1066
+    },
+    "33007": {
+     "p10": 206,
+     "p50": 574,
+     "p90": 1282
+    },
+    "33009": {
+     "p10": -1292,
+     "p50": -43,
+     "p90": 2588
+    },
+    "33011": {
+     "p10": -2563,
+     "p50": -587,
+     "p90": 2349
+    },
+    "33013": {
+     "p10": -881,
+     "p50": 198,
+     "p90": 2304
+    },
+    "33015": {
+     "p10": 862,
+     "p50": 3523,
+     "p90": 7706
+    },
+    "33017": {
+     "p10": -2380,
+     "p50": -1232,
+     "p90": 611
+    },
+    "33019": {
+     "p10": -847,
+     "p50": -469,
+     "p90": 235
+    }
+   },
+   "state_releases_2027_2031_sum_of_county_p50": 20653
+  }
+ }
+}

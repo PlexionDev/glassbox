@@ -1,0 +1,409 @@
+{
+ "id": "E-128",
+ "decision": "D-158",
+ "gates": {
+  "T1_65_74_to_75_84_80_in_70_90": true,
+  "T2_65_74_to_75_84_50_in_40_60": true,
+  "T3_65_74_to_75_84_interval_score_lower_80_and_50": true,
+  "T1_75_plus_to_85_plus_80_in_70_90": true,
+  "T2_75_plus_to_85_plus_50_in_40_60": true,
+  "T3_75_plus_to_85_plus_interval_score_lower_80_and_50": false,
+  "N1_other_criterion_1_rows_unchanged_within_0_005": true,
+  "N2_long_range_flag_counts_within_10pct_or_2": false,
+  "N3_net_homes_and_long_range_medians_within_2pct_or_2": true,
+  "N4_D062_county_balances_within_2pct_or_2": true,
+  "N5_only_release_related_fields_move": false
+ },
+ "adopt": false,
+ "failures": {
+  "N1": [],
+  "N2": [
+   "PA baseline.slower.lower_districts.short_term_shortage: 50 -> 64",
+   "PA baseline.faster.counties.no_likely_surplus_by_2040: 6 -> 9",
+   "PA baseline.faster.counties.short_term_shortage: 11 -> 14",
+   "PA baseline.faster.upper_districts.no_likely_surplus_by_2040: 4 -> 8",
+   "PA baseline.faster.upper_districts.short_term_shortage: 6 -> 9",
+   "PA baseline.faster.lower_districts.no_likely_surplus_by_2040: 23 -> 27",
+   "PA baseline.faster.lower_districts.short_term_shortage: 33 -> 46",
+   "PA adu_benchmark.faster.counties.no_likely_surplus_by_2040: 6 -> 9",
+   "PA adu_benchmark.faster.counties.short_term_shortage: 10 -> 13",
+   "PA adu_benchmark.faster.upper_districts.short_term_shortage: 5 -> 8",
+   "PA adu_benchmark.faster.lower_districts.no_likely_surplus_by_2040: 23 -> 27",
+   "PA adu_benchmark.faster.lower_districts.short_term_shortage: 29 -> 38",
+   "PA missing_middle_benchmark.faster.counties.no_likely_surplus_by_2040: 6 -> 9",
+   "PA missing_middle_benchmark.faster.counties.short_term_shortage: 10 -> 13",
+   "PA missing_middle_benchmark.faster.upper_districts.short_term_shortage: 5 -> 8",
+   "PA missing_middle_benchmark.faster.lower_districts.no_likely_surplus_by_2040: 23 -> 26",
+   "PA missing_middle_benchmark.faster.lower_districts.short_term_shortage: 28 -> 37",
+   "PA parking_benchmark.slower.lower_districts.short_term_shortage: 49 -> 64",
+   "PA parking_benchmark.faster.counties.no_likely_surplus_by_2040: 6 -> 9",
+   "PA parking_benchmark.faster.counties.short_term_shortage: 10 -> 14",
+   "PA parking_benchmark.faster.upper_districts.no_likely_surplus_by_2040: 4 -> 7",
+   "PA parking_benchmark.faster.upper_districts.short_term_shortage: 5 -> 9",
+   "PA parking_benchmark.faster.lower_districts.no_likely_surplus_by_2040: 23 -> 27",
+   "PA parking_benchmark.faster.lower_districts.short_term_shortage: 29 -> 46",
+   "PA tod_benchmark.slower.upper_districts.short_term_shortage: 12 -> 15",
+   "PA tod_benchmark.slower.lower_districts.short_term_shortage: 42 -> 51",
+   "PA tod_benchmark.faster.counties.no_likely_surplus_by_2040: 6 -> 9",
+   "PA tod_benchmark.faster.upper_districts.no_likely_surplus_by_2040: 3 -> 6",
+   "PA tod_benchmark.faster.lower_districts.no_likely_surplus_by_2040: 23 -> 27",
+   "PA fee_benchmark.faster.counties.no_likely_surplus_by_2040: 6 -> 9",
+   "PA fee_benchmark.faster.counties.short_term_shortage: 10 -> 14",
+   "PA fee_benchmark.faster.upper_districts.short_term_shortage: 5 -> 9",
+   "PA fee_benchmark.faster.lower_districts.no_likely_surplus_by_2040: 23 -> 26",
+   "PA fee_benchmark.faster.lower_districts.short_term_shortage: 28 -> 46",
+   "PA fee_companion_documented_fees.slower.lower_districts.short_term_shortage: 49 -> 64",
+   "PA fee_companion_documented_fees.faster.counties.no_likely_surplus_by_2040: 6 -> 9",
+   "PA fee_companion_documented_fees.faster.counties.short_term_shortage: 10 -> 14",
+   "PA fee_companion_documented_fees.faster.upper_districts.no_likely_surplus_by_2040: 4 -> 7",
+   "PA fee_companion_documented_fees.faster.upper_districts.short_term_shortage: 5 -> 9",
+   "PA fee_companion_documented_fees.faster.lower_districts.no_likely_surplus_by_2040: 23 -> 26",
+   "PA fee_companion_documented_fees.faster.lower_districts.short_term_shortage: 29 -> 46",
+   "NH baseline.slower.upper_districts.likely_surplus_before_2030: 11 -> 8",
+   "NH baseline.faster.upper_districts.likely_tips_into_surplus_2030s: 5 -> 1",
+   "NH baseline.faster.upper_districts.no_likely_surplus_by_2040: 1 -> 6",
+   "NH baseline.faster.upper_districts.short_term_shortage: 3 -> 9",
+   "NH baseline.faster.lower_districts.likely_tips_into_surplus_2030s: 38 -> 0",
+   "NH baseline.faster.lower_districts.no_likely_surplus_by_2040: 6 -> 44",
+   "NH baseline.faster.lower_districts.short_term_shortage: 23 -> 61",
+   "NH adu_benchmark.slower.upper_districts.likely_surplus_before_2030: 11 -> 8",
+   "NH adu_benchmark.faster.upper_districts.likely_tips_into_surplus_2030s: 4 -> 1",
+   "NH adu_benchmark.faster.upper_districts.no_likely_surplus_by_2040: 1 -> 6",
+   "NH adu_benchmark.faster.upper_districts.short_term_shortage: 3 -> 9",
+   "NH adu_benchmark.faster.lower_districts.likely_tips_into_surplus_2030s: 38 -> 0",
+   "NH adu_benchmark.faster.lower_districts.no_likely_surplus_by_2040: 6 -> 44",
+   "NH adu_benchmark.faster.lower_districts.short_term_shortage: 23 -> 61",
+   "NH missing_middle_benchmark.slower.upper_districts.likely_tips_into_surplus_2030s: 2 -> 5",
+   "NH missing_middle_benchmark.slower.upper_districts.likely_surplus_before_2030: 12 -> 8",
+   "NH missing_middle_benchmark.slower.lower_districts.no_likely_surplus_by_2040: 82 -> 99",
+   "NH missing_middle_benchmark.faster.upper_districts.no_likely_surplus_by_2040: 1 -> 5",
+   "NH missing_middle_benchmark.faster.upper_districts.short_term_shortage: 2 -> 7",
+   "NH missing_middle_benchmark.faster.lower_districts.likely_tips_into_surplus_2030s: 38 -> 0",
+   "NH missing_middle_benchmark.faster.lower_districts.no_likely_surplus_by_2040: 6 -> 44",
+   "NH missing_middle_benchmark.faster.lower_districts.short_term_shortage: 23 -> 61",
+   "NH parking_benchmark.slower.upper_districts.likely_tips_into_surplus_2030s: 2 -> 5",
+   "NH parking_benchmark.slower.upper_districts.likely_surplus_before_2030: 12 -> 8",
+   "NH parking_benchmark.faster.upper_districts.likely_tips_into_surplus_2030s: 4 -> 1",
+   "NH parking_benchmark.faster.upper_districts.no_likely_surplus_by_2040: 1 -> 6",
+   "NH parking_benchmark.faster.upper_districts.short_term_shortage: 3 -> 7",
+   "NH parking_benchmark.faster.lower_districts.likely_tips_into_surplus_2030s: 38 -> 0",
+   "NH parking_benchmark.faster.lower_districts.no_likely_surplus_by_2040: 6 -> 44",
+   "NH parking_benchmark.faster.lower_districts.short_term_shortage: 23 -> 61",
+   "NH tod_benchmark.slower.upper_districts.likely_surplus_before_2030: 11 -> 8",
+   "NH tod_benchmark.faster.upper_districts.likely_tips_into_surplus_2030s: 5 -> 1",
+   "NH tod_benchmark.faster.upper_districts.no_likely_surplus_by_2040: 1 -> 6",
+   "NH tod_benchmark.faster.upper_districts.short_term_shortage: 3 -> 9",
+   "NH tod_benchmark.faster.lower_districts.likely_tips_into_surplus_2030s: 38 -> 0",
+   "NH tod_benchmark.faster.lower_districts.no_likely_surplus_by_2040: 6 -> 44",
+   "NH tod_benchmark.faster.lower_districts.short_term_shortage: 23 -> 61",
+   "NH fee_benchmark.slower.upper_districts.likely_tips_into_surplus_2030s: 1 -> 4",
+   "NH fee_benchmark.slower.upper_districts.likely_surplus_before_2030: 13 -> 10",
+   "NH fee_benchmark.faster.upper_districts.no_likely_surplus_by_2040: 1 -> 5",
+   "NH fee_benchmark.faster.upper_districts.short_term_shortage: 2 -> 7",
+   "NH fee_benchmark.faster.lower_districts.likely_tips_into_surplus_2030s: 38 -> 0",
+   "NH fee_benchmark.faster.lower_districts.no_likely_surplus_by_2040: 6 -> 44",
+   "NH fee_benchmark.faster.lower_districts.short_term_shortage: 23 -> 61"
+  ],
+  "N3": [],
+  "N4": []
+ },
+ "before_ref_for_humming": "ad89829",
+ "release_rows": {
+  "65_74_to_75_84": {
+   "legacy_published_range_80": 0.5136,
+   "before": {
+    "coverage_80": 0.2062,
+    "ci95_80": [
+     0.134,
+     0.243
+    ],
+    "coverage_50": 0.1284,
+    "ci95_50": [
+     0.073,
+     0.168
+    ],
+    "interval_score_80": 0.78,
+    "interval_score_50": 0.3836,
+    "median_width_80_log": 0.0825,
+    "median_width_50_log": 0.0445,
+    "by_state": {
+     "AZ": {
+      "n": 15,
+      "coverage_80": 0.0667,
+      "coverage_50": 0.0,
+      "interval_score_80": 1.1736,
+      "interval_score_50": 0.5526
+     },
+     "FL": {
+      "n": 67,
+      "coverage_80": 0.1493,
+      "coverage_50": 0.0896,
+      "interval_score_80": 1.2969,
+      "interval_score_50": 0.5941
+     },
+     "MN": {
+      "n": 87,
+      "coverage_80": 0.2529,
+      "coverage_50": 0.1264,
+      "interval_score_80": 0.6052,
+      "interval_score_50": 0.3127
+     },
+     "OH": {
+      "n": 88,
+      "coverage_80": 0.2273,
+      "coverage_50": 0.1818,
+      "interval_score_80": 0.4923,
+      "interval_score_50": 0.2648
+     }
+    }
+   },
+   "candidate": {
+    "coverage_80": 0.8171,
+    "ci95_80": [
+     0.524,
+     0.954
+    ],
+    "coverage_50": 0.572,
+    "ci95_50": [
+     0.28,
+     0.709
+    ],
+    "interval_score_80": 0.3864,
+    "interval_score_50": 0.2347,
+    "median_width_80_log": 0.2274,
+    "median_width_50_log": 0.1179,
+    "by_state": {
+     "AZ": {
+      "n": 15,
+      "coverage_80": 0.4667,
+      "coverage_50": 0.3333,
+      "interval_score_80": 0.6943,
+      "interval_score_50": 0.3916
+     },
+     "FL": {
+      "n": 67,
+      "coverage_80": 0.5373,
+      "coverage_50": 0.2687,
+      "interval_score_80": 0.6697,
+      "interval_score_50": 0.3722
+     },
+     "MN": {
+      "n": 87,
+      "coverage_80": 0.931,
+      "coverage_50": 0.6897,
+      "interval_score_80": 0.2623,
+      "interval_score_50": 0.1778
+     },
+     "OH": {
+      "n": 88,
+      "coverage_80": 0.9773,
+      "coverage_50": 0.7273,
+      "interval_score_80": 0.241,
+      "interval_score_50": 0.1595
+     }
+    }
+   },
+   "interval_score_change": {
+    "80": {
+     "mean": -0.3936,
+     "ci95": [
+      -0.6,
+      -0.274
+     ]
+    },
+    "50": {
+     "mean": -0.149,
+     "ci95": [
+      -0.211,
+      -0.113
+     ]
+    }
+   }
+  },
+  "75_plus_to_85_plus": {
+   "legacy_published_range_80": 0.9961,
+   "before": {
+    "coverage_80": 0.8794,
+    "ci95_80": [
+     0.814,
+     0.946
+    ],
+    "coverage_50": 0.6498,
+    "ci95_50": [
+     0.562,
+     0.767
+    ],
+    "interval_score_80": 0.3904,
+    "interval_score_50": 0.2565,
+    "median_width_80_log": 0.3078,
+    "median_width_50_log": 0.1641,
+    "by_state": {
+     "AZ": {
+      "n": 15,
+      "coverage_80": 0.8,
+      "coverage_50": 0.7333,
+      "interval_score_80": 0.6921,
+      "interval_score_50": 0.381
+     },
+     "FL": {
+      "n": 67,
+      "coverage_80": 0.8657,
+      "coverage_50": 0.597,
+      "interval_score_80": 0.3667,
+      "interval_score_50": 0.2503
+     },
+     "MN": {
+      "n": 87,
+      "coverage_80": 0.8161,
+      "coverage_50": 0.5517,
+      "interval_score_80": 0.4164,
+      "interval_score_50": 0.2943
+     },
+     "OH": {
+      "n": 88,
+      "coverage_80": 0.9659,
+      "coverage_50": 0.7727,
+      "interval_score_80": 0.3312,
+      "interval_score_50": 0.2027
+     }
+    }
+   },
+   "candidate": {
+    "coverage_80": 0.7471,
+    "ci95_80": [
+     0.667,
+     0.845
+    ],
+    "coverage_50": 0.4514,
+    "ci95_50": [
+     0.381,
+     0.534
+    ],
+    "interval_score_80": 0.3887,
+    "interval_score_50": 0.2603,
+    "median_width_80_log": 0.2107,
+    "median_width_50_log": 0.1106,
+    "by_state": {
+     "AZ": {
+      "n": 15,
+      "coverage_80": 0.7333,
+      "coverage_50": 0.4667,
+      "interval_score_80": 0.7072,
+      "interval_score_50": 0.3863
+     },
+     "FL": {
+      "n": 67,
+      "coverage_80": 0.7164,
+      "coverage_50": 0.4328,
+      "interval_score_80": 0.362,
+      "interval_score_50": 0.2551
+     },
+     "MN": {
+      "n": 87,
+      "coverage_80": 0.6552,
+      "coverage_50": 0.3678,
+      "interval_score_80": 0.4541,
+      "interval_score_50": 0.3083
+     },
+     "OH": {
+      "n": 88,
+      "coverage_80": 0.8636,
+      "coverage_50": 0.5455,
+      "interval_score_80": 0.2901,
+      "interval_score_50": 0.1954
+     }
+    }
+   },
+   "interval_score_change": {
+    "80": {
+     "mean": -0.0017,
+     "ci95": [
+      -0.034,
+      0.034
+     ]
+    },
+    "50": {
+     "mean": 0.0038,
+     "ci95": [
+      -0.005,
+      0.013
+     ]
+    }
+   }
+  }
+ },
+ "headlines": {
+  "PA": {
+   "net_homes_p50": [
+    166725,
+    166725
+   ],
+   "state_releases_sum_county_p50": [
+    227488,
+    198111
+   ],
+   "speed_multipliers": [
+    {
+     "slower": {
+      "65_74": 0.8,
+      "75_84": 0.8,
+      "85_plus": 0.774
+     },
+     "faster": {
+      "65_74": 1.4,
+      "75_84": 1.3,
+      "85_plus": 1.29
+     }
+    },
+    {
+     "slower": {
+      "65_74": 0.559,
+      "75_84": 0.556,
+      "85_plus": 0.938
+     },
+     "faster": {
+      "65_74": 1.105,
+      "75_84": 1.102,
+      "85_plus": 1.051
+     }
+    }
+   ]
+  },
+  "NH": {
+   "net_homes_p50": [
+    25942,
+    25942
+   ],
+   "state_releases_sum_county_p50": [
+    24004,
+    20614
+   ],
+   "speed_multipliers": [
+    {
+     "slower": {
+      "65_74": 0.8,
+      "75_84": 0.8,
+      "85_plus": 0.774
+     },
+     "faster": {
+      "65_74": 1.4,
+      "75_84": 1.3,
+      "85_plus": 1.29
+     }
+    },
+    {
+     "slower": {
+      "65_74": 0.559,
+      "75_84": 0.556,
+      "85_plus": 0.938
+     },
+     "faster": {
+      "65_74": 1.105,
+      "75_84": 1.102,
+      "85_plus": 1.051
+     }
+    }
+   ]
+  }
+ }
+}

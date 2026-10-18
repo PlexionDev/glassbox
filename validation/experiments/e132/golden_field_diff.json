@@ -1,0 +1,268 @@
+{
+ "definition": "N5 (E-132 definition): outside the release-related paths nothing moves except the sensitivity panels'\nsquared-correlation variance shares (and their 'other' remainder); for those, every scenario's top-5 drivers keep\nthe same ids in the same order, each share within 0.01, and no release-rate parameter enters a top 5. The tornado\n(one input at a time) and every other field must be unchanged. Masked states: pass/fail only.",
+ "allowed": "^(assumptions_versions|demographics|long_range_context)|releas|reaching_market",
+ "modes": {
+  "fixtures": {
+   "33": {
+    "pass": true,
+    "strict_pass": false,
+    "fields_outside_allowed": 217,
+    "outside_variance_shares": 0,
+    "scenarios": {
+     "adu": {
+      "top5_same": true,
+      "release_rate_in_top5": false
+     },
+     "middle": {
+      "top5_same": true,
+      "release_rate_in_top5": false
+     },
+     "parking": {
+      "top5_same": true,
+      "release_rate_in_top5": false
+     },
+     "tod": {
+      "top5_same": true,
+      "release_rate_in_top5": false
+     },
+     "fees": {
+      "top5_same": true,
+      "release_rate_in_top5": false
+     }
+    }
+   },
+   "42": {
+    "pass": true,
+    "strict_pass": false,
+    "fields_outside_allowed": 218,
+    "outside_variance_shares": 0,
+    "scenarios": {
+     "adu": {
+      "top5_same": true,
+      "release_rate_in_top5": false
+     },
+     "middle": {
+      "top5_same": true,
+      "release_rate_in_top5": false
+     },
+     "parking": {
+      "top5_same": true,
+      "release_rate_in_top5": false
+     },
+     "tod": {
+      "top5_same": true,
+      "release_rate_in_top5": false
+     },
+     "fees": {
+      "top5_same": true,
+      "release_rate_in_top5": false
+     }
+    }
+   },
+   "44": {
+    "pass": true,
+    "strict_pass": false,
+    "fields_outside_allowed": 243,
+    "outside_variance_shares": 0,
+    "scenarios": {
+     "adu": {
+      "top5_same": true,
+      "release_rate_in_top5": false
+     },
+     "middle": {
+      "top5_same": true,
+      "release_rate_in_top5": false
+     },
+     "parking": {
+      "top5_same": true,
+      "release_rate_in_top5": false
+     },
+     "tod": {
+      "top5_same": true,
+      "release_rate_in_top5": false
+     },
+     "fees": {
+      "top5_same": true,
+      "release_rate_in_top5": false
+     }
+    }
+   }
+  },
+  "live": {
+   "06": {
+    "pass": true,
+    "strict_pass": false,
+    "fields_outside_allowed": 242,
+    "outside_variance_shares": 0,
+    "scenarios": {
+     "adu": {
+      "top5_same": true,
+      "release_rate_in_top5": false
+     },
+     "middle": {
+      "top5_same": true,
+      "release_rate_in_top5": false
+     },
+     "parking": {
+      "top5_same": true,
+      "release_rate_in_top5": false
+     },
+     "tod": {
+      "top5_same": true,
+      "release_rate_in_top5": false
+     },
+     "fees": {
+      "top5_same": true,
+      "release_rate_in_top5": false
+     }
+    }
+   },
+   "12": {
+    "pass": true,
+    "strict_pass": false,
+    "fields_outside_allowed": 242,
+    "outside_variance_shares": 0,
+    "scenarios": {
+     "adu": {
+      "top5_same": true,
+      "release_rate_in_top5": false
+     },
+     "middle": {
+      "top5_same": true,
+      "release_rate_in_top5": false
+     },
+     "parking": {
+      "top5_same": true,
+      "release_rate_in_top5": false
+     },
+     "tod": {
+      "top5_same": true,
+      "release_rate_in_top5": false
+     },
+     "fees": {
+      "top5_same": true,
+      "release_rate_in_top5": false
+     }
+    }
+   },
+   "33": {
+    "pass": true,
+    "strict_pass": false,
+    "fields_outside_allowed": 208,
+    "outside_variance_shares": 0,
+    "scenarios": {
+     "adu": {
+      "top5_same": true,
+      "release_rate_in_top5": false
+     },
+     "middle": {
+      "top5_same": true,
+      "release_rate_in_top5": false
+     },
+     "parking": {
+      "top5_same": true,
+      "release_rate_in_top5": false
+     },
+     "tod": {
+      "top5_same": true,
+      "release_rate_in_top5": false
+     },
+     "fees": {
+      "top5_same": true,
+      "release_rate_in_top5": false
+     }
+    }
+   },
+   "39": {
+    "pass": true,
+    "strict_pass": false,
+    "fields_outside_allowed": 247,
+    "outside_variance_shares": 0,
+    "scenarios": {
+     "adu": {
+      "top5_same": true,
+      "release_rate_in_top5": false
+     },
+     "middle": {
+      "top5_same": true,
+      "release_rate_in_top5": false
+     },
+     "parking": {
+      "top5_same": true,
+      "release_rate_in_top5": false
+     },
+     "tod": {
+      "top5_same": true,
+      "release_rate_in_top5": false
+     },
+     "fees": {
+      "top5_same": true,
+      "release_rate_in_top5": false
+     }
+    }
+   },
+   "42": {
+    "pass": true,
+    "strict_pass": false,
+    "fields_outside_allowed": 218,
+    "outside_variance_shares": 0,
+    "scenarios": {
+     "adu": {
+      "top5_same": true,
+      "release_rate_in_top5": false
+     },
+     "middle": {
+      "top5_same": true,
+      "release_rate_in_top5": false
+     },
+     "parking": {
+      "top5_same": true,
+      "release_rate_in_top5": false
+     },
+     "tod": {
+      "top5_same": true,
+      "release_rate_in_top5": false
+     },
+     "fees": {
+      "top5_same": true,
+      "release_rate_in_top5": false
+     }
+    }
+   },
+   "48": {
+    "pass": true,
+    "strict_pass": false,
+    "fields_outside_allowed": 185,
+    "outside_variance_shares": 0,
+    "scenarios": {
+     "adu": {
+      "top5_same": true,
+      "release_rate_in_top5": false
+     },
+     "middle": {
+      "top5_same": true,
+      "release_rate_in_top5": false
+     },
+     "parking": {
+      "top5_same": true,
+      "release_rate_in_top5": false
+     },
+     "tod": {
+      "top5_same": true,
+      "release_rate_in_top5": false
+     },
+     "fees": {
+      "top5_same": true,
+      "release_rate_in_top5": false
+     }
+    }
+   },
+   "53": {
+    "pass": true,
+    "strict_pass": false
+   }
+  }
+ },
+ "N5_top_drivers_unchanged": true,
+ "N5_strict_E128_version_reported_not_gating": false
+}

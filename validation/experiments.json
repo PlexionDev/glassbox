@@ -4130,6 +4130,157 @@
    "note": "REJECTED under the registered rule: passes only T2b (expansion bias) and N2; fails T1, T2a, T3, T4, N1, N3, N4, N5. Production unchanged. Result validation/experiments/e122/result.json. Amendment after review (2026-10-17): IRS pairs now count as public six months after their latest zip file date (file dates are a lower bound on posting); the cross-check correlation is 0.874 (was 0.876 in the hypothesis text); no Census rate, fit or gate changed; result.json records input hashes."
   },
   {
+   "id": "E-123",
+   "date": "2026-10-17",
+   "stage": "D cycle drivers (Paul, cycle_rules 2026-10-17)",
+   "role": "tuning",
+   "title": "Lagged state rental vacancy (Census HVS annual state rates as published) as a baseline cycle driver, tested alone against the production baseline with E-117",
+   "hypothesis": "Paul (2026-10-17): 'lagged rental vacancy (Census Housing Vacancy Survey at state level; ACS where usable)'. The baseline holds each county at its recent level, so it runs high in the 2005-2009 bust (-0.581) and low in the 2010-2019 expansion (+0.188; production with E-117, D-156 before-table). A slack rental market (vacancy above the state's own norm) should precede less building, a tight one more. A state drift proportional to the lagged rental vacancy gap, with one coefficient fitted out of sample, should cut both phase biases and raise county and state skill. Inventory done before registration, no score looked at: HVS Annual Statistics Table 3 (rental vacancy rates by state, 1986 to V) is archived for every annual report 2005-2025; comparing each report with the next, no published figure changed (so first-published = later reports for these years); every file's saved date and, from 2017, its footnoted release date fall in January-April of V+1. The signal (validation/experiments/e123/signal.json) was built and its state medians by start year seen before registration: +1.5 to +0.2 points at 2005-2011, -0.75 to -2.0 at 2012-2019; no back-test or fit was run with it.",
+   "change": "Signal (pipeline/e123_rental_vacancy.py build; adapters census_hvs_state_rvr_asof and xls_biff8, a standard-library Excel 97 reader for the 2008-2014 reports): for start year o, information date 1 June o+1 (o's county permits public then, pipeline/retrocast.py SERIES); the HVS annual report public then: a report V counts as public from the later of 1 June V+1 (conservative: no release dates on the pages) and the 1st of the month after its file's saved date and its footnoted release date - start year o uses report o; each report used as posted, never mixed with another; revised columns (1989, 1993, 2002 breaks) replace the originals. Gap x_s = mean(rate(Y-1), rate(Y)) - mean(rate(Y-14..Y)), Y = the report's last year, percentage points (own-mean deviation registered rather than the level: state levels differ structurally, 4-15%, and a level term would act as a fixed state effect; the two-year mean damps CPS sampling noise). ACS not used: its 1-year state rate for year Y is released in September Y+1, after the information date (one year staler than HVS at every start year), starts in 2005 (no 15-year own mean before 2019), and its keyless route is the Census API, which the repo rules bar. Mechanism (one, everywhere, D-136; the E-122 path): production (E-117 anchor, assumptions/baseline.yaml) plus an annual log drift g_s = beta_r* x x_s on every county of state s (drift_state in cli/baseline-backtest.ts --anchor and cli/run.ts --baseline-anchor, model/src/baseline.ts anchor drift); county shares within the state kept; city series of the state get the same g. Partial pooling: beta_r* = (n_r beta_r + 2000 beta) / (n_r + 2000), beta national and beta_r by Census region, each minimising pooled county mean absolute log error of the candidate median m x sum_h ym_h exp(g (h+1)) / sum_h ym_h on production rows (grid -0.15 to +0.10 per point, step 0.0025; ties to the smaller |beta|). Out of sample: for each scored start year o and state s, beta fitted on start years 2005-2019 whose five-year windows do not overlap o (|o' - o| >= 5), OTHER states only. Retrocasts: beta on all start years 2005-2019 with the case's state left out, x from the report public on the case's as-of date; headlines: all states, report 2025. Scoring runs the candidate in cli/baseline-backtest.ts on start years 2005-2019 (early permits from data/asof/ca_adu_2017, range widths leave-one-origin-out from validation/baseline_backtest.json, sealed county-years dropped at load); production = the same command without --anchor.",
+   "commands": [
+    "uv run python -m pipeline.e123_rental_vacancy fetch",
+    "uv run python -m pipeline.e123_rental_vacancy build",
+    "uv run python -m pipeline.e123_rental_vacancy score   # production rows",
+    "uv run python -m pipeline.e123_rental_vacancy fit",
+    "uv run python -m pipeline.e123_rental_vacancy score   # candidate",
+    "uv run python -m pipeline.e123_rental_vacancy retro",
+    "uv run python -m pipeline.e123_rental_vacancy headlines",
+    "uv run python -m pipeline.e123_rental_vacancy humming   # make humming before; after in a shadow tree with the candidate's E-058 benchmark files",
+    "uv run python -m pipeline.e123_rental_vacancy gates",
+    "IF ADOPTED: drift_state from the HVS gap in production (assumptions + run.ts), regenerate the baseline calibration inputs, make humming, make golden ACCEPT=E-123 and make golden-ci ACCEPT=E-123 after a field diff, external panel, scorecard, bills runs"
+   ],
+   "expected": "beta negative. The bust bias falls (gaps +0.7 to +1.5 at 2005-2009 lower the forecast); the late expansion bias falls (gaps -1 to -2 at 2012-2019 raise it) but 2010-2011 (still slack, +0.2 to +0.5) move the wrong way; HVS state rates are noisy, so county skill gains are small. Fold betas at bust start years are fitted on 2010-2019 only. Uncertain; the coverage and by-type checks are at risk if the drift is large. Likely REJECT on at least one gate.",
+   "rule": "New gate style (Paul, 2026-10-17; cycle_rules), tolerances fixed here; start years 2005-2019 unless named. ADOPT only if ALL hold. TARGET: T1 pooled bias (full cycle): |median signed log error| falls by more than one state-block bootstrap SE (2,000 resamples, seed 123); T2a bust (2005-2009) and T2b expansion (2010-2019): the same, each; T3 county skill vs last3: production minus candidate county mean absolute log error > 1 x SE clustered by state (paired by county and start year); T4 state skill vs last1: production minus candidate statewide mean absolute log error (state five-year totals, paired by state and start year) > 1 x SE clustered by state. NO WORSE: N1 county 50% and 80% coverage: |coverage - nominal| no more than production's + 0.02; N2 the same for statewide totals; N3 bias by county type (rural, suburban, urban): |median signed error| no more than production's + 0.02; N4 six tuning retrocasts: mean interval score / actual <= 1.05 x C0's and no case inside its 80% range under C0 falls outside; N5 downturn guard: start years 2005-2009 candidate minus production county mean absolute log error <= 0.05. Small-count floor (Paul, 2026-10-18): no tolerance here is a count of homes, so it does not bite. Otherwise REJECT: production unchanged, goldens byte-identical. Reported either way: every metric before and after, bias by start year, the E-058 subset, betas by fold, PA and NH headlines, humming before and after.",
+   "disclosures": "Comparator: production at integration commit b0c4854 (E-117 adopted, D-150; E-120, E-121, E-122 rejected and inert). Not blind to the cycle: E-108b, E-105, E-121 and E-122 showed the bias by phase. Not built on E-120/E-121/E-122 (other cycle drivers; same gate and back-test path as E-122). HVS is not revised in these reports, so the as-published choice and today's series coincide for 2005-2025; the 1 June date is a documented conservative lag. Breaks inside the 15-year window (2002 revision to 2000-census weights) are taken as published. The 2025 report omits October 2025 (lapse in federal funding; headlines only). Fold betas use outcomes later than the forecast start (out of sample by state and window, not real time); retrocasts use a beta fitted on outcomes to 2024 (a no-harm check, as E-121 N4). No-inspection rule (Paul, 2026-10-18): no production output for Washington, North Carolina, Michigan or Montana is read, printed or summarised; the gates and tables are pooled or PA/NH only; sealed county-years are dropped at load by the back-test (D-087, D-151); HVS state vacancy rates are inputs, not sealed outcomes.",
+   "registered": "2026-10-17",
+   "decisions": "D-160",
+   "decision": "reject",
+   "before": {
+    "start_years_2005_2019": {
+     "county_mae": 0.6013,
+     "statewide_mae": 0.3839,
+     "bias_full_cycle": -0.0165,
+     "bias_bust": -0.5814,
+     "bias_expansion": 0.1878,
+     "bias_by_type": {
+      "rural": -0.0416,
+      "suburban": 0.0511,
+      "urban": 0.0546
+     },
+     "coverage_county": {
+      "50": 0.355,
+      "80": 0.674,
+      "n": 44548
+     },
+     "coverage_state": {
+      "50": 0.305,
+      "80": 0.545,
+      "n": 740
+     },
+     "downturn_county_mae": 0.7403,
+     "bias_e058": 0.1836
+    },
+    "retro_mean_is_over_actual": 13.1549,
+    "humming_e058": "criterion 3 met (state model - last1 -0.0356 +/- 0.0073; county ties last3); criterion 4 not met (+0.184; urban +0.315)",
+    "PA": "138,620 (120,694-169,533)",
+    "NH": "26,678 (21,278-37,232)"
+   },
+   "after": {
+    "start_years_2005_2019": {
+     "county_mae": 0.5786,
+     "statewide_mae": 0.4194,
+     "bias_full_cycle": -0.1581,
+     "bias_bust": -0.4544,
+     "bias_expansion": -0.021,
+     "bias_by_type": {
+      "rural": -0.1638,
+      "suburban": -0.1401,
+      "urban": -0.1435
+     },
+     "coverage_county": {
+      "50": 0.376,
+      "80": 0.693,
+      "n": 44548
+     },
+     "coverage_state": {
+      "50": 0.193,
+      "80": 0.377,
+      "n": 740
+     },
+     "downturn_county_mae": 0.6675,
+     "bias_e058": 0.0052
+    },
+    "retro_mean_is_over_actual": 14.0754,
+    "beta": "all start years -0.04 per point (northeast pooled -0.028); fold national betas -0.0275 to -0.0675, inside the grid",
+    "gates": {
+     "T1_pooled_bias_reduced_by_more_than_1se": false,
+     "T2a_bust_bias_reduced_by_more_than_1se": true,
+     "T2b_expansion_bias_reduced_by_more_than_1se": true,
+     "T3_county_mae_gain_more_than_1se": true,
+     "T4_statewide_mae_gain_more_than_1se": false,
+     "N1_coverage_50_80_county_within_0_02": true,
+     "N2_coverage_50_80_statewide_within_0_02": false,
+     "N3_bias_by_type_no_worse_than_0_02": false,
+     "N4_retrocasts_1_05x_and_none_leaves_range": false,
+     "N5_downturn_mae_not_worse_than_0_05": true
+    },
+    "humming_e058_after": "criterion 3 lost (state model - last1 +0.0408 +/- 0.0161; county ties last3, -0.0022 +/- 0.0098); criterion 4 +0.005 (rural -0.008, suburban +0.070, urban +0.171): still not met; cycle rows not re-run; criterion 1 adds a statewide coverage miss (80% 0.519, 50% 0.263); criterion 2 county interval score vs last3 beats -> ties (statuses of 1 and 2 unchanged)",
+    "PA": "146,960 (128,859-180,438), +6.0%",
+    "NH": "29,295 (23,360-40,590), +9.8%",
+    "goldens": "match in both modes (no --accept)"
+   },
+   "closed": "2026-10-17",
+   "note": "REJECTED under the registered rule: passes T2a (bust bias -0.581 -> -0.454), T2b (expansion +0.188 -> -0.021), T3 (county MAE 0.601 -> 0.579, gain 0.023 +/- 0.009), N1 (county coverage 50/80 0.355/0.674 -> 0.376/0.693) and N5 (bust county MAE -0.073); fails T1 (pooled bias -0.017 -> -0.158: the two phases' errors no longer offset), T4 (statewide MAE 0.384 -> 0.419), N2 (statewide coverage 50/80 0.305/0.545 -> 0.193/0.377), N3 (rural -0.042 -> -0.164, suburban +0.051 -> -0.140, urban +0.055 -> -0.144) and N4 (retrocast IS/actual 13.15 -> 14.08, 1.07x; none leaves its range). One state-wide factor moves all of a state's counties together, so county errors fall while state totals miss more and their ranges, fitted without the drift, are too narrow. Production, assumptions and goldens unchanged. Result validation/experiments/e123/result.json; humming validation/experiments/e123/humming_compare.json. Review (two independent code-reviewers: approve with fixes; no registered code path, value or gate changed): BIFF8 reader docstring corrected (reads the mini stream), out-of-range sectors and RSTRING cells now raise; provenance public rule names the footnoted release date; humming shadow tree cleaned up on failure and the production benchmark run must also reproduce baseline_humming_rows.json; tests for negative RK and an xls-vs-xlsx report check; closure humming text completed. The gates compare 4-decimal values (inherited from E-122); every margin is far from its threshold."
+  },
+  {
+   "id": "E-128",
+   "date": "2026-10-17",
+   "stage": "D fix (criterion 1: older-owner releases on fresh states; Paul 2026-10-18)",
+   "role": "tuning",
+   "title": "Older-owner release ranges: score the range production draws; re-derive each band's triangular by partial pooling across states, with a county term (gate style)",
+   "hypothesis": "Paul (2026-10-18): 'pre-register a fix for the older-owner release ranges (65-74 too narrow, 75+ too wide) under the better and no worse gate, since it's the last failing calibration row.' Criterion 1 reads 0.514 (owners 65-74 -> 75-84) and 0.996 (75+ -> 85+) at 80% on the four fresh states (FL, OH, MN, AZ; 257 counties; 4 independent cases). The diagnosis (validation/experiments/e128/diagnosis.json, committed 522e097 before this registration) found: (A) the scored range is the triangulars' full support with every band at one end at once, not an 80% range; production draws each band independently, and its own 10th-90th percentile covers 0.206 (65-74) and 0.879 (75+) at 80%, 0.128 and 0.650 at 50% (widths 0.083 and 0.308 log); so 75+ is 'too wide' only as published, and 65-74 is worse than published; (B) 65-74 is off centre: median log error +0.072 (mean +0.078; FL +0.11, AZ +0.11, MN +0.07, OH +0.05: more owners still owning than the D-062 modes imply in every state, as in PA/NH +0.056); 75+ is centred (-0.009); (C) between-state variance is small: 15% of the error variance in both cohorts (tau2 0.0013 / 0.0017 vs within 0.0077 / 0.0100); recentring alone lifts 65-74 only to 0.42, so its draws are also about 2.5x too narrow for the county spread; (D) cohort-size (binomial) noise is 4% (65-74) and 23% (75+) of the within-state variance; small counties are under-covered at 75+ (0.78 vs 0.95 large); (E) the in-county / out-of-county split: 92% / 89% of the error variance comes from the cohort's household count (owners + renters: deaths, moves out, moves in), not from owners in place switching to renting (owner-share change near 1, 0.93-0.98). Reading: the national rate is not very uncertain, but counties differ a lot (mostly migration and mortality of the cohort). Fix (one mechanism everywhere, D-136): (1) score the range production actually draws, per county (80% = p10-p90, 50% = p25-p75), so 50% becomes measurable; (2) shared rates: each band's triangular (min, mode, max) re-derived by partial pooling across states of the log errors against the demographics-v1 modes: one-way random effects by state (method of moments), pooled mean mu (precision-weighted), between-state variance tau2; the shared triangulars are the relative multipliers on the v1 modes whose draws best match the quantiles (10/25/50/75/90) of N(mu, tau2 + var(mu)); 65-74 and 75-84 share one relative shape fitted on the 65-74 -> 75-84 cohort, 85+ is fitted on the 75+ -> 85+ cohort given the 75-84 range; (3) county term: each county's rates x exp(s_b z), one z ~ N(0, 1) per county and draw shared by the bands, s set so the term's 80% spread matches the 10th-90th percentile spread of the within-state residuals (states weighted equally), s_85 given s_75; state totals are not given the county spread in full (the lesson of E-119's shared vs independent draws). Held-out scoring: each fresh state is scored with every part refitted without it (the other five of PA, NH, FL, OH, MN, AZ); production uses the fit on all six, so after adoption the four states are no longer untouched for the release rates (the row is then leave-one-state-out). Weak test: 4 independent cases (states); state-cluster bootstrap intervals are wide and the gates read point estimates, as E-119.",
+   "change": "pipeline/release_backtest.py: load_cohorts, components, fit_pooled, model_errors, county_ranges, production_ranges, holdout; --validation also writes a holdout block (per-county ranges production draws: leave-one-state-out refits when any county scale > 0, else production's rates as they are); --fit writes validation/release_fit.json (all six states); legacy fields unchanged. pipeline/humming.py release_rows and pipeline/scorecard.py: read the holdout block when present (80% and 50% coverage, state-cluster CI, log widths), else as before. cli/demographics-county.ts: county release term (releaseCountySd, countyReleaseRates; one z per county and draw from the county's own stream, seed XOR hash of 'dg_release_county_term|<geoid>'; rates capped at 0.95; off and no stream drawn when the scales are absent or 0, so outputs are byte-identical until adoption: goldens checked, live 7/7 and fixtures 3/3 match); cli/run.ts passes the run seed; model/src/params.ts exports streamSeed. The long-range release-speed test is unchanged in code: it keeps reading the low and high ends of each band's triangular (E-094), so its multipliers follow the new shared ranges. IF ADOPTED: assumptions/demographics.yaml demographics-v2 (the three release-rate triangulars from validation/release_fit.json, rounded to 4 decimals; new fixed dg_release_county_sd_65_74 / _75_84 / _85_plus, rounded to 3) via pipeline.e128_releases apply. pipeline/e128_releases.py score / headlines / apply / gates; tests/python/test_e128_releases.py; tests/model/release-county-term.test.ts. Not done (disclosed): the six states with decennial evidence do not get their own partially pooled state shift in production (between-state share 15%); the 55-64 cohort row keeps its placeholder pre-65 rate and is not gated.",
+   "commands": [
+    "uv run python -m pipeline.e128_releases score",
+    "uv run python -m pipeline.release_backtest --fit",
+    "uv run python -m pipeline.e128_releases headlines --label before",
+    "uv run python -m pipeline.e128_releases apply (candidate production values into demographics.yaml)",
+    "uv run python -m pipeline.release_backtest --validation; uv run python -m pipeline.release_backtest; make humming",
+    "uv run python -m pipeline.e128_releases headlines --label after",
+    "uv run python -m pipeline.e128_releases gates --before-ref <this registration's commit>",
+    "make golden and make golden-ci; tools/golden_field_diff.py on outputs/golden/<mode> before/after (N5); masked states (WA in live) reported pass/fail only",
+    "IF ADOPTED: make golden ACCEPT=E-128 and make golden-ci ACCEPT=E-128; scorecard and external benchmark panel rebuilt; humming regenerated. IF REJECTED: git checkout assumptions/demographics.yaml, rerun release_backtest and humming (the corrected measurement stays only if Paul agrees; see note)"
+   ],
+   "expected": "T1: 65-74 about 0.75-0.85, 75+ about 0.75-0.85 (pass, at risk for 65-74 if FL/AZ, the widest states, are held out against pools dominated by OH/MN/PA). T2: about 0.45-0.55 (at risk). T3: pass for 65-74 by a wide margin (before 0.78 at 80%); 75+ likely a small gain (before 0.39, already near the band). N1 pass (no file those rows read changes). N2 at risk: the shared 85+ range narrows (release-speed multipliers about 0.77/1.29 -> about 0.9/1.1), 65-84 ranges move lower and stay about as wide relative to the mode; slower/faster flag counts may move by more than 2 areas in PA House districts. N3, N4 pass (net homes, long-range balances and D-062 county balances do not read release rates). N5 pass. Releases: PA and NH state releases 2027-2031 about 10-20% lower (65-84 modes about 20% lower; 85+ about unchanged); county ranges wider.",
+   "rule": "Gate style (Paul, 2026-10-17: 'improves the target metric and is no worse elsewhere within a stated tolerance'; the humming criteria stay the final targets). ADOPT only if ALL hold; tolerances fixed here. TARGET (both release rows, the four fresh states, ranges refitted without the scored state, point estimates; state-cluster 95% CI reported, 2,000 replicates, seed 128): T1 80% coverage in 0.70-0.90; T2 50% coverage in 0.40-0.60; T3 mean interval score (log units) lower than before at 80% AND at 50%, before = the range production draws today (demographics-v1, no county term; the corrected measurement), the paired change and its cluster CI reported. NO WORSE: N1 every other criterion 1 row of the humming report: 80% and 50% coverage within 0.005 of before and status unchanged; N2 the long-range (silver) view's flag counts, PA and NH production runs, every variant (baseline and each scenario) x release speed (central, slower, faster) x area type (counties, upper and lower districts) x flag: within 10% or 2 areas of before, whichever is larger; N3 PA and NH net homes (five-year P50) and the long-range state balance P50 (baseline, central; 2027-2031, 2027-2036, 2027-2040): within 2% or 2 homes, whichever is larger; N4 the D-062 demographic balance: every PA and NH county's balance_2027_2031 P50 within 2% or 2 homes, whichever is larger; N5 golden field diff (both modes): only release-related fields move (assumptions_versions; demographics; long_range_context; any path containing 'releas' or 'reaching_market'); baseline, scenarios, net homes, rent_price_effects and sensitivity unchanged. Otherwise REJECT: production unchanged (demographics-v1), goldens byte-identical. Reported either way: before (legacy and draws) and after for both rows (coverage, CI, width, interval score, by state), the 55-64 row (not gated), every no-worse check, PA and NH releases.",
+   "disclosures": "Not blind: the diagnosis (same fresh-state data) was run and committed (522e097) before this registration, including the oracle recentring checks. While writing the code the pooled fit was smoke-tested on PA and NH only (tuning states, not scored; components printed: 65-74 mu 0.053, tau2 0.0003; 75+ mu -0.015, tau2 0). No candidate coverage, interval score, six-state fit or PA/NH headline was computed before registration. Goldens were run in both modes with the inert code (all match; masked state WA: pass). No production output for WA, NC, MI or MT read (no-inspection rule, 2026-10-18); no sealed county-year can enter (no permit table read); the locked test set has no release family.",
+   "registered": "2026-10-17",
+   "decisions": "D-158",
+   "decision": "reject",
+   "before": {
+    "basis": "production today (demographics-v1), the four fresh states FL, OH, MN, AZ (257 counties, 4 independent cases); state-cluster 95% CI",
+    "legacy_published_range": "as the humming report reads it (full support, every band at one end): 65-74 -> 75-84 0.514, 75+ -> 85+ 0.996 at 80%; no 50%",
+    "production_draws_65_74": "80% 0.206 (0.134-0.243), 50% 0.128 (0.073-0.168); interval score 80% 0.780, 50% 0.384 (log); median width 80% 0.083 log; AZ 0.07, FL 0.15, MN 0.25, OH 0.23",
+    "production_draws_75_plus": "80% 0.879 (0.814-0.946), 50% 0.650 (0.562-0.767); interval score 80% 0.390, 50% 0.257; median width 80% 0.308 log; AZ 0.80, FL 0.87, MN 0.82, OH 0.97",
+    "PA": "net homes P50 166,725; releases 2027-2031 (sum of county P50) 227,488; release-speed multipliers slower 0.80/0.80/0.774, faster 1.40/1.30/1.29",
+    "NH": "net homes P50 25,942; releases 24,004"
+   },
+   "after": {
+    "candidate_65_74": "80% 0.817 (0.524-0.954) T1 pass; 50% 0.572 (0.280-0.709) T2 pass; interval score 80% 0.386 (change -0.394, CI -0.600 to -0.274), 50% 0.235 (-0.149, CI -0.211 to -0.113) T3 pass; median width 80% 0.227 log; by state AZ 0.47, FL 0.54, MN 0.93, OH 0.98 (the Sun Belt states' larger shift is not borrowed when they are held out)",
+    "candidate_75_plus": "80% 0.747 (0.667-0.845) T1 pass; 50% 0.451 (0.381-0.534) T2 pass; interval score 80% 0.3887 (change -0.0017, CI -0.034 to +0.034), 50% 0.2603 (+0.0038, CI -0.005 to +0.013): T3 FAILS at 50%; median width 80% 0.211 log; AZ 0.73, FL 0.72, MN 0.66, OH 0.86",
+    "six_state_fit": "shared triangulars 65-74 0.0128/0.0229/0.0253, 75-84 0.0255/0.0459/0.0506, 85+ 0.1553/0.1655/0.1739; county scales 0.204, 0.204, 0.029 (validation/experiments/e128/release_fit_candidate.json)",
+    "N1": "pass: every other criterion 1 row unchanged",
+    "N2": "FAIL: 85 flag counts outside 10% or 2 areas (PA 41, NH 44), all under the slower or faster release speed (none at central): the speed multipliers follow the new shared ranges (slower 0.56/0.56/0.94, faster 1.10/1.10/1.05), e.g. NH House faster 'tips in the 2030s' 38 -> 0, PA House faster short-term shortage 33 -> 46",
+    "N3": "pass: PA and NH net homes and long-range state balances unchanged",
+    "N4": "pass: every PA and NH county balance 2027-2031 unchanged (balances do not read release rates)",
+    "N5": "FAIL: besides the release fields, the sensitivity panels' squared-correlation variance shares move in every golden state (fixtures 3/3, live 7/7; WA pass/fail only: fail): every drawn parameter is listed, including the release rates no scenario reads, so their chance correlations reorder the list when the release draws change; no scenario, baseline, net-homes or rent figure moves",
+    "releases": "PA 227,488 -> 198,111 (-12.9%); NH 24,004 -> 20,614 (-14.1%)",
+    "humming_with_candidate": "criterion 1 would read not yet measurable (all gating rows in band; locked set and fresh retrocasts not scored); release rows 0.817 / 0.572 and 0.747 / 0.451"
+   },
+   "closed": "2026-10-17",
+   "note": "REJECTED under the registered rule: T3 fails on the 75+ row (its 50% interval score rises 0.2565 -> 0.2603), N2 fails (85 slower/faster flag counts) and N5 fails (sensitivity variance shares); T1, T2 (both rows), T3 (65-74), N1, N3 and N4 pass. Production unchanged (demographics-v1); goldens byte-identical (live 7/7, fixtures 3/3). The corrected measurement (score the range production draws, per county, with 50%) is part of the rejected change and is NOT applied: the humming rows still read 0.514 / 0.996 from the full-support range; under the corrected measurement production reads 0.206 / 0.128 (65-74) and 0.879 / 0.650 (75+), so the 65-74 row is worse than published and the 75+ row is 'too wide' only as published. Mechanical fix after registration (no result changed): release_backtest main() skipped the fixed county-scale parameters when reading triangular ranges (KeyError on first run); the holdout block is opt-in (--holdout) so rerunning the back-test reproduces the committed files; N5's field diff was scripted after the run (pipeline.e128_releases fielddiff). Weak test: 4 independent cases; state-cluster intervals are wide (65-74 80% 0.52-0.95). Results: validation/experiments/e128/score.json, result.json, golden_field_diff.json, headlines_before/after.json. Review (code-reviewer, approve; 2026-10-17): corrections: the hypothesis's owner-share range should read 0.88-0.98 (75+ MN 0.885), not 0.93-0.98; the change text's validation/release_fit.json is written to validation/experiments/e128/release_fit_candidate.json; the shared-triangle fit (three parameters to five quantiles of a narrow normal) is poorly identified: leave-one-state-out modes swing (e.g. FL held out, 65-74 mode on its minimum) and the release-speed multipliers (min/mode, max/mode) inherit that, so N2's failure partly reflects where the fitted mode lands; any re-test should fit a two-parameter shape or match moments, record convergence, and fit the county term jointly with the centre. Masked state WA now recorded pass/fail only in golden_field_diff.json; gates needs an explicit --before-ref. Amendment (Paul, 2026-10-18; D-158): the corrected measurement alone is adopted with production unchanged (demographics-v1): humming's release rows score the range production draws (0.206 / 0.128 and 0.879 / 0.650), with 'as published' 0.514 / 0.996 beside them. The fix itself stays rejected; re-test E-132 (D-166)."
+  },
+  {
    "id": "E-129",
    "date": "2026-10-17",
    "stage": "D cycle drivers (Paul, cycle_rules 2026-10-17)",
@@ -4261,107 +4412,54 @@
    "closed": "2026-10-18"
   },
   {
-   "id": "E-123",
+   "id": "E-132",
    "date": "2026-10-17",
-   "stage": "D cycle drivers (Paul, cycle_rules 2026-10-17)",
+   "stage": "D fix (criterion 1: older-owner releases; re-test of E-128; Paul 2026-10-18)",
    "role": "tuning",
-   "title": "Lagged state rental vacancy (Census HVS annual state rates as published) as a baseline cycle driver, tested alone against the production baseline with E-117",
-   "hypothesis": "Paul (2026-10-17): 'lagged rental vacancy (Census Housing Vacancy Survey at state level; ACS where usable)'. The baseline holds each county at its recent level, so it runs high in the 2005-2009 bust (-0.581) and low in the 2010-2019 expansion (+0.188; production with E-117, D-156 before-table). A slack rental market (vacancy above the state's own norm) should precede less building, a tight one more. A state drift proportional to the lagged rental vacancy gap, with one coefficient fitted out of sample, should cut both phase biases and raise county and state skill. Inventory done before registration, no score looked at: HVS Annual Statistics Table 3 (rental vacancy rates by state, 1986 to V) is archived for every annual report 2005-2025; comparing each report with the next, no published figure changed (so first-published = later reports for these years); every file's saved date and, from 2017, its footnoted release date fall in January-April of V+1. The signal (validation/experiments/e123/signal.json) was built and its state medians by start year seen before registration: +1.5 to +0.2 points at 2005-2011, -0.75 to -2.0 at 2012-2019; no back-test or fit was run with it.",
-   "change": "Signal (pipeline/e123_rental_vacancy.py build; adapters census_hvs_state_rvr_asof and xls_biff8, a standard-library Excel 97 reader for the 2008-2014 reports): for start year o, information date 1 June o+1 (o's county permits public then, pipeline/retrocast.py SERIES); the HVS annual report public then: a report V counts as public from the later of 1 June V+1 (conservative: no release dates on the pages) and the 1st of the month after its file's saved date and its footnoted release date - start year o uses report o; each report used as posted, never mixed with another; revised columns (1989, 1993, 2002 breaks) replace the originals. Gap x_s = mean(rate(Y-1), rate(Y)) - mean(rate(Y-14..Y)), Y = the report's last year, percentage points (own-mean deviation registered rather than the level: state levels differ structurally, 4-15%, and a level term would act as a fixed state effect; the two-year mean damps CPS sampling noise). ACS not used: its 1-year state rate for year Y is released in September Y+1, after the information date (one year staler than HVS at every start year), starts in 2005 (no 15-year own mean before 2019), and its keyless route is the Census API, which the repo rules bar. Mechanism (one, everywhere, D-136; the E-122 path): production (E-117 anchor, assumptions/baseline.yaml) plus an annual log drift g_s = beta_r* x x_s on every county of state s (drift_state in cli/baseline-backtest.ts --anchor and cli/run.ts --baseline-anchor, model/src/baseline.ts anchor drift); county shares within the state kept; city series of the state get the same g. Partial pooling: beta_r* = (n_r beta_r + 2000 beta) / (n_r + 2000), beta national and beta_r by Census region, each minimising pooled county mean absolute log error of the candidate median m x sum_h ym_h exp(g (h+1)) / sum_h ym_h on production rows (grid -0.15 to +0.10 per point, step 0.0025; ties to the smaller |beta|). Out of sample: for each scored start year o and state s, beta fitted on start years 2005-2019 whose five-year windows do not overlap o (|o' - o| >= 5), OTHER states only. Retrocasts: beta on all start years 2005-2019 with the case's state left out, x from the report public on the case's as-of date; headlines: all states, report 2025. Scoring runs the candidate in cli/baseline-backtest.ts on start years 2005-2019 (early permits from data/asof/ca_adu_2017, range widths leave-one-origin-out from validation/baseline_backtest.json, sealed county-years dropped at load); production = the same command without --anchor.",
+   "title": "Older-owner release ranges, re-test of E-128 with a two-parameter (symmetric) range shape and a recentred county term (gate style)",
+   "hypothesis": "FOLLOWS A FAILED VERSION: E-128 (D-158) was rejected (T3 at 75+, N2, N5). Paul (2026-10-18): 're-test with a two-parameter shape: yes, as E-132 (D-166)', same gates except N2 with the small-count floor and N5 judged on whether the top drivers change. The E-128 review found its free three-parameter shared triangles poorly identified (leave-one-state-out modes on their own ends, e.g. FL held out 0.02102/0.02106/0.02254), and the release-speed stress test reads min/mode and max/mode, so N2 inherited that instability. Change from E-128 only in the fit: each shared triangle is symmetric relative to its mode (two parameters: mode and half-width), fitted to the same five quantiles of N(mu, tau2 + var(mu)); a second start checks convergence; after the county term is set, the mode is rescaled (half-width kept) so the combined draws' median equals mu (E-128 centred without the county term). Everything else as E-128: per-county ranges as production draws them, partial pooling across states, county term exp(s z), every part refitted without the scored state. Measurement: the D-158 amendment (humming already scores the range production draws). Weak test: 4 independent cases, state-cluster CI. Migration check before this revised registration: older-age in-migration does not explain the 65-74 offset (see disclosures); the shape re-test is unchanged.",
+   "change": "pipeline/release_backtest.py fit_pooled(shape='sym2') with _sym, convergence record and recentring; holdout(shape); PRODUCTION_SHAPE = 'sym2' (used only when production's county scales are > 0, i.e. after an adoption; inert today); E-128's path ('free3') unchanged and reproduces E-128's score. pipeline/e132_releases.py score / fit / headlines / apply / gates / fielddiff; tests/python/test_e128_releases.py (sym2 test). The long-range release-speed test is unchanged in code (reads the range ends, as E-094). IF ADOPTED: demographics-v2 from validation/experiments/e132/release_fit_candidate.json (rates to 4 decimals, county scales to 3), goldens accepted under E-132 after the field diff.",
    "commands": [
-    "uv run python -m pipeline.e123_rental_vacancy fetch",
-    "uv run python -m pipeline.e123_rental_vacancy build",
-    "uv run python -m pipeline.e123_rental_vacancy score   # production rows",
-    "uv run python -m pipeline.e123_rental_vacancy fit",
-    "uv run python -m pipeline.e123_rental_vacancy score   # candidate",
-    "uv run python -m pipeline.e123_rental_vacancy retro",
-    "uv run python -m pipeline.e123_rental_vacancy headlines",
-    "uv run python -m pipeline.e123_rental_vacancy humming   # make humming before; after in a shadow tree with the candidate's E-058 benchmark files",
-    "uv run python -m pipeline.e123_rental_vacancy gates",
-    "IF ADOPTED: drift_state from the HVS gap in production (assumptions + run.ts), regenerate the baseline calibration inputs, make humming, make golden ACCEPT=E-123 and make golden-ci ACCEPT=E-123 after a field diff, external panel, scorecard, bills runs"
+    "uv run python -m pipeline.e132_releases score",
+    "uv run python -m pipeline.e132_releases fit",
+    "uv run python -m pipeline.e132_releases headlines --label before",
+    "uv run python -m pipeline.e132_releases apply; uv run python -m pipeline.release_backtest --validation; uv run python -m pipeline.release_backtest; make humming",
+    "uv run python -m pipeline.e132_releases headlines --label after",
+    "uv run python -m pipeline.e132_releases gates --before-ref <this registration's commit>",
+    "make golden and make golden-ci (no accept); uv run python -m pipeline.e132_releases fielddiff (before runs saved in outputs/e132/golden_before); masked states pass/fail only",
+    "IF ADOPTED: make golden ACCEPT=E-132, make golden-ci ACCEPT=E-132, humming regenerated. IF REJECTED: git checkout assumptions/demographics.yaml and the regenerated validation files"
    ],
-   "expected": "beta negative. The bust bias falls (gaps +0.7 to +1.5 at 2005-2009 lower the forecast); the late expansion bias falls (gaps -1 to -2 at 2012-2019 raise it) but 2010-2011 (still slack, +0.2 to +0.5) move the wrong way; HVS state rates are noisy, so county skill gains are small. Fold betas at bust start years are fitted on 2010-2019 only. Uncertain; the coverage and by-type checks are at risk if the drift is large. Likely REJECT on at least one gate.",
-   "rule": "New gate style (Paul, 2026-10-17; cycle_rules), tolerances fixed here; start years 2005-2019 unless named. ADOPT only if ALL hold. TARGET: T1 pooled bias (full cycle): |median signed log error| falls by more than one state-block bootstrap SE (2,000 resamples, seed 123); T2a bust (2005-2009) and T2b expansion (2010-2019): the same, each; T3 county skill vs last3: production minus candidate county mean absolute log error > 1 x SE clustered by state (paired by county and start year); T4 state skill vs last1: production minus candidate statewide mean absolute log error (state five-year totals, paired by state and start year) > 1 x SE clustered by state. NO WORSE: N1 county 50% and 80% coverage: |coverage - nominal| no more than production's + 0.02; N2 the same for statewide totals; N3 bias by county type (rural, suburban, urban): |median signed error| no more than production's + 0.02; N4 six tuning retrocasts: mean interval score / actual <= 1.05 x C0's and no case inside its 80% range under C0 falls outside; N5 downturn guard: start years 2005-2009 candidate minus production county mean absolute log error <= 0.05. Small-count floor (Paul, 2026-10-18): no tolerance here is a count of homes, so it does not bite. Otherwise REJECT: production unchanged, goldens byte-identical. Reported either way: every metric before and after, bias by start year, the E-058 subset, betas by fold, PA and NH headlines, humming before and after.",
-   "disclosures": "Comparator: production at integration commit b0c4854 (E-117 adopted, D-150; E-120, E-121, E-122 rejected and inert). Not blind to the cycle: E-108b, E-105, E-121 and E-122 showed the bias by phase. Not built on E-120/E-121/E-122 (other cycle drivers; same gate and back-test path as E-122). HVS is not revised in these reports, so the as-published choice and today's series coincide for 2005-2025; the 1 June date is a documented conservative lag. Breaks inside the 15-year window (2002 revision to 2000-census weights) are taken as published. The 2025 report omits October 2025 (lapse in federal funding; headlines only). Fold betas use outcomes later than the forecast start (out of sample by state and window, not real time); retrocasts use a beta fitted on outcomes to 2024 (a no-harm check, as E-121 N4). No-inspection rule (Paul, 2026-10-18): no production output for Washington, North Carolina, Michigan or Montana is read, printed or summarised; the gates and tables are pooled or PA/NH only; sealed county-years are dropped at load by the back-test (D-087, D-151); HVS state vacancy rates are inputs, not sealed outcomes.",
+   "expected": "T1/T2: similar to E-128 (65-74 about 0.75-0.85 / 0.5; 75+ about 0.75 / 0.45). T3: 65-74 pass; 75+ uncertain (E-128 was a tie at 50%; recentring may help or not). N2: still at risk: a symmetric shape avoids modes on their ends, but the fitted 85+ shared range is narrow (between-state variance small), so the slower/faster multipliers for 85+ move toward 1 and the 65-84 multipliers change; flag counts in PA and NH House districts may move by more than 2. N3, N4 pass. N5 likely pass under the top-driver definition (release rates are not read by any scenario, so their shares are chance correlations near zero).",
+   "rule": "Gate style; ADOPT only if ALL hold; tolerances fixed here. TARGET (both release rows, four fresh states, refitted without the scored state, point estimates; state-cluster 95% CI reported): T1 80% coverage 0.70-0.90; T2 50% coverage 0.40-0.60; T3 mean interval score lower than before at 80% AND 50%, compared unrounded (before = production's draws, demographics-v1, no county term). NO WORSE: N1 every other criterion 1 row within 0.005 and same status; N2 every long-range flag count (PA and NH; every variant x speed x area type x flag) within the small-count floor: 10% or 2 areas, whichever is larger (numerically the same as E-128); N3 PA and NH net homes P50 and long-range state balance P50 (2027-2031/2036/2040) within 2% or 2 homes; N4 every PA and NH county balance_2027_2031 P50 within 2% or 2 homes; N5 (REVISED after E-128 failed the stricter version; Paul 2026-10-18; both versions in n5_versions, the strict one reported, only this one gating) golden field diff, both modes: outside the release-related paths (assumptions_versions, demographics, long_range_context, any path with 'releas' or 'reaching_market') nothing moves except the sensitivity panels' squared-correlation variance shares and their 'other' remainder; for those, in every golden state and scenario the top 5 drivers by share keep the same ids in the same order with each share within 0.01, and no release-rate parameter enters a top 5; the one-at-a-time tornado and every other field unchanged. Justification for N5: the variance-share list ranks every drawn parameter by squared correlation with the scenario output, including parameters the scenario never reads (the release rates); their shares are chance correlations of order 1/draws, so redrawing them reorders the tail without any change in what drives the result; a reader acts on the top drivers, which this rule protects, and the tornado (which re-runs only parameters a scenario reads) must not move at all. Otherwise REJECT: production unchanged.",
+   "disclosures": "THE N5 GATE WAS REVISED AFTER E-128 FAILED THE STRICTER VERSION (Paul, 2026-10-18): E-128's N5 required the sensitivity block unchanged and failed because the variance shares reordered; E-132's gating N5 asks only that the top drivers do not change. Both versions are kept (n5_versions) and E-132 is reported under both. Follows a failed version (E-128, rejected; its diagnosis, score and headlines were seen, including that its N2 failure came from the slower/faster multipliers). The sym2 fit was smoke-tested on PA and NH only (85+ half-width collapses to 0 there because the PA/NH between-state variance is 0); no fresh-state coverage, interval score, six-state fit or headline under sym2 was computed before registration. Not changed after seeing E-128: the long-range release-speed derivation (it still reads the range ends; pinning it is a separate question for Paul). No production output for WA, NC, MI or MT read; masked states reported pass/fail only. Registration revised before any E-132 run (Paul, 2026-10-18): migration diagnosis first (validation/experiments/e132/migration_diagnosis.json; pipeline.e132_releases migration): realized older-age cohort migration 2010-2020 (household count net of life-table survival; diagnostic, not real-time) co-moves with the county spread within states (slope 0.92, largely mechanical: both share the household-count ratio) and explains almost none of the FL/AZ vs OH/MN gap (error gap 0.069, migration gap 0.002); its share of the common +0.078 offset is not identified (an anchored figure of about 8% depends on treating PA, NH, OH and MN as low-migration); the D-062 2020-2025 component (as published, Vintage 2025) ranks counties similarly (corr 0.58) but postdates the window, so it fails the real-time rule for this back-test. Not confirmed, so no migration term is added (release rates are not lowered on a migration argument either way); the two-parameter shape goes ahead as planned. Caveat: the level of the realized measure is not identified (household vs person survival; state life tables 2022).",
    "registered": "2026-10-17",
-   "decisions": "D-160",
+   "decisions": "D-166",
    "decision": "reject",
+   "n5_versions": {
+    "strict_E128": "golden field diff, both modes: only release-related fields move (assumptions_versions; demographics; long_range_context; any path containing 'releas' or 'reaching_market'); baseline, scenarios, net homes, rent_price_effects and sensitivity unchanged. E-128 FAILED this version (the sensitivity variance shares reordered). Reported for E-132, not gating.",
+    "revised_E132_gating": "as the rule's N5: outside the release-related paths only the sensitivity variance shares (and 'other') may move; every scenario's top 5 drivers keep ids, order and shares within 0.01; no release-rate parameter in a top 5; tornado and all other fields unchanged. Gating."
+   },
    "before": {
-    "start_years_2005_2019": {
-     "county_mae": 0.6013,
-     "statewide_mae": 0.3839,
-     "bias_full_cycle": -0.0165,
-     "bias_bust": -0.5814,
-     "bias_expansion": 0.1878,
-     "bias_by_type": {
-      "rural": -0.0416,
-      "suburban": 0.0511,
-      "urban": 0.0546
-     },
-     "coverage_county": {
-      "50": 0.355,
-      "80": 0.674,
-      "n": 44548
-     },
-     "coverage_state": {
-      "50": 0.305,
-      "80": 0.545,
-      "n": 740
-     },
-     "downturn_county_mae": 0.7403,
-     "bias_e058": 0.1836
-    },
-    "retro_mean_is_over_actual": 13.1549,
-    "humming_e058": "criterion 3 met (state model - last1 -0.0356 +/- 0.0073; county ties last3); criterion 4 not met (+0.184; urban +0.315)",
-    "PA": "138,620 (120,694-169,533)",
-    "NH": "26,678 (21,278-37,232)"
+    "basis": "production (demographics-v1), range production draws (D-158 amendment measurement); four fresh states",
+    "65_74": "80% 0.206 (0.134-0.243), 50% 0.128; interval score 0.780 / 0.384",
+    "75_plus": "80% 0.879 (0.814-0.946), 50% 0.650; interval score 0.390 / 0.2565",
+    "PA": "releases 227,488; speed multipliers 0.80/0.80/0.774, 1.40/1.30/1.29",
+    "NH": "releases 24,004"
    },
    "after": {
-    "start_years_2005_2019": {
-     "county_mae": 0.5786,
-     "statewide_mae": 0.4194,
-     "bias_full_cycle": -0.1581,
-     "bias_bust": -0.4544,
-     "bias_expansion": -0.021,
-     "bias_by_type": {
-      "rural": -0.1638,
-      "suburban": -0.1401,
-      "urban": -0.1435
-     },
-     "coverage_county": {
-      "50": 0.376,
-      "80": 0.693,
-      "n": 44548
-     },
-     "coverage_state": {
-      "50": 0.193,
-      "80": 0.377,
-      "n": 740
-     },
-     "downturn_county_mae": 0.6675,
-     "bias_e058": 0.0052
-    },
-    "retro_mean_is_over_actual": 14.0754,
-    "beta": "all start years -0.04 per point (northeast pooled -0.028); fold national betas -0.0275 to -0.0675, inside the grid",
-    "gates": {
-     "T1_pooled_bias_reduced_by_more_than_1se": false,
-     "T2a_bust_bias_reduced_by_more_than_1se": true,
-     "T2b_expansion_bias_reduced_by_more_than_1se": true,
-     "T3_county_mae_gain_more_than_1se": true,
-     "T4_statewide_mae_gain_more_than_1se": false,
-     "N1_coverage_50_80_county_within_0_02": true,
-     "N2_coverage_50_80_statewide_within_0_02": false,
-     "N3_bias_by_type_no_worse_than_0_02": false,
-     "N4_retrocasts_1_05x_and_none_leaves_range": false,
-     "N5_downturn_mae_not_worse_than_0_05": true
-    },
-    "humming_e058_after": "criterion 3 lost (state model - last1 +0.0408 +/- 0.0161; county ties last3, -0.0022 +/- 0.0098); criterion 4 +0.005 (rural -0.008, suburban +0.070, urban +0.171): still not met; cycle rows not re-run; criterion 1 adds a statewide coverage miss (80% 0.519, 50% 0.263); criterion 2 county interval score vs last3 beats -> ties (statuses of 1 and 2 unchanged)",
-    "PA": "146,960 (128,859-180,438), +6.0%",
-    "NH": "29,295 (23,360-40,590), +9.8%",
-    "goldens": "match in both modes (no --accept)"
+    "65_74": "80% 0.817 (0.524-0.954) T1 pass; 50% 0.576 (0.280-0.717) T2 pass; interval score 0.388 / 0.234 (change -0.392, -0.149) T3 pass; AZ 0.47, FL 0.54, MN 0.93, OH 0.98",
+    "75_plus": "80% 0.755 (0.676-0.845) T1 pass; 50% 0.451 (0.381-0.534) T2 pass; interval score 80% 0.3871 (change -0.0032, CI -0.034 to +0.031), 50% 0.2597 (+0.0032, CI -0.005 to +0.011): T3 FAILS at 50%",
+    "fit": "symmetric shapes; six-state fit converged from two starts (losses compared); six-state 65-74 0.0136/0.0204/0.0272, 75-84 0.0273/0.0409/0.0544, 85+ 0.1556/0.1649/0.1743; county scales 0.231, 0.231, 0.029; leave-one-state-out modes stable (65-74 0.0202-0.0215) but half-widths not (65-74 relative 0.04-0.40; 85+ 0.005-0.06)",
+    "N1": "pass",
+    "N2": "FAIL: 22 flag counts beyond the small-count floor (E-128: 85), none at central (3 slower, 19 faster; PA 13, NH 9); speed multipliers 0.667/0.667/0.944 and 1.333/1.33/1.057",
+    "N3": "pass",
+    "N4": "pass",
+    "N5_revised_gating": "pass: in every golden state (fixtures 3/3, live 7/7; WA pass/fail only: pass) only variance shares move and every scenario's top 5 drivers are unchanged",
+    "N5_strict_E128_version_reported": "fail (the variance shares reorder, as in E-128)",
+    "releases": "PA 227,488 -> 198,913 (-12.6%); NH 24,004 -> 20,653 (-14.0%)"
    },
    "closed": "2026-10-17",
-   "note": "REJECTED under the registered rule: passes T2a (bust bias -0.581 -> -0.454), T2b (expansion +0.188 -> -0.021), T3 (county MAE 0.601 -> 0.579, gain 0.023 +/- 0.009), N1 (county coverage 50/80 0.355/0.674 -> 0.376/0.693) and N5 (bust county MAE -0.073); fails T1 (pooled bias -0.017 -> -0.158: the two phases' errors no longer offset), T4 (statewide MAE 0.384 -> 0.419), N2 (statewide coverage 50/80 0.305/0.545 -> 0.193/0.377), N3 (rural -0.042 -> -0.164, suburban +0.051 -> -0.140, urban +0.055 -> -0.144) and N4 (retrocast IS/actual 13.15 -> 14.08, 1.07x; none leaves its range). One state-wide factor moves all of a state's counties together, so county errors fall while state totals miss more and their ranges, fitted without the drift, are too narrow. Production, assumptions and goldens unchanged. Result validation/experiments/e123/result.json; humming validation/experiments/e123/humming_compare.json. Review (two independent code-reviewers: approve with fixes; no registered code path, value or gate changed): BIFF8 reader docstring corrected (reads the mini stream), out-of-range sectors and RSTRING cells now raise; provenance public rule names the footnoted release date; humming shadow tree cleaned up on failure and the production benchmark run must also reproduce baseline_humming_rows.json; tests for negative RK and an xls-vs-xlsx report check; closure humming text completed. The gates compare 4-decimal values (inherited from E-122); every margin is far from its threshold."
+   "note": "REJECTED under the registered rule: T3 fails on the 75+ row (50% interval score 0.2565 -> 0.2597) and N2 fails (22 slower/faster flag counts beyond the small-count floor); T1, T2, T3 (65-74), N1, N3, N4 and the revised N5 pass; the strict E-128 N5 (reported, not gating) fails. The two-parameter shape stabilised the modes (half-widths still vary; N2 failures 85 -> 22) but not the 75+ interval score, where today's drawn range is already near the band (0.879 / 0.650). Production unchanged (demographics-v1); goldens byte-identical. Migration check before registration: in-migration does not explain the FL/AZ excess (the share of the common offset is not identified), so no migration term. Results: validation/experiments/e132/. Review (code-reviewer, approve; corrections): (1) only the leave-one-state-out MODES are stable (65-74 0.0202-0.0215); the half-widths are not (65-74 relative half-width 0.04 with FL held out vs 0.36-0.40 otherwise; 85+ 0.005 with AZ held out vs about 0.06), so the N2 drop 85 -> 22 cannot be credited to a stable fit; 'converged from both starts' applies to the six-state fit only and compared losses, not parameters (the scored leave-one-state-out fits kept no convergence record). (2) The migration '~8% of the offset' figure depends on an anchor the diagnosis calls unidentified (OH has the highest measured value); what the data support is that migration does not explain the FL/AZ excess (0.069 vs 0.002); the within-state slope is largely mechanical. The conclusion (no migration term) stands. (3) After registration the close commit added the strict-N5 computation to fielddiff (reporting only; gate unchanged). (4) PRODUCTION_SHAPE no longer defaults to the rejected shape; N2 now compares the union of flag keys (same keys here, result unchanged); the N5 path pattern is anchored; the recentring records whether it was bracketed."
   }
  ]
 }
