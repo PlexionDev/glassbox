@@ -457,7 +457,7 @@ def criterion_5(card, e107) -> dict:
     conclusive = [r["row"] for r in e107_rows(e107) if r["label"] == "estimated effect"]
     if conclusive:
         raise SystemExit(f"E-107 has conclusive estimates ({conclusive}): compare the model with them in criterion 5 before reporting (pipeline/humming.py)")
-    n107 = len(e107_rows(e107))
+    n107 = sum(1 for r in e107_rows(e107) if r["in_rule"])  # rule pools and cases (the reported all-six pool left out)
     rows = []
     for r in card["retrocasts"]:
         ref, what = NO_REFORM[r["case"]]
@@ -718,7 +718,7 @@ def markdown(doc: dict) -> str:
             for r in x["parts"][0]["e107"]:
                 name = f"pool: {r['row']}" + ("" if r["in_rule"] else " (reported)")
                 o.append(f"| {name if r['kind'] == 'pool' else r['row']} | {r['effect_share']:+.3f} ({r['ci_90_share'][0]:+.3f} to {r['ci_90_share'][1]:+.3f}) | "
-                         f"{r['p_main']} / {r['p_anticipation_free']} | {'yes' if r['separates'] else 'no'} | {r['label']} |")
+                         f"{r['p_main']:.3f} / {r['p_anticipation_free']:.3f} | {'yes' if r['separates'] else 'no'} | {r['label']} |")
             o += ["", "Single-case D-084 placebos (reported):", "", "| Case | Placebo rank p (synthetic / DiD, each variant) | Passes D-084 (c) | Fake-date placebo exceeds treated |", "|---|---|---|---|"]
             for p in x["parts"][1]["cases"]:
                 if "placebo_rank_p" in p:

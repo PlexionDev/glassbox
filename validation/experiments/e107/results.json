@@ -356,8 +356,7 @@
     "failed_conditions": {
      "main": [
       "b_pretrend",
-      "c_placebo",
-      "d_leave_one_out"
+      "c_placebo"
      ],
      "anticipation_free": [
       "b_pretrend",
@@ -389,7 +388,6 @@
         0.1554
        ],
        "outside_band": false,
-       "n_eligible": 5000,
        "ci_90": [
         -0.2234,
         0.1055
@@ -410,7 +408,6 @@
         0.16
        ],
        "outside_band": false,
-       "n_eligible": 5000,
        "ci_90": [
         -0.1169,
         0.2378
@@ -422,11 +419,15 @@
       -0.1169,
       -0.019
      ],
+     "leave_one_donor_out_pool_sc_range": [
+      -0.0963,
+      -0.057
+     ],
      "conditions": {
       "a_prefit": true,
       "b_pretrend": false,
       "c_placebo": false,
-      "d_leave_one_out": false
+      "d_leave_one_out": true
      },
      "donors": 3946,
      "treated_units": 65
@@ -454,7 +455,6 @@
         0.1903
        ],
        "outside_band": false,
-       "n_eligible": 5000,
        "ci_90": [
         -0.3288,
         0.1182
@@ -475,7 +475,6 @@
         0.2421
        ],
        "outside_band": false,
-       "n_eligible": 5000,
        "ci_90": [
         -0.1178,
         0.3595
@@ -486,6 +485,10 @@
      "leave_one_case_out_sc": [
       -0.066,
       -0.211
+     ],
+     "leave_one_donor_out_pool_sc_range": [
+      -0.2036,
+      -0.0707
      ],
      "conditions": {
       "a_prefit": true,
@@ -548,7 +551,6 @@
         1.0805
        ],
        "outside_band": false,
-       "n_eligible": 5000,
        "ci_90": [
         -1.1493,
         0.9217
@@ -569,7 +571,6 @@
         0.8096
        ],
        "outside_band": false,
-       "n_eligible": 5000,
        "ci_90": [
         -0.9329,
         0.6694
@@ -581,6 +582,10 @@
       -0.8658,
       0.2049,
       0.4547
+     ],
+     "leave_one_donor_out_pool_sc_range": [
+      -0.507,
+      0.4877
      ],
      "conditions": {
       "a_prefit": false,
@@ -615,7 +620,6 @@
         1.1283
        ],
        "outside_band": false,
-       "n_eligible": 5000,
        "ci_90": [
         -0.9933,
         1.2064
@@ -636,7 +640,6 @@
         0.6249
        ],
        "outside_band": false,
-       "n_eligible": 5000,
        "ci_90": [
         -0.4359,
         1.045
@@ -648,6 +651,10 @@
       -0.462,
       0.4973,
       0.3697
+     ],
+     "leave_one_donor_out_pool_sc_range": [
+      -0.4803,
+      0.4359
      ],
      "conditions": {
       "a_prefit": false,
@@ -702,7 +709,6 @@
         0.5287
        ],
        "outside_band": false,
-       "n_eligible": 5000,
        "ci_90": [
         -0.7455,
         0.1269
@@ -723,7 +729,6 @@
         0.7757
        ],
        "outside_band": false,
-       "n_eligible": 5000,
        "ci_90": [
         -0.6306,
         1.2738
@@ -732,6 +737,10 @@
       }
      },
      "leave_one_case_out_sc": [],
+     "leave_one_donor_out_pool_sc_range": [
+      -0.2832,
+      -0.181
+     ],
      "conditions": {
       "a_prefit": true,
       "b_pretrend": false,
@@ -763,7 +772,6 @@
         0.6306
        ],
        "outside_band": false,
-       "n_eligible": 5000,
        "ci_90": [
         -0.7307,
         0.214
@@ -784,7 +792,6 @@
         0.7981
        ],
        "outside_band": false,
-       "n_eligible": 5000,
        "ci_90": [
         -0.6387,
         0.1925
@@ -793,6 +800,10 @@
       }
      },
      "leave_one_case_out_sc": [],
+     "leave_one_donor_out_pool_sc_range": [
+      -0.1032,
+      -0.0045
+     ],
      "conditions": {
       "a_prefit": true,
       "b_pretrend": false,
@@ -860,7 +871,6 @@
         0.5653
        ],
        "outside_band": false,
-       "n_eligible": 5000,
        "ci_90": [
         -0.6585,
         0.3947
@@ -881,7 +891,6 @@
         0.4074
        ],
        "outside_band": false,
-       "n_eligible": 5000,
        "ci_90": [
         -0.4304,
         0.4261
@@ -896,6 +905,10 @@
       0.0114,
       0.1113,
       -0.0684
+     ],
+     "leave_one_donor_out_pool_sc_range": [
+      -0.3123,
+      0.1851
      ],
      "conditions": {
       "a_prefit": false,
@@ -933,7 +946,6 @@
         0.5687
        ],
        "outside_band": false,
-       "n_eligible": 5000,
        "ci_90": [
         -0.564,
         0.5403
@@ -954,7 +966,6 @@
         0.3659
        ],
        "outside_band": false,
-       "n_eligible": 5000,
        "ci_90": [
         -0.2034,
         0.5488
@@ -969,6 +980,10 @@
       0.1235,
       0.0725,
       0.0256
+     ],
+     "leave_one_donor_out_pool_sc_range": [
+      -0.303,
+      0.1551
      ],
      "conditions": {
       "a_prefit": false,

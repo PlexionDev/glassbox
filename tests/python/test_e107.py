@@ -75,9 +75,31 @@ def test_fake_dates_stay_inside_fit_period():
 def test_pooled_draws_reproducible_and_loo_runs():
     p = _panel(effect=0.3)
     cases = {"a": _cfg("county", "90000"), "b": _cfg("county", "90001")}
-    cases["b"] = dict(cases["b"])
+    # Each case's donors hold the other's treated county (all of state 90 carries the effect): fine for a
+    # reproducibility check, not for an effect estimate.
     one = e.run(p, cases, {"ab": ["a", "b"]}, with_loo=True)
     two = e.run(p, cases, {"ab": ["a", "b"]}, with_loo=True)
     assert one["pools"]["ab"]["variants"]["main"]["sc"]["placebo"] == two["pools"]["ab"]["variants"]["main"]["sc"]["placebo"]
     assert one["cases"]["a"]["variants"]["main"]["leave_one_out"]["sc"]["n"] >= 1
     assert set(one["pools"]["ab"]["variants"]["main"]["conditions"]) == {"a_prefit", "b_pretrend", "c_placebo", "d_leave_one_out"}
+
+
+def test_p_quantile_interval_on_known_inputs():
+    xs = [-2.0, -1.0, 0.0, 1.0, 2.0]
+    assert e._p_two_sided(xs, 1.5) == (1 + 2) / 6  # two-sided: -2 and 2 both count
+    assert e._q(xs, 0.5) == 0.0 and abs(e._q(xs, 0.05) - (-1.8)) < 1e-12
+    xs = [x / 10 for x in range(-10, 11)]  # 21 placebo effects in [-1, 1]
+    r = e._sep(3.0, xs)
+    assert r["separates"] and r["p"] == round(1 / 22, 4)
+    assert r["ci_90"] == [round(3.0 - e._q(xs, 0.95), 4), round(3.0 - e._q(xs, 0.05), 4)]
+    assert not e._sep(0.5, xs)["separates"]
+
+
+def test_pool_sign_rule_uses_the_pool_effect():
+    # Cases with opposite signs: case a's own sign flips under a dropped donor but the pool's does not.
+    p = _panel(effect=0.3)
+    cases = {"a": _cfg("county", "90000"), "b": _cfg("county", "90001")}
+    out = e.run(p, cases, {"ab": ["a", "b"]}, with_loo=True)
+    v = out["pools"]["ab"]["variants"]["main"]
+    rng = v["leave_one_donor_out_pool_sc_range"]
+    assert rng is not None and rng[0] <= v["sc"]["effect_share"] <= rng[1] or rng[0] == rng[1]

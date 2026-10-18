@@ -141,7 +141,7 @@ Target: median signed error within ±10% (log error from ln 0.9 = -0.105 to ln 1
 
 Target: correct direction in every scored case, and inside the interval of every conclusive causal estimate. Status: **not yet measurable**.
 
-- direction in every scored retrocast: **not yet measurable**. reason no retrocast effect estimate passes the D-084 gate (single-case estimates all inconclusive, New Hampshire not run; E-107 pooled and per-case county estimates: 0 of 10 pass), so the true direction cannot be attributed; descriptive actual vs the no-reform reference agrees with the model's direction in 5 of 6 (unattributed); against: portland_rip_2020
+- direction in every scored retrocast: **not yet measurable**. reason no retrocast effect estimate passes the D-084 gate (single-case estimates all inconclusive, New Hampshire not run; E-107 pooled and per-case county estimates: 0 of 9 pass), so the true direction cannot be attributed; descriptive actual vs the no-reform reference agrees with the model's direction in 5 of 6 (unattributed); against: portland_rip_2020
 - inside every conclusive causal estimate: **not yet measurable**. value 0 of 0 conclusive estimates (retrocasts: 0 pass the D-084 gate, single-case or E-107 pooled; literature intervals that contain zero are not conclusive: t2_freemark_chicago_tod); reason no conclusive causal estimate exists yet; note T2 (Chicago TOD): the model's median lies inside the paper's null interval, which is about 130 times the median: consistent, but not a conclusive estimate
 
 | Case | Model direction | Actual vs no-reform reference | D-084 effect gate |
@@ -182,16 +182,16 @@ E-107 (D-147): pooled placebo separation on national county donors (effect = mea
 
 | Pool or case | Effect (90% interval) | Placebo p (main / anticipation-free) | Separates | D-084 label |
 |---|---|---|---|---|
-| pool: adu | -0.068 (-0.223 to +0.105) | 0.4469 / 0.2478 | no | inconclusive — no attribution |
-| pool: missing_middle | -0.069 (-1.149 to +0.922) | 0.8902 / 0.794 | no | inconclusive — no attribution |
-| pool: lot_size | -0.217 (-0.746 to +0.127) | 0.214 / 0.7115 | no | inconclusive — no attribution |
-| pool: all_six (reported) | -0.093 (-0.658 to +0.395) | 0.7227 / 0.9836 | no | inconclusive — no attribution |
-| ca_adu_2017 | -0.019 (-0.194 to +0.214) | 0.8261 / 0.1739 | no | inconclusive — no attribution |
-| nh_adu_2017 | -0.117 (-0.338 to +0.102) | 0.2987 / 0.6346 | no | inconclusive — no attribution |
-| mpls_2040_2019 | +1.526 (-0.320 to +3.270) | 0.1337 / 0.1765 | no | inconclusive — no attribution |
-| portland_rip_2020 | -0.616 (-2.437 to +0.711) | 0.3524 / 0.3889 | no | inconclusive — no attribution |
-| austin_home_2023 | -1.116 (-2.913 to +0.130) | 0.1584 / 0.5931 | no | inconclusive — no attribution |
-| houston_lot_size_2013 | -0.217 (-0.751 to +0.108) | 0.2185 / 0.7174 | no | inconclusive — no attribution |
+| pool: adu | -0.068 (-0.223 to +0.105) | 0.447 / 0.248 | no | inconclusive — no attribution |
+| pool: missing_middle | -0.069 (-1.149 to +0.922) | 0.890 / 0.794 | no | inconclusive — no attribution |
+| pool: lot_size | -0.217 (-0.746 to +0.127) | 0.214 / 0.712 | no | inconclusive — no attribution |
+| pool: all_six (reported) | -0.093 (-0.658 to +0.395) | 0.723 / 0.984 | no | inconclusive — no attribution |
+| ca_adu_2017 | -0.019 (-0.194 to +0.214) | 0.826 / 0.174 | no | inconclusive — no attribution |
+| nh_adu_2017 | -0.117 (-0.338 to +0.102) | 0.299 / 0.635 | no | inconclusive — no attribution |
+| mpls_2040_2019 | +1.526 (-0.320 to +3.270) | 0.134 / 0.176 | no | inconclusive — no attribution |
+| portland_rip_2020 | -0.616 (-2.437 to +0.711) | 0.352 / 0.389 | no | inconclusive — no attribution |
+| austin_home_2023 | -1.116 (-2.913 to +0.130) | 0.158 / 0.593 | no | inconclusive — no attribution |
+| houston_lot_size_2013 | -0.217 (-0.751 to +0.108) | 0.218 / 0.717 | no | inconclusive — no attribution |
 
 Single-case D-084 placebos (reported):
 
@@ -234,7 +234,7 @@ Target: every P1 lever passes an out-of-sample check, or is graded limited with 
 | validation/sensitivity_sobol.json | `13490f23cf9a2e50...` |
 | validation/stress_tests.json | `255fe352a024949d...` |
 | validation/locked_test_set.json | `9bf9adc3abf94ecc...` |
-| validation/experiments/e107/results.json | `30af080c445c2b2d...` |
+| validation/experiments/e107/results.json | `810ef76a950d7f3d...` |
 | levers/adaptive_reuse.yaml | `91695623c74b7ff7...` |
 | levers/commercial_land_by_right.yaml | `5a007968268b7862...` |
 | levers/manufactured_housing.yaml | `f749e71c12bdb987...` |

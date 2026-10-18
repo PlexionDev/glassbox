@@ -27,8 +27,10 @@ Rules (fixed in the E-107 pre-registration, before any result):
                     of any treated county; counties whose county or state had a listed reform (REFORMS) inside the
                     case's years; every county of a sealed prefix (validation/sealed_county_years.json), in every year;
                     counties without a centroid.
-        windows     see CASES (main and anticipation-free variants, as in D-084); California 2024–2025 not used
-                    (D-082: every California county in 2024–25 is in the ADU final test, and BPS 1-unit permits count
+        event time  e = year − first post year (the first year after the transition year for California and New
+                    Hampshire, the in-force year for the county cases); consistent inside each rule pool.
+        windows     see CASES (main and anticipation-free variants, as in D-084); California 2024–2025 dropped at load and
+                    never used (D-082: every California county in 2024–25 is in the ADU final test, and BPS 1-unit permits count
                     detached ADUs in part); New Hampshire 2025 not used (HB 577, 2025 ADU law).
         placebo units  same kind, fit-period mean inside BAND × the treated unit's (widened by BAND_WIDEN on each side
                     until at least MIN_PLACEBO_UNITS qualify).
@@ -44,7 +46,8 @@ Rules (fixed in the E-107 pre-registration, before any result):
                     event-time aligned) pre-RMSPE ≤ 0.10; (b) DiD post ATTs share one sign and max |pre ATT| ≤ 0.5 ×
                     min |post ATT| (pooled by event time); (c) separation, plus the DiD's permutation p ≤ 0.10 with ≥ 9
                     eligible; (d) the effect keeps its sign when each donor with case weight > 0.001 is left out of the
-                    synthetic control, each donor state out of the DiD, and (pools) each case out of the pool.
+                    synthetic control, each donor state out of the DiD, and (pools) each case out of the pool — for a pool, the
+                    pool's own effect must keep its sign (review fix: a case's own sign is not required).
         90% interval  shift inversion of the placebo distribution: [effect − q95, effect − q05].
 Sealing: no Raleigh, Grand Rapids, Spokane or Montana county-year is read as treated or donor (sealed prefixes are
         excluded whole, on top of the load-time drop); no fresh case's outcome is used.
@@ -136,7 +139,7 @@ class Panel:
 def load_panel() -> Panel:
     from pipeline.sealed import read_county_permits, sealed_rules
     p = read_county_permits(columns=["geoid", "year", "units_1", "units_2", "units_34"])
-    p = p.filter(~(pl.col("geoid").str.starts_with("06") & (pl.col("year") >= 2024)))  # D-082: never loaded
+    p = p.filter(~(pl.col("geoid").str.starts_with("06") & (pl.col("year") >= 2024)))  # D-082: dropped at load, never used
     s: dict[str, dict[str, dict[int, float]]] = {"units_1": {}, "units_24": {}}
     for g, y, u1, u2, u34 in p.iter_rows():
         s["units_1"].setdefault(g, {})[int(y)] = float(u1)
@@ -287,6 +290,8 @@ def placebo_units(cfg: dict, treated: list[str], donors: list[str], ser: dict, f
         cands = [sorted(v) for _, v in sorted(groups.items())]
     else:
         cands = [[g] for g in donors]
+    if not cands:
+        raise ValueError("no placebo unit of the treated unit's kind among the donors")
     lo, hi = BAND
     while True:
         sets = [c for c in cands if lo * t <= lvl(c) <= hi * t]
@@ -336,27 +341,33 @@ def run_case_variant(case: str, cfg: dict, panel: Panel, variant: str, *, with_l
         sets = punits + ([treated] if label != "real" else [])
         dd = DiD(ser, donors, sorted(set(ff) | set(fp)), ff[-3:], extra=treated) if label != "real" else did
         for us in sets:
+            # The DiD element does not depend on the synthetic fit: it is kept even when the synthetic fit fails.
+            banned = set(us) | set().union(*(_near(panel.xy, u, donors, NEIGHBOUR_KM) for u in us))
+            ds = _did_stats(dd.att(us, banned - set(us)), ff, fp, ff[-3:])
+            el = {"unit": us[0][:2] if cfg["kind"] == "state" else us[0], "date": label, "treated_at_fake_date": us is treated,
+                  "sc_effect": None, "sc_rmspe_pre": None, "did_effect": ds["effect"], "did_pre_rms": ds["pre_rms"]}
             try:
                 agg, _ = synth_set(us, ser, donors, panel.xy, ff, fp)
             except (ValueError, ZeroDivisionError):
                 dropped["error"] += 1
-                continue
-            if not agg["converged"]:
+                agg = None
+            if agg is not None and not agg["converged"]:
                 dropped["not_converged"] += 1
-                continue
-            banned = set(us) | set().union(*(_near(panel.xy, u, donors, NEIGHBOUR_KM) for u in us))
-            ds = _did_stats(dd.att(us, banned - set(us)), ff, fp, ff[-3:])
-            elements.append({"unit": us[0][:2] if cfg["kind"] == "state" else us[0], "date": label, "treated_at_fake_date": us is treated,
-                             "sc_effect": agg["effect"], "sc_rmspe_pre": agg["rmspe_pre"], "did_effect": ds["effect"], "did_pre_rms": ds["pre_rms"]})
+                agg = None
+            if agg is not None:
+                el |= {"sc_effect": agg["effect"], "sc_rmspe_pre": agg["rmspe_pre"]}
+            elements.append(el)
     cut = max(2 * real["rmspe_pre"], PREFIT_FLOOR)
     dcut = GATE["placebo_prefit_mult"] * d_real["pre_rms"]
-    sc_el = [e["sc_effect"] for e in elements if e["sc_rmspe_pre"] <= cut]
+    ok_sc = lambda e: e["sc_rmspe_pre"] is not None and e["sc_rmspe_pre"] <= cut
+    sc_el = [e["sc_effect"] for e in elements if ok_sc(e)]
     did_el = [e["did_effect"] for e in elements if e["did_pre_rms"] <= dcut]
     sc_sep, did_sep = _sep(real["effect"], sc_el), _sep(d_real["effect"], did_el)
-    space = [e["sc_effect"] for e in elements if e["date"] == "real" and e["sc_rmspe_pre"] <= cut]
-    timep = [e["sc_effect"] for e in elements if e["treated_at_fake_date"] and e["sc_rmspe_pre"] <= cut]
+    space = [e["sc_effect"] for e in elements if e["date"] == "real" and ok_sc(e)]
+    timep = [e["sc_effect"] for e in elements if e["treated_at_fake_date"] and ok_sc(e)]
     # leave-one-out
     loo = {"sc": None, "did": None}
+    sc_loo, did_loo = [], []
     if with_loo:
         wsum: dict[str, float] = {}
         for f in fits:
@@ -393,7 +404,7 @@ def run_case_variant(case: str, cfg: dict, panel: Panel, variant: str, *, with_l
                     "att_by_year": {y: round(v, 4) for y, v in d_real["att"].items()},
                     "placebo": {"prefit_cut": round(dcut, 4)} | {k: v for k, v in did_sep.items() if k != "p_raw"}},
             "leave_one_out": loo,
-            "_sc_elig": sc_el, "_did_elig": did_el, "_sc_p_raw": sc_sep["p_raw"], "_did_p_raw": did_sep["p_raw"],
+            "_sc_loo": sc_loo, "_did_loo": did_loo, "_sc_elig": sc_el, "_did_elig": did_el, "_sc_p_raw": sc_sep["p_raw"], "_did_p_raw": did_sep["p_raw"],
             "_event": {"pre": {y - p0: real["gap"][y] for y in fit}, "post": {y - p0: real["gap"][y] for y in post},
                        "did_pre": {y - p0: d_real["att"][y] for y in fit if y not in base}, "did_post": {y - p0: d_real["att"][y] for y in post}},
             "_effects": (real["effect"], d_real["effect"])}
@@ -430,19 +441,25 @@ def pool_variant(name: str, rows: list[dict]) -> dict:
     sgn = lambda v: (v > 0) - (v < 0)
     loco = [sum(x["_effects"][0] for x in rows if x is not r) / (len(rows) - 1) for r in rows] if len(rows) > 1 else []
     loco_d = [sum(x["_effects"][1] for x in rows if x is not r) / (len(rows) - 1) for r in rows] if len(rows) > 1 else []
+    # Pool (d), registered wording: the POOL effect keeps its sign when each donor is left out of a case (that case's
+    # effect replaced by its leave-one-out value) and when each case is left out.
+    pool_loo = [sc_real + (v - r["_effects"][0]) / len(rows) for r in rows for v in r["_sc_loo"]]
+    pool_loo_d = [did_real + (v - r["_effects"][1]) / len(rows) for r in rows for v in r["_did_loo"]]
+    loo_run = all(r["leave_one_out"]["sc"] is not None for r in rows)
     cond = {"a_prefit": all(r["sc"]["converged"] for r in rows) and rmspe <= GATE["sc_rmspe_pre_max"],
             "b_pretrend": len({sgn(v) for v in dpost.values()}) == 1 and 0 not in {sgn(v) for v in dpost.values()}
                           and max(map(abs, dpre.values())) <= GATE["did_pre_over_post_max"] * min(map(abs, dpost.values())),
             "c_placebo": sc_sep["separates"] and n_min_did >= MIN_ELIGIBLE and did_sep["p_raw"] <= SEP_P,
-            "d_leave_one_out": all(case_conditions(r)["d_leave_one_out"] for r in rows)
-                               and all(sgn(v) == sgn(sc_real) for v in loco) and all(sgn(v) == sgn(did_real) for v in loco_d)}
+            "d_leave_one_out": loo_run and sgn(sc_real) != 0 and sgn(did_real) != 0
+                               and all(sgn(v) == sgn(sc_real) for v in loco + pool_loo) and all(sgn(v) == sgn(did_real) for v in loco_d + pool_loo_d)}
     return {"pool": name, "variant": rows[0]["variant"], "cases": [r["case"] for r in rows],
             "sc": {"effect_share": round(sc_real, 4), "ci_90_share": sc_sep["ci_90"], "rmspe_pre_event_time": round(rmspe, 4),
-                   "placebo": {"draws": len(sc_draws), "min_eligible_per_case": n_min_sc} | {k: v for k, v in sc_sep.items() if k != "p_raw"}},
+                   "placebo": {"draws": len(sc_draws), "min_eligible_per_case": n_min_sc} | {k: v for k, v in sc_sep.items() if k not in ("p_raw", "n_eligible")}},
             "did": {"effect_mean_post_att": round(did_real, 4), "max_abs_pre_att": round(max(map(abs, dpre.values())), 4),
                     "min_abs_post_att": round(min(map(abs, dpost.values())), 4),
-                    "placebo": {"draws": len(did_draws), "min_eligible_per_case": n_min_did} | {k: v for k, v in did_sep.items() if k != "p_raw"}},
-            "leave_one_case_out_sc": [round(v, 4) for v in loco], "conditions": cond,
+                    "placebo": {"draws": len(did_draws), "min_eligible_per_case": n_min_did} | {k: v for k, v in did_sep.items() if k not in ("p_raw", "n_eligible")}},
+            "leave_one_case_out_sc": [round(v, 4) for v in loco],
+            "leave_one_donor_out_pool_sc_range": [round(min(pool_loo), 4), round(max(pool_loo), 4)] if pool_loo else None, "conditions": cond,
             "donors": sum(r["donors"] for r in rows), "treated_units": sum(r["treated_units"] for r in rows)}
 
 

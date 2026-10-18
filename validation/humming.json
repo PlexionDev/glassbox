@@ -2165,7 +2165,7 @@
     {
      "part": "direction in every scored retrocast",
      "status": "not yet measurable",
-     "reason": "no retrocast effect estimate passes the D-084 gate (single-case estimates all inconclusive, New Hampshire not run; E-107 pooled and per-case county estimates: 0 of 10 pass), so the true direction cannot be attributed",
+     "reason": "no retrocast effect estimate passes the D-084 gate (single-case estimates all inconclusive, New Hampshire not run; E-107 pooled and per-case county estimates: 0 of 9 pass), so the true direction cannot be attributed",
      "descriptive": "actual vs the no-reform reference agrees with the model's direction in 5 of 6 (unattributed); against: portland_rip_2020"
     },
     {
@@ -2796,7 +2796,7 @@
   "validation/sensitivity_sobol.json": "13490f23cf9a2e50a63ca5c9c358f0a7a6960b651c2547d1989c3109216eaad7",
   "validation/stress_tests.json": "255fe352a024949d73d1dbf9d8759fcdca9c66a4b5197223719873a7803f17fb",
   "validation/locked_test_set.json": "9bf9adc3abf94eccc5b0b34d9e24b3c903db0add6c207671abda994cdba01433",
-  "validation/experiments/e107/results.json": "30af080c445c2b2d6a2565558817ea0c2dac88a6a267679ce0491828e08725ef",
+  "validation/experiments/e107/results.json": "810ef76a950d7f3d803f200796a1f6e5a73a59700a087e0fd3176bda464a5656",
   "levers/adaptive_reuse.yaml": "91695623c74b7ff77d8e6efb541f4ee61b2fcd80b44543521cf117d09ad4f1d1",
   "levers/commercial_land_by_right.yaml": "5a007968268b7862a45013c091e7a70ebe53ae1e68a35b65764ba94e510281a9",
   "levers/manufactured_housing.yaml": "f749e71c12bdb9873d172e71a2b44ea633f8133dea6fa0394d4cc92219f856cc",
