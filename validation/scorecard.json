@@ -1,35 +1,35 @@
 {
- "generated": "2026-10-17T19:57:49",
+ "generated": "2026-10-17T21:48:32",
  "run_ids": {
-  "42": "0570b9131cf9",
+  "42": "ed574c8a9332",
   "42_counties": 67,
-  "33": "8697191fe2af",
+  "33": "1f2445a617ed",
   "33_counties": 10
  },
  "rows": [
   {
    "area": "Range honesty",
-   "metric": "Eligible lots: held-out counties inside their 80% range",
+   "metric": "Eligible lots: held-out counties inside their 80% range (production's state-pooled ranges, E-119)",
    "target": "70–90%",
-   "value": 0.777,
+   "value": 0.793,
    "status": "meets",
    "source": "validation/eligible_lots_validation.json",
    "detail": {
     "rural": {
      "n": 112,
-     "coverage": 0.786
+     "coverage": 0.795
     },
     "suburban": {
      "n": 73,
-     "coverage": 0.781
+     "coverage": 0.795
     },
     "urban": {
      "n": 8,
-     "coverage": 0.625
+     "coverage": 0.75
     },
     "all": {
      "n": 193,
-     "coverage": 0.777
+     "coverage": 0.793
     }
    }
   },
@@ -123,41 +123,41 @@
    "area": "Range honesty",
    "metric": "Baseline: actual five-year county permits inside the 80% range (production ranges fitted without the scored origin or any overlapping one; origins 2010, 2011, 2012, 2013, 2014, 2016, 2018, 2019)",
    "target": "70–90%",
-   "value": 0.721,
+   "value": 0.727,
    "status": "meets",
    "source": "validation/baseline_benchmarks.json",
    "detail": {
     "se_by_state": 0.018,
     "by_origin": {
-     "2010": 0.752,
+     "2010": 0.735,
      "2011": 0.707,
-     "2012": 0.66,
-     "2013": 0.668,
-     "2014": 0.688,
-     "2016": 0.741,
-     "2018": 0.775,
-     "2019": 0.78
+     "2012": 0.668,
+     "2013": 0.675,
+     "2014": 0.691,
+     "2016": 0.755,
+     "2018": 0.79,
+     "2019": 0.795
     },
     "by_type": {
-     "rural": 0.743,
-     "suburban": 0.646,
-     "urban": 0.6
+     "rural": 0.747,
+     "suburban": 0.658,
+     "urban": 0.613
     },
     "by_size_band": {
-     "under_20": 0.448,
-     "20_to_100": 0.726,
-     "over_100": 0.783
+     "under_20": 0.42,
+     "20_to_100": 0.724,
+     "over_100": 0.798
     },
-    "statewide": 0.709,
+    "statewide": 0.749,
     "statewide_by_origin": {
-     "2010": 0.653,
-     "2011": 0.449,
-     "2012": 0.469,
-     "2013": 0.51,
-     "2014": 0.76,
-     "2016": 0.92,
+     "2010": 0.755,
+     "2011": 0.469,
+     "2012": 0.531,
+     "2013": 0.592,
+     "2014": 0.82,
+     "2016": 0.94,
      "2018": 0.94,
-     "2019": 0.959
+     "2019": 0.939
     }
    }
   },
@@ -216,31 +216,31 @@
    "area": "Bias",
    "metric": "Baseline: median signed log error by county type (back-test; + = model too low)",
    "target": "within ±10% every type",
-   "value": 0.384,
+   "value": 0.315,
    "status": "misses",
    "source": "validation/baseline_benchmarks.json",
    "detail": {
     "by_type": {
-     "rural": 0.207,
-     "suburban": 0.299,
-     "urban": 0.384
+     "rural": 0.154,
+     "suburban": 0.256,
+     "urban": 0.315
     },
     "by_origin": {
-     "2010": 0,
-     "2011": 0.228,
-     "2012": 0.301,
-     "2013": 0.294,
-     "2014": 0.256,
-     "2016": 0.256,
-     "2018": 0.251,
-     "2019": 0.246
+     "2010": -0.055,
+     "2011": 0.176,
+     "2012": 0.24,
+     "2013": 0.244,
+     "2014": 0.214,
+     "2016": 0.22,
+     "2018": 0.205,
+     "2019": 0.205
     },
     "by_horizon_year": {
-     "1": 0.063,
-     "2": 0.158,
-     "3": 0.217,
-     "4": 0.246,
-     "5": 0.29
+     "1": 0.014,
+     "2": 0.111,
+     "3": 0.168,
+     "4": 0.196,
+     "5": 0.242
     }
    }
   },
@@ -248,11 +248,11 @@
    "area": "Component accuracy",
    "metric": "Baseline vs simple benchmarks: mean absolute log error, five-year county totals (back-test, SE clustered by state)",
    "target": "beats or ties every benchmark (else say so)",
-   "value": "ties avg5, loses last3, beats last1, beats drift, beats trend10",
-   "status": "misses",
+   "value": "beats avg5, ties last3, beats last1, beats drift, beats trend10",
+   "status": "meets",
    "source": "validation/baseline_benchmarks.json",
    "detail": {
-    "model": 0.551,
+    "model": 0.533,
     "avg5": 0.552,
     "last3": 0.534,
     "last1": 0.588,
@@ -260,48 +260,48 @@
     "trend10": 1.693,
     "benchmark_minus_model": {
      "avg5": [
-      0.0006,
-      0.0045,
+      0.0188,
+      0.0054,
       [
-       -0.008,
-       0.0096
+       0.0087,
+       0.0295
       ]
      ],
      "last3": [
-      -0.0169,
-      0.0039,
+      0.0014,
+      0.0008,
       [
-       -0.0254,
-       -0.0097
+       -0.0001,
+       0.003
       ]
      ],
      "last1": [
-      0.0371,
-      0.0113,
+      0.0553,
+      0.0084,
       [
-       0.0131,
-       0.0569
+       0.0376,
+       0.0704
       ]
      ],
      "drift": [
-      0.4713,
-      0.0345,
+      0.4896,
+      0.0361,
       [
-       0.4082,
-       0.5379
+       0.4227,
+       0.5613
       ]
      ],
      "trend10": [
-      1.1412,
-      0.1028,
+      1.1595,
+      0.1056,
       [
-       0.9551,
-       1.3676
+       0.9696,
+       1.3915
       ]
      ]
     },
     "statewide_median_error": {
-     "model": 0.173,
+     "model": 0.156,
      "avg5": 0.27,
      "last3": 0.254,
      "last1": 0.213,
@@ -314,11 +314,11 @@
    "area": "Component accuracy",
    "metric": "Baseline vs simple benchmarks: 80% interval score, five-year county totals (back-test, SE clustered by state)",
    "target": "beats or ties every benchmark (else say so)",
-   "value": "ties avg5, ties last3, beats last1, beats drift, beats trend10",
+   "value": "ties avg5, beats last3, beats last1, beats drift, beats trend10",
    "status": "meets",
    "source": "validation/baseline_benchmarks.json",
    "detail": {
-    "model": 2.933,
+    "model": 2.903,
     "avg5": 2.91,
     "last3": 2.974,
     "last1": 3.615,
@@ -326,48 +326,48 @@
     "trend10": 13.693,
     "benchmark_minus_model": {
      "avg5": [
-      -0.0228,
-      0.0269,
+      0.0068,
+      0.0305,
       [
-       -0.0724,
-       0.0308
+       -0.0507,
+       0.0669
       ]
      ],
      "last3": [
-      0.0416,
-      0.032,
+      0.0712,
+      0.0162,
       [
-       -0.0225,
-       0.1027
+       0.0411,
+       0.1038
       ]
      ],
      "last1": [
-      0.6829,
-      0.1083,
+      0.7125,
+      0.0939,
       [
-       0.4541,
-       0.8855
+       0.514,
+       0.8865
       ]
      ],
      "drift": [
-      2.9443,
-      0.1947,
+      2.9739,
+      0.1996,
       [
-       2.578,
-       3.2975
+       2.605,
+       3.3423
       ]
      ],
      "trend10": [
-      10.76,
-      1.033,
+      10.7896,
+      1.0483,
       [
-       8.9446,
-       13.0702
+       8.9465,
+       13.1529
       ]
      ]
     },
     "statewide_median_error": {
-     "model": 0.173,
+     "model": 0.156,
      "avg5": 0.27,
      "last3": 0.254,
      "last1": 0.213,
@@ -607,28 +607,28 @@
    "area": "Speed",
    "metric": "Full state build, command line (production draws, sensitivity panel computed)",
    "target": "PA build < 2 min (Paul, D-064 amendment)",
-   "value": 26.1,
+   "value": 25.0,
    "status": "meets",
    "source": "outputs/profile/profile_<fips>.json (`make profile`)",
    "detail": {
     "42": {
-     "total_s": 26.1,
+     "total_s": 25.0,
      "draws": 5000,
-     "peak_rss_mb": 1391,
+     "peak_rss_mb": 1577,
      "slowest_phase": {
       "phase": "long-range context",
-      "ms": 13051,
-      "heap_mb": 87
+      "ms": 13239,
+      "heap_mb": 91
      }
     },
     "33": {
-     "total_s": 17.1,
+     "total_s": 9.0,
      "draws": 5000,
-     "peak_rss_mb": 875,
+     "peak_rss_mb": 901,
      "slowest_phase": {
-      "phase": "sensitivity panel (tornado, fit window, variance shares)",
-      "ms": 8210,
-      "heap_mb": 113
+      "phase": "long-range context",
+      "ms": 5088,
+      "heap_mb": 80
      }
     }
    }
@@ -637,7 +637,7 @@
    "area": "Speed",
    "metric": "Live state run (1,000 draws, cached sensitivity panel)",
    "target": "≤ 5 s",
-   "value": 9.3,
+   "value": 7.8,
    "status": "misses",
    "source": "outputs/live/profile_<fips>.json (`node cli/run.ts --live`)",
    "detail": null
@@ -651,22 +651,22 @@
    "source": "outputs/live/profile_<fips>.json",
    "detail": {
     "42": {
-     "adu": 327,
-     "adu other types": 238,
-     "middle": 127,
-     "parking": 75,
-     "tod": 119,
+     "adu": 244,
+     "adu other types": 242,
+     "middle": 126,
+     "parking": 74,
+     "tod": 116,
      "fees": 29,
-     "slider: ADU after moving one assumption": 74
+     "slider: ADU after moving one assumption": 73
     },
     "33": {
-     "adu": 129,
-     "adu other types": 83,
-     "middle": 27,
-     "parking": 16,
-     "tod": 24,
+     "adu": 230,
+     "adu other types": 278,
+     "middle": 29,
+     "parking": 17,
+     "tod": 28,
      "fees": 6,
-     "slider: ADU after moving one assumption": 22
+     "slider: ADU after moving one assumption": 74
     }
    }
   },

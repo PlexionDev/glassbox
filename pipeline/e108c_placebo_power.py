@@ -11,6 +11,8 @@ What:   Re-runs E-107 (pipeline.e107_pooled.run: seeded, unchanged) keeping each
               sqrt(sum MDE_i^2) / n and its expected effect the mean of its cases'. Also reported (not governing): the
               placebo-distribution MDE = 2.485 x the SD of the eligible placebo effects (main variant, share units);
           (c) separation where powered: rows with expected / MDE >= 1 must separate (E-107's rule, both variants).
+        Amended (Paul, 2026-10-18): the placebo-distribution MDE governs "powered" and (c); the diagnostic MDE is shown
+        beside it (powered_diagnostic, c_met_diagnostic). Every other value is unchanged.
 Why:    Paul (2026-10-17): revise criterion 7 so that separation is required only where a case can detect the
         expected effect, keep the original rule's result visible, and report every case's placebo p and MDE.
 Output: validation/experiments/e108c/power.json.
@@ -123,25 +125,31 @@ def main() -> int:
                      "mde_placebo_share": round(mde_pl, 4), "expected_share": round(exp_share, 4), "expected_over_mde_placebo": round(exp_share / mde_pl, 2),
                      "separates": p["verdict"]["separates"], "centring": a})
     for r in rows:
-        r["powered"] = r["expected_over_mde"] >= 1
+        r["powered"] = r["expected_over_mde_placebo"] >= 1  # governing (Paul, 2026-10-18)
+        r["powered_diagnostic"] = r["expected_over_mde"] >= 1
         r["centred"] = all(v["passes"] for v in r["centring"].values())
         r["in_rule"] = r.get("in_rule", True)
     rule = [r for r in rows if r["in_rule"]]
     powered = [r for r in rule if r["powered"]]
+    powered_diag = [r for r in rule if r["powered_diagnostic"]]
     out = {"experiment": "E-108c", "decision": "D-143, D-147 (amended)",
            "description": __doc__.split("\n\n")[0],
            "rule": {"a": f"median placebo effect's 90% bootstrap interval contains 0, or |median| <= {MEDIAN_TOL} of the pre-period level (share units), both variants, every in-rule pool and case",
-                    "b": "MDE (E-107 diagnosis, log points) and expected / MDE for every pool and case; placebo-distribution MDE reported",
-                    "c": "rows with expected / MDE >= 1 must separate (E-107 rule)"},
+                    "b": "expected / MDE for every pool and case on two measures: the placebo-distribution MDE (2.485 x SD of the eligible "
+                         "placebo effects, share; governing) and the diagnostic MDE (E-107 diagnosis, log points; shown beside it)",
+                    "c": "rows with expected / placebo-distribution MDE >= 1 must separate (E-107 rule); the diagnostic-basis result is "
+                         "reported as c_met_diagnostic (Paul, 2026-10-18)"},
+           "governing_mde": "placebo-distribution (Paul, 2026-10-18); diagnostic shown beside it",
            "reproduces_e107": True,
            "a_met": all(r["centred"] for r in rule), "c_met": all(r["separates"] for r in powered),
-           "powered_rows": [r["row"] for r in powered], "rows": rows}
+           "c_met_diagnostic": all(r["separates"] for r in powered_diag),
+           "powered_rows": [r["row"] for r in powered], "powered_rows_diagnostic": [r["row"] for r in powered_diag], "rows": rows}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
     for r in rows:
         print(r["row"], r["effect_share"], r["placebo_p"], r["mde_log"], r["expected_over_mde"], r["powered"], r["separates"], r["centred"],
               {v: (x["median"], x["ci_90"]) for v, x in r["centring"].items()}, "placebo-MDE ratio", r["expected_over_mde_placebo"])
-    print("a_met", out["a_met"], "c_met", out["c_met"], "powered", out["powered_rows"])
+    print("a_met", out["a_met"], "c_met", out["c_met"], "powered", out["powered_rows"], "diagnostic", out["c_met_diagnostic"], out["powered_rows_diagnostic"])
     return 0
 
 

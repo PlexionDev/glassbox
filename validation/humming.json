@@ -12,7 +12,7 @@
    "name": "Calibration",
    "target": "80% ranges cover 70-90% and 50% ranges cover 40-60% on held-out counties, held-out states and retrocasts",
    "status": "not met",
-   "summary": "state all: 50 0.382 (gap -0.018); held-out state eligible lots, hide-one-state: 80 0.611 (gap -0.089); held-out state eligible lots, hide-one-state: 50 0.337 (gap -0.063); held-out state releases, owners 65-74 -> 75-84: 80 0.514 (gap -0.186); held-out state releases, owners 75-plus -> 85-plus: 80 0.996 (gap +0.096)",
+   "summary": "held-out state releases, owners 65-74 -> 75-84: 80 0.514 (gap -0.186); held-out state releases, owners 75-plus -> 85-plus: 80 0.996 (gap +0.096)",
    "not_yet_measurable": [
     "held-out state releases, owners 65-74 -> 75-84 50%",
     "held-out state releases, owners 75-plus -> 85-plus 50%",
@@ -39,23 +39,23 @@
      "n_obs": 23732,
      "n_independent_cases": 50,
      "n_folds": 395,
-     "coverage_80": 0.721,
+     "coverage_80": 0.727,
      "ci95_80": [
-      0.69,
-      0.755
+      0.695,
+      0.762
      ],
-     "coverage_50": 0.405,
+     "coverage_50": 0.417,
      "ci95_50": [
-      0.374,
-      0.439
+      0.386,
+      0.451
      ],
      "median_width_abs": {
-      "50": 134.581,
-      "80": 337.988
+      "50": 139.841,
+      "80": 356.91
      },
      "median_width_rel": {
-      "50": 0.694,
-      "80": 1.787
+      "50": 0.675,
+      "80": 1.763
      },
      "gating": true,
      "gating_50": true,
@@ -73,23 +73,23 @@
      "n_obs": 2966,
      "n_independent_cases": 49,
      "n_folds": 49,
-     "coverage_80": 0.752,
+     "coverage_80": 0.735,
      "ci95_80": [
-      0.72,
-      0.786
+      0.703,
+      0.771
      ],
-     "coverage_50": 0.443,
+     "coverage_50": 0.423,
      "ci95_50": [
-      0.412,
-      0.477
+      0.392,
+      0.458
      ],
      "median_width_abs": {
-      "50": 140.976,
-      "80": 360.039
+      "50": 146.788,
+      "80": 379.908
      },
      "median_width_rel": {
-      "50": 0.684,
-      "80": 1.775
+      "50": 0.668,
+      "80": 1.727
      },
      "gating": false,
      "gating_50": false,
@@ -109,29 +109,29 @@
      "n_folds": 49,
      "coverage_80": 0.707,
      "ci95_80": [
-      0.673,
-      0.742
+      0.674,
+      0.741
      ],
-     "coverage_50": 0.395,
+     "coverage_50": 0.408,
      "ci95_50": [
-      0.362,
-      0.429
+      0.375,
+      0.444
      ],
      "median_width_abs": {
-      "50": 117.622,
-      "80": 303.453
+      "50": 122.566,
+      "80": 319.634
      },
      "median_width_rel": {
-      "50": 0.684,
-      "80": 1.772
+      "50": 0.668,
+      "80": 1.725
      },
      "gating": false,
      "gating_50": false,
      "note": null,
      "status_80": "met",
      "gap_80": 0.0,
-     "status_50": "not met",
-     "gap_50": -0.005
+     "status_50": "met",
+     "gap_50": 0.0
     },
     {
      "level": "county",
@@ -141,31 +141,31 @@
      "n_obs": 2965,
      "n_independent_cases": 49,
      "n_folds": 49,
-     "coverage_80": 0.66,
+     "coverage_80": 0.668,
      "ci95_80": [
-      0.622,
-      0.697
+      0.63,
+      0.707
      ],
-     "coverage_50": 0.348,
+     "coverage_50": 0.363,
      "ci95_50": [
-      0.316,
-      0.38
+      0.328,
+      0.397
      ],
      "median_width_abs": {
-      "50": 112.264,
-      "80": 284.203
+      "50": 116.798,
+      "80": 304.306
      },
      "median_width_rel": {
-      "50": 0.673,
-      "80": 1.759
+      "50": 0.653,
+      "80": 1.728
      },
      "gating": false,
      "gating_50": false,
      "note": null,
      "status_80": "not met",
-     "gap_80": -0.04,
+     "gap_80": -0.032,
      "status_50": "not met",
-     "gap_50": -0.052
+     "gap_50": -0.037
     },
     {
      "level": "county",
@@ -175,31 +175,31 @@
      "n_obs": 2964,
      "n_independent_cases": 49,
      "n_folds": 49,
-     "coverage_80": 0.668,
+     "coverage_80": 0.675,
      "ci95_80": [
-      0.629,
-      0.706
+      0.639,
+      0.711
      ],
-     "coverage_50": 0.342,
+     "coverage_50": 0.357,
      "ci95_50": [
-      0.304,
-      0.379
+      0.322,
+      0.392
      ],
      "median_width_abs": {
-      "50": 114.026,
-      "80": 288.778
+      "50": 117.54,
+      "80": 305.194
      },
      "median_width_rel": {
-      "50": 0.673,
-      "80": 1.758
+      "50": 0.652,
+      "80": 1.727
      },
      "gating": false,
      "gating_50": false,
      "note": null,
      "status_80": "not met",
-     "gap_80": -0.032,
+     "gap_80": -0.025,
      "status_50": "not met",
-     "gap_50": -0.058
+     "gap_50": -0.043
     },
     {
      "level": "county",
@@ -209,31 +209,31 @@
      "n_obs": 2971,
      "n_independent_cases": 50,
      "n_folds": 50,
-     "coverage_80": 0.688,
+     "coverage_80": 0.691,
      "ci95_80": [
-      0.644,
-      0.732
+      0.648,
+      0.734
      ],
-     "coverage_50": 0.366,
+     "coverage_50": 0.377,
      "ci95_50": [
-      0.325,
-      0.409
+      0.337,
+      0.42
      ],
      "median_width_abs": {
-      "50": 119.869,
-      "80": 301.829
+      "50": 124.618,
+      "80": 315.388
      },
      "median_width_rel": {
-      "50": 0.672,
-      "80": 1.756
+      "50": 0.656,
+      "80": 1.719
      },
      "gating": false,
      "gating_50": false,
      "note": null,
      "status_80": "not met",
-     "gap_80": -0.012,
+     "gap_80": -0.009,
      "status_50": "not met",
-     "gap_50": -0.034
+     "gap_50": -0.023
     },
     {
      "level": "county",
@@ -243,23 +243,23 @@
      "n_obs": 2967,
      "n_independent_cases": 50,
      "n_folds": 50,
-     "coverage_80": 0.741,
+     "coverage_80": 0.755,
      "ci95_80": [
-      0.702,
-      0.781
+      0.719,
+      0.792
      ],
-     "coverage_50": 0.423,
+     "coverage_50": 0.439,
      "ci95_50": [
-      0.379,
-      0.467
+      0.398,
+      0.482
      ],
      "median_width_abs": {
-      "50": 144.278,
-      "80": 364.667
+      "50": 150.34,
+      "80": 386.163
      },
      "median_width_rel": {
-      "50": 0.721,
-      "80": 1.823
+      "50": 0.716,
+      "80": 1.811
      },
      "gating": false,
      "gating_50": false,
@@ -277,23 +277,23 @@
      "n_obs": 2989,
      "n_independent_cases": 50,
      "n_folds": 50,
-     "coverage_80": 0.775,
+     "coverage_80": 0.79,
      "ci95_80": [
-      0.734,
-      0.818
+      0.748,
+      0.833
      ],
-     "coverage_50": 0.457,
+     "coverage_50": 0.481,
      "ci95_50": [
-      0.411,
-      0.507
+      0.436,
+      0.529
      ],
      "median_width_abs": {
-      "50": 167.614,
-      "80": 404.98
+      "50": 174.969,
+      "80": 429.212
      },
      "median_width_rel": {
-      "50": 0.767,
-      "80": 1.852
+      "50": 0.757,
+      "80": 1.854
      },
      "gating": false,
      "gating_50": false,
@@ -311,23 +311,23 @@
      "n_obs": 2944,
      "n_independent_cases": 49,
      "n_folds": 49,
-     "coverage_80": 0.78,
+     "coverage_80": 0.795,
      "ci95_80": [
-      0.746,
-      0.815
+      0.759,
+      0.831
      ],
-     "coverage_50": 0.467,
+     "coverage_50": 0.488,
      "ci95_50": [
-      0.425,
-      0.511
+      0.447,
+      0.531
      ],
      "median_width_abs": {
-      "50": 183.418,
-      "80": 445.909
+      "50": 191.176,
+      "80": 471.652
      },
      "median_width_rel": {
-      "50": 0.768,
-      "80": 1.858
+      "50": 0.758,
+      "80": 1.865
      },
      "gating": false,
      "gating_50": false,
@@ -345,23 +345,23 @@
      "n_obs": 18781,
      "n_independent_cases": 47,
      "n_folds": 371,
-     "coverage_80": 0.743,
+     "coverage_80": 0.747,
      "ci95_80": [
-      0.701,
-      0.789
+      0.702,
+      0.794
      ],
-     "coverage_50": 0.417,
+     "coverage_50": 0.427,
      "ci95_50": [
-      0.38,
-      0.46
+      0.39,
+      0.471
      ],
      "median_width_abs": {
-      "50": 81.107,
-      "80": 206.456
+      "50": 85.098,
+      "80": 218.188
      },
      "median_width_rel": {
-      "50": 0.712,
-      "80": 1.822
+      "50": 0.695,
+      "80": 1.814
      },
      "gating": false,
      "gating_50": false,
@@ -379,31 +379,31 @@
      "n_obs": 4321,
      "n_independent_cases": 46,
      "n_folds": 364,
-     "coverage_80": 0.646,
+     "coverage_80": 0.658,
      "ci95_80": [
-      0.59,
-      0.702
+      0.608,
+      0.707
      ],
-     "coverage_50": 0.367,
+     "coverage_50": 0.384,
      "ci95_50": [
-      0.317,
-      0.42
+      0.34,
+      0.433
      ],
      "median_width_abs": {
-      "50": 1146.02,
-      "80": 2391.949
+      "50": 1153.694,
+      "80": 2421.414
      },
      "median_width_rel": {
-      "50": 0.438,
-      "80": 0.926
+      "50": 0.422,
+      "80": 0.893
      },
      "gating": false,
      "gating_50": false,
      "note": null,
      "status_80": "not met",
-     "gap_80": -0.054,
+     "gap_80": -0.042,
      "status_50": "not met",
-     "gap_50": -0.033
+     "gap_50": -0.016
     },
     {
      "level": "county",
@@ -413,31 +413,31 @@
      "n_obs": 630,
      "n_independent_cases": 25,
      "n_folds": 196,
-     "coverage_80": 0.6,
+     "coverage_80": 0.613,
      "ci95_80": [
-      0.563,
-      0.637
+      0.58,
+      0.649
      ],
-     "coverage_50": 0.322,
+     "coverage_50": 0.337,
      "ci95_50": [
-      0.29,
-      0.377
+      0.306,
+      0.391
      ],
      "median_width_abs": {
-      "50": 2886.601,
-      "80": 5979.409
+      "50": 2973.116,
+      "80": 6282.413
      },
      "median_width_rel": {
-      "50": 0.585,
-      "80": 1.275
+      "50": 0.544,
+      "80": 1.207
      },
      "gating": false,
      "gating_50": false,
      "note": null,
      "status_80": "not met",
-     "gap_80": -0.1,
+     "gap_80": -0.087,
      "status_50": "not met",
-     "gap_50": -0.078
+     "gap_50": -0.063
     },
     {
      "level": "county",
@@ -447,23 +447,23 @@
      "n_obs": 23732,
      "n_independent_cases": 50,
      "n_folds": 395,
-     "coverage_80": 0.854,
+     "coverage_80": 0.855,
      "ci95_80": [
-      0.835,
-      0.875
+      0.836,
+      0.877
      ],
-     "coverage_50": 0.611,
+     "coverage_50": 0.615,
      "ci95_50": [
-      0.588,
-      0.637
+      0.591,
+      0.64
      ],
      "median_width_abs": {
-      "50": 35.124,
-      "80": 80.607
+      "50": 36.789,
+      "80": 85.002
      },
      "median_width_rel": {
-      "50": 0.908,
-      "80": 2.092
+      "50": 0.896,
+      "80": 2.089
      },
      "gating": false,
      "gating_50": false,
@@ -471,7 +471,7 @@
      "status_80": "met",
      "gap_80": 0.0,
      "status_50": "not met",
-     "gap_50": 0.011
+     "gap_50": 0.015
     },
     {
      "level": "county",
@@ -481,23 +481,23 @@
      "n_obs": 23732,
      "n_independent_cases": 50,
      "n_folds": 395,
-     "coverage_80": 0.791,
+     "coverage_80": 0.798,
      "ci95_80": [
-      0.77,
-      0.814
+      0.776,
+      0.819
      ],
-     "coverage_50": 0.503,
+     "coverage_50": 0.517,
      "ci95_50": [
-      0.479,
-      0.527
+      0.495,
+      0.54
      ],
      "median_width_abs": {
-      "50": 32.272,
-      "80": 74.788
+      "50": 33.765,
+      "80": 79.037
      },
      "median_width_rel": {
-      "50": 0.863,
-      "80": 2.012
+      "50": 0.851,
+      "80": 2.007
      },
      "gating": false,
      "gating_50": false,
@@ -515,23 +515,23 @@
      "n_obs": 23732,
      "n_independent_cases": 50,
      "n_folds": 395,
-     "coverage_80": 0.741,
+     "coverage_80": 0.755,
      "ci95_80": [
-      0.717,
-      0.768
+      0.731,
+      0.78
      ],
-     "coverage_50": 0.453,
+     "coverage_50": 0.465,
      "ci95_50": [
-      0.424,
-      0.481
+      0.441,
+      0.491
      ],
      "median_width_abs": {
-      "50": 31.29,
-      "80": 72.546
+      "50": 32.696,
+      "80": 76.486
      },
      "median_width_rel": {
-      "50": 0.854,
-      "80": 1.995
+      "50": 0.842,
+      "80": 1.99
      },
      "gating": false,
      "gating_50": false,
@@ -549,23 +549,23 @@
      "n_obs": 23732,
      "n_independent_cases": 50,
      "n_folds": 395,
-     "coverage_80": 0.715,
+     "coverage_80": 0.727,
      "ci95_80": [
-      0.688,
-      0.743
+      0.702,
+      0.755
      ],
-     "coverage_50": 0.423,
+     "coverage_50": 0.438,
      "ci95_50": [
-      0.397,
-      0.45
+      0.414,
+      0.463
      ],
      "median_width_abs": {
-      "50": 31.437,
-      "80": 72.533
+      "50": 33.051,
+      "80": 76.545
      },
      "median_width_rel": {
-      "50": 0.869,
-      "80": 2.016
+      "50": 0.858,
+      "80": 2.012
      },
      "gating": false,
      "gating_50": false,
@@ -583,29 +583,29 @@
      "n_obs": 23732,
      "n_independent_cases": 50,
      "n_folds": 395,
-     "coverage_80": 0.699,
+     "coverage_80": 0.711,
      "ci95_80": [
-      0.67,
-      0.727
+      0.685,
+      0.738
      ],
-     "coverage_50": 0.414,
+     "coverage_50": 0.429,
      "ci95_50": [
-      0.388,
-      0.44
+      0.405,
+      0.454
      ],
      "median_width_abs": {
-      "50": 33.403,
-      "80": 76.148
+      "50": 35.196,
+      "80": 80.566
      },
      "median_width_rel": {
-      "50": 0.927,
-      "80": 2.114
+      "50": 0.917,
+      "80": 2.112
      },
      "gating": false,
      "gating_50": false,
      "note": null,
-     "status_80": "not met",
-     "gap_80": -0.001,
+     "status_80": "met",
+     "gap_80": 0.0,
      "status_50": "met",
      "gap_50": 0.0
     },
@@ -617,31 +617,31 @@
      "n_obs": 395,
      "n_independent_cases": 50,
      "n_folds": 395,
-     "coverage_80": 0.709,
+     "coverage_80": 0.749,
      "ci95_80": [
-      0.645,
-      0.774
+      0.684,
+      0.812
      ],
-     "coverage_50": 0.382,
+     "coverage_50": 0.408,
      "ci95_50": [
-      0.319,
-      0.452
+      0.343,
+      0.479
      ],
      "median_width_abs": {
-      "50": 14193.674,
-      "80": 32184.739
+      "50": 15139.012,
+      "80": 35005.962
      },
      "median_width_rel": {
-      "50": 0.234,
-      "80": 0.53
+      "50": 0.242,
+      "80": 0.55
      },
      "gating": true,
      "gating_50": true,
      "note": null,
      "status_80": "met",
      "gap_80": 0.0,
-     "status_50": "not met",
-     "gap_50": -0.018
+     "status_50": "met",
+     "gap_50": 0.0
     },
     {
      "level": "state",
@@ -651,10 +651,10 @@
      "n_obs": 49,
      "n_independent_cases": 49,
      "n_folds": 49,
-     "coverage_80": 0.653,
+     "coverage_80": 0.755,
      "ci95_80": [
-      0.531,
-      0.776
+      0.633,
+      0.858
      ],
      "coverage_50": 0.388,
      "ci95_50": [
@@ -662,18 +662,18 @@
       0.531
      ],
      "median_width_abs": {
-      "50": 12215.242,
-      "80": 26250.046
+      "50": 13379.06,
+      "80": 31156.263
      },
      "median_width_rel": {
-      "50": 0.213,
-      "80": 0.492
+      "50": 0.216,
+      "80": 0.518
      },
      "gating": false,
      "gating_50": false,
      "note": null,
-     "status_80": "not met",
-     "gap_80": -0.047,
+     "status_80": "met",
+     "gap_80": 0.0,
      "status_50": "not met",
      "gap_50": -0.012
     },
@@ -685,31 +685,31 @@
      "n_obs": 49,
      "n_independent_cases": 49,
      "n_folds": 49,
-     "coverage_80": 0.449,
+     "coverage_80": 0.469,
      "ci95_80": [
-      0.306,
-      0.592
+      0.327,
+      0.612
      ],
-     "coverage_50": 0.184,
+     "coverage_50": 0.224,
      "ci95_50": [
-      0.082,
-      0.306
+      0.122,
+      0.347
      ],
      "median_width_abs": {
-      "50": 11218.026,
-      "80": 24717.89
+      "50": 11968.959,
+      "80": 26649.865
      },
      "median_width_rel": {
       "50": 0.227,
-      "80": 0.495
+      "80": 0.528
      },
      "gating": false,
      "gating_50": false,
      "note": null,
      "status_80": "not met",
-     "gap_80": -0.251,
+     "gap_80": -0.231,
      "status_50": "not met",
-     "gap_50": -0.216
+     "gap_50": -0.176
     },
     {
      "level": "state",
@@ -719,31 +719,31 @@
      "n_obs": 49,
      "n_independent_cases": 49,
      "n_folds": 49,
-     "coverage_80": 0.469,
+     "coverage_80": 0.531,
      "ci95_80": [
-      0.347,
-      0.612
+      0.388,
+      0.673
      ],
-     "coverage_50": 0.184,
+     "coverage_50": 0.224,
      "ci95_50": [
-      0.082,
-      0.306
+      0.122,
+      0.347
      ],
      "median_width_abs": {
-      "50": 11858.702,
-      "80": 27341.694
+      "50": 13056.005,
+      "80": 30243.353
      },
      "median_width_rel": {
-      "50": 0.221,
-      "80": 0.528
+      "50": 0.225,
+      "80": 0.549
      },
      "gating": false,
      "gating_50": false,
      "note": null,
      "status_80": "not met",
-     "gap_80": -0.231,
+     "gap_80": -0.169,
      "status_50": "not met",
-     "gap_50": -0.216
+     "gap_50": -0.176
     },
     {
      "level": "state",
@@ -753,31 +753,31 @@
      "n_obs": 49,
      "n_independent_cases": 49,
      "n_folds": 49,
-     "coverage_80": 0.51,
+     "coverage_80": 0.592,
      "ci95_80": [
-      0.367,
-      0.653
+      0.449,
+      0.735
      ],
-     "coverage_50": 0.224,
+     "coverage_50": 0.286,
      "ci95_50": [
-      0.102,
-      0.347
+      0.163,
+      0.408
      ],
      "median_width_abs": {
-      "50": 14066.379,
-      "80": 31877.159
+      "50": 14925.801,
+      "80": 34571.265
      },
      "median_width_rel": {
-      "50": 0.224,
-      "80": 0.535
+      "50": 0.231,
+      "80": 0.536
      },
      "gating": false,
      "gating_50": false,
      "note": null,
      "status_80": "not met",
-     "gap_80": -0.19,
+     "gap_80": -0.108,
      "status_50": "not met",
-     "gap_50": -0.176
+     "gap_50": -0.114
     },
     {
      "level": "state",
@@ -787,23 +787,23 @@
      "n_obs": 50,
      "n_independent_cases": 50,
      "n_folds": 50,
-     "coverage_80": 0.76,
+     "coverage_80": 0.82,
      "ci95_80": [
-      0.64,
-      0.88
+      0.7,
+      0.92
      ],
-     "coverage_50": 0.32,
+     "coverage_50": 0.28,
      "ci95_50": [
-      0.2,
-      0.46
+      0.16,
+      0.4
      ],
      "median_width_abs": {
-      "50": 14502.357,
-      "80": 34615.707
+      "50": 16550.864,
+      "80": 39585.783
      },
      "median_width_rel": {
-      "50": 0.217,
-      "80": 0.513
+      "50": 0.223,
+      "80": 0.54
      },
      "gating": false,
      "gating_50": false,
@@ -811,7 +811,7 @@
      "status_80": "met",
      "gap_80": 0.0,
      "status_50": "not met",
-     "gap_50": -0.08
+     "gap_50": -0.12
     },
     {
      "level": "state",
@@ -821,31 +821,31 @@
      "n_obs": 50,
      "n_independent_cases": 50,
      "n_folds": 50,
-     "coverage_80": 0.92,
+     "coverage_80": 0.94,
      "ci95_80": [
-      0.84,
-      0.98
+      0.86,
+      1.0
      ],
-     "coverage_50": 0.58,
+     "coverage_50": 0.64,
      "ci95_50": [
-      0.46,
-      0.72
+      0.5,
+      0.78
      ],
      "median_width_abs": {
-      "50": 21046.093,
-      "80": 45537.97
+      "50": 22386.073,
+      "80": 50432.016
      },
      "median_width_rel": {
-      "50": 0.284,
-      "80": 0.601
+      "50": 0.293,
+      "80": 0.631
      },
      "gating": false,
      "gating_50": false,
      "note": null,
      "status_80": "not met",
-     "gap_80": 0.02,
-     "status_50": "met",
-     "gap_50": 0.0
+     "gap_80": 0.04,
+     "status_50": "not met",
+     "gap_50": 0.04
     },
     {
      "level": "state",
@@ -863,15 +863,15 @@
      "coverage_50": 0.6,
      "ci95_50": [
       0.46,
-      0.74
+      0.72
      ],
      "median_width_abs": {
-      "50": 22008.283,
-      "80": 44332.76
+      "50": 22884.631,
+      "80": 47859.488
      },
      "median_width_rel": {
-      "50": 0.272,
-      "80": 0.579
+      "50": 0.27,
+      "80": 0.587
      },
      "gating": false,
      "gating_50": false,
@@ -889,31 +889,31 @@
      "n_obs": 49,
      "n_independent_cases": 49,
      "n_folds": 49,
-     "coverage_80": 0.959,
+     "coverage_80": 0.939,
      "ci95_80": [
-      0.898,
+      0.857,
       1.0
      ],
-     "coverage_50": 0.571,
+     "coverage_50": 0.612,
      "ci95_50": [
-      0.429,
-      0.714
+      0.469,
+      0.735
      ],
      "median_width_abs": {
-      "50": 23249.499,
-      "80": 45577.463
+      "50": 23583.986,
+      "80": 50173.102
      },
      "median_width_rel": {
-      "50": 0.268,
-      "80": 0.557
+      "50": 0.272,
+      "80": 0.588
      },
      "gating": false,
      "gating_50": false,
      "note": null,
      "status_80": "not met",
-     "gap_80": 0.059,
-     "status_50": "met",
-     "gap_50": 0.0
+     "gap_80": 0.039,
+     "status_50": "not met",
+     "gap_50": 0.012
     },
     {
      "level": "state",
@@ -923,31 +923,31 @@
      "n_obs": 395,
      "n_independent_cases": 50,
      "n_folds": 395,
-     "coverage_80": 0.916,
+     "coverage_80": 0.909,
      "ci95_80": [
-      0.889,
-      0.942
+      0.881,
+      0.934
      ],
-     "coverage_50": 0.643,
+     "coverage_50": 0.63,
      "ci95_50": [
-      0.602,
-      0.684
+      0.588,
+      0.67
      ],
      "median_width_abs": {
-      "50": 4656.95,
-      "80": 9557.445
+      "50": 4895.782,
+      "80": 10223.159
      },
      "median_width_rel": {
-      "50": 0.37,
-      "80": 0.761
+      "50": 0.374,
+      "80": 0.777
      },
      "gating": false,
      "gating_50": false,
      "note": null,
      "status_80": "not met",
-     "gap_80": 0.016,
+     "gap_80": 0.009,
      "status_50": "not met",
-     "gap_50": 0.043
+     "gap_50": 0.03
     },
     {
      "level": "state",
@@ -957,23 +957,23 @@
      "n_obs": 395,
      "n_independent_cases": 50,
      "n_folds": 395,
-     "coverage_80": 0.846,
+     "coverage_80": 0.871,
      "ci95_80": [
-      0.795,
-      0.89
+      0.827,
+      0.909
      ],
-     "coverage_50": 0.514,
+     "coverage_50": 0.552,
      "ci95_50": [
-      0.447,
-      0.578
+      0.496,
+      0.604
      ],
      "median_width_abs": {
-      "50": 4124.28,
-      "80": 8580.872
+      "50": 4383.576,
+      "80": 9400.177
      },
      "median_width_rel": {
-      "50": 0.341,
-      "80": 0.703
+      "50": 0.343,
+      "80": 0.719
      },
      "gating": false,
      "gating_50": false,
@@ -991,23 +991,23 @@
      "n_obs": 395,
      "n_independent_cases": 50,
      "n_folds": 395,
-     "coverage_80": 0.711,
+     "coverage_80": 0.77,
      "ci95_80": [
-      0.64,
-      0.781
+      0.701,
+      0.833
      ],
-     "coverage_50": 0.425,
+     "coverage_50": 0.471,
      "ci95_50": [
-      0.352,
-      0.497
+      0.396,
+      0.543
      ],
      "median_width_abs": {
-      "50": 3899.061,
-      "80": 8296.925
+      "50": 4196.261,
+      "80": 8934.112
      },
      "median_width_rel": {
-      "50": 0.326,
-      "80": 0.681
+      "50": 0.329,
+      "80": 0.699
      },
      "gating": false,
      "gating_50": false,
@@ -1025,31 +1025,31 @@
      "n_obs": 395,
      "n_independent_cases": 50,
      "n_folds": 395,
-     "coverage_80": 0.676,
+     "coverage_80": 0.734,
      "ci95_80": [
-      0.602,
-      0.749
+      0.669,
+      0.798
      ],
-     "coverage_50": 0.387,
+     "coverage_50": 0.438,
      "ci95_50": [
-      0.323,
-      0.453
+      0.372,
+      0.506
      ],
      "median_width_abs": {
-      "50": 4058.736,
-      "80": 8493.579
+      "50": 4311.818,
+      "80": 9054.173
      },
      "median_width_rel": {
-      "50": 0.339,
-      "80": 0.7
+      "50": 0.342,
+      "80": 0.715
      },
      "gating": false,
      "gating_50": false,
      "note": null,
-     "status_80": "not met",
-     "gap_80": -0.024,
-     "status_50": "not met",
-     "gap_50": -0.013
+     "status_80": "met",
+     "gap_80": 0.0,
+     "status_50": "met",
+     "gap_50": 0.0
     },
     {
      "level": "state",
@@ -1059,31 +1059,31 @@
      "n_obs": 395,
      "n_independent_cases": 50,
      "n_folds": 395,
-     "coverage_80": 0.668,
+     "coverage_80": 0.686,
      "ci95_80": [
-      0.595,
-      0.739
+      0.62,
+      0.754
      ],
-     "coverage_50": 0.342,
+     "coverage_50": 0.385,
      "ci95_50": [
-      0.284,
-      0.402
+      0.322,
+      0.449
      ],
      "median_width_abs": {
-      "50": 4610.347,
-      "80": 9389.163
+      "50": 4811.792,
+      "80": 10021.543
      },
      "median_width_rel": {
-      "50": 0.373,
-      "80": 0.777
+      "50": 0.38,
+      "80": 0.798
      },
      "gating": false,
      "gating_50": false,
      "note": null,
      "status_80": "not met",
-     "gap_80": -0.032,
+     "gap_80": -0.014,
      "status_50": "not met",
-     "gap_50": -0.058
+     "gap_50": -0.015
     },
     {
      "level": "city",
@@ -1123,28 +1123,28 @@
      "level": "county",
      "horizon": "current",
      "breakdown": "eligible lots, hide-one-county",
-     "source": "validation/eligible_lots_validation.json (training counties; locked counties excluded)",
+     "source": "validation/eligible_lots_validation.json lot_count.production_ranges (training counties; locked counties excluded)",
      "n_obs": 193,
      "n_independent_cases": 9,
      "n_folds": null,
-     "coverage_80": 0.777,
+     "coverage_80": 0.793,
      "ci95_80": [
-      0.685,
-      0.87
+      0.74,
+      0.879
      ],
-     "coverage_50": 0.487,
+     "coverage_50": 0.534,
      "ci95_50": [
-      0.368,
-      0.63
+      0.419,
+      0.714
      ],
      "median_width_abs": null,
      "median_width_rel": {
-      "50": 0.122,
-      "80": 0.271
+      "50": 0.105,
+      "80": 0.226
      },
      "gating": true,
      "gating_50": true,
-     "note": "range = 10th-90th (25th-75th) percentile of the other counties' errors in the same density class, the distribution the model draws from; independent cases = states; relative width = exp(hi) - exp(lo)",
+     "note": "range = production's state-pooled range (E-119): partially pooled state shift + between-state normal term + within-state errors of the same density class, every part refitted without the held-out unit (the state's other counties as evidence); independent cases = states; relative width = exp(hi) - exp(lo)",
      "status_80": "met",
      "gap_80": 0.0,
      "status_50": "met",
@@ -1185,32 +1185,32 @@
      "level": "held-out state",
      "horizon": "current",
      "breakdown": "eligible lots, hide-one-state",
-     "source": "validation/eligible_lots_validation.json (training counties; locked counties excluded)",
+     "source": "validation/eligible_lots_validation.json lot_count.production_ranges (training counties; locked counties excluded)",
      "n_obs": 193,
      "n_independent_cases": 9,
      "n_folds": null,
-     "coverage_80": 0.611,
+     "coverage_80": 0.762,
      "ci95_80": [
-      0.428,
-      0.876
+      0.639,
+      0.942
      ],
-     "coverage_50": 0.337,
+     "coverage_50": 0.58,
      "ci95_50": [
-      0.182,
-      0.578
+      0.398,
+      0.834
      ],
      "median_width_abs": null,
      "median_width_rel": {
-      "50": 0.138,
-      "80": 0.237
+      "50": 0.146,
+      "80": 0.289
      },
      "gating": true,
      "gating_50": true,
-     "note": "range = 10th-90th (25th-75th) percentile of the other states' hide-one-state errors in the same density class, the distribution the model draws from; independent cases = states; relative width = exp(hi) - exp(lo)",
-     "status_80": "not met",
-     "gap_80": -0.089,
-     "status_50": "not met",
-     "gap_50": -0.063
+     "note": "range = production's state-pooled range (E-119): partially pooled state shift + between-state normal term + within-state errors of the same density class, every part refitted without the held-out unit (no county of the state in the fit); independent cases = states; relative width = exp(hi) - exp(lo)",
+     "status_80": "met",
+     "gap_80": 0.0,
+     "status_50": "met",
+     "gap_50": 0.0
     },
     {
      "level": "held-out state",
@@ -1773,106 +1773,106 @@
      "folds": 395,
      "states": 50,
      "coverage": [
-      0.081,
-      0.16,
-      0.241,
-      0.327,
-      0.405,
-      0.501,
-      0.608,
-      0.721,
-      0.83
+      0.086,
+      0.167,
+      0.252,
+      0.329,
+      0.417,
+      0.517,
+      0.617,
+      0.727,
+      0.838
      ],
      "ci95": [
       [
-       0.073,
-       0.089
+       0.078,
+       0.095
       ],
       [
-       0.146,
-       0.176
+       0.152,
+       0.183
       ],
       [
-       0.22,
-       0.264
+       0.23,
+       0.275
       ],
       [
-       0.3,
-       0.356
+       0.302,
+       0.358
       ],
       [
-       0.373,
-       0.438
+       0.385,
+       0.45
       ],
       [
-       0.465,
-       0.537
+       0.481,
+       0.553
       ],
       [
-       0.573,
-       0.644
+       0.581,
+       0.655
       ],
       [
-       0.689,
-       0.755
+       0.694,
+       0.762
       ],
       [
-       0.804,
-       0.856
+       0.813,
+       0.865
       ]
      ],
      "pit_hist": [
-      2040,
-      1382,
-      1079,
-      1407,
-      1625,
-      2182,
-      2552,
-      3042,
-      3856,
-      4567
+      2283,
+      1552,
+      1384,
+      1412,
+      1726,
+      2231,
+      2446,
+      3058,
+      3456,
+      4184
      ],
      "pit_ci95": [
       [
-       0.066,
-       0.106
+       0.076,
+       0.116
       ],
       [
-       0.052,
+       0.058,
+       0.073
+      ],
+      [
+       0.053,
        0.065
       ],
       [
-       0.04,
-       0.051
+       0.053,
+       0.066
       ],
       [
-       0.052,
-       0.067
+       0.066,
+       0.081
       ],
       [
-       0.062,
-       0.076
+       0.085,
+       0.103
       ],
       [
-       0.083,
-       0.101
+       0.094,
+       0.113
       ],
       [
-       0.098,
-       0.118
+       0.12,
+       0.139
       ],
       [
-       0.119,
-       0.138
+       0.133,
+       0.158
       ],
       [
-       0.148,
-       0.177
-      ],
-      [
-       0.167,
-       0.217
+       0.153,
+       0.197
       ]
      ]
     },
@@ -1881,106 +1881,106 @@
      "folds": 395,
      "states": 50,
      "coverage": [
-      0.071,
-      0.144,
-      0.215,
-      0.291,
-      0.382,
-      0.481,
-      0.577,
-      0.709,
-      0.871
+      0.099,
+      0.162,
+      0.228,
+      0.309,
+      0.408,
+      0.522,
+      0.623,
+      0.749,
+      0.901
      ],
      "ci95": [
       [
-       0.046,
-       0.098
+       0.072,
+       0.128
       ],
       [
-       0.104,
-       0.188
+       0.12,
+       0.21
       ],
       [
-       0.165,
-       0.269
+       0.177,
+       0.285
       ],
       [
-       0.228,
-       0.361
+       0.256,
+       0.37
       ],
       [
-       0.317,
-       0.454
+       0.342,
+       0.478
       ],
       [
-       0.41,
-       0.556
+       0.453,
+       0.596
       ],
       [
-       0.503,
-       0.657
+       0.553,
+       0.694
       ],
       [
-       0.645,
-       0.777
+       0.685,
+       0.813
       ],
       [
-       0.813,
-       0.919
+       0.853,
+       0.943
       ]
      ],
      "pit_hist": [
-      14,
-      10,
-      16,
-      28,
-      23,
-      35,
+      18,
+      17,
       30,
-      58,
-      80,
-      101
+      21,
+      28,
+      35,
+      38,
+      53,
+      74,
+      81
      ],
      "pit_ci95": [
       [
-       0.015,
-       0.065
+       0.02,
+       0.083
       ],
       [
-       0.01,
-       0.043
+       0.023,
+       0.066
       ],
       [
-       0.022,
-       0.063
+       0.044,
+       0.11
       ],
       [
-       0.043,
-       0.104
+       0.028,
+       0.08
       ],
       [
-       0.038,
-       0.081
+       0.048,
+       0.096
       ],
       [
-       0.059,
+       0.06,
        0.12
       ],
       [
-       0.051,
-       0.102
+       0.066,
+       0.129
       ],
       [
-       0.106,
-       0.194
+       0.093,
+       0.182
       ],
       [
-       0.159,
-       0.246
+       0.148,
+       0.228
       ],
       [
-       0.19,
-       0.324
+       0.144,
+       0.268
       ]
      ]
     }
@@ -1995,57 +1995,57 @@
     {
      "part": "county interval score (80%, log units) vs avg5",
      "status": "not met",
-     "model": 2.933,
+     "model": 2.903,
      "benchmark": 2.91,
-     "model_minus_benchmark": 0.0228,
-     "se_clustered_by_state": 0.0269,
+     "model_minus_benchmark": -0.0068,
+     "se_clustered_by_state": 0.0305,
      "verdict_E058": "ties",
-     "gap": "needs a difference beyond 1.96 SE (0.0269) in the model's favour"
+     "gap": "needs a difference beyond 1.96 SE (0.0305) in the model's favour"
     },
     {
      "part": "county interval score (80%, log units) vs last3",
-     "status": "not met",
-     "model": 2.933,
+     "status": "met",
+     "model": 2.903,
      "benchmark": 2.974,
-     "model_minus_benchmark": -0.0416,
-     "se_clustered_by_state": 0.032,
-     "verdict_E058": "ties",
-     "gap": "needs a difference beyond 1.96 SE (0.032) in the model's favour"
+     "model_minus_benchmark": -0.0712,
+     "se_clustered_by_state": 0.0162,
+     "verdict_E058": "beats",
+     "gap": null
     },
     {
      "part": "county interval score (80%, log units) vs last1",
      "status": "met",
-     "model": 2.933,
+     "model": 2.903,
      "benchmark": 3.615,
-     "model_minus_benchmark": -0.6829,
-     "se_clustered_by_state": 0.1083,
+     "model_minus_benchmark": -0.7125,
+     "se_clustered_by_state": 0.0939,
      "verdict_E058": "beats",
      "gap": null
     },
     {
      "part": "county interval score (80%, log units) vs drift",
      "status": "met",
-     "model": 2.933,
+     "model": 2.903,
      "benchmark": 5.877,
-     "model_minus_benchmark": -2.9443,
-     "se_clustered_by_state": 0.1947,
+     "model_minus_benchmark": -2.9739,
+     "se_clustered_by_state": 0.1996,
      "verdict_E058": "beats",
      "gap": null
     },
     {
      "part": "county interval score (80%, log units) vs trend10",
      "status": "met",
-     "model": 2.933,
+     "model": 2.903,
      "benchmark": 13.693,
-     "model_minus_benchmark": -10.76,
-     "se_clustered_by_state": 1.033,
+     "model_minus_benchmark": -10.7896,
+     "se_clustered_by_state": 1.0483,
      "verdict_E058": "beats",
      "gap": null
     },
     {
      "part": "state interval score vs benchmarks",
      "status": "not yet measurable",
-     "model": 1.069,
+     "model": 0.957,
      "reason": "the benchmarks have county ranges only; a state range for them needs a dependence assumption between counties that is not defined"
     },
     {
@@ -2098,166 +2098,166 @@
      "widths": {
       "county|h1|all": {
        "median_width_abs": {
-        "50": 35.124,
-        "80": 80.607
+        "50": 36.789,
+        "80": 85.002
        },
        "median_width_rel": {
-        "50": 0.908,
-        "80": 2.092
+        "50": 0.896,
+        "80": 2.089
        },
        "n": 23732
       },
       "county|h2|all": {
        "median_width_abs": {
-        "50": 32.272,
-        "80": 74.788
+        "50": 33.765,
+        "80": 79.037
        },
        "median_width_rel": {
-        "50": 0.863,
-        "80": 2.012
+        "50": 0.851,
+        "80": 2.007
        },
        "n": 23732
       },
       "county|h3|all": {
        "median_width_abs": {
-        "50": 31.29,
-        "80": 72.546
+        "50": 32.696,
+        "80": 76.486
        },
        "median_width_rel": {
-        "50": 0.854,
-        "80": 1.995
+        "50": 0.842,
+        "80": 1.99
        },
        "n": 23732
       },
       "county|h4|all": {
        "median_width_abs": {
-        "50": 31.437,
-        "80": 72.533
+        "50": 33.051,
+        "80": 76.545
        },
        "median_width_rel": {
-        "50": 0.869,
-        "80": 2.016
+        "50": 0.858,
+        "80": 2.012
        },
        "n": 23732
       },
       "county|h5|all": {
        "median_width_abs": {
-        "50": 33.403,
-        "80": 76.148
+        "50": 35.196,
+        "80": 80.566
        },
        "median_width_rel": {
-        "50": 0.927,
-        "80": 2.114
+        "50": 0.917,
+        "80": 2.112
        },
        "n": 23732
       },
       "county|total|all": {
        "median_width_abs": {
-        "50": 134.581,
-        "80": 337.988
+        "50": 139.841,
+        "80": 356.91
        },
        "median_width_rel": {
-        "50": 0.694,
-        "80": 1.787
+        "50": 0.675,
+        "80": 1.763
        },
        "n": 23732
       },
       "county|total|type=rural": {
        "median_width_abs": {
-        "50": 81.107,
-        "80": 206.456
+        "50": 85.098,
+        "80": 218.188
        },
        "median_width_rel": {
-        "50": 0.712,
-        "80": 1.822
+        "50": 0.695,
+        "80": 1.814
        },
        "n": 18781
       },
       "county|total|type=suburban": {
        "median_width_abs": {
-        "50": 1146.02,
-        "80": 2391.949
+        "50": 1153.694,
+        "80": 2421.414
        },
        "median_width_rel": {
-        "50": 0.438,
-        "80": 0.926
+        "50": 0.422,
+        "80": 0.893
        },
        "n": 4321
       },
       "county|total|type=urban": {
        "median_width_abs": {
-        "50": 2886.601,
-        "80": 5979.409
+        "50": 2973.116,
+        "80": 6282.413
        },
        "median_width_rel": {
-        "50": 0.585,
-        "80": 1.275
+        "50": 0.544,
+        "80": 1.207
        },
        "n": 630
       },
       "state|h1|all": {
        "median_width_abs": {
-        "50": 4656.95,
-        "80": 9557.445
+        "50": 4895.782,
+        "80": 10223.159
        },
        "median_width_rel": {
-        "50": 0.37,
-        "80": 0.761
+        "50": 0.374,
+        "80": 0.777
        },
        "n": 395
       },
       "state|h2|all": {
        "median_width_abs": {
-        "50": 4124.28,
-        "80": 8580.872
+        "50": 4383.576,
+        "80": 9400.177
        },
        "median_width_rel": {
-        "50": 0.341,
-        "80": 0.703
+        "50": 0.343,
+        "80": 0.719
        },
        "n": 395
       },
       "state|h3|all": {
        "median_width_abs": {
-        "50": 3899.061,
-        "80": 8296.925
+        "50": 4196.261,
+        "80": 8934.112
        },
        "median_width_rel": {
-        "50": 0.326,
-        "80": 0.681
+        "50": 0.329,
+        "80": 0.699
        },
        "n": 395
       },
       "state|h4|all": {
        "median_width_abs": {
-        "50": 4058.736,
-        "80": 8493.579
+        "50": 4311.818,
+        "80": 9054.173
        },
        "median_width_rel": {
-        "50": 0.339,
-        "80": 0.7
+        "50": 0.342,
+        "80": 0.715
        },
        "n": 395
       },
       "state|h5|all": {
        "median_width_abs": {
-        "50": 4610.347,
-        "80": 9389.163
+        "50": 4811.792,
+        "80": 10021.543
        },
        "median_width_rel": {
-        "50": 0.373,
-        "80": 0.777
+        "50": 0.38,
+        "80": 0.798
        },
        "n": 395
       },
       "state|total|all": {
        "median_width_abs": {
-        "50": 14193.674,
-        "80": 32184.739
+        "50": 15139.012,
+        "80": 35005.962
        },
        "median_width_rel": {
-        "50": 0.234,
-        "80": 0.53
+        "50": 0.242,
+        "80": 0.55
        },
        "n": 395
       }
@@ -2272,13 +2272,13 @@
      }
     }
    ],
-   "summary": "county 80% interval score ties avg5, ties last3, beats last1, beats drift, beats trend10; retrocasts beat their simple benchmark in 3 of 6"
+   "summary": "county 80% interval score ties avg5, beats last3, beats last1, beats drift, beats trend10; retrocasts beat their simple benchmark in 3 of 6"
   },
   {
    "id": 3,
    "name": "Skill",
    "target": "beat the best simple benchmark at state level (last1, the best there by data) by more than one SE; at least tie the 3-year average (last3) at county level (D-146)",
-   "status": "not met",
+   "status": "met",
    "best_benchmark": {
     "state": "last1",
     "county": "last3"
@@ -2291,13 +2291,13 @@
      "benchmark_rule": "the simple benchmark with the lowest error at state level (D-146)",
      "ruling_benchmark": "last1",
      "best_by_data_differs_from_ruling": false,
-     "model": 0.2312,
+     "model": 0.2115,
      "benchmark": 0.2471,
-     "model_minus_benchmark": -0.0159,
-     "se_state_bootstrap": 0.0072,
+     "model_minus_benchmark": -0.0356,
+     "se_state_bootstrap": 0.0073,
      "ci95": [
-      -0.0303,
-      -0.0016
+      -0.0497,
+      -0.0215
      ],
      "n_state_origins": 395,
      "states": 50,
@@ -2305,50 +2305,50 @@
      "every_benchmark": {
       "avg5": {
        "mean_abs_log_error": 0.298,
-       "model_minus_benchmark": -0.0668,
-       "se": 0.007
+       "model_minus_benchmark": -0.0865,
+       "se": 0.0078
       },
       "last3": {
        "mean_abs_log_error": 0.2914,
-       "model_minus_benchmark": -0.0602,
-       "se": 0.0058
+       "model_minus_benchmark": -0.0798,
+       "se": 0.0076
       },
       "last1": {
        "mean_abs_log_error": 0.2471,
-       "model_minus_benchmark": -0.0159,
-       "se": 0.0072
+       "model_minus_benchmark": -0.0356,
+       "se": 0.0073
       },
       "drift": {
        "mean_abs_log_error": 0.4515,
-       "model_minus_benchmark": -0.2204,
-       "se": 0.0229
+       "model_minus_benchmark": -0.24,
+       "se": 0.024
       },
       "trend10": {
        "mean_abs_log_error": 0.9568,
-       "model_minus_benchmark": -0.7256,
-       "se": 0.0619
+       "model_minus_benchmark": -0.7452,
+       "se": 0.0636
       }
      },
      "gap": null
     },
     {
      "part": "county level, model minus last3 (mean absolute log error)",
-     "status": "not met",
+     "status": "met",
      "benchmark_name": "last3",
-     "model": 0.551,
+     "model": 0.533,
      "benchmark": 0.534,
-     "model_minus_benchmark": 0.0169,
-     "se_clustered_by_state": 0.0039,
+     "model_minus_benchmark": -0.0014,
+     "se_clustered_by_state": 0.0008,
      "bootstrap_ci95_benchmark_minus_model": [
-      -0.0254,
-      -0.0097
+      -0.0001,
+      0.003
      ],
-     "verdict_E058": "loses",
+     "verdict_E058": "ties",
      "best_benchmark_by_data": "last3",
-     "gap": "model worse by 4.3 SE; needs at most a tie (|difference| within 1.96 SE)"
+     "gap": null
     }
    ],
-   "summary": "state: model - last1 = -0.0159 (SE 0.0072); county: model - last3 = +0.0169 (SE 0.0039, loses)"
+   "summary": "state: model - last1 = -0.0356 (SE 0.0073); county: model - last3 = -0.0014 (SE 0.0008, ties)"
   },
   {
    "id": 4,
@@ -2359,39 +2359,39 @@
     {
      "part": "baseline five-year county totals, overall",
      "status": "not met",
-     "median_signed_log_error": 0.231,
-     "actual_above_model_pct": 26.0,
-     "model_below_actual_pct": 20.6,
-     "gap": 0.136
+     "median_signed_log_error": 0.184,
+     "actual_above_model_pct": 20.2,
+     "model_below_actual_pct": 16.8,
+     "gap": 0.089
     },
     {
      "part": "baseline five-year county totals, rural",
      "status": "not met",
-     "median_signed_log_error": 0.207,
-     "actual_above_model_pct": 23.0,
-     "model_below_actual_pct": 18.7,
-     "gap": 0.112
+     "median_signed_log_error": 0.154,
+     "actual_above_model_pct": 16.6,
+     "model_below_actual_pct": 14.3,
+     "gap": 0.059
     },
     {
      "part": "baseline five-year county totals, suburban",
      "status": "not met",
-     "median_signed_log_error": 0.299,
-     "actual_above_model_pct": 34.9,
-     "model_below_actual_pct": 25.8,
-     "gap": 0.204
+     "median_signed_log_error": 0.256,
+     "actual_above_model_pct": 29.2,
+     "model_below_actual_pct": 22.6,
+     "gap": 0.161
     },
     {
      "part": "baseline five-year county totals, urban",
      "status": "not met",
-     "median_signed_log_error": 0.384,
-     "actual_above_model_pct": 46.8,
-     "model_below_actual_pct": 31.9,
-     "gap": 0.289
+     "median_signed_log_error": 0.315,
+     "actual_above_model_pct": 37.0,
+     "model_below_actual_pct": 27.0,
+     "gap": 0.22
     },
     {
      "part": "baseline state five-year totals (reported)",
      "status": "reported",
-     "median_signed_log_error": 0.152
+     "median_signed_log_error": 0.121
     },
     {
      "part": "eligible lots (hide-one-county), rural",
@@ -2458,10 +2458,10 @@
        2019,
        2020
       ],
-      "median_signed_log_error": 0.04,
+      "median_signed_log_error": 0.0,
       "ci95_state_cluster": [
-       0.004,
-       0.073
+       -0.031,
+       0.025
       ],
       "n_rows": 47492,
       "n_independent_cases_states": 50,
@@ -2490,10 +2490,10 @@
        2019,
        2020
       ],
-      "median_signed_log_error": 0.021,
+      "median_signed_log_error": -0.016,
       "ci95_state_cluster": [
-       -0.002,
-       0.056
+       -0.05,
+       0.005
       ],
       "n_rows": 37596,
       "n_independent_cases_states": 47,
@@ -2522,15 +2522,15 @@
        2019,
        2020
       ],
-      "median_signed_log_error": 0.096,
+      "median_signed_log_error": 0.059,
       "ci95_state_cluster": [
-       0.047,
-       0.145
+       0.016,
+       0.105
       ],
       "n_rows": 8637,
       "n_independent_cases_states": 46,
       "n_folds": 727,
-      "inside_10pct": false
+      "inside_10pct": true
      },
      {
       "window": "full_cycle",
@@ -2554,15 +2554,15 @@
        2019,
        2020
       ],
-      "median_signed_log_error": 0.099,
+      "median_signed_log_error": 0.055,
       "ci95_state_cluster": [
-       0.066,
-       0.157
+       0.013,
+       0.095
       ],
       "n_rows": 1259,
       "n_independent_cases_states": 25,
       "n_folds": 391,
-      "inside_10pct": false
+      "inside_10pct": true
      },
      {
       "window": "bust",
@@ -2575,10 +2575,10 @@
        2008,
        2009
       ],
-      "median_signed_log_error": -0.559,
+      "median_signed_log_error": -0.581,
       "ci95_state_cluster": [
-       -0.629,
-       -0.491
+       -0.653,
+       -0.508
       ],
       "n_rows": 14877,
       "n_independent_cases_states": 49,
@@ -2596,10 +2596,10 @@
        2008,
        2009
       ],
-      "median_signed_log_error": -0.534,
+      "median_signed_log_error": -0.558,
       "ci95_state_cluster": [
-       -0.6,
-       -0.46
+       -0.63,
+       -0.479
       ],
       "n_rows": 11797,
       "n_independent_cases_states": 46,
@@ -2617,10 +2617,10 @@
        2008,
        2009
       ],
-      "median_signed_log_error": -0.654,
+      "median_signed_log_error": -0.669,
       "ci95_state_cluster": [
-       -0.736,
-       -0.588
+       -0.751,
+       -0.599
       ],
       "n_rows": 2690,
       "n_independent_cases_states": 45,
@@ -2638,10 +2638,10 @@
        2008,
        2009
       ],
-      "median_signed_log_error": -0.494,
+      "median_signed_log_error": -0.525,
       "ci95_state_cluster": [
-       -0.622,
-       -0.406
+       -0.644,
+       -0.44
       ],
       "n_rows": 390,
       "n_independent_cases_states": 24,
@@ -2664,10 +2664,10 @@
        2018,
        2019
       ],
-      "median_signed_log_error": 0.235,
+      "median_signed_log_error": 0.188,
       "ci95_state_cluster": [
-       0.189,
-       0.282
+       0.147,
+       0.227
       ],
       "n_rows": 29671,
       "n_independent_cases_states": 50,
@@ -2690,10 +2690,10 @@
        2018,
        2019
       ],
-      "median_signed_log_error": 0.214,
+      "median_signed_log_error": 0.164,
       "ci95_state_cluster": [
-       0.169,
-       0.262
+       0.122,
+       0.205
       ],
       "n_rows": 23476,
       "n_independent_cases_states": 47,
@@ -2716,10 +2716,10 @@
        2018,
        2019
       ],
-      "median_signed_log_error": 0.288,
+      "median_signed_log_error": 0.248,
       "ci95_state_cluster": [
-       0.221,
-       0.35
+       0.195,
+       0.304
       ],
       "n_rows": 5406,
       "n_independent_cases_states": 46,
@@ -2742,10 +2742,10 @@
        2018,
        2019
       ],
-      "median_signed_log_error": 0.32,
+      "median_signed_log_error": 0.26,
       "ci95_state_cluster": [
-       0.265,
-       0.386
+       0.205,
+       0.324
       ],
       "n_rows": 789,
       "n_independent_cases_states": 25,
@@ -2766,10 +2766,10 @@
        2018,
        2019
       ],
-      "median_signed_log_error": 0.231,
+      "median_signed_log_error": 0.184,
       "ci95_state_cluster": [
-       0.19,
-       0.275
+       0.145,
+       0.221
       ],
       "n_rows": 23732,
       "n_independent_cases_states": 50,
@@ -2790,10 +2790,10 @@
        2018,
        2019
       ],
-      "median_signed_log_error": 0.207,
+      "median_signed_log_error": 0.154,
       "ci95_state_cluster": [
-       0.167,
-       0.247
+       0.116,
+       0.191
       ],
       "n_rows": 18781,
       "n_independent_cases_states": 47,
@@ -2814,10 +2814,10 @@
        2018,
        2019
       ],
-      "median_signed_log_error": 0.299,
+      "median_signed_log_error": 0.256,
       "ci95_state_cluster": [
-       0.233,
-       0.363
+       0.202,
+       0.313
       ],
       "n_rows": 4321,
       "n_independent_cases_states": 46,
@@ -2838,10 +2838,10 @@
        2018,
        2019
       ],
-      "median_signed_log_error": 0.384,
+      "median_signed_log_error": 0.315,
       "ci95_state_cluster": [
-       0.32,
-       0.456
+       0.238,
+       0.392
       ],
       "n_rows": 630,
       "n_independent_cases_states": 25,
@@ -2850,8 +2850,8 @@
      }
     ]
    },
-   "statement": "The baseline does not anticipate turns in the housing cycle: it ran high in the 2005–2009 bust and low in the 2010s expansion; over the full cycle the bias is +0.040 (median log error, + = model too low; bust -0.559, expansion +0.235).",
-   "summary": "baseline overall +0.231, rural +0.207, suburban +0.299, urban +0.384 (+ = model too low); over the cycle (reported): full cycle +0.040, bust -0.559, expansion +0.235"
+   "statement": "The baseline does not anticipate turns in the housing cycle: it ran high in the 2005–2009 bust and low in the 2010s expansion; over the full cycle the bias is +0.000 (median log error, + = model too low; bust -0.581, expansion +0.188).",
+   "summary": "baseline overall +0.184, rural +0.154, suburban +0.256, urban +0.315 (+ = model too low); over the cycle (reported): full cycle +0.000, bust -0.581, expansion +0.188"
   },
   {
    "id": 5,
@@ -3053,9 +3053,9 @@
         }
        },
        "powered": false,
+       "powered_diagnostic": false,
        "centred": true,
        "in_rule": true,
-       "powered_diagnostic": false,
        "powered_basis": "placebo-distribution MDE (governing; diagnostic MDE shown beside it; Paul, 2026-10-18)"
       },
       {
@@ -3096,9 +3096,9 @@
         }
        },
        "powered": false,
+       "powered_diagnostic": false,
        "centred": true,
        "in_rule": true,
-       "powered_diagnostic": false,
        "powered_basis": "placebo-distribution MDE (governing; diagnostic MDE shown beside it; Paul, 2026-10-18)"
       },
       {
@@ -3139,9 +3139,9 @@
         }
        },
        "powered": false,
+       "powered_diagnostic": false,
        "centred": false,
        "in_rule": true,
-       "powered_diagnostic": false,
        "powered_basis": "placebo-distribution MDE (governing; diagnostic MDE shown beside it; Paul, 2026-10-18)"
       },
       {
@@ -3182,9 +3182,9 @@
         }
        },
        "powered": false,
+       "powered_diagnostic": true,
        "centred": false,
        "in_rule": true,
-       "powered_diagnostic": true,
        "powered_basis": "placebo-distribution MDE (governing; diagnostic MDE shown beside it; Paul, 2026-10-18)"
       },
       {
@@ -3225,9 +3225,9 @@
         }
        },
        "powered": false,
+       "powered_diagnostic": false,
        "centred": false,
        "in_rule": true,
-       "powered_diagnostic": false,
        "powered_basis": "placebo-distribution MDE (governing; diagnostic MDE shown beside it; Paul, 2026-10-18)"
       },
       {
@@ -3268,9 +3268,9 @@
         }
        },
        "powered": false,
+       "powered_diagnostic": false,
        "centred": true,
        "in_rule": true,
-       "powered_diagnostic": false,
        "powered_basis": "placebo-distribution MDE (governing; diagnostic MDE shown beside it; Paul, 2026-10-18)"
       },
       {
@@ -3312,8 +3312,8 @@
         }
        },
        "powered": false,
-       "centred": true,
        "powered_diagnostic": false,
+       "centred": true,
        "powered_basis": "placebo-distribution MDE (governing; diagnostic MDE shown beside it; Paul, 2026-10-18)"
       },
       {
@@ -3356,8 +3356,8 @@
         }
        },
        "powered": false,
-       "centred": false,
        "powered_diagnostic": true,
+       "centred": false,
        "powered_basis": "placebo-distribution MDE (governing; diagnostic MDE shown beside it; Paul, 2026-10-18)"
       },
       {
@@ -3398,8 +3398,8 @@
         }
        },
        "powered": false,
-       "centred": true,
        "powered_diagnostic": false,
+       "centred": true,
        "powered_basis": "placebo-distribution MDE (governing; diagnostic MDE shown beside it; Paul, 2026-10-18)"
       },
       {
@@ -3445,8 +3445,8 @@
         }
        },
        "powered": false,
-       "centred": true,
        "powered_diagnostic": true,
+       "centred": true,
        "powered_basis": "placebo-distribution MDE (governing; diagnostic MDE shown beside it; Paul, 2026-10-18)"
       }
      ]
@@ -4062,26 +4062,26 @@
   }
  ],
  "summary": {
-  "met": 1,
-  "not met": 5,
+  "met": 2,
+  "not met": 4,
   "not yet measurable": 2
  },
  "inputs": {
-  "validation/baseline_humming_rows.json": "c68aa37efcfad42dd003d02e35e3634ddaf262c25f700eb82fb77386807384d0",
-  "validation/baseline_benchmarks.json": "6857003491a70dc311a7f0e44bf6bacdd7679863d9d96f8b0a714364da7e977e",
-  "validation/eligible_lots_validation.json": "157d40136e577621476c540c0c8c56abe516f20c98f47c21ae27a1db15adc0ee",
+  "validation/baseline_humming_rows.json": "b1fb776c8ff32cde966cb440d7c46543a800acc963c90b22c44f24cac760fe64",
+  "validation/baseline_benchmarks.json": "0bdf22abc66e048234d256b462295f24dc87f358c335432da8ee898750c77411",
+  "validation/eligible_lots_validation.json": "729be56482dfd04258fd782d02459547cd20f22c84794c3d93a5e34e6bc6c3ea",
   "validation/release_validation_states.json": "3e496ea28bad907f9e005d507b192c0a16b6cc921752d7d0878a95e09e875603",
   "validation/e056_city_range_bins.json": "71369f916a66585c69f84b50e0689ba06968754593cc6e3982596ff37db0bf4f",
   "validation/sigma_calibration.json": "147d221cb07f9b655accce93af50f740d5ebcc7efc168b063c4cb2e48c688cfd",
-  "validation/calibration_card.json": "5d0251745af8aa4358747eff3111f82a2815e00d9876c6aa147a2705657077c8",
-  "validation/retrocasts/fresh_cases.json": "de9fb0db2ffae3d3af9f01ad17187ca0d130ad104db69a4e6b765567411fa781",
+  "validation/calibration_card.json": "da192690da8dbe168bbb69a182c8697a93d0d98d2a82d3210cc891c79f599a02",
+  "validation/retrocasts/fresh_cases.json": "e1ee719a916db1f8b189f7b4cf1525d20ad021671ddd679813d293e140949de5",
   "validation/sensitivity_sobol.json": "13490f23cf9a2e50a63ca5c9c358f0a7a6960b651c2547d1989c3109216eaad7",
   "validation/stress_tests.json": "255fe352a024949d73d1dbf9d8759fcdca9c66a4b5197223719873a7803f17fb",
   "validation/locked_test_set.json": "9bf9adc3abf94eccc5b0b34d9e24b3c903db0add6c207671abda994cdba01433",
   "validation/experiments/e107/results.json": "810ef76a950d7f3d803f200796a1f6e5a73a59700a087e0fd3176bda464a5656",
   "validation/e056_city_quantiles.json": "8c939fee1b2fff81486f1d7c0eea0513e6a5ed4d1a2c90c8ef809d93643b5b8c",
-  "validation/baseline_cycle_bias.json": "fac417529bea7187bb57a3ce04791b139c2e2f3e243f0db45cf49638801e9932",
-  "validation/experiments/e108c/power.json": "dc64480cd8805d61c25cfa01f1835fbc7423ea06dd635ba3a26074a3bfce03db",
+  "validation/baseline_cycle_bias.json": "30dc3cd729515129622ad2eabb620ca407608023cebef5945f49cae2689844af",
+  "validation/experiments/e108c/power.json": "6eaf7328430e6d4ab4afacd5e6f6d99c915d097070dd29d22aace8502f54dc90",
   "validation/experiments/e107/diagnosis.json": "0bc42f7f13252a3f64536ad3576089ff4c2385b75a9abb59deee2497fd1ee020",
   "validation/retrocasts/ca_adu_2017/quantiles.json": "89d20e62de021a4de3f8f6b36733a6b3457974e2a1140ff8f8a846bb09843f00",
   "validation/retrocasts/mpls_2040_2019/quantiles.json": "ca1bd641c538dbe977a96e8954cef3b1651eb927b008b0e1bc201eef488d8b72",

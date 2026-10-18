@@ -54,6 +54,10 @@ VARIABLE_CMD = {
     "pipeline/e105_anchor.py": "cmd = node cli/baseline-backtest.ts or node cli/run.ts (retrocast.run_command) (offline)",
     "pipeline/e115_centre.py": "cmd = node cli/run.ts (retrocast.run_command, or the headline runs) (offline)",
     "pipeline/litbench.py": "cmd = node cli/run.ts (offline)",
+    "pipeline/e117_family.py": "cmd = retrocast.run_command() or node cli/run.ts headlines (offline)",
+    "pipeline/e119_lots.py": "cmd = node cli/run.ts headlines or retrocast.run_command() + --lot-state-pooling (offline)",
+    "pipeline/e122_migration.py": "cmd = node cli/baseline-backtest.ts, retrocast.run_command() or node cli/run.ts (offline); its Census "
+                                  "and IRS fetches use pipeline.http.download",
     "pipeline/retrocast.py": "c = run_command() (node cli/run.ts, offline); _run(cmd) runs git (local commands) and OTS_CMD, the listed third-party client",
     "pipeline/retrocast_quantiles.py": "c = the prereg's 'node cli/run.ts ...' reproduce command, run in a git-archive copy (offline)",
     "districts/profile.py": "python -c timing wrapper (resource + subprocess.run(argv)) around python -m districts.build, which fetches through pipeline.http",

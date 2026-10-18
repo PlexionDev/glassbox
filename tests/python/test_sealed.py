@@ -17,14 +17,12 @@ FRESH = json.loads((ROOT / "validation/retrocasts/fresh_cases.json").read_text()
 # Readers of the county permit table that are not back-tests or fits, with the reason. Every other reader must load
 # through the seal helpers (pipeline/sealed.py, cli/sealed.ts) or be the baseline back-test (sealed by default).
 NOT_A_FIT = {
-    "cli/run.ts": "the production forecast for one state (not a fit across counties; open question in D-087)",
-    "cli/calibrate-sigma.ts": "California counties only",
+    "cli/run.ts": "the production forecast for one state; sealing it moves WA, NC and MI and stops MT (D-151 trial), so it is held for a pre-registered decision (D-087 open question)",
     "cli/adu-transfer.ts": "California fit; Oregon and New Hampshire comparison (loads every state, uses those three)",
-    "pipeline/diagnostics.py": "California counties only (plots)",
-    "pipeline/cost_floor_check.py": "named Pennsylvania counties only (a check, not a fit)",
-    "pipeline/value_gap_check.py": "descriptive check for the run states given on the command line (PA, NH in use); not a fit",
     "pipeline/retrocast.py": "as-of builds copy the table; refits call the back-test, which drops sealed rows",
     "cli/golden.ts": "golden outputs (production runs)",
+    "pipeline/e122_migration.py": "passes the early-permit file path to cli/baseline-backtest.ts, which drops sealed county-years at load; reads no permit value itself",
+    "pipeline/e117_diagnosis.py": "hashes the city pool file (a refit's back-test input, sealed places already out); its values reach only the back-test, which drops sealed rows",
     "pipeline/cycle_bias.py": "passes the table's path to the back-test, which drops sealed rows at load (D-087; its rows record sealed_excluded); reads the back-test's rows only",
     "pipeline/e105_anchor.py": "passes the table's path to the back-test, which drops sealed rows; fits read its rows only; its cli/run.ts runs are the six unsealed tuning cases (SEALED_NEVER guard) and PA/NH production",
 }
@@ -165,3 +163,41 @@ def test_e105_diagnosis_builds_state_sums_only_through_the_guard():
     src = (ROOT / "pipeline/e105_diagnosis.py").read_text()
     assert "read_county_permits(" in src and "drop_sealed(" in src and "st_sum = state_sums(H, origins)" in src
     assert src.count("defaultdict(lambda: [0.0, 0.0])") == 1  # only inside state_sums
+
+
+def _county_years():
+    return pl.DataFrame({"geoid": ["26081", "26081", "26001", "37183", "37183", "06001", "30031"],
+                         "year": [2017, 2019, 2019, 2020, 2021, 2019, 2024], "units_total": [1.0, 10.0**9, 3.0, 5.0, 10.0**9, 7.0, 10.0**9]})
+
+
+def test_d151_every_aggregate_level_excludes_sealed_county_years_by_default():
+    df = _county_years()
+    nat = dict(S.national_totals(df, ["units_total"]).iter_rows())
+    assert nat == {2017: 1.0, 2019: 10.0, 2020: 5.0}  # Kent 2019, Wake 2021, Montana 2024 out; no 2021 or 2024 row left
+    st = {(r[0], r[1]): r[2] for r in S.state_totals(df, ["units_total"]).iter_rows()}
+    assert st == {("06", 2019): 7.0, ("26", 2017): 1.0, ("26", 2019): 3.0, ("37", 2020): 5.0}
+    reg = {(r[0], r[1]): r[2] for r in S.regional_totals(df, {"26": "midwest", "37": "south", "06": "west", "30": "west"}, ["units_total"]).iter_rows()}
+    assert reg == {("midwest", 2017): 1.0, ("midwest", 2019): 3.0, ("south", 2020): 5.0, ("west", 2019): 7.0}
+    assert S.national_totals(df, ["units_total"], by_year=False).item() == 16.0
+
+
+def test_d151_opting_out_needs_a_reason_and_is_logged(tmp_path, monkeypatch):
+    monkeypatch.setattr(S, "OPTOUT_LOG", tmp_path / "optouts.jsonl")
+    with pytest.raises(SystemExit, match="explicit reason"):
+        S.national_totals(_county_years(), ["units_total"], include_sealed=True)
+    tot = S.national_totals(_county_years(), ["units_total"], by_year=False, include_sealed=True, reason="test: reproduce a pre-D-087 file")
+    assert tot.item() > 10.0**9
+    rec = json.loads((tmp_path / "optouts.jsonl").read_text().splitlines()[-1])
+    assert rec["what"] == "national aggregate" and rec["reason"].startswith("test:")
+    with pytest.raises(SystemExit, match="explicit reason"):
+        S.read_county_permits(tmp_path / "missing.parquet", include_sealed=True)
+
+
+def test_d151_read_county_permits_opt_out_keeps_sealed_rows_and_logs(tmp_path, monkeypatch):
+    monkeypatch.setattr(S, "OPTOUT_LOG", tmp_path / "optouts.jsonl")
+    f = tmp_path / "permits_county_annual.parquet"
+    pl.DataFrame({"geoid": ["26081", "26081", "42003"], "year": [2017, 2019, 2019], "units_total": [1, 10**9, 3]}).write_parquet(f)
+    assert S.read_county_permits(f, columns=["units_total"])["units_total"].to_list() == [1, 3]
+    got = S.read_county_permits(f, columns=["units_total"], include_sealed=True, reason="test: audit")
+    assert got["units_total"].to_list() == [1, 10**9, 3]
+    assert json.loads((tmp_path / "optouts.jsonl").read_text().splitlines()[-1])["reason"] == "test: audit"

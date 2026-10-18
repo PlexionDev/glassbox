@@ -276,6 +276,9 @@ def test_e108c_formulas_and_original_rule_text(made):
     assert med == 0.0 and ci[0] <= 0 <= ci[1]
     power = json.loads((ROOT / "validation/experiments/e108c/power.json").read_text())
     assert power["reproduces_e107"] and {r["row"] for r in power["rows"] if r["kind"] == "pool"} >= {"pool: adu", "pool: missing_middle", "pool: lot_size"}
+    for r in power["rows"]:  # both bases in the experiment file; the placebo-distribution MDE governs (Paul, 2026-10-18)
+        assert r["powered"] == (r["expected_over_mde_placebo"] >= 1) and r["powered_diagnostic"] == (r["expected_over_mde"] >= 1)
+    assert power["c_met"] and not power["c_met_diagnostic"] and power["powered_rows"] == []
     c7 = json.loads((made / "humming.json").read_text())["criteria"][6]
     orig = next(p for p in c7["parts"] if p["part"].startswith("original rule"))
     assert orig["value"].startswith("original rule: not met, underpowered (expected effects 13–54% of the placebo-distribution MDE in 6 of 6 "

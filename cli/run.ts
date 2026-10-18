@@ -39,6 +39,9 @@ import {
   applyConditions,
   conditionMultipliers,
   eligibleLots,
+  type EligibilitySettings,
+  makeRng,
+  sample,
   roomShareCentral,
   zoningShare,
   estimatePersistence,
@@ -225,6 +228,9 @@ const { values } = parseArgs({ options: {
   // recent level, model/src/baseline.ts centre "median"); overrides assumptions/baseline.yaml's centre_on_median entry
   // (1 = median) and enters the run ID. Absent (and no entry) = mean.
   "baseline-centre": { type: "string" },
+  // E-119 (D-153): eligible-lot ranges with a between-state term and partial pooling (on) or the pooled
+  // hide-one-county errors (off); overrides assumptions/eligibility.yaml's eligible_lot_state_pooling entry if present
+  "lot-state-pooling": { type: "string" },
   // Overlay file name inside --refit (default overlay.yaml); retrocasts use a second one for a diagnostic run.
   overlay: { type: "string", default: "overlay.yaml" },
   // Bill overlays (bills/, D-093). Municipalities a reform excludes, as <7-digit place>:<5-digit county>, comma-separated
@@ -633,7 +639,7 @@ async function main(): Promise<void> {
   // E-045: costs vs values at mid-forecast, for the scenarios priced against a reference place (1 at the default drift).
   const costFactorMid = (1 + drift0 / 100) ** (conditionsFor(shift0, drift0).yearsToFirstReport + (v(base, "horizon_years") - 1) / 2);
 
-  type Over = Partial<{ fit: number; cap: number; damping: number; shift: number; drift: number; rangeErrors: (g: string) => Float64Array | undefined }>;
+  type Over = Partial<{ fit: number; cap: number; damping: number; shift: number; drift: number; rangeErrors: (g: string) => Float64Array | undefined; place: boolean }>;
   // Baseline range width from back-test errors by county type (E-036; validation/baseline_range_errors.json).
   const landForRange = new Map((await read<LandRow>("county_land_area", ["geoid", "land_sqmi"])).map((r) => [r.geoid, r.land_sqmi]));
   const rangeFile = existsSync(RANGE_ERRORS_PATH)
@@ -649,8 +655,10 @@ async function main(): Promise<void> {
   const rangeErrors = rangeFile ? (g0: string) => rangeByType.get(countyType(g0 === values.place ? values["place-county"]! : g0)) : undefined; // a place takes its county's type
   // E-105 recent-level anchor (model/src/baseline.ts BaselineSettings.anchor): --baseline-anchor, else the anchor_*
   // entries of assumptions/baseline.yaml when present, else none. Drift by the county's type (a place takes its county's).
-  const anchorParams = ((): { weight: number; pooling_k: number; drift?: Record<string, number> } | undefined => {
-    if (values["baseline-anchor"]) return (JSON.parse(readFileSync(values["baseline-anchor"], "utf8")) as { all: { weight: number; pooling_k: number; drift?: Record<string, number> } }).all;
+  // E-122 (D-156): drift_state {state FIPS: annual log drift} in the file adds a state drift (every county and city series of the state).
+  type AnchorJ = { weight: number; pooling_k: number; drift?: Record<string, number>; drift_state?: Record<string, number> };
+  const anchorParams = ((): AnchorJ | undefined => {
+    if (values["baseline-anchor"]) return (JSON.parse(readFileSync(values["baseline-anchor"], "utf8")) as { all: AnchorJ }).all;
     const has = (id: string) => base.parameters.some((q) => q.id === id);
     if (!has("anchor_weight")) return undefined;
     const drift = ["rural", "suburban", "urban"].every((t) => has(`anchor_drift_${t}`))
@@ -658,7 +666,20 @@ async function main(): Promise<void> {
     return { weight: v(base, "anchor_weight"), pooling_k: v(base, "anchor_pooling_k"), ...(drift ? { drift } : {}) };
   })();
   const anchorSetting = anchorParams ? { weight: anchorParams.weight, poolingK: anchorParams.pooling_k,
-    drift: anchorParams.drift ? (g0: string) => anchorParams.drift![countyType(g0 === values.place ? values["place-county"]! : g0)] ?? 0 : undefined } : undefined;
+    drift: anchorParams.drift || anchorParams.drift_state
+      ? (g0: string) => (anchorParams.drift?.[countyType(g0 === values.place ? values["place-county"]! : g0)] ?? 0) + (anchorParams.drift_state?.[stateFips] ?? 0)
+      : undefined } : undefined;
+  // E-117 (D-150): city series (a --place run's own permit history) may carry their own anchor weight, set by the city
+  // series' out-of-sample evidence: "place" in the --baseline-anchor file, else anchor_weight_place in
+  // assumptions/baseline.yaml; absent = the county setting (as in E-105). Same mechanism; only the weight differs by family.
+  // A --baseline-anchor file without a "place" entry falls back to the yaml entry. Without any place weight, city series
+  // take the county weight with no share pull (pooling_k 0), as the back-test's --geography place does.
+  const anchorPlaceP = ((): { weight: number; pooling_k?: number } | undefined => {
+    const fromFile = values["baseline-anchor"] ? (JSON.parse(readFileSync(values["baseline-anchor"], "utf8")) as { place?: { weight: number; pooling_k?: number } }).place : undefined;
+    if (fromFile) return fromFile;
+    return base.parameters.some((q) => q.id === "anchor_weight_place") ? { weight: v(base, "anchor_weight_place") } : undefined;
+  })();
+  const anchorPlace = anchorSetting ? { ...anchorSetting, weight: anchorPlaceP?.weight ?? anchorSetting.weight, poolingK: anchorPlaceP?.pooling_k ?? 0 } : undefined;
   const centreSetting = ((): "mean" | "median" => {
     const c = values["baseline-centre"];
     if (c !== undefined) { if (c !== "mean" && c !== "median") throw new Error("--baseline-centre must be mean or median"); return c; }
@@ -678,7 +699,7 @@ async function main(): Promise<void> {
       persistence: rhoDist(fit === fit0 ? persistence.rho : estimatePersistence(inp, fit).rho),
       draws: D,
       seed,
-      rangeErrors: over.rangeErrors ?? rangeErrors, rangeIndependence: v(base, "range_independence"), anchor: anchorSetting, centre: centreSetting,
+      rangeErrors: over.rangeErrors ?? rangeErrors, rangeIndependence: v(base, "range_independence"), anchor: over.place ? anchorPlace : anchorSetting, centre: centreSetting,
     }, { keepCountyYearDraws: true });
     const mult = conditionMultipliers(conditionsFor(over.shift ?? shift0, over.drift ?? drift0), {
       shareNow: get(p, "share_penciling_now"), sigma: get(p, "yield_dispersion"), premium: get(p, "risk_premium_small_builder"),
@@ -769,7 +790,8 @@ async function main(): Promise<void> {
   const elig = file("eligibility");
   type ErrRow = { class: "rural" | "suburban" | "urban"; error: number };
   const validation = JSON.parse(readFileSync("validation/eligible_lots_validation.json", "utf8")) as {
-    lot_count: { coefficients: number[]; errors: ErrRow[]; chosen: string };
+    lot_count: { coefficients: number[]; errors: ErrRow[]; chosen: string;
+      state_pooling?: { between_state_variance: number; states: Record<string, { fips: string; shift: number; variance: number }>; within_errors: ErrRow[] } };
     lot_room: { coefficients: number[]; errors: ErrRow[] };
   };
   const byClass = (errs: ErrRow[]) => ({
@@ -789,6 +811,23 @@ async function main(): Promise<void> {
       const known = b.lt_0115 + b.b0115_025 + b.b025_1 + b.b1_10 + b.ge_10;
       return known >= 0.8 * t.sf_parcels! ? [[t.geoid, 1 - b.lt_0115 / known] as [string, number]] : [];
     }));
+  // E-119: state pooling on or off (flag, else the assumption entry if present; off when absent).
+  const lotPooling = ((): boolean => {
+    const f = values["lot-state-pooling"];
+    if (f !== undefined) { if (f !== "on" && f !== "off") throw new Error("--lot-state-pooling must be on or off"); return f === "on"; }
+    return elig.parameters.some((q) => q.id === "eligible_lot_state_pooling") && v(elig, "eligible_lot_state_pooling") === 1;
+  })();
+  const statePooling = ((): EligibilitySettings["statePooling"] => {
+    if (!lotPooling) return undefined;
+    const sp = validation.lot_count.state_pooling;
+    if (!sp) throw new Error("validation/eligible_lots_validation.json has no lot_count.state_pooling — run `make validate`");
+    const own = Object.values(sp.states).find((x) => x.fips === stateFips);
+    // One state-shift draw per draw index, shared by all the state's counties (E-119 amendment, D-153).
+    const zRng = makeRng((seed + 104729) >>> 0);
+    const z = new Float64Array(draws);
+    for (let d = 0; d < draws; d++) z[d] = sample({ type: "normal", mean: 0, sd: 1 }, 0, zRng);
+    return { shift: own?.shift ?? 0, variance: own?.variance ?? sp.between_state_variance, withinErrorsByClass: byClass(sp.within_errors), z };
+  })();
   const special = param(elig, "eligible_special_case_factor").distribution as { type: "uniform"; min: number; max: number };
   // Lot-room model: intercept, ln(density) and, when the chosen model has it, the pre-1940 share (else 0).
   const rc = [...validation.lot_room.coefficients, 0, 0].slice(0, 3);
@@ -802,6 +841,7 @@ async function main(): Promise<void> {
     specialCaseFactor: { min: special.min, max: special.max },
     roomCoefficients: [rc[0]!, rc[1]!, rc[2]!] as [number, number, number],
     roomErrorsByClass: byClass(validation.lot_room.errors),
+    ...(statePooling ? { statePooling } : {}),
   };
   // The validated lot-count model: one ratio ("constant") or one per density class ("density_class": b0, +suburban, +urban).
   const b = validation.lot_count.coefficients, perClass = validation.lot_count.chosen === "density_class";
@@ -1576,7 +1616,7 @@ async function main(): Promise<void> {
     const pin = alignCounties(prows.map((r) => ({ geoid: pg, name: r.place_name, year: Number(r.year), units: num(r.units_total) })), fit0);
     if (pin.input.counties.length === 0) throw new Error(`--place ${pg}: permit history has missing years ${pin.excluded[0]?.missingYears.join(", ")}`);
     if (pin.input.years[pin.input.years.length - 1] !== lastYear) throw new Error(`--place ${pg}: place history ends ${pin.input.years.at(-1)}, county data ${lastYear}`);
-    const pb = runBase(pin.input, draws, params);
+    const pb = runBase(pin.input, draws, params, { place: true });
     const pa = acs.get(pg), ca = acs.get(cg);
     if (!pa?.units_1_detached || !ca?.units_1_detached) throw new Error(`--place ${pg}: ACS single-family detached homes missing for the place or county`);
     const share = Math.min(1, pa.units_1_detached / ca.units_1_detached);
@@ -1596,7 +1636,7 @@ async function main(): Promise<void> {
       const p1Path = REFIT ? `${REFIT}/place_1_range_errors.json` : undefined;
       const p1 = p1Path && existsSync(p1Path) ? Float64Array.from((JSON.parse(readFileSync(p1Path, "utf8")) as { by_type: { place_1: { errors: number[] } } }).by_type.place_1.errors) : undefined;
       if (asOf && !p1) throw new Error(`--place-structure 1 as of a past date needs ${p1Path} (python -m pipeline.retrocast refit <case>)`);
-      const sb = runBase(sin.input, draws, params, p1 ? { rangeErrors: () => p1 } : {});
+      const sb = runBase(sin.input, draws, params, p1 ? { rangeErrors: () => p1, place: true } : { place: true });
       const lsGross = Float64Array.from(lotSize!.grossNetOfSubstitutionCountyTotalDraws[ci]!, (x) => x * share);
       const lsGrossAll = Float64Array.from(lotSize!.grossCountyTotalDraws[ci]!, (x) => x * share);
       const withReform = Float64Array.from({ length: draws }, (_, d) => sb.stateTotalDraws[d]! + lsGross[d]!);
@@ -1616,7 +1656,7 @@ async function main(): Promise<void> {
       const p24Path = REFIT ? `${REFIT}/place_2_4_range_errors.json` : undefined;
       const p24 = p24Path && existsSync(p24Path) ? Float64Array.from((JSON.parse(readFileSync(p24Path, "utf8")) as { by_type: { place_2_4: { errors: number[] } } }).by_type.place_2_4.errors) : undefined;
       if (asOf && !p24) throw new Error(`--place-structure as of a past date needs ${p24Path} (python -m pipeline.retrocast refit <case>)`);
-      const sb = runBase(sin.input, draws, params, p24 ? { rangeErrors: () => p24 } : {});
+      const sb = runBase(sin.input, draws, params, p24 ? { rangeErrors: () => p24, place: true } : { place: true });
       const countyBase = Float64Array.from({ length: draws }, (_, d) => baseline.countyYearDraws![ci]!.reduce((t, y) => t + y[d]!, 0));
       const share2 = contexts[ci]!.shareMultiUnit;
       // Units in the new buildings, less the projects that would have happened anyway (already in the fitted baseline).
@@ -2256,7 +2296,7 @@ async function main(): Promise<void> {
   const drawFlags = (values.draws ? ` --draws ${draws}` : "") + (values["sensitivity-draws"] ? ` --sensitivity-draws ${SENSITIVITY_DRAWS}` : "") + pins.map(([id, x]) => ` --set ${id}=${x}`).join("") + (values["demand-shock"] ? ` --demand-shock ${values["demand-shock"]}` : "") + (values["credit-shock"] ? ` --credit-shock ${values["credit-shock"]}` : "")
     + (asOf ? ` --as-of ${asOf.as_of_date} --data-dir ${relative(process.cwd(), resolve(DATA))} --refit ${relative(process.cwd(), resolve(REFIT!))}` : REFIT ? ` --refit ${relative(process.cwd(), resolve(REFIT))}` : "") + (values.place ? ` --place ${values.place} --place-county ${values["place-county"]}` : "") + (PLACE_OTHER_COUNTIES.length ? ` --place-other-counties ${PLACE_OTHER_COUNTIES.join(",")} --place-primary-share ${values["place-primary-share"]}` : "")
     + (values["place-structure"] ? ` --place-structure ${values["place-structure"]}` : "") + (values["place-components"] !== "missing_middle,parking" ? ` --place-components ${values["place-components"]}` : "") + (values["score-years"] ? ` --score-years ${values["score-years"]}` : "") + (values["score-weights"] ? ` --score-weights ${values["score-weights"]}` : "") + (values.overlay !== "overlay.yaml" ? ` --overlay ${values.overlay}` : "")
-    + (values["lot-size"] ? ` --lot-size ${values["lot-size"]}` : "") + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "") + (CBR ? ` --commercial-by-right ${CBR}` : "") + (LSC ? ` --lot-size-cap ${LSC}` : "") + (ACL ? ` --approval-clock ${ACL}` : "") + (SST ? ` --single-stair ${SST}` : "") + (MHL ? ` --manufactured ${MHL}` : "") + (values["without-placements-line"] ? " --without-placements-line" : "") + (LIHTC_ON ? ` --lihtc-line${values["lihtc-line-file"] ? ` --lihtc-line-file ${values["lihtc-line-file"]}` : ""}` : "") + (OCV ? ` --office-conversion ${OCV}` : "") + (OCV && OCL.length ? ` --office-conversion-layers ${OCL.join(",")}` : "") + (values["baseline-anchor"] ? ` --baseline-anchor ${values["baseline-anchor"]}` : "") + (values["baseline-centre"] ? ` --baseline-centre ${values["baseline-centre"]}` : "");
+    + (values["lot-size"] ? ` --lot-size ${values["lot-size"]}` : "") + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "") + (CBR ? ` --commercial-by-right ${CBR}` : "") + (LSC ? ` --lot-size-cap ${LSC}` : "") + (ACL ? ` --approval-clock ${ACL}` : "") + (SST ? ` --single-stair ${SST}` : "") + (MHL ? ` --manufactured ${MHL}` : "") + (values["without-placements-line"] ? " --without-placements-line" : "") + (LIHTC_ON ? ` --lihtc-line${values["lihtc-line-file"] ? ` --lihtc-line-file ${values["lihtc-line-file"]}` : ""}` : "") + (OCV ? ` --office-conversion ${OCV}` : "") + (OCV && OCL.length ? ` --office-conversion-layers ${OCL.join(",")}` : "") + (values["baseline-anchor"] ? ` --baseline-anchor ${values["baseline-anchor"]}` : "") + (values["baseline-centre"] ? ` --baseline-centre ${values["baseline-centre"]}` : "") + (values["lot-state-pooling"] ? ` --lot-state-pooling ${values["lot-state-pooling"]}` : "");
   runId.update(drawFlags);
   const command = asOf
     ? `make setup && uv run python -m pipeline.retrocast build ${asOf.case_id} && node cli/run.ts --state ${stateFips}${drawFlags}`
@@ -2269,6 +2309,7 @@ async function main(): Promise<void> {
   if (existsSync(RANGE_ERRORS_PATH)) runId.update(readFileSync(RANGE_ERRORS_PATH)); // shapes the baseline ranges (E-036)
   if (values["baseline-anchor"]) runId.update(readFileSync(values["baseline-anchor"])); // E-105 what-if anchor settings
   if (values["baseline-centre"]) runId.update(`centre:${values["baseline-centre"]}`); // E-115 centre what-if
+  if (values["lot-state-pooling"]) runId.update(`lot-state-pooling:${values["lot-state-pooling"]}`); // E-119 what-if
   if (PLACEMENTS_ON || MHL === "road301") runId.update(readFileSync(MH_PLACEMENTS)); // the placements line (E-088) and the chassis base (E-090)
   if (LIHTC_ON) runId.update(readFileSync(LIHTC_FILE)); // the federal LIHTC expansion line (E-116)
   if (REFIT && existsSync(`${REFIT}/place_2_4_range_errors.json`)) runId.update(readFileSync(`${REFIT}/place_2_4_range_errors.json`));
@@ -2488,7 +2529,8 @@ async function main(): Promise<void> {
     demand_absorption: { method: `1 − λ·excess available vacancy − μ·job decline (BLS QCEW ${JOBS_FROM}–${JOBS_TO}), floored — D-048`, counties: demand },
     zoning_single_family_only_share: { method: "own open zoning layer where available, else drawn from same-state sibling counties (D-045); share by land area", counties: zoning },
     eligible_lots: {
-      method: "parcel counts where usable (high); rural/suburban: ACS detached × validated ratio with that class's validation errors (medium); urban, rowhouse-dominant and dense-core counties: wide ranges (low). Lot room = share of lots ≥ ~5,000 sq ft from density and housing age, used relative to the reference place — D-042, D-046",
+      method: "parcel counts where usable (high); rural/suburban: ACS detached × validated ratio with that class's validation errors (medium); urban, rowhouse-dominant and dense-core counties: wide ranges (low). Lot room = share of lots ≥ ~5,000 sq ft from density and housing age, used relative to the reference place — D-042, D-046"
+        + (statePooling ? `; state pooling (E-119): the state's pooled shift ${statePooling.shift.toFixed(4)} and between-state variance ${statePooling.variance.toFixed(5)} added to within-state errors` : ""),
       reference_lot_room: { adu_reference_california: Number(aduRefRoom.toFixed(3)), missing_middle_reference_portland: Number(mmRefRoom.toFixed(3)) },
       counties: eligibility,
     },

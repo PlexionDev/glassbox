@@ -1,20 +1,20 @@
 # Model scorecard
 
-Generated 2026-10-17T19:57:49 by `make scorecard`. State runs: 42 0570b9131cf9, 33 8697191fe2af. Targets are aims, not promises (docs/TUNING-PROGRAM.md §2); every metric is listed, measured or not.
+Generated 2026-10-17T21:48:32 by `make scorecard`. State runs: 42 ed574c8a9332, 33 1f2445a617ed. Targets are aims, not promises (docs/TUNING-PROGRAM.md §2); every metric is listed, measured or not.
 
 | Area | Metric | Target | Value | Status | Source |
 |---|---|---|---|---|---|
-| Range honesty | Eligible lots: held-out counties inside their 80% range | 70–90% | 0.777 | meets | validation/eligible_lots_validation.json |
+| Range honesty | Eligible lots: held-out counties inside their 80% range (production's state-pooled ranges, E-119) | 70–90% | 0.793 | meets | validation/eligible_lots_validation.json |
 | Range honesty | Lot room: held-out counties inside their 80% range | 70–90% | 0.774 | meets | validation/eligible_lots_validation.json |
 | Range honesty | Releases, owners 65–74 → 75–84: fresh-state counties inside the model range (FL, OH, MN, AZ) | 70–90% | 0.514 | misses | validation/release_validation_states.json |
 | Range honesty | Releases, owners 75+ → 85+: fresh-state counties inside the model range (FL, OH, MN, AZ) | 70–90% | 0.996 | misses | validation/release_validation_states.json |
-| Range honesty | Baseline: actual five-year county permits inside the 80% range (production ranges fitted without the scored origin or any overlapping one; origins 2010, 2011, 2012, 2013, 2014, 2016, 2018, 2019) | 70–90% | 0.721 | meets | validation/baseline_benchmarks.json |
+| Range honesty | Baseline: actual five-year county permits inside the 80% range (production ranges fitted without the scored origin or any overlapping one; origins 2010, 2011, 2012, 2013, 2014, 2016, 2018, 2019) | 70–90% | 0.727 | meets | validation/baseline_benchmarks.json |
 | Range honesty | ADU uptake: held-out counties inside the 80% range | 70–90% | — | not yet measured | Stage A item 1 (uptake ranges per county) |
 | Bias | Eligible lots: median signed log error by county type | within ±10% every type | 0.057 | meets | validation/eligible_lots_validation.json |
 | Bias | ADU uptake (California, hide-one-county): median signed log error by county type | within ±10% every type | 0.268 | misses | validation/sigma_calibration.json |
-| Bias | Baseline: median signed log error by county type (back-test; + = model too low) | within ±10% every type | 0.384 | misses | validation/baseline_benchmarks.json |
-| Component accuracy | Baseline vs simple benchmarks: mean absolute log error, five-year county totals (back-test, SE clustered by state) | beats or ties every benchmark (else say so) | ties avg5, loses last3, beats last1, beats drift, beats trend10 | misses | validation/baseline_benchmarks.json |
-| Component accuracy | Baseline vs simple benchmarks: 80% interval score, five-year county totals (back-test, SE clustered by state) | beats or ties every benchmark (else say so) | ties avg5, ties last3, beats last1, beats drift, beats trend10 | meets | validation/baseline_benchmarks.json |
+| Bias | Baseline: median signed log error by county type (back-test; + = model too low) | within ±10% every type | 0.315 | misses | validation/baseline_benchmarks.json |
+| Component accuracy | Baseline vs simple benchmarks: mean absolute log error, five-year county totals (back-test, SE clustered by state) | beats or ties every benchmark (else say so) | beats avg5, ties last3, beats last1, beats drift, beats trend10 | meets | validation/baseline_benchmarks.json |
+| Component accuracy | Baseline vs simple benchmarks: 80% interval score, five-year county totals (back-test, SE clustered by state) | beats or ties every benchmark (else say so) | ties avg5, beats last3, beats last1, beats drift, beats trend10 | meets | validation/baseline_benchmarks.json |
 | Component accuracy | Eligible lots: typical (median absolute) hide-one-county error | ≤ 6% | 0.049 | meets | validation/eligible_lots_validation.json |
 | Component accuracy | Lot room: typical hide-one-county error (share points) | report with worst cases | 0.023 | reported | validation/eligible_lots_validation.json |
 | Component accuracy | Zoning share (borrowed from siblings): typical hide-one-state error (share points) | report with worst cases | 0.239 | reported | validation/zoning_validation.json |
@@ -27,10 +27,10 @@ Generated 2026-10-17T19:57:49 by `make scorecard`. State runs: 42 0570b9131cf9, 
 | Internal consistency | Golden runs reproduce exactly (same seed = same result) | 100% pass | 10/10 | meets | validation/golden/status_<mode>.json |
 | Internal consistency | Invariants and Σ counties = state (draw level) | 100% pass | see `make test` | reported | tests/model (economic invariants, aggregation tests) |
 | Internal consistency | Σ districts = state | 100% pass | — | not yet measured | Phase 4 (district crosswalks) |
-| Speed | Full state build, command line (production draws, sensitivity panel computed) | PA build < 2 min (Paul, D-064 amendment) | 26.1 | meets | outputs/profile/profile_<fips>.json (`make profile`) |
-| Speed | Live state run (1,000 draws, cached sensitivity panel) | ≤ 5 s | 9.3 | misses | outputs/live/profile_<fips>.json (`node cli/run.ts --live`) |
+| Speed | Full state build, command line (production draws, sensitivity panel computed) | PA build < 2 min (Paul, D-064 amendment) | 25 | meets | outputs/profile/profile_<fips>.json (`make profile`) |
+| Speed | Live state run (1,000 draws, cached sensitivity panel) | ≤ 5 s | 7.8 | misses | outputs/live/profile_<fips>.json (`node cli/run.ts --live`) |
 | Speed | Slider recompute: one scenario after moving one assumption (live draws, caches warm) | ≤ 300 ms (stretch ≤ 100 ms) | 74 | meets | outputs/live/profile_<fips>.json |
 | Internal consistency | Stress tests: outputs move the right way and stay plausible (PA, NH) | 100% pass | 14/14 | meets | validation/stress_tests.md |
 | All-states health | Every scenario × every state runs with no impossible values (live draws) | 51/51 | 51/51 | meets | validation/all_states_health.json (`make all-states`) |
 
-Summary: 14 meets, 6 misses, 5 reported, 3 not yet measured.
+Summary: 15 meets, 5 misses, 5 reported, 3 not yet measured.
