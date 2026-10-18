@@ -26,6 +26,7 @@ NOT_A_FIT = {
     "pipeline/retrocast.py": "as-of builds copy the table; refits call the back-test, which drops sealed rows",
     "cli/golden.ts": "golden outputs (production runs)",
     "pipeline/cycle_bias.py": "passes the table's path to the back-test, which drops sealed rows at load (D-087; its rows record sealed_excluded); reads the back-test's rows only",
+    "pipeline/e121_price_cost.py": "load_permits drops sealed county-years at load (drop_sealed) and every market or state sum passes assert_unsealed_years; case_origin reads only the as-of tables' last year; back-test runs drop sealed rows at load; its cli/run.ts runs are the six unsealed tuning cases (SEALED_NEVER guard) and PA/NH production",
     "pipeline/e105_anchor.py": "passes the table's path to the back-test, which drops sealed rows; fits read its rows only; its cli/run.ts runs are the six unsealed tuning cases (SEALED_NEVER guard) and PA/NH production",
 }
 SEAL_CALLS = re.compile(r"read_county_permits|drop_sealed|assert_no_sealed|dropSealed")
