@@ -3603,7 +3603,30 @@
    "disclosures": "Not blind: E-062 scored the same mechanism (2026-10-16) and E-105 scored C1, which includes it, before this registration; E-115 exists because Paul ruled on E-105 (C1 not adopted; centring alone to be tested with E-105's gates). E-105's G5 and G4 tolerance carried over unchanged. Back-test widths come from the production (mean-centred) calibration input, as in E-105; E-062 used a re-centred one. G4 uses each case's committed refit folder (range widths not regenerated).",
    "registered": "2026-10-17",
    "decisions": "D-148",
-   "decision": "pending"
+   "decision": "reject",
+   "before": {
+    "basis": "production, eight E-058 origins, widths leave-one-origin-out (as E-105)",
+    "county_mae": "0.551; vs last-3 -0.017 +/- 0.004 (loses)",
+    "statewide_mae": "0.231; beats last-3 by 0.060 +/- 0.006",
+    "bias": "+0.231; rural +0.207, suburban +0.299, urban +0.384",
+    "coverage_80": "county 0.721, statewide 0.709",
+    "retrocasts_C0": "mean IS/actual 13.07 (today's merged code)",
+    "PA": "136,542 (119,061-167,130)",
+    "NH": "26,790 (21,279-37,520)"
+   },
+   "after": {
+    "county_mae": "0.532; beats last-3 by 0.0026 +/- 0.0012 (G1b pass)",
+    "statewide_mae": "0.209; beats last-3 by 0.082 +/- 0.008 (G1a pass)",
+    "bias": "+0.182 (reduction 0.049, bootstrap SE 0.004); rural +0.151, suburban +0.255, urban +0.309 (G2 FAIL); by year +0.01/+0.11/+0.17/+0.20/+0.24",
+    "coverage_80": "county 0.736, statewide 0.744 (G3 pass)",
+    "interval_score_80": "2.933 -> 2.865",
+    "retrocasts": "mean IS/actual 15.18 = 1.161 x C0 (G4 FAIL: Portland 61.6 -> 73.5, Minneapolis 4.48 -> 5.04, Austin 9.47 -> 9.62, Houston 1.02 -> 1.03; ADU cases unchanged; none leaves its range)",
+    "downturn": "county MAE +0.017 +/- 0.002 (G5 pass)",
+    "PA": "139,255 (121,286-170,552), +2.0%; net homes 164,702 -> 167,404",
+    "NH": "26,918 (21,386-37,650), +0.5%; net homes 26,062 -> 26,194"
+   },
+   "note": "Fails G2 (bias by type) and G4 (retrocast tolerance, 1.161 x against 1.10); passes G1a, G1b (narrowly beats the last-3-year average), G3 and G5. Production, assumptions and golden outputs unchanged; the bias stays disclosed (limit 23, calibration card). The centring correction is the part of C1 that fails G4 (C1 1.160 x): raising city 2-4 unit baselines that were already above their outcomes (Portland, Minneapolis, Austin). D-148. Review notes: C0 passes --baseline-centre mean explicitly (identical behaviour to production, different run IDs); the plain-language bias sentence reads 'about 16%' (log +0.18 = about 16% under, the item's own convention), not Paul's draft 18%; E-105's closed note gained merge and seal-record context in 3924e14 (no result changed).",
+   "closed": "2026-10-17"
   }
  ]
 }

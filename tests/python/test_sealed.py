@@ -156,3 +156,11 @@ def test_backtest_anchor_state_sums_never_use_a_sealed_county_year(tmp_path):
     ja, jb = json.loads((tmp_path / "a.json").read_text()), json.loads((tmp_path / "b.json").read_text())
     assert ja["rows"] and ja["rows"] == jb["rows"] and ja["all"] == jb["all"]
     assert all(r["g"] != "26081" for r in ja["rows"])
+
+
+def test_e105_diagnosis_builds_state_sums_only_through_the_guard():
+    """Structural check on the E-105 slip: the diagnosis loads the table through the seal helpers and forms its state
+    sums only in state_sums (which refuses sealed county-years), never in an inline loop."""
+    src = (ROOT / "pipeline/e105_diagnosis.py").read_text()
+    assert "read_county_permits(" in src and "drop_sealed(" in src and "st_sum = state_sums(H, origins)" in src
+    assert src.count("defaultdict(lambda: [0.0, 0.0])") == 1  # only inside state_sums
