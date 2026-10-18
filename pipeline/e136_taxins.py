@@ -46,6 +46,7 @@ NET_TOL = 0.005  # baseline and net homes: within 0.5%
 EXPECTED = (
     r"^scenarios\[(adu_benchmark|missing_middle_benchmark|tod_benchmark)\]", r"^adu_types_variant", r"^value_gap\.(counties|local_costs|method)",
     r"^hazards", r"^sensitivity", r"^long_range_context", r"^local_implementation", r"^economy_conditions",
+    r"^rent_price_effects",  # D-176 amendment: the report-only block that reads the ADU, missing-middle and TOD increments
 )
 BOOKKEEPING = (r"^run_id", r"^reproduce", r"^assumptions_versions", r"^provenance", r"^model_code")
 
@@ -204,19 +205,15 @@ def cmd_gates(_: argparse.Namespace) -> None:
     import subprocess as sp
     # T1 like for like: both fits on today's data (the committed validation/value_gap_calibration.json predates the current
     # permit table and seal filter: 1,365 candidates, 0.675). Before = base db14329 re-run; after = this code.
-    # T1 as registered: before = the committed file (0.675). The committed file predates today's permit table and seal
-    # filter (1,365 candidates vs 1,364), so the base db14329 re-run on today's data is reported beside it (not gating;
-    # review of E-136: a like-for-like before chosen after results would be a deviation).
+    # T1 (D-176 amendment): before = the calibration regenerated from production at acfb919 (committed with its SHA-256).
     cal_after = load(AFTER / "value_gap_calibration_after.json")
-    cal_rerun = load(BEFORE / "value_gap_calibration_base_rerun.json")
-    cal_before = json.loads(sp.run(["git", "show", "db14329:validation/value_gap_calibration.json"], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
+    cal_before = load(OUT / "t1_baseline_acfb919.json")
     lab, ret, hl = load(OUT / "labels.json"), load(OUT / "retro.json"), load(OUT / "headlines.json")
     g = {}
     # Targets.
     t1b, t1a = cal_before["tuning_hide_one_mae"]["after"], cal_after["tuning_hide_one_mae"]["after"]
     g["T1_calibration"] = {"before": t1b, "after": t1a, "not_worse": t1a <= t1b, "improves": t1a < t1b,
-                           "reported_base_rerun_same_data": cal_rerun["tuning_hide_one_mae"]["after"],
-                           "candidates_registered_before_rerun_after": [cal_before["counties"]["candidates"], cal_rerun["counties"]["candidates"], cal_after["counties"]["candidates"]]}
+                           "candidates_before_after": [cal_before["counties"]["candidates"], cal_after["counties"]["candidates"]]}
     t2b, t2a = lab["42"]["spearman_before"], lab["42"]["spearman_after"]
     g["T2_label_check_PA"] = {"before": t2b, "after": t2a, "not_worse": t2a <= t2b, "improves": t2a < t2b,
                               "NH_reported": {"before": lab["33"]["spearman_before"], "after": lab["33"]["spearman_after"], "n": lab["33"]["n"]}}
@@ -251,7 +248,7 @@ def cmd_gates(_: argparse.Namespace) -> None:
         for s in ("baseline", "net_homes"):
             n3.append({"state": f, "result": s, "before": b[s], "after": a[s], "ok": within(b[s]["p50"], a[s]["p50"], NET_TOL, 0)})
     g["N3_results"] = {"rows": n3, "pass": all(r["ok"] for r in n3)}
-    hb = json.loads(sp.run(["git", "show", "db14329:validation/humming.json"], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
+    hb = json.loads(sp.run(["git", "show", "acfb919:validation/humming.json"], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
     ha = load(ROOT / "validation/humming.json")
     order = {s: i for i, s in enumerate(["met", "not yet measurable", "not met"])}
     sb, sa = {c["id"]: c["status"] for c in hb["criteria"]}, {c["id"]: c["status"] for c in ha["criteria"]}
