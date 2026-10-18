@@ -177,16 +177,35 @@ class Mapper:
         for k, v in stripped.items():
             self.county.setdefault(k, sorted(v)[0][1])
         cand: dict[tuple[str, str], list[tuple[int, float, str]]] = defaultdict(list)
+        raw: list[tuple[str, str, tuple[int, float, str]]] = []
         for r in rows("national_place_by_county2020.txt"):
             g = r["STATEFP"] + r["COUNTYFP"]
             pri = 0 if r["TYPE"].startswith("INCORPORATED") else 1
             cand[(r["STATE"], census_base(r["PLACENAME"]))].append((pri, -jobs10.get(g, 0.0), g))
+            raw.append((r["STATE"], r["PLACENAME"], (pri, -jobs10.get(g, 0.0), g)))
         for r in rows("national_cousub2020.txt"):
             if r["CLASSFP"] == "Z5":  # census county divisions: statistical areas, not places people name
                 continue
             g = r["STATEFP"] + r["COUNTYFP"]
             cand[(r["STATE"], census_base(r["COUSUBNAME"]))].append((2, -jobs10.get(g, 0.0), g))
-        self.city = {k: sorted(v)[0][2] for k, v in cand.items()}
+            raw.append((r["STATE"], r["COUSUBNAME"], (2, -jobs10.get(g, 0.0), g)))
+        # Aliases (amendment before any fit or outcome, E-139): consolidated and statistical names that people shorten,
+        # e.g. 'Nashville-Davidson', 'Lexington-Fayette', 'Louisville/Jefferson County', 'Urban Honolulu', 'Boise City'
+        # -> NASHVILLE, LEXINGTON, LOUISVILLE, HONOLULU, BOISE; used only where the short name is not itself a name.
+        alias: dict[tuple[str, str], list[tuple[int, float, str]]] = defaultdict(list)
+        for stt, name, (p, j, g) in raw:
+            base = census_base(name)
+            shorts = set()
+            if re.search(r"[-/]", name):
+                shorts.add(norm(re.split(r"[-/]", name)[0]))
+            if base.startswith("URBAN "):
+                shorts.add(base[6:])
+            if base.endswith(" CITY"):
+                shorts.add(base[:-5])
+            for sh in shorts:
+                if sh and (stt, sh) not in cand:
+                    alias[(stt, sh)].append((p + 3, j, g))
+        self.city = {k: sorted(v)[0][2] for k, v in {**alias, **cand}.items()}
 
     def __call__(self, city: object, state: object, county: object) -> tuple[str | None, str]:
         s = str(state or "").strip().upper()
@@ -211,8 +230,8 @@ COLS = {
     "case": ["CASE_NUMBER", "CASE_NO", "LCA_CASE_NUMBER"],
     "status": ["CASE_STATUS", "STATUS", "APPROVAL_STATUS", "LCA_CASE_STATUS"],
     "workers": ["TOTAL_WORKER_POSITIONS", "TOTAL_WORKERS", "TOTAL WORKERS", "NBR_IMMIGRANTS"],
-    "city": ["WORKSITE_CITY", "WORKSITE_CITY_1", "CITY_1", "LCA_CASE_WORKLOC1_CITY", "WORKLOC1_CITY"],
-    "state": ["WORKSITE_STATE", "WORKSITE_STATE_1", "STATE_1", "LCA_CASE_WORKLOC1_STATE", "WORKLOC1_STATE"],
+    "city": ["WORKSITE_CITY", "WORKSITE_CITY_1", "CITY_1", "LCA_CASE_WORKLOC1_CITY", "WORK_LOCATION_CITY1", "WORKLOC1_CITY"],
+    "state": ["WORKSITE_STATE", "WORKSITE_STATE_1", "STATE_1", "LCA_CASE_WORKLOC1_STATE", "WORK_LOCATION_STATE1", "WORKLOC1_STATE"],
     "county": ["WORKSITE_COUNTY", "WORKSITE_COUNTY_1"],
 }
 
