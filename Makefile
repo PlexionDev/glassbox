@@ -8,6 +8,7 @@
 #   make validate     cross-validation on the tuning sets: hide-one-county / hide-one-state errors, maps of misses (D-057)
 #   make final-accuracy   score the locked ~20% test set once and publish the accuracy figure (D-057)
 #   make rules-check  the Rules Gate (RULES-GATE.md §4a)
+#   make humming      the eight "humming" criteria from committed validation outputs -> validation/humming.json, docs/HUMMING.md (D-143)
 #   make replicate    outside replication of the E-058 baseline benchmark table from public data (docs/REPLICATION.md; about 4 min on a laptop, mostly download; about 0.47 GB)
 #   make data-flood-national   optional: NFIP flood-insurance aggregates for all 50 states + DC (~550 API pages, ~70 min);
 #                              by default only the demo states (PA, NH) are fetched
@@ -19,7 +20,7 @@
 #   make purge-fema   delete every cached FEMA file and every table built from one (D-055)
 # No API keys are needed for any target.
 
-.PHONY: setup data data-live test app all rules-check validate final-accuracy clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile
+.PHONY: setup data data-live test app all rules-check validate final-accuracy clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -113,6 +114,10 @@ all-states:
 
 profile:
 	node cli/run.ts --state $(or $(STATE),42) --out-dir outputs/profile && cat outputs/profile/profile_$(or $(STATE),42).json
+
+# Humming criteria report (docs/TUNING-PROGRAM.md; D-143): reads committed validation outputs only (seconds).
+humming:
+	uv run --frozen python -m pipeline.humming $(if $(HUMMING_DIR),--out-dir $(HUMMING_DIR),)
 
 experiments:
 	uv run --frozen python -m pipeline.experiments render

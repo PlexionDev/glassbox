@@ -1,9 +1,9 @@
 {
- "generated": "2026-10-17T13:40:21",
+ "generated": "2026-10-17T19:57:49",
  "run_ids": {
-  "42": "ef9fd7a0ed31",
+  "42": "0570b9131cf9",
   "42_counties": 67,
-  "33": "ab99079b3ad3",
+  "33": "8697191fe2af",
   "33_counties": 10
  },
  "rows": [
@@ -464,14 +464,14 @@
   },
   {
    "area": "Component accuracy",
-   "metric": "PA fees: typical hide-one-municipality error (USD per home)",
+   "metric": "Fees: typical hide-one-county error of the pooled fee prior, PA and TX tuning rows (USD per home; E-101)",
    "target": "report with worst cases",
-   "value": 1377,
+   "value": 3956,
    "status": "reported",
    "source": "validation/fee_validation.json",
    "detail": {
-    "n": 4,
-    "note": "Only 6 complete rows (2 per type): errors are indicative, not a distribution"
+    "n": 16,
+    "note": "Few complete rows (5 in Pennsylvania): errors are indicative, not a distribution. Superseded: the D-054 same-type median of complete rows."
    }
   },
   {
@@ -543,16 +543,16 @@
   },
   {
    "area": "Transfer",
-   "metric": "ADU out-of-state ratio (observed ÷ modeled, with the 0.65 transfer factor) within 0.5–2.0",
+   "metric": "ADU out-of-state ratio (observed ÷ modeled, with each state's leave-one-state-out pooled factor (E-100)) within 0.5–2.0",
    "target": "most cases, exceptions stated",
    "value": "3/4",
    "status": "meets",
-   "source": "validation/adu_transfer.json",
+   "source": "validation/adu_transfer.json; validation/experiments/e100/cv.json",
    "detail": {
-    "oregon_2021_2023 not urban (80 place-years)": 1.72,
-    "oregon_2021_2023 urban (82 place-years)": 0.43,
-    "new_hampshire_2020_2022 not urban (8 place-years)": 1.75,
-    "new_hampshire_2020_2022 urban (6 place-years)": 0.69
+    "oregon_2021_2023 not urban (80 place-years)": 1.49,
+    "oregon_2021_2023 urban (82 place-years)": 0.44,
+    "new_hampshire_2020_2022 not urban (8 place-years)": 1.36,
+    "new_hampshire_2020_2022 urban (6 place-years)": 0.98
    }
   },
   {
@@ -607,28 +607,28 @@
    "area": "Speed",
    "metric": "Full state build, command line (production draws, sensitivity panel computed)",
    "target": "PA build < 2 min (Paul, D-064 amendment)",
-   "value": 29.7,
+   "value": 26.1,
    "status": "meets",
    "source": "outputs/profile/profile_<fips>.json (`make profile`)",
    "detail": {
     "42": {
-     "total_s": 29.7,
+     "total_s": 26.1,
      "draws": 5000,
-     "peak_rss_mb": 1063,
+     "peak_rss_mb": 1391,
      "slowest_phase": {
-      "phase": "sensitivity panel (tornado, fit window, variance shares)",
-      "ms": 20439,
-      "heap_mb": 78
+      "phase": "long-range context",
+      "ms": 13051,
+      "heap_mb": 87
      }
     },
     "33": {
-     "total_s": 10.7,
+     "total_s": 17.1,
      "draws": 5000,
-     "peak_rss_mb": 766,
+     "peak_rss_mb": 875,
      "slowest_phase": {
       "phase": "sensitivity panel (tornado, fit window, variance shares)",
-      "ms": 7439,
-      "heap_mb": 104
+      "ms": 8210,
+      "heap_mb": 113
      }
     }
    }
@@ -637,8 +637,8 @@
    "area": "Speed",
    "metric": "Live state run (1,000 draws, cached sensitivity panel)",
    "target": "≤ 5 s",
-   "value": 3.9,
-   "status": "meets",
+   "value": 9.3,
+   "status": "misses",
    "source": "outputs/live/profile_<fips>.json (`node cli/run.ts --live`)",
    "detail": null
   },
@@ -646,25 +646,27 @@
    "area": "Speed",
    "metric": "Slider recompute: one scenario after moving one assumption (live draws, caches warm)",
    "target": "≤ 300 ms (stretch ≤ 100 ms)",
-   "value": 51,
+   "value": 74,
    "status": "meets",
    "source": "outputs/live/profile_<fips>.json",
    "detail": {
     "42": {
-     "adu": 201,
-     "middle": 116,
-     "parking": 71,
-     "tod": 114,
+     "adu": 327,
+     "adu other types": 238,
+     "middle": 127,
+     "parking": 75,
+     "tod": 119,
      "fees": 29,
-     "slider: ADU after moving one assumption": 51
+     "slider: ADU after moving one assumption": 74
     },
     "33": {
-     "adu": 118,
-     "middle": 26,
+     "adu": 129,
+     "adu other types": 83,
+     "middle": 27,
      "parking": 16,
-     "tod": 23,
+     "tod": 24,
      "fees": 6,
-     "slider: ADU after moving one assumption": 25
+     "slider: ADU after moving one assumption": 22
     }
    }
   },

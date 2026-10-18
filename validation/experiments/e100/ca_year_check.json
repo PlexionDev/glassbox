@@ -1,0 +1,41 @@
+{
+ "experiment": "E-100",
+ "check": "California year-ahead: 2022 rows fit, 2023 scored (tuning counties with a 2022 row and ACS inputs, central parameters)",
+ "rule": "PASS if the mean absolute log error ln((observed + 0.5) ÷ (estimate + 0.5)) over the tuning counties is lower shrunk than pooled",
+ "counties": 32,
+ "weight_range": [
+  0.482,
+  1
+ ],
+ "mean_abs_log_error": {
+  "pooled": 0.614,
+  "shrunk": 0.395
+ },
+ "by_type": {
+  "not urban": {
+   "counties": 15,
+   "pooled": 0.753,
+   "shrunk": 0.501
+  },
+  "urban": {
+   "counties": 17,
+   "pooled": 0.492,
+   "shrunk": 0.303
+  }
+ },
+ "pass": true,
+ "year_noise_diagnostic": {
+  "note": "Diagnostic only, NOT in the model: a review-stage year-to-year term tau was withdrawn (Paul, 2026-10-17; to be tested separately, E-106). tau is fitted here from the registered residuals and is IN SAMPLE for the coverage below; coverage_80_registered_form is the model as adopted.",
+  "tau": 0.353,
+  "coverage_80_registered_form": 0.344,
+  "coverage_80_with_tau": 0.844,
+  "mean_abs_log_error_with_tau": {
+   "pooled": 0.614,
+   "shrunk": 0.398
+  },
+  "weight_range_with_tau": [
+   0.415,
+   0.749
+  ]
+ }
+}

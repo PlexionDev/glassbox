@@ -1,15 +1,13 @@
-"""Cross-validation of documented-fee estimates (D-054, D-057).
+"""Cross-validation of the fee estimates the model uses (D-057; estimator since E-101, D-138).
 
-What:   The fee companion gives each county a fee level by county type (urban /
-        suburban / rural). This tests that: each sampled municipality with a
-        COMPLETE fee total is estimated from the other complete tuning rows of
-        its type (median), and the error is recorded; municipalities with only
-        a PARTIAL total (a lower bound) check that the estimate is not below
-        what is already known to be charged. Locked municipalities (~20%) are
-        scored once with --final.
-Caveat: the fee parameters (assumptions/scenarios.yaml fees_now_pa_*) were set
-        from all 16 rows before the lock existed (D-054); the locked rows are
-        therefore not fully independent of the parameters — stated in D-057.
+What:   Since E-101 every county's fee level starts from the pooled fee prior (pipeline/fee_pool.py). This scores that
+        prior on the fee tuning rows: each municipality is estimated by the prior median for its state and county class,
+        refitted without every row of its county (hide-one-county); complete totals give an error in dollars, partial
+        totals (lower bounds) check that the estimate is not below what is already known to be charged. Locked
+        municipalities (~20%) are scored once with --final against a prior fitted on the tuning rows only.
+Caveat: the earlier D-054 class medians (superseded) were set from all 16 rows before the lock existed (D-057). Locked
+        towns' own recorded totals are applied to their own counties at run time (E-101 disclosure), so the locked
+        score measures the prior's estimate for an unsampled town, not the model's county level in those counties.
 Usage:  uv run python -m pipeline.fee_validation [--final]
 """
 
@@ -17,54 +15,45 @@ from __future__ import annotations
 
 import argparse
 import json
-import statistics
+import math
 from pathlib import Path
 
-from pipeline import crossval
+from pipeline import crossval, fee_pool
 
 ROOT = Path(__file__).resolve().parent.parent
-SAMPLE = ROOT / "validation/pa_fee_sample.json"
 OUT = ROOT / "validation/fee_validation.json"
 
 
-def county_type(r: dict) -> str:
-    return "rural" if r["type"].startswith("rural") else r["type"]
+def _record(r: dict, est: float) -> dict:
+    rec = {"municipality": r["unit"], "state": r["state"], "class": r["cls"], "actual": r["total"], "estimate": round(est), "error_usd": round(r["total"] - est)}
+    if r["partial"]:
+        rec["estimate_below_known_lower_bound"] = est < r["total"]
+    return rec
 
 
-def estimate(r: dict, pool: list[dict]) -> float | None:
-    same = [q["total"] for q in pool if q["municipality"] != r["municipality"] and not q["total_is_partial"] and county_type(q) == county_type(r)]
-    return statistics.median(same) if same else None
-
-
-def score(rows: list[dict], pool: list[dict]) -> tuple[list[dict], list[dict]]:
+def score(rows: list[dict], fit_rows: list[dict], hide_county: bool) -> tuple[list[dict], list[dict]]:
     complete, partial = [], []
+    ft_all = None if hide_county else fee_pool.fit(fit_rows)
     for r in rows:
-        est = estimate(r, pool)
-        if est is None:
-            continue
-        rec = {"municipality": r["municipality"], "class": county_type(r), "actual": r["total"], "estimate": round(est), "error_usd": round(r["total"] - est)}
-        if r["total_is_partial"]:
-            rec["estimate_below_known_lower_bound"] = est < r["total"]
-            partial.append(rec)
-        else:
-            complete.append(rec)
+        ft = fee_pool.fit([q for q in fit_rows if q["county"] != r["county"]]) if hide_county else ft_all
+        est = math.exp(fee_pool.level_prior(ft, r["state"], r["cls"])[0])
+        (partial if r["partial"] else complete).append(_record(r, est))
     return complete, partial
 
 
-def validate(final: bool = False) -> dict:
-    rows = json.loads(SAMPLE.read_text())["rows"]
-    tune = crossval.tuning(rows, "fees", key="municipality")
-    crossval.assert_untouched([r["municipality"] for r in tune], "fees")
-    complete, partial = score(tune, tune)
+def validate(final: bool = False, data_dir: Path = ROOT / "data") -> dict:
+    rows = fee_pool.with_classes(fee_pool.raw_rows(), fee_pool.county_classes(data_dir))
+    tune = fee_pool.tuning_rows(rows)
+    complete, partial = score(tune, tune, hide_county=True)
     out = {
-        "method": "D-057: hide-one-municipality; estimate = median of the other complete tuning rows of the same county type; partial totals are lower bounds",
+        "method": "E-101 (D-138): hide-one-county; estimate = median of the pooled fee prior (pipeline/fee_pool.py) for the row's state and county class, refitted without the row's county; partial totals are lower bounds",
         "complete_rows": {"summary": crossval.by_type([dict(e, error=e["error_usd"]) for e in complete]), "errors": complete},
         "partial_rows": {"n": len(partial), "estimate_below_known_lower_bound": sum(p["estimate_below_known_lower_bound"] for p in partial), "rows": partial},
         "locked": "scored once with --final (D-057)",
-        "note": "Only 6 complete rows (2 per type): errors are indicative, not a distribution",
+        "note": "Few complete rows (5 in Pennsylvania): errors are indicative, not a distribution. Superseded: the D-054 same-type median of complete rows.",
     }
     if final:
-        c, p = score(crossval.held_out(rows, "fees", key="municipality"), tune)
+        c, p = score(crossval.held_out(rows, "fees", key="unit"), tune, hide_county=False)
         out["locked"] = {"complete": c, "partial": p}
     return out
 

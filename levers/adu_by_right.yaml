@@ -55,11 +55,12 @@ mechanisms:
       - {kind: parameter, id: adu_construction_months, file: assumptions/scenarios.yaml}
     range: {basis: parameter}
   - mechanism: M5
-    change: Owners take up the option at a rate scaled from California by home values, with a ramp and substitution.
+    change: Owners take up the option at a rate scaled from California by home values, with a ramp and substitution; outside California by a transfer factor pooled by state and county type (E-100).
     direction: raises
     inputs:
       - {kind: parameter, id: adu_uptake_home_value_elasticity, file: assumptions/scenarios.yaml}
       - {kind: parameter, id: adu_transfer_factor_outside_ca, file: assumptions/scenarios.yaml}
+      - {kind: parameter, id: adu_transfer_type_share, file: assumptions/scenarios.yaml}
       - {kind: parameter, id: adu_place_noise_sd, file: assumptions/scenarios.yaml}
       - {kind: parameter, id: adu_ramp_years, file: assumptions/scenarios.yaml}
       - {kind: parameter, id: adu_substitution_share, file: assumptions/scenarios.yaml}

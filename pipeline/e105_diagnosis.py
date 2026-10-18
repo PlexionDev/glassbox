@@ -39,7 +39,7 @@ from pathlib import Path
 
 import polars as pl
 
-from pipeline.sealed import drop_sealed, read_county_permits
+from pipeline.sealed import assert_unsealed_years, drop_sealed, read_county_permits
 
 ROOT = Path(__file__).resolve().parent.parent
 ROWS = ROOT / "outputs/e105/bt_prod_all.json"
@@ -99,6 +99,23 @@ def history() -> dict[tuple[str, int], float]:
     cast = {"year": pl.Int64, "units_total": pl.Float64}
     p = pl.concat([early.cast(cast), cur.cast(cast)])
     return {(g, y): u for g, y, u in p.iter_rows() if u is not None}
+
+
+def state_sums(H: dict[tuple[str, int], float], origins: list[int]) -> dict[tuple[int, str], list[float]]:
+    """Per (origin, state): sums over counties with a full 15-year window of the recent (3-year) and 15-year annual
+    means. Every county-year entering a sum is checked against the seal list (D-087) and the sum refuses one, so a
+    state aggregate can never include a sealed county-year even if H was built without the seal helpers (the E-105
+    slip: a39ed92 built these sums from an unfiltered table)."""
+    st_sum: dict[tuple[int, str], list[float]] = defaultdict(lambda: [0.0, 0.0])
+    for o in origins:
+        for g in sorted({g for (g, _y) in H}):
+            v = [H.get((g, y)) for y in range(o - 14, o + 1)]
+            if any(x is None for x in v):
+                continue
+            assert_unsealed_years(g, range(o - 14, o + 1), f"E-105 state sum, origin {o}")
+            st_sum[(o, g[:2])][0] += sum(v[-3:]) / 3  # type: ignore[arg-type]
+            st_sum[(o, g[:2])][1] += sum(v) / 15  # type: ignore[arg-type]
+    return st_sum
 
 
 def corr(x: list[float], y: list[float]) -> float:
@@ -186,15 +203,7 @@ def main() -> None:
         sig[o] = e
     # Relative to the state: the county's long-run (15-year) share of its state's permits against its recent
     # (3-year) share, and the county's miss net of its state-origin median (the common cycle removed).
-    st_sum: dict[tuple[int, str], list[float]] = defaultdict(lambda: [0.0, 0.0])
-    gs = {(g, s) for (g, _y) in H for s in [g[:2]]}
-    for o in origins:
-        for g, s in gs:
-            lr = mean_hist(g, o - 14, o)
-            if lr is None:
-                continue
-            st_sum[(o, s)][0] += mean_hist(g, o - 2, o)  # type: ignore[operator]
-            st_sum[(o, s)][1] += lr
+    st_sum = state_sums(H, origins)
     rel = {}
     for o in origins:
         x, y = [], []

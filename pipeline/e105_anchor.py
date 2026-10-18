@@ -66,7 +66,7 @@ SEALED_NEVER = {"grand_rapids_housing_now_2018", "raleigh_missing_middle_2021", 
 
 def backtest(origins: list[int], out: Path, anchor: Path | None = None, extra: list[str] | None = None) -> None:
     cmd = ["node", "cli/baseline-backtest.ts", "--origins", ",".join(map(str, origins)), "--early-permits", EP,
-           "--calibrate-from", CAL, "--loo", "--rows", "yes", "--annual-rows", "--row-decimals", "3", "--out", str(out.relative_to(ROOT))]
+           "--calibrate-from", CAL, "--loo", "--rows", "yes", "--annual-rows", "--statewide-pairs", "--row-decimals", "3", "--out", str(out.relative_to(ROOT))]
     if anchor:
         cmd += ["--anchor", str(anchor.relative_to(ROOT))]
     cmd += extra or []

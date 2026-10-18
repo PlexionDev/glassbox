@@ -125,3 +125,34 @@ def test_baseline_backtest_never_uses_a_sealed_county_year(tmp_path):
     r = subprocess.run(["node", "cli/baseline-backtest.ts", "--data-dir", str(a), "--include-sealed", "--out", "validation/__never__/x.json"],
                        cwd=ROOT, capture_output=True, text=True)
     assert r.returncode != 0 and "--include-sealed" in r.stderr
+
+
+def test_e105_state_sums_never_include_a_sealed_county_year():
+    """E-105 slip (a39ed92): a state sum built from an unfiltered table took in Kent's 2018-2020 permits. The sums now
+    refuse any sealed county-year, and with the table loaded through the seal helpers Kent drops out of windows that
+    reach 2018."""
+    from pipeline.e105_diagnosis import state_sums
+    H = {(g, y): 10.0 for g in ("26081", "26001") for y in range(1995, 2021)}
+    with pytest.raises(SystemExit, match="sealed county-years would enter an aggregate"):
+        state_sums(H, [2019])
+    filtered = {k: v for k, v in H.items() if not S.is_sealed(*k)}
+    sums = state_sums(filtered, [2016, 2019])
+    assert sums[(2016, "26")] == [20.0, 20.0]  # both counties: windows 2002-2016 hold no sealed year
+    assert sums[(2019, "26")] == [10.0, 10.0]  # Kent's window reaches 2018: out, never summed
+
+
+def test_backtest_anchor_state_sums_never_use_a_sealed_county_year(tmp_path):
+    """The back-test's E-105 state sums (--anchor-rows rs, lrs) and the anchored candidate do not move when Kent's
+    sealed values change, at an origin whose window reaches the sealed years."""
+    a, b = tmp_path / "a", tmp_path / "b"
+    a.mkdir(), b.mkdir()
+    _write_fixture(a, 10.0**9)
+    _write_fixture(b, 1.0)
+    anchor = tmp_path / "anchor.json"
+    anchor.write_text(json.dumps({"all": {"weight": 1.0, "pooling_k": 200}}))
+    run = lambda d, o: subprocess.run(["node", "cli/baseline-backtest.ts", "--data-dir", str(d), "--origins", "2019", "--draws", "50", "--bootstrap", "20",
+                                        "--rows", "yes", "--anchor-rows", "--anchor", str(anchor), "--out", str(o)], cwd=ROOT, check=True, capture_output=True)
+    run(a, tmp_path / "a.json"), run(b, tmp_path / "b.json")
+    ja, jb = json.loads((tmp_path / "a.json").read_text()), json.loads((tmp_path / "b.json").read_text())
+    assert ja["rows"] and ja["rows"] == jb["rows"] and ja["all"] == jb["all"]
+    assert all(r["g"] != "26081" for r in ja["rows"])

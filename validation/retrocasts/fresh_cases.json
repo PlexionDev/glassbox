@@ -113,6 +113,15 @@
       "used_in_as_of_run": "no: no value recorded or used in any fit; lever 3 parameters cite only cross-city averages, national time series and the Philadelphia, Pittsburgh, Phoenix and Mesa rows (assumptions/levers/approval_clocks.yaml, levers/*.yaml); the lever is off by default and not in any scored forecast",
       "wake_durham_rows_after_reform": "City of Raleigh row pooled over its coverage window (sealed 2021 on inside it, not separable). Review note: an over-broad search during D-118 displayed other cities' Table 2 rows, including Durham city NC (a separate city, partly in sealed Durham County); no Raleigh, Grand Rapids or Spokane row was displayed and no value was recorded",
       "accepted": "Paul, 2026-10-17: verdict 'partially overlapping (pooled), not recoverable' accepted; no case relabelled"
+     },
+     {
+      "fitted_value": "none: E-105 exploration, national annual permit totals printed once",
+      "experiment": "E-105, D-142 (exploration before the diagnosis)",
+      "seen": "2026-10-17, E-105 baseline helper, while checking the county permit table's year coverage: the national sum of units_total by year, 2000-2025, over every county in data/processed (no seal filter) was printed and read. Each national total includes the sealed counties' post-seal years (Kent from 2018, Wake and Durham from 2021, Spokane County from 2022, Montana from 2024). No county, state or case-level figure was printed",
+      "permit_rows": "national totals only (all counties of all states); the sealed counties' share is not separable from them",
+      "verdict": "recorded for Paul's review; not used in any fit, setting or score",
+      "used_in_as_of_run": "no",
+      "wake_durham_rows_after_reform": "2021-2025 inside national totals"
      }
     ],
     "not_exposed": "effect estimation (D-080) leaves Wake and Durham out; city back-test pools leave sealed cities out; no fitted value reads Raleigh city rows",
@@ -255,6 +264,24 @@
       "used_in_as_of_run": "no: no value recorded or used in any fit; lever 3 parameters cite only cross-city averages, national time series and the Philadelphia, Pittsburgh, Phoenix and Mesa rows (assumptions/levers/approval_clocks.yaml, levers/*.yaml); the lever is off by default and not in any scored forecast",
       "kent_rows_after_reform": "City of Grand Rapids row pooled over its coverage window (sealed 2018 on, scored 2019-2023, inside it, not separable)",
       "accepted": "Paul, 2026-10-17: verdict 'partially overlapping (pooled), not recoverable' accepted; no case relabelled"
+     },
+     {
+      "fitted_value": "none: E-105 diagnostic (D-142), county share-reversion correlation; seal slip, fixed before registration",
+      "experiment": "E-105, D-142 (diagnosis committed a39ed92; fixed in 4cfe0c9 before the pre-registration)",
+      "seen": "2026-10-17, E-105 baseline helper. pipeline/e105_diagnosis.py as first committed (a39ed92) loaded the national county permit table with pl.read_parquet instead of the seal helpers and summed, for every state and back-test origin, each county's 3-year and 15-year mean permits; for origins 2018, 2019 and 2020 Michigan's two sums included Kent's 2018-2020 permits. Those sums were computed in memory and used only to form each county's share of its state in one pooled diagnostic (the within-origin correlation of share reversion over about 2,950 counties of all states). No Kent-only value and no Michigan figure (sum, share or correlation) was printed, displayed or read by the helper; only the national pooled correlations per origin were printed and written",
+      "permit_rows": "Kent 2018, 2019, 2020 (units_total) inside Michigan's state sums at origins 2018-2020; Kent itself was not a scored row (the back-test drops sealed county-years at load)",
+      "verdict": "fixed before registration: the diagnosis now loads through pipeline/sealed.py and its state sums refuse any sealed county-year (pipeline/sealed.py assert_unsealed_years; tests/python/test_sealed.py). The only effect on any committed figure was 0.001 on one pooled figure (the 2018 origin's national correlation, 0.374 -> 0.375); no fitted setting, candidate or score used it",
+      "used_in_as_of_run": "no",
+      "kent_rows_after_reform": "2018-2020 (summed in memory, never printed)"
+     },
+     {
+      "fitted_value": "none: E-105 exploration, national annual permit totals printed once",
+      "experiment": "E-105, D-142 (exploration before the diagnosis)",
+      "seen": "2026-10-17, E-105 baseline helper, while checking the county permit table's year coverage: the national sum of units_total by year, 2000-2025, over every county in data/processed (no seal filter) was printed and read. Each national total includes the sealed counties' post-seal years (Kent from 2018, Wake and Durham from 2021, Spokane County from 2022, Montana from 2024). No county, state or case-level figure was printed",
+      "permit_rows": "national totals only (all counties of all states); the sealed counties' share is not separable from them",
+      "verdict": "recorded for Paul's review; not used in any fit, setting or score",
+      "used_in_as_of_run": "no",
+      "kent_rows_after_reform": "2018-2025 inside national totals"
      }
     ],
     "not_exposed": "effect estimation (D-080) leaves Michigan out; city back-test pools leave sealed cities out; the case's own range widths come from its as-of refit (origins 2007-2012)",
@@ -341,7 +368,7 @@
   "treatment_window": "Enforceable from about 2024-09-03, not 2024-01-01. Latest complete annual permit data today: 2025 (BPS, released May 2026) — about 16 months of enforceable law, one full calendar year."
  },
  "montana_scoring_note": "A five-year forecast cannot be scored on one calendar year of enforceable law; a score now would test only the first ramp year. Both Montana cases become scorable on a two-year window (2025–2026) once BPS publishes 2026 annual data (about May 2027), if the freeze date allows; their outcome data stay unopened until then and until pre-registration.",
- "disclosure": "The national county permit table (data/processed, BPS through 2025) holds rows for every county, including Spokane County, Montana's counties and Wake and Durham counties (Raleigh) after their reforms; it is processed in bulk for all-states health checks, and no row for these places after their reform dates has been read, summarised or plotted. As-of builds cut every table at the cutoff, and city permit files are downloaded only up to it. Correction (2026-10-16): Spokane's post-reform middle-housing share of permits (2020–2025) was read on 2026-10-14 and cited in the production assumption mm_ramp_years, before Spokane was chosen; its 'outcomes unopened' status was therefore wrong (see its status). Kent County (26081, Grand Rapids) likewise: its rows after 2018 are in the national table and in the national back-tests and fits listed in each case's exposure table; no Kent row after the reform has been read, summarised or plotted. Lever 3 sighting (2026-10-17, D-118): the lever 3 helper read the city table of D'Amico, Soltas & Wang (2026), whose rows for Raleigh, Grand Rapids and Spokane hold permit counts, permits per 10,000 people and unadjusted durations pooled over each city's coverage window to 2025; a light sealing review found no scored measure recoverable from them (all permit types pooled, no year split, city records not BPS), and no value was recorded or used in any fit.",
+ "disclosure": "The national county permit table (data/processed, BPS through 2025) holds rows for every county, including Spokane County, Montana's counties and Wake and Durham counties (Raleigh) after their reforms; it is processed in bulk for all-states health checks, and no row for these places after their reform dates has been read, summarised or plotted. As-of builds cut every table at the cutoff, and city permit files are downloaded only up to it. Correction (2026-10-16): Spokane's post-reform middle-housing share of permits (2020–2025) was read on 2026-10-14 and cited in the production assumption mm_ramp_years, before Spokane was chosen; its 'outcomes unopened' status was therefore wrong (see its status). Kent County (26081, Grand Rapids) likewise: its rows after 2018 are in the national table and in the national back-tests and fits listed in each case's exposure table; no Kent row after the reform has been read, summarised or plotted. Lever 3 sighting (2026-10-17, D-118): the lever 3 helper read the city table of D'Amico, Soltas & Wang (2026), whose rows for Raleigh, Grand Rapids and Spokane hold permit counts, permits per 10,000 people and unadjusted durations pooled over each city's coverage window to 2025; a light sealing review found no scored measure recoverable from them (all permit types pooled, no year split, city records not BPS), and no value was recorded or used in any fit. E-105 seal slip (2026-10-17, D-142): the E-105 baseline diagnosis as first committed (a39ed92) built state sums from the national county table without the seal helpers, so Kent County's (26081, Grand Rapids) 2018-2020 permits entered Michigan's sums at three back-test origins for one pooled diagnostic; no Kent-only value and no Michigan figure was printed, displayed or read; it was fixed before E-105's registration, state sums now refuse sealed county-years, and the only effect was 0.001 on one pooled national figure. In the same task the helper printed national annual permit totals 2000-2025 (all counties, no seal filter), which include every sealed county's post-seal years; no county or state figure was printed (exposure rows for Grand Rapids and Raleigh).",
  "sealed_places": [
   {
    "case_id": "spokane_boca_2022",

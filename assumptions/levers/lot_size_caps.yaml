@@ -11,25 +11,39 @@ parameters:
   # ---------------------------------------------------------------- channel 1: lot splits (M1, M2, M5)
   - id: lsc_sim_weight_value
     label: "Similarity weight on home value (log of median value / U.S. median; E-102)"
-    value: 0.5
+    value: 0.3333333333333333
     distribution: { type: fixed }
     units: weight
     source: >-
       E-102 (D-139), kept by E-103 (D-140): similarity-weighted pooling of split rates across the places with published split counts (Houston's two areas, 13 SB 9 cities); fixed before any result
-    citation: validation/split_rate_evidence.json ; pipeline/e102_evidence.py ; pipeline/e103_evidence.py (writes the file since E-103)
-    rationale: "Equal weights: no evidence that value or density matters more (Wegmann et al.'s logit has both value and location effects)."
+    citation: validation/split_rate_evidence.json ; pipeline/e102_evidence.py ; pipeline/e104_evidence.py (writes the file since E-104)
+    rationale: "E-104: equal thirds with land price (E-102/E-103 used halves): no evidence that one matters more (Wegmann et al.'s logit has both value and location effects)."
     evidence: judgment
     last_reviewed: 2026-10-17
 
   - id: lsc_sim_weight_density
     label: "Similarity weight on density (log homes per sq mi of the tract holding the median home; E-102)"
-    value: 0.5
+    value: 0.3333333333333333
     distribution: { type: fixed }
     units: weight
     source: >-
       E-102 (D-139); lot size enters as density (land per home, inverted); FHFA land prices state no terms of use and are not used
-    citation: validation/split_rate_evidence.json ; pipeline/e102_evidence.py ; pipeline/e103_evidence.py (writes the file since E-103)
+    citation: validation/split_rate_evidence.json ; pipeline/e102_evidence.py ; pipeline/e104_evidence.py (writes the file since E-104)
     rationale: Equal weights (as above).
+    evidence: judgment
+    last_reviewed: 2026-10-17
+
+  - id: lsc_sim_weight_land
+    label: "Similarity weight on land price (log FHFA standardized quarter-acre land value; E-104)"
+    value: 0.3333333333333333
+    distribution: { type: fixed }
+    units: weight
+    source: >-
+      E-104 (D-141): FHFA, The Price of Residential Land for Counties, ZIP Codes, and Census Tracts in the United States,
+      v4.0 (June 2024); FHFA Working Paper 19-01 (Davis, Larson, Oliner and Shui); no explicit terms of use are posted,
+      treated as a U.S. federal agency publication (Paul, 2026-10-17)
+    citation: validation/split_rate_evidence.json ; pipeline/e104_evidence.py
+    rationale: "Equal thirds for value, density and land price: no evidence that one matters more; land price is the closest observable to what a split buys."
     evidence: judgment
     last_reviewed: 2026-10-17
 
@@ -40,7 +54,7 @@ parameters:
     units: weight
     source: >-
       E-102 (D-139); feature scales = their SD across the 15 evidence places
-    citation: validation/split_rate_evidence.json ; pipeline/e102_evidence.py ; pipeline/e103_evidence.py (writes the file since E-103)
+    citation: validation/split_rate_evidence.json ; pipeline/e102_evidence.py ; pipeline/e104_evidence.py (writes the file since E-104)
     rationale: "E-103: half an SD with the Cauchy kernel, so a place 1 SD away weighs 0.2 of an identical one and 2 SD away 0.06 (similar markets dominate near the evidence) while the 1/d^2 tail spreads weight over several places far from it (at h = 1 the Cauchy weights were nearly flat)."
     evidence: judgment
     last_reviewed: 2026-10-17
@@ -179,17 +193,6 @@ parameters:
     source: Houston 2013 overlay used 1.0 (judgment); widened (splittable lots are larger than the median lot)
     citation: judgment
     rationale: The land cost a split spreads over its homes.
-    evidence: judgment
-    last_reviewed: 2026-10-17
-
-  - id: lsc_fees_per_home
-    label: "Development fees per small-lot home (M2 pro forma)"
-    value: 8000
-    distribution: { type: triangular, min: 3000, mode: 8000, max: 20000 }
-    units: USD per home
-    source: Judgment (tap-in, impact and permit fees for a new single-family home)
-    citation: judgment
-    rationale: Same at both lot yields; affects the M2 ratio slightly.
     evidence: judgment
     last_reviewed: 2026-10-17
 

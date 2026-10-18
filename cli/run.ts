@@ -116,6 +116,11 @@ import {
   type HazardProfile,
   type HazardPrototype,
   type AduCalibration,
+  type AduTransferCell,
+  admissibleCells,
+  logMoments,
+  pooledAduTransfer,
+  transferDraws,
   densityClass,
   aduSharesApply,
   normalizedAduShares,
@@ -154,6 +159,11 @@ import {
   type Speed,
   RENT_PRICE_LABEL,
   type ScenarioEvidence,
+  countyFeeDraws,
+  feeCoverage,
+  hasDocumentedFees,
+  type FeeClass,
+  type FeePool,
 } from "../model/index.ts";
 
 const { values } = parseArgs({ options: {
@@ -259,11 +269,13 @@ const { values } = parseArgs({ options: {
 } });
 const stateFips = values.state!.padStart(2, "0");
 const REFERENCE_FIPS = "06"; // California: sibling evidence for the ADU scenario
+const ADU_TRANSFER_CELLS = "validation/adu_transfer.json"; // E-100: out-of-state ADU evidence cells (aggregates)
 const MM_REFERENCE_GEOID = "41051"; // Multnomah County, OR (Portland): sibling for missing middle
 const CBR_PARAMS = "assumptions/levers/commercial_by_right.yaml"; // P1 lever 1 (E-078): read only with --commercial-by-right
 const FLORIDA_FIPS = "12"; // Live Local: the commercial-land lever's anchor (E-078)
-const LSC_PARAMS = "assumptions/levers/lot_size_caps.yaml";
+const LSC_PARAMS = "assumptions/levers/lot_size_caps.yaml"; // P1 lever 2 (E-079): read only with --lot-size-cap
 const SPLIT_EVIDENCE = "validation/split_rate_evidence.json"; // E-102: places with split counts and the similarity settings (read only with --lot-size-cap)
+const FEE_POOL = "assumptions/fees_pooled.json"; // E-101 (D-138): pooled fee prior by density class + local fee evidence
 const RP_PARAMS = "assumptions/reporting/rent_price.yaml"; // W6 rent-and-price block (E-081): reporting only, own draws
 const LR_PARAMS = "assumptions/reporting/long_range.yaml"; // long-range context block (E-094): reporting only, own draws
 const FMR_CROSSCHECK = "validation/w6/hud_fmr_county.json"; // HUD FMR at county internal points (cross-check only)
@@ -885,7 +897,7 @@ async function main(): Promise<void> {
     if (!k || !a?.units_1_detached || !a.median_gross_rent_usd) return [];
     const pr = profile(k.geoid, land.get(k.geoid) ?? 0);
     const dc = densityClass(pr.density, eligSettings);
-    return [{ densityClass: dc, uptakeType: uptakeClassOf(k.geoid, dc), permits, sfDetached: a.units_1_detached, medianGrossRent: a.median_gross_rent_usd, medianValue: a.median_value_usd ?? 0, costScaler: k.scaler, treasury10y: rateFor(year) }];
+    return [{ densityClass: dc, uptakeType: uptakeClassOf(k.geoid, dc), permits, sfDetached: a.units_1_detached, medianGrossRent: a.median_gross_rent_usd, medianValue: a.median_value_usd ?? 0, costScaler: k.scaler, treasury10y: rateFor(year), geoid: k.geoid }];
   }
   // Retrocast refit before any post-reform permits (D-072): prior mature rates per uptake type from the overlay
   // (adu_prior_mature_rate_urban / _not_urban); the reference counties then supply stock, rents, values and costs only.
@@ -922,6 +934,25 @@ async function main(): Promise<void> {
   const aduLaw = (p: Draws): AduCurrentLaw | undefined => {
     const law = aduLawInForce(stateFips) ? ADU_CURRENT_LAW[stateFips] : undefined;
     return law && { label: law.label, ownerOccupancyShare: get(p, law.ownerOccupancyShare), ownerRuleBlocks: get(p, "adu_owner_rule_blocks_share"), parkingShare: get(p, law.parkingShare), parkingSpaceCost: get(p, "adu_surface_parking_cost") };
+  };
+  // E-100 (D-137): the ADU transfer factor per uptake type by partial pooling (model/src/aduPool.ts), replacing one flat
+  // factor for every non-California state. Evidence cells: validation/adu_transfer.json `cells` (Oregon and New Hampshire
+  // aggregates; cli/adu-transfer.ts). As of a past date no cell is used (aduPool.ts admissibleCells: the cells' estimates
+  // rest on today's calibration and ACS), so retrocasts keep their overlay's flat factor exactly. California is the
+  // reference (factor 1); its tuning counties shrink toward their own rows instead (benchmarks.ts).
+  const transferEntry = files.flatMap((f) => f.parameters).find((q) => q.id === "adu_transfer_factor_outside_ca");
+  if (!transferEntry) throw new Error("assumption adu_transfer_factor_outside_ca not found");
+  const transferPrior = logMoments(transferEntry.distribution, transferEntry.value);
+  const transferCells: AduTransferCell[] = admissibleCells(((JSON.parse(readFileSync(ADU_TRANSFER_CELLS, "utf8")) as { cells?: { state_fips: string; type: string; places: number; observed: number; estimated: number; last_year: number; used: boolean }[] }).cells ?? [])
+    .filter((c) => c.used), !!asOf)
+    .map((c) => ({ state: c.state_fips, type: c.type, places: c.places, observed: c.observed, estimated: c.estimated, lastYear: c.last_year }));
+  // The pooling settings are fixed values; a drawn one would make the posterior depend on an arbitrary draw.
+  const fixedSetting = (p: Draws, id: string) => { const a = get(p, id); if (a.some((x) => x !== a[0])) throw new Error(`${id}: E-100 pooling needs a fixed value`); return a[0]!; };
+  const transferPosterior = (p: Draws) => stateFips === REFERENCE_FIPS ? undefined
+    : Object.fromEntries(["not urban", "urban"].map((t) => [t, pooledAduTransfer(stateFips, t, transferCells, transferPrior, fixedSetting(p, "adu_transfer_type_share"), fixedSetting(p, "adu_place_noise_sd"))]));
+  const transferByTypeFor = (p: Draws) => {
+    const post = transferPosterior(p);
+    return post && Object.fromEntries(Object.entries(post).map(([t, q]) => [t, transferDraws(q, get(p, "adu_transfer_factor_outside_ca"), transferPrior)]));
   };
   // Local ADU rules town by town (W4, D-109): each tracked town's share of its county's single-family detached homes
   // (ACS B25024_002), status and modifiers; towns a run excludes (--exclude-places) leave the county's mix, and the
@@ -1007,15 +1038,22 @@ async function main(): Promise<void> {
   const premiumShift = pinsAll.has("risk_premium_small_builder") ? pinsAll.get("risk_premium_small_builder")! - param(scen, "risk_premium_small_builder").value : 0;
   const calibrationCreditFor = (D: number) => stressCredit && D === draws
     ? { riskPremium: get(unpinned, "risk_premium_small_builder"), constructionSpread: get(unpinned, "construction_rate_spread") } : undefined;
+  // E-101 (D-138): each county's fees per new home, one mechanism in every state: the pooled prior for its state and
+  // density class, shifted toward its towns' recorded fees by the share of its single-family homes they cover.
+  const feePool = JSON.parse(readFileSync(FEE_POOL, "utf8")) as FeePool;
+  const feeClassOf = (c: CountyContext): FeeClass => { if (!c.densityClass) throw new Error(`${c.name}: no density class for the fee prior`); return c.densityClass; };
+  const countyFees = (p: Draws): Float64Array[] => contexts.map((c) => countyFeeDraws(feePool, c.geoid, stateFips, feeClassOf(c), get(p, `fees_pool_z_${feeClassOf(c)}`)));
+  const documentedFees = hasDocumentedFees(feePool, stateFips);
   const scenarios = (p: Draws, D: number, baseCY: Float64Array[][]) => ({
-    adu: (extra: { countyApproval?: { costFactor: Float64Array; premiumCut: Float64Array }; reportCovered?: boolean } = {}) => (ensureHazards(p, D, "adu"), runAduBenchmark({ counties: contexts, reference: aduRef, treasury10y: treasuryForProjects, years, draws: D, params: p, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(p), localLaw: localAduLaw(p), calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS, calibrationCredit: calibrationCreditFor(D), priorRate: usePrior ? { urban: get(p, priorIds.urban), "not urban": get(p, priorIds["not urban"]) } : undefined, calibrationShare: detachedShareFor(p), seed, ...(SCORE_WEIGHTS ? { countyWeights: SCORE_WEIGHTS } : {}), ...extra })),
-    middle: () => (ensureHazards(p, D, "middle"), runMissingMiddleBenchmark({ counties: contexts, reference: mmRef, treasury10y: treasuryForProjects, years, draws: D, params: p, minUnits: v(bench, "middle_min_units"), maxUnits: v(bench, "middle_max_units"), rateShift: shift0 / 100, costFactor: costFactorMid, premiumShift, ...(MARKET_PARKING ? { marketParking: true } : {}) })),
-    parking: () => (ensureHazards(p, D, "own"), runParkingBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p })),
+    adu: (extra: { countyApproval?: { costFactor: Float64Array; premiumCut: Float64Array }; reportCovered?: boolean } = {}) => (ensureHazards(p, D, "adu"), runAduBenchmark({ counties: contexts, reference: aduRef, treasury10y: treasuryForProjects, years, draws: D, params: p, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(p), localLaw: localAduLaw(p), calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS, transferByType: transferByTypeFor(p), calibrationCredit: calibrationCreditFor(D), priorRate: usePrior ? { urban: get(p, priorIds.urban), "not urban": get(p, priorIds["not urban"]) } : undefined, calibrationShare: detachedShareFor(p), seed, ...(SCORE_WEIGHTS ? { countyWeights: SCORE_WEIGHTS } : {}), ...extra })),
+    middle: () => (ensureHazards(p, D, "middle"), runMissingMiddleBenchmark({ counties: contexts, reference: mmRef, treasury10y: treasuryForProjects, years, draws: D, params: p, minUnits: v(bench, "middle_min_units"), maxUnits: v(bench, "middle_max_units"), feesPerHome: countyFees(p), rateShift: shift0 / 100, costFactor: costFactorMid, premiumShift, ...(MARKET_PARKING ? { marketParking: true } : {}) })),
+    parking: () => (ensureHazards(p, D, "own"), runParkingBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p, feesPerHome: countyFees(p) })),
     tod: (homes = todHomes, market = true) => (ensureHazards(p, D, "midrise"), runTodBenchmark({ counties: contexts, stationAreaHomes: homes, years, draws: D, params: p, anchor: market ? todAnchor : undefined, treasury10y, rateShift: shift0 / 100, costFactor: costFactorMid, premiumShift })),
     fees: () => (ensureHazards(p, D, "own"), runFeeBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p, feeBeforePerUnit: feeBefore, cutShare: cut })),
-    // Companion (D-054): the same cut applied to documented local fees, by county type. Pennsylvania only.
+    // Companion (D-054, E-101): the same cut applied to each county's pooled-then-local fee level; run wherever the
+    // state has documented (recorded) town fees.
     feesLocal: () => (ensureHazards(p, D, "own"), runFeeBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p, cutShare: cut, scenario: "fee_companion_documented_fees",
-      feeBeforePerUnit: eligibility.map((e) => get(p, `fees_now_pa_${e.density_class}`)) })),
+      feeBeforePerUnit: countyFees(p) })),
   });
   // --- Sobol panel (E-061, D-086): precomputed by cli/sobol.ts; this run writes it and exits.
   if (values.sobol) {
@@ -1144,7 +1182,7 @@ async function main(): Promise<void> {
   // Minimum-lot-size scenario (E-071): missing middle's mechanism with the ls_* parameters, priced against a reference
   // county (it must be a county of this run); hazard costs and insurance relative to that reference.
   const runLotSize = (refGeoid: string) => {
-    const missing = [...Object.values(LOT_SIZE_ALIASES), ...LOT_SIZE_OWN_IDS, "ls_eligible_share"].filter((id) => !params.has(id));
+    const missing = [...Object.values(LOT_SIZE_ALIASES), ...LOT_SIZE_OWN_IDS, "ls_eligible_share", "ls_fees_per_home"].filter((id) => !params.has(id));
     if (missing.length) throw new Error(`--lot-size: parameters missing (set them in the refit overlay): ${missing.join(", ")}`);
     const rc = contexts.find((c) => c.geoid === refGeoid);
     const ra = acs.get(refGeoid);
@@ -1221,6 +1259,7 @@ async function main(): Promise<void> {
   const runLotSizeCapLever = (variant: LotSizeCapVariant) => {
     const lp: Draws = applyPins(new Map([...params, ...drawParameters([lscFile!], lscFile!.parameters.map((q) => q.id), draws, seed)]));
     const terms = LOT_SIZE_CAP_VARIANTS[variant];
+    const lscFees = countyFees(lp); // E-101: the same pooled-then-local fees as every scenario
     const usesPlaces = (t: typeof terms) => [...t.split, ...t.subdivision].some((x) => x.coverage === "covered_places");
     const list = TX_SB15_COVERED_PLACES[stateFips];
     if (usesPlaces(terms) && !list) throw new Error(`--lot-size-cap ${variant}: covered cities are not listed for state ${stateFips} (model/src/lotSizeCap.ts TX_SB15_COVERED_PLACES)`);
@@ -1239,27 +1278,31 @@ async function main(): Promise<void> {
     }
     // E-102: each county's split-rate prior, similarity-weighted over the places with split counts
     // (validation/split_rate_evidence.json): log home value / U.S. median and log density of the tract holding the
-    // county's median home (E-103: per-place shrunk rates, similarity weights only, log scale, Cauchy kernel). A county
-    // without a value or tracts takes the unweighted log-mean of all places (weights 0; no PA or NH county uses it today).
-    const ev = JSON.parse(readFileSync(SPLIT_EVIDENCE, "utf8")) as { settings: SplitSimilaritySettings; places: SplitEvidencePlace[] };
+    // county's median home and (E-104) its FHFA land price (E-103/E-104: per-place shrunk rates, similarity weights only,
+    // log scale, Cauchy kernel). A county without a value, tracts or land price takes the unweighted log-mean of all
+    // places (weights 0; no PA or NH county uses it today).
+    const ev = JSON.parse(readFileSync(SPLIT_EVIDENCE, "utf8")) as { settings: SplitSimilaritySettings; places: SplitEvidencePlace[]; county_log_land_price?: Record<string, { log_land_price: number; filled: boolean }> };
+    if (get(lp, "lsc_sim_weight_land")[0]! > 0 && !ev.county_log_land_price) throw new Error(`${SPLIT_EVIDENCE}: no county land-price map (E-104: run pipeline/e104_evidence.py)`);
     if ((ev.settings as { kernel?: string }).kernel !== "cauchy") throw new Error(`${SPLIT_EVIDENCE}: kernel must be cauchy (E-103; similarityPrior implements only that kernel)`);
     const usMedian = get(lp, "lsc_us_median_value")[0]!;
     const splitPrior = new Map<string, { mu: Float64Array; sigma: Float64Array }>();
     const splitPriorMean = new Map<string, { mean: number; median: number; maxShare: number; maxPlace: string; houstonBeyondShare: number }>();
     for (const c of contexts) {
       const dens = medianHomeDensity((tractsByCounty.get(c.geoid) ?? []).map((t) => ({ housingUnits: t.housing_units ?? 0, landSqmi: t.land_sqmi })));
-      const ok = c.medianValue > 0 && dens !== undefined && dens > 0;
+      // E-104: the county's FHFA land price (or, where FHFA has none, the mean of its 5 most similar FHFA counties; filled in the evidence file).
+      const land = ev.county_log_land_price?.[c.geoid]?.log_land_price;
+      const ok = c.medianValue > 0 && dens !== undefined && dens > 0 && land !== undefined;
       // Weights and bandwidth are lever parameters (assumptions/levers/lot_size_caps.yaml); feature scales and the places' shrunk rates come from the evidence file.
-      for (const id of ["lsc_sim_weight_value", "lsc_sim_weight_density", "lsc_sim_bandwidth"]) if (get(lp, id).some((x) => x !== get(lp, id)[0])) throw new Error(`${id} must be fixed (one value in every draw)`);
-      const base = { ...ev.settings, weights: { log_value_ratio: get(lp, "lsc_sim_weight_value")[0]!, log_density: get(lp, "lsc_sim_weight_density")[0]! }, bandwidth: get(lp, "lsc_sim_bandwidth")[0]! };
-      const settings = ok ? base : { ...base, weights: { log_value_ratio: 0, log_density: 0 } };
-      const pr = similarityPrior(ev.places, { log_value_ratio: ok ? Math.log(c.medianValue / usMedian) : 0, log_density: ok ? Math.log(dens!) : 0 }, settings);
+      for (const id of ["lsc_sim_weight_value", "lsc_sim_weight_density", "lsc_sim_weight_land", "lsc_sim_bandwidth"]) if (get(lp, id).some((x) => x !== get(lp, id)[0])) throw new Error(`${id} must be fixed (one value in every draw)`);
+      const base = { ...ev.settings, weights: { log_value_ratio: get(lp, "lsc_sim_weight_value")[0]!, log_density: get(lp, "lsc_sim_weight_density")[0]!, log_land_price: get(lp, "lsc_sim_weight_land")[0]! }, bandwidth: get(lp, "lsc_sim_bandwidth")[0]! };
+      const settings = ok ? base : { ...base, weights: { log_value_ratio: 0, log_density: 0, log_land_price: 0 } };
+      const pr = similarityPrior(ev.places, ok ? { log_value_ratio: Math.log(c.medianValue / usMedian), log_density: Math.log(dens!), log_land_price: land } : {}, settings);
       splitPrior.set(c.geoid, { mu: new Float64Array(draws).fill(pr.mu), sigma: new Float64Array(draws).fill(pr.sigma) });
       const top = [...pr.shares].sort((a, b) => b[1] - a[1])[0]!;
       splitPriorMean.set(c.geoid, { mean: pr.meanPer1000, median: pr.medianPer1000, maxShare: top[1], maxPlace: top[0], houstonBeyondShare: pr.shares.get("Houston beyond the Inner Loop (T5)") ?? 0 });
     }
     const run = (v: LotSizeCapVariant, t = LOT_SIZE_CAP_VARIANTS[v]) => runLotSizeCap({ counties: contexts, baselineCountyYear: baseline.countyYearDraws!, variant: v, terms: t, years, draws, params: lp, treasury10y: treasuryForProjects,
-      placeShare, splitPrior, rateShift: shift0 / 100, costFactor: costFactorMid, premiumShift });
+      placeShare, splitPrior, feesPerHome: lscFees, rateShift: shift0 / 100, costFactor: costFactorMid, premiumShift });
     const r = run(variant);
     // E-079 plausibility checks, draw by draw: never negative; M2 factor ≥ 1 whenever a split lot holds more homes than
     // Houston's (≤ 1 when fewer); a smaller cap never lowers the subdivision uplift (checked on the same draws with every tier's cap halved).
@@ -1372,7 +1415,7 @@ async function main(): Promise<void> {
   const TYPE_NAMES = { garage: "garage_conversion", interior: "interior_conversion_or_junior_adu", attached: "attached_addition" } as const;
   const aduTypes = !typesAllowed ? [] : timed("adu other types", () => (Object.keys(TYPE_NAMES) as (keyof typeof TYPE_NAMES)[]).map((k) => runAduBenchmark({
     counties: contexts, reference: aduRef, treasury10y: treasuryForProjects, years, draws, params, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(params), localLaw: localAduLaw(params),
-    calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS, calibrationCredit: calibrationCreditFor(draws), seed,
+    calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS, transferByType: transferByTypeFor(params), calibrationCredit: calibrationCreditFor(draws), seed,
     priorRate: usePrior ? { urban: get(params, priorIds.urban), "not urban": get(params, priorIds["not urban"]) } : undefined,
     variant: { name: TYPE_NAMES[k], sqft: get(params, `adu_types_sqft_${k}`), costRatio: get(params, `adu_types_cost_ratio_${k}`), rentRatio: get(params, `adu_types_rent_ratio_${k}`),
       lotShare: k === "attached" ? new Float64Array(draws).fill(1) : get(params, `adu_types_eligible_${k}`), permitShare: normalizedAduShares(params)[`adu_types_share_${k}`], needsYardRoom: k === "attached" },
@@ -1397,7 +1440,7 @@ async function main(): Promise<void> {
   const sliderParams: Draws = new Map(params);
   sliderParams.set("adu_ramp_years", new Float64Array(draws).fill(get(params, "adu_ramp_years")[0]! + 0.5));
   timed("slider: ADU after moving one assumption", () => scenarios(sliderParams, draws, baseline.countyYearDraws!).adu());
-  const feesLocal = stateFips === "42" ? main.feesLocal() : undefined;
+  const feesLocal = documentedFees ? main.feesLocal() : undefined;
   // W6 rent-and-price block (E-081, D-117): reads the scenario results above and feeds nothing back. A bad parameter
   // file or a scenario without county draws stops the run on purpose (fail loudly, never report a silent gap). Its elasticity
   // draws use their own seeded streams (drawParameters: seed XOR hash of each id), so no other draw changes.
@@ -1618,9 +1661,18 @@ async function main(): Promise<void> {
   const feeSigma = sigmaSensitivity("fees");
   // Outside California the ADU result hinges on the transfer factor (D-051): rerun with it pinned.
   const transferPins = [0.3, 0.65, 1.0];
+  // E-100: pinning the flat factor (the pooled prior) at v sets each type's factor to exp(mean + (sd ÷ σ0)(ln v − μ0)).
+  const transferPost = transferPosterior(params);
   const aduTransfer = stateFips === REFERENCE_FIPS ? undefined : {
-    assumption: "adu_transfer_factor_outside_ca: ADU uptake here relative to California's per-type levels",
-    why_decisive: "California's uptake reflects its strong ADU laws and market; tested elsewhere it ran 0.26–0.81 of California's (Oregon, New Hampshire)",
+    assumption: "adu_transfer_factor_outside_ca: the prior of ADU uptake here relative to California's per-type levels; since E-100 each state's factor by county type is partially pooled from it and the out-of-state evidence",
+    why_decisive: "California's uptake reflects its strong ADU laws and market; tested elsewhere it ran 0.28–1.14 of California's by county type (Oregon, New Hampshire)",
+    pins_note: "factor_v pins the prior's draw at v; each type's pooled factor then moves by (its sd ÷ the prior's sd) on the log scale (E-100)",
+    transfer_by_type: Object.fromEntries(Object.entries(transferPost ?? {}).map(([t, q]) => [t, {
+      factor_geometric_centre: Number(Math.exp(q.mean).toFixed(3)),
+      factor_80pct_normal_approx: [Number(Math.exp(q.mean - 1.2816 * q.sd).toFixed(3)), Number(Math.exp(q.mean + 1.2816 * q.sd).toFixed(3))],
+      weight_on_own_evidence: Number(q.weight.toFixed(3)), source: q.source }])),
+    prior_geometric_centre: Number(Math.exp(transferPrior.mean).toFixed(3)),
+    evidence_cells_used: transferCells.map((c) => `${c.state} ${c.type}: ${c.places} places, ${c.observed} observed / ${c.estimated} estimated`),
     five_year_total_p50_at: Object.fromEntries(transferPins.map((v) => [`factor_${v}`, Math.round(scenarios(pinned("adu_transfer_factor_outside_ca", v), draws, baseline.countyYearDraws!).adu().state.total.p50)])),
   };
   const parkingSigma = sigmaSensitivity("parking");
@@ -1656,6 +1708,7 @@ async function main(): Promise<void> {
     .map((r) => [r.geoid, r.premium_per_policy_2022]));
   const nationalPremium = homeowners.get("00000") ?? 1900;
   const insGrowth = get(params, "ins_premium_growth_since_2022");
+  const feesNow = countyFees(params);
   const valueGaps = contexts.map((c, i) => {
     const a = acs.get(c.geoid);
     const v1 = valuation(byCounty.get(c.geoid) ?? [], lastYear, "1");
@@ -1663,7 +1716,7 @@ async function main(): Promise<void> {
     const county: ValueGapCounty = {
       hardCostPerHome: Number.isFinite(v1) && v1 > 0 ? v1 : stateValuation1,
       hazardMultiplier: c.hazard?.costMultiplier.own,
-      feesPerHome: stateFips === "42" ? get(params, `fees_now_pa_${eligibility[i]!.density_class}`) : get(params, "fees_per_unit_pa_now"),
+      feesPerHome: feesNow[i]!,
       medianValue: a?.median_value_usd ?? 0,
       newHomeValue: a?.median_value_built_2020_later_usd ?? 0,
       medianHouseholdIncome: a?.median_household_income_usd ?? 0,
@@ -2046,7 +2099,13 @@ async function main(): Promise<void> {
   })();
   mark("long-range context");
 
-  const feeSaving = (cls: string) => roundRange(range(get(params, `fees_now_pa_${cls}`).map((x) => x * cut)));
+  // Fee saving per home by county type: the cut × the single-family-home-weighted mean of the counties' fee levels (E-101).
+  const feeSaving = (cls: FeeClass) => {
+    const idx = contexts.map((c, i) => [c, i] as const).filter(([c]) => c.densityClass === cls);
+    const w = idx.reduce((t, [c]) => t + c.sfDetached, 0);
+    if (!idx.length || !(w > 0)) return null;
+    return roundRange(range(Float64Array.from({ length: draws }, (_, d) => (cut * idx.reduce((t, [c, i]) => t + c.sfDetached * feesNow[i]![d]!, 0)) / w)));
+  };
 
   // Implied supply response to the fee cut at central values, statewide average costs (diagnostic).
   const sv = (id: string) => param(scen, id).value;
@@ -2224,9 +2283,9 @@ async function main(): Promise<void> {
       checks_note: "consistency checks: true by construction of the formulas (regression guards), not evidence of plausibility; the E-079 magnitude band is the substantive check",
       ...(asOf ? { as_of_note: "the lever's split rates are pooled from Houston's 2007-2020 split counts and California SB 9 counts for 2022 (E-099), so an as-of run with this flag uses post-cutoff information (an in-sample check, not a retrocast)" } : {}),
       what_if: "a what-if run: the variant's terms are applied to this state; Texas, Maine, Kansas and Idaho law is not this state's law (UT HB 184 did not pass and is not encoded)",
-      anchor: "E-099 (D-135): split rates partially pooled across places with published split counts (Houston's inner Loop and beyond the Inner Loop, Wegmann, Baqai and Conrad 2023, the latter T5's count, a TUNING input; 13 California cities' SB 9 first-year applications); since E-102/E-103 (D-139, D-140) a county's prior pools those places' shrunk rates on the log scale with similarity weights (home value, density) and no exposure weight",
-      method: "E-079 (off by default; levers/min_lot_size_caps.yaml): channel 1, lot splits — the E-071 scenario (missing middle's adoption mechanism and split pro forma) with each county as its own reference; M1 eligible lots × share of lots at least twice the cap (parcel lot-size bins by density class) × coverage (sewered; Maine growth areas) × share where the cap binds; M5 the partially pooled split rate (E-099: splits per 1,000 eligible lot-years, similarity-weighted by home value and density with per-place shrunk rates (E-102, E-103), x Houston's homes per split), ramped; M2 the county's split yield at this cap's homes per lot vs Houston's shifts the share that pencils (σ). Channel 2, new subdivisions — M2 land cost per home cut by land share × take × (1 − cap ÷ today's new lot), the share of new 1-unit homes that pencil rises (as the parking benchmark), on baseline 1-unit permits × share in new subdivisions × coverage (listed cities for TX; cities over 10,000 for ID; KS homes under 2,500 sq ft only); both ramped and × demand absorption.",
-      limits: "Not modeled: land prices in the similarity (home value and density only); counties far from the evidence places' range borrow broadly (priors near the log-mean of all 15 places, E-103); local minimum lot sizes (a binding-share judgment; no zoning-district data); deed restrictions and HOA covenants (in the binding share); Maine's 4 homes per sewered or growth-area lot (the missing-middle lever) and its unsewered growth-area 20,000 sq ft cap; TX SB 15's small-lot setback, parking and open-space caps and its airport and base exclusions; Idaho's infrastructure carve-outs; KS SB 418's deemed-approval clock; Maine's shoreland, Lewiston-Auburn watershed and coastal/flood-zone exceptions and its municipal application dates (July 2026 / 2027); a binding share for new subdivisions; lot size and sewer service treated as independent; place-level (city) results." } } : {}),
+      anchor: "E-099 (D-135): split rates partially pooled across places with published split counts (Houston's inner Loop and beyond the Inner Loop, Wegmann, Baqai and Conrad 2023, the latter T5's count, a TUNING input; 13 California cities' SB 9 first-year applications); since E-102/E-103 (D-139, D-140) a county's prior pools those places' shrunk rates on the log scale with similarity weights (home value, density and, since E-104, FHFA land price) and no exposure weight",
+      method: "E-079 (off by default; levers/min_lot_size_caps.yaml): channel 1, lot splits — the E-071 scenario (missing middle's adoption mechanism and split pro forma) with each county as its own reference; M1 eligible lots × share of lots at least twice the cap (parcel lot-size bins by density class) × coverage (sewered; Maine growth areas) × share where the cap binds; M5 the partially pooled split rate (E-099: splits per 1,000 eligible lot-years, similarity-weighted by home value, density and land price with per-place shrunk rates (E-102 to E-104), x Houston's homes per split), ramped; M2 the county's split yield at this cap's homes per lot vs Houston's shifts the share that pencils (σ). Channel 2, new subdivisions — M2 land cost per home cut by land share × take × (1 − cap ÷ today's new lot), the share of new 1-unit homes that pencil rises (as the parking benchmark), on baseline 1-unit permits × share in new subdivisions × coverage (listed cities for TX; cities over 10,000 for ID; KS homes under 2,500 sq ft only); both ramped and × demand absorption.",
+      limits: "Not modeled: within-county land-price gradients (county FHFA land values; 781 counties without one, incl. Puerto Rico and Connecticut's planning regions, borrow from similar counties); counties far from the evidence places' range borrow broadly (priors near the log-mean of all 15 places, E-103); local minimum lot sizes (a binding-share judgment; no zoning-district data); deed restrictions and HOA covenants (in the binding share); Maine's 4 homes per sewered or growth-area lot (the missing-middle lever) and its unsewered growth-area 20,000 sq ft cap; TX SB 15's small-lot setback, parking and open-space caps and its airport and base exclusions; Idaho's infrastructure carve-outs; KS SB 418's deemed-approval clock; Maine's shoreland, Lewiston-Auburn watershed and coastal/flood-zone exceptions and its municipal application dates (July 2026 / 2027); a binding share for new subdivisions; lot size and sewer service treated as independent; place-level (city) results." } } : {}),
     ...(clock ? { approval_clock_scenario: { ...scenarioJson(clock), variant: clock.variant, label: APPROVAL_CLOCK_VARIANTS[clock.variant].label,
       proposal: APPROVAL_CLOCK_VARIANTS[clock.variant].proposal, register_ids: APPROVAL_CLOCK_VARIANTS[clock.variant].register, parameters_file: ACL_PARAMS,
       remedy: APPROVAL_CLOCK_VARIANTS[clock.variant].remedy, stage: APPROVAL_CLOCK_VARIANTS[clock.variant].stage, target: clock.target,
@@ -2410,7 +2469,8 @@ async function main(): Promise<void> {
       ...(feesLocal ? [{
         ...scenarioJson(feesLocal),
         companion_to: "fee_benchmark",
-        basis: "The same 50% cut applied to fees Pennsylvania municipalities actually charge (validation/pa_fee_sample.json: 16 municipalities set the levels, 12 more partial rows check them), by county type, instead of the benchmark's $50,000",
+        basis: "The same 50% cut applied to each county's fee level instead of the benchmark's $50,000 (E-101, D-138): the pooled fee prior for the state and county density class (assumptions/fees_pooled.json, from the documented municipal fee sample and published fee surveys), shifted toward the county's towns with recorded fees by the share of its single-family detached homes they cover",
+        fee_level_by_county: contexts.map((c, i) => ({ geoid: c.geoid, name: c.name, density_class: c.densityClass, recorded_fee_coverage: Number(feeCoverage(feePool, c.geoid).toFixed(4)), fee_per_home: roundRange(range(feesNow[i]!)) })),
         saving_per_home_by_county_type: { urban: feeSaving("urban"), suburban: feeSaving("suburban"), rural: feeSaving("rural") },
         benchmark_saving_per_home: Math.round(feeBefore * cut),
       }] : []),
@@ -2548,8 +2608,9 @@ async function main(): Promise<void> {
   console.log(`  at central values this is ${impliedResponse.toFixed(1)}% more homes per 1% cut in development cost.`);
   console.log(`  decisive assumption σ (spread of project returns): ${sigmaPins.map((v) => `σ ${v} → ${fmt(feeSigma.five_year_total_p50_at[`sigma_${v}`]!)}`).join(", ")}`);
   if (feesLocal) {
-    console.log(`Fee companion (same 50% cut, on fees Pennsylvania towns actually charge):`);
-    console.log(`  about ${fmtRange(feesLocal.state.total)} additional homes; saves about $${fmt(feeSaving("urban").p50)} (urban), $${fmt(feeSaving("suburban").p50)} (suburban), $${fmt(feeSaving("rural").p50)} (rural) per home vs $${fmt(feeBefore * cut)} in the benchmark.`);
+    console.log(`Fee companion (same 50% cut, on each county's documented-or-pooled fee level, E-101):`);
+    const fsv = (["urban", "suburban", "rural"] as const).map((k) => [k, feeSaving(k)] as const).filter(([, x]) => x).map(([k, x]) => `$${fmt(x!.p50)} (${k})`).join(", ");
+    console.log(`  about ${fmtRange(feesLocal.state.total)} additional homes; saves about ${fsv} per home vs $${fmt(feeBefore * cut)} in the benchmark.`);
   }
   for (const n of [...adu.notes, ...middle.notes, ...parking.notes, ...fees.notes]) console.log(`  note: ${n}`);
   console.log("\nWhat matters most (largest swing in the statewide median, 10th→90th percentile of one assumption):");

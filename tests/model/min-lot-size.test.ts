@@ -95,7 +95,7 @@ test("lot size: a county whose projects yield less than the reference's builds l
 test("lot size: the wrapper leaves the missing-middle benchmark and the caller's draws unchanged", () => {
   const p = lsParams();
   const before = new Map([...p].map(([k, v]) => [k, v.slice()]));
-  const mm = () => runMissingMiddleBenchmark({ counties: [county()], reference: sameRef, treasury10y: 0.02, years, draws: D, params: p, minUnits: 2, maxUnits: 6 });
+  const mm = () => runMissingMiddleBenchmark({ counties: [county()], reference: sameRef, treasury10y: 0.02, years, draws: D, params: p, minUnits: 2, maxUnits: 6, feesPerHome: [p.get("fees_per_unit_pa_now") ?? p.get("ls_fees_per_home")!] });
   const a = mm().stateTotalDraws.slice();
   run(p);
   const b = mm().stateTotalDraws;

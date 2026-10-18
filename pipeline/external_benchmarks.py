@@ -202,7 +202,7 @@ def build() -> dict:
         ("parking_benchmark", "Parking benchmark (minimums removed for 2+ home buildings)", True),
         ("tod_benchmark", "TOD benchmark (density near major transit stops)", False),
         ("fee_benchmark", "Fee benchmark ($50,000 to $25,000 per home)", True),
-        ("fee_companion_documented_fees", "Fee companion (50% cut of documented Pennsylvania fees)", True),
+        ("fee_companion_documented_fees", "Fee companion (50% cut of documented-or-pooled county fees, E-101)", True),
     ]
     for name, label, _ in scen:
         inc = _scenario(pa, name)

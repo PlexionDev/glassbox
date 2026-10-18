@@ -1,0 +1,119 @@
+{
+ "experiment": "E-104",
+ "decision": "D-141",
+ "verdict": "PASS on every gating rule (adopted; independent review approve with fixes, applied)",
+ "land_prices": {
+  "source": "FHFA residential land prices v4.0 (June 2024), WP 19-01 (Davis, Larson, Oliner and Shui)",
+  "terms": "no explicit terms of use are posted; treated as a U.S. federal agency publication (Paul, 2026-10-17)",
+  "pa_nh_filled": [
+   "42023 Cameron",
+   "42053 Forest",
+   "42113 Sullivan"
+  ],
+  "us_counties_filled": "781 (incl. 78 Puerto Rico municipios and 9 Connecticut planning regions)"
+ },
+ "pa_nh_prior_median_rate_per_1000": {
+  "PA": {
+   "before": {
+    "county_median": 0.345,
+    "weighted": 0.246,
+    "range": [
+     0.122,
+     0.458
+    ]
+   },
+   "after": {
+    "county_median": 0.327,
+    "weighted": 0.234,
+    "range": [
+     0.109,
+     0.45
+    ]
+   }
+  },
+  "NH": {
+   "before": {
+    "county_median": 0.361,
+    "weighted": 0.304
+   },
+   "after": {
+    "county_median": 0.353,
+    "weighted": 0.305
+   }
+  }
+ },
+ "effective_places": {
+  "PA": {
+   "before_min_median_max": [
+    5.32,
+    13.66,
+    14.54
+   ],
+   "after": [
+    4.67,
+    13.22,
+    14.42
+   ]
+  },
+  "NH": {
+   "before": [
+    7.83,
+    13.83,
+    14.47
+   ],
+   "after": [
+    8.24,
+    13.65,
+    14.33
+   ]
+  },
+  "reading": "slightly less even borrowing in PA; essentially unchanged in NH"
+ },
+ "dominance": {
+  "limit": 0.5,
+  "after_max": "39.7% (Allegheny, Houston beyond the Loop; was 37.4%)",
+  "verdict": "PASS"
+ },
+ "sb9_gate": {
+  "observed": 100,
+  "estimated_total": {
+   "p10": 11.9,
+   "p50": 78.6,
+   "p90": 524.7
+  },
+  "ratio_p50_to_observed": 0.79,
+  "primary": "PASS",
+  "secondary": "PASS"
+ },
+ "t5_in_sample_tuning": {
+  "before": "98 (53-165)",
+  "after": {
+   "p10": 53,
+   "p50": 98,
+   "p90": 165
+  },
+  "run_id": "caf4bae10c95"
+ },
+ "lever2": {
+  "PA_ks_sb418": {
+   "before": "1,512 (457-8,543)",
+   "after": "1,480 (444-8,420), 1.08%: splits 705",
+   "run_id": "0d986ac5693b"
+  },
+  "PA_me_ld1829": {
+   "before": "1,155",
+   "after": "1,129 (331-5,772)"
+  },
+  "NH_ks_sb418": {
+   "before": "209 (62-1,168)",
+   "after": "211 (63-1,201)"
+  },
+  "NH_me_ld1829": {
+   "before": "165",
+   "after": "166 (47-859)"
+  },
+  "PA_counties": "lot-split channel, gross net of substitution, five-year p50: small shifts; Montgomery 50 -> 59, Bucks 50 -> 56 up; Allegheny 85 -> 75, Delaware 44 -> 39, Westmoreland and York 59 -> 54 down",
+  "plausibility_checks": "true; PA inside 0.1%-10%"
+ },
+ "review_disclosures": "Review disclosure (E-104): FHFA tracts are 2010 tracts and the model's tract table is on 2020 tracts; matching by ID alone keeps only unchanged tracts (378 of 1,115 in Harris, 36% of homes; inner Loop 54 of 159, 36%). The inner-Loop land value is $177,200 as built; mapping 2020 tracts to their 2010 parents would give about $336,100 (+0.64 log, about 0.6 SD); beyond the Loop is unaffected. Effect on results is small (PA county median 0.327 -> about 0.324, largest share about 40.6%; all gates would still pass). A Census 2010-2020 tract relationship file would fix it in a pre-registered follow-up. The 781 counties without an FHFA value include 78 Puerto Rico municipios and Connecticut's 9 planning regions (FHFA covers Connecticut under its 8 old counties, which do not join); PA and NH are unaffected."
+}

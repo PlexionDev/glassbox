@@ -11366,5 +11366,33 @@
   "useful_for": "municipal zoning maps and text — not used until its terms are read",
   "tier_contribution": "none",
   "notes": "Checked 2026-10-17 for W4 (D-109): linked from some Pennsylvania township sites (e.g. Tredyffrin, East Hempfield); not opened, like eCode360 from the same publisher."
+ },
+ {
+  "id": "US-other-fhfa-land-prices",
+  "state": "US",
+  "geography_level": "tract",
+  "coverage": "partial; counties (2,444 of about 3,100), census tracts (2010), ZIP codes, CBSAs, states",
+  "data_type": "other",
+  "title": "FHFA residential land prices for counties, ZIP codes and census tracts (pooled cross-section and panel, all single-family parcels; Working Paper 19-01, Davis, Larson, Oliner and Shui)",
+  "publisher": "Federal Housing Finance Agency",
+  "landing_url": "https://www.fhfa.gov/research/papers/wp1901",
+  "access_url": "https://www.fhfa.gov/document/land-prices_2024_20_june.xlsx",
+  "access_method": "direct_download",
+  "format": "other",
+  "crs": "",
+  "record_count": "",
+  "size_estimate": "",
+  "update_frequency": "irregular (version 4.0, June 2024)",
+  "key_fields": "FIPS / census tract, land value per quarter-acre lot (standardized), land value per acre, land share, lot size",
+  "has_pii": "no",
+  "license": "no explicit terms of use are posted; treated as a U.S. federal agency publication (Paul, 2026-10-17)",
+  "license_ok": "yes",
+  "status": "usable",
+  "scriptable": "yes",
+  "useful_for": "land prices for the lot-split similarity measure (E-104)",
+  "tier_contribution": "T4",
+  "notes": "Experimental estimates (FHFA); some counties missing; used as aggregates only.",
+  "checked_at": "2026-10-17T00:00:00Z",
+  "agent": "w9e"
  }
 ]

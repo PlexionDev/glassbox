@@ -8,6 +8,8 @@ export * from "./src/proforma.ts";
 export * from "./src/scenario.ts";
 export * from "./src/params.ts";
 export * from "./src/benchmarks.ts";
+export * from "./src/aduPool.ts";
+export * from "./src/fees.ts";
 export * from "./src/sensitivity.ts";
 export * from "./src/sobol.ts";
 export * from "./src/conditions.ts";

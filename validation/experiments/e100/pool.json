@@ -1,0 +1,463 @@
+{
+ "experiment": "E-100",
+ "method": "model/src/aduPool.ts: ln τ_type ~ N(μ0, φσ0²); ln τ_state,type ~ N(ln τ_type, (1 − φ)σ0²); cell ln(observed ÷ estimated) ~ N(ln τ_state,type, s² ÷ places + 1 ÷ observed). States with a cell shrink toward the other states' pool by weight w; states without borrow their type's pooled factor (similarity = county type).",
+ "prior": {
+  "distribution": {
+   "type": "triangular",
+   "min": 0.25,
+   "mode": 0.65,
+   "max": 1.2
+  },
+  "ln_mean_mu0": -0.398,
+  "ln_sd_sigma0": 0.296,
+  "geometric_centre": 0.672
+ },
+ "settings": {
+  "type_share_phi": 0.5,
+  "place_noise_sd_s": 0.61
+ },
+ "cells_used": [
+  {
+   "state": "OR",
+   "type": "not urban",
+   "places": 30,
+   "counties": 19,
+   "place_years": 80,
+   "observed": 654,
+   "estimated": 584.28,
+   "ratio": 1.119
+  },
+  {
+   "state": "OR",
+   "type": "urban",
+   "places": 28,
+   "counties": 5,
+   "place_years": 82,
+   "observed": 1201,
+   "estimated": 4346.86,
+   "ratio": 0.276
+  },
+  {
+   "state": "NH",
+   "type": "not urban",
+   "places": 4,
+   "counties": 4,
+   "place_years": 8,
+   "observed": 53,
+   "estimated": 46.59,
+   "ratio": 1.138
+  },
+  {
+   "state": "NH",
+   "type": "urban",
+   "places": 2,
+   "counties": 1,
+   "place_years": 6,
+   "observed": 33,
+   "estimated": 72.95,
+   "ratio": 0.452
+  }
+ ],
+ "cells_not_used": [
+  {
+   "state": "WA",
+   "type": "urban"
+  }
+ ],
+ "posterior": {
+  "33": {
+   "not urban": {
+    "factor_geometric_centre": 0.94,
+    "ln_mean": -0.062,
+    "ln_sd": 0.206,
+    "factor_80pct_normal_approx": [
+     0.722,
+     1.224
+    ],
+    "weight_on_own_cell": 0.38,
+    "source": "own"
+   },
+   "urban": {
+    "factor_geometric_centre": 0.458,
+    "ln_mean": -0.782,
+    "ln_sd": 0.228,
+    "factor_80pct_normal_approx": [
+     0.342,
+     0.613
+    ],
+    "weight_on_own_cell": 0.241,
+    "source": "own"
+   }
+  },
+  "41": {
+   "not urban": {
+    "factor_geometric_centre": 1.054,
+    "ln_mean": 0.053,
+    "ln_sd": 0.109,
+    "factor_80pct_normal_approx": [
+     0.917,
+     1.212
+    ],
+    "weight_on_own_cell": 0.848,
+    "source": "own"
+   },
+   "urban": {
+    "factor_geometric_centre": 0.313,
+    "ln_mean": -1.163,
+    "ln_sd": 0.11,
+    "factor_80pct_normal_approx": [
+     0.272,
+     0.36
+    ],
+    "weight_on_own_cell": 0.852,
+    "source": "own"
+   }
+  },
+  "no_evidence": {
+   "not urban": {
+    "factor_geometric_centre": 0.873,
+    "ln_mean": -0.136,
+    "ln_sd": 0.255,
+    "factor_80pct_normal_approx": [
+     0.629,
+     1.211
+    ],
+    "weight_on_own_cell": 0,
+    "source": "borrowed"
+   },
+   "urban": {
+    "factor_geometric_centre": 0.458,
+    "ln_mean": -0.781,
+    "ln_sd": 0.258,
+    "factor_80pct_normal_approx": [
+     0.329,
+     0.637
+    ],
+    "weight_on_own_cell": 0,
+    "source": "borrowed"
+   }
+  }
+ },
+ "sensitivity": {
+  "type_share_0_25": {
+   "33": {
+    "not urban": {
+     "factor_geometric_centre": 0.895,
+     "ln_mean": -0.111,
+     "ln_sd": 0.218,
+     "factor_80pct_normal_approx": [
+      0.677,
+      1.183
+     ],
+     "weight_on_own_cell": 0.425,
+     "source": "own"
+    },
+    "urban": {
+     "factor_geometric_centre": 0.525,
+     "ln_mean": -0.644,
+     "ln_sd": 0.245,
+     "factor_80pct_normal_approx": [
+      0.384,
+      0.719
+     ],
+     "weight_on_own_cell": 0.277,
+     "source": "own"
+    }
+   },
+   "41": {
+    "not urban": {
+     "factor_geometric_centre": 1.05,
+     "ln_mean": 0.049,
+     "ln_sd": 0.109,
+     "factor_80pct_normal_approx": [
+      0.913,
+      1.208
+     ],
+     "weight_on_own_cell": 0.859,
+     "source": "own"
+    },
+    "urban": {
+     "factor_geometric_centre": 0.312,
+     "ln_mean": -1.165,
+     "ln_sd": 0.11,
+     "factor_80pct_normal_approx": [
+      0.271,
+      0.359
+     ],
+     "weight_on_own_cell": 0.859,
+     "source": "own"
+    }
+   },
+   "no_evidence": {
+    "not urban": {
+     "factor_geometric_centre": 0.778,
+     "ln_mean": -0.251,
+     "ln_sd": 0.285,
+     "factor_80pct_normal_approx": [
+      0.54,
+      1.121
+     ],
+     "weight_on_own_cell": 0,
+     "source": "borrowed"
+    },
+    "urban": {
+     "factor_geometric_centre": 0.549,
+     "ln_mean": -0.601,
+     "ln_sd": 0.286,
+     "factor_80pct_normal_approx": [
+      0.38,
+      0.791
+     ],
+     "weight_on_own_cell": 0,
+     "source": "borrowed"
+    }
+   }
+  },
+  "type_share_0_75": {
+   "33": {
+    "not urban": {
+     "factor_geometric_centre": 0.988,
+     "ln_mean": -0.012,
+     "ln_sd": 0.179,
+     "factor_80pct_normal_approx": [
+      0.786,
+      1.243
+     ],
+     "weight_on_own_cell": 0.287,
+     "source": "own"
+    },
+    "urban": {
+     "factor_geometric_centre": 0.391,
+     "ln_mean": -0.939,
+     "ln_sd": 0.193,
+     "factor_80pct_normal_approx": [
+      0.305,
+      0.501
+     ],
+     "weight_on_own_cell": 0.173,
+     "source": "own"
+    }
+   },
+   "41": {
+    "not urban": {
+     "factor_geometric_centre": 1.055,
+     "ln_mean": 0.054,
+     "ln_sd": 0.107,
+     "factor_80pct_normal_approx": [
+      0.92,
+      1.211
+     ],
+     "weight_on_own_cell": 0.825,
+     "source": "own"
+    },
+    "urban": {
+     "factor_geometric_centre": 0.315,
+     "ln_mean": -1.156,
+     "ln_sd": 0.109,
+     "factor_80pct_normal_approx": [
+      0.274,
+      0.362
+     ],
+     "weight_on_own_cell": 0.838,
+     "source": "own"
+    }
+   },
+   "no_evidence": {
+    "not urban": {
+     "factor_geometric_centre": 0.962,
+     "ln_mean": -0.039,
+     "ln_sd": 0.204,
+     "factor_80pct_normal_approx": [
+      0.741,
+      1.249
+     ],
+     "weight_on_own_cell": 0,
+     "source": "borrowed"
+    },
+    "urban": {
+     "factor_geometric_centre": 0.385,
+     "ln_mean": -0.955,
+     "ln_sd": 0.207,
+     "factor_80pct_normal_approx": [
+      0.295,
+      0.502
+     ],
+     "weight_on_own_cell": 0,
+     "source": "borrowed"
+    }
+   }
+  },
+  "n_counties_not_places": {
+   "33": {
+    "not urban": {
+     "factor_geometric_centre": 0.933,
+     "ln_mean": -0.069,
+     "ln_sd": 0.207,
+     "factor_80pct_normal_approx": [
+      0.715,
+      1.217
+     ],
+     "weight_on_own_cell": 0.385,
+     "source": "own"
+    },
+    "urban": {
+     "factor_geometric_centre": 0.517,
+     "ln_mean": -0.66,
+     "ln_sd": 0.252,
+     "factor_80pct_normal_approx": [
+      0.374,
+      0.714
+     ],
+     "weight_on_own_cell": 0.158,
+     "source": "own"
+    }
+   },
+   "41": {
+    "not urban": {
+     "factor_geometric_centre": 1.029,
+     "ln_mean": 0.028,
+     "ln_sd": 0.129,
+     "factor_80pct_normal_approx": [
+      0.872,
+      1.213
+     ],
+     "weight_on_own_cell": 0.787,
+     "source": "own"
+    },
+    "urban": {
+     "factor_geometric_centre": 0.414,
+     "ln_mean": -0.882,
+     "ln_sd": 0.199,
+     "factor_80pct_normal_approx": [
+      0.321,
+      0.534
+     ],
+     "weight_on_own_cell": 0.526,
+     "source": "own"
+    }
+   },
+   "no_evidence": {
+    "not urban": {
+     "factor_geometric_centre": 0.864,
+     "ln_mean": -0.146,
+     "ln_sd": 0.257,
+     "factor_80pct_normal_approx": [
+      0.621,
+      1.201
+     ],
+     "weight_on_own_cell": 0,
+     "source": "borrowed"
+    },
+    "urban": {
+     "factor_geometric_centre": 0.524,
+     "ln_mean": -0.647,
+     "ln_sd": 0.271,
+     "factor_80pct_normal_approx": [
+      0.37,
+      0.741
+     ],
+     "weight_on_own_cell": 0,
+     "source": "borrowed"
+    }
+   }
+  },
+  "washington_included": {
+   "33": {
+    "not urban": {
+     "factor_geometric_centre": 0.94,
+     "ln_mean": -0.062,
+     "ln_sd": 0.206,
+     "factor_80pct_normal_approx": [
+      0.722,
+      1.224
+     ],
+     "weight_on_own_cell": 0.38,
+     "source": "own"
+    },
+    "urban": {
+     "factor_geometric_centre": 0.499,
+     "ln_mean": -0.694,
+     "ln_sd": 0.225,
+     "factor_80pct_normal_approx": [
+      0.374,
+      0.666
+     ],
+     "weight_on_own_cell": 0.235,
+     "source": "own"
+    }
+   },
+   "41": {
+    "not urban": {
+     "factor_geometric_centre": 1.054,
+     "ln_mean": 0.053,
+     "ln_sd": 0.109,
+     "factor_80pct_normal_approx": [
+      0.917,
+      1.212
+     ],
+     "weight_on_own_cell": 0.848,
+     "source": "own"
+    },
+    "urban": {
+     "factor_geometric_centre": 0.321,
+     "ln_mean": -1.137,
+     "ln_sd": 0.109,
+     "factor_80pct_normal_approx": [
+      0.279,
+      0.369
+     ],
+     "weight_on_own_cell": 0.843,
+     "source": "own"
+    }
+   },
+   "53": {
+    "not urban": {
+     "factor_geometric_centre": 0.873,
+     "ln_mean": -0.136,
+     "ln_sd": 0.255,
+     "factor_80pct_normal_approx": [
+      0.629,
+      1.211
+     ],
+     "weight_on_own_cell": 0,
+     "source": "borrowed"
+    },
+    "urban": {
+     "factor_geometric_centre": 0.623,
+     "ln_mean": -0.474,
+     "ln_sd": 0.221,
+     "factor_80pct_normal_approx": [
+      0.469,
+      0.827
+     ],
+     "weight_on_own_cell": 0.263,
+     "source": "own"
+    }
+   },
+   "no_evidence": {
+    "not urban": {
+     "factor_geometric_centre": 0.873,
+     "ln_mean": -0.136,
+     "ln_sd": 0.255,
+     "factor_80pct_normal_approx": [
+      0.629,
+      1.211
+     ],
+     "weight_on_own_cell": 0,
+     "source": "borrowed"
+    },
+    "urban": {
+     "factor_geometric_centre": 0.509,
+     "ln_mean": -0.676,
+     "ln_sd": 0.254,
+     "factor_80pct_normal_approx": [
+      0.367,
+      0.704
+     ],
+     "weight_on_own_cell": 0,
+     "source": "borrowed"
+    }
+   }
+  }
+ }
+}
