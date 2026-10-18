@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://glassbox.org/schemas/law/run-bundle-ref.schema.json",
+  "title": "Glassbox run-bundle reference (model -> law)",
+  "description": "What the law package reads back from one model run (LAW-MOTOR-BUILD.md §1.3): the run ID, the model version and the results used in an impact appendix. Built from the run file cli/run.ts writes (outputs/run_<fips>.json), a public output; the law package never imports model code. For a state under the no-inspection rule (D-157) the results are replaced by a hash.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "kind", "run_id", "model_version", "state_fips", "command", "results"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "kind": {"const": "glassbox.run_bundle_ref"},
+    "run_id": {"type": "string", "pattern": "^[0-9a-f]{12}$"},
+    "model_version": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model_code_sha256", "assumptions_versions"],
+      "properties": {
+        "model_code_sha256": {"type": "string", "pattern": "^[0-9a-f]{16}$"},
+        "assumptions_versions": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "state_fips": {"type": "string", "pattern": "^\\d{2}$"},
+    "command": {"type": "string", "pattern": "node cli/run\\.ts --state \\d{2}"},
+    "lever_settings_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "results": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["masked", "baseline_five_year_total", "scenarios"],
+          "properties": {
+            "masked": {"const": false},
+            "baseline_five_year_total": {"$ref": "#/$defs/range"},
+            "scenarios": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["scenario", "five_year_total"],
+                "properties": {
+                  "scenario": {"type": "string", "minLength": 1},
+                  "five_year_total": {"$ref": "#/$defs/range"}
+                }
+              }
+            },
+            "excluded_places": {"type": "array", "items": {"type": "string"}}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["masked", "decision", "results_sha256"],
+          "properties": {
+            "masked": {"const": true},
+            "decision": {"const": "D-157"},
+            "results_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+          }
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "range": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["p10", "p50", "p90"],
+      "properties": {
+        "p10": {"type": "number"},
+        "p50": {"type": "number"},
+        "p90": {"type": "number"}
+      }
+    }
+  }
+}

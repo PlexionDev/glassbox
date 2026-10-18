@@ -1,0 +1,15 @@
+{
+  "note": "SYNTHETIC fixture shaped like a cli/run.ts run file (outputs/run_<fips>.json); every number is made up for the contract test and is not a model result.",
+  "run_id": "0123456789ab",
+  "reproduce": {
+    "command": "make setup && make data FIXTURES=1 && node cli/run.ts --state 42 --adu-headline all_types",
+    "model_code_sha256": "99eac08e40e383d7",
+    "assumptions_versions": ["benchmarks@synthetic"]
+  },
+  "state_fips": "42",
+  "baseline": {"five_year_total": {"p10": 1000, "p50": 2000, "p90": 3000}},
+  "scenarios": [
+    {"scenario": "adu_benchmark", "increment_vs_baseline": {"five_year_total": {"p10": 10, "p50": 20, "p90": 30, "quantiles": {"p05": 5}}}}
+  ],
+  "adu_all_types_scenario": {"scenario": "adu_all_types_scenario", "increment_vs_baseline": {"five_year_total": {"p10": 15, "p50": 25, "p90": 40}}}
+}

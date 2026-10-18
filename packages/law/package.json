@@ -1,0 +1,13 @@
+{
+  "name": "glassbox-law",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Glassbox legal system: state housing law corpus, starter bills, durability and reach checks (LAW-MOTOR-BUILD.md). Separate from the forecasting model; coupled only through two documented JSON interfaces.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --import ./tests/no-network.ts --test \"tests/**/*.test.ts\"",
+    "rules": "node tools/rules.ts",
+    "typecheck": "tsc --noEmit -p ."
+  }
+}

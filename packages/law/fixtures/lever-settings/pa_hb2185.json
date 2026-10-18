@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "kind": "glassbox.lever_settings",
+  "law_package_version": "0.1.0",
+  "jurisdiction": {"state_fips": "42", "name": "Pennsylvania"},
+  "source": {"kind": "bill", "bill": "HB 2185", "session": "2025-2026 Regular Session", "printers_number": 2841, "snapshot_date": "2026-10-16"},
+  "provisions": [
+    {"id": "duplex_to_quadplex", "lever": "missing_middle", "mapping": "set", "description": "Duplex to quadplex where single-family homes are allowed: middle_max_units = 4.", "citation": "HB 2185 PN 2841, 53 Pa.C.S. § 602"},
+    {"id": "no_parking_minimums_middle", "lever": "parking_minimums", "mapping": "option", "description": "No parking minimums for these buildings: builders provide the spaces built anyway.", "citation": "HB 2185 PN 2841, § 603(a)(7)"},
+    {"id": "population_density_thresholds", "lever": "missing_middle", "mapping": "not_modeled", "bias": "over", "reason": "Population and density thresholds need town-level inputs the model does not have; small towns are overstated.", "citation": "HB 2185 PN 2841"}
+  ],
+  "model_inputs": {"set": [{"id": "middle_max_units", "value": 4}], "options": {"middle-parking": "market"}},
+  "model_pin": {"model_code_sha256": "99eac08e40e383d7", "integration_commit": "85ee157"}
+}

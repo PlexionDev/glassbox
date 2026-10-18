@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://glassbox.org/schemas/law/lever-settings.schema.json",
+  "title": "Glassbox lever-settings document (law -> model)",
+  "description": "The only input the law package sends to the forecasting model (LAW-MOTOR-BUILD.md §1.3). It is built from a bill's provisions and maps onto the model's existing public command-line inputs (node cli/run.ts): --state, repeatable --set id=value, and the named scenario options listed under model_inputs.options. Nothing here changes model code or assumptions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "kind", "law_package_version", "jurisdiction", "provisions", "model_inputs"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "kind": {"const": "glassbox.lever_settings"},
+    "law_package_version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+    "jurisdiction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state_fips", "name"],
+      "properties": {
+        "state_fips": {"type": "string", "pattern": "^\\d{2}$"},
+        "name": {"type": "string", "minLength": 1}
+      }
+    },
+    "source": {
+      "description": "Where the provisions come from (a bill version or a manual choice), with the law snapshot date.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "snapshot_date"],
+      "properties": {
+        "kind": {"enum": ["bill", "manual"]},
+        "bill": {"type": "string", "pattern": "^(HB|SB) \\d+$"},
+        "session": {"type": "string"},
+        "printers_number": {"type": "integer", "minimum": 1},
+        "snapshot_date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"}
+      }
+    },
+    "provisions": {
+      "description": "Each provision maps to a lever of the lever library (levers/<id>.yaml) or is marked not modeled with the direction of the bias that leaves (§4e).",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "lever", "mapping"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+          "lever": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+          "mapping": {"enum": ["set", "option", "default", "structural", "not_modeled"]},
+          "description": {"type": "string"},
+          "bias": {"enum": ["over", "under", "unknown"]},
+          "reason": {"type": "string"},
+          "citation": {"type": "string"}
+        }
+      }
+    },
+    "model_inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["set", "options"],
+      "properties": {
+        "set": {
+          "description": "Assumption pins, each passed as --set id=value; every id must exist in assumptions/*.yaml.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "value"],
+            "properties": {
+              "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+              "value": {"anyOf": [{"type": "number"}, {"type": "string", "pattern": "^[A-Za-z0-9_.+-]+$"}]}
+            }
+          }
+        },
+        "options": {
+          "description": "Scenario options of cli/run.ts, by option name without the leading dashes. Unknown names are refused.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "exclude-places": {"type": "string", "pattern": "^\\d{7}:\\d{5}(,\\d{7}:\\d{5})*$"},
+            "middle-parking": {"enum": ["required", "market"]},
+            "approval-clock": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+            "adu-headline": {"enum": ["all_types"]},
+            "economy": {"enum": ["typical", "expansion", "downturn"]},
+            "lot-size-cap": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+            "single-stair": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+            "manufactured": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+            "commercial-by-right": {"enum": ["tx", "fl", "sb6"]}
+          }
+        }
+      }
+    },
+    "model_pin": {
+      "description": "The model version the law package was tested against (packages/law/model-pin.json).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model_code_sha256"],
+      "properties": {
+        "model_code_sha256": {"type": "string", "pattern": "^[0-9a-f]{16}$"},
+        "integration_commit": {"type": "string", "pattern": "^[0-9a-f]{7,40}$"}
+      }
+    }
+  }
+}

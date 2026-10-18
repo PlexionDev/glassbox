@@ -7,7 +7,8 @@
 #   make all          setup + data + test + app
 #   make validate     cross-validation on the tuning sets: hide-one-county / hide-one-state errors, maps of misses (D-057)
 #   make final-accuracy   score the locked ~20% test set once and publish the accuracy figure (D-057)
-#   make rules-check  the Rules Gate (RULES-GATE.md §4a) and the D-157 no-inspection scan of the records
+#   make rules-check  the Rules Gate (RULES-GATE.md §4a), the D-157 no-inspection scan of the records and the law package's rules
+#   make test-law     the law package alone (packages/law: typecheck, tests, rules; part of make test)
 #   make briefs       one-page and full briefs (PA reforms, bills, levers; NH) from the committed run files -> docs/generated/ (D-170)
 #   make briefs-pdf   print the briefs to PDF with a local Chromium (release build; PDFs are not committed)
 #   make briefs-runs  remake the runs behind the briefs (about 15 min) and refresh docs/generated/runs/, then make briefs
@@ -23,7 +24,7 @@
 #   make purge-fema   delete every cached FEMA file and every table built from one (D-055)
 # No API keys are needed for any target.
 
-.PHONY: setup data data-live test app all rules-check validate final-accuracy clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming briefs briefs-runs briefs-pdf
+.PHONY: setup data data-live test test-law app all rules-check validate final-accuracy clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming briefs briefs-runs briefs-pdf
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -49,6 +50,13 @@ test:
 	npx --no-install tsc --noEmit
 	npm --prefix app run typecheck --silent
 	npm test --silent
+	$(MAKE) test-law
+
+# The law package (packages/law, LAW-MOTOR-BUILD.md; D-186): its own typecheck, tests and rules. Needs no model run.
+test-law:
+	npx --no-install tsc --noEmit -p packages/law
+	npm --prefix packages/law test --silent
+	node packages/law/tools/rules.ts
 
 app:
 	node cli/run.ts --state 42
@@ -143,6 +151,7 @@ briefs-runs:
 rules-check:
 	uv run --frozen python tools/rules_check.py
 	uv run --frozen python tools/no_inspection_scan.py
+	node packages/law/tools/rules.ts
 
 data-flood-national:
 	GLASSBOX_NFIP_NATIONAL=1 uv run --frozen python -m pipeline.run --only openfema_nfip_policies

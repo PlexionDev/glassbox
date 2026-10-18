@@ -1,0 +1,10 @@
+{
+  "note": "Pinned copy of the state list in validation/no_inspection.json (D-157). Run bundles for these states carry a hash in place of results until the rule is lifted; the contract test fails if the two lists differ.",
+  "decision": "D-157",
+  "states": [
+    {"fips": "53", "abbr": "WA"},
+    {"fips": "37", "abbr": "NC"},
+    {"fips": "26", "abbr": "MI"},
+    {"fips": "30", "abbr": "MT"}
+  ]
+}
