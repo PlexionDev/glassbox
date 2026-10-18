@@ -7,10 +7,15 @@ Method: identifies itself, waits >= 1 s between requests to the same host,
         retries 429/5xx with back-off. Standard library only; no API keys.
         The User-Agent identifies the project only — never a person or an email
         address (Paul, 2026-10-16). POST with a JSON body is supported for keyless APIs.
-        This module is the only place that opens an outbound connection: every other
-        fetch goes through download(), request() or open_url(), which always send the
-        project User-Agent and refuse any header value that looks like an email address
-        (Paul, 2026-10-18; tests/python/test_pipeline.py checks every call site).
+        In our Python code this module is the only place that opens an HTTP connection:
+        every other fetch goes through download(), request(), open_url() or fetch_bytes(),
+        which always send the project User-Agent and refuse any header value that looks
+        like an email address (Paul, 2026-10-18). tests/python/test_outbound_guard.py
+        checks every call site; third-party tools we run (uv, npm, the OpenTimestamps
+        client, CI actions) are listed there with what they send. Importing this module
+        (any `pipeline` import does) also installs an audit hook that refuses, at run time,
+        any urllib request in this process whose User-Agent is not the project's or whose
+        headers hold an email-like value, so a path the static scan misses still fails.
 """
 
 from __future__ import annotations
@@ -20,6 +25,7 @@ import json
 import os
 import re
 import ssl
+import sys
 import time
 import http.client
 import urllib.error
@@ -69,6 +75,8 @@ def open_url(url: str, *, timeout: float, extra_headers: dict[str, str] | None =
     """Open `url` with the project headers; returns the response (use as a context manager). With
     follow_redirects=False a redirect raises urllib.error.HTTPError, whose headers carry its Location."""
     req = request(url, extra_headers=extra_headers, data=data)
+    if not follow_redirects and context is not None:
+        raise ValueError("open_url: context is only supported with follow_redirects=True")
     if follow_redirects:
         return urllib.request.urlopen(req, timeout=timeout, context=context)  # noqa: S310 (callers pass fixed https URLs)
     return urllib.request.build_opener(_NoRedirect).open(req, timeout=timeout)
@@ -78,6 +86,24 @@ def fetch_bytes(url: str, *, timeout: float = 120) -> bytes:
     """One GET into memory with the project headers."""
     with open_url(url, timeout=timeout) as r:
         return r.read()
+
+
+def _audit(event: str, args: tuple) -> None:
+    """Run-time guard on every urllib request made in this process (sys.audit event 'urllib.Request': url, data,
+    headers, method). Raises before any connection if the User-Agent is not the project's or a header value is
+    email-like."""
+    if event != "urllib.Request":
+        return
+    hdrs = {str(k).lower(): str(v) for k, v in dict(args[2] or {}).items()}
+    if hdrs.get("user-agent") != USER_AGENT:
+        raise RuntimeError(f"outbound request to {args[0]} without the project User-Agent: use pipeline.http")
+    if "from" in hdrs or any(EMAIL_LIKE.search(v) for v in hdrs.values()):
+        raise RuntimeError(f"outbound request to {args[0]} with an email-like or From header")
+
+
+if not getattr(sys, "_glassbox_http_audit", False):  # audit hooks cannot be removed; install once per process
+    sys.addaudithook(_audit)
+    sys._glassbox_http_audit = True
 
 
 MIN_INTERVAL_S = 1.0

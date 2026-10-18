@@ -25,41 +25,73 @@ HELPER = "pipeline/http.py"
 
 # Python: modules that open connections. Only pipeline/http.py may import them.
 NET_MODULES = {"requests", "httpx", "aiohttp", "urllib3", "http.client", "urllib.request", "ftplib", "smtplib", "telnetlib",
-               "socket", "websocket", "websockets", "pycurl"}
-NET_ATTRS = {"urlopen", "urlretrieve", "build_opener", "HTTPConnection", "HTTPSConnection", "create_connection"}
-NET_CLIS = {"curl", "wget", "nc", "ncat", "ftp", "sftp", "scp", "rsync", "ssh", "telnet", "http", "httpie"}
+               "socket", "ssl", "asyncio", "xmlrpc.client", "websocket", "websockets", "pycurl"}
+NET_ATTRS = {"urlopen", "urlretrieve", "build_opener", "OpenerDirector", "HTTPConnection", "HTTPSConnection", "create_connection",
+             "open_connection", "wrap_socket"}
+NET_CLIS = {"curl", "wget", "nc", "ncat", "ftp", "sftp", "scp", "rsync", "ssh", "telnet", "http", "httpie", "uvx", "npx", "pip", "pip3",
+            "gh", "npm"}
+GIT_NET = {"push", "fetch", "pull", "clone", "ls-remote", "submodule"}
+PROC_CALLS = {"subprocess.run", "subprocess.check_output", "subprocess.check_call", "subprocess.call", "subprocess.Popen",
+              "subprocess.getoutput", "subprocess.getstatusoutput", "os.system", "os.popen", "os.execv", "os.execvp", "os.spawnv"}
 PY_ALLOW = {
     # asserts that pytest blocks sockets (R17); opens nothing
     ("tests/python/test_no_network.py", "socket"),
     ("tests/python/test_no_network.py", "create_connection"),
+    # this file's audit-hook test: urlopen is refused by the hook before any connection (and sockets are blocked)
+    ("tests/python/test_outbound_guard.py", "urllib.request"),
+    ("tests/python/test_outbound_guard.py", "urlopen"),
 }
-# Third-party CLIs run by our code; what they send is stated, not changed (they are not ours to modify).
+# Third-party CLIs run by our Python code: (file, program) -> what it sends. Stated, not changed (not ours to modify).
 THIRD_PARTY = {
-    "pipeline/retrocast.py": "OTS_CMD: uvx (fetches opentimestamps-client 0.7.2 from PyPI with uv's own agent) and the OpenTimestamps "
-                             "client, which sends only a 32-byte SHA-256 digest to the public calendars with User-Agent "
-                             "'OpenTimestamps-Client/0.7.2'; no email, no file content",
+    ("pipeline/retrocast.py", "uvx"): "OTS_CMD: uvx fetches opentimestamps-client 0.7.2 from PyPI (uv's own agent: uv version, OS, "
+                                      "Python; no email); the OpenTimestamps client then sends only a 32-byte SHA-256 digest to the "
+                                      "public calendars with User-Agent 'OpenTimestamps-Client/0.7.2' (stamp, upgrade); verify reads a "
+                                      "local Bitcoin node if any; no email, no file content",
 }
-# TypeScript/JavaScript: browser or Node network calls. Each allowed file and why.
+# Process calls whose command is built in a variable: each file and what the variable holds (checked by hand, 2026-10-18).
+VARIABLE_CMD = {
+    "pipeline/e074_mm_retune.py": "cmd = node cli/run.ts with as-of flags (offline model run)",
+    "pipeline/e105_anchor.py": "cmd = node cli/baseline-backtest.ts or node cli/run.ts (retrocast.run_command) (offline)",
+    "pipeline/e115_centre.py": "cmd = node cli/run.ts (retrocast.run_command, or the headline runs) (offline)",
+    "pipeline/litbench.py": "cmd = node cli/run.ts (offline)",
+    "pipeline/retrocast.py": "c = run_command() (node cli/run.ts, offline); _run(cmd) runs git (local commands) and OTS_CMD, the listed third-party client",
+    "pipeline/retrocast_quantiles.py": "c = the prereg's 'node cli/run.ts ...' reproduce command, run in a git-archive copy (offline)",
+    "districts/profile.py": "python -c timing wrapper (resource + subprocess.run(argv)) around python -m districts.build, which fetches through pipeline.http",
+    "validation/experiments/e085/collect_runs.py": "args = node cli/run.ts (offline)",
+    "tools/rules_check.py": "cmd = gitleaks git/dir scan of the checkout (local)",
+}
+# Shell, Makefile and CI: third-party tools that reach the network, and what they send (not ours to modify).
+SHELL_THIRD_PARTY = {
+    "Makefile": "uv sync --frozen (PyPI, uv's agent) and npm ci (npm registry, npm's agent): pinned lockfiles; no email",
+    ".github/workflows/ci.yml": "GitHub actions (checkout, setup-node, setup-uv, upload-artifact; GitHub's runner), uvx cyclonedx-bom and "
+                                "npx @cyclonedx/cyclonedx-npm (PyPI / npm registry, the tools' own agents); no email",
+    ".github/workflows/codeql.yml": "gh api repos/<repo> (GitHub API with the job token; gh's agent); no email",
+}
+SHELL_TOOLS = re.compile(r"(?<![\w.-])(uv sync|uvx|npm ci|npm install|npx --yes|npx -y|gh api|pip install|uses: actions/)")
+# TypeScript/JavaScript: browser or Node network calls. Each allowed file, why, and how many calls it may hold.
 TS_NET = re.compile(r"\bfetch\s*\(|XMLHttpRequest|sendBeacon|new\s+WebSocket|new\s+EventSource|\baxios\b|\bundici\b"
-                    r"""|from\s+["'](?:node:)?(?:http|https|net|tls|dgram|http2)["']|require\(\s*["'](?:node:)?(?:http|https|net|tls|http2)["']\s*\)""")
+                    r"""|from\s+["'](?:node:)?(?:http|https|net|tls|dgram|http2)["']|require\(\s*["'](?:node:)?(?:http|https|net|tls|http2)["']\s*\)"""
+                    r"""|import\(\s*["'](?:node:)?(?:http|https|net|tls|dgram|http2)["']\s*\)""")
 TS_ALLOW = {
-    "app/lib/loader.ts": "fetchReader: the app reads its own static bundle from its own origin (BASE_URL/fixtures/...), no custom headers; "
-                         "the browser sets its own agent; no telemetry",
-    "tests/model/no-network.test.ts": "asserts that fetch is blocked in the model tests",
-    "tests/model/no-network.ts": "imports node:net and node:tls only to replace their connect functions with ones that throw (R17)",
+    "app/lib/loader.ts": ("fetchReader: the app reads its own static bundle from its own origin (BASE_URL/fixtures/...), no custom "
+                          "headers; the browser sets its own agent; no telemetry", ["fetch("]),
+    "tests/model/no-network.test.ts": ("asserts that fetch is blocked in the model tests", None),
+    "tests/model/no-network.ts": ("imports node:net and node:tls only to replace their connect functions with ones that throw (R17)", None),
 }
 SHELL_NET = re.compile(r"(?<![\w.-])(curl|wget)(?![\w.-])")
 
 
 def _files() -> list[str]:
-    out = subprocess.run(["git", "ls-files", "--cached", "--others", "--exclude-standard"], cwd=ROOT, capture_output=True, text=True,
-                         check=True).stdout.split()
-    return sorted({f for f in out if not f.startswith(("node_modules/", "app/node_modules/", "data/")) and (ROOT / f).is_file()})
+    out = subprocess.run(["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"], cwd=ROOT, capture_output=True,
+                         check=True).stdout.decode().split("\0")
+    return sorted({f for f in out if f and not f.startswith(("node_modules/", "app/node_modules/", "data/", "app/dist/"))
+                   and (ROOT / f).is_file()})
 
 
 FILES = _files()
 PY = [f for f in FILES if f.endswith(".py")]
 TS = [f for f in FILES if f.endswith((".ts", ".tsx", ".js", ".mjs", ".cjs", ".jsx")) and not f.endswith(".d.ts")]
+HTML = [f for f in FILES if f.startswith("app/") and f.endswith(".html")]
 SHELL = [f for f in FILES if f.endswith((".sh", ".yml", ".yaml")) and (f.startswith((".github/", "scripts/", ".githooks/")) or f.endswith(".sh"))
          or f in ("Makefile", ".githooks/pre-commit", ".githooks/commit-msg")]
 
@@ -74,8 +106,59 @@ def _dotted(n: ast.AST) -> str:
     return ".".join(reversed(parts))
 
 
+def _aliases(tree: ast.AST) -> dict[str, str]:
+    """Local name -> dotted module path, for `import x as y` and `from x import y as z`."""
+    al = {}
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Import):
+            for a in n.names:
+                al[a.asname or a.name.split(".")[0]] = a.name if a.asname else a.name.split(".")[0]
+        elif isinstance(n, ast.ImportFrom) and n.module:
+            for a in n.names:
+                al[a.asname or a.name] = f"{n.module}.{a.name}"
+    return al
+
+
+def _resolve(name: str, al: dict[str, str]) -> str:
+    head, _, rest = name.partition(".")
+    base = al.get(head, head)
+    return f"{base}.{rest}" if rest else base
+
+
+def _consts(tree: ast.Module) -> dict[str, ast.AST]:
+    """Module-level NAME = <tuple/list/str literal> (to resolve commands such as OTS_CMD)."""
+    out = {}
+    for n in tree.body:
+        if isinstance(n, ast.Assign) and len(n.targets) == 1 and isinstance(n.targets[0], ast.Name) \
+                and isinstance(n.value, (ast.Tuple, ast.List, ast.Constant)):
+            out[n.targets[0].id] = n.value
+    return out
+
+
+def _argv(a0: ast.AST, consts: dict[str, ast.AST]) -> list[str | None] | None:
+    """Leading argv words as strings (None for a word that is not a literal); None if the command is not resolvable."""
+    if isinstance(a0, ast.Name) and a0.id in consts:
+        a0 = consts[a0.id]
+    if isinstance(a0, ast.Constant) and isinstance(a0.value, str):
+        return a0.value.split()
+    if not isinstance(a0, (ast.List, ast.Tuple)):
+        return None
+    words: list[str | None] = []
+    for e in a0.elts:
+        if isinstance(e, ast.Starred) and isinstance(e.value, ast.Name) and isinstance(consts.get(e.value.id), (ast.Tuple, ast.List)):
+            words += [x.value if isinstance(x, ast.Constant) else None for x in consts[e.value.id].elts]
+        elif isinstance(e, ast.Constant) and isinstance(e.value, str):
+            words.append(e.value)
+        elif _dotted(e) == "sys.executable":
+            words.append("python")
+        else:
+            words.append(None)
+    return words
+
+
 def _py_findings(rel: str, src: str) -> list[str]:
     tree = ast.parse(src, filename=rel)
+    al, consts = _aliases(tree), _consts(tree)
     found = []
     is_test = rel.startswith("tests/")
     for n in ast.walk(tree):
@@ -89,32 +172,47 @@ def _py_findings(rel: str, src: str) -> list[str]:
                 found.append(f"{rel}:{n.lineno}: imports {m} (outbound calls go through {HELPER})")
         if isinstance(n, ast.Attribute) and n.attr in NET_ATTRS and (rel, n.attr) not in PY_ALLOW:
             found.append(f"{rel}:{n.lineno}: {_dotted(n)} (outbound calls go through {HELPER})")
+        if isinstance(n, ast.Name) and _resolve(n.id, al).rsplit(".", 1)[-1] in NET_ATTRS and n.id in al:
+            found.append(f"{rel}:{n.lineno}: {n.id} = {al[n.id]} (outbound calls go through {HELPER})")
         if isinstance(n, ast.Call):
-            name = _dotted(n.func)
-            if name.split(".")[0] in ("subprocess", "os") and n.args:
-                a0 = n.args[0]
-                first = None
-                if isinstance(a0, (ast.List, ast.Tuple)) and a0.elts and isinstance(a0.elts[0], ast.Constant):
-                    first = a0.elts[0].value
-                elif isinstance(a0, ast.Constant) and isinstance(a0.value, str):
-                    first = a0.value.split()[0] if a0.value.split() else None
-                if isinstance(first, str) and Path(first).name in NET_CLIS:
-                    found.append(f"{rel}:{n.lineno}: runs {first} (outbound calls go through {HELPER})")
+            name = _resolve(_dotted(n.func), al)
+            arg0 = n.args[0] if n.args else None
+            if name in ("importlib.import_module", "__import__", "import_module") and isinstance(arg0, ast.Constant) \
+                    and str(arg0.value) in NET_MODULES:
+                found.append(f"{rel}:{n.lineno}: dynamic import of {arg0.value}")
+            if name == "getattr" and len(n.args) > 1 and isinstance(n.args[1], ast.Constant) and n.args[1].value in NET_ATTRS:
+                found.append(f"{rel}:{n.lineno}: getattr(..., {n.args[1].value!r})")
+            if name.rsplit(".", 1)[-1].startswith(("read_", "scan_")) and isinstance(arg0, ast.Constant) \
+                    and str(arg0.value).startswith(("http://", "https://", "ftp://")):
+                found.append(f"{rel}:{n.lineno}: {name} reads a URL directly (fetch through {HELPER})")
+            if name in PROC_CALLS and arg0 is not None:
+                words = _argv(arg0, consts)
+                prog = Path(words[0]).name if words and words[0] else None
+                if prog is None:
+                    if rel not in VARIABLE_CMD and not is_test:
+                        found.append(f"{rel}:{n.lineno}: {name} with a command that is not a literal (list it in VARIABLE_CMD with a reason)")
+                elif prog in NET_CLIS and (rel, prog) not in THIRD_PARTY:
+                    found.append(f"{rel}:{n.lineno}: runs {prog} (outbound calls go through {HELPER}, or list a third-party client)")
+                elif prog == "git" and len(words) > 1 and words[1] in GIT_NET:
+                    found.append(f"{rel}:{n.lineno}: runs git {words[1]}")
+                elif prog in ("python", "python3") and "-c" in words and rel not in VARIABLE_CMD:
+                    found.append(f"{rel}:{n.lineno}: runs python -c (inline code the scan cannot see)")
             for k in n.keywords:
                 if k.arg == "headers" and not is_test:
                     found.append(f"{rel}:{n.lineno}: {name}(headers=...) (headers come from {HELPER}; pass extra_headers)")
-            # settings that could carry an address (the old GLASSBOX_CONTACT_EMAIL path)
-            if name in ("os.environ.get", "os.getenv", "environ.get", "getenv") and n.args and isinstance(n.args[0], ast.Constant) \
-                    and re.search(r"MAIL|CONTACT", str(n.args[0].value), re.I) and not is_test:
-                found.append(f"{rel}:{n.lineno}: reads setting {n.args[0].value}")
+            # settings that could carry an address or an agent (the old GLASSBOX_CONTACT_EMAIL path)
+            if name in ("os.environ.get", "os.getenv", "environ.get", "getenv") and isinstance(arg0, ast.Constant) \
+                    and re.search(r"MAIL|CONTACT|AGENT|_UA\b", str(arg0.value), re.I) and not is_test:
+                found.append(f"{rel}:{n.lineno}: reads setting {arg0.value}")
         if isinstance(n, ast.Subscript) and _dotted(n.value) in ("os.environ", "environ") and isinstance(n.slice, ast.Constant) \
-                and re.search(r"MAIL|CONTACT", str(n.slice.value), re.I) and not is_test:
+                and re.search(r"MAIL|CONTACT|AGENT|_UA\b", str(n.slice.value), re.I) and not is_test:
             found.append(f"{rel}:{n.lineno}: reads setting {n.slice.value}")
         if isinstance(n, ast.Dict) and not is_test:
             for k in n.keys:
                 if isinstance(k, ast.Constant) and isinstance(k.value, str) and k.value.lower() == "user-agent":
                     found.append(f"{rel}:{n.lineno}: hand-written {k.value} header (set by {HELPER} only)")
-        if isinstance(n, ast.Constant) and isinstance(n.value, str) and not is_test and EMAIL.search(n.value):
+        if isinstance(n, ast.Constant) and isinstance(n.value, (str, bytes)) and not is_test \
+                and EMAIL.search(n.value if isinstance(n.value, str) else n.value.decode("latin-1")):
             found.append(f"{rel}:{n.lineno}: email-like literal")
     return found
 
@@ -155,25 +253,49 @@ def test_finder_catches_each_kind_of_bypass():
     bad = {
         "import urllib.request\nurllib.request.urlopen('https://x')": "urllib.request",
         "import urllib\nurllib.request.urlretrieve('https://x', 'f')": "urlretrieve",
+        "from urllib.request import urlopen as fetch\nfetch('https://x')": "urlopen",
+        "import urllib\nurllib.request.OpenerDirector().open('https://x')": "OpenerDirector",
+        "import importlib\nimportlib.import_module('urllib.request')": "dynamic import",
+        "__import__('http.client')": "dynamic import",
+        "import urllib\ngetattr(urllib.request, 'urlopen')": "getattr",
+        "import asyncio": "asyncio",
+        "import polars as pl\npl.read_csv('https://x/y.csv')": "reads a URL",
         "import requests": "requests",
         "from http.client import HTTPSConnection": "http.client",
         "import subprocess\nsubprocess.run(['curl', '-o', 'f', 'https://x'])": "runs curl",
+        "import subprocess as sp\nsp.run(['wget', 'https://x'])": "runs wget",
+        "from subprocess import run\nrun(['curl', 'https://x'])": "runs curl",
+        "import subprocess\nc = ['curl']\nsubprocess.run(c)": "runs curl",
+        "import subprocess\ndef f(c):\n    subprocess.run(c)": "not a literal",
+        "import subprocess\nCMD = ('uvx', 'thing')\nsubprocess.run([*CMD, 'x'])": "runs uvx",
+        "import subprocess\nsubprocess.run(['git', 'push', 'origin'])": "git push",
+        "import subprocess, sys\nsubprocess.run([sys.executable, '-c', 'import urllib.request'])": "python -c",
         "import os\nos.system('wget https://x')": "runs wget",
         "f(u, headers={'Accept': '*/*'})": "headers=",
         "h = {'User-Agent': 'me'}": "hand-written",
         "import os\nos.environ.get('GLASSBOX_CONTACT_EMAIL')": "reads setting",
+        "import os\nos.getenv('GLASSBOX_USER_AGENT')": "reads setting",
         f"x = 'someone{AT}example.org'": "email-like",
+        f"x = b'someone{AT}example.org'": "email-like",
     }
     for src, want in bad.items():
         assert any(want in f for f in _py_findings("pipeline/x.py", src)), src
+    assert not _py_findings("pipeline/x.py", "import subprocess\nsubprocess.run(['node', 'cli/run.ts'])\nsubprocess.run(['git', 'rev-parse', 'HEAD'])")
 
 
 def test_typescript_and_app_make_no_other_outbound_calls():
     found = []
     for rel in TS:
         text = (ROOT / rel).read_text(errors="ignore")
-        if rel not in TS_ALLOW:
-            found += [f"{rel}:{text[:m.start()].count(chr(10)) + 1}: {m.group(0)}" for m in TS_NET.finditer(text)]
+        hits = [m.group(0) for m in TS_NET.finditer(text)]
+        allowed = TS_ALLOW.get(rel)
+        if allowed is None:
+            found += [f"{rel}: {h}" for h in hits]
+        elif allowed[1] is not None:
+            # the allowed calls exactly, nothing more (comments may name fetch in prose: they are stripped first)
+            code = re.sub(r"/\*.*?\*/|//[^\n]*", "", text, flags=re.S)
+            if sorted(m.group(0) for m in TS_NET.finditer(code)) != sorted(allowed[1]):
+                found.append(f"{rel}: network calls {sorted(m.group(0) for m in TS_NET.finditer(code))}, allowed {allowed[1]}")
         if not rel.startswith("tests/"):
             found += [f"{rel}: email-like literal" for _ in EMAIL.finditer(text)]
             found += [f"{rel}: User-Agent header" for _ in re.finditer(r"""["']user-agent["']""", text, re.I)]
@@ -190,22 +312,55 @@ def test_app_has_no_telemetry():
         assert t not in pkgs, t
     src = "\n".join((ROOT / f).read_text(errors="ignore") for f in TS if f.startswith("app/"))
     assert "gtag(" not in src and "dataLayer" not in src and "sendBeacon" not in src
-    html = (ROOT / "app/index.html").read_text()
-    assert "<script src=\"http" not in html and "googletagmanager" not in html
+    assert HTML and "app/index.html" in HTML
+    for f in HTML:  # every page loads only its own files: no external script, style, image or frame
+        html = (ROOT / f).read_text()
+        assert not re.search(r"""(?:src|href)\s*=\s*["'](?:https?:)?//""", html), f
+        assert "googletagmanager" not in html and "gtag(" not in html, f
 
 
 def test_shell_makefile_and_ci_downloads_send_the_project_agent():
     found = []
     for rel in SHELL:
         for i, line in enumerate((ROOT / rel).read_text(errors="ignore").splitlines(), 1):
-            code = line.split("#", 1)[0] if not line.lstrip().startswith("#") else ""
-            if SHELL_NET.search(code) and f'-A "{http.USER_AGENT}"' not in code:
-                found.append(f"{rel}:{i}: {code.strip()[:80]} (curl/wget must pass -A with the project agent)")
+            code = "" if line.lstrip().startswith("#") else re.sub(r"\s#\s.*$", "", line)
+            if SHELL_NET.search(code):
+                if f'-A "{http.USER_AGENT}"' not in code:
+                    found.append(f"{rel}:{i}: {code.strip()[:80]} (curl/wget must pass -A with the project agent)")
+                if re.search(r"""(?:-H|--header)\s+["']?\s*(?:user-agent|from)\s*:""", code, re.I) or "--user-agent" in code:
+                    found.append(f"{rel}:{i}: a second User-Agent or From header")
+            if SHELL_TOOLS.search(code) and rel not in SHELL_THIRD_PARTY:
+                found.append(f"{rel}:{i}: {SHELL_TOOLS.search(code).group(0)} (list the third-party tool with what it sends)")
             if EMAIL.search(code):
                 found.append(f"{rel}:{i}: email-like value")
     assert not found, "\n".join(found)
 
 
 def test_third_party_clients_are_listed():
+    """Every module-level command constant that starts with a networked CLI is listed with what it sends; the
+    OpenTimestamps command resolves through the scanner's own argv logic."""
+    listed = set()
+    for rel in PY:
+        tree = ast.parse((ROOT / rel).read_text(errors="ignore"))
+        for name, node in _consts(tree).items():
+            words = _argv(node, {}) if isinstance(node, (ast.Tuple, ast.List)) else None
+            if words and words[0] and Path(words[0]).name in NET_CLIS:
+                assert (rel, Path(words[0]).name) in THIRD_PARTY, f"{rel}: {name} runs {words[0]}: list it with what it sends"
+                listed.add((rel, Path(words[0]).name))
+    assert listed == set(THIRD_PARTY)
     from pipeline import retrocast
-    assert retrocast.OTS_CMD == ("uvx", "--from", "opentimestamps-client==0.7.2", "ots") and set(THIRD_PARTY) == {"pipeline/retrocast.py"}
+    assert retrocast.OTS_CMD == ("uvx", "--from", "opentimestamps-client==0.7.2", "ots")
+
+
+def test_runtime_audit_hook_refuses_requests_outside_the_helper():
+    """pipeline/http.py installs an audit hook: a urllib request in this process without the project agent, or with an
+    email-like header, raises before any connection (sockets are blocked in tests anyway, R17)."""
+    import urllib.request
+
+    with pytest.raises(RuntimeError, match="project User-Agent"):
+        urllib.request.urlopen("https://example.org/", timeout=1)
+    with pytest.raises(RuntimeError, match="project User-Agent"):
+        urllib.request.urlopen(urllib.request.Request("https://example.org/", headers={"User-Agent": "other"}), timeout=1)
+    with pytest.raises(RuntimeError, match="email-like"):
+        urllib.request.urlopen(urllib.request.Request("https://example.org/", headers={"User-Agent": http.USER_AGENT,
+                                                                                    "X-Contact": f"a{AT}b.org"}), timeout=1)

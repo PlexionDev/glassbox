@@ -718,8 +718,7 @@ def criterion_7(sobol, stress, e107, power) -> dict:
                    else "no row is powered on the placebo-distribution MDE (met vacuously)")
                   + (f". Diagnostic MDE (shown beside it, not governing): powered {', '.join(r['row'] for r in powered_diag)}; separates: "
                      f"{', '.join(r['row'] for r in powered_diag if r['separates']) or 'none'}" if powered_diag
-                     else ". Diagnostic MDE (shown beside it, not governing): no row powered")
-                  + "".join(f". Flagged: {f}" for f in flags),
+                     else ". Diagnostic MDE (shown beside it, not governing): no row powered"),
          "flags": flags,
          "gap": None if c_met else "powered rows that do not separate: " + ", ".join(r["row"] for r in powered if not r["separates"])},
         {"part": "original rule (D-143, D-147): placebos separate in every pool and case (reported, superseded by E-108c)", "status": REPORTED,
