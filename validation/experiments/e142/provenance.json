@@ -1,0 +1,17 @@
+{
+ "description": "E-142 raw file (outputs/e142/raw/, git-ignored; re-fetch with `uv run python -m pipeline.e142_not_started fetch`)",
+ "files": [
+  {
+   "url": "https://www.census.gov/construction/nrs/xls/stage_cust.xlsx",
+   "bytes": 122978,
+   "sha256": "7a5d48edcc31dc8bc3b0a0dbeee2d3b05248e0fea0663555c2306573cabc5fc1",
+   "file": "stage_cust.xlsx",
+   "name": "Census New Residential Sales: houses sold and for sale by stage of construction (United States)",
+   "publisher": "U.S. Census Bureau and HUD (Survey of Construction)",
+   "accessed": "2026-10-18",
+   "license": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+   "terms_note": "Checked 2026-10-18: Census open-data policy, keyless; https://www.census.gov/about/policies/open-gov/open-data.html"
+  }
+ ],
+ "vintage": "current file only (no archived vintage of the stage table used); start year o uses year o - 1 (one extra year)"
+}

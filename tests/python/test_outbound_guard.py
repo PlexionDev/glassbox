@@ -70,6 +70,8 @@ VARIABLE_CMD = {
                             "make humming and python -m pipeline.humming in a shadow tree (offline); its DOL and Census files are fetched through pipeline.http.download",
     "pipeline/e137_cycle.py": "cmd = node cli/baseline-backtest.ts --metro-first (state-first back-test and E-058 benchmark runs) (offline); "
                               "no download (reads the E-137 stage 1 files)",
+    "pipeline/e142_not_started.py": "cmd = node cli/baseline-backtest.ts --cycle-drift (back-test and E-058 benchmark runs), retrocast.run_command() "
+                                     "+ --baseline-cycle-drift or node cli/run.ts headlines (offline); its one Census file is fetched through pipeline.http.download",
     "pipeline/e141_mom_drift.py": "cmd = node cli/baseline-backtest.ts --cycle-drift (back-test and E-058 benchmark runs), retrocast.run_command() "
                                   "+ --baseline-cycle-drift or node cli/run.ts headlines (offline); no download (reads E-137's committed signals)",
     "pipeline/e133_centred.py": "cmd = retrocast.run_command() + --baseline-cycle-drift, or node cli/run.ts headlines (offline); "
