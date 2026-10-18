@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { makeRng, sample } from "../../model/index.ts";
-import { mean, oddsAtLeast, quantile, range } from "../../model/index.ts";
+import { mean, oddsAtLeast, quantile, quantileKey, quantiles, QUANTILE_LEVELS, range } from "../../model/index.ts";
 
 test("generator is reproducible and in [0, 1)", () => {
   const a = makeRng(42), b = makeRng(42);
@@ -30,4 +30,18 @@ test("quantiles, ranges and odds", () => {
   assert.equal(quantile(xs, 0.5), 50);
   assert.deepEqual(range([...xs].reverse()), { p10: 10, p50: 50, p90: 90 });
   assert.equal(oddsAtLeast(xs, 90), 11 / 101);
+});
+
+test("quantiles (E-108): p05-p95 in 5-point steps, same rule as range, so p10/p50/p90 agree", () => {
+  const rng = makeRng(108);
+  const xs = Array.from({ length: 1001 }, () => rng() * 100);
+  const q = quantiles(xs), r = range(xs);
+  assert.deepEqual(Object.keys(q), QUANTILE_LEVELS.map(quantileKey));
+  assert.equal(Object.keys(q).length, 19);
+  assert.equal(q.p05 !== undefined && q.p95 !== undefined && q.p25 !== undefined && q.p75 !== undefined, true);
+  assert.equal(q.p10, r.p10);
+  assert.equal(q.p50, r.p50);
+  assert.equal(q.p90, r.p90);
+  const v = Object.values(q);
+  assert.deepEqual(v, [...v].sort((a, b) => a - b));
 });

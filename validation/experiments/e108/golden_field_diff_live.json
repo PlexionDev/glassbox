@@ -1,0 +1,77 @@
+{
+ "experiment": "E-108",
+ "rule": "existing fields identical (run_id, reproduce excepted); additions only inside quantiles objects whose p10/p50/p90 equal the range",
+ "pass": true,
+ "runs": {
+  "run_06": {
+   "existing_fields": 96182,
+   "changed": [],
+   "removed": [],
+   "added_fields": 114,
+   "added_outside_quantiles": [],
+   "quantile_objects_added": 6,
+   "quantiles_disagreeing_with_range": [],
+   "pass": true
+  },
+  "run_12": {
+   "existing_fields": 119100,
+   "changed": [],
+   "removed": [],
+   "added_fields": 114,
+   "added_outside_quantiles": [],
+   "quantile_objects_added": 6,
+   "quantiles_disagreeing_with_range": [],
+   "pass": true
+  },
+  "run_33": {
+   "existing_fields": 87851,
+   "changed": [],
+   "removed": [],
+   "added_fields": 114,
+   "added_outside_quantiles": [],
+   "quantile_objects_added": 6,
+   "quantiles_disagreeing_with_range": [],
+   "pass": true
+  },
+  "run_39": {
+   "existing_fields": 123164,
+   "changed": [],
+   "removed": [],
+   "added_fields": 114,
+   "added_outside_quantiles": [],
+   "quantile_objects_added": 6,
+   "quantiles_disagreeing_with_range": [],
+   "pass": true
+  },
+  "run_42": {
+   "existing_fields": 171026,
+   "changed": [],
+   "removed": [],
+   "added_fields": 133,
+   "added_outside_quantiles": [],
+   "quantile_objects_added": 7,
+   "quantiles_disagreeing_with_range": [],
+   "pass": true
+  },
+  "run_48": {
+   "existing_fields": 260627,
+   "changed": [],
+   "removed": [],
+   "added_fields": 133,
+   "added_outside_quantiles": [],
+   "quantile_objects_added": 7,
+   "quantiles_disagreeing_with_range": [],
+   "pass": true
+  },
+  "run_53": {
+   "existing_fields": 73029,
+   "changed": [],
+   "removed": [],
+   "added_fields": 114,
+   "added_outside_quantiles": [],
+   "quantile_objects_added": 6,
+   "quantiles_disagreeing_with_range": [],
+   "pass": true
+  }
+ }
+}

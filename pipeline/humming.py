@@ -11,10 +11,12 @@ Inputs: validation/baseline_humming_rows.json (calibration cells and state rows 
         written by cli/baseline-backtest.ts --humming-rows with the E-058 benchmark-table command, whose main output is
         byte-identical to validation/baseline_benchmarks.json), validation/baseline_benchmarks.json,
         validation/eligible_lots_validation.json, validation/release_validation_states.json,
-        validation/e056_city_range_bins.json, validation/sigma_calibration.json, validation/calibration_card.json,
+        validation/e056_city_range_bins.json, validation/e056_city_quantiles.json (city back-test rows with full
+        quantiles, E-108), validation/sigma_calibration.json, validation/calibration_card.json,
+        validation/retrocasts/<case>/quantiles.json (tuning cases' full quantiles regenerated from the pinned code, E-108),
         validation/retrocasts/<case>/effect_estimation.json, validation/experiments/e107/results.json (E-107 pooled
         placebo separation, D-147: criterion 7's placebo part and criterion 5's conclusive-estimate count),
-        validation/retrocasts/fresh_cases.json (status text only),
+        validation/baseline_cycle_bias.json (E-108b, criterion 4 over the cycle), validation/retrocasts/fresh_cases.json (status text only),
         validation/sensitivity_sobol.json, validation/stress_tests.json, validation/locked_test_set.json (the list of
         locked units only; no outcome is read), levers/*.yaml.
         Sealed county-years (D-087) were dropped by the back-test at load; no Raleigh, Grand Rapids, Spokane or Montana
@@ -26,7 +28,10 @@ Method: Central L% range = the draws' quantiles (1 - L)/2 and (1 + L)/2 (as p10/
         (states drawn with replacement, every county, origin and year of a state kept together), 2.5th-97.5th
         percentiles. Independent cases = distinct state x start-year folds (back-test) or distinct cases (retrocasts).
         Skill: mean absolute log error of five-year totals, model minus benchmark (negative = model better); SE by the
-        same state-cluster bootstrap at state level and as published (clustered by state) at county level.
+        same state-cluster bootstrap at state level and as published (clustered by state) at county level. The
+        benchmark is named per level (Paul, 2026-10-17; D-146): at state level the simple benchmark that scores best
+        there (today last1, "last year"), at county level the 3-year average (last3); the best by data is reported at both.
+        City and tuning-retrocast 50% coverage (E-108, D-146) are reported and do not gate (as before).
 Usage:  uv run python -m pipeline.humming [--out-dir DIR]
 """
 
@@ -59,7 +64,12 @@ INPUTS = [
     "validation/release_validation_states.json", "validation/e056_city_range_bins.json", "validation/sigma_calibration.json",
     "validation/calibration_card.json", "validation/retrocasts/fresh_cases.json", "validation/sensitivity_sobol.json",
     "validation/stress_tests.json", "validation/locked_test_set.json", "validation/experiments/e107/results.json",
+    "validation/e056_city_quantiles.json", "validation/baseline_cycle_bias.json",
+    "validation/experiments/e108c/power.json", "validation/experiments/e107/diagnosis.json",
 ]
+COUNTY_BENCHMARK = "last3"  # D-146: the 3-year average at county level (Paul, 2026-10-17)
+STATE_RULING = "last1"  # D-146: "last year at state level" (Paul's ruling names it; the best by data is checked against it)
+STATE_BENCHMARKS = ["avg5", "last3", "last1", "drift", "trend10"]  # D-146: the best of these by data at state level (today last1)
 RETRO = {  # case: (state FIPS, level, scenario)
     "ca_adu_2017": ("06", "state", "ADU"),
     "mpls_2040_2019": ("27", "city", "missing middle"),
@@ -244,10 +254,10 @@ def cluster_mean_se(values: list[float], groups: list[str], key: str, reps: int 
 
 
 def _row(level, horizon, by, source, n, cases, cov80, cov50, ci80=None, ci50=None, w_abs=None, w_rel=None, gating=False, note=None,
-         status80=None, status50=None, folds=None):
+         status80=None, status50=None, folds=None, gating_50=None):
     row = {"level": level, "horizon": horizon, "breakdown": by, "source": source, "n_obs": n, "n_independent_cases": cases, "n_folds": folds,
            "coverage_80": r3(cov80), "ci95_80": ci80, "coverage_50": r3(cov50), "ci95_50": ci50,
-           "median_width_abs": w_abs, "median_width_rel": w_rel, "gating": gating, "note": note}
+           "median_width_abs": w_abs, "median_width_rel": w_rel, "gating": gating, "gating_50": gating if gating_50 is None else gating_50, "note": note}
     s80, g80 = band_status(r3(cov80), *BAND["80"])
     s50, g50 = band_status(r3(cov50), *BAND["50"])
     row["status_80"], row["gap_80"] = status80 or s80, g80
@@ -331,14 +341,48 @@ def release_rows(rel: dict) -> list[dict]:
     return out
 
 
-def city_backtest_row(e056: dict) -> dict:
+def city_backtest_row(e056: dict, cq: dict) -> dict:
+    """The city back-test (E-056 hide-one-city, production pooled ranges); 50% coverage from the rows' saved quantiles
+    (E-108, D-146), reported and not gating; 80% stays gating as before."""
     p = e056["all"]["pooled"]
     n = e056["all"]["binned_vs_pooled"]["rows"]
+    rows = cq["rows"]
+    if len(rows) != n or round(sum(r["inside_80"] for r in rows) / n, 3) != p["coverage_80"]:
+        raise SystemExit("validation/e056_city_quantiles.json does not reproduce validation/e056_city_range_bins.json (re-run pipeline.e056_city_range_bins --quantiles-out)")
+    cl: dict[str, list[float]] = {}
+    for r in rows:  # hits recomputed from the saved quantiles (log scale, as the E-056 ranges), checked against the file's flags
+        y, h = math.log1p(r["a"]), r["hide_one_city"]
+        i80, i50 = math.log1p(h["p10"]) <= y <= math.log1p(h["p90"]), math.log1p(h["p25"]) <= y <= math.log1p(h["p75"])
+        if (i80, i50) != (r["inside_80"], r["inside_50"]):
+            raise SystemExit(f"validation/e056_city_quantiles.json: row {r['g']} {r['o']} hits disagree with its quantiles")
+        v = cl.setdefault(r["s"], [0, 0, 0])
+        v[0] += 1
+        v[1] += i80
+        v[2] += i50
+    ci = cluster_ci(list(cl.values()), [1, 2], "city|hide-one-city")
+    q = lambda r, k: r["hide_one_city"][k]
+    w_abs = {"50": r3(median(q(r, "p75") - q(r, "p25") for r in rows)), "80": r3(median(q(r, "p90") - q(r, "p10") for r in rows))}
+    w_log = {"50": r3(median(math.log1p(q(r, "p75")) - math.log1p(q(r, "p25")) for r in rows)), "80 (log width)": p["median_width_log"]}
     return _row("city", "five-year total", "2-4 unit permits, hide-one-city (32 Midwest cities, production pooled ranges)",
-                "validation/e056_city_range_bins.json", n, e056["all"]["binned_vs_pooled"]["cities"], p["coverage_80"], None,
-                gating=True, status50=NYM, w_rel={"80 (log width)": p["median_width_log"]},
-                note="cases = cities; shared origins 2008-2013 make the figure somewhat optimistic (E-056); no rows or draws saved, "
-                     "so no 50% coverage and no state-cluster interval: needs the city back-test re-run with draws saved")
+                "validation/e056_city_range_bins.json; validation/e056_city_quantiles.json", n, e056["all"]["binned_vs_pooled"]["cities"],
+                p["coverage_80"], sum(r["inside_50"] for r in rows) / n, ci[0], ci[1], w_abs, {"50 (log width)": w_log["50"], "80 (log width)": w_log["80 (log width)"]},
+                gating=True, gating_50=False,
+                note=f"cases = cities; shared origins 2008-2013 make the figure somewhat optimistic (E-056); 50% from the rows' saved "
+                     f"quantiles (E-108, D-146: same pooled errors and median as the 80% range), reported, not gating; cluster interval "
+                     f"by state ({len(cl)} states)")
+
+
+def retro_quantiles(case: str, f: dict) -> dict | None:
+    """E-108 (D-146): the tuning case's full quantiles (validation/retrocasts/<case>/quantiles.json), regenerated from
+    the pinned code; used only if it reproduces the registered p10/p50/p90 exactly."""
+    path = V / f"retrocasts/{case}/quantiles.json"
+    if not path.exists():
+        return None
+    q = json.loads(path.read_text())
+    qq = q["forecast"]["quantiles"]
+    if not q.get("all_match") or any(qq[k] != f[k] for k in ("p10", "p50", "p90")):
+        raise SystemExit(f"{path.relative_to(ROOT)}: does not reproduce the registered p10/p50/p90")
+    return qq
 
 
 def retro_rows(card: dict) -> tuple[list[dict], list[dict]]:
@@ -347,26 +391,38 @@ def retro_rows(card: dict) -> tuple[list[dict], list[dict]]:
         st, level, scen = RETRO[r["case"]]
         f = r["forecast_80pct"]
         pit = r.get("proper_scores", {}).get("pit")
+        qq = retro_quantiles(r["case"], f)
         cases.append({"case": r["case"], "state": st, "level": level, "scenario": scen, "label": r["label"], "pit": pit,
                       "inside_80": r["inside_80pct"], "inside_50_from_pit": None if pit is None else 0.25 <= pit <= 0.75,
+                      "inside_50": None if qq is None else qq["p25"] <= r["actual"] <= qq["p75"],
+                      "quantiles": qq, "quantiles_source": None if qq is None else f"validation/retrocasts/{r['case']}/quantiles.json",
+                      "width_abs_50": None if qq is None else qq["p75"] - qq["p25"],
+                      "width_rel_50": None if qq is None else r3((qq["p75"] - qq["p25"]) / max(1, f["p50"])),
                       "width_abs_80": f["p90"] - f["p10"], "width_rel_80": r3((f["p90"] - f["p10"]) / max(1, f["p50"]))})
 
     def agg(sub: list[dict], by: str, gating=False):
         n = len(sub)
         c80 = sum(c["inside_80"] for c in sub) / n
-        c50 = sum(bool(c["inside_50_from_pit"]) for c in sub) / n
+        have50 = all(c["inside_50"] is not None for c in sub)
+        c50 = sum(bool(c["inside_50"]) for c in sub) / n if have50 else None
+        pit50 = sum(bool(c["inside_50_from_pit"]) for c in sub) / n
         cl: dict[str, list[float]] = {}
         for c in sub:
             v = cl.setdefault(c["state"], [0, 0, 0])
             v[0] += 1
             v[1] += c["inside_80"]
-            v[2] += bool(c["inside_50_from_pit"])
+            v[2] += bool(c["inside_50"])
         ci = cluster_ci(list(cl.values()), [1, 2], "retro|" + by)
-        return _row("retrocast (tuning)", "case window", by, "validation/calibration_card.json", n, n, c80, None, ci[0], None,
-                    {"80": median(c["width_abs_80"] for c in sub)}, {"80": r3(median(c["width_rel_80"] for c in sub))},
-                    gating=gating, status50=NYM,
-                    note="tuning cases (in-sample: designers saw outcomes); only p10/p50/p90 saved, no draws, so 50% coverage is not "
-                         f"yet measurable; indicative 50% from the interpolated PIT: {r3(c50)}; cluster interval by state over cases")
+        w_abs = {"80": median(c["width_abs_80"] for c in sub)} | ({"50": median(c["width_abs_50"] for c in sub)} if have50 else {})
+        w_rel = {"80": r3(median(c["width_rel_80"] for c in sub))} | ({"50": r3(median(c["width_rel_50"] for c in sub))} if have50 else {})
+        src = "validation/calibration_card.json" + ("; validation/retrocasts/<case>/quantiles.json" if have50 else "")
+        return _row("retrocast (tuning)", "case window", by, src, n, n, c80, c50, ci[0], ci[1] if have50 else None, w_abs, w_rel,
+                    gating=gating, status50=None if have50 else NYM,
+                    note="tuning cases (in-sample: designers saw outcomes); "
+                         + ("50% = p25-p75 from the full quantiles regenerated from each pre-registration's pinned code and seed "
+                            "(E-108, D-146; p10/p50/p90 reproduce the registered range exactly)" if have50 else
+                            "only p10/p50/p90 saved for some case, so 50% coverage is not yet measurable")
+                         + f"; the earlier indicative 50% from the interpolated PIT: {r3(pit50)}; cluster interval by state over cases")
 
     rows = [agg(cases, "all")]  # reported, not gating: tuning cases are in-sample (Paul: tuning and fresh kept separate)
     for key in ("scenario", "level"):
@@ -375,7 +431,7 @@ def retro_rows(card: dict) -> tuple[list[dict], list[dict]]:
     return rows, cases
 
 
-def criterion_1(hr, lots, rel, e056, card, fresh, locked) -> dict:
+def criterion_1(hr, lots, rel, e056, card, fresh, locked, cq) -> dict:
     bt_rows, plot = backtest_rows(hr)
     retro, cases = retro_rows(card)
     fresh_ids = [c["id"] for c in fresh["cases"]]
@@ -386,23 +442,23 @@ def criterion_1(hr, lots, rel, e056, card, fresh, locked) -> dict:
     locked_row = _row("locked test set", "-", "locked test set: not yet scored (D-057, D-082)", "validation/locked_test_set.json", None, None,
                       None, None, gating=True, status80=NYM, status50=NYM,
                       note=f"{sum(len(v) for v in locked['locked'].values())} locked units listed; outcomes never read; scored once by make final-accuracy")
-    rows = bt_rows + [city_backtest_row(e056)] + loo_rows(lots) + release_rows(rel) + retro + [fresh_row, locked_row]
-    gating = [r for r in rows if r["gating"]]
-    st = roll_up([r["status_80"] for r in gating] + [r["status_50"] for r in gating])
-    misses = [f"{r['level']} {r['breakdown']}: {k} {r['coverage_' + k]} (gap {r['gap_' + k]:+})" for r in gating for k in ("80", "50")
-              if r["status_" + k] == NOT_MET]
-    unmeasured = sorted({f"{r['level']} {r['breakdown']} {k}%" for r in gating for k in ("80", "50") if r["status_" + k] == NYM})
+    rows = bt_rows + [city_backtest_row(e056, cq)] + loo_rows(lots) + release_rows(rel) + retro + [fresh_row, locked_row]
+    gates = lambda r, k: r["gating"] if k == "80" else r["gating_50"]
+    st = roll_up([r["status_" + k] for r in rows for k in ("80", "50") if gates(r, k)])
+    misses = [f"{r['level']} {r['breakdown']}: {k} {r['coverage_' + k]} (gap {r['gap_' + k]:+})" for r in rows for k in ("80", "50")
+              if gates(r, k) and r["status_" + k] == NOT_MET]
+    unmeasured = sorted({f"{r['level']} {r['breakdown']} {k}%" for r in rows for k in ("80", "50") if gates(r, k) and r["status_" + k] == NYM})
     return {
         "id": 1, "name": "Calibration", "target": "80% ranges cover 70-90% and 50% ranges cover 40-60% on held-out counties, held-out states and retrocasts",
         "status": st, "summary": "; ".join(misses) if misses else "all gating rows inside their bands",
         "not_yet_measurable": unmeasured,
         "definitions": {
             "central_range": "L% range = draws' quantiles (1 - L)/2 and (1 + L)/2; 80% = p10-p90 as published, 50% = p25-p75 from the same draws",
-            "pit": "(draws below the actual + half the draws equal to it) / draws; retrocasts: the published interpolated PIT from p10/p50/p90",
+            "pit": "(draws below the actual + half the draws equal to it) / draws; retrocasts: the published interpolated PIT from p10/p50/p90; city back-test: share of the pooled errors below the actual",
             "ci": f"state-cluster bootstrap, {REPS} replicates, seed {SEED}, 2.5th-97.5th percentiles",
             "independent_cases": "distinct states (back-test and lot checks; the bootstrap clusters), distinct cities (city back-test) or distinct cases (retrocasts); back-test rows also give the state x start-year folds, which are not independent (origins 2010-2014 have overlapping five-year windows)",
             "width": "median of p90 - p10 (80%) and p75 - p25 (50%) in units; relative = width / max(1, p50)",
-            "gating": "rows marked gating set the status; the rest are breakdowns, each shown against the same bands",
+            "gating": "rows marked gating set the status; the rest are breakdowns, each shown against the same bands; the city back-test's 50% coverage (measurable since E-108) is reported and does not gate (D-146)",
             "held_out_only": "back-test origins scored with ranges fitted only on origins whose outcome windows do not overlap; lot checks hold out the unit; releases are fresh states; the tuning retrocasts are in-sample (designers saw their outcomes), so they are shown separately and do not set the status; the fresh retrocasts set it once scored",
         },
         "rows": rows, "retrocast_cases": cases, "plot": plot,
@@ -455,15 +511,19 @@ def criterion_2(bb, hr, card) -> dict:
 
 
 def criterion_3(bb, hr) -> dict:
+    """Skill against the best simple benchmark per level (D-146, amending D-143; Paul, 2026-10-17): at state level the
+    simple benchmark that scores best there (today last1, "last year"), at county level the 3-year average (last3).
+    The best by data is reported at both levels."""
     fc = bb["all"]["forecasters"]
     bench = {k: v["mean_abs_log_error"] for k, v in fc.items() if k != "model"}
     county_best = min(bench, key=bench.get)
-    named = "last3"
+    named = COUNTY_BENCHMARK
     x = bb["all"]["vs_model"][named]["mean_abs_log_error"]
     diff = -x["benchmark_minus_model"]
     se = x["se_clustered_by_state"]
     c_status = MET if diff <= 1.96 * se else NOT_MET  # "at least tie": not worse beyond the E-058 tie band
-    county = {"part": "county level, model minus last3 (mean absolute log error)", "status": c_status, "model": fc["model"]["mean_abs_log_error"],
+    county = {"part": f"county level, model minus {named} (mean absolute log error)", "status": c_status, "benchmark_name": named,
+              "model": fc["model"]["mean_abs_log_error"],
               "benchmark": fc[named]["mean_abs_log_error"], "model_minus_benchmark": round(diff, 4), "se_clustered_by_state": se,
               "bootstrap_ci95_benchmark_minus_model": x["bootstrap_ci95"], "verdict_E058": x["verdict"],
               "best_benchmark_by_data": county_best,
@@ -471,25 +531,44 @@ def criterion_3(bb, hr) -> dict:
     S = [dict(zip(hr["state_columns"], r)) for r in hr["state_rows"]]
     le = lambda a, e: abs(math.log((a + 1) / (e + 1)))
     groups = [r["s"] for r in S]
-    mae = {f: sum(le(r["a"], r[f]) for r in S) / len(S) for f in ["p50", "avg5", "last3", "last1", "drift", "trend10"]}
-    state_best = min((k for k in mae if k != "p50"), key=mae.get)
+    mae = {f: sum(le(r["a"], r[f]) for r in S) / len(S) for f in ["p50", *STATE_BENCHMARKS]}
+    state_best = min(STATE_BENCHMARKS, key=mae.get)  # D-146: the state level is scored against its best simple benchmark
     vs = {}
-    for b in sorted({named, state_best}):
+    for b in STATE_BENCHMARKS:
         d = [le(r["a"], r["p50"]) - le(r["a"], r[b]) for r in S]
         vs[b] = cluster_mean_se(d, groups, f"skill|{b}")
-    s = vs[named]
+    s = vs[state_best]
     s_status = MET if -s["mean"] > s["se"] else NOT_MET
-    state = {"part": "state level, model minus last3 (mean absolute log error, state five-year totals)", "status": s_status,
-             "model": round(mae["p50"], 4), "benchmark": round(mae[named], 4), "model_minus_benchmark": s["mean"], "se_state_bootstrap": s["se"],
+    state = {"part": f"state level, model minus {state_best} (mean absolute log error, state five-year totals)", "status": s_status,
+             "benchmark_name": state_best, "benchmark_rule": "the simple benchmark with the lowest error at state level (D-146)",
+             "ruling_benchmark": STATE_RULING, "best_by_data_differs_from_ruling": state_best != STATE_RULING,
+             "model": round(mae["p50"], 4), "benchmark": round(mae[state_best], 4), "model_minus_benchmark": s["mean"], "se_state_bootstrap": s["se"],
              "ci95": s["ci95"], "n_state_origins": s["n"], "states": s["states"], "best_benchmark_by_data": state_best,
-             "vs_best_by_data": {"benchmark": state_best, "model_minus_benchmark": vs[state_best]["mean"], "se": vs[state_best]["se"]},
+             "every_benchmark": {b: {"mean_abs_log_error": round(mae[b], 4), "model_minus_benchmark": vs[b]["mean"], "se": vs[b]["se"]} for b in STATE_BENCHMARKS},
              "gap": None if s_status == MET else "needs the model better by more than one SE"}
-    return {"id": 3, "name": "Skill", "target": "beat the best simple benchmark (the 3-year average) by more than one SE at state level; at least tie it at county level",
-            "status": roll_up([county["status"], state["status"]]), "best_benchmark": named, "parts": [state, county],
-            "summary": f"state: model - last3 = {s['mean']:+.4f} (SE {s['se']}); county: {diff:+.4f} (SE {se}, {x['verdict']})"}
+    return {"id": 3, "name": "Skill",
+            "target": f"beat the best simple benchmark at state level ({state_best}, the best there by data) by more than one SE; "
+                      f"at least tie the 3-year average ({named}) at county level (D-146)",
+            "status": roll_up([county["status"], state["status"]]), "best_benchmark": {"state": state_best, "county": named}, "parts": [state, county],
+            "summary": f"state: model - {state_best} = {s['mean']:+.4f} (SE {s['se']})"
+                       + (f" [best by data differs from the ruling's {STATE_RULING}: review]" if state_best != STATE_RULING else "")
+                       + f"; county: model - {named} = {diff:+.4f} (SE {se}, {x['verdict']})"}
 
 
-def criterion_4(bb, lots, sigma) -> dict:
+def cycle_rows(cyc: dict) -> list[dict]:
+    """E-108b (D-146): bias by phase of the housing cycle (reported, not gating; the status stays on the E-058 basis)."""
+    out = []
+    for w, x in cyc["windows"].items():
+        for k in ("overall", "rural", "suburban", "urban"):
+            v = x[k]
+            out.append({"window": w, "label": x["label"], "breakdown": k, "start_years": x["start_years"],
+                        "median_signed_log_error": v["median_signed_log_error"], "ci95_state_cluster": v["ci95_state_cluster"],
+                        "n_rows": v["n_rows"], "n_independent_cases_states": v["n_states"], "n_folds": v["n_folds"],
+                        "inside_10pct": in_bias(v["median_signed_log_error"])})
+    return out
+
+
+def criterion_4(bb, lots, sigma, cyc) -> dict:
     parts = []
     m = bb["all"]["forecasters"]["model"]["bias_median_signed"]
     bt = {"overall": m} | {k: v["forecasters"]["model"]["bias_median_signed"] for k, v in bb["by_type"].items()}
@@ -508,7 +587,11 @@ def criterion_4(bb, lots, sigma) -> dict:
                       "median_signed_log_error": v, "gap": bias_gap(v)})
     return {"id": 4, "name": "Bias", "target": "median signed error within ±10% (log error from ln 0.9 = -0.105 to ln 1.1 = +0.095; + = model too low) overall and for every county type (rural / suburban / urban density classes)",
             "status": roll_up([p["status"] for p in parts]), "parts": parts,
-            "summary": "baseline " + ", ".join(f"{k} {v:+.3f}" for k, v in bt.items()) + " (+ = model too low)"}
+            "cycle": {"source": "validation/baseline_cycle_bias.json", "gating": False, "phases": cyc["phases"], "phase_note": cyc["phase_note"],
+                      "error": cyc["error"], "rows": cycle_rows(cyc)},
+            "statement": cyc["statement"],
+            "summary": "baseline " + ", ".join(f"{k} {v:+.3f}" for k, v in bt.items()) + " (+ = model too low); over the cycle (reported): "
+                       + ", ".join(f"{w.replace('_', ' ')} {cyc['windows'][w]['overall']['median_signed_log_error']:+.3f}" for w in ("full_cycle", "bust", "expansion"))}
 
 
 def criterion_5(card, e107) -> dict:
@@ -563,7 +646,7 @@ def criterion_6(fresh) -> dict:
             "summary": "Raleigh and Grand Rapids not pre-registered or scored"}
 
 
-def criterion_7(sobol, stress, e107) -> dict:
+def criterion_7(sobol, stress, e107, power) -> dict:
     plac = []  # single-case D-084 placebos (reported, superseded as the criterion input by E-107)
     for case in RETRO:
         f = V / f"retrocasts/{case}/effect_estimation.json"
@@ -588,12 +671,39 @@ def criterion_7(sobol, stress, e107) -> dict:
             for k, a in c["configurations"].items():
                 seeds.append({"state": s, "scenario": sc, "configuration": k, "top3_stable": a["top3_stable_across_seeds"], "same_order": a["top3_same_order"]})
     stable = sum(x["top3_stable"] for x in seeds)
+    prow = power["rows"]
+    rule = [r for r in prow if r["in_rule"]]
+    powered = [r for r in rule if r["powered"]]
+    uncentred = [r["row"] for r in rule if not r["centred"]]
+    under = [r for r in prow if r["kind"] == "case" and r["expected_over_mde"] < 1]
+    lo_u, hi_u = (min(r["expected_over_mde"] for r in under), max(r["expected_over_mde"] for r in under)) if under else (None, None)
+    ncase = sum(1 for r in prow if r["kind"] == "case")
     parts = [
-        {"part": "placebos (fake dates, untreated places): E-107 pooled placebo separation (D-147)",
-         "status": MET if n_sep_pools == len(pools) and n_sep_cases == len(cases) else NOT_MET,
-         "value": f"E-107: placebos separate from the real effect in {n_sep_pools} of {len(pools)} reform-type pools and {n_sep_cases} of {len(cases)} cases "
-                  f"(two-sided permutation p <= 0.10 across placebo units and dates, outside the placebo 90% band, both variants)",
-         "e107": rows, "gap": f"{len(pools) - n_sep_pools} pools and {len(cases) - n_sep_cases} cases do not separate" if n_sep_pools < len(pools) or n_sep_cases < len(cases) else None},
+        {"part": "(a) no spurious effects: placebo effects centred near zero (E-108c)", "status": MET if power["a_met"] else NOT_MET,
+         "value": f"{len(rule) - len(uncentred)} of {len(rule)} in-rule pools and cases centred (median placebo effect's 90% interval contains 0, "
+                  f"or |median| <= 0.05 of the pre-period level, both variants)",
+         "gap": None if power["a_met"] else "not centred: " + ", ".join(
+             f"{r['row']} (placebo median {r['centring']['main']['median']:+.3f})" for r in rule if not r["centred"])
+             + (" (placebo medians below zero: the placebo design itself leans negative there)"
+                if all(r["centring"]["main"]["median"] < 0 for r in rule if not r["centred"]) else "")},
+        {"part": "(b) minimum detectable effect reported for every pool and case (E-108c)", "status": REPORTED,
+         "value": f"expected / MDE: " + ", ".join(f"{r['row']} {r['expected_over_mde']}" for r in prow),
+         "power": prow},
+        {"part": "(c) separation where powered (expected effect >= MDE)", "status": MET if power["c_met"] else NOT_MET,
+         "value": (f"powered: {', '.join(r['row'] for r in powered)}; separates: {', '.join(r['row'] for r in powered if r['separates']) or 'none'}"
+                   if powered else "no row is powered (met vacuously)"),
+         "gap": None if power["c_met"] else "powered rows that do not separate: " + ", ".join(r["row"] for r in powered if not r["separates"])
+                + ("; Portland's measured change is negative, contrary to the model's expected positive effect (limit 33, E-074 hold)"
+                   if any(r["row"] == "portland_rip_2020" and not r["separates"] and r["effect_share"] < 0 for r in powered) else "")},
+        {"part": "original rule (D-143, D-147): placebos separate in every pool and case (reported, superseded by E-108c)", "status": REPORTED,
+         "value": (f"original rule: {'met' if n_sep_pools == len(pools) and n_sep_cases == len(cases) else 'not met'}"
+                   + (f", underpowered (expected effects {round(100 * lo_u)}–{round(100 * hi_u)}% of MDE in {len(under)} of {ncase} cases). " if under else ". "))
+                  + 
+                  f"E-107: placebos separate from the real effect in {n_sep_pools} of {len(pools)} reform-type pools and {n_sep_cases} of {len(cases)} cases "
+                  "(two-sided permutation p <= 0.10 across placebo units and dates, outside the placebo 90% band, both variants). Explanation: where the "
+                  "model's own expected effect is below the minimum detectable effect, even a correct model could not separate from the placebos, "
+                  "so the original rule could not be met by those cases whatever the model's quality (E-107 diagnosis)",
+         "e107": rows},
         {"part": "single-case placebos, D-084 (c) (reported; superseded by E-107)", "status": REPORTED,
          "value": f"placebo effects as large as the real one in {len(run) - ok} of {len(run)} cases (D-084 (c) needs rank p <= 0.10); "
                   f"fake-date placebo exceeds the treated in {sum(bool(p['fake_date'] and p['fake_date']['exceeds_treated']) for p in run)}",
@@ -605,8 +715,12 @@ def criterion_7(sobol, stress, e107) -> dict:
                    "tornado (or Sobol) panel at a second seed for each scenario"},
         {"part": "stress tests (reported)", "status": REPORTED, "value": f"{stress['passed']} of {stress['total']}"},
     ]
-    return {"id": 7, "name": "Robustness", "target": "placebos near zero, and the top drivers stable across seeds",
-            "status": roll_up([p["status"] for p in parts]), "parts": parts, "summary": parts[0]["value"] + "; seeds " + parts[2]["value"]}
+    return {"id": 7, "name": "Robustness",
+            "target": "(a) placebo effects centred near zero; (b) every case and pool reports its minimum detectable effect; (c) separation from "
+                      "the placebos where the expected effect is at least the MDE; and the top drivers stable across seeds (E-108c, amending D-143 and D-147)",
+            "status": roll_up([p["status"] for p in parts]), "parts": parts,
+            "summary": f"(a) centred {len(rule) - len(uncentred)} of {len(rule)}; (c) powered {', '.join(r['row'] for r in powered) or 'none'}, "
+                       f"separating {sum(r['separates'] for r in powered)}; original rule not met, underpowered; seeds " + parts[5]["value"]}
 
 
 def e107_rows(e107) -> list[dict]:
@@ -737,7 +851,7 @@ def markdown(doc: dict) -> str:
           "| Level | Horizon | Breakdown | 80% | 95% CI | 50% | 95% CI | Median width (units) | Median width (relative) | n obs | n cases | Status 80 / 50 |",
           "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in c1["rows"]:
-        tag = " (gating)" if r["gating"] else ""
+        tag = (" (gating)" if r["gating_50"] else " (gating: 80% only)") if r["gating"] else ""
         o.append(f"| {r['level']} | {r['horizon']} | {r['breakdown']}{tag} | {fmt(r['coverage_80'])} | {fmt(r['ci95_80'])} | {fmt(r['coverage_50'])} | "
                  f"{fmt(r['ci95_50'])} | {fmt(r['median_width_abs'])} | {fmt(r['median_width_rel'])} | {fmt(r['n_obs'])} | "
                  f"{fmt(r['n_independent_cases'])} | {r['status_80']} / {r['status_50']} |")
@@ -747,8 +861,15 @@ def markdown(doc: dict) -> str:
     for x in c[1:]:
         o += [f"## {x['id']}. {x['name']}", "", f"Target: {x['target']}. Status: **{x['status']}**.", ""]
         for p in x.get("parts", []):
-            extra = {k: v for k, v in p.items() if k not in ("part", "status", "cases", "panels", "widths", "e107") and v is not None}
+            extra = {k: v for k, v in p.items() if k not in ("part", "status", "cases", "panels", "widths", "e107", "power") and v is not None}
             o.append(f"- {p['part']}: **{p['status']}**. " + "; ".join(f"{k.replace('_', ' ')} {fmt(v)}" for k, v in extra.items()))
+        if x["id"] == 4:
+            cy = x["cycle"]
+            o += ["", f"**Over the housing cycle** (reported, not gating; the status above stays on the existing E-058 basis). {x['statement']}", "",
+                  "Phases are set by start year (each start year's five-year outcome window follows it): " + "; ".join(cy["phases"].values()) + ". " + cy["phase_note"] + ".", "",
+                  "| Window | Breakdown | Median signed log error | 95% CI (state cluster) | Inside ±10% (not gating) | Rows | States (independent cases) | State x start-year folds |",
+                  "|---|---|---|---|---|---|---|---|"]
+            o += [f"| {r['label']} | {r['breakdown']} | {r['median_signed_log_error']:+.3f} | {fmt(r['ci95_state_cluster'])} | {'yes' if r['inside_10pct'] else 'no'} | {fmt(r['n_rows'])} | {r['n_independent_cases_states']} | {r['n_folds']} |" for r in cy["rows"]]
         if x["id"] == 5:
             o += ["", "| Case | Model direction | Actual vs no-reform reference | D-084 effect gate |", "|---|---|---|---|"]
             o += [f"| {r['case']} | {r['model_direction']} | {r['descriptive_direction']} ({fmt(r['actual'])} vs {fmt(r['no_reform_reference'])}, {r['reference']}) | {r['effect_gate_D084']} |" for r in x["retrocasts"]]
@@ -758,14 +879,27 @@ def markdown(doc: dict) -> str:
             o += [f"- {k['case']}: prereg {k['prereg_exists']}, score {k['score_exists']} ({k['status_text']})" for k in x["cases"]]
             o.append(f"- Reason: {x['reason']}.")
         if x["id"] == 7:
+            pw = next(p for p in x["parts"] if "power" in p)["power"]
+            o += ["", "E-108c (amends D-143, D-147): per case and pool. Effect = E-107's synthetic-control effect (share of the pre-period level, main variant); "
+                  "placebo p = E-107's two-sided permutation p (main / anticipation-free); MDE = E-107 diagnosis minimum detectable effect, "
+                  "(1.645 + 0.84) x DiD pre-trend SD / sqrt(post years), log points (pools: sqrt(sum MDE^2) / n); expected = the model's own expected "
+                  "effect, log points; powered = expected / MDE >= 1; placebo median = median of the eligible placebo effects (main variant) with its "
+                  "90% bootstrap interval; placebo-distribution MDE = 2.485 x their SD (share; reported, not governing).", "",
+                  "| Case or pool | Effect | Placebo p | MDE (log) | Expected / MDE | Powered? | Separates? | Placebo median (90% CI) | Centred? | Expected / placebo MDE |",
+                  "|---|---|---|---|---|---|---|---|---|---|"]
+            for r in pw:
+                cm = r["centring"]["main"]
+                o.append(f"| {r['row']}{'' if r['in_rule'] else ' (reported)'} | {r['effect_share']:+.3f} | {r['placebo_p']:.3f} / {r['placebo_p_anticipation_free']:.3f} | "
+                         f"{r['mde_log']:.3f} | {r['expected_over_mde']:.2f} | {'yes' if r['powered'] else 'no'} | {'yes' if r['separates'] else 'no'} | "
+                         f"{cm['median']:+.3f} ({cm['ci_90'][0]:+.3f} to {cm['ci_90'][1]:+.3f}) | {'yes' if r['centred'] else 'no'} | {r['expected_over_mde_placebo']:.2f} |")
             o += ["", "E-107 (D-147): pooled placebo separation on national county donors (effect = mean post-reform gap as a share of the pre-period level, main variant; separation and label over both variants).", "",
                   "| Pool or case | Effect (90% interval) | Placebo p (main / anticipation-free) | Separates | D-084 label |", "|---|---|---|---|---|"]
-            for r in x["parts"][0]["e107"]:
+            for r in next(p for p in x["parts"] if "e107" in p)["e107"]:
                 name = f"pool: {r['row']}" + ("" if r["in_rule"] else " (reported)")
                 o.append(f"| {name if r['kind'] == 'pool' else r['row']} | {r['effect_share']:+.3f} ({r['ci_90_share'][0]:+.3f} to {r['ci_90_share'][1]:+.3f}) | "
                          f"{r['p_main']:.3f} / {r['p_anticipation_free']:.3f} | {'yes' if r['separates'] else 'no'} | {r['label']} |")
             o += ["", "Single-case D-084 placebos (reported):", "", "| Case | Placebo rank p (synthetic / DiD, each variant) | Passes D-084 (c) | Fake-date placebo exceeds treated |", "|---|---|---|---|"]
-            for p in x["parts"][1]["cases"]:
+            for p in next(q for q in x["parts"] if "cases" in q)["cases"]:
                 if "placebo_rank_p" in p:
                     ps = "; ".join(f"{v['synthetic_p']} / {v['did_p']}" for v in p["placebo_rank_p"].values())
                     o.append(f"| {p['case']} | {ps} | {p['passes_D084_c']} | {p['fake_date']['exceeds_treated'] if p['fake_date'] else '-'} |")
@@ -792,12 +926,14 @@ def build() -> dict:
     fresh = _load("validation/retrocasts/fresh_cases.json")
     crits = [
         criterion_1(hr, lots, _load("validation/release_validation_states.json"), _load("validation/e056_city_range_bins.json"), card, fresh,
-                    _load("validation/locked_test_set.json")),
-        criterion_2(bb, hr, card), criterion_3(bb, hr), criterion_4(bb, lots, _load("validation/sigma_calibration.json")),
-        criterion_5(card, _load("validation/experiments/e107/results.json")), criterion_6(fresh), criterion_7(_load("validation/sensitivity_sobol.json"), _load("validation/stress_tests.json"), _load("validation/experiments/e107/results.json")),
+                    _load("validation/locked_test_set.json"), _load("validation/e056_city_quantiles.json")),
+        criterion_2(bb, hr, card), criterion_3(bb, hr), criterion_4(bb, lots, _load("validation/sigma_calibration.json"), _load("validation/baseline_cycle_bias.json")),
+        criterion_5(card, _load("validation/experiments/e107/results.json")), criterion_6(fresh), criterion_7(_load("validation/sensitivity_sobol.json"), _load("validation/stress_tests.json"), _load("validation/experiments/e107/results.json"),
+                    _load("validation/experiments/e108c/power.json")),
         criterion_8(),
     ]
-    files = INPUTS + sorted(f"levers/{f}.yaml" for fs in P1_LEVERS.values() for f in fs)
+    retro_q = [f"validation/retrocasts/{r['case']}/quantiles.json" for r in card["retrocasts"] if (V / f"retrocasts/{r['case']}/quantiles.json").exists()]
+    files = INPUTS + retro_q + sorted(f"levers/{f}.yaml" for fs in P1_LEVERS.values() for f in fs)
     return {"description": "Humming criteria report (docs/TUNING-PROGRAM.md; D-143): each criterion met, not met (with the number and gap) or not yet measurable (with the reason).",
             "decision": "D-143", "statuses": [MET, NOT_MET, NYM], "criteria": crits,
             "summary": {k: sum(c["status"] == k for c in crits) for k in (MET, NOT_MET, NYM)},

@@ -18,7 +18,10 @@ What:   One case = validation/retrocasts/cases/<id>.json (reform and its date, a
                          hand in the case's overlay.yaml; an overlay may not change baseline settings (the back-test
                          reads assumptions/baseline.yaml, so ranges and forecast would disagree).
           prereg <case>  runs the model as of the date (production draws) and writes prereg.json: the forecast range,
-                         the scoring rule, the run ID, the as-of leaks, the input-table checksums, the code commit.
+                         the scoring rule, the run ID, the as-of leaks, the input-table checksums, the code commit;
+                         since E-108 (D-146) also forecast_quantiles (p05–p95 in 5-point steps, same draws), and the
+                         score adds 50% coverage from them. Cases registered before E-108 get their quantiles in a
+                         separate quantiles.json (pipeline/retrocast_quantiles.py); their frozen files are never edited.
                          Refuses with uncommitted code, assumption, validation, lockfile or case changes, or if a
                          prereg exists.
           timestamp <case>  after prereg.json is committed and pushed (D-083 amendment): an annotated tag
@@ -782,6 +785,12 @@ def directional_label(forecast: dict) -> dict:
     return {}
 
 
+def split_quantiles(q: dict) -> dict:
+    """E-108 (D-146): the registered range as before (forecast_80pct, without the nested quantiles) and, when the run
+    saved them, the full quantiles p05-p95 beside it (forecast_quantiles), so 50% coverage is measurable at scoring."""
+    return {"forecast_80pct": {k: v for k, v in q.items() if k != "quantiles"}, **({"forecast_quantiles": q["quantiles"]} if "quantiles" in q else {})}
+
+
 def _case_sha(case_id: str) -> str:
     return hashlib.sha256((CASES / f"{case_id}.json").read_bytes()).hexdigest()[:16]
 
@@ -801,7 +810,7 @@ def extract(run: dict, forecast: dict) -> dict:
             raise SystemExit("county_weights: the run must use --score-years and --score-weights for the forecast")
         if {k: float(v) for k, v in w["weights"].items()} != {k: float(v) for k, v in forecast["weights"].items()}:
             raise SystemExit(f"county_weights: run weights {w['weights']} differ from the case's {forecast['weights']}")
-        return {k: w[k] for k in ("p10", "p50", "p90")}
+        return {k: w[k] for k in ("p10", "p50", "p90", "quantiles") if k in w}  # quantiles: E-108, runs since D-146
     if forecast.get("years") and geo == "place":  # D-102: a city scored on a sub-window of its forecast (directional)
         sy = ((run.get("place") or {}).get("structure_2_4") or {}).get("score_years")
         if not sy or sy["years"] != forecast["years"]:
@@ -915,7 +924,9 @@ def prereg(case_id: str) -> None:
     keys = [key(f) for f in case.get("report_also", [])]
     if len(set(keys)) != len(keys):
         raise SystemExit(f"{case_id}: report_also entries must differ ({keys})")
-    also = {k: extract(run, f) for k, f in zip(keys, case.get("report_also", []))}
+    also_q = {k: extract(run, f) for k, f in zip(keys, case.get("report_also", []))}
+    also = {k: split_quantiles(v)["forecast_80pct"] for k, v in also_q.items()}  # E-108: same form as before, quantiles beside
+    also_quantiles = {k: v["quantiles"] for k, v in also_q.items() if "quantiles" in v}
     diagnostic = None
     if case.get("diagnostic_overlay"):
         if not (dest / case["diagnostic_overlay"]).exists():
@@ -924,8 +935,8 @@ def prereg(case_id: str) -> None:
         drun = run_model(["--overlay", case["diagnostic_overlay"]], run_dir / "diagnostic")
         diagnostic = {"label": "diagnostic, not scored", "what": case.get("diagnostic_note", ""), "overlay": case["diagnostic_overlay"],
                       "run_id": drun["run_id"], "command": drun["reproduce"]["command"], "as_of": drun["as_of"],
-                      "forecast_80pct": extract(drun, case["forecast"]),
-                      "report_also": {k: extract(drun, f) for k, f in zip(also, case.get("report_also", []))}}
+                      **split_quantiles(extract(drun, case["forecast"])),
+                      "report_also": {k: split_quantiles(extract(drun, f))["forecast_80pct"] for k, f in zip(also, case.get("report_also", []))}}
     if fresh:
         f = case["forecast"]
         if f.get("years"):
@@ -944,9 +955,9 @@ def prereg(case_id: str) -> None:
         **directional_label(case["forecast"]),
         **({"place_counties": {k: case["place"][k] for k in ("primary_county", "other_counties", "primary_county_home_share", "primary_county_share_source")}}
            if (case.get("place") or {}).get("primary_county") else {}),
-        "forecast_quantity": case["forecast"], "forecast_years": run["forecast_years"], "forecast_80pct": extract(run, case["forecast"]),
+        "forecast_quantity": case["forecast"], "forecast_years": run["forecast_years"], **split_quantiles(extract(run, case["forecast"])),
         "permit_level_truth": permit_truth,
-        "reported_not_scored": also, "scoring_rule": case["scoring_rule"], "run_id": run["run_id"],
+        "reported_not_scored": also, **({"reported_not_scored_quantiles": also_quantiles} if also_quantiles else {}), "scoring_rule": case["scoring_rule"], "run_id": run["run_id"],
         **({"diagnostic_not_scored": diagnostic} if diagnostic else {}), "reproduce": f"uv run python -m pipeline.retrocast build {case_id} && " + " ".join(cmd),
         "napkin_check": run["napkin_check"]["ok"], "as_of_not_real_time": run["as_of"]["tables_not_real_time"], "fits_used_as_is": run["as_of"]["fits_used_as_is"],
         "input_tables_sha256": {k: t["sha256"] for k, t in man["tables"].items()},
@@ -1202,6 +1213,9 @@ def score(case_id: str) -> None:
     res = {"case_id": case_id, "label": case["label"], **directional_label(case["forecast"]), "actual": actual, "outcome_notes": outcome_notes, "forecast_80pct": f, "inside_80pct": f["p10"] <= actual <= f["p90"],
            "log_error": round(math.log((actual + 1) / (f["p50"] + 1)), 4),
            "proper_scores": proper_scores(f, actual),
+           # E-108 (D-146): 50% coverage from the registered quantiles, when the pre-registration saved them.
+           **({"forecast_quantiles": pre["forecast_quantiles"], "inside_50pct": pre["forecast_quantiles"]["p25"] <= actual <= pre["forecast_quantiles"]["p75"]}
+              if isinstance(pre.get("forecast_quantiles"), dict) else {}),
            # D-101: a no-reform comparator the case pre-registered and the loader supplies, scored as a zero-width range.
            **({"no_reform_comparator_scores": {**outcome_notes["no_reform_comparator"],
                                               **proper_scores({k: outcome_notes["no_reform_comparator"]["value"] for k in ("p10", "p50", "p90")}, actual)}}
