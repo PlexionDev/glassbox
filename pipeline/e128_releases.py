@@ -20,10 +20,12 @@ Data:   2010 SF1 H17 and 2020 DHC H13 owner and renter households by householder
                       ranges with a county term, pipeline/release_backtest.py fit_pooled, refitted leave-one-state-out)
                       on the four fresh states: 80% / 50% coverage, state-cluster intervals, interval scores;
           headlines — PA and NH production runs (net homes, long-range flags and balances, county balances, releases);
-          apply     — writes the six-state fit (validation/release_fit.json) into assumptions/demographics.yaml;
+          apply     — writes the six-state fit (validation/experiments/e128/release_fit_candidate.json) into
+                      assumptions/demographics.yaml (used for the run; reverted, since E-128 was rejected);
           gates     — the pre-registered E-128 rule applied to score + headlines + the humming report.
 Output: validation/experiments/e128/{diagnosis,score,headlines_before,headlines_after,result}.json
-Usage:  uv run python -m pipeline.e128_releases diagnose|score|headlines --label before|after|apply|gates
+          fielddiff — N5: golden field diff of the candidate runs against the saved before runs.
+Usage:  uv run python -m pipeline.e128_releases diagnose|score|headlines --label before|after|apply|gates|fielddiff
 """
 
 from __future__ import annotations
@@ -390,7 +392,7 @@ def cmd_headlines(label: str) -> None:
 
 def cmd_apply() -> None:
     """Write the six-state fit into assumptions/demographics.yaml (rates to 4 decimals, county scales to 3)."""
-    f = json.loads((ROOT / "validation/release_fit.json").read_text())
+    f = json.loads((ROOT / "validation/experiments/e128/release_fit_candidate.json").read_text())
     path = ROOT / "assumptions/demographics.yaml"
     lines = path.read_text().split("\n")
     cur = None
@@ -415,7 +417,7 @@ def cmd_apply() -> None:
             f"    value: {round(f['county_sd'][b], 3)}\n"
             "    distribution: { type: fixed }\n"
             "    units: log scale (z ~ N(0, 1), one per county and draw, shared by the three bands)\n"
-            "    source: \"Fitted to the 2010 → 2020 census owner cohorts of PA, NH, FL, OH, MN and AZ (E-128, D-158; validation/release_fit.json)\"\n"
+            "    source: \"Fitted to the 2010 → 2020 census owner cohorts of PA, NH, FL, OH, MN and AZ (E-128, D-158; validation/experiments/e128/release_fit_candidate.json)\"\n"
             "    citation: >-\n"
             "      Within-state spread of county log errors in the share still owning (10th–90th percentile, states weighted equally), "
             "after each state's own mean; pipeline/release_backtest.py fit_pooled.\n"
@@ -504,9 +506,64 @@ def _crit1_rows(h: dict) -> dict:
     return {(r["level"], r["horizon"], r["breakdown"]): r for r in c1["rows"]}
 
 
+# --------------------------------------------------------------------------- N5: golden field diff (masked states: pass/fail only)
+
+
+MASKED = {"53", "37", "26", "30"}  # WA, NC, MI, MT: no-inspection rule (Paul, 2026-10-18)
+ALLOWED = r"^(assumptions_versions|demographics|long_range_context)|releas|reaching_market"
+
+
+def _leaves(x, p=""):
+    if isinstance(x, dict):
+        for k, v in x.items():
+            if k not in ("run_id", "reproduce"):
+                yield from _leaves(v, f"{p}.{k}" if p else k)
+    elif isinstance(x, list):
+        for i, v in enumerate(x):
+            yield from _leaves(v, f"{p}[{i}]")
+    else:
+        yield p, (float(f"{x:.6g}") if isinstance(x, float) else x)
+
+
+def cmd_fielddiff(before: str, after: str) -> None:
+    """N5: every changed field of the golden runs (BEFORE/<mode>/run_<fips>.json vs AFTER/<mode>/...) outside the
+    release-related paths, grouped; masked states report pass/fail only (no paths, no values)."""
+    import re
+    allow = re.compile(ALLOWED)
+    out: dict = {"allowed": ALLOWED, "modes": {}}
+    ok = True
+    for mode in ("fixtures", "live"):
+        out["modes"][mode] = {}
+        for fb in sorted((Path(before) / mode).glob("run_*.json")):
+            fips = fb.stem.split("_")[1]
+            b = dict(_leaves(json.loads(fb.read_text())))
+            a = dict(_leaves(json.loads((Path(after) / mode / fb.name).read_text())))
+            moved = [k for k in set(a) | set(b) if a.get(k) != b.get(k)]
+            bad = [k for k in moved if not allow.search(k)]
+            groups: dict = {}
+            for k in bad:
+                g = ".".join(re.sub(r"\[\d+\]", "", k).split(".")[:5])
+                groups[g] = groups.get(g, 0) + 1
+            ok &= not bad
+            if fips in MASKED:
+                out["modes"][mode][fips] = {"pass": not bad, "only_sensitivity_variance_shares_outside_allowed": all(".variance." in g for g in groups)}
+            else:
+                out["modes"][mode][fips] = {"pass": not bad, "fields_moved": len(moved), "outside_allowed": len(bad), "groups_outside_allowed": dict(sorted(groups.items()))}
+    out["N5_only_release_related_fields_move"] = ok
+    (OUT_DIR / "golden_field_diff.json").write_text(json.dumps(out, indent=1) + "\n")
+    res_path = OUT_DIR / "result.json"
+    res = json.loads(res_path.read_text())
+    res["gates"]["N5_only_release_related_fields_move"] = ok
+    res["adopt"] = all(res["gates"].values())
+    res_path.write_text(json.dumps(res, indent=1) + "\n")
+    print(json.dumps({"N5": ok, "adopt": res["adopt"]}))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["diagnose", "score", "headlines", "apply", "gates"])
+    ap.add_argument("cmd", choices=["diagnose", "score", "headlines", "apply", "gates", "fielddiff"])
+    ap.add_argument("--before-dir", default="outputs/e128/golden_before")
+    ap.add_argument("--after-dir", default="outputs/golden")
     ap.add_argument("--label", choices=["before", "after"])
     ap.add_argument("--before-ref", default="HEAD", help="git revision whose validation/humming.json is the 'before' report")
     a = ap.parse_args()
@@ -516,6 +573,8 @@ def main() -> int:
         cmd_headlines(a.label)
     elif a.cmd == "gates":
         cmd_gates(a.before_ref)
+    elif a.cmd == "fielddiff":
+        cmd_fielddiff(a.before_dir, a.after_dir)
     else:
         {"diagnose": cmd_diagnose, "score": cmd_score, "apply": cmd_apply}[a.cmd]()
     return 0

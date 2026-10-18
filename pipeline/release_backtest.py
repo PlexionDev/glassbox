@@ -13,18 +13,20 @@ Ranges (E-128, D-158): the published range above (every band at one end at once)
         (s_b = dg_release_county_sd_<band>; 0 = no county term). `holdout` in the validation file scores the four fresh
         states: with the pooled mechanism on (any s_b > 0) every state is scored with rates and county terms refitted
         without it (`fit_pooled`, leave-one-state-out); otherwise with production's rates as they are (none was set from
-        these states).
+        these states). E-128 was rejected (D-158), so the block is opt-in (--holdout) and the committed file has none:
+        humming and the scorecard read it only when present.
 Pooled fit (`fit_pooled`, D-136 partial pooling): log errors against the demographics-v1 modes (REFERENCE), per cohort;
         one-way random effects by state (method of moments): pooled mean mu (precision-weighted), between-state
         variance tau2, within-state residuals. Shared triangulars: the relative (min, mode, max) multipliers on REFERENCE
         whose draws best match the quantiles of N(mu, tau2 + var(mu)) (65-74 and 75-84 share one shape, fitted on the
         65-74 -> 75-84 cohort; 85+ fitted on the 75+ -> 85+ cohort given the 75-84 range). County terms: s chosen so the
         80% spread of the county term matches the 10th-90th percentile spread of the within-state residuals (states
-        weighted equally); s_85 given s_75. Production uses the fit on all six states (`--fit`).
+        weighted equally); s_85 given s_75. The candidate's production values are the fit on all six states (`--fit`; not adopted).
 Usage:  uv run python -m pipeline.release_backtest                      (PA and NH: tuning data for the 85+ rate)
         uv run python -m pipeline.release_backtest --validation         (FL, OH, MN, AZ: untouched validation states)
-        uv run python -m pipeline.release_backtest --fit                (pooled fit on all six states -> validation/release_fit.json)
-Output: validation/release_backtest.json, validation/release_validation_states.json, validation/release_fit.json
+        uv run python -m pipeline.release_backtest --validation --holdout   (also the E-128 per-county ranges; opt-in)
+        uv run python -m pipeline.release_backtest --fit                (pooled fit on all six states -> validation/experiments/e128/release_fit_candidate.json)
+Output: validation/release_backtest.json, validation/release_validation_states.json
 """
 
 from __future__ import annotations
@@ -308,15 +310,17 @@ def expected(params: dict, ids: list[str | None], which: str) -> float:
 
 def main() -> int:
     p = {x["id"]: x for x in yaml.safe_load((ROOT / "assumptions/demographics.yaml").read_text())["parameters"]}
-    params = {k: {"central": v["value"], "low": v["distribution"]["min"], "high": v["distribution"]["max"]} for k, v in p.items()}
+    params = {k: {"central": v["value"], "low": v["distribution"]["min"], "high": v["distribution"]["max"]} for k, v in p.items()
+              if v["distribution"]["type"] == "triangular"}  # the E-128 county scales are fixed parameters
     ap = argparse.ArgumentParser()
     ap.add_argument("--validation", action="store_true", help="score the untouched validation states (FL, OH, MN, AZ)")
-    ap.add_argument("--fit", action="store_true", help="E-128 pooled fit on all six states -> validation/release_fit.json")
+    ap.add_argument("--fit", action="store_true", help="E-128 pooled fit on all six states -> validation/experiments/e128/release_fit_candidate.json")
+    ap.add_argument("--holdout", action="store_true", help="with --validation: also write the E-128 per-county holdout ranges (opt-in; E-128 was not adopted)")
     args = ap.parse_args()
     if args.fit:
         f = fit_pooled(load_cohorts(ALL_STATES), ALL_STATES)
         f = {"description": "E-128 (D-158) pooled release ranges fitted on all six states with decennial cohorts (production values)", **f}
-        (ROOT / "validation/release_fit.json").write_text(json.dumps(f, indent=1) + "\n")
+        (ROOT / "validation/experiments/e128/release_fit_candidate.json").write_text(json.dumps(f, indent=1) + "\n")
         print(json.dumps({"rates": f["rates"], "county_sd": f["county_sd"]}, indent=1))
         return 0
     val = args.validation
@@ -362,7 +366,7 @@ def main() -> int:
                               "share_within_range": round(sum(lo_i <= obs[i] <= hi_i for i, lo_i, hi_i in ((i, *bounds(i)) for i in idx)) / len(idx), 3)}
                          for st in sorted({g[:2] for g in j["geoid"]}) for idx in [[i for i, g in enumerate(j["geoid"].to_list()) if g.startswith(st)]]},
         }
-    if val:
+    if val and args.holdout:
         dists, sd = production_ranges()
         out["holdout"] = holdout(load_cohorts(ALL_STATES), any(v > 0 for v in sd.values()), dists, sd)
     (ROOT / ("validation/release_validation_states.json" if val else "validation/release_backtest.json")).write_text(json.dumps(out, indent=1) + "\n")

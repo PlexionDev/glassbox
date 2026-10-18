@@ -1,0 +1,140 @@
+{
+ "allowed": "^(assumptions_versions|demographics|long_range_context)|releas|reaching_market",
+ "modes": {
+  "fixtures": {
+   "33": {
+    "pass": false,
+    "fields_moved": 3050,
+    "outside_allowed": 358,
+    "groups_outside_allowed": {
+     "sensitivity.scenarios.adu.variance.other": 1,
+     "sensitivity.scenarios.adu.variance.shares": 107,
+     "sensitivity.scenarios.fees.variance.other": 1,
+     "sensitivity.scenarios.fees.variance.shares": 57,
+     "sensitivity.scenarios.middle.variance.shares": 81,
+     "sensitivity.scenarios.parking.variance.shares": 60,
+     "sensitivity.scenarios.tod.variance.shares": 51
+    }
+   },
+   "42": {
+    "pass": false,
+    "fields_moved": 2691,
+    "outside_allowed": 368,
+    "groups_outside_allowed": {
+     "sensitivity.scenarios.adu.variance.shares": 39,
+     "sensitivity.scenarios.fees.variance.other": 1,
+     "sensitivity.scenarios.fees.variance.shares": 93,
+     "sensitivity.scenarios.middle.variance.shares": 78,
+     "sensitivity.scenarios.parking.variance.other": 1,
+     "sensitivity.scenarios.parking.variance.shares": 99,
+     "sensitivity.scenarios.tod.variance.shares": 57
+    }
+   },
+   "44": {
+    "pass": false,
+    "fields_moved": 403,
+    "outside_allowed": 402,
+    "groups_outside_allowed": {
+     "sensitivity.scenarios.adu.variance.other": 1,
+     "sensitivity.scenarios.adu.variance.shares": 146,
+     "sensitivity.scenarios.fees.variance.other": 1,
+     "sensitivity.scenarios.fees.variance.shares": 65,
+     "sensitivity.scenarios.middle.variance.shares": 45,
+     "sensitivity.scenarios.parking.variance.shares": 30,
+     "sensitivity.scenarios.tod.variance.shares": 114
+    }
+   }
+  },
+  "live": {
+   "06": {
+    "pass": false,
+    "fields_moved": 2227,
+    "outside_allowed": 486,
+    "groups_outside_allowed": {
+     "sensitivity.scenarios.adu.variance.other": 1,
+     "sensitivity.scenarios.adu.variance.shares": 72,
+     "sensitivity.scenarios.fees.variance.other": 1,
+     "sensitivity.scenarios.fees.variance.shares": 129,
+     "sensitivity.scenarios.middle.variance.shares": 75,
+     "sensitivity.scenarios.parking.variance.other": 1,
+     "sensitivity.scenarios.parking.variance.shares": 39,
+     "sensitivity.scenarios.tod.variance.shares": 168
+    }
+   },
+   "12": {
+    "pass": false,
+    "fields_moved": 2777,
+    "outside_allowed": 405,
+    "groups_outside_allowed": {
+     "sensitivity.scenarios.adu.variance.shares": 66,
+     "sensitivity.scenarios.fees.variance.other": 1,
+     "sensitivity.scenarios.fees.variance.shares": 57,
+     "sensitivity.scenarios.middle.variance.shares": 149,
+     "sensitivity.scenarios.parking.variance.shares": 57,
+     "sensitivity.scenarios.tod.variance.shares": 75
+    }
+   },
+   "33": {
+    "pass": false,
+    "fields_moved": 2996,
+    "outside_allowed": 349,
+    "groups_outside_allowed": {
+     "sensitivity.scenarios.adu.variance.other": 1,
+     "sensitivity.scenarios.adu.variance.shares": 95,
+     "sensitivity.scenarios.fees.variance.other": 1,
+     "sensitivity.scenarios.fees.variance.shares": 57,
+     "sensitivity.scenarios.middle.variance.shares": 81,
+     "sensitivity.scenarios.parking.variance.shares": 60,
+     "sensitivity.scenarios.tod.variance.shares": 54
+    }
+   },
+   "39": {
+    "pass": false,
+    "fields_moved": 2762,
+    "outside_allowed": 586,
+    "groups_outside_allowed": {
+     "sensitivity.scenarios.adu.variance.shares": 156,
+     "sensitivity.scenarios.fees.variance.other": 1,
+     "sensitivity.scenarios.fees.variance.shares": 138,
+     "sensitivity.scenarios.middle.variance.shares": 108,
+     "sensitivity.scenarios.parking.variance.other": 1,
+     "sensitivity.scenarios.parking.variance.shares": 83,
+     "sensitivity.scenarios.tod.variance.shares": 99
+    }
+   },
+   "42": {
+    "pass": false,
+    "fields_moved": 2715,
+    "outside_allowed": 392,
+    "groups_outside_allowed": {
+     "sensitivity.scenarios.adu.variance.shares": 42,
+     "sensitivity.scenarios.fees.variance.other": 1,
+     "sensitivity.scenarios.fees.variance.shares": 93,
+     "sensitivity.scenarios.middle.variance.shares": 96,
+     "sensitivity.scenarios.parking.variance.other": 1,
+     "sensitivity.scenarios.parking.variance.shares": 99,
+     "sensitivity.scenarios.tod.variance.shares": 60
+    }
+   },
+   "48": {
+    "pass": false,
+    "fields_moved": 6545,
+    "outside_allowed": 400,
+    "groups_outside_allowed": {
+     "sensitivity.scenarios.adu.variance.shares": 54,
+     "sensitivity.scenarios.fees.variance.other": 1,
+     "sensitivity.scenarios.fees.variance.shares": 36,
+     "sensitivity.scenarios.middle.variance.shares": 138,
+     "sensitivity.scenarios.parking.variance.other": 1,
+     "sensitivity.scenarios.parking.variance.shares": 72,
+     "sensitivity.scenarios.tod.variance.shares": 98
+    }
+   },
+   "53": {
+    "pass": false,
+    "only_sensitivity_variance_shares_outside_allowed": true
+   }
+  }
+ },
+ "N5_only_release_related_fields_move": false
+}

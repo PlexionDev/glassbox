@@ -4104,7 +4104,29 @@
    "disclosures": "Not blind: the diagnosis (same fresh-state data) was run and committed (522e097) before this registration, including the oracle recentring checks. While writing the code the pooled fit was smoke-tested on PA and NH only (tuning states, not scored; components printed: 65-74 mu 0.053, tau2 0.0003; 75+ mu -0.015, tau2 0). No candidate coverage, interval score, six-state fit or PA/NH headline was computed before registration. Goldens were run in both modes with the inert code (all match; masked state WA: pass). No production output for WA, NC, MI or MT read (no-inspection rule, 2026-10-18); no sealed county-year can enter (no permit table read); the locked test set has no release family.",
    "registered": "2026-10-17",
    "decisions": "D-158",
-   "decision": "pending"
+   "decision": "reject",
+   "before": {
+    "basis": "production today (demographics-v1), the four fresh states FL, OH, MN, AZ (257 counties, 4 independent cases); state-cluster 95% CI",
+    "legacy_published_range": "as the humming report reads it (full support, every band at one end): 65-74 -> 75-84 0.514, 75+ -> 85+ 0.996 at 80%; no 50%",
+    "production_draws_65_74": "80% 0.206 (0.134-0.243), 50% 0.128 (0.073-0.168); interval score 80% 0.780, 50% 0.384 (log); median width 80% 0.083 log; AZ 0.07, FL 0.15, MN 0.25, OH 0.23",
+    "production_draws_75_plus": "80% 0.879 (0.814-0.946), 50% 0.650 (0.562-0.767); interval score 80% 0.390, 50% 0.257; median width 80% 0.308 log; AZ 0.80, FL 0.87, MN 0.82, OH 0.97",
+    "PA": "net homes P50 166,725; releases 2027-2031 (sum of county P50) 227,488; release-speed multipliers slower 0.80/0.80/0.774, faster 1.40/1.30/1.29",
+    "NH": "net homes P50 25,942; releases 24,004"
+   },
+   "after": {
+    "candidate_65_74": "80% 0.817 (0.524-0.954) T1 pass; 50% 0.572 (0.280-0.709) T2 pass; interval score 80% 0.386 (change -0.394, CI -0.600 to -0.274), 50% 0.235 (-0.149, CI -0.211 to -0.113) T3 pass; median width 80% 0.227 log; by state AZ 0.47, FL 0.54, MN 0.93, OH 0.98 (the Sun Belt states' larger shift is not borrowed when they are held out)",
+    "candidate_75_plus": "80% 0.747 (0.667-0.845) T1 pass; 50% 0.451 (0.381-0.534) T2 pass; interval score 80% 0.3887 (change -0.0017, CI -0.034 to +0.034), 50% 0.2603 (+0.0038, CI -0.005 to +0.013): T3 FAILS at 50%; median width 80% 0.211 log; AZ 0.73, FL 0.72, MN 0.66, OH 0.86",
+    "six_state_fit": "shared triangulars 65-74 0.0128/0.0229/0.0253, 75-84 0.0255/0.0459/0.0506, 85+ 0.1553/0.1655/0.1739; county scales 0.204, 0.204, 0.029 (validation/experiments/e128/release_fit_candidate.json)",
+    "N1": "pass: every other criterion 1 row unchanged",
+    "N2": "FAIL: 85 flag counts outside 10% or 2 areas (PA 41, NH 44), all under the slower or faster release speed (none at central): the speed multipliers follow the new shared ranges (slower 0.56/0.56/0.94, faster 1.10/1.10/1.05), e.g. NH House faster 'tips in the 2030s' 38 -> 0, PA House faster short-term shortage 33 -> 46",
+    "N3": "pass: PA and NH net homes and long-range state balances unchanged",
+    "N4": "pass: every PA and NH county balance 2027-2031 unchanged (balances do not read release rates)",
+    "N5": "FAIL: besides the release fields, the sensitivity panels' squared-correlation variance shares move in every golden state (fixtures 3/3, live 7/7; WA pass/fail only: fail, shares only): every drawn parameter is listed, including the release rates no scenario reads, so their chance correlations reorder the list when the release draws change; no scenario, baseline, net-homes or rent figure moves",
+    "releases": "PA 227,488 -> 198,111 (-12.9%); NH 24,004 -> 20,614 (-14.1%)",
+    "humming_with_candidate": "criterion 1 would read not yet measurable (all gating rows in band; locked set and fresh retrocasts not scored); release rows 0.817 / 0.572 and 0.747 / 0.451"
+   },
+   "closed": "2026-10-17",
+   "note": "REJECTED under the registered rule: T3 fails on the 75+ row (its 50% interval score rises 0.2565 -> 0.2603), N2 fails (85 slower/faster flag counts) and N5 fails (sensitivity variance shares); T1, T2 (both rows), T3 (65-74), N1, N3 and N4 pass. Production unchanged (demographics-v1); goldens byte-identical (live 7/7, fixtures 3/3). The corrected measurement (score the range production draws, per county, with 50%) is part of the rejected change and is NOT applied: the humming rows still read 0.514 / 0.996 from the full-support range; under the corrected measurement production reads 0.206 / 0.128 (65-74) and 0.879 / 0.650 (75+), so the 65-74 row is worse than published and the 75+ row is 'too wide' only as published. Mechanical fix after registration (no result changed): release_backtest main() skipped the fixed county-scale parameters when reading triangular ranges (KeyError on first run); the holdout block is opt-in (--holdout) so rerunning the back-test reproduces the committed files; N5's field diff was scripted after the run (pipeline.e128_releases fielddiff). Weak test: 4 independent cases; state-cluster intervals are wide (65-74 80% 0.52-0.95). Results: validation/experiments/e128/score.json, result.json, golden_field_diff.json, headlines_before/after.json."
   }
  ]
 }
