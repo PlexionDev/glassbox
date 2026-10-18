@@ -1179,6 +1179,30 @@ sources:
       dependencies). Filers only (not every household); small flows suppressed. IRS posts no first-release dates; zip
       file dates are a lower bound, so six months are added. Cross-check only: not an input to any candidate.
 
+  - id: census_hvs_state_rvr_asof
+    name: Census Housing Vacancy Survey (CPS/HVS) Annual Statistics Table 3 — rental vacancy rates by state, as published in each annual report 2005–2025, for E-123
+    publisher: U.S. Census Bureau, Current Population Survey / Housing Vacancy Survey
+    adapter: adapters.national.census_hvs_state_rvr_asof
+    retrocast_only: true
+    url: https://www.census.gov/housing/hvs/data/prevann.html
+    files: "https://www.census.gov/housing/hvs/files/annual{yy}/ann{yy}t3.txt (2005–2007), ann{yy}t3.xls (2008–2009), ann{yy}t_3.xls (2010–2014), ann{yy}t_3.xlsx (2015–2025)"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "The annual report public on each back-test start year's information date (start year o uses report o), on each tuning retrocast's as-of date, and report 2025 for headline runs"
+    access_date: 2026-10-17
+    access_method: http_download
+    cleaning: >-
+      Every state's and DC's annual rental vacancy rate 1986–V from report V; where a report carries a revised column
+      (series breaks 1989, 1993, 2002), it replaces the original. The 2008–2014 reports are Excel 97 files, read by a
+      standard-library BIFF8 reader (adapters/national/xls_biff8.py). Fetched by `python -m pipeline.e123_rental_vacancy
+      fetch` into data/raw_asof/e123/; the state signal is in validation/experiments/e123/signal.json, never data/processed.
+    limitations: >-
+      CPS-based sample estimates; small states carry large sampling error (standard errors not kept). No release dates on
+      the pages: a report counts as public from 1 June of the year after (conservative; file dates and footnoted release
+      dates are January–April), or later if the file was saved later. Comparing each report with the next, no published
+      figure changed in 2005–2025 (recorded in signal.json). The 2025 figures omit October 2025 (not collected).
+
   - id: census_cbp_county_asof
     name: Census County Business Patterns — county establishments of new-housing builders (NAICS 236115, 236116, 236117), data years 2005–2017, for E-070
     publisher: U.S. Census Bureau, County Business Patterns

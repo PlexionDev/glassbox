@@ -63,6 +63,8 @@ VARIABLE_CMD = {
     "pipeline/e130_cycle_retest.py": "cmd = retrocast.run_command() + --baseline-cycle-drift, or node cli/run.ts headlines (offline); "
                                      "back-tests via e121_price_cost.backtest; no download (reuses E-121's fetched files)",
     "pipeline/stress_lockin.py": "cmd = node cli/run.ts with or without --stress-lockin (offline model runs, D-165)",
+    "pipeline/e123_rental_vacancy.py": "cmd = node cli/baseline-backtest.ts (back-test and E-058 benchmark runs), retrocast.run_command() or node cli/run.ts headlines (offline); "
+                                        "make humming and python -m pipeline.humming in a shadow tree (offline, local files); its HVS files are fetched through pipeline.http",
     "pipeline/e122_migration.py": "cmd = node cli/baseline-backtest.ts, retrocast.run_command() or node cli/run.ts (offline); its Census "
                                   "and IRS fetches use pipeline.http.download",
     "pipeline/retrocast.py": "c = run_command() (node cli/run.ts, offline); _run(cmd) runs git (local commands) and OTS_CMD, the listed third-party client",
