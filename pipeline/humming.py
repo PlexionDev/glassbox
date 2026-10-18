@@ -58,6 +58,9 @@ BIAS_LO, BIAS_HI = math.log(0.9), math.log(1.1)  # "within ±10%": actual betwee
 in_bias = lambda v: BIAS_LO <= v <= BIAS_HI
 bias_gap = lambda v: None if in_bias(v) else r3(v - BIAS_HI if v > BIAS_HI else v - BIAS_LO)
 MET, NOT_MET, NYM, REPORTED = "met", "not met", "not yet measurable", "reported"
+# Criterion 8 (Paul, 2026-10-17; D-143, D-145 amended): a lever the model does not represent (lever file status
+# not_modeled) is listed with its direction and grade but is exempt from pass or fail; roll_up skips it.
+EXEMPT = "exempt (not modeled)"
 
 INPUTS = [
     "validation/baseline_humming_rows.json", "validation/baseline_benchmarks.json", "validation/eligible_lots_validation.json",
@@ -99,7 +102,7 @@ P1_LEVERS = {
     "single-stair": ["single_stair"],
     "manufactured / modular": ["manufactured_housing"],
     "office conversion (adaptive reuse)": ["adaptive_reuse"],
-    # The catalog's other P1 levers (coordinator, 2026-10-17, D-145): every P1 lever is scored.
+    # The catalog's other P1 levers (coordinator, 2026-10-17, D-145): every P1 lever is listed; not_modeled ones are exempt (Paul, 2026-10-17).
     "construction labour": ["construction_labor"],
     "infrastructure funds": ["infrastructure_funds"],
     "LIHTC expansion": ["lihtc_expansion"],
@@ -161,11 +164,15 @@ def lever_row(lever: str, f: str, d: dict) -> dict:
         if bias != parts[0][2]:
             gaps.append("top-level bias direction does not equal the first by_output direction")
     ok = not gaps and all(lever_met(oos, g, b) for _, g, b in parts)
-    return {"lever": lever, "file": f"levers/{f}.yaml", "priority": d.get("priority"), "evidence_grade": grade,
-            "provisional": bool(d["evidence"].get("provisional")), "bias_direction": bias,
+    exempt = d.get("status") == "not_modeled"  # listed, not scored (Paul, 2026-10-17)
+    return {"lever": lever, "file": f"levers/{f}.yaml", "priority": d.get("priority"), "model_status": d.get("status"),
+            "evidence_grade": grade, "provisional": bool(d["evidence"].get("provisional")), "bias_direction": bias,
             "by_output": [{"output": o, "grade": g, "direction": b} for o, g, b in parts if o] or None,
             "out_of_sample": oos, "out_of_sample_source": why, "retrocast_field": rc,
-            "status": MET if ok else NOT_MET, "gap": "; ".join(gaps) or None}
+            "status": EXEMPT if exempt else (MET if ok else NOT_MET),
+            "gap": None if exempt else ("; ".join(gaps) or None),
+            "rule_if_scored": (MET if ok else NOT_MET) if exempt else None,
+            "gap_if_scored": ("; ".join(gaps) or None) if exempt else None}
 
 
 def _load(rel: str) -> dict:
@@ -198,7 +205,7 @@ def band_status(value, lo, hi) -> tuple[str, float | None]:
 
 
 def roll_up(statuses: list[str]) -> str:
-    s = [x for x in statuses if x != REPORTED]
+    s = [x for x in statuses if x not in (REPORTED, EXEMPT)]
     if NOT_MET in s:
         return NOT_MET
     if NYM in s or not s:
@@ -744,11 +751,15 @@ def criterion_8() -> dict:
     rows = [lever_row(lever, f, yaml.safe_load((ROOT / f"levers/{f}.yaml").read_text()))
             for lever, files in P1_LEVERS.items() for f in files]
     bad = [r["file"].split("/")[-1][:-5] + f" ({r['gap']})" for r in rows if r["status"] == NOT_MET]
-    return {"id": 8, "name": "Levers", "target": "every P1 lever passes an out-of-sample check, or is graded limited with its bias direction stated (over or under; 'unknown' is not a direction). Levers: every P1 lever in the catalog (Paul's six, freeze criterion 6 levers 1-5 plus office conversion, and the other P1 entries; D-145)",
+    scored = [r for r in rows if r["status"] != EXEMPT]
+    ex = [f"{r['file'].split('/')[-1][:-5]} ({r['bias_direction']}, {r['evidence_grade']})" for r in rows if r["status"] == EXEMPT]
+    return {"id": 8, "name": "Levers", "target": "every modeled P1 lever passes an out-of-sample check, or is graded limited with its bias direction stated (over or under; 'unknown' is not a direction). Levers: every P1 lever in the catalog (Paul's six, freeze criterion 6 levers 1-5 plus office conversion, and the other P1 entries; D-145). A P1 lever the model does not represent (status not_modeled) is listed with its bias direction and grade but is exempt from pass or fail (Paul, 2026-10-17; D-143, D-145 amended)",
             "p1_files_not_scored_here": sorted(f.stem for f in (ROOT / "levers").glob("*.yaml") if (yaml.safe_load(f.read_text()) or {}).get("priority") == "P1"
                                                and f.stem not in {x for fs in P1_LEVERS.values() for x in fs}),
             "status": roll_up([r["status"] for r in rows]), "levers": rows,
-            "summary": f"{len(rows) - len(bad)} of {len(rows)} pass; not met: {'; '.join(bad) or 'none'}"}
+            "exempt_not_modeled": [r["file"] for r in rows if r["status"] == EXEMPT],
+            "summary": f"{len(scored) - len(bad)} of {len(scored)} modeled pass; not met: {'; '.join(bad) or 'none'}; "
+                       f"listed, exempt (not modeled): {'; '.join(ex) or 'none'}"}
 
 
 # --------------------------------------------------------------------------- plots

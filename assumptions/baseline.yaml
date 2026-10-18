@@ -134,6 +134,51 @@ parameters:
     evidence_table: validation/evidence/k11_trend_persistence.json
     last_reviewed: 2026-10-14
 
+  - id: anchor_weight
+    label: How far each county's median is moved onto its recent level (centring correction; 0 = mean-centred, 1 = median-matched)
+    value: 1.0
+    distribution: { type: fixed }
+    units: weight on the centring gap (log scale)
+    source: Glassbox baseline back-test (E-105 diagnosis, E-115, E-117; validation/experiments/e117/result.json)
+    citation: >-
+      E-117 (D-150), eight E-058 start years, out of sample: county mean absolute log error 0.551 → 0.533 (gain
+      0.018 ± 0.0035, SE clustered by state), now tied with the last-3-year average × 5 (was beaten by it); pooled median
+      bias +0.231 → +0.185; statewide error 0.231 → 0.209; coverage county 0.721 → 0.734, statewide 0.709 → 0.744;
+      the six tuning retrocasts unchanged (1.00×); downturn start years 2005–2009 MAE worse by 0.018 (all as scored; the regenerated benchmark table has coverage 0.727 and bias +0.184).
+    rationale: >-
+      Shocks are centred so each county's mean matches its recent level, so the median sat below it (the centring gap,
+      +0.05 at the median county in every start year 2005–2020) and the baseline lost to the plain 3-year average.
+      Each county's draws are scaled by ((recent level × 5 + 1) ÷ (simulated median + 1))^w after simulation, before
+      range calibration (model/src/baseline.ts anchor). It does not fix the larger, expansion-driven part of the bias
+      (limit 23).
+    evidence: derived
+    last_reviewed: 2026-10-17
+
+  - id: anchor_pooling_k
+    label: Pull toward each county's long-run share of its state (permits; 0 = none)
+    value: 0
+    distribution: { type: fixed }
+    units: permits (shrinkage strength)
+    source: E-105 C1 (not adopted, Paul, D-142); E-117 keeps it off
+    citation: docs/DECISIONS.md D-142, D-150
+    rationale: Off. The share pull was part of E-105's C1, which Paul did not adopt; it stays available for a later experiment.
+    evidence: setting
+    last_reviewed: 2026-10-17
+
+  - id: anchor_weight_place
+    label: Centring correction for city series (a place's own permit history)
+    value: 0.0
+    distribution: { type: fixed }
+    units: weight on the centring gap (log scale)
+    source: E-117 diagnosis and fit (city 2–4 unit back-test pools of three BPS regions, 480 city-start years)
+    citation: validation/experiments/e117/{diagnosis,fits,result}.json
+    rationale: >-
+      On city series the correction gave no out-of-sample accuracy gain (mean absolute log error 1.351 with mean
+      centring, 1.352 median-matched), and the fitted weight is 0 in every leave-one-region-out fold, so city series
+      stay mean-centred. Same mechanism as counties; only the evidence-set weight differs by series family (D-136).
+    evidence: derived
+    last_reviewed: 2026-10-17
+
   - id: treasury_10y_shift_pp
     label: Interest rates in 2027–2031 compared with the latest full year (percentage points)
     value: 0

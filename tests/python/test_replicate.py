@@ -16,10 +16,10 @@ PUBLISHED = json.loads(Path("validation/baseline_benchmarks.json").read_text())
 def test_headline_names_the_documented_numbers():
     h = headline(PUBLISHED)
     assert h["counties"] == 23732 and h["states"] == 50
-    assert h["model.mean_abs_log_error"] == 0.551 and h["avg5.mean_abs_log_error"] == 0.552
-    assert h["model.coverage_80"] == 0.721
-    assert h["last3_minus_model.mean_abs_log_error.verdict"] == "loses"
-    assert h["avg5_minus_model.mean_abs_log_error.verdict"] == "ties"
+    assert h["model.mean_abs_log_error"] == 0.533 and h["avg5.mean_abs_log_error"] == 0.552  # E-117 (D-150)
+    assert h["model.coverage_80"] == 0.727
+    assert h["last3_minus_model.mean_abs_log_error.verdict"] == "ties"
+    assert h["avg5_minus_model.mean_abs_log_error.verdict"] == "beats"
 
 
 def test_identical_files_match():
@@ -31,7 +31,7 @@ def test_small_drift_passes_large_drift_and_verdict_change_fail():
     r["all"]["forecasters"]["model"]["mean_abs_log_error"] += 0.004  # inside 0.005
     assert all(x["within_tolerance"] for x in compare(PUBLISHED, r))
     r["all"]["forecasters"]["model"]["coverage_80"] += 0.02  # outside 0.01
-    r["all"]["vs_model"]["last3"]["mean_abs_log_error"]["verdict"] = "ties"
+    r["all"]["vs_model"]["last3"]["mean_abs_log_error"]["verdict"] = "loses"
     bad = {x["name"] for x in compare(PUBLISHED, r) if not x["within_tolerance"]}
     assert bad == {"model.coverage_80", "last3_minus_model.mean_abs_log_error.verdict"}
 
