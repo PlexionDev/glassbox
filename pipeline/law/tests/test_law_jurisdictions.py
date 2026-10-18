@@ -115,7 +115,7 @@ def test_no_editorial_note_or_site_text_in_any_stored_snapshot():
         # an Iowa section ends with its source note or Acts credits (or a repeal line); nothing may follow them
         if snap["jurisdiction"]["abbr"] == "IA":
             bad += [f"{s['id']}: text after the history note" for s in snap["records"]["statute_section"]
-                    if not re.search(r"(\]|Acts, ch \d+, §\s?\d+[A-Z]?(?:\s*[,–-]\s*\d+[A-Z]?)*|Repealed by .+ \.)\s*$", s["text"])]
+                    if not re.search(r"(\]|Acts, (?:\d(?:st|nd|rd|th) Ex, )?ch \d+, §\s?\d+[A-Z]?(?:\s*[,–-]\s*\d+[A-Z]?)*|Repealed by .+ \.)\s*$", s["text"])]
     assert bad == [], bad[:10]
 
 
@@ -215,7 +215,8 @@ def test_iowa_editorial_references_after_the_acts_credits_are_removed():
     assert got[0]["text"].endswith("2005 Acts, ch 66"), got  # a credit the pattern does not read is kept, not cut with its note
     # a remainder that is statute text (long, or holding a sentence end: a credit cited inside the body): stop, do not drop it
     for text in (f"{body} 2005 Acts, ch 66, §1 " + "More statute text follows here " * 20,
-                 f"{body} 2005 Acts, ch 66, §1, applies to appeals filed after July 1, 2005. 2. The board shall keep minutes. 2006 Acts, ch 10, §2"):
+                 f"{body} 2005 Acts, ch 66, §1, applies to appeals filed after July 1, 2005. 2. The board shall keep minutes. 2006 Acts, ch 10, §2",
+                 f"{body} 2005 Acts, ch 66, §1 applies to the board of adjustment 2006 Acts, ch 10, §2"):
         with pytest.raises(ValueError, match="after the history note"):
             J.split_sections([f"414.8 Board of adjustment. {text}"], ia)
 
