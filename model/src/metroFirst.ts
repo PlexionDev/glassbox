@@ -158,6 +158,32 @@ export function allocateToCounties(input: BaselineInput, groups: Groups, groupRu
   };
 }
 
+/**
+ * E-137 (D-177, candidate): scale aggregate j's draws (every year, every draw, one factor) so the median of its five-year
+ * totals equals `median` (the state cycle forecast). Shape and relative width are kept; the result's summaries for the
+ * group (and the state, when the run has one group) are recomputed. A run whose median total is 0 gets median ÷ years
+ * added to every year of every draw instead (a level, no width).
+ */
+export function scaleGroupDraws(run: BaselineResult, j: number, median: number): void {
+  const gyd = run.countyYearDraws?.[j];
+  if (!gyd) throw new Error("scaleGroupDraws: the aggregate run needs keepCountyYearDraws");
+  const H = gyd.length, D = gyd[0]!.length;
+  const tot = new Float64Array(D);
+  for (let h = 0; h < H; h++) for (let d = 0; d < D; d++) tot[d]! += gyd[h]![d]!;
+  const med = range(tot).p50;
+  for (let h = 0; h < H; h++) for (let d = 0; d < D; d++) gyd[h]![d] = med > 0 ? gyd[h]![d]! * (median / med) : gyd[h]![d]! + median / H;
+  tot.fill(0);
+  for (let h = 0; h < H; h++) for (let d = 0; d < D; d++) tot[d]! += gyd[h]![d]!;
+  const ctd = run.countyTotalDraws?.[j];
+  if (ctd) ctd.set(tot); // keepCountyDraws runs: the group's five-year totals follow the scaled years
+  const c = run.counties[j]!;
+  run.counties[j] = { ...c, byYear: gyd.map(range), total: range(tot) };
+  if (run.counties.length === 1) {
+    run.stateTotalDraws = tot;
+    run.state = { ...run.state, byYear: gyd.map(range), total: range(tot) };
+  }
+}
+
 /** Convenience: aggregate run then allocation (settings.persistence and rangeErrors apply to the aggregates). */
 export function runMetroFirst(input: BaselineInput, groupOf: (geoid: string) => string, s: BaselineSettings, o: MetroFirstOptions): BaselineResult {
   const g = buildGroups(input, groupOf);

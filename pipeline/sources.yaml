@@ -1203,6 +1203,88 @@ sources:
       dates are January–April), or later if the file was saved later. Comparing each report with the next, no published
       figure changed in 2005–2025 (recorded in signal.json). The 2025 figures omit October 2025 (not collected).
 
+  - id: census_bps_state_e137
+    name: Building Permits Survey — state annual files 1980–2025 and state April year-to-date files 1990–2026, for E-137
+    publisher: U.S. Census Bureau
+    adapter: pipeline.e137_longbt
+    retrocast_only: true
+    url: https://www2.census.gov/econ/bps/State/
+    files: "st{YYYY}a.txt (1980–2025); st{yy}04y.txt (April year-to-date, 1990–2026); County/co1990a.txt … co1999a.txt"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "Files as posted on www2.census.gov on 2026-10-18; posting times from the directory listing recorded in validation/experiments/e137/provenance.json"
+    access_date: 2026-10-18
+    access_method: http_download
+    cleaning: >-
+      Units = 1 + 2 + 3–4 + 5+ unit structures (imputed columns). Any state-year that contains a sealed county-year
+      (validation/sealed_county_years.json) is dropped at parse (D-151). State series: the state annual file before
+      1990, the sum of the state's BPS county records from 1990 (the fetched 1990s county files, every row; data/processed
+      from 2000), restricted in each back-test row to counties with no sealed year in the row's span. Fetched by
+      `python -m pipeline.e137_longbt fetch` into data/raw_asof/e137/; tables under validation/experiments/e137/, never
+      data/processed.
+    limitations: >-
+      Files posted before mid-2016 were all re-posted on 2016-09-30, so their first release date is not on the listing;
+      April year-to-date files are taken as public by 1 June of their year (2017–2024 April files were posted 18–26 May);
+      the 2025 April file was posted 25 June 2025 and is not used for the 2024 start year. Monthly year-to-date figures
+      are preliminary and differ from the annual totals.
+
+  - id: fhfa_hpi_state_e137
+    name: FHFA House Price Index — states, quarterly, all-transactions (current vintage), for E-121 and E-137
+    publisher: Federal Housing Finance Agency
+    adapter: pipeline.e137_longbt
+    retrocast_only: true
+    url: https://www.fhfa.gov/hpi/download/quarterly_datasets/hpi_at_state.csv
+    files: hpi_at_state.csv
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.fhfa.gov/data/hpi
+    version: "Current file (through 2026 Q2), downloaded 2026-10-18; no archived vintage"
+    access_date: 2026-10-18
+    access_method: http_download
+    cleaning: Annual mean of the four quarters; log growth; growth of year o − 1 minus the state's mean growth over the 15 years before.
+    limitations: >-
+      Revised each quarter as repeat sales arrive; no archived vintage is used, so the signal skips year o (one year
+      of lag beyond publication, as E-121). Built from Fannie Mae and Freddie Mac mortgages.
+
+  - id: census_hvs_state_rvr_1995_2004_e137
+    name: Census Housing Vacancy Survey Annual Statistics Table 3 — rental vacancy by state, annual reports 1995–2004 (text), for E-137
+    publisher: U.S. Census Bureau, Current Population Survey / Housing Vacancy Survey
+    adapter: pipeline.e137_longbt
+    retrocast_only: true
+    url: https://www.census.gov/housing/hvs/data/prevann.html
+    files: "https://www.census.gov/housing/hvs/files/annual{yy}/ann{yy}t3.txt (1995–2004); 2005–2025 as census_hvs_state_rvr_asof"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "Each annual report as posted; a report counts as public from 1 June of the year after its last year (adapter rule)"
+    access_date: 2026-10-18
+    access_method: http_download
+    cleaning: >-
+      Fixed-width text read by pipeline/e137_longbt.py parse_old_hvs (revised columns such as 1989/r replace the
+      original; truncated state names matched by prefix); every report must hold all 50 states and DC for 1986–V.
+    limitations: >-
+      Reports before 1995 are not online, so start years 1990–1994 get no rental-vacancy signal (excluded, not
+      replaced by a later vintage). CPS sample estimates with large errors in small states.
+
+  - id: treasury_daily_yields_e137
+    name: Daily Treasury par yield curve rates 1990–2026 (10-year), for E-137
+    publisher: U.S. Department of the Treasury
+    adapter: pipeline.e137_longbt
+    retrocast_only: true
+    url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/
+    files: "daily_treasury_yield_curve_{year}.csv, 1990–2026 (as treasury_daily_yields)"
+    license: Public domain (U.S. Government work)
+    license_status: ok
+    terms_url: https://home.treasury.gov/subfooter/site-policies-and-notices
+    version: "Downloaded 2026-10-18"
+    access_date: 2026-10-18
+    access_method: http_download
+    cleaning: Mean 10-year yield January–April of year o + 1 minus the mean of year o (percentage points).
+    limitations: >-
+      A Treasury yield, not a mortgage rate. Freddie Mac PMMS is not used (its terms); FHFA's Monthly Interest Rate
+      Survey tables online end in 2018–2019. Daily yields are not revised.
+
   - id: census_cbp_county_asof
     name: Census County Business Patterns — county establishments of new-housing builders (NAICS 236115, 236116, 236117), data years 2005–2017, for E-070
     publisher: U.S. Census Bureau, County Business Patterns

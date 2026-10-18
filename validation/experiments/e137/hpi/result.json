@@ -1,0 +1,224 @@
+{
+ "id": "E-137",
+ "arm": "hpi",
+ "decision_record": "D-177",
+ "bias_pooled": {
+  "production": -0.0165,
+  "candidate": 0.0,
+  "reduction": 0.0165,
+  "bootstrap_se": 0.0194,
+  "n": 44548
+ },
+ "bias_bust": {
+  "production": -0.5814,
+  "candidate": -0.5676,
+  "reduction": 0.0138,
+  "bootstrap_se": 0.0074,
+  "n": 14877
+ },
+ "bias_expansion": {
+  "production": 0.1878,
+  "candidate": 0.2471,
+  "reduction": -0.0594,
+  "bootstrap_se": 0.0078,
+  "n": 29671
+ },
+ "county": {
+  "gain": -0.02,
+  "se": 0.0041,
+  "mae_production": 0.6013,
+  "mae_candidate": 0.6214,
+  "mae_last3": 0.6028,
+  "skill_vs_last3_production": 0.0015,
+  "skill_vs_last3_candidate": -0.0185,
+  "n": 44548
+ },
+ "state": {
+  "gain": 0.0091,
+  "se": 0.0056,
+  "mae_production": 0.3839,
+  "mae_candidate": 0.3748,
+  "mae_last1": 0.3181,
+  "skill_vs_last1_production": -0.0658,
+  "skill_vs_last1_candidate": -0.0567,
+  "n": 740
+ },
+ "coverage": {
+  "county_80": {
+   "production": 0.6744,
+   "candidate": 0.6979
+  },
+  "county_50": {
+   "production": 0.3552,
+   "candidate": 0.4081
+  },
+  "state_80": {
+   "production": 0.5446,
+   "candidate": 0.4865
+  },
+  "state_50": {
+   "production": 0.3054,
+   "candidate": 0.2595
+  }
+ },
+ "bias_by_type": {
+  "production": {
+   "rural": -0.0416,
+   "suburban": 0.0511,
+   "urban": 0.0546
+  },
+  "candidate": {
+   "rural": -0.0207,
+   "suburban": 0.1193,
+   "urban": 0.1501
+  }
+ },
+ "downturn_mae_change": {
+  "mean": -0.0118,
+  "se": 0.0047
+ },
+ "bias_by_start_year": {
+  "production": {
+   "2005": -0.4768,
+   "2006": -0.6867,
+   "2007": -0.7782,
+   "2008": -0.6353,
+   "2009": -0.3441,
+   "2010": -0.0552,
+   "2011": 0.1755,
+   "2012": 0.2405,
+   "2013": 0.2438,
+   "2014": 0.2137,
+   "2015": 0.2014,
+   "2016": 0.2197,
+   "2017": 0.2032,
+   "2018": 0.2046,
+   "2019": 0.205
+  },
+  "candidate": {
+   "2005": -0.4361,
+   "2006": -0.6318,
+   "2007": -0.7727,
+   "2008": -0.6426,
+   "2009": -0.3818,
+   "2010": -0.0826,
+   "2011": 0.1193,
+   "2012": 0.1886,
+   "2013": 0.2574,
+   "2014": 0.2765,
+   "2015": 0.2028,
+   "2016": 0.2559,
+   "2017": 0.3866,
+   "2018": 0.4014,
+   "2019": 0.3957
+  }
+ },
+ "gates": {
+  "T1_pooled_bias": true,
+  "T2_bias_bust_and_expansion_each_reduced_by_1se": false,
+  "T3_county_skill_vs_last3_up_by_1se": false,
+  "T4_state_skill_vs_last1_up_by_1se": true,
+  "N1_coverage_80_county_and_state": false,
+  "N2_coverage_50_county_and_state": false,
+  "N3_bias_by_county_type": false,
+  "N5_downturn_guard": true
+ },
+ "passes_all_but_N4": false,
+ "N4_retrocasts": "run only if every other gate passes (registered): not run, the arm already fails",
+ "production_b": -1.6,
+ "fold_b": {
+  "2005": [
+   -1.05,
+   -1.0,
+   -0.8
+  ],
+  "2006": [
+   -0.85,
+   -0.8,
+   -0.6
+  ],
+  "2007": [
+   -0.6,
+   -0.55,
+   -0.45
+  ],
+  "2008": [
+   -0.65,
+   -0.6,
+   -0.55
+  ],
+  "2009": [
+   -0.85,
+   -0.75,
+   -0.6
+  ],
+  "2010": [
+   -1.15,
+   -1.15,
+   -1.1
+  ],
+  "2011": [
+   -1.95,
+   -1.75,
+   -1.65
+  ],
+  "2012": [
+   -2.35,
+   -2.0,
+   -1.8
+  ],
+  "2013": [
+   -1.8,
+   -1.65,
+   -1.5
+  ],
+  "2014": [
+   -1.05,
+   -1.0,
+   -0.9
+  ],
+  "2015": [
+   -1.25,
+   -1.2,
+   -1.15
+  ],
+  "2016": [
+   -1.9,
+   -1.75,
+   -1.65
+  ],
+  "2017": [
+   -2.55,
+   -2.3,
+   -2.25
+  ],
+  "2018": [
+   -2.75,
+   -2.65,
+   -2.5
+  ],
+  "2019": [
+   -2.65,
+   -2.6,
+   -2.45
+  ]
+ },
+ "share_k_by_fold": {
+  "0": 250,
+  "1": 8,
+  "2": 22,
+  "5": 357,
+  "10": 8,
+  "20": 1,
+  "500": 39,
+  "1000": 56
+ },
+ "inputs": {
+  "bt_prod.json": "8bcd815da29ba523eff7b8c4ce7f9ff47918d3981c9664d6b4e057e127e6f62e",
+  "hr_prod.json": "250e53f5d1c629f237d795450eb08d39e882feee337055774b8e7532278eb0b1",
+  "bt_hpi.json": "46810164a0e16d2c4eab6d737550b83d8f85b3547205aa7794b6627641280de5",
+  "hr_hpi.json": "11900cb1e8ca6855e1a73202e95766f8d9efe505bb685f08eea3497c4e128903",
+  "state_cycle_hpi.json": "6eb5d07cdaf5b572a4318f88b0e77940ac8735d8a6b56691aa3f184de8a35ee3"
+ },
+ "decision": "REJECT: production unchanged"
+}
