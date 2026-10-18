@@ -69,7 +69,7 @@
     "p10": 120694,
     "p50": 138620,
     "p90": 169533,
-    "run_id": "ed574c8a9332",
+    "run_id": "708d46c7dd99",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [
@@ -126,7 +126,7 @@
     "p10": 148542,
     "p50": 166725,
     "p90": 198078,
-    "run_id": "ed574c8a9332",
+    "run_id": "708d46c7dd99",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [
@@ -159,7 +159,7 @@
     "p10": 2077,
     "p50": 3655,
     "p90": 6192,
-    "run_id": "ed574c8a9332",
+    "run_id": "708d46c7dd99",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -193,7 +193,7 @@
     "p10": 3636,
     "p50": 6536,
     "p90": 10673,
-    "run_id": "ed574c8a9332",
+    "run_id": "708d46c7dd99",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -227,7 +227,7 @@
     "p10": 802,
     "p50": 2272,
     "p90": 5999,
-    "run_id": "ed574c8a9332",
+    "run_id": "708d46c7dd99",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -242,7 +242,7 @@
     "Up for Growth 2024 and 2025 reports: shortage levels only, no reform-effect projection",
     "Press and advocacy coverage of HB 2186 / SB 1346 (no unit estimate found)"
    ],
-   "limit_23": "Limit 23 applies: this increment is computed on baseline homes and inherits the baseline's low bias, so it is likely understated by a similar share (about a fifth).",
+   "limit_23": "Limit 23 applies: this increment is computed on baseline homes and inherits the baseline's low bias, so it is likely understated by a similar share (about 17%; limit 23, after E-117).",
    "context": {
     "plan_added_production_five_year": 92500,
     "share_of_plan_gap": 0.025,
@@ -261,7 +261,7 @@
     "p10": 4504,
     "p50": 12118,
     "p90": 21203,
-    "run_id": "ed574c8a9332",
+    "run_id": "708d46c7dd99",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -295,7 +295,7 @@
     "p10": 4004,
     "p50": 7392,
     "p90": 14666,
-    "run_id": "ed574c8a9332",
+    "run_id": "708d46c7dd99",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -310,7 +310,7 @@
     "Up for Growth 2024 and 2025 reports: shortage levels only, no reform-effect projection",
     "Press and advocacy coverage of HB 2186 / SB 1346 (no unit estimate found)"
    ],
-   "limit_23": "Limit 23 applies: this increment is computed on baseline homes and inherits the baseline's low bias, so it is likely understated by a similar share (about a fifth).",
+   "limit_23": "Limit 23 applies: this increment is computed on baseline homes and inherits the baseline's low bias, so it is likely understated by a similar share (about 17%; limit 23, after E-117).",
    "context": {
     "plan_added_production_five_year": 92500,
     "share_of_plan_gap": 0.08,
@@ -329,7 +329,7 @@
     "p10": 738,
     "p50": 1583,
     "p90": 3579,
-    "run_id": "ed574c8a9332",
+    "run_id": "708d46c7dd99",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -344,7 +344,7 @@
     "Up for Growth 2024 and 2025 reports: shortage levels only, no reform-effect projection",
     "Press and advocacy coverage of HB 2186 / SB 1346 (no unit estimate found)"
    ],
-   "limit_23": "Limit 23 applies: this increment is computed on baseline homes and inherits the baseline's low bias, so it is likely understated by a similar share (about a fifth).",
+   "limit_23": "Limit 23 applies: this increment is computed on baseline homes and inherits the baseline's low bias, so it is likely understated by a similar share (about 17%; limit 23, after E-117).",
    "context": {
     "plan_added_production_five_year": 92500,
     "share_of_plan_gap": 0.017,
@@ -363,7 +363,7 @@
     "p10": 2077,
     "p50": 3655,
     "p90": 6192,
-    "run_id": "ed574c8a9332",
+    "run_id": "708d46c7dd99",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [
@@ -410,7 +410,7 @@
     "p10": 2034,
     "p50": 3594,
     "p90": 6087,
-    "run_id": "7756d33297a3",
+    "run_id": "d3680ec506fe",
     "command": "make setup && make data && node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003"
    },
    "comparisons": [],
@@ -444,7 +444,7 @@
     "p10": 4158,
     "p50": 7080,
     "p90": 11196,
-    "run_id": "402eb15078b4",
+    "run_id": "5df0d6658038",
     "command": "make setup && make data && node cli/run.ts --state 42 --set middle_max_units=4 --middle-parking market"
    },
    "comparisons": [],
@@ -478,7 +478,7 @@
     "p10": 802,
     "p50": 2272,
     "p90": 5999,
-    "run_id": "ed574c8a9332",
+    "run_id": "708d46c7dd99",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -493,7 +493,7 @@
     "Up for Growth 2024 and 2025 reports: shortage levels only, no reform-effect projection",
     "Press and advocacy coverage of HB 2186 / SB 1346 (no unit estimate found)"
    ],
-   "limit_23": "Limit 23 applies: this increment is computed on baseline homes and inherits the baseline's low bias, so it is likely understated by a similar share (about a fifth).",
+   "limit_23": "Limit 23 applies: this increment is computed on baseline homes and inherits the baseline's low bias, so it is likely understated by a similar share (about 17%; limit 23, after E-117).",
    "context": {
     "plan_added_production_five_year": 92500,
     "share_of_plan_gap": 0.025,
@@ -512,7 +512,7 @@
     "p10": 21278,
     "p50": 26678,
     "p90": 37232,
-    "run_id": "1f2445a617ed",
+    "run_id": "9171e7d56aad",
     "command": "make setup && make data && node cli/run.ts --state 33"
    },
    "comparisons": [
@@ -584,7 +584,7 @@
     "p10": 20526,
     "p50": 25942,
     "p90": 36487,
-    "run_id": "1f2445a617ed",
+    "run_id": "9171e7d56aad",
     "command": "make setup && make data && node cli/run.ts --state 33"
    },
    "comparisons": [
@@ -617,7 +617,7 @@
     "p10": 14,
     "p50": 25,
     "p90": 47,
-    "run_id": "1f2445a617ed",
+    "run_id": "9171e7d56aad",
     "command": "make setup && make data && node cli/run.ts --state 33"
    },
    "comparisons": [],
@@ -644,7 +644,7 @@
     "p10": 450,
     "p50": 914,
     "p90": 1606,
-    "run_id": "1f2445a617ed",
+    "run_id": "9171e7d56aad",
     "command": "make setup && make data && node cli/run.ts --state 33"
    },
    "comparisons": [],
@@ -671,7 +671,7 @@
     "p10": 110,
     "p50": 301,
     "p90": 859,
-    "run_id": "1f2445a617ed",
+    "run_id": "9171e7d56aad",
     "command": "make setup && make data && node cli/run.ts --state 33"
    },
    "comparisons": [],
@@ -683,7 +683,7 @@
     "Terner Center: no New Hampshire estimates",
     "Up for Growth 2024 and 2025 reports: shortage levels only"
    ],
-   "limit_23": "Limit 23 applies: this increment is computed on baseline homes and inherits the baseline's low bias, so it is likely understated by a similar share (about a fifth).",
+   "limit_23": "Limit 23 applies: this increment is computed on baseline homes and inherits the baseline's low bias, so it is likely understated by a similar share (about 17%; limit 23, after E-117).",
    "context": null,
    "golden_live_p50_at_build": 321
   },
@@ -698,7 +698,7 @@
     "p10": 26,
     "p50": 70,
     "p90": 123,
-    "run_id": "1f2445a617ed",
+    "run_id": "9171e7d56aad",
     "command": "make setup && make data && node cli/run.ts --state 33"
    },
    "comparisons": [],
@@ -725,7 +725,7 @@
     "p10": 611,
     "p50": 1167,
     "p90": 2421,
-    "run_id": "1f2445a617ed",
+    "run_id": "9171e7d56aad",
     "command": "make setup && make data && node cli/run.ts --state 33"
    },
    "comparisons": [],
@@ -737,7 +737,7 @@
     "Terner Center: no New Hampshire estimates",
     "Up for Growth 2024 and 2025 reports: shortage levels only"
    ],
-   "limit_23": "Limit 23 applies: this increment is computed on baseline homes and inherits the baseline's low bias, so it is likely understated by a similar share (about a fifth).",
+   "limit_23": "Limit 23 applies: this increment is computed on baseline homes and inherits the baseline's low bias, so it is likely understated by a similar share (about 17%; limit 23, after E-117).",
    "context": null,
    "golden_live_p50_at_build": 1249
   }

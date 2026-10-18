@@ -124,7 +124,7 @@ LIMIT23_NET = (
 )
 LIMIT23_INCREMENT = (
     "Limit 23 applies: this increment is computed on baseline homes and inherits the baseline's low bias, "
-    "so it is likely understated by a similar share (about a fifth)."
+    "so it is likely understated by a similar share (about 17%; limit 23, after E-117)."
 )
 
 
