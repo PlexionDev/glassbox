@@ -3499,29 +3499,6 @@
    "closed": "2026-10-17"
   },
   {
-   "id": "E-106",
-   "date": "2026-10-17",
-   "stage": "D (ADU ranges, post-freeze test)",
-   "role": "test",
-   "title": "California ADU county year-to-year variation term: test on the locked 2024-2025 county-years, to be scored only after the locked set is scored once with the frozen model",
-   "hypothesis": "Paul's ruling (2026-10-17): keep the locked set closed; test a general year-to-year term out of sample on Oregon and New Hampshire later years if feasible, otherwise freeze without it, disclose the narrow California county ranges and pre-register its 2024-25 test now. Feasibility (validation/experiments/e106/feasibility.json, committed 1cbe161, row counts only): NOT FEASIBLE - Oregon has no place-years after E-100's 2021-2023 window (the DLCD file ends in 2023); New Hampshire has 14 eligible later town-years (2023-2025, 7 towns), one state, below the minimum of 2 states x 10 place-years from 5 places fixed in the script. So the frozen model has no year-to-year term (E-100 as registered; county ranges disclosed as too narrow, in-sample 2023 coverage 34%), and this registers the test of the California term tau on locked data, which may run only after the locked set has been scored once.",
-   "change": "None to the model or any output. cli/adu-transfer.ts --e106-locked-test <out> (code committed with this registration, never run): refuses unless validation/final_accuracy.json exists (the locked set scored once, D-057/D-082) and the output does not exist (scored once).",
-   "design": {
-    "term": "tau = 0.353, fixed now: the year-to-year standard deviation of a California county's log ADU permits beyond count noise, fitted on tuning years only (2022 rows fit, 2023 residuals; validation/experiments/e100/ca_year_check.json year_noise_diagnostic). Not refitted at scoring.",
-    "fit_at_scoring": "the frozen model's tuning rows only: per-type levels and each tuning county's shrinkage from its 2022-2023 rows (central parameters, as cli/adu-transfer.ts computes the transfer test)",
-    "forms": "registered (frozen): w = (P + 0.5) / (P + 0.5 + 1/s^2), kept spread s^2(1 - w); with tau: w = s^2 / (s^2 + 1/(P + 0.5) + tau^2/Y), kept spread s^2(1 - w) + tau^2; s = 0.61, Y = the county's tuning years",
-    "test_units": "the tuning counties' 2024 and 2025 county-years (locked under D-082: every California county in 2024-2025); hold-out counties are not used here",
-    "estimate": "level x the county's pencil-weighted lots at that year's 10-year Treasury rate and today's ACS x exp(w x its 2022-2023 log deviation); 80% interval = estimate x exp(+-1.2816 sd), sd^2 = kept spread + 1/(estimate + 0.5)"
-   },
-   "expected": "With tau, 2023 in-sample coverage was 84% (vs 34%); out of sample, two to three years ahead, coverage should fall but stay near 80% if the year-to-year variation is stable; log error about unchanged (the weights change only part of the way).",
-   "rule": "PASS if all hold: (1) at least 40 county-years scored; (2) coverage of the 80% interval with tau within 70%-90%; (3) mean absolute log error with tau no more than 0.02 above the registered form's. The registered form's coverage and error are reported. PASS allows proposing tau for a post-freeze release under a new decision; it never changes the frozen model or the published locked-set score. FAIL: tau is not adopted and the narrow-range disclosure stays.",
-   "disclosures": "tau was chosen after its in-sample 2023 coverage was seen (E-100 review; withdrawn per Paul). The test reads locked rows, so it runs only after the one locked-set scoring (D-057, D-082); the script checks for validation/final_accuracy.json. 2025 Treasury may be a partial year (the script falls back to 4% as the transfer test does). No locked, sealed or outcome value was read for this registration.",
-   "registered": "2026-10-17",
-   "decisions": "D-144",
-   "decision": "pending",
-   "status": "registered; to be scored only after the locked set is scored once with the frozen model"
-  },
-  {
    "id": "E-105",
    "date": "2026-10-17",
    "stage": "D fix (baseline bias, humming criteria 3-4; Paul priority)",
@@ -3582,6 +3559,67 @@
    },
    "note": "Neither candidate passes every pre-registered gate, so production is unchanged and the bias stays disclosed (limit 23). C1 (centring gap removed, w = 1; share reversion with partial pooling, k = 200) is the first baseline change that beats the last-3-year average out of sample at county level (0.040 +/- 0.006) and widens the statewide lead (0.083 +/- 0.008); it halves the bias (+0.23 -> +0.12; rural +0.08 inside +/-10%) and lifts coverage (0.721 -> 0.761), but fails G2 (suburban +0.23, urban +0.30) and G4 (retrocast interval score / actual 1.16 x, over the 1.10 tolerance, driven by Portland, whose baseline was already far above its outcome). C2's drift meets the bias target only for rural and suburban counties, under-covers states (0.689) and worsens the downturn origins by 0.11, as the diagnosis said: the remaining bias is the 2011-2024 expansion, which the anchor's own history cannot forecast. Open for Paul: adopt C1 as a logged deviation (it misses G4 on one case-dominated mean and G2), or keep the rule's verdict. D-142. Review notes (after the result, no registered code or value changed): result.json now also carries the PA and NH headline runs (gates script, reporting only); the post-hoc fit used the median after range calibration (selection only; scoring ran the model); for single-series place runs the share term reduces to a small +1-offset artefact (d about log((L+1)/(R+1)) - log(L/R)), not true share reversion; C2's drift compounds over the bridge year in retrocasts and production (s = years since the last data year), so part of its G4 and headline rise is extrapolation; as in E-058, a fold's fit origins can have input windows that contain the scored origin's outcome years (outcomes of the scored origin never set its settings as fit targets); if C1 were adopted, the back-test must be run with --anchor (it does not read anchor_* from assumptions/baseline.yaml), and the back-test now refuses --anchor or --anchor-rows when writing the committed calibration input. After merging phase3/cross-validation (92afcd2): the back-test's statewide paired block is opt-in (--statewide-pairs, passed by pipeline/e105_anchor.py), so the committed benchmark table and the D-143 humming rows regenerate byte for byte; E-105 results unchanged. Seal record: see D-142 amendment.",
    "closed": "2026-10-17"
+  },
+  {
+   "id": "E-106",
+   "date": "2026-10-17",
+   "stage": "D (ADU ranges, post-freeze test)",
+   "role": "test",
+   "title": "California ADU county year-to-year variation term: test on the locked 2024-2025 county-years, to be scored only after the locked set is scored once with the frozen model",
+   "hypothesis": "Paul's ruling (2026-10-17): keep the locked set closed; test a general year-to-year term out of sample on Oregon and New Hampshire later years if feasible, otherwise freeze without it, disclose the narrow California county ranges and pre-register its 2024-25 test now. Feasibility (validation/experiments/e106/feasibility.json, committed 1cbe161, row counts only): NOT FEASIBLE - Oregon has no place-years after E-100's 2021-2023 window (the DLCD file ends in 2023); New Hampshire has 14 eligible later town-years (2023-2025, 7 towns), one state, below the minimum of 2 states x 10 place-years from 5 places fixed in the script. So the frozen model has no year-to-year term (E-100 as registered; county ranges disclosed as too narrow, in-sample 2023 coverage 34%), and this registers the test of the California term tau on locked data, which may run only after the locked set has been scored once.",
+   "change": "None to the model or any output. cli/adu-transfer.ts --e106-locked-test <out> (code committed with this registration, never run): refuses unless validation/final_accuracy.json exists (the locked set scored once, D-057/D-082) and the output does not exist (scored once).",
+   "design": {
+    "term": "tau = 0.353, fixed now: the year-to-year standard deviation of a California county's log ADU permits beyond count noise, fitted on tuning years only (2022 rows fit, 2023 residuals; validation/experiments/e100/ca_year_check.json year_noise_diagnostic). Not refitted at scoring.",
+    "fit_at_scoring": "the frozen model's tuning rows only: per-type levels and each tuning county's shrinkage from its 2022-2023 rows (central parameters, as cli/adu-transfer.ts computes the transfer test)",
+    "forms": "registered (frozen): w = (P + 0.5) / (P + 0.5 + 1/s^2), kept spread s^2(1 - w); with tau: w = s^2 / (s^2 + 1/(P + 0.5) + tau^2/Y), kept spread s^2(1 - w) + tau^2; s = 0.61, Y = the county's tuning years",
+    "test_units": "the tuning counties' 2024 and 2025 county-years (locked under D-082: every California county in 2024-2025); hold-out counties are not used here",
+    "estimate": "level x the county's pencil-weighted lots at that year's 10-year Treasury rate and today's ACS x exp(w x its 2022-2023 log deviation); 80% interval = estimate x exp(+-1.2816 sd), sd^2 = kept spread + 1/(estimate + 0.5)"
+   },
+   "expected": "With tau, 2023 in-sample coverage was 84% (vs 34%); out of sample, two to three years ahead, coverage should fall but stay near 80% if the year-to-year variation is stable; log error about unchanged (the weights change only part of the way).",
+   "rule": "PASS if all hold: (1) at least 40 county-years scored; (2) coverage of the 80% interval with tau within 70%-90%; (3) mean absolute log error with tau no more than 0.02 above the registered form's. The registered form's coverage and error are reported. PASS allows proposing tau for a post-freeze release under a new decision; it never changes the frozen model or the published locked-set score. FAIL: tau is not adopted and the narrow-range disclosure stays.",
+   "disclosures": "tau was chosen after its in-sample 2023 coverage was seen (E-100 review; withdrawn per Paul). The test reads locked rows, so it runs only after the one locked-set scoring (D-057, D-082); the script checks for validation/final_accuracy.json. 2025 Treasury may be a partial year (the script falls back to 4% as the transfer test does). No locked, sealed or outcome value was read for this registration.",
+   "registered": "2026-10-17",
+   "decisions": "D-144",
+   "decision": "pending",
+   "status": "registered; to be scored only after the locked set is scored once with the frozen model"
+  },
+  {
+   "id": "E-107",
+   "date": "2026-10-17",
+   "stage": "D (validation, effect estimation)",
+   "role": "validation",
+   "title": "Placebo separation: reforms pooled by type, longer post windows, national county donor pools (D-147)",
+   "hypothesis": "Paul (2026-10-17): 'For the placebo problem after E-105, consider pooling multiple reforms into one effect analysis, longer windows, and larger donor pools, and report whether placebos then separate from real effects.' The E-107 diagnosis (validation/experiments/e107/diagnosis.json, committed 8973c53 before this entry) finds that in five of six scored cases the model's own expected effect is below the minimal detectable effect (expected / MDE 0.21-0.90), city outcomes are noisy, three fits interpolate, three windows are 2 years and New Hampshire has no comparison series. Pooling cases of one reform type, lengthening post windows where outcome years exist and drawing donors from national counties (best-matching donors preselected) lower the detectable effect by about 1/sqrt(cases x years) and stop the interpolation; whether that is enough is the question.",
+   "change": "pipeline/e107_pooled.py (new; validation analysis only, no model input or output): each case re-posed on the national BPS county table (sealed county-years dropped at load, D-087; every sealed prefix excluded whole): California counties and New Hampshire counties (1-unit; ADU pool), Hennepin, Multnomah and Travis counties (2-4 units; missing-middle pool), Harris County (1-unit; lot-size pool of one); 'all six' reported outside the rule. Synthetic control per treated county on the index scale with the 25 nearest donors (RMS distance of the fit-period index path) and Frank-Wolfe (effect_estimation.simplex_fit); case gap = level-weighted mean gap; case effect = mean post gap (share of the pre-period level); pool effect = equal-weight mean of its cases. Stacked DiD on log(1+y) against every donor (base = last three fit years). Placebo elements = (unit, date): every placebo unit at the real date and at each fake date, and the treated unit at each fake date; placebo units of the treated unit's kind (single counties for city reforms, whole states for state laws), fit-period level within 0.2-5x the treated's (widened 1.5x a side until >= 19 units); fake dates with >= 8 fit years and a fake window of min(L, 3) years ending by the last fit year; pools draw one eligible element per case, 5,000 seeded draws. Donor rules: full record over the case years, fit-period mean >= 10, not treated, not within 100 km (Albers centroids) of a treated county, no listed reform (REFORMS: 14 state laws, 11 city reforms) inside the case years, no sealed prefix. Windows (main / anticipation-free fit; post): California 2005-16 / 2005-15; 2018-2023 (2017 transition; 2024-25 not used: D-082 final ADU test covers every California county then); New Hampshire 2005-16 / 2005-15; 2018-2024 (2025 HB 577 not used); Hennepin 2005-18 / 2005-17; 2020-2025 (2019 gap); Multnomah 2005-19 / 2005-17; 2021-2025 (2020 gap); Travis 2005-23 / 2005-22; 2024-2025 (no more years exist); Harris 2000-11 / 2000-08; 2014-2025 (was 2014-18). pipeline/humming.py criterion 7 (and criterion 5's conclusive-estimate count) read validation/experiments/e107/results.json after the run. tests/python/test_e107.py (synthetic panels).",
+   "commands": [
+    "uv run --frozen python -m pipeline.e107_diagnosis",
+    "uv run --frozen python -m pipeline.e107_pooled",
+    "make humming"
+   ],
+   "decisions": "D-147",
+   "expected": "Stated before any result: placebos still do not separate in at least two of the three rule pools. ADU pool: separation possible but not expected (diagnosis: expected / MDE about 1.1 at best after pooling and the longer California and New Hampshire windows; county 1-unit permits count ADUs only in part). Missing-middle pool: not expected (Austin cannot lengthen; Portland's measured change was negative; county totals dilute city reforms - Minneapolis is about a third of Hennepin's homes). Lot-size (Houston): not expected (expected / MDE 0.21 before the dilution to Harris County). The D-084 gate is expected to leave every pool and case inconclusive. National donors should end the interpolating fits (pre-RMSPE well above 0 but most cases at or under 0.10).",
+   "rule": "Per pool (adu, missing_middle, lot_size) and per case, evaluated in BOTH variants (main, anticipation-free): SEPARATES = the synthetic-control effect's two-sided permutation p (units x dates; elements with converged fits and pre-RMSPE <= max(2 x the treated's, 0.10); D-084 2x rule floored at the (a) threshold) <= 0.10 AND the effect lies outside the central 90% (5th-95th percentile) of the eligible placebo effects, with >= 9 eligible elements (per case, also per case inside a pool). The D-084 gate applies its thresholds unchanged where they apply: (a) every treated fit converged and pre-RMSPE (pools: event-time aligned mean gap) <= 0.10; (b) DiD post ATTs one sign and max |pre ATT| <= 0.5 x min |post ATT|; (c) SEPARATES and the DiD permutation p <= 0.10 (pre-trend RMS <= 2x the treated's, >= 9 eligible); (d) sign kept leaving out each donor with case weight > 0.001 (synthetic), each donor state (DiD), each case (pools). 'Estimated effect' only if (a)-(d) hold in both variants, else 'inconclusive - no attribution'. 90% interval: [effect - q95, effect - q05] of the eligible placebo effects. Reading for Paul's question: placebos separate for a pool iff SEPARATES holds; HUMMING criterion 7's placebo part is met only if every rule pool and every case separates. This is a validation analysis: kept as criterion 7's input whatever the result; no model setting changes; goldens must stay byte-identical.",
+   "registered": "2026-10-17",
+   "decision": "keep",
+   "before": {
+    "criterion_7_input": "single-case D-084 placebos: as large as the real one in 5 of 5 cases (NH not run)",
+    "donors": "region cities or other states (31-505)",
+    "windows": "2-5 scored years",
+    "interpolating_fits": "Portland, Houston, Austin"
+   },
+   "after": {
+    "pools_separating": "0 of 3 (adu p 0.45 / 0.25; missing_middle 0.89 / 0.79; lot_size 0.21 / 0.71; all six, reported, 0.72 / 0.98)",
+    "cases_separating": "0 of 6 (CA 0.83 / 0.17; NH 0.30 / 0.63; Hennepin 0.13 / 0.18; Multnomah 0.35 / 0.39; Travis 0.16 / 0.59; Harris 0.22 / 0.72)",
+    "pool_effects_main": "adu -0.068 (90% -0.22 to +0.11); missing_middle -0.069 (-1.15 to +0.92); lot_size -0.217 (-0.75 to +0.13), share of pre-period level",
+    "prefit": "pre-RMSPE 0.011-0.015 (CA, NH, Harris); Hennepin 0.109 and Multnomah 0.107 narrowly over 0.10, Travis 0.211 (main); no interpolating fit. The registered expectation 'most cases at or under 0.10' held for 3 of 6",
+    "donors": "493-2,002 national counties per case",
+    "D084_label": "inconclusive - no attribution for every pool and case (all fail b and c)",
+    "criterion_7": "not met: 0 of 3 pools, 0 of 6 cases separate",
+    "criterion_5": "unchanged: not yet measurable (0 conclusive)",
+    "goldens": "byte-identical (make golden, make golden-ci)"
+   },
+   "note": "RESULT AS EXPECTED: placebos still do not separate from the real effects, in any pool or case, after pooling by reform type, longer windows (California 6, New Hampshire 7, Houston 12 post years) and national county donor pools; the interpolating fits are gone (the donor change worked), but the effects are small or negative against the placebo spread, as the diagnosis said. Every pool and case stays 'inconclusive - no attribution'. Kept as HUMMING criterion 7's placebo input (validation analysis; no model setting changed). Limits: county totals dilute city reforms; the reform list is not exhaustive; fake-date windows are at most 3 years (wider placebo spread than a long real window: works against separation).",
+   "review": "Independent code-reviewer agent: approve with fixes; results and humming reproduced byte for byte; prereg code unchanged before the run. Applied after the run (no effect, p, interval or separation changed): (1) pool condition (d) now checks the POOL's sign under each case's leave-one-donor-out and each case left out, as the rule reads (the code had required each case's own sign; ADU main (d) now passes; every pool still fails b and c); (2) a DiD placebo element is kept when its synthetic fit fails (no element was dropped); (3) pool JSON no longer reports the draw count as n_eligible; (4) wording: California 2024-25 'dropped at load, never used'; pre-fit result stated as 3 of 6 at or under 0.10; (5) criterion 5 counts the 9 rule rows; p printed to 3 decimals; event-time definition and empty-placebo guard documented; (6) tests for p, quantile, interval and the pool sign rule. Disclosed, not changed: the two-sided p assumes placebos centred at zero (Houston's band is off-centre); fake windows (3 years) also include the main variant's anticipation year."
   },
   {
    "id": "E-115",

@@ -1,0 +1,331 @@
+{
+ "experiment": "E-107",
+ "decision": "D-147",
+ "step": "diagnosis before pre-registration",
+ "question": "Why do placebo effects match the real ones (HUMMING criterion 7: 5 of 5 cases)?",
+ "rules": {
+  "small_treated_max_mean": 100,
+  "short_window_min_years": 4,
+  "placebo_min_for_p05": 19,
+  "sc_rmspe_pre_max": 0.1,
+  "interpolating_rmspe": 0.005,
+  "noisy_sd_log": 0.25,
+  "mde": "(1.645 + 0.84) x DiD pre-trend SD / sqrt(post years); independent years (a lower bound)"
+ },
+ "cases": [
+  {
+   "case": "ca_adu_2017",
+   "measure": "units in 1-unit buildings",
+   "treated_unit": "state (sum of counties)",
+   "treated_pre_mean_units_per_year": 37356.6,
+   "treated_pre_years": [
+    2007,
+    2016
+   ],
+   "treated_own_yoy_sd_log": 0.318,
+   "effect_estimate": "inconclusive — no attribution",
+   "variant_read": "main_base_2014_2016",
+   "post_years_scored": 2,
+   "donors": 1691,
+   "sc_donor_units": 47,
+   "sc_fit_years": 10,
+   "sc_eligible_placebos": 31,
+   "sc_rmspe_pre": 0.0178,
+   "sc_placebo_p": 0.844,
+   "did_placebo_p": 0.522,
+   "did_pre_trend_sd": 0.1218,
+   "did_max_abs_pre": 0.3139,
+   "did_min_abs_post": 0.1051,
+   "did_b_pass": false,
+   "expected_effect_log": 0.098,
+   "expected_effect_source": "model adu_increment_net_2018_2019 p50 11682 / synthetic 1-unit counterfactual (upper bound: BPS counts ADUs partly) 113808",
+   "mde_log": 0.214,
+   "expected_over_mde": 0.46,
+   "fake_date_placebo_exceeds_treated": true,
+   "flags": {
+    "small_treated_unit": false,
+    "short_post_window": true,
+    "few_or_poor_donors": false,
+    "noisy_outcome": false,
+    "effect_small_relative_to_noise": true
+   },
+   "causes": [
+    "short_post_window",
+    "effect_small_relative_to_noise"
+   ],
+   "what_could_help": [
+    "longer post window (more outcome years)",
+    "nothing in the design can make a small effect large: pooling and longer windows lower the detectable effect only by about 1/sqrt(cases x years)"
+   ]
+  },
+  {
+   "case": "nh_adu_2017",
+   "measure": "units in 1-unit buildings",
+   "treated_unit": "state (sum of counties)",
+   "treated_pre_mean_units_per_year": 2802.6,
+   "treated_pre_years": [
+    2005,
+    2016
+   ],
+   "treated_own_yoy_sd_log": 0.233,
+   "effect_estimate": "not run (D-101: statewide law, no untreated towns, no comparison series)",
+   "post_years_scored": 2,
+   "donors": null,
+   "sc_eligible_placebos": null,
+   "sc_rmspe_pre": null,
+   "did_pre_trend_sd": 0.105,
+   "did_max_abs_pre": 0.204,
+   "did_b_pass": null,
+   "expected_effect_log": 0.081,
+   "expected_effect_source": "D-101 statewide ADU median 471 over 2018–19 (reported, not scored) against New Hampshire's 2005–16 mean 1-unit permits x 2",
+   "mde_log": 0.184,
+   "expected_over_mde": 0.44,
+   "flags": {
+    "small_treated_unit": false,
+    "short_post_window": true,
+    "few_or_poor_donors": true,
+    "noisy_outcome": false,
+    "effect_small_relative_to_noise": true
+   },
+   "causes": [
+    "short_post_window",
+    "few_or_poor_donors",
+    "effect_small_relative_to_noise"
+   ],
+   "what_could_help": [
+    "longer post window (more outcome years)",
+    "larger donor pool (national counties) with preselected best-matching donors, so the fit neither fails nor interpolates",
+    "nothing in the design can make a small effect large: pooling and longer windows lower the detectable effect only by about 1/sqrt(cases x years)"
+   ]
+  },
+  {
+   "case": "mpls_2040_2019",
+   "measure": "units in 2–4 unit buildings",
+   "treated_unit": "city",
+   "treated_pre_mean_units_per_year": 18.4,
+   "treated_pre_years": [
+    2005,
+    2018
+   ],
+   "treated_own_yoy_sd_log": 1.177,
+   "effect_estimate": "inconclusive — no attribution",
+   "variant_read": "main_base_2016_2018",
+   "post_years_scored": 5,
+   "donors": 99,
+   "sc_donor_units": 99,
+   "sc_fit_years": 14,
+   "sc_eligible_placebos": 74,
+   "sc_rmspe_pre": 0.2415,
+   "sc_placebo_p": 0.507,
+   "did_placebo_p": 0.319,
+   "did_pre_trend_sd": 0.9504,
+   "did_max_abs_pre": 3.0849,
+   "did_min_abs_post": 0.6724,
+   "did_b_pass": false,
+   "expected_effect_log": 0.953,
+   "expected_effect_source": "model missing_middle_added p50 177 / baseline_2020_2024 p50 111",
+   "mde_log": 1.056,
+   "expected_over_mde": 0.9,
+   "fake_date_placebo_exceeds_treated": false,
+   "flags": {
+    "small_treated_unit": true,
+    "short_post_window": false,
+    "few_or_poor_donors": true,
+    "noisy_outcome": true,
+    "effect_small_relative_to_noise": true
+   },
+   "causes": [
+    "small_treated_unit",
+    "few_or_poor_donors",
+    "noisy_outcome",
+    "effect_small_relative_to_noise"
+   ],
+   "what_could_help": [
+    "larger donor pool (national counties) with preselected best-matching donors, so the fit neither fails nor interpolates",
+    "pooling cases (noise averages down by about 1/sqrt(cases)); a larger treated unit (county) cuts counting noise but dilutes the effect",
+    "nothing in the design can make a small effect large: pooling and longer windows lower the detectable effect only by about 1/sqrt(cases x years)"
+   ]
+  },
+  {
+   "case": "houston_lot_size_2013",
+   "measure": "units in 1-unit buildings",
+   "treated_unit": "city",
+   "treated_pre_mean_units_per_year": 4593.7,
+   "treated_pre_years": [
+    1997,
+    2011
+   ],
+   "treated_own_yoy_sd_log": 0.202,
+   "effect_estimate": "inconclusive — no attribution",
+   "variant_read": "main_base_2009_2011",
+   "post_years_scored": 5,
+   "donors": 505,
+   "sc_donor_units": 505,
+   "sc_fit_years": 15,
+   "sc_eligible_placebos": 76,
+   "sc_rmspe_pre": 0.0,
+   "sc_placebo_p": 0.351,
+   "did_placebo_p": 0.777,
+   "did_pre_trend_sd": 0.3698,
+   "did_max_abs_pre": 1.2606,
+   "did_min_abs_post": 0.0611,
+   "did_b_pass": false,
+   "expected_effect_log": 0.085,
+   "expected_effect_source": "model min_lot_size_added p50 1247 / baseline_2014_2018 p50 14111",
+   "mde_log": 0.411,
+   "expected_over_mde": 0.21,
+   "fake_date_placebo_exceeds_treated": true,
+   "flags": {
+    "small_treated_unit": false,
+    "short_post_window": false,
+    "few_or_poor_donors": true,
+    "noisy_outcome": true,
+    "effect_small_relative_to_noise": true
+   },
+   "causes": [
+    "few_or_poor_donors",
+    "noisy_outcome",
+    "effect_small_relative_to_noise"
+   ],
+   "what_could_help": [
+    "larger donor pool (national counties) with preselected best-matching donors, so the fit neither fails nor interpolates",
+    "pooling cases (noise averages down by about 1/sqrt(cases)); a larger treated unit (county) cuts counting noise but dilutes the effect",
+    "nothing in the design can make a small effect large: pooling and longer windows lower the detectable effect only by about 1/sqrt(cases x years)"
+   ]
+  },
+  {
+   "case": "portland_rip_2020",
+   "measure": "units in 2–4 unit buildings",
+   "treated_unit": "city",
+   "treated_pre_mean_units_per_year": 137.0,
+   "treated_pre_years": [
+    2005,
+    2019
+   ],
+   "treated_own_yoy_sd_log": 0.69,
+   "effect_estimate": "inconclusive — no attribution",
+   "variant_read": "main_base_2017_2019",
+   "post_years_scored": 5,
+   "donors": 102,
+   "sc_donor_units": 102,
+   "sc_fit_years": 15,
+   "sc_eligible_placebos": 4,
+   "sc_rmspe_pre": 0.0,
+   "sc_placebo_p": 0.8,
+   "did_placebo_p": 0.455,
+   "did_pre_trend_sd": 0.3123,
+   "did_max_abs_pre": 1.1661,
+   "did_min_abs_post": 0.767,
+   "did_b_pass": false,
+   "expected_effect_log": 1.023,
+   "expected_effect_source": "model missing_middle_added p50 1259 / baseline_2021_2025 p50 707",
+   "mde_log": 0.347,
+   "expected_over_mde": 2.95,
+   "fake_date_placebo_exceeds_treated": false,
+   "flags": {
+    "small_treated_unit": false,
+    "short_post_window": false,
+    "few_or_poor_donors": true,
+    "noisy_outcome": true,
+    "effect_small_relative_to_noise": false
+   },
+   "causes": [
+    "few_or_poor_donors",
+    "noisy_outcome"
+   ],
+   "what_could_help": [
+    "larger donor pool (national counties) with preselected best-matching donors, so the fit neither fails nor interpolates",
+    "pooling cases (noise averages down by about 1/sqrt(cases)); a larger treated unit (county) cuts counting noise but dilutes the effect"
+   ]
+  },
+  {
+   "case": "austin_home_2023",
+   "measure": "units in 2–4 unit buildings",
+   "treated_unit": "city",
+   "treated_pre_mean_units_per_year": 265.6,
+   "treated_pre_years": [
+    2005,
+    2022
+   ],
+   "treated_own_yoy_sd_log": 1.509,
+   "effect_estimate": "inconclusive — no attribution",
+   "variant_read": "main_base_2021_2023",
+   "post_years_scored": 2,
+   "donors": 287,
+   "sc_donor_units": 287,
+   "sc_fit_years": 19,
+   "sc_eligible_placebos": 29,
+   "sc_rmspe_pre": 0.0022,
+   "sc_placebo_p": 0.967,
+   "did_placebo_p": 0.977,
+   "did_pre_trend_sd": 1.0197,
+   "did_max_abs_pre": 2.3974,
+   "did_min_abs_post": 0.4755,
+   "did_b_pass": false,
+   "expected_effect_log": 0.896,
+   "expected_effect_source": "model missing_middle_added p50 583 / baseline_2024_2025 p50 402",
+   "mde_log": 1.792,
+   "expected_over_mde": 0.5,
+   "fake_date_placebo_exceeds_treated": null,
+   "flags": {
+    "small_treated_unit": false,
+    "short_post_window": true,
+    "few_or_poor_donors": true,
+    "noisy_outcome": true,
+    "effect_small_relative_to_noise": true
+   },
+   "causes": [
+    "short_post_window",
+    "few_or_poor_donors",
+    "noisy_outcome",
+    "effect_small_relative_to_noise"
+   ],
+   "what_could_help": [
+    "longer post window (more outcome years)",
+    "larger donor pool (national counties) with preselected best-matching donors, so the fit neither fails nor interpolates",
+    "pooling cases (noise averages down by about 1/sqrt(cases)); a larger treated unit (county) cuts counting noise but dilutes the effect",
+    "nothing in the design can make a small effect large: pooling and longer windows lower the detectable effect only by about 1/sqrt(cases x years)"
+   ]
+  }
+ ],
+ "tally": {
+  "small_treated_unit": [
+   "mpls_2040_2019"
+  ],
+  "short_post_window": [
+   "ca_adu_2017",
+   "nh_adu_2017",
+   "austin_home_2023"
+  ],
+  "few_or_poor_donors": [
+   "nh_adu_2017",
+   "mpls_2040_2019",
+   "houston_lot_size_2013",
+   "portland_rip_2020",
+   "austin_home_2023"
+  ],
+  "noisy_outcome": [
+   "mpls_2040_2019",
+   "houston_lot_size_2013",
+   "portland_rip_2020",
+   "austin_home_2023"
+  ],
+  "effect_small_relative_to_noise": [
+   "ca_adu_2017",
+   "nh_adu_2017",
+   "mpls_2040_2019",
+   "houston_lot_size_2013",
+   "austin_home_2023"
+  ]
+ },
+ "reading": [
+  "Every case has at least two causes; no single change covers all six.",
+  "Effects genuinely small relative to noise: in five cases the model's own expected effect is below the minimal detectable effect (expected / MDE: Houston 0.21, New Hampshire 0.44, California 0.46, Austin 0.50, Minneapolis 0.90). Even a correct model would not separate from placebos there.",
+  "Noisy outcomes: the city cases (DiD pre-trend SD 0.31 Portland, 0.37 Houston, 0.95 Minneapolis, 1.02 Austin log points); Minneapolis is also a small unit (18 units a year in 2–4 unit buildings).",
+  "Donors: Portland, Houston and Austin fit by interpolation (pre-RMSPE 0.000–0.002 with more donors than fit years), so the D-084 2x pre-fit cut leaves few eligible placebos (Portland 4) and the ratio statistic is unstable; Minneapolis fits poorly (0.24); New Hampshire has no comparison series at all.",
+  "Short windows: California, New Hampshire and Austin have 2 scored years.",
+  "Portland is the one case with power (expected / MDE 2.95): its placebos match because the measured change is negative (no increase to detect), not because the test is weak.",
+  "What pooling and longer windows can do: the MDE falls by about 1/sqrt(cases x years). ADU pool (California, New Hampshire) with 6–7 post years: expected / MDE about 0.45 x sqrt(2) x sqrt(3) = 1.1 at best; missing-middle pool: Austin cannot lengthen, Portland pulls the pooled effect down. Separation is therefore possible but not expected in either pool."
+ ],
+ "implication_for_design": "Pool by reform type (equal case weights) so noise averages down; extend post windows where outcome years exist; draw donors from national counties with a fixed preselection of the best-matching donors (stops interpolation and the empty placebo set); keep the treated unit's placebos of the same kind (counties for city reforms, whole states for state laws) so pooling does not understate noise. Expected outcome stated before any run: separation is unlikely where the expected effect is below the detectable effect even after pooling."
+}
