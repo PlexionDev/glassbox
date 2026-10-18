@@ -1,0 +1,105 @@
+{
+ "note": "Conflict rules for the Pennsylvania reach and conflict check (LAW-MOTOR-BUILD.md §6; D-195). Each rule names a statute section in the law snapshot that keeps a rule in force which a bill's provision may contradict, located by a quote under 15 words that the check finds in the snapshot. A rule applies when the bill's text matches applies_if and is marked addressed when the bill's text matches addressed_if. Confidence: medium = the statute's text on its face reaches the bill's subject; low = a general power or purpose that a later, specific statute would ordinarily control. These are questions for counsel, not conclusions.",
+ "rules": [
+  {
+   "id": "mpc_land_development",
+   "topic": "Subdivision and land development review",
+   "applies_if": "accessory dwelling unit",
+   "addressed_if": "not (be )?(considered|deemed) (a |to be a )?land development",
+   "statute": {
+    "code": "MPC",
+    "section": "107"
+   },
+   "quote": "a group of two or more residential or nonresidential buildings",
+   "explanation": "The MPC defines land development to include improving a lot for two or more residential buildings, so a detached accessory dwelling unit beside a house can fall under it. Section 503(1.1) lets a subdivision and land development ordinance exclude the addition of an accessory building subordinate to an existing principal building, and the bill calls a conforming unit an accessory use or building; where a municipality has not adopted that exclusion, land development plan review may still apply, which the bill's by-right and ministerial approval language does not mention.",
+   "confidence": "low",
+   "qualifier": {
+    "code": "MPC",
+    "section": "503",
+    "quote": "the addition of an accessory building, including farm buildings, on a lot"
+   }
+  },
+  {
+   "id": "mpc_plat_timeline",
+   "topic": "Decision deadlines",
+   "applies_if": "deemed approved|within \\d+ days",
+   "addressed_if": "notwithstanding section 508",
+   "statute": {
+    "code": "MPC",
+    "section": "508"
+   },
+   "quote": "not later than 90 days following the date of the regular meeting",
+   "explanation": "Where a unit also needs plat or land development approval (see the land development flags), the MPC's 90-day period for plat decisions continues to run alongside the bill's shorter deadline.",
+   "confidence": "low"
+  },
+  {
+   "id": "mpc_zoning_purposes_parking",
+   "topic": "Parking",
+   "applies_if": "off-street parking",
+   "addressed_if": "notwithstanding section 604",
+   "statute": {
+    "code": "MPC",
+    "section": "604"
+   },
+   "quote": "vehicle parking and loading space",
+   "explanation": "The MPC's zoning purposes include providing for vehicle parking. This is a general purpose, not a mandate; a later, specific limit on parking requirements would ordinarily control, but counsel may confirm.",
+   "confidence": "low",
+   "status_kind": "context"
+  },
+  {
+   "id": "mpc_land_development_leasehold",
+   "topic": "Subdivision and land development review",
+   "applies_if": "duplex|triplex|quadplex",
+   "addressed_if": "not (be )?(considered|deemed) (a |to be a )?land development",
+   "statute": {
+    "code": "MPC",
+    "section": "107"
+   },
+   "quote": "between or among two or more existing or prospective occupants",
+   "explanation": "The MPC's land development definition also covers allocating space between two or more prospective occupants by leaseholds or condominiums, so a new duplex, triplex or quadplex divided that way may need land development approval. Section 503(1.1) lets an ordinance exclude only conversions of an existing single-family or semi-detached dwelling into not more than three units (not condominiums); the bill does not mention land development.",
+   "confidence": "low",
+   "qualifier": {
+    "code": "MPC",
+    "section": "503",
+    "quote": "the conversion of an existing single-family detached dwelling"
+   }
+  }
+ ],
+ "preemption": {
+  "title53_convention": {
+   "sections": [
+    "301",
+    "304",
+    "305"
+   ],
+   "quote_by_section": {
+    "301": "shall preempt and supersede any local ordinance or rule",
+    "304": "This section preempts any local ordinance or regulation insofar",
+    "305": "shall preempt and supersede any ordinance, resolution, rule"
+   },
+   "pattern": "\\bpreempts?\\b|\\bpreempt and supersede\\b|\\bsupersede any (local )?(ordinance|enactment)\\b",
+   "note": "Title 53 places express preemption of local ordinances in Chapter 3 (Preemptions), whose sections state it in their own text (observed in sections 301, 304 and 305); HB 2186 neither amends Chapter 3 nor states preemption in its own chapter. Whether its by-right rule displaces contrary ordinances without such language is a question for counsel."
+  },
+  "mpc_convention": {
+   "note": "Municipal zoning power is conferred by the MPC itself, and the enacted MPC amendments collected contain no express preemption language (checked), so none is expected of an MPC amendment by observed practice."
+  }
+ },
+ "topics_without_rule": [
+  {
+   "topic": "Owner occupancy",
+   "applies_if": "owner-occupancy|reside in or occupy",
+   "statute_scan": "owner-occup|occupied by the owner"
+  },
+  {
+   "topic": "Familial relationship of occupants",
+   "applies_if": "familial relationship",
+   "statute_scan": "familial|related by blood"
+  },
+  {
+   "topic": "Fees",
+   "applies_if": "connection fee|impact fee|charge a fee",
+   "statute_scan": "impact fees?"
+  }
+ ],
+ "mpc_scope_note": "These MPC provisions apply only in municipalities the MPC governs; under its Title 53 reading this bill also reaches Philadelphia and Pittsburgh, where they do not apply."
+}

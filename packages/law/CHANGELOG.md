@@ -2,6 +2,17 @@
 
 The law package has its own version, independent of the forecasting model (LAW-MOTOR-BUILD.md §1.4).
 
+## 0.6.0 — 2026-10-18
+
+- L6 reach and conflict check (D-195): `src/reach.ts` and `data/pa_conflicts.json`. Reach for HB 2186 (Title 53
+  reading, D-175), SB 1346 and the starter bills (MPC reach, D-093), with excluded classes and home-rule questions
+  for counsel; conflict scan from the snapshot only (MPC 107 land development, 508 plat deadline, 604 zoning
+  purposes), each flag with a confidence and "addressed in the bill" when the bill says so; preemption language
+  present or absent against observed practice (Title 53 sections 301, 304, 305; enacted MPC amendments).
+  `make law-reach`; golden outputs for both bills.
+- Loophole report: the slow-review sentence says plainly that HB 2186 has no deemed-approval clause and why its
+  estimate is biased low.
+
 ## 0.5.0 — 2026-10-18
 
 - L5 loophole finder (D-194): `data/loopholes.json`, the eight-category library; each case cites an official record in

@@ -1,0 +1,140 @@
+{
+ "target": "SB 1346 PN 1747",
+ "statute": "MPC as amended by SB 1346 PN 1747",
+ "reading": "MPC reach (D-093)",
+ "reach": {
+  "rows": [
+   {
+    "local_government_class": "city of the second class A",
+    "covered": "y",
+    "examples": [
+     "Scranton"
+    ],
+    "basis": "Named in section 107's \"Municipality\".",
+    "confidence": "derived_from_official_text"
+   },
+   {
+    "local_government_class": "city of the third class",
+    "covered": "y",
+    "basis": "Named in section 107's \"Municipality\".",
+    "confidence": "derived_from_official_text"
+   },
+   {
+    "local_government_class": "borough; incorporated town",
+    "covered": "y",
+    "basis": "Named in section 107's \"Municipality\".",
+    "confidence": "derived_from_official_text"
+   },
+   {
+    "local_government_class": "township of the first or second class",
+    "covered": "y",
+    "basis": "Named in section 107's \"Municipality\".",
+    "confidence": "derived_from_official_text"
+   },
+   {
+    "local_government_class": "county of the second through eighth class",
+    "covered": "y",
+    "basis": "Named in section 107's \"Municipality\".",
+    "confidence": "derived_from_official_text"
+   },
+   {
+    "local_government_class": "county of the first class",
+    "covered": "n",
+    "examples": [
+     "Philadelphia County (coterminous with the city)"
+    ],
+    "basis": "Section 107 names counties of the second through eighth class only.",
+    "confidence": "derived_from_official_text"
+   },
+   {
+    "local_government_class": "home rule municipality (other than first- and second-class cities)",
+    "covered": "y",
+    "basis": "Named in section 107's \"Municipality\".",
+    "confidence": "derived_from_official_text"
+   },
+   {
+    "local_government_class": "city of the first class",
+    "covered": "n",
+    "examples": [
+     "Philadelphia"
+    ],
+    "basis": "SB 1346 amends the MPC and names neither city, so it reaches only the municipalities the MPC governs; its title repeats the MPC's list.",
+    "caveat": "Home-rule question for counsel: section 107 lists \"home rule municipality\" and Philadelphia has a home rule charter.",
+    "decision": "D-093; Paul, 2026-10-18",
+    "confidence": "ruling"
+   },
+   {
+    "local_government_class": "city of the second class",
+    "covered": "n",
+    "examples": [
+     "Pittsburgh"
+    ],
+    "basis": "SB 1346 amends the MPC and names neither city, so it reaches only the municipalities the MPC governs; its title repeats the MPC's list.",
+    "caveat": "Home-rule question for counsel: section 107 lists \"home rule municipality\" and Pittsburgh has a home rule charter.",
+    "decision": "D-093; Paul, 2026-10-18",
+    "confidence": "ruling"
+   }
+  ],
+  "excluded": [
+   "county of the first class (Philadelphia County (coterminous with the city))",
+   "city of the first class (Philadelphia)",
+   "city of the second class (Pittsburgh)"
+  ],
+  "counsel": [
+   "Home-rule question for counsel: section 107 lists \"home rule municipality\" and Philadelphia has a home rule charter.",
+   "Home-rule question for counsel: section 107 lists \"home rule municipality\" and Pittsburgh has a home rule charter."
+  ],
+  "status": "flag"
+ },
+ "conflicts": [
+  {
+   "id": "mpc_land_development",
+   "topic": "Subdivision and land development review",
+   "statute": "MPC 107",
+   "quote": "a group of two or more residential or nonresidential buildings",
+   "explanation": "The MPC defines land development to include improving a lot for two or more residential buildings, so a detached accessory dwelling unit beside a house can fall under it. Section 503(1.1) lets a subdivision and land development ordinance exclude the addition of an accessory building subordinate to an existing principal building, and the bill calls a conforming unit an accessory use or building; where a municipality has not adopted that exclusion, land development plan review may still apply, which the bill's by-right and ministerial approval language does not mention.",
+   "confidence": "low",
+   "status": "flagged",
+   "qualifier": "MPC 503: \"the addition of an accessory building, including farm buildings, on a lot\""
+  },
+  {
+   "id": "mpc_plat_timeline",
+   "topic": "Decision deadlines",
+   "statute": "MPC 508",
+   "quote": "not later than 90 days following the date of the regular meeting",
+   "explanation": "Where a unit also needs plat or land development approval (see the land development flags), the MPC's 90-day period for plat decisions continues to run alongside the bill's shorter deadline.",
+   "confidence": "low",
+   "status": "flagged"
+  },
+  {
+   "id": "mpc_zoning_purposes_parking",
+   "topic": "Parking",
+   "statute": "MPC 604",
+   "quote": "vehicle parking and loading space",
+   "explanation": "The MPC's zoning purposes include providing for vehicle parking. This is a general purpose, not a mandate; a later, specific limit on parking requirements would ordinarily control, but counsel may confirm.",
+   "confidence": "low",
+   "status": "context"
+  }
+ ],
+ "not_triggered": [
+  "mpc_land_development_leasehold"
+ ],
+ "topics_without_rule": [
+  {
+   "topic": "Owner occupancy",
+   "finding": "No section of the MPC or of 53 Pa.C.S. in the snapshot keeps a contrary rule (searched)."
+  },
+  {
+   "topic": "Fees",
+   "finding": "No section of the MPC or of 53 Pa.C.S. in the snapshot keeps a contrary rule (searched)."
+  }
+ ],
+ "preemption": {
+  "present": false,
+  "expected": false,
+  "status": "absent, not expected",
+  "confidence": "low",
+  "detail": "No express preemption language. Municipal zoning power is conferred by the MPC itself, and the enacted MPC amendments collected contain no express preemption language (checked), so none is expected of an MPC amendment by observed practice."
+ },
+ "notice": "Reach and conflict check generated by Glassbox. Not legal advice: each flag is a question for legislative counsel, with a confidence label."
+}
