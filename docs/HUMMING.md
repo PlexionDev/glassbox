@@ -277,7 +277,7 @@ Target: every modeled P1 lever passes an out-of-sample check, or is graded limit
 | validation/release_validation_states.json | `d8a32faabc748f16...` |
 | validation/e056_city_range_bins.json | `71369f916a66585c...` |
 | validation/sigma_calibration.json | `147d221cb07f9b65...` |
-| validation/calibration_card.json | `ea01a35aaef077d5...` |
+| validation/calibration_card.json | `c81510970892d907...` |
 | validation/retrocasts/fresh_cases.json | `e1ee719a916db1f8...` |
 | validation/sensitivity_sobol.json | `13490f23cf9a2e50...` |
 | validation/stress_tests.json | `255fe352a024949d...` |

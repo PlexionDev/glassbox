@@ -1,0 +1,261 @@
+"""E-134 (D-169): economic conditions a user chooses (typical, expansion, downturn), built from the held-out back-test.
+
+What:   build   Reads the E-108b back-test rows (pipeline/cycle_bias.py COMMAND: cli/baseline-backtest.ts, start years
+                2005-2020, production settings, sealed county-years dropped at load, D-087); refuses unless their SHA-256
+                equals validation/baseline_cycle_bias.json rows_file_sha256. For each condition and county type
+                (rural, suburban, urban; D-136: one mechanism, pooled by type) over that condition's start years
+                (downturn = the 2005-2009 bust starts, expansion = the 2010-2019 starts; E-108b's phases):
+                  e     = log((actual + 1) / (model median + 1)) of each five-year county total (+ = model too low);
+                  shift = median of e (the phase's median miss, applied by the model as a level shift);
+                  width errors = e - shift, sorted, 4 decimals (the phase's own error quantiles, used for range width
+                          as validation/baseline_range_errors.json is in production).
+                'typical' is the production baseline: no shift, production widths.
+                Check G2 (E-134): the phase medians overall and by type reproduce baseline_cycle_bias.json exactly.
+                Check G3 (E-134): leave-one-state-out, each state's rows in a phase scored with shift and widths from the
+                other states' rows of that phase and type, applied as the model applies them (80% bounds M exp(q10),
+                M exp(q90) of the uncentred errors; M the row's back-test median): coverage and median error.
+        runs    Runs PA and NH and the masked states (D-157: WA, NC, MI, MT; pass/fail only) under each condition and
+                without the flag, and checks G4: the chosen condition's headline equals its block entry, the typical
+                entry equals production, ADU / missing-middle / TOD increments identical across conditions, parking and
+                fee P50 ordered downturn < typical < expansion, P10 <= P50 <= P90.
+Why:    Paul (2026-10-18): cycle phase as an explicit condition; Glassbox compares policies under a chosen economy
+        (typical, expansion or downturn, built from historical periods); it does not forecast the housing cycle (D-168).
+Output: validation/economy_conditions.json (read by node cli/run.ts --economy); validation/experiments/e134/check.json
+        (G2, G3) and runs.json (G4; PA and NH figures; masked states pass/fail only).
+Usage:  uv run --frozen python -m pipeline.economy_conditions build --rows outputs/e134/backtest_2005_2020.json
+        uv run --frozen python -m pipeline.economy_conditions runs [--draws N]
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import subprocess
+from pathlib import Path
+from statistics import median
+
+from pipeline import no_inspection
+
+ROOT = Path(__file__).resolve().parent.parent
+DEST = ROOT / "validation/economy_conditions.json"
+CHECK = ROOT / "validation/experiments/e134/check.json"
+RUNS = ROOT / "validation/experiments/e134/runs.json"
+CYCLE = "validation/baseline_cycle_bias.json"
+TYPES = ["rural", "suburban", "urban"]
+PHASES = {
+    "downturn": {"start_years": list(range(2005, 2010)), "window": "bust", "label": "downturn: like the 2005-2009 bust start years (five-year outcomes 2006-2014)"},
+    "expansion": {"start_years": list(range(2010, 2020)), "window": "expansion", "label": "expansion: like the 2010-2019 start years (five-year outcomes 2011-2024)"},
+}
+FRAMING = ("Glassbox compares policies under a chosen economy (typical, expansion or downturn, built from historical periods); "
+           "it does not forecast the housing cycle.")
+CONDITIONS = ["typical", "expansion", "downturn"]
+SCEN = ["adu_benchmark", "missing_middle_benchmark", "parking_benchmark", "tod_benchmark", "fee_benchmark"]
+NOT_BASELINE = ["adu_benchmark", "missing_middle_benchmark", "tod_benchmark"]  # increments that do not read the baseline
+ON_BASELINE = ["parking_benchmark", "fee_benchmark"]  # increments computed on baseline homes
+
+
+def le(a: float, m: float) -> float:
+    return math.log((a + 1) / (m + 1))
+
+
+def quant(sorted_x: list[float], u: float) -> float:
+    """Linear interpolation at u in [0, 1] over n points (model/src/baseline.ts calibrateDraws)."""
+    n = len(sorted_x)
+    pos = u * (n - 1)
+    lo = math.floor(pos)
+    hi = min(n - 1, lo + 1)
+    return sorted_x[lo] + (sorted_x[hi] - sorted_x[lo]) * (pos - lo)
+
+
+def conditioned(errs: list[float]) -> tuple[float, list[float]]:
+    """(shift, sorted centred width errors at 4 decimals) of one phase and type."""
+    s = median(errs)
+    return s, sorted(round(e - s, 4) for e in errs)
+
+
+def loso(rows: list[dict]) -> dict:
+    """G3: leave-one-state-out coverage and median error under the transformation, overall and by type."""
+    by_state: dict[str, list[dict]] = {}
+    for r in rows:
+        by_state.setdefault(r["s"], []).append(r)
+    scored: list[tuple[str, float, bool, bool, str, int, float, float]] = []
+    for st, held in by_state.items():
+        rest = [r for r in rows if r["s"] != st]
+        for t in TYPES:
+            h = [r for r in held if r["t"] == t]
+            if not h:
+                continue
+            s, w = conditioned([le(r["a"], r["m"]) for r in rest if r["t"] == t])
+            q10, q25, q75, q90 = (s + quant(w, u) for u in (0.1, 0.25, 0.75, 0.9))
+            for r in h:
+                m, a = r["m"], r["a"]
+                scored.append((t, le(a, m * math.exp(s)), m * math.exp(q10) <= a <= m * math.exp(q90),
+                               m * math.exp(q25) <= a <= m * math.exp(q75), st, r["o"], a, m * math.exp(s)))
+    def agg(sel):
+        if not sel:
+            return {"n_rows": 0}
+        return {"n_rows": len(sel), "coverage_80": round(sum(x[2] for x in sel) / len(sel), 3), "coverage_50": round(sum(x[3] for x in sel) / len(sel), 3),
+                "median_signed_log_error": round(median(x[1] for x in sel), 3) + 0.0}
+    out = {"overall": agg(scored), **{t: agg([x for x in scored if x[0] == t]) for t in TYPES}}
+    # Statewide level (reported, not gated): each state-start year's summed actuals vs summed conditioned medians.
+    sums: dict[tuple[str, int], list[float]] = {}
+    for x in scored:
+        v = sums.setdefault((x[4], x[5]), [0.0, 0.0])
+        v[0] += x[6]
+        v[1] += x[7]
+    out["statewide_level_reported"] = {"n_state_start_years": len(sums), "median_signed_log_error": round(median(le(a, m) for a, m in sums.values()), 3),
+                                       "note": "sum of held-out county actuals vs sum of conditioned county medians (a level check; statewide range coverage needs the draws and is not checked)"}
+    return out
+
+
+def build(rows_path: Path) -> int:
+    raw = rows_path.read_bytes()
+    sha = hashlib.sha256(raw).hexdigest()
+    cyc = json.loads((ROOT / CYCLE).read_text())
+    if sha != cyc["rows_file_sha256"]:
+        raise SystemExit(f"{rows_path}: SHA-256 {sha} is not the committed E-108b rows ({CYCLE} rows_file_sha256 {cyc['rows_file_sha256']}); rerun its command")
+    bt = json.loads(raw)
+    sealed = bt["settings"].get("sealed_excluded") or {}
+    if not sealed.get("county_years_dropped"):
+        raise SystemExit("rows file: sealed county-years not dropped")
+    rows = bt["rows"]
+    conds: dict[str, dict] = {"typical": {"label": "typical: today's production baseline, unchanged (no shift; production range widths, validation/baseline_range_errors.json)",
+                                          "shift_by_type": {t: 0 for t in TYPES}}}
+    g2: dict[str, dict] = {}
+    g3: dict[str, dict] = {}
+    for c, spec in PHASES.items():
+        sub = [r for r in rows if r["o"] in spec["start_years"]]
+        got = sorted({r["o"] for r in sub})
+        if got != spec["start_years"]:
+            raise SystemExit(f"{c}: start years {got}")
+        by_type = {}
+        for t in TYPES:
+            s, w = conditioned([le(r["a"], r["m"]) for r in sub if r["t"] == t])
+            by_type[t] = {"n": len(w), "shift": round(s, 6), "width_errors": w}
+        overall = round(median(le(r["a"], r["m"]) for r in sub), 3)
+        want = cyc["windows"][spec["window"]]
+        have = {"overall": overall, **{t: round(by_type[t]["shift"], 3) for t in TYPES}}
+        exp = {k: want[k]["median_signed_log_error"] for k in ["overall", *TYPES]}
+        if have != exp:
+            raise SystemExit(f"G2 {c}: phase medians {have} do not reproduce {CYCLE} {spec['window']} {exp}")
+        g2[c] = {"reproduced": exp, "n_rows": len(sub), "n_states": len({r['s'] for r in sub})}
+        conds[c] = {"label": spec["label"], "start_years": spec["start_years"], "e108b_window": spec["window"],
+                    "median_signed_log_error_before": overall, "shift_by_type": {t: by_type[t]["shift"] for t in TYPES},
+                    "by_type": by_type}
+        g3[c] = loso(sub)
+    doc = {
+        "description": __doc__.split("\n\n")[0],
+        "experiment": "E-134", "decision": "D-169", "framing": FRAMING,
+        "error": "e = log((actual + 1) / (model median + 1)) of five-year county totals, held-out back-test; + = model too low",
+        "transformation": ("Condition P, county type t (production county-type rule): after the E-105/E-117 anchor and before E-036 range calibration, "
+                           "every draw of the county (every year) is multiplied by exp(shift[P][t]); range calibration then maps the draws by rank onto "
+                           "the phase's centred width errors of type t instead of validation/baseline_range_errors.json. Each county's five-year draws "
+                           "become M x exp(shift + Q(u)), M the production simulated median and Q the empirical quantile of the width errors: today's "
+                           "median carried through the phase's own errors. Rate and channel multipliers then apply as in production. typical: unchanged."),
+        "increments": ("Parking and fee increments (and lever runs that scale baseline draws) are computed on baseline homes and are recomputed under each "
+                       "condition. ADU, missing-middle and TOD increments come from eligible lots, pencil shares and uptake; they do not read the baseline "
+                       "and no condition changes their inputs (rates, credit, demand), so they are the same under every condition."),
+        "source_rows": {"command": cyc["command"], "rows_file_sha256": sha, "sealed": sealed, "file_checked_against": CYCLE},
+        "conditions": conds,
+    }
+    DEST.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")) + "\n")
+    CHECK.parent.mkdir(parents=True, exist_ok=True)
+    gates = {}
+    for c, r in g3.items():
+        gates[c] = {"coverage_80_overall": 0.75 <= r["overall"]["coverage_80"] <= 0.85,
+                    "coverage_80_by_type": all(0.70 <= r[t]["coverage_80"] <= 0.90 for t in TYPES),
+                    "median_error_overall": abs(r["overall"]["median_signed_log_error"]) <= 0.05,
+                    "median_error_by_type": all(abs(r[t]["median_signed_log_error"]) <= 0.10 for t in TYPES)}
+    check = {"experiment": "E-134", "G2_construction": {"pass": True, "rows_file_sha256": sha, "phases": g2},
+             "G3_leave_one_state_out": {"pass": all(all(g.values()) for g in gates.values()), "gates": gates, "results": g3,
+                                         "production_in_phase": {c: conds[c]["median_signed_log_error_before"] for c in PHASES}}}
+    CHECK.write_text(json.dumps(check, indent=1) + "\n")
+    print(json.dumps({"G2": g2, "G3": {c: {k: v for k, v in r.items()} for c, r in g3.items()}, "gates": gates}, indent=1))
+    return 0
+
+
+REUSE = False  # runs --reuse: re-check outputs already written by this command (same code), without rerunning
+
+
+def _run(st: str, out: Path, econ: str | None, draws: str | None) -> dict:
+    if REUSE and (out / f"run_{st}.json").exists():
+        return json.loads((out / f"run_{st}.json").read_text())
+    args = ["node", "cli/run.ts", "--state", st, "--sensitivity", "skip", "--out-dir", str(out)]
+    if econ:
+        args += ["--economy", econ]
+    if draws:
+        args += ["--draws", draws]
+    p = subprocess.run(args, cwd=ROOT, capture_output=True, text=True)
+    if p.returncode not in (0, 2):  # 2 = napkin review flag (output still written)
+        raise SystemExit(f"run {st} {econ}: exit {p.returncode}\n{p.stderr[-2000:]}")
+    return json.loads((out / f"run_{st}.json").read_text())
+
+
+def _rng(r: dict) -> list[int]:
+    return [r["p10"], r["p50"], r["p90"]]
+
+
+def check_state(st: str, draws: str | None) -> tuple[dict, dict]:
+    """G4 for one state: (checks, table). The table is for unmasked states only (callers drop it for masked ones)."""
+    base = ROOT / "outputs/e134/runs" / st
+    prod = _run(st, base / "none", None, draws)
+    runs = {c: _run(st, base / c, c, draws) for c in CONDITIONS}
+    blk = {c: runs[c]["economy_conditions"] for c in CONDITIONS}
+    checks: dict[str, bool] = {}
+    checks["no_block_without_flag"] = "economy_conditions" not in prod
+    same = lambda b: json.dumps({k: {f: x for f, x in v.items() if f != "chosen"} for k, v in b["conditions"].items()}, sort_keys=True)  # 'chosen' marks the run's own
+    checks["blocks_identical_across_runs"] = all(same(blk[c]) == same(blk["typical"]) and blk[c]["conditions"][c]["chosen"] for c in CONDITIONS)
+    ent = {c: blk["typical"]["conditions"][c] for c in CONDITIONS}
+    inc = lambda run, k: next(x for x in run["scenarios"] if x["scenario"] == k)["increment_vs_baseline"]["five_year_total"]
+    checks["headline_equals_entry"] = all(_rng(runs[c]["baseline"]["five_year_total"]) == _rng(ent[c]["baseline_five_year"])
+                                          and all(_rng(inc(runs[c], k)) == _rng(ent[c]["increments_five_year"][k]) for k in SCEN) for c in CONDITIONS)
+    checks["typical_equals_production"] = (_rng(prod["baseline"]["five_year_total"]) == _rng(ent["typical"]["baseline_five_year"])
+                                           and all(_rng(inc(prod, k)) == _rng(ent["typical"]["increments_five_year"][k]) for k in SCEN))
+    checks["typical_run_equals_production"] = (prod["baseline"] == runs["typical"]["baseline"] and prod["scenarios"] == runs["typical"]["scenarios"])
+    checks["adu_mm_tod_same_under_every_condition"] = all(_rng(ent[c]["increments_five_year"][k]) == _rng(ent["typical"]["increments_five_year"][k]) for c in CONDITIONS for k in NOT_BASELINE)
+    checks["parking_fee_ordered"] = all(ent["downturn"]["increments_five_year"][k]["p50"] < ent["typical"]["increments_five_year"][k]["p50"] < ent["expansion"]["increments_five_year"][k]["p50"] for k in ON_BASELINE)
+    checks["baseline_ordered"] = ent["downturn"]["baseline_five_year"]["p50"] < ent["typical"]["baseline_five_year"]["p50"] < ent["expansion"]["baseline_five_year"]["p50"]
+    ranges = [ent[c]["baseline_five_year"] for c in CONDITIONS] + [ent[c]["increments_five_year"][k] for c in CONDITIONS for k in ent[c]["increments_five_year"]]
+    checks["p10_le_p50_le_p90"] = all(r["p10"] <= r["p50"] <= r["p90"] for r in ranges)
+    table = {c: {"baseline_five_year": ent[c]["baseline_five_year"], **{k: ent[c]["increments_five_year"][k] for k in SCEN}} for c in CONDITIONS}
+    return checks, table
+
+
+def runs(draws: str | None) -> int:
+    masked = no_inspection.masked_fips()
+    out: dict[str, dict] = {"experiment": "E-134", "draws": int(draws) if draws else "production (assumptions/baseline.yaml draws)", "states": {}}
+    ok = True
+    for st in ["42", "33", *sorted(masked)]:
+        checks, table = check_state(st, draws)
+        passed = all(checks.values())
+        ok &= passed
+        if st in masked:
+            out["states"][st] = {"masked_D157": True, "pass": passed}  # pass/fail only
+            print(st, "masked (D-157):", "pass" if passed else "FAIL")
+        else:
+            out["states"][st] = {"pass": passed, "checks": checks, "five_year_by_condition": table}
+            print(st, "pass" if passed else "FAIL", {k: v for k, v in checks.items() if not v} or "")
+    out["G4_pass"] = ok
+    RUNS.parent.mkdir(parents=True, exist_ok=True)
+    RUNS.write_text(json.dumps(out, indent=1) + "\n")
+    return 0 if ok else 1
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    b = sub.add_parser("build")
+    b.add_argument("--rows", default="outputs/e134/backtest_2005_2020.json")
+    r = sub.add_parser("runs")
+    r.add_argument("--draws")
+    r.add_argument("--reuse", action="store_true")
+    a = ap.parse_args()
+    global REUSE
+    REUSE = getattr(a, "reuse", False)
+    return build(ROOT / a.rows) if a.cmd == "build" else runs(a.draws)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

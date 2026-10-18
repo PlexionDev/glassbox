@@ -1,0 +1,247 @@
+{
+ "experiment": "E-134",
+ "draws": "production (assumptions/baseline.yaml draws)",
+ "states": {
+  "42": {
+   "pass": true,
+   "checks": {
+    "no_block_without_flag": true,
+    "blocks_identical_across_runs": true,
+    "headline_equals_entry": true,
+    "typical_equals_production": true,
+    "typical_run_equals_production": true,
+    "adu_mm_tod_same_under_every_condition": true,
+    "parking_fee_ordered": true,
+    "baseline_ordered": true,
+    "p10_le_p50_le_p90": true
+   },
+   "five_year_by_condition": {
+    "typical": {
+     "baseline_five_year": {
+      "p10": 120694,
+      "p50": 138620,
+      "p90": 169533
+     },
+     "adu_benchmark": {
+      "p10": 2077,
+      "p50": 3655,
+      "p90": 6192
+     },
+     "missing_middle_benchmark": {
+      "p10": 3636,
+      "p50": 6536,
+      "p90": 10673
+     },
+     "parking_benchmark": {
+      "p10": 802,
+      "p50": 2272,
+      "p90": 5999
+     },
+     "tod_benchmark": {
+      "p10": 4504,
+      "p50": 12118,
+      "p90": 21203
+     },
+     "fee_benchmark": {
+      "p10": 4004,
+      "p50": 7392,
+      "p90": 14666
+     }
+    },
+    "expansion": {
+     "baseline_five_year": {
+      "p10": 154783,
+      "p50": 180638,
+      "p90": 223969
+     },
+     "adu_benchmark": {
+      "p10": 2077,
+      "p50": 3655,
+      "p90": 6192
+     },
+     "missing_middle_benchmark": {
+      "p10": 3636,
+      "p50": 6536,
+      "p90": 10673
+     },
+     "parking_benchmark": {
+      "p10": 1046,
+      "p50": 3014,
+      "p90": 7986
+     },
+     "tod_benchmark": {
+      "p10": 4504,
+      "p50": 12118,
+      "p90": 21203
+     },
+     "fee_benchmark": {
+      "p10": 5206,
+      "p50": 9629,
+      "p90": 19010
+     }
+    },
+    "downturn": {
+     "baseline_five_year": {
+      "p10": 65571,
+      "p50": 77819,
+      "p90": 98431
+     },
+     "adu_benchmark": {
+      "p10": 2077,
+      "p50": 3655,
+      "p90": 6192
+     },
+     "missing_middle_benchmark": {
+      "p10": 3636,
+      "p50": 6536,
+      "p90": 10673
+     },
+     "parking_benchmark": {
+      "p10": 457,
+      "p50": 1320,
+      "p90": 3577
+     },
+     "tod_benchmark": {
+      "p10": 4504,
+      "p50": 12118,
+      "p90": 21203
+     },
+     "fee_benchmark": {
+      "p10": 2234,
+      "p50": 4148,
+      "p90": 8330
+     }
+    }
+   }
+  },
+  "33": {
+   "pass": true,
+   "checks": {
+    "no_block_without_flag": true,
+    "blocks_identical_across_runs": true,
+    "headline_equals_entry": true,
+    "typical_equals_production": true,
+    "typical_run_equals_production": true,
+    "adu_mm_tod_same_under_every_condition": true,
+    "parking_fee_ordered": true,
+    "baseline_ordered": true,
+    "p10_le_p50_le_p90": true
+   },
+   "five_year_by_condition": {
+    "typical": {
+     "baseline_five_year": {
+      "p10": 21278,
+      "p50": 26678,
+      "p90": 37232
+     },
+     "adu_benchmark": {
+      "p10": 14,
+      "p50": 25,
+      "p90": 47
+     },
+     "missing_middle_benchmark": {
+      "p10": 450,
+      "p50": 914,
+      "p90": 1606
+     },
+     "parking_benchmark": {
+      "p10": 110,
+      "p50": 301,
+      "p90": 859
+     },
+     "tod_benchmark": {
+      "p10": 26,
+      "p50": 70,
+      "p90": 123
+     },
+     "fee_benchmark": {
+      "p10": 611,
+      "p50": 1167,
+      "p90": 2421
+     }
+    },
+    "expansion": {
+     "baseline_five_year": {
+      "p10": 26365,
+      "p50": 33752,
+      "p90": 47586
+     },
+     "adu_benchmark": {
+      "p10": 14,
+      "p50": 25,
+      "p90": 47
+     },
+     "missing_middle_benchmark": {
+      "p10": 450,
+      "p50": 914,
+      "p90": 1606
+     },
+     "parking_benchmark": {
+      "p10": 140,
+      "p50": 384,
+      "p90": 1090
+     },
+     "tod_benchmark": {
+      "p10": 26,
+      "p50": 70,
+      "p90": 123
+     },
+     "fee_benchmark": {
+      "p10": 765,
+      "p50": 1481,
+      "p90": 3063
+     }
+    },
+    "downturn": {
+     "baseline_five_year": {
+      "p10": 11150,
+      "p50": 14837,
+      "p90": 22163
+     },
+     "adu_benchmark": {
+      "p10": 14,
+      "p50": 25,
+      "p90": 47
+     },
+     "missing_middle_benchmark": {
+      "p10": 450,
+      "p50": 914,
+      "p90": 1606
+     },
+     "parking_benchmark": {
+      "p10": 58,
+      "p50": 162,
+      "p90": 472
+     },
+     "tod_benchmark": {
+      "p10": 26,
+      "p50": 70,
+      "p90": 123
+     },
+     "fee_benchmark": {
+      "p10": 326,
+      "p50": 646,
+      "p90": 1367
+     }
+    }
+   }
+  },
+  "26": {
+   "masked_D157": true,
+   "pass": true
+  },
+  "30": {
+   "masked_D157": true,
+   "pass": true
+  },
+  "37": {
+   "masked_D157": true,
+   "pass": true
+  },
+  "53": {
+   "masked_D157": true,
+   "pass": true
+  }
+ },
+ "G4_pass": true
+}

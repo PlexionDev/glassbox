@@ -4548,7 +4548,23 @@
    "disclosures": "Phases and windows are E-108b's (start years define the phase; 2009 starts run 2010-2014, mostly recovery years, so the downturn's outcome windows overlap the expansion's in 2011-2014). The back-test rows' range widths were LOO from E-058 rows; only their medians and outcomes enter here. Rows are the tuning back-test (E-058/E-108b; already used for tuning and for the bias disclosures), so G3 is a check of the transformation's pooling, not an independent test of any forecast. The rows file is regenerated, not committed (git-ignored, 8.5 MB); its SHA-256 is committed in validation/baseline_cycle_bias.json and checked; the conditions file commits the per-row errors pooled by type (no state keys). Masked states (D-157): their back-test county rows enter the pooled errors (back-test, sealed county-years dropped, as every baseline fit); no WA, NC, MI or MT production output is read or shown (PA and NH only; masked states pass/fail). The +1 offsets of the error measure are not applied in the model's multiplicative shift (immaterial except for counties with a handful of permits).",
    "registered": "2026-10-18",
    "decisions": "D-169",
-   "decision": "pending"
+   "decision": "keep",
+   "before": {
+    "basis": "production f092a06; no economic condition",
+    "bias_in_phase": "bust -0.581, expansion +0.188 (E-108b)",
+    "PA_baseline_five_year": "138,620 (120,694-169,533)",
+    "NH_baseline_five_year": "26,678 (21,278-37,232)"
+   },
+   "after": {
+    "G1": "make golden and make golden-ci match (no ACCEPT); PA and NH runs without --economy equal f092a06's except run_id and model_code_sha256: pass",
+    "G2": "rows SHA-256 cc2d9885... = committed; phase medians reproduce E-108b (bust -0.581, rural -0.558, suburban -0.669, urban -0.525; expansion +0.188, +0.164, +0.248, +0.260): pass",
+    "G3": "leave-one-state-out county 80% coverage expansion 0.771 (rural 0.765, suburban 0.797, urban 0.772), downturn 0.777 (0.774, 0.795, 0.767); median error +0.003 / -0.014 (by type within 0.021); 50% coverage 0.486 / 0.489; statewide level error (reported) +0.010 / -0.003: pass",
+    "G4": "PA, NH pass; WA, NC, MI, MT pass (masked, pass/fail only)",
+    "PA_five_year": "typical 138,620; expansion 180,638; downturn 77,819; increments P50 ADU 3,655 / MM 6,536 / TOD 12,118 under all three; parking 2,272 / 3,014 / 1,320; fee 7,392 / 9,629 / 4,148",
+    "NH_five_year": "typical 26,678; expansion 33,752; downturn 14,837; ADU 25 / MM 914 / TOD 70 under all three; parking 301 / 384 / 162; fee 1,167 / 1,481 / 646"
+   },
+   "note": "SHIPPED as an opt-in scenario layer (--economy; default typical = production). All registered gates pass. Disclosure: the first G4 pass reported 'blocks identical across runs' as failing because the check compared the per-run 'chosen' flag; the check was corrected to ignore that flag (and require it to mark the run's own condition) and re-run on the same outputs (--reuse); no number changed. Statewide ranges under expansion and downturn not checked (likely too narrow). ADU, missing-middle and TOD increments unchanged by condition (no input changes); open for Paul whether to pair the downturn with the E-043 recession stress path.",
+   "closed": "2026-10-18"
   }
  ]
 }

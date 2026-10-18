@@ -197,6 +197,9 @@ const { values } = parseArgs({ options: {
   "credit-shock": { type: "string" },
   // D-165 "high lock-in" stress scenario (not a forecast, not fitted): mild | central | strong; off by default.
   "stress-lockin": { type: "string" },
+  // E-134 (D-169) economic condition the user chooses: typical (default; today's production baseline) | expansion |
+  // downturn, built from the held-out back-test's 2010-2019 and 2005-2009 start years. A chosen economy, not a forecast.
+  economy: { type: "string" },
   // Retrocasts (D-072). As-of date: the data folder must be an as-of build for the same date (asof_manifest.json).
   "as-of": { type: "string" },
   // Per-case refit folder: overlay.yaml (assumption entries replacing or adding to assumptions/*.yaml) and
@@ -353,6 +356,47 @@ const SLK = ((): { level: string; release: number; market: number; uplift: numbe
   if (!(out.release > 0 && out.release <= 1 && out.market > 0 && out.market <= 1 && out.uplift >= 0 && out.uplift < 0.5)) throw new Error(`--stress-lockin: settings out of bounds ${JSON.stringify(out)}`);
   return out;
 })();
+// E-134 (D-169): economic conditions from validation/economy_conditions.json (pipeline/economy_conditions.py; read only
+// with --economy). typical = production (no shift, production widths); expansion / downturn = each county's draws x
+// exp(the phase's median back-test error for its county type), ranges from the phase's own errors of that type.
+const ECON_FILE = "validation/economy_conditions.json";
+const ECONOMIES = ["typical", "expansion", "downturn"] as const;
+type Economy = (typeof ECONOMIES)[number];
+const ECON_TYPES = ["rural", "suburban", "urban"] as const;
+type EconCondition = { label: string; shift_by_type: Record<string, number>; start_years?: number[]; median_signed_log_error_before?: number;
+  by_type?: Record<string, { n: number; shift: number; width_errors: number[] }> };
+type EconFile = { framing: string; transformation: string; increments: string; experiment: string; decision: string;
+  source_rows: { rows_file_sha256: string; file_checked_against: string }; conditions: Record<Economy, EconCondition> };
+const ECON = ((): { chosen: Economy; f: EconFile; widths: Map<Economy, Map<string, Float64Array>> } | undefined => {
+  const e = values.economy;
+  if (e === undefined) return undefined;
+  if (!(ECONOMIES as readonly string[]).includes(e)) throw new Error(`--economy ${e}: use typical, expansion or downturn`);
+  if (values["as-of"] || values.place || values["baseline-metro"] || values["baseline-cycle-drift"] || values.sobol) {
+    throw new Error("--economy: current state runs only (not with --as-of, --place, --baseline-metro, --baseline-cycle-drift or --sobol)");
+  }
+  const f = JSON.parse(readFileSync(ECON_FILE, "utf8")) as EconFile;
+  const widths = new Map<Economy, Map<string, Float64Array>>();
+  for (const c of ECONOMIES) {
+    const k = f.conditions?.[c];
+    if (!k) throw new Error(`${ECON_FILE}: condition ${c} missing`);
+    for (const t of ECON_TYPES) {
+      const sh = k.shift_by_type?.[t];
+      if (typeof sh !== "number" || !Number.isFinite(sh) || (c === "typical" && sh !== 0)) throw new Error(`${ECON_FILE}: ${c} shift for ${t} must be a finite number (0 for typical)`);
+    }
+    if (c === "typical") continue;
+    const m = new Map<string, Float64Array>();
+    for (const t of ECON_TYPES) {
+      const w = k.by_type?.[t]?.width_errors;
+      if (!w || w.length < 2 || w.some((x, i) => !Number.isFinite(x) || (i > 0 && x < w[i - 1]!))) throw new Error(`${ECON_FILE}: ${c} width errors for ${t} must be sorted finite numbers`);
+      m.set(t, Float64Array.from(w));
+    }
+    widths.set(c, m);
+  }
+  return { chosen: e as Economy, f, widths };
+})();
+const ECONOMY: Economy = ECON?.chosen ?? "typical";
+const underEconomy = (c: Economy) => `under ${c === "expansion" ? "an" : "a"} ${c} economy`;
+const UNDER = underEconomy(ECONOMY); // every CLI result carries it (E-134)
 const LIVE_DRAWS = 1000; // live recompute; published ranges use the production count (baseline.yaml draws)
 const SENS_MODE = values.live && values.sensitivity === "auto" ? "cache-only" : values.sensitivity!;
 if (!["auto", "compute", "cache-only", "skip"].includes(SENS_MODE)) throw new Error(`--sensitivity ${SENS_MODE}: use auto, compute, cache-only or skip`);
@@ -677,7 +721,7 @@ async function main(): Promise<void> {
   // E-045: costs vs values at mid-forecast, for the scenarios priced against a reference place (1 at the default drift).
   const costFactorMid = (1 + drift0 / 100) ** (conditionsFor(shift0, drift0).yearsToFirstReport + (v(base, "horizon_years") - 1) / 2);
 
-  type Over = Partial<{ fit: number; cap: number; damping: number; shift: number; drift: number; rangeErrors: (g: string) => Float64Array | undefined; place: boolean }>;
+  type Over = Partial<{ fit: number; cap: number; damping: number; shift: number; drift: number; rangeErrors: (g: string) => Float64Array | undefined; place: boolean; economy: Economy }>;
   // Baseline range width from back-test errors by county type (E-036; validation/baseline_range_errors.json).
   const landForRange = new Map((await read<LandRow>("county_land_area", ["geoid", "land_sqmi"])).map((r) => [r.geoid, r.land_sqmi]));
   const rangeFile = existsSync(RANGE_ERRORS_PATH)
@@ -747,6 +791,11 @@ async function main(): Promise<void> {
   if (values["baseline-metro"] && values["baseline-cycle-drift"]) throw new Error("--baseline-metro and --baseline-cycle-drift are separate candidates (E-120, E-121); not combined");
   const runBase = (inp: BaselineInput, D: number, p: Draws, over: Over = {}) => {
     const fit = over.fit ?? fit0;
+    // E-134: the chosen economy (or the one asked for); typical leaves every setting as in production.
+    const econ = over.economy ?? ECONOMY;
+    const econOn = econ !== "typical";
+    const econShift = econOn ? ECON!.f.conditions[econ].shift_by_type : undefined;
+    const econWidths = econOn ? ECON!.widths.get(econ)! : undefined;
     const metroRun = metro && !over.rangeErrors && !over.place && inp.counties.every((c) => /^\d{5}$/.test(c.geoid) && c.geoid.startsWith(stateFips));
     const groups = metroRun ? buildGroups(inp, (g) => (metro!.cbsa[g] ? `M${metro!.cbsa[g]}|${stateFips}` : `R|${stateFips}`)) : undefined;
     const groupN3 = groups ? new Map(groups.input.counties.map((c) => [c.geoid, startYears * (c.units.slice(-startYears).reduce((a, b) => a + b, 0) / startYears)])) : undefined;
@@ -763,6 +812,7 @@ async function main(): Promise<void> {
       draws: D,
       seed,
       rangeErrors: over.rangeErrors ?? rangeErrors, rangeIndependence: v(base, "range_independence"), anchor: withCycle(over.place ? anchorPlace : anchorSetting), centre: centreSetting,
+      ...(econOn ? { levelShift: (g: string) => econShift![countyType(g)]!, rangeErrors: over.rangeErrors ?? ((g: string) => econWidths!.get(countyType(g))) } : {}),
     };
     const raw = groups
       ? allocateToCounties(inp, groups, runBaseline(groups.input, {
@@ -1586,6 +1636,34 @@ async function main(): Promise<void> {
   sliderParams.set("adu_ramp_years", new Float64Array(draws).fill(get(params, "adu_ramp_years")[0]! + 0.5));
   timed("slider: ADU after moving one assumption", () => scenarios(sliderParams, draws, baseline.countyYearDraws!).adu());
   const feesLocal = documentedFees ? main.feesLocal() : undefined;
+  // E-134 (D-169): with --economy, the three conditions side by side, each with its own baseline and every benchmark's
+  // increment (the reform comparison). Parking and fee increments are computed on baseline homes, so they are rerun on
+  // each condition's baseline draws; ADU, missing-middle and TOD increments take no baseline input (scenarios() passes
+  // baseCY to parking and fees only) and no condition changes their inputs, so they are the same draws everywhere.
+  const economyOut = ECON ? timed("economy conditions", () => {
+    const entry = (c: Economy) => {
+      const b = c === ECONOMY ? baseline : runBase(input, draws, params, { economy: c });
+      const sc = c === ECONOMY ? undefined : scenarios(params, draws, b.countyYearDraws!);
+      const r = { adu, middle, tod, parking: sc ? sc.parking() : parking, fees: sc ? sc.fees() : fees, feesLocal: sc && documentedFees ? sc.feesLocal() : feesLocal };
+      const list = [r.adu, r.middle, r.parking, r.tod, r.fees, ...(r.feesLocal ? [r.feesLocal] : [])];
+      return {
+        condition: c, chosen: c === ECONOMY, label: ECON!.f.conditions[c].label, under: underEconomy(c),
+        level_shift_by_county_type: ECON!.f.conditions[c].shift_by_type,
+        baseline_five_year: roundRange(b.state.total),
+        increments_five_year: Object.fromEntries(list.map((x) => [x.scenario, roundRange(x.state.total)])),
+        with_reform_five_year: Object.fromEntries(list.map((x) => [x.scenario, roundRange(range(addDraws(b.stateTotalDraws, x.stateTotalDraws)))])),
+      };
+    };
+    return {
+      experiment: ECON.f.experiment, decision: ECON.f.decision, chosen: ECONOMY, framing: ECON.f.framing,
+      cycle_bias_disclosure: "The baseline ran high in the 2005–2009 bust and low in the 2010s expansion; see D-168.",
+      transformation: ECON.f.transformation, increments: ECON.f.increments,
+      increment_reads_baseline: { adu_benchmark: false, missing_middle_benchmark: false, parking_benchmark: true, tod_benchmark: false, fee_benchmark: true, ...(feesLocal ? { fee_companion_documented_fees: true } : {}) },
+      limits: "County ranges under expansion and downturn were checked leave-one-state-out on the back-test (validation/experiments/e134/check.json); statewide ranges were not, and are likely too narrow, because a phase's miss is shared by a state's counties in a start year while county range positions are drawn partly independently. Levers, sensitivity and long-range results elsewhere in this file are under the chosen condition only.",
+      source: { file: ECON_FILE, rows_file_sha256: ECON.f.source_rows.rows_file_sha256, checked_against: ECON.f.source_rows.file_checked_against },
+      conditions: Object.fromEntries(ECONOMIES.map((c) => [c, entry(c)])),
+    };
+  }) : undefined;
   // W6 rent-and-price block (E-081, D-117): reads the scenario results above and feeds nothing back. A bad parameter
   // file or a scenario without county draws stops the run on purpose (fail loudly, never report a silent gap). Its elasticity
   // draws use their own seeded streams (drawParameters: seed XOR hash of each id), so no other draw changes.
@@ -2367,7 +2445,7 @@ async function main(): Promise<void> {
     sources: { id: string; version: string; fetched_at: string; output_sha256: string }[];
   };
   // Non-default draw counts change the numbers, so they are part of the command and the run ID.
-  const drawFlags = (SLK ? ` --stress-lockin ${SLK.level}` : "") + (values.draws ? ` --draws ${draws}` : "") + (values["sensitivity-draws"] ? ` --sensitivity-draws ${SENSITIVITY_DRAWS}` : "") + pins.map(([id, x]) => ` --set ${id}=${x}`).join("") + (values["demand-shock"] ? ` --demand-shock ${values["demand-shock"]}` : "") + (values["credit-shock"] ? ` --credit-shock ${values["credit-shock"]}` : "")
+  const drawFlags = (ECON ? ` --economy ${ECONOMY}` : "") + (SLK ? ` --stress-lockin ${SLK.level}` : "") + (values.draws ? ` --draws ${draws}` : "") + (values["sensitivity-draws"] ? ` --sensitivity-draws ${SENSITIVITY_DRAWS}` : "") + pins.map(([id, x]) => ` --set ${id}=${x}`).join("") + (values["demand-shock"] ? ` --demand-shock ${values["demand-shock"]}` : "") + (values["credit-shock"] ? ` --credit-shock ${values["credit-shock"]}` : "")
     + (asOf ? ` --as-of ${asOf.as_of_date} --data-dir ${relative(process.cwd(), resolve(DATA))} --refit ${relative(process.cwd(), resolve(REFIT!))}` : REFIT ? ` --refit ${relative(process.cwd(), resolve(REFIT))}` : "") + (values.place ? ` --place ${values.place} --place-county ${values["place-county"]}` : "") + (PLACE_OTHER_COUNTIES.length ? ` --place-other-counties ${PLACE_OTHER_COUNTIES.join(",")} --place-primary-share ${values["place-primary-share"]}` : "")
     + (values["place-structure"] ? ` --place-structure ${values["place-structure"]}` : "") + (values["place-components"] !== "missing_middle,parking" ? ` --place-components ${values["place-components"]}` : "") + (values["score-years"] ? ` --score-years ${values["score-years"]}` : "") + (values["score-weights"] ? ` --score-weights ${values["score-weights"]}` : "") + (values.overlay !== "overlay.yaml" ? ` --overlay ${values.overlay}` : "")
     + (values["lot-size"] ? ` --lot-size ${values["lot-size"]}` : "") + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "") + (CBR ? ` --commercial-by-right ${CBR}` : "") + (LSC ? ` --lot-size-cap ${LSC}` : "") + (ACL ? ` --approval-clock ${ACL}` : "") + (SST ? ` --single-stair ${SST}` : "") + (MHL ? ` --manufactured ${MHL}` : "") + (values["without-placements-line"] ? " --without-placements-line" : "") + (LIHTC_ON ? ` --lihtc-line${values["lihtc-line-file"] ? ` --lihtc-line-file ${values["lihtc-line-file"]}` : ""}` : "") + (OCV ? ` --office-conversion ${OCV}` : "") + (OCV && OCL.length ? ` --office-conversion-layers ${OCL.join(",")}` : "") + (values["baseline-anchor"] ? ` --baseline-anchor ${values["baseline-anchor"]}` : "") + (values["baseline-centre"] ? ` --baseline-centre ${values["baseline-centre"]}` : "") + (values["lot-state-pooling"] ? ` --lot-state-pooling ${values["lot-state-pooling"]}` : "") + (values["baseline-cycle-drift"] ? ` --baseline-cycle-drift ${values["baseline-cycle-drift"]}` : "") + (values["baseline-metro"] ? ` --baseline-metro ${values["baseline-metro"]}` : "");
@@ -2383,6 +2461,7 @@ async function main(): Promise<void> {
   if (existsSync(RANGE_ERRORS_PATH)) runId.update(readFileSync(RANGE_ERRORS_PATH)); // shapes the baseline ranges (E-036)
   if (values["baseline-anchor"]) runId.update(readFileSync(values["baseline-anchor"])); // E-105 what-if anchor settings
   if (values["baseline-cycle-drift"]) runId.update(readFileSync(values["baseline-cycle-drift"])); // E-121 candidate cycle drift
+  if (ECON) runId.update(readFileSync(ECON_FILE)); // E-134 economic conditions, only when its flag is on
   if (SLK) runId.update(readFileSync(SLK_PARAMS)); // D-165 stress scenario parameters, only when its flag is on
   if (values["baseline-centre"]) runId.update(`centre:${values["baseline-centre"]}`); // E-115 centre what-if
   if (values["baseline-metro"]) runId.update(readFileSync(values["baseline-metro"])).update(`metro-vintage:${metro?.vintage}`); // E-120 metro-first what-if
@@ -2658,6 +2737,7 @@ async function main(): Promise<void> {
     ],
     rent_price_effects: rentPriceOut,
     long_range_context: longRangeOut,
+    ...(economyOut ? { economy_conditions: economyOut } : {}),
     ...(SLK ? { stress_scenario: {
       id: "high_lockin", label: "stress scenario, not a forecast", fitted: false, setting: SLK.level, decision: "D-165",
       parameters: SLK_PARAMS, release_rate_multiplier: SLK.release, share_to_market_multiplier: SLK.market, new_construction_uplift: SLK.uplift,
@@ -2771,33 +2851,35 @@ async function main(): Promise<void> {
   console.log(`Shocks fade with persistence ρ ≈ ${persistence.rho.toFixed(2)} (estimated from ${persistence.counties} counties); rates held at ${(treasury10y * 100).toFixed(2)}% (start-period average ${(treasuryStart * 100).toFixed(2)}%), costs vs values ${drift0}%/yr.`);
   if (excluded.length) console.log(`Excluded ${excluded.length} geographies without a full permit record (listed in the JSON).`);
   console.log(`Eligible single-family lots by confidence: ${byConfidence} (high = county parcel counts; medium = rural/suburban national estimate, typical held-out error 3–4%; low = urban, rowhouse or dense core).`);
-  console.log(`\nUnder current law, about ${fmtRange(baseline.state.total)} homes are likely to be permitted ${y0}–${y1},`);
+  console.log(`Economic conditions: ${ECONOMY}${ECON ? "" : " (default; --economy expansion or downturn to compare)"}. ${ECON?.f.framing ?? "Glassbox compares policies under a chosen economy (typical, expansion or downturn, built from historical periods); it does not forecast the housing cycle."}`);
+  console.log(`  The baseline ran high in the 2005–2009 bust and low in the 2010s expansion; see D-168.`);
+  console.log(`\nUnder current law, ${UNDER}, about ${fmtRange(baseline.state.total)} homes are likely to be permitted ${y0}–${y1},`);
   console.log(`compared with ${fmt(baseline.state.recentAnnualMean)} a year recently.\n`);
   console.log(`ADU benchmark (one ≥${v(bench, "adu_min_size_sqft")} sq ft detached ADU per single-family lot, no parking):`);
-  console.log(`  about ${fmtRange(adu.state.total)} additional homes over ${y0}–${y1} (${pct(adu.state.total)} of baseline).`);
+  console.log(`  about ${fmtRange(adu.state.total)} additional homes over ${y0}–${y1} ${UNDER} (${pct(adu.state.total)} of baseline).`);
   if (aduTypes.length) {
-    console.log(`  all ADU types: about ${fmtRange(range(allTypesDraws))} — the benchmark counts new detached ADUs only; all types adds conversions, junior ADUs and attached additions, which most permit counts include.`);
+    console.log(`  all ADU types: about ${fmtRange(range(allTypesDraws))} ${UNDER} — the benchmark counts new detached ADUs only; all types adds conversions, junior ADUs and attached additions, which most permit counts include.`);
   }
-  if (aduTransfer) console.log(`  decisive assumption — transfer from California: ${transferPins.map((v) => `factor ${v} → ${fmt(aduTransfer.five_year_total_p50_at[`factor_${v}`]!)}`).join(", ")}`);
+  if (aduTransfer) console.log(`  decisive assumption — transfer from California (${UNDER}): ${transferPins.map((v) => `factor ${v} → ${fmt(aduTransfer.five_year_total_p50_at[`factor_${v}`]!)}`).join(", ")}`);
   console.log(`Missing-middle benchmark (${v(bench, "middle_min_units")}–${v(bench, "middle_max_units")} homes on single-family lots, ≤${v(bench, "middle_max_stories")} stories; current parking rules):`);
-  console.log(`  about ${fmtRange(middle.state.total)} additional homes (${pct(middle.state.total)} of baseline).`);
+  console.log(`  about ${fmtRange(middle.state.total)} additional homes ${UNDER} (${pct(middle.state.total)} of baseline).`);
   console.log(`Parking benchmark (minimums removed for 2+ home buildings):`);
-  console.log(`  about ${fmtRange(parking.state.total)} additional homes (${pct(parking.state.total)} of baseline);`);
-  console.log(`  decisive assumption σ: ${sigmaPins.map((v) => `σ ${v} → ${fmt(parkingSigma.five_year_total_p50_at[`sigma_${v}`]!)}`).join(", ")}`);
+  console.log(`  about ${fmtRange(parking.state.total)} additional homes ${UNDER} (${pct(parking.state.total)} of baseline);`);
+  console.log(`  decisive assumption σ (${UNDER}): ${sigmaPins.map((v) => `σ ${v} → ${fmt(parkingSigma.five_year_total_p50_at[`sigma_${v}`]!)}`).join(", ")}`);
   console.log(`  developers still build about ${parking.spacesBuiltAnywayPerUnit.p50.toFixed(1)} of ${parking.spacesRequiredPerUnit.p50.toFixed(1)} required spaces per home.`);
   console.log(`TOD benchmark (higher density within ${todRadius} mi of major transit stops; ${fmt(todHomes.reduce((a, b) => a + b, 0))} homes there today outside already-dense tracts):`);
-  console.log(`  about ${fmtRange(tod.state.total)} additional homes (${pct(tod.state.total)} of baseline).`);
+  console.log(`  about ${fmtRange(tod.state.total)} additional homes ${UNDER} (${pct(tod.state.total)} of baseline).`);
   if (commercial) {
     console.log(`Housing by right on commercial land (${COMMERCIAL_VARIANTS[commercial.variant].label}; off by default, E-078):`);
-    console.log(`  about ${fmtRange(commercial.state.total)} additional homes (${pct(commercial.state.total)} of baseline); other variants: ${commercial.others.map((o) => `${o.variant} ${fmt(o.five_year_total.p50)}`).join(", ")}.`);
+    console.log(`  about ${fmtRange(commercial.state.total)} additional homes ${UNDER} (${pct(commercial.state.total)} of baseline); other variants: ${commercial.others.map((o) => `${o.variant} ${fmt(o.five_year_total.p50)}`).join(", ")}.`);
   }
   if (lotCap) {
     console.log(`Statewide minimum-lot-size cap (${LOT_SIZE_CAP_VARIANTS[lotCap.variant].label}; off by default, E-079):`);
-    console.log(`  about ${fmtRange(lotCap.state.total)} additional homes (${pct(lotCap.state.total)} of baseline): lot splits ${fmt(lotCap.split.state.total.p50)}, new subdivisions ${fmt(lotCap.subdivision.state.total.p50)}; other variants: ${lotCap.others.map((o) => `${o.variant} ${fmt(o.five_year_total.p50)}`).join(", ")}.`);
+    console.log(`  about ${fmtRange(lotCap.state.total)} additional homes ${UNDER} (${pct(lotCap.state.total)} of baseline): lot splits ${fmt(lotCap.split.state.total.p50)}, new subdivisions ${fmt(lotCap.subdivision.state.total.p50)}; other variants: ${lotCap.others.map((o) => `${o.variant} ${fmt(o.five_year_total.p50)}`).join(", ")}.`);
   }
   if (mfd) {
     console.log(`Manufactured and modular housing (${mfd.terms.label}; off by default, E-087):`);
-    console.log(`  about ${fmtRange(mfd.state.total)} added ${mfd.terms.channel === "modular" ? "modular homes" : "manufactured homes (NOT in building-permit counts)"} over five years; other variants: ${mfd.others.map((o) => `${o.variant} ${fmt(o.five_year_total.p50)}`).join(", ")}.`);
+    console.log(`  about ${fmtRange(mfd.state.total)} added ${mfd.terms.channel === "modular" ? "modular homes" : "manufactured homes (NOT in building-permit counts)"} over five years ${UNDER}; other variants: ${mfd.others.map((o) => `${o.variant} ${fmt(o.five_year_total.p50)}`).join(", ")}.`);
     if (mfd.lens) console.log(`  value-gap lens: ${mfd.lens.value_gap_counties_closed_at_median} of ${mfd.lens.value_gap_counties} value-gap counties close their median gap with a manufactured home.`);
   }
   if (officeConv) {
@@ -2805,31 +2887,31 @@ async function main(): Promise<void> {
     else {
       const sub = finiteRange(oc.r.subsidyPerAddedHomeDraws), pub = finiteRange(oc.r.publicCostPerHomeDraws);
       console.log(`Office-to-residential conversion (${oc.r.terms.label}; layers: ${oc.r.layers.length ? oc.r.layers.join(", ") : "none"}; off by default, E-091/E-092; homes from office conversion, NOT new-construction permits):`);
-      console.log(`  added by the programme about ${fmtRange(oc.r.added.state.total)} homes; grant per added home ${sub ? `$${fmt(sub.p50)} ($${fmt(sub.p10)}–$${fmt(sub.p90)})` : "n/a (no homes added)"}; programme cost $${fmt(range(oc.r.spendDraws).p50)} over five years; public money per home it induces ${pub ? `$${fmt(pub.p50)}` : "n/a"}.`);
+      console.log(`  added by the programme about ${fmtRange(oc.r.added.state.total)} homes ${UNDER}; grant per added home ${sub ? `$${fmt(sub.p50)} ($${fmt(sub.p10)}–$${fmt(sub.p90)})` : "n/a (no homes added)"}; programme cost $${fmt(range(oc.r.spendDraws).p50)} over five years; public money per home it induces ${pub ? `$${fmt(pub.p50)}` : "n/a"}.`);
       console.log(`  without public money about ${fmtRange(oc.r.market.state.total)} homes; with the layers alone ${fmtRange(oc.r.layered.state.total)}; other variants: ${(Object.keys(OFFICE_CONVERSION_VARIANTS) as OfficeConversionVariant[]).filter((v) => v !== oc.variant).map((v) => `${v} ${fmt(oc.all[v].added.state.total.p50)}`).join(", ")}.`);
       for (const m of oc.layerTable) console.log(`  ${m.label} gap per home (p50) by layer: ${Object.entries(m.gap_per_home_after).map(([k, v]) => `${k} $${fmt(v.p50)}`).join("; ")}.`);
     }
   }
   if (clock) {
     console.log(`Permit clock (${APPROVAL_CLOCK_VARIANTS[clock.variant].label}; off by default, E-080):`);
-    console.log(`  about ${fmtRange(clock.state.total)} additional ${clock.target === "new 1-unit homes" ? "homes" : "ADUs"} (${pct(clock.state.total)} of baseline); months saved ${clock.effect.saved.length ? range(clock.effect.saved).p50.toFixed(2) : "0"}; other variants: ${clock.others.map((o) => `${o.variant} ${o.five_year_total ? fmt(o.five_year_total.p50) : "not run (needs exclusions)"}`).join(", ")}.`);
+    console.log(`  about ${fmtRange(clock.state.total)} additional ${clock.target === "new 1-unit homes" ? "homes" : "ADUs"} ${UNDER} (${pct(clock.state.total)} of baseline); months saved ${clock.effect.saved.length ? range(clock.effect.saved).p50.toFixed(2) : "0"}; other variants: ${clock.others.map((o) => `${o.variant} ${o.five_year_total ? fmt(o.five_year_total.p50) : "not run (needs exclusions)"}`).join(", ")}.`);
   }
   if (stair) {
     console.log(`Single-stair buildings (${SINGLE_STAIR_VARIANTS[stair.variant].label}; off by default, E-086):`);
-    console.log(`  about ${fmtRange(stair.costChannel.state.total)} additional homes (${pct(stair.costChannel.state.total)} of baseline), from the stair-and-corridor saving; other variants: ${stair.others.map((o) => `${o.variant} ${fmt(o.five_year_total.p50)}`).join(", ")}.`);
+    console.log(`  about ${fmtRange(stair.costChannel.state.total)} additional homes ${UNDER} (${pct(stair.costChannel.state.total)} of baseline), from the stair-and-corridor saving; other variants: ${stair.others.map((o) => `${o.variant} ${fmt(o.five_year_total.p50)}`).join(", ")}.`);
     console.log(`  possible additional effect, evidence limited: about ${fmtRange(stair.smallLotChannel.state.total)} more on small lots a one-stair building makes usable (judgment; may overlap the missing-middle and lot-size levers on the same lots; not in the headline, D-126).`);
   }
   console.log(`Fee benchmark (fees cut from $${fmt(feeBefore)} to $${fmt(feeBefore * (1 - cut))} per home):`);
-  console.log(`  about ${fmtRange(fees.state.total)} additional homes (${pct(fees.state.total)} of baseline);`);
+  console.log(`  about ${fmtRange(fees.state.total)} additional homes ${UNDER} (${pct(fees.state.total)} of baseline);`);
   console.log(`  at central values this is ${impliedResponse.toFixed(1)}% more homes per 1% cut in development cost.`);
-  console.log(`  decisive assumption σ (spread of project returns): ${sigmaPins.map((v) => `σ ${v} → ${fmt(feeSigma.five_year_total_p50_at[`sigma_${v}`]!)}`).join(", ")}`);
+  console.log(`  decisive assumption σ (spread of project returns; ${UNDER}): ${sigmaPins.map((v) => `σ ${v} → ${fmt(feeSigma.five_year_total_p50_at[`sigma_${v}`]!)}`).join(", ")}`);
   if (feesLocal) {
     console.log(`Fee companion (same 50% cut, on each county's documented-or-pooled fee level, E-101):`);
     const fsv = (["urban", "suburban", "rural"] as const).map((k) => [k, feeSaving(k)] as const).filter(([, x]) => x).map(([k, x]) => `$${fmt(x!.p50)} (${k})`).join(", ");
-    console.log(`  about ${fmtRange(feesLocal.state.total)} additional homes; saves about ${fsv} per home vs $${fmt(feeBefore * cut)} in the benchmark.`);
+    console.log(`  about ${fmtRange(feesLocal.state.total)} additional homes ${UNDER}; saves about ${fsv} per home vs $${fmt(feeBefore * cut)} in the benchmark.`);
   }
   for (const n of [...adu.notes, ...middle.notes, ...parking.notes, ...fees.notes]) console.log(`  note: ${n}`);
-  console.log("\nWhat matters most (largest swing in the statewide median, 10th→90th percentile of one assumption):");
+  console.log(`\nWhat matters most (largest swing in the statewide median, 10th→90th percentile of one assumption; ${UNDER}):`);
   if ("scenarios" in sensitivity) {
     for (const [name, res] of Object.entries(sensitivity.scenarios)) {
       const top = res.tornado.slice(0, 3).map((b) => `${b.label} [${b.evidence}] ${fmt(b.result_at_low)}→${fmt(b.result_at_high)}`);
@@ -2839,25 +2921,34 @@ async function main(): Promise<void> {
   } else console.log(`  ${sensitivity.status}`);
   const vgCounts = ["seasonal / second-home market", "value gap", "demand", "zoning", "none dominant"].map((k) => `${k} ${valueGaps.filter((x) => x.constraint === k).length}`).join(", ");
   console.log(`\nValue gap (new single-family home; D-061): binding constraint by county — ${vgCounts}.`);
-  console.log(`  Net homes ${y0}–${y1} = new permitted ${fmtRange(baseline.state.total)} + long-term vacant returned, net ${fmtRange(range(rehabStateDraws))} = ${fmtRange(range(netHomesDraws))}.`);
+  console.log(`  Net homes ${y0}–${y1} ${UNDER} = new permitted ${fmtRange(baseline.state.total)} + long-term vacant returned, net ${fmtRange(range(rehabStateDraws))} = ${fmtRange(range(netHomesDraws))}.`);
   if (placed) {
-    console.log(`  Manufactured homes placed ${y0}–${y1} (not in permit counts; Census MHS shipments × the region's placement ratio) ${fmtRange(range(placed.state))}; net homes with them = ${fmtRange(range(addDraws(netHomesDraws, placed.state)))}.`);
+    console.log(`  Manufactured homes placed ${y0}–${y1} (${UNDER}; not in permit counts; Census MHS shipments × the region's placement ratio) ${fmtRange(range(placed.state))}; net homes with them = ${fmtRange(range(addDraws(netHomesDraws, placed.state)))}.`);
     if (mfd) console.log(mfd.terms.channel === "modular"
       ? `    ${mfd.variant} adds modular homes, which are in permit counts: not added to this line.`
       : `    + ${mfd.variant} increment (manufactured homes, not in permit counts) ${fmtRange(mfd.state.total)}; with it = ${fmtRange(range(addDraws(addDraws(netHomesDraws, placed.state), mfd.stateTotalDraws)))}.`);
   }
-  if (lihtc) console.log(`  Federal LIHTC expansion (current law from 2026; added credit-financed homes placed in service ${y0}–${y1}, not in the permit baseline) ${fmtRange(range(lihtc.total))}; net homes with it = ${fmtRange(range(addDraws(netHomesDraws, lihtc.total)))}.`);
-  if (oc && ocHomes) console.log(`  Homes from office conversion ${y0}–${y1} (not new-construction permits; ${oc.variant}) ${fmtRange(range(ocHomes))}; net homes with them = ${fmtRange(range(addDraws(netHomesDraws, ocHomes)))}.`);
+  if (lihtc) console.log(`  Federal LIHTC expansion (${UNDER}; current law from 2026; added credit-financed homes placed in service ${y0}–${y1}, not in the permit baseline) ${fmtRange(range(lihtc.total))}; net homes with it = ${fmtRange(range(addDraws(netHomesDraws, lihtc.total)))}.`);
+  if (oc && ocHomes) console.log(`  Homes from office conversion ${y0}–${y1} (${UNDER}; not new-construction permits; ${oc.variant}) ${fmtRange(range(ocHomes))}; net homes with them = ${fmtRange(range(addDraws(netHomesDraws, ocHomes)))}.`);
   if (SLK) console.log(`  STRESS SCENARIO, NOT A FORECAST: high mortgage-rate lock-in (${SLK.level}; D-165).`);
-  console.log(`  Homes reaching the market for new households (adds ${fmtRange(range(releaseStateDraws))} released by older owners — turnover, not net additions) = ${fmtRange(range(toMarketDraws))}.`);
+  console.log(`  Homes reaching the market for new households ${UNDER} (adds ${fmtRange(range(releaseStateDraws))} released by older owners — turnover, not net additions) = ${fmtRange(range(toMarketDraws))}.`);
   const short = demoCounties.filter((c) => c.balance_2027_2031.reading.startsWith("shortage")).length;
-  console.log(asOf ? "Demographics: not run as of a past date (projection inputs postdate the cutoff)." : `Demographics (D-062): ${short} of ${demoCounties.length} counties short of homes 2027–2031 (net household growth > new homes + net vacant returns).`);
+  console.log(asOf ? "Demographics: not run as of a past date (projection inputs postdate the cutoff)." : `Demographics (D-062; ${UNDER}): ${short} of ${demoCounties.length} counties short of homes 2027–2031 (net household growth > new homes + net vacant returns).`);
   if ("counts" in longRangeOut) {
     const lc = (longRangeOut.counts as Record<string, Record<string, Record<string, { areas: number; likely_tips_into_surplus_2030s: number; short_term_shortage_long_term_surplus_risk: number }>>>);
     const line = (v: string) => { const c = lc[v]!.central!; return `${c.counties!.likely_tips_into_surplus_2030s} of ${c.counties!.areas} counties likely tip into surplus in the 2030s (${c.counties!.short_term_shortage_long_term_surplus_risk} short-term shortage, possible long-term surplus); districts ${c.upper_districts!.likely_tips_into_surplus_2030s}/${c.upper_districts!.areas} upper, ${c.lower_districts!.likely_tips_into_surplus_2030s}/${c.lower_districts!.areas} lower`; };
-    console.log(`${LONG_RANGE_LABEL[0]!.toUpperCase()}${LONG_RANGE_LABEL.slice(1)} (E-094), 2027–${LR_LAST_YEAR}: baseline ${line("baseline")}. With reform: ${Object.keys(lc).filter((v) => v !== "baseline").map((v) => `${v} ${lc[v]!.central!.counties!.likely_tips_into_surplus_2030s}`).join(", ")} counties. Ranges are wide; homes after 2031 are held at the 2031 pace (judgment).`);
+    console.log(`${LONG_RANGE_LABEL[0]!.toUpperCase()}${LONG_RANGE_LABEL.slice(1)} (E-094), 2027–${LR_LAST_YEAR}, ${UNDER}: baseline ${line("baseline")}. With reform: ${Object.keys(lc).filter((v) => v !== "baseline").map((v) => `${v} ${lc[v]!.central!.counties!.likely_tips_into_surplus_2030s}`).join(", ")} counties. Ranges are wide; homes after 2031 are held at the 2031 pace (judgment).`);
   } else console.log(`Long-range context: ${(longRangeOut as { status: string }).status}.`);
-  console.log(`\nNapkin check: baseline median pace is ${napkin.ratio.toFixed(2)}× the recent pace — ${napkin.ok ? "within" : "OUTSIDE"} the 0.5–1.5× review band.`);
+  if (economyOut) {
+    console.log(`\nThe reform comparison under each economy (E-134; five-year totals ${y0}–${y1}, median and 80% range; reform increments over current law):`);
+    for (const c of ECONOMIES) {
+      const e = economyOut.conditions[c]!;
+      const inc = Object.entries(e.increments_five_year).map(([k, r]) => `${k.replace(/_benchmark$/, "").replace(/_/g, " ")} +${fmt(r.p50)} (${fmt(r.p10)}–${fmt(r.p90)})`).join("; ");
+      console.log(`  ${e.under}${e.chosen ? " (chosen)" : ""}: current law ${fmtRange(e.baseline_five_year)}; ${inc}.`);
+    }
+    console.log("  ADU, missing-middle and TOD increments do not depend on the economy (they do not read the baseline); parking and fee increments are computed on baseline homes and move with it.");
+  }
+  console.log(`\nNapkin check (${UNDER}): baseline median pace is ${napkin.ratio.toFixed(2)}× the recent pace — ${napkin.ok ? "within" : "OUTSIDE"} the 0.5–1.5× review band.`);
   if (flags.length) console.log(`Counties flagged for review: ${flags.map((f) => `${f.name} ${f.ratio.toFixed(2)}×`).join(", ")}`);
   console.log(`Treasury 10-year used: ${rateRow.ust_10y_pct!.toFixed(2)}% (${rateRow.year} average). Full result, assumptions and calculation inputs: ${path}`);
   console.log(`Reproduce run ${id}: ${command}   (data: ${provenance.mode}; checksums in the JSON)\n`);
