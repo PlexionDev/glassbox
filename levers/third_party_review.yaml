@@ -65,10 +65,24 @@ limits:
   - AZ coverage and KS opt-ins are judgment, not measured.
   - "Not modeled: third-party inspections (construction phase). KS SB 418's deemed approval is encoded with ks_sb418 (E-084; permit_shot_clocks.yaml); a home reached by both Kansas clauses gets the deemed approval only, and opt-in is taken as independent of by-right status."
 bias:
-  direction: unknown
+  direction: under
   case: for Pennsylvania and New Hampshire what-if runs
   reason: >-
-    Upward: the applicant's third-party fee is not deducted. Downward: entitlement time is untouched. Results are small
+    Reasoned, not checked (D-145; no after-period permit times or counts exist for Arizona or Kansas). Most likely
+    under; confidence low. Under, as in permit_shot_clocks: (1) zoning and subdivision delays, the bigger part of
+    approval time, are untouched; (2) a carrying cost plus a small premium share is far shallower than the cross-city
+    link between permit time and rents (D'Amico, Soltas and Wang 2026): the shared code gives Pennsylvania wy_hb2
+    about 0.32 times that slope (E-085), and the third-party factors are smaller still; (3) the PA and NH runs take
+    the national 1-6 month range (mode 2.5), while Pennsylvania's large cities are slower (unadjusted mean issuance,
+    all projects: Philadelphia 0.33 years, Pittsburgh 0.66 years), so the clock would bind more there. Over: (4)
+    az_sb1353 only: the applicant's third-party fee is not deducted (Kansas's clause has no extra fee); (5) every
+    covered permit past the clock gets the time cut, while the applicant must choose the route, with a reviewer the
+    city selects and no outer date for that review; (6) Kansas opt-in is voluntary, and places that opt in are more
+    likely to be fast already; (7) clocks can be reset by completeness rulings (not modeled). Context only, not a PA
+    or NH term: in Arizona's largest permitting cities mean issuance (0.9-1.3 months) is near the trigger plus a
+    third party's review, so there the clock would bind on few applications. Net: terms 1-3 act on the whole
+    mechanism and term 3 on PA's own slow cities; terms 4-7 trim uptake, which the time-cut (0.2-0.8) and certainty
+    (0.2-0.6) judgments already discount. Under is somewhat more likely, but the sign is close. Results are small
     either way (Pennsylvania about 275 homes for az_sb1353 and 118 for ks_sb418's third-party clause over five years).
 not_modeled_reason: Off by default (E-080). A what-if scenario sharing permit_shot_clocks' code and parameters.
 cross_check:
@@ -81,5 +95,5 @@ cross_check:
     the Pennsylvania and New Hampshire what-if runs use the national permit-duration range, not Arizona's durations,
     and their small az_sb1353 result comes from the remedy factors and coverage judgment. Not an outcome check.
   retrocast: null
-records: [D-103, D-105, D-116, D-119, D-121, E-080, E-082, E-084, E-085]
+records: [D-103, D-105, D-116, D-119, D-121, D-145, E-080, E-082, E-084, E-085]
 last_reviewed: "2026-10-17"

@@ -35,12 +35,21 @@ evidence:
 limits:
   - Outcome is households, not permits; it does not fit the permit outcome measure without a new output.
 bias:
-  direction: unknown
-  case: for permits where limits are repealed
-  reason: Shared housing adds households in existing homes and may slightly lower demand for new ones.
+  direction: over
+  case: for permits where occupancy limits are repealed
+  reason: >-
+    Reasoned, not checked (D-145; not modeled, and no outcome data are in the repo). Most likely over; confidence low;
+    magnitude small and not quantified. The model has no shared-housing term, so it leaves out two channels. Over:
+    (1) demand for new homes that shared housing absorbs in existing homes (M7, lowers). Under: (2) new-build SRO and
+    co-living permits that a repeal allows (M5 or M1, raises). Net: an occupancy-limit repeal alone changes who may
+    share a home and leaves use and density zoning in place, so new SRO and co-living buildings still need a zoning
+    approval and channel 2 stays smaller than channel 1; where a law also allows SRO or co-living buildings by right
+    (as some 2026 bills propose), channel 2 grows and the sign could flip. Where enforcement was already lax (the
+    evidence reason), repeal changes little either way.
 not_modeled_reason: The outcome measure is permits; households accommodated in existing homes needs a new output.
 cross_check:
   implementation: null
   data: null
   retrocast: null
+records: [D-145]
 last_reviewed: "2026-10-17"

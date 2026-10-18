@@ -153,6 +153,56 @@
         "reason": {
           "type": "string",
           "minLength": 1
+        },
+        "by_output": {
+          "description": "Optional (D-145): a direction and grade for each headline output when a lever reports more than one; criterion 8 needs every one stated as over or under.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "output",
+              "direction",
+              "grade",
+              "confidence",
+              "reason"
+            ],
+            "properties": {
+              "output": {
+                "type": "string",
+                "minLength": 1
+              },
+              "direction": {
+                "type": "string",
+                "enum": [
+                  "over",
+                  "under",
+                  "unknown"
+                ]
+              },
+              "grade": {
+                "type": "string",
+                "enum": [
+                  "strong",
+                  "moderate",
+                  "limited"
+                ]
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "low",
+                  "medium",
+                  "high"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
         }
       }
     },
