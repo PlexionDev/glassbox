@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "kind": "glassbox.lever_settings",
+  "law_package_version": "0.1.0",
+  "jurisdiction": {"state_fips": "42", "name": "Pennsylvania"},
+  "source": {"kind": "bill", "bill": "HB 2186", "session": "2025-2026 Regular Session", "printers_number": 3373, "snapshot_date": "2026-10-16"},
+  "provisions": [
+    {"id": "adu_by_right", "lever": "adu_by_right", "mapping": "option", "description": "One ADU per lot by right; every ADU type, so the run is headlined on all types (D-175).", "citation": "HB 2186 PN 3373, 53 Pa.C.S. § 6302, § 6304"},
+    {"id": "no_added_parking", "lever": "parking_minimums", "mapping": "default", "description": "No added or replacement parking for the ADU; the ADU benchmark already prices none.", "citation": "HB 2186 PN 3373, § 6305(13)"},
+    {"id": "house_share_size_limit", "lever": "adu_by_right", "mapping": "not_modeled", "bias": "over", "reason": "The cap tied to half the house's floor area needs house sizes, which the model does not have.", "citation": "HB 2186 PN 3373, § 6305(2)"}
+  ],
+  "model_inputs": {"set": [], "options": {"adu-headline": "all_types"}},
+  "model_pin": {"model_code_sha256": "99eac08e40e383d7", "integration_commit": "85ee157"}
+}

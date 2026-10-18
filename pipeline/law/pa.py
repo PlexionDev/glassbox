@@ -1,0 +1,304 @@
+"""Pennsylvania law corpus adapter (LAW-MOTOR-BUILD.md L2; D-186).
+
+What:   acquire  checks terms and robots for every source (pipeline/law/access.py), then downloads from palegis.us:
+                 the Municipalities Planning Code, Titles 53 and 1 of the Consolidated Statutes and the First Class City
+                 Home Rule Act (whole PDFs), and for HB 2186, SB 1346, HB 2185, HB 2155 and HB 2109 the bill page and
+                 every printer's number. Writes data/law/pa/<date>/ (raw/ PDFs and pages, snapshot.json,
+                 provenance.json with every URL, size and SHA-256) and data/law/pa/latest.json. Not committed.
+        fixture  builds the same snapshot from the tiny extracts in pipeline/law/tests/fixtures/ (offline) and writes
+                 packages/law/fixtures/pa/snapshot_fixture.json, which the law package's tests read.
+Why:    The corpus is acquired at run time with checksums and snapshot dates; only small fixtures are committed.
+        Official legislative text only (no annotations or headnotes).
+Inputs: pipeline/law/sources.json (terms), pipeline/law/pa_curated.json (scope, reach map, drafting rules).
+Output: one snapshot in the law package's schema (packages/law/schemas/law-snapshot.schema.json).
+Usage:  uv run python -m pipeline.law.pa acquire [--date YYYY-MM-DD] | fixture
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+from pipeline.law import access, text
+
+ROOT = Path(__file__).resolve().parents[2]
+HERE = Path(__file__).resolve().parent
+SOURCES = HERE / "sources.json"
+CURATED = HERE / "pa_curated.json"
+OUT = ROOT / "data" / "law" / "pa"
+FIXTURES = HERE / "tests" / "fixtures"
+FIXTURE_OUT = ROOT / "packages" / "law" / "fixtures" / "pa" / "snapshot_fixture.json"
+BASE = "https://www.palegis.us"
+TERMS_REF = "pipeline/law/sources.json#"
+
+
+def sha(s: str) -> str:
+    return hashlib.sha256(s.encode("utf-8")).hexdigest()
+
+
+def law_version() -> str:
+    return json.loads((ROOT / "packages" / "law" / "package.json").read_text())["version"]
+
+
+# --------------------------------------------------------------------------- bill pages
+
+
+def bill_page_url(c: dict, slug: str) -> str:
+    return f"{BASE}/legislation/bills/{c['session']['year']}/{slug}"
+
+
+def parse_bill_page(page: str, number: str, c: dict) -> dict:
+    """Title, prime sponsor (name as printed), session, printer's numbers and status history from a bill page."""
+    vis = access.visible_text(page)
+    kind, num = number.split()
+    pns = sorted({int(m) for m in re.findall(rf"/legislation/bills/text/PDF/{c['session']['year']}/{c['session']['ind']}/{kind}{num}/PN(\d+)", page)})
+    title = re.search(r"(An Act .+?)\s+(?:Co-Sponsorship Memo|Current Text|Prime Sponsor|Print History)", vis)
+    prime = re.search(r"Prime Sponsor (?:Representative|Senator) (.+?) [A-Z] (?:House|Senate) District", vis)
+    session = re.search(r"(\d{4}-\d{4} Regular Session)", vis)
+    history: list[dict] = []
+    block = page[page.find('id="collapseActions"'):]
+    block = block[:block.find("</table>")]
+    version = None
+    for row in re.findall(r"(?s)<tr>(.*?)</tr>", block):
+        cells = re.findall(r"(?s)<td[^>]*>(.*?)</td>", row)
+        if len(cells) < 2:
+            continue
+        pn = re.sub(r"\D", "", access.visible_text(cells[0]))
+        version = f"PN {pn}" if pn else version
+        action = re.sub(r"\s+,", ",", access.visible_text(cells[1]))
+        if action:
+            history.append({"version": version, "action": action})
+    return {"title": title.group(1) if title else number, "prime": prime.group(1) if prime else None,
+            "session": session.group(1) if session else c["session"]["name"], "pns": pns, "history": history}
+
+
+# --------------------------------------------------------------------------- snapshot
+
+
+def in_scope(sec: dict, scope: dict) -> bool:
+    return scope.get("all") or sec["chapter"] in scope.get("chapters", []) or sec["section"] in scope.get("sections", [])
+
+
+def provenance(date: str, source_url: str, doc_sha: str | None, retrieved: str | None, confidence: str, note: str | None = None, source_id: str = "palegis") -> dict:
+    p = {"snapshot_date": date, "source_id": source_id, "source_url": source_url, "terms_ref": TERMS_REF + source_id, "confidence": confidence}
+    if retrieved:
+        p["retrieved_at"] = retrieved
+    if doc_sha:
+        p["document_sha256"] = doc_sha
+    if note:
+        p["confidence_note"] = note
+    return p
+
+
+def cited_source(c: dict, sections: list[dict], bills: list[dict]) -> tuple[str, str | None]:
+    """URL and document checksum of the section or bill version a citation names; raises if the snapshot lacks it."""
+    if c["code"] == "bill":
+        for b in bills:
+            for v in b["versions"]:
+                if f"{b['number']} {v['version']}" == c["section"]:
+                    return v["source_url"], v["document_sha256"]
+    else:
+        for s in sections:
+            if s["code"] == c["code"] and s["section"] == c["section"]:
+                return s["provenance"]["source_url"], s["provenance"].get("document_sha256")
+    raise ValueError(f"citation {c['code']} {c['section']} is not in the snapshot")
+
+
+def build_snapshot(date: str, statutes: dict[str, dict], bills: list[dict], sources_doc: dict, curated: dict, fixture: bool = False) -> dict:
+    """statutes: code -> {text, url, sha256, retrieved_at}; bills: [{number, page, page_url, versions: [{pn, url, sha256,
+    retrieved_at, lines}]}]. Returns the snapshot document."""
+    jur = curated["jurisdiction"]["abbr"]
+    sections = []
+    for st in curated["statutes"]:
+        got = statutes.get(st["code"])
+        if not got:
+            continue
+        parsed = text.mpc_sections(got["text"]) if st["kind"] == "unconsolidated" else text.consolidated_sections(got["text"])
+        for s in parsed:
+            if not in_scope(s, st["scope"]):
+                continue
+            body = s["text"]
+            sections.append({"id": f"{jur}:{st['code']}:{s['section']}", "jurisdiction": jur, "code": st["code"], "title": st["title"],
+                             "chapter": (s["chapter"] or "").rstrip(".") or None, "section": s["section"], "heading": s["heading"], "text": body,
+                             "text_sha256": sha(body), "effective": s["effective"],
+                             "provenance": provenance(date, got["url"], got.get("sha256"), got.get("retrieved_at"), "official_text",
+                                                      "section split from the official PDF's text by heading (pipeline/law/text.py)")})
+    known = {(s["code"], s["section"]) for s in sections}
+    bill_recs = []
+    for b in bills:
+        spec = next(x for x in curated["bills"] if x["number"] == b["number"])
+        meta = parse_bill_page(b["page"], b["number"], curated)
+        versions = []
+        for v in b["versions"]:
+            run = text.plain(v["lines"])
+            cites = [n for n in text.bill_cites(run, spec["amends"]) if not (spec["amends"] == "MPC" and float(n) < 100)]
+            versions.append({"version": f"PN {v['pn']}", "source_url": v["url"], "document_sha256": v["sha256"], "text_sha256": sha(v["lines"]),
+                             "lines": len(v["lines"].splitlines()), "text": v["lines"],
+                             "amends": [f"{spec['amends']} {n}" for n in cites if (spec["amends"], n) in known],
+                             "adds": [f"{spec['amends']} {n}" for n in cites if (spec["amends"], n) not in known]})
+        bill_recs.append({"id": f"{jur}:{meta['session'][:9]}:{b['number'].replace(' ', '')}", "jurisdiction": jur, "session": meta["session"], "number": b["number"],
+                          "title": meta["title"], "status_history": meta["history"], "sponsors": {"prime": meta["prime"]}, "versions": versions,
+                          "tags": spec["tags"], "enacted": False,
+                          "provenance": provenance(date, b["page_url"], b.get("page_sha256"), b.get("retrieved_at"), "official_text",
+                                                   "title, sponsor and history read from the official bill page; 'amends'/'adds' are sections the text names, split by whether the snapshot holds them")})
+    lrb = next(s for s in sources_doc["sources"] if s["id"] == "lrb_drafting_manual")
+    rules = []
+    for r in curated["drafting_rules"]:
+        rec = {"id": f"{jur}:{r['id']}", "jurisdiction": jur, "rule_type": r["rule_type"], "value": r["value"], "status": r["status"]}
+        if r["status"] == "present":
+            src_url, src_sha = cited_source(r["citation"], sections, bill_recs)
+            rec["citation"] = r["citation"]
+            rec["provenance"] = provenance(date, src_url, src_sha, None, "derived_from_official_text", "rule stated by the statute itself; quote checked against the snapshot")
+        else:
+            rec["provenance"] = provenance(date, lrb["terms_url"], None, None, "judgment", lrb["limited_reason"], source_id="lrb_drafting_manual")
+        rules.append(rec)
+    reach = []
+    for r in curated["reach"]:
+        rec = {"id": f"{jur}:{r['id']}", "jurisdiction": jur, **{k: r[k] for k in ("local_government_class", "statute", "covered", "basis", "citation") if k in r}}
+        for k in ("examples", "home_rule_caveat", "caveat_citation", "decision"):
+            if k in r:
+                rec[k] = r[k]
+        src_url, src_sha = cited_source(r["citation"], sections, bill_recs)
+        rec["provenance"] = provenance(date, src_url, src_sha, None, "ruling" if r.get("decision", "").find("Paul") >= 0 else "derived_from_official_text",
+                                       "reach read from the cited definition; Paul's ruling recorded in decision" if "Paul" in r.get("decision", "") else "reach read from the cited definition")
+        reach.append(rec)
+    srcs = [{"id": s["id"], "access": s["access"], "terms_url": s["terms_url"], "terms_checked": s["terms_checked"],
+             "terms_page_sha256": s.get("terms_page_sha256"), "robots_result": s["robots_result"],
+             **({"reason": s["limited_reason"]} if s.get("limited_reason") else {})} for s in sources_doc["sources"]]
+    items = coverage_items(sections, bill_recs, rules, reach, curated)
+    return {"schema_version": 1, "kind": "glassbox.law_snapshot", "jurisdiction": curated["jurisdiction"], "snapshot_date": date,
+            "law_package_version": law_version(), **({"fixture": True, "note": "FIXTURE: built from tiny extracts of the official texts; not the corpus."} if fixture else {}),
+            "sources": srcs, "records": {"statute_section": sections, "bill": bill_recs, "clause": [], "drafting_rule": rules, "reach": reach, "loophole": []},
+            "coverage": {"tier": coverage_tier(items), "items": items}}
+
+
+def coverage_items(sections, bills, rules, reach, curated) -> dict:
+    codes = {s["code"] for s in sections}
+    have = {(s["code"], s["section"]) for s in sections}
+    zoning_codes = [st for st in curated["statutes"] if st.get("zoning_enabling")]
+    missing = [f"{st['code']} {n}" for st in curated["statutes"] for n in st["scope"].get("sections", []) if (st["code"], n) not in have]
+    short = [st["code"] for st in zoning_codes if sum(1 for s in sections if s["code"] == st["code"]) < st.get("min_sections", 1)]
+    zsecs = sum(1 for s in sections if s["code"] in {st["code"] for st in zoning_codes})
+    want_bills = {b["number"] for b in curated["bills"]}
+    have_bills = {b["number"] for b in bills if b["versions"]}
+    classes = {r["local_government_class"] for r in reach}
+    zcodes = {st["code"] for st in zoning_codes}
+    zoning = ("present" if zcodes <= codes and not missing and not short else ("partial" if codes & zcodes else "not_collected"))
+    present_rules = [r for r in rules if r["status"] == "present"]
+    return {
+        "zoning_enabling_statutes": {"status": zoning, "note": f"{zsecs} sections ({', '.join(sorted(zcodes & codes))})"
+                                     + (f"; missing {', '.join(missing)}" if missing else "") + (f"; fewer sections than expected in {', '.join(short)}" if short else "")},
+        "enacted_reforms": {"status": "not_collected", "note": "Enacted housing reforms from about 2016 are gathered with the clause library (step L3), not in L2."},
+        "introduced_bills": {"status": "present" if have_bills == want_bills else ("partial" if have_bills else "not_collected"),
+                             "note": f"{len(have_bills)} of {len(want_bills)} bills, {sum(len(b['versions']) for b in bills)} printer's numbers"},
+        "drafting_rules": {"status": "partial" if present_rules and len(present_rules) < len(rules) else ("present" if present_rules else "limited"),
+                           "note": f"{len(present_rules)} rules from the statutes (1 Pa.C.S.); {len(rules) - len(present_rules)} limited: the Legislative Reference Bureau's drafting manual is not reachable by automated access"},
+        "reach_map": {"status": "present" if {"city of the first class", "city of the second class"} <= classes else ("partial" if reach else "not_collected"),
+                      "note": f"{len(reach)} rows: MPC, SB 1346 and HB 2186 by local government class, first- and second-class cities included"},
+    }
+
+
+def coverage_tier(items: dict) -> str:
+    """§3d. Full: zoning-enabling statutes + enacted reforms + drafting rules + reach map all present. Bills only: bills
+    and none of those four. Limited: nothing present and something blocked. Otherwise partial."""
+    four = [items[k]["status"] for k in ("zoning_enabling_statutes", "enacted_reforms", "drafting_rules", "reach_map")]
+    if all(s == "present" for s in four):
+        return "full"
+    if any(s in ("present", "partial") for s in four):
+        return "partial"
+    if items["introduced_bills"]["status"] in ("present", "partial"):
+        return "bills_only"
+    return "limited"
+
+
+def dumps(o) -> str:
+    return json.dumps(o, indent=1, ensure_ascii=False) + "\n"
+
+
+# --------------------------------------------------------------------------- commands
+
+
+def cmd_acquire(date: str) -> int:
+    sources_doc = json.loads(SOURCES.read_text())
+    curated = json.loads(CURATED.read_text())
+    out = OUT / date
+    raw = out / "raw"
+    raw.mkdir(parents=True, exist_ok=True)
+    gate = access.Gate()
+    prov = {"snapshot_date": date, "user_agent": access.http.USER_AGENT, "sources": [], "downloads": []}
+    for src in sources_doc["sources"]:  # terms and robots first, before any download
+        if src["access"] == "automated":
+            prov["sources"].append(gate.check(src))
+        else:
+            prov["sources"].append({"id": src["id"], "access": src["access"], "reason": src["limited_reason"], "downloaded": False})
+    statutes = {}
+    for st in curated["statutes"]:
+        dest = raw / (re.sub(r"[^A-Za-z0-9]+", "_", st["code"]).strip("_") + ".pdf")
+        d = gate.download("palegis", st["url"], dest)
+        prov["downloads"].append(d)
+        statutes[st["code"]] = {"text": text.pdf_text(dest), "url": st["url"], "sha256": d["sha256"], "retrieved_at": d["retrieved_at"]}
+        print(f"{st['code']}: {d['bytes']:,} bytes, sha256 {d['sha256'][:12]}")
+    bills = []
+    for spec in curated["bills"]:
+        url = bill_page_url(curated, spec["slug"])
+        page_bytes = gate.fetch("palegis", url)
+        (raw / f"{spec['slug']}.html").write_bytes(page_bytes)
+        page = page_bytes.decode("utf-8", "replace")
+        retrieved = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+        prov["downloads"].append({"source_id": "palegis", "url": url, "path": f"{spec['slug']}.html", "bytes": len(page_bytes),
+                                  "sha256": hashlib.sha256(page_bytes).hexdigest(), "retrieved_at": retrieved})
+        meta = parse_bill_page(page, spec["number"], curated)
+        versions = []
+        for pn in meta["pns"]:
+            kind, num = spec["number"].split()
+            vurl = f"{BASE}/legislation/bills/text/PDF/{curated['session']['year']}/{curated['session']['ind']}/{kind}{num}/PN{pn}"
+            dest = raw / f"{spec['slug']}_PN{pn}.pdf"
+            d = gate.download("palegis", vurl, dest)
+            prov["downloads"].append(d)
+            versions.append({"pn": pn, "url": vurl, "sha256": d["sha256"], "retrieved_at": d["retrieved_at"], "lines": text.bill_lines(dest)})
+        bills.append({"number": spec["number"], "page": page, "page_url": url, "page_sha256": hashlib.sha256(page_bytes).hexdigest(), "retrieved_at": retrieved, "versions": versions})
+        print(f"{spec['number']}: printer's numbers {', '.join(map(str, meta['pns']))}")
+    snap = build_snapshot(date, statutes, bills, sources_doc, curated)
+    body = dumps(snap)
+    (out / "snapshot.json").write_text(body)
+    prov["snapshot_sha256"] = sha(body)
+    (out / "provenance.json").write_text(dumps(prov))
+    (OUT / "latest.json").write_text(dumps({"snapshot_date": date, "snapshot": f"{date}/snapshot.json", "snapshot_sha256": sha(body)}))
+    print(f"wrote {out.relative_to(ROOT)}/snapshot.json ({len(body):,} bytes); coverage tier: {snap['coverage']['tier']}")
+    return 0
+
+
+def cmd_fixture() -> int:
+    """The committed fixture snapshot, from tiny extracts (offline). Date fixed so the file is byte-stable."""
+    sources_doc = json.loads(SOURCES.read_text())
+    curated = json.loads(CURATED.read_text())
+    fx = json.loads((FIXTURES / "manifest.json").read_text())
+    statutes = {code: {"text": (FIXTURES / e["file"]).read_text(), "url": e["url"], "sha256": e["document_sha256"], "retrieved_at": e["retrieved"]}
+                for code, e in fx["statutes"].items()}
+    bills = [{"number": b["number"], "page": (FIXTURES / b["page"]).read_text(), "page_url": b["page_url"], "retrieved_at": b["retrieved"],
+              "page_sha256": b["page_document_sha256"],
+              "versions": [{"pn": v["pn"], "url": v["url"], "sha256": v["document_sha256"], "retrieved_at": b["retrieved"], "lines": (FIXTURES / v["file"]).read_text()} for v in b["versions"]]}
+             for b in fx["bills"]]
+    curated = {**curated, "bills": [b for b in curated["bills"] if b["number"] in {x["number"] for x in fx["bills"]}]}
+    snap = build_snapshot(fx["snapshot_date"], statutes, bills, sources_doc, curated, fixture=True)
+    FIXTURE_OUT.parent.mkdir(parents=True, exist_ok=True)
+    FIXTURE_OUT.write_text(dumps(snap))
+    print(f"wrote {FIXTURE_OUT}; coverage tier: {snap['coverage']['tier']}")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("command", choices=["acquire", "fixture"])
+    ap.add_argument("--date", default=dt.date.today().isoformat())
+    a = ap.parse_args(argv)
+    return cmd_acquire(a.date) if a.command == "acquire" else cmd_fixture()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

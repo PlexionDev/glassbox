@@ -1,0 +1,7 @@
+{
+  "note": "The forecasting-model version this package was last tested against (LAW-MOTOR-BUILD.md §1.4). model_code_sha256 is the run file's reproduce.model_code_sha256 (SHA-256 of model/src/*.ts, first 16 hex). A run from another model version still loads; its impact section says so.",
+  "model_code_sha256": "99eac08e40e383d7",
+  "model_package_version": "0.1.0",
+  "integration_commit": "85ee157",
+  "tested": "2026-10-18"
+}

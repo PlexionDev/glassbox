@@ -26,7 +26,7 @@ dev = [
 package = false
 
 [tool.pytest.ini_options]
-testpaths = ["tests/python"]
+testpaths = ["tests/python", "pipeline/law/tests"]
 pythonpath = ["."]
 # R17: tests never touch the network.
 addopts = "--disable-socket -q"

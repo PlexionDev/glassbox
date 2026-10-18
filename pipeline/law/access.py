@@ -1,0 +1,158 @@
+"""Terms and robots checks for law sources, run before any download (LAW-MOTOR-BUILD.md §2, §3b).
+
+What:   robots_check(source) fetches the host's robots.txt and decides, for the project User-Agent, whether each URL
+        may be fetched (urllib.robotparser; a 404 = no rules; any other failure or an HTML page = unreadable, stop). terms_check(source) fetches the terms page,
+        reduces it to the text between the source's terms_anchor and terms_end, and compares its SHA-256 with the hash
+        recorded when the terms were reviewed (pipeline/law/sources.json); a change stops the run until someone
+        re-reads the terms. Gate.download() refuses any URL whose host is not the source's, that robots disallow, or
+        whose source has not passed both checks in this run; requests to a host are at least 1 s apart and
+        redirects are refused.
+Why:    Automated acquisition only, from sources whose terms allow it; terms checked per source before any download
+        and recorded in provenance.
+Inputs: one source entry of sources.json. Output: dicts recorded in the snapshot's provenance.json.
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import hashlib
+import html
+import re
+import time
+import urllib.error
+import urllib.robotparser
+from pathlib import Path
+from urllib.parse import urlparse
+
+from pipeline import http
+
+
+def visible_text(page: str) -> str:
+    """Page text without scripts, styles and tags, whitespace collapsed."""
+    page = re.sub(r"(?is)<script.*?</script>|<style.*?</style>|<!--.*?-->", " ", page)
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", page))).strip()
+
+
+def terms_excerpt(page: str, anchor: str, end: str) -> str:
+    """The reviewed part of a terms page: from `anchor` up to (not including) `end`."""
+    text = visible_text(page)
+    i = text.find(anchor)
+    if i < 0:
+        raise ValueError(f"terms page no longer contains {anchor!r}")
+    j = text.find(end, i)
+    return text[i:j if j > 0 else len(text)].strip()
+
+
+def sha256_text(s: str) -> str:
+    return hashlib.sha256(s.encode("utf-8")).hexdigest()
+
+
+def parse_robots(text: str | None) -> urllib.robotparser.RobotFileParser:
+    rp = urllib.robotparser.RobotFileParser()
+    rp.parse((text or "").splitlines())
+    return rp
+
+
+def robots_allows(rp: urllib.robotparser.RobotFileParser, url: str) -> bool:
+    return rp.can_fetch(http.USER_AGENT, url)
+
+
+class TermsChanged(RuntimeError):
+    pass
+
+
+MIN_INTERVAL_S = 1.0  # between any two requests to one host (robots, terms, pages, files)
+
+
+class Gate:
+    """Per-run access state: a source's URLs may be downloaded only after its robots and terms checks pass. Every
+    request is spaced at least MIN_INTERVAL_S from the last one to the same host, and redirects are not followed
+    (a redirect to another host would skip the host and robots checks)."""
+
+    def __init__(self) -> None:
+        self.robots: dict[str, urllib.robotparser.RobotFileParser] = {}  # by host
+        self.cleared: dict[str, dict] = {}
+        self._last: dict[str, float] = {}
+
+    def _wait(self, url: str) -> None:
+        host = urlparse(url).netloc
+        gap = MIN_INTERVAL_S - (time.monotonic() - self._last.get(host, -1e9))
+        if gap > 0:
+            time.sleep(gap)
+        self._last[host] = time.monotonic()
+
+    def _get(self, url: str, fetch) -> bytes:
+        self._wait(url)
+        if fetch is not None:
+            return fetch(url)
+        with http.open_url(url, timeout=120, follow_redirects=False) as r:
+            return r.read()
+
+    def check(self, src: dict, fetch=None) -> dict:
+        """Run both checks for one automated source; returns the provenance entry. Raises TermsChanged, or
+        RuntimeError when robots.txt cannot be read (anything but a file or a 404)."""
+        if src["access"] != "automated":
+            raise ValueError(f"{src['id']}: access is {src['access']}, nothing may be downloaded")
+        for u in (src["robots_url"], src["terms_url"]):
+            if urlparse(u).scheme != "https" or urlparse(u).netloc not in src["hosts"]:
+                raise PermissionError(f"{src['id']}: {u} is not on the source's hosts {src['hosts']}")
+        try:
+            robots_txt = self._get(src["robots_url"], fetch).decode("utf-8", "replace")
+        except urllib.error.HTTPError as exc:
+            if exc.code != 404:
+                raise RuntimeError(f"{src['robots_url']}: HTTP {exc.code}; robots rules unreadable, nothing downloaded") from exc
+            robots_txt = ""
+        if "<html" in robots_txt[:2000].lower():
+            raise RuntimeError(f"{src['robots_url']}: an HTML page, not robots rules; unreadable, nothing downloaded")
+        rp = parse_robots(robots_txt)
+        page = self._get(src["terms_url"], fetch).decode("utf-8", "replace")
+        excerpt = terms_excerpt(page, src["terms_anchor"], src["terms_end"])
+        got = sha256_text(excerpt)
+        if got != src["terms_page_sha256"]:
+            raise TermsChanged(f"{src['id']}: terms at {src['terms_url']} changed since review on {src['terms_checked']} "
+                               f"(excerpt SHA-256 {got[:12]} vs {src['terms_page_sha256'][:12]}); re-read them and update pipeline/law/sources.json")
+        for h in src["hosts"]:
+            if h == urlparse(src["robots_url"]).netloc:
+                self.robots[h] = rp
+        entry = {"id": src["id"], "access": "automated", "checked_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+                 "robots_url": src["robots_url"], "robots_sha256": sha256_text(robots_txt), "robots_result": src["robots_result"],
+                 "terms_url": src["terms_url"], "terms_checked": src["terms_checked"], "terms_page_sha256": got, "terms_unchanged": True}
+        self.cleared[src["id"]] = {"src": src, "entry": entry}
+        return entry
+
+    def allowed(self, src_id: str, url: str) -> None:
+        if src_id not in self.cleared:
+            raise PermissionError(f"{src_id}: terms and robots not checked in this run")
+        src = self.cleared[src_id]["src"]
+        host = urlparse(url).netloc
+        if urlparse(url).scheme != "https" or host not in src["hosts"]:
+            raise PermissionError(f"{url}: host {host} is not one of {src_id}'s hosts {src['hosts']}")
+        if host not in self.robots:
+            raise PermissionError(f"{url}: robots.txt of {host} not checked in this run")
+        if not robots_allows(self.robots[host], url):
+            raise PermissionError(f"{url}: disallowed by robots.txt for the project User-Agent")
+
+    def download(self, src_id: str, url: str, dest: Path, retries: int = 3) -> dict:
+        body = self.fetch(src_id, url, retries)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        tmp = dest.with_suffix(dest.suffix + ".part")
+        tmp.write_bytes(body)
+        tmp.replace(dest)  # never a truncated file under the final name
+        return {"source_id": src_id, "url": url, "path": dest.name, "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(),
+                "retrieved_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
+
+    def fetch(self, src_id: str, url: str, retries: int = 3) -> bytes:
+        self.allowed(src_id, url)
+        for attempt in range(retries + 1):
+            try:
+                return self._get(url, None)
+            except urllib.error.HTTPError as exc:
+                if exc.code in (301, 302, 303, 307, 308):
+                    raise PermissionError(f"{url}: redirected to {exc.headers.get('Location')}; not followed") from exc
+                if exc.code not in (429, 500, 502, 503, 504) or attempt == retries:
+                    raise RuntimeError(f"{url}: HTTP {exc.code}") from exc
+            except (urllib.error.URLError, TimeoutError, ConnectionResetError) as exc:
+                if attempt == retries:
+                    raise RuntimeError(f"{url}: {exc}") from exc
+            time.sleep(2 ** attempt * 2)
+        raise AssertionError("unreachable")
