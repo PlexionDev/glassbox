@@ -112,8 +112,8 @@ TS_NET = re.compile(r"\bfetch\s*\(|XMLHttpRequest|sendBeacon|new\s+WebSocket|new
 TS_ALLOW = {
     "app/lib/loader.ts": ("fetchReader: the app reads its own static bundle from its own origin (BASE_URL/fixtures/...), no custom "
                           "headers; the browser sets its own agent; no telemetry", ["fetch("]),
-    "app/src/components/MarketPulse.tsx": ("the market pulse page reads its own static file (BASE_URL/pulse/pulse.json) from its own origin, "
-                                           "no custom headers, no telemetry (D-193)", ["fetch("]),
+    "app/src/components/MarketContext.tsx": ("the market context tab reads its own static file (BASE_URL/pulse/pulse.json) from its own origin, "
+                                             "once per page, no custom headers, no telemetry (D-193)", ["fetch("]),
     "tests/model/no-network.test.ts": ("asserts that fetch is blocked in the model tests", None),
     "tests/model/no-network.ts": ("imports node:net and node:tls only to replace their connect functions with ones that throw (R17)", None),
     "packages/law/tests/no-network.ts": ("the law package's copy of tests/model/no-network.ts: replaces connect functions with ones that throw (R17, D-186)", None),

@@ -30,3 +30,20 @@ test("every reading has a data date and a known source", () => {
     assert.ok(r.source in doc.sources, r.source);
   }
 });
+
+test("district-to-metro map (market context tab): app states only, never masked, every metro has readings", () => {
+  const fips = new Set(masked.map((s) => s.fips));
+  const codes = new Set(doc.metros.map((m: { cbsa: string }) => m.cbsa));
+  const states = Object.keys(doc.district_metros.by_state);
+  assert.ok(states.length > 0 && states.every((s) => !fips.has(s) && doc.states.some((x: { fips: string }) => x.fips === s)));
+  for (const s of states) for (const ch of Object.values(doc.district_metros.by_state[s]) as Record<string, string>[]) {
+    for (const c of Object.values(ch)) assert.ok(codes.has(c), c);
+  }
+});
+
+test("no standalone market pulse page: the readings live in the state and district views only", () => {
+  const shell = readFileSync(join(ROOT, "app", "src", "components", "Shell.tsx"), "utf8");
+  const vite = readFileSync(join(ROOT, "app", "vite.config.ts"), "utf8");
+  assert.ok(!/pulse/.test(shell) && !/pulse\/index\.html/.test(vite));
+  for (const f of ["GuidedAnswer.tsx", "DistrictMap.tsx"]) assert.match(readFileSync(join(ROOT, "app", "src", "components", f), "utf8"), /label: "Market context"/);
+});

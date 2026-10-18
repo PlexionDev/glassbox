@@ -6,9 +6,14 @@ What:   Reads the latest archived vintages (pipeline/sentiment/series.py) and wr
         payments, and the state article's Wikipedia views (last 12 months vs the 12 before); for each metro the Indeed
         index and, where pre-registered, the metro article's views; national readings. Every reading carries its
         source, data date, vintage and attribution, and the flag used_in_forecast (false: no track A test adopted it).
-Why:    Paul, 2026-10-18: a clearly labelled panel, "not used in the forecast" unless a track A or C test adopts it,
+Why:    Paul, 2026-10-18: a clearly labelled panel, shown as a "Market context" tab in the state and district views (no page of its own), "not used in the forecast" unless a track A or C test adopts it,
         with attribution and data dates. Masked states (validation/no_inspection.json) never appear while masking holds;
         a metro is left out when its title names a masked state (e.g. one spanning OR-WA).
+        District to metro (Paul, 2026-10-18: "the district's state readings plus its metro where one maps cleanly"): for
+        each state with app bundles (app/bundles.config.json), a legislative district maps to a metro only when at least
+        95% of its population (Census block assignment, data/processed/districts/sld_crosswalk.parquet, county targets)
+        lies in counties of one CBSA (2023-07 OMB delineation, validation/experiments/e120/delineations.json) that has
+        Indeed metro readings; other districts show their state's readings only.
 Usage:  uv run python -m pipeline.sentiment.panel
 """
 
@@ -57,6 +62,32 @@ def views_12m(ser: dict[str, int], last: str) -> tuple[str | None, int | None, f
     cur = sum(ser.get(k, 0) for k in keys[:12])
     prev = sum(ser.get(k, 0) for k in keys[12:])
     return last, cur, (None if prev == 0 else 100 * (cur / prev - 1))
+
+
+CLEAN_SHARE = 0.95
+CHAMBERS = {"sldl": "house", "sldu": "senate"}
+
+
+def district_metros(states: list[str], metro_codes: set[str]) -> dict[str, dict[str, dict[str, str]]]:
+    """state FIPS -> chamber -> district id -> CBSA code, for districts that map cleanly (module header)."""
+    import polars as pl
+    dl = json.loads((ROOT / "validation" / "experiments" / "e120" / "delineations.json").read_text())
+    cb = dl["vintages"]["2023-07"]
+    xw = pl.read_parquet(ROOT / "data" / "processed" / "districts" / "sld_crosswalk.parquet",
+                         columns=["state_fips", "chamber", "district", "is_unassigned", "target_type", "target_geoid", "share_of_district"])
+    xw = xw.filter((pl.col("target_type") == "county") & pl.col("state_fips").is_in(states) & ~pl.col("is_unassigned"))
+    out: dict[str, dict[str, dict[str, str]]] = {}
+    share: dict[tuple, dict[str, float]] = {}
+    for s, ch, d, g, w in xw.select("state_fips", "chamber", "district", "target_geoid", "share_of_district").iter_rows():
+        if ch in CHAMBERS:
+            m = share.setdefault((s, CHAMBERS[ch], d), {})
+            k = cb.get(g, "none")
+            m[k] = m.get(k, 0.0) + w
+    for (s, ch, d), m in share.items():
+        code, w = max(m.items(), key=lambda kv: kv[1])
+        if code in metro_codes and w >= CLEAN_SHARE:
+            out.setdefault(s, {}).setdefault(ch, {})[d] = code
+    return out
 
 
 def build() -> dict:
@@ -134,6 +165,8 @@ def build() -> dict:
     sources["nyfed_sce"]["attribution_in_file"] = ("Source: Survey of Consumer Expectations, © 2013-26 Federal Reserve Bank of New York (FRBNY). The SCE data are available "
                                                    "without charge at www.newyorkfed.org and may be used subject to license terms posted there. FRBNY disclaims any "
                                                    "responsibility or legal liability for this analysis and interpretation of Survey of Consumer Expectations data.")
+    app_states = [s["fips"] for s in json.loads((ROOT / "app" / "bundles.config.json").read_text())["states"] if s["fips"] not in mk]
+    dmap = district_metros(app_states, {m["cbsa"] for m in metros})
     return {"label": LABEL, "decision_record": "D-193",
             "about": "Current readings from four open sources, shown for context. None of them changes any estimate in Glassbox unless a pre-registered test "
                      "adopts it (track A, E-146 to E-150). Readings are as published, except changes over a year and shares computed here (labelled).",
@@ -143,7 +176,9 @@ def build() -> dict:
                 "behind_on_housing_payments": "percent of adults in renter or mortgaged-owner households not caught up on last month's payment (computed from HPS Housing Tables 1a and 1b)",
                 "article_views": "English Wikipedia page views of the article, last 12 complete months; change versus the 12 months before, percent",
                 "probability_of_buying_3y": "median reported percent chance of buying a home within three years (SCE Housing Survey)"},
-            "national": nat, "states": states, "metros": metros, "sources": sources}
+            "national": nat, "states": states, "metros": metros, "sources": sources,
+            "district_metros": {"rule": f"a district shows a metro only when at least {int(CLEAN_SHARE * 100)}% of its population lies in one metro's counties "
+                                        "(2023 OMB delineation, Census block populations)", "by_state": dmap}}
 
 
 def main() -> int:

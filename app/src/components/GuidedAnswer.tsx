@@ -7,7 +7,9 @@ import { CYCLE_BIAS, ECONOMIES, ECONOMY_FRAMING, ECONOMY_LABEL, type Choice, typ
 import { AboutLabels } from "./AboutLabels.tsx";
 import { AnswerCard } from "./AnswerCard.tsx";
 import { Assumptions } from "./Assumptions.tsx";
+import { MarketContext, MarketContextError, hasMarketContext, usePulse } from "./MarketContext.tsx";
 import { ShowMath, type MathFocus } from "./ShowMath.tsx";
+import { Tabs } from "./Tabs.tsx";
 import { readParam, writeParams } from "./url.ts";
 import { useAnswers, useStateIndex } from "./useAnswers.ts";
 
@@ -35,6 +37,9 @@ export function GuidedAnswer() {
   const [choiceId, setChoiceId] = useState<string | null>(readParam("choice"));
   const [economy, setEconomy] = useState<Economy>((readParam("economy") as Economy | null) ?? "typical");
   const [math, setMath] = useState<MathFocus | null>(null);
+  const [tab, setTab] = useState("estimate");
+  const pulse = usePulse();
+  useEffect(() => setTab("estimate"), [stateAbbr]);
   const folder = index?.states.find((s) => s.abbr === stateAbbr)?.folder ?? null;
   const { answers, error } = useAnswers(folder);
 
@@ -109,15 +114,29 @@ export function GuidedAnswer() {
         )}
       </form>
 
-      {answers && choice && (
-        <>
-          <AnswerCard answers={answers} choice={choice} economy={econ} onShowMath={openMath} />
-          <AboutLabels answers={answers} choice={choice} economy={econ} />
-          <Assumptions key={choice.id} choice={choice} run={answers.runs[choice.run]!} onShowMath={(label, value, extra) => openMath(choice, label, value, extra)} />
-          <p className="text-note">Compare this with other reforms side by side on the <a href={`${import.meta.env.BASE_URL}compare/?state=${answers.state_abbr}&picks=${choice.id}`}>comparison page</a>{answers.districts && <>, or see every House and Senate district in the <a href={`${import.meta.env.BASE_URL}chamber/`}>chamber view</a></>}.</p>
-          <ShowMath answers={answers} focus={math} onClose={() => setMath(null)} />
-        </>
-      )}
+      {answers && choice && (() => {
+        const estimate = (
+          <>
+            <AnswerCard answers={answers} choice={choice} economy={econ} onShowMath={openMath} />
+            <AboutLabels answers={answers} choice={choice} economy={econ} />
+            <Assumptions key={choice.id} choice={choice} run={answers.runs[choice.run]!} onShowMath={(label, value, extra) => openMath(choice, label, value, extra)} />
+            <p className="text-note">Compare this with other reforms side by side on the <a href={`${import.meta.env.BASE_URL}compare/?state=${answers.state_abbr}&picks=${choice.id}`}>comparison page</a>{answers.districts && <>, or see every House and Senate district in the <a href={`${import.meta.env.BASE_URL}chamber/`}>chamber view</a></>}.</p>
+          </>
+        );
+        // Market context (D-193): a second tab with the state's current readings; no tab for a state without them (masked states, D-157).
+        const fips = pulse.doc?.states.find((s) => s.abbr === answers.state_abbr)?.fips;
+        return (
+          <>
+            {fips && pulse.doc && hasMarketContext(pulse.doc, fips)
+              ? <Tabs label={`${answers.state} views`} active={tab} onChange={setTab} tabs={[
+                  { id: "estimate", label: "Estimate", content: estimate },
+                  { id: "market", label: "Market context", content: <MarketContext doc={pulse.doc} stateFips={fips} /> },
+                ]} />
+              : <>{estimate}<MarketContextError error={pulse.error} /></>}
+            <ShowMath answers={answers} focus={math} onClose={() => setMath(null)} />
+          </>
+        );
+      })()}
     </>
   );
 }
