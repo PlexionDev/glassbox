@@ -37,6 +37,7 @@ LEVERS = {
     "infrastructure_funds": "9. Infrastructure funds (P1)",
     "rent_stabilization": "10. Rent stabilization (stress scenario)",
     "senior_mobility": "11. Senior mobility: property-tax portability, capital-gains exclusion (lever library, D-130)",
+    "adu_bills": "ADU bills (Pennsylvania bill layer, D-092; HB 2186's own run, D-175)",
 }
 MAX_QUOTE_WORDS = 14
 # Worst first: an entry's overall verdict is the worst of its claims' verdicts,

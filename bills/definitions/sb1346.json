@@ -302,7 +302,31 @@
           "file": "model/src/benchmarks.ts",
           "contains": "id: \"adu_detached\""
         },
-        "gap": "The benchmark prices detached ADUs only. Attached and interior types run only in the separate ADU-types variant (D-076), which is not part of the scenario."
+        "gap": "The benchmark prices detached ADUs only. Attached and interior types run only in the separate ADU-types variant (D-076), which is not part of the scenario; SB 1346's result stays the detached benchmark. The House-vs-Senate comparison reads the variant's types from SB 1346's run for a like-for-like view with HB 2186 (D-175, a comparison read, not this bill's result)."
+      }
+    },
+    {
+      "id": "garage_and_accessory_structures",
+      "topic": "adu_types",
+      "section": "§ 107 \"Accessory dwelling unit\" (as added)",
+      "citation": {
+        "page": 2,
+        "line": 11,
+        "page_end": 2,
+        "line_end": 11,
+        "quote": "an accessory structure, including a detached garage, or a unit"
+      },
+      "reading": "An ADU may be a unit in an accessory structure, including a detached garage.",
+      "values": {
+        "garage_conversion": true
+      },
+      "model": {
+        "kind": "structural",
+        "model_element": {
+          "file": "cli/run.ts",
+          "contains": "garage: \"garage_conversion\""
+        },
+        "note": "The ADU-types variant's garage conversions; not in SB 1346's result (the detached benchmark), read only in the House-vs-Senate comparison (D-175)."
       }
     },
     {
@@ -641,11 +665,11 @@
     }
   ],
   "summary": {
-    "clauses": 24,
-    "encoded": 11,
+    "clauses": 25,
+    "encoded": 12,
     "set": 0,
     "default": 4,
-    "structural": 5,
+    "structural": 6,
     "flag": 2,
     "not_modeled": 13
   }

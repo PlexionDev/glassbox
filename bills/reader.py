@@ -13,6 +13,9 @@ What:   Turns the official text of a bill into a machine-readable definition the
                  House-vs-Senate ADU comparison;
           check  rebuilds every definition in memory and fails if a committed
                  file differs (used by the tests; no network).
+          results  extracts each ADU bill's own run (outputs/bill_<bill>/run_42.json,
+                 git-ignored) into bills/results/pa_adu_runs.json, which `read`
+                 adds to the House-vs-Senate comparison (D-175).
 Why:    Bill reading is rule-based (CLAUDE.md §2: no AI computes or reads for
         the model). Each operative clause is located by a short quoted span
         (under 15 words) that must occur exactly once in the hashed text; the
@@ -23,7 +26,9 @@ Why:    Bill reading is rule-based (CLAUDE.md §2: no AI computes or reads for
 Mapping kinds (per clause):
           set           the clause changes an existing assumption; the value goes
                         into the overlay's `--set` list;
-          default       the clause matches an existing assumption's current value;
+          default       the clause matches an existing assumption's current value
+                        (or, with `parameters` and `bound`, every draw of several
+                        parameters lies within a limit read from the quote, D-175);
           structural    the clause matches how the model is built (a named code
                         or file element, checked by the tests), with no parameter;
           flag          the clause is applied by a scenario input of the CLI (D-093):
@@ -35,10 +40,11 @@ Mapping kinds (per clause):
                         says what the run therefore over- or understates.
         No parameter is invented: `set` and `default` must name an id that
         exists in assumptions/*.yaml.
-Inputs: bills/rules/*.yaml, bills/sources/manifest.json, bills/sources/*.txt,
+Inputs: bills/rules/*.yaml, bills/sources/manifest.json, bills/sources/*.txt, bills/results/pa_adu_runs.json,
         assumptions/*.yaml (to check parameter ids and current values).
-Output: bills/definitions/<bill>.json, bills/definitions/adu_hb2186_vs_sb1346.json.
-Usage:  uv run python -m bills.reader fetch | read | check
+Output: bills/definitions/<bill>.json, bills/definitions/adu_hb2186_vs_sb1346.json,
+        bills/results/pa_adu_runs.json (results).
+Usage:  uv run python -m bills.reader fetch | read | check | results
 """
 
 from __future__ import annotations
@@ -171,6 +177,17 @@ def load_assumptions() -> dict[str, dict]:
     return out
 
 
+def param_range(p: dict, where: str) -> tuple[float, float]:
+    """The lowest and highest value a parameter can take in a draw: its value if fixed, else its distribution's
+    bounds (only bounded distributions; an unbounded one cannot be checked against a bill's limit)."""
+    dist = p.get("distribution") or {"type": "fixed"}
+    if dist["type"] == "fixed":
+        return float(p["value"]), float(p["value"])
+    if "min" in dist and "max" in dist:
+        return float(dist["min"]), float(dist["max"])
+    raise ValueError(f"{where}: distribution {dist['type']!r} has no bounds to check against the bill")
+
+
 # --------------------------------------------------------------------------- reading
 
 
@@ -217,7 +234,35 @@ def read_bill(rules: dict, manifest: dict, assumptions: dict) -> dict:
         kind = model["kind"]
         if kind not in KINDS:
             raise ValueError(f"{where}: model.kind {kind!r} not in {KINDS}")
-        if kind in ("set", "default"):
+        if kind == "default" and "parameters" in model:
+            # One clause, several parameters (D-175): each must exist, and with `bound` every draw of each parameter must
+            # lie on the bill's side of a number read from the quote (at_least / at_most a value of this clause).
+            if "parameter" in model:
+                raise ValueError(f"{where}: give parameter or parameters, not both")
+            bound = model.pop("bound", None)
+            for pid in model["parameters"]:
+                if pid not in assumptions:
+                    raise ValueError(f"{where}: parameter {pid!r} not in assumptions/*.yaml (parameters are never invented)")
+            if bound:
+                if not isinstance(bound, dict) or len(bound) != 1:
+                    raise ValueError(f"{where}: bound must be one of {{at_least: <value>}} or {{at_most: <value>}}")
+                (side, key), = bound.items()
+                if side not in ("at_least", "at_most"):
+                    raise ValueError(f"{where}: bound side {side!r} is not at_least or at_most")
+                if key not in values or isinstance(values[key], bool) or not isinstance(values[key], (int, float)):
+                    raise ValueError(f"{where}: bound names {key!r}, which is not a number this clause reads from its quote")
+                limit = values[key]
+                ranges = {}
+                for pid in model["parameters"]:
+                    lo, hi = param_range(assumptions[pid], f"{where}.{pid}")
+                    if (side == "at_least" and lo < limit) or (side == "at_most" and hi > limit):
+                        raise ValueError(f"{where}: {pid} range {lo}-{hi} is not {side.replace('_', ' ')} the bill's {key} = {limit}")
+                    ranges[pid] = {"file": assumptions[pid]["file"], "range": [lo, hi]}
+                model["bound"] = {"side": side, "value_from": key, "value": limit}
+                model["parameter_ranges"] = ranges
+            else:
+                model["parameter_files"] = {pid: assumptions[pid]["file"] for pid in model["parameters"]}
+        elif kind in ("set", "default"):
             pid = model["parameter"]
             if pid not in assumptions:
                 raise ValueError(f"{where}: parameter {pid!r} not in assumptions/*.yaml (parameters are never invented)")
@@ -286,18 +331,132 @@ def read_bill(rules: dict, manifest: dict, assumptions: dict) -> dict:
             "flags": overlay_flags,
             "command": f"node cli/run.ts --state 42{flags}",
             "note": rules["overlay_note"],
+            **({"result": check_result(rules["result"], where=rules["bill"])} if "result" in rules else {}),
         },
         "clauses": clauses,
+        **({"coverage": check_coverage(rules["coverage"], {c["id"] for c in clauses}, rules["bill"])} if "coverage" in rules else {}),
         "municipal_exclusions": rules.get("municipal_exclusions", []),
         "absence_checks": absence,
         "summary": {"clauses": len(clauses), "encoded": len(clauses) - counts["not_modeled"], **counts},
     }
 
 
+# --------------------------------------------------------------------------- results and coverage (D-175)
+
+RESULTS = BILLS / "results" / "pa_adu_runs.json"  # committed extract of the ADU bill runs (`results` writes it)
+# Where each ADU bill's own run is written (git-ignored outputs/), as in each bill's overlay command plus --out-dir.
+RUN_FILES = {"hb2186": "outputs/bill_hb2186/run_42.json", "sb1346": "outputs/bill_sb1346/run_42.json"}
+PATH_RX = re.compile(r"^(scenarios\[[a-z_]+\]|[a-z_]+)(\.[a-z0-9_]+)*$")
+
+
+def check_result(spec: dict, where: str) -> dict:
+    """A bill's result read from its run: a total and its parts, each a path into the run JSON
+    (`scenarios[<scenario>].…` or `<block>.…`). An ADU-types part must name a type cli/run.ts reports."""
+    run_ts = (ROOT / "cli/run.ts").read_text()
+    for name, path in [("total", spec["total"]), *spec["parts"].items()]:
+        if not PATH_RX.match(path):
+            raise ValueError(f"{where}: result path {path!r} is not scenarios[<id>].… or <block>.…")
+        if path.startswith("adu_types_variant.components."):
+            comp = path.split(".")[2]
+            if f'"{comp}"' not in run_ts:
+                raise ValueError(f"{where}: result part {name}: {comp} is not an ADU type cli/run.ts reports")
+            if comp != name:
+                raise ValueError(f"{where}: result part {name} points at component {comp}")
+    return spec
+
+
+def check_coverage(spec: dict, clause_ids: set[str], where: str) -> dict:
+    """The coverage reading: which municipalities the bill reaches, on which clauses, and whose call it is."""
+    for k in ("reading", "basis_clauses", "covers", "status"):
+        if not spec.get(k):
+            raise ValueError(f"{where}: coverage needs {k}")
+    missing = [c for c in spec["basis_clauses"] if c not in clause_ids]
+    if missing:
+        raise ValueError(f"{where}: coverage cites clauses that do not exist: {missing}")
+    alt = spec.get("narrower_reading")
+    if alt and not FLAGS["exclude-places"].match(alt.get("exclude_places", "")):
+        raise ValueError(f"{where}: narrower_reading.exclude_places is not an --exclude-places value")
+    return spec
+
+
+def resolve(run: dict, path: str):
+    """Value at a result path in a run JSON (`scenarios[<id>]` picks the scenario by its id)."""
+    head, *rest = path.split(".")
+    m = re.match(r"^scenarios\[([a-z_]+)\]$", head)
+    if m:
+        node = next((s for s in run.get("scenarios", []) if s.get("scenario") == m.group(1)), None)
+        if node is None:
+            raise ValueError(f"{path}: scenario {m.group(1)} not in the run")
+    elif head in run:
+        node = run[head]
+    else:
+        raise ValueError(f"{path}: block {head} not in the run")
+    for k in rest:
+        if not isinstance(node, dict) or k not in node:
+            raise ValueError(f"{path}: {k} not in the run")
+        node = node[k]
+    return node
+
+
+def q3(x: dict) -> dict:
+    return {k: x[k] for k in ("p10", "p50", "p90")}
+
+
+def extract_results(defs: dict[str, dict]) -> dict:
+    """Each ADU bill's own run, reduced to what the comparison cites: run ID, command, file hash, and the House bill's
+    result parts (the same paths on both runs, since both bills allow every ADU type), plus the two big cities' counties."""
+    hb = defs["hb2186.json"]
+    spec = hb["overlay"]["result"]
+    out = {"note": ("Extract of the ADU bill runs (bills/reader.py results, D-175). Each run is its bill's overlay command "
+                    "with --out-dir; the full run JSONs are git-ignored. Five-year totals 2027–2031, homes relative to current law."),
+           "parts_from": hb["bill"], "runs": {}}
+    for key, rel in RUN_FILES.items():
+        raw = (ROOT / rel).read_bytes()
+        run = json.loads(raw)
+        d = defs[f"{key}.json"]
+        counties = {c["name"]: q3(c["five_year_total"]) for c in resolve(run, "scenarios[adu_benchmark].counties")
+                    if c["name"] in ("Philadelphia County", "Allegheny County")}
+        out["runs"][d["bill"]] = {
+            "run_file": rel, "run_sha256": hashlib.sha256(raw).hexdigest(), "run_id": run["run_id"],
+            "command": run["reproduce"]["command"], "model_code_sha256": run["reproduce"]["model_code_sha256"],
+            "total": q3(resolve(run, spec["total"])),
+            "parts": {k: q3(resolve(run, v)) for k, v in spec["parts"].items()},
+            "detached_by_county": counties,
+            **({"approval_clock_separate": q3(run["approval_clock_scenario"]["increment_vs_baseline"]["five_year_total"])}
+               if "approval_clock_scenario" in run else {}),
+        }
+    return out
+
+
+REPRODUCE_PREFIX = "make setup && make data && "
+
+
+def run_command(reproduce_command: str) -> str:
+    """The `node cli/run.ts …` part of a run's reproduce command."""
+    return reproduce_command.removeprefix(REPRODUCE_PREFIX)
+
+
+def check_results(res: dict, defs: dict[str, dict]) -> dict:
+    """The committed extract must come from runs of the bills' current overlay commands, with the House bill's
+    current result parts."""
+    hb = defs["hb2186.json"]
+    if res.get("parts_from") != hb["bill"]:
+        raise ValueError(f"{RESULTS.relative_to(ROOT)}: parts_from is not {hb['bill']} — re-run `results`")
+    for key in RUN_FILES:
+        d = defs[f"{key}.json"]
+        r = res["runs"][d["bill"]]
+        if set(r["parts"]) != set(hb["overlay"]["result"]["parts"]):
+            raise ValueError(f"{RESULTS.relative_to(ROOT)}: {d['bill']} parts differ from {hb['bill']}'s overlay.result — re-run `results`")
+        if run_command(r["command"]) != d["overlay"]["command"]:
+            raise ValueError(f"{RESULTS.relative_to(ROOT)}: {d['bill']} run command {r['command']!r} is not its overlay "
+                             f"command {d['overlay']['command']!r} — re-run the bill and `results`")
+    return res
+
+
 # --------------------------------------------------------------------------- House vs Senate ADU
 
 
-def compare(a: dict, b: dict) -> dict:
+def compare(a: dict, b: dict, results: dict | None = None) -> dict:
     """Topic-by-topic comparison of two bill definitions: the values each bill's clauses set, how each maps to the
     model, the overlay flags, and the municipalities one excludes that the other covers."""
     def by_topic(d):
@@ -319,7 +478,7 @@ def compare(a: dict, b: dict) -> dict:
                 "clauses": [f"{c['section']} (p{c['citation']['page']} l{c['citation']['line']})" for c in cs],
                 "values": vals,
                 "model": sorted({c["model"]["kind"] for c in cs}),
-                "parameters": sorted({c["model"]["parameter"] for c in cs if "parameter" in c["model"]}),
+                "parameters": sorted({p for c in cs for p in ([c["model"]["parameter"]] if "parameter" in c["model"] else list(c["model"].get("parameter_ranges", {})))}),
             }
         va, vb = side[a["bill"]]["values"], side[b["bill"]]["values"]
         rows.append({"topic": topic, "differs": va != vb or not ta.get(topic) or not tb.get(topic), **side})
@@ -346,6 +505,8 @@ def compare(a: dict, b: dict) -> dict:
             for d in (a, b)
         },
         "topics": rows,
+        **({"coverage": {d["bill"]: d["coverage"] for d in (a, b) if "coverage" in d}} if "coverage" in a or "coverage" in b else {}),
+        **({"results": results} if results else {}),
         "note": (
             "Topic values are what each bill's clauses say (read from the quoted text). Model mapping per topic: "
             "set = a --set pin; flag = a scenario input (--exclude-places; --approval-clock pa_sb1346 for SB 1346's "
@@ -355,7 +516,10 @@ def compare(a: dict, b: dict) -> dict:
             "SB 1346 amends the Municipalities Planning Code, whose 'Municipality' (section 107) covers cities of "
             "the second class A and third class, so it excludes Philadelphia (first class) and Pittsburgh (second "
             "class). The SB 1346 run applies the exclusion: Philadelphia County drops out and Allegheny County's "
-            "increment is scaled by the share of its homes outside Pittsburgh."
+            "increment is scaled by the share of its homes outside Pittsburgh. HB 2186's coverage is a legal reading "
+            "flagged for Paul (coverage.status; D-175). Results (when bills/results/pa_adu_runs.json is present): each "
+            "bill's own run, split by ADU type with HB 2186's result paths on both runs, since both bills allow "
+            "detached, attached and interior ADUs; SB 1346's 14-day clause stays a separate line, never in the total."
         ),
     }
 
@@ -371,7 +535,8 @@ def build_all() -> dict[str, dict]:
     manifest = {e["id"]: e for e in json.loads(MANIFEST.read_text())["sources"]}
     assumptions = load_assumptions()
     out = {f"{k}.json": read_bill(r, manifest, assumptions) for k, r in load_rules().items()}
-    out["adu_hb2186_vs_sb1346.json"] = compare(out["hb2186.json"], out["sb1346.json"])
+    results = check_results(json.loads(RESULTS.read_text()), out) if RESULTS.exists() else None
+    out["adu_hb2186_vs_sb1346.json"] = compare(out["hb2186.json"], out["sb1346.json"], results)
     return out
 
 
@@ -391,6 +556,17 @@ def cmd_check() -> int:
     for n in bad:
         print(f"bills/definitions/{n} is out of date — run `uv run python -m bills.reader read`")
     return 1 if bad else 0
+
+
+def cmd_results() -> None:
+    """Write the committed extract of the ADU bill runs (needs the run files from each bill's overlay command)."""
+    manifest = {e["id"]: e for e in json.loads(MANIFEST.read_text())["sources"]}
+    assumptions = load_assumptions()
+    defs = {f"{k}.json": read_bill(r, manifest, assumptions) for k, r in load_rules().items()}
+    res = check_results(extract_results(defs), defs)
+    RESULTS.parent.mkdir(parents=True, exist_ok=True)
+    RESULTS.write_text(dumps(res))
+    print(f"wrote {RESULTS.relative_to(ROOT)}")
 
 
 def cmd_fetch() -> None:
@@ -417,10 +593,12 @@ def cmd_fetch() -> None:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("command", choices=["fetch", "read", "check"])
+    ap.add_argument("command", choices=["fetch", "read", "check", "results"])
     a = ap.parse_args(argv)
     if a.command == "fetch":
         cmd_fetch()
+    elif a.command == "results":
+        cmd_results()
     elif a.command == "read":
         cmd_read()
     else:

@@ -55,15 +55,23 @@ test("PA SB 1346 keeps its 14-day clause on a separate line and flags its sensit
   assert.match(manifest.note, /SB 1346 does not reach 2 municipalities/);
 });
 
-test("PA bundle: HB 2186 is labelled as the ADU benchmark stand-in, on the answer and on the district bundle", () => {
+test("PA HB 2186 (its own bill run, D-175): no stand-in label; the ADU types it allows are separate lines, split by type", () => {
   const a = parseAnswers(JSON.parse(readFileSync(join(BUNDLES, "pa", "answers.json"), "utf8")));
   const hb = a.choices.find((c) => c.id === "hb2186")!;
-  assert.equal(hb.stand_in, "stand-in: ADU benchmark until HB 2186's own bill run is built");
-  assert.equal(hb.scenario, "adu_benchmark");
-  assert.match(answerSentence(a, hb, "typical")!, /HB 2186 \(House ADU bill\) \(stand-in: ADU benchmark until HB 2186's own bill run is built\), relative to current law/);
+  assert.equal(hb.stand_in, null);
+  assert.equal(a.choices.filter((c) => c.stand_in).length, 0);
+  assert.doesNotMatch(a.runs[hb.run]!.command, /--exclude-places/); // no municipality excluded
+  assert.match(hb.description, /on the reading taken/);
+  assert.deepEqual(hb.separate_lines.map((l) => l.id), ["adu_garage_conversion", "adu_interior_conversion", "adu_attached_addition", "adu_all_types"]);
+  const [garage, interior, attached, all] = hb.separate_lines;
+  assert.match(garage!.steps[0]!.source!, /adu_types_variant\.components\.garage_conversion/);
+  assert.match(all!.steps[0]!.source!, /adu_types_variant\.all_types_five_year_total/);
+  // The all-types median sits above the detached headline and below the sum of every part's 90th percentile.
+  const head = hb.conditions.typical!.five_year;
+  assert.ok(all!.five_year.p50 > head.p50 && all!.five_year.p50 < head.p90 + garage!.five_year.p90 + interior!.five_year.p90 + attached!.five_year.p90);
   const manifest = JSON.parse(readFileSync(join(BUNDLES, "pa", "districts", "manifest.json"), "utf8")) as { scenarios: { id: string; stand_in?: string }[] };
-  assert.equal(manifest.scenarios.find((s) => s.id === "hb2186")!.stand_in, hb.stand_in);
-  assert.equal(a.choices.filter((c) => c.stand_in).length, 1);
+  assert.equal(manifest.scenarios.find((s) => s.id === "hb2186")!.stand_in, undefined);
+  assert.doesNotMatch(JSON.stringify(a), /stand-in: ADU benchmark/);
 });
 
 test("committed bundles carry the three economies (E-134) and the economy block's limits", () => {

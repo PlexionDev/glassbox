@@ -99,3 +99,18 @@ test("the committed PA district bundle loads with its shapes and district table"
   assert.match(b.manifest.note ?? "", /TIGER\/Line 2026/);
   assert.equal(SHARE_GAP_LIMIT, 0.05);
 });
+
+test("each bill choice runs its own bill's overlay command (D-175: HB 2186's run is its own, not a stand-in)", () => {
+  for (const s of cfg.states) for (const c of [...(s.choices ?? []), ...(s.extra_choices ?? [])].filter((x) => x.kind === "bill" && x.bill)) {
+    const def = JSON.parse(readFileSync(join(ROOT, "bills", "definitions", `${c.bill}.json`), "utf8"));
+    const words = (def.overlay.command as string).split(" ");
+    assert.deepEqual(words.slice(0, 4), ["node", "cli/run.ts", "--state", s.fips], c.id);
+    assert.deepEqual(s.runs?.[c.run], words.slice(4), `${s.abbr} ${c.id}: run "${c.run}" flags are not ${def.bill}'s overlay`);
+  }
+  const pa = cfg.states.find((s) => s.abbr === "PA")!;
+  const hb = pa.choices!.find((c) => c.id === "hb2186")!;
+  assert.equal(hb.bill, "hb2186");
+  assert.equal(hb.stand_in, undefined);
+  assert.deepEqual(hb.separate_lines, ["adu_garage_conversion", "adu_interior_conversion", "adu_attached_addition", "adu_all_types"]);
+  assert.ok(pa.choices!.filter((c) => c.kind === "bill").every((c) => c.bill), "every PA bill choice names its definition");
+});

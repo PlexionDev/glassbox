@@ -38,6 +38,8 @@ export interface ChoiceConfig {
   sensitivity?: string; sensitivity_basis?: string; separate_lines?: string[]; cost_only?: boolean;
   /** Shown with the label when the figures are another scenario's (e.g. HB 2186 shown with the ADU benchmark). */
   stand_in?: string;
+  /** A bill choice's definition, bills/definitions/<bill>.json; its run's flags are that bill's overlay command (D-175). */
+  bill?: string;
 }
 export interface StateConfig {
   fips: string; abbr: string; name: string;
@@ -109,9 +111,26 @@ const q3 = (x: AnyRec | undefined | null): Quant | null => {
 const fmt = (n: number, d = 0): string => n.toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: 0 });
 const rangeText = (x: Quant): string => `80% range ${fmt(x.p10)} to ${fmt(x.p90)}, median ${fmt(x.p50)}`;
 
+// ADU types a bill allows beyond the detached benchmark (D-076, E-053), shown as separate lines (HB 2186's own run, D-175).
+const ADU_TYPE_LINES: Record<string, { component?: string; label: string }> = {
+  adu_garage_conversion: { component: "garage_conversion", label: "ADU type: garage conversions" },
+  adu_interior_conversion: { component: "interior_conversion_or_junior_adu", label: "ADU type: interior conversions" },
+  adu_attached_addition: { component: "attached_addition", label: "ADU type: attached additions" },
+  adu_all_types: { label: "All ADU types (detached plus garage and interior conversions and attached additions, summed draw by draw)" },
+};
+
 function scenarioBlock(run: AnyRec, key: string): AnyRec | null {
   if (key === "single_stair_scenario") return run.single_stair_scenario ?? null;
   if (key === "approval_clock") return run.approval_clock_scenario ?? null;
+  const t = ADU_TYPE_LINES[key];
+  if (t) {
+    const v = run.adu_types_variant as AnyRec | undefined;
+    const f = t.component ? v?.components?.[t.component]?.five_year_total : v?.all_types_five_year_total;
+    if (!f) return null;
+    return { label: t.label, method: String(v!.method ?? ""), increment_vs_baseline: { five_year_total: f }, adu_type_line: true,
+      what_if: "From the ADU-types variant (D-076, E-053), not the contest benchmark.",
+      source_path: t.component ? `adu_types_variant.components.${t.component}.five_year_total` : "adu_types_variant.all_types_five_year_total" };
+  }
   return (run.scenarios as AnyRec[] | undefined)?.find((s) => s.scenario === key) ?? null;
 }
 
@@ -264,8 +283,9 @@ function separateLines(run: AnyRec, c: ChoiceConfig, sc: AnyRec): SeparateLine[]
     const f = q3(b?.increment_vs_baseline?.five_year_total);
     if (b && f) out.push({ id: k, label: k === "approval_clock" ? "14-day deemed approval of ADU permits" : String(b.label ?? k), five_year: f, note: String(b.what_if ?? b.label ?? ""),
       steps: [
-        { label: "This figure: added homes over five years from this clause alone, relative to current law", value: rangeText(f), source: `run JSON ${k === "approval_clock" ? "approval_clock_scenario" : k}.increment_vs_baseline.five_year_total` },
-        ...(typeof b.label === "string" ? [{ label: "Clause", value: b.label }] : []),
+        { label: ADU_TYPE_LINES[k] ? "This figure: added ADUs of this kind over five years, relative to current law" : "This figure: added homes over five years from this clause alone, relative to current law", value: rangeText(f),
+          source: typeof b.source_path === "string" ? `run JSON ${b.source_path}` : `run JSON ${k === "approval_clock" ? "approval_clock_scenario" : k}.increment_vs_baseline.five_year_total` },
+        ...(typeof b.label === "string" && !b.adu_type_line ? [{ label: "Clause", value: b.label }] : []),
         ...(typeof b.method === "string" ? [{ label: "Method", value: b.method }] : []),
         ...(typeof b.parameters_file === "string" ? [{ label: "Parameters", value: b.parameters_file }] : []),
       ] });
