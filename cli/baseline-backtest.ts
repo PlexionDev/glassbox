@@ -314,7 +314,12 @@ async function main(): Promise<void> {
   };
 
   // E-121: the cycle drift on top of the (production or --anchor) anchor; weight 0 and no share pull when there is none.
-  const cycleFile = values["cycle-drift"] ? JSON.parse(readFileSync(values["cycle-drift"], "utf8")) as { by_origin?: Record<string, Record<string, number>>; all?: Record<string, number> } : undefined;
+  // E-143 (D-183): an optional "shape" { kind: "level", max_years: Y } makes the drift a flat level shift capped at Y years.
+  const cycleFile = values["cycle-drift"] ? JSON.parse(readFileSync(values["cycle-drift"], "utf8")) as { by_origin?: Record<string, Record<string, number>>; all?: Record<string, number>; shape?: { kind: string; max_years: number } } : undefined;
+  if (cycleFile?.shape && !(cycleFile.shape.kind === "level" && Number.isInteger(cycleFile.shape.max_years) && cycleFile.shape.max_years >= 1)) {
+    throw new Error('--cycle-drift: shape must be { "kind": "level", "max_years": <integer >= 1> }');
+  }
+  const cycleShape = cycleFile?.shape ? { kind: "level" as const, maxYears: cycleFile.shape.max_years } : undefined;
   if (cycleFile) for (const m of [...Object.values(cycleFile.by_origin ?? {}), ...(cycleFile.all ? [cycleFile.all] : [])]) {
     for (const [g, x] of Object.entries(m)) if (typeof x !== "number" || !Number.isFinite(x)) throw new Error(`--cycle-drift: drift for ${g} is not a finite number`);
   }
@@ -324,7 +329,7 @@ async function main(): Promise<void> {
     const m = cycleFile.by_origin?.[String(origin)] ?? cycleFile.all;
     if (!m) throw new Error(`--cycle-drift ${values["cycle-drift"]}: no drift for origin ${origin}`);
     if (a?.drift) throw new Error("--cycle-drift: the anchor already has a drift (E-105 C2); not combined");
-    return { ...(a ?? { weight: 0, poolingK: 0 }), drift: (g: string) => m[g] ?? 0 };
+    return { ...(a ?? { weight: 0, poolingK: 0 }), drift: (g: string) => m[g] ?? 0, ...(cycleShape ? { driftShape: cycleShape } : {}) };
   };
 
   const actual = new Map<string, number>();
@@ -665,7 +670,7 @@ async function main(): Promise<void> {
     start_level: values["start-level"] ?? "yaml", damping: values.damping ?? "yaml", shock_scale: values["shock-scale"] ?? 1, origins: ORIGINS,
     ...(CENTRE !== "mean" ? { centre: CENTRE } : {}),
     ...(anchorFile ? { anchor: values.anchor ? { file: values.anchor, sha256: sha256(values.anchor), settings: anchorFile } : { source: "assumptions/baseline.yaml anchor_* (production)", settings: anchorFile } } : {}),
-    ...(cycleFile ? { cycle_drift: { file: values["cycle-drift"], sha256: sha256(values["cycle-drift"]!) } } : {}),
+    ...(cycleFile ? { cycle_drift: { file: values["cycle-drift"], sha256: sha256(values["cycle-drift"]!), ...(cycleShape ? { shape: cycleFile.shape } : {}) } } : {}),
     ...(BUILDER ? { builder_rule: { file: values["builder-rule"], sha256: sha256(values["builder-rule"]!), threshold_points: BUILDER.threshold_points, cut: BUILDER.cut } } : {}),
     calibration, ...(calibration ? { independence, pools } : {}),
     ...(mf ? { metro_first: { ...mf.meta, band_fallbacks_without_pool_errors: mf.fallbacks, k_by_fold_counts: Object.fromEntries([...Map.groupBy([...mf.folds.values()], (x) => x.k)].sort((a, b) => a[0] - b[0]).map(([k, xs]) => [k, xs.length])), k_by_origin: Object.fromEntries(ORIGINS.map((o) => [o, Object.fromEntries([...Map.groupBy([...mf!.folds].filter(([key]) => key.startsWith(`${o}|`)).map(([, x]) => x), (x) => x.k)].map(([k, xs]) => [k, xs.length]))])) } } : {}),
