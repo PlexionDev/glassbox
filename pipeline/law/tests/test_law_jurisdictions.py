@@ -85,9 +85,9 @@ def test_ai_agent_rule_blocks_named_ai_crawlers_and_content_signals():
     g = J.access.Gate()
     g.robots_text["x.gov"] = txt
     import pytest
-    with pytest.raises(PermissionError, match="AI-agent rule"):
+    with pytest.raises(PermissionError, match="not checked"):  # the Gate itself refuses (test_the_gate_refuses_an_ai_blocked_url_itself)
         J.ai_guarded_download(g, "s", "https://x.gov/statutes/1", Path("/nonexistent"))
-    with pytest.raises(PermissionError, match="not read"):
+    with pytest.raises(PermissionError, match="not (read|checked)"):
         J.ai_guarded_download(J.access.Gate(), "s", "https://y.gov/a", Path("/nonexistent"))
 
 
@@ -105,7 +105,9 @@ def test_no_editorial_note_or_site_text_in_any_stored_snapshot():
         snap = json.loads((latest.parent / json.loads(latest.read_text())["snapshot"]).read_text())
         bad += [f"{s['id']}: {guard.forbidden(s['text'])!r}" for s in snap["records"]["statute_section"] if guard.forbidden(s["text"])]
         # a section cut mid-sentence (its closing cross-reference lost) ends on a dangling phrase
-        bad += [f"{s['id']}: ends mid-sentence" for s in snap["records"]["statute_section"] if re.search(r"(pursuant to|ascribed to it in)\s*$", s["text"])]
+        bad += [f"{s['id']}: ends mid-sentence" for s in snap["records"]["statute_section"] if re.search(r"(pursuant to|ascribed to it in|\b(under|to|of|and|or|ORS|NRS)|,)\s*$", s["text"])]
+        # a heading that starts lowercase, with '(' or ',' is a wrapped cross-reference taken for a section
+        bad += [f"{s['id']}: heading {s['heading'][:30]!r}" for s in snap["records"]["statute_section"] if re.match(r"[a-z,]", s.get("heading") or "") and not re.match(r"through .* reserved", s.get("heading") or "")]
     assert bad == [], bad[:10]
 
 
@@ -160,3 +162,21 @@ def test_every_resumable_note_is_also_a_cut_marker():
     from pipeline.law import guard
     for alt in ["Revisor's Note", "Revisor’s Note", "Effective date note"]:
         assert guard.RESUMABLE.match(alt) and guard.CUT_MARKER.search(alt), alt
+
+
+def test_trailing_headings_one_word_and_with_numbers_are_removed():
+    from pipeline.law import guard
+    for tail in ("LAND", "APPEALS", "OR MORE BUT LESS THAN 700,000"):
+        assert guard.clean(f"278.0259 Rule.\n(1) Text here.\n{tail}") == "278.0259 Rule.\n(1) Text here.", tail
+    assert guard.clean("Text.\nLast updated October 1, 2026 at 3:12 PM") == "Text." and guard.clean("Text.\nPage No. 3") == "Text."
+
+
+def test_the_gate_refuses_an_ai_blocked_url_itself():
+    import pytest
+    g = J.access.Gate()
+    src = {"id": "s", "hosts": ["x.gov"]}
+    g.cleared["s"] = {"src": src, "entry": {}}
+    txt = "User-agent: *\nAllow: /\n\nUser-agent: ClaudeBot\nDisallow: /\n"
+    g.robots["x.gov"], g.robots_text["x.gov"] = J.access.parse_robots(txt), txt
+    with pytest.raises(PermissionError, match="AI-agent rule"):
+        g.allowed("s", "https://x.gov/statutes/1")

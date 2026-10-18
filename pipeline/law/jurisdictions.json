@@ -513,7 +513,8 @@
      "id": "NRS-278",
      "code": "NRS",
      "url": "https://www.leg.state.nv.us/NRS/NRS-278.html",
-     "split": "^NRS (278\\.\\d+)\\s+([A-Z“\\\"].+)$"
+     "split": "^NRS (278\\.\\d+)\\s+([A-Z“\\\"].+)$",
+     "trailing": "^[A-Z][A-Za-z ,'&-]{2,80}$"
     }
    ]
   },
@@ -625,7 +626,7 @@
      "id": "ORS-197",
      "code": "ORS",
      "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors197.html",
-     "split": "^(197\\.\\d+)(?:\\s+(.+))?$"
+     "split": "^(197\\.\\d+)(?:\\s+([A-Z\\[“\\\"].+))?$"
     }
    ]
   },

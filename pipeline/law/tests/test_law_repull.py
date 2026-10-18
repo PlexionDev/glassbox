@@ -156,3 +156,8 @@ def test_trailing_heading_keeps_closing_cross_references():
     assert guard.clean("(e) Filing a certificate of amendment pursuant to\nNRS 278.473 .").endswith("NRS 278.473 .")
     assert guard.clean("A term has the meaning ascribed to it in\nKRS 100.111.").endswith("KRS 100.111.")
     assert guard.clean("197.065 Matters.\n(1) Text here.\nADVISORY COMMITTEES") == "197.065 Matters.\n(1) Text here."
+
+
+def test_recheck_with_no_source_fails():
+    with pytest.raises(repull.RecheckFailed):
+        repull.recheck({"abbr": "ZZ", "adapter": "generic", "source": "none"}, {"sources": []}, _Gate({}), [])

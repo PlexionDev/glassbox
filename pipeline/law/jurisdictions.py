@@ -142,13 +142,14 @@ def cmd_review(date: str, only: set[str] | None) -> int:
             try:
                 txt = gate.read_robots(host)
                 gate.robots[host] = access.parse_robots(txt)
+                gate.robots_text[host] = txt
                 rec["hosts"][host] = {"robots_sha256": access.sha256_text(txt), "robots_quote": robots_quote(txt),
                                       "allows_home": access.robots_allows(gate.robots[host], f"https://{host}/")}
             except Exception as exc:  # unreadable robots: nothing else is fetched from this host
                 rec["hosts"][host] = {"error": f"{type(exc).__name__}: {exc}"[:300]}
         home = src.get("home") or f"https://{src['hosts'][0]}/"
         h = urlparse(home).netloc
-        if h in gate.robots and access.robots_allows(gate.robots[h], home):
+        if h in gate.robots and access.robots_allows(gate.robots[h], home) and not access.ai_agent_block(gate.robots_text.get(h, ""), [home]):
             try:
                 try:
                     page = gate._get(home, None).decode("utf-8", "replace")
@@ -166,8 +167,8 @@ def cmd_review(date: str, only: set[str] | None) -> int:
                     if urlparse(u).netloc in src["hosts"] and urlparse(u).scheme == "https" and (TERMS_LINK.search(label) or (TERMS_LINK.search(urlparse(u).path) and not u.lower().endswith(".pdf"))) and u not in links:
                         links.append(u)
                 for u in links[:4]:
-                    if not access.robots_allows(gate.robots[urlparse(u).netloc], u):
-                        rec["terms_pages"].append({"url": u, "robots": "disallowed"})
+                    if not access.robots_allows(gate.robots[urlparse(u).netloc], u) or access.ai_agent_block(gate.robots_text.get(urlparse(u).netloc, ""), [u]):
+                        rec["terms_pages"].append({"url": u, "robots": "disallowed (project User-Agent or AI-agent rule)"})
                         continue
                     try:
                         t = access.visible_text(gate._get(u, None).decode("utf-8", "replace"))
@@ -265,6 +266,10 @@ def split_sections(lines: list[str], doc: dict) -> list[dict]:
             s["lines"] = s["lines"][:k]
         if scope and not scope.search(s["section"]):
             continue
+        if doc.get("trailing"):  # a format's own subheading lines left at a section's end (e.g. NRS 'Parcel Maps')
+            tr = re.compile(doc["trailing"])
+            while len(s["lines"]) > 1 and tr.match(s["lines"][-1]):
+                s["lines"] = s["lines"][:-1]
         s["lines"] = guard.clean("\n".join(s["lines"]), f"{doc['id']} {s['section']}").split("\n")  # editorial notes and site text are not statute text
         if CHROME.search("\n".join(s["lines"])):
             raise ValueError(f"{doc['id']} {s['section']}: site text or annotations inside the section ({CHROME.search(chr(10).join(s['lines'])).group(0)!r}); add an 'end' pattern")
@@ -355,13 +360,7 @@ def build_snapshot(j: dict, sources_doc: dict, date: str, fetched: dict, ref_fet
 
 
 def ai_guarded_download(gate: access.Gate, src_id: str, url: str, dest: Path) -> dict:
-    """gate.download, refused by the AI-agent rule for this URL (every download: planned, followed or reference)."""
-    host = urlparse(url).netloc
-    if host not in gate.robots_text:
-        raise PermissionError(f"{url}: robots of {host} not read in this run")
-    block = ai_agent_block(gate.robots_text[host], [url])
-    if block:
-        raise PermissionError(f"{url}: AI-agent rule: {'; '.join(block)}")
+    """gate.download: access.Gate.allowed applies the AI-agent rule to every download (planned, followed, reference)."""
     return gate.download(src_id, url, dest)
 
 

@@ -172,7 +172,10 @@ def recheck(j: dict, sources_doc: dict, gate: access.Gate, urls: list[str]) -> l
       - the AI-agent rule blocking any URL the re-pull will fetch (the last acquisition's URLs and the planned ones).
     Raises RecheckFailed when the files cannot be read, and lets bandwidth stops through (the pass is deferred)."""
     reasons = []
-    for src in sources_of(j, sources_doc):
+    srcs = sources_of(j, sources_doc)
+    if not srcs:
+        raise RecheckFailed(f"{j['abbr']}: no source in pipeline/law/sources.json to re-check")
+    for src in srcs:
         try:
             gate.check(src)  # robots and terms, as at every acquisition
         except bandwidth.BandwidthStop:
@@ -226,7 +229,8 @@ def write_snapshot(st: str, date: str, snap: dict, prov: dict | None = None) -> 
         raise FileExistsError(f"{out}/snapshot.json exists: a dated snapshot is never overwritten")
     out.mkdir(parents=True, exist_ok=True)
     body = dumps(snap)
-    (out / "snapshot.json").write_text(body)
+    with open(out / "snapshot.json", "x") as f:  # exclusive create: two runs cannot both write one date
+        f.write(body)
     if prov is not None:
         (out / "provenance.json").write_text(dumps(prov))
     (LAW / st / "latest.json").write_text(dumps({"snapshot_date": date, "snapshot": f"{date}/snapshot.json", "snapshot_sha256": sha(body)}))
