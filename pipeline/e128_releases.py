@@ -335,7 +335,7 @@ def cmd_score() -> None:
     cohorts = R.load_cohorts(R.ALL_STATES)
     v1 = V1
     before = R.holdout(cohorts, False, v1, {b: 0.0 for b in BANDS})
-    cand = R.holdout(cohorts, True, v1, {})
+    cand = R.holdout(cohorts, True, v1, {}, "free3")
     prod = R.fit_pooled(cohorts, R.ALL_STATES)
     out = {"id": "E-128", "decision": "D-158", "scored_states": [ABBR[s] for s in VALIDATION_STATES],
            "before_mechanism": before["mechanism"], "candidate_mechanism": cand["mechanism"], "cohorts": {},

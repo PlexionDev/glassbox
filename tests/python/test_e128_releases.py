@@ -69,3 +69,25 @@ def test_humming_release_rows_use_holdout_ranges():
     assert row["status_80"] == "met" and row["status_50"] == "met" and row["ci95_80"][0] is not None
     (old,) = H.release_rows({"cohorts": rel["cohorts"]})
     assert old["coverage_50"] is None and old["coverage_80"] == 0.5
+
+
+def test_sym2_shape_is_symmetric_and_recentred():
+    # E-132 (D-166): two-parameter symmetric relative triangle; the combined draws' median is recentred on mu
+    d = R._sym([0.0, 0.0], 0.02)
+    assert abs(d["mode"] - 0.02) < 1e-12 and abs((d["max"] - d["mode"]) - (d["mode"] - d["min"])) < 1e-12
+    rows = {"65_74_to_75_84": [], "75_plus_to_85_plus": []}
+    for s, shift in (("A", 0.03), ("B", 0.07), ("C", 0.05)):
+        for i in range(30):
+            jitter = 0.03 * ((i % 7) - 3) / 3
+            base = R.retention("65_74_to_75_84", R.REFERENCE, None)
+            rows["65_74_to_75_84"].append({"geoid": f"{s}{i}", "state": s, "o10": 10000, "o20": round(10000 * base * math.exp(shift + jitter)), "w": None})
+            base = R.retention("75_plus_to_85_plus", R.REFERENCE, 0.6)
+            rows["75_plus_to_85_plus"].append({"geoid": f"{s}{i}", "state": s, "o10": 10000, "o20": round(10000 * base * math.exp(jitter)), "w": 0.6})
+    f = R.fit_pooled(rows, ["A", "B", "C"], "sym2")
+    for b in ("65_74", "75_84", "85_plus"):
+        r = f["rates"][b]
+        assert abs((r["max"] - r["mode"]) - (r["mode"] - r["min"])) < 1e-9
+    fit = f["components"]["65_74_to_75_84"]["fit"]
+    assert fit["converged"] and "recentre_multiplier" in fit
+    m = R.model_errors("65_74_to_75_84", f["rates"], f["county_sd"], None, kx=30, kz=15)
+    assert abs(R.quantile(m, 0.5) - f["components"]["65_74_to_75_84"]["mu"]) < 0.002

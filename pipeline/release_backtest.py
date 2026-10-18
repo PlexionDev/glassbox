@@ -222,9 +222,27 @@ def _bisect(f, target: float, lo: float = 0.0, hi: float = 3.0) -> float:
     return (lo + hi) / 2
 
 
-def fit_pooled(cohorts: dict[str, list[dict]], states: list[str]) -> dict:
-    """The E-128 pooled ranges fitted on the counties of `states` (see the module docstring)."""
-    out: dict = {"states": sorted(states), "components": {}}
+def _sym(theta: list[float], ref: float) -> dict:
+    """E-132 two-parameter relative triangular: mode b = exp(t0), half-width h = logistic(t1) in (0, 1); min = b (1 - h), max = b (1 + h)."""
+    b, h = math.exp(theta[0]), 1 / (1 + math.exp(-theta[1]))
+    return {"min": b * (1 - h) * ref, "mode": b * ref, "max": b * (1 + h) * ref}
+
+
+# Shape used when production's pooled mechanism is on (any county scale > 0): E-128's free three-parameter shape was
+# rejected (D-158); E-132 (D-166) tests the two-parameter symmetric shape with a recentred county term.
+PRODUCTION_SHAPE = "sym2"
+
+
+def fit_pooled(cohorts: dict[str, list[dict]], states: list[str], shape: str = "free3") -> dict:
+    """Pooled ranges fitted on the counties of `states` (see the module docstring).
+    shape "free3" (E-128): relative (min, mode, max) free, fitted to five quantiles from one start, no recentring.
+    shape "sym2" (E-132, D-166): symmetric relative triangular (mode, half-width), two parameters fitted to the same five
+    quantiles; then the mode is rescaled (half-width kept) so the median of the combined draws (shared x county term)
+    equals mu; loss and convergence are recorded."""
+    if shape not in ("free3", "sym2"):
+        raise ValueError(shape)
+    rel = _rel if shape == "free3" else _sym
+    out: dict = {"states": sorted(states), "shape": shape, "components": {}}
     dists: dict = {}
     sd: dict = {}
     for cohort in POOLED_COHORTS:
@@ -236,12 +254,18 @@ def fit_pooled(cohorts: dict[str, list[dict]], states: list[str]) -> dict:
         target = [comp["mu"] + shared_sd * st.NormalDist().inv_cdf(p) for p in P5]
         def build(theta, first=first, second=second, cohort=cohort):
             if cohort == "65_74_to_75_84":
-                return {first: _rel(theta, REFERENCE[first]), second: _rel(theta, REFERENCE[second])}
-            return {first: dists[first], second: _rel(theta, REFERENCE[second])}
+                return {first: rel(theta, REFERENCE[first]), second: rel(theta, REFERENCE[second])}
+            return {first: dists[first], second: rel(theta, REFERENCE[second])}
         def loss(theta, build=build, cohort=cohort, w_med=w_med, target=target):
             m = model_errors(cohort, build(theta), {}, w_med, kx=40)
             return sum((quantile(m, p) - t) ** 2 for p, t in zip(P5, target))
-        theta = _nelder_mead(loss, [0.0, 0.0, -1.0])
+        theta = _nelder_mead(loss, [0.0, 0.0, -1.0] if shape == "free3" else [0.0, -2.0])
+        fit_info = {"loss": loss(theta), "theta": theta}
+        if shape == "sym2":  # convergence check: a second start must land on the same fit
+            theta2 = _nelder_mead(loss, [-0.2, -1.0])
+            fit_info |= {"second_start_loss": loss(theta2), "converged": abs(loss(theta2) - fit_info["loss"]) < 1e-6 + 0.01 * fit_info["loss"]}
+            if loss(theta2) < fit_info["loss"]:
+                theta, fit_info["loss"] = theta2, loss(theta2)
         dists.update(build(theta))
         resid = comp["resid"]
         width = wquantile([x for x, _ in resid], [v for _, v in resid], 0.9) - wquantile([x for x, _ in resid], [v for _, v in resid], 0.1)
@@ -250,7 +274,21 @@ def fit_pooled(cohorts: dict[str, list[dict]], states: list[str]) -> dict:
             sd.update({first: s, second: s})
         else:
             sd[second] = _bisect(lambda s: _county_width(cohort, dists, {first: sd[first], second: s}, w_med), width)
-        out["components"][cohort] = {"mu": comp["mu"], "tau2_between": comp["tau2"], "sigma2_within": comp["within"], "var_mu": comp["var_mu"],
+        if shape == "sym2":  # recentre: the combined draws' median equals mu (the county term is not centred on the median)
+            band_ref = [first, second] if cohort == "65_74_to_75_84" else [second]
+            base = {b: dict(dists[b]) for b in band_ref}
+            def med(k, base=base, cohort=cohort, w_med=w_med):
+                trial = {**dists, **{b: {x: v * k for x, v in base[b].items()} for b in base}}
+                return quantile(model_errors(cohort, trial, sd, w_med, kx=30, kz=15), 0.5)
+            lo, hi = 0.5, 2.0  # a larger rate multiplier lowers retention, so med() falls in k
+            for _ in range(40):
+                mid = (lo + hi) / 2
+                lo, hi = (mid, hi) if med(mid) > comp["mu"] else (lo, mid)
+            k = (lo + hi) / 2
+            for b in base:
+                dists[b] = {x: v * k for x, v in base[b].items()}
+            fit_info["recentre_multiplier"] = k
+        out["components"][cohort] = {"fit": fit_info, "mu": comp["mu"], "tau2_between": comp["tau2"], "sigma2_within": comp["within"], "var_mu": comp["var_mu"],
                                      "state_means": comp["means"], "counties": comp["n"], "shared_target_quantiles": dict(zip(map(str, P5), target)),
                                      "within_residual_p10_p90_width": width, "w_median": w_med}
     out["rates"] = dists
@@ -280,7 +318,7 @@ def production_ranges(path: Path = ROOT / "assumptions/demographics.yaml") -> tu
     return dists, sd
 
 
-def holdout(cohorts: dict[str, list[dict]], pooled: bool, dists: dict, sd: dict) -> dict:
+def holdout(cohorts: dict[str, list[dict]], pooled: bool, dists: dict, sd: dict, shape: str = PRODUCTION_SHAPE) -> dict:
     """Ranges for the four fresh states: leave-one-state-out refits of the pooled mechanism, or production as it is."""
     out: dict = {"mechanism": ("pooled (E-128): rates and county terms refitted without the scored state (the other five of PA, NH, FL, OH, MN, AZ)"
                                if pooled else "production's rates as they are (none set from these states); no county term"),
@@ -289,7 +327,7 @@ def holdout(cohorts: dict[str, list[dict]], pooled: bool, dists: dict, sd: dict)
         out["cohorts"][cohort] = []
     for h in VALIDATION_STATES:
         if pooled:
-            f = fit_pooled(cohorts, [s for s in ALL_STATES if s != h])
+            f = fit_pooled(cohorts, [s for s in ALL_STATES if s != h], shape)
             dd, ss = f["rates"], f["county_sd"]
             out["fits"][h] = {"rates": {b: {k: round(v, 5) for k, v in d.items()} for b, d in dd.items()}, "county_sd": {b: round(v, 4) for b, v in ss.items()}}
         else:
