@@ -282,6 +282,7 @@ def cmd_gates(exp: str) -> None:
     retro = load("retro_C0.json") + [{**r, "candidate": E.NAME} for r in load(f"retro_{exp}.json")]
     res = E.evaluate(load("bt_prod.json"), load(f"bt_{exp}.json"), load("hr_prod.json"), load(f"hr_{exp}.json"), retro)
     res["retrocasts"][exp] = res["retrocasts"].pop(E.NAME)
+    res["retrocasts"]["mean_is_over_actual"][exp] = res["retrocasts"]["mean_is_over_actual"].pop(E.NAME)
     heads = {}
     for n in ["before", exp]:
         for s in HEAD_STATES:
