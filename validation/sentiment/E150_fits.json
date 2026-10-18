@@ -1,0 +1,119 @@
+{
+ "id": "E-150",
+ "description": "Fits per scored origin over held-out states (pooled summaries only, D-157).",
+ "grid": [
+  -1.0,
+  1.0,
+  0.005
+ ],
+ "shape": {
+  "kind": "level",
+  "max_years": 2
+ },
+ "covered_origins": [
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024
+ ],
+ "scored_origins": [
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024
+ ],
+ "folds": {
+  "2018": {
+   "gamma_min_median_max": [
+    -0.05,
+    -0.05,
+    0.0
+   ],
+   "n_fit_rows_median": 49.0,
+   "any_at_grid_edge": false,
+   "states_without_signal": 0,
+   "mean_abs_level": 0.0114
+  },
+  "2019": {
+   "gamma_min_median_max": [
+    -0.015,
+    -0.015,
+    -0.005
+   ],
+   "n_fit_rows_median": 147.0,
+   "any_at_grid_edge": false,
+   "states_without_signal": 0,
+   "mean_abs_level": 0.00528
+  },
+  "2020": {
+   "gamma_min_median_max": [
+    -0.015,
+    -0.015,
+    0.01
+   ],
+   "n_fit_rows_median": 245.0,
+   "any_at_grid_edge": false,
+   "states_without_signal": 0,
+   "mean_abs_level": 0.00951
+  },
+  "2021": {
+   "gamma_min_median_max": [
+    -0.015,
+    0.0,
+    0.01
+   ],
+   "n_fit_rows_median": 343.0,
+   "any_at_grid_edge": false,
+   "states_without_signal": 0,
+   "mean_abs_level": 0.00091
+  },
+  "2022": {
+   "gamma_min_median_max": [
+    -0.01,
+    0.0,
+    0.01
+   ],
+   "n_fit_rows_median": 441.0,
+   "any_at_grid_edge": false,
+   "states_without_signal": 0,
+   "mean_abs_level": 0.00026
+  },
+  "2023": {
+   "gamma_min_median_max": [
+    -0.01,
+    -0.005,
+    0.01
+   ],
+   "n_fit_rows_median": 539.0,
+   "any_at_grid_edge": false,
+   "states_without_signal": 0,
+   "mean_abs_level": 0.00241
+  },
+  "2024": {
+   "gamma_min_median_max": [
+    -0.01,
+    -0.005,
+    0.01
+   ],
+   "n_fit_rows_median": 635.0,
+   "any_at_grid_edge": false,
+   "states_without_signal": 0,
+   "mean_abs_level": 0.00517
+  }
+ },
+ "production_setting": {
+  "gamma": 0.005,
+  "a_discarded": -0.112726,
+  "xbar": 0.000366,
+  "sd": 0.136766,
+  "n": 746,
+  "at_grid_edge": false
+ }
+}

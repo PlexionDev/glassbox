@@ -1,0 +1,80 @@
+{
+ "id": "E-147",
+ "description": "Fits per scored origin over held-out states (pooled summaries only, D-157).",
+ "grid": [
+  -1.0,
+  1.0,
+  0.005
+ ],
+ "shape": {
+  "kind": "level",
+  "max_years": 2
+ },
+ "covered_origins": [
+  2020,
+  2021,
+  2022,
+  2023,
+  2024
+ ],
+ "scored_origins": [
+  2021,
+  2022,
+  2023,
+  2024
+ ],
+ "folds": {
+  "2021": {
+   "gamma_min_median_max": [
+    -0.01,
+    -0.01,
+    -0.005
+   ],
+   "n_fit_rows_median": 49.0,
+   "any_at_grid_edge": false,
+   "states_without_signal": 0,
+   "mean_abs_level": 0.0078
+  },
+  "2022": {
+   "gamma_min_median_max": [
+    0.015,
+    0.025,
+    0.05
+   ],
+   "n_fit_rows_median": 147.0,
+   "any_at_grid_edge": false,
+   "states_without_signal": 0,
+   "mean_abs_level": 0.02762
+  },
+  "2023": {
+   "gamma_min_median_max": [
+    0.05,
+    0.055,
+    0.065
+   ],
+   "n_fit_rows_median": 245.0,
+   "any_at_grid_edge": false,
+   "states_without_signal": 0,
+   "mean_abs_level": 0.06609
+  },
+  "2024": {
+   "gamma_min_median_max": [
+    0.065,
+    0.07,
+    0.07
+   ],
+   "n_fit_rows_median": 341.0,
+   "any_at_grid_edge": false,
+   "states_without_signal": 0,
+   "mean_abs_level": 0.0551
+  }
+ },
+ "production_setting": {
+  "gamma": 0.07,
+  "a_discarded": -0.148,
+  "xbar": 0.094516,
+  "sd": 0.027888,
+  "n": 446,
+  "at_grid_edge": false
+ }
+}

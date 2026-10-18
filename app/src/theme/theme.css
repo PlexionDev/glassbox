@@ -128,3 +128,13 @@ select { font: inherit; padding: 2px var(--space-1); }
 .about-labels { margin-top: var(--space-4); }
 .about-labels summary { font-weight: 600; cursor: pointer; }
 .about-labels .data-table td { vertical-align: top; font-size: var(--font-size-small); }
+
+/* Market pulse (D-193; neutral placeholder styling) */
+.pulse-label { font-size: var(--font-size-note); }
+.pulse-control { display: inline-flex; gap: var(--space-2); align-items: center; margin: var(--space-2) 0; }
+.pulse-readings { display: grid; gap: var(--space-2); margin: var(--space-2) 0; }
+.pulse-reading dt { font-weight: 600; }
+.pulse-reading dd { margin: 0; font-variant-numeric: tabular-nums; }
+.pulse-meta { display: block; font-size: var(--font-size-small); color: var(--color-muted); }
+.pulse-metro { border-top: 1px solid var(--color-line); padding-top: var(--space-2); }
+.pulse-sources { padding-left: var(--space-5); }

@@ -1,0 +1,114 @@
+{
+ "id": "E-151",
+ "decision_record": "D-193",
+ "rule": "validation/experiments.json E-151 (fixed before counting)",
+ "national_units_permitted_thousands": {
+  "2000": 1612.4,
+  "2001": 1638.6,
+  "2002": 1751.5,
+  "2003": 1889.2,
+  "2004": 2070.1,
+  "2005": 2155.3,
+  "2006": 1838.9,
+  "2007": 1398.4,
+  "2008": 905.4,
+  "2009": 583.0,
+  "2010": 604.6,
+  "2011": 624.1,
+  "2012": 829.7,
+  "2013": 990.8,
+  "2014": 1047.8,
+  "2015": 1184.2,
+  "2016": 1206.6,
+  "2017": 1282.0,
+  "2018": 1326.5,
+  "2019": 1383.5,
+  "2020": 1469.4,
+  "2021": 1714.6,
+  "2022": 1651.1,
+  "2023": 1483.3,
+  "2024": 1448.8,
+  "2025": 1402.4
+ },
+ "turning_points_from_2000": [
+  [
+   2000,
+   "trough"
+  ],
+  [
+   2005,
+   "peak"
+  ],
+  [
+   2009,
+   "trough"
+  ],
+  [
+   2021,
+   "peak"
+  ]
+ ],
+ "sources": {
+  "nyfed_sce": {
+   "first_full_signal_year": 2014,
+   "last_year": 2025,
+   "C1_bust_start_years_covered": 0,
+   "C2_complete_cycles": 0,
+   "turning_points": [
+    [
+     2014,
+     "trough"
+    ],
+    [
+     2021,
+     "peak"
+    ]
+   ],
+   "feasible": false
+  },
+  "wikimedia_pageviews": {
+   "first_full_signal_year": 2016,
+   "last_year": 2025,
+   "C1_bust_start_years_covered": 0,
+   "C2_complete_cycles": 0,
+   "turning_points": [
+    [
+     2016,
+     "trough"
+    ],
+    [
+     2021,
+     "peak"
+    ]
+   ],
+   "feasible": false
+  },
+  "indeed_hiring_lab": {
+   "first_full_signal_year": 2021,
+   "last_year": 2025,
+   "C1_bust_start_years_covered": 0,
+   "C2_complete_cycles": 0,
+   "turning_points": [
+    [
+     2021,
+     "peak"
+    ]
+   ],
+   "feasible": false
+  },
+  "census_household_pulse": {
+   "first_full_signal_year": 2021,
+   "last_year": 2024,
+   "C1_bust_start_years_covered": 0,
+   "C2_complete_cycles": 0,
+   "turning_points": [
+    [
+     2021,
+     "peak"
+    ]
+   ],
+   "feasible": false
+  }
+ },
+ "decision": "No source passes; no cycle test is designed or run. nyfed_sce: C1 0/3, C2 0/2; wikimedia_pageviews: C1 0/3, C2 0/2; indeed_hiring_lab: C1 0/3, C2 0/2; census_household_pulse: C1 0/3, C2 0/2"
+}

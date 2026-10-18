@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 const BASE = import.meta.env.BASE_URL;
-const LINKS: [string, string][] = [["", "Guided answer"], ["compare/", "Compare reforms"], ["chamber/", "Chamber view"], ["map/", "District map"]];
+const LINKS: [string, string][] = [["", "Guided answer"], ["compare/", "Compare reforms"], ["chamber/", "Chamber view"], ["map/", "District map"], ["pulse/", "Market pulse (context)"]];
 
 export function Shell({ children }: { children: ReactNode }) {
   return (

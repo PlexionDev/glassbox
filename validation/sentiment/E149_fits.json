@@ -1,0 +1,119 @@
+{
+ "id": "E-149",
+ "description": "Fits per scored origin over held-out states (pooled summaries only, D-157).",
+ "grid": [
+  -1.0,
+  1.0,
+  0.005
+ ],
+ "shape": {
+  "kind": "level",
+  "max_years": 2
+ },
+ "covered_origins": [
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024
+ ],
+ "scored_origins": [
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024
+ ],
+ "folds": {
+  "2018": {
+   "gamma_min_median_max": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "n_fit_rows_median": 49.0,
+   "any_at_grid_edge": false,
+   "states_without_signal": 0,
+   "mean_abs_level": 0.0
+  },
+  "2019": {
+   "gamma_min_median_max": [
+    -0.005,
+    0.0,
+    0.005
+   ],
+   "n_fit_rows_median": 147.0,
+   "any_at_grid_edge": false,
+   "states_without_signal": 0,
+   "mean_abs_level": 0.00241
+  },
+  "2020": {
+   "gamma_min_median_max": [
+    0.01,
+    0.01,
+    0.015
+   ],
+   "n_fit_rows_median": 245.0,
+   "any_at_grid_edge": false,
+   "states_without_signal": 0,
+   "mean_abs_level": 0.01665
+  },
+  "2021": {
+   "gamma_min_median_max": [
+    0.005,
+    0.01,
+    0.015
+   ],
+   "n_fit_rows_median": 343.0,
+   "any_at_grid_edge": false,
+   "states_without_signal": 0,
+   "mean_abs_level": 0.02861
+  },
+  "2022": {
+   "gamma_min_median_max": [
+    0.01,
+    0.015,
+    0.015
+   ],
+   "n_fit_rows_median": 441.0,
+   "any_at_grid_edge": false,
+   "states_without_signal": 0,
+   "mean_abs_level": 0.00654
+  },
+  "2023": {
+   "gamma_min_median_max": [
+    0.015,
+    0.02,
+    0.02
+   ],
+   "n_fit_rows_median": 539.0,
+   "any_at_grid_edge": false,
+   "states_without_signal": 0,
+   "mean_abs_level": 0.02206
+  },
+  "2024": {
+   "gamma_min_median_max": [
+    -0.005,
+    0.0,
+    0.0
+   ],
+   "n_fit_rows_median": 635.0,
+   "any_at_grid_edge": false,
+   "states_without_signal": 0,
+   "mean_abs_level": 4e-05
+  }
+ },
+ "production_setting": {
+  "gamma": -0.01,
+  "a_discarded": -0.114644,
+  "xbar": -0.163644,
+  "sd": 0.203191,
+  "n": 746,
+  "at_grid_edge": false
+ }
+}

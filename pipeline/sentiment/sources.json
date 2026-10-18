@@ -1,0 +1,154 @@
+{
+  "note": "Sentiment and intentions data family (D-193; Paul, 2026-10-18). Separate from the closed cycle series. Terms and robots for each usable source were re-read on 2026-10-18 BEFORE any data download and are recorded here; pipeline/sentiment/acquire.py re-checks both at run time through pipeline/sentiment/access.py (a copy of the law corpus gate) (robots per URL; the reviewed terms excerpt's SHA-256 must match terms_page_sha256, or the run stops for a re-review). Every request goes through pipeline.http (project User-Agent only, no email; bandwidth limits of pipeline/bandwidth.yaml, D-190). Sources marked not_used or limited are never downloaded. Quotes are under 15 words.",
+  "sources": [
+    {
+      "id": "nyfed_sce",
+      "publisher": "Federal Reserve Bank of New York, Survey of Consumer Expectations (SCE), www.newyorkfed.org",
+      "what": "SCE core monthly chart data (frbny-sce-data.xlsx: median expected home price change one year ahead, from June 2013) and the SCE Housing Survey chart data (frbny_sce_housing_chartdata.xlsx: annual housing module from 2014: expected home prices, moving and buying plans)",
+      "hosts": ["www.newyorkfed.org"],
+      "access": "automated",
+      "terms_url": "https://www.newyorkfed.org/privacy/termsofuse",
+      "terms_anchor": "The New York Fed grants you a non-exclusive license",
+      "terms_end": "Prohibited Uses",
+      "terms_checked": "2026-10-18",
+      "terms_page_sha256": "4c3896a884afdf76c28cf564e1998ee5f24d9845884024a394f0d5c64d9d15a3",
+      "terms_summary": "Terms of Use (last updated 6/9/2023). Permits access \"manually or through an automated process or device\"; download, copy, distribute and \"create derivative works from the Content\". Conditions: keep source identifiers, label modifications, no endorsement implied, no use of New York Fed marks except to identify the source. SCE section: \"You may use SCE data posted by the New York Fed\" with a required attribution and disclaimer (attribution field). Matches Paul's reading: reproduction, distribution and derivative works allowed with the required attribution and no trademark use.",
+      "attribution": "Source: Survey of Consumer Expectations, ©2013-2020 Federal Reserve Bank of New York. The SCE data are available without charge at https://www.newyorkfed.org/microeconomics/sce and may be used subject to license terms posted there. The New York Fed disclaims any responsibility for this analysis and interpretation of Survey of Consumer Expectations data.",
+      "attribution_short": "Source: Survey of Consumer Expectations, New York Fed.",
+      "robots_url": "https://www.newyorkfed.org/robots.txt",
+      "robots_checked": "2026-10-18",
+      "robots_result": "'User-agent: *' disallows only /PrincipleInterest/ and two calendar PDFs under /research/economists/; the SCE download paths under /medialibrary/ are allowed for the project User-Agent.",
+      "rate": "pipeline.http and the Gate: at least 1 s between requests to the host; bandwidth limits of pipeline/bandwidth.yaml",
+      "downloads": [
+        "https://www.newyorkfed.org/medialibrary/interactives/sce/sce/downloads/data/frbny-sce-data.xlsx",
+        "https://www.newyorkfed.org/medialibrary/interactives/sce/sce/downloads/data/frbny_sce_housing_chartdata.xlsx"
+      ],
+      "not_downloaded": "Public microdata files (respondent-level; not needed for the national and regional series used here)."
+    },
+    {
+      "id": "wikimedia_pageviews",
+      "publisher": "Wikimedia Foundation, Analytics API (AQS) per-article page views, wikimedia.org/api/rest_v1",
+      "what": "Monthly page views (en.wikipedia, all access methods, agent = user) from July 2015 for the pre-registered article list pipeline/sentiment/articles.json",
+      "hosts": ["wikimedia.org", "doc.wikimedia.org"],
+      "access": "automated",
+      "terms_url": "https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/documentation/access-policy.html",
+      "terms_anchor": "Terms of use",
+      "terms_end": "Edit this page",
+      "terms_checked": "2026-10-18",
+      "terms_page_sha256": "9a5afb6314b9356a04f6b26ae67475d7bd2ef8a6138c95cc0ab5610f2d62b3af",
+      "terms_summary": "Wikimedia's own Analytics API access policy: \"Data provided by the API is available under the CC0 1.0 license\" (CC0 confirmed on Wikimedia's documentation, as Paul required). A User-Agent is required; contact may be \"a URL for a relevant external website\", so the project URL in the User-Agent suffices and no email is sent. Rate limits (mediawiki.org Wikimedia APIs/Rate limits, read 2026-10-18): unauthenticated requests with a compliant User-Agent, 200 per minute; the policy asks clients to wait for each request to finish. The keyless API is allowed by Paul. CC0 here is a data dedication, not a code licence (the repo's CC0 ban covers code and dependencies).",
+      "attribution": "Page view data: Wikimedia Foundation Analytics API (CC0 1.0).",
+      "robots_url": "https://wikimedia.org/robots.txt",
+      "robots_checked": "2026-10-18",
+      "robots_result": "wikimedia.org/robots.txt redirects (301) to www.wikimedia.org/robots.txt, which answers HTTP 404, as does doc.wikimedia.org/robots.txt: no rules, so the API paths are allowed. The acquisition follows a robots redirect on the same site only (RFC 9309); data requests never follow redirects.",
+      "rate": "One request at a time, at least 1 s apart (60 per minute, under the 200 per minute limit); pipeline/bandwidth.yaml applies",
+      "downloads": ["https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/{article}/monthly/2015070100/{end}"]
+    },
+    {
+      "id": "indeed_hiring_lab",
+      "publisher": "Indeed Hiring Lab, job postings tracker on GitHub (github.com/hiring-lab/job_postings_tracker), files served from raw.githubusercontent.com",
+      "what": "Indeed Job Postings Index, United States: national, states and DC, and metro areas of at least 500,000 people (daily, seasonally adjusted, February 1, 2020 = 100)",
+      "hosts": ["raw.githubusercontent.com"],
+      "access": "automated",
+      "terms_url": "https://raw.githubusercontent.com/hiring-lab/job_postings_tracker/master/README.md",
+      "terms_anchor": "## Licence",
+      "terms_end": "## Disclaimer",
+      "terms_checked": "2026-10-18",
+      "terms_page_sha256": "6c41d760b53fe3907c7c5edca2715445c53a9f0cc10d02d57c80daa061ced3ec",
+      "terms_summary": "README Licence section: data \"available under the Creative Commons Attribution 4.0 International License\", free for public use with Indeed Hiring Lab cited. The repository's LICENSE file is the CC BY 4.0 legal code (first line \"Attribution 4.0 International\"); it is archived with every vintage. Taken from Indeed's own repository, never the FRED copy (Paul: FRED's copy carries restrictive terms).",
+      "attribution": "Indeed Hiring Lab, Job Postings Index (github.com/hiring-lab/job_postings_tracker), CC BY 4.0. Values are shown as published or summarised (changes noted where computed).",
+      "robots_url": "https://raw.githubusercontent.com/robots.txt",
+      "robots_checked": "2026-10-18",
+      "robots_result": "raw.githubusercontent.com/robots.txt answers HTTP 404 (no rules). github.com's robots file disallows /*/raw/ paths, which are not used; files come from raw.githubusercontent.com directly. The GitHub API is not used (its commit records carry personal emails).",
+      "rate": "Four files per vintage, at least 1 s apart; bandwidth limits of pipeline/bandwidth.yaml (largest file about 63 MB)",
+      "downloads": [
+        "https://raw.githubusercontent.com/hiring-lab/job_postings_tracker/master/US/aggregate_job_postings_US.csv",
+        "https://raw.githubusercontent.com/hiring-lab/job_postings_tracker/master/US/state_job_postings_us.csv",
+        "https://raw.githubusercontent.com/hiring-lab/job_postings_tracker/master/US/metro_job_postings_us.csv",
+        "https://raw.githubusercontent.com/hiring-lab/job_postings_tracker/master/LICENSE"
+      ]
+    },
+    {
+      "id": "census_household_pulse",
+      "publisher": "U.S. Census Bureau, Household Pulse Survey (HPS) published data tables, www2.census.gov/programs-surveys/demo/tables/hhp/",
+      "what": "Housing tables by state, every survey week or cycle 2020-2024: last month's rent or mortgage payment status (caught up / not caught up), and confidence in paying next month's housing costs. Published Excel tables only; no Census API (it needs a key) and no microdata.",
+      "hosts": ["www2.census.gov", "www.census.gov"],
+      "access": "automated",
+      "terms_url": "https://www.census.gov/about/policies/citation.html",
+      "terms_anchor": "Public-Use Statement",
+      "terms_end": "Citation Information and Examples",
+      "terms_checked": "2026-10-18",
+      "terms_page_sha256": "475e541d1cd9fdd0617de1b0572baf3ec56097942a6cafa032c2f12fee0af603",
+      "terms_summary": "Federal government work, public domain (17 U.S.C. 105). The Census Bureau's public-use statement asks users who build their own estimates to cite the Bureau as the source of the original data only; conclusions are the user's own.",
+      "attribution": "U.S. Census Bureau, Household Pulse Survey, housing tables (2020-2024), www.census.gov/householdpulse. Calculations are Glassbox's own.",
+      "robots_url": "https://www2.census.gov/robots.txt",
+      "robots_checked": "2026-10-18",
+      "robots_result": "'User-agent: *' with no Disallow lines; named crawlers (not ours) are blocked or given a 30 s crawl delay. www.census.gov/robots.txt answers HTTP 404 (no rules).",
+      "rate": "At least 1 s between requests (2 s used); directory listings, then one housing table file per survey period; bandwidth limits of pipeline/bandwidth.yaml",
+      "downloads": ["https://www2.census.gov/programs-surveys/demo/tables/hhp/{year}/{wkN or cycleNN}/housing*.xlsx (housing payment-status tables, state sheets)"]
+    },
+    {
+      "id": "umich_surveys_of_consumers",
+      "publisher": "University of Michigan, Surveys of Consumers",
+      "access": "not_used",
+      "limited_reason": "Paul, 2026-10-18: no redistribution without consent.",
+      "downloads": []
+    },
+    {
+      "id": "fannie_mae_hpsi",
+      "publisher": "Fannie Mae, Home Purchase Sentiment Index",
+      "access": "not_used",
+      "limited_reason": "Paul, 2026-10-18: copyrighted, and discontinued in 2025.",
+      "downloads": []
+    },
+    {
+      "id": "redfin_data_center",
+      "publisher": "Redfin, Data Center",
+      "access": "not_used",
+      "limited_reason": "Paul, 2026-10-18: terms allow personal non-commercial use only and bar automated access.",
+      "downloads": []
+    },
+    {
+      "id": "home_builder_realtor_series",
+      "publisher": "National Association of Home Builders and National Association of Realtors series",
+      "access": "not_used",
+      "limited_reason": "Paul, 2026-10-18: no open licence (the home builders association is also on the repo never-use list).",
+      "downloads": []
+    },
+    {
+      "id": "cloudflare_radar",
+      "publisher": "Cloudflare Radar",
+      "access": "not_used",
+      "limited_reason": "Paul, 2026-10-18: non-commercial licence.",
+      "downloads": []
+    },
+    {
+      "id": "similarweb_semrush",
+      "publisher": "Similarweb and Semrush",
+      "access": "not_used",
+      "limited_reason": "Paul, 2026-10-18: closed commercial terms.",
+      "downloads": []
+    },
+    {
+      "id": "zillow_research",
+      "publisher": "Zillow Research data",
+      "access": "limited",
+      "limited_reason": "Paul, 2026-10-18: attribution is allowed, but its terms bar automated querying; limited pending terms.",
+      "downloads": []
+    },
+    {
+      "id": "realtor_com_research",
+      "publisher": "Realtor.com research data",
+      "access": "limited",
+      "limited_reason": "Paul, 2026-10-18: reuse terms not found; limited pending terms.",
+      "downloads": []
+    },
+    {
+      "id": "google_trends",
+      "publisher": "Google Trends",
+      "access": "limited",
+      "limited_reason": "Paul, 2026-10-18: automated access restricted; limited pending terms.",
+      "downloads": []
+    }
+  ]
+}

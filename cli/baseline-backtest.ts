@@ -144,6 +144,14 @@ const { values } = parseArgs({ options: {
   "builder-rule": { type: "string" },
   // E-120: write the all-origin, all-state pools (k, share errors, aggregate widths) for cli/run.ts --baseline-metro.
   "write-metro-pools": { type: "string" },
+  // D-193 (sentiment track A, E-146..E-150): also score the first K forecast years alone (--short-years K, 1..5), so
+  // origins whose five-year window is not complete yet (2021-2024) can be scored on the years they have. Writes, to this
+  // file, one row per county, origin and year h <= K with that year's outcome (o, g, s, t, h, a, p10/p25/p50/p75/p90 of
+  // the year's draws) and one row per state, origin and year h <= K (sum over the state's counties with that year's
+  // outcome: a, n counties, m = median of the summed draws, p10/p25/p75/p90). Reporting only: no draw, row or summary of the
+  // main output changes (golden outputs unaffected); the five-year rows are written to --out as before.
+  "short-rows": { type: "string" },
+  "short-years": { type: "string", default: "2" },
 } });
 const DRAWS = Number(values.draws);
 const ORIGINS = values.origins!.split(",").map(Number);
@@ -339,6 +347,11 @@ async function main(): Promise<void> {
   const stateRows: { origin: number; state: string; actual: number; model: number; p10: number; p90: number; pt: Record<F, number> }[] = [];
   // D-143 humming cells: coverage at central range levels 10–90%, mid-rank PIT and widths, accumulated per cell and per state.
   const HUMMING = values["humming-rows"];
+  const SHORT = values["short-rows"];
+  const SHORT_K = Number(values["short-years"]);
+  if (SHORT && !(Number.isInteger(SHORT_K) && SHORT_K >= 1 && SHORT_K <= H)) throw new Error("--short-years must be an integer 1..5");
+  const shortRows: { o: number; g: string; s: string; t: string; h: number; a: number; p10: number; p25: number; p50: number; p75: number; p90: number }[] = [];
+  const shortState: { o: number; s: string; h: number; a: number; n: number; m: number; p10: number; p25: number; p75: number; p90: number }[] = [];
   const LEVELS = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9];
   type Cell = { n: number; hits: number[]; hist: number[]; w80: number[]; w50: number[]; r80: number[]; r50: number[]; folds: Set<string>; clusters: Map<string, number[]> };
   const cells = new Map<string, Cell>();
@@ -509,7 +522,31 @@ async function main(): Promise<void> {
         res = allocateToCounties(input, gr, run, gs, { poolingK: f.k, shareErrors: (_g, n) => { const e = f.share.get(band(n, MFC!.share_bands)); if (!e) m.fallbacks.share++; return e; } });
       } else {
         const rho = estimatePersistence(input, W).rho;
-        res = runBaseline(input, settingsFor(origin, rho, rangeErrors), { keepCountyDraws: true, keepCountyYearDraws: Boolean(HUMMING) });
+        res = runBaseline(input, settingsFor(origin, rho, rangeErrors), { keepCountyDraws: true, keepCountyYearDraws: Boolean(HUMMING) || Boolean(SHORT) });
+      }
+      if (SHORT) {
+        const r3s = (x: number) => Math.round(x * 1000) / 1000;
+        if (!res.countyYearDraws) throw new Error("--short-rows: county-year draws not kept (not supported with --metro-first)");
+        const q4 = (d: Float64Array) => { const s = Float64Array.from(d).sort(); return { p10: r3s(sortedQuantile(s, 0.1)), p25: r3s(sortedQuantile(s, 0.25)), p50: r3s(sortedQuantile(s, 0.5)), p75: r3s(sortedQuantile(s, 0.75)), p90: r3s(sortedQuantile(s, 0.9)) }; };
+        for (const [i, c] of res.counties.entries()) {
+          for (let h = 0; h < SHORT_K; h++) {
+            const y = actual.get(`${c.geoid}|${origin + 1 + h}`);
+            if (y === undefined || !Number.isFinite(y)) continue;
+            shortRows.push({ o: origin, g: c.geoid, s: st, t: cls(c.geoid), h: h + 1, a: y, ...q4(res.countyYearDraws![i]![h]!) });
+          }
+        }
+        for (let h = 0; h < SHORT_K; h++) {
+          const yd = new Float64Array(DRAWS);
+          let a = 0, n = 0;
+          for (const [i, c] of res.counties.entries()) {
+            const y = actual.get(`${c.geoid}|${origin + 1 + h}`);
+            if (y === undefined || !Number.isFinite(y)) continue;
+            const cy = res.countyYearDraws![i]![h]!;
+            for (let k = 0; k < DRAWS; k++) yd[k]! += cy[k]!;
+            a += y; n++;
+          }
+          if (n) { const qq = q4(yd); shortState.push({ o: origin, s: st, h: h + 1, a, n, m: qq.p50, p10: qq.p10, p25: qq.p25, p75: qq.p75, p90: qq.p90 }); }
+        }
       }
       const sl = v("start_level_years");
       const meanOf = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
@@ -680,6 +717,10 @@ async function main(): Promise<void> {
   // Rows one per line (the file stays small enough to commit as a calibration input).
   const head = JSON.stringify({ settings, ...out }, null, 1);
   writeFileSync(values.out!, (extra.rows ? `${head.slice(0, -2)},\n "rows": [\n${extra.rows.map((r) => JSON.stringify(r)).join(",\n")}\n ]\n}` : head) + "\n");
+  if (SHORT) {
+    writeFileSync(SHORT, JSON.stringify({ description: `First ${SHORT_K} forecast years scored alone (D-193, --short-rows): county rows per year with an outcome (a actual; p10-p90 of the year's draws, p50 the median) and state rows per year (draws summed over the state's counties with that year's outcome). Sealed county-years dropped at load.`, settings, short_years: SHORT_K }, null, 1).slice(0, -2)
+      + `,\n "county_rows": [\n${shortRows.map((r) => JSON.stringify(r)).join(",\n")}\n ],\n "state_rows": [\n${shortState.map((r) => JSON.stringify(r)).join(",\n")}\n ]\n}\n`);
+  }
   if (HUMMING) {
     const r3h = (x: number) => Math.round(x * 1000) / 1000;
     const medOf = (xs: number[]) => r3h(quantile(Float64Array.from(xs).sort(), 0.5));

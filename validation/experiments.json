@@ -5156,6 +5156,373 @@
    },
    "note": "ADOPTED: every registered gate passes on the fresh states (VT, NE, OK, NM). The 65-74 row moves into its band (fresh 0.277 -> 0.760; fourth look 0.206 -> 0.786) with the 75+ row no worse on the fresh states. On the fourth look (FL, OH, MN, AZ; not gating, disclosed) the 75+ interval score still rises about 3% (less than E-144's 4.3-4.7%) and by more than one placebo SE at both levels (+0.0115 vs 0.0102 at 80%; +0.0086 vs 0.0076 at 50%), so that look would fail NW3 if it were gating. Goldens accepted under E-145 after the field diff (masked states pass/fail only); panel, scorecard, briefs, app bundles and humming rebuilt. Releases by older owners fall about 11-13% in PA and NH; net homes unchanged. Review (code-reviewer, request changes; text only) disclosures: (1) order of work: select, then placebo, then fetch (it printed file and county counts only), then the registration commit and push (0197efa, 12:11), then fit and score; the fetch provenance file was committed after. (2) The placebo is not a true null: states with sign +1 get E-144's actual fit (tuned on these six states) and states with sign -1 its mirror, so the 65-74 tolerances (0.18 / 0.13 coverage, 0.14 / 0.10 interval score) mix effect size with noise and are very wide; no effect on this verdict (every 65-74 change improves and the 75+ changes are improvements on the fresh states). Future release placebos should use a perturbation with no fitted direction. (3) The candidate's 65-74 spread (0.657) is 2.7 times E-144's (0.244), outside the placebo's stated scope. (4) The Connecticut and Alaska exclusions (structural, not outcome-based) decided two picks (without them the Northeast pick would be Maine and the West pick would change). (5) Placebo: six clusters, 334 counties; fresh test: four clusters, 217 counties. The placebo was run from the uncommitted tree on 85ee157; its code is in 0197efa (deterministic). Stale texts updated (assumptions/demographics.yaml sources, release_backtest labels, humming and scorecard labels).",
    "closed": "2026-10-18"
+  },
+  {
+   "id": "E-146",
+   "date": "2026-10-18",
+   "stage": "D (sentiment and intentions family, track A; Paul 2026-10-18)",
+   "role": "tuning",
+   "title": "Indeed Hiring Lab job postings: state change in the Job Postings Index (Q4 over Q4) as a starting-point shift for forecast years 1-2",
+   "hypothesis": "Stronger hiring demand in a state in the last data year (job postings up Q4 over Q4) precedes more permits in the next two years relative to production's recent-level path.",
+   "signal": "x(s, o) = log(mean Q4(o) / mean Q4(o-1)) of the state's seasonally adjusted Indeed Job Postings Index (daily; a quarter needs >= 80 daily values); covered o = 2021-2024 (index starts 1 Feb 2020).",
+   "change": "pipeline/sentiment/tracka.py (new; one mechanism for E-146..E-150): production (E-117 anchor) times a flat state level factor exp(c) in forecast years 1 and 2 only (shared drift path: cli/baseline-backtest.ts --cycle-drift with shape {kind: level, max_years: 2}); c = gamma (x - xbar) / sd; (a, gamma) minimise sum |y - a - gamma u| over OTHER states' production state rows (o', h), h in {1,2}, o' covered by the signal and o' + h <= o (rolling origin, leave-state-out), y = log((A + 1) / (M + 1)) with A the state's permits in year o' + h and M the median of production's summed county draws (cli/baseline-backtest.ts --short-rows, new, reporting only); xbar, sd over the fit rows; gamma grid -1.00..+1.00 step 0.005; a discarded (E-141 rule); ties to smaller |gamma| then negative. c = 0 where x is missing or no fit row exists. Signal code: pipeline/sentiment/signals.py; readers pipeline/sentiment/series.py on the archived vintage of 2026-10-18 (data/sentiment/, SHA-256 per file in each manifest).",
+   "commands": [
+    "uv run python -m pipeline.sentiment.tracka score-prod   (shared, once)",
+    "uv run python -m pipeline.sentiment.tracka fit E-146",
+    "uv run python -m pipeline.sentiment.tracka score E-146",
+    "uv run python -m pipeline.sentiment.tracka retro E-146",
+    "uv run python -m pipeline.sentiment.tracka gates E-146",
+    "IF ADOPTED: signal as a pipeline-built input, gamma/xbar/sd and the shape in assumptions/baseline.yaml, cli/run.ts reads them by default; make golden ACCEPT and make golden-ci ACCEPT after a field diff (masked states pass/fail only); humming before/after; panel row switches from 'not used in the forecast'"
+   ],
+   "expected": "Likely fails T1: three origin-years of a post-pandemic normalisation; any fitted gamma rests on one or two years of fit rows.",
+   "rule": "Fixed before any fit or score (D-193; tolerance basis D-191, Paul 2026-10-18). Alone against production (this branch's base, phase3/cross-validation 69d1e12; E-117 baseline; same draws, seeds and leave-one-origin-out widths as the E-058 path; sealed county-years dropped, D-087/D-151). Scored rows: origins listed below, forecast years h = 1 and 2 where the outcome exists (BPS annual through 2025). TARGET T1: state annual mean absolute log error log((A + 1)/(M + 1)) over (state, origin, h) rows falls, production minus candidate, by MORE than one SE, the SE being the SD of that paired change over 2,000 state-block bootstrap resamples (seed 193). NO WORSE, each tolerance = one state-clustered SE of the candidate's own paired change (candidate minus production, paired by row, SD over 2,000 state-block bootstrap resamples, seed 193), computed at scoring (D-191): N1 county annual mean absolute log error change <= its SE; N2 pooled |median signed log error| of county annual rows change <= its SE; N3 the same within rural, suburban and urban counties, each <= its SE; N4 |coverage - nominal| of the 80% (p10-p90) and 50% (p25-p75) ranges of county and state annual values, each change <= its SE; N5 six tuning retrocasts (five-year totals; the case's own as-of fit, rows o' + h <= o_c, case state left out, x(o_c) only if public by the as-of date): mean interval score / actual change <= its SE (bootstrap over the cases' states) AND <= 1.05 x C0 (floor kept from E-143) AND no case inside its C0 80% range falls outside. Not applicable, stated: downturn guard (no 2005-2009 start year is covered); years 3-5 (unchanged by construction). The placebo values in validation/noise_tolerances.json are reported beside each item for transparency only; they do not gate (different scope: five-year metrics, origins 2005-2019). ADOPT only if T1 and N1-N5 all hold; otherwise REJECT: production unchanged, goldens byte-identical. Masked states (D-157): pooled figures only; per-state results never printed. Each signal is scored once, alone; no combination.",
+   "cases": "Scored origins 2022, 2023, 2024 (2021 has no earlier public outcome to fit on). Independent cases: 3 origin-years (the postings swing is largely national), 51 state clusters; 5 origin-year x horizon cells. Weak test.",
+   "disclosures": "Current-vintage series, not real time: Indeed revised its history with a new seasonal adjustment in November 2024. Data: CC BY 4.0, Indeed's own repository (not the FRED copy). Signal values were computed (coverage checked) before registration; no outcome, fit or score was run or viewed.",
+   "registered": "2026-10-18",
+   "decisions": "D-193",
+   "decision": "reject",
+   "before": {
+    "basis": "production (69d1e12, E-117 baseline), forecast years 1-2, scored origins 2022,2023,2024",
+    "state_annual_mae": 0.23571,
+    "county_annual_mae": 0.41961,
+    "county_abs_bias": 0.01504
+   },
+   "after": {
+    "T1_state_mae_change": "-0.0121 (SE 0.0022)",
+    "N1_county_mae_change": "+0.0034 (SE 0.0008)",
+    "N2_abs_bias_change": "-0.0135 (SE 0.0061)",
+    "N3": {
+     "rural": "-0.0017 (SE 0.0099)",
+     "suburban": "-0.0097 (SE 0.0049)",
+     "urban": "-0.0106 (SE 0.0125)"
+    },
+    "N4": {
+     "county_80": "-0.0048 (SE 0.0012)",
+     "county_50": "-0.0029 (SE 0.0021)",
+     "state_80": "-0.0203 (SE 0.0249)",
+     "state_50": "-0.0813 (SE 0.0264)"
+    },
+    "N5": "+0.0986 (SE 0.0721), ratio 1.0075, left 80%: []",
+    "gates_failed": [
+     "N1_county_annual_mae",
+     "N5_retrocasts"
+    ],
+    "counts": {
+     "scored_origins": [
+      2022,
+      2023,
+      2024
+     ],
+     "independent_origin_years": 3,
+     "states": 50,
+     "state_rows": 246,
+     "county_rows": 14765
+    },
+    "result_file": "validation/sentiment/E146_result.json"
+   },
+   "note": "REJECT: production unchanged, goldens byte-identical. Failed: N1_county_annual_mae, N5_retrocasts. Scored once, alone, 2026-10-18, after the registration push (52030c3). Results pooled only (D-157: masked states pass/fail inside the pooled figures). Review notes (code-reviewer, after scoring): no N5 SE was NaN (the code's 0.0 fallback was never used); gates compare values rounded to 5 decimals - the only item within rounding of its tolerance is E-150 N4 county 80% (+0.00031 vs 0.00033), which does not change E-150's verdict (T1 fails). EP/CAL now imported from pipeline.e121_price_cost (same values; refactor after registration). Placebo values shown, not gating (D-191)."
+  },
+  {
+   "id": "E-147",
+   "date": "2026-10-18",
+   "stage": "D (sentiment and intentions family, track A; Paul 2026-10-18)",
+   "role": "tuning",
+   "title": "Household Pulse: share of renter and mortgaged-owner adults not caught up on housing payments, as a starting-point shift for years 1-2",
+   "hypothesis": "Higher housing-payment stress in a state lowers near-term permits relative to production's path.",
+   "signal": "x(s, o) = mean over the Household Pulse periods whose collection ended in year o of No / (Yes + No) in the 'household currently caught up' question, pooling Housing Tables 1a (owners with a mortgage) and 1b (renters), adults 18+ (Total row); weeks 1-12 of 2020 (worded 'paid last month') not used; covered o = 2020-2024 (HPS ended Sept 2024).",
+   "change": "pipeline/sentiment/tracka.py (new; one mechanism for E-146..E-150): production (E-117 anchor) times a flat state level factor exp(c) in forecast years 1 and 2 only (shared drift path: cli/baseline-backtest.ts --cycle-drift with shape {kind: level, max_years: 2}); c = gamma (x - xbar) / sd; (a, gamma) minimise sum |y - a - gamma u| over OTHER states' production state rows (o', h), h in {1,2}, o' covered by the signal and o' + h <= o (rolling origin, leave-state-out), y = log((A + 1) / (M + 1)) with A the state's permits in year o' + h and M the median of production's summed county draws (cli/baseline-backtest.ts --short-rows, new, reporting only); xbar, sd over the fit rows; gamma grid -1.00..+1.00 step 0.005; a discarded (E-141 rule); ties to smaller |gamma| then negative. c = 0 where x is missing or no fit row exists. Signal code: pipeline/sentiment/signals.py; readers pipeline/sentiment/series.py on the archived vintage of 2026-10-18 (data/sentiment/, SHA-256 per file in each manifest).",
+   "commands": [
+    "uv run python -m pipeline.sentiment.tracka score-prod   (shared, once)",
+    "uv run python -m pipeline.sentiment.tracka fit E-147",
+    "uv run python -m pipeline.sentiment.tracka score E-147",
+    "uv run python -m pipeline.sentiment.tracka retro E-147",
+    "uv run python -m pipeline.sentiment.tracka gates E-147",
+    "IF ADOPTED: signal as a pipeline-built input, gamma/xbar/sd and the shape in assumptions/baseline.yaml, cli/run.ts reads them by default; make golden ACCEPT and make golden-ci ACCEPT after a field diff (masked states pass/fail only); humming before/after; panel row switches from 'not used in the forecast'"
+   ],
+   "expected": "Likely fails T1; stress was elevated in 2020-2021 when permits rose, so the fitted sign may be unstable.",
+   "rule": "Fixed before any fit or score (D-193; tolerance basis D-191, Paul 2026-10-18). Alone against production (this branch's base, phase3/cross-validation 69d1e12; E-117 baseline; same draws, seeds and leave-one-origin-out widths as the E-058 path; sealed county-years dropped, D-087/D-151). Scored rows: origins listed below, forecast years h = 1 and 2 where the outcome exists (BPS annual through 2025). TARGET T1: state annual mean absolute log error log((A + 1)/(M + 1)) over (state, origin, h) rows falls, production minus candidate, by MORE than one SE, the SE being the SD of that paired change over 2,000 state-block bootstrap resamples (seed 193). NO WORSE, each tolerance = one state-clustered SE of the candidate's own paired change (candidate minus production, paired by row, SD over 2,000 state-block bootstrap resamples, seed 193), computed at scoring (D-191): N1 county annual mean absolute log error change <= its SE; N2 pooled |median signed log error| of county annual rows change <= its SE; N3 the same within rural, suburban and urban counties, each <= its SE; N4 |coverage - nominal| of the 80% (p10-p90) and 50% (p25-p75) ranges of county and state annual values, each change <= its SE; N5 six tuning retrocasts (five-year totals; the case's own as-of fit, rows o' + h <= o_c, case state left out, x(o_c) only if public by the as-of date): mean interval score / actual change <= its SE (bootstrap over the cases' states) AND <= 1.05 x C0 (floor kept from E-143) AND no case inside its C0 80% range falls outside. Not applicable, stated: downturn guard (no 2005-2009 start year is covered); years 3-5 (unchanged by construction). The placebo values in validation/noise_tolerances.json are reported beside each item for transparency only; they do not gate (different scope: five-year metrics, origins 2005-2019). ADOPT only if T1 and N1-N5 all hold; otherwise REJECT: production unchanged, goldens byte-identical. Masked states (D-157): pooled figures only; per-state results never printed. Each signal is scored once, alone; no combination.",
+   "cases": "Scored origins 2021-2024. Independent cases: 4 origin-years, 51 state clusters; 7 origin-year x horizon cells. Survey estimates with sampling error (standard-error tables not used). Weak test.",
+   "disclosures": "Published tables as released (experimental data product); the 2024 cycles cover about four weeks each, earlier weeks about two. Signal values were computed (coverage checked) before registration; no outcome, fit or score was run or viewed.",
+   "registered": "2026-10-18",
+   "decisions": "D-193",
+   "decision": "reject",
+   "before": {
+    "basis": "production (69d1e12, E-117 baseline), forecast years 1-2, scored origins 2021,2022,2023,2024",
+    "state_annual_mae": 0.21778,
+    "county_annual_mae": 0.4211,
+    "county_abs_bias": 0.002
+   },
+   "after": {
+    "T1_state_mae_change": "-0.0238 (SE 0.0032)",
+    "N1_county_mae_change": "+0.0006 (SE 0.0010)",
+    "N2_abs_bias_change": "+0.0080 (SE 0.0146)",
+    "N3": {
+     "rural": "+0.0244 (SE 0.0124)",
+     "suburban": "-0.0194 (SE 0.0060)",
+     "urban": "-0.0099 (SE 0.0112)"
+    },
+    "N4": {
+     "county_80": "-0.0014 (SE 0.0011)",
+     "county_50": "+0.0000 (SE 0.0017)",
+     "state_80": "-0.0520 (SE 0.0198)",
+     "state_50": "-0.0694 (SE 0.0227)"
+    },
+    "N5": "-0.0072 (SE 0.0053), ratio 0.9994, left 80%: []",
+    "gates_failed": [
+     "N3_bias_by_type"
+    ],
+    "counts": {
+     "scored_origins": [
+      2021,
+      2022,
+      2023,
+      2024
+     ],
+     "independent_origin_years": 4,
+     "states": 50,
+     "state_rows": 346,
+     "county_rows": 20747
+    },
+    "result_file": "validation/sentiment/E147_result.json"
+   },
+   "note": "REJECT: production unchanged, goldens byte-identical. Failed: N3_bias_by_type. Scored once, alone, 2026-10-18, after the registration push (52030c3). Results pooled only (D-157: masked states pass/fail inside the pooled figures). Review notes (code-reviewer, after scoring): no N5 SE was NaN (the code's 0.0 fallback was never used); gates compare values rounded to 5 decimals - the only item within rounding of its tolerance is E-150 N4 county 80% (+0.00031 vs 0.00033), which does not change E-150's verdict (T1 fails). EP/CAL now imported from pipeline.e121_price_cost (same values; refactor after registration). Placebo values shown, not gating (D-191)."
+  },
+  {
+   "id": "E-148",
+   "date": "2026-10-18",
+   "stage": "D (sentiment and intentions family, track A; Paul 2026-10-18)",
+   "role": "tuning",
+   "title": "New York Fed SCE: regional median one-year-ahead expected home price change, as a starting-point shift for years 1-2",
+   "hypothesis": "Where households expect faster home price growth, near-term permits run above production's recent-level path.",
+   "signal": "x(s, o) = mean over January-December of year o of the SCE core monthly median one-year-ahead expected home price change (%) for the state's Census region (sheet 'Home price expectations Demo', Region columns of the first block); covered o = 2014-2024 (survey from June 2013).",
+   "change": "pipeline/sentiment/tracka.py (new; one mechanism for E-146..E-150): production (E-117 anchor) times a flat state level factor exp(c) in forecast years 1 and 2 only (shared drift path: cli/baseline-backtest.ts --cycle-drift with shape {kind: level, max_years: 2}); c = gamma (x - xbar) / sd; (a, gamma) minimise sum |y - a - gamma u| over OTHER states' production state rows (o', h), h in {1,2}, o' covered by the signal and o' + h <= o (rolling origin, leave-state-out), y = log((A + 1) / (M + 1)) with A the state's permits in year o' + h and M the median of production's summed county draws (cli/baseline-backtest.ts --short-rows, new, reporting only); xbar, sd over the fit rows; gamma grid -1.00..+1.00 step 0.005; a discarded (E-141 rule); ties to smaller |gamma| then negative. c = 0 where x is missing or no fit row exists. Signal code: pipeline/sentiment/signals.py; readers pipeline/sentiment/series.py on the archived vintage of 2026-10-18 (data/sentiment/, SHA-256 per file in each manifest).",
+   "commands": [
+    "uv run python -m pipeline.sentiment.tracka score-prod   (shared, once)",
+    "uv run python -m pipeline.sentiment.tracka fit E-148",
+    "uv run python -m pipeline.sentiment.tracka score E-148",
+    "uv run python -m pipeline.sentiment.tracka retro E-148",
+    "uv run python -m pipeline.sentiment.tracka gates E-148",
+    "IF ADOPTED: signal as a pipeline-built input, gamma/xbar/sd and the shape in assumptions/baseline.yaml, cli/run.ts reads them by default; make golden ACCEPT and make golden-ci ACCEPT after a field diff (masked states pass/fail only); humming before/after; panel row switches from 'not used in the forecast'"
+   ],
+   "expected": "Uncertain; the SCE regional medians move together, so most of the information is over time (10 years).",
+   "rule": "Fixed before any fit or score (D-193; tolerance basis D-191, Paul 2026-10-18). Alone against production (this branch's base, phase3/cross-validation 69d1e12; E-117 baseline; same draws, seeds and leave-one-origin-out widths as the E-058 path; sealed county-years dropped, D-087/D-151). Scored rows: origins listed below, forecast years h = 1 and 2 where the outcome exists (BPS annual through 2025). TARGET T1: state annual mean absolute log error log((A + 1)/(M + 1)) over (state, origin, h) rows falls, production minus candidate, by MORE than one SE, the SE being the SD of that paired change over 2,000 state-block bootstrap resamples (seed 193). NO WORSE, each tolerance = one state-clustered SE of the candidate's own paired change (candidate minus production, paired by row, SD over 2,000 state-block bootstrap resamples, seed 193), computed at scoring (D-191): N1 county annual mean absolute log error change <= its SE; N2 pooled |median signed log error| of county annual rows change <= its SE; N3 the same within rural, suburban and urban counties, each <= its SE; N4 |coverage - nominal| of the 80% (p10-p90) and 50% (p25-p75) ranges of county and state annual values, each change <= its SE; N5 six tuning retrocasts (five-year totals; the case's own as-of fit, rows o' + h <= o_c, case state left out, x(o_c) only if public by the as-of date): mean interval score / actual change <= its SE (bootstrap over the cases' states) AND <= 1.05 x C0 (floor kept from E-143) AND no case inside its C0 80% range falls outside. Not applicable, stated: downturn guard (no 2005-2009 start year is covered); years 3-5 (unchanged by construction). The placebo values in validation/noise_tolerances.json are reported beside each item for transparency only; they do not gate (different scope: five-year metrics, origins 2005-2019). ADOPT only if T1 and N1-N5 all hold; otherwise REJECT: production unchanged, goldens byte-identical. Masked states (D-157): pooled figures only; per-state results never printed. Each signal is scored once, alone; no combination.",
+   "cases": "Scored origins 2015-2024. Independent cases: 10 origin-years but only 4 regional values per year (states in a region share x); 51 state clusters; 19 origin-year x horizon cells. Weak to moderate.",
+   "disclosures": "Current vintage (SCE revised derived series in June 2016); SCE attribution and disclaimer carried in sources.json and the panel. Signal values were computed (coverage checked) before registration; no outcome, fit or score was run or viewed.",
+   "registered": "2026-10-18",
+   "decisions": "D-193",
+   "decision": "reject",
+   "before": {
+    "basis": "production (69d1e12, E-117 baseline), forecast years 1-2, scored origins 2015,2016,2017,2018,2019,2020,2021,2022,2023,2024",
+    "state_annual_mae": 0.16435,
+    "county_annual_mae": 0.43631,
+    "county_abs_bias": 0.05984
+   },
+   "after": {
+    "T1_state_mae_change": "+0.0092 (SE 0.0017)",
+    "N1_county_mae_change": "+0.0060 (SE 0.0006)",
+    "N2_abs_bias_change": "+0.0104 (SE 0.0010)",
+    "N3": {
+     "rural": "+0.0094 (SE 0.0011)",
+     "suburban": "+0.0133 (SE 0.0021)",
+     "urban": "+0.0063 (SE 0.0104)"
+    },
+    "N4": {
+     "county_80": "-0.0025 (SE 0.0005)",
+     "county_50": "-0.0094 (SE 0.0008)",
+     "state_80": "-0.0116 (SE 0.0053)",
+     "state_50": "-0.0211 (SE 0.0102)"
+    },
+    "N5": "-0.1007 (SE 0.0514), ratio 0.9923, left 80%: []",
+    "gates_failed": [
+     "T1_target_improves_by_more_than_1se",
+     "N1_county_annual_mae",
+     "N2_pooled_bias",
+     "N3_bias_by_type"
+    ],
+    "counts": {
+     "scored_origins": [
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+     ],
+     "independent_origin_years": 10,
+     "states": 50,
+     "state_rows": 946,
+     "county_rows": 56579
+    },
+    "result_file": "validation/sentiment/E148_result.json"
+   },
+   "note": "REJECT: production unchanged, goldens byte-identical. Failed: T1_target_improves_by_more_than_1se, N1_county_annual_mae, N2_pooled_bias, N3_bias_by_type. Scored once, alone, 2026-10-18, after the registration push (52030c3). Results pooled only (D-157: masked states pass/fail inside the pooled figures). Review notes (code-reviewer, after scoring): no N5 SE was NaN (the code's 0.0 fallback was never used); gates compare values rounded to 5 decimals - the only item within rounding of its tolerance is E-150 N4 county 80% (+0.00031 vs 0.00033), which does not change E-150's verdict (T1 fails). EP/CAL now imported from pipeline.e121_price_cost (same values; refactor after registration). Placebo values shown, not gating (D-191)."
+  },
+  {
+   "id": "E-149",
+   "date": "2026-10-18",
+   "stage": "D (sentiment and intentions family, track A; Paul 2026-10-18)",
+   "role": "tuning",
+   "title": "Wikipedia page views: national housing-stress article index (year over year), as a starting-point shift for years 1-2",
+   "hypothesis": "A rise in public attention to foreclosure, eviction and related topics signals housing stress that lowers near-term permits.",
+   "signal": "x(o) = log(views(o) / views(o-1)) of the sum of the eight pre-registered housing-stress titles (pipeline/sentiment/articles.json; en.wikipedia, all-access, user agent; a month the API omits counts as 0); the same x for every state; covered o = 2017-2024.",
+   "change": "pipeline/sentiment/tracka.py (new; one mechanism for E-146..E-150): production (E-117 anchor) times a flat state level factor exp(c) in forecast years 1 and 2 only (shared drift path: cli/baseline-backtest.ts --cycle-drift with shape {kind: level, max_years: 2}); c = gamma (x - xbar) / sd; (a, gamma) minimise sum |y - a - gamma u| over OTHER states' production state rows (o', h), h in {1,2}, o' covered by the signal and o' + h <= o (rolling origin, leave-state-out), y = log((A + 1) / (M + 1)) with A the state's permits in year o' + h and M the median of production's summed county draws (cli/baseline-backtest.ts --short-rows, new, reporting only); xbar, sd over the fit rows; gamma grid -1.00..+1.00 step 0.005; a discarded (E-141 rule); ties to smaller |gamma| then negative. c = 0 where x is missing or no fit row exists. Signal code: pipeline/sentiment/signals.py; readers pipeline/sentiment/series.py on the archived vintage of 2026-10-18 (data/sentiment/, SHA-256 per file in each manifest).",
+   "commands": [
+    "uv run python -m pipeline.sentiment.tracka score-prod   (shared, once)",
+    "uv run python -m pipeline.sentiment.tracka fit E-149",
+    "uv run python -m pipeline.sentiment.tracka score E-149",
+    "uv run python -m pipeline.sentiment.tracka retro E-149",
+    "uv run python -m pipeline.sentiment.tracka gates E-149",
+    "IF ADOPTED: signal as a pipeline-built input, gamma/xbar/sd and the shape in assumptions/baseline.yaml, cli/run.ts reads them by default; make golden ACCEPT and make golden-ci ACCEPT after a field diff (masked states pass/fail only); humming before/after; panel row switches from 'not used in the forecast'"
+   ],
+   "expected": "Likely fails T1: seven national observations and a level shift that moves every state together.",
+   "rule": "Fixed before any fit or score (D-193; tolerance basis D-191, Paul 2026-10-18). Alone against production (this branch's base, phase3/cross-validation 69d1e12; E-117 baseline; same draws, seeds and leave-one-origin-out widths as the E-058 path; sealed county-years dropped, D-087/D-151). Scored rows: origins listed below, forecast years h = 1 and 2 where the outcome exists (BPS annual through 2025). TARGET T1: state annual mean absolute log error log((A + 1)/(M + 1)) over (state, origin, h) rows falls, production minus candidate, by MORE than one SE, the SE being the SD of that paired change over 2,000 state-block bootstrap resamples (seed 193). NO WORSE, each tolerance = one state-clustered SE of the candidate's own paired change (candidate minus production, paired by row, SD over 2,000 state-block bootstrap resamples, seed 193), computed at scoring (D-191): N1 county annual mean absolute log error change <= its SE; N2 pooled |median signed log error| of county annual rows change <= its SE; N3 the same within rural, suburban and urban counties, each <= its SE; N4 |coverage - nominal| of the 80% (p10-p90) and 50% (p25-p75) ranges of county and state annual values, each change <= its SE; N5 six tuning retrocasts (five-year totals; the case's own as-of fit, rows o' + h <= o_c, case state left out, x(o_c) only if public by the as-of date): mean interval score / actual change <= its SE (bootstrap over the cases' states) AND <= 1.05 x C0 (floor kept from E-143) AND no case inside its C0 80% range falls outside. Not applicable, stated: downturn guard (no 2005-2009 start year is covered); years 3-5 (unchanged by construction). The placebo values in validation/noise_tolerances.json are reported beside each item for transparency only; they do not gate (different scope: five-year metrics, origins 2005-2019). ADOPT only if T1 and N1-N5 all hold; otherwise REJECT: production unchanged, goldens byte-identical. Masked states (D-157): pooled figures only; per-state results never printed. Each signal is scored once, alone; no combination.",
+   "cases": "Scored origins 2018-2024. Independent cases: 7 national values (one per year); 51 state clusters carry no independent signal variation. Very weak.",
+   "disclosures": "Page views reflect platform-wide traffic trends (e.g. mobile and search changes), not only housing attention; CC0 data. Signal values were computed (coverage checked) before registration; no outcome, fit or score was run or viewed.",
+   "registered": "2026-10-18",
+   "decisions": "D-193",
+   "decision": "reject",
+   "before": {
+    "basis": "production (69d1e12, E-117 baseline), forecast years 1-2, scored origins 2018,2019,2020,2021,2022,2023,2024",
+    "state_annual_mae": 0.17545,
+    "county_annual_mae": 0.43141,
+    "county_abs_bias": 0.04875
+   },
+   "after": {
+    "T1_state_mae_change": "+0.0021 (SE 0.0008)",
+    "N1_county_mae_change": "+0.0016 (SE 0.0002)",
+    "N2_abs_bias_change": "+0.0021 (SE 0.0008)",
+    "N3": {
+     "rural": "+0.0019 (SE 0.0009)",
+     "suburban": "+0.0023 (SE 0.0016)",
+     "urban": "-0.0020 (SE 0.0057)"
+    },
+    "N4": {
+     "county_80": "-0.0008 (SE 0.0003)",
+     "county_50": "-0.0019 (SE 0.0007)",
+     "state_80": "-0.0062 (SE 0.0065)",
+     "state_50": "+0.0015 (SE 0.0074)"
+    },
+    "N5": "-0.0181 (SE 0.0132), ratio 0.9986, left 80%: []",
+    "gates_failed": [
+     "T1_target_improves_by_more_than_1se",
+     "N1_county_annual_mae",
+     "N2_pooled_bias",
+     "N3_bias_by_type"
+    ],
+    "counts": {
+     "scored_origins": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+     ],
+     "independent_origin_years": 7,
+     "states": 50,
+     "state_rows": 646,
+     "county_rows": 38724
+    },
+    "result_file": "validation/sentiment/E149_result.json"
+   },
+   "note": "REJECT: production unchanged, goldens byte-identical. Failed: T1_target_improves_by_more_than_1se, N1_county_annual_mae, N2_pooled_bias, N3_bias_by_type. Scored once, alone, 2026-10-18, after the registration push (52030c3). Results pooled only (D-157: masked states pass/fail inside the pooled figures). Review notes (code-reviewer, after scoring): no N5 SE was NaN (the code's 0.0 fallback was never used); gates compare values rounded to 5 decimals - the only item within rounding of its tolerance is E-150 N4 county 80% (+0.00031 vs 0.00033), which does not change E-150's verdict (T1 fails). EP/CAL now imported from pipeline.e121_price_cost (same values; refactor after registration). Placebo values shown, not gating (D-191)."
+  },
+  {
+   "id": "E-150",
+   "date": "2026-10-18",
+   "stage": "D (sentiment and intentions family, track A; Paul 2026-10-18)",
+   "role": "tuning",
+   "title": "Wikipedia page views: a state's own article views relative to all states (year over year), as a starting-point shift for years 1-2",
+   "hypothesis": "Rising attention to a state relative to others (an in-migration and demand proxy) precedes more permits there in the next two years.",
+   "signal": "x(s, o) = log(views_s(o) / views_s(o-1)) of the state's pre-registered article minus the mean of that log ratio over states with data; covered o = 2017-2024.",
+   "change": "pipeline/sentiment/tracka.py (new; one mechanism for E-146..E-150): production (E-117 anchor) times a flat state level factor exp(c) in forecast years 1 and 2 only (shared drift path: cli/baseline-backtest.ts --cycle-drift with shape {kind: level, max_years: 2}); c = gamma (x - xbar) / sd; (a, gamma) minimise sum |y - a - gamma u| over OTHER states' production state rows (o', h), h in {1,2}, o' covered by the signal and o' + h <= o (rolling origin, leave-state-out), y = log((A + 1) / (M + 1)) with A the state's permits in year o' + h and M the median of production's summed county draws (cli/baseline-backtest.ts --short-rows, new, reporting only); xbar, sd over the fit rows; gamma grid -1.00..+1.00 step 0.005; a discarded (E-141 rule); ties to smaller |gamma| then negative. c = 0 where x is missing or no fit row exists. Signal code: pipeline/sentiment/signals.py; readers pipeline/sentiment/series.py on the archived vintage of 2026-10-18 (data/sentiment/, SHA-256 per file in each manifest).",
+   "commands": [
+    "uv run python -m pipeline.sentiment.tracka score-prod   (shared, once)",
+    "uv run python -m pipeline.sentiment.tracka fit E-150",
+    "uv run python -m pipeline.sentiment.tracka score E-150",
+    "uv run python -m pipeline.sentiment.tracka retro E-150",
+    "uv run python -m pipeline.sentiment.tracka gates E-150",
+    "IF ADOPTED: signal as a pipeline-built input, gamma/xbar/sd and the shape in assumptions/baseline.yaml, cli/run.ts reads them by default; make golden ACCEPT and make golden-ci ACCEPT after a field diff (masked states pass/fail only); humming before/after; panel row switches from 'not used in the forecast'"
+   ],
+   "expected": "Likely fails T1: state article views are dominated by news events and elections.",
+   "rule": "Fixed before any fit or score (D-193; tolerance basis D-191, Paul 2026-10-18). Alone against production (this branch's base, phase3/cross-validation 69d1e12; E-117 baseline; same draws, seeds and leave-one-origin-out widths as the E-058 path; sealed county-years dropped, D-087/D-151). Scored rows: origins listed below, forecast years h = 1 and 2 where the outcome exists (BPS annual through 2025). TARGET T1: state annual mean absolute log error log((A + 1)/(M + 1)) over (state, origin, h) rows falls, production minus candidate, by MORE than one SE, the SE being the SD of that paired change over 2,000 state-block bootstrap resamples (seed 193). NO WORSE, each tolerance = one state-clustered SE of the candidate's own paired change (candidate minus production, paired by row, SD over 2,000 state-block bootstrap resamples, seed 193), computed at scoring (D-191): N1 county annual mean absolute log error change <= its SE; N2 pooled |median signed log error| of county annual rows change <= its SE; N3 the same within rural, suburban and urban counties, each <= its SE; N4 |coverage - nominal| of the 80% (p10-p90) and 50% (p25-p75) ranges of county and state annual values, each change <= its SE; N5 six tuning retrocasts (five-year totals; the case's own as-of fit, rows o' + h <= o_c, case state left out, x(o_c) only if public by the as-of date): mean interval score / actual change <= its SE (bootstrap over the cases' states) AND <= 1.05 x C0 (floor kept from E-143) AND no case inside its C0 80% range falls outside. Not applicable, stated: downturn guard (no 2005-2009 start year is covered); years 3-5 (unchanged by construction). The placebo values in validation/noise_tolerances.json are reported beside each item for transparency only; they do not gate (different scope: five-year metrics, origins 2005-2019). ADOPT only if T1 and N1-N5 all hold; otherwise REJECT: production unchanged, goldens byte-identical. Masked states (D-157): pooled figures only; per-state results never printed. Each signal is scored once, alone; no combination.",
+   "cases": "Scored origins 2018-2024. Independent cases: 7 origin-years x 51 states of cross-sectional variation; 13 origin-year x horizon cells. Weak.",
+   "disclosures": "Article views include news-driven spikes; CC0 data. Masked-state articles are inputs here (scored pass/fail only) and never shown on the panel. Signal values were computed (coverage checked) before registration; no outcome, fit or score was run or viewed.",
+   "registered": "2026-10-18",
+   "decisions": "D-193",
+   "decision": "reject",
+   "before": {
+    "basis": "production (69d1e12, E-117 baseline), forecast years 1-2, scored origins 2018,2019,2020,2021,2022,2023,2024",
+    "state_annual_mae": 0.17545,
+    "county_annual_mae": 0.43141,
+    "county_abs_bias": 0.04875
+   },
+   "after": {
+    "T1_state_mae_change": "+0.0004 (SE 0.0005)",
+    "N1_county_mae_change": "-0.0001 (SE 0.0002)",
+    "N2_abs_bias_change": "-0.0002 (SE 0.0008)",
+    "N3": {
+     "rural": "+0.0001 (SE 0.0008)",
+     "suburban": "-0.0004 (SE 0.0015)",
+     "urban": "-0.0003 (SE 0.0052)"
+    },
+    "N4": {
+     "county_80": "+0.0003 (SE 0.0003)",
+     "county_50": "+0.0001 (SE 0.0006)",
+     "state_80": "+0.0015 (SE 0.0020)",
+     "state_50": "+0.0000 (SE 0.0031)"
+    },
+    "N5": "-0.0256 (SE 0.0316), ratio 0.998, left 80%: []",
+    "gates_failed": [
+     "T1_target_improves_by_more_than_1se"
+    ],
+    "counts": {
+     "scored_origins": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+     ],
+     "independent_origin_years": 7,
+     "states": 50,
+     "state_rows": 646,
+     "county_rows": 38724
+    },
+    "result_file": "validation/sentiment/E150_result.json"
+   },
+   "note": "REJECT: production unchanged, goldens byte-identical. Failed: T1_target_improves_by_more_than_1se. Scored once, alone, 2026-10-18, after the registration push (52030c3). Results pooled only (D-157: masked states pass/fail inside the pooled figures). Review notes (code-reviewer, after scoring): no N5 SE was NaN (the code's 0.0 fallback was never used); gates compare values rounded to 5 decimals - the only item within rounding of its tolerance is E-150 N4 county 80% (+0.00031 vs 0.00033), which does not change E-150's verdict (T1 fails). EP/CAL now imported from pipeline.e121_price_cost (same values; refactor after registration). Placebo values shown, not gating (D-191)."
+  },
+  {
+   "id": "E-151",
+   "date": "2026-10-18",
+   "stage": "D (sentiment and intentions family, track C feasibility; Paul 2026-10-18)",
+   "role": "tuning",
+   "title": "Track C feasibility: can any sentiment source support a cycle test? Pre-stated counting rule, applied before any cycle test is designed",
+   "hypothesis": "Only the New York Fed SCE (from June 2013) is long enough to try (Paul). Its coverage starts after the 2005-2009 bust start years of the cycle series, so a cycle test under cycle_rules is expected to be infeasible.",
+   "change": "None to the model. Counting only: pipeline/sentiment/track_c.py (to be committed with the count).",
+   "commands": [
+    "uv run python -m pipeline.sentiment.track_c"
+   ],
+   "expected": "SCE: 0 complete national permit cycles inside its coverage and 0 bust-phase start years: infeasible. Wikipedia (2015-07), Indeed (2020-02), Household Pulse (2020-04 to 2024-09): fewer still: skipped.",
+   "rule": "Fixed before counting (D-193). For each usable source with first full signal year F (the first calendar year whose twelve months are all published): (C1) bust coverage: the number of the cycle series' bust start years (2005-2009, cycle_rules) with the signal available at the start year must be >= 3, AND (C2) complete cycles: the number of complete national housing cycles with both ends inside [F, 2025] must be >= 2. A complete cycle is trough to trough in annual national total units permitted (BPS county annual files in data/processed, sealed county-years dropped, D-087/D-151): turning points are local extrema of the annual series where the move to the next turning point is at least 15% in log terms (|log ratio| >= 0.15), alternating peak/trough, found by a single forward pass from F; a trough at F itself counts only if the next turning point is a peak. A cycle test is FEASIBLE for a source only if C1 and C2 both hold; otherwise it is skipped and the reason is reported. No cycle test is designed or run for a source that fails. Sources tested: nyfed_sce (F = 2014), wikimedia_pageviews (F = 2016), indeed_hiring_lab (F = 2021, February 2020 start), census_household_pulse (F = 2021; ends 2024).",
+   "disclosures": "National totals of raw BPS permits are inputs, not production outputs (D-157 does not apply); the count prints national figures only.",
+   "registered": "2026-10-18",
+   "decisions": "D-193",
+   "decision": "reject",
+   "amendment_d191": "Recorded 2026-10-18 after D-191: E-151 is a counting rule with no no-worse tolerance; any cycle test it allowed would take D-191's tolerance rule (one state-clustered SE of the candidate's own paired change, placebo value shown, not gating).",
+   "after": {
+    "result": "No source feasible: SCE, Wikipedia, Indeed and Household Pulse each C1 0/3 bust start years and C2 0/2 complete cycles (national turning points from 2000: trough 2000, peak 2005, trough 2009, peak 2021; no trough since). No cycle test designed or run.",
+    "result_file": "validation/sentiment/track_c.json"
+   },
+   "note": "Feasibility step closed: cycle tests skipped for all four sources (too few cycles in their coverage). Review fix after the count: the 'trough at F' clause is now applied explicitly (count unchanged)."
   }
  ]
 }

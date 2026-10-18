@@ -1,0 +1,67 @@
+{
+ "id": "E-146",
+ "description": "Fits per scored origin over held-out states (pooled summaries only, D-157).",
+ "grid": [
+  -1.0,
+  1.0,
+  0.005
+ ],
+ "shape": {
+  "kind": "level",
+  "max_years": 2
+ },
+ "covered_origins": [
+  2021,
+  2022,
+  2023,
+  2024
+ ],
+ "scored_origins": [
+  2022,
+  2023,
+  2024
+ ],
+ "folds": {
+  "2022": {
+   "gamma_min_median_max": [
+    -0.01,
+    -0.01,
+    0.0
+   ],
+   "n_fit_rows_median": 49.0,
+   "any_at_grid_edge": false,
+   "states_without_signal": 0,
+   "mean_abs_level": 0.05843
+  },
+  "2023": {
+   "gamma_min_median_max": [
+    0.04,
+    0.04,
+    0.045
+   ],
+   "n_fit_rows_median": 147.0,
+   "any_at_grid_edge": false,
+   "states_without_signal": 0,
+   "mean_abs_level": 0.07629
+  },
+  "2024": {
+   "gamma_min_median_max": [
+    0.04,
+    0.04,
+    0.045
+   ],
+   "n_fit_rows_median": 243.0,
+   "any_at_grid_edge": false,
+   "states_without_signal": 0,
+   "mean_abs_level": 0.04117
+  }
+ },
+ "production_setting": {
+  "gamma": 0.045,
+  "a_discarded": -0.193433,
+  "xbar": 0.079918,
+  "sd": 0.263137,
+  "n": 346,
+  "at_grid_edge": false
+ }
+}

@@ -1,0 +1,139 @@
+{
+ "id": "E-148",
+ "decision_record": "D-193",
+ "tolerance_rule": "D-191",
+ "T1_state_annual_mae_years_1_2": {
+  "production": 0.16435,
+  "candidate": 0.17354,
+  "change": 0.00919,
+  "se_state_bootstrap": 0.00174
+ },
+ "N1_county_annual_mae": {
+  "production": 0.43631,
+  "candidate": 0.44231,
+  "change": 0.006,
+  "se_state_bootstrap": 0.0006
+ },
+ "N2_pooled_bias_county": {
+  "production": 0.05984,
+  "candidate": 0.0702,
+  "change": 0.01036,
+  "se_state_bootstrap": 0.00104
+ },
+ "N3_bias_by_type": {
+  "rural": {
+   "production": 0.05664,
+   "candidate": 0.06602,
+   "change": 0.00938,
+   "se_state_bootstrap": 0.00114
+  },
+  "suburban": {
+   "production": 0.0768,
+   "candidate": 0.09007,
+   "change": 0.01327,
+   "se_state_bootstrap": 0.00211
+  },
+  "urban": {
+   "production": 0.00738,
+   "candidate": 0.01369,
+   "change": 0.00631,
+   "se_state_bootstrap": 0.01036
+  }
+ },
+ "N4_coverage_deviation": {
+  "county_80": {
+   "production": 0.06179,
+   "candidate": 0.05929,
+   "change": -0.00249,
+   "se_state_bootstrap": 0.00046
+  },
+  "county_50": {
+   "production": 0.12506,
+   "candidate": 0.11563,
+   "change": -0.00942,
+   "se_state_bootstrap": 0.00084
+  },
+  "state_80": {
+   "production": 0.06681,
+   "candidate": 0.05518,
+   "change": -0.01163,
+   "se_state_bootstrap": 0.0053
+  },
+  "state_50": {
+   "production": 0.11839,
+   "candidate": 0.09725,
+   "change": -0.02114,
+   "se_state_bootstrap": 0.01021
+  }
+ },
+ "N5_retrocasts": {
+  "production": 13.11395,
+  "candidate": 13.01325,
+  "change": -0.1007,
+  "se_state_bootstrap": 0.05136,
+  "ratio_to_C0": 0.9923,
+  "left_80_range": [],
+  "cases_with_nonzero_level": [
+   "austin_home_2023",
+   "ca_adu_2017",
+   "mpls_2040_2019",
+   "nh_adu_2017",
+   "portland_rip_2020"
+  ]
+ },
+ "placebo_values_shown_not_gating": {
+  "note": "validation/noise_tolerances.json values (five-year metrics, origins 2005-2019, E-141-size drifts): a different scope from these two-year metrics on origins 2014-2024; shown for transparency only (D-191).",
+  "county_bias_pooled": 0.007,
+  "county_coverage_80": 0.0037,
+  "county_coverage_50": 0.0037,
+  "state_coverage_80": 0.0144,
+  "state_coverage_50": 0.016,
+  "bias_type": {
+   "rural": 0.0073,
+   "suburban": 0.008,
+   "urban": 0.0178
+  },
+  "retrocasts_is_over_actual": 0.4303
+ },
+ "not_applicable": {
+  "downturn_guard": "no bust start year (2005-2009) is covered by any signal",
+  "years_3_to_5": "unchanged by construction (level shift capped at 2 years)"
+ },
+ "counts": {
+  "scored_origins": [
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024
+  ],
+  "independent_origin_years": 10,
+  "states": 50,
+  "state_rows": 946,
+  "county_rows": 56579
+ },
+ "gates": {
+  "T1_target_improves_by_more_than_1se": false,
+  "N1_county_annual_mae": false,
+  "N2_pooled_bias": false,
+  "N3_bias_by_type": false,
+  "N4_coverage": true,
+  "N5_retrocasts": true
+ },
+ "passes_all": false,
+ "decision": "REJECT: production unchanged",
+ "inputs": {
+  "short_prod.json": "39cf11ace03d970a47f5fa95eb99e2372dc1bea64ccf50cb103be306023a8091",
+  "short_E148.json": "4069cdd0c880d7f80b87330f8e8e73446061f4fa55e5c24932418e5a14c12fdb",
+  "drift_E148.json": "1c22fcf1c26911f54a01dffbf9a08d08906c964f6453613f67908eebc637e1f8",
+  "retro_C0.json": "d00a65af86e03a8d970e3a0682037461f27d6d7360bfb6f4ed781f282f445952",
+  "retro_E148.json": "0bb60edc07047ac8571688486f1f82eb3ede1f55c0cee1b93a858b9fcebd57e7",
+  "validation/sentiment/E148_fits.json": "bcf2b9b754ff3c95e7e3da2c207c8fef03099ef303b491f3c56d2ec6a3baa5dd",
+  "validation/noise_tolerances.json": "4944c3c38d5a2ed84068b62ce698ec43a81ee1c6e36f7644dcf082b99923ec39"
+ }
+}
