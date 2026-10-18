@@ -275,13 +275,14 @@ def split_sections(lines: list[str], doc: dict) -> list[dict]:
         if doc.get("history_end"):
             # The format closes each section with its source note and Acts credits (Iowa '[C24, ... §414.8 ] 2005 Acts,
             # ch 66, §1'); text after them is the publisher's editorial reference ('... see §414.25', 'Subsection 2
-            # amended'), not statute text. A long remainder is statute text the pattern missed: stop rather than drop it.
+            # amended'), not statute text. A remainder that is long or holds a sentence end is statute text the pattern
+            # missed (or a credit cited inside the body): stop rather than drop it.
             body = "\n".join(s["lines"])
             m = re.search(doc["history_end"], body)
             if m and m.end() < len(body):
                 rest = body[m.end():].strip()
-                if len(rest) > 400:
-                    raise ValueError(f"{doc['id']} {s['section']}: {len(rest)} characters after the history note; check 'history_end'")
+                if len(rest) > 400 or re.search(r"\.(\s|$)", rest):
+                    raise ValueError(f"{doc['id']} {s['section']}: {rest[:60]!r} ({len(rest)} characters) after the history note; check 'history_end'")
                 s["lines"] = body[:m.end()].rstrip().split("\n")
         if doc.get("trailing"):  # a format's own heading residue left at a section's end (e.g. DE's bare '§')
             tr = re.compile(doc["trailing"])
