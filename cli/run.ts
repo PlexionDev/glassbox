@@ -371,8 +371,8 @@ const ECON = ((): { chosen: Economy; f: EconFile; widths: Map<Economy, Map<strin
   const e = values.economy;
   if (e === undefined) return undefined;
   if (!(ECONOMIES as readonly string[]).includes(e)) throw new Error(`--economy ${e}: use typical, expansion or downturn`);
-  if (values["as-of"] || values.place || values["baseline-metro"] || values["baseline-cycle-drift"] || values.sobol) {
-    throw new Error("--economy: current state runs only (not with --as-of, --place, --baseline-metro, --baseline-cycle-drift or --sobol)");
+  if (values["as-of"] || values.refit || values.place || values["baseline-metro"] || values["baseline-cycle-drift"] || values.sobol) {
+    throw new Error("--economy: current state runs only (not with --as-of, --refit, --place, --baseline-metro, --baseline-cycle-drift or --sobol)");
   }
   const f = JSON.parse(readFileSync(ECON_FILE, "utf8")) as EconFile;
   const widths = new Map<Economy, Map<string, Float64Array>>();
@@ -796,6 +796,8 @@ async function main(): Promise<void> {
     const econOn = econ !== "typical";
     const econShift = econOn ? ECON!.f.conditions[econ].shift_by_type : undefined;
     const econWidths = econOn ? ECON!.widths.get(econ)! : undefined;
+    const econType = (g0: string) => countyType(g0 === values.place ? values["place-county"]! : g0);
+    if (econOn && over.rangeErrors) throw new Error("--economy: a run with its own range errors (city series) has no economy widths");
     const metroRun = metro && !over.rangeErrors && !over.place && inp.counties.every((c) => /^\d{5}$/.test(c.geoid) && c.geoid.startsWith(stateFips));
     const groups = metroRun ? buildGroups(inp, (g) => (metro!.cbsa[g] ? `M${metro!.cbsa[g]}|${stateFips}` : `R|${stateFips}`)) : undefined;
     const groupN3 = groups ? new Map(groups.input.counties.map((c) => [c.geoid, startYears * (c.units.slice(-startYears).reduce((a, b) => a + b, 0) / startYears)])) : undefined;
@@ -812,7 +814,9 @@ async function main(): Promise<void> {
       draws: D,
       seed,
       rangeErrors: over.rangeErrors ?? rangeErrors, rangeIndependence: v(base, "range_independence"), anchor: withCycle(over.place ? anchorPlace : anchorSetting), centre: centreSetting,
-      ...(econOn ? { levelShift: (g: string) => econShift![countyType(g)]!, rangeErrors: over.rangeErrors ?? ((g: string) => econWidths!.get(countyType(g))) } : {}),
+      // A place would take its county's type, as production range widths do; every condition's widths cover all three
+      // types, so with --economy each county is calibrated (production's widths file is always present too).
+      ...(econOn ? { levelShift: (g: string) => econShift![econType(g)]!, rangeErrors: (g: string) => econWidths!.get(econType(g)) } : {}),
     };
     const raw = groups
       ? allocateToCounties(inp, groups, runBaseline(groups.input, {

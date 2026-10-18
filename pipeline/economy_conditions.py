@@ -136,7 +136,7 @@ def build(rows_path: Path) -> int:
             by_type[t] = {"n": len(w), "shift": round(s, 6), "width_errors": w}
         overall = round(median(le(r["a"], r["m"]) for r in sub), 3)
         want = cyc["windows"][spec["window"]]
-        have = {"overall": overall, **{t: round(by_type[t]["shift"], 3) for t in TYPES}}
+        have = {"overall": overall, **{t: round(median(le(r["a"], r["m"]) for r in sub if r["t"] == t), 3) for t in TYPES}}
         exp = {k: want[k]["median_signed_log_error"] for k in ["overall", *TYPES]}
         if have != exp:
             raise SystemExit(f"G2 {c}: phase medians {have} do not reproduce {CYCLE} {spec['window']} {exp}")
@@ -189,7 +189,8 @@ def _run(st: str, out: Path, econ: str | None, draws: str | None) -> dict:
         args += ["--draws", draws]
     p = subprocess.run(args, cwd=ROOT, capture_output=True, text=True)
     if p.returncode not in (0, 2):  # 2 = napkin review flag (output still written)
-        raise SystemExit(f"run {st} {econ}: exit {p.returncode}\n{p.stderr[-2000:]}")
+        detail = "" if no_inspection.is_masked(st) else "\n" + p.stderr[-2000:]  # D-157: masked states, exit code only
+        raise SystemExit(f"run {st} {econ}: exit {p.returncode}{detail}")
     return json.loads((out / f"run_{st}.json").read_text())
 
 
@@ -215,7 +216,8 @@ def check_state(st: str, draws: str | None) -> tuple[dict, dict]:
                                            and all(_rng(inc(prod, k)) == _rng(ent["typical"]["increments_five_year"][k]) for k in SCEN))
     checks["typical_run_equals_production"] = (prod["baseline"] == runs["typical"]["baseline"] and prod["scenarios"] == runs["typical"]["scenarios"])
     checks["adu_mm_tod_same_under_every_condition"] = all(_rng(ent[c]["increments_five_year"][k]) == _rng(ent["typical"]["increments_five_year"][k]) for c in CONDITIONS for k in NOT_BASELINE)
-    checks["parking_fee_ordered"] = all(ent["downturn"]["increments_five_year"][k]["p50"] < ent["typical"]["increments_five_year"][k]["p50"] < ent["expansion"]["increments_five_year"][k]["p50"] for k in ON_BASELINE)
+    on_base = ON_BASELINE + [k for k in ["fee_companion_documented_fees"] if k in ent["typical"]["increments_five_year"]]
+    checks["parking_fee_ordered"] = all(ent["downturn"]["increments_five_year"][k]["p50"] < ent["typical"]["increments_five_year"][k]["p50"] < ent["expansion"]["increments_five_year"][k]["p50"] for k in on_base)
     checks["baseline_ordered"] = ent["downturn"]["baseline_five_year"]["p50"] < ent["typical"]["baseline_five_year"]["p50"] < ent["expansion"]["baseline_five_year"]["p50"]
     ranges = [ent[c]["baseline_five_year"] for c in CONDITIONS] + [ent[c]["increments_five_year"][k] for c in CONDITIONS for k in ent[c]["increments_five_year"]]
     checks["p10_le_p50_le_p90"] = all(r["p10"] <= r["p50"] <= r["p90"] for r in ranges)

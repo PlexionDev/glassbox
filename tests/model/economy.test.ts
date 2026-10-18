@@ -81,4 +81,9 @@ test("CLI: --economy takes typical, expansion or downturn, current state runs on
   const asOf = run("--economy", "downturn", "--as-of", "2017-01-01");
   assert.notEqual(asOf.status, 0);
   assert.match(asOf.stderr, /--economy: current state runs only/);
+  for (const extra of [["--place", "4261000", "--place-county", "42003"], ["--refit", "validation/retrocasts/nh_adu_2017"], ["--baseline-cycle-drift", "x.json"], ["--sobol", "x.json"]]) {
+    const r = run("--economy", "expansion", ...extra);
+    assert.notEqual(r.status, 0, extra.join(" "));
+    assert.match(r.stderr, /--economy: current state runs only/, extra.join(" "));
+  }
 });
