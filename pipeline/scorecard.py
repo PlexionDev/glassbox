@@ -65,6 +65,16 @@ def loo_coverage(rows: list[dict], key: str = "error", by: str = "class") -> dic
     return out
 
 
+def ranges_coverage(rows: list[dict], by: str = "class") -> dict:
+    """E-119: share of held-out units inside production's own held-out 80% range (lot_count.production_ranges)."""
+    out = {}
+    for cls in sorted({r[by] for r in rows}):
+        sub = [r for r in rows if r[by] == cls]
+        out[cls] = {"n": len(sub), "coverage": round(sum(r["q10"] <= r["y"] <= r["q90"] for r in sub) / len(sub), 3)}
+    out["all"] = {"n": len(rows), "coverage": round(sum(r["q10"] <= r["y"] <= r["q90"] for r in rows) / len(rows), 3) if rows else None}
+    return out
+
+
 def bias_by_class(rows: list[dict], key: str = "error", by: str = "class") -> dict:
     return {cls: {"n": len(v), "median_signed": round(median(v), 3)}
             for cls in sorted({r[by] for r in rows}) for v in [[r[key] for r in rows if r[by] == cls and r.get(key) is not None]] if v}
@@ -94,8 +104,9 @@ def build() -> dict:
 
     # --- Range honesty: coverage of 80% ranges on held-out checks
     if lots:
-        c = loo_coverage(lots["lot_count"]["errors"])
-        add("Range honesty", "Eligible lots: held-out counties inside their 80% range", "70–90%", c["all"]["coverage"],
+        pr = lots["lot_count"].get("production_ranges")
+        c = ranges_coverage(pr["hide_one_county"]) if pr else loo_coverage(lots["lot_count"]["errors"])
+        add("Range honesty", "Eligible lots: held-out counties inside their 80% range" + (" (production's state-pooled ranges, E-119)" if pr else ""), "70–90%", c["all"]["coverage"],
             status(c["all"]["coverage"], 0.70, 0.90), "validation/eligible_lots_validation.json", c)
         c = loo_coverage(lots["lot_room"]["errors"])
         add("Range honesty", "Lot room: held-out counties inside their 80% range", "70–90%", c["all"]["coverage"],
