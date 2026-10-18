@@ -184,3 +184,38 @@ test("centre median (E-062): each county's median five-year total equals the rec
     if (target > 0) assert.ok(mean.counties[i]!.total.p50 < target, "mean-centred median sits below the recent level");
   }
 });
+
+test("anchor (E-105): weight 0, k 0, no drift leaves every draw unchanged", () => {
+  const s: BaselineSettings = { ...settings, trendDamping: { value: 0, distribution: { type: "fixed" } } };
+  const a = runBaseline(input, s, { keepCountyDraws: true });
+  const b = runBaseline(input, { ...s, anchor: { weight: 0, poolingK: 0 } }, { keepCountyDraws: true });
+  for (const [i, t] of a.countyTotalDraws!.entries()) for (let d = 0; d < s.draws; d++) assert.ok(Math.abs(b.countyTotalDraws![i]![d]! - t[d]!) <= 1e-9 * Math.max(1, t[d]!));
+});
+
+test("anchor (E-105): weight 1 moves the median onto the recent level (+1 offsets); one factor per county", () => {
+  const s: BaselineSettings = { ...settings, trendDamping: { value: 0, distribution: { type: "fixed" } }, persistence: { value: 0.6, distribution: { type: "fixed" } } };
+  const a = runBaseline(input, s, { keepCountyDraws: true });
+  const b = runBaseline(input, { ...s, anchor: { weight: 1, poolingK: 0 } }, { keepCountyDraws: true });
+  for (const [i, c] of b.counties.entries()) {
+    const m0 = Float64Array.from(a.countyTotalDraws![i]!).sort()[Math.floor(s.draws / 2)]!;
+    if (m0 <= 0) { assert.deepEqual([...b.countyTotalDraws![i]!], [...a.countyTotalDraws![i]!], "zero median left as simulated"); continue; }
+    const target = c.recentAnnualMean * s.horizonYears;
+    const m = Float64Array.from(b.countyTotalDraws![i]!).sort()[Math.floor(s.draws / 2)]!;
+    assert.ok(Math.abs(m - m0 * (target + 1) / (m0 + 1)) <= 1e-6 * target, `${c.geoid}: median ${m}`);
+    const r0 = a.counties[i]!.total, r1 = c.total;
+    assert.ok(Math.abs(r1.p90 / r1.p10 - r0.p90 / r0.p10) < 1e-9 * (r0.p90 / r0.p10));
+  }
+});
+
+test("anchor (E-105): share pooling moves counties toward their long-run share; drift raises later years more", () => {
+  const s: BaselineSettings = { ...settings, trendDamping: { value: 0, distribution: { type: "fixed" } } };
+  const a = runBaseline(input, s);
+  const b = runBaseline(input, { ...s, anchor: { weight: 0, poolingK: 1e9 } });
+  // Growing county: recent share above its 15-year share, so pooling lowers it; the steady county gains.
+  assert.ok(b.counties[1]!.total.p50 < a.counties[1]!.total.p50);
+  assert.ok(b.counties[0]!.total.p50 > a.counties[0]!.total.p50);
+  const g = runBaseline(input, { ...s, anchor: { weight: 0, poolingK: 0, drift: () => 0.05 } });
+  const ratio = (h: number) => g.counties[0]!.byYear[h]!.p50 / a.counties[0]!.byYear[h]!.p50;
+  assert.ok(Math.abs(ratio(0) - Math.exp(0.05)) < 1e-6 && Math.abs(ratio(4) - Math.exp(0.25)) < 1e-6);
+  assert.throws(() => runBaseline(input, { ...s, centre: "median", anchor: { weight: 1, poolingK: 0 } }));
+});

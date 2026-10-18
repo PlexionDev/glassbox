@@ -1,0 +1,550 @@
+{
+ "id": "E-115",
+ "decision_record": "D-148",
+ "candidate": "centre median (median-matched shocks), no fitted parameter",
+ "production": {
+  "e058": {
+   "county_mae": 0.551,
+   "county_mae_last3": 0.534,
+   "county_vs_last3": {
+    "benchmark_minus_model": -0.0169,
+    "se_clustered_by_state": 0.0039,
+    "states": 50,
+    "n": 23732,
+    "bootstrap_ci95": [
+     -0.0254,
+     -0.0097
+    ],
+    "verdict": "loses"
+   },
+   "county_interval_score": 2.933,
+   "county_coverage_80": 0.721,
+   "bias_pooled": 0.2314,
+   "bias_by_type": {
+    "rural": 0.2067,
+    "suburban": 0.2991,
+    "urban": 0.3835
+   },
+   "bias_by_horizon_year": {
+    "1": {
+     "n": 23732,
+     "median_signed": 0.063
+    },
+    "2": {
+     "n": 23732,
+     "median_signed": 0.158
+    },
+    "3": {
+     "n": 23732,
+     "median_signed": 0.217
+    },
+    "4": {
+     "n": 23732,
+     "median_signed": 0.246
+    },
+    "5": {
+     "n": 23732,
+     "median_signed": 0.29
+    }
+   },
+   "bias_by_origin": {
+    "2010": 0,
+    "2011": 0.228,
+    "2012": 0.301,
+    "2013": 0.294,
+    "2014": 0.256,
+    "2016": 0.256,
+    "2018": 0.251,
+    "2019": 0.246
+   },
+   "statewide_mae": 0.231,
+   "statewide_mae_last3": 0.291,
+   "statewide_vs_last3": {
+    "benchmark_minus_model": 0.0602,
+    "se_clustered_by_state": 0.006,
+    "states": 50,
+    "n": 395,
+    "bootstrap_ci95": [
+     0.0486,
+     0.0711
+    ],
+    "verdict": "beats"
+   },
+   "statewide_coverage_80": 0.709,
+   "statewide_bias": 0.152
+  },
+  "downturn_2005_2009": {
+   "county_mae": 0.723,
+   "county_mae_last3": 0.742,
+   "county_vs_last3": {
+    "benchmark_minus_model": 0.0192,
+    "se_clustered_by_state": 0.0016,
+    "states": 49,
+    "n": 14877,
+    "bootstrap_ci95": [
+     0.0164,
+     0.0228
+    ],
+    "verdict": "beats"
+   },
+   "county_interval_score": 3.526,
+   "county_coverage_80": 0.593,
+   "bias_pooled": -0.5593,
+   "bias_by_type": {
+    "rural": -0.5339,
+    "suburban": -0.6543,
+    "urban": -0.4938
+   },
+   "bias_by_horizon_year": {
+    "1": {
+     "n": 14877,
+     "median_signed": -0.347
+    },
+    "2": {
+     "n": 14877,
+     "median_signed": -0.52
+    },
+    "3": {
+     "n": 14877,
+     "median_signed": -0.649
+    },
+    "4": {
+     "n": 14877,
+     "median_signed": -0.696
+    },
+    "5": {
+     "n": 14877,
+     "median_signed": -0.677
+    }
+   },
+   "bias_by_origin": {
+    "2005": -0.453,
+    "2006": -0.67,
+    "2007": -0.762,
+    "2008": -0.612,
+    "2009": -0.317
+   },
+   "statewide_mae": 0.741,
+   "statewide_mae_last3": 0.614,
+   "statewide_vs_last3": {
+    "benchmark_minus_model": -0.1269,
+    "se_clustered_by_state": 0.0062,
+    "states": 49,
+    "n": 245,
+    "bootstrap_ci95": [
+     -0.1387,
+     -0.1139
+    ],
+    "verdict": "loses"
+   },
+   "statewide_coverage_80": 0.086,
+   "statewide_bias": -0.751
+  }
+ },
+ "candidate_e058": {
+  "county_mae": 0.532,
+  "county_mae_last3": 0.534,
+  "county_vs_last3": {
+   "benchmark_minus_model": 0.0026,
+   "se_clustered_by_state": 0.0012,
+   "states": 50,
+   "n": 23732,
+   "bootstrap_ci95": [
+    0.0005,
+    0.0049
+   ],
+   "verdict": "beats"
+  },
+  "county_interval_score": 2.865,
+  "county_coverage_80": 0.736,
+  "bias_pooled": 0.1823,
+  "bias_by_type": {
+   "rural": 0.1508,
+   "suburban": 0.2548,
+   "urban": 0.3087
+  },
+  "bias_by_horizon_year": {
+   "1": {
+    "n": 23732,
+    "median_signed": 0.014
+   },
+   "2": {
+    "n": 23732,
+    "median_signed": 0.11
+   },
+   "3": {
+    "n": 23732,
+    "median_signed": 0.168
+   },
+   "4": {
+    "n": 23732,
+    "median_signed": 0.196
+   },
+   "5": {
+    "n": 23732,
+    "median_signed": 0.243
+   }
+  },
+  "bias_by_origin": {
+   "2010": -0.054,
+   "2011": 0.175,
+   "2012": 0.239,
+   "2013": 0.243,
+   "2014": 0.211,
+   "2016": 0.214,
+   "2018": 0.202,
+   "2019": 0.203
+  },
+  "statewide_mae": 0.209,
+  "statewide_mae_last3": 0.291,
+  "statewide_vs_last3": {
+   "benchmark_minus_model": 0.0822,
+   "se_clustered_by_state": 0.0075,
+   "states": 50,
+   "n": 395,
+   "bootstrap_ci95": [
+    0.0668,
+    0.0959
+   ],
+   "verdict": "beats"
+  },
+  "statewide_coverage_80": 0.744,
+  "statewide_bias": 0.119
+ },
+ "candidate_downturn_2005_2009": {
+  "county_mae": 0.74,
+  "county_mae_last3": 0.742,
+  "county_vs_last3": {
+   "benchmark_minus_model": 0.0023,
+   "se_clustered_by_state": 0.0012,
+   "states": 49,
+   "n": 14877,
+   "bootstrap_ci95": [
+    0.0001,
+    0.0049
+   ],
+   "verdict": "ties"
+  },
+  "county_interval_score": 3.602,
+  "county_coverage_80": 0.579,
+  "bias_pooled": -0.5848,
+  "bias_by_type": {
+   "rural": -0.5613,
+   "suburban": -0.6693,
+   "urban": -0.53
+  },
+  "bias_by_horizon_year": {
+   "1": {
+    "n": 14877,
+    "median_signed": -0.371
+   },
+   "2": {
+    "n": 14877,
+    "median_signed": -0.548
+   },
+   "3": {
+    "n": 14877,
+    "median_signed": -0.675
+   },
+   "4": {
+    "n": 14877,
+    "median_signed": -0.723
+   },
+   "5": {
+    "n": 14877,
+    "median_signed": -0.702
+   }
+  },
+  "bias_by_origin": {
+   "2005": -0.478,
+   "2006": -0.689,
+   "2007": -0.78,
+   "2008": -0.639,
+   "2009": -0.349
+  },
+  "statewide_mae": 0.756,
+  "statewide_mae_last3": 0.614,
+  "statewide_vs_last3": {
+   "benchmark_minus_model": -0.1423,
+   "se_clustered_by_state": 0.0064,
+   "states": 49,
+   "n": 245,
+   "bootstrap_ci95": [
+    -0.1542,
+    -0.1292
+   ],
+   "verdict": "loses"
+  },
+  "statewide_coverage_80": 0.065,
+  "statewide_bias": -0.772
+ },
+ "downturn_mae_change_vs_production": {
+  "mean": 0.017,
+  "se_clustered_by_state": 0.0015
+ },
+ "bias_reduction_vs_production": {
+  "reduction": 0.049,
+  "bootstrap_se": 0.0042,
+  "ci95": [
+   0.0418,
+   0.0578
+  ],
+  "n": 23732
+ },
+ "retrocasts": {
+  "C0": [
+   {
+    "case": "ca_adu_2017",
+    "candidate": "C0",
+    "q": {
+     "p10": 6477,
+     "p50": 12298,
+     "p90": 23083
+    },
+    "actual": 21618.0,
+    "interval_score": 16606.0,
+    "is_over_actual": 0.7682,
+    "log_error": 0.5641,
+    "inside_80": true,
+    "run_id": "a895906e1063"
+   },
+   {
+    "case": "mpls_2040_2019",
+    "candidate": "C0",
+    "q": {
+     "p10": 120,
+     "p50": 382,
+     "p90": 1311
+    },
+    "actual": 266.0,
+    "interval_score": 1191.0,
+    "is_over_actual": 4.4774,
+    "log_error": -0.3608,
+    "inside_80": true,
+    "run_id": "39398609b978"
+   },
+   {
+    "case": "nh_adu_2017",
+    "candidate": "C0",
+    "q": {
+     "p10": 4,
+     "p50": 14,
+     "p90": 39
+    },
+    "actual": 31.0,
+    "interval_score": 35.0,
+    "is_over_actual": 1.129,
+    "log_error": 0.7577,
+    "inside_80": true,
+    "run_id": "e18e12fe3a68"
+   },
+   {
+    "case": "houston_lot_size_2013",
+    "candidate": "C0",
+    "q": {
+     "p10": 7891,
+     "p50": 15653,
+     "p90": 33908
+    },
+    "actual": 25422.0,
+    "interval_score": 26017.0,
+    "is_over_actual": 1.0234,
+    "log_error": 0.4849,
+    "inside_80": true,
+    "run_id": "887c7b7cf058"
+   },
+   {
+    "case": "portland_rip_2020",
+    "candidate": "C0",
+    "q": {
+     "p10": 1001,
+     "p50": 2542,
+     "p90": 13535
+    },
+    "actual": 315.0,
+    "interval_score": 19394.0,
+    "is_over_actual": 61.5683,
+    "log_error": -2.0854,
+    "inside_80": false,
+    "run_id": "9f947aa762d7"
+   },
+   {
+    "case": "austin_home_2023",
+    "candidate": "C0",
+    "q": {
+     "p10": 462,
+     "p50": 1103,
+     "p90": 5261
+    },
+    "actual": 507.0,
+    "interval_score": 4799.0,
+    "is_over_actual": 9.4655,
+    "log_error": -0.7762,
+    "inside_80": true,
+    "run_id": "e3ee4f8393ce"
+   }
+  ],
+  "E115": [
+   {
+    "case": "ca_adu_2017",
+    "candidate": "E115",
+    "q": {
+     "p10": 6477,
+     "p50": 12298,
+     "p90": 23083
+    },
+    "actual": 21618.0,
+    "interval_score": 16606.0,
+    "is_over_actual": 0.7682,
+    "log_error": 0.5641,
+    "inside_80": true,
+    "run_id": "3fd0a58d96cb"
+   },
+   {
+    "case": "mpls_2040_2019",
+    "candidate": "E115",
+    "q": {
+     "p10": 130,
+     "p50": 404,
+     "p90": 1470
+    },
+    "actual": 266.0,
+    "interval_score": 1340.0,
+    "is_over_actual": 5.0376,
+    "log_error": -0.4166,
+    "inside_80": true,
+    "run_id": "5da671d1a791"
+   },
+   {
+    "case": "nh_adu_2017",
+    "candidate": "E115",
+    "q": {
+     "p10": 4,
+     "p50": 14,
+     "p90": 39
+    },
+    "actual": 31.0,
+    "interval_score": 35.0,
+    "is_over_actual": 1.129,
+    "log_error": 0.7577,
+    "inside_80": true,
+    "run_id": "0c49a60abab5"
+   },
+   {
+    "case": "houston_lot_size_2013",
+    "candidate": "E115",
+    "q": {
+     "p10": 7957,
+     "p50": 15780,
+     "p90": 34231
+    },
+    "actual": 25422.0,
+    "interval_score": 26274.0,
+    "is_over_actual": 1.0335,
+    "log_error": 0.4768,
+    "inside_80": true,
+    "run_id": "07697392a579"
+   },
+   {
+    "case": "portland_rip_2020",
+    "candidate": "E115",
+    "q": {
+     "p10": 1076,
+     "p50": 2771,
+     "p90": 16617
+    },
+    "actual": 315.0,
+    "interval_score": 23151.0,
+    "is_over_actual": 73.4952,
+    "log_error": -2.1716,
+    "inside_80": false,
+    "run_id": "41ea420422ab"
+   },
+   {
+    "case": "austin_home_2023",
+    "candidate": "E115",
+    "q": {
+     "p10": 464,
+     "p50": 1108,
+     "p90": 5340
+    },
+    "actual": 507.0,
+    "interval_score": 4876.0,
+    "is_over_actual": 9.6174,
+    "log_error": -0.7807,
+    "inside_80": true,
+    "run_id": "0ac8679b9dcc"
+   }
+  ],
+  "mean_is_over_actual": {
+   "C0": 13.072,
+   "E115": 15.1801,
+   "ratio": 1.1613,
+   "left_80_range": []
+  }
+ },
+ "headlines_pa_nh_five_year": {
+  "before_42": {
+   "run_id": "bb16e2a53e35",
+   "baseline": {
+    "p10": 119061,
+    "p50": 136542,
+    "p90": 167130
+   },
+   "net_homes": {
+    "p10": 146800,
+    "p50": 164702,
+    "p90": 195597
+   }
+  },
+  "before_33": {
+   "run_id": "c2f45d78e0b8",
+   "baseline": {
+    "p10": 21279,
+    "p50": 26790,
+    "p90": 37520
+   },
+   "net_homes": {
+    "p10": 20528,
+    "p50": 26062,
+    "p90": 36733
+   }
+  },
+  "E115_42": {
+   "run_id": "3daac14af8e0",
+   "baseline": {
+    "p10": 121286,
+    "p50": 139255,
+    "p90": 170552
+   },
+   "net_homes": {
+    "p10": 149129,
+    "p50": 167404,
+    "p90": 198847
+   }
+  },
+  "E115_33": {
+   "run_id": "8943cfdf2e87",
+   "baseline": {
+    "p10": 21386,
+    "p50": 26918,
+    "p90": 37650
+   },
+   "net_homes": {
+    "p10": 20634,
+    "p50": 26194,
+    "p90": 36920
+   }
+  }
+ },
+ "gates": {
+  "G1a_statewide_beats_last3_by_1se": true,
+  "G1b_county_ties_or_beats_last3": true,
+  "G2_bias_within_10pct_pooled_and_every_type": false,
+  "G3_coverage_county_and_statewide_70_90": true,
+  "G4_retrocast_tolerance": false,
+  "G5_downturn_mae_not_worse_than_0_05": true
+ },
+ "passes_all": false,
+ "decision": "REJECT: production unchanged"
+}
