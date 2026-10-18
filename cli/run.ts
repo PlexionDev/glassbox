@@ -655,8 +655,10 @@ async function main(): Promise<void> {
   const rangeErrors = rangeFile ? (g0: string) => rangeByType.get(countyType(g0 === values.place ? values["place-county"]! : g0)) : undefined; // a place takes its county's type
   // E-105 recent-level anchor (model/src/baseline.ts BaselineSettings.anchor): --baseline-anchor, else the anchor_*
   // entries of assumptions/baseline.yaml when present, else none. Drift by the county's type (a place takes its county's).
-  const anchorParams = ((): { weight: number; pooling_k: number; drift?: Record<string, number> } | undefined => {
-    if (values["baseline-anchor"]) return (JSON.parse(readFileSync(values["baseline-anchor"], "utf8")) as { all: { weight: number; pooling_k: number; drift?: Record<string, number> } }).all;
+  // E-122 (D-156): drift_state {state FIPS: annual log drift} in the file adds a state drift (every county and city series of the state).
+  type AnchorJ = { weight: number; pooling_k: number; drift?: Record<string, number>; drift_state?: Record<string, number> };
+  const anchorParams = ((): AnchorJ | undefined => {
+    if (values["baseline-anchor"]) return (JSON.parse(readFileSync(values["baseline-anchor"], "utf8")) as { all: AnchorJ }).all;
     const has = (id: string) => base.parameters.some((q) => q.id === id);
     if (!has("anchor_weight")) return undefined;
     const drift = ["rural", "suburban", "urban"].every((t) => has(`anchor_drift_${t}`))
@@ -664,7 +666,9 @@ async function main(): Promise<void> {
     return { weight: v(base, "anchor_weight"), pooling_k: v(base, "anchor_pooling_k"), ...(drift ? { drift } : {}) };
   })();
   const anchorSetting = anchorParams ? { weight: anchorParams.weight, poolingK: anchorParams.pooling_k,
-    drift: anchorParams.drift ? (g0: string) => anchorParams.drift![countyType(g0 === values.place ? values["place-county"]! : g0)] ?? 0 : undefined } : undefined;
+    drift: anchorParams.drift || anchorParams.drift_state
+      ? (g0: string) => (anchorParams.drift?.[countyType(g0 === values.place ? values["place-county"]! : g0)] ?? 0) + (anchorParams.drift_state?.[stateFips] ?? 0)
+      : undefined } : undefined;
   // E-117 (D-150): city series (a --place run's own permit history) may carry their own anchor weight, set by the city
   // series' out-of-sample evidence: "place" in the --baseline-anchor file, else anchor_weight_place in
   // assumptions/baseline.yaml; absent = the county setting (as in E-105). Same mechanism; only the weight differs by family.

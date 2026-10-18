@@ -189,7 +189,8 @@ type Row = {
   pt: Record<F, number>; lo: Partial<Record<F, number>>; hi: Partial<Record<F, number>>;
   yearsActual: number[]; yearsModel: number[]; longRun: number; stateRecent: number; stateLong: number; q?: Record<string, number>;
 };
-type AnchorP = { weight: number; pooling_k: number; drift?: Record<string, number> };
+// drift: annual log drift by county type (E-105 C2); drift_state: by state FIPS (E-122, D-156); a county gets the sum.
+type AnchorP = { weight: number; pooling_k: number; drift?: Record<string, number>; drift_state?: Record<string, number> };
 
 async function main(): Promise<void> {
   const base = parseYaml(readFileSync("assumptions/baseline.yaml", "utf8")) as AssumptionFile;
@@ -262,7 +263,9 @@ async function main(): Promise<void> {
   const anchorFor = (origin: number) => {
     const p = anchorFile?.by_origin?.[String(origin)] ?? anchorFile?.all;
     if (anchorFile && !p) throw new Error(`--anchor ${values.anchor}: no settings for origin ${origin}`);
-    return p ? { weight: p.weight, poolingK: p.pooling_k, drift: p.drift ? (g: string) => p.drift![cls(g)] ?? 0 : undefined } : undefined;
+    if (p?.drift_state && values.geography === "place") throw new Error("--anchor drift_state needs county FIPS ids (--geography county)");
+    return p ? { weight: p.weight, poolingK: p.pooling_k, drift: p.drift || p.drift_state
+      ? (g: string) => (p.drift?.[cls(g)] ?? 0) + (p.drift_state?.[g.slice(0, 2)] ?? 0) : undefined } : undefined;
   };
 
   const actual = new Map<string, number>();
