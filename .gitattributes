@@ -1,0 +1,10 @@
+# D-157 no-inspection rule: golden files for Washington, North Carolina, Michigan and Montana are never shown as text
+# diffs (history before the rule holds their values). Compare their sha256 fields instead.
+validation/golden/*/run_53.json -diff linguist-generated=true
+validation/golden/*/run_37.json -diff linguist-generated=true
+validation/golden/*/run_26.json -diff linguist-generated=true
+validation/golden/*/run_30.json -diff linguist-generated=true
+validation/golden/*/report_53.json -diff linguist-generated=true
+validation/golden/*/report_37.json -diff linguist-generated=true
+validation/golden/*/report_26.json -diff linguist-generated=true
+validation/golden/*/report_30.json -diff linguist-generated=true

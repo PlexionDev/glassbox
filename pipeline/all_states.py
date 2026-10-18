@@ -5,6 +5,8 @@ What:   Runs `node cli/run.ts --state <fips> --live --sensitivity skip` for the 
         p10 ≤ p50 ≤ p90 for every range; the napkin check passes. Live draws (1,000) — a health check, not the
         published ranges.
 Output: validation/all_states_health.json (one line per state: ok / problems, seconds).
+        No-inspection states (D-157, validation/no_inspection.json): pass/fail only; their problems (which can quote
+        values) are replaced by one masked line, in the file and on the terminal.
 Usage:  uv run python -m pipeline.all_states   (`make all-states`)
 """
 
@@ -16,6 +18,8 @@ import subprocess
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+
+from pipeline.no_inspection import mask_problems
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "outputs/all_states"
@@ -48,6 +52,11 @@ def problems(run: dict) -> list[str]:
     return out[:10]
 
 
+def public(st: str, r: dict) -> dict:
+    """The row as stored and printed: masked states keep ok and seconds; their problems become pass/fail (D-157)."""
+    return {**r, "problems": mask_problems(st, r["problems"])}
+
+
 def one(st: str) -> tuple[str, dict]:
     t0 = time.monotonic()
     p = subprocess.run(["node", "cli/run.ts", "--state", st, "--live", "--sensitivity", "skip", "--out-dir", str(OUT)],
@@ -62,7 +71,7 @@ def one(st: str) -> tuple[str, dict]:
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     with ThreadPoolExecutor(max_workers=4) as pool:
-        res = dict(pool.map(one, STATES))
+        res = {st: public(st, r) for st, r in pool.map(one, STATES)}
     ok = sum(r["ok"] for r in res.values())
     (ROOT / "validation/all_states_health.json").write_text(json.dumps({"passed": ok, "total": len(STATES), "states": res}, indent=1) + "\n")
     print(f"{ok}/{len(STATES)} states healthy")

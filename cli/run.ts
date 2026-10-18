@@ -11,6 +11,8 @@
  *         (Experience phase) calls the same model functions.
  * Inputs: data/processed/{permits_county_annual, acs5_housing,
  *         treasury_yields_annual}.parquet; assumptions/*.yaml.
+ * No-inspection states (D-157, validation/no_inspection.json): the JSON is written but the terminal shows a notice
+ *         instead of the numbers; GLASSBOX_NO_INSPECT_OVERRIDE=<reason> lifts that for authorised scoring (logged).
  * Output: outputs/run_<fips>.json. The run ID hashes the model code, every
  *         assumption file and every input table, so each number traces to one run.
  * Usage:  node cli/run.ts [--state 42] [--draws N] [--sensitivity-draws N] [--out-dir outputs] [--data-dir data/processed] [--set id=value ...]
@@ -26,6 +28,7 @@ import { asyncBufferFromFile, parquetReadObjects } from "hyparquet";
 import { assertAduTuningRows } from "./adu-lock.ts";
 import { parse as parseYaml } from "yaml";
 import { BASE_YEAR as DEMO_BASE_YEAR, DEMO_DRAWS, bedroomMismatch, countyDemographics, districtCountyShares, districtPyramids } from "./demographics-county.ts";
+import { noticeFor, suppressTerminal } from "./no-inspection.ts";
 import { HAZARD_TABLES, loadHazardProfiles, missingHazardTables, unknownProfile, type ProfileMap } from "./hazard-profiles.ts";
 import {
   alignCounties,
@@ -2639,6 +2642,16 @@ async function main(): Promise<void> {
     total_ms: Math.round(performance.now() - tStart), peak_rss_mb: Math.round(process.resourceUsage().maxRSS / 1024),
     phases: prof, scenario_ms: scenarioMs,
   }, null, 2) + "\n");
+
+  // D-157 no-inspection rule: for a masked state the JSON above is still written (golden tests need it), but no number
+  // reaches the terminal unless GLASSBOX_NO_INSPECT_OVERRIDE gives a reason (authorised scoring only; logged).
+  if (suppressTerminal(stateFips)) {
+    console.log(`\nGlassbox run ${id} — state FIPS ${stateFips}`);
+    console.log(noticeFor(stateFips));
+    console.log(`Output file: ${path}\n`);
+    if (!napkin.ok) process.exitCode = 2;
+    return;
+  }
 
   const [y0, y1] = [baseline.years[0], baseline.years[baseline.years.length - 1]];
   const pct = (r: Range) => `${((r.p50 / baseline.state.total.p50) * 100).toFixed(1)}%`;
