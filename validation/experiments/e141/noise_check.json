@@ -1,5 +1,5 @@
 {
- "description": "Paul (2026-10-18): is the pooled-bias change within its noise? Signed change candidate minus production of the\npooled median signed log error (rows paired by county and start year), SE from a state-block bootstrap (2,000\nresamples, seed 141; the skill SEs' clustering), plus the same for each phase and the existing no-worse metrics'\npaired changes, so tolerances can be set from measured noise. Pooled figures only.",
+ "description": "Paul (2026-10-18): is the pooled-bias change within its noise? Signed change candidate minus production of the\npooled median signed log error (rows paired by county and start year), SE from a state-block bootstrap (2,000\nresamples, seed 141; the skill SEs' clustering), and the same for each phase and county type (median signed error\ncells only; coverage, retrocast and downturn-guard noise are not measured here). Pooled figures only. This SE is of\nthe SIGNED change; the gate's T1 SE (e121 bias_reduction) is of |production| - |candidate|, which is not smooth when\nproduction's median is near 0 and comes out larger (0.0062); both put the change well outside 1 SE.",
  "n_pairs": 44548,
  "states": 50,
  "cells": {

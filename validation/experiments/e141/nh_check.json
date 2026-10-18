@@ -1,0 +1,97 @@
+{
+ "description": "Paul (2026-10-18): is New Hampshire's headline baseline shift real signal or small-state noise? NH's signal path,\nits drift and the shift by forecast year, the leave-NH-out fit, and NH's own history of the signal against its\noutcomes. New Hampshire (33) only; other states enter as pooled percentiles over unmasked states only.",
+ "signal_path_2010_2025": {
+  "2010": -0.2712,
+  "2011": -0.1809,
+  "2012": 0.1029,
+  "2013": -0.0045,
+  "2014": 0.2237,
+  "2015": 0.0132,
+  "2016": 0.1073,
+  "2017": 0.1378,
+  "2018": -0.015,
+  "2019": -0.0201,
+  "2020": 0.2485,
+  "2021": -0.0606,
+  "2022": 0.1019,
+  "2023": -0.0581,
+  "2024": null,
+  "2025": 0.235
+ },
+ "x_2025_rank_among_unmasked_states": [
+  43,
+  47
+ ],
+ "unmasked_2025_p10_median_p90": [
+  -0.2318,
+  -0.0021,
+  0.235
+ ],
+ "nh_jan_apr_units_as_posted": {
+  "2023": 1382.0,
+  "2024": 1304.0,
+  "2025": 1158.0,
+  "2026": 1465.0
+ },
+ "nh_jan_apr_2026_vs_2024": 0.1163,
+ "fits": {
+  "all_states_1990_2020": {
+   "beta": 0.185,
+   "a": 0.096092,
+   "xbar": 0.013818,
+   "n": 1574,
+   "at_grid_edge": false,
+   "g": 0.04092,
+   "factor_by_year_2027_2031": [
+    1.0853,
+    1.1306,
+    1.1778,
+    1.227,
+    1.2783
+   ],
+   "five_year_factor_flat_path": 1.1798
+  },
+  "leave_nh_out_1990_2020": {
+   "beta": 0.185,
+   "a": 0.095881,
+   "xbar": 0.014004,
+   "n": 1543,
+   "at_grid_edge": false,
+   "g": 0.04088,
+   "factor_by_year_2027_2031": [
+    1.0852,
+    1.1305,
+    1.1777,
+    1.2268,
+    1.278
+   ],
+   "five_year_factor_flat_path": 1.1796
+  }
+ },
+ "headline_p50": {
+  "before": 26678,
+  "candidate": 31428,
+  "change": 0.178
+ },
+ "shift_share_years_1_2": 0.2397,
+ "shift_by_year_p50": [
+  459,
+  673,
+  958,
+  1178,
+  1455
+ ],
+ "nh_own_history": {
+  "start_years": "1990-2019 (both figures)",
+  "rows": 30,
+  "corr_x_with_five_year_outcome_vs_last3": 0.46,
+  "sd_x_nh": 0.2718,
+  "sd_x_unmasked_states_pooled_across_states": 0.3267
+ },
+ "notes": [
+  "2024 is null: the April 2025 year-to-date file was posted 25 June 2025, after the 1 June information date (E-137 rule)",
+  "leave-NH-out is a weak test: NH is about 2% of the fit rows and beta sits on a 0.005 grid",
+  "a constant level shift would put 60% of a five-year shift in 2029-2031 (3 of 5 years); the compounding drift puts 76% there",
+  "headlines apply the drift at s = 2..6 (2026 is a bridge year); the back-test validated s = 1..5, so the headline factor (1.18) exceeds the back-tested five-year factor F(g) (about 1.13)"
+ ]
+}
