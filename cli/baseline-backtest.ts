@@ -246,7 +246,14 @@ async function main(): Promise<void> {
     return out;
   };
   const pools: Record<string, unknown> = {};
-  const anchorFile = values.anchor ? JSON.parse(readFileSync(values.anchor, "utf8")) as { by_origin?: Record<string, AnchorP>; all?: AnchorP } : undefined;
+  // Production anchor (E-117, D-150): anchor_weight / anchor_pooling_k in assumptions/baseline.yaml, and for
+  // --geography place anchor_weight_place, when present (none today); --anchor overrides it.
+  const has = (id: string) => base.parameters.some((q) => q.id === id);
+  const prodAnchor: AnchorP | undefined = has("anchor_weight")
+    ? { weight: values.geography === "place" && has("anchor_weight_place") ? v("anchor_weight_place") : v("anchor_weight"), pooling_k: values.geography === "place" ? 0 : v("anchor_pooling_k") }
+    : undefined;
+  const anchorFile = values.anchor ? JSON.parse(readFileSync(values.anchor, "utf8")) as { by_origin?: Record<string, AnchorP>; all?: AnchorP }
+    : prodAnchor ? { all: prodAnchor } : undefined;
   const anchorFor = (origin: number) => {
     const p = anchorFile?.by_origin?.[String(origin)] ?? anchorFile?.all;
     if (anchorFile && !p) throw new Error(`--anchor ${values.anchor}: no settings for origin ${origin}`);
@@ -464,7 +471,7 @@ async function main(): Promise<void> {
   const settings = {
     start_level: values["start-level"] ?? "yaml", damping: values.damping ?? "yaml", shock_scale: values["shock-scale"] ?? 1, origins: ORIGINS,
     ...(CENTRE !== "mean" ? { centre: CENTRE } : {}),
-    ...(anchorFile ? { anchor: { file: values.anchor, sha256: sha256(values.anchor!), settings: anchorFile } } : {}),
+    ...(anchorFile ? { anchor: values.anchor ? { file: values.anchor, sha256: sha256(values.anchor), settings: anchorFile } : { source: "assumptions/baseline.yaml anchor_* (production)", settings: anchorFile } } : {}),
     calibration, ...(calibration ? { independence, pools } : {}),
     early_permits: early, sealed_excluded: EXCLUDE ? { county_years_dropped: sealedDropped, file: SEALED_FILE, geography: values.geography, rules: SEALED.filter((s) => values.geography === "county" || s.prefix.length === 2).map((s) => `${s.why}: ${s.prefix}* from ${s.from}`) } : null,
     states_skipped_without_full_fit_window: skippedStates, statewide_states_summed_over_counties_with_outcomes: statewidePartial, bootstrap_reps: REPS,

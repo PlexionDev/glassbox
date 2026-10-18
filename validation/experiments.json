@@ -3627,6 +3627,29 @@
    },
    "note": "Fails G2 (bias by type) and G4 (retrocast tolerance, 1.161 x against 1.10); passes G1a, G1b (narrowly beats the last-3-year average), G3 and G5. Production, assumptions and golden outputs unchanged; the bias stays disclosed (limit 23, calibration card). The centring correction is the part of C1 that fails G4 (C1 1.160 x): raising city 2-4 unit baselines that were already above their outcomes (Portland, Minneapolis, Austin). D-148. Review notes: C0 passes --baseline-centre mean explicitly (identical behaviour to production, different run IDs); the plain-language bias sentence reads 'about 16%' (log +0.18 = about 16% under, the item's own convention), not Paul's draft 18%; E-105's closed note gained merge and seal-record context in 3924e14 (no result changed).",
    "closed": "2026-10-17"
+  },
+  {
+   "id": "E-117",
+   "date": "2026-10-17",
+   "stage": "D fix (baseline centring, revised; Paul ruling on E-115)",
+   "role": "tuning",
+   "title": "Centring correction by series family: county totals median-matched (w = 1), city series at the weight their own out-of-sample evidence supports; new gate style",
+   "hypothesis": "E-117 diagnosis (validation/experiments/e117/diagnosis.json, committed ff7c8ae before this registration): E-115 failed its retrocast tolerance because centring multiplies a city series by exp(gap), and Portland's very noisy city 2-4 unit series got a factor of about 1.25; on the city 2-4 unit back-test pools of the three city refits (480 city-origins, three BPS regions) median centring gives no out-of-sample accuracy gain (MAE 1.351 -> 1.352), while on county totals it removes the whole loss to the last-3-year average. Setting each family's weight by its own out-of-sample evidence (same rule everywhere, D-136) should keep the county gains of E-115 and leave the city retrocasts close to today's.",
+   "change": "model/src/baseline.ts anchor with pooling_k 0 (no share pull, no drift): draws x ((no-shock path + 1)/(simulated median + 1))^w. County totals w = 1 (fixed). City series (--place runs; cli/run.ts passes place: true to their baseline runs) w_place fitted on the diagnosis pools, grid 0-1 step 0.05, minimum pooled city MAE, ties to 0; production w_place on all three pools, gate N6 leave-one-region-out. cli/run.ts: 'place' entry in --baseline-anchor and anchor_weight_place in assumptions/baseline.yaml. cli/baseline-backtest.ts reads the production anchor (anchor_weight, anchor_pooling_k, anchor_weight_place for --geography place) from assumptions/baseline.yaml when present (none today). Same data and folds as E-105/E-115 for counties (eight E-058 origins; downturn 2005-2009; widths leave-one-origin-out from validation/baseline_backtest.json; sealed county-years dropped at load); the six tuning cases re-run as of their dates without (C0) and with the candidate. Script pipeline/e117_family.py.",
+   "commands": [
+    "uv run python -m pipeline.e117_family fit",
+    "uv run python -m pipeline.e117_family score",
+    "uv run python -m pipeline.e117_family retro",
+    "uv run python -m pipeline.e117_family headlines",
+    "uv run python -m pipeline.e117_family gates",
+    "IF ADOPTED: anchor_weight 1, anchor_pooling_k 0, anchor_weight_place = fit in assumptions/baseline.yaml; regenerate validation/baseline_backtest.json, validation/baseline_benchmarks.json with --humming-rows, validation/baseline_range_errors.json and validation/baseline_backtest_calibrated.json (cli/baseline-backtest.ts header commands); make humming; make golden ACCEPT=E-117 and make golden-ci ACCEPT=E-117 after a field diff; external benchmark panel runs and rebuild; make scorecard; bills runs re-checked"
+   ],
+   "expected": "w_place near 0. County results close to E-115 (county MAE about 0.53, bias about +0.18), so T1 and T2 pass; N1-N3 and N5 pass; N4 near 1.00x; N6 passes. Likely ADOPT.",
+   "rule": "New gate style (Paul, 2026-10-17; docs/TUNING-PROGRAM.md): ADOPT only if it improves the target and is no worse elsewhere, all tolerances fixed here. TARGET (both): T1 county skill: production minus candidate county mean absolute log error on the eight E-058 origins > 1 x its SE clustered by state (paired by county and origin; equivalently, skill vs the last-3-year average improves by more than 1 SE); T2 pooled bias: |pooled median signed log error| falls by more than one state-block bootstrap SE (2,000 resamples, seed 105). NO WORSE ELSEWHERE (all): N1 for rural, suburban and urban, |median signed error| no more than production's + 0.02; N2 |80% coverage - 0.80| no more than production's + 0.02, for counties and for statewide totals; N3 statewide mean absolute log error no more than production's + 0.01; N4 six tuning cases: mean interval score / actual <= 1.05 x C0's and no case inside its 80% range under C0 falls outside; N5 origins 2005-2009: candidate minus production county mean absolute log error <= 0.05; N6 city pools: pooled city MAE with leave-one-region-out weights <= mean centring's + 0.01. Otherwise REJECT. Humming criteria stay the final targets and are reported, not gated.",
+   "disclosures": "Not blind: the county half is E-115's mechanism (with +1 offsets) on the same folds, so its county results are largely known; the city-pool result for w = 0 and 1 is in the diagnosis. N4 becomes weakly informative about the county change because every baseline-sensitive tuning case is a city series; this is the price of a family weight and is stated here. The city pools come from three as-of refits (outputs of pipeline.retrocast refit, copied; SHA-256 in the diagnosis); w_place for production uses all three, including later years than some cases' as-of dates (as E-105's G4). Sealed places and Montana from 2024 are out of the pools; sealed county-years dropped at load everywhere.",
+   "registered": "2026-10-17",
+   "decisions": "D-150",
+   "decision": "pending"
   }
  ]
 }
