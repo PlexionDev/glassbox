@@ -34,6 +34,12 @@
    "n_folds": 495
   }
  },
+ "baseline_omissions": [
+  {
+   "text": "The baseline omits mortgage-rate lock-in, which likely matters most for 2027–31 given current lock-in near record highs (FHFA NMDB; D-162).",
+   "source": "validation/experiments/e129/signal.json (FHFA NMDB: share of outstanding mortgages below the market rate, national Q4 0.79 in 2025 after 0.94 in 2023, against 0.13-0.45 in 2013-2021 except 0.74 in 2018); E-129 could not test lock-in out of sample (state data begin 2013); sensitivity: validation/stress_lockin.json (D-165, stress scenario, not a forecast)"
+  }
+ ],
  "retrocasts": [
   {
    "case": "ca_adu_2017",

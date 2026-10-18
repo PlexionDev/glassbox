@@ -60,6 +60,7 @@ VARIABLE_CMD = {
                               "(offline); its OMB/Census CBSA delineation fetch uses pipeline.http.download",
     "pipeline/e121_price_cost.py": "cmd = node cli/baseline-backtest.ts, retrocast.run_command() + --baseline-cycle-drift or node "
                                    "cli/run.ts (offline)",
+    "pipeline/stress_lockin.py": "cmd = node cli/run.ts with or without --stress-lockin (offline model runs, D-165)",
     "pipeline/e122_migration.py": "cmd = node cli/baseline-backtest.ts, retrocast.run_command() or node cli/run.ts (offline); its Census "
                                   "and IRS fetches use pipeline.http.download",
     "pipeline/retrocast.py": "c = run_command() (node cli/run.ts, offline); _run(cmd) runs git (local commands) and OTS_CMD, the listed third-party client",

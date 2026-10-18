@@ -78,7 +78,7 @@ Priority by impact on results (from sensitivity):
 
 ### Stage B — End-to-end checks
 - Invariants, napkin checks, consistency sums, seed reproducibility.
-- **Stress tests:** extreme inputs (rates 2% and 10%, lumber spike, recession, zero fees, huge job shock) — outputs must move in the right direction and stay plausible.
+- **Stress tests:** extreme inputs (rates 2% and 10%, lumber spike, recession, zero fees, huge job shock) — outputs must move in the right direction and stay plausible. Also the high lock-in stress scenario (D-165, validation/stress_lockin.json).
 - **Global sensitivity** (variance shares): confirm the decisive-assumption panels name the real drivers.
 - **Range calibration:** ranges widened/narrowed only to match observed cross-validation errors.
 
@@ -191,6 +191,8 @@ Hard stop: Model Freeze must leave enough time for documents, deck, video and th
 - **2026-10-17 — post-freeze candidate (Paul):** map modelled missing-middle homes to the measured 2–4 unit count (E-074, D-113), then revisit the missing-middle rate under a new pre-registration.
 - **2026-10-17 — post-freeze candidate (Paul):** revisit missing middle (E-074 hold), including the Portland E-107 result (negative measured change, inconclusive under the placebo-based test: expected / MDE 0.54 placebo-distribution, governing, and 2.95 diagnostic; MODEL_AND_ASSUMPTIONS limit 33, E-108c; wording per Paul, 2026-10-18).
 - **2026-10-18 — redo the LIHTC line as a new pre-registered experiment when Paul's hand-downloaded full HUD LIHTC Database is in place (Paul).** E-116 is closed: not adopted: data-validity deviation (the available HUD extract was too incomplete to produce a valid estimate); Paul, 2026-10-18 (D-149 amendment). Paul downloads the full HUD LIHTC Database by hand from huduser.gov (the site refuses scripted downloads). Expected path: `data/raw/hud_lihtc/` (git-ignored; nothing in it is committed). Its provenance is recorded before any value is read: source URL, download date, who downloaded it, file names, sizes and SHA-256. The redo takes a new experiment number and a new pre-registration (hypothesis, expected result and pass/fail rule before any run); E-116's code (pipeline/lihtc_expansion.py, model/src/lihtc.ts, opt-in `--lihtc-line`) is the starting point. Until then the baseline keeps the disclosure (limit 34). Open for that pre-registration: R7 (automated acquisition only) and a hand-downloaded input.
+
+- **2026-10-18 — post-freeze candidate (Paul, D-162):** mortgage-rate lock-in as a cycle driver (baseline drift and D-062 releases), to be tested when enough post-2013 start years exist or a valid earlier measure is available; E-129 stopped at its registered feasibility step. Meanwhile the baseline discloses the omission (limit 36, calibration card) and the high lock-in stress scenario shows its size (D-165).
 
 ## "Humming" criteria (Paul, 2026-10-17)
 Every progress update reports against these eight criteria, from the scripted report (`make humming`, validation/humming.json, D-143). A criterion is met, not met, or not yet measurable (stated with the reason).

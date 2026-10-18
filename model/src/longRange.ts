@@ -64,6 +64,9 @@ export interface LongRangeSettings {
   constructionExtension: Float64Array;
   reformExtension: Float64Array;
   dissolutionShare: Float64Array;
+  /** D-165 high lock-in stress (absent = none): the central path's owner exits are slowed by `release` (a gap D as in the
+   *  release-speed test, every band) and its releases reaching the market scaled by release x market. */
+  stress?: { release: number; market: number };
   /** Release-rate multipliers per alternative and band. */
   speedMultipliers: Record<"slower" | "faster", Record<Band, number>>;
   threshold: number;
@@ -80,8 +83,8 @@ export function speedMultipliersFrom(dists: Record<Band, { min: number; mode: nu
 /** The older-owner household gap D(t) per year in LR_YEARS, per demographic draw (0 for "central"). */
 export function ownerGap(c: LongRangeCounty, s: LongRangeSettings, speed: Speed): Float64Array[] {
   const out = LR_YEARS.map(() => new Float64Array(s.demoDraws));
-  if (speed === "central") return out;
-  const mult = s.speedMultipliers[speed];
+  if (speed === "central" && !s.stress) return out;
+  const mult = speed === "central" ? (Object.fromEntries(BANDS.map((b) => [b, s.stress!.release])) as Record<Band, number>) : s.speedMultipliers[speed];
   for (let k = 0; k < s.demoDraws; k++) {
     let D = 0;
     LR_YEARS.forEach((y, i) => {
@@ -106,7 +109,7 @@ export function releasesPath(c: LongRangeCounty, s: LongRangeSettings, speed: Sp
     for (let k = 0; k < s.demoDraws; k++) {
       let r = 0;
       for (const b of BANDS) r += (speed === "central" ? 1 : s.speedMultipliers[speed][b]) * c.releaseRates[b][k]! * c.owners[b][yi]![k]!;
-      a[k] = r * c.shareToMarket[k]!;
+      a[k] = speed === "central" && s.stress ? r * c.shareToMarket[k]! * s.stress.release * s.stress.market : r * c.shareToMarket[k]!;
     }
     return a;
   });

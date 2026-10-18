@@ -1,0 +1,64 @@
+version: reporting-stress-lockin-v1
+# "High lock-in" stress scenario (D-165): a STRESS SCENARIO, NOT A FORECAST, and NOT FITTED. Read by cli/run.ts only with
+# --stress-lockin mild|central|strong; with the flag absent nothing here is read and no output moves (goldens unchanged).
+# Each parameter is applied at one fixed setting per run: "mild" takes the end nearest no effect, "strong" the far end,
+# "central" the mode. pipeline/stress_lockin.py runs all three for PA and NH and reports the effects as ranges.
+# Why a stress and not a driver: E-129 (D-162) could not test lock-in out of sample (FHFA NMDB state rate distributions
+# begin in 2013), so the baseline omits it; this shows the sensitivity instead.
+# Inputs behind the ranges: lock-in L = share of outstanding mortgages below the market rate, FHFA NMDB, national Q4:
+# 0.79 in 2025, 0.94 at the 2023 peak (validation/experiments/e129/signal.json); rate gap = NMDB new purchase-loan
+# contract rate minus the average outstanding contract rate: 6.1 - 4.4 = 1.7 points (2025Q4), 7.1 - 4.1 = 3.0 (2023Q4).
+parameters:
+  - id: sl_release_rate_multiplier
+    label: "Older-owner release rates under high lock-in, relative to the D-062 rates (stress scenario only)"
+    value: 0.95
+    distribution: { type: triangular, min: 0.92, mode: 0.95, max: 0.98 }
+    units: multiplier on every D-062 owner release rate (65-74, 75-84, 85+)
+    source: >-
+      Sourced elasticities times labelled judgment shares. Fewer moves by locked-in owners: Fonseca and Liu, "Mortgage
+      Lock-In, Mobility, and Labor Reallocation", Journal of Finance (2024): about 9% less moving per point of rate gap;
+      Batzer, Coste, Doerner and Seiler, "The Lock-In Effect of Rising Mortgage Rates", FHFA Working Paper 24-03
+      (revised 2024-08; federal, public domain): probability of sale 18.1% lower per point. Cited as published
+      research only; no data file from either is used.
+    citation: docs/DECISIONS.md D-165
+    rationale: >-
+      Reduction = L x e x m x v. L the lock-in share and e the move reduction at the rate gap: mild L 0.79 with
+      e = 1 - 0.91^1.7 = 0.15 (Fonseca-Liu at today's gap); strong L 0.94 with e = 1 - 0.819^3.0 = 0.45 (FHFA at the
+      2023 gap); central L 0.85 (judgment, near the 2024 value 0.84), e 0.28 (mean of the two elasticities at a 2.3-point gap). m = 0.4, the share of older
+      owners still holding a mortgage, and v = 0.5, the share of older-owner exits that are moves rather than deaths
+      or moves into care, which lock-in does not delay: both Glassbox judgment. Gives about 2%, 5% and 8% fewer
+      releases (multipliers 0.98, 0.95, 0.92).
+    evidence: judgment
+    last_reviewed: 2026-10-18
+
+  - id: sl_share_to_market_multiplier
+    label: "Share of released homes that reach the market for sale under high lock-in, relative to the D-062 share (stress scenario only)"
+    value: 0.95
+    distribution: { type: triangular, min: 0.90, mode: 0.95, max: 0.98 }
+    units: multiplier on dg_share_released_to_market
+    source: >-
+      Glassbox judgment. Direction from FHFA Working Paper 24-03 (lock-in prevented about 1.33 million sales, 2022Q2-
+      2023Q4): owners or heirs who move but keep a low-rate home tend to rent it out or hold it rather than sell.
+    citation: docs/DECISIONS.md D-165
+    rationale: >-
+      Fewer resales: a released home is more often held or rented than sold while rates stay above the rates owners
+      hold. No sourced estimate of this share for older owners' homes was found; 2-10% fewer reaching the market is a
+      labelled judgment range.
+    evidence: judgment
+    last_reviewed: 2026-10-18
+
+  - id: sl_new_construction_uplift
+    label: "Uplift on the baseline's new-construction permits from buyers shifting to new homes under high lock-in (stress scenario only)"
+    value: 0.03
+    distribution: { type: triangular, min: 0.01, mode: 0.03, max: 0.05 }
+    units: share added to every baseline draw, each year 2027-2031 (scenario increments built on the baseline scale with it)
+    source: >-
+      Glassbox judgment. Direction from FHFA Working Paper 24-03 (fewer existing-home sales) and the shift of buyers to
+      new homes since 2022; no sourced elasticity of permits to lock-in was found.
+    citation: docs/DECISIONS.md D-165
+    rationale: >-
+      The baseline's recent level (2023-2025 permits) already contains the lock-in years, so only a further shift is
+      added: 1-5% more new homes a year, a small partial shift, labelled judgment. Applied as a level factor on the
+      baseline's draws (same path as the stress tests' demand and credit channels).
+    evidence: judgment
+    last_reviewed: 2026-10-18

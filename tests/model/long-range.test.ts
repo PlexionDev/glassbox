@@ -116,3 +116,32 @@ test("parameter file validates, has a fixed 2/3 threshold and judgment ranges", 
   assert.equal(p("lr_surplus_probability_threshold").value, 0.667);
   for (const id of ["lr_construction_extension_factor", "lr_reform_extension_factor", "lr_dissolution_share"]) assert.equal(p(id).evidence, "judgment");
 });
+
+test("D-165 high lock-in stress: central exits slowed (more households kept), releases × release × market; absent = unchanged", () => {
+  const c = county(() => 10000, 100);
+  const st = { ...S, stress: { release: 0.9, market: 0.95 } };
+  assert.ok(ownerGap(c, S, "central").every((a) => a.every((x) => x === 0)), "no stress: no gap");
+  const g = ownerGap(c, st, "central");
+  assert.ok(g[g.length - 1]![0]! < 0, "slower exits leave more older-owner households");
+  const r0 = releasesPath(c, S, "central")[0]![0]!, r1 = releasesPath(c, st, "central")[0]![0]!;
+  assert.ok(Math.abs(r1 - r0 * 0.9 * 0.95) < 1e-9);
+  const b0 = countyBalance(c, S, undefined, "central").balance, b1 = countyBalance(c, st, undefined, "central").balance;
+  assert.ok(b1[b1.length - 1]![0]! < b0[b0.length - 1]![0]!, "kept households lower the balance");
+  // Release-speed alternatives stay relative to the unstressed rates.
+  assert.deepEqual(ownerGap(c, st, "slower"), ownerGap(c, S, "slower"));
+});
+
+test("D-165 stress parameter file validates; ranges triangular, multipliers within (0, 1], uplift within [0, 0.5)", () => {
+  const f = parse(readFileSync("assumptions/reporting/stress_lockin.yaml", "utf8")) as AssumptionFile;
+  assert.deepEqual(validateAssumptions(f, "stress_lockin.yaml"), []);
+  const d = (id: string) => f.parameters.find((q) => q.id === id)!.distribution as { type: string; min: number; mode: number; max: number };
+  for (const q of f.parameters) assert.equal((q.distribution as { type: string }).type, "triangular");
+  for (const id of ["sl_release_rate_multiplier", "sl_share_to_market_multiplier"]) assert.ok(d(id).max <= 1 && d(id).min > 0 && d(id).min <= d(id).mode && d(id).mode <= d(id).max, id);
+  assert.ok(d("sl_new_construction_uplift").min >= 0 && d("sl_new_construction_uplift").max < 0.5);
+});
+
+test("D-165 stress absent: balance identical to the settings without the option", () => {
+  const c = county((yi) => 10000 + 120 * yi, 90, 3);
+  assert.deepEqual(countyBalance(c, { ...S }, undefined, "central"), countyBalance(c, S, undefined, "central"));
+  assert.deepEqual(releasesPath(c, { ...S, stress: undefined }, "central"), releasesPath(c, S, "central"));
+});
