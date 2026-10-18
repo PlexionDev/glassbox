@@ -1,0 +1,117 @@
+/**
+ * Loophole finder (LAW-MOTOR-BUILD.md §5, §10): library seeded with documented cases, every case and closing clause
+ * found verbatim in official text; the scan of HB 2186 and SB 1346; estimates reproduce from the run IDs; no number
+ * outside an R14 anchor; neutral, banned-word-free wording; masked states refused.
+ */
+
+import { strict as assert } from "node:assert";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+import { loadSnapshots } from "../src/cli.ts";
+import { checkLeverSettings, toModelCommand } from "../src/contract.ts";
+import { estimates, library, loopholeRecords, runSettings, scan, type BillNo, type Finding } from "../src/loopholes.ts";
+import { DISCLAIMER, estimatesExtract, estimatesHtml, reportHtml, verifyExtract } from "../src/loophole_report.ts";
+import { validate } from "../src/jsonschema.ts";
+import { SNAPSHOT_SCHEMA } from "../src/corpus.ts";
+import { textFailures } from "../tools/rules.ts";
+
+const PKG = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const SNAPS = loadSnapshots(true);
+const LIB = library(SNAPS);
+const FIND = { "HB 2186": scan("HB 2186", SNAPS, LIB), "SB 1346": scan("SB 1346", SNAPS, LIB) } as Record<BillNo, Finding[]>;
+const status = (b: BillNo) => Object.fromEntries(FIND[b].map((f) => [f.category, f.status]));
+const range = (p10: number, p50: number, p90: number) => ({ p10, p50, p90 });
+const RUNS = {
+  hb2186: { run_id: "aaaaaaaaaaaa", state_fips: "42", reproduce: { command: "make setup && make data && node cli/run.ts --state 42 --adu-headline all_types", model_code_sha256: "99eac08e40e383d7" },
+    adu_all_types_scenario: { increment_vs_baseline: { five_year_total: range(4000, 7000, 11000) } } },
+  sb1346: { run_id: "bbbbbbbbbbbb", state_fips: "42", reproduce: { command: "make setup && make data && node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types", model_code_sha256: "99eac08e40e383d7" },
+    adu_all_types_scenario: { increment_vs_baseline: { five_year_total: range(3900, 6800, 10700) } }, approval_clock_scenario: { increment_vs_baseline: { five_year_total: range(20, 80, 210) } } },
+};
+
+test("library: eight categories, each case and closing clause verbatim in official enacted text, honest grades", () => {
+  assert.equal(LIB.length, 8);
+  for (const e of LIB) {
+    if (!e.cases.length) { assert.match(e.no_case!, /No documented case found/); assert.equal(e.grade, null); continue; }
+    assert.ok(["strong", "limited"].includes(e.grade!), e.id);
+    for (const r of [...e.cases, ...e.closing]) { assert.ok(r.enacted && r.quote.split(/\s+/).length < 15, r.source); }
+    assert.ok(e.closing.length > 0 || e.no_closing, `${e.id} has closing clauses or says it has none`);
+  }
+  assert.equal(LIB.find((e) => e.id === "utility")!.cases.length, 0);
+  for (const r of loopholeRecords(LIB, "2026-10-18")) assert.deepEqual(validate({ $defs: SNAPSHOT_SCHEMA["$defs"], $ref: "#/$defs/loophole" } as never, r), []);
+});
+
+test("a case whose quote is not in the cited clause is refused", () => {
+  const broken = structuredClone(SNAPS); const c = broken.flatMap((s: any) => s.records.clause).find((x: any) => x.id === "MT:MCA:76-2-345:MCA 76-2-345 (2)");
+  c.text = "nothing to see";
+  assert.throws(() => library(broken), /quote not in/);
+});
+
+test("scan: HB 2186 and SB 1346 provisions against the eight categories", () => {
+  assert.deepEqual(status("HB 2186"), { fees: "open", design_size: "partly open", owner_occupancy: "closed", parking: "closed", slow_review: "open", utility: "open", str_deed: "open", coverage: "closed" });
+  assert.deepEqual(status("SB 1346"), { fees: "partly open", design_size: "partly open", owner_occupancy: "closed", parking: "closed", slow_review: "closed", utility: "closed", str_deed: "open", coverage: "open" });
+  assert.match(FIND["SB 1346"].find((f) => f.category === "slow_review")!.detail, /603\.2\(b\)/);
+  assert.match(FIND["HB 2186"].find((f) => f.category === "str_deed")!.detail, /private deed restrictions/);
+  assert.equal(LIB.find((e) => e.id === "coverage")!.grade, "limited");
+});
+
+test("scan patterns need a negation: a clause that permits the practice does not close it", () => {
+  const snaps = structuredClone(SNAPS);
+  const cl = snaps[0].records.clause.filter((c: any) => c.source.endsWith(":HB2186") && c.source_version === "PN 3373");
+  for (const c of cl) c.text = c.text.replace(/may not require owner-occupancy requirements/g, "may require owner-occupancy requirements")
+    .replace(/Additional off-street parking shall not be required/g, "Additional off-street parking shall be required")
+    .replace(/may not require those off-street parking spaces/g, "may require those off-street parking spaces");
+  const st = Object.fromEntries(scan("HB 2186", snaps, LIB).map((f) => [f.category, f.status]));
+  assert.equal(st.owner_occupancy, "open"); assert.equal(st.parking, "open");
+});
+
+test("estimates: the two runs are the bills' own commands; numbers follow from the runs and reproduce from the run IDs", () => {
+  const docs = runSettings(SNAPS[0]);
+  for (const d of Object.values(docs)) assert.deepEqual(checkLeverSettings(d), []);
+  assert.equal(toModelCommand(docs.hb2186), "node cli/run.ts --state 42 --adu-headline all_types");
+  assert.equal(toModelCommand(docs.sb1346), "node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types");
+  const ests = estimates(FIND, RUNS, LIB);
+  assert.deepEqual(ests.map((e) => [e.bill, e.category, e.p10, e.p50, e.p90]), [["HB 2186", "slow_review", 20, 80, 210], ["SB 1346", "coverage", 100, 200, 300]]);
+  const ext = estimatesExtract(ests, RUNS, "2026-10-18");
+  assert.deepEqual(verifyExtract(ext, RUNS), []);
+  const tampered = structuredClone(ext); tampered.estimates[1].p50 += 1;
+  assert.ok(verifyExtract(tampered, RUNS).length > 0);
+  const other = structuredClone(RUNS); other.sb1346.run_id = "cccccccccccc";
+  assert.ok(verifyExtract(ext, other).some((e) => /run ID/.test(e)), "a different run does not reproduce the estimate");
+});
+
+test("estimates page: every number is an R14 anchor; wording neutral and free of banned words", () => {
+  const ext = estimatesExtract(estimates(FIND, RUNS, LIB), RUNS, "2026-10-18");
+  const page = estimatesHtml(ext, LIB, "docs/generated/runs/x.json");
+  const visible = page.html.replace(/<span class="[nk]"[^>]*>[^<]*<\/span>/g, "").replace(/<head>[\s\S]*?<\/head>/, "").replace(/<[^>]+>/g, " ");
+  assert.ok(!/\d/.test(visible), visible.match(/.{0,40}\d.{0,40}/)?.[0] ?? "");
+  const report = reportHtml(LIB, FIND, page.body, estimates(FIND, RUNS, LIB), "2026-10-18");
+  assert.ok(report.includes(page.body), "the report embeds the checked page verbatim");
+  assert.deepEqual(textFailures(report.replace(/"[^"]*"/g, " ").replace(/<[^>]+>/g, " "), "report", true), []);
+  assert.match(report, /Not legal advice/); assert.ok(report.includes(DISCLAIMER));
+});
+
+test("golden loophole findings and library are byte-stable (fixture snapshots)", () => {
+  const now = JSON.stringify({ library: LIB, findings: FIND, records: loopholeRecords(LIB, SNAPS[0].snapshot_date) }, null, 1) + "\n";
+  const golden = join(PKG, "fixtures/loopholes/pa_loopholes_golden.json");
+  if (process.env.GLASSBOX_LAW_ACCEPT_GOLDEN === "1") writeFileSync(golden, now);
+  assert.equal(now, readFileSync(golden, "utf8"));
+});
+
+test("masked states (D-157) and runs from another command are refused", () => {
+  const dir = mkdtempSync(join(tmpdir(), "glassbox-loop-"));
+  try {
+    const cli = join(PKG, "src/cli.ts");
+    const run = (hb: any, sb: any) => {
+      writeFileSync(join(dir, "hb.json"), JSON.stringify(hb)); writeFileSync(join(dir, "sb.json"), JSON.stringify(sb));
+      try { execFileSync(process.execPath, [cli, "loopholes", "--fixture", "--run-hb", join(dir, "hb.json"), "--run-sb", join(dir, "sb.json"), "--out", join(dir, "out")], { stdio: "pipe" }); return ""; }
+      catch (e: any) { return String(e.stderr); }
+    };
+    assert.match(run({ ...RUNS.hb2186, state_fips: "53" }, RUNS.sb1346), /masked/);
+    assert.match(run({ ...RUNS.hb2186, reproduce: { ...RUNS.hb2186.reproduce, command: "node cli/run.ts --state 42 --adu-headline all_types --set x=1" } }, RUNS.sb1346), /not made by/);
+    assert.equal(run(RUNS.hb2186, RUNS.sb1346), "");
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});

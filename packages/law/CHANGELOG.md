@@ -2,6 +2,18 @@
 
 The law package has its own version, independent of the forecasting model (LAW-MOTOR-BUILD.md §1.4).
 
+## 0.5.0 — 2026-10-18
+
+- L5 loophole finder (D-194): `data/loopholes.json`, the eight-category library; each case cites an official record in
+  the snapshots (enacted prohibitions in WA, OR, MT, ME, NH; Pennsylvania's MPC § 107 for the coverage gap), found
+  verbatim; closing clauses are official enacted text; honest grades (limited; each case marked ban, cap or parity
+  rule); hookup charges: no documented case found. `src/loopholes.ts`: library check, scan of HB 2186 and
+  SB 1346, estimates from the two bills' own model runs (the deemed-approval clause's own increment; the coverage
+  gap as the difference of the two runs), "not modeled" with a bias direction otherwise. `src/loophole_report.ts`:
+  the durability report and its R14-checked estimates page. `make law-loopholes`.
+- Fixtures: HB 2186 PN 3373 full text; extracts of WA HB 1337 § 4, OR SB 1051 § 1, ME LD 1829 § 17, MCA 76-2-345,
+  RSA 674:72; golden loophole library and findings.
+
 ## 0.4.0 — 2026-10-18
 
 - L4 Pennsylvania starter bills (D-192): `src/starter.ts` assembles an ADU and a missing-middle starter bill amending

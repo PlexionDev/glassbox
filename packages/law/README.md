@@ -103,6 +103,27 @@ finds in the snapshot) are in `pipeline/law/pa_curated.json`. Open States bulk f
   summary, limits, run ID, snapshot date), whose numbers the Rules Gate's R14 validator checks against the run file.
 - Golden bills (`fixtures/starter/`) are rebuilt by the tests from the fixture snapshot and must match byte for byte.
 
+## Loophole finder (L5: Pennsylvania)
+
+`make law-loopholes` writes the durability report for HB 2186 and SB 1346 to `outputs/law/loopholes/` (git-ignored).
+
+- **Library (§5a, `data/loopholes.json`):** eight categories (fees, design and size, owner occupancy, parking, slow
+  review, utility hookups, deed restrictions, coverage gaps). Each case cites an official record held in the
+  snapshots and found verbatim (enacted prohibitions in other states; the MPC's own definition for the coverage gap);
+  closing clauses are official enacted text from the clause library. Grade: limited throughout (a legislature acted against the
+  practice, frequency of local use not measured; the coverage gap rests on D-093's reading of the MPC). Each case says
+  whether it is a ban, a cap or a parity rule. Utility hookups: no
+  documented case found in the collected texts (California is limited).
+- **Scan (§5b):** each category open, partly open or closed in each bill, citing the bill subsection that closes it.
+- **Estimates (§5c):** two runs, each a bill's own model command. Slow review (open in HB 2186): the deemed-approval
+  clause's own increment from the SB 1346 run, biased low (the model applies the 14-day clock only where the MPC
+  reaches, and to detached ADUs only). Coverage gap (open in SB 1346): HB 2186's all-types increment minus SB 1346's (difference of medians;
+  differences of the tenth and ninetieth percentiles as an approximate range); understates in Philadelphia (rowhouse lots are not eligible lots in
+  the model). Every other open loophole: not modeled, with the bias direction. Every number is checked by the R14
+  validator; estimates reproduce from the two run IDs.
+- **Output (§5d):** what each loophole is, the official records, homes at stake or "not modeled", closing clauses
+  with provenance; neutral wording, banned-words check on the generated text.
+
 ## Commands
 
 ```sh
@@ -115,6 +136,7 @@ make law-data                                             # acquire the Pennsylv
 node packages/law/src/cli.ts snapshot [snapshot.json]     # check a law snapshot; print its coverage
 node packages/law/src/cli.ts starter adu [--settings s.json] [--edits e.json] [--run run.json]   # starter bill
 make law-starter                                          # both PA starter bills: Word + PDF with impact appendix
+make law-loopholes                                        # durability report for HB 2186 and SB 1346
 ```
 
 ## Files
