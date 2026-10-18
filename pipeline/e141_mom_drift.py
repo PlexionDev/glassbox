@@ -387,7 +387,18 @@ def cmd_noise() -> None:
         ch, se = change(pairs, f), st.pstdev(boots[k])
         out[k] = {"production": round(st.median(p[0] for p in pairs if f(p)), 4), "candidate": round(st.median(p[1] for p in pairs if f(p)), 4),
                   "change_candidate_minus_production": round(ch, 4), "se_state_block_bootstrap": round(se, 4), "ratio": round(ch / se, 2) if se else None}
+    tolf = ROOT / "validation/noise_tolerances.json"  # the standing placebo-pair noise (second number, shown alongside)
+    if not tolf.exists():
+        raise SystemExit("validation/noise_tolerances.json missing: run pipeline.noise_placebo first")
+    if True:
+        tc = json.loads(tolf.read_text())["tolerances"]["county"]
+        for k in out:
+            se = tc.get(f"bias_{k}")
+            out[k]["placebo_pair_se"] = se
+            out[k]["ratio_to_placebo_se"] = round(out[k]["change_candidate_minus_production"] / se, 2) if se else None
     doc = {"description": cmd_noise.__doc__, "n_pairs": len(pairs), "states": len(states), "cells": out,
+           "noise_tolerances_sha256": sha256_of(tolf),
+           "second_basis": "placebo_pair_se = one state-clustered SE of the change in a no-signal placebo pair (validation/noise_tolerances.json, pipeline/noise_placebo.py); the first basis (se_state_block_bootstrap) is E-141's own pair, as Paul asked",
            "decision_rule": "Paul 2026-10-18: if |pooled change| <= 1 SE adopt E-141 as a logged deviation; else keep it rejected and draft a retest with noise-based tolerances",
            "within_one_se": abs(out["pooled"]["ratio"]) <= 1.0}
     (VAL / "noise_check.json").write_text(json.dumps(doc, indent=1) + "\n")

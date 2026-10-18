@@ -72,6 +72,8 @@ VARIABLE_CMD = {
                               "no download (reads the E-137 stage 1 files)",
     "pipeline/e142_not_started.py": "cmd = node cli/baseline-backtest.ts --cycle-drift (back-test and E-058 benchmark runs), retrocast.run_command() "
                                      "+ --baseline-cycle-drift or node cli/run.ts headlines (offline); its one Census file is fetched through pipeline.http.download",
+    "pipeline/noise_placebo.py": "cmd = retrocast.run_command() + --baseline-cycle-drift (placebo retrocasts, offline); back-tests via "
+                                 "e141_mom_drift.backtest; no download",
     "pipeline/e141_mom_drift.py": "cmd = node cli/baseline-backtest.ts --cycle-drift (back-test and E-058 benchmark runs), retrocast.run_command() "
                                   "+ --baseline-cycle-drift or node cli/run.ts headlines (offline); no download (reads E-137's committed signals)",
     "pipeline/e133_centred.py": "cmd = retrocast.run_command() + --baseline-cycle-drift, or node cli/run.ts headlines (offline); "

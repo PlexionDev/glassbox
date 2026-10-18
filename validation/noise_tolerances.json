@@ -1,0 +1,52 @@
+{
+ "rule": "Standing gate rule (coordinator, 2026-10-18, routine; TUNING-PROGRAM gate style): every 'no worse' tolerance = one state-clustered SE of the paired change in a no-signal placebo pair, measured once per metric at county and state level, and cited in every pre-registration. Floors for counts (2% or 2 homes) still apply.",
+ "placebo": "production vs production plus a null signal through the same drift path: E-141's state drifts permuted across states within each start year; retrocasts get the E-141 production-setting drift from a random other state's signal",
+ "basis": "start years 2005-2019, production at c048515 (E-117 baseline), same draws, seeds and LOO widths; E-141 files SHA-256-checked",
+ "seeds": {
+  "permutation": 2026,
+  "permutation_method": "Sattolo derangement per start year (no state keeps its own drift)",
+  "bootstrap": 2026,
+  "bootstrap_resamples": 2000,
+  "retro_donors": "K = 10 per case, random.Random(f'2026|<case id>').sample"
+ },
+ "commit": "1359af2",
+ "retro_C0_rerun_matches_E141_C0": true,
+ "self_assigned_state_years": 0,
+ "weak": [
+  "retrocasts_is_over_actual: six cases in five state clusters (about 4 degrees of freedom); keep N4's 1.05 x C0 ratio test as a floor"
+ ],
+ "scope": "valid for candidates on the shared state-drift path with drifts of E-141's size; other mechanisms (county drifts, larger drifts, non-drift changes) need their own placebo before registration",
+ "rows": 44548,
+ "state_rows": 740,
+ "inputs": {
+  "outputs/e141/bt_prod.json": "8bcd815da29ba523eff7b8c4ce7f9ff47918d3981c9664d6b4e057e127e6f62e",
+  "outputs/e141/hr_prod.json": "7278b10601cbc37edc09137dd1166078a11e09e270e31784c3dcfa40854513db",
+  "outputs/e141/drift_E141.json": "4665133e2d1815be1ab77d9ac9fbda3c19dcfd38762e11959c47a5e564723031",
+  "outputs/e141/retro.json": "13784686b870df0d58d5241a6c1bfdd8aa97d1c81646157b100c83264b581218",
+  "outputs/noise_placebo/bt_placebo.json": "d758f5ac0c4651059571bb582609721fc5042a287a5cb9e8b4787b93f142234c",
+  "outputs/noise_placebo/hr_placebo.json": "e6a55ccc8f7c811a695e2bcb3e77233637a5fa896fab0617e7a121c9fb54d051",
+  "outputs/noise_placebo/drift_placebo.json": "283c370bf293d83033c5b244999513f1d3d3ec5c048d530b34efff2cad2a9fc4",
+  "outputs/noise_placebo/retro_placebo.json": "e304eaeeeab66f12649e4aae91292927c128e405ab1d691c7d63912d97ef92df"
+ },
+ "tolerances": {
+  "county": {
+   "bias_pooled": 0.007,
+   "bias_bust_2005_2009": 0.0095,
+   "bias_expansion_2010_2019": 0.0078,
+   "bias_type_rural": 0.0073,
+   "bias_type_suburban": 0.008,
+   "bias_type_urban": 0.0178,
+   "mae": 0.0046,
+   "downturn_mae": 0.0084,
+   "coverage_80": 0.0037,
+   "coverage_50": 0.0037
+  },
+  "state": {
+   "mae": 0.0057,
+   "bias_pooled": 0.0109,
+   "coverage_80": 0.0144,
+   "coverage_50": 0.016
+  },
+  "retrocasts_is_over_actual": 0.4303
+ }
+}
