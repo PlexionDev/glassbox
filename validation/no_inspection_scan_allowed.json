@@ -1,6 +1,6 @@
 {
  "decision": "D-157",
- "note": "Known non-production uses of a masked state next to a number (court citations, bill numbers, back-test, cross-validation, fit, input and data values, state FIPS codes), as digit-masked signatures from tools/no_inspection_scan.py --list. Add a line only after checking, without reading any value, that the number is not a production output. E-130/E-131 (D-163, D-164): back-test fold coefficients keyed by the held-out state (beta, shrinkage c, regime betas), fitted on other states' sealed-dropped back-test rows; not production outputs.",
+ "note": "Known non-production uses of a masked state next to a number (court citations, bill numbers, back-test, cross-validation, fit, input and data values, state FIPS codes), as digit-masked signatures from tools/no_inspection_scan.py --list. Add a line only after checking, without reading any value, that the number is not a production output. E-130/E-131 (D-163, D-164): back-test fold coefficients keyed by the held-out state (beta, shrinkage c, regime betas), fitted on other states' sealed-dropped back-test rows; not production outputs. E-133 (D-167): back-test fold settings keyed by the held-out state (xbar, beta, regional betas; leave-state-out fits for retrocast settings), fitted on other states' sealed-dropped back-test rows; not production outputs.",
  "allowed": [
   "CLAUDE.md |  totals) for Washington (##), North Carolina (##",
   "CLAUDE.md | on (##), North Carolina (##), Michigan (##",
@@ -320,6 +320,12 @@
   "validation/experiments/e123/signal.json | value at start_years/####/states/##/own_mean_##y",
   "validation/experiments/e123/signal.json | value at start_years/####/states/##/rate_last",
   "validation/experiments/e123/signal.json | value at start_years/####/states/##/rate_two_year",
-  "validation/experiments/e123/signal.json | value at start_years/####/states/##/x"
+  "validation/experiments/e123/signal.json | value at start_years/####/states/##/x",
+  "validation/experiments/e133/ptc/fits.json | value at folds/####/by_held_out_state/##/beta",
+  "validation/experiments/e133/ptc/fits.json | value at folds/####/by_held_out_state/##/beta_all_rows",
+  "validation/experiments/e133/ptc/fits.json | value at folds/####/by_held_out_state/##/xbar",
+  "validation/experiments/e133/rvr/fits.json | value at folds/####/by_held_out_state/##/beta",
+  "validation/experiments/e133/rvr/fits.json | value at folds/####/by_held_out_state/##/beta_all_rows",
+  "validation/experiments/e133/rvr/fits.json | value at folds/####/by_held_out_state/##/xbar"
  ]
 }

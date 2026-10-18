@@ -4460,6 +4460,73 @@
    },
    "closed": "2026-10-17",
    "note": "REJECTED under the registered rule: T3 fails on the 75+ row (50% interval score 0.2565 -> 0.2597) and N2 fails (22 slower/faster flag counts beyond the small-count floor); T1, T2, T3 (65-74), N1, N3, N4 and the revised N5 pass; the strict E-128 N5 (reported, not gating) fails. The two-parameter shape stabilised the modes (half-widths still vary; N2 failures 85 -> 22) but not the 75+ interval score, where today's drawn range is already near the band (0.879 / 0.650). Production unchanged (demographics-v1); goldens byte-identical. Migration check before registration: in-migration does not explain the FL/AZ excess (the share of the common offset is not identified), so no migration term. Results: validation/experiments/e132/. Review (code-reviewer, approve; corrections): (1) only the leave-one-state-out MODES are stable (65-74 0.0202-0.0215); the half-widths are not (65-74 relative half-width 0.04 with FL held out vs 0.36-0.40 otherwise; 85+ 0.005 with AZ held out vs about 0.06), so the N2 drop 85 -> 22 cannot be credited to a stable fit; 'converged from both starts' applies to the six-state fit only and compared losses, not parameters (the scored leave-one-state-out fits kept no convergence record). (2) The migration '~8% of the offset' figure depends on an anchor the diagnosis calls unidentified (OH has the highest measured value); what the data support is that migration does not explain the FL/AZ excess (0.069 vs 0.002); the within-state slope is largely mechanical. The conclusion (no migration term) stands. (3) After registration the close commit added the strict-N5 computation to fielddiff (reporting only; gate unchanged). (4) PRODUCTION_SHAPE no longer defaults to the rejected shape; N2 now compares the union of flag keys (same keys here, result unchanged); the N5 path pattern is anchored; the recentring records whether it was bracketed."
+  },
+  {
+   "id": "E-133",
+   "date": "2026-10-18",
+   "stage": "D fix (cycle-signal series; Paul approval 2026-10-18)",
+   "role": "tuning",
+   "title": "DESIGNED AFTER THE CYCLE-DRIFT DIAGNOSIS (which followed the failed E-121, E-123, E-130, E-131): one centring rule for any cycle signal, drift = beta (x - xbar) with xbar the signal's mean over the rows beta is fitted on; price-to-cost and rental vacancy re-tested each alone under E-121's unchanged gates",
+   "hypothesis": "The cycle-drift diagnosis (validation/experiments/cycle_drift_diagnosis.json, 1da2a9e) found that the shared drift path adds no offset (zero drift reproduces production; a mean-zero permutation moves pooled bias -0.017 -> -0.021) but every candidate's drift had a positive mean over start years 2005-2019 (+0.029 to +0.038 a year): each signal is centred on its own past 15 years, does not average zero over the back-test, and beta < 0 turns that into an upward level shift that drove the shared pooled bias of about -0.15. Post hoc (centred on the scored rows, in sample) the slope part alone gave pooled bias about -0.05 to -0.07, lower MAE and a better bust. Centring on the fit rows removes the level shift out of sample; whether each signal then passes E-121's gate is unknown.",
+   "change": "pipeline/cycle_centring.py (new; the one rule, used for every signal): xbar = mean of x over the fit rows; beta fitted on x - xbar (grid minimum of pooled absolute log error, the E-105/E-121/E-123 approximation; ties to smaller |beta|; optional groups pooled toward the all-row beta by n0); drift = beta (x - xbar); rows without a signal are left out of the fit and of xbar and get no drift. pipeline/e133_centred.py: (a) ptc = E-121's signal (validation/experiments/e121/signal.json, SHA-256 2b3d3f7c27511753c30864bedd058bf5aa9d114dbd7e6548cd52b4caee6afc29), one beta, E-130's widened grid -1.50..+1.50 step 0.01; (b) rvr = E-123's signal (validation/experiments/e123/signal.json, SHA-256 90a875e72c9f10e84e8a8bd66c708a6f88e38f3fa5163e07dea1112f43e8828a), E-123's grid -0.15..+0.10 step 0.0025, regional beta pooled toward the all-row beta with n0 = 2000, every county of a state taking the state's drift; for rvr the regional coefficients use the same xbar (the fold's fit rows). Folds as E-121/E-123: scored state S at start year o fitted on the other states at start years with non-overlapping outcome windows; that fold's xbar centres S's signal. Production-style settings (retrocasts, PA/NH headlines): ptc fit on all states and start years 2005-2019; rvr as E-123 (retrocasts: leave-state-out fit for the case state; headlines: all-state fit, the state's regional beta). Drift enters through the existing --cycle-drift / --baseline-cycle-drift path (inert when absent; no model or CLI change) on production at 9e11777 (E-117 anchor).",
+   "commands": [
+    "uv run python -m pipeline.e133_centred rows",
+    "uv run python -m pipeline.e133_centred fit ptc",
+    "uv run python -m pipeline.e133_centred score ptc",
+    "uv run python -m pipeline.e133_centred retro ptc",
+    "uv run python -m pipeline.e133_centred headlines ptc",
+    "uv run python -m pipeline.e133_centred gates ptc",
+    "uv run python -m pipeline.e133_centred humming ptc",
+    "uv run python -m pipeline.e133_centred fit rvr",
+    "uv run python -m pipeline.e133_centred score rvr",
+    "uv run python -m pipeline.e133_centred retro rvr",
+    "uv run python -m pipeline.e133_centred headlines rvr",
+    "uv run python -m pipeline.e133_centred gates rvr",
+    "uv run python -m pipeline.e133_centred humming rvr",
+    "IF ADOPTED: the centring rule and signal in production, settings in assumptions/baseline.yaml; regenerate baseline validation files; goldens ACCEPT=E-133 after a field diff; panel, scorecard, bills runs. A combination of two passing signals needs its own registration."
+   ],
+   "expected": "Pooled bias moves much less than in E-121/E-123 (about -0.03 to -0.07); T1 likely passes (|bias| <= 0.05 or not worse by more than 0.01 is the hard part); T2 and T3 likely pass; T4 and N1 uncertain; N3 uncertain. Either signal may pass; rental vacancy failed more gates originally (state skill, retrocasts).",
+   "rule": "E-121's registered gate unchanged (tolerances included), applied to EACH signal ALONE against production (9e11777, E-117 baseline; start years 2005-2019): TARGET: T1 pooled bias: |median signed log error| falls by more than one state-block bootstrap SE (2,000 resamples, seed 121), or the candidate's |bias| <= 0.05 and no more than production's + 0.01; T2 phase bias: |median signed log error| falls by more than one bootstrap SE in the bust (start years 2005-2009) AND in the expansion (2010-2019); T3 county skill vs last3: production minus candidate county mean absolute log error (paired by county and start year) > 1 x its SE clustered by state; T4 state skill vs last1: production minus candidate statewide mean absolute log error (paired by state and start year) > 1 x its SE clustered by state. NO WORSE: N1 |80% coverage - 0.80| no more than production's + 0.02, for counties and for statewide totals; N2 |50% coverage - 0.50| no more than production's + 0.02, both levels; N3 for rural, suburban, urban |median signed error| no more than production's + 0.02; N4 six tuning cases re-run as of their dates (production beta, signal at each case's last data year): mean interval score / actual <= 1.05 x C0's and no case inside its 80% range under C0 falls outside; N5 downturn guard: start years 2005-2009, candidate minus production county mean absolute log error <= 0.05. Otherwise REJECT: production unchanged, goldens byte-identical. Reported either way: one comparison table (targets, no-worse checks, humming scorecard before and after), betas by fold, PA and NH headlines. Each signal is adopted or rejected on its own; if both pass, a combination needs its own pre-registration. Small-count floor (Paul, 2026-10-18): no tolerance here is a home count.",
+   "disclosures": "DESIGNED AFTER THE CYCLE-DRIFT DIAGNOSIS, which followed four failed cycle tests (E-121, E-123, E-130, E-131); the rule was chosen because the diagnosis showed the level shift; the post-hoc slope-only figures there were centred on the scored rows (in sample), so this out-of-sample result is not known. Signals, grids, folds and gates are the original tests'; all their disclosures apply (vintages, lags, no-signal counties and states). No-inspection rule: no WA, NC, MI or MT production output is read or shown (headlines PA and NH only); fold settings keyed by those states are back-test fits.",
+   "registered": "2026-10-18",
+   "decisions": "D-167",
+   "decision": "reject",
+   "before": {
+    "basis": "production 9e11777 (E-117), start years 2005-2019, 44,548 county forecasts",
+    "humming": "criterion 4: baseline overall +0.184, rural +0.154, suburban +0.256, urban +0.315 (+ = model too low); over the cycle (reported): full cycle +0.000, bust -0.581, expansion +0.188; criterion 3: state: model - last1 = -0.0356 (SE 0.0073); county: model - last3 = -0.0014 (SE 0.0008, ties)"
+   },
+   "after": {
+    "ptc": {
+     "setting": "production xbar -0.0758, beta -0.62",
+     "T1": "pooled bias -0.017 -> -0.136 (reduction -0.120, SE 0.016): FAIL",
+     "T2": "bust -0.581 -> -0.513 (reduction +0.068, SE 0.005); expansion +0.188 -> +0.025 (reduction +0.163, SE 0.017): pass",
+     "T3": "county MAE gain 0.0236 +/- 0.0058: pass",
+     "T4": "statewide MAE gain +0.0266 +/- 0.0099; skill vs last1 -0.0658 -> -0.0393: pass",
+     "N1": "80% coverage county 0.674 -> 0.696, statewide 0.545 -> 0.470: FAIL",
+     "N2": "50% coverage county 0.355 -> 0.376, statewide 0.305 -> 0.281: FAIL",
+     "N3": "bias by type rural -0.042 -> -0.148, suburban +0.051 -> -0.104, urban +0.055 -> -0.049: FAIL",
+     "N4": "retrocast ratio 0.668: pass",
+     "N5": "bust county MAE change -0.0470 +/- 0.0053: pass",
+     "PA_NH_p50": "before_42 138,620; before_33 26,678; ptc_42 96,244; ptc_33 15,760",
+     "humming": "criterion 3 met: state: model - last1 = -0.0515 (SE 0.0139); county: model - last3 = -0.0114 (SE 0.0068, ties); criterion 4 not met: baseline overall +0.029, rural +0.002, suburban +0.095, urban +0.180 (+ = model too low); over the cycle (reported): full cycle +0.000, bust -0.581, expansion +0.188"
+    },
+    "rvr": {
+     "setting": "production xbar -0.2668, beta -0.0425",
+     "T1": "pooled bias -0.017 -> -0.106 (reduction -0.090, SE 0.025): FAIL",
+     "T2": "bust -0.581 -> -0.378 (reduction +0.204, SE 0.021); expansion +0.188 -> +0.022 (reduction +0.165, SE 0.022): pass",
+     "T3": "county MAE gain 0.0233 +/- 0.0098: pass",
+     "T4": "statewide MAE gain -0.0239 +/- 0.0120; skill vs last1 -0.0658 -> -0.0897: FAIL",
+     "N1": "80% coverage county 0.674 -> 0.692, statewide 0.545 -> 0.410: FAIL",
+     "N2": "50% coverage county 0.355 -> 0.372, statewide 0.305 -> 0.203: FAIL",
+     "N3": "bias by type rural -0.042 -> -0.122, suburban +0.051 -> -0.058, urban +0.055 -> -0.048: FAIL",
+     "N4": "retrocast ratio 1.056: FAIL",
+     "N5": "bust county MAE change -0.1099 +/- 0.0130: pass",
+     "PA_NH_p50": "before_42 138,620; before_33 26,678; rvr_42 143,961; rvr_33 28,735",
+     "humming": "criterion 3 not met: state: model - last1 = +0.0524 (SE 0.0163); county: model - last3 = +0.0098 (SE 0.0105, ties); criterion 4 not met: baseline overall +0.038, rural +0.008, suburban +0.119, urban +0.222 (+ = model too low); over the cycle (reported): full cycle +0.000, bust -0.581, expansion +0.188"
+    }
+   },
+   "note": "DESIGNED AFTER THE CYCLE-DRIFT DIAGNOSIS (following failed E-121, E-123, E-130, E-131). REJECTED for both signals under E-121's unchanged gate. Price-to-cost: passes T2-T4, N4, N5; fails T1 (pooled bias -0.017 -> -0.136), N1, N2 (statewide coverage) and N3. Rental vacancy: passes T2, T3, N5; fails T1 (-0.106), T4 (state skill worse), N1, N2, N3 and N4 (1.056x). Why the rule did not help (corrected after review): with non-overlapping folds the fold's xbar comes largely from the other phase of the cycle (bust folds fit on expansion start years; 2015-2019 folds mostly on bust and early starts; 2010-2014 folds mix both), so x - xbar enlarges each phase's drift in its corrective direction (mean drift a year over scored rows: ptc bust -0.023, expansion +0.050; rvr bust -0.074, expansion +0.054). The expansion bias is then removed (+0.188 -> +0.02) while the bust bias stays large (-0.51 ptc, -0.38 rvr), so the two phases' errors stop offsetting in the pooled median and T1 fails; the overall mean drift stays positive (ptc +0.025, rvr +0.012) because expansion start years outnumber bust ones, but rvr fails T1 even with a small mean, so a residual level shift alone does not explain it. The diagnosis's slope-only figures were centred on the scored rows (in sample). The fitted coefficients also grew (ptc production beta -0.62; PA headline -31%). Humming criterion 3 county skill stays tied with last3 for ptc and criterion 3 is lost for rvr (state skill). Production, assumptions and goldens unchanged. D-167. Review (independent code-reviewer: comment; after the result only a ym length assertion was added to pipeline/cycle_centring.py, no behaviour change, every row has five years): explanation corrected as above; humming strings written in full; rvr leave-state-out fits kept only for the case states; disclosed: the ptc retrocast setting (all-state fit, xbar and beta from start years to 2019, outcomes to 2024) uses information after some cases' as-of dates (inherited from E-121's N4 design).",
+   "closed": "2026-10-18"
   }
  ]
 }
