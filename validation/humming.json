@@ -12,9 +12,8 @@
    "name": "Calibration",
    "target": "80% ranges cover 70-90% and 50% ranges cover 40-60% on held-out counties, held-out states and retrocasts",
    "status": "not met",
-   "summary": "held-out state eligible lots, hide-one-state: 80 0.611 (gap -0.089); held-out state eligible lots, hide-one-state: 50 0.337 (gap -0.063); held-out state releases, owners 65-74 -> 75-84: 80 0.514 (gap -0.186); held-out state releases, owners 75-plus -> 85-plus: 80 0.996 (gap +0.096)",
+   "summary": "state all: 50 0.382 (gap -0.018); held-out state eligible lots, hide-one-state: 80 0.611 (gap -0.089); held-out state eligible lots, hide-one-state: 50 0.337 (gap -0.063); held-out state releases, owners 65-74 -> 75-84: 80 0.514 (gap -0.186); held-out state releases, owners 75-plus -> 85-plus: 80 0.996 (gap +0.096)",
    "not_yet_measurable": [
-    "city 2-4 unit permits, hide-one-city (32 Midwest cities, production pooled ranges) 50%",
     "held-out state releases, owners 65-74 -> 75-84 50%",
     "held-out state releases, owners 75-plus -> 85-plus 50%",
     "locked test set locked test set: not yet scored (D-057, D-082) 50%",
@@ -24,11 +23,11 @@
    ],
    "definitions": {
     "central_range": "L% range = draws' quantiles (1 - L)/2 and (1 + L)/2; 80% = p10-p90 as published, 50% = p25-p75 from the same draws",
-    "pit": "(draws below the actual + half the draws equal to it) / draws; retrocasts: the published interpolated PIT from p10/p50/p90",
+    "pit": "(draws below the actual + half the draws equal to it) / draws; retrocasts: the published interpolated PIT from p10/p50/p90; city back-test: share of the pooled errors below the actual",
     "ci": "state-cluster bootstrap, 2000 replicates, seed 143, 2.5th-97.5th percentiles",
     "independent_cases": "distinct states (back-test and lot checks; the bootstrap clusters), distinct cities (city back-test) or distinct cases (retrocasts); back-test rows also give the state x start-year folds, which are not independent (origins 2010-2014 have overlapping five-year windows)",
     "width": "median of p90 - p10 (80%) and p75 - p25 (50%) in units; relative = width / max(1, p50)",
-    "gating": "rows marked gating set the status; the rest are breakdowns, each shown against the same bands",
+    "gating": "rows marked gating set the status; the rest are breakdowns, each shown against the same bands; the city back-test's 50% coverage (measurable since E-108) is reported and does not gate (D-146)",
     "held_out_only": "back-test origins scored with ranges fitted only on origins whose outcome windows do not overlap; lot checks hold out the unit; releases are fresh states; the tuning retrocasts are in-sample (designers saw their outcomes), so they are shown separately and do not set the status; the fresh retrocasts set it once scored"
    },
    "rows": [
@@ -40,25 +39,26 @@
      "n_obs": 23732,
      "n_independent_cases": 50,
      "n_folds": 395,
-     "coverage_80": 0.727,
+     "coverage_80": 0.721,
      "ci95_80": [
-      0.695,
-      0.762
+      0.69,
+      0.755
      ],
-     "coverage_50": 0.417,
+     "coverage_50": 0.405,
      "ci95_50": [
-      0.386,
-      0.451
+      0.374,
+      0.439
      ],
      "median_width_abs": {
-      "50": 139.841,
-      "80": 356.91
+      "50": 134.581,
+      "80": 337.988
      },
      "median_width_rel": {
-      "50": 0.675,
-      "80": 1.763
+      "50": 0.694,
+      "80": 1.787
      },
      "gating": true,
+     "gating_50": true,
      "note": null,
      "status_80": "met",
      "gap_80": 0.0,
@@ -73,25 +73,26 @@
      "n_obs": 2966,
      "n_independent_cases": 49,
      "n_folds": 49,
-     "coverage_80": 0.735,
+     "coverage_80": 0.752,
      "ci95_80": [
-      0.703,
-      0.771
+      0.72,
+      0.786
      ],
-     "coverage_50": 0.423,
+     "coverage_50": 0.443,
      "ci95_50": [
-      0.392,
-      0.458
+      0.412,
+      0.477
      ],
      "median_width_abs": {
-      "50": 146.788,
-      "80": 379.908
+      "50": 140.976,
+      "80": 360.039
      },
      "median_width_rel": {
-      "50": 0.668,
-      "80": 1.727
+      "50": 0.684,
+      "80": 1.775
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "met",
      "gap_80": 0.0,
@@ -108,28 +109,29 @@
      "n_folds": 49,
      "coverage_80": 0.707,
      "ci95_80": [
-      0.674,
-      0.741
+      0.673,
+      0.742
      ],
-     "coverage_50": 0.408,
+     "coverage_50": 0.395,
      "ci95_50": [
-      0.375,
-      0.444
+      0.362,
+      0.429
      ],
      "median_width_abs": {
-      "50": 122.566,
-      "80": 319.634
+      "50": 117.622,
+      "80": 303.453
      },
      "median_width_rel": {
-      "50": 0.668,
-      "80": 1.725
+      "50": 0.684,
+      "80": 1.772
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "met",
      "gap_80": 0.0,
-     "status_50": "met",
-     "gap_50": 0.0
+     "status_50": "not met",
+     "gap_50": -0.005
     },
     {
      "level": "county",
@@ -139,30 +141,31 @@
      "n_obs": 2965,
      "n_independent_cases": 49,
      "n_folds": 49,
-     "coverage_80": 0.668,
+     "coverage_80": 0.66,
      "ci95_80": [
-      0.63,
-      0.707
+      0.622,
+      0.697
      ],
-     "coverage_50": 0.363,
+     "coverage_50": 0.348,
      "ci95_50": [
-      0.328,
-      0.397
+      0.316,
+      0.38
      ],
      "median_width_abs": {
-      "50": 116.798,
-      "80": 304.306
+      "50": 112.264,
+      "80": 284.203
      },
      "median_width_rel": {
-      "50": 0.653,
-      "80": 1.728
+      "50": 0.673,
+      "80": 1.759
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "not met",
-     "gap_80": -0.032,
+     "gap_80": -0.04,
      "status_50": "not met",
-     "gap_50": -0.037
+     "gap_50": -0.052
     },
     {
      "level": "county",
@@ -172,30 +175,31 @@
      "n_obs": 2964,
      "n_independent_cases": 49,
      "n_folds": 49,
-     "coverage_80": 0.675,
+     "coverage_80": 0.668,
      "ci95_80": [
-      0.639,
-      0.711
+      0.629,
+      0.706
      ],
-     "coverage_50": 0.357,
+     "coverage_50": 0.342,
      "ci95_50": [
-      0.322,
-      0.392
+      0.304,
+      0.379
      ],
      "median_width_abs": {
-      "50": 117.54,
-      "80": 305.194
+      "50": 114.026,
+      "80": 288.778
      },
      "median_width_rel": {
-      "50": 0.652,
-      "80": 1.727
+      "50": 0.673,
+      "80": 1.758
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "not met",
-     "gap_80": -0.025,
+     "gap_80": -0.032,
      "status_50": "not met",
-     "gap_50": -0.043
+     "gap_50": -0.058
     },
     {
      "level": "county",
@@ -205,30 +209,31 @@
      "n_obs": 2971,
      "n_independent_cases": 50,
      "n_folds": 50,
-     "coverage_80": 0.691,
+     "coverage_80": 0.688,
      "ci95_80": [
-      0.648,
-      0.734
+      0.644,
+      0.732
      ],
-     "coverage_50": 0.377,
+     "coverage_50": 0.366,
      "ci95_50": [
-      0.337,
-      0.42
+      0.325,
+      0.409
      ],
      "median_width_abs": {
-      "50": 124.618,
-      "80": 315.388
+      "50": 119.869,
+      "80": 301.829
      },
      "median_width_rel": {
-      "50": 0.656,
-      "80": 1.719
+      "50": 0.672,
+      "80": 1.756
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "not met",
-     "gap_80": -0.009,
+     "gap_80": -0.012,
      "status_50": "not met",
-     "gap_50": -0.023
+     "gap_50": -0.034
     },
     {
      "level": "county",
@@ -238,25 +243,26 @@
      "n_obs": 2967,
      "n_independent_cases": 50,
      "n_folds": 50,
-     "coverage_80": 0.755,
+     "coverage_80": 0.741,
      "ci95_80": [
-      0.719,
-      0.792
+      0.702,
+      0.781
      ],
-     "coverage_50": 0.439,
+     "coverage_50": 0.423,
      "ci95_50": [
-      0.398,
-      0.482
+      0.379,
+      0.467
      ],
      "median_width_abs": {
-      "50": 150.34,
-      "80": 386.163
+      "50": 144.278,
+      "80": 364.667
      },
      "median_width_rel": {
-      "50": 0.716,
-      "80": 1.811
+      "50": 0.721,
+      "80": 1.823
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "met",
      "gap_80": 0.0,
@@ -271,25 +277,26 @@
      "n_obs": 2989,
      "n_independent_cases": 50,
      "n_folds": 50,
-     "coverage_80": 0.79,
+     "coverage_80": 0.775,
      "ci95_80": [
-      0.748,
-      0.833
+      0.734,
+      0.818
      ],
-     "coverage_50": 0.481,
+     "coverage_50": 0.457,
      "ci95_50": [
-      0.436,
-      0.529
+      0.411,
+      0.507
      ],
      "median_width_abs": {
-      "50": 174.969,
-      "80": 429.212
+      "50": 167.614,
+      "80": 404.98
      },
      "median_width_rel": {
-      "50": 0.757,
-      "80": 1.854
+      "50": 0.767,
+      "80": 1.852
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "met",
      "gap_80": 0.0,
@@ -304,25 +311,26 @@
      "n_obs": 2944,
      "n_independent_cases": 49,
      "n_folds": 49,
-     "coverage_80": 0.795,
+     "coverage_80": 0.78,
      "ci95_80": [
-      0.759,
-      0.831
+      0.746,
+      0.815
      ],
-     "coverage_50": 0.488,
+     "coverage_50": 0.467,
      "ci95_50": [
-      0.447,
-      0.531
+      0.425,
+      0.511
      ],
      "median_width_abs": {
-      "50": 191.176,
-      "80": 471.652
+      "50": 183.418,
+      "80": 445.909
      },
      "median_width_rel": {
-      "50": 0.758,
-      "80": 1.865
+      "50": 0.768,
+      "80": 1.858
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "met",
      "gap_80": 0.0,
@@ -337,25 +345,26 @@
      "n_obs": 18781,
      "n_independent_cases": 47,
      "n_folds": 371,
-     "coverage_80": 0.747,
+     "coverage_80": 0.743,
      "ci95_80": [
-      0.702,
-      0.794
+      0.701,
+      0.789
      ],
-     "coverage_50": 0.427,
+     "coverage_50": 0.417,
      "ci95_50": [
-      0.39,
-      0.471
+      0.38,
+      0.46
      ],
      "median_width_abs": {
-      "50": 85.098,
-      "80": 218.188
+      "50": 81.107,
+      "80": 206.456
      },
      "median_width_rel": {
-      "50": 0.695,
-      "80": 1.814
+      "50": 0.712,
+      "80": 1.822
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "met",
      "gap_80": 0.0,
@@ -370,30 +379,31 @@
      "n_obs": 4321,
      "n_independent_cases": 46,
      "n_folds": 364,
-     "coverage_80": 0.658,
+     "coverage_80": 0.646,
      "ci95_80": [
-      0.608,
-      0.707
+      0.59,
+      0.702
      ],
-     "coverage_50": 0.384,
+     "coverage_50": 0.367,
      "ci95_50": [
-      0.34,
-      0.433
+      0.317,
+      0.42
      ],
      "median_width_abs": {
-      "50": 1153.694,
-      "80": 2421.414
+      "50": 1146.02,
+      "80": 2391.949
      },
      "median_width_rel": {
-      "50": 0.422,
-      "80": 0.893
+      "50": 0.438,
+      "80": 0.926
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "not met",
-     "gap_80": -0.042,
+     "gap_80": -0.054,
      "status_50": "not met",
-     "gap_50": -0.016
+     "gap_50": -0.033
     },
     {
      "level": "county",
@@ -403,30 +413,31 @@
      "n_obs": 630,
      "n_independent_cases": 25,
      "n_folds": 196,
-     "coverage_80": 0.613,
+     "coverage_80": 0.6,
      "ci95_80": [
-      0.58,
-      0.649
+      0.563,
+      0.637
      ],
-     "coverage_50": 0.337,
+     "coverage_50": 0.322,
      "ci95_50": [
-      0.306,
-      0.391
+      0.29,
+      0.377
      ],
      "median_width_abs": {
-      "50": 2973.116,
-      "80": 6282.413
+      "50": 2886.601,
+      "80": 5979.409
      },
      "median_width_rel": {
-      "50": 0.544,
-      "80": 1.207
+      "50": 0.585,
+      "80": 1.275
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "not met",
-     "gap_80": -0.087,
+     "gap_80": -0.1,
      "status_50": "not met",
-     "gap_50": -0.063
+     "gap_50": -0.078
     },
     {
      "level": "county",
@@ -436,30 +447,31 @@
      "n_obs": 23732,
      "n_independent_cases": 50,
      "n_folds": 395,
-     "coverage_80": 0.855,
+     "coverage_80": 0.854,
      "ci95_80": [
-      0.836,
-      0.877
+      0.835,
+      0.875
      ],
-     "coverage_50": 0.615,
+     "coverage_50": 0.611,
      "ci95_50": [
-      0.591,
-      0.64
+      0.588,
+      0.637
      ],
      "median_width_abs": {
-      "50": 36.789,
-      "80": 85.002
+      "50": 35.124,
+      "80": 80.607
      },
      "median_width_rel": {
-      "50": 0.896,
-      "80": 2.089
+      "50": 0.908,
+      "80": 2.092
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "met",
      "gap_80": 0.0,
      "status_50": "not met",
-     "gap_50": 0.015
+     "gap_50": 0.011
     },
     {
      "level": "county",
@@ -469,25 +481,26 @@
      "n_obs": 23732,
      "n_independent_cases": 50,
      "n_folds": 395,
-     "coverage_80": 0.798,
+     "coverage_80": 0.791,
      "ci95_80": [
-      0.776,
-      0.819
+      0.77,
+      0.814
      ],
-     "coverage_50": 0.517,
+     "coverage_50": 0.503,
      "ci95_50": [
-      0.495,
-      0.54
+      0.479,
+      0.527
      ],
      "median_width_abs": {
-      "50": 33.765,
-      "80": 79.037
+      "50": 32.272,
+      "80": 74.788
      },
      "median_width_rel": {
-      "50": 0.851,
-      "80": 2.007
+      "50": 0.863,
+      "80": 2.012
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "met",
      "gap_80": 0.0,
@@ -502,25 +515,26 @@
      "n_obs": 23732,
      "n_independent_cases": 50,
      "n_folds": 395,
-     "coverage_80": 0.755,
+     "coverage_80": 0.741,
      "ci95_80": [
-      0.731,
-      0.78
+      0.717,
+      0.768
      ],
-     "coverage_50": 0.465,
+     "coverage_50": 0.453,
      "ci95_50": [
-      0.441,
-      0.491
+      0.424,
+      0.481
      ],
      "median_width_abs": {
-      "50": 32.696,
-      "80": 76.486
+      "50": 31.29,
+      "80": 72.546
      },
      "median_width_rel": {
-      "50": 0.842,
-      "80": 1.99
+      "50": 0.854,
+      "80": 1.995
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "met",
      "gap_80": 0.0,
@@ -535,25 +549,26 @@
      "n_obs": 23732,
      "n_independent_cases": 50,
      "n_folds": 395,
-     "coverage_80": 0.727,
+     "coverage_80": 0.715,
      "ci95_80": [
-      0.702,
-      0.755
+      0.688,
+      0.743
      ],
-     "coverage_50": 0.438,
+     "coverage_50": 0.423,
      "ci95_50": [
-      0.414,
-      0.463
+      0.397,
+      0.45
      ],
      "median_width_abs": {
-      "50": 33.051,
-      "80": 76.545
+      "50": 31.437,
+      "80": 72.533
      },
      "median_width_rel": {
-      "50": 0.858,
-      "80": 2.012
+      "50": 0.869,
+      "80": 2.016
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "met",
      "gap_80": 0.0,
@@ -568,28 +583,29 @@
      "n_obs": 23732,
      "n_independent_cases": 50,
      "n_folds": 395,
-     "coverage_80": 0.711,
+     "coverage_80": 0.699,
      "ci95_80": [
-      0.685,
-      0.738
+      0.67,
+      0.727
      ],
-     "coverage_50": 0.429,
+     "coverage_50": 0.414,
      "ci95_50": [
-      0.405,
-      0.454
+      0.388,
+      0.44
      ],
      "median_width_abs": {
-      "50": 35.196,
-      "80": 80.566
+      "50": 33.403,
+      "80": 76.148
      },
      "median_width_rel": {
-      "50": 0.917,
-      "80": 2.112
+      "50": 0.927,
+      "80": 2.114
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
-     "status_80": "met",
-     "gap_80": 0.0,
+     "status_80": "not met",
+     "gap_80": -0.001,
      "status_50": "met",
      "gap_50": 0.0
     },
@@ -601,30 +617,31 @@
      "n_obs": 395,
      "n_independent_cases": 50,
      "n_folds": 395,
-     "coverage_80": 0.749,
+     "coverage_80": 0.709,
      "ci95_80": [
-      0.684,
-      0.812
+      0.645,
+      0.774
      ],
-     "coverage_50": 0.408,
+     "coverage_50": 0.382,
      "ci95_50": [
-      0.343,
-      0.479
+      0.319,
+      0.452
      ],
      "median_width_abs": {
-      "50": 15139.012,
-      "80": 35005.962
+      "50": 14193.674,
+      "80": 32184.739
      },
      "median_width_rel": {
-      "50": 0.242,
-      "80": 0.55
+      "50": 0.234,
+      "80": 0.53
      },
      "gating": true,
+     "gating_50": true,
      "note": null,
      "status_80": "met",
      "gap_80": 0.0,
-     "status_50": "met",
-     "gap_50": 0.0
+     "status_50": "not met",
+     "gap_50": -0.018
     },
     {
      "level": "state",
@@ -634,10 +651,10 @@
      "n_obs": 49,
      "n_independent_cases": 49,
      "n_folds": 49,
-     "coverage_80": 0.755,
+     "coverage_80": 0.653,
      "ci95_80": [
-      0.633,
-      0.858
+      0.531,
+      0.776
      ],
      "coverage_50": 0.388,
      "ci95_50": [
@@ -645,17 +662,18 @@
       0.531
      ],
      "median_width_abs": {
-      "50": 13379.06,
-      "80": 31156.263
+      "50": 12215.242,
+      "80": 26250.046
      },
      "median_width_rel": {
-      "50": 0.216,
-      "80": 0.518
+      "50": 0.213,
+      "80": 0.492
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
-     "status_80": "met",
-     "gap_80": 0.0,
+     "status_80": "not met",
+     "gap_80": -0.047,
      "status_50": "not met",
      "gap_50": -0.012
     },
@@ -667,30 +685,31 @@
      "n_obs": 49,
      "n_independent_cases": 49,
      "n_folds": 49,
-     "coverage_80": 0.469,
+     "coverage_80": 0.449,
      "ci95_80": [
-      0.327,
-      0.612
+      0.306,
+      0.592
      ],
-     "coverage_50": 0.224,
+     "coverage_50": 0.184,
      "ci95_50": [
-      0.122,
-      0.347
+      0.082,
+      0.306
      ],
      "median_width_abs": {
-      "50": 11968.959,
-      "80": 26649.865
+      "50": 11218.026,
+      "80": 24717.89
      },
      "median_width_rel": {
       "50": 0.227,
-      "80": 0.528
+      "80": 0.495
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "not met",
-     "gap_80": -0.231,
+     "gap_80": -0.251,
      "status_50": "not met",
-     "gap_50": -0.176
+     "gap_50": -0.216
     },
     {
      "level": "state",
@@ -700,30 +719,31 @@
      "n_obs": 49,
      "n_independent_cases": 49,
      "n_folds": 49,
-     "coverage_80": 0.531,
+     "coverage_80": 0.469,
      "ci95_80": [
-      0.388,
-      0.673
+      0.347,
+      0.612
      ],
-     "coverage_50": 0.224,
+     "coverage_50": 0.184,
      "ci95_50": [
-      0.122,
-      0.347
+      0.082,
+      0.306
      ],
      "median_width_abs": {
-      "50": 13056.005,
-      "80": 30243.353
+      "50": 11858.702,
+      "80": 27341.694
      },
      "median_width_rel": {
-      "50": 0.225,
-      "80": 0.549
+      "50": 0.221,
+      "80": 0.528
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "not met",
-     "gap_80": -0.169,
+     "gap_80": -0.231,
      "status_50": "not met",
-     "gap_50": -0.176
+     "gap_50": -0.216
     },
     {
      "level": "state",
@@ -733,30 +753,31 @@
      "n_obs": 49,
      "n_independent_cases": 49,
      "n_folds": 49,
-     "coverage_80": 0.592,
+     "coverage_80": 0.51,
      "ci95_80": [
-      0.449,
-      0.735
+      0.367,
+      0.653
      ],
-     "coverage_50": 0.286,
+     "coverage_50": 0.224,
      "ci95_50": [
-      0.163,
-      0.408
+      0.102,
+      0.347
      ],
      "median_width_abs": {
-      "50": 14925.801,
-      "80": 34571.265
+      "50": 14066.379,
+      "80": 31877.159
      },
      "median_width_rel": {
-      "50": 0.231,
-      "80": 0.536
+      "50": 0.224,
+      "80": 0.535
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "not met",
-     "gap_80": -0.108,
+     "gap_80": -0.19,
      "status_50": "not met",
-     "gap_50": -0.114
+     "gap_50": -0.176
     },
     {
      "level": "state",
@@ -766,30 +787,31 @@
      "n_obs": 50,
      "n_independent_cases": 50,
      "n_folds": 50,
-     "coverage_80": 0.82,
+     "coverage_80": 0.76,
      "ci95_80": [
-      0.7,
-      0.92
+      0.64,
+      0.88
      ],
-     "coverage_50": 0.28,
+     "coverage_50": 0.32,
      "ci95_50": [
-      0.16,
-      0.4
+      0.2,
+      0.46
      ],
      "median_width_abs": {
-      "50": 16550.864,
-      "80": 39585.783
+      "50": 14502.357,
+      "80": 34615.707
      },
      "median_width_rel": {
-      "50": 0.223,
-      "80": 0.54
+      "50": 0.217,
+      "80": 0.513
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "met",
      "gap_80": 0.0,
      "status_50": "not met",
-     "gap_50": -0.12
+     "gap_50": -0.08
     },
     {
      "level": "state",
@@ -799,30 +821,31 @@
      "n_obs": 50,
      "n_independent_cases": 50,
      "n_folds": 50,
-     "coverage_80": 0.94,
+     "coverage_80": 0.92,
      "ci95_80": [
-      0.86,
-      1.0
+      0.84,
+      0.98
      ],
-     "coverage_50": 0.64,
+     "coverage_50": 0.58,
      "ci95_50": [
-      0.5,
-      0.78
+      0.46,
+      0.72
      ],
      "median_width_abs": {
-      "50": 22386.073,
-      "80": 50432.016
+      "50": 21046.093,
+      "80": 45537.97
      },
      "median_width_rel": {
-      "50": 0.293,
-      "80": 0.631
+      "50": 0.284,
+      "80": 0.601
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "not met",
-     "gap_80": 0.04,
-     "status_50": "not met",
-     "gap_50": 0.04
+     "gap_80": 0.02,
+     "status_50": "met",
+     "gap_50": 0.0
     },
     {
      "level": "state",
@@ -840,17 +863,18 @@
      "coverage_50": 0.6,
      "ci95_50": [
       0.46,
-      0.72
+      0.74
      ],
      "median_width_abs": {
-      "50": 22884.631,
-      "80": 47859.488
+      "50": 22008.283,
+      "80": 44332.76
      },
      "median_width_rel": {
-      "50": 0.27,
-      "80": 0.587
+      "50": 0.272,
+      "80": 0.579
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "not met",
      "gap_80": 0.04,
@@ -865,30 +889,31 @@
      "n_obs": 49,
      "n_independent_cases": 49,
      "n_folds": 49,
-     "coverage_80": 0.939,
+     "coverage_80": 0.959,
      "ci95_80": [
-      0.857,
+      0.898,
       1.0
      ],
-     "coverage_50": 0.612,
+     "coverage_50": 0.571,
      "ci95_50": [
-      0.469,
-      0.735
+      0.429,
+      0.714
      ],
      "median_width_abs": {
-      "50": 23583.986,
-      "80": 50173.102
+      "50": 23249.499,
+      "80": 45577.463
      },
      "median_width_rel": {
-      "50": 0.272,
-      "80": 0.588
+      "50": 0.268,
+      "80": 0.557
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "not met",
-     "gap_80": 0.039,
-     "status_50": "not met",
-     "gap_50": 0.012
+     "gap_80": 0.059,
+     "status_50": "met",
+     "gap_50": 0.0
     },
     {
      "level": "state",
@@ -898,30 +923,31 @@
      "n_obs": 395,
      "n_independent_cases": 50,
      "n_folds": 395,
-     "coverage_80": 0.909,
+     "coverage_80": 0.916,
      "ci95_80": [
-      0.881,
-      0.934
+      0.889,
+      0.942
      ],
-     "coverage_50": 0.63,
+     "coverage_50": 0.643,
      "ci95_50": [
-      0.588,
-      0.67
+      0.602,
+      0.684
      ],
      "median_width_abs": {
-      "50": 4895.782,
-      "80": 10223.159
+      "50": 4656.95,
+      "80": 9557.445
      },
      "median_width_rel": {
-      "50": 0.374,
-      "80": 0.777
+      "50": 0.37,
+      "80": 0.761
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "not met",
-     "gap_80": 0.009,
+     "gap_80": 0.016,
      "status_50": "not met",
-     "gap_50": 0.03
+     "gap_50": 0.043
     },
     {
      "level": "state",
@@ -931,25 +957,26 @@
      "n_obs": 395,
      "n_independent_cases": 50,
      "n_folds": 395,
-     "coverage_80": 0.871,
+     "coverage_80": 0.846,
      "ci95_80": [
-      0.827,
-      0.909
+      0.795,
+      0.89
      ],
-     "coverage_50": 0.552,
+     "coverage_50": 0.514,
      "ci95_50": [
-      0.496,
-      0.604
+      0.447,
+      0.578
      ],
      "median_width_abs": {
-      "50": 4383.576,
-      "80": 9400.177
+      "50": 4124.28,
+      "80": 8580.872
      },
      "median_width_rel": {
-      "50": 0.343,
-      "80": 0.719
+      "50": 0.341,
+      "80": 0.703
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "met",
      "gap_80": 0.0,
@@ -964,25 +991,26 @@
      "n_obs": 395,
      "n_independent_cases": 50,
      "n_folds": 395,
-     "coverage_80": 0.77,
+     "coverage_80": 0.711,
      "ci95_80": [
-      0.701,
-      0.833
+      0.64,
+      0.781
      ],
-     "coverage_50": 0.471,
+     "coverage_50": 0.425,
      "ci95_50": [
-      0.396,
-      0.543
+      0.352,
+      0.497
      ],
      "median_width_abs": {
-      "50": 4196.261,
-      "80": 8934.112
+      "50": 3899.061,
+      "80": 8296.925
      },
      "median_width_rel": {
-      "50": 0.329,
-      "80": 0.699
+      "50": 0.326,
+      "80": 0.681
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "met",
      "gap_80": 0.0,
@@ -997,30 +1025,31 @@
      "n_obs": 395,
      "n_independent_cases": 50,
      "n_folds": 395,
-     "coverage_80": 0.734,
+     "coverage_80": 0.676,
      "ci95_80": [
-      0.669,
-      0.798
+      0.602,
+      0.749
      ],
-     "coverage_50": 0.438,
+     "coverage_50": 0.387,
      "ci95_50": [
-      0.372,
-      0.506
+      0.323,
+      0.453
      ],
      "median_width_abs": {
-      "50": 4311.818,
-      "80": 9054.173
+      "50": 4058.736,
+      "80": 8493.579
      },
      "median_width_rel": {
-      "50": 0.342,
-      "80": 0.715
+      "50": 0.339,
+      "80": 0.7
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
-     "status_80": "met",
-     "gap_80": 0.0,
-     "status_50": "met",
-     "gap_50": 0.0
+     "status_80": "not met",
+     "gap_80": -0.024,
+     "status_50": "not met",
+     "gap_50": -0.013
     },
     {
      "level": "state",
@@ -1030,53 +1059,65 @@
      "n_obs": 395,
      "n_independent_cases": 50,
      "n_folds": 395,
-     "coverage_80": 0.686,
+     "coverage_80": 0.668,
      "ci95_80": [
-      0.62,
-      0.754
+      0.595,
+      0.739
      ],
-     "coverage_50": 0.385,
+     "coverage_50": 0.342,
      "ci95_50": [
-      0.322,
-      0.449
+      0.284,
+      0.402
      ],
      "median_width_abs": {
-      "50": 4811.792,
-      "80": 10021.543
+      "50": 4610.347,
+      "80": 9389.163
      },
      "median_width_rel": {
-      "50": 0.38,
-      "80": 0.798
+      "50": 0.373,
+      "80": 0.777
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "not met",
-     "gap_80": -0.014,
+     "gap_80": -0.032,
      "status_50": "not met",
-     "gap_50": -0.015
+     "gap_50": -0.058
     },
     {
      "level": "city",
      "horizon": "five-year total",
      "breakdown": "2-4 unit permits, hide-one-city (32 Midwest cities, production pooled ranges)",
-     "source": "validation/e056_city_range_bins.json",
+     "source": "validation/e056_city_range_bins.json; validation/e056_city_quantiles.json",
      "n_obs": 128,
      "n_independent_cases": 32,
      "n_folds": null,
      "coverage_80": 0.789,
-     "ci95_80": null,
-     "coverage_50": null,
-     "ci95_50": null,
-     "median_width_abs": null,
+     "ci95_80": [
+      0.729,
+      0.87
+     ],
+     "coverage_50": 0.578,
+     "ci95_50": [
+      0.529,
+      0.635
+     ],
+     "median_width_abs": {
+      "50": 38.796,
+      "80": 154.401
+     },
      "median_width_rel": {
+      "50 (log width)": 1.966,
       "80 (log width)": 3.789
      },
      "gating": true,
-     "note": "cases = cities; shared origins 2008-2013 make the figure somewhat optimistic (E-056); no rows or draws saved, so no 50% coverage and no state-cluster interval: needs the city back-test re-run with draws saved",
+     "gating_50": false,
+     "note": "cases = cities; shared origins 2008-2013 make the figure somewhat optimistic (E-056); 50% from the rows' saved quantiles (E-108, D-146: same pooled errors and median as the 80% range), reported, not gating; cluster interval by state (5 states)",
      "status_80": "met",
      "gap_80": 0.0,
-     "status_50": "not yet measurable",
-     "gap_50": null
+     "status_50": "met",
+     "gap_50": 0.0
     },
     {
      "level": "county",
@@ -1102,6 +1143,7 @@
       "80": 0.271
      },
      "gating": true,
+     "gating_50": true,
      "note": "range = 10th-90th (25th-75th) percentile of the other counties' errors in the same density class, the distribution the model draws from; independent cases = states; relative width = exp(hi) - exp(lo)",
      "status_80": "met",
      "gap_80": 0.0,
@@ -1132,6 +1174,7 @@
       "80": 0.084
      },
      "gating": true,
+     "gating_50": true,
      "note": "range = 10th-90th (25th-75th) percentile of the other counties' errors in the same density class, the distribution the model draws from; independent cases = states; width in share points",
      "status_80": "met",
      "gap_80": 0.0,
@@ -1162,6 +1205,7 @@
       "80": 0.237
      },
      "gating": true,
+     "gating_50": true,
      "note": "range = 10th-90th (25th-75th) percentile of the other states' hide-one-state errors in the same density class, the distribution the model draws from; independent cases = states; relative width = exp(hi) - exp(lo)",
      "status_80": "not met",
      "gap_80": -0.089,
@@ -1183,6 +1227,7 @@
      "median_width_abs": null,
      "median_width_rel": null,
      "gating": true,
+     "gating_50": true,
      "note": "one published model range (its level is not stated as 80%; compared with the 80% band as the scorecard does); no 50% range and no draws saved, so 50% is not yet measurable; no per-county rows, so no cluster interval",
      "status_80": "not met",
      "gap_80": -0.186,
@@ -1204,6 +1249,7 @@
      "median_width_abs": null,
      "median_width_rel": null,
      "gating": true,
+     "gating_50": true,
      "note": "one published model range (its level is not stated as 80%; compared with the 80% band as the scorecard does); no 50% range and no draws saved, so 50% is not yet measurable; no per-county rows, so no cluster interval",
      "status_80": "not met",
      "gap_80": 0.096,
@@ -1214,7 +1260,7 @@
      "level": "retrocast (tuning)",
      "horizon": "case window",
      "breakdown": "all",
-     "source": "validation/calibration_card.json",
+     "source": "validation/calibration_card.json; validation/retrocasts/<case>/quantiles.json",
      "n_obs": 6,
      "n_independent_cases": 6,
      "n_folds": null,
@@ -1223,26 +1269,32 @@
       0.4,
       1.0
      ],
-     "coverage_50": null,
-     "ci95_50": null,
+     "coverage_50": 0.167,
+     "ci95_50": [
+      0.0,
+      0.6
+     ],
      "median_width_abs": {
-      "80": 8679.0
+      "80": 8679.0,
+      "50": 2002.5
      },
      "median_width_rel": {
-      "80": 2.819
+      "80": 2.819,
+      "50": 1.098
      },
      "gating": false,
-     "note": "tuning cases (in-sample: designers saw outcomes); only p10/p50/p90 saved, no draws, so 50% coverage is not yet measurable; indicative 50% from the interpolated PIT: 0.167; cluster interval by state over cases",
+     "gating_50": false,
+     "note": "tuning cases (in-sample: designers saw outcomes); 50% = p25-p75 from the full quantiles regenerated from each pre-registration's pinned code and seed (E-108, D-146; p10/p50/p90 reproduce the registered range exactly); the earlier indicative 50% from the interpolated PIT: 0.167; cluster interval by state over cases",
      "status_80": "met",
      "gap_80": 0.0,
-     "status_50": "not yet measurable",
-     "gap_50": null
+     "status_50": "not met",
+     "gap_50": -0.233
     },
     {
      "level": "retrocast (tuning)",
      "horizon": "case window",
      "breakdown": "scenario: ADU",
-     "source": "validation/calibration_card.json",
+     "source": "validation/calibration_card.json; validation/retrocasts/<case>/quantiles.json",
      "n_obs": 2,
      "n_independent_cases": 2,
      "n_folds": null,
@@ -1251,26 +1303,32 @@
       1.0,
       1.0
      ],
-     "coverage_50": null,
-     "ci95_50": null,
+     "coverage_50": 0.0,
+     "ci95_50": [
+      0.0,
+      0.0
+     ],
      "median_width_abs": {
-      "80": 7814.5
+      "80": 7814.5,
+      "50": 3965.5
      },
      "median_width_rel": {
-      "80": 1.868
+      "80": 1.868,
+      "50": 0.885
      },
      "gating": false,
-     "note": "tuning cases (in-sample: designers saw outcomes); only p10/p50/p90 saved, no draws, so 50% coverage is not yet measurable; indicative 50% from the interpolated PIT: 0.0; cluster interval by state over cases",
+     "gating_50": false,
+     "note": "tuning cases (in-sample: designers saw outcomes); 50% = p25-p75 from the full quantiles regenerated from each pre-registration's pinned code and seed (E-108, D-146; p10/p50/p90 reproduce the registered range exactly); the earlier indicative 50% from the interpolated PIT: 0.0; cluster interval by state over cases",
      "status_80": "not met",
      "gap_80": 0.1,
-     "status_50": "not yet measurable",
-     "gap_50": null
+     "status_50": "not met",
+     "gap_50": -0.4
     },
     {
      "level": "retrocast (tuning)",
      "horizon": "case window",
      "breakdown": "scenario: minimum lot size",
-     "source": "validation/calibration_card.json",
+     "source": "validation/calibration_card.json; validation/retrocasts/<case>/quantiles.json",
      "n_obs": 1,
      "n_independent_cases": 1,
      "n_folds": null,
@@ -1279,26 +1337,32 @@
       null,
       null
      ],
-     "coverage_50": null,
-     "ci95_50": null,
+     "coverage_50": 0.0,
+     "ci95_50": [
+      null,
+      null
+     ],
      "median_width_abs": {
-      "80": 26017
+      "80": 26017,
+      "50": 11511
      },
      "median_width_rel": {
-      "80": 1.662
+      "80": 1.662,
+      "50": 0.735
      },
      "gating": false,
-     "note": "tuning cases (in-sample: designers saw outcomes); only p10/p50/p90 saved, no draws, so 50% coverage is not yet measurable; indicative 50% from the interpolated PIT: 0.0; cluster interval by state over cases",
+     "gating_50": false,
+     "note": "tuning cases (in-sample: designers saw outcomes); 50% = p25-p75 from the full quantiles regenerated from each pre-registration's pinned code and seed (E-108, D-146; p10/p50/p90 reproduce the registered range exactly); the earlier indicative 50% from the interpolated PIT: 0.0; cluster interval by state over cases",
      "status_80": "not met",
      "gap_80": 0.1,
-     "status_50": "not yet measurable",
-     "gap_50": null
+     "status_50": "not met",
+     "gap_50": -0.4
     },
     {
      "level": "retrocast (tuning)",
      "horizon": "case window",
      "breakdown": "scenario: missing middle",
-     "source": "validation/calibration_card.json",
+     "source": "validation/calibration_card.json; validation/retrocasts/<case>/quantiles.json",
      "n_obs": 3,
      "n_independent_cases": 3,
      "n_folds": null,
@@ -1307,26 +1371,32 @@
       0.0,
       1.0
      ],
-     "coverage_50": null,
-     "ci95_50": null,
+     "coverage_50": 0.333,
+     "ci95_50": [
+      0.0,
+      1.0
+     ],
      "median_width_abs": {
-      "80": 4817
+      "80": 4817,
+      "50": 1367
      },
      "median_width_rel": {
-      "80": 4.103
+      "80": 4.103,
+      "50": 1.164
      },
      "gating": false,
-     "note": "tuning cases (in-sample: designers saw outcomes); only p10/p50/p90 saved, no draws, so 50% coverage is not yet measurable; indicative 50% from the interpolated PIT: 0.333; cluster interval by state over cases",
+     "gating_50": false,
+     "note": "tuning cases (in-sample: designers saw outcomes); 50% = p25-p75 from the full quantiles regenerated from each pre-registration's pinned code and seed (E-108, D-146; p10/p50/p90 reproduce the registered range exactly); the earlier indicative 50% from the interpolated PIT: 0.333; cluster interval by state over cases",
      "status_80": "not met",
      "gap_80": -0.033,
-     "status_50": "not yet measurable",
-     "gap_50": null
+     "status_50": "not met",
+     "gap_50": -0.067
     },
     {
      "level": "retrocast (tuning)",
      "horizon": "case window",
      "breakdown": "level: city",
-     "source": "validation/calibration_card.json",
+     "source": "validation/calibration_card.json; validation/retrocasts/<case>/quantiles.json",
      "n_obs": 4,
      "n_independent_cases": 4,
      "n_folds": null,
@@ -1335,26 +1405,32 @@
       0.0,
       1.0
      ],
-     "coverage_50": null,
-     "ci95_50": null,
+     "coverage_50": 0.25,
+     "ci95_50": [
+      0.0,
+      1.0
+     ],
      "median_width_abs": {
-      "80": 8679.0
+      "80": 8679.0,
+      "50": 2002.5
      },
      "median_width_rel": {
-      "80": 3.62
+      "80": 3.62,
+      "50": 1.108
      },
      "gating": false,
-     "note": "tuning cases (in-sample: designers saw outcomes); only p10/p50/p90 saved, no draws, so 50% coverage is not yet measurable; indicative 50% from the interpolated PIT: 0.25; cluster interval by state over cases",
+     "gating_50": false,
+     "note": "tuning cases (in-sample: designers saw outcomes); 50% = p25-p75 from the full quantiles regenerated from each pre-registration's pinned code and seed (E-108, D-146; p10/p50/p90 reproduce the registered range exactly); the earlier indicative 50% from the interpolated PIT: 0.25; cluster interval by state over cases",
      "status_80": "met",
      "gap_80": 0.0,
-     "status_50": "not yet measurable",
-     "gap_50": null
+     "status_50": "not met",
+     "gap_50": -0.15
     },
     {
      "level": "retrocast (tuning)",
      "horizon": "case window",
      "breakdown": "level: city (two towns)",
-     "source": "validation/calibration_card.json",
+     "source": "validation/calibration_card.json; validation/retrocasts/<case>/quantiles.json",
      "n_obs": 1,
      "n_independent_cases": 1,
      "n_folds": null,
@@ -1363,26 +1439,32 @@
       null,
       null
      ],
-     "coverage_50": null,
-     "ci95_50": null,
+     "coverage_50": 0.0,
+     "ci95_50": [
+      null,
+      null
+     ],
      "median_width_abs": {
-      "80": 35
+      "80": 35,
+      "50": 16
      },
      "median_width_rel": {
-      "80": 2.5
+      "80": 2.5,
+      "50": 1.143
      },
      "gating": false,
-     "note": "tuning cases (in-sample: designers saw outcomes); only p10/p50/p90 saved, no draws, so 50% coverage is not yet measurable; indicative 50% from the interpolated PIT: 0.0; cluster interval by state over cases",
+     "gating_50": false,
+     "note": "tuning cases (in-sample: designers saw outcomes); 50% = p25-p75 from the full quantiles regenerated from each pre-registration's pinned code and seed (E-108, D-146; p10/p50/p90 reproduce the registered range exactly); the earlier indicative 50% from the interpolated PIT: 0.0; cluster interval by state over cases",
      "status_80": "not met",
      "gap_80": 0.1,
-     "status_50": "not yet measurable",
-     "gap_50": null
+     "status_50": "not met",
+     "gap_50": -0.4
     },
     {
      "level": "retrocast (tuning)",
      "horizon": "case window",
      "breakdown": "level: state",
-     "source": "validation/calibration_card.json",
+     "source": "validation/calibration_card.json; validation/retrocasts/<case>/quantiles.json",
      "n_obs": 1,
      "n_independent_cases": 1,
      "n_folds": null,
@@ -1391,20 +1473,26 @@
       null,
       null
      ],
-     "coverage_50": null,
-     "ci95_50": null,
+     "coverage_50": 0.0,
+     "ci95_50": [
+      null,
+      null
+     ],
      "median_width_abs": {
-      "80": 15594
+      "80": 15594,
+      "50": 7915
      },
      "median_width_rel": {
-      "80": 1.236
+      "80": 1.236,
+      "50": 0.627
      },
      "gating": false,
-     "note": "tuning cases (in-sample: designers saw outcomes); only p10/p50/p90 saved, no draws, so 50% coverage is not yet measurable; indicative 50% from the interpolated PIT: 0.0; cluster interval by state over cases",
+     "gating_50": false,
+     "note": "tuning cases (in-sample: designers saw outcomes); 50% = p25-p75 from the full quantiles regenerated from each pre-registration's pinned code and seed (E-108, D-146; p10/p50/p90 reproduce the registered range exactly); the earlier indicative 50% from the interpolated PIT: 0.0; cluster interval by state over cases",
      "status_80": "not met",
      "gap_80": 0.1,
-     "status_50": "not yet measurable",
-     "gap_50": null
+     "status_50": "not met",
+     "gap_50": -0.4
     },
     {
      "level": "retrocast (fresh)",
@@ -1421,6 +1509,7 @@
      "median_width_abs": null,
      "median_width_rel": null,
      "gating": true,
+     "gating_50": true,
      "note": "not yet scored: pre-registered from the freeze candidate in Stage E (D-078); outcomes sealed",
      "status_80": "not yet measurable",
      "gap_80": null,
@@ -1442,6 +1531,7 @@
      "median_width_abs": null,
      "median_width_rel": null,
      "gating": true,
+     "gating_50": true,
      "note": "622 locked units listed; outcomes never read; scored once by make final-accuracy",
      "status_80": "not yet measurable",
      "gap_80": null,
@@ -1459,6 +1549,31 @@
      "pit": 0.885,
      "inside_80": true,
      "inside_50_from_pit": false,
+     "inside_50": false,
+     "quantiles": {
+      "p05": 5600,
+      "p10": 6848,
+      "p15": 7798,
+      "p20": 8631,
+      "p25": 9311,
+      "p30": 9906,
+      "p35": 10561,
+      "p40": 11258,
+      "p45": 11903,
+      "p50": 12618,
+      "p55": 13336,
+      "p60": 14145,
+      "p65": 14978,
+      "p70": 16033,
+      "p75": 17226,
+      "p80": 18590,
+      "p85": 20409,
+      "p90": 22442,
+      "p95": 25780
+     },
+     "quantiles_source": "validation/retrocasts/ca_adu_2017/quantiles.json",
+     "width_abs_50": 7915,
+     "width_rel_50": 0.627,
      "width_abs_80": 15594,
      "width_rel_80": 1.236
     },
@@ -1471,6 +1586,31 @@
      "pit": 0.349,
      "inside_80": true,
      "inside_50_from_pit": true,
+     "inside_50": true,
+     "quantiles": {
+      "p05": 85,
+      "p10": 118,
+      "p15": 148,
+      "p20": 173,
+      "p25": 199,
+      "p30": 228,
+      "p35": 257,
+      "p40": 292,
+      "p45": 333,
+      "p50": 378,
+      "p55": 425,
+      "p60": 479,
+      "p65": 550,
+      "p70": 627,
+      "p75": 721,
+      "p80": 844,
+      "p85": 1008,
+      "p90": 1304,
+      "p95": 2582
+     },
+     "quantiles_source": "validation/retrocasts/mpls_2040_2019/quantiles.json",
+     "width_abs_50": 522,
+     "width_rel_50": 1.381,
      "width_abs_80": 1186,
      "width_rel_80": 3.138
     },
@@ -1483,6 +1623,31 @@
      "pit": 0.839,
      "inside_80": true,
      "inside_50_from_pit": false,
+     "inside_50": false,
+     "quantiles": {
+      "p05": 3,
+      "p10": 4,
+      "p15": 5,
+      "p20": 6,
+      "p25": 8,
+      "p30": 9,
+      "p35": 10,
+      "p40": 11,
+      "p45": 13,
+      "p50": 14,
+      "p55": 15,
+      "p60": 17,
+      "p65": 19,
+      "p70": 22,
+      "p75": 24,
+      "p80": 28,
+      "p85": 32,
+      "p90": 39,
+      "p95": 50
+     },
+     "quantiles_source": "validation/retrocasts/nh_adu_2017/quantiles.json",
+     "width_abs_50": 16,
+     "width_rel_50": 1.143,
      "width_abs_80": 35,
      "width_rel_80": 2.5
     },
@@ -1495,6 +1660,31 @@
      "pit": 0.002,
      "inside_80": false,
      "inside_50_from_pit": false,
+     "inside_50": false,
+     "quantiles": {
+      "p05": 767,
+      "p10": 992,
+      "p15": 1178,
+      "p20": 1379,
+      "p25": 1539,
+      "p30": 1719,
+      "p35": 1913,
+      "p40": 2102,
+      "p45": 2308,
+      "p50": 2508,
+      "p55": 2756,
+      "p60": 3046,
+      "p65": 3377,
+      "p70": 3728,
+      "p75": 4177,
+      "p80": 4880,
+      "p85": 6510,
+      "p90": 13533,
+      "p95": 29403
+     },
+     "quantiles_source": "validation/retrocasts/portland_rip_2020/quantiles.json",
+     "width_abs_50": 2638,
+     "width_rel_50": 1.052,
      "width_abs_80": 12541,
      "width_rel_80": 5.0
     },
@@ -1507,6 +1697,31 @@
      "pit": 0.789,
      "inside_80": true,
      "inside_50_from_pit": false,
+     "inside_50": false,
+     "quantiles": {
+      "p05": 6102,
+      "p10": 7891,
+      "p15": 9383,
+      "p20": 10498,
+      "p25": 11424,
+      "p30": 12265,
+      "p35": 13091,
+      "p40": 13968,
+      "p45": 14790,
+      "p50": 15653,
+      "p55": 16615,
+      "p60": 17901,
+      "p65": 19371,
+      "p70": 20961,
+      "p75": 22935,
+      "p80": 25370,
+      "p85": 28797,
+      "p90": 33908,
+      "p95": 45006
+     },
+     "quantiles_source": "validation/retrocasts/houston_lot_size_2013/quantiles.json",
+     "width_abs_50": 11511,
+     "width_rel_50": 0.735,
      "width_abs_80": 26017,
      "width_rel_80": 1.662
     },
@@ -1519,6 +1734,31 @@
      "pit": 0.103,
      "inside_80": true,
      "inside_50_from_pit": false,
+     "inside_50": false,
+     "quantiles": {
+      "p05": 413,
+      "p10": 502,
+      "p15": 584,
+      "p20": 653,
+      "p25": 727,
+      "p30": 805,
+      "p35": 884,
+      "p40": 969,
+      "p45": 1073,
+      "p50": 1174,
+      "p55": 1299,
+      "p60": 1442,
+      "p65": 1609,
+      "p70": 1811,
+      "p75": 2094,
+      "p80": 2544,
+      "p85": 3523,
+      "p90": 5319,
+      "p95": 10970
+     },
+     "quantiles_source": "validation/retrocasts/austin_home_2023/quantiles.json",
+     "width_abs_50": 1367,
+     "width_rel_50": 1.164,
      "width_abs_80": 4817,
      "width_rel_80": 4.103
     }
@@ -1533,106 +1773,106 @@
      "folds": 395,
      "states": 50,
      "coverage": [
-      0.086,
-      0.167,
-      0.252,
-      0.329,
-      0.417,
-      0.517,
-      0.617,
-      0.727,
-      0.838
+      0.081,
+      0.16,
+      0.241,
+      0.327,
+      0.405,
+      0.501,
+      0.608,
+      0.721,
+      0.83
      ],
      "ci95": [
       [
-       0.078,
-       0.095
+       0.073,
+       0.089
       ],
       [
-       0.152,
-       0.183
+       0.146,
+       0.176
       ],
       [
-       0.23,
-       0.275
+       0.22,
+       0.264
       ],
       [
-       0.302,
-       0.358
+       0.3,
+       0.356
       ],
       [
-       0.385,
-       0.45
+       0.373,
+       0.438
       ],
       [
-       0.481,
-       0.553
+       0.465,
+       0.537
       ],
       [
-       0.581,
-       0.655
+       0.573,
+       0.644
       ],
       [
-       0.694,
-       0.762
+       0.689,
+       0.755
       ],
       [
-       0.813,
-       0.865
+       0.804,
+       0.856
       ]
      ],
      "pit_hist": [
-      2283,
-      1552,
-      1384,
-      1412,
-      1726,
-      2231,
-      2446,
-      3058,
-      3456,
-      4184
+      2040,
+      1382,
+      1079,
+      1407,
+      1625,
+      2182,
+      2552,
+      3042,
+      3856,
+      4567
      ],
      "pit_ci95": [
       [
-       0.076,
-       0.116
+       0.066,
+       0.106
       ],
       [
-       0.058,
-       0.073
-      ],
-      [
-       0.053,
+       0.052,
        0.065
       ],
       [
-       0.053,
-       0.066
+       0.04,
+       0.051
       ],
       [
-       0.066,
-       0.081
+       0.052,
+       0.067
       ],
       [
-       0.085,
-       0.103
+       0.062,
+       0.076
       ],
       [
-       0.094,
-       0.113
+       0.083,
+       0.101
       ],
       [
-       0.12,
-       0.139
+       0.098,
+       0.118
       ],
       [
-       0.133,
-       0.158
+       0.119,
+       0.138
       ],
       [
-       0.153,
-       0.197
+       0.148,
+       0.177
+      ],
+      [
+       0.167,
+       0.217
       ]
      ]
     },
@@ -1641,106 +1881,106 @@
      "folds": 395,
      "states": 50,
      "coverage": [
-      0.099,
-      0.162,
-      0.228,
-      0.309,
-      0.408,
-      0.522,
-      0.623,
-      0.749,
-      0.901
+      0.071,
+      0.144,
+      0.215,
+      0.291,
+      0.382,
+      0.481,
+      0.577,
+      0.709,
+      0.871
      ],
      "ci95": [
       [
-       0.072,
-       0.128
+       0.046,
+       0.098
       ],
       [
-       0.12,
-       0.21
+       0.104,
+       0.188
       ],
       [
-       0.177,
-       0.285
+       0.165,
+       0.269
       ],
       [
-       0.256,
-       0.37
+       0.228,
+       0.361
       ],
       [
-       0.342,
-       0.478
+       0.317,
+       0.454
       ],
       [
-       0.453,
-       0.596
+       0.41,
+       0.556
       ],
       [
-       0.553,
-       0.694
+       0.503,
+       0.657
       ],
       [
-       0.685,
-       0.813
+       0.645,
+       0.777
       ],
       [
-       0.853,
-       0.943
+       0.813,
+       0.919
       ]
      ],
      "pit_hist": [
-      18,
-      17,
-      30,
-      21,
+      14,
+      10,
+      16,
       28,
+      23,
       35,
-      38,
-      53,
-      74,
-      81
+      30,
+      58,
+      80,
+      101
      ],
      "pit_ci95": [
       [
-       0.02,
-       0.083
+       0.015,
+       0.065
       ],
       [
-       0.023,
-       0.066
+       0.01,
+       0.043
       ],
       [
-       0.044,
-       0.11
+       0.022,
+       0.063
       ],
       [
-       0.028,
-       0.08
+       0.043,
+       0.104
       ],
       [
-       0.048,
-       0.096
+       0.038,
+       0.081
       ],
       [
-       0.06,
+       0.059,
        0.12
       ],
       [
-       0.066,
-       0.129
+       0.051,
+       0.102
       ],
       [
-       0.093,
-       0.182
+       0.106,
+       0.194
       ],
       [
-       0.148,
-       0.228
+       0.159,
+       0.246
       ],
       [
-       0.144,
-       0.268
+       0.19,
+       0.324
       ]
      ]
     }
@@ -1755,57 +1995,57 @@
     {
      "part": "county interval score (80%, log units) vs avg5",
      "status": "not met",
-     "model": 2.903,
+     "model": 2.933,
      "benchmark": 2.91,
-     "model_minus_benchmark": -0.0068,
-     "se_clustered_by_state": 0.0305,
+     "model_minus_benchmark": 0.0228,
+     "se_clustered_by_state": 0.0269,
      "verdict_E058": "ties",
-     "gap": "needs a difference beyond 1.96 SE (0.0305) in the model's favour"
+     "gap": "needs a difference beyond 1.96 SE (0.0269) in the model's favour"
     },
     {
      "part": "county interval score (80%, log units) vs last3",
-     "status": "met",
-     "model": 2.903,
+     "status": "not met",
+     "model": 2.933,
      "benchmark": 2.974,
-     "model_minus_benchmark": -0.0712,
-     "se_clustered_by_state": 0.0162,
-     "verdict_E058": "beats",
-     "gap": null
+     "model_minus_benchmark": -0.0416,
+     "se_clustered_by_state": 0.032,
+     "verdict_E058": "ties",
+     "gap": "needs a difference beyond 1.96 SE (0.032) in the model's favour"
     },
     {
      "part": "county interval score (80%, log units) vs last1",
      "status": "met",
-     "model": 2.903,
+     "model": 2.933,
      "benchmark": 3.615,
-     "model_minus_benchmark": -0.7125,
-     "se_clustered_by_state": 0.0939,
+     "model_minus_benchmark": -0.6829,
+     "se_clustered_by_state": 0.1083,
      "verdict_E058": "beats",
      "gap": null
     },
     {
      "part": "county interval score (80%, log units) vs drift",
      "status": "met",
-     "model": 2.903,
+     "model": 2.933,
      "benchmark": 5.877,
-     "model_minus_benchmark": -2.9739,
-     "se_clustered_by_state": 0.1996,
+     "model_minus_benchmark": -2.9443,
+     "se_clustered_by_state": 0.1947,
      "verdict_E058": "beats",
      "gap": null
     },
     {
      "part": "county interval score (80%, log units) vs trend10",
      "status": "met",
-     "model": 2.903,
+     "model": 2.933,
      "benchmark": 13.693,
-     "model_minus_benchmark": -10.7896,
-     "se_clustered_by_state": 1.0483,
+     "model_minus_benchmark": -10.76,
+     "se_clustered_by_state": 1.033,
      "verdict_E058": "beats",
      "gap": null
     },
     {
      "part": "state interval score vs benchmarks",
      "status": "not yet measurable",
-     "model": 0.957,
+     "model": 1.069,
      "reason": "the benchmarks have county ranges only; a state range for them needs a dependence assumption between counties that is not defined"
     },
     {
@@ -1858,166 +2098,166 @@
      "widths": {
       "county|h1|all": {
        "median_width_abs": {
-        "50": 36.789,
-        "80": 85.002
+        "50": 35.124,
+        "80": 80.607
        },
        "median_width_rel": {
-        "50": 0.896,
-        "80": 2.089
+        "50": 0.908,
+        "80": 2.092
        },
        "n": 23732
       },
       "county|h2|all": {
        "median_width_abs": {
-        "50": 33.765,
-        "80": 79.037
+        "50": 32.272,
+        "80": 74.788
        },
        "median_width_rel": {
-        "50": 0.851,
-        "80": 2.007
+        "50": 0.863,
+        "80": 2.012
        },
        "n": 23732
       },
       "county|h3|all": {
        "median_width_abs": {
-        "50": 32.696,
-        "80": 76.486
+        "50": 31.29,
+        "80": 72.546
        },
        "median_width_rel": {
-        "50": 0.842,
-        "80": 1.99
+        "50": 0.854,
+        "80": 1.995
        },
        "n": 23732
       },
       "county|h4|all": {
        "median_width_abs": {
-        "50": 33.051,
-        "80": 76.545
+        "50": 31.437,
+        "80": 72.533
        },
        "median_width_rel": {
-        "50": 0.858,
-        "80": 2.012
+        "50": 0.869,
+        "80": 2.016
        },
        "n": 23732
       },
       "county|h5|all": {
        "median_width_abs": {
-        "50": 35.196,
-        "80": 80.566
+        "50": 33.403,
+        "80": 76.148
        },
        "median_width_rel": {
-        "50": 0.917,
-        "80": 2.112
+        "50": 0.927,
+        "80": 2.114
        },
        "n": 23732
       },
       "county|total|all": {
        "median_width_abs": {
-        "50": 139.841,
-        "80": 356.91
+        "50": 134.581,
+        "80": 337.988
        },
        "median_width_rel": {
-        "50": 0.675,
-        "80": 1.763
+        "50": 0.694,
+        "80": 1.787
        },
        "n": 23732
       },
       "county|total|type=rural": {
        "median_width_abs": {
-        "50": 85.098,
-        "80": 218.188
+        "50": 81.107,
+        "80": 206.456
        },
        "median_width_rel": {
-        "50": 0.695,
-        "80": 1.814
+        "50": 0.712,
+        "80": 1.822
        },
        "n": 18781
       },
       "county|total|type=suburban": {
        "median_width_abs": {
-        "50": 1153.694,
-        "80": 2421.414
+        "50": 1146.02,
+        "80": 2391.949
        },
        "median_width_rel": {
-        "50": 0.422,
-        "80": 0.893
+        "50": 0.438,
+        "80": 0.926
        },
        "n": 4321
       },
       "county|total|type=urban": {
        "median_width_abs": {
-        "50": 2973.116,
-        "80": 6282.413
+        "50": 2886.601,
+        "80": 5979.409
        },
        "median_width_rel": {
-        "50": 0.544,
-        "80": 1.207
+        "50": 0.585,
+        "80": 1.275
        },
        "n": 630
       },
       "state|h1|all": {
        "median_width_abs": {
-        "50": 4895.782,
-        "80": 10223.159
+        "50": 4656.95,
+        "80": 9557.445
        },
        "median_width_rel": {
-        "50": 0.374,
-        "80": 0.777
+        "50": 0.37,
+        "80": 0.761
        },
        "n": 395
       },
       "state|h2|all": {
        "median_width_abs": {
-        "50": 4383.576,
-        "80": 9400.177
+        "50": 4124.28,
+        "80": 8580.872
        },
        "median_width_rel": {
-        "50": 0.343,
-        "80": 0.719
+        "50": 0.341,
+        "80": 0.703
        },
        "n": 395
       },
       "state|h3|all": {
        "median_width_abs": {
-        "50": 4196.261,
-        "80": 8934.112
+        "50": 3899.061,
+        "80": 8296.925
        },
        "median_width_rel": {
-        "50": 0.329,
-        "80": 0.699
+        "50": 0.326,
+        "80": 0.681
        },
        "n": 395
       },
       "state|h4|all": {
        "median_width_abs": {
-        "50": 4311.818,
-        "80": 9054.173
+        "50": 4058.736,
+        "80": 8493.579
        },
        "median_width_rel": {
-        "50": 0.342,
-        "80": 0.715
+        "50": 0.339,
+        "80": 0.7
        },
        "n": 395
       },
       "state|h5|all": {
        "median_width_abs": {
-        "50": 4811.792,
-        "80": 10021.543
+        "50": 4610.347,
+        "80": 9389.163
        },
        "median_width_rel": {
-        "50": 0.38,
-        "80": 0.798
+        "50": 0.373,
+        "80": 0.777
        },
        "n": 395
       },
       "state|total|all": {
        "median_width_abs": {
-        "50": 15139.012,
-        "80": 35005.962
+        "50": 14193.674,
+        "80": 32184.739
        },
        "median_width_rel": {
-        "50": 0.242,
-        "80": 0.55
+        "50": 0.234,
+        "80": 0.53
        },
        "n": 395
       }
@@ -2032,53 +2272,83 @@
      }
     }
    ],
-   "summary": "county 80% interval score ties avg5, beats last3, beats last1, beats drift, beats trend10; retrocasts beat their simple benchmark in 3 of 6"
+   "summary": "county 80% interval score ties avg5, ties last3, beats last1, beats drift, beats trend10; retrocasts beat their simple benchmark in 3 of 6"
   },
   {
    "id": 3,
    "name": "Skill",
-   "target": "beat the best simple benchmark (the 3-year average) by more than one SE at state level; at least tie it at county level",
-   "status": "met",
-   "best_benchmark": "last3",
+   "target": "beat the best simple benchmark at state level (last1, the best there by data) by more than one SE; at least tie the 3-year average (last3) at county level (D-146)",
+   "status": "not met",
+   "best_benchmark": {
+    "state": "last1",
+    "county": "last3"
+   },
    "parts": [
     {
-     "part": "state level, model minus last3 (mean absolute log error, state five-year totals)",
+     "part": "state level, model minus last1 (mean absolute log error, state five-year totals)",
      "status": "met",
-     "model": 0.2115,
-     "benchmark": 0.2914,
-     "model_minus_benchmark": -0.0798,
-     "se_state_bootstrap": 0.0076,
+     "benchmark_name": "last1",
+     "benchmark_rule": "the simple benchmark with the lowest error at state level (D-146)",
+     "ruling_benchmark": "last1",
+     "best_by_data_differs_from_ruling": false,
+     "model": 0.2312,
+     "benchmark": 0.2471,
+     "model_minus_benchmark": -0.0159,
+     "se_state_bootstrap": 0.0072,
      "ci95": [
-      -0.0942,
-      -0.0642
+      -0.0303,
+      -0.0016
      ],
      "n_state_origins": 395,
      "states": 50,
      "best_benchmark_by_data": "last1",
-     "vs_best_by_data": {
-      "benchmark": "last1",
-      "model_minus_benchmark": -0.0356,
-      "se": 0.0073
+     "every_benchmark": {
+      "avg5": {
+       "mean_abs_log_error": 0.298,
+       "model_minus_benchmark": -0.0668,
+       "se": 0.007
+      },
+      "last3": {
+       "mean_abs_log_error": 0.2914,
+       "model_minus_benchmark": -0.0602,
+       "se": 0.0058
+      },
+      "last1": {
+       "mean_abs_log_error": 0.2471,
+       "model_minus_benchmark": -0.0159,
+       "se": 0.0072
+      },
+      "drift": {
+       "mean_abs_log_error": 0.4515,
+       "model_minus_benchmark": -0.2204,
+       "se": 0.0229
+      },
+      "trend10": {
+       "mean_abs_log_error": 0.9568,
+       "model_minus_benchmark": -0.7256,
+       "se": 0.0619
+      }
      },
      "gap": null
     },
     {
      "part": "county level, model minus last3 (mean absolute log error)",
-     "status": "met",
-     "model": 0.533,
+     "status": "not met",
+     "benchmark_name": "last3",
+     "model": 0.551,
      "benchmark": 0.534,
-     "model_minus_benchmark": -0.0014,
-     "se_clustered_by_state": 0.0008,
+     "model_minus_benchmark": 0.0169,
+     "se_clustered_by_state": 0.0039,
      "bootstrap_ci95_benchmark_minus_model": [
-      -0.0001,
-      0.003
+      -0.0254,
+      -0.0097
      ],
-     "verdict_E058": "ties",
+     "verdict_E058": "loses",
      "best_benchmark_by_data": "last3",
-     "gap": null
+     "gap": "model worse by 4.3 SE; needs at most a tie (|difference| within 1.96 SE)"
     }
    ],
-   "summary": "state: model - last3 = -0.0798 (SE 0.0076); county: -0.0014 (SE 0.0008, ties)"
+   "summary": "state: model - last1 = -0.0159 (SE 0.0072); county: model - last3 = +0.0169 (SE 0.0039, loses)"
   },
   {
    "id": 4,
@@ -2089,39 +2359,39 @@
     {
      "part": "baseline five-year county totals, overall",
      "status": "not met",
-     "median_signed_log_error": 0.184,
-     "actual_above_model_pct": 20.2,
-     "model_below_actual_pct": 16.8,
-     "gap": 0.089
+     "median_signed_log_error": 0.231,
+     "actual_above_model_pct": 26.0,
+     "model_below_actual_pct": 20.6,
+     "gap": 0.136
     },
     {
      "part": "baseline five-year county totals, rural",
      "status": "not met",
-     "median_signed_log_error": 0.154,
-     "actual_above_model_pct": 16.6,
-     "model_below_actual_pct": 14.3,
-     "gap": 0.059
+     "median_signed_log_error": 0.207,
+     "actual_above_model_pct": 23.0,
+     "model_below_actual_pct": 18.7,
+     "gap": 0.112
     },
     {
      "part": "baseline five-year county totals, suburban",
      "status": "not met",
-     "median_signed_log_error": 0.256,
-     "actual_above_model_pct": 29.2,
-     "model_below_actual_pct": 22.6,
-     "gap": 0.161
+     "median_signed_log_error": 0.299,
+     "actual_above_model_pct": 34.9,
+     "model_below_actual_pct": 25.8,
+     "gap": 0.204
     },
     {
      "part": "baseline five-year county totals, urban",
      "status": "not met",
-     "median_signed_log_error": 0.315,
-     "actual_above_model_pct": 37.0,
-     "model_below_actual_pct": 27.0,
-     "gap": 0.22
+     "median_signed_log_error": 0.384,
+     "actual_above_model_pct": 46.8,
+     "model_below_actual_pct": 31.9,
+     "gap": 0.289
     },
     {
      "part": "baseline state five-year totals (reported)",
      "status": "reported",
-     "median_signed_log_error": 0.121
+     "median_signed_log_error": 0.152
     },
     {
      "part": "eligible lots (hide-one-county), rural",
@@ -2154,7 +2424,434 @@
      "gap": -0.087
     }
    ],
-   "summary": "baseline overall +0.184, rural +0.154, suburban +0.256, urban +0.315 (+ = model too low)"
+   "cycle": {
+    "source": "validation/baseline_cycle_bias.json",
+    "gating": false,
+    "phases": {
+     "full_cycle": "full cycle (start years 2005-2020)",
+     "bust": "bust phase (start years 2005-2009; outcomes 2006-2014)",
+     "expansion": "expansion phase (start years 2010-2019; outcomes 2011-2024)",
+     "e058_existing": "existing figure: E-058 start years 2010-2014, 2016, 2018, 2019 (unchanged; sets the status)"
+    },
+    "phase_note": "Start years define the phases: a start year's five-year outcome window follows it; 2020 is in the full cycle only. The phases' outcome windows overlap in 2011-2014 (2009 starts run 2010-2014, mostly recovery years). Range widths for every start year come from the E-058 rows whose outcome windows do not overlap it, so the 2005-2009 widths use later years' errors; the medians barely depend on them",
+    "error": "log((actual + 1) / (model median + 1)) on five-year county totals; + = model too low; median over county x start-year rows",
+    "rows": [
+     {
+      "window": "full_cycle",
+      "label": "full cycle (start years 2005-2020)",
+      "breakdown": "overall",
+      "start_years": [
+       2005,
+       2006,
+       2007,
+       2008,
+       2009,
+       2010,
+       2011,
+       2012,
+       2013,
+       2014,
+       2015,
+       2016,
+       2017,
+       2018,
+       2019,
+       2020
+      ],
+      "median_signed_log_error": 0.04,
+      "ci95_state_cluster": [
+       0.004,
+       0.073
+      ],
+      "n_rows": 47492,
+      "n_independent_cases_states": 50,
+      "n_folds": 789,
+      "inside_10pct": true
+     },
+     {
+      "window": "full_cycle",
+      "label": "full cycle (start years 2005-2020)",
+      "breakdown": "rural",
+      "start_years": [
+       2005,
+       2006,
+       2007,
+       2008,
+       2009,
+       2010,
+       2011,
+       2012,
+       2013,
+       2014,
+       2015,
+       2016,
+       2017,
+       2018,
+       2019,
+       2020
+      ],
+      "median_signed_log_error": 0.021,
+      "ci95_state_cluster": [
+       -0.002,
+       0.056
+      ],
+      "n_rows": 37596,
+      "n_independent_cases_states": 47,
+      "n_folds": 741,
+      "inside_10pct": true
+     },
+     {
+      "window": "full_cycle",
+      "label": "full cycle (start years 2005-2020)",
+      "breakdown": "suburban",
+      "start_years": [
+       2005,
+       2006,
+       2007,
+       2008,
+       2009,
+       2010,
+       2011,
+       2012,
+       2013,
+       2014,
+       2015,
+       2016,
+       2017,
+       2018,
+       2019,
+       2020
+      ],
+      "median_signed_log_error": 0.096,
+      "ci95_state_cluster": [
+       0.047,
+       0.145
+      ],
+      "n_rows": 8637,
+      "n_independent_cases_states": 46,
+      "n_folds": 727,
+      "inside_10pct": false
+     },
+     {
+      "window": "full_cycle",
+      "label": "full cycle (start years 2005-2020)",
+      "breakdown": "urban",
+      "start_years": [
+       2005,
+       2006,
+       2007,
+       2008,
+       2009,
+       2010,
+       2011,
+       2012,
+       2013,
+       2014,
+       2015,
+       2016,
+       2017,
+       2018,
+       2019,
+       2020
+      ],
+      "median_signed_log_error": 0.099,
+      "ci95_state_cluster": [
+       0.066,
+       0.157
+      ],
+      "n_rows": 1259,
+      "n_independent_cases_states": 25,
+      "n_folds": 391,
+      "inside_10pct": false
+     },
+     {
+      "window": "bust",
+      "label": "bust phase (start years 2005-2009; outcomes 2006-2014)",
+      "breakdown": "overall",
+      "start_years": [
+       2005,
+       2006,
+       2007,
+       2008,
+       2009
+      ],
+      "median_signed_log_error": -0.559,
+      "ci95_state_cluster": [
+       -0.629,
+       -0.491
+      ],
+      "n_rows": 14877,
+      "n_independent_cases_states": 49,
+      "n_folds": 245,
+      "inside_10pct": false
+     },
+     {
+      "window": "bust",
+      "label": "bust phase (start years 2005-2009; outcomes 2006-2014)",
+      "breakdown": "rural",
+      "start_years": [
+       2005,
+       2006,
+       2007,
+       2008,
+       2009
+      ],
+      "median_signed_log_error": -0.534,
+      "ci95_state_cluster": [
+       -0.6,
+       -0.46
+      ],
+      "n_rows": 11797,
+      "n_independent_cases_states": 46,
+      "n_folds": 230,
+      "inside_10pct": false
+     },
+     {
+      "window": "bust",
+      "label": "bust phase (start years 2005-2009; outcomes 2006-2014)",
+      "breakdown": "suburban",
+      "start_years": [
+       2005,
+       2006,
+       2007,
+       2008,
+       2009
+      ],
+      "median_signed_log_error": -0.654,
+      "ci95_state_cluster": [
+       -0.736,
+       -0.588
+      ],
+      "n_rows": 2690,
+      "n_independent_cases_states": 45,
+      "n_folds": 225,
+      "inside_10pct": false
+     },
+     {
+      "window": "bust",
+      "label": "bust phase (start years 2005-2009; outcomes 2006-2014)",
+      "breakdown": "urban",
+      "start_years": [
+       2005,
+       2006,
+       2007,
+       2008,
+       2009
+      ],
+      "median_signed_log_error": -0.494,
+      "ci95_state_cluster": [
+       -0.622,
+       -0.406
+      ],
+      "n_rows": 390,
+      "n_independent_cases_states": 24,
+      "n_folds": 120,
+      "inside_10pct": false
+     },
+     {
+      "window": "expansion",
+      "label": "expansion phase (start years 2010-2019; outcomes 2011-2024)",
+      "breakdown": "overall",
+      "start_years": [
+       2010,
+       2011,
+       2012,
+       2013,
+       2014,
+       2015,
+       2016,
+       2017,
+       2018,
+       2019
+      ],
+      "median_signed_log_error": 0.235,
+      "ci95_state_cluster": [
+       0.189,
+       0.282
+      ],
+      "n_rows": 29671,
+      "n_independent_cases_states": 50,
+      "n_folds": 495,
+      "inside_10pct": false
+     },
+     {
+      "window": "expansion",
+      "label": "expansion phase (start years 2010-2019; outcomes 2011-2024)",
+      "breakdown": "rural",
+      "start_years": [
+       2010,
+       2011,
+       2012,
+       2013,
+       2014,
+       2015,
+       2016,
+       2017,
+       2018,
+       2019
+      ],
+      "median_signed_log_error": 0.214,
+      "ci95_state_cluster": [
+       0.169,
+       0.262
+      ],
+      "n_rows": 23476,
+      "n_independent_cases_states": 47,
+      "n_folds": 465,
+      "inside_10pct": false
+     },
+     {
+      "window": "expansion",
+      "label": "expansion phase (start years 2010-2019; outcomes 2011-2024)",
+      "breakdown": "suburban",
+      "start_years": [
+       2010,
+       2011,
+       2012,
+       2013,
+       2014,
+       2015,
+       2016,
+       2017,
+       2018,
+       2019
+      ],
+      "median_signed_log_error": 0.288,
+      "ci95_state_cluster": [
+       0.221,
+       0.35
+      ],
+      "n_rows": 5406,
+      "n_independent_cases_states": 46,
+      "n_folds": 456,
+      "inside_10pct": false
+     },
+     {
+      "window": "expansion",
+      "label": "expansion phase (start years 2010-2019; outcomes 2011-2024)",
+      "breakdown": "urban",
+      "start_years": [
+       2010,
+       2011,
+       2012,
+       2013,
+       2014,
+       2015,
+       2016,
+       2017,
+       2018,
+       2019
+      ],
+      "median_signed_log_error": 0.32,
+      "ci95_state_cluster": [
+       0.265,
+       0.386
+      ],
+      "n_rows": 789,
+      "n_independent_cases_states": 25,
+      "n_folds": 246,
+      "inside_10pct": false
+     },
+     {
+      "window": "e058_existing",
+      "label": "existing figure: E-058 start years 2010-2014, 2016, 2018, 2019 (unchanged; sets the status)",
+      "breakdown": "overall",
+      "start_years": [
+       2010,
+       2011,
+       2012,
+       2013,
+       2014,
+       2016,
+       2018,
+       2019
+      ],
+      "median_signed_log_error": 0.231,
+      "ci95_state_cluster": [
+       0.19,
+       0.275
+      ],
+      "n_rows": 23732,
+      "n_independent_cases_states": 50,
+      "n_folds": 395,
+      "inside_10pct": false
+     },
+     {
+      "window": "e058_existing",
+      "label": "existing figure: E-058 start years 2010-2014, 2016, 2018, 2019 (unchanged; sets the status)",
+      "breakdown": "rural",
+      "start_years": [
+       2010,
+       2011,
+       2012,
+       2013,
+       2014,
+       2016,
+       2018,
+       2019
+      ],
+      "median_signed_log_error": 0.207,
+      "ci95_state_cluster": [
+       0.167,
+       0.247
+      ],
+      "n_rows": 18781,
+      "n_independent_cases_states": 47,
+      "n_folds": 371,
+      "inside_10pct": false
+     },
+     {
+      "window": "e058_existing",
+      "label": "existing figure: E-058 start years 2010-2014, 2016, 2018, 2019 (unchanged; sets the status)",
+      "breakdown": "suburban",
+      "start_years": [
+       2010,
+       2011,
+       2012,
+       2013,
+       2014,
+       2016,
+       2018,
+       2019
+      ],
+      "median_signed_log_error": 0.299,
+      "ci95_state_cluster": [
+       0.233,
+       0.363
+      ],
+      "n_rows": 4321,
+      "n_independent_cases_states": 46,
+      "n_folds": 364,
+      "inside_10pct": false
+     },
+     {
+      "window": "e058_existing",
+      "label": "existing figure: E-058 start years 2010-2014, 2016, 2018, 2019 (unchanged; sets the status)",
+      "breakdown": "urban",
+      "start_years": [
+       2010,
+       2011,
+       2012,
+       2013,
+       2014,
+       2016,
+       2018,
+       2019
+      ],
+      "median_signed_log_error": 0.384,
+      "ci95_state_cluster": [
+       0.32,
+       0.456
+      ],
+      "n_rows": 630,
+      "n_independent_cases_states": 25,
+      "n_folds": 196,
+      "inside_10pct": false
+     }
+    ]
+   },
+   "statement": "The baseline does not anticipate turns in the housing cycle: it ran high in the 2005–2009 bust and low in the 2010s expansion; over the full cycle the bias is +0.040 (median log error, + = model too low; bust -0.559, expansion +0.235).",
+   "summary": "baseline overall +0.231, rural +0.207, suburban +0.299, urban +0.384 (+ = model too low); over the cycle (reported): full cycle +0.040, bust -0.559, expansion +0.235"
   },
   {
    "id": 5,
@@ -2165,13 +2862,13 @@
     {
      "part": "direction in every scored retrocast",
      "status": "not yet measurable",
-     "reason": "no retrocast effect estimate passes the D-084 gate (all inconclusive; New Hampshire not run), so the true direction cannot be attributed",
+     "reason": "no retrocast effect estimate passes the D-084 gate (single-case estimates all inconclusive, New Hampshire not run; E-107 pooled and per-case county estimates: 0 of 9 pass), so the true direction cannot be attributed",
      "descriptive": "actual vs the no-reform reference agrees with the model's direction in 5 of 6 (unattributed); against: portland_rip_2020"
     },
     {
      "part": "inside every conclusive causal estimate",
      "status": "not yet measurable",
-     "value": "0 of 0 conclusive estimates (retrocasts: 0 pass the D-084 gate; literature intervals that contain zero are not conclusive: t2_freemark_chicago_tod)",
+     "value": "0 of 0 conclusive estimates (retrocasts: 0 pass the D-084 gate, single-case or E-107 pooled; literature intervals that contain zero are not conclusive: t2_freemark_chicago_tod)",
      "reason": "no conclusive causal estimate exists yet",
      "note": "T2 (Chicago TOD): the model's median lies inside the paper's null interval, which is about 130 times the median: consistent, but not a conclusive estimate"
     }
@@ -2277,7 +2974,7 @@
      "note": "Consistent: Glassbox's median is 1.2 times Pew's count and its rate ratio 5.6 against about 4; a tuning case with a wide range."
     }
    ],
-   "summary": "actual vs the no-reform reference agrees with the model's direction in 5 of 6 (unattributed); against: portland_rip_2020; 0 of 0 conclusive estimates (retrocasts: 0 pass the D-084 gate; literature intervals that contain zero are not conclusive: t2_freemark_chicago_tod)"
+   "summary": "actual vs the no-reform reference agrees with the model's direction in 5 of 6 (unattributed); against: portland_rip_2020; 0 of 0 conclusive estimates (retrocasts: 0 pass the D-084 gate, single-case or E-107 pooled; literature intervals that contain zero are not conclusive: t2_freemark_chicago_tod)"
   },
   {
    "id": 6,
@@ -2304,12 +3001,612 @@
   {
    "id": 7,
    "name": "Robustness",
-   "target": "placebos near zero, and the top drivers stable across seeds",
+   "target": "(a) placebo effects centred near zero; (b) every case and pool reports its minimum detectable effect; (c) separation from the placebos where the expected effect is at least the MDE; and the top drivers stable across seeds (E-108c, amending D-143 and D-147)",
    "status": "not met",
    "parts": [
     {
-     "part": "placebos (fake dates, untreated places)",
+     "part": "(a) no spurious effects: placebo effects centred near zero (E-108c)",
      "status": "not met",
+     "value": "5 of 9 in-rule pools and cases centred (median placebo effect's 90% interval contains 0, or |median| <= 0.05 of the pre-period level, both variants)",
+     "gap": "not centred: mpls_2040_2019 (placebo median -0.160), portland_rip_2020 (placebo median -0.075), austin_home_2023 (placebo median -0.071), pool: missing_middle (placebo median -0.067) (placebo medians below zero: the placebo design itself leans negative there)"
+    },
+    {
+     "part": "(b) minimum detectable effect reported for every pool and case (E-108c)",
+     "status": "reported",
+     "value": "expected / MDE: ca_adu_2017 0.46, nh_adu_2017 0.44, mpls_2040_2019 0.9, portland_rip_2020 2.95, austin_home_2023 0.5, houston_lot_size_2013 0.21, pool: adu 0.63, pool: missing_middle 1.36, pool: lot_size 0.21, pool: all_six 1.45",
+     "power": [
+      {
+       "kind": "case",
+       "row": "ca_adu_2017",
+       "cases": [
+        "ca_adu_2017"
+       ],
+       "effect_share": -0.019,
+       "placebo_p": 0.8261,
+       "placebo_p_anticipation_free": 0.1739,
+       "expected_log": 0.098,
+       "expected_source": "model adu_increment_net_2018_2019 p50 11682 / synthetic 1-unit counterfactual (upper bound: BPS counts ADUs partly) 113808",
+       "mde_log": 0.214,
+       "expected_over_mde": 0.46,
+       "mde_placebo_share": 0.3625,
+       "expected_share": 0.103,
+       "expected_over_mde_placebo": 0.28,
+       "separates": false,
+       "centring": {
+        "main": {
+         "median": -0.0041,
+         "ci_90": [
+          -0.0254,
+          0.0375
+         ],
+         "n": 68,
+         "passes": true
+        },
+        "anticipation_free": {
+         "median": -0.015,
+         "ci_90": [
+          -0.052,
+          0.039
+         ],
+         "n": 45,
+         "passes": true
+        }
+       },
+       "powered": false,
+       "centred": true,
+       "in_rule": true
+      },
+      {
+       "kind": "case",
+       "row": "nh_adu_2017",
+       "cases": [
+        "nh_adu_2017"
+       ],
+       "effect_share": -0.1169,
+       "placebo_p": 0.2987,
+       "placebo_p_anticipation_free": 0.6346,
+       "expected_log": 0.081,
+       "expected_source": "D-101 statewide ADU median 471 over 2018–19 (reported, not scored) against New Hampshire's 2005–16 mean 1-unit permits x 2",
+       "mde_log": 0.184,
+       "expected_over_mde": 0.44,
+       "mde_placebo_share": 0.3549,
+       "expected_share": 0.0844,
+       "expected_over_mde_placebo": 0.24,
+       "separates": false,
+       "centring": {
+        "main": {
+         "median": -0.0164,
+         "ci_90": [
+          -0.0448,
+          0.0017
+         ],
+         "n": 76,
+         "passes": true
+        },
+        "anticipation_free": {
+         "median": -0.0472,
+         "ci_90": [
+          -0.0808,
+          0.0071
+         ],
+         "n": 51,
+         "passes": true
+        }
+       },
+       "powered": false,
+       "centred": true,
+       "in_rule": true
+      },
+      {
+       "kind": "case",
+       "row": "mpls_2040_2019",
+       "cases": [
+        "mpls_2040_2019"
+       ],
+       "effect_share": 1.5255,
+       "placebo_p": 0.1337,
+       "placebo_p_anticipation_free": 0.1765,
+       "expected_log": 0.953,
+       "expected_source": "model missing_middle_added p50 177 / baseline_2020_2024 p50 111",
+       "mde_log": 1.056,
+       "expected_over_mde": 0.9,
+       "mde_placebo_share": 3.8905,
+       "expected_share": 1.5935,
+       "expected_over_mde_placebo": 0.41,
+       "separates": false,
+       "centring": {
+        "main": {
+         "median": -0.16,
+         "ci_90": [
+          -0.192,
+          -0.1281
+         ],
+         "n": 1502,
+         "passes": false
+        },
+        "anticipation_free": {
+         "median": -0.1593,
+         "ci_90": [
+          -0.192,
+          -0.1226
+         ],
+         "n": 1359,
+         "passes": false
+        }
+       },
+       "powered": false,
+       "centred": false,
+       "in_rule": true
+      },
+      {
+       "kind": "case",
+       "row": "portland_rip_2020",
+       "cases": [
+        "portland_rip_2020"
+       ],
+       "effect_share": -0.616,
+       "placebo_p": 0.3524,
+       "placebo_p_anticipation_free": 0.3889,
+       "expected_log": 1.023,
+       "expected_source": "model missing_middle_added p50 1259 / baseline_2021_2025 p50 707",
+       "mde_log": 0.347,
+       "expected_over_mde": 2.95,
+       "mde_placebo_share": 3.2952,
+       "expected_share": 1.7815,
+       "expected_over_mde_placebo": 0.54,
+       "separates": false,
+       "centring": {
+        "main": {
+         "median": -0.0753,
+         "ci_90": [
+          -0.1107,
+          -0.0401
+         ],
+         "n": 819,
+         "passes": false
+        },
+        "anticipation_free": {
+         "median": -0.0564,
+         "ci_90": [
+          -0.1148,
+          -0.0221
+         ],
+         "n": 575,
+         "passes": false
+        }
+       },
+       "powered": true,
+       "centred": false,
+       "in_rule": true
+      },
+      {
+       "kind": "case",
+       "row": "austin_home_2023",
+       "cases": [
+        "austin_home_2023"
+       ],
+       "effect_share": -1.1157,
+       "placebo_p": 0.1584,
+       "placebo_p_anticipation_free": 0.5931,
+       "expected_log": 0.896,
+       "expected_source": "model missing_middle_added p50 583 / baseline_2024_2025 p50 402",
+       "mde_log": 1.792,
+       "expected_over_mde": 0.5,
+       "mde_placebo_share": 2.7673,
+       "expected_share": 1.4498,
+       "expected_over_mde_placebo": 0.52,
+       "separates": false,
+       "centring": {
+        "main": {
+         "median": -0.0714,
+         "ci_90": [
+          -0.1258,
+          -0.0354
+         ],
+         "n": 965,
+         "passes": false
+        },
+        "anticipation_free": {
+         "median": -0.1072,
+         "ci_90": [
+          -0.1511,
+          -0.0612
+         ],
+         "n": 869,
+         "passes": false
+        }
+       },
+       "powered": false,
+       "centred": false,
+       "in_rule": true
+      },
+      {
+       "kind": "case",
+       "row": "houston_lot_size_2013",
+       "cases": [
+        "houston_lot_size_2013"
+       ],
+       "effect_share": -0.2168,
+       "placebo_p": 0.2185,
+       "placebo_p_anticipation_free": 0.7174,
+       "expected_log": 0.085,
+       "expected_source": "model min_lot_size_added p50 1247 / baseline_2014_2018 p50 14111",
+       "mde_log": 0.411,
+       "expected_over_mde": 0.21,
+       "mde_placebo_share": 0.6717,
+       "expected_share": 0.0887,
+       "expected_over_mde_placebo": 0.13,
+       "separates": false,
+       "centring": {
+        "main": {
+         "median": -0.0311,
+         "ci_90": [
+          -0.0529,
+          0.0027
+         ],
+         "n": 118,
+         "passes": true
+        },
+        "anticipation_free": {
+         "median": 0.0765,
+         "ci_90": [
+          -0.0302,
+          0.1254
+         ],
+         "n": 45,
+         "passes": true
+        }
+       },
+       "powered": false,
+       "centred": true,
+       "in_rule": true
+      },
+      {
+       "kind": "pool",
+       "row": "pool: adu",
+       "cases": [
+        "ca_adu_2017",
+        "nh_adu_2017"
+       ],
+       "in_rule": true,
+       "effect_share": -0.068,
+       "placebo_p": 0.4469,
+       "placebo_p_anticipation_free": 0.2478,
+       "expected_log": 0.0895,
+       "mde_log": 0.1411,
+       "expected_over_mde": 0.63,
+       "mde_placebo_share": 0.2493,
+       "expected_share": 0.0937,
+       "expected_over_mde_placebo": 0.38,
+       "separates": false,
+       "centring": {
+        "main": {
+         "median": -0.0074,
+         "ci_90": [
+          -0.0273,
+          0.0064
+         ],
+         "n_draws": 5000,
+         "passes": true
+        },
+        "anticipation_free": {
+         "median": -0.0236,
+         "ci_90": [
+          -0.0493,
+          0.0002
+         ],
+         "n_draws": 5000,
+         "passes": true
+        }
+       },
+       "powered": false,
+       "centred": true
+      },
+      {
+       "kind": "pool",
+       "row": "pool: missing_middle",
+       "cases": [
+        "mpls_2040_2019",
+        "portland_rip_2020",
+        "austin_home_2023"
+       ],
+       "in_rule": true,
+       "effect_share": -0.0687,
+       "placebo_p": 0.8902,
+       "placebo_p_anticipation_free": 0.794,
+       "expected_log": 0.9573,
+       "mde_log": 0.7029,
+       "expected_over_mde": 1.36,
+       "mde_placebo_share": 1.9011,
+       "expected_share": 1.6083,
+       "expected_over_mde_placebo": 0.85,
+       "separates": false,
+       "centring": {
+        "main": {
+         "median": -0.0672,
+         "ci_90": [
+          -0.0949,
+          -0.0439
+         ],
+         "n_draws": 5000,
+         "passes": false
+        },
+        "anticipation_free": {
+         "median": -0.0764,
+         "ci_90": [
+          -0.1241,
+          -0.0612
+         ],
+         "n_draws": 5000,
+         "passes": false
+        }
+       },
+       "powered": true,
+       "centred": false
+      },
+      {
+       "kind": "pool",
+       "row": "pool: lot_size",
+       "cases": [
+        "houston_lot_size_2013"
+       ],
+       "in_rule": true,
+       "effect_share": -0.2168,
+       "placebo_p": 0.214,
+       "placebo_p_anticipation_free": 0.7115,
+       "expected_log": 0.085,
+       "mde_log": 0.411,
+       "expected_over_mde": 0.21,
+       "mde_placebo_share": 0.6561,
+       "expected_share": 0.0887,
+       "expected_over_mde_placebo": 0.14,
+       "separates": false,
+       "centring": {
+        "main": {
+         "median": -0.0347,
+         "ci_90": [
+          -0.0529,
+          0.0027
+         ],
+         "n_draws": 5000,
+         "passes": true
+        },
+        "anticipation_free": {
+         "median": 0.0765,
+         "ci_90": [
+          -0.0302,
+          0.1254
+         ],
+         "n_draws": 5000,
+         "passes": true
+        }
+       },
+       "powered": false,
+       "centred": true
+      },
+      {
+       "kind": "pool",
+       "row": "pool: all_six",
+       "cases": [
+        "ca_adu_2017",
+        "nh_adu_2017",
+        "mpls_2040_2019",
+        "portland_rip_2020",
+        "austin_home_2023",
+        "houston_lot_size_2013"
+       ],
+       "in_rule": false,
+       "effect_share": -0.0932,
+       "placebo_p": 0.7227,
+       "placebo_p_anticipation_free": 0.9836,
+       "expected_log": 0.5227,
+       "mde_log": 0.3611,
+       "expected_over_mde": 1.45,
+       "mde_placebo_share": 0.9639,
+       "expected_share": 0.8501,
+       "expected_over_mde_placebo": 0.88,
+       "separates": false,
+       "centring": {
+        "main": {
+         "median": -0.0427,
+         "ci_90": [
+          -0.0507,
+          -0.0202
+         ],
+         "n_draws": 5000,
+         "passes": true
+        },
+        "anticipation_free": {
+         "median": -0.0374,
+         "ci_90": [
+          -0.0593,
+          -0.0148
+         ],
+         "n_draws": 5000,
+         "passes": true
+        }
+       },
+       "powered": true,
+       "centred": true
+      }
+     ]
+    },
+    {
+     "part": "(c) separation where powered (expected effect >= MDE)",
+     "status": "not met",
+     "value": "powered: portland_rip_2020, pool: missing_middle; separates: none",
+     "gap": "powered rows that do not separate: portland_rip_2020, pool: missing_middle; Portland's measured change is negative, contrary to the model's expected positive effect (limit 33, E-074 hold)"
+    },
+    {
+     "part": "original rule (D-143, D-147): placebos separate in every pool and case (reported, superseded by E-108c)",
+     "status": "reported",
+     "value": "original rule: not met, underpowered (expected effects 21–90% of MDE in 5 of 6 cases). E-107: placebos separate from the real effect in 0 of 3 reform-type pools and 0 of 6 cases (two-sided permutation p <= 0.10 across placebo units and dates, outside the placebo 90% band, both variants). Explanation: where the model's own expected effect is below the minimum detectable effect, even a correct model could not separate from the placebos, so the original rule could not be met by those cases whatever the model's quality (E-107 diagnosis)",
+     "e107": [
+      {
+       "kind": "pool",
+       "row": "adu",
+       "in_rule": true,
+       "cases": [
+        "ca_adu_2017",
+        "nh_adu_2017"
+       ],
+       "effect_share": -0.068,
+       "ci_90_share": [
+        -0.2234,
+        0.1055
+       ],
+       "p_main": 0.4469,
+       "p_anticipation_free": 0.2478,
+       "separates": false,
+       "label": "inconclusive — no attribution"
+      },
+      {
+       "kind": "pool",
+       "row": "missing_middle",
+       "in_rule": true,
+       "cases": [
+        "mpls_2040_2019",
+        "portland_rip_2020",
+        "austin_home_2023"
+       ],
+       "effect_share": -0.0687,
+       "ci_90_share": [
+        -1.1493,
+        0.9217
+       ],
+       "p_main": 0.8902,
+       "p_anticipation_free": 0.794,
+       "separates": false,
+       "label": "inconclusive — no attribution"
+      },
+      {
+       "kind": "pool",
+       "row": "lot_size",
+       "in_rule": true,
+       "cases": [
+        "houston_lot_size_2013"
+       ],
+       "effect_share": -0.2168,
+       "ci_90_share": [
+        -0.7455,
+        0.1269
+       ],
+       "p_main": 0.214,
+       "p_anticipation_free": 0.7115,
+       "separates": false,
+       "label": "inconclusive — no attribution"
+      },
+      {
+       "kind": "pool",
+       "row": "all_six",
+       "in_rule": false,
+       "cases": [
+        "ca_adu_2017",
+        "nh_adu_2017",
+        "mpls_2040_2019",
+        "portland_rip_2020",
+        "austin_home_2023",
+        "houston_lot_size_2013"
+       ],
+       "effect_share": -0.0932,
+       "ci_90_share": [
+        -0.6585,
+        0.3947
+       ],
+       "p_main": 0.7227,
+       "p_anticipation_free": 0.9836,
+       "separates": false,
+       "label": "inconclusive — no attribution"
+      },
+      {
+       "kind": "case",
+       "row": "ca_adu_2017",
+       "in_rule": true,
+       "effect_share": -0.019,
+       "ci_90_share": [
+        -0.194,
+        0.2137
+       ],
+       "p_main": 0.8261,
+       "p_anticipation_free": 0.1739,
+       "separates": false,
+       "label": "inconclusive — no attribution"
+      },
+      {
+       "kind": "case",
+       "row": "nh_adu_2017",
+       "in_rule": true,
+       "effect_share": -0.1169,
+       "ci_90_share": [
+        -0.338,
+        0.1025
+       ],
+       "p_main": 0.2987,
+       "p_anticipation_free": 0.6346,
+       "separates": false,
+       "label": "inconclusive — no attribution"
+      },
+      {
+       "kind": "case",
+       "row": "mpls_2040_2019",
+       "in_rule": true,
+       "effect_share": 1.5255,
+       "ci_90_share": [
+        -0.32,
+        3.2703
+       ],
+       "p_main": 0.1337,
+       "p_anticipation_free": 0.1765,
+       "separates": false,
+       "label": "inconclusive — no attribution"
+      },
+      {
+       "kind": "case",
+       "row": "portland_rip_2020",
+       "in_rule": true,
+       "effect_share": -0.616,
+       "ci_90_share": [
+        -2.4369,
+        0.7108
+       ],
+       "p_main": 0.3524,
+       "p_anticipation_free": 0.3889,
+       "separates": false,
+       "label": "inconclusive — no attribution"
+      },
+      {
+       "kind": "case",
+       "row": "austin_home_2023",
+       "in_rule": true,
+       "effect_share": -1.1157,
+       "ci_90_share": [
+        -2.9131,
+        0.1304
+       ],
+       "p_main": 0.1584,
+       "p_anticipation_free": 0.5931,
+       "separates": false,
+       "label": "inconclusive — no attribution"
+      },
+      {
+       "kind": "case",
+       "row": "houston_lot_size_2013",
+       "in_rule": true,
+       "effect_share": -0.2168,
+       "ci_90_share": [
+        -0.7511,
+        0.1077
+       ],
+       "p_main": 0.2185,
+       "p_anticipation_free": 0.7174,
+       "separates": false,
+       "label": "inconclusive — no attribution"
+      }
+     ]
+    },
+    {
+     "part": "single-case placebos, D-084 (c) (reported; superseded by E-107)",
+     "status": "reported",
      "value": "placebo effects as large as the real one in 5 of 5 cases (D-084 (c) needs rank p <= 0.10); fake-date placebo exceeds the treated in 2",
      "cases": [
       {
@@ -2404,8 +3701,7 @@
        "passes_D084_c": false,
        "fake_date": null
       }
-     ],
-     "gap": "5 cases fail the placebo rank"
+     ]
     },
     {
      "part": "top-3 drivers stable across two seeds (Sobol, parking and fees, PA and NH)",
@@ -2509,19 +3805,20 @@
      "value": "14 of 14"
     }
    ],
-   "summary": "placebo effects as large as the real one in 5 of 5 cases (D-084 (c) needs rank p <= 0.10); fake-date placebo exceeds the treated in 2; seeds 12 of 12 state x scenario x configuration panels"
+   "summary": "(a) centred 5 of 9; (c) powered portland_rip_2020, pool: missing_middle, separating 0; original rule not met, underpowered; seeds 12 of 12 state x scenario x configuration panels"
   },
   {
    "id": 8,
    "name": "Levers",
-   "target": "every P1 lever passes an out-of-sample check, or is graded limited with its bias direction stated (over or under; 'unknown' is not a direction). Levers: every P1 lever in the catalog (Paul's six, freeze criterion 6 levers 1-5 plus office conversion, and the other P1 entries; D-145)",
+   "target": "every modeled P1 lever passes an out-of-sample check, or is graded limited with its bias direction stated (over or under; 'unknown' is not a direction). Levers: every P1 lever in the catalog (Paul's six, freeze criterion 6 levers 1-5 plus office conversion, and the other P1 entries; D-145). A P1 lever the model does not represent (status not_modeled) is listed with its bias direction and grade but is exempt from pass or fail (Paul, 2026-10-17; D-143, D-145 amended)",
    "p1_files_not_scored_here": [],
-   "status": "not met",
+   "status": "met",
    "levers": [
     {
      "lever": "commercial land by right",
      "file": "levers/commercial_land_by_right.yaml",
      "priority": "P1",
+     "model_status": "partial",
      "evidence_grade": "limited",
      "provisional": false,
      "bias_direction": "over",
@@ -2530,12 +3827,15 @@
      "out_of_sample_source": "in-sample Florida check only (82% of the count the rate is calibrated on); no Texas SB 840 counts yet",
      "retrocast_field": null,
      "status": "met",
-     "gap": null
+     "gap": null,
+     "rule_if_scored": null,
+     "gap_if_scored": null
     },
     {
      "lever": "lot-size caps",
      "file": "levers/min_lot_size_caps.yaml",
      "priority": "P1",
+     "model_status": "partial",
      "evidence_grade": "limited",
      "provisional": false,
      "bias_direction": "over",
@@ -2544,12 +3844,15 @@
      "out_of_sample_source": "E-099/E-103 SB 9 leave-one-out gate passes (observed 100 applications >= estimated p10), but the held-out cities are among the 15 pooled places; no check outside them (D-139, D-140); retrocast houston_lot_size_2013 is a tuning case (in-sample)",
      "retrocast_field": "houston_lot_size_2013",
      "status": "met",
-     "gap": null
+     "gap": null,
+     "rule_if_scored": null,
+     "gap_if_scored": null
     },
     {
      "lever": "shot clocks with third-party review",
      "file": "levers/permit_shot_clocks.yaml",
      "priority": "P1",
+     "model_status": "partial",
      "evidence_grade": "limited",
      "provisional": false,
      "bias_direction": "under",
@@ -2558,12 +3861,15 @@
      "out_of_sample_source": "consistency check against a cross-city slope only (inside its 0.25x-4x band); no before/after data for any encoded clock",
      "retrocast_field": null,
      "status": "met",
-     "gap": null
+     "gap": null,
+     "rule_if_scored": null,
+     "gap_if_scored": null
     },
     {
      "lever": "shot clocks with third-party review",
      "file": "levers/third_party_review.yaml",
      "priority": "P1",
+     "model_status": "partial",
      "evidence_grade": "limited",
      "provisional": false,
      "bias_direction": "under",
@@ -2572,12 +3878,15 @@
      "out_of_sample_source": "no after-period data for Arizona or Kansas; pre-law comparison only",
      "retrocast_field": null,
      "status": "met",
-     "gap": null
+     "gap": null,
+     "rule_if_scored": null,
+     "gap_if_scored": null
     },
     {
      "lever": "single-stair",
      "file": "levers/single_stair.yaml",
      "priority": "P1",
+     "model_status": "partial",
      "evidence_grade": "limited",
      "provisional": false,
      "bias_direction": "under",
@@ -2586,12 +3895,15 @@
      "out_of_sample_source": "pre-registered crude sign check not confirmed (1 of 3 single-stair places below the peer median; expected 2 of 3)",
      "retrocast_field": null,
      "status": "met",
-     "gap": null
+     "gap": null,
+     "rule_if_scored": null,
+     "gap_if_scored": null
     },
     {
      "lever": "manufactured / modular",
      "file": "levers/manufactured_housing.yaml",
      "priority": "P1",
+     "model_status": "partial",
      "evidence_grade": "limited",
      "provisional": false,
      "bias_direction": "under",
@@ -2600,12 +3912,15 @@
      "out_of_sample_source": "no post-reform data (laws in force 2026-07-01); placement logic check (E-088) is not an outcome check",
      "retrocast_field": null,
      "status": "met",
-     "gap": null
+     "gap": null,
+     "rule_if_scored": null,
+     "gap_if_scored": null
     },
     {
      "lever": "office conversion (adaptive reuse)",
      "file": "levers/adaptive_reuse.yaml",
      "priority": "P1",
+     "model_status": "partial",
      "evidence_grade": "limited",
      "provisional": false,
      "bias_direction": "under",
@@ -2625,12 +3940,15 @@
      "out_of_sample_source": "Pittsburgh PDCP is information only (not tuned, not an outcome check)",
      "retrocast_field": null,
      "status": "met",
-     "gap": null
+     "gap": null,
+     "rule_if_scored": null,
+     "gap_if_scored": null
     },
     {
      "lever": "construction labour",
      "file": "levers/construction_labor.yaml",
      "priority": "P1",
+     "model_status": "partial",
      "evidence_grade": "limited",
      "provisional": true,
      "bias_direction": "over",
@@ -2639,12 +3957,15 @@
      "out_of_sample_source": "E-031 labour-tightness test not kept; no outcome check",
      "retrocast_field": null,
      "status": "met",
-     "gap": null
+     "gap": null,
+     "rule_if_scored": null,
+     "gap_if_scored": null
     },
     {
      "lever": "infrastructure funds",
      "file": "levers/infrastructure_funds.yaml",
      "priority": "P1",
+     "model_status": "not_modeled",
      "evidence_grade": "limited",
      "provisional": true,
      "bias_direction": "under",
@@ -2652,13 +3973,16 @@
      "out_of_sample": "none",
      "out_of_sample_source": "not modeled; no programme results in a usable form",
      "retrocast_field": null,
-     "status": "met",
-     "gap": null
+     "status": "exempt (not modeled)",
+     "gap": null,
+     "rule_if_scored": "met",
+     "gap_if_scored": null
     },
     {
      "lever": "LIHTC expansion",
      "file": "levers/lihtc_expansion.yaml",
      "priority": "P1",
+     "model_status": "not_modeled",
      "evidence_grade": "moderate",
      "provisional": true,
      "bias_direction": "under",
@@ -2666,13 +3990,16 @@
      "out_of_sample": "none",
      "out_of_sample_source": "not modeled; no outcome check",
      "retrocast_field": null,
-     "status": "not met",
-     "gap": "no passed out-of-sample check and not graded limited"
+     "status": "exempt (not modeled)",
+     "gap": null,
+     "rule_if_scored": "not met",
+     "gap_if_scored": "no passed out-of-sample check and not graded limited"
     },
     {
      "lever": "occupancy limits and co-living",
      "file": "levers/occupancy_coliving.yaml",
      "priority": "P1",
+     "model_status": "not_modeled",
      "evidence_grade": "limited",
      "provisional": true,
      "bias_direction": "over",
@@ -2680,13 +4007,16 @@
      "out_of_sample": "none",
      "out_of_sample_source": "not modeled (skeleton); no outcome data",
      "retrocast_field": null,
-     "status": "met",
-     "gap": null
+     "status": "exempt (not modeled)",
+     "gap": null,
+     "rule_if_scored": "met",
+     "gap_if_scored": null
     },
     {
      "lever": "tariffs on materials",
      "file": "levers/tariffs_materials.yaml",
      "priority": "P1",
+     "model_status": "partial",
      "evidence_grade": "limited",
      "provisional": true,
      "bias_direction": "over",
@@ -2695,10 +4025,17 @@
      "out_of_sample_source": "only a generic cost-drift stress; no outcome check",
      "retrocast_field": null,
      "status": "met",
-     "gap": null
+     "gap": null,
+     "rule_if_scored": null,
+     "gap_if_scored": null
     }
    ],
-   "summary": "11 of 12 pass; not met: lihtc_expansion (no passed out-of-sample check and not graded limited)"
+   "exempt_not_modeled": [
+    "levers/infrastructure_funds.yaml",
+    "levers/lihtc_expansion.yaml",
+    "levers/occupancy_coliving.yaml"
+   ],
+   "summary": "9 of 9 modeled pass; not met: none; listed, exempt (not modeled): infrastructure_funds (under, limited); lihtc_expansion (under, moderate); occupancy_coliving (over, limited)"
   }
  ],
  "summary": {
@@ -2707,22 +4044,33 @@
   "not yet measurable": 2
  },
  "inputs": {
-  "validation/baseline_humming_rows.json": "b1fb776c8ff32cde966cb440d7c46543a800acc963c90b22c44f24cac760fe64",
-  "validation/baseline_benchmarks.json": "0bdf22abc66e048234d256b462295f24dc87f358c335432da8ee898750c77411",
+  "validation/baseline_humming_rows.json": "c68aa37efcfad42dd003d02e35e3634ddaf262c25f700eb82fb77386807384d0",
+  "validation/baseline_benchmarks.json": "6857003491a70dc311a7f0e44bf6bacdd7679863d9d96f8b0a714364da7e977e",
   "validation/eligible_lots_validation.json": "157d40136e577621476c540c0c8c56abe516f20c98f47c21ae27a1db15adc0ee",
   "validation/release_validation_states.json": "3e496ea28bad907f9e005d507b192c0a16b6cc921752d7d0878a95e09e875603",
   "validation/e056_city_range_bins.json": "71369f916a66585c69f84b50e0689ba06968754593cc6e3982596ff37db0bf4f",
   "validation/sigma_calibration.json": "147d221cb07f9b655accce93af50f740d5ebcc7efc168b063c4cb2e48c688cfd",
-  "validation/calibration_card.json": "0461c3e04a49085e87473c8e9520f81019ecaace3dae4b9ebdd6ffee0c387d41",
-  "validation/retrocasts/fresh_cases.json": "e1ee719a916db1f8b189f7b4cf1525d20ad021671ddd679813d293e140949de5",
+  "validation/calibration_card.json": "5f4439b91e8181691488831a1827b54a46bd411fc33a223081cacff7ea70d6be",
+  "validation/retrocasts/fresh_cases.json": "de9fb0db2ffae3d3af9f01ad17187ca0d130ad104db69a4e6b765567411fa781",
   "validation/sensitivity_sobol.json": "13490f23cf9a2e50a63ca5c9c358f0a7a6960b651c2547d1989c3109216eaad7",
   "validation/stress_tests.json": "255fe352a024949d73d1dbf9d8759fcdca9c66a4b5197223719873a7803f17fb",
   "validation/locked_test_set.json": "9bf9adc3abf94eccc5b0b34d9e24b3c903db0add6c207671abda994cdba01433",
+  "validation/experiments/e107/results.json": "810ef76a950d7f3d803f200796a1f6e5a73a59700a087e0fd3176bda464a5656",
+  "validation/e056_city_quantiles.json": "8c939fee1b2fff81486f1d7c0eea0513e6a5ed4d1a2c90c8ef809d93643b5b8c",
+  "validation/baseline_cycle_bias.json": "fac417529bea7187bb57a3ce04791b139c2e2f3e243f0db45cf49638801e9932",
+  "validation/experiments/e108c/power.json": "dc64480cd8805d61c25cfa01f1835fbc7423ea06dd635ba3a26074a3bfce03db",
+  "validation/experiments/e107/diagnosis.json": "0bc42f7f13252a3f64536ad3576089ff4c2385b75a9abb59deee2497fd1ee020",
+  "validation/retrocasts/ca_adu_2017/quantiles.json": "89d20e62de021a4de3f8f6b36733a6b3457974e2a1140ff8f8a846bb09843f00",
+  "validation/retrocasts/mpls_2040_2019/quantiles.json": "ca1bd641c538dbe977a96e8954cef3b1651eb927b008b0e1bc201eef488d8b72",
+  "validation/retrocasts/nh_adu_2017/quantiles.json": "4ef15099914aeb84ab8f8a7ecda2a49fe7bc193b95ea30f5ee08e30ba54e7926",
+  "validation/retrocasts/portland_rip_2020/quantiles.json": "114899090c22324003986688e73a8d920c6ca6cfda7e3afdf9818a40fc30542a",
+  "validation/retrocasts/houston_lot_size_2013/quantiles.json": "dc59928f6a7116da191b7454715e9028a720c55451e47e312ab8e7cb3a194905",
+  "validation/retrocasts/austin_home_2023/quantiles.json": "a131feba8a4d28e72a211e85ca217f28b208a0819528fac0d70b2cb7ca500a40",
   "levers/adaptive_reuse.yaml": "c7817cdd1d00f3aa899ef617858d6721368da5ff6151f73a6ba512f1783e6fa7",
   "levers/commercial_land_by_right.yaml": "5a007968268b7862a45013c091e7a70ebe53ae1e68a35b65764ba94e510281a9",
   "levers/construction_labor.yaml": "2dc3063d84caca2aa492afd39ab4f3c1465fdaac3fb6ef9936aff45c5c46e14c",
   "levers/infrastructure_funds.yaml": "2b6e1ae8d0333e7b72daaae8e7b66d86e2b847e3cd940f7bcdda924f77bfcaf4",
-  "levers/lihtc_expansion.yaml": "deffc680899eb9a1ac4644d9cbaf967b0580f5233dcc5845942d70cea90c30f7",
+  "levers/lihtc_expansion.yaml": "960718499bf3cfbedf7197320abf041295b310da913769376c032237dc69e994",
   "levers/manufactured_housing.yaml": "f749e71c12bdb9873d172e71a2b44ea633f8133dea6fa0394d4cc92219f856cc",
   "levers/min_lot_size_caps.yaml": "7166559b3054557dbe483753f14ef8480d51af93f576d609bcb97ba7f9aa63aa",
   "levers/occupancy_coliving.yaml": "99df4d14d499f31244b1ad94eccbf5238ee2874cbb02a4498f034a5a2a13fdd9",

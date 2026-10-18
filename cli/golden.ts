@@ -59,6 +59,9 @@ function summary(r: Run): Record<string, number | string> {
   // E-088: manufactured homes placed, a separate line (not in permit counts); new keys, existing ones unchanged.
   const mh = r.value_gap?.net_homes_five_year?.manufactured_homes_placed_not_in_permit_counts;
   if (mh) { s.mh_placed_p50 = mh.five_year.p50; s.net_homes_with_mh_placed_p50 = r.value_gap.net_homes_five_year.total_with_manufactured_homes_placed.p50; }
+  // E-116: the federal LIHTC expansion, a separate line (not in the permit baseline); new keys, existing ones unchanged.
+  const lx = r.value_gap?.net_homes_five_year?.federal_lihtc_expansion_current_law_from_2026;
+  if (lx) { s.lihtc_expansion_p50 = lx.five_year.p50; s.net_homes_with_lihtc_expansion_p50 = r.value_gap.net_homes_five_year.total_with_federal_lihtc_expansion.p50; }
   if (r.value_gap?.constraint_counts) for (const [k, v] of Object.entries(r.value_gap.constraint_counts)) s[`constraint_${k}`] = v as number;
   const dem = r.demographics?.counties as Run[] | undefined;
   if (dem?.length) s.demographic_counties = dem.length;

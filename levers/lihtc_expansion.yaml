@@ -10,15 +10,15 @@ summary: >-
   Changes the national baseline of subsidized supply.
 jurisdictions:
   - place: United States
-    measure: 2025 federal tax law (catalog reports permanent +12% 9% credits from 2026; 4% bond test 50% to 25%)
-    primary_text: {status: unverified, register_id: null, verified_by: null}
+    measure: "Pub. L. 119-21 sec. 70422 (2025): 9% ceiling amounts x 1.12 for calendar years after 2025, permanent (2026: $3.416 per person, $3,953,600 minimum; Rev. Proc. 2025-32); 4% bond test 25% of basis for buildings placed in service after 2025 with a bond issued after 2025"
+    primary_text: {status: verified, register_id: US-PL119-21-2025, verified_by: null}
 mechanisms:
   - mechanism: M3
     change: Subsidy per credit-financed home rises, and more projects can be financed.
     direction: raises
     inputs:
       - {kind: needs_capability, capability: "subsidized-supply term (credit allocations to homes per state)"}
-    range: {basis: pending, note: "Catalog lead (unverified): a Novogradac estimate of about 1.14 million more homes 2026-2035; HUD LIHTC database for allocations."}
+    range: {basis: pending, note: "E-116 (D-149) tried a current-law baseline line: added 9% credits by the statutory per-capita formula (verified) converted to homes with HUD LIHTC database credits per home. Not adopted: the reachable HUD extract is complete only through placed-in-service 2019 and lacks credit, bond or construction-type codes for many projects (PA: 47% no bond code, allocation year after placed-in-service year for 96%; TX: 73% no credit code), so the conversion was not valid (PA 121,000 ceiling credits per home vs 15,000-28,000 reported per home nationally). The catalog's secondary estimate (about 1.14 million homes 2026-2035) is not used."}
   - mechanism: M5
     change: Some credit-financed homes would have been built anyway (crowd-out).
     direction: lowers
@@ -27,17 +27,19 @@ mechanisms:
     range: {basis: pending, note: "Crowd-out share; published estimates vary widely."}
 evidence:
   grade: moderate
-  reason: Credit-financed homes are counted in HUD's database; how many are additional (crowd-out) is disputed.
+  reason: Credit-financed homes are counted in HUD's database; how many are additional (crowd-out) is disputed. The statute is verified (E-116), but the HUD extract reachable by script cannot support a state-level credits-to-homes conversion (D-149).
   provisional: true
 limits:
   - Cannot say how many credit-financed homes are additional to market building.
+  - "The current-law baseline excludes the 2025 LIHTC expansion and likely understates subsidized production from 2026 (E-116 not adopted, D-149; limit 34)."
 bias:
   direction: under
   case: for 2026 onward, if credit volume rises above the fitted years
-  reason: The baseline is fit on permits under earlier credit levels.
-not_modeled_reason: No subsidized-supply term in the baseline or scenarios.
+  reason: The baseline is fit on permits under earlier credit levels; the 2025 law raises 9% credits by 12% from 2026 and lowers the 4% bond test, and E-116's separate line was not adopted (D-149), so the baseline leaves the added homes out.
+not_modeled_reason: No subsidized-supply term in the baseline or scenarios. E-116's separate current-law line (code in model/src/lihtc.ts, opt-in --lihtc-line) was not adopted because the reachable HUD data cannot support its credits-to-homes conversion (D-149).
 cross_check:
-  implementation: Federal LIHTC program
-  data: HUD LIHTC project database
+  implementation: Federal LIHTC program (2018-2021 12.5% ceiling increase as the natural check)
+  data: HUD LIHTC project database (HUD eGIS layer, last edited 2024-12-09; validation/experiments/e116/check.json)
   retrocast: null
+  note: "E-116: not evaluable; the extract is complete only through placed-in-service 2019, so 2018-2019 allocations are not complete to lag 3. Lag 0-1 diagnostic (not gating): 2018 observed 3,641 homes vs 5,027-6,990 estimated with the increase (5,927 median) and 4,469-6,214 without; recent allocation years are under-recorded, so it says nothing about the response."
 last_reviewed: "2026-10-17"

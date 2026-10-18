@@ -1,0 +1,312 @@
+{
+ "experiment": "E-116",
+ "retrieved": "2026-10-17",
+ "sources": {
+  "hud_lihtc": {
+   "url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/LIHTC/FeatureServer/0",
+   "sha256": "100f2314729f6d3a75b59965f974300a4e3fbdb5727d0aa55f6c74ecd6357e8e",
+   "fields": [
+    "HUD_ID",
+    "PROJ_ST",
+    "STATE2KX",
+    "CNTY2KX",
+    "ALLOCAMT",
+    "N_UNITS",
+    "LI_UNITS",
+    "YR_PIS",
+    "YR_ALLOC",
+    "BOND",
+    "CREDIT",
+    "TYPE"
+   ],
+   "layer": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/LIHTC/FeatureServer/0",
+   "name": "Low_Income_Housing_Tax_Credit_Properties",
+   "service_item_id": "810ccb34dd464ec4ad4697d35fff21a5",
+   "copyright": "U.S. Department of Housing and Urban Development, U.S. Census Bureau",
+   "data_last_edit": "2024-12-09"
+  },
+  "hud_lihtc_records_read": 50566,
+  "census_nst_2019": {
+   "url": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2019/national/totals/nst-est2019-alldata.csv",
+   "sha256": "d4ba7fe9f8a351418cda2b6209aa05d6fef0f7132803196862e4732dad6c2a8c"
+  },
+  "census_nst_2025": {
+   "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv",
+   "sha256": "92188e29cb0a67dcf95afa7d6c47359409782f086478b70ea4128eb70e223ca9"
+  },
+  "irs_amounts": {
+   "register": [
+    "US-IRC42-H3-2024",
+    "US-RP-LIHTC-2011-2019",
+    "US-RP2025-32",
+    "US-PL119-21-2025"
+   ],
+   "per_year": {
+    "2011": [
+     2.15,
+     2465000
+    ],
+    "2012": [
+     2.2,
+     2525000
+    ],
+    "2013": [
+     2.25,
+     2590000
+    ],
+    "2014": [
+     2.3,
+     2635000
+    ],
+    "2015": [
+     2.3,
+     2680000
+    ],
+    "2016": [
+     2.35,
+     2690000
+    ],
+    "2017": [
+     2.35,
+     2710000
+    ],
+    "2018": [
+     2.6999999999999997,
+     3110625.0
+    ],
+    "2019": [
+     2.75625,
+     3166875
+    ]
+   },
+   "2026": [
+    3.416,
+    3953600
+   ]
+  }
+ },
+ "definitions": "Ceiling (26 U.S.C. 42(h)(3)(C)(ii); register US-IRC42-H3-2024): state s, year y = max(pc_y \u00d7 pop_s, min_y),\n        pop_s = Census July 1 estimate of year y-1 (Vintage 2019 for 2010-2018; Vintage 2025 for 2025); pc, min from\n        the IRS revenue procedures (registers US-RP-LIHTC-2011-2019, US-RP2025-32), \u00d7 1.125 for 2018 (42(h)(3)(I));\n        the 2019 amounts already include it. 50 states and DC. Only component (ii) (no carryovers, returns or pool).\n        HUD records (one per project): 9% = CREDIT 2 (70% present value) and BOND not 1 (no tax-exempt bond);\n        bond-financed 4% = BOND 1; new construction = TYPE 1; homes = N_UNITS (else LI_UNITS); years 1987-2030 valid.\n        homes3(y) = new-construction 9% homes allocated in y and placed in service within 0-3 years. AMENDMENT (E-116,\n        before any comparison): the reachable extract is complete only through placed-in-service 2019, so the line is\n        fit on allocation years 2011-2016, lags come from allocation years 2009-2013, bond homes from placed-in-service\n        2015-2019 and county shares from 2007-2019; the check below is not evaluable unless 2019 + 3 is covered.\n        c(y) = national ceiling(y) \u00f7 homes3(y): ceiling credits per new home.\n        Check (2018 increase; fit before it): OLS ln c(y) = a + g (y - 2015), y = 2012-2017; estimate 2018 and 2019\n        by Monte Carlo (20,000 draws, seed 116: (a, g) bivariate normal from the OLS covariance, plus a residual\n        Normal(0, s) per year); homes_est = \u03a3_y ceiling(y) \u00f7 c_d(y); without the increase the same with ceiling \u00f7 1.125.\n        PASS only if observed homes3(2018) + homes3(2019) is within the with-increase P10-P90 AND closer in log to the\n        with-increase median than to the without-increase median. Not evaluable if any year 2012-2019 has fewer than\n        100 qualifying projects.\n        Line (fit on the complete allocation years): ln c at the last fit year from the same OLS; all-lag\n        credits per home = c \u00d7 f3, f3 = the share of homes placed within 0-3 years (lags 0-6 observed); carried to\n        2025 by the BLS multifamily residential-inputs PPI ratio 2025 / last fit year\n        (data/processed/ppi_residential_inputs_annual.parquet); state level ln r_s = w_s ln R_s, R_s = the state's\n        pooled fit-years ceiling per homes3 \u00f7 the national one, w_s = n_s \u00f7 (n_s + 20), n_s its qualifying projects\n        (partial pooling, D-136); spread sd = sqrt(se(ln c)\u00b2 + s\u00b2 + 0.10\u00b2 + sd_s\u00b2), 0.10 a judgment term for labour\n        and land costs the materials index leaves out, sd_s = w_s \u00d7 the year-to-year SD of ln R_s,y \u00f7 sqrt(years);\n        growth after 2025 = g with its standard error. Lags (homes-weighted, lag 6 = 6 or more): 9% new construction and 4% new construction. Added credits a year = (0.12 \u00f7 1.12) \u00d7 the state's 2026\n        amount ($3.416 per person, $3,953,600 minimum, Vintage 2025 population), held at the 2026 amount. 4% component:\n        the state's bond-financed new-construction homes placed in service a year (mean over the bond window), \u00d7 u, u ~\n        triangular(0, 0.15, 0.5) (judgment: no published estimate the repo may use). Counties: each county's share of\n        the state's LIHTC new-construction homes (TYPE 1 or 3) placed in service in the county window (2010 county codes).",
+ "years_fit": [
+  2012,
+  2013,
+  2014,
+  2015,
+  2016,
+  2017
+ ],
+ "years_check": [
+  2018,
+  2019
+ ],
+ "evaluable": false,
+ "min_projects_rule": 100,
+ "complete_placed_in_service_through": 2019,
+ "national_by_allocation_year": {
+  "2012": {
+   "ceiling": 692742585.6,
+   "homes3": 15725,
+   "projects": 307,
+   "allocamt_reported": 401688153.0,
+   "homes_with_allocamt": 15274,
+   "ceiling_per_home3": 44053.6,
+   "reported_allocamt_per_home": 26298.8
+  },
+  "2013": {
+   "ceiling": 713508531.8,
+   "homes3": 14575,
+   "projects": 282,
+   "allocamt_reported": 405066664.0,
+   "homes_with_allocamt": 14467,
+   "ceiling_per_home3": 48954.3,
+   "reported_allocamt_per_home": 27999.4
+  },
+  "2014": {
+   "ceiling": 734049658.8,
+   "homes3": 14432,
+   "projects": 280,
+   "allocamt_reported": 215755044.0,
+   "homes_with_allocamt": 14252,
+   "ceiling_per_home3": 50862.6,
+   "reported_allocamt_per_home": 15138.6
+  },
+  "2015": {
+   "ceiling": 739645009.0,
+   "homes3": 16895,
+   "projects": 330,
+   "allocamt_reported": 326692193.0,
+   "homes_with_allocamt": 16604,
+   "ceiling_per_home3": 43778.9,
+   "reported_allocamt_per_home": 19675.5
+  },
+  "2016": {
+   "ceiling": 760642636.5,
+   "homes3": 17179,
+   "projects": 313,
+   "allocamt_reported": 237594382.0,
+   "homes_with_allocamt": 15722,
+   "ceiling_per_home3": 44277.5,
+   "reported_allocamt_per_home": 15112.2
+  },
+  "2017": {
+   "ceiling": 766149141.8,
+   "homes3": 15617,
+   "projects": 288,
+   "allocamt_reported": 410164204.0,
+   "homes_with_allocamt": 15440,
+   "ceiling_per_home3": 49058.7,
+   "reported_allocamt_per_home": 26565.0
+  },
+  "2018": {
+   "ceiling": 885663774.0,
+   "homes3": 10944,
+   "projects": 215,
+   "allocamt_reported": 277669271.0,
+   "homes_with_allocamt": 10944,
+   "ceiling_per_home3": 80926.9,
+   "reported_allocamt_per_home": 25371.8
+  },
+  "2019": {
+   "ceiling": 908648702.0,
+   "homes3": 2932,
+   "projects": 64,
+   "allocamt_reported": 50327779.0,
+   "homes_with_allocamt": 2860,
+   "ceiling_per_home3": 309907.5,
+   "reported_allocamt_per_home": 17597.1
+  }
+ },
+ "observed_homes3_2018_2019": 13876,
+ "result": "not evaluable",
+ "reason": "the HUD extract is complete only through placed-in-service 2019, so allocation years 2018-2019 are not complete to lag 3 (E-116 amendment)",
+ "diagnostic_lag_0_1_reported_not_gating": {
+  "years_fit": [
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017
+  ],
+  "year_check": 2018,
+  "max_lag": 1,
+  "by_allocation_year": {
+   "2011": {
+    "ceiling": 672295623,
+    "homes_lag_0_1": 7309,
+    "projects": 157
+   },
+   "2012": {
+    "ceiling": 692742586,
+    "homes_lag_0_1": 7550,
+    "projects": 156
+   },
+   "2013": {
+    "ceiling": 713508532,
+    "homes_lag_0_1": 6077,
+    "projects": 137
+   },
+   "2014": {
+    "ceiling": 734049659,
+    "homes_lag_0_1": 5489,
+    "projects": 116
+   },
+   "2015": {
+    "ceiling": 739645009,
+    "homes_lag_0_1": 6536,
+    "projects": 154
+   },
+   "2016": {
+    "ceiling": 760642636,
+    "homes_lag_0_1": 5862,
+    "projects": 129
+   },
+   "2017": {
+    "ceiling": 766149142,
+    "homes_lag_0_1": 5603,
+    "projects": 114
+   },
+   "2018": {
+    "ceiling": 885663774,
+    "homes_lag_0_1": 3641,
+    "projects": 78
+   }
+  },
+  "fit": {
+   "a": 11.718647,
+   "g": 0.065919,
+   "s": 0.097184,
+   "var_a": 0.001687,
+   "var_g": 0.000337,
+   "cov_ag": 0.000337,
+   "n": 7
+  },
+  "observed": 3641,
+  "estimated_with_increase": {
+   "p10": 5027.119844892648,
+   "p50": 5926.892628577649,
+   "p90": 6990.468635125366
+  },
+  "estimated_without_increase": {
+   "p10": 4468.550973237909,
+   "p50": 5268.349003180132,
+   "p90": 6213.7498978892145
+  },
+  "inside_p10_p90": false,
+  "closer_to_with_increase": false
+ },
+ "data_quality": {
+  "projects_by_placed_in_service_year": {
+   "2010": 1206,
+   "2011": 1589,
+   "2012": 1514,
+   "2013": 1254,
+   "2014": 1017,
+   "2015": 1112,
+   "2016": 1206,
+   "2017": 979,
+   "2018": 985,
+   "2019": 902,
+   "2020": 591,
+   "2021": 48,
+   "2022": 7
+  },
+  "by_state": {
+   "US": {
+    "projects_placed_2011_2019": 10742,
+    "share_no_credit_code": 0.163,
+    "share_no_bond_code": 0.377,
+    "share_no_type_code": 0.093,
+    "share_allocation_after_placed_in_service": 0.071
+   },
+   "PA": {
+    "projects_placed_2011_2019": 265,
+    "share_no_credit_code": 0.279,
+    "share_no_bond_code": 0.468,
+    "share_no_type_code": 0.042,
+    "share_allocation_after_placed_in_service": 0.958
+   },
+   "NH": {
+    "projects_placed_2011_2019": 74,
+    "share_no_credit_code": 0.014,
+    "share_no_bond_code": 0.095,
+    "share_no_type_code": 0.014,
+    "share_allocation_after_placed_in_service": 0.014
+   },
+   "TX": {
+    "projects_placed_2011_2019": 428,
+    "share_no_credit_code": 0.734,
+    "share_no_bond_code": 0.019,
+    "share_no_type_code": 0.617,
+    "share_allocation_after_placed_in_service": 0.002
+   },
+   "CA": {
+    "projects_placed_2011_2019": 1387,
+    "share_no_credit_code": 0.001,
+    "share_no_bond_code": 0.293,
+    "share_no_type_code": 0.001,
+    "share_allocation_after_placed_in_service": 0.0
+   }
+  }
+ }
+}
