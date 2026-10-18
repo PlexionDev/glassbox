@@ -22,6 +22,7 @@ NOT_A_FIT = {
     "pipeline/retrocast.py": "as-of builds copy the table; refits call the back-test, which drops sealed rows",
     "cli/golden.ts": "golden outputs (production runs)",
     "pipeline/e122_migration.py": "passes the early-permit file path to cli/baseline-backtest.ts, which drops sealed county-years at load; reads no permit value itself",
+    "pipeline/e126_delinquency.py": "passes the early-permit file path to cli/baseline-backtest.ts, which drops sealed county-years at load; reads its rows only; its cli/run.ts runs are the six unsealed tuning cases (SEALED_NEVER guard) and PA/NH production",
     "pipeline/e117_diagnosis.py": "hashes the city pool file (a refit's back-test input, sealed places already out); its values reach only the back-test, which drops sealed rows",
     "pipeline/cycle_bias.py": "passes the table's path to the back-test, which drops sealed rows at load (D-087; its rows record sealed_excluded); reads the back-test's rows only",
     "pipeline/e120_metro.py": "passes the table's path to the back-test, which drops sealed rows at load (D-087; the script refuses rows without sealed_excluded); reads the back-test's rows only",
