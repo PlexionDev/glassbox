@@ -178,19 +178,19 @@ Review procedures and deadlines are marked *unknown* throughout: the reference p
 
 ### HB 2186 (accessory dwelling units, PN 3373)
 
-The run is the ADU benchmark for Pennsylvania, unchanged.
+HB 2186 has its own bill run (D-175): the Pennsylvania run with no municipality excluded, whose result is every ADU type the bill allows, summed draw by draw: detached ADUs (the ADU benchmark) plus garage conversions, interior conversions and attached additions (the ADU-types variant, D-076, E-053). Every priced unit size lies within the bill's fixed size limits (200 sq ft minimum, 850 sq ft cap floor), so no size is pinned; the 50%-of-house part is not applied. Its coverage of Philadelphia and Pittsburgh is a legal reading flagged for Paul (bills/definitions/hb2186.json, coverage). Results, 2027–2031 (bills/results/pa_adu_runs.json, run `de798d703d37`): all ADU types 4,546–12,484 (middle 7,722); detached 2,077–6,192 (3,655), garage conversions 1,219–3,593 (2,131), interior conversions 486–1,483 (857), attached additions 510–1,645 (933).
 
 | Provision | Status | Direction | Citation |
 | --- | --- | --- | --- |
 | One ADU per lot | set by the bill and modeled | — | § 6302, p2 l29 |
 | ADU is a use by right | set by the bill and modeled | — | § 6302, p2 l30 |
 | Applies to any lot where a residential building is permitted; the model counts only single-family detached lots with room | set by the bill, modeled in part | raises | § 6302, p3 l1 |
-| Reaches every municipality with zoning, Philadelphia and Pittsburgh included | set by the bill and modeled | — | § 6301, p2 l18; § 6302, p3 l1 |
+| Reaches every municipality with zoning, Philadelphia and Pittsburgh included (the bill names every city and every home rule municipality; a legal reading flagged for Paul, D-175, with the home rule laws in hashed excerpts) | set by the bill and modeled | — | § 6301, p2 l18; § 6302, p3 l1 |
 | Deed restrictions, covenants and community rules still apply | set by the bill, not modeled | lowers | § 6302, p3 l2–3 |
 | Applications and inspections follow the existing Construction Code Act process; no new deadline | set by the bill, not modeled | unknown | § 6303, p3 l7 |
-| Attached, interior and detached ADUs allowed; the model prices detached only | set by the bill, modeled in part | raises | § 6304, p3 l12 |
-| Municipality may not require an ADU larger than 200 sq ft | set by the bill, not modeled | raises | § 6305(1), p3 l22 |
-| Size cap may not be below 50% of the house or 850 sq ft, whichever is less, or a whole basement or attic floor; the model's 600 sq ft ADU fits where the house is at least 1,200 sq ft | set by the bill, modeled in part | lowers where houses are smaller | § 6305(2), p3 l25–26 |
+| Attached, interior and detached ADUs allowed, including units in a detached garage; the bill run adds the ADU-types variant to the detached benchmark (the interior type's California level includes junior ADUs, some without full facilities) | set by the bill and modeled | lowers (slight) | § 6304, p3 l12; § 6301, p2 l14 |
+| Municipality may not require an ADU larger than 200 sq ft; every priced size (300–800 sq ft, detached 600) is above it, so smaller ADUs are not priced | set by the bill, modeled in part | raises (slight) | § 6305(1), p3 l22 |
+| Size cap may not be below 50% of the house or 850 sq ft, whichever is less, or a whole basement or attic floor; every priced size is at most 850 sq ft (checked by the bill reader), but house sizes are not in the model, so the 50%-of-house part is not applied | set by the bill, modeled in part | lowers where houses are smaller | § 6305(2), p3 l25–26 |
 | Height limit at least 25 ft or the house's height | set by the bill, not modeled | raises | § 6305(3), p3 l30 |
 | Building or impervious cover allowance at least 200 sq ft | set by the bill, not modeled | raises | § 6305(4), p4 l3–4 |
 | Stormwater standards no stricter than for the house | set by the bill, not modeled | raises | § 6305(5), p4 l6 |
@@ -206,7 +206,7 @@ The run is the ADU benchmark for Pennsylvania, unchanged.
 | Municipality may bar rentals under 30 days | left to municipalities (current local rules held) | unknown | § 6305(14), p5 l20 |
 | ADU does not count against density limits | set by the bill and modeled | — | § 6306, p5 l26 |
 | Effective 60 days after enactment | set by the bill, not modeled | lowers (under one model year) | Section 2, p5 l30 |
-| Approval deadline, review-fee limits, utility connection fees | not addressed by the bill | unknown | — |
+| Approval deadline, review-fee limits, utility connection fees | not addressed by the bill (no fee clause; full-text search) | unknown | — |
 
 ### SB 1346 (accessory dwelling units, PN 1747)
 
@@ -289,7 +289,7 @@ SB 1346 amends the Pennsylvania Municipalities Planning Code. It is presented he
 
 ### HB 2186 and SB 1346: how they differ
 
-In the bill definitions, the main difference the model can act on is **reach**: SB 1346 leaves out Philadelphia (all of Philadelphia County) and Pittsburgh (part of Allegheny County), and HB 2186 does not (bills/definitions/adu_hb2186_vs_sb1346.json). That difference is applied: on the committed sample data, the ADU increment's middle estimate is 5,085 under HB 2186 and 4,970 under SB 1346 (D-093). The other difference the model can act on is SB 1346's 14-day ADU deadline (`--approval-clock pa_sb1346`, E-080, a proposal input): about 90 ADUs over five years on live data, reported separately. The bills also differ in ways the model does not capture:
+In the bill definitions, the main difference the model can act on is **reach**: SB 1346 leaves out Philadelphia (all of Philadelphia County) and Pittsburgh (part of Allegheny County), and HB 2186 does not (bills/definitions/adu_hb2186_vs_sb1346.json). That difference is applied: on the committed sample data, the ADU increment's middle estimate is 5,085 under HB 2186 and 4,970 under SB 1346 (D-093). On live data, each bill's own run (D-175, bills/results/pa_adu_runs.json) gives all ADU types 4,546–12,484 (middle 7,722) under HB 2186 and 4,443–12,204 (7,543) on the SB 1346 run (a comparison read: SB 1346's own result stays the detached benchmark); detached ADUs alone 2,077–6,192 (3,655) and 2,034–6,087 (3,594). The gap is small because the model counts single-family detached lots only, which are few in Philadelphia (detached middle 20 ADUs, 0 under SB 1346) and Pittsburgh (Allegheny County 173 vs 137); HB 2186 also covers rowhouse and twin lots, not counted. The other difference the model can act on is SB 1346's 14-day ADU deadline (`--approval-clock pa_sb1346`, E-080, a proposal input): about 90 ADUs over five years on live data, reported separately. The bills also differ in ways the model does not capture:
 
 | Provision | HB 2186 | SB 1346 | Effect on SB 1346 relative to HB 2186, if modeled |
 | --- | --- | --- | --- |

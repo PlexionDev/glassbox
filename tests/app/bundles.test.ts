@@ -45,3 +45,17 @@ test("district allocation weights county ranges by population share", () => {
   assert.deepEqual(allocate([{ geoid: "42001", share_of_county: 1 }, { geoid: "42003", share_of_county: 0.25 }], counties), { p10: 35, p50: 70, p90: 140 });
   assert.throws(() => allocate([{ geoid: "42005", share_of_county: 1 }], counties), /no result/);
 });
+
+test("each bill choice runs its own bill's overlay command (D-175: HB 2186's run is its own, not a stand-in)", () => {
+  for (const s of cfg.states) for (const c of [...(s.choices ?? []), ...(s.extra_choices ?? [])].filter((x) => x.kind === "bill" && x.bill)) {
+    const def = JSON.parse(readFileSync(join(ROOT, "bills", "definitions", `${c.bill}.json`), "utf8"));
+    const words = (def.overlay.command as string).split(" ");
+    assert.deepEqual(words.slice(0, 4), ["node", "cli/run.ts", "--state", s.fips], c.id);
+    assert.deepEqual(s.runs?.[c.run], words.slice(4), `${s.abbr} ${c.id}: run "${c.run}" flags are not ${def.bill}'s overlay`);
+  }
+  const pa = cfg.states.find((s) => s.abbr === "PA")!;
+  const hb = pa.choices!.find((c) => c.id === "hb2186")!;
+  assert.equal(hb.bill, "hb2186");
+  assert.deepEqual(hb.separate_lines, ["adu_garage_conversion", "adu_interior_conversion", "adu_attached_addition", "adu_all_types"]);
+  assert.ok(pa.choices!.filter((c) => c.kind === "bill").every((c) => c.bill), "every PA bill choice names its definition");
+});

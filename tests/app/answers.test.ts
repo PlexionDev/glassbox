@@ -54,6 +54,20 @@ test("PA SB 1346 keeps its 14-day clause on a separate line and flags its sensit
   assert.match(manifest.note, /SB 1346 does not reach 2 municipalities/);
 });
 
+test("PA HB 2186 (its own bill run, D-175) shows the ADU types it allows as separate lines, split by type", () => {
+  const a = parseAnswers(JSON.parse(readFileSync(join(BUNDLES, "pa", "answers.json"), "utf8")));
+  const hb = a.choices.find((c) => c.id === "hb2186")!;
+  assert.equal(a.runs[hb.run]!.command, "make setup && make data && node cli/run.ts --state 42"); // no municipality excluded
+  assert.deepEqual(hb.separate_lines.map((l) => l.id), ["adu_garage_conversion", "adu_interior_conversion", "adu_attached_addition", "adu_all_types"]);
+  const [garage, interior, attached, all] = hb.separate_lines;
+  assert.match(garage!.steps[0]!.source!, /adu_types_variant\.components\.garage_conversion/);
+  assert.match(all!.steps[0]!.source!, /adu_types_variant\.all_types_five_year_total/);
+  // The all-types median sits above the detached headline and below the sum of every part's 90th percentile.
+  const head = hb.conditions.typical!.five_year;
+  assert.ok(all!.five_year.p50 > head.p50 && all!.five_year.p50 < head.p90 + garage!.five_year.p90 + interior!.five_year.p90 + attached!.five_year.p90);
+  assert.doesNotMatch(JSON.stringify(hb), /stand-in|default ADU benchmark/);
+});
+
 test("NH single-stair headline is cost-only, with site feasibility apart", () => {
   const a = parseAnswers(JSON.parse(readFileSync(join(BUNDLES, "nh", "answers.json"), "utf8")));
   const ss = a.choices.find((c) => c.id === "single_stair")!;
