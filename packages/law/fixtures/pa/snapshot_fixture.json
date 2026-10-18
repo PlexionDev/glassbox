@@ -154,11 +154,12 @@
   },
   {
    "id": "id_leg",
-   "access": "automated",
+   "access": "limited",
    "terms_url": "none",
    "terms_checked": "2026-10-18",
    "terms_page_sha256": null,
-   "robots_result": "Checked 2026-10-18: legislature.idaho.gov: '*' group with path rules that do not cover the statute pages, Crawl-delay: 1; User-agent: ChatGPT-User; User-agent: GPTBot; User-agent: PerplexityBot."
+   "robots_result": "Checked 2026-10-18: legislature.idaho.gov: '*' group with path rules that do not cover the statute pages, Crawl-delay: 1; User-agent: ChatGPT-User; User-agent: GPTBot; User-agent: PerplexityBot.",
+   "reason": "AI-agent rule (2026-10-18): robots.txt disallows the needed paths for AI crawlers by name ('User-agent: PerplexityBot' / 'Disallow: /'; Applebot-Extended likewise)."
   },
   {
    "id": "ia_leg",

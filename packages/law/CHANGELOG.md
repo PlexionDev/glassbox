@@ -14,7 +14,10 @@ The law package has its own version, independent of the forecasting model (LAW-M
 - L8 all 51 jurisdictions (D-198).
   - One adapter framework, `pipeline/law/jurisdictions.py`, configured per jurisdiction in
     `pipeline/law/jurisdictions.json`. The code knows formats (page, PDF, contents page, running text), not states.
-  - Adapters: 2 full (PA, NH), 31 generic and 18 limited, each limited one with its reason.
+  - Adapters: 2 full (PA, NH), 30 generic and 19 limited, each limited one with its reason.
+  - AI-agent rule: robots lines that disallow AI agents or crawlers by name, or AI content signals, make a
+    jurisdiction limited (Idaho). `ai-check` records the result; `make law-health` requires a pass.
+  - Site text (sign-in forms, footers, not-found pages) and case annotations are never stored as statute text.
   - `review` reads robots files (including AI-agent lines) and terms pages before access is recorded.
   - `acquire` writes robots and terms quotes into provenance.
   - `make law-health` is offline: `cli.ts health` reports, per jurisdiction, adapter, last snapshot, record counts,

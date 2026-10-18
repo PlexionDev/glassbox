@@ -219,13 +219,14 @@
       "publisher": "Alaska State Legislature (akleg.gov)",
       "what": "Official statute text: AS 29.40 (planning, platting and land use regulation)",
       "hosts": [
-        "www.akleg.gov"
+        "www.akleg.gov",
+        "w3.akleg.gov"
       ],
-      "home": "https://www.akleg.gov/",
+      "home": "https://w3.akleg.gov/index.php",
       "access": "automated",
       "terms_url": "none",
       "terms_checked": "2026-10-18",
-      "terms_summary": "No terms-of-use page found among the home page's terms, disclaimer, legal and policy links (checked 2026-10-18; pages that were only privacy, accessibility or workplace policies do not govern reuse). Official statute text, a public record; quoted with citation.",
+      "terms_summary": "No terms-of-use page found: the home page (www.akleg.gov redirects to w3.akleg.gov/index.php, reviewed 2026-10-18) links no terms, disclaimer, legal-notice or site-policy page. Official statute text, a public record; quoted with citation.",
       "robots_url": "https://www.akleg.gov/robots.txt",
       "robots_checked": "2026-10-18",
       "robots_result": "Checked 2026-10-18: www.akleg.gov: '*' group with path rules that do not cover the statute pages.",
@@ -357,7 +358,7 @@
       "access": "automated",
       "terms_url": "none",
       "terms_checked": "2026-10-18",
-      "terms_summary": "No terms-of-use page found among the home page's terms, disclaimer, legal and policy links (checked 2026-10-18; pages that were only privacy, accessibility or workplace policies do not govern reuse). Official statute text, a public record; quoted with citation.",
+      "terms_summary": "No terms-of-use page found: the home page (www.leg.state.fl.us redirects on the same host to /Welcome/index.cfm, reviewed 2026-10-18) links no terms, disclaimer, legal-notice or site-policy page. Official statute text, a public record; quoted with citation.",
       "robots_url": "https://www.leg.state.fl.us/robots.txt",
       "robots_checked": "2026-10-18",
       "robots_result": "Checked 2026-10-18: www.leg.state.fl.us: '*' group with path rules that do not cover the statute pages.",
@@ -400,16 +401,14 @@
         "legislature.idaho.gov"
       ],
       "home": "https://legislature.idaho.gov/",
-      "access": "automated",
+      "access": "limited",
       "terms_url": "none",
       "terms_checked": "2026-10-18",
       "terms_summary": "No terms-of-use page found among the home page's terms, disclaimer, legal and policy links (checked 2026-10-18; pages that were only privacy, accessibility or workplace policies do not govern reuse). Official statute text, a public record; quoted with citation.",
       "robots_url": "https://legislature.idaho.gov/robots.txt",
       "robots_checked": "2026-10-18",
       "robots_result": "Checked 2026-10-18: legislature.idaho.gov: '*' group with path rules that do not cover the statute pages, Crawl-delay: 1; User-agent: ChatGPT-User; User-agent: GPTBot; User-agent: PerplexityBot.",
-      "downloads": [
-        "statute pages or PDFs: Idaho Code 67-65 (Local Land Use Planning Act)"
-      ],
+      "downloads": [],
       "terms_page_sha256": null,
       "robots_quote": [
         "User-agent: *",
@@ -419,7 +418,8 @@
         "Crawl-delay: 1",
         "User-agent: PerplexityBot"
       ],
-      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
+      "limited_reason": "AI-agent rule (2026-10-18): robots.txt disallows the needed paths for AI crawlers by name ('User-agent: PerplexityBot' / 'Disallow: /'; Applebot-Extended likewise)."
     },
     {
       "id": "ia_leg",
@@ -640,7 +640,7 @@
       "access": "automated",
       "terms_url": "https://nebraskalegislature.gov/contact/disclaimer.php",
       "terms_checked": "2026-10-18",
-      "terms_summary": "Disclaimer page: no clause restricts automated access or reuse of statute text.",
+      "terms_summary": "Disclaimer page reviewed 2026-10-18: no clause restricts automated access or reuse of statute text (the automated sentence scan found only navigation text).",
       "robots_url": "https://nebraskalegislature.gov/robots.txt",
       "robots_checked": "2026-10-18",
       "robots_result": "Checked 2026-10-18: nebraskalegislature.gov: '*' group with path rules that do not cover the statute pages, Crawl-delay: 3.",
@@ -650,9 +650,7 @@
       "terms_anchor": "",
       "terms_end": "",
       "terms_page_sha256": "aa4ccc5629406eace89f13e6d3fc84940a2e58cc055c96789e26cd3962218654",
-      "terms_quote": [
-        "Apply to work for the Legislature Apply Here Frequent Questions Americans with Disabilities Act ..."
-      ],
+      "terms_quote": [],
       "robots_quote": [
         "User-agent: *",
         "Crawl-delay: 3"
@@ -805,7 +803,7 @@
       "access": "automated",
       "terms_url": "https://www.scstatehouse.gov/disclaimer.php",
       "terms_checked": "2026-10-18",
-      "terms_summary": "Disclaimer: the information is \"intended for personal, not commercial, uses\"; this is a non-commercial open-source project using the code text with citation; nothing bars automated access.",
+      "terms_summary": "Disclaimer: the information is \"intended for personal, not commercial, uses\"; this is a non-commercial open-source project using the code text with citation; nothing bars automated access. JUDGMENT, flagged for Paul (2026-10-18): this reading of 'personal, not commercial' is the reviewer's, not settled.",
       "robots_url": "https://www.scstatehouse.gov/robots.txt",
       "robots_checked": "2026-10-18",
       "robots_result": "Checked 2026-10-18: www.scstatehouse.gov: '*' group with path rules that do not cover the statute pages.",

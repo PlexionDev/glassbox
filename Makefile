@@ -70,6 +70,7 @@ law-data:
 	uv run --frozen python -m pipeline.law.nh acquire
 	uv run --frozen python -m pipeline.law.jurisdictions review
 	uv run --frozen python -m pipeline.law.jurisdictions acquire
+	uv run --frozen python -m pipeline.law.jurisdictions ai-check
 	node packages/law/src/cli.ts snapshot
 	node packages/law/src/cli.ts snapshot --state nh
 

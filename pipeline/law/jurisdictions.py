@@ -21,7 +21,9 @@ What:   One framework for every jurisdiction (50 states and DC), in the spirit o
           build    (offline) rebuild the snapshots from raw/ and provenance.json.
         `make law-health` (packages/law/src/cli.ts health) reads the stored snapshots offline.
 Why:    Every jurisdiction gets an adapter and an honest coverage tier; nothing is claimed that is not collected.
-Usage:  uv run python -m pipeline.law.jurisdictions review|acquire|build [--date YYYY-MM-DD] [--only AK,AZ]
+          ai-check (network: robots files only) the AI-agent rule (AI_AGENT_NAMES) for every jurisdiction that
+                   downloads, against the URLs its stored acquisition fetched -> data/law/_review/ai_rule.json.
+Usage:  uv run python -m pipeline.law.jurisdictions review|acquire|build|ai-check [--date YYYY-MM-DD] [--only AK,AZ]
 """
 
 from __future__ import annotations
@@ -44,9 +46,13 @@ CONFIG = HERE / "jurisdictions.json"
 REFERENCE = HERE / "reference_curated.json"
 MAX_FOLLOW = 150  # section pages followed from one contents page, at most
 
-TERMS_LINK = re.compile(r"terms|disclaimer|legal|copyright|polic(?:y|ies)|conditions|use of (?:this|the) (?:site|website)|notices?", re.I)
+TERMS_LINK = re.compile(r"terms|disclaimer|legal notice|copyright|site polic(?:y|ies)|conditions of use|use of (?:this|the) (?:site|website)|acceptable use|automated", re.I)
 TERMS_HIT = re.compile(r"automat|scrap|crawl|robot|spider|harvest|bulk|download|reproduc|republish|redistribut|commercial|copyright|permission|prohibit|not be (?:copied|used)|terms of use", re.I)
 AI_AGENTS = re.compile(r"^user-agent:\s*(\*|.*(gpt|chatgpt|claude|anthropic|openai|ai2|ccbot|perplexity|bytespider|google-extended).*)$", re.I)
+
+
+# Site text that must never be stored as statute text (a page's sign-in form, footer or not-found notice).
+CHROME = re.compile(r"Forgot (your )?Password|Sign in to|File Not Found|Page Not Found|Privacy Policy|Register for MyLegislature|Frequent Questions", re.I)
 
 
 def load_config() -> dict:
@@ -65,6 +71,64 @@ def robots_quote(txt: str) -> list[str]:
         if keep:
             out.append(line)
     return out[:40]
+
+
+# The AI-agent rule (coordinator, 2026-10-18; D-198): this corpus is gathered by an AI-directed pipeline, so a
+# jurisdiction is limited for an item when a host's robots.txt disallows the paths it needs for any AI agent or AI
+# crawler named below, or signals that content may not be used by AI (ai-train=no, ai-input=no), even though the
+# project's own User-Agent is not named.
+AI_AGENT_NAMES = ["ClaudeBot", "Claude-User", "Claude-SearchBot", "anthropic-ai", "ChatGPT-User", "GPTBot", "OAI-SearchBot", "CCBot", "Google-Extended",
+                  "PerplexityBot", "Perplexity-User", "Bytespider", "Applebot-Extended", "cohere-ai", "Meta-ExternalAgent", "Diffbot", "AI2Bot"]
+CONTENT_SIGNAL_NO = re.compile(r"^content-signal:.*\b(ai-train|ai-input)\s*=\s*no\b", re.I | re.M)
+
+
+def ai_agent_block(robots_txt: str, urls: list[str]) -> list[str]:
+    """Reasons the AI-agent rule blocks these URLs on one host (empty = not blocked)."""
+    rp = access.parse_robots(robots_txt)
+    out = []
+    for agent in AI_AGENT_NAMES:
+        bad = [u for u in urls if not rp.can_fetch(agent, u)]
+        if bad:
+            out.append(f"robots disallow {agent} for {len(bad)} of {len(urls)} needed paths (e.g. {urlparse(bad[0]).path})")
+    for m in CONTENT_SIGNAL_NO.finditer(robots_txt):
+        out.append(f"robots content signal '{m.group(0).strip()[:80]}'")
+    return out
+
+
+def cmd_ai_check(date: str) -> int:
+    """(network: robots files only) The AI-agent rule for every jurisdiction that downloads: each host's robots.txt
+    is read and every URL its stored acquisition fetched (provenance.json) is checked for the named AI agents and
+    for content signals. Writes data/law/_review/ai_rule.json, which `make law-health` reads offline."""
+    cfg = load_config()
+    gate = access.Gate()
+    res: dict = {"date": date, "agents": AI_AGENT_NAMES, "jurisdictions": {}}
+    for j in cfg["jurisdictions"]:
+        if j["adapter"] == "limited":
+            continue
+        st = j["abbr"].lower()
+        latest = ROOT / "data" / "law" / st / "latest.json"
+        snap_date = json.loads(latest.read_text())["snapshot_date"] if latest.exists() else date
+        prov = json.loads((ROOT / "data" / "law" / st / snap_date / "provenance.json").read_text())
+        urls = [d["url"] for d in prov["downloads"]]
+        by_host: dict[str, list[str]] = {}
+        for u in urls:
+            by_host.setdefault(urlparse(u).netloc, []).append(u)
+        reasons, hosts = [], {}
+        for host, us in sorted(by_host.items()):
+            try:
+                txt = gate.read_robots(host)
+            except RuntimeError as exc:
+                reasons.append(f"{host}: {exc}")
+                continue
+            r = ai_agent_block(txt, us)
+            hosts[host] = {"robots_sha256": access.sha256_text(txt), "urls": len(us), "blocked": r, "ai_lines": robots_quote(txt)[:20]}
+            reasons += [f"{host}: {x}" for x in r]
+        res["jurisdictions"][j["abbr"]] = {"status": "blocked" if reasons else "pass", "reasons": reasons, "hosts": hosts, "checked_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
+        print(j["abbr"], "BLOCKED " + "; ".join(reasons) if reasons else "pass", flush=True)
+    d = ROOT / "data" / "law" / "_review"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "ai_rule.json").write_text(dumps(res))
+    return 0
 
 
 def short(sentence: str, words: int = 14) -> str:
@@ -97,12 +161,20 @@ def cmd_review(date: str, only: set[str] | None) -> int:
         h = urlparse(home).netloc
         if h in gate.robots and access.robots_allows(gate.robots[h], home):
             try:
-                page = gate._get(home, None).decode("utf-8", "replace")
+                try:
+                    page = gate._get(home, None).decode("utf-8", "replace")
+                except access.urllib.error.HTTPError as exc:  # one same-host https redirect of the home page
+                    loc = urljoin(home, exc.headers.get("Location") or "") if exc.code in (301, 302, 307, 308) else ""
+                    if not loc or urlparse(loc).scheme != "https" or urlparse(loc).netloc != h or not access.robots_allows(gate.robots[h], loc):
+                        raise
+                    home = loc
+                    rec["home_redirected_to"] = loc
+                    page = gate._get(home, None).decode("utf-8", "replace")
                 links = []
                 for m in re.finditer(r'(?is)<a\b[^>]*href="([^"#]+)"[^>]*>(.*?)</a>', page):
                     label = access.visible_text(m.group(2))
                     u = urljoin(home, html.unescape(m.group(1)))
-                    if urlparse(u).netloc in src["hosts"] and urlparse(u).scheme == "https" and (TERMS_LINK.search(label) or TERMS_LINK.search(urlparse(u).path)) and u not in links:
+                    if urlparse(u).netloc in src["hosts"] and urlparse(u).scheme == "https" and (TERMS_LINK.search(label) or (TERMS_LINK.search(urlparse(u).path) and not u.lower().endswith(".pdf"))) and u not in links:
                         links.append(u)
                 for u in links[:4]:
                     if not access.robots_allows(gate.robots[urlparse(u).netloc], u):
@@ -175,7 +247,9 @@ def split_sections(lines: list[str], doc: dict) -> list[dict]:
                     cur["heading"] = re.split(r"\.\s", line)[0][:120]
                 cur["lines"].append(line)
     if not out and not doc.get("running"):
-        start = next((i for i, l in enumerate(lines) if doc.get("start") and re.search(doc["start"], l)), 0)
+        start = next((i for i, l in enumerate(lines) if doc.get("start") and re.search(doc["start"], l)), None if doc.get("start") else 0)
+        if start is None:  # the page does not hold the section (e.g. a 'File Not Found' page): not collected
+            return []
         end = next((i for i, l in enumerate(lines) if i > start and doc.get("end") and re.search(doc["end"], l)), len(lines))
         body = lines[start:end]
         if not body:
@@ -197,6 +271,8 @@ def split_sections(lines: list[str], doc: dict) -> list[dict]:
     seen: dict[str, int] = {}
     res = []
     for s in out:
+        if CHROME.search("\n".join(s["lines"])):
+            raise ValueError(f"{doc['id']} {s['section']}: site text (sign-in form, footer or not-found page) inside the section; add an 'end' pattern")
         if scope and not scope.search(s["section"]):
             continue
         t = "\n".join(s["lines"]).strip()
@@ -301,6 +377,10 @@ def acquire_one(j: dict, sources_doc: dict, gate: access.Gate, date: str) -> dic
     else:
         src = next(s for s in sources_doc["sources"] if s["id"] == j["source"])
         entry = gate.check(src)  # terms and robots first
+        planned = [u for doc in j.get("statutes", []) for u in (doc.get("urls") or [doc["url"]])]
+        block = [f"{h}: {x}" for h in src["hosts"] for x in ai_agent_block(gate.robots_text.get(h, ""), [u for u in planned if urlparse(u).netloc == h])]
+        if block:  # the AI-agent rule: nothing is downloaded
+            raise PermissionError(f"{j['abbr']}: AI-agent rule: {'; '.join(block)}; record the jurisdiction as limited")
         entry["robots_quote"] = {h: robots_quote(gate.robots_text.get(h, "")) for h in src["hosts"]}
         entry["terms_quote"] = src.get("terms_quote", [])
         prov["sources"].append(entry)
@@ -416,13 +496,15 @@ def cmd_acquire(date: str, only: set[str] | None, rebuild: bool = False) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("command", choices=["review", "acquire", "build"])
+    ap.add_argument("command", choices=["review", "acquire", "build", "ai-check"])
     ap.add_argument("--date", default=dt.date.today().isoformat())
     ap.add_argument("--only")
     a = ap.parse_args(argv)
     only = set(a.only.split(",")) if a.only else None
     if a.command == "review":
         return cmd_review(a.date, only)
+    if a.command == "ai-check":
+        return cmd_ai_check(a.date)
     return cmd_acquire(a.date, only, rebuild=a.command == "build")
 
 

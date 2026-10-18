@@ -1,5 +1,5 @@
 {
- "note": "Every jurisdiction's law adapter config (LAW-MOTOR-BUILD.md L8; D-198): one framework (pipeline/law/jurisdictions.py), per-jurisdiction sources, documents and section-heading patterns only. adapter pa and nh are the full L2-L7 adapters; generic collects the zoning-enabling statute named in statute_scope from the official source in pipeline/law/sources.json (terms and robots reviewed first); limited records why nothing is downloaded, with the date of the check. Washington, North Carolina, Michigan and Montana are D-157 states for model outputs only: their law text is collected, with no lever mapping.",
+ "note": "Every jurisdiction's law adapter config (LAW-MOTOR-BUILD.md L8; D-198): one framework (pipeline/law/jurisdictions.py), per-jurisdiction sources, documents and section-heading patterns only. adapter pa and nh are the full L2-L7 adapters; generic collects the zoning-enabling statute named in statute_scope from the official source in pipeline/law/sources.json (terms and robots reviewed first); limited records why nothing is downloaded, with the date of the check. Washington, North Carolina, Michigan and Montana are D-157 states for model outputs only: their law text is collected, with no lever mapping. AI-agent rule (coordinator, 2026-10-18): this corpus is gathered by an AI-directed pipeline, so a jurisdiction is limited when a host's robots.txt disallows the needed paths for any AI agent or AI crawler named in pipeline/law/jurisdictions.py (AI_AGENT_NAMES), or signals ai-train=no or ai-input=no, even if the project's User-Agent is not named; `ai-check` re-reads every downloading jurisdiction's robots files and make law-health requires a pass.",
  "jurisdictions": [
   {
    "abbr": "AL",
@@ -86,7 +86,8 @@
      "format": "pdf",
      "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-31.pdf",
      "split": "^(31-\\d+-\\d+(?:\\.\\d+)?)\\. (.+)$",
-     "scope": "^31-23-3"
+     "scope": "^31-23-3",
+     "end": "^(PART|ARTICLE|CHAPTER|SUBPART) [\\dIVXL]+\\b|^ANNOTATION|^Law reviews?:"
     }
    ]
   },
@@ -143,7 +144,8 @@
      "code": "F.S.",
      "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0163/0163.html",
      "split": "^(163\\.\\d+)\\s+(.+?)\\.?—",
-     "scope": "^163\\.3[12]"
+     "scope": "^163\\.3[12]",
+     "end": "^(PART|ARTICLE|CHAPTER|SUBPART) [\\dIVXL]+\\b"
     }
    ]
   },
@@ -178,28 +180,12 @@
    "abbr": "ID",
    "fips": "16",
    "name": "Idaho",
-   "adapter": "generic",
+   "adapter": "limited",
    "source": "id_leg",
-   "statute_scope": "Idaho Code 67-65 (Local Land Use Planning Act)",
-   "statutes": [
-    {
-     "id": "IC-67-65",
-     "code": "Idaho Code",
-     "format": "pdf",
-     "url": "https://legislature.idaho.gov/wp-content/uploads/statutesrules/idstat/Title67/T67CH65.pdf",
-     "running": "(?<![\\d-])(67-65\\d\\d[A-Z]?)\\.\\s+([A-Z][A-Z ,;'—\\-]{3,200}?)\\.\\s",
-     "normalize": [
-      [
-       "(\\d) - (\\d)",
-       "\\1-\\2"
-      ],
-      [
-       " ([.,;])",
-       "\\1"
-      ]
-     ]
-    }
-   ]
+   "limited": {
+    "reason": "AI-agent rule: legislature.idaho.gov's robots.txt disallows the statute paths for AI crawlers by name ('User-agent: PerplexityBot' / 'Disallow: /'; Applebot-Extended likewise); this corpus is gathered by an AI-directed pipeline, so the Idaho Code is not used",
+    "evidence": "data/law/_review/ai_rule.json and pipeline/law/sources.json#id_leg (checked 2026-10-18)"
+   }
   },
   {
    "abbr": "IL",
@@ -254,7 +240,8 @@
       "rx": "href=\"(/statutes/chapters/ch12/012_007_00(?:4[1-9]|[5-7]\\d)\\w*\\.html)\"",
       "parse": {
        "single": "^(12-7\\d\\d[a-z]?)\\.?\\s*(.*)$",
-       "start": "^12-7\\d\\d[a-z]?\\b"
+       "start": "^12-7\\d\\d[a-z]?\\b",
+       "end": "^(Law Review and Bar Journal References|Attorney General'?s Opinions|CASE ANNOTATIONS|Research and Practice Aids|Cross References)"
       }
      }
     }
@@ -289,7 +276,7 @@
    "name": "Louisiana",
    "adapter": "generic",
    "source": "la_leg",
-   "statute_scope": "R.S. 33:4780.40 to 33:4780.50 (parish zoning)",
+   "statute_scope": "R.S. 33:4780.40 to 33:4780.47 (parish zoning)",
    "statutes": [
     {
      "id": "RS-33-4780",
@@ -313,7 +300,8 @@
      ],
      "single": "^§(4780\\.\\d+)\\. (.+)$",
      "start": "^§\\d+(?:\\.\\d+)?\\. ",
-     "end": "^Acts \\d{4}|^Added by Acts"
+     "end": "^Acts \\d{4}|^Added by Acts",
+     "scope": "^4780\\.4\\d$"
     }
    ]
   },
@@ -323,7 +311,7 @@
    "name": "Maine",
    "adapter": "generic",
    "source": "me_leg",
-   "statute_scope": "30-A M.R.S. 4351 to 4364-B (land use regulation)",
+   "statute_scope": "30-A M.R.S. 4351 to 4364-B (land use regulation; sections 4364-A and 4364-B as held by the L3 reference documents where present)",
    "statutes": [
     {
      "id": "30A-MRS-43",
@@ -348,7 +336,7 @@
    "name": "Maryland",
    "adapter": "generic",
    "source": "md_leg",
-   "statute_scope": "Md. Code, Land Use 4-101 to 4-105 (zoning, non-charter counties and municipalities)",
+   "statute_scope": "Md. Code, Land Use 4-101 to 4-104 (zoning, non-charter counties and municipalities; the 4-105 page answered 'not found' on 2026-10-18)",
    "statutes": [
     {
      "id": "LU-4",
@@ -361,7 +349,8 @@
       "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=glu&section=4-105&enactments=false"
      ],
      "single": "^§(4–10\\d)\\.\\s*(.*)$",
-     "start": "^§4–10\\d\\."
+     "start": "^§4–10\\d\\.",
+     "end": "^Previous Next|^Validation$"
     }
    ]
   },
@@ -381,7 +370,8 @@
       "rx": "href=\"(/Laws/GeneralLaws/PartI/TitleVII/Chapter40A/Section\\w+)\"",
       "parse": {
        "single": "^Section (\\w+): (.+)$",
-       "start": "^Section \\w+: "
+       "start": "^Section \\w+: ",
+       "end": "^×$|Register for MyLegislature|^Sign In$|^Email Address$"
       }
      }
     }
@@ -500,7 +490,8 @@
       "https://nebraskalegislature.gov/laws/statutes.php?statute=19-915"
      ],
      "single": "^(19-9\\d\\d)\\.$",
-     "start": "^19-9\\d\\d\\.$"
+     "start": "^19-9\\d\\d\\.$",
+     "end": "^Annotations?$|^Frequent Questions$|^Previous|^Print Friendly$"
     }
    ]
   },
@@ -533,7 +524,7 @@
    "name": "New Jersey",
    "adapter": "limited",
    "limited": {
-    "reason": "robots rules unreadable: https://lis.njleg.state.nj.us/robots.txt answers with a redirect (HTTP 302) that is not followed, so the statutes gateway is not used",
+    "reason": "robots rules unreadable: https://lis.njleg.state.nj.us/robots.txt answers with a redirect (HTTP 302) to another host (njleg.state.nj.us), which is not followed, so the statutes gateway is not used",
     "evidence": "checked 2026-10-18"
    }
   },
@@ -673,7 +664,8 @@
      "id": "SCC-6-29",
      "code": "S.C. Code",
      "url": "https://www.scstatehouse.gov/code/t06c029.php",
-     "split": "^SECTION (6-29-\\d+)\\. (.+)$"
+     "split": "^SECTION (6-29-\\d+)\\. (.+)$",
+     "end": "^(PART|ARTICLE|CHAPTER|SUBPART) [\\dIVXL]+\\b"
     }
    ]
   },
@@ -829,7 +821,8 @@
      "format": "pdf",
      "url": "https://wyoleg.gov/statutes/compress/title15.pdf",
      "split": "^(15-\\d+-\\d+(?:\\.\\d+)?)\\. (.+)$",
-     "scope": "^15-1-6"
+     "scope": "^15-1-6",
+     "end": "^(PART|ARTICLE|CHAPTER|SUBPART) [\\dIVXL]+\\b"
     }
    ]
   }

@@ -35,8 +35,11 @@ def visible_text(page: str) -> str:
 
 
 def terms_excerpt(page: str, anchor: str, end: str) -> str:
-    """The reviewed part of a terms page: from `anchor` up to (not including) `end`."""
+    """The reviewed part of a terms page: from `anchor` up to (not including) `end`; with both empty (a source
+    marked terms_whole_page, L8), the page's whole visible text, so any change stops the run for a re-review."""
     text = visible_text(page)
+    if anchor == "" and end == "":
+        return text
     i = text.find(anchor)
     if i < 0:
         raise ValueError(f"terms page no longer contains {anchor!r}")

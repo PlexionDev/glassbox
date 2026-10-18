@@ -110,7 +110,7 @@ export function main(argv: string[]): number {
   if (cmd === "loopholes") {
     try { return loopholes(values); } catch (e) { console.error(`loopholes: ${(e as Error).message}`); return 1; }
   }
-  if (cmd === "health") return health(values.root ? resolve(values.root) : REPO);
+  if (cmd === "health") return health(values.root ? resolve(values.root) : REPO, join(REPO, "pipeline/law/jurisdictions.json"));
   if (cmd === "status") {
     const root = resolve(values.root ?? fileURLToPath(new URL("../../../", import.meta.url)));
     const found = modelCodeHash(root);
@@ -130,7 +130,7 @@ const REPO = resolve(PKG_ROOT, "../..");
 /** Every jurisdiction in the L8 config (pipeline/law/jurisdictions.json), Pennsylvania and New Hampshire first. */
 type Jur = { abbr: string; fips: string; name: string; adapter: string; limited?: { reason: string; evidence?: string } };
 /** Read when needed: the package also runs alone, with no pipeline/law beside it (§1.2). */
-const jurisdictions = (): Jur[] => { const p = join(REPO, "pipeline/law/jurisdictions.json"); return existsSync(p) ? (readJson(p) as { jurisdictions: Jur[] }).jurisdictions : []; };
+const jurisdictions = (p = join(REPO, "pipeline/law/jurisdictions.json")): Jur[] => existsSync(p) ? (readJson(p) as { jurisdictions: Jur[] }).jurisdictions : [];
 const states = (): string[] => [...new Set(["pa", "nh", ...jurisdictions().map((j) => j.abbr.toLowerCase()), "wa", "or", "mt", "me", "tx", "ca"])];
 /** States with a full corpus adapter (home of starter bills, scans and reach checks). */
 export const HOMES = ["PA", "NH"] as const;
@@ -166,16 +166,22 @@ function homeOf(v: Record<string, any>): Home {
  *  any limit. Fails when a jurisdiction is missing from the config or has no stored snapshot, a snapshot fails the
  *  snapshot checks (schema, citations, provenance, tier), a limited jurisdiction has no recorded reason or a tier
  *  other than limited, or an adapter that downloads collected nothing. */
-export function health(root: string): number {
-  const JURISDICTIONS = jurisdictions();
+/** Site text that must never be stored as statute text (as pipeline/law/jurisdictions.py CHROME). */
+const CHROME = /Forgot (your )?Password|Sign in to|File Not Found|Page Not Found|Privacy Policy|Register for MyLegislature|Frequent Questions/i;
+
+export function health(root: string, config = join(root, "pipeline/law/jurisdictions.json")): number {
+  const JURISDICTIONS = jurisdictions(config);
   const fails: string[] = [];
+  // The AI-agent rule (D-198): every downloading jurisdiction needs a recorded pass (data/law/_review/ai_rule.json).
+  const aiPath = join(root, "data/law/_review/ai_rule.json");
+  const ai = existsSync(aiPath) ? (readJson(aiPath) as { date: string; jurisdictions: Record<string, { status: string; reasons: string[] }> }) : null;
   const rows: string[][] = [];
   const tiers: Record<string, number> = {};
   if (JURISDICTIONS.length !== 51 || new Set(JURISDICTIONS.map((j) => j.abbr)).size !== 51 || !JURISDICTIONS.some((j) => j.abbr === "DC")) fails.push("config: 50 states and DC expected, once each");
   for (const j of JURISDICTIONS) {
     const st = j.abbr.toLowerCase();
     const latest = join(root, "data/law", st, "latest.json");
-    if (!existsSync(latest)) { fails.push(`${j.abbr}: no stored snapshot (run the acquisition)`); rows.push([j.abbr, j.adapter, "-", "-", "-", "-", "-", "-", "missing", ""]); continue; }
+    if (!existsSync(latest)) { fails.push(`${j.abbr}: no stored snapshot (run the acquisition)`); rows.push([j.abbr, j.adapter, "-", "-", "-", "-", "-", "-", "missing", "-", ""]); continue; }
     const snap = readJson(join(root, "data/law", st, (readJson(latest) as { snapshot: string }).snapshot)) as any;
     const errs = checkSnapshot(snap);
     if (errs.length) fails.push(`${j.abbr}: ${errs.length} snapshot check failure(s), first: ${errs[0]}`);
@@ -186,13 +192,17 @@ export function health(root: string): number {
     if (j.adapter === "limited" && (!j.limited?.reason || tier !== "limited")) fails.push(`${j.abbr}: limited without a reason, or tier ${tier}`);
     if (j.adapter !== "limited" && tier === "limited") fails.push(`${j.abbr}: adapter ${j.adapter} collected nothing`);
     if (snap.jurisdiction.abbr !== j.abbr || snap.jurisdiction.state_fips !== j.fips) fails.push(`${j.abbr}: snapshot jurisdiction ${snap.jurisdiction.abbr}/${snap.jurisdiction.state_fips} differs from the config`);
-    rows.push([j.abbr, j.adapter, snap.snapshot_date, String(r.statute_section.length), String(r.bill.length), String(r.clause.length), String(r.drafting_rule.length), String(r.reach.length), tier, reason]);
+    const chrome = r.statute_section.filter((x: any) => CHROME.test(x.text)).map((x: any) => x.id);
+    if (chrome.length) fails.push(`${j.abbr}: site text stored as statute text in ${chrome.slice(0, 3).join(", ")}`);
+    const rule = j.adapter === "limited" ? "n/a" : ai?.jurisdictions[j.abbr]?.status ?? "not checked";
+    if (j.adapter !== "limited" && rule !== "pass") fails.push(`${j.abbr}: AI-agent rule ${rule}${ai?.jurisdictions[j.abbr]?.reasons.length ? `: ${ai.jurisdictions[j.abbr]!.reasons[0]}` : " (run pipeline.law.jurisdictions ai-check)"}`);
+    rows.push([j.abbr, j.adapter, snap.snapshot_date, String(r.statute_section.length), String(r.bill.length), String(r.clause.length), String(r.drafting_rule.length), String(r.reach.length), tier, rule, reason]);
   }
-  console.log(["jur", "adapter", "snapshot", "sections", "bills", "clauses", "rules", "reach", "tier", "limit reason"].join("\t"));
+  console.log(["jur", "adapter", "snapshot", "sections", "bills", "clauses", "rules", "reach", "tier", "AI-agent rule", "limit reason"].join("\t"));
   for (const row of rows) console.log(row.join("\t"));
   console.log(`tiers: ${Object.entries(tiers).sort().map(([k, v]) => `${k} ${v}`).join(", ")} (${rows.length} jurisdictions)`);
   if (fails.length) { console.error(fails.map((f) => "FAIL " + f).join("\n")); console.log(`law-health: ${fails.length} failure(s)`); return 1; }
-  console.log("law-health: PASS (51 jurisdictions; every snapshot checked; every limit explained)");
+  console.log(`law-health: PASS (51 jurisdictions; every snapshot checked; every limit explained; AI-agent rule passed by every downloading jurisdiction, checked ${ai?.date})`);
   return 0;
 }
 
