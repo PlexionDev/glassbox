@@ -5156,6 +5156,24 @@
    },
    "note": "ADOPTED: every registered gate passes on the fresh states (VT, NE, OK, NM). The 65-74 row moves into its band (fresh 0.277 -> 0.760; fourth look 0.206 -> 0.786) with the 75+ row no worse on the fresh states. On the fourth look (FL, OH, MN, AZ; not gating, disclosed) the 75+ interval score still rises about 3% (less than E-144's 4.3-4.7%) and by more than one placebo SE at both levels (+0.0115 vs 0.0102 at 80%; +0.0086 vs 0.0076 at 50%), so that look would fail NW3 if it were gating. Goldens accepted under E-145 after the field diff (masked states pass/fail only); panel, scorecard, briefs, app bundles and humming rebuilt. Releases by older owners fall about 11-13% in PA and NH; net homes unchanged. Review (code-reviewer, request changes; text only) disclosures: (1) order of work: select, then placebo, then fetch (it printed file and county counts only), then the registration commit and push (0197efa, 12:11), then fit and score; the fetch provenance file was committed after. (2) The placebo is not a true null: states with sign +1 get E-144's actual fit (tuned on these six states) and states with sign -1 its mirror, so the 65-74 tolerances (0.18 / 0.13 coverage, 0.14 / 0.10 interval score) mix effect size with noise and are very wide; no effect on this verdict (every 65-74 change improves and the 75+ changes are improvements on the fresh states). Future release placebos should use a perturbation with no fitted direction. (3) The candidate's 65-74 spread (0.657) is 2.7 times E-144's (0.244), outside the placebo's stated scope. (4) The Connecticut and Alaska exclusions (structural, not outcome-based) decided two picks (without them the Northeast pick would be Maine and the West pick would change). (5) Placebo: six clusters, 334 counties; fresh test: four clusters, 217 counties. The placebo was run from the uncommitted tree on 85ee157; its code is in 0197efa (deterministic). Stale texts updated (assumptions/demographics.yaml sources, release_backtest labels, humming and scorecard labels).",
    "closed": "2026-10-18"
+  },
+  {
+   "id": "E-151",
+   "date": "2026-10-18",
+   "stage": "D (sentiment and intentions family, track C feasibility; Paul 2026-10-18)",
+   "role": "tuning",
+   "title": "Track C feasibility: can any sentiment source support a cycle test? Pre-stated counting rule, applied before any cycle test is designed",
+   "hypothesis": "Only the New York Fed SCE (from June 2013) is long enough to try (Paul). Its coverage starts after the 2005-2009 bust start years of the cycle series, so a cycle test under cycle_rules is expected to be infeasible.",
+   "change": "None to the model. Counting only: pipeline/sentiment/track_c.py (to be committed with the count).",
+   "commands": [
+    "uv run python -m pipeline.sentiment.track_c"
+   ],
+   "expected": "SCE: 0 complete national permit cycles inside its coverage and 0 bust-phase start years: infeasible. Wikipedia (2015-07), Indeed (2020-02), Household Pulse (2020-04 to 2024-09): fewer still: skipped.",
+   "rule": "Fixed before counting (D-192). For each usable source with first full signal year F (the first calendar year whose twelve months are all published): (C1) bust coverage: the number of the cycle series' bust start years (2005-2009, cycle_rules) with the signal available at the start year must be >= 3, AND (C2) complete cycles: the number of complete national housing cycles with both ends inside [F, 2025] must be >= 2. A complete cycle is trough to trough in annual national total units permitted (BPS county annual files in data/processed, sealed county-years dropped, D-087/D-151): turning points are local extrema of the annual series where the move to the next turning point is at least 15% in log terms (|log ratio| >= 0.15), alternating peak/trough, found by a single forward pass from F; a trough at F itself counts only if the next turning point is a peak. A cycle test is FEASIBLE for a source only if C1 and C2 both hold; otherwise it is skipped and the reason is reported. No cycle test is designed or run for a source that fails. Sources tested: nyfed_sce (F = 2014), wikimedia_pageviews (F = 2016), indeed_hiring_lab (F = 2021, February 2020 start), census_household_pulse (F = 2021; ends 2024).",
+   "disclosures": "National totals of raw BPS permits are inputs, not production outputs (D-157 does not apply); the count prints national figures only.",
+   "registered": "2026-10-18",
+   "decisions": "D-192",
+   "decision": "pending"
   }
  ]
 }

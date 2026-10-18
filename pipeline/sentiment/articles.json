@@ -1,0 +1,333 @@
+{
+ "id": "sentiment_wikipedia_articles_v1",
+ "registered": "2026-10-18",
+ "decision_record": "D-192",
+ "rule": "Pre-registered BEFORE any page-view data was requested or viewed (Paul, 2026-10-18). Exact English Wikipedia titles; the per-article API counts views of the exact title only (redirects are separate pages and are NOT added). A title that the API answers with HTTP 404 or with no data is recorded as missing in the vintage manifest and dropped; it is never replaced by another title after data are seen. Series: monthly views, en.wikipedia, all-access, agent=user, from 2015-07 to the last complete month. Changes to this list need a new version and a new registration.",
+ "masked_states_note": "D-157: Washington, North Carolina, Michigan and Montana state articles are acquired as inputs (Track A scores every state; masked states appear as pass/fail only) but never appear in the market pulse panel while masking holds. No metro article is listed for a metro centred in a masked state.",
+ "topics": {
+  "housing_stress": [
+   "Foreclosure",
+   "Eviction",
+   "Short sale (real estate)",
+   "Deed in lieu of foreclosure",
+   "Negative equity",
+   "Strategic default",
+   "Homelessness in the United States",
+   "Loan modification in the United States"
+  ],
+  "housing_demand": [
+   "Mortgage loan",
+   "Down payment",
+   "Closing costs",
+   "Home inspection",
+   "Real estate broker",
+   "Adjustable-rate mortgage",
+   "Fixed-rate mortgage",
+   "Refinancing"
+  ]
+ },
+ "indices": {
+  "housing_stress_index": "sum of monthly views over the housing_stress titles present in the vintage (national)",
+  "housing_demand_index": "sum of monthly views over the housing_demand titles present in the vintage (national)",
+  "state_interest": "monthly views of the state's own article (one title per state; state FIPS key)",
+  "metro_interest": "monthly views of the metro article (panel only; CBSA code key)"
+ },
+ "states": {
+  "01": {
+   "usps": "AL",
+   "title": "Alabama"
+  },
+  "02": {
+   "usps": "AK",
+   "title": "Alaska"
+  },
+  "04": {
+   "usps": "AZ",
+   "title": "Arizona"
+  },
+  "05": {
+   "usps": "AR",
+   "title": "Arkansas"
+  },
+  "06": {
+   "usps": "CA",
+   "title": "California"
+  },
+  "08": {
+   "usps": "CO",
+   "title": "Colorado"
+  },
+  "09": {
+   "usps": "CT",
+   "title": "Connecticut"
+  },
+  "10": {
+   "usps": "DE",
+   "title": "Delaware"
+  },
+  "11": {
+   "usps": "DC",
+   "title": "Washington, D.C."
+  },
+  "12": {
+   "usps": "FL",
+   "title": "Florida"
+  },
+  "13": {
+   "usps": "GA",
+   "title": "Georgia (U.S. state)"
+  },
+  "15": {
+   "usps": "HI",
+   "title": "Hawaii"
+  },
+  "16": {
+   "usps": "ID",
+   "title": "Idaho"
+  },
+  "17": {
+   "usps": "IL",
+   "title": "Illinois"
+  },
+  "18": {
+   "usps": "IN",
+   "title": "Indiana"
+  },
+  "19": {
+   "usps": "IA",
+   "title": "Iowa"
+  },
+  "20": {
+   "usps": "KS",
+   "title": "Kansas"
+  },
+  "21": {
+   "usps": "KY",
+   "title": "Kentucky"
+  },
+  "22": {
+   "usps": "LA",
+   "title": "Louisiana"
+  },
+  "23": {
+   "usps": "ME",
+   "title": "Maine"
+  },
+  "24": {
+   "usps": "MD",
+   "title": "Maryland"
+  },
+  "25": {
+   "usps": "MA",
+   "title": "Massachusetts"
+  },
+  "26": {
+   "usps": "MI",
+   "title": "Michigan"
+  },
+  "27": {
+   "usps": "MN",
+   "title": "Minnesota"
+  },
+  "28": {
+   "usps": "MS",
+   "title": "Mississippi"
+  },
+  "29": {
+   "usps": "MO",
+   "title": "Missouri"
+  },
+  "30": {
+   "usps": "MT",
+   "title": "Montana"
+  },
+  "31": {
+   "usps": "NE",
+   "title": "Nebraska"
+  },
+  "32": {
+   "usps": "NV",
+   "title": "Nevada"
+  },
+  "33": {
+   "usps": "NH",
+   "title": "New Hampshire"
+  },
+  "34": {
+   "usps": "NJ",
+   "title": "New Jersey"
+  },
+  "35": {
+   "usps": "NM",
+   "title": "New Mexico"
+  },
+  "36": {
+   "usps": "NY",
+   "title": "New York (state)"
+  },
+  "37": {
+   "usps": "NC",
+   "title": "North Carolina"
+  },
+  "38": {
+   "usps": "ND",
+   "title": "North Dakota"
+  },
+  "39": {
+   "usps": "OH",
+   "title": "Ohio"
+  },
+  "40": {
+   "usps": "OK",
+   "title": "Oklahoma"
+  },
+  "41": {
+   "usps": "OR",
+   "title": "Oregon"
+  },
+  "42": {
+   "usps": "PA",
+   "title": "Pennsylvania"
+  },
+  "44": {
+   "usps": "RI",
+   "title": "Rhode Island"
+  },
+  "45": {
+   "usps": "SC",
+   "title": "South Carolina"
+  },
+  "46": {
+   "usps": "SD",
+   "title": "South Dakota"
+  },
+  "47": {
+   "usps": "TN",
+   "title": "Tennessee"
+  },
+  "48": {
+   "usps": "TX",
+   "title": "Texas"
+  },
+  "49": {
+   "usps": "UT",
+   "title": "Utah"
+  },
+  "50": {
+   "usps": "VT",
+   "title": "Vermont"
+  },
+  "51": {
+   "usps": "VA",
+   "title": "Virginia"
+  },
+  "53": {
+   "usps": "WA",
+   "title": "Washington (state)"
+  },
+  "54": {
+   "usps": "WV",
+   "title": "West Virginia"
+  },
+  "55": {
+   "usps": "WI",
+   "title": "Wisconsin"
+  },
+  "56": {
+   "usps": "WY",
+   "title": "Wyoming"
+  }
+ },
+ "metros": {
+  "35620": {
+   "title": "New York metropolitan area"
+  },
+  "31080": {
+   "title": "Greater Los Angeles"
+  },
+  "16980": {
+   "title": "Chicago metropolitan area"
+  },
+  "19100": {
+   "title": "Dallas–Fort Worth metroplex"
+  },
+  "26420": {
+   "title": "Greater Houston"
+  },
+  "47900": {
+   "title": "Washington metropolitan area"
+  },
+  "33100": {
+   "title": "Miami metropolitan area"
+  },
+  "37980": {
+   "title": "Delaware Valley"
+  },
+  "12060": {
+   "title": "Atlanta metropolitan area"
+  },
+  "38060": {
+   "title": "Phoenix metropolitan area"
+  },
+  "14460": {
+   "title": "Greater Boston"
+  },
+  "41860": {
+   "title": "San Francisco Bay Area"
+  },
+  "40140": {
+   "title": "Inland Empire"
+  },
+  "33460": {
+   "title": "Minneapolis–Saint Paul"
+  },
+  "41740": {
+   "title": "San Diego County, California"
+  },
+  "45300": {
+   "title": "Tampa Bay area"
+  },
+  "19740": {
+   "title": "Denver metropolitan area"
+  },
+  "12580": {
+   "title": "Baltimore metropolitan area"
+  },
+  "41180": {
+   "title": "Greater St. Louis"
+  },
+  "36740": {
+   "title": "Greater Orlando"
+  },
+  "38900": {
+   "title": "Portland metropolitan area"
+  },
+  "41700": {
+   "title": "Greater San Antonio"
+  },
+  "38300": {
+   "title": "Pittsburgh metropolitan area"
+  },
+  "40900": {
+   "title": "Sacramento metropolitan area"
+  },
+  "29820": {
+   "title": "Las Vegas Valley"
+  },
+  "12420": {
+   "title": "Greater Austin"
+  },
+  "17460": {
+   "title": "Greater Cleveland"
+  },
+  "10900": {
+   "title": "Lehigh Valley"
+  },
+  "25420": {
+   "title": "Harrisburg–Carlisle metropolitan statistical area"
+  },
+  "31700": {
+   "title": "Manchester–Nashua metropolitan area"
+  }
+ }
+}
