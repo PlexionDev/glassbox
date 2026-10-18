@@ -3,7 +3,7 @@
 
 # Pennsylvania <span class="n" data-src="bill" data-path="/bill" data-rule="str">SB 1346</span>: homes likely to be permitted relative to current law, <span class="n" data-src="run" data-path="/forecast_years/0" data-rule="exact">2027</span>–<span class="n" data-src="run" data-path="/forecast_years/4" data-rule="exact">2031</span>
 
-Bill brief · Glassbox · run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">c1250d406fab</span></code> · outcome: <span class="n" data-src="run" data-path="/outcome" data-rule="str">housing units authorized by building permits (Census BPS); scenarios are relative to current law</span> · bill status as of <span class="n" data-src="bill" data-path="/status/as_of" data-rule="str">2026-10-16</span>: <span class="n" data-src="bill" data-path="/status/last_action" data-rule="str">First consideration, July 12, 2026</span>
+Bill brief · Glassbox · run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">c598b07b82d9</span></code> · outcome: <span class="n" data-src="run" data-path="/outcome" data-rule="str">housing units authorized by building permits (Census BPS); scenarios are relative to current law</span> · bill status as of <span class="n" data-src="bill" data-path="/status/as_of" data-rule="str">2026-10-16</span>: <span class="n" data-src="bill" data-path="/status/last_action" data-rule="str">First consideration, July 12, 2026</span>
 
 ## Bottom line
 
@@ -170,7 +170,7 @@ Assumption files: <span class="n" data-src="run" data-path="/assumptions_version
 
 ## Reproduce and edit
 
-Reproduce: run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">c1250d406fab</span></code>, model code <code><span class="n" data-src="run" data-path="/reproduce/model_code_sha256" data-rule="str">f6da0674e802548a</span></code>: <code><span class="n" data-src="run" data-path="/reproduce/command" data-rule="str">make setup &amp;&amp; make data &amp;&amp; node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346</span></code>.
+Reproduce: run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">c598b07b82d9</span></code>, model code <code><span class="n" data-src="run" data-path="/reproduce/model_code_sha256" data-rule="str">3bcacc2456d64ec9</span></code>: <code><span class="n" data-src="run" data-path="/reproduce/command" data-rule="str">make setup &amp;&amp; make data &amp;&amp; node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346</span></code>.
 
 Data mode: <span class="n" data-src="run" data-path="/reproduce/data_mode" data-rule="str">mixed</span>. <span class="n" data-src="run" data-path="/reproduce/note" data-rule="str">Live downloads can change when publishers revise data; the table checksums show whether yours match.</span>
 

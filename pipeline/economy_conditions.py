@@ -16,7 +16,8 @@ What:   build   Reads the E-108b back-test rows (pipeline/cycle_bias.py COMMAND:
                 M exp(q90) of the uncentred errors; M the row's back-test median): coverage and median error.
         runs    Runs PA and NH and the masked states (D-157: WA, NC, MI, MT; pass/fail only) under each condition and
                 without the flag, and checks G4: the chosen condition's headline equals its block entry, the typical
-                entry equals production, ADU / missing-middle / TOD increments identical across conditions, parking and
+                entry equals production, ADU / missing-middle / TOD increments identical under typical and expansion (E-135:
+                the downturn's carry the E-043 recession stress path), parking and
                 fee P50 ordered downturn < typical < expansion, P10 <= P50 <= P90.
 Why:    Paul (2026-10-18): cycle phase as an explicit condition; Glassbox compares policies under a chosen economy
         (typical, expansion or downturn, built from historical periods); it does not forecast the housing cycle (D-168).
@@ -24,6 +25,11 @@ Output: validation/economy_conditions.json (read by node cli/run.ts --economy); 
         (G2, G3) and runs.json (G4; PA and NH figures; masked states pass/fail only).
 Usage:  uv run --frozen python -m pipeline.economy_conditions build --rows outputs/e134/backtest_2005_2020.json
         uv run --frozen python -m pipeline.economy_conditions runs [--draws N]
+        uv run --frozen python -m pipeline.economy_conditions stress-runs --label before|after [--draws N]
+        uv run --frozen python -m pipeline.economy_conditions stress-compare
+        (E-135, D-173: runs every state without the flag and under each condition, before and after the downturn is
+        paired with the E-043 recession stress path, and checks S1-S4; validation/experiments/e135/runs.json, PA and NH
+        figures, masked states pass/fail only.)
 """
 
 from __future__ import annotations
@@ -52,6 +58,15 @@ FRAMING = ("Glassbox compares policies under a chosen economy (typical, expansio
            "it does not forecast the housing cycle.")
 CONDITIONS = ["typical", "expansion", "downturn"]
 SCEN = ["adu_benchmark", "missing_middle_benchmark", "parking_benchmark", "tod_benchmark", "fee_benchmark"]
+# E-135 (D-173): the downturn's ADU, missing-middle and TOD increments carry the E-043 recession stress path.
+INCREMENTS = (
+    "Parking and fee increments (and lever runs that scale baseline draws) are computed on baseline homes and are"
+    " recomputed under each condition. ADU, missing-middle and TOD increments come from eligible lots, pencil "
+    "shares and uptake; they do not read the baseline. Under typical and expansion no condition changes their "
+    "inputs (rates, credit, demand), so they are the same (there is no expansion stress path). Under downturn "
+    "they take the E-043 recession stress path's rates, credit, costs and demand (E-135, D-173): downturn "
+    "includes the recession stress path (E-043), a stress assumption, not a fitted relationship."
+)
 NOT_BASELINE = ["adu_benchmark", "missing_middle_benchmark", "tod_benchmark"]  # increments that do not read the baseline
 ON_BASELINE = ["parking_benchmark", "fee_benchmark"]  # increments computed on baseline homes
 
@@ -154,9 +169,7 @@ def build(rows_path: Path) -> int:
                            "the phase's centred width errors of type t instead of validation/baseline_range_errors.json. Each county's five-year draws "
                            "become M x exp(shift + Q(u)), M the production simulated median and Q the empirical quantile of the width errors: today's "
                            "median carried through the phase's own errors. Rate and channel multipliers then apply as in production. typical: unchanged."),
-        "increments": ("Parking and fee increments (and lever runs that scale baseline draws) are computed on baseline homes and are recomputed under each "
-                       "condition. ADU, missing-middle and TOD increments come from eligible lots, pencil shares and uptake; they do not read the baseline "
-                       "and no condition changes their inputs (rates, credit, demand), so they are the same under every condition."),
+        "increments": INCREMENTS,
         "source_rows": {"command": cyc["command"], "rows_file_sha256": sha, "sealed": sealed, "file_checked_against": CYCLE},
         "conditions": conds,
     }
@@ -215,7 +228,8 @@ def check_state(st: str, draws: str | None) -> tuple[dict, dict]:
     checks["typical_equals_production"] = (_rng(prod["baseline"]["five_year_total"]) == _rng(ent["typical"]["baseline_five_year"])
                                            and all(_rng(inc(prod, k)) == _rng(ent["typical"]["increments_five_year"][k]) for k in SCEN))
     checks["typical_run_equals_production"] = (prod["baseline"] == runs["typical"]["baseline"] and prod["scenarios"] == runs["typical"]["scenarios"])
-    checks["adu_mm_tod_same_under_every_condition"] = all(_rng(ent[c]["increments_five_year"][k]) == _rng(ent["typical"]["increments_five_year"][k]) for c in CONDITIONS for k in NOT_BASELINE)
+    # E-135 (D-173): the same under typical and expansion; the downturn's carry the E-043 recession stress path.
+    checks["adu_mm_tod_same_typical_expansion"] = all(_rng(ent["expansion"]["increments_five_year"][k]) == _rng(ent["typical"]["increments_five_year"][k]) for k in NOT_BASELINE)
     on_base = ON_BASELINE + [k for k in ["fee_companion_documented_fees"] if k in ent["typical"]["increments_five_year"]]
     checks["parking_fee_ordered"] = all(ent["downturn"]["increments_five_year"][k]["p50"] < ent["typical"]["increments_five_year"][k]["p50"] < ent["expansion"]["increments_five_year"][k]["p50"] for k in on_base)
     checks["baseline_ordered"] = ent["downturn"]["baseline_five_year"]["p50"] < ent["typical"]["baseline_five_year"]["p50"] < ent["expansion"]["baseline_five_year"]["p50"]
@@ -245,6 +259,185 @@ def runs(draws: str | None) -> int:
     return 0 if ok else 1
 
 
+# E-135 (D-173): the downturn paired with the E-043 recession stress path for ADU, missing middle and TOD.
+STRESS_LABEL = "downturn includes the recession stress path (E-043), a stress assumption, not a fitted relationship"
+E135 = ROOT / "outputs/e135"
+E135_RUNS = ROOT / "validation/experiments/e135/runs.json"
+VOLATILE = {"run_id", "model_code_sha256"}  # differ between code versions by construction (E-134 G1)
+
+
+def _strip(x):
+    if isinstance(x, dict):
+        return {k: _strip(v) for k, v in x.items() if k not in VOLATILE}
+    if isinstance(x, list):
+        return [_strip(v) for v in x]
+    return x
+
+
+def stress_runs(label: str, draws: str | None) -> int:
+    """Runs every state (PA, NH, masked) without the flag and under each condition into outputs/e135/<label>/."""
+    for st in ["42", "33", *sorted(no_inspection.masked_fips())]:
+        base = E135 / label / st
+        _run(st, base / "none", None, draws)
+        for c in CONDITIONS:
+            _run(st, base / c, c, draws)
+        print(st, label, "done")
+    return 0
+
+
+def _load(label: str, st: str, c: str) -> dict:
+    return json.loads((E135 / label / st / c / f"run_{st}.json").read_text())
+
+
+def stress_check(st: str) -> tuple[dict, dict]:
+    """E-135 S1-S4 for one state: (checks, table). Tables are for unmasked states only (callers drop masked ones)."""
+    b = {c: _load("before", st, c) for c in ["none", *CONDITIONS]}
+    a = {c: _load("after", st, c) for c in ["none", *CONDITIONS]}
+    eb = {c: b["typical"]["economy_conditions"]["conditions"][c] for c in CONDITIONS}
+    ea = {c: a["typical"]["economy_conditions"]["conditions"][c] for c in CONDITIONS}
+    nochosen = lambda e: {k: v for k, v in e.items() if k != "chosen"}
+    on_base = ON_BASELINE + [k for k in ["fee_companion_documented_fees"] if k in ea["typical"]["increments_five_year"]]
+    inc = lambda run, k: next(x for x in run["scenarios"] if x["scenario"] == k)["increment_vs_baseline"]["five_year_total"]
+    ck: dict[str, bool] = {}
+    ck["S1_no_flag_run_unchanged"] = _strip(a["none"]) == _strip(b["none"]) and "economy_conditions" not in a["none"]
+    ck["S2_typical_expansion_entries_unchanged"] = all(nochosen(ea[c]) == nochosen(eb[c]) for c in ["typical", "expansion"])
+    ck["S2_typical_expansion_runs_unchanged"] = all(a[c]["baseline"] == b[c]["baseline"] and a[c]["scenarios"] == b[c]["scenarios"] for c in ["typical", "expansion"])
+    ck["S2_downturn_baseline_parking_fees_unchanged"] = (ea["downturn"]["baseline_five_year"] == eb["downturn"]["baseline_five_year"]
+        and all(ea["downturn"]["increments_five_year"][k] == eb["downturn"]["increments_five_year"][k] for k in on_base)
+        and a["downturn"]["baseline"] == b["downturn"]["baseline"]
+        and all(inc(a["downturn"], k) == inc(b["downturn"], k) for k in on_base))
+    p50 = lambda c, k: ea[c]["increments_five_year"][k]["p50"]
+    ck["S3_adu_lower"] = p50("downturn", "adu_benchmark") < p50("typical", "adu_benchmark")
+    ck["S3_mm_tod_not_higher"] = all(p50("downturn", k) <= p50("typical", k) for k in ["missing_middle_benchmark", "tod_benchmark"])
+    blk = {c: a[c]["economy_conditions"] for c in CONDITIONS}
+    same = lambda bl: json.dumps({**{k: v for k, v in bl.items() if k not in ("conditions", "chosen")}, "conditions": {k: nochosen(v) for k, v in bl["conditions"].items()}}, sort_keys=True)
+    ck["S4_blocks_identical_across_runs"] = all(same(blk[c]) == same(blk["typical"]) and blk[c]["conditions"][c]["chosen"] for c in CONDITIONS)
+    ck["S4_headline_equals_entry"] = all(_rng(a[c]["baseline"]["five_year_total"]) == _rng(ea[c]["baseline_five_year"])
+                                         and all(_rng(inc(a[c], k)) == _rng(ea[c]["increments_five_year"][k]) for k in SCEN) for c in CONDITIONS)
+    ck["S4_adu_mm_tod_same_typical_expansion"] = all(ea["expansion"]["increments_five_year"][k] == ea["typical"]["increments_five_year"][k] for k in NOT_BASELINE)
+    ck["S4_parking_fee_ordered"] = all(p50("downturn", k) < p50("typical", k) < p50("expansion", k) for k in on_base)
+    ranges = [ea[c]["baseline_five_year"] for c in CONDITIONS] + [ea[c]["increments_five_year"][k] for c in CONDITIONS for k in ea[c]["increments_five_year"]]
+    ck["S4_p10_le_p50_le_p90"] = all(r["p10"] <= r["p50"] <= r["p90"] for r in ranges)
+    ck["S4_no_stress_path_on_typical_expansion"] = all("stress_path" not in ea[c] for c in ["typical", "expansion"])
+    ck["S4_label_verbatim"] = (ea["downturn"].get("stress_path", {}).get("label") == STRESS_LABEL
+                               and blk["typical"].get("downturn_stress_path", {}).get("label") == STRESS_LABEL)
+    tab = lambda e: {c: {"baseline_five_year": e[c]["baseline_five_year"], **{k: e[c]["increments_five_year"][k] for k in SCEN}} for c in CONDITIONS}
+    return ck, {"before": tab(eb), "after": tab(ea)}
+
+
+def stress_compare() -> int:
+    masked = no_inspection.masked_fips()
+    out: dict[str, dict] = {"experiment": "E-135", "decision": "D-173", "label": STRESS_LABEL, "states": {}}
+    ok = True
+    for st in ["42", "33", *sorted(masked)]:
+        checks, table = stress_check(st)
+        passed = all(checks.values())
+        ok &= passed
+        if st in masked:
+            out["states"][st] = {"masked_D157": True, "pass": passed}  # pass/fail only
+            print(st, "masked (D-157):", "pass" if passed else "FAIL")
+        else:
+            out["states"][st] = {"pass": passed, "checks": checks, "five_year_by_condition": table}
+            print(st, "pass" if passed else "FAIL", {k: v for k, v in checks.items() if not v} or "")
+    out["pass"] = ok
+    E135_RUNS.parent.mkdir(parents=True, exist_ok=True)
+    E135_RUNS.write_text(json.dumps(out, indent=1) + "\n")
+    return 0 if ok else 1
+
+
+# E-135 amendment 1 (D-173): opt-in lever increments that do not read the baseline take the stress path under downturn.
+E135_LEV = ROOT / "outputs/e135lev"
+E135_LEVERS = ROOT / "validation/experiments/e135/levers.json"
+LEVER_BLOCKS = ["commercial_by_right_scenario", "lot_size_cap_scenario", "approval_clock_scenario", "single_stair_scenario",
+                "manufactured_housing_scenario", "office_conversion_scenario"]
+LEVER_SETS = {"L": "--commercial-by-right tx --lot-size-cap tx_sb15 --approval-clock wy_hb2 --single-stair mt_sb213 --manufactured road301 --office-conversion cap_pdcp",
+              "B": "the SB 1346 clock (--approval-clock pa_sb1346; PA with its --exclude-places)"}
+
+
+def _lever_headline(b: dict) -> dict | None:
+    if "increment_vs_baseline" in b:
+        return b["increment_vs_baseline"]["five_year_total"]
+    if b.get("estimated") and "homes_added_by_programme" in b:  # office conversion: the programme's added homes
+        return b["homes_added_by_programme"]["increment_vs_baseline"]["five_year_total"]
+    return None
+
+
+EXPECTED_STRESSED = {"42": {"commercial_by_right_scenario", "manufactured_housing_scenario", "office_conversion_scenario"},
+                     "33": {"commercial_by_right_scenario", "manufactured_housing_scenario"}}  # office conversion: PA only
+MIRRORS = {"manufactured_lever_increment", "homes_from_office_conversion_not_new_construction_permits"}  # value_gap lines of stressed levers
+NOT_STRESSED_WHY = {"approval_clock_scenario": "not stressed: the clause on new 1-unit homes reads the baseline",
+                    "lot_size_cap_scenario": "not stressed: reads the baseline (subdivision channel)",
+                    "single_stair_scenario": "not stressed: reads the baseline"}
+
+
+def _drop(x, keys):
+    if isinstance(x, dict):
+        return {k: _drop(v, keys) for k, v in x.items() if k not in keys}
+    if isinstance(x, list):
+        return [_drop(v, keys) for v in x]
+    return x
+
+
+def lever_check(st: str) -> tuple[dict, dict]:
+    """A1-A4 for one unmasked state (PA, NH): checks and the lever table, before and after."""
+    ld = lambda lab, ls, c: json.loads((E135_LEV / lab / st / ls / c / f"run_{st}.json").read_text())
+    rng = lambda r: None if r is None else {k: r[k] for k in ("p10", "p50", "p90")}
+    ck: dict[str, bool] = {}
+    table: dict[str, dict] = {}
+    for ls in LEVER_SETS:
+        b = {c: ld("before", ls, c) for c in ["none", *CONDITIONS]}
+        a = {c: ld("after", ls, c) for c in ["none", *CONDITIONS]}
+        ck[f"{ls}_A1_no_flag_unchanged"] = _strip(a["none"]) == _strip(b["none"])
+        def drop_dsp(r):
+            r = _strip(r)
+            for f in ("downturn_stress_path", "limits"):  # disclosure text updated by the amendment; no number
+                r.get("economy_conditions", {}).pop(f, None)
+            return r
+        ck[f"{ls}_A2_typical_expansion_unchanged"] = all(drop_dsp(a[c]) == drop_dsp(b[c]) for c in ["typical", "expansion"])
+        da, db = a["downturn"], b["downturn"]
+        stressed = {k for k in LEVER_BLOCKS if k in da and "stress_path" in da[k]}
+        rest = lambda r: _drop(drop_dsp(r), stressed | MIRRORS)
+        ck[f"{ls}_A3_downturn_rest_unchanged"] = rest(da) == rest(db)  # the whole run but the stressed blocks and their value_gap lines
+        ok4 = stressed == (EXPECTED_STRESSED[st] if ls == "L" else set())
+        for k in sorted(stressed):
+            ha, hb = _lever_headline(da[k]), _lever_headline(db[k])
+            ok4 &= (da[k]["stress_path"]["label"] == STRESS_LABEL and ha is not None and hb is not None
+                    and ha["p10"] <= ha["p50"] <= ha["p90"] and ha["p50"] <= hb["p50"])
+            others = {}
+            for oa, ob in zip(da[k].get("other_variants") or [], db[k].get("other_variants") or []):
+                fa, fb = oa.get("five_year_total"), ob.get("five_year_total")
+                if isinstance(fa, dict) and isinstance(fb, dict) and "p50" in fa:
+                    others[oa["variant"]] = {"before": rng(fb), "after": rng(fa)}
+                    if "stress_path" in oa or k == "commercial_by_right_scenario":
+                        ok4 &= fa["p50"] <= fb["p50"]
+            table[f"{ls}:{k}"] = {"applies_to": da[k]["stress_path"]["applies_to"],
+                                  "before": {c: rng(_lever_headline(b[c][k])) for c in CONDITIONS},
+                                  "after": {c: rng(_lever_headline(a[c][k])) for c in CONDITIONS},
+                                  **({"other_variants_downturn": others} if others else {})}
+        ck[f"{ls}_A4_expected_blocks_stressed_down_or_flat_labelled"] = ok4
+        for k in LEVER_BLOCKS:
+            if k in da and k not in stressed and _lever_headline(da[k]) is not None:
+                why = NOT_STRESSED_WHY.get(k, "not stressed")
+                if k == "approval_clock_scenario" and da[k].get("variant") == "pa_sb1346":
+                    why = "not stressed: registered, not adopted (A4 failed: rose under the stress; first_pass in sb1346_first_pass.json)"
+                table[f"{ls}:{k}"] = {"applies_to": why, "downturn": rng(_lever_headline(da[k]))}
+    return ck, table
+
+
+def lever_compare() -> int:
+    out: dict = {"experiment": "E-135 amendment 1", "decision": "D-173", "label": STRESS_LABEL, "lever_sets": LEVER_SETS,
+                 "masked": "not run for levers (D-157); goldens cover their production runs", "states": {}}
+    ok = True
+    for st in ["42", "33"]:
+        checks, table = lever_check(st)
+        ok &= all(checks.values())
+        out["states"][st] = {"pass": all(checks.values()), "checks": checks, "levers_five_year": table}
+        print(st, "pass" if all(checks.values()) else "FAIL", {k: v for k, v in checks.items() if not v} or "")
+    out["pass"] = ok
+    E135_LEVERS.write_text(json.dumps(out, indent=1) + "\n")
+    return 0 if ok else 1
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -253,9 +446,20 @@ def main() -> int:
     r = sub.add_parser("runs")
     r.add_argument("--draws")
     r.add_argument("--reuse", action="store_true")
+    sr = sub.add_parser("stress-runs")
+    sr.add_argument("--label", required=True, choices=["before", "after"])
+    sr.add_argument("--draws")
+    sub.add_parser("stress-compare")
+    sub.add_parser("lever-compare")
     a = ap.parse_args()
     global REUSE
     REUSE = getattr(a, "reuse", False)
+    if a.cmd == "stress-runs":
+        return stress_runs(a.label, a.draws)
+    if a.cmd == "stress-compare":
+        return stress_compare()
+    if a.cmd == "lever-compare":
+        return lever_compare()
     return build(ROOT / a.rows) if a.cmd == "build" else runs(a.draws)
 
 

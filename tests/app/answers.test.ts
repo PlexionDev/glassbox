@@ -82,13 +82,15 @@ test("committed bundles carry the three economies (E-134) and the economy block'
     for (const c of a.choices.filter((x) => x.scenario !== "single_stair_scenario")) {
       const t = c.conditions.typical!, x = c.conditions.expansion!, d = c.conditions.downturn!;
       assert.ok(d.baseline_five_year.p50 < t.baseline_five_year.p50 && t.baseline_five_year.p50 < x.baseline_five_year.p50, `${st} ${c.id} baselines ordered`);
-      // ADU, missing-middle and TOD increments do not read the baseline (E-134); parking and fees move with it.
+      // ADU, missing-middle and TOD increments do not read the baseline (E-134): the same under expansion; under downturn
+      // they carry the E-043 recession stress path and its label (E-135, D-173); parking and fees move with the baseline.
       if (["adu_benchmark", "missing_middle_benchmark", "tod_benchmark"].includes(c.scenario)) {
         assert.equal(x.five_year.p50, t.five_year.p50);
-        assert.ok(x.same_as_typical && d.same_as_typical);
+        assert.ok(x.same_as_typical && !d.same_as_typical);
+        assert.equal(d.stress_label, "downturn includes the recession stress path (E-043), a stress assumption, not a fitted relationship");
+        assert.ok(d.five_year.p50 <= t.five_year.p50, `${st} ${c.id} downturn stress not higher`);
         // the chance of any added homes does not change by grid resolution alone (review, D-174)
         assert.equal(oddsSentences(a, c, "expansion")!.any, oddsSentences(a, c, "typical")!.any);
-        assert.equal(oddsSentences(a, c, "downturn")!.any, oddsSentences(a, c, "typical")!.any);
       }
       else assert.ok(d.five_year.p50 < t.five_year.p50 && t.five_year.p50 < x.five_year.p50, `${st} ${c.id} increments ordered`);
     }

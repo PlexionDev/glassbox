@@ -45,8 +45,8 @@
   "cycle_bias_disclosure": "The baseline ran high in the 2005–2009 bust and low in the 2010s expansion; see D-168.",
   "conditions": {
    "typical": "today's production baseline, unchanged",
-   "expansion": "the baseline carried through its held-out errors from the 2010–2019 start years (median shift by county type rural +0.164, suburban +0.248, urban +0.260)",
-   "downturn": "the same from the 2005–2009 bust start years (rural −0.558, suburban −0.669, urban −0.525)"
+   "expansion": "the baseline carried through its held-out errors from the 2010–2019 start years (median shift by county type rural +0.164, suburban +0.248, urban +0.260); there is no expansion stress path, so ADU, missing-middle and TOD increments equal typical's",
+   "downturn": "the same from the 2005–2009 bust start years (rural −0.558, suburban −0.669, urban −0.525); downturn includes the recession stress path (E-043), a stress assumption, not a fitted relationship, for the ADU, missing-middle and TOD increments (E-135, D-173)"
   },
   "check": {
    "what": "county 80% ranges under each condition, leave-one-state-out on the back-test rows of that phase (tuning data; a check of the pooling, not an independent test)",
@@ -62,7 +62,7 @@
    },
    "statewide": "not checked; statewide ranges under expansion and downturn are likely too narrow (a phase's miss is shared by a state's counties)"
   },
-  "source": "validation/economy_conditions.json, validation/experiments/e134/check.json (E-134, D-169); rows: validation/baseline_cycle_bias.json (E-108b)"
+  "source": "validation/economy_conditions.json, validation/experiments/e134/check.json (E-134, D-169); rows: validation/baseline_cycle_bias.json (E-108b); stress path: pipeline/stress_tests.py (E-043), validation/experiments/e135/runs.json (E-135, D-173)"
  },
  "retrocasts": [
   {

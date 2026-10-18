@@ -12,11 +12,12 @@ import { readParam, writeParams } from "./url.ts";
 import { useAnswers, useStateIndex } from "./useAnswers.ts";
 
 // E-134 (D-169): a condition shifts current-law homes by how far the baseline missed in that kind of period on the
-// back-test, by county type; no condition changes rates, credit or demand.
+// back-test, by county type. E-135 (D-173): downturn also applies the E-043 recession stress path to the reforms
+// that do not read the baseline (ADU, missing middle, TOD and some levers); expansion has no stress path.
 const ECONOMY_DETAIL: Record<Economy, string> = {
   typical: "Today's baseline: the run's simulated futures as published.",
-  expansion: "Current-law homes shifted by how far the baseline missed in the 2010–2019 expansion start years (back-test, by county type).",
-  downturn: "Current-law homes shifted by how far the baseline missed in the 2005–2009 bust start years (back-test, by county type).",
+  expansion: "Current-law homes shifted by how far the baseline missed in the 2010–2019 expansion start years (back-test, by county type). There is no expansion stress path.",
+  downturn: "Current-law homes shifted by how far the baseline missed in the 2005–2009 bust start years (back-test, by county type). Downturn includes the recession stress path (E-043), a stress assumption, not a fitted relationship.",
 };
 
 function Option({ name, checked, disabled = false, onChange, title, detail }: { name: string; checked: boolean; disabled?: boolean; onChange: () => void; title: string; detail?: string }) {

@@ -1,0 +1,420 @@
+{
+ "experiment": "E-135 amendment 1",
+ "decision": "D-173",
+ "label": "downturn includes the recession stress path (E-043), a stress assumption, not a fitted relationship",
+ "lever_sets": {
+  "L": "--commercial-by-right tx --lot-size-cap tx_sb15 --approval-clock wy_hb2 --single-stair mt_sb213 --manufactured road301 --office-conversion cap_pdcp",
+  "B": "the SB 1346 clock (--approval-clock pa_sb1346; PA with its --exclude-places)"
+ },
+ "masked": "not run for levers (D-157); goldens cover their production runs",
+ "states": {
+  "42": {
+   "pass": true,
+   "checks": {
+    "L_A1_no_flag_unchanged": true,
+    "L_A2_typical_expansion_unchanged": true,
+    "L_A3_downturn_rest_unchanged": true,
+    "L_A4_expected_blocks_stressed_down_or_flat_labelled": true,
+    "B_A1_no_flag_unchanged": true,
+    "B_A2_typical_expansion_unchanged": true,
+    "B_A3_downturn_rest_unchanged": true,
+    "B_A4_expected_blocks_stressed_down_or_flat_labelled": true
+   },
+   "levers_five_year": {
+    "L:commercial_by_right_scenario": {
+     "applies_to": "every variant in this block (rates, credit, costs vs values, demand absorption)",
+     "before": {
+      "typical": {
+       "p10": 7239,
+       "p50": 11626,
+       "p90": 17989
+      },
+      "expansion": {
+       "p10": 7239,
+       "p50": 11626,
+       "p90": 17989
+      },
+      "downturn": {
+       "p10": 7239,
+       "p50": 11626,
+       "p90": 17989
+      }
+     },
+     "after": {
+      "typical": {
+       "p10": 7239,
+       "p50": 11626,
+       "p90": 17989
+      },
+      "expansion": {
+       "p10": 7239,
+       "p50": 11626,
+       "p90": 17989
+      },
+      "downturn": {
+       "p10": 5025,
+       "p50": 8607,
+       "p90": 13836
+      }
+     },
+     "other_variants_downturn": {
+      "fl": {
+       "before": {
+        "p10": 6985,
+        "p50": 11236,
+        "p90": 17550
+       },
+       "after": {
+        "p10": 4708,
+        "p50": 8264,
+        "p90": 13324
+       }
+      },
+      "sb6": {
+       "before": {
+        "p10": 7190,
+        "p50": 11537,
+        "p90": 17916
+       },
+       "after": {
+        "p10": 4945,
+        "p50": 8520,
+        "p90": 13710
+       }
+      }
+     }
+    },
+    "L:manufactured_housing_scenario": {
+     "applies_to": "the chassis channel (demand absorption; its value-gap cost inputs stay at today's rates, as the run's value-gap block does)",
+     "before": {
+      "typical": {
+       "p10": 3,
+       "p50": 12,
+       "p90": 37
+      },
+      "expansion": {
+       "p10": 3,
+       "p50": 12,
+       "p90": 37
+      },
+      "downturn": {
+       "p10": 3,
+       "p50": 12,
+       "p90": 37
+      }
+     },
+     "after": {
+      "typical": {
+       "p10": 3,
+       "p50": 12,
+       "p90": 37
+      },
+      "expansion": {
+       "p10": 3,
+       "p50": 12,
+       "p90": 37
+      },
+      "downturn": {
+       "p10": 3,
+       "p50": 10,
+       "p90": 32
+      }
+     },
+     "other_variants_downturn": {
+      "va_hb655": {
+       "before": {
+        "p10": 0,
+        "p50": 236,
+        "p90": 920
+       },
+       "after": {
+        "p10": 0,
+        "p50": 236,
+        "p90": 920
+       }
+      },
+      "id_h800": {
+       "before": {
+        "p10": 0,
+        "p50": 79,
+        "p90": 634
+       },
+       "after": {
+        "p10": 0,
+        "p50": 79,
+        "p90": 634
+       }
+      },
+      "ut_sb168": {
+       "before": {
+        "p10": 8,
+        "p50": 24,
+        "p90": 57
+       },
+       "after": {
+        "p10": 8,
+        "p50": 24,
+        "p90": 57
+       }
+      }
+     }
+    },
+    "L:office_conversion_scenario": {
+     "applies_to": "every variant and cross-check in this block (rates, credit, demand absorption)",
+     "before": {
+      "typical": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 576
+      },
+      "expansion": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 576
+      },
+      "downturn": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 576
+      }
+     },
+     "after": {
+      "typical": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 576
+      },
+      "expansion": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 576
+      },
+      "downturn": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 108
+      }
+     }
+    },
+    "L:lot_size_cap_scenario": {
+     "applies_to": "not stressed: reads the baseline (subdivision channel)",
+     "downturn": {
+      "p10": 9,
+      "p50": 28,
+      "p90": 86
+     }
+    },
+    "L:approval_clock_scenario": {
+     "applies_to": "not stressed: the clause on new 1-unit homes reads the baseline",
+     "downturn": {
+      "p10": 160,
+      "p50": 542,
+      "p90": 1389
+     }
+    },
+    "L:single_stair_scenario": {
+     "applies_to": "not stressed: reads the baseline",
+     "downturn": {
+      "p10": 44,
+      "p50": 101,
+      "p90": 248
+     }
+    },
+    "B:approval_clock_scenario": {
+     "applies_to": "not stressed: registered, not adopted (A4 failed: rose under the stress; first_pass in sb1346_first_pass.json)",
+     "downturn": {
+      "p10": 22,
+      "p50": 92,
+      "p90": 245
+     }
+    }
+   }
+  },
+  "33": {
+   "pass": true,
+   "checks": {
+    "L_A1_no_flag_unchanged": true,
+    "L_A2_typical_expansion_unchanged": true,
+    "L_A3_downturn_rest_unchanged": true,
+    "L_A4_expected_blocks_stressed_down_or_flat_labelled": true,
+    "B_A1_no_flag_unchanged": true,
+    "B_A2_typical_expansion_unchanged": true,
+    "B_A3_downturn_rest_unchanged": true,
+    "B_A4_expected_blocks_stressed_down_or_flat_labelled": true
+   },
+   "levers_five_year": {
+    "L:commercial_by_right_scenario": {
+     "applies_to": "every variant in this block (rates, credit, costs vs values, demand absorption)",
+     "before": {
+      "typical": {
+       "p10": 661,
+       "p50": 1188,
+       "p90": 2014
+      },
+      "expansion": {
+       "p10": 661,
+       "p50": 1188,
+       "p90": 2014
+      },
+      "downturn": {
+       "p10": 661,
+       "p50": 1188,
+       "p90": 2014
+      }
+     },
+     "after": {
+      "typical": {
+       "p10": 661,
+       "p50": 1188,
+       "p90": 2014
+      },
+      "expansion": {
+       "p10": 661,
+       "p50": 1188,
+       "p90": 2014
+      },
+      "downturn": {
+       "p10": 444,
+       "p50": 845,
+       "p90": 1493
+      }
+     },
+     "other_variants_downturn": {
+      "fl": {
+       "before": {
+        "p10": 637,
+        "p50": 1141,
+        "p90": 1947
+       },
+       "after": {
+        "p10": 420,
+        "p50": 807,
+        "p90": 1446
+       }
+      },
+      "sb6": {
+       "before": {
+        "p10": 657,
+        "p50": 1179,
+        "p90": 2000
+       },
+       "after": {
+        "p10": 436,
+        "p50": 835,
+        "p90": 1481
+       }
+      }
+     }
+    },
+    "L:manufactured_housing_scenario": {
+     "applies_to": "the chassis channel (demand absorption; its value-gap cost inputs stay at today's rates, as the run's value-gap block does)",
+     "before": {
+      "typical": {
+       "p10": 1,
+       "p50": 2,
+       "p90": 7
+      },
+      "expansion": {
+       "p10": 1,
+       "p50": 2,
+       "p90": 7
+      },
+      "downturn": {
+       "p10": 1,
+       "p50": 2,
+       "p90": 7
+      }
+     },
+     "after": {
+      "typical": {
+       "p10": 1,
+       "p50": 2,
+       "p90": 7
+      },
+      "expansion": {
+       "p10": 1,
+       "p50": 2,
+       "p90": 7
+      },
+      "downturn": {
+       "p10": 0,
+       "p50": 2,
+       "p90": 6
+      }
+     },
+     "other_variants_downturn": {
+      "va_hb655": {
+       "before": {
+        "p10": 0,
+        "p50": 49,
+        "p90": 202
+       },
+       "after": {
+        "p10": 0,
+        "p50": 49,
+        "p90": 202
+       }
+      },
+      "id_h800": {
+       "before": {
+        "p10": 0,
+        "p50": 17,
+        "p90": 140
+       },
+       "after": {
+        "p10": 0,
+        "p50": 17,
+        "p90": 140
+       }
+      },
+      "ut_sb168": {
+       "before": {
+        "p10": 2,
+        "p50": 5,
+        "p90": 13
+       },
+       "after": {
+        "p10": 2,
+        "p50": 5,
+        "p90": 13
+       }
+      }
+     }
+    },
+    "L:lot_size_cap_scenario": {
+     "applies_to": "not stressed: reads the baseline (subdivision channel)",
+     "downturn": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "L:approval_clock_scenario": {
+     "applies_to": "not stressed: the clause on new 1-unit homes reads the baseline",
+     "downturn": {
+      "p10": 31,
+      "p50": 109,
+      "p90": 315
+     }
+    },
+    "L:single_stair_scenario": {
+     "applies_to": "not stressed: reads the baseline",
+     "downturn": {
+      "p10": 8,
+      "p50": 18,
+      "p90": 43
+     }
+    },
+    "B:approval_clock_scenario": {
+     "applies_to": "not stressed: registered, not adopted (A4 failed: rose under the stress; first_pass in sb1346_first_pass.json)",
+     "downturn": {
+      "p10": 2,
+      "p50": 10,
+      "p90": 29
+     }
+    }
+   }
+  }
+ },
+ "pass": true
+}

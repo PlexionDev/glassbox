@@ -1,0 +1,10 @@
+--- a/cli/run.ts
++++ b/cli/run.ts
+@@ runApprovalClockLever, ADU-coverage branch (E-135 amendment 1 first pass; not adopted) @@
+-      const effect = clockEffect(t, p, treasuryForProjects, draws);
+-      const sc = scenarios(p, draws, baseline.countyYearDraws!);
++      const effect = clockEffect(t, SC_ENV ? SC_ENV.credit(p) : p, SC_ENV?.treasuryForProjects ?? treasuryForProjects, draws);
++      const sc = scenarios(p, draws, baseline.countyYearDraws!, SC_ENV);
+@@ runApprovalClockLever, plausibility range check @@
+-    const e = r.effect, prem = get(ap, "risk_premium_small_builder"), rs = get(ap, "ac_permit_risk_share");
++    const e = r.effect, prem = get(terms.coverage === "adu" && SC_ENV ? SC_ENV.credit(ap) : ap, "risk_premium_small_builder"), rs = get(ap, "ac_permit_risk_share");
