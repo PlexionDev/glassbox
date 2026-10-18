@@ -228,3 +228,12 @@ test("anchor drift shape (E-143): a flat level shift for the first maxYears year
   for (const h of [0, 1, 2]) assert.ok(Math.abs(ratio(h) - Math.exp(0.05)) < 1e-6);
   for (const h of [3, 4]) assert.ok(Math.abs(ratio(h) - 1) < 1e-9);
 });
+
+test("anchor drift shape (E-143): with a bridge year (headline case) years s = 2..5 are shifted and s = 6 is not", () => {
+  const s: BaselineSettings = { ...settings, firstReportYear: years.at(-1)! + 2, trendDamping: { value: 0, distribution: { type: "fixed" } } };
+  const a = runBaseline(input, { ...s, anchor: { weight: 0, poolingK: 0 } });
+  const g = runBaseline(input, { ...s, anchor: { weight: 0, poolingK: 0, drift: () => 0.05, driftShape: { kind: "level", maxYears: 5 } } });
+  const ratio = (h: number) => g.counties[0]!.byYear[h]!.p50 / a.counties[0]!.byYear[h]!.p50;
+  for (const h of [0, 1, 2, 3]) assert.ok(Math.abs(ratio(h) - Math.exp(0.05)) < 1e-6);
+  assert.ok(Math.abs(ratio(4) - 1) < 1e-9);
+});

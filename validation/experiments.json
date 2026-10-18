@@ -4918,7 +4918,28 @@
    "rule": "Fixed before any fit or score. Alone against production (acfb919; E-117 baseline; start years 2005-2019; same draws, seeds, LOO widths). TARGETS (E-133): T2 |median signed log error| falls by more than one state-block bootstrap SE (2,000 resamples, seed 143) in the bust (2005-2009) AND in the expansion (2010-2019); T3 production minus candidate county mean absolute log error > 1 x its SE clustered by state; T4 the same for statewide five-year totals. NO WORSE, tolerances from validation/noise_tolerances.json (SHA-256 f46912b0a5fb7b127d6bae9aa2189e3236eb53931ab4caf09f9aa600fd153353; placebo pair, one state-clustered SE of the paired change): pooled bias |candidate| - |production| <= 0.0070 (no exemption); N1/N2 |coverage - nominal| change <= county 80% 0.0037, county 50% 0.0037, statewide 80% 0.0144, statewide 50% 0.0160; N3 |median signed error| change <= rural 0.0073, suburban 0.0080, urban 0.0178; N4 six tuning retrocasts: mean interval score / actual change <= 0.4303 AND <= 1.05 x C0's (ratio floor) AND no case inside its C0 80% range falls outside; N5 bust county mean absolute log error change <= 0.0084. ADOPT only if ALL hold; otherwise REJECT: production unchanged, goldens byte-identical. Reported either way: one comparison table, bias by start year, gamma by fold, PA and NH headlines (NH change reported), humming before and after.",
    "disclosures": "DESIGNED AFTER E-141's result (its T1 failure and NH check); follows E-137 and E-141; arm A (E-141 unchanged under noise tolerances) not run. The placebo tolerances were measured with E-141's compounding drift on the same state-drift path, a mechanism of similar size; the retrocast tolerance rests on six cases (weak; ratio floor kept). Retrocast fits use current-vintage state rows (E-141 disclosure). Masked states pooled only.",
    "registered": "2026-10-18",
-   "decisions": "D-183"
+   "decisions": "D-183",
+   "decision": "reject",
+   "before": {
+    "basis": "production acfb919 (E-117), start years 2005-2019, 44,548 county rows (identical to E-141's comparator)",
+    "bias": "pooled -0.0165, bust -0.581, expansion +0.188; rural -0.042, suburban +0.051, urban +0.055",
+    "PA_NH_baseline_p50": "138,620; 26,678"
+   },
+   "after": {
+    "setting": "production gamma 0.555 per unit log change (xbar 0.014)",
+    "T2": "bust -0.581 -> -0.485 (reduction 0.096, SE 0.005); expansion +0.188 -> +0.143 (0.045, SE 0.004): pass",
+    "T3": "county MAE gain 0.031 +/- 0.004: pass",
+    "T4": "statewide MAE gain 0.042 +/- 0.006: pass",
+    "NW_pooled_bias": "-0.0165 -> -0.0368 (|bias| up 0.0203 > 0.0070): FAIL",
+    "N1_N2": "county 80% 0.700, 50% 0.375; statewide 80% 0.557, 50% 0.311: pass",
+    "N3": "rural -0.042 -> -0.056 (|bias| up 0.0147 > 0.0073): FAIL; suburban +0.023, urban +0.031 pass",
+    "N4": "retrocasts 13.15 -> 12.59 (0.96x), none leaves its range: pass",
+    "N5": "bust county MAE change -0.074: pass",
+    "PA_NH_baseline_p50_if_adopted": "PA 133,177 (116,012-162,988), -3.9%; NH 29,568 (23,653-40,879), +10.8% (E-141's compounding drift: +17.8%)",
+    "humming": "statuses unchanged"
+   },
+   "note": "REJECTED: fails the pooled-bias no-worse check (|bias| up 0.020 against a 0.0070 tolerance) and N3 rural (up 0.015 against 0.0073); every target (T2-T4) and N1, N2, N4, N5 pass. The flat, capped shape changes the back-test result very little from E-141 (pooled -0.036 vs -0.037; same phase gains), so the pooled shift is the signal's, not the drift's shape; it does cut NH's headline shift from +17.8% to +10.8%. Production, assumptions and goldens unchanged. Arm A not run. Contrary to the registered expectation, the pooled shift is slightly larger than E-141's (|bias| up 0.0203 vs 0.0198). In headlines 2031's factor is 1, but range calibration still moves its median slightly (about 0.3-0.4% for PA and NH). Review (code-reviewer, approve): wording added; bridge-year unit test added; gate inputs are compared after 4-decimal rounding (as E-141), far from both limits.",
+   "closed": "2026-10-18"
   }
  ]
 }
