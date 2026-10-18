@@ -23,7 +23,9 @@ Pooled fit (`fit_pooled`, D-136 partial pooling): log errors against the demogra
         80% spread of the county term matches the 10th-90th percentile spread of the within-state residuals (states
         weighted equally); s_85 given s_75. The candidate's production values are the fit on all six states (`--fit`; not adopted).
 Usage:  uv run python -m pipeline.release_backtest                      (PA and NH: tuning data for the 85+ rate)
-        uv run python -m pipeline.release_backtest --validation         (FL, OH, MN, AZ: held-out states, scored leave-one-state-out; since E-145 also in the production fit)
+        uv run python -m pipeline.release_backtest --validation --fresh-table outputs/e145/decennial_tenure_by_age_fresh.parquet
+                                                                        (FL, OH, MN, AZ leave-one-state-out; since E-145 also in the production fit;
+                                                                         plus VT, NE, OK, NM with production's ranges: D-188)
         uv run python -m pipeline.release_backtest --fit                (pooled fit on all six states -> validation/experiments/e128/release_fit_candidate.json)
 Output: validation/release_backtest.json, validation/release_validation_states.json
 """
@@ -501,6 +503,9 @@ def main() -> int:
               if v["distribution"]["type"] == "triangular"}  # the E-128 county scales are fixed parameters
     ap = argparse.ArgumentParser()
     ap.add_argument("--validation", action="store_true", help="score the held-out states FL, OH, MN, AZ (leave-one-state-out when the pooled mechanism is on)")
+    ap.add_argument("--fresh-table", type=Path, default=None,
+                    help="with --validation (D-188): the fresh states' cohort table (E-145: outputs/e145/decennial_tenure_by_age_fresh.parquet, "
+                         "from `python -m pipeline.e145_releases fetch`); adds the holdout_fresh block scored with production's ranges")
     ap.add_argument("--fit", action="store_true", help="E-128 pooled fit on all six states -> validation/experiments/e128/release_fit_candidate.json")
 
     args = ap.parse_args()
@@ -556,6 +561,21 @@ def main() -> int:
     if val:
         dists, sd = production_ranges()
         out["holdout"] = holdout(load_cohorts(ALL_STATES), any(v > 0 for v in sd.values()), dists, sd)
+        if args.fresh_table is not None:  # D-188: humming pools these four with FL, OH, MN, AZ
+            fresh = sorted({g[:2] for g in pl.read_parquet(args.fresh_table, columns=["geoid"])["geoid"].to_list()})
+            want = sorted(json.loads((ROOT / "validation/experiments/e145/fresh_states.json").read_text())["fresh_states"])
+            masked = {"53", "37", "26", "30"}
+            if fresh != want or set(fresh) & (set(ALL_STATES) | masked):
+                raise SystemExit(f"--fresh-table: states {fresh} are not E-145's fresh states {want}, or overlap the fit or masked states")
+            fc = load_cohorts(fresh, extra=[args.fresh_table])
+            out["holdout_fresh"] = {"states": fresh, "mechanism": "production's ranges as they are (fit on PA, NH, FL, OH, MN, AZ; these states never in it)",
+                                    "error": out["holdout"]["error"], "cohorts": {c: sorted(({k: (round(v, 5) if isinstance(v, float) else v) for k, v in r.items()}
+                                                                                            for s in fresh for r in county_ranges(c, [x for x in fc[c] if x["state"] == s], dists, sd)),
+                                                                                           key=lambda r: r["geoid"]) for c in POOLED_COHORTS}}
+        else:
+            prev = ROOT / "validation/release_validation_states.json"
+            if prev.exists() and "holdout_fresh" in json.loads(prev.read_text()):
+                raise SystemExit("--validation needs --fresh-table (D-188: humming scores the release rows on eight states)")
     (ROOT / ("validation/release_validation_states.json" if val else "validation/release_backtest.json")).write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps({k: v for k, v in out.items() if k != "holdout"}, indent=1))
     return 0
