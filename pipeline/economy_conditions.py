@@ -362,9 +362,26 @@ def _lever_headline(b: dict) -> dict | None:
     return None
 
 
+EXPECTED_STRESSED = {"42": {"commercial_by_right_scenario", "manufactured_housing_scenario", "office_conversion_scenario"},
+                     "33": {"commercial_by_right_scenario", "manufactured_housing_scenario"}}  # office conversion: PA only
+MIRRORS = {"manufactured_lever_increment", "homes_from_office_conversion_not_new_construction_permits"}  # value_gap lines of stressed levers
+NOT_STRESSED_WHY = {"approval_clock_scenario": "not stressed: the clause on new 1-unit homes reads the baseline",
+                    "lot_size_cap_scenario": "not stressed: reads the baseline (subdivision channel)",
+                    "single_stair_scenario": "not stressed: reads the baseline"}
+
+
+def _drop(x, keys):
+    if isinstance(x, dict):
+        return {k: _drop(v, keys) for k, v in x.items() if k not in keys}
+    if isinstance(x, list):
+        return [_drop(v, keys) for v in x]
+    return x
+
+
 def lever_check(st: str) -> tuple[dict, dict]:
-    """A1-A4 for one unmasked state (PA, NH): checks and the lever P50 table, before and after."""
+    """A1-A4 for one unmasked state (PA, NH): checks and the lever table, before and after."""
     ld = lambda lab, ls, c: json.loads((E135_LEV / lab / st / ls / c / f"run_{st}.json").read_text())
+    rng = lambda r: None if r is None else {k: r[k] for k in ("p10", "p50", "p90")}
     ck: dict[str, bool] = {}
     table: dict[str, dict] = {}
     for ls in LEVER_SETS:
@@ -378,22 +395,32 @@ def lever_check(st: str) -> tuple[dict, dict]:
             return r
         ck[f"{ls}_A2_typical_expansion_unchanged"] = all(drop_dsp(a[c]) == drop_dsp(b[c]) for c in ["typical", "expansion"])
         da, db = a["downturn"], b["downturn"]
-        stressed = [k for k in LEVER_BLOCKS if k in da and "stress_path" in da[k]]
-        ck[f"{ls}_A3_downturn_rest_unchanged"] = (da["baseline"] == db["baseline"] and da["scenarios"] == db["scenarios"]
-            and da["economy_conditions"]["conditions"] == db["economy_conditions"]["conditions"]
-            and all(da[k] == db[k] for k in LEVER_BLOCKS if k in da and k not in stressed))
-        ok4 = True
-        for k in stressed:
+        stressed = {k for k in LEVER_BLOCKS if k in da and "stress_path" in da[k]}
+        rest = lambda r: _drop(drop_dsp(r), stressed | MIRRORS)
+        ck[f"{ls}_A3_downturn_rest_unchanged"] = rest(da) == rest(db)  # the whole run but the stressed blocks and their value_gap lines
+        ok4 = stressed == (EXPECTED_STRESSED[st] if ls == "L" else set())
+        for k in sorted(stressed):
             ha, hb = _lever_headline(da[k]), _lever_headline(db[k])
-            label_ok = da[k]["stress_path"]["label"] == STRESS_LABEL
-            ordered = ha is not None and ha["p10"] <= ha["p50"] <= ha["p90"]
-            ok4 &= label_ok and ordered and ha["p50"] <= hb["p50"]
+            ok4 &= (da[k]["stress_path"]["label"] == STRESS_LABEL and ha is not None and hb is not None
+                    and ha["p10"] <= ha["p50"] <= ha["p90"] and ha["p50"] <= hb["p50"])
+            others = {}
+            for oa, ob in zip(da[k].get("other_variants") or [], db[k].get("other_variants") or []):
+                fa, fb = oa.get("five_year_total"), ob.get("five_year_total")
+                if isinstance(fa, dict) and isinstance(fb, dict) and "p50" in fa:
+                    others[oa["variant"]] = {"before": rng(fb), "after": rng(fa)}
+                    if "stress_path" in oa or k == "commercial_by_right_scenario":
+                        ok4 &= fa["p50"] <= fb["p50"]
             table[f"{ls}:{k}"] = {"applies_to": da[k]["stress_path"]["applies_to"],
-                                  "before": {c: _lever_headline(b[c][k]) for c in CONDITIONS}, "after": {c: _lever_headline(a[c][k]) for c in CONDITIONS}}
-        ck[f"{ls}_A4_stressed_down_or_flat_labelled"] = ok4 and (bool(stressed) if ls == "L" else not stressed)
+                                  "before": {c: rng(_lever_headline(b[c][k])) for c in CONDITIONS},
+                                  "after": {c: rng(_lever_headline(a[c][k])) for c in CONDITIONS},
+                                  **({"other_variants_downturn": others} if others else {})}
+        ck[f"{ls}_A4_expected_blocks_stressed_down_or_flat_labelled"] = ok4
         for k in LEVER_BLOCKS:
             if k in da and k not in stressed and _lever_headline(da[k]) is not None:
-                table[f"{ls}:{k}"] = {"applies_to": "not stressed (reads the baseline)", "downturn": _lever_headline(da[k])}
+                why = NOT_STRESSED_WHY.get(k, "not stressed")
+                if k == "approval_clock_scenario" and da[k].get("variant") == "pa_sb1346":
+                    why = "not stressed: registered, not adopted (A4 failed: rose under the stress; first_pass in sb1346_first_pass.json)"
+                table[f"{ls}:{k}"] = {"applies_to": why, "downturn": rng(_lever_headline(da[k]))}
     return ck, table
 
 

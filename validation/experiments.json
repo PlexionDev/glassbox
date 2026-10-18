@@ -4614,10 +4614,12 @@
     "after": {
      "first_pass": "A1, A3 pass; A2 failed only on disclosure text in the economy block (limits, besides downturn_stress_path, which the rule excluded); no number differed; the check was widened to exclude limits (text only) and this is disclosed. A4 failed for pa_sb1346: P50 rose under the stress, PA 92 -> 105, NH 10 -> 11 (a dearer wait makes the clock worth more), so per the rule it is not adopted and stays unstressed.",
      "final": "with pa_sb1346 unstressed, A1-A4 pass for PA and NH (validation/experiments/e135/levers.json)",
-     "PA_downturn_P50": "commercial land (tx) 11,626 -> 8,607; manufactured chassis (road301) 12 -> 10; office conversion (cap_pdcp, homes the grant adds) 0 -> 0 (P90 583 -> 108); typical and expansion unchanged",
-     "NH_downturn_P50": "commercial land 1,188 -> 845; manufactured chassis 2 -> 2; office conversion not estimated (PA only)",
-     "not_stressed_downturn_P50": "read the baseline, unchanged: PA lot-size cap 28, wy_hb2 clock 542, single stair 101; NH 0, 109, 18"
-    }
+     "PA_downturn_P50": "commercial land (tx) 11,626 -> 8,607 (fl 11,236 -> 8,264; sb6 11,537 -> 8,520); manufactured chassis (road301) 12 -> 10; office conversion (cap_pdcp, homes the grant adds) P50 0 -> 0, P90 576 -> 108; typical and expansion unchanged",
+     "NH_downturn_P50": "commercial land 1,188 -> 845 (fl 1,141 -> 807; sb6 1,179 -> 835); manufactured chassis 2 -> 2 (P90 7 -> 6); office conversion not estimated (PA only)",
+     "not_stressed_downturn_P50": "read the baseline, unchanged: PA lot-size cap 28, wy_hb2 clock 542, single stair 101; NH 0, 109, 18",
+     "first_pass_evidence": "validation/experiments/e135/sb1346_first_pass.json and sb1346_stress.patch (the reverted code)"
+    },
+    "review": "code-reviewer (approve with fixes; applied): value_gap lines of stressed levers labelled; a non-chassis manufactured run labels its stressed chassis entry in other_variants; A3 compares the whole downturn run except the stressed blocks, their value_gap lines and the economy block's disclosure text; A4 requires exactly the expected blocks (PA commercial, manufactured, office; NH commercial, manufactured) and checks commercial land's other variants and manufactured chassis entries; the SB 1346 first pass is saved; levers.json gives each unstressed lever its reason; console note names the lever blocks. Lever and benchmark after-runs rerun on the fixed code: A1-A4 and S1-S4 pass; no number changed."
    }
   }
  ]

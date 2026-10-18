@@ -47,7 +47,9 @@ export function ShowMath({ answers, focus, onClose }: { answers: AnswersFile; fo
             <h2 id="math-title">Show the math: {c.label}</h2>
             <button type="button" className="button" onClick={onClose} autoFocus>Close</button>
           </div>
-          <p className="math-focus">You opened <strong>{focus.value}</strong>, the {focus.label}, {answers.state}, run {run.run_id}.</p>
+          <p className="math-focus">You opened <strong>{focus.value}</strong>, the {focus.label}, {answers.state}, run {run.run_id}{focus.economy && focus.economy !== "typical" ? `, ${focus.economy} economy` : ""}.</p>
+          {focus.economy && focus.economy !== "typical" && <p className="notice">Under the {focus.economy} economy the current-law comparison{c.conditions[focus.economy]?.same_as_typical ? "" : " and the five-year statewide range"} come from the run's economy_conditions block (E-134){c.conditions[focus.economy]?.same_as_typical ? "; this reform's added homes do not move with the economy" : ""}; the calculation chain, by-year path and counties below are the typical economy's.</p>}
+          {c.stand_in && <p className="notice">{c.label}: {c.stand_in}. The chain below is the stand-in scenario's.</p>}
           {focus.extra && (
             <>
               <h3>{focus.extra.title}</h3>
@@ -60,7 +62,8 @@ export function ShowMath({ answers, focus, onClose }: { answers: AnswersFile; fo
           <h3>Calculation chain and inputs</h3>
           <Steps steps={c.math.steps} />
           <h3>Odds and confidence (worked out on this page from the run's quantiles)</h3>
-          <Steps steps={derivedSteps(c, focus.economy ?? "typical")} />
+          <Steps steps={derivedSteps(answers, c, focus.economy ?? "typical")} />
+          <p className="text-note">The cutoffs are published under "About these labels" on this page (app/display_rules.json, {answers.display_rules.decision}).</p>
           {c.math.notes.length > 0 && (
             <details>
               <summary>Method notes from the run</summary>

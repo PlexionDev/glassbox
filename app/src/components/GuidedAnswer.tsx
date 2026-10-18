@@ -3,17 +3,21 @@
  * to one sentence with range, odds and confidence, a "why" line, Show the math and editable assumptions.
  */
 import { useEffect, useState } from "react";
-import { ECONOMIES, ECONOMY_FRAMING, ECONOMY_LABEL, type Choice, type Economy } from "../../lib/answers.ts";
+import { CYCLE_BIAS, ECONOMIES, ECONOMY_FRAMING, ECONOMY_LABEL, type Choice, type Economy } from "../../lib/answers.ts";
+import { AboutLabels } from "./AboutLabels.tsx";
 import { AnswerCard } from "./AnswerCard.tsx";
 import { Assumptions } from "./Assumptions.tsx";
 import { ShowMath, type MathFocus } from "./ShowMath.tsx";
 import { readParam, writeParams } from "./url.ts";
 import { useAnswers, useStateIndex } from "./useAnswers.ts";
 
+// E-134 (D-169): a condition shifts current-law homes by how far the baseline missed in that kind of period on the
+// back-test, by county type. E-135 (D-173): downturn also applies the E-043 recession stress path to the reforms
+// that do not read the baseline (ADU, missing middle, TOD and some levers); expansion has no stress path.
 const ECONOMY_DETAIL: Record<Economy, string> = {
-  typical: "Rates, costs and demand as in the run's central simulated futures.",
-  expansion: "Simulated futures with stronger demand and credit. There is no expansion stress path.",
-  downturn: "Simulated futures with weaker demand and tighter credit. Downturn includes the recession stress path (E-043), a stress assumption, not a fitted relationship.",
+  typical: "Today's baseline: the run's simulated futures as published.",
+  expansion: "Current-law homes shifted by how far the baseline missed in the 2010–2019 expansion start years (back-test, by county type). There is no expansion stress path.",
+  downturn: "Current-law homes shifted by how far the baseline missed in the 2005–2009 bust start years (back-test, by county type). Downturn includes the recession stress path (E-043), a stress assumption, not a fitted relationship.",
 };
 
 function Option({ name, checked, disabled = false, onChange, title, detail }: { name: string; checked: boolean; disabled?: boolean; onChange: () => void; title: string; detail?: string }) {
@@ -36,7 +40,7 @@ export function GuidedAnswer() {
 
   // A choice or economy the state's bundle does not have falls back (bills differ by state; economies by run).
   const choice: Choice | undefined = answers?.choices.find((c) => c.id === choiceId);
-  const econ: Economy = answers && !answers.economies_available.includes(economy) ? "typical" : economy;
+  const econ: Economy = answers && (!answers.economies_available.includes(economy) || (choice && !choice.conditions[economy])) ? "typical" : economy;
   useEffect(() => writeParams({ state: stateAbbr, choice: choiceId, economy: econ === "typical" ? null : econ }), [stateAbbr, choiceId, econ]);
   const unknownState = index !== null && stateAbbr !== null && folder === null;
   const bills = answers?.choices.filter((c) => c.kind === "bill") ?? [];
@@ -76,7 +80,7 @@ export function GuidedAnswer() {
             {answers && (
               <div className="option-groups">
                 {bills.length > 0 && <p className="option-group-label" id="group-bills">Bills in the legislature</p>}
-                {bills.length > 0 && <div role="group" aria-labelledby="group-bills" className="option-list">{bills.map((c) => <Option key={c.id} name="choice" checked={choiceId === c.id} onChange={() => setChoiceId(c.id)} title={c.label} detail={c.description} />)}</div>}
+                {bills.length > 0 && <div role="group" aria-labelledby="group-bills" className="option-list">{bills.map((c) => <Option key={c.id} name="choice" checked={choiceId === c.id} onChange={() => setChoiceId(c.id)} title={c.label} detail={c.stand_in ? `${c.description} Shown as a ${c.stand_in}.` : c.description} />)}</div>}
                 {reforms.length > 0 && <p className="option-group-label" id="group-reforms">Reform benchmarks</p>}
                 {reforms.length > 0 && <div role="group" aria-labelledby="group-reforms" className="option-list">{reforms.map((c) => <Option key={c.id} name="choice" checked={choiceId === c.id} onChange={() => setChoiceId(c.id)} title={c.label} detail={c.description} />)}</div>}
               </div>
@@ -87,14 +91,20 @@ export function GuidedAnswer() {
         {answers && choice && (
           <fieldset className="step">
             <legend className="step-legend"><span className="step-number">3.</span> Economic conditions</legend>
-            <p className="step-note">{ECONOMY_FRAMING}</p>
+            <p className="step-note">{ECONOMY_FRAMING} {CYCLE_BIAS}</p>
             <div className="option-list">
               {ECONOMIES.map((e) => {
-                const has = answers.economies_available.includes(e);
-                return <Option key={e} name="economy" checked={econ === e} disabled={!has} onChange={() => setEconomy(e)} title={`${ECONOMY_LABEL[e]}${e === "typical" ? " (default)" : ""}`} detail={has ? ECONOMY_DETAIL[e] : "Not in this run yet."} />;
+                const has = !!choice.conditions[e];
+                return <Option key={e} name="economy" checked={econ === e} disabled={!has} onChange={() => setEconomy(e)} title={`${ECONOMY_LABEL[e]}${e === "typical" ? " (default)" : ""}`} detail={has ? ECONOMY_DETAIL[e] : answers.economies_available.includes(e) ? "Not computed for this choice." : "Not in this run yet."} />;
               })}
             </div>
-            {answers.economies_available.length < ECONOMIES.length && <p className="step-note">{answers.economy_note}</p>}
+            <p className="step-note">{answers.economy_note}</p>
+            {answers.economy_limits.length > 0 && (
+              <details className="step-note">
+                <summary>What changes with the economy</summary>
+                <ul className="limits-list">{answers.economy_limits.map((l) => <li key={l}>{l}</li>)}</ul>
+              </details>
+            )}
           </fieldset>
         )}
       </form>
@@ -102,6 +112,7 @@ export function GuidedAnswer() {
       {answers && choice && (
         <>
           <AnswerCard answers={answers} choice={choice} economy={econ} onShowMath={openMath} />
+          <AboutLabels answers={answers} choice={choice} economy={econ} />
           <Assumptions key={choice.id} choice={choice} run={answers.runs[choice.run]!} onShowMath={(label, value, extra) => openMath(choice, label, value, extra)} />
           <p className="text-note">Compare this with other reforms side by side on the <a href={`${import.meta.env.BASE_URL}compare/?state=${answers.state_abbr}&picks=${choice.id}`}>comparison page</a>{answers.districts && <>, or see every House and Senate district in the <a href={`${import.meta.env.BASE_URL}chamber/`}>chamber view</a></>}.</p>
           <ShowMath answers={answers} focus={math} onClose={() => setMath(null)} />

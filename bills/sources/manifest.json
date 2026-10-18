@@ -16,7 +16,8 @@
       "pdf_bytes": 80589,
       "text_sha256": "9e48fff9d2bdb7bfddbf51bb58fc771e5bd8ca4dfab0be52489f61b309170ad2",
       "extraction": "pypdf 6.20.1 layout mode; numbered lines kept as 'p<page> l<line>: text', whitespace collapsed",
-      "document": "HB 2186 PN 3373"
+      "document": "HB 2186 PN 3373",
+      "verified": "2026-10-18: PDF re-downloaded from pdf_url, SHA-256 identical; PN 3373 is still the current printer's number on bill_page_url (D-175)"
     },
     {
       "id": "SB1346_PN1747",
@@ -78,6 +79,40 @@
       "pdf_bytes": 788024,
       "text_sha256": "03f8baf56523c6836c1c24d0959784e6c712eb6992667162a8f47b1fe8769eab",
       "extraction": "pypdf 6.20.1; excerpt of page(s) 6, non-empty lines counted from the top of each page as 'p<page> l<line>: text'"
+    },
+    {
+      "id": "T53_2962_P1_2",
+      "document": "53 Pa.C.S. § 2962 (Home Rule Charter and Optional Plans Law: limitation on municipal powers), official text, pages 1-2",
+      "kind": "statute_excerpt",
+      "pdf_url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=PDF&ttl=53&div=00.&chpt=29&sctn=62&subsctn=0",
+      "bill_page_url": "https://www.palegis.us/statutes/consolidated",
+      "excerpt_pages": [
+        1,
+        2
+      ],
+      "text_path": "bills/sources/T53_2962_P1_2.txt",
+      "retrieved": "2026-10-18",
+      "pdf_sha256": "eb7f67c21ad0034f28529ab1a0f21d28e3340bac1490c3df94e83ddb92e8d696",
+      "pdf_bytes": 137669,
+      "text_sha256": "8ca99b80e518d4d1f0a27d8cc298df9d656f2c3ea4528c16386016e8fc488920",
+      "extraction": "pypdf 6.20.1; excerpt of page(s) 1, 2, non-empty lines counted from the top of each page as 'p<page> l<line>: text'"
+    },
+    {
+      "id": "FCCHRA_ACT155_P8_9",
+      "document": "First Class City Home Rule Act (Act of April 21, 1949, P.L.665, No.155), official text, section 18 (pages 8-9)",
+      "kind": "statute_excerpt",
+      "pdf_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=1949&ActNum=0155.&SessInd=0",
+      "bill_page_url": "https://www.palegis.us/statutes/unconsolidated/law-information?sessYr=1949&sessInd=0&actNum=155",
+      "excerpt_pages": [
+        8,
+        9
+      ],
+      "text_path": "bills/sources/FCCHRA_ACT155_P8_9.txt",
+      "retrieved": "2026-10-18",
+      "pdf_sha256": "6a852944e351fca4b3f81dd6adab46a544f1bad8f0e9340597b4a02397c9e45e",
+      "pdf_bytes": 141717,
+      "text_sha256": "ceefee43135446f12e17e5484053d7852a7119763ea43262de73335b033e0489",
+      "extraction": "pypdf 6.20.1; excerpt of page(s) 8, 9, non-empty lines counted from the top of each page as 'p<page> l<line>: text'"
     }
   ]
 }

@@ -4,7 +4,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import { allocate, economyResults, planStates, type BundlesConfig } from "../../app/scripts/build-bundles.ts";
+import { SHARE_GAP_LIMIT, allocate, economyLimits, economyResults, missingRunFlags, planStates, shareGap, type BundlesConfig } from "../../app/scripts/build-bundles.ts";
+import { loadBundle } from "../../app/lib/loader.ts";
 import { loadMaskedStates } from "../../app/scripts/no-inspection-check.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
@@ -40,8 +41,76 @@ test("economy results: typical from the main block; expansion and downturn only 
   assert.deepEqual(Object.keys(economyResults({ ...withBlock, scenarios: [...run.scenarios, { scenario: "missing_middle_benchmark", increment_vs_baseline: { five_year_total: q(5) } }] }, "missing_middle_benchmark")), ["typical"]);
 });
 
+test("economy results from the E-134 block: increments_five_year by scenario; typical must equal the main block", () => {
+  const q = (n: number) => ({ p10: n - 1, p50: n, p90: n + 1 });
+  const cond = (base: number, inc: number) => ({ baseline_five_year: q(base), increments_five_year: { adu_benchmark: q(inc) } });
+  const run = {
+    baseline: { five_year_total: { ...q(100), quantiles: { p05: 98 } } },
+    scenarios: [{ scenario: "adu_benchmark", increment_vs_baseline: { five_year_total: { ...q(10), quantiles: { p05: 8 } } } }],
+    economy_conditions: { framing: "F", cycle_bias_disclosure: "C", increments: "I", limits: "L", conditions: { typical: cond(100, 10), expansion: cond(120, 10), downturn: cond(80, 10) } },
+  };
+  const r = economyResults(run, "adu_benchmark");
+  assert.deepEqual(Object.keys(r), ["typical", "expansion", "downturn"]);
+  assert.ok(r.typical!.five_year.quantiles, "typical keeps the main block's percentile grid");
+  assert.equal(r.downturn!.baseline_five_year.p50, 80);
+  assert.equal(r.expansion!.same_as_typical, true);
+  assert.ok(r.expansion!.five_year.quantiles, "an increment the economy does not move keeps typical's grid");
+  assert.deepEqual(Object.keys(economyResults(run, "single_stair_scenario")), []);
+  assert.deepEqual(economyLimits(run), ["F", "I", "L"]);
+  const e135 = { ...run, economy_conditions: { ...run.economy_conditions, downturn_stress_path: { label: "S", applies_to: ["adu_benchmark"], not_applied: "N" }, conditions: { ...run.economy_conditions.conditions, downturn: { ...cond(80, 7), stress_path: { label: "S", applies_to: ["adu_benchmark", "tod_benchmark (variants)"] } } } } };
+  const d = economyResults(e135, "adu_benchmark").downturn!;
+  assert.equal(d.stress_label, "S");
+  assert.equal(d.same_as_typical, false);
+  assert.deepEqual(economyLimits(e135), ["F", "I", "Downturn: S (adu_benchmark).", "Not stressed: N", "L"]);
+  const bad = { ...run, economy_conditions: { ...run.economy_conditions, conditions: { ...run.economy_conditions.conditions, typical: cond(100, 13) } } };
+  assert.throws(() => economyResults(bad, "adu_benchmark"), /differs from the main block/);
+});
+
+test("share gap between the run's district shares and the block crosswalk", () => {
+  const lr = { upper: [{ district: "001", counties: [{ geoid: "42001", share_of_county: 0.5 }], variants: {}, panel_note: null, panel_note_with_reform: null }], lower: [] };
+  assert.deepEqual(shareGap(lr, { senate: { "001": { "42001": 0.52, "42003": 0.01 } }, house: {} }), { max: 0.020000000000000018, pairs: 2, at: "senate 001, county 42001" });
+});
+
 test("district allocation weights county ranges by population share", () => {
   const counties = new Map([["42001", { p10: 10, p50: 20, p90: 40 }], ["42003", { p10: 100, p50: 200, p90: 400 }]]);
   assert.deepEqual(allocate([{ geoid: "42001", share_of_county: 1 }, { geoid: "42003", share_of_county: 0.25 }], counties), { p10: 35, p50: 70, p90: 140 });
   assert.throws(() => allocate([{ geoid: "42005", share_of_county: 1 }], counties), /no result/);
+});
+
+test("run-flag check compares flag/value pairs, not substrings", () => {
+  const cmd = "make setup && make data && node cli/run.ts --state 42 --economy typical --set middle_max_units=4 --shift -0.1 --scenario adu_benchmark";
+  assert.deepEqual(missingRunFlags(cmd, ["--economy", "typical"]), []);
+  assert.deepEqual(missingRunFlags(cmd, ["--economy", "downturn"]), ["--economy downturn"]);
+  assert.deepEqual(missingRunFlags(cmd, ["--economy=typical", "--set", "middle_max_units=4"]), []);
+  assert.deepEqual(missingRunFlags(cmd, ["--shift", "-0.1"]), []);
+  assert.deepEqual(missingRunFlags(cmd, ["--scenario", "adu"]), ["--scenario adu"]);
+  assert.deepEqual(missingRunFlags(cmd, ["--refit"]), ["--refit"]);
+  assert.deepEqual(missingRunFlags("node cli/run.ts --state 42", ["--economy", "typical", "--approval-clock", "pa_sb1346"]), ["--economy typical", "--approval-clock pa_sb1346"]);
+});
+
+test("the committed PA district bundle loads with its shapes and district table", async () => {
+  const dir = join(ROOT, "app", "public", "bundles", "pa", "districts");
+  const reader = { json: async (p: string) => JSON.parse(readFileSync(join(dir, p), "utf8")) };
+  const b = await loadBundle(reader, "manifest.json");
+  assert.equal(b.geometry!.features.filter((f) => f.properties.chamber === "house").length, 203);
+  assert.equal(b.geometry!.features.filter((f) => f.properties.chamber === "senate").length, 50);
+  assert.equal(b.districts.length, 253);
+  assert.ok(b.districts.every((d) => typeof d.population === "number" && d.population > 0));
+  assert.match(b.manifest.note ?? "", /TIGER\/Line 2026/);
+  assert.equal(SHARE_GAP_LIMIT, 0.05);
+});
+
+test("each bill choice runs its own bill's overlay command (D-175: HB 2186's run is its own, not a stand-in)", () => {
+  for (const s of cfg.states) for (const c of [...(s.choices ?? []), ...(s.extra_choices ?? [])].filter((x) => x.kind === "bill" && x.bill)) {
+    const def = JSON.parse(readFileSync(join(ROOT, "bills", "definitions", `${c.bill}.json`), "utf8"));
+    const words = (def.overlay.command as string).split(" ");
+    assert.deepEqual(words.slice(0, 4), ["node", "cli/run.ts", "--state", s.fips], c.id);
+    assert.deepEqual(s.runs?.[c.run], words.slice(4), `${s.abbr} ${c.id}: run "${c.run}" flags are not ${def.bill}'s overlay`);
+  }
+  const pa = cfg.states.find((s) => s.abbr === "PA")!;
+  const hb = pa.choices!.find((c) => c.id === "hb2186")!;
+  assert.equal(hb.bill, "hb2186");
+  assert.equal(hb.stand_in, undefined);
+  assert.deepEqual(hb.separate_lines, ["adu_garage_conversion", "adu_interior_conversion", "adu_attached_addition", "adu_all_types"]);
+  assert.ok(pa.choices!.filter((c) => c.kind === "bill").every((c) => c.bill), "every PA bill choice names its definition");
 });

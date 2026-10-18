@@ -80,7 +80,7 @@
  "outcome": "housing units authorized by building permits (Census BPS); scenarios are relative to current law",
  "reproduce": {
   "command": "make setup && make data && node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346",
-  "model_code_sha256": "f6da0674e802548a",
+  "model_code_sha256": "3bcacc2456d64ec9",
   "assumptions_versions": [
    "baseline-v1",
    "benchmarks-v0",
@@ -269,7 +269,7 @@
   ],
   "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
  },
- "run_id": "c1250d406fab",
+ "run_id": "c598b07b82d9",
  "scenarios": [
   {
    "counties": [
@@ -1304,7 +1304,7 @@
  "_extract": {
   "what": "fields of the full run that the generated briefs read (pipeline/briefs.py --extract); same JSON Pointers as the full run",
   "full_run_bytes": 8418915,
-  "full_run_sha256": "f170aa208185e9ac164d23200fe9da3f81884be8a81a995b462e4eb522e1be14",
+  "full_run_sha256": "a51b9c9acd6fd0140e8dba9d13d091ec70cc4b797ec64f180ddb07d203acef0f",
   "remake": "make briefs-runs"
  }
 }

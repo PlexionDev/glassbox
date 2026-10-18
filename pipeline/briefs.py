@@ -949,11 +949,21 @@ def extra_brief_lines(c: Ctx, spec: Spec, doc: Doc) -> None:
     if spec.bill == "sb1346":
         ac = "/approval_clock_scenario/increment_vs_baseline/five_year_total"
         k = next(j for j, cl in enumerate(c.s["bill"].v("/clauses")) if cl["id"] == "approval_deadline")
-        hb = ptr("scenarios", scen_index(c, "compare", "adu_benchmark"), "increment_vs_baseline", "five_year_total")
+        i_hb = scen_index(c, "compare", "adu_benchmark")
+        hb = ptr("scenarios", i_hb, "increment_vs_baseline", "five_year_total")
+        hb_all = ptr("scenarios", i_hb, "side_by_side", "all_adu_types_five_year_total")
+        sb_all = ptr("scenarios", scen_index(c, "run", "adu_benchmark"), "side_by_side", "all_adu_types_five_year_total")
+        # D-175: HB 2186's own bill run is its overlay command; the comparison run must be exactly that command.
+        if c.s["compare"].v("/reproduce/command").removeprefix("make setup && make data && ") != c.s["bill2"].v("/overlay/command"):
+            raise BriefError("the comparison run is not HB 2186's own bill run (bills/definitions/hb2186.json overlay.command)")
         doc.add("p", ["The bill's ", c.n("bill", f"/clauses/{k}/values/deadline_days", "exact"), "-day deemed-approval clause adds a "
                       "separate ", *c.rng("run", ac), " ADUs (central ", c.n("run", ac + "/p50"), "), not included above. "
-                      "The House version, ", c.text("bill2", "/bill"), ", reaches every municipality; its bill file runs it as "
-                      "the default ADU benchmark: ", *c.rng("compare", hb), " (central ", c.n("compare", hb + "/p50"), ")."])
+                      "The House version, ", c.text("bill2", "/bill"), ", on the reading taken also reaches Philadelphia and "
+                      "Pittsburgh (a legal reading not yet confirmed); its own bill run gives detached ", *c.rng("compare", hb),
+                      " (central ", c.n("compare", hb + "/p50"), "). Both bills also allow attached ADUs and conversions: "
+                      "counting every type, ", *c.rng("compare", hb_all), " under ", c.text("bill2", "/bill"), " (central ",
+                      c.n("compare", hb_all + "/p50"), ") against ", *c.rng("run", sb_all), " under this bill (central ",
+                      c.n("run", sb_all + "/p50"), ")."])
     if spec.bill == "hb2185":
         mm = ptr("scenarios", scen_index(c, "compare", "missing_middle_benchmark"), "increment_vs_baseline", "five_year_total")
         doc.add("p", ["The run allows up to ", c.n("bill", "/overlay/set/middle_max_units", "exact"), " homes per building and "

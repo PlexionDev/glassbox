@@ -405,6 +405,7 @@ const DOWNTURN_STRESS_LABEL = "downturn includes the recession stress path (E-04
 const STRESS_APPLIES_TO = ["adu_benchmark", "adu_types_variant", "missing_middle_benchmark", "tod_benchmark (with its radius and definition variants)"] as const;
 // E-135 amendment 1 (D-173): opt-in lever increments that do not read the baseline also take it under downturn.
 const LEVER_STRESS_APPLIES_TO = ["commercial_by_right_scenario (every variant)", "manufactured_housing_scenario: chassis channel (road301; absorption)", "office_conversion_scenario (every variant and cross-check)"] as const;
+const stressTag = (appliesTo: string) => ({ label: DOWNTURN_STRESS_LABEL, experiment: "E-135", decision: "D-173", applies_to: appliesTo });
 const DOWNTURN_STRESS_IDS = ["treasury_10y_shift_pp", "risk_premium_small_builder", "construction_rate_spread", "cost_to_value_drift_pct"];
 // Every --economy run computes the downturn entry, so none takes its own values for the stress settings.
 if (ECON && ((values.set ?? []).some((x) => DOWNTURN_STRESS_IDS.includes(x.split("=")[0]!)) || values["demand-shock"] || values["credit-shock"])) {
@@ -1458,6 +1459,7 @@ async function main(): Promise<void> {
   // Pennsylvania and Florida; a judgment range elsewhere); Florida (Live Local) is the anchor whose observed rate is
   // borrowed, priced with Florida hazard costs and insurance weighted by recent multi-unit permits and insurance for the mid-rise prototype.
   // E-135 amendment 1 (D-173): under downturn the lever takes the stress path (it does not read the baseline).
+  // SC_ENV is declared further down (with the headline scenarios); this runner must only be called after it.
   const runCommercialLand = (variant: CommercialVariant) => withEnv(SC_ENV, () => runCommercialLand0(variant));
   const runCommercialLand0 = (variant: CommercialVariant) => {
     const cp0: Draws = applyPins(new Map([...params, ...drawParameters([cbrFile!], cbrFile!.parameters.map((q) => q.id), draws, seed)]));
@@ -2090,7 +2092,8 @@ async function main(): Promise<void> {
       ...(va && id ? { idaho_standards_not_above_virginia: every((d) => id.stateTotalDraws[d]! <= va.stateTotalDraws[d]! + 1e-9) } : {}),
     };
     const others = (Object.keys(MANUFACTURED_VARIANTS) as ManufacturedVariant[]).filter((x) => x !== MHL)
-      .map((x) => ({ variant: x, five_year_total: roundRange(run(x).state.total), measure: MANUFACTURED_VARIANTS[x].measure }));
+      .map((x) => ({ variant: x, five_year_total: roundRange(run(x).state.total), measure: MANUFACTURED_VARIANTS[x].measure,
+        ...(SC_ENV && MANUFACTURED_VARIANTS[x].channel === "chassis" ? { stress_path: stressTag("this chassis variant (demand absorption)") } : {}) }));
     // Value-gap lens (parity): the gap per home with a manufactured home, by county and binding-constraint label.
     const med = (a: Float64Array) => range(a).p50;
     const lens = r.terms.channel === "parity" ? (() => {
@@ -2835,7 +2838,7 @@ async function main(): Promise<void> {
           total_with_manufactured_homes_placed: roundRange(range(addDraws(netHomesDraws, placed.state))),
           ...(mfd ? { manufactured_lever_increment: mfd.terms.channel === "modular"
             ? { variant: mfd.variant, note: "modular homes are in building-permit counts (Census BPS); not added to this line" }
-            : { variant: mfd.variant, not_in_permit_counts: true, five_year: roundRange(mfd.state.total),
+            : { variant: mfd.variant, not_in_permit_counts: true, five_year: roundRange(mfd.state.total), ...(SC_ENV && mfd.terms.channel === "chassis" ? { stress_path: stressTag("the chassis channel (demand absorption); see manufactured_housing_scenario") } : {}),
                 total_with_manufactured_homes_placed_and_lever: roundRange(range(addDraws(addDraws(netHomesDraws, placed.state), mfd.stateTotalDraws))) } } : {}),
         } : {}),
         // E-116 (D-149): the federal LIHTC expansion, a separate labelled line; "total" and "new_permitted" never include it.
@@ -2858,7 +2861,7 @@ async function main(): Promise<void> {
         } : {}) },
       ...(oc && ocHomes ? { homes_from_office_conversion_not_new_construction_permits: {
         definition: "homes in office-to-residential conversions started (E-091, E-092, --office-conversion); not new-construction permits and never added to new_permitted or total",
-        variant: oc.variant, layers: oc.r.layers, five_year: roundRange(range(ocHomes)), without_public_money: roundRange(oc.r.market.state.total), with_layers_only: roundRange(oc.r.layered.state.total), added_by_programme: roundRange(oc.r.added.state.total),
+        variant: oc.variant, ...(SC_ENV ? { stress_path: stressTag("rates, credit and demand absorption; see office_conversion_scenario") } : {}), layers: oc.r.layers, five_year: roundRange(range(ocHomes)), without_public_money: roundRange(oc.r.market.state.total), with_layers_only: roundRange(oc.r.layered.state.total), added_by_programme: roundRange(oc.r.added.state.total),
         total_with_office_conversion: roundRange(range(addDraws(netHomesDraws, ocHomes))),
       } } : {}),
       homes_reaching_market_five_year: { definition: "net homes + homes released by older owners that reach the market (turnover of existing homes, D-062) — compare with gross household formation, not net", total: roundRange(range(toMarketDraws)), released_by_older_owners: roundRange(range(releaseStateDraws)) },
@@ -2899,9 +2902,10 @@ async function main(): Promise<void> {
   // E-135 amendment 1: each lever block that took the downturn stress path says so, with the same label.
   if (SC_ENV) {
     const blocks = out as unknown as Record<string, Record<string, unknown> | undefined>;
-    const tag = (k: string, appliesTo: string) => { if (blocks[k]) blocks[k]!.stress_path = { label: DOWNTURN_STRESS_LABEL, experiment: "E-135", decision: "D-173", applies_to: appliesTo }; };
+    const tag = (k: string, appliesTo: string) => { if (blocks[k]) blocks[k]!.stress_path = stressTag(appliesTo); };
     if (commercial) tag("commercial_by_right_scenario", "every variant in this block (rates, credit, costs vs values, demand absorption)");
-    if (mfd && mfd.terms.channel === "chassis") tag("manufactured_housing_scenario", "the chassis channel (demand absorption; its value-gap cost inputs stay at today's rates, as the run's value-gap block does)");
+    if (mfd) tag("manufactured_housing_scenario", mfd.terms.channel === "chassis" ? "the chassis channel (demand absorption; its value-gap cost inputs stay at today's rates, as the run's value-gap block does)"
+      : "only the chassis entry in other_variants (marked stress_path); this variant reads the baseline and does not take the stress");
     if (oc) tag("office_conversion_scenario", "every variant and cross-check in this block (rates, credit, demand absorption)");
   }
   mkdirSync(OUT_DIR, { recursive: true });
@@ -2933,7 +2937,7 @@ async function main(): Promise<void> {
   console.log(`Eligible single-family lots by confidence: ${byConfidence} (high = county parcel counts; medium = rural/suburban national estimate, typical held-out error 3–4%; low = urban, rowhouse or dense core).`);
   console.log(`Economic conditions: ${ECONOMY}${ECON ? "" : " (default; --economy expansion or downturn to compare)"}. ${ECON?.f.framing ?? "Glassbox compares policies under a chosen economy (typical, expansion or downturn, built from historical periods); it does not forecast the housing cycle."}`);
   console.log(`  The baseline ran high in the 2005–2009 bust and low in the 2010s expansion; see D-168.`);
-  if (ECONOMY === "downturn") console.log(`  Note: ${DOWNTURN_STRESS_LABEL} (ADU, missing-middle and TOD results; D-173).`);
+  if (ECONOMY === "downturn") console.log(`  Note: ${DOWNTURN_STRESS_LABEL} (ADU, missing-middle and TOD results, and lever blocks marked stress_path; D-173).`);
   console.log(`\nUnder current law, ${UNDER}, about ${fmtRange(baseline.state.total)} homes are likely to be permitted ${y0}–${y1},`);
   console.log(`compared with ${fmt(baseline.state.recentAnnualMean)} a year recently.\n`);
   console.log(`ADU benchmark (one ≥${v(bench, "adu_min_size_sqft")} sq ft detached ADU per single-family lot, no parking):`);
