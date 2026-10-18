@@ -4153,7 +4153,93 @@
    "rule": "Gate as cycle_rules (Paul, 2026-10-17), tolerances fixed here, the same as E-122; start years 2005-2019 unless named; bootstrap seed 126. ADOPT only if ALL hold. TARGETS: T1 pooled bias (full cycle): |median signed log error| falls by more than one state-block bootstrap SE (2,000 resamples); T2a BUST (2005-2009), its own target: the same; T2b expansion (2010-2019): the same; T3 county skill vs last3: production minus candidate county MAE > 1 x SE clustered by state (paired by county and start year); T4 state skill vs last1: production minus candidate statewide MAE (five-year state totals, paired) > 1 x SE clustered by state. NO WORSE: N1 county 50% and 80% coverage: |coverage - nominal| no more than production's + 0.02; N2 the same, statewide; N3 bias by county type (rural, suburban, urban): |median| no more than production's + 0.02; N4 six tuning retrocasts: mean interval score / actual <= 1.05 x C0's and no case inside its 80% range under C0 falls outside; N5 downturn guard: start years 2005-2009 candidate minus production county MAE <= 0.05. Otherwise REJECT: production unchanged, goldens byte-identical. Even if ALL pass, NOT adopted on this branch: the 2008-2016 inputs are a later-published stand-in vintage, so adoption waits for Paul's ruling. SECONDARY, REPORTED ONLY (cannot adopt): T1 and T2b read as no-worse checks (|bias| no more than production's + 0.02) with every other gate unchanged. Reported either way: every metric before and after, bias by start year, the E-058 subset, PA and NH headlines, humming before and after.",
    "disclosures": "Comparator: production at integration commit b0c4854 (E-117 adopted, D-150; E-120, E-121, E-122 rejected). Not blind to the cycle: E-108b and E-122 published production bias by start year. Real-time vintages exist only from November 2017: start years 2017-2020 and three retrocasts are real time; 2008-2016 use the October 2017 vintage (stand-in, disclosed). County rows not used: 28 county files of 19 vintages are no longer served by CFPB. No-inspection rule (Paul, 2026-10-18): no production output for Washington, North Carolina, Michigan or Montana is read, printed or summarised; gates and tables here are pooled or PA/NH only; the back-test drops sealed county-years at load (D-087, D-151). The small-count floor does not bite: no tolerance is a count. Data: CFPB, public domain (consumerfinance.gov legal notices), keyless, fetched through pipeline.http with the project user agent only.",
    "registered": "2026-10-17",
-   "decisions": "D-161"
+   "decisions": "D-161",
+   "decision": "reject",
+   "before": {
+    "start_years_2005_2019": {
+     "county_mae": 0.6013,
+     "statewide_mae": 0.3839,
+     "bias_full_cycle": -0.0165,
+     "bias_bust": -0.5814,
+     "bias_expansion": 0.1878,
+     "bias_by_type": {
+      "rural": -0.0416,
+      "suburban": 0.0511,
+      "urban": 0.0546
+     },
+     "coverage_county": {
+      "50": 0.355,
+      "80": 0.674,
+      "n": 44548
+     },
+     "coverage_state": {
+      "50": 0.305,
+      "80": 0.545,
+      "n": 740
+     },
+     "downturn_county_mae": 0.7403,
+     "bias_e058": 0.1836
+    },
+    "retro_mean_is_over_actual": 13.1549
+   },
+   "after": {
+    "start_years_2005_2019": {
+     "county_mae": 0.6182,
+     "statewide_mae": 0.4146,
+     "bias_full_cycle": 0.0544,
+     "bias_bust": -0.4555,
+     "bias_expansion": 0.1901,
+     "bias_by_type": {
+      "rural": 0.0304,
+      "suburban": 0.1249,
+      "urban": 0.1172
+     },
+     "coverage_county": {
+      "50": 0.345,
+      "80": 0.659,
+      "n": 44548
+     },
+     "coverage_state": {
+      "50": 0.301,
+      "80": 0.534,
+      "n": 740
+     },
+     "downturn_county_mae": 0.7886,
+     "bias_e058": 0.1862
+    },
+    "retro_mean_is_over_actual": 12.8265,
+    "bias_by_start_year_2008_2009": {
+     "2008": [
+      -0.6353,
+      -0.5101
+     ],
+     "2009": [
+      -0.3441,
+      0.8117
+     ]
+    },
+    "gates": {
+     "T1_pooled_bias_reduced_by_more_than_1se": false,
+     "T2a_bust_bias_reduced_by_more_than_1se": true,
+     "T2b_expansion_bias_reduced_by_more_than_1se": false,
+     "T3_county_mae_gain_more_than_1se": false,
+     "T4_statewide_mae_gain_more_than_1se": false,
+     "N1_coverage_50_80_county_within_0_02": true,
+     "N2_coverage_50_80_statewide_within_0_02": true,
+     "N3_bias_by_type_no_worse_than_0_02": false,
+     "N4_retrocasts_1_05x_and_none_leaves_range": true,
+     "N5_downturn_mae_not_worse_than_0_05": true
+    },
+    "secondary_bust_reading_reported_only": {
+     "T1_as_no_worse": false,
+     "T2b_as_no_worse": true,
+     "all_other_gates_and_these": false
+    },
+    "goldens": "match in both modes (no --accept)",
+    "humming": "2 met / 4 not met / 2 not yet measurable before and after; criterion 4 cycle reading bust -0.581 -> -0.455, full cycle +0.000 -> +0.066"
+   },
+   "closed": "2026-10-17",
+   "note": "REJECTED under the registered rule: passes T2a (bust bias -0.581 -> -0.456, reduction 0.126 vs SE 0.008), N1, N2, N4 (0.975x), N5 (+0.048 <= 0.05); fails T1 (pooled -0.017 -> +0.054), T2b (+0.188 -> +0.190), T3 (county MAE 0.601 -> 0.618), T4 (statewide 0.384 -> 0.415), N3 (suburban +0.051 -> +0.125, urban +0.055 -> +0.117). The secondary bust reading also fails (T1 as no-worse, N3). Only 2008 and 2009 carry a signal, so each fold learns from the other: 2008 improves (-0.635 -> -0.510) but 2009 overshoots (-0.344 -> +0.812; fold beta about 0.70 from 2008 against 0.17 the other way). PA and NH headlines unchanged (no rise in 2025). Production, assumptions and goldens unchanged. Review (code-reviewer: approve with fixes) applied after the result, no registered value changed (signal, provenance and anchor files byte-identical on rebuild): humming swap refuses dirty files, adapter refuses non-numeric values and BOM-prefixed HTML, fits text, tests for fit leave-out, drift sign and March vintages. Result validation/experiments/e126/result.json."
   }
  ]
 }

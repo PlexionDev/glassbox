@@ -80,7 +80,7 @@ def vintage_as_of(d: dt.date, level: str = "state") -> str | None:
 
 
 def _read(path: Path, level: str, measure: str) -> pl.DataFrame:
-    head = path.read_bytes()[:64].lstrip().lower()
+    head = path.read_bytes()[:64].removeprefix(b"\xef\xbb\xbf").lstrip().lower()
     if head.startswith(b"<!doctype") or head.startswith(b"<html"):
         raise ValueError(f"{path.name}: an HTML page, not a CSV")
     df = pl.read_csv(path, infer_schema_length=0)  # all columns as strings
@@ -91,7 +91,12 @@ def _read(path: Path, level: str, measure: str) -> pl.DataFrame:
     width = 2 if level == "state" else 5
     df = df.with_columns(pl.col("geoid").str.zfill(width))
     long = df.select(["geoid", *months]).unpivot(index="geoid", variable_name="month", value_name=measure)
-    return long.with_columns(pl.col(measure).str.strip_chars().cast(pl.Float64, strict=False))
+    long = long.with_columns(pl.col(measure).str.strip_chars())
+    blank = pl.col(measure).is_null() | pl.col(measure).is_in(["", "NA"])
+    bad = long.filter(~blank & pl.col(measure).cast(pl.Float64, strict=False).is_null())
+    if bad.height:
+        raise ValueError(f"{path.name}: values neither numeric nor NA: {bad[measure].unique().to_list()[:5]}")
+    return long.with_columns(pl.when(blank).then(None).otherwise(pl.col(measure)).cast(pl.Float64).alias(measure))
 
 
 def clean(raw: Path, vintage: str, level: str) -> pl.DataFrame:

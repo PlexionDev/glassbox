@@ -291,7 +291,7 @@ def cmd_fit() -> None:
     VAL.mkdir(parents=True, exist_ok=True)
     (VAL / "fits.json").write_text(json.dumps({
         "description": "E-126 coefficients: per start year and state, fitted on the OTHER start years 2005-2019 and OTHER states (leave-state-out, "
-                       "leave-start-year-out; outcome windows may overlap); regional beta pooled toward national: (n_r beta_r + N0 beta) / (n_r + N0), "
+                       "leave-start-year-out; outcome windows may overlap: only 2008 and 2009 carry a signal, so the 2008 fold is fitted mostly on 2009 and the 2009 fold on 2008); regional beta pooled toward national: (n_r beta_r + N0 beta) / (n_r + N0), "
                        "n = county-start-years with a signal; g = -beta x",
         "grid": [BETA_GRID[0], BETA_GRID[-1], 0.01], "pooling_n0": N0, "regions": REGION,
         "all_start_years_all_states": allfit, "all_start_years_leave_state_out": loso, "by_start_year": folds}, indent=1) + "\n")
@@ -375,6 +375,8 @@ def cmd_humming() -> None:
         for p in ex.map(lambda c: subprocess.run(c, cwd=ROOT, capture_output=True, text=True), jobs):
             if p.returncode:
                 raise SystemExit(p.stderr[-3000:])
+    if subprocess.run(["git", "diff", "--quiet", "--", *SWAP], cwd=ROOT).returncode:  # a killed earlier run left a swap behind
+        raise SystemExit(f"humming: {SWAP} differ from the commit before the swap; restore them (outputs/e126/swap_backup) first")
     saved = {f: (ROOT / f).read_bytes() for f in SWAP}
     backup = OUT / "swap_backup"
     backup.mkdir(parents=True, exist_ok=True)

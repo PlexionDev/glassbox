@@ -15,8 +15,9 @@ def test_publication_lags_and_public_dates():
     assert mpt.vintage_as_of(dt.date(2017, 10, 31)) is None
     assert mpt.vintage_as_of(dt.date(2017, 11, 1)) == "2017-03"
     assert mpt.vintage_as_of(dt.date(2017, 11, 1), "county") is None  # 2017-03 county files incomplete
-    for v in mpt.VINTAGES:
-        assert mpt.public_date(v) > dt.date(int(v[:4]), int(v[5:7]), 28)
+    for v, pub in mpt.VINTAGES.items():
+        k = int(pub[:4]) * 12 + int(pub[5:7])  # month after publication (1-based month -> 0-based index + 1)
+        assert mpt.public_date(v) == dt.date(k // 12, k % 12 + 1, 1)
 
 
 def test_every_information_date_uses_only_what_was_public():
@@ -64,4 +65,33 @@ def test_adapter_refuses_an_html_page(tmp_path):
     for tag in ("30-89DaysLate", "90-plusDaysLate"):
         (tmp_path / f"StateMortgagesPercent-{tag}-thru-2017-03.csv").write_text("<!DOCTYPE html>\n<html></html>\n")
     with pytest.raises(ValueError, match="HTML"):
+        mpt.clean(tmp_path, "2017-03", "state")
+
+
+def test_march_vintage_uses_the_previous_august():
+    # 2023-03 vintage public 1 Nov 2023: August 2023 not in it, so Y = 2022
+    tables = {"2023-03": {s: {f"{y}-{m:02d}": 1.0 for y in range(2008, 2024) for m in range(1, 13) if (y, m) <= (2023, 3)} for s in E.STATES}}
+    rec = E.signal_at(dt.date(2023, 12, 6), tables)
+    assert rec["vintage"] == "2023-03" and not rec["standin"] and rec["year"] == 2022
+
+
+def test_drift_sign_and_fit_leave_out():
+    # actual below the production median: a rise must lower the median (beta > 0 fits better than 0)
+    rows = [{"o": 2009, "s": "01", "g": "01001", "a": 50.0, "m": 100.0, "ym": [20.0] * 5},
+            {"o": 2008, "s": "04", "g": "04001", "a": 1000.0, "m": 100.0, "ym": [20.0] * 5}]
+    sig = {"start_years": {"2009": {"states": {"01": {"x": 1.0}, "04": {"x": 1.0}}}, "2008": {"states": {"01": {"x": 1.0}, "04": {"x": 1.0}}}}}
+    cells = E.cell_sums(rows, sig)
+    assert cells[(2009, "01")][E.BETA_GRID.index(0.1)] < cells[(2009, "01")][0]
+    f = E.fit_beta(cells, [2009], None)
+    assert f["national"] > 0
+    # leaving out the only informative state (or its start year) gives beta 0, whatever the other cells say
+    assert E.fit_beta(cells, [2009], "01")["national"] == 0.0
+    assert E.fit_beta(cells, [2008], None)["national"] == 0.0  # 2008 cell wants a rise in the median: beta >= 0 floor
+
+
+def test_adapter_refuses_non_numeric_values(tmp_path):
+    head = "RegionType,Name,FIPSCode,2008-01"
+    for tag in ("30-89DaysLate", "90-plusDaysLate"):
+        (tmp_path / f"StateMortgagesPercent-{tag}-thru-2017-03.csv").write_text(f"{head}\nState,Alabama,'01',1.2x\n")
+    with pytest.raises(ValueError, match="neither numeric"):
         mpt.clean(tmp_path, "2017-03", "state")
