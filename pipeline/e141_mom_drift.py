@@ -26,7 +26,7 @@ What:   Signal x(s, o): E-137's mom, log((Y(o+1) + 1) / (Y(o) + 1)), Y(t) = unit
 Builder rule (E-138, comparator only): the frozen definition (validation/builder_rule.json) scored on the long state
         rows 1990-2019 against last1, last3 and the E-141 state-level fit; reported, never gated.
 No-inspection rule: only pooled figures are printed or committed; drift files keyed by county live under outputs/e141/.
-Usage:  uv run python -m pipeline.e141_mom_drift fit | score | gates | retro | headlines | humming | builder
+Usage:  uv run python -m pipeline.e141_mom_drift fit | score | gates | retro | headlines | humming | builder | noise
 """
 
 from __future__ import annotations
@@ -353,12 +353,106 @@ def cmd_builder() -> None:
     print(json.dumps(doc, indent=1))
 
 
+def cmd_noise() -> None:
+    """Paul (2026-10-18): is the pooled-bias change within its noise? Signed change candidate minus production of the
+    pooled median signed log error (rows paired by county and start year), SE from a state-block bootstrap (2,000
+    resamples, seed 141; the skill SEs' clustering), and the same for each phase and county type (median signed error
+    cells only; coverage, retrocast and downturn-guard noise are not measured here). Pooled figures only. This SE is of
+    the SIGNED change; the gate's T1 SE (e121 bias_reduction) is of |production| - |candidate|, which is not smooth when
+    production's median is near 0 and comes out larger (0.0062); both put the change well outside 1 SE."""
+    import random
+    le = E.le
+    load = lambda f: json.loads((OUT / f).read_text())
+    P = {(r["o"], r["g"]): r for r in load("bt_prod.json")["rows"] if r["o"] in ORIGINS}
+    C = {(r["o"], r["g"]): r for r in load(f"bt_{NAME}.json")["rows"] if r["o"] in ORIGINS}
+    pairs = [(le(P[k]["a"], P[k]["m"]), le(C[k]["a"], C[k]["m"]), P[k]["s"], P[k]["o"], P[k]["t"]) for k in P if k in C]
+    by_s: dict[str, list] = {}
+    for p in pairs:
+        by_s.setdefault(p[2], []).append(p)
+    states = sorted(by_s)
+
+    def change(ps, keep=lambda p: True):
+        q = [p for p in ps if keep(p)]
+        return st.median(p[1] for p in q) - st.median(p[0] for p in q)
+    cells = {"pooled": lambda p: True, "bust_2005_2009": lambda p: p[3] in BUST, "expansion_2010_2019": lambda p: p[3] in EXPANSION,
+             **{f"type_{t}": (lambda t: lambda p: p[4] == t)(t) for t in E.TYPES}}
+    rng = random.Random(SEED)
+    boots = {k: [] for k in cells}
+    for _ in range(2000):
+        ps = [p for s in (rng.choice(states) for _ in states) for p in by_s[s]]
+        for k, f in cells.items():
+            boots[k].append(change(ps, f))
+    out = {}
+    for k, f in cells.items():
+        ch, se = change(pairs, f), st.pstdev(boots[k])
+        out[k] = {"production": round(st.median(p[0] for p in pairs if f(p)), 4), "candidate": round(st.median(p[1] for p in pairs if f(p)), 4),
+                  "change_candidate_minus_production": round(ch, 4), "se_state_block_bootstrap": round(se, 4), "ratio": round(ch / se, 2) if se else None}
+    doc = {"description": cmd_noise.__doc__, "n_pairs": len(pairs), "states": len(states), "cells": out,
+           "decision_rule": "Paul 2026-10-18: if |pooled change| <= 1 SE adopt E-141 as a logged deviation; else keep it rejected and draft a retest with noise-based tolerances",
+           "within_one_se": abs(out["pooled"]["ratio"]) <= 1.0}
+    (VAL / "noise_check.json").write_text(json.dumps(doc, indent=1) + "\n")
+    print(json.dumps(doc["cells"], indent=1), "within one SE:", doc["within_one_se"])
+
+
+def cmd_nh(raw: str | None) -> None:
+    """Paul (2026-10-18): is New Hampshire's headline baseline shift real signal or small-state noise? NH's signal path,
+    its drift and the shift by forecast year, the leave-NH-out fit, and NH's own history of the signal against its
+    outcomes. New Hampshire (33) only; other states enter as pooled percentiles over unmasked states only."""
+    from pipeline import e137_longbt as L
+    rows = state_rows()
+    path = {o: x_of(o, "33") for o in range(FIRST, 2026)}
+    unmasked = sorted(x for s in sorted({r["s"] for r in rows}) if s not in L.MASKED and (x := x_of(2025, s)) is not None)
+    x = path[2025]
+    out: dict = {"signal_path_2010_2025": {o: path[o] for o in range(2010, 2026)},
+                 "x_2025_rank_among_unmasked_states": [unmasked.index(x) + 1, len(unmasked)],
+                 "unmasked_2025_p10_median_p90": [round(unmasked[len(unmasked) // 10], 4), round(st.median(unmasked), 4), round(unmasked[9 * len(unmasked) // 10], 4)]}
+    if raw:
+        rp = Path(raw)
+        ytd = {y: L.parse_state_file(rp / f"st{y % 100:02d}04y.txt", y).get("33") for y in (2023, 2024, 2025, 2026)}
+        out["nh_jan_apr_units_as_posted"] = ytd
+        out["nh_jan_apr_2026_vs_2024"] = round(math.log((ytd[2026] + 1) / (ytd[2024] + 1)), 4)
+    fits = {"all_states_1990_2020": fit(rows, 2020, None), "leave_nh_out_1990_2020": fit(rows, 2020, "33")}
+    for k, f in fits.items():
+        g = f["beta"] * (x - f["xbar"])
+        f["g"] = round(g, 5)
+        f["factor_by_year_2027_2031"] = [round(math.exp(g * s), 4) for s in range(2, 7)]  # 2026 is s = 1 (bridge year)
+        f["five_year_factor_flat_path"] = round(sum(math.exp(g * s) for s in range(2, 7)) / 5, 4)
+    out["fits"] = fits
+    heads = {n: json.loads((OUT / f"headline_{n}/run_33.json").read_text())["baseline"] for n in ("before", NAME)}
+    yb = [y["p50"] for y in heads["before"]["by_year"]] if "by_year" in heads["before"] else None
+    yc = [y["p50"] for y in heads[NAME]["by_year"]] if "by_year" in heads[NAME] else None
+    tb, tc = heads["before"]["five_year_total"]["p50"], heads[NAME]["five_year_total"]["p50"]
+    out["headline_p50"] = {"before": round(tb), "candidate": round(tc), "change": round(tc / tb - 1, 4)}
+    if yb and yc:
+        d = [c - b for b, c in zip(yb, yc)]
+        out["shift_share_years_1_2"] = round(sum(d[:2]) / sum(d), 4) if sum(d) else None
+        out["shift_by_year_p50"] = [round(v) for v in d]
+    nh = [(target(r), xx) for r in rows if r["s"] == "33" and r["o"] <= 2019 and r["A"] is not None and (xx := x_of(r["o"], "33")) is not None]
+    ys, xs = [a for a, _ in nh], [b for _, b in nh]
+    mx, my = st.mean(xs), st.mean(ys)
+    corr = sum((a - mx) * (b - my) for a, b in zip(xs, ys)) / math.sqrt(sum((a - mx) ** 2 for a in xs) * sum((b - my) ** 2 for b in ys))
+    allx = [xx for r in rows if r["s"] not in L.MASKED and r["o"] <= 2019 and (xx := x_of(r["o"], r["s"])) is not None]
+    out["nh_own_history"] = {"start_years": "1990-2019 (both figures)", "rows": len(nh), "corr_x_with_five_year_outcome_vs_last3": round(corr, 3),
+                             "sd_x_nh": round(st.pstdev(xs), 4), "sd_x_unmasked_states_pooled_across_states": round(st.pstdev(allx), 4)}
+    out["notes"] = ["2024 is null: the April 2025 year-to-date file was posted 25 June 2025, after the 1 June information date (E-137 rule)",
+                    "leave-NH-out is a weak test: NH is about 2% of the fit rows and beta sits on a 0.005 grid",
+                    "a constant level shift would put 60% of a five-year shift in 2029-2031 (3 of 5 years); the compounding drift puts 76% there",
+                    "headlines apply the drift at s = 2..6 (2026 is a bridge year); the back-test validated s = 1..5, so the headline factor (1.18) exceeds the back-tested five-year factor F(g) (about 1.13)"]
+    (VAL / "nh_check.json").write_text(json.dumps({"description": cmd_nh.__doc__, **out}, indent=1) + "\n")
+    print(json.dumps(out, indent=1))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     cmds = {"fit": cmd_fit, "score-prod": cmd_score_prod, "score": cmd_score, "retro": cmd_retro, "headlines": cmd_headlines,
-            "gates": cmd_gates, "humming": cmd_humming, "builder": cmd_builder}
-    ap.add_argument("cmd", choices=list(cmds))
-    cmds[ap.parse_args().cmd]()
+            "gates": cmd_gates, "humming": cmd_humming, "builder": cmd_builder, "noise": cmd_noise}
+    ap.add_argument("cmd", choices=[*cmds, "nh"])
+    ap.add_argument("--raw", help="nh: folder with E-137's raw BPS April files (data/raw_asof/e137 of the E-137 fetch)")
+    a = ap.parse_args()
+    if a.cmd == "nh":
+        cmd_nh(a.raw)
+        return 0
+    cmds[a.cmd]()
     return 0
 
 

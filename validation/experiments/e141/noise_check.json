@@ -1,0 +1,51 @@
+{
+ "description": "Paul (2026-10-18): is the pooled-bias change within its noise? Signed change candidate minus production of the\npooled median signed log error (rows paired by county and start year), SE from a state-block bootstrap (2,000\nresamples, seed 141; the skill SEs' clustering), and the same for each phase and county type (median signed error\ncells only; coverage, retrocast and downturn-guard noise are not measured here). Pooled figures only. This SE is of\nthe SIGNED change; the gate's T1 SE (e121 bias_reduction) is of |production| - |candidate|, which is not smooth when\nproduction's median is near 0 and comes out larger (0.0062); both put the change well outside 1 SE.",
+ "n_pairs": 44548,
+ "states": 50,
+ "cells": {
+  "pooled": {
+   "production": -0.0165,
+   "candidate": -0.0363,
+   "change_candidate_minus_production": -0.0198,
+   "se_state_block_bootstrap": 0.0038,
+   "ratio": -5.19
+  },
+  "bust_2005_2009": {
+   "production": -0.5814,
+   "candidate": -0.4843,
+   "change_candidate_minus_production": 0.0971,
+   "se_state_block_bootstrap": 0.0054,
+   "ratio": 17.99
+  },
+  "expansion_2010_2019": {
+   "production": 0.1878,
+   "candidate": 0.1418,
+   "change_candidate_minus_production": -0.0459,
+   "se_state_block_bootstrap": 0.0037,
+   "ratio": -12.47
+  },
+  "type_rural": {
+   "production": -0.0416,
+   "candidate": -0.0556,
+   "change_candidate_minus_production": -0.014,
+   "se_state_block_bootstrap": 0.0044,
+   "ratio": -3.21
+  },
+  "type_suburban": {
+   "production": 0.0511,
+   "candidate": 0.0231,
+   "change_candidate_minus_production": -0.028,
+   "se_state_block_bootstrap": 0.0056,
+   "ratio": -5.01
+  },
+  "type_urban": {
+   "production": 0.0546,
+   "candidate": 0.0332,
+   "change_candidate_minus_production": -0.0214,
+   "se_state_block_bootstrap": 0.0136,
+   "ratio": -1.57
+  }
+ },
+ "decision_rule": "Paul 2026-10-18: if |pooled change| <= 1 SE adopt E-141 as a logged deviation; else keep it rejected and draft a retest with noise-based tolerances",
+ "within_one_se": false
+}
