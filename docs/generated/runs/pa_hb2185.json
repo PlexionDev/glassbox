@@ -2,7 +2,7 @@
  "assumptions_versions": [
   "baseline-v1",
   "benchmarks-v0",
-  "demographics-v1",
+  "demographics-v2",
   "eligibility-v3",
   "hazards-v1",
   "scenarios-v1",
@@ -71,11 +71,11 @@
  "outcome": "housing units authorized by building permits (Census BPS); scenarios are relative to current law",
  "reproduce": {
   "command": "make setup && make data && node cli/run.ts --state 42 --set middle_max_units=4 --middle-parking market",
-  "model_code_sha256": "2043660522184ebc",
+  "model_code_sha256": "99eac08e40e383d7",
   "assumptions_versions": [
    "baseline-v1",
    "benchmarks-v0",
-   "demographics-v1",
+   "demographics-v2",
    "eligibility-v3",
    "hazards-v1",
    "scenarios-v1",
@@ -260,7 +260,7 @@
   ],
   "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
  },
- "run_id": "e2b8df180006",
+ "run_id": "0a6204124561",
  "scenarios": [
   {
    "scenario": "adu_benchmark"
@@ -1237,8 +1237,8 @@
  },
  "_extract": {
   "what": "fields of the full run that the generated briefs read (pipeline/briefs.py --extract); same JSON Pointers as the full run",
-  "full_run_bytes": 8420262,
-  "full_run_sha256": "16f27b4506a4c6db6dce19624493460b1591f3b5819e5a8b8cb0c172d49a6ebf",
+  "full_run_bytes": 8420234,
+  "full_run_sha256": "1113a44d764cf233973c70e9215a1a58f0b039a57cf3edb5ceb2c11e4f2d8b81",
   "remake": "make briefs-runs"
  }
 }

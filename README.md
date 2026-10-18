@@ -106,7 +106,7 @@ Apache License 2.0 ([LICENSE](LICENSE)); third-party data attributions in [NOTIC
 
 ## Bandwidth protection
 
-Glassbox limits bandwidth in both directions (D-188).
+Glassbox limits bandwidth in both directions (D-190).
 
 **Our downloads.** Every fetch the pipeline makes goes through `pipeline/http.py`, including the adapters, the retrocast as-of files and the law corpus, so each one inherits these limits with no code of its own. The settings are in one file, [`pipeline/bandwidth.yaml`](pipeline/bandwidth.yaml):
 
@@ -116,7 +116,7 @@ Glassbox limits bandwidth in both directions (D-188).
 | Per-run cap | 10 GiB (a full live acquisition is about 7.8 GB) |
 | Throughput cap | none |
 | Concurrent downloads | at most 2 responses open at once |
-| Politeness gap | at least 1 s between request starts to one host |
+| Politeness gap | at least 1 s between request starts to one host; 0.25 s for the Forest Service archive and its Box download host, whose wildfire rasters are read as about 7,000–8,000 range requests (the 1 s gap would add about an hour) |
 | Unchanged files | skipped by conditional GET, using the stored ETag or Last-Modified (a 304 keeps the file). Without either, a new file with the same SHA-256 as the old one is left untouched |
 | Resumable downloads | an interrupted file resumes from its `.part` with Range + If-Range; the size and any known SHA-256 are checked when it finishes |
 | Schedule window | off. When set, a request outside the window is deferred with a message |

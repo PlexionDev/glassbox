@@ -1,4 +1,4 @@
-# CDN cache headers for the static app (D-188). A provider-neutral template: NOT applied anywhere; nothing is public.
+# CDN cache headers for the static app (D-190). A provider-neutral template: NOT applied anywhere; nothing is public.
 # At deploy time, translate each rule into the host's own format (deploy/README.md). First matching rule wins.
 # The app is a static Vite build (app/dist): hashed files under /assets/ never change; HTML names stay the same
 # across releases, so it must revalidate; data bundles change with each model run but keep their names.

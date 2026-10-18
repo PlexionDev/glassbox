@@ -1,4 +1,4 @@
-"""Bulk compressed downloads for large datasets (D-188): `make bulk-archives`.
+"""Bulk compressed downloads for large datasets (D-190): `make bulk-archives`.
 
 What:   Packs each dataset folder into one reproducible tar archive, compressed with gzip and (when the Python has the
         standard-library zstd module, 3.14+) zstd, and writes SHA256SUMS and a manifest (files, sizes, checksums) next

@@ -1,4 +1,4 @@
-"""Bandwidth protection (D-188): caps, concurrency and politeness, conditional GET, checksum fallback, resumable
+"""Bandwidth protection (D-190): caps, concurrency and politeness, conditional GET, checksum fallback, resumable
 downloads, schedule window, monthly budget, the per-run report, and that the law corpus inherits it.
 
 Local fakes only: urllib's opener is replaced by an in-memory server, so nothing leaves the process (R17; sockets
@@ -418,3 +418,16 @@ def test_hex_digest_values_are_ignored_not_misread():
     msg = email.message.Message()
     msg["Digest"] = "SHA-256=" + "ab" * 32  # hex, not base64
     assert http._server_sha256(msg) is None
+
+
+def test_per_host_interval_overrides(tmp_path):
+    c = bandwidth.load_config()
+    assert c["per_host_min_interval_overrides"]["fs.usda.gov"] == 0.25
+    m = bandwidth.Meter(cfg(per_host_min_interval_overrides={"fs.usda.gov": 0.25, "box.com": 0.5, "dl.box.com": 0.1}), tmp_path)
+    assert m.host_gap("www.fs.usda.gov") == 0.25 and m.host_gap("fs.usda.gov:443") == 0.25
+    assert m.host_gap("public.dl.box.com") == 0.1 and m.host_gap("app.box.com") == 0.5
+    assert m.host_gap("www2.census.gov") == 1.0 and m.host_gap("notfs.usda.gov.example") == 1.0
+    bad = tmp_path / "b.yaml"
+    bad.write_text("per_host_min_interval_overrides: {x.test: -1}\n")
+    with pytest.raises(ValueError):
+        bandwidth.load_config(bad)

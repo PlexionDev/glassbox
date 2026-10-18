@@ -117,11 +117,17 @@ def build() -> dict:
                 continue  # placeholder pre-65 rate, not used by the model
             label = {"65_74_to_75_84": "owners 65–74 → 75–84", "75_plus_to_85_plus": "owners 75+ → 85+"}[name]
             ho = (rel_val.get("holdout") or {}).get("cohorts", {}).get(name)
-            if ho:  # E-128 (D-158): the 80% range production draws, per county
-                v = round(sum(r["lo80"] <= r["e"] <= r["hi80"] for r in ho) / len(ho), 3)
-                detail = {s: round(sum(r["lo80"] <= r["e"] <= r["hi80"] for r in rs) / len(rs), 3)
-                          for s in sorted({r["state"] for r in ho}) for rs in [[r for r in ho if r["state"] == s]]}
-                add("Range honesty", f"Releases, {label}: fresh-state counties inside the 80% range production draws (FL, OH, MN, AZ; E-128)",
+            fr = (rel_val.get("holdout_fresh") or {}).get("cohorts", {}).get(name) or []
+            if ho:  # E-128 (D-158): the 80% range production draws, per county; D-188: eight states pooled
+                both = ho + fr
+                cov = lambda rs: round(sum(r["lo80"] <= r["e"] <= r["hi80"] for r in rs) / len(rs), 3)
+                v = cov(both)
+                detail = {s: cov([r for r in both if r["state"] == s]) for s in sorted({r["state"] for r in both})}
+                if fr:
+                    detail = {"FL, OH, MN, AZ": cov(ho), "VT, NE, OK, NM": cov(fr), "by_state": detail}
+                where = ("eight held-out states pooled (D-188): FL, OH, MN, AZ leave-one-state-out and VT, NE, OK, NM never in the fit" if fr
+                         else "FL, OH, MN, AZ, leave-one-state-out; in the production fit since E-145")
+                add("Range honesty", f"Releases, {label}: held-out counties inside the 80% range production draws ({where})",
                     "70–90%", v, status(v, 0.70, 0.90), "validation/release_validation_states.json", detail)
                 continue
             v = co["share_of_counties_within_model_range"]

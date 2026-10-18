@@ -7,7 +7,7 @@
   "name": "Pennsylvania"
  },
  "snapshot_date": "2026-10-18",
- "law_package_version": "0.2.0",
+ "law_package_version": "0.3.0",
  "fixture": true,
  "note": "FIXTURE: built from tiny extracts of the official texts; not the corpus.",
  "sources": [
@@ -25,8 +25,8 @@
    "terms_url": "https://www.pacodeandbulletin.gov/Home/Disclaimer",
    "terms_checked": "2026-10-18",
    "terms_page_sha256": null,
-   "robots_result": "'User-agent: *' with 'Disallow: /' (after named groups for Googlebot and others): disallowed for the project User-Agent.",
-   "reason": "robots.txt disallows every path for all other agents ('User-agent: *' / 'Disallow: /'), and the site's terms say no part may be reproduced for profit. Automated access is not permitted, so the manual is not acquired; rules that the statutes themselves state (1 Pa.C.S.) are used instead."
+   "robots_result": "Re-checked 2026-10-18 against the Title 101 paths: the last group is 'User-agent: *' / 'Disallow: /' (no Allow, no Crawl-delay), and the file also has 'User-agent: HeadlessChrome' / 'Disallow: /' and 'User-agent: ChatGPT-User' / 'Disallow: /Display/' (an AI agent browsing on a user's behalf is barred from the code pages). urllib.robotparser for the project User-Agent: /Display/pacode?file=/secure/pacode/data/101/101toc.html, /Display/pacode?file=/secure/pacode/data/101/chapter13/chap13toc.html and /secure/pacode/data/101/101toc.html are all disallowed.",
+   "reason": "robots.txt disallows every path for all other agents ('User-agent: *' / 'Disallow: /') and bars AI agents browsing for a user from /Display/ ('User-agent: ChatGPT-User' / 'Disallow: /Display/'), so 101 Pa. Code Subparts B, C and D were not read by any automated or agent means; the terms bar reproduction for profit. Pennsylvania's drafting rules use the approved fallback: 1 Pa.C.S. plus conventions observed in official enacted acts (Paul, 2026-10-18). Note: the robots file and the terms page (/Home/Disclaimer, itself under 'Disallow: /') were fetched to review them, in L2 and again in L3 as instructed; no Title 101 page was requested."
   },
   {
    "id": "openstates_bulk",
@@ -36,6 +36,64 @@
    "terms_page_sha256": null,
    "robots_result": "open.pluralpolicy.com: '*' disallows /admin/, /api/v1/, /graphql, /get_district/ only (/data/ allowed); data.openstates.org/robots.txt: HTTP 403, rules unreadable.",
    "reason": "Not used. Checked 2026-10-18: every per-session CSV and JSON archive link goes to an account login (/accounts/login/?next=/data/session-csv/), so the session files need an account. Only the monthly PostgreSQL dump downloads without one (about 10.8 GB, needs a PostgreSQL restore), and data.openstates.org answers robots.txt with HTTP 403, so its robots rules cannot be read. The data licence is a public-domain dedication (\"Unless otherwise noted data is provided under a public domain dedication\"), but the Terms of Service say the services are \"offered subject to your acceptance of the terms\" and do not address automated download. Account-gated files and unreadable robots rules fail the keyless, terms-clear test; the official legislature sites stay the only source."
+  },
+  {
+   "id": "wa_leg",
+   "access": "automated",
+   "terms_url": "https://leg.wa.gov/disclaimer/",
+   "terms_checked": "2026-10-18",
+   "terms_page_sha256": "50e7341b7313428a285f350cd3aa1a477fe4fce535551b7fb6b8296b41f09a12",
+   "robots_result": "lawfilesext.leg.wa.gov and leg.wa.gov: HTTP 404 (no robots rules): allowed."
+  },
+  {
+   "id": "or_leg",
+   "access": "automated",
+   "terms_url": "https://www.oregonlegislature.gov/Pages/disclaimer.aspx",
+   "terms_checked": "2026-10-18",
+   "terms_page_sha256": "81c34ac2d67a284e0f7a3e7dc2646a7a0c7d5c6c8067a1cc47efe491bcf77cec",
+   "robots_result": "olis.oregonlegislature.gov: HTTP 404 (no rules); www.oregonlegislature.gov: one group for 'MS Search 6.0 Robot' only: allowed."
+  },
+  {
+   "id": "mt_leg",
+   "access": "automated",
+   "terms_url": "https://mt.gov/discover/disclaimer",
+   "terms_checked": "2026-10-18",
+   "terms_page_sha256": "96473f83ecce5dc3b2dcb162421867646f3e5bbb3e55e4c3644f226afa146fd4",
+   "robots_result": "mca.legmt.gov: HTTP 404 (no rules): allowed."
+  },
+  {
+   "id": "me_leg",
+   "access": "automated",
+   "terms_url": "none",
+   "terms_checked": "2026-10-18",
+   "terms_page_sha256": null,
+   "robots_result": "'*' disallows bill search and default pages and /LawMakerWeb only; /legis/bills/getPDF.asp is allowed."
+  },
+  {
+   "id": "nh_gc",
+   "access": "automated",
+   "terms_url": "none",
+   "terms_checked": "2026-10-18",
+   "terms_page_sha256": null,
+   "robots_result": "'*' group: Crawl-delay 11, no Disallow: allowed, one request per 11 s."
+  },
+  {
+   "id": "tx_tlo",
+   "access": "limited",
+   "terms_url": "https://capitol.texas.gov/",
+   "terms_checked": "2026-10-18",
+   "terms_page_sha256": null,
+   "robots_result": "'*' Disallow /TLODOCS/, /BillLookup/ and others: disallowed for bill text.",
+   "reason": "capitol.texas.gov's robots.txt disallows /TLODOCS/ (where bill texts are served, /tlodocs/ on a case-insensitive server) and /BillLookup/; statutes.capitol.texas.gov answers robots.txt with an HTML page, so its rules cannot be read. Texas enacted reforms are not acquired."
+  },
+  {
+   "id": "ca_leginfo",
+   "access": "limited",
+   "terms_url": "https://leginfo.legislature.ca.gov/",
+   "terms_checked": "2026-10-18",
+   "terms_page_sha256": null,
+   "robots_result": "HTTP 403: unreadable.",
+   "reason": "leginfo.legislature.ca.gov answers HTTP 403 to automated requests (robots.txt included), and the bulk host's certificate chain fails verification (self-signed certificate in chain); its session archives are whole-session database files. California enacted reforms are not acquired."
   }
  ],
  "records": {
@@ -242,11 +300,13 @@
       "version": "PN 3373",
       "source_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2186/PN3373",
       "document_sha256": "d883a1cced9a58176ac4ed0bf92ad6d1592d8eefed338e646cd1371c91bdab6a",
-      "text_sha256": "efa7ee9599d24d9d8065ce8c79c7e94167cb55f7934e41bb3c5a045847396637",
-      "lines": 3,
-      "text": "p2 l18: \"Municipality.\" A city, borough, incorporated town,\np2 l19: township, home rule municipality, optional plan municipality or\np2 l20: optional charter municipality, located in this Commonwealth.\n",
+      "text_sha256": "79aeb4fccbf0869e35118af51f7c4bccf4176917e403483e83c9b8b2052e60d8",
+      "lines": 20,
+      "text": "p2 l1: § 6301. Definitions.\np2 l2: The following words and phrases when used in this chapter\np2 l3: shall have the meanings given to them in this section unless the\np2 l4: context clearly indicates otherwise:\np2 l5: \"Accessory dwelling unit.\"\np2 l6: (1) A residential living unit:\np2 l7: (i) on a parcel or lot on which a residential\np2 l8: building is present or may be constructed;\np2 l9: (ii) that provides complete independent living\np2 l10: facilities for one or more individuals; and\np2 l11: (iii) that includes, but is not limited to:\np2 l12: (A) an attached or detached unit;\np2 l13: (B) a unit that is part of an accessory\np2 l14: structure, including a detached garage; or\np2 l15: (C) a unit that is not part of an expanded or\np2 l16: remodeled dwelling.\np2 l17: (2) The term does not include a recreational vehicle.\np2 l18: \"Municipality.\" A city, borough, incorporated town,\np2 l19: township, home rule municipality, optional plan municipality or\np2 l20: optional charter municipality, located in this Commonwealth.\n",
       "amends": [],
-      "adds": []
+      "adds": [
+       "53 Pa.C.S. 6301"
+      ]
      }
     ],
     "tags": [
@@ -314,9 +374,133 @@
      "document_sha256": "6355d007d8c4a28617c0473141eaa4b2c530d28008d2879ed7df2799d2a064d0",
      "confidence_note": "title, sponsor and history read from the official bill page; 'amends'/'adds' are sections the text names, split by whether the snapshot holds them"
     }
+   },
+   {
+    "id": "PA:2021:Act97",
+    "jurisdiction": "PA",
+    "session": "2021 session",
+    "number": "SB 208",
+    "title": "Act 2021-97",
+    "status_history": [
+     {
+      "version": "Act 2021-97",
+      "action": "Enacted: Act 2021-97"
+     }
+    ],
+    "sponsors": {
+     "prime": null
+    },
+    "versions": [
+     {
+      "version": "Act 2021-97",
+      "source_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2021&ActNum=0097.&SessInd=0",
+      "document_sha256": "58eb49ae62f2ad018e5c6bb8a38c257c38fd11704e14249e2ec720387581afec",
+      "text_sha256": "147e1c9d8773f447c05bee04e995ce6c4feea6b2b8f6a53fd0fc89d0807a9173",
+      "lines": 4,
+      "text": "No. 2021-97 SB 208 AN ACT Amending the act of July 31, 1968 (P.L.805, No.247), entitled Section 1. Section 509(f), (h) and (j) of the act of July 31, 1968 (P.L.805, No.247), known as the Pennsylvania Municipalities Planning Code, are amended to read: (h) If the party posting the financial security requires more than one year from the date of posting of the financial security to complete the required improvements, the amount of financial security may be increased by an additional 10% for each one-year period beyond the first anniversary date from posting of financial security [or] to an amount not exceeding 110% of the cost of completing the required improvements as reestablished on or about the expiration of the preceding one-year period by using the above bidding procedure. Section 2. This act shall take effect in 60 days.",
+      "amends": [],
+      "adds": []
+     }
+    ],
+    "tags": [
+     "other"
+    ],
+    "enacted": true,
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2021&ActNum=0097.&SessInd=0",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "official_text",
+     "retrieved_at": "2026-10-18T17:03:04+00:00",
+     "document_sha256": "58eb49ae62f2ad018e5c6bb8a38c257c38fd11704e14249e2ec720387581afec",
+     "confidence_note": "enacted act as published by the General Assembly"
+    }
    }
   ],
-  "clause": [],
+  "clause": [
+   {
+    "id": "PA:2025-2026:HB2186:PN 3373 § 6301",
+    "text": "§ 6301. Definitions. The following words and phrases when used in this chapter shall have the meanings given to them in this section unless the context clearly indicates otherwise: \"Accessory dwelling unit.\" (1) A residential living unit: (i) on a parcel or lot on which a residential building is present or may be constructed; (ii) that provides complete independent living facilities for one or more individuals; and (iii) that includes, but is not limited to: (A) an attached or detached unit; (B) a unit that is part of an accessory structure, including a detached garage; or (C) a unit that is not part of an expanded or remodeled dwelling. (2) The term does not include a recreational vehicle. \"Municipality.\" A city, borough, incorporated town, township, home rule municipality, optional plan municipality or optional charter municipality, located in this Commonwealth.",
+    "source": "PA:2025-2026:HB2186",
+    "section": "PN 3373 § 6301",
+    "jurisdiction": "PA",
+    "year": 2026,
+    "enacted": false,
+    "reform_type": "adu",
+    "function": "define",
+    "parameters": {},
+    "lever": "adu_by_right",
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2186/PN3373",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "derived_from_official_text",
+     "retrieved_at": "2026-10-18T16:27:50+00:00",
+     "document_sha256": "d883a1cced9a58176ac4ed0bf92ad6d1592d8eefed338e646cd1371c91bdab6a",
+     "confidence_note": "text verbatim from the source record; reform type, function, parameters and lever by the rules in pipeline/law/clauses.py"
+    },
+    "source_version": "PN 3373"
+   },
+   {
+    "id": "PA:2021:Act97:Act 2021-97 Section 1",
+    "text": "Section 1. Section 509(f), (h) and (j) of the act of July 31, 1968 (P.L.805, No.247), known as the Pennsylvania Municipalities Planning Code, are amended to read: (h) If the party posting the financial security requires more than one year from the date of posting of the financial security to complete the required improvements, the amount of financial security may be increased by an additional 10% for each one-year period beyond the first anniversary date from posting of financial security [or] to an amount not exceeding 110% of the cost of completing the required improvements as reestablished on or about the expiration of the preceding one-year period by using the above bidding procedure.",
+    "source": "PA:2021:Act97",
+    "section": "Act 2021-97 Section 1",
+    "jurisdiction": "PA",
+    "year": 2021,
+    "enacted": true,
+    "reform_type": "other",
+    "function": "other",
+    "parameters": {
+     "percent": [
+      10,
+      110
+     ]
+    },
+    "lever": null,
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2021&ActNum=0097.&SessInd=0",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "derived_from_official_text",
+     "retrieved_at": "2026-10-18T17:03:04+00:00",
+     "document_sha256": "58eb49ae62f2ad018e5c6bb8a38c257c38fd11704e14249e2ec720387581afec",
+     "confidence_note": "text verbatim from the source record; reform type, function, parameters and lever by the rules in pipeline/law/clauses.py"
+    },
+    "source_version": "Act 2021-97"
+   },
+   {
+    "id": "PA:2021:Act97:Act 2021-97 Section 2",
+    "text": "Section 2. This act shall take effect in 60 days.",
+    "source": "PA:2021:Act97",
+    "section": "Act 2021-97 Section 2",
+    "jurisdiction": "PA",
+    "year": 2021,
+    "enacted": true,
+    "reform_type": "other",
+    "function": "other",
+    "parameters": {
+     "days": [
+      60
+     ]
+    },
+    "lever": null,
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2021&ActNum=0097.&SessInd=0",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "derived_from_official_text",
+     "retrieved_at": "2026-10-18T17:03:04+00:00",
+     "document_sha256": "58eb49ae62f2ad018e5c6bb8a38c257c38fd11704e14249e2ec720387581afec",
+     "confidence_note": "text verbatim from the source record; reform type, function, parameters and lever by the rules in pipeline/law/clauses.py"
+    },
+    "source_version": "Act 2021-97"
+   }
+  ],
   "drafting_rule": [
    {
     "id": "PA:pa_effective_date_default",
@@ -382,10 +566,10 @@
     }
    },
    {
-    "id": "PA:pa_amendment_marking",
+    "id": "PA:pa_lrb_drafting_manual",
     "jurisdiction": "PA",
-    "rule_type": "amendment_marking",
-    "value": "Not acquired: the Legislative Reference Bureau's drafting manual (101 Pa. Code) sets how amended text is marked, and its host does not permit automated access (pipeline/law/sources.json#lrb_drafting_manual).",
+    "rule_type": "other",
+    "value": "Not acquired: 101 Pa. Code Subparts B (Legislative Procedure Manual), C (Legislative Drafting Manual) and D (Consolidated Statutes Style Manual) are published on pacodeandbulletin.gov, whose robots.txt reads 'User-agent: *' / 'Disallow: /' (re-checked 2026-10-18 against the Title 101 paths). Drafting rules use the approved fallback: 1 Pa.C.S. plus conventions observed in official enacted acts (Paul, 2026-10-18); see pipeline/law/sources.json#lrb_drafting_manual.",
     "status": "limited",
     "provenance": {
      "snapshot_date": "2026-10-18",
@@ -393,22 +577,128 @@
      "source_url": "https://www.pacodeandbulletin.gov/Home/Disclaimer",
      "terms_ref": "pipeline/law/sources.json#lrb_drafting_manual",
      "confidence": "judgment",
-     "confidence_note": "robots.txt disallows every path for all other agents ('User-agent: *' / 'Disallow: /'), and the site's terms say no part may be reproduced for profit. Automated access is not permitted, so the manual is not acquired; rules that the statutes themselves state (1 Pa.C.S.) are used instead."
+     "confidence_note": "robots.txt disallows every path for all other agents ('User-agent: *' / 'Disallow: /') and bars AI agents browsing for a user from /Display/ ('User-agent: ChatGPT-User' / 'Disallow: /Display/'), so 101 Pa. Code Subparts B, C and D were not read by any automated or agent means; the terms bar reproduction for profit. Pennsylvania's drafting rules use the approved fallback: 1 Pa.C.S. plus conventions observed in official enacted acts (Paul, 2026-10-18). Note: the robots file and the terms page (/Home/Disclaimer, itself under 'Disallow: /') were fetched to review them, in L2 and again in L3 as instructed; no Title 101 page was requested."
     }
    },
    {
-    "id": "PA:pa_format_and_citation",
+    "id": "PA:pa_title_form",
     "jurisdiction": "PA",
-    "rule_type": "format",
-    "value": "Not acquired: bill format, section numbering and citation form are set by the same manual (limited for the same reason).",
-    "status": "limited",
+    "rule_type": "title",
+    "value": "An amending act's title reads \"An Act amending the act of <date> (<P.L. citation>), entitled ...\" (the amended act's full title), then names the article (\"in subdivision and land development\") and says \"further providing for\" each amended subject or \"providing for\" a new one.",
+    "status": "present",
+    "observed_in": [
+     "PA:2021:Act97"
+    ],
+    "citation": {
+     "code": "bill",
+     "section": "SB 208 Act 2021-97",
+     "quote": "Amending the act of July 31, 1968 (P.L.805, No.247), entitled"
+    },
     "provenance": {
      "snapshot_date": "2026-10-18",
-     "source_id": "lrb_drafting_manual",
-     "source_url": "https://www.pacodeandbulletin.gov/Home/Disclaimer",
-     "terms_ref": "pipeline/law/sources.json#lrb_drafting_manual",
-     "confidence": "judgment",
-     "confidence_note": "robots.txt disallows every path for all other agents ('User-agent: *' / 'Disallow: /'), and the site's terms say no part may be reproduced for profit. Automated access is not permitted, so the manual is not acquired; rules that the statutes themselves state (1 Pa.C.S.) are used instead."
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2021&ActNum=0097.&SessInd=0",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "derived_from_official_text",
+     "document_sha256": "58eb49ae62f2ad018e5c6bb8a38c257c38fd11704e14249e2ec720387581afec",
+     "confidence_note": "convention observed in 1 official enacted act(s); Paul's ruling 2026-10-18"
+    }
+   },
+   {
+    "id": "PA:pa_amendment_marking",
+    "jurisdiction": "PA",
+    "rule_type": "amendment_marking",
+    "value": "Deleted words are printed in [brackets], and unchanged text left out of an amended section is shown as * * *. (Added words are underlined in printed bills; underlining does not survive text extraction, so it is not observed here.)",
+    "status": "present",
+    "observed_in": [
+     "PA:2021:Act97"
+    ],
+    "citation": {
+     "code": "bill",
+     "section": "SB 208 Act 2021-97",
+     "quote": "posting of financial security [or] to an amount"
+    },
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2021&ActNum=0097.&SessInd=0",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "derived_from_official_text",
+     "document_sha256": "58eb49ae62f2ad018e5c6bb8a38c257c38fd11704e14249e2ec720387581afec",
+     "confidence_note": "convention observed in 1 official enacted act(s); Paul's ruling 2026-10-18"
+    }
+   },
+   {
+    "id": "PA:pa_section_structure",
+    "jurisdiction": "PA",
+    "rule_type": "format",
+    "value": "Numbered act sections (\"Section 1.\", \"Section 2.\"); an amending section names the section of the act it amends and says it is (or they are) \"amended to read:\", followed by that section's text; the last section is the effective date.",
+    "status": "present",
+    "observed_in": [
+     "PA:2021:Act97"
+    ],
+    "citation": {
+     "code": "bill",
+     "section": "SB 208 Act 2021-97",
+     "quote": "are amended to read:"
+    },
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2021&ActNum=0097.&SessInd=0",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "derived_from_official_text",
+     "document_sha256": "58eb49ae62f2ad018e5c6bb8a38c257c38fd11704e14249e2ec720387581afec",
+     "confidence_note": "convention observed in 1 official enacted act(s); Paul's ruling 2026-10-18"
+    }
+   },
+   {
+    "id": "PA:pa_effective_date_phrase",
+    "jurisdiction": "PA",
+    "rule_type": "effective_date",
+    "value": "The last section reads \"This act shall take effect in 60 days.\" (all acts collected); 60 days is also the default when no date is given (1 Pa.C.S. § 1701).",
+    "status": "present",
+    "observed_in": [
+     "PA:2021:Act97"
+    ],
+    "citation": {
+     "code": "bill",
+     "section": "SB 208 Act 2021-97",
+     "quote": "This act shall take effect in 60 days."
+    },
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2021&ActNum=0097.&SessInd=0",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "derived_from_official_text",
+     "document_sha256": "58eb49ae62f2ad018e5c6bb8a38c257c38fd11704e14249e2ec720387581afec",
+     "confidence_note": "convention observed in 1 official enacted act(s); Paul's ruling 2026-10-18"
+    }
+   },
+   {
+    "id": "PA:pa_severability_practice",
+    "jurisdiction": "PA",
+    "rule_type": "severability",
+    "value": "None of the enacted acts collected states a severability clause; they rely on the statutory default that every statute is severable (1 Pa.C.S. § 1925).",
+    "status": "present",
+    "observed_in": [
+     "PA:2021:Act97"
+    ],
+    "observed_absent": true,
+    "citation": {
+     "code": "1 Pa.C.S.",
+     "section": "1925",
+     "quote": "The provisions of every statute shall be severable."
+    },
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=PDF&ttl=1",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "derived_from_official_text",
+     "document_sha256": "68fb858d8eecc9f7bbc49a682ec19659fe4a662870c98f3783f31922f738d867",
+     "confidence_note": "convention observed in 1 official enacted act(s); cited to the statute that sets the default; Paul's ruling 2026-10-18"
     }
    }
   ],
@@ -820,21 +1110,22 @@
     "note": "2 sections (53 Pa.C.S., MPC); missing 53 Pa.C.S. 2961, FCCHRA 17; fewer sections than expected in MPC, 53 Pa.C.S."
    },
    "enacted_reforms": {
-    "status": "not_collected",
-    "note": "Enacted housing reforms from about 2016 are gathered with the clause library (step L3), not in L2."
+    "status": "present",
+    "note": "2 clauses from 1 enacted act(s) (2021:Act97): procedural amendments of the zoning-enabling law; no housing reform type (ADU, middle housing, parking, lot size ...) found in them"
    },
    "introduced_bills": {
     "status": "present",
     "note": "2 of 2 bills, 2 printer's numbers"
    },
    "drafting_rules": {
-    "status": "partial",
-    "note": "3 rules from the statutes (1 Pa.C.S.); 2 limited: the Legislative Reference Bureau's drafting manual is not reachable by automated access"
+    "status": "present",
+    "note": "3 rules from 1 Pa.C.S., 4 conventions observed in official enacted acts, 1 practice observed by absence; 101 Pa. Code Subparts B, C and D (the LRB's procedure, drafting and style manuals) are limited, robots: 'User-agent: *' / 'Disallow: /'; 'User-agent: HeadlessChrome' / 'Disallow: /'; 'User-agent: ChatGPT-User' / 'Disallow: /Display/'"
    },
    "reach_map": {
     "status": "present",
     "note": "15 rows: MPC, SB 1346 and HB 2186 by local government class, first- and second-class cities included"
    }
-  }
+  },
+  "ruling": "Paul, 2026-10-18 (D-186): Pennsylvania counts as Full once L3 adds its enacted reforms, with drafting rules from 1 Pa.C.S. plus conventions observed in official enacted bills, and the LRB drafting manual disclosed as limited (robots file blocks automated access). Paul, 2026-10-18: use 101 Pa. Code Subparts C and D (B as reference) from pacodeandbulletin.gov if its robots and terms allow, else this fallback; re-checked 2026-10-18: robots disallows all agents, so the fallback applies."
  }
 }

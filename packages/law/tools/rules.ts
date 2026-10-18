@@ -65,7 +65,8 @@ export function sourceFailures(doc: { sources?: Record<string, unknown>[] }, whe
     if (!["automated", "limited", "not_used"].includes(String(s["access"]))) out.push(`${where}: source ${id}: access must be automated, limited or not_used`);
     if (s["access"] !== "automated" && !s["limited_reason"]) out.push(`${where}: source ${id} is ${s["access"]} without a limited_reason`);
     if (s["access"] !== "automated" && Array.isArray(s["downloads"]) && (s["downloads"] as unknown[]).length) out.push(`${where}: source ${id} is ${s["access"]} but lists downloads`);
-    if (s["access"] === "automated" && !/^[0-9a-f]{64}$/.test(String(s["terms_page_sha256"] ?? ""))) out.push(`${where}: source ${id} has no terms_page_sha256 (the reviewed terms excerpt)`);
+    // An automated source has a reviewed terms excerpt hash, or terms_url "none" (no terms page exists) with a summary saying where it looked.
+    if (s["access"] === "automated" && s["terms_url"] !== "none" && !/^[0-9a-f]{64}$/.test(String(s["terms_page_sha256"] ?? ""))) out.push(`${where}: source ${id} has no terms_page_sha256 (the reviewed terms excerpt)`);
   }
   return out;
 }

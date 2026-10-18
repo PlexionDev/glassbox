@@ -1,5 +1,5 @@
 {
- "note": "Tiny extracts of the official texts, cut from the 2026-10-18 acquisition (data/law/pa/2026-10-18/) for offline tests. The opening lines of MPC section 107 and First Class City Home Rule Act section 18 are joined and shortened, and the bill pages keep only the title, prime sponsor, printer's-number links and history table; every other line is verbatim. document_sha256 is the full document's checksum on that date.",
+ "note": "Tiny extracts of the official texts, cut from the 2026-10-18 acquisition (data/law/pa/2026-10-18/) for offline tests. The opening lines of MPC section 107 and First Class City Home Rule Act section 18 are joined and shortened, and the bill pages keep only the title, prime sponsor, printer's-number links and history table; every other line is verbatim. document_sha256 is the full document's checksum on that date. The Act 2021-97 extract joins four verbatim pieces of the act (number and title opening, section 1's amending line, subsection (h), the effective-date section).",
  "snapshot_date": "2026-10-18",
  "statutes": {
   "MPC": {
@@ -57,6 +57,16 @@
     }
    ],
    "page_document_sha256": "6355d007d8c4a28617c0473141eaa4b2c530d28008d2879ed7df2799d2a064d0"
+  }
+ ],
+ "acts": [
+  {
+   "year": 2021,
+   "act": 97,
+   "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2021&ActNum=0097.&SessInd=0",
+   "file": "act_2021_97_extract.txt",
+   "document_sha256": "58eb49ae62f2ad018e5c6bb8a38c257c38fd11704e14249e2ec720387581afec",
+   "retrieved": "2026-10-18T17:03:04+00:00"
   }
  ]
 }

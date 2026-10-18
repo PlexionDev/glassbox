@@ -1,4 +1,4 @@
-# Bandwidth protection for every download the pipeline makes (D-188; pipeline/bandwidth.py, pipeline/http.py).
+# Bandwidth protection for every download the pipeline makes (D-190; pipeline/bandwidth.py, pipeline/http.py).
 # One file holds every setting; each adapter, the law corpus included, inherits it through pipeline.http.
 # Sizes are in bytes. Set a cap or budget to null to switch it off. Override the file's location with
 # GLASSBOX_BANDWIDTH_CONFIG=<path>; an override of the schedule window and the monthly budget (never the caps) is
@@ -20,6 +20,18 @@ slot_wait_timeout_s: 1800
 
 # Politeness: at least this long between the starts of two requests to the same host.
 per_host_min_interval_s: 1.0
+# Per-host exceptions (a host, or a domain covering its subdomains; the most specific match wins). Still capped by
+# max_concurrent_downloads and every byte cap.
+#   USFS Research Data Archive (adapters/national/usfs_wildfire.py): the national raster step reads 3 layers out of each
+#   RDS-2020-0016-2 state zip (51 zips, 216 GB in all, per the archive's catalog) and HUCount out of RDS-2020-0060-2 by
+#   HTTP Range requests of about 8 MiB each (an 8 MiB read buffer), about 7,000-8,000 requests, nearly all to the
+#   archive host and the Box host it redirects to. At 1 s per request that is at least about 2 h of waiting against
+#   about 1 h of transfer at the host's ~5 MB/s per connection x 4; 0.25 s keeps 8 MiB requests above that rate, so it
+#   adds no wall-clock time while still spacing requests.
+per_host_min_interval_overrides:
+  fs.usda.gov: 0.25
+  boxcloud.com: 0.25
+  box.com: 0.25
 
 # Send If-None-Match / If-Modified-Since from the stored ETag / Last-Modified and keep the file on 304; when the
 # server sends neither, the new file's SHA-256 is compared with the old one and an identical file is left in place.

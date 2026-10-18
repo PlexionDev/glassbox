@@ -5,159 +5,452 @@
   "description": "One jurisdiction's law corpus on one snapshot date (LAW-MOTOR-BUILD.md §3c): statute sections, bills, clauses, drafting rules, reach and loopholes. Every record carries its snapshot date, source, terms reference and a confidence label. Written by pipeline/law (run-time acquisition into data/law/, not committed); small fixtures under packages/law/fixtures.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "kind", "jurisdiction", "snapshot_date", "law_package_version", "sources", "records", "coverage"],
+  "required": [
+    "schema_version",
+    "kind",
+    "jurisdiction",
+    "snapshot_date",
+    "law_package_version",
+    "sources",
+    "records",
+    "coverage"
+  ],
   "properties": {
-    "schema_version": {"const": 1},
-    "kind": {"const": "glassbox.law_snapshot"},
-    "jurisdiction": {"$ref": "#/$defs/jurisdiction"},
-    "snapshot_date": {"$ref": "#/$defs/date"},
-    "law_package_version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
-    "fixture": {"type": "boolean"},
-    "note": {"type": "string"},
+    "schema_version": {
+      "const": 1
+    },
+    "kind": {
+      "const": "glassbox.law_snapshot"
+    },
+    "jurisdiction": {
+      "$ref": "#/$defs/jurisdiction"
+    },
+    "snapshot_date": {
+      "$ref": "#/$defs/date"
+    },
+    "law_package_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "fixture": {
+      "type": "boolean"
+    },
+    "note": {
+      "type": "string"
+    },
     "sources": {
       "description": "Each source used or considered, with its terms and robots check as run on the snapshot date.",
       "type": "array",
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "access", "terms_url", "terms_checked", "robots_result"],
+        "required": [
+          "id",
+          "access",
+          "terms_url",
+          "terms_checked",
+          "robots_result"
+        ],
         "properties": {
-          "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
-          "access": {"enum": ["automated", "limited", "not_used"]},
-          "terms_url": {"type": "string"},
-          "terms_checked": {"$ref": "#/$defs/date"},
-          "terms_page_sha256": {"type": ["string", "null"]},
-          "robots_result": {"type": "string"},
-          "reason": {"type": "string"}
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "access": {
+            "enum": [
+              "automated",
+              "limited",
+              "not_used"
+            ]
+          },
+          "terms_url": {
+            "type": "string"
+          },
+          "terms_checked": {
+            "$ref": "#/$defs/date"
+          },
+          "terms_page_sha256": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "robots_result": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
         }
       }
     },
     "records": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["statute_section", "bill", "clause", "drafting_rule", "reach", "loophole"],
+      "required": [
+        "statute_section",
+        "bill",
+        "clause",
+        "drafting_rule",
+        "reach",
+        "loophole"
+      ],
       "properties": {
-        "statute_section": {"type": "array", "items": {"$ref": "#/$defs/statute_section"}},
-        "bill": {"type": "array", "items": {"$ref": "#/$defs/bill"}},
-        "clause": {"type": "array", "items": {"$ref": "#/$defs/clause"}},
-        "drafting_rule": {"type": "array", "items": {"$ref": "#/$defs/drafting_rule"}},
-        "reach": {"type": "array", "items": {"$ref": "#/$defs/reach"}},
-        "loophole": {"type": "array", "items": {"$ref": "#/$defs/loophole"}}
+        "statute_section": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/statute_section"
+          }
+        },
+        "bill": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/bill"
+          }
+        },
+        "clause": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/clause"
+          }
+        },
+        "drafting_rule": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/drafting_rule"
+          }
+        },
+        "reach": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reach"
+          }
+        },
+        "loophole": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/loophole"
+          }
+        }
       }
     },
     "coverage": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["tier", "items"],
+      "required": [
+        "tier",
+        "items"
+      ],
       "properties": {
-        "tier": {"enum": ["full", "partial", "bills_only", "limited"]},
+        "tier": {
+          "enum": [
+            "full",
+            "partial",
+            "bills_only",
+            "limited"
+          ]
+        },
         "items": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["zoning_enabling_statutes", "enacted_reforms", "introduced_bills", "drafting_rules", "reach_map"],
+          "required": [
+            "zoning_enabling_statutes",
+            "enacted_reforms",
+            "introduced_bills",
+            "drafting_rules",
+            "reach_map"
+          ],
           "properties": {
-            "zoning_enabling_statutes": {"$ref": "#/$defs/item"},
-            "enacted_reforms": {"$ref": "#/$defs/item"},
-            "introduced_bills": {"$ref": "#/$defs/item"},
-            "drafting_rules": {"$ref": "#/$defs/item"},
-            "reach_map": {"$ref": "#/$defs/item"}
+            "zoning_enabling_statutes": {
+              "$ref": "#/$defs/item"
+            },
+            "enacted_reforms": {
+              "$ref": "#/$defs/item"
+            },
+            "introduced_bills": {
+              "$ref": "#/$defs/item"
+            },
+            "drafting_rules": {
+              "$ref": "#/$defs/item"
+            },
+            "reach_map": {
+              "$ref": "#/$defs/item"
+            }
           }
+        },
+        "ruling": {
+          "type": "string",
+          "description": "a ruling that sets how the tier is read, with its source"
         }
       }
     }
   },
   "$defs": {
-    "date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
-    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
     "jurisdiction": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["state_fips", "abbr", "name"],
+      "required": [
+        "state_fips",
+        "abbr",
+        "name"
+      ],
       "properties": {
-        "state_fips": {"type": "string", "pattern": "^\\d{2}$"},
-        "abbr": {"type": "string", "pattern": "^[A-Z]{2}$"},
-        "name": {"type": "string", "minLength": 1}
+        "state_fips": {
+          "type": "string",
+          "pattern": "^\\d{2}$"
+        },
+        "abbr": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        }
       }
     },
     "item": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["status", "note"],
+      "required": [
+        "status",
+        "note"
+      ],
       "properties": {
-        "status": {"enum": ["present", "partial", "limited", "not_collected"]},
-        "note": {"type": "string"}
+        "status": {
+          "enum": [
+            "present",
+            "partial",
+            "limited",
+            "not_collected"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
       }
     },
     "provenance": {
       "description": "Common to every record (§3c).",
       "type": "object",
       "additionalProperties": false,
-      "required": ["snapshot_date", "source_id", "source_url", "terms_ref", "confidence"],
+      "required": [
+        "snapshot_date",
+        "source_id",
+        "source_url",
+        "terms_ref",
+        "confidence"
+      ],
       "properties": {
-        "snapshot_date": {"$ref": "#/$defs/date"},
-        "source_id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
-        "source_url": {"type": "string", "pattern": "^https://"},
-        "retrieved_at": {"type": "string"},
-        "document_sha256": {"$ref": "#/$defs/sha256"},
-        "terms_ref": {"type": "string", "pattern": "^pipeline/law/sources\\.json#[a-z0-9_]+$"},
-        "confidence": {"enum": ["official_text", "derived_from_official_text", "ruling", "judgment"]},
-        "confidence_note": {"type": "string"}
+        "snapshot_date": {
+          "$ref": "#/$defs/date"
+        },
+        "source_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "source_url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "retrieved_at": {
+          "type": "string"
+        },
+        "document_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "terms_ref": {
+          "type": "string",
+          "pattern": "^pipeline/law/sources\\.json#[a-z0-9_]+$"
+        },
+        "confidence": {
+          "enum": [
+            "official_text",
+            "derived_from_official_text",
+            "ruling",
+            "judgment"
+          ]
+        },
+        "confidence_note": {
+          "type": "string"
+        }
       }
     },
     "citation": {
       "description": "A statute section cited by a record (code 'bill' with section '<number> PN <n>' cites a bill version), with a short quote (under 15 words) that must occur in that text in the snapshot.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["code", "section"],
+      "required": [
+        "code",
+        "section"
+      ],
       "properties": {
-        "code": {"type": "string", "minLength": 1},
-        "section": {"type": "string", "minLength": 1},
-        "quote": {"type": "string"}
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "section": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quote": {
+          "type": "string"
+        }
       }
     },
     "statute_section": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "jurisdiction", "code", "section", "heading", "text", "text_sha256", "effective", "provenance"],
+      "required": [
+        "id",
+        "jurisdiction",
+        "code",
+        "section",
+        "heading",
+        "text",
+        "text_sha256",
+        "effective",
+        "provenance"
+      ],
       "properties": {
-        "id": {"type": "string", "minLength": 1},
-        "jurisdiction": {"type": "string", "pattern": "^[A-Z]{2}$"},
-        "code": {"type": "string", "minLength": 1},
-        "title": {"type": ["string", "null"]},
-        "chapter": {"type": ["string", "null"]},
-        "section": {"type": "string", "minLength": 1},
-        "heading": {"type": "string"},
-        "text": {"type": "string", "minLength": 1},
-        "text_sha256": {"$ref": "#/$defs/sha256"},
-        "effective": {"type": ["string", "null"], "description": "The section's own history note (e.g. 'eff. 60 days'), when printed; null if none."},
-        "provenance": {"$ref": "#/$defs/provenance"}
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "jurisdiction": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "chapter": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "section": {
+          "type": "string",
+          "minLength": 1
+        },
+        "heading": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "effective": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The section's own history note (e.g. 'eff. 60 days'), when printed; null if none."
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
       }
     },
     "bill": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "jurisdiction", "session", "number", "title", "status_history", "sponsors", "versions", "tags", "provenance"],
+      "required": [
+        "id",
+        "jurisdiction",
+        "session",
+        "number",
+        "title",
+        "status_history",
+        "sponsors",
+        "versions",
+        "tags",
+        "provenance"
+      ],
       "properties": {
-        "id": {"type": "string", "minLength": 1},
-        "jurisdiction": {"type": "string", "pattern": "^[A-Z]{2}$"},
-        "session": {"type": "string", "minLength": 1},
-        "number": {"type": "string", "pattern": "^(HB|SB|H|S|A|LD|AB) ?\\d+$"},
-        "title": {"type": "string", "minLength": 1},
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "jurisdiction": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "session": {
+          "type": "string",
+          "minLength": 1
+        },
+        "number": {
+          "type": "string",
+          "pattern": "^(HB|SB|H|S|A|LD|AB) ?\\d+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
         "status_history": {
           "type": "array",
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["version", "action"],
-            "properties": {"version": {"type": ["string", "null"]}, "action": {"type": "string", "minLength": 1}}
+            "required": [
+              "version",
+              "action"
+            ],
+            "properties": {
+              "version": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "action": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
           }
         },
         "sponsors": {
           "description": "Names as printed on the official bill page; no other personal data.",
           "type": "object",
           "additionalProperties": false,
-          "required": ["prime"],
-          "properties": {"prime": {"type": ["string", "null"]}, "cosponsors": {"type": "array", "items": {"type": "string"}}}
+          "required": [
+            "prime"
+          ],
+          "properties": {
+            "prime": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "cosponsors": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
         },
         "versions": {
           "type": "array",
@@ -165,88 +458,362 @@
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["version", "source_url", "document_sha256", "text_sha256", "lines"],
+            "required": [
+              "version",
+              "source_url",
+              "document_sha256",
+              "text_sha256",
+              "lines"
+            ],
             "properties": {
-              "version": {"type": "string", "minLength": 1},
-              "source_url": {"type": "string", "pattern": "^https://"},
-              "document_sha256": {"$ref": "#/$defs/sha256"},
-              "text_sha256": {"$ref": "#/$defs/sha256"},
-              "lines": {"type": "integer", "minimum": 1},
-              "text": {"type": "string"},
-              "amends": {"type": "array", "items": {"type": "string"}, "description": "Sections the text names that the snapshot holds (amended)."},
-              "adds": {"type": "array", "items": {"type": "string"}, "description": "Sections the text names that the snapshot does not hold (new, or out of scope)."}
+              "version": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_url": {
+                "type": "string",
+                "pattern": "^https://"
+              },
+              "document_sha256": {
+                "$ref": "#/$defs/sha256"
+              },
+              "text_sha256": {
+                "$ref": "#/$defs/sha256"
+              },
+              "lines": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "text": {
+                "type": "string"
+              },
+              "amends": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Sections the text names that the snapshot holds (amended)."
+              },
+              "adds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Sections the text names that the snapshot does not hold (new, or out of scope)."
+              }
             }
           }
         },
-        "tags": {"type": "array", "items": {"$ref": "#/$defs/reform_type"}},
-        "enacted": {"type": "boolean"},
-        "provenance": {"$ref": "#/$defs/provenance"}
+        "tags": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reform_type"
+          }
+        },
+        "enacted": {
+          "type": "boolean"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
       }
     },
-    "reform_type": {"enum": ["adu", "missing_middle", "lot_size", "parking", "permit_deadlines", "third_party_review", "commercial_to_residential", "single_stair", "manufactured_modular", "occupancy_limits", "institutional_land", "fees", "other"]},
+    "reform_type": {
+      "enum": [
+        "adu",
+        "missing_middle",
+        "lot_size",
+        "parking",
+        "permit_deadlines",
+        "third_party_review",
+        "commercial_to_residential",
+        "single_stair",
+        "manufactured_modular",
+        "occupancy_limits",
+        "institutional_land",
+        "fees",
+        "other"
+      ]
+    },
     "clause": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "text", "source", "jurisdiction", "year", "enacted", "reform_type", "function", "parameters", "lever", "provenance"],
+      "required": [
+        "id",
+        "text",
+        "source",
+        "section",
+        "jurisdiction",
+        "year",
+        "enacted",
+        "reform_type",
+        "function",
+        "parameters",
+        "lever",
+        "provenance"
+      ],
       "properties": {
-        "id": {"type": "string", "minLength": 1},
-        "text": {"type": "string", "minLength": 1},
-        "source": {"type": "string", "minLength": 1},
-        "jurisdiction": {"type": "string", "pattern": "^[A-Z]{2}$"},
-        "year": {"type": "integer", "minimum": 1900},
-        "enacted": {"type": "boolean"},
-        "reform_type": {"$ref": "#/$defs/reform_type"},
-        "function": {"enum": ["grant", "limit", "preempt", "define", "deadline", "fee_cap", "enforcement", "other"]},
-        "parameters": {"type": "object"},
-        "lever": {"type": ["string", "null"]},
-        "provenance": {"$ref": "#/$defs/provenance"}
-      }
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "description": "id of the bill or statute_section record in this snapshot the clause text comes from"
+        },
+        "jurisdiction": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "year": {
+          "type": "integer",
+          "minimum": 1900
+        },
+        "enacted": {
+          "type": "boolean"
+        },
+        "reform_type": {
+          "$ref": "#/$defs/reform_type"
+        },
+        "function": {
+          "enum": [
+            "grant",
+            "limit",
+            "preempt",
+            "define",
+            "deadline",
+            "fee_cap",
+            "enforcement",
+            "other"
+          ]
+        },
+        "parameters": {
+          "type": "object"
+        },
+        "lever": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "section": {
+          "type": "string",
+          "minLength": 1,
+          "description": "where in the source: section and subsection label"
+        },
+        "source_version": {
+          "type": "string",
+          "description": "bill version (printer's number or 'enacted') the text comes from"
+        },
+        "lever_note": {
+          "type": "string"
+        },
+        "split_note": {
+          "type": "string"
+        }
+      },
+      "description": "One clause of official text (verbatim substring of its source record), tagged by the rules in pipeline/law/clauses.py."
     },
     "drafting_rule": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "jurisdiction", "rule_type", "value", "status", "provenance"],
+      "required": [
+        "id",
+        "jurisdiction",
+        "rule_type",
+        "value",
+        "status",
+        "provenance"
+      ],
       "properties": {
-        "id": {"type": "string", "minLength": 1},
-        "jurisdiction": {"type": "string", "pattern": "^[A-Z]{2}$"},
-        "rule_type": {"enum": ["effective_date", "severability", "definitions", "amendment_marking", "format", "title", "citation_form", "other"]},
-        "value": {"type": "string", "minLength": 1},
-        "status": {"enum": ["present", "limited"]},
-        "citation": {"$ref": "#/$defs/citation"},
-        "provenance": {"$ref": "#/$defs/provenance"}
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "jurisdiction": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "rule_type": {
+          "enum": [
+            "effective_date",
+            "severability",
+            "definitions",
+            "amendment_marking",
+            "format",
+            "title",
+            "citation_form",
+            "other"
+          ]
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "present",
+            "limited"
+          ]
+        },
+        "citation": {
+          "$ref": "#/$defs/citation"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "observed_in": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "official enacted bills (snapshot bill record ids) the convention was observed in"
+        },
+        "observed_absent": {
+          "type": "boolean",
+          "description": "the convention is that the pattern does not appear (observed_in lists the acts that lack it)"
+        },
+        "entered_by": {
+          "enum": [
+            "Paul from personal reading"
+          ],
+          "description": "a rule Paul wrote from his own reading of 101 Pa. Code; its citation is not checked against a snapshot"
+        }
       }
     },
     "reach": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "jurisdiction", "local_government_class", "statute", "covered", "basis", "provenance"],
+      "required": [
+        "id",
+        "jurisdiction",
+        "local_government_class",
+        "statute",
+        "covered",
+        "basis",
+        "provenance"
+      ],
       "properties": {
-        "id": {"type": "string", "minLength": 1},
-        "jurisdiction": {"type": "string", "pattern": "^[A-Z]{2}$"},
-        "local_government_class": {"type": "string", "minLength": 1},
-        "examples": {"type": "array", "items": {"type": "string"}},
-        "statute": {"type": "string", "minLength": 1},
-        "covered": {"enum": ["y", "n", "uncertain"]},
-        "basis": {"type": "string", "minLength": 1},
-        "citation": {"$ref": "#/$defs/citation"},
-        "home_rule_caveat": {"type": "string"},
-        "caveat_citation": {"$ref": "#/$defs/citation"},
-        "decision": {"type": "string"},
-        "provenance": {"$ref": "#/$defs/provenance"}
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "jurisdiction": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "local_government_class": {
+          "type": "string",
+          "minLength": 1
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "statute": {
+          "type": "string",
+          "minLength": 1
+        },
+        "covered": {
+          "enum": [
+            "y",
+            "n",
+            "uncertain"
+          ]
+        },
+        "basis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "citation": {
+          "$ref": "#/$defs/citation"
+        },
+        "home_rule_caveat": {
+          "type": "string"
+        },
+        "caveat_citation": {
+          "$ref": "#/$defs/citation"
+        },
+        "decision": {
+          "type": "string"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
       }
     },
     "loophole": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "tactic", "evidence", "levers", "mechanism", "closing_clauses", "provenance"],
+      "required": [
+        "id",
+        "tactic",
+        "evidence",
+        "levers",
+        "mechanism",
+        "closing_clauses",
+        "provenance"
+      ],
       "properties": {
-        "id": {"type": "string", "minLength": 1},
-        "tactic": {"type": "string", "minLength": 1},
-        "evidence": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["state", "year", "source"], "properties": {"state": {"type": "string"}, "year": {"type": "integer"}, "source": {"type": "string"}}}},
-        "levers": {"type": "array", "items": {"type": "string"}},
-        "mechanism": {"type": "string"},
-        "closing_clauses": {"type": "array", "items": {"type": "string"}},
-        "provenance": {"$ref": "#/$defs/provenance"}
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tactic": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "state",
+              "year",
+              "source"
+            ],
+            "properties": {
+              "state": {
+                "type": "string"
+              },
+              "year": {
+                "type": "integer"
+              },
+              "source": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "levers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "mechanism": {
+          "type": "string"
+        },
+        "closing_clauses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
       }
     }
   }

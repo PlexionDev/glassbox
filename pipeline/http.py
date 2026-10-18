@@ -16,7 +16,7 @@ Method: identifies itself, waits >= 1 s between requests to the same host,
         (any `pipeline` import does) also installs an audit hook that refuses, at run time,
         any urllib request in this process whose User-Agent is not the project's or whose
         headers hold an email-like value, so a path the static scan misses still fails.
-        Bandwidth protection (D-188, pipeline/bandwidth.py and pipeline/bandwidth.yaml) sits in open_url, so every
+        Bandwidth protection (D-190, pipeline/bandwidth.py and pipeline/bandwidth.yaml) sits in open_url, so every
         caller inherits it: schedule window, monthly budget and per-run cap checked before each request, a limit on
         open responses with a per-host gap between request starts, per-download and per-run caps enforced on the
         announced size and while reading, and bytes counted per source and host. download() adds conditional GET
@@ -264,7 +264,7 @@ def download(url: str, dest: Path, retries: int = 4, timeout_s: int = 120, post_
     keeps it. Without validators, a new file identical to `dest` (same SHA-256) leaves `dest` untouched. An interrupted
     GET keeps its .part file and resumes with Range + If-Range when the server gave an ETag or Last-Modified; the
     finished file must have the announced size and match any SHA-256 the server states or we stored for that ETag.
-    POSTs are never conditional or resumed. Every request goes through open_url (bandwidth protection, D-188)."""
+    POSTs are never conditional or resumed. Every request goes through open_url (bandwidth protection, D-190)."""
     host = urlparse(url).netloc
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_suffix(dest.suffix + ".part")

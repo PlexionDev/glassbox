@@ -1,4 +1,4 @@
-# Hosting-layer bot filtering (D-188). A provider-neutral template: NOT applied anywhere; nothing is public.
+# Hosting-layer bot filtering (D-190). A provider-neutral template: NOT applied anywhere; nothing is public.
 # robots.txt (app/public/robots.txt) asks; this enforces. Most hosts offer a managed bot or WAF rule set and an
 # "AI crawlers" switch; turn those on and add the rules below with the host's own syntax.
 

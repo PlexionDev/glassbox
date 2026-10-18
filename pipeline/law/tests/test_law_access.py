@@ -22,8 +22,10 @@ def test_every_source_records_terms_and_robots_before_use():
         for k in ("publisher", "terms_url", "terms_checked", "terms_summary", "robots_url", "robots_checked", "robots_result", "access", "hosts"):
             assert s.get(k), f"{s['id']}: {k}"
         assert s["access"] in ("automated", "limited", "not_used")
-        if s["access"] == "automated":
+        if s["access"] == "automated" and s["terms_url"] != "none":
             assert len(s["terms_page_sha256"]) == 64 and s["terms_anchor"] and s["terms_end"]
+        elif s["access"] == "automated":
+            assert s["terms_page_sha256"] is None and "No terms" in s["terms_summary"], s["id"]
         else:
             assert s["limited_reason"] and not s["downloads"], s["id"]
 
@@ -106,3 +108,33 @@ def test_requests_to_one_host_are_spaced(monkeypatch):
 
 def test_requests_carry_only_the_project_user_agent():
     assert "@" not in http.USER_AGENT and http.headers()["User-Agent"] == http.USER_AGENT
+
+
+def test_no_terms_source_still_checks_robots_on_every_host():
+    src = {**BY_ID["me_leg"]}
+    gate = access.Gate()
+    entry = gate.check(src, fetch=fake_fetch("User-agent: *\nDisallow: /LawMakerWeb\n", ""))
+    assert entry["terms_page_sha256"] is None and set(entry["robots_sha256_by_host"]) == set(src["hosts"])
+    gate.allowed("me_leg", "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0644&item=3&snum=132")
+    with pytest.raises(PermissionError, match="robots"):
+        gate.allowed("me_leg", "https://legislature.maine.gov/LawMakerWeb/summary.asp")
+
+
+def test_crawl_delay_is_honoured(monkeypatch):
+    slept = []
+    monkeypatch.setattr(access.time, "sleep", lambda s: slept.append(s))
+    gate = access.Gate()
+    gate.check({**BY_ID["nh_gc"]}, fetch=fake_fetch("User-agent: *\nCrawl-delay: 11\n", ""))
+    gate._get("https://gc.nh.gov/rsa/html/LXIV/674/674-72.htm", lambda u: b"")
+    assert slept and max(slept) > 10
+
+
+def test_reference_documents_belong_to_their_states_source():
+    ref = json.loads((HERE.parent / "reference_curated.json").read_text())
+    for st in ref["states"]:
+        src = BY_ID[st["source"]]
+        if src["access"] != "automated":
+            assert not st["docs"], st["abbr"]
+        for d in st["docs"]:
+            from urllib.parse import urlparse
+            assert d["url"].startswith("https://") and urlparse(d["url"]).netloc in src["hosts"], d["url"]

@@ -1,4 +1,4 @@
-"""Bulk compressed downloads (D-188, tools/bulk_archives.py): reproducible archives, checksums that match, and a
+"""Bulk compressed downloads (D-190, tools/bulk_archives.py): reproducible archives, checksums that match, and a
 manifest of every file. Local temporary folders only."""
 
 from __future__ import annotations

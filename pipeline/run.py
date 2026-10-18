@@ -82,7 +82,7 @@ def run(data_dir: Path, fixtures: bool, only: set[str] | None = None) -> dict:
         print(f"[{source['id']}] {source['name']}", flush=True)
         adapter = importlib.import_module(source["adapter"])
         raw_dir = raw_root / source["id"]
-        with bandwidth.source(source["id"]):  # the run's bandwidth report counts bytes per source id (D-188)
+        with bandwidth.source(source["id"]):  # the run's bandwidth report counts bytes per source id (D-190)
             files = acquire(source, adapter, raw_dir, fixtures)
         table = drop_pii_columns(adapter.clean(raw_dir, source))
         table_name = source.get("table", adapter.TABLE)  # one adapter can serve several vintages

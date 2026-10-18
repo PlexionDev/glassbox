@@ -1,4 +1,4 @@
-"""Bandwidth protection for the pipeline's downloads (D-188, Paul 2026-10-18).
+"""Bandwidth protection for the pipeline's downloads (D-190, Paul 2026-10-18).
 
 What:   The accounting and limits behind pipeline.http: a per-download size cap and a per-run byte cap, a limit on
         concurrent responses with a per-host politeness gap, an optional throughput cap, an optional schedule window,
@@ -44,6 +44,7 @@ DEFAULTS: dict = {
     "max_concurrent_downloads": 2,
     "slot_wait_timeout_s": 1800,
     "per_host_min_interval_s": 1.0,
+    "per_host_min_interval_overrides": {},
     "conditional_get": True,
     "resume": True,
     "schedule": {"start": None, "end": None},
@@ -79,6 +80,10 @@ def load_config(path: Path | None = None) -> dict:
     for k in ("per_download_max_bytes", "per_run_max_bytes", "max_bytes_per_second", "monthly_budget_bytes"):
         if cfg[k] is not None and (not isinstance(cfg[k], int) or cfg[k] <= 0):
             raise ValueError(f"{path}: {k} must be a positive whole number of bytes or null")
+    ov = cfg["per_host_min_interval_overrides"] or {}
+    if not isinstance(ov, dict) or any(not isinstance(v, (int, float)) or v < 0 for v in ov.values()):
+        raise ValueError(f"{path}: per_host_min_interval_overrides must map host names to seconds >= 0")
+    cfg["per_host_min_interval_overrides"] = ov
     if not isinstance(cfg["max_concurrent_downloads"], int) or cfg["max_concurrent_downloads"] < 1:
         raise ValueError(f"{path}: max_concurrent_downloads must be at least 1")
     for k in ("start", "end"):
@@ -245,9 +250,16 @@ class Meter:
             raise self._refuse(CapExceeded, url, src, f"per-run cap reached ({human(self.run_bytes)} of {human(cap)}); "
                                                       f"not fetching {url}. Raise per_run_max_bytes in pipeline/bandwidth.yaml.")
 
+    def host_gap(self, host: str) -> float:
+        """per_host_min_interval_s, or an override for this host or a domain it belongs to (most specific wins)."""
+        name = host.split(":")[0].lower()
+        hits = [(len(k), v) for k, v in self.cfg["per_host_min_interval_overrides"].items()
+                if name == k.lower() or name.endswith("." + k.lower())]
+        return float(max(hits)[1]) if hits else float(self.cfg["per_host_min_interval_s"] or 0)
+
     def acquire(self, url: str):
         """The per-host politeness gap, then a concurrency slot. Returns an idempotent release()."""
-        host, gap = urlparse(url).netloc, float(self.cfg["per_host_min_interval_s"] or 0)
+        host, gap = urlparse(url).netloc, self.host_gap(urlparse(url).netloc)
         with self.lock:  # the per-host gap is waited out before taking a slot, so a sleeping request holds none
             now = time.monotonic()
             start = max(now, self.next_start.get(host, 0.0))
@@ -356,7 +368,8 @@ class Meter:
             "override": {"reason": self.override, "used": self.override_used} if self.override else None,
             "month": {"month": self.month(), "bytes_used": self.month_used(), "budget_bytes": cfg["monthly_budget_bytes"]},
             "limits": {k: cfg[k] for k in ("per_download_max_bytes", "per_run_max_bytes", "max_bytes_per_second",
-                                           "max_concurrent_downloads", "per_host_min_interval_s", "schedule")},
+                                           "max_concurrent_downloads", "per_host_min_interval_s",
+                                           "per_host_min_interval_overrides", "schedule")},
         }
 
     def write_report(self, out=None) -> Path | None:

@@ -1,4 +1,4 @@
-# Per-client rate limits (D-188). A provider-neutral template: NOT applied anywhere; nothing is public.
+# Per-client rate limits (D-190). A provider-neutral template: NOT applied anywhere; nothing is public.
 # A client is one IP address (IPv6: its /64). Limits apply at the CDN or edge, before the origin. The generate and
 # export endpoints do not exist yet (the app is a static build); the limits below are for when they do.
 # Over a limit: HTTP 429 with Retry-After; never a silent drop. Static pages and hashed assets are not limited here

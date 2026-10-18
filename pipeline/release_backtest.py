@@ -12,7 +12,7 @@ Ranges (E-128, D-158): the published range above (every band at one end at once)
         model/src/params.ts), times a county term exp(s_b z) with one z ~ N(0, 1) per county and draw shared by the bands
         (s_b = dg_release_county_sd_<band>; 0 = no county term). `holdout` in the validation file scores the four fresh
         states: with the pooled mechanism on (any s_b > 0) every state is scored with rates and county terms refitted
-        without it (`fit_pooled`, leave-one-state-out); otherwise with production's rates as they are (none was set from
+        without it (leave-one-state-out with production's shape: E-145 scale1own since D-187); otherwise with production's rates as they are (none was set from
         these states). E-128's fix was rejected (D-158), so production's rates are scored as they are; the measurement
         itself was adopted (D-158 amendment, Paul 2026-10-18): humming and the scorecard score this block.
 Pooled fit (`fit_pooled`, D-136 partial pooling): log errors against the demographics-v1 modes (REFERENCE), per cohort;
@@ -23,7 +23,9 @@ Pooled fit (`fit_pooled`, D-136 partial pooling): log errors against the demogra
         80% spread of the county term matches the 10th-90th percentile spread of the within-state residuals (states
         weighted equally); s_85 given s_75. The candidate's production values are the fit on all six states (`--fit`; not adopted).
 Usage:  uv run python -m pipeline.release_backtest                      (PA and NH: tuning data for the 85+ rate)
-        uv run python -m pipeline.release_backtest --validation         (FL, OH, MN, AZ: untouched validation states)
+        uv run python -m pipeline.release_backtest --validation --fresh-table outputs/e145/decennial_tenure_by_age_fresh.parquet
+                                                                        (FL, OH, MN, AZ leave-one-state-out; since E-145 also in the production fit;
+                                                                         plus VT, NE, OK, NM with production's ranges: D-188)
         uv run python -m pipeline.release_backtest --fit                (pooled fit on all six states -> validation/experiments/e128/release_fit_candidate.json)
 Output: validation/release_backtest.json, validation/release_validation_states.json
 """
@@ -64,9 +66,11 @@ KX, KZ = 60, 25  # stratified points per band and for the county term (determini
 RATE_CAP = 0.95  # an annual release rate never exceeds this after the county term (also in cli/demographics-county.ts)
 
 
-def load_cohorts(states: list[str], data_dir: Path = ROOT / "data/processed") -> dict[str, list[dict]]:
-    """County cohort rows: owners (o) and all households (t) at the start (2010) and end (2020); w = 75–84 share of 75+ owners."""
+def load_cohorts(states: list[str], data_dir: Path = ROOT / "data/processed", extra: list[Path] | None = None) -> dict[str, list[dict]]:
+    """County cohort rows: owners (o) and all households (t) at the start (2010) and end (2020); w = 75–84 share of 75+ owners.
+    `extra`: further tables of the same layout (E-145's fresh states, built outside data/processed)."""
     frames = [pl.read_parquet(data_dir / f"{t}.parquet") for t in ("decennial_tenure_by_age", "decennial_tenure_by_age_validation")]
+    frames += [pl.read_parquet(p).select(frames[0].columns).cast(frames[0].schema) for p in (extra or [])]
     d = pl.concat(frames).filter(pl.col("geoid").str.slice(0, 2).is_in(states))
     cell: dict[tuple, int] = {}
     for g, y, ten, band, h in d.select("geoid", "year", "tenure", "age_band", "households").iter_rows():
@@ -216,6 +220,8 @@ def _county_width(cohort: str, dists: dict, sd: dict, w: float | None) -> float:
 def _bisect(f, target: float, lo: float = 0.0, hi: float = 3.0) -> float:
     if f(lo) >= target:
         return lo
+    if f(hi) < target:
+        raise SystemExit(f"_bisect: target {target:.4f} not reached at the upper bound {hi}")
     for _ in range(80):
         mid = (lo + hi) / 2
         lo, hi = (mid, hi) if f(mid) < target else (lo, mid)
@@ -230,7 +236,7 @@ def _sym(theta: list[float], ref: float) -> dict:
 
 # Shape used when production's pooled mechanism is on (any county scale > 0): E-128's free three-parameter shape was
 # rejected (D-158) and E-132's two-parameter shape too (D-166).
-PRODUCTION_SHAPE: str | None = None  # neither shape adopted (E-128, E-132 rejected): a pooled production must name its shape
+PRODUCTION_SHAPE: str | None = "scale1own"  # E-145 adopted; neither shape adopted (E-128, E-132 rejected): a pooled production must name its shape
 # E-144 "scale1": the demographics-v1 triangulars that the scale factors multiply (pinned, so a refit after adoption
 # starts from the same shapes).
 SCALE_BASE = {"65_74": {"min": 0.02, "mode": 0.025, "max": 0.035}, "75_84": {"min": 0.04, "mode": 0.05, "max": 0.065},
@@ -368,6 +374,76 @@ def fit_scale(cohorts: dict[str, list[dict]], states: list[str], base: dict) -> 
     return out
 
 
+# E-145: the age group each cohort starts in (an input): its county spread is fitted on that cohort.
+COHORT_START_BANDS = {"65_74_to_75_84": ["65_74"], "75_plus_to_85_plus": ["75_84", "85_plus"]}
+
+
+def fit_scale_own(cohorts: dict[str, list[dict]], states: list[str], base: dict, passes: int = 3) -> dict:
+    """E-145 shape "scale1own": E-144's scale1 with each age group's own county spread. Scale k per cohort on the bands
+    no earlier cohort fixed (as E-144); county spread s per cohort on the bands the cohort STARTS in
+    (COHORT_START_BANDS: 65-74 from the 65-74 cohort; 75-84 and 85+ from the 75+ cohort), so the 65-74 cohort's
+    spread no longer widens the 75-84 band. Same estimator for every cohort (width to `_target_width`, never
+    narrowing; median to the pooled mean mu); because the 75+ cohort's spread on 75-84 also enters the 65-74 cohort's
+    years 6-10, the cohorts are refitted in turn for `passes` rounds, each holding the others' current values."""
+    out: dict = {"states": sorted(states), "shape": "scale1own", "components": {}}
+    dists = {b: dict(base[b]) for b in BANDS}
+    sd: dict = {b: 0.0 for b in BANDS}
+    comps = {}
+    for cohort in POOLED_COHORTS:
+        errs = errors([r for r in cohorts[cohort] if r["state"] in states], cohort)
+        comps[cohort] = (components(errs), None if cohort == "65_74_to_75_84" else st.median(r["w"] for r in errs))
+    free_of: dict[str, list[str]] = {}
+    fixed: set[str] = set()
+    for cohort in POOLED_COHORTS:
+        free_of[cohort] = [b for b in _pair(cohort) if b not in fixed]
+        fixed |= set(free_of[cohort])
+    k_of = {c: 1.0 for c in POOLED_COHORTS}
+    s_of = {c: 0.0 for c in POOLED_COHORTS}
+    for _ in range(passes):
+        for cohort in POOLED_COHORTS:
+            comp, w_med = comps[cohort]
+            free, own = free_of[cohort], COHORT_START_BANDS[cohort]
+            target = _target_width(comp)
+
+            def trial(k, s, free=free, own=own):
+                return {**dists, **{b: {x: v * k for x, v in base[b].items()} for b in free}}, {**sd, **{b: s for b in own}}
+
+            def width(k, s, cohort=cohort, w_med=w_med):
+                d, ss = trial(k, s)
+                m = model_errors(cohort, d, ss, w_med, kx=30, kz=15)
+                return quantile(m, 0.9) - quantile(m, 0.1)
+
+            def med(k, s, cohort=cohort, w_med=w_med):
+                d, ss = trial(k, s)
+                return quantile(model_errors(cohort, d, ss, w_med, kx=30, kz=15), 0.5)
+            k = k_of[cohort]
+            for _ in range(2):
+                s = _bisect(lambda x: width(k, x), target)
+                lo, hi = 0.3, 3.0
+                if not med(hi, s) <= comp["mu"] <= med(lo, s):
+                    raise SystemExit(f"fit_scale_own {cohort}: the scale k is not bracketed in [0.3, 3.0]")
+                for _ in range(50):
+                    mid = (lo + hi) / 2
+                    lo, hi = (mid, hi) if med(mid, s) > comp["mu"] else (lo, mid)
+                k = (lo + hi) / 2
+            k_of[cohort], s_of[cohort] = k, s
+            d, ss = trial(k, s)
+            dists.update({b: d[b] for b in free})
+            sd.update({b: ss[b] for b in own})
+            out["components"][cohort] = {"free_bands": free, "own_spread_bands": own, "k": k, "s": s, "target_width_80": target,
+                                         "width_80_after": width(k, s), "median_after": med(k, s), "mu": comp["mu"], "tau2_between": comp["tau2"],
+                                         "sigma2_within": comp["within"], "var_mu": comp["var_mu"], "state_means": comp["means"], "counties": comp["n"], "w_median": w_med}
+    # after the last pass, each cohort's own check against the final values of the others
+    for cohort in POOLED_COHORTS:
+        comp, w_med = comps[cohort]
+        m = model_errors(cohort, dists, sd, w_med, kx=30, kz=15)
+        out["components"][cohort]["final_width_80"] = quantile(m, 0.9) - quantile(m, 0.1)
+        out["components"][cohort]["final_median"] = quantile(m, 0.5)
+    out["rates"] = dists
+    out["county_sd"] = sd
+    return out
+
+
 def county_ranges(cohort: str, rows: list[dict], dists: dict, sd: dict) -> list[dict]:
     """Per-county 80% (p10-p90) and 50% (p25-p75) ranges of log error against REFERENCE, with the observed error."""
     cache: dict = {}
@@ -392,7 +468,7 @@ def production_ranges(path: Path = ROOT / "assumptions/demographics.yaml") -> tu
 
 def holdout(cohorts: dict[str, list[dict]], pooled: bool, dists: dict, sd: dict, shape: str | None = PRODUCTION_SHAPE) -> dict:
     """Ranges for the four fresh states: leave-one-state-out refits of the pooled mechanism, or production as it is."""
-    out: dict = {"mechanism": ("pooled (E-128): rates and county terms refitted without the scored state (the other five of PA, NH, FL, OH, MN, AZ)"
+    out: dict = {"mechanism": (f"pooled ({shape}): rates and county terms refitted without the scored state (the other five of PA, NH, FL, OH, MN, AZ)"
                                if pooled else "production's rates as they are (none set from these states); no county term"),
                  "error": "log(observed share still owning) - log(share at the demographics-v1 modes)", "fits": {}, "cohorts": {}}
     for cohort in POOLED_COHORTS:
@@ -402,7 +478,8 @@ def holdout(cohorts: dict[str, list[dict]], pooled: bool, dists: dict, sd: dict,
     for h in VALIDATION_STATES:
         if pooled:
             others = [s for s in ALL_STATES if s != h]
-            f = fit_scale(cohorts, others, SCALE_BASE) if shape == "scale1" else fit_pooled(cohorts, others, shape)
+            f = (fit_scale(cohorts, others, SCALE_BASE) if shape == "scale1" else fit_scale_own(cohorts, others, SCALE_BASE) if shape == "scale1own"
+                 else fit_pooled(cohorts, others, shape))
             dd, ss = f["rates"], f["county_sd"]
             out["fits"][h] = {"rates": {b: {k: round(v, 5) for k, v in d.items()} for b, d in dd.items()}, "county_sd": {b: round(v, 4) for b, v in ss.items()}}
         else:
@@ -425,7 +502,10 @@ def main() -> int:
     params = {k: {"central": v["value"], "low": v["distribution"]["min"], "high": v["distribution"]["max"]} for k, v in p.items()
               if v["distribution"]["type"] == "triangular"}  # the E-128 county scales are fixed parameters
     ap = argparse.ArgumentParser()
-    ap.add_argument("--validation", action="store_true", help="score the untouched validation states (FL, OH, MN, AZ)")
+    ap.add_argument("--validation", action="store_true", help="score the held-out states FL, OH, MN, AZ (leave-one-state-out when the pooled mechanism is on)")
+    ap.add_argument("--fresh-table", type=Path, default=None,
+                    help="with --validation (D-188): the fresh states' cohort table (E-145: outputs/e145/decennial_tenure_by_age_fresh.parquet, "
+                         "from `python -m pipeline.e145_releases fetch`); adds the holdout_fresh block scored with production's ranges")
     ap.add_argument("--fit", action="store_true", help="E-128 pooled fit on all six states -> validation/experiments/e128/release_fit_candidate.json")
 
     args = ap.parse_args()
@@ -438,7 +518,7 @@ def main() -> int:
     val = args.validation
     table = "decennial_tenure_by_age_validation" if val else "decennial_tenure_by_age"
     d = pl.read_parquet(ROOT / f"data/processed/{table}.parquet").filter(pl.col("tenure") == "owner_occupied")
-    out = {"description": __doc__.split("\n\n")[0], "role": "validation states, not used to set any rate" if val else "tuning data for the 85+ rate (D-062)", "cohorts": {}}
+    out = {"description": __doc__.split("\n\n")[0], "role": ("held-out states, scored leave-one-state-out (each state refitted without itself); since E-145 (D-187) all four are in the production fit" if any(v > 0 for v in production_ranges()[1].values()) else "validation states, not used to set any rate") if val else "tuning data for the 85+ rate (D-062)", "cohorts": {}}
     for name, (b10, b20, ids) in COHORTS.items():
         a = d.filter(pl.col("year") == 2010, pl.col("age_band").is_in(b10)).group_by("geoid").agg(pl.col("households").sum().alias("h2010"))
         b = d.filter(pl.col("year") == 2020, pl.col("age_band").is_in(b20)).group_by("geoid").agg(pl.col("households").sum().alias("h2020"))
@@ -481,6 +561,21 @@ def main() -> int:
     if val:
         dists, sd = production_ranges()
         out["holdout"] = holdout(load_cohorts(ALL_STATES), any(v > 0 for v in sd.values()), dists, sd)
+        if args.fresh_table is not None:  # D-188: humming pools these four with FL, OH, MN, AZ
+            fresh = sorted({g[:2] for g in pl.read_parquet(args.fresh_table, columns=["geoid"])["geoid"].to_list()})
+            want = sorted(json.loads((ROOT / "validation/experiments/e145/fresh_states.json").read_text())["fresh_states"])
+            masked = {"53", "37", "26", "30"}
+            if fresh != want or set(fresh) & (set(ALL_STATES) | masked):
+                raise SystemExit(f"--fresh-table: states {fresh} are not E-145's fresh states {want}, or overlap the fit or masked states")
+            fc = load_cohorts(fresh, extra=[args.fresh_table])
+            out["holdout_fresh"] = {"states": fresh, "mechanism": "production's ranges as they are (fit on PA, NH, FL, OH, MN, AZ; these states never in it)",
+                                    "error": out["holdout"]["error"], "cohorts": {c: sorted(({k: (round(v, 5) if isinstance(v, float) else v) for k, v in r.items()}
+                                                                                            for s in fresh for r in county_ranges(c, [x for x in fc[c] if x["state"] == s], dists, sd)),
+                                                                                           key=lambda r: r["geoid"]) for c in POOLED_COHORTS}}
+        else:
+            prev = ROOT / "validation/release_validation_states.json"
+            if prev.exists() and "holdout_fresh" in json.loads(prev.read_text()):
+                raise SystemExit("--validation needs --fresh-table (D-188: humming scores the release rows on eight states)")
     (ROOT / ("validation/release_validation_states.json" if val else "validation/release_backtest.json")).write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps({k: v for k, v in out.items() if k != "holdout"}, indent=1))
     return 0

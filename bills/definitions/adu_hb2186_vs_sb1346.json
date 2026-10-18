@@ -941,10 +941,10 @@
     "runs": {
       "HB 2186": {
         "run_file": "outputs/bill_hb2186/run_42.json",
-        "run_sha256": "466b5bcb2930f2e11ef49a97a47afecc6989d624f3b725fbd17e9fa9d60d37e6",
-        "run_id": "39ce7ebb399a",
+        "run_sha256": "6658fdc79833674236e44c47ee11d12688d05b7f8a9ac44968a90a9ae1742087",
+        "run_id": "97c804f56218",
         "command": "make setup && make data && node cli/run.ts --state 42 --adu-headline all_types",
-        "model_code_sha256": "2043660522184ebc",
+        "model_code_sha256": "99eac08e40e383d7",
         "total": {
           "p10": 4134,
           "p50": 7100,
@@ -987,10 +987,10 @@
       },
       "SB 1346": {
         "run_file": "outputs/bill_sb1346/run_42.json",
-        "run_sha256": "469aaa050722c643065cf4c350899e13924c5ae710511aa3f73e7a4d8895b318",
-        "run_id": "81aff054877d",
+        "run_sha256": "23481685e57f2921cf4a154d790610b75a4146d2d6b1a517f50b69c8d1752f63",
+        "run_id": "77606d47eecf",
         "command": "make setup && make data && node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types",
-        "model_code_sha256": "2043660522184ebc",
+        "model_code_sha256": "99eac08e40e383d7",
         "total": {
           "p10": 4032,
           "p50": 6943,

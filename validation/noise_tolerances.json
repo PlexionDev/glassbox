@@ -48,5 +48,92 @@
    "coverage_50": 0.016
   },
   "retrocasts_is_over_actual": 0.4303
+ },
+ "release_rows": {
+  "placebo": "TRUE NULL: production against production, nothing injected (the paired change is zero by construction); the only variation is sampling, measured as the state-block bootstrap SD of production's own metric",
+  "states": [
+   "NE",
+   "NM",
+   "OK",
+   "VT",
+   "AZ",
+   "FL",
+   "MN",
+   "OH"
+  ],
+  "clusters": {
+   "65_74_to_75_84": 8,
+   "75_plus_to_85_plus": 8
+  },
+  "scoring": "fresh states VT, NE, OK, NM with production's ranges (fit on PA, NH, FL, OH, MN, AZ); FL, OH, MN, AZ leave-one-state-out (as the humming row)",
+  "seed": 2026,
+  "bootstrap_resamples": 2000,
+  "commit": "run from the uncommitted tree on 5bb94ed; code in the commit that adds pipeline/release_noise.py (deterministic)",
+  "script": "pipeline/release_noise.py null",
+  "what_it_is": "between-state sampling SD of the LEVEL metric (a materiality scale), not the SE of a paired change: a paired change on the same counties cancels most between-state variation, so these are looser than a paired SE (e.g. 75+ 80% coverage: 0.029 here vs 0.0071, E-145's own paired SE on the fresh states); the general rule's 'one state-clustered SE of the paired change' cannot be measured for a true null here (the paired change is zero)",
+  "caveats": [
+   "measured on eight states pooled (the D-188 humming basis); a gate scored on four states would see about sqrt(2) more sampling noise",
+   "the eight states mix two fits (production's six-state fit for VT, NE, OK, NM; leave-one-state-out refits for FL, OH, MN, AZ), so fit-to-fit differences count as noise",
+   "plain SD of the bootstrap (no small-cluster factor; sqrt(8/7) would add about 7%)"
+  ],
+  "replaces": "E-145's placebo (E-144's scale with random signs per state), which was not a true null (D-187 review)",
+  "weak": "eight state clusters",
+  "tolerances": {
+   "65_74_to_75_84": {
+    "coverage_80": 0.0605,
+    "coverage_50": 0.0676,
+    "interval_score_80": 0.0638,
+    "interval_score_50": 0.0344,
+    "counties": 474
+   },
+   "75_plus_to_85_plus": {
+    "coverage_80": 0.029,
+    "coverage_50": 0.0326,
+    "interval_score_80": 0.0567,
+    "interval_score_50": 0.0325,
+    "counties": 474
+   }
+  }
+ },
+ "release_rows_e145_registered": {
+  "placebo": "production vs production plus a null perturbation through the same release-range path: E-144's six-state scale factors with each state's log k sign drawn at random (balanced, seeded) and E-144's county spreads; same size as the candidate, no link to the state's outcomes",
+  "states": [
+   "AZ",
+   "FL",
+   "MN",
+   "NH",
+   "OH",
+   "PA"
+  ],
+  "signs": {
+   "AZ": 1,
+   "FL": -1,
+   "MN": -1,
+   "NH": 1,
+   "OH": 1,
+   "PA": -1
+  },
+  "seed": 145,
+  "commit": "run from the uncommitted tree on 85ee157; code committed in 0197efa (deterministic)",
+  "se": "one state-clustered SE (CR1, six clusters: weak) of the paired county change, per row and metric",
+  "scope": "valid for re-scalings and county terms of E-144's size on the release ranges; other mechanisms need their own placebo",
+  "tolerances": {
+   "65_74_to_75_84": {
+    "coverage_80": 0.182,
+    "coverage_50": 0.1325,
+    "interval_score_80": 0.1427,
+    "interval_score_50": 0.1049,
+    "counties": 334
+   },
+   "75_plus_to_85_plus": {
+    "coverage_80": 0.0119,
+    "coverage_50": 0.0197,
+    "interval_score_80": 0.0102,
+    "interval_score_50": 0.0076,
+    "counties": 334
+   }
+  },
+  "caveat": "not a true null: sign +1 states get E-144's fitted scale (tuned on these states), sign -1 its mirror, so the 65-74 values mix effect size with noise (wide); E-145's 65-74 spread (0.657) exceeds this placebo's scope (E-144's 0.244)",
+  "status": "superseded 2026-10-18 by release_rows (true null); kept because E-145's registration (0197efa) cites these values and pipeline/e145_releases.py gates reads them"
  }
 }

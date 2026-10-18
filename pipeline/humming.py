@@ -366,8 +366,12 @@ def loo_rows(lots: dict) -> list[dict]:
     return out
 
 
+STATE_ABBR = {"50": "VT", "31": "NE", "40": "OK", "35": "NM", "04": "AZ", "12": "FL", "27": "MN", "39": "OH"}
+
+
 def release_rows(rel: dict) -> list[dict]:
-    """Older-owner releases on the four fresh states. With the per-county ranges production draws (E-128, D-158:
+    """Older-owner releases on held-out states (D-188: the eight states pooled set the status, FL/OH/MN/AZ and VT/NE/OK/NM
+    shown separately and not gating, when release_validation_states.json has holdout_fresh). With the per-county ranges production draws (E-128, D-158:
     release_validation_states.json `holdout`), 80% and 50% coverage with state-cluster intervals; otherwise the
     published full-support range as before."""
     out = []
@@ -376,25 +380,33 @@ def release_rows(rel: dict) -> list[dict]:
         if name == "55_64_to_65_74":
             continue  # placeholder pre-65 rate, not used by the model (as the scorecard)
         by = f"releases, owners {name.replace('_to_', ' -> ').replace('_', '-')}"
-        src = "validation/release_validation_states.json (FL, OH, MN, AZ: not used to set any rate)"
+        src = "validation/release_validation_states.json (FL, OH, MN, AZ leave-one-state-out; VT, NE, OK, NM never in the fit)"
         if ho:
-            rows = ho["cohorts"][name]
-            cl: dict[str, list[float]] = {}
-            for r in rows:
-                v = cl.setdefault(r["state"], [0, 0, 0])
-                v[0] += 1
-                v[1] += r["lo80"] <= r["e"] <= r["hi80"]
-                v[2] += r["lo50"] <= r["e"] <= r["hi50"]
-            ci = cluster_ci(list(cl.values()), [1, 2], f"releases|{name}")
-            n = len(rows)
-            w = {"50 (log width)": r3(median(r["hi50"] - r["lo50"] for r in rows)), "80 (log width)": r3(median(r["hi80"] - r["lo80"] for r in rows))}
-            by += f" [80% as published (full-support range): {co['share_of_counties_within_model_range']}]"
-            out.append(_row("held-out state", "2010 to 2020", by, src + " holdout", n, len(cl), sum(v[1] for v in cl.values()) / n,
-                            sum(v[2] for v in cl.values()) / n, ci[0], ci[1], None, w, gating=True,
-                            note=f"range = the one production draws, per county (D-158 amendment: measurement corrected, production unchanged): "
-                                 f"each band's rate from its own triangular, drawn independently as production does (times a county term if one is set); "
-                                 f"{ho['mechanism']}; 'as published' = the earlier figure, the triangulars' full support with every band at one end "
-                                 f"(not an 80% range): {co['share_of_counties_within_model_range']}; width in log units of the share still owning; independent cases = states"))
+            fr = rel.get("holdout_fresh")
+            sets = [("FL, OH, MN, AZ", ho["cohorts"][name], f"{ho['mechanism']}", "holdout")]
+            if fr:
+                sets.append(("VT, NE, OK, NM" if sorted(fr["states"]) == ["31", "35", "40", "50"] else ", ".join(STATE_ABBR.get(s, s) for s in fr["states"]),
+                             fr["cohorts"][name], fr["mechanism"], "holdout_fresh"))
+            pooled = [r for _, rs, _, _ in sets for r in rs]
+            parts = ([("eight states pooled (D-188: sets the status)", pooled, "; ".join(f"{lab}: {m}" for lab, _, m, _ in sets), True, "holdout + holdout_fresh")] if fr else []) + \
+                    [(lab + (" (shown separately, D-188)" if fr else ""), rs, m, not fr, blk) for lab, rs, m, blk in sets]
+            for lab, rows, mech, gate, blk in parts:
+                cl: dict[str, list[float]] = {}
+                for r in rows:
+                    v = cl.setdefault(r["state"], [0, 0, 0])
+                    v[0] += 1
+                    v[1] += r["lo80"] <= r["e"] <= r["hi80"]
+                    v[2] += r["lo50"] <= r["e"] <= r["hi50"]
+                ci = cluster_ci(list(cl.values()), [1, 2], f"releases|{name}|{lab}")
+                n = len(rows)
+                w = {"50 (log width)": r3(median(r["hi50"] - r["lo50"] for r in rows)), "80 (log width)": r3(median(r["hi80"] - r["lo80"] for r in rows))}
+                b = by + (f" [{lab}]" if fr else "") + f" [80% as published (full-support range, FL, OH, MN, AZ): {co['share_of_counties_within_model_range']}]"
+                out.append(_row("held-out state", "2010 to 2020", b, src + " " + blk, n, len(cl), sum(v[1] for v in cl.values()) / n,
+                                sum(v[2] for v in cl.values()) / n, ci[0], ci[1], None, w, gating=gate,
+                                note=f"range = the one production draws, per county (D-158 amendment: measurement corrected; production ranges since E-145, D-187): "
+                                     f"each band's rate from its own triangular, drawn independently as production does (times a county term if one is set); "
+                                     f"{mech}; 'as published' = the earlier figure, the triangulars' full support with every band at one end "
+                                     f"(not an 80% range): {co['share_of_counties_within_model_range']}; width in log units of the share still owning; independent cases = states"))
             continue
         out.append(_row("held-out state", "2010 to 2020", by, src,
                         co["counties"], len(co["by_state"]), co["share_of_counties_within_model_range"], None, gating=True,
@@ -522,7 +534,7 @@ def criterion_1(hr, lots, rel, e056, card, fresh, locked, cq) -> dict:
             "independent_cases": "distinct states (back-test and lot checks; the bootstrap clusters), distinct cities (city back-test) or distinct cases (retrocasts); back-test rows also give the state x start-year folds, which are not independent (origins 2010-2014 have overlapping five-year windows)",
             "width": "median of p90 - p10 (80%) and p75 - p25 (50%) in units; relative = width / max(1, p50)",
             "gating": "rows marked gating set the status; the rest are breakdowns, each shown against the same bands; the city back-test's 50% coverage (measurable since E-108) is reported and does not gate (D-146)",
-            "held_out_only": "back-test origins scored with ranges fitted only on origins whose outcome windows do not overlap; lot checks hold out the unit; releases are fresh states; the tuning retrocasts are in-sample (designers saw their outcomes), so they are shown separately and do not set the status; the fresh retrocasts set it once scored",
+            "held_out_only": "back-test origins scored with ranges fitted only on origins whose outcome windows do not overlap; lot checks hold out the unit; releases: eight held-out states pooled (FL, OH, MN, AZ leave-one-state-out; VT, NE, OK, NM never in the fit), D-188; the tuning retrocasts are in-sample (designers saw their outcomes), so they are shown separately and do not set the status; the fresh retrocasts set it once scored",
         },
         "rows": rows, "retrocast_cases": cases, "plot": plot,
     }

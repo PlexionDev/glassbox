@@ -1,4 +1,4 @@
-// app/public/robots.txt (D-188): landing and explanatory pages crawlable; data bundles, downloads and generated
+// app/public/robots.txt (D-190): landing and explanatory pages crawlable; data bundles, downloads and generated
 // documents not; named AI crawlers have their own group. Matching follows RFC 9309 (longest rule wins, Allow on a tie).
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";

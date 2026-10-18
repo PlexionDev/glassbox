@@ -1,0 +1,54 @@
+{
+ "label": "POST-RESULT diagnostic (E-145 was scored and adopted under its registered tolerances; verdict unchanged)",
+ "basis": "E-145 primary (fresh states) changes, candidate minus production; worse-by amounts (negative = better)",
+ "items": {
+  "NW1_75plus_80": {
+   "worse_by": -0.0184,
+   "true_null_tolerance": 0.029,
+   "holds": true
+  },
+  "NW2_65_74_to_75_84_50": {
+   "worse_by": -0.2996,
+   "true_null_tolerance": 0.0676,
+   "holds": true
+  },
+  "NW2_75_plus_to_85_plus_50": {
+   "worse_by": -0.0138,
+   "true_null_tolerance": 0.0326,
+   "holds": true
+  },
+  "NW3_65_74_to_75_84_is80": {
+   "worse_by": -0.2005,
+   "true_null_tolerance": 0.0638,
+   "holds": true
+  },
+  "NW3_65_74_to_75_84_is50": {
+   "worse_by": -0.0195,
+   "true_null_tolerance": 0.0344,
+   "holds": true
+  },
+  "NW3_75_plus_to_85_plus_is80": {
+   "worse_by": -0.0044,
+   "true_null_tolerance": 0.0567,
+   "holds": true
+  },
+  "NW3_75_plus_to_85_plus_is50": {
+   "worse_by": -0.0015,
+   "true_null_tolerance": 0.0325,
+   "holds": true
+  }
+ },
+ "all_hold": true,
+ "fourth_look_75plus_interval_score_not_gating": {
+  "80": {
+   "worse_by": 0.0115,
+   "true_null_tolerance": 0.0567,
+   "within": true
+  },
+  "50": {
+   "worse_by": 0.0086,
+   "true_null_tolerance": 0.0325,
+   "within": true
+  }
+ }
+}
