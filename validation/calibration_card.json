@@ -412,6 +412,16 @@
     "CA_interval_score": "4.45 → 2.49"
    },
    "disclosure": "Logged deviation (D-089 amendment): the registered median-1 form was mis-specified; the mean-1 form was chosen after seeing results; part of the gain comes from shifting estimates toward the known tendency to run high. About half of out-of-state place-years still fall below P10."
+  },
+  {
+   "id": "E-100 / E-106",
+   "label": "known weakness, disclosed (not fixed before the freeze)",
+   "what": "California county ADU ranges are too narrow (in-sample 2023 coverage 34%): E-100 shrinks each tuning county toward its own 2022-2023 permits counting count noise but not year-to-year change",
+   "in_sample": {
+    "CA_tuning_county_years_2023": 32,
+    "inside_80pct": "0.34 (registered form); 0.84 with a year-to-year term tau 0.353 chosen after seeing it (withdrawn)"
+   },
+   "disclosure": "No year-to-year term in the frozen model (Paul, 2026-10-17). An out-of-sample test on Oregon and New Hampshire later years is not feasible (E-106 feasibility.json). The term's test on the locked 2024-2025 county-years is pre-registered (E-106) and is scored only after the locked set has been scored once with the frozen model."
   }
  ],
  "literature_benchmarks": {

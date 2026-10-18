@@ -3497,6 +3497,29 @@
    },
    "note": "ADOPTED under the registered rule. Land price adds little: PA and NH counties still borrow from 13-14 effective places at the median (far from all 15 evidence places, the Cauchy weights stay nearly even), so priors and lever 2 move by 1-5%. Its largest effect is in the denser Philadelphia suburbs (Montgomery, Bucks up) and Allegheny (down). W9 stays partly fixed. Review disclosure (E-104): FHFA tracts are 2010 tracts and the model's tract table is on 2020 tracts; matching by ID alone keeps only unchanged tracts (378 of 1,115 in Harris, 36% of homes; inner Loop 54 of 159, 36%). The inner-Loop land value is $177,200 as built; mapping 2020 tracts to their 2010 parents would give about $336,100 (+0.64 log, about 0.6 SD); beyond the Loop is unaffected. Effect on results is small (PA county median 0.327 -> about 0.324, largest share about 40.6%; all gates would still pass). A Census 2010-2020 tract relationship file would fix it in a pre-registered follow-up. The 781 counties without an FHFA value include 78 Puerto Rico municipios and Connecticut's 9 planning regions (FHFA covers Connecticut under its 8 old counties, which do not join); PA and NH are unaffected.",
    "closed": "2026-10-17"
+  },
+  {
+   "id": "E-106",
+   "date": "2026-10-17",
+   "stage": "D (ADU ranges, post-freeze test)",
+   "role": "test",
+   "title": "California ADU county year-to-year variation term: test on the locked 2024-2025 county-years, to be scored only after the locked set is scored once with the frozen model",
+   "hypothesis": "Paul's ruling (2026-10-17): keep the locked set closed; test a general year-to-year term out of sample on Oregon and New Hampshire later years if feasible, otherwise freeze without it, disclose the narrow California county ranges and pre-register its 2024-25 test now. Feasibility (validation/experiments/e106/feasibility.json, committed 1cbe161, row counts only): NOT FEASIBLE - Oregon has no place-years after E-100's 2021-2023 window (the DLCD file ends in 2023); New Hampshire has 14 eligible later town-years (2023-2025, 7 towns), one state, below the minimum of 2 states x 10 place-years from 5 places fixed in the script. So the frozen model has no year-to-year term (E-100 as registered; county ranges disclosed as too narrow, in-sample 2023 coverage 34%), and this registers the test of the California term tau on locked data, which may run only after the locked set has been scored once.",
+   "change": "None to the model or any output. cli/adu-transfer.ts --e106-locked-test <out> (code committed with this registration, never run): refuses unless validation/final_accuracy.json exists (the locked set scored once, D-057/D-082) and the output does not exist (scored once).",
+   "design": {
+    "term": "tau = 0.353, fixed now: the year-to-year standard deviation of a California county's log ADU permits beyond count noise, fitted on tuning years only (2022 rows fit, 2023 residuals; validation/experiments/e100/ca_year_check.json year_noise_diagnostic). Not refitted at scoring.",
+    "fit_at_scoring": "the frozen model's tuning rows only: per-type levels and each tuning county's shrinkage from its 2022-2023 rows (central parameters, as cli/adu-transfer.ts computes the transfer test)",
+    "forms": "registered (frozen): w = (P + 0.5) / (P + 0.5 + 1/s^2), kept spread s^2(1 - w); with tau: w = s^2 / (s^2 + 1/(P + 0.5) + tau^2/Y), kept spread s^2(1 - w) + tau^2; s = 0.61, Y = the county's tuning years",
+    "test_units": "the tuning counties' 2024 and 2025 county-years (locked under D-082: every California county in 2024-2025); hold-out counties are not used here",
+    "estimate": "level x the county's pencil-weighted lots at that year's 10-year Treasury rate and today's ACS x exp(w x its 2022-2023 log deviation); 80% interval = estimate x exp(+-1.2816 sd), sd^2 = kept spread + 1/(estimate + 0.5)"
+   },
+   "expected": "With tau, 2023 in-sample coverage was 84% (vs 34%); out of sample, two to three years ahead, coverage should fall but stay near 80% if the year-to-year variation is stable; log error about unchanged (the weights change only part of the way).",
+   "rule": "PASS if all hold: (1) at least 40 county-years scored; (2) coverage of the 80% interval with tau within 70%-90%; (3) mean absolute log error with tau no more than 0.02 above the registered form's. The registered form's coverage and error are reported. PASS allows proposing tau for a post-freeze release under a new decision; it never changes the frozen model or the published locked-set score. FAIL: tau is not adopted and the narrow-range disclosure stays.",
+   "disclosures": "tau was chosen after its in-sample 2023 coverage was seen (E-100 review; withdrawn per Paul). The test reads locked rows, so it runs only after the one locked-set scoring (D-057, D-082); the script checks for validation/final_accuracy.json. 2025 Treasury may be a partial year (the script falls back to 4% as the transfer test does). No locked, sealed or outcome value was read for this registration.",
+   "registered": "2026-10-17",
+   "decisions": "D-144",
+   "decision": "pending",
+   "status": "registered; to be scored only after the locked set is scored once with the frozen model"
   }
  ]
 }
