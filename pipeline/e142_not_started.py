@@ -17,7 +17,8 @@ What:   fetch    Census NRS "Houses Sold and For Sale by Stage of Construction" 
                  (permit-d-e141/outputs/e141, SHA-256 checked against validation/experiments/e141/result.json).
                  Written to validation/experiments/e142/tolerances.json and committed with the registration.
         fit / score-prod / score / retro / headlines / gates / humming   E-141's path, unchanged except the signal,
-                 the seed (142) and the tolerances.
+                 the seed (142), the tolerances and the retrocast public-date rule (year o_c - 1 figures must be public by
+                 1 June o_c, the start-year lag; E-141's April files needed 1 June o_c + 1).
 Mechanism (one, everywhere, D-136; the shared drift path of E-121/E-133/E-141): production (E-117 anchor) plus an annual
         log drift g = beta (x - xbar) on every county of every state (cli/baseline-backtest.ts --cycle-drift; cli/run.ts
         --baseline-cycle-drift). Centring: E-133's rule, xbar = the mean of x over the fit rows (start years 1990 .. o-5,
@@ -51,7 +52,7 @@ E137 = ROOT / "validation/experiments/e137"
 VAL = ROOT / "validation/experiments/e142"
 OUT = ROOT / "outputs/e142"
 RAW = OUT / "raw"
-REF = Path.home() / "Projects/permit-d-e141/outputs/e141"  # the E-141 scored pair (noise reference)
+REF = Path(os.environ.get("E141_OUTPUTS", str(Path.home() / "Projects/permit-d-e141/outputs/e141")))  # the E-141 scored pair (noise reference; regenerate with E-141 score-prod/score/retro at 718c760)
 NRS_URL = "https://www.census.gov/construction/nrs/xls/stage_cust.xlsx"
 ORIGINS = list(range(2005, 2020))
 BUST, EXPANSION = list(range(2005, 2010)), list(range(2010, 2020))
@@ -178,7 +179,7 @@ def case_drift(case_id: str) -> tuple[dict[str, float], dict]:
     s, o = E.case_origin(case_id)
     f = fit(state_rows(), o - H, s)
     x = x_of(o, s)
-    public = dt.date.fromisoformat(case["as_of_date"]) >= dt.date(o, 6, 1)  # year o - 1's figures, revised, by 1 June o
+    public = dt.date.fromisoformat(case["as_of_date"]) >= dt.date(o, 6, 1)  # year o - 1's figures first published by 1 June o; current vintage, later revisions not removed
     g = round(f["beta"] * (x - f["xbar"]), 6) if (x is not None and public) else 0.0
     return {c: g for c in state_counties(s, ROOT / f"data/asof/{case_id}")}, {"case": case_id, "last_permit_year": o, "beta": f["beta"],
                                                                                 "signal_public_by_as_of": public, "drift_is_zero": g == 0.0}
@@ -366,6 +367,8 @@ def _cov_change_se(hp: dict, hc: dict, level: str, L: float, origins: list[int])
         cp, cc = hp["cells"].get(f"{level}|total|origin={o}"), hc["cells"].get(f"{level}|total|origin={o}")
         if not cp:
             continue
+        if not cc or set(cc["clusters"]) != set(cp["clusters"]):
+            raise SystemExit(f"{level} origin {o}: candidate cell missing or with other states than production's")
         for s, v in cp["clusters"].items():
             w = cc["clusters"][s]
             if w[0] != v[0]:
@@ -373,6 +376,8 @@ def _cov_change_se(hp: dict, hc: dict, level: str, L: float, origins: list[int])
             S[s] = S.get(s, 0) + w[1 + i] - v[1 + i]
             n[s] = n.get(s, 0) + v[0]
     N, G = sum(n.values()), len(n)
+    if G < 2:
+        raise SystemExit(f"{level}: fewer than two states, no clustered SE")
     D = sum(S.values()) / N
     return math.sqrt(G / (G - 1) * sum((S[s] - n[s] * D) ** 2 for s in n)) / N
 

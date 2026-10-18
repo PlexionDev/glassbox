@@ -27,3 +27,16 @@ def test_coverage_change_se_matches_direct():
     N, D = 70, -1 / 70
     want = math.sqrt(3 / 2 * sum((S[s] - n[s] * D) ** 2 for s in S)) / N
     assert abs(got - want) < 1e-12
+
+
+def test_median_change_se_is_zero_for_identical_rows():
+    rows = [{"o": 2005, "g": f"0100{i}", "s": s, "a": 10.0 + i, "m": 9.0 + i, "t": "rural"} for i, s in enumerate(["01", "02", "04", "05"])]
+    assert m._median_change_se(rows, rows, lambda r: True, reps=50) == 0.0
+
+
+def test_coverage_change_se_refuses_mismatched_cells():
+    import pytest
+    hp = {"cells": {"county|total|origin=2005": {"clusters": {"01": [1] * 11, "02": [1] * 11}}}}
+    hc = {"cells": {"county|total|origin=2005": {"clusters": {"01": [1] * 11}}}}
+    with pytest.raises(SystemExit):
+        m._cov_change_se(hp, hc, "county", 0.8, [2005])

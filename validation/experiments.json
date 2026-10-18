@@ -4881,7 +4881,7 @@
     "production_setting": "beta 0.025 a year per unit ln months' supply (xbar -0.190; all states 1990-2020)",
     "fold_betas": "median -0.035 (2014) to +0.04 (2010); sign changes",
     "T1": "pooled -0.0266 (reduction -0.010, SE 0.004): FAIL",
-    "T2": "bust -0.5906 (worse), expansion +0.1818 (reduction 0.006, SE 0.0008): FAIL",
+    "T2": "FAIL on the bust half (bust -0.5814 -> -0.5906, worse); the expansion half passes (+0.1878 -> +0.1818, reduction 0.006, SE 0.0008)",
     "T3": "county MAE 0.6033 (gain -0.0020, SE 0.0003): FAIL",
     "T4": "statewide MAE 0.3859 (gain -0.0020, SE 0.0006): FAIL",
     "N1": "80% county 0.6724, statewide 0.5432 (tolerances 0.0031, 0.0142): pass",
@@ -4893,7 +4893,8 @@
     "humming": "statuses unchanged",
     "result": "validation/experiments/e142/result.json"
    },
-   "note": "REJECTED: fails T1, T2, T3, T4 and N3. The national not-started months' supply has no stable relation to later state permits (fold slopes change sign). Production unchanged; goldens byte-identical. Masked states: pooled figures only."
+   "note": "REJECTED: fails T1, T2, T3, T4 and N3. The national not-started months' supply has no stable relation to later state permits (fold slopes change sign). Production unchanged; goldens byte-identical. Masked states: pooled figures only.",
+   "amendments": "2026-10-18, review after the result, no gate re-evaluated: (1) the retrocast public-date rule differs from E-141's (year o_c - 1 figures public by 1 June o_c, matching the start-year lag); all six cases meet both rules, so no drift changes; (2) the N3 tolerances are the SE of the change in the signed median, not of |median| (on |median| they would be rural 0.0044, suburban 0.0103, urban 0.0130; rural, the failing type, is unchanged); (3) N5 passes exactly at its rounded tolerance (0.00695 vs 0.0070; unrounded SE 0.00701); T1's fixed +0.01 alternative fails by 0.0001 (|candidate| 0.02663 vs 0.02652); (4) the retrocast tolerance rests on 6 cases in 5 state clusters; (5) the measured SE reflects how unevenly the reference candidate's effect fell across states as well as noise, so tolerances depend on the reference pair chosen (a question for Paul). None changes the verdict: T2, T3 and T4 fail by wide margins."
   }
  ]
 }
