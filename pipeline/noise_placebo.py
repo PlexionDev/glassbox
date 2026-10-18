@@ -54,14 +54,14 @@ def _check_ref() -> None:
 
 def permute_drifts(by_origin: dict[str, dict[str, float]], seed: int) -> dict[str, dict[str, float]]:
     """Each start year's state drifts (every county of a state carries its state's g) permuted across states by a seeded
-    derangement (Sattolo's algorithm: one cycle, so no state keeps its own drift)."""
+    derangement (Sattolo's method: one cycle, so no state keeps its own drift)."""
     rng = random.Random(seed)
     out = {}
     for o in sorted(by_origin, key=int):
         g_state = {c[:2]: g for c, g in by_origin[o].items()}
         states = sorted(g_state)
         perm = states[:]
-        for i in range(len(perm) - 1, 0, -1):  # Sattolo's algorithm: a seeded derangement, no state keeps its own drift
+        for i in range(len(perm) - 1, 0, -1):  # Sattolo's method: a seeded derangement, no state keeps its own drift
             j = rng.randrange(i)
             perm[i], perm[j] = perm[j], perm[i]
         mp = {s: g_state[p] for s, p in zip(states, perm)}
