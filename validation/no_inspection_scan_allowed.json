@@ -1,6 +1,6 @@
 {
  "decision": "D-157",
- "note": "Known non-production uses of a masked state next to a number (court citations, bill numbers, back-test, cross-validation, fit, input and data values, state FIPS codes), as digit-masked signatures from tools/no_inspection_scan.py --list. Add a line only after checking, without reading any value, that the number is not a production output. E-130/E-131 (D-163, D-164): back-test fold coefficients keyed by the held-out state (beta, shrinkage c, regime betas), fitted on other states' sealed-dropped back-test rows; not production outputs. E-133 (D-167): back-test fold settings keyed by the held-out state (xbar, beta, regional betas; leave-state-out fits for retrocast settings), fitted on other states' sealed-dropped back-test rows; not production outputs. D-170: the single-stair lever brief quotes the statute name Montana SB 213 (a bill number; the run is Pennsylvania's).",
+ "note": "Known non-production uses of a masked state next to a number (court citations, bill numbers, back-test, cross-validation, fit, input and data values, state FIPS codes), as digit-masked signatures from tools/no_inspection_scan.py --list. Add a line only after checking, without reading any value, that the number is not a production output. E-130/E-131 (D-163, D-164): back-test fold coefficients keyed by the held-out state (beta, shrinkage c, regime betas), fitted on other states' sealed-dropped back-test rows; not production outputs. E-133 (D-167): back-test fold settings keyed by the held-out state (xbar, beta, regional betas; leave-state-out fits for retrocast settings), fitted on other states' sealed-dropped back-test rows; not production outputs. D-170: the single-stair lever brief quotes the statute name Montana SB 213 (a bill number; the run is Pennsylvania's). E-137 (D-177): as-of input signals by state and start year (monthly permit momentum, HPI growth gap, rental vacancy gap, national 10-year Treasury change keyed by state), built from public inputs with sealed state-years dropped at parse; data values, not production outputs.",
  "allowed": [
   "CLAUDE.md |  totals) for Washington (##), North Carolina (##",
   "CLAUDE.md | on (##), North Carolina (##), Michigan (##",
@@ -21,8 +21,8 @@
   "docs/DECISIONS.md | A (#####) from #### and every Montana county from ####",
   "docs/DECISIONS.md | am (#####) NC from ####, Kent MI (#####",
   "docs/DECISIONS.md | category E +#.#%; King County WA category D +#.#%",
-  "docs/DECISIONS.md | date:** truth widened again — WA ##",
-  "docs/DECISIONS.md | ds) ####–#### permits entered Michigan's sums at origins ####",
+  "docs/DECISIONS.md | date:** truth widened again \u2014 WA ##",
+  "docs/DECISIONS.md | ds) ####\u2013#### permits entered Michigan's sums at origins ####",
   "docs/DECISIONS.md | e####b#######], Kent leaves), Montana fails (no county has ####",
   "docs/DECISIONS.md | ed both before that date; the Montana Supreme Court reversed it on ####",
   "docs/DECISIONS.md | es; Indiana (#.## / #.##) and Washington (#.##",
@@ -76,7 +76,7 @@
   "docs/EXPERIMENTS.md | uning places) to also include Washington's ##",
   "docs/EXPERIMENTS.md | wn-years in # counties, OR #, WA #",
   "docs/POLICY-LEVER-CATALOG.md |  buildings** | TN (####), CO, MT, NH (to #",
-  "docs/POLICY-LEVER-CATALOG.md |  — | | Parking minimums | MT, WA, FL Live Local, PA HB ####",
+  "docs/POLICY-LEVER-CATALOG.md |  \u2014 | | Parking minimums | MT, WA, FL Live Local, PA HB ####",
   "docs/POLICY-LEVER-CATALOG.md | ## (####), FL Live Local Act, MT, NH, AZ, ME LD ###",
   "docs/POLICY-LEVER-CATALOG.md | le-family zones | OR HB ####, WA HB ####",
   "docs/POLICY-LEVER-CATALOG.md | nes | OR HB ####, WA HB ####, MT ####",
@@ -85,7 +85,7 @@
   "docs/POLICY-LEVER-CATALOG.md | | ADUs by right | CA, OR, WA, MT, NH, VA (####",
   "docs/STATUTE-REGISTER.md |  AZ HB #### = ####), so Pew's #### MT",
   "docs/STATUTE-REGISTER.md |  AZ laws checked here predate #### (MT",
-  "docs/STATUTE-REGISTER.md | ) | enacted (—; ####-##-##) | MT SB ###",
+  "docs/STATUTE-REGISTER.md | ) | enacted (\u2014; ####-##-##) | MT SB ###",
   "docs/STATUTE-REGISTER.md | , FL, CA, ME, MT, AZ, and the MT and AZ laws checked here predate ####",
   "docs/STATUTE-REGISTER.md | arately retrieved). | | | | | MT-SB###",
   "docs/STATUTE-REGISTER.md | ndary report only). | | | | | MT-SB###",
@@ -327,6 +327,10 @@
   "validation/experiments/e133/rvr/fits.json | value at folds/####/by_held_out_state/##/beta",
   "validation/experiments/e133/rvr/fits.json | value at folds/####/by_held_out_state/##/beta_all_rows",
   "validation/experiments/e133/rvr/fits.json | value at folds/####/by_held_out_state/##/xbar",
-  "docs/generated/pa-lever-single-stair/full.md | enario/label\" data-rule=\"str\">Montana SB ###"
+  "docs/generated/pa-lever-single-stair/full.md | enario/label\" data-rule=\"str\">Montana SB ###",
+  "validation/experiments/e137/signals.json | value at by_start_year/####/states/##/mom",
+  "validation/experiments/e137/signals.json | value at by_start_year/####/states/##/hpi",
+  "validation/experiments/e137/signals.json | value at by_start_year/####/states/##/rvr",
+  "validation/experiments/e137/signals.json | value at by_start_year/####/states/##/rate"
  ]
 }

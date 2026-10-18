@@ -1,0 +1,660 @@
+{
+ "description": "E-137 stage 1 diagnosis (counts only; no signal fitted, no forecast scored). States = 50 and DC; sealed county-years excluded from every series (D-087, D-151); WA, NC, MI, MT appear in pooled counts only.",
+ "episode_rule": {
+  "bust": "peak year in the cycle's peak window to the lowest later year in its trough window, fall >= 30% in annual units",
+  "expansion": "after a bust trough, a rise >= 30% to the highest year within seven years (2007-09: trough 2009-2011 to peak 2015-2022)",
+  "cycles": {
+   "early_1990s": {
+    "peak": [
+     1984,
+     1990
+    ],
+    "trough": [
+     1989,
+     1993
+    ]
+   },
+   "2001": {
+    "peak": [
+     1997,
+     2001
+    ],
+    "trough": [
+     2000,
+     2003
+    ]
+   },
+   "2007_09": {
+    "peak": [
+     2003,
+     2007
+    ],
+    "trough": [
+     2007,
+     2011
+    ]
+   }
+  }
+ },
+ "episodes_states_x_cycles": {
+  "early_1990s": {
+   "bust_states": 41,
+   "recovery_expansion_states": 36
+  },
+  "2001": {
+   "bust_states": 2,
+   "recovery_expansion_states": 1
+  },
+  "2007_09": {
+   "bust_states": 50,
+   "recovery_expansion_states": 48,
+   "recovery_expansion_states_2011_2022": 51
+  }
+ },
+ "episodes_total": {
+  "bust": 93,
+  "expansion": 88
+ },
+ "row_rule": "state back-test row (start year o): bust if log((A+1)/(5L+1)) < -0.22, expansion if > +0.22, else flat; an episode in a training set = a run of consecutive start years of one state with the same label",
+ "rows_by_start_year": {
+  "1990": {
+   "bust": 14,
+   "expansion": 20,
+   "flat": 17
+  },
+  "1991": {
+   "bust": 3,
+   "expansion": 26,
+   "flat": 22
+  },
+  "1992": {
+   "bust": 3,
+   "expansion": 32,
+   "flat": 16
+  },
+  "1993": {
+   "bust": 2,
+   "expansion": 24,
+   "flat": 25
+  },
+  "1994": {
+   "bust": 1,
+   "expansion": 15,
+   "flat": 35
+  },
+  "1995": {
+   "bust": 1,
+   "expansion": 12,
+   "flat": 38
+  },
+  "1996": {
+   "bust": 1,
+   "expansion": 10,
+   "flat": 40
+  },
+  "1997": {
+   "bust": 0,
+   "expansion": 11,
+   "flat": 40
+  },
+  "1998": {
+   "bust": 0,
+   "expansion": 10,
+   "flat": 41
+  },
+  "1999": {
+   "bust": 0,
+   "expansion": 12,
+   "flat": 39
+  },
+  "2000": {
+   "bust": 0,
+   "expansion": 19,
+   "flat": 32
+  },
+  "2001": {
+   "bust": 0,
+   "expansion": 22,
+   "flat": 29
+  },
+  "2002": {
+   "bust": 2,
+   "expansion": 18,
+   "flat": 31
+  },
+  "2003": {
+   "bust": 9,
+   "expansion": 7,
+   "flat": 35
+  },
+  "2004": {
+   "bust": 32,
+   "expansion": 0,
+   "flat": 19
+  },
+  "2005": {
+   "bust": 47,
+   "expansion": 0,
+   "flat": 4
+  },
+  "2006": {
+   "bust": 50,
+   "expansion": 0,
+   "flat": 1
+  },
+  "2007": {
+   "bust": 49,
+   "expansion": 1,
+   "flat": 1
+  },
+  "2008": {
+   "bust": 49,
+   "expansion": 2,
+   "flat": 0
+  },
+  "2009": {
+   "bust": 20,
+   "expansion": 2,
+   "flat": 29
+  },
+  "2010": {
+   "bust": 0,
+   "expansion": 26,
+   "flat": 25
+  },
+  "2011": {
+   "bust": 0,
+   "expansion": 41,
+   "flat": 10
+  },
+  "2012": {
+   "bust": 0,
+   "expansion": 44,
+   "flat": 7
+  },
+  "2013": {
+   "bust": 1,
+   "expansion": 38,
+   "flat": 12
+  },
+  "2014": {
+   "bust": 1,
+   "expansion": 33,
+   "flat": 17
+  },
+  "2015": {
+   "bust": 1,
+   "expansion": 22,
+   "flat": 28
+  },
+  "2016": {
+   "bust": 1,
+   "expansion": 20,
+   "flat": 30
+  },
+  "2017": {
+   "bust": 1,
+   "expansion": 17,
+   "flat": 33
+  },
+  "2018": {
+   "bust": 1,
+   "expansion": 18,
+   "flat": 32
+  },
+  "2019": {
+   "bust": 1,
+   "expansion": 16,
+   "flat": 33
+  }
+ },
+ "rolling_origin": {
+  "2005": {
+   "training_start_years": [
+    1990,
+    2000
+   ],
+   "rows": 561,
+   "bust_rows": 25,
+   "expansion_rows": 191,
+   "bust_episodes": 15,
+   "expansion_episodes": 54,
+   "bust_start_year_spells": [
+    [
+     1990,
+     1996
+    ]
+   ],
+   "expansion_start_year_spells": [
+    [
+     1990,
+     2000
+    ]
+   ]
+  },
+  "2006": {
+   "training_start_years": [
+    1990,
+    2001
+   ],
+   "rows": 612,
+   "bust_rows": 25,
+   "expansion_rows": 213,
+   "bust_episodes": 15,
+   "expansion_episodes": 60,
+   "bust_start_year_spells": [
+    [
+     1990,
+     1996
+    ]
+   ],
+   "expansion_start_year_spells": [
+    [
+     1990,
+     2001
+    ]
+   ]
+  },
+  "2007": {
+   "training_start_years": [
+    1990,
+    2002
+   ],
+   "rows": 663,
+   "bust_rows": 27,
+   "expansion_rows": 231,
+   "bust_episodes": 17,
+   "expansion_episodes": 62,
+   "bust_start_year_spells": [
+    [
+     1990,
+     1996
+    ],
+    [
+     2002,
+     2002
+    ]
+   ],
+   "expansion_start_year_spells": [
+    [
+     1990,
+     2002
+    ]
+   ]
+  },
+  "2008": {
+   "training_start_years": [
+    1990,
+    2003
+   ],
+   "rows": 714,
+   "bust_rows": 36,
+   "expansion_rows": 238,
+   "bust_episodes": 24,
+   "expansion_episodes": 62,
+   "bust_start_year_spells": [
+    [
+     1990,
+     1996
+    ],
+    [
+     2002,
+     2003
+    ]
+   ],
+   "expansion_start_year_spells": [
+    [
+     1990,
+     2003
+    ]
+   ]
+  },
+  "2009": {
+   "training_start_years": [
+    1990,
+    2004
+   ],
+   "rows": 765,
+   "bust_rows": 68,
+   "expansion_rows": 238,
+   "bust_episodes": 47,
+   "expansion_episodes": 62,
+   "bust_start_year_spells": [
+    [
+     1990,
+     1996
+    ],
+    [
+     2002,
+     2004
+    ]
+   ],
+   "expansion_start_year_spells": [
+    [
+     1990,
+     2003
+    ]
+   ]
+  },
+  "2010": {
+   "training_start_years": [
+    1990,
+    2005
+   ],
+   "rows": 816,
+   "bust_rows": 115,
+   "expansion_rows": 238,
+   "bust_episodes": 62,
+   "expansion_episodes": 62,
+   "bust_start_year_spells": [
+    [
+     1990,
+     1996
+    ],
+    [
+     2002,
+     2005
+    ]
+   ],
+   "expansion_start_year_spells": [
+    [
+     1990,
+     2003
+    ]
+   ]
+  },
+  "2011": {
+   "training_start_years": [
+    1990,
+    2006
+   ],
+   "rows": 867,
+   "bust_rows": 165,
+   "expansion_rows": 238,
+   "bust_episodes": 65,
+   "expansion_episodes": 62,
+   "bust_start_year_spells": [
+    [
+     1990,
+     1996
+    ],
+    [
+     2002,
+     2006
+    ]
+   ],
+   "expansion_start_year_spells": [
+    [
+     1990,
+     2003
+    ]
+   ]
+  },
+  "2012": {
+   "training_start_years": [
+    1990,
+    2007
+   ],
+   "rows": 918,
+   "bust_rows": 214,
+   "expansion_rows": 239,
+   "bust_episodes": 65,
+   "expansion_episodes": 63,
+   "bust_start_year_spells": [
+    [
+     1990,
+     1996
+    ],
+    [
+     2002,
+     2007
+    ]
+   ],
+   "expansion_start_year_spells": [
+    [
+     1990,
+     2003
+    ],
+    [
+     2007,
+     2007
+    ]
+   ]
+  },
+  "2013": {
+   "training_start_years": [
+    1990,
+    2008
+   ],
+   "rows": 969,
+   "bust_rows": 263,
+   "expansion_rows": 241,
+   "bust_episodes": 65,
+   "expansion_episodes": 64,
+   "bust_start_year_spells": [
+    [
+     1990,
+     1996
+    ],
+    [
+     2002,
+     2008
+    ]
+   ],
+   "expansion_start_year_spells": [
+    [
+     1990,
+     2003
+    ],
+    [
+     2007,
+     2008
+    ]
+   ]
+  },
+  "2014": {
+   "training_start_years": [
+    1990,
+    2009
+   ],
+   "rows": 1020,
+   "bust_rows": 283,
+   "expansion_rows": 243,
+   "bust_episodes": 65,
+   "expansion_episodes": 64,
+   "bust_start_year_spells": [
+    [
+     1990,
+     1996
+    ],
+    [
+     2002,
+     2009
+    ]
+   ],
+   "expansion_start_year_spells": [
+    [
+     1990,
+     2003
+    ],
+    [
+     2007,
+     2009
+    ]
+   ]
+  },
+  "2015": {
+   "training_start_years": [
+    1990,
+    2010
+   ],
+   "rows": 1071,
+   "bust_rows": 283,
+   "expansion_rows": 269,
+   "bust_episodes": 65,
+   "expansion_episodes": 88,
+   "bust_start_year_spells": [
+    [
+     1990,
+     1996
+    ],
+    [
+     2002,
+     2009
+    ]
+   ],
+   "expansion_start_year_spells": [
+    [
+     1990,
+     2003
+    ],
+    [
+     2007,
+     2010
+    ]
+   ]
+  },
+  "2016": {
+   "training_start_years": [
+    1990,
+    2011
+   ],
+   "rows": 1122,
+   "bust_rows": 283,
+   "expansion_rows": 310,
+   "bust_episodes": 65,
+   "expansion_episodes": 103,
+   "bust_start_year_spells": [
+    [
+     1990,
+     1996
+    ],
+    [
+     2002,
+     2009
+    ]
+   ],
+   "expansion_start_year_spells": [
+    [
+     1990,
+     2003
+    ],
+    [
+     2007,
+     2011
+    ]
+   ]
+  },
+  "2017": {
+   "training_start_years": [
+    1990,
+    2012
+   ],
+   "rows": 1173,
+   "bust_rows": 283,
+   "expansion_rows": 354,
+   "bust_episodes": 65,
+   "expansion_episodes": 107,
+   "bust_start_year_spells": [
+    [
+     1990,
+     1996
+    ],
+    [
+     2002,
+     2009
+    ]
+   ],
+   "expansion_start_year_spells": [
+    [
+     1990,
+     2003
+    ],
+    [
+     2007,
+     2012
+    ]
+   ]
+  },
+  "2018": {
+   "training_start_years": [
+    1990,
+    2013
+   ],
+   "rows": 1224,
+   "bust_rows": 284,
+   "expansion_rows": 392,
+   "bust_episodes": 66,
+   "expansion_episodes": 107,
+   "bust_start_year_spells": [
+    [
+     1990,
+     1996
+    ],
+    [
+     2002,
+     2009
+    ],
+    [
+     2013,
+     2013
+    ]
+   ],
+   "expansion_start_year_spells": [
+    [
+     1990,
+     2003
+    ],
+    [
+     2007,
+     2013
+    ]
+   ]
+  },
+  "2019": {
+   "training_start_years": [
+    1990,
+    2014
+   ],
+   "rows": 1275,
+   "bust_rows": 285,
+   "expansion_rows": 425,
+   "bust_episodes": 66,
+   "expansion_episodes": 108,
+   "bust_start_year_spells": [
+    [
+     1990,
+     1996
+    ],
+    [
+     2002,
+     2009
+    ],
+    [
+     2013,
+     2014
+    ]
+   ],
+   "expansion_start_year_spells": [
+    [
+     1990,
+     2003
+    ],
+    [
+     2007,
+     2014
+    ]
+   ]
+  }
+ },
+ "feasibility_rule": "(fixed before any fit) a state-level cycle model can be fitted on both phases out of sample with rolling origin if, for every scored start year 2005-2019, its training rows (start years 1990..o-5, outcomes public by o) hold at least 10 independent bust episodes and 10 expansion episodes",
+ "feasible_bust_phase_2005_2009": true,
+ "feasible_expansion_phase_2010_2019": true,
+ "national_bust_cycles_in_training_for_2005": 1,
+ "answer": "Yes, by the rule fixed above, but thinly for the bust. Start years 1990-2019 give 93 state bust episodes (41 early 1990s, 2 in 2001, 50 in 2007-09) and 88 expansions. With rolling origin, the first bust start year (2005) trains on start years 1990-2000: 25 bust rows in 15 state episodes and 191 expansion rows in 54 episodes, but every bust row there comes from ONE national cycle (the early 1990s, start years 1990-1996); a national signal (the rate) has about one bust observation before 2005. From start year 2010 on, training holds both national busts.",
+ "caveats": [
+  "the 2001 recession produced almost no state permit busts (housing kept growing), so it adds expansion-to-flat contrast, not busts",
+  "state episodes inside one national cycle share the national shock; they are independent in their local severity, not in timing",
+  "the bust test (start years 2005-2009) is therefore a test of whether early-1990s state busts carry over to 2006-2011"
+ ]
+}

@@ -1,0 +1,1530 @@
+{
+ "description": "E-137 raw files (data/raw_asof/e137/, git-ignored; `uv run python -m pipeline.e137_longbt fetch`). BPS server_posted is the Census directory listing time (files before 2016 were re-posted 2016-09-30).",
+ "terms": {
+  "census_bps": "U.S. Census Bureau, public domain (17 U.S.C. 105), https://www.census.gov/about/policies/open-gov/open-data.html",
+  "census_hvs": "U.S. Census Bureau CPS/HVS, public domain (17 U.S.C. 105)",
+  "fhfa_hpi": "Federal Housing Finance Agency, public domain (17 U.S.C. 105), https://www.fhfa.gov/data/hpi",
+  "treasury": "U.S. Department of the Treasury, public domain, https://home.treasury.gov/subfooter/site-policies-and-notices"
+ },
+ "not_used": {
+  "freddie_mac_pmms": "terms bar redistribution (cycle_rules)",
+  "fhfa_mirs": "FHFA Monthly Interest Rate Survey: its historical tables on fhfa.gov end in 2018-2019 (checked 2026-10-18), so they cannot reach the 2020s start years or headline runs; Treasury yields used instead",
+  "bls_state_employment": "optional; CES state series are benchmark-revised every year and no keyless archive of past vintages is used, so a real-time series would rest on today's revised data; left out",
+  "acs": "not needed: the state cycle signals and state rows use BPS, FHFA, HVS and Treasury only"
+ },
+ "files": [
+  {
+   "group": "bps_state_annual",
+   "file": "st1980a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st1980a.txt",
+   "bytes": 10051,
+   "sha256": "9065d2c6fe8ad402b7fa6468b0c92c2d5d9b2a91d3b9f3d6852e26f425851a81",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_annual",
+   "file": "st1981a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st1981a.txt",
+   "bytes": 9959,
+   "sha256": "d4d7abb6ec0804605623fa2444c4f4cddc6638d6fb9396a916febdb146aecf68",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_annual",
+   "file": "st1982a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st1982a.txt",
+   "bytes": 9922,
+   "sha256": "48ed1564d46dd4f2c47a103ef3ea0600e3cb7eb3924bf6374daec1e70c6f0e60",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_annual",
+   "file": "st1983a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st1983a.txt",
+   "bytes": 10183,
+   "sha256": "9645d8e4c535fb28152aa9d9f0c005b4cdcf24769892a1297bf031ead524e1e8",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_annual",
+   "file": "st1984a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st1984a.txt",
+   "bytes": 10250,
+   "sha256": "e7747a929dfa9167daa75e488c6f4bed2bdd879849381dedb84ca469abcc9a27",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_annual",
+   "file": "st1985a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st1985a.txt",
+   "bytes": 10224,
+   "sha256": "c6403415109beb27c24c3ec04d563efefd11a4e71ee917b8fd6fa8404d9e41ab",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_annual",
+   "file": "st1986a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st1986a.txt",
+   "bytes": 10186,
+   "sha256": "068d4acd74f4536bd50f27bbddd5b931fd6f0401f989f6dbefd2dfa603c47cba",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_annual",
+   "file": "st1987a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st1987a.txt",
+   "bytes": 10017,
+   "sha256": "db06915f42c119d64d735e2240f27c03cf7eac3ee9b9e19ba9e78967ed38a8d8",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_annual",
+   "file": "st1988a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st1988a.txt",
+   "bytes": 9988,
+   "sha256": "25770676c6d08d4a90bd057dff4ec3ea74fd1bdcf17fc05313f0a02e37c74758",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_annual",
+   "file": "st1989a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st1989a.txt",
+   "bytes": 9909,
+   "sha256": "c41ea1e11288dfb29fb745c7d7ebd17376c4f22e424fe71d580cc2b086caad3a",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_annual",
+   "file": "st1990a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st1990a.txt",
+   "bytes": 9808,
+   "sha256": "1dd8e13a21cd1236269e26187150ea291e05fbb9b14b6aa80520dd803bb9f09f",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_annual",
+   "file": "st1991a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st1991a.txt",
+   "bytes": 9664,
+   "sha256": "d8670a2e6625aca6600f70b5d45649862776ff3f71f36a3e68491b6ccc248357",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_annual",
+   "file": "st1992a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st1992a.txt",
+   "bytes": 9769,
+   "sha256": "b34df3bc7536607b5847ff64f67b26b06fd06fbc95575139bbb6ef2be5c477bc",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_annual",
+   "file": "st1993a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st1993a.txt",
+   "bytes": 9896,
+   "sha256": "de390ecd834252e846e0bf667631d4fbf133a997dd9bc61c82973614e23ed6ba",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_annual",
+   "file": "st1994a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st1994a.txt",
+   "bytes": 10129,
+   "sha256": "2f7e1e2b503de6457e395c36aef3b6f2a75395e6f8aff3cb68e147f8616649b0",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_annual",
+   "file": "st1995a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st1995a.txt",
+   "bytes": 10112,
+   "sha256": "0bbec9d9480b40ef211a4b230194b451c6951c31e4e19d1e9137ddbc0972a458",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_annual",
+   "file": "st1996a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st1996a.txt",
+   "bytes": 10135,
+   "sha256": "9698c48b3abbbd72b88c479650d401fb3bcc565eca26a181dd1b0378e12a6f09",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_annual",
+   "file": "st1997a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st1997a.txt",
+   "bytes": 10186,
+   "sha256": "ede4e02e28aa2d60a55e5c54c1de2008e52125a0e746bd2944a3a265f2dbb7f7",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_annual",
+   "file": "st1998a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st1998a.txt",
+   "bytes": 10364,
+   "sha256": "f135dadedf53bdcb136367b39358543e1953e37107987613d65e71956bc51266",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_annual",
+   "file": "st1999a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st1999a.txt",
+   "bytes": 10528,
+   "sha256": "bab19f99f77af47f2250893a8898a9110e9b2904f46b9956204d86bfda61a00e",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_annual",
+   "file": "st2000a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st2000a.txt",
+   "bytes": 10473,
+   "sha256": "492fe46b3ea8e5b8f61a369abe3b641051b4e92e07565733ce86d30484dd8209",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_annual",
+   "file": "st2001a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st2001a.txt",
+   "bytes": 10502,
+   "sha256": "ad78c46145fa82d29a0218b63324c0ffb635750ea16404bbd4fa2d202b3e38bc",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_annual",
+   "file": "st2002a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st2002a.txt",
+   "bytes": 10602,
+   "sha256": "2925631aa9027c591443bc5e76e4acac954a504e76c0c4146c36f9aab1a8db1f",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_annual",
+   "file": "st2003a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st2003a.txt",
+   "bytes": 10675,
+   "sha256": "7c8e03db4d49d17b68a07d10b7fe23eef4e95a22cb885e118447d9e874324fb1",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_annual",
+   "file": "st2004a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st2004a.txt",
+   "bytes": 10701,
+   "sha256": "d0a24ace330ac2655d5ffa6e01ed2b535b9197827d1e13c9e9ac04cb85d587a3",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_annual",
+   "file": "st2005a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st2005a.txt",
+   "bytes": 10747,
+   "sha256": "f8c2d654a94dcd71261ae6fd74b572950935ab0e521e860413d87e257ef959d8",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_annual",
+   "file": "st2006a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st2006a.txt",
+   "bytes": 10718,
+   "sha256": "14e58d1458bcd370410c97147aec105343b2d801d804234aa919f5c56b895593",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_annual",
+   "file": "st2007a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st2007a.txt",
+   "bytes": 10710,
+   "sha256": "46d0d7c4cd00a72833c1e83e05d375b11fa048e01d80fca3a38e06430b882729",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_annual",
+   "file": "st2008a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st2008a.txt",
+   "bytes": 10444,
+   "sha256": "1e84decea6f171eec0be301bdcec8ad01ca6ee916f6d236e9957e3af407e0a75",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_annual",
+   "file": "st2009a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st2009a.txt",
+   "bytes": 10140,
+   "sha256": "9288088440aff8822644ce3549b62997a29f047821d1986108399ac1267be7d8",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_annual",
+   "file": "st2010a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st2010a.txt",
+   "bytes": 10086,
+   "sha256": "7887ce2f50156541ad93195046e0caeda3167bdbbe2564708d63623afa1e5414",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_annual",
+   "file": "st2011a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st2011a.txt",
+   "bytes": 10181,
+   "sha256": "d5b541a11e7e7162b6c24ae74412ea3106824bd3ab8d81b654013c6da8e047e4",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_annual",
+   "file": "st2012a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st2012a.txt",
+   "bytes": 10168,
+   "sha256": "f70954ed1798780dda57d8185d8861db5981835742422a8c39595c4993b6555e",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_annual",
+   "file": "st2013a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st2013a.txt",
+   "bytes": 10300,
+   "sha256": "88887e655f3dd7252bd1c04737b3a7fa379509773ca772ea0795d6cfa7980c1f",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:17"
+  },
+  {
+   "group": "bps_state_annual",
+   "file": "st2014a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st2014a.txt",
+   "bytes": 10448,
+   "sha256": "9c4010b4b655e3b04ce12c1659c2ab370a5346d86f87f0110f2190ba64e63e98",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:17"
+  },
+  {
+   "group": "bps_state_annual",
+   "file": "st2015a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st2015a.txt",
+   "bytes": 10491,
+   "sha256": "4086d9ea081850509000a0cefedd9e524d5f94db61d847f6ea4658ed243c6489",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:17"
+  },
+  {
+   "group": "bps_state_annual",
+   "file": "st2016a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st2016a.txt",
+   "bytes": 10542,
+   "sha256": "18eb867896567740aeeb73a35486f59b44888db639a1b05a652996a43fd9c4f3",
+   "accessed": "2026-10-18",
+   "server_posted": "2017-05-01 08:06"
+  },
+  {
+   "group": "bps_state_annual",
+   "file": "st2017a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st2017a.txt",
+   "bytes": 10344,
+   "sha256": "f8c780ad19a3fe6c3f5c7803e27a63f6ceb4c4f2b3537d83c83dda8780f16933",
+   "accessed": "2026-10-18",
+   "server_posted": "2018-05-01 07:26"
+  },
+  {
+   "group": "bps_state_annual",
+   "file": "st2018a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st2018a.txt",
+   "bytes": 10463,
+   "sha256": "94fe186b27aa8cbc37eb4b4cff8e11dfe5dd0e33693c6399bb1f0f301f57790c",
+   "accessed": "2026-10-18",
+   "server_posted": "2019-06-20 08:29"
+  },
+  {
+   "group": "bps_state_annual",
+   "file": "st2019a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st2019a.txt",
+   "bytes": 10535,
+   "sha256": "b257d0c7094af2ea0c0a6bd83d1d2fcf324bbe2b13da7261b9e4e3d93b7edfa1",
+   "accessed": "2026-10-18",
+   "server_posted": "2020-05-01 11:09"
+  },
+  {
+   "group": "bps_state_annual",
+   "file": "st2020a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st2020a.txt",
+   "bytes": 10432,
+   "sha256": "446533087cb10997e488f081d05a2f04179468a04bd543316c0167763965cfd4",
+   "accessed": "2026-10-18",
+   "server_posted": "2021-05-03 07:37"
+  },
+  {
+   "group": "bps_state_annual",
+   "file": "st2021a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st2021a.txt",
+   "bytes": 10616,
+   "sha256": "82fea768a93c91a702c91727d8dea64d2573f835dc9858b11d0e63a4092c524b",
+   "accessed": "2026-10-18",
+   "server_posted": "2022-04-27 17:02"
+  },
+  {
+   "group": "bps_state_annual",
+   "file": "st2022a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st2022a.txt",
+   "bytes": 10731,
+   "sha256": "c973dde1f227de2c825ac0ce20b604979291080c7a1f70e9c953bf5a13980790",
+   "accessed": "2026-10-18",
+   "server_posted": "2024-04-23 15:28"
+  },
+  {
+   "group": "bps_state_annual",
+   "file": "st2023a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st2023a.txt",
+   "bytes": 10676,
+   "sha256": "c3915919cc2b58ccb2be6c9e6000f064236aeaa9d032f9352d60c0f484b4a583",
+   "accessed": "2026-10-18",
+   "server_posted": "2025-05-01 08:10"
+  },
+  {
+   "group": "bps_state_annual",
+   "file": "st2024a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st2024a.txt",
+   "bytes": 10681,
+   "sha256": "8dd34fb3bc362a0d6c1e6832161432dd833aff9be49ebebc128335635c59e7d0",
+   "accessed": "2026-10-18",
+   "server_posted": "2025-09-18 11:15"
+  },
+  {
+   "group": "bps_state_annual",
+   "file": "st2025a.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st2025a.txt",
+   "bytes": 10744,
+   "sha256": "eab29258ada8389b9f469c566eb6eb074cf128aa94c471e89f818a20a4d83afb",
+   "accessed": "2026-10-18",
+   "server_posted": "2026-05-14 09:30"
+  },
+  {
+   "group": "bps_state_monthly_ytd",
+   "file": "st9004y.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st9004y.txt",
+   "bytes": 9047,
+   "sha256": "d8abfa3ebd51d2e3cc2f8cda2cd2af0957870b19855b571e92c63ab048d250d1",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:17"
+  },
+  {
+   "group": "bps_state_monthly_ytd",
+   "file": "st9104y.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st9104y.txt",
+   "bytes": 8771,
+   "sha256": "86b07ba88493108d81edba29305a60da269b55f87f2fbee028e6d99a87049729",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:17"
+  },
+  {
+   "group": "bps_state_monthly_ytd",
+   "file": "st9204y.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st9204y.txt",
+   "bytes": 8801,
+   "sha256": "0c3cd95601ca30d8e4abb5ecbce59d1db5ea4e9fbf49e552b8c883e8154a2639",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:17"
+  },
+  {
+   "group": "bps_state_monthly_ytd",
+   "file": "st9304y.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st9304y.txt",
+   "bytes": 8854,
+   "sha256": "9ec042c5330d447d8345e7f9e6fb31ba5553ea9cb25b9b7318407f0c13eb6550",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:17"
+  },
+  {
+   "group": "bps_state_monthly_ytd",
+   "file": "st9404y.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st9404y.txt",
+   "bytes": 9163,
+   "sha256": "6af8d07d55ca611d6d79c6c9ce9858fabee35606dedf7a6e596ea54d28ac564a",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:17"
+  },
+  {
+   "group": "bps_state_monthly_ytd",
+   "file": "st9504y.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st9504y.txt",
+   "bytes": 9194,
+   "sha256": "15ceed468b78de19b770734d95dd7f97f343f9437d919057c36f4b1138c6d9ff",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:17"
+  },
+  {
+   "group": "bps_state_monthly_ytd",
+   "file": "st9604y.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st9604y.txt",
+   "bytes": 9178,
+   "sha256": "58d87cd26fc51b151a7412eb77c375785015d8d7b780fa64414905309cf737fa",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:17"
+  },
+  {
+   "group": "bps_state_monthly_ytd",
+   "file": "st9704y.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st9704y.txt",
+   "bytes": 9272,
+   "sha256": "4aa8b116fcbb4446a9a7e4e119be1f472ac21e945662413bdad6c6ba0f08884e",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:17"
+  },
+  {
+   "group": "bps_state_monthly_ytd",
+   "file": "st9804y.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st9804y.txt",
+   "bytes": 9295,
+   "sha256": "aa4379599f60d476ecaca58655657d237ac9d3c65bedc9b6d2676d828e11292f",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:17"
+  },
+  {
+   "group": "bps_state_monthly_ytd",
+   "file": "st9904y.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st9904y.txt",
+   "bytes": 9343,
+   "sha256": "22b71cfff57e6d87f5cf1de52f5d4f3b6896cf7d500ee6feab992f0421e77e84",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:17"
+  },
+  {
+   "group": "bps_state_monthly_ytd",
+   "file": "st0004y.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st0004y.txt",
+   "bytes": 9430,
+   "sha256": "61b63937176bf60f5176c1ecdf2dedd33bfbc2d8bc8c6492722929f19fd025a2",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_monthly_ytd",
+   "file": "st0104y.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st0104y.txt",
+   "bytes": 9455,
+   "sha256": "2833cc1c9efd5c0ae5c6f4874adb9be44b31586c4130d86720f8edf8bed3b1bc",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_monthly_ytd",
+   "file": "st0204y.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st0204y.txt",
+   "bytes": 9503,
+   "sha256": "02bf29a1a479c74488e4c53f38ff93cbee2bf8c8bb8a3bdd78ac3cfcc5ed02fc",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_monthly_ytd",
+   "file": "st0304y.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st0304y.txt",
+   "bytes": 9541,
+   "sha256": "801901d5b01b3460d27d31f4d039ece643fea81404103102a9edf83d90534abe",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_monthly_ytd",
+   "file": "st0404y.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st0404y.txt",
+   "bytes": 9667,
+   "sha256": "465be9668e5af875f3608d9ce7b91589159f3af0bbfa6d14e70b51718fb7fe0e",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_monthly_ytd",
+   "file": "st0504y.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st0504y.txt",
+   "bytes": 9680,
+   "sha256": "9e5d349002dcfd28986adf6d97e0c24caedb658065a9caaf120726999a422990",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_monthly_ytd",
+   "file": "st0604y.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st0604y.txt",
+   "bytes": 9694,
+   "sha256": "24f1c327e4f4cca3f037da2dfe7df80bf80f900368d4940344cd49de34ea6a94",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_monthly_ytd",
+   "file": "st0704y.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st0704y.txt",
+   "bytes": 9552,
+   "sha256": "93f834a6411099de7bb9ab90822068850ceb7fc621282f139955d0817a4f8204",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_monthly_ytd",
+   "file": "st0804y.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st0804y.txt",
+   "bytes": 9301,
+   "sha256": "494a7d2bf5728ee0910c7ef5ca5ebea5ed3182078968c038ebc87b78786769d9",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_monthly_ytd",
+   "file": "st0904y.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st0904y.txt",
+   "bytes": 8873,
+   "sha256": "effd1ff02803344170083d5307144124505fa7637947133d59743d6fea111d31",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_monthly_ytd",
+   "file": "st1004y.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st1004y.txt",
+   "bytes": 8850,
+   "sha256": "8b79d86e5800afcdea7e5afa9644d83cd81f2b64662e5a6bf93b23e3f1b1866b",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_monthly_ytd",
+   "file": "st1104y.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st1104y.txt",
+   "bytes": 8774,
+   "sha256": "b4ff3f402ebf3cab8221f9b03e7913760c982ef5f07721960be7115d18719038",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_monthly_ytd",
+   "file": "st1204y.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st1204y.txt",
+   "bytes": 8990,
+   "sha256": "9277e8443846e79bc473216decd8d26ef289bfca71d739b682dcf316e26468f8",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_monthly_ytd",
+   "file": "st1304y.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st1304y.txt",
+   "bytes": 9142,
+   "sha256": "744a895074e45646d80302f4472b75e269303fcdcb2c87e2faf52c9e9d2042b4",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_monthly_ytd",
+   "file": "st1404y.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st1404y.txt",
+   "bytes": 9193,
+   "sha256": "24c53f442f228d5700d14652f3a2a8447f0dcb29f345f7c771ceba5a9aac5e2e",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_monthly_ytd",
+   "file": "st1504y.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st1504y.txt",
+   "bytes": 9207,
+   "sha256": "7601c6fb7ec392c2f87f5edd6149496d0dcf1ba8139a80a1832129dd88ddd83f",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_monthly_ytd",
+   "file": "st1604y.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st1604y.txt",
+   "bytes": 9262,
+   "sha256": "55c5cbfe4ec67f5cc9d2ec73818569195c1992eaacdbc99d0a6a6290ac2e6699",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:16"
+  },
+  {
+   "group": "bps_state_monthly_ytd",
+   "file": "st1704y.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st1704y.txt",
+   "bytes": 9341,
+   "sha256": "4ae321e383ad7fd66093dfb2731585c9103027b1fefe784d42568adc9a9c9ac9",
+   "accessed": "2026-10-18",
+   "server_posted": "2017-05-24 08:05"
+  },
+  {
+   "group": "bps_state_monthly_ytd",
+   "file": "st1804y.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st1804y.txt",
+   "bytes": 9317,
+   "sha256": "509a101ac039d5b0b9f967d56c876a99180ca5e17628ca76fca637734b8518a5",
+   "accessed": "2026-10-18",
+   "server_posted": "2018-05-23 07:33"
+  },
+  {
+   "group": "bps_state_monthly_ytd",
+   "file": "st1904y.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st1904y.txt",
+   "bytes": 9327,
+   "sha256": "940c5271781649b26a0f08d8b0510fe28680e6145a71da42ebd5733df0a1e850",
+   "accessed": "2026-10-18",
+   "server_posted": "2019-05-23 07:50"
+  },
+  {
+   "group": "bps_state_monthly_ytd",
+   "file": "st2004y.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st2004y.txt",
+   "bytes": 9323,
+   "sha256": "1bf3ea0ae4ec1549b55efb02f03bed0e6b0fce3c909a4a178b0017d709b3bddb",
+   "accessed": "2026-10-18",
+   "server_posted": "2020-05-26 07:26"
+  },
+  {
+   "group": "bps_state_monthly_ytd",
+   "file": "st2104y.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st2104y.txt",
+   "bytes": 9546,
+   "sha256": "b8f8ff1496694fbad0376b6588f29027fb7f0e6026960be1f34de5710ec48636",
+   "accessed": "2026-10-18",
+   "server_posted": "2021-05-25 07:49"
+  },
+  {
+   "group": "bps_state_monthly_ytd",
+   "file": "st2204y.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st2204y.txt",
+   "bytes": 9543,
+   "sha256": "a114939ea63b0b6730105e899823f825aca4836bc661c4c2dd6297341404a129",
+   "accessed": "2026-10-18",
+   "server_posted": "2022-05-20 09:11"
+  },
+  {
+   "group": "bps_state_monthly_ytd",
+   "file": "st2304y.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st2304y.txt",
+   "bytes": 9502,
+   "sha256": "84c0896a175d646e9f3788425d189e1d03d134c717752ac3f74948611d0f6e11",
+   "accessed": "2026-10-18",
+   "server_posted": "2023-05-18 14:25"
+  },
+  {
+   "group": "bps_state_monthly_ytd",
+   "file": "st2404y.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st2404y.txt",
+   "bytes": 9533,
+   "sha256": "e8ab9778976680b33b2134a6e03eb27f05a20734db230c6aa1823da8b4fd7e6f",
+   "accessed": "2026-10-18",
+   "server_posted": "2024-05-20 16:34"
+  },
+  {
+   "group": "bps_state_monthly_ytd",
+   "file": "st2504y.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st2504y.txt",
+   "bytes": 9548,
+   "sha256": "69deefa0a8c95ec4f997ad1ce2c64841f6f9a833951d2cf48b36a3a784642641",
+   "accessed": "2026-10-18",
+   "server_posted": "2025-06-25 16:30"
+  },
+  {
+   "group": "bps_state_monthly_ytd",
+   "file": "st2604y.txt",
+   "url": "https://www2.census.gov/econ/bps/State/st2604y.txt",
+   "bytes": 9537,
+   "sha256": "31a330826b5ee7a5fa078e8584d8667ab9aa5dd4357c4e041b148b5bc01e4b97",
+   "accessed": "2026-10-18",
+   "server_posted": "2026-05-28 07:30"
+  },
+  {
+   "group": "bps_county_annual",
+   "file": "co1990a.txt",
+   "url": "https://www2.census.gov/econ/bps/County/co1990a.txt",
+   "bytes": 596872,
+   "sha256": "4087fbf42c14b986d646096ffddf4c8c139af92e86e2b91974835ac3b3bba056",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:10"
+  },
+  {
+   "group": "bps_county_annual",
+   "file": "co1991a.txt",
+   "url": "https://www2.census.gov/econ/bps/County/co1991a.txt",
+   "bytes": 601034,
+   "sha256": "e43aee14775b2335c61b6897e1fb7b1b0e9fb7ba6920daac9bfd117b52aeeff2",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:10"
+  },
+  {
+   "group": "bps_county_annual",
+   "file": "co1992a.txt",
+   "url": "https://www2.census.gov/econ/bps/County/co1992a.txt",
+   "bytes": 605847,
+   "sha256": "30a45f491a22fa0150c1c4434c63c9c0ad9c4d4b9a5cdcb8aa336990edd570b8",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:10"
+  },
+  {
+   "group": "bps_county_annual",
+   "file": "co1993a.txt",
+   "url": "https://www2.census.gov/econ/bps/County/co1993a.txt",
+   "bytes": 609732,
+   "sha256": "050cd38713ddd8ab256780eecaa0b9fd32702296326bf303b33e7c141bc76036",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:10"
+  },
+  {
+   "group": "bps_county_annual",
+   "file": "co1994a.txt",
+   "url": "https://www2.census.gov/econ/bps/County/co1994a.txt",
+   "bytes": 612512,
+   "sha256": "92be827e52a8898d84c8b619d2480bfec1440b0274c66850b9fd7f65c3111faa",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:10"
+  },
+  {
+   "group": "bps_county_annual",
+   "file": "co1995a.txt",
+   "url": "https://www2.census.gov/econ/bps/County/co1995a.txt",
+   "bytes": 610092,
+   "sha256": "8266f95ccb6f85314141566e9d98c7692ee7c037641a420769da16d08d26231f",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:10"
+  },
+  {
+   "group": "bps_county_annual",
+   "file": "co1996a.txt",
+   "url": "https://www2.census.gov/econ/bps/County/co1996a.txt",
+   "bytes": 613175,
+   "sha256": "245e5c9d0c11a63b7b8b0cc3a59279181000534ee99be8ec9f1a923a9aca81ec",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:10"
+  },
+  {
+   "group": "bps_county_annual",
+   "file": "co1997a.txt",
+   "url": "https://www2.census.gov/econ/bps/County/co1997a.txt",
+   "bytes": 611956,
+   "sha256": "a1f90d82ec12605f23c9bb8f33d3978693bc5687bdc2686595573a8407b72fbd",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:10"
+  },
+  {
+   "group": "bps_county_annual",
+   "file": "co1998a.txt",
+   "url": "https://www2.census.gov/econ/bps/County/co1998a.txt",
+   "bytes": 611999,
+   "sha256": "24a4897fddc863165b31e809f62cea067c1142820ea215f77311d0b2971948ae",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:10"
+  },
+  {
+   "group": "bps_county_annual",
+   "file": "co1999a.txt",
+   "url": "https://www2.census.gov/econ/bps/County/co1999a.txt",
+   "bytes": 383165,
+   "sha256": "f8fe24cffb4ab3df1e51d5730d541969877522c4deeec0be2101798ec41d52f3",
+   "accessed": "2026-10-18",
+   "server_posted": "2016-09-30 09:10"
+  },
+  {
+   "group": "fhfa_hpi_state",
+   "file": "hpi_at_state.csv",
+   "url": "https://www.fhfa.gov/hpi/download/quarterly_datasets/hpi_at_state.csv",
+   "bytes": 187977,
+   "sha256": "b6bf3687c230c2ad008657fdb0c2b7489b5f99b6d1193f72c46c68d88df83d90",
+   "accessed": "2026-10-18"
+  },
+  {
+   "group": "hvs_table3",
+   "file": "ann95t3.txt",
+   "url": "https://www.census.gov/housing/hvs/files/annual95/ann95t3.txt",
+   "report": 1995,
+   "bytes": 10315,
+   "sha256": "866f3df5b2d4357b41939934afcb15ba034d6a163c7b49195261916ab059a3c6",
+   "accessed": "2026-10-18",
+   "file_saved": null,
+   "source_date": null,
+   "public_from": "1996-06-01"
+  },
+  {
+   "group": "hvs_table3",
+   "file": "ann96t3.txt",
+   "url": "https://www.census.gov/housing/hvs/files/annual96/ann96t3.txt",
+   "report": 1996,
+   "bytes": 8193,
+   "sha256": "bb92c00ceb4834a77a445b67414e8bd0a13a78113521fee097f20678d834992e",
+   "accessed": "2026-10-18",
+   "file_saved": null,
+   "source_date": null,
+   "public_from": "1997-06-01"
+  },
+  {
+   "group": "hvs_table3",
+   "file": "ann97t3.txt",
+   "url": "https://www.census.gov/housing/hvs/files/annual97/ann97t3.txt",
+   "report": 1997,
+   "bytes": 8743,
+   "sha256": "23d8946e66ea9963ef3192a729cbf5024516937aea139e3cd571c0c097b1bbcf",
+   "accessed": "2026-10-18",
+   "file_saved": null,
+   "source_date": null,
+   "public_from": "1998-06-01"
+  },
+  {
+   "group": "hvs_table3",
+   "file": "ann98t3.txt",
+   "url": "https://www.census.gov/housing/hvs/files/annual98/ann98t3.txt",
+   "report": 1998,
+   "bytes": 10277,
+   "sha256": "db644dadad3718369985fc7a3943a865a1a4926c7594240afe5033df103abdd0",
+   "accessed": "2026-10-18",
+   "file_saved": null,
+   "source_date": null,
+   "public_from": "1999-06-01"
+  },
+  {
+   "group": "hvs_table3",
+   "file": "ann99t3.txt",
+   "url": "https://www.census.gov/housing/hvs/files/annual99/ann99t3.txt",
+   "report": 1999,
+   "bytes": 10726,
+   "sha256": "ee3b59f69be8e74c681b9fa6bbe0cc1a38e165419e9a91e6fd75a9de87ea75fd",
+   "accessed": "2026-10-18",
+   "file_saved": null,
+   "source_date": null,
+   "public_from": "2000-06-01"
+  },
+  {
+   "group": "hvs_table3",
+   "file": "ann00t3.txt",
+   "url": "https://www.census.gov/housing/hvs/files/annual00/ann00t3.txt",
+   "report": 2000,
+   "bytes": 11201,
+   "sha256": "7eea820967fc9ea0b06e2b97b093673382cc445509f685def332072d0f0247b7",
+   "accessed": "2026-10-18",
+   "file_saved": null,
+   "source_date": null,
+   "public_from": "2001-06-01"
+  },
+  {
+   "group": "hvs_table3",
+   "file": "ann01t3.txt",
+   "url": "https://www.census.gov/housing/hvs/files/annual01/ann01t3.txt",
+   "report": 2001,
+   "bytes": 11678,
+   "sha256": "cab0968708c502aa4a0ccb2ec537ad1db4e656da097891dc9d6cfa48e0a6d183",
+   "accessed": "2026-10-18",
+   "file_saved": null,
+   "source_date": null,
+   "public_from": "2002-06-01"
+  },
+  {
+   "group": "hvs_table3",
+   "file": "ann02t3.txt",
+   "url": "https://www.census.gov/housing/hvs/files/annual02/ann02t3.txt",
+   "report": 2002,
+   "bytes": 13202,
+   "sha256": "4eb3294653240a9ec3e318a3bf42ca1e30cf1bc27e162a21302b62b69417f7b6",
+   "accessed": "2026-10-18",
+   "file_saved": null,
+   "source_date": null,
+   "public_from": "2003-06-01"
+  },
+  {
+   "group": "hvs_table3",
+   "file": "ann03t3.txt",
+   "url": "https://www.census.gov/housing/hvs/files/annual03/ann03t3.txt",
+   "report": 2003,
+   "bytes": 14156,
+   "sha256": "92d2cb7d9e8471c805fdef5dc90a43850d49a84a35d1903142c1fda4e076126a",
+   "accessed": "2026-10-18",
+   "file_saved": null,
+   "source_date": null,
+   "public_from": "2004-06-01"
+  },
+  {
+   "group": "hvs_table3",
+   "file": "ann04t3.txt",
+   "url": "https://www.census.gov/housing/hvs/files/annual04/ann04t3.txt",
+   "report": 2004,
+   "bytes": 15101,
+   "sha256": "a89c3c26b008045351bfd5c96bd03f2698f069c60480384436e15e68a266b522",
+   "accessed": "2026-10-18",
+   "file_saved": null,
+   "source_date": null,
+   "public_from": "2005-06-01"
+  },
+  {
+   "group": "hvs_table3",
+   "file": "ann05t3.txt",
+   "url": "https://www.census.gov/housing/hvs/files/annual05/ann05t3.txt",
+   "report": 2005,
+   "bytes": 16459,
+   "sha256": "be449d9650f8adcbbe36bbe32a7a020206cedf7c3e06f7e771ffbf97bd46a5ed",
+   "accessed": "2026-10-18",
+   "file_saved": null,
+   "source_date": null,
+   "public_from": "2006-06-01"
+  },
+  {
+   "group": "hvs_table3",
+   "file": "ann06t3.txt",
+   "url": "https://www.census.gov/housing/hvs/files/annual06/ann06t3.txt",
+   "report": 2006,
+   "bytes": 16475,
+   "sha256": "4c1fe1cc97227f7f2ba8d7035113fcbe02b42b306cf598aa0a24d6642423e468",
+   "accessed": "2026-10-18",
+   "file_saved": null,
+   "source_date": null,
+   "public_from": "2007-06-01"
+  },
+  {
+   "group": "hvs_table3",
+   "file": "ann07t3.txt",
+   "url": "https://www.census.gov/housing/hvs/files/annual07/ann07t3.txt",
+   "report": 2007,
+   "bytes": 17419,
+   "sha256": "1da1c971597f0beec27eca82e661e9db0cc9eaac683c81a04b9746d7a547277c",
+   "accessed": "2026-10-18",
+   "file_saved": null,
+   "source_date": null,
+   "public_from": "2008-06-01"
+  },
+  {
+   "group": "hvs_table3",
+   "file": "ann08t3.xls",
+   "url": "https://www.census.gov/housing/hvs/files/annual08/ann08t3.xls",
+   "report": 2008,
+   "bytes": 193536,
+   "sha256": "81d0afc90e5c40428d9118131abdfd91e77982c1a0a44bb47c1333754b96f00d",
+   "accessed": "2026-10-18",
+   "file_saved": "2009-02-10",
+   "source_date": null,
+   "public_from": "2009-06-01"
+  },
+  {
+   "group": "hvs_table3",
+   "file": "ann09t3.xls",
+   "url": "https://www.census.gov/housing/hvs/files/annual09/ann09t3.xls",
+   "report": 2009,
+   "bytes": 199168,
+   "sha256": "0353c6ff5573951fcdaaa30026d108b828759ccb91e16256965e28ef5ea82a34",
+   "accessed": "2026-10-18",
+   "file_saved": "2010-02-04",
+   "source_date": null,
+   "public_from": "2010-06-01"
+  },
+  {
+   "group": "hvs_table3",
+   "file": "ann10t_3.xls",
+   "url": "https://www.census.gov/housing/hvs/files/annual10/ann10t_3.xls",
+   "report": 2010,
+   "bytes": 196096,
+   "sha256": "2f96d88fcc4717a0fb2535c3b09aeff42b0553c66db7d5ecec2b98f880ca8037",
+   "accessed": "2026-10-18",
+   "file_saved": "2011-01-18",
+   "source_date": null,
+   "public_from": "2011-06-01"
+  },
+  {
+   "group": "hvs_table3",
+   "file": "ann11t_3.xls",
+   "url": "https://www.census.gov/housing/hvs/files/annual11/ann11t_3.xls",
+   "report": 2011,
+   "bytes": 208384,
+   "sha256": "18467aea800f19bfc90a8fa7ad600ecd3689d2a4926d2d9f450937795b4e74dc",
+   "accessed": "2026-10-18",
+   "file_saved": "2012-02-23",
+   "source_date": null,
+   "public_from": "2012-06-01"
+  },
+  {
+   "group": "hvs_table3",
+   "file": "ann12t_3.xls",
+   "url": "https://www.census.gov/housing/hvs/files/annual12/ann12t_3.xls",
+   "report": 2012,
+   "bytes": 208896,
+   "sha256": "d73cb9f850eeeb3be56b625357c84019b4ec43bc73803d7c9b67ea17e96a5d9a",
+   "accessed": "2026-10-18",
+   "file_saved": "2013-02-07",
+   "source_date": null,
+   "public_from": "2013-06-01"
+  },
+  {
+   "group": "hvs_table3",
+   "file": "ann13t_3.xls",
+   "url": "https://www.census.gov/housing/hvs/files/annual13/ann13t_3.xls",
+   "report": 2013,
+   "bytes": 209408,
+   "sha256": "0158dacbbecf1025f4ff433f44f63f14054082f81da43031ebcbb18c59249396",
+   "accessed": "2026-10-18",
+   "file_saved": "2014-02-11",
+   "source_date": null,
+   "public_from": "2014-06-01"
+  },
+  {
+   "group": "hvs_table3",
+   "file": "ann14t_3.xls",
+   "url": "https://www.census.gov/housing/hvs/files/annual14/ann14t_3.xls",
+   "report": 2014,
+   "bytes": 209408,
+   "sha256": "fe05b5493bcfcfa855c4ef4a22b7be7be7c5aaad8bc666aa0888b152efdc6acb",
+   "accessed": "2026-10-18",
+   "file_saved": "2015-02-10",
+   "source_date": null,
+   "public_from": "2015-06-01"
+  },
+  {
+   "group": "hvs_table3",
+   "file": "ann15t_3.xlsx",
+   "url": "https://www.census.gov/housing/hvs/files/annual15/ann15t_3.xlsx",
+   "report": 2015,
+   "bytes": 119111,
+   "sha256": "08fa0bb7f82d01269b45ff5a801e4128a980ab60b14c2277c5a551ddcb81c518",
+   "accessed": "2026-10-18",
+   "file_saved": "2016-02-12",
+   "source_date": null,
+   "public_from": "2016-06-01"
+  },
+  {
+   "group": "hvs_table3",
+   "file": "ann16t_3.xlsx",
+   "url": "https://www.census.gov/housing/hvs/files/annual16/ann16t_3.xlsx",
+   "report": 2016,
+   "bytes": 124572,
+   "sha256": "8c6d266c3186f4d5597734e2e2fb46535a21129f8cc2c571de57bb25d7ce0493",
+   "accessed": "2026-10-18",
+   "file_saved": "2017-02-15",
+   "source_date": null,
+   "public_from": "2017-06-01"
+  },
+  {
+   "group": "hvs_table3",
+   "file": "ann17t_3.xlsx",
+   "url": "https://www.census.gov/housing/hvs/files/annual17/ann17t_3.xlsx",
+   "report": 2017,
+   "bytes": 124834,
+   "sha256": "20373d1f99c3671108f0adf901f7c39ecf01f63600c2bb67f713aeb6bda06d09",
+   "accessed": "2026-10-18",
+   "file_saved": "2018-02-08",
+   "source_date": "2018-02-27",
+   "public_from": "2018-06-01"
+  },
+  {
+   "group": "hvs_table3",
+   "file": "ann18t_3.xlsx",
+   "url": "https://www.census.gov/housing/hvs/files/annual18/ann18t_3.xlsx",
+   "report": 2018,
+   "bytes": 124375,
+   "sha256": "943146eaf9f401aae2e2fb3ea893a36a3c377e2515e9cf2ac642ca98166cee34",
+   "accessed": "2026-10-18",
+   "file_saved": "2019-02-19",
+   "source_date": "2019-04-04",
+   "public_from": "2019-06-01"
+  },
+  {
+   "group": "hvs_table3",
+   "file": "ann19t_3.xlsx",
+   "url": "https://www.census.gov/housing/hvs/files/annual19/ann19t_3.xlsx",
+   "report": 2019,
+   "bytes": 124122,
+   "sha256": "260d3f4222ef15bb4aa8a4177d77b220718a3eae60bbf86486a3b4c2877fdd0d",
+   "accessed": "2026-10-18",
+   "file_saved": "2020-01-21",
+   "source_date": "2020-03-10",
+   "public_from": "2020-06-01"
+  },
+  {
+   "group": "hvs_table3",
+   "file": "ann20t_3.xlsx",
+   "url": "https://www.census.gov/housing/hvs/files/annual20/ann20t_3.xlsx",
+   "report": 2020,
+   "bytes": 125683,
+   "sha256": "1c2026537ae2cf529024e576579bd15f3f609f33a785e4c4deaeb902e467e839",
+   "accessed": "2026-10-18",
+   "file_saved": "2021-02-09",
+   "source_date": "2021-03-09",
+   "public_from": "2021-06-01"
+  },
+  {
+   "group": "hvs_table3",
+   "file": "ann21t_3.xlsx",
+   "url": "https://www.census.gov/housing/hvs/files/annual21/ann21t_3.xlsx",
+   "report": 2021,
+   "bytes": 126166,
+   "sha256": "f75690b0c510258e2384e4c17d7cf13315d7c1b70dd3740607baf0dc31e3ed31",
+   "accessed": "2026-10-18",
+   "file_saved": "2022-02-22",
+   "source_date": "2022-03-15",
+   "public_from": "2022-06-01"
+  },
+  {
+   "group": "hvs_table3",
+   "file": "ann22t_3.xlsx",
+   "url": "https://www.census.gov/housing/hvs/files/annual22/ann22t_3.xlsx",
+   "report": 2022,
+   "bytes": 126431,
+   "sha256": "27ede339e06d139da3628244a5ff4cff1879090d140a7f0ccb4c963c618ace2e",
+   "accessed": "2026-10-18",
+   "file_saved": "2023-02-08",
+   "source_date": "2023-03-15",
+   "public_from": "2023-06-01"
+  },
+  {
+   "group": "hvs_table3",
+   "file": "ann23t_3.xlsx",
+   "url": "https://www.census.gov/housing/hvs/files/annual23/ann23t_3.xlsx",
+   "report": 2023,
+   "bytes": 129870,
+   "sha256": "77ae5896d2779c66a366efb4e07de2b0aadf5331fcb5fa0ca833bac59957edaa",
+   "accessed": "2026-10-18",
+   "file_saved": "2024-02-06",
+   "source_date": "2024-03-12",
+   "public_from": "2024-06-01"
+  },
+  {
+   "group": "hvs_table3",
+   "file": "ann24t_3.xlsx",
+   "url": "https://www.census.gov/housing/hvs/files/annual24/ann24t_3.xlsx",
+   "report": 2024,
+   "bytes": 130216,
+   "sha256": "8a4dcfd67078c609650027042d9bc78ce8089163b1d19f2a0f102bba0b0942d9",
+   "accessed": "2026-10-18",
+   "file_saved": "2025-03-12",
+   "source_date": "2025-03-18",
+   "public_from": "2025-06-01"
+  },
+  {
+   "group": "hvs_table3",
+   "file": "ann25t_3.xlsx",
+   "url": "https://www.census.gov/housing/hvs/files/annual25/ann25t_3.xlsx",
+   "report": 2025,
+   "bytes": 129855,
+   "sha256": "9e9e2faa07b0636fb0fee4c0325c3d594f6023825761b2c87dced70d7f1ff5e9",
+   "accessed": "2026-10-18",
+   "file_saved": "2026-03-03",
+   "source_date": "2026-03-24",
+   "public_from": "2026-06-01"
+  },
+  {
+   "group": "treasury_daily",
+   "file": "daily_treasury_yield_curve_1990.csv",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/1990/all?type=daily_treasury_yield_curve&field_tdr_date_value=1990&page&_format=csv",
+   "bytes": 14069,
+   "sha256": "d8d5e4bb7ae2f13ccf03a7f50537723a4a5a37e2ebe85da3e32f53328c411d18",
+   "accessed": "2026-10-18"
+  },
+  {
+   "group": "treasury_daily",
+   "file": "daily_treasury_yield_curve_1991.csv",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/1991/all?type=daily_treasury_yield_curve&field_tdr_date_value=1991&page&_format=csv",
+   "bytes": 14069,
+   "sha256": "d52d81bd96f5e02d8b7a74384d568eaafe36c2a067272e0840c5ea4022c1d4d4",
+   "accessed": "2026-10-18"
+  },
+  {
+   "group": "treasury_daily",
+   "file": "daily_treasury_yield_curve_1992.csv",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/1992/all?type=daily_treasury_yield_curve&field_tdr_date_value=1992&page&_format=csv",
+   "bytes": 14125,
+   "sha256": "13fb485ff7085d1c8afb70b3bb6fd7fe7c728f7b672a9c1844d7e9e6d26827f9",
+   "accessed": "2026-10-18"
+  },
+  {
+   "group": "treasury_daily",
+   "file": "daily_treasury_yield_curve_1993.csv",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/1993/all?type=daily_treasury_yield_curve&field_tdr_date_value=1993&page&_format=csv",
+   "bytes": 14575,
+   "sha256": "c5482e2e88fa8256eb513600c44fbcb8bd317e061a840a429676f4d1330cea3d",
+   "accessed": "2026-10-18"
+  },
+  {
+   "group": "treasury_daily",
+   "file": "daily_treasury_yield_curve_1994.csv",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/1994/all?type=daily_treasury_yield_curve&field_tdr_date_value=1994&page&_format=csv",
+   "bytes": 15266,
+   "sha256": "cea2fce245f7a1be83395a82c4f56e146d2074909255930226551170bf25de18",
+   "accessed": "2026-10-18"
+  },
+  {
+   "group": "treasury_daily",
+   "file": "daily_treasury_yield_curve_1995.csv",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/1995/all?type=daily_treasury_yield_curve&field_tdr_date_value=1995&page&_format=csv",
+   "bytes": 15327,
+   "sha256": "5815b05e0575a6220d84666346c56bc1fa39d0a4212b89bf0f50a3c09579de15",
+   "accessed": "2026-10-18"
+  },
+  {
+   "group": "treasury_daily",
+   "file": "daily_treasury_yield_curve_1996.csv",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/1996/all?type=daily_treasury_yield_curve&field_tdr_date_value=1996&page&_format=csv",
+   "bytes": 15449,
+   "sha256": "656992cb54c922745bb7ccf11a57a3dd5fe2f1653f7d8127d04d25f3e3aaa674",
+   "accessed": "2026-10-18"
+  },
+  {
+   "group": "treasury_daily",
+   "file": "daily_treasury_yield_curve_1997.csv",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/1997/all?type=daily_treasury_yield_curve&field_tdr_date_value=1997&page&_format=csv",
+   "bytes": 15327,
+   "sha256": "3653e22f12846593dc6e0d95a7518acfc2d2f6dd89ec83cc82e2ebeb4586b833",
+   "accessed": "2026-10-18"
+  },
+  {
+   "group": "treasury_daily",
+   "file": "daily_treasury_yield_curve_1998.csv",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/1998/all?type=daily_treasury_yield_curve&field_tdr_date_value=1998&page&_format=csv",
+   "bytes": 15327,
+   "sha256": "3861b3be824744c1c6c616224fd1b87054dfcf2e8106c7551a589b5fedeb7f4a",
+   "accessed": "2026-10-18"
+  },
+  {
+   "group": "treasury_daily",
+   "file": "daily_treasury_yield_curve_1999.csv",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/1999/all?type=daily_treasury_yield_curve&field_tdr_date_value=1999&page&_format=csv",
+   "bytes": 15388,
+   "sha256": "36bff57ac81eb582c68e57479c0ad4fbc4ee090e9028886d49b7f1ce434a5aea",
+   "accessed": "2026-10-18"
+  },
+  {
+   "group": "treasury_daily",
+   "file": "daily_treasury_yield_curve_2000.csv",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2000/all?type=daily_treasury_yield_curve&field_tdr_date_value=2000&page&_format=csv",
+   "bytes": 15388,
+   "sha256": "a8cde4c7a757ac74f7b6257d3778db73a215483002317e19ee9e3f3c524a8a24",
+   "accessed": "2026-10-18"
+  },
+  {
+   "group": "treasury_daily",
+   "file": "daily_treasury_yield_curve_2001.csv",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2001/all?type=daily_treasury_yield_curve&field_tdr_date_value=2001&page&_format=csv",
+   "bytes": 15872,
+   "sha256": "bc48181de2b452d19b159bc12354653f64ce3b119d7072dbf4aa92fa6998799c",
+   "accessed": "2026-10-18"
+  },
+  {
+   "group": "treasury_daily",
+   "file": "daily_treasury_yield_curve_2002.csv",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2002/all?type=daily_treasury_yield_curve&field_tdr_date_value=2002&page&_format=csv",
+   "bytes": 15712,
+   "sha256": "33f84b7c6f50bf3ea0ca4703cb51c8d469bbb93dad92f181d42132b7e2359bf7",
+   "accessed": "2026-10-18"
+  },
+  {
+   "group": "treasury_daily",
+   "file": "daily_treasury_yield_curve_2003.csv",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2003/all?type=daily_treasury_yield_curve&field_tdr_date_value=2003&page&_format=csv",
+   "bytes": 15326,
+   "sha256": "0c255188cf596e5bc42a4e00b9a60649df01fb95a58a3382d7586da83e5cc0e0",
+   "accessed": "2026-10-18"
+  },
+  {
+   "group": "treasury_daily",
+   "file": "daily_treasury_yield_curve_2004.csv",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2004/all?type=daily_treasury_yield_curve&field_tdr_date_value=2004&page&_format=csv",
+   "bytes": 15326,
+   "sha256": "0f0561773c7a3220fe1eded9a7ba0645790e9239fd3cf569158171fedf2dc969",
+   "accessed": "2026-10-18"
+  },
+  {
+   "group": "treasury_daily",
+   "file": "daily_treasury_yield_curve_2005.csv",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2005/all?type=daily_treasury_yield_curve&field_tdr_date_value=2005&page&_format=csv",
+   "bytes": 15326,
+   "sha256": "ecf2ab3d1ca1b6ee8e916fee90474028c2d1221b8d236131621ad58020db0552",
+   "accessed": "2026-10-18"
+  },
+  {
+   "group": "treasury_daily",
+   "file": "daily_treasury_yield_curve_2006.csv",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2006/all?type=daily_treasury_yield_curve&field_tdr_date_value=2006&page&_format=csv",
+   "bytes": 16480,
+   "sha256": "cdbdcd8b32735caa453e00280232ff70c7012c055b7daf7b8cf1d9aaa8c66bfe",
+   "accessed": "2026-10-18"
+  },
+  {
+   "group": "treasury_daily",
+   "file": "daily_treasury_yield_curve_2007.csv",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2007/all?type=daily_treasury_yield_curve&field_tdr_date_value=2007&page&_format=csv",
+   "bytes": 16650,
+   "sha256": "297f6be4059a605b1ec0f266eb7b8467c3d40504a0dd53341746223276e6e6d8",
+   "accessed": "2026-10-18"
+  },
+  {
+   "group": "treasury_daily",
+   "file": "daily_treasury_yield_curve_2008.csv",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2008/all?type=daily_treasury_yield_curve&field_tdr_date_value=2008&page&_format=csv",
+   "bytes": 16638,
+   "sha256": "686db01584dd45f67addc243ee0c42339d491171a0e947c8f88ecac78ee0e9ea",
+   "accessed": "2026-10-18"
+  },
+  {
+   "group": "treasury_daily",
+   "file": "daily_treasury_yield_curve_2009.csv",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2009/all?type=daily_treasury_yield_curve&field_tdr_date_value=2009&page&_format=csv",
+   "bytes": 16584,
+   "sha256": "3c9294cfa71136e1d5330b09a00bf996ecf86c865d593d7ee954d11984a5bdb1",
+   "accessed": "2026-10-18"
+  },
+  {
+   "group": "treasury_daily",
+   "file": "daily_treasury_yield_curve_2010.csv",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2010/all?type=daily_treasury_yield_curve&field_tdr_date_value=2010&page&_format=csv",
+   "bytes": 16672,
+   "sha256": "f973bd3988989d3e408655cbc7fed89faefbaa8a1c111ec313241fb47fc75e2d",
+   "accessed": "2026-10-18"
+  },
+  {
+   "group": "treasury_daily",
+   "file": "daily_treasury_yield_curve_2011.csv",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2011/all?type=daily_treasury_yield_curve&field_tdr_date_value=2011&page&_format=csv",
+   "bytes": 16584,
+   "sha256": "224eaf29d6fe7cbccc746c7a8c845f189cf91424bab43f46ca386a74e98d81f7",
+   "accessed": "2026-10-18"
+  },
+  {
+   "group": "treasury_daily",
+   "file": "daily_treasury_yield_curve_2012.csv",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2012/all?type=daily_treasury_yield_curve&field_tdr_date_value=2012&page&_format=csv",
+   "bytes": 16584,
+   "sha256": "9c889b6e3cb87f40f3760bddb69f05f7525800ac480ef5712b2cf318765fa184",
+   "accessed": "2026-10-18"
+  },
+  {
+   "group": "treasury_daily",
+   "file": "daily_treasury_yield_curve_2013.csv",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2013/all?type=daily_treasury_yield_curve&field_tdr_date_value=2013&page&_format=csv",
+   "bytes": 16584,
+   "sha256": "1e1a98426d9274afcc68467962f9238104db775b8765e48f45ac7488b33ff338",
+   "accessed": "2026-10-18"
+  },
+  {
+   "group": "treasury_daily",
+   "file": "daily_treasury_yield_curve_2014.csv",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2014/all?type=daily_treasury_yield_curve&field_tdr_date_value=2014&page&_format=csv",
+   "bytes": 16584,
+   "sha256": "8d560698e03e4c0d8d22ff8be7f5f7c5c0d472b1e33a22b6a75373a57e84aa0f",
+   "accessed": "2026-10-18"
+  },
+  {
+   "group": "treasury_daily",
+   "file": "daily_treasury_yield_curve_2015.csv",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2015/all?type=daily_treasury_yield_curve&field_tdr_date_value=2015&page&_format=csv",
+   "bytes": 16650,
+   "sha256": "b7665d1ce46d6ed6d08fbda34aae1831de38e274e3c7caed81904042aac9b5bc",
+   "accessed": "2026-10-18"
+  },
+  {
+   "group": "treasury_daily",
+   "file": "daily_treasury_yield_curve_2016.csv",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2016/all?type=daily_treasury_yield_curve&field_tdr_date_value=2016&page&_format=csv",
+   "bytes": 16584,
+   "sha256": "b4d0a8d86e2734bc64d84d9a9824434d841737621582daeac58f13c7129f325c",
+   "accessed": "2026-10-18"
+  },
+  {
+   "group": "treasury_daily",
+   "file": "daily_treasury_yield_curve_2017.csv",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2017/all?type=daily_treasury_yield_curve&field_tdr_date_value=2017&page&_format=csv",
+   "bytes": 16584,
+   "sha256": "56074da7c32103a28cf4ba2bdf5eaa12f98fd49852047aef1a6eb16e64bd6e83",
+   "accessed": "2026-10-18"
+  },
+  {
+   "group": "treasury_daily",
+   "file": "daily_treasury_yield_curve_2018.csv",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2018/all?type=daily_treasury_yield_curve&field_tdr_date_value=2018&page&_format=csv",
+   "bytes": 16978,
+   "sha256": "e8375524a7a8d3e8091bbe7690d0378b9365be09efff5b18b8eefddc25f718d3",
+   "accessed": "2026-10-18"
+  },
+  {
+   "group": "treasury_daily",
+   "file": "daily_treasury_yield_curve_2019.csv",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2019/all?type=daily_treasury_yield_curve&field_tdr_date_value=2019&page&_format=csv",
+   "bytes": 17841,
+   "sha256": "83fc47c17325e222c45fd3a1eb26c69ae01f62d33b793030b4b8b350ca0a290b",
+   "accessed": "2026-10-18"
+  },
+  {
+   "group": "treasury_daily",
+   "file": "daily_treasury_yield_curve_2020.csv",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2020/all?type=daily_treasury_yield_curve&field_tdr_date_value=2020&page&_format=csv",
+   "bytes": 17912,
+   "sha256": "edcf1c8be9622f3cd92eb7de1847aefc3977e2118e2ff9af67f46614a5c306a7",
+   "accessed": "2026-10-18"
+  },
+  {
+   "group": "treasury_daily",
+   "file": "daily_treasury_yield_curve_2021.csv",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2021/all?type=daily_treasury_yield_curve&field_tdr_date_value=2021&page&_format=csv",
+   "bytes": 17912,
+   "sha256": "1be57e49c63a99f6002431a1030c8fbe539b71066c3eaf14f9f58ddc34492cea",
+   "accessed": "2026-10-18"
+  },
+  {
+   "group": "treasury_daily",
+   "file": "daily_treasury_yield_curve_2022.csv",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2022/all?type=daily_treasury_yield_curve&field_tdr_date_value=2022&page&_format=csv",
+   "bytes": 18226,
+   "sha256": "c33cb2758e5e34c2c23b7ab759d18681091860f3f9e5960112859f64f31cd814",
+   "accessed": "2026-10-18"
+  },
+  {
+   "group": "treasury_daily",
+   "file": "daily_treasury_yield_curve_2023.csv",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2023/all?type=daily_treasury_yield_curve&field_tdr_date_value=2023&page&_format=csv",
+   "bytes": 19098,
+   "sha256": "edb7f3904e11dcaa502cdcc03ad9b1b16c893802d166ce9bc5fa1118251249d4",
+   "accessed": "2026-10-18"
+  },
+  {
+   "group": "treasury_daily",
+   "file": "daily_treasury_yield_curve_2024.csv",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2024/all?type=daily_treasury_yield_curve&field_tdr_date_value=2024&page&_format=csv",
+   "bytes": 19098,
+   "sha256": "6775840b76cd7fd41121f61d6f6c60184eca6b2ba49954ec7372c463cbeef34d",
+   "accessed": "2026-10-18"
+  },
+  {
+   "group": "treasury_daily",
+   "file": "daily_treasury_yield_curve_2025.csv",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?type=daily_treasury_yield_curve&field_tdr_date_value=2025&page&_format=csv",
+   "bytes": 20155,
+   "sha256": "cf2fa3da7f160384b63d2ead698532b1d76cd9f789ce4911e2304db85b14e6d5",
+   "accessed": "2026-10-18"
+  },
+  {
+   "group": "treasury_daily",
+   "file": "daily_treasury_yield_curve_2026.csv",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+   "bytes": 16229,
+   "sha256": "b06702248327bb7aa652e3be1d104649bb7cce199bf04c176e4d62a9ff6803d8",
+   "accessed": "2026-10-18"
+  }
+ ]
+}
