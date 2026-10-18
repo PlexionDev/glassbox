@@ -1,0 +1,31 @@
+{
+ "label": "POST-RESULT diagnostic (after E-144 was scored and closed); not part of the registered rule",
+ "cohort": "75_plus_to_85_plus",
+ "states": [
+  "AZ",
+  "FL",
+  "MN",
+  "OH"
+ ],
+ "levels": {
+  "80": {
+   "production_mean": 0.3904,
+   "mean_change": 0.0185,
+   "relative_change": 0.0473,
+   "se_state_clustered_G4": 0.0059,
+   "ratio_change_to_se": 3.12,
+   "registered_tolerance_3pct_absolute": 0.0117,
+   "counties": 257
+  },
+  "50": {
+   "production_mean": 0.2565,
+   "mean_change": 0.0111,
+   "relative_change": 0.0432,
+   "se_state_clustered_G4": 0.0025,
+   "ratio_change_to_se": 4.41,
+   "registered_tolerance_3pct_absolute": 0.0077,
+   "counties": 257
+  }
+ },
+ "reliability": "four clusters: the SE itself is very uncertain (about 3 degrees of freedom); read the ratio as rough"
+}
