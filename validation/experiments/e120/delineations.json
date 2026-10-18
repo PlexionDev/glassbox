@@ -18,7 +18,12 @@
 "2017": "2017-08",
 "2018": "2018-09",
 "2019": "2018-09",
-"2020": "2018-09"
+"2020": "2018-09",
+"2021": "2018-09",
+"2022": "2018-09",
+"2023": "2023-07",
+"2024": "2023-07",
+"2025": "2023-07"
 },
 "production_vintage": "2023-07",
 "files": [
@@ -84,40 +89,40 @@
 },
 {
 "url": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2015/metro/totals/cbsa-est2015-alldata.csv",
+"file": "cbsa-est2015-alldata.csv",
+"cached": true,
 "bytes": 828626,
 "sha256": "861f2c8efee21759f237e07ff0a290db21c7cccc9f3e329ec9950bc91aedb68b",
-"file": "cbsa-est2015-alldata.csv",
-"cached": false,
 "vintage": "2015-07",
 "omb_bulletin": "2015-07",
 "format": "popest"
 },
 {
 "url": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2017/metro/totals/cbsa-est2017-alldata.csv",
+"file": "cbsa-est2017-alldata.csv",
+"cached": true,
 "bytes": 1050011,
 "sha256": "dae72c65f9615059f32e2ebae85dad609020a48651ec67c2a9625e3f98e98f52",
-"file": "cbsa-est2017-alldata.csv",
-"cached": false,
 "vintage": "2017-08",
 "omb_bulletin": "2017-08",
 "format": "popest"
 },
 {
 "url": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2018/metro/totals/cbsa-est2018-alldata.csv",
+"file": "cbsa-est2018-alldata.csv",
+"cached": true,
 "bytes": 1158988,
 "sha256": "9a29f6be0c27f489bd7a60763cb4a9604d83b23d06eaf28d93e7635f1a301690",
-"file": "cbsa-est2018-alldata.csv",
-"cached": false,
 "vintage": "2018-09",
 "omb_bulletin": "2018-09",
 "format": "popest"
 },
 {
 "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2023/metro/totals/cbsa-est2023-alldata.csv",
+"file": "cbsa-est2023-alldata.csv",
+"cached": true,
 "bytes": 608132,
 "sha256": "a15cdfd3c6f1bdfe1430dcdf70ab9fcf039a2c629ff7584be6693e981d434a03",
-"file": "cbsa-est2023-alldata.csv",
-"cached": false,
 "vintage": "2023-07",
 "omb_bulletin": "2023-07",
 "format": "popest"

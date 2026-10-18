@@ -8,12 +8,21 @@ What:   fetch     downloads the OMB metropolitan delineations as published (adap
                   start years 2005-2019, sealed county-years dropped at load) into a state x start-year part, a metro
                   part within it and a county part, with each start year's own delineation (non-metro counties are
                   their state's remainder group) -> validation/experiments/e120/diagnosis.json.
-        (score, retro, headlines, gates: added with the pre-registration.)
+        score     back-test runs, production and candidate, start years 2005-2019 (same data and folds: early permits,
+                  widths leave-one-origin-out from validation/baseline_backtest.json, sealed county-years dropped at
+                  load), with humming cells (coverage at 10-90%) and row quantiles; the candidate also writes its
+                  all-origin pools validation/experiments/e120/pools.json (production values if adopted).
+        retro     the six scored tuning cases as of their dates, today's code without (C0) and with the candidate.
+        headlines PA and NH production runs, before and candidate.
+        humming   `make humming` into outputs/e120/humming_{before,after}/: after = with the candidate's benchmark
+                  table, humming rows and cycle-bias rows swapped in for the run, then restored.
+        gates     the pre-registered rule (E-120 entry of validation/experiments.json) -> validation/experiments/e120/result.json.
 Why:    Paul (2026-10-17): "forecast at metro/state level first, then allocate to counties by their recent shares, so
         shared metro cycles are captured. (Structural, test first.)" The diagnosis says how much error a metro level
         could hold before any candidate is built.
 Usage:  uv run python -m pipeline.e120_metro fetch
         uv run python -m pipeline.e120_metro diagnose [--rows outputs/e120/<production back-test with rows>]
+        uv run python -m pipeline.e120_metro score | retro | headlines | humming | gates
 """
 
 from __future__ import annotations
@@ -58,7 +67,7 @@ def cmd_fetch() -> None:
         "description": "OMB metropolitan statistical area delineations as published (metro counties -> CBSA code), for E-120. Micropolitan and outside-CBSA counties are not listed: they are their state's non-metro remainder group.",
         "source": "U.S. Census Bureau (OMB delineations): metro-micro reference files (2005-2009 list4.txt, metropolitan areas) and Population Estimates CBSA totals files (2013 onward); public domain, 17 U.S.C. 105; https://www.census.gov/about/policies/open-gov/open-data.html",
         "real_time_rule": "a back-test start year uses the latest vintage whose OMB bulletin was out by December 31 of that year",
-        "origin_vintage": {str(o): delin.vintage_for_origin(o) for o in range(2005, 2021)},
+        "origin_vintage": {str(o): delin.vintage_for_origin(o) for o in range(2005, 2026)},
         "production_vintage": PRODUCTION_VINTAGE,
         "files": files,
         "vintages": maps,
@@ -332,15 +341,253 @@ def cmd_diagnose(rows_file: str | None) -> None:
     print(json.dumps({o: v["share"] for o, v in by_origin.items()}))
 
 
+# ----------------------------------------------------------------------------------------------- E-120 candidate run
+
+NAME = "E120"
+CONFIG = "validation/experiments/e120/config.json"
+POOLS = "validation/experiments/e120/pools.json"
+TYPES = ["rural", "suburban", "urban"]
+CASES = ["ca_adu_2017", "mpls_2040_2019", "nh_adu_2017", "houston_lot_size_2013", "portland_rip_2020", "austin_home_2023"]
+SEALED_NEVER = {"grand_rapids_housing_now_2018", "raleigh_missing_middle_2021", "spokane_boca_2022"}
+E058 = [2010, 2011, 2012, 2013, 2014, 2016, 2018, 2019]
+# Gate tolerances (fixed in the pre-registration).
+TOL_BIAS_TYPE = 0.02
+TOL_COVERAGE = 0.02
+TOL_RETRO = 1.05
+TOL_DOWNTURN = 0.05
+
+
+def _bt(origins: list[int], out: Path, extra: list[str], humming: Path | None = None) -> None:
+    cmd = ["node", "cli/baseline-backtest.ts", "--origins", ",".join(map(str, origins)), "--early-permits", EP, "--calibrate-from", CAL, "--loo",
+           "--rows", "yes", "--row-decimals", "3", "--row-quantiles", "--statewide-pairs", "--out", str(out.relative_to(ROOT)), *extra]
+    if humming:
+        cmd += ["--humming-rows", str(humming.relative_to(ROOT))]
+    p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+    if p.returncode:
+        raise SystemExit(f"back-test failed: {' '.join(cmd)}\n{p.stderr[-3000:]}")
+
+
+def cmd_score() -> None:
+    from concurrent.futures import ThreadPoolExecutor
+    OUT.mkdir(parents=True, exist_ok=True)
+    jobs = [("prod", []), (NAME, ["--metro-first", CONFIG, "--write-metro-pools", POOLS])]
+    with ThreadPoolExecutor(2) as ex:
+        list(ex.map(lambda j: _bt(ORIGINS, OUT / f"bt_{j[0]}.json", j[1], OUT / f"hum_{j[0]}.json"), jobs))
+
+
+def _retro_one(case_id: str, name: str) -> dict:
+    from pipeline.retrocast import extract, interval_score, load_case, run_command
+    assert case_id in CASES and case_id not in SEALED_NEVER
+    case = load_case(case_id)
+    run_dir = OUT / "retro" / name / case_id
+    run_dir.mkdir(parents=True, exist_ok=True)
+    cmd = run_command(case, ROOT / f"data/asof/{case_id}", run_dir, ROOT / f"validation/retrocasts/{case_id}")
+    if name == NAME:
+        cmd += ["--baseline-metro", POOLS]
+    p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+    if p.returncode not in (0, 2):
+        raise SystemExit(f"{case_id} {name}: run failed\n{p.stderr or p.stdout}")
+    run = json.loads((run_dir / f"run_{case['state']}.json").read_text())
+    q = extract(run, case["forecast"])
+    y = float(json.loads((ROOT / f"validation/retrocasts/{case_id}/score.json").read_text())["actual"])  # no outcome loaded again
+    return {"case": case_id, "candidate": name, "q": {k: q[k] for k in ("p10", "p50", "p90")}, "actual": y, "interval_score": round(interval_score(q, y), 1),
+            "is_over_actual": round(interval_score(q, y) / y, 4), "log_error": round(math.log((y + 1) / (q["p50"] + 1)), 4),
+            "inside_80": q["p10"] <= y <= q["p90"], "run_id": run["run_id"]}
+
+
+def cmd_retro() -> None:
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(4) as ex:
+        res = list(ex.map(lambda j: _retro_one(*j), [(c, n) for n in ["C0", NAME] for c in CASES]))
+    (OUT / "retro.json").write_text(json.dumps(res, indent=1))
+
+
+def cmd_headlines() -> None:
+    from concurrent.futures import ThreadPoolExecutor
+    def one(j):
+        name, s = j
+        cmd = ["node", "cli/run.ts", "--state", s, "--sensitivity", "skip", "--out-dir", f"outputs/e120/headline_{name}"]
+        if name == NAME:
+            cmd += ["--baseline-metro", POOLS]
+        p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+        if p.returncode not in (0, 2):
+            raise SystemExit(p.stderr)
+    with ThreadPoolExecutor(4) as ex:
+        list(ex.map(one, [(n, s) for n in ["before", NAME] for s in ["42", "33"]]))
+
+
+SWAP = ["validation/baseline_benchmarks.json", "validation/baseline_humming_rows.json", "validation/baseline_cycle_bias.json"]
+
+
+def cmd_humming() -> None:
+    """Humming scorecard before (committed inputs) and after (the candidate's back-test files swapped in, then restored)."""
+    OUT.mkdir(parents=True, exist_ok=True)
+    def hum(dest: str) -> None:
+        p = subprocess.run(["uv", "run", "--frozen", "python", "-m", "pipeline.humming", "--out-dir", dest], cwd=ROOT, capture_output=True, text=True)
+        if p.returncode:
+            raise SystemExit(p.stderr[-3000:])
+    hum("outputs/e120/humming_before")
+    # The candidate's files, by the commands that wrote the committed ones (cli/baseline-backtest.ts header; pipeline/cycle_bias.py).
+    bench, hrows, cyc_rows = OUT / "cand_baseline_benchmarks.json", OUT / "cand_baseline_humming_rows.json", OUT / "cand_cycle_rows.json"
+    common = ["--early-permits", EP, "--exclude-sealed", "--calibrate-from", CAL, "--loo", "--metro-first", CONFIG]
+    for cmd in (["node", "cli/baseline-backtest.ts", "--origins", ",".join(map(str, E058)), *common, "--rows", "no", "--out", str(bench.relative_to(ROOT)), "--humming-rows", str(hrows.relative_to(ROOT))],
+                ["node", "cli/baseline-backtest.ts", "--origins", ",".join(map(str, range(2005, 2021))), *common, "--rows", "yes", "--row-decimals", "6", "--out", str(cyc_rows.relative_to(ROOT))]):
+        p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+        if p.returncode:
+            raise SystemExit(p.stderr[-3000:])
+    saved = {f: (ROOT / f).read_bytes() for f in SWAP}
+    try:
+        (ROOT / SWAP[0]).write_bytes(bench.read_bytes())
+        h = json.loads(hrows.read_text())
+        h["main_output"] = SWAP[0]  # the swapped-in table is the file the rows were written with (same bytes)
+        (ROOT / SWAP[1]).write_text(json.dumps(h) + "\n")
+        p = subprocess.run(["uv", "run", "--frozen", "python", "-m", "pipeline.cycle_bias", "--rows", str(cyc_rows.relative_to(ROOT))], cwd=ROOT, capture_output=True, text=True)
+        if p.returncode:
+            raise SystemExit(p.stderr[-3000:] + p.stdout[-2000:])
+        hum("outputs/e120/humming_after")
+        for f in SWAP:
+            (OUT / "humming_after" / Path(f).name).write_bytes((ROOT / f).read_bytes())
+    finally:
+        for f, b in saved.items():
+            (ROOT / f).write_bytes(b)
+
+
+def clustered(d: list[float], g: list[str]) -> tuple[float, float]:
+    n = len(d)
+    m = sum(d) / n
+    sums: dict[str, float] = defaultdict(float)
+    for x, k in zip(d, g):
+        sums[k] += x - m
+    G = len(sums)
+    return m, math.sqrt(G / (G - 1) * sum(v * v for v in sums.values())) / n
+
+
+def bias_reduction(prod: list[dict], new: list[dict], reps: int = 2000, seed: int = 105) -> dict:
+    """|median signed error| reduction, production minus candidate; SE = SD over state-block bootstrap resamples."""
+    key = lambda r: (r["o"], r["g"])
+    nb = {key(r): r for r in new}
+    pairs = [(le(r["a"], r["m"]), le(nb[key(r)]["a"], nb[key(r)]["m"]), r["s"]) for r in prod if key(r) in nb]
+    red = lambda ps: abs(st.median(p[0] for p in ps)) - abs(st.median(p[1] for p in ps))
+    by_s: dict[str, list] = defaultdict(list)
+    for p in pairs:
+        by_s[p[2]].append(p)
+    states = sorted(by_s)
+    rng = random.Random(seed)
+    boots = sorted(red([p for s in (rng.choice(states) for _ in states) for p in by_s[s]]) for _ in range(reps))
+    return {"production": round(st.median(p[0] for p in pairs), 4), "candidate": round(st.median(p[1] for p in pairs), 4),
+            "reduction": round(red(pairs), 4), "bootstrap_se": round(st.pstdev(boots), 4), "n": len(pairs)}
+
+
+def _paired(prod: list[dict], new: list[dict], f) -> dict:
+    """Production minus candidate of a per-row score f(row) (> 0 = candidate better); SE clustered by state."""
+    key = lambda r: (r["o"], r["g"])
+    nb = {key(r): r for r in new}
+    ps = [(f(r) - f(nb[key(r)]), r["s"]) for r in prod if key(r) in nb]
+    m, se = clustered([p[0] for p in ps], [p[1] for p in ps])
+    return {"production_minus_candidate": round(m, 4), "se_clustered_by_state": round(se, 4), "n": len(ps)}
+
+
+def _state_rows(h: dict) -> list[dict]:
+    cols = h["state_columns"]
+    return [dict(zip(cols, r)) for r in h["state_rows"]]
+
+
+def _metrics(bt: dict, h: dict) -> dict:
+    rows = bt["rows"]
+    lev = h["levels"]
+    i80, i50 = lev.index(0.8), lev.index(0.5)
+    cells = h["cells"]
+    srows = _state_rows(h)
+    sub = lambda os_: [r for r in rows if r["o"] in os_]
+    smae = lambda f: st.mean(abs(le(r["a"], r[f])) for r in srows)
+    return {
+        "bias": {"pooled_2005_2019": round(st.median(le(r["a"], r["m"]) for r in rows), 4),
+                 "bust_2005_2009": round(st.median(le(r["a"], r["m"]) for r in sub(BUST)), 4),
+                 "expansion_2010_2019": round(st.median(le(r["a"], r["m"]) for r in sub(EXPANSION)), 4),
+                 "by_type": {t: round(st.median(le(r["a"], r["m"]) for r in rows if r["t"] == t), 4) for t in TYPES}},
+        "county_mae": round(st.mean(abs(le(r["a"], r["m"])) for r in rows), 4),
+        "county_mae_last3": round(st.mean(abs(le(r["a"], r["last3"])) for r in rows), 4),
+        "county_skill_vs_last3": bt["all"]["vs_model"]["last3"]["mean_abs_log_error"],
+        "statewide_mae": round(smae("p50"), 4), "statewide_mae_last1": round(smae("last1"), 4),
+        "statewide_skill_vs_last1": bt["statewide"]["vs_model_mean_abs_log_error"]["last1"],
+        "coverage": {"county_80": cells["county|total|all"]["coverage"][i80], "county_50": cells["county|total|all"]["coverage"][i50],
+                     "statewide_80": cells["state|total|all"]["coverage"][i80], "statewide_50": cells["state|total|all"]["coverage"][i50]},
+        "county_interval_score_80": bt["all"]["forecasters"]["model"]["interval_score_80"],
+        "rows": len(rows), "state_rows": len(srows),
+    }
+
+
+def cmd_gates() -> None:
+    load = lambda f: json.loads((OUT / f).read_text())
+    bp, bc, hp, hc = load("bt_prod.json"), load(f"bt_{NAME}.json"), load("hum_prod.json"), load(f"hum_{NAME}.json")
+    for b in (bp, bc):
+        if b["settings"]["origins"] != ORIGINS or not b["settings"]["sealed_excluded"]:
+            raise SystemExit("back-test files not written by `score`")
+    mp, mc = _metrics(bp, hp), _metrics(bc, hc)
+    sub = lambda rows, os_: [r for r in rows if r["o"] in os_]
+    br = {k: bias_reduction(sub(bp["rows"], os_), sub(bc["rows"], os_)) for k, os_ in [("pooled_2005_2019", ORIGINS), ("bust_2005_2009", BUST), ("expansion_2010_2019", EXPANSION)]}
+    county = _paired(bp["rows"], bc["rows"], lambda r: abs(le(r["a"], r["m"])))
+    sp = {(r["o"], r["s"]): r for r in _state_rows(hp)}
+    sc = {(r["o"], r["s"]): r for r in _state_rows(hc)}
+    ks = sorted(set(sp) & set(sc))
+    sd, sse = clustered([abs(le(sp[k]["a"], sp[k]["p50"])) - abs(le(sc[k]["a"], sc[k]["p50"])) for k in ks], [k[1] for k in ks])
+    if any(sp[k]["a"] != sc[k]["a"] for k in ks):
+        raise SystemExit("statewide actuals differ between the runs")
+    down = _paired(sub(bp["rows"], BUST), sub(bc["rows"], BUST), lambda r: abs(le(r["a"], r["m"])))
+    retro = json.loads((OUT / "retro.json").read_text())
+    c0 = {r["case"]: r for r in retro if r["candidate"] == "C0"}
+    cr = {r["case"]: r for r in retro if r["candidate"] == NAME}
+    is0, is1 = st.mean(c0[k]["is_over_actual"] for k in CASES), st.mean(cr[k]["is_over_actual"] for k in CASES)
+    left = [k for k in CASES if c0[k]["inside_80"] and not cr[k]["inside_80"]]
+    cov = lambda m, k, c: abs(m["coverage"][k] - c)
+    gates = {
+        "T1_pooled_bias_reduced_by_1se": br["pooled_2005_2019"]["reduction"] > br["pooled_2005_2019"]["bootstrap_se"],
+        "T2_bust_bias_reduced_by_1se": br["bust_2005_2009"]["reduction"] > br["bust_2005_2009"]["bootstrap_se"],
+        "T3_expansion_bias_reduced_by_1se": br["expansion_2010_2019"]["reduction"] > br["expansion_2010_2019"]["bootstrap_se"],
+        "T4_county_skill_vs_last3_improves_by_1se": county["production_minus_candidate"] > county["se_clustered_by_state"],
+        "T5_state_skill_vs_last1_improves_by_1se": sd > sse,
+        "N1_coverage_80_no_worse_than_production_plus_0_02": all(cov(mc, k, 0.8) <= cov(mp, k, 0.8) + TOL_COVERAGE for k in ("county_80", "statewide_80")),
+        "N2_coverage_50_no_worse_than_production_plus_0_02": all(cov(mc, k, 0.5) <= cov(mp, k, 0.5) + TOL_COVERAGE for k in ("county_50", "statewide_50")),
+        "N3_bias_by_type_no_worse_than_production_plus_0_02": all(abs(mc["bias"]["by_type"][t]) <= abs(mp["bias"]["by_type"][t]) + TOL_BIAS_TYPE for t in TYPES),
+        "N4_retrocasts_within_1_05x_none_leaves_range": is1 <= TOL_RETRO * is0 and not left,
+        "N5_downturn_county_mae_not_worse_than_0_05": -down["production_minus_candidate"] <= TOL_DOWNTURN,
+    }
+    heads = {}
+    for n in ["before", NAME]:
+        for s_ in ["42", "33"]:
+            run = json.loads((OUT / f"headline_{n}/run_{s_}.json").read_text())
+            b = run["baseline"]["five_year_total"]
+            heads[f"{n}_{s_}"] = {"run_id": run["run_id"], "baseline": {k: round(b[k]) for k in ("p10", "p50", "p90")}}
+    def hum(d: str) -> dict:
+        h = json.loads((OUT / d / "humming.json").read_text())
+        return {"summary": h.get("summary"), **{str(c.get("id", i)): {"status": c.get("status"), "parts": [[pp.get("part"), pp.get("status")] for pp in c.get("parts", []) if isinstance(pp, dict)]}
+                                                 for i, c in enumerate(h.get("criteria", []))}}
+    res = {"id": "E-120", "decision_record": "D-154", "candidate": "metro-first: aggregates (metro area inside a state; non-metro remainder) by the baseline's method, allocated by pooled shares with out-of-sample share noise",
+           "pools": json.loads((ROOT / POOLS).read_text()) | {"share_errors": "(in pools.json)", "group_errors": "(in pools.json)"},
+           "fold_k": bc["settings"].get("metro_first", {}).get("k_by_origin"),
+           "production": mp, "candidate": mc, "bias_reduction": br, "county_mae_change": county,
+           "statewide_mae_change": {"production_minus_candidate": round(sd, 4), "se_clustered_by_state": round(sse, 4), "n": len(ks)},
+           "downturn_2005_2009_county_mae_change": down,
+           "retrocasts": {"C0": list(c0.values()), NAME: list(cr.values()), "mean_is_over_actual": {"C0": round(is0, 4), NAME: round(is1, 4), "ratio": round(is1 / is0, 4), "left_80_range": left}},
+           "headlines_pa_nh_five_year": heads,
+           "humming": {"before": hum("humming_before"), "after": hum("humming_after")} if (OUT / "humming_after/humming.json").exists() else None,
+           "gates": gates, "passes_all": all(gates.values())}
+    res["decision"] = "ADOPT" if res["passes_all"] else "REJECT: production unchanged"
+    VAL.mkdir(parents=True, exist_ok=True)
+    (VAL / "result.json").write_text(json.dumps(res, indent=1, default=str) + "\n")
+    print(json.dumps({k: res[k] for k in ("production", "candidate", "bias_reduction", "county_mae_change", "statewide_mae_change", "downturn_2005_2009_county_mae_change", "gates", "headlines_pa_nh_five_year")}, indent=1))
+    print(json.dumps(res["retrocasts"]["mean_is_over_actual"]), res["decision"])
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["fetch", "diagnose"])
+    ap.add_argument("cmd", choices=["fetch", "diagnose", "score", "retro", "headlines", "humming", "gates"])
     ap.add_argument("--rows")
     a = ap.parse_args()
-    if a.cmd == "fetch":
-        cmd_fetch()
-    else:
+    if a.cmd == "diagnose":
         cmd_diagnose(a.rows)
+    else:
+        {"fetch": cmd_fetch, "score": cmd_score, "retro": cmd_retro, "headlines": cmd_headlines, "humming": cmd_humming, "gates": cmd_gates}[a.cmd]()
     return 0
 
 
