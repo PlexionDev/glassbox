@@ -12,8 +12,8 @@ import { useAnswers, useStateIndex } from "./useAnswers.ts";
 
 const ECONOMY_DETAIL: Record<Economy, string> = {
   typical: "Rates, costs and demand as in the run's central simulated futures.",
-  expansion: "Simulated futures with stronger demand and credit.",
-  downturn: "Simulated futures with weaker demand and tighter credit.",
+  expansion: "Simulated futures with stronger demand and credit. There is no expansion stress path.",
+  downturn: "Simulated futures with weaker demand and tighter credit. Downturn includes the recession stress path (E-043), a stress assumption, not a fitted relationship.",
 };
 
 function Option({ name, checked, disabled = false, onChange, title, detail }: { name: string; checked: boolean; disabled?: boolean; onChange: () => void; title: string; detail?: string }) {

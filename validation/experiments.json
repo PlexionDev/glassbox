@@ -4585,11 +4585,23 @@
    "disclosures": "The stress path is judgment-set (E-032/E-043), not a historical period or a fitted relationship; the label says so. Shifting the two credit draws by +0.02 rather than pinning them (as the stress test does) is a registered choice made here, before any run, to keep the run's uncertainty. Masked states: run, checked pass/fail only; no output read or shown.",
    "registered": "2026-10-18",
    "decisions": "D-173",
-   "decision": "pending",
-   "before": {},
-   "after": {},
-   "note": "",
-   "closed": null
+   "decision": "keep",
+   "before": {
+    "basis": "310af46 (E-134 as shipped)",
+    "PA_five_year_P50": "typical 138,620 / expansion 180,638 / downturn 77,819; ADU 3,655, MM 6,536, TOD 12,118 under all three; parking 2,272 / 3,014 / 1,320; fee 7,392 / 9,629 / 4,148",
+    "NH_five_year_P50": "typical 26,678 / 33,752 / 14,837; ADU 25, MM 914, TOD 70 under all three; parking 301 / 384 / 162; fee 1,167 / 1,481 / 646"
+   },
+   "after": {
+    "S1": "runs without --economy equal before except run_id and model_code_sha256; make golden and make golden-ci match, no ACCEPT: pass",
+    "S2": "typical and expansion entries and runs identical; downturn baseline, parking, fee and fee companion identical: pass",
+    "S3": "downturn ADU < typical; MM, TOD <= typical: pass",
+    "S4": "headline = entry, blocks identical across runs, ADU/MM/TOD same under typical and expansion, parking/fee ordered, P10<=P50<=P90, label verbatim: pass",
+    "PA_downturn": "ADU 2,787 (1,480-4,916); MM 3,734 (1,544-6,920); TOD 8,296 (2,453-16,517); baseline, parking, fee unchanged",
+    "NH_downturn": "ADU 19 (11-36); MM 506 (194-1,009); TOD 47 (14-93); baseline, parking, fee unchanged",
+    "masked": "WA, NC, MI, MT pass (pass/fail only, D-157)"
+   },
+   "note": "ADOPTED (all registered checks pass). Amendments to the registered wording: (1) the refusal of --set on the stress settings, --demand-shock and --credit-shock applies to every --economy run, not only downturn, because every --economy run computes the downturn entry (typical and expansion runs with those flags, which ran under E-134, now stop with an error); (2) the registration said the sensitivity panel is not rerun under the stress; instead a downturn run's tornado, its variance shares and the decisive-assumption reruns all use the stress, so the panel matches the stressed headline draws (smoke-tested on NH at 500/200 draws: same bars for ADU, parking and fees; missing middle and TOD add a risk-premium bar). Also: the sensitivity cache key carries the condition for expansion and downturn (under E-134 they shared production's key, so whichever ran first wrote the panel the others read; typical and production keys unchanged). Opt-in levers are not stressed (disclosed in the run JSON); the run's demand block reports unstressed absorption (disclosed). Review (code-reviewer: approve with fixes; applied): test key-stripping bug fixed; typical keeps production's cache key; stressed credit draws built lazily (parking and fee tracing unaffected); demand-block disclosure; CLI wording; the checker compares whole blocks and checks typical/expansion carry no stress_path; amendments recorded here and in D-173. After the fixes all 24 after-runs were rerun and S1-S4 rechecked: pass, no number changed; goldens re-run, match.",
+   "closed": "2026-10-18"
   }
  ]
 }

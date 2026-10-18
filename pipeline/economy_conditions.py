@@ -16,7 +16,8 @@ What:   build   Reads the E-108b back-test rows (pipeline/cycle_bias.py COMMAND:
                 M exp(q90) of the uncentred errors; M the row's back-test median): coverage and median error.
         runs    Runs PA and NH and the masked states (D-157: WA, NC, MI, MT; pass/fail only) under each condition and
                 without the flag, and checks G4: the chosen condition's headline equals its block entry, the typical
-                entry equals production, ADU / missing-middle / TOD increments identical across conditions, parking and
+                entry equals production, ADU / missing-middle / TOD increments identical under typical and expansion (E-135:
+                the downturn's carry the E-043 recession stress path), parking and
                 fee P50 ordered downturn < typical < expansion, P10 <= P50 <= P90.
 Why:    Paul (2026-10-18): cycle phase as an explicit condition; Glassbox compares policies under a chosen economy
         (typical, expansion or downturn, built from historical periods); it does not forecast the housing cycle (D-168).
@@ -57,6 +58,15 @@ FRAMING = ("Glassbox compares policies under a chosen economy (typical, expansio
            "it does not forecast the housing cycle.")
 CONDITIONS = ["typical", "expansion", "downturn"]
 SCEN = ["adu_benchmark", "missing_middle_benchmark", "parking_benchmark", "tod_benchmark", "fee_benchmark"]
+# E-135 (D-173): the downturn's ADU, missing-middle and TOD increments carry the E-043 recession stress path.
+INCREMENTS = (
+    "Parking and fee increments (and lever runs that scale baseline draws) are computed on baseline homes and are"
+    " recomputed under each condition. ADU, missing-middle and TOD increments come from eligible lots, pencil "
+    "shares and uptake; they do not read the baseline. Under typical and expansion no condition changes their "
+    "inputs (rates, credit, demand), so they are the same (there is no expansion stress path). Under downturn "
+    "they take the E-043 recession stress path's rates, credit, costs and demand (E-135, D-173): downturn "
+    "includes the recession stress path (E-043), a stress assumption, not a fitted relationship."
+)
 NOT_BASELINE = ["adu_benchmark", "missing_middle_benchmark", "tod_benchmark"]  # increments that do not read the baseline
 ON_BASELINE = ["parking_benchmark", "fee_benchmark"]  # increments computed on baseline homes
 
@@ -159,9 +169,7 @@ def build(rows_path: Path) -> int:
                            "the phase's centred width errors of type t instead of validation/baseline_range_errors.json. Each county's five-year draws "
                            "become M x exp(shift + Q(u)), M the production simulated median and Q the empirical quantile of the width errors: today's "
                            "median carried through the phase's own errors. Rate and channel multipliers then apply as in production. typical: unchanged."),
-        "increments": ("Parking and fee increments (and lever runs that scale baseline draws) are computed on baseline homes and are recomputed under each "
-                       "condition. ADU, missing-middle and TOD increments come from eligible lots, pencil shares and uptake; they do not read the baseline "
-                       "and no condition changes their inputs (rates, credit, demand), so they are the same under every condition."),
+        "increments": INCREMENTS,
         "source_rows": {"command": cyc["command"], "rows_file_sha256": sha, "sealed": sealed, "file_checked_against": CYCLE},
         "conditions": conds,
     }
@@ -220,7 +228,8 @@ def check_state(st: str, draws: str | None) -> tuple[dict, dict]:
     checks["typical_equals_production"] = (_rng(prod["baseline"]["five_year_total"]) == _rng(ent["typical"]["baseline_five_year"])
                                            and all(_rng(inc(prod, k)) == _rng(ent["typical"]["increments_five_year"][k]) for k in SCEN))
     checks["typical_run_equals_production"] = (prod["baseline"] == runs["typical"]["baseline"] and prod["scenarios"] == runs["typical"]["scenarios"])
-    checks["adu_mm_tod_same_under_every_condition"] = all(_rng(ent[c]["increments_five_year"][k]) == _rng(ent["typical"]["increments_five_year"][k]) for c in CONDITIONS for k in NOT_BASELINE)
+    # E-135 (D-173): the same under typical and expansion; the downturn's carry the E-043 recession stress path.
+    checks["adu_mm_tod_same_typical_expansion"] = all(_rng(ent["expansion"]["increments_five_year"][k]) == _rng(ent["typical"]["increments_five_year"][k]) for k in NOT_BASELINE)
     on_base = ON_BASELINE + [k for k in ["fee_companion_documented_fees"] if k in ent["typical"]["increments_five_year"]]
     checks["parking_fee_ordered"] = all(ent["downturn"]["increments_five_year"][k]["p50"] < ent["typical"]["increments_five_year"][k]["p50"] < ent["expansion"]["increments_five_year"][k]["p50"] for k in on_base)
     checks["baseline_ordered"] = ent["downturn"]["baseline_five_year"]["p50"] < ent["typical"]["baseline_five_year"]["p50"] < ent["expansion"]["baseline_five_year"]["p50"]
@@ -301,7 +310,7 @@ def stress_check(st: str) -> tuple[dict, dict]:
     ck["S3_adu_lower"] = p50("downturn", "adu_benchmark") < p50("typical", "adu_benchmark")
     ck["S3_mm_tod_not_higher"] = all(p50("downturn", k) <= p50("typical", k) for k in ["missing_middle_benchmark", "tod_benchmark"])
     blk = {c: a[c]["economy_conditions"] for c in CONDITIONS}
-    same = lambda bl: json.dumps({k: nochosen(v) for k, v in bl["conditions"].items()}, sort_keys=True)
+    same = lambda bl: json.dumps({**{k: v for k, v in bl.items() if k not in ("conditions", "chosen")}, "conditions": {k: nochosen(v) for k, v in bl["conditions"].items()}}, sort_keys=True)
     ck["S4_blocks_identical_across_runs"] = all(same(blk[c]) == same(blk["typical"]) and blk[c]["conditions"][c]["chosen"] for c in CONDITIONS)
     ck["S4_headline_equals_entry"] = all(_rng(a[c]["baseline"]["five_year_total"]) == _rng(ea[c]["baseline_five_year"])
                                          and all(_rng(inc(a[c], k)) == _rng(ea[c]["increments_five_year"][k]) for k in SCEN) for c in CONDITIONS)
@@ -309,6 +318,7 @@ def stress_check(st: str) -> tuple[dict, dict]:
     ck["S4_parking_fee_ordered"] = all(p50("downturn", k) < p50("typical", k) < p50("expansion", k) for k in on_base)
     ranges = [ea[c]["baseline_five_year"] for c in CONDITIONS] + [ea[c]["increments_five_year"][k] for c in CONDITIONS for k in ea[c]["increments_five_year"]]
     ck["S4_p10_le_p50_le_p90"] = all(r["p10"] <= r["p50"] <= r["p90"] for r in ranges)
+    ck["S4_no_stress_path_on_typical_expansion"] = all("stress_path" not in ea[c] for c in ["typical", "expansion"])
     ck["S4_label_verbatim"] = (ea["downturn"].get("stress_path", {}).get("label") == STRESS_LABEL
                                and blk["typical"].get("downturn_stress_path", {}).get("label") == STRESS_LABEL)
     tab = lambda e: {c: {"baseline_five_year": e[c]["baseline_five_year"], **{k: e[c]["increments_five_year"][k] for k in SCEN}} for c in CONDITIONS}

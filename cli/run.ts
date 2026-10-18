@@ -395,6 +395,19 @@ const ECON = ((): { chosen: Economy; f: EconFile; widths: Map<Economy, Map<strin
   return { chosen: e as Economy, f, widths };
 })();
 const ECONOMY: Economy = ECON?.chosen ?? "typical";
+// E-135 (D-173): the downturn is paired with the E-043 recession stress path (pipeline/stress_tests.py
+// STRESSES["recession"]; tests/test_economy_stress.py keeps the two equal) for the mechanisms that do not read the
+// baseline: the ADU benchmark (and its other types), missing middle and TOD. The baseline already carries the historical
+// downturn, so the stress does not touch it (nor the parking and fee increments, computed on baseline homes); the
+// credit shock enters the baseline channel only, so it has no effect here. Expansion has no stress path.
+const DOWNTURN_STRESS = { treasuryShiftPp: -1, riskPremiumUp: 0.02, constructionSpreadUp: 0.02, costToValueDriftPct: 1, jobs: -0.01, lf: -0.005, creditShock: [60, 60] } as const;
+const DOWNTURN_STRESS_LABEL = "downturn includes the recession stress path (E-043), a stress assumption, not a fitted relationship";
+const STRESS_APPLIES_TO = ["adu_benchmark", "adu_types_variant", "missing_middle_benchmark", "tod_benchmark (with its radius and definition variants)"] as const;
+const DOWNTURN_STRESS_IDS = ["treasury_10y_shift_pp", "risk_premium_small_builder", "construction_rate_spread", "cost_to_value_drift_pct"];
+// Every --economy run computes the downturn entry, so none takes its own values for the stress settings.
+if (ECON && ((values.set ?? []).some((x) => DOWNTURN_STRESS_IDS.includes(x.split("=")[0]!)) || values["demand-shock"] || values["credit-shock"])) {
+  throw new Error(`--economy: the downturn sets the E-043 recession stress path itself (E-135); not with --set ${DOWNTURN_STRESS_IDS.join(", ")}, --demand-shock or --credit-shock`);
+}
 const underEconomy = (c: Economy) => `under ${c === "expansion" ? "an" : "a"} ${c} economy`;
 const UNDER = underEconomy(ECONOMY); // every CLI result carries it (E-134)
 const LIVE_DRAWS = 1000; // live recompute; published ranges use the production count (baseline.yaml draws)
@@ -1243,17 +1256,42 @@ async function main(): Promise<void> {
   const feeClassOf = (c: CountyContext): FeeClass => { if (!c.densityClass) throw new Error(`${c.name}: no density class for the fee prior`); return c.densityClass; };
   const countyFees = (p: Draws): Float64Array[] => contexts.map((c) => countyFeeDraws(feePool, c.geoid, stateFips, feeClassOf(c), get(p, `fees_pool_z_${feeClassOf(c)}`)));
   const documentedFees = hasDocumentedFees(feePool, stateFips);
-  const scenarios = (p: Draws, D: number, baseCY: Float64Array[][]) => ({
-    adu: (extra: { countyApproval?: { costFactor: Float64Array; premiumCut: Float64Array }; reportCovered?: boolean } = {}) => (ensureHazards(p, D, "adu"), runAduBenchmark({ counties: contexts, reference: aduRef, treasury10y: treasuryForProjects, years, draws: D, params: p, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(p), localLaw: localAduLaw(p), calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS, transferByType: transferByTypeFor(p), calibrationCredit: calibrationCreditFor(D), priorRate: usePrior ? { urban: get(p, priorIds.urban), "not urban": get(p, priorIds["not urban"]) } : undefined, calibrationShare: detachedShareFor(p), seed, ...(SCORE_WEIGHTS ? { countyWeights: SCORE_WEIGHTS } : {}), ...extra })),
-    middle: () => (ensureHazards(p, D, "middle"), runMissingMiddleBenchmark({ counties: contexts, reference: mmRef, treasury10y: treasuryForProjects, years, draws: D, params: p, minUnits: v(bench, "middle_min_units"), maxUnits: v(bench, "middle_max_units"), feesPerHome: countyFees(p), rateShift: shift0 / 100, costFactor: costFactorMid, premiumShift, ...(MARKET_PARKING ? { marketParking: true } : {}) })),
+  // E-135 (D-173): the downturn's inputs for the mechanisms that do not read the baseline (DOWNTURN_STRESS): rates,
+  // the two credit settings (each draw shifted by the stress's change from today; the California ADU calibration keeps
+  // the unstressed draws, as E-047 does for a stress), costs vs values and demand absorption (the --demand-shock path).
+  type ScenEnv = { treasuryForProjects: number; rateShift: number; costFactor: number; premiumShift: number; absorption: (Float64Array | undefined)[]; credit: (p: Draws) => Draws };
+  const downturnEnv: ScenEnv | undefined = ECON ? (() => {
+    const S = DOWNTURN_STRESS;
+    const shiftS = shift0 + S.treasuryShiftPp;
+    const up: [string, number][] = [["risk_premium_small_builder", S.riskPremiumUp], ["construction_rate_spread", S.constructionSpreadUp]];
+    return {
+      treasuryForProjects: treasury10y + shiftS / 100, rateShift: shiftS / 100, premiumShift: premiumShift + S.riskPremiumUp,
+      costFactor: (1 + S.costToValueDriftPct / 100) ** (conditionsFor(shiftS, S.costToValueDriftPct).yearsToFirstReport + (v(base, "horizon_years") - 1) / 2),
+      absorption: contexts.map((c) => { const d = demandInputs.get(c.geoid); return d ? absorptionDraws({ ...d, jobGrowth: d.jobGrowth + S.jobs, laborForceGrowth: d.laborForceGrowth + S.lf }, demandDrawsP) : c.absorptionDraws; }),
+      credit: (p: Draws) => { const q: Draws = new (p.constructor as new (x: Draws) => Draws)(p); // keeps a traced map traced (E-026)
+      for (const [id, x] of up) q.set(id, Float64Array.from(get(p, id), (y) => y + x)); return q; },
+    };
+  })() : undefined;
+  // The stressed absorption is swapped onto the county contexts for one computation and restored after it.
+  const withEnv = <R>(env: ScenEnv | undefined, f: () => R): R => {
+    if (!env) return f();
+    const keep = contexts.map((c) => c.absorptionDraws);
+    contexts.forEach((c, i) => { c.absorptionDraws = env.absorption[i]; });
+    try { return f(); } finally { contexts.forEach((c, i) => { c.absorptionDraws = keep[i]; }); }
+  };
+  const aduCredit = (p: Draws, D: number, env?: ScenEnv) => env ? { riskPremium: get(p, "risk_premium_small_builder"), constructionSpread: get(p, "construction_rate_spread") } : calibrationCreditFor(D);
+  // env (E-135): the downturn stress for ADU, missing middle and TOD; parking and fees never take it (baseline homes).
+  const scenarios = (p0: Draws, D: number, baseCY: Float64Array[][], env?: ScenEnv) => { const p = p0; let q0: Draws | undefined; const qOf = () => (q0 ??= env ? env.credit(p0) : p0); return {
+    adu: (extra: { countyApproval?: { costFactor: Float64Array; premiumCut: Float64Array }; reportCovered?: boolean } = {}) => withEnv(env, () => { const q = qOf(); return (ensureHazards(q, D, "adu"), runAduBenchmark({ counties: contexts, reference: aduRef, treasury10y: env?.treasuryForProjects ?? treasuryForProjects, years, draws: D, params: q, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(q), localLaw: localAduLaw(q), calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS, transferByType: transferByTypeFor(q), calibrationCredit: aduCredit(p0, D, env), priorRate: usePrior ? { urban: get(q, priorIds.urban), "not urban": get(q, priorIds["not urban"]) } : undefined, calibrationShare: detachedShareFor(q), seed, ...(SCORE_WEIGHTS ? { countyWeights: SCORE_WEIGHTS } : {}), ...extra })); }),
+    middle: () => withEnv(env, () => { const q = qOf(); return (ensureHazards(q, D, "middle"), runMissingMiddleBenchmark({ counties: contexts, reference: mmRef, treasury10y: env?.treasuryForProjects ?? treasuryForProjects, years, draws: D, params: q, minUnits: v(bench, "middle_min_units"), maxUnits: v(bench, "middle_max_units"), feesPerHome: countyFees(q), rateShift: env?.rateShift ?? shift0 / 100, costFactor: env?.costFactor ?? costFactorMid, premiumShift: env?.premiumShift ?? premiumShift, ...(MARKET_PARKING ? { marketParking: true } : {}) })); }),
     parking: () => (ensureHazards(p, D, "own"), runParkingBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p, feesPerHome: countyFees(p) })),
-    tod: (homes = todHomes, market = true) => (ensureHazards(p, D, "midrise"), runTodBenchmark({ counties: contexts, stationAreaHomes: homes, years, draws: D, params: p, anchor: market ? todAnchor : undefined, treasury10y, rateShift: shift0 / 100, costFactor: costFactorMid, premiumShift })),
+    tod: (homes = todHomes, market = true) => withEnv(env, () => { const q = qOf(); return (ensureHazards(q, D, "midrise"), runTodBenchmark({ counties: contexts, stationAreaHomes: homes, years, draws: D, params: q, anchor: market ? todAnchor : undefined, treasury10y, rateShift: env?.rateShift ?? shift0 / 100, costFactor: env?.costFactor ?? costFactorMid, premiumShift: env?.premiumShift ?? premiumShift })); }),
     fees: () => (ensureHazards(p, D, "own"), runFeeBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p, feeBeforePerUnit: feeBefore, cutShare: cut })),
     // Companion (D-054, E-101): the same cut applied to each county's pooled-then-local fee level; run wherever the
     // state has documented (recorded) town fees.
     feesLocal: () => (ensureHazards(p, D, "own"), runFeeBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p, cutShare: cut, scenario: "fee_companion_documented_fees",
       feeBeforePerUnit: countyFees(p) })),
-  });
+  }; };
   // --- Sobol panel (E-061, D-086): precomputed by cli/sobol.ts; this run writes it and exits.
   if (values.sobol) {
     if (pins.length || asOf || REFIT || values.place || values["demand-shock"] || values["credit-shock"] || values.draws || values.live || values["sensitivity-draws"]) throw new Error("--sobol: production settings only (no --set, --as-of, --refit, --place, shocks, --draws, --live or --sensitivity-draws)");
@@ -1604,7 +1642,9 @@ async function main(): Promise<void> {
       .map((x) => { const o = x === variant ? r : run(SINGLE_STAIR_VARIANTS[x], sp, x); return [`mt_sb213_not_below_${x}`, every((d) => o.stateTotalDraws[d]! <= mt.stateTotalDraws[d]! + 1e-9)]; }));
     return { ...r, variant, checks: { ...checks, ...ordering }, others };
   };
-  const main = scenarios(params, draws, baseline.countyYearDraws!);
+  // E-135: a downturn run's own ADU, missing-middle and TOD results carry the stress path (the block's entry equals them).
+  const SC_ENV = ECONOMY === "downturn" ? downturnEnv : undefined;
+  const main = scenarios(params, draws, baseline.countyYearDraws!, SC_ENV);
   // Per-scenario timing: a slider move recomputes one scenario at the live draw count with every input cached.
   const scenarioMs: Record<string, number> = {};
   const timed = <R>(name: string, f: () => R): R => { const t0 = performance.now(); const r = f(); scenarioMs[name] = Math.round(performance.now() - t0); return r; };
@@ -1612,13 +1652,14 @@ async function main(): Promise<void> {
   // ADU other-types variant (D-076, E-053): garage conversions, interior conversions or junior ADUs, attached additions,
   // each with its own size, cost, rent, eligible-lot share and share of California's permits. Never part of the benchmark.
   const TYPE_NAMES = { garage: "garage_conversion", interior: "interior_conversion_or_junior_adu", attached: "attached_addition" } as const;
-  const aduTypes = !typesAllowed ? [] : timed("adu other types", () => (Object.keys(TYPE_NAMES) as (keyof typeof TYPE_NAMES)[]).map((k) => runAduBenchmark({
-    counties: contexts, reference: aduRef, treasury10y: treasuryForProjects, years, draws, params, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(params), localLaw: localAduLaw(params),
-    calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS, transferByType: transferByTypeFor(params), calibrationCredit: calibrationCreditFor(draws), seed,
-    priorRate: usePrior ? { urban: get(params, priorIds.urban), "not urban": get(params, priorIds["not urban"]) } : undefined,
+  const typesParams = SC_ENV ? SC_ENV.credit(params) : params; // E-135: the same mechanism as the benchmark, so the same stress
+  const aduTypes = !typesAllowed ? [] : timed("adu other types", () => withEnv(SC_ENV, () => (Object.keys(TYPE_NAMES) as (keyof typeof TYPE_NAMES)[]).map((k) => runAduBenchmark({
+    counties: contexts, reference: aduRef, treasury10y: SC_ENV?.treasuryForProjects ?? treasuryForProjects, years, draws, params: typesParams, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(typesParams), localLaw: localAduLaw(typesParams),
+    calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS, transferByType: transferByTypeFor(typesParams), calibrationCredit: aduCredit(params, draws, SC_ENV), seed,
+    priorRate: usePrior ? { urban: get(typesParams, priorIds.urban), "not urban": get(typesParams, priorIds["not urban"]) } : undefined,
     variant: { name: TYPE_NAMES[k], sqft: get(params, `adu_types_sqft_${k}`), costRatio: get(params, `adu_types_cost_ratio_${k}`), rentRatio: get(params, `adu_types_rent_ratio_${k}`),
       lotShare: k === "attached" ? new Float64Array(draws).fill(1) : get(params, `adu_types_eligible_${k}`), permitShare: normalizedAduShares(params)[`adu_types_share_${k}`], needsYardRoom: k === "attached" },
-  })));
+  }))));
   const otherTypesDraws = Float64Array.from({ length: draws }, (_, d) => aduTypes.reduce((t, r) => t + r.stateTotalDraws[d]!, 0));
   const allTypesDraws = Float64Array.from(otherTypesDraws, (x, d) => x + adu.stateTotalDraws[d]!);
   const middle = timed("middle", main.middle);
@@ -1638,17 +1679,20 @@ async function main(): Promise<void> {
   // A second ADU run with one assumption moved, as a slider would (hazard and context caches warm).
   const sliderParams: Draws = new Map(params);
   sliderParams.set("adu_ramp_years", new Float64Array(draws).fill(get(params, "adu_ramp_years")[0]! + 0.5));
-  timed("slider: ADU after moving one assumption", () => scenarios(sliderParams, draws, baseline.countyYearDraws!).adu());
+  timed("slider: ADU after moving one assumption", () => scenarios(sliderParams, draws, baseline.countyYearDraws!, SC_ENV).adu());
   const feesLocal = documentedFees ? main.feesLocal() : undefined;
   // E-134 (D-169): with --economy, the three conditions side by side, each with its own baseline and every benchmark's
   // increment (the reform comparison). Parking and fee increments are computed on baseline homes, so they are rerun on
-  // each condition's baseline draws; ADU, missing-middle and TOD increments take no baseline input (scenarios() passes
-  // baseCY to parking and fees only) and no condition changes their inputs, so they are the same draws everywhere.
+  // each condition's baseline draws. ADU, missing-middle and TOD increments take no baseline input (scenarios() passes
+  // baseCY to parking and fees only): under typical and expansion they are the same draws; under downturn they carry the
+  // E-043 recession stress path (E-135, D-173), so they are rerun unless the run's own (headline) results already do.
   const economyOut = ECON ? timed("economy conditions", () => {
     const entry = (c: Economy) => {
       const b = c === ECONOMY ? baseline : runBase(input, draws, params, { economy: c });
       const sc = c === ECONOMY ? undefined : scenarios(params, draws, b.countyYearDraws!);
-      const r = { adu, middle, tod, parking: sc ? sc.parking() : parking, fees: sc ? sc.fees() : fees, feesLocal: sc && documentedFees ? sc.feesLocal() : feesLocal };
+      const stressed = c === "downturn";
+      const st = stressed === (ECONOMY === "downturn") ? undefined : scenarios(params, draws, b.countyYearDraws!, stressed ? downturnEnv : undefined);
+      const r = { adu: st ? st.adu() : adu, middle: st ? st.middle() : middle, tod: st ? st.tod() : tod, parking: sc ? sc.parking() : parking, fees: sc ? sc.fees() : fees, feesLocal: sc && documentedFees ? sc.feesLocal() : feesLocal };
       const list = [r.adu, r.middle, r.parking, r.tod, r.fees, ...(r.feesLocal ? [r.feesLocal] : [])];
       return {
         condition: c, chosen: c === ECONOMY, label: ECON!.f.conditions[c].label, under: underEconomy(c),
@@ -1656,6 +1700,7 @@ async function main(): Promise<void> {
         baseline_five_year: roundRange(b.state.total),
         increments_five_year: Object.fromEntries(list.map((x) => [x.scenario, roundRange(x.state.total)])),
         with_reform_five_year: Object.fromEntries(list.map((x) => [x.scenario, roundRange(range(addDraws(b.stateTotalDraws, x.stateTotalDraws)))])),
+        ...(stressed ? { stress_path: { label: DOWNTURN_STRESS_LABEL, experiment: "E-135", decision: "D-173", applies_to: [...STRESS_APPLIES_TO] } } : {}),
       };
     };
     return {
@@ -1663,7 +1708,16 @@ async function main(): Promise<void> {
       cycle_bias_disclosure: "The baseline ran high in the 2005–2009 bust and low in the 2010s expansion; see D-168.",
       transformation: ECON.f.transformation, increments: ECON.f.increments,
       increment_reads_baseline: { adu_benchmark: false, missing_middle_benchmark: false, parking_benchmark: true, tod_benchmark: false, fee_benchmark: true, ...(feesLocal ? { fee_companion_documented_fees: true } : {}) },
-      limits: "County ranges under expansion and downturn were checked leave-one-state-out on the back-test (validation/experiments/e134/check.json); statewide ranges were not, and are likely too narrow, because a phase's miss is shared by a state's counties in a start year while county range positions are drawn partly independently. Levers, sensitivity and long-range results elsewhere in this file are under the chosen condition only.",
+      downturn_stress_path: {
+        label: DOWNTURN_STRESS_LABEL, experiment: "E-135", decision: "D-173", source: "pipeline/stress_tests.py STRESSES[\"recession\"] (E-043)",
+        applies_to: [...STRESS_APPLIES_TO],
+        settings: { treasury_10y_shift_pp: DOWNTURN_STRESS.treasuryShiftPp, risk_premium_small_builder_change: DOWNTURN_STRESS.riskPremiumUp, construction_rate_spread_change: DOWNTURN_STRESS.constructionSpreadUp,
+          cost_to_value_drift_pct: DOWNTURN_STRESS.costToValueDriftPct, job_growth_change_per_year: DOWNTURN_STRESS.jobs, labour_force_growth_change_per_year: DOWNTURN_STRESS.lf },
+        how: "The two credit settings: each draw shifted by the stress's change from today (the stress test pins them at central + 0.02; the shift keeps the run's draw uncertainty); the California ADU calibration keeps the unstressed draws (E-047). Rates: the scenario pro formas' 10-year Treasury moves by the shift. Demand: each county's absorption is recomputed with the job and labour-force changes added (the --demand-shock path); the run's demand block reports the unstressed absorption (used by parking and fees).",
+        not_applied: "The baseline (it already carries the historical downturn; the stress's rate, channel and credit-shock multipliers would count the cycle twice, D-169), so the E-043 credit shock (net 60% of banks tightening in each of the first two years), which enters only the baseline channel, has no effect; parking and fee increments (computed on the downturn baseline's homes, with unstressed demand absorption); opt-in levers (lot size, commercial land, lot-size cap, approval clock, single stair, manufactured homes, office conversion), which are not stressed in this version.",
+        expansion: "Expansion has no stress path: E-043 is a recession path with no expansion counterpart (the job-boom stress, +5%/yr jobs, is an extreme test, not a paired expansion path), so expansion's ADU, missing-middle and TOD increments equal typical's.",
+      },
+      limits: "County ranges under expansion and downturn were checked leave-one-state-out on the back-test (validation/experiments/e134/check.json); statewide ranges were not, and are likely too narrow, because a phase's miss is shared by a state's counties in a start year while county range positions are drawn partly independently. Levers, sensitivity and long-range results elsewhere in this file are under the chosen condition only; under downturn the opt-in levers keep unstressed rates, credit and demand.",
       source: { file: ECON_FILE, rows_file_sha256: ECON.f.source_rows.rows_file_sha256, checked_against: ECON.f.source_rows.file_checked_against },
       conditions: Object.fromEntries(ECONOMIES.map((c) => [c, entry(c)])),
     };
@@ -1883,7 +1937,7 @@ async function main(): Promise<void> {
   const sigmaSensitivity = (name: "fees" | "parking") => ({
     assumption: "yield_dispersion (σ): how much project returns vary within a county",
     why_decisive: "fee and parking cuts work only through cost; σ sets how many more projects pencil per 1% of cost removed",
-    five_year_total_p50_at: Object.fromEntries(sigmaPins.map((v) => [`sigma_${v}`, Math.round(scenarios(pinned("yield_dispersion", v), draws, baseline.countyYearDraws!)[name]().state.total.p50)])),
+    five_year_total_p50_at: Object.fromEntries(sigmaPins.map((v) => [`sigma_${v}`, Math.round(scenarios(pinned("yield_dispersion", v), draws, baseline.countyYearDraws!, SC_ENV)[name]().state.total.p50)])),
   });
   const feeSigma = sigmaSensitivity("fees");
   // Outside California the ADU result hinges on the transfer factor (D-051): rerun with it pinned.
@@ -1900,7 +1954,7 @@ async function main(): Promise<void> {
       weight_on_own_evidence: Number(q.weight.toFixed(3)), source: q.source }])),
     prior_geometric_centre: Number(Math.exp(transferPrior.mean).toFixed(3)),
     evidence_cells_used: transferCells.map((c) => `${c.state} ${c.type}: ${c.places} places, ${c.observed} observed / ${c.estimated} estimated`),
-    five_year_total_p50_at: Object.fromEntries(transferPins.map((v) => [`factor_${v}`, Math.round(scenarios(pinned("adu_transfer_factor_outside_ca", v), draws, baseline.countyYearDraws!).adu().state.total.p50)])),
+    five_year_total_p50_at: Object.fromEntries(transferPins.map((v) => [`factor_${v}`, Math.round(scenarios(pinned("adu_transfer_factor_outside_ca", v), draws, baseline.countyYearDraws!, SC_ENV).adu().state.total.p50)])),
   };
   const parkingSigma = sigmaSensitivity("parking");
   mark("decisive-assumption reruns (σ, transfer factor)");
@@ -2379,6 +2433,7 @@ async function main(): Promise<void> {
     for (const f of readdirSync("model/src").filter((n) => n.endsWith(".ts")).sort()) h.update(readFileSync(`model/src/${f}`));
     for (const tb of TABLES) if (existsSync(`${DATA}/${tb}.parquet`)) h.update(readFileSync(`${DATA}/${tb}.parquet`));
     if (existsSync(RANGE_ERRORS_PATH)) h.update(readFileSync(RANGE_ERRORS_PATH));
+    if (ECON && ECONOMY !== "typical") h.update(`economy=${ECONOMY}|${readFileSync(ECON_FILE, "utf8")}`); // E-135: an expansion or downturn panel never stands in for production's (typical = production key)
     h.update(`${mainDraws}|${SENSITIVITY_DRAWS}|${pins.map(([id, x]) => `${id}=${x}`).join(",")}|${demandShock.jobs},${demandShock.lf}|${creditShock.join(",")}`);
     return h.digest("hex").slice(0, 16);
   };
@@ -2390,11 +2445,11 @@ async function main(): Promise<void> {
     // Speed (E-026): a scenario can only swing on parameters it reads, so trace one run and pin only those (exact).
     const readBy = (name: keyof ReturnType<typeof scenarios>) => {
       const { draws: traced, read } = tracing(sParams);
-      (scenarios(traced, SENSITIVITY_DRAWS, sBase.countyYearDraws!)[name] as () => ScenarioResult)();
+      (scenarios(traced, SENSITIVITY_DRAWS, sBase.countyYearDraws!, SC_ENV)[name] as () => ScenarioResult)();
       return ids.filter((id) => read.has(id));
     };
     const bars = (name: keyof ReturnType<typeof scenarios>) =>
-      tornado((p) => (scenarios(p, SENSITIVITY_DRAWS, sBase.countyYearDraws!)[name] as () => ScenarioResult)().state.total.p50, sParams, readBy(name))
+      tornado((p) => (scenarios(p, SENSITIVITY_DRAWS, sBase.countyYearDraws!, SC_ENV)[name] as () => ScenarioResult)().state.total.p50, sParams, readBy(name))
         .filter((b) => b.swing > 0)
         .map((b) => ({ ...b, label: meta.get(b.id)!.label, evidence: meta.get(b.id)!.evidence ?? "unlabeled" }));
       return {
@@ -2857,6 +2912,7 @@ async function main(): Promise<void> {
   console.log(`Eligible single-family lots by confidence: ${byConfidence} (high = county parcel counts; medium = rural/suburban national estimate, typical held-out error 3–4%; low = urban, rowhouse or dense core).`);
   console.log(`Economic conditions: ${ECONOMY}${ECON ? "" : " (default; --economy expansion or downturn to compare)"}. ${ECON?.f.framing ?? "Glassbox compares policies under a chosen economy (typical, expansion or downturn, built from historical periods); it does not forecast the housing cycle."}`);
   console.log(`  The baseline ran high in the 2005–2009 bust and low in the 2010s expansion; see D-168.`);
+  if (ECONOMY === "downturn") console.log(`  Note: ${DOWNTURN_STRESS_LABEL} (ADU, missing-middle and TOD results; D-173).`);
   console.log(`\nUnder current law, ${UNDER}, about ${fmtRange(baseline.state.total)} homes are likely to be permitted ${y0}–${y1},`);
   console.log(`compared with ${fmt(baseline.state.recentAnnualMean)} a year recently.\n`);
   console.log(`ADU benchmark (one ≥${v(bench, "adu_min_size_sqft")} sq ft detached ADU per single-family lot, no parking):`);
@@ -2950,7 +3006,8 @@ async function main(): Promise<void> {
       const inc = Object.entries(e.increments_five_year).map(([k, r]) => `${k.replace(/_benchmark$/, "").replace(/_/g, " ")} +${fmt(r.p50)} (${fmt(r.p10)}–${fmt(r.p90)})`).join("; ");
       console.log(`  ${e.under}${e.chosen ? " (chosen)" : ""}: current law ${fmtRange(e.baseline_five_year)}; ${inc}.`);
     }
-    console.log("  ADU, missing-middle and TOD increments do not depend on the economy (they do not read the baseline); parking and fee increments are computed on baseline homes and move with it.");
+    console.log("  Parking and fee increments are computed on baseline homes and move with it. ADU, missing-middle and TOD increments do not read the baseline:");
+    console.log(`  under expansion they equal typical (there is no expansion stress path). For ADU, missing middle and TOD, ${DOWNTURN_STRESS_LABEL} (E-135, D-173).`);
   }
   console.log(`\nNapkin check (${UNDER}): baseline median pace is ${napkin.ratio.toFixed(2)}× the recent pace — ${napkin.ok ? "within" : "OUTSIDE"} the 0.5–1.5× review band.`);
   if (flags.length) console.log(`Counties flagged for review: ${flags.map((f) => `${f.name} ${f.ratio.toFixed(2)}×`).join(", ")}`);

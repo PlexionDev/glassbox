@@ -68,3 +68,39 @@ def test_runs_record_masks_the_no_inspection_states():
     for st in no_inspection.masked_fips():
         assert runs["states"][st] == {"masked_D157": True, "pass": runs["states"][st]["pass"]}  # pass/fail only
     assert runs["G4_pass"] and all(v["pass"] for v in runs["states"].values())
+
+
+def test_downturn_stress_is_the_e043_recession_path():
+    """E-135 (D-173): cli/run.ts DOWNTURN_STRESS equals pipeline/stress_tests.py STRESSES['recession'] (changes from today)."""
+    import re
+    from pipeline import stress_tests as T
+    src = (ROOT / "cli/run.ts").read_text()
+    m = re.search(r"const DOWNTURN_STRESS = \{([^}]*)\} as const;", src)
+    assert m, "DOWNTURN_STRESS not found in cli/run.ts"
+    ts = {k.strip(): v.strip() for k, v in (kv.split(":") for kv in re.sub(r"creditShock: \[[^\]]*\],?", "", m.group(1)).split(",") if kv.strip())}
+    credit = re.search(r"creditShock: \[([^\]]*)\]", m.group(1)).group(1).replace(" ", "")
+    args = T.STRESSES["recession"]["args"]
+    sets = {args[i + 1].split("=")[0]: float(args[i + 1].split("=")[1]) for i in range(len(args)) if args[i] == "--set"}
+    assert float(ts["treasuryShiftPp"]) == sets["treasury_10y_shift_pp"]
+    assert math.isclose(float(ts["riskPremiumUp"]), sets["risk_premium_small_builder"] - T._central("risk_premium_small_builder"), abs_tol=1e-9)
+    assert math.isclose(float(ts["constructionSpreadUp"]), sets["construction_rate_spread"] - T._central("construction_rate_spread"), abs_tol=1e-9)
+    assert float(ts["costToValueDriftPct"]) == sets["cost_to_value_drift_pct"]
+    demand = dict(kv.split("=") for kv in args[args.index("--demand-shock") + 1].split(","))
+    assert float(ts["jobs"]) == float(demand["jobs"]) and float(ts["lf"]) == float(demand["lf"])
+    assert credit == args[args.index("--credit-shock") + 1]
+
+
+def test_stress_label_is_the_same_everywhere():
+    label = E.STRESS_LABEL
+    assert label in E.INCREMENTS
+    assert json.loads((ROOT / "validation/economy_conditions.json").read_text())["increments"] == E.INCREMENTS
+    for doc in ("cli/run.ts", "docs/DECISIONS.md", "docs/MODEL_AND_ASSUMPTIONS.md", "app/src/components/GuidedAnswer.tsx", "CLAUDE.md"):
+        assert label in (ROOT / doc).read_text() or label[0].upper() + label[1:] in (ROOT / doc).read_text(), doc
+
+
+def test_e135_runs_record_masks_the_no_inspection_states():
+    runs = json.loads((ROOT / "validation/experiments/e135/runs.json").read_text())
+    from pipeline import no_inspection
+    for st in no_inspection.masked_fips():
+        assert runs["states"][st] == {"masked_D157": True, "pass": runs["states"][st]["pass"]}  # pass/fail only
+    assert runs["label"] == E.STRESS_LABEL
