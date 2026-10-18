@@ -122,3 +122,9 @@ select { font: inherit; padding: 2px var(--space-1); }
 .reproduce dd { margin: 0; }
 .map-grid > .notice { align-self: start; }
 .option-groups { margin-top: var(--space-2); }
+
+/* D-174: stand-in label and the "About these labels" panel */
+.badge-stand-in { border-style: dashed; border-color: var(--color-accent); color: var(--color-fg); font-weight: 600; }
+.about-labels { margin-top: var(--space-4); }
+.about-labels summary { font-weight: 600; cursor: pointer; }
+.about-labels .data-table td { vertical-align: top; font-size: var(--font-size-small); }

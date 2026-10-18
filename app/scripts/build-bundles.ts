@@ -14,16 +14,20 @@
  *       people, ACS, from the run's long_range_context) × the county's P10 / P50 / P90. Exact for the median and the
  *       range only if counties move together; it overstates range width otherwise. The bundle is summaries-only, so
  *       the draw-by-draw sum check does not run, and the screens say so.
+ * Labels (D-174): the odds and confidence rules in app/display_rules.json are copied into every bundle; each choice's
+ *       data-tier grade (ledger tier, eligible-lot confidence) and validation grade (humming report) are worked out here.
+ * Shapes: where configured and built (districts.app_shapes), the simplified TIGER boundaries and district table are
+ *       copied into the district bundle, and the run's ACS district shares are compared with the D-081 crosswalk.
  * Run:  node app/scripts/build-bundles.ts [--run] [--only PA,NH]
- *       --run first runs each missing run (node cli/run.ts --state <fips> <args> --out-dir <folder>; ~1 min each).
+ *       --run first runs each missing run (node cli/run.ts --state <fips> <run_flags> <args> --out-dir <folder>; ~1 min each).
  */
 import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Chamber, ScenarioDef, Summary } from "../lib/contract.ts";
-import { ECONOMIES, type AnswersFile, type AssumptionRow, type Choice, type Economy, type MathStep, type Quant, type RunRef, type SeparateLine, type StateIndex } from "../lib/answers.ts";
+import { ECONOMIES, dataGrade, validationGrade, type AnswersFile, type AssumptionRow, type Choice, type DisplayRules, type Economy, type LeverRow, type MathStep, type Quant, type RetrocastRow, type RunRef, type SeparateLine, type StateIndex } from "../lib/answers.ts";
 import { longRangeFromRun, type RunDistrict, type RunWithLongRange } from "./long-range-lib.ts";
 import { loadMaskedStates } from "./no-inspection-check.ts";
 
@@ -32,6 +36,8 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 export interface ChoiceConfig {
   id: string; kind: "bill" | "reform"; label: string; description: string; run: string; scenario: string;
   sensitivity?: string; sensitivity_basis?: string; separate_lines?: string[]; cost_only?: boolean;
+  /** Shown with the label when the figures are another scenario's (e.g. HB 2186 shown with the ADU benchmark). */
+  stand_in?: string;
   /** A bill choice's definition, bills/definitions/<bill>.json; its run's flags are that bill's overlay command (D-175). */
   bill?: string;
 }
@@ -40,9 +46,35 @@ export interface StateConfig {
   runs?: Record<string, string[]>;
   choices?: ChoiceConfig[];
   extra_choices?: ChoiceConfig[];
-  districts?: { run: string; names?: Record<string, string>; scenarios: { choice: string; bill: string; chamber_of_origin: Chamber }[] };
+  /** shapes: folder written by `uv run python -m districts.app_shapes --state <abbr>` (D-081 boundaries, simplified). */
+  districts?: { run: string; shapes?: string; names?: Record<string, string>; scenarios: { choice: string; bill: string; chamber_of_origin: Chamber }[] };
 }
-export interface BundlesConfig { runs_dir: string; out_dir: string; default_choices: ChoiceConfig[]; states: StateConfig[] }
+export interface BundlesConfig {
+  runs_dir: string; out_dir: string; default_choices: ChoiceConfig[]; states: StateConfig[];
+  /** Flags added to every run (E-134: --economy typical, so each run carries the three economies). */
+  run_flags?: string[];
+  /** Odds and confidence display rules (D-174). */
+  display_rules: string;
+}
+
+/** Inputs to the confidence label that are not in the run: the display rules, the ledger tier and the humming report. */
+export interface LabelInputs { rules: DisplayRules; tier: string; retrocasts: RetrocastRow[]; levers: LeverRow[] }
+
+/** The state's "tool runs at" tier from the ledger's coverage matrix (reads that state's row only). */
+export function ledgerTier(rows: { state: string; tool_runs_at: string }[], abbr: string): string {
+  const r = rows.find((x) => x.state === abbr);
+  if (!r) throw new Error(`data-catalog/coverage-matrix.json has no row for ${abbr}`);
+  return r.tool_runs_at.split(" ")[0]!;
+}
+
+export function loadLabelInputs(cfg: BundlesConfig, abbr: string): LabelInputs {
+  const rules = JSON.parse(readFileSync(join(ROOT, cfg.display_rules), "utf8")) as DisplayRules;
+  const matrix = JSON.parse(readFileSync(join(ROOT, rules.confidence.data.ledger_file), "utf8")) as { state: string; tool_runs_at: string }[];
+  const humming = JSON.parse(readFileSync(join(ROOT, rules.confidence.validation.file), "utf8")) as { criteria: { id: number; retrocasts?: RetrocastRow[]; levers?: LeverRow[] }[] };
+  const c5 = humming.criteria.find((c) => c.id === 5), c8 = humming.criteria.find((c) => c.id === 8);
+  if (!c5?.retrocasts || !c8?.levers) throw new Error(`${rules.confidence.validation.file}: criteria 5 (retrocasts) and 8 (levers) are needed`);
+  return { rules, tier: ledgerTier(matrix, abbr), retrocasts: c5.retrocasts, levers: c8.levers };
+}
 
 /** The states to build, in config order. Throws on a no-inspection state (D-157) or a duplicate. */
 export function planStates(cfg: BundlesConfig, masked: { fips: string; abbr: string; name: string }[], only?: string[]): StateConfig[] {
@@ -102,13 +134,36 @@ function scenarioBlock(run: AnyRec, key: string): AnyRec | null {
   return (run.scenarios as AnyRec[] | undefined)?.find((s) => s.scenario === key) ?? null;
 }
 
-/** D-169: a run may carry results for all three economies. Accepts `economic_conditions` or `economy`, keyed by
- *  economy directly or under `conditions`; each holds `scenarios` (as in the main block) and `baseline`. */
-export function economyResults(run: AnyRec, scenario: string): Partial<Record<Economy, { five_year: Quant; baseline_five_year: Quant }>> {
-  const out: Partial<Record<Economy, { five_year: Quant; baseline_five_year: Quant }>> = {};
+/** D-169 / E-134: a run made with --economy carries `economy_conditions.conditions.<economy>` with `baseline_five_year`
+ *  and `increments_five_year.<scenario>` (statewide P10 / P50 / P90). Typical comes from the main block, which also has
+ *  the percentile grid; the block's typical entry must equal it. Scenarios the block does not list (single-stair, the
+ *  separate lines) have typical only. An older shape (`economic_conditions` or `economy`, each economy holding
+ *  `baseline.five_year_total` and `scenarios[]`) is still read. */
+export function economyResults(run: AnyRec, scenario: string): Choice["conditions"] {
+  const out: Choice["conditions"] = {};
   const main = scenarioBlock(run, scenario);
   const five = q3(main?.increment_vs_baseline?.five_year_total), base = q3(run.baseline?.five_year_total);
   if (five && base) out.typical = { five_year: five, baseline_five_year: base };
+  const ec = run.economy_conditions as AnyRec | undefined;
+  if (ec?.conditions && typeof ec.conditions === "object") {
+    for (const e of ECONOMIES) {
+      const b = ec.conditions[e] as AnyRec | undefined;
+      const f = q3(b?.increments_five_year?.[scenario]), bb = q3(b?.baseline_five_year);
+      if (!f || !bb) continue;
+      if (e === "typical") {
+        if (out.typical && !(sameRange(out.typical.five_year, f) && sameRange(out.typical.baseline_five_year, bb))) throw new Error(`economy_conditions.typical differs from the main block for ${scenario}`);
+        continue;
+      }
+      // An increment the economy does not move (ADU, missing middle and TOD read no baseline; E-134) reuses typical's
+      // result with its percentile grid, so the odds do not differ by grid resolution alone (review, D-174).
+      const same = !!out.typical && sameRange(out.typical.five_year, f);
+      // E-135 (stageD/recess): the downturn may carry a stress path for some mechanisms; its label goes on screen.
+      const sp = b!.stress_path as AnyRec | undefined;
+      const applies = Array.isArray(sp?.applies_to) && (sp.applies_to as string[]).some((x) => x === scenario || x.startsWith(`${scenario} `));
+      out[e] = { five_year: same ? out.typical!.five_year : f, baseline_five_year: bb, same_as_typical: same, ...(applies && typeof sp?.label === "string" ? { stress_label: sp.label } : {}) };
+    }
+    return out;
+  }
   const block = (run.economic_conditions ?? run.economy) as AnyRec | undefined;
   if (block && typeof block === "object") {
     for (const e of ECONOMIES) {
@@ -121,6 +176,40 @@ export function economyResults(run: AnyRec, scenario: string): Partial<Record<Ec
     }
   }
   return out;
+}
+
+/** Flag/value pairs of `flags` (e.g. ["--economy", "typical", "--set", "a=1"]) that the run's reproduce command lacks,
+ *  compared token by token ("--flag=value" is read as "--flag value"; a value may start with "-" if it is a number). */
+export function missingRunFlags(command: string, flags: string[]): string[] {
+  const pairs = (toks: string[]): string[] => {
+    const t = toks.flatMap((x) => (/^--[^=]+=/.test(x) ? [x.slice(0, x.indexOf("=")), x.slice(x.indexOf("=") + 1)] : [x]));
+    const out: string[] = [];
+    for (let i = 0; i < t.length; i++) {
+      if (!t[i]!.startsWith("--")) continue;
+      const v = t[i + 1];
+      const isValue = v !== undefined && (!v.startsWith("-") || /^-\d/.test(v));
+      out.push(isValue ? `${t[i]} ${v}` : t[i]!);
+      if (isValue) i++;
+    }
+    return out;
+  };
+  const have = new Set(pairs(command.split(/\s+/).filter(Boolean)));
+  return pairs(flags).filter((f) => !have.has(f));
+}
+
+/** Same 10th, 50th and 90th percentiles, to the unit (the block rounds to whole homes). */
+export function sameRange(x: Quant, y: Quant): boolean {
+  return (["p10", "p50", "p90"] as const).every((k) => Math.abs(x[k] - y[k]) <= 1);
+}
+
+/** The economy block's framing and limits, for the screen (E-134); E-135's downturn stress path where present. */
+export function economyLimits(run: AnyRec): string[] {
+  const ec = run.economy_conditions as AnyRec | undefined;
+  if (!ec) return [];
+  // The cycle-bias disclosure is shown on its own next to the economy choice, so it is not repeated here.
+  const sp = ec.downturn_stress_path as AnyRec | undefined;
+  return [ec.framing, ec.increments, sp?.label ? `Downturn: ${sp.label} (${(sp.applies_to as string[] | undefined ?? []).join(", ")}).` : null, sp?.not_applied ? `Not stressed: ${sp.not_applied}` : null, ec.limits]
+    .filter((x): x is string => typeof x === "string" && x.length > 0);
 }
 
 function runRef(run: AnyRec, json: string): RunRef {
@@ -236,7 +325,7 @@ function limitsFor(run: AnyRec, sc: AnyRec, c: ChoiceConfig): string[] {
   return out;
 }
 
-export function buildAnswers(cfg: BundlesConfig, s: StateConfig, runs: Record<string, { run: AnyRec; json: string }>, created: string, districtsFolder: string | null): AnswersFile {
+export function buildAnswers(cfg: BundlesConfig, s: StateConfig, runs: Record<string, { run: AnyRec; json: string }>, created: string, districtsFolder: string | null, labels: LabelInputs): AnswersFile {
   const refs: Record<string, RunRef> = {};
   for (const [k, { run, json }] of Object.entries(runs)) {
     if (run.state_fips !== s.fips) throw new Error(`${s.abbr} run ${k}: state_fips ${run.state_fips} is not ${s.fips}`);
@@ -249,8 +338,16 @@ export function buildAnswers(cfg: BundlesConfig, s: StateConfig, runs: Record<st
     if (!r) throw new Error(`${s.abbr} choice ${c.id}: run "${c.run}" is not configured`);
     const sc = scenarioBlock(r.run, c.scenario);
     if (!sc) throw new Error(`${s.abbr} choice ${c.id}: run ${c.run} has no ${c.scenario}`);
+    const mechanism = labels.rules.confidence.validation.scenario_mechanism[c.scenario];
+    if (!mechanism) throw new Error(`${s.abbr} choice ${c.id}: no mechanism for ${c.scenario} in ${cfg.display_rules}`);
+    const place: Record<string, number> = {};
+    for (const x of (r.run.eligible_lots?.counties as AnyRec[] | undefined) ?? []) place[x.confidence] = (place[x.confidence] ?? 0) + 1;
     choices.push({
-      id: c.id, kind: c.kind, label: c.label, description: c.description, run: c.run, scenario: c.scenario,
+      id: c.id, kind: c.kind, label: c.label, description: c.description, stand_in: c.stand_in ?? null, mechanism, run: c.run, scenario: c.scenario,
+      confidence_inputs: {
+        data: dataGrade(labels.rules, labels.tier, mechanism, Object.keys(place).length ? place : null),
+        validation: validationGrade(labels.rules, mechanism, labels.retrocasts, labels.levers),
+      },
       measure: "Homes likely to be permitted over five years, relative to current law (Census building permits)",
       cost_only: c.cost_only === true,
       conditions: economyResults(r.run, c.scenario),
@@ -265,13 +362,19 @@ export function buildAnswers(cfg: BundlesConfig, s: StateConfig, runs: Record<st
       limits: limitsFor(r.run, sc, c),
     });
   }
-  const economies = ECONOMIES.filter((e) => choices.every((c) => c.conditions[e]));
+  const economies = ECONOMIES.filter((e) => choices.some((c) => c.conditions[e]));
+  const missing = (e: Economy) => choices.filter((c) => !c.conditions[e]).map((c) => c.label);
   const mh = current.value_gap?.net_homes_five_year?.manufactured_homes_placed_not_in_permit_counts as AnyRec | undefined;
   const years = (current.forecast_years as number[]) ?? [];
   return {
     schema_version: "0.1", fixture: false, state: s.name, state_abbr: s.abbr, state_fips: s.fips, created, forecast_years: years, outcome: String(current.outcome ?? ""),
     economies_available: economies,
-    economy_note: economies.length === ECONOMIES.length ? "Each economy is a separate set of simulated futures in the same run." : "Only typical conditions are in these runs: the expansion and downturn results (D-169) are not in the run JSON yet, so those choices are unavailable.",
+    economy_note: economies.length === 1
+      ? "Only typical conditions are in these runs: the expansion and downturn results (D-169) are not in the run JSON yet, so those choices are unavailable."
+      : `Expansion and downturn are computed in the same runs (E-134).${economies.filter((e) => e !== "typical").map((e) => missing(e).length ? ` Not computed under ${e}: ${missing(e).join(", ")} (typical only).` : "").join("")}`,
+    economy_limits: economyLimits(current),
+    display_rules: labels.rules,
+    data_tier: labels.tier,
     runs: refs,
     context: {
       baseline_five_year: q3(current.baseline?.five_year_total)!,
@@ -307,7 +410,30 @@ export function allocate(shares: { geoid: string; share_of_county: number }[], c
   return { p10: r(out.p10), p50: r(out.p50), p90: r(out.p90) };
 }
 
-export function buildDistricts(s: StateConfig, runs: Record<string, { run: AnyRec }>, answers: AnswersFile, created: string) {
+/** The largest gap, in share points, between the run's ACS district shares of each county and the D-081 block crosswalk. */
+export function shareGap(lr: Record<"upper" | "lower", RunDistrict[]>, cw: Record<Chamber, Record<string, Record<string, number>>>): { max: number; pairs: number; at: string } {
+  let max = 0, pairs = 0, at = "";
+  for (const [runCh, appCh] of [["upper", "senate"], ["lower", "house"]] as const) {
+    const seen = new Set<string>();
+    for (const d of lr[runCh]) {
+      for (const p of d.counties ?? []) {
+        const g = Math.abs(p.share_of_county - (cw[appCh]?.[d.district]?.[p.geoid] ?? 0));
+        seen.add(`${d.district}|${p.geoid}`); pairs++;
+        if (g > max) { max = g; at = `${appCh} ${d.district}, county ${p.geoid}`; }
+      }
+    }
+    for (const [d, byC] of Object.entries(cw[appCh] ?? {})) for (const [geoid, v] of Object.entries(byC)) {
+      if (seen.has(`${d}|${geoid}`)) continue;
+      pairs++;
+      if (v > max) { max = v; at = `${appCh} ${d}, county ${geoid}`; }
+    }
+  }
+  return { max, pairs, at };
+}
+
+export const SHARE_GAP_LIMIT = 0.05;
+
+export function buildDistricts(s: StateConfig, runs: Record<string, { run: AnyRec }>, answers: AnswersFile, created: string, shapes: { dir: string; countyShares: Record<Chamber, Record<string, Record<string, number>>> } | null) {
   const d = s.districts!;
   const geo = runs[d.run]!.run as AnyRec & RunWithLongRange;
   const lr = geo.long_range_context?.districts as Record<"upper" | "lower", RunDistrict[]> | undefined;
@@ -322,7 +448,7 @@ export function buildDistricts(s: StateConfig, runs: Record<string, { run: AnyRe
     const sc = scenarioBlock(run, ch.scenario)!;
     const counties = new Map<string, Summary>((sc.counties as AnyRec[]).map((x) => [x.geoid as string, q3(x.five_year_total)!]));
     const ref = answers.runs[ch.run]!;
-    scenarios.push({ id: sd.choice, bill: sd.bill, chamber_of_origin: sd.chamber_of_origin, label: ch.label, measure: "Homes likely to be permitted over five years, relative to current law", unit: "homes", run_id: ref.run_id, command: ref.command });
+    scenarios.push({ id: sd.choice, bill: sd.bill, chamber_of_origin: sd.chamber_of_origin, label: ch.label, ...(ch.stand_in ? { stand_in: ch.stand_in } : {}), measure: "Homes likely to be permitted over five years, relative to current law", unit: "homes", run_id: ref.run_id, command: ref.command });
     const t = ch.conditions.typical!.five_year;
     state_total[sd.choice] = { p10: t.p10, p50: t.p50, p90: t.p90 };
     for (const [runCh, appCh] of [["upper", "senate"], ["lower", "house"]] as const) {
@@ -340,11 +466,17 @@ export function buildDistricts(s: StateConfig, runs: Record<string, { run: AnyRe
     return `${sd.bill} does not reach ${(ex.places as string[]).length} municipalities (${(ex.places as string[]).map(nm).join(", ")}).${none.length ? ` Counties it does not reach at all (${none.map(nm).join(", ")}) show zero.` : ""}${partial.length ? ` In counties it reaches only in part (${partial.map(nm).join(", ")}), the county's ${sd.bill} figure, which already leaves the excluded municipality out, is spread over all of that county's districts by population, so districts inside the excluded municipality show homes the bill does not allow there and the county's other districts are understated.` : ""}`;
   }).filter(Boolean).join(" ");
   const ref = answers.runs[d.run]!;
+  const gap = shapes ? shareGap(lr, shapes.countyShares) : null;
+  // A district-id or vintage mismatch would show as a large gap: refuse rather than publish shapes for other districts.
+  if (gap && gap.max > SHARE_GAP_LIMIT) throw new Error(`${s.abbr}: the run's district shares differ from the D-081 crosswalk by ${(100 * gap.max).toFixed(1)} share points (${gap.at}), over the ${100 * SHARE_GAP_LIMIT}-point limit`);
+  const shapeNote = shapes
+    ? `District boundaries: Census TIGER/Line 2026 state legislative districts (the plans for the 2026 session; public domain), simplified for display (about 50 m; not for legal boundary use), from make districts (D-081). The county shares used here (ACS, by legislative district) differ from the 2020-block crosswalk of the drawn plans by at most ${(100 * gap!.max).toFixed(1)} percentage points (${gap!.at}; ${gap!.pairs} district-county pairs).`
+    : "District shapes are not in this bundle (make districts, then uv run python -m districts.app_shapes, builds them).";
   const manifest = {
     schema_version: "0.1", fixture: false, run_id: ref.run_id, model_version: ref.model_code_sha256, freeze_tag: "not frozen (development run before the model freeze)",
     created, state: s.name, state_fips: s.fips, draws: null, scenarios,
-    files: { draws: "draws.json", long_range: "long-range.json" },
-    note: (overlayNote ? overlayNote + " " : "") + "District figures allocate each county's range to its districts by population share (ACS) as if counties move together: exact for medians in that case, and it overstates range width otherwise. District medians therefore do not add to the state median. District shapes are not in this bundle (make districts builds them).",
+    files: { draws: "draws.json", long_range: "long-range.json", ...(shapes ? { geometry: "shapes.json", districts: "districts.json" } : {}) },
+    note: (overlayNote ? overlayNote + " " : "") + "District figures allocate each county's range to its districts by population share (ACS) as if counties move together: exact for medians in that case, and it overstates range width otherwise. District medians therefore do not add to the state median. " + shapeNote,
   };
   return { manifest, draws: { mode: "summaries", state_total, districts }, longRange: longRangeFromRun(geo, null, `${s.abbr} run ${d.run}`) };
 }
@@ -362,7 +494,8 @@ function main(): void {
   const index: StateIndex = { states: [] };
   for (const s of states) {
     const runs: Record<string, { run: AnyRec; json: string }> = {};
-    for (const [key, extra] of Object.entries(runsFor(s))) {
+    for (const [key, own] of Object.entries(runsFor(s))) {
+      const extra = [...(cfg.run_flags ?? []), ...own];
       const folder = runFolder(cfg, s, key);
       const file = join(folder, `run_${s.fips}.json`);
       if (!existsSync(file) && args.includes("--run")) {
@@ -371,18 +504,27 @@ function main(): void {
       }
       if (!existsSync(file)) throw new Error(`${s.abbr} run ${key}: ${file} missing (run with --run, or: node cli/run.ts --state ${s.fips} ${extra.join(" ")} --out-dir ${folder})`);
       const json = readFileSync(file, "utf8");
-      runs[key] = { run: JSON.parse(json), json };
+      const run = JSON.parse(json) as AnyRec;
+      // A run left over from before a flag was added would silently lack its block: refuse it.
+      const absent = missingRunFlags(String(run.reproduce?.command ?? ""), extra);
+      if (absent.length) throw new Error(`${s.abbr} run ${key}: ${file} was not made with ${absent.join(", ")} (delete it and rerun with --run)`);
+      runs[key] = { run, json };
     }
     const folder = s.abbr.toLowerCase();
     const final = join(outRoot, folder);
     const dir = join(outRoot, `.${folder}-building`); // written in full, then swapped in, so a failed build keeps the old bundle
     rmSync(dir, { recursive: true, force: true });
     mkdirSync(dir, { recursive: true });
-    const answers = buildAnswers(cfg, s, runs, created, s.districts ? "districts" : null);
+    const answers = buildAnswers(cfg, s, runs, created, s.districts ? "districts" : null, loadLabelInputs(cfg, s.abbr));
     writeFileSync(join(dir, "answers.json"), JSON.stringify(answers) + "\n");
     if (s.districts) {
-      const b = buildDistricts(s, runs, answers, created);
+      const sd = s.districts.shapes ? join(ROOT, s.districts.shapes) : null;
+      const haveShapes = !!sd && existsSync(join(sd, "shapes.json")) && existsSync(join(sd, "districts.json")) && existsSync(join(sd, "county_shares.json"));
+      if (sd && !haveShapes) console.warn(`${s.abbr}: no district shapes in ${s.districts.shapes} (make districts, then uv run python -m districts.app_shapes --state ${s.abbr}); the map page will say so`);
+      const shapes = haveShapes ? { dir: sd!, countyShares: (JSON.parse(readFileSync(join(sd!, "county_shares.json"), "utf8")) as { chambers: Record<Chamber, Record<string, Record<string, number>>> }).chambers } : null;
+      const b = buildDistricts(s, runs, answers, created, shapes);
       mkdirSync(join(dir, "districts"), { recursive: true });
+      if (shapes) for (const f of ["shapes.json", "districts.json"]) copyFileSync(join(shapes.dir, f), join(dir, "districts", f));
       writeFileSync(join(dir, "districts", "manifest.json"), JSON.stringify(b.manifest) + "\n");
       writeFileSync(join(dir, "districts", "draws.json"), JSON.stringify(b.draws) + "\n");
       writeFileSync(join(dir, "districts", "long-range.json"), JSON.stringify(b.longRange) + "\n");

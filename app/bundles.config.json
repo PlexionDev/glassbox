@@ -1,6 +1,8 @@
 {
   "about": "States the app bundles are built for (app/scripts/build-bundles.ts). A bill choice names its bill definition (bills/definitions/<bill>.json); its run's flags must be that bill's overlay flags (tests/app/bundles.test.ts). Adding a state is a configuration change: add an entry to states. A state needs only fips, abbr and name; it then gets the default_choices from its default run. States in validation/no_inspection.json (D-157) are refused until that rule is lifted. Today: Pennsylvania and New Hampshire only; the submission build lists all 50 states and DC once masking is lifted.",
   "runs_dir": "outputs/app-runs",
+  "run_flags": ["--economy", "typical"],
+  "display_rules": "app/display_rules.json",
   "out_dir": "app/public/bundles",
   "default_choices": [
     { "id": "adu", "kind": "reform", "label": "ADU benchmark", "description": "One detached accessory dwelling unit (ADU) allowed per single-family lot, statewide, with no parking required.", "run": "current", "scenario": "adu_benchmark", "sensitivity": "adu" },
@@ -29,7 +31,7 @@
         { "id": "fees", "kind": "reform", "label": "Fee benchmark", "description": "Development fees cut from $50,000 to $25,000 per home.", "run": "current", "scenario": "fee_benchmark", "sensitivity": "fees" },
         { "id": "fees_documented", "kind": "reform", "label": "Fee cut on documented local fees", "description": "The same 50% fee cut, applied to each county's documented (or pooled) fee level instead of $50,000.", "run": "current", "scenario": "fee_companion_documented_fees" }
       ],
-      "districts": { "run": "current", "names": { "4260000": "Philadelphia", "4261000": "Pittsburgh", "42101": "Philadelphia County", "42003": "Allegheny County" }, "scenarios": [ { "choice": "hb2186", "bill": "HB 2186", "chamber_of_origin": "house" }, { "choice": "sb1346", "bill": "SB 1346", "chamber_of_origin": "senate" } ] }
+      "districts": { "run": "current", "shapes": "outputs/app-districts/pa", "names": { "4260000": "Philadelphia", "4261000": "Pittsburgh", "42101": "Philadelphia County", "42003": "Allegheny County" }, "scenarios": [ { "choice": "hb2186", "bill": "HB 2186", "chamber_of_origin": "house" }, { "choice": "sb1346", "bill": "SB 1346", "chamber_of_origin": "senate" } ] }
     },
     {
       "fips": "33",
