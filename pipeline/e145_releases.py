@@ -17,7 +17,7 @@ Commands:
   fetch    the fresh states' 2010 SF1 and 2020 DHC state files (adapters.national.census_decennial_tenure_age) into
            data/raw_asof/e145/ (git-ignored) and their tidy table into outputs/e145/decennial_tenure_by_age_fresh.parquet
            (never data/processed); URL, bytes and SHA-256 in validation/experiments/e145/provenance.json.
-  placebo  measured noise for the release rows (before any candidate run): production vs production with a NULL
+  placebo  SUPERSEDED (2026-10-18; pipeline/release_noise.py null is the true-null replacement): measured noise for the release rows (before any candidate run): production vs production with a NULL
            perturbation through the same release-range path (release_backtest scale and county term): every state of the
            six already-used states (PA, NH, FL, OH, MN, AZ; the fresh states are not read) gets E-144's six-state scale
            factors with the sign of log k flipped at random (seeded, balanced) and E-144's county spreads, so the
@@ -153,7 +153,7 @@ def cmd_placebo() -> None:
         rows[cohort]["counties"] = len(g)
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     doc = json.loads(TOLF.read_text())
-    doc["release_rows"] = {
+    doc["release_rows_e145_registered"] = {
         "placebo": "production vs production plus a null perturbation through the same release-range path: E-144's six-state scale factors "
                    "with each state's log k sign drawn at random (balanced, seeded) and E-144's county spreads; same size as the candidate, "
                    "no link to the state's outcomes",
@@ -250,7 +250,7 @@ def cmd_apply() -> None:
 
 def cmd_gates(before_ref: str) -> None:
     sc = json.loads((OUT_DIR / "score.json").read_text())["primary"]["cohorts"]
-    tol = json.loads(TOLF.read_text())["release_rows"]["tolerances"]
+    tol = json.loads(TOLF.read_text())["release_rows_e145_registered"]["tolerances"]  # the values E-145 registered
     hb, ha = (json.loads((OUT_DIR / f"headlines_{x}.json").read_text())["states"] for x in ("before", "after"))
     hum_b = json.loads(subprocess.run(["git", "show", f"{before_ref}:validation/humming.json"], cwd=ROOT, check=True, capture_output=True, text=True).stdout)
     hum_a = json.loads((ROOT / "validation/humming.json").read_text())

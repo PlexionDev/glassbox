@@ -1,5 +1,5 @@
 /**
- * Starter-bill generator (LAW-MOTOR-BUILD.md §4; L4; D-189). Pennsylvania only for now.
+ * Starter-bill generator (LAW-MOTOR-BUILD.md §4; L4; D-192). Pennsylvania only for now.
  *
  * What:   buildStarterBill(kind, settings, snapshots) assembles a starter bill from the clause library:
  *           §4b.1 for each provision, picks a clause by the preference order (enacted language from the same state,

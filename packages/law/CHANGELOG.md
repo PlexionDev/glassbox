@@ -4,7 +4,7 @@ The law package has its own version, independent of the forecasting model (LAW-M
 
 ## 0.4.0 — 2026-10-18
 
-- L4 Pennsylvania starter bills (D-189): `src/starter.ts` assembles an ADU and a missing-middle starter bill amending
+- L4 Pennsylvania starter bills (D-192): `src/starter.ts` assembles an ADU and a missing-middle starter bill amending
   the Municipalities Planning Code (sections 107 and 603 amended; new sections 603.2 and 603.3) from the clause
   library by the §4b preference order, with deterministic, logged adaptations and filled settings (template fill
   only; no AI); settings drive both the text and the lever-settings document; edits are tracked with the §4c

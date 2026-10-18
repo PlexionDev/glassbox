@@ -1,0 +1,43 @@
+# Per-client rate limits (D-190). A provider-neutral template: NOT applied anywhere; nothing is public.
+# A client is one IP address (IPv6: its /64). Limits apply at the CDN or edge, before the origin. The generate and
+# export endpoints do not exist yet (the app is a static build); the limits below are for when they do.
+# Over a limit: HTTP 429 with Retry-After; never a silent drop. Static pages and hashed assets are not limited here
+# (the CDN serves them from cache).
+
+client_key: "ip (IPv6 /64)"
+response_over_limit: { status: 429, headers: { Retry-After: "60" }, body: "Too many requests; please wait a minute." }
+
+limits:
+  - name: data-bundles
+    match: ["/bundles/*", "/fixtures/*"]
+    requests: 120
+    per: 1m
+    note: "One app session reads a few dozen bundle files; 120 a minute leaves room for several tabs."
+
+  - name: downloads
+    match: ["/downloads/*", "/bulk/*", "/*.parquet", "/*.csv", "/*.zip", "/*.gz", "/*.zst"]
+    requests: 20
+    per: 1h
+    bytes: 5GB
+    bytes_per: 1d
+    note: "Bulk archives hold every table at once, so a client rarely needs more than a few files a day."
+
+  - name: generated-documents
+    match: ["/briefs/*", "/generated/*", "/*.pdf"]
+    requests: 30
+    per: 10m
+
+  - name: generate-export-endpoints        # future: server-side brief, PDF, starter-bill or export generation
+    match: ["/api/generate*", "/api/export*", "/generate/*", "/export/*", "/exports/*"]
+    requests: 10
+    per: 1m
+    burst: 3
+    daily_requests: 200
+    concurrent_per_client: 2
+    note: "Each call runs a model step or renders a document; cap it per client and in total (global_cap)."
+    global_cap: { requests: 600, per: 1m }
+
+  - name: everything-else
+    match: ["/*"]
+    requests: 600
+    per: 1m

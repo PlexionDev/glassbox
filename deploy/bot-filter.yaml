@@ -1,0 +1,29 @@
+# Hosting-layer bot filtering (D-190). A provider-neutral template: NOT applied anywhere; nothing is public.
+# robots.txt (app/public/robots.txt) asks; this enforces. Most hosts offer a managed bot or WAF rule set and an
+# "AI crawlers" switch; turn those on and add the rules below with the host's own syntax.
+
+managed_rules:
+  - "Turn on the host's managed bot protection (known bad bots, credential stuffing, scrapers)."
+  - "Turn on the host's AI-crawler blocking where offered, then allow the landing pages below if it permits paths."
+  - "Verified search crawlers (Googlebot, Bingbot, DuckDuckBot, Applebot) pass; the host checks them by reverse DNS."
+
+ai_crawlers:   # same list as app/public/robots.txt; matched case-insensitively on User-Agent
+  user_agents: [GPTBot, ChatGPT-User, OAI-SearchBot, ClaudeBot, Claude-User, Claude-SearchBot, anthropic-ai, CCBot,
+                Google-Extended, GoogleOther, PerplexityBot, Perplexity-User, Bytespider, Amazonbot, Applebot-Extended,
+                meta-externalagent, FacebookBot, cohere-ai, Diffbot, ImagesiftBot, Omgilibot, Timpibot, YouBot, PetalBot]
+  allow_paths: ["/", "/compare/", "/chamber/", "/map/"]
+  action_elsewhere: block          # 403 on bundles, downloads, bulk archives, generated documents and endpoints
+
+abusive_clients:
+  - rule: "Empty or missing User-Agent on /bundles/, /downloads/, /bulk/, /briefs/, /generated/, /api/"
+    action: challenge
+  - rule: "Generic HTTP-library agents (python-requests, curl, wget, Go-http-client, scrapy, HeadlessChrome) on the same paths"
+    action: challenge              # people scripting a download should use the bulk archives instead
+  - rule: "More than 3 rate-limit responses (429) in 10 minutes from one client"
+    action: block_for_1h
+  - rule: "Requests to paths that do not exist on a static site (/wp-admin, /.env, /xmlrpc.php, /.git/)"
+    action: block
+
+never_block:
+  - "The host's own health checks and uptime probes"
+  - "Verified search crawlers on the landing and explanatory pages"

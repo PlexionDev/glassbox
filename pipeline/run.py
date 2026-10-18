@@ -23,6 +23,7 @@ from pathlib import Path
 
 import yaml
 
+from pipeline import bandwidth
 from pipeline.http import download, sha256_of
 from pipeline.pii import drop_pii_columns
 
@@ -81,7 +82,8 @@ def run(data_dir: Path, fixtures: bool, only: set[str] | None = None) -> dict:
         print(f"[{source['id']}] {source['name']}", flush=True)
         adapter = importlib.import_module(source["adapter"])
         raw_dir = raw_root / source["id"]
-        files = acquire(source, adapter, raw_dir, fixtures)
+        with bandwidth.source(source["id"]):  # the run's bandwidth report counts bytes per source id (D-190)
+            files = acquire(source, adapter, raw_dir, fixtures)
         table = drop_pii_columns(adapter.clean(raw_dir, source))
         table_name = source.get("table", adapter.TABLE)  # one adapter can serve several vintages
         out = out_dir / f"{table_name}.parquet"
@@ -120,8 +122,18 @@ def main() -> int:
     ap.add_argument("--fixtures", action="store_true", help="use data/sample/ extracts instead of downloading")
     ap.add_argument("--data-dir", type=Path, default=ROOT / "data", help="where raw/ and processed/ go")
     ap.add_argument("--only", nargs="*", help="source ids to run (default: all)")
+    ap.add_argument("--bandwidth-override", metavar="REASON",
+                    help="fetch outside the schedule window or past the monthly data budget (pipeline/bandwidth.yaml); recorded in the run's bandwidth report")
+    ap.add_argument("--bandwidth-status", action="store_true", help="print bandwidth settings, this month's use and the latest run report, then exit")
     args = ap.parse_args()
-    run(args.data_dir, args.fixtures, set(args.only) if args.only else None)
+    if args.bandwidth_status:
+        return bandwidth.status()
+    bandwidth.set_override(args.bandwidth_override)
+    try:
+        run(args.data_dir, args.fixtures, set(args.only) if args.only else None)
+    except bandwidth.BandwidthStop as exc:
+        print(f"bandwidth protection stopped acquisition: {exc}", file=sys.stderr)
+        return 3
     return 0
 
 

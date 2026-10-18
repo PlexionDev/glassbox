@@ -9,7 +9,7 @@
 #   make final-accuracy   score the locked ~20% test set once and publish the accuracy figure (D-057)
 #   make rules-check  the Rules Gate (RULES-GATE.md §4a), the D-157 no-inspection scan of the records and the law package's rules
 #   make law-data     the Pennsylvania law corpus for the law package (official texts, about 5 MB; D-186)
-#   make law-starter  Pennsylvania ADU and missing-middle starter bills: Word, PDF with an impact appendix from one run each (D-189)
+#   make law-starter  Pennsylvania ADU and missing-middle starter bills: Word, PDF with an impact appendix from one run each (D-192)
 #   make test-law     the law package alone (packages/law: typecheck, tests, rules; part of make test)
 #   make briefs       one-page and full briefs (PA reforms, bills, levers; NH) from the committed run files -> docs/generated/ (D-170)
 #   make briefs-pdf   print the briefs to PDF with a local Chromium (release build; PDFs are not committed)
@@ -24,9 +24,12 @@
 #   make districts-check  all-states check of that build (counts, seats, population sums, shares)
 #   make districts-profile  peak memory and runtime of the full build and check -> validation/compute/districts_profile.json
 #   make purge-fema   delete every cached FEMA file and every table built from one (D-055)
+#   make bandwidth    bandwidth protection status: settings (pipeline/bandwidth.yaml), this month's use, latest run report (D-190)
+#   make bulk-archives  reproducible .tar.gz / .tar.zst archives with SHA256SUMS of the app bundles and input tables
+#                       -> outputs/bulk/ (for bulk downloads when the site is deployed; D-190). BULK_SETS= picks sets
 # No API keys are needed for any target.
 
-.PHONY: setup data data-live test test-law law-data law-starter app all rules-check validate final-accuracy clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming briefs briefs-runs briefs-pdf
+.PHONY: bandwidth bulk-archives setup data data-live test test-law law-data law-starter app all rules-check validate final-accuracy clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming briefs briefs-runs briefs-pdf
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -61,7 +64,7 @@ law-data:
 	uv run --frozen python -m pipeline.law.states acquire
 	node packages/law/src/cli.ts snapshot
 
-# Pennsylvania starter bills (packages/law, L4; D-189): bill and lever settings from the law snapshot, ONE model run each
+# Pennsylvania starter bills (packages/law, L4; D-192): bill and lever settings from the law snapshot, ONE model run each
 # through the documented interface (about 1 min each), the impact appendix checked by the R14 validator, Word and PDF
 # (a local permissive Chromium) -> outputs/law/starter/<kind>/ (git-ignored).
 law-starter:
@@ -79,6 +82,12 @@ test-law:
 	npx --no-install tsc --noEmit -p packages/law
 	npm --prefix packages/law test --silent
 	node packages/law/tools/rules.ts
+
+bandwidth:
+	uv run --frozen python -m pipeline.run --bandwidth-status
+
+bulk-archives:
+	uv run --frozen python -m tools.bulk_archives $(if $(BULK_SETS),--only $(BULK_SETS),)
 
 app:
 	node cli/run.ts --state 42

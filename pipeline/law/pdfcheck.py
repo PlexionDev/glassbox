@@ -1,4 +1,4 @@
-"""Starter-bill PDF checks (LAW-MOTOR-BUILD.md §4d, §4e; D-189): run after `node packages/law/src/cli.ts pdf <dir>`.
+"""Starter-bill PDF checks (LAW-MOTOR-BUILD.md §4d, §4e; D-192): run after `node packages/law/src/cli.ts pdf <dir>`.
 
 What:   every page of the bill PDF carries the §4d header and footer text (twice: top and bottom); the appendix's
         numbers, which the Rules Gate's R14 validator (tools/brief_check.py) checks against the run file, appear on the
