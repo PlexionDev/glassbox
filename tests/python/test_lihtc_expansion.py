@@ -160,7 +160,18 @@ def test_every_other_field_byte_identical_with_and_without_lihtc_line(tmp_path):
     assert json.dumps(w["baseline"]) == json.dumps(wo["baseline"])
     assert json.dumps(_strip(w), sort_keys=True) == json.dumps(_strip(wo), sort_keys=True)
     line = nh_w["federal_lihtc_expansion_current_law_from_2026"]
-    assert line["label"] == "federal LIHTC expansion (current law from 2026)" and nh_w["new_permitted"] == wo["baseline"]["five_year_total"]
+    # E-108: run outputs carry full quantiles; every quantile field is compared with and without the line.
+    def quantile_fields(x, path=""):
+        if isinstance(x, dict):
+            return {k2: v2 for k, v in x.items() for k2, v2 in quantile_fields(v, f"{path}.{k}").items()} | ({path: x["quantiles"]} if "quantiles" in x else {})
+        if isinstance(x, list):
+            return {k2: v2 for i, v in enumerate(x) for k2, v2 in quantile_fields(v, f"{path}[{i}]").items()}
+        return {}
+    qw, qwo = quantile_fields(_strip(w)), quantile_fields(_strip(wo))
+    assert qw and json.dumps(qw, sort_keys=True) == json.dumps(qwo, sort_keys=True)
+    bt = wo["baseline"]["five_year_total"]
+    assert line["label"] == "federal LIHTC expansion (current law from 2026)"
+    assert all(nh_w["new_permitted"][q] == bt[q] for q in ("p10", "p50", "p90"))
     assert line["five_year"]["p10"] >= 0 and line["five_year"]["p10"] <= line["five_year"]["p50"] <= line["five_year"]["p90"]
     assert sorted(line["by_year"]) == [str(y) for y in range(2027, 2032)]
     extra_lines = [l for l in texts["with"].splitlines() if "Federal LIHTC expansion" in l]

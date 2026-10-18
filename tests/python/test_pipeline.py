@@ -54,6 +54,26 @@ def test_user_agent_identifies_the_project_only(monkeypatch):
     assert user_agent() == USER_AGENT and at not in user_agent()
 
 
+def test_every_request_header_comes_from_the_shared_user_agent():
+    """No code path may put an email (or any hand-written agent) in a request header: every User-Agent set in the
+    fetch code is pipeline.http.user_agent(), and no fetch module holds an email-like literal (AI-use log 2026-10-17)."""
+    import re
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[2]
+    at = "@"
+    email = re.compile(r"[A-Za-z0-9._%+-]+" + at + r"[A-Za-z0-9-]+\.[A-Za-z]{2,}")
+    header = re.compile(r"""["']User-Agent["']\s*:\s*([^,}\n]+)""", re.IGNORECASE)
+    files = [f for d in ("pipeline", "adapters", "districts", "tools", "cli", "scripts") for f in (root / d).rglob("*")
+             if f.suffix in (".py", ".ts", ".sh") and "rules" not in f.parts]
+    assert files
+    for f in files:
+        text = f.read_text(errors="ignore")
+        assert not email.search(text), f"{f.relative_to(root)}: email-like literal"
+        for m in header.finditer(text):
+            assert m.group(1).strip().startswith("user_agent()"), f"{f.relative_to(root)}: User-Agent not from pipeline.http.user_agent()"
+
+
 def test_partial_run_keeps_other_sources_in_provenance(tmp_path):
     run(tmp_path, fixtures=True)
     prov = run(tmp_path, fixtures=True, only={"treasury_daily_yields"})

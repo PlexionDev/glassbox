@@ -47,6 +47,7 @@
  *                            a mid-rank PIT ((draws below + ½ draws equal) ÷ draws), widths, per cell (level county/state;
  *                            five-year total or horizon year; all, county type, start year) with per-state counts for
  *                            cluster bootstraps; plus the state-origin rows with every benchmark point.
+ *         E-108 (D-146): --row-quantiles adds each written row's five-year-total draw quantiles p05-p95 (q); reporting only.
  *         Changed in E-058: --independence defaults to range_independence in assumptions/baseline.yaml (was 0; it only
  *         matters with --calibrate-from), and --calibrate-from must be a file under validation/.
  */
@@ -61,7 +62,7 @@ import { parse as parseYaml } from "yaml";
 import { dropSealed, SEALED_FILE, sealedRules } from "./sealed.ts";
 import {
   alignCounties, centredSorted, clusterBootstrapCI, clusteredMean, countyTypeLookup, estimatePersistence, intervalScoreLog, logError,
-  naiveScale, param, pinballLog, quantile, range, runBaseline, sortedQuantile, verdict, type AssumptionFile, type PermitRecord,
+  naiveScale, param, pinballLog, quantile, quantiles, range, runBaseline, sortedQuantile, verdict, type AssumptionFile, type PermitRecord,
 } from "../model/index.ts";
 
 const { values } = parseArgs({ options: {
@@ -104,6 +105,9 @@ const { values } = parseArgs({ options: {
   // E-066: also write each row's annual actuals (ya) and annual model medians (ym), so a post-hoc candidate can report
   // bias by horizon year. Off by default (rows unchanged).
   "annual-rows": { type: "boolean", default: false },
+  // E-108 (D-146): each written row also carries the model's five-year-total quantiles p05-p95 in 5-point steps (q, an
+  // object), from the same draws as its p10/p90. Reporting only: no draw or existing field changes.
+  "row-quantiles": { type: "boolean", default: false },
   bootstrap: { type: "string", default: "2000" },
   // E-105 (D-142): recent-level anchor settings (model/src/baseline.ts BaselineSettings.anchor), a JSON file
   // { "by_origin": { "<origin>": P }, "all": P } with P = { weight, pooling_k, drift?: { rural, suburban, urban } };
@@ -177,13 +181,13 @@ const DEFINITIONS: Record<F, string> = {
   trend10: "10-year linear trend extrapolated, each year floored at 0, summed",
 };
 /** Compact row keys (as in the E-036 rows: o, g, s, t, a, m, p10, p90, avg5). */
-type OutRow = { o: number; g: string; s: string; t: string; a: number; m: number; p10: number; p90: number; avg5: number; last3?: number; last1?: number; drift?: number; trend10?: number; ya?: number[]; ym?: number[]; lr?: number; rs?: number; lrs?: number };
+type OutRow = { o: number; g: string; s: string; t: string; a: number; m: number; p10: number; p90: number; avg5: number; last3?: number; last1?: number; drift?: number; trend10?: number; ya?: number[]; ym?: number[]; lr?: number; rs?: number; lrs?: number; q?: Record<string, number> };
 const KEY: Record<F, keyof OutRow> = { model: "m", avg5: "avg5", last3: "last3", last1: "last1", drift: "drift", trend10: "trend10" };
 
 type Row = {
   origin: number; geoid: string; state: string; type: string; actual: number; scale: number;
   pt: Record<F, number>; lo: Partial<Record<F, number>>; hi: Partial<Record<F, number>>;
-  yearsActual: number[]; yearsModel: number[]; longRun: number; stateRecent: number; stateLong: number;
+  yearsActual: number[]; yearsModel: number[]; longRun: number; stateRecent: number; stateLong: number; q?: Record<string, number>;
 };
 type AnchorP = { weight: number; pooling_k: number; drift?: Record<string, number> };
 
@@ -336,7 +340,7 @@ async function main(): Promise<void> {
           if (e && e.length > 1) { lo[f] = pt[f] * Math.exp(sortedQuantile(e, 0.1)); hi[f] = pt[f] * Math.exp(sortedQuantile(e, 0.9)); }
         }
         const act = fut.reduce((a, b) => a + b, 0);
-        rows.push({ origin, geoid: c.geoid, state: st, type: t, actual: act, scale: naiveScale(win), pt, lo, hi, yearsActual: fut, yearsModel: c.byYear.map((y) => y.p50), longRun: meanOf(win), stateRecent: stR, stateLong: stL });
+        rows.push({ origin, geoid: c.geoid, state: st, type: t, actual: act, scale: naiveScale(win), pt, lo, hi, yearsActual: fut, yearsModel: c.byYear.map((y) => y.p50), longRun: meanOf(win), stateRecent: stR, stateLong: stL, ...(values["row-quantiles"] ? { q: quantiles(res.countyTotalDraws![i]!) } : {}) });
         if (HUMMING) {
           const e = evalDraws(act, res.countyTotalDraws![i]!);
           for (const k of ["county|total|all", `county|total|type=${t}`, `county|total|origin=${origin}`]) addCell(k, st, origin, e);
@@ -451,7 +455,7 @@ async function main(): Promise<void> {
   };
   const withRows = values.rows === "yes" || (values.rows === "auto" && values.out !== "validation/baseline_backtest.json");
   const RD = 10 ** Number(values["row-decimals"]), rd = (x: number) => Math.round(x * RD) / RD;
-  const extra: { rows?: OutRow[] } = withRows ? { rows: rows.map((r): OutRow => ({ o: r.origin, g: r.geoid, s: r.state, t: r.type, a: r.actual, m: rd(r.pt.model), p10: rd(r.lo.model!), p90: rd(r.hi.model!), avg5: rd(r.pt.avg5), last3: rd(r.pt.last3), last1: rd(r.pt.last1), drift: rd(r.pt.drift), trend10: rd(r.pt.trend10), ...(values["annual-rows"] ? { ya: r.yearsActual, ym: r.yearsModel.map(rd) } : {}), ...(values["anchor-rows"] ? { lr: r4(r.longRun)!, rs: r4(r.stateRecent)!, lrs: r4(r.stateLong)! } : {}) })) } : {};
+  const extra: { rows?: OutRow[] } = withRows ? { rows: rows.map((r): OutRow => ({ o: r.origin, g: r.geoid, s: r.state, t: r.type, a: r.actual, m: rd(r.pt.model), p10: rd(r.lo.model!), p90: rd(r.hi.model!), avg5: rd(r.pt.avg5), last3: rd(r.pt.last3), last1: rd(r.pt.last1), drift: rd(r.pt.drift), trend10: rd(r.pt.trend10), ...(values["annual-rows"] ? { ya: r.yearsActual, ym: r.yearsModel.map(rd) } : {}), ...(values["anchor-rows"] ? { lr: r4(r.longRun)!, rs: r4(r.stateRecent)!, lrs: r4(r.stateLong)! } : {}), ...(r.q ? { q: Object.fromEntries(Object.entries(r.q).map(([k, x]) => [k, rd(x)])) } : {}) })) } : {};
   if (values["write-range-errors"]) {
     const byType = Object.fromEntries([...Map.groupBy(rows, (r) => r.type)].map(([t, rs]) => {
       const e = rs.map((r) => logError(r.actual, r.pt.model)).sort((a, b) => a - b);
