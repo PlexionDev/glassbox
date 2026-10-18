@@ -77,6 +77,32 @@ Hand-written inputs (scope, reach map, drafting rules, each with a quote under 1
 finds in the snapshot) are in `pipeline/law/pa_curated.json`. Open States bulk files were checked and are not used
 (account needed for the session archives; see `pipeline/law/sources.json`).
 
+## Starter bills (L4: Pennsylvania)
+
+`make law-starter` builds two starter bills and their exports in `outputs/law/starter/<kind>/` (git-ignored):
+
+| Bill | Amends (sections in the snapshot) | Adds | Main source clauses (preference tier) |
+| ---- | -------------------------------- | ---- | ------------------------------------- |
+| ADU | MPC § 107 (definitions), § 603 (subsection (m)) | MPC § 603.2 | SB 1346 PN 1747 (same state, introduced bill: no enacted Pennsylvania ADU language exists) |
+| Missing middle | MPC § 107 (definitions) | MPC § 603.3 | HB 2185 PN 2841 (same state, introduced bill) |
+
+- **Assembly (§4b):** each provision takes the best clause by preference (same state enacted, same state introduced,
+  other states enacted); only listed rule-based adaptations are applied (PDF hyphen joins, margin marks, 'this
+  chapter' to 'this section', the MPC's definition form, relettering and list punctuation after an omitted part),
+  each shown before and after in the file; settings fill the clause slots (days, square feet, feet, percent,
+  housing types). Title, amending lines and the effective-date section follow the conventions observed in enacted
+  acts; no severability clause (1 Pa.C.S. § 1925 default). Template fill only: no AI wording.
+- **Linked settings (§4c):** the same settings write the lever-settings document; the default ADU bill gives
+  SB 1346's model command. Edits are tracked (highlighted) and add the disclaimer.
+- **Checks (§4e):** cited sections exist (new ones do not); defined terms once and used; effective date and
+  severability convention; every provision mapped to a lever or not modeled with a bias; reach (an MPC amendment
+  does not reach Philadelphia or Pittsburgh: flagged, home-rule question for counsel); banned words; appendix numbers
+  (R14, at export).
+- **Exports (§4d):** Word (`pa_<kind>_starter.docx`) and PDF (`pa_<kind>_starter.pdf`) with the header and footer on
+  every page; the PDF ends with the impact appendix from one model run (statewide range, district table, chamber
+  summary, limits, run ID, snapshot date), whose numbers the Rules Gate's R14 validator checks against the run file.
+- Golden bills (`fixtures/starter/`) are rebuilt by the tests from the fixture snapshot and must match byte for byte.
+
 ## Commands
 
 ```sh
@@ -87,6 +113,8 @@ node packages/law/src/cli.ts bundle outputs/run_42.json --levers <doc.json> --ou
 node packages/law/src/cli.ts impact [bundle.json]         # "impact not computed" without a bundle
 make law-data                                             # acquire the Pennsylvania law corpus (network)
 node packages/law/src/cli.ts snapshot [snapshot.json]     # check a law snapshot; print its coverage
+node packages/law/src/cli.ts starter adu [--settings s.json] [--edits e.json] [--run run.json]   # starter bill
+make law-starter                                          # both PA starter bills: Word + PDF with impact appendix
 ```
 
 ## Files

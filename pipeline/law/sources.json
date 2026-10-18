@@ -201,13 +201,13 @@
         "downloads.leginfo.legislature.ca.gov"
       ],
       "access": "limited",
-      "limited_reason": "leginfo.legislature.ca.gov answers HTTP 403 to automated requests (robots.txt included), and the bulk host's certificate chain fails verification (self-signed certificate in chain); its session archives are whole-session database files. California enacted reforms are not acquired.",
+      "limited_reason": "leginfo.legislature.ca.gov answers automated requests with a Cloudflare challenge (HTTP 403, 'cf-mitigated: challenge'), a bot block, so its pages and terms cannot be read. Retried 2026-10-18 (L4): the bulk host downloads.leginfo.legislature.ca.gov fails verification against the default certificate store but verifies, with verification on, against the Homebrew OpenSSL CA bundle that pipeline.http already tries; its robots.txt answers HTTP 404 (no rules). Its files are whole-session database archives (pubinfo_2025.zip is 1,288,568,136 bytes), and the terms that would govern them sit behind the bot block, so California stays limited. Note: one inspection connection to read the presented certificate chain was made with verification off (no data requested); no download used it.",
       "terms_url": "https://leginfo.legislature.ca.gov/",
       "terms_checked": "2026-10-18",
       "terms_summary": "Not readable: HTTP 403.",
       "robots_url": "https://leginfo.legislature.ca.gov/robots.txt",
       "robots_checked": "2026-10-18",
-      "robots_result": "HTTP 403: unreadable.",
+      "robots_result": "leginfo.legislature.ca.gov: HTTP 403 (Cloudflare challenge), unreadable; downloads.leginfo.legislature.ca.gov: HTTP 404 (no rules), verified with the Homebrew OpenSSL CA bundle.",
       "downloads": []
     }
   ]

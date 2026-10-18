@@ -1,0 +1,116 @@
+/**
+ * Starter-bill rendering (LAW-MOTOR-BUILD.md §4d): Word blocks, HTML for the PDF, and the impact appendix.
+ *
+ * What:   billBlocks()   the bill as Word blocks: header note, title, enacting clause, sections (added text underlined,
+ *                        edited text highlighted), §4e checks, reach check, provenance table, adaptations, AI-use line;
+ *         billHtml()     the same as HTML for printing, with the §4d header and footer on every page (the header and
+ *                        footer rows of a page-wide table, which Chromium repeats on each printed page) and the
+ *                        impact appendix;
+ *         appendixHtml() the impact appendix from ONE model run: statewide range, district table, chamber summary,
+ *                        limits, run ID and snapshot date. Every number is an anchor (Rules Gate R14 markup) that names
+ *                        its JSON Pointer in the run file, so tools/brief_check.py re-checks it against the run.
+ * Why:    Word for counsel; a PDF whose numbers are machine-checked against the run.
+ */
+
+import type { Block, Run } from "./docx.ts";
+import type { Check, StarterBill } from "./starter.ts";
+import { IMPACT_NOT_COMPUTED, MODEL_PIN } from "./contract.ts";
+
+const h = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+export function billBlocks(bill: StarterBill, checks: Check[], impactNote: string): Block[] {
+  const B: Block[] = [];
+  const p = (runs: Run[] | string, style?: "title" | "heading" | "small" | "center"): void => { B.push({ kind: "p", runs: typeof runs === "string" ? [{ text: runs }] : runs, ...(style ? { style } : {}) }); };
+  p(`${bill.jurisdiction.name} starter bill: ${bill.name}`, "title");
+  p(`Law snapshot ${bill.snapshot_date}. Glassbox law package ${bill.law_package_version}.`, "small");
+  if (bill.disclaimer) p([{ text: bill.disclaimer, bold: true }]);
+  p("AN ACT", "center");
+  p(bill.title);
+  p("The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:");
+  for (const part of bill.parts) {
+    p([{ text: `${part.label} `, bold: true }, { text: part.lead }]);
+    for (const para of part.paras) p([{ text: para.text, underline: para.new && para.text !== "* * *", highlight: !!para.edited }]);
+  }
+  p("Underlined text is new (Pennsylvania convention for added words); highlighted text was edited after generation.", "small");
+  p("Pre-export checks (§4e)", "heading");
+  B.push({ kind: "table", head: ["Check", "Result", "Detail"], rows: checks.map((c) => [c.check, c.status, c.detail]) });
+  p("Provenance", "heading");
+  B.push({ kind: "table", head: ["Provision", "Clause", "Source", "State", "Year", "Enacted", "Preference tier"],
+    rows: bill.provenance.map((r) => [r.provision, r.clause, r.source + (r.part ? ` (${r.part})` : ""), r.state, String(r.year), r.enacted ? "yes" : "no", r.tier]) });
+  p("Adaptations and filled settings", "heading");
+  const ad = bill.provenance.flatMap((r) => [...r.adaptations.map((a) => [r.provision, a.rule, a.before, a.after]), ...r.fills.map((f) => [r.provision, `setting ${f.key}`, f.before, f.after])]);
+  B.push({ kind: "table", head: ["Provision", "Rule or setting", "Before", "After"], rows: ad.length ? ad : [["none", "", "", ""]] });
+  p(bill.ai_use, "small");
+  p(impactNote, "small");
+  return B;
+}
+
+function blocksHtml(blocks: Block[]): string {
+  return blocks.map((b) => {
+    if (b.kind === "table") return `<table><thead><tr>${b.head.map((x) => `<th>${h(x)}</th>`).join("")}</tr></thead><tbody>${b.rows.map((r) => `<tr>${r.map((c) => `<td>${h(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+    const inner = b.runs.map((r) => { let t = h(r.text); if (r.underline) t = `<u>${t}</u>`; if (r.highlight) t = `<mark>${t}</mark>`; if (r.bold) t = `<b>${t}</b>`; return t; }).join("");
+    return b.style === "title" ? `<h1>${inner}</h1>` : b.style === "heading" ? `<h2>${inner}</h2>` : `<p class="${b.style ?? ""}">${inner}</p>`;
+  }).join("\n");
+}
+
+const CSS = `@page{size:Letter;margin:0.9in 0.85in}body{font:11pt/1.45 Georgia,serif;color:#111;background:#fff}h1{font-size:15pt;text-align:center}
+h2{font-size:12pt;margin-top:18pt}p.center{text-align:center}p.small{font-size:9pt;color:#444}table{border-collapse:collapse;width:100%;font-size:8pt;margin:6pt 0}
+td,th{border:1px solid #999;padding:2pt 4pt;vertical-align:top;text-align:left}table.page{border:0;margin:0;font-size:inherit}table.page>thead td,table.page>tfoot td{border:0;font-size:8pt;color:#333;text-align:center;padding:4pt 0}
+table.page>tbody>tr>td{border:0;padding:0}u{text-decoration:underline}mark{background:#ffef8a}.appendix{page-break-before:always}`;
+
+export function billHtml(bill: StarterBill, checks: Check[], impactNote: string, appendixBody: string | null): string {
+  const hf = h(bill.header_footer);
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${h(`${bill.jurisdiction.name} starter bill: ${bill.name}`)}</title><style>${CSS}</style></head><body>
+<table class="page"><thead><tr><td class="hf top">${hf}</td></tr></thead><tfoot><tr><td class="hf bottom">${hf}</td></tr></tfoot><tbody><tr><td>
+${blocksHtml(billBlocks(bill, checks, impactNote))}
+${appendixBody ? `<section class="appendix">${appendixBody}</section>` : `<p>Impact: ${IMPACT_NOT_COMPUTED}.</p>`}
+</td></tr></tbody></table>
+</body></html>
+`;
+}
+
+// --------------------------------------------------------------------------- impact appendix (R14 anchors)
+
+const fmtInt = (v: number) => Math.round(v).toLocaleString("en-US");
+const get = (o: any, ptr: string) => ptr.split("/").slice(1).reduce((a, k) => (a == null ? undefined : a[k.replace(/~1/g, "/").replace(/~0/g, "~")]), o);
+const n = (run: any, ptr: string) => { const v = get(run, ptr); if (typeof v !== "number") throw new Error(`run file: ${ptr} is not a number`); return `<span class="n" data-src="run" data-path="${ptr}" data-rule="int">${fmtInt(v)}</span>`; };
+const s = (run: any, ptr: string) => { const v = get(run, ptr); if (typeof v !== "string") throw new Error(`run file: ${ptr} is not a string`); return `<span class="n" data-src="run" data-path="${ptr}" data-rule="str">${h(v)}</span>`; };
+const rng = (run: any, base: string) => `${n(run, base + "/p50")} (<span class="k" data-lit="interval">80%</span> range ${n(run, base + "/p10")} to ${n(run, base + "/p90")})`;
+
+/** Headline scenario and the benchmark whose district balance the run reports, per bill kind. */
+export const APPENDIX_SCENARIO = { adu: { headline: "/adu_all_types_scenario/increment_vs_baseline/five_year_total", counts: "adu_benchmark", countsLabel: "the detached ADU benchmark" },
+  missing_middle: { headline: "/scenarios/1/increment_vs_baseline/five_year_total", counts: "missing_middle_benchmark", countsLabel: "the missing-middle benchmark" } } as const;
+
+/** The appendix page (its own HTML document, checked by R14) and its body (inserted into the bill's PDF). */
+export function appendixHtml(bill: StarterBill, run: any, runRel: string): { html: string; body: string } {
+  const sc = APPENDIX_SCENARIO[bill.bill];
+  if (bill.bill === "missing_middle" && run.scenarios?.[1]?.scenario !== "missing_middle_benchmark") throw new Error("run file: scenarios/1 is not the missing-middle benchmark");
+  const title = `Impact appendix: ${bill.name} starter bill (${bill.jurisdiction.name})`;
+  const c = (scen: string, key: string, f: string) => n(run, `/long_range_context/counts/${scen}/central/${key}/${f}`);
+  const rows = [["State House districts", "lower_districts"], ["State Senate districts", "upper_districts"], ["Counties", "counties"]]
+    .map(([label, key]) => `<tr><td>${label}</td><td>${c("baseline", key!, "short_term_shortage")} of ${c("baseline", key!, "areas")}</td><td>${c(sc.counts, key!, "short_term_shortage")} of ${c(sc.counts, key!, "areas")}</td></tr>`).join("");
+  const clock = run.approval_clock_scenario?.increment_vs_baseline?.five_year_total
+    ? `<li>The deemed-approval clause, reported separately: ${rng(run, "/approval_clock_scenario/increment_vs_baseline/five_year_total")} more homes.</li>` : "";
+  const nm = bill.lever_settings.provisions.filter((p) => p.mapping === "not_modeled");
+  const body = `<h1>${h(title)}</h1>
+<p>One model run through the documented interface (lever-settings document to the model's command line; run file back as a run-bundle reference). Run ${s(run, "/run_id")}, model code ${s(run, "/reproduce/model_code_sha256")}, law snapshot ${s(run, "/law/as_of")}.</p>
+<h2>Statewide</h2>
+<ul><li>Homes likely to be permitted over five years under current law (baseline): ${rng(run, "/baseline/five_year_total")}.</li>
+<li>With the starter bill's provisions, relative to current law: ${rng(run, sc.headline)} more homes.</li>${clock}</ul>
+<p>Confidence: the <span class="k" data-lit="interval">80%</span> range is the statement of confidence; the middle value is not a point forecast.</p>
+<h2>Districts and chamber summary</h2>
+<table><thead><tr><th>Area</th><th>Short of homes, current law</th><th>Short of homes, with ${h(sc.countsLabel)}</th></tr></thead><tbody>${rows}</tbody></table>
+<p>Chamber summary: State House, ${c("baseline", "lower_districts", "short_term_shortage")} of ${c("baseline", "lower_districts", "areas")} districts short of homes under current law and ${c(sc.counts, "lower_districts", "short_term_shortage")} with ${h(sc.countsLabel)}; State Senate, ${c("baseline", "upper_districts", "short_term_shortage")} of ${c("baseline", "upper_districts", "areas")} and ${c(sc.counts, "upper_districts", "short_term_shortage")}. A district is short of homes when its net household growth over the five years exceeds new homes plus vacant homes returned to use (central release speed; county balances shared out to districts by population).</p>
+<h2>Limits</h2>
+<ul><li>Per-district increments are not in the run file: the district table uses the run's district balance for ${h(sc.countsLabel)}.</li>
+<li>Philadelphia and Pittsburgh are excluded: an amendment of the Municipalities Planning Code does not reach cities of the first and second class (reach check; home-rule question for counsel).</li>
+<li>Provisions not modeled, with the direction of the bias that leaves: ${nm.map((p) => `${h(p.id.replace(/_/g, " "))} (${p.bias})`).join("; ") || "none"}.</li>
+${run.reproduce?.model_code_sha256 !== MODEL_PIN.model_code_sha256 ? "<li>The run's model code differs from the model version this law package was tested against.</li>" : ""}
+<li>${h(bill.edited ? "Impact figures reflect the provisions as generated; edited language has not been re-analyzed." : "The figures reflect the provisions as generated.")}</li></ul>
+<p>Reproduce: ${s(run, "/reproduce/command")}</p>`;
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="glassbox-sources" content='${JSON.stringify({ run: runRel })}'><title>${h(title)}</title></head><body>
+${body}
+</body></html>
+`;
+  return { html, body };
+}
