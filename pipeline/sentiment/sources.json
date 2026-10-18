@@ -40,7 +40,7 @@
       "attribution": "Page view data: Wikimedia Foundation Analytics API (CC0 1.0).",
       "robots_url": "https://wikimedia.org/robots.txt",
       "robots_checked": "2026-10-18",
-      "robots_result": "wikimedia.org/robots.txt and doc.wikimedia.org/robots.txt answer HTTP 404 (no rules), so the API paths are allowed.",
+      "robots_result": "wikimedia.org/robots.txt redirects (301) to www.wikimedia.org/robots.txt, which answers HTTP 404, as does doc.wikimedia.org/robots.txt: no rules, so the API paths are allowed. The acquisition follows a robots redirect on the same site only (RFC 9309); data requests never follow redirects.",
       "rate": "One request at a time, at least 1 s apart (60 per minute, under the 200 per minute limit); pipeline/bandwidth.yaml applies",
       "downloads": ["https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/{article}/monthly/2015070100/{end}"]
     },
