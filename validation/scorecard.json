@@ -1,9 +1,9 @@
 {
- "generated": "2026-10-17T21:48:32",
+ "generated": "2026-10-17T23:14:18",
  "run_ids": {
-  "42": "ed574c8a9332",
+  "42": "ef9fd7a0ed31",
   "42_counties": 67,
-  "33": "1f2445a617ed",
+  "33": "ab99079b3ad3",
   "33_counties": 10
  },
  "rows": [
@@ -61,62 +61,30 @@
   },
   {
    "area": "Range honesty",
-   "metric": "Releases, owners 65–74 → 75–84: fresh-state counties inside the model range (FL, OH, MN, AZ)",
+   "metric": "Releases, owners 65–74 → 75–84: fresh-state counties inside the 80% range production draws (FL, OH, MN, AZ; E-128)",
    "target": "70–90%",
-   "value": 0.514,
+   "value": 0.206,
    "status": "misses",
    "source": "validation/release_validation_states.json",
    "detail": {
-    "04": {
-     "counties": 15,
-     "median_log_error": 0.108,
-     "share_within_range": 0.4
-    },
-    "12": {
-     "counties": 67,
-     "median_log_error": 0.114,
-     "share_within_range": 0.284
-    },
-    "27": {
-     "counties": 87,
-     "median_log_error": 0.068,
-     "share_within_range": 0.54
-    },
-    "39": {
-     "counties": 88,
-     "median_log_error": 0.051,
-     "share_within_range": 0.682
-    }
+    "04": 0.067,
+    "12": 0.149,
+    "27": 0.253,
+    "39": 0.227
    }
   },
   {
    "area": "Range honesty",
-   "metric": "Releases, owners 75+ → 85+: fresh-state counties inside the model range (FL, OH, MN, AZ)",
+   "metric": "Releases, owners 75+ → 85+: fresh-state counties inside the 80% range production draws (FL, OH, MN, AZ; E-128)",
    "target": "70–90%",
-   "value": 0.996,
-   "status": "misses",
+   "value": 0.879,
+   "status": "meets",
    "source": "validation/release_validation_states.json",
    "detail": {
-    "04": {
-     "counties": 15,
-     "median_log_error": -0.002,
-     "share_within_range": 0.933
-    },
-    "12": {
-     "counties": 67,
-     "median_log_error": 0.003,
-     "share_within_range": 1.0
-    },
-    "27": {
-     "counties": 87,
-     "median_log_error": -0.05,
-     "share_within_range": 1.0
-    },
-    "39": {
-     "counties": 88,
-     "median_log_error": 0.007,
-     "share_within_range": 1.0
-    }
+    "04": 0.8,
+    "12": 0.866,
+    "27": 0.816,
+    "39": 0.966
    }
   },
   {
@@ -607,28 +575,28 @@
    "area": "Speed",
    "metric": "Full state build, command line (production draws, sensitivity panel computed)",
    "target": "PA build < 2 min (Paul, D-064 amendment)",
-   "value": 25.0,
+   "value": 29.7,
    "status": "meets",
    "source": "outputs/profile/profile_<fips>.json (`make profile`)",
    "detail": {
     "42": {
-     "total_s": 25.0,
+     "total_s": 29.7,
      "draws": 5000,
-     "peak_rss_mb": 1577,
+     "peak_rss_mb": 1063,
      "slowest_phase": {
-      "phase": "long-range context",
-      "ms": 13239,
-      "heap_mb": 91
+      "phase": "sensitivity panel (tornado, fit window, variance shares)",
+      "ms": 20439,
+      "heap_mb": 78
      }
     },
     "33": {
-     "total_s": 9.0,
+     "total_s": 10.7,
      "draws": 5000,
-     "peak_rss_mb": 901,
+     "peak_rss_mb": 766,
      "slowest_phase": {
-      "phase": "long-range context",
-      "ms": 5088,
-      "heap_mb": 80
+      "phase": "sensitivity panel (tornado, fit window, variance shares)",
+      "ms": 7439,
+      "heap_mb": 104
      }
     }
    }
@@ -637,8 +605,8 @@
    "area": "Speed",
    "metric": "Live state run (1,000 draws, cached sensitivity panel)",
    "target": "≤ 5 s",
-   "value": 7.8,
-   "status": "misses",
+   "value": 3.9,
+   "status": "meets",
    "source": "outputs/live/profile_<fips>.json (`node cli/run.ts --live`)",
    "detail": null
   },
@@ -646,27 +614,25 @@
    "area": "Speed",
    "metric": "Slider recompute: one scenario after moving one assumption (live draws, caches warm)",
    "target": "≤ 300 ms (stretch ≤ 100 ms)",
-   "value": 74,
+   "value": 51,
    "status": "meets",
    "source": "outputs/live/profile_<fips>.json",
    "detail": {
     "42": {
-     "adu": 244,
-     "adu other types": 242,
-     "middle": 126,
-     "parking": 74,
-     "tod": 116,
+     "adu": 201,
+     "middle": 116,
+     "parking": 71,
+     "tod": 114,
      "fees": 29,
-     "slider: ADU after moving one assumption": 73
+     "slider: ADU after moving one assumption": 51
     },
     "33": {
-     "adu": 230,
-     "adu other types": 278,
-     "middle": 29,
-     "parking": 17,
-     "tod": 28,
+     "adu": 118,
+     "middle": 26,
+     "parking": 16,
+     "tod": 23,
      "fees": 6,
-     "slider: ADU after moving one assumption": 74
+     "slider: ADU after moving one assumption": 25
     }
    }
   },
