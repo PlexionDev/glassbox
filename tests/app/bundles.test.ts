@@ -111,6 +111,7 @@ test("each bill choice runs its own bill's overlay command (D-175: HB 2186's run
   const hb = pa.choices!.find((c) => c.id === "hb2186")!;
   assert.equal(hb.bill, "hb2186");
   assert.equal(hb.stand_in, undefined);
-  assert.deepEqual(hb.separate_lines, ["adu_garage_conversion", "adu_interior_conversion", "adu_attached_addition", "adu_all_types"]);
+  assert.equal(hb.scenario, "adu_all_types");
+  assert.deepEqual(hb.separate_lines, ["adu_detached", "adu_garage_conversion", "adu_interior_conversion", "adu_attached_addition"]);
   assert.ok(pa.choices!.filter((c) => c.kind === "bill").every((c) => c.bill), "every PA bill choice names its definition");
 });

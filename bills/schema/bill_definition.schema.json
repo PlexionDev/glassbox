@@ -170,7 +170,7 @@
         },
         "command": {
           "type": "string",
-          "pattern": "^node cli/run\\.ts --state 42( --set [a-z0-9_]+=[0-9.eE+-]+)*( --exclude-places [0-9:,]+)?( --middle-parking market)?( --approval-clock pa_sb1346)?$"
+          "pattern": "^node cli/run\\.ts --state 42( --set [a-z0-9_]+=[0-9.eE+-]+)*( --exclude-places [0-9:,]+)?( --middle-parking market)?( --approval-clock pa_sb1346)?( --adu-headline all_types)?$"
         },
         "note": {
           "type": "string",
@@ -194,6 +194,12 @@
               "type": "string",
               "enum": [
                 "pa_sb1346"
+              ]
+            },
+            "adu-headline": {
+              "type": "string",
+              "enum": [
+                "all_types"
               ]
             }
           }
@@ -542,7 +548,8 @@
           "enum": [
             "exclude-places",
             "middle-parking",
-            "approval-clock"
+            "approval-clock",
+            "adu-headline"
           ]
         },
         "parameters": {

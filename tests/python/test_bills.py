@@ -258,7 +258,9 @@ def test_bound_outside_the_bill_is_refused():
 def test_hb2186_result_is_every_adu_type_it_allows():
     d = load("hb2186")
     res = d["overlay"]["result"]
-    assert res["total"] == "adu_types_variant.all_types_five_year_total"
+    assert res["total"] == "adu_all_types_scenario.increment_vs_baseline.five_year_total"
+    assert d["overlay"]["flags"] == {"adu-headline": "all_types"} and load("sb1346")["overlay"]["flags"]["adu-headline"] == "all_types"
+    assert load("sb1346")["overlay"]["result"]["total"] == res["total"]  # both ADU bills headline all types (Paul, 2026-10-18)
     assert set(res["parts"]) == {"detached", "garage_conversion", "interior_conversion_or_junior_adu", "attached_addition"}
     run_ts = Path("cli/run.ts").read_text()
     for k, path in res["parts"].items():
@@ -266,10 +268,11 @@ def test_hb2186_result_is_every_adu_type_it_allows():
     # The type clauses point at the run's own type names.
     topics = {c["id"]: c for c in d["clauses"]}
     assert topics["garage_and_accessory_structures"]["model"]["kind"] == "structural"
-    assert "attached_addition" in topics["attached_or_detached"]["model"]["model_element"]["contains"]
+    assert {k: topics["attached_or_detached"]["model"][k] for k in ("kind", "flag", "value")} == {"kind": "flag", "flag": "adu-headline", "value": "all_types"}
     # A synthetic run resolves every path, scenarios picked by id.
     q = lambda n: {"p10": n - 1, "p50": n, "p90": n + 1}
     run = {"scenarios": [{"scenario": "missing_middle_benchmark"}, {"scenario": "adu_benchmark", "increment_vs_baseline": {"five_year_total": q(10)}}],
+           "adu_all_types_scenario": {"increment_vs_baseline": {"five_year_total": q(40)}},
            "adu_types_variant": {"all_types_five_year_total": q(40),
                                  "components": {k: {"five_year_total": q(10)} for k in res["parts"] if k != "detached"}}}
     assert reader.resolve(run, res["parts"]["detached"]) == q(10) and reader.resolve(run, res["total"]) == q(40)
@@ -277,11 +280,12 @@ def test_hb2186_result_is_every_adu_type_it_allows():
         reader.check_result({**res, "parts": {**res["parts"], "x": "adu_types_variant.components.tiny_house.five_year_total"}}, "t")
 
 
-def test_hb2186_coverage_is_flagged_for_paul_with_the_narrower_reading():
+def test_hb2186_coverage_is_decided_with_the_narrower_reading_noted():
     d = load("hb2186")
     cov = d["coverage"]
-    assert d["overlay"]["flags"] == {} and d["municipal_exclusions"] == []
-    assert "Paul's call" in cov["status"] and "flagged" in cov["status"]
+    assert "exclude-places" not in d["overlay"]["flags"] and d["municipal_exclusions"] == []
+    assert "Decided by Paul, 2026-10-18" in cov["status"] and "Title 53 reading" in cov["status"]
+    assert "not taken" in cov["narrower_reading"]["note"]
     sb = load("sb1346")
     assert cov["narrower_reading"]["exclude_places"] == sb["overlay"]["flags"]["exclude-places"]
     j = next(c for c in d["clauses"] if c["id"] == "jurisdiction")

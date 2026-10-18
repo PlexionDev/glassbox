@@ -276,6 +276,10 @@ const { values } = parseArgs({ options: {
   // bill's 14-day ADU clause, on the ADU benchmark). Its parameters are in assumptions/levers/approval_clocks.yaml,
   // read only with this flag. Adds an approval_clock_scenario block; no other output changes.
   "approval-clock": { type: "string" },
+  // ADU bill headline (D-175 ruling, Paul 2026-10-18; off unless given): "all_types" adds adu_all_types_scenario, the ADU
+  // benchmark plus the ADU-types variant summed draw by draw per county and year (the headline of a bill that allows every
+  // ADU type, HB 2186 and SB 1346), and its increment under each economy. Reporting only: no other output changes.
+  "adu-headline": { type: "string" },
   // Single-stair buildings (P1 lever 4, E-086, D-122; off unless given): mt_sb213, nh_sb282, co_hb1273, tn_sb2834,
   // tx_sb2835 or id_h706 (statute register variants; small apartment buildings). Its parameters are in
   // assumptions/levers/single_stair.yaml, read only with this flag. Adds a single_stair_scenario block; no other output changes.
@@ -685,6 +689,8 @@ async function main(): Promise<void> {
   })() : undefined;
   // P1 lever 3 (E-080): the same pattern.
   const ACL = values["approval-clock"] as ApprovalClockVariant | undefined;
+  const ADU_ALL = values["adu-headline"] === "all_types";
+  if (values["adu-headline"] && !ADU_ALL) throw new Error(`--adu-headline ${values["adu-headline"]}: the only value is all_types`);
   const aclFile = ACL ? (() => {
     const f = parseYaml(readFileSync(ACL_PARAMS, "utf8")) as AssumptionFile;
     const errors = validateAssumptions(f, ACL_PARAMS);
@@ -1662,14 +1668,23 @@ async function main(): Promise<void> {
   // ADU other-types variant (D-076, E-053): garage conversions, interior conversions or junior ADUs, attached additions,
   // each with its own size, cost, rent, eligible-lot share and share of California's permits. Never part of the benchmark.
   const TYPE_NAMES = { garage: "garage_conversion", interior: "interior_conversion_or_junior_adu", attached: "attached_addition" } as const;
-  const typesParams = SC_ENV ? SC_ENV.credit(params) : params; // E-135: the same mechanism as the benchmark, so the same stress
-  const aduTypes = !typesAllowed ? [] : timed("adu other types", () => withEnv(SC_ENV, () => (Object.keys(TYPE_NAMES) as (keyof typeof TYPE_NAMES)[]).map((k) => runAduBenchmark({
-    counties: contexts, reference: aduRef, treasury10y: SC_ENV?.treasuryForProjects ?? treasuryForProjects, years, draws, params: typesParams, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(typesParams), localLaw: localAduLaw(typesParams),
-    calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS, transferByType: transferByTypeFor(typesParams), calibrationCredit: aduCredit(params, draws, SC_ENV), seed,
-    priorRate: usePrior ? { urban: get(typesParams, priorIds.urban), "not urban": get(typesParams, priorIds["not urban"]) } : undefined,
-    variant: { name: TYPE_NAMES[k], sqft: get(params, `adu_types_sqft_${k}`), costRatio: get(params, `adu_types_cost_ratio_${k}`), rentRatio: get(params, `adu_types_rent_ratio_${k}`),
-      lotShare: k === "attached" ? new Float64Array(draws).fill(1) : get(params, `adu_types_eligible_${k}`), permitShare: normalizedAduShares(params)[`adu_types_share_${k}`], needsYardRoom: k === "attached" },
-  }))));
+  const runTypes = (env: ScenEnv | undefined) => {
+    const typesParams = env ? env.credit(params) : params; // E-135: the same mechanism as the benchmark, so the same stress
+    return withEnv(env, () => (Object.keys(TYPE_NAMES) as (keyof typeof TYPE_NAMES)[]).map((k) => runAduBenchmark({
+      counties: contexts, reference: aduRef, treasury10y: env?.treasuryForProjects ?? treasuryForProjects, years, draws, params: typesParams, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(typesParams), localLaw: localAduLaw(typesParams),
+      calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS, transferByType: transferByTypeFor(typesParams), calibrationCredit: aduCredit(params, draws, env), seed,
+      priorRate: usePrior ? { urban: get(typesParams, priorIds.urban), "not urban": get(typesParams, priorIds["not urban"]) } : undefined,
+      variant: { name: TYPE_NAMES[k], sqft: get(params, `adu_types_sqft_${k}`), costRatio: get(params, `adu_types_cost_ratio_${k}`), rentRatio: get(params, `adu_types_rent_ratio_${k}`),
+        lotShare: k === "attached" ? new Float64Array(draws).fill(1) : get(params, `adu_types_eligible_${k}`), permitShare: normalizedAduShares(params)[`adu_types_share_${k}`], needsYardRoom: k === "attached" },
+    })));
+  };
+  const aduTypes = !typesAllowed ? [] : timed("adu other types", () => runTypes(SC_ENV));
+  // D-175 (--adu-headline all_types): every ADU type, summed draw by draw per county and year.
+  const sumAllTypes = (det: ReturnType<typeof main.adu>, types: typeof aduTypes) =>
+    summarize("adu_all_types", years, contexts, det.countyYearDraws!.map((cy, i) => cy.map((yd, h) => Float64Array.from(yd, (x, d) => x + types.reduce((t, r) => t + r.countyYearDraws![i]![h]![d]!, 0)))), draws,
+      ["All ADU types: the detached ADU benchmark plus the ADU-types variant's garage conversions, interior conversions or junior ADUs and attached additions (D-076, E-053), summed draw by draw (D-175)."]);
+  if (ADU_ALL && !aduTypes.length) throw new Error("--adu-headline all_types needs the ADU-types variant, which is not run as of a past date");
+  const aduAll = ADU_ALL ? sumAllTypes(adu, aduTypes) : undefined;
   const otherTypesDraws = Float64Array.from({ length: draws }, (_, d) => aduTypes.reduce((t, r) => t + r.stateTotalDraws[d]!, 0));
   const allTypesDraws = Float64Array.from(otherTypesDraws, (x, d) => x + adu.stateTotalDraws[d]!);
   const middle = timed("middle", main.middle);
@@ -1703,24 +1718,25 @@ async function main(): Promise<void> {
       const stressed = c === "downturn";
       const st = stressed === (ECONOMY === "downturn") ? undefined : scenarios(params, draws, b.countyYearDraws!, stressed ? downturnEnv : undefined);
       const r = { adu: st ? st.adu() : adu, middle: st ? st.middle() : middle, tod: st ? st.tod() : tod, parking: sc ? sc.parking() : parking, fees: sc ? sc.fees() : fees, feesLocal: sc && documentedFees ? sc.feesLocal() : feesLocal };
-      const list = [r.adu, r.middle, r.parking, r.tod, r.fees, ...(r.feesLocal ? [r.feesLocal] : [])];
+      const all = aduAll ? (st ? sumAllTypes(r.adu, runTypes(stressed ? downturnEnv : undefined)) : aduAll) : undefined;
+      const list = [r.adu, r.middle, r.parking, r.tod, r.fees, ...(r.feesLocal ? [r.feesLocal] : []), ...(all ? [all] : [])];
       return {
         condition: c, chosen: c === ECONOMY, label: ECON!.f.conditions[c].label, under: underEconomy(c),
         level_shift_by_county_type: ECON!.f.conditions[c].shift_by_type,
         baseline_five_year: roundRange(b.state.total),
         increments_five_year: Object.fromEntries(list.map((x) => [x.scenario, roundRange(x.state.total)])),
         with_reform_five_year: Object.fromEntries(list.map((x) => [x.scenario, roundRange(range(addDraws(b.stateTotalDraws, x.stateTotalDraws)))])),
-        ...(stressed ? { stress_path: { label: DOWNTURN_STRESS_LABEL, experiment: "E-135", decision: "D-173", applies_to: [...STRESS_APPLIES_TO] } } : {}),
+        ...(stressed ? { stress_path: { label: DOWNTURN_STRESS_LABEL, experiment: "E-135", decision: "D-173", applies_to: [...STRESS_APPLIES_TO, ...(aduAll ? ["adu_all_types"] : [])] } } : {}),
       };
     };
     return {
       experiment: ECON.f.experiment, decision: ECON.f.decision, chosen: ECONOMY, framing: ECON.f.framing,
       cycle_bias_disclosure: "The baseline ran high in the 2005–2009 bust and low in the 2010s expansion; see D-168.",
       transformation: ECON.f.transformation, increments: ECON.f.increments,
-      increment_reads_baseline: { adu_benchmark: false, missing_middle_benchmark: false, parking_benchmark: true, tod_benchmark: false, fee_benchmark: true, ...(feesLocal ? { fee_companion_documented_fees: true } : {}) },
+      increment_reads_baseline: { adu_benchmark: false, missing_middle_benchmark: false, parking_benchmark: true, tod_benchmark: false, fee_benchmark: true, ...(feesLocal ? { fee_companion_documented_fees: true } : {}), ...(aduAll ? { adu_all_types: false } : {}) },
       downturn_stress_path: {
         label: DOWNTURN_STRESS_LABEL, experiment: "E-135", decision: "D-173", source: "pipeline/stress_tests.py STRESSES[\"recession\"] (E-043)",
-        applies_to: [...STRESS_APPLIES_TO],
+        applies_to: [...STRESS_APPLIES_TO, ...(aduAll ? ["adu_all_types"] : [])],
         settings: { treasury_10y_shift_pp: DOWNTURN_STRESS.treasuryShiftPp, risk_premium_small_builder_change: DOWNTURN_STRESS.riskPremiumUp, construction_rate_spread_change: DOWNTURN_STRESS.constructionSpreadUp,
           cost_to_value_drift_pct: DOWNTURN_STRESS.costToValueDriftPct, job_growth_change_per_year: DOWNTURN_STRESS.jobs, labour_force_growth_change_per_year: DOWNTURN_STRESS.lf },
         how: "The two credit settings: each draw shifted by the stress's change from today (the stress test pins them at central + 0.02; the shift keeps the run's draw uncertainty); the California ADU calibration keeps the unstressed draws (E-047). Rates: the scenario pro formas' 10-year Treasury moves by the shift. Demand: each county's absorption is recomputed with the job and labour-force changes added (the --demand-shock path); the run's demand block reports the unstressed absorption (used by parking and fees).",
@@ -2523,7 +2539,7 @@ async function main(): Promise<void> {
   const drawFlags = (ECON ? ` --economy ${ECONOMY}` : "") + (SLK ? ` --stress-lockin ${SLK.level}` : "") + (values.draws ? ` --draws ${draws}` : "") + (values["sensitivity-draws"] ? ` --sensitivity-draws ${SENSITIVITY_DRAWS}` : "") + pins.map(([id, x]) => ` --set ${id}=${x}`).join("") + (values["demand-shock"] ? ` --demand-shock ${values["demand-shock"]}` : "") + (values["credit-shock"] ? ` --credit-shock ${values["credit-shock"]}` : "")
     + (asOf ? ` --as-of ${asOf.as_of_date} --data-dir ${relative(process.cwd(), resolve(DATA))} --refit ${relative(process.cwd(), resolve(REFIT!))}` : REFIT ? ` --refit ${relative(process.cwd(), resolve(REFIT))}` : "") + (values.place ? ` --place ${values.place} --place-county ${values["place-county"]}` : "") + (PLACE_OTHER_COUNTIES.length ? ` --place-other-counties ${PLACE_OTHER_COUNTIES.join(",")} --place-primary-share ${values["place-primary-share"]}` : "")
     + (values["place-structure"] ? ` --place-structure ${values["place-structure"]}` : "") + (values["place-components"] !== "missing_middle,parking" ? ` --place-components ${values["place-components"]}` : "") + (values["score-years"] ? ` --score-years ${values["score-years"]}` : "") + (values["score-weights"] ? ` --score-weights ${values["score-weights"]}` : "") + (values.overlay !== "overlay.yaml" ? ` --overlay ${values.overlay}` : "")
-    + (values["lot-size"] ? ` --lot-size ${values["lot-size"]}` : "") + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "") + (CBR ? ` --commercial-by-right ${CBR}` : "") + (LSC ? ` --lot-size-cap ${LSC}` : "") + (ACL ? ` --approval-clock ${ACL}` : "") + (SST ? ` --single-stair ${SST}` : "") + (MHL ? ` --manufactured ${MHL}` : "") + (values["without-placements-line"] ? " --without-placements-line" : "") + (LIHTC_ON ? ` --lihtc-line${values["lihtc-line-file"] ? ` --lihtc-line-file ${values["lihtc-line-file"]}` : ""}` : "") + (OCV ? ` --office-conversion ${OCV}` : "") + (OCV && OCL.length ? ` --office-conversion-layers ${OCL.join(",")}` : "") + (values["baseline-anchor"] ? ` --baseline-anchor ${values["baseline-anchor"]}` : "") + (values["baseline-centre"] ? ` --baseline-centre ${values["baseline-centre"]}` : "") + (values["lot-state-pooling"] ? ` --lot-state-pooling ${values["lot-state-pooling"]}` : "") + (values["baseline-cycle-drift"] ? ` --baseline-cycle-drift ${values["baseline-cycle-drift"]}` : "") + (values["baseline-metro"] ? ` --baseline-metro ${values["baseline-metro"]}` : "");
+    + (values["lot-size"] ? ` --lot-size ${values["lot-size"]}` : "") + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "") + (CBR ? ` --commercial-by-right ${CBR}` : "") + (LSC ? ` --lot-size-cap ${LSC}` : "") + (ACL ? ` --approval-clock ${ACL}` : "") + (ADU_ALL ? " --adu-headline all_types" : "") + (SST ? ` --single-stair ${SST}` : "") + (MHL ? ` --manufactured ${MHL}` : "") + (values["without-placements-line"] ? " --without-placements-line" : "") + (LIHTC_ON ? ` --lihtc-line${values["lihtc-line-file"] ? ` --lihtc-line-file ${values["lihtc-line-file"]}` : ""}` : "") + (OCV ? ` --office-conversion ${OCV}` : "") + (OCV && OCL.length ? ` --office-conversion-layers ${OCL.join(",")}` : "") + (values["baseline-anchor"] ? ` --baseline-anchor ${values["baseline-anchor"]}` : "") + (values["baseline-centre"] ? ` --baseline-centre ${values["baseline-centre"]}` : "") + (values["lot-state-pooling"] ? ` --lot-state-pooling ${values["lot-state-pooling"]}` : "") + (values["baseline-cycle-drift"] ? ` --baseline-cycle-drift ${values["baseline-cycle-drift"]}` : "") + (values["baseline-metro"] ? ` --baseline-metro ${values["baseline-metro"]}` : "");
   runId.update(drawFlags);
   const command = asOf
     ? `make setup && uv run python -m pipeline.retrocast build ${asOf.case_id} && node cli/run.ts --state ${stateFips}${drawFlags}`
@@ -2581,6 +2597,10 @@ async function main(): Promise<void> {
       other_types_five_year_total: roundRange(range(otherTypesDraws)),
       all_types_five_year_total: { ...roundRange(range(allTypesDraws)), note: "detached benchmark + other types, summed draw by draw" },
     } } : { adu_types_variant: { status: "not run as of a past date: the type shares are post-2017 evidence (set them in the case overlay to run it)" } }),
+    ...(aduAll ? { adu_all_types_scenario: { ...scenarioJson(aduAll), label: "All ADU types (detached + garage conversions + interior conversions + attached additions)", decision: "D-175",
+      parts: { detached: roundRange(adu.state.total), ...Object.fromEntries(aduTypes.map((r) => [r.scenario, roundRange(r.state.total)])) },
+      method: "The ADU benchmark (detached, at least 600 sq ft) plus the ADU-types variant (D-076, E-053), summed draw by draw per county and year. The detached benchmark is fitted on the detached share of California's ADU permits (E-054), so the sum counts each type once. Sensitivity panel and decisive assumption: the detached benchmark's.",
+      limits: "Counts single-family detached lots only: rowhouse, twin and other attached single-family lots, which ADU bills such as HB 2186 also cover, are not eligible ADU lots in the model (understates, most in Philadelphia and Pittsburgh). House floor areas are not in the model, so a limit tied to the house's size (HB 2186: half the house) is not applied (overstates on small houses). The ADU-types variant reuses the benchmark's hazard multipliers and, outside California, its transfer factor (unexamined)." } } : {}),
     ...(exclusionOut ? { excluded_places: exclusionOut } : {}),
     ...(localTowns && TRACKER ? { local_implementation: {
       tracker: TRACKER_PATH, label: TRACKER.label, decision: "D-109",

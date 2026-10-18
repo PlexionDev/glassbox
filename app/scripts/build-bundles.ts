@@ -111,25 +111,33 @@ const q3 = (x: AnyRec | undefined | null): Quant | null => {
 const fmt = (n: number, d = 0): string => n.toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: 0 });
 const rangeText = (x: Quant): string => `80% range ${fmt(x.p10)} to ${fmt(x.p90)}, median ${fmt(x.p50)}`;
 
-// ADU types a bill allows beyond the detached benchmark (D-076, E-053), shown as separate lines (HB 2186's own run, D-175).
+// The parts of an all-types ADU headline (D-175; Paul, 2026-10-18): detached ADUs (the benchmark) and the ADU-types
+// variant's types (D-076, E-053), each shown as its own line inside the headline.
 const ADU_TYPE_LINES: Record<string, { component?: string; label: string }> = {
-  adu_garage_conversion: { component: "garage_conversion", label: "ADU type: garage conversions" },
-  adu_interior_conversion: { component: "interior_conversion_or_junior_adu", label: "ADU type: interior conversions" },
-  adu_attached_addition: { component: "attached_addition", label: "ADU type: attached additions" },
-  adu_all_types: { label: "All ADU types (detached plus garage and interior conversions and attached additions, summed draw by draw)" },
+  adu_detached: { label: "Detached ADUs (the ADU benchmark)" },
+  adu_garage_conversion: { component: "garage_conversion", label: "Garage conversions" },
+  adu_interior_conversion: { component: "interior_conversion_or_junior_adu", label: "Interior conversions" },
+  adu_attached_addition: { component: "attached_addition", label: "Attached additions" },
 };
 
 function scenarioBlock(run: AnyRec, key: string): AnyRec | null {
   if (key === "single_stair_scenario") return run.single_stair_scenario ?? null;
   if (key === "approval_clock") return run.approval_clock_scenario ?? null;
+  if (key === "adu_all_types") return run.adu_all_types_scenario ?? null;
   const t = ADU_TYPE_LINES[key];
   if (t) {
+    if (!t.component) {
+      const det = (run.scenarios as AnyRec[] | undefined)?.find((s) => s.scenario === "adu_benchmark");
+      if (!det) return null;
+      return { label: t.label, increment_vs_baseline: det.increment_vs_baseline, adu_type_line: true,
+        what_if: "One detached ADU of at least 600 sq ft per single-family lot (the contest benchmark).", source_path: "scenarios[adu_benchmark].increment_vs_baseline.five_year_total" };
+    }
     const v = run.adu_types_variant as AnyRec | undefined;
-    const f = t.component ? v?.components?.[t.component]?.five_year_total : v?.all_types_five_year_total;
+    const f = v?.components?.[t.component]?.five_year_total;
     if (!f) return null;
     return { label: t.label, method: String(v!.method ?? ""), increment_vs_baseline: { five_year_total: f }, adu_type_line: true,
       what_if: "From the ADU-types variant (D-076, E-053), not the contest benchmark.",
-      source_path: t.component ? `adu_types_variant.components.${t.component}.five_year_total` : "adu_types_variant.all_types_five_year_total" };
+      source_path: `adu_types_variant.components.${t.component}.five_year_total` };
   }
   return (run.scenarios as AnyRec[] | undefined)?.find((s) => s.scenario === key) ?? null;
 }
@@ -225,7 +233,7 @@ const EQUATION = "Added homes = Σ over building types k of Eligible lots × P(p
 
 function mathFor(run: AnyRec, sc: AnyRec, c: ChoiceConfig): Choice["math"] {
   const steps: MathStep[] = [];
-  const path = c.scenario === "single_stair_scenario" ? "single_stair_scenario" : `scenarios[${c.scenario}]`;
+  const path = c.scenario === "single_stair_scenario" ? "single_stair_scenario" : c.scenario === "adu_all_types" ? "adu_all_types_scenario" : `scenarios[${c.scenario}]`;
   const five = q3(sc.increment_vs_baseline?.five_year_total)!;
   steps.push({ label: "Result: added homes over five years, relative to current law", value: rangeText(five), source: `run JSON ${path}.increment_vs_baseline.five_year_total (state draws summed draw by draw)` });
   if (five.quantiles) steps.push({ label: "Full distribution (5th to 95th percentile)", value: Object.entries(five.quantiles).map(([k, v]) => `${k.toUpperCase()} ${fmt(v)}`).join(" · "), source: `${path}.increment_vs_baseline.five_year_total.quantiles` });
@@ -281,7 +289,7 @@ function separateLines(run: AnyRec, c: ChoiceConfig, sc: AnyRec): SeparateLine[]
   for (const k of c.separate_lines ?? []) {
     const b = scenarioBlock(run, k);
     const f = q3(b?.increment_vs_baseline?.five_year_total);
-    if (b && f) out.push({ id: k, label: k === "approval_clock" ? "14-day deemed approval of ADU permits" : String(b.label ?? k), five_year: f, note: String(b.what_if ?? b.label ?? ""),
+    if (b && f) out.push({ id: k, label: k === "approval_clock" ? "14-day deemed approval of ADU permits" : String(b.label ?? k), five_year: f, note: String(b.what_if ?? b.label ?? ""), ...(b.adu_type_line ? { in_headline: true } : {}),
       steps: [
         { label: ADU_TYPE_LINES[k] ? "This figure: added ADUs of this kind over five years, relative to current law" : "This figure: added homes over five years from this clause alone, relative to current law", value: rangeText(f),
           source: typeof b.source_path === "string" ? `run JSON ${b.source_path}` : `run JSON ${k === "approval_clock" ? "approval_clock_scenario" : k}.increment_vs_baseline.five_year_total` },
@@ -355,10 +363,15 @@ export function buildAnswers(cfg: BundlesConfig, s: StateConfig, runs: Record<st
       separate_lines: separateLines(r.run, c, sc),
       assumptions: assumptionsFor(r.run, c.sensitivity),
       sensitivity_basis: c.sensitivity_basis ?? null,
-      decisive: sc.decisive_assumption ? { assumption: String(sc.decisive_assumption.assumption), why_decisive: String(sc.decisive_assumption.why_decisive ?? ""), pins: sc.decisive_assumption.five_year_total_p50_at ?? {} } : null,
+      decisive: (() => {
+        // D-175: an all-types ADU headline has no panel of its own; it shows the detached ADUs' decisive assumption, labelled.
+        const det = c.scenario === "adu_all_types" ? scenarioBlock(r.run, "adu_benchmark") : null;
+        const da = (sc.decisive_assumption ?? det?.decisive_assumption) as AnyRec | undefined;
+        return da ? { assumption: String(da.assumption) + (det && !sc.decisive_assumption ? " (detached ADUs' panel)" : ""), why_decisive: String(da.why_decisive ?? ""), pins: da.five_year_total_p50_at ?? {} } : null;
+      })(),
       math: mathFor(r.run, sc, c),
       top_counties: (((sc.counties ?? sc.by_county) as AnyRec[] | undefined) ?? []).map((x) => ({ name: String(x.name), five_year: q3(x.five_year_total ?? x.five_year)! })).filter((x) => x.five_year).sort((a, b) => b.five_year.p50 - a.five_year.p50).slice(0, 5),
-      literature: literatureFor(r.run, c.scenario),
+      literature: literatureFor(r.run, c.scenario) ?? (c.scenario === "adu_all_types" ? literatureFor(r.run, "adu_benchmark") : null),
       limits: limitsFor(r.run, sc, c),
     });
   }

@@ -47,31 +47,41 @@ for (const st of ["pa", "nh"]) {
 test("PA SB 1346 keeps its 14-day clause on a separate line and flags its sensitivity basis", () => {
   const a = parseAnswers(JSON.parse(readFileSync(join(BUNDLES, "pa", "answers.json"), "utf8")));
   const sb = a.choices.find((c) => c.id === "sb1346")!;
-  assert.deepEqual(sb.separate_lines.map((l) => l.id), ["approval_clock"]);
+  assert.deepEqual(sb.separate_lines.map((l) => l.id), ["adu_detached", "adu_garage_conversion", "adu_interior_conversion", "adu_attached_addition", "approval_clock"]);
   assert.match(a.runs[sb.run]!.command, /--approval-clock pa_sb1346/);
-  assert.match(whyLine(sb)!, /without this bill's overlay/);
-  assert.match(sb.separate_lines[0]!.steps[0]!.source!, /approval_clock_scenario/);
+  assert.match(whyLine(sb)!, /without this bill's overlay|detached ADU benchmark's/);
+  const clock = sb.separate_lines.find((l) => l.id === "approval_clock")!;
+  assert.match(clock.steps[0]!.source!, /approval_clock_scenario/);
+  assert.equal(clock.in_headline, undefined); // the 14-day clause is never inside the headline
   const manifest = JSON.parse(readFileSync(join(BUNDLES, "pa", "districts", "manifest.json"), "utf8")) as { note: string };
   assert.match(manifest.note, /SB 1346 does not reach 2 municipalities/);
 });
 
-test("PA HB 2186 (its own bill run, D-175): no stand-in label; the ADU types it allows are separate lines, split by type", () => {
+test("PA ADU bills (D-175; Paul, 2026-10-18): headline on all ADU types, detached and each other type as lines inside it", () => {
   const a = parseAnswers(JSON.parse(readFileSync(join(BUNDLES, "pa", "answers.json"), "utf8")));
+  assert.equal(a.choices.filter((c) => c.stand_in).length, 0);
+  assert.doesNotMatch(JSON.stringify(a), /stand-in: ADU benchmark|on the reading taken/);
   const hb = a.choices.find((c) => c.id === "hb2186")!;
   assert.equal(hb.stand_in, null);
-  assert.equal(a.choices.filter((c) => c.stand_in).length, 0);
   assert.doesNotMatch(a.runs[hb.run]!.command, /--exclude-places/); // no municipality excluded
-  assert.match(hb.description, /on the reading taken/);
-  assert.deepEqual(hb.separate_lines.map((l) => l.id), ["adu_garage_conversion", "adu_interior_conversion", "adu_attached_addition", "adu_all_types"]);
-  const [garage, interior, attached, all] = hb.separate_lines;
-  assert.match(garage!.steps[0]!.source!, /adu_types_variant\.components\.garage_conversion/);
-  assert.match(all!.steps[0]!.source!, /adu_types_variant\.all_types_five_year_total/);
-  // The all-types median sits above the detached headline and below the sum of every part's 90th percentile.
-  const head = hb.conditions.typical!.five_year;
-  assert.ok(all!.five_year.p50 > head.p50 && all!.five_year.p50 < head.p90 + garage!.five_year.p90 + interior!.five_year.p90 + attached!.five_year.p90);
+  assert.match(hb.description, /covers Philadelphia and Pittsburgh \(Title 53 reading\)/);
+  for (const c of [hb, a.choices.find((x) => x.id === "sb1346")!]) {
+    assert.equal(c.scenario, "adu_all_types");
+    assert.match(a.runs[c.run]!.command, /--adu-headline all_types/);
+    assert.deepEqual(Object.keys(c.conditions).sort(), ["downturn", "expansion", "typical"]);
+    const parts = c.separate_lines.filter((l) => l.in_headline);
+    assert.deepEqual(parts.map((l) => l.id), ["adu_detached", "adu_garage_conversion", "adu_interior_conversion", "adu_attached_addition"]);
+    assert.match(parts[0]!.steps[0]!.source!, /scenarios\[adu_benchmark\]/);
+    assert.match(parts[1]!.steps[0]!.source!, /adu_types_variant\.components\.garage_conversion/);
+    // The all-types headline sits above the detached part and below the sum of every part's 90th percentile.
+    const head = c.conditions.typical!.five_year;
+    assert.ok(head.p50 > parts[0]!.five_year.p50 && head.p50 < parts.reduce((t, l) => t + l.five_year.p90, 0));
+    assert.match(c.math.steps[0]!.source!, /adu_all_types_scenario/);
+    assert.match(c.decisive!.assumption, /detached ADUs' panel/); // the detached panel, labelled (review, D-175)
+    assert.ok(c.literature);
+  }
   const manifest = JSON.parse(readFileSync(join(BUNDLES, "pa", "districts", "manifest.json"), "utf8")) as { scenarios: { id: string; stand_in?: string }[] };
   assert.equal(manifest.scenarios.find((s) => s.id === "hb2186")!.stand_in, undefined);
-  assert.doesNotMatch(JSON.stringify(a), /stand-in: ADU benchmark/);
 });
 
 test("committed bundles carry the three economies (E-134) and the economy block's limits", () => {
@@ -84,7 +94,7 @@ test("committed bundles carry the three economies (E-134) and the economy block'
       assert.ok(d.baseline_five_year.p50 < t.baseline_five_year.p50 && t.baseline_five_year.p50 < x.baseline_five_year.p50, `${st} ${c.id} baselines ordered`);
       // ADU, missing-middle and TOD increments do not read the baseline (E-134): the same under expansion; under downturn
       // they carry the E-043 recession stress path and its label (E-135, D-173); parking and fees move with the baseline.
-      if (["adu_benchmark", "missing_middle_benchmark", "tod_benchmark"].includes(c.scenario)) {
+      if (["adu_benchmark", "adu_all_types", "missing_middle_benchmark", "tod_benchmark"].includes(c.scenario)) {
         assert.equal(x.five_year.p50, t.five_year.p50);
         assert.ok(x.same_as_typical && !d.same_as_typical);
         assert.equal(d.stress_label, "downturn includes the recession stress path (E-043), a stress assumption, not a fitted relationship");
