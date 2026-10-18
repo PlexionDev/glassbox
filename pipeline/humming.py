@@ -14,7 +14,9 @@ Inputs: validation/baseline_humming_rows.json (calibration cells and state rows 
         validation/e056_city_range_bins.json, validation/e056_city_quantiles.json (city back-test rows with full
         quantiles, E-108), validation/sigma_calibration.json, validation/calibration_card.json,
         validation/retrocasts/<case>/quantiles.json (tuning cases' full quantiles regenerated from the pinned code, E-108),
-        validation/retrocasts/<case>/effect_estimation.json, validation/retrocasts/fresh_cases.json (status text only),
+        validation/retrocasts/<case>/effect_estimation.json, validation/experiments/e107/results.json (E-107 pooled
+        placebo separation, D-147: criterion 7's placebo part and criterion 5's conclusive-estimate count),
+        validation/baseline_cycle_bias.json (E-108b, criterion 4 over the cycle), validation/retrocasts/fresh_cases.json (status text only),
         validation/sensitivity_sobol.json, validation/stress_tests.json, validation/locked_test_set.json (the list of
         locked units only; no outcome is read), levers/*.yaml.
         Sealed county-years (D-087) were dropped by the back-test at load; no Raleigh, Grand Rapids, Spokane or Montana
@@ -61,8 +63,8 @@ INPUTS = [
     "validation/baseline_humming_rows.json", "validation/baseline_benchmarks.json", "validation/eligible_lots_validation.json",
     "validation/release_validation_states.json", "validation/e056_city_range_bins.json", "validation/sigma_calibration.json",
     "validation/calibration_card.json", "validation/retrocasts/fresh_cases.json", "validation/sensitivity_sobol.json",
-    "validation/stress_tests.json", "validation/locked_test_set.json", "validation/e056_city_quantiles.json",
-    "validation/baseline_cycle_bias.json",
+    "validation/stress_tests.json", "validation/locked_test_set.json", "validation/experiments/e107/results.json",
+    "validation/e056_city_quantiles.json", "validation/baseline_cycle_bias.json",
 ]
 COUNTY_BENCHMARK = "last3"  # D-146: the 3-year average at county level (Paul, 2026-10-17)
 STATE_RULING = "last1"  # D-146: "last year at state level" (Paul's ruling names it; the best by data is checked against it)
@@ -591,7 +593,11 @@ def criterion_4(bb, lots, sigma, cyc) -> dict:
                        + ", ".join(f"{w.replace('_', ' ')} {cyc['windows'][w]['overall']['median_signed_log_error']:+.3f}" for w in ("full_cycle", "bust", "expansion"))}
 
 
-def criterion_5(card) -> dict:
+def criterion_5(card, e107) -> dict:
+    conclusive = [r["row"] for r in e107_rows(e107) if r["label"] == "estimated effect"]
+    if conclusive:
+        raise SystemExit(f"E-107 has conclusive estimates ({conclusive}): compare the model with them in criterion 5 before reporting (pipeline/humming.py)")
+    n107 = sum(1 for r in e107_rows(e107) if r["in_rule"])  # rule pools and cases (the reported all-six pool left out)
     rows = []
     for r in card["retrocasts"]:
         ref, what = NO_REFORM[r["case"]]
@@ -613,10 +619,10 @@ def criterion_5(card) -> dict:
     dis = [x["case"] for x in rows if not x["agrees_descriptively"]]
     parts = [
         {"part": "direction in every scored retrocast", "status": NYM,
-         "reason": "no retrocast effect estimate passes the D-084 gate (all inconclusive; New Hampshire not run), so the true direction cannot be attributed",
+         "reason": f"no retrocast effect estimate passes the D-084 gate (single-case estimates all inconclusive, New Hampshire not run; E-107 pooled and per-case county estimates: 0 of {n107} pass), so the true direction cannot be attributed",
          "descriptive": f"actual vs the no-reform reference agrees with the model's direction in {len(rows) - len(dis)} of {len(rows)} (unattributed); against: {', '.join(dis) or 'none'}"},
         {"part": "inside every conclusive causal estimate", "status": MET if with_ci and inside == len(with_ci) else NYM,
-         "value": f"{inside} of {len(with_ci)} conclusive estimates (retrocasts: 0 pass the D-084 gate; literature intervals that contain zero are not conclusive: {', '.join(null_ci) or 'none'})",
+         "value": f"{inside} of {len(with_ci)} conclusive estimates (retrocasts: 0 pass the D-084 gate, single-case or E-107 pooled; literature intervals that contain zero are not conclusive: {', '.join(null_ci) or 'none'})",
          "reason": None if with_ci else "no conclusive causal estimate exists yet",
          "note": "T2 (Chicago TOD): the model's median lies inside the paper's null interval, which is about 130 times the median: consistent, but not a conclusive estimate"},
     ]
@@ -639,8 +645,8 @@ def criterion_6(fresh) -> dict:
             "summary": "Raleigh and Grand Rapids not pre-registered or scored"}
 
 
-def criterion_7(sobol, stress) -> dict:
-    plac = []
+def criterion_7(sobol, stress, e107) -> dict:
+    plac = []  # single-case D-084 placebos (reported, superseded as the criterion input by E-107)
     for case in RETRO:
         f = V / f"retrocasts/{case}/effect_estimation.json"
         if not f.exists():
@@ -654,6 +660,10 @@ def criterion_7(sobol, stress) -> dict:
                      "fake_date": None if not t else {"year": t["fake_reform"], "exceeds_treated": t["exceeds_treated"]}})
     run = [p for p in plac if "passes_D084_c" in p]
     ok = sum(p["passes_D084_c"] for p in run)
+    rows = e107_rows(e107)
+    pools = [r for r in rows if r["kind"] == "pool" and r["in_rule"]]
+    cases = [r for r in rows if r["kind"] == "case"]
+    n_sep_pools, n_sep_cases = sum(r["separates"] for r in pools), sum(r["separates"] for r in cases)
     seeds = []
     for s, v in sobol["states"].items():
         for sc, c in v["scenarios"].items():
@@ -661,10 +671,15 @@ def criterion_7(sobol, stress) -> dict:
                 seeds.append({"state": s, "scenario": sc, "configuration": k, "top3_stable": a["top3_stable_across_seeds"], "same_order": a["top3_same_order"]})
     stable = sum(x["top3_stable"] for x in seeds)
     parts = [
-        {"part": "placebos (fake dates, untreated places)", "status": (MET if ok == len(run) else NOT_MET) if run else NYM,
+        {"part": "placebos (fake dates, untreated places): E-107 pooled placebo separation (D-147)",
+         "status": MET if n_sep_pools == len(pools) and n_sep_cases == len(cases) else NOT_MET,
+         "value": f"E-107: placebos separate from the real effect in {n_sep_pools} of {len(pools)} reform-type pools and {n_sep_cases} of {len(cases)} cases "
+                  f"(two-sided permutation p <= 0.10 across placebo units and dates, outside the placebo 90% band, both variants)",
+         "e107": rows, "gap": f"{len(pools) - n_sep_pools} pools and {len(cases) - n_sep_cases} cases do not separate" if n_sep_pools < len(pools) or n_sep_cases < len(cases) else None},
+        {"part": "single-case placebos, D-084 (c) (reported; superseded by E-107)", "status": REPORTED,
          "value": f"placebo effects as large as the real one in {len(run) - ok} of {len(run)} cases (D-084 (c) needs rank p <= 0.10); "
                   f"fake-date placebo exceeds the treated in {sum(bool(p['fake_date'] and p['fake_date']['exceeds_treated']) for p in run)}",
-         "cases": plac, "gap": f"{len(run) - ok} cases fail the placebo rank" if ok < len(run) else None},
+         "cases": plac},
         {"part": "top-3 drivers stable across two seeds (Sobol, parking and fees, PA and NH)", "status": MET if stable == len(seeds) else NOT_MET,
          "value": f"{stable} of {len(seeds)} state x scenario x configuration panels", "panels": seeds},
         {"part": "driver stability for the baseline, ADU, missing middle, TOD and the levers", "status": NYM,
@@ -673,7 +688,24 @@ def criterion_7(sobol, stress) -> dict:
         {"part": "stress tests (reported)", "status": REPORTED, "value": f"{stress['passed']} of {stress['total']}"},
     ]
     return {"id": 7, "name": "Robustness", "target": "placebos near zero, and the top drivers stable across seeds",
-            "status": roll_up([p["status"] for p in parts]), "parts": parts, "summary": parts[0]["value"] + "; seeds " + parts[1]["value"]}
+            "status": roll_up([p["status"] for p in parts]), "parts": parts, "summary": parts[0]["value"] + "; seeds " + parts[2]["value"]}
+
+
+def e107_rows(e107) -> list[dict]:
+    """E-107 rows: per pool and per case, main-variant effect (share of the pre-period level) and 90% interval, the
+    permutation p in both variants, separation (both variants) and the D-084 label."""
+    out = []
+    for name, p in e107["pools"].items():
+        m, a = p["variants"]["main"]["sc"], p["variants"]["anticipation_free"]["sc"]
+        out.append({"kind": "pool", "row": name, "in_rule": p["in_rule"], "cases": p["cases"], "effect_share": m["effect_share"],
+                    "ci_90_share": m["ci_90_share"], "p_main": m["placebo"]["p"], "p_anticipation_free": a["placebo"]["p"],
+                    "separates": p["verdict"]["separates"], "label": p["verdict"]["label"]})
+    for c, x in e107["cases"].items():
+        m, a = x["variants"]["main"]["sc"], x["variants"]["anticipation_free"]["sc"]
+        out.append({"kind": "case", "row": c, "in_rule": True, "effect_share": m["effect_share"], "ci_90_share": m["ci_90_share"],
+                    "p_main": m["placebo"]["p"], "p_anticipation_free": a["placebo"]["p"], "separates": x["verdict"]["separates"],
+                    "label": x["verdict"]["label"]})
+    return out
 
 
 def criterion_8() -> dict:
@@ -797,7 +829,7 @@ def markdown(doc: dict) -> str:
     for x in c[1:]:
         o += [f"## {x['id']}. {x['name']}", "", f"Target: {x['target']}. Status: **{x['status']}**.", ""]
         for p in x.get("parts", []):
-            extra = {k: v for k, v in p.items() if k not in ("part", "status", "cases", "panels", "widths") and v is not None}
+            extra = {k: v for k, v in p.items() if k not in ("part", "status", "cases", "panels", "widths", "e107") and v is not None}
             o.append(f"- {p['part']}: **{p['status']}**. " + "; ".join(f"{k.replace('_', ' ')} {fmt(v)}" for k, v in extra.items()))
         if x["id"] == 4:
             cy = x["cycle"]
@@ -815,8 +847,14 @@ def markdown(doc: dict) -> str:
             o += [f"- {k['case']}: prereg {k['prereg_exists']}, score {k['score_exists']} ({k['status_text']})" for k in x["cases"]]
             o.append(f"- Reason: {x['reason']}.")
         if x["id"] == 7:
-            o += ["", "| Case | Placebo rank p (synthetic / DiD, each variant) | Passes D-084 (c) | Fake-date placebo exceeds treated |", "|---|---|---|---|"]
-            for p in x["parts"][0]["cases"]:
+            o += ["", "E-107 (D-147): pooled placebo separation on national county donors (effect = mean post-reform gap as a share of the pre-period level, main variant; separation and label over both variants).", "",
+                  "| Pool or case | Effect (90% interval) | Placebo p (main / anticipation-free) | Separates | D-084 label |", "|---|---|---|---|---|"]
+            for r in x["parts"][0]["e107"]:
+                name = f"pool: {r['row']}" + ("" if r["in_rule"] else " (reported)")
+                o.append(f"| {name if r['kind'] == 'pool' else r['row']} | {r['effect_share']:+.3f} ({r['ci_90_share'][0]:+.3f} to {r['ci_90_share'][1]:+.3f}) | "
+                         f"{r['p_main']:.3f} / {r['p_anticipation_free']:.3f} | {'yes' if r['separates'] else 'no'} | {r['label']} |")
+            o += ["", "Single-case D-084 placebos (reported):", "", "| Case | Placebo rank p (synthetic / DiD, each variant) | Passes D-084 (c) | Fake-date placebo exceeds treated |", "|---|---|---|---|"]
+            for p in x["parts"][1]["cases"]:
                 if "placebo_rank_p" in p:
                     ps = "; ".join(f"{v['synthetic_p']} / {v['did_p']}" for v in p["placebo_rank_p"].values())
                     o.append(f"| {p['case']} | {ps} | {p['passes_D084_c']} | {p['fake_date']['exceeds_treated'] if p['fake_date'] else '-'} |")
@@ -845,7 +883,7 @@ def build() -> dict:
         criterion_1(hr, lots, _load("validation/release_validation_states.json"), _load("validation/e056_city_range_bins.json"), card, fresh,
                     _load("validation/locked_test_set.json"), _load("validation/e056_city_quantiles.json")),
         criterion_2(bb, hr, card), criterion_3(bb, hr), criterion_4(bb, lots, _load("validation/sigma_calibration.json"), _load("validation/baseline_cycle_bias.json")),
-        criterion_5(card), criterion_6(fresh), criterion_7(_load("validation/sensitivity_sobol.json"), _load("validation/stress_tests.json")),
+        criterion_5(card, _load("validation/experiments/e107/results.json")), criterion_6(fresh), criterion_7(_load("validation/sensitivity_sobol.json"), _load("validation/stress_tests.json"), _load("validation/experiments/e107/results.json")),
         criterion_8(),
     ]
     retro_q = [f"validation/retrocasts/{r['case']}/quantiles.json" for r in card["retrocasts"] if (V / f"retrocasts/{r['case']}/quantiles.json").exists()]
