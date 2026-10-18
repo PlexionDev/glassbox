@@ -4646,7 +4646,16 @@
    "disclosures": "No data read. Commercial lot-supply series (Zonda's New Home Lot Supply Index, Metrostudy, John Burns) and builder-association surveys are not opened or used.",
    "registered": "2026-10-18",
    "decisions": "D-180",
-   "decision": "pending"
+   "decision": "reject",
+   "closed": "2026-10-18",
+   "before": {
+    "signal": "none"
+   },
+   "after": {
+    "S1": "fails: no candidate measures lots (NRS and SOC count homes; HUD and the Federal Reserve have no lot series); commercial and builder-association sources barred",
+    "result": "validation/experiments/e140/source_search.json"
+   },
+   "note": "NOT TESTED: no permissive public source of finished-lot supply (registered stop rule S1). No proxy substituted; production unchanged; nothing built."
   }
  ]
 }
