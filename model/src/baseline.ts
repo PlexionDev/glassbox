@@ -103,10 +103,12 @@ export interface BaselineSettings {
    *   λ   = k ÷ (k + permits in the start-level years), k = poolingK: partial pooling toward the long-run share,
    *         strongest where the recent level rests on few permits (k = 0: none);
    *   g   = drift(geoid), an annual log drift (default 0), s = years from the last data year to the simulated year.
+   *         E-143 (D-183): with driftShape { kind: "level", maxYears: Y } the factor is exp(g) (a flat level shift) for
+   *         s <= Y and 1 beyond (no adjustment past the horizon the back-test covers); absent = exp(g·s).
    * A county whose simulated median is 0 is left as simulated. One mechanism for every county; places differ only
    * through their own permit history (and, for drift, their county type).
    */
-  anchor?: { weight: number; poolingK: number; drift?: (geoid: string) => number };
+  anchor?: { weight: number; poolingK: number; drift?: (geoid: string) => number; driftShape?: { kind: "level"; maxYears: number } };
   /**
    * E-134 (D-169) economic condition, a scenario layer the user chooses (absent = production, "typical"): a log level
    * shift per county (the phase's median back-test error for its county type), applied to every draw and year after
@@ -424,7 +426,8 @@ export function runBaseline(
         const g = s.anchor.drift?.(c.geoid) ?? 0;
         total.fill(0);
         for (let h = 0; h < H; h++) {
-          const f = base * Math.exp(g * (B + 1 + h));
+          const sY = B + 1 + h, sh = s.anchor.driftShape;
+          const f = base * (sh ? (sY <= sh.maxYears ? Math.exp(g) : 1) : Math.exp(g * sY));
           const yd = yearDraws[h]!;
           for (let dd = 0; dd < D; dd++) { yd[dd]! *= f; total[dd]! += yd[dd]!; }
         }

@@ -4895,6 +4895,30 @@
    },
    "note": "REJECTED: fails T1, T2, T3, T4 and N3. The national not-started months' supply has no stable relation to later state permits (fold slopes change sign). Production unchanged; goldens byte-identical. Masked states: pooled figures only.",
    "amendments": "2026-10-18, review after the result, no gate re-evaluated: (1) the retrocast public-date rule differs from E-141's (year o_c - 1 figures public by 1 June o_c, matching the start-year lag); all six cases meet both rules, so no drift changes; (2) the N3 tolerances are the SE of the change in the signed median, not of |median| (on |median| they would be rural 0.0044, suburban 0.0103, urban 0.0130; rural, the failing type, is unchanged); (3) N5 passes exactly at its rounded tolerance (0.00695 vs 0.0070; unrounded SE 0.00701); T1's fixed +0.01 alternative fails by 0.0001 (|candidate| 0.02663 vs 0.02652); (4) the retrocast tolerance rests on 6 cases in 5 state clusters; (5) the measured SE reflects how unevenly the reference candidate's effect fell across states as well as noise, so tolerances depend on the reference pair chosen (a question for Paul). None changes the verdict: T2, T3 and T4 fail by wide margins."
+  },
+  {
+   "id": "E-143",
+   "date": "2026-10-18",
+   "stage": "D fix (cycle series; Paul 2026-10-18: 'B: run the flat-shift arm only, capped at the horizon the back-test covers, under the new noise-based tolerances, disclosed as following E-141')",
+   "role": "tuning",
+   "title": "FOLLOWS E-141, DESIGNED AFTER ITS RESULT: the monthly-permits signal as a flat state level shift on production's county paths, capped at the back-tested horizon (five years after the last data year); noise-based no-worse tolerances; arm B only",
+   "hypothesis": "E-141 (D-181) passed T2-T4 and N1-N5 but failed pooled bias (-0.017 -> -0.036, 5.2 own-pair SEs, 2.8 placebo SEs); its NH check showed the compounding drift puts 76% of a shift in 2029-2031 and that headlines carried the drift one year past the back-tested horizon. A flat level shift, applied only within the five years the back-test covers, may keep the signal's gains with less pooled-bias movement.",
+   "change": "pipeline/e143_level.py (new). Model: model/src/baseline.ts anchor driftShape { kind: 'level', maxYears } (factor exp(g) for s <= maxYears, 1 after; absent = exp(g s), production unchanged); cli/baseline-backtest.ts --cycle-drift and cli/run.ts --baseline-cycle-drift read an optional \"shape\": {\"kind\": \"level\", \"max_years\": 5} (enters the run ID through the file). Level c = gamma (x - xbar) for every county of the state, x = E-137 mom; xbar = mean x of the fit rows (E-133 rule) with an intercept estimated and discarded (E-141 rule); (a, gamma) minimise sum |y - a - gamma (x - xbar)| on OTHER states' E-137 state rows, start years 1990..o-5; gamma grid -1.00..+2.00 step 0.005, ties to the smaller |gamma| then the negative. c = 0 where x is missing. Cap: s = 1..5 (back-test years); headlines (last data year 2025): 2027-2030 shifted, 2031 not. Retrocasts: rows 1990..o_c-5, case state left out, x(o_c) only if public by the as-of date. Headlines: all states 1990-2020, x(2025).",
+   "commands": [
+    "uv run python -m pipeline.e143_level score-prod",
+    "uv run python -m pipeline.e143_level fit",
+    "uv run python -m pipeline.e143_level score",
+    "uv run python -m pipeline.e143_level retro",
+    "uv run python -m pipeline.e143_level headlines",
+    "uv run python -m pipeline.e143_level gates",
+    "uv run python -m pipeline.e143_level humming",
+    "IF ADOPTED: signal as a pipeline-built input, gamma/xbar and the shape in assumptions/baseline.yaml, cli/run.ts reads them by default; regenerate baseline validation files; make golden ACCEPT=E-143 and make golden-ci ACCEPT=E-143 after a field diff (masked states pass/fail only); panel, scorecard, briefs (R14), app bundles"
+   ],
+   "expected": "State skill and bust bias improve as in E-141 (somewhat less in the bust: no compounding); pooled bias moves less than E-141's -0.020 but probably more than the placebo SE 0.0070, so the pooled no-worse check is the most likely failure; county-type bias and coverage likely within tolerance.",
+   "rule": "Fixed before any fit or score. Alone against production (acfb919; E-117 baseline; start years 2005-2019; same draws, seeds, LOO widths). TARGETS (E-133): T2 |median signed log error| falls by more than one state-block bootstrap SE (2,000 resamples, seed 143) in the bust (2005-2009) AND in the expansion (2010-2019); T3 production minus candidate county mean absolute log error > 1 x its SE clustered by state; T4 the same for statewide five-year totals. NO WORSE, tolerances from validation/noise_tolerances.json (SHA-256 f46912b0a5fb7b127d6bae9aa2189e3236eb53931ab4caf09f9aa600fd153353; placebo pair, one state-clustered SE of the paired change): pooled bias |candidate| - |production| <= 0.0070 (no exemption); N1/N2 |coverage - nominal| change <= county 80% 0.0037, county 50% 0.0037, statewide 80% 0.0144, statewide 50% 0.0160; N3 |median signed error| change <= rural 0.0073, suburban 0.0080, urban 0.0178; N4 six tuning retrocasts: mean interval score / actual change <= 0.4303 AND <= 1.05 x C0's (ratio floor) AND no case inside its C0 80% range falls outside; N5 bust county mean absolute log error change <= 0.0084. ADOPT only if ALL hold; otherwise REJECT: production unchanged, goldens byte-identical. Reported either way: one comparison table, bias by start year, gamma by fold, PA and NH headlines (NH change reported), humming before and after.",
+   "disclosures": "DESIGNED AFTER E-141's result (its T1 failure and NH check); follows E-137 and E-141; arm A (E-141 unchanged under noise tolerances) not run. The placebo tolerances were measured with E-141's compounding drift on the same state-drift path, a mechanism of similar size; the retrocast tolerance rests on six cases (weak; ratio floor kept). Retrocast fits use current-vintage state rows (E-141 disclosure). Masked states pooled only.",
+   "registered": "2026-10-18",
+   "decisions": "D-183"
   }
  ]
 }

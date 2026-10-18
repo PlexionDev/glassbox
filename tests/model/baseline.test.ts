@@ -219,3 +219,12 @@ test("anchor (E-105): share pooling moves counties toward their long-run share; 
   assert.ok(Math.abs(ratio(0) - Math.exp(0.05)) < 1e-6 && Math.abs(ratio(4) - Math.exp(0.25)) < 1e-6);
   assert.throws(() => runBaseline(input, { ...s, centre: "median", anchor: { weight: 1, poolingK: 0 } }));
 });
+
+test("anchor drift shape (E-143): a flat level shift for the first maxYears years after the data, none after", () => {
+  const s: BaselineSettings = { ...settings, trendDamping: { value: 0, distribution: { type: "fixed" } } };
+  const a = runBaseline(input, { ...s, anchor: { weight: 0, poolingK: 0 } });
+  const g = runBaseline(input, { ...s, anchor: { weight: 0, poolingK: 0, drift: () => 0.05, driftShape: { kind: "level", maxYears: 3 } } });
+  const ratio = (h: number) => g.counties[0]!.byYear[h]!.p50 / a.counties[0]!.byYear[h]!.p50;
+  for (const h of [0, 1, 2]) assert.ok(Math.abs(ratio(h) - Math.exp(0.05)) < 1e-6);
+  for (const h of [3, 4]) assert.ok(Math.abs(ratio(h) - 1) < 1e-9);
+});
