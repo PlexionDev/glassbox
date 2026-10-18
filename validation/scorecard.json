@@ -1,9 +1,9 @@
 {
- "generated": "2026-10-17T21:10:09",
+ "generated": "2026-10-17T21:32:24",
  "run_ids": {
-  "42": "e651ce5bcda4",
+  "42": "ae285446e255",
   "42_counties": 67,
-  "33": "38a33fdfda5d",
+  "33": "0e8fa416866a",
   "33_counties": 10
  },
  "rows": [
@@ -624,11 +624,11 @@
     "33": {
      "total_s": 19.9,
      "draws": 5000,
-     "peak_rss_mb": 996,
+     "peak_rss_mb": 905,
      "slowest_phase": {
       "phase": "sensitivity panel (tornado, fit window, variance shares)",
-      "ms": 9369,
-      "heap_mb": 94
+      "ms": 9016,
+      "heap_mb": 85
      }
     }
    }
