@@ -1,0 +1,1354 @@
+"""Brief generator — `make briefs` (D-170; CLAUDE.md §14c brief standard, §18 copy guide, §7 experience, Phase 7).
+
+What:   Writes, for a state, a bill or a reform, a one-page Brief and a Full brief, in Markdown and HTML (and PDF
+        when a permissive local Chromium is found), into docs/generated/<brief>/. The one-page Brief carries the
+        headline range and odds relative to current law, the "why" line, the limits next to the number, the
+        economic conditions the run assumes, the decisive-assumption panel and the reproduce line. The Full brief adds
+        the method chain with each input's value (show the math), the year-by-year path, where the homes come from,
+        the sensitivity table, district results where the run has them, every required disclosure, what skeptics
+        argue, sources with vintages and checksums, and how to edit and rerun.
+Why:    Every result ships with show-the-math, editable assumptions and reproduce (§18); every number in a generated
+        document comes from one run file and is checked by tools/brief_check.py (Rules Gate R14).
+Method: Text is assembled from fixed sentence patterns in this file; numbers are never typed into text. Each number is
+        an anchor that names its source file, its JSON Pointer and its rounding rule (2 significant figures for
+        ranges, per the brief standard). Template text may contain no digit (checked here, and again by R14).
+        `--extract` renders once from the full runs in outputs/briefs/runs/ (pipeline/brief_runs.py), records every
+        pointer it read, writes the pruned run files docs/generated/runs/<run>.json (same pointers; the full runs are
+        about 8 MB each, over the repository's file limit), renders again from the pruned files and fails unless both
+        renders are identical. Without `--extract` it renders from the committed files only.
+Inputs: docs/generated/runs/*.json (committed run extracts and the lever pin panel), bills/definitions/*.json.
+Output: docs/generated/<brief>/{brief,full}.{md,html}[,pdf], docs/generated/README.md, docs/generated/pdf_sources.json.
+No-inspection rule (D-157): briefs for Washington, North Carolina, Michigan and Montana are refused until masking is
+        lifted; the check runs before any run file for the state is opened.
+Usage:  uv run python -m pipeline.briefs              (render from the committed run files; make briefs)
+        uv run python -m pipeline.briefs --extract    (refresh the run files from outputs/briefs/runs; make briefs-runs)
+        uv run python -m pipeline.briefs --no-pdf
+"""
+
+from __future__ import annotations
+
+import argparse
+import copy
+import glob
+import hashlib
+import html
+import json
+import math
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import yaml
+
+from pipeline.brief_runs import LEVER_FLAGS, lever_headline, run_specs
+from pipeline.no_inspection import is_masked
+
+ROOT = Path(__file__).resolve().parent.parent
+GEN = "docs/generated"
+RUNS = f"{GEN}/runs"
+FULL_RUNS = "outputs/briefs/runs"
+PINS = "lever_pins_42"
+E117 = "validation/experiments/e117/result.json"
+E117_BIAS = "/candidate/e058/bias_pooled"  # adopted by D-150: pooled median signed log error of the five-year total
+PDF_SOURCES = f"{GEN}/pdf_sources.json"
+STATE_NAMES = {"42": "Pennsylvania", "33": "New Hampshire"}
+
+# Style-guide words that never appear in template text (BRIEF standard §10; R19's list is checked by the Rules Gate).
+STYLE_BANNED = re.compile(r"\b(massive|huge|dramatic|game-changing|revolutionary|unprecedented|prove[sn]?|definitely|"
+                          r"obviously|unfortunately|should|must|critical|crisis|skyrocket\w*|plummet\w*|will build)\b", re.I)
+R19 = yaml.safe_load((ROOT / "tools/rules/config.yaml").read_text())["banned_copy_patterns"]
+
+
+class BriefError(Exception):
+    pass
+
+
+def refuse_masked(state: str) -> None:
+    if is_masked(state):
+        raise SystemExit(f"state {state} is under the no-inspection rule (D-157): briefs are refused until masking is lifted")
+
+
+# --------------------------------------------------------------------------- sources
+
+
+def escape_token(tok: str) -> str:
+    return tok.replace("~", "~0").replace("/", "~1")
+
+
+def ptr(*tokens) -> str:
+    return "".join("/" + escape_token(str(t)) for t in tokens)
+
+
+def pointer_get(doc, pointer: str):
+    for raw in pointer[1:].split("/") if pointer else []:
+        tok = raw.replace("~1", "/").replace("~0", "~")
+        doc = doc[int(tok)] if isinstance(doc, list) else doc[tok]
+    return doc
+
+
+class Src:
+    """One source file; records every pointer read so the committed extract keeps exactly those."""
+
+    def __init__(self, name: str, rel: str, data: dict):
+        self.name, self.rel, self.data = name, rel, data
+        self.used: set[str] = set()
+
+    def v(self, pointer: str):
+        value = pointer_get(self.data, pointer)
+        self.used.add(pointer)
+        return value
+
+    def has(self, pointer: str) -> bool:
+        try:
+            pointer_get(self.data, pointer)
+            return True
+        except (KeyError, IndexError, TypeError):
+            return False
+
+
+def prune(data: dict, pointers: set[str]) -> dict:
+    """The smallest copy of `data` that still holds every pointer (unread list items become null, so indices stay)."""
+    if "" in pointers:
+        return copy.deepcopy(data)
+    out: dict = {}
+    for p in sorted(pointers):
+        toks = [t.replace("~1", "/").replace("~0", "~") for t in p[1:].split("/")] if p else []
+        src, dst = data, out
+        for i, tok in enumerate(toks):
+            key = int(tok) if isinstance(src, list) else tok
+            nxt = src[key]
+            last = i == len(toks) - 1
+            if isinstance(src, list):
+                while len(dst) <= key:
+                    dst.append(None)
+            if last:
+                dst[key] = copy.deepcopy(nxt)
+            else:
+                existing = dst[key] if (isinstance(dst, list) and dst[key] is not None) or (isinstance(dst, dict) and key in dst) else None
+                if existing is None:
+                    existing = [] if isinstance(nxt, list) else {}
+                    dst[key] = existing
+                dst = existing
+            src = nxt
+    return out
+
+
+# --------------------------------------------------------------------------- inline segments
+
+
+@dataclass(frozen=True)
+class Num:
+    text: str
+    src: str
+    path: str
+    rule: str
+    path2: str | None = None
+    dp: int | None = None
+    code: bool = False
+
+
+@dataclass(frozen=True)
+class Lit:
+    kind: str
+    text: str
+
+
+@dataclass(frozen=True)
+class Link:
+    text: str
+    href: str
+
+
+def fmt_sig(v: float, n: int = 2) -> str:
+    if v == 0:
+        return "0"
+    if float(v).is_integer() and abs(v) < 10 ** n:
+        return f"{int(v):,}".replace("-", "−")  # whole numbers already within n figures are shown as they are
+    e = math.floor(math.log10(abs(v)))
+    places = -(e - n + 1)
+    r = round(v, places)
+    if places <= 0:
+        s = f"{int(round(r)):,}"
+    else:
+        s = f"{r:,.{places}f}"
+    return s.replace("-", "−")
+
+
+def fmt_int(v: float) -> str:
+    return f"{int(round(v)):,}".replace("-", "−")
+
+
+def fmt_dp(v: float, n: int) -> str:
+    return f"{v:,.{n}f}".replace("-", "−")
+
+
+def fmt_exact(v) -> str:
+    if isinstance(v, int) or (isinstance(v, float) and v == int(v) and abs(v) >= 1):
+        return f"{int(v):,}".replace("-", "−")
+    return repr(float(v)).replace("-", "−")
+
+
+Seg = str | Num | Lit | Link
+
+
+class Ctx:
+    """Sources for one brief, and anchored-number helpers."""
+
+    def __init__(self, sources: dict[str, Src]):
+        self.s = sources
+
+    def n(self, src: str, pointer: str, rule: str = "sig2", path2: str | None = None, dp: int = 0, code: bool = False,
+          chars: int = 12) -> Num:
+        v = self.s[src].v(pointer)
+        if rule == "sig2":
+            text = fmt_sig(v, 2)
+        elif rule == "sig3":
+            text = fmt_sig(v, 3)
+        elif rule == "int":
+            text = fmt_int(v)
+        elif rule == "dp1":
+            text = fmt_dp(v, 1)
+        elif rule == "dp2":
+            text = fmt_dp(v, 2)
+        elif rule == "exact":
+            text = fmt_exact(v)
+        elif rule == "pct":
+            text = fmt_dp(100 * v, dp) + "%"
+        elif rule == "pct_of":
+            b = self.s[src].v(path2)
+            text = fmt_dp(100 * v / b, dp) + "%"
+        elif rule == "pct_under_log":
+            text = fmt_dp(100 * (1 - math.exp(-v)), 0) + "%"
+        elif rule == "str":
+            text = str(v)
+        elif rule == "prefix":
+            text = str(v)[:chars]
+        elif rule == "keynum":
+            text = re.findall(r"-?\d+(?:\.\d+)?", pointer.rsplit("/", 1)[-1])[-1]
+        else:
+            raise BriefError(f"rule {rule}")
+        return Num(text, src, pointer, rule, path2, dp if rule in ("pct", "pct_of") else None, code)
+
+    def year(self, src: str, pointer: str) -> Num:
+        """A calendar year: rule exact, shown without a thousands separator."""
+        v = self.s[src].v(pointer)
+        return Num(str(int(v)), src, pointer, "exact")
+
+    def text(self, src: str, pointer: str, code: bool = False) -> Seg:
+        """A string from a source, always anchored (rule str): quoted data, not template text."""
+        v = self.s[src].v(pointer)
+        if not isinstance(v, str):
+            raise BriefError(f"{src}{pointer} is not a string")
+        return self.n(src, pointer, "str", code=code)
+
+    def odds(self, src: str, pointer: str, rule: str = "odds_q") -> Num:
+        self.s[src].v(pointer)
+        q = int(re.fullmatch(r"p(\d\d)", pointer.rsplit("/", 1)[-1]).group(1))
+        share = 1 - q / 100 if rule == "odds_q" else q / 100
+        table = {0.95: "19 in 20", 0.9: "9 in 10", 0.5: "1 in 2", 0.1: "1 in 10", 0.05: "1 in 20"}
+        return Num(table[round(share, 2)], src, pointer, rule)
+
+    def rng(self, src: str, base: str, rule: str = "sig2") -> list[Seg]:
+        return [self.n(src, base + "/p10", rule), "–", self.n(src, base + "/p90", rule)]
+
+
+# --------------------------------------------------------------------------- blocks and emitters
+
+
+@dataclass
+class Doc:
+    title: list[Seg]
+    sources: dict[str, str]
+    kind: str  # "brief" | "full" | "index"
+    blocks: list[tuple] = field(default_factory=list)
+
+    def add(self, *block):
+        self.blocks.append(block)
+
+
+def check_template_text(seg: str, where: str) -> None:
+    if re.search(r"\d", seg):
+        raise BriefError(f"digit in template text ({where}): {seg!r}")
+    m = STYLE_BANNED.search(seg)
+    if m:
+        raise BriefError(f"style-banned word {m.group(0)!r} in template text ({where}): {seg!r}")
+    for pat in R19:
+        if re.search(pat, seg, re.I):
+            raise BriefError(f"R19 word in template text ({where}): {seg!r}")
+
+
+def attrs(seg: Num) -> str:
+    a = [f'data-src="{seg.src}"', f'data-path="{html.escape(seg.path, quote=True)}"', f'data-rule="{seg.rule}"']
+    if seg.path2:
+        a.append(f'data-path2="{html.escape(seg.path2, quote=True)}"')
+    if seg.dp is not None:
+        a.append(f'data-dp="{seg.dp}"')
+    return " ".join(a)
+
+
+def inline_html(segs: list[Seg], where: str) -> str:
+    out = []
+    for s in segs:
+        if isinstance(s, str):
+            check_template_text(s, where)
+            out.append(html.escape(s, quote=False))
+        elif isinstance(s, Num):
+            span = f'<span class="n" {attrs(s)}>{html.escape(s.text, quote=False)}</span>'
+            out.append(f"<code>{span}</code>" if s.code else span)
+        elif isinstance(s, Lit):
+            out.append(f'<span class="k" data-lit="{s.kind}">{html.escape(s.text, quote=False)}</span>')
+        elif isinstance(s, Link):
+            check_template_text(s.text, where)
+            out.append(f'<a href="{html.escape(s.href, quote=True)}">{html.escape(s.text, quote=False)}</a>')
+    return "".join(out)
+
+
+def inline_md(segs: list[Seg], where: str, cell: bool = False) -> str:
+    out = []
+    for s in segs:
+        if isinstance(s, str):
+            check_template_text(s, where)
+            t = html.escape(s, quote=False)
+            out.append(t.replace("|", "\\|") if cell else t)
+        elif isinstance(s, Num):
+            text = html.escape(s.text, quote=False)
+            if cell:
+                text = text.replace("|", "&#124;")
+            span = f'<span class="n" {attrs(s)}>{text}</span>'
+            out.append(f"<code>{span}</code>" if s.code else span)
+        elif isinstance(s, Lit):
+            out.append(f'<span class="k" data-lit="{s.kind}">{html.escape(s.text, quote=False)}</span>')
+        elif isinstance(s, Link):
+            check_template_text(s.text, where)
+            href = s.href[:-5] + ".md" if s.href.endswith(".html") and "://" not in s.href else s.href
+            out.append(f"[{html.escape(s.text, quote=False)}]({href})")
+    return "".join(out)
+
+
+def plain(segs: list[Seg]) -> str:
+    return "".join(s if isinstance(s, str) else s.text for s in segs)
+
+
+CSS = """
+:root { --ink:#1b1f24; --muted:#59636e; --rule:#d0d7de; --accent:#0b5cad; --panel:#f6f8fa; --bg:#ffffff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ink:#e6edf3; --muted:#9da7b3; --rule:#3d444d; --accent:#6cb6ff; --panel:#161b22; --bg:#0d1117; } }
+:root[data-theme="dark"] { --ink:#e6edf3; --muted:#9da7b3; --rule:#3d444d; --accent:#6cb6ff; --panel:#161b22; --bg:#0d1117; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 10.5pt/1.42 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+main { max-width: 7.6in; margin: 0 auto; padding: 24px 16px; }
+h1 { font-size: 15pt; line-height: 1.25; margin: 0 0 4px; }
+h2 { font-size: 11.5pt; margin: 14px 0 4px; border-bottom: 1px solid var(--rule); padding-bottom: 2px; }
+h3 { font-size: 10.5pt; margin: 10px 0 2px; }
+p { margin: 4px 0; }
+ul { margin: 4px 0; padding-left: 18px; }
+li { margin: 2px 0; }
+.meta { color: var(--muted); font-size: 9pt; }
+.headline { font-size: 11.5pt; font-weight: 600; margin: 8px 0 4px; }
+.panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; padding: 6px 10px; margin: 8px 0; }
+.panel h3 { margin-top: 2px; }
+thead { display: table-row-group; }
+table { border-collapse: collapse; width: 100%; margin: 4px 0; font-size: 9.5pt; }
+th, td { border-bottom: 1px solid var(--rule); padding: 2px 6px; text-align: left; vertical-align: top; }
+td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; }
+code { font: 8.5pt/1.3 ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+a { color: var(--accent); }
+.n { font-variant-numeric: tabular-nums; }
+body.brief { font-size: 9.6pt; line-height: 1.34; }
+body.brief main { padding-top: 10px; }
+body.brief h2 { margin-top: 8px; }
+@page { size: Letter; margin: 0.45in 0.5in; }
+@media print { main { max-width: none; padding: 0; } a { color: inherit; } .panel { break-inside: avoid; } }
+@media (max-width: 600px) { table { font-size: 8.5pt; } }
+"""
+
+
+def table_html(headers, rows, numeric_cols, where) -> str:
+    cls = lambda i: ' class="r"' if i in numeric_cols else ""
+    th = "".join(f"<th{cls(i)}>{inline_html(h, where)}</th>" for i, h in enumerate(headers))
+    body = "".join("<tr>" + "".join(f"<td{cls(i)}>{inline_html(c, where)}</td>" for i, c in enumerate(r)) + "</tr>" for r in rows)
+    return f"<table><thead><tr>{th}</tr></thead><tbody>{body}</tbody></table>"
+
+
+def table_md(headers, rows, numeric_cols, where) -> str:
+    head = "| " + " | ".join(inline_md(h, where, True) for h in headers) + " |"
+    sep = "| " + " | ".join("---:" if i in numeric_cols else "---" for i in range(len(headers))) + " |"
+    body = ["| " + " | ".join(inline_md(c, where, True) for c in r) + " |" for r in rows]
+    return "\n".join([head, sep, *body])
+
+
+def blocks_html(blocks, where) -> list[str]:
+    out = []
+    for b in blocks:
+        kind = b[0]
+        if kind in ("h2", "h3"):
+            out.append(f"<{kind}>{inline_html(b[1], where)}</{kind}>")
+        elif kind == "p":
+            cls = f' class="{b[2]}"' if len(b) > 2 and b[2] else ""
+            out.append(f"<p{cls}>{inline_html(b[1], where)}</p>")
+        elif kind == "ul":
+            out.append("<ul>" + "".join(f"<li>{inline_html(i, where)}</li>" for i in b[1]) + "</ul>")
+        elif kind == "table":
+            out.append(table_html(b[1], b[2], b[3] if len(b) > 3 else set(), where))
+        elif kind == "panel":
+            out.append(f'<section class="panel"><h3>{inline_html(b[1], where)}</h3>' + "".join(blocks_html(b[2], where)) + "</section>")
+        else:
+            raise BriefError(f"block {kind}")
+    return out
+
+
+def blocks_md(blocks, where, level=2) -> list[str]:
+    out = []
+    for b in blocks:
+        kind = b[0]
+        if kind == "h2":
+            out.append("## " + inline_md(b[1], where))
+        elif kind == "h3":
+            out.append("### " + inline_md(b[1], where))
+        elif kind == "p":
+            text = inline_md(b[1], where)
+            out.append(f"**{text}**" if len(b) > 2 and b[2] == "headline" else text)
+        elif kind == "ul":
+            out.append("\n".join("- " + inline_md(i, where) for i in b[1]))
+        elif kind == "table":
+            out.append(table_md(b[1], b[2], b[3] if len(b) > 3 else set(), where))
+        elif kind == "panel":
+            out.append("### " + inline_md(b[1], where))
+            out += blocks_md(b[2], where)
+    return out
+
+
+def render_html(doc: Doc, where: str) -> str:
+    title_text = html.escape(plain(doc.title), quote=False)
+    sources = html.escape(json.dumps(doc.sources, sort_keys=True), quote=True)
+    body = "\n".join(blocks_html(doc.blocks, where))
+    return (f'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+            f'<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+            f'<meta name="glassbox-sources" content="{sources}">\n<title>{title_text}</title>\n<style>{CSS}</style>\n</head>\n'
+            f'<body class="{doc.kind}">\n<main>\n<h1>{inline_html(doc.title, where)}</h1>\n{body}\n</main>\n</body>\n</html>\n')
+
+
+def render_md(doc: Doc, where: str) -> str:
+    head = f"<!-- glassbox-sources: {json.dumps(doc.sources, sort_keys=True)} -->\n"
+    head += "<!-- Generated by pipeline/briefs.py (make briefs). Do not edit: every number is checked against its run file (R14). -->\n\n"
+    return head + "# " + inline_md(doc.title, where) + "\n\n" + "\n\n".join(blocks_md(doc.blocks, where)) + "\n"
+
+
+# --------------------------------------------------------------------------- brief content
+
+SCEN = {
+    "adu_benchmark": {
+        "name": "the ADU benchmark", "title": "ADU benchmark", "sens": "adu",
+        "defn": lambda c, r, i: ["one detached accessory dwelling unit (ADU) of at least ", Lit("def", "600 sq ft"),
+                              " on every single-family lot, allowed by right, with no added parking"],
+        "why": "Single-family lots with room for a backyard home, times the share where one pays off at local rents and "
+               "costs, times an uptake rate borrowed from California and scaled to evidence from Oregon and New Hampshire; "
+               "ADUs that local rules already allow, and homes that would have been built anyway, are subtracted.",
+        "skeptic": "California's ADU growth followed several rounds of follow-up laws and very high home prices. The "
+                   "estimate scales California's uptake down for that reason, and that scaling is the decisive assumption in this brief.",
+    },
+    "missing_middle_benchmark": {
+        "name": "the missing-middle benchmark", "title": "Missing-middle benchmark", "sens": "middle",
+        "defn": lambda c, r, i: [Lit("def", "2–6"), " homes per building on lots now restricted to single-family use, up to ",
+                              Lit("def", "3 stories"), ", with setbacks and lot coverage not binding; current parking rules apply"],
+        "why": "Lots now zoned for single-family homes only, times the share where a small multi-home building pays off, "
+               "times the permitting rate observed in Portland after its Residential Infill Project, less homes that "
+               "would have been built anyway.",
+        "skeptic": "Early results after Portland's and Minneapolis's reforms show small multi-home buildings arriving "
+                   "slowly. The estimate uses an observed permitting rate rather than the number of lots that become eligible.",
+    },
+    "parking_benchmark": {
+        "name": "the parking benchmark", "title": "Parking benchmark", "sens": "parking", "understated": True,
+        "defn": lambda c, r, i: ["minimum parking requirements removed for buildings of two or more homes"],
+        "why": "Removing the cost of spaces builders would no longer provide raises the share of projects that pay off; "
+               "builders still provide most spaces, so the saving is partial.",
+        "skeptic": "Lenders and buyers often expect parking whatever the rules say. The estimate assumes builders keep "
+                   "most spaces, so the saving per home is a fraction of the full cost of the required spaces.",
+    },
+    "tod_benchmark": {
+        "name": "the transit-oriented benchmark", "title": "Transit-oriented benchmark", "sens": "tod",
+        "defn": lambda c, r, i: ["higher allowed density within ", c.n(r, ptr("scenarios", i, "radius_miles"), "exact"),
+                              " mi of major transit stops (rail and light-rail stations), outside tracts already at or above ",
+                              c.n(r, ptr("scenarios", i, "excluded_tracts_at_or_above_homes_per_sqmi"), "int"), " homes per square mile"],
+        "why": "Homes already near major stops, times added homes from upzoning as a share of those homes, scaled by how "
+               "many mid-rise projects pay off locally compared with a strong-market anchor (Montgomery County, Maryland).",
+        "skeptic": "Upzoning near stations may move building from elsewhere rather than add to it. The model counts added "
+                   "homes where they are built and does not move building between places.",
+    },
+    "fee_benchmark": {
+        "name": "the development-fee benchmark", "title": "Development-fee benchmark", "sens": "fees", "understated": True,
+        "defn": lambda c, r, i: ["development fees cut by ", Lit("def", "50%"), " from ", Lit("def", "$50,000"),
+                              " per home, a saving of $", c.n(r, ptr("scenarios", i, "saving_per_home"), "exact"), " per home"],
+        "why": "A lower fee lowers development cost, so more projects pay off; how many depends on how widely project "
+               "returns vary within a county.",
+        "skeptic": "Part of a fee cut may go into higher land prices instead of more projects. The model does not include "
+                   "that land-price response, and the benchmark's fee level is far above most documented Pennsylvania fees "
+                   "(see the companion estimate).",
+    },
+}
+SCEN_ORDER = list(SCEN)
+
+LEVER = {
+    "commercial_by_right_scenario": {
+        "subject": "if housing were allowed by right on commercial land",
+        "short": "housing allowed by right on commercial land",
+        "why": "Commercial parcels per county, times a yearly rate of new homes per commercial parcel observed in "
+               "Florida's first years under its Live Local Act, scaled by how many mid-rise projects pay off locally "
+               "compared with Florida.",
+        "skeptic": "Florida's early figures count homes under construction and come from a fast-growing state with strong "
+                   "apartment demand; Pennsylvania's commercial parcels may be redeveloped more slowly.",
+    },
+    "lot_size_cap_scenario": {
+        "subject": "under a statewide cap on minimum lot sizes",
+        "short": "a statewide cap on minimum lot sizes",
+        "why": "Lots that a smaller minimum lot size would let owners split or subdivide, times split and subdivision "
+               "rates borrowed from places that allowed smaller lots, weighted by how similar they are in home values, "
+               "density and land prices.",
+        "skeptic": "Most evidence on smaller lots comes from Houston, which has no use zoning; places with lower land "
+                   "prices split fewer lots, so borrowed rates may run high.",
+    },
+    "approval_clock_scenario": {
+        "subject": "under a permit shot clock with deemed approval",
+        "short": "a permit shot clock with deemed approval",
+        "why": "A deadline after which a permit is deemed approved shortens the slowest approvals; fewer months of "
+               "carrying cost and lower approval risk raise the share of projects that pay off.",
+        "skeptic": "Municipalities may deny or add conditions to beat a deadline, and the clock does not touch zoning or "
+                   "subdivision time; both would shrink the effect.",
+    },
+    "single_stair_scenario": {
+        "subject": "if single-stair apartment buildings were allowed",
+        "short": "single-stair apartment buildings",
+        "why": "Dropping the second stair in small apartment buildings saves part of construction cost, which raises the "
+               "share of those projects that pay off (cost channel only).",
+        "skeptic": "Fire-safety reviewers question single-stair buildings above a few stories, and the site-feasibility "
+                   "gain on small lots rests on judgment; the headline counts the cost saving only.",
+    },
+    "manufactured_housing_scenario": {
+        "subject": "with the federal permanent-chassis rule removed",
+        "short": "the federal permanent-chassis rule removed",
+        "why": "Removing the federal permanent-chassis requirement lowers the cost of a HUD-code home once HUD issues "
+               "standards; the result is added manufactured homes placed, which are not building permits.",
+        "skeptic": "Chassis-free homes need new HUD standards first, and financing, titling and appraisal practice may lag; "
+                   "the start date is a judgment range.",
+    },
+    "office_conversion_scenario": {
+        "subject": "with a capped gap grant for office-to-residential conversion",
+        "short": "office-to-residential conversion with a capped gap grant",
+        "why": "A downtown office building converts when the value of its homes covers purchase and conversion cost; the "
+               "programme's grant, capped per home, adds conversions that would not pay off without it.",
+        "skeptic": "Conversion costs vary widely by building, and the programme pays exactly each remaining gap in the "
+                   "model, so real grants per home may be higher.",
+    },
+}
+
+BILL_SCEN = {"sb1346": "adu_benchmark", "hb2185": "missing_middle_benchmark"}
+
+
+@dataclass
+class Spec:
+    id: str
+    kind: str  # state | reform | bill | lever
+    run: str
+    state: str
+    scenario: str | None = None
+    bill: str | None = None
+    block: str | None = None
+    compare: str | None = None
+
+
+def specs() -> list[Spec]:
+    out = [Spec("pa-current-law", "state", "pa", "42")]
+    out += [Spec(f"pa-{k.replace('_benchmark', '').replace('_', '-')}", "reform", "pa", "42", scenario=k) for k in SCEN_ORDER]
+    out.append(Spec("pa-sb1346", "bill", "pa_sb1346", "42", scenario="adu_benchmark", bill="sb1346", compare="pa"))
+    out.append(Spec("pa-hb2185", "bill", "pa_hb2185", "42", scenario="missing_middle_benchmark", bill="hb2185", compare="pa"))
+    for block in LEVER_FLAGS:
+        out.append(Spec("pa-lever-" + block.replace("_scenario", "").replace("_", "-"), "lever", "pa_levers", "42", block=block))
+    out.append(Spec("nh-current-law", "state", "nh", "33"))
+    return out
+
+
+def scen_index(c: Ctx, r: str, scenario: str) -> int:
+    for i in range(len(c.s[r].data["scenarios"])):
+        if c.s[r].v(ptr("scenarios", i, "scenario")) == scenario:
+            return i
+    raise BriefError(f"{scenario} not in run {r}")
+
+
+def years(c: Ctx, r: str = "run") -> list[Seg]:
+    return [c.year(r, "/forecast_years/0"), "–", c.year(r, "/forecast_years/4")]
+
+
+def state_name(c: Ctx) -> str:
+    return STATE_NAMES[c.s["run"].v("/state_fips")]
+
+
+def conditions_line(c: Ctx) -> list[Seg]:
+    """D-169 framing: the economy is a chosen condition (default typical), not a forecast of the cycle."""
+    cmd = c.s["run"].v("/reproduce/command")
+    if any(f in cmd for f in ("--credit-shock", "--demand-shock", "--stress-lockin")):
+        raise BriefError("stressed economic conditions are not templated yet; briefs use the typical condition")
+    drift = c.s["run"].v("/conditions/cost_to_value_drift_pct")
+    path = c.s["run"].v("/conditions/treasury_10y_path_pct")
+    typical = drift == 0 and len(set(path)) == 1
+    pace = ("grow at the pace of home values (a gap of " if drift == 0 else
+            "outpace home values (by " if drift > 0 else "trail home values (by ")
+    return [f"Economic conditions: {'typical' if typical else 'as set in the run'}. The ", Lit("def", "10-year"),
+            " Treasury is held at ", c.n("run", "/treasury_10y_used/pct", "dp1"), "% (its ", c.year("run", "/treasury_10y_used/year"),
+            " average) and construction costs " + pace, c.n("run", "/conditions/cost_to_value_drift_pct", "exact"),
+            "% a year). The estimate compares policies under a chosen economy; it does not forecast the cycle."]
+
+
+def odds_line(c: Ctx, r: str, base: str, noun: str) -> list[Seg]:
+    q = base + "/quantiles"
+    p05 = c.s[r].v(q + "/p05")
+    if p05 != 0:
+        return ["Odds: about ", c.odds(r, q + "/p05"), " that the ", noun, " is at least ", c.n(r, q + "/p05"),
+                ", and about ", c.odds(r, q + "/p95"), " that it exceeds ", c.n(r, q + "/p95"), "."]
+    zero = [k for k in ("p50", "p45", "p40", "p35", "p30", "p25", "p20", "p15", "p10", "p05") if c.s[r].v(q + "/" + k) == 0]
+    k = zero[0]
+    return ["Odds: at least ", c.odds(r, q + "/" + k, "odds_qle"), " that the ", noun, " is zero, and about ", c.odds(r, q + "/p95"), " that it exceeds ", c.n(r, q + "/p95"), "."]
+
+
+def baseline_context(c: Ctx, r: str, base: str) -> list[Seg]:
+    b = "/baseline/five_year_total"
+    share = c.s[r].v(base + "/p50") / c.s["run"].v(b + "/p50")
+    dp = 1 if share >= 0.001 else 2
+    return ["Under current law, ", *c.rng("run", b), " homes are likely to be permitted over the same years (central estimate ",
+            c.n("run", b + "/p50"), "); the central estimate above is ", c.n(r, base + "/p50", "pct_of", path2=b + "/p50", dp=dp),
+            " of that."]
+
+
+def headline(c: Ctx, r: str, base: str, subject: list[Seg], noun: str = "additional homes are likely to be permitted",
+             opener: str = "Relative to current law") -> list[Seg]:
+    return [opener + ", an estimated ", *c.rng(r, base), f" {noun} in {state_name(c)} over ", *years(c),
+            " ", *subject, " (", Lit("interval", "80%"), " range; central estimate ", c.n(r, base + "/p50"), ")."]
+
+
+def reproduce_line(c: Ctx, full_href: str | None) -> list[Seg]:
+    segs: list[Seg] = ["Reproduce: run ", c.n("run", "/run_id", "str", code=True), ", model code ",
+                       c.n("run", "/reproduce/model_code_sha256", "str", code=True), ": ",
+                       c.n("run", "/reproduce/command", "str", code=True), "."]
+    if full_href:
+        segs += [" Show the math, editable assumptions and sources: ", Link("full brief", full_href), "."]
+    return segs
+
+
+def decisive_rows_pins(c: Ctx, r: str, i: int, label: str) -> tuple[list, list]:
+    """ADU transfer factor or σ pins from the run's decisive_assumption block."""
+    base = ptr("scenarios", i, "decisive_assumption", "five_year_total_p50_at")
+    keys = list(c.s[r].v(base).keys())
+    rows = [[[label, " at ", c.n(r, base + "/" + escape_token(k), "keynum")], [c.n(r, base + "/" + escape_token(k))]] for k in keys]
+    return [["Assumption and setting"], ["Central estimate, homes"]], rows
+
+
+def decisive_rows_tornado(c: Ctx, r: str, sens: str, top: int = 1) -> tuple[list, list]:
+    base = ptr("sensitivity", "scenarios", sens, "tornado")
+    rows = []
+    for j in range(top):
+        t = f"{base}/{j}"
+        rows.append([[c.text(r, t + "/label"), " at its low setting (", c.n(r, t + "/low_value"), ")"], [c.n(r, t + "/result_at_low")]])
+        rows.append([[c.text(r, t + "/label"), " at its high setting (", c.n(r, t + "/high_value"), ")"], [c.n(r, t + "/result_at_high")]])
+    return [["Assumption and setting"], ["Central estimate, homes"]], rows
+
+
+def decisive_panel(c: Ctx, spec: Spec, r: str, i: int | None) -> tuple:
+    if spec.kind == "state":
+        base = "/sensitivity/baseline"
+        rows_all = c.s[r].v("/sensitivity/baseline")
+        conf = next(j for j, x in enumerate(rows_all) if x["assumption"] == "as configured")
+        ranked = sorted((j for j in range(len(rows_all)) if j != conf),
+                        key=lambda j: -abs(rows_all[j]["p50"] - rows_all[conf]["p50"]))[:4]
+        rows = [[[c.text(r, f"{base}/{j}/assumption")], [c.n(r, f"{base}/{j}/p50")]] for j in sorted(ranked)]
+        rows.append([["as configured (this run)"], [c.n(r, f"{base}/{conf}/p50")]])
+        intro = ["Current-law homes over five years when one setting changes, others varying. The largest swings are shown."]
+        return ("panel", ["Decisive assumptions"], [("p", intro), ("table", [["Setting"], ["Central estimate, homes"]], rows, {1})])
+    if spec.kind == "lever":
+        lv = f"/levers/{spec.block}"
+        stat = c.s["pins"].v(lv + "/statistic")
+        top = f"{lv}/pins/0"
+        what = "central estimate" if stat == "p50" else "high end of the range"
+        rows = [[[c.text("pins", top + "/label"), " at its low setting (", c.n("pins", top + "/low_value"), ")"], [c.n("pins", top + "/result_at_low")]],
+                [[c.text("pins", top + "/label"), " at its high setting (", c.n("pins", top + "/high_value"), ")"], [c.n("pins", top + "/result_at_high")]],
+                [["all settings varying (reference)"], [c.n("pins", lv + "/reference/value")]]]
+        intro = [f"The lever input that moves the {what} most when pinned at its low and high settings, others varying (pinned reruns, ",
+                 c.n("pins", "/draws", "int"), " simulated futures each, the lever run on its own, so the reference differs slightly "
+                 "from the headline; evidence: ", c.text("pins", top + "/evidence"), ")."]
+        return ("panel", ["Decisive assumption"], [("p", intro), ("table", [["Assumption and setting"], [f"Homes, {what}"]], rows, {1})])
+    if c.s[r].has(ptr("scenarios", i, "decisive_assumption", "five_year_total_p50_at")):
+        label = ("ADU uptake relative to California (transfer factor)" if spec.scenario == "adu_benchmark"
+                 else "Spread of project returns within a county (σ)")
+        heads, rows = decisive_rows_pins(c, r, i, label)
+        why = c.text(r, ptr("scenarios", i, "decisive_assumption", "why_decisive"))
+        return ("panel", ["Decisive assumption"], [("p", ["Why it decides the result: ", why, "."]), ("table", heads, rows, {1})])
+    heads, rows = decisive_rows_tornado(c, r, SCEN[spec.scenario]["sens"])
+    return ("panel", ["Decisive assumption"], [("p", ["The assumption with the largest swing in the central estimate (",
+                                                      "one setting pinned at its low and high values, others varying)."]),
+                                               ("table", heads, rows, {1})])
+
+
+def limits_for(c: Ctx, spec: Spec, r: str, full: bool) -> list[list[Seg]]:
+    out: list[list[Seg]] = []
+    if spec.kind == "lever" and spec.block == "manufactured_housing_scenario":
+        out.append(["Manufactured homes placed are a separate line: they are not building permits and are never added to permit counts."])
+    elif spec.kind == "lever" and spec.block == "office_conversion_scenario":
+        out.append(["Homes from office conversion are a separate line: they are not new-construction permits and are never added to permit counts."])
+        out.append(["Covers downtown Pittsburgh and Center City Philadelphia only; other downtowns are not estimated."])
+    else:
+        out.append(["The estimate counts homes likely to be permitted, not homes completed or capacity on paper."])
+    if spec.scenario == "adu_benchmark":
+        out.append(["County and place ADU ranges are still too narrow on the low side; the county-to-county variation term (",
+                    Lit("ref", "E-065"), ") was adopted after seeing results, so its scores are exploratory, not confirmatory."])
+    if spec.scenario in ("parking_benchmark", "fee_benchmark") or spec.kind == "state":
+        out.append(["The parking and fee increments are a change applied to the current-law baseline, which has run low in "
+                    "back-tests (the median county's five-year total about ", c.n("e117", E117_BIAS, "pct_under_log"),
+                    " under the actual since the centring correction, ", Lit("ref", "E-117"), "), so they are likely understated "
+                    "by a similar share (Model and Assumptions ", Lit("ref", "limit 23"),
+                    "). The ADU, missing-middle and transit-oriented increments do not depend on the baseline level."])
+    if spec.bill == "sb1346":
+        out.append([c.text("bill", "/bill"), " amends the Municipalities Planning Code, which does not govern Philadelphia or Pittsburgh, so the "
+                    "estimate excludes both cities (the standard reading of the Planning Code, confirmed against the official text)."])
+    if spec.bill == "hb2185":
+        out.append(["The bill's population and density thresholds have no model parameter, so the run applies the bill in every "
+                    "municipality and overstates it in small, sparse ones."])
+    if spec.block == "single_stair_scenario":
+        b = "/single_stair_scenario/possible_additional_effect"
+        out.append(["The result is the cost channel only. Site feasibility on small lots is a possible additional effect, evidence "
+                    "limited: ", *c.rng(r, b + "/five_year"), " homes (central ", c.n(r, b + "/five_year/p50"),
+                    "). It may overlap the missing-middle and lot-size levers on the same lots and is not added to their results."])
+    if spec.kind == "lever" and c.s[r].has(f"/{spec.block}/what_if"):
+        out.append(["Scope: ", c.text(r, f"/{spec.block}/what_if"), "."])
+    out.append(["Supply alone is not an affordability policy: the tool counts homes, not who can afford them."])
+    return out
+
+
+def top_counties(c: Ctx, r: str, base: str, n: int = 5) -> tuple[list, list]:
+    counties = c.s[r].v(base)
+    order = sorted(range(len(counties)), key=lambda j: (-counties[j]["five_year_total"]["p50"], counties[j].get("geoid", "")))[:n]
+    rows = []
+    for j in order:
+        t = f"{base}/{j}/five_year_total"
+        rows.append([[c.text(r, f"{base}/{j}/name") if "name" in counties[j] else c.n(r, f"{base}/{j}/geoid", "str")],
+                     c.rng(r, t), [c.n(r, t + "/p50")]])
+    return [["County"], [Lit("interval", "80%"), " range"], ["Central"]], rows
+
+
+def by_year(c: Ctx, r: str, base: str) -> tuple[list, list]:
+    rows = []
+    for j in range(5):
+        t = f"{base}/by_year/{j}"
+        rows.append([[c.year("run", f"/forecast_years/{j}")], [c.n(r, t + "/p10")], [c.n(r, t + "/p50")], [c.n(r, t + "/p90")]])
+    return [["Year"], ["Low (", Lit("quantile", "P10"), ")"], ["Central (", Lit("quantile", "P50"), ")"], ["High (", Lit("quantile", "P90"), ")"]], rows
+
+
+def tornado_table(c: Ctx, r: str, sens: str, n: int = 5) -> tuple[list, list]:
+    base = ptr("sensitivity", "scenarios", sens, "tornado")
+    rows = []
+    for j in range(min(n, len(c.s[r].v(base)))):
+        t = f"{base}/{j}"
+        rows.append([[c.text(r, t + "/label")], [c.text(r, t + "/evidence")],
+                     [c.n(r, t + "/low_value"), " → ", c.n(r, t + "/result_at_low")],
+                     [c.n(r, t + "/high_value"), " → ", c.n(r, t + "/result_at_high")]])
+    return [["Assumption"], ["Evidence"], ["Low setting → homes"], ["High setting → homes"]], rows
+
+
+def districts_blocks(c: Ctx, r: str, scenario: str | None) -> list[tuple]:
+    lr = "/long_range_context/counts"
+    if scenario is not None and not c.s[r].has(f"{lr}/{escape_token(scenario)}"):
+        return [("p", ["District results are not available for this lever: the run's district balance covers the benchmark "
+                       "scenarios only. Per-district increments are not in this run's output file."])]
+    rows = []
+    for label, key in (("State House districts", "lower_districts"), ("State Senate districts", "upper_districts"), ("Counties", "counties")):
+        base_b = f"{lr}/baseline/central/{key}"
+        row = [[label], [c.n(r, base_b + "/short_term_shortage", "int"), " of ", c.n(r, base_b + "/areas", "int")]]
+        if scenario:
+            base_s = f"{lr}/{escape_token(scenario)}/central/{key}"
+            row.append([c.n(r, base_s + "/short_term_shortage", "int"), " of ", c.n(r, base_s + "/areas", "int")])
+        rows.append(row)
+    heads = [["Area"], ["Short of homes, current law"]] + ([["Short of homes, with this reform"]] if scenario else [])
+    return [("p", ["Districts and counties where net household growth over the five years exceeds new homes plus vacant homes "
+                   "returned to use (long-range context block, central release speed; each county's balance is shared out to "
+                   "districts by population). Per-district increments are not in this run's output file."]),
+            ("table", heads, rows, {1, 2})]
+
+
+def net_homes_blocks(c: Ctx, r: str, with_mh_lever: bool = False) -> list[tuple]:
+    nh = "/value_gap/net_homes_five_year"
+    mh = nh + "/manufactured_homes_placed_not_in_permit_counts/five_year"
+    items = [["New homes permitted ", *c.rng(r, nh + "/new_permitted"), " plus long-term vacant homes returned to use, net, ",
+              *c.rng(r, nh + "/vacant_returned_net"), ", gives net homes of ", *c.rng(r, nh + "/total"), " (central ",
+              c.n(r, nh + "/total/p50"), ")."],
+             ["Separate line, not in permit counts: manufactured homes placed, ", *c.rng(r, mh), " (central ", c.n(r, mh + "/p50"),
+              "). They are never added to permit counts."]]
+    return [("ul", items)]
+
+
+def sources_table(c: Ctx) -> tuple[list, list]:
+    rows = []
+    for j, row in enumerate(c.s["run"].v("/reproduce/data_versions")):
+        b = f"/reproduce/data_versions/{j}"
+        rows.append([[c.text("run", b + "/source", code=True)],
+                     [c.text("run", b + "/version")] if "version" in row else ["not stated"],
+                     [c.n("run", b + "/fetched_at", "prefix", chars=10)] if row.get("fetched_at") else ["not stated"],
+                     [c.n("run", b + "/table_sha256", "prefix", code=True)] if row.get("table_sha256") else ["not stated"]])
+    return [["Source"], ["Vintage"], ["Fetched"], ["Table checksum (first characters)"]], rows
+
+
+def method_tested() -> list[tuple]:
+    return [("p", ["The same method was run as of the dates of reforms that already happened, on data before each reform, and "
+                   "scored on what followed (retrocasts; docs/MODEL_AND_ASSUMPTIONS.md and the calibration card). Results "
+                   "against published studies are labelled literature benchmark; designers knew the published conclusion "
+                   "(docs/LITERATURE-BENCHMARKS.md)."])]
+
+
+def editable() -> list[tuple]:
+    return [("p", ["Editable assumptions: every parameter sits in assumptions/ with its value, range, source and evidence "
+                   "label (sourced, derived, judgment, rule or setting). Pin one with the flag --set <id>=<value> added to the "
+                   "command above, then rerun; the run ID changes with any edit."])]
+
+
+def subject_phrase(c: Ctx, spec: Spec) -> list[Seg]:
+    if spec.kind == "reform":
+        return ["under " + SCEN[spec.scenario]["name"]]
+    if spec.kind == "bill":
+        return ["under ", c.text("bill", "/bill")]
+    return [LEVER[spec.block]["subject"]]
+
+
+def build(spec: Spec, sources: dict[str, Src], rels: dict[str, str]) -> tuple[Doc, Doc]:
+    c = Ctx(sources)
+    st = state_name(c)
+    full_href = "full.html"
+    if spec.kind == "state":
+        return build_state(c, spec, rels)
+    r = "run"
+    if spec.kind in ("reform", "bill"):
+        i = scen_index(c, r, spec.scenario)
+        base = ptr("scenarios", i, "increment_vs_baseline", "five_year_total")
+        noun, measure = "additional homes are likely to be permitted", "addition"
+    else:
+        i = None
+        base, _ = lever_headline(spec.block)
+        if spec.block == "manufactured_housing_scenario":
+            noun, measure = "additional manufactured homes are likely to be placed (not building permits)", "addition"
+        elif spec.block == "office_conversion_scenario":
+            noun, measure = "homes from office conversion are likely to be added by the programme grant (not building permits)", "addition"
+        else:
+            noun, measure = "additional homes are likely to be permitted", "addition"
+
+    if spec.kind == "reform":
+        title = [st, ": ", SCEN[spec.scenario]["title"],
+                 ", homes likely to be permitted relative to current law, ", *years(c)]
+        why = SCEN[spec.scenario]["why"]
+    elif spec.kind == "bill":
+        title = [st, " ", c.text("bill", "/bill"), ": homes likely to be permitted relative to current law, ", *years(c)]
+        why = SCEN[spec.scenario]["why"]
+    else:
+        ref = "no conversion programme" if spec.block == "office_conversion_scenario" else "current law"
+        title = [st, ": ", LEVER[spec.block]["short"].capitalize(), f", estimated effect relative to {ref}, ", *years(c)]
+        why = LEVER[spec.block]["why"]
+
+    subject = subject_phrase(c, spec)
+    opener = "Relative to no conversion programme" if spec.block == "office_conversion_scenario" else "Relative to current law"
+    if c.s[r].v(base + "/p50") == 0:
+        head = [opener + ", the estimate is no added homes in at least ", c.odds(r, base + "/quantiles/p50", "odds_qle"),
+                " simulated futures. The ", Lit("interval", "80%"), " range is ", *c.rng(r, base), f" homes in {st} over ",
+                *years(c), " ", *subject, " (not building permits)."]
+    else:
+        head = headline(c, r, base, subject, noun, opener)
+    odds = odds_line(c, r, base, measure)
+    ctx_line = baseline_context(c, r, base) if spec.kind != "lever" or spec.block not in ("manufactured_housing_scenario", "office_conversion_scenario") else \
+        ["These homes are outside the building-permit count; current-law permits over the same years are ", *c.rng("run", "/baseline/five_year_total"), "."]
+    meta = meta_line(c, spec)
+    panel = decisive_panel(c, spec, r, i)
+    limits = limits_for(c, spec, r, False)
+
+    brief = Doc(title, rels, "brief")
+    brief.add("p", meta, "meta")
+    brief.add("p", head, "headline")
+    brief.add("p", odds)
+    brief.add("p", ctx_line)
+    brief.add("p", ["Why: " + why])
+    extra_brief_lines(c, spec, brief)
+    brief.add("h2", ["Limits next to the number"])
+    brief.add("ul", limits)
+    brief.add("p", conditions_line(c))
+    brief.add(*panel)
+    brief.add("p", reproduce_line(c, full_href), "meta")
+
+    full = Doc(title, rels, "full")
+    full.add("p", meta, "meta")
+    full.add("h2", ["Bottom line"])
+    full.add("p", head, "headline")
+    full.add("p", odds)
+    full.add("p", ctx_line)
+    full.add("p", conditions_line(c))
+    full.add("h2", ["What is modelled"])
+    what_is_modelled(c, spec, full, i)
+    full.add("h2", ["Method chain and the math"])
+    method_chain(c, spec, full, i, why)
+    full.add("h3", ["Year by year, additions over current law"])
+    full.add("table", *by_year(c, r, base.rsplit("/", 1)[0]), {1, 2, 3})
+    full.add("h3", ["Where the homes come from (largest five counties by central estimate)"])
+    counties_base = (ptr("scenarios", i, "counties") if i is not None else
+                     "/office_conversion_scenario/homes_added_by_programme/counties" if spec.block == "office_conversion_scenario"
+                     else f"/{spec.block}/counties")
+    full.add("table", *top_counties(c, r, counties_base), {1, 2})
+    full.add("h2", ["Uncertainty: what decides the range"])
+    full.add(*panel)
+    if spec.kind in ("reform", "bill"):
+        full.add("h3", ["Largest swings (one setting pinned at its low and high values, others varying)"])
+        full.add("table", *tornado_table(c, r, SCEN[spec.scenario]["sens"]), {2, 3})
+    else:
+        lever_pin_table(c, spec, full)
+        lever_variants(c, spec, full)
+    full.add("h2", ["District results"])
+    for b in districts_blocks(c, r, spec.scenario if spec.kind != "lever" else spec.block):
+        full.add(*b)
+    full.add("h2", ["Limits and disclosures"])
+    full.add("ul", limits_for(c, spec, r, True) + lever_limits(c, spec))
+    full.add("h2", ["What skeptics argue"])
+    full.add("p", [(SCEN[spec.scenario] if spec.kind != "lever" else LEVER[spec.block])["skeptic"]])
+    full.add("h2", ["How the method was tested"])
+    for b in method_tested():
+        full.add(*b)
+    full.add("h2", ["Sources and vintages"])
+    full.add("table", *sources_table(c))
+    full.add("p", ["Assumption files: ", *join([c.text("run", f"/assumptions_versions/{j}") for j in range(len(c.s['run'].v('/assumptions_versions')))]), "."])
+    full.add("h2", ["Reproduce and edit"])
+    full.add("p", reproduce_line(c, None))
+    full.add("p", ["Data mode: ", c.text("run", "/reproduce/data_mode"), ". ", c.text("run", "/reproduce/note")])
+    for b in editable():
+        full.add(*b)
+    return brief, full
+
+
+def join(items: list[Seg], sep: str = ", ") -> list[Seg]:
+    out: list[Seg] = []
+    for k, it in enumerate(items):
+        if k:
+            out.append(sep)
+        out.append(it)
+    return out
+
+
+def meta_line(c: Ctx, spec: Spec) -> list[Seg]:
+    kind = {"state": "State brief", "reform": "Reform brief", "bill": "Bill brief",
+            "lever": "Policy lever brief (one variant shown; others in the run JSON)"}[spec.kind]
+    segs: list[Seg] = [f"{kind} · Glassbox · run ", c.n("run", "/run_id", "str", code=True), " · outcome: ", c.text("run", "/outcome")]
+    if spec.kind == "bill":
+        segs += [" · bill status as of ", c.text("bill", "/status/as_of"), ": ", c.text("bill", "/status/last_action")]
+    return segs
+
+
+def extra_brief_lines(c: Ctx, spec: Spec, doc: Doc) -> None:
+    if spec.bill == "sb1346":
+        ac = "/approval_clock_scenario/increment_vs_baseline/five_year_total"
+        k = next(j for j, cl in enumerate(c.s["bill"].v("/clauses")) if cl["id"] == "approval_deadline")
+        hb = ptr("scenarios", scen_index(c, "compare", "adu_benchmark"), "increment_vs_baseline", "five_year_total")
+        doc.add("p", ["The bill's ", c.n("bill", f"/clauses/{k}/values/deadline_days", "exact"), "-day deemed-approval clause adds a "
+                      "separate ", *c.rng("run", ac), " ADUs (central ", c.n("run", ac + "/p50"), "), not included above. "
+                      "The House version, ", c.text("bill2", "/bill"), ", reaches every municipality; its bill file runs it as "
+                      "the default ADU benchmark: ", *c.rng("compare", hb), " (central ", c.n("compare", hb + "/p50"), ")."])
+    if spec.bill == "hb2185":
+        mm = ptr("scenarios", scen_index(c, "compare", "missing_middle_benchmark"), "increment_vs_baseline", "five_year_total")
+        doc.add("p", ["The run allows up to ", c.n("bill", "/overlay/set/middle_max_units", "exact"), " homes per building and "
+                      "removes parking minimums for them. The missing-middle benchmark, for comparison: ",
+                      *c.rng("compare", mm), " (central ", c.n("compare", mm + "/p50"), ")."])
+    if spec.block == "office_conversion_scenario":
+        g = "/office_conversion_scenario/programme_grant_per_added_home"
+        doc.add("p", ["Public grant per added home, in draws where the grant adds homes: $", *c.rng("run", g), " (central $",
+                      c.n("run", g + "/p50"), ")."])
+
+
+def what_is_modelled(c: Ctx, spec: Spec, doc: Doc, i: int | None) -> None:
+    if spec.kind == "reform":
+        doc.add("p", ["The benchmark: ", *SCEN[spec.scenario]["defn"](c, "run", i), ". It is a contest benchmark, not a pending bill."])
+        return
+    if spec.kind == "lever":
+        doc.add("p", ["Variant run: ", c.text("run", f"/{spec.block}/label"), ". One variant shown; others in the run JSON."])
+        if c.s["run"].has(f"/{spec.block}/measure"):
+            doc.add("p", ["Measure: ", c.text("run", f"/{spec.block}/measure"), "."])
+        return
+    b = "bill"
+    doc.add("ul", [["Bill: ", c.text(b, "/bill"), ", ", c.text(b, "/title"), "."],
+                   ["Prime sponsor: ", c.text(b, "/prime_sponsor"), "; printer's number ", c.n(b, "/printers_number", "exact"),
+                    "; ", c.text(b, "/session"), "."],
+                   ["Status as of ", c.text(b, "/status/as_of"), ": ", c.text(b, "/status/last_action"), " (",
+                    Link("official bill page", c.s[b].v("/source/bill_page_url")), ")."],
+                   ["How the run reads it: ", c.text(b, "/overlay/note")]])
+    kinds = {"default": "the benchmark's default value", "structural": "built into the scenario", "set": "sets a parameter",
+             "flag": "a run flag", "not_modeled": "not modeled"}
+    rows = []
+    for k, cl in enumerate(c.s[b].v("/clauses")):
+        rows.append([[c.text(b, f"/clauses/{k}/section")], [c.text(b, f"/clauses/{k}/reading")],
+                     [kinds.get(c.s[b].v(f"/clauses/{k}/model/kind"), "see bill file")]])
+    doc.add("h3", ["Clauses and how the model uses each"])
+    doc.add("table", [["Section"], ["What it does"], ["In the model"]], rows)
+
+
+def method_chain(c: Ctx, spec: Spec, doc: Doc, i: int | None, why: str) -> None:
+    doc.add("p", ["Added homes in each county and year = eligible sites × the share where a project pays off at local rents, "
+                  "costs and the required return × uptake × homes per project × how much new supply local demand absorbs × "
+                  "builder capacity − homes that would have been built anyway. Counties are summed draw by draw over paired "
+                  "simulated futures, so the reform and current law face the same economy."])
+    doc.add("p", ["For this result: " + why])
+    r = "run"
+    items: list[list[Seg]] = []
+    if spec.scenario == "adu_benchmark":
+        d = ptr("scenarios", i, "decisive_assumption", "transfer_by_type")
+        for t in c.s[r].v(d).keys():
+            items.append(["Transfer factor from California, ", t, " counties: about ", c.n(r, f"{d}/{escape_token(t)}/factor_geometric_centre", "dp2"),
+                          " (", c.n(r, f"{d}/{escape_token(t)}/factor_80pct_normal_approx/0", "dp2"), "–",
+                          c.n(r, f"{d}/{escape_token(t)}/factor_80pct_normal_approx/1", "dp2"), ")."])
+        if c.s[r].has(ptr("scenarios", i, "current_law_alone_five_year")):
+            cl = ptr("scenarios", i, "current_law_alone_five_year")
+            items.append(["ADUs current local rules would bring anyway (not added to the baseline, subtracted from the increment): ",
+                          *c.rng(r, cl), " (central ", c.n(r, cl + "/p50"), ")."])
+        sb = ptr("scenarios", i, "side_by_side", "all_adu_types_five_year_total")
+        if c.s[r].has(sb):
+            items.append(["All ADU types (garage and interior conversions, junior ADUs, attached additions; not the benchmark): ",
+                          *c.rng(r, sb), " (central ", c.n(r, sb + "/p50"), ")."])
+    elif spec.scenario == "parking_benchmark":
+        items.append(["Spaces required per home today: ", c.n(r, ptr("scenarios", i, "spaces_required_per_home", "p50"), "dp1"),
+                      "; spaces builders still provide when minimums are removed: ",
+                      c.n(r, ptr("scenarios", i, "spaces_built_anyway_per_home", "p50"), "dp1"), "."])
+    elif spec.scenario == "tod_benchmark":
+        items.append(["Homes within the radius of major stops today, outside already-dense tracts: ", c.n(r, ptr("scenarios", i, "station_area_homes"), "sig3"), "."])
+        sv = ptr("scenarios", i, "sensitivity")
+        for j in range(len(c.s[r].v(sv))):
+            items.append(["Variant ", c.text(r, f"{sv}/{j}/variant"), ": central ", c.n(r, f"{sv}/{j}/five_year_total_p50"), "."])
+    elif spec.scenario == "fee_benchmark":
+        resp = ptr("scenarios", i, "implied_output_response_per_1pct_cost_cut_central")
+        items.append(["At central values, ", c.n(r, resp, "dp1"), "% more homes per ", c.n(r, resp, "keynum"), "% cut in development cost."])
+        k = scen_index(c, r, "fee_companion_documented_fees")
+        fc = ptr("scenarios", k, "increment_vs_baseline", "five_year_total")
+        items.append(["Companion on each county's documented or pooled fee level (same cut, smaller saving): ", *c.rng(r, fc),
+                      " (central ", c.n(r, fc + "/p50"), "); saving per home about $",
+                      c.n(r, ptr("scenarios", k, "saving_per_home_by_county_type", "suburban", "p50")), " in suburban counties."])
+    elif spec.kind == "lever":
+        items.append(["Method: ", c.text(r, f"/{spec.block}/method")])
+        if spec.block == "single_stair_scenario":
+            ch = "/single_stair_scenario/channels_five_year"
+            items.append(["Cost channel (the result): ", *c.rng(r, ch + "/cost"), "; small-lot channel (possible additional effect, evidence limited): ",
+                          *c.rng(r, ch + "/small_lots"), "."])
+    items = [x for x in items if x]
+    if items:
+        doc.add("ul", items)
+    doc.add("p", ["Eligible lots by county, demand absorption, values, costs and every county's increment are in the run file "
+                  "cited in the sources (pruned to the fields this brief reads); the full run is remade by the command below."])
+
+
+def lever_pin_table(c: Ctx, spec: Spec, doc: Doc) -> None:
+    lv = f"/levers/{spec.block}"
+    pins = c.s["pins"].data["levers"][spec.block]["pins"]
+    rows = []
+    for j in range(min(5, len(pins))):
+        t = f"{lv}/pins/{j}"
+        rows.append([[c.text("pins", t + "/label")], [c.text("pins", t + "/evidence")],
+                     [c.n("pins", t + "/low_value"), " → ", c.n("pins", t + "/result_at_low")],
+                     [c.n("pins", t + "/high_value"), " → ", c.n("pins", t + "/result_at_high")]])
+    doc.add("h3", ["Largest swings among the lever's inputs (pinned reruns)"])
+    doc.add("table", [["Assumption"], ["Evidence"], ["Low setting → homes"], ["High setting → homes"]], rows, {2, 3})
+
+
+def lever_variants(c: Ctx, spec: Spec, doc: Doc) -> None:
+    ov = f"/{spec.block}/other_variants"
+    variants = c.s["run"].v(ov) if c.s["run"].has(ov) else []
+    rows = []
+    for j, v in enumerate(variants):
+        key = "five_year_total" if "five_year_total" in v else "homes_added_by_programme"
+        if v.get(key) is None:
+            continue
+        rows.append([[c.text("run", f"{ov}/{j}/variant", code=True)], c.rng("run", f"{ov}/{j}/{key}"), [c.n("run", f"{ov}/{j}/{key}/p50")]])
+    if rows:
+        doc.add("h3", ["Other readings of the lever (same run)"])
+        doc.add("table", [["Variant"], [Lit("interval", "80%"), " range"], ["Central"]], rows, {1, 2})
+
+
+def lever_limits(c: Ctx, spec: Spec) -> list[list[Seg]]:
+    if spec.kind != "lever":
+        return []
+    out = [["Not modeled, from the lever's own record: ", c.text("run", f"/{spec.block}/limits")]]
+    if c.s["run"].has(f"/{spec.block}/not_additive"):
+        out.append(["Not additive: ", c.text("run", f"/{spec.block}/not_additive"), "."])
+    return out
+
+
+def build_state(c: Ctx, spec: Spec, rels: dict[str, str]) -> tuple[Doc, Doc]:
+    st = state_name(c)
+    r = "run"
+    b = "/baseline/five_year_total"
+    title = [st, ": homes likely to be permitted under current law and five benchmark reforms, ", *years(c)]
+    head = ["Under current law, an estimated ", *c.rng(r, b), f" homes are likely to be permitted in {st} over ", *years(c),
+            " (", Lit("interval", "80%"), " range; central estimate ", c.n(r, b + "/p50"), "), compared with ",
+            c.n(r, "/baseline/recent_annual_mean"), " a year recently."]
+    odds = odds_line(c, r, b, "total")
+    rows = []
+    for name in SCEN_ORDER:
+        i = scen_index(c, r, name)
+        t = ptr("scenarios", i, "increment_vs_baseline", "five_year_total")
+        rows.append([[SCEN[name]["title"]], c.rng(r, t), [c.n(r, t + "/p50")],
+                     [c.n(r, t + "/p50", "pct_of", path2=b + "/p50", dp=1)]])
+    table = ([["Reform, relative to current law"], ["Added homes, ", Lit("interval", "80%"), " range"], ["Central"], ["Share of current law"]], rows, {1, 2, 3})
+    panel = decisive_panel(c, spec, r, None)
+    limits = limits_for(c, spec, r, False)
+
+    brief = Doc(title, rels, "brief")
+    brief.add("p", meta_line(c, spec), "meta")
+    brief.add("p", head, "headline")
+    brief.add("p", odds)
+    brief.add("p", ["Why: each county's recent permit level is carried forward with its own past swings, under the stated "
+                    "economy; each reform adds homes from eligible sites, the share that pays off and uptake seen after real reforms."])
+    brief.add("table", *table)
+    brief.add("h2", ["Limits next to the number"])
+    brief.add("ul", limits)
+    brief.add("p", conditions_line(c))
+    brief.add(*panel)
+    brief.add("p", reproduce_line(c, "full.html"), "meta")
+
+    full = Doc(title, rels, "full")
+    full.add("p", meta_line(c, spec), "meta")
+    full.add("h2", ["Bottom line"])
+    full.add("p", head, "headline")
+    full.add("p", odds)
+    full.add("p", conditions_line(c))
+    full.add("h2", ["Five benchmark reforms, relative to current law"])
+    full.add("table", *table)
+    full.add("p", ["Reforms are run one at a time on the same simulated futures; their results are not additive."])
+    full.add("h2", ["Method chain and the math"])
+    full.add("p", ["Current law: each county's permits are carried forward from their recent level (fitted to ",
+                   c.year(r, "/history_years/0"), "–", c.year(r, "/history_years/1"), "), with shocks drawn from its own "
+                   "history that fade at rate ρ about ", c.n(r, "/persistence/rho_estimate", "dp2"), " a year (estimated from ",
+                   c.n(r, "/persistence/counties_used", "int"), " counties), and scaled by the share of projects that pay off "
+                   "at the stated rates and costs. Counties are summed draw by draw."])
+    full.add("p", ["Napkin check: the central pace is ", c.n(r, "/napkin_check/ratio_to_recent_pace", "dp2"),
+                   "× the recent pace (review band one half to one and a half)."])
+    full.add("h3", ["Year by year, current law"])
+    full.add("table", *by_year(c, r, "/baseline"), {1, 2, 3})
+    full.add("h3", ["Net homes and the separate manufactured-homes line"])
+    for blk in net_homes_blocks(c, r):
+        full.add(*blk)
+    full.add("h2", ["Uncertainty: what decides the range"])
+    full.add(*panel)
+    full.add("h2", ["District results"])
+    for blk in districts_blocks(c, r, None):
+        full.add(*blk)
+    full.add("h2", ["Limits and disclosures"])
+    full.add("ul", limits_for(c, spec, r, True) + [
+        ["County medians do not add up to the state median: each is the middle of its own range; state figures are summed draw by draw."]])
+    full.add("h2", ["What skeptics argue"])
+    full.add("p", ["A flat recent level held through a long expansion cannot be told apart from a lasting tendency to run low "
+                   "with one housing cycle in the data; the back-tests show the current-law estimate running low, and the "
+                   "decisive panel shows how much the trend-persistence setting moves it."])
+    full.add("h2", ["How the method was tested"])
+    for blk in method_tested():
+        full.add(*blk)
+    full.add("h2", ["Sources and vintages"])
+    full.add("table", *sources_table(c))
+    full.add("p", ["Assumption files: ", *join([c.text("run", f"/assumptions_versions/{j}") for j in range(len(c.s['run'].v('/assumptions_versions')))]), "."])
+    full.add("h2", ["Reproduce and edit"])
+    full.add("p", reproduce_line(c, None))
+    full.add("p", ["Data mode: ", c.text("run", "/reproduce/data_mode"), ". ", c.text("run", "/reproduce/note")])
+    for blk in editable():
+        full.add(*blk)
+    return brief, full
+
+
+# --------------------------------------------------------------------------- driver
+
+
+def source_rels(spec: Spec) -> dict[str, str]:
+    rels = {"run": f"{RUNS}/{spec.run}.json"}
+    if spec.compare:
+        rels["compare"] = f"{RUNS}/{spec.compare}.json"
+    if spec.bill:
+        rels["bill"] = f"bills/definitions/{spec.bill}.json"
+    if spec.bill == "sb1346":
+        rels["bill2"] = "bills/definitions/hb2186.json"
+    if spec.kind == "lever":
+        rels["pins"] = f"{RUNS}/{PINS}.json"
+    if spec.kind == "state" or spec.scenario in ("parking_benchmark", "fee_benchmark"):
+        rels["e117"] = E117
+    return rels
+
+
+def load_json(path: Path) -> dict:
+    return json.loads(path.read_text())
+
+
+def render_all(load) -> tuple[dict[str, str], dict[str, Src]]:
+    """Render every brief; `load(name, rel)` returns the data for a source. Returns {path: text} and the sources used."""
+    out: dict[str, str] = {}
+    all_src: dict[str, Src] = {}
+    index_rows = []
+    for spec in specs():
+        refuse_masked(spec.state)  # before any run file for the state is opened
+        rels = source_rels(spec)
+        srcs = {}
+        for name, rel in rels.items():
+            if rel not in all_src:
+                all_src[rel] = Src(name, rel, load(name, rel))
+            srcs[name] = all_src[rel]
+        if srcs["run"].data.get("state_fips") != spec.state:
+            raise BriefError(f"{spec.id}: run file state does not match the brief spec")
+        brief, full = build(spec, srcs, rels)
+        for doc, stem in ((brief, "brief"), (full, "full")):
+            where = f"{spec.id}/{stem}"
+            out[f"{GEN}/{spec.id}/{stem}.html"] = render_html(doc, where)
+            out[f"{GEN}/{spec.id}/{stem}.md"] = render_md(doc, where)
+        index_rows.append((spec, brief.title))
+    out[f"{GEN}/README.md"] = render_index(index_rows)
+    return out, all_src
+
+
+def render_index(rows) -> str:
+    """docs/generated/README.md: one row per brief; bill numbers are anchored to their bill files."""
+    srcs = {spec.bill: Src(spec.bill, f"bills/definitions/{spec.bill}.json", load_json(ROOT / f"bills/definitions/{spec.bill}.json"))
+            for spec, _ in rows if spec.bill}
+    c = Ctx(srcs)
+    kinds = {"state": "State, current law and five benchmarks", "reform": "Reform", "bill": "Bill", "lever": "Policy lever"}
+    table_rows = []
+    for spec, _ in rows:
+        st = STATE_NAMES[spec.state]
+        if spec.kind == "state":
+            subj: list[Seg] = [st]
+        elif spec.kind == "reform":
+            subj = [st + ", " + SCEN[spec.scenario]["name"].removeprefix("the ")]
+        elif spec.kind == "bill":
+            subj = [st + ", ", c.text(spec.bill, "/bill")]
+        else:
+            subj = [st + ", " + LEVER[spec.block]["short"]]
+        table_rows.append([[kinds[spec.kind]], subj, [Link("one page", f"{spec.id}/brief.md")], [Link("full", f"{spec.id}/full.md")]])
+    doc = Doc(["Generated briefs"], {k: v.rel for k, v in srcs.items()}, "index")
+    doc.add("p", ["Each brief has a one-page version and a full version, in Markdown and HTML (and PDF where printed). Every "
+                  "number in them is an anchor to a field of the run file it cites, checked by the Rules Gate (tools/brief_check.py). "
+                  "Remake them with make briefs; remake the runs behind them with make briefs-runs."])
+    doc.add("table", [["Kind"], ["Subject"], ["Brief"], ["Full brief"]], table_rows)
+    return render_md(doc, "index")
+
+
+def chromium() -> str | None:
+    """A permissive (BSD-3) Chromium build if one is installed; Google Chrome is closed-license and is not used."""
+    env = os.environ.get("GLASSBOX_CHROMIUM")
+    if env and Path(env).exists():
+        return env
+    for pat in (str(Path.home() / "Library/Caches/ms-playwright/chromium-*/chrome-mac/Chromium.app/Contents/MacOS/Chromium"),
+                str(Path.home() / ".cache/ms-playwright/chromium-*/chrome-linux/chrome")):
+        hits = sorted(glob.glob(pat))
+        if hits:
+            return hits[-1]
+    for name in ("chromium", "chromium-browser"):
+        p = shutil.which(name)
+        if p:
+            return p
+    return None
+
+
+def print_pdfs(paths: list[str]) -> list[str]:
+    exe = chromium()
+    if exe is None:
+        print("PDF: no permissive local Chromium found; Markdown and HTML only")
+        return []
+    rec_path = ROOT / PDF_SOURCES
+    recorded = json.loads(rec_path.read_text()) if rec_path.exists() else {}
+    printed = []
+    with tempfile.TemporaryDirectory() as profile:
+        for rel in paths:
+            pdf_rel = rel[:-5] + ".pdf"
+            digest = hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()
+            if recorded.get(pdf_rel) == digest and (ROOT / pdf_rel).exists():
+                continue
+            cmd = [exe, "--headless=new", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
+                   "--disable-background-networking", "--disable-component-update", "--disable-sync",
+                   "--disable-extensions", f"--user-data-dir={profile}/{len(printed)}", "--no-pdf-header-footer",
+                   f"--print-to-pdf={ROOT / pdf_rel}", (ROOT / rel).as_uri()]
+            target = ROOT / pdf_rel
+            target.unlink(missing_ok=True)
+            # Headless Chromium on macOS writes the PDF but may not exit: wait for a complete file, then stop it.
+            proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            deadline = time.monotonic() + 120
+            while time.monotonic() < deadline:
+                if target.exists() and target.read_bytes().rstrip().endswith(b"%%EOF"):
+                    break
+                if proc.poll() is not None and not target.exists():
+                    break
+                time.sleep(0.25)
+            if proc.poll() is None:
+                proc.terminate()
+                try:
+                    proc.wait(10)
+                except subprocess.TimeoutExpired:
+                    proc.kill()
+            if not (target.exists() and target.read_bytes().rstrip().endswith(b"%%EOF")):
+                raise BriefError(f"PDF print failed for {rel}")
+            recorded[pdf_rel] = digest
+            printed.append(pdf_rel)
+    recorded = {k: v for k, v in recorded.items() if (ROOT / k).exists()}
+    rec_path.write_text(json.dumps(dict(sorted(recorded.items())), indent=1) + "\n")
+    return printed
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--extract", action="store_true", help="refresh docs/generated/runs from outputs/briefs/runs first")
+    ap.add_argument("--no-pdf", action="store_true")
+    args = ap.parse_args()
+
+    run_keys = run_specs()
+    if args.extract:
+        def load_full(name, rel):
+            stem = Path(rel).stem
+            if rel.startswith(("bills/", "validation/")):
+                return load_json(ROOT / rel)
+            if stem == PINS:
+                return load_json(ROOT / FULL_RUNS / f"{PINS}.json")
+            return load_json(ROOT / FULL_RUNS / stem / f"run_{run_keys[stem]['state']}.json")
+        first, used = render_all(load_full)
+        (ROOT / RUNS).mkdir(parents=True, exist_ok=True)
+        extracts: dict[str, str] = {}
+        for rel, src in used.items():
+            if rel.startswith(("bills/", "validation/")):
+                continue
+            stem = Path(rel).stem
+            if stem == PINS:
+                data = src.data
+                full_path = ROOT / FULL_RUNS / f"{PINS}.json"
+            else:
+                full_path = ROOT / FULL_RUNS / stem / f"run_{run_keys[stem]['state']}.json"
+                data = prune(src.data, src.used | {"/run_id", "/state_fips", "/reproduce"})
+                data["_extract"] = {
+                    "what": "fields of the full run that the generated briefs read (pipeline/briefs.py --extract); same JSON Pointers as the full run",
+                    "full_run_bytes": full_path.stat().st_size,
+                    "full_run_sha256": hashlib.sha256(full_path.read_bytes()).hexdigest(),
+                    "remake": "make briefs-runs",
+                }
+            extracts[rel] = json.dumps(data, indent=1, ensure_ascii=False) + "\n"
+        # Verify before writing: render from the extracts (as they will be read back) and compare.
+        second, _ = render_all(lambda name, rel: json.loads(extracts[rel]) if rel in extracts else load_json(ROOT / rel))
+        if first != second:
+            diff = [k for k in first if first[k] != second.get(k)]
+            raise BriefError(f"render from the extracts differs from the render from the full runs: {diff[:5]}")
+        for rel, text in extracts.items():
+            (ROOT / rel).write_text(text)
+        out = second
+    else:
+        out, _ = render_all(lambda name, rel: load_json(ROOT / rel))
+
+    for rel, text in out.items():
+        p = ROOT / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text)
+    print(f"briefs: {len(out)} files in {GEN}/")
+    if not args.no_pdf:
+        printed = print_pdfs(sorted(k for k in out if k.endswith(".html")))
+        print(f"PDF: {len(printed)} printed")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
