@@ -1132,6 +1132,53 @@ sources:
       takes its state's rate.
     limitations: Sampling error as published; margins of error not kept. Small counties' band rates are noisy.
 
+  - id: census_popest_components_asof
+    name: Census Population Estimates — state and county components of change (net domestic and international migration) as published in Vintages 2005–2009 and 2011–2025, for E-122
+    publisher: U.S. Census Bureau, Population Estimates Program
+    adapter: adapters.national.census_popest_components_asof
+    retrocast_only: true
+    url: https://www2.census.gov/programs-surveys/popest/datasets/
+    files: "{2000|2010|2020}-{V}/counties/totals/co-est{V}-alldata.csv (V = 2005–2009, 2011–2025) and each vintage's file layout (technical-documentation/file-layouts/), whose release month sets when the vintage counts as public"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "The vintage public on each back-test start year's information date (start year o uses Vintage o; 2010 uses V2009) and on each tuning retrocast's as-of date; V2025 for headline runs"
+    access_date: 2026-10-17
+    access_method: http_download
+    cleaning: >-
+      State (SUMLEV 040) and county (050) rows; July 1 population and the domestic (INTERNALMIG in V2005–V2007,
+      DOMESTICMIG later) and international migration components; net = their sum (checked against NETMIG where
+      present). Headers upper-cased and codes zero-padded (V2006). The decade's first column (April–July) is partial
+      and dropped from rates. Fetched by `python -m pipeline.e122_migration fetch` into data/raw_asof/e122/; tables
+      only under outputs/e122/ and the state signal in validation/experiments/e122/signal.json, never data/processed.
+    limitations: >-
+      Each vintage is kept as released; later vintages revise earlier years (first-published vs last-of-decade
+      state rates differ by 0.0006–0.0024 a year on average, recorded in signal.json). No Vintage 2010 county totals
+      were released. The V2005–V2009 layouts carry no release date; a conservative public date (1 June of the following
+      year) is used. The archived files are today's postings of each vintage.
+
+  - id: irs_soi_state_migration_asof
+    name: IRS Statistics of Income migration data — state-to-state flows (the state aggregate of the county-to-county series), filing-year pairs 2011–2012 to 2019–2020, for E-122 (cross-check only)
+    publisher: Internal Revenue Service, Statistics of Income
+    adapter: adapters.national.irs_soi_state_migration
+    retrocast_only: true
+    url: https://www.irs.gov/statistics/soi-tax-stats-migration-data
+    files: "https://www.irs.gov/pub/irs-soi/{yy}{yy}migrationdata.zip (stateinflow/stateoutflow CSVs inside); stateoutflow1718.csv loose (missing from its zip)"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105); no site terms restricting reuse found (checked 2026-10-17)
+    license_status: ok
+    terms_url: https://www.irs.gov/statistics/soi-tax-stats-migration-data
+    version: "The latest pair public on each information date: public from six months after the month after the latest file date in its zip"
+    access_date: 2026-10-17
+    access_method: http_download
+    cleaning: >-
+      Interstate inflow and outflow of personal exemptions summed over state-to-state rows (codes 01–56, origin ≠
+      destination); the total rows (96–98) are not used, as some years add a same-state row coded 97. Net domestic =
+      inflow − outflow, per person on the Census vintage public on the same date.
+    limitations: >-
+      Pairs before 2011–2012 are Excel 97 files only and are not read (no permissive .xls reader in the locked
+      dependencies). Filers only (not every household); small flows suppressed. IRS posts no first-release dates; zip
+      file dates are a lower bound, so six months are added. Cross-check only: not an input to any candidate.
+
   - id: census_cbp_county_asof
     name: Census County Business Patterns — county establishments of new-housing builders (NAICS 236115, 236116, 236117), data years 2005–2017, for E-070
     publisher: U.S. Census Bureau, County Business Patterns

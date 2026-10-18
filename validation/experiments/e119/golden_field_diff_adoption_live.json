@@ -1,0 +1,84 @@
+{
+ "run_06": {
+  "fields_moved": 5402,
+  "blocks": [
+   "adu_benchmark",
+   "adu_types_variant",
+   "assumptions_versions",
+   "eligible_lots",
+   "long_range_context",
+   "missing_middle_benchmark",
+   "rent_price_effects",
+   "sensitivity"
+  ]
+ },
+ "run_12": {
+  "fields_moved": 6101,
+  "blocks": [
+   "adu_benchmark",
+   "adu_types_variant",
+   "assumptions_versions",
+   "eligible_lots",
+   "long_range_context",
+   "missing_middle_benchmark",
+   "rent_price_effects",
+   "sensitivity"
+  ]
+ },
+ "run_33": {
+  "fields_moved": 2430,
+  "blocks": [
+   "adu_benchmark",
+   "adu_types_variant",
+   "assumptions_versions",
+   "eligible_lots",
+   "long_range_context",
+   "missing_middle_benchmark",
+   "rent_price_effects",
+   "sensitivity"
+  ]
+ },
+ "run_39": {
+  "fields_moved": 3399,
+  "blocks": [
+   "adu_benchmark",
+   "adu_types_variant",
+   "assumptions_versions",
+   "eligible_lots",
+   "long_range_context",
+   "missing_middle_benchmark",
+   "rent_price_effects",
+   "sensitivity"
+  ]
+ },
+ "run_42": {
+  "fields_moved": 4911,
+  "blocks": [
+   "adu_benchmark",
+   "adu_types_variant",
+   "assumptions_versions",
+   "eligible_lots",
+   "long_range_context",
+   "missing_middle_benchmark",
+   "rent_price_effects",
+   "sensitivity"
+  ]
+ },
+ "run_48": {
+  "fields_moved": 10198,
+  "blocks": [
+   "adu_benchmark",
+   "adu_types_variant",
+   "assumptions_versions",
+   "eligible_lots",
+   "long_range_context",
+   "missing_middle_benchmark",
+   "rent_price_effects",
+   "sensitivity"
+  ]
+ },
+ "run_53": {
+  "masked": "state outputs not read or printed until the fresh cases are scored (coordinator rule, 2026-10-18)"
+ },
+ "note": "E-119 adoption (logged deviation, Paul 2026-10-18): before = merge 0b0fb9a with pooling off; after = eligible_lot_state_pooling 1. Only eligible lots and the lot-based blocks move: ADU, ADU types, missing middle, their sensitivity (adu), long-range context and the report-only rent-price block (ADU, missing middle); assumptions_versions (eligibility-v3). Baseline, parking, fees, TOD unchanged."
+}

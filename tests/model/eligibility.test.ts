@@ -92,3 +92,33 @@ test("borrowed zoning (D-057): sibling median plus observed errors, low confiden
   const vals = new Set(Array.from(borrowed.draws, (x) => Math.round(x * 100) / 100));
   assert.deepEqual([...vals].sort(), [0.4, 1]); // median 0.7 ± 0.3, clipped to [0, 1]
 });
+
+test("E-119 state pooling: zero shift and variance draws only the within-state errors", () => {
+  const within = { rural: [-0.05, 0, 0.04], suburban: [0], urban: [0] };
+  const e = eligibleLots(county({ density: 30 }), { ...s, statePooling: { shift: 0, variance: 0, withinErrorsByClass: within } }, 2000, 6);
+  const allowed = new Set(within.rural.map((x) => Math.round(100000 * Math.exp(x))));
+  assert.ok([...e.draws].every((x) => allowed.has(Math.round(x))));
+});
+
+test("E-119 state pooling: the shift moves the median and the between-state variance widens the range", () => {
+  const within = { rural: [0], suburban: [0], urban: [0] };
+  const base = { ...s, statePooling: { shift: 0.1, variance: 0, withinErrorsByClass: within } };
+  assert.ok([...eligibleLots(county({ density: 30 }), base, 100, 7).draws].every((x) => Math.abs(x - 100000 * Math.exp(0.1)) < 1e-6));
+  const wide = eligibleLots(county({ density: 30 }), { ...s, statePooling: { shift: 0, variance: 0.01, withinErrorsByClass: within } }, 20000, 8);
+  const r = range(wide.draws);
+  // log(p90 / p10) of a normal with sd 0.1 is 2 x 1.2816 x 0.1
+  assert.ok(Math.abs(Math.log(r.p90 / r.p10) - 0.2563) < 0.02, String(Math.log(r.p90 / r.p10)));
+  assert.ok(Math.abs(Math.log(r.p50 / 100000)) < 0.01);
+});
+
+test("E-119 amendment: a shared state draw moves every county together", () => {
+  const within = { rural: [0], suburban: [0], urban: [0] };
+  const z = new Float64Array([1, -1, 0.5]);
+  const sp = { shift: 0, variance: 0.04, withinErrorsByClass: within, z };
+  const a = eligibleLots(county({ density: 30 }), { ...s, statePooling: sp }, 3, 9);
+  const b = eligibleLots(county({ density: 30, acsDetached: 50000 }), { ...s, statePooling: sp }, 3, 10);
+  for (let d = 0; d < 3; d++) {
+    assert.ok(Math.abs(a.draws[d]! - 100000 * Math.exp(0.2 * z[d]!)) < 1e-6);
+    assert.ok(Math.abs(b.draws[d]! / a.draws[d]! - 0.5) < 1e-9);
+  }
+});

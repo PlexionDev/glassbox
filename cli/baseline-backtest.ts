@@ -114,6 +114,10 @@ const { values } = parseArgs({ options: {
   // { "by_origin": { "<origin>": P }, "all": P } with P = { weight, pooling_k, drift?: { rural, suburban, urban } };
   // each origin uses by_origin[origin], else all. Absent = production.
   anchor: { type: "string" },
+  // E-121 (D-155): price-to-cost cycle drift, a JSON file { "by_origin": { "<origin>": { "<county FIPS>": g } }, "all"?: {...} }:
+  // an annual log drift g per county (unlisted: 0) applied through the anchor path (model/src/baseline.ts anchor drift,
+  // draws x exp(g s), s = years since the last data year) on top of the production anchor, if any. Absent = production.
+  "cycle-drift": { type: "string" },
   // E-105: also write each row's fit-window annual mean (lr) and its state's sums of recent and fit-window annual
   // means over the state's counties (rs, lrs), so candidate settings can be fitted from rows. Off by default.
   "anchor-rows": { type: "boolean", default: false },
@@ -147,7 +151,11 @@ if (!EXCLUDE && (inValidation(values.out) || inValidation(values["write-range-er
   throw new Error("--include-sealed output may not be written under validation/ (D-087: sealed county-years never reach a committed fit)");
 }
 // validation/baseline_backtest.json is the committed calibration input (E-058): only the E-058 command may rewrite it.
-if (values.out === "validation/baseline_backtest.json" && !(values["early-permits"] && EXCLUDE && CENTRE === PROD_CENTRE && values.rows === "yes" && !values.anchor && !values["anchor-rows"] && !values["metro-first"])) {
+if (values["cycle-drift"] && (inValidation(values.out) || inValidation(values["write-range-errors"]))) {
+  throw new Error("--cycle-drift (E-121 candidate) output may not be written under validation/");
+}
+if (values["cycle-drift"] && values["metro-first"]) throw new Error("--cycle-drift and --metro-first are separate candidates (E-121, E-120); not combined");
+if (values.out === "validation/baseline_backtest.json" && !(values["early-permits"] && EXCLUDE && CENTRE === PROD_CENTRE && values.rows === "yes" && !values.anchor && !values["anchor-rows"] && !values["cycle-drift"] && !values["metro-first"])) {
   throw new Error("validation/baseline_backtest.json is the committed calibration input; regenerate it only with the E-058 command (see the header) or pass --out");
 }
 
@@ -196,7 +204,8 @@ type Row = {
   pt: Record<F, number>; lo: Partial<Record<F, number>>; hi: Partial<Record<F, number>>;
   yearsActual: number[]; yearsModel: number[]; longRun: number; stateRecent: number; stateLong: number; q?: Record<string, number>;
 };
-type AnchorP = { weight: number; pooling_k: number; drift?: Record<string, number> };
+// drift: annual log drift by county type (E-105 C2); drift_state: by state FIPS (E-122, D-156); a county gets the sum.
+type AnchorP = { weight: number; pooling_k: number; drift?: Record<string, number>; drift_state?: Record<string, number> };
 
 async function main(): Promise<void> {
   const base = parseYaml(readFileSync("assumptions/baseline.yaml", "utf8")) as AssumptionFile;
@@ -269,7 +278,23 @@ async function main(): Promise<void> {
   const anchorFor = (origin: number) => {
     const p = anchorFile?.by_origin?.[String(origin)] ?? anchorFile?.all;
     if (anchorFile && !p) throw new Error(`--anchor ${values.anchor}: no settings for origin ${origin}`);
-    return p ? { weight: p.weight, poolingK: p.pooling_k, drift: p.drift ? (g: string) => p.drift![cls(g)] ?? 0 : undefined } : undefined;
+    if (p?.drift_state && values.geography === "place") throw new Error("--anchor drift_state needs county FIPS ids (--geography county)");
+    return p ? { weight: p.weight, poolingK: p.pooling_k, drift: p.drift || p.drift_state
+      ? (g: string) => (p.drift?.[cls(g)] ?? 0) + (p.drift_state?.[g.slice(0, 2)] ?? 0) : undefined } : undefined;
+  };
+
+  // E-121: the cycle drift on top of the (production or --anchor) anchor; weight 0 and no share pull when there is none.
+  const cycleFile = values["cycle-drift"] ? JSON.parse(readFileSync(values["cycle-drift"], "utf8")) as { by_origin?: Record<string, Record<string, number>>; all?: Record<string, number> } : undefined;
+  if (cycleFile) for (const m of [...Object.values(cycleFile.by_origin ?? {}), ...(cycleFile.all ? [cycleFile.all] : [])]) {
+    for (const [g, x] of Object.entries(m)) if (typeof x !== "number" || !Number.isFinite(x)) throw new Error(`--cycle-drift: drift for ${g} is not a finite number`);
+  }
+  type AnchorS = ReturnType<typeof anchorFor>;
+  const withCycleDrift = (a: AnchorS, origin: number): AnchorS => {
+    if (!cycleFile) return a;
+    const m = cycleFile.by_origin?.[String(origin)] ?? cycleFile.all;
+    if (!m) throw new Error(`--cycle-drift ${values["cycle-drift"]}: no drift for origin ${origin}`);
+    if (a?.drift) throw new Error("--cycle-drift: the anchor already has a drift (E-105 C2); not combined");
+    return { ...(a ?? { weight: 0, poolingK: 0 }), drift: (g: string) => m[g] ?? 0 };
   };
 
   const actual = new Map<string, number>();
@@ -313,7 +338,7 @@ async function main(): Promise<void> {
       : values.damping !== undefined ? { value: Number(values.damping), distribution: { type: "fixed" } } : { value: damping.value, distribution: damping.distribution },
     shockCapLog: v("shock_cap_log"), shockScale: values["shock-scale"] ? Number(values["shock-scale"]) : 1, rangeErrors, rangeIndependence: independence,
     persistence: hw > 0 ? { value: rho, distribution: { type: "uniform", min: Math.max(0, rho - hw), max: Math.min(1, rho + hw) } } : { value: rho, distribution: { type: "fixed" } },
-    draws: DRAWS, seed: v("seed"), centre: CENTRE, anchor: anchorFor(origin),
+    draws: DRAWS, seed: v("seed"), centre: CENTRE, anchor: withCycleDrift(anchorFor(origin), origin),
   });
   /** A state's aligned county panel at an origin, or undefined when it lacks a full fit window (skipped). */
   const stateInputs = (origin: number) => {
@@ -584,6 +609,7 @@ async function main(): Promise<void> {
     start_level: values["start-level"] ?? "yaml", damping: values.damping ?? "yaml", shock_scale: values["shock-scale"] ?? 1, origins: ORIGINS,
     ...(CENTRE !== "mean" ? { centre: CENTRE } : {}),
     ...(anchorFile ? { anchor: values.anchor ? { file: values.anchor, sha256: sha256(values.anchor), settings: anchorFile } : { source: "assumptions/baseline.yaml anchor_* (production)", settings: anchorFile } } : {}),
+    ...(cycleFile ? { cycle_drift: { file: values["cycle-drift"], sha256: sha256(values["cycle-drift"]!) } } : {}),
     calibration, ...(calibration ? { independence, pools } : {}),
     ...(mf ? { metro_first: { ...mf.meta, band_fallbacks_without_pool_errors: mf.fallbacks, k_by_fold_counts: Object.fromEntries([...Map.groupBy([...mf.folds.values()], (x) => x.k)].sort((a, b) => a[0] - b[0]).map(([k, xs]) => [k, xs.length])), k_by_origin: Object.fromEntries(ORIGINS.map((o) => [o, Object.fromEntries([...Map.groupBy([...mf!.folds].filter(([key]) => key.startsWith(`${o}|`)).map(([, x]) => x), (x) => x.k)].map(([k, xs]) => [k, xs.length]))])) } } : {}),
     early_permits: early, sealed_excluded: EXCLUDE ? { county_years_dropped: sealedDropped, file: SEALED_FILE, geography: values.geography, rules: SEALED.filter((s) => values.geography === "county" || s.prefix.length === 2).map((s) => `${s.why}: ${s.prefix}* from ${s.from}`) } : null,

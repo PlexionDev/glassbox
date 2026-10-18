@@ -1,0 +1,110 @@
+[
+ {
+  "case": "ca_adu_2017",
+  "mode": "off",
+  "p10": 6477,
+  "p50": 12298,
+  "p90": 23083,
+  "inside_80": true,
+  "is_over_actual": 0.7682
+ },
+ {
+  "case": "mpls_2040_2019",
+  "mode": "off",
+  "p10": 120,
+  "p50": 382,
+  "p90": 1311,
+  "inside_80": true,
+  "is_over_actual": 4.4774
+ },
+ {
+  "case": "nh_adu_2017",
+  "mode": "off",
+  "p10": 4,
+  "p50": 14,
+  "p90": 39,
+  "inside_80": true,
+  "is_over_actual": 1.129
+ },
+ {
+  "case": "houston_lot_size_2013",
+  "mode": "off",
+  "p10": 7891,
+  "p50": 15653,
+  "p90": 33908,
+  "inside_80": true,
+  "is_over_actual": 1.0234
+ },
+ {
+  "case": "portland_rip_2020",
+  "mode": "off",
+  "p10": 1001,
+  "p50": 2542,
+  "p90": 13535,
+  "inside_80": false,
+  "is_over_actual": 61.5683
+ },
+ {
+  "case": "austin_home_2023",
+  "mode": "off",
+  "p10": 462,
+  "p50": 1103,
+  "p90": 5261,
+  "inside_80": true,
+  "is_over_actual": 9.4655
+ },
+ {
+  "case": "ca_adu_2017",
+  "mode": "on",
+  "p10": 6352,
+  "p50": 12407,
+  "p90": 23257,
+  "inside_80": true,
+  "is_over_actual": 0.782
+ },
+ {
+  "case": "mpls_2040_2019",
+  "mode": "on",
+  "p10": 121,
+  "p50": 386,
+  "p90": 1321,
+  "inside_80": true,
+  "is_over_actual": 4.5113
+ },
+ {
+  "case": "nh_adu_2017",
+  "mode": "on",
+  "p10": 4,
+  "p50": 14,
+  "p90": 38,
+  "inside_80": true,
+  "is_over_actual": 1.0968
+ },
+ {
+  "case": "houston_lot_size_2013",
+  "mode": "on",
+  "p10": 7952,
+  "p50": 15706,
+  "p90": 33913,
+  "inside_80": true,
+  "is_over_actual": 1.0212
+ },
+ {
+  "case": "portland_rip_2020",
+  "mode": "on",
+  "p10": 1011,
+  "p50": 2574,
+  "p90": 13610,
+  "inside_80": false,
+  "is_over_actual": 62.0921
+ },
+ {
+  "case": "austin_home_2023",
+  "mode": "on",
+  "p10": 460,
+  "p50": 1098,
+  "p90": 5239,
+  "inside_80": true,
+  "is_over_actual": 9.426
+ }
+]
