@@ -559,3 +559,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-17 | Claude Code / Claude Opus 5.5 | Merged stageD/e129 (E-129; D-162, D-165) | Branch reviewed; tests and golden green on the merge |
 | 2026-10-18 | Claude Code / Claude Opus 5.5 | Merged origin/phase3/cross-validation into stageD/e123 (experiments.json, DECISIONS.md, AI-USE-LOG.md unioned); E-123 masked-state input and fit signatures allowlisted (digit-masked, D-157); E-123 offline node/make commands listed in the outbound guard | make test; make golden and make golden-ci (match); make humming; make rules-check |
 | 2026-10-17 | Claude Code / Claude Opus 5.5 | Merged stageD/e123 (E-123 rejected; D-160) | Branch reviewed; tests and golden green on the merge |
+| 2026-10-18 | Claude Code / Claude Opus 5.5 | D-161 ruling (stand-in not real-time; E-126 stays rejected) and gate style for one-sided bust signals in TUNING-PROGRAM | Rules Gate |
