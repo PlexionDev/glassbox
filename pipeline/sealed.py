@@ -51,6 +51,13 @@ def assert_no_sealed(df: pl.DataFrame, what: str, geoid: str = "geoid", year: st
         raise SystemExit(f"{what}: {n} sealed county-years reached the fit (validation/sealed_county_years.json, D-087)")
 
 
+def assert_unsealed_years(geoid: str, years, what: str) -> None:
+    """Guard for any aggregate built from county-years (e.g. a state sum): refuses if one of them is sealed."""
+    bad = [y for y in years if is_sealed(geoid, y)]
+    if bad:
+        raise SystemExit(f"{what}: sealed county-years would enter an aggregate ({geoid}, {len(bad)} years; validation/sealed_county_years.json, D-087)")
+
+
 def read_county_permits(path: Path | str = PERMITS, columns: list[str] | None = None) -> pl.DataFrame:
     """The county permit table with sealed county-years dropped at load."""
     cols = None if columns is None else list(dict.fromkeys([*columns, "geoid", "year"]))

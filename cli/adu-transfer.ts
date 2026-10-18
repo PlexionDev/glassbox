@@ -19,7 +19,7 @@
  *         (D-087) are dropped from the permit table and from the place rows before anything is computed.
  */
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { asyncBufferFromFile, parquetReadObjects } from "hyparquet";
 import { assertAduTuningRows } from "./adu-lock.ts";
@@ -32,7 +32,7 @@ const DIR = process.env.GLASSBOX_ADU_TRANSFER_DIR ?? "";
 // E-051: --beta pins the home-value elasticity; --out writes the summary elsewhere; --details writes place-year and
 // California hide-one-county rows (place rows stay outside the repo while their terms are confirmed).
 // E-100: --ca-year-check writes the California year-ahead check of the county shrinkage (aggregates only).
-const { values: opts } = parseArgs({ options: { beta: { type: "string" }, out: { type: "string", default: "validation/adu_transfer.json" }, details: { type: "string" }, "ca-year-check": { type: "string" } } });
+const { values: opts } = parseArgs({ options: { beta: { type: "string" }, out: { type: "string", default: "validation/adu_transfer.json" }, details: { type: "string" }, "ca-year-check": { type: "string" }, "e106-locked-test": { type: "string" } } });
 const BAND: [number, number] = [0.5, 2.0];
 type Cls = "urban" | "not urban"; // two uptake types (E-021)
 
@@ -261,6 +261,43 @@ async function main(): Promise<void> {
         weight_range_with_tau: [Number(Math.min(...fix.map((x) => x.w)).toFixed(3)), Number(Math.max(...fix.map((x) => x.w)).toFixed(3))],
       },
     }, null, 1) + "\n");
+  }
+  if (opts["e106-locked-test"]) {
+    // E-106 (D-144), REGISTERED, NOT YET RUN: California year-to-year term tested on the locked 2024-2025 county-years
+    // of the tuning counties. Refuses unless the locked set has been scored once with the frozen model
+    // (validation/final_accuracy.json exists, D-057/D-082) and E-106 is still unscored. Fit (frozen model, tuning only):
+    // type levels and each county's shrinkage from its 2022-2023 rows, w = (P + 0.5) ÷ (P + 0.5 + 1/s²) for the
+    // registered form (tau 0) and w = s² ÷ (s² + 1/(P + 0.5) + tau²/Y) with tau = 0.353 (fixed in the registration).
+    // Each 2024 and 2025 county-year is estimated at that year's Treasury rate and today's ACS (central parameters);
+    // 80% interval = estimate × exp(±1.2816 sd), sd² = s²(1 − w) + tau² + 1 ÷ (estimate + 0.5).
+    if (!existsSync("validation/final_accuracy.json")) throw new Error("E-106: the locked set has not been scored (validation/final_accuracy.json missing); this test runs only after it (D-082)");
+    if (existsSync(opts["e106-locked-test"])) throw new Error(`E-106: ${opts["e106-locked-test"]} exists; the test is scored once`);
+    const TAU = 0.353, s = c("adu_place_noise_sd");
+    const tuning = new Set(sigmaCal.split.tuning_counties);
+    const later = (await read<{ county_name: string; year: number; adu_permits: unknown }>("ca_adu_county_year", ["county_name", "year", "adu_permits"]))
+      .filter((r) => [2024, 2025].includes(Number(r.year)) && tuning.has(r.county_name)); // locked rows: read only here, after scoring
+    const denAt = (k: { geoid: string; scaler: number }, a: { median_gross_rent_usd: number | null; units_1_detached: number | null; median_value_usd: number | null }, y: number) =>
+      pencil(a.median_gross_rent_usd!, k.scaler, y) * a.units_1_detached! * vf(a.median_value_usd, caTypeRef(cls(k.geoid)));
+    const lv: Record<string, { n: number; d: number }> = {};
+    for (const x of caRows) { const t = cls(x.k.geoid); lv[t] ??= { n: 0, d: 0 }; lv[t]!.n += num(x.r.adu_permits); lv[t]!.d += denAt(x.k, x.a, Number(x.r.year)); }
+    const out = later.flatMap((r) => {
+      const k = byName("06", r.county_name), a = k ? acs.get(k.geoid) : undefined, own = caRows.filter((x) => x.k.geoid === k?.geoid);
+      if (!k || !a?.units_1_detached || !a.median_gross_rent_usd || !own.length) return [];
+      const t = cls(k.geoid), L = lv[t]!.n / lv[t]!.d, P = own.reduce((q, x) => q + num(x.r.adu_permits), 0), Y = own.length;
+      const E = L * own.reduce((q, x) => q + denAt(x.k, x.a, Number(x.r.year)), 0), dev = Math.log((P + 0.5) / (E + 0.5));
+      const obs = num(r.adu_permits), base = L * denAt(k, a, Number(r.year));
+      const form = (tau: number) => {
+        const w = tau > 0 ? s ** 2 / (s ** 2 + 1 / (P + 0.5) + tau ** 2 / Y) : (P + 0.5) / (P + 0.5 + 1 / s ** 2);
+        const est = base * Math.exp(w * dev), sd = Math.sqrt(s ** 2 * (1 - w) + tau ** 2 + 1 / (est + 0.5));
+        return { err: Math.abs(Math.log((obs + 0.5) / (est + 0.5))), inside: Math.abs(Math.log((obs + 0.5) / (est + 0.5))) <= 1.2816 * sd };
+      };
+      return [{ registered: form(0), tau: form(TAU) }];
+    });
+    const n = out.length, cov = (k: "registered" | "tau") => out.filter((x) => x[k].inside).length / Math.max(1, n), mae = (k: "registered" | "tau") => out.reduce((q, x) => q + x[k].err, 0) / Math.max(1, n);
+    const pass = n >= 40 && cov("tau") >= 0.7 && cov("tau") <= 0.9 && mae("tau") <= mae("registered") + 0.02;
+    writeFileSync(opts["e106-locked-test"], JSON.stringify({ experiment: "E-106", county_years: n, tau: TAU,
+      coverage_80: { registered: Number(cov("registered").toFixed(3)), with_tau: Number(cov("tau").toFixed(3)) },
+      mean_abs_log_error: { registered: Number(mae("registered").toFixed(3)), with_tau: Number(mae("tau").toFixed(3)) }, pass }, null, 1) + "\n");
   }
   console.log(JSON.stringify({ levels: result.levels_per_1000_penciling_lots, oregon: result.oregon_2021_2023, nh: result.new_hampshire_2020_2022 }, null, 1));
 }

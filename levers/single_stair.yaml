@@ -121,17 +121,27 @@ limits:
   - One regional range for the small-building share; no county measure (BPS records only 5+ unit buildings).
   - "New Hampshire's own law (in force since 2025-07-15): its run is an increment over a baseline fitted through 2025, in which the law could barely show; the ramp starts in 2027 (2025-26 uptake left out, under), and whether the review board has adopted conditions is not checked (coverage 1 could be too high)."
   - CO's 5 stories and ID's 5-with-a-roof count an occupiable roof as a story; a design with a roof deck gets one occupied floor less (CO and ID slightly overstated).
-  - The 6-13% saving is quoted for 4-6 story buildings and applied unscaled at NH's 4-floor limit; a shorter building likely saves less per home (NH slightly overstated).
+  - The 6-13% saving is quoted for 4-6 story buildings and applied unscaled at a 4-floor limit (nh_sb282, in NH runs and in PA what-if runs); a shorter building likely saves less per home (NH slightly overstated).
   - "The small-building share was corrected after registration (mode 0.128 → 0.143, maximum 0.235 → 0.227: the registered figures came from mis-summed SOC totals); results moved about 2%."
   - Every file in model/src is hashed into the run ID, so default run IDs change with this lever's code; no default number changes.
 bias:
-  direction: unknown
-  case: for Pennsylvania and New Hampshire runs
+  direction: under
+  case: for the headline (cost channel only, D-126) of Pennsylvania and New Hampshire runs
   reason: >-
-    Under on the cost side (no rent premium for better units, no elevator saving; the freed floor area is taken as part
-    of the cost-share figure, not added), but the
-    judgment small-lot channel could be too high where height limits bind, and the cross-section did not confirm
-    smaller buildings where one stair is allowed.
+    Reasoned, not checked (D-145; no before/after data exist for any encoded statute, and the pre-registered
+    cross-section is weak either way). Most likely under; confidence low to medium for Pennsylvania, low for New Hampshire.
+    Under: (1) the headline leaves out the small-lot channel (D-126); its size is judgment (0-0.25) and the
+    cross-section did not support it, but its sign cannot be negative, since a single stair adds an option and removes
+    none (but it may overlap the missing-middle and lot-size levers on the same lots, so where those run too, part of
+    it is counted there; D-126); (2) no rent premium for family-sized, dual-aspect homes; (3) NH's ramp starts in 2027, so 2025-26 uptake is
+    left out. Over: (4) the 6-13% saving is quoted for 4-6 stories and applied unscaled at a 4-floor limit (nh_sb282, in NH runs and in PA what-if runs); (5)
+    NH's review-board conditions are not checked, so coverage 1 could be too high; (6) zoning height limits and
+    lender, insurer or fire-official caution are folded into the midrise share (0.2-0.7, mode 0.4) and the ramp
+    (2-5 years), which may be high where most small buildings are 3-story walk-ups; (7) part of the saving may go to
+    land prices (not modeled). The freed floor area is part of the cost-share figure, not added (no bias). Net: in
+    Pennsylvania term 1 alone outweighs 6 and 7 unless the small-lot gain is near zero; for nh_sb282 (NH's own law, and
+    as a PA what-if) term 4 acts directly, and in NH term 5 too, so its sign is less sure. The cross-section bears mainly on the small-lot
+    channel, which is outside the headline.
 not_modeled_reason: >-
   Off by default (E-086). A what-if scenario: the variants' terms are applied to the run's state (for New Hampshire,
   nh_sb282 is its own law).
@@ -145,5 +155,5 @@ cross_check:
     least 2 of 3): the sign is not confirmed. Building size reflects land prices, zoning and lot patterns far more than
     stairs, so the check is weak either way; reported, not gating.
   retrocast: null
-records: [D-103, D-105, D-122, E-086]
+records: [D-103, D-105, D-122, D-145, E-086]
 last_reviewed: "2026-10-17"

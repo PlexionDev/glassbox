@@ -149,12 +149,44 @@ limits:
   - "Programme capacity (E-097) is the PDCP's funding-limited award pace from URA releases that precede the board votes (minutes not read; bias low), applied per downtown with Philadelphia given Pittsburgh's; funded homes are spread evenly over the years; the capacity binds full_gap, not the PDCP-sized budget. A building that pencils with the layers alone waits for the pace while one needing a small grant does not (layered homes P50 0)."
   - Not with --place or --as-of; homes are counted when conversion starts (about 30 months to complete).
 bias:
-  direction: unknown
-  case: subsidy per added home and homes added
+  direction: under
+  case: "two headline outputs, each graded below (by_output): homes added (under) and public subsidy per added home (over); Pennsylvania runs, downtown Pittsburgh and Center City Philadelphia"
   reason: >-
-    Over on the gap where layers not modeled apply (PHFA credits, other local money) and where buildings sell below the
-    distressed range; under where programmes pay windfalls, where the LIHTC basis reduction applies, or where real
-    projects add deeper affordability. Homes are under statewide (two downtowns only).
+    Reasoned, not checked (D-145; the PDCP record is information only and also sets the capacity range, and no other
+    programme with outcome data is read). The top-level direction is the homes-added output; both outputs are stated
+    and graded in by_output, and criterion 8 needs both.
+  by_output:
+    - output: homes added from office conversion
+      direction: under
+      grade: limited
+      confidence: medium
+      reason: >-
+        Under: (1) for full_gap and cap_pdcp, where the capacity binds, programme capacity comes from the PDCP's
+        funding-limited approval record (bias low, D-133; budget_pdcp is limited by its budget instead); (2)
+        layers not modeled (PHFA credits, other local money) and buildings that sell below the distressed range make
+        the modeled gap too large, so fewer buildings pencil; (3) buildings that pencil with the layers alone wait for
+        the market pace (layered homes P50 0); (4) for a budget the size of the PDCP's committed awards (16.475
+        million USD) the model funds about 263 Pittsburgh homes with all layers, against the 325 the programme
+        committed (about 0.81 times; not independent, since the capacity comes from the same record); (5) statewide
+        totals are further under (two downtowns only). Over: (6) the convertible share (0.2-0.6) and deep-floor share
+        are judgment and the deep floors' lower efficiency is not modeled; (7) homes are counted when conversion
+        starts, and some projects stall; (8) no apartment-market feedback beyond county absorption. Net: terms 2-4
+        bear on every variant's programme-funded homes, term 1 adds to them for full_gap and cap_pdcp, and together
+        they outweigh 6-8.
+    - output: public subsidy (grant) per added home
+      direction: over
+      grade: limited
+      confidence: low
+      reason: >-
+        Over: (1) layers not modeled (PHFA credits, other local money) leave a larger gap for the grant to close; (2)
+        buildings that sell below the distressed range would need less; (3) with all layers the model's grant per
+        Pittsburgh home (about 62,700 USD) is above the PDCP's own grant per committed home (about 50,700 USD,
+        16.475 million for 325), and the real figure already includes any windfalls the programme paid. Under: (4)
+        the model pays each building exactly its remaining gap and nothing to buildings that pencil anyway, so its
+        grant per added home is a lower bound for a real programme; (5) the LIHTC basis reduction (IRC 50(c)) and
+        deeper affordability in real projects are not modeled. Net: term 3 is the one comparison with a real
+        programme and it sits on the over side despite term 4; low confidence, because the PDCP projects stack
+        other money and committed homes are not added homes.
 not_modeled_reason: >-
   Off by default (E-091). Pennsylvania's two large downtowns only; New Hampshire and other states not estimated.
 cross_check:
@@ -175,5 +207,5 @@ cross_check:
     capacity range comes from the same PDCP record, so this comparison is not independent of it. Crude; no causal
     comparison.
   retrocast: null
-records: [D-105, D-127, D-128, D-133, E-091, E-092, E-097]
+records: [D-105, D-127, D-128, D-133, D-145, E-091, E-092, E-097]
 last_reviewed: "2026-10-17"

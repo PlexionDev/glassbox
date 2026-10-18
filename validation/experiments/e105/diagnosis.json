@@ -1,0 +1,709 @@
+{
+ "id": "E-105",
+ "decision": "D-142",
+ "what": "diagnosis of the baseline's low bias and its loss to the last-3-year average x 5 (before any pre-registration; no setting fitted)",
+ "inputs": {
+  "backtest_rows": "outputs/e105/bt_prod_all.json",
+  "command": "the first command in this script's Usage (pipeline/e105_diagnosis.py docstring)",
+  "rows": 47492,
+  "origins": [
+   2005,
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020
+  ],
+  "sealed_county_years_dropped_at_load": 114,
+  "range_widths": "leave-one-origin-out from validation/baseline_backtest.json (the E-058 benchmark command); medians do not depend on them",
+  "check_against_committed_e058": "the eight E-058 origins reproduce validation/baseline_benchmarks.json (model bias, last-3 bias, MAEs) exactly"
+ },
+ "definitions": {
+  "error": "log((actual + 1) / (estimate + 1)) on five-year county totals; + = estimate too low",
+  "anchor_L3": "last-3-year average x 5 (the model's no-shock path at trend damping 0)",
+  "centring_gap": "log((L3 + 1) / (model p50 + 1)): how far the model's median sits below the anchor",
+  "flat_level_miss": "log((actual + 1) / (L3 + 1)): the bias of a level held flat at the anchor; model bias = flat-level miss + centring gap county by county (medians are not additive, so both medians are given)"
+ },
+ "e058_origins_pooled": {
+  "n": 23732,
+  "bias_model": 0.231,
+  "bias_flat_level_at_anchor": 0.182,
+  "centring_gap_median": 0.046,
+  "centring_share_of_bias": 0.213,
+  "mae_model": 0.551,
+  "mae_last3": 0.534,
+  "mae_model_minus_last3": 0.017,
+  "bias_last1": 0.222,
+  "bias_avg5": 0.111
+ },
+ "all_16_origins_pooled": {
+  "n": 47492,
+  "bias_model": 0.04,
+  "bias_flat_level_at_anchor": 0.0,
+  "centring_gap_median": 0.036,
+  "centring_share_of_bias": 1.0,
+  "mae_model": 0.601,
+  "mae_last3": 0.596,
+  "mae_model_minus_last3": 0.005,
+  "bias_last1": 0.07,
+  "bias_avg5": -0.056
+ },
+ "by_origin": {
+  "2005": {
+   "n": 2964,
+   "bias_model": -0.454,
+   "bias_flat_level_at_anchor": -0.476,
+   "centring_gap_median": 0.022,
+   "centring_share_of_bias": -0.049,
+   "mae_model": 0.623,
+   "mae_last3": 0.641,
+   "mae_model_minus_last3": -0.019,
+   "bias_last1": -0.48,
+   "bias_avg5": -0.432
+  },
+  "2006": {
+   "n": 2975,
+   "bias_model": -0.67,
+   "bias_flat_level_at_anchor": -0.684,
+   "centring_gap_median": 0.018,
+   "centring_share_of_bias": -0.022,
+   "mae_model": 0.779,
+   "mae_last3": 0.797,
+   "mae_model_minus_last3": -0.017,
+   "bias_last1": -0.594,
+   "bias_avg5": -0.667
+  },
+  "2007": {
+   "n": 2981,
+   "bias_model": -0.762,
+   "bias_flat_level_at_anchor": -0.777,
+   "centring_gap_median": 0.019,
+   "centring_share_of_bias": -0.02,
+   "mae_model": 0.867,
+   "mae_last3": 0.886,
+   "mae_model_minus_last3": -0.019,
+   "bias_last1": -0.571,
+   "bias_avg5": -0.812
+  },
+  "2008": {
+   "n": 2978,
+   "bias_model": -0.612,
+   "bias_flat_level_at_anchor": -0.63,
+   "centring_gap_median": 0.022,
+   "centring_share_of_bias": -0.03,
+   "mae_model": 0.77,
+   "mae_last3": 0.79,
+   "mae_model_minus_last3": -0.02,
+   "bias_last1": -0.261,
+   "bias_avg5": -0.776
+  },
+  "2009": {
+   "n": 2979,
+   "bias_model": -0.317,
+   "bias_flat_level_at_anchor": -0.336,
+   "centring_gap_median": 0.031,
+   "centring_share_of_bias": -0.06,
+   "mae_model": 0.576,
+   "mae_last3": 0.597,
+   "mae_model_minus_last3": -0.021,
+   "bias_last1": 0.044,
+   "bias_avg5": -0.616
+  },
+  "2010": {
+   "n": 2966,
+   "bias_model": 0.0,
+   "bias_flat_level_at_anchor": -0.041,
+   "centring_gap_median": 0.047,
+   "centring_share_of_bias": 178.53,
+   "mae_model": 0.498,
+   "mae_last3": 0.505,
+   "mae_model_minus_last3": -0.007,
+   "bias_last1": 0.158,
+   "bias_avg5": -0.392
+  },
+  "2011": {
+   "n": 2966,
+   "bias_model": 0.228,
+   "bias_flat_level_at_anchor": 0.177,
+   "centring_gap_median": 0.051,
+   "centring_share_of_bias": 0.223,
+   "mae_model": 0.546,
+   "mae_last3": 0.531,
+   "mae_model_minus_last3": 0.015,
+   "bias_last1": 0.302,
+   "bias_avg5": -0.115
+  },
+  "2012": {
+   "n": 2965,
+   "bias_model": 0.301,
+   "bias_flat_level_at_anchor": 0.24,
+   "centring_gap_median": 0.051,
+   "centring_share_of_bias": 0.203,
+   "mae_model": 0.581,
+   "mae_last3": 0.558,
+   "mae_model_minus_last3": 0.023,
+   "bias_last1": 0.249,
+   "bias_avg5": 0.117
+  },
+  "2013": {
+   "n": 2964,
+   "bias_model": 0.294,
+   "bias_flat_level_at_anchor": 0.243,
+   "centring_gap_median": 0.05,
+   "centring_share_of_bias": 0.175,
+   "mae_model": 0.592,
+   "mae_last3": 0.569,
+   "mae_model_minus_last3": 0.023,
+   "bias_last1": 0.197,
+   "bias_avg5": 0.224
+  },
+  "2014": {
+   "n": 2971,
+   "bias_model": 0.256,
+   "bias_flat_level_at_anchor": 0.21,
+   "centring_gap_median": 0.044,
+   "centring_share_of_bias": 0.178,
+   "mae_model": 0.584,
+   "mae_last3": 0.565,
+   "mae_model_minus_last3": 0.019,
+   "bias_last1": 0.226,
+   "bias_avg5": 0.236
+  },
+  "2015": {
+   "n": 2969,
+   "bias_model": 0.249,
+   "bias_flat_level_at_anchor": 0.204,
+   "centring_gap_median": 0.041,
+   "centring_share_of_bias": 0.181,
+   "mae_model": 0.554,
+   "mae_last3": 0.536,
+   "mae_model_minus_last3": 0.018,
+   "bias_last1": 0.217,
+   "bias_avg5": 0.252
+  },
+  "2016": {
+   "n": 2967,
+   "bias_model": 0.256,
+   "bias_flat_level_at_anchor": 0.218,
+   "centring_gap_median": 0.041,
+   "centring_share_of_bias": 0.15,
+   "mae_model": 0.56,
+   "mae_last3": 0.54,
+   "mae_model_minus_last3": 0.02,
+   "bias_last1": 0.219,
+   "bias_avg5": 0.248
+  },
+  "2017": {
+   "n": 2970,
+   "bias_model": 0.246,
+   "bias_flat_level_at_anchor": 0.203,
+   "centring_gap_median": 0.04,
+   "centring_share_of_bias": 0.174,
+   "mae_model": 0.537,
+   "mae_last3": 0.518,
+   "mae_model_minus_last3": 0.019,
+   "bias_last1": 0.196,
+   "bias_avg5": 0.229
+  },
+  "2018": {
+   "n": 2989,
+   "bias_model": 0.251,
+   "bias_flat_level_at_anchor": 0.206,
+   "centring_gap_median": 0.045,
+   "centring_share_of_bias": 0.179,
+   "mae_model": 0.529,
+   "mae_last3": 0.507,
+   "mae_model_minus_last3": 0.022,
+   "bias_last1": 0.215,
+   "bias_avg5": 0.229
+  },
+  "2019": {
+   "n": 2944,
+   "bias_model": 0.246,
+   "bias_flat_level_at_anchor": 0.207,
+   "centring_gap_median": 0.043,
+   "centring_share_of_bias": 0.161,
+   "mae_model": 0.521,
+   "mae_last3": 0.501,
+   "mae_model_minus_last3": 0.019,
+   "bias_last1": 0.223,
+   "bias_avg5": 0.225
+  },
+  "2020": {
+   "n": 2944,
+   "bias_model": 0.218,
+   "bias_flat_level_at_anchor": 0.185,
+   "centring_gap_median": 0.033,
+   "centring_share_of_bias": 0.149,
+   "mae_model": 0.504,
+   "mae_last3": 0.492,
+   "mae_model_minus_last3": 0.012,
+   "bias_last1": 0.14,
+   "bias_avg5": 0.197
+  }
+ },
+ "by_type_e058": {
+  "rural": {
+   "n": 18781,
+   "bias_model": 0.207,
+   "bias_flat_level_at_anchor": 0.154,
+   "centring_gap_median": 0.048,
+   "centring_share_of_bias": 0.254,
+   "mae_model": 0.58,
+   "mae_last3": 0.566,
+   "mae_model_minus_last3": 0.014,
+   "bias_last1": 0.214,
+   "bias_avg5": 0.067
+  },
+  "suburban": {
+   "n": 4321,
+   "bias_model": 0.299,
+   "bias_flat_level_at_anchor": 0.255,
+   "centring_gap_median": 0.038,
+   "centring_share_of_bias": 0.146,
+   "mae_model": 0.426,
+   "mae_last3": 0.397,
+   "mae_model_minus_last3": 0.028,
+   "bias_last1": 0.237,
+   "bias_avg5": 0.215
+  },
+  "urban": {
+   "n": 630,
+   "bias_model": 0.384,
+   "bias_flat_level_at_anchor": 0.317,
+   "centring_gap_median": 0.066,
+   "centring_share_of_bias": 0.173,
+   "mae_model": 0.566,
+   "mae_last3": 0.535,
+   "mae_model_minus_last3": 0.031,
+   "bias_last1": 0.271,
+   "bias_avg5": 0.269
+  }
+ },
+ "by_size_as_of_e058": {
+  "under_10_a_year": {
+   "n": 6245,
+   "bias_model": 0.27,
+   "bias_flat_level_at_anchor": 0.223,
+   "centring_gap_median": 0.048,
+   "centring_share_of_bias": 0.174,
+   "mae_model": 0.821,
+   "mae_last3": 0.815,
+   "mae_model_minus_last3": 0.006,
+   "bias_last1": 0.368,
+   "bias_avg5": 0.024
+  },
+  "10_to_100": {
+   "n": 9735,
+   "bias_model": 0.185,
+   "bias_flat_level_at_anchor": 0.132,
+   "centring_gap_median": 0.051,
+   "centring_share_of_bias": 0.287,
+   "mae_model": 0.488,
+   "mae_last3": 0.471,
+   "mae_model_minus_last3": 0.017,
+   "bias_last1": 0.202,
+   "bias_avg5": 0.041
+  },
+  "100_to_1000": {
+   "n": 5994,
+   "bias_model": 0.261,
+   "bias_flat_level_at_anchor": 0.218,
+   "centring_gap_median": 0.042,
+   "centring_share_of_bias": 0.168,
+   "mae_model": 0.422,
+   "mae_last3": 0.397,
+   "mae_model_minus_last3": 0.025,
+   "bias_last1": 0.216,
+   "bias_avg5": 0.178
+  },
+  "1000_plus": {
+   "n": 1758,
+   "bias_model": 0.282,
+   "bias_flat_level_at_anchor": 0.245,
+   "centring_gap_median": 0.032,
+   "centring_share_of_bias": 0.131,
+   "mae_model": 0.387,
+   "mae_last3": 0.359,
+   "mae_model_minus_last3": 0.028,
+   "bias_last1": 0.187,
+   "bias_avg5": 0.279
+  }
+ },
+ "by_type_downturn_2005_2009": {
+  "rural": {
+   "n": 11797,
+   "bias_model": -0.534,
+   "bias_flat_level_at_anchor": -0.559,
+   "centring_gap_median": 0.025,
+   "centring_share_of_bias": -0.046,
+   "mae_model": 0.727,
+   "mae_last3": 0.748,
+   "mae_model_minus_last3": -0.021,
+   "bias_last1": -0.347,
+   "bias_avg5": -0.624
+  },
+  "suburban": {
+   "n": 2690,
+   "bias_model": -0.654,
+   "bias_flat_level_at_anchor": -0.664,
+   "centring_gap_median": 0.012,
+   "centring_share_of_bias": -0.015,
+   "mae_model": 0.714,
+   "mae_last3": 0.725,
+   "mae_model_minus_last3": -0.011,
+   "bias_last1": -0.462,
+   "bias_avg5": -0.77
+  },
+  "urban": {
+   "n": 390,
+   "bias_model": -0.494,
+   "bias_flat_level_at_anchor": -0.526,
+   "centring_gap_median": 0.022,
+   "centring_share_of_bias": -0.066,
+   "mae_model": 0.661,
+   "mae_last3": 0.672,
+   "mae_model_minus_last3": -0.01,
+   "bias_last1": -0.362,
+   "bias_avg5": -0.592
+  }
+ },
+ "by_horizon_year_e058_annual": {
+  "1": {
+   "bias_model": 0.063,
+   "bias_flat_level": 0.008,
+   "centring_gap": 0.052
+  },
+  "2": {
+   "bias_model": 0.158,
+   "bias_flat_level": 0.079,
+   "centring_gap": 0.082
+  },
+  "3": {
+   "bias_model": 0.217,
+   "bias_flat_level": 0.12,
+   "centring_gap": 0.098
+  },
+  "4": {
+   "bias_model": 0.246,
+   "bias_flat_level": 0.138,
+   "centring_gap": 0.104
+  },
+  "5": {
+   "bias_model": 0.29,
+   "bias_flat_level": 0.182,
+   "centring_gap": 0.105
+  }
+ },
+ "by_type_horizon_year_e058_annual_gap": {
+  "rural": {
+   "1": 0.059,
+   "2": 0.09,
+   "3": 0.105,
+   "4": 0.111,
+   "5": 0.112
+  },
+  "suburban": {
+   "1": 0.032,
+   "2": 0.056,
+   "3": 0.069,
+   "4": 0.075,
+   "5": 0.078
+  },
+  "urban": {
+   "1": 0.049,
+   "2": 0.094,
+   "3": 0.121,
+   "4": 0.135,
+   "5": 0.149
+  }
+ },
+ "loss_to_last3": {
+  "model_minus_last3_mae": 0.017,
+  "se_clustered_by_state": 0.0039,
+  "share_of_counties_where_last3_closer": 0.62,
+  "when_actual_above_anchor": 0.043,
+  "when_actual_below_model": -0.035,
+  "reading": "At trend damping 0 the model's median is the anchor times exp(-gap) county by county, so the whole MAE loss is the centring gap: it costs where the outcome is above the anchor (most county-origins in 2010-2019) and pays only where the outcome falls below the model."
+ },
+ "cycle_common_component": {
+  "e058": {
+   "median_state_origin_flat_miss": 0.174,
+   "median_within_state_origin_residual": 0.0,
+   "share_of_state_origins_with_positive_miss": 0.818
+  },
+  "downturn_2005_2009": {
+   "median_state_origin_flat_miss": -0.552,
+   "median_within_state_origin_residual": 0.0,
+   "share_of_state_origins_with_positive_miss": 0.033
+  },
+  "all_16": {
+   "median_state_origin_flat_miss": 0.09,
+   "median_within_state_origin_residual": 0.0,
+   "share_of_state_origins_with_positive_miss": 0.58
+  }
+ },
+ "county_share_reversion": {
+  "by_origin": {
+   "2005": {
+    "n": 2964,
+    "corr_relative_long_run_share_vs_residual_miss": 0.326
+   },
+   "2006": {
+    "n": 2975,
+    "corr_relative_long_run_share_vs_residual_miss": 0.332
+   },
+   "2007": {
+    "n": 2981,
+    "corr_relative_long_run_share_vs_residual_miss": 0.317
+   },
+   "2008": {
+    "n": 2978,
+    "corr_relative_long_run_share_vs_residual_miss": 0.311
+   },
+   "2009": {
+    "n": 2979,
+    "corr_relative_long_run_share_vs_residual_miss": 0.272
+   },
+   "2010": {
+    "n": 2966,
+    "corr_relative_long_run_share_vs_residual_miss": 0.323
+   },
+   "2011": {
+    "n": 2966,
+    "corr_relative_long_run_share_vs_residual_miss": 0.374
+   },
+   "2012": {
+    "n": 2965,
+    "corr_relative_long_run_share_vs_residual_miss": 0.421
+   },
+   "2013": {
+    "n": 2964,
+    "corr_relative_long_run_share_vs_residual_miss": 0.439
+   },
+   "2014": {
+    "n": 2971,
+    "corr_relative_long_run_share_vs_residual_miss": 0.449
+   },
+   "2015": {
+    "n": 2969,
+    "corr_relative_long_run_share_vs_residual_miss": 0.399
+   },
+   "2016": {
+    "n": 2967,
+    "corr_relative_long_run_share_vs_residual_miss": 0.372
+   },
+   "2017": {
+    "n": 2970,
+    "corr_relative_long_run_share_vs_residual_miss": 0.375
+   },
+   "2018": {
+    "n": 2989,
+    "corr_relative_long_run_share_vs_residual_miss": 0.375
+   },
+   "2019": {
+    "n": 2944,
+    "corr_relative_long_run_share_vs_residual_miss": 0.4
+   },
+   "2020": {
+    "n": 2944,
+    "corr_relative_long_run_share_vs_residual_miss": 0.378
+   }
+  },
+  "reading": "Within every one of the 16 origins (downturn and expansion alike), counties whose recent share of their state's permits sits below their own 15-year share tend to come in above their state's common miss, and the reverse: the model has no reversion toward each county's long-run share. This is relative to the state, so it bears on county accuracy (the loss to the last-3-year average), not on the pooled bias."
+ },
+ "anchor_history_signals": {
+  "by_origin": {
+   "2005": {
+    "flat_miss_annual_basis": -0.461,
+    "long_run_15y_vs_anchor": -0.111,
+    "within_origin_corr_long_run_15y_vs_anchor": 0.351,
+    "momentum_last3_vs_prior3": 0.139,
+    "within_origin_corr_momentum_last3_vs_prior3": -0.165
+   },
+   "2006": {
+    "flat_miss_annual_basis": -0.658,
+    "long_run_15y_vs_anchor": -0.09,
+    "within_origin_corr_long_run_15y_vs_anchor": 0.368,
+    "momentum_last3_vs_prior3": 0.092,
+    "within_origin_corr_momentum_last3_vs_prior3": -0.167
+   },
+   "2007": {
+    "flat_miss_annual_basis": -0.742,
+    "long_run_15y_vs_anchor": -0.004,
+    "within_origin_corr_long_run_15y_vs_anchor": 0.326,
+    "momentum_last3_vs_prior3": -0.015,
+    "within_origin_corr_momentum_last3_vs_prior3": -0.124
+   },
+   "2008": {
+    "flat_miss_annual_basis": -0.592,
+    "long_run_15y_vs_anchor": 0.169,
+    "within_origin_corr_long_run_15y_vs_anchor": 0.274,
+    "momentum_last3_vs_prior3": -0.268,
+    "within_origin_corr_momentum_last3_vs_prior3": -0.114
+   },
+   "2009": {
+    "flat_miss_annual_basis": -0.321,
+    "long_run_15y_vs_anchor": 0.376,
+    "within_origin_corr_long_run_15y_vs_anchor": 0.197,
+    "momentum_last3_vs_prior3": -0.527,
+    "within_origin_corr_momentum_last3_vs_prior3": -0.087
+   },
+   "2010": {
+    "flat_miss_annual_basis": -0.04,
+    "long_run_15y_vs_anchor": 0.61,
+    "within_origin_corr_long_run_15y_vs_anchor": 0.262,
+    "momentum_last3_vs_prior3": -0.693,
+    "within_origin_corr_momentum_last3_vs_prior3": -0.199
+   },
+   "2011": {
+    "flat_miss_annual_basis": 0.171,
+    "long_run_15y_vs_anchor": 0.716,
+    "within_origin_corr_long_run_15y_vs_anchor": 0.353,
+    "momentum_last3_vs_prior3": -0.653,
+    "within_origin_corr_momentum_last3_vs_prior3": -0.309
+   },
+   "2012": {
+    "flat_miss_annual_basis": 0.224,
+    "long_run_15y_vs_anchor": 0.685,
+    "within_origin_corr_long_run_15y_vs_anchor": 0.441,
+    "momentum_last3_vs_prior3": -0.405,
+    "within_origin_corr_momentum_last3_vs_prior3": -0.373
+   },
+   "2013": {
+    "flat_miss_annual_basis": 0.227,
+    "long_run_15y_vs_anchor": 0.608,
+    "within_origin_corr_long_run_15y_vs_anchor": 0.479,
+    "momentum_last3_vs_prior3": -0.114,
+    "within_origin_corr_momentum_last3_vs_prior3": -0.342
+   },
+   "2014": {
+    "flat_miss_annual_basis": 0.198,
+    "long_run_15y_vs_anchor": 0.525,
+    "within_origin_corr_long_run_15y_vs_anchor": 0.493,
+    "momentum_last3_vs_prior3": 0.078,
+    "within_origin_corr_momentum_last3_vs_prior3": -0.291
+   },
+   "2015": {
+    "flat_miss_annual_basis": 0.185,
+    "long_run_15y_vs_anchor": 0.421,
+    "within_origin_corr_long_run_15y_vs_anchor": 0.43,
+    "momentum_last3_vs_prior3": 0.167,
+    "within_origin_corr_momentum_last3_vs_prior3": -0.146
+   },
+   "2016": {
+    "flat_miss_annual_basis": 0.205,
+    "long_run_15y_vs_anchor": 0.352,
+    "within_origin_corr_long_run_15y_vs_anchor": 0.386,
+    "momentum_last3_vs_prior3": 0.166,
+    "within_origin_corr_momentum_last3_vs_prior3": -0.123
+   },
+   "2017": {
+    "flat_miss_annual_basis": 0.191,
+    "long_run_15y_vs_anchor": 0.25,
+    "within_origin_corr_long_run_15y_vs_anchor": 0.346,
+    "momentum_last3_vs_prior3": 0.163,
+    "within_origin_corr_momentum_last3_vs_prior3": -0.146
+   },
+   "2018": {
+    "flat_miss_annual_basis": 0.189,
+    "long_run_15y_vs_anchor": 0.171,
+    "within_origin_corr_long_run_15y_vs_anchor": 0.33,
+    "momentum_last3_vs_prior3": 0.143,
+    "within_origin_corr_momentum_last3_vs_prior3": -0.188
+   },
+   "2019": {
+    "flat_miss_annual_basis": 0.193,
+    "long_run_15y_vs_anchor": 0.069,
+    "within_origin_corr_long_run_15y_vs_anchor": 0.333,
+    "momentum_last3_vs_prior3": 0.127,
+    "within_origin_corr_momentum_last3_vs_prior3": -0.222
+   },
+   "2020": {
+    "flat_miss_annual_basis": 0.182,
+    "long_run_15y_vs_anchor": -0.013,
+    "within_origin_corr_long_run_15y_vs_anchor": 0.325,
+    "momentum_last3_vs_prior3": 0.115,
+    "within_origin_corr_momentum_last3_vs_prior3": -0.222
+   }
+  },
+  "across_origin_corr_with_flat_miss": {
+   "long_run_15y_vs_anchor": 0.571,
+   "momentum_last3_vs_prior3": 0.07
+  },
+  "reading": "Across origins, a long-run (15-year) mean above the anchor did not mark how far the origin would run above it (2005-2007: long-run at or below the anchor, outcome 0.46-0.74 below; 2009-2011: long-run 0.4-0.7 above, outcome -0.32 to +0.17), and momentum has the wrong sign at both turning points: neither carries the cycle. Within origins both correlate with the county's miss in every origin (long-run +0.20 to +0.49, momentum -0.09 to -0.37): reversion toward the county's own level, see county_share_reversion."
+ },
+ "rate_and_demand_channels": {
+  "backtest": "held neutral (no conditions multiplier in cli/baseline-backtest.ts): contribution 0 to the back-test bias",
+  "production_rate_multiplier": {
+   "42": {
+    "production_p50": 136542,
+    "rates_at_start_level_average_p50": 137968,
+    "log_effect": -0.01
+   },
+   "33": {
+    "production_p50": 26790,
+    "rates_at_start_level_average_p50": 27061,
+    "log_effect": -0.01
+   }
+  },
+  "credit_and_demand_channel": "exactly 1 unless a stress or what-if enters a shock (E-046)"
+ },
+ "causes": [
+  {
+   "cause": "log-scale retransformation: draws centred so the MEAN matches the anchor; the median sits below it (the centring gap)",
+   "contribution_e058": 0.046,
+   "same_sign_every_origin": true,
+   "range_over_16_origins": [
+    0.018,
+    0.051
+   ],
+   "note": "structural; it is the entire loss to the last-3-year average x 5; it grows with horizon (annual medians +0.05 in year 1 to +0.10 in year 5) because each year's AR(1) shock adds its own mean correction"
+  },
+  {
+   "cause": "mean reversion or damping toward a low long-run mean",
+   "contribution_e058": 0.0,
+   "note": "none by construction: shocks revert to the anchor (the AR(1) deviation starts at 0 and the no-shock path is the anchor at damping 0); their only effect on the median is the mean correction counted in the centring gap"
+  },
+  {
+   "cause": "trend fitted on a low-permit period",
+   "contribution_e058": 0.0,
+   "note": "trend damping is 0, so no trend enters. Carrying trends would have run lower still: drift and 10-year-trend benchmarks bias +0.57 and +0.69 (E-058 table); E-034 grid with phi 0.25 or uniform did not reduce the bias (0.16-0.27, E-058)"
+  },
+  {
+   "cause": "level anchor too old (3 years averaged)",
+   "contribution_e058": -0.04,
+   "note": "negative: last year x 5 is as biased or more (+0.22) than the 3-year anchor (+0.18) at the median county; a fresher anchor does not reduce the bias. The 5-year average's lower bias (+0.11) comes from pre-bust years inside its window at origins 2010-2012, not from a better level"
+  },
+  {
+   "cause": "rate and demand channels",
+   "contribution_e058": 0.0,
+   "note": "neutral in the back-test; in production the latest-year rate above the start-level average lowers PA and NH by the log effects in rate_and_demand_channels (about 1%)"
+  },
+  {
+   "cause": "no reversion toward each county's long-run share of its state (bears on the loss to the last-3-year average, not on the pooled bias)",
+   "contribution_e058": null,
+   "within_origin_corr_range": [
+    0.272,
+    0.449
+   ],
+   "note": "relative to the state, so it moves counties against each other and leaves the state level; same sign and similar size in all 16 origins, booms and busts"
+  },
+  {
+   "cause": "the cycle: a level held flat while permits grew 2011-2024",
+   "contribution_e058": 0.182,
+   "note": "common to every county of a state-origin (within-state-origin residual median 0.00); reverses sign in the downturn origins (2005-2009 flat-level miss -0.34 to -0.78); not signalled by the anchor's own long-run mean or momentum (anchor_history_signals). Household growth carried part of it as of each origin (E-067: -0.065) and a builder signal was confounded (E-070)."
+  }
+ ],
+ "conclusion": "Of the +0.23 pooled bias on the eight E-058 origins, about +0.05 is structural: the centring gap, the model median sitting below its own anchor because shocks are centred on the mean (log-scale retransformation), positive at all 16 origins 2005-2020 (+0.02 to +0.05) and the whole of the loss to the last-3-year average x 5 (MAE +0.017). The other +0.18 is a flat level held through the 2011-2024 expansion: common to every county of a state-origin, of opposite sign (-0.34 to -0.78) at the 2005-2009 origins, and not signalled by each county's own permit history. Anchor age, trends, damping and mean reversion add nothing (or make it worse); the rate channel is neutral in the back-test and about -1% in production. Pooled over all 16 origins (one downturn and one expansion) the flat level's bias is 0.00 and the model's +0.04, the centring gap alone. Separately, within every origin counties revert toward their own long-run share of the state (correlation +0.27 to +0.45), which the model lacks; that bears on county accuracy, not on the pooled bias. Only the centring gap and the share reversion can be fixed from this evidence without fitting the cycle."
+}
