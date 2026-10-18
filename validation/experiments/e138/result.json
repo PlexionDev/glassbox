@@ -1,0 +1,130 @@
+{
+ "id": "E-138",
+ "decision_record": "D-178",
+ "rule": {
+  "definition": "builder rule: last year x 5, cut by 15% when the national mortgage rate rose by at least 0.75 points in the last data year (rate(o) - rate(o - 1) >= 0.75; FHFA MIRS contract rate), the cut kept for all five years; same factor for every county and state",
+  "threshold_points": 0.75,
+  "cut": 0.15
+ },
+ "triggered_start_years_2005_2019": [],
+ "e058_start_years": {
+  "county_mean_abs_log_error": {
+   "model": 0.533,
+   "builder": 0.588,
+   "last1": 0.588,
+   "last3": 0.534
+  },
+  "county_interval_score_80": {
+   "model": 2.903,
+   "builder": 3.615,
+   "last1": 3.615,
+   "last3": 2.974
+  },
+  "builder_minus_model_county_mae": {
+   "benchmark_minus_model": 0.0553,
+   "se_clustered_by_state": 0.0084,
+   "states": 50,
+   "n": 23732,
+   "bootstrap_ci95": [
+    0.0376,
+    0.0704
+   ],
+   "verdict": "beats"
+  },
+  "builder_minus_model_county_interval_score": {
+   "benchmark_minus_model": 0.7125,
+   "se_clustered_by_state": 0.0939,
+   "states": 50,
+   "n": 23732,
+   "bootstrap_ci95": [
+    0.514,
+    0.8865
+   ],
+   "verdict": "beats"
+  },
+  "builder_identical_to_last1": true,
+  "counties_scored": 23732,
+  "states": 50,
+  "statewide_builder": {
+   "mean_abs_log_error": 0.2471,
+   "model_minus_benchmark": -0.0356,
+   "se": 0.0072
+  },
+  "statewide_model_mae": 0.2115
+ },
+ "full_cycle_2005_2019_reported": {
+  "county_mean_abs_log_error": {
+   "model": 0.601,
+   "builder": 0.612,
+   "last1": 0.612,
+   "last3": 0.603
+  },
+  "county_interval_score_80": {
+   "model": 3.153,
+   "builder": 3.637,
+   "last1": 3.637,
+   "last3": 3.214
+  },
+  "builder_minus_model_county_mae": {
+   "benchmark_minus_model": 0.0104,
+   "se_clustered_by_state": 0.0104,
+   "states": 50,
+   "n": 44548,
+   "bootstrap_ci95": [
+    -0.0107,
+    0.0298
+   ],
+   "verdict": "ties"
+  },
+  "builder_minus_model_county_interval_score": {
+   "benchmark_minus_model": 0.4847,
+   "se_clustered_by_state": 0.0996,
+   "states": 50,
+   "n": 44548,
+   "bootstrap_ci95": [
+    0.2868,
+    0.6703
+   ],
+   "verdict": "beats"
+  },
+  "builder_identical_to_last1": true,
+  "counties_scored": 44548,
+  "states": 50,
+  "statewide_mean_abs_log_error": {
+   "model": 0.384,
+   "builder": 0.318,
+   "last1": 0.318,
+   "last3": 0.387
+  },
+  "builder_minus_model_statewide_mae": {
+   "benchmark_minus_model": -0.0658,
+   "se_clustered_by_state": 0.0052,
+   "states": 50,
+   "n": 740,
+   "bootstrap_ci95": [
+    -0.0756,
+    -0.0562
+   ],
+   "verdict": "loses"
+  }
+ },
+ "humming": {
+  "2": {
+   "status": "not met",
+   "summary": "county 80% interval score ties avg5, beats last3, beats last1, beats drift, beats trend10, beats builder; retrocasts beat their simple benchmark in 3 of 6"
+  },
+  "3": {
+   "status": "met",
+   "summary": "state: model - last1 = -0.0356 (SE 0.0073); county: model - last3 = -0.0014 (SE 0.0008, ties)",
+   "best_benchmark": {
+    "state": "last1",
+    "county": "last3"
+   }
+  }
+ },
+ "inputs": {
+  "validation/baseline_benchmarks.json": "dd769175ac8212539149010ce3a981948eeedbd929edb3c0698951be7569ebbd",
+  "outputs/e138/full_cycle.json": "bbb17ad3e72fb14220fb4835d70660885a14f727dbc6776d506ac2f068d7351c",
+  "validation/builder_rule.json": "3eab842ef4c7f9acfb112864329148d8c735b397745055b3a8c62299db583816"
+ }
+}

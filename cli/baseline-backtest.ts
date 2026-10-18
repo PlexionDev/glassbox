@@ -35,7 +35,7 @@
  *         E-058 commands (EP = data/asof/ca_adu_2017/permits_county_annual.parquet, O = 2010,2011,2012,2013,2014,2016,2018,2019):
  *           calibration input  --origins O --early-permits EP --exclude-sealed --rows yes   (writes validation/baseline_backtest.json)
  *           benchmark table    --origins O --early-permits EP --exclude-sealed --calibrate-from validation/baseline_backtest.json --loo
- *                              --rows no --out validation/baseline_benchmarks.json
+ *                              --rows no --builder-rule validation/builder_rule.json --out validation/baseline_benchmarks.json
  *           E-036 re-run       --origins 2018,2019 --early-permits EP --exclude-sealed --calibrate-from validation/baseline_backtest.json
  *                              --calibrate-origins 2014,2016 --rows no --out validation/baseline_backtest_calibrated.json
  *         E-063 production range widths (validation/baseline_range_errors.json; the E-036 command, sealed rows dropped):

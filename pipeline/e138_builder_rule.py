@@ -25,6 +25,10 @@ Inputs: outputs/e138/raw/ (`fetch`; SHA-256 in validation/experiments/e138/prove
 Output: validation/builder_rule.json (the frozen definition the back-test reads), validation/experiments/e138/fit.json.
 Usage:  uv run python -m pipeline.e138_builder_rule fetch
         uv run python -m pipeline.e138_builder_rule fit
+        uv run python -m pipeline.e138_builder_rule compare   # after the benchmark-table run, the full-cycle run and make humming
+Compare: model vs the builder rule from validation/baseline_benchmarks.json (E-058 start years; humming criteria 2-3) and
+        from outputs/e138/full_cycle.json (start years 2005-2019, reported only; cli/baseline-backtest.ts with
+        --statewide-pairs --builder-rule), pooled figures only -> validation/experiments/e138/result.json.
 """
 
 from __future__ import annotations
@@ -175,10 +179,41 @@ def cmd_fit() -> None:
                       "events": events, "triggered_2005_2019": [o for o in START_YEARS if trig[str(o)]]}))
 
 
+def cmd_compare() -> None:
+    bb = json.loads((ROOT / "validation/baseline_benchmarks.json").read_text())
+    fc = json.loads((ROOT / "outputs/e138/full_cycle.json").read_text())
+    hum = {str(c["id"]): c for c in json.loads((ROOT / "validation/humming.json").read_text())["criteria"]}
+    rule = json.loads(RULE.read_text())
+
+    def pick(d: dict, statewide_pairs: bool) -> dict:
+        f, v = d["all"]["forecasters"], d["all"]["vs_model"]
+        out = {"county_mean_abs_log_error": {k: f[k]["mean_abs_log_error"] for k in ("model", "builder", "last1", "last3")},
+               "county_interval_score_80": {k: f[k]["interval_score_80"] for k in ("model", "builder", "last1", "last3")},
+               "builder_minus_model_county_mae": v["builder"]["mean_abs_log_error"],
+               "builder_minus_model_county_interval_score": v["builder"]["interval_score_80"],
+               "builder_identical_to_last1": v["builder"] == v["last1"] and f["builder"] == f["last1"],
+               "counties_scored": d["all"]["counties"], "states": d["all"]["states"]}
+        if statewide_pairs:
+            out["statewide_mean_abs_log_error"] = {k: d["statewide"]["mean_abs_log_error"][k] for k in ("model", "builder", "last1", "last3")}
+            out["builder_minus_model_statewide_mae"] = d["statewide"]["vs_model_mean_abs_log_error"]["builder"]
+        return out
+    st3 = hum["3"]["parts"][0]
+    res = {"id": "E-138", "decision_record": "D-178", "rule": {k: rule[k] for k in ("definition", "threshold_points", "cut")},
+           "triggered_start_years_2005_2019": [o for o in START_YEARS if rule["factor_by_start_year"][str(o)] < 1],
+           "e058_start_years": {**pick(bb, False), "statewide_builder": st3["every_benchmark"].get("builder"), "statewide_model_mae": st3["model"]},
+           "full_cycle_2005_2019_reported": pick(fc, True),
+           "humming": {"2": {"status": hum["2"]["status"], "summary": hum["2"]["summary"]}, "3": {"status": hum["3"]["status"], "summary": hum["3"]["summary"],
+                       "best_benchmark": hum["3"]["best_benchmark"]}},
+           "inputs": {"validation/baseline_benchmarks.json": sha256_of(ROOT / "validation/baseline_benchmarks.json"),
+                      "outputs/e138/full_cycle.json": sha256_of(ROOT / "outputs/e138/full_cycle.json"), "validation/builder_rule.json": sha256_of(RULE)}}
+    (VAL / "result.json").write_text(json.dumps(res, indent=1) + "\n")
+    print(json.dumps(res, indent=1))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["fetch", "fit"])
-    {"fetch": cmd_fetch, "fit": cmd_fit}[ap.parse_args().cmd]()
+    ap.add_argument("cmd", choices=["fetch", "fit", "compare"])
+    {"fetch": cmd_fetch, "fit": cmd_fit, "compare": cmd_compare}[ap.parse_args().cmd]()
     return 0
 
 

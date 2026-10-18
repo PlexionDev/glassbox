@@ -36,8 +36,8 @@ def test_small_drift_passes_large_drift_and_verdict_change_fail():
     assert bad == {"model.coverage_80", "last3_minus_model.mean_abs_log_error.verdict"}
 
 
-def test_31_rows():
-    assert len(compare(PUBLISHED, copy.deepcopy(PUBLISHED))) == 31
+def test_36_rows():  # 31 headline rows (E-058) + 5 for the builder-rule benchmark (E-138, D-178)
+    assert len(compare(PUBLISHED, copy.deepcopy(PUBLISHED))) == 36
 
 
 def test_missing_replicated_key_fails():

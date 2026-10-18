@@ -100,7 +100,7 @@ replicate:
 	uv run --frozen python -m pipeline.run --only census_bps_county census_acs5_county census_gazetteer_counties
 	uv run --frozen python -m pipeline.replicate early
 	node cli/baseline-backtest.ts --origins $(REPL_ORIGINS) --early-permits $(REPL_EARLY) --rows yes > outputs/replication/step1.log
-	node cli/baseline-backtest.ts --origins $(REPL_ORIGINS) --early-permits $(REPL_EARLY) --calibrate-from validation/baseline_backtest.json --loo --rows no --out validation/baseline_benchmarks.json > outputs/replication/step2.log
+	node cli/baseline-backtest.ts --origins $(REPL_ORIGINS) --early-permits $(REPL_EARLY) --calibrate-from validation/baseline_backtest.json --loo --rows no --builder-rule validation/builder_rule.json --out validation/baseline_benchmarks.json > outputs/replication/step2.log
 	uv run --frozen python -m pipeline.replicate compare
 
 districts:

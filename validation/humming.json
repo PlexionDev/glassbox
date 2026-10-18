@@ -2059,6 +2059,16 @@
      "gap": null
     },
     {
+     "part": "county interval score (80%, log units) vs builder",
+     "status": "met",
+     "model": 2.903,
+     "benchmark": 3.615,
+     "model_minus_benchmark": -0.7125,
+     "se_clustered_by_state": 0.0939,
+     "verdict_E058": "beats",
+     "gap": null
+    },
+    {
      "part": "state interval score vs benchmarks",
      "status": "not yet measurable",
      "model": 0.957,
@@ -2288,7 +2298,7 @@
      }
     }
    ],
-   "summary": "county 80% interval score ties avg5, beats last3, beats last1, beats drift, beats trend10; retrocasts beat their simple benchmark in 3 of 6"
+   "summary": "county 80% interval score ties avg5, beats last3, beats last1, beats drift, beats trend10, beats builder; retrocasts beat their simple benchmark in 3 of 6"
   },
   {
    "id": 3,
@@ -2343,6 +2353,11 @@
        "mean_abs_log_error": 0.9568,
        "model_minus_benchmark": -0.7452,
        "se": 0.0636
+      },
+      "builder": {
+       "mean_abs_log_error": 0.2471,
+       "model_minus_benchmark": -0.0356,
+       "se": 0.0072
       }
      },
      "gap": null
@@ -2361,6 +2376,13 @@
      ],
      "verdict_E058": "ties",
      "best_benchmark_by_data": "last3",
+     "comparator_rule": "last3 (D-146) unless the builder rule has the lower county mean absolute log error, then the builder rule (D-178)",
+     "builder_rule": {
+      "mean_abs_log_error": 0.588,
+      "model_minus_benchmark": -0.0553,
+      "se_clustered_by_state": 0.0084,
+      "verdict_E058": "beats"
+     },
      "gap": null
     }
    ],
@@ -4083,8 +4105,8 @@
   "not yet measurable": 2
  },
  "inputs": {
-  "validation/baseline_humming_rows.json": "b1fb776c8ff32cde966cb440d7c46543a800acc963c90b22c44f24cac760fe64",
-  "validation/baseline_benchmarks.json": "0bdf22abc66e048234d256b462295f24dc87f358c335432da8ee898750c77411",
+  "validation/baseline_humming_rows.json": "94aa19da6a6111e180f66459c5516d691760e52e88bf7bb01ef6183bec346e2a",
+  "validation/baseline_benchmarks.json": "dd769175ac8212539149010ce3a981948eeedbd929edb3c0698951be7569ebbd",
   "validation/eligible_lots_validation.json": "729be56482dfd04258fd782d02459547cd20f22c84794c3d93a5e34e6bc6c3ea",
   "validation/release_validation_states.json": "d8a32faabc748f166e131b00902e6121d79691cf235e75126028bfd10ce682f2",
   "validation/e056_city_range_bins.json": "71369f916a66585c69f84b50e0689ba06968754593cc6e3982596ff37db0bf4f",
