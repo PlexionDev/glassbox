@@ -676,6 +676,10 @@ async function main(): Promise<void> {
   const anchorPlace = anchorSetting ? { ...anchorSetting, weight: anchorPlaceP?.weight ?? anchorSetting.weight, poolingK: anchorPlaceP?.pooling_k ?? 0 } : undefined;
   // E-121 (D-155): --baseline-cycle-drift layers a per-county drift onto the anchor (county and place settings alike).
   const cycleDrift = values["baseline-cycle-drift"] ? (JSON.parse(readFileSync(values["baseline-cycle-drift"], "utf8")) as { all: Record<string, number> }).all : undefined;
+  if (values["baseline-cycle-drift"]) {
+    if (!cycleDrift || typeof cycleDrift !== "object") throw new Error("--baseline-cycle-drift: the file needs an \"all\" object { \"<county FIPS>\": g }");
+    for (const [g, x] of Object.entries(cycleDrift)) if (typeof x !== "number" || !Number.isFinite(x)) throw new Error(`--baseline-cycle-drift: drift for ${g} is not a finite number`);
+  }
   if (cycleDrift && anchorSetting?.drift) throw new Error("--baseline-cycle-drift: the anchor already has a drift (E-105 C2); not combined");
   const withCycle = <T extends { weight: number; poolingK: number } | undefined>(a: T) => cycleDrift
     ? { ...(a ?? { weight: 0, poolingK: 0 }), drift: (g0: string) => cycleDrift[g0 === values.place ? values["place-county"]! : g0] ?? 0 }

@@ -13,8 +13,9 @@ What:   Signal. For a forecast whose last permit year is o (forecast years o+1..
         Counties enter a market's (state's) sums only if they have a 1-unit record in every year of the window (fixed
         composition); sealed county-years (D-087) are dropped at load and checked with assert_unsealed_years. A market
         needs all 15 FHFA years and at least one 1-unit permit each year, else its counties use the state signal.
-        A county with neither a market nor a state signal (DC before start year 2012; Montana at 2025, whose 2024-2025
-        permits are sealed) gets x = 0, no drift.
+        A county with neither a market nor a state signal gets x = 0, no drift (Connecticut at start years 2005-2014,
+        whose BPS county records begin in 2000; Montana at 2025, whose 2024-2025 permits are sealed); a county with a
+        market signal but no state signal (DC before start year 2012) takes the market signal at full weight.
         Partial pooling (D-136): county signal x_c = lam x_market + (1 - lam) x_state, lam = N / (N + K), N the
         market's mean 1-unit permits a year over the window, K = 500 (fixed, judgment: a market with 500 a year gets
         half weight); counties outside a metro area (or in a market without the full window) take x_state.
@@ -312,7 +313,7 @@ def abs_err_table(rows: list[dict], xs: dict[str, dict[str, float]]) -> dict:
     """{(state, origin): [sum |error| at each beta, n]} from production rows and signals."""
     tab: dict[tuple[str, int], list] = {}
     for r in rows:
-        x = xs[str(r["o"])].get(r["g"], 0.0)  # no signal (state without a full window, e.g. DC before 2012): no drift, as in the run
+        x = xs[str(r["o"])].get(r["g"], 0.0)  # no signal (no state or market window, e.g. Connecticut before 2015): no drift, as in the run
         cell = tab.setdefault((r["s"], r["o"]), [[0.0] * len(BETA_GRID), 0])
         for i, b in enumerate(BETA_GRID):
             cell[0][i] += abs(le(r["a"], cand_median(r["m"], r["ym"], b * x)))
@@ -366,7 +367,7 @@ def cmd_score() -> None:
     # E-058 benchmark-table command with the candidate, for `make humming` after (the shadow tree in `gates`).
     jobs.append(lambda: subprocess.run(["node", "cli/baseline-backtest.ts", "--origins", ",".join(map(str, E058)), "--early-permits", EP, "--exclude-sealed",
                                         "--calibrate-from", CAL, "--loo", "--rows", "no", "--out", "outputs/e121/bench_E121.json",
-                                        "--humming-rows", "outputs/e121/bench_hr_E121.json", "--cycle-drift", str(drift.relative_to(ROOT))], cwd=ROOT, check=True, capture_output=True))
+                                        "--humming-rows", "outputs/e121/bench_hr_E121.json", "--cycle-drift", str(drift.relative_to(ROOT))], cwd=ROOT, check=True))
     with ThreadPoolExecutor(2) as ex:
         list(ex.map(lambda f: f(), jobs))
 

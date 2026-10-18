@@ -81,3 +81,44 @@ def test_coverage_uses_exact_cluster_counts():
     hr = {"cells": {"county|total|origin=2010": {"n": 3, "clusters": {"01": [2, 0, 0, 0, 0, 1, 0, 0, 2, 2] + [0] * 10, "02": [1, 0, 0, 0, 0, 0, 0, 0, 1, 1] + [0] * 10}}}}
     assert E.coverage(hr, "county", 0.8) == pytest.approx(1.0)
     assert E.coverage(hr, "county", 0.5) == pytest.approx(1 / 3)
+
+
+def test_backtest_refuses_cycle_drift_output_under_validation(tmp_path):
+    import subprocess
+    root = E.ROOT
+    f = tmp_path / "d.json"
+    f.write_text('{"by_origin": {"2012": {}}}')
+    p = subprocess.run(["node", "cli/baseline-backtest.ts", "--origins", "2012", "--cycle-drift", str(f), "--out", "validation/x_e121.json"],
+                       cwd=root, capture_output=True, text=True)
+    assert p.returncode != 0 and "may not be written under validation" in (p.stderr + p.stdout)
+
+
+def _rows(bias):
+    rows = []
+    for s in ["01", "02", "04"]:
+        for o in E.ORIGINS:
+            for i, t in enumerate(E.TYPES):
+                m = 100.0
+                a = (m + 1) * math.exp(bias + 0.01 * i) - 1
+                rows.append({"o": o, "g": f"{s}{i:03d}", "s": s, "t": t, "a": a, "m": m, "last3": 100.0})
+    return rows
+
+
+def _hr(cov80, cov50):
+    cl = lambda n: [n] + [0] * 3 + [round(n * cov50)] + [0] * 2 + [round(n * cov80)] + [0] * 11
+    cells = {f"{lvl}|total|origin={o}": {"clusters": {s: cl(10) for s in ["01", "02", "04"]}} for lvl in ["county", "state"] for o in E.ORIGINS}
+    rows = [[o, s, 1000, 0, 1000 * math.exp(-0.1), 0, 0, 0, 900, 0, 0] for o in E.ORIGINS for s in ["01", "02", "04"]]
+    return {"cells": cells, "state_rows": rows}
+
+
+def test_evaluate_gate_logic_on_synthetic_rows():
+    retro = [{"case": c, "candidate": n, "is_over_actual": 1.0, "inside_80": True} for c in E.CASES for n in ["C0", E.NAME]]
+    prod, cand = {"rows": _rows(0.3)}, {"rows": _rows(0.0)}
+    hp, hc = _hr(0.8, 0.5), _hr(0.8, 0.5)
+    hc["state_rows"] = [[*r[:4], 1000.0, *r[5:]] for r in hp["state_rows"]]
+    res = E.evaluate(prod, cand, hp, hc, retro)
+    g = res["gates"]
+    assert g["T1_pooled_bias"] and g["N1_coverage_80_county_and_state"] and g["N2_coverage_50_county_and_state"] and g["N3_bias_by_county_type"]
+    assert res["state"]["gain"] > 0 and res["state"]["mae_last1"] == pytest.approx(abs(math.log(1001 / 901)), abs=1e-4)
+    worse = E.evaluate(cand, prod, hc, hp, retro)
+    assert not worse["gates"]["T1_pooled_bias"] and not worse["gates"]["N3_bias_by_county_type"]

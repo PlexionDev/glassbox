@@ -145,6 +145,9 @@ if (!EXCLUDE && (inValidation(values.out) || inValidation(values["write-range-er
   throw new Error("--include-sealed output may not be written under validation/ (D-087: sealed county-years never reach a committed fit)");
 }
 // validation/baseline_backtest.json is the committed calibration input (E-058): only the E-058 command may rewrite it.
+if (values["cycle-drift"] && (inValidation(values.out) || inValidation(values["write-range-errors"]))) {
+  throw new Error("--cycle-drift (E-121 candidate) output may not be written under validation/");
+}
 if (values.out === "validation/baseline_backtest.json" && !(values["early-permits"] && EXCLUDE && CENTRE === PROD_CENTRE && values.rows === "yes" && !values.anchor && !values["anchor-rows"] && !values["cycle-drift"])) {
   throw new Error("validation/baseline_backtest.json is the committed calibration input; regenerate it only with the E-058 command (see the header) or pass --out");
 }
@@ -271,6 +274,9 @@ async function main(): Promise<void> {
 
   // E-121: the cycle drift on top of the (production or --anchor) anchor; weight 0 and no share pull when there is none.
   const cycleFile = values["cycle-drift"] ? JSON.parse(readFileSync(values["cycle-drift"], "utf8")) as { by_origin?: Record<string, Record<string, number>>; all?: Record<string, number> } : undefined;
+  if (cycleFile) for (const m of [...Object.values(cycleFile.by_origin ?? {}), ...(cycleFile.all ? [cycleFile.all] : [])]) {
+    for (const [g, x] of Object.entries(m)) if (typeof x !== "number" || !Number.isFinite(x)) throw new Error(`--cycle-drift: drift for ${g} is not a finite number`);
+  }
   type AnchorS = ReturnType<typeof anchorFor>;
   const withCycleDrift = (a: AnchorS, origin: number): AnchorS => {
     if (!cycleFile) return a;
