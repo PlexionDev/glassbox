@@ -1,0 +1,103 @@
+{
+ "description": "Full quantiles (p05-p95 in 5-point steps) of this case's registered forecast, regenerated from the pre-registration's pinned code commit and seed with an output-only patch (E-108, D-146). prereg.json and score.json are unchanged and remain the record; this file only adds quantiles.",
+ "case_id": "austin_home_2023",
+ "experiment": "E-108",
+ "decision": "D-146",
+ "prereg_sha256": "d2108d1bef96e54ad006deac38e8e745ebbb18ebc5a91aa3a64389c09f0f4288",
+ "code_commit": "79f09521521f8f7f2f0b88ccfe2eeee14afbcdda",
+ "checks": {
+  "pinned_rerun_run_id": "83475143fc8f",
+  "pinned_rerun_run_id_matches_prereg": true,
+  "pinned_rerun_p10_p50_p90_match_prereg": true,
+  "patched_run_identical_to_pinned_rerun_except_quantiles": true,
+  "patched_run_id": "693b976c9b9c",
+  "patched_run_id_note": "differs by design: the run ID hashes model/src, which the output patch touches"
+ },
+ "command": "node cli/run.ts --state 48 --as-of 2023-12-06 --data-dir data/asof/austin_home_2023 --refit validation/retrocasts/austin_home_2023 --sensitivity skip --out-dir <out> --set horizon_start_year=2024 --place 4805000 --place-county 48453 --place-other-counties 48491,48209 --place-primary-share 0.9376 --place-structure 2-4 --place-components missing_middle --set middle_max_units=3 --score-years 2024-2025",
+ "output_patch": {
+  "sha256": "9e577243fc08f5fd15bc69050749a7b49c85ed24a5b3fafc73032c85c20c9300",
+  "what": "range() also returns the draws' quantiles (type 7, as p10/p50/p90); roundRange carries them, rounded the same way",
+  "lines": [
+   {
+    "file": "model/src/stats.ts",
+    "from": "  return { p10: quantile(s, 0.1), p50: quantile(s, 0.5), p90: quantile(s, 0.9) };",
+    "to": "  return { p10: quantile(s, 0.1), p50: quantile(s, 0.5), p90: quantile(s, 0.9), quantiles: Object.fromEntries([0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95].map((q) => [`p${String(Math.round(q * 100)).padStart(2, \"0\")}`, quantile(s, q)])) } as Range;"
+   },
+   {
+    "file": "cli/run.ts",
+    "from": "const roundRange = (r: Range) => ({ p10: Math.round(r.p10), p50: Math.round(r.p50), p90: Math.round(r.p90) });",
+    "to": "const roundRange = (r: Range) => ({ p10: Math.round(r.p10), p50: Math.round(r.p50), p90: Math.round(r.p90), ...((r as any).quantiles ? { quantiles: Object.fromEntries(Object.entries((r as any).quantiles).map(([k, v]) => [k, Math.round(v as number)])) } : {}) });"
+   }
+  ]
+ },
+ "seed": "the pinned assumptions' seed (unchanged; same run ID)",
+ "forecast_quantity": {
+  "geography": "place",
+  "measure": "with_reform_2_4",
+  "years": [
+   2024,
+   2025
+  ]
+ },
+ "forecast": {
+  "registered_80pct": {
+   "p10": 502,
+   "p50": 1174,
+   "p90": 5319
+  },
+  "quantiles": {
+   "p05": 413,
+   "p10": 502,
+   "p15": 584,
+   "p20": 653,
+   "p25": 727,
+   "p30": 805,
+   "p35": 884,
+   "p40": 969,
+   "p45": 1073,
+   "p50": 1174,
+   "p55": 1299,
+   "p60": 1442,
+   "p65": 1609,
+   "p70": 1811,
+   "p75": 2094,
+   "p80": 2544,
+   "p85": 3523,
+   "p90": 5319,
+   "p95": 10970
+  },
+  "p10_p50_p90_match": true
+ },
+ "reported_not_scored": {
+  "baseline_2_4_place_2024_2025": {
+   "registered_80pct": {
+    "p10": 50,
+    "p50": 402,
+    "p90": 4735
+   },
+   "quantiles": {
+    "p05": 21,
+    "p10": 50,
+    "p15": 79,
+    "p20": 108,
+    "p25": 139,
+    "p30": 174,
+    "p35": 211,
+    "p40": 259,
+    "p45": 317,
+    "p50": 402,
+    "p55": 497,
+    "p60": 620,
+    "p65": 763,
+    "p70": 973,
+    "p75": 1236,
+    "p80": 1693,
+    "p85": 2809,
+    "p90": 4735,
+    "p95": 10324
+   },
+   "p10_p50_p90_match": true
+  }
+ },
+ "all_match": true
+}

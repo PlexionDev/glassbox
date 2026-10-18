@@ -1,5 +1,39 @@
 {
  "description": "Calibration card source (docs/TUNING-PROGRAM.md Stage G): the retrocast table, tuning and fresh cases marked. Rows are added as cases are scored; the published card is rendered from this file at freeze.",
+ "baseline_cycle_statement": {
+  "text": "The baseline does not anticipate turns in the housing cycle: it ran high in the 2005–2009 bust and low in the 2010s expansion; over the full cycle the bias is +0.000 (median log error, + = model too low; bust -0.581, expansion +0.188).",
+  "source": "validation/baseline_cycle_bias.json (E-108b, D-146): held-out county back-test, start years 2005-2020; bust = 2005-2009 starts, expansion = 2010-2019 starts",
+  "full_cycle": {
+   "median_signed_log_error": 0.0,
+   "ci95_state_cluster": [
+    -0.031,
+    0.025
+   ],
+   "n_rows": 47492,
+   "n_states": 50,
+   "n_folds": 789
+  },
+  "bust": {
+   "median_signed_log_error": -0.581,
+   "ci95_state_cluster": [
+    -0.653,
+    -0.508
+   ],
+   "n_rows": 14877,
+   "n_states": 49,
+   "n_folds": 245
+  },
+  "expansion": {
+   "median_signed_log_error": 0.188,
+   "ci95_state_cluster": [
+    0.147,
+    0.227
+   ],
+   "n_rows": 29671,
+   "n_states": 50,
+   "n_folds": 495
+  }
+ },
  "retrocasts": [
   {
    "case": "ca_adu_2017",
@@ -424,15 +458,27 @@
    "disclosure": "No year-to-year term in the frozen model (Paul, 2026-10-17). An out-of-sample test on Oregon and New Hampshire later years is not feasible (E-106 feasibility.json). The term's test on the locked 2024-2025 county-years is pre-registered (E-106) and is scored only after the locked set has been scored once with the frozen model."
   },
   {
-   "id": "E-058 / E-105 / E-115",
+   "id": "E-058 / E-105 / E-115 / E-117",
    "label": "known weakness, disclosed (expansion-driven baseline bias)",
    "what": "no-reform county baseline, out-of-sample back-test (eight start years 2010–2019, 23,732 county forecasts; diagnosis over 16 start years 2005–2020)",
    "out_of_sample": {
     "bias_median_signed": "+0.23 pooled: +0.05 centring gap (median below the recent level, every start year) + about +0.18 flat level through the expansion (log scale)",
     "downturn_2005_2009": "flat level −0.34 to −0.78 (ran high)",
-    "all_16_start_years": "flat level 0.00, model +0.04"
+    "all_16_start_years": "flat level 0.00, model +0.04",
+    "after_E117": "bias +0.18 pooled (rural +0.15, suburban +0.26, urban +0.32); county MAE ties the last-3-year average (regenerated benchmark table, validation/baseline_benchmarks.json; as scored in E-117: urban +0.31, county coverage 0.734)"
    },
-   "disclosure": "Across 2011–2024 the baseline ran low by about 16% because it holds a county's recent level flat through a decade-long expansion that no county's own history anticipated; in the 2005–2009 downturn the same feature ran high. The centring part alone was tested (E-115, D-148) and not adopted (bias by type and retrocast tolerance gates); the expansion part is not fixed before the freeze (D-142; post-freeze candidate: state-level cycle drivers)."
+   "disclosure": "Across 2011–2024 the baseline ran low by about 17% because it holds a county's recent level flat through a decade-long expansion that no county's own history anticipated; in the 2005–2009 downturn the same feature ran high. The centring part was fixed for county totals by E-117 (D-150; bias +0.23 → +0.18, ties the last-3-year average; E-115's version failed its retrocast gate); the expansion part is not fixed before the freeze (D-142; post-freeze candidate: state-level cycle drivers)."
+  },
+  {
+   "id": "E-116",
+   "label": "known weakness, disclosed (current law not in the baseline)",
+   "what": "the 2025 federal LIHTC expansion (Pub. L. 119-21 sec. 70422: 9% credit ceiling x 1.12 from 2026, permanent; 4% bond test 25%) as a separate current-law line",
+   "out_of_sample": {
+    "check_2018_increase": "not evaluable: the reachable HUD extract is complete only through placed-in-service 2019, so 2018-2019 allocations are not complete to lag 3",
+    "lag_0_1_diagnostic_2018": "observed 3,641 vs 5,027-6,990 with the increase and 4,469-6,214 without (not gating; recent allocation years under-recorded)",
+    "added_9pct_credits_per_year": "PA about $4.8 million, NH about $0.52 million (statute)"
+   },
+   "disclosure": "The baseline excludes the 2025 LIHTC expansion and likely understates subsidized production from 2026. The separate line (E-116) was not adopted (D-149): the HUD LIHTC extract reachable by script lacks credit, bond or construction-type codes for many projects (PA: 47% no bond code; allocation year after placed-in-service year for 96%), so its credits-to-homes conversion was not valid. Limit 34."
   }
  ],
  "literature_benchmarks": {

@@ -18,6 +18,8 @@ from pathlib import Path
 
 import polars as pl
 
+from pipeline.sealed import read_county_permits
+
 ROOT = Path(__file__).resolve().parent.parent
 YEARS = range(2020, 2025)
 
@@ -34,7 +36,7 @@ def spearman(x: list[float], y: list[float]) -> float:
 
 
 def rates(fips: str) -> dict[str, float]:
-    p = pl.read_parquet(ROOT / "data/processed/permits_county_annual.parquet").filter(
+    p = read_county_permits(ROOT / "data/processed/permits_county_annual.parquet").filter(  # D-151: sealed dropped
         pl.col("state_fips") == fips, pl.col("year").is_in(list(YEARS)))
     a = pl.read_parquet(ROOT / "data/processed/acs5_housing.parquet").select("geoid", "occupied")
     sf = p.group_by("geoid").agg((pl.col("units_1").cast(pl.Float64).sum() / len(YEARS)).alias("sf"))

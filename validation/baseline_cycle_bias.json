@@ -1,0 +1,268 @@
+{
+ "description": "E-108b (D-146): baseline bias over the housing cycle, for criterion 4 of `make humming` (reported, not gating).",
+ "experiment": "E-108b",
+ "decision": "D-146",
+ "error": "log((actual + 1) / (model median + 1)) on five-year county totals; + = model too low; median over county x start-year rows",
+ "phases": {
+  "full_cycle": "full cycle (start years 2005-2020)",
+  "bust": "bust phase (start years 2005-2009; outcomes 2006-2014)",
+  "expansion": "expansion phase (start years 2010-2019; outcomes 2011-2024)",
+  "e058_existing": "existing figure: E-058 start years 2010-2014, 2016, 2018, 2019 (unchanged; sets the status)"
+ },
+ "phase_note": "Start years define the phases: a start year's five-year outcome window follows it; 2020 is in the full cycle only. The phases' outcome windows overlap in 2011-2014 (2009 starts run 2010-2014, mostly recovery years). Range widths for every start year come from the E-058 rows whose outcome windows do not overlap it, so the 2005-2009 widths use later years' errors; the medians barely depend on them",
+ "command": "node cli/baseline-backtest.ts --origins 2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020 --early-permits data/asof/ca_adu_2017/permits_county_annual.parquet --calibrate-from validation/baseline_backtest.json --loo --rows yes --row-decimals 6 --out <rows file>",
+ "rows_file_sha256": "cc2d9885bb91930d8fd43cc23e4333df93562f4694ae1e0aaed91f355fcfebea",
+ "start_years_scored": [
+  2005,
+  2006,
+  2007,
+  2008,
+  2009,
+  2010,
+  2011,
+  2012,
+  2013,
+  2014,
+  2015,
+  2016,
+  2017,
+  2018,
+  2019,
+  2020
+ ],
+ "sealed": {
+  "county_years_dropped": 114,
+  "file": "validation/sealed_county_years.json",
+  "geography": "county",
+  "rules": [
+   "Wake County NC (Raleigh, TC-5-20 effective 2021-08-05): 37183* from 2021",
+   "Durham County NC (part of Raleigh): 37063* from 2021",
+   "Kent County MI (Grand Rapids; sealed from 2018 as in sealed_places): 26081* from 2018",
+   "Spokane County WA (Spokane, reform year 2022): 53063* from 2022",
+   "Montana, every county (reserve cases SB 323 and SB 528; place files sealed from 2024): 30* from 2024"
+  ]
+ },
+ "check_e058_reproduces_baseline_benchmarks": true,
+ "statement": "The baseline does not anticipate turns in the housing cycle: it ran high in the 2005–2009 bust and low in the 2010s expansion; over the full cycle the bias is +0.000 (median log error, + = model too low; bust -0.581, expansion +0.188).",
+ "windows": {
+  "full_cycle": {
+   "label": "full cycle (start years 2005-2020)",
+   "start_years": [
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020
+   ],
+   "overall": {
+    "median_signed_log_error": 0.0,
+    "ci95_state_cluster": [
+     -0.031,
+     0.025
+    ],
+    "n_rows": 47492,
+    "n_states": 50,
+    "n_folds": 789
+   },
+   "rural": {
+    "median_signed_log_error": -0.016,
+    "ci95_state_cluster": [
+     -0.05,
+     0.005
+    ],
+    "n_rows": 37596,
+    "n_states": 47,
+    "n_folds": 741
+   },
+   "suburban": {
+    "median_signed_log_error": 0.059,
+    "ci95_state_cluster": [
+     0.016,
+     0.105
+    ],
+    "n_rows": 8637,
+    "n_states": 46,
+    "n_folds": 727
+   },
+   "urban": {
+    "median_signed_log_error": 0.055,
+    "ci95_state_cluster": [
+     0.013,
+     0.095
+    ],
+    "n_rows": 1259,
+    "n_states": 25,
+    "n_folds": 391
+   }
+  },
+  "bust": {
+   "label": "bust phase (start years 2005-2009; outcomes 2006-2014)",
+   "start_years": [
+    2005,
+    2006,
+    2007,
+    2008,
+    2009
+   ],
+   "overall": {
+    "median_signed_log_error": -0.581,
+    "ci95_state_cluster": [
+     -0.653,
+     -0.508
+    ],
+    "n_rows": 14877,
+    "n_states": 49,
+    "n_folds": 245
+   },
+   "rural": {
+    "median_signed_log_error": -0.558,
+    "ci95_state_cluster": [
+     -0.63,
+     -0.479
+    ],
+    "n_rows": 11797,
+    "n_states": 46,
+    "n_folds": 230
+   },
+   "suburban": {
+    "median_signed_log_error": -0.669,
+    "ci95_state_cluster": [
+     -0.751,
+     -0.599
+    ],
+    "n_rows": 2690,
+    "n_states": 45,
+    "n_folds": 225
+   },
+   "urban": {
+    "median_signed_log_error": -0.525,
+    "ci95_state_cluster": [
+     -0.644,
+     -0.44
+    ],
+    "n_rows": 390,
+    "n_states": 24,
+    "n_folds": 120
+   }
+  },
+  "expansion": {
+   "label": "expansion phase (start years 2010-2019; outcomes 2011-2024)",
+   "start_years": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019
+   ],
+   "overall": {
+    "median_signed_log_error": 0.188,
+    "ci95_state_cluster": [
+     0.147,
+     0.227
+    ],
+    "n_rows": 29671,
+    "n_states": 50,
+    "n_folds": 495
+   },
+   "rural": {
+    "median_signed_log_error": 0.164,
+    "ci95_state_cluster": [
+     0.122,
+     0.205
+    ],
+    "n_rows": 23476,
+    "n_states": 47,
+    "n_folds": 465
+   },
+   "suburban": {
+    "median_signed_log_error": 0.248,
+    "ci95_state_cluster": [
+     0.195,
+     0.304
+    ],
+    "n_rows": 5406,
+    "n_states": 46,
+    "n_folds": 456
+   },
+   "urban": {
+    "median_signed_log_error": 0.26,
+    "ci95_state_cluster": [
+     0.205,
+     0.324
+    ],
+    "n_rows": 789,
+    "n_states": 25,
+    "n_folds": 246
+   }
+  },
+  "e058_existing": {
+   "label": "existing figure: E-058 start years 2010-2014, 2016, 2018, 2019 (unchanged; sets the status)",
+   "start_years": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2016,
+    2018,
+    2019
+   ],
+   "overall": {
+    "median_signed_log_error": 0.184,
+    "ci95_state_cluster": [
+     0.145,
+     0.221
+    ],
+    "n_rows": 23732,
+    "n_states": 50,
+    "n_folds": 395
+   },
+   "rural": {
+    "median_signed_log_error": 0.154,
+    "ci95_state_cluster": [
+     0.116,
+     0.191
+    ],
+    "n_rows": 18781,
+    "n_states": 47,
+    "n_folds": 371
+   },
+   "suburban": {
+    "median_signed_log_error": 0.256,
+    "ci95_state_cluster": [
+     0.202,
+     0.313
+    ],
+    "n_rows": 4321,
+    "n_states": 46,
+    "n_folds": 364
+   },
+   "urban": {
+    "median_signed_log_error": 0.315,
+    "ci95_state_cluster": [
+     0.238,
+     0.392
+    ],
+    "n_rows": 630,
+    "n_states": 25,
+    "n_folds": 196
+   }
+  }
+ }
+}

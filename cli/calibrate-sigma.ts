@@ -25,6 +25,7 @@ import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { asyncBufferFromFile, parquetReadObjects } from "hyparquet";
 import { assertAduTuningRows } from "./adu-lock.ts";
+import { dropSealed } from "./sealed.ts";
 import { parse as parseYaml } from "yaml";
 import { aduPrototype, makeRng, medianHomeDensity, param, proForma, roomShareCentral, type AssumptionFile } from "../model/index.ts";
 
@@ -44,8 +45,9 @@ async function main(): Promise<void> {
   const bench = parseYaml(readFileSync("assumptions/benchmarks.yaml", "utf8")) as AssumptionFile;
   const c = (id: string) => param(scen, id).value;
 
-  const permits = (await read<{ state_fips: string; geoid: string; county_name: string; year: number; units_1: unknown; value_1: unknown }>(
-    "permits_county_annual", ["state_fips", "geoid", "county_name", "year", "units_1", "value_1"])).filter((r) => r.state_fips === "06");
+  const permitsRaw = await read<{ state_fips: string; geoid: string; county_name: string; year: number; units_1: unknown; value_1: unknown }>(
+    "permits_county_annual", ["state_fips", "geoid", "county_name", "year", "units_1", "value_1"]);
+  const permits = dropSealed(permitsRaw).rows.filter((r) => r.state_fips === "06"); // D-151: sealed dropped (California only)
   const acs = new Map((await read<{ geoid: string; units_1_detached: number | null; median_gross_rent_usd: number | null; housing_units: number | null; built_1939_earlier: number | null; year_built_total: number | null;
     median_value_usd: number | null; median_household_income_usd: number | null; owner_1_detached: number | null }>(
     "acs5_housing", ["geoid", "units_1_detached", "median_gross_rent_usd", "housing_units", "built_1939_earlier", "year_built_total", "median_value_usd", "median_household_income_usd", "owner_1_detached"])).map((r) => [r.geoid, r]));

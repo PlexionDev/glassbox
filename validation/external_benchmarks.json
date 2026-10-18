@@ -66,10 +66,10 @@
    "glassbox": {
     "label": "No-reform baseline",
     "measure": "homes permitted (Census Building Permits Survey units), statewide, 2027-2031",
-    "p10": 119061,
-    "p50": 136542,
-    "p90": 167130,
-    "run_id": "b563131228df",
+    "p10": 120694,
+    "p50": 138620,
+    "p90": 169533,
+    "run_id": "ae285446e255",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [
@@ -80,10 +80,10 @@
      "conversion_to_2027_2031": "26,500 a year x 5",
      "comparable_five_year": 132500,
      "comparable_five_year_range": null,
-     "ratio_glassbox_p50_to_published": 1.031,
+     "ratio_glassbox_p50_to_published": 1.046,
      "comparability": "converted",
      "gap_kind": "agreement",
-     "gap_explanation": "Agree within about 3%, but not independently: both carry recent building forward (the plan's 26,500 a year; Glassbox's recent 25,280 permits a year, with its median about 8% above that pace). If limit 23's low bias holds, actual permits would run above the plan's current-rate path."
+     "gap_explanation": "Agree within about 5%, but not independently: both carry recent building forward (the plan's 26,500 a year; Glassbox's recent 25,280 permits a year, with its median about 10% above that pace since E-117 moved each county's median onto its recent level). If limit 23's low bias holds, actual permits would run above the plan's current-rate path."
     },
     {
      "source": "pa_hap_2026",
@@ -92,10 +92,10 @@
      "conversion_to_2027_2031": "450,000 / 10 years x 5",
      "comparable_five_year": 225000,
      "comparable_five_year_range": null,
-     "ratio_glassbox_p50_to_published": 0.607,
+     "ratio_glassbox_p50_to_published": 0.616,
      "comparability": "converted",
      "gap_kind": "definition",
-     "gap_explanation": "Definition: a need target, not a forecast; current law reaches about 61% of the needed pace, a five-year gap of about 88,000, close to the plan's own shortfall (about 92,500 per five years; this follows from the 1.03 ratio above)."
+     "gap_explanation": "Definition: a need target, not a forecast; current law reaches about 62% of the needed pace, a five-year gap of about 86,000, close to the plan's own shortfall (about 92,500 per five years; this follows from the 1.05 ratio above)."
     },
     {
      "source": "ufg_2024",
@@ -112,8 +112,8 @@
    ],
    "no_comparable_published_projection": false,
    "searched": [],
-   "limit_23": "Limit 23 applies: in the back-test the baseline ran about a fifth low for the median county (worse by year 5), so actual permits are more likely above this figure than below it.",
-   "golden_live_p50_at_build": 136080
+   "limit_23": "Limit 23 applies: in the back-test the baseline runs about a sixth low for the median county after E-117 (worse by year 5), so actual permits are more likely above this figure than below it.",
+   "golden_live_p50_at_build": 137478
   },
   {
    "id": "PA-net-homes",
@@ -123,10 +123,10 @@
    "glassbox": {
     "label": "Net homes (new permitted + long-term vacant returned, net)",
     "measure": "net additions to homes in use, 2027-2031",
-    "p10": 146800,
-    "p50": 164702,
-    "p90": 195597,
-    "run_id": "b563131228df",
+    "p10": 148542,
+    "p50": 166725,
+    "p90": 198078,
+    "run_id": "ae285446e255",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [
@@ -137,16 +137,16 @@
      "conversion_to_2027_2031": "450,000 / 10 years x 5",
      "comparable_five_year": 225000,
      "comparable_five_year_range": null,
-     "ratio_glassbox_p50_to_published": 0.732,
+     "ratio_glassbox_p50_to_published": 0.741,
      "comparability": "converted",
      "gap_kind": "definition",
-     "gap_explanation": "Definition: net homes add vacant homes returned to use and subtract demolitions, which the plan's need counts as replacement; current law reaches about 73% of the needed pace (a target, not a forecast)."
+     "gap_explanation": "Definition: net homes add vacant homes returned to use and subtract demolitions, which the plan's need counts as replacement; current law reaches about 74% of the needed pace (a target, not a forecast)."
     }
    ],
    "no_comparable_published_projection": false,
    "searched": [],
-   "limit_23": "Limit 23 applies to the permitted component: the baseline ran about a fifth low for the median county in the back-test, so actual net additions are more likely above this figure than below it.",
-   "golden_live_p50_at_build": 164247
+   "limit_23": "Limit 23 applies to the permitted component: the baseline runs about a sixth low for the median county (after E-117) in the back-test, so actual net additions are more likely above this figure than below it.",
+   "golden_live_p50_at_build": 165227
   },
   {
    "id": "PA-adu_benchmark",
@@ -159,7 +159,7 @@
     "p10": 2096,
     "p50": 3713,
     "p90": 6215,
-    "run_id": "b563131228df",
+    "run_id": "ae285446e255",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -193,7 +193,7 @@
     "p10": 3674,
     "p50": 6645,
     "p90": 10810,
-    "run_id": "b563131228df",
+    "run_id": "ae285446e255",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -224,10 +224,10 @@
    "glassbox": {
     "label": "Parking benchmark (minimums removed for 2+ home buildings)",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 782,
-    "p50": 2224,
-    "p90": 5887,
-    "run_id": "b563131228df",
+    "p10": 802,
+    "p50": 2272,
+    "p90": 5999,
+    "run_id": "ae285446e255",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -245,10 +245,10 @@
    "limit_23": "Limit 23 applies: this increment is computed on baseline homes and inherits the baseline's low bias, so it is likely understated by a similar share (about a fifth).",
    "context": {
     "plan_added_production_five_year": 92500,
-    "share_of_plan_gap": 0.024,
+    "share_of_plan_gap": 0.025,
     "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year (92,500 per five years)."
    },
-   "golden_live_p50_at_build": 2265
+   "golden_live_p50_at_build": 2306
   },
   {
    "id": "PA-tod_benchmark",
@@ -261,7 +261,7 @@
     "p10": 4504,
     "p50": 12118,
     "p90": 21203,
-    "run_id": "b563131228df",
+    "run_id": "ae285446e255",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -292,10 +292,10 @@
    "glassbox": {
     "label": "Fee benchmark ($50,000 to $25,000 per home)",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 3947,
-    "p50": 7284,
-    "p90": 14440,
-    "run_id": "b563131228df",
+    "p10": 4004,
+    "p50": 7392,
+    "p90": 14666,
+    "run_id": "ae285446e255",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -313,10 +313,10 @@
    "limit_23": "Limit 23 applies: this increment is computed on baseline homes and inherits the baseline's low bias, so it is likely understated by a similar share (about a fifth).",
    "context": {
     "plan_added_production_five_year": 92500,
-    "share_of_plan_gap": 0.079,
+    "share_of_plan_gap": 0.08,
     "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year (92,500 per five years)."
    },
-   "golden_live_p50_at_build": 7260
+   "golden_live_p50_at_build": 7338
   },
   {
    "id": "PA-fee_companion_documented_fees",
@@ -326,10 +326,10 @@
    "glassbox": {
     "label": "Fee companion (50% cut of documented-or-pooled county fees, E-101)",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 731,
-    "p50": 1569,
-    "p90": 3561,
-    "run_id": "b563131228df",
+    "p10": 738,
+    "p50": 1583,
+    "p90": 3579,
+    "run_id": "ae285446e255",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -350,7 +350,7 @@
     "share_of_plan_gap": 0.017,
     "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year (92,500 per five years)."
    },
-   "golden_live_p50_at_build": 1589
+   "golden_live_p50_at_build": 1596
   },
   {
    "id": "PA-HB2186",
@@ -363,7 +363,7 @@
     "p10": 2096,
     "p50": 3713,
     "p90": 6215,
-    "run_id": "b563131228df",
+    "run_id": "ae285446e255",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [
@@ -410,7 +410,7 @@
     "p10": 2062,
     "p50": 3644,
     "p90": 6089,
-    "run_id": "bd7b74917726",
+    "run_id": "408c0996d057",
     "command": "make setup && make data && node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003"
    },
    "comparisons": [],
@@ -444,7 +444,7 @@
     "p10": 4221,
     "p50": 7173,
     "p90": 11402,
-    "run_id": "6dbf871f38f0",
+    "run_id": "12a38cb78523",
     "command": "make setup && make data && node cli/run.ts --state 42 --set middle_max_units=4 --middle-parking market"
    },
    "comparisons": [],
@@ -475,10 +475,10 @@
    "glassbox": {
     "label": "HB 2155 (no municipal parking minimums): parking benchmark unchanged",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 782,
-    "p50": 2224,
-    "p90": 5887,
-    "run_id": "b563131228df",
+    "p10": 802,
+    "p50": 2272,
+    "p90": 5999,
+    "run_id": "ae285446e255",
     "command": "make setup && make data && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -496,10 +496,10 @@
    "limit_23": "Limit 23 applies: this increment is computed on baseline homes and inherits the baseline's low bias, so it is likely understated by a similar share (about a fifth).",
    "context": {
     "plan_added_production_five_year": 92500,
-    "share_of_plan_gap": 0.024,
+    "share_of_plan_gap": 0.025,
     "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year."
    },
-   "golden_live_p50_at_build": 2265
+   "golden_live_p50_at_build": 2306
   },
   {
    "id": "NH-baseline",
@@ -509,10 +509,10 @@
    "glassbox": {
     "label": "No-reform baseline",
     "measure": "homes permitted (Census Building Permits Survey units), statewide, 2027-2031",
-    "p10": 21279,
-    "p50": 26790,
-    "p90": 37520,
-    "run_id": "5bbf075c5c69",
+    "p10": 21278,
+    "p50": 26678,
+    "p90": 37232,
+    "run_id": "0e8fa416866a",
     "command": "make setup && make data && node cli/run.ts --state 33"
    },
    "comparisons": [
@@ -523,10 +523,10 @@
      "conversion_to_2027_2031": "4,000 x 1.36 x 5",
      "comparable_five_year": 27200,
      "comparable_five_year_range": null,
-     "ratio_glassbox_p50_to_published": 0.985,
+     "ratio_glassbox_p50_to_published": 0.981,
      "comparability": "converted",
      "gap_kind": "agreement",
-     "gap_explanation": "Close (ratio about 0.98): recent permits (about 4,850 a year) are about 89% of the required pace; Glassbox's median (about 5,360 a year) sits about 10% above recent pace, which brings it near. Not an independent check: the published figure is a target. The requirement runs to 2030, Glassbox covers 2027-2031."
+     "gap_explanation": "Close (ratio about 0.98): recent permits (about 4,850 a year) are about 89% of the required pace; Glassbox's median (about 5,340 a year) sits about 10% above recent pace, which brings it near. Not an independent check: the published figure is a target. The requirement runs to 2030, Glassbox covers 2027-2031."
     },
     {
      "source": "nh_hna_2023",
@@ -535,7 +535,7 @@
      "conversion_to_2027_2031": "59,934 / 10 years x 5",
      "comparable_five_year": 29967,
      "comparable_five_year_range": null,
-     "ratio_glassbox_p50_to_published": 0.894,
+     "ratio_glassbox_p50_to_published": 0.89,
      "comparability": "converted",
      "gap_kind": "horizon",
      "gap_explanation": "Horizon and definition: the 2020s need front-loads growth that the 2030s do not repeat; permits also include seasonal homes the need excludes, so year-round supply falls short by more than the ratio shows."
@@ -550,7 +550,7 @@
       25550,
       27925
      ],
-     "ratio_glassbox_p50_to_published": 1.002,
+     "ratio_glassbox_p50_to_published": 0.998,
      "comparability": "converted",
      "gap_kind": "definition",
      "gap_explanation": "Current law meets the twenty-year average need including seasonal homes (ratio about 1.00; a target, not a forecast); the year-round-only figure (22,099 per five years) is below the baseline because it averages in a slower 2030s."
@@ -570,8 +570,8 @@
    ],
    "no_comparable_published_projection": false,
    "searched": [],
-   "limit_23": "Limit 23 applies: in the back-test the baseline ran about a fifth low for the median county (worse by year 5), so actual permits are more likely above this figure than below it.",
-   "golden_live_p50_at_build": 27048
+   "limit_23": "Limit 23 applies: in the back-test the baseline runs about a sixth low for the median county after E-117 (worse by year 5), so actual permits are more likely above this figure than below it.",
+   "golden_live_p50_at_build": 26898
   },
   {
    "id": "NH-net-homes",
@@ -581,10 +581,10 @@
    "glassbox": {
     "label": "Net homes (new permitted + long-term vacant returned, net)",
     "measure": "net additions to homes in use, 2027-2031",
-    "p10": 20528,
-    "p50": 26062,
-    "p90": 36733,
-    "run_id": "5bbf075c5c69",
+    "p10": 20526,
+    "p50": 25942,
+    "p90": 36487,
+    "run_id": "0e8fa416866a",
     "command": "make setup && make data && node cli/run.ts --state 33"
    },
    "comparisons": [
@@ -595,7 +595,7 @@
      "conversion_to_2027_2031": "59,934 / 10 years x 5",
      "comparable_five_year": 29967,
      "comparable_five_year_range": null,
-     "ratio_glassbox_p50_to_published": 0.87,
+     "ratio_glassbox_p50_to_published": 0.866,
      "comparability": "converted",
      "gap_kind": "definition",
      "gap_explanation": "Current law falls about 13% short of the 2020s year-round need (a target, not a forecast); permits include seasonal homes the need excludes, so year-round additions are likely lower still."
@@ -603,8 +603,8 @@
    ],
    "no_comparable_published_projection": false,
    "searched": [],
-   "limit_23": "Limit 23 applies to the permitted component: the baseline ran about a fifth low for the median county in the back-test, so actual net additions are more likely above this figure than below it.",
-   "golden_live_p50_at_build": 26331
+   "limit_23": "Limit 23 applies to the permitted component: the baseline runs about a sixth low for the median county (after E-117) in the back-test, so actual net additions are more likely above this figure than below it.",
+   "golden_live_p50_at_build": 26196
   },
   {
    "id": "NH-adu_benchmark",
@@ -617,7 +617,7 @@
     "p10": 14,
     "p50": 26,
     "p90": 47,
-    "run_id": "5bbf075c5c69",
+    "run_id": "0e8fa416866a",
     "command": "make setup && make data && node cli/run.ts --state 33"
    },
    "comparisons": [],
@@ -644,7 +644,7 @@
     "p10": 453,
     "p50": 914,
     "p90": 1608,
-    "run_id": "5bbf075c5c69",
+    "run_id": "0e8fa416866a",
     "command": "make setup && make data && node cli/run.ts --state 33"
    },
    "comparisons": [],
@@ -669,9 +669,9 @@
     "label": "Parking benchmark (minimums removed for 2+ home buildings)",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
     "p10": 110,
-    "p50": 302,
-    "p90": 865,
-    "run_id": "5bbf075c5c69",
+    "p50": 301,
+    "p90": 859,
+    "run_id": "0e8fa416866a",
     "command": "make setup && make data && node cli/run.ts --state 33"
    },
    "comparisons": [],
@@ -685,7 +685,7 @@
    ],
    "limit_23": "Limit 23 applies: this increment is computed on baseline homes and inherits the baseline's low bias, so it is likely understated by a similar share (about a fifth).",
    "context": null,
-   "golden_live_p50_at_build": 323
+   "golden_live_p50_at_build": 321
   },
   {
    "id": "NH-tod_benchmark",
@@ -698,7 +698,7 @@
     "p10": 26,
     "p50": 70,
     "p90": 123,
-    "run_id": "5bbf075c5c69",
+    "run_id": "0e8fa416866a",
     "command": "make setup && make data && node cli/run.ts --state 33"
    },
    "comparisons": [],
@@ -722,10 +722,10 @@
    "glassbox": {
     "label": "Fee benchmark ($50,000 to $25,000 per home)",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 613,
-    "p50": 1175,
-    "p90": 2427,
-    "run_id": "5bbf075c5c69",
+    "p10": 611,
+    "p50": 1167,
+    "p90": 2421,
+    "run_id": "0e8fa416866a",
     "command": "make setup && make data && node cli/run.ts --state 33"
    },
    "comparisons": [],
@@ -739,7 +739,7 @@
    ],
    "limit_23": "Limit 23 applies: this increment is computed on baseline homes and inherits the baseline's low bias, so it is likely understated by a similar share (about a fifth).",
    "context": null,
-   "golden_live_p50_at_build": 1253
+   "golden_live_p50_at_build": 1249
   }
  ]
 }

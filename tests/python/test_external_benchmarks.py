@@ -101,7 +101,7 @@ def test_figures_match_the_production_runs_when_present():
             want = run["value_gap"]["net_homes_five_year"]["total"]
         else:
             want = next(s for s in run["scenarios"] if s["scenario"] == r["headline"])["increment_vs_baseline"]["five_year_total"]
-        assert {k: r["glassbox"][k] for k in ("p10", "p50", "p90")} == want, r["id"]
+        assert {k: r["glassbox"][k] for k in ("p10", "p50", "p90")} == {k: want[k] for k in ("p10", "p50", "p90")}, r["id"]  # runs also carry quantiles (E-108)
         checked += 1
     if not checked:
         pytest.skip("production runs not in outputs/")

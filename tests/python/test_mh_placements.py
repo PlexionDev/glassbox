@@ -171,14 +171,15 @@ def test_permit_fields_byte_identical_with_and_without_placements_line(tmp_path,
     # Everything else in the run is byte-identical once the new fields are removed.
     assert json.dumps(_strip(w), sort_keys=True) == json.dumps(_strip(wo), sort_keys=True)
     # Placements never enter permit counts: new_permitted is the baseline's permits, and the new total is a separate key.
-    assert nh_w["new_permitted"] == wo["baseline"]["five_year_total"]
+    # E-108: the baseline total also carries its quantiles; the range itself must match.
+    assert nh_w["new_permitted"] == {k: wo["baseline"]["five_year_total"][k] for k in ("p10", "p50", "p90")}
     assert nh_w["manufactured_homes_placed_not_in_permit_counts"]["five_year"]["p50"] >= 0
     # CLI text: identical except the added placements line(s).
     extra_lines = [l for l in texts["with"].splitlines() if "Manufactured homes placed" in l or "increment (manufactured homes" in l]
     assert len(extra_lines) == (2 if lever else 1) and all("not in permit counts" in l for l in extra_lines)
     if lever:  # the lever's increment is its own sub-line and its own key; its scenario block is identical either way
         inc = nh_w["manufactured_lever_increment"]
-        assert inc["variant"] == "road301" and inc["five_year"] == w["manufactured_housing_scenario"]["increment_vs_baseline"]["five_year_total"]
+        assert inc["variant"] == "road301" and inc["five_year"] == {k: w["manufactured_housing_scenario"]["increment_vs_baseline"]["five_year_total"][k] for k in ("p10", "p50", "p90")}
         assert json.dumps(w["manufactured_housing_scenario"]) == json.dumps(wo["manufactured_housing_scenario"])
         # E-090: the chassis base is the line's draws per year (five-year line ÷ 5, quantile by quantile).
         base, line = w["manufactured_housing_scenario"]["chassis_base_placements_per_year"], nh_w["manufactured_homes_placed_not_in_permit_counts"]["five_year"]

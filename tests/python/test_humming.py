@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 STATUSES = {"met", "not met", "not yet measurable"}
 CRITERION_KEYS = {"id", "name", "target", "status", "summary"}
 C1_ROW_KEYS = {"level", "horizon", "breakdown", "source", "n_obs", "n_independent_cases", "n_folds", "coverage_80", "ci95_80", "coverage_50", "ci95_50",
-               "median_width_abs", "median_width_rel", "gating", "note", "status_80", "gap_80", "status_50", "gap_50"}
+               "median_width_abs", "median_width_rel", "gating", "gating_50", "note", "status_80", "gap_80", "status_50", "gap_50"}
 
 
 @pytest.fixture(scope="module")
@@ -83,7 +83,62 @@ def test_levers_rule_reads_every_named_file():
     for r in c8["levers"]:
         parts = [(b["grade"], b["direction"]) for b in r["by_output"]] if r["by_output"] else [(r["evidence_grade"], r["bias_direction"])]
         ok = all(r["out_of_sample"] == "passed" or (g == "limited" and b in ("over", "under")) for g, b in parts)
-        assert (r["status"] == "met") == ok
+        if r["model_status"] == "not_modeled":
+            assert r["status"] == humming.EXEMPT and r["gap"] is None
+        else:
+            assert (r["status"] == "met") == ok
+
+
+def test_unmodeled_levers_are_listed_but_exempt():
+    # Paul, 2026-10-17: unmodeled levers are exempt from criterion 8; LIHTC stays listed with its direction and grade.
+    r = humming.lever_row("x", "lihtc_expansion", {**_lever(grade="moderate", direction="under"), "status": "not_modeled"})
+    assert r["status"] == humming.EXEMPT and r["gap"] is None and r["rule_if_scored"] == "not met"
+    assert r["evidence_grade"] == "moderate" and r["bias_direction"] == "under"
+    # The same entry, once modeled, is scored again (and fails: moderate, no passed check).
+    assert humming.lever_row("x", "lihtc_expansion", {**_lever(grade="moderate", direction="under"), "status": "partial"})["status"] == "not met"
+    assert humming.roll_up(["met", humming.EXEMPT]) == "met" and humming.roll_up([humming.EXEMPT]) == "not yet measurable"
+    assert humming.roll_up(["not met", humming.EXEMPT]) == "not met"
+    c8 = humming.criterion_8()
+    lihtc = [r for r in c8["levers"] if r["file"] == "levers/lihtc_expansion.yaml"]
+    assert lihtc and lihtc[0]["status"] == humming.EXEMPT and (lihtc[0]["bias_direction"], lihtc[0]["evidence_grade"]) == ("under", "moderate")
+    assert "levers/lihtc_expansion.yaml" in c8["exempt_not_modeled"]
+
+
+def test_city_and_tuning_retrocast_50_are_measured_and_not_gating(made):
+    """E-108 (D-146): 50% coverage for the city back-test and the tuning retrocasts comes from saved quantiles and does
+    not gate; fresh cases and the locked set stay not yet scored."""
+    rows = json.loads((made / "humming.json").read_text())["criteria"][0]["rows"]
+    city = next(r for r in rows if r["level"] == "city")
+    assert city["coverage_50"] is not None and city["gating"] and not city["gating_50"]
+    tuning = [r for r in rows if r["level"] == "retrocast (tuning)"]
+    assert tuning and all(r["coverage_50"] is not None and not r["gating"] for r in tuning)
+    for lvl in ("retrocast (fresh)", "locked test set"):
+        r = next(x for x in rows if x["level"] == lvl)
+        assert r["status_80"] == r["status_50"] == "not yet measurable"
+
+
+def test_skill_benchmark_per_level(made):
+    """D-146: state level against its best simple benchmark by data, county level against the 3-year average."""
+    c3 = json.loads((made / "humming.json").read_text())["criteria"][2]
+    state, county = c3["parts"]
+    assert county["benchmark_name"] == "last3"
+    every = state["every_benchmark"]
+    assert state["benchmark_name"] == min(every, key=lambda b: every[b]["mean_abs_log_error"])
+    assert c3["best_benchmark"] == {"state": state["benchmark_name"], "county": "last3"}
+
+
+def test_retrocast_quantile_files_reproduce_the_registration():
+    """E-108: every tuning quantiles.json reproduces its frozen prereg.json p10/p50/p90; none exists for fresh cases."""
+    base = ROOT / "validation/retrocasts"
+    for case in humming.RETRO:
+        q = json.loads((base / case / "quantiles.json").read_text())
+        pre = json.loads((base / case / "prereg.json").read_text())
+        assert q["all_match"] and q["code_commit"] == pre["code_commit"]
+        assert {k: q["forecast"]["quantiles"][k] for k in ("p10", "p50", "p90")} == {k: pre["forecast_80pct"][k] for k in ("p10", "p50", "p90")}
+        qs = list(q["forecast"]["quantiles"].values())
+        assert len(qs) == 19 and qs == sorted(qs)
+    for sealed in ("grand_rapids_housing_now_2018", "raleigh_missing_middle_2021"):
+        assert not (base / sealed / "quantiles.json").exists()
 
 
 def test_unknown_bias_is_not_met():
@@ -127,3 +182,89 @@ def test_provisional_levers_count_and_need_a_direction():
     r = humming.lever_row("x", "occupancy_coliving", _lever(provisional=True, direction="unknown"))
     assert r["provisional"] and r["status"] == "not met" and "unknown" in r["gap"]
     assert humming.lever_row("x", "occupancy_coliving", _lever(provisional=True))["status"] == "met"
+
+
+def test_cycle_bias_rows_are_reported_not_gating(made):
+    """E-108b (D-146): bias over the cycle (full, bust, expansion) beside the unchanged E-058 figure; status on E-058 only."""
+    c4 = json.loads((made / "humming.json").read_text())["criteria"][3]
+    cy = c4["cycle"]
+    assert cy["gating"] is False and "does not anticipate turns in the housing cycle" in c4["statement"]
+    windows = {r["window"] for r in cy["rows"]}
+    assert windows == {"full_cycle", "bust", "expansion", "e058_existing"}
+    e058 = {r["breakdown"]: r["median_signed_log_error"] for r in cy["rows"] if r["window"] == "e058_existing"}
+    parts = {p["part"].split(", ")[-1]: p["median_signed_log_error"] for p in c4["parts"] if p["part"].startswith("baseline five-year county totals")}
+    assert e058 == parts
+    for r in cy["rows"]:
+        lo, hi = r["ci95_state_cluster"]
+        assert lo <= r["median_signed_log_error"] <= hi and r["n_independent_cases_states"] > 0
+    bust = next(r for r in cy["rows"] if r["window"] == "bust" and r["breakdown"] == "overall")
+    assert set(bust["start_years"]) == set(range(2005, 2010))
+
+
+def test_cycle_statement_is_the_generated_one_everywhere():
+    """E-108b: the plain statement in the card and the model doc is the generated one, and X is the full-cycle figure."""
+    cyc = json.loads((ROOT / "validation/baseline_cycle_bias.json").read_text())
+    st = cyc["statement"]
+    full = cyc["windows"]["full_cycle"]["overall"]["median_signed_log_error"]
+    assert f"over the full cycle the bias is {full:+.3f}" in st
+    card = json.loads((ROOT / "validation/calibration_card.json").read_text())["baseline_cycle_statement"]
+    assert card["text"] == st and card["full_cycle"] == cyc["windows"]["full_cycle"]["overall"] and card["bust"] == cyc["windows"]["bust"]["overall"]
+    assert st in (ROOT / "docs/MODEL_AND_ASSUMPTIONS.md").read_text()
+
+
+def test_cycle_bias_sign_and_refusal(tmp_path):
+    from pipeline import cycle_bias
+    assert cycle_bias.le(110, 99) > 0 and cycle_bias.le(90, 99) < 0  # + = model too low
+    ci = cycle_bias.cluster_median_ci([0.1, 0.2, 0.3, 0.4], ["a", "a", "b", "b"], "t")
+    assert 0.1 <= ci[0] <= ci[1] <= 0.4
+    bad = tmp_path / "bt.json"
+    bad.write_text(json.dumps({"settings": {"origins": [2010]}, "rows": []}))
+    import sys
+    old = sys.argv
+    sys.argv = ["cycle_bias", "--rows", str(bad)]
+    try:
+        with pytest.raises(SystemExit):
+            cycle_bias.main()
+    finally:
+        sys.argv = old
+
+
+def test_criterion_7_revised_rule(made):
+    """E-108c (amends D-143, D-147): centring, MDE for every pool and case, separation only where powered; the original
+    rule stays visible as 'not met, underpowered'; drivers unchanged."""
+    c7 = json.loads((made / "humming.json").read_text())["criteria"][6]
+    a = next(p for p in c7["parts"] if p["part"].startswith("(a)"))
+    b = next(p for p in c7["parts"] if p["part"].startswith("(b)"))
+    c = next(p for p in c7["parts"] if p["part"].startswith("(c)"))
+    orig = next(p for p in c7["parts"] if p["part"].startswith("original rule"))
+    assert orig["status"] == "reported" and orig["value"].startswith("original rule: not met, underpowered")
+    assert b["status"] == "reported"
+    power = b["power"]
+    cases = {r["row"] for r in power if r["kind"] == "case"}
+    assert cases == set(humming.RETRO)
+    for r in power:
+        assert r["mde_log"] > 0 and r["powered"] == (r["expected_over_mde"] >= 1) and "placebo_p" in r
+    powered = [r for r in power if r["in_rule"] and r["powered"]]
+    assert (c["status"] == "met") == all(r["separates"] for r in powered)
+    assert (a["status"] == "met") == all(r["centred"] for r in power if r["in_rule"])
+    assert any("drivers stable" in p["part"] for p in c7["parts"])
+    md = (made / "HUMMING.md").read_text()
+    assert "| Case or pool | Effect | Placebo p | MDE (log) | Expected / MDE | Powered? | Separates?" in md
+
+
+def test_portland_limit_and_candidate_are_recorded():
+    m = (ROOT / "docs/MODEL_AND_ASSUMPTIONS.md").read_text()
+    assert "Portland's missing-middle result runs against the model" in m and "E-074" in m
+    assert "revisit missing middle (E-074 hold), including the Portland E-107 result" in (ROOT / "docs/TUNING-PROGRAM.md").read_text()
+
+
+def test_e108c_formulas_and_original_rule_text(made):
+    from pipeline import e108c_placebo_power as pp
+    assert abs(pp.pool_mde([0.3, 0.4]) - 0.25) < 1e-12  # sqrt(0.09 + 0.16) / 2
+    med, ci = pp.median_ci([[0.0, 0.1, -0.1, 0.05, -0.05] * 4], "t", pool=False)
+    assert med == 0.0 and ci[0] <= 0 <= ci[1]
+    power = json.loads((ROOT / "validation/experiments/e108c/power.json").read_text())
+    assert power["reproduces_e107"] and {r["row"] for r in power["rows"] if r["kind"] == "pool"} >= {"pool: adu", "pool: missing_middle", "pool: lot_size"}
+    c7 = json.loads((made / "humming.json").read_text())["criteria"][6]
+    orig = next(p for p in c7["parts"] if p["part"].startswith("original rule"))
+    assert orig["value"].startswith("original rule: not met, underpowered (expected effects 21–90% of MDE in 5 of 6 cases)")

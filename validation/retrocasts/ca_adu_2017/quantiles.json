@@ -1,0 +1,162 @@
+{
+ "description": "Full quantiles (p05-p95 in 5-point steps) of this case's registered forecast, regenerated from the pre-registration's pinned code commit and seed with an output-only patch (E-108, D-146). prereg.json and score.json are unchanged and remain the record; this file only adds quantiles.",
+ "case_id": "ca_adu_2017",
+ "experiment": "E-108",
+ "decision": "D-146",
+ "prereg_sha256": "89254092c93cc355df8fff8237f56bd1780d6cfe0a0ffee76bf8f3efbb3f6df3",
+ "code_commit": "e67f293619a1db16cc588c6b12dcfa42599a2452",
+ "checks": {
+  "pinned_rerun_run_id": "cd5c9b3c7578",
+  "pinned_rerun_run_id_matches_prereg": true,
+  "pinned_rerun_p10_p50_p90_match_prereg": true,
+  "patched_run_identical_to_pinned_rerun_except_quantiles": true,
+  "patched_run_id": "efc5bd5c3657",
+  "patched_run_id_note": "differs by design: the run ID hashes model/src, which the output patch touches"
+ },
+ "command": "node cli/run.ts --state 06 --as-of 2016-12-31 --data-dir data/asof/ca_adu_2017 --refit validation/retrocasts/ca_adu_2017 --sensitivity skip --out-dir <out> --set horizon_start_year=2017 --score-years 2018-2019",
+ "output_patch": {
+  "sha256": "9e577243fc08f5fd15bc69050749a7b49c85ed24a5b3fafc73032c85c20c9300",
+  "what": "range() also returns the draws' quantiles (type 7, as p10/p50/p90); roundRange carries them, rounded the same way",
+  "lines": [
+   {
+    "file": "model/src/stats.ts",
+    "from": "  return { p10: quantile(s, 0.1), p50: quantile(s, 0.5), p90: quantile(s, 0.9) };",
+    "to": "  return { p10: quantile(s, 0.1), p50: quantile(s, 0.5), p90: quantile(s, 0.9), quantiles: Object.fromEntries([0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95].map((q) => [`p${String(Math.round(q * 100)).padStart(2, \"0\")}`, quantile(s, q)])) } as Range;"
+   },
+   {
+    "file": "cli/run.ts",
+    "from": "const roundRange = (r: Range) => ({ p10: Math.round(r.p10), p50: Math.round(r.p50), p90: Math.round(r.p90) });",
+    "to": "const roundRange = (r: Range) => ({ p10: Math.round(r.p10), p50: Math.round(r.p50), p90: Math.round(r.p90), ...((r as any).quantiles ? { quantiles: Object.fromEntries(Object.entries((r as any).quantiles).map(([k, v]) => [k, Math.round(v as number)])) } : {}) });"
+   }
+  ]
+ },
+ "seed": "the pinned assumptions' seed (unchanged; same run ID)",
+ "forecast_quantity": {
+  "geography": "state",
+  "measure": "adu_gross",
+  "scenario": "adu_benchmark",
+  "years": [
+   2018,
+   2019
+  ]
+ },
+ "forecast": {
+  "registered_80pct": {
+   "p10": 6848,
+   "p50": 12618,
+   "p90": 22442
+  },
+  "quantiles": {
+   "p05": 5600,
+   "p10": 6848,
+   "p15": 7798,
+   "p20": 8631,
+   "p25": 9311,
+   "p30": 9906,
+   "p35": 10561,
+   "p40": 11258,
+   "p45": 11903,
+   "p50": 12618,
+   "p55": 13336,
+   "p60": 14145,
+   "p65": 14978,
+   "p70": 16033,
+   "p75": 17226,
+   "p80": 18590,
+   "p85": 20409,
+   "p90": 22442,
+   "p95": 25780
+  },
+  "p10_p50_p90_match": true
+ },
+ "reported_not_scored": {
+  "increment_adu_benchmark_state_2018_2019": {
+   "registered_80pct": {
+    "p10": 6315,
+    "p50": 11682,
+    "p90": 20752
+   },
+   "quantiles": {
+    "p05": 5134,
+    "p10": 6315,
+    "p15": 7214,
+    "p20": 7957,
+    "p25": 8575,
+    "p30": 9189,
+    "p35": 9794,
+    "p40": 10436,
+    "p45": 11043,
+    "p50": 11682,
+    "p55": 12317,
+    "p60": 13089,
+    "p65": 13902,
+    "p70": 14770,
+    "p75": 15899,
+    "p80": 17202,
+    "p85": 18811,
+    "p90": 20752,
+    "p95": 23777
+   },
+   "p10_p50_p90_match": true
+  },
+  "adu_gross_before_absorption_adu_benchmark_state_2018_2019": {
+   "registered_80pct": {
+    "p10": 6889,
+    "p50": 12705,
+    "p90": 22590
+   },
+   "quantiles": {
+    "p05": 5624,
+    "p10": 6889,
+    "p15": 7848,
+    "p20": 8699,
+    "p25": 9377,
+    "p30": 9970,
+    "p35": 10646,
+    "p40": 11324,
+    "p45": 11972,
+    "p50": 12705,
+    "p55": 13430,
+    "p60": 14243,
+    "p65": 15050,
+    "p70": 16129,
+    "p75": 17318,
+    "p80": 18699,
+    "p85": 20544,
+    "p90": 22590,
+    "p95": 25876
+   },
+   "p10_p50_p90_match": true
+  },
+  "baseline_state_2018_2019": {
+   "registered_80pct": {
+    "p10": 151192,
+    "p50": 209663,
+    "p90": 321753
+   },
+   "quantiles": {
+    "p05": 139128,
+    "p10": 151192,
+    "p15": 159771,
+    "p20": 168047,
+    "p25": 175116,
+    "p30": 182441,
+    "p35": 189118,
+    "p40": 195693,
+    "p45": 202685,
+    "p50": 209663,
+    "p55": 216664,
+    "p60": 224665,
+    "p65": 233230,
+    "p70": 243446,
+    "p75": 256340,
+    "p80": 271263,
+    "p85": 288801,
+    "p90": 321753,
+    "p95": 384520
+   },
+   "p10_p50_p90_match": true
+  }
+ },
+ "all_match": true
+}

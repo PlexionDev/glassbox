@@ -49,6 +49,7 @@ import {
   pencilAfterCostRatio,
   reformReach,
   range,
+  quantiles,
   runAduBenchmark,
   runBaseline,
   runFeeBenchmark,
@@ -83,6 +84,8 @@ import {
   runManufactured,
   MANUFACTURED_VARIANTS,
   placementDraws,
+  lihtcDraws,
+  type LihtcState,
   splitByShare,
   addDraws,
   type PlacementBaseline,
@@ -266,6 +269,13 @@ const { values } = parseArgs({ options: {
   // never in permit counts. This flag drops the line; it exists for the test that permit fields are byte-identical with
   // and without it (tests/python/test_mh_placements.py).
   "without-placements-line": { type: "boolean", default: false },
+  // Federal LIHTC expansion (E-116, D-149): NOT ADOPTED, off by default. With this flag (state runs, not --as-of) a
+  // separate labelled line "federal LIHTC expansion (current law from 2026)" is added beside net homes, never in permit
+  // counts or the baseline number; it needs validation/lihtc_expansion.json from pipeline/lihtc_expansion.py, which is
+  // not committed: on the reachable HUD extract its credits-to-homes conversion is not valid (D-149).
+  "lihtc-line": { type: "boolean", default: false },
+  // Input file for --lihtc-line (default validation/lihtc_expansion.json); the guard test points it at the audit copy.
+  "lihtc-line-file": { type: "string" },
   // Office-to-residential conversion with public gap funding (P1 lever 7, E-091, D-127; off unless given): market (no
   // public money), cap_pdcp (gap grant capped at the Pittsburgh programme's average award), budget_pdcp (a five-year
   // budget the size of its committed awards) or full_gap (every gap closed: upper bound). Pennsylvania only (downtown
@@ -295,6 +305,7 @@ const SINGLE_STAIR_STATE_FIPS: Record<string, string> = { MT: "30", NH: "33", CO
 const MHL_PARAMS = "assumptions/levers/manufactured_housing.yaml"; // P1 lever 5 (E-087): read only with --manufactured
 const MH_SHIPMENTS = "validation/manufactured_shipments.json"; // Census MHS shipments to states (pipeline/mh_shipments.py)
 const MH_PLACEMENTS = "validation/manufactured_placements.json"; // Census MHS placements line (pipeline/mh_placements.py; E-088)
+const LIHTC_LINE = "validation/lihtc_expansion.json"; // federal LIHTC expansion line (pipeline/lihtc_expansion.py; E-116)
 const OC_PARAMS = "assumptions/levers/office_conversion.yaml"; // P1 lever 7 (E-091): read only with --office-conversion
 const OC_STOCK = "validation/office_stock.json"; // count and aggregate queries (pipeline/office_stock.py)
 const OC_RENTS = "validation/downtown_rents.json"; // ACS B25111 downtown rents behind oc_rent_month_* (pipeline/downtown_rents.py; E-092)
@@ -473,11 +484,24 @@ function shareMulti(rows: PermitRow[], lastYear: number): number {
 const fmt = (x: number) => Math.round(x).toLocaleString("en-US");
 const fmtRange = (r: Range) => `${fmt(r.p50)} (80% range ${fmt(r.p10)}–${fmt(r.p90)})`;
 const roundRange = (r: Range) => ({ p10: Math.round(r.p10), p50: Math.round(r.p50), p90: Math.round(r.p90) });
+/** E-108 (D-146): a rounded range plus the draws' quantiles p05-p95 in 5-point steps (same rounding), nested under
+ *  `quantiles` so the existing p10/p50/p90 fields are untouched. City (--place), scoring-year and state five-year
+ *  outputs (the quantities retrocasts are registered on). */
+const withQuantiles = <T extends object>(r: T, draws: ArrayLike<number>) => ({ ...r, quantiles: Object.fromEntries(Object.entries(quantiles(draws)).map(([k, v]) => [k, Math.round(v)])) });
+const roundQ = (draws: ArrayLike<number>) => withQuantiles(roundRange(range(draws)), draws);
+/** State five-year totals: quantiles only when the draws reproduce the published range (they do for every result whose
+ *  total is range(stateTotalDraws)); otherwise the range alone, as before. */
+const totalQ = (r: Range, draws: ArrayLike<number> | undefined) => {
+  const out = roundRange(r);
+  if (!draws || draws.length === 0) return out;
+  const q = withQuantiles(out, draws).quantiles;
+  return q.p10 === out.p10 && q.p50 === out.p50 && q.p90 === out.p90 ? { ...out, quantiles: q } : out;
+};
 const roundTo3 = (r: Range) => ({ p10: Number(r.p10.toFixed(3)), p50: Number(r.p50.toFixed(3)), p90: Number(r.p90.toFixed(3)) });
 const roundTo2 = (r: Range) => ({ p10: Number(r.p10.toFixed(2)), p50: Number(r.p50.toFixed(2)), p90: Number(r.p90.toFixed(2)) });
 const scenarioJson = (s: ScenarioResult & { currentLawAlone?: Range }) => ({
   scenario: s.scenario,
-  increment_vs_baseline: { by_year: s.state.byYear.map(roundRange), five_year_total: roundRange(s.state.total) },
+  increment_vs_baseline: { by_year: s.state.byYear.map(roundRange), five_year_total: totalQ(s.state.total, s.stateTotalDraws) },
   ...(s.currentLawAlone ? { current_law_alone_five_year: roundRange(s.currentLawAlone) } : {}),
   counties: s.counties.map((c) => ({ geoid: c.geoid, name: c.name, five_year_total: roundRange(c.total) })),
   notes: s.notes,
@@ -615,7 +639,7 @@ async function main(): Promise<void> {
   // E-045: costs vs values at mid-forecast, for the scenarios priced against a reference place (1 at the default drift).
   const costFactorMid = (1 + drift0 / 100) ** (conditionsFor(shift0, drift0).yearsToFirstReport + (v(base, "horizon_years") - 1) / 2);
 
-  type Over = Partial<{ fit: number; cap: number; damping: number; shift: number; drift: number; rangeErrors: (g: string) => Float64Array | undefined }>;
+  type Over = Partial<{ fit: number; cap: number; damping: number; shift: number; drift: number; rangeErrors: (g: string) => Float64Array | undefined; place: boolean }>;
   // Baseline range width from back-test errors by county type (E-036; validation/baseline_range_errors.json).
   const landForRange = new Map((await read<LandRow>("county_land_area", ["geoid", "land_sqmi"])).map((r) => [r.geoid, r.land_sqmi]));
   const rangeFile = existsSync(RANGE_ERRORS_PATH)
@@ -641,6 +665,17 @@ async function main(): Promise<void> {
   })();
   const anchorSetting = anchorParams ? { weight: anchorParams.weight, poolingK: anchorParams.pooling_k,
     drift: anchorParams.drift ? (g0: string) => anchorParams.drift![countyType(g0 === values.place ? values["place-county"]! : g0)] ?? 0 : undefined } : undefined;
+  // E-117 (D-150): city series (a --place run's own permit history) may carry their own anchor weight, set by the city
+  // series' out-of-sample evidence: "place" in the --baseline-anchor file, else anchor_weight_place in
+  // assumptions/baseline.yaml; absent = the county setting (as in E-105). Same mechanism; only the weight differs by family.
+  // A --baseline-anchor file without a "place" entry falls back to the yaml entry. Without any place weight, city series
+  // take the county weight with no share pull (pooling_k 0), as the back-test's --geography place does.
+  const anchorPlaceP = ((): { weight: number; pooling_k?: number } | undefined => {
+    const fromFile = values["baseline-anchor"] ? (JSON.parse(readFileSync(values["baseline-anchor"], "utf8")) as { place?: { weight: number; pooling_k?: number } }).place : undefined;
+    if (fromFile) return fromFile;
+    return base.parameters.some((q) => q.id === "anchor_weight_place") ? { weight: v(base, "anchor_weight_place") } : undefined;
+  })();
+  const anchorPlace = anchorSetting ? { ...anchorSetting, weight: anchorPlaceP?.weight ?? anchorSetting.weight, poolingK: anchorPlaceP?.pooling_k ?? 0 } : undefined;
   const centreSetting = ((): "mean" | "median" => {
     const c = values["baseline-centre"];
     if (c !== undefined) { if (c !== "mean" && c !== "median") throw new Error("--baseline-centre must be mean or median"); return c; }
@@ -660,7 +695,7 @@ async function main(): Promise<void> {
       persistence: rhoDist(fit === fit0 ? persistence.rho : estimatePersistence(inp, fit).rho),
       draws: D,
       seed,
-      rangeErrors: over.rangeErrors ?? rangeErrors, rangeIndependence: v(base, "range_independence"), anchor: anchorSetting, centre: centreSetting,
+      rangeErrors: over.rangeErrors ?? rangeErrors, rangeIndependence: v(base, "range_independence"), anchor: over.place ? anchorPlace : anchorSetting, centre: centreSetting,
     }, { keepCountyYearDraws: true });
     const mult = conditionMultipliers(conditionsFor(over.shift ?? shift0, over.drift ?? drift0), {
       shareNow: get(p, "share_penciling_now"), sigma: get(p, "yield_dispersion"), premium: get(p, "risk_premium_small_builder"),
@@ -1549,19 +1584,19 @@ async function main(): Promise<void> {
     if (!(s0! <= s1!) || idx.length !== s1! - s0! + 1) throw new Error(`--score-years ${values["score-years"]}: must lie within the forecast years ${years[0]}–${years.at(-1)}`);
     const sum = (perYear: Float64Array[]) => { const t = new Float64Array(draws); for (const h of idx) for (let d = 0; d < draws; d++) t[d]! += perYear[h]![d]!; return t; };
     const baseYear = years.map((_, h) => { const t = new Float64Array(draws); for (const c of baseline.countyYearDraws!) for (let d = 0; d < draws; d++) t[d]! += c[h]![d]!; return t; });
-    const inc = (r: ScenarioResult) => roundRange(range(sum(r.stateYearDraws!)));
+    const inc = (r: ScenarioResult) => roundQ(sum(r.stateYearDraws!));
     scoreYearsOut = {
       years: [s0, s1],
       note: `State totals over the scoring years, summed draw by draw. Scenario figures are increments over the baseline, net of substitution. adu_permits_gross: every ADU the benchmark adds, before substitution and after demand absorption${aduLawInForce(stateFips) ? " (excluding ADUs the state's current law produces alone, so not comparable with total ADU permit counts)" : ", comparable with ADU permit counts"}; adu_permits_gross_before_absorption: the same before demand absorption (report only). The baseline's range is calibrated to five-year errors, not to totals over these years.`,
-      baseline: roundRange(range(sum(baseYear))),
+      baseline: roundQ(sum(baseYear)),
       scenarios: {
-        adu_benchmark: { increment_net: inc(adu), adu_permits_gross: roundRange(range(sum(adu.grossStateYearDraws))), adu_permits_gross_before_absorption: roundRange(range(sum(adu.grossBeforeAbsorptionStateYearDraws))),
+        adu_benchmark: { increment_net: inc(adu), adu_permits_gross: roundQ(sum(adu.grossStateYearDraws)), adu_permits_gross_before_absorption: roundQ(sum(adu.grossBeforeAbsorptionStateYearDraws)),
           // D-101: towns as weighted shares of their counties' gross, summed draw by draw (only with --score-weights).
-          ...(adu.grossWeightedYearDraws ? { adu_permits_gross_weighted: { ...roundRange(range(sum(adu.grossWeightedYearDraws))), weights: Object.fromEntries(SCORE_WEIGHTS!) } } : {}) },
+          ...(adu.grossWeightedYearDraws ? { adu_permits_gross_weighted: { ...roundQ(sum(adu.grossWeightedYearDraws)), weights: Object.fromEntries(SCORE_WEIGHTS!) } } : {}) },
         // All-type comparator (D-076, E-054): the detached benchmark plus the other-types variant, gross, summed draw by
         // draw; only when the variant runs (as of a past date, only if the case's overlay sets the type shares).
-        ...(aduTypes.length ? { adu_all_types: { increment_net: roundRange(range(sum(years.map((_, h) => Float64Array.from({ length: draws }, (_, d) => adu.stateYearDraws![h]![d]! + aduTypes.reduce((t, r) => t + r.stateYearDraws![h]![d]!, 0)))))),
-          adu_permits_gross: roundRange(range(sum(years.map((_, h) => Float64Array.from({ length: draws }, (_, d) => adu.grossStateYearDraws[h]![d]! + aduTypes.reduce((t, r) => t + r.grossStateYearDraws[h]![d]!, 0)))))) } } : {}),
+        ...(aduTypes.length ? { adu_all_types: { increment_net: roundQ(sum(years.map((_, h) => Float64Array.from({ length: draws }, (_, d) => adu.stateYearDraws![h]![d]! + aduTypes.reduce((t, r) => t + r.stateYearDraws![h]![d]!, 0))))),
+          adu_permits_gross: roundQ(sum(years.map((_, h) => Float64Array.from({ length: draws }, (_, d) => adu.grossStateYearDraws[h]![d]! + aduTypes.reduce((t, r) => t + r.grossStateYearDraws[h]![d]!, 0))))) } } : {}),
         missing_middle_benchmark: { increment_net: inc(middle) }, parking_benchmark: { increment_net: inc(parking) },
         tod_benchmark: { increment_net: inc(tod) }, fee_benchmark: { increment_net: inc(fees) },
       },
@@ -1577,14 +1612,14 @@ async function main(): Promise<void> {
     const pin = alignCounties(prows.map((r) => ({ geoid: pg, name: r.place_name, year: Number(r.year), units: num(r.units_total) })), fit0);
     if (pin.input.counties.length === 0) throw new Error(`--place ${pg}: permit history has missing years ${pin.excluded[0]?.missingYears.join(", ")}`);
     if (pin.input.years[pin.input.years.length - 1] !== lastYear) throw new Error(`--place ${pg}: place history ends ${pin.input.years.at(-1)}, county data ${lastYear}`);
-    const pb = runBase(pin.input, draws, params);
+    const pb = runBase(pin.input, draws, params, { place: true });
     const pa = acs.get(pg), ca = acs.get(cg);
     if (!pa?.units_1_detached || !ca?.units_1_detached) throw new Error(`--place ${pg}: ACS single-family detached homes missing for the place or county`);
     const share = Math.min(1, pa.units_1_detached / ca.units_1_detached);
     const lotBased = (r: ScenarioResult) => {
       const inc = Float64Array.from(r.countyTotalDraws![ci]!, (x) => x * share);
       const withReform = Float64Array.from(inc, (x, d) => x + pb.stateTotalDraws[d]!);
-      return { increment_vs_baseline_five_year: roundRange(range(inc)), with_reform_five_year_total: roundRange(range(withReform)) };
+      return { increment_vs_baseline_five_year: roundQ(inc), with_reform_five_year_total: roundQ(withReform) };
     };
     // 2–4 unit buildings (--place-structure 2-4): the place's own 2–4 unit series as baseline; missing middle's gross
     // new-building units × the share; parking's uplift ratio in the county applied to the place's 2–4 unit baseline.
@@ -1597,7 +1632,7 @@ async function main(): Promise<void> {
       const p1Path = REFIT ? `${REFIT}/place_1_range_errors.json` : undefined;
       const p1 = p1Path && existsSync(p1Path) ? Float64Array.from((JSON.parse(readFileSync(p1Path, "utf8")) as { by_type: { place_1: { errors: number[] } } }).by_type.place_1.errors) : undefined;
       if (asOf && !p1) throw new Error(`--place-structure 1 as of a past date needs ${p1Path} (python -m pipeline.retrocast refit <case>)`);
-      const sb = runBase(sin.input, draws, params, p1 ? { rangeErrors: () => p1 } : {});
+      const sb = runBase(sin.input, draws, params, p1 ? { rangeErrors: () => p1, place: true } : { place: true });
       const lsGross = Float64Array.from(lotSize!.grossNetOfSubstitutionCountyTotalDraws[ci]!, (x) => x * share);
       const lsGrossAll = Float64Array.from(lotSize!.grossCountyTotalDraws[ci]!, (x) => x * share);
       const withReform = Float64Array.from({ length: draws }, (_, d) => sb.stateTotalDraws[d]! + lsGross[d]!);
@@ -1605,11 +1640,11 @@ async function main(): Promise<void> {
         structure: "units in 1-unit buildings (BPS units_1: detached homes and attached homes on their own lots)",
         baseline_range_basis: p1 ? "back-test errors of other cities' 1-unit series (refit)" : "county-type errors (no city back-test in this run)",
         note: "BPS counts new buildings only; a small-lot home (detached, or a townhouse separated by a ground-to-roof wall) is a 1-unit building. The house each split lot replaces is a demolition, not netted from permits.",
-        baseline_five_year_total: roundRange(sb.state.total),
-        min_lot_size_gross_homes_added: { ...roundRange(range(lsGross)), note: "homes in the new small-lot buildings, less those built anyway (already in the baseline); this enters the with-reform total" },
-        min_lot_size_gross_homes_all: roundRange(range(lsGrossAll)),
+        baseline_five_year_total: withQuantiles(roundRange(sb.state.total), sb.stateTotalDraws),
+        min_lot_size_gross_homes_added: { ...roundQ(lsGross), note: "homes in the new small-lot buildings, less those built anyway (already in the baseline); this enters the with-reform total" },
+        min_lot_size_gross_homes_all: roundQ(lsGrossAll),
         components_in_with_reform: ["lot_size"],
-        with_reform_five_year_total: roundRange(range(withReform)),
+        with_reform_five_year_total: roundQ(withReform),
       };
     } else if (values["place-structure"]) {
       const sin = alignCounties(prows.map((r) => ({ geoid: pg, name: r.place_name, year: Number(r.year), units: (num(r.units_2) ?? 0) + (num(r.units_34) ?? 0) })), fit0);
@@ -1617,7 +1652,7 @@ async function main(): Promise<void> {
       const p24Path = REFIT ? `${REFIT}/place_2_4_range_errors.json` : undefined;
       const p24 = p24Path && existsSync(p24Path) ? Float64Array.from((JSON.parse(readFileSync(p24Path, "utf8")) as { by_type: { place_2_4: { errors: number[] } } }).by_type.place_2_4.errors) : undefined;
       if (asOf && !p24) throw new Error(`--place-structure as of a past date needs ${p24Path} (python -m pipeline.retrocast refit <case>)`);
-      const sb = runBase(sin.input, draws, params, p24 ? { rangeErrors: () => p24 } : {});
+      const sb = runBase(sin.input, draws, params, p24 ? { rangeErrors: () => p24, place: true } : { place: true });
       const countyBase = Float64Array.from({ length: draws }, (_, d) => baseline.countyYearDraws![ci]!.reduce((t, y) => t + y[d]!, 0));
       const share2 = contexts[ci]!.shareMultiUnit;
       // Units in the new buildings, less the projects that would have happened anyway (already in the fitted baseline).
@@ -1653,8 +1688,8 @@ async function main(): Promise<void> {
         placeScoreYears = {
           years: [s0, s1], label: "directional",
           note: `City totals over ${s0}–${s1}, summed draw by draw: a sub-window of the five-year forecast. The ranges are calibrated to five-year totals (back-test errors), not to totals over these years, so a score on them shows direction and rough size only (D-102).`,
-          baseline: roundRange(range(sbS)), missing_middle_gross_units_added: roundRange(range(mmS)), parking_uplift_units: roundRange(range(pkPlace)),
-          with_reform_total: roundRange(range(wrS)),
+          baseline: roundQ(sbS), missing_middle_gross_units_added: roundQ(mmS), parking_uplift_units: roundQ(pkPlace),
+          with_reform_total: roundQ(wrS),
         };
       }
       structureOut = {
@@ -1662,13 +1697,13 @@ async function main(): Promise<void> {
         structure: "units in 2–4 unit buildings (BPS units_2 + units_34)",
         baseline_range_basis: p24 ? "back-test errors of other cities' 2–4 unit series (refit)" : "county-type errors (no city back-test in this run)",
         note: "BPS counts units in new buildings only: units created inside or added onto existing structures are excluded (Census BPS definitions), and the missing-middle benchmark models new buildings too.",
-        baseline_five_year_total: roundRange(sb.state.total),
-        missing_middle_gross_units_added: { ...roundRange(range(mmGross)), note: "units in the new buildings, less those built anyway (already in the baseline); this enters the with-reform total" },
-        missing_middle_gross_units_all: roundRange(range(mmGrossAll)),
+        baseline_five_year_total: withQuantiles(roundRange(sb.state.total), sb.stateTotalDraws),
+        missing_middle_gross_units_added: { ...roundQ(mmGross), note: "units in the new buildings, less those built anyway (already in the baseline); this enters the with-reform total" },
+        missing_middle_gross_units_all: roundQ(mmGrossAll),
         known_limits: "missing middle prices its projects with today's required parking (understates the bundle with the 2021 parking change); fees use the benchmark's Pennsylvania-based figures",
-        parking_uplift_units: roundRange(range(parkingPlace)),
+        parking_uplift_units: roundQ(parkingPlace),
         components_in_with_reform: [...comps],
-        with_reform_five_year_total: roundRange(range(withReform)),
+        with_reform_five_year_total: roundQ(withReform),
       };
     }
     placeOut = {
@@ -1679,7 +1714,7 @@ async function main(): Promise<void> {
       method: (PLACE_OTHER_COUNTIES.length ? `Assumes the place's homes follow its primary county ${cg} (${(PLACE_PRIMARY_SHARE! * 100).toFixed(1)}% of the city's homes; other counties ${PLACE_OTHER_COUNTIES.join(", ")}, case file: place.primary_county).` : "Assumes the place lies in one county (case file: place.single_county).") + " City baseline from the place's own BPS permit history (same fit window, start level, damping and shock cap as counties; the state's persistence; range width of its county's type). Lot-based scenarios (ADU, missing middle) = the county's increment × the place's share of the county's single-family detached homes (ACS). Transit, parking and fee scenarios are not split to places.",
       share_of_county_sf_detached: Number(share.toFixed(4)),
       history_years: [pin.input.years[0], lastYear],
-      baseline: { recent_annual_mean: Math.round(pb.state.recentAnnualMean), by_year: pb.state.byYear.map(roundRange), five_year_total: roundRange(pb.state.total) },
+      baseline: { recent_annual_mean: Math.round(pb.state.recentAnnualMean), by_year: pb.state.byYear.map(roundRange), five_year_total: withQuantiles(roundRange(pb.state.total), pb.stateTotalDraws) },
       scenarios: { adu_benchmark: lotBased(adu), missing_middle_benchmark: lotBased(middle), ...(lotSize ? { min_lot_size: lotBased(lotSize) } : {}) },
     };
   }
@@ -1861,6 +1896,33 @@ async function main(): Promise<void> {
     return { state, county: splitByShare(state, mobileShare), row, pl, b };
   })() : undefined;
   if (placed) mark("manufactured homes placed");
+  // Federal LIHTC expansion (E-116, D-149; not adopted, --lihtc-line only): current law from 2026 (Pub. L. 119-21
+  // sec. 70422), a separate labelled line beside net homes. Its own random stream; reads the permit draws only to report a separate total, never changes them.
+  // Not adopted (D-149): only with --lihtc-line, and only with a locally built input file.
+  const LIHTC_FILE = values["lihtc-line-file"] ?? LIHTC_LINE;
+  if (values["lihtc-line-file"] && !values["lihtc-line"]) throw new Error("--lihtc-line-file needs --lihtc-line");
+  if (values["lihtc-line"] && (asOf || !existsSync(LIHTC_FILE))) throw new Error(`--lihtc-line: needs a state run (not --as-of) and ${LIHTC_FILE} (uv run python -m pipeline.lihtc_expansion; E-116, not adopted)`);
+  const LIHTC_ON = Boolean(values["lihtc-line"]);
+  const lihtc = LIHTC_ON ? (() => {
+    type LihtcFile = { label: string; method: string; retrieved: string; sources: Record<string, unknown>;
+      states: Record<string, { added_credits_per_year: number; ln_credits_per_home_2025: number; credits_per_home_2025_central: number; ln_credits_per_home_sd: number;
+        growth: number; growth_sd: number; lag9: number[]; lag4: number[]; bond_homes_per_year: number; bond_uptake: { min: number; mode: number; max: number; basis: string };
+        allocated_homes_per_year_central_2026: number; county_share: Record<string, number> }> };
+    const f = JSON.parse(readFileSync(LIHTC_FILE, "utf8")) as LihtcFile;
+    const row = f.states[stateFips];
+    if (!row) throw new Error(`${LIHTC_FILE}: no row for state ${stateFips}`);
+    const st: LihtcState = { addedCreditsPerYear: row.added_credits_per_year, lnCreditsPerHome2025: row.ln_credits_per_home_2025, lnCreditsPerHomeSd: row.ln_credits_per_home_sd,
+      growth: row.growth, growthSd: row.growth_sd, lag9: row.lag9, lag4: row.lag4, bondHomesPerYear: row.bond_homes_per_year,
+      bondUptake: { min: row.bond_uptake.min, mode: row.bond_uptake.mode, max: row.bond_uptake.max } };
+    const r = lihtcDraws(st, years, draws, seed);
+    // Counties by their share of the state's LIHTC new-construction homes placed in service 2007-2019 (HUD, 2010 county codes); if no run
+    // county matches (e.g. Connecticut's planning regions), by the counties' baseline medians.
+    let shares = contexts.map((c) => row.county_share[c.geoid] ?? 0);
+    const matched = shares.reduce((a, x) => a + x, 0);
+    if (!(matched > 0)) shares = contexts.map((_, i) => (baseline.countyTotalDraws ? range(baseline.countyTotalDraws[i]!).p50 : 0));
+    return { ...r, county: splitByShare(r.total, shares), row, f, matchedShare: matched };
+  })() : undefined;
+  if (lihtc) mark("federal LIHTC expansion line");
   // Office-to-residential conversion (E-091, D-127): off unless --office-conversion names a variant. Pennsylvania only;
   // other states get a "not estimated" block. Its own parameter draws (per-parameter streams), so no other draw changes.
   const officeConv = OCV ? (() => {
@@ -2230,7 +2292,7 @@ async function main(): Promise<void> {
   const drawFlags = (values.draws ? ` --draws ${draws}` : "") + (values["sensitivity-draws"] ? ` --sensitivity-draws ${SENSITIVITY_DRAWS}` : "") + pins.map(([id, x]) => ` --set ${id}=${x}`).join("") + (values["demand-shock"] ? ` --demand-shock ${values["demand-shock"]}` : "") + (values["credit-shock"] ? ` --credit-shock ${values["credit-shock"]}` : "")
     + (asOf ? ` --as-of ${asOf.as_of_date} --data-dir ${relative(process.cwd(), resolve(DATA))} --refit ${relative(process.cwd(), resolve(REFIT!))}` : REFIT ? ` --refit ${relative(process.cwd(), resolve(REFIT))}` : "") + (values.place ? ` --place ${values.place} --place-county ${values["place-county"]}` : "") + (PLACE_OTHER_COUNTIES.length ? ` --place-other-counties ${PLACE_OTHER_COUNTIES.join(",")} --place-primary-share ${values["place-primary-share"]}` : "")
     + (values["place-structure"] ? ` --place-structure ${values["place-structure"]}` : "") + (values["place-components"] !== "missing_middle,parking" ? ` --place-components ${values["place-components"]}` : "") + (values["score-years"] ? ` --score-years ${values["score-years"]}` : "") + (values["score-weights"] ? ` --score-weights ${values["score-weights"]}` : "") + (values.overlay !== "overlay.yaml" ? ` --overlay ${values.overlay}` : "")
-    + (values["lot-size"] ? ` --lot-size ${values["lot-size"]}` : "") + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "") + (CBR ? ` --commercial-by-right ${CBR}` : "") + (LSC ? ` --lot-size-cap ${LSC}` : "") + (ACL ? ` --approval-clock ${ACL}` : "") + (SST ? ` --single-stair ${SST}` : "") + (MHL ? ` --manufactured ${MHL}` : "") + (values["without-placements-line"] ? " --without-placements-line" : "") + (OCV ? ` --office-conversion ${OCV}` : "") + (OCV && OCL.length ? ` --office-conversion-layers ${OCL.join(",")}` : "") + (values["baseline-anchor"] ? ` --baseline-anchor ${values["baseline-anchor"]}` : "") + (values["baseline-centre"] ? ` --baseline-centre ${values["baseline-centre"]}` : "") + (values["lot-state-pooling"] ? ` --lot-state-pooling ${values["lot-state-pooling"]}` : "");
+    + (values["lot-size"] ? ` --lot-size ${values["lot-size"]}` : "") + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "") + (CBR ? ` --commercial-by-right ${CBR}` : "") + (LSC ? ` --lot-size-cap ${LSC}` : "") + (ACL ? ` --approval-clock ${ACL}` : "") + (SST ? ` --single-stair ${SST}` : "") + (MHL ? ` --manufactured ${MHL}` : "") + (values["without-placements-line"] ? " --without-placements-line" : "") + (LIHTC_ON ? ` --lihtc-line${values["lihtc-line-file"] ? ` --lihtc-line-file ${values["lihtc-line-file"]}` : ""}` : "") + (OCV ? ` --office-conversion ${OCV}` : "") + (OCV && OCL.length ? ` --office-conversion-layers ${OCL.join(",")}` : "") + (values["baseline-anchor"] ? ` --baseline-anchor ${values["baseline-anchor"]}` : "") + (values["baseline-centre"] ? ` --baseline-centre ${values["baseline-centre"]}` : "") + (values["lot-state-pooling"] ? ` --lot-state-pooling ${values["lot-state-pooling"]}` : "");
   runId.update(drawFlags);
   const command = asOf
     ? `make setup && uv run python -m pipeline.retrocast build ${asOf.case_id} && node cli/run.ts --state ${stateFips}${drawFlags}`
@@ -2245,6 +2307,7 @@ async function main(): Promise<void> {
   if (values["baseline-centre"]) runId.update(`centre:${values["baseline-centre"]}`); // E-115 centre what-if
   if (values["lot-state-pooling"]) runId.update(`lot-state-pooling:${values["lot-state-pooling"]}`); // E-119 what-if
   if (PLACEMENTS_ON || MHL === "road301") runId.update(readFileSync(MH_PLACEMENTS)); // the placements line (E-088) and the chassis base (E-090)
+  if (LIHTC_ON) runId.update(readFileSync(LIHTC_FILE)); // the federal LIHTC expansion line (E-116)
   if (REFIT && existsSync(`${REFIT}/place_2_4_range_errors.json`)) runId.update(readFileSync(`${REFIT}/place_2_4_range_errors.json`));
   if (REFIT && values["place-structure"] === "1" && existsSync(`${REFIT}/place_1_range_errors.json`)) runId.update(readFileSync(`${REFIT}/place_1_range_errors.json`));
   const id = runId.digest("hex").slice(0, 12);
@@ -2472,7 +2535,7 @@ async function main(): Promise<void> {
     baseline: {
       recent_annual_mean: Math.round(baseline.state.recentAnnualMean),
       by_year: baseline.state.byYear.map(roundRange),
-      five_year_total: roundRange(baseline.state.total),
+      five_year_total: totalQ(baseline.state.total, baseline.stateTotalDraws),
       counties: baseline.counties.map((c) => ({ geoid: c.geoid, name: c.name, recent_annual_mean: Math.round(c.recentAnnualMean), five_year_total: roundRange(c.total), by_year: c.byYear.map(roundRange) })),
     },
     scenarios: [
@@ -2535,6 +2598,24 @@ async function main(): Promise<void> {
             ? { variant: mfd.variant, note: "modular homes are in building-permit counts (Census BPS); not added to this line" }
             : { variant: mfd.variant, not_in_permit_counts: true, five_year: roundRange(mfd.state.total),
                 total_with_manufactured_homes_placed_and_lever: roundRange(range(addDraws(addDraws(netHomesDraws, placed.state), mfd.stateTotalDraws))) } } : {}),
+        } : {}),
+        // E-116 (D-149): the federal LIHTC expansion, a separate labelled line; "total" and "new_permitted" never include it.
+        ...(lihtc ? {
+          federal_lihtc_expansion_current_law_from_2026: {
+            label: lihtc.f.label,
+            definition: "homes added by the 2025 federal tax law's housing-credit changes (Pub. L. 119-21 sec. 70422; current law from 2026), counted when placed in service; NOT in the permit baseline and never added to new_permitted or total. Gross: homes the added credits finance, not net of homes that would have been built anyway",
+            five_year: roundRange(range(lihtc.total)),
+            by_year: Object.fromEntries(years.map((y, i) => [String(y), roundRange(range(lihtc.byYear[i]!))])),
+            nine_percent_credits: { basis: "statute (26 U.S.C. 42(h)(3)(C)(ii), (I); Rev. Proc. 2025-32) and HUD LIHTC database", five_year: roundRange(range(lihtc.ninePercent)),
+              added_credits_per_year: Math.round(lihtc.row.added_credits_per_year), credits_per_home_2025_central: Math.round(lihtc.row.credits_per_home_2025_central),
+              allocated_homes_per_year_central_2026: lihtc.row.allocated_homes_per_year_central_2026 },
+            four_percent_bond_test: { basis: "judgment (no published estimate the repo may use): bond-financed new-construction LIHTC homes a year × uptake", five_year: roundRange(range(lihtc.bondTest)),
+              bond_homes_per_year_2015_2019: lihtc.row.bond_homes_per_year, uptake: lihtc.row.bond_uptake },
+            county_key_matched_share: Number(lihtc.matchedShare.toFixed(3)),
+            method: lihtc.f.method, source_file: LIHTC_FILE, sources: lihtc.f.sources, retrieved: lihtc.f.retrieved,
+            limits: "Gross of crowd-out (some credit-financed homes would be built anyway; leans over); counted when placed in service, about two years after allocation, so the first years are small and homes permitted in the window but finished after it are left out (leans under on a permit basis); added credits held at the 2026 amount (indexing after 2026 not encoded); only the per-capita / small-state part of the ceiling (no carryovers or returned credits); the 4% bond-test component is judgment; credits per home carried from 2016 by a materials price index plus a judgment term for labour and land; independent of the permit draws (no correlation modeled)",
+          },
+          total_with_federal_lihtc_expansion: roundRange(range(addDraws(netHomesDraws, lihtc.total))),
         } : {}) },
       ...(oc && ocHomes ? { homes_from_office_conversion_not_new_construction_permits: {
         definition: "homes in office-to-residential conversions started (E-091, E-092, --office-conversion); not new-construction permits and never added to new_permitted or total",
@@ -2551,6 +2632,7 @@ async function main(): Promise<void> {
         long_term_vacant_change_per_year: Math.round(r.vacantChangePerYear), vacant_returned_per_year_net: roundRange(range(r.netVacantReturnsPerYear)),
         share_where_rehab_pays: roundTo2(range(r.rehabPaysShare)),
         ...(placed ? { manufactured_homes_placed_five_year_not_in_permit_counts: roundRange(range(placed.county[i]!)) } : {}),
+        ...(lihtc ? { federal_lihtc_expansion_five_year_not_in_permit_baseline: roundRange(range(lihtc.county[i]!)) } : {}),
       })),
     },
     demographics: {
@@ -2667,6 +2749,7 @@ async function main(): Promise<void> {
       ? `    ${mfd.variant} adds modular homes, which are in permit counts: not added to this line.`
       : `    + ${mfd.variant} increment (manufactured homes, not in permit counts) ${fmtRange(mfd.state.total)}; with it = ${fmtRange(range(addDraws(addDraws(netHomesDraws, placed.state), mfd.stateTotalDraws)))}.`);
   }
+  if (lihtc) console.log(`  Federal LIHTC expansion (current law from 2026; added credit-financed homes placed in service ${y0}–${y1}, not in the permit baseline) ${fmtRange(range(lihtc.total))}; net homes with it = ${fmtRange(range(addDraws(netHomesDraws, lihtc.total)))}.`);
   if (oc && ocHomes) console.log(`  Homes from office conversion ${y0}–${y1} (not new-construction permits; ${oc.variant}) ${fmtRange(range(ocHomes))}; net homes with them = ${fmtRange(range(addDraws(netHomesDraws, ocHomes)))}.`);
   console.log(`  Homes reaching the market for new households (adds ${fmtRange(range(releaseStateDraws))} released by older owners — turnover, not net additions) = ${fmtRange(range(toMarketDraws))}.`);
   const short = demoCounties.filter((c) => c.balance_2027_2031.reading.startsWith("shortage")).length;

@@ -40,9 +40,9 @@ REFERENCE_SHA256 = {
 
 # The published file itself is pinned: `compare` reads the reference with `git show HEAD:`, so after a checkout or a
 # commit HEAD could hold the regenerated file and the comparison would test the file against itself. It fails instead
-# if HEAD's copy is not this one (SHA-256 of the file content; git blob b27e3371668c23a0234ace96a0a186d6bd69d045,
-# the same content at commit fe9aaed).
-PUBLISHED_SHA256 = "6857003491a70dc311a7f0e44bf6bacdd7679863d9d96f8b0a714364da7e977e"
+# if HEAD's copy is not this one (SHA-256 of the file content; git blob f6ff34643f620b3df38c3508c09eafdea394f505,
+# regenerated under E-117, D-150; before it: b27e3371668c23a0234ace96a0a186d6bd69d045 at commit fe9aaed).
+PUBLISHED_SHA256 = "0bdf22abc66e048234d256b462295f24dc87f358c335432da8ee898750c77411"
 
 # Absolute tolerances when the input hashes differ (with identical hashes every number should match exactly).
 # Paired differences are on the scale of their metric: log error (0.003) or interval score (0.03, as for the level).
