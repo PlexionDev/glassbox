@@ -18,6 +18,7 @@ Method: Standard library plus PyYAML. Opens no connection itself (only pipeline/
 from __future__ import annotations
 
 import atexit
+import fcntl
 import contextlib
 import contextvars
 import datetime as dt
@@ -122,7 +123,8 @@ def set_override(reason: str | None) -> None:
 
 
 _source: contextvars.ContextVar[str | None] = contextvars.ContextVar("glassbox_bandwidth_source", default=None)
-_SKIP_MODULES = ("pipeline.http", "pipeline.bandwidth", "contextlib", "urllib", "http.", "io", "_io", "json", "zipfile")
+_SKIP_MODULES = ("pipeline.http", "pipeline.bandwidth", "contextlib", "urllib.", "http.", "json.", "zipfile")
+_SKIP_EXACT = {"io", "_io", "json", "urllib", "zipfile", "threading", "concurrent.futures.thread"}
 
 
 @contextlib.contextmanager
@@ -142,7 +144,7 @@ def current_source() -> str:
     f = sys._getframe(1)
     while f is not None:
         mod = f.f_globals.get("__name__", "")
-        if not mod.startswith(_SKIP_MODULES):
+        if mod not in _SKIP_EXACT and not mod.startswith(_SKIP_MODULES):
             return mod
         f = f.f_back
     return "unknown"
@@ -201,10 +203,11 @@ class Meter:
             delta = self.run_bytes - self.flushed
             if delta <= 0:
                 return
-            led = self._ledger()
-            m = led["months"].setdefault(self.month(), {"bytes": 0})
-            m["bytes"] = int(m["bytes"]) + delta
-            _write_json(self.ledger_path, led)
+            with _file_lock(self.state_dir):
+                led = self._ledger()
+                m = led["months"].setdefault(self.month(), {"bytes": 0})
+                m["bytes"] = int(m["bytes"]) + delta
+                _write_json(self.ledger_path, led)
             self.flushed += delta
 
     # --- limits -----------------------------------------------------------------------------------------------
@@ -243,7 +246,14 @@ class Meter:
                                                       f"not fetching {url}. Raise per_run_max_bytes in pipeline/bandwidth.yaml.")
 
     def acquire(self, url: str):
-        """A concurrency slot, then the per-host politeness gap. Returns an idempotent release()."""
+        """The per-host politeness gap, then a concurrency slot. Returns an idempotent release()."""
+        host, gap = urlparse(url).netloc, float(self.cfg["per_host_min_interval_s"] or 0)
+        with self.lock:  # the per-host gap is waited out before taking a slot, so a sleeping request holds none
+            now = time.monotonic()
+            start = max(now, self.next_start.get(host, 0.0))
+            self.next_start[host] = start + gap
+        if start > now:
+            time.sleep(start - now)
         if not self.slots.acquire(timeout=self.cfg["slot_wait_timeout_s"]):
             raise BandwidthStop(f"no download slot free after {self.cfg['slot_wait_timeout_s']} s for {url} "
                                 f"(max_concurrent_downloads={self.cfg['max_concurrent_downloads']}); a response was not closed")
@@ -254,13 +264,6 @@ class Meter:
                 done.set()
                 self.slots.release()
 
-        host, gap = urlparse(url).netloc, float(self.cfg["per_host_min_interval_s"] or 0)
-        with self.lock:
-            now = time.monotonic()
-            start = max(now, self.next_start.get(host, 0.0))
-            self.next_start[host] = start + gap
-        if start > now:
-            time.sleep(start - now)
         return release
 
     def check_size(self, url: str, src: str, size: int | None, already: int = 0) -> None:
@@ -302,6 +305,11 @@ class Meter:
             raise self._refuse(CapExceeded, url, src, f"per-run cap of {human(run_cap)} passed while downloading {url}; stopped.")
         if wait > 0:
             time.sleep(wait)
+
+    def count_request(self, url: str, src: str) -> None:
+        """A request that delivered no counted body (an error status, or closed before reading)."""
+        with self.lock:
+            self.row(src, url)["requests"] += 1
 
     def note(self, kind: str, url: str, src: str, saved: int = 0) -> None:
         """kind: skipped (304), unchanged (same SHA-256 as the file on disk), resumed (saved = bytes not re-fetched)."""
@@ -380,6 +388,18 @@ class Meter:
 _vlock = threading.Lock()
 
 
+@contextlib.contextmanager
+def _file_lock(state_dir: Path):
+    """An exclusive lock across processes (make -j, parallel scripts) around a read-modify-write of the state files."""
+    state_dir.mkdir(parents=True, exist_ok=True)
+    with (state_dir / ".lock").open("a") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(f, fcntl.LOCK_UN)
+
+
 def _write_json(path: Path, obj: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(f"{path.name}.{os.getpid()}.{threading.get_ident()}.tmp")
@@ -402,7 +422,7 @@ def validators(dest: Path) -> dict:
 
 
 def set_validators(dest: Path, entry: dict | None) -> None:
-    with _vlock:
+    with _vlock, _file_lock(meter().state_dir):
         p = _validators_path()
         try:
             allv = json.loads(p.read_text())

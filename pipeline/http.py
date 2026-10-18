@@ -96,6 +96,10 @@ def open_url(url: str, *, timeout: float, extra_headers: dict[str, str] | None =
         else:
             resp = urllib.request.build_opener(_NoRedirect).open(req, timeout=timeout)
         return _Metered(resp, url, src, meter, release)
+    except urllib.error.HTTPError:
+        release()
+        meter.count_request(url, src)  # 304, 404, a refused redirect: a request, with no body counted
+        raise
     except BaseException:
         release()
         raise
@@ -121,12 +125,12 @@ class _Metered:
 
     def _count(self, n: int) -> None:
         self._got += n
+        first, self._first = self._first, False
         try:
-            self._meter.add(self._url, self._src, n, self._got, self._first)
+            self._meter.add(self._url, self._src, n, self._got, first)
         except bandwidth.BandwidthStop:
             self.close()
             raise
-        self._first = False
 
     def read(self, n: int | None = -1) -> bytes:
         if n is None or n < 0:  # whole body, in chunks so a cap stops it part way
@@ -159,16 +163,21 @@ class _Metered:
             yield line
 
     def _finish(self) -> None:
-        if self._first:  # a body-less response (HEAD-like, empty file) is still a request
-            self._count(0)
-        self._release()
-        self._meter.flush()
+        try:
+            if self._first:  # a response closed before any read (refused, or body-less) is still a request
+                self._first = False
+                self._meter.count_request(self._url, self._src)
+        finally:
+            self._release()
+            self._meter.flush()
 
     def close(self) -> None:
         if not self._closed:
             self._closed = True
-            self._finish()
-            self._resp.close()
+            try:
+                self._finish()
+            finally:
+                self._resp.close()
 
     def __enter__(self):
         return self
@@ -241,7 +250,8 @@ def _server_sha256(hdrs) -> str | None:
             k, _, v = part.strip().partition("=")
             if k.lower() == "sha-256" and v:
                 try:
-                    return base64.b64decode(v.strip().strip(":")).hex()
+                    digest = base64.b64decode(v.strip().strip(":"), validate=True)
+                    return digest.hex() if len(digest) == 32 else None
                 except ValueError:
                     return None
     return None
@@ -264,12 +274,19 @@ def download(url: str, dest: Path, retries: int = 4, timeout_s: int = 120, post_
     stored = bandwidth.validators(dest) if plain_get else {}
     if stored.get("url") != url:
         stored = {}
-    old_sha = sha256_of(dest) if dest.exists() else None
+    hashed: dict[str, str | None] = {}
+
+    def old_sha() -> str | None:  # the file on disk, hashed only when needed (some are 0.6 GB)
+        if "sha" not in hashed:
+            hashed["sha"] = sha256_of(dest) if dest.exists() else None
+        return hashed["sha"]
+
     cond: dict[str, str] = {}
-    if plain_get and cfg["conditional_get"] and old_sha and stored.get("sha256") == old_sha:
-        if stored.get("etag"):
+    if plain_get and cfg["conditional_get"] and stored.get("sha256") and dest.exists() \
+            and dest.stat().st_size == stored.get("bytes") and old_sha() == stored["sha256"]:
+        if stored.get("etag"):  # the ETag is exact; Last-Modified (whole seconds) only when there is no ETag
             cond["If-None-Match"] = stored["etag"]
-        if stored.get("last_modified"):
+        elif stored.get("last_modified"):
             cond["If-Modified-Since"] = stored["last_modified"]
     extra, body = None, None
     if post_json is not None:
@@ -289,6 +306,8 @@ def download(url: str, dest: Path, retries: int = 4, timeout_s: int = 120, post_
             with open_url(url, timeout=timeout_s, extra_headers=hdrs or None, data=body, context=context) as resp:
                 rng = re.match(r"bytes (\d+)-\d+/(\d+)", resp.headers.get("Content-Range") or "")
                 resumed = resp.status == 206 and offset and rng and int(rng.group(1)) == offset
+                if resp.status == 206 and not offset:
+                    raise RuntimeError(f"{url}: partial response (206) to a request for the whole file")
                 if resp.status == 206 and not resumed:  # not the range we asked for: drop the .part, start over
                     tmp.unlink(missing_ok=True)
                     stored.pop("partial", None)
@@ -324,8 +343,12 @@ def download(url: str, dest: Path, retries: int = 4, timeout_s: int = 120, post_
                 meter.note("skipped", url, src, saved=dest.stat().st_size)
                 bandwidth.set_validators(dest, {k: v for k, v in stored.items() if k != "partial"}
                                          | {"checked_at": _now()})
-                return {"url": url, "bytes": dest.stat().st_size, "sha256": old_sha}
+                return {"url": url, "bytes": dest.stat().st_size, "sha256": old_sha()}
             if exc.code == 416 and offset:
+                whole = re.match(r"bytes \*/(\d+)", (exc.headers.get("Content-Range") if exc.headers else None) or "")
+                if whole and int(whole.group(1)) == offset:  # the .part was already complete (stopped before its rename)
+                    size, new_sha = offset, sha256_of(tmp)
+                    break
                 tmp.unlink(missing_ok=True)  # the .part no longer fits the server's file; start over
                 stored.pop("partial", None)
                 continue
@@ -342,7 +365,7 @@ def download(url: str, dest: Path, retries: int = 4, timeout_s: int = 120, post_
             raise RuntimeError(f"{url}: {exc}") from exc
     else:
         raise RuntimeError(f"{url}: no complete download after {retries + 1} attempts")
-    if new_sha == old_sha:
+    if dest.exists() and dest.stat().st_size == size and new_sha == old_sha():
         tmp.unlink()  # identical bytes: leave the file (and its timestamp) as it was
         meter.note("unchanged", url, src)
     else:

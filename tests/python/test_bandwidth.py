@@ -208,7 +208,7 @@ def test_conditional_get_skips_an_unchanged_file_and_fetches_a_changed_one(srv, 
     assert first["sha256"] == hashlib.sha256(BIG).hexdigest() and "if-none-match" not in srv.seen[-1]
     mtime = dest.stat().st_mtime_ns
     again = http.download(url, dest)
-    assert srv.seen[-1]["if-none-match"] == '"v1"' and srv.seen[-1]["if-modified-since"].startswith("Mon, 05 Oct")
+    assert srv.seen[-1]["if-none-match"] == '"v1"' and "if-modified-since" not in srv.seen[-1]  # the ETag is exact
     assert again == first and dest.stat().st_mtime_ns == mtime
     rep = bandwidth.meter().report()
     assert rep["totals"]["files_skipped"] == 1 and rep["totals"]["bytes_skipped"] == len(BIG)
@@ -363,3 +363,58 @@ def test_every_response_frees_its_slot(srv, tmp_path):
     with pytest.raises(urllib.error.HTTPError):  # a 304 raised by the opener also frees it
         http.open_url("https://a.test/s", timeout=5, extra_headers={"If-None-Match": '"none"'})
     assert http.fetch_bytes("https://a.test/s") == b"s"
+
+
+def test_last_modified_alone_is_used_when_there_is_no_etag(srv, tmp_path):
+    url, dest = "https://a.test/lm.csv", tmp_path / "lm.csv"
+    srv.put(url, b"x,y\n", last_modified="Tue, 06 Oct 2026 08:00:00 GMT")
+    http.download(url, dest)
+    http.download(url, dest)
+    assert srv.seen[-1]["if-modified-since"] == "Tue, 06 Oct 2026 08:00:00 GMT"
+    assert bandwidth.meter().report()["totals"]["files_skipped"] == 1
+
+
+def test_a_cap_hit_on_the_first_chunk_frees_the_slot_and_counts_once(srv, tmp_path):
+    bandwidth.configure(cfg(per_run_max_bytes=100, max_concurrent_downloads=1, slot_wait_timeout_s=1), tmp_path / "bw")
+    srv.put("https://a.test/nolen", b"z" * 500, length=False)
+    with pytest.raises(bandwidth.CapExceeded):
+        http.fetch_bytes("https://a.test/nolen")
+    m = bandwidth.meter()
+    assert m.slots.acquire(blocking=False)  # the slot was released
+    m.slots.release()
+    t = m.report()["totals"]
+    assert t["requests"] == 1 and t["refused"] == 1
+
+
+def test_a_complete_part_file_is_finished_not_fetched_again(srv, tmp_path, monkeypatch):
+    url, dest = "https://a.test/done.bin", tmp_path / "done.bin"
+    srv.put(url, BIG, etag='"d1"')
+    (tmp_path / "done.bin.part").write_bytes(BIG)  # stopped after writing, before the rename
+    bandwidth.set_validators(dest, {"url": url, "partial": {"etag": '"d1"', "last_modified": None, "total": len(BIG)}})
+    real = srv.__call__
+
+    def full_range(req, timeout=None, context=None):
+        if req.get_header("Range"):
+            hdrs = httpclient.HTTPMessage()
+            hdrs["Content-Range"] = f"bytes */{len(BIG)}"
+            srv.seen.append({"range": req.get_header("Range")})
+            raise urllib.error.HTTPError(url, 416, "Range Not Satisfiable", hdrs, None)
+        return real(req, timeout, context)
+
+    monkeypatch.setattr(urllib.request, "urlopen", full_range)
+    rec = http.download(url, dest)
+    assert dest.read_bytes() == BIG and rec["sha256"] == hashlib.sha256(BIG).hexdigest() and len(srv.seen) == 1
+
+
+def test_error_responses_count_as_requests(srv, tmp_path):
+    url, dest = "https://a.test/c.bin", tmp_path / "c.bin"
+    srv.put(url, b"c", etag='"c"')
+    http.download(url, dest)
+    http.download(url, dest)  # 304
+    assert bandwidth.meter().report()["totals"]["requests"] == 2
+
+
+def test_hex_digest_values_are_ignored_not_misread():
+    msg = email.message.Message()
+    msg["Digest"] = "SHA-256=" + "ab" * 32  # hex, not base64
+    assert http._server_sha256(msg) is None
